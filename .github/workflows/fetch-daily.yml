@@ -1,0 +1,41 @@
+name: fetch-daily
+on:
+  workflow_dispatch:
+    inputs:
+      start: {description: "start date", default: "2018-01-01"}
+  schedule:
+    - cron: "30 10 * * 1-5"   # 北京 18:30 周一至周五
+permissions:
+  contents: write
+concurrency: {group: fetch-daily, cancel-in-progress: false}
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy: {fail-fast: false, matrix: {i: [0,1,2,3,4,5,6,7,8,9]}}
+    env: {START: "${{ inputs.start || '2018-01-01' }}", PYTHONUNBUFFERED: "1"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q baostock pandas pyarrow
+      - run: python fetch_bs.py --shard ${{ matrix.i }} --n 10
+      - uses: actions/upload-artifact@v4
+        with: {name: "shard-${{ matrix.i }}", path: out/, retention-days: 3}
+  merge:
+    needs: shard
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q pandas pyarrow
+      - uses: actions/download-artifact@v4
+        with: {path: out/}
+      - run: python fetch_bs.py --merge
+      - name: publish release asset
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          gh release view data-latest >/dev/null 2>&1 || gh release create data-latest -t "data-latest" -n "auto data"
+          gh release upload data-latest daily_bs.parquet meta.csv --clobber
