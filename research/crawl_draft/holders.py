@@ -6,7 +6,7 @@ from common import *
 from emdc import dc_all
 
 TAG = "holders"
-SPEC = [("holdernum.parquet", "RPT_HOLDERNUM_DET", "END_DATE", ["SECURITY_CODE", "END_DATE"]),
+SPEC = [("holdernum.parquet", "RPT_HOLDERNUM_DET", "HOLD_NOTICE_DATE", ["SECURITY_CODE", "END_DATE"]),
         ("forecast.parquet", "RPT_PUBLIC_OP_NEWPREDICT", "NOTICE_DATE", ["SECURITY_CODE", "NOTICE_DATE", "REPORT_DATE", "PREDICT_FINANCE_CODE"]),
         ("express.parquet", "RPT_FCI_PERFORMANCEE", "UPDATE_DATE", ["SECURITY_CODE", "REPORT_DATE", "UPDATE_DATE"])]
 
