@@ -1,0 +1,30 @@
+name: backfill-auction-tdx
+# 通达信 09:25 正式撮合精确回填（价、量手、成交笔数），用于替换 HF 深市近似竞价量；2025-07-22 起可选带竞价过程快照
+on:
+  workflow_dispatch:
+    inputs:
+      start: {description: "起 YYYY-MM-DD", default: "2021-01-04"}
+      end: {description: "止 YYYY-MM-DD", default: ""}
+      shards: {description: "分片 JSON 列表", default: "[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]"}
+      limit: {description: "每片只做前 N 只（测试）", default: ""}
+      market: {description: "sz / sh / all", default: "sz"}
+      series: {description: "1=同时取竞价过程快照(2025-07-22起)", default: "0"}
+permissions:
+  contents: write
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        i: ${{ fromJSON(inputs.shards) }}
+    env: {PYTHONUNBUFFERED: "1", GH_TOKEN: "${{ github.token }}", CODES_SHARD: "${{ matrix.i }}/20", LIMIT: "${{ inputs.limit }}",
+          START: "${{ inputs.start }}", END: "${{ inputs.end }}", SERIES: "${{ inputs.series }}", OUT_PREFIX: "bf_s${{ matrix.i }}_", NCLI: "16", MARKET: "${{ inputs.market }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q pandas pyarrow eltdx
+      - run: cd crawl && python auction.py
