@@ -12,7 +12,7 @@ if __name__ == "__main__":
         f = f"(INTERVAL_TYPE=\"1\")(TRADE_DATE>='{os.environ['START']}')(TRADE_DATE<='{os.environ.get('END') or today_cn()}')"
     else:
         f = f"(INTERVAL_TYPE=\"1\")(TRADE_DATE>='{target_date() - dt.timedelta(days=120)}')"
-    df = dc_all("RPT_MUTUAL_STOCK_NORTHSTA", f, "TRADE_DATE,SECURITY_CODE")
+    df = dc_all("RPT_MUTUAL_STOCK_NORTHSTA", f, "TRADE_DATE,SECURITY_CODE", sort_type="-1,-1")
     print("rows", len(df), flush=True)
     if df.empty: raise SystemExit("no north rows")
     df = df[df.SECURITY_CODE.map(is_main)].copy(); df["TRADE_DATE"] = df.TRADE_DATE.str[:10]
