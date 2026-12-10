@@ -1,0 +1,97 @@
+name: crawl-draft-test
+# research/crawl_draft/ 小闭环测试：只跑已修复的 6 个项（测试日 1 天，限量）。
+# crawl/ 下的 5 个文件由现有 workflow（crawl-ann / crawl-zt / fetch-daily 等）覆盖，这里不重复。
+# 沙箱里被挡的 4 条（TDX、push2、push2his、north 服务端）不做任何绕过：
+# 每个步骤只跑一次内置重试，失败只记录 FAIL，不重试风暴，403/429 同样只记录。
+# north 不按日跑：2024-08-19 后港交所只披露季度持股，默认跑 120 天季度快照。
+on:
+  workflow_dispatch:
+    inputs:
+      date: {description: "测试日 YYYY-MM-DD（默认 2026-12-10）", default: "2026-12-10"}
+permissions:
+  contents: write
+concurrency: {group: crawl-draft-test, cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      PYTHONUNBUFFERED: "1"
+      GH_TOKEN: "${{ github.token }}"
+      DATE: "${{ inputs.date }}"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q requests pandas pyarrow eltdx baostock
+      - name: init results
+        run: |
+          echo "# crawl-draft-test ${{ inputs.date }}" > "$GITHUB_WORKSPACE/draft-test-results.txt"
+          echo "date=${{ inputs.date }}" >> "$GITHUB_WORKSPACE/draft-test-results.txt"
+      # #1 lhb：sort_type -1,-1 已修；测试日单日
+      - name: lhb
+        continue-on-error: true
+        run: |
+          cd research/crawl_draft
+          if START="$DATE" END="$DATE" python lhb.py; then echo "lhb=PASS" >> "$GITHUB_WORKSPACE/draft-test-results.txt"; else echo "lhb=FAIL" >> "$GITHUB_WORKSPACE/draft-test-results.txt"; fi
+      # #3 holders：HOLD_NOTICE_DATE 已修；SINCE_DAYS=2（窗口 测试日-2d → 测试日）
+      - name: holders
+        continue-on-error: true
+        run: |
+          cd research/crawl_draft
+          if SINCE_DAYS=2 python holders.py; then echo "holders=PASS" >> "$GITHUB_WORKSPACE/draft-test-results.txt"; else echo "holders=FAIL" >> "$GITHUB_WORKSPACE/draft-test-results.txt"; fi
+      # #4 fflow sina_hist：LIMIT=2；需 data-latest Release 的 meta.csv（fetch_asset 经 gh 下载）
+      - name: fflow sina_hist LIMIT=2
+        continue-on-error: true
+        run: |
+          cd research/crawl_draft
+          if MODE=sina_hist LIMIT=2 python fflow.py; then echo "fflow-sina_hist=PASS" >> "$GITHUB_WORKSPACE/draft-test-results.txt"; else echo "fflow-sina_hist=FAIL" >> "$GITHUB_WORKSPACE/draft-test-results.txt"; fi
+      # #4 fflow em_hist：LIMIT=2；push2his 若不通，空表应干净退出（新 guard），不是 AttributeError
+      - name: fflow em_hist LIMIT=2
+        continue-on-error: true
+        run: |
+          cd research/crawl_draft
+          if MODE=em_hist LIMIT=2 python fflow.py; then echo "fflow-em_hist=PASS" >> "$GITHUB_WORKSPACE/draft-test-results.txt"; else echo "fflow-em_hist=FAIL" >> "$GITHUB_WORKSPACE/draft-test-results.txt"; fi
+      # #2 north：不设 START，默认 120 天季度快照；服务端“服务器繁忙”则记 FAIL 待查
+      - name: north quarterly snapshot
+        continue-on-error: true
+        run: |
+          cd research/crawl_draft
+          if python north.py; then echo "north=PASS" >> "$GITHUB_WORKSPACE/draft-test-results.txt"; else echo "north=FAIL" >> "$GITHUB_WORKSPACE/draft-test-results.txt"; fi
+      # #6 board：成员循环 0.15s 节流已修；全量板块成员循环较重，限 900s，超时记 FAIL。
+      # push2 若 502，每个成员调用内置重试 5 次后才失败——不加重试、不换代理。
+      - name: board
+        continue-on-error: true
+        run: |
+          cd research/crawl_draft
+          if timeout 900 python board.py; then echo "board=PASS" >> "$GITHUB_WORKSPACE/draft-test-results.txt"; else echo "board=FAIL" >> "$GITHUB_WORKSPACE/draft-test-results.txt"; fi
+      # #5 crawl/common upsert：混杂类型列 parquet 回退，单元测试，不联网
+      - name: crawl/common upsert fallback
+        continue-on-error: true
+        run: |
+          cd crawl
+          if python - <<'EOF'
+          import os, pandas as pd
+          os.makedirs("data", exist_ok=True)
+          from common import upsert
+          df = pd.DataFrame({"code": ["000001", "600000"], "heat": [12.5, "high"]})
+          p = upsert("test-common", "test_mixed.parquet", df, ["code"])
+          back = pd.read_parquet(p)
+          assert len(back) == 2 and list(back["heat"]) == ["12.5", "high"], back
+          print("upsert fallback ok:", p)
+          EOF
+          then echo "common-upsert=PASS" >> "$GITHUB_WORKSPACE/draft-test-results.txt"; else echo "common-upsert=FAIL" >> "$GITHUB_WORKSPACE/draft-test-results.txt"; fi
+      - name: summary
+        if: always()
+        run: |
+          cat "$GITHUB_WORKSPACE/draft-test-results.txt"
+          echo "--- data files ---"
+          ls -la research/crawl_draft/data/ 2>/dev/null || echo "no draft data dir"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: crawl-draft-test-${{ inputs.date }}
+          path: |
+            draft-test-results.txt
+            research/crawl_draft/data/
+          retention-days: 3
