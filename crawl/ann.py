@@ -1,4 +1,4 @@
-"""每日公告（东方财富公告大全接口，失败退到巨潮 cninfo）：沪深主板全部公告的标题、类型、时间。
+"""每日公告（东方财富公告大全 + 巨潮 cninfo 两个源都抓）：沪深主板全部公告的标题、类型、时间。
 按公告日期(notice_date)所在月累积到 Release `ann` 的 ann_YYYYMM.parquet。
 日常：DATE(默认今天) 前 4 天 ~ 后 1 天（盘后公告的 notice_date 记为次日）。回填：START/END 环境变量。"""
 import os, datetime as dt, requests, time
@@ -41,7 +41,7 @@ def cninfo_day(day):
         def get():
             r = requests.post("http://www.cninfo.com.cn/new/hisAnnouncement/query", headers={"User-Agent": "Mozilla/5.0"},
                               timeout=20, data=dict(pageNum=page, pageSize=30, column="szse", tabName="fulltext",
-                                                    plate="sz;sh", seDate=f"{day}~{day}", isHLtitle="true"))
+                                                    plate="szmb;shmb", seDate=f"{day}~{day}", isHLtitle="true"))
             return r.json()
         j = retry(get)
         lst = j.get("announcements") or []
@@ -58,11 +58,12 @@ def cninfo_day(day):
 
 
 def fetch(day):
-    try:
-        return em_day(day)
-    except Exception as e:
-        print("eastmoney fail, use cninfo:", e, flush=True)
-        return cninfo_day(day)
+    """两个源都抓（同一公告各存一行，source 区分；去重可按 code+title+日期）。任一失败不影响另一个。"""
+    out = []
+    for fn in (em_day, cninfo_day):
+        try: out += fn(day)
+        except Exception as e: print(fn.__name__, "fail:", e, flush=True)
+    return out
 
 
 if __name__ == "__main__":
