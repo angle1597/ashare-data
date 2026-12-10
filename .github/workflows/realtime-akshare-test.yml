@@ -1,0 +1,64 @@
+name: realtime-akshare-test
+# AKShare + 同花顺 HTTP 双源小闭环（只读，不下单、不高频）。
+# 只加新 workflow，不动主线爬虫（crawl-ann / crawl-zt / fetch-daily 等）。
+# 触发：仅 workflow_dispatch，input date 默认 2026-12-10（涨跌停池补数日）。
+# 每接口只试一次，串行、间隔 >= 1.2s；403/429 只记 FAIL，不重试、不绕过。
+# 验收 3 条（脚本内判定）：spot 行数 >= 5000；12-10 跌停池非 ST = 1 只；
+# 002197 日线 12-08 收盘价与 cache_full5 的 11.36 元对上（容差 0.10 元）。
+# 产物（跑通才有）：research/data/spot_YYYYMMDD.parquet、
+# zt_pool_YYYYMMDD.parquet、zt_pool_dtgc_YYYYMMDD.parquet、
+# hist_002197_20261208_20261210.parquet；结果 realtime-test-results.txt。
+# 产物由本 workflow 直接 commit 回 main（contents: write），本地再 pull 读回。
+on:
+  workflow_dispatch:
+    inputs:
+      date: {description: "补数日 YYYY-MM-DD（默认 2026-12-10）", default: "2026-12-10"}
+permissions:
+  contents: write
+concurrency: {group: realtime-akshare-test, cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONUNBUFFERED: "1"
+      DATE: "${{ inputs.date }}"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q akshare pandas pyarrow requests
+      - name: realtime akshare test
+        continue-on-error: true
+        run: |
+          cd research/crawl_draft
+          if python realtime_akshare_test.py; then echo "realtime=OVERALL_PASS" >> "$GITHUB_WORKSPACE/realtime-test-results.txt"; else echo "realtime=OVERALL_FAIL" >> "$GITHUB_WORKSPACE/realtime-test-results.txt"; fi
+      - name: summary
+        if: always()
+        run: |
+          cat realtime-test-results.txt
+          echo "--- data files ---"
+          ls -la research/data/zt_pool_*.parquet research/data/spot_*.parquet research/data/hist_002197_*.parquet 2>/dev/null || echo "no realtime parquet yet"
+      - name: commit products
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add realtime-test-results.txt research/data/zt_pool_*.parquet research/data/zt_pool_dtgc_*.parquet research/data/spot_*.parquet research/data/hist_002197_*.parquet 2>/dev/null || true
+          if git status --porcelain | grep -q .; then
+            git commit -m "realtime-akshare-test ${{ inputs.date }}: spot + zt/dtgc pools + 002197 hist"
+            git push
+          else
+            echo "nothing to commit"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: realtime-akshare-test-${{ inputs.date }}
+          path: |
+            realtime-test-results.txt
+            research/data/zt_pool_*.parquet
+            research/data/zt_pool_dtgc_*.parquet
+            research/data/spot_*.parquet
+            research/data/hist_002197_*.parquet
+          retention-days: 3
