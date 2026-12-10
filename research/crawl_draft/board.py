@@ -36,6 +36,7 @@ if __name__ == "__main__":
     B["rank_main_net"] = B.groupby("kind").main_net.rank(ascending=False, method="min")
     mem = []
     for i, (bk, kind) in enumerate(zip(B.code, B.kind)):
+        time.sleep(0.15)  # 成员循环节流：数百板块逐个请求，避免触发源侧限流
         try:
             m = clist(f"b:{bk}", "f12,f14,f3,f6,f62")
         except Exception as e:
