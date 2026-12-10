@@ -1,0 +1,24 @@
+name: crawl-ann
+on:
+  workflow_dispatch:
+    inputs:
+      date: {description: "交易日 YYYYMMDD（空=今天北京时间）", default: ""}
+      force: {description: "1=非交易日也跑", default: "0"}
+      start: {description: "回填起 YYYY-MM-DD（空=日常）", default: ""}
+      end: {description: "回填止 YYYY-MM-DD", default: ""}
+  schedule:
+    - cron: "0 11 * * 1-5"   # 北京 19:00 周一至周五
+permissions:
+  contents: write
+concurrency: {group: crawl-ann, cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env: {PYTHONUNBUFFERED: "1", GH_TOKEN: "${{ github.token }}", DATE: "${{ inputs.date }}", FORCE: "${{ inputs.force }}", START: "${{ inputs.start }}", END: "${{ inputs.end }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q requests pandas pyarrow eltdx baostock
+      - run: cd crawl && python ann.py
