@@ -88,7 +88,14 @@ def upsert(tag, name, df, keys):
         df = pd.concat([old, df], ignore_index=True)
     df = df.drop_duplicates(keys, keep="last").reset_index(drop=True)
     p = os.path.join(DATA, name)
-    df.to_parquet(p, index=False, compression="zstd")
+    try:
+        df.to_parquet(p, index=False, compression="zstd")
+    except Exception as e:
+        print("parquet type fix:", e, flush=True)
+        for c in df.columns:
+            if df[c].dtype == object or str(df[c].dtype).startswith("str"):
+                df[c] = df[c].map(lambda v: None if v is None or (isinstance(v, float) and v != v) else str(v))
+        df.to_parquet(p, index=False, compression="zstd")
     print(f"{name}: {len(df)} rows", flush=True)
     return p
 
