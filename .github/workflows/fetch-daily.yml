@@ -12,7 +12,7 @@ jobs:
   shard:
     runs-on: ubuntu-latest
     timeout-minutes: 340
-    strategy: {fail-fast: false, matrix: {i: [0,1,2,3,4,5,6,7,8,9]}}
+    strategy: {fail-fast: false, max-parallel: 4, matrix: {i: [0,1,2,3,4,5,6,7,8,9]}}
     env: {START: "${{ inputs.start || '2018-01-01' }}", PYTHONUNBUFFERED: "1"}
     steps:
       - uses: actions/checkout@v4
