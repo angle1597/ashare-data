@@ -18,7 +18,10 @@ KL = ["date", "main_net", "s_net", "m_net", "l_net", "xl_net", "main_net_pct", "
 
 
 def codes_main():
-    m = pd.read_csv(fetch_asset("data-latest", "meta.csv"), dtype=str)
+    meta = fetch_asset("data-latest", "meta.csv")
+    if meta is None:
+        raise RuntimeError("meta.csv 未找到：fflow 需要 data-latest Release 的 meta.csv（本地请把 meta.csv 放在 data/ 下，或在 GitHub Actions 环境运行）；未拿到代码表前无法继续")
+    m = pd.read_csv(meta, dtype=str)
     if os.environ.get("MODE", "").startswith("sina"): m = m  # 新浪含退市股历史
     else: m = m[m.status == "1"]
     c = sorted(x.split(".")[1] for x in m.code)
@@ -95,10 +98,12 @@ if __name__ == "__main__":
         out = [upsert(TAG, f"fflow_em_{y}.parquet", g, ["date", "code"]) for y, g in df.groupby(df.date.str[:4])]
     elif mode == "em_hist":
         df = many(em_kline, codes_main()); df["src"] = "em_kline"
+        if df.empty: raise SystemExit("no fflow rows (em_hist, empty table)")
         pref = f"s{os.environ.get('SHARD','0/1').split('/')[0]}_"
         out = [upsert(TAG, f"{pref}fflow_em_hist_{y}.parquet", g, ["date", "code"]) for y, g in df.groupby(df.date.str[:4])]
     elif mode == "sina_hist":
         df = many(sina_hist, codes_main(), nt=4)
+        if df.empty: raise SystemExit("no fflow rows (sina_hist, empty table)")
         pref = f"s{os.environ.get('SHARD','0/1').split('/')[0]}_"
         out = [upsert(TAG, f"{pref}fflow_sina_{y}.parquet", g, ["date", "code"]) for y, g in df.groupby(df.date.str[:4])]
     publish(TAG, out, "个股资金流（东财四档 / 新浪主力净流入历史）")
