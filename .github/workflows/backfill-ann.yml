@@ -1,0 +1,23 @@
+name: backfill-ann
+# 公告历史回填（东财公告大全，按年并行），写入 Release ann 的 ann_YYYYMM.parquet
+on:
+  workflow_dispatch:
+    inputs:
+      years: {description: "年份 JSON 列表", default: "[2021,2022,2023,2024,2025,2026]"}
+permissions:
+  contents: write
+jobs:
+  year:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        y: ${{ fromJSON(inputs.years) }}
+    env: {PYTHONUNBUFFERED: "1", GH_TOKEN: "${{ github.token }}", START: "${{ matrix.y }}-01-01", END: "${{ matrix.y }}-12-31"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q requests pandas pyarrow
+      - run: cd crawl && python ann.py
