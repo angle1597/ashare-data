@@ -1,0 +1,25 @@
+name: backfill-hf
+on:
+  workflow_dispatch:
+    inputs:
+      shards: {description: "要跑的分片 JSON 列表，如 [0] 或 全部", default: "[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]"}
+      limit: {description: "每片只做前 N 只（测试），空=全部", default: ""}
+      start: {description: "起始日期", default: "2021-01-01"}
+permissions:
+  contents: write
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        i: ${{ fromJSON(inputs.shards) }}
+    env: {PYTHONUNBUFFERED: "1", GH_TOKEN: "${{ github.token }}", SHARD: "${{ matrix.i }}", NSHARD: "20", LIMIT: "${{ inputs.limit }}", START: "${{ inputs.start }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q pandas pyarrow huggingface_hub
+      - run: df -h / && cd crawl && python hf_backfill.py
