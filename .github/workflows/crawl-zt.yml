@@ -1,0 +1,23 @@
+name: crawl-zt
+on:
+  workflow_dispatch:
+    inputs:
+      date: {description: "交易日 YYYYMMDD（空=今天北京时间）", default: ""}
+      force: {description: "1=非交易日也跑", default: "0"}
+      backfill: {description: "1=回抓最近40天", default: "0"}
+  schedule:
+    - cron: "0 8 * * 1-5"   # 北京 16:00 周一至周五
+permissions:
+  contents: write
+concurrency: {group: crawl-zt, cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env: {PYTHONUNBUFFERED: "1", GH_TOKEN: "${{ github.token }}", DATE: "${{ inputs.date }}", FORCE: "${{ inputs.force }}", BACKFILL: "${{ inputs.backfill }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q requests pandas pyarrow eltdx baostock
+      - run: cd crawl && python zt.py
