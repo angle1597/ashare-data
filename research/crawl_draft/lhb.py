@@ -11,9 +11,9 @@ TAG = "lhb"
 
 def fetch(s, e):
     f = f"(TRADE_DATE>='{s}')(TRADE_DATE<='{e}')"
-    a = dc_all("RPT_DAILYBILLBOARD_DETAILSNEW", f, "TRADE_DATE,SECURITY_CODE")
-    b = dc_all("RPT_BILLBOARD_DAILYDETAILSBUY", f, "TRADE_DATE,SECURITY_CODE"); b["side"] = "buy"
-    c = dc_all("RPT_BILLBOARD_DAILYDETAILSSELL", f, "TRADE_DATE,SECURITY_CODE"); c["side"] = "sell"
+    a = dc_all("RPT_DAILYBILLBOARD_DETAILSNEW", f, "TRADE_DATE,SECURITY_CODE", sort_type="-1,-1")
+    b = dc_all("RPT_BILLBOARD_DAILYDETAILSBUY", f, "TRADE_DATE,SECURITY_CODE", sort_type="-1,-1"); b["side"] = "buy"
+    c = dc_all("RPT_BILLBOARD_DAILYDETAILSSELL", f, "TRADE_DATE,SECURITY_CODE", sort_type="-1,-1"); c["side"] = "sell"
     seat = pd.concat([b, c], ignore_index=True)
     out = []
     for df in (a, seat):
