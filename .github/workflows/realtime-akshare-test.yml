@@ -2,7 +2,7 @@ name: realtime-akshare-test
 # AKShare + 同花顺 HTTP 双源小闭环（只读，不下单、不高频）。
 # 只加新 workflow，不动主线爬虫（crawl-ann / crawl-zt / fetch-daily 等）。
 # 触发：仅 workflow_dispatch，input date 默认 2026-12-10（涨跌停池补数日）。
-# 每接口只试一次，串行、间隔 >= 1.2s；403/429 只记 FAIL，不重试、不绕过。
+# 每接口只试一次，串行、间隔 >= 2.0s；403/429 只记 FAIL，不重试、不绕过。
 # 验收 3 条（脚本内判定）：spot 行数 >= 5000；12-10 跌停池非 ST = 1 只；
 # 002197 日线 12-08 收盘价与 cache_full5 的 11.36 元对上（容差 0.10 元）。
 # 产物（跑通才有）：research/data/spot_YYYYMMDD.parquet、
@@ -44,7 +44,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add realtime-test-results.txt research/data/zt_pool_*.parquet research/data/zt_pool_dtgc_*.parquet research/data/spot_*.parquet research/data/hist_002197_*.parquet 2>/dev/null || true
+          git add realtime-test-results.txt
+          # 逐个加：glob 无匹配时 git add 会报错，bash -e 下整步失败（run 1 的教训）
+          for f in research/data/zt_pool_*.parquet research/data/zt_pool_dtgc_*.parquet research/data/spot_*.parquet research/data/hist_002197_*.parquet; do
+            [ -e "$f" ] && git add "$f"
+          done
           if git status --porcelain | grep -q .; then
             git commit -m "realtime-akshare-test ${{ inputs.date }}: spot + zt/dtgc pools + 002197 hist"
             git push
