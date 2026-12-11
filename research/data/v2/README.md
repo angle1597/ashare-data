@@ -24,10 +24,14 @@ HELPER_TODO.md 第 1 项：v2 数据推仓库。
 
 ## 重组
 
-大文件按 40MB（41,943,040 字节）分块，例：
+大文件按 38MB（38,000,000 字节）分块——GitHub Contents API 对 41,943,040 字节的文件返回 422「file is too large」，40,545,077 字节可通过。重组顺序按字母序：
 
 ```bash
-cat cache_full5_v2.npz.part* > cache_full5_v2.npz
+cat cache_full5_v2.npz.part00a cache_full5_v2.npz.part00b cache_full5_v2.npz.part01 > cache_full5_v2.npz
+cat cache_full5_9y.npz.part00a cache_full5_9y.npz.part00b cache_full5_9y.npz.part01a cache_full5_9y.npz.part01b cache_full5_9y.npz.part02 > cache_full5_9y.npz
+cat bs_aligned_v2.npz.part00 > bs_aligned_v2.npz
+cat bs_aligned_9y.npz.part00 > bs_aligned_9y.npz
+cat turn_aligned_v2.npz.part00 > turn_aligned_v2.npz
 sha256sum cache_full5_v2.npz
 # 应为 d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605
 ```
