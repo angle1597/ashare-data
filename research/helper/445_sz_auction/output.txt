@@ -1,0 +1,58 @@
+== 445 sz_auction static audit ==
+auction.py remote_status=200 remote_sha=bae85087ccc7dccc6057d9e3e1595472f4720fd1 remote_len=4195 local_len=3965 remote_eq_local=False
+common.py remote_sha=567d2bd600fde9917efecb575691056c38f1cdb4
+MAIN prefixes=['600', '601', '603', '605', '000', '001', '002', '003']
+segment 000: covered
+segment 001: covered
+segment 002: covered
+segment 003: covered
+segment 600: covered
+segment 601: covered
+segment 603: covered
+segment 605: covered
+market_env_sz_sh=True default_both_markets=True is_main_filter=True category_a_share=True st_filter=False
+field auc_price: present
+field auc_vol_lots: present
+field auc_orders: present
+field auc_amt_est: present
+field matched_vol: present
+field unmatched_vol: present
+field unmatched_dir: present
+opening_match_history=True series_from_2025_07_22=True start_end_env=True shard_env=True series_only_fallback=True minute_vwap_fields=False
+workflow .github/workflows/crawl-auction.yml: remote=200 sha=79f58e6e6cdad8a2d73d44ee1f47d0f2ae35c80f local_exists=True remote_eq_local=False crons=['30 1 * * 1-5', '30 8 * * 1-5'] runs_auction_py=True market_default_sz=False max_parallel=[]
+workflow .github/workflows/backfill-auction-tdx.yml: remote=200 sha=063f42d97d38200d89f9718c04df4517f8ba65cd local_exists=True remote_eq_local=False crons=[] runs_auction_py=True market_default_sz=True max_parallel=['4']
+list-runs status=200 total_count=17 returned=5
+run 2026-12-11T05:35:21Z crawl-auction #2 workflow_dispatch completed/failure id=48721798911 head=b8e436d6
+run 2026-12-11T03:45:47Z fetch-daily #4 schedule completed/success id=48708210159 head=096b9530
+run 2026-12-10T22:51:55Z realtime-akshare-test #1 workflow_dispatch completed/failure id=48666700417 head=caa5d1ee
+run 2026-12-10T21:10:55Z crawl-draft-test #1 workflow_dispatch completed/success id=48648414379 head=f8f14c5b
+run 2026-12-10T19:09:17Z backfill-ann #1 workflow_dispatch completed/cancelled id=48624723278 head=f6cdb160
+auction_runs_in_latest5=1
+job run completed/failure steps=[('Set up job', 'success'), ('Run actions/checkout@v4', 'success'), ('Run actions/setup-python@v5', 'success'), ('Run pip install -q pandas pyarrow eltdx baostock', 'success'), ('Run cd crawl && python auction.py', 'failure'), ('Post Run actions/setup-python@v5', 'skipped'), ('Post Run actions/checkout@v4', 'success'), ('Complete job', 'success')]
+release auction status=200 assets=1001 daily_assets=['auc_202612.parquet', 'aucseries_202612.parquet'] latest_updated=2026-12-10T21:07:17Z
+shard 0: auc_months=72 202101..202612 series_months=18
+shard 1: auc_months=72 202101..202612 series_months=18
+shard 2: auc_months=9 202101..202109 series_months=0
+shard 3: auc_months=0 -..- series_months=0
+shard 4: auc_months=72 202101..202612 series_months=18
+shard 5: auc_months=0 -..- series_months=0
+shard 6: auc_months=72 202101..202612 series_months=18
+shard 7: auc_months=72 202101..202612 series_months=18
+shard 8: auc_months=72 202101..202612 series_months=18
+shard 9: auc_months=0 -..- series_months=0
+shard 10: auc_months=0 -..- series_months=0
+shard 11: auc_months=72 202101..202612 series_months=18
+shard 12: auc_months=0 -..- series_months=0
+shard 13: auc_months=0 -..- series_months=0
+shard 14: auc_months=72 202101..202612 series_months=18
+shard 15: auc_months=0 -..- series_months=0
+shard 16: auc_months=72 202101..202612 series_months=18
+shard 17: auc_months=72 202101..202612 series_months=18
+shard 18: auc_months=72 202101..202612 series_months=18
+shard 19: auc_months=0 -..- series_months=0
+shards_complete_72m=[0, 1, 4, 6, 7, 8, 11, 14, 16, 17, 18] shards_partial_or_missing=[2, 3, 5, 9, 10, 12, 13, 15, 19]
+signals_total=247 covered=214 uncovered=33 coverage=0.8664
+uncovered_by_market={'sz': 12, 'sh': 21} by_segment={'000': 2, '001': 4, '002': 6, '600': 7, '603': 13, '605': 1}
+uncovered_entry_range=2026-08-10..2026-11-26
+backfill_default_market_sz_covers=12/33 needs_market_all_or_sh_for=21
+verdict_inputs: auction.py 覆盖深市000/001/002/003段与auc_vol_lots字段=见上；Actions验收=以最近auction运行conclusion为准；33笔为HF分钟覆盖缺口，竞价撮合量不能替代1分钟VWAP滑点（minute_vwap_fields=False即无此字段）
