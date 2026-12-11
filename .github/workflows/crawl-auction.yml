@@ -6,7 +6,8 @@ on:
       force: {description: "1=非交易日也跑", default: "0"}
       limit: {description: "只跑前 N 只（测试）", default: ""}
   schedule:
-    - cron: "30 8 * * 1-5"   # 北京 16:30 周一至周五
+    - cron: "30 1 * * 1-5"   # 北京 9:30 周一至周五（主跑：9:25 撮合刚结束即采）
+    - cron: "30 8 * * 1-5"   # 北京 16:30 周一至周五（补跑/校验：upsert 按 date+code 去重，重复跑安全）
 permissions:
   contents: write
 concurrency: {group: crawl-auction, cancel-in-progress: false}
