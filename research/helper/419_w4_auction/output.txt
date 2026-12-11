@@ -1,0 +1,104 @@
+MANIFEST /home/hatch/workspace/18w-work/data/cache_full5_v2.npz sha256=d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605 bytes=83061558
+MANIFEST /home/hatch/workspace/18w-work/bs_aligned_v2.npz sha256=9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf bytes=28960007
+MANIFEST bs path note: task text said data/bs_aligned_v2.npz; actual local file is ~/workspace/18w-work/bs_aligned_v2.npz (as 377)
+MINUTE_SRC 119 rows=214 syms=200 2021-01-05..2026-08-05 cols=vol1/turn1/vwap1(09:30 bar),vol5/turn5/vwap5(09:30-09:34)
+MINUTE_SRC 36 rows=430 syms=362 2021-01-05..2026-08-05 union_keys=430
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446/3446
+WINDOW entry 2021-01-04..2026-11-27 days=1430
+BENCH main_EW terminal=1.3009 mdd=-0.3055
+FUNNEL days_scanned=1430 lu_prev=80600 not_lu_prev2=61470 main_valid_nonst_price=58272 rp60=13001 band_96_97=247
+SIGNALS n=247 entry_days=186 indep_weeks=121
+ROWS n=247 cov=214 unc=33 unc_dates=2026-08-10..2026-11-26 cov_by_ex={'SZ': 118, 'SH': 96} all_by_ex={'SZ': 130, 'SH': 117} unc_by_ex={'SH': 21, 'SZ': 12}
+AUCTION_PURITY SH n=96 |vwap1/open-1| med=0.000000 max=0.001028 share_abs_le_1e-4=0.9792 share_abs_le_0.1pct=0.9896 sl1_mean=-0.00001
+DIST SH turn1 n=96 min=771228.0000 p10=1774783.0000 med=7653704.0000 mean=14376174.9688 p90=25697270.0000 max=143458126.0000
+DIST SH t1_t5 n=96 min=0.0405 p10=0.0777 med=0.1433 mean=0.1417 p90=0.2014 max=0.2625
+DIST SH v1_day n=96 min=0.0040 p10=0.0084 med=0.0225 mean=0.0225 p90=0.0368 max=0.0564
+PART SH order=10000 /turn1 med=0.00131 p90=0.00566 max=0.01297 n_gt1pct=2/96 n_gt10pct=0
+PART SH order=100000 /turn1 med=0.01307 p90=0.05656 max=0.12966 n_gt1pct=54/96 n_gt10pct=2
+AUCTION_PURITY SZ n=118 |vwap1/open-1| med=0.000559 max=0.007428 share_abs_le_1e-4=0.1780 share_abs_le_0.1pct=0.7203 sl1_mean=0.00009
+DIST SZ turn1 n=118 min=307409.0000 p10=3449613.1000 med=10322840.0000 mean=18242392.2288 p90=38656015.2000 max=117170920.0000
+DIST SZ t1_t5 n=118 min=0.0655 p10=0.1322 med=0.1877 mean=0.1997 p90=0.2889 max=0.4262
+DIST SZ v1_day n=118 min=0.0068 p10=0.0180 med=0.0323 mean=0.0336 p90=0.0545 max=0.0761
+PART SZ order=10000 /turn1 med=0.00097 p90=0.00290 max=0.03253 n_gt1pct=1/118 n_gt10pct=0
+PART SZ order=100000 /turn1 med=0.00969 p90=0.02899 max=0.32530 n_gt1pct=58/118 n_gt10pct=1
+DIST ALL t1_t5 med=0.1667 v1_day med=0.0262 (SH v1_day=auction share of day vol if purity holds; SZ=upper bound incl 1st min)
+UNIT vol1_le_dayvol 14/214 vol5_le_dayvol 0/214
+QUEUE limit=prev*0.96 all247 L_gt_open=0 L_eq_open=0 L_lt_open_no_fill=247 prem_med=-0.0059
+QUEUE limit=prev*0.963 all247 L_gt_open=54 L_eq_open=0 L_lt_open_no_fill=193 prem_med=-0.0028
+QUEUE limit=prev*0.965 all247 L_gt_open=108 L_eq_open=1 L_lt_open_no_fill=138 prem_med=-0.0007
+QUEUE limit=prev*0.967 all247 L_gt_open=154 L_eq_open=0 L_lt_open_no_fill=93 prem_med=0.0013
+QUEUE limit=prev*0.97 all247 L_gt_open=247 L_eq_open=0 L_lt_open_no_fill=0 prem_med=0.0044
+QUEUE limit=prev*0.975 all247 L_gt_open=247 L_eq_open=0 L_lt_open_no_fill=0 prem_med=0.0096
+FSTAR SH order=10000 part_le1pct needs auction_frac f>=fstar: fstar med=0.1307 p90=0.5656 max=1.2966 n_fstar_gt1=2/96 n_fstar_gt0.5=13
+FSTAR SH order=100000 part_le1pct needs auction_frac f>=fstar: fstar med=1.3067 p90=5.6558 max=12.9663 n_fstar_gt1=54/96 n_fstar_gt0.5=79
+FSTAR SZ order=10000 part_le1pct needs auction_frac f>=fstar: fstar med=0.0969 p90=0.2899 max=3.2530 n_fstar_gt1=1/118 n_fstar_gt0.5=5
+FSTAR SZ order=100000 part_le1pct needs auction_frac f>=fstar: fstar med=0.9688 p90=2.8989 max=32.5300 n_fstar_gt1=58/118 n_fstar_gt0.5=89
+EVENT all247 n=247 mean=0.0126 med=0.0067 win=0.547 t=3.06
+EVENT cov214 n=214 mean=0.0161 med=0.0082 win=0.570 t=3.61
+EVENT unc33 n=33 mean=-0.0100 med=-0.0055 win=0.394 t=-0.98
+EVENT SHcov n=96 mean=0.0119 med=0.0048 win=0.542 t=1.85
+EVENT SZcov n=118 mean=0.0194 med=0.0133 win=0.593 t=3.17
+TRIALS arms=5 (A0/A1 anchors from 378 + SH/SZ split + 10wan capacity; pre-set, not return-searched) +1 random
+ARM A0_BASE_all247 signals=247 entry_days=186 indep_weeks=121
+ARM A0_BASE_all247 cost=0.25% term_med=5.1703 p10=3.8896 p90=6.9317 mean=5.3073 share>1=1.000 MDDmed=-0.3032
+ARM A0_BASE_all247 cost=0.5% term_med=3.6645 p10=2.7560 p90=4.9151 mean=3.7616 share>1=1.000 MDDmed=-0.3293
+ARM A0_BASE_all247 cost=1% term_med=1.8366 p10=1.3799 p90=2.4665 mean=1.8850 share>1=0.999 MDDmed=-0.3906
+ARM A0_BASE_all247 ntr_med=150 ntr_mean=150.0
+SEGMENT A0_BASE_all247 2021-23 ntr_med=64 term05_med=2.6139 p10=2.2378
+SEGMENT A0_BASE_all247 2024-26 ntr_med=86 term05_med=1.4050 p10=1.0920
+SEGMENT A0_BASE_all247 roll2022-24 ntr_med=68 term05_med=2.0612 p10=1.7462
+SEGMENT A0_BASE_all247 roll2023-25 ntr_med=53 term05_med=2.1381 p10=1.9045
+YEARLY A0_BASE_all247 2021=1.5208 2022=1.3075 2023=1.4666 2024=1.1454 2025=1.3436 2026=0.9196
+ARM A1_COV214 signals=214 entry_days=163 indep_weeks=109
+ARM A1_COV214 cost=0.25% term_med=6.1652 p10=4.7336 p90=8.0114 mean=6.2830 share>1=1.000 MDDmed=-0.2931
+ARM A1_COV214 cost=0.5% term_med=4.5207 p10=3.4697 p90=5.8766 mean=4.6072 share>1=1.000 MDDmed=-0.3111
+ARM A1_COV214 cost=1% term_med=2.4251 p10=1.8600 p90=3.1559 mean=2.4718 share>1=1.000 MDDmed=-0.3527
+ARM A1_COV214 ntr_med=135 ntr_mean=135.0
+SEGMENT A1_COV214 2021-23 ntr_med=64 term05_med=2.6139 p10=2.2378
+SEGMENT A1_COV214 2024-26 ntr_med=71 term05_med=1.7274 p10=1.4004
+SEGMENT A1_COV214 roll2022-24 ntr_med=68 term05_med=2.0612 p10=1.7462
+SEGMENT A1_COV214 roll2023-25 ntr_med=53 term05_med=2.1381 p10=1.9045
+YEARLY A1_COV214 2021=1.5208 2022=1.3075 2023=1.4666 2024=1.1454 2025=1.3436 2026=1.1298
+ARM B1_SHcov_auction_exact signals=96 entry_days=84 indep_weeks=68
+ARM B1_SHcov_auction_exact cost=0.25% term_med=1.9627 p10=1.7916 p90=2.1510 mean=1.9677 share>1=1.000 MDDmed=-0.3269
+ARM B1_SHcov_auction_exact cost=0.5% term_med=1.6530 p10=1.5082 p90=1.8115 mean=1.6569 share>1=1.000 MDDmed=-0.3441
+ARM B1_SHcov_auction_exact cost=1% term_med=1.1708 p10=1.0677 p90=1.2834 mean=1.1735 share>1=0.993 MDDmed=-0.4093
+ARM B1_SHcov_auction_exact ntr_med=75 ntr_mean=75.0
+SEGMENT B1_SHcov_auction_exact 2021-23 ntr_med=29 term05_med=1.5920 p10=1.5190
+SEGMENT B1_SHcov_auction_exact 2024-26 ntr_med=46 term05_med=1.0213 p10=0.9492
+SEGMENT B1_SHcov_auction_exact roll2022-24 ntr_med=34 term05_med=1.4543 p10=1.3786
+SEGMENT B1_SHcov_auction_exact roll2023-25 ntr_med=32 term05_med=1.4352 p10=1.3911
+YEARLY B1_SHcov_auction_exact 2021=0.9881 2022=1.2444 2023=1.2947 2024=0.8725 2025=1.2421 2026=0.9023
+ARM B2_SZcov_mixed signals=118 entry_days=102 indep_weeks=78
+ARM B2_SZcov_mixed cost=0.25% term_med=3.8620 p10=3.3880 p90=4.2814 mean=3.8434 share>1=1.000 MDDmed=-0.1962
+ARM B2_SZcov_mixed cost=0.5% term_med=3.1738 p10=2.7821 p90=3.5174 mean=3.1580 share>1=1.000 MDDmed=-0.2129
+ARM B2_SZcov_mixed cost=1% term_med=2.1412 p10=1.8747 p90=2.3717 mean=2.1291 share>1=1.000 MDDmed=-0.2463
+ARM B2_SZcov_mixed ntr_med=85 ntr_mean=85.0
+SEGMENT B2_SZcov_mixed 2021-23 ntr_med=45 term05_med=1.7279 p10=1.5152
+SEGMENT B2_SZcov_mixed 2024-26 ntr_med=40 term05_med=1.8397 p10=1.8006
+SEGMENT B2_SZcov_mixed roll2022-24 ntr_med=44 term05_med=1.7882 p10=1.5675
+SEGMENT B2_SZcov_mixed roll2023-25 ntr_med=28 term05_med=1.4568 p10=1.4439
+YEARLY B2_SZcov_mixed 2021=1.3587 2022=1.1728 2023=1.0844 2024=1.4086 2025=0.9537 2026=1.3817
+ARM B3_COV_10wan_part_le1pct signals=102 entry_days=86 indep_weeks=65
+ARM B3_COV_10wan_part_le1pct cost=0.25% term_med=2.8302 p10=2.4103 p90=3.3369 mean=2.8549 share>1=1.000 MDDmed=-0.2129
+ARM B3_COV_10wan_part_le1pct cost=0.5% term_med=2.4052 p10=2.0472 p90=2.8357 mean=2.4259 share>1=1.000 MDDmed=-0.2282
+ARM B3_COV_10wan_part_le1pct cost=1% term_med=1.7345 p10=1.4750 p90=2.0481 mean=1.7496 share>1=1.000 MDDmed=-0.2672
+ARM B3_COV_10wan_part_le1pct ntr_med=71 ntr_mean=71.0
+SEGMENT B3_COV_10wan_part_le1pct 2021-23 ntr_med=29 term05_med=1.1090 p10=1.0363
+SEGMENT B3_COV_10wan_part_le1pct 2024-26 ntr_med=42 term05_med=2.1681 p10=1.8791
+SEGMENT B3_COV_10wan_part_le1pct roll2022-24 ntr_med=36 term05_med=1.4116 p10=1.3190
+SEGMENT B3_COV_10wan_part_le1pct roll2023-25 ntr_med=26 term05_med=1.9343 p10=1.9343
+YEARLY B3_COV_10wan_part_le1pct 2021=1.1363 2022=0.9476 2023=1.0300 2024=1.4462 2025=1.2985 2026=1.1614
+RANDOM_SHAPE cost=0.25% term_med=0.9163 p10=0.3996 p90=2.2587 mean=1.1644 share>1=0.450 MDDmed=-0.5370
+RANDOM_SHAPE cost=0.5% term_med=0.6491 p10=0.2820 p90=1.5961 mean=0.8237 share>1=0.268 MDDmed=-0.6080
+RANDOM_SHAPE cost=1% term_med=0.3222 p10=0.1398 p90=0.8038 mean=0.4112 share>1=0.053 MDDmed=-0.7513
+RANDOM_SHAPE ntr_med=150 ntr_mean=149.7
+RANDOM_CMP A0_BASE_all247 med=3.6645 rand_med=0.6491 pctile=99.50 n_ge=10/2000
+WEEKLY A0_BASE_all247 weeks=302 vsEW t=1.36 p=0.1759 vsRANDmed t=2.04 p=0.0422
+RANDOM_CMP B1_SHcov_auction_exact med=1.6530 rand_med=0.6491 pctile=90.45 n_ge=191/2000
+WEEKLY B1_SHcov_auction_exact weeks=302 vsEW t=0.37 p=0.7084 vsRANDmed t=1.08 p=0.2792
+THIN10 sz000023 2021-02-09 turn1=307409 v1_day=0.057 r=0.064 | sh600822 2022-05-10 turn1=771228 v1_day=0.006 r=0.063 | sh603900 2022-05-10 turn1=835744 v1_day=0.031 r=0.003 | sh600721 2022-05-10 turn1=1076004 v1_day=0.014 r=-0.045 | sh600403 2022-04-28 turn1=1122068 v1_day=0.006 r=0.028 | sh603860 2024-02-20 turn1=1158430 v1_day=0.007 r=0.053 | sz002206 2022-05-06 turn1=1226605 v1_day=0.009 r=0.022 | sh603856 2022-04-25 turn1=1269002 v1_day=0.007 r=0.091 | sz002830 2021-01-29 turn1=1309619 v1_day=0.041 r=-0.087 | sz002857 2021-01-05 turn1=1396226 v1_day=0.048 r=0.040
+WORST10 sz002080 2026-07-28 r=-0.128 cov=1 | sh603823 2026-10-09 r=-0.122 cov=0 | sz003001 2025-04-07 r=-0.121 cov=1 | sz002865 2026-07-13 r=-0.117 cov=1 | sz002636 2026-07-28 r=-0.117 cov=1 | sh603353 2026-07-02 r=-0.115 cov=1 | sz001232 2026-08-10 r=-0.115 cov=0 | sh600661 2022-04-07 r=-0.115 cov=1 | sh603755 2022-04-22 r=-0.108 cov=1 | sh603180 2026-06-15 r=-0.107 cov=1
+BEST10 sh603963 2022-03-03 r=0.260 cov=1 | sz001267 2026-08-05 r=0.253 cov=1 | sz002361 2026-03-27 r=0.248 cov=1 | sz002883 2024-04-24 r=0.208 cov=1 | sz002246 2025-09-23 r=0.163 cov=1 | sh600105 2026-08-05 r=0.163 cov=1 | sz002514 2022-09-26 r=0.156 cov=1 | sz002881 2022-05-19 r=0.153 cov=1 | sh603171 2026-07-31 r=0.152 cov=1 | sz002518 2022-05-19 r=0.149 cov=1
+RUNTIME_SEC 5.2
+NOTE SZ auction-only vol 未核实 (09:30 bar mixes auction+1st min); indicative-price drift 09:20->09:25 未核实 (no series data local); own-order queue position 未核实; uncovered33 未核实. Paper only, no true rolling OOS.
