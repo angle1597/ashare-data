@@ -1,0 +1,58 @@
+CALL get-file angle1597 ashare-data research/helper/144_workflow_check/report.md status=200 exit=0
+144_sha 3ad7d4273dcac84946ff561a9cc6ad833ddfe25f
+144_line: - `crawl-auction`：最近一条为 workflow_dispatch，2026-12-11T05:35:21Z（北京13:35）创建，completed/**failure**，run id 48721798911。失败原因本项未查（只核口径、未拉日志），标未核实——12-14首跑前须先看这条失败，否则「以crawl-auction为准」只是纸面口径。
+CALL list-runs angle1597 ashare-data status=200 exit=0
+list_runs_total_count 17 returned 5
+run 48721798911 crawl-auction workflow_dispatch completed failure 2026-12-11T05:35:21Z 2026-12-11T05:40:55Z run_number 2 attempt 1
+run 48708210159 fetch-daily schedule completed success 2026-12-11T03:45:47Z 2026-12-11T08:35:25Z run_number 4 attempt 1
+run 48666700417 realtime-akshare-test workflow_dispatch completed failure 2026-12-10T22:51:55Z 2026-12-10T22:53:24Z run_number 1 attempt 1
+run 48648414379 crawl-draft-test workflow_dispatch completed success 2026-12-10T21:10:55Z 2026-12-10T21:13:57Z run_number 1 attempt 1
+run 48624723278 backfill-ann workflow_dispatch completed cancelled 2026-12-10T19:09:17Z 2026-12-11T02:35:59Z run_number 1 attempt 1
+CALL get-run angle1597 ashare-data 48721798911 status=200 exit=0
+target_run {'id': 48721798911, 'name': 'crawl-auction', 'event': 'workflow_dispatch', 'status': 'completed', 'conclusion': 'failure', 'created_at': '2026-12-11T05:35:21Z', 'updated_at': '2026-12-11T05:40:55Z', 'run_started_at': '2026-12-11T05:35:21Z', 'run_number': 2, 'run_attempt': 1, 'head_branch': 'main', 'head_sha': 'b8e436d6ef8968cc093b3e0d53af53dc597d67ef'}
+target_run_duration_s 334
+CALL run-jobs angle1597 ashare-data 48721798911 status=200 exit=0
+jobs_total_count 1
+job 149769737392 run completed failure 2026-12-11T05:35:25Z 2026-12-11T05:40:54Z duration_s 329
+ step 1 Set up job completed success 2026-12-11T05:35:26Z 2026-12-11T05:35:27Z duration_s 1
+ step 2 Run actions/checkout@v4 completed success 2026-12-11T05:35:27Z 2026-12-11T05:36:26Z duration_s 59
+ step 3 Run actions/setup-python@v5 completed success 2026-12-11T05:36:26Z 2026-12-11T05:36:26Z duration_s 0
+ step 4 Run pip install -q pandas pyarrow eltdx baostock completed success 2026-12-11T05:36:26Z 2026-12-11T05:36:35Z duration_s 9
+ step 5 Run cd crawl && python auction.py completed failure 2026-12-11T05:36:35Z 2026-12-11T05:40:51Z duration_s 256
+ step 9 Post Run actions/setup-python@v5 completed skipped 2026-12-11T05:40:51Z 2026-12-11T05:40:51Z duration_s 0
+ step 10 Post Run actions/checkout@v4 completed success 2026-12-11T05:40:51Z 2026-12-11T05:40:52Z duration_s 1
+ step 11 Complete job completed success 2026-12-11T05:40:52Z 2026-12-11T05:40:52Z duration_s 0
+CALL get-file --ref b8e436d6ef8968cc093b3e0d53af53dc597d67ef angle1597 ashare-data .github/workflows/crawl-auction.yml status=200 exit=0
+CALL get-file angle1597 ashare-data .github/workflows/crawl-auction.yml status=200 exit=0
+yml_at_run_sha 79f58e6e6cdad8a2d73d44ee1f47d0f2ae35c80f yml_now_sha 79f58e6e6cdad8a2d73d44ee1f47d0f2ae35c80f same_content True
+CALL get-file --ref b8e436d6ef8968cc093b3e0d53af53dc597d67ef angle1597 ashare-data crawl/auction.py status=200 exit=0
+CALL get-file angle1597 ashare-data crawl/auction.py status=200 exit=0
+auction_py_at_run_sha 3a01c400b7b6ccd727399bc93f818a689e46fa01 auction_py_now_sha bae85087ccc7dccc6057d9e3e1595472f4720fd1 same_content False
+auction_py_diff_at_run_to_now:
+--- crawl/auction.py@run_head
++++ crawl/auction.py@now
+@@ -81,3 +81,3 @@
+     a, s = run(days, codes, want_series)
+-    if a.empty: raise SystemExit("no auction rows")
++    if a.empty and s.empty: raise SystemExit("no auction rows")
+     if "err" in a: print("errors:", a.err.notna().sum(), a[a.err.notna()].head().to_dict("records"), flush=True)
+@@ -85,4 +85,9 @@
+     pref = os.environ.get("OUT_PREFIX", "")
+-    for ym, g in a.groupby(a.date.str[:7].str.replace("-", "")):
+-        out.append(upsert(TAG, f"{pref}auc_{ym}.parquet", g, ["date", "code"]))
++    if a.empty:
++        # 9:30 主跑时 TDX opening_match_history 的当日正式撮合可能尚未入库
++        # （2026-12-11 午间实测 recs=0）；先存竞价过程快照，正式撮合由 16:30 补跑补齐
++        print("WARN no auction rows, series only", flush=True)
++    else:
++        for ym, g in a.groupby(a.date.str[:7].str.replace("-", "")):
++            out.append(upsert(TAG, f"{pref}auc_{ym}.parquet", g, ["date", "code"]))
+     if not s.empty:
+@@ -91 +96,2 @@
+     publish(TAG, out, "主板 09:25 正式撮合 + 竞价过程快照（含未匹配量）")
++
+CALL get-release angle1597 ashare-data auction status=200 exit=0
+release_tag auction assets_total 1001
+release_asset aucseries_202612.parquet size 1195438 created_at 2026-12-10T19:08:29Z updated_at 2026-12-10T19:08:30Z
+release_asset auc_202612.parquet size 56710 created_at 2026-12-10T19:08:29Z updated_at 2026-12-10T19:08:30Z
+note: helper has no logs subcommand; exact stderr/exit line in Actions log = unverified
