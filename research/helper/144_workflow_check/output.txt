@@ -1,0 +1,21 @@
+== .github/workflows/auction-0930.yml status=200 sha=d49530453a9301b7b3bb9e757d19c02f8bebf9c9
+ name: auction-0930
+ crons(UTC): ['30 1 * * 1-5']
+ workflow_dispatch: True
+ dispatch_inputs: none
+ timeout: ['15']
+ python_steps: ['run: python research/helper/02_auction-0930/collect_auction_0930.py --out research/data/auction']
+== .github/workflows/crawl-auction.yml status=200 sha=79f58e6e6cdad8a2d73d44ee1f47d0f2ae35c80f
+ name: crawl-auction
+ crons(UTC): ['30 1 * * 1-5', '30 8 * * 1-5']
+ workflow_dispatch: True
+ dispatch_inputs: ['date', 'force', 'limit']
+ timeout: ['120']
+ python_steps: ['- run: cd crawl && python auction.py']
+== list-runs status=200 total=17 returned=5
+ crawl-auction event=workflow_dispatch status=completed conclusion=failure created=2026-12-11T05:35:21Z id=48721798911
+ fetch-daily event=schedule status=completed conclusion=success created=2026-12-11T03:45:47Z id=48708210159
+ realtime-akshare-test event=workflow_dispatch status=completed conclusion=failure created=2026-12-10T22:51:55Z id=48666700417
+ crawl-draft-test event=workflow_dispatch status=completed conclusion=success created=2026-12-10T21:10:55Z id=48648414379
+ backfill-ann event=workflow_dispatch status=completed conclusion=cancelled created=2026-12-10T19:09:17Z id=48624723278
+auction-0930 in latest returned: False
