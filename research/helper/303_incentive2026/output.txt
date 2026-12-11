@@ -1,0 +1,113 @@
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446/3446
+INPUT_SHA256 /home/hatch/workspace/18w-work/data/cache_full5_v2.npz d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605
+INPUT_SHA256 /home/hatch/workspace/18w-work/bs_aligned_v2.npz 9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf
+WINDOW 2021-01-04..2026-11-30 s0=63 e0=1493
+BENCH_OC elig_mean=2860.7 elig41_mean=2860.7
+BENCH ew gross s0..e0 incl=1.3427 mdd=-0.3052 (41/251 report 1.3427)
+ANN files=71 ann_raw_202101.parquet..ann_raw_202611.parquet columns=['art_code', 'code', 'name', 'title', 'type_name', 'type_code', 'notice_date', 'display_time', 'ei_time', 'source']
+MISSING_FIELDS none_of_these_are_columns=['行权价', '授予价', '授予数量', '授予比例', '占总股本', '考核目标', '业绩条件', '解锁', '行权期', '激励对象', '限制性股票', '股票期权', '折价', 'content', '正文']
+ANN_RAW rows=2235859
+FUNNEL type股权激励计划+title草案=4813
+FUNNEL excl员工持股=4025
+TITLE_KEYWORD 限制性股票 n=2845 (title text only, not a structured field; not used for stratification)
+TITLE_KEYWORD 股票期权 n=1505 (title text only, not a structured field; not used for stratification)
+TITLE_KEYWORD 摘要 n=2006 (title text only, not a structured field; not used for stratification)
+BUCKETS pre/intra/post/unknown={'pre': 42, 'intra': 46, 'post': 3937, 'unknown': 0}
+FUNNEL dedup(code6,signal_date)=1946
+EVENTS n=1874 distinct_codes=1105 weeks=294 buyable=1848 not_buyable=26 skips={'prev_lt3_or_missing': 49, 'st_pit_tminus1': 15, 'incomplete_window20': 8}
+EVENT_YEARS {2021: 493, 2022: 428, 2023: 297, 2024: 222, 2025: 217, 2026: 217}
+EVENT_BUCKETS {'intra': 19, 'post': 1836, 'pre': 19}
+EVENTS2026 n=217 codes=205 weeks=43 buyable=213 not_buyable=4 entry=2026-01-05..2026-11-09
+EVENTS2125 n=1657 codes=1029 weeks=251 buyable=1635 entry=2021-01-04..2025-12-31
+BENCH2026 ew gross 2026-01-05..2026-11-30 =0.8447 mdd=-0.2959 ndays=219
+FUNNEL2026 h=20 events=217 buyable=213 computable=213 truncated_buyable_no_exit=0
+FUNNEL2125 h=20 events=1657 buyable=1635 computable=1633 truncated_buyable_no_exit=2
+DEOVERLAP_SAMESTOCK_FULL h=20 kept=1759 dropped=87
+OVERLAP2026 h=20 computable2026=213 active_per_day2026 mean=20.37 median=20 p90=34 max=45
+ALL2026 h=20 n=213 weeks=43 codes=202 entry=2026-01-05..2026-11-09 ret_mean=0.004301 ret_median=-0.013710 bench_mean=-0.026877 exc_mean=0.031178 exc_median=0.005068 exc_win=0.5399 exc_p10=-0.114831 exc_p90=0.209130 t_event_iid=2.615 exc_mean_weekly=0.048405 t_week_iid=2.891 placebo_mean=-0.019712 diff_vs_placebo_weekly=0.051055 t_week_vs_placebo=2.798
+ALL2026 h=20 exc_net_mean cost0.25/0.5/1%=0.028678/0.026178/0.021178
+ALL2125 h=20 n=1633 weeks=251 codes=1018 entry=2021-01-04..2025-12-31 ret_mean=0.020365 ret_median=0.003036 bench_mean=0.010162 exc_mean=0.010203 exc_median=-0.008256 exc_win=0.4654 exc_p10=-0.117217 exc_p90=0.145650 t_event_iid=3.017 exc_mean_weekly=0.010054 t_week_iid=2.800 placebo_mean=0.004162 diff_vs_placebo_weekly=0.015325 t_week_vs_placebo=3.086
+ALL2125 h=20 exc_net_mean cost0.25/0.5/1%=0.007703/0.005203/0.000203
+DEDUP2026 h=20 n=210 weeks=43 codes=202 entry=2026-01-05..2026-11-09 ret_mean=0.006272 ret_median=-0.012202 bench_mean=-0.026483 exc_mean=0.032755 exc_median=0.005254 exc_win=0.5429 exc_p10=-0.110118 exc_p90=0.210219 t_event_iid=2.722 exc_mean_weekly=0.048606 t_week_iid=2.915 placebo_mean=-0.024085 diff_vs_placebo_weekly=0.053924 t_week_vs_placebo=3.102
+DEDUP2026 h=20 exc_net_mean cost0.25/0.5/1%=0.030255/0.027755/0.022755
+DEDUP2125 h=20 n=1549 weeks=251 codes=1018 entry=2021-01-04..2025-12-31 ret_mean=0.021390 ret_median=0.003874 bench_mean=0.009930 exc_mean=0.011460 exc_median=-0.007160 exc_win=0.4693 exc_p10=-0.117110 exc_p90=0.146360 t_event_iid=3.295 exc_mean_weekly=0.011680 t_week_iid=3.112 placebo_mean=0.003892 diff_vs_placebo_weekly=0.016296 t_week_vs_placebo=3.145
+DEDUP2125 h=20 exc_net_mean cost0.25/0.5/1%=0.008960/0.006460/0.001460
+DEDUP2026ONLY_SENS h=20 n=210 weeks=43 codes=202 entry=2026-01-05..2026-11-09 ret_mean=0.006272 ret_median=-0.012202 bench_mean=-0.026483 exc_mean=0.032755 exc_median=0.005254 exc_win=0.5429 exc_p10=-0.110118 exc_p90=0.210219 t_event_iid=2.722 exc_mean_weekly=0.048606 t_week_iid=2.915 placebo_mean=-0.024085 diff_vs_placebo_weekly=0.053924 t_week_vs_placebo=3.102
+DEDUP2026ONLY_SENS h=20 exc_net_mean cost0.25/0.5/1%=0.030255/0.027755/0.022755
+GLOBAL2026_FROMSPLIT h=20 n=9 weeks=9 codes=9 entry=2026-02-03..2026-10-29 ret_mean=0.122513 ret_median=0.004924 bench_mean=-0.027804 exc_mean=0.150317 exc_median=-0.012552 exc_win=0.4444 exc_p10=-0.068029 exc_p90=0.695217 t_event_iid=1.347 exc_mean_weekly=0.150317 t_week_iid=1.347 placebo_mean=-0.079177 diff_vs_placebo_weekly=0.201691 t_week_vs_placebo=2.085
+GLOBAL2026_FROMSPLIT h=20 exc_net_mean cost0.25/0.5/1%=0.147817/0.145317/0.140317
+GLOBAL2125_FROMSPLIT h=20 n=57 weeks=57 codes=56 entry=2021-01-04..2025-12-31 ret_mean=0.031579 ret_median=0.011872 bench_mean=0.011669 exc_mean=0.019910 exc_median=0.008035 exc_win=0.5614 exc_p10=-0.108165 exc_p90=0.152602 t_event_iid=1.177 exc_mean_weekly=0.019910 t_week_iid=1.177 placebo_mean=0.012351 diff_vs_placebo_weekly=0.019228 t_week_vs_placebo=0.776
+GLOBAL2125_FROMSPLIT h=20 exc_net_mean cost0.25/0.5/1%=0.017410/0.014910/0.009910
+GLOBAL2026ONLY_SENS h=20 n=10 weeks=10 codes=10 entry=2026-01-05..2026-10-29 ret_mean=0.115158 ret_median=0.005054 bench_mean=-0.020572 exc_mean=0.135730 exc_median=-0.004053 exc_win=0.5000 exc_p10=-0.066656 exc_p90=0.683190 t_event_iid=1.346 exc_mean_weekly=0.135730 t_week_iid=1.346 placebo_mean=-0.073810 diff_vs_placebo_weekly=0.188968 t_week_vs_placebo=2.160
+GLOBAL2026ONLY_SENS h=20 exc_net_mean cost0.25/0.5/1%=0.133230/0.130730/0.125730
+DIFF_DEDUP h=20 exc_mean_2026_minus_2125=0.021295 welch_t_event_iid=1.700 welch_t_weekly_iid=2.160 weekly_mean_diff=0.036926
+DEDUP_YEARLY h=20 (mean,median,n)={2021: (0.017295, -0.009992, 446), 2022: (0.00147, -0.010982, 397), 2023: (-0.000904, -0.005342, 283), 2024: (0.016133, 0.011755, 212), 2025: (0.029811, -0.015438, 211), 2026: (0.032755, 0.005254, 210)}
+DEDUP_BASKET2026 hold20 cost=0.0025 term_p10=1.6057 term_median=2.6829 term_p90=3.7987 maxdd_median=-0.2340 trades_median=10 trade_exc_net_mean_median=0.154994
+DEDUP_BASKET2026 hold20 cost=0.005 term_p10=1.5672 term_median=2.6212 term_p90=3.7140 maxdd_median=-0.2384 trades_median=10 trade_exc_net_mean_median=0.152494
+DEDUP_BASKET2026 hold20 cost=0.01 term_p10=1.4925 term_median=2.5017 term_p90=3.5496 maxdd_median=-0.2471 trades_median=10 trade_exc_net_mean_median=0.147494
+DEDUP_BASKET2125 hold20 cost=0.0025 term_p10=1.3927 term_median=2.3660 term_p90=5.2895 maxdd_median=-0.4104 trades_median=57 trade_exc_net_mean_median=0.008775
+DEDUP_BASKET2125 hold20 cost=0.005 term_p10=1.2075 term_median=2.0543 term_p90=4.6009 maxdd_median=-0.4251 trades_median=57 trade_exc_net_mean_median=0.006275
+DEDUP_BASKET2125 hold20 cost=0.01 term_p10=0.9066 term_median=1.5471 term_p90=3.4774 maxdd_median=-0.4579 trades_median=57 trade_exc_net_mean_median=0.001275
+FUNNEL2026 h=60 events=217 buyable=213 computable=158 truncated_buyable_no_exit=55
+FUNNEL2125 h=60 events=1657 buyable=1635 computable=1635 truncated_buyable_no_exit=0
+DEOVERLAP_SAMESTOCK_FULL h=60 kept=1655 dropped=138
+OVERLAP2026 h=60 computable2026=158 active_per_day2026 mean=43.93 median=52 p90=63 max=74
+ALL2026 h=60 n=158 weeks=34 codes=152 entry=2026-01-05..2026-09-07 ret_mean=-0.016858 ret_median=-0.070109 bench_mean=-0.068269 exc_mean=0.051411 exc_median=-0.000420 exc_win=0.4937 exc_p10=-0.190359 exc_p90=0.313429 t_event_iid=2.322 exc_mean_weekly=0.047127 t_week_iid=1.752 placebo_mean=-0.076245 diff_vs_placebo_weekly=0.088433 t_week_vs_placebo=2.563
+ALL2026 h=60 exc_net_mean cost0.25/0.5/1%=0.048911/0.046411/0.041411
+ALL2125 h=60 n=1635 weeks=251 codes=1019 entry=2021-01-04..2025-12-31 ret_mean=0.060443 ret_median=0.010856 bench_mean=0.032712 exc_mean=0.027731 exc_median=-0.015532 exc_win=0.4569 exc_p10=-0.197484 exc_p90=0.285475 t_event_iid=3.425 exc_mean_weekly=0.024203 t_week_iid=3.798 placebo_mean=0.030606 diff_vs_placebo_weekly=0.023032 t_week_vs_placebo=2.556
+ALL2125 h=60 exc_net_mean cost0.25/0.5/1%=0.025231/0.022731/0.017731
+DEDUP2026 h=60 n=155 weeks=34 codes=151 entry=2026-01-05..2026-09-07 ret_mean=-0.013841 ret_median=-0.069095 bench_mean=-0.068081 exc_mean=0.054240 exc_median=-0.000037 exc_win=0.4968 exc_p10=-0.187028 exc_p90=0.332228 t_event_iid=2.421 exc_mean_weekly=0.051238 t_week_iid=1.847 placebo_mean=-0.075113 diff_vs_placebo_weekly=0.091113 t_week_vs_placebo=2.636
+DEDUP2026 h=60 exc_net_mean cost0.25/0.5/1%=0.051740/0.049240/0.044240
+DEDUP2125 h=60 n=1500 weeks=249 codes=1019 entry=2021-01-04..2025-12-31 ret_mean=0.061227 ret_median=0.012103 bench_mean=0.034496 exc_mean=0.026731 exc_median=-0.015487 exc_win=0.4560 exc_p10=-0.197790 exc_p90=0.286918 t_event_iid=3.148 exc_mean_weekly=0.022869 t_week_iid=3.490 placebo_mean=0.032941 diff_vs_placebo_weekly=0.019313 t_week_vs_placebo=2.029
+DEDUP2125 h=60 exc_net_mean cost0.25/0.5/1%=0.024231/0.021731/0.016731
+DEDUP2026ONLY_SENS h=60 n=156 weeks=34 codes=152 entry=2026-01-05..2026-09-07 ret_mean=-0.014929 ret_median=-0.070109 bench_mean=-0.067926 exc_mean=0.052998 exc_median=-0.000420 exc_win=0.4936 exc_p10=-0.186886 exc_p90=0.325962 t_event_iid=2.377 exc_mean_weekly=0.048014 t_week_iid=1.801 placebo_mean=-0.074878 diff_vs_placebo_weekly=0.088773 t_week_vs_placebo=2.587
+DEDUP2026ONLY_SENS h=60 exc_net_mean cost0.25/0.5/1%=0.050498/0.047998/0.042998
+GLOBAL2026_FROMSPLIT h=60 n=3 weeks=3 codes=3 entry=2026-01-26..2026-08-03 ret_mean=0.088283 ret_median=-0.013025 bench_mean=-0.074615 exc_mean=0.162898 exc_median=0.140650 exc_win=0.6667 exc_p10=-0.000028 exc_p90=0.334723 t_event_iid=1.343 exc_mean_weekly=0.162898 t_week_iid=1.343 placebo_mean=0.026711 diff_vs_placebo_weekly=0.061572 t_week_vs_placebo=0.213
+GLOBAL2026_FROMSPLIT h=60 exc_net_mean cost0.25/0.5/1%=0.160398/0.157898/0.152898
+GLOBAL2125_FROMSPLIT h=60 n=20 weeks=20 codes=20 entry=2021-01-04..2025-10-29 ret_mean=0.063851 ret_median=0.000789 bench_mean=0.030199 exc_mean=0.033652 exc_median=-0.019338 exc_win=0.4500 exc_p10=-0.206084 exc_p90=0.417473 t_event_iid=0.602 exc_mean_weekly=0.033652 t_week_iid=0.602 placebo_mean=-0.043565 diff_vs_placebo_weekly=0.107416 t_week_vs_placebo=1.715
+GLOBAL2125_FROMSPLIT h=60 exc_net_mean cost0.25/0.5/1%=0.031152/0.028652/0.023652
+GLOBAL2026ONLY_SENS h=60 n=3 weeks=3 codes=3 entry=2026-01-05..2026-07-13 ret_mean=0.146639 ret_median=0.151092 bench_mean=-0.016606 exc_mean=0.163245 exc_median=0.112392 exc_win=1.0000 exc_p10=0.088648 exc_p90=0.258183 t_event_iid=2.464 exc_mean_weekly=0.163245 t_week_iid=2.464 placebo_mean=-0.272440 diff_vs_placebo_weekly=0.419079 t_week_vs_placebo=5.309
+GLOBAL2026ONLY_SENS h=60 exc_net_mean cost0.25/0.5/1%=0.160745/0.158245/0.153245
+DIFF_DEDUP h=60 exc_mean_2026_minus_2125=0.027509 welch_t_event_iid=1.148 welch_t_weekly_iid=0.995 weekly_mean_diff=0.028370
+DEDUP_YEARLY h=60 (mean,median,n)={2021: (0.028541, -0.032611, 434), 2022: (0.030929, -0.00958, 378), 2023: (0.004037, -0.011342, 272), 2024: (0.025573, 0.005004, 208), 2025: (0.046162, -0.019974, 208), 2026: (0.05424, -3.7e-05, 155)}
+DEDUP_BASKET2026 hold60 cost=0.0025 term_p10=1.1576 term_median=1.4659 term_p90=2.0669 maxdd_median=0.0000 trades_median=3 trade_exc_net_mean_median=0.153212
+DEDUP_BASKET2026 hold60 cost=0.005 term_p10=1.1493 term_median=1.4562 term_p90=2.0546 maxdd_median=0.0000 trades_median=3 trade_exc_net_mean_median=0.150712
+DEDUP_BASKET2026 hold60 cost=0.01 term_p10=1.1328 term_median=1.4370 term_p90=2.0301 maxdd_median=0.0000 trades_median=3 trade_exc_net_mean_median=0.145712
+DEDUP_BASKET2125 hold60 cost=0.0025 term_p10=1.1995 term_median=1.5362 term_p90=2.3289 maxdd_median=-0.5321 trades_median=20 trade_exc_net_mean_median=0.012718
+DEDUP_BASKET2125 hold60 cost=0.005 term_p10=1.1404 term_median=1.4615 term_p90=2.2178 maxdd_median=-0.5430 trades_median=20 trade_exc_net_mean_median=0.010218
+DEDUP_BASKET2125 hold60 cost=0.01 term_p10=1.0304 term_median=1.3222 term_p90=2.0103 maxdd_median=-0.5642 trades_median=20 trade_exc_net_mean_median=0.005218
+FUNNEL2026 h=120 events=217 buyable=213 computable=92 truncated_buyable_no_exit=121
+FUNNEL2125 h=120 events=1657 buyable=1635 computable=1633 truncated_buyable_no_exit=2
+DEOVERLAP_SAMESTOCK_FULL h=120 kept=1529 dropped=196
+OVERLAP2026 h=120 computable2026=92 active_per_day2026 mean=50.68 median=51 p90=87 max=92
+ALL2026 h=120 n=92 weeks=21 codes=89 entry=2026-01-05..2026-06-11 ret_mean=-0.030354 ret_median=-0.149573 bench_mean=-0.131166 exc_mean=0.100812 exc_median=-0.005580 exc_win=0.4674 exc_p10=-0.211141 exc_p90=0.442118 t_event_iid=2.334 exc_mean_weekly=0.076226 t_week_iid=1.271 placebo_mean=-0.186259 diff_vs_placebo_weekly=0.134861 t_week_vs_placebo=1.982
+ALL2026 h=120 exc_net_mean cost0.25/0.5/1%=0.098312/0.095812/0.090812
+ALL2125 h=120 n=1633 weeks=251 codes=1019 entry=2021-01-04..2025-12-31 ret_mean=0.079585 ret_median=0.002890 bench_mean=0.052171 exc_mean=0.027414 exc_median=-0.045488 exc_win=0.4305 exc_p10=-0.285997 exc_p90=0.366739 t_event_iid=2.421 exc_mean_weekly=0.037201 t_week_iid=2.650 placebo_mean=0.063660 diff_vs_placebo_weekly=0.029383 t_week_vs_placebo=1.732
+ALL2125 h=120 exc_net_mean cost0.25/0.5/1%=0.024914/0.022414/0.017414
+DEDUP2026 h=120 n=88 weeks=21 codes=88 entry=2026-01-05..2026-06-11 ret_mean=-0.019422 ret_median=-0.144697 bench_mean=-0.129879 exc_mean=0.110457 exc_median=-0.002469 exc_win=0.4773 exc_p10=-0.203966 exc_p90=0.444231 t_event_iid=2.466 exc_mean_weekly=0.085069 t_week_iid=1.422 placebo_mean=-0.185998 diff_vs_placebo_weekly=0.137765 t_week_vs_placebo=2.022
+DEDUP2026 h=120 exc_net_mean cost0.25/0.5/1%=0.107957/0.105457/0.100457
+DEDUP2125 h=120 n=1441 weeks=249 codes=1019 entry=2021-01-04..2025-12-31 ret_mean=0.082513 ret_median=0.004298 bench_mean=0.054777 exc_mean=0.027736 exc_median=-0.046957 exc_win=0.4289 exc_p10=-0.284530 exc_p90=0.360225 t_event_iid=2.239 exc_mean_weekly=0.036637 t_week_iid=2.538 placebo_mean=0.066530 diff_vs_placebo_weekly=0.027220 t_week_vs_placebo=1.517
+DEDUP2125 h=120 exc_net_mean cost0.25/0.5/1%=0.025236/0.022736/0.017736
+DEDUP2026ONLY_SENS h=120 n=89 weeks=21 codes=89 entry=2026-01-05..2026-06-11 ret_mean=-0.021281 ret_median=-0.146536 bench_mean=-0.129421 exc_mean=0.108140 exc_median=-0.002791 exc_win=0.4719 exc_p10=-0.202770 exc_p90=0.443960 t_event_iid=2.439 exc_mean_weekly=0.081879 t_week_iid=1.377 placebo_mean=-0.187571 diff_vs_placebo_weekly=0.137506 t_week_vs_placebo=2.018
+DEDUP2026ONLY_SENS h=120 exc_net_mean cost0.25/0.5/1%=0.105640/0.103140/0.098140
+GLOBAL2026_FROMSPLIT h=120 n=1 weeks=1 codes=1 entry=2026-01-13..2026-01-13 ret_mean=0.058379 ret_median=0.058379 bench_mean=-0.135483 exc_mean=0.193862 exc_median=0.193862 exc_win=1.0000 exc_p10=0.193862 exc_p90=0.193862 t_event_iid=nan exc_mean_weekly=0.193862 t_week_iid=nan placebo_mean=-0.211429 diff_vs_placebo_weekly=0.269808 t_week_vs_placebo=nan
+GLOBAL2026_FROMSPLIT h=120 exc_net_mean cost0.25/0.5/1%=0.191362/0.188862/0.183862
+GLOBAL2125_FROMSPLIT h=120 n=10 weeks=10 codes=10 entry=2021-01-04..2025-07-11 ret_mean=0.250999 ret_median=0.129424 bench_mean=0.060569 exc_mean=0.190430 exc_median=0.122856 exc_win=0.6000 exc_p10=-0.216369 exc_p90=0.688264 t_event_iid=1.658 exc_mean_weekly=0.190430 t_week_iid=1.658 placebo_mean=0.007738 diff_vs_placebo_weekly=0.243262 t_week_vs_placebo=1.791
+GLOBAL2125_FROMSPLIT h=120 exc_net_mean cost0.25/0.5/1%=0.187930/0.185430/0.180430
+GLOBAL2026ONLY_SENS h=120 n=1 weeks=1 codes=1 entry=2026-01-05..2026-01-05 ret_mean=0.955778 ret_median=0.955778 bench_mean=-0.066348 exc_mean=1.022125 exc_median=1.022125 exc_win=1.0000 exc_p10=1.022125 exc_p90=1.022125 t_event_iid=nan exc_mean_weekly=1.022125 t_week_iid=nan placebo_mean=-0.241206 diff_vs_placebo_weekly=1.196984 t_week_vs_placebo=nan
+GLOBAL2026ONLY_SENS h=120 exc_net_mean cost0.25/0.5/1%=1.019625/1.017125/1.012125
+DIFF_DEDUP h=120 exc_mean_2026_minus_2125=0.082721 welch_t_event_iid=1.780 welch_t_weekly_iid=0.787 weekly_mean_diff=0.048432
+DEDUP_YEARLY h=120 (mean,median,n)={2021: (0.016907, -0.089977, 426), 2022: (0.031296, -0.046138, 352), 2023: (-0.008326, -0.030251, 260), 2024: (0.014096, -0.03906, 204), 2025: (0.10572, -0.01186, 199), 2026: (0.110457, -0.002469, 88)}
+DEDUP_BASKET2026 hold120 cost=0.0025 term_p10=1.1770 term_median=2.7123 term_p90=3.4859 maxdd_median=0.0000 trades_median=1 trade_exc_net_mean_median=1.778633
+DEDUP_BASKET2026 hold120 cost=0.005 term_p10=1.1745 term_median=2.7098 term_p90=3.4834 maxdd_median=0.0000 trades_median=1 trade_exc_net_mean_median=1.776133
+DEDUP_BASKET2026 hold120 cost=0.01 term_p10=1.1695 term_median=2.7048 term_p90=3.4784 maxdd_median=0.0000 trades_median=1 trade_exc_net_mean_median=1.771133
+DEDUP_BASKET2125 hold120 cost=0.0025 term_p10=2.2615 term_median=3.9806 term_p90=7.0396 maxdd_median=-0.2562 trades_median=10 trade_exc_net_mean_median=0.128284
+DEDUP_BASKET2125 hold120 cost=0.005 term_p10=2.2087 term_median=3.8922 term_p90=6.8939 maxdd_median=-0.2587 trades_median=10 trade_exc_net_mean_median=0.125784
+DEDUP_BASKET2125 hold120 cost=0.01 term_p10=2.1064 term_median=3.7207 term_p90=6.6106 maxdd_median=-0.2637 trades_median=10 trade_exc_net_mean_median=0.120784
+REPLICATION_CHECK vs279 DEDUP yearly means: h20 2026=0.032755(n210) h60 0.05424(n155) h120 0.110457(n88); compare DEDUP_YEARLY above
+NOTE primary=full-timeline same-stock deoverlap then split by entry year; 2026-only deoverlap/global are sensitivities
+NOTE weekly/event t iid; cross-stock calendar overlap remains (OVERLAP2026), so t optimistic esp. h60/120; global disjoint n tiny
+NOTE 2026 h60/h120 computable entries truncated by panel end 2026-12-08 (exit must exist): entry ranges printed per group; late-2026 entries excluded, selection effect
+NOTE exit missing close dropped without deferral; basket sequential single-stock random pick within group, 30 seeds, not EW portfolio
+TRIALS: 3 fixed horizons x (all/dedup/global x 2026 vs 2021-25 + 2 sensitivities) predeclared, no parameter search
+DONE 303
