@@ -1,0 +1,93 @@
+/home/hatch/workspace/18w-work/data/cache_full5_v2.npz sha256=d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605
+/home/hatch/workspace/18w-work/bs_aligned_v2.npz sha256=9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf
+panel T=1500 N=3446 cells=5169000 days 2020-09-28..2026-12-08 syms_match=True days_match=True
+
+==1 缺失率==
+never_valid_stocks=75 pre_cells=190259 interior_cells=4734838 post_cells=131403
+O: miss=442347 (8.558%) pre_miss=190259 interior_miss=8185 (0.173% of interior) post_miss=131403 validC_but_miss=0
+C: miss=442347 (8.558%) pre_miss=190259 interior_miss=8185 (0.173% of interior) post_miss=131403 validC_but_miss=0
+H: miss=442347 (8.558%) pre_miss=190259 interior_miss=8185 (0.173% of interior) post_miss=131403 validC_but_miss=0
+L: miss=442347 (8.558%) pre_miss=190259 interior_miss=8185 (0.173% of interior) post_miss=131403 validC_but_miss=0
+V: miss=445455 (8.618%) pre_miss=190259 interior_miss=11293 (0.239% of interior) post_miss=131403 validC_but_miss=3108
+amt: miss=442122 (8.553%) pre_miss=188394 interior_miss=9877 (0.209% of interior) post_miss=131351 validC_but_miss=3123
+close_bs: miss=431279 (8.344%) pre_miss=188068 interior_miss=0 (0.000% of interior) post_miss=130711 validC_but_miss=0
+isST: bool无缺失概念 True=202897 (3.925%) True&pre=2131 True&post=0 True&Cmiss_interior=3083
+interior_C_gap_runs=1618 cells=8185 len1=770 2-5=409 6-20=377 21-60=61 >60=1 max=125
+OHLC逻辑: H<max(O,C)-tol=0 L>min(O,C)+tol=0 H<L=0 C<=0=0 V<0=0 V==0&Cvalid=538 V>0&Cmiss_interior=0
+C_vs_close_bs both=4726653 diff>0.011=505320 (10.6909%) diff>1%rel=505320 max_rel=4178.26%
+
+==2 异常跳变 (相邻行收益)==
+|ret|>9.5%: up=83234 down=29236 total=112470 (2.3820% of consec 4721664)
+|ret|>10.5%: up=78 down=183 total=261 (0.0055% of consec 4721664)
+|ret|>11.0%: up=44 down=143 total=187 (0.0040% of consec 4721664)
+|ret|>15.0%: up=14 down=30 total=44 (0.0009% of consec 4721664)
+|ret|>20.0%: up=8 down=4 total=12 (0.0003% of consec 4721664)
+|ret|>30.0%: up=6 down=0 total=6 (0.0001% of consec 4721664)
+abnormal>10.5% 分层: isST[t-1]=4 非ST=257 age<=10=99 age>10&非ST=158 V==0=0 V缺失=0
+  2020: consec=185560 ab>10.5%=0 (0.0000%) 非ST&age>10=0
+  2021: consec=747789 ab>10.5%=25 (0.0033%) 非ST&age>10=25
+  2022: consec=759909 ab>10.5%=31 (0.0041%) 非ST&age>10=31
+  2023: consec=770188 ab>10.5%=54 (0.0070%) 非ST&age>10=19
+  2024: consec=770050 ab>10.5%=53 (0.0069%) 非ST&age>10=33
+  2025: consec=770878 ab>10.5%=37 (0.0048%) 非ST&age>10=18
+  2026: consec=717290 ab>10.5%=61 (0.0085%) 非ST&age>10=32
+ST股 |ret|>5.5%: 1604 / ST consec 196913 (0.815%) 其中>10.5%=4
+开盘跳空 |O/prevC-1|>10.5%: 35 up=10 down=25 非ST&age>10=22
+--跨停牌缺口复牌首日收益--
+resumptions=1618 |ret|>10.5%=42 (2.596%) >20%=18 gap中位=2 gap>20占比=3.83%
+
+==3 退市股末日/冻结段==
+last_valid<面板末日股票=179 last<=2026-11-27前20行以上(last<T-21)=176
+  last_valid年份 2020: 1
+  last_valid年份 2021: 19
+  last_valid年份 2022: 35
+  last_valid年份 2023: 34
+  last_valid年份 2024: 46
+  last_valid年份 2025: 24
+  last_valid年份 2026: 20
+ended: n=179 frozen_tail>=2=85 (47.5%) >=5=72 >=20=59 max=161
+still_valid_at_end: n=3192 frozen_tail>=2=28 (0.9%) >=5=2 >=20=1 max=42
+interior同价冻结段>=5日: runs=320 cells=4345 其中全段V缺失/0=2
+ended股末日收益: 中位=0.00% <=-9.5%=8/179 ==0=85
+
+==4 ST翻转与停牌关系==
+flip=874 翻转日C缺失=33 (3.8%) 翻转日interior缺失=6 pre/post=27 翻转日|ret|>10.5%=0
+戴帽on=400 翻转日C缺失=4 (1.0%) 翻转日interior缺失=4 pre/post=0 翻转日|ret|>10.5%=0
+摘帽off=474 翻转日C缺失=29 (6.1%) 翻转日interior缺失=2 pre/post=27 翻转日|ret|>10.5%=0
+  2020: isST占比=6.19% flips=4
+  2021: isST占比=5.17% flips=163
+  2022: isST占比=3.90% flips=130
+  2023: isST占比=3.15% flips=119
+  2024: isST占比=3.05% flips=142
+  2025: isST占比=3.48% flips=148
+  2026: isST占比=4.23% flips=168
+翻转时无交易/前一有效日非t-1: 577/874 (66.0%) 翻转后首个有效价vs翻转前末价 |ret|>10.5%=40/834
+
+==5 W4近似重构污染估计==
+pool(rp60<=0.5)=12883 pool中O缺失=19 O在带内信号=242 (392/417正式247, 本重构近似)
+信号=242 exit(t+1C)缺失=0 事件毛均值=1.398% 中位=0.733% n=242
+t-1ret>10.5%(疑假涨停/复权跳变): 0/242 (0.00%) 剔除后毛均值=1.398% (差+0.000pp) 该组毛均值=nan%
+t-1ret>11%: 0/242 (0.00%) 剔除后毛均值=1.398% (差+0.000pp) 该组毛均值=nan%
+age(t-1)<=10(次新): 0/242 (0.00%) 剔除后毛均值=1.398% (差+0.000pp) 该组毛均值=nan%
+ST翻转[t-5,t+1]内: 1/242 (0.41%) 剔除后毛均值=1.422% (差+0.024pp) 该组毛均值=-4.472%
+t日V缺失/0: 0/242 (0.00%) 剔除后毛均值=1.398% (差+0.000pp) 该组毛均值=nan%
+t+1跌停近似(ret<=-9.5%,退出受阻): 8/242 (3.31%) 剔除后毛均值=1.572% (差+0.174pp) 该组毛均值=-3.691%
+t..t+1有C缺失: 0/242 (0.00%) 剔除后毛均值=1.398% (差+0.000pp) 该组毛均值=nan%
+信号股最终ended(last<T-21): 7/242 (2.89%) 剔除后毛均值=1.284% (差-0.114pp) 该组毛均值=5.213%
+任一污染标记(假涨停/次新/ST翻转/V异常): 1/242 (0.41%) 剔除后毛均值=1.422%
+
+==6 补充样本==
+never_valid示例=['sh600001', 'sh600002', 'sh600005', 'sh600069', 'sh600074', 'sh600087', 'sh600102', 'sh600175', 'sh600205', 'sh600240'] 前缀计数 sh=35 sz=40 全缺失cells=112500
+ab例 2026-09-18 sh601091 ret=177.74% Cprev=10.80 C=30.00 isSTprev=False age=2
+ab例 2023-10-25 sh603273 ret=81.37% Cprev=18.20 C=33.01 isSTprev=False age=3
+ab例 2025-06-25 sh603400 ret=57.84% Cprev=29.34 C=46.32 isSTprev=False age=4
+ab例 2023-10-26 sh603273 ret=50.71% Cprev=33.01 C=49.75 isSTprev=False age=4
+ab例 2023-06-02 sz001373 ret=34.51% Cprev=46.05 C=61.94 isSTprev=False age=2
+ab例 2024-07-04 sh603350 ret=32.31% Cprev=41.19 C=54.50 isSTprev=False age=2
+ab例 2026-09-21 sh601091 ret=25.73% Cprev=30.00 C=37.72 isSTprev=False age=3
+ab例 2024-02-05 sh603082 ret=-25.51% Cprev=39.08 C=29.11 isSTprev=False age=5
+ab例 2024-10-17 sz001279 ret=-23.72% Cprev=90.40 C=68.96 isSTprev=False age=5
+ab例 2026-07-01 sz001399 ret=21.22% Cprev=38.18 C=46.28 isSTprev=False age=4
+ST翻转距前一有效日间隔(行): 0=325 1=445 2-5=4 6-20=36 >20=64 无前价=13
+close_bs在C interior缺失处有值=8185 (疑停牌填充) close_bs在pre区有值=2191
+DONE
