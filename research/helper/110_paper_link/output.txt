@@ -1,0 +1,68 @@
+ITEM110 gate check: link best of 103-109 into #63 daily paper tracking?
+INCUMBENT 63 incumbent cold D+gate lag1 8-slot: terminal_0.5%=2.535 dd=-0.216 weekly_t_vs_ew=1.11 segments=[1.175, 2.247] breakeven=0.0165
+GATES G1 tradable | G2 terminal>=2 | G3 both seg>1 | G4 dd>=-25% | G5 weekly t>=2 | G6 rolling OOS | G7 breakeven>=1.5% | G8 incremental vs #63
+
+#103 announce_buy merged hold5 [falsified] n=5227 trades/303 weeks
+  terminal 0.25/0.5/1% = 0.0185/0.0103/0.0032 p10=0.0041 p90=0.0743 dd=-0.9921 segments=[-0.0071, -0.0178] weekly_t=-5.42 breakeven=-0.0066
+  PASS ['G1_tradable']
+  FAIL ['G2_terminal>=2', 'G3_both_segments>1', 'G4_dd>=-25%', 'G5_weekly_t>=2', 'G6_rolling_oos', 'G7_breakeven>=1.5%', 'G8_incremental_vs_63']
+  NA   []
+  eligible_for_63=False  source=103_announce_buy/report.md P2
+
+#104 pool_split tradable S9A (=09) [falsified] n=647 trades/198 weeks
+  terminal 0.25/0.5/1% = 0.0049/0.0037/0.0022 p10=0.0016 p90=0.0141 dd=-0.9968 segments=[0.0396, 0.0954] weekly_t=-2.944 breakeven=-0.008
+  PASS ['G1_tradable']
+  FAIL ['G2_terminal>=2', 'G3_both_segments>1', 'G4_dd>=-25%', 'G5_weekly_t>=2', 'G6_rolling_oos', 'G7_breakeven>=1.5%', 'G8_incremental_vs_63']
+  NA   []
+  eligible_for_63=False  source=09_pool_split_tradable/report.md P2; breakeven derived in 105_compare
+
+#105 compare 103/104 vs cold (conclusion page) [only cold enters paper] n=n/a (no new backtest)
+  terminal 0.25/0.5/1% = None/None/None p10=None p90=None dd=None segments=None weekly_t=None breakeven=None
+  PASS []
+  FAIL ['G1_tradable', 'G8_incremental_vs_63']
+  NA   ['G2_terminal>=2', 'G3_both_segments>1', 'G4_dd>=-25%', 'G5_weekly_t>=2', 'G6_rolling_oos', 'G7_breakeven>=1.5%']
+  eligible_for_63=False  source=105_compare/report.md P2
+
+#106 breakout-week common features [features, not a tradable signal] n=81597 stock-weeks/288 weeks, cases 2546
+  terminal 0.25/0.5/1% = None/None/None p10=None p90=None dd=None segments=None weekly_t=None breakeven=None
+  PASS []
+  FAIL ['G1_tradable', 'G8_incremental_vs_63']
+  NA   ['G2_terminal>=2', 'G3_both_segments>1', 'G4_dd>=-25%', 'G5_weekly_t>=2', 'G6_rolling_oos', 'G7_breakeven>=1.5%']
+  eligible_for_63=False  source=106_breakout_week/report.md P2 (turn20 AUC 0.6218, off60 0.6072)
+
+#107 rotation source best arm C steady-no-limitup [falsified] n=290 trades/291 weeks (arm C)
+  terminal 0.25/0.5/1% = 0.02/0.0097/0.0022 p10=0.0097 p90=0.0097 dd=-0.9906 segments=[0.0976, 0.0992] weekly_t=-2.93 breakeven=-0.011
+  PASS ['G1_tradable']
+  FAIL ['G2_terminal>=2', 'G3_both_segments>1', 'G4_dd>=-25%', 'G5_weekly_t>=2', 'G6_rolling_oos', 'G7_breakeven>=1.5%', 'G8_incremental_vs_63']
+  NA   []
+  eligible_for_63=False  source=107_rotation_source/report.md P2
+
+#108 synthesis cold+W4 K=1 [observe, do not upgrade] n=median 252 trades/303 weeks, 100 seeds
+  terminal 0.25/0.5/1% = 3.724/2.664/1.365 p10=1.872 p90=3.575 dd=-0.322 segments=[1.987, 1.366] weekly_t=0.93 breakeven=0.0123
+  PASS ['G1_tradable', 'G2_terminal>=2', 'G3_both_segments>1']
+  FAIL ['G4_dd>=-25%', 'G5_weekly_t>=2', 'G6_rolling_oos', 'G7_breakeven>=1.5%', 'G8_incremental_vs_63']
+  NA   []
+  eligible_for_63=False  source=108_synthesis/report.md P2
+
+#108 synthesis cold+W4 K=3 [observe, do not upgrade] n=median 512 trades/303 weeks, 100 seeds
+  terminal 0.25/0.5/1% = 2.394/1.875/1.176 p10=1.514 p90=2.4 dd=-0.199 segments=[1.463, 1.348] weekly_t=0.46 breakeven=0.0117
+  PASS ['G1_tradable', 'G3_both_segments>1', 'G4_dd>=-25%']
+  FAIL ['G2_terminal>=2', 'G5_weekly_t>=2', 'G6_rolling_oos', 'G7_breakeven>=1.5%', 'G8_incremental_vs_63']
+  NA   []
+  eligible_for_63=False  source=108_synthesis/report.md P2
+
+#109 early-exit arms in god-eye top30 pool (best=FRI baseline) [falsified as improvement; pool not tradable] n=8700 trades/290 weeks
+  terminal 0.25/0.5/1% = None/None/None p10=None p90=None dd=None segments=None weekly_t=None breakeven=None
+  PASS []
+  FAIL ['G1_tradable', 'G6_rolling_oos', 'G8_incremental_vs_63']
+  NA   ['G2_terminal>=2', 'G3_both_segments>1', 'G4_dd>=-25%', 'G5_weekly_t>=2', 'G7_breakeven>=1.5%']
+  eligible_for_63=False  source=109_exit_timing/report.md P2 (D3 diff t=-44.885, FADE5 t=-19.09)
+
+SUMMARY configs_checked=8 (items 103-109, 108 counted K1+K3) eligible=0
+BEST_OF_103_109 = 108 synthesis (only non-falsified, tradable, terminal>1); K1 fails G4/G5/G6/G7/G8, K3 fails G2/G5/G6/G7/G8
+VERDICT = NONE eligible to link into #63; 108 registered as OBSERVE-ONLY (not in #63 candidates/positions/equity); #63 cold 8-slot continues unchanged
+SENSITIVITY drop=['G5_weekly_t>=2'] eligible=0
+SENSITIVITY drop=['G5_weekly_t>=2', 'G7_breakeven>=1.5%'] eligible=0
+SENSITIVITY drop=['G5_weekly_t>=2', 'G7_breakeven>=1.5%', 'G8_incremental_vs_63'] eligible=0
+TRIALS_NOTE inherited selection: ~15000 prior parameter sets (per 105/108 reports); this item adds 0 new backtest configs, only 8 gate evaluations
+WROTE results.json
