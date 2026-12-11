@@ -1,0 +1,66 @@
+== 465 same-day ordering sensitivity (461 4 rows x dual books; 455 state machine, 443 fees) ==
+orders: list=424清单序 reverse=反序 code_asc=代码升序(预注册主规则,向前生效) mktcap=市值序(数据缺失,未核实,仅以两排列区间界定)
+mktcap check: no 市值/股本 field in 461/455/450/443 assets (grep, see report) -> 未核实
+
+-- order=list seq=['泰慕士', '天禾股份', '泰慕士', '天禾股份']
+  A_1wan_1slot 2026-12-03 sz001234 泰慕士 filled hands=4 notional=8092.00 idle=1902.92(19.03%) exposure=80.92% total=18.81 total/slot=0.1881% total/notional=0.2325%
+  A_1wan_1slot 2026-12-03 sz002999 天禾股份 occupied_skip hands=0 cost=0.00
+  A_1wan_1slot 2026-12-08 sz001234 泰慕士 dedup_skip hands=0 cost=0.00
+  A_1wan_1slot 2026-12-08 sz002999 天禾股份 occupied_skip hands=0 cost=0.00
+  A_1wan_1slot AGG filled=1/1(泰慕士) notional=8092.00 exposure=80.92% idle_total=1902.92(19.03%) total=18.81 total/book=0.1881% total/filled_slot=0.1881% counts={'filled': 1, 'occupied_skip': 2, 'dedup_skip': 1}
+  A_1wan_1slot SCEN(hypothetical,NOT forecast) stock+50% book_nav=+40.27% stock+10% book_nav=+7.90% stock-10% book_nav=-8.28%
+  B_10wan_8slot 2026-12-03 sz001234 泰慕士 filled hands=6 notional=12138.00 idle=356.88(2.86%) exposure=12.14% total=24.77 total/slot=0.1982% total/notional=0.2041%
+  B_10wan_8slot 2026-12-03 sz002999 天禾股份 filled hands=23 notional=12282.00 idle=212.88(1.70%) exposure=12.28% total=25.00 total/slot=0.2000% total/notional=0.2035%
+  B_10wan_8slot 2026-12-08 sz001234 泰慕士 dedup_skip hands=0 cost=0.00
+  B_10wan_8slot 2026-12-08 sz002999 天禾股份 dedup_skip hands=0 cost=0.00
+  B_10wan_8slot AGG filled=2/8(泰慕士+天禾股份) notional=24420.00 exposure=24.42% idle_total=75569.76(75.57%) total=49.77 total/book=0.0498% total/filled_slot=0.1991% counts={'filled': 2, 'dedup_skip': 2}
+  B_10wan_8slot SCEN(hypothetical,NOT forecast) stock+50% book_nav=+12.16% stock+10% book_nav=+2.39% stock-10% book_nav=-2.49%
+
+-- order=reverse seq=['天禾股份', '泰慕士', '天禾股份', '泰慕士']
+  A_1wan_1slot 2026-12-03 sz002999 天禾股份 filled hands=18 notional=9612.00 idle=382.90(3.83%) exposure=96.12% total=20.96 total/slot=0.2096% total/notional=0.2181%
+  A_1wan_1slot 2026-12-03 sz001234 泰慕士 occupied_skip hands=0 cost=0.00
+  A_1wan_1slot 2026-12-08 sz002999 天禾股份 dedup_skip hands=0 cost=0.00
+  A_1wan_1slot 2026-12-08 sz001234 泰慕士 occupied_skip hands=0 cost=0.00
+  A_1wan_1slot AGG filled=1/1(天禾股份) notional=9612.00 exposure=96.12% idle_total=382.90(3.83%) total=20.96 total/book=0.2096% total/filled_slot=0.2096% counts={'filled': 1, 'occupied_skip': 2, 'dedup_skip': 1}
+  A_1wan_1slot SCEN(hypothetical,NOT forecast) stock+50% book_nav=+47.85% stock+10% book_nav=+9.40% stock-10% book_nav=-9.82%
+  B_10wan_8slot 2026-12-03 sz002999 天禾股份 filled hands=23 notional=12282.00 idle=212.88(1.70%) exposure=12.28% total=25.00 total/slot=0.2000% total/notional=0.2035%
+  B_10wan_8slot 2026-12-03 sz001234 泰慕士 filled hands=6 notional=12138.00 idle=356.88(2.86%) exposure=12.14% total=24.77 total/slot=0.1982% total/notional=0.2041%
+  B_10wan_8slot 2026-12-08 sz002999 天禾股份 dedup_skip hands=0 cost=0.00
+  B_10wan_8slot 2026-12-08 sz001234 泰慕士 dedup_skip hands=0 cost=0.00
+  B_10wan_8slot AGG filled=2/8(天禾股份+泰慕士) notional=24420.00 exposure=24.42% idle_total=75569.76(75.57%) total=49.77 total/book=0.0498% total/filled_slot=0.1991% counts={'filled': 2, 'dedup_skip': 2}
+  B_10wan_8slot SCEN(hypothetical,NOT forecast) stock+50% book_nav=+12.16% stock+10% book_nav=+2.39% stock-10% book_nav=-2.49%
+
+-- order=code_asc seq=['泰慕士', '天禾股份', '泰慕士', '天禾股份']
+  A_1wan_1slot 2026-12-03 sz001234 泰慕士 filled hands=4 notional=8092.00 idle=1902.92(19.03%) exposure=80.92% total=18.81 total/slot=0.1881% total/notional=0.2325%
+  A_1wan_1slot 2026-12-03 sz002999 天禾股份 occupied_skip hands=0 cost=0.00
+  A_1wan_1slot 2026-12-08 sz001234 泰慕士 dedup_skip hands=0 cost=0.00
+  A_1wan_1slot 2026-12-08 sz002999 天禾股份 occupied_skip hands=0 cost=0.00
+  A_1wan_1slot AGG filled=1/1(泰慕士) notional=8092.00 exposure=80.92% idle_total=1902.92(19.03%) total=18.81 total/book=0.1881% total/filled_slot=0.1881% counts={'filled': 1, 'occupied_skip': 2, 'dedup_skip': 1}
+  A_1wan_1slot SCEN(hypothetical,NOT forecast) stock+50% book_nav=+40.27% stock+10% book_nav=+7.90% stock-10% book_nav=-8.28%
+  B_10wan_8slot 2026-12-03 sz001234 泰慕士 filled hands=6 notional=12138.00 idle=356.88(2.86%) exposure=12.14% total=24.77 total/slot=0.1982% total/notional=0.2041%
+  B_10wan_8slot 2026-12-03 sz002999 天禾股份 filled hands=23 notional=12282.00 idle=212.88(1.70%) exposure=12.28% total=25.00 total/slot=0.2000% total/notional=0.2035%
+  B_10wan_8slot 2026-12-08 sz001234 泰慕士 dedup_skip hands=0 cost=0.00
+  B_10wan_8slot 2026-12-08 sz002999 天禾股份 dedup_skip hands=0 cost=0.00
+  B_10wan_8slot AGG filled=2/8(泰慕士+天禾股份) notional=24420.00 exposure=24.42% idle_total=75569.76(75.57%) total=49.77 total/book=0.0498% total/filled_slot=0.1991% counts={'filled': 2, 'dedup_skip': 2}
+  B_10wan_8slot SCEN(hypothetical,NOT forecast) stock+50% book_nav=+12.16% stock+10% book_nav=+2.39% stock-10% book_nav=-2.49%
+
+== differences: reverse - list (461反序差异量化) ==
+A_1wan_1slot: filled 泰慕士->天禾股份 d_notional=+1520.00 d_exposure=+15.20pp d_idle_total=-1520.02 d_idle_pct=-15.20pp d_total=+2.15 d_total/book=+0.0215pp d_nav50=+7.58pp d_nav10=+1.50pp d_nav-10=-1.54pp counts {'filled': 1, 'occupied_skip': 2, 'dedup_skip': 1}->{'filled': 1, 'occupied_skip': 2, 'dedup_skip': 1}
+B_10wan_8slot: filled 泰慕士+天禾股份->天禾股份+泰慕士 d_notional=+0.00 d_exposure=+0.00pp d_idle_total=+0.00 d_idle_pct=+0.00pp d_total=+0.00 d_total/book=+0.0000pp d_nav50=+0.00pp d_nav10=+0.00pp d_nav-10=+0.00pp counts {'filled': 2, 'dedup_skip': 2}->{'filled': 2, 'dedup_skip': 2}
+
+== code_asc vs list ==
+A_1wan_1slot: code_asc aggregates identical to list = True (sz001234<sz002999,本批重合是巧合,非优劣证据)
+B_10wan_8slot: code_asc aggregates identical to list = True (sz001234<sz002999,本批重合是巧合,非优劣证据)
+
+== mktcap order: 未核实 (no PIT mktcap/float-shares data in source assets) ==
+with 2 candidates/day, mktcap asc/desc is exactly one of list/reverse permutations; which one is 未核实, so A-book outcome is bounded by the two rows above, B-book invariant either way
+
+WROTE order_summary.csv rows=7
+
+== self-tests ==
+test1 list reproduces 461 A (8092.00/80.92%/18.81) and B (24420.00/24.42%/49.77): PASS
+test2 reverse reproduces 461 A_rev (9612.00/96.12%/20.96): PASS
+test3 B-book numeric aggregates order-invariant (list==reverse==code_asc): PASS
+test4 code_asc==list this batch (sz001234<sz002999): PASS
+test5 cash identity filled rows (notional+buy_fees+idle=slot, tol 0.02): PASS
+closed=0 returns=未核实; ordering chosen on determinism/data-availability only, prospective from next batch; no recommendation
