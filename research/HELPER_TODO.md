@@ -527,3 +527,31 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 414. 仓位规模：固定1万vs波动率调整仓位对终值回撤影响。交付路径 research/helper/414_kelly_size/（report.md＋run.py＋output.txt，按P2固定表）。
 415. 主要候选按星期/月份季节性拆分，防止日历假象。交付路径 research/helper/415_dayofweek/（report.md＋run.py＋output.txt，按P2固定表）。
 416. 全部保留候选前视偏差自查：逐一核对信号时点只用t-1及以前数据，附证据。交付路径 research/helper/416_lookahead_check/（report.md＋run.py＋output.txt，按P2固定表）。
+
+
+## H 节（Hark 2026-12-12 06:05 续派，交付路径 research/helper/编号_主题/，须含 P2 固定表、run.py、output.txt）
+417. W4 近端衰减归因：2026段拆月，对比同期主板等权、涨停家数、开盘带成交量，判断是结构性失效还是噪声（交付：research/helper/417_w4_decay/）
+418. W4 纸面跟踪台账：按 09:25 可得信息逐日生成信号，记录次日开盘/收盘真实成交可行性，写入固定格式 csv（交付：research/helper/418_w4_paper_log/）
+419. W4 竞价可成交性：低开 3–4% 的票集合竞价阶段成交量占比与排队估计，缺数据处明确标未核实（交付：research/helper/419_w4_auction/）
+420. W4 市场状态分层：按沪深300 20 日涨跌/波动三分位分层看事件均值与周 t 值（交付：research/helper/420_w4_regime/）
+421. W4 离场规则对照：en+1收盘 vs 开盘卖 vs 止损-3%，含涨跌停顺延，三档成本（交付：research/helper/421_w4_stop/）
+422. W4 仓位规则：固定票额 vs 复利 vs 半凯利，回撤承受线-25%下的终值（交付：research/helper/422_w4_sizing/）
+423. W4 与62冷门池候选重合度：同日信号交集、相关性、合并后终值（交付：research/helper/423_w4_pool_overlap/）
+424. 62 冷门池 v2 逐日纸面候选清单（主板、非ST、≥3元、最近财报不亏、非涨停封死），连续 20 个交易日回放收益（交付：research/helper/424_cold_v2_paper/）
+425. 62 冷门池财报过滤敏感性：去掉财报条件/加严为连续两期盈利，对比终值与 t 值（交付：research/helper/425_cold_fin/）
+426. 62 冷门池涨停买不进剔除前后对比，量化可成交性偏差（交付：research/helper/426_cold_limit/）
+427. W4 日期安慰剂：把信号日随机平移±5 个交易日 2000 次，看原参分位（交付：research/helper/427_placebo_dates/）
+428. W4 截面安慰剂：同日随机抽同价位带同市值的非涨停票，对比事件均值与 t（交付：research/helper/428_placebo_cross/）
+429. 全部 W4 相关试验的多重检验账：汇总各项试验数，给 Bonferroni/BH 校正后的 p 值（交付：research/helper/429_multi_test/）
+430. W4 节假日/月末/周五效应：信号日分组事件均值，剔除后终值（交付：research/helper/430_holiday/）
+431. W4 按流通市值三分组、按股价三分组的分段结果与两段（交付：research/helper/431_size_split/）
+432. W4 行业集中度：信号按申万一级分布，去掉最集中行业后终值（交付：research/helper/432_industry/）
+433. W4 前一日涨停类型（一字/换手板/尾盘板）分层，找出主要贡献来源（交付：research/helper/433_limit_prev/）
+434. 复核题 K3：用你的数据重算主板等权 2021-01～2026-11 终值并给出逐年表，与 K2 口径核对差异原因（交付：research/helper/434_kexam/）
+435. 数据审计：面板缺失值、复权跳变、退市股末日处理、ST 标记前视检查，列出会影响 W4 的问题清单（交付：research/helper/435_data_audit/）
+436. 前视偏差自查：逐个 W4 特征（rp60、开盘带、涨停判定）列出使用的最晚时点，标注是否 09:25 前可得（交付：research/helper/436_lookahead/）
+437. 把 2026-12 起的新数据作为真样本外：每日更新 W4 与冷门池信号及次日结果，累计表（交付：research/helper/437_oos_paper/）
+438. 涨停阈值 9.5% vs 9.9% vs 按板块精确阈值，对 W4 信号数与终值的影响（交付：research/helper/438_alt_threshold/）
+439. R1 池内分流与 R2 公告窄口各自最新一轮达标线判定表：扣0.5%终值中位、两段、滚动OOS 三项逐一打勾（交付：research/helper/439_r1_r2/）
+440. 真实成本核对：佣金+印花税+过户费+冲击，按 1 万/10 万本金给出分项，和 0.25/0.5/1% 三档对照（交付：research/helper/440_cost_real/）
+441. 把已完成项汇总成一页 research/helper/00_index.md：每项一句结论＋关键数字＋是否过线＋是否证伪（交付：research/helper/441_summary_v2/）
