@@ -397,3 +397,31 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 288. 冷门池候选的「买前检查清单」：ST、涨停、财报、价格、停牌，一页自动化脚本。交付 research/helper/288_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
 289. 最长连续亏损周数与资金曲线压力测试：62 在 2022、2024-02 极端段的表现。交付 research/helper/289_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
 290. 把 266–289 的结论汇总进 research/helper/290_summary/SUMMARY.md，活着/死掉各一句话＋数字。交付 research/helper/290_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+
+## 第5波派活（Hark 03:35）
+291. 62 与 W4 各自 2026 年衰减归因：按月、按行业、按市值三分，看衰减是否集中在某类票。交付 research/helper/291_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+292. 62 门控关闭周的随机替代：门关周改持随机主板股的收益，验证门确有价值（扣0.5%）。交付 research/helper/292_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+293. 62 候选排序因子消融：逐个去掉排序因子，终值与 t 值变化表。交付 research/helper/293_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+294. 62 成交可得性压力：假设买入价劣于开盘 0.3%/0.5%/1% 的滑点网格。交付 research/helper/294_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+295. 62 持仓槽数 4/6/8/10/12 邻域与回撤对比。交付 research/helper/295_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+296. 62 单票止损 -5%/-8%/-10% 加入前后对比（T+1 下按次日执行）。交付 research/helper/296_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+297. 62 在指数大跌周（沪深300周跌幅最差10%）的表现拆解。交付 research/helper/297_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+298. 62 在高换手/低换手市场环境（全市场成交额分位）下的分段表现。交付 research/helper/298_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+299. W4 2026 年失效诊断：信号数激增（85笔）与事件均值归零的关系，是否拥挤。交付 research/helper/299_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+300. W4 加入 62 门控后是否改善 2026 段。交付 research/helper/300_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+301. W4 竞价可成交性：用可得的分钟/竞价数据核 247 笔中可成交比例，说明数据缺口。交付 research/helper/301_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+302. W4 按首板封单强度/封板时间分层（若数据可得，否则写明缺口）。交付 research/helper/302_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+303. 41 股权激励事件：2026 年样本单独报告，剔重叠后 t 值。交付 research/helper/303_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+304. 41 与 62 的组合：同日重叠、合并曲线（扣0.5%）。交付 research/helper/304_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+305. 事件研究通用：所有活着的信号在 T+2/T+3 入场（延迟一到两天）的衰减曲线。交付 research/helper/305_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+306. 随机种子稳健性：62 用 100 个种子重跑，终值分布与中位稳定性。交付 research/helper/306_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+307. 数据复核：退市股在 v2 数据中的最后交易日与实际退市日对齐抽查 30 只。交付 research/helper/307_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+308. 数据复核：ST 时点标记与摘帽/戴帽公告日对齐抽查 30 例。交付 research/helper/308_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+309. 复权口径审计：分红送转密集股的复权前后收益差异对 62 的影响。交付 research/helper/309_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+310. 成交量约束：单票买入额不超过当日成交额 1%/2%/5% 时 62 的容量曲线（5万/50万/500万资金）。交付 research/helper/310_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+311. 62 最差 10 周逐笔复盘：每笔买了什么、为何亏、是否可由规则提前排除。交付 research/helper/311_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+312. 62 最好 10 周逐笔复盘：收益是否被少数单票贡献（去掉最好 3 笔后终值）。交付 research/helper/312_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+313. 跨年份参数稳定性：62 的门/持有期在 2021–2026 每年最优参数是否漂移。交付 research/helper/313_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+314. 全部活着策略的相关性矩阵与等权/风险平价组合（扣0.5%，两段）。交付 research/helper/314_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+315. 死掉方向清单：把已被证伪的方向各一句话＋数字汇总到 research/helper/graveyard.md，防止重复研究。交付 research/helper/315_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+316. 新方向提案：帮手自选 3 个未研究过的 A 股主板可检验假设，写预注册判据后各做一次（不许调参重试）。交付 research/helper/316_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
