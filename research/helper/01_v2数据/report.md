@@ -14,7 +14,8 @@ v2 数据 5 个文件已推到仓库 `research/data/v2/`，40MB 分块共 8 块�
 | bs_aligned_9y.npz | 40,545,077 | 2018-01-02 → 2026-12-08 | 2167×3446 | e4eeb1bd576f029e14f7da06f435e61f722bcea1661bfea59ca7978706018fdb |
 | turn_aligned_v2.npz | 16,213,104 | 2020-09-28 → 2026-12-08 | 1500×3446 | 43e4695b4dceeec8d3c37cf305648aac585d636d52299904c5605fa40f403eec |
 
-分块：cache_full5_v2 2 块、cache_full5_9y 3 块、其余各 1 块，共 8 块，每块 ≤ 41,943,040 字节。
+分块：cache_full5_v2 3 块（part00a/part00b/part01）、cache_full5_9y 5 块（part00a/part00b/part01a/part01b/part02）、其余各 1 块，共 11 块，每块 ≤ 41,185,518 字节。
+注意：GitHub Contents API 对 41,943,040 字节的文件返回 422「file is too large」，40,545,077 字节可通过；原 40MB 整块已改为 38,000,000 字节子块（part00a/part00b 等），重组顺序见清单。
 清单与重组方法：`research/data/v2/MANIFEST.json`、`research/data/v2/README.md`。
 
 ## 校验
