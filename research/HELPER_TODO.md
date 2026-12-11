@@ -592,11 +592,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 470. 62代码序预注册落地模拟：465代码升序写入双账同日候选生成模拟（多候选合成日），市值序仍未核实不启用，收益未核实。交付 research/helper/470_cold_order_sim/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 07:42 代码升序双账合成模拟跑通（合成11码A filled1/occ10、B filled8/occ3，note记order_rule），市值序未核实不启用、收益未核实（470_cold_order_sim）。
 471. 124预演清单细化：12-13 dry-run三链路（候选生成/竞价快照/到期回填）检查表、失败记录模板与通过判据预置，不改规则、不提前执行。交付 research/helper/471_preopen_checklist/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 07:42 124清单细化33项可打勾（129的17项展开，未核实31+B07/B08真实竞价12-14待验2），未提前执行124（471_preopen_checklist）。
 
-472. 主板等权基线再验：用本仓数据重算主板等权2021-01～2026-11终值、逐年、最大回撤，三档成本，与K2(1.41–1.44倍)对照，作所有策略统一对照组。交付 research/helper/472_baseline_recheck/（report.md含P2固定表+run.py+output.txt）。
-473. R1池内分流参数邻域：对当前最优R1分流规则，持有期±3日、阈值±20%、周频/双周频全邻域网格，报告终值中位热力图与平滑度（非单点最优）。交付 research/helper/473_r1_neighborhood/（report.md含P2固定表+run.py+output.txt）。
-474. R1滑点压力测试：开盘买入加0.3/0.5/1.0%滑点叠加0.5%成本，终值中位与两段是否仍赚。交付 research/helper/474_r1_slippage/（report.md含P2固定表+run.py+output.txt）。
-475. R1资金容量：按成交额5%/10%参与率上限，估算1万/10万/100万账本可容纳槽数与冲击成本。交付 research/helper/475_r1_capacity/（report.md含P2固定表+run.py+output.txt）。
-476. R2公告窄口样本外滚动：按年滚动：前N年定参、下一年检验，输出每年样本外收益与t值。交付 research/helper/476_r2_rolling_oos/（report.md含P2固定表+run.py+output.txt）。
+472. 主板等权基线再验：用本仓数据重算主板等权2021-01～2026-11终值、逐年、最大回撤，三档成本，与K2(1.41–1.44倍)对照，作所有策略统一对照组。交付 research/helper/472_baseline_recheck/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 07:52 统一对照定稿PIT规范毛终值1.3380（0.5%成本1.2434、MDD-0.3055、周t=0.58），K2的1.41-1.44非该基线、K2_FILT高13.62%中93.16%为当日Cf≥3选择偏差（472_baseline_recheck）。
+473. R1池内分流参数邻域：对当前最优R1分流规则，持有期±3日、阈值±20%、周频/双周频全邻域网格，报告终值中位热力图与平滑度（非单点最优）。交付 research/helper/473_r1_neighborhood/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 07:52 R1邻域42格终值中位全<1（最佳0.5286、主格0.0037复现），整片平滑全灭维持证伪（473_r1_neighborhood）。
+474. R1滑点压力测试：开盘买入加0.3/0.5/1.0%滑点叠加0.5%成本，终值中位与两段是否仍赚。交付 research/helper/474_r1_slippage/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 07:52 R1加滑点0.3/0.5/1.0%终值中位0.0028/0.0022/0.0013、两段全亏，滑点只加重证伪（474_r1_slippage）。
+475. R1资金容量：按成交额5%/10%参与率上限，估算1万/10万/100万账本可容纳槽数与冲击成本。交付 research/helper/475_r1_capacity/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 07:52 R1容量不binding（100万单槽参与率中位0.132%、超5%为0笔，冲击系数未核实），容量充足不升级已证伪策略（475_r1_capacity）。
+476. R2公告窄口样本外滚动：按年滚动：前N年定参、下一年检验，输出每年样本外收益与t值。交付 research/helper/476_r2_rolling_oos/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 07:52 R2滚动OOS正年仅2025（2024净均值-0.49%/2025+2.56%/2026-2.31%），样本外不成立维持证伪（476_r2_rolling_oos）。
 477. R2公告类型拆分：按公告类型分层，各类样本数、均值、按周等权t，样本<30标未核实。交付 research/helper/477_r2_by_type/（report.md含P2固定表+run.py+output.txt）。
 478. 冷门池全历史回放：用冷门池定稿规则对2021-2026全历史逐周回放，含退市，三档成本，两段，对照组=主板等权。交付 research/helper/478_cold_full_replay/（report.md含P2固定表+run.py+output.txt）。
 479. 冷门池规则敏感性：价格门槛3/4/5元、市值分位、财报不亏口径替换，报告结论是否稳健。交付 research/helper/479_cold_rule_sens/（report.md含P2固定表+run.py+output.txt）。
