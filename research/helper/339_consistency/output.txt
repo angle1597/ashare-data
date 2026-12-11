@@ -1,0 +1,65 @@
+POPULATION frozen n=123 (helper-* with report.md+run.py+output.txt at 2026-12-12 04:31 CST)
+SEED=339 K=10 TIMEOUT=240s/item WORKERS=3
+SAMPLE helper-238,helper-326,helper-325,helper-300,helper-236,helper-276,helper-14,helper-283,helper-299,helper-314
+
+item          status            sec  exact  normEq  numEq  numDiff       nums S/R    lines S/R  P2num unmatched/total
+helper-238    ok               76.6   True    True   True        0 1138/1138         59/59                          0/124
+helper-326    ok               46.5   True    True   True        0 656/656          62/62                          0/374
+helper-325    ok               30.0   True    True   True        0 381/381          35/35                          0/336
+helper-300    ok               54.5   True    True   True        0 1076/1076         74/74                          0/219
+helper-236    ok               58.7  False   False  False      448 501/491          30/30                          1/114
+helper-276    ok               17.2   True    True   True        0 759/759          55/55                          1/117
+helper-14     exit=1            7.6  False   False  False     1301 1305/29           107/16                          no-P2
+helper-283    ok                5.4   True    True   True        0 1004/1004         157/157                         no-P2
+helper-299    ok               43.1   True    True   True        0 1367/1367         112/112                         0/123
+helper-314    exit=1           14.3  False   False  False      932 942/106          96/22                          0/382
+
+[helper-238] status=ok elapsed=76.6s stored_bytes=11950 rerun_bytes=11950 side_effect_files=none
+  norm_line_diff_blocks_lines=0
+[helper-326] status=ok elapsed=46.5s stored_bytes=8689 rerun_bytes=8689 side_effect_files=none
+  norm_line_diff_blocks_lines=0
+[helper-325] status=ok elapsed=30.0s stored_bytes=4612 rerun_bytes=4612 side_effect_files=none
+  norm_line_diff_blocks_lines=0
+[helper-300] status=ok elapsed=54.5s stored_bytes=13516 rerun_bytes=13516 side_effect_files=none
+  norm_line_diff_blocks_lines=0
+[helper-236] status=ok elapsed=58.7s stored_bytes=6139 rerun_bytes=6219 side_effect_files=none
+  first_norm_diff: line9 stored='fin rows 110761 pubDate 2018-04-04..2026-11-02 fin_known frac(last day) 0.986 eps<0 frac among known 0.331' rerun='fin load FAILED ImportError("Missing optional dependency \'fastparquet\'. fastparquet is required for parquet support. Use pip or conda to install fastparquet.") '
+  norm_line_diff_blocks_lines=3
+  first_num_diff: #38 stored=110761 rerun=62
+  rerun_tail: BENCH alt lvl[e]/lvl[s]=1.346 (62 report 1.346, convention diff)
+  rerun_tail: DIAG no_price3 candidates total=9691 share_price<3=0.133 share_price<2=0.079 median_price=8.32
+  rerun_tail: TRIALS: 6 variants (baseline+4 removals+1 addition), each 30 seeds x 3 costs; no parameter search
+  ALT /home/hatch/workspace/expert-lane-B/venv/bin/python status=exit=1 elapsed=1.4s exact=False normEq=False numEq=False nums_rerun=3 side_effect_files=none
+  alt_tail:     from scipy import stats
+  alt_tail: ModuleNotFoundError: No module named 'scipy'
+  ALT /tmp/venv339/bin/python status=ok elapsed=74.6s exact=True normEq=True numEq=True nums_rerun=501 side_effect_files=none
+  P2-unmatched 1.712  ctx: | 滚动样本外 | 固定62参数逐年独立跑（0.5%中位）：2023 1.080、2024 1.239、2025 1.639、2026 0.989，中位连乘2.169（注：与62报
+[helper-276] status=ok elapsed=17.2s stored_bytes=6487 rerun_bytes=6487 side_effect_files=none
+  norm_line_diff_blocks_lines=0
+  P2-unmatched 9.5  ctx: | 入场与离场时点 | t-1涨停（R≥9.5%）且t-2未涨停、rp60≤0.5；t日开盘比O/C∈[0.96,0.97]开盘买（09:25竞价后才知，操作约束同44轮）；t+1
+[helper-14] status=exit=1 elapsed=7.6s stored_bytes=14030 rerun_bytes=1289 side_effect_files=none
+  first_norm_diff: line2 stored='BENCH main-board EW terminal-ish (daily mean ret %): {1: np.float64(0.1175), 3: np.float64(0.174), 5: np.float64(0.2256), 10: np.float64(0.3291)}' rerun='BENCH main-board EW terminal-ish (daily mean ret %): {1: 0.1175, 3: 0.174, 5: 0.2256, 10: 0.3291}'
+  norm_line_diff_blocks_lines=106
+  first_num_diff: #4 stored=-4 rerun=2
+  rerun_tail: Trying to import the above resulted in these errors:
+  rerun_tail:  - Missing optional dependency 'pyarrow'. pyarrow is required for parquet support. Use pip or conda to install pyarrow.
+  rerun_tail:  - Missing optional dependency 'fastparquet'. fastparquet is required for parquet support. Use pip or conda to install fastparquet.
+  ALT /home/hatch/workspace/expert-lane-B/venv/bin/python status=ok elapsed=71.6s exact=True normEq=True numEq=True nums_rerun=1305 side_effect_files=none
+[helper-283] status=ok elapsed=5.4s stored_bytes=8364 rerun_bytes=8364 side_effect_files=none
+  norm_line_diff_blocks_lines=0
+[helper-299] status=ok elapsed=43.1s stored_bytes=17793 rerun_bytes=17793 side_effect_files=none
+  norm_line_diff_blocks_lines=0
+[helper-314] status=exit=1 elapsed=14.3s stored_bytes=8369 rerun_bytes=1934 side_effect_files=none
+  first_norm_diff: line9 stored='FUNNEL draft_excl_esop=4025' rerun='Traceback (most recent call last):'
+  norm_line_diff_blocks_lines=88
+  first_num_diff: #9 stored=-4 rerun=2
+  rerun_tail: Trying to import the above resulted in these errors:
+  rerun_tail:  - Missing optional dependency 'pyarrow'. pyarrow is required for parquet support. Use pip or conda to install pyarrow.
+  rerun_tail:  - Missing optional dependency 'fastparquet'. fastparquet is required for parquet support. Use pip or conda to install fastparquet.
+  ALT /home/hatch/workspace/expert-lane-B/venv/bin/python status=exit=1 elapsed=4.4s exact=False normEq=False numEq=False nums_rerun=3 side_effect_files=none
+  alt_tail:     from scipy import stats
+  alt_tail: ModuleNotFoundError: No module named 'scipy'
+  ALT /tmp/venv339/bin/python status=ok elapsed=20.9s exact=True normEq=True numEq=True nums_rerun=942 side_effect_files=none
+
+SUMMARY sampled=10 rerun_ok=8 timeout_or_error=2 exact=7 normEq=7 numEq=7 total_num_diff_positions=2681
+REPORT_P2 numbers_total=1789 unmatched_in_output=2 matched=1787 (99.9%)
