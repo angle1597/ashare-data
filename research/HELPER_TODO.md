@@ -371,3 +371,29 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 263. 62 冷门池按「每周一次再平衡 vs 事件即买」两种执行方式对比（T+1，扣 0.5%）。
 264. 2026-01 至今最新数据段单独报告：62 与 W4 的逐月收益、候选数、回撤，标出与历史分布的偏离。
 265. 自查表：对 236–264 中每项交付，列一行「是否从脚本输出复制数字/是否含退市/是否 T+1」，不合格自己标红重做。
+
+266. 62 信号的日内可成交性：入场日开盘/收盘价位置、涨幅距涨停空间分布，估算买不进比例。交付 research/helper/266_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+267. 62 持仓天数 5/10/15/20 邻域对比（固定其他参数，三档成本，两段）。交付 research/helper/267_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+268. 62 门控（主板等权20日线）换 10/20/60 日线邻域稳健性。交付 research/helper/268_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+269. 62 在不同市值分层（小/中/大）下的收益与回撤。交付 research/helper/269_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+270. 62 按行业（申万一级）分层，剔除单一行业占比>30%的周，看结果是否依赖某行业。交付 research/helper/270_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+271. 62 加入「最近财报不亏」过滤前后对比，及对退市股命中的影响。交付 research/helper/271_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+272. 62 与 W4 信号组合：同日重叠比例、相关性、合并曲线（扣0.5%）。交付 research/helper/272_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+273. 62 的 2021 年近零收益原因拆解：门关天数、候选数、逐月。交付 research/helper/273_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+274. 62 空仓周占比与现金拖累：门关时持国债/货基假设的敏感性（只作假设，不编利率，用明确输入）。交付 research/helper/274_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+275. W4 滚动样本外（逐年固定参数）与 62 同口径重报。交付 research/helper/275_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+276. W4 开盘区间 [0.96,0.97] 邻域（0.95–0.98 网格）平台性检查。交付 research/helper/276_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+277. W4 容量与买入可成交性：低开买入的成交量占比上限。交付 research/helper/277_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+278. 41 股权激励事件：按激励规模/行权价折价分层。交付 research/helper/278_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+279. 41 与大盘同期对照：事件窗口内主板等权超额，剔除重叠事件。交付 research/helper/279_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+280. 随机安慰剂总检：对 62/W4/41 各做 1000 次随机同形信号，报告真实终值所处分位。交付 research/helper/280_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+281. 多重检验校正：本轮全部策略候选数、Bonferroni/BH 校正后的显著性表。交付 research/helper/281_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+282. 数据质量抽查：随机抽 50 只股票 20 个交易日，与第二数据源核对复权价。交付 research/helper/282_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+283. 涨跌停判定口径审计：新股、注册制、ST 摘帽日的涨跌幅限制是否正确。交付 research/helper/283_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+284. 停牌/复牌顺延卖出逻辑审计：顺延期间的跌幅分布，对 62 终值的影响。交付 research/helper/284_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+285. 交易成本现实性：印花税、佣金、最低佣金对小资金（5万/20万）的影响。交付 research/helper/285_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+286. 62 纸面跟踪脚本：每日 09:32 输出候选名称（不含代码以外要求）与门开状态，保存 research/helper/paper/ 日志。交付 research/helper/286_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+287. 62 纸面跟踪：2026-12 起每日候选清单与次日实际可买性回填模板。交付 research/helper/287_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+288. 冷门池候选的「买前检查清单」：ST、涨停、财报、价格、停牌，一页自动化脚本。交付 research/helper/288_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+289. 最长连续亏损周数与资金曲线压力测试：62 在 2022、2024-02 极端段的表现。交付 research/helper/289_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+290. 把 266–289 的结论汇总进 research/helper/290_summary/SUMMARY.md，活着/死掉各一句话＋数字。交付 research/helper/290_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
