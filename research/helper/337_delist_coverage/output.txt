@@ -1,0 +1,62 @@
+INPUT_SHA256 daily_bs.parquet 4d6797284bb9cd15b0b4044c6f996a88a2e5af87bc4ee23774bc174cb2cc2fbc bytes=194997967
+INPUT_SHA256 fin_bs.parquet 7804ad7bdcd08cd16ff39950dcd8038238007f97e2805c37df44104117f05476 bytes=4296161
+INPUT_SHA256 meta.csv 92e4c9d3c00ed18036c269a3323981abccfe4de6efc2dc7a970283f75877e74f bytes=132563
+INPUT_SHA256 cache_full5_v2.npz d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605 bytes=83061558
+INPUT_SHA256 bs_aligned_v2.npz 9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf bytes=28960007
+meta rows=3397 dup_code6=0 status_counts={1: 3194, 0: 203} outDate_nonnull=203
+meta status0_outDate_null=0 status1_outDate_nonnull=0
+daily rows=6648798 codes=3397 date_range=2018-01-02..2026-12-09
+FUNNEL {'meta_total': 3397, 'status0_outDate_nonnull': 203, 'mainboard': 203, 'outDate_ge_2021-01-01': 176, 'outDate_le_daily_max': 176}
+eligible outDate range 2021-01-29..2026-11-13
+eligible by outDate year: {2021: 19, 2022: 35, 2023: 34, 2024: 46, 2025: 24, 2026: 18}
+pre2021 delisted mainboard by year: {2018: 6, 2019: 11, 2020: 10}
+pool sizes daily=3397 fin=3397 panel_v2=3446(T=1500,2020-09-28..2026-12-08) bs_aligned_v2=3446 panel_eq_bs_syms=True
+
+COVERAGE denominator=176
+  layer_daily: 176/176 share=1.0000 missing=0
+  layer_traded: 176/176 share=1.0000 missing=0
+  layer_traded21: 174/176 share=0.9886 missing=2
+  layer_fin: 176/176 share=1.0000 missing=0
+  layer_panel: 176/176 share=1.0000 missing=0
+  layer_panelC21: 176/176 share=1.0000 missing=0
+  layer_bs: 176/176 share=1.0000 missing=0
+  all_layers: 174/176 share=0.9886 missing=2
+
+COVERAGE by outDate year (all_layers / n):
+  2021: all=17/19 traded21=17/19 panelC21=19/19
+  2022: all=35/35 traded21=35/35 panelC21=35/35
+  2023: all=34/34 traded21=34/34 panelC21=34/34
+  2024: all=46/46 traded21=46/46 panelC21=46/46
+  2025: all=24/24 traded21=24/24 panelC21=24/24
+  2026: all=18/18 traded21=18/18 panelC21=18/18
+
+MISSING_LIST any layer missing:
+  600677 *ST航通 outDate=2021-03-18 missing_layers=['layer_traded21'] n_rows=779 n_traded=564 n_traded_2021_to_out=0 last_trade=2020-04-29 00:00:00 n_panel_C_2021_to_out=49
+  600485 *ST信威 outDate=2021-06-01 missing_layers=['layer_traded21'] n_rows=828 n_traded=188 n_traded_2021_to_out=0 last_trade=2020-04-20 00:00:00 n_panel_C_2021_to_out=98
+
+THIN_LIST n_traded_2021_to_out<=30 (在池但2021后几乎无成交):
+  600485 *ST信威 outDate=2021-06-01 n_traded_2021_to_out=0 last_trade=2020-04-20 n_panel_C_2021_to_out=98 n_rows=828
+  600677 *ST航通 outDate=2021-03-18 n_traded_2021_to_out=0 last_trade=2020-04-29 n_panel_C_2021_to_out=49 n_rows=779
+  600317 营口港 outDate=2021-01-29 n_traded_2021_to_out=9 last_trade=2021-01-14 n_panel_C_2021_to_out=9 n_rows=750
+  000760 斯太退 outDate=2021-07-23 n_traded_2021_to_out=30 last_trade=2021-07-22 n_panel_C_2021_to_out=30 n_rows=865
+  002260 德奥退 outDate=2022-06-17 n_traded_2021_to_out=30 last_trade=2022-06-16 n_panel_C_2021_to_out=30 n_rows=1081
+  002359 北讯退 outDate=2021-07-23 n_traded_2021_to_out=30 last_trade=2021-07-22 n_panel_C_2021_to_out=30 n_rows=865
+  002450 康得退 outDate=2021-05-31 n_traded_2021_to_out=30 last_trade=2021-05-28 n_panel_C_2021_to_out=30 n_rows=827
+  002711 欧浦退 outDate=2021-07-15 n_traded_2021_to_out=30 last_trade=2021-07-14 n_panel_C_2021_to_out=30 n_rows=859
+  600086 退市金钰 outDate=2021-03-17 n_traded_2021_to_out=30 last_trade=2021-03-10 n_panel_C_2021_to_out=30 n_rows=778
+  600614 退市鹏起 outDate=2021-07-21 n_traded_2021_to_out=30 last_trade=2021-07-14 n_panel_C_2021_to_out=30 n_rows=863
+  600634 退市富控 outDate=2021-07-21 n_traded_2021_to_out=30 last_trade=2021-07-14 n_panel_C_2021_to_out=30 n_rows=863
+  600687 退市刚泰 outDate=2021-03-03 n_traded_2021_to_out=30 last_trade=2021-02-24 n_panel_C_2021_to_out=30 n_rows=768
+  600701 退市工新 outDate=2021-04-30 n_traded_2021_to_out=30 last_trade=2021-04-26 n_panel_C_2021_to_out=30 n_rows=809
+  600891 退市秋林 outDate=2021-05-12 n_traded_2021_to_out=30 last_trade=2021-04-30 n_panel_C_2021_to_out=30 n_rows=814
+thin count=14 n_traded_2021_to_out describe: min=0 p25=334.0 median=663.0 max=1362
+n_rows min=750 median=1370.0 max=2149; last_row_after_outDate=0 last_trade_after_outDate=0
+
+REVERSE_AUDIT codes in pool but not in meta:
+  daily: extra=0 []
+  fin: extra=0 []
+  panel_v2: extra=49 ['000003', '000015', '000024', '000033', '000406', '000508', '000515', '000522', '000527', '000542', '000549', '000556', '000562', '000569', '000578', '000588', '000594', '000602', '000618', '000748', '000763', '000817', '000866', '000916', '000956', '600001', '600002', '600005', '600087', '600102', '600205', '600253', '600263', '600296', '600357', '600472', '600553', '600607', '600625', '600627', '600631', '600632', '600656', '600786', '600832', '600840', '600842', '600991', '601299']
+  bs_aligned_v2: extra=49 ['000003', '000015', '000024', '000033', '000406', '000508', '000515', '000522', '000527', '000542', '000549', '000556', '000562', '000569', '000578', '000588', '000594', '000602', '000618', '000748', '000763', '000817', '000866', '000916', '000956', '600001', '600002', '600005', '600087', '600102', '600205', '600253', '600263', '600296', '600357', '600472', '600553', '600607', '600625', '600627', '600631', '600632', '600656', '600786', '600832', '600840', '600842', '600991', '601299']
+meta not in daily=[] meta not in fin=[] meta not in panel=[]
+panel extra finite-C counts: nonzero=0/49 max=0 (全零=面板窗2020-09-28起无行情的占位列, 非2021后退市漏记证据)
+NOTE 分母=meta.csv status0/outDate(Baostock口径,未经公告独立核实); 本地无独立退市名录, meta本身漏记2021后退市股的可能性未核实, 反向审计仅查本地各池互差; 未爬新源.
