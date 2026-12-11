@@ -1,0 +1,146 @@
+SHA256 d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605  /home/hatch/workspace/18w-work/data/cache_full5_v2.npz
+SHA256 9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf  /home/hatch/workspace/18w-work/bs_aligned_v2.npz
+SHA256 92e4c9d3c00ed18036c269a3323981abccfe4de6efc2dc7a970283f75877e74f  /home/hatch/workspace/18w-work/data/meta.csv
+DATA T=1500 N=3446 days 2020-09-28..2026-12-08 meta_rows=3397
+IPO known 3397/3446 missing 49 (missing syms sample ['sh600001', 'sh600002', 'sh600005', 'sh600087', 'sh600102', 'sh600205', 'sh600253', 'sh600263', 'sh600296', 'sh600357'])
+PROXY missing syms traded rows in panel: 0 finite-close rows 0 (all 49 missing are empty columns, never elig/mask); proxy fills 0
+/home/hatch/workspace/goals/goal-4/hidden_files/helper-0527/374_listing_age/run.py:80: RuntimeWarning: All-NaN slice encountered
+  with np.errstate(all="ignore"): hi60[59:] = np.nanmax(sw(Hf, 60, axis=0), axis=2)
+WINDOW 2021-01-04..2026-11-30 (1431 trading days)
+FUNNEL window stock-days: elig 3906323 | G1 r20p>0.6 1562533 | G2 amtp<=0.2 781268 | G3 offp<=0.2 781268 | mask62 8425 (5.89/day)
+FUNNEL bucket lt2: elig_stockdays 161136 mask_stockdays 723 share_of_mask 0.0858 uniq_syms_mask 137 mask_days_with_cand 415/1431
+FUNNEL bucket 2to5: elig_stockdays 450171 mask_stockdays 1913 share_of_mask 0.2271 uniq_syms_mask 257 mask_days_with_cand 798/1431
+FUNNEL bucket gt5: elig_stockdays 3295016 mask_stockdays 5789 share_of_mask 0.6871 uniq_syms_mask 680 mask_days_with_cand 1103/1431
+FUNNEL bucket unknown: elig_stockdays 0 mask_stockdays 0 share_of_mask 0.0000 uniq_syms_mask 0 mask_days_with_cand 0/1431
+FUNNEL anchor entry candidates 5654 on 738 days; gate_above_days 817/1430
+FUNNEL anchor entry cand bucket lt2: 502 share 0.0888 indep_weeks_with_cand 96
+FUNNEL anchor entry cand bucket 2to5: 1299 share 0.2297 indep_weeks_with_cand 166
+FUNNEL anchor entry cand bucket gt5: 3853 share 0.6815 indep_weeks_with_cand 195
+FUNNEL anchor entry cand bucket unknown: 0 share 0.0000 indep_weeks_with_cand 0
+MASK-SHARE 2021: n=728 {'lt2': 0.162, '2to5': 0.411, 'gt5': 0.427, 'unknown': 0.0}
+MASK-SHARE 2022: n=1445 {'lt2': 0.153, '2to5': 0.204, 'gt5': 0.643, 'unknown': 0.0}
+MASK-SHARE 2023: n=1200 {'lt2': 0.129, '2to5': 0.212, 'gt5': 0.659, 'unknown': 0.0}
+MASK-SHARE 2024: n=2783 {'lt2': 0.052, '2to5': 0.197, 'gt5': 0.751, 'unknown': 0.0}
+MASK-SHARE 2025: n=1360 {'lt2': 0.036, '2to5': 0.25, 'gt5': 0.714, 'unknown': 0.0}
+MASK-SHARE 2026: n=909 {'lt2': 0.039, '2to5': 0.194, 'gt5': 0.768, 'unknown': 0.0}
+RUN BASE62_anchor: c0.0025={'med': 3.119, 'p10': 2.68, 'p90': 3.62, 'mdd': -0.193, 'ntr': 675} c0.005={'med': 2.535, 'p10': 2.185, 'p90': 2.947, 'mdd': -0.216, 'ntr': 675} c0.01={'med': 1.676, 'p10': 1.453, 'p90': 1.96, 'mdd': -0.286, 'ntr': 675}
+BASE-CHECK anchor 0.5% med 2.535 vs 62 anchor 2.535 (contains 348 same-day misalignment: gate/elig at entry-day close)
+BENCH main-EW {'fin': 1.346, 'mdd': -0.308} seg21-23 {'fin': 1.202, 'mdd': -0.248} seg24-26 {'fin': 1.115, 'mdd': -0.294}
+WEEKLY-T base vs bench {'nwk': 303, 'mean_wk_excess': 0.0017, 't': 1.11, 'p': 0.2694}
+RUN BASE_seg2021-23: c0.0025={'med': 1.303, 'p10': 1.223, 'p90': 1.415, 'mdd': -0.144, 'ntr': 330} c0.005={'med': 1.175, 'p10': 1.102, 'p90': 1.277, 'mdd': -0.163, 'ntr': 330} c0.01={'med': 0.956, 'p10': 0.894, 'p90': 1.039, 'mdd': -0.202, 'ntr': 330}
+RUN BASE_seg2024-26: c0.0025={'med': 2.494, 'p10': 2.046, 'p90': 2.843, 'mdd': -0.194, 'ntr': 344} c0.005={'med': 2.247, 'p10': 1.841, 'p90': 2.561, 'mdd': -0.207, 'ntr': 344} c0.01={'med': 1.821, 'p10': 1.489, 'p90': 2.076, 'mdd': -0.234, 'ntr': 344}
+RUN BUCKET_lt2: c0.0025={'med': 0.862, 'p10': 0.862, 'p90': 0.889, 'mdd': -0.235, 'ntr': 148} c0.005={'med': 0.825, 'p10': 0.824, 'p90': 0.849, 'mdd': -0.252, 'ntr': 148} c0.01={'med': 0.758, 'p10': 0.758, 'p90': 0.777, 'mdd': -0.295, 'ntr': 148}
+WEEKLY-T bucket lt2 vs bench {'nwk': 303, 'mean_wk_excess': -0.002, 't': -1.25, 'p': 0.2133} | vs base {'nwk': 303, 'mean_wk_excess': -0.0037, 't': -2.95, 'p': 0.0034} | avg_expo 0.130
+RUN BUCKET_lt2_seg2021-23: c0.0025={'med': 0.934, 'p10': 0.934, 'p90': 0.934, 'mdd': -0.135, 'ntr': 101} c0.005={'med': 0.909, 'p10': 0.909, 'p90': 0.909, 'mdd': -0.142, 'ntr': 101} c0.01={'med': 0.862, 'p10': 0.862, 'p90': 0.862, 'mdd': -0.157, 'ntr': 101}
+RUN BUCKET_lt2_seg2024-26: c0.0025={'med': 0.929, 'p10': 0.929, 'p90': 0.963, 'mdd': -0.207, 'ntr': 47} c0.005={'med': 0.914, 'p10': 0.914, 'p90': 0.946, 'mdd': -0.209, 'ntr': 47} c0.01={'med': 0.885, 'p10': 0.884, 'p90': 0.914, 'mdd': -0.219, 'ntr': 47}
+YEARLY-RESET bucket lt2 0.5% med {2021: 0.907, 2022: 1.052, 2023: 0.948, 2024: 0.84, 2025: 1.082, 2026: 0.997}
+RUN BUCKET_2to5: c0.0025={'med': 1.95, 'p10': 1.812, 'p90': 2.187, 'mdd': -0.208, 'ntr': 339} c0.005={'med': 1.744, 'p10': 1.62, 'p90': 1.956, 'mdd': -0.219, 'ntr': 339} c0.01={'med': 1.397, 'p10': 1.294, 'p90': 1.573, 'mdd': -0.249, 'ntr': 339}
+WEEKLY-T bucket 2to5 vs bench {'nwk': 303, 'mean_wk_excess': 0.0004, 't': 0.28, 'p': 0.7795} | vs base {'nwk': 303, 'mean_wk_excess': -0.0012, 't': -1.11, 'p': 0.2699} | avg_expo 0.296
+RUN BUCKET_2to5_seg2021-23: c0.0025={'med': 1.53, 'p10': 1.505, 'p90': 1.565, 'mdd': -0.076, 'ntr': 161} c0.005={'med': 1.448, 'p10': 1.425, 'p90': 1.481, 'mdd': -0.079, 'ntr': 161} c0.01={'med': 1.3, 'p10': 1.28, 'p90': 1.328, 'mdd': -0.086, 'ntr': 161}
+RUN BUCKET_2to5_seg2024-26: c0.0025={'med': 1.253, 'p10': 1.184, 'p90': 1.318, 'mdd': -0.204, 'ntr': 179} c0.005={'med': 1.186, 'p10': 1.12, 'p90': 1.246, 'mdd': -0.211, 'ntr': 179} c0.01={'med': 1.065, 'p10': 1.003, 'p90': 1.113, 'mdd': -0.227, 'ntr': 179}
+YEARLY-RESET bucket 2to5 0.5% med {2021: 1.071, 2022: 1.293, 2023: 1.047, 2024: 0.88, 2025: 1.376, 2026: 0.929}
+RUN BUCKET_gt5: c0.0025={'med': 3.119, 'p10': 2.686, 'p90': 3.459, 'mdd': -0.252, 'ntr': 586} c0.005={'med': 2.62, 'p10': 2.251, 'p90': 2.915, 'mdd': -0.263, 'ntr': 586} c0.01={'med': 1.849, 'p10': 1.583, 'p90': 2.09, 'mdd': -0.297, 'ntr': 586}
+WEEKLY-T bucket gt5 vs bench {'nwk': 303, 'mean_wk_excess': 0.0018, 't': 1.15, 'p': 0.2498} | vs base {'nwk': 303, 'mean_wk_excess': 0.0001, 't': 0.14, 'p': 0.8918} | avg_expo 0.513
+RUN BUCKET_gt5_seg2021-23: c0.0025={'med': 1.287, 'p10': 1.211, 'p90': 1.361, 'mdd': -0.124, 'ntr': 281} c0.005={'med': 1.183, 'p10': 1.11, 'p90': 1.251, 'mdd': -0.132, 'ntr': 281} c0.01={'med': 1.0, 'p10': 0.934, 'p90': 1.057, 'mdd': -0.161, 'ntr': 281}
+RUN BUCKET_gt5_seg2024-26: c0.0025={'med': 2.281, 'p10': 1.976, 'p90': 2.693, 'mdd': -0.261, 'ntr': 305} c0.005={'med': 2.078, 'p10': 1.799, 'p90': 2.461, 'mdd': -0.272, 'ntr': 305} c0.01={'med': 1.724, 'p10': 1.49, 'p90': 2.054, 'mdd': -0.296, 'ntr': 305}
+YEARLY-RESET bucket gt5 0.5% med {2021: 1.016, 2022: 1.02, 2023: 1.077, 2024: 1.182, 2025: 1.528, 2026: 1.152}
+RUN BUCKET_unknown: c0.0025={'med': 1.0, 'p10': 1.0, 'p90': 1.0, 'mdd': 0.0, 'ntr': 0} c0.005={'med': 1.0, 'p10': 1.0, 'p90': 1.0, 'mdd': 0.0, 'ntr': 0} c0.01={'med': 1.0, 'p10': 1.0, 'p90': 1.0, 'mdd': 0.0, 'ntr': 0}
+WEEKLY-T bucket unknown vs bench {'nwk': 303, 'mean_wk_excess': -0.0014, 't': -0.84, 'p': 0.3995} | vs base {'nwk': 303, 'mean_wk_excess': -0.0031, 't': -2.1, 'p': 0.0368} | avg_expo 0.000
+RUN BUCKET_unknown_seg2021-23: c0.0025={'med': 1.0, 'p10': 1.0, 'p90': 1.0, 'mdd': 0.0, 'ntr': 0} c0.005={'med': 1.0, 'p10': 1.0, 'p90': 1.0, 'mdd': 0.0, 'ntr': 0} c0.01={'med': 1.0, 'p10': 1.0, 'p90': 1.0, 'mdd': 0.0, 'ntr': 0}
+RUN BUCKET_unknown_seg2024-26: c0.0025={'med': 1.0, 'p10': 1.0, 'p90': 1.0, 'mdd': 0.0, 'ntr': 0} c0.005={'med': 1.0, 'p10': 1.0, 'p90': 1.0, 'mdd': 0.0, 'ntr': 0} c0.01={'med': 1.0, 'p10': 1.0, 'p90': 1.0, 'mdd': 0.0, 'ntr': 0}
+YEARLY-RESET bucket unknown 0.5% med {2021: 1.0, 2022: 1.0, 2023: 1.0, 2024: 1.0, 2025: 1.0, 2026: 1.0}
+WEEKLY-T lt2 vs gt5 {'nwk': 303, 'mean_wk_excess': -0.0038, 't': -2.97, 'p': 0.0032}
+WEEKLY-T 2to5 vs gt5 {'nwk': 303, 'mean_wk_excess': -0.0013, 't': -1.08, 'p': 0.2792}
+WEEKLY-T lt2 vs 2to5 {'nwk': 303, 'mean_wk_excess': -0.0025, 't': -2.61, 'p': 0.0095}
+RUN RANDOM_lt2: c0.0025={'med': 0.794, 'p10': 0.571, 'p90': 1.071, 'mdd': -0.352, 'ntr': 816} c0.005={'med': 0.614, 'p10': 0.441, 'p90': 0.83, 'mdd': -0.447, 'ntr': 816} c0.01={'med': 0.368, 'p10': 0.263, 'p90': 0.497, 'mdd': -0.663, 'ntr': 816}
+WEEKLY-T bucket lt2 vs its random {'nwk': 303, 'mean_wk_excess': 0.001, 't': 0.69, 'p': 0.4877} | selection_contrib_med 0.211
+RUN RANDOM_2to5: c0.0025={'med': 1.235, 'p10': 0.987, 'p90': 1.929, 'mdd': -0.316, 'ntr': 815} c0.005={'med': 0.957, 'p10': 0.765, 'p90': 1.498, 'mdd': -0.393, 'ntr': 815} c0.01={'med': 0.573, 'p10': 0.458, 'p90': 0.902, 'mdd': -0.545, 'ntr': 815}
+WEEKLY-T bucket 2to5 vs its random {'nwk': 303, 'mean_wk_excess': 0.002, 't': 1.47, 'p': 0.1433} | selection_contrib_med 0.787
+RUN RANDOM_gt5: c0.0025={'med': 1.07, 'p10': 0.809, 'p90': 1.689, 'mdd': -0.356, 'ntr': 815} c0.005={'med': 0.829, 'p10': 0.626, 'p90': 1.311, 'mdd': -0.427, 'ntr': 815} c0.01={'med': 0.497, 'p10': 0.374, 'p90': 0.789, 'mdd': -0.577, 'ntr': 815}
+WEEKLY-T bucket gt5 vs its random {'nwk': 303, 'mean_wk_excess': 0.0038, 't': 2.88, 'p': 0.0043} | selection_contrib_med 1.791
+EVENT candidate fwd10 net0.5% (exit t+10 close, no deferral; overlapping, descriptive):
+EVENT lt2: n=502 mean -0.0017 median -0.0117 win 0.402 p10 -0.0923 p90 0.1018 | by_year_mean {'2021': (74, -0.0165), '2022': (142, 0.0148), '2023': (106, -0.0059), '2024': (107, -0.0269), '2025': (40, 0.0578), '2026': (33, -0.0167)}
+EVENT 2to5: n=1299 mean 0.0124 median 0.0037 win 0.528 p10 -0.0791 p90 0.0996 | by_year_mean {'2021': (198, 0.0086), '2022': (211, 0.0352), '2023': (146, 0.0116), '2024': (327, -0.0102), '2025': (274, 0.0326), '2026': (143, -0.0018)}
+EVENT gt5: n=3853 mean 0.0025 median 0.0004 win 0.505 p10 -0.1003 p90 0.0917 | by_year_mean {'2021': (245, 0.0112), '2022': (693, 0.0104), '2023': (469, 0.0125), '2024': (1128, -0.0251), '2025': (835, 0.0158), '2026': (483, 0.0184)}
+EVENT unknown: n=0
+EVENT ALL: n=5654 mean 0.0044 median 0.0001 win 0.501 p10 -0.0946 p90 0.0959 | by_year_mean {'2021': (517, 0.0062), '2022': (1046, 0.016), '2023': (721, 0.0096), '2024': (1562, -0.0221), '2025': (1149, 0.0213), '2026': (659, 0.0123)}
+TRADES pooled lt2: n=4440 per_seed 148.0 mean_net -0.0089 median_net -0.0204 win 0.354 deferred_share 0.0182 top5pct_share_of_net -1.261
+TRADES pooled 2to5: n=10178 per_seed 339.3 mean_net 0.0131 median_net 0.0025 win 0.528 deferred_share 0.0130 top5pct_share_of_net 0.986
+TRADES pooled gt5: n=17590 per_seed 586.3 mean_net 0.0149 median_net 0.0040 win 0.531 deferred_share 0.0114 top5pct_share_of_net 1.043
+VARIANTS (0.5% focus, all 3 costs printed):
+RUN V1_thr1_3y_young: c0.0025={'med': 0.923, 'p10': 0.923, 'p90': 0.923, 'mdd': -0.122, 'ntr': 39} c0.005={'med': 0.912, 'p10': 0.912, 'p90': 0.912, 'mdd': -0.13, 'ntr': 39} c0.01={'med': 0.89, 'p10': 0.89, 'p90': 0.89, 'mdd': -0.147, 'ntr': 39}
+RUN V1_thr1_3y_mid: c0.0025={'med': 1.096, 'p10': 1.072, 'p90': 1.151, 'mdd': -0.208, 'ntr': 196} c0.005={'med': 1.029, 'p10': 1.007, 'p90': 1.077, 'mdd': -0.222, 'ntr': 196} c0.01={'med': 0.911, 'p10': 0.894, 'p90': 0.948, 'mdd': -0.252, 'ntr': 196}
+RUN V1_thr1_3y_old: c0.0025={'med': 3.196, 'p10': 2.78, 'p90': 4.056, 'mdd': -0.226, 'ntr': 645} c0.005={'med': 2.627, 'p10': 2.288, 'p90': 3.325, 'mdd': -0.241, 'ntr': 645} c0.01={'med': 1.758, 'p10': 1.544, 'p90': 2.262, 'mdd': -0.291, 'ntr': 645}
+RUN V2_thr3_7y_young: c0.0025={'med': 1.066, 'p10': 1.033, 'p90': 1.1, 'mdd': -0.225, 'ntr': 233} c0.005={'med': 0.982, 'p10': 0.955, 'p90': 1.012, 'mdd': -0.24, 'ntr': 233} c0.01={'med': 0.843, 'p10': 0.819, 'p90': 0.867, 'mdd': -0.275, 'ntr': 233}
+RUN V2_thr3_7y_mid: c0.0025={'med': 2.156, 'p10': 2.029, 'p90': 2.308, 'mdd': -0.228, 'ntr': 431} c0.005={'med': 1.876, 'p10': 1.77, 'p90': 2.001, 'mdd': -0.237, 'ntr': 431} c0.01={'med': 1.427, 'p10': 1.351, 'p90': 1.534, 'mdd': -0.266, 'ntr': 431}
+RUN V2_thr3_7y_old: c0.0025={'med': 3.27, 'p10': 2.827, 'p90': 4.109, 'mdd': -0.278, 'ntr': 519} c0.005={'med': 2.817, 'p10': 2.42, 'p90': 3.538, 'mdd': -0.289, 'ntr': 519} c0.01={'med': 2.095, 'p10': 1.779, 'p90': 2.663, 'mdd': -0.323, 'ntr': 519}
+RUN V3_calendar_lt2: c0.0025={'med': 0.862, 'p10': 0.862, 'p90': 0.889, 'mdd': -0.235, 'ntr': 148} c0.005={'med': 0.825, 'p10': 0.824, 'p90': 0.849, 'mdd': -0.252, 'ntr': 148} c0.01={'med': 0.758, 'p10': 0.758, 'p90': 0.777, 'mdd': -0.295, 'ntr': 148}
+RUN V3_calendar_2to5: c0.0025={'med': 1.95, 'p10': 1.812, 'p90': 2.187, 'mdd': -0.208, 'ntr': 339} c0.005={'med': 1.744, 'p10': 1.62, 'p90': 1.956, 'mdd': -0.219, 'ntr': 339} c0.01={'med': 1.397, 'p10': 1.294, 'p90': 1.573, 'mdd': -0.249, 'ntr': 339}
+RUN V3_calendar_gt5: c0.0025={'med': 3.119, 'p10': 2.686, 'p90': 3.459, 'mdd': -0.252, 'ntr': 586} c0.005={'med': 2.62, 'p10': 2.251, 'p90': 2.915, 'mdd': -0.263, 'ntr': 586} c0.01={'med': 1.849, 'p10': 1.583, 'p90': 2.09, 'mdd': -0.297, 'ntr': 586}
+RUN V4_proxyfill_lt2: c0.0025={'med': 0.862, 'p10': 0.862, 'p90': 0.889, 'mdd': -0.235, 'ntr': 148} c0.005={'med': 0.825, 'p10': 0.824, 'p90': 0.849, 'mdd': -0.252, 'ntr': 148} c0.01={'med': 0.758, 'p10': 0.758, 'p90': 0.777, 'mdd': -0.295, 'ntr': 148}
+RUN V4_proxyfill_2to5: c0.0025={'med': 1.95, 'p10': 1.812, 'p90': 2.187, 'mdd': -0.208, 'ntr': 339} c0.005={'med': 1.744, 'p10': 1.62, 'p90': 1.956, 'mdd': -0.219, 'ntr': 339} c0.01={'med': 1.397, 'p10': 1.294, 'p90': 1.573, 'mdd': -0.249, 'ntr': 339}
+RUN V4_proxyfill_gt5: c0.0025={'med': 3.119, 'p10': 2.686, 'p90': 3.459, 'mdd': -0.252, 'ntr': 586} c0.005={'med': 2.62, 'p10': 2.251, 'p90': 2.915, 'mdd': -0.263, 'ntr': 586} c0.01={'med': 1.849, 'p10': 1.583, 'p90': 2.09, 'mdd': -0.297, 'ntr': 586}
+RUN V5_clean_lt2: c0.0025={'med': 0.888, 'p10': 0.888, 'p90': 0.917, 'mdd': -0.247, 'ntr': 152} c0.005={'med': 0.846, 'p10': 0.846, 'p90': 0.872, 'mdd': -0.257, 'ntr': 152} c0.01={'med': 0.772, 'p10': 0.772, 'p90': 0.792, 'mdd': -0.285, 'ntr': 152}
+RUN V5_clean_2to5: c0.0025={'med': 1.544, 'p10': 1.498, 'p90': 1.62, 'mdd': -0.203, 'ntr': 348} c0.005={'med': 1.371, 'p10': 1.326, 'p90': 1.434, 'mdd': -0.217, 'ntr': 348} c0.01={'med': 1.088, 'p10': 1.049, 'p90': 1.131, 'mdd': -0.257, 'ntr': 348}
+RUN V5_clean_gt5: c0.0025={'med': 2.63, 'p10': 2.283, 'p90': 3.087, 'mdd': -0.167, 'ntr': 598} c0.005={'med': 2.195, 'p10': 1.91, 'p90': 2.591, 'mdd': -0.181, 'ntr': 598} c0.01={'med': 1.53, 'p10': 1.338, 'p90': 1.826, 'mdd': -0.239, 'ntr': 598}
+RUN V5_clean_ALL: c0.0025={'med': 2.382, 'p10': 2.082, 'p90': 2.743, 'mdd': -0.217, 'ntr': 686} c0.005={'med': 1.926, 'p10': 1.683, 'p90': 2.231, 'mdd': -0.246, 'ntr': 686} c0.01={'med': 1.267, 'p10': 1.099, 'p90': 1.468, 'mdd': -0.33, 'ntr': 686}
+RUN V6_nogate_lt2: c0.0025={'med': 0.898, 'p10': 0.895, 'p90': 0.925, 'mdd': -0.227, 'ntr': 206} c0.005={'med': 0.844, 'p10': 0.841, 'p90': 0.866, 'mdd': -0.243, 'ntr': 206} c0.01={'med': 0.751, 'p10': 0.747, 'p90': 0.766, 'mdd': -0.296, 'ntr': 206}
+RUN V6_nogate_2to5: c0.0025={'med': 2.218, 'p10': 2.117, 'p90': 2.34, 'mdd': -0.226, 'ntr': 449} c0.005={'med': 1.909, 'p10': 1.83, 'p90': 2.018, 'mdd': -0.249, 'ntr': 449} c0.01={'med': 1.422, 'p10': 1.364, 'p90': 1.51, 'mdd': -0.305, 'ntr': 449}
+RUN V6_nogate_gt5: c0.0025={'med': 3.0, 'p10': 2.72, 'p90': 3.694, 'mdd': -0.282, 'ntr': 790} c0.005={'med': 2.363, 'p10': 2.143, 'p90': 2.897, 'mdd': -0.306, 'ntr': 790} c0.01={'med': 1.471, 'p10': 1.322, 'p90': 1.798, 'mdd': -0.375, 'ntr': 790}
+RUN V7_H5_lt2: c0.0025={'med': 0.895, 'p10': 0.88, 'p90': 0.903, 'mdd': -0.192, 'ntr': 196} c0.005={'med': 0.84, 'p10': 0.828, 'p90': 0.849, 'mdd': -0.228, 'ntr': 196} c0.01={'med': 0.749, 'p10': 0.739, 'p90': 0.76, 'mdd': -0.292, 'ntr': 196}
+RUN V7_H5_2to5: c0.0025={'med': 1.378, 'p10': 1.338, 'p90': 1.42, 'mdd': -0.193, 'ntr': 465} c0.005={'med': 1.179, 'p10': 1.143, 'p90': 1.209, 'mdd': -0.199, 'ntr': 465} c0.01={'med': 0.887, 'p10': 0.857, 'p90': 0.907, 'mdd': -0.272, 'ntr': 465}
+RUN V7_H5_gt5: c0.0025={'med': 2.041, 'p10': 1.797, 'p90': 2.381, 'mdd': -0.236, 'ntr': 936} c0.005={'med': 1.523, 'p10': 1.34, 'p90': 1.768, 'mdd': -0.258, 'ntr': 936} c0.01={'med': 0.849, 'p10': 0.745, 'p90': 0.987, 'mdd': -0.346, 'ntr': 936}
+RUN V8_H15_lt2: c0.0025={'med': 0.929, 'p10': 0.906, 'p90': 0.945, 'mdd': -0.182, 'ntr': 127} c0.005={'med': 0.896, 'p10': 0.873, 'p90': 0.911, 'mdd': -0.194, 'ntr': 127} c0.01={'med': 0.834, 'p10': 0.811, 'p90': 0.848, 'mdd': -0.218, 'ntr': 127}
+RUN V8_H15_2to5: c0.0025={'med': 1.979, 'p10': 1.885, 'p90': 2.1, 'mdd': -0.205, 'ntr': 286} c0.005={'med': 1.812, 'p10': 1.732, 'p90': 1.927, 'mdd': -0.212, 'ntr': 286} c0.01={'med': 1.525, 'p10': 1.463, 'p90': 1.625, 'mdd': -0.221, 'ntr': 286}
+RUN V8_H15_gt5: c0.0025={'med': 2.008, 'p10': 1.819, 'p90': 2.492, 'mdd': -0.228, 'ntr': 433} c0.005={'med': 1.756, 'p10': 1.589, 'p90': 2.193, 'mdd': -0.235, 'ntr': 433} c0.01={'med': 1.348, 'p10': 1.213, 'p90': 1.687, 'mdd': -0.258, 'ntr': 433}
+RUN V9_exclude_lt2: c0.0025={'med': 3.146, 'p10': 2.691, 'p90': 3.749, 'mdd': -0.217, 'ntr': 657} c0.005={'med': 2.585, 'p10': 2.191, 'p90': 3.056, 'mdd': -0.233, 'ntr': 657} c0.01={'med': 1.743, 'p10': 1.452, 'p90': 2.031, 'mdd': -0.284, 'ntr': 657}
+RUN V9_exclude_2to5: c0.0025={'med': 2.7, 'p10': 2.337, 'p90': 3.005, 'mdd': -0.232, 'ntr': 613} c0.005={'med': 2.221, 'p10': 1.93, 'p90': 2.5, 'mdd': -0.262, 'ntr': 613} c0.01={'med': 1.512, 'p10': 1.309, 'p90': 1.71, 'mdd': -0.378, 'ntr': 613}
+RUN V9_exclude_gt5: c0.0025={'med': 1.932, 'p10': 1.806, 'p90': 2.16, 'mdd': -0.219, 'ntr': 420} c0.005={'med': 1.696, 'p10': 1.58, 'p90': 1.893, 'mdd': -0.232, 'ntr': 420} c0.01={'med': 1.309, 'p10': 1.218, 'p90': 1.459, 'mdd': -0.266, 'ntr': 420}
+ROLLING pseudo-OOS (bucket def + 62 params full-sample chosen; only bucket choice is rolling):
+ROLL 2024: train{'start': '2021-01-01', 'end': '2023-12-31'} med {'lt2': 0.909, '2to5': 1.448, 'gt5': 1.183} chosen 2to5 | test med {'lt2': 0.84, '2to5': 0.88, 'gt5': 1.182} chosen_test 0.88
+ROLL 2025: train{'start': '2022-01-01', 'end': '2024-12-31'} med {'lt2': 0.85, '2to5': 1.198, 'gt5': 1.283} chosen gt5 | test med {'lt2': 1.082, '2to5': 1.376, 'gt5': 1.528} chosen_test 1.528
+ROLL 2026: train{'start': '2023-01-01', 'end': '2025-12-31'} med {'lt2': 0.848, '2to5': 1.259, 'gt5': 1.996} chosen gt5 | test med {'lt2': 0.997, '2to5': 0.929, 'gt5': 1.152} chosen_test 1.152
+ROLL cumulative 2024-26 chosen 1.549 fixed_gt5 2.081
+REGIME lt2 bench>+2%: n_mo 31 strat_mean 0.0042 bench_mean 0.0573 excess -0.0531 pos_share 0.387
+REGIME lt2 bench-2..2%: n_mo 17 strat_mean -0.0091 bench_mean -0.0025 excess -0.0066 pos_share 0.176
+REGIME lt2 bench<-2%: n_mo 23 strat_mean -0.0065 bench_mean -0.0566 excess 0.0501 pos_share 0.043
+REGIME lt2 worst3_months [('2024-04', -0.1138, -0.0129), ('2021-06', -0.0575, 0.0116), ('2021-07', -0.0453, -0.0229)] pos_months 16/71
+REGIME 2to5 bench>+2%: n_mo 31 strat_mean 0.0276 bench_mean 0.0573 excess -0.0297 pos_share 0.677
+REGIME 2to5 bench-2..2%: n_mo 17 strat_mean -0.0063 bench_mean -0.0025 excess -0.0038 pos_share 0.353
+REGIME 2to5 bench<-2%: n_mo 23 strat_mean -0.0060 bench_mean -0.0566 excess 0.0506 pos_share 0.217
+REGIME 2to5 worst3_months [('2024-04', -0.1091, -0.0129), ('2024-08', -0.0494, -0.0334), ('2026-03', -0.0479, -0.081)] pos_months 32/71
+REGIME gt5 bench>+2%: n_mo 31 strat_mean 0.0482 bench_mean 0.0573 excess -0.0091 pos_share 0.742
+REGIME gt5 bench-2..2%: n_mo 17 strat_mean -0.0123 bench_mean -0.0025 excess -0.0098 pos_share 0.294
+REGIME gt5 bench<-2%: n_mo 23 strat_mean -0.0099 bench_mean -0.0566 excess 0.0467 pos_share 0.261
+REGIME gt5 worst3_months [('2024-04', -0.1226, -0.0129), ('2026-03', -0.0682, -0.081), ('2022-04', -0.0487, -0.1345)] pos_months 34/71
+SEED0 base trades n=676 bucket_counts {'gt5': 446, '2to5': 169, 'lt2': 61}
+BEST10 seed0:
+     sym  name        ipo  age_y_sig bucket      entry       exit  hold  r_net05  bench_hold  became_ST
+sh605058  澳弘电子 2020-10-21       5.88    gt5 2026-09-08 2026-09-22    10   0.8492     -0.0077      False
+sh603021 *ST华鹏 2015-04-23       9.47    gt5 2024-10-11 2024-10-25    10   0.7988      0.0868      False
+sh603958  哈森股份 2016-06-29       9.57    gt5 2026-01-23 2026-02-06    10   0.5918     -0.0216      False
+sz001400  江顺科技 2025-04-24       0.65    lt2 2025-12-22 2026-01-07    10   0.4341      0.0356      False
+sh603192  汇得科技 2018-08-28       7.12    gt5 2025-10-13 2025-10-27    10   0.4056      0.0163      False
+sh603895  天永智能 2018-01-22       4.30   2to5 2022-05-13 2022-05-27    10   0.3843      0.0324      False
+sh603822  ST嘉澳 2016-04-28       8.56    gt5 2024-11-20 2024-12-04    10   0.3539      0.0209      False
+sz002856 *ST美芝 2017-03-20       9.09    gt5 2026-04-24 2026-05-13    10   0.3011      0.0431       True
+sh605128  上海沿浦 2020-09-15       1.21    lt2 2021-12-01 2021-12-15    10   0.2918      0.0146      False
+sz002072   凯瑞德 2006-10-18      17.79    gt5 2024-08-01 2024-08-15    10   0.2816     -0.0203      False
+WORST10 seed0:
+     sym  name        ipo  age_y_sig bucket      entry       exit  hold  r_net05  bench_hold  became_ST
+sh600421  退市华嵘 2004-06-07      20.80    gt5 2025-03-26 2025-04-10    10  -0.2275     -0.0802      False
+sh600561  江西长运 2002-07-16      21.71    gt5 2024-04-02 2024-04-18    10  -0.2018     -0.0693      False
+sz002634 *ST棒杰 2011-12-05      13.02    gt5 2024-12-13 2024-12-27    10  -0.1991     -0.0539      False
+sh600421  退市华嵘 2004-06-07      17.21    gt5 2021-08-25 2021-09-08    10  -0.1879      0.0489      False
+sz002910  庄园牧场 2017-10-31       6.42    gt5 2024-04-03 2024-04-19    10  -0.1844     -0.0706      False
+sh600626  申达股份 1993-01-07      31.25    gt5 2024-04-09 2024-04-23    10  -0.1793     -0.0714      False
+sz001259  利仁科技 2022-08-31       4.06   2to5 2026-09-22 2026-10-14    10  -0.1715     -0.0484      False
+sz002691 *ST冀凯 2012-07-31      12.77    gt5 2025-05-09 2025-05-23    10  -0.1684      0.0058      False
+sh603680  今创集团 2018-02-27       3.21   2to5 2021-05-14 2021-05-28    10  -0.1639      0.0152      False
+sh603848   好太太 2017-12-01       8.43    gt5 2026-05-11 2026-05-25    10  -0.1565     -0.0425      False
+SEED0 bucket lt2: n=61 mean_net -0.0029 win 0.361 best [['sz001400', '江顺科技', '2025-12-22', 0.4341]] worst [['sz002995', '天地在线', '2022-03-30', -0.1416]]
+SEED0 bucket 2to5: n=169 mean_net 0.0147 win 0.574 best [['sh603895', '天永智能', '2022-05-13', 0.3843]] worst [['sz001259', '利仁科技', '2026-09-22', -0.1715]]
+SEED0 bucket gt5: n=446 mean_net 0.0129 win 0.525 best [['sh605058', '澳弘电子', '2026-09-08', 0.8492]] worst [['sh600421', '退市华嵘', '2025-03-26', -0.2275]]
+LOSS-DIAG seed0: n_loss 323 became_ST 0 bench_also_down 189 loss_by_bucket {'gt5': 212, '2to5': 72, 'lt2': 39}
+TRIALS this run: 88 slot-engine runs (each 30 seeds x 3 costs unless noted) + event layer; 62 rule/params inherited from prior ~15000-set search (62 report), bucket thresholds 2/5y pre-specified by task, variants V1-V9 counted above
+NOTE anchor=62口径含348同日错位(gate/elig用入场日t收盘、t收盘买); V5_clean为干净口径; 真实滑点未核实; ipoDate来源meta.csv本地文件, 其本身准确性未核实
