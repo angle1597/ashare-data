@@ -425,12 +425,12 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 314. 全部活着策略的相关性矩阵与等权/风险平价组合（扣0.5%，两段）。交付 research/helper/314_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 04:03 三腿等权/风险平价终值3.168/3.204、回撤-17.7%/-16.0%，买回撤非新增收益，不过线（314_corr_combo）。
 315. 死掉方向清单：把已被证伪的方向各一句话＋数字汇总到 research/helper/graveyard.md，防止重复研究。交付 research/helper/315_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 04:08 死掉方向73条汇总graveyard.md（262死50+290死15+291–314否定改法8），原文照抄不新增判定（315_graveyard）。
 316. 新方向提案：帮手自选 3 个未研究过的 A 股主板可检验假设，写预注册判据后各做一次（不许调参重试）。交付 research/helper/316_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 04:09 3个新假设（锤子线/缩量新高/低MAX）预注册各跑一次全判死，终值0.1204/0.3617/0.8125，无过线（316_new_hypotheses）。
-317. 冷门池62按市值分五档（主板）逐档收益与回撤，扣0.5%，两段。交付 research/helper/317_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-318. 62 按行业（申万一级）分组，看收益是否集中在个别行业，去掉最强行业后终值。交付 research/helper/318_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-319. 62 持有期 3/5/10/20 日邻域，扣0.25/0.5/1%，两段对照。交付 research/helper/319_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-320. 62 入场日星期效应：周一至周五分别入场的收益差异与t值。交付 research/helper/320_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-321. 62 在大盘（沪深300 20日线上/下）两种状态下的表现。交付 research/helper/321_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-322. 62 候选数过少/过多的周：空仓与满仓规则对终值的影响。交付 research/helper/322_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+317. 冷门池62按市值分五档（主板）逐档收益与回撤，扣0.5%，两段。交付 research/helper/317_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 04:15 62本质最小市值策略（候选75.04%在最小五分位、只做Q1终值2.598 vs基线2.535周t差0.03不显著，市值代理未核实），不加市值过滤（317_size_quintile）。
+318. 62 按行业（申万一级）分组，看收益是否集中在个别行业，去掉最强行业后终值。交付 research/helper/318_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 04:15 申万一级未核实（代理覆盖37.0%事件），剔最强已映射行业终值2.604 vs基线2.535，62不靠个别已映射行业、不加行业过滤（318_industry）。
+319. 62 持有期 3/5/10/20 日邻域，扣0.25/0.5/1%，两段对照。交付 research/helper/319_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 04:15 持有期3/5/10/20日0.5%终值1.029/1.610/2.535/2.387，对等权周t全不显著，维持10日（319_hold_grid）。
+320. 62 入场日星期效应：周一至周五分别入场的收益差异与t值。交付 research/helper/320_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 04:15 无星期效应（ANOVA p=0.774、两两最大|t|=1.10<Bonferroni2.81，单星期臂全低于基线），不采纳星期过滤（320_weekday）。
+321. 62 在大盘（沪深300 20日线上/下）两种状态下的表现。交付 research/helper/321_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 04:15 沪深300未核实、等权20日线代理：线上毛均值0.0185 vs线下0.0026，去门终值2.381回撤-0.375 vs原版2.535/-0.216，门保留（321_market_state）。
+322. 62 候选数过少/过多的周：空仓与满仓规则对终值的影响。交付 research/helper/322_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 04:15 只剩1只空仓终值2.921 vs同流2.589但周t差0.92不显著、增益全在后段记观察，其余空仓/满仓规则无效，维持基线（322_candidate_count）。
 323. 62 止损 -8/-10/-15% 与不止损对比，含跌停卖不出的处理。交付 research/helper/323_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
 324. 62 加入财报披露窗口回避（披露前5日不买）的影响。交付 research/helper/324_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
 325. 62 剔除小于 3 元边界附近（3–4元）票后的稳健性。交付 research/helper/325_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
