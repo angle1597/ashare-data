@@ -556,8 +556,14 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 440. 真实成本核对：佣金+印花税+过户费+冲击，按 1 万/10 万本金给出分项，和 0.25/0.5/1% 三档对照（交付：research/helper/440_cost_real/） ✅ 2026-12-12 06:52 0.5%档对W4两档本金与62/10万够用，62/1万被最低佣金锁在≈1%档（总成本0.8744%），成本档须按本金×结构标（440_cost_real）。
 441. 把已完成项汇总成一页 research/helper/00_index.md：每项一句结论＋关键数字＋是否过线＋是否证伪（交付：research/helper/441_summary_v2/） ✅ 2026-12-12 06:20 索引00_index.md生成（404项已✅一句结论），正式过线=0（441_summary_v2）。
 
-442. W4精确涨停阈值版预注册：以438 EXACT口径冻结参数、与A95并行纸面跟踪判别标准（满50笔净均值/周t），不得沿用A95历史终值。交付 research/helper/442_exact_prereg/（report.md含P2固定表+run.py+output.txt）。
-443. 62纸面口径定版：按440成本分项定1万/10万两档纸面记账规则（免五与否、整手约束、最低佣金），回算424候选。交付 research/helper/443_paper_cost_rule/（report.md含P2固定表+run.py+output.txt）。
-444. 行业映射补齐：申万一级成分映射来源核查与覆盖率提升方案，映射后重算432集中度。交付 research/helper/444_industry_map/（report.md含P2固定表+run.py+output.txt）。
-445. 深市竞价量补齐：核查crawl/auction.py在Actions的验收状态与未覆盖33笔回填路径，缺口标未核实。交付 research/helper/445_sz_auction/（report.md含P2固定表+run.py+output.txt）。
-446. 索引增量更新：把383/417-440结论并入research/helper/00_index.md，正式过线计数复核。交付 research/helper/446_index_update/（report.md含P2固定表+run.py+output.txt）。
+442. W4精确涨停阈值版预注册：以438 EXACT口径冻结参数、与A95并行纸面跟踪判别标准（满50笔净均值/周t），不得沿用A95历史终值。交付 research/helper/442_exact_prereg/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 06:58 EXACT冻结与A95同起点并行纸面，满50笔维持线净均值≥+0.40%且周t≥1.00、≤0退役，不沿用A95终值3.6591（442_exact_prereg）。
+443. 62纸面口径定版：按440成本分项定1万/10万两档纸面记账规则（免五与否、整手约束、最低佣金），回算424候选。交付 research/helper/443_paper_cost_rule/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 06:58 纸面默认不免五逐笔分项记账，10万八槽可行（往返≈0.20%/槽）、1万八槽不兼容（泰慕士买不起1手、天禾0.8621%/槽）（443_paper_cost_rule）。
+444. 行业映射补齐：申万一级成分映射来源核查与覆盖率提升方案，映射后重算432集中度。交付 research/helper/444_industry_map/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 06:58 申万成分映射本地仍不存在、代理覆盖61.13%，重算与432一致但最大行业身份未核实，补齐首选巨潮逐股行业史、未达90%不下行业结论（444_industry_map）。
+445. 深市竞价量补齐：核查crawl/auction.py在Actions的验收状态与未覆盖33笔回填路径，缺口标未核实。交付 research/helper/445_sz_auction/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 06:58 深市代码段与竞价量字段齐全但Actions验收未过（crawl-auction#2 failure后无新运行）、回填分片11/20、33笔须market=all且替代不了分钟滑点，未核实（445_sz_auction）。
+446. 索引增量更新：把383/417-440结论并入research/helper/00_index.md，正式过线计数复核。交付 research/helper/446_index_update/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 06:58 索引404→428条（383更正+417-440新增24），正式过线复核仍为0（446_index_update）。
+
+447. 巨潮申万映射试点：抽主板样本核查逐股行业变更史申银万国行覆盖率与时点可用性，估全量补齐成本，覆盖<90%不下行业结论。交付 research/helper/447_sw_pilot/（report.md含P2固定表+run.py+output.txt）。
+448. 竞价回填缺片路径：核查Release auction缺/残9分片与market=all对33笔的回填顺序和验收判据，缺口标未核实。交付 research/helper/448_auction_shards/（report.md含P2固定表+run.py+output.txt）。
+449. EXACT+A95并行纸面记录器字段定版：同日双信号去重、净值双账、满50笔判别字段与442判据对齐。交付 research/helper/449_exact_ledger/（report.md含P2固定表+run.py+output.txt）。
+450. 62一万档结构替代：单槽/两槽/四槽下整手与最低佣金回算（按443规则），与八槽10万档对照。交付 research/helper/450_cold_10k/（report.md含P2固定表+run.py+output.txt）。
+451. 索引增量更新二：把442-450结论并入research/helper/00_index.md，正式过线计数复核。交付 research/helper/451_index_update2/（report.md含P2固定表+run.py+output.txt）。
