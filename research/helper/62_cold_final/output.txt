@@ -1,0 +1,37 @@
+/home/hatch/workspace/goals/goal-4/hidden_files/helper-run-20261211-1427/10-62/62_cold_final/run.py:82: RuntimeWarning: All-NaN slice encountered
+  hi60[59:] = np.nanmax(sw(Hf, 60, axis=0), axis=2)
+daily_bs 2026-12-09 rows: 3194; cache syms: 3446
+12-09 row: matched 3194, missing(no row -> not traded) 252
+PANEL extended: T=1501 N=3446 days 2020-09-28..2026-12-09
+SELECTED D+gate lag1 (re-run here): {'cost0.0025': {'med': 3.119, 'p10': 2.68, 'p90': 3.62, 'cagr': 0.213, 'mdd_med': -0.193, 'ntr': 675}, 'cost0.005': {'med': 2.535, 'p10': 2.185, 'p90': 2.947, 'cagr': 0.171, 'mdd_med': -0.216, 'ntr': 675}, 'cost0.01': {'med': 1.676, 'p10': 1.453, 'p90': 1.96, 'cagr': 0.092, 'mdd_med': -0.286, 'ntr': 675}, 'yearly_0.5%': {2021: (-0.009, -0.045), 2022: (0.092, 0.038), 2023: (0.078, 0.045), 2024: (0.22, 0.134), 2025: (0.618, 0.439), 2026: (0.095, -0.002)}, '2021-23': {'med': 1.175, 'p10': 1.102, 'p90': 1.277, 'cagr': 0.055, 'mdd_med': -0.163, 'ntr': 330}, '2024-26': {'med': 2.247, 'p10': 1.841, 'p90': 2.561, 'cagr': 0.323, 'mdd_med': -0.207, 'ntr': 344}, 'weekly_ttest_0.5%': {'n_weeks': 303, 'mean_wk_excess': 0.0017, 't': 1.11, 'p': 0.2694}}
+RANDOM-CONTROL gated D-shape lag1: {'cost0.0025': {'med': 1.141, 'p10': 0.661, 'p90': 1.575, 'cagr': 0.023, 'mdd_med': -0.358, 'ntr': 815}, 'cost0.005': {'med': 0.885, 'p10': 0.511, 'p90': 1.223, 'cagr': -0.021, 'mdd_med': -0.434, 'ntr': 815}, 'cost0.01': {'med': 0.531, 'p10': 0.305, 'p90': 0.736, 'cagr': -0.102, 'mdd_med': -0.574, 'ntr': 815}}
+SELECTION-CONTRIBUTION (selected med 0.5% minus random med): 1.650
+
+SCAN last 8 trading days (signal day -> candidates, gate on ENTRY day):
+  2026-11-30: cand 0 | entry 2026-12-01 gate_above=False
+  2026-12-01: cand 5 | entry 2026-12-02 gate_above=False
+  2026-12-02: cand 2 | entry 2026-12-03 gate_above=True
+  2026-12-03: cand 3 | entry 2026-12-04 gate_above=False
+  2026-12-04: cand 0 | entry 2026-12-07 gate_above=False
+  2026-12-07: cand 1 | entry 2026-12-08 gate_above=True
+  2026-12-08: cand 3 | entry 2026-12-09 gate_above=True
+  2026-12-09: cand 0 | entry next trading day gate_above=未核实(needs next close)
+BATCH signal day 2026-12-08 (t=1499): eligible 2822, candidates 3, entry 2026-12-09 gate_above=True
+NOTE 2026-12-09 signal: 0 candidates; two-of-three r20&amt passers 108, closest offp among them 0.2222814498933902 (cutoff 0.20) -> genuine thin day, no batch
+zt_pool 2026-12-10: 59 limit-up stocks (info only; batch entry was 2026-12-09)
+POOL (before earnings filter): 3
+     sym   code name  close_signal     r20  r20p  amt20_yuan  amtp   off60  offp  isST  listed_days  epsTTM netProfit_sign    pubDate  entry_close  entry_limitup_sealed   entry_amt  in_zt_1210
+sh603900 603900 莱绅通灵          5.05 -0.0525 0.604  41615181.0 0.162 -0.3841 0.100 False         1499 -0.0393            neg 2026-10-31         4.85                 False 35743371.76       False
+sz001234 001234  泰慕士         19.96 -0.0399 0.657  42372932.0 0.167 -0.4362 0.052 False         1189  0.4494            pos 2026-10-28        19.72                 False 28609879.96       False
+sz002999 002999 天禾股份          5.24 -0.0473 0.628  37148776.0 0.129 -0.3531 0.150 False         1500  0.1744            pos 2026-10-29         5.11                 False 36694715.39       False
+EARNINGS FILTER: kept 2, excluded (epsTTM<0): 1
+     sym name  epsTTM    pubDate
+sh603900 莱绅通灵 -0.0393 2026-10-31
+BATCH: pool 2 <= 5, take all
+
+FIRST BATCH (3-5 candidates):
+     sym   code name  close_signal  entry_close     r20  amt20_yuan   off60  epsTTM  entry_limitup_sealed buy_note
+sz001234 001234  泰慕士         19.96        19.72 -0.0399  42372932.0 -0.4362  0.4494                 False   入场日收盘买
+sz002999 002999 天禾股份          5.24         5.11 -0.0473  37148776.0 -0.3531  0.1744                 False   入场日收盘买
+
+SAVED candidates.csv (2 rows) + candidates_pool.csv (3 rows) + selected_version.json
