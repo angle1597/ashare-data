@@ -1,0 +1,35 @@
+# HELPER_TODO #2: daily 9:25 call-auction snapshot, each trading day ~9:30 CST.
+# Cron 30 1 * * 1-5 = 09:30 Asia/Shanghai (UTC+8). Runs on weekdays; the
+# script itself exits 0 without writing on non-trading days.
+# Data: Sina full-market spot via akshare (push2 is rate-limited in sandbox).
+# Commits research/data/auction/auction_YYYYMMDD.parquet + .json back to main.
+name: auction-0930
+
+on:
+  schedule:
+    - cron: "30 1 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: pip install -q akshare==1.20.76 pandas pyarrow
+      - name: Collect 9:25 auction snapshot
+        run: python research/helper/02_auction-0930/collect_auction_0930.py --out research/data/auction
+      - name: Commit snapshot
+        run: |
+          git config user.name "angle1597"
+          git config user.email "2824004875@qq.com"
+          git add research/data/auction/ || true
+          git diff --cached --quiet && echo "NO_NEW_SNAPSHOT" || git commit -m "auction snapshot $(date +%F) (HELPER_TODO #2)"
+          git push || echo "PUSH_FAILED_OR_NOTHING"
