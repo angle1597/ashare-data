@@ -386,11 +386,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 277. W4 容量与买入可成交性：低开买入的成交量占比上限。交付 research/helper/277_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:28 W4容量上限在竞价不在全天，≤10万无碍、50万起取决于未核实竞价占比、1000万不可行（277_w4_capacity）。
 278. 41 股权激励事件：按激励规模/行权价折价分层。交付 research/helper/278_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:28 41规模/折价字段标题双缺分档未核实未做，工具类期权均值高但中位负类间差不稳，维持观察（278_incentive_tiers）。
 279. 41 与大盘同期对照：事件窗口内主板等权超额，剔除重叠事件。交付 research/helper/279_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:28 41剔同股重叠超额几乎不变，但独立窗口t全不过2，维持观察未过线（279_incentive_excess）。
-280. 随机安慰剂总检：对 62/W4/41 各做 1000 次随机同形信号，报告真实终值所处分位。交付 research/helper/280_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-281. 多重检验校正：本轮全部策略候选数、Bonferroni/BH 校正后的显著性表。交付 research/helper/281_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-282. 数据质量抽查：随机抽 50 只股票 20 个交易日，与第二数据源核对复权价。交付 research/helper/282_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-283. 涨跌停判定口径审计：新股、注册制、ST 摘帽日的涨跌幅限制是否正确。交付 research/helper/283_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-284. 停牌/复牌顺延卖出逻辑审计：顺延期间的跌幅分布，对 62 终值的影响。交付 research/helper/284_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+280. 随机安慰剂总检：对 62/W4/41 各做 1000 次随机同形信号，报告真实终值所处分位。交付 research/helper/280_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:33 安慰剂1000次：62 p=0.0010、W4同低开带p=0.0040、41篮子p=0.012/0.074/0.033，身份非噪声但搜索未校正定级不变（280_placebo1000）。
+281. 多重检验校正：本轮全部策略候选数、Bonferroni/BH 校正后的显著性表。交付 research/helper/281_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:33 小家族BH仅41存活不能替代252搜索分母校正，N≥1866全灭，无候选过线（281_multiple_testing）。
+282. 数据质量抽查：随机抽 50 只股票 20 个交易日，与第二数据源核对复权价。交付 research/helper/282_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:33 cache短窗收益可信但复权价水平不可用（仅42%格±0.1%内），水平过滤须preclose精确重建（282_data_quality）。
+283. 涨跌停判定口径审计：新股、注册制、ST 摘帽日的涨跌幅限制是否正确。交付 research/helper/283_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:33 非ST统一9.5%口径基本正确，ST在2026-07-06前5%限幅真涨跌停漏判近100%，含ST判定须年代×身份查表（283_limit_rules_audit）。
+284. 停牌/复牌顺延卖出逻辑审计：顺延期间的跌幅分布，对 62 终值的影响。交付 research/helper/284_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:33 顺延卖出68笔收益100%为负是拖累非注水，冻结价卖出会高估终值约0.07，62方向保守（284_halt_exit）。
 285. 交易成本现实性：印花税、佣金、最低佣金对小资金（5万/20万）的影响。交付 research/helper/285_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
 286. 62 纸面跟踪脚本：每日 09:32 输出候选名称（不含代码以外要求）与门开状态，保存 research/helper/paper/ 日志。交付 research/helper/286_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
 287. 62 纸面跟踪：2026-12 起每日候选清单与次日实际可买性回填模板。交付 research/helper/287_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
