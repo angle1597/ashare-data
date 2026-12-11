@@ -1,0 +1,25 @@
+FIELD_COUNT trades_v2_459=39 weekly_v2_459=13 judge_v2_459=20 ledger_455=40
+EXACT_NAME_MATCH n=7 fields=code,entry_date,entry_price,exit_price,name,shares,status
+RELATION_455 exact=4 semantic=5 conflict=8 ext_only_in_455=23 total=40
+ONLY_459 n=26 fields=a95_only,arm,count_for_judge,exact_only,exit_date,exit_deferred_days,in_band,is_st_tminus1,ledger_layer,legacy_strategy,lu_def,n_candidates,net_ret_025,net_ret_05,net_ret_1,open_ratio,prev_close,raw_source,raw_status,rp60,schema_version,seed,selected,shared_signal,signal_close,signal_id
+STATUS_MAP n=5 filled->open或closed(须看exit_price/实际离场日,455示例exit_price全空->open,禁默认closed) | pending_entry->candidate(459映射;但455已算整手/闲置,候选豁免校验下保留扩展列) | occupied_skip->skipped_busy(近义:槽占用跳过) | dedup_skip->candidate+skip_reason=dedup_skip(459无去重枚举,禁映射not_selected) | unfilled_lot->candidate+skip_reason=unfilled_lot(459 unfilled映射先例)
+CONFLICTS hard=9 soft=7 total=16
+HARD H1 status枚举不交叠,filled的open/closed歧义直接决定count_for_judge
+HARD H2 成本/收益口径:459平档0.25/0.5/1%(442主判0.5%) vs 455显性费用(最低5元)+冲击预留+闲置稀释的槽净值,不可互换填充
+HARD H3 资本结构:459固定1万单仓notional<=10000校验 vs 455 B账10万八槽单槽12500,导入B行触发459校验失败
+HARD H4 时点语义:459涨停t-1->入场t->en+1卖 vs 455信号t->入场t+1->+10日卖,同名字段持有期不同
+HARD H5 身份/计数:455同信号A/B双行+无arm/ledger_layer/count_for_judge,直接并入会双计且可能污染442满50计数
+HARD H6 代理价:455 entry_price可为信号收盘代理且entry_date示例留空,459 entry_price须真实开盘、entry_date为合并键
+HARD H7 选择语义:459 selected/seed随机抽选+not_selected vs 455 occupied/dedup占用去重(优先级dedup>occupied),无对应枚举
+HARD H8 判别关键字段缺失:455无prev_close/open_ratio/rp60/is_st_tminus1/lu_def/seed/net_ret_05及周账/判别表,442判读无法由455账单独完成
+HARD H9 假设卖出额:sell_notional=buy_notional假设与exit_price留空并存,误用会虚构gross_ret/closed
+SOFT S1 单位:455 *_pct为百分数值(80.92),459收益为小数(0.0085量级),合并须换算并标注
+SOFT S2 命名:exit_date_plan/planned_exit_date、buy_notional/notional、ledger_id/trade_id异名近义,改名须留映射表
+SOFT S3 实际离场日缺失:455只有计划日,459 exit_date与planned_exit_date并存,顺延天数无法结构化对齐
+SOFT S4 hands可由shares/100推导,冗余列不合并
+SOFT S5 出处字段:455无schema_version/raw_status/raw_source,导入时补齐
+SOFT S6 price_kind字符串内嵌日期(entry_open_2026-12-04)与entry_date留空并存,解析须回源核实禁猜
+SOFT S7 note自由文本承载sell_assumed/顺延/去重原因,结构化程度低于459 skip_reason+raw_status
+JUDGE_442 maintain=net_mean_05>=+0.40%&weekly_t>=1.00 retire=net<=0|t<=0 count_basis=single_selected_closed_only cold62_count_for_judge=0
+MERGE canonical=459_trades_v2_judge_ledger 455_import=legacy_strategy=COLD62,arm=blank,ledger_layer=event,count_for_judge=0 ext_cols_require_schema_v3 no_net_ret_fill_from_nav_or_total
+ALL_TESTS PASS alignment_csv_rows=40+26=66 paper_only=1 no_orders=1 no_repo_push=1
