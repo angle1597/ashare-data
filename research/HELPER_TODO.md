@@ -567,3 +567,26 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 449. EXACT+A95并行纸面记录器字段定版：同日双信号去重、净值双账、满50笔判别字段与442判据对齐。交付 research/helper/449_exact_ledger/（report.md含P2固定表+run.py+output.txt）。
 450. 62一万档结构替代：单槽/两槽/四槽下整手与最低佣金回算（按443规则），与八槽10万档对照。交付 research/helper/450_cold_10k/（report.md含P2固定表+run.py+output.txt）。
 451. 索引增量更新二：把442-450结论并入research/helper/00_index.md，正式过线计数复核。交付 research/helper/451_index_update2/（report.md含P2固定表+run.py+output.txt）。
+
+452. W4信号日大盘状态分层（沪深300 20日涨跌/波动三分位），看信号是否只在特定市况有效。交付 research/helper/452_task/（report.md含P2固定表+run.py+output.txt）。
+453. W4 与指数ETF对冲后的超额：扣空头成本后超额终值与周t。交付 research/helper/453_task/（report.md含P2固定表+run.py+output.txt）。
+454. W4 持有期敏感：次日开/次日收/T+2收三种卖出点的净收益对比（含0.5%成本、涨跌停卖不出处理）。交付 research/helper/454_task/（report.md含P2固定表+run.py+output.txt）。
+455. W4 连续亏损与最大回撤分布：自助法1000次给1万本金最差回撤分位。交付 research/helper/455_task/（report.md含P2固定表+run.py+output.txt）。
+456. 62冷门池按月份分段收益与换手，找出最差月份与原因。交付 research/helper/456_task/（report.md含P2固定表+run.py+output.txt）。
+457. 62冷门池入选条件逐条消融（去掉≥3元/财报不亏/非涨停各一次）的终值变化。交付 research/helper/457_task/（report.md含P2固定表+run.py+output.txt）。
+458. 62冷门池候选的封板次日成交可行性：近30个交易日回算涨停买不进比例。交付 research/helper/458_task/（report.md含P2固定表+run.py+output.txt）。
+459. 62冷门池与W4同日重叠度：重叠票占比及组合后相关性。交付 research/helper/459_task/（report.md含P2固定表+run.py+output.txt）。
+460. 主板等权基准按周重采样的t值与逐年表，作为所有项统一对照组并存档。交付 research/helper/460_task/（report.md含P2固定表+run.py+output.txt）。
+461. 随机选股对照组10000次的统一模块化：抽成research/helper/common/random_bench.py供全项调用。交付 research/helper/461_task/（report.md含P2固定表+run.py+output.txt）。
+462. 退市股处理复核：退市整理期最后10日跌幅对各策略终值的影响。交付 research/helper/462_task/（report.md含P2固定表+run.py+output.txt）。
+463. ST摘帽/戴帽日期前视复核：用公告日而非生效日重判，重算W4与62。交付 research/helper/463_task/（report.md含P2固定表+run.py+output.txt）。
+464. 涨停判定在复权价上的误差排查：抽50只股票对照交易所原始涨停价。交付 research/helper/464_task/（report.md含P2固定表+run.py+output.txt）。
+465. 成本敏感曲线：0.1%到1.5%每0.1%一档W4与62终值，找盈亏平衡成本。交付 research/helper/465_task/（report.md含P2固定表+run.py+output.txt）。
+466. 信号衰减检验：W4近12个月逐月净均值与置信区间，判断是否失效。交付 research/helper/466_task/（report.md含P2固定表+run.py+output.txt）。
+467. R1/R2再做一次预注册式前向检验设计：冻结参数、样本量、判别线。交付 research/helper/467_task/（report.md含P2固定表+run.py+output.txt）。
+468. 全部已完成项的“已被证伪/未过线/待观察”三栏清单，更新到00_index.md并标注证据项号。交付 research/helper/468_task/（report.md含P2固定表+run.py+output.txt）。
+469. 纸面跟踪日报自动化核查：每日09:32信号记录脚本连续运行日志与漏记天数。交付 research/helper/469_task/（report.md含P2固定表+run.py+output.txt）。
+470. 数据源时效核查：HF源截止日、补数路径，列出缺口天数对OOS的影响。交付 research/helper/470_task/（report.md含P2固定表+run.py+output.txt）。
+471. 多重检验总账v2：汇总至本项为止所有试验数，给BH校正后保留的结论。交付 research/helper/471_task/（report.md含P2固定表+run.py+output.txt）。
+472. W4 小样本年份（信号<20笔）合并稳健性：留一年法终值与t值。交付 research/helper/472_task/（report.md含P2固定表+run.py+output.txt）。
+473. 索引增量更新三：并入447-472结论，正式过线计数复核。交付 research/helper/473_task/（report.md含P2固定表+run.py+output.txt）。
