@@ -1,0 +1,69 @@
+/home/hatch/workspace/goals/goal-4/hidden_files/helper-248/run.py:51: RuntimeWarning: All-NaN slice encountered
+  hi60 = np.full_like(C, np.nan); hi60[59:] = np.nanmax(sw(Hf, 60, axis=0), axis=2)
+PANEL T=1500 N=3446 days 2020-09-28..2026-12-08
+FIN cols=['code', 'pubDate', 'statDate', 'roeAvg', 'npMargin', 'gpMargin', 'netProfit', 'epsTTM', 'MBRevenue', 'totalShare', 'liqaShare']
+FIN rows=110761 codes=3397 pubDate 2018-04-04..2026-11-02 statDate 2018-03-31..2026-09-30
+FIN missing pubDate=0 statDate=0 epsTTM_nan=187 epsTTM<0=22245
+FIN pub-stat lag days: min=3 p10=26 median=31 p90=116 max=529 pub<=stat rows=0
+FIN dup code+pubDate groups>1: 11434 (max 5); dup code+statDate groups>1: 0 (max 1)
+FIN dup code+pubDate with mixed eps sign: 401
+FIN dup code+statDate (restatement-like) with mixed eps sign: 0 of 0 groups
+FIN rows code in panel: 110761/110761; panel syms with any fin row: 3397/3446
+FIN pubDate on a panel trading day: 63268/110761 (rest weekend/holiday/pre-panel)
+FINMAP last day known frac=0.986 eps<0 among known=0.331 (236: 0.986 / 0.331)
+FINMAP provenance pubDate>day cells (all T x N): 0
+FINMAP strict differs from original cells: 3194 of 5169000 (0.062%)
+CAND plus_earnings: mean/day=3.69 median=2 zero_days=295 total_cand_days=5277 window_days=1431
+CAND strict_nextday: mean/day=3.69 median=2 zero_days=295 total_cand_days=5277 window_days=1431
+CAND base62 mean/day=5.89 (236: 5.89; plus_earnings 3.69)
+CAND mask diff plus vs strict in window: 6 cells (plus-only 3, strict-only 3)
+CAND_AUDIT n=5277 known=5277 no_record=0 (0.00%)
+CAND_AUDIT pub>signal: 0; pub>=buy(next td): 0; pub==signal: 57 (1.08% of known); eps<0 among candidates: 0
+CAND_AUDIT signal-pub age days: median=63 p90=150 max=186
+CAND_AUDIT stat>signal (would-be lookahead if statDate used): 0
+VARIANT plus_earnings: costs={ cost0.0025: {'med': 2.457, 'p10': 2.157, 'p90': 2.855, 'mdd_med': -0.171, 'ntr': 599}, cost0.005: {'med': 2.044, 'p10': 1.799, 'p90': 2.375, 'mdd_med': -0.188, 'ntr': 599}, cost0.01: {'med': 1.429, 'p10': 1.252, 'p90': 1.661, 'mdd_med': -0.239, 'ntr': 599} } seg2021_23={'med': 1.207, 'p10': 1.145, 'p90': 1.286, 'mdd_med': -0.135, 'ntr': 302} seg2024_26={'med': 1.744, 'p10': 1.594, 'p90': 1.938, 'mdd_med': -0.176, 'ntr': 296}
+VARIANT strict_nextday: costs={ cost0.0025: {'med': 2.368, 'p10': 2.089, 'p90': 2.616, 'mdd_med': -0.154, 'ntr': 599}, cost0.005: {'med': 1.979, 'p10': 1.736, 'p90': 2.177, 'mdd_med': -0.171, 'ntr': 599}, cost0.01: {'med': 1.385, 'p10': 1.201, 'p90': 1.51, 'mdd_med': -0.22, 'ntr': 599} } seg2021_23={'med': 1.16, 'p10': 1.099, 'p90': 1.236, 'mdd_med': -0.139, 'ntr': 302} seg2024_26={'med': 1.725, 'p10': 1.579, 'p90': 1.913, 'mdd_med': -0.166, 'ntr': 295}
+REPRO check vs 236 plus_earnings: med 2.457/2.044/1.429 p10(0.5%)=1.799 mdd=-0.188 ntr=599 seg 1.207/1.744 cand_mean 3.69
+TRADES entries pooled 30 seeds=17960 per-seed median=599 min=595 max=601
+TRADE_AUDIT pooled30 n=17960 known=17960 no_record=0 pub>signal=0 pub>=buy=0 pub==signal=271 (1.51% of known) eps<0=0 buy-pub days median=58 min=1 p10=10
+TRADE_AUDIT seed0 n=595 known=595 no_record=0 pub>signal=0 pub>=buy=0 pub==signal=9 (1.51% of known) eps<0=0 buy-pub days median=58 min=1 p10=9
+SAMPLE30 from seed0 entries n=595, rng=default_rng(248), without replacement, sorted by buy date
+SAMPLE30 # | code | signal | buy | pubDate | statDate | epsTTM | buy-pub_d | pub<buy | pub<=signal
+SAMPLE30  1 | sz000020 | 2021-03-30 | 2021-03-31 | 2020-10-27 | 2020-09-30 | 0.0245 | 155 | True | True
+SAMPLE30  2 | sh603580 | 2021-04-15 | 2021-04-16 | 2021-04-14 | 2020-12-31 | 0.2339 | 2 | True | True
+SAMPLE30  3 | sz002908 | 2021-04-16 | 2021-04-19 | 2020-10-24 | 2020-09-30 | 0.4197 | 177 | True | True
+SAMPLE30  4 | sh603535 | 2021-05-25 | 2021-05-26 | 2021-04-22 | 2021-03-31 | 1.1019 | 34 | True | True
+SAMPLE30  5 | sh603200 | 2021-06-01 | 2021-06-02 | 2021-04-23 | 2021-03-31 | 0.2451 | 40 | True | True
+SAMPLE30  6 | sz002933 | 2021-06-02 | 2021-06-03 | 2021-04-29 | 2021-03-31 | 0.5228 | 35 | True | True
+SAMPLE30  7 | sh600051 | 2021-06-09 | 2021-06-10 | 2021-04-27 | 2021-03-31 | 0.2821 | 44 | True | True
+SAMPLE30  8 | sz002825 | 2022-02-24 | 2022-02-25 | 2021-10-25 | 2021-09-30 | 0.4828 | 123 | True | True
+SAMPLE30  9 | sz002306 | 2022-06-27 | 2022-06-28 | 2022-04-27 | 2022-03-31 | 0.0007 | 62 | True | True
+SAMPLE30 10 | sz002890 | 2022-07-12 | 2022-07-13 | 2022-04-26 | 2022-03-31 | 0.2647 | 78 | True | True
+SAMPLE30 11 | sh600691 | 2022-11-28 | 2022-11-29 | 2022-10-29 | 2022-09-30 | 0.0775 | 31 | True | True
+SAMPLE30 12 | sz001206 | 2023-01-04 | 2023-01-05 | 2022-10-21 | 2022-09-30 | 1.0404 | 76 | True | True
+SAMPLE30 13 | sh603687 | 2023-01-06 | 2023-01-09 | 2022-10-31 | 2022-09-30 | 0.3008 | 70 | True | True
+SAMPLE30 14 | sh603315 | 2023-01-17 | 2023-01-18 | 2022-10-28 | 2022-09-30 | 0.1923 | 82 | True | True
+SAMPLE30 15 | sh603237 | 2023-08-03 | 2023-08-04 | 2023-04-29 | 2023-03-31 | 1.0260 | 97 | True | True
+SAMPLE30 16 | sh603162 | 2023-11-27 | 2023-11-28 | 2023-10-24 | 2023-09-30 | 0.5051 | 35 | True | True
+SAMPLE30 17 | sh603938 | 2024-03-07 | 2024-03-08 | 2023-10-27 | 2023-09-30 | 0.7830 | 133 | True | True
+SAMPLE30 18 | sz002871 | 2024-05-16 | 2024-05-17 | 2024-04-26 | 2024-03-31 | 0.4922 | 21 | True | True
+SAMPLE30 19 | sh605009 | 2024-10-09 | 2024-10-10 | 2024-08-24 | 2024-06-30 | 2.7888 | 47 | True | True
+SAMPLE30 20 | sz000692 | 2025-03-17 | 2025-03-18 | 2024-10-28 | 2024-09-30 | 1.9681 | 141 | True | True
+SAMPLE30 21 | sz002949 | 2025-05-29 | 2025-05-30 | 2025-04-25 | 2025-03-31 | 0.6360 | 35 | True | True
+SAMPLE30 22 | sh600097 | 2025-05-30 | 2025-06-03 | 2025-04-29 | 2025-03-31 | 0.2761 | 35 | True | True
+SAMPLE30 23 | sz001379 | 2025-05-30 | 2025-06-03 | 2025-04-25 | 2025-03-31 | 0.3831 | 39 | True | True
+SAMPLE30 24 | sh605005 | 2025-08-12 | 2025-08-13 | 2025-04-26 | 2025-03-31 | 0.6551 | 109 | True | True
+SAMPLE30 25 | sz001360 | 2025-09-19 | 2025-09-22 | 2025-08-27 | 2025-06-30 | 0.2380 | 26 | True | True
+SAMPLE30 26 | sh605003 | 2025-10-09 | 2025-10-10 | 2025-08-15 | 2025-06-30 | 0.6090 | 56 | True | True
+SAMPLE30 27 | sh603790 | 2025-12-18 | 2025-12-19 | 2025-10-25 | 2025-09-30 | 0.2995 | 55 | True | True
+SAMPLE30 28 | sh603086 | 2026-01-06 | 2026-01-07 | 2025-10-29 | 2025-09-30 | 0.3768 | 70 | True | True
+SAMPLE30 29 | sh603037 | 2026-08-07 | 2026-08-10 | 2026-04-25 | 2026-03-31 | 0.2644 | 107 | True | True
+SAMPLE30 30 | sh605077 | 2026-08-07 | 2026-08-10 | 2026-04-30 | 2026-03-31 | 0.4667 | 102 | True | True
+SAMPLE30 pub<buy: 30/30 (no-record counted separately if any)
+PLUS yearly_0.5% med/p10: {2021: (0.029, -0.02), 2022: (0.073, 0.042), 2023: (0.09, 0.062), 2024: (0.007, -0.039), 2025: (0.437, 0.321), 2026: (0.163, 0.07)}
+PLUS weekly t vs mainEQW: n_weeks=303 mean_wk_excess=0.0010 t=0.63 p=0.5271
+BENCH mainEQW terminal=1.363 mdd=-0.308 alt lvl[e]/lvl[s]=1.346
+RANDOM control gated: { cost0.0025: {'med': 1.141, 'p10': 0.661, 'p90': 1.575, 'mdd_med': -0.358, 'ntr': 815}, cost0.005: {'med': 0.885, 'p10': 0.511, 'p90': 1.223, 'mdd_med': -0.434, 'ntr': 815}, cost0.01: {'med': 0.531, 'p10': 0.305, 'p90': 0.736, 'mdd_med': -0.574, 'ntr': 815} }
+SELECTION contribution 0.5% med diff vs random: 1.159
+ROLLING plus_earnings fixed-param yearly standalone 0.5%: {2023: {'med': 1.074, 'p10': 1.052, 'p90': 1.101, 'mdd_med': -0.08, 'ntr': 97}, 2024: {'med': 0.989, 'p10': 0.965, 'p90': 1.071, 'mdd_med': -0.176, 'ntr': 84}, 2025: {'med': 1.488, 'p10': 1.407, 'p90': 1.593, 'mdd_med': -0.09, 'ntr': 131}, 2026: {'med': 1.033, 'p10': 1.006, 'p90': 1.095, 'mdd_med': -0.122, 'ntr': 72}} cum_product_of_medians=1.633
+TRIALS: audit of 1 existing variant (236 plus_earnings) + 1 strict-next-day sensitivity; each 30 seeds x 3 costs; sample30 rng seed 248 from seed0 entries; no parameter search
