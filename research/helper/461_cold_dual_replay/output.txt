@@ -1,0 +1,47 @@
+== 461 dual-book replay of 424 first batch (455 rules; fees/ADV 440 assumptions 未核实) ==
+424: signal_days=20 2026-11-11..2026-12-08 gate_open=4/20 listed=4rows/2syms closed=0
+order within day = 424 candidates_20d.csv order (泰慕士 before 天禾股份); 424 has no ranking rule
+holding: entry 2026-12-04 +10 trading days; 12-08 signal is inside holding window, no exit yet
+A_1wan_1slot 2026-12-03 sz001234 泰慕士 status=filled price=20.23(entry_open_2026-12-04) slots_filled=1 hands=4 notional=8092.00 idle=1902.92(19.03%) exposure=80.92% total=18.81 total/slot=0.1881% total/notional=0.2325%
+A_1wan_1slot 2026-12-03 sz002999 天禾股份 status=occupied_skip price=5.34(entry_open_2026-12-04) slots_filled=1 hands=0 cost=0.00 note=槽位占用至离场,不排队不换仓(455)
+A_1wan_1slot 2026-12-08 sz001234 泰慕士 status=dedup_skip price=19.96(signal_close_proxy_pending_entry) slots_filled=1 hands=0 cost=0.00 note=已持同股重复入列,不重复买(455);入场价未核实亦不影响本行
+A_1wan_1slot 2026-12-08 sz002999 天禾股份 status=occupied_skip price=5.24(signal_close_proxy_pending_entry) slots_filled=1 hands=0 cost=0.00 note=槽位占用至离场,不排队不换仓(455)
+B_10wan_8slot 2026-12-03 sz001234 泰慕士 status=filled price=20.23(entry_open_2026-12-04) slots_filled=1 hands=6 notional=12138.00 idle=356.88(2.86%) exposure=12.14% total=24.77 total/slot=0.1982% total/notional=0.2041%
+B_10wan_8slot 2026-12-03 sz002999 天禾股份 status=filled price=5.34(entry_open_2026-12-04) slots_filled=2 hands=23 notional=12282.00 idle=212.88(1.70%) exposure=12.28% total=25.00 total/slot=0.2000% total/notional=0.2035%
+B_10wan_8slot 2026-12-08 sz001234 泰慕士 status=dedup_skip price=19.96(signal_close_proxy_pending_entry) slots_filled=2 hands=0 cost=0.00 note=已持同股重复入列,不重复买(455);入场价未核实亦不影响本行
+B_10wan_8slot 2026-12-08 sz002999 天禾股份 status=dedup_skip price=5.24(signal_close_proxy_pending_entry) slots_filled=2 hands=0 cost=0.00 note=已持同股重复入列,不重复买(455);入场价未核实亦不影响本行
+
+== book aggregates after replay (as of 2026-12-08 signal, pre-exit) ==
+A_1wan_1slot: filled=1/1slots notional=8092.00 exposure=80.92% idle_in_filled=1902.92 unfilled_slot_cash=0.00 idle_total=1902.92(19.03%) buy_fees=5.08 check_notional+buy_fees+idle_total=10000.00
+  reserved_cost explicit=14.21 impact=4.60 total=18.81 total/book=0.1881% total/filled_slot_capital=0.1881% total/notional=0.2325% (sell assumed=buy,443)
+  scenario stock+10%: book_nav_econ=+7.90% filled_slot_nav_econ=+7.90% drag_vs_stock_filled=2.10pp drag_vs_stock_book=2.10pp (hypothetical, NOT forecast)
+  scenario stock+50%: book_nav_econ=+40.27% filled_slot_nav_econ=+40.27% drag_vs_stock_filled=9.73pp drag_vs_stock_book=9.73pp (hypothetical, NOT forecast)
+  scenario stock-10%: book_nav_econ=-8.28% filled_slot_nav_econ=-8.28% drag_vs_stock_filled=-1.72pp drag_vs_stock_book=-1.72pp (hypothetical, NOT forecast)
+B_10wan_8slot: filled=2/8slots notional=24420.00 exposure=24.42% idle_in_filled=569.76 unfilled_slot_cash=75000.00 idle_total=75569.76(75.57%) buy_fees=10.24 check_notional+buy_fees+idle_total=100000.00
+  reserved_cost explicit=32.70 impact=17.07 total=49.77 total/book=0.0498% total/filled_slot_capital=0.1991% total/notional=0.2038% (sell assumed=buy,443)
+  scenario stock+10%: book_nav_econ=+2.39% filled_slot_nav_econ=+9.57% drag_vs_stock_filled=0.43pp drag_vs_stock_book=7.61pp (hypothetical, NOT forecast)
+  scenario stock+50%: book_nav_econ=+12.16% filled_slot_nav_econ=+48.64% drag_vs_stock_filled=1.36pp drag_vs_stock_book=37.84pp (hypothetical, NOT forecast)
+  scenario stock-10%: book_nav_econ=-2.49% filled_slot_nav_econ=-9.97% drag_vs_stock_filled=-0.03pp drag_vs_stock_book=-7.51pp (hypothetical, NOT forecast)
+status_counts: {('A_1wan_1slot', 'filled'): 1, ('A_1wan_1slot', 'occupied_skip'): 2, ('A_1wan_1slot', 'dedup_skip'): 1, ('B_10wan_8slot', 'filled'): 2, ('B_10wan_8slot', 'dedup_skip'): 2}
+
+== sensitivity: book A reverse order within day (天禾股份 first) - order is NOT in 424 ==
+A_rev 2026-12-03 天禾股份 status=filled hands=18 idle_pct=3.83 total/slot=0.2096%
+A_rev 2026-12-03 泰慕士 status=occupied_skip hands=0 idle_pct=- total/slot=0.0000%
+A_rev 2026-12-08 天禾股份 status=dedup_skip hands=0 idle_pct=- total/slot=0.0000%
+A_rev 2026-12-08 泰慕士 status=occupied_skip hands=0 idle_pct=- total/slot=0.0000%
+A_1wan_1slot: filled=1/1slots notional=9612.00 exposure=96.12% idle_in_filled=382.90 unfilled_slot_cash=0.00 idle_total=382.90(3.83%) buy_fees=5.10 check_notional+buy_fees+idle_total=10000.00
+  reserved_cost explicit=15.00 impact=5.96 total=20.96 total/book=0.2096% total/filled_slot_capital=0.2096% total/notional=0.2181% (sell assumed=buy,443)
+  scenario stock+10%: book_nav_econ=+9.40% filled_slot_nav_econ=+9.40% drag_vs_stock_filled=0.60pp drag_vs_stock_book=0.60pp (hypothetical, NOT forecast)
+  scenario stock+50%: book_nav_econ=+47.85% filled_slot_nav_econ=+47.85% drag_vs_stock_filled=2.15pp drag_vs_stock_book=2.15pp (hypothetical, NOT forecast)
+  scenario stock-10%: book_nav_econ=-9.82% filled_slot_nav_econ=-9.82% drag_vs_stock_filled=-0.18pp drag_vs_stock_book=-0.18pp (hypothetical, NOT forecast)
+
+WROTE dual_replay.csv rows=8 fields=40
+
+== self-tests ==
+test1 reproduce_455_filled_cells: PASS
+test2 ledger_invariants_filled: PASS
+test3 status_counts A=1filled/2occupied/1dedup B=2filled/2dedup: PASS
+test4 header_matches_455_template_40fields: PASS
+test5 ids_unique: PASS
+closed=0 returns=未核实; 12-08 entry prices 未核实 but both rows are skips in both books,
+so replay bookkeeping does not depend on them; no structure recommendation
