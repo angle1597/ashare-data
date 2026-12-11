@@ -1,0 +1,75 @@
+== 448 auction shards backfill path audit ==
+release auction status=200 assets=1001 daily_assets=['auc_202612.parquet', 'aucseries_202612.parquet'] latest_updated=2026-12-10T21:07:17Z
+shard 0: auc=72/72 auc_missing=0 [] series=18/18 series_missing=0 []
+shard 1: auc=72/72 auc_missing=0 [] series=18/18 series_missing=0 []
+shard 2: auc=9/72 auc_missing=63 ['202110..202612'] series=0/18 series_missing=18 ['202507..202612']
+shard 3: auc=0/72 auc_missing=72 ['202101..202612'] series=0/18 series_missing=18 ['202507..202612']
+shard 4: auc=72/72 auc_missing=0 [] series=18/18 series_missing=0 []
+shard 5: auc=0/72 auc_missing=72 ['202101..202612'] series=0/18 series_missing=18 ['202507..202612']
+shard 6: auc=72/72 auc_missing=0 [] series=18/18 series_missing=0 []
+shard 7: auc=72/72 auc_missing=0 [] series=18/18 series_missing=0 []
+shard 8: auc=72/72 auc_missing=0 [] series=18/18 series_missing=0 []
+shard 9: auc=0/72 auc_missing=72 ['202101..202612'] series=0/18 series_missing=18 ['202507..202612']
+shard 10: auc=0/72 auc_missing=72 ['202101..202612'] series=0/18 series_missing=18 ['202507..202612']
+shard 11: auc=72/72 auc_missing=0 [] series=18/18 series_missing=0 []
+shard 12: auc=0/72 auc_missing=72 ['202101..202612'] series=0/18 series_missing=18 ['202507..202612']
+shard 13: auc=0/72 auc_missing=72 ['202101..202612'] series=0/18 series_missing=18 ['202507..202612']
+shard 14: auc=72/72 auc_missing=0 [] series=18/18 series_missing=0 []
+shard 15: auc=0/72 auc_missing=72 ['202101..202612'] series=0/18 series_missing=18 ['202507..202612']
+shard 16: auc=72/72 auc_missing=0 [] series=18/18 series_missing=0 []
+shard 17: auc=72/72 auc_missing=0 [] series=18/18 series_missing=0 []
+shard 18: auc=72/72 auc_missing=0 [] series=18/18 series_missing=0 []
+shard 19: auc=0/72 auc_missing=72 ['202101..202612'] series=0/18 series_missing=18 ['202507..202612']
+shards_complete=[0, 1, 4, 6, 7, 8, 11, 14, 16, 17, 18] shards_partial_or_missing=[2, 3, 5, 9, 10, 12, 13, 15, 19]
+missing_assets auc=639 series=162 total=801 assets_now=1001 assets_after_sz_complete=1802 (=20*72+20*18+2 daily)
+list-runs status=200 total_count=17 returned=5
+run 2026-12-11T05:35:21Z crawl-auction #2 workflow_dispatch completed/failure id=48721798911 head=b8e436d6
+run 2026-12-11T03:45:47Z fetch-daily #4 schedule completed/success id=48708210159 head=096b9530
+run 2026-12-10T22:51:55Z realtime-akshare-test #1 workflow_dispatch completed/failure id=48666700417 head=caa5d1ee
+run 2026-12-10T21:10:55Z crawl-draft-test #1 workflow_dispatch completed/success id=48648414379 head=f8f14c5b
+run 2026-12-10T19:09:17Z backfill-ann #1 workflow_dispatch completed/cancelled id=48624723278 head=f6cdb160
+auction_runs_in_latest5=1
+backfill_workflow sha=063f42d97d38200d89f9718c04df4517f8ba65cd inputs_defaults={'start': '2021-01-04', 'end': '', 'shards': '[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]', 'limit': '', 'market': 'sz', 'series': '0'}
+max_parallel=['4'] timeout_minutes=['340'] fail_fast_false=True out_prefix_fixed_bf_s=True out_prefix_input=False ncli=['16']
+waves_missing_shards=ceil(9/4)=3 waves_33_all20=ceil(20/4)=5
+auction.py sha=bae85087ccc7dccc6057d9e3e1595472f4720fd1 common.py sha=567d2bd600fde9917efecb575691056c38f1cdb4
+market_all_is_both=True market_sz_only=True codes_sorted_set_bare_code=True shard_slice=True codes_from_current_tdx_list=True code_list_input=False limit_only=True
+fields auc_price=True auc_vol_lots=True auc_orders=True auc_amt_est=True err_rows_kept=True series_gate_2025_07_22=True minute_vwap_fields=False
+upsert_keys_auc=True upsert_keys_series=True upsert_fetch_merge=True dedup_keep_last=True publish_clobber=True upload_retry3=True fetch_fail_silent_none=True
+signals_total=247 covered=214 uncovered=33 coverage=0.8664
+uncovered_by_market={'sz': 12, 'sh': 21} by_segment={'000': 2, '001': 4, '002': 6, '600': 7, '603': 13, '605': 1} by_month={'202608': 13, '202609': 2, '202610': 3, '202611': 15}
+uncovered_entry_range=2026-08-10..2026-11-26 weekdays_in_range=79（实际交易日未核实）
+uncovered sz001232 entry=2026-08-10
+uncovered sh603232 entry=2026-08-13
+uncovered sh600578 entry=2026-08-14
+uncovered sh600367 entry=2026-08-19
+uncovered sz001366 entry=2026-08-19
+uncovered sz001338 entry=2026-08-20
+uncovered sh600683 entry=2026-08-21
+uncovered sh603095 entry=2026-08-24
+uncovered sh600470 entry=2026-08-26
+uncovered sz002047 entry=2026-08-27
+uncovered sh600714 entry=2026-08-31
+uncovered sh603045 entry=2026-08-31
+uncovered sh605006 entry=2026-08-31
+uncovered sh603316 entry=2026-09-11
+uncovered sz002806 entry=2026-09-17
+uncovered sh603823 entry=2026-10-09
+uncovered sz000887 entry=2026-10-19
+uncovered sh603382 entry=2026-10-30
+uncovered sz002105 entry=2026-11-04
+uncovered sh603186 entry=2026-11-05
+uncovered sz000636 entry=2026-11-05
+uncovered sz002436 entry=2026-11-05
+uncovered sh603068 entry=2026-11-06
+uncovered sz001330 entry=2026-11-06
+uncovered sz002463 entry=2026-11-19
+uncovered sh603078 entry=2026-11-20
+uncovered sh600360 entry=2026-11-23
+uncovered sh603466 entry=2026-11-23
+uncovered sh603948 entry=2026-11-23
+uncovered sh603725 entry=2026-11-25
+uncovered sh600088 entry=2026-11-26
+uncovered sh603122 entry=2026-11-26
+uncovered sz002275 entry=2026-11-26
+plan_inputs: 缺片先 sz 补齐（残片 shard2 可 START=2021-10-01），再 market=all 短窗补 33 笔；两轮同写 bf_s<i>_ 文件，必须串行不可并发；market=all 分片划分与 sz 不同但同名 upsert 合并（并集语义）；竞价量替代不了分钟 VWAP（minute_vwap_fields=False）
