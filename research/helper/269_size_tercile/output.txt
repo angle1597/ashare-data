@@ -1,0 +1,38 @@
+/home/hatch/workspace/goals/goal-4/hidden_files/helper-269/run.py:45: RuntimeWarning: All-NaN slice encountered
+  hi60=np.full_like(C,np.nan); hi60[59:]=np.nanmax(sw(Hf,60,axis=0),axis=2)
+/home/hatch/workspace/goals/goal-4/hidden_files/helper-269/run.py:75: RuntimeWarning: All-NaN slice encountered
+  fmcap20[t]=np.nanmedian(fmcap_daily[t-19:t+1],axis=0)
+INPUT data/cache_full5_v2.npz sha256[:16]=d302e4b91669f91b
+INPUT bs_aligned_v2.npz sha256[:16]=9da1f1817e67ccd2
+INPUT turn_aligned_v2.npz sha256[:16]=43e4695b4dceeec8
+PANEL T=1500 N=3446 2020-09-28..2026-12-08
+fmcap proxy coverage on mask: 1.0000 median yi=19.4; amt20_true median wan=3161
+BASELINE replicate62: {'cost0.0025': {'med': 3.119, 'p10': 2.68, 'p90': 3.62, 'cagr': 0.213, 'mdd_med': -0.193, 'ntr': 675}, 'cost0.005': {'med': 2.535, 'p10': 2.185, 'p90': 2.947, 'cagr': 0.171, 'mdd_med': -0.216, 'ntr': 675}, 'cost0.01': {'med': 1.676, 'p10': 1.453, 'p90': 1.96, 'cagr': 0.092, 'mdd_med': -0.286, 'ntr': 675}, 'yearly_0.5%': {2021: (-0.009, -0.045), 2022: (0.092, 0.038), 2023: (0.078, 0.045), 2024: (0.22, 0.134), 2025: (0.618, 0.439), 2026: (0.095, -0.002)}, '2021-23': {'med': 1.175, 'p10': 1.102, 'p90': 1.277, 'cagr': 0.055, 'mdd_med': -0.163, 'ntr': 330}, '2024-26': {'med': 2.247, 'p10': 1.841, 'p90': 2.561, 'cagr': 0.323, 'mdd_med': -0.207, 'ntr': 344}, 'weekly_ttest_0.5%': {'n_weeks': 303, 'mean_wk_excess': 0.0017, 't': 1.11, 'p': 0.2694}}
+RANDOM-CONTROL gated: {'cost0.0025': {'med': 1.141, 'p10': 0.661, 'p90': 1.575, 'cagr': 0.023, 'mdd_med': -0.358, 'ntr': 815}, 'cost0.005': {'med': 0.885, 'p10': 0.511, 'p90': 1.223, 'cagr': -0.021, 'mdd_med': -0.434, 'ntr': 815}, 'cost0.01': {'med': 0.531, 'p10': 0.305, 'p90': 0.736, 'cagr': -0.102, 'mdd_med': -0.574, 'ntr': 815}}
+SELECTION-CONTRIBUTION med0.5%: 1.650
+FUNNEL window days=1431 elig/day med=2856 cand/day med=4 mean=5.89 zero-cand days=203 gate-open days=817
+EVENTS gate-passing candidates n=5654 days=738
+
+EVENT SIZE float-mcap approx tercile (T1 small/T2 mid/T3 large) (gross 10d, net= gross-0.5%; share=sum(net_q)/sum(net_all))
+ T1: n=1879 med_fmcap_yi=11.9 med_amt20_wan=3280 mean_gross=0.0089 med_gross=0.0041 win=0.533 p10=-0.0918 p90=0.1066 share_net=0.293 seg21-23_mean=0.0179 seg24-26_mean=0.0027 yr_mean=2021:0.015 2022:0.022 2023:0.013 2024:-0.019 2025:0.027 2026:0.012
+ T2: n=1884 med_fmcap_yi=19.1 med_amt20_wan=3297 mean_gross=0.0122 med_gross=0.0081 win=0.551 p10=-0.0849 p90=0.1048 share_net=0.541 seg21-23_mean=0.0160 seg24-26_mean=0.0096 yr_mean=2021:0.003 2022:0.019 2023:0.021 2024:-0.011 2025:0.033 2026:0.018
+ T3: n=1891 med_fmcap_yi=29.8 med_amt20_wan=3478 mean_gross=0.0072 med_gross=0.0029 win=0.518 p10=-0.0927 p90=0.0896 share_net=0.166 seg21-23_mean=0.0162 seg24-26_mean=0.0010 yr_mean=2021:0.015 2022:0.021 2023:0.009 2024:-0.021 2025:0.019 2026:0.022
+ ALL: n=5654 mean_gross=0.0094 med=0.0051 win=0.534
+ T1-T3(small-large) mean diff=0.0017 Welch t=0.50 p=0.6206 (overlapping events, t inflated)
+CROSS notT1small: n=3775 (0.668) mean_gross=0.0097 med=0.0054 share_net=0.707
+CROSS T3large: n=1891 (0.334) mean_gross=0.0072 med=0.0029 share_net=0.166
+CROSS T1small: n=1879 (0.332) mean_gross=0.0089 med=0.0041 share_net=0.293
+CORR log fmcap vs log amt20 (events): 0.231
+CAPACITY sizeT1: med amt20=3280wan/day med_fmcap=11.90yi; 1slot of 10wan acct=1.25wan=0.0381% of amt20; 100wan acct slot12.5wan=0.38%; 1000wan acct slot125wan=3.81%
+CAPACITY sizeT2: med amt20=3297wan/day med_fmcap=19.10yi; 1slot of 10wan acct=1.25wan=0.0379% of amt20; 100wan acct slot12.5wan=0.38%; 1000wan acct slot125wan=3.79%
+CAPACITY sizeT3: med amt20=3478wan/day med_fmcap=29.80yi; 1slot of 10wan acct=1.25wan=0.0359% of amt20; 100wan acct slot12.5wan=0.36%; 1000wan acct slot125wan=3.59%
+
+PORTFOLIO SIZE tercile-only mask, 8 slots (cash drag if pool thin)
+ SIZET1: cand/day mean=1.96 cost0.0025={'med': 2.365, 'p10': 2.148, 'p90': 2.482, 'cagr': 0.158, 'mdd_med': -0.246, 'ntr': 471} cost0.005={'med': 2.011, 'p10': 1.834, 'p90': 2.106, 'cagr': 0.126, 'mdd_med': -0.267, 'ntr': 471} cost0.01={'med': 1.46, 'p10': 1.342, 'p90': 1.521, 'cagr': 0.066, 'mdd_med': -0.309, 'ntr': 471}
+   seg21-23 0.5%={'med': 1.421, 'p10': 1.369, 'p90': 1.449, 'cagr': 0.125, 'mdd_med': -0.108, 'ntr': 226} seg24-26 0.5%={'med': 1.594, 'p10': 1.473, 'p90': 1.706, 'cagr': 0.175, 'mdd_med': -0.228, 'ntr': 244}
+ SIZET2: cand/day mean=1.98 cost0.0025={'med': 2.168, 'p10': 2.009, 'p90': 2.451, 'cagr': 0.141, 'mdd_med': -0.202, 'ntr': 519} cost0.005={'med': 1.841, 'p10': 1.71, 'p90': 2.059, 'cagr': 0.109, 'mdd_med': -0.211, 'ntr': 519} cost0.01={'med': 1.33, 'p10': 1.23, 'p90': 1.457, 'cagr': 0.05, 'mdd_med': -0.242, 'ntr': 519}
+   seg21-23 0.5%={'med': 1.175, 'p10': 1.124, 'p90': 1.203, 'cagr': 0.055, 'mdd_med': -0.111, 'ntr': 255} seg24-26 0.5%={'med': 1.64, 'p10': 1.443, 'p90': 1.781, 'cagr': 0.186, 'mdd_med': -0.218, 'ntr': 264}
+ SIZET3: cand/day mean=1.96 cost0.0025={'med': 2.73, 'p10': 2.548, 'p90': 3.13, 'cagr': 0.186, 'mdd_med': -0.225, 'ntr': 511} cost0.005={'med': 2.317, 'p10': 2.155, 'p90': 2.639, 'cagr': 0.154, 'mdd_med': -0.246, 'ntr': 511} cost0.01={'med': 1.677, 'p10': 1.564, 'p90': 1.905, 'cagr': 0.092, 'mdd_med': -0.294, 'ntr': 511}
+   seg21-23 0.5%={'med': 1.272, 'p10': 1.204, 'p90': 1.353, 'cagr': 0.084, 'mdd_med': -0.134, 'ntr': 249} seg24-26 0.5%={'med': 1.857, 'p10': 1.775, 'p90': 2.009, 'cagr': 0.239, 'mdd_med': -0.207, 'ntr': 262}
+EXCLUDE-T1small SIZE: cand/day mean=3.93 cost0.0025={'med': 2.757, 'p10': 2.439, 'p90': 3.28, 'cagr': 0.188, 'mdd_med': -0.218, 'ntr': 631} cost0.005={'med': 2.281, 'p10': 2.012, 'p90': 2.701, 'cagr': 0.15, 'mdd_med': -0.236, 'ntr': 631} cost0.01={'med': 1.564, 'p10': 1.379, 'p90': 1.879, 'cagr': 0.079, 'mdd_med': -0.332, 'ntr': 631}
+SAVED events.csv; TRIALS=4 configs (1 base+3 size terciles) +1 exclude-small diagnostic; no param search
