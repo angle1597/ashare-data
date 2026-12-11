@@ -555,3 +555,9 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 439. R1 池内分流与 R2 公告窄口各自最新一轮达标线判定表：扣0.5%终值中位、两段、滚动OOS 三项逐一打勾（交付：research/helper/439_r1_r2/） ✅ 2026-12-12 06:52 R1终值0.0037/R2合并0.0103三项达标线全叉，维持证伪不进纸面（439_r1_r2）。
 440. 真实成本核对：佣金+印花税+过户费+冲击，按 1 万/10 万本金给出分项，和 0.25/0.5/1% 三档对照（交付：research/helper/440_cost_real/） ✅ 2026-12-12 06:52 0.5%档对W4两档本金与62/10万够用，62/1万被最低佣金锁在≈1%档（总成本0.8744%），成本档须按本金×结构标（440_cost_real）。
 441. 把已完成项汇总成一页 research/helper/00_index.md：每项一句结论＋关键数字＋是否过线＋是否证伪（交付：research/helper/441_summary_v2/） ✅ 2026-12-12 06:20 索引00_index.md生成（404项已✅一句结论），正式过线=0（441_summary_v2）。
+
+442. W4精确涨停阈值版预注册：以438 EXACT口径冻结参数、与A95并行纸面跟踪判别标准（满50笔净均值/周t），不得沿用A95历史终值。交付 research/helper/442_exact_prereg/（report.md含P2固定表+run.py+output.txt）。
+443. 62纸面口径定版：按440成本分项定1万/10万两档纸面记账规则（免五与否、整手约束、最低佣金），回算424候选。交付 research/helper/443_paper_cost_rule/（report.md含P2固定表+run.py+output.txt）。
+444. 行业映射补齐：申万一级成分映射来源核查与覆盖率提升方案，映射后重算432集中度。交付 research/helper/444_industry_map/（report.md含P2固定表+run.py+output.txt）。
+445. 深市竞价量补齐：核查crawl/auction.py在Actions的验收状态与未覆盖33笔回填路径，缺口标未核实。交付 research/helper/445_sz_auction/（report.md含P2固定表+run.py+output.txt）。
+446. 索引增量更新：把383/417-440结论并入research/helper/00_index.md，正式过线计数复核。交付 research/helper/446_index_update/（report.md含P2固定表+run.py+output.txt）。
