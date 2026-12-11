@@ -1,0 +1,2 @@
+# 184 trigger_calendar6: counts from HELPER_TODO snapshot; see output.txt
+print('orig12=[3, 5, 17, 39, 41, 51, 92, 94, 96, 99, 100, 124] count=12\ncategories data_blocked=6[3,5,17,39,41,51] paper=4[92,94,96,99] periodic=1[100] scheduled=1[124]\nnearest 124@2026-12-13 92/96/99@2026-12-14 100_by_2026-12-17 data_deadline=2026-12-31\nchange_vs_180=none formal_passing=none backtest_run=no retry_blockers=no\n')
