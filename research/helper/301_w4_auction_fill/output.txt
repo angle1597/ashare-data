@@ -1,0 +1,29 @@
+INVENTORY expert-lane-B/hfdata parquet_files=72
+INVENTORY helper-03 pilot exists=True bytes=8120316 (73 stocks daily-agg, no minute bars, per its report)
+INVENTORY helper-119/119_w4_slip/results/minute_extract.csv exists=True bytes=32043
+INVENTORY helper-119/119_w4_slip/results/signals_event.csv exists=True bytes=38961
+INVENTORY auction_snapshot_files=0 (HF bars start 09:30, 241/day per helper-03; 09:25 snapshot UNVERIFIED/absent)
+PANEL T=1500 N=3446 2020-09-28..2026-12-08
+SIGNALS reproduced=247 days=186 syms=231 (299/119: 247/186/231)
+SIGNALS_BY_YEAR {2021: 27, 2022: 64, 2023: 12, 2024: 33, 2025: 26, 2026: 85}
+COVERAGE covered=214/247=0.8664 uncovered=33 match_signals_event=True
+COVERAGE_BY_YEAR {2021: '27/27', 2022: '64/64', 2023: '12/12', 2024: '33/33', 2025: '26/26', 2026: '52/85'}
+UNCOVERED date_range=2026-08-10..2026-11-26 all_after_2026-08-07=True
+OP_RATIO covered {"n": 214, "mean": 0.965612, "median": 0.965582, "p10": 0.961538, "p90": 0.969488, "min": 0.960047}
+VWAP1_RATIO covered {"n": 214, "mean": 0.965658, "median": 0.965698, "p10": 0.961472, "p90": 0.96979, "min": 0.956601}
+PRICE price_ok(<=0.97)=200/214=0.9346 strict_in_band=193 below_0.96=7 above_0.97=14
+TURN1_yuan covered {"n": 214, "mean": 16508014.392523, "median": 9462837.5, "p10": 2342944.9, "p90": 35169042.6, "min": 307409.0}
+VOL1_shares covered {"n": 214, "mean": 1765639.780374, "median": 952500.0, "p10": 125598.2, "p90": 4310710.0, "min": 13900.0}
+FILL order=10000 vol_ok(turn1>=10x)=214/214=1.0000 combined_covered=200/214=0.9346 verified_share_of_247=0.8097 upper_bound_if_all_uncovered_fill=0.9433 participation_med=0.001057 participation_p90=0.004270
+FILL order=100000 vol_ok(turn1>=10x)=211/214=0.9860 combined_covered=197/214=0.9206 verified_share_of_247=0.7976 upper_bound_if_all_uncovered_fill=0.9312 participation_med=0.010568 participation_p90=0.042700
+FILL order=500000 vol_ok(turn1>=10x)=144/214=0.6729 combined_covered=134/214=0.6262 verified_share_of_247=0.5425 upper_bound_if_all_uncovered_fill=0.6761 participation_med=0.052842 participation_p90=0.213502
+FILL order=2000000 vol_ok(turn1>=10x)=46/214=0.2150 combined_covered=42/214=0.1963 verified_share_of_247=0.1700 upper_bound_if_all_uncovered_fill=0.3036 participation_med=0.211369 participation_p90=0.854007
+YEAR 2021 covered=27 price_ok=1.0000 turn1_med=4524475 vwap1_ratio_med=0.966469
+YEAR 2022 covered=64 price_ok=0.9062 turn1_med=10085946 vwap1_ratio_med=0.965344
+YEAR 2023 covered=12 price_ok=1.0000 turn1_med=7787960 vwap1_ratio_med=0.966142
+YEAR 2024 covered=33 price_ok=0.8485 turn1_med=6196231 vwap1_ratio_med=0.965477
+YEAR 2025 covered=26 price_ok=0.9615 turn1_med=12021871 vwap1_ratio_med=0.966281
+YEAR 2026 covered=52 price_ok=0.9615 turn1_med=14471448 vwap1_ratio_med=0.965197
+GAP 09:25 auction price/volume/order-queue: absent locally -> UNVERIFIED; first-minute bar may or may not include auction volume in HF source: UNVERIFIED
+TRIALS 1 fixed rule, no parameter search; proxy thresholds pre-declared in docstring
+DONE 301
