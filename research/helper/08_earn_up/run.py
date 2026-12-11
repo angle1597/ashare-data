@@ -249,6 +249,24 @@ for h in (5,):
     print(f"WORST10_H{h}", json.dumps(res[f"worst10_hold{h}"], ensure_ascii=False))
     print(f"BEST10_H{h}", json.dumps(res[f"best10_hold{h}"], ensure_ascii=False))
 
+# ---- H-f 失败状态: 入场前20日主板等权收益分档 + 入场成交额中位分档 (持5净0.5%) ----
+ewr = np.zeros(T)
+for t in range(1, T):
+    ok = (~isST[t]) & np.isfinite(C[t-1]) & (C[t-1] >= 3) & np.isfinite(C[t])
+    ewr[t] = float(np.mean(C[t, ok]/C[t-1, ok] - 1)) if ok.any() else 0.0
+ewcum = np.cumprod(1 + ewr)
+buy = buy.copy()
+buy["mkt20"] = [ewcum[max(int(en)-1, 0)]/ewcum[max(int(en)-21, 0)] - 1 for en in buy.entry_idx]
+med_amt = float(buy.entry_amt.median())
+mkt = {
+    "mkt20_lt_-3pct": stats(buy[buy.mkt20 < -0.03].ret5 - 0.005),
+    "mkt20_-3_to_3pct": stats(buy[(buy.mkt20 >= -0.03) & (buy.mkt20 <= 0.03)].ret5 - 0.005),
+    "mkt20_gt_3pct": stats(buy[buy.mkt20 > 0.03].ret5 - 0.005),
+    "amt_below_median": stats(buy[buy.entry_amt < med_amt].ret5 - 0.005),
+    "amt_above_median": stats(buy[buy.entry_amt >= med_amt].ret5 - 0.005),
+}
+print("MKT_STATE", json.dumps(mkt, ensure_ascii=False)); res["market_state_hold5"] = mkt
+
 tr_out = tr.drop(columns=["stock_idx", "entry_idx", "exit5_idx", "exit10_idx", "exit20_idx"], errors="ignore")
 tr_out.to_csv(f"{OUT}/trades.csv", index=False)
 json.dump(res, open(f"{OUT}/results.json", "w"), ensure_ascii=False, indent=1)
