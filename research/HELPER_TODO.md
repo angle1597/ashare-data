@@ -449,3 +449,28 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 338. 涨停买不进的识别口径复核：用分钟数据/封单代理对比日线口径的误判率。交付 research/helper/338_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
 339. 所有已完成项终值数字一致性复核：随机抽10份报告重跑run.py，对比output.txt与report.md，列不一致处。交付 research/helper/339_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
 340. 纸面跟踪日志模板：定义每日记录字段（候选、价格、状态、扣0.5%净收益），写入 research/helper/paper/README.md 并试填一日。交付 research/helper/340_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+341. 62 各门（G2低成交额）样本外：按年份拆分G2门单独收益与置换p值。交付 research/helper/341_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+342. 62 去掉G2门后的替代门搜索（成交额分位9档），报终值与置换p。交付 research/helper/342_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+343. 62 在2026-01至今的纸面模拟逐日净值（扣0.5%）与随机基线对比。交付 research/helper/343_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+344. W4 容量曲线结果的敏感性：换手上限1/2/5%下终值损失拆解。交付 research/helper/344_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+345. 62 与W4 组合（5:5、7:3）的合并净值、回撤、相关性。交付 research/helper/345_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+346. 62 行业集中度：各行业持仓占比与剔除最大行业后的终值。交付 research/helper/346_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+347. 62 熊市段（2022、2024Q1）单独表现与最大回撤归因。交付 research/helper/347_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+348. 62 入场口径：次日开盘 vs 次日VWAP vs 次日收盘，扣0.5%终值。交付 research/helper/348_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+349. 62 持有期网格 5/10/15/20/30 日 邻域稳健性。交付 research/helper/349_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+350. 62 止损止盈规则网格（-8/-12/-15%，+20/+30/无）。交付 research/helper/350_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+351. 62 小市值剔除（流通市值后10/20/30%）后终值。交付 research/helper/351_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+352. 62 涨停买不进代理：用开盘价=涨停价判定，对比成交失败比例并按失败比例重算。交付 research/helper/352_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+353. 62 财报不亏过滤强弱对比：剔除该门后终值与回撤。交付 research/helper/353_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+354. 62 ≥3元价格门邻域：2/3/4/5元，终值变化。交付 research/helper/354_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+355. 62 退市前60日持仓暴露：被62选中后退市的样本清单与损失。交付 research/helper/355_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+356. 62 年度换手率与成本拆解（0.25/0.5/1%）下的净值衰减。交付 research/helper/356_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+357. 62 候选数量随时间变化曲线，标出候选不足的区间及空仓表现。交付 research/helper/357_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+358. 62 候选股流动性：日均成交额分位与可成交金额估计（20万、100万）。交付 research/helper/358_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+359. 随机基线扩展：对W4同候选数随机10000次，报W4终值分位。交付 research/helper/359_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+360. 置换检验扩展：W4各门置换p值与Holm校正。交付 research/helper/360_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+361. 337 完成后：退市覆盖缺失清单补齐后重算62终值。交付 research/helper/361_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+362. 335 完成后：滚动样本外逐年结果汇总表（62、W4、41）写入 research/helper/summary_oos.md。交付 research/helper/362_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+363. 62 当前最新一日候选名单（纸面，列名称、价格、是否涨停、最近财报是否亏损），交 research/helper/paper/。交付 research/helper/363_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+364. 纸面跟踪连续5个交易日回填：候选次日开盘实际可买性（涨停/停牌）统计。交付 research/helper/364_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+365. 所有已过 p<0.05 的结论汇总：做 Holm/BH 多重检验校正，列通过项清单到 research/helper/summary_multitest.md。交付 research/helper/365_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
