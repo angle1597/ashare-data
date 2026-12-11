@@ -1,0 +1,89 @@
+
+== A honest headline (all-weeks, 251) m=3 ==
+candidate | p_raw | bonf_p | BH_q | Holm_p | sig_bonf05 | sig_BH05
+62_weekly_boot | 0.2213 | 0.6639 | 0.2213 | 0.3834 | False | False
+W4_allweeks_boot | 0.1917 | 0.5751 | 0.2213 | 0.3834 | False | False
+41_hold20_boot | 0.0007 | 0.0021 | 0.0021 | 0.0021 | True | True
+survivors bonf=1/3 BH=1/3 Holm=1/3
+
+== B honest expanded (+41 horizons) m=5 ==
+candidate | p_raw | bonf_p | BH_q | Holm_p | sig_bonf05 | sig_BH05
+62_weekly_boot | 0.2213 | 1.0000 | 0.2213 | 0.3834 | False | False
+W4_allweeks_boot | 0.1917 | 0.9585 | 0.2213 | 0.3834 | False | False
+41_hold20_boot | 0.0007 | 0.0035 | 0.0018 | 0.0028 | True | True
+41_hold60_boot | 0.0001 | 0.0005 | 0.0005 | 0.0005 | True | True
+41_hold120_boot | 0.0134 | 0.0670 | 0.0223 | 0.0402 | False | True
+survivors bonf=2/5 BH=3/5 Holm=3/5
+
+== C optimistic conditional (cherry denominators, for bound only) m=3 ==
+candidate | p_raw | bonf_p | BH_q | Holm_p | sig_bonf05 | sig_BH05
+62_permA_cond | 0.0010 | 0.0030 | 0.0010 | 0.0012 | True | True
+W4_activeweeks_boot | 0.0006 | 0.0018 | 0.0009 | 0.0012 | True | True
+41_hold60_boot | 0.0001 | 0.0003 | 0.0003 | 0.0003 | True | True
+survivors bonf=3/3 BH=3/3 Holm=3/3
+
+== D large-N layers from 252: BH supplement ==
+Note: BH needs full p-vector of all N trials (unrecorded/未核实). If candidate is rank1, BH_q=min(1,N*p)=Bonferroni_p exactly.
+If rank=r, BH_q<=N*p/r (before monotonic min); q<=0.05 needs r>=N*p/0.05.
+
+N=124 bonf_alpha=4.032e-04 E[false_pos@0.05]=6.2 FWER_indep=0.9983
+candidate | p | bonf_p=BH_q_if_rank1 | min_rank_for_BH_q<=0.05 | min_rank_frac
+62_permA | 0.0010 | 0.1240 | 3 | 0.0242
+62_permB | 0.0060 | 0.7440 | 15 | 0.1210
+62_weekly | 0.2422 | 1.0000 | 601 | 4.8468
+W4_active | 0.0006 | 0.0744 | 2 | 0.0161
+W4_allweeks | 0.1917 | 1.0000 | 476 | 3.8387
+41_hold60 | 0.0001 | 0.0124 | 1 | 0.0081
+41_hold20 | 0.0007 | 0.0868 | 2 | 0.0161
+max N for bonf<=0.05: {'62_permA': 50.0, '62_permB': 8.3, '62_weekly': 0.2, 'W4_active': 83.3, 'W4_allweeks': 0.3, '41_hold60': 500.0, '41_hold20': 71.4}
+
+N=1866 bonf_alpha=2.680e-05 E[false_pos@0.05]=93.3 FWER_indep=1.0000
+candidate | p | bonf_p=BH_q_if_rank1 | min_rank_for_BH_q<=0.05 | min_rank_frac
+62_permA | 0.0010 | 1.0000 | 38 | 0.0204
+62_permB | 0.0060 | 1.0000 | 224 | 0.1200
+62_weekly | 0.2422 | 1.0000 | 9039 | 4.8441
+W4_active | 0.0006 | 1.0000 | 23 | 0.0123
+W4_allweeks | 0.1917 | 1.0000 | 7155 | 3.8344
+41_hold60 | 0.0001 | 0.1866 | 4 | 0.0021
+41_hold20 | 0.0007 | 1.0000 | 27 | 0.0145
+max N for bonf<=0.05: {'62_permA': 50.0, '62_permB': 8.3, '62_weekly': 0.2, 'W4_active': 83.3, 'W4_allweeks': 0.3, '41_hold60': 500.0, '41_hold20': 71.4}
+
+N=2366 bonf_alpha=2.113e-05 E[false_pos@0.05]=118.3 FWER_indep=1.0000
+candidate | p | bonf_p=BH_q_if_rank1 | min_rank_for_BH_q<=0.05 | min_rank_frac
+62_permA | 0.0010 | 1.0000 | 48 | 0.0203
+62_permB | 0.0060 | 1.0000 | 284 | 0.1200
+62_weekly | 0.2422 | 1.0000 | 11461 | 4.8440
+W4_active | 0.0006 | 1.0000 | 29 | 0.0123
+W4_allweeks | 0.1917 | 1.0000 | 9072 | 3.8343
+41_hold60 | 0.0001 | 0.2366 | 5 | 0.0021
+41_hold20 | 0.0007 | 1.0000 | 34 | 0.0144
+max N for bonf<=0.05: {'62_permA': 50.0, '62_permB': 8.3, '62_weekly': 0.2, 'W4_active': 83.3, 'W4_allweeks': 0.3, '41_hold60': 500.0, '41_hold20': 71.4}
+
+N=15000 bonf_alpha=3.333e-06 E[false_pos@0.05]=750.0 FWER_indep=1.0000
+candidate | p | bonf_p=BH_q_if_rank1 | min_rank_for_BH_q<=0.05 | min_rank_frac
+62_permA | 0.0010 | 1.0000 | 300 | 0.0200
+62_permB | 0.0060 | 1.0000 | 1800 | 0.1200
+62_weekly | 0.2422 | 1.0000 | 72660 | 4.8440
+W4_active | 0.0006 | 1.0000 | 180 | 0.0120
+W4_allweeks | 0.1917 | 1.0000 | 57510 | 3.8340
+41_hold60 | 0.0001 | 1.0000 | 30 | 0.0020
+41_hold20 | 0.0007 | 1.0000 | 210 | 0.0140
+max N for bonf<=0.05: {'62_permA': 50.0, '62_permB': 8.3, '62_weekly': 0.2, 'W4_active': 83.3, 'W4_allweeks': 0.3, '41_hold60': 500.0, '41_hold20': 71.4}
+
+N=17366 bonf_alpha=2.879e-06 E[false_pos@0.05]=868.3 FWER_indep=1.0000
+candidate | p | bonf_p=BH_q_if_rank1 | min_rank_for_BH_q<=0.05 | min_rank_frac
+62_permA | 0.0010 | 1.0000 | 348 | 0.0200
+62_permB | 0.0060 | 1.0000 | 2084 | 0.1200
+62_weekly | 0.2422 | 1.0000 | 84121 | 4.8440
+W4_active | 0.0006 | 1.0000 | 209 | 0.0120
+W4_allweeks | 0.1917 | 1.0000 | 66582 | 3.8340
+41_hold60 | 0.0001 | 1.0000 | 35 | 0.0020
+41_hold20 | 0.0007 | 1.0000 | 244 | 0.0141
+max N for bonf<=0.05: {'62_permA': 50.0, '62_permB': 8.3, '62_weekly': 0.2, 'W4_active': 83.3, 'W4_allweeks': 0.3, '41_hold60': 500.0, '41_hold20': 71.4}
+
+== E interpretation bounds ==
+BH within m=3/5 rescues 41 only because family excludes the search that produced 41; it does not correct selection over N>=124.
+At N=124 rank1: 41_hold60 bonf/BH=0.0124 survives, 41_hold20=0.0868 fails, W4_active=0.0744 fails, 62_permA=0.1240 fails.
+At N=1866 rank1: even smallest p=0.0001 -> 0.1866 fails; BH rescue would need rank>=4 such p-values (need table above), unrecorded.
+41 p-values are overlapping-event weekly iid/bootstrap (251/279: cross-stock overlap remains), so raw p is optimistic; correction cannot fix that.
+CONCLUSION: honest m=3 BH survivor=41_hold20 only; m=5 BH survivors=41 20/60/120. Under 252 search denominator N>=1866 no candidate survives Bonferroni or rank-1 BH; 62/W4 honest weekly p fail before any correction. No candidate upgraded.
