@@ -1,0 +1,31 @@
+SELFTEST positions [{"sym": "sz000001", "status": "closed", "sell_date": "2026-01-10", "exit_date": "2026-01-10", "net_ret": 0.095, "backfill": "closed_backfilled"}, {"sym": "sz000002", "status": "closed", "sell_date": "2026-01-10", "exit_date": "2026-01-10", "net_ret": -0.055, "backfill": "closed_backfilled"}, {"sym": "sz000003", "status": "open", "sell_date": "2026-01-09", "backfill": "expired_unclosed_未核实"}, {"sym": "sz000004", "status": "open", "sell_date": "2026-02-01", "backfill": "not_due"}]
+SELFTEST cumulative {"tracked_n": 4, "closed_n": 2, "open_n": 2, "expired_unclosed_n": 1, "win_rate": 0.5, "mean_net_ret": 0.02, "median_net_ret": 0.02, "sum_net_ret_8slot": 0.005, "equity_latest": 1.01, "equity_max_drawdown": -0.0294, "cost_assumed": 0.005, "note": "closed_n=0 时胜率/收益 null（未核实，不编）；equity=8槽等权空槽现金(63口径)"}
+SELFTEST PASS
+STEP1 generate via item63: /home/hatch/workspace/goals/goal-4/hidden_files/helper-63/.venv/bin/python /home/hatch/workspace/goals/goal-4/hidden_files/helper-63/63_paper_track/paper_track.py --paper-dir /home/hatch/workspace/goals/goal-4/hidden_files/helper-60/paper --data-dir /home/hatch/workspace/18w-work --cost 0.005 --seed-candidates /home/hatch/workspace/goals/goal-4/hidden_files/helper-run-20261211-1427/10-62/62_cold_final/candidates.csv
+cache 2020-09-28..2026-12-08 (1500d x 3446); daily_bs max 2026-12-09; extending ['2026-12-09']
+  2026-12-09: matched 3194, missing(no row -> not traded) 252
+PANEL T=1501 N=3446 2020-09-28..2026-12-09; signal_day=2026-12-09 run_date=2026-12-11
+DATA GAPS: ['2026-12-10 收盘不在本地数据（未核实，不编价格/候选）', '2026-12-11 收盘不在本地数据（未核实，不编价格/候选）']
+FUNNEL 2026-12-09: main=3446 traded=3192 eligible=2814 r20>0.6=1126 +amt<=0.2=108 +off<=0.2=0; gate(signal day, info only) above20=True
+  zero-candidate day: closest offp among two-of-three passers = 0.222 (cutoff 0.20)
+LEDGER seed positions: 2
+POSITION {"sym": "sz001234", "code": "001234", "name": "泰慕士", "signal_date": "2026-12-08", "entry_date": "2026-12-09", "entry_price": 19.72, "sell_date": "2026-12-23", "source": "62_cold_final/candidates.csv", "status": "open", "latest_close": 19.72, "latest_date": "2026-12-09", "mtm_ret": 0.0, "days_held": 0}
+POSITION {"sym": "sz002999", "code": "002999", "name": "天禾股份", "signal_date": "2026-12-08", "entry_date": "2026-12-09", "entry_price": 5.11, "sell_date": "2026-12-23", "source": "62_cold_final/candidates.csv", "status": "open", "latest_close": 5.11, "latest_date": "2026-12-09", "mtm_ret": 0.0, "days_held": 0}
+CUMULATIVE {"closed_n": 0, "win_rate": null, "mean_net_ret": null, "median_net_ret": null, "open_n": 2, "equity_latest": 1.0, "equity_max_drawdown": 0.0, "cost_assumed": 0.005, "note": "closed_n=0 时胜率/收益为 null（未核实，不编）；equity 为 8 槽等权、空槽现金、未扣未平仓成本"}
+CANDIDATES signal=2026-12-09 pool=0 earnings_excluded=0 kept=0 free_slots=6
+WROTE /home/hatch/workspace/goals/goal-4/hidden_files/helper-60/paper/cold_2026-12-09.json candidates=0 open=2 closed=0
+[63 stderr]
+/home/hatch/workspace/goals/goal-4/hidden_files/helper-63/63_paper_track/paper_track.py:41: Pandas4Warning: The 'fastparquet' engine is deprecated and will be removed in a future version. Use 'pyarrow' instead.
+  db = pd.read_parquet(f"{W}/data/daily_bs.parquet", engine="fastparquet")
+/home/hatch/workspace/goals/goal-4/hidden_files/helper-63/63_paper_track/paper_track.py:87: RuntimeWarning: All-NaN slice encountered
+  hi60 = np.full_like(C, np.nan); hi60[59:] = np.nanmax(sw(Hf, 60, axis=0), axis=2)
+/home/hatch/workspace/goals/goal-4/hidden_files/helper-63/63_paper_track/paper_track.py:109: Pandas4Warning: The 'fastparquet' engine is deprecated and will be removed in a future version. Use 'pyarrow' instead.
+  fin = pd.read_parquet(f"{W}/data/fin_bs.parquet", engine="fastparquet")
+STEP2 backfill: files=1 latest=cold_2026-12-09.json signal=2026-12-09 data_latest=2026-12-09
+POSITION {"sym": "sz001234", "code": "001234", "name": "泰慕士", "signal_date": "2026-12-08", "entry_date": "2026-12-09", "entry_price": 19.72, "sell_date": "2026-12-23", "source": "62_cold_final/candidates.csv", "status": "open", "latest_close": 19.72, "latest_date": "2026-12-09", "mtm_ret": 0.0, "days_held": 0, "backfill": "not_due"}
+POSITION {"sym": "sz002999", "code": "002999", "name": "天禾股份", "signal_date": "2026-12-08", "entry_date": "2026-12-09", "entry_price": 5.11, "sell_date": "2026-12-23", "source": "62_cold_final/candidates.csv", "status": "open", "latest_close": 5.11, "latest_date": "2026-12-09", "mtm_ret": 0.0, "days_held": 0, "backfill": "not_due"}
+ENTRY_QUEUE n=0 due_unconfirmed=0
+CUMULATIVE {"tracked_n": 2, "closed_n": 0, "open_n": 2, "expired_unclosed_n": 0, "win_rate": null, "mean_net_ret": null, "median_net_ret": null, "sum_net_ret_8slot": null, "equity_latest": 1.0, "equity_max_drawdown": 0.0, "cost_assumed": 0.005, "note": "closed_n=0 时胜率/收益 null（未核实，不编）；equity=8槽等权空槽现金(63口径)"}
+CANDIDATES signal=2026-12-09 n=0 funnel={"eligible": 2814, "pool": 0, "earnings_excluded": 0, "kept": 0, "free_slots": 6, "gate_signal_day_above20": true}
+DATA_GAPS ["2026-12-10 收盘不在本地数据（未核实，不编价格/候选）", "2026-12-11 收盘不在本地数据（未核实，不编价格/候选）"]
+WROTE /home/hatch/workspace/goals/goal-4/hidden_files/helper-60/paper/2026-12-09.json candidates=0 tracked=2 closed=0 open=2 win_rate=None
