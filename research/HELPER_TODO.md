@@ -586,11 +586,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 465. 62双账同日顺序敏感性定版：同日多候选排序规则预注册（代码序/市值序），461反序差异量化，收益未核实。交付 research/helper/465_cold_order/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 07:32 预注册冻结同日代码升序（市值序无PIT数据未核实未启用），反序差异只咬单槽账（敞口80.92%→96.12%、假设+50%净值差+7.58pp），八槽四顺序差0，收益未核实（465_cold_order）。
 466. DAILY_20261212增量汇总：更新至461、正式过线复核、卡点与明日触发项（124于12-13、92/96/99于12-14起）。交付 research/helper/466_daily_update/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 07:32 DAILY更新至461（打勾449/未打勾12），正式过线无，卡点与124于12-13、92/96/99于12-14触发已列（466_daily_update）。
 
-467. 申万缺口标准互替量化：462四打底标准与申万一级在204只覆盖股上的一致性/映射多义性，量化不可互替程度，覆盖<90%不下行业结论。交付 research/helper/467_sw_std_substitute/（report.md含P2固定表+run.py+output.txt）。
-468. 索引增量更新五：把462-466结论并入research/helper/00_index.md，正式过线计数复核。交付 research/helper/468_index_update5/（report.md含P2固定表+run.py+output.txt）。
-469. 记录器v2+455合并模板定版：按464规则产出合并模板（459正账+COLD62事件层扩展、count_for_judge恒0）与自测，判别对齐442。交付 research/helper/469_ledger_merged/（report.md含P2固定表+run.py+output.txt）。
-470. 62代码序预注册落地模拟：465代码升序写入双账同日候选生成模拟（多候选合成日），市值序仍未核实不启用，收益未核实。交付 research/helper/470_cold_order_sim/（report.md含P2固定表+run.py+output.txt）。
-471. 124预演清单细化：12-13 dry-run三链路（候选生成/竞价快照/到期回填）检查表、失败记录模板与通过判据预置，不改规则、不提前执行。交付 research/helper/471_preopen_checklist/（report.md含P2固定表+run.py+output.txt）。
+467. 申万缺口标准互替量化：462四打底标准与申万一级在204只覆盖股上的一致性/映射多义性，量化不可互替程度，覆盖<90%不下行业结论。交付 research/helper/467_sw_std_substitute/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 07:42 204只其他标准逐股行本地不存在一致性未核实未外拉，结构性不可互替（申万31类vs四标准5/7/7/7类、协会重叠0/5），覆盖<90%不下行业结论（467_sw_std_substitute）。
+468. 索引增量更新五：把462-466结论并入research/helper/00_index.md，正式过线计数复核。交付 research/helper/468_index_update5/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 07:42 索引448→453条（462-466新增5），正式过线复核仍为0（468_index_update5）。
+469. 记录器v2+455合并模板定版：按464规则产出合并模板（459正账+COLD62事件层扩展、count_for_judge恒0）与自测，判别对齐442。交付 research/helper/469_ledger_merged/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 07:42 合并模板定版（逐笔67字段=459核心39+455扩展23+冲突保全5，周账13/判别20零冷门列），count_for_judge恒0/双计防护/442判别12/12自测全过（469_ledger_merged）。
+470. 62代码序预注册落地模拟：465代码升序写入双账同日候选生成模拟（多候选合成日），市值序仍未核实不启用，收益未核实。交付 research/helper/470_cold_order_sim/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 07:42 代码升序双账合成模拟跑通（合成11码A filled1/occ10、B filled8/occ3，note记order_rule），市值序未核实不启用、收益未核实（470_cold_order_sim）。
+471. 124预演清单细化：12-13 dry-run三链路（候选生成/竞价快照/到期回填）检查表、失败记录模板与通过判据预置，不改规则、不提前执行。交付 research/helper/471_preopen_checklist/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 07:42 124清单细化33项可打勾（129的17项展开，未核实31+B07/B08真实竞价12-14待验2），未提前执行124（471_preopen_checklist）。
 
 472. 主板等权基线再验：用本仓数据重算主板等权2021-01～2026-11终值、逐年、最大回撤，三档成本，与K2(1.41–1.44倍)对照，作所有策略统一对照组。交付 research/helper/472_baseline_recheck/（report.md含P2固定表+run.py+output.txt）。
 473. R1池内分流参数邻域：对当前最优R1分流规则，持有期±3日、阈值±20%、周频/双周频全邻域网格，报告终值中位热力图与平滑度（非单点最优）。交付 research/helper/473_r1_neighborhood/（report.md含P2固定表+run.py+output.txt）。
