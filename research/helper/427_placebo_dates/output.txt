@@ -1,0 +1,38 @@
+MANIFEST /home/hatch/workspace/18w-work/data/cache_full5_v2.npz sha256=d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605 bytes=83061558
+MANIFEST /home/hatch/workspace/18w-work/bs_aligned_v2.npz sha256=9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf bytes=28960007
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446/3446
+WINDOW entry 2021-01-04..2026-11-27 data_cutoff=2026-12-08
+FUNNEL lu_prev=80600 no_lu_prev2=61470 main_valid_nonST_price3=58272 rp60_le05=13001 open_band=247 signal_days=186 signals=247
+ORIGINAL n=247/247 event_mean_gross=+0.0126 median=+0.0067 win=0.547 net05_mean=+0.0076 anchor_terminal_med05_421=3.6525
+DELTA_TABLE -5 P0kept=245 P1kept=5 P2kept=0 P0mean=-0.0095
+DELTA_TABLE -4 P0kept=245 P1kept=8 P2kept=0 P0mean=-0.0085
+DELTA_TABLE -3 P0kept=246 P1kept=11 P2kept=0 P0mean=-0.0063
+DELTA_TABLE -2 P0kept=246 P1kept=7 P2kept=0 P0mean=+0.0962
+DELTA_TABLE -1 P0kept=247 P1kept=2 P2kept=0 P0mean=+0.0662
+DELTA_TABLE +0 P0kept=247 P1kept=247 P2kept=247 P0mean=+0.0126
+DELTA_TABLE +1 P0kept=247 P1kept=13 P2kept=0 P0mean=+0.0072
+DELTA_TABLE +2 P0kept=244 P1kept=10 P2kept=0 P0mean=+0.0052
+DELTA_TABLE +3 P0kept=243 P1kept=6 P2kept=0 P0mean=-0.0014
+DELTA_TABLE +4 P0kept=243 P1kept=6 P2kept=0 P0mean=+0.0074
+DELTA_TABLE +5 P0kept=240 P1kept=3 P2kept=0 P0mean=+0.0042
+FIXED_DELTA -5 P0 kept=245 event_mean=-0.0095
+FIXED_DELTA -5 P1 kept=5 event_mean=+0.0286
+FIXED_DELTA -5 P2 kept=0
+FIXED_DELTA +5 P0 kept=240 event_mean=+0.0042
+FIXED_DELTA +5 P1 kept=3 event_mean=-0.0102
+FIXED_DELTA +5 P2 kept=0
+P0_LU_OPEN_SHARE med=0.0041 (buy-at-open fill 未核实 for these)
+PLACEBO P0_none reps=2000 kept_med=245 kept_p10=243 kept_p90=246 reps_kept0=0 reps_kept_lt10=0 ntr_med=158
+PLACEBO P0_none event_mean med=+0.0161 p5=+0.0100 p95=+0.0228 share_ge_orig=0.8125 orig_percentile=18.8 p_one_sided=0.8126 (n_reps_with_kept=2000)
+PLACEBO P0_none terminal05 med=3.1892 p5=0.9700 p95=9.8467 share_ge_3.6525=0.4125 orig_med_percentile=58.8 p_one_sided=0.4128
+PLACEBO P1_band reps=2000 kept_med=7 kept_p10=4 kept_p90=10 reps_kept0=0 reps_kept_lt10=1648 ntr_med=7
+PLACEBO P1_band event_mean med=+0.0195 p5=-0.0262 p95=+0.0660 share_ge_orig=0.6115 orig_percentile=38.9 p_one_sided=0.6117 (n_reps_with_kept=2000)
+PLACEBO P1_band terminal05 med=1.0782 p5=0.8213 p95=1.4405 share_ge_3.6525=0.0000 orig_med_percentile=100.0 p_one_sided=0.0005
+PLACEBO P2_full reps=2000 kept_med=0 kept_p10=0 kept_p90=0 reps_kept0=2000 reps_kept_lt10=2000 ntr_med=0
+PLACEBO P2_full event_mean undefined: 0 kept in all 2000 reps, percentile/p not defined
+PLACEBO P2_full terminal05 undefined: 0 trades in all reps (terminal=1.0 by construction, percentile/p invalid, not reported)
+SENS P0_fwd_+1to+5 reps=2000 kept_med=243 ntr_med=154 event_mean med=+0.0044 p5=-0.0002 p95=+0.0096 orig_percentile=99.8 p_one_sided=0.0030 terminal05 med=0.5671 p5=0.2621 p95=1.4726 orig_med_percentile=100.0 p_term=0.0005
+SENS P0_pre_-5to-3 reps=2000 kept_med=245 ntr_med=152 event_mean med=-0.0081 p5=-0.0118 p95=-0.0044 orig_percentile=100.0 p_one_sided=0.0005 terminal05 med=0.1074 p5=0.0512 p95=0.2277 orig_med_percentile=100.0 p_term=0.0005
+TRIALS 3 placebo arms x 2000 reps (common deltas, seed=427000) + 2 fixed deltas x 3 arms + 2 sensitivity P0 arms x 2000 (seed=427001); no parameter search; original anchor 421 (5000 sims, seed=399000)
+RUNTIME_SEC 12.6
+NOTE delta per-signal independent uniform excl 0; duplicates after shift kept (event weights, sequential random pick); P1/P2 kept/trade counts collapse vs original 247/~150 so terminal percentile confounded by trade count - event mean is primary; P2 kept are near-real W4 signals, conditional mean biased toward original by construction; P0 includes limit-up opens (fill 未核实) and no ST/price re-screen by design; auction fill/slippage 未核实; same-day correlation makes rep dispersion understated. Paper only.
