@@ -494,12 +494,12 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 382. 41 号策略复核：按P2固定表重跑，三档成本、两段、对照组，确认是否仍成立。 交付 research/helper/382_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 05:41 41原结论逐数复现仍成立(持20超额+1.2623% t=3.929/持60+2.9818% t=4.171)但中位为负、前10笔占超额45%，维持观察未过线（382_incentive_recheck）。
 383. 全库独立复核：任选3个此前已✅且终值中位≥1.8倍的项目，由不同种子重跑，报是否复现。 交付 research/helper/383_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
 384. 数据泄露审计：检查62/W4信号用到的所有字段是否都只含T日及以前信息（财报公告日对齐）。 交付 research/helper/384_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 05:41 除348已知错位(几乎全来自等权门above[t])外无未来泄露，财报不亏门代码中根本不存在、公告日对齐未实现（384_lookahead_audit）。
-385. 财报不亏过滤的公告日对齐审计：是否用了公告前的财报数据。 交付 research/helper/385_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-386. 涨停/跌停判定的板块差异审计：主板10%、ST5%、新股首日无限制，逐类核对判定准确率。 交付 research/helper/386_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-387. 复权口径审计：前复权/后复权混用检查，随机抽20只股重算收益比对。 交付 research/helper/387_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-388. 成本模型补充：加入印花税卖出单边0.05%与最低佣金、滑点0.1/0.2%，重算62与W4。 交付 research/helper/388_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-389. 资金容量：本金1万/10万/50万/100万下62可成交比例与冲击成本估计。 交付 research/helper/389_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-390. 汇总页：把所有已通过项目写成 research/helper/summary_passed.md，列终值中位、p值、是否过滚动样本外、主要风险，一页纸。 交付 research/helper/390_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+385. 财报不亏过滤的公告日对齐审计：是否用了公告前的财报数据。 交付 research/helper/385_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 05:50 无公告前财报泄露：读财报值28个脚本全按pubDate对齐、无一以报告期为生效日，报告期对齐本会提前中位21交易日（385_fin_announce_align）。
+386. 涨停/跌停判定的板块差异审计：主板10%、ST5%、新股首日无限制，逐类核对判定准确率。 交付 research/helper/386_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 05:50 9.5%涨停代理主板非ST漏判0.04%但误判2.89%、ST/次新系统性失效；W4换真值判定信号247→228终值3.6614→2.9707，62几乎零影响（386_limit_board_audit）。
+387. 复权口径审计：前复权/后复权混用检查，随机抽20只股重算收益比对。 交付 research/helper/387_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 05:50 Cf只调送转不调现金分红，收益低估约1.01%/年未核实，混用风险在水平量(价格门翻转0.6485%格、amt20低估22.3%格)（387_adj_audit）。
+388. 成本模型补充：加入印花税卖出单边0.05%与最低佣金、滑点0.1/0.2%，重算62与W4。 交付 research/helper/388_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 05:50 显性费用仅等效0.11-0.13%往返、旧0.5%打包预留约0.18%/边滑点，滑点0.2%/边62干净1.8604/W4 3.5833，1万小资金最低佣金致干净版跌破1（388_cost_model）。
+389. 资金容量：本金1万/10万/50万/100万下62可成交比例与冲击成本估计。 交付 research/helper/389_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 05:50 100万内参与率非约束(单票占额中位0.37%)，真约束在1万整手(36.16%候选买不起1手、终值1.967)，冲击系数未核实（389_62_capacity）。
+390. 汇总页：把所有已通过项目写成 research/helper/summary_passed.md，列终值中位、p值、是否过滚动样本外、主要风险，一页纸。 交付 research/helper/390_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 05:50 严格定义正式过线=0，summary_passed.md只列9个观察级候选(62/W4/41等)不得当已通过引用（390_summary_passed）。
 391. 从已有结论里提出你自己认为最有价值的3个新方向，各做最小验证并交P2固定表。 交付 research/helper/391_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
 
 392. W4 2026年单年衰减归因：按月/按市场环境(指数涨跌、成交额分位)拆分，找衰减原因。交付路径 research/helper/392_w4_lastq/（report.md＋run.py＋output.txt，按P2固定表）。
