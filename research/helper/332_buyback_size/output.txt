@@ -1,0 +1,50 @@
+MANIFEST universe=沪深主板v2含退市 PIT_isST_tminus1 prev_close>=3 财报亏损过滤无字段未做(未核实)
+MANIFEST signal=buyback stage=plan entry=t0_open(|gap|<9.5%) exit=t0+20/t0+60_close costs=0.25/0.5/1%
+MANIFEST core_bins_planned=ratio<0.5/0.5-1/1-2/2-5/>=5% x holds20/60 x seg2 + rolling2024/25/26 (字段缺失则n=0未核实)
+INPUT /home/hatch/workspace/18w-work/data/cache_full5_v2.npz sha256=d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605
+INPUT /home/hatch/workspace/18w-work/bs_aligned_v2.npz sha256=9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf
+INPUT /home/hatch/workspace/18w-work/data/fin_bs.parquet sha256=7804ad7bdcd08cd16ff39950dcd8038238007f97e2805c37df44104117f05476
+PANEL keys=['O', 'C', 'H', 'L', 'V', 'days', 'syms'] BS keys=['isST', 'amt', 'close_bs', 'days', 'syms'] T=1500 N=3446 2020-09-28..2026-12-08
+BENCH ew_gross_20210104_20261130=1.3427 elig_mean=2849.3
+ANN rows=45598 cols=['code', 'name', 'announce_date', 'disclose_ts', 'time_quality', 'bucket', 'signal_date', 'category', 'category_cn', 'stage', 'all_matches', 'matched_keyword', 'title', 'type_name', 'type_code', 'art_code', 'source']
+FUNNEL buyback_rows=4838 stage={'plan': 2646, 'other': 1941, 'done': 130, 'progress': 121} bucket={'post': 4779, 'intra': 38, 'pre': 21}
+FIELD_AUDIT ann_amount_or_cap_or_mktcap_columns=[]
+TITLE_AUDIT amount_like_title_rows=0 of 4838 examples=[]
+FIN rows=110761 cols=['code', 'pubDate', 'statDate', 'roeAvg', 'npMargin', 'gpMargin', 'netProfit', 'epsTTM', 'MBRevenue', 'totalShare', 'liqaShare'] pubDate 2018-04-04..2026-11-02
+FIN totalShare_nonnull=110568 codes=3397 totalShare_median=716502618
+CORE numerator=buyback_amount columns_found=0 -> ratio_n=0 UNVERIFIED (denominator audit below)
+FUNNEL dedup_code_date_stage=4675
+FUNNEL skips={"prev_lt3_or_missing": 254, "st_pit_tminus1": 29, "incomplete_window": 290} events=4102 by_stage={'plan': 2139, 'other': 1732, 'done': 117, 'progress': 114}
+PLAN n=2139 weeks=284 buyable=2107 buyable_share=0.9850 gap_mean=0.010463 gap_median=0.008174
+DENOM plan_mktcap_covered=2139/2139 share=1.0000 mktcap_median_yi=77.66 mktcap_p10_yi=22.50 mktcap_p90_yi=515.94 share_age_days_median=73 share_age_days_p90=144
+DENOM by_year={"2021": [254, 254], "2022": [267, 267], "2023": [364, 364], "2024": [681, 681], "2025": [319, 319], "2026": [254, 254]}
+CORE ratio_nonnull=0 bins_executed=0 UNVERIFIED numerator_missing_all=2139/2139
+SUMM {"group": "plan_ALL", "hold": 20, "n": 2106, "weeks": 284, "mean": 0.051337, "median": 0.025031, "win": 0.5931, "exc_mean": 0.014133, "t_week_exc": 0.491, "t_week_vs_placebo": -0.091, "placebo_mean": 0.040154, "net25bp": 0.048837, "net50bp": 0.046337, "net100bp": 0.041337}
+SUMM {"group": "plan_ALL", "hold": 60, "n": 2106, "weeks": 284, "mean": 0.057461, "median": 0.023107, "win": 0.5494, "exc_mean": 0.008494, "t_week_exc": -0.359, "t_week_vs_placebo": -1.538, "placebo_mean": 0.05698, "net25bp": 0.054961, "net50bp": 0.052461, "net100bp": 0.047461}
+SUMM {"group": "plan_2021-23", "hold": 20, "n": 871, "weeks": 147, "mean": 0.011667, "median": -0.003239, "win": 0.4914, "exc_mean": -0.001908, "t_week_exc": -0.259, "t_week_vs_placebo": -1.394, "placebo_mean": 0.018532, "net25bp": 0.009167, "net50bp": 0.006667, "net100bp": 0.001667}
+SUMM {"group": "plan_2021-23", "hold": 60, "n": 870, "weeks": 147, "mean": 0.011964, "median": -0.01323, "win": 0.4621, "exc_mean": -0.007937, "t_week_exc": -1.497, "t_week_vs_placebo": -1.123, "placebo_mean": 0.022882, "net25bp": 0.009464, "net50bp": 0.006964, "net100bp": 0.001964}
+SUMM {"group": "plan_2024-26", "hold": 20, "n": 1235, "weeks": 137, "mean": 0.079315, "median": 0.046987, "win": 0.6648, "exc_mean": 0.025446, "t_week_exc": 1.105, "t_week_vs_placebo": 1.741, "placebo_mean": 0.055413, "net25bp": 0.076815, "net50bp": 0.074315, "net100bp": 0.069315}
+SUMM {"group": "plan_2024-26", "hold": 60, "n": 1236, "weeks": 137, "mean": 0.089485, "median": 0.056975, "win": 0.6108, "exc_mean": 0.020059, "t_week_exc": 1.25, "t_week_vs_placebo": -1.048, "placebo_mean": 0.081044, "net25bp": 0.086985, "net50bp": 0.084485, "net100bp": 0.079485}
+SUMM {"group": "plan_2021", "hold": 20, "n": 246, "weeks": 51, "mean": 0.020927, "median": -0.000349, "win": 0.5, "exc_mean": 0.003632, "t_week_exc": 0.182, "t_week_vs_placebo": -1.808, "placebo_mean": 0.035163, "net25bp": 0.018427, "net50bp": 0.015927, "net100bp": 0.010927}
+SUMM {"group": "plan_2021", "hold": 60, "n": 245, "weeks": 51, "mean": 0.047665, "median": 0.018305, "win": 0.5878, "exc_mean": -0.00602, "t_week_exc": -0.303, "t_week_vs_placebo": -0.165, "placebo_mean": 0.056585, "net25bp": 0.045165, "net50bp": 0.042665, "net100bp": 0.037665}
+SUMM {"group": "plan_2022", "hold": 20, "n": 263, "weeks": 47, "mean": 0.03352, "median": 0.034335, "win": 0.5856, "exc_mean": 0.0027, "t_week_exc": 0.323, "t_week_vs_placebo": 0.111, "placebo_mean": 0.026406, "net25bp": 0.03102, "net50bp": 0.02852, "net100bp": 0.02352}
+SUMM {"group": "plan_2022", "hold": 60, "n": 263, "weeks": 47, "mean": 0.071728, "median": 0.041922, "win": 0.5856, "exc_mean": 0.002808, "t_week_exc": -1.546, "t_week_vs_placebo": -1.391, "placebo_mean": 0.080122, "net25bp": 0.069228, "net50bp": 0.066728, "net100bp": 0.061728}
+SUMM {"group": "plan_2023", "hold": 20, "n": 362, "weeks": 49, "mean": -0.010503, "median": -0.013677, "win": 0.4171, "exc_mean": -0.009021, "t_week_exc": -1.715, "t_week_vs_placebo": -1.022, "placebo_mean": 0.001151, "net25bp": -0.013003, "net50bp": -0.015503, "net100bp": -0.020503}
+SUMM {"group": "plan_2023", "hold": 60, "n": 362, "weeks": 49, "mean": -0.055617, "median": -0.062669, "win": 0.2873, "exc_mean": -0.01704, "t_week_exc": -0.81, "t_week_vs_placebo": -0.484, "placebo_mean": -0.042622, "net25bp": -0.058117, "net50bp": -0.060617, "net100bp": -0.065617}
+SUMM {"group": "plan_2024", "hold": 20, "n": 671, "weeks": 52, "mean": 0.105216, "median": 0.062201, "win": 0.6721, "exc_mean": 0.031825, "t_week_exc": -0.012, "t_week_vs_placebo": 0.307, "placebo_mean": 0.075242, "net25bp": 0.102716, "net50bp": 0.100216, "net100bp": 0.095216}
+SUMM {"group": "plan_2024", "hold": 60, "n": 671, "weeks": 52, "mean": 0.121405, "median": 0.098946, "win": 0.6498, "exc_mean": 0.025703, "t_week_exc": -0.806, "t_week_vs_placebo": -1.486, "placebo_mean": 0.100665, "net25bp": 0.118905, "net50bp": 0.116405, "net100bp": 0.111405}
+SUMM {"group": "plan_2025", "hold": 20, "n": 314, "weeks": 52, "mean": 0.060188, "median": 0.044594, "win": 0.7197, "exc_mean": 0.012755, "t_week_exc": -0.207, "t_week_vs_placebo": 0.584, "placebo_mean": 0.051411, "net25bp": 0.057688, "net50bp": 0.055188, "net100bp": 0.050188}
+SUMM {"group": "plan_2025", "hold": 60, "n": 314, "weeks": 52, "mean": 0.107794, "median": 0.077374, "win": 0.7102, "exc_mean": 0.005251, "t_week_exc": 0.461, "t_week_vs_placebo": -1.152, "placebo_mean": 0.130413, "net25bp": 0.105294, "net50bp": 0.102794, "net100bp": 0.097794}
+SUMM {"group": "plan_2026", "hold": 20, "n": 250, "weeks": 34, "mean": 0.033824, "median": 0.014828, "win": 0.576, "exc_mean": 0.024264, "t_week_exc": 2.109, "t_week_vs_placebo": 2.141, "placebo_mean": 0.007276, "net25bp": 0.031324, "net50bp": 0.028824, "net100bp": 0.023824}
+SUMM {"group": "plan_2026", "hold": 60, "n": 251, "weeks": 34, "mean": -0.018754, "median": -0.025785, "win": 0.3825, "exc_mean": 0.023496, "t_week_exc": 2.637, "t_week_vs_placebo": 0.897, "placebo_mean": -0.033567, "net25bp": -0.021254, "net50bp": -0.023754, "net100bp": -0.028754}
+ROLLING test=2024 prior3y_exc20=-0.001908 test_exc20=0.031825 test_n=671 prior3y_exc60=-0.007937 test_exc60=0.025703 test_n60=671 ratio_bins=UNVERIFIED
+ROLLING test=2025 prior3y_exc20=0.014506 test_exc20=0.012755 test_n=314 prior3y_exc60=0.009118 test_exc60=0.005251 test_n60=314 ratio_bins=UNVERIFIED
+ROLLING test=2026 prior3y_exc20=0.016403 test_exc20=0.024264 test_n=250 prior3y_exc60=0.009448 test_exc60=0.023496 test_n60=251 ratio_bins=UNVERIFIED
+BASKET plan hold20 cost=0.0025 term_p10=0.9194 term_median=1.4058 term_p90=1.9717 maxdd_median=-0.4770 trades_median=64
+BASKET plan hold20 cost=0.005 term_p10=0.7826 term_median=1.1977 term_p90=1.6813 maxdd_median=-0.5130 trades_median=64
+BASKET plan hold20 cost=0.01 term_p10=0.5664 term_median=0.8683 term_p90=1.2210 maxdd_median=-0.5866 trades_median=64
+BASKET plan hold60 cost=0.0025 term_p10=0.5300 term_median=0.6706 term_p90=0.8629 maxdd_median=-0.5279 trades_median=23
+BASKET plan hold60 cost=0.005 term_p10=0.4993 term_median=0.6323 term_p90=0.8140 maxdd_median=-0.5452 trades_median=23
+BASKET plan hold60 cost=0.01 term_p10=0.4430 term_median=0.5617 term_p90=0.7240 maxdd_median=-0.5816 trades_median=23
+TRIALS core_bins_planned=5xholds2=10cells executed=0(numerator missing, UNVERIFIED); baseline groups=1+2seg+6year=9xholds2=18cells; costs3; basket_seeds30; placebo1_per_event; no parameter search in this item (39 prior trials: 48 cells, see 39 report)
+DONE
