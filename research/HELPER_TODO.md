@@ -574,8 +574,14 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 455. 62单槽纸面记账规则定版：按450整手闲置与现金拖累记账字段，与八槽10万档双账对照，收益证据未核实不推荐结构。交付 research/helper/455_cold_1slot_ledger/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 07:16 单槽账40字段定版，成本与八槽同档但泰慕士闲置19.03%/拖累9.73pp，收益未核实不推荐结构（455_cold_1slot_ledger）。
 456. 索引增量更新三：把451-455结论并入research/helper/00_index.md，正式过线计数复核。交付 research/helper/456_index_update3/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 07:16 索引437→442条（451-455新增5），正式过线仍为0（456_index_update3）。
 
-457. 申万覆盖缺口27只分类与另源核查：存续20只有records无申万行原因分类、退市7只另源（申万官网历史分类等）可达性，覆盖仍<90%不下行业结论、缺口标未核实。交付 research/helper/457_sw_gap/（report.md含P2固定表+run.py+output.txt）。
-458. 432集中度PIT映射探索性重算与界：用452 signals_pit.csv重算行业分布/剔最大行业终值，未覆盖27笔做最坏/最好界，覆盖<90%只报界不下行业结论。交付 research/helper/458_industry_pit_bounds/（report.md含P2固定表+run.py+output.txt）。
-459. 记录器v2字段修正：按454冲突清单修449模板（字段数/状态枚举/W4=A95标注/事件层与单仓计数分离），自测判别仍对齐442。交付 research/helper/459_ledger_v2/（report.md含P2固定表+run.py+output.txt）。
-460. 竞价33笔join验收脚本预置：用现有资产模拟shard2回填后33/33逐笔join与assets计数验收，未dispatch、缺片标未核实。交付 research/helper/460_auction_join_check/（report.md含P2固定表+run.py+output.txt）。
-461. 62双账首批候选回放记账：424候选按455单槽账与八槽账双账回放（整手/闲置/成本/现金拖累），收益未核实不推荐结构。交付 research/helper/461_cold_dual_replay/（report.md含P2固定表+run.py+output.txt）。
+457. 申万覆盖缺口27只分类与另源核查：存续20只有records无申万行原因分类、退市7只另源（申万官网历史分类等）可达性，覆盖仍<90%不下行业结论、缺口标未核实。交付 research/helper/457_sw_gap/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 07:27 缺口27只=退市7（records全0）+存续20（records中位4.0、无申万行原因未核实），申万官网单次核查连接被远端关闭未重试，覆盖88.31%/严格PIT85.43%<90%不下行业结论（457_sw_gap）。
+458. 432集中度PIT映射探索性重算与界：用452 signals_pit.csv重算行业分布/剔最大行业终值，未覆盖27笔做最坏/最好界，覆盖<90%只报界不下行业结论。交付 research/helper/458_industry_pit_bounds/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 07:27 严格PIT未知36笔（无行27+首行入场后9）、覆盖85.43%<90%只报界，剔最大行业0.5%终值情景界[1.5489,2.7011]（BASE3.6568），不下行业结论（458_industry_pit_bounds）。
+459. 记录器v2字段修正：按454冲突清单修449模板（字段数/状态枚举/W4=A95标注/事件层与单仓计数分离），自测判别仍对齐442。交付 research/helper/459_ledger_v2/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 07:27 记录器v2定版（逐笔核心28+扩展11、周账13、判别20，W4=A95强制、事件/单仓计数分离），判别对齐442自测12/12全过（459_ledger_v2）。
+460. 竞价33笔join验收脚本预置：用现有资产模拟shard2回填后33/33逐笔join与assets计数验收，未dispatch、缺片标未核实。交付 research/helper/460_auction_join_check/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 07:27 33笔join验收脚本预置模拟跑通（assets1001→1082→1802计数与合成33/33 join全PASS、注入错误检出），未dispatch真实join未核实（460_auction_join_check）。
+461. 62双账首批候选回放记账：424候选按455单槽账与八槽账双账回放（整手/闲置/成本/现金拖累），收益未核实不推荐结构。交付 research/helper/461_cold_dual_replay/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 07:27 424四行双账回放单槽成交1行闲置19.03%、八槽成交2行闲置2.86%/1.70%，closed=0收益未核实不推荐结构（461_cold_dual_replay）。
+
+462. 申万存续20只巨潮F002V构成重拉：落盘行业变更史构成、分类无申万行原因，覆盖<90%不下行业结论。交付 research/helper/462_sw_gap20/（report.md含P2固定表+run.py+output.txt）。
+463. 索引增量更新四：把457-461结论并入research/helper/00_index.md，正式过线计数复核。交付 research/helper/463_index_update4/（report.md含P2固定表+run.py+output.txt）。
+464. 记录器v2与455单槽账字段对齐复核：冲突清单与合并规则，判别仍以442为准。交付 research/helper/464_ledger_v2_align/（report.md含P2固定表+run.py+output.txt）。
+465. 62双账同日顺序敏感性定版：同日多候选排序规则预注册（代码序/市值序），461反序差异量化，收益未核实。交付 research/helper/465_cold_order/（report.md含P2固定表+run.py+output.txt）。
+466. DAILY_20261212增量汇总：更新至461、正式过线复核、卡点与明日触发项（124于12-13、92/96/99于12-14起）。交付 research/helper/466_daily_update/（report.md含P2固定表+run.py+output.txt）。
