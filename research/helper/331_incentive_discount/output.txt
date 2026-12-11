@@ -1,0 +1,127 @@
+MANIFEST universe=main-board panel, PIT isST t0-1, prev>=3; signal=41 draft; entry=t0 open gap(-9.5%,9.5%); exit=t0+h close h=20/60/120; cost=0.25/0.5/1%; trials=24 tier cells predeclared (4 tiers x 3h x full/2026), no search
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446/3446
+INPUT_SHA256 /home/hatch/workspace/18w-work/data/cache_full5_v2.npz d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605
+INPUT_SHA256 /home/hatch/workspace/18w-work/bs_aligned_v2.npz 9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf
+WINDOW 2021-01-04..2026-11-30 s0=63 e0=1493
+BENCH ew gross=1.3427 mdd=-0.3052
+ANN_SHARDS files=71 ann_raw_202101.parquet..ann_raw_202611.parquet distinct_schemas=1
+ANN_SCHEMA columns=['art_code', 'code', 'name', 'title', 'type_name', 'type_code', 'notice_date', 'display_time', 'ei_time', 'source']
+MISSING_FIELDS none_of_these_are_columns=['行权价', '授予价', '授予价格', 'exercise_price', 'grant_price', '授予数量', '授予比例', '占总股本', '考核目标', '业绩条件', '解锁', '行权期', '激励对象', '折价', '溢价', 'content', '正文', 'body']
+PRICE_FIELD_PRESENT=False
+EXTRA_TABLE /home/hatch/workspace/18w-work/data/fin_bs.parquet ncols=12 incentive_like_cols=[]
+EXTRA_TABLE /home/hatch/workspace/18w-work/data/daily_bs.parquet ncols=14 incentive_like_cols=[]
+ANN_RAW rows=2235859 art_code_nonnull=2235859
+FUNNEL type股权激励计划+title草案=4813
+FUNNEL excl员工持股=4025
+FUNNEL dedup(code6,signal_date)=1946
+TITLE_AUDIT draft_dedup n=1946 hits={'行权价': 0, '授予价': 0, '折价': 0, '溢价': 0, '元/股': 0, '数字元': 0, '限制性股票': 1374, '股票期权': 732}
+EVENTS n=1874 codes=1105 weeks=294 buyable=1848 not_buyable=26 skips={'prev_lt3_or_missing': 49, 'st_pit_tminus1': 15, 'incomplete_window20': 8}
+EVENT_YEARS {2021: 493, 2022: 428, 2023: 297, 2024: 222, 2025: 217, 2026: 217}
+DEOVERLAP h=20 computable=1846 kept=1759 dropped=87 kept2026=210 kept2125=1549
+FUNNEL2026 h=20 events=217 buyable=213 computable=213 truncated_buyable_no_exit=0
+FUNNEL2125 h=20 events=1657 buyable=1635 computable=1633 truncated_buyable_no_exit=2
+DISCOUNT_COVERAGE FULL_DEDUP h=20 covered=0/1759 art_code_nonnull=1759/1759
+TIER FULL_DEDUP h=20 tier=d<0 n=0 exc_mean=nan (未核实: exercise_price field absent)
+TIER FULL_DEDUP h=20 tier=0<=d<0.30 n=0 exc_mean=nan (未核实: exercise_price field absent)
+TIER FULL_DEDUP h=20 tier=0.30<=d<0.50 n=0 exc_mean=nan (未核实: exercise_price field absent)
+TIER FULL_DEDUP h=20 tier=d>=0.50 n=0 exc_mean=nan (未核实: exercise_price field absent)
+DISCOUNT_COVERAGE 2026_DEDUP h=20 covered=0/210 art_code_nonnull=210/210
+TIER 2026_DEDUP h=20 tier=d<0 n=0 exc_mean=nan (未核实: exercise_price field absent)
+TIER 2026_DEDUP h=20 tier=0<=d<0.30 n=0 exc_mean=nan (未核实: exercise_price field absent)
+TIER 2026_DEDUP h=20 tier=0.30<=d<0.50 n=0 exc_mean=nan (未核实: exercise_price field absent)
+TIER 2026_DEDUP h=20 tier=d>=0.50 n=0 exc_mean=nan (未核实: exercise_price field absent)
+DISCOUNT_COVERAGE 2125_DEDUP h=20 covered=0/1549 art_code_nonnull=1549/1549
+TIER 2125_DEDUP h=20 tier=d<0 n=0 exc_mean=nan (未核实: exercise_price field absent)
+TIER 2125_DEDUP h=20 tier=0<=d<0.30 n=0 exc_mean=nan (未核实: exercise_price field absent)
+TIER 2125_DEDUP h=20 tier=0.30<=d<0.50 n=0 exc_mean=nan (未核实: exercise_price field absent)
+TIER 2125_DEDUP h=20 tier=d>=0.50 n=0 exc_mean=nan (未核实: exercise_price field absent)
+TITLE_AUDIT dedup_h20 n=1759 hits={'行权价': 0, '授予价': 0, '折价': 0, '溢价': 0, '元/股': 0, '数字元': 0, '限制性股票': 1243, '股票期权': 654}
+TITLE_AUDIT dedup2026_h20 n=210 hits={'行权价': 0, '授予价': 0, '折价': 0, '溢价': 0, '元/股': 0, '数字元': 0, '限制性股票': 155, '股票期权': 84}
+DEDUP_FULL h=20 n=1759 weeks=294 codes=1094 entry=2021-01-04..2026-11-09 ret_mean=0.019585 ret_median=0.002449 bench_mean=0.005583 exc_mean=0.014002 exc_median=-0.004513 exc_win=0.4781 exc_p10=-0.116714 exc_p90=0.151581 t_event_iid=4.136 exc_mean_weekly=0.017081 t_week_iid=4.183 placebo_mean=0.000552 t_week_vs_placebo=4.235
+DEDUP_FULL h=20 exc_net_mean cost0.25/0.5/1%=0.011502/0.009002/0.004002
+DEDUP2026 h=20 n=210 weeks=43 codes=202 entry=2026-01-05..2026-11-09 ret_mean=0.006272 ret_median=-0.012202 bench_mean=-0.026483 exc_mean=0.032755 exc_median=0.005254 exc_win=0.5429 exc_p10=-0.110118 exc_p90=0.210219 t_event_iid=2.722 exc_mean_weekly=0.048606 t_week_iid=2.915 placebo_mean=-0.024085 t_week_vs_placebo=3.102
+DEDUP2026 h=20 exc_net_mean cost0.25/0.5/1%=0.030255/0.027755/0.022755
+DEDUP2125 h=20 n=1549 weeks=251 codes=1018 entry=2021-01-04..2025-12-31 ret_mean=0.021390 ret_median=0.003874 bench_mean=0.009930 exc_mean=0.011460 exc_median=-0.007160 exc_win=0.4693 exc_p10=-0.117110 exc_p90=0.146360 t_event_iid=3.295 exc_mean_weekly=0.011680 t_week_iid=3.112 placebo_mean=0.003892 t_week_vs_placebo=3.145
+DEDUP2125 h=20 exc_net_mean cost0.25/0.5/1%=0.008960/0.006460/0.001460
+DEDUP_YEARLY h=20 (mean,median,n)={2021: (0.017295, -0.009992, 446), 2022: (0.00147, -0.010982, 397), 2023: (-0.000904, -0.005342, 283), 2024: (0.016133, 0.011755, 212), 2025: (0.029811, -0.015438, 211), 2026: (0.032755, 0.005254, 210)}
+DEDUP_SEGMENTS h=20 2021-23/2024-26 (mean,n)={1: (0.007141, 1126), 2: (0.026207, 633)}
+DEDUP_BASKETFULL hold20 cost=0.0025 term_p10=2.5745 term_median=6.1217 term_p90=12.3631 maxdd_median=-0.4104 trades_median=66 trade_exc_net_mean_median=0.031664
+DEDUP_BASKETFULL hold20 cost=0.005 term_p10=2.1844 term_median=5.2056 term_p90=10.5312 maxdd_median=-0.4251 trades_median=66 trade_exc_net_mean_median=0.029164
+DEDUP_BASKETFULL hold20 cost=0.01 term_p10=1.5706 term_median=3.7596 term_p90=7.6323 maxdd_median=-0.4579 trades_median=66 trade_exc_net_mean_median=0.024164
+DEDUP_BASKET2026 hold20 cost=0.0025 term_p10=1.6057 term_median=2.6829 term_p90=3.7987 maxdd_median=-0.2340 trades_median=10 trade_exc_net_mean_median=0.154994
+DEDUP_BASKET2026 hold20 cost=0.005 term_p10=1.5672 term_median=2.6212 term_p90=3.7140 maxdd_median=-0.2384 trades_median=10 trade_exc_net_mean_median=0.152494
+DEDUP_BASKET2026 hold20 cost=0.01 term_p10=1.4925 term_median=2.5017 term_p90=3.5496 maxdd_median=-0.2471 trades_median=10 trade_exc_net_mean_median=0.147494
+DEOVERLAP h=60 computable=1793 kept=1655 dropped=138 kept2026=155 kept2125=1500
+FUNNEL2026 h=60 events=217 buyable=213 computable=158 truncated_buyable_no_exit=55
+FUNNEL2125 h=60 events=1657 buyable=1635 computable=1635 truncated_buyable_no_exit=0
+DISCOUNT_COVERAGE FULL_DEDUP h=60 covered=0/1655 art_code_nonnull=1655/1655
+TIER FULL_DEDUP h=60 tier=d<0 n=0 exc_mean=nan (未核实: exercise_price field absent)
+TIER FULL_DEDUP h=60 tier=0<=d<0.30 n=0 exc_mean=nan (未核实: exercise_price field absent)
+TIER FULL_DEDUP h=60 tier=0.30<=d<0.50 n=0 exc_mean=nan (未核实: exercise_price field absent)
+TIER FULL_DEDUP h=60 tier=d>=0.50 n=0 exc_mean=nan (未核实: exercise_price field absent)
+DISCOUNT_COVERAGE 2026_DEDUP h=60 covered=0/155 art_code_nonnull=155/155
+TIER 2026_DEDUP h=60 tier=d<0 n=0 exc_mean=nan (未核实: exercise_price field absent)
+TIER 2026_DEDUP h=60 tier=0<=d<0.30 n=0 exc_mean=nan (未核实: exercise_price field absent)
+TIER 2026_DEDUP h=60 tier=0.30<=d<0.50 n=0 exc_mean=nan (未核实: exercise_price field absent)
+TIER 2026_DEDUP h=60 tier=d>=0.50 n=0 exc_mean=nan (未核实: exercise_price field absent)
+DISCOUNT_COVERAGE 2125_DEDUP h=60 covered=0/1500 art_code_nonnull=1500/1500
+TIER 2125_DEDUP h=60 tier=d<0 n=0 exc_mean=nan (未核实: exercise_price field absent)
+TIER 2125_DEDUP h=60 tier=0<=d<0.30 n=0 exc_mean=nan (未核实: exercise_price field absent)
+TIER 2125_DEDUP h=60 tier=0.30<=d<0.50 n=0 exc_mean=nan (未核实: exercise_price field absent)
+TIER 2125_DEDUP h=60 tier=d>=0.50 n=0 exc_mean=nan (未核实: exercise_price field absent)
+TITLE_AUDIT dedup_h60 n=1655 hits={'行权价': 0, '授予价': 0, '折价': 0, '溢价': 0, '元/股': 0, '数字元': 0, '限制性股票': 1160, '股票期权': 622}
+TITLE_AUDIT dedup2026_h60 n=155 hits={'行权价': 0, '授予价': 0, '折价': 0, '溢价': 0, '元/股': 0, '数字元': 0, '限制性股票': 109, '股票期权': 64}
+DEDUP_FULL h=60 n=1655 weeks=283 codes=1071 entry=2021-01-04..2026-09-07 ret_mean=0.054196 ret_median=0.004706 bench_mean=0.024889 exc_mean=0.029307 exc_median=-0.014629 exc_win=0.4598 exc_p10=-0.197141 exc_p90=0.289047 t_event_iid=3.674 exc_mean_weekly=0.026277 t_week_iid=3.946 placebo_mean=0.022821 t_week_vs_placebo=2.964
+DEDUP_FULL h=60 exc_net_mean cost0.25/0.5/1%=0.026807/0.024307/0.019307
+DEDUP2026 h=60 n=155 weeks=34 codes=151 entry=2026-01-05..2026-09-07 ret_mean=-0.013841 ret_median=-0.069095 bench_mean=-0.068081 exc_mean=0.054240 exc_median=-0.000037 exc_win=0.4968 exc_p10=-0.187028 exc_p90=0.332228 t_event_iid=2.421 exc_mean_weekly=0.051238 t_week_iid=1.847 placebo_mean=-0.075113 t_week_vs_placebo=2.636
+DEDUP2026 h=60 exc_net_mean cost0.25/0.5/1%=0.051740/0.049240/0.044240
+DEDUP2125 h=60 n=1500 weeks=249 codes=1019 entry=2021-01-04..2025-12-31 ret_mean=0.061227 ret_median=0.012103 bench_mean=0.034496 exc_mean=0.026731 exc_median=-0.015487 exc_win=0.4560 exc_p10=-0.197790 exc_p90=0.286918 t_event_iid=3.148 exc_mean_weekly=0.022869 t_week_iid=3.490 placebo_mean=0.032941 t_week_vs_placebo=2.029
+DEDUP2125 h=60 exc_net_mean cost0.25/0.5/1%=0.024231/0.021731/0.016731
+DEDUP_YEARLY h=60 (mean,median,n)={2021: (0.028541, -0.032611, 434), 2022: (0.030929, -0.00958, 378), 2023: (0.004037, -0.011342, 272), 2024: (0.025573, 0.005004, 208), 2025: (0.046162, -0.019974, 208), 2026: (0.05424, -3.7e-05, 155)}
+DEDUP_SEGMENTS h=60 2021-23/2024-26 (mean,n)={1: (0.023225, 1084), 2: (0.040855, 571)}
+DEDUP_BASKETFULL hold60 cost=0.0025 term_p10=1.6826 term_median=2.2176 term_p90=3.2477 maxdd_median=-0.5321 trades_median=23 trade_exc_net_mean_median=0.038576
+DEDUP_BASKETFULL hold60 cost=0.005 term_p10=1.5890 term_median=2.0956 term_p90=3.0716 maxdd_median=-0.5430 trades_median=23 trade_exc_net_mean_median=0.036076
+DEDUP_BASKETFULL hold60 cost=0.01 term_p10=1.4164 term_median=1.8706 term_p90=2.7466 maxdd_median=-0.5642 trades_median=23 trade_exc_net_mean_median=0.031076
+DEDUP_BASKET2026 hold60 cost=0.0025 term_p10=1.1576 term_median=1.4659 term_p90=2.0669 maxdd_median=0.0000 trades_median=3 trade_exc_net_mean_median=0.153212
+DEDUP_BASKET2026 hold60 cost=0.005 term_p10=1.1493 term_median=1.4562 term_p90=2.0546 maxdd_median=0.0000 trades_median=3 trade_exc_net_mean_median=0.150712
+DEDUP_BASKET2026 hold60 cost=0.01 term_p10=1.1328 term_median=1.4370 term_p90=2.0301 maxdd_median=0.0000 trades_median=3 trade_exc_net_mean_median=0.145712
+DEOVERLAP h=120 computable=1725 kept=1529 dropped=196 kept2026=88 kept2125=1441
+FUNNEL2026 h=120 events=217 buyable=213 computable=92 truncated_buyable_no_exit=121
+FUNNEL2125 h=120 events=1657 buyable=1635 computable=1633 truncated_buyable_no_exit=2
+DISCOUNT_COVERAGE FULL_DEDUP h=120 covered=0/1529 art_code_nonnull=1529/1529
+TIER FULL_DEDUP h=120 tier=d<0 n=0 exc_mean=nan (未核实: exercise_price field absent)
+TIER FULL_DEDUP h=120 tier=0<=d<0.30 n=0 exc_mean=nan (未核实: exercise_price field absent)
+TIER FULL_DEDUP h=120 tier=0.30<=d<0.50 n=0 exc_mean=nan (未核实: exercise_price field absent)
+TIER FULL_DEDUP h=120 tier=d>=0.50 n=0 exc_mean=nan (未核实: exercise_price field absent)
+DISCOUNT_COVERAGE 2026_DEDUP h=120 covered=0/88 art_code_nonnull=88/88
+TIER 2026_DEDUP h=120 tier=d<0 n=0 exc_mean=nan (未核实: exercise_price field absent)
+TIER 2026_DEDUP h=120 tier=0<=d<0.30 n=0 exc_mean=nan (未核实: exercise_price field absent)
+TIER 2026_DEDUP h=120 tier=0.30<=d<0.50 n=0 exc_mean=nan (未核实: exercise_price field absent)
+TIER 2026_DEDUP h=120 tier=d>=0.50 n=0 exc_mean=nan (未核实: exercise_price field absent)
+DISCOUNT_COVERAGE 2125_DEDUP h=120 covered=0/1441 art_code_nonnull=1441/1441
+TIER 2125_DEDUP h=120 tier=d<0 n=0 exc_mean=nan (未核实: exercise_price field absent)
+TIER 2125_DEDUP h=120 tier=0<=d<0.30 n=0 exc_mean=nan (未核实: exercise_price field absent)
+TIER 2125_DEDUP h=120 tier=0.30<=d<0.50 n=0 exc_mean=nan (未核实: exercise_price field absent)
+TIER 2125_DEDUP h=120 tier=d>=0.50 n=0 exc_mean=nan (未核实: exercise_price field absent)
+TITLE_AUDIT dedup_h120 n=1529 hits={'行权价': 0, '授予价': 0, '折价': 0, '溢价': 0, '元/股': 0, '数字元': 0, '限制性股票': 1068, '股票期权': 577}
+TITLE_AUDIT dedup2026_h120 n=88 hits={'行权价': 0, '授予价': 0, '折价': 0, '溢价': 0, '元/股': 0, '数字元': 0, '限制性股票': 61, '股票期权': 38}
+DEDUP_FULL h=120 n=1529 weeks=270 codes=1047 entry=2021-01-04..2026-06-11 ret_mean=0.076646 ret_median=0.000000 bench_mean=0.044149 exc_mean=0.032497 exc_median=-0.044360 exc_win=0.4317 exc_p10=-0.283453 exc_p90=0.365803 t_event_iid=2.716 exc_mean_weekly=0.040404 t_week_iid=2.868 placebo_mean=0.051996 t_week_vs_placebo=2.055
+DEDUP_FULL h=120 exc_net_mean cost0.25/0.5/1%=0.029997/0.027497/0.022497
+DEDUP2026 h=120 n=88 weeks=21 codes=88 entry=2026-01-05..2026-06-11 ret_mean=-0.019422 ret_median=-0.144697 bench_mean=-0.129879 exc_mean=0.110457 exc_median=-0.002469 exc_win=0.4773 exc_p10=-0.203966 exc_p90=0.444231 t_event_iid=2.466 exc_mean_weekly=0.085069 t_week_iid=1.422 placebo_mean=-0.185998 t_week_vs_placebo=2.022
+DEDUP2026 h=120 exc_net_mean cost0.25/0.5/1%=0.107957/0.105457/0.100457
+DEDUP2125 h=120 n=1441 weeks=249 codes=1019 entry=2021-01-04..2025-12-31 ret_mean=0.082513 ret_median=0.004298 bench_mean=0.054777 exc_mean=0.027736 exc_median=-0.046957 exc_win=0.4289 exc_p10=-0.284530 exc_p90=0.360225 t_event_iid=2.239 exc_mean_weekly=0.036637 t_week_iid=2.538 placebo_mean=0.066530 t_week_vs_placebo=1.517
+DEDUP2125 h=120 exc_net_mean cost0.25/0.5/1%=0.025236/0.022736/0.017736
+DEDUP_YEARLY h=120 (mean,median,n)={2021: (0.016907, -0.089977, 426), 2022: (0.031296, -0.046138, 352), 2023: (-0.008326, -0.030251, 260), 2024: (0.014096, -0.03906, 204), 2025: (0.10572, -0.01186, 199), 2026: (0.110457, -0.002469, 88)}
+DEDUP_SEGMENTS h=120 2021-23/2024-26 (mean,n)={1: (0.015466, 1038), 2: (0.068501, 491)}
+DEDUP_BASKETFULL hold120 cost=0.0025 term_p10=2.4040 term_median=4.3492 term_p90=7.9433 maxdd_median=-0.2562 trades_median=11 trade_exc_net_mean_median=0.137460
+DEDUP_BASKETFULL hold120 cost=0.005 term_p10=2.3425 term_median=4.2429 term_p90=7.7598 maxdd_median=-0.2587 trades_median=11 trade_exc_net_mean_median=0.134960
+DEDUP_BASKETFULL hold120 cost=0.01 term_p10=2.2239 term_median=4.0374 term_p90=7.4041 maxdd_median=-0.2637 trades_median=11 trade_exc_net_mean_median=0.129960
+DEDUP_BASKET2026 hold120 cost=0.0025 term_p10=1.1770 term_median=2.7123 term_p90=3.4859 maxdd_median=0.0000 trades_median=1 trade_exc_net_mean_median=1.778633
+DEDUP_BASKET2026 hold120 cost=0.005 term_p10=1.1745 term_median=2.7098 term_p90=3.4834 maxdd_median=0.0000 trades_median=1 trade_exc_net_mean_median=1.776133
+DEDUP_BASKET2026 hold120 cost=0.01 term_p10=1.1695 term_median=2.7048 term_p90=3.4784 maxdd_median=0.0000 trades_median=1 trade_exc_net_mean_median=1.771133
+REPLICATION_CHECK vs303 DEDUP2026 exc_mean h20=0.032755(n210) h60=0.054240(n155) h120=0.110457(n88); DEDUP2125 h20=0.011460 h60=0.026731 h120=0.027736
+VERDICT discount tiers: exercise/grant price field absent from all shards, coverage 0/N in full de-overlapped and 2026 samples at every horizon; all 24 predeclared tier cells n=0, 未核实; no proxy substituted
+NOTE weekly/event t iid; cross-stock calendar overlap remains, t optimistic (303)
+NOTE 2026 h60/h120 truncated by panel end 2026-12-08; exit missing dropped, no deferral
+TRIALS 24 tier cells predeclared, 0 estimable; baseline 3 horizons, no parameter search
+DONE 331
