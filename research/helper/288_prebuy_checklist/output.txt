@@ -1,0 +1,69 @@
+288 买前检查清单 asof=2026-12-08 数据 2020-09-28..2026-12-08 T=1500 N=3446
+cache=/home/hatch/workspace/18w-work/data/cache_full5_v2.npz bs=/home/hatch/workspace/18w-work/bs_aligned_v2.npz meta=/home/hatch/workspace/18w-work/data/meta.csv fin=/home/hatch/workspace/18w-work/data/fin_bs.parquet
+fin 加载 ok: 3397 只（pubDate<=2026-12-08 最近一期）
+
+== sz001234 泰慕士 -> PASS 可买
+  [PASS] 主板: 泰慕士 ipo=2022-01-11
+  [PASS] ST: 当日非ST，近20交易日无ST
+  [PASS] 停牌: 当日有成交 V=21,055
+  [PASS] 涨停: R=3.42% 距9.5%判定线 6.08%
+  [PASS] 价格: 收盘 19.96>=3元 成交额 4,130万
+  [PASS] 财报: stat=2026-09-30 pub=2026-10-28（41天前） netProfit=36,235,905 epsTTM=0.4494 盈利
+
+== sz002999 天禾股份 -> PASS 可买
+  [PASS] 主板: 天禾股份 ipo=2020-09-03
+  [PASS] ST: 当日非ST，近20交易日无ST
+  [PASS] 停牌: 当日有成交 V=65,495
+  [PASS] 涨停: R=4.17% 距9.5%判定线 5.33%
+  [PASS] 价格: 收盘 5.24>=3元 成交额 3,375万
+  [PASS] 财报: stat=2026-09-30 pub=2026-10-29（40天前） netProfit=48,103,892 epsTTM=0.1744 盈利
+
+-- 全宇宙漏斗 2026-12-08 N=3446（每关独立计数，非顺序过滤）
+  当日有成交 3191 / 停牌或无成交 255
+  isST 140
+  收盘<3元（有成交） 278
+  涨停封板代理 R>=9.5%&C==H 102；R>=9.5%未封 1
+  成交额<1000万（有成交） 49
+  最近财报亏损 1186 / 无财报或字段缺失 49 / 盈利 2211
+  五关全过（有成交&非ST&>=3元&非封板&财报盈利） 2043 / 3446
+
+结论口径: 任一 FAIL 或 未核实 = 不买；WARN 需人工确认。纸面检查，不下单。
+
+### 反例验证（同日各取一只触发 FAIL）
+288 买前检查清单 asof=2026-12-08 数据 2020-09-28..2026-12-08 T=1500 N=3446
+cache=/home/hatch/workspace/18w-work/data/cache_full5_v2.npz bs=/home/hatch/workspace/18w-work/bs_aligned_v2.npz meta=/home/hatch/workspace/18w-work/data/meta.csv fin=/home/hatch/workspace/18w-work/data/fin_bs.parquet
+fin 加载 ok: 3397 只（pubDate<=2026-12-08 最近一期）
+
+== sh600162 香江控股 -> FAIL 不买
+  [PASS] 主板: 香江控股 ipo=1998-06-09
+  [PASS] ST: 当日非ST，近20交易日无ST
+  [PASS] 停牌: 当日有成交 V=1,278,606
+  [FAIL] 涨停: R=9.88% 收盘==最高 3.56，封板代理=买不进
+  [PASS] 价格: 收盘 3.56>=3元 成交额 44,004万
+  [FAIL] 财报: stat=2026-09-30 pub=2026-10-31（38天前） netProfit=-99,966,048 epsTTM=-0.0275 亏损
+
+== sh600053 *ST九鼎 -> FAIL 不买
+  [PASS] 主板: *ST九鼎 ipo=1997-04-18
+  [FAIL] ST: 当日 isST=True（point-in-time）
+  [PASS] 停牌: 当日有成交 V=53,633
+  [PASS] 涨停: R=2.53% 距9.5%判定线 6.97%
+  [PASS] 价格: 收盘 6.49>=3元 成交额 3,405万
+  [FAIL] 财报: stat=2026-09-30 pub=2026-10-29（40天前） netProfit=-142,884,894 epsTTM=-1.0280 亏损
+
+== sh600008 首创环保 -> FAIL 不买
+  [PASS] 主板: 首创环保 ipo=2000-04-27
+  [PASS] ST: 当日非ST，近20交易日无ST
+  [PASS] 停牌: 当日有成交 V=605,794
+  [PASS] 涨停: R=0.75% 距9.5%判定线 8.75%
+  [FAIL] 价格: 收盘 2.69 <3元
+  [PASS] 财报: stat=2026-09-30 pub=2026-10-31（38天前） netProfit=1,685,257,841 epsTTM=0.2126 盈利
+
+== sh600001 未核实 -> FAIL 不买
+  [WARN] 主板: 主板代码段，但 meta 无记录（名称/退市未核实）
+  [PASS] ST: 当日非ST，近20交易日无ST
+  [FAIL] 停牌: 当日无成交，最近成交日=无 gap=9999交易日
+  [未核实] 涨停: 停牌/无成交，不判定
+  [未核实] 价格: 停牌/无成交，不判定
+  [未核实] 财报: 无 pubDate<=2026-12-08 的财报记录
+
+结论口径: 任一 FAIL 或 未核实 = 不买；WARN 需人工确认。纸面检查，不下单。
