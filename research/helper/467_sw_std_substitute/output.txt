@@ -1,0 +1,42 @@
+SOURCE helper-20261212-0707/452_sw_signal_map/sw_signal_map.csv bytes=20492 sha256=408c0a13f0355aaa01f67db77a3aaf5ed555bd9e6c7df0836609297fb2c6fc78
+SOURCE helper-20261212-0707/452_sw_signal_map/signals_pit.csv bytes=14515 sha256=983ae2e7a6519a8e51c3e2107384b71fffe6e0aed8938f58ed3986e29f543eeb
+SOURCE helper-0727/462_sw_gap20/records_f002v.csv bytes=6541 sha256=4ae50cf8f97eda8bbbf9eecf88da6e4f1928d5fba6e4750adcb399673ee44699
+SOURCE helper-0727/462_sw_gap20/composition20.csv bytes=4443 sha256=57313f22d957a53f21e23c1a054462c859ea249a8186959b26c599757676a442
+452_COLUMNS ['code', 'n_signals', 'first_entry', 'last_entry', 'sina_mapped', 'delisted_outDate', 'records', 'sw_rows', 'sw_first', 'sw_last', 'sw_code_last', 'menlei_last', 'sw_all_varydates']
+462_COLUMNS ['code', 'prev_records457', 'records_now', 'F002V', 'VARYDATE', 'F003V', 'F004V']
+FIELD_AUDIT 452_other_standard_columns=[]
+FIELD_AUDIT 204_covered_other_standard_rows_local=ABSENT (only records_total_count + sw_rows + menlei_last per stock)
+UNVERIFIED consistency_204 / mapping_ambiguity_204 / agreement_rate_204: NOT_COMPUTABLE_LOCAL, requires per-stock F002V/F004V rows for 204 covered stocks (external pull of 204 stocks NOT done per instruction; blocker reported)
+COVERAGE stocks 204/231=0.8831 uncovered=27
+COVERAGE signals 220/247=0.8907
+COVERAGE strict_PIT_signals 211/247=0.8543
+COVERAGE_GATE all<0.90 -> no industry conclusion
+SW_L1 covered_distinct=31 dist={'电子': 22, '基础化工': 21, '电力设备': 14, '计算机': 13, '建筑装饰': 12, '轻工制造': 11, '医药生物': 10, '机械设备': 9, '汽车': 8, '传媒': 8, '通信': 6, '有色金属': 6, '商贸零售': 5, '石油石化': 5, '农林牧渔': 5, '非银金融': 5, '房地产': 5, '食品饮料': 5, '纺织服饰': 5, '交通运输': 5, '建筑材料': 4, '公用事业': 4, '环保': 3, '社会服务': 3, '国防军工': 2, '银行': 2, '家用电器': 2, '钢铁': 1, '美容护理': 1, '煤炭': 1, '综合': 1}
+SW_L1 largest=[('电子', 22)] share=0.1078
+SW_ROWS_PER_COVERED dist={1: 170, 2: 31, 3: 3} total=241
+RECORDS_COVERED min=5 median=9.0 max=17 sum=1842
+OTHER_ROWS_IMPLIED(records-sw_rows)_COVERED min=4 median=8.0 max=16 sum=1601 dist={4: 19, 5: 27, 6: 29, 7: 15, 8: 39, 9: 26, 10: 14, 11: 15, 12: 10, 13: 3, 14: 5, 15: 1, 16: 1}
+NOTE other_rows identity (which standards) UNVERIFIED for 204; count only
+GAP20 codes=20 records_rows=85 composition_rows=20
+GAP20 overlap_with_204covered=0 (by construction 0: gap20 have no SW row, so no SW-vs-other pair exists locally)
+STD 中国上市公司协会上市公司行业分类标准 rows=20 stocks=20/20 F004V_distinct_latest=5 F004V_dist={'制造业': 12, '房地产业': 3, '电力、热力、燃气及水生产和供应业': 2, '农、林、牧、渔业': 2, '采矿业': 1} F003V_len_firstchar=[(3, 'A'), (3, 'B'), (3, 'C'), (3, 'D'), (3, 'K')] VARYDATE_distinct=1 range=2024-02-08..2024-02-08
+STD 中证行业分类标准 rows=21 stocks=20/20 F004V_distinct_latest=7 F004V_dist={'原材料': 9, '房地产': 3, '工业': 2, '公用事业': 2, '主要消费': 2, '医药卫生': 1, '信息技术': 1} F003V_len_firstchar=[(8, '1'), (8, '2'), (8, '3'), (8, '4'), (8, '5'), (8, '6')] VARYDATE_distinct=2 range=2021-12-17..2025-08-29
+STD 中证行业分类标准(旧) rows=20 stocks=20/20 F004V_distinct_latest=7 F004V_dist={'原材料': 9, '金融地产': 3, '工业': 2, '公用事业': 2, '主要消费': 2, '医药卫生': 1, '信息技术': 1} F003V_len_firstchar=[(8, '0')] VARYDATE_distinct=1 range=2020-03-16..2020-03-16
+STD 巨潮行业分类标准 rows=20 stocks=20/20 F004V_distinct_latest=7 F004V_dist={'原材料': 9, '房地产': 3, '工业': 2, '公用事业': 2, '主要消费': 2, '医药卫生': 1, '信息技术': 1} F003V_len_firstchar=[(9, 'Z')] VARYDATE_distinct=2 range=2019-05-08..2019-05-28
+NAME_OVERLAP 中国上市公司协会上市公司行业分类标准 F004V_names=['农、林、牧、渔业', '制造业', '房地产业', '电力、热力、燃气及水生产和供应业', '采矿业'] exact_overlap_with_SW31=[] overlap=0/5=0.0000
+NAME_OVERLAP 中证行业分类标准 F004V_names=['主要消费', '信息技术', '公用事业', '医药卫生', '原材料', '工业', '房地产'] exact_overlap_with_SW31=['公用事业', '房地产'] overlap=2/7=0.2857
+NAME_OVERLAP 中证行业分类标准(旧) F004V_names=['主要消费', '信息技术', '公用事业', '医药卫生', '原材料', '工业', '金融地产'] exact_overlap_with_SW31=['公用事业'] overlap=1/7=0.1429
+NAME_OVERLAP 巨潮行业分类标准 F004V_names=['主要消费', '信息技术', '公用事业', '医药卫生', '原材料', '工业', '房地产'] exact_overlap_with_SW31=['公用事业', '房地产'] overlap=2/7=0.2857
+MAP_GAP20 中国上市公司协会上市公司行业分类标准 -> 中证行业分类标准 n=20 exact_name_agree=0/20=0.0000 fwd_max_targets=4 fwd_ambiguous_cats=1/5 bwd_max_sources=2 bwd_ambiguous_cats=1/7
+  AMBIG fwd 制造业 -> ['信息技术', '医药卫生', '原材料', '工业']
+MAP_GAP20 中国上市公司协会上市公司行业分类标准 -> 中证行业分类标准(旧) n=20 exact_name_agree=0/20=0.0000 fwd_max_targets=4 fwd_ambiguous_cats=1/5 bwd_max_sources=2 bwd_ambiguous_cats=1/7
+  AMBIG fwd 制造业 -> ['信息技术', '医药卫生', '原材料', '工业']
+MAP_GAP20 中国上市公司协会上市公司行业分类标准 -> 巨潮行业分类标准 n=20 exact_name_agree=0/20=0.0000 fwd_max_targets=4 fwd_ambiguous_cats=1/5 bwd_max_sources=2 bwd_ambiguous_cats=1/7
+  AMBIG fwd 制造业 -> ['信息技术', '医药卫生', '原材料', '工业']
+MAP_GAP20 中证行业分类标准 -> 中证行业分类标准(旧) n=20 exact_name_agree=17/20=0.8500 fwd_max_targets=1 fwd_ambiguous_cats=0/7 bwd_max_sources=1 bwd_ambiguous_cats=0/7
+MAP_GAP20 中证行业分类标准 -> 巨潮行业分类标准 n=20 exact_name_agree=20/20=1.0000 fwd_max_targets=1 fwd_ambiguous_cats=0/7 bwd_max_sources=1 bwd_ambiguous_cats=0/7
+MAP_GAP20 中证行业分类标准(旧) -> 巨潮行业分类标准 n=20 exact_name_agree=17/20=0.8500 fwd_max_targets=1 fwd_ambiguous_cats=0/7 bwd_max_sources=1 bwd_ambiguous_cats=0/7
+GRANULARITY SW_L1_distinct_covered=31 vs base_F004V_distinct_gap20=[5, 7, 7, 7] (gap20-observed only; full-universe distinct UNVERIFIED)
+STRUCTURAL_NON_SUBSTITUTE F004V is top-level menlei of each standard; SW menlei_last likewise top level but 31-way vs observed 5-7-way on gap20; code systems disjoint (SW S+6digit vs assoc letter+2digit / CSI 8digit / cninfo Z+8digit, gap20 sample)
+CONCLUSION_LOCAL 204-stock consistency UNVERIFIED (rows absent); substitutability cannot be quantified on 204 from local files; gap20 shows coarse many-to-one granularity + near-zero exact-name overlap for assoc standard; coverage<90% no industry conclusion
+WROTE std_summary.csv
