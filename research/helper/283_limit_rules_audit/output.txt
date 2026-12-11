@@ -1,0 +1,163 @@
+cache /home/hatch/workspace/18w-work/data/cache_full5_v2.npz
+bs /home/hatch/workspace/18w-work/bs_aligned_v2.npz
+meta /home/hatch/workspace/18w-work/data/meta.csv
+universe T=1500 N=3446 2020-09-28..2026-12-08 isST_cells=202897
+meta matched 3397 / 3446
+IPO stocks in window: old(核准制,2021-01-01..2023-04-09)= 215  reg(注册制,>=2023-04-10)= 122
+window stock-days W=4518857 trading_days=1431
+
+== category stats (window 2021-01-04..2026-11-30, R vs prev close) ==
+normal_nonST: n=4332530 Rmax=18.37% Rmin=-18.03% R>=4.8%:208902 R>=9.5%:80161 R<=-4.8%:157468 R<=-9.5%:28080 |R|>10.5%:160 |R|>25%:0 LU_now:80161 LD_now:28080
+ST_pre20260706_lim5: n=169380 Rmax=5.63% Rmin=-10.00% R>=4.8%:17218 R>=9.5%:0 R<=-4.8%:13373 R<=-9.5%:2 |R|>10.5%:0 |R|>25%:0 LU_now:0 LD_now:2
+ST_post20260706_lim10: n=14420 Rmax=10.91% Rmin=-10.39% R>=4.8%:841 R>=9.5%:258 R<=-4.8%:908 R<=-9.5%:194 |R|>10.5%:3 |R|>25%:0 LU_now:258 LD_now:194
+hat_off_day: n=441 Rmax=52.17% Rmin=-82.57% R>=4.8%:126 R>=9.5%:101 R<=-4.8%:90 R<=-9.5%:46 |R|>10.5%:40 |R|>25%:17 LU_now:98 LD_now:32
+hat_on_day: n=394 Rmax=5.26% Rmin=-10.19% R>=4.8%:18 R>=9.5%:0 R<=-4.8%:330 R<=-9.5%:7 |R|>10.5%:0 |R|>25%:0 LU_now:0 LD_now:7
+regIPO_age2_5_nolimit: n=488 Rmax=177.74% Rmin=-25.51% R>=4.8%:43 R>=9.5%:27 R<=-4.8%:235 R<=-9.5%:100 |R|>10.5%:99 |R|>25%:8 LU_now:20 LD_now:99
+regIPO_age6_10_lim10: n=610 Rmax=10.04% Rmin=-10.01% R>=4.8%:61 R>=9.5%:41 R<=-4.8%:115 R<=-9.5%:29 |R|>10.5%:0 |R|>25%:0 LU_now:41 LD_now:29
+oldIPO_age2_5_lim10: n=860 Rmax=10.20% Rmin=-10.03% R>=4.8%:603 R>=9.5%:589 R<=-4.8%:159 R<=-9.5%:89 |R|>10.5%:0 |R|>25%:0 LU_now:589 LD_now:89
+oldIPO_age1: n=215 Rmax=0.00% Rmin=0.00% R>=4.8%:0 R>=9.5%:0 R<=-4.8%:0 R<=-9.5%:0 |R|>10.5%:0 |R|>25%:0 LU_now:0 LD_now:0
+regIPO_age1: n=122 Rmax=0.00% Rmin=0.00% R>=4.8%:0 R>=9.5%:0 R<=-4.8%:0 R<=-9.5%:0 |R|>10.5%:0 |R|>25%:0 LU_now:0 LD_now:0
+
+== misclassification of current uniform 9.5% rule ==
+ST lim5 era: true-ish LU(R>=4.8%)=17218 caught_by_9.5=0 missed=17218 miss_rate=100.00%
+ST lim5 era: true-ish LD(R<=-4.8%)=13373 caught_by_-9.5=2 missed=13371 miss_rate=99.99%
+ST lim5 era |R|>5.5% exceptions: 113
+  exc 2021-01-05 sh600978 R=5.56% C=0.95 outDate=2021-03-22
+  exc 2021-01-07 sz000662 R=-5.63% C=0.53 outDate=2021-04-12
+  exc 2021-01-18 sz002071 R=-5.56% C=0.54 outDate=2021-05-07
+  exc 2021-01-26 sz002071 R=-5.66% C=0.40 outDate=2021-05-07
+  exc 2021-02-03 sh600145 R=5.56% C=0.27 outDate=2022-04-28
+  exc 2021-02-18 sh600112 R=5.56% C=0.95 outDate=2024-08-15
+  exc 2021-02-23 sh600247 R=-5.56% C=0.68 outDate=2021-03-22
+  exc 2022-01-21 sh600145 R=5.56% C=0.27 outDate=2022-04-28
+  exc 2022-03-25 sz002619 R=-5.56% C=0.68 outDate=2022-04-28
+  exc 2022-11-02 sz000732 R=5.56% C=0.95 outDate=2023-08-04
+  exc 2022-12-21 sz002076 R=-10.00% C=2.34 outDate=
+  exc 2022-12-23 sh600601 R=-5.57% C=2.71 outDate=
+  exc 2023-01-13 sh600260 R=5.63% C=0.75 outDate=2023-02-15
+  exc 2023-01-17 sh600260 R=-5.63% C=0.67 outDate=2023-02-15
+  exc 2023-02-01 sh600260 R=-5.77% C=0.49 outDate=2023-02-15
+regIPO age2-5 no-limit: flagged LU_now=20/488 (4.1% false limit-up), LD_now=99, dropped_by_valid|R|>25%=8
+hat_off: n=441 |R|>10.5%=40 R>=9.5%=101 Rmax=52.17% Rmin=-82.57%
+hat_on(pre2026-07, lim5): n=386 R<=-4.8%=323 caught_-9.5=0 Rmin=-5.43% |R|>5.5%=0
+normal_nonST |R|>10.5% anomalies: 160/4332530
+  anom 2026-07-17 sz001388 R=18.37% age=255 ipo=2025-07-01
+  anom 2024-06-06 sh600162 R=-18.03% age=9999 ipo=1998-06-09
+  anom 2022-06-02 sh600546 R=-16.56% age=9999 ipo=2003-07-31
+  anom 2026-06-30 sh600566 R=-15.92% age=9999 ipo=2001-08-22
+  anom 2021-10-13 sz000761 R=-15.67% age=9999 ipo=1998-01-15
+  anom 2026-06-18 sh600983 R=-14.72% age=9999 ipo=2004-07-27
+  anom 2022-04-25 sh600681 R=-14.17% age=9999 ipo=1993-10-18
+  anom 2024-10-09 sh603682 R=-14.14% age=9999 ipo=2020-04-21
+  anom 2025-06-13 sz000937 R=-14.04% age=9999 ipo=1999-09-09
+  anom 2026-06-08 sz001323 R=-13.97% age=959 ipo=2022-06-23
+  anom 2022-08-19 sz000096 R=-13.74% age=9999 ipo=2000-07-24
+  anom 2022-06-15 sz001212 R=-13.69% age=194 ipo=2021-08-23
+  anom 2024-06-13 sh603610 R=-13.64% age=9999 ipo=2019-10-29
+  anom 2024-06-27 sh603519 R=-13.46% age=9999 ipo=2015-03-19
+  anom 2022-07-11 sh601088 R=-13.30% age=9999 ipo=2007-10-09
+normal R in [9.0,9.5): 2799 (cent-rounding sealed boards possibly missed); R in [9.5,10.5]: 80107
+normal R in (-9.5,-9.0]: 4083
+
+== downstream: panic-day count (LD>=50) sensitivity ==
+panic days LD_now>=50: 80; true-rule>=50: 163; symdiff days: 83
+  panicdiff 2021-01-07 now=31 true=75
+  panicdiff 2021-01-13 now=20 true=51
+  panicdiff 2021-01-14 now=44 true=53
+  panicdiff 2021-01-26 now=39 true=51
+  panicdiff 2021-01-28 now=39 true=55
+  panicdiff 2021-02-04 now=39 true=61
+  panicdiff 2021-03-09 now=46 true=77
+  panicdiff 2021-04-13 now=40 true=58
+  panicdiff 2021-04-27 now=30 true=66
+  panicdiff 2021-04-28 now=26 true=54
+  panicdiff 2021-04-30 now=36 true=63
+  panicdiff 2021-05-06 now=23 true=64
+  panicdiff 2021-05-17 now=29 true=133
+  panicdiff 2021-07-26 now=37 true=70
+  panicdiff 2021-09-16 now=39 true=52
+  panicdiff 2021-12-24 now=33 true=51
+  panicdiff 2022-01-18 now=49 true=70
+  panicdiff 2022-01-21 now=42 true=51
+  panicdiff 2022-01-24 now=35 true=51
+  panicdiff 2022-02-07 now=31 true=58
+  panicdiff 2022-02-24 now=43 true=52
+  panicdiff 2022-03-14 now=25 true=50
+  panicdiff 2022-04-13 now=46 true=65
+  panicdiff 2022-04-15 now=42 true=73
+  panicdiff 2022-04-18 now=44 true=65
+  panicdiff 2022-04-27 now=36 true=87
+  panicdiff 2022-04-28 now=48 true=87
+  panicdiff 2022-05-06 now=18 true=58
+  panicdiff 2022-05-24 now=47 true=92
+  panicdiff 2022-07-15 now=43 true=64
+  panicdiff 2022-08-02 now=38 true=101
+  panicdiff 2022-08-24 now=46 true=56
+  panicdiff 2022-09-15 now=48 true=53
+  panicdiff 2022-09-16 now=28 true=55
+  panicdiff 2022-09-19 now=23 true=52
+  panicdiff 2022-10-10 now=42 true=67
+  panicdiff 2023-04-21 now=40 true=55
+  panicdiff 2023-04-24 now=26 true=52
+  panicdiff 2023-04-26 now=36 true=56
+  panicdiff 2023-04-27 now=35 true=54
+  panicdiff 2023-05-08 now=6 true=52
+  panicdiff 2023-05-09 now=11 true=69
+  panicdiff 2023-05-16 now=25 true=61
+  panicdiff 2024-03-27 now=49 true=80
+  panicdiff 2024-04-08 now=34 true=57
+  panicdiff 2024-04-22 now=32 true=66
+  panicdiff 2024-05-06 now=4 true=57
+  panicdiff 2024-05-07 now=0 true=53
+  panicdiff 2024-05-08 now=3 true=50
+  panicdiff 2024-05-10 now=5 true=63
+  panicdiff 2024-05-13 now=17 true=72
+  panicdiff 2024-05-27 now=17 true=50
+  panicdiff 2024-05-29 now=10 true=52
+  panicdiff 2024-05-30 now=14 true=64
+  panicdiff 2024-06-03 now=31 true=103
+  panicdiff 2024-06-04 now=17 true=66
+  panicdiff 2024-06-24 now=22 true=69
+  panicdiff 2024-06-25 now=15 true=54
+  panicdiff 2024-11-04 now=46 true=53
+  panicdiff 2024-11-15 now=32 true=66
+  panicdiff 2024-12-25 now=45 true=67
+  panicdiff 2025-01-27 now=45 true=53
+  panicdiff 2025-03-24 now=46 true=57
+  panicdiff 2025-04-28 now=44 true=77
+  panicdiff 2025-04-29 now=28 true=60
+  panicdiff 2025-09-04 now=41 true=56
+  panicdiff 2026-01-26 now=42 true=52
+  panicdiff 2026-04-03 now=33 true=51
+  panicdiff 2026-04-27 now=36 true=54
+  panicdiff 2026-04-28 now=34 true=56
+  panicdiff 2026-04-30 now=14 true=56
+  panicdiff 2026-05-06 now=1 true=51
+  panicdiff 2026-05-07 now=6 true=53
+  panicdiff 2026-05-18 now=18 true=54
+  panicdiff 2026-05-21 now=36 true=76
+  panicdiff 2026-06-08 now=37 true=57
+  panicdiff 2026-06-10 now=29 true=73
+  panicdiff 2026-06-11 now=35 true=53
+  panicdiff 2026-06-24 now=13 true=64
+  panicdiff 2026-06-25 now=22 true=94
+  panicdiff 2026-06-26 now=43 true=58
+  panicdiff 2026-06-29 now=42 true=75
+  panicdiff 2026-07-02 now=48 true=50
+max daily LD count now=2436 true=2526 mean now=19.92 true=29.43
+
+== downstream: LU signal contamination ==
+LU_now total in window: 81128
+  of which regIPO age2-5 (no limit, buyable): 20
+  of which hat_off day: 98
+  of which ST (any era): 258
+LD_now total in window: 28504; true LD total: 42113; missed true LD: 13708
+
+DONE
+
+== hat_off gap decomposition (true摘帽=停牌1天,gap<=2; long gap=退市整理/恢复上市转换) ==
+hat_off gap<=2: n=351 max|R|=10.28% |R|>10.5%=0
+hat_off gap>5: n=90 max|R|=82.57% |R|>10.5%=40
+normal |R|>10.5% gap>5: n=2 max|R|=13.28% |R|>10.5%=2
+normal |R|>10.5% gap<=2: n=158 max|R|=18.37% |R|>10.5%=158
+ST lim5 exceptions |R|>5.5%: n=113, of which C<1.00: 101 (cent rounding at low price), max|R|=10.00%
