@@ -1,0 +1,36 @@
+== 453 auction shard2 pilot dispatch pre-check (read-only, no dispatch) ==
+release auction status=200 assets=1001 daily_assets=['auc_202612.parquet', 'aucseries_202612.parquet'] latest_updated=2026-12-10T21:07:17Z
+shard2 auc=9/72 months=202101..202109 auc_missing=63 202110..202612 series=0/18 series_missing=18
+shard2_asset bf_s2_auc_202101.parquet size=38400 updated_at=2026-12-10T21:07:16Z
+shard2_asset bf_s2_auc_202102.parquet size=29855 updated_at=2026-12-10T21:07:16Z
+shard2_asset bf_s2_auc_202103.parquet size=43321 updated_at=2026-12-10T21:07:16Z
+shard2_asset bf_s2_auc_202104.parquet size=41235 updated_at=2026-12-10T21:07:16Z
+shard2_asset bf_s2_auc_202105.parquet size=36683 updated_at=2026-12-10T21:07:16Z
+shard2_asset bf_s2_auc_202106.parquet size=42798 updated_at=2026-12-10T21:07:17Z
+shard2_asset bf_s2_auc_202107.parquet size=44181 updated_at=2026-12-10T21:07:17Z
+shard2_asset bf_s2_auc_202108.parquet size=44135 updated_at=2026-12-10T21:07:17Z
+shard2_asset bf_s2_auc_202109.parquet size=42752 updated_at=2026-12-10T21:07:17Z
+pilot_expected_new_assets auc=63 series=18 total=81 assets_after_pilot=1082（前提: start=2021-10-01 恰补缺月且无其它并发写入；行级完整性未核实）
+shards_partial_or_missing=[2, 3, 5, 9, 10, 12, 13, 15, 19]
+list-runs status=200 total_count=17 returned=5
+run 2026-12-11T05:35:21Z crawl-auction #2 workflow_dispatch completed/failure id=48721798911 head=b8e436d6
+run 2026-12-11T03:45:47Z fetch-daily #4 schedule completed/success id=48708210159 head=096b9530
+run 2026-12-10T22:51:55Z realtime-akshare-test #1 workflow_dispatch completed/failure id=48666700417 head=caa5d1ee
+run 2026-12-10T21:10:55Z crawl-draft-test #1 workflow_dispatch completed/success id=48648414379 head=f8f14c5b
+run 2026-12-10T19:09:17Z backfill-ann #1 workflow_dispatch completed/cancelled id=48624723278 head=f6cdb160
+active_in_latest5=0（最近5条外有无在跑未核实, dispatch 前须再查）
+backfill_workflow sha=063f42d97d38200d89f9718c04df4517f8ba65cd inputs_defaults={'start': '2021-01-04', 'end': '', 'shards': '[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]', 'limit': '', 'market': 'sz', 'series': '0'}
+workflow_dispatch=True crons=[] max_parallel=['4'] timeout_minutes=['340'] fail_fast_false=True ncli=['16']
+concurrency_group=False（False=工作流层无串行锁, 须人工串行） out_prefix_fixed_bf_s=True out_prefix_input=False matrix_fromjson_shards=True
+wf_env_map START=True END=True SERIES=True MARKET=True LIMIT=True CODES_SHARD=True OUT_PREFIX=True
+wf_line shard:
+wf_line matrix:
+wf_line START: "${{ inputs.start }}", END: "${{ inputs.end }}", SERIES: "${{ inputs.series }}", OUT_PREFIX: "bf_s${{ matrix.i }}_", NCLI: "16", MARKET: "${{ inputs.market }}"}
+repo default_branch=main pushed_at=2026-12-11T23:06:24Z
+crawl_auction_workflow sha=79f58e6e6cdad8a2d73d44ee1f47d0f2ae35c80f crons=['30 1 * * 1-5', '30 8 * * 1-5'] concurrency_group=True
+auction.py sha=bae85087ccc7dccc6057d9e3e1595472f4720fd1 common.py sha=567d2bd600fde9917efecb575691056c38f1cdb4
+env_start=True env_end=True env_market=True env_series=True env_limit=True env_shard=True env_out_prefix=True code_list_input=False
+market_sz_only=True shard_slice=True codes_from_current_tdx_list=True series_gate_2025_07_22=True err_rows_kept=True minute_vwap_fields=False
+upsert_keys_auc=True upsert_keys_series=True upsert_fetch_merge=True dedup_keep_last=True publish_clobber=True upload_retry3=True fetch_fail_silent_none=True
+pilot_inputs_proposed: workflow=backfill-auction-tdx.yml ref=<repo default_branch见上> inputs={"shards":"[2]","market":"sz","start":"2021-10-01","end":"","series":"1","limit":""} （未经确认不dispatch; limit必须为空, 勿用limit试点污染正式文件）
+serial_rule: 同写 bf_s<i>_ 文件的两轮 dispatch 必须串行; 试点单片无 matrix 并发; 避开 crawl-auction 定时窗(不同前缀但同 Release/TDX 负载, 避让为保守建议未核实为硬约束)
