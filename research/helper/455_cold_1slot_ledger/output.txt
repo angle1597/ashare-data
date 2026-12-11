@@ -1,0 +1,76 @@
+== 455 assumptions (450/443 rules; 440 fee/ADV assumptions, account terms 未核实) ==
+commission=0.0250%/side min=5.00yuan/order/side stamp_sell=0.0500% transfer=0.0010%/side
+impact k=1.00% ADV=50000000 f=20%/side; default 不免五, 免五 sensitivity only
+books: A=10000x1slot(slot=10000.00) B=100000x8slot(slot=12500.00); sell_notional_assumed=buy_notional
+paper only, no orders; returns 未核实; no structure recommendation
+
+== ledger fields (40 fields, one row = one signal x one book) ==
+ledger_id: book+signal_date+code, unique; A/B双账同信号各一行不合并
+book: A_1wan_1slot|B_10wan_8slot; 双账对照,禁止跨账挪现金
+signal_date: 信号日(沿424经443)
+code: 代码
+name: 名称
+status: filled|unfilled_lot|pending_entry|occupied_skip|dedup_skip
+entry_date: t+1(沿424干净T+1经443);pending时留空
+entry_price: 入场开盘价;代理价必须配price_kind标注,不得当成交价
+price_kind: entry_open|signal_close_proxy_pending_entry
+exit_date_plan: 入场+10交易日收盘(沿424经443),封跌停/停牌顺延记note
+exit_price: 实际离场价,未到期留空;回算假设=入场价须标sell_assumed
+book_capital: 账本本金(10000|100000)
+slots_total: 总槽数(1|8)
+slots_filled: 当日已占用槽数(含本行)
+slot_capital: 单槽=book_capital/slots_total;槽间不借不并(443)
+hands: 最大整手:成交额+买佣金+买过户<=slot_capital
+shares: hands*100
+buy_notional: shares*entry_price
+buy_commission: max(5,buy_notional*0.025%)不免五默认(443)
+buy_transfer: buy_notional*0.001%
+idle_cash: slot_capital-buy_notional-buy_commission-buy_transfer,留槽收益0
+use_slot_pct: buy_notional/slot_capital*100
+idle_pct: idle_cash/slot_capital*100,现金拖累主字段
+capital_exposure_pct: buy_notional/book_capital*100,账本层敞口(单槽=use_slot,B账单槽占用仅约1/8)
+sell_notional: shares*exit_price;回算假设=buy_notional
+sell_commission: max(5,sell_notional*0.025%)
+stamp_tax: sell_notional*0.05%
+sell_transfer: sell_notional*0.001%
+explicit_cost: 买佣+买过户+卖佣+印花+卖过户,现金账只扣此项(443双账)
+impact_reserve: 2*k*sqrt(notional/(f*ADV))*notional,经济账另计不混扣(443)
+total_cost: explicit_cost+impact_reserve
+total_per_slot_pct: total_cost/slot_capital*100
+total_per_notional_pct: total_cost/buy_notional*100,双分母必报(443)
+explicit_exempt_sens: 免五敏感性显性成本,只列不入默认账(443)
+stock_return_pct: (exit/entry-1)*100,未到期留空
+nav_return_cash_pct: (idle+sell_notional-卖费)/slot_capital-1,现金账槽净值收益
+nav_return_econ_pct: 现金账再扣impact_reserve/slot_capital,经济账
+cash_drag_pp: stock_return_pct-nav_return_econ_pct,闲置稀释+成本合计拖累(pp)
+fee_terms_verified: no(440假设,账户条款未核实);核实后改yes并注日期
+note: 顺延/去重/占用原因等;不写令牌邮件持仓
+
+== dual-book recalc: 2026-12-03 real entry prices, 不免五 ==
+A_1wan_1slot 2026-12-03 sz001234 泰慕士 price=20.23: hands=4 notional=8092.00 use_slot=80.92% idle=1902.92(19.03%) capital_exposure=80.92% explicit=14.21(0.1421%/slot) impact=4.60 total=18.81 total/slot=0.1881% total/notional=0.2325%
+A_1wan_1slot 2026-12-03 sz002999 天禾股份 price=5.34: hands=18 notional=9612.00 use_slot=96.12% idle=382.90(3.83%) capital_exposure=96.12% explicit=15.00(0.1500%/slot) impact=5.96 total=20.96 total/slot=0.2096% total/notional=0.2180%
+B_10wan_8slot 2026-12-03 sz001234 泰慕士 price=20.23: hands=6 notional=12138.00 use_slot=97.10% idle=356.88(2.86%) capital_exposure=12.14% explicit=16.31(0.1305%/slot) impact=8.46 total=24.77 total/slot=0.1982% total/notional=0.2041%
+B_10wan_8slot 2026-12-03 sz002999 天禾股份 price=5.34: hands=23 notional=12282.00 use_slot=98.26% idle=212.88(1.70%) capital_exposure=12.28% explicit=16.39(0.1311%/slot) impact=8.61 total=25.00 total/slot=0.2000% total/notional=0.2035%
+
+== 2026-12-08 proxy rows (pending_entry, lot feasibility only, 入场价未核实) ==
+A_1wan_1slot 2026-12-08 sz001234 泰慕士 price=19.96(proxy): status=pending_entry hands=5 use_slot=99.80% idle=14.90(0.15%) total/slot=0.2150%
+A_1wan_1slot 2026-12-08 sz002999 天禾股份 price=5.24(proxy): status=pending_entry hands=19 use_slot=99.56% idle=38.90(0.39%) total/slot=0.2146%
+B_10wan_8slot 2026-12-08 sz001234 泰慕士 price=19.96(proxy): status=pending_entry hands=6 use_slot=95.81% idle=518.88(4.15%) total/slot=0.1961%
+B_10wan_8slot 2026-12-08 sz002999 天禾股份 price=5.24(proxy): status=pending_entry hands=23 use_slot=96.42% idle=442.88(3.54%) total/slot=0.1971%
+
+== cash-drag scenarios (hypothetical stock return, econ ledger, slot-level; NOT a forecast) ==
+nav_return_econ = use_slot*stock_return - total/slot (approx, sell fees at assumed notional); drag = stock - nav
+A_1wan_1slot 泰慕士: use_slot=80.92% idle=19.03% stock+10%->nav+7.90%(drag2.10pp) stock+50%->nav+40.27%(drag9.73pp) stock-10%->nav-8.28%(drag-1.72pp)
+A_1wan_1slot 天禾股份: use_slot=96.12% idle=3.83% stock+10%->nav+9.40%(drag0.60pp) stock+50%->nav+47.85%(drag2.15pp) stock-10%->nav-9.82%(drag-0.18pp)
+B_10wan_8slot 泰慕士: use_slot=97.10% idle=2.86% stock+10%->nav+9.51%(drag0.49pp) stock+50%->nav+48.35%(drag1.65pp) stock-10%->nav-9.91%(drag-0.09pp)
+B_10wan_8slot 天禾股份: use_slot=98.26% idle=1.70% stock+10%->nav+9.63%(drag0.37pp) stock+50%->nav+48.93%(drag1.07pp) stock-10%->nav-10.03%(drag0.03pp)
+note: B book capital-level nav with only 1/8 slots filled = slot nav/8 approx; 62 steady state needs 8 filled slots, occupancy rate 未核实
+contrast 泰慕士: A idle=19.03% vs B idle=2.86% (diff +16.17pp); A total/slot=0.1881% vs B=0.1982% (diff -0.0100pp); A capital_exposure=80.92% vs B one-slot=12.14%
+contrast 天禾股份: A idle=3.83% vs B idle=1.70% (diff +2.13pp); A total/slot=0.2096% vs B=0.2000% (diff +0.0096pp); A capital_exposure=96.12% vs B one-slot=12.28%
+
+== self-tests ==
+test1 reproduce_450_443_numbers: PASS (4 cells hands/idle%/total-per-slot%)
+test2 ledger_invariants: PASS (8 rows: notional+buy_fees+idle=slot, explicit+impact=total)
+test3 status_logic: PASS (unfilled_lot control=443 1万八槽泰慕士; dedup>occupied>filled)
+test4 csv_template: PASS (ledger_template.csv header=40 fields, 8 example rows, ids unique)
+closed_trades=0 returns=未核实; single-slot vs eight-slot return evidence=未核实 (改槽数即改策略,450)
