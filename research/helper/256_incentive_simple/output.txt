@@ -1,0 +1,53 @@
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446/3446
+WINDOW 2021-01-04..2026-11-30 s0=63 e0=1493
+BENCH ew gross s0..e0 incl=1.3427 mdd=-0.3052 (41/251 report 1.3427)
+ANN files=71 ann_raw_202101.parquet..ann_raw_202611.parquet columns=['art_code', 'code', 'name', 'title', 'type_name', 'type_code', 'notice_date', 'display_time', 'ei_time', 'source']
+MISSING_FIELDS none_of_these_are_columns=['行权价', '授予价', '授予数量', '授予比例', '占总股本', '考核目标', '业绩条件', '解锁', '行权期', '激励对象', '限制性股票', '股票期权', '折价', 'content', '正文']
+ANN_RAW rows=2235859
+FUNNEL type股权激励计划+title草案=4813
+FUNNEL excl员工持股=4025
+TITLE_KEYWORD 限制性股票 n=2845 (title text only, not a structured field; not used for stratification)
+TITLE_KEYWORD 股票期权 n=1505 (title text only, not a structured field; not used for stratification)
+TITLE_KEYWORD 摘要 n=2006 (title text only, not a structured field; not used for stratification)
+BUCKETS pre/intra/post/unknown={'pre': 42, 'intra': 46, 'post': 3937, 'unknown': 0}
+FUNNEL dedup(code6,signal_date)=1946
+EVENTS n=1874 distinct_codes=1105 weeks=294 buyable=1848 not_buyable=26 skips={'prev_lt3_or_missing': 49, 'st_pit_tminus1': 15, 'incomplete_window20': 8}
+EVENT_YEARS {2021: 493, 2022: 428, 2023: 297, 2024: 222, 2025: 217, 2026: 217}
+EVENT_BUCKETS {'intra': 19, 'post': 1836, 'pre': 19}
+HOLD20 n=1846 buyable_truncated_no_exit_close=2 weeks=294 mean=0.018511 median=0.001173 win=0.5027 p10=-0.130728 p90=0.182319
+HOLD20 exc_mean_event=0.012623 exc_median_event=-0.006213 bench_mean=0.005888 exc_mean_weekly=0.015663 t_week_exc_iid=3.929
+HOLD20 placebo_mean=0.001769 diff_vs_placebo_weekly_mean=0.020551 t_week_vs_placebo_iid=4.071
+HOLD20 net_mean cost0.25/0.5/1%=0.016011/0.013511/0.008511
+HOLD20 exc seg(mean,n)={'2021-23': (0.005912, 1199), '2024-26': (0.025059, 647)} yearly(mean,n)={2021: (0.014539, 483), 2022: (0.002155, 421), 2023: (-0.00285, 295), 2024: (0.016052, 217), 2025: (0.028059, 217), 2026: (0.031178, 213)}
+BASKET hold20 cost=0.0025 term_p10=2.3531 term_median=5.4286 term_p90=10.7777 maxdd_median=-0.4104 trades_median=66
+BASKET hold20 cost=0.005 term_p10=1.9965 term_median=4.6153 term_p90=9.1764 maxdd_median=-0.4251 trades_median=66
+BASKET hold20 cost=0.01 term_p10=1.4354 term_median=3.3319 term_p90=6.6443 maxdd_median=-0.4579 trades_median=66
+ROLLING hold20 test=2024 prior3y_exc=0.005912 prior_n=1199 test_exc=0.016052 test_n=217
+ROLLING hold20 test=2025 prior3y_exc=0.003805 prior_n=933 test_exc=0.028059 test_n=217
+ROLLING hold20 test=2026 prior3y_exc=0.011977 prior_n=729 test_exc=0.031178 test_n=213
+HOLD60 n=1793 buyable_truncated_no_exit_close=55 weeks=285 mean=0.053632 median=0.004204 win=0.5109 p10=-0.200207 p90=0.333333
+HOLD60 exc_mean_event=0.029818 exc_median_event=-0.015033 bench_mean=0.023814 exc_mean_weekly=0.026938 t_week_exc_iid=4.171
+HOLD60 placebo_mean=0.021864 diff_vs_placebo_weekly_mean=0.030834 t_week_vs_placebo_iid=3.425
+HOLD60 net_mean cost0.25/0.5/1%=0.051132/0.048632/0.043632
+HOLD60 exc seg(mean,n)={'2021-23': (0.024538, 1200), '2024-26': (0.040502, 593)} yearly(mean,n)={2021: (0.024402, 484), 2022: (0.03946, 421), 2023: (0.003467, 295), 2024: (0.025883, 218), 2025: (0.047247, 217), 2026: (0.051411, 158)}
+BASKET hold60 cost=0.0025 term_p10=1.4584 term_median=2.7373 term_p90=4.0456 maxdd_median=-0.5167 trades_median=23
+BASKET hold60 cost=0.005 term_p10=1.3770 term_median=2.5877 term_p90=3.8276 maxdd_median=-0.5297 trades_median=23
+BASKET hold60 cost=0.01 term_p10=1.2271 term_median=2.3116 term_p90=3.4248 maxdd_median=-0.5548 trades_median=23
+ROLLING hold60 test=2024 prior3y_exc=0.024538 prior_n=1200 test_exc=0.025883 test_n=218
+ROLLING hold60 test=2025 prior3y_exc=0.024923 prior_n=934 test_exc=0.047247 test_n=217
+ROLLING hold60 test=2026 prior3y_exc=0.023175 prior_n=730 test_exc=0.051411 test_n=158
+HOLD120 n=1725 buyable_truncated_no_exit_close=123 weeks=272 mean=0.073722 median=-0.001047 win=0.4951 p10=-0.275829 p90=0.448480
+HOLD120 exc_mean_event=0.031329 exc_median_event=-0.044059 bench_mean=0.042393 exc_mean_weekly=0.040214 t_week_exc_iid=2.927
+HOLD120 placebo_mean=0.049582 diff_vs_placebo_weekly_mean=0.037526 t_week_vs_placebo_iid=2.266
+HOLD120 net_mean cost0.25/0.5/1%=0.071222/0.068722/0.063722
+HOLD120 exc seg(mean,n)={'2021-23': (0.015214, 1199), '2024-26': (0.068064, 526)} yearly(mean,n)={2021: (0.012673, 484), 2022: (0.032759, 420), 2023: (-0.005598, 295), 2024: (0.019783, 218), 2025: (0.102843, 216), 2026: (0.100812, 92)}
+BASKET hold120 cost=0.0025 term_p10=2.4213 term_median=4.3492 term_p90=8.1349 maxdd_median=-0.2562 trades_median=11
+BASKET hold120 cost=0.005 term_p10=2.3593 term_median=4.2429 term_p90=7.9434 maxdd_median=-0.2587 trades_median=11
+BASKET hold120 cost=0.01 term_p10=2.2397 term_median=4.0374 term_p90=7.5726 maxdd_median=-0.2637 trades_median=11
+ROLLING hold120 test=2024 prior3y_exc=0.015214 prior_n=1199 test_exc=0.019783 test_n=218
+ROLLING hold120 test=2025 prior3y_exc=0.017599 prior_n=933 test_exc=0.102843 test_n=216
+ROLLING hold120 test=2026 prior3y_exc=0.034123 prior_n=729 test_exc=0.100812 test_n=92
+NOTE weekly t is iid on entry-week mean excess; overlapping holds (esp. 60/120) make iid t optimistic; block-bootstrap CIs are in helper-251, not rerun here
+NOTE exit missing close dropped without deferral (truncation printed per horizon); basket is sequential single-stock random pick, not an equal-weight portfolio
+TRIALS: 3 fixed horizons (20/60/120), no stratification, no parameter search
+DONE 256
