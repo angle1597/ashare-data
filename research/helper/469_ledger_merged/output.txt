@@ -1,0 +1,11 @@
+FIELD_COUNT core459=39 weekly459=13 judge459=20 ledger455=40 ext23=23 ext_keep=5 merged_trades=67 schema=v3
+TEST core_order PASS merged[:39]==trades_v2_39 weekly13_unchanged=1 judge20_unchanged=1
+IMPORT455 rows=8 status={'candidate': 4, 'open': 4} proxy_to_signal_close=4 entry_date_blank=8 sell_assumed_kept=8 gross_blank=8
+TEST cold62_count0 PASS rows=8 count_for_judge_all_0=1 arm_blank=1 ledger_layer=event selected=0
+TEST double_count_guard PASS signal_groups=4x2books trade_id_unique=8 judge_n_with_8cold_plus_3exact=3 cold_contrib=0
+TEST judge_fields_not_from_455 PASS fields=net_ret_025,net_ret_05,net_ret_1,prev_close,open_ratio,rp60,is_st_tminus1,lu_def,seed,in_band,lu_date,signal_id all_blank_on_cold=1 synthetic_closed_gross_recomputed=0.087494 net_ret_05_still_blank=1
+TEST status_map_455 PASS cases=6/6 filled_no_exit->open filled_exit->closed pending->candidate occupied->skipped_busy dedup->candidate+skip_reason unfilled->candidate+skip_reason raw_status_kept=1
+TEST tamper_reject PASS cases=5/5 count1/net_from_nav/arm_exact/fake_closed/unmarked_exempt all_rejected=1
+TEST exempt_marked PASS cold_notional_max=12282.00 gt_10000_exempt_with_mark=1 exact_checks_not_relaxed=1
+TEST judge_442 PASS branches=12/12 maintain=net>=+0.40%&t>=1.00 retire=net<=0|t<=0 count_basis=single_selected_closed_only cold62_count_for_judge=0
+ALL_TESTS PASS merged_rows=8 paper_only=1 no_orders=1 no_repo_push=1
