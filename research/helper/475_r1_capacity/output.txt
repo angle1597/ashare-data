@@ -1,0 +1,56 @@
+funnel trades_in=647
+funnel usable=647 missing={'amt_entry_fallback': 0, 'amt_exit_fallback': 0, 'amt_missing': 0}
+amt_entry {5: 265.04, 10: 373.51, 25: 689.64, 50: 1247.23, 75: 2553.66, 90: 4408.81} (million yuan)
+amt_exit {5: 129.29, 10: 199.96, 25: 393.77, 50: 875.07, 75: 1870.64, 90: 3186.15} (million yuan)
+amt_pre20med {5: 83.67, 10: 140.94, 25: 294.29, 50: 648.1, 75: 1397.53, 90: 2582.38} (million yuan)
+bottleneck_entry_exit {5: 129.29, 10: 190.9, 25: 369.79, 50: 759.22, 75: 1598.46, 90: 2997.15} (million yuan)
+bottleneck_pre_exit {5: 70.88, 10: 119.8, 25: 227.99, 50: 526.9, 75: 1101.77, 90: 2113.69} (million yuan)
+sigma20 median=0.0627 p90=0.0747 n_sig=647
+entry_dates=198 trades_per_entrydate_max=13 concurrent_mean_active=3.87 concurrent_max=22 by_year={'2021': 42, '2022': 154, '2023': 53, '2024': 116, '2025': 151, '2026': 131}
+
+== single slot (whole account in one stock): participation & impact ==
+A=10000 entry: part_med=0.001% part_p90=0.003% part_max=0.01% over5%=0.0% over10%=0.0%
+A=10000 exit: part_med=0.001% part_p90=0.005% part_max=0.03% over5%=0.0% over10%=0.0%
+A=10000 bottleneck: part_med=0.001% part_p90=0.005% part_max=0.03% over5%=0.0% over10%=0.0%
+A=10000 pre20: part_med=0.002% part_p90=0.007% part_max=0.07% over5%=0.0% over10%=0.0%
+A=10000 impact_roundtrip Y=1.0 (UNVERIFIED): med=0.039% p90=0.072% max=0.171%
+A=10000 impact_roundtrip Y=0.5 (UNVERIFIED): med=0.019% p90=0.036% max=0.086%
+A=100000 entry: part_med=0.008% part_p90=0.027% part_max=0.10% over5%=0.0% over10%=0.0%
+A=100000 exit: part_med=0.011% part_p90=0.050% part_max=0.31% over5%=0.0% over10%=0.0%
+A=100000 bottleneck: part_med=0.013% part_p90=0.052% part_max=0.31% over5%=0.0% over10%=0.0%
+A=100000 pre20: part_med=0.015% part_p90=0.071% part_max=0.72% over5%=0.0% over10%=0.0%
+A=100000 impact_roundtrip Y=1.0 (UNVERIFIED): med=0.123% p90=0.227% max=0.541%
+A=100000 impact_roundtrip Y=0.5 (UNVERIFIED): med=0.062% p90=0.114% max=0.271%
+A=1000000 entry: part_med=0.080% part_p90=0.268% part_max=1.05% over5%=0.0% over10%=0.0%
+A=1000000 exit: part_med=0.114% part_p90=0.500% part_max=3.13% over5%=0.0% over10%=0.0%
+A=1000000 bottleneck: part_med=0.132% part_p90=0.524% part_max=3.13% over5%=0.0% over10%=0.0%
+A=1000000 pre20: part_med=0.154% part_p90=0.710% part_max=7.24% over5%=0.3% over10%=0.0%
+A=1000000 impact_roundtrip Y=1.0 (UNVERIFIED): med=0.390% p90=0.719% max=1.712%
+A=1000000 impact_roundtrip Y=0.5 (UNVERIFIED): med=0.195% p90=0.360% max=0.856%
+
+== capacity under participation cap: max slot size = cap * quantile(bottleneck) ==
+coverage = share of historical trades whose bottleneck amount fits the slot at the cap
+expost_bottleneck cov=90% amt_q=190.90M cap=5% slot_max=9,545,183 min_slots_to_deploy={10000: 1, 100000: 1, 1000000: 1} max_deployable_1slot=9,545,183
+expost_bottleneck cov=90% amt_q=190.90M cap=10% slot_max=19,090,366 min_slots_to_deploy={10000: 1, 100000: 1, 1000000: 1} max_deployable_1slot=19,090,366
+expost_bottleneck cov=95% amt_q=129.29M cap=5% slot_max=6,464,531 min_slots_to_deploy={10000: 1, 100000: 1, 1000000: 1} max_deployable_1slot=6,464,531
+expost_bottleneck cov=95% amt_q=129.29M cap=10% slot_max=12,929,063 min_slots_to_deploy={10000: 1, 100000: 1, 1000000: 1} max_deployable_1slot=12,929,063
+expost_bottleneck cov=100% amt_q=31.96M cap=5% slot_max=1,598,067 min_slots_to_deploy={10000: 1, 100000: 1, 1000000: 1} max_deployable_1slot=1,598,067
+expost_bottleneck cov=100% amt_q=31.96M cap=10% slot_max=3,196,134 min_slots_to_deploy={10000: 1, 100000: 1, 1000000: 1} max_deployable_1slot=3,196,134
+pre20_bottleneck cov=90% amt_q=119.80M cap=5% slot_max=5,989,812 min_slots_to_deploy={10000: 1, 100000: 1, 1000000: 1} max_deployable_1slot=5,989,812
+pre20_bottleneck cov=90% amt_q=119.80M cap=10% slot_max=11,979,623 min_slots_to_deploy={10000: 1, 100000: 1, 1000000: 1} max_deployable_1slot=11,979,623
+pre20_bottleneck cov=95% amt_q=70.88M cap=5% slot_max=3,544,247 min_slots_to_deploy={10000: 1, 100000: 1, 1000000: 1} max_deployable_1slot=3,544,247
+pre20_bottleneck cov=95% amt_q=70.88M cap=10% slot_max=7,088,495 min_slots_to_deploy={10000: 1, 100000: 1, 1000000: 1} max_deployable_1slot=7,088,495
+pre20_bottleneck cov=100% amt_q=13.81M cap=5% slot_max=690,443 min_slots_to_deploy={10000: 1, 100000: 1, 1000000: 2} max_deployable_1slot=690,443
+pre20_bottleneck cov=100% amt_q=13.81M cap=10% slot_max=1,380,886 min_slots_to_deploy={10000: 1, 100000: 1, 1000000: 1} max_deployable_1slot=1,380,886
+
+== impact if split into min slots (cov=95%, expost bottleneck) ==
+cap=5% A=10000 slots=1 per_slot=10,000 impact_Y1_med=0.039% p90=0.072% (UNVERIFIED)
+cap=5% A=100000 slots=1 per_slot=100,000 impact_Y1_med=0.123% p90=0.227% (UNVERIFIED)
+cap=5% A=1000000 slots=1 per_slot=1,000,000 impact_Y1_med=0.390% p90=0.719% (UNVERIFIED)
+cap=10% A=10000 slots=1 per_slot=10,000 impact_Y1_med=0.039% p90=0.072% (UNVERIFIED)
+cap=10% A=100000 slots=1 per_slot=100,000 impact_Y1_med=0.123% p90=0.227% (UNVERIFIED)
+cap=10% A=1000000 slots=1 per_slot=1,000,000 impact_Y1_med=0.390% p90=0.719% (UNVERIFIED)
+
+== lot-size floor: 100-share lot cost at entry price ==
+{5: 440, 10: 535, 25: 896, 50: 1488, 75: 2544, 90: 4270} yuan; share lot>10000: 0.0%
+NOTE R1 falsified (439 terminal 0.0037x @0.5%); capacity does not upgrade it. Impact Y unverified.
