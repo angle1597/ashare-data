@@ -474,3 +474,30 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 363. 62 当前最新一日候选名单（纸面，列名称、价格、是否涨停、最近财报是否亏损），交 research/helper/paper/。交付 research/helper/363_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
 364. 纸面跟踪连续5个交易日回填：候选次日开盘实际可买性（涨停/停牌）统计。交付 research/helper/364_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
 365. 所有已过 p<0.05 的结论汇总：做 Holm/BH 多重检验校正，列通过项清单到 research/helper/summary_multitest.md。交付 research/helper/365_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+
+366. 62 门控（主板等权>20日线）开关对照：无门/10/20/60日线/120日线五档，终值与回撤。 交付 research/helper/366_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+367. 62 随机抽票 vs 按r20分位排序取前8：抽票方式敏感性，30种子。 交付 research/helper/367_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+368. 62 槽位数 4/6/8/12/16 邻域，终值与回撤。 交付 research/helper/368_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+369. 62 信号分位阈值邻域：r20 0.5/0.6/0.7、amt20 0.1/0.2/0.3、off60 0.1/0.2/0.3 的27格热图，报中位与最差格。 交付 research/helper/369_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+370. 62 2026年亏损归因：按月、按行业、按门开关拆解，判断是样本噪声还是失效。 交付 research/helper/370_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+371. 62 与全主板等权同期对照：逐年超额、信息比率、按周超额t值。 交付 research/helper/371_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+372. 62 持仓中遇停牌/跌停顺延的比例及对终值的影响。 交付 research/helper/372_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+373. 62 分市值档（流通市值五分位）单独表现。 交付 research/helper/373_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+374. 62 分上市年限（<2年、2–5年、>5年）单独表现。 交付 research/helper/374_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+375. 62 分价格档（3–5、5–10、10–20、>20元）单独表现。 交付 research/helper/375_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+376. W4 逐年终值与各年信号数，标出信号稀少年份。 交付 research/helper/376_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+377. W4 低开幅度邻域（2–3/3–4/4–5/5–6%）与买入价取开盘/开盘后5分钟VWAP对比。 交付 research/helper/377_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+378. W4 买入成交可行性：低开时是否成交、封跌停风险，用分钟数据核对。 交付 research/helper/378_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+379. W4 滚动样本外：前3年定参后1年检验，逐年汇总。 交付 research/helper/379_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+380. W4 加行业/市值过滤后终值变化。 交付 research/helper/380_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+381. 62+W4 组合在2026年单独纸面净值与回撤。 交付 research/helper/381_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+382. 41 号策略复核：按P2固定表重跑，三档成本、两段、对照组，确认是否仍成立。 交付 research/helper/382_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+383. 全库独立复核：任选3个此前已✅且终值中位≥1.8倍的项目，由不同种子重跑，报是否复现。 交付 research/helper/383_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+384. 数据泄露审计：检查62/W4信号用到的所有字段是否都只含T日及以前信息（财报公告日对齐）。 交付 research/helper/384_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+385. 财报不亏过滤的公告日对齐审计：是否用了公告前的财报数据。 交付 research/helper/385_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+386. 涨停/跌停判定的板块差异审计：主板10%、ST5%、新股首日无限制，逐类核对判定准确率。 交付 research/helper/386_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+387. 复权口径审计：前复权/后复权混用检查，随机抽20只股重算收益比对。 交付 research/helper/387_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+388. 成本模型补充：加入印花税卖出单边0.05%与最低佣金、滑点0.1/0.2%，重算62与W4。 交付 research/helper/388_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+389. 资金容量：本金1万/10万/50万/100万下62可成交比例与冲击成本估计。 交付 research/helper/389_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+390. 汇总页：把所有已通过项目写成 research/helper/summary_passed.md，列终值中位、p值、是否过滚动样本外、主要风险，一页纸。 交付 research/helper/390_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+391. 从已有结论里提出你自己认为最有价值的3个新方向，各做最小验证并交P2固定表。 交付 research/helper/391_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
