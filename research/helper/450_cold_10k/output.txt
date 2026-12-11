@@ -1,0 +1,84 @@
+== 450 assumptions (443 rules; 440 fee/ADV assumptions, account terms 未核实) ==
+commission=0.0250%/side min=5.00yuan/order/side stamp_sell=0.0500% transfer=0.0010%/side
+impact k=1.00% ADV=50000000 f=20%/side formula=k*sqrt(notional/(f*ADV)) per side
+sell_notional_assumed=buy_notional; hands=max whole lots s.t. notional+buy_comm+buy_transfer<=slot
+min_commission_binds_below_notional=20000 yuan/side (all 10k slots and 100k/8 slot=12500 bind; 免五 removes it)
+
+== structure thresholds (arithmetic, price-independent) ==
+cap=10000 slots=1 slot=10000.00 max_price_1lot~100.00 floor_explicit/slot_不免五=0.1520% floor_explicit/slot_免五=0.1020% min_comm_roundtrip/slot=0.1000%
+cap=10000 slots=2 slot=5000.00 max_price_1lot~50.00 floor_explicit/slot_不免五=0.2520% floor_explicit/slot_免五=0.1020% min_comm_roundtrip/slot=0.2000%
+cap=10000 slots=4 slot=2500.00 max_price_1lot~25.00 floor_explicit/slot_不免五=0.4520% floor_explicit/slot_免五=0.1020% min_comm_roundtrip/slot=0.4000%
+cap=10000 slots=8 slot=1250.00 max_price_1lot~12.50 floor_explicit/slot_不免五=0.8520% floor_explicit/slot_免五=0.1020% min_comm_roundtrip/slot=0.8000%
+cap=100000 slots=8 slot=12500.00 max_price_1lot~125.00 floor_explicit/slot_不免五=0.1320% floor_explicit/slot_免五=0.1020% min_comm_roundtrip/slot=0.0800%
+
+== 424 candidates x structures (default 不免五 first, 免五 sensitivity) ==
+-- capital=10000 slots=1 slot=10000.00 --
+2026-12-03 sz001234 泰慕士 price=20.23(entry_open_2026-12-04) 不免五: hands=4 shares=400 notional=8092.00 use_slot=80.92% idle=1902.92(19.03% slot) buy_comm=5.00 sell_comm=5.00 explicit=14.21 explicit/slot=0.1421% explicit/notional=0.1756% impact_rt=4.60(0.0569% notional) total=18.81 total/slot=0.1881% total/notional=0.2325%
+2026-12-03 sz001234 泰慕士 price=20.23(entry_open_2026-12-04) 免五: hands=4 shares=400 notional=8092.00 use_slot=80.92% idle=1905.90(19.06% slot) buy_comm=2.02 sell_comm=2.02 explicit=8.25 explicit/slot=0.0825% explicit/notional=0.1020% impact_rt=4.60(0.0569% notional) total=12.86 total/slot=0.1286% total/notional=0.1589%
+2026-12-03 sz002999 天禾股份 price=5.34(entry_open_2026-12-04) 不免五: hands=18 shares=1800 notional=9612.00 use_slot=96.12% idle=382.90(3.83% slot) buy_comm=5.00 sell_comm=5.00 explicit=15.00 explicit/slot=0.1500% explicit/notional=0.1560% impact_rt=5.96(0.0620% notional) total=20.96 total/slot=0.2096% total/notional=0.2180%
+2026-12-03 sz002999 天禾股份 price=5.34(entry_open_2026-12-04) 免五: hands=18 shares=1800 notional=9612.00 use_slot=96.12% idle=385.50(3.86% slot) buy_comm=2.40 sell_comm=2.40 explicit=9.80 explicit/slot=0.0980% explicit/notional=0.1020% impact_rt=5.96(0.0620% notional) total=15.76 total/slot=0.1576% total/notional=0.1640%
+2026-12-08 sz001234 泰慕士 price=19.96(signal_close_proxy_pending_entry) 不免五: hands=5 shares=500 notional=9980.00 use_slot=99.80% idle=14.90(0.15% slot) buy_comm=5.00 sell_comm=5.00 explicit=15.19 explicit/slot=0.1519% explicit/notional=0.1522% impact_rt=6.31(0.0632% notional) total=21.50 total/slot=0.2150% total/notional=0.2154%
+2026-12-08 sz001234 泰慕士 price=19.96(signal_close_proxy_pending_entry) 免五: hands=5 shares=500 notional=9980.00 use_slot=99.80% idle=17.41(0.17% slot) buy_comm=2.50 sell_comm=2.50 explicit=10.18 explicit/slot=0.1018% explicit/notional=0.1020% impact_rt=6.31(0.0632% notional) total=16.49 total/slot=0.1649% total/notional=0.1652%
+2026-12-08 sz002999 天禾股份 price=5.24(signal_close_proxy_pending_entry) 不免五: hands=19 shares=1900 notional=9956.00 use_slot=99.56% idle=38.90(0.39% slot) buy_comm=5.00 sell_comm=5.00 explicit=15.18 explicit/slot=0.1518% explicit/notional=0.1524% impact_rt=6.28(0.0631% notional) total=21.46 total/slot=0.2146% total/notional=0.2155%
+2026-12-08 sz002999 天禾股份 price=5.24(signal_close_proxy_pending_entry) 免五: hands=19 shares=1900 notional=9956.00 use_slot=99.56% idle=41.41(0.41% slot) buy_comm=2.49 sell_comm=2.49 explicit=10.16 explicit/slot=0.1016% explicit/notional=0.1020% impact_rt=6.28(0.0631% notional) total=16.44 total/slot=0.1644% total/notional=0.1651%
+
+-- capital=10000 slots=2 slot=5000.00 --
+2026-12-03 sz001234 泰慕士 price=20.23(entry_open_2026-12-04) 不免五: hands=2 shares=200 notional=4046.00 use_slot=80.92% idle=948.96(18.98% slot) buy_comm=5.00 sell_comm=5.00 explicit=12.10 explicit/slot=0.2421% explicit/notional=0.2992% impact_rt=1.63(0.0402% notional) total=13.73 total/slot=0.2746% total/notional=0.3394%
+2026-12-03 sz001234 泰慕士 price=20.23(entry_open_2026-12-04) 免五: hands=2 shares=200 notional=4046.00 use_slot=80.92% idle=952.95(19.06% slot) buy_comm=1.01 sell_comm=1.01 explicit=4.13 explicit/slot=0.0825% explicit/notional=0.1020% impact_rt=1.63(0.0402% notional) total=5.75 total/slot=0.1151% total/notional=0.1422%
+2026-12-03 sz002999 天禾股份 price=5.34(entry_open_2026-12-04) 不免五: hands=9 shares=900 notional=4806.00 use_slot=96.12% idle=188.95(3.78% slot) buy_comm=5.00 sell_comm=5.00 explicit=12.50 explicit/slot=0.2500% explicit/notional=0.2601% impact_rt=2.11(0.0438% notional) total=14.61 total/slot=0.2921% total/notional=0.3039%
+2026-12-03 sz002999 天禾股份 price=5.34(entry_open_2026-12-04) 免五: hands=9 shares=900 notional=4806.00 use_slot=96.12% idle=192.75(3.86% slot) buy_comm=1.20 sell_comm=1.20 explicit=4.90 explicit/slot=0.0980% explicit/notional=0.1020% impact_rt=2.11(0.0438% notional) total=7.01 total/slot=0.1402% total/notional=0.1458%
+2026-12-08 sz001234 泰慕士 price=19.96(signal_close_proxy_pending_entry) 不免五: hands=2 shares=200 notional=3992.00 use_slot=79.84% idle=1002.96(20.06% slot) buy_comm=5.00 sell_comm=5.00 explicit=12.08 explicit/slot=0.2415% explicit/notional=0.3025% impact_rt=1.60(0.0400% notional) total=13.67 total/slot=0.2734% total/notional=0.3425%
+2026-12-08 sz001234 泰慕士 price=19.96(signal_close_proxy_pending_entry) 免五: hands=2 shares=200 notional=3992.00 use_slot=79.84% idle=1006.96(20.14% slot) buy_comm=1.00 sell_comm=1.00 explicit=4.07 explicit/slot=0.0814% explicit/notional=0.1020% impact_rt=1.60(0.0400% notional) total=5.67 total/slot=0.1133% total/notional=0.1420%
+2026-12-08 sz002999 天禾股份 price=5.24(signal_close_proxy_pending_entry) 不免五: hands=9 shares=900 notional=4716.00 use_slot=94.32% idle=278.95(5.58% slot) buy_comm=5.00 sell_comm=5.00 explicit=12.45 explicit/slot=0.2490% explicit/notional=0.2640% impact_rt=2.05(0.0434% notional) total=14.50 total/slot=0.2900% total/notional=0.3075%
+2026-12-08 sz002999 天禾股份 price=5.24(signal_close_proxy_pending_entry) 免五: hands=9 shares=900 notional=4716.00 use_slot=94.32% idle=282.77(5.66% slot) buy_comm=1.18 sell_comm=1.18 explicit=4.81 explicit/slot=0.0962% explicit/notional=0.1020% impact_rt=2.05(0.0434% notional) total=6.86 total/slot=0.1372% total/notional=0.1454%
+
+-- capital=10000 slots=4 slot=2500.00 --
+2026-12-03 sz001234 泰慕士 price=20.23(entry_open_2026-12-04) 不免五: hands=1 shares=100 notional=2023.00 use_slot=80.92% idle=471.98(18.88% slot) buy_comm=5.00 sell_comm=5.00 explicit=11.05 explicit/slot=0.4421% explicit/notional=0.5463% impact_rt=0.58(0.0284% notional) total=11.63 total/slot=0.4651% total/notional=0.5748%
+2026-12-03 sz001234 泰慕士 price=20.23(entry_open_2026-12-04) 免五: hands=1 shares=100 notional=2023.00 use_slot=80.92% idle=476.47(19.06% slot) buy_comm=0.51 sell_comm=0.51 explicit=2.06 explicit/slot=0.0825% explicit/notional=0.1020% impact_rt=0.58(0.0284% notional) total=2.64 total/slot=0.1056% total/notional=0.1304%
+2026-12-03 sz002999 天禾股份 price=5.34(entry_open_2026-12-04) 不免五: hands=4 shares=400 notional=2136.00 use_slot=85.44% idle=358.98(14.36% slot) buy_comm=5.00 sell_comm=5.00 explicit=11.11 explicit/slot=0.4444% explicit/notional=0.5202% impact_rt=0.62(0.0292% notional) total=11.74 total/slot=0.4694% total/notional=0.5494%
+2026-12-03 sz002999 天禾股份 price=5.34(entry_open_2026-12-04) 免五: hands=4 shares=400 notional=2136.00 use_slot=85.44% idle=363.44(14.54% slot) buy_comm=0.53 sell_comm=0.53 explicit=2.18 explicit/slot=0.0871% explicit/notional=0.1020% impact_rt=0.62(0.0292% notional) total=2.80 total/slot=0.1121% total/notional=0.1312%
+2026-12-08 sz001234 泰慕士 price=19.96(signal_close_proxy_pending_entry) 不免五: hands=1 shares=100 notional=1996.00 use_slot=79.84% idle=498.98(19.96% slot) buy_comm=5.00 sell_comm=5.00 explicit=11.04 explicit/slot=0.4415% explicit/notional=0.5530% impact_rt=0.56(0.0283% notional) total=11.60 total/slot=0.4641% total/notional=0.5813%
+2026-12-08 sz001234 泰慕士 price=19.96(signal_close_proxy_pending_entry) 免五: hands=1 shares=100 notional=1996.00 use_slot=79.84% idle=503.48(20.14% slot) buy_comm=0.50 sell_comm=0.50 explicit=2.04 explicit/slot=0.0814% explicit/notional=0.1020% impact_rt=0.56(0.0283% notional) total=2.60 total/slot=0.1040% total/notional=0.1303%
+2026-12-08 sz002999 天禾股份 price=5.24(signal_close_proxy_pending_entry) 不免五: hands=4 shares=400 notional=2096.00 use_slot=83.84% idle=398.98(15.96% slot) buy_comm=5.00 sell_comm=5.00 explicit=11.09 explicit/slot=0.4436% explicit/notional=0.5291% impact_rt=0.61(0.0290% notional) total=11.70 total/slot=0.4679% total/notional=0.5581%
+2026-12-08 sz002999 天禾股份 price=5.24(signal_close_proxy_pending_entry) 免五: hands=4 shares=400 notional=2096.00 use_slot=83.84% idle=403.46(16.14% slot) buy_comm=0.52 sell_comm=0.52 explicit=2.14 explicit/slot=0.0855% explicit/notional=0.1020% impact_rt=0.61(0.0290% notional) total=2.74 total/slot=0.1098% total/notional=0.1310%
+
+-- capital=10000 slots=8 slot=1250.00 --
+2026-12-03 sz001234 泰慕士 price=20.23(entry_open_2026-12-04) 不免五: hands=0 INFEASIBLE_lot one_lot=2023.00 slot=1250.00 idle=1250.00(100.00% slot) cost=0.00
+2026-12-03 sz001234 泰慕士 price=20.23(entry_open_2026-12-04) 免五: hands=0 INFEASIBLE_lot one_lot=2023.00 slot=1250.00 idle=1250.00(100.00% slot) cost=0.00
+2026-12-03 sz002999 天禾股份 price=5.34(entry_open_2026-12-04) 不免五: hands=2 shares=200 notional=1068.00 use_slot=85.44% idle=176.99(14.16% slot) buy_comm=5.00 sell_comm=5.00 explicit=10.56 explicit/slot=0.8444% explicit/notional=0.9883% impact_rt=0.22(0.0207% notional) total=10.78 total/slot=0.8621% total/notional=1.0090%
+2026-12-03 sz002999 天禾股份 price=5.34(entry_open_2026-12-04) 免五: hands=2 shares=200 notional=1068.00 use_slot=85.44% idle=181.72(14.54% slot) buy_comm=0.27 sell_comm=0.27 explicit=1.09 explicit/slot=0.0871% explicit/notional=0.1020% impact_rt=0.22(0.0207% notional) total=1.31 total/slot=0.1048% total/notional=0.1227%
+2026-12-08 sz001234 泰慕士 price=19.96(signal_close_proxy_pending_entry) 不免五: hands=0 INFEASIBLE_lot one_lot=1996.00 slot=1250.00 idle=1250.00(100.00% slot) cost=0.00
+2026-12-08 sz001234 泰慕士 price=19.96(signal_close_proxy_pending_entry) 免五: hands=0 INFEASIBLE_lot one_lot=1996.00 slot=1250.00 idle=1250.00(100.00% slot) cost=0.00
+2026-12-08 sz002999 天禾股份 price=5.24(signal_close_proxy_pending_entry) 不免五: hands=2 shares=200 notional=1048.00 use_slot=83.84% idle=196.99(15.76% slot) buy_comm=5.00 sell_comm=5.00 explicit=10.54 explicit/slot=0.8436% explicit/notional=1.0062% impact_rt=0.21(0.0205% notional) total=10.76 total/slot=0.8608% total/notional=1.0267%
+2026-12-08 sz002999 天禾股份 price=5.24(signal_close_proxy_pending_entry) 免五: hands=2 shares=200 notional=1048.00 use_slot=83.84% idle=201.73(16.14% slot) buy_comm=0.26 sell_comm=0.26 explicit=1.07 explicit/slot=0.0855% explicit/notional=0.1020% impact_rt=0.21(0.0205% notional) total=1.28 total/slot=0.1027% total/notional=0.1225%
+
+-- capital=100000 slots=8 slot=12500.00 --
+2026-12-03 sz001234 泰慕士 price=20.23(entry_open_2026-12-04) 不免五: hands=6 shares=600 notional=12138.00 use_slot=97.10% idle=356.88(2.86% slot) buy_comm=5.00 sell_comm=5.00 explicit=16.31 explicit/slot=0.1305% explicit/notional=0.1344% impact_rt=8.46(0.0697% notional) total=24.77 total/slot=0.1982% total/notional=0.2041%
+2026-12-03 sz001234 泰慕士 price=20.23(entry_open_2026-12-04) 免五: hands=6 shares=600 notional=12138.00 use_slot=97.10% idle=358.84(2.87% slot) buy_comm=3.03 sell_comm=3.03 explicit=12.38 explicit/slot=0.0990% explicit/notional=0.1020% impact_rt=8.46(0.0697% notional) total=20.84 total/slot=0.1667% total/notional=0.1717%
+2026-12-03 sz002999 天禾股份 price=5.34(entry_open_2026-12-04) 不免五: hands=23 shares=2300 notional=12282.00 use_slot=98.26% idle=212.88(1.70% slot) buy_comm=5.00 sell_comm=5.00 explicit=16.39 explicit/slot=0.1311% explicit/notional=0.1334% impact_rt=8.61(0.0701% notional) total=25.00 total/slot=0.2000% total/notional=0.2035%
+2026-12-03 sz002999 天禾股份 price=5.34(entry_open_2026-12-04) 免五: hands=23 shares=2300 notional=12282.00 use_slot=98.26% idle=214.81(1.72% slot) buy_comm=3.07 sell_comm=3.07 explicit=12.53 explicit/slot=0.1002% explicit/notional=0.1020% impact_rt=8.61(0.0701% notional) total=21.14 total/slot=0.1691% total/notional=0.1721%
+2026-12-08 sz001234 泰慕士 price=19.96(signal_close_proxy_pending_entry) 不免五: hands=6 shares=600 notional=11976.00 use_slot=95.81% idle=518.88(4.15% slot) buy_comm=5.00 sell_comm=5.00 explicit=16.23 explicit/slot=0.1298% explicit/notional=0.1355% impact_rt=8.29(0.0692% notional) total=24.52 total/slot=0.1961% total/notional=0.2047%
+2026-12-08 sz001234 泰慕士 price=19.96(signal_close_proxy_pending_entry) 免五: hands=6 shares=600 notional=11976.00 use_slot=95.81% idle=520.89(4.17% slot) buy_comm=2.99 sell_comm=2.99 explicit=12.22 explicit/slot=0.0977% explicit/notional=0.1020% impact_rt=8.29(0.0692% notional) total=20.50 total/slot=0.1640% total/notional=0.1712%
+2026-12-08 sz002999 天禾股份 price=5.24(signal_close_proxy_pending_entry) 不免五: hands=23 shares=2300 notional=12052.00 use_slot=96.42% idle=442.88(3.54% slot) buy_comm=5.00 sell_comm=5.00 explicit=16.27 explicit/slot=0.1301% explicit/notional=0.1350% impact_rt=8.37(0.0694% notional) total=24.63 total/slot=0.1971% total/notional=0.2044%
+2026-12-08 sz002999 天禾股份 price=5.24(signal_close_proxy_pending_entry) 免五: hands=23 shares=2300 notional=12052.00 use_slot=96.42% idle=444.87(3.56% slot) buy_comm=3.01 sell_comm=3.01 explicit=12.29 explicit/slot=0.0983% explicit/notional=0.1020% impact_rt=8.37(0.0694% notional) total=20.66 total/slot=0.1653% total/notional=0.1714%
+
+== summary: 2026-12-03 real entry prices only, 不免五 (443 default ledger) ==
+struct | candidate | hands | use_slot% | idle% | explicit/slot% | total/slot% | total/notional% | vs 100k/8 total/slot(pp)
+10000/1slot | 泰慕士 20.23 | 4 | 80.92 | 19.03 | 0.1421 | 0.1881 | 0.2325 | -0.0100
+10000/1slot | 天禾股份 5.34 | 18 | 96.12 | 3.83 | 0.1500 | 0.2096 | 0.2180 | +0.0096
+10000/2slot | 泰慕士 20.23 | 2 | 80.92 | 18.98 | 0.2421 | 0.2746 | 0.3394 | +0.0765
+10000/2slot | 天禾股份 5.34 | 9 | 96.12 | 3.78 | 0.2500 | 0.2921 | 0.3039 | +0.0922
+10000/4slot | 泰慕士 20.23 | 1 | 80.92 | 18.88 | 0.4421 | 0.4651 | 0.5748 | +0.2669
+10000/4slot | 天禾股份 5.34 | 4 | 85.44 | 14.36 | 0.4444 | 0.4694 | 0.5494 | +0.2694
+10000/8slot | 泰慕士 20.23 | 0 INFEASIBLE | 0.00 | 100.00 | - | - | - | -
+10000/8slot | 天禾股份 5.34 | 2 | 85.44 | 14.16 | 0.8444 | 0.8621 | 1.0090 | +0.6621
+100000/8slot | 泰慕士 20.23 | 6 | 97.10 | 2.86 | 0.1305 | 0.1982 | 0.2041 | +0.0000
+100000/8slot | 天禾股份 5.34 | 23 | 98.26 | 1.70 | 0.1311 | 0.2000 | 0.2035 | +0.0000
+
+== flat-tier read-across (total/slot, 不免五, 12-03 prices; tiers are comparison only) ==
+10000/1slot slot=10000.00: 泰慕士=0.1881% 天禾股份=0.2096% | tiers 0.25%/0.5%/1%
+10000/2slot slot=5000.00: 泰慕士=0.2746% 天禾股份=0.2921% | tiers 0.25%/0.5%/1%
+10000/4slot slot=2500.00: 泰慕士=0.4651% 天禾股份=0.4694% | tiers 0.25%/0.5%/1%
+10000/8slot slot=1250.00: 泰慕士=INFEASIBLE 天禾股份=0.8621% | tiers 0.25%/0.5%/1%
+100000/8slot slot=12500.00: 泰慕士=0.1982% 天禾股份=0.2000% | tiers 0.25%/0.5%/1%
+closed_trades_424=0 returns=未核实; concentration/diversification effect=未核实 (not tested here)
