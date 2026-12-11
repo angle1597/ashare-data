@@ -1,0 +1,28 @@
+== COUNTS ==
+TODO numbered items=265 checked=238 unchecked=27 max_num=265
+checked research items (1-120,236+)=124 checked bookkeeping items (121-235)=114
+helper report.md fetched=246 research dirs scanned=132 dirs with parseable trial count=55
+explicit self-reported trial cells (per-dir max sum)=2366 excl 32_mc_perturb 500 perturbation draws=1866
+DEAD_ENDS falsified directions=48
+LESSONS predecessor param sets=~15000 falsified bullets=7 (incl 7 timing rules as one bullet)
+nominal total range: 15000 (predecessor only) .. 17366 (predecessor+helper explicit, overlap unknown/未核实)
+known undercount examples not in grid_sum: 10_cold_v2 rolling grid 648 cells, 26_deep 154 configs, 22_hold_grid 119 cells (TODO/DEAD_ENDS lines)
+
+== 62 INPUTS (245_random1000) ==
+weekly t=1.17 T=303 p=0.2422 SR_week=0.0672 SR_ann=0.485
+permutation p A=0.001 B=0.006 (conditional on 62 rule given)
+PSR (N=1, skew0/kurt3 assumed)=0.8786
+N at which Bonferroni kills perm p at 5%: A>50 B>8.3
+
+== DEFLATION BY N ==
+N | bonf_alpha | bonf_p_permA | bonf_p_permB | bonf_p_weekly | z_req_2sided | SR0_ann(expected max under null) | DSR
+1 | 5.00e-02 | 0.001 | 0.006 | 0.242 | 1.96 | 0.000 | 0.8786
+8 | 6.25e-03 | 0.008 | 0.048 | 1.000 | 2.73 | 0.604 | 0.3865
+50 | 1.00e-03 | 0.050 | 0.300 | 1.000 | 3.29 | 0.943 | 0.1347
+124 | 4.03e-04 | 0.124 | 0.744 | 1.000 | 3.54 | 1.079 | 0.0759
+1866 | 2.68e-05 | 1.000 | 1.000 | 1.000 | 4.20 | 1.420 | 0.0121
+2366 | 2.11e-05 | 1.000 | 1.000 | 1.000 | 4.25 | 1.447 | 0.0102
+15000 | 3.33e-06 | 1.000 | 1.000 | 1.000 | 4.65 | 1.640 | 0.0027
+17366 | 2.88e-06 | 1.000 | 1.000 | 1.000 | 4.68 | 1.654 | 0.0024
+
+CONCLUSION: weekly excess already insignificant at N=1 (t=1.17<1.96, p=0.2422); permutation p survives Bonferroni only if effective N<=50, but every counted layer exceeds that (research items 124, explicit cells 1866-2366, predecessor ~15000); DSR at any plausible N is far below 0.95. 62 evidence = conditional in-sample distinction, not selection-adjusted significance.
