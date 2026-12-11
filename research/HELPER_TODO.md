@@ -591,3 +591,29 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 469. 记录器v2+455合并模板定版：按464规则产出合并模板（459正账+COLD62事件层扩展、count_for_judge恒0）与自测，判别对齐442。交付 research/helper/469_ledger_merged/（report.md含P2固定表+run.py+output.txt）。
 470. 62代码序预注册落地模拟：465代码升序写入双账同日候选生成模拟（多候选合成日），市值序仍未核实不启用，收益未核实。交付 research/helper/470_cold_order_sim/（report.md含P2固定表+run.py+output.txt）。
 471. 124预演清单细化：12-13 dry-run三链路（候选生成/竞价快照/到期回填）检查表、失败记录模板与通过判据预置，不改规则、不提前执行。交付 research/helper/471_preopen_checklist/（report.md含P2固定表+run.py+output.txt）。
+
+472. 主板等权基线再验：用本仓数据重算主板等权2021-01～2026-11终值、逐年、最大回撤，三档成本，与K2(1.41–1.44倍)对照，作所有策略统一对照组。交付 research/helper/472_baseline_recheck/（report.md含P2固定表+run.py+output.txt）。
+473. R1池内分流参数邻域：对当前最优R1分流规则，持有期±3日、阈值±20%、周频/双周频全邻域网格，报告终值中位热力图与平滑度（非单点最优）。交付 research/helper/473_r1_neighborhood/（report.md含P2固定表+run.py+output.txt）。
+474. R1滑点压力测试：开盘买入加0.3/0.5/1.0%滑点叠加0.5%成本，终值中位与两段是否仍赚。交付 research/helper/474_r1_slippage/（report.md含P2固定表+run.py+output.txt）。
+475. R1资金容量：按成交额5%/10%参与率上限，估算1万/10万/100万账本可容纳槽数与冲击成本。交付 research/helper/475_r1_capacity/（report.md含P2固定表+run.py+output.txt）。
+476. R2公告窄口样本外滚动：按年滚动：前N年定参、下一年检验，输出每年样本外收益与t值。交付 research/helper/476_r2_rolling_oos/（report.md含P2固定表+run.py+output.txt）。
+477. R2公告类型拆分：按公告类型分层，各类样本数、均值、按周等权t，样本<30标未核实。交付 research/helper/477_r2_by_type/（report.md含P2固定表+run.py+output.txt）。
+478. 冷门池全历史回放：用冷门池定稿规则对2021-2026全历史逐周回放，含退市，三档成本，两段，对照组=主板等权。交付 research/helper/478_cold_full_replay/（report.md含P2固定表+run.py+output.txt）。
+479. 冷门池规则敏感性：价格门槛3/4/5元、市值分位、财报不亏口径替换，报告结论是否稳健。交付 research/helper/479_cold_rule_sens/（report.md含P2固定表+run.py+output.txt）。
+480. 涨停买不进现实度：对所有策略，用日内最高=收盘涨停近似排除封死票，核对成交限制是否过松或过严。交付 research/helper/480_limit_up_realism/（report.md含P2固定表+run.py+output.txt）。
+481. 跌停卖不出压力：持有期末遇跌停顺延的概率与尾部损失，对终值p10的影响。交付 research/helper/481_limit_down_exit/（report.md含P2固定表+run.py+output.txt）。
+482. 退市与ST幸存者偏差体检：核对数据集中退市股覆盖率、退市前60日收益处理，估算漏掉退市对终值的高估幅度。交付 research/helper/482_delist_bias/（report.md含P2固定表+run.py+output.txt）。
+483. 随机基准蒙特卡洛：同换手同持有期的随机选股1000次，给出策略终值在随机分布中的分位。交付 research/helper/483_random_baseline_mc/（report.md含P2固定表+run.py+output.txt）。
+484. 多重检验折扣：统计仓内已试策略总数，做Bonferroni/BH校正后仍显著的清单。交付 research/helper/484_multiple_testing/（report.md含P2固定表+run.py+output.txt）。
+485. 策略相关性矩阵：各候选策略周收益相关系数与组合后回撤，找真正互补者。交付 research/helper/485_corr_matrix/（report.md含P2固定表+run.py+output.txt）。
+486. 市场状态分层：按指数20日涨跌/波动率分牛熊震荡，各策略分状态收益与t值。交付 research/helper/486_regime_split/（report.md含P2固定表+run.py+output.txt）。
+487. 2024年9月极端行情专项：924行情前后策略表现单独拆，剔除该段后结论是否成立。交付 research/helper/487_sep2024_excl/（report.md含P2固定表+run.py+output.txt）。
+488. 换手与成本拆账：每策略年换手、成本占毛收益比，成本占比>50%标红。交付 research/helper/488_turnover_cost/（report.md含P2固定表+run.py+output.txt）。
+489. 信号衰减曲线：信号日后T+1到T+20逐日累计超额，找最优持有期并检查是否前视。交付 research/helper/489_signal_decay/（report.md含P2固定表+run.py+output.txt）。
+490. T+1开盘买入与收盘买入差：同信号用次日开盘/次日收盘/次日VWAP三种成交价，量化执行假设敏感度。交付 research/helper/490_entry_price_variants/（report.md含P2固定表+run.py+output.txt）。
+491. 数据泄漏审计：逐项策略脚本检查是否使用未来财报日/复权因子/行业分类，列出疑点与修复。交付 research/helper/491_leak_audit/（report.md含P2固定表+run.py+output.txt）。
+492. 复权口径一致性：前复权/后复权/不复权对收益与涨跌停判定的影响，核对除权日误判。交付 research/helper/492_adjust_check/（report.md含P2固定表+run.py+output.txt）。
+493. 报告数字复跑抽检：随机抽10份已✅报告，重跑run.py对比output.txt与report.md表头数字，不一致列清单。交付 research/helper/493_rerun_audit/（report.md含P2固定表+run.py+output.txt）。
+494. 正式过线清单总复核：汇总所有项，按扣0.5%终值中位≥2倍＋两段赚＋滚动样本外成立严格筛，给出唯一清单与反例。交付 research/helper/494_final_gate/（report.md含P2固定表+run.py+output.txt）。
+495. 纸面跟踪周报模板：把已定稿规则的纸面候选、到期、收益按周汇总模板，固定字段，不含买入指令。交付 research/helper/495_paper_weekly/（report.md含P2固定表+run.py+output.txt）。
+496. 未覆盖新方向提案：帮手自提3个此前未试且可用现有数据验证的方向，写清假设、验证方式、证伪条件，并各做最小验证。交付 research/helper/496_new_directions/（report.md含P2固定表+run.py+output.txt）。
