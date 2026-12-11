@@ -1,0 +1,90 @@
+CRITERION_PREDEFINED scarce: filled_median<15/yr; thin:15-24; normal:>=25 (2026 partial yr, same bar, flagged)
+MANIFEST /home/hatch/workspace/18w-work/data/cache_full5_v2.npz sha256=d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605 bytes=83061558
+MANIFEST /home/hatch/workspace/18w-work/bs_aligned_v2.npz sha256=9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf bytes=28960007
+MANIFEST nsim=5000 variant_nsim=1000 trials=1 main rule + 8 variants (diagnostic, no selection) seeds main=376001 randA=376002 randB=376003 yearly=376100+yr variant=376200+i
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446/3446 delisted_kept_in_panel=panel_as_given(退市后无价->顺延/无有效退出剔除,见PREP)
+WINDOW entry 2021-01-04..2026-11-27 (t<2026-11-30 as 359) trading_days=1430
+FUNNEL lu_prev=80600 no_lu_prev2=61470 main_valid_nonST_price3=58272 rp60_le05=13001 open_band_9697=247 signal_days=186
+PREP baseline: cand_entries=247 no_valid_exit=0 lot_f0=5
+PREP A: cand_entries=526043 no_valid_exit=0 lot_f0=6172
+PREP B: cand_entries=6743 no_valid_exit=0 lot_f0=149
+BENCH EW terminal=1.3380 mdd=-0.3055 weeks=303
+ARM baseline ntr med=150 p10=150 p90=150
+ARM baseline cost=0.25% FIN med=5.1443 p10=3.8545 p90=6.8538 share>1=1.0000 share>2=1.0000 MDDmed=-0.3050 MDDp10=-0.3697
+ARM baseline cost=0.5% FIN med=3.6482 p10=2.7281 p90=4.8598 share>1=1.0000 share>2=0.9982 MDDmed=-0.3320 MDDp10=-0.4026
+ARM baseline cost=1% FIN med=1.8273 p10=1.3658 p90=2.4367 share>1=0.9982 share>2=0.3424 MDDmed=-0.3913 MDDp10=-0.4755
+ARM A ntr med=152 p10=150 p90=154
+ARM A cost=0.25% FIN med=0.9037 p10=0.5327 p90=1.5267 share>1=0.4002 share>2=0.0264 MDDmed=-0.4064 MDDp10=-0.5814
+ARM A cost=0.5% FIN med=0.6351 p10=0.3733 p90=1.0706 share>1=0.1362 share>2=0.0026 MDDmed=-0.5175 MDDp10=-0.6822
+ARM A cost=1% FIN med=0.3119 p10=0.1829 p90=0.5281 share>1=0.0024 share>2=0.0000 MDDmed=-0.7256 MDDp10=-0.8300
+ARM B ntr med=150 p10=147 p90=152
+ARM B cost=0.25% FIN med=0.9512 p10=0.3947 p90=2.2448 share>1=0.4688 share>2=0.1312 MDDmed=-0.5353 MDDp10=-0.7310
+ARM B cost=0.5% FIN med=0.6725 p10=0.2779 p90=1.5868 share>1=0.2780 share>2=0.0526 MDDmed=-0.6069 MDDp10=-0.7900
+ARM B cost=1% FIN med=0.3348 p10=0.1376 p90=0.7924 share>1=0.0522 share>2=0.0040 MDDmed=-0.7499 MDDp10=-0.8821
+FILLED_WEEKS_TOTAL med=120 signal_weeks_total=121
+ANCHOR task_median~3.66 / 359-280 cited 3.7182@0.5%; this_run_baseline_med05=3.6482 (seed/draws differ)
+RANDOM A cost=0.5% W4med=3.6482 pctile=100.00 n_ge=0/5000
+RANDOM B cost=0.5% W4med=3.6482 pctile=99.46 n_ge=27/5000
+SEGMENT 2021-23 independent signal_days=81 signals=103 ntr_med=64 fin0.25% med=3.0350 p10=2.5950 p90=3.5358 fin0.5% med=2.6220 p10=2.2412 p90=3.0561 fin1% med=1.9556 p10=1.6703 p90=2.2800 MDDmed05=-0.1734
+SEGMENT 2021-23 randomA fin05 med=0.7571 p10=0.5312 p90=1.0858 W4med_pctile=100.0
+SEGMENT 2021-23 randomB fin05 med=0.7737 p10=0.4367 p90=1.3896 W4med_pctile=99.6
+SEGMENT 2024-26 independent signal_days=105 signals=144 ntr_med=86 fin0.25% med=1.7115 p10=1.3424 p90=2.1872 fin0.5% med=1.4039 p10=1.1003 p90=1.7948 fin1% med=0.9432 p10=0.7378 p90=1.2074 MDDmed05=-0.3311
+SEGMENT 2024-26 randomA fin05 med=0.8362 p10=0.5663 p90=1.2409 W4med_pctile=95.2
+SEGMENT 2024-26 randomB fin05 med=0.8515 p10=0.4574 p90=1.6008 W4med_pctile=84.0
+YEARLY_HEADER year signals signal_days signal_weeks filled_med filled_p10 filled_p90 filled_weeks_med | INDEP_restart fin025/05/1 med(p10,p90) MDDmed05 share>1_05 | CONTINUOUS factor05 med(p10,p90) | verdict
+YEARLY 2021 signals=27 signal_days=25 signal_weeks=20 filled_cont_med=21 p10=21 p90=21 filled_weeks_med=19 filled_indep_med=21 | INDEP fin0.25% med=1.4047 p10=1.3987 p90=1.6019 fin0.5% med=1.3394 p10=1.3336 p90=1.5273 fin1% med=1.2173 p10=1.2120 p90=1.3880 MDDmed05=-0.0884 share>1_05=1.000 | CONT factor05 med=1.3394 p10=1.3336 p90=1.5273 share>1=1.000 | verdict=THIN
+YEARLY 2021 randomB_cont_factor05 med=0.9508 W4contmed_pctile=92.9
+YEARLY 2022 signals=64 signal_days=45 signal_weeks=24 filled_cont_med=32 p10=32 p90=32 filled_weeks_med=24 filled_indep_med=32 | INDEP fin0.25% med=1.4089 p10=1.2553 p90=1.5759 fin0.5% med=1.3072 p10=1.1641 p90=1.4631 fin1% med=1.1246 p10=1.0006 p90=1.2598 MDDmed05=-0.1734 share>1_05=1.000 | CONT factor05 med=1.3053 p10=1.1561 p90=1.4637 share>1=1.000 | verdict=NORMAL
+YEARLY 2022 randomB_cont_factor05 med=0.9459 W4contmed_pctile=82.7
+YEARLY 2023 signals=12 signal_days=11 signal_weeks=11 filled_cont_med=11 p10=11 p90=11 filled_weeks_med=11 filled_indep_med=11 | INDEP fin0.25% med=1.5015 p10=1.3748 p90=1.5015 fin0.5% med=1.4666 p10=1.3429 p90=1.4666 fin1% med=1.3990 p10=1.2812 p90=1.3990 MDDmed05=-0.0087 share>1_05=1.000 | CONT factor05 med=1.3429 p10=1.3429 p90=1.4666 share>1=1.000 | verdict=SCARCE
+YEARLY 2023 randomB_cont_factor05 med=0.8507 W4contmed_pctile=98.2
+YEARLY 2024 signals=33 signal_days=27 signal_weeks=20 filled_cont_med=25 p10=25 p90=25 filled_weeks_med=20 filled_indep_med=25 | INDEP fin0.25% med=1.1351 p10=1.0713 p90=1.2984 fin0.5% med=1.0704 p10=1.0099 p90=1.2244 fin1% med=0.9513 p10=0.8972 p90=1.0885 MDDmed05=-0.1450 share>1_05=1.000 | CONT factor05 med=1.1454 p10=1.0099 p90=1.2244 share>1=1.000 | verdict=NORMAL
+YEARLY 2024 randomB_cont_factor05 med=0.9809 W4contmed_pctile=72.5
+YEARLY 2025 signals=26 signal_days=22 signal_weeks=14 filled_cont_med=17 p10=17 p90=17 filled_weeks_med=14 filled_indep_med=17 | INDEP fin0.25% med=1.4256 p10=1.3470 p90=1.4782 fin0.5% med=1.3716 p10=1.2958 p90=1.4222 fin1% med=1.2692 p10=1.1990 p90=1.3160 MDDmed05=-0.1821 share>1_05=1.000 | CONT factor05 med=1.3436 p10=1.2958 p90=1.4222 share>1=1.000 | verdict=THIN
+YEARLY 2025 randomB_cont_factor05 med=0.9721 W4contmed_pctile=91.5
+YEARLY 2026 (partial,entry<2026-11-30) signals=85 signal_days=56 signal_weeks=32 filled_cont_med=44 p10=44 p90=44 filled_weeks_med=32 filled_indep_med=44 | INDEP fin0.25% med=1.0156 p10=0.8151 p90=1.2680 fin0.5% med=0.9179 p10=0.7366 p90=1.1464 fin1% med=0.7498 p10=0.6010 p90=0.9378 MDDmed05=-0.3309 share>1_05=0.324 | CONT factor05 med=0.9183 p10=0.7323 p90=1.1430 share>1=0.312 | verdict=NORMAL
+YEARLY 2026 randomB_cont_factor05 med=0.9071 W4contmed_pctile=51.5
+SCARCITY scarce_years=[2023] thin_years=[2021, 2025] criterion=filled_cont_median<15
+CHECK prod_cont_year_factors_vs_full_term05 max_abs_log_diff=1.78e-15
+WEEKLY baseline vs EW weeks=303 per-draw t med=1.30 p10=0.94 p90=1.64 median_draw t=1.25 p=0.2120 mean_diff=0.00331
+WEEKLY A vs EW weeks=303 per-draw t med=-1.28 p10=-2.20 p90=-0.37 median_draw t=-1.40 p=0.1619 mean_diff=-0.00246
+WEEKLY B vs EW weeks=303 per-draw t med=-0.84 p10=-1.95 p90=0.21 median_draw t=-0.81 p=0.4160 mean_diff=-0.00227
+WEEKLY W4med_minus_randomAmed t=2.20 p=0.0286 mean_diff=0.00577
+WEEKLY W4med_minus_randomBmed t=1.90 p=0.0581 mean_diff=0.00558
+EVENT n=247 mean=0.0126 median=0.0067 win=0.547 t=3.06 net05_mean=0.0076
+BEST10 entry=2022-03-03 sym=sh603963 gross=+0.2600 net05=+0.2550 exit=2022-03-04
+BEST10 entry=2026-08-05 sym=sz001267 gross=+0.2531 net05=+0.2481 exit=2026-08-06
+BEST10 entry=2026-03-27 sym=sz002361 gross=+0.2479 net05=+0.2429 exit=2026-03-30
+BEST10 entry=2024-04-24 sym=sz002883 gross=+0.2076 net05=+0.2026 exit=2024-04-25
+BEST10 entry=2025-09-23 sym=sz002246 gross=+0.1627 net05=+0.1577 exit=2025-09-24
+BEST10 entry=2026-08-05 sym=sh600105 gross=+0.1627 net05=+0.1577 exit=2026-08-06
+BEST10 entry=2022-09-26 sym=sz002514 gross=+0.1561 net05=+0.1511 exit=2022-09-27
+BEST10 entry=2022-05-19 sym=sz002881 gross=+0.1526 net05=+0.1476 exit=2022-05-20
+BEST10 entry=2026-07-31 sym=sh603171 gross=+0.1520 net05=+0.1470 exit=2026-08-03
+BEST10 entry=2022-05-19 sym=sz002518 gross=+0.1494 net05=+0.1444 exit=2022-05-20
+WORST10 entry=2026-07-28 sym=sz002080 gross=-0.1276 net05=-0.1326 exit=2026-07-29
+WORST10 entry=2026-10-09 sym=sh603823 gross=-0.1218 net05=-0.1268 exit=2026-10-12
+WORST10 entry=2025-04-07 sym=sz003001 gross=-0.1205 net05=-0.1255 exit=2025-04-08
+WORST10 entry=2026-07-13 sym=sz002865 gross=-0.1174 net05=-0.1224 exit=2026-07-14
+WORST10 entry=2026-07-28 sym=sz002636 gross=-0.1167 net05=-0.1217 exit=2026-07-29
+WORST10 entry=2026-07-02 sym=sh603353 gross=-0.1148 net05=-0.1198 exit=2026-07-03
+WORST10 entry=2026-08-10 sym=sz001232 gross=-0.1147 net05=-0.1197 exit=2026-08-11
+WORST10 entry=2022-04-07 sym=sh600661 gross=-0.1146 net05=-0.1196 exit=2022-04-08
+WORST10 entry=2022-04-22 sym=sh603755 gross=-0.1084 net05=-0.1134 exit=2022-04-26
+WORST10 entry=2026-06-15 sym=sh603180 gross=-0.1070 net05=-0.1120 exit=2026-06-16
+EVENT_YEAR 2021 n=27 mean=+0.0231 median=+0.0192 win=0.556
+EVENT_YEAR 2022 n=64 mean=+0.0202 median=+0.0192 win=0.656
+EVENT_YEAR 2023 n=12 mean=+0.0369 median=+0.0448 win=0.833
+EVENT_YEAR 2024 n=33 mean=+0.0099 median=-0.0039 win=0.485
+EVENT_YEAR 2025 n=26 mean=+0.0133 median=+0.0050 win=0.538
+EVENT_YEAR 2026 n=85 mean=+0.0009 median=-0.0015 win=0.447
+VARIANT rp60<=0.3 signals=75 days=64 signals_by_year={2021: 9, 2022: 16, 2023: 3, 2024: 9, 2025: 4, 2026: 34} ntr_med=56 fin05 med=1.4142 p10=1.3201 p90=1.5141 MDDmed05=-0.3302
+VARIANT rp60<=0.7 signals=487 days=346 signals_by_year={2021: 49, 2022: 121, 2023: 26, 2024: 80, 2025: 70, 2026: 141} ntr_med=257 fin05 med=1.0641 p10=0.6565 p90=1.7172 MDDmed05=-0.6273
+VARIANT no_rp60 signals=1456 days=847 signals_by_year={2021: 213, 2022: 294, 2023: 158, 2024: 203, 2025: 272, 2026: 316} ntr_med=502 fin05 med=0.0068 p10=0.0028 p90=0.0159 MDDmed05=-0.9940
+VARIANT band0.95-0.97 signals=350 days=240 signals_by_year={2021: 47, 2022: 85, 2023: 13, 2024: 50, 2025: 39, 2026: 116} ntr_med=185 fin05 med=2.7918 p10=1.9791 p90=3.9423 MDDmed05=-0.5434
+VARIANT band0.96-0.98 signals=819 days=444 signals_by_year={2021: 101, 2022: 226, 2023: 62, 2024: 102, 2025: 86, 2026: 242} ntr_med=303 fin05 med=1.5722 p10=0.9260 p90=2.9741 MDDmed05=-0.5577
+VARIANT allow_prev2_LU signals=286 days=210 signals_by_year={2021: 31, 2022: 72, 2023: 12, 2024: 41, 2025: 31, 2026: 99} ntr_med=159 fin05 med=1.4313 p10=1.0398 p90=1.9385 MDDmed05=-0.5200
+VARIANT exit_en+2 signals=247 days=186 signals_by_year={2021: 27, 2022: 64, 2023: 12, 2024: 33, 2025: 26, 2026: 85} ntr_med=126 fin05 med=5.3712 p10=3.9712 p90=7.3135 MDDmed05=-0.4283
+VARIANT exit_en+3 signals=247 days=186 signals_by_year={2021: 27, 2022: 64, 2023: 12, 2024: 33, 2025: 26, 2026: 85} ntr_med=113 fin05 med=1.1723 p10=0.8245 p90=1.6733 MDDmed05=-0.6136
+RUNTIME_SEC 4.4
+NOTE rule chosen on full sample -> yearly/segment splits are NOT true rolling OOS; auction fill/slippage 未核实; 2026 partial; overlapping candidates same day not independent. Paper only.
