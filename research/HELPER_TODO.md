@@ -467,13 +467,13 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 356. 62 年度换手率与成本拆解（0.25/0.5/1%）下的净值衰减。交付 research/helper/356_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 05:11 年买入换手14.937倍，毛终值3.842被0.5%成本拖累对数0.4089至2.535，平衡往返成本1.626%早段仅0.891%（356_turnover_cost）。
 357. 62 候选数量随时间变化曲线，标出候选不足的区间及空仓表现。交付 research/helper/357_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 05:11 71月中28月候选不足、现金权重41.32%，不足月靠空仓避险（-20.00% vs等权-60.61%），候选曲线只解释仓位非超额（357_candidate_curve）。
 358. 62 候选股流动性：日均成交额分位与可成交金额估计（20万、100万）。交付 research/helper/358_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 05:11 候选amt20中位3.362e7元，20万参与率>1%占比0、100万>1%占比0.0397，容量与310一致、量纲尾部未核实（358_liquidity）。
-359. 随机基线扩展：对W4同候选数随机10000次，报W4终值分位。交付 research/helper/359_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-360. 置换检验扩展：W4各门置换p值与Holm校正。交付 research/helper/360_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-361. 337 完成后：退市覆盖缺失清单补齐后重算62终值。交付 research/helper/361_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-362. 335 完成后：滚动样本外逐年结果汇总表（62、W4、41）写入 research/helper/summary_oos.md。交付 research/helper/362_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-363. 62 当前最新一日候选名单（纸面，列名称、价格、是否涨停、最近财报是否亏损），交 research/helper/paper/。交付 research/helper/363_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-364. 纸面跟踪连续5个交易日回填：候选次日开盘实际可买性（涨停/停牌）统计。交付 research/helper/364_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-365. 所有已过 p<0.05 的结论汇总：做 Holm/BH 多重检验校正，列通过项清单到 research/helper/summary_multitest.md。交付 research/helper/365_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+359. 随机基线扩展：对W4同候选数随机10000次，报W4终值分位。交付 research/helper/359_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 05:17 W4终值中位3.6649在同候选数随机10000次A资格匹配100.00分位/B同低开带99.48分位，但2024-26 B分位仅84.54、2026年53.2、周t=1.26，未校正搜索维持观察（359_w4_random10000）。
+360. 置换检验扩展：W4各门置换p值与Holm校正。交付 research/helper/360_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 05:17 W4四门置换仅D低开带过Holm（p=0.0010/Holm0.0040），涨停前置Holm0.0660、rp60与t-2未涨停无边际证据，信息集中一道门无过线（360_w4_permutation）。
+361. 337 完成后：退市覆盖缺失清单补齐后重算62终值。交付 research/helper/361_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 05:17 2只零成交退市股本在宇宙内被多重拦截、五通道审计全零，补齐口径重算0.5%终值2.535与锚一致，退市缺口影响为零（361_delist_recalc）。
+362. 335 完成后：滚动样本外逐年结果汇总表（62、W4、41）写入 research/helper/summary_oos.md。交付 research/helper/362_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 05:17 三线无干净真样本外过线：62滚动重选1.484<固定1.974、W4伪OOS2.0488但2026衰减0.9913、41无真滚动OOS，汇总summary_oos.md维持观察（362_summary_oos）。
+363. 62 当前最新一日候选名单（纸面，列名称、价格、是否涨停、最近财报是否亏损），交 research/helper/paper/。交付 research/helper/363_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 05:17 最新信号日（数据至12-08）候选3只莱绅通灵/泰慕士/天禾股份均未封板、门开但入场日G4未核实，纸面名单推paper/（363_paper_candidates）。
+364. 纸面跟踪连续5个交易日回填：候选次日开盘实际可买性（涨停/停牌）统计。交付 research/helper/364_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 05:17 末5信号日3日门关0候选、2日计入3只次日全可买（停牌0/开盘涨停代理0），n=3无区分力、门开稀疏是实际约束（364_paper_fill5d）。
+365. 所有已过 p<0.05 的结论汇总：做 Holm/BH 多重检验校正，列通过项清单到 research/helper/summary_multitest.md。交付 research/helper/365_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 05:17 结论层抽13个p、p<0.05共7个，m=13 Holm存活5/BH6仅分母下限演示，按281分母N≥1866全灭，清单summary_multitest.md无升级（365_summary_multitest）。
 
 366. 62 门控（主板等权>20日线）开关对照：无门/10/20/60日线/120日线五档，终值与回撤。 交付 research/helper/366_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
 367. 62 随机抽票 vs 按r20分位排序取前8：抽票方式敏感性，30种子。 交付 research/helper/367_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
