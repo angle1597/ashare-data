@@ -376,11 +376,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 267. 62 持仓天数 5/10/15/20 邻域对比（固定其他参数，三档成本，两段）。交付 research/helper/267_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:18 补15日终值1.844，持有期呈10日2.535→15日1.844→20日2.387凹形非平坦平台，维持10日（267_hold_neighborhood）。
 268. 62 门控（主板等权20日线）换 10/20/60 日线邻域稳健性。交付 research/helper/268_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:18 门邻域10日终值3.043但回撤−30.1%且滚动反转，优势集中2022单年，不换门维持20日（268_gate_neighborhood）。
 269. 62 在不同市值分层（小/中/大）下的收益与回撤。交付 research/helper/269_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:18 市值三分位无单调梯度、两段排序翻转，不加市值过滤倾斜，238容量结论不变（269_size_tercile）。
-270. 62 按行业（申万一级）分层，剔除单一行业占比>30%的周，看结果是否依赖某行业。交付 research/helper/270_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-271. 62 加入「最近财报不亏」过滤前后对比，及对退市股命中的影响。交付 research/helper/271_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-272. 62 与 W4 信号组合：同日重叠比例、相关性、合并曲线（扣0.5%）。交付 research/helper/272_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-273. 62 的 2021 年近零收益原因拆解：门关天数、候选数、逐月。交付 research/helper/273_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-274. 62 空仓周占比与现金拖累：门关时持国债/货基假设的敏感性（只作假设，不编利率，用明确输入）。交付 research/helper/274_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+270. 62 按行业（申万一级）分层，剔除单一行业占比>30%的周，看结果是否依赖某行业。交付 research/helper/270_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:24 申万一级未核实，代理映射仅37%事件、收益主体在未映射63%，行业依赖既不能证实也不能排除，不加行业过滤（270_industry）。
+271. 62 加入「最近财报不亏」过滤前后对比，及对退市股命中的影响。交付 research/helper/271_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:24 财报过滤降退市命中（候选2.053%→1.402%）不降退市风险，困仓本就0，不能写防退市（271_fin_filter_delist）。
+272. 62 与 W4 信号组合：同日重叠比例、相关性、合并曲线（扣0.5%）。交付 research/helper/272_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:24 242组合复核通过3.348，逐年六年全正但2026近乎原地且路径最差，两腿定级不变（272_combo_recheck）。
+273. 62 的 2021 年近零收益原因拆解：门关天数、候选数、逐月。交付 research/helper/273_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:24 2021近零三因：面板预热假象压低约7.8pp、门关错时点、单笔边际≈成本，不据单年改规则（273_2021_decomp）。
+274. 62 空仓周占比与现金拖累：门关时持国债/货基假设的敏感性（只作假设，不编利率，用明确输入）。交付 research/helper/274_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:24 现金权重41.4%、整周全空22.1%，假设年化1%仅终值+2.49%，现金停放救不了选股证据弱（274_cash_drag）。
 275. W4 滚动样本外（逐年固定参数）与 62 同口径重报。交付 research/helper/275_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
 276. W4 开盘区间 [0.96,0.97] 邻域（0.95–0.98 网格）平台性检查。交付 research/helper/276_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
 277. W4 容量与买入可成交性：低开买入的成交量占比上限。交付 research/helper/277_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
