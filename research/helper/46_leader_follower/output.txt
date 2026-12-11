@@ -1,0 +1,170 @@
+DATA v2 T=1500 N=3446 2020-09-28..2026-12-08
+WINDOW signal 2021-01-04..2026-11-30 1431 trading days; entry=T+1 open, exit=entry+5 close
+INDUSTRY Sina static snapshot boards=48 members_total=2843 covered_in_v2=2261/3446 covered_of_all_syms=2261/3446 NOTE not PIT, survivorship bias, delisted mostly unmapped (unverified PIT)
+SEAL_ORDER minute/seal-time data: NOT available locally (unverified); daily proxy used, see docstring
+FUNNEL primary {'lu_first_elig': 53562, 'industry_mapped': 33109, 'ind_day_ge_min': 8904, 'entry_buyable': 7913, 'entry_unbuyable_open_lu': 980, 'entry_not_traded_or_st': 11, 'exit_ok': 7913}
+EVENTS total_rows=8893 buyable=7913 unbuyable=980 ind_days=1593
+UNBUYABLE rank1: signals=1592 unbuyable_open_lu=268 rate=0.1683 gap_median_buyable=0.0177
+UNBUYABLE rank2_3: signals=3179 unbuyable_open_lu=268 rate=0.0843 gap_median_buyable=0.0122
+UNBUYABLE rank4plus: signals=4122 unbuyable_open_lu=444 rate=0.1077 gap_median_buyable=0.0108
+EVENT primary_low_ge4 rank1: {'n': 1324, 'weeks': 269, 'gross_mean': -0.0113, 'net05': -0.0163, 'median': -0.0235, 'win_net05': 0.3807, 'h1_net05': -0.0097, 'h3_net05': -0.0133, 'h10_net05': -0.0183, 'excess_vs_bench': -0.0159, 'seg21_23_net05': -0.0209, 'seg24_26_net05': -0.0121, 'wk_t_net05': -5.7, 'gap_med': 0.0177}
+EVENT primary_low_ge4 rank2_3: {'n': 2911, 'weeks': 275, 'gross_mean': -0.007, 'net05': -0.012, 'median': -0.0198, 'win_net05': 0.393, 'h1_net05': -0.0061, 'h3_net05': -0.0073, 'h10_net05': -0.0156, 'excess_vs_bench': -0.0121, 'seg21_23_net05': -0.0146, 'seg24_26_net05': -0.0097, 'wk_t_net05': -4.27, 'gap_med': 0.0122}
+EVENT primary_low_ge4 rank4plus: {'n': 3678, 'weeks': 274, 'gross_mean': -0.0088, 'net05': -0.0138, 'median': -0.0218, 'win_net05': 0.3951, 'h1_net05': -0.008, 'h3_net05': -0.0089, 'h10_net05': -0.0188, 'excess_vs_bench': -0.0166, 'seg21_23_net05': -0.0182, 'seg24_26_net05': -0.0103, 'wk_t_net05': -5.7, 'gap_med': 0.0108}
+EVENT_DIFF primary_low_ge4 rank1-rank4plus: weeks=267 mean_diff=-0.0023 t=-0.57 p=0.5707
+EVENT_DIFF primary_low_ge4 rank2_3-rank4plus: weeks=273 mean_diff=0.0063 t=1.69 p=0.0926
+EVENT_DIFF primary_low_ge4 rank1-rank2_3: weeks=268 mean_diff=-0.0093 t=-2.35 p=0.0196
+EVENT_YEARLY net05 primary_low_ge4 rank1: {2021: -0.0135, 2022: -0.0225, 2023: -0.0345, 2024: -0.0073, 2025: -0.0153, 2026: -0.0135}
+EVENT_YEARLY net05 primary_low_ge4 rank2_3: {2021: -0.0097, 2022: -0.017, 2023: -0.0189, 2024: -0.0054, 2025: -0.0081, 2026: -0.0146}
+EVENT_YEARLY net05 primary_low_ge4 rank4plus: {2021: -0.0181, 2022: -0.0177, 2023: -0.0213, 2024: 0.0071, 2025: -0.015, 2026: -0.0233}
+BENCH main EW close-close fin={'fin': 1.346, 'mdd': -0.308}
+PORT random_elig 0.25/0.5/1: [{'med': 0.761, 'p10': 0.465, 'p90': 1.447, 'mdd_med': -0.582, 'ntr': 1368}, {'med': 0.384, 'p10': 0.234, 'p90': 0.734, 'mdd_med': -0.724, 'ntr': 1368}, {'med': 0.097, 'p10': 0.059, 'p90': 0.203, 'mdd_med': -0.917, 'ntr': 1368}]
+PORT rank1: {'cost0': {'med': 0.042, 'p10': 0.03, 'p90': 0.056, 'mdd_med': -0.962, 'ntr': 878}, 'cost1': {'med': 0.028, 'p10': 0.02, 'p90': 0.038, 'mdd_med': -0.974, 'ntr': 878}, 'cost2': {'med': 0.012, 'p10': 0.008, 'p90': 0.017, 'mdd_med': -0.989, 'ntr': 878}, 'yearly_0.5': {2021: (-0.537, -0.576), 2022: (-0.592, -0.655), 2023: (-0.29, -0.318), 2024: (-0.374, -0.503), 2025: (-0.304, -0.43), 2026: (-0.493, -0.664)}, 'wk_vs_bench': {'n_weeks': 303, 'mean_wk_excess': -0.0132, 't': -4.96, 'p': 0.0}, 'wk_vs_random': {'n_weeks': 303, 'mean_wk_excess': -0.0087, 't': -2.97, 'p': 0.0032}, '2021-23': {'med': 0.13, 'p10': 0.111, 'p90': 0.17, 'mdd_med': -0.872, 'ntr': 416}, '2024-26': {'med': 0.152, 'p10': 0.12, 'p90': 0.196, 'mdd_med': -0.852, 'ntr': 460}, 'breakeven_cost': None, 'breakeven_scan_med': [0.062, 0.053, 0.045, 0.038, 0.033, 0.028, 0.023, 0.02, 0.017, 0.014, 0.012, 0.01, 0.009, 0.007, 0.006, 0.005, 0.004, 0.004, 0.003, 0.003, 0.002], 'capacity_100000': {'med': 0.028, 'p10': 0.02, 'p90': 0.038, 'mdd_med': -0.974, 'ntr': 878}, 'capacity_500000': {'med': 0.028, 'p10': 0.02, 'p90': 0.038, 'mdd_med': -0.974, 'ntr': 878}, 'capacity_2000000': {'med': 0.028, 'p10': 0.02, 'p90': 0.038, 'mdd_med': -0.974, 'ntr': 878}, 'conc_top3': {'2025-08': 0.2326, '2024-10': 0.2238, '2026-05': 0.1959}, 'conc_share_log': -0.1818, 'pos_months': '22/71'}
+PORT rank2_3: {'cost0': {'med': 0.043, 'p10': 0.029, 'p90': 0.077, 'mdd_med': -0.958, 'ntr': 1068}, 'cost1': {'med': 0.025, 'p10': 0.017, 'p90': 0.044, 'mdd_med': -0.976, 'ntr': 1068}, 'cost2': {'med': 0.008, 'p10': 0.006, 'p90': 0.015, 'mdd_med': -0.992, 'ntr': 1068}, 'yearly_0.5': {2021: (-0.457, -0.542), 2022: (-0.689, -0.77), 2023: (-0.449, -0.498), 2024: (-0.328, -0.445), 2025: (-0.03, -0.357), 2026: (-0.61, -0.697)}, 'wk_vs_bench': {'n_weeks': 303, 'mean_wk_excess': -0.0136, 't': -4.81, 'p': 0.0}, 'wk_vs_random': {'n_weeks': 303, 'mean_wk_excess': -0.009, 't': -2.94, 'p': 0.0036}, '2021-23': {'med': 0.104, 'p10': 0.076, 'p90': 0.163, 'mdd_med': -0.901, 'ntr': 506}, '2024-26': {'med': 0.291, 'p10': 0.18, 'p90': 0.461, 'mdd_med': -0.743, 'ntr': 560}, 'breakeven_cost': None, 'breakeven_scan_med': [0.075, 0.06, 0.048, 0.039, 0.031, 0.025, 0.02, 0.016, 0.013, 0.01, 0.008, 0.007, 0.005, 0.004, 0.003, 0.003, 0.002, 0.002, 0.001, 0.001, 0.001], 'capacity_100000': {'med': 0.025, 'p10': 0.017, 'p90': 0.044, 'mdd_med': -0.976, 'ntr': 1068}, 'capacity_500000': {'med': 0.025, 'p10': 0.017, 'p90': 0.044, 'mdd_med': -0.976, 'ntr': 1068}, 'capacity_2000000': {'med': 0.025, 'p10': 0.017, 'p90': 0.044, 'mdd_med': -0.976, 'ntr': 1068}, 'conc_top3': {'2025-05': 0.366, '2024-10': 0.2294, '2025-02': 0.1529}, 'conc_share_log': -0.2026, 'pos_months': '25/71'}
+PORT rank4plus: {'cost0': {'med': 0.032, 'p10': 0.019, 'p90': 0.091, 'mdd_med': -0.974, 'ntr': 1016}, 'cost1': {'med': 0.019, 'p10': 0.011, 'p90': 0.051, 'mdd_med': -0.983, 'ntr': 1016}, 'cost2': {'med': 0.006, 'p10': 0.004, 'p90': 0.018, 'mdd_med': -0.995, 'ntr': 1016}, 'yearly_0.5': {2021: (-0.306, -0.437), 2022: (-0.638, -0.779), 2023: (-0.48, -0.562), 2024: (-0.56, -0.652), 2025: (-0.326, -0.572), 2026: (-0.515, -0.648)}, 'wk_vs_bench': {'n_weeks': 303, 'mean_wk_excess': -0.0145, 't': -4.15, 'p': 0.0}, 'wk_vs_random': {'n_weeks': 303, 'mean_wk_excess': -0.01, 't': -2.76, 'p': 0.0062}, '2021-23': {'med': 0.14, 'p10': 0.069, 'p90': 0.243, 'mdd_med': -0.875, 'ntr': 478}, '2024-26': {'med': 0.202, 'p10': 0.09, 'p90': 0.314, 'mdd_med': -0.829, 'ntr': 535}, 'breakeven_cost': None, 'breakeven_scan_med': [0.056, 0.045, 0.036, 0.029, 0.023, 0.019, 0.015, 0.012, 0.01, 0.008, 0.006, 0.005, 0.004, 0.003, 0.003, 0.002, 0.002, 0.001, 0.001, 0.001, 0.001], 'capacity_100000': {'med': 0.019, 'p10': 0.011, 'p90': 0.051, 'mdd_med': -0.983, 'ntr': 1016}, 'capacity_500000': {'med': 0.019, 'p10': 0.011, 'p90': 0.051, 'mdd_med': -0.983, 'ntr': 1016}, 'capacity_2000000': {'med': 0.019, 'p10': 0.011, 'p90': 0.051, 'mdd_med': -0.983, 'ntr': 1016}, 'conc_top3': {'2025-02': 0.2336, '2022-05': 0.18, '2026-06': 0.1792}, 'conc_share_log': -0.1489, 'pos_months': '22/71'}
+TRADES seed0 rank1 n=878 net05_mean=-0.0188
+BEST5 rank1
+  grp     code  name      entry       exit  net05
+rank1 sh600488  津药药业 2026-03-30 2026-04-07 0.7664
+rank1 sz002093  国脉科技 2022-10-11 2022-10-18 0.7030
+rank1 sz002349  精华制药 2021-12-27 2022-01-04 0.7020
+rank1 sz002514 *ST宝馨 2022-06-24 2022-07-01 0.5228
+rank1 sh600353  旭光电子 2026-06-12 2026-06-22 0.4856
+WORST5 rank1
+  grp     code name      entry       exit   net05
+rank1 sz000608 阳光股份 2024-01-29 2024-02-06 -0.4204
+rank1 sz000021  深科技 2026-07-10 2026-07-21 -0.3595
+rank1 sz000715 中兴商业 2022-04-27 2022-05-09 -0.3093
+rank1 sh600310 广西能源 2026-06-04 2026-06-11 -0.3040
+rank1 sz002361 神剑股份 2026-01-15 2026-01-22 -0.2907
+TRADES seed0 rank2_3 n=1068 net05_mean=-0.0141
+BEST5 rank2_3
+    grp     code name      entry       exit  net05
+rank2_3 sz002703 浙江世宝 2022-06-14 2022-06-21 0.7813
+rank2_3 sz002199 东晶电子 2024-06-13 2024-06-20 0.7784
+rank2_3 sh600693 东百集团 2024-12-26 2025-01-03 0.7744
+rank2_3 sz002040  南京港 2025-05-14 2025-05-21 0.6363
+rank2_3 sh603017 中衡设计 2024-04-18 2024-04-25 0.6290
+WORST5 rank2_3
+    grp     code  name      entry       exit   net05
+rank2_3 sz002579  中京电子 2026-07-10 2026-07-21 -0.3672
+rank2_3 sz002750   龙津退 2022-01-21 2022-01-28 -0.3330
+rank2_3 sz002550  千红制药 2022-01-21 2022-01-28 -0.3114
+rank2_3 sh601678  滨化股份 2026-07-03 2026-07-10 -0.3031
+rank2_3 sh600965 *ST福成 2022-04-19 2022-04-26 -0.2955
+TRADES seed0 rank4plus n=1016 net05_mean=-0.0197
+BEST5 rank4plus
+      grp     code  name      entry       exit  net05
+rank4plus sz000678  襄阳轴承 2022-07-25 2022-08-01 0.7072
+rank4plus sz000736  中交发展 2022-03-28 2022-04-06 0.7060
+rank4plus sh600410  华胜天成 2025-08-12 2025-08-19 0.6495
+rank4plus sz002688  金河生物 2025-04-02 2025-04-10 0.6328
+rank4plus sz000838 *ST发展 2021-12-13 2021-12-20 0.5625
+WORST5 rank4plus
+      grp     code  name      entry       exit   net05
+rank4plus sh603005  晶方科技 2026-07-10 2026-07-20 -0.3979
+rank4plus sz002370  亚太药业 2022-01-21 2022-01-28 -0.3850
+rank4plus sh600206  有研新材 2026-07-10 2026-07-17 -0.3623
+rank4plus sz000671 ST阳光城 2022-04-01 2022-04-13 -0.3512
+rank4plus sh600657  信达地产 2022-04-06 2022-04-13 -0.3306
+REGIME rank1 bench_month>2%: months=31 strat_mean=-0.0133 bench_mean=0.0568 excess=-0.0701
+REGIME rank1 bench_month_-2..2%: months=18 strat_mean=-0.0828 bench_mean=-0.0018 excess=-0.0810
+REGIME rank1 bench_month<-2%: months=22 strat_mean=-0.0767 bench_mean=-0.0593 excess=-0.0173
+--- VARIANT proxy=open funnel_buyable=7913
+EVENT proxy_open rank1: {'n': 1329, 'weeks': 267, 'gross_mean': -0.0168, 'net05': -0.0218, 'median': -0.0264, 'win_net05': 0.3695, 'h1_net05': -0.0138, 'h3_net05': -0.0173, 'h10_net05': -0.0241, 'excess_vs_bench': nan, 'seg21_23_net05': -0.0271, 'seg24_26_net05': -0.017, 'wk_t_net05': -6.78, 'gap_med': 0.0149}
+EVENT proxy_open rank2_3: {'n': 2908, 'weeks': 276, 'gross_mean': -0.0056, 'net05': -0.0106, 'median': -0.0198, 'win_net05': 0.3906, 'h1_net05': -0.0047, 'h3_net05': -0.006, 'h10_net05': -0.0129, 'excess_vs_bench': nan, 'seg21_23_net05': -0.0138, 'seg24_26_net05': -0.0079, 'wk_t_net05': -3.85, 'gap_med': 0.012}
+EVENT proxy_open rank4plus: {'n': 3676, 'weeks': 274, 'gross_mean': -0.0078, 'net05': -0.0128, 'median': -0.0208, 'win_net05': 0.401, 'h1_net05': -0.0076, 'h3_net05': -0.0085, 'h10_net05': -0.0188, 'excess_vs_bench': nan, 'seg21_23_net05': -0.0165, 'seg24_26_net05': -0.01, 'wk_t_net05': -5.79, 'gap_med': 0.0115}
+EVENT_DIFF proxy_open rank1-rank4plus: weeks=265 mean_diff=-0.0087 t=-2.03 p=0.0431
+EVENT_DIFF proxy_open rank2_3-rank4plus: weeks=274 mean_diff=0.0071 t=1.91 p=0.0577
+EVENT_DIFF proxy_open rank1-rank2_3: weeks=267 mean_diff=-0.0166 t=-4.07 p=0.0001
+EVENT_YEARLY net05 proxy_open rank1: {2021: -0.0243, 2022: -0.0247, 2023: -0.0434, 2024: -0.0114, 2025: -0.0226, 2026: -0.017}
+EVENT_YEARLY net05 proxy_open rank2_3: {2021: -0.007, 2022: -0.0185, 2023: -0.015, 2024: -0.0004, 2025: -0.01, 2026: -0.0128}
+EVENT_YEARLY net05 proxy_open rank4plus: {2021: -0.0162, 2022: -0.0157, 2023: -0.021, 2024: 0.0048, 2025: -0.0106, 2026: -0.0234}
+VARIANT_PORT proxy=open rank1: {'med': 0.012, 'p10': 0.008, 'p90': 0.024, 'mdd_med': -0.989, 'ntr': 873}
+VARIANT_PORT proxy=open rank4plus: {'med': 0.022, 'p10': 0.009, 'p90': 0.077, 'mdd_med': -0.982, 'ntr': 1019}
+--- VARIANT proxy=amount funnel_buyable=7913
+EVENT proxy_amount rank1: {'n': 1501, 'weeks': 276, 'gross_mean': -0.0132, 'net05': -0.0182, 'median': -0.0252, 'win_net05': 0.3924, 'h1_net05': -0.0082, 'h3_net05': -0.0117, 'h10_net05': -0.0241, 'excess_vs_bench': nan, 'seg21_23_net05': -0.0269, 'seg24_26_net05': -0.0106, 'wk_t_net05': -4.7, 'gap_med': 0.0085}
+EVENT proxy_amount rank2_3: {'n': 2957, 'weeks': 276, 'gross_mean': -0.0085, 'net05': -0.0135, 'median': -0.0214, 'win_net05': 0.3896, 'h1_net05': -0.0061, 'h3_net05': -0.0085, 'h10_net05': -0.0196, 'excess_vs_bench': nan, 'seg21_23_net05': -0.0159, 'seg24_26_net05': -0.0115, 'wk_t_net05': -5.55, 'gap_med': 0.0103}
+EVENT proxy_amount rank4plus: {'n': 3455, 'weeks': 270, 'gross_mean': -0.0065, 'net05': -0.0115, 'median': -0.0197, 'win_net05': 0.3936, 'h1_net05': -0.0086, 'h3_net05': -0.0084, 'h10_net05': -0.0129, 'excess_vs_bench': nan, 'seg21_23_net05': -0.0143, 'seg24_26_net05': -0.0093, 'wk_t_net05': -3.51, 'gap_med': 0.0152}
+EVENT_DIFF proxy_amount rank1-rank4plus: weeks=270 mean_diff=-0.0061 t=-1.07 p=0.2838
+EVENT_DIFF proxy_amount rank2_3-rank4plus: weeks=270 mean_diff=-0.0036 t=-0.70 p=0.4829
+EVENT_DIFF proxy_amount rank1-rank2_3: weeks=276 mean_diff=-0.0010 t=-0.25 p=0.8024
+EVENT_YEARLY net05 proxy_amount rank1: {2021: -0.0174, 2022: -0.0342, 2023: -0.0255, 2024: -0.0047, 2025: -0.0101, 2026: -0.0162}
+EVENT_YEARLY net05 proxy_amount rank2_3: {2021: -0.0097, 2022: -0.0178, 2023: -0.0257, 2024: -0.0069, 2025: -0.0094, 2026: -0.0173}
+EVENT_YEARLY net05 proxy_amount rank4plus: {2021: -0.0166, 2022: -0.0118, 2023: -0.0184, 2024: 0.0084, 2025: -0.0165, 2026: -0.0205}
+VARIANT_PORT proxy=amount rank1: {'med': 0.018, 'p10': 0.012, 'p90': 0.026, 'mdd_med': -0.984, 'ntr': 923}
+VARIANT_PORT proxy=amount rank4plus: {'med': 0.016, 'p10': 0.009, 'p90': 0.034, 'mdd_med': -0.985, 'ntr': 1007}
+--- VARIANT proxy=random funnel_buyable=7913
+EVENT proxy_random rank1: {'n': 1432, 'weeks': 269, 'gross_mean': -0.0104, 'net05': -0.0154, 'median': -0.0234, 'win_net05': 0.3855, 'h1_net05': -0.0073, 'h3_net05': -0.0104, 'h10_net05': -0.0233, 'excess_vs_bench': nan, 'seg21_23_net05': -0.0184, 'seg24_26_net05': -0.0128, 'wk_t_net05': -4.93, 'gap_med': 0.0108}
+EVENT proxy_random rank2_3: {'n': 2911, 'weeks': 275, 'gross_mean': -0.007, 'net05': -0.012, 'median': -0.0208, 'win_net05': 0.3902, 'h1_net05': -0.0076, 'h3_net05': -0.0091, 'h10_net05': -0.0161, 'excess_vs_bench': nan, 'seg21_23_net05': -0.0155, 'seg24_26_net05': -0.0089, 'wk_t_net05': -4.17, 'gap_med': 0.0116}
+EVENT proxy_random rank4plus: {'n': 3570, 'weeks': 275, 'gross_mean': -0.009, 'net05': -0.014, 'median': -0.0208, 'win_net05': 0.3958, 'h1_net05': -0.0077, 'h3_net05': -0.0085, 'h10_net05': -0.0164, 'excess_vs_bench': nan, 'seg21_23_net05': -0.0185, 'seg24_26_net05': -0.0105, 'wk_t_net05': -6.25, 'gap_med': 0.0133}
+EVENT_DIFF proxy_random rank1-rank4plus: weeks=268 mean_diff=0.0001 t=0.02 p=0.9816
+EVENT_DIFF proxy_random rank2_3-rank4plus: weeks=274 mean_diff=0.0049 t=1.32 p=0.1865
+EVENT_DIFF proxy_random rank1-rank2_3: weeks=268 mean_diff=-0.0063 t=-1.44 p=0.1525
+EVENT_YEARLY net05 proxy_random rank1: {2021: -0.0129, 2022: -0.0202, 2023: -0.0264, 2024: -0.0011, 2025: -0.0167, 2026: -0.0194}
+EVENT_YEARLY net05 proxy_random rank2_3: {2021: -0.0108, 2022: -0.0169, 2023: -0.0228, 2024: -0.0011, 2025: -0.0126, 2026: -0.0128}
+EVENT_YEARLY net05 proxy_random rank4plus: {2021: -0.0174, 2022: -0.0186, 2023: -0.0212, 2024: 0.0024, 2025: -0.0104, 2026: -0.0226}
+VARIANT_PORT proxy=random rank1: {'med': 0.026, 'p10': 0.019, 'p90': 0.037, 'mdd_med': -0.975, 'ntr': 909}
+VARIANT_PORT proxy=random rank4plus: {'med': 0.01, 'p10': 0.007, 'p90': 0.021, 'mdd_med': -0.99, 'ntr': 1012}
+--- VARIANT min_count=2 buyable=19194
+EVENT min2 rank1: {'n': 6126, 'weeks': 288, 'gross_mean': -0.0079, 'net05': -0.0129, 'median': -0.0198, 'win_net05': 0.3906, 'h1_net05': -0.0086, 'h3_net05': -0.0102, 'h10_net05': -0.0151, 'excess_vs_bench': nan, 'seg21_23_net05': -0.0115, 'seg24_26_net05': -0.014, 'wk_t_net05': -6.01, 'gap_med': 0.0115}
+EVENT min2 rank2_3: {'n': 9390, 'weeks': 288, 'gross_mean': -0.0085, 'net05': -0.0135, 'median': -0.0214, 'win_net05': 0.3868, 'h1_net05': -0.0067, 'h3_net05': -0.0096, 'h10_net05': -0.0192, 'excess_vs_bench': nan, 'seg21_23_net05': -0.0133, 'seg24_26_net05': -0.0137, 'wk_t_net05': -6.64, 'gap_med': 0.0092}
+EVENT min2 rank4plus: {'n': 3678, 'weeks': 274, 'gross_mean': -0.0088, 'net05': -0.0138, 'median': -0.0218, 'win_net05': 0.3951, 'h1_net05': -0.008, 'h3_net05': -0.0089, 'h10_net05': -0.0188, 'excess_vs_bench': nan, 'seg21_23_net05': -0.0182, 'seg24_26_net05': -0.0103, 'wk_t_net05': -5.7, 'gap_med': 0.0108}
+EVENT_DIFF min2 rank1-rank4plus: weeks=274 mean_diff=0.0073 t=2.05 p=0.0411
+EVENT_DIFF min2 rank2_3-rank4plus: weeks=274 mean_diff=0.0053 t=1.61 p=0.1081
+EVENT_DIFF min2 rank1-rank2_3: weeks=288 mean_diff=0.0018 t=0.93 p=0.3511
+EVENT_YEARLY net05 min2 rank1: {2021: -0.002, 2022: -0.0161, 2023: -0.0187, 2024: -0.0112, 2025: -0.012, 2026: -0.0184}
+EVENT_YEARLY net05 min2 rank2_3: {2021: -0.0016, 2022: -0.0192, 2023: -0.023, 2024: -0.0089, 2025: -0.0106, 2026: -0.0206}
+EVENT_YEARLY net05 min2 rank4plus: {2021: -0.0181, 2022: -0.0177, 2023: -0.0213, 2024: 0.0071, 2025: -0.015, 2026: -0.0233}
+--- VARIANT min_count=1 buyable=30382
+EVENT min1 rank1: {'n': 17314, 'weeks': 288, 'gross_mean': -0.0102, 'net05': -0.0152, 'median': -0.0222, 'win_net05': 0.376, 'h1_net05': -0.0091, 'h3_net05': -0.012, 'h10_net05': -0.0186, 'excess_vs_bench': nan, 'seg21_23_net05': -0.0141, 'seg24_26_net05': -0.0163, 'wk_t_net05': -7.16, 'gap_med': 0.0084}
+EVENT min1 rank2_3: {'n': 9390, 'weeks': 288, 'gross_mean': -0.0085, 'net05': -0.0135, 'median': -0.0214, 'win_net05': 0.3868, 'h1_net05': -0.0067, 'h3_net05': -0.0096, 'h10_net05': -0.0192, 'excess_vs_bench': nan, 'seg21_23_net05': -0.0133, 'seg24_26_net05': -0.0137, 'wk_t_net05': -6.64, 'gap_med': 0.0092}
+EVENT min1 rank4plus: {'n': 3678, 'weeks': 274, 'gross_mean': -0.0088, 'net05': -0.0138, 'median': -0.0218, 'win_net05': 0.3951, 'h1_net05': -0.008, 'h3_net05': -0.0089, 'h10_net05': -0.0188, 'excess_vs_bench': nan, 'seg21_23_net05': -0.0182, 'seg24_26_net05': -0.0103, 'wk_t_net05': -5.7, 'gap_med': 0.0108}
+EVENT_DIFF min1 rank1-rank4plus: weeks=274 mean_diff=0.0070 t=2.12 p=0.0351
+EVENT_DIFF min1 rank2_3-rank4plus: weeks=274 mean_diff=0.0053 t=1.61 p=0.1081
+EVENT_DIFF min1 rank1-rank2_3: weeks=288 mean_diff=0.0014 t=0.92 p=0.3590
+EVENT_YEARLY net05 min1 rank1: {2021: -0.0035, 2022: -0.0195, 2023: -0.02, 2024: -0.015, 2025: -0.0117, 2026: -0.0222}
+EVENT_YEARLY net05 min1 rank2_3: {2021: -0.0016, 2022: -0.0192, 2023: -0.023, 2024: -0.0089, 2025: -0.0106, 2026: -0.0206}
+EVENT_YEARLY net05 min1 rank4plus: {2021: -0.0181, 2022: -0.0177, 2023: -0.0213, 2024: 0.0071, 2025: -0.015, 2026: -0.0233}
+--- VARIANT min_count=6 buyable=3661
+EVENT min6 rank1: {'n': 404, 'weeks': 178, 'gross_mean': 0.0008, 'net05': -0.0042, 'median': -0.0128, 'win_net05': 0.4431, 'h1_net05': -0.009, 'h3_net05': -0.0052, 'h10_net05': -0.0036, 'excess_vs_bench': nan, 'seg21_23_net05': -0.012, 'seg24_26_net05': 0.002, 'wk_t_net05': -1.68, 'gap_med': 0.0196}
+EVENT min6 rank2_3: {'n': 928, 'weeks': 191, 'gross_mean': -0.0005, 'net05': -0.0055, 'median': -0.0123, 'win_net05': 0.4127, 'h1_net05': -0.0062, 'h3_net05': -0.0016, 'h10_net05': -0.0099, 'excess_vs_bench': nan, 'seg21_23_net05': -0.011, 'seg24_26_net05': -0.001, 'wk_t_net05': -2.21, 'gap_med': 0.0145}
+EVENT min6 rank4plus: {'n': 2329, 'weeks': 192, 'gross_mean': -0.0055, 'net05': -0.0105, 'median': -0.0179, 'win_net05': 0.4126, 'h1_net05': -0.0072, 'h3_net05': -0.0077, 'h10_net05': -0.0162, 'excess_vs_bench': nan, 'seg21_23_net05': -0.0167, 'seg24_26_net05': -0.006, 'wk_t_net05': -3.02, 'gap_med': 0.0115}
+EVENT_DIFF min6 rank1-rank4plus: weeks=178 mean_diff=0.0061 t=0.85 p=0.3944
+EVENT_DIFF min6 rank2_3-rank4plus: weeks=191 mean_diff=0.0051 t=1.04 p=0.2995
+EVENT_DIFF min6 rank1-rank2_3: weeks=177 mean_diff=0.0006 t=0.09 p=0.9290
+EVENT_YEARLY net05 min6 rank1: {2021: 0.0028, 2022: -0.0185, 2023: -0.0369, 2024: 0.0178, 2025: -0.0092, 2026: -0.0023}
+EVENT_YEARLY net05 min6 rank2_3: {2021: -0.0119, 2022: -0.0119, 2023: -0.0018, 2024: 0.0023, 2025: -0.0058, 2026: -0.0006}
+EVENT_YEARLY net05 min6 rank4plus: {2021: -0.0199, 2022: -0.0146, 2023: -0.0172, 2024: 0.0163, 2025: -0.0092, 2026: -0.0249}
+--- VARIANT first_no_lu_prior2d buyable=6956
+EVENT first2 rank1: {'n': 1183, 'weeks': 262, 'gross_mean': -0.014, 'net05': -0.019, 'median': -0.0229, 'win_net05': 0.3787, 'h1_net05': -0.0104, 'h3_net05': -0.0152, 'h10_net05': -0.019, 'excess_vs_bench': nan, 'seg21_23_net05': -0.021, 'seg24_26_net05': -0.0171, 'wk_t_net05': -6.65, 'gap_med': 0.0177}
+EVENT first2 rank2_3: {'n': 2606, 'weeks': 269, 'gross_mean': -0.0057, 'net05': -0.0107, 'median': -0.0178, 'win_net05': 0.3968, 'h1_net05': -0.006, 'h3_net05': -0.0071, 'h10_net05': -0.0138, 'excess_vs_bench': nan, 'seg21_23_net05': -0.0137, 'seg24_26_net05': -0.0079, 'wk_t_net05': -4.6, 'gap_med': 0.0122}
+EVENT first2 rank4plus: {'n': 3167, 'weeks': 268, 'gross_mean': -0.0056, 'net05': -0.0106, 'median': -0.019, 'win_net05': 0.4023, 'h1_net05': -0.0063, 'h3_net05': -0.0061, 'h10_net05': -0.0142, 'excess_vs_bench': nan, 'seg21_23_net05': -0.0167, 'seg24_26_net05': -0.0057, 'wk_t_net05': -3.8, 'gap_med': 0.0111}
+EVENT_DIFF first2 rank1-rank4plus: weeks=260 mean_diff=-0.0098 t=-1.81 p=0.0720
+EVENT_DIFF first2 rank2_3-rank4plus: weeks=267 mean_diff=0.0025 t=0.47 p=0.6385
+EVENT_DIFF first2 rank1-rank2_3: weeks=261 mean_diff=-0.0124 t=-2.91 p=0.0039
+EVENT_YEARLY net05 first2 rank1: {2021: -0.0207, 2022: -0.0189, 2023: -0.0298, 2024: -0.0094, 2025: -0.0195, 2026: -0.0211}
+EVENT_YEARLY net05 first2 rank2_3: {2021: -0.0087, 2022: -0.0161, 2023: -0.0189, 2024: 0.0016, 2025: -0.0067, 2026: -0.0167}
+EVENT_YEARLY net05 first2 rank4plus: {2021: -0.0195, 2022: -0.0143, 2023: -0.019, 2024: 0.017, 2025: -0.013, 2026: -0.0218}
+--- VARIANT first_no_lu_prior3d buyable=6229
+EVENT first3 rank1: {'n': 1063, 'weeks': 257, 'gross_mean': -0.0132, 'net05': -0.0182, 'median': -0.0228, 'win_net05': 0.3801, 'h1_net05': -0.0096, 'h3_net05': -0.0141, 'h10_net05': -0.0182, 'excess_vs_bench': nan, 'seg21_23_net05': -0.0221, 'seg24_26_net05': -0.0146, 'wk_t_net05': -6.39, 'gap_med': 0.0174}
+EVENT first3 rank2_3: {'n': 2345, 'weeks': 264, 'gross_mean': -0.0058, 'net05': -0.0108, 'median': -0.0185, 'win_net05': 0.3923, 'h1_net05': -0.0062, 'h3_net05': -0.0068, 'h10_net05': -0.0131, 'excess_vs_bench': nan, 'seg21_23_net05': -0.014, 'seg24_26_net05': -0.0079, 'wk_t_net05': -4.14, 'gap_med': 0.0123}
+EVENT first3 rank4plus: {'n': 2821, 'weeks': 263, 'gross_mean': -0.0037, 'net05': -0.0087, 'median': -0.0173, 'win_net05': 0.4094, 'h1_net05': -0.0058, 'h3_net05': -0.0055, 'h10_net05': -0.0116, 'excess_vs_bench': nan, 'seg21_23_net05': -0.0134, 'seg24_26_net05': -0.005, 'wk_t_net05': -5.4, 'gap_med': 0.0112}
+EVENT_DIFF first3 rank1-rank4plus: weeks=255 mean_diff=-0.0061 t=-1.39 p=0.1662
+EVENT_DIFF first3 rank2_3-rank4plus: weeks=262 mean_diff=0.0068 t=1.69 p=0.0929
+EVENT_DIFF first3 rank1-rank2_3: weeks=256 mean_diff=-0.0136 t=-3.07 p=0.0024
+EVENT_YEARLY net05 first3 rank1: {2021: -0.0259, 2022: -0.0167, 2023: -0.0315, 2024: -0.0053, 2025: -0.016, 2026: -0.0206}
+EVENT_YEARLY net05 first3 rank2_3: {2021: -0.0104, 2022: -0.0162, 2023: -0.0156, 2024: 0.0034, 2025: -0.0062, 2026: -0.0185}
+EVENT_YEARLY net05 first3 rank4plus: {2021: -0.0165, 2022: -0.0115, 2023: -0.0128, 2024: 0.0202, 2025: -0.0138, 2026: -0.0222}
+VARIANT_PORT K=1 rank1: {'med': 0.0, 'p10': 0.0, 'p90': 0.001, 'mdd_med': -1.0, 'ntr': 226}
+VARIANT_PORT K=1 rank4plus: {'med': 0.007, 'p10': 0.002, 'p90': 0.039, 'mdd_med': -0.998, 'ntr': 232}
+VARIANT_PORT K=8 rank1: {'med': 0.138, 'p10': 0.097, 'p90': 0.176, 'mdd_med': -0.875, 'ntr': 1110}
+VARIANT_PORT K=8 rank4plus: {'med': 0.031, 'p10': 0.015, 'p90': 0.064, 'mdd_med': -0.971, 'ntr': 1480}
+VARIANT_PORT H=10 rank1: {'med': 0.074, 'p10': 0.053, 'p90': 0.114, 'mdd_med': -0.94, 'ntr': 555}
+VARIANT_PORT H=10 rank2_3: {'med': 0.153, 'p10': 0.062, 'p90': 0.31, 'mdd_med': -0.897, 'ntr': 603}
+VARIANT_PORT H=10 rank4plus: {'med': 0.027, 'p10': 0.012, 'p90': 0.056, 'mdd_med': -0.977, 'ntr': 592}
+OOS {'test_year': 2024, 'chosen': "('amount', 'rank2_3')", 'train_med': 0.251, 'test_med': 0.494, 'test_p10': 0.386, 'fixed_rank1_test_med': 0.61}
+OOS {'test_year': 2025, 'chosen': "('open', 'rank2_3')", 'train_med': 0.209, 'test_med': 0.705, 'test_p10': 0.522, 'fixed_rank1_test_med': 0.667}
+OOS {'test_year': 2026, 'chosen': "('low', 'rank2_3')", 'train_med': 0.343, 'test_med': 0.468, 'test_p10': 0.373, 'fixed_rank1_test_med': 0.442}
+OOS cumulative chosen=0.163 fixed_rank1=0.180 grid=9/yr
+TRIALS: primary 3 groups; proxy variants 3x3 groups(+random placebo 3); min_count 3x3; first_days 2x3; K variants 2x2; H10 3; random portfolio 1; rolling grid 9/yr x3yr. Conservative total configs ~62; Bonferroni |z| ~3.35. No threshold scanning beyond these declared variants.
+DONE
