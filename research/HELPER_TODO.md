@@ -475,12 +475,12 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 364. 纸面跟踪连续5个交易日回填：候选次日开盘实际可买性（涨停/停牌）统计。交付 research/helper/364_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 05:17 末5信号日3日门关0候选、2日计入3只次日全可买（停牌0/开盘涨停代理0），n=3无区分力、门开稀疏是实际约束（364_paper_fill5d）。
 365. 所有已过 p<0.05 的结论汇总：做 Holm/BH 多重检验校正，列通过项清单到 research/helper/summary_multitest.md。交付 research/helper/365_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 05:17 结论层抽13个p、p<0.05共7个，m=13 Holm存活5/BH6仅分母下限演示，按281分母N≥1866全灭，清单summary_multitest.md无升级（365_summary_multitest）。
 
-366. 62 门控（主板等权>20日线）开关对照：无门/10/20/60日线/120日线五档，终值与回撤。 交付 research/helper/366_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-367. 62 随机抽票 vs 按r20分位排序取前8：抽票方式敏感性，30种子。 交付 research/helper/367_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-368. 62 槽位数 4/6/8/12/16 邻域，终值与回撤。 交付 research/helper/368_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-369. 62 信号分位阈值邻域：r20 0.5/0.6/0.7、amt20 0.1/0.2/0.3、off60 0.1/0.2/0.3 的27格热图，报中位与最差格。 交付 research/helper/369_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-370. 62 2026年亏损归因：按月、按行业、按门开关拆解，判断是样本噪声还是失效。 交付 research/helper/370_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-371. 62 与全主板等权同期对照：逐年超额、信息比率、按周超额t值。 交付 research/helper/371_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+366. 62 门控（主板等权>20日线）开关对照：无门/10/20/60日线/120日线五档，终值与回撤。 交付 research/helper/366_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 05:24 门主要压回撤非稳健抬终值，MA10终值3.043最高但回撤-0.301深于MA20的-0.216、两段排序翻转周t全不显著，五档含348同日错位不可执行，不改20日定稿（366_gate_ma）。
+367. 62 随机抽票 vs 按r20分位排序取前8：抽票方式敏感性，30种子。 交付 research/helper/367_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 05:24 高r20排序2.527与随机2.535无异、低r20排序2.880不显著(t=0.58)且增益全在后段，维持随机抽票、asc仅记预注册假设（367_pick_rank）。
+368. 62 槽位数 4/6/8/12/16 邻域，终值与回撤。 交付 research/helper/368_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 05:24 槽位平台延伸至K16(2.323)但中位下移、配对仅20%种子胜K8，维持8槽不扩16（368_slots）。
+369. 62 信号分位阈值邻域：r20 0.5/0.6/0.7、amt20 0.1/0.2/0.3、off60 0.1/0.2/0.3 的27格热图，报中位与最差格。 交付 research/helper/369_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 05:24 27格宽平台(格中位1.746、19/27>1.5)但基线格恰为最高含27选1偏差，邻域不塌不证明最优，不改阈值（369_threshold_grid）。
+370. 62 2026年亏损归因：按月、按行业、按门开关拆解，判断是样本噪声还是失效。 交付 research/helper/370_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 05:24 2026新鲜起跑0.9815是噪声+成本/现金拖累非失效(事件净均值+1.22%、门保护性、三判据一致)，周t不显著亦不证明edge活，维持纸面（370_2026_attrib）。
+371. 62 与全主板等权同期对照：逐年超额、信息比率、按周超额t值。 交付 research/helper/371_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 05:24 62终值2.535约为等权1.3197的1.921倍IR=0.618，但周超额t=1.49不显著、超额全在2024-26且约半为现金/门仓位效应，不过线（371_vs_equalweight）。
 372. 62 持仓中遇停牌/跌停顺延的比例及对终值的影响。 交付 research/helper/372_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
 373. 62 分市值档（流通市值五分位）单独表现。 交付 research/helper/373_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
 374. 62 分上市年限（<2年、2–5年、>5年）单独表现。 交付 research/helper/374_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
