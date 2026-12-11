@@ -381,11 +381,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 272. 62 与 W4 信号组合：同日重叠比例、相关性、合并曲线（扣0.5%）。交付 research/helper/272_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:24 242组合复核通过3.348，逐年六年全正但2026近乎原地且路径最差，两腿定级不变（272_combo_recheck）。
 273. 62 的 2021 年近零收益原因拆解：门关天数、候选数、逐月。交付 research/helper/273_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:24 2021近零三因：面板预热假象压低约7.8pp、门关错时点、单笔边际≈成本，不据单年改规则（273_2021_decomp）。
 274. 62 空仓周占比与现金拖累：门关时持国债/货基假设的敏感性（只作假设，不编利率，用明确输入）。交付 research/helper/274_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:24 现金权重41.4%、整周全空22.1%，假设年化1%仅终值+2.49%，现金停放救不了选股证据弱（274_cash_drag）。
-275. W4 滚动样本外（逐年固定参数）与 62 同口径重报。交付 research/helper/275_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-276. W4 开盘区间 [0.96,0.97] 邻域（0.95–0.98 网格）平台性检查。交付 research/helper/276_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-277. W4 容量与买入可成交性：低开买入的成交量占比上限。交付 research/helper/277_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-278. 41 股权激励事件：按激励规模/行权价折价分层。交付 research/helper/278_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-279. 41 与大盘同期对照：事件窗口内主板等权超额，剔除重叠事件。交付 research/helper/279_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+275. W4 滚动样本外（逐年固定参数）与 62 同口径重报。交付 research/helper/275_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:28 W4逐年固定连乘2.0488与62相近系路径巧合，2026尾部更厚，参数全样本发现属伪样本外，维持观察（275_w4_rolling_oos）。
+276. W4 开盘区间 [0.96,0.97] 邻域（0.95–0.98 网格）平台性检查。交付 research/helper/276_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:28 W4事件层宽平台、篮子终值尖峰，±0.005带宽三邻居腰斩，不改带宽维持观察（276_w4_band_grid）。
+277. W4 容量与买入可成交性：低开买入的成交量占比上限。交付 research/helper/277_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:28 W4容量上限在竞价不在全天，≤10万无碍、50万起取决于未核实竞价占比、1000万不可行（277_w4_capacity）。
+278. 41 股权激励事件：按激励规模/行权价折价分层。交付 research/helper/278_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:28 41规模/折价字段标题双缺分档未核实未做，工具类期权均值高但中位负类间差不稳，维持观察（278_incentive_tiers）。
+279. 41 与大盘同期对照：事件窗口内主板等权超额，剔除重叠事件。交付 research/helper/279_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:28 41剔同股重叠超额几乎不变，但独立窗口t全不过2，维持观察未过线（279_incentive_excess）。
 280. 随机安慰剂总检：对 62/W4/41 各做 1000 次随机同形信号，报告真实终值所处分位。交付 research/helper/280_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
 281. 多重检验校正：本轮全部策略候选数、Bonferroni/BH 校正后的显著性表。交付 research/helper/281_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
 282. 数据质量抽查：随机抽 50 只股票 20 个交易日，与第二数据源核对复权价。交付 research/helper/282_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
