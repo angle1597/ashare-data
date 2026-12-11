@@ -562,31 +562,14 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 445. 深市竞价量补齐：核查crawl/auction.py在Actions的验收状态与未覆盖33笔回填路径，缺口标未核实。交付 research/helper/445_sz_auction/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 06:58 深市代码段与竞价量字段齐全但Actions验收未过（crawl-auction#2 failure后无新运行）、回填分片11/20、33笔须market=all且替代不了分钟滑点，未核实（445_sz_auction）。
 446. 索引增量更新：把383/417-440结论并入research/helper/00_index.md，正式过线计数复核。交付 research/helper/446_index_update/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 06:58 索引404→428条（383更正+417-440新增24），正式过线复核仍为0（446_index_update）。
 
-447. 巨潮申万映射试点：抽主板样本核查逐股行业变更史申银万国行覆盖率与时点可用性，估全量补齐成本，覆盖<90%不下行业结论。交付 research/helper/447_sw_pilot/（report.md含P2固定表+run.py+output.txt）。
-448. 竞价回填缺片路径：核查Release auction缺/残9分片与market=all对33笔的回填顺序和验收判据，缺口标未核实。交付 research/helper/448_auction_shards/（report.md含P2固定表+run.py+output.txt）。
-449. EXACT+A95并行纸面记录器字段定版：同日双信号去重、净值双账、满50笔判别字段与442判据对齐。交付 research/helper/449_exact_ledger/（report.md含P2固定表+run.py+output.txt）。
-450. 62一万档结构替代：单槽/两槽/四槽下整手与最低佣金回算（按443规则），与八槽10万档对照。交付 research/helper/450_cold_10k/（report.md含P2固定表+run.py+output.txt）。
-451. 索引增量更新二：把442-450结论并入research/helper/00_index.md，正式过线计数复核。交付 research/helper/451_index_update2/（report.md含P2固定表+run.py+output.txt）。
+447. 巨潮申万映射试点：抽主板样本核查逐股行业变更史申银万国行覆盖率与时点可用性，估全量补齐成本，覆盖<90%不下行业结论。交付 research/helper/447_sw_pilot/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 07:05 巨潮60只试点申万行覆盖面板估计81.96%<90%不下行业结论、PIT弱（2021-01-04前仅10/60）、退市0/20须另源，全量231信号股约5.6分钟（447_sw_pilot）。
+448. 竞价回填缺片路径：核查Release auction缺/残9分片与market=all对33笔的回填顺序和验收判据，缺口标未核实。交付 research/helper/448_auction_shards/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 07:05 缺801资产（auc639+series162），顺序残片shard2试点→余8片sz→验收1802核sz12笔→market=sh短窗补沪21笔→33/33逐笔join，OUT_PREFIX并集污染两轮须串行、分钟VWAP未核实（448_auction_shards）。
+449. EXACT+A95并行纸面记录器字段定版：同日双信号去重、净值双账、满50笔判别字段与442判据对齐。交付 research/helper/449_exact_ledger/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 07:05 EXACT+A95记录器字段定版（逐笔29/周账10/判别16，同日signal_id去重+双账净值+满50判别对齐442），合成自测判别13/13全过（449_exact_ledger）。
+450. 62一万档结构替代：单槽/两槽/四槽下整手与最低佣金回算（按443规则），与八槽10万档对照。交付 research/helper/450_cold_10k/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 07:05 1万单槽两候选均可整手、往返0.1881%/0.2096%与10万八槽同档但整手闲置19.03%，两/四槽成本升至0.27-0.47%，只报可行性不推荐结构、收益未核实（450_cold_10k）。
+451. 索引增量更新二：把442-450结论并入research/helper/00_index.md，正式过线计数复核。交付 research/helper/451_index_update2/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 07:05 索引428→437条（442-450新增9），正式过线复核仍为0（451_index_update2）。
 
-452. W4信号日大盘状态分层（沪深300 20日涨跌/波动三分位），看信号是否只在特定市况有效。交付 research/helper/452_task/（report.md含P2固定表+run.py+output.txt）。
-453. W4 与指数ETF对冲后的超额：扣空头成本后超额终值与周t。交付 research/helper/453_task/（report.md含P2固定表+run.py+output.txt）。
-454. W4 持有期敏感：次日开/次日收/T+2收三种卖出点的净收益对比（含0.5%成本、涨跌停卖不出处理）。交付 research/helper/454_task/（report.md含P2固定表+run.py+output.txt）。
-455. W4 连续亏损与最大回撤分布：自助法1000次给1万本金最差回撤分位。交付 research/helper/455_task/（report.md含P2固定表+run.py+output.txt）。
-456. 62冷门池按月份分段收益与换手，找出最差月份与原因。交付 research/helper/456_task/（report.md含P2固定表+run.py+output.txt）。
-457. 62冷门池入选条件逐条消融（去掉≥3元/财报不亏/非涨停各一次）的终值变化。交付 research/helper/457_task/（report.md含P2固定表+run.py+output.txt）。
-458. 62冷门池候选的封板次日成交可行性：近30个交易日回算涨停买不进比例。交付 research/helper/458_task/（report.md含P2固定表+run.py+output.txt）。
-459. 62冷门池与W4同日重叠度：重叠票占比及组合后相关性。交付 research/helper/459_task/（report.md含P2固定表+run.py+output.txt）。
-460. 主板等权基准按周重采样的t值与逐年表，作为所有项统一对照组并存档。交付 research/helper/460_task/（report.md含P2固定表+run.py+output.txt）。
-461. 随机选股对照组10000次的统一模块化：抽成research/helper/common/random_bench.py供全项调用。交付 research/helper/461_task/（report.md含P2固定表+run.py+output.txt）。
-462. 退市股处理复核：退市整理期最后10日跌幅对各策略终值的影响。交付 research/helper/462_task/（report.md含P2固定表+run.py+output.txt）。
-463. ST摘帽/戴帽日期前视复核：用公告日而非生效日重判，重算W4与62。交付 research/helper/463_task/（report.md含P2固定表+run.py+output.txt）。
-464. 涨停判定在复权价上的误差排查：抽50只股票对照交易所原始涨停价。交付 research/helper/464_task/（report.md含P2固定表+run.py+output.txt）。
-465. 成本敏感曲线：0.1%到1.5%每0.1%一档W4与62终值，找盈亏平衡成本。交付 research/helper/465_task/（report.md含P2固定表+run.py+output.txt）。
-466. 信号衰减检验：W4近12个月逐月净均值与置信区间，判断是否失效。交付 research/helper/466_task/（report.md含P2固定表+run.py+output.txt）。
-467. R1/R2再做一次预注册式前向检验设计：冻结参数、样本量、判别线。交付 research/helper/467_task/（report.md含P2固定表+run.py+output.txt）。
-468. 全部已完成项的“已被证伪/未过线/待观察”三栏清单，更新到00_index.md并标注证据项号。交付 research/helper/468_task/（report.md含P2固定表+run.py+output.txt）。
-469. 纸面跟踪日报自动化核查：每日09:32信号记录脚本连续运行日志与漏记天数。交付 research/helper/469_task/（report.md含P2固定表+run.py+output.txt）。
-470. 数据源时效核查：HF源截止日、补数路径，列出缺口天数对OOS的影响。交付 research/helper/470_task/（report.md含P2固定表+run.py+output.txt）。
-471. 多重检验总账v2：汇总至本项为止所有试验数，给BH校正后保留的结论。交付 research/helper/471_task/（report.md含P2固定表+run.py+output.txt）。
-472. W4 小样本年份（信号<20笔）合并稳健性：留一年法终值与t值。交付 research/helper/472_task/（report.md含P2固定表+run.py+output.txt）。
-473. 索引增量更新三：并入447-472结论，正式过线计数复核。交付 research/helper/473_task/（report.md含P2固定表+run.py+output.txt）。
+452. 巨潮申万信号股全量映射：拉231只信号股行业变更史，报申万行覆盖率与PIT生效日分布，覆盖<90%不下行业结论、退市股缺口标未核实。交付 research/helper/452_sw_signal_map/（report.md含P2固定表+run.py+output.txt）。
+453. 竞价shard2试点dispatch前检查：核workflow inputs、OUT_PREFIX串行约束与验收判据，给出可执行参数表，未经确认不dispatch、缺口标未核实。交付 research/helper/453_auction_dispatch_check/（report.md含P2固定表+run.py+output.txt）。
+454. EXACT+A95记录器与418/437原文对齐复核：逐字段冲突清单与合并规则，判别字段仍以442为准。交付 research/helper/454_ledger_align/（report.md含P2固定表+run.py+output.txt）。
+455. 62单槽纸面记账规则定版：按450整手闲置与现金拖累记账字段，与八槽10万档双账对照，收益证据未核实不推荐结构。交付 research/helper/455_cold_1slot_ledger/（report.md含P2固定表+run.py+output.txt）。
+456. 索引增量更新三：把451-455结论并入research/helper/00_index.md，正式过线计数复核。交付 research/helper/456_index_update3/（report.md含P2固定表+run.py+output.txt）。
