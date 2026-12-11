@@ -423,8 +423,8 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 312. 62 最好 10 周逐笔复盘：收益是否被少数单票贡献（去掉最好 3 笔后终值）。交付 research/helper/312_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 04:04 去最好3笔终值2.535→1.987、最好3笔占对数收益28.7%，集中度高但0.5%成本下不致命（312_best_weeks）。
 313. 跨年份参数稳定性：62 的门/持有期在 2021–2026 每年最优参数是否漂移。交付 research/helper/313_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 04:04 逐年最优格漂移是噪声（相邻年排名Spearman均值-0.028），基线g20h10全程第2/12，不调参（313_param_drift）。
 314. 全部活着策略的相关性矩阵与等权/风险平价组合（扣0.5%，两段）。交付 research/helper/314_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 04:03 三腿等权/风险平价终值3.168/3.204、回撤-17.7%/-16.0%，买回撤非新增收益，不过线（314_corr_combo）。
-315. 死掉方向清单：把已被证伪的方向各一句话＋数字汇总到 research/helper/graveyard.md，防止重复研究。交付 research/helper/315_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-316. 新方向提案：帮手自选 3 个未研究过的 A 股主板可检验假设，写预注册判据后各做一次（不许调参重试）。交付 research/helper/316_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+315. 死掉方向清单：把已被证伪的方向各一句话＋数字汇总到 research/helper/graveyard.md，防止重复研究。交付 research/helper/315_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 04:08 死掉方向73条汇总graveyard.md（262死50+290死15+291–314否定改法8），原文照抄不新增判定（315_graveyard）。
+316. 新方向提案：帮手自选 3 个未研究过的 A 股主板可检验假设，写预注册判据后各做一次（不许调参重试）。交付 research/helper/316_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 04:09 3个新假设（锤子线/缩量新高/低MAX）预注册各跑一次全判死，终值0.1204/0.3617/0.8125，无过线（316_new_hypotheses）。
 317. 冷门池62按市值分五档（主板）逐档收益与回撤，扣0.5%，两段。交付 research/helper/317_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
 318. 62 按行业（申万一级）分组，看收益是否集中在个别行业，去掉最强行业后终值。交付 research/helper/318_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
 319. 62 持有期 3/5/10/20 日邻域，扣0.25/0.5/1%，两段对照。交付 research/helper/319_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
