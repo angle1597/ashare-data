@@ -1,0 +1,151 @@
+total_entries=122 done=64 blocked=6 todo=52
+numbered_1_120_done=62
+K_done=2
+blocked_items=3,5,17,39,41,51
+todo_items=21,60,61,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,105,106,107,108,109,110,111,113,114
+focus_53_59: n=7 done=7 blocked=0 todo=0
+range_1_20: n=20 done=17 blocked=3 todo=0
+range_22_59: n=38 done=35 blocked=3 todo=0
+range_60_63: n=4 done=2 blocked=0 todo=2
+range_64_120: n=57 done=8 blocked=0 todo=49
+
+-- focus lines copied verbatim from HELPER_TODO (53-59,57,62,115,116) --
+[53][done][证伪/不并入] 尾盘拉升 + 冷门池交叉。 ✅ 2026-12-11 19:10 证伪（跟随版0.5%终值1.005、91笔/44周、两段1.027/0.975；排雷版2.84<样本内冷门2.956无增量，基线2.535复现，不并入62）。
+[54][done][观察/不并入] 竞价平开/小低开 + 恐慌日 + 冷门池三重交叉。 ✅ 2026-12-11 19:02 三重交叉观察不并入62（主格2.5908但缺口腿增量t=0.4不显著、篮子中位0只/日、最高3事件占67.7%）。
+[55][done][证伪/未过线] 机器学习：用 A 项全部新数据重做打分模型（LightGBM 若可装，否则线性/树），滚动训练，目标为「未来 10 日前 10%」，看 IC 和前 10 只组合，扣 0.5%。 ✅ 2026-12-11 19:23 证伪（LightGBM 37特征滚动meanIC=-0.0729五年全负、前10组合0.5%终值0.1031回撤-0.9044；ridge IC=+0.0979终值1.1258未过线，A项数据无救援）。
+[56][done][证伪] 模型排雷：剔除得分最低 10/20/30% 后，所有好版本的回撤与终值。 ✅ 2026-12-11 19:18 证伪（四好版本回撤无一改善：冷门三档均-0.216、W4 -0.3247→-0.4022~-0.4202、42/41亦恶化，低分候选实为赢家）。
+[57][done][观察/不升级] 把最好的 3 个版本组合（等权或风险平价），看相关性与组合回撤。 ✅ 2026-12-11 19:28 观察不升级（62冷门+W4+41草案等权4.1775回撤-18.99%、风险平价4.3166回撤-16.82%，周相关近零；但事后挑袖+随机权重4.0110无增量+滚动跑输等权，与单票决策互斥仅研究）。
+[58][done][证伪/观察/无一过线] 复测 5 个以上公开 A 股策略（GitHub 带回测结果的、券商金工研报），每个写原结论 vs 复测。 ✅ 2026-12-11 19:32 5个新策略无一过线（低波方向复现终值1.5336周t=0.538观察；高股息代理1.1917、reversal_5 0.0969、failed-squeeze 0.0198、低PE高ROE 0.7696均未复现/证伪）。
+[59][done][观察/维持] 搜集 10 个以上公开的 A 股小盘/冷门/反转因子研究，摘录其样本期、结论，对照我们的结果写差异。 ✅ 2026-12-11 19:26 16条研究确认小盘/低流动/反转规律真实但长多可交易仅边际量级，与冷门D样本内2.535/样本外1.06-1.5同形，维持观察。
+[62][done][观察/维持] 【最急，2026-12-13 晚前交】冷门池定稿：在第 10、25、26、27、28 项基础上选一个最稳版本，写成可每天执行的规则（入池条件、买入时点与价格、仓位、卖出、止损），并按 2026-12-11 收盘数据给出第一批 3–5 只候选（主板、非 ST、≥3 元、最近财报不亏、不是涨停封死买不进的），交 research/helper/62_cold_final/。 ✅ 2026-12-11 15:15 定稿D+门lag1（0.5%终值中位2.535x、回撤-21.6%），首批2只泰慕士001234+天禾股份002999（信号12-08、入场12-09、卖出12-23）；12-10/12-11收盘不在本地数据，下一批等爬取落地。 【62-deep 2026-12-11 16:41 早段1.175系边际薄+门挡错边+2021Q1空仓，最高3月占38.81%，平衡成本中位1.63%但早段0
+[115][done][证伪/观察] 深度专题 5：全部研究的「诚实总结」——哪些是真规律、哪些是挖掘出来的噪声（用多重检验校正，如 Bonferroni 或 Deflated Sharpe），写 research/helper/HONEST_SUMMARY.md。 ✅ 2026-12-11 16:34 无策略达标线全过；N≈15000 Bonferroni门槛|z|≥4.65，冷门t=1.11/W4 t=3.0校正后均不显著，冷门D+门条件性纸面跟踪、W4观察、其余高倍数证伪。
+[116][done][证伪/观察/维持] W4 可执行性复核（即你说的「第111项」）：跳过率、开盘落在前收 96–97% 的真实填充率（用分钟数据看 9:30 第一根成交能否在该价位成交）、0.5%/0.7%/1% 三档成本、风控 R1–R8；交 research/helper/116_w4_exec/。 ✅ 2026-12-11 14:43 复现逐数通过、跳过率2.02%，但1%成本2024–26段0.9317<1，W4降级观察池。 【116-deep 2026-12-11 16:35 平衡成本全期1.462%脆弱/晚段0.912%/2026年0.352%，最高3月占60.14%，维持观察不证伪。】
+[117][done][观察/维持] W4 滚动样本外：2018 起每年用前 3 年定参（rp60 阈值、开盘窄带上下沿各±一档），测下一年，2021–2026 逐年报，扣 0.5%；交 research/helper/117_w4_oos/。 ✅ 2026-12-11 15:44 滚动定参拼接3.0609x<固定版3.8247x（0.5%），定参把带放宽、2026拟合0.6803x崩塌，不采纳，W4维持观察池。
+[118][done][done_other] W4 参数邻域热力图：开盘带 [0.95,0.96]／[0.96,0.97]／[0.97,0.98] × rp60 0.4/0.5/0.6 × 持有 1/2/3 日，看是否平坦；交 research/helper/118_w4_grid/。 ✅ 2026-12-11 15:44 中心格3.7996x但面邻格中位仅1.5959x（42%），带宽方向悬崖，中心是窄峰非平台，峰值格不采纳。
+[119][done][观察/维持] W4 滑点与容量：只下 W4 历史信号票（340 只）的 1 分钟数据，按开盘后第 1/3/5 分钟 VWAP 成交重算，资金 10 万／50 万／200 万，单票不超前 5 日均成交额 1%；交 research/helper/119_w4_slip/。 ✅ 2026-12-11 17:03 分钟覆盖86.64%，首分钟VWAP滑点均值0.005%不击穿晚段0.912%，5分钟延迟追价击穿晚段，执行须竞价/首分钟、09:31后放弃，维持观察。
+
+-- all items --
+K1	done	done_other
+K2	done	done_other
+1	done	done_other
+2	done	done_other
+3	blocked	blocked
+4	done	done_other
+5	blocked	blocked
+6	done	done_other
+7	done	证伪
+8	done	证伪
+9	done	观察/全灭
+10	done	未过线
+11	done	证伪
+12	done	证伪/观察/不升级
+13	done	观察/不并入
+14	done	证伪
+15	done	证伪
+16	done	观察/未过线
+17	blocked	blocked
+18	done	证伪
+19	done	证伪
+20	done	证伪/观察/未过线
+21	todo	todo
+22	done	done_other
+23	done	证伪
+24	done	证伪/不升级
+25	done	证伪/维持
+26	done	证伪
+27	done	证伪/维持
+28	done	证伪
+29	done	证伪/维持
+30	done	观察/不升级/维持
+31	done	观察/维持
+32	done	观察/维持
+33	done	证伪/观察/维持
+34	done	done_other
+35	done	观察
+36	done	done_other
+37	done	证伪/无一过线
+38	done	观察/不升级
+39	blocked	blocked
+40	done	证伪
+41	blocked	blocked
+42	done	观察
+43	done	证伪
+44	done	观察/未过线/不升级
+45	done	证伪
+46	done	证伪
+47	done	观察
+48	done	证伪
+49	done	证伪
+50	done	观察/不升级
+51	blocked	blocked
+52	done	证伪
+53	done	证伪/不并入
+54	done	观察/不并入
+55	done	证伪/未过线
+56	done	证伪
+57	done	观察/不升级
+58	done	证伪/观察/无一过线
+59	done	观察/维持
+60	todo	todo
+61	todo	todo
+62	done	观察/维持
+63	done	done_other
+64	todo	todo
+65	todo	todo
+66	todo	todo
+67	todo	todo
+68	todo	todo
+69	todo	todo
+70	todo	todo
+71	todo	todo
+72	todo	todo
+73	todo	todo
+74	todo	todo
+75	todo	todo
+76	todo	todo
+77	todo	todo
+78	todo	todo
+79	todo	todo
+80	todo	todo
+81	todo	todo
+82	todo	todo
+83	todo	todo
+84	todo	todo
+85	todo	todo
+86	todo	todo
+87	todo	todo
+88	todo	todo
+89	todo	todo
+90	todo	todo
+91	todo	todo
+92	todo	todo
+93	todo	todo
+94	todo	todo
+95	todo	todo
+96	todo	todo
+97	todo	todo
+98	todo	todo
+99	todo	todo
+100	todo	todo
+101	todo	todo
+102	todo	todo
+103	todo	todo
+104	done	观察/全灭
+105	todo	todo
+106	todo	todo
+107	todo	todo
+108	todo	todo
+109	todo	todo
+110	todo	todo
+111	todo	todo
+112	done	done_other
+113	todo	todo
+114	todo	todo
+115	done	证伪/观察
+116	done	证伪/观察/维持
+117	done	观察/维持
+118	done	done_other
+119	done	观察/维持
+120	done	done_other
+
+wrote /home/hatch/workspace/goals/goal-4/hidden_files/helper-61/61_summary/stats.csv rows=122
