@@ -1,0 +1,90 @@
+DATA SHA OK: cache_full5_v2 d302e4b9... / bs_aligned_v2 9da1f181...
+window 2021-01-04..2026-11-30 trading_days=1431 years=5.9028 T=1500 N=3446
+main-board prefix check: all 3446 pass
+FILT non-ST & Cf>=3 (MAIN): stock_days=4094740 n_elig mean=2861 min=2571 max=2997
+  terminal_gross=1.5202 annualized=+7.3535% maxDD=-0.2963
+  seg 2021-23=1.2701 2024-26=1.1969 | by_year: 2021:1.2586 2022:0.9591 2023:1.0522 2024:1.0509 2025:1.3271 2026:0.8582
+  weekly ret mean=0.186% std=2.910% t_vs_0=1.08 n_weeks=283
+ALL main & valid only (1.44x source definition): stock_days=4518832 n_elig mean=3158 min=3016 max=3202
+  terminal_gross=1.3631 annualized=+5.3873% maxDD=-0.3079
+  seg 2021-23=1.2165 2024-26=1.1205 | by_year: 2021:1.2536 2022:0.9443 2023:1.0276 2024:1.0172 2025:1.3055 2026:0.8438
+  weekly ret mean=0.149% std=2.903% t_vs_0=0.87 n_weeks=283
+NOST non-ST only (diag): stock_days=4334638 n_elig mean=3029 min=2820 max=3109
+  terminal_gross=1.3809 annualized=+5.6195% maxDD=-0.3033
+  seg 2021-23=1.2117 2024-26=1.1396 | by_year: 2021:1.2323 2022:0.9465 2023:1.0388 2024:1.0309 2025:1.3021 2026:0.8490
+  weekly ret mean=0.154% std=2.917% t_vs_0=0.89 n_weeks=283
+PRICE Cf>=3 only (diag): stock_days=4188597 n_elig mean=2927 min=2646 max=3081
+  terminal_gross=1.5639 annualized=+7.8707% maxDD=-0.2946
+  seg 2021-23=1.2937 2024-26=1.2089 | by_year: 2021:1.2732 2022:0.9647 2023:1.0532 2024:1.0512 2025:1.3388 2026:0.8591
+  weekly ret mean=0.196% std=2.902% t_vs_0=1.14 n_weeks=283
+PAIRED daily-return diff FILT-ALL: mean=+0.0078%/day annualised_diff=1.1153x ratio t=4.54 n_days=1431
+TERMINAL ratio FILT/ALL = 1.1153
+TURNOVER FILT_nonST_price>=3: total_oneway_turnover=14.7230 (x equity) months=71 mean_monthly_turnover=0.2074 max_monthly=0.3140
+  COST FILT_nonST_price>=3 rate=0.5%: terminal=1.4140 maxDD=-0.3029 drag_vs_gross=0.9301
+  COST FILT_nonST_price>=3 rate=0.7%: terminal=1.3735 maxDD=-0.3055 drag_vs_gross=0.9035
+  COST FILT_nonST_price>=3 rate=1.0%: terminal=1.3150 maxDD=-0.3094 drag_vs_gross=0.8650
+  SHORTCUT FILT_nonST_price>=3 term*0.995=1.5126 term*0.993=1.5096 term*0.99=1.5050
+TURNOVER ALL_main_valid_only: total_oneway_turnover=12.5794 (x equity) months=71 mean_monthly_turnover=0.1772 max_monthly=0.2627
+  COST ALL_main_valid_only rate=0.5%: terminal=1.2812 maxDD=-0.3135 drag_vs_gross=0.9399
+  COST ALL_main_valid_only rate=0.7%: terminal=1.2498 maxDD=-0.3157 drag_vs_gross=0.9169
+  COST ALL_main_valid_only rate=1.0%: terminal=1.2042 maxDD=-0.3191 drag_vs_gross=0.8834
+  SHORTCUT ALL_main_valid_only term*0.995=1.3562 term*0.993=1.3535 term*0.99=1.3494
+TURNOVER NOST_nonST_only: total_oneway_turnover=12.3630 (x equity) months=71 mean_monthly_turnover=0.1741 max_monthly=0.2608
+  COST NOST_nonST_only rate=0.5%: terminal=1.2993 maxDD=-0.3088 drag_vs_gross=0.9409
+  COST NOST_nonST_only rate=0.7%: terminal=1.2681 maxDD=-0.3110 drag_vs_gross=0.9183
+  COST NOST_nonST_only rate=1.0%: terminal=1.2225 maxDD=-0.3143 drag_vs_gross=0.8853
+  SHORTCUT NOST_nonST_only term*0.995=1.3740 term*0.993=1.3712 term*0.99=1.3671
+TURNOVER PRICE_price>=3_only: total_oneway_turnover=15.1301 (x equity) months=71 mean_monthly_turnover=0.2131 max_monthly=0.3176
+  COST PRICE_price>=3_only rate=0.5%: terminal=1.4517 maxDD=-0.3014 drag_vs_gross=0.9282
+  COST PRICE_price>=3_only rate=0.7%: terminal=1.4091 maxDD=-0.3041 drag_vs_gross=0.9010
+  COST PRICE_price>=3_only rate=1.0%: terminal=1.3474 maxDD=-0.3082 drag_vs_gross=0.8616
+  SHORTCUT PRICE_price>=3_only term*0.995=1.5561 term*0.993=1.5530 term*0.99=1.5483
+{
+ "meta": {
+  "data": "cache_full5_v2.npz (1500,3446) sha d302e4b9... + bs_aligned_v2.npz sha 9da1f181...",
+  "window": "2021-01-04..2026-11-30",
+  "years": 5.9028,
+  "method": "daily equal-weight rebalance, Rc with |R|>0.25 zeroed/excluded",
+  "turnover_cost": "monthly: (1-rate*month_turnover) at month-end; turnover=0.5*sum|w_after-target_next| summed within month; rate on one-way traded value"
+ },
+ "variants": {
+  "FILT_nonST_price>=3": {
+   "name": "FILT non-ST & Cf>=3 (MAIN)",
+   "stock_days": 4094740,
+   "n_days": 1431,
+   "n_elig_mean": 2861.453529000699,
+   "n_elig_min": 2571,
+   "n_elig_max": 2997,
+   "terminal_gross": 1.5202047809568757,
+   "annualized": 0.07353499442685307,
+   "max_dd": -0.296280483101689,
+   "segments": {
+    "2021-23": 1.270135508196228,
+    "2024-26": 1.196883931790696
+   },
+   "by_year": {
+    "2021": 1.2586048752284165,
+    "2022": 0.959121744394894,
+    "2023": 1.052172412765884,
+    "2024": 1.050914882236884,
+    "2025": 1.3270998823333133,
+    "2026": 0.8581849295998546
+   },
+   "weekly_return_mean_pct": 0.18630877125299644,
+   "weekly_return_std_pct": 2.9101344740989155,
+   "weekly_t_vs_0": 1.0769944409224204,
+   "n_weeks": 283,
+   "turnover": {
+    "total": 14.722974674037516,
+    "n_months": 71,
+    "mean_monthly": 0.20736584047940163,
+    "max_monthly": 0.31397510164856995,
+    "monthly": {
+     "2021-01": 0.2705,
+     "2021-02": 0.1899,
+     "2021-03": 0.247,
+     "2021-04": 0.2361,
+     "2021-05": 0.1911,
+     "2021-06": 0.2161,
+     
+K2 DONE
