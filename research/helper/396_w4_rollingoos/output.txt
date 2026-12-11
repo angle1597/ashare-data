@@ -1,0 +1,247 @@
+GRID_FROZEN band3=[0.95,0.96)/[0.96,0.97]orig/(0.97,0.98] rp60=[0.3,0.5orig,0.7] lag=[en+1orig,en+2] combos=18 (same as 379)
+ARMS_FROZEN windows=[2y,3y,expanding] objectives=[TERM,EVENTMEAN,SHARPE] arms=9 primary_test=2024-2026common secondary_ext=2023-2026(2y/exp only)
+OBJECTIVES TERM=median seq terminal@0.5% EVENTMEAN=mean(gross-0.005) all train signals SHARPE=mean(net)/std(net) per event; elig filled_med>=20 all arms; tie=closer to orig
+MANIFEST nsim_sel=2000 nsim_test=5000 trials=18 combos x9 arms x3 folds=486 selection evals (144 unique window-combo train sims +2023 fold 18) +9 concat arms +fixed orig; do NOT cherry-pick best arm
+SEEDS train: 3y windows reuse 379 seeds (379000+fold*100+combo) for exact replication; other windows 396000+win_id*100+combo; concat 3yTERM=379600 fixed=379601 others 396600+arm_idx ext 396700+
+MANIFEST /home/hatch/workspace/18w-work/data/cache_full5_v2.npz sha256=d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605 bytes=83061558
+MANIFEST /home/hatch/workspace/18w-work/bs_aligned_v2.npz sha256=9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf bytes=28960007
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446/3446 delisted_kept=panel_as_given(no-price/limit-down exit deferred, no valid exit dropped)
+WINDOW entry 2021-01-04..2026-11-27 PIT: signal uses t-1/t-2 only, isST at t-1, rp60 to t-1; selection uses only pre-test years; T+1 exit en+lag close
+FUNNEL_ORIG lu_prev=80600 no_lu_prev2=61470 main_valid_nonST_price3=58272 rp60_le05=13001 open_band_orig=247 signal_days=186
+COMBO band0.95-0.96|rp0.3|en+1 signals=32 by_year={2021: 7, 2022: 7, 2023: 0, 2024: 7, 2025: 1, 2026: 10} days=28 no_valid_exit=0
+COMBO band0.95-0.96|rp0.3|en+2 signals=32 by_year={2021: 7, 2022: 7, 2023: 0, 2024: 7, 2025: 1, 2026: 10} days=28 no_valid_exit=0
+COMBO band0.95-0.96|rp0.5|en+1 signals=103 by_year={2021: 20, 2022: 21, 2023: 1, 2024: 17, 2025: 13, 2026: 31} days=87 no_valid_exit=0
+COMBO band0.95-0.96|rp0.5|en+2 signals=103 by_year={2021: 20, 2022: 21, 2023: 1, 2024: 17, 2025: 13, 2026: 31} days=87 no_valid_exit=0
+COMBO band0.95-0.96|rp0.7|en+1 signals=223 by_year={2021: 36, 2022: 50, 2023: 6, 2024: 37, 2025: 38, 2026: 56} days=179 no_valid_exit=0
+COMBO band0.95-0.96|rp0.7|en+2 signals=223 by_year={2021: 36, 2022: 50, 2023: 6, 2024: 37, 2025: 38, 2026: 56} days=179 no_valid_exit=0
+COMBO band0.96-0.97orig|rp0.3|en+1 signals=75 by_year={2021: 9, 2022: 16, 2023: 3, 2024: 9, 2025: 4, 2026: 34} days=64 no_valid_exit=0
+COMBO band0.96-0.97orig|rp0.3|en+2 signals=75 by_year={2021: 9, 2022: 16, 2023: 3, 2024: 9, 2025: 4, 2026: 34} days=64 no_valid_exit=0
+COMBO band0.96-0.97orig|rp0.5|en+1 signals=247 by_year={2021: 27, 2022: 64, 2023: 12, 2024: 33, 2025: 26, 2026: 85} days=186 no_valid_exit=0
+COMBO band0.96-0.97orig|rp0.5|en+2 signals=247 by_year={2021: 27, 2022: 64, 2023: 12, 2024: 33, 2025: 26, 2026: 85} days=186 no_valid_exit=0
+COMBO band0.96-0.97orig|rp0.7|en+1 signals=487 by_year={2021: 49, 2022: 121, 2023: 26, 2024: 80, 2025: 70, 2026: 141} days=346 no_valid_exit=0
+COMBO band0.96-0.97orig|rp0.7|en+2 signals=487 by_year={2021: 49, 2022: 121, 2023: 26, 2024: 80, 2025: 70, 2026: 141} days=346 no_valid_exit=0
+COMBO band0.97-0.98|rp0.3|en+1 signals=202 by_year={2021: 23, 2022: 51, 2023: 12, 2024: 27, 2025: 19, 2026: 70} days=132 no_valid_exit=0
+COMBO band0.97-0.98|rp0.3|en+2 signals=202 by_year={2021: 23, 2022: 51, 2023: 12, 2024: 27, 2025: 19, 2026: 70} days=132 no_valid_exit=0
+COMBO band0.97-0.98|rp0.5|en+1 signals=572 by_year={2021: 74, 2022: 162, 2023: 50, 2024: 69, 2025: 60, 2026: 157} days=351 no_valid_exit=0
+COMBO band0.97-0.98|rp0.5|en+2 signals=572 by_year={2021: 74, 2022: 162, 2023: 50, 2024: 69, 2025: 60, 2026: 157} days=351 no_valid_exit=0
+COMBO band0.97-0.98|rp0.7|en+1 signals=1010 by_year={2021: 143, 2022: 261, 2023: 91, 2024: 149, 2025: 129, 2026: 237} days=572 no_valid_exit=0
+COMBO band0.97-0.98|rp0.7|en+2 signals=1010 by_year={2021: 143, 2022: 261, 2023: 91, 2024: 149, 2025: 129, 2026: 237} days=572 no_valid_exit=0
+BENCH_EW_OOS2024-26 terminal=1.1141 mdd=-0.2971 weeks=151 window=2024-01-02..2026-11-30
+BENCH_EW_YEAR 2023 terminal=1.0396
+BENCH_EW_YEAR 2024 terminal=1.0151
+BENCH_EW_YEAR 2025 terminal=1.3017
+BENCH_EW_YEAR 2026 terminal=0.8432
+TRAIN_WINDOWS_UNIQUE [(2021, 2022), (2021, 2022, 2023), (2021, 2022, 2023, 2024), (2021, 2022, 2023, 2024, 2025), (2022, 2023), (2022, 2023, 2024), (2023, 2024), (2023, 2024, 2025), (2024, 2025)]
+TRAIN_DONE years=(2021, 2022) seed_base=396000
+TRAIN_DONE years=(2021, 2022, 2023) seed_base=379
+TRAIN_DONE years=(2021, 2022, 2023, 2024) seed_base=396200
+TRAIN_DONE years=(2021, 2022, 2023, 2024, 2025) seed_base=396300
+TRAIN_DONE years=(2022, 2023) seed_base=396400
+TRAIN_DONE years=(2022, 2023, 2024) seed_base=379
+TRAIN_DONE years=(2023, 2024) seed_base=396600
+TRAIN_DONE years=(2023, 2024, 2025) seed_base=379
+TRAIN_DONE years=(2024, 2025) seed_base=396800
+SELECT arm=2y/TERM test=2024 train=[2022, 2023] sel=band0.96-0.97orig|rp0.5|en+1 obj_val=1.8286 train_ntr_med=43 train_n_ev=76 train_TERM=1.8286 train_EVENTMEAN=+0.0178 train_SHARPE=+0.2963 | runnerup=band0.96-0.97orig|rp0.5|en+2(1.5731) orig_obj=1.8286 orig_rank=1/12 inelig=6
+SELECT arm=2y/TERM test=2025 train=[2023, 2024] sel=band0.96-0.97orig|rp0.5|en+2 obj_val=1.7870 train_ntr_med=32 train_n_ev=45 train_TERM=1.7870 train_EVENTMEAN=+0.0239 train_SHARPE=+0.3009 | runnerup=band0.96-0.97orig|rp0.5|en+1(1.5624) orig_obj=1.5624 orig_rank=2/12 inelig=6
+SELECT arm=2y/TERM test=2026 train=[2024, 2025] sel=band0.96-0.97orig|rp0.7|en+1 obj_val=1.5916 train_ntr_med=89 train_n_ev=150 train_TERM=1.5916 train_EVENTMEAN=+0.0070 train_SHARPE=+0.1196 | runnerup=band0.96-0.97orig|rp0.5|en+1(1.5217) orig_obj=1.5217 orig_rank=2/13 inelig=5
+SELECT arm=2y/TERM test=2023 train=[2021, 2022] sel=band0.96-0.97orig|rp0.7|en+2 obj_val=2.0471 train_ntr_med=68 train_n_ev=170 train_TERM=2.0471 train_EVENTMEAN=+0.0157 train_SHARPE=+0.1815 | runnerup=band0.96-0.97orig|rp0.5|en+1(1.8679) orig_obj=1.8679 orig_rank=2/15 inelig=3
+SELECT arm=2y/EVENTMEAN test=2024 train=[2022, 2023] sel=band0.96-0.97orig|rp0.5|en+1 obj_val=0.0178 train_ntr_med=43 train_n_ev=76 train_TERM=1.8286 train_EVENTMEAN=+0.0178 train_SHARPE=+0.2963 | runnerup=band0.96-0.97orig|rp0.5|en+2(0.0175) orig_obj=0.0178 orig_rank=1/12 inelig=6
+SELECT arm=2y/EVENTMEAN test=2025 train=[2023, 2024] sel=band0.97-0.98|rp0.3|en+2 obj_val=0.0251 train_ntr_med=20 train_n_ev=39 train_TERM=1.0559 train_EVENTMEAN=+0.0251 train_SHARPE=+0.2182 | runnerup=band0.96-0.97orig|rp0.5|en+2(0.0239) orig_obj=0.0121 orig_rank=4/12 inelig=6
+SELECT arm=2y/EVENTMEAN test=2026 train=[2024, 2025] sel=band0.97-0.98|rp0.3|en+2 obj_val=0.0170 train_ntr_med=21 train_n_ev=46 train_TERM=0.6816 train_EVENTMEAN=+0.0170 train_SHARPE=+0.1783 | runnerup=band0.97-0.98|rp0.5|en+2(0.0151) orig_obj=0.0064 orig_rank=8/13 inelig=5
+SELECT arm=2y/EVENTMEAN test=2023 train=[2021, 2022] sel=band0.96-0.97orig|rp0.3|en+1 obj_val=0.0255 train_ntr_med=20 train_n_ev=25 train_TERM=1.5094 train_EVENTMEAN=+0.0255 train_SHARPE=+0.6150 | runnerup=band0.96-0.97orig|rp0.5|en+2(0.0168) orig_obj=0.0160 orig_rank=3/15 inelig=3
+SELECT arm=2y/SHARPE test=2024 train=[2022, 2023] sel=band0.96-0.97orig|rp0.5|en+1 obj_val=0.2963 train_ntr_med=43 train_n_ev=76 train_TERM=1.8286 train_EVENTMEAN=+0.0178 train_SHARPE=+0.2963 | runnerup=band0.96-0.97orig|rp0.5|en+2(0.2048) orig_obj=0.2963 orig_rank=1/12 inelig=6
+SELECT arm=2y/SHARPE test=2025 train=[2023, 2024] sel=band0.96-0.97orig|rp0.5|en+2 obj_val=0.3009 train_ntr_med=32 train_n_ev=45 train_TERM=1.7870 train_EVENTMEAN=+0.0239 train_SHARPE=+0.3009 | runnerup=band0.97-0.98|rp0.3|en+2(0.2182) orig_obj=0.2120 orig_rank=3/12 inelig=6
+SELECT arm=2y/SHARPE test=2026 train=[2024, 2025] sel=band0.97-0.98|rp0.5|en+2 obj_val=0.1870 train_ntr_med=56 train_n_ev=129 train_TERM=1.0674 train_EVENTMEAN=+0.0151 train_SHARPE=+0.1870 | runnerup=band0.97-0.98|rp0.3|en+2(0.1783) orig_obj=0.1062 orig_rank=7/13 inelig=5
+SELECT arm=2y/SHARPE test=2023 train=[2021, 2022] sel=band0.96-0.97orig|rp0.3|en+1 obj_val=0.6150 train_ntr_med=20 train_n_ev=25 train_TERM=1.5094 train_EVENTMEAN=+0.0255 train_SHARPE=+0.6150 | runnerup=band0.96-0.97orig|rp0.5|en+1(0.2745) orig_obj=0.2745 orig_rank=2/15 inelig=3
+SELECT arm=3y/TERM test=2024 train=[2021, 2022, 2023] sel=band0.96-0.97orig|rp0.5|en+1 obj_val=2.6208 train_ntr_med=64 train_n_ev=103 train_TERM=2.6208 train_EVENTMEAN=+0.0179 train_SHARPE=+0.3130 | runnerup=band0.96-0.97orig|rp0.5|en+2(2.4670) orig_obj=2.6208 orig_rank=1/16 inelig=2
+SELECT arm=3y/TERM test=2025 train=[2022, 2023, 2024] sel=band0.96-0.97orig|rp0.3|en+2 obj_val=2.7341 train_ntr_med=21 train_n_ev=28 train_TERM=2.7341 train_EVENTMEAN=+0.0569 train_SHARPE=+0.7124 | runnerup=band0.96-0.97orig|rp0.5|en+1(2.0549) orig_obj=2.0549 orig_rank=2/16 inelig=2
+SELECT arm=3y/TERM test=2026 train=[2023, 2024, 2025] sel=band0.96-0.97orig|rp0.5|en+1 obj_val=2.1377 train_ntr_med=53 train_n_ev=71 train_TERM=2.1377 train_EVENTMEAN=+0.0107 train_SHARPE=+0.1825 | runnerup=band0.96-0.97orig|rp0.5|en+2(2.0803) orig_obj=2.1377 orig_rank=1/13 inelig=5
+SELECT arm=3y/EVENTMEAN test=2024 train=[2021, 2022, 2023] sel=band0.96-0.97orig|rp0.3|en+2 obj_val=0.0315 train_ntr_med=21 train_n_ev=28 train_TERM=1.8443 train_EVENTMEAN=+0.0315 train_SHARPE=+0.4544 | runnerup=band0.96-0.97orig|rp0.3|en+1(0.0285) orig_obj=0.0179 orig_rank=4/16 inelig=2
+SELECT arm=3y/EVENTMEAN test=2025 train=[2022, 2023, 2024] sel=band0.96-0.97orig|rp0.3|en+2 obj_val=0.0569 train_ntr_med=21 train_n_ev=28 train_TERM=2.7341 train_EVENTMEAN=+0.0569 train_SHARPE=+0.7124 | runnerup=band0.96-0.97orig|rp0.3|en+1(0.0368) orig_obj=0.0139 orig_rank=4/16 inelig=2
+SELECT arm=3y/EVENTMEAN test=2026 train=[2023, 2024, 2025] sel=band0.97-0.98|rp0.3|en+2 obj_val=0.0228 train_ntr_med=29 train_n_ev=58 train_TERM=1.0339 train_EVENTMEAN=+0.0228 train_SHARPE=+0.2298 | runnerup=band0.96-0.97orig|rp0.5|en+2(0.0157) orig_obj=0.0107 orig_rank=5/13 inelig=5
+SELECT arm=3y/SHARPE test=2024 train=[2021, 2022, 2023] sel=band0.96-0.97orig|rp0.3|en+1 obj_val=0.6660 train_ntr_med=23 train_n_ev=28 train_TERM=1.7608 train_EVENTMEAN=+0.0285 train_SHARPE=+0.6660 | runnerup=band0.96-0.97orig|rp0.3|en+2(0.4544) orig_obj=0.3130 orig_rank=3/16 inelig=2
+SELECT arm=3y/SHARPE test=2025 train=[2022, 2023, 2024] sel=band0.96-0.97orig|rp0.3|en+1 obj_val=0.9806 train_ntr_med=22 train_n_ev=28 train_TERM=2.0505 train_EVENTMEAN=+0.0368 train_SHARPE=+0.9806 | runnerup=band0.96-0.97orig|rp0.3|en+2(0.7124) orig_obj=0.2318 orig_rank=3/16 inelig=2
+SELECT arm=3y/SHARPE test=2026 train=[2023, 2024, 2025] sel=band0.97-0.98|rp0.3|en+2 obj_val=0.2298 train_ntr_med=29 train_n_ev=58 train_TERM=1.0339 train_EVENTMEAN=+0.0228 train_SHARPE=+0.2298 | runnerup=band0.96-0.97orig|rp0.5|en+2(0.2091) orig_obj=0.1825 orig_rank=3/13 inelig=5
+SELECT arm=exp/TERM test=2024 train=[2021, 2022, 2023] sel=band0.96-0.97orig|rp0.5|en+1 obj_val=2.6208 train_ntr_med=64 train_n_ev=103 train_TERM=2.6208 train_EVENTMEAN=+0.0179 train_SHARPE=+0.3130 | runnerup=band0.96-0.97orig|rp0.5|en+2(2.4670) orig_obj=2.6208 orig_rank=1/16 inelig=2
+SELECT arm=exp/TERM test=2025 train=[2021, 2022, 2023, 2024] sel=band0.96-0.97orig|rp0.5|en+1 obj_val=2.9389 train_ntr_med=89 train_n_ev=136 train_TERM=2.9389 train_EVENTMEAN=+0.0148 train_SHARPE=+0.2549 | runnerup=band0.96-0.97orig|rp0.5|en+2(2.9233) orig_obj=2.9389 orig_rank=1/16 inelig=2
+SELECT arm=exp/TERM test=2026 train=[2021, 2022, 2023, 2024, 2025] sel=band0.96-0.97orig|rp0.5|en+1 obj_val=3.9885 train_ntr_med=106 train_n_ev=162 train_TERM=3.9885 train_EVENTMEAN=+0.0137 train_SHARPE=+0.2345 | runnerup=band0.96-0.97orig|rp0.5|en+2(3.4914) orig_obj=3.9885 orig_rank=1/16 inelig=2
+SELECT arm=exp/TERM test=2023 train=[2021, 2022] sel=band0.96-0.97orig|rp0.7|en+2 obj_val=2.0471 train_ntr_med=68 train_n_ev=170 train_TERM=2.0471 train_EVENTMEAN=+0.0157 train_SHARPE=+0.1815 | runnerup=band0.96-0.97orig|rp0.5|en+1(1.8679) orig_obj=1.8679 orig_rank=2/15 inelig=3
+SELECT arm=exp/EVENTMEAN test=2024 train=[2021, 2022, 2023] sel=band0.96-0.97orig|rp0.3|en+2 obj_val=0.0315 train_ntr_med=21 train_n_ev=28 train_TERM=1.8443 train_EVENTMEAN=+0.0315 train_SHARPE=+0.4544 | runnerup=band0.96-0.97orig|rp0.3|en+1(0.0285) orig_obj=0.0179 orig_rank=4/16 inelig=2
+SELECT arm=exp/EVENTMEAN test=2025 train=[2021, 2022, 2023, 2024] sel=band0.96-0.97orig|rp0.3|en+2 obj_val=0.0424 train_ntr_med=29 train_n_ev=37 train_TERM=2.9067 train_EVENTMEAN=+0.0424 train_SHARPE=+0.5454 | runnerup=band0.96-0.97orig|rp0.3|en+1(0.0285) orig_obj=0.0148 orig_rank=5/16 inelig=2
+SELECT arm=exp/EVENTMEAN test=2026 train=[2021, 2022, 2023, 2024, 2025] sel=band0.96-0.97orig|rp0.3|en+2 obj_val=0.0364 train_ntr_med=33 train_n_ev=41 train_TERM=2.6215 train_EVENTMEAN=+0.0364 train_SHARPE=+0.4602 | runnerup=band0.96-0.97orig|rp0.3|en+1(0.0227) orig_obj=0.0137 orig_rank=5/16 inelig=2
+SELECT arm=exp/EVENTMEAN test=2023 train=[2021, 2022] sel=band0.96-0.97orig|rp0.3|en+1 obj_val=0.0255 train_ntr_med=20 train_n_ev=25 train_TERM=1.5094 train_EVENTMEAN=+0.0255 train_SHARPE=+0.6150 | runnerup=band0.96-0.97orig|rp0.5|en+2(0.0168) orig_obj=0.0160 orig_rank=3/15 inelig=3
+SELECT arm=exp/SHARPE test=2024 train=[2021, 2022, 2023] sel=band0.96-0.97orig|rp0.3|en+1 obj_val=0.6660 train_ntr_med=23 train_n_ev=28 train_TERM=1.7608 train_EVENTMEAN=+0.0285 train_SHARPE=+0.6660 | runnerup=band0.96-0.97orig|rp0.3|en+2(0.4544) orig_obj=0.3130 orig_rank=3/16 inelig=2
+SELECT arm=exp/SHARPE test=2025 train=[2021, 2022, 2023, 2024] sel=band0.96-0.97orig|rp0.3|en+1 obj_val=0.6471 train_ntr_med=31 train_n_ev=37 train_TERM=2.0830 train_EVENTMEAN=+0.0285 train_SHARPE=+0.6471 | runnerup=band0.96-0.97orig|rp0.3|en+2(0.5454) orig_obj=0.2549 orig_rank=3/16 inelig=2
+SELECT arm=exp/SHARPE test=2026 train=[2021, 2022, 2023, 2024, 2025] sel=band0.96-0.97orig|rp0.3|en+1 obj_val=0.4841 train_ntr_med=35 train_n_ev=41 train_TERM=1.8479 train_EVENTMEAN=+0.0227 train_SHARPE=+0.4841 | runnerup=band0.96-0.97orig|rp0.3|en+2(0.4602) orig_obj=0.2345 orig_rank=3/16 inelig=2
+SELECT arm=exp/SHARPE test=2023 train=[2021, 2022] sel=band0.96-0.97orig|rp0.3|en+1 obj_val=0.6150 train_ntr_med=20 train_n_ev=25 train_TERM=1.5094 train_EVENTMEAN=+0.0255 train_SHARPE=+0.6150 | runnerup=band0.96-0.97orig|rp0.5|en+1(0.2745) orig_obj=0.2745 orig_rank=2/15 inelig=3
+CONCAT 2y/TERM sel=['band0.96-0.97orig|rp0.5|en+1', 'band0.96-0.97orig|rp0.5|en+2', 'band0.96-0.97orig|rp0.7|en+1'] ntr_med=101 filled_weeks_med=75/151 fin0.25% med=0.7339 p10=0.5163 p90=1.0320 share>1=0.122 fin0.5% med=0.5815 p10=0.4088 p90=0.8165 share>1=0.016 fin1% med=0.3641 p10=0.2560 p90=0.5102 share>1=0.000 MDDmed05=-0.6064 MDDp10_05=-0.7116 weekly_t_vs_EW_med=-1.00 med_draw_term05=0.5815 med_draw_ntr=99
+CONCAT 2y/EVENTMEAN sel=['band0.96-0.97orig|rp0.5|en+1', 'band0.97-0.98|rp0.3|en+2', 'band0.97-0.98|rp0.3|en+2'] ntr_med=57 filled_weeks_med=49/151 fin0.25% med=0.7137 p10=0.5789 p90=0.9019 share>1=0.027 fin0.5% med=0.6247 p10=0.5067 p90=0.7897 share>1=0.004 fin1% med=0.4790 p10=0.3878 p90=0.6059 share>1=0.000 MDDmed05=-0.5278 MDDp10_05=-0.6062 weekly_t_vs_EW_med=-1.06 med_draw_term05=0.6248 med_draw_ntr=57
+CONCAT 2y/SHARPE sel=['band0.96-0.97orig|rp0.5|en+1', 'band0.96-0.97orig|rp0.5|en+2', 'band0.97-0.98|rp0.5|en+2'] ntr_med=81 filled_weeks_med=66/151 fin0.25% med=0.6028 p10=0.4640 p90=0.7881 share>1=0.006 fin0.5% med=0.4997 p10=0.3845 p90=0.6535 share>1=0.000 fin1% med=0.3428 p10=0.2636 p90=0.4488 share>1=0.000 MDDmed05=-0.6742 MDDp10_05=-0.7407 weekly_t_vs_EW_med=-1.20 med_draw_term05=0.4997 med_draw_ntr=81
+CONCAT 3y/TERM sel=['band0.96-0.97orig|rp0.5|en+1', 'band0.96-0.97orig|rp0.3|en+2', 'band0.96-0.97orig|rp0.5|en+1'] ntr_med=73 filled_weeks_med=56/151 fin0.25% med=1.1275 p10=0.8815 p90=1.4273 share>1=0.732 fin0.5% med=0.9523 p10=0.7444 p90=1.2058 share>1=0.397 fin1% med=0.6786 p10=0.5301 p90=0.8603 share>1=0.012 MDDmed05=-0.3738 MDDp10_05=-0.4688 weekly_t_vs_EW_med=-0.27 med_draw_term05=0.9523 med_draw_ntr=73
+CONCAT 3y/EVENTMEAN sel=['band0.96-0.97orig|rp0.3|en+2', 'band0.96-0.97orig|rp0.3|en+2', 'band0.97-0.98|rp0.3|en+2'] ntr_med=35 filled_weeks_med=32/151 fin0.25% med=0.8473 p10=0.7045 p90=1.0540 share>1=0.180 fin0.5% med=0.7815 p10=0.6494 p90=0.9723 share>1=0.067 fin1% med=0.6641 p10=0.5513 p90=0.8267 share>1=0.004 MDDmed05=-0.5377 MDDp10_05=-0.6159 weekly_t_vs_EW_med=-0.62 med_draw_term05=0.7815 med_draw_ntr=35
+CONCAT 3y/SHARPE sel=['band0.96-0.97orig|rp0.3|en+1', 'band0.96-0.97orig|rp0.3|en+1', 'band0.97-0.98|rp0.3|en+2'] ntr_med=35 filled_weeks_med=32/151 fin0.25% med=0.6216 p10=0.5164 p90=0.7765 share>1=0.000 fin0.5% med=0.5727 p10=0.4757 p90=0.7159 share>1=0.000 fin1% med=0.4860 p10=0.4035 p90=0.6076 share>1=0.000 MDDmed05=-0.5195 MDDp10_05=-0.6009 weekly_t_vs_EW_med=-1.29 med_draw_term05=0.5728 med_draw_ntr=35
+CONCAT exp/TERM sel=['band0.96-0.97orig|rp0.5|en+1', 'band0.96-0.97orig|rp0.5|en+1', 'band0.96-0.97orig|rp0.5|en+1'] ntr_med=86 filled_weeks_med=66/151 fin0.25% med=1.7096 p10=1.3403 p90=2.1582 share>1=0.999 fin0.5% med=1.4020 p10=1.0981 p90=1.7705 share>1=0.966 fin1% med=0.9415 p10=0.7373 p90=1.1910 share>1=0.365 MDDmed05=-0.3314 MDDp10_05=-0.4015 weekly_t_vs_EW_med=0.39 med_draw_term05=1.4022 med_draw_ntr=86
+CONCAT exp/EVENTMEAN sel=['band0.96-0.97orig|rp0.3|en+2', 'band0.96-0.97orig|rp0.3|en+2', 'band0.96-0.97orig|rp0.3|en+2'] ntr_med=30 filled_weeks_med=30/151 fin0.25% med=1.5497 p10=1.3557 p90=1.7118 share>1=1.000 fin0.5% med=1.4477 p10=1.2649 p90=1.5944 share>1=1.000 fin1% med=1.2564 p10=1.1005 p90=1.3825 share>1=1.000 MDDmed05=-0.3273 MDDp10_05=-0.3273 weekly_t_vs_EW_med=0.41 med_draw_term05=1.4477 med_draw_ntr=30
+CONCAT exp/SHARPE sel=['band0.96-0.97orig|rp0.3|en+1', 'band0.96-0.97orig|rp0.3|en+1', 'band0.96-0.97orig|rp0.3|en+1'] ntr_med=33 filled_weeks_med=32/151 fin0.25% med=0.8720 p10=0.8148 p90=0.9299 share>1=0.000 fin0.5% med=0.8072 p10=0.7544 p90=0.8642 share>1=0.000 fin1% med=0.6920 p10=0.6448 p90=0.7460 share>1=0.000 MDDmed05=-0.3302 MDDp10_05=-0.3671 weekly_t_vs_EW_med=-0.63 med_draw_term05=0.8072 med_draw_ntr=33
+CONCAT FIXED_ORIG sel=['band0.96-0.97orig|rp0.5|en+1', 'band0.96-0.97orig|rp0.5|en+1', 'band0.96-0.97orig|rp0.5|en+1'] ntr_med=86 filled_weeks_med=66/151 fin0.25% med=1.7095 p10=1.3417 p90=2.1920 share>1=0.999 fin0.5% med=1.4020 p10=1.0997 p90=1.7993 share>1=0.963 fin1% med=0.9419 p10=0.7374 p90=1.2102 share>1=0.382 MDDmed05=-0.3304 MDDp10_05=-0.4026 weekly_t_vs_EW_med=0.39 med_draw_term05=1.4021 med_draw_ntr=86
+PERFOLD 2y/TERM 2024:med=1.1454(p10=1.0099,ntr=25,sig=33) 2025:med=1.1411(p10=1.1243,ntr=16,sig=26) 2026:med=0.4414(p10=0.3136,ntr=60,sig=141)
+PERFOLD 2y/EVENTMEAN 2024:med=1.1454(p10=1.0099,ntr=25,sig=33) 2025:med=1.0318(p10=1.0221,ntr=9,sig=19) 2026:med=0.5416(p10=0.4510,ntr=23,sig=70)
+PERFOLD 2y/SHARPE 2024:med=1.1454(p10=1.0099,ntr=25,sig=33) 2025:med=1.1411(p10=1.1243,ntr=16,sig=26) 2026:med=0.3747(p10=0.2951,ntr=40,sig=157)
+PERFOLD 3y/TERM 2024:med=1.1454(p10=1.0099,ntr=25,sig=33) 2025:med=0.9196(p10=0.9196,ntr=4,sig=4) 2026:med=0.9201(p10=0.7342,ntr=44,sig=85)
+PERFOLD 3y/EVENTMEAN 2024:med=1.5761(p10=1.5761,ntr=8,sig=9) 2025:med=0.9196(p10=0.9196,ntr=4,sig=4) 2026:med=0.5416(p10=0.4510,ntr=23,sig=70)
+PERFOLD 3y/SHARPE 2024:med=1.1920(p10=1.1920,ntr=8,sig=9) 2025:med=0.8871(p10=0.8871,ntr=4,sig=4) 2026:med=0.5416(p10=0.4510,ntr=23,sig=70)
+PERFOLD exp/TERM 2024:med=1.1454(p10=1.0099,ntr=25,sig=33) 2025:med=1.3436(p10=1.2958,ntr=17,sig=26) 2026:med=0.9201(p10=0.7342,ntr=44,sig=85)
+PERFOLD exp/EVENTMEAN 2024:med=1.5761(p10=1.5761,ntr=8,sig=9) 2025:med=0.9196(p10=0.9196,ntr=4,sig=4) 2026:med=0.9988(p10=0.8727,ntr=18,sig=34)
+PERFOLD exp/SHARPE 2024:med=1.1920(p10=1.1920,ntr=8,sig=9) 2025:med=0.8871(p10=0.8871,ntr=4,sig=4) 2026:med=0.7634(p10=0.7134,ntr=21,sig=34)
+PERFOLD FIXED_ORIG 2024:med=1.1454(p10=1.0099,ntr=25,sig=33) 2025:med=1.3436(p10=1.2958,ntr=17,sig=26) 2026:med=0.9201(p10=0.7342,ntr=44,sig=85)
+EVENT_OOS 2y/TERM n=200 mean=-0.0027 median=-0.0036 win=0.440 t=-0.53 net05_mean=-0.0077
+EVENT_OOS 2y/EVENTMEAN n=122 mean=+0.0042 median=-0.0001 win=0.500 t=0.53 net05_mean=-0.0008
+EVENT_OOS 2y/SHARPE n=216 mean=+0.0083 median=+0.0039 win=0.519 t=1.39 net05_mean=+0.0033
+EVENT_OOS 3y/TERM n=122 mean=+0.0029 median=-0.0015 win=0.459 t=0.45 net05_mean=-0.0021
+EVENT_OOS 3y/EVENTMEAN n=83 mean=+0.0052 median=-0.0008 win=0.494 t=0.44 net05_mean=+0.0002
+EVENT_OOS 3y/SHARPE n=83 mean=-0.0006 median=-0.0008 win=0.494 t=-0.06 net05_mean=-0.0056
+EVENT_OOS exp/TERM n=144 mean=+0.0052 median=-0.0011 win=0.472 t=0.91 net05_mean=+0.0002
+EVENT_OOS exp/EVENTMEAN n=47 mean=+0.0225 median=+0.0169 win=0.596 t=1.43 net05_mean=+0.0175
+EVENT_OOS exp/SHARPE n=47 mean=+0.0033 median=+0.0031 win=0.532 t=0.30 net05_mean=-0.0017
+EVENT_OOS FIXED_ORIG n=144 mean=+0.0052 median=-0.0011 win=0.472 t=0.91 net05_mean=+0.0002
+CURVE_MONTHLY_NAV median_draw@0.5% cols=2y/TERM 2y/EVENTMEAN 2y/SHARPE 3y/TERM 3y/EVENTMEAN 3y/SHARPE exp/TERM exp/EVENTMEAN exp/SHARPE FIXED_ORIG EW
+NAV 2024-01-31 1.0255 1.0255 1.0255 1.0255 1.0000 1.0000 1.0255 1.0000 1.0000 1.0255 0.8427
+NAV 2024-02-29 1.0210 1.0210 1.0210 1.0210 1.2805 1.0775 1.0770 1.2805 1.0775 1.0821 0.8912
+NAV 2024-03-29 1.0061 1.0061 1.0061 1.0061 1.2805 1.0775 1.0613 1.2805 1.0775 1.0663 0.9334
+NAV 2024-04-30 1.0119 1.1579 1.1579 1.1579 1.2805 1.0775 1.0674 1.2805 1.0775 1.2272 0.9296
+NAV 2024-05-31 1.0518 1.2036 1.2036 1.2036 1.2805 1.0775 1.1095 1.2805 1.0775 1.2757 0.9165
+NAV 2024-06-28 1.1321 1.2955 1.2955 1.2955 1.6010 1.1914 1.1943 1.6010 1.1914 1.3731 0.8353
+NAV 2024-07-31 1.1637 1.3317 1.3317 1.3317 1.6010 1.1914 1.2276 1.6010 1.1914 1.4114 0.8339
+NAV 2024-08-30 1.1278 1.2906 1.2906 1.2906 1.6905 1.1889 1.1897 1.6905 1.1889 1.3679 0.8015
+NAV 2024-09-30 1.0526 1.2045 1.2045 1.2045 1.5761 1.1920 1.1103 1.5761 1.1920 1.2766 0.9640
+NAV 2024-10-31 1.0526 1.2045 1.2045 1.2045 1.5761 1.1920 1.1103 1.5761 1.1920 1.2766 1.0084
+NAV 2024-11-29 1.0526 1.2045 1.2045 1.2045 1.5761 1.1920 1.1103 1.5761 1.1920 1.2766 1.0516
+NAV 2024-12-31 1.0099 1.1557 1.1557 1.1454 1.5761 1.1920 1.0559 1.5761 1.1920 1.2139 1.0151
+NAV 2025-01-27 1.0342 1.0907 1.1835 1.1454 1.5761 1.1920 1.1994 1.5761 1.1920 1.3482 0.9969
+NAV 2025-02-28 1.0271 1.0906 1.1753 1.1454 1.5761 1.1920 1.1861 1.5761 1.1920 1.3333 1.0511
+NAV 2025-03-31 0.8937 1.0906 1.0226 1.0416 1.4332 1.0983 1.0929 1.4332 1.0983 1.2285 1.0589
+NAV 2025-04-30 0.9284 1.1880 0.9684 1.0548 1.4514 1.0963 1.2687 1.4514 1.0963 1.3781 1.0381
+NAV 2025-05-30 0.9581 1.1879 0.9994 1.0548 1.4514 1.0963 1.2890 1.4514 1.0963 1.4001 1.0844
+NAV 2025-06-30 1.0158 1.1879 1.0595 1.0548 1.4514 1.0963 1.3027 1.4514 1.0963 1.4151 1.1288
+NAV 2025-07-31 1.0158 1.1812 1.0595 1.0548 1.4514 1.0963 1.3027 1.4514 1.0963 1.4151 1.1772
+NAV 2025-08-29 1.0158 1.1812 1.0595 1.0548 1.4514 1.0963 1.3027 1.4514 1.0963 1.4151 1.2621
+NAV 2025-09-30 1.1635 1.1812 1.2136 0.9839 1.3539 1.0490 1.4896 1.3539 1.0490 1.6181 1.2699
+NAV 2025-10-31 1.1635 1.1812 1.2136 0.9839 1.3539 1.0490 1.4896 1.3539 1.0490 1.6181 1.2978
+NAV 2025-11-28 1.2456 1.1812 1.2993 1.0533 1.4494 1.0574 1.5016 1.4494 1.0574 1.6311 1.2964
+NAV 2025-12-31 1.2456 1.1812 1.2993 1.0533 1.4494 1.0574 1.5016 1.4494 1.0574 1.6311 1.3213
+NAV 2026-01-30 1.1203 1.1812 1.3859 1.0154 1.4494 1.0574 1.4475 1.4494 1.0574 1.5723 1.4126
+NAV 2026-02-27 1.0818 1.1812 1.3859 1.0194 1.4494 1.0574 1.4532 1.4665 1.0507 1.5785 1.4641
+NAV 2026-03-31 1.4537 1.2286 1.3421 1.1061 1.5076 1.0999 1.9142 1.6629 1.1014 1.7129 1.3421
+NAV 2026-04-30 1.2475 1.1300 1.4619 1.0796 1.4329 1.0117 1.8795 1.7177 1.1390 1.6818 1.4011
+NAV 2026-05-29 1.2696 1.1888 1.5380 1.1390 1.5074 1.0643 1.9829 1.7177 1.1390 1.7744 1.3367
+NAV 2026-06-30 1.1305 0.9632 1.1125 0.8697 1.2213 0.8623 1.5727 1.5899 1.0525 1.4868 1.2401
+NAV 2026-07-31 0.7505 0.6928 0.5345 0.7854 0.8645 0.6352 1.4271 1.2185 0.8021 1.3704 1.1928
+NAV 2026-08-31 0.7058 0.6991 0.5961 1.1005 0.8722 0.6409 1.5066 1.4636 1.0201 1.7390 1.2852
+NAV 2026-09-30 0.7632 0.6634 0.6392 1.0744 0.8277 0.6082 1.4709 1.5360 0.9818 1.6203 1.2546
+NAV 2026-10-30 0.6084 0.6634 0.6435 0.9563 0.8277 0.6082 1.3092 1.3934 0.8739 1.4422 1.1213
+NAV 2026-11-30 0.5815 0.6248 0.4997 0.9523 0.7815 0.5728 1.4022 1.4477 0.8072 1.4021 1.1141
+SEGMENT_NAV 2y/TERM 2024:1.0000->1.0099(x1.0099,ntr=25) 2025:1.0099->1.2456(x1.2334,ntr=16) 2026:1.2456->0.5815(x0.4668,ntr=58) final=0.5815
+SEGMENT_NAV 2y/EVENTMEAN 2024:1.0000->1.1557(x1.1557,ntr=25) 2025:1.1557->1.1812(x1.0221,ntr=9) 2026:1.1812->0.6248(x0.5289,ntr=23) final=0.6248
+SEGMENT_NAV 2y/SHARPE 2024:1.0000->1.1557(x1.1557,ntr=25) 2025:1.1557->1.2993(x1.1243,ntr=16) 2026:1.2993->0.4997(x0.3846,ntr=40) final=0.4997
+SEGMENT_NAV 3y/TERM 2024:1.0000->1.1454(x1.1454,ntr=25) 2025:1.1454->1.0533(x0.9196,ntr=4) 2026:1.0533->0.9523(x0.9041,ntr=44) final=0.9523
+SEGMENT_NAV 3y/EVENTMEAN 2024:1.0000->1.5761(x1.5761,ntr=8) 2025:1.5761->1.4494(x0.9196,ntr=4) 2026:1.4494->0.7815(x0.5392,ntr=23) final=0.7815
+SEGMENT_NAV 3y/SHARPE 2024:1.0000->1.1920(x1.1920,ntr=8) 2025:1.1920->1.0574(x0.8871,ntr=4) 2026:1.0574->0.5728(x0.5417,ntr=23) final=0.5728
+SEGMENT_NAV exp/TERM 2024:1.0000->1.0559(x1.0559,ntr=25) 2025:1.0559->1.5016(x1.4222,ntr=17) 2026:1.5016->1.4022(x0.9338,ntr=44) final=1.4022
+SEGMENT_NAV exp/EVENTMEAN 2024:1.0000->1.5761(x1.5761,ntr=8) 2025:1.5761->1.4494(x0.9196,ntr=4) 2026:1.4494->1.4477(x0.9988,ntr=18) final=1.4477
+SEGMENT_NAV exp/SHARPE 2024:1.0000->1.1920(x1.1920,ntr=8) 2025:1.1920->1.0574(x0.8871,ntr=4) 2026:1.0574->0.8072(x0.7634,ntr=21) final=0.8072
+SEGMENT_NAV FIXED_ORIG 2024:1.0000->1.2139(x1.2139,ntr=25) 2025:1.2139->1.6311(x1.3436,ntr=17) 2026:1.6311->1.4021(x0.8596,ntr=44) final=1.4021
+STITCH_TRADES arm=3y/TERM median_draw cost=0.5% (entry sym exit gross fill_frac factor cumNAV combo_of_entry_year)
+TRADE entry=2024-01-24 sym=sz000554 exit=2024-01-25 gross=+0.0311 fill=0.9760 factor=1.0255 cumNAV=1.0255 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2024-02-01 sym=sz003007 exit=2024-02-05 gross=-0.0597 fill=0.7104 factor=0.9540 cumNAV=0.9784 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2024-02-07 sym=sh601360 exit=2024-02-08 gross=+0.0622 fill=0.9450 factor=1.0541 cumNAV=1.0313 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2024-02-20 sym=sh603860 exit=2024-02-21 gross=+0.0530 fill=0.9880 factor=1.0475 cumNAV=1.0802 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2024-02-22 sym=sz000565 exit=2024-02-23 gross=+0.0273 fill=0.9658 factor=1.0216 cumNAV=1.1035 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2024-02-27 sym=sh600243 exit=2024-02-29 gross=-0.0725 fill=0.9650 factor=0.9252 cumNAV=1.0210 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2024-03-05 sym=sh603214 exit=2024-03-06 gross=+0.0046 fill=0.9170 factor=0.9996 cumNAV=1.0206 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2024-03-07 sym=sz003021 exit=2024-03-08 gross=-0.0095 fill=0.9774 factor=0.9858 cumNAV=1.0061 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2024-04-19 sym=sh603065 exit=2024-04-22 gross=-0.0294 fill=0.9860 factor=0.9661 cumNAV=0.9720 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2024-04-24 sym=sz002883 exit=2024-04-25 gross=+0.2076 fill=0.9440 factor=1.1913 cumNAV=1.1579 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2024-05-27 sym=sz002719 exit=2024-05-28 gross=+0.0469 fill=0.9425 factor=1.0395 cumNAV=1.2036 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2024-06-05 sym=sh600119 exit=2024-06-06 gross=-0.0775 fill=0.9904 factor=0.9182 cumNAV=1.1052 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2024-06-11 sym=sz002861 exit=2024-06-12 gross=+0.1041 fill=0.9336 factor=1.0925 cumNAV=1.2075 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2024-06-17 sym=sh600355 exit=2024-06-18 gross=+0.0654 fill=0.9951 factor=1.0601 cumNAV=1.2801 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2024-06-24 sym=sz002173 exit=2024-06-25 gross=+0.0177 fill=0.9492 factor=1.0121 cumNAV=1.2955 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2024-06-28 sym=sz002188 exit=2024-07-01 gross=+0.0490 fill=0.9867 factor=1.0434 cumNAV=1.3517 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2024-07-24 sym=sh600732 exit=2024-07-25 gross=-0.0104 fill=0.9650 factor=0.9852 cumNAV=1.3317 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2024-08-05 sym=sz001231 exit=2024-08-06 gross=-0.0315 fill=0.8772 factor=0.9680 cumNAV=1.2891 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2024-08-09 sym=sh600265 exit=2024-08-12 gross=-0.0497 fill=0.8820 factor=0.9518 cumNAV=1.2269 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2024-08-13 sym=sz002246 exit=2024-08-14 gross=+0.0666 fill=0.9912 factor=1.0610 cumNAV=1.3018 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2024-08-23 sym=sz002762 exit=2024-08-26 gross=-0.0039 fill=0.9633 factor=0.9914 cumNAV=1.2906 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2024-09-04 sym=sz002723 exit=2024-09-05 gross=+0.0076 fill=0.9975 factor=1.0026 cumNAV=1.2940 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2024-09-06 sym=sh603002 exit=2024-09-09 gross=-0.0155 fill=0.9922 factor=0.9796 cumNAV=1.2676 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2024-09-12 sym=sh603004 exit=2024-09-13 gross=-0.0526 fill=0.8650 factor=0.9502 cumNAV=1.2045 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2024-12-30 sym=sz002188 exit=2024-12-31 gross=-0.0445 fill=0.9912 factor=0.9509 cumNAV=1.1454 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2025-03-27 sym=sz002856 exit=2025-03-31 gross=-0.0930 fill=0.9250 factor=0.9094 cumNAV=1.0416 combo=band0.96-0.97orig|rp0.3|en+2
+TRADE entry=2025-04-16 sym=sz001382 exit=2025-04-18 gross=+0.0190 fill=0.9076 factor=1.0127 cumNAV=1.0548 combo=band0.96-0.97orig|rp0.3|en+2
+TRADE entry=2025-09-24 sym=sh600735 exit=2025-09-26 gross=-0.0651 fill=0.9584 factor=0.9328 cumNAV=0.9839 combo=band0.96-0.97orig|rp0.3|en+2
+TRADE entry=2025-11-21 sym=sh601208 exit=2025-11-25 gross=+0.0843 fill=0.8900 factor=1.0706 cumNAV=1.0533 combo=band0.96-0.97orig|rp0.3|en+2
+TRADE entry=2026-01-14 sym=sh600721 exit=2026-01-15 gross=-0.0347 fill=0.9090 factor=0.9640 cumNAV=1.0154 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2026-02-05 sym=sh600403 exit=2026-02-06 gross=-0.0014 fill=0.9926 factor=0.9936 cumNAV=1.0089 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2026-02-24 sym=sz000798 exit=2026-02-25 gross=+0.0157 fill=0.9664 factor=1.0104 cumNAV=1.0194 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2026-03-04 sym=sh603778 exit=2026-03-05 gross=+0.0401 fill=0.8970 factor=1.0315 cumNAV=1.0515 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2026-03-09 sym=sz002227 exit=2026-03-10 gross=-0.0019 fill=0.9324 factor=0.9935 cumNAV=1.0447 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2026-03-16 sym=sh600756 exit=2026-03-17 gross=+0.0695 fill=0.8490 factor=1.0548 cumNAV=1.1019 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2026-03-23 sym=sh600604 exit=2026-03-24 gross=-0.0073 fill=0.9918 factor=0.9878 cumNAV=1.0885 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2026-03-27 sym=sh600682 exit=2026-03-30 gross=+0.0219 fill=0.9576 factor=1.0162 cumNAV=1.1061 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2026-04-08 sym=sz000830 exit=2026-04-09 gross=+0.0400 fill=0.9738 factor=1.0341 cumNAV=1.1439 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2026-04-10 sym=sz000078 exit=2026-04-13 gross=-0.0243 fill=0.9646 factor=0.9718 cumNAV=1.1116 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2026-04-21 sym=sz002331 exit=2026-04-22 gross=+0.0023 fill=0.9504 factor=0.9974 cumNAV=1.1088 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2026-04-24 sym=sh600986 exit=2026-04-27 gross=-0.0231 fill=0.9360 factor=0.9737 cumNAV=1.0796 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2026-05-22 sym=sz000536 exit=2026-05-25 gross=+0.0604 fill=0.9936 factor=1.0550 cumNAV=1.1390 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2026-05-29 sym=sz002688 exit=2026-06-01 gross=-0.0468 fill=0.9809 factor=0.9492 cumNAV=1.0812 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2026-06-08 sym=sh600819 exit=2026-06-09 gross=+0.0088 fill=0.9520 factor=1.0036 cumNAV=1.0851 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2026-06-11 sym=sh603636 exit=2026-06-12 gross=-0.0643 fill=0.9330 factor=0.9353 cumNAV=1.0149 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2026-06-15 sym=sh603180 exit=2026-06-16 gross=-0.1070 fill=0.8455 factor=0.9053 cumNAV=0.9188 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2026-06-22 sym=sz002159 exit=2026-06-23 gross=-0.0007 fill=0.9695 factor=0.9945 cumNAV=0.9137 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2026-06-25 sym=sz002550 exit=2026-06-26 gross=-0.0463 fill=0.9405 factor=0.9518 cumNAV=0.8697 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2026-06-30 sym=sh603318 exit=2026-07-01 gross=+0.0654 fill=0.9330 factor=1.0563 cumNAV=0.9186 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2026-07-02 sym=sh603353 exit=2026-07-03 gross=-0.1148 fill=0.8156 factor=0.9023 cumNAV=0.8289 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2026-07-06 sym=sh601069 exit=2026-07-07 gross=-0.0184 fill=0.7512 factor=0.9824 cumNAV=0.8144 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2026-07-09 sym=sh600749 exit=2026-07-10 gross=+0.0034 fill=0.8880 factor=0.9986 cumNAV=0.8132 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2026-07-13 sym=sz002865 exit=2026-07-14 gross=-0.1174 fill=0.5400 factor=0.9339 cumNAV=0.7594 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2026-07-21 sym=sh600969 exit=2026-07-22 gross=-0.0327 fill=0.9405 factor=0.9645 cumNAV=0.7325 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2026-07-27 sym=sz002189 exit=2026-07-28 gross=+0.0162 fill=0.9250 factor=1.0104 cumNAV=0.7401 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2026-07-29 sym=sh600629 exit=2026-07-30 gross=+0.0723 fill=0.9100 factor=1.0612 cumNAV=0.7854 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2026-07-31 sym=sh603171 exit=2026-08-03 gross=+0.1520 fill=0.8000 factor=1.1176 cumNAV=0.8778 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2026-08-05 sym=sz001267 exit=2026-08-06 gross=+0.2531 fill=0.9291 factor=1.2306 cumNAV=1.0801 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2026-08-13 sym=sh603232 exit=2026-08-14 gross=-0.0878 fill=0.8715 factor=0.9191 cumNAV=0.9928 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2026-08-19 sym=sh600367 exit=2026-08-21 gross=-0.0627 fill=0.7400 factor=0.9499 cumNAV=0.9431 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2026-08-24 sym=sh603095 exit=2026-08-25 gross=+0.1156 fill=0.8820 factor=1.0976 cumNAV=1.0351 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2026-08-26 sym=sh600470 exit=2026-08-27 gross=+0.0702 fill=0.9690 factor=1.0632 cumNAV=1.1005 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2026-08-31 sym=sh600714 exit=2026-09-01 gross=+0.0119 fill=0.9250 factor=1.0064 cumNAV=1.1075 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2026-09-11 sym=sh603316 exit=2026-09-14 gross=-0.0197 fill=0.9132 factor=0.9774 cumNAV=1.0825 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2026-09-17 sym=sz002806 exit=2026-09-18 gross=-0.0033 fill=0.9042 factor=0.9925 cumNAV=1.0744 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2026-10-09 sym=sh603823 exit=2026-10-12 gross=-0.1218 fill=0.9002 factor=0.8859 cumNAV=0.9518 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2026-10-19 sym=sz000887 exit=2026-10-20 gross=+0.0105 fill=0.8560 factor=1.0047 cumNAV=0.9563 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2026-10-30 sym=sh603382 exit=2026-11-02 gross=+0.0266 fill=0.9600 factor=1.0207 cumNAV=0.9761 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2026-11-04 sym=sz002105 exit=2026-11-05 gross=-0.0390 fill=0.9702 factor=0.9573 cumNAV=0.9344 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2026-11-06 sym=sh603068 exit=2026-11-09 gross=-0.0055 fill=0.7220 factor=0.9924 cumNAV=0.9273 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2026-11-19 sym=sz002463 exit=2026-11-20 gross=+0.0403 fill=0.7721 factor=1.0272 cumNAV=0.9526 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2026-11-23 sym=sh603948 exit=2026-11-24 gross=+0.0709 fill=0.9450 factor=1.0623 cumNAV=1.0119 combo=band0.96-0.97orig|rp0.5|en+1
+TRADE entry=2026-11-25 sym=sh603725 exit=2026-11-26 gross=-0.0553 fill=0.9760 factor=0.9411 cumNAV=0.9523 combo=band0.96-0.97orig|rp0.5|en+1
+BEST5_MEDPATH entry=2026-08-05 sym=sz001267 gross=+0.2531 exit=2026-08-06
+BEST5_MEDPATH entry=2024-04-24 sym=sz002883 gross=+0.2076 exit=2024-04-25
+BEST5_MEDPATH entry=2026-07-31 sym=sh603171 gross=+0.1520 exit=2026-08-03
+BEST5_MEDPATH entry=2026-08-24 sym=sh603095 gross=+0.1156 exit=2026-08-25
+BEST5_MEDPATH entry=2024-06-11 sym=sz002861 gross=+0.1041 exit=2024-06-12
+WORST5_MEDPATH entry=2026-10-09 sym=sh603823 gross=-0.1218 exit=2026-10-12
+WORST5_MEDPATH entry=2026-07-13 sym=sz002865 gross=-0.1174 exit=2026-07-14
+WORST5_MEDPATH entry=2026-07-02 sym=sh603353 gross=-0.1148 exit=2026-07-03
+WORST5_MEDPATH entry=2026-06-15 sym=sh603180 gross=-0.1070 exit=2026-06-16
+WORST5_MEDPATH entry=2025-03-27 sym=sz002856 gross=-0.0930 exit=2025-03-31
+CONCAT_EXT2023-26 2y/TERM sel2023=band0.96-0.97orig|rp0.7|en+2 ntr_med=120 fin0.25% med=0.7839 p10=0.5575 p90=1.0996 fin0.5% med=0.5933 p10=0.4222 p90=0.8325 fin1% med=0.3396 p10=0.2414 p90=0.4760 MDDmed05=-0.6069
+CONCAT_EXT2023-26 2y/EVENTMEAN sel2023=band0.96-0.97orig|rp0.3|en+1 ntr_med=60 fin0.25% med=0.8373 p10=0.6700 p90=1.0602 fin0.5% med=0.7282 p10=0.5826 p90=0.9226 fin1% med=0.5502 p10=0.4400 p90=0.6980 MDDmed05=-0.5273
+CONCAT_EXT2023-26 2y/SHARPE sel2023=band0.96-0.97orig|rp0.3|en+1 ntr_med=84 fin0.25% med=0.7039 p10=0.5407 p90=0.9231 fin0.5% med=0.5794 p10=0.4451 p90=0.7604 fin1% med=0.3925 p10=0.3010 p90=0.5152 MDDmed05=-0.6736
+CONCAT_EXT2023-26 exp/TERM sel2023=band0.96-0.97orig|rp0.7|en+2 ntr_med=106 fin0.25% med=1.8224 p10=1.4213 p90=2.3420 fin0.5% med=1.4295 p10=1.1139 p90=1.8386 fin1% med=0.8781 p10=0.6838 p90=1.1312 MDDmed05=-0.3320
+CONCAT_EXT2023-26 exp/EVENTMEAN sel2023=band0.96-0.97orig|rp0.3|en+1 ntr_med=33 fin0.25% med=1.7508 p10=1.5803 p90=1.9953 fin0.5% med=1.6223 p10=1.4645 p90=1.8459 fin1% med=1.3922 p10=1.2568 p90=1.5788 MDDmed05=-0.3273
+CONCAT_EXT2023-26 exp/SHARPE sel2023=band0.96-0.97orig|rp0.3|en+1 ntr_med=36 fin0.25% med=1.0126 p10=0.9498 p90=1.0839 fin0.5% med=0.9317 p10=0.8734 p90=1.0005 fin1% med=0.7894 p10=0.7363 p90=0.8519 MDDmed05=-0.3302
+CONCAT_EXT2023-26 FIXED_ORIG ntr_med=97 fin0.25% med=2.4496 p10=1.9163 p90=3.1540 fin0.5% med=1.9625 p10=1.5346 p90=2.5285 fin1% med=1.2578 p10=0.9825 p90=1.6219 MDDmed05=-0.3314
+BENCH_EW_2023-26 terminal=1.1582 mdd=-0.3055
+ROBUST arms_beat_fixed_orig=1/9 arms_above_1=2/9 best_arm=exp/EVENTMEAN(1.4477) worst_arm=2y/SHARPE(0.4997) fixed=1.4020 orig_selected_folds=8/27
+RUNTIME_SEC 15.4
+NOTE arms/windows/objectives chosen after 379 -> sensitivity check not pristine OOS; best-of-9 is selection-biased, judge the distribution; 2026 partial; auction fill/slippage 未核实; same-day candidates not independent; EVENTMEAN/SHARPE use overlapping all-signal pool (not sequential). Paper only.
