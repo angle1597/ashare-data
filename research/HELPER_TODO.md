@@ -501,3 +501,29 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 389. 资金容量：本金1万/10万/50万/100万下62可成交比例与冲击成本估计。 交付 research/helper/389_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
 390. 汇总页：把所有已通过项目写成 research/helper/summary_passed.md，列终值中位、p值、是否过滚动样本外、主要风险，一页纸。 交付 research/helper/390_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
 391. 从已有结论里提出你自己认为最有价值的3个新方向，各做最小验证并交P2固定表。 交付 research/helper/391_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+
+392. W4 2026年单年衰减归因：按月/按市场环境(指数涨跌、成交额分位)拆分，找衰减原因。交付路径 research/helper/392_w4_lastq/（report.md＋run.py＋output.txt，按P2固定表）。
+393. W4 开盘滑点0/0.3/0.6/1%敏感性，低开带成交可行性。交付路径 research/helper/393_w4_slip/（report.md＋run.py＋output.txt，按P2固定表）。
+394. W4 低开带参数邻域(0.95-0.98，步长0.005)与终值热图。交付路径 research/helper/394_w4_band/（report.md＋run.py＋output.txt，按P2固定表）。
+395. W4 资金容量：1万/10万/50万/100万下按成交额占比限制的终值。交付路径 research/helper/395_w4_capacity/（report.md＋run.py＋output.txt，按P2固定表）。
+396. W4 滚动样本外：每年用前3年定参数、测下一年，汇总拼接曲线。交付路径 research/helper/396_w4_rollingoos/（report.md＋run.py＋output.txt，按P2固定表）。
+397. W4 vs 主板等权按周超额t值、分年，含0.5%成本。交付路径 research/helper/397_w4_vs_ew_weekly/（report.md＋run.py＋output.txt，按P2固定表）。
+398. W4 在大盘MA20上/下分别的表现，门控是否稳定改善。交付路径 research/helper/398_w4_regime/（report.md＋run.py＋output.txt，按P2固定表）。
+399. W4 持有1/2/3/5日退出对比(T+1，跌停顺延)。交付路径 research/helper/399_w4_holdN/（report.md＋run.py＋output.txt，按P2固定表）。
+400. 冷门池纸面跟踪日志：自动每日更新候选与次日实际成交可行性。交付路径 research/helper/400_pool_paper_log/（report.md＋run.py＋output.txt，按P2固定表）。
+401. 冷门池v2规则滚动样本外与三档成本终值。交付路径 research/helper/401_pool_v2_rolling/（report.md＋run.py＋output.txt，按P2固定表）。
+402. 冷门池vs同资格随机10000次分位，含两段。交付路径 research/helper/402_pool_vs_random/（report.md＋run.py＋output.txt，按P2固定表）。
+403. 冷门池最近财报不亏过滤的增量价值，逐年。交付路径 research/helper/403_pool_fin_filter/（report.md＋run.py＋output.txt，按P2固定表）。
+404. 冷门池按股价3-5/5-10/10-20/20+元分档表现。交付路径 research/helper/404_pool_price_bucket/（report.md＋run.py＋output.txt，按P2固定表）。
+405. 冷门池按流通市值五分位表现，含小市值容量警告。交付路径 research/helper/405_pool_mktcap/（report.md＋run.py＋output.txt，按P2固定表）。
+406. 冷门池涨停买不进比例与剔除后偏差估计。交付路径 research/helper/406_pool_limit_fill/（report.md＋run.py＋output.txt，按P2固定表）。
+407. 全项目已报告策略做Benjamini-Hochberg/Bonferroni多重检验校正汇总。交付路径 research/helper/407_multitest_bh/（report.md＋run.py＋output.txt，按P2固定表）。
+408. 退市股处理审计：抽20只退市股核对最后交易日收益与退市整理期处理。交付路径 research/helper/408_delist_audit/（report.md＋run.py＋output.txt，按P2固定表）。
+409. 时点ST标签审计：抽20只核对摘帽/戴帽日期。交付路径 research/helper/409_st_pit_audit/（report.md＋run.py＋output.txt，按P2固定表）。
+410. 按真实费率(佣金万2.5、印花税0.05%卖、滑点)重算主要候选终值。交付路径 research/helper/410_cost_realistic/（report.md＋run.py＋output.txt，按P2固定表）。
+411. 所有保留候选统一逐年终值表(2021-2026)，标明哪年亏。交付路径 research/helper/411_yearly_table/（report.md＋run.py＋output.txt，按P2固定表）。
+412. 主要候选回撤持续时间与恢复期分布。交付路径 research/helper/412_drawdown_dur/（report.md＋run.py＋output.txt，按P2固定表）。
+413. W4与冷门池组合(资金分配50/50)相关性与组合回撤。交付路径 research/helper/413_combo_w4_pool/（report.md＋run.py＋output.txt，按P2固定表）。
+414. 仓位规模：固定1万vs波动率调整仓位对终值回撤影响。交付路径 research/helper/414_kelly_size/（report.md＋run.py＋output.txt，按P2固定表）。
+415. 主要候选按星期/月份季节性拆分，防止日历假象。交付路径 research/helper/415_dayofweek/（report.md＋run.py＋output.txt，按P2固定表）。
+416. 全部保留候选前视偏差自查：逐一核对信号时点只用t-1及以前数据，附证据。交付路径 research/helper/416_lookahead_check/（report.md＋run.py＋output.txt，按P2固定表）。
