@@ -1,3 +1,5 @@
+【最先读】research/helper/GUIDE_FROM_HARK.md（Hark 2026-12-11 16:00 交易研究指导＋缺点清单＋优先顺序），与本文件冲突时以它为准。
+
 # 工作规范补丁（Hark 测评后，2026-12-11 14:05）——优先于下方一切，含「动态调整」节
 
 测评见 research/helper/ASSESSMENT.md：执行力 3、严谨度 4、判断力 4。三个补丁：
