@@ -500,13 +500,13 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 388. 成本模型补充：加入印花税卖出单边0.05%与最低佣金、滑点0.1/0.2%，重算62与W4。 交付 research/helper/388_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 05:50 显性费用仅等效0.11-0.13%往返、旧0.5%打包预留约0.18%/边滑点，滑点0.2%/边62干净1.8604/W4 3.5833，1万小资金最低佣金致干净版跌破1（388_cost_model）。
 389. 资金容量：本金1万/10万/50万/100万下62可成交比例与冲击成本估计。 交付 research/helper/389_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 05:50 100万内参与率非约束(单票占额中位0.37%)，真约束在1万整手(36.16%候选买不起1手、终值1.967)，冲击系数未核实（389_62_capacity）。
 390. 汇总页：把所有已通过项目写成 research/helper/summary_passed.md，列终值中位、p值、是否过滚动样本外、主要风险，一页纸。 交付 research/helper/390_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 05:50 严格定义正式过线=0，summary_passed.md只列9个观察级候选(62/W4/41等)不得当已通过引用（390_summary_passed）。
-391. 从已有结论里提出你自己认为最有价值的3个新方向，各做最小验证并交P2固定表。 交付 research/helper/391_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+391. 从已有结论里提出你自己认为最有价值的3个新方向，各做最小验证并交P2固定表。 交付 research/helper/391_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 05:56 D1(62干净+剔<2年+真值判定2.0745)与D3(真实价门2.1406)过冻结判据值得预注册纸面、D2不通过，周t全不显著无过线（391_new_directions）。
 
-392. W4 2026年单年衰减归因：按月/按市场环境(指数涨跌、成交额分位)拆分，找衰减原因。交付路径 research/helper/392_w4_lastq/（report.md＋run.py＋output.txt，按P2固定表）。
-393. W4 开盘滑点0/0.3/0.6/1%敏感性，低开带成交可行性。交付路径 research/helper/393_w4_slip/（report.md＋run.py＋output.txt，按P2固定表）。
-394. W4 低开带参数邻域(0.95-0.98，步长0.005)与终值热图。交付路径 research/helper/394_w4_band/（report.md＋run.py＋output.txt，按P2固定表）。
-395. W4 资金容量：1万/10万/50万/100万下按成交额占比限制的终值。交付路径 research/helper/395_w4_capacity/（report.md＋run.py＋output.txt，按P2固定表）。
-396. W4 滚动样本外：每年用前3年定参数、测下一年，汇总拼接曲线。交付路径 research/helper/396_w4_rollingoos/（report.md＋run.py＋output.txt，按P2固定表）。
+392. W4 2026年单年衰减归因：按月/按市场环境(指数涨跌、成交额分位)拆分，找衰减原因。交付路径 research/helper/392_w4_lastq/（report.md＋run.py＋output.txt，按P2固定表）。 ✅ 2026-12-12 05:56 W4 2026衰减主要是同环境内边际消失(事件均值+1.87%→+0.09%、构成效应仅-0.36pp)但CI跨0未显著（392_w4_lastq）。
+393. W4 开盘滑点0/0.3/0.6/1%敏感性，低开带成交可行性。交付路径 research/helper/393_w4_slip/（report.md＋run.py＋output.txt，按P2固定表）。 ✅ 2026-12-12 05:56 W4买入滑点平衡点全期0.930%但2024-26仅0.426%、2026为负，竞价排队未核实维持观察（393_w4_slip）。
+394. W4 低开带参数邻域(0.95-0.98，步长0.005)与终值热图。交付路径 research/helper/394_w4_band/（report.md＋run.py＋output.txt，按P2固定表）。 ✅ 2026-12-12 05:56 原带是事件层宽平台上的终值峰、一步邻居比最低0.477未过平台规则，周t无一过Bonferroni，不改带（394_w4_band）。
+395. W4 资金容量：1万/10万/50万/100万下按成交额占比限制的终值。交付路径 research/helper/395_w4_capacity/（report.md＋run.py＋output.txt，按P2固定表）。 ✅ 2026-12-12 05:56 W4容量边界在首分钟量：≥50万本金≤2%首分钟参与率下终值塌到0.85-1.56不成立（395_w4_capacity）。
+396. W4 滚动样本外：每年用前3年定参数、测下一年，汇总拼接曲线。交付路径 research/helper/396_w4_rollingoos/（report.md＋run.py＋output.txt，按P2固定表）。 ✅ 2026-12-12 05:56 滚动定参9臂8/9跑输固定原参1.4020、唯一微胜靠单折8笔，379结论稳健不升级（396_w4_rollingoos）。
 397. W4 vs 主板等权按周超额t值、分年，含0.5%成本。交付路径 research/helper/397_w4_vs_ew_weekly/（report.md＋run.py＋output.txt，按P2固定表）。
 398. W4 在大盘MA20上/下分别的表现，门控是否稳定改善。交付路径 research/helper/398_w4_regime/（report.md＋run.py＋output.txt，按P2固定表）。
 399. W4 持有1/2/3/5日退出对比(T+1，跌停顺延)。交付路径 research/helper/399_w4_holdN/（report.md＋run.py＋output.txt，按P2固定表）。
