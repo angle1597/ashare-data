@@ -1,0 +1,168 @@
+{
+  "meta": {
+    "window": [
+      "2021-01-04",
+      "2026-11-30"
+    ],
+    "years": 5.92,
+    "cache": "cache_full5_v2.npz 1500x3446 sha d302e4b9…1f1f605; bs_aligned_v2.npz sha 9da1f181…863acf",
+    "prereg": "44_w4_executability_prereg.md",
+    "note": "W4 replication of round 28 + executability audit (queue 34); no new search"
+  },
+  "reproduction_gate": {
+    "terminal_median": true,
+    "terminal_p10": true,
+    "seg_21-23": true,
+    "seg_24-26": true,
+    "rc_median": true,
+    "rand_inc": true,
+    "boot_p10": true,
+    "ev_mean": true,
+    "ev_median": true,
+    "ev_win": true,
+    "n_trades_median": true
+  },
+  "funnel": {
+    "n_cand": 12993,
+    "n_band": 247,
+    "buckets": {
+      "open_missing": 19,
+      "lt_0905": 12,
+      "band_low_0905_096": 175,
+      "band_hit": 247,
+      "band_high_097_1095": 11929,
+      "sealed_ge_1095": 611
+    },
+    "n_cand_days": 1296,
+    "band_hit_rate": 0.019
+  },
+  "tiers": {
+    "cost_0.005": {
+      "rule": "W4 WAYLON#4 low-open limit-up (adapted)",
+      "cost": 0.005,
+      "n_trades_median": 150,
+      "terminal_median": 3.7996,
+      "terminal_p10": 2.8857,
+      "terminal_p90": 4.7325,
+      "win_gross": 0.567,
+      "mean_trade_gross": 0.0155,
+      "median_trade_gross": 0.0068,
+      "segments": {
+        "21-23": 2.6825,
+        "24-26": 1.3892
+      },
+      "median_seed_trades": 150,
+      "busy_skips_median_seed": 32,
+      "busy_skips_median": 32,
+      "random_control": {
+        "terminal_median": 0.6756,
+        "terminal_p10": 0.37
+      },
+      "random_increment": 3.124,
+      "bootstrap_p10_median_seed": 1.5237,
+      "n_signal_days": 186,
+      "n_signals_total": 247,
+      "passes_lines": true
+    },
+    "cost_0.007": {
+      "rule": "W4 cost check",
+      "cost": 0.007,
+      "n_trades_median": 150,
+      "terminal_median": 2.883,
+      "terminal_p10": 2.1873,
+      "terminal_p90": 3.5903,
+      "win_gross": 0.567,
+      "mean_trade_gross": 0.015,
+      "median_trade_gross": 0.0089,
+      "segments": {
+        "21-23": 2.3865,
+        "24-26": 1.1843
+      },
+      "median_seed_trades": 150,
+      "busy_skips_median_seed": 32,
+      "busy_skips_median": 32,
+      "random_control": {
+        "terminal_median": 0.5077,
+        "terminal_p10": 0.279
+      },
+      "random_increment": 2.3753,
+      "bootstrap_p10_median_seed": 1.2395,
+      "n_signal_days": 186,
+      "n_signals_total": 247,
+      "passes_lines": true
+    },
+    "cost_0.01": {
+      "rule": "W4 cost check",
+      "cost": 0.01,
+      "n_trades_median": 150,
+      "terminal_median": 1.9034,
+      "terminal_p10": 1.4421,
+      "terminal_p90": 2.3701,
+      "win_gross": 0.567,
+      "mean_trade_gross": 0.0155,
+      "median_trade_gross": 0.0082,
+      "segments": {
+        "21-23": 2.0017,
+        "24-26": 0.9317
+      },
+      "median_seed_trades": 150,
+      "busy_skips_median_seed": 32,
+      "busy_skips_median": 32,
+      "random_control": {
+        "terminal_median": 0.3303,
+        "terminal_p10": 0.1825
+      },
+      "random_increment": 1.5731,
+      "bootstrap_p10_median_seed": 0.8035,
+      "n_signal_days": 186,
+      "n_signals_total": 247,
+      "passes_lines": false
+    }
+  },
+  "event_level_seedfree": {
+    "n": 247,
+    "mean": 0.0126,
+    "median": 0.0067,
+    "win": 0.547,
+    "t": 3.06
+  },
+  "skip": {
+    "checked": 247,
+    "executable": 242,
+    "skipped": 5,
+    "reasons": {
+      "open_missing": 0,
+      "lot_zero": 5,
+      "no_exit": 0
+    },
+    "skip_rate": 0.0202,
+    "multi_cand_days": 40,
+    "multi_cand_day_rate": 0.2151,
+    "band_ratio_bins": {
+      "[0.96,0.965)": 108,
+      "[0.965,0.97]": 139
+    },
+    "trades_per_year_median_seed": 25.3,
+    "signal_days_per_year": 31.4
+  },
+  "risk_gate": {
+    "checked": 247,
+    "vetoed": 5,
+    "by_rule": {
+      "R7_lot_gt_0": 5
+    }
+  },
+  "executability_gate": {
+    "skip_rate_lt_20pct": true,
+    "cost1pct_both_segments_gt_1": false,
+    "five_line_05pct": true
+  },
+  "verdict": "DOWNGRADE_OBSERVATION_POOL",
+  "trial_count": {
+    "new_strategy_grids": 1,
+    "cost_tiers_extra": 2,
+    "random_controls": 3,
+    "bootstrap_groups": 3,
+    "note": "replication + 2 cost tiers; seeds 30-59 not re-run (round 28 verified 3.7102x)"
+  }
+}
