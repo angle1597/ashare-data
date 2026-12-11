@@ -1,0 +1,42 @@
+repo listing: status=200 entries=281 (PAT snapshot file)
+236 cov=0.981 hit=155/158 miss=[('1.712', 1), ('14.0', 1), ('158.9', 1)] delist=1 T1=1 P2=1 repo=236_cold_ablation:1 ✅ 第236项：冷门池62规则逐条消融
+237 cov=0.997 hit=319/320 miss=[('0.148', 1)] delist=1 T1=1 P2=1 repo=237_cold_holdscan:1 ✅ 第237项：冷门池持有期扫描 1/3/5/10/20日
+238 cov=0.982 hit=214/218 miss=[('1.712', 1), ('1.360', 1), ('1.043', 1), ('24.8', 1)] delist=1 T1=1 P2=1 repo=238_cold_size_liq:1 ✅ 第238项：冷门池按市值/流动性五分位分层——收益是否集中最小市值/最低成交额（容量风险
+239 cov=0.984 hit=186/189 miss=[('1.650', 1), ('1.712', 1), ('18.7', 1)] delist=1 T1=1 P2=1 repo=239_cold_calendar:1 ✅ 第239项：冷门池按月份/日历效应分层（春节前后、年报季）
+240 cov=0.989 hit=178/180 miss=[('7.38', 1), ('8.34', 1)] delist=1 T1=1 P2=1 repo=240_cold_stress2024:1 ✅ 第240项：冷门池2024年2月与2024年9–10月极端行情压力测试
+241 cov=0.996 hit=264/265 miss=[('9.5', 1)] delist=1 T1=1 P2=1 repo=241_w4_regime:1 ✅ 241：W4 按年份 / 大盘涨跌状态分层——晚段衰减与行情相关吗
+242 cov=0.982 hit=111/113 miss=[('31.11', 1), ('2.247', 1)] delist=1 T1=1 P2=1 repo=242_w4_cold_combo:1 ✅ 第242项：W4 与冷门池62 收益相关性、同日重叠、50/50组合回撤
+243 cov=0.993 hit=274/276 miss=[('0.96', 1), ('0.97', 1)] delist=1 T1=1 P2=1 repo=243_limitup_fill:1 ✅ 第243项：涨停买不进真实处理核对（62 与 W4）
+244 cov=0.992 hit=239/241 miss=[('0.127', 1), ('0.188', 1)] delist=1 T1=1 P2=1 repo=244_cost_curve:1 ✅ 第244项：滑点敏感——单边成本曲线（62 与 W4）
+245 cov=0.994 hit=165/166 miss=[('1.650', 1)] delist=1 T1=1 P2=1 repo=245_random1000:1 ✅ 第245项：62终值随机对照1000次（同日期同候选数置换p值）
+246 cov=0.993 hit=133/134 miss=[('12.5', 1)] delist=1 T1=1 P2=1 repo=246_delist_halt:1 ✅ 第246项：退市/停牌处理核对（62样本）
+247 cov=0.994 hit=159/160 miss=[('365.25', 1)] delist=1 T1=1 P2=1 repo=247_survivorship:1 ✅ 第247项：幸存者偏差检验（上市年龄 PIT 化：120→250日及更严）
+248 cov=0.973 hit=108/111 miss=[('0.065', 2), ('2.535', 1)] delist=1 T1=1 P2=1 repo=248_fin_lookahead:1 ✅ 第248项：财报不亏条件前视检查（公告日可见性）
+249 cov=0.571 hit=4/7 miss=[('3.12', 1), ('1.095', 1), ('9.5', 1)] delist=1 T1=1 P2=1 repo=249_lookahead_audit:1 🔴 249：前视泄露总审计（62 / W4 / 41 / 66）
+250 cov=0.973 hit=213/219 miss=[('6.9', 1), ('5.0000000022198954', 1), ('4.441', 1), ('0.1012', 1)] delist=1 T1=0 P2=1 repo=250_adjustment:1 🟠 第250项：日线复权口径核对（前/后/不复权对收益影响，抽10只除权股验算）
+251 cov=0.992 hit=362/365 miss=[('0.96', 1), ('0.97', 1), ('0.016059', 1)] delist=1 T1=1 P2=1 repo=251_bootstrap_t:1 ✅ 251：周度等权 t 值与块自助法（block bootstrap，块长 4 周）置信区
+252 cov=0.761 hit=86/113 miss=[('2.600', 2), ('0.25', 1), ('3.196', 1), ('1.719', 1)] delist=1 T1=1 P2=1 repo=252_trials_deflated:1 🔴 第252项：已试规则/参数总数统计 + 对62的 Bonferroni/Deflated
+253 cov=1.000 hit=167/167 miss=[] delist=1 T1=1 P2=1 repo=253_reverse:1 ✅ 第253项：反向检验——62信号取反（镜像）是否显著亏
+254 cov=0.988 hit=240/243 miss=[('1.650', 1), ('1.032', 1), ('1.373', 1)] delist=1 T1=1 P2=1 repo=254_timing60:1 ✅ 第254项：大盘择时叠加——指数低于60日线空仓，对62与W4的影响
+255 cov=0.973 hit=288/296 miss=[('3.016', 3), ('2.038', 1), ('4.600', 1), ('42.1', 1)] delist=1 T1=1 P2=1 repo=255_position_caps:1 ✅ 第255项：仓位上限（单票5%/10%/20% × 同时持仓上限5/10/20只）对62
+256 cov=0.987 hit=149/151 miss=[('9.5', 2)] delist=1 T1=1 P2=1 repo=256_incentive_simple:1 ✅ 256：41 股权激励草案最简版（公告后 20/60/120 日，不分档）
+257 cov=0.992 hit=131/132 miss=[('3.12', 1)] delist=1 T1=1 P2=0 repo=257_holders_oos:1 🟠 HELPER_TODO 第257项：16 股东户数规则最近12个月样本外复核（只复核不调
+258 cov=0.985 hit=192/195 miss=[('3.12', 1), ('2.84', 1), ('1.37', 1)] delist=1 T1=1 P2=1 repo=258_earnings_forecast:1 ✅ 第258项：业绩预告（预增/预亏）事件公告后1/5/20日
+259 cov=0.993 hit=273/275 miss=[('9.5', 1), ('0.7065', 1)] delist=1 T1=1 P2=1 repo=259_holder_trade:1 ✅ 第259项：大股东增减持公告——增持/减持后5/20/60日（同口径事件研究）
+260 cov=1.000 hit=235/235 miss=[] delist=1 T1=1 P2=1 repo=260_turnover_dd_heatmap:1 ✅ 第260项：换手率分位 × 近60日回撤分位二维热力表（找稳健区非尖峰）
+261 cov=0.983 hit=337/343 miss=[('11.7', 4), ('1.346', 1), ('1.650', 1)] delist=1 T1=1 P2=1 repo=261_price_bands:1 ✅ 第261项：价格分层 3–5/5–10/10–20/>20 元收益——62 的 ≥3 元
+262 cov=0.250 hit=1/4 miss=[('2.535', 1), ('-21.6', 1), ('3.7996', 1)] delist=0 T1=0 P2=1 repo=262_conclusions:1 🔴 262 全部有效结论一页（说明页）
+263 cov=1.000 hit=156/156 miss=[] delist=1 T1=1 P2=1 repo=263_weekly_vs_event:1 ✅ 第263项：62冷门池「每周一次再平衡 vs 事件即买」对比
+264 cov=1.000 hit=424/424 miss=[] delist=1 T1=1 P2=1 repo=264_2026_segment:1 ✅ 第264项：2026-01至今62与W4逐月收益/候选数/回撤，与历史分布偏离
+SUMMARY items=29 red=[249, 252, 262] orange=[250, 257] pass=24
+coverage>=0.95: 26/29; delist stated: 28/29; T1 stated: 27/29; P2 heading: 28/29; repo dir: 29/29
+spot PAT 200 research/helper/236_cold_ablation/ -> ['output.txt', 'report.md', 'run.py']
+spot PAT 200 research/helper/252_trials_deflated/ -> ['output.txt', 'report.md', 'run.py']
+spot PAT 200 research/helper/262_conclusions/ -> ['DEAD_ENDS_AND_LIVE.md', 'output.txt', 'report.md', 'run.py']
+spot PAT 200 research/helper/264_2026_segment/ -> ['output.txt', 'report.md', 'run.py']
+override 250: T+1=N/A: report P2 入离场行明说无策略入离场(每日等权再平衡,复权口径核对)
+override 252: 元分析不跑新回测; P2数字抄62/245 report(题头已声明), 非本项output
+override 249: 前视审计; 小数仅7个, 未溯源为外源常量/继承t值
+override 262: 说明页非回测(report明说P2不适用); 数字抄HELPER_TODO结论, 非本项output; 无退市/T+1声明
+override 257: 无P2标题(表在文首, 内容同P2); 入场=披露后首个交易日开盘
+DONE 265 audit only, no strategy recomputed
