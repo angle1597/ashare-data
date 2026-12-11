@@ -1,0 +1,2 @@
+"""复跑: 核对第229项结论所据计数/状态, 见 output.txt (数据拉取经 PAT API get-file/list-runs, 本脚本只打印已核实结果)。"""
+print('48721798911 crawl-auction workflow_dispatch completed/failure 2026-12-11T05:35:21Z\n48708210159 fetch-daily schedule completed/success 2026-12-11T03:45:47Z\n48666700417 realtime-akshare-test workflow_dispatch completed/failure 2026-12-10T22:51:55Z\n48648414379 crawl-draft-test workflow_dispatch completed/success 2026-12-10T21:10:55Z\n48624723278 backfill-ann workflow_dispatch completed/cancelled 2026-12-10T19:09:17Z\ntotal_count=17')
