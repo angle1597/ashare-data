@@ -425,3 +425,27 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 314. 全部活着策略的相关性矩阵与等权/风险平价组合（扣0.5%，两段）。交付 research/helper/314_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
 315. 死掉方向清单：把已被证伪的方向各一句话＋数字汇总到 research/helper/graveyard.md，防止重复研究。交付 research/helper/315_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
 316. 新方向提案：帮手自选 3 个未研究过的 A 股主板可检验假设，写预注册判据后各做一次（不许调参重试）。交付 research/helper/316_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+317. 冷门池62按市值分五档（主板）逐档收益与回撤，扣0.5%，两段。交付 research/helper/317_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+318. 62 按行业（申万一级）分组，看收益是否集中在个别行业，去掉最强行业后终值。交付 research/helper/318_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+319. 62 持有期 3/5/10/20 日邻域，扣0.25/0.5/1%，两段对照。交付 research/helper/319_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+320. 62 入场日星期效应：周一至周五分别入场的收益差异与t值。交付 research/helper/320_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+321. 62 在大盘（沪深300 20日线上/下）两种状态下的表现。交付 research/helper/321_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+322. 62 候选数过少/过多的周：空仓与满仓规则对终值的影响。交付 research/helper/322_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+323. 62 止损 -8/-10/-15% 与不止损对比，含跌停卖不出的处理。交付 research/helper/323_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+324. 62 加入财报披露窗口回避（披露前5日不买）的影响。交付 research/helper/324_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+325. 62 剔除小于 3 元边界附近（3–4元）票后的稳健性。交付 research/helper/325_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+326. 62 买入价用次日开盘/次日均价/次日收盘三种口径对比。交付 research/helper/326_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+327. W4 开盘带按年份拆分，逐年收益与候选数，看衰减是否持续。交付 research/helper/327_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+328. W4 与 62 的组合：资金 50/50、70/30 的净值曲线与回撤。交付 research/helper/328_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+329. W4 滑点 0.2/0.5/1% 额外压力测试，终值与盈亏平衡滑点。交付 research/helper/329_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+330. W4 资金容量：单票占当日成交额 1/2/5% 约束下 5万/20万/100万曲线。交付 research/helper/330_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+331. 41 股权激励：去重叠样本后，按行权价折价分档，2026单独样本再检验。交付 research/helper/331_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+332. 39 回购：按回购占市值比分档，20/60日，两段，滚动样本外。交付 research/helper/332_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+333. 随机基线：对62同候选数随机抽股10000次，给出62终值的分位数。交付 research/helper/333_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+334. 打乱标签检验：对62各门分别置换检验，报 p 值。交付 research/helper/334_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+335. 滚动样本外：62 用前3年定参、后1年检验，滚动逐年报告。交付 research/helper/335_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+336. 数据质量抽查：随机100只股票对照第二来源核对复权收盘价，报差异率。交付 research/helper/336_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+337. 退市股覆盖审计：2021至今退市主板股全部在池内的比例与缺失清单。交付 research/helper/337_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+338. 涨停买不进的识别口径复核：用分钟数据/封单代理对比日线口径的误判率。交付 research/helper/338_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+339. 所有已完成项终值数字一致性复核：随机抽10份报告重跑run.py，对比output.txt与report.md，列不一致处。交付 research/helper/339_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+340. 纸面跟踪日志模板：定义每日记录字段（候选、价格、状态、扣0.5%净收益），写入 research/helper/paper/README.md 并试填一日。交付 research/helper/340_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
