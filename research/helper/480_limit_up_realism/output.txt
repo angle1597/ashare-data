@@ -1,0 +1,44 @@
+CODE_AUDIT run_py_files=376 with_luS_pattern=174 with_0.999=185 with_dnS_sell_mirror=184 (file count, not distinct strategies; duplicates UNVERIFIED)
+SHA256 cache_full5_v2.npz d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605
+SHA256 bs_aligned_v2.npz 9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 prefixes=['sh600', 'sh601', 'sh603', 'sh605', 'sz000', 'sz001', 'sz002', 'sz003']
+UNIVERSE 2021-01-04..2026-11-30 elig_stock_days=4093061 (main board, PIT isST excluded that day, C>=3, traded)
+CAT sealed_luS_excluded n=75342 share_elig=0.01841 share_base=0.0184
+CAT seal_close_D1 n=76665 share_elig=0.01873 share_base=0.0187
+CAT D1_not_D8_admitted_close_near_limit n=1323 share_elig=0.00032 share_base=0.0176
+CAT touch_limit n=125668 share_elig=0.03070 share_base=0.0307
+CAT touch_not_sealed_admitted n=50326 share_elig=0.01230 share_base=0.6680
+CAT open_limit n=14449 share_elig=0.00353 share_base=0.0035
+CAT oneword_sealed n=5904 share_elig=0.00144 share_base=0.0784
+OPEN_ENTRY too_strict_sealed_but_open_buyable n=65482 share_of_sealed=0.8691 (open_gap<9%: n=65070 share=0.8637)
+OPEN_ENTRY too_loose_open_limit_but_admitted n=4589 share_elig=0.00112 ratio_to_sealed=0.0609 open_near_9to9.5_admitted n=751 (queue risk UNVERIFIED)
+CLOSE_ENTRY too_strict_proxies sealed_dipped_1pct_below_close n=69047 share_sealed=0.9164; sealed_amp<=2% n=6876 share=0.0913; amp<=5% n=11284 share=0.1498; oneword share=0.0784
+CLOSE_ENTRY too_loose_proxies D1_not_D8 n=1323 ratio_to_sealed=0.0176; close_ret_9to9.5_admitted n=2676 ratio_to_sealed=0.0355 (close queue fill UNVERIFIED)
+SENS R>=0.099&C>=H*0.999 n=74324 diff_vs_sealed=-1018
+SENS R>=0.095&C>=H_exact n=74860 diff_vs_sealed=-482
+SENS R>=0.095&C>=H*0.995 n=76628 diff_vs_sealed=1286
+SENS open>=0.099_not_sealed n=3419 diff_vs_sealed=-71923
+FWD_CLOSE sealed_excluded +1d[n=75208 mean=+0.0188 med=+0.0137 win=0.584] +5d[n=75087 mean=+0.0150 med=-0.0081 win=0.467] +10d[n=74466 mean=+0.0070 med=-0.0219 win=0.428]
+FWD_CLOSE sealed_open_buyable +1d[n=65366 mean=+0.0154 med=+0.0100 win=0.566] +5d[n=65285 mean=+0.0090 med=-0.0084 win=0.463] +10d[n=64717 mean=+0.0010 med=-0.0210 win=0.428]
+FWD_CLOSE oneword +1d[n=5895 mean=+0.0605 med=+0.0998 win=0.806] +5d[n=5869 mean=+0.0973 med=+0.0318 win=0.564] +10d[n=5827 mean=+0.0910 med=-0.0064 win=0.487]
+FWD_CLOSE sealed_nononeword +1d[n=69313 mean=+0.0152 med=+0.0102 win=0.565] +5d[n=69218 mean=+0.0080 med=-0.0097 win=0.459] +10d[n=68639 mean=-0.0002 med=-0.0227 win=0.423]
+FWD_CLOSE sealed_and_open_limit +1d[n=9842 mean=+0.0416 med=+0.0994 win=0.704] +5d[n=9802 mean=+0.0549 med=-0.0046 win=0.491] +10d[n=9749 mean=+0.0466 med=-0.0314 win=0.430]
+FWD_CLOSE touch_not_sealed_admitted +1d[n=50280 mean=-0.0093 med=-0.0127 win=0.392] +5d[n=50237 mean=-0.0159 med=-0.0252 win=0.378] +10d[n=50027 mean=-0.0167 med=-0.0330 win=0.376]
+FWD_CLOSE D1_not_D8_admitted +1d[n=1322 mean=+0.0022 med=+0.0003 win=0.502] +5d[n=1323 mean=-0.0030 med=-0.0120 win=0.440] +10d[n=1288 mean=+0.0012 med=-0.0124 win=0.456]
+FWD_CLOSE open_limit_not_sealed_admitted +1d[n=4588 mean=-0.0449 med=-0.0671 win=0.209] +5d[n=4581 mean=-0.0600 med=-0.0840 win=0.199] +10d[n=4576 mean=-0.0454 med=-0.0667 win=0.232]
+FWD_CLOSE elig_all +1d[n=4092188 mean=+0.0003 med=+0.0000 win=0.474] +5d[n=4089977 mean=+0.0014 med=-0.0023 win=0.473] +10d[n=4077335 mean=+0.0026 med=-0.0032 win=0.475]
+FWD_OPEN sealed_open_buyable_from_open to_+10d_close[n=64717 mean=+0.0886 med=+0.0659 win=0.693]
+FWD_OPEN open_limit_not_sealed_from_open_fictional to_+10d_close[n=4576 mean=-0.1086 med=-0.1196 win=0.123]
+FWD_OPEN elig_all_from_open to_+10d_close[n=4077335 mean=+0.0035 med=-0.0031 win=0.478]
+NEXT_OPEN_GAP sealed n=75208 mean=+0.0229 med=+0.0153 share_next_open_limit=0.1221
+NEXT_OPEN_GAP touch_not_sealed n=50280 mean=-0.0120 med=-0.0106 share_next_open_limit=0.0137
+NEXT_OPEN_GAP elig n=4092188 mean=-0.0006 med=+0.0000 share_next_open_limit=0.0034
+YEAR 2021 elig=665683 sealed_share=0.02035 openlu_not_sealed_share=0.00059 sealed_open_buyable_share_of_sealed=0.8689
+YEAR 2022 elig=693195 sealed_share=0.02015 openlu_not_sealed_share=0.00068 sealed_open_buyable_share_of_sealed=0.8723
+YEAR 2023 elig=705401 sealed_share=0.01051 openlu_not_sealed_share=0.00048 sealed_open_buyable_share_of_sealed=0.8779
+YEAR 2024 elig=683062 sealed_share=0.02000 openlu_not_sealed_share=0.00366 sealed_open_buyable_share_of_sealed=0.8328
+YEAR 2025 elig=708136 sealed_share=0.01854 openlu_not_sealed_share=0.00064 sealed_open_buyable_share_of_sealed=0.8641
+YEAR 2026 elig=637584 sealed_share=0.02138 openlu_not_sealed_share=0.00068 sealed_open_buyable_share_of_sealed=0.9025
+MIN338 covered=348 cols_detail=['sym', 'date', 'labels', 'isST', 'daily_r', 'lu_seal_close', 'ld_seal_close', 'covered', 'n_bars', 'limit_up', 'limit_dn', 'lu_touch_min', 'lu_sealed_min', 'lu_open_min', 'lu_open_episodes', 'lu_open_maxrun', 'lu_open_vol_share', 'lu_open_vwap', 'oneword_lu', 'ld_touch_min', 'ld_sealed_min', 'ld_open_min', 'ld_open_episodes', 'ld_open_maxrun', 'ld_open_vol_share', 'ld_open_vwap', 'oneword_ld', 'day_vol', 'day_turn']
+MIN338 joined=348 touch=305 sealed=256 sealed_opened>=1min_share=0.9492 sealed_opened>=5min_share=0.3984 sealed_never_opened_share=0.0508 notsealed_touch_open<5_share=0.2449 n_notsealed_touch=49 (ENRICHED W4/cold sample, extrapolation UNVERIFIED)
+NOTE queue position, seal fund, 09:25 auction fill, opened-window capacity: no local data, UNVERIFIED. Adjusted-price panel: 9.5% threshold absorbs tick rounding, exact limit price UNVERIFIED.
