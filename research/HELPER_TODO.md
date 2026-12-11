@@ -396,13 +396,13 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 287. 62 纸面跟踪：2026-12 起每日候选清单与次日实际可买性回填模板。交付 research/helper/287_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:36 纸面两模板+校验器交付，示例3行校验0错误、自测13/13（287_paper_template）。
 288. 冷门池候选的「买前检查清单」：ST、涨停、财报、价格、停牌，一页自动化脚本。交付 research/helper/288_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:36 买前五关脚本落地，首批两只五关全过、反例拦截有效，数据止12-08（288_prebuy_checklist）。
 289. 最长连续亏损周数与资金曲线压力测试：62 在 2022、2024-02 极端段的表现。交付 research/helper/289_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:36 最长连亏5周约−6.3%，但非盈利最长12周、水下269日，耐心预算须按一年做（289_loss_streak_stress）。
-290. 把 266–289 的结论汇总进 research/helper/290_summary/SUMMARY.md，活着/死掉各一句话＋数字。交付 research/helper/290_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+290. 把 266–289 的结论汇总进 research/helper/290_summary/SUMMARY.md，活着/死掉各一句话＋数字。交付 research/helper/290_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:40 266–289共24项活着9死掉/未过线15，无候选升级过线（290_summary）。
 
 ## 第5波派活（Hark 03:35）
-291. 62 与 W4 各自 2026 年衰减归因：按月、按行业、按市值三分，看衰减是否集中在某类票。交付 research/helper/291_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-292. 62 门控关闭周的随机替代：门关周改持随机主板股的收益，验证门确有价值（扣0.5%）。交付 research/helper/292_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-293. 62 候选排序因子消融：逐个去掉排序因子，终值与 t 值变化表。交付 research/helper/293_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-294. 62 成交可得性压力：假设买入价劣于开盘 0.3%/0.5%/1% 的滑点网格。交付 research/helper/294_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+291. 62 与 W4 各自 2026 年衰减归因：按月、按行业、按市值三分，看衰减是否集中在某类票。交付 research/helper/291_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:42 62在2026无事件层衰减（净均值+1.22%），W4真衰减全面铺开（-0.41% vs历史+1.37%、组内-1.71pp），行业/市值未核实，定级不变（291_decay2026）。
+292. 62 门控关闭周的随机替代：门关周改持随机主板股的收益，验证门确有价值（扣0.5%）。交付 research/helper/292_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:41 门关改持随机30/30种子全输持现金（0.5%终值中位1.45 vs基线2.535、回撤-44.9%），门是挡负期望的风险闸门非收益来源（292_gate_random）。
+293. 62 候选排序因子消融：逐个去掉排序因子，终值与 t 值变化表。交付 research/helper/293_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:42 62池内本无排序因子（过滤后随机），加排序终值2.265<随机2.535不赚钱，维持随机不改规则（293_rank_ablation）。
+294. 62 成交可得性压力：假设买入价劣于开盘 0.3%/0.5%/1% 的滑点网格。交付 research/helper/294_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:42 买入单边滑点0.3/0.5/1%终值2.535→1.973/1.670/1.105，0.5%滑点早段跌破1，无过线不改规则（294_fill_slippage）。
 295. 62 持仓槽数 4/6/8/10/12 邻域与回撤对比。交付 research/helper/295_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
 296. 62 单票止损 -5%/-8%/-10% 加入前后对比（T+1 下按次日执行）。交付 research/helper/296_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
 297. 62 在指数大跌周（沪深300周跌幅最差10%）的表现拆解。交付 research/helper/297_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
