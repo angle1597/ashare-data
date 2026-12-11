@@ -1,0 +1,25 @@
+item=287 62纸面跟踪每日候选清单与次日可买性回填模板
+candidates_template_fields=52 daily_log_template_fields=21
+example_candidate_rows=3 (首批2只+财报过滤排除1只) example_daily_rows=2 (含零候选日1行)
+backtest=无(模板项,不跑回测;P2回测格为不适用/未核实)
+check example:
+row2 2026-12-08 001234 泰慕士: errors=[] warnings=['已买入未结算(未到期或卖出顺延中),结算字段留空'] derived={}
+row3 2026-12-08 002999 天禾股份: errors=[] warnings=['已买入未结算(未到期或卖出顺延中),结算字段留空'] derived={}
+row4 2026-12-08 603900 莱绅通灵: errors=[] warnings=[] derived={}
+checked_rows=3 total_errors=0
+selftest example_row_clean: errors=[] expect_err=False PASS
+selftest sealed_limit_up_but_buyable: errors=["存在阻断['封涨停']但buyable_yn=是,矛盾"] expect_err=True PASS
+selftest halted_but_buyable: errors=["存在阻断['停牌']但buyable_yn=是,矛盾"] expect_err=True PASS
+selftest gate_closed_but_buyable: errors=["存在阻断['门关']但buyable_yn=是,矛盾"] expect_err=True PASS
+selftest st_but_eligible: errors=["存在阻断['ST']但buyable_yn=是,矛盾"] expect_err=True PASS
+selftest loss_but_eligible: errors=['eps_ttm<0但eligible_yn=是,矛盾(财报过滤)'] expect_err=True PASS
+selftest price_lt3_but_eligible: errors=['signal_close<3但eligible_yn=是,矛盾'] expect_err=True PASS
+selftest unbuyable_no_reason: errors=["buyable_yn=否须填unbuyable_reason(阻断:['停牌'])"] expect_err=True PASS
+selftest unbuyable_with_reason_ok: errors=[] expect_err=False PASS
+selftest exit_before_entry: errors=['actual_exit_date须晚于actual_entry_date(T+1/持10日)'] expect_err=True PASS
+selftest net_ret_mismatch: errors=['net_ret_cost005=0.10与复算0.094500不一致'] expect_err=True PASS
+selftest net_ret_match_ok: errors=[] expect_err=False PASS
+selftest bad_enum: errors=["buyable_yn只能填是/否/空,实填'yes'"] expect_err=True PASS
+selftest_pass=13/13
+example_errors=0 selftest_ok=True
+files=paper_candidates_template.csv,paper_daily_log_template.csv,paper_example_filled.csv,paper_daily_example_filled.csv
