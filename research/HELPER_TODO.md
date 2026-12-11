@@ -408,11 +408,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 297. 62 在指数大跌周（沪深300周跌幅最差10%）的表现拆解。交付 research/helper/297_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:46 大跌周（等权代理、沪深300未核实）62周均-1.76%、门开率11.33%、现金69.61%，防御少亏非不亏（297_crash_weeks）。
 298. 62 在高换手/低换手市场环境（全市场成交额分位）下的分段表现。交付 research/helper/298_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:46 低换手单笔最优+1.32%但限低终值1.4924砍大半，不作换手过滤（298_turnover_env）。
 299. W4 2026 年失效诊断：信号数激增（85笔）与事件均值归零的关系，是否拥挤。交付 research/helper/299_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:47 W4 2026失效是效应衰减非拥挤（高密度月历史净+0.0098、多信号日反而更好），维持观察不调参（299_w4_crowding）。
-300. W4 加入 62 门控后是否改善 2026 段。交付 research/helper/300_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-301. W4 竞价可成交性：用可得的分钟/竞价数据核 247 笔中可成交比例，说明数据缺口。交付 research/helper/301_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-302. W4 按首板封单强度/封板时间分层（若数据可得，否则写明缺口）。交付 research/helper/302_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-303. 41 股权激励事件：2026 年样本单独报告，剔重叠后 t 值。交付 research/helper/303_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-304. 41 与 62 的组合：同日重叠、合并曲线（扣0.5%）。交付 research/helper/304_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+300. W4 加入 62 门控后是否改善 2026 段。交付 research/helper/300_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:51 62门反伤W4（2026保留25笔净-0.0079、全期终值1.2416 vs原样3.7996），不加门（300_w4_gate）。
+301. W4 竞价可成交性：用可得的分钟/竞价数据核 247 笔中可成交比例，说明数据缺口。交付 research/helper/301_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:50 W4首分钟代理可成交已核实下界80.97%（200/247）、覆盖内93.46%，真实9:25竞价未核实（301_w4_auction_fill）。
+302. W4 按首板封单强度/封板时间分层（若数据可得，否则写明缺口）。交付 research/helper/302_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:51 真封单/封板时间历史不可得，低振幅代理净+0.0210 vs高振幅-0.0072，代理不调参待真字段前瞻验证（302_w4_seal）。
+303. 41 股权激励事件：2026 年样本单独报告，剔重叠后 t 值。交付 research/helper/303_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:51 41的2026超额是基准大跌衬出的跌得少，独立窗口t全不过2，维持观察（303_incentive2026）。
+304. 41 与 62 的组合：同日重叠、合并曲线（扣0.5%）。交付 research/helper/304_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:51 41+62重叠0.43%、50/50终值2.625回撤-21.3%，属分散降波动非新增收益，不过线（304_incentive62_combo）。
 305. 事件研究通用：所有活着的信号在 T+2/T+3 入场（延迟一到两天）的衰减曲线。交付 research/helper/305_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
 306. 随机种子稳健性：62 用 100 个种子重跑，终值分布与中位稳定性。交付 research/helper/306_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
 307. 数据复核：退市股在 v2 数据中的最后交易日与实际退市日对齐抽查 30 只。交付 research/helper/307_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
