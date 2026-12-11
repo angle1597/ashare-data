@@ -487,13 +487,13 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 375. 62 分价格档（3–5、5–10、10–20、>20元）单独表现。 交付 research/helper/375_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 05:35 10-20元档终值最高1.830但周t全不显著、任何限档/剔档全低于全池2.535，档间差大半为占用构成效应，不改规则（375_price_band）。
 376. W4 逐年终值与各年信号数，标出信号稀少年份。 交付 research/helper/376_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 05:35 W4稀少仅2023年(12信号/11成交)，2026信号最密(85/44)但年因子0.9183、随机B百分位51.5效应消失，稀少非失效主因，锚3.6482复现（376_w4_yearly）。
 377. W4 低开幅度邻域（2–3/3–4/4–5/5–6%）与买入价取开盘/开盘后5分钟VWAP对比。 交付 research/helper/377_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 05:35 W4原带3-4%是尖峰非平台(终值3.6645 vs邻带0.8809/1.1202/0.7085)，8格挑最优不过Bonferroni，邻带VWAP5覆盖0未核实，维持观察（377_w4_gap_vwap）。
-378. W4 买入成交可行性：低开时是否成交、封跌停风险，用分钟数据核对。 交付 research/helper/378_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-379. W4 滚动样本外：前3年定参后1年检验，逐年汇总。 交付 research/helper/379_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-380. W4 加行业/市值过滤后终值变化。 交付 research/helper/380_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-381. 62+W4 组合在2026年单独纸面净值与回撤。 交付 research/helper/381_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-382. 41 号策略复核：按P2固定表重跑，三档成本、两段、对照组，确认是否仍成立。 交付 research/helper/382_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+378. W4 买入成交可行性：低开时是否成交、封跌停风险，用分钟数据核对。 交付 research/helper/378_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 05:41 1万单覆盖214笔量足够、已核实不可成交0笔剔除终值3.6645不变，但竞价排队成交率与未覆盖33笔未核实，命门是5分钟延迟非首分钟量，不升级（378_w4_fill_feasibility）。
+379. W4 滚动样本外：前3年定参后1年检验，逐年汇总。 交付 research/helper/379_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 05:41 滚动选参拼接终值0.9523跑输固定原参1.4020(仅3折)，滚动优化是过拟合，W4维持观察（379_w4_rolling_oos）。
+380. W4 加行业/市值过滤后终值变化。 交付 research/helper/380_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 05:41 行业剔最大/市值剔后20%都伤终值、剔前20%名义4.7019但两段翻转周t不显著，不加过滤（380_w4_ind_mktcap_filter）。
+381. 62+W4 组合在2026年单独纸面净值与回撤。 交付 research/helper/381_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 05:41 2026组合仅干净7:3净值1.0048>1、其余少亏，周t全不显著短样本不可外推，无过线（381_combo_2026）。
+382. 41 号策略复核：按P2固定表重跑，三档成本、两段、对照组，确认是否仍成立。 交付 research/helper/382_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 05:41 41原结论逐数复现仍成立(持20超额+1.2623% t=3.929/持60+2.9818% t=4.171)但中位为负、前10笔占超额45%，维持观察未过线（382_incentive_recheck）。
 383. 全库独立复核：任选3个此前已✅且终值中位≥1.8倍的项目，由不同种子重跑，报是否复现。 交付 research/helper/383_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-384. 数据泄露审计：检查62/W4信号用到的所有字段是否都只含T日及以前信息（财报公告日对齐）。 交付 research/helper/384_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+384. 数据泄露审计：检查62/W4信号用到的所有字段是否都只含T日及以前信息（财报公告日对齐）。 交付 research/helper/384_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 05:41 除348已知错位(几乎全来自等权门above[t])外无未来泄露，财报不亏门代码中根本不存在、公告日对齐未实现（384_lookahead_audit）。
 385. 财报不亏过滤的公告日对齐审计：是否用了公告前的财报数据。 交付 research/helper/385_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
 386. 涨停/跌停判定的板块差异审计：主板10%、ST5%、新股首日无限制，逐类核对判定准确率。 交付 research/helper/386_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
 387. 复权口径审计：前复权/后复权混用检查，随机抽20只股重算收益比对。 交付 research/helper/387_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
