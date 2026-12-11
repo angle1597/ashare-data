@@ -1,0 +1,64 @@
+INPUT_SHA256 /home/hatch/workspace/18w-work/data/cache_full5_v2.npz d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605
+INPUT_SHA256 /home/hatch/workspace/18w-work/bs_aligned_v2.npz 9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf
+DATA v2 T=1500 N=3446 days 2020-09-28..2026-12-08
+WINDOW 2021-01-04..2026-11-30 (1431 trading days) above=817 below=613
+FUNNEL G1_r20>0.6: pass=1560270/3900667 share=0.4000 per_day=1091.9
+FUNNEL G2_amt20<=0.2: pass=780137/3900667 share=0.2000 per_day=545.9
+FUNNEL G3_off60<=0.2: pass=780137/3900667 share=0.2000 per_day=545.9
+FUNNEL elig_per_day=2729.6 mask62_per_day=5.89
+FUNNEL cand62_above_total=5654 cand_days_above=738 cand_per_day_above=7.66
+POOL r20pct t-1: min=0.600 p25=0.641 med=0.693 p75=0.761 max=0.983 (G1 floor 0.6 by construction)
+BENCH main-board EW full: fin=1.346 mdd=-0.308
+BENCH_EW segment=2021-23 fin=1.202 mdd=-0.248
+BENCH_EW segment=2024-26 fin=1.115 mdd=-0.294
+BENCH_EW year=2021 ret=0.2537 ndays=243
+BENCH_EW year=2022 ret=-0.0556 ndays=242
+BENCH_EW year=2023 ret=0.0278 ndays=242
+BENCH_EW year=2024 ret=0.0167 ndays=242
+BENCH_EW year=2025 ret=0.3058 ndays=243
+BENCH_EW year=2026 ret=-0.1562 ndays=219
+MODE=random FULL cost=0.25%: med=3.119 p10=2.680 p90=3.620 mdd_med=-0.193 ntr_med=675 occ_mean=4.72 seed_fin_std=0.498252 seed_fin_min=2.490 seed_fin_max=4.614
+MODE=random FULL cost=0.5%: med=2.535 p10=2.185 p90=2.947 mdd_med=-0.216 ntr_med=675 occ_mean=4.72 seed_fin_std=0.408243 seed_fin_min=2.032 seed_fin_max=3.763
+MODE=random FULL cost=1%: med=1.676 p10=1.453 p90=1.960 mdd_med=-0.286 ntr_med=675 occ_mean=4.72 seed_fin_std=0.274173 seed_fin_min=1.353 seed_fin_max=2.500
+MODE=random CHOICE fill_events_med=315 choice_events_med=150 choice_share_med=0.477 cand_per_choice_med=10.67
+MODE=r20_desc FULL cost=0.25%: med=3.086 p10=3.086 p90=3.086 mdd_med=-0.199 ntr_med=675 occ_mean=4.72 seed_fin_std=0.000000 seed_fin_min=3.086 seed_fin_max=3.086
+MODE=r20_desc FULL cost=0.5%: med=2.527 p10=2.527 p90=2.527 mdd_med=-0.217 ntr_med=675 occ_mean=4.72 seed_fin_std=0.000000 seed_fin_min=2.527 seed_fin_max=2.527
+MODE=r20_desc FULL cost=1%: med=1.695 p10=1.695 p90=1.695 mdd_med=-0.253 ntr_med=675 occ_mean=4.72 seed_fin_std=0.000000 seed_fin_min=1.695 seed_fin_max=1.695
+MODE=r20_desc CHOICE fill_events_med=310 choice_events_med=142 choice_share_med=0.458 cand_per_choice_med=11.04
+MODE=r20_asc FULL cost=0.25%: med=3.533 p10=3.533 p90=3.533 mdd_med=-0.183 ntr_med=674 occ_mean=4.71 seed_fin_std=0.000000 seed_fin_min=3.533 seed_fin_max=3.533
+MODE=r20_asc FULL cost=0.5%: med=2.880 p10=2.880 p90=2.880 mdd_med=-0.207 ntr_med=674 occ_mean=4.71 seed_fin_std=0.000000 seed_fin_min=2.880 seed_fin_max=2.880
+MODE=r20_asc FULL cost=1%: med=1.913 p10=1.913 p90=1.913 mdd_med=-0.259 ntr_med=674 occ_mean=4.71 seed_fin_std=0.000000 seed_fin_min=1.913 seed_fin_max=1.913
+MODE=r20_asc CHOICE fill_events_med=316 choice_events_med=158 choice_share_med=0.500 cand_per_choice_med=10.48
+ANCHOR random 0.5% median final=2.535 target=2.535 diff=-0.000 REPRODUCED
+VS_RANDOM_SEEDS mode=r20_desc fin05=2.527 random_med=2.535 ratio=0.997 pctile_in_random_seeds=43.3 seeds_beaten=13/30
+VS_RANDOM_SEEDS mode=r20_asc fin05=2.880 random_med=2.535 ratio=1.136 pctile_in_random_seeds=86.7 seeds_beaten=26/30
+WEEKLY mode=random cost=0.5% vs EW: n_weeks=303 mean_diff_log=0.00177 t=1.18 p=0.2393
+WEEKLY mode=r20_desc cost=0.5% vs EW: n_weeks=303 mean_diff_log=0.00167 t=0.98 p=0.3257
+WEEKLY mode=r20_asc cost=0.5% vs EW: n_weeks=303 mean_diff_log=0.00210 t=1.30 p=0.1962
+WEEKLY mode=r20_desc cost=0.5% vs random_mean: mean_diff_log=-0.00010 t=-0.13 p=0.8988
+WEEKLY mode=r20_asc cost=0.5% vs random_mean: mean_diff_log=0.00033 t=0.58 p=0.5614
+MODE=random SEGMENT 2021-23 standalone: 0.25% med=1.303 p10=1.223 p90=1.415 mdd_med=-0.144 ntr_med=330 | 0.5% med=1.175 p10=1.102 p90=1.277 mdd_med=-0.163 ntr_med=330 | 1% med=0.956 p10=0.894 p90=1.039 mdd_med=-0.202 ntr_med=330
+MODE=random SEGMENT 2024-26 standalone: 0.25% med=2.494 p10=2.046 p90=2.843 mdd_med=-0.194 ntr_med=344 | 0.5% med=2.247 p10=1.841 p90=2.561 mdd_med=-0.207 ntr_med=344 | 1% med=1.821 p10=1.489 p90=2.076 mdd_med=-0.234 ntr_med=344
+MODE=random YEAR 2021 2021-01-04..2021-12-31 cost=0.5%: med=0.991 p10=0.955 p90=1.024 mdd_med=-0.162 ntr_med=95 occ=4.06
+MODE=random YEAR 2022 2022-01-04..2022-12-30 cost=0.5%: med=1.072 p10=1.027 p90=1.125 mdd_med=-0.147 ntr_med=125 occ=5.17
+MODE=random YEAR 2023 2023-01-03..2023-12-29 cost=0.5%: med=1.080 p10=1.044 p90=1.129 mdd_med=-0.100 ntr_med=106 occ=4.36
+MODE=random YEAR 2024 2024-01-02..2024-12-31 cost=0.5%: med=1.239 p10=1.172 p90=1.359 mdd_med=-0.207 ntr_med=99 occ=4.16
+MODE=random YEAR 2025 2025-01-02..2025-12-31 cost=0.5%: med=1.639 p10=1.429 p90=1.876 mdd_med=-0.108 ntr_med=147 occ=6.30
+MODE=random YEAR 2026 2026-01-05..2026-11-30 cost=0.5%: med=0.989 p10=0.903 p90=1.060 mdd_med=-0.147 ntr_med=90 occ=4.10
+MODE=r20_desc SEGMENT 2021-23 standalone: 0.25% med=1.334 p10=1.334 p90=1.334 mdd_med=-0.199 ntr_med=330 | 0.5% med=1.203 p10=1.203 p90=1.203 mdd_med=-0.217 ntr_med=330 | 1% med=0.978 p10=0.978 p90=0.978 mdd_med=-0.253 ntr_med=330
+MODE=r20_desc SEGMENT 2024-26 standalone: 0.25% med=2.380 p10=2.380 p90=2.380 mdd_med=-0.206 ntr_med=344 | 0.5% med=2.151 p10=2.151 p90=2.151 mdd_med=-0.216 ntr_med=344 | 1% med=1.758 p10=1.758 p90=1.758 mdd_med=-0.237 ntr_med=344
+MODE=r20_desc YEAR 2021 2021-01-04..2021-12-31 cost=0.5%: med=0.937 p10=0.937 p90=0.937 mdd_med=-0.217 ntr_med=95 occ=4.07
+MODE=r20_desc YEAR 2022 2022-01-04..2022-12-30 cost=0.5%: med=1.112 p10=1.112 p90=1.112 mdd_med=-0.122 ntr_med=125 occ=5.17
+MODE=r20_desc YEAR 2023 2023-01-03..2023-12-29 cost=0.5%: med=1.111 p10=1.111 p90=1.111 mdd_med=-0.093 ntr_med=106 occ=4.38
+MODE=r20_desc YEAR 2024 2024-01-02..2024-12-31 cost=0.5%: med=1.188 p10=1.188 p90=1.188 mdd_med=-0.216 ntr_med=99 occ=4.17
+MODE=r20_desc YEAR 2025 2025-01-02..2025-12-31 cost=0.5%: med=1.544 p10=1.544 p90=1.544 mdd_med=-0.110 ntr_med=147 occ=6.31
+MODE=r20_desc YEAR 2026 2026-01-05..2026-11-30 cost=0.5%: med=1.024 p10=1.024 p90=1.024 mdd_med=-0.158 ntr_med=89 occ=4.06
+MODE=r20_asc SEGMENT 2021-23 standalone: 0.25% med=1.290 p10=1.290 p90=1.290 mdd_med=-0.183 ntr_med=329 | 0.5% med=1.165 p10=1.165 p90=1.165 mdd_med=-0.207 ntr_med=329 | 1% med=0.949 p10=0.949 p90=0.949 mdd_med=-0.259 ntr_med=329
+MODE=r20_asc SEGMENT 2024-26 standalone: 0.25% med=2.635 p10=2.635 p90=2.635 mdd_med=-0.150 ntr_med=344 | 0.5% med=2.377 p10=2.377 p90=2.377 mdd_med=-0.165 ntr_med=344 | 1% med=1.932 p10=1.932 p90=1.932 mdd_med=-0.194 ntr_med=344
+MODE=r20_asc YEAR 2021 2021-01-04..2021-12-31 cost=0.5%: med=0.953 p10=0.953 p90=0.953 mdd_med=-0.200 ntr_med=95 occ=4.09
+MODE=r20_asc YEAR 2022 2022-01-04..2022-12-30 cost=0.5%: med=1.088 p10=1.088 p90=1.088 mdd_med=-0.148 ntr_med=125 occ=5.17
+MODE=r20_asc YEAR 2023 2023-01-03..2023-12-29 cost=0.5%: med=1.127 p10=1.127 p90=1.127 mdd_med=-0.079 ntr_med=105 occ=4.34
+MODE=r20_asc YEAR 2024 2024-01-02..2024-12-31 cost=0.5%: med=1.294 p10=1.294 p90=1.294 mdd_med=-0.165 ntr_med=99 occ=4.16
+MODE=r20_asc YEAR 2025 2025-01-02..2025-12-31 cost=0.5%: med=1.741 p10=1.741 p90=1.741 mdd_med=-0.134 ntr_med=147 occ=6.32
+MODE=r20_asc YEAR 2026 2026-01-05..2026-11-30 cost=0.5%: med=0.964 p10=0.964 p90=0.964 mdd_med=-0.146 ntr_med=90 occ=4.11
+TRIALS 3 modes x 3 costs=9 this item; item 293 already tested in-pool ranking (2.265<random 2.535, exact ranked factor/calibre of 293 not in this script - 未核实), cumulative trials must count both; do not adopt better direction without OOS. Segment/year=pseudo-OOS not rolling OOS. Weekly t ignores overlap autocorrelation (10d holds) - overstated. Elapsed 69s. close slippage未核实; paper only.
