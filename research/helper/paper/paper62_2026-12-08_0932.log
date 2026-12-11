@@ -1,0 +1,13 @@
+PAPER62 signal_date=2026-12-08 entry_day=next_trading_day(未核实:不在面板内) run_time_target=09:32 paper_only=no_order
+PANEL days=2020-09-28..2026-12-08 T=1500 N=3446 data_asof=2026-12-08
+FUNNEL main_board=3446 -> traded_signal_day=3191 -> listed>=120=3182 -> no_|R|>25%_61d=3182 -> price>=3=2904 -> non_ST_real_isST=2822 -> amt20>0=2822 -> r20_off60_finite=2822 -> mask_r20>0.6&amt20<=0.2&off60<=0.2=3
+GATE provisional_signal_close=OPEN mainEQW_lvl/MA20-1=+0.8871% note=backtest_gate_is_entry_day_close,pending_confirmation_at_0932
+CANDIDATES n=3 entry_recheck_pending=traded/nonST/not_sealed_limitup/price>=3_at_entry_close
+  CAND sz002999 天禾股份 close=5.24 r20=-4.73% amt20=3.715e+05 off60=-35.31% pct_r20=0.628 pct_amt20=0.129 pct_off60=0.150
+  CAND sh603900 莱绅通灵 close=5.05 r20=-5.25% amt20=4.158e+05 off60=-38.41% pct_r20=0.604 pct_amt20=0.162 pct_off60=0.100
+  CAND sz001234 泰慕士 close=19.96 r20=-3.99% amt20=4.224e+05 off60=-43.62% pct_r20=0.657 pct_amt20=0.167 pct_off60=0.052
+PAPER_PICK seed=0 slots=8 n=3 action=paper_buy_entry_close_if_gate_confirmed_open
+  PICK sz002999 天禾股份
+  PICK sh603900 莱绅通灵
+  PICK sz001234 泰慕士
+EXIT_RULE hold_10_trading_days_then_close_sell_defer_if_halt_or_sealed_limitdown(284)
