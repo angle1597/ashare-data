@@ -517,16 +517,16 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 404. 冷门池按股价3-5/5-10/10-20/20+元分档表现。交付路径 research/helper/404_pool_price_bucket/（report.md＋run.py＋output.txt，按P2固定表）。 ✅ 2026-12-12 06:15 10-20元档2.305最高但t=0.64不显著，3-5元负边际，分档仅诊断。
 405. 冷门池按流通市值五分位表现，含小市值容量警告。交付路径 research/helper/405_pool_mktcap/（report.md＋run.py＋output.txt，按P2固定表）。 ✅ 2026-12-12 06:15 Q1可执行2.454>基线1.965 t=1.21不显著，容量瓶颈参与率，NAV上限约千万级。
 406. 冷门池涨停买不进比例与剔除后偏差估计。交付路径 research/helper/406_pool_limit_fill/（report.md＋run.py＋output.txt，按P2固定表）。 ✅ 2026-12-12 06:15 涨停买不进0.49%、剔除偏差≈0，次日追买-5.07%不补。
-407. 全项目已报告策略做Benjamini-Hochberg/Bonferroni多重检验校正汇总。交付路径 research/helper/407_multitest_bh/（report.md＋run.py＋output.txt，按P2固定表）。
-408. 退市股处理审计：抽20只退市股核对最后交易日收益与退市整理期处理。交付路径 research/helper/408_delist_audit/（report.md＋run.py＋output.txt，按P2固定表）。
-409. 时点ST标签审计：抽20只核对摘帽/戴帽日期。交付路径 research/helper/409_st_pit_audit/（report.md＋run.py＋output.txt，按P2固定表）。
-410. 按真实费率(佣金万2.5、印花税0.05%卖、滑点)重算主要候选终值。交付路径 research/helper/410_cost_realistic/（report.md＋run.py＋output.txt，按P2固定表）。
-411. 所有保留候选统一逐年终值表(2021-2026)，标明哪年亏。交付路径 research/helper/411_yearly_table/（report.md＋run.py＋output.txt，按P2固定表）。
-412. 主要候选回撤持续时间与恢复期分布。交付路径 research/helper/412_drawdown_dur/（report.md＋run.py＋output.txt，按P2固定表）。
-413. W4与冷门池组合(资金分配50/50)相关性与组合回撤。交付路径 research/helper/413_combo_w4_pool/（report.md＋run.py＋output.txt，按P2固定表）。
-414. 仓位规模：固定1万vs波动率调整仓位对终值回撤影响。交付路径 research/helper/414_kelly_size/（report.md＋run.py＋output.txt，按P2固定表）。
-415. 主要候选按星期/月份季节性拆分，防止日历假象。交付路径 research/helper/415_dayofweek/（report.md＋run.py＋output.txt，按P2固定表）。
-416. 全部保留候选前视偏差自查：逐一核对信号时点只用t-1及以前数据，附证据。交付路径 research/helper/416_lookahead_check/（report.md＋run.py＋output.txt，按P2固定表）。
+407. 全项目已报告策略做Benjamini-Hochberg/Bonferroni多重检验校正汇总。交付路径 research/helper/407_multitest_bh/（report.md＋run.py＋output.txt，按P2固定表）。 ✅ 2026-12-12 06:25 主族482个p Bonferroni存活2、BH存活11、BY存活0，试验数放大5倍存活归零，无可交易显著性。
+408. 退市股处理审计：抽20只退市股核对最后交易日收益与退市整理期处理。交付路径 research/helper/408_delist_audit/（report.md＋run.py＋output.txt，按P2固定表）。 ✅ 2026-12-12 06:25 退市167抽20：摘牌后干净，但41.3%同价冻结段抹掉整理期跌幅，穿越退市回测系统性高估。
+409. 时点ST标签审计：抽20只核对摘帽/戴帽日期。交付路径 research/helper/409_st_pit_audit/（report.md＋run.py＋output.txt，按P2固定表）。 ✅ 2026-12-12 06:25 isST可信（外部核对6/20吻合14未核实），摘帽翻转162/471为停牌/整理期，须另过滤整理股。
+410. 按真实费率(佣金万2.5、印花税0.05%卖、滑点)重算主要候选终值。交付路径 research/helper/410_cost_realistic/（report.md＋run.py＋output.txt，按P2固定表）。 ✅ 2026-12-12 06:25 真实费率下平坦滑点≈打包0.5%，参与率分档62只剩1.3769/W4 2.9911，瓶颈冲击容量非费率。
+411. 所有保留候选统一逐年终值表(2021-2026)，标明哪年亏。交付路径 research/helper/411_yearly_table/（report.md＋run.py＋output.txt，按P2固定表）。 ✅ 2026-12-12 06:25 逐年中位亏年仅W4 2026与冷门2021，hold2/财报版无亏年但贴线，无过线。
+412. 主要候选回撤持续时间与恢复期分布。交付路径 research/helper/412_drawdown_dur/（report.md＋run.py＋output.txt，按P2固定表）。 ✅ 2026-12-12 06:25 回撤浅≠恢复快：财报版-21.49%持续中位484日，四候选水下占80-91%。
+413. W4与冷门池组合(资金分配50/50)相关性与组合回撤。交付路径 research/helper/413_combo_w4_pool/（report.md＋run.py＋output.txt，按P2固定表）。 ✅ 2026-12-12 06:25 50/50组合2.8976/MDD-19.08%日相关0.051有分散，周t不显著且与单票互斥仅研究。
+414. 仓位规模：固定1万vs波动率调整仓位对终值回撤影响。交付路径 research/helper/414_kelly_size/（report.md＋run.py＋output.txt，按P2固定表）。 ✅ 2026-12-12 06:25 波动率仓位不优于同量级half仓，无风险调整增益不采纳。
+415. 主要候选按星期/月份季节性拆分，防止日历假象。交付路径 research/helper/415_dayofweek/（report.md＋run.py＋output.txt，按P2固定表）。 ✅ 2026-12-12 06:25 W4/hold2无日历效应，冷门星期/月份显著为聚集+重叠假象。
+416. 全部保留候选前视偏差自查：逐一核对信号时点只用t-1及以前数据，附证据。交付路径 research/helper/416_lookahead_check/（report.md＋run.py＋output.txt，按P2固定表）。 ✅ 2026-12-12 06:25 五候选截断+未来扰动差异格全0，只用t-1及以前（供应商实时可知性未核实）。
 
 
 ## H 节（Hark 2026-12-12 06:05 续派，交付路径 research/helper/编号_主题/，须含 P2 固定表、run.py、output.txt）
