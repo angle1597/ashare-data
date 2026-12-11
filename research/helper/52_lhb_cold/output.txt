@@ -1,0 +1,85 @@
+/home/hatch/workspace/goals/goal-4/hidden_files/helper-52/run.py:41: RuntimeWarning: All-NaN slice encountered
+  with np.errstate(all="ignore"): hi60[59:]=np.nanmax(sw(Hf,60,axis=0),axis=2)
+DATA v2 T=1500 N=3446 2020-09-28..2026-12-08
+WINDOW 2021-01-04..2026-11-30 1431 trading days
+LHBSEAT columns=['SECURITY_CODE', 'SECUCODE', 'TRADE_DATE', 'OPERATEDEPT_CODE', 'OPERATEDEPT_NAME', 'EXPLANATION', 'CHANGE_RATE', 'CLOSE_PRICE', 'ACCUM_AMOUNT', 'ACCUM_VOLUME', 'BUY', 'SELL', 'NET', 'TRADE_ID', 'side'] rows=758357 2021-01-04 00:00:00..2026-12-10 00:00:00
+FUNNEL lhb seat rows raw: 758357
+FUNNEL seat rows dedup multi-reason (item15 key): 699885
+FUNNEL institution seat rows dedup: 87431
+FUNNEL lhb stock-days aggregated: 65285
+FUNNEL in v2 panel: 65193
+FUNNEL cold candidate-days in window: 8425
+FUNNEL cold cand-days inst cum5>0 (PRIMARY tier): 6
+FUNNEL cold cand-days inst same-day>0: 2
+FUNNEL cold cand-days any LHB in 5d: 175
+FUNNEL cold cand-days LHB5 but inst cum5<=0: 169
+FUNNEL cold cand-days no LHB in 5d: 8250
+FUNNEL distinct PRIMARY-tier cold codes: 3
+FUNNEL lhb stock-days inst_net>0 (all): 13762
+COLD_CAND per day med=4 mean=5.89 inst5 per day med=0 mean=0.00 share_inst5=0.0007 share_anyLHB5=0.0208 inst_net5_at_tier_med_100m=0.1096
+BASELINE cold D+gate lag1 (must be 2.535): {'cost0.0025': {'med': 3.119, 'p10': 2.68, 'p90': 3.62, 'cagr': 0.213, 'mdd_med': -0.193, 'ntr': 675, 'nconc_med': 3}, 'cost0.005': {'med': 2.535, 'p10': 2.185, 'p90': 2.947, 'cagr': 0.171, 'mdd_med': -0.216, 'ntr': 675, 'nconc_med': 3}, 'cost0.01': {'med': 1.676, 'p10': 1.453, 'p90': 1.96, 'cagr': 0.092, 'mdd_med': -0.286, 'ntr': 675, 'nconc_med': 3}} bench={'fin': 1.346, 'mdd': -0.308} wk_vs_bench={'n_weeks': 303, 'mean_wk_excess': 0.0017, 't': 1.11, 'p': 0.2694}
+PRIMARY priority inst_cum5>0: {'cost0.0025': {'med': 3.169, 'p10': 2.81, 'p90': 3.637, 'cagr': 0.216, 'mdd_med': -0.193, 'ntr': 675, 'nconc_med': 3}, 'cost0.005': {'med': 2.581, 'p10': 2.293, 'p90': 2.97, 'cagr': 0.175, 'mdd_med': -0.216, 'ntr': 675, 'nconc_med': 3}, 'cost0.01': {'med': 1.711, 'p10': 1.515, 'p90': 1.98, 'cagr': 0.096, 'mdd_med': -0.286, 'ntr': 675, 'nconc_med': 3}, 'yearly_0.5%': {2021: (-0.009, -0.045), 2022: (0.092, 0.038), 2023: (0.078, 0.045), 2024: (0.243, 0.149), 2025: (0.63, 0.448), 2026: (0.092, 0.001)}, 'wk_vs_bench': {'n_weeks': 303, 'mean_wk_excess': 0.0017, 't': 1.13, 'p': 0.2581}, 'wk_vs_baseline': {'n_weeks': 303, 'mean_wk_excess': 0.0001, 't': 0.35, 'p': 0.7289}, '2021-23': {'med': 1.175, 'p10': 1.102, 'p90': 1.277, 'cagr': 0.055, 'mdd_med': -0.163, 'ntr': 330, 'nconc_med': 0}, '2021-23_baseline': {'med': 1.175, 'p10': 1.102, 'p90': 1.277, 'cagr': 0.055, 'mdd_med': -0.163, 'ntr': 330, 'nconc_med': 0}, '2024-26': {'med': 2.251, 'p10': 1.892, 'p90': 2.56, 'cagr': 0.324, 'mdd_med': -0.207, 'ntr': 344, 'nconc_med': 3}, '2024-26_baseline': {'med': 2.247, 'p10': 1.841, 'p90': 2.561, 'cagr': 0.323, 'mdd_med': -0.207, 'ntr': 344, 'nconc_med': 3}}
+BREAKEVEN scan costs=(0.0, 0.001, 0.002, 0.003, 0.004, 0.005, 0.006, 0.007, 0.008, 0.009, 0.01, 0.011, 0.012, 0.013, 0.014, 0.015, 0.016, 0.017, 0.018, 0.019, 0.02) med=[3.892, 3.585, 3.302, 3.041, 2.802, 2.581, 2.377, 2.19, 2.017, 1.858, 1.711, 1.576, 1.452, 1.337, 1.231, 1.134, 1.044, 0.962, 0.885, 0.815, 0.75]
+BREAKEVEN cost med=1: 0.0165
+CONCENTRATION top3={'2024-11': 0.1384, '2024-09': 0.1195, '2026-01': 0.1164} share_log=0.3948 ex_top3_term=1.775 pos_months=32/71
+CAPACITY 100000: {'med': 2.581, 'p10': 2.293, 'p90': 2.971, 'cagr': 0.175, 'mdd_med': -0.216, 'ntr': 675, 'nconc_med': 3}
+CAPACITY 500000: {'med': 2.565, 'p10': 2.264, 'p90': 2.926, 'cagr': 0.174, 'mdd_med': -0.216, 'ntr': 675, 'nconc_med': 3}
+CAPACITY 2000000: {'med': 2.253, 'p10': 1.977, 'p90': 2.56, 'cagr': 0.148, 'mdd_med': -0.171, 'ntr': 675, 'nconc_med': 3}
+VARIANT hard_inst5_only: {'med': 1.049, 'p10': 1.049, 'p90': 1.049, 'cagr': 0.008, 'mdd_med': -0.032, 'ntr': 3, 'nconc_med': 3}
+VARIANT prio_inst_same_day: {'med': 2.539, 'p10': 2.154, 'p90': 3.262, 'cagr': 0.172, 'mdd_med': -0.216, 'ntr': 675, 'nconc_med': 1}
+VARIANT prio_inst10: {'med': 2.581, 'p10': 2.293, 'p90': 2.97, 'cagr': 0.175, 'mdd_med': -0.216, 'ntr': 675, 'nconc_med': 3}
+VARIANT prio_inst20: {'med': 2.531, 'p10': 2.164, 'p90': 3.312, 'cagr': 0.171, 'mdd_med': -0.223, 'ntr': 674, 'nconc_med': 9}
+VARIANT prio_inst_ratio1pct_5d: {'med': 2.562, 'p10': 2.344, 'p90': 3.346, 'cagr': 0.173, 'mdd_med': -0.216, 'ntr': 674, 'nconc_med': 5}
+VARIANT prio_avoid_inst5_reverse: {'med': 2.538, 'p10': 2.181, 'p90': 2.967, 'cagr': 0.171, 'mdd_med': -0.216, 'ntr': 675, 'nconc_med': 672}
+VARIANT prio_avoid_anyLHB5: {'med': 2.601, 'p10': 2.213, 'p90': 3.155, 'cagr': 0.176, 'mdd_med': -0.21, 'ntr': 675, 'nconc_med': 657}
+VARIANT hard_noLHB5: {'med': 2.693, 'p10': 2.19, 'p90': 3.262, 'cagr': 0.183, 'mdd_med': -0.196, 'ntr': 667, 'nconc_med': 0}
+VARIANT prio_inst_net_sell5: {'med': 2.434, 'p10': 1.89, 'p90': 2.865, 'cagr': 0.163, 'mdd_med': -0.229, 'ntr': 674, 'nconc_med': 17}
+VARIANT random_eligible_same_shape: {'med': 0.885, 'p10': 0.511, 'p90': 1.223, 'cagr': -0.021, 'mdd_med': -0.434, 'ntr': 815, 'nconc_med': 9}
+PRIMARY wk_vs_random: {'n_weeks': 303, 'mean_wk_excess': 0.0035, 't': 2.7, 'p': 0.0073}
+VARIANT placebo_shuffled_priority: {'med': 2.561, 'p10': 2.215, 'p90': 2.919, 'cagr': 0.173, 'mdd_med': -0.217, 'ntr': 674, 'nconc_med': 3}
+/usr/lib/python3/dist-packages/numpy/core/fromnumeric.py:3504: RuntimeWarning: Mean of empty slice.
+  return _methods._mean(a, axis=axis, dtype=dtype,
+/usr/lib/python3/dist-packages/numpy/core/_methods.py:129: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+EVENT gate=False inst5: n=6 weeks=4 gross_mean=0.0709 net05=0.0659 median=0.0402 win=0.5000 excess=0.0708 wk_t_excess=0.93 seg21-23_net05=nan seg24-26_net05=0.0659
+EVENT gate=False lhb5_no_instbuy: n=150 weeks=62 gross_mean=0.0017 net05=-0.0033 median=-0.0030 win=0.4867 excess=0.0040 wk_t_excess=0.00 seg21-23_net05=0.0095 seg24-26_net05=-0.0054
+EVENT gate=False noLHB5: n=8063 weeks=280 gross_mean=0.0050 net05=-0.0000 median=0.0015 win=0.5085 excess=0.0057 wk_t_excess=2.91 seg21-23_net05=0.0124 seg24-26_net05=-0.0086
+EVENT_DIFF gate=False inst5-noLHB5 weekly paired weeks=4 mean_diff=0.0700 t=0.91 p=0.4295
+EVENT gate=True inst5: n=5 weeks=4 gross_mean=0.0870 net05=0.0820 median=0.0900 win=0.6000 excess=0.0939 wk_t_excess=0.92 seg21-23_net05=nan seg24-26_net05=0.0820
+EVENT gate=True lhb5_no_instbuy: n=108 weeks=45 gross_mean=0.0077 net05=0.0027 median=-0.0001 win=0.5000 excess=0.0020 wk_t_excess=-0.28 seg21-23_net05=-0.0004 seg24-26_net05=0.0032
+EVENT gate=True noLHB5: n=5541 weeks=198 gross_mean=0.0094 net05=0.0044 median=0.0051 win=0.5344 excess=0.0092 wk_t_excess=3.57 seg21-23_net05=0.0118 seg24-26_net05=-0.0008
+EVENT_DIFF gate=True inst5-noLHB5 weekly paired weeks=4 mean_diff=0.0727 t=0.96 p=0.4077
+OOS {'test_year': 2024, 'chosen': "(1, 'prio')", 'train_med': 1.176, 'test_med': 1.239, 'test_p10': 1.172, 'fixed_test_med': 1.255}
+OOS {'test_year': 2025, 'chosen': "(20, 'prio')", 'train_med': 1.502, 'test_med': 1.6, 'test_p10': 1.393, 'fixed_test_med': 1.64}
+OOS {'test_year': 2026, 'chosen': "(5, 'prio')", 'train_med': 2.51, 'test_med': 0.989, 'test_p10': 0.903, 'fixed_test_med': 0.989}
+OOS cumulative chosen=1.961 fixed_primary=2.038 grid=8/yr
+TRADES seed0 n=676 inst5_share=0.0044 inst5_net05_mean=0.1325 noninst5_net05_mean=0.0114
+BEST10
+    code  name      entry       exit  net05  inst5  inst_net5_100m  days_since_instbuy      amt_en
+sh605058  澳弘电子 2026-09-08 2026-09-22 0.8492  False         0.00000                 NaN  68264632.0
+sh603021 *ST华鹏 2024-10-11 2024-10-25 0.7988  False         0.00000               456.0  33340990.0
+sh603958  哈森股份 2026-01-23 2026-02-06 0.5918  False         0.00000                 NaN  42896120.0
+sz001400  江顺科技 2025-12-22 2026-01-07 0.4341  False         0.00000                82.0  33577328.0
+sh603192  汇得科技 2025-10-13 2025-10-27 0.4056  False         0.00000                32.0 313579936.0
+sh603895  天永智能 2022-05-13 2022-05-27 0.3843  False         0.00000                31.0  11052994.0
+sh603822  ST嘉澳 2024-11-20 2024-12-04 0.3539   True         0.06649                 2.0  83243776.0
+sz002856 *ST美芝 2026-04-24 2026-05-13 0.3011  False         0.00000               216.0  73602880.0
+sh605128  上海沿浦 2021-12-01 2021-12-15 0.2918  False         0.00000                 NaN  25046556.0
+sz002072   凯瑞德 2024-08-01 2024-08-15 0.2816  False         0.00000               408.0  22067746.0
+WORST10
+    code  name      entry       exit   net05  inst5  inst_net5_100m  days_since_instbuy      amt_en
+sh600421  退市华嵘 2025-03-26 2025-04-10 -0.2275  False             0.0                 NaN 124559696.0
+sh600561  江西长运 2024-04-02 2024-04-18 -0.2018  False             0.0                 NaN  24211912.0
+sz002634 *ST棒杰 2024-12-13 2024-12-27 -0.1991  False             0.0               530.0  60522492.0
+sh600421  退市华嵘 2021-08-25 2021-09-08 -0.1879  False             0.0                 NaN  50692652.0
+sz002910  庄园牧场 2024-04-03 2024-04-19 -0.1844  False             0.0                 NaN  27137692.0
+sh600626  申达股份 2024-04-09 2024-04-23 -0.1793  False             0.0                 NaN  17362432.0
+sz001259  利仁科技 2026-09-22 2026-10-14 -0.1715  False             0.0                68.0 117188744.0
+sz002691 *ST冀凯 2025-05-09 2025-05-23 -0.1684  False             0.0                61.0 456477856.0
+sh603680  今创集团 2021-05-14 2021-05-28 -0.1639  False             0.0                 NaN  21112488.0
+sh603848   好太太 2026-05-11 2026-05-25 -0.1565  False             0.0               692.0 173378096.0
+REGIME bench_month>2%: months=31 strat_mean=0.0478 bench_mean=0.0568 excess=-0.0090
+REGIME bench_month_-2..2%: months=18 strat_mean=-0.0091 bench_mean=-0.0018 excess=-0.0073
+REGIME bench_month<-2%: months=22 strat_mean=-0.0168 bench_mean=-0.0593 excess=0.0425
+TRIALS: 13 portfolio configs (baseline,primary,9 variants,random,placebo) + rolling grid 8/yr x3yr + event splits 3 groups x2 gate; Bonferroni |z| for 13 ~2.89, for 37 ~3.19
+DONE
