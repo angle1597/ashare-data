@@ -597,11 +597,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 474. R1滑点压力测试：开盘买入加0.3/0.5/1.0%滑点叠加0.5%成本，终值中位与两段是否仍赚。交付 research/helper/474_r1_slippage/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 07:52 R1加滑点0.3/0.5/1.0%终值中位0.0028/0.0022/0.0013、两段全亏，滑点只加重证伪（474_r1_slippage）。
 475. R1资金容量：按成交额5%/10%参与率上限，估算1万/10万/100万账本可容纳槽数与冲击成本。交付 research/helper/475_r1_capacity/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 07:52 R1容量不binding（100万单槽参与率中位0.132%、超5%为0笔，冲击系数未核实），容量充足不升级已证伪策略（475_r1_capacity）。
 476. R2公告窄口样本外滚动：按年滚动：前N年定参、下一年检验，输出每年样本外收益与t值。交付 research/helper/476_r2_rolling_oos/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 07:52 R2滚动OOS正年仅2025（2024净均值-0.49%/2025+2.56%/2026-2.31%），样本外不成立维持证伪（476_r2_rolling_oos）。
-477. R2公告类型拆分：按公告类型分层，各类样本数、均值、按周等权t，样本<30标未核实。交付 research/helper/477_r2_by_type/（report.md含P2固定表+run.py+output.txt）。
-478. 冷门池全历史回放：用冷门池定稿规则对2021-2026全历史逐周回放，含退市，三档成本，两段，对照组=主板等权。交付 research/helper/478_cold_full_replay/（report.md含P2固定表+run.py+output.txt）。
-479. 冷门池规则敏感性：价格门槛3/4/5元、市值分位、财报不亏口径替换，报告结论是否稳健。交付 research/helper/479_cold_rule_sens/（report.md含P2固定表+run.py+output.txt）。
-480. 涨停买不进现实度：对所有策略，用日内最高=收盘涨停近似排除封死票，核对成交限制是否过松或过严。交付 research/helper/480_limit_up_realism/（report.md含P2固定表+run.py+output.txt）。
-481. 跌停卖不出压力：持有期末遇跌停顺延的概率与尾部损失，对终值p10的影响。交付 research/helper/481_limit_down_exit/（report.md含P2固定表+run.py+output.txt）。
+477. R2公告类型拆分：按公告类型分层，各类样本数、均值、按周等权t，样本<30标未核实。交付 research/helper/477_r2_by_type/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:00 R2分类型无正格维持证伪（控股权持5净均值-1.35%周t=-5.790、预增-0.97%/-2.312，唯一正格不显著）（477_r2_by_type）。
+478. 冷门池全历史回放：用冷门池定稿规则对2021-2026全历史逐周回放，含退市，三档成本，两段，对照组=主板等权。交付 research/helper/478_cold_full_replay/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:00 冷门干净口径全历史0.5%终值中位1.9264、两段1.0942/1.7523、对基线周t=0.99不显著，不过线维持观察（478_cold_full_replay）。
+479. 冷门池规则敏感性：价格门槛3/4/5元、市值分位、财报不亏口径替换，报告结论是否稳健。交付 research/helper/479_cold_rule_sens/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:00 冷门价格门3/4/5元平坦稳健、市值替代崩塌0.848、财报过滤一律降终值，维持观察不加过滤（479_cold_rule_sens）。
+480. 涨停买不进现实度：对所有策略，用日内最高=收盘涨停近似排除封死票，核对成交限制是否过松或过严。交付 research/helper/480_limit_up_realism/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:00 封死排除对收盘入场略过严但偏差近零、对开盘入场误用为前视删除，一字板虚构收益+9.10%须排除（480_limit_up_realism）。
+481. 跌停卖不出压力：持有期末遇跌停顺延的概率与尾部损失，对终值p10的影响。交付 research/helper/481_limit_down_exit/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:00 跌停顺延62概率0.19%小拖累、W4事件层3.24%且每多封1日终值中位掉约23%，不改观察定级（481_limit_down_exit）。
 482. 退市与ST幸存者偏差体检：核对数据集中退市股覆盖率、退市前60日收益处理，估算漏掉退市对终值的高估幅度。交付 research/helper/482_delist_bias/（report.md含P2固定表+run.py+output.txt）。
 483. 随机基准蒙特卡洛：同换手同持有期的随机选股1000次，给出策略终值在随机分布中的分位。交付 research/helper/483_random_baseline_mc/（report.md含P2固定表+run.py+output.txt）。
 484. 多重检验折扣：统计仓内已试策略总数，做Bonferroni/BH校正后仍显著的清单。交付 research/helper/484_multiple_testing/（report.md含P2固定表+run.py+output.txt）。
