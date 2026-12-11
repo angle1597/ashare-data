@@ -1,0 +1,140 @@
+MANIFEST /home/hatch/workspace/18w-work/data/cache_full5_v2.npz sha256=d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605 bytes=83061558
+MANIFEST /home/hatch/workspace/18w-work/bs_aligned_v2.npz sha256=9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf bytes=28960007
+MANIFEST /home/hatch/workspace/goals/goal-4/hidden_files/helper-45/sina_industry_members.csv sha256=fb8187c7913d1d83ddf72dda82bece87ab25ae3c6f8d0debfcc6e0866d8b19a3 bytes=85760
+MANIFEST /home/hatch/workspace/goals/goal-4/hidden_files/helper-45/index_first_info_sw.csv sha256=c33a0e59afc7fdf38c9b25b958cfca602b307d61220e532bd9b6d29d33164a1f bytes=1537
+MANIFEST /home/hatch/workspace/goals/goal-4/hidden_files/helper-45/stock_industry_change_cninfo.csv sha256=835ace8c24df470a4e7b84633171fb1b5b5ed33728ca2bb080221c3d85315e1c bytes=768
+MANIFEST /home/hatch/workspace/18w-work/data/meta.csv sha256=92e4c9d3c00ed18036c269a3323981abccfe4de6efc2dc7a970283f75877e74f bytes=132563
+AUDIT bk_members_pkl exists=True bytes=32192 NOT_unpickled_per_instruction content_UNVERIFIED
+AUDIT shenwan_L1 index_list rows=31 cols=['行业代码', '行业名称', '成份个数', '静态市盈率', 'TTM(滚动)市盈率', '市净率', '静态股息率'] has_stock_code_col=False constituent_mapping=ABSENT shenwan_L1_distribution=UNVERIFIED
+AUDIT cninfo_industry_change rows=4 unique_stocks=1 usable_as_mapping=NO_sample_only
+AUDIT meta_csv cols=['code', 'name', 'ipoDate', 'outDate', 'type', 'status'] has_industry_col=False
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446/3446
+WINDOW entry 2021-01-04..2026-11-30 (t<2026-11-30) days=1431
+INDUSTRY proxy=Sina48_current_snapshot_2026-12-11_nonPIT shenwan_L1=UNVERIFIED rows=2986 excl_xingu=2832 sectors=48 panel_mapped=2261/3446 (0.6561) dup_ignored=5 csv_codes_not_in_panel=566
+FUNNEL main_LU_fresh=61470 after_PITnonST_valid_ge3=58272 after_rp60le0.5=13001 after_band=247 entry_days=186 cand_per_day=1.328
+COVERAGE W4_signals=247 mapped=151 (0.6113) unmapped=96 (0.3887) unique_signal_stocks=231 unique_mapped_stocks=139 unique_unmapped_stocks=92
+EVENT n=247 ok=247 mean=0.0126 median=0.0067 win=0.547 t=3.06 net05_mean=0.0076 net05_sum=1.8734
+CONC mapped_industries_present=39/48 HHI_mapped_renorm=0.0500 eff_N=19.98 entropy=3.2853 top1_share_mapped=0.1060 top3=0.2848 top5=0.4040 top10=0.5960
+CONC full_sample HHI_bounds=[0.0187,0.1698] (lower=unmapped infinitely split, upper=unmapped single industry; true value UNVERIFIED) unmapped_share=0.3887 top1_share_full=0.0648 top3_full=0.1741
+LARGEST 化工行业 n=16 second=电子器件 n=16 tie=True top3=化工行业,电子器件,房地产 n_top3=43
+DIST industry n share_mapped share_full mean med win net05_sum net05_share_of_total stocks
+ DIST 化工行业 n=16 share_mapped=0.1060 share_full=0.0648 mean=0.0495 med=0.0342 win=0.812 net05_sum=0.7115 net05_share=0.3798 stocks=14
+ DIST 电子器件 n=16 share_mapped=0.1060 share_full=0.0648 mean=0.0127 med=0.0209 win=0.625 net05_sum=0.1231 net05_share=0.0657 stocks=14
+ DIST 房地产 n=11 share_mapped=0.0728 share_full=0.0445 mean=0.0070 med=0.0237 win=0.545 net05_sum=0.0224 net05_share=0.0120 stocks=10
+ DIST 机械行业 n=9 share_mapped=0.0596 share_full=0.0364 mean=0.0322 med=0.0540 win=0.667 net05_sum=0.2446 net05_share=0.1306 stocks=9
+ DIST 电子信息 n=9 share_mapped=0.0596 share_full=0.0364 mean=0.0192 med=-0.0015 win=0.444 net05_sum=0.1276 net05_share=0.0681 stocks=9
+ DIST 生物制药 n=7 share_mapped=0.0464 share_full=0.0283 mean=-0.0161 med=-0.0243 win=0.286 net05_sum=-0.1477 net05_share=-0.0789 stocks=6
+ DIST 建筑建材 n=7 share_mapped=0.0464 share_full=0.0283 mean=0.0322 med=0.0257 win=0.714 net05_sum=0.1904 net05_share=0.1016 stocks=7
+ DIST 农林牧渔 n=6 share_mapped=0.0397 share_full=0.0243 mean=0.0045 med=0.0167 win=0.667 net05_sum=-0.0031 net05_share=-0.0017 stocks=6
+ DIST 煤炭行业 n=5 share_mapped=0.0331 share_full=0.0202 mean=-0.0081 med=-0.0014 win=0.400 net05_sum=-0.0655 net05_share=-0.0350 stocks=3
+ DIST 汽车制造 n=4 share_mapped=0.0265 share_full=0.0162 mean=0.0542 med=0.0582 win=1.000 net05_sum=0.1967 net05_share=0.1050 stocks=4
+ DIST 商业百货 n=4 share_mapped=0.0265 share_full=0.0162 mean=0.0022 med=0.0014 win=0.500 net05_sum=-0.0113 net05_share=-0.0061 stocks=4
+ DIST 农药化肥 n=4 share_mapped=0.0265 share_full=0.0162 mean=0.0664 med=0.0551 win=1.000 net05_sum=0.2455 net05_share=0.1311 stocks=4
+ DIST 印刷包装 n=4 share_mapped=0.0265 share_full=0.0162 mean=0.0191 med=0.0157 win=0.500 net05_sum=0.0566 net05_share=0.0302 stocks=4
+ DIST 家具行业 n=4 share_mapped=0.0265 share_full=0.0162 mean=0.0206 med=-0.0055 win=0.500 net05_sum=0.0625 net05_share=0.0334 stocks=2
+ DIST 有色金属 n=4 share_mapped=0.0265 share_full=0.0162 mean=-0.0009 med=-0.0054 win=0.500 net05_sum=-0.0238 net05_share=-0.0127 stocks=4
+ DIST 电力行业 n=4 share_mapped=0.0265 share_full=0.0162 mean=-0.0285 med=-0.0521 win=0.250 net05_sum=-0.1340 net05_share=-0.0715 stocks=4
+ DIST 化纤行业 n=3 share_mapped=0.0199 share_full=0.0121 mean=-0.0285 med=0.0201 win=0.667 net05_sum=-0.1006 net05_share=-0.0537 stocks=3
+ DIST 纺织行业 n=3 share_mapped=0.0199 share_full=0.0121 mean=-0.0033 med=-0.0033 win=0.333 net05_sum=-0.0248 net05_share=-0.0132 stocks=3
+ DIST 交通运输 n=3 share_mapped=0.0199 share_full=0.0121 mean=-0.0548 med=-0.0564 win=0.000 net05_sum=-0.1794 net05_share=-0.0957 stocks=3
+ DIST 酒店旅游 n=3 share_mapped=0.0199 share_full=0.0121 mean=0.0276 med=0.0034 win=0.667 net05_sum=0.0677 net05_share=0.0361 stocks=3
+ DIST 玻璃行业 n=3 share_mapped=0.0199 share_full=0.0121 mean=0.0068 med=0.0088 win=0.667 net05_sum=0.0053 net05_share=0.0028 stocks=3
+ DIST 家电行业 n=2 share_mapped=0.0132 share_full=0.0081 mean=0.0108 med=0.0108 win=1.000 net05_sum=0.0116 net05_share=0.0062 stocks=1
+ DIST 发电设备 n=2 share_mapped=0.0132 share_full=0.0081 mean=0.0055 med=0.0055 win=0.500 net05_sum=0.0010 net05_share=0.0005 stocks=2
+ DIST 食品行业 n=2 share_mapped=0.0132 share_full=0.0081 mean=0.0059 med=0.0059 win=0.500 net05_sum=0.0017 net05_share=0.0009 stocks=2
+ DIST 水泥行业 n=2 share_mapped=0.0132 share_full=0.0081 mean=0.0211 med=0.0211 win=0.500 net05_sum=0.0322 net05_share=0.0172 stocks=1
+ DIST 仪器仪表 n=1 share_mapped=0.0066 share_full=0.0040 mean=0.1494 med=0.1494 win=1.000 net05_sum=0.1444 net05_share=0.0771 stocks=1
+ DIST 传媒娱乐 n=1 share_mapped=0.0066 share_full=0.0040 mean=0.0000 med=0.0000 win=0.000 net05_sum=-0.0050 net05_share=-0.0027 stocks=1
+ DIST 其它行业 n=1 share_mapped=0.0066 share_full=0.0040 mean=0.0366 med=0.0366 win=1.000 net05_sum=0.0316 net05_share=0.0169 stocks=1
+ DIST 开发区 n=1 share_mapped=0.0066 share_full=0.0040 mean=-0.0073 med=-0.0073 win=0.000 net05_sum=-0.0123 net05_share=-0.0065 stocks=1
+ DIST 塑料制品 n=1 share_mapped=0.0066 share_full=0.0040 mean=0.0236 med=0.0236 win=1.000 net05_sum=0.0186 net05_share=0.0099 stocks=1
+ DIST 服装鞋类 n=1 share_mapped=0.0066 share_full=0.0040 mean=0.0510 med=0.0510 win=1.000 net05_sum=0.0460 net05_share=0.0245 stocks=1
+ DIST 石油行业 n=1 share_mapped=0.0066 share_full=0.0040 mean=0.0311 med=0.0311 win=1.000 net05_sum=0.0261 net05_share=0.0140 stocks=1
+ DIST 电器行业 n=1 share_mapped=0.0066 share_full=0.0040 mean=0.0718 med=0.0718 win=1.000 net05_sum=0.0668 net05_share=0.0357 stocks=1
+ DIST 物资外贸 n=1 share_mapped=0.0066 share_full=0.0040 mean=0.0635 med=0.0635 win=1.000 net05_sum=0.0585 net05_share=0.0312 stocks=1
+ DIST 综合行业 n=1 share_mapped=0.0066 share_full=0.0040 mean=0.0192 med=0.0192 win=1.000 net05_sum=0.0142 net05_share=0.0076 stocks=1
+ DIST 船舶制造 n=1 share_mapped=0.0066 share_full=0.0040 mean=-0.0858 med=-0.0858 win=0.000 net05_sum=-0.0908 net05_share=-0.0485 stocks=1
+ DIST 酿酒行业 n=1 share_mapped=0.0066 share_full=0.0040 mean=0.0381 med=0.0381 win=1.000 net05_sum=0.0331 net05_share=0.0177 stocks=1
+ DIST 钢铁行业 n=1 share_mapped=0.0066 share_full=0.0040 mean=-0.0631 med=-0.0631 win=0.000 net05_sum=-0.0681 net05_share=-0.0363 stocks=1
+ DIST 陶瓷行业 n=1 share_mapped=0.0066 share_full=0.0040 mean=0.0089 med=0.0089 win=1.000 net05_sum=0.0039 net05_share=0.0021 stocks=1
+ DIST UNMAPPED(not_industry) n=96 share_full=0.3887 mean=0.0070 med=-0.0019 win=0.458 net05_sum=0.1959 net05_share=0.1046 stocks=92
+CONC_SEG 2021-23 n=103 mapped=66 mapped_share=0.6408 top=房地产:6 top1_share_mapped=0.0909 HHI_mapped=0.0487 industries=31 mean_mapped=0.0242 mean_unmapped=0.0206
+CONC_SEG 2024-26 n=144 mapped=85 mapped_share=0.5903 top=电子器件:12 top1_share_mapped=0.1412 HHI_mapped=0.0613 industries=31 mean_mapped=0.0098 mean_unmapped=-0.0015
+CONC_SEG 2021 n=27 mapped=17 mapped_share=0.6296 top=有色金属:2 top1_share_mapped=0.1176 HHI_mapped=0.0934 industries=12 mean_mapped=0.0267 mean_unmapped=0.0169
+CONC_SEG 2022 n=64 mapped=43 mapped_share=0.6719 top=化工行业:5 top1_share_mapped=0.1163 HHI_mapped=0.0546 industries=24 mean_mapped=0.0215 mean_unmapped=0.0174
+CONC_SEG 2023 n=12 mapped=6 mapped_share=0.5000 top=机械行业:1 top1_share_mapped=0.1667 HHI_mapped=0.1667 industries=6 mean_mapped=0.0360 mean_unmapped=0.0378
+CONC_SEG 2024 n=33 mapped=19 mapped_share=0.5758 top=化工行业:3 top1_share_mapped=0.1579 HHI_mapped=0.1025 industries=13 mean_mapped=0.0026 mean_unmapped=0.0199
+CONC_SEG 2025 n=26 mapped=15 mapped_share=0.5769 top=化工行业:4 top1_share_mapped=0.2667 HHI_mapped=0.1378 industries=10 mean_mapped=0.0237 mean_unmapped=-0.0008
+CONC_SEG 2026 n=85 mapped=51 mapped_share=0.6000 top=电子器件:8 top1_share_mapped=0.1569 HHI_mapped=0.0673 industries=23 mean_mapped=0.0085 mean_unmapped=-0.0104
+ARM_CAND FULL_BASE: signals=247 share_of_W4=1.0000 entry_days=186/186
+ARM_CAND FULL_EXCL_LARGEST: signals=231 share_of_W4=0.9352 entry_days=175/186
+ARM_CAND FULL_EXCL_TIE2: signals=231 share_of_W4=0.9352 entry_days=176/186
+ARM_CAND FULL_EXCL_TOP3: signals=204 share_of_W4=0.8259 entry_days=157/186
+ARM_CAND MAPPED_BASE: signals=151 share_of_W4=0.6113 entry_days=126/186
+ARM_CAND MAPPED_EXCL_LARGEST: signals=135 share_of_W4=0.5466 entry_days=113/186
+ARM_CAND UNMAPPED_ONLY: signals=96 share_of_W4=0.3887 entry_days=86/186
+TRIALS arms=7 x costs=3 = 21 cells + distribution/segment diagnostics; primary=FULL_EXCL_LARGEST vs FULL_BASE (identity data-derived, diagnostic not filter); Bonferroni alpha05/21=0.00238; W4 rule full-sample chosen
+BENCH main-board EW terminal=1.3380 mdd=-0.3055 weeks=303
+ANCHOR359 ntr_med=150 fin0.25%med=5.1714 fin0.5%med=3.6649 fin1%med=1.8365 MDDmed05=-0.3309 (359/380 cited 5.1714/3.6649/1.8365 MDD05=-0.3309 ntr=150)
+ARM FULL_BASE ntr_med=150 ntr_p10=150 ntr_p90=150
+ARM FULL_BASE cost=0.25% FIN med=5.1597 p10=3.8852 p90=6.9214 share>1=1.0000 share>2=1.0000 MDDmed=-0.3050
+ARM FULL_BASE cost=0.5% FIN med=3.6568 p10=2.7526 p90=4.9086 share>1=1.0000 share>2=0.9986 MDDmed=-0.3314
+ARM FULL_BASE cost=1% FIN med=1.8316 p10=1.3772 p90=2.4628 share>1=0.9986 share>2=0.3519 MDDmed=-0.3925
+ARM FULL_EXCL_LARGEST ntr_med=142 ntr_p10=142 ntr_p90=142
+ARM FULL_EXCL_LARGEST cost=0.25% FIN med=2.7257 p10=2.1642 p90=3.4200 share>1=1.0000 share>2=0.9623 MDDmed=-0.3485
+ARM FULL_EXCL_LARGEST cost=0.5% FIN med=1.9657 p10=1.5606 p90=2.4659 share>1=1.0000 share>2=0.4613 MDDmed=-0.4276
+ARM FULL_EXCL_LARGEST cost=1% FIN med=1.0196 p10=0.8086 p90=1.2787 share>1=0.5364 share>2=0.0000 MDDmed=-0.5677
+PAIRED FULL_EXCL_LARGEST vs FULL_BASE cost=0.5%: med_ratio=0.5376 paired_ratio_med=0.5305 share_sims_above=0.0000 ntr_med_diff=-8
+ARM FULL_EXCL_TIE2 ntr_med=142 ntr_p10=142 ntr_p90=142
+ARM FULL_EXCL_TIE2 cost=0.25% FIN med=3.0254 p10=2.2519 p90=4.1130 share>1=1.0000 share>2=0.9660 MDDmed=-0.4409
+ARM FULL_EXCL_TIE2 cost=0.5% FIN med=2.1843 p10=1.6250 p90=2.9695 share>1=1.0000 share>2=0.6498 MDDmed=-0.4723
+ARM FULL_EXCL_TIE2 cost=1% FIN med=1.1350 p10=0.8440 p90=1.5460 share>1=0.7103 share>2=0.0080 MDDmed=-0.5417
+PAIRED FULL_EXCL_TIE2 vs FULL_BASE cost=0.5%: med_ratio=0.5973 paired_ratio_med=0.5957 share_sims_above=0.0000 ntr_med_diff=-8
+ARM FULL_EXCL_TOP3 ntr_med=127 ntr_p10=127 ntr_p90=127
+ARM FULL_EXCL_TOP3 cost=0.25% FIN med=1.6354 p10=1.2825 p90=2.0896 share>1=0.9977 share>2=0.1474 MDDmed=-0.4878
+ARM FULL_EXCL_TOP3 cost=0.5% FIN med=1.2219 p10=0.9582 p90=1.5620 share>1=0.8513 share>2=0.0032 MDDmed=-0.5476
+ARM FULL_EXCL_TOP3 cost=1% FIN med=0.6810 p10=0.5338 p90=0.8713 share>1=0.0205 share>2=0.0000 MDDmed=-0.6594
+PAIRED FULL_EXCL_TOP3 vs FULL_BASE cost=0.5%: med_ratio=0.3342 paired_ratio_med=0.3333 share_sims_above=0.0000 ntr_med_diff=-23
+ARM MAPPED_BASE ntr_med=108 ntr_p10=108 ntr_p90=108
+ARM MAPPED_BASE cost=0.25% FIN med=3.8344 p10=3.1484 p90=4.6876 share>1=1.0000 share>2=1.0000 MDDmed=-0.1534
+ARM MAPPED_BASE cost=0.5% FIN med=2.9793 p10=2.4449 p90=3.6441 share>1=1.0000 share>2=0.9986 MDDmed=-0.1677
+ARM MAPPED_BASE cost=1% FIN med=1.7955 p10=1.4724 p90=2.1975 share>1=1.0000 share>2=0.2520 MDDmed=-0.2151
+ARM MAPPED_EXCL_LARGEST ntr_med=100 ntr_p10=100 ntr_p90=100
+ARM MAPPED_EXCL_LARGEST cost=0.25% FIN med=2.3956 p10=2.0801 p90=2.7706 share>1=1.0000 share>2=0.9549 MDDmed=-0.2021
+ARM MAPPED_EXCL_LARGEST cost=0.5% FIN med=1.8941 p10=1.6441 p90=2.1912 share>1=1.0000 share>2=0.3124 MDDmed=-0.2531
+ARM MAPPED_EXCL_LARGEST cost=1% FIN med=1.1819 p10=1.0253 p90=1.3682 share>1=0.9386 share>2=0.0000 MDDmed=-0.3612
+PAIRED MAPPED_EXCL_LARGEST vs MAPPED_BASE cost=0.5%: med_ratio=0.6358 paired_ratio_med=0.6092 share_sims_above=0.0000 ntr_med_diff=-8
+ARM UNMAPPED_ONLY ntr_med=72 ntr_p10=72 ntr_p90=72
+ARM UNMAPPED_ONLY cost=0.25% FIN med=1.2430 p10=1.1011 p90=1.4054 share>1=1.0000 share>2=0.0000 MDDmed=-0.3483
+ARM UNMAPPED_ONLY cost=0.5% FIN med=1.0595 p10=0.9376 p90=1.1977 share>1=0.7255 share>2=0.0000 MDDmed=-0.3930
+ARM UNMAPPED_ONLY cost=1% FIN med=0.7678 p10=0.6791 p90=0.8689 share>1=0.0000 share>2=0.0000 MDDmed=-0.4765
+EXEC FULL_BASE trades_med=150 unmapped_trade_share_med=0.3667 mapped_trade_share_med=0.6333 HHI_exec_mapped_renorm_med=0.0577 p10=0.0547 p90=0.0611 max_mapped_industry_share_of_mapped_trades_med=0.1170
+EXEC_TOP10 median share of mapped trades: 化工行业=0.1170; 电子器件=0.1042; 房地产=0.0860; 电子信息=0.0737; 机械行业=0.0729; 建筑建材=0.0500; 生物制药=0.0426; 农林牧渔=0.0421; 家具行业=0.0316; 煤炭行业=0.0312
+SEGMENT 2021-23 FULL_BASE ntr_med=64 fin0.25%med=3.0336 fin0.5%med=2.6215 fin1%med=1.9550 MDDmed05=-0.1734
+SEGMENT 2021-23 FULL_EXCL_LARGEST ntr_med=63 fin0.25%med=2.8761 fin0.5%med=2.4917 fin1%med=1.8678 MDDmed05=-0.2101
+SEGMENT 2021-23 FULL_EXCL_TIE2 ntr_med=62 fin0.25%med=2.8456 fin0.5%med=2.4716 fin1%med=1.8622 MDDmed05=-0.1865
+SEGMENT 2021-23 FULL_EXCL_TOP3 ntr_med=56 fin0.25%med=2.5843 fin0.5%med=2.2777 fin1%med=1.7669 MDDmed05=-0.2101
+SEGMENT 2021-23 MAPPED_BASE ntr_med=45 fin0.25%med=1.7478 fin0.5%med=1.5729 fin1%med=1.2727 MDDmed05=-0.1677
+SEGMENT 2021-23 MAPPED_EXCL_LARGEST ntr_med=43 fin0.25%med=1.7559 fin0.5%med=1.5878 fin1%med=1.2973 MDDmed05=-0.1807
+SEGMENT 2024-26 FULL_BASE ntr_med=86 fin0.25%med=1.7035 fin0.5%med=1.3975 fin1%med=0.9385 MDDmed05=-0.3309
+SEGMENT 2024-26 FULL_EXCL_LARGEST ntr_med=79 fin0.25%med=0.9446 fin0.5%med=0.7864 fin1%med=0.5442 MDDmed05=-0.4264
+SEGMENT 2024-26 FULL_EXCL_TIE2 ntr_med=80 fin0.25%med=1.0660 fin0.5%med=0.8863 fin1%med=0.6114 MDDmed05=-0.4717
+SEGMENT 2024-26 FULL_EXCL_TOP3 ntr_med=71 fin0.25%med=0.6331 fin0.5%med=0.5370 fin1%med=0.3859 MDDmed05=-0.5469
+SEGMENT 2024-26 MAPPED_BASE ntr_med=63 fin0.25%med=2.1892 fin0.5%med=1.8901 fin1%med=1.4074 MDDmed05=-0.1656
+SEGMENT 2024-26 MAPPED_EXCL_LARGEST ntr_med=57 fin0.25%med=1.3615 fin0.5%med=1.1904 fin1%med=0.9088 MDDmed05=-0.2531
+YEARLY 2021 cost=0.5% FULL_BASE=1.5208 FULL_EXCL_LARGEST=1.5208 MAPPED_BASE=1.2476 MAPPED_EXCL_LARGEST=1.3408
+YEARLY 2022 cost=0.5% FULL_BASE=1.3068 FULL_EXCL_LARGEST=1.2427 MAPPED_BASE=1.0574 MAPPED_EXCL_LARGEST=0.9953
+YEARLY 2023 cost=0.5% FULL_BASE=1.4666 FULL_EXCL_LARGEST=1.4666 MAPPED_BASE=1.1916 MAPPED_EXCL_LARGEST=1.1916
+YEARLY 2024 cost=0.5% FULL_BASE=1.1454 FULL_EXCL_LARGEST=1.0787 MAPPED_BASE=0.9908 MAPPED_EXCL_LARGEST=0.9532
+YEARLY 2025 cost=0.5% FULL_BASE=1.3436 FULL_EXCL_LARGEST=0.9722 MAPPED_BASE=1.3771 MAPPED_EXCL_LARGEST=0.9964
+YEARLY 2026 cost=0.5% FULL_BASE=0.9179 FULL_EXCL_LARGEST=0.7609 MAPPED_BASE=1.3554 MAPPED_EXCL_LARGEST=1.2289
+WEEKLY FULL_BASE vs EW cost=0.5% weeks=303 per-draw t med=1.31 p10=0.95 p90=1.66 median_terminal_draw t=1.31 p=0.1901
+WEEKLY FULL_EXCL_LARGEST vs EW cost=0.5% weeks=303 per-draw t med=0.52 p10=0.21 p90=0.82 median_terminal_draw t=0.51 p=0.6105
+WEEKLY MAPPED_BASE vs EW cost=0.5% weeks=303 per-draw t med=1.20 p10=0.92 p90=1.48 median_terminal_draw t=1.19 p=0.2332
+WEEKLY MAPPED_EXCL_LARGEST vs EW cost=0.5% weeks=303 per-draw t med=0.54 p10=0.32 p90=0.76 median_terminal_draw t=0.54 p=0.5910
+WEEKLY_PAIRED FULL_EXCL_LARGEST minus FULL_BASE cost=0.5%: mean_diff_med=-0.00209 per-draw t med=-2.20 p10=-2.54 p90=-1.89 share_t>1.96=0.0000 share_t<-1.96=0.8093
+WEEKLY_PAIRED FULL_EXCL_TIE2 minus FULL_BASE cost=0.5%: mean_diff_med=-0.00171 per-draw t med=-2.08 p10=-2.36 p90=-1.53 share_t>1.96=0.0000 share_t<-1.96=0.5046
+WEEKLY_PAIRED FULL_EXCL_TOP3 minus FULL_BASE cost=0.5%: mean_diff_med=-0.00363 per-draw t med=-2.75 p10=-3.29 p90=-2.25 share_t>1.96=0.0000 share_t<-1.96=0.9951
+WEEKLY_PAIRED MAPPED_EXCL_LARGEST minus MAPPED_BASE cost=0.5%: mean_diff_med=-0.00164 per-draw t med=-1.60 p10=-1.91 p90=-1.25 share_t>1.96=0.0000 share_t<-1.96=0.0000
+RUNTIME_SEC 5.7
+NOTE Shenwan L1 UNVERIFIED (no constituent mapping locally); Sina48 proxy non-PIT snapshot, unmapped kept separate; largest identity data-derived diagnostic, not a filter; auction fill/slippage UNVERIFIED; no true rolling OOS. Paper only, no orders.
