@@ -1,0 +1,63 @@
+=== HELPER 285 cost realism (ALL rates = assumptions, 未核实) ===
+stamp sell 0.050% | comm 0.025%/side min 5 CNY | transfer 0.001%/side | slippage excluded
+min-commission binds below order size = 20,000 CNY (at assumed 0.025%)
+
+--- Table 1: single full-position round trip, flat price (gain=0) ---
+  capital   buy_fee  sell_fee    stamp  total_CNY  total_% min_binds
+    5,000      5.05      7.55     2.50      12.60   0.2520      True
+   10,000      5.10     10.10     5.00      15.20   0.1520      True
+   20,000      5.20     15.20    10.00      20.40   0.1020     False
+   50,000     13.00     38.00    25.00      51.00   0.1020     False
+  200,000     52.00    152.00   100.00     204.00   0.1020     False
+
+--- Table 2: splitting 50k / 200k into equal orders (min-commission bite) ---
+  capital  orders  per_order  total_CNY  total_%  extra_vs_1
+   50,000       1     50,000      51.00   0.1020       +0.00
+   50,000       2     25,000      51.00   0.1020       +0.00
+   50,000       5     10,000      76.00   0.1520      +25.00
+   50,000      10      5,000     126.00   0.2520      +75.00
+   50,000      20      2,500     226.00   0.4520     +175.00
+  200,000       1    200,000     204.00   0.1020       +0.00
+  200,000       2    100,000     204.00   0.1020       +0.00
+  200,000       5     40,000     204.00   0.1020       +0.00
+  200,000      10     20,000     204.00   0.1020       +0.00
+  200,000      20     10,000     304.00   0.1520     +100.00
+
+--- Table 3: break-even price gain needed (fees only) ---
+capital 50,000: breakeven gain = 0.1021%  (flat round-trip fee 51.00 CNY = 0.1020%)
+capital 200,000: breakeven gain = 0.1021%  (flat round-trip fee 204.00 CNY = 0.1020%)
+
+--- Table 4: annual drag by round trips/year (compounded, flat prices) ---
+ rt/year  50k_drag_%    50k_CNY  200k_drag_%   200k_CNY  0.5%_assumed_%
+       6       0.610        305        0.610       1221           2.963
+      12       1.217        609        1.217       2434           5.838
+      26       2.618       1309        2.618       5237          12.219
+      52       5.168       2584        5.168      10337          22.945
+     104      10.070       5035       10.070      20139          40.625
+     250      22.518      11259       22.518      45037          71.439
+
+--- Table 5: sensitivity of flat round-trip % (50k / 200k) ---
+baseline 万2.5 min5 stamp0.05%      50k    51.00 CNY 0.1020% | 200k   204.00 CNY 0.1020%
+comm 万1 min5                       50k    36.00 CNY 0.0720% | 200k   144.00 CNY 0.0720%
+comm 万5 min5                       50k    76.00 CNY 0.1520% | 200k   304.00 CNY 0.1520%
+comm 万2.5 min0                     50k    51.00 CNY 0.1020% | 200k   204.00 CNY 0.1020%
+comm 万2.5 min10                    50k    51.00 CNY 0.1020% | 200k   204.00 CNY 0.1020%
+stamp 0% (assumed)                 50k    26.00 CNY 0.0520% | 200k   104.00 CNY 0.0520%
+stamp 0.10% (assumed)              50k    76.00 CNY 0.1520% | 200k   304.00 CNY 0.1520%
+worst: 万5 min10 stamp0.10%         50k   101.00 CNY 0.2020% | 200k   404.00 CNY 0.2020%
+
+--- Table 6: vs 0.5% backtest round-trip assumption ---
+capital 50,000: assumed fees 0.1020% vs backtest 0.5000% -> buffer 0.3980pp for slippage/spread/impact (4.90x the assumed fees)
+capital 200,000: assumed fees 0.1020% vs backtest 0.5000% -> buffer 0.3980pp for slippage/spread/impact (4.90x the assumed fees)
+
+--- Table 7: 100-share lot rounding residual cash (illustrative prices) ---
+capital  50,000 price      3:  16,600 sh, used     49,800, residual      200 (0.40% idle)
+capital  50,000 price     10:   5,000 sh, used     50,000, residual        0 (0.00% idle)
+capital  50,000 price     30:   1,600 sh, used     48,000, residual    2,000 (4.00% idle)
+capital  50,000 price    100:     500 sh, used     50,000, residual        0 (0.00% idle)
+capital 200,000 price      3:  66,600 sh, used    199,800, residual      200 (0.10% idle)
+capital 200,000 price     10:  20,000 sh, used    200,000, residual        0 (0.00% idle)
+capital 200,000 price     30:   6,600 sh, used    198,000, residual    2,000 (1.00% idle)
+capital 200,000 price    100:   2,000 sh, used    200,000, residual        0 (0.00% idle)
+
+NOTE: all rates assumptions, 未核实; slippage excluded and likely dominates fees for illiquid cold stocks. Paper only.
