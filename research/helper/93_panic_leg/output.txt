@@ -1,0 +1,55 @@
+DATA v2 T=1500 N=3446 2020-09-28..2026-12-08
+WINDOW 2021-01-04..2026-11-30 1431 days
+FEATURES 20 ['r1', 'r5', 'r10', 'r20', 'r60', 'vol20', 'amt20', 'amt5_20', 'off60', 'off250', 'pos250', 'ma20r', 'ma60r', 'up14', 'lu20', 'dn20', 'amp5', 'turn20', 'gap', 'logprice']
+SCORE train->2022-None ntrain=24719 ndays=47 beta_norm=0.0639 top=[('ma60r', -0.0382), ('amt20', -0.0363), ('r20', 0.0257), ('logprice', 0.0103), ('off60', -0.0094)]
+SCORE train->2023-None ntrain=163362 ndays=96 beta_norm=0.0435 top=[('amt20', -0.0249), ('ma60r', -0.0212), ('r60', 0.0123), ('off250', -0.0114), ('turn20', -0.0102)]
+SCORE train->2024-None ntrain=301689 ndays=143 beta_norm=0.0332 top=[('amt20', -0.0222), ('ma60r', -0.0141), ('off250', -0.0088), ('logprice', -0.0084), ('turn20', -0.0064)]
+SCORE train->2025-None ntrain=406087 ndays=143 beta_norm=0.0284 top=[('amt20', -0.0134), ('off250', -0.0111), ('amt5_20', -0.0088), ('off60', 0.0082), ('logprice', -0.0081)]
+SCORE train->2026-None ntrain=409372 ndays=143 beta_norm=0.0234 top=[('amt20', -0.0117), ('r60', -0.0075), ('amt5_20', -0.0075), ('r20', -0.0073), ('off60', 0.0065)]
+FUNNEL elig_cells=3906323 cand_cells=8425 cand_scored=7697 cand_unscored_2021=728
+FUNNEL q=0.05 kept_cand=8423 dropped=2 drop_share_scored=0.0003
+FUNNEL q=0.1 kept_cand=8412 dropped=13 drop_share_scored=0.0017
+FUNNEL q=0.2 kept_cand=8348 dropped=77 drop_share_scored=0.0100
+FUNNEL q=0.3 kept_cand=8211 dropped=214 drop_share_scored=0.0278
+CAND_SCORE 2022 n=1445 q10=0.859 med=0.964 share_le0.1=0.0000 share_le0.2=0.0000 share_le0.3=0.0000 elig_med=0.500
+CAND_SCORE 2023 n=1200 q10=0.645 med=0.887 share_le0.1=0.0000 share_le0.2=0.0000 share_le0.3=0.0025 elig_med=0.500
+CAND_SCORE 2024 n=2783 q10=0.676 med=0.893 share_le0.1=0.0000 share_le0.2=0.0000 share_le0.3=0.0004 elig_med=0.500
+CAND_SCORE 2025 n=1360 q10=0.297 med=0.567 share_le0.1=0.0059 share_le0.2=0.0397 share_le0.3=0.1037 elig_med=0.500
+CAND_SCORE 2026 n=909 q10=0.328 med=0.596 share_le0.1=0.0055 share_le0.2=0.0253 share_le0.3=0.0759 elig_med=0.500
+PANIC thr=30 days_in_window=170
+PANIC thr=50 days_in_window=78
+PANIC thr=80 days_in_window=35
+PANIC thr=120 days_in_window=21
+PANIC gate_off_and_panic_next: panic50_signal_days=78 entry_gate_off=63 entry_gate_on=15
+ARM BASE: {'cost0.0025': {'med': 3.1188, 'p10': 2.68, 'p90': 3.6198, 'cagr': 0.2132, 'mdd_med': -0.1933, 'ntr': 675}, 'cost0.005': {'med': 2.5349, 'p10': 2.1854, 'p90': 2.9467, 'cagr': 0.1712, 'mdd_med': -0.2157, 'ntr': 675}, 'cost0.01': {'med': 1.6756, 'p10': 1.4528, 'p90': 1.96, 'cagr': 0.0917, 'mdd_med': -0.2863, 'ntr': 675}, 'yearly_0.5%': {2021: (-0.0091, -0.0448), 2022: (0.0924, 0.0376), 2023: (0.0784, 0.0448), 2024: (0.2202, 0.1337), 2025: (0.6181, 0.4394), 2026: (0.0952, -0.0017)}, 'seg_2021-23': {'med': 1.1748, 'p10': 1.102, 'p90': 1.2768, 'cagr': 0.0554, 'mdd_med': -0.1632, 'ntr': 330}, 'seg_2024-26': {'med': 2.2465, 'p10': 1.8407, 'p90': 2.5608, 'cagr': 0.3228, 'mdd_med': -0.2067, 'ntr': 344}, 'weekly_t_vs_bench': {'n_weeks': 303, 'mean_wk_excess': 0.00168, 't': 1.107, 'p': 0.2694}, 'avg_slot_fill': 0.5905, 'panic_trade_share': 0.0207, 'trade_mean_net05': 0.0135, 'panic_trade_mean_net05': 0.06311, 'panic_trade_win': 0.7619}
+ARM PANIC: {'cost0.0025': {'med': 3.7748, 'p10': 3.1208, 'p90': 4.7418, 'cagr': 0.2532, 'mdd_med': -0.1776, 'ntr': 722}, 'cost0.005': {'med': 3.0256, 'p10': 2.5085, 'p90': 3.7954, 'cagr': 0.207, 'mdd_med': -0.1934, 'ntr': 722}, 'cost0.01': {'med': 1.9482, 'p10': 1.6212, 'p90': 2.4615, 'cagr': 0.12, 'mdd_med': -0.2726, 'ntr': 722}, 'yearly_0.5%': {2021: (0.0325, -0.0198), 2022: (0.0429, -0.021), 2023: (0.1059, 0.0702), 2024: (0.3068, 0.1918), 2025: (0.7026, 0.4953), 2026: (0.1759, 0.0571)}, 'seg_2021-23': {'med': 1.1961, 'p10': 1.0811, 'p90': 1.3023, 'cagr': 0.0618, 'mdd_med': -0.1626, 'ntr': 354}, 'seg_2024-26': {'med': 2.6471, 'p10': 2.4277, 'p90': 3.1552, 'cagr': 0.4, 'mdd_med': -0.1678, 'ntr': 365}, 'weekly_t_vs_bench': {'n_weeks': 303, 'mean_wk_excess': 0.00226, 't': 1.524, 'p': 0.1285}, 'avg_slot_fill': 0.6329, 'panic_trade_share': 0.0964, 'trade_mean_net05': 0.01415, 'panic_trade_mean_net05': 0.03439, 'panic_trade_win': 0.6817}
+ARM COMBO_REPRO: {'cost0.0025': {'med': 3.8708, 'p10': 3.2407, 'p90': 4.6604, 'cagr': 0.2586, 'mdd_med': -0.1776, 'ntr': 721}, 'cost0.005': {'med': 3.1165, 'p10': 2.5889, 'p90': 3.7327, 'cagr': 0.2131, 'mdd_med': -0.1934, 'ntr': 721}, 'cost0.01': {'med': 2.0209, 'p10': 1.653, 'p90': 2.4203, 'cagr': 0.127, 'mdd_med': -0.2726, 'ntr': 721}, 'yearly_0.5%': {2021: (0.0325, -0.0198), 2022: (0.0429, -0.021), 2023: (0.1059, 0.0702), 2024: (0.3068, 0.1918), 2025: (0.6892, 0.5347), 2026: (0.1772, 0.0754)}, 'seg_2021-23': {'med': 1.1961, 'p10': 1.0811, 'p90': 1.3023, 'cagr': 0.0618, 'mdd_med': -0.1626, 'ntr': 354}, 'seg_2024-26': {'med': 2.7586, 'p10': 2.3612, 'p90': 3.3214, 'cagr': 0.4201, 'mdd_med': -0.1672, 'ntr': 364}, 'weekly_t_vs_bench': {'n_weeks': 303, 'mean_wk_excess': 0.00236, 't': 1.58, 'p': 0.1152}, 'avg_slot_fill': 0.6312, 'panic_trade_share': 0.097, 'trade_mean_net05': 0.01473, 'panic_trade_mean_net05': 0.03467, 'panic_trade_win': 0.6832}
+BENCH main-board EQW: {'fin': 1.3462, 'mdd': -0.308, 'by_year': {2021: 0.2382, 2022: -0.0556, 2023: 0.0278, 2024: 0.0167, 2025: 0.3058, 2026: -0.1562}} seg21-23={'fin': 1.2018, 'mdd': -0.2485, 'by_year': {2021: 0.2382, 2022: -0.0556, 2023: 0.0278}} seg24-26={'fin': 1.1146, 'mdd': -0.2939, 'by_year': {2024: 0.0116, 2025: 0.3058, 2026: -0.1562}}
+REPRO BASE med05=2.5349 target62=2.5349 diff=0.0000
+REPRO PANIC med05=3.0256 target88=3.0256 diff=0.0000
+REPRO COMBO med05=3.1165 target88=3.1165 diff=0.0000
+PAIRED PANIC-BASE weekly: n_weeks=303 mean_wk_logdiff=0.00058 t=0.906 p=0.3658 total_logdiff=0.1770 pos_weeks=0.4455
+PAIRED-SEG 2021-23: n_weeks=152 mean_wk_logdiff=0.00012 t=0.157 p=0.8752 total_logdiff=0.0180
+PAIRED-SEG 2024-26: n_weeks=151 mean_wk_logdiff=0.00105 t=1.003 p=0.3175 total_logdiff=0.1589
+SEG-TERMINAL logdiff 2021-23=0.0180 2024-26=0.1641
+PANIC-EVENTS n_entry_dates=27 total_contrib_approx=0.2153
+EVENT entry=2024-04-16 signal=2024-04-15 panic_cnt=286 contrib=0.0552 n_trades_allseeds=91 mean_r=0.1506
+EVENT entry=2021-10-29 signal=2021-10-28 panic_cnt=56 contrib=0.0434 n_trades_allseeds=120 mean_r=0.0917
+EVENT entry=2022-10-31 signal=2022-10-28 panic_cnt=78 contrib=0.0330 n_trades_allseeds=240 mean_r=0.0380
+EVENT entry=2022-03-16 signal=2022-03-15 panic_cnt=130 contrib=0.0318 n_trades_allseeds=210 mean_r=0.0414
+EVENT entry=2025-04-09 signal=2025-04-08 panic_cnt=186 contrib=0.0299 n_trades_allseeds=60 mean_r=0.1246
+EVENT entry=2025-04-08 signal=2025-04-07 panic_cnt=2436 contrib=0.0256 n_trades_allseeds=35 mean_r=0.1806
+EVENT entry=2026-07-20 signal=2026-07-17 panic_cnt=222 contrib=0.0239 n_trades_allseeds=30 mean_r=0.1964
+EVENT entry=2024-04-17 signal=2024-04-16 panic_cnt=801 contrib=0.0220 n_trades_allseeds=28 mean_r=0.1933
+EVENT entry=2021-09-30 signal=2021-09-29 panic_cnt=80 contrib=0.0191 n_trades_allseeds=120 mean_r=0.0432
+EVENT entry=2023-12-25 signal=2023-12-22 panic_cnt=55 contrib=0.0149 n_trades_allseeds=60 mean_r=0.0647
+TOP3 signal_days=['2024-04-15', '2021-10-28', '2022-10-28'] contrib_sum=0.1315 share_of_event_contrib=0.6108
+PANIC_WO_TOP3 cost0.005={'med': 3.0451, 'p10': 2.4463, 'p90': 3.5575, 'cagr': 0.2083, 'mdd_med': -0.2044, 'ntr': 715} costs_med=[3.7833, 3.0451, 1.9878]
+PAIRED PANIC_WO_TOP3-BASE weekly: mean_wk_logdiff=0.00061 t=1.278 p=0.2024 total_logdiff=0.1834 terminal_med_ratio=1.2013
+RANDOM-CONTROL gated elig: cost0.005={'med': 0.8848, 'p10': 0.5111, 'p90': 1.2232, 'cagr': -0.0206, 'mdd_med': -0.4338, 'ntr': 815} weekly_t_panic_vs_random={'n_weeks': 303, 'mean_wk_excess': 0.00406, 't': 2.886, 'p': 0.0042} weekly_t_base_vs_random={'n_weeks': 303, 'mean_wk_excess': 0.00347, 't': 2.693, 'p': 0.0075}
+ROLLING-FIXED BASE standalone years (empty start): {2021: 0.9909, 2022: 1.0724, 2023: 1.0797, 2024: 1.2387, 2025: 1.6385, 2026: 0.9895} prod24-26=2.0083
+ROLLING-FIXED PANIC standalone years (empty start): {2021: 1.0325, 2022: 1.009, 2023: 1.1031, 2024: 1.3439, 2025: 1.6635, 2026: 1.0547} prod24-26=2.3579
+CRITERIA weekly_t>2:False (t=0.906) both_segments_positive:True wo_top3_still_positive:True (total_logdiff=0.1834)
+VERDICT FAIL -> 88 overall downgraded, panic leg not kept
+TRIALS: 1 pre-registered cell (PANIC vs frozen BASE) + 2 reproduction arms (BASE, COMBO) + 1 top3-removal robustness rerun + 1 random control; 30 seeds, 3 costs same sims; no threshold scan; segments/years/rolling are re-slices; inherited prior searches ~15000 sets (62/19/47/88) not re-searched
+DONE
