@@ -79,13 +79,19 @@ if __name__ == "__main__":
         d = target_date(); exit_if_not_trading(d); days = [d]
     print(f"{len(codes)} codes x {len(days)} days", flush=True)
     a, s = run(days, codes, want_series)
-    if a.empty: raise SystemExit("no auction rows")
+    if a.empty and s.empty: raise SystemExit("no auction rows")
     if "err" in a: print("errors:", a.err.notna().sum(), a[a.err.notna()].head().to_dict("records"), flush=True)
     out = []
     pref = os.environ.get("OUT_PREFIX", "")
-    for ym, g in a.groupby(a.date.str[:7].str.replace("-", "")):
-        out.append(upsert(TAG, f"{pref}auc_{ym}.parquet", g, ["date", "code"]))
+    if a.empty:
+        # 9:30 主跑时 TDX opening_match_history 的当日正式撮合可能尚未入库
+        # （2026-12-11 午间实测 recs=0）；先存竞价过程快照，正式撮合由 16:30 补跑补齐
+        print("WARN no auction rows, series only", flush=True)
+    else:
+        for ym, g in a.groupby(a.date.str[:7].str.replace("-", "")):
+            out.append(upsert(TAG, f"{pref}auc_{ym}.parquet", g, ["date", "code"]))
     if not s.empty:
         for ym, g in s.groupby(s.date.str[:7].str.replace("-", "")):
             out.append(upsert(TAG, f"{pref}aucseries_{ym}.parquet", g, ["date", "code", "time"]))
     publish(TAG, out, "主板 09:25 正式撮合 + 竞价过程快照（含未匹配量）")
+
