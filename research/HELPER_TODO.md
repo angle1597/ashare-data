@@ -507,16 +507,16 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 394. W4 低开带参数邻域(0.95-0.98，步长0.005)与终值热图。交付路径 research/helper/394_w4_band/（report.md＋run.py＋output.txt，按P2固定表）。 ✅ 2026-12-12 05:56 原带是事件层宽平台上的终值峰、一步邻居比最低0.477未过平台规则，周t无一过Bonferroni，不改带（394_w4_band）。
 395. W4 资金容量：1万/10万/50万/100万下按成交额占比限制的终值。交付路径 research/helper/395_w4_capacity/（report.md＋run.py＋output.txt，按P2固定表）。 ✅ 2026-12-12 05:56 W4容量边界在首分钟量：≥50万本金≤2%首分钟参与率下终值塌到0.85-1.56不成立（395_w4_capacity）。
 396. W4 滚动样本外：每年用前3年定参数、测下一年，汇总拼接曲线。交付路径 research/helper/396_w4_rollingoos/（report.md＋run.py＋output.txt，按P2固定表）。 ✅ 2026-12-12 05:56 滚动定参9臂8/9跑输固定原参1.4020、唯一微胜靠单折8笔，379结论稳健不升级（396_w4_rollingoos）。
-397. W4 vs 主板等权按周超额t值、分年，含0.5%成本。交付路径 research/helper/397_w4_vs_ew_weekly/（report.md＋run.py＋output.txt，按P2固定表）。
-398. W4 在大盘MA20上/下分别的表现，门控是否稳定改善。交付路径 research/helper/398_w4_regime/（report.md＋run.py＋output.txt，按P2固定表）。
-399. W4 持有1/2/3/5日退出对比(T+1，跌停顺延)。交付路径 research/helper/399_w4_holdN/（report.md＋run.py＋output.txt，按P2固定表）。
-400. 冷门池纸面跟踪日志：自动每日更新候选与次日实际成交可行性。交付路径 research/helper/400_pool_paper_log/（report.md＋run.py＋output.txt，按P2固定表）。
-401. 冷门池v2规则滚动样本外与三档成本终值。交付路径 research/helper/401_pool_v2_rolling/（report.md＋run.py＋output.txt，按P2固定表）。
-402. 冷门池vs同资格随机10000次分位，含两段。交付路径 research/helper/402_pool_vs_random/（report.md＋run.py＋output.txt，按P2固定表）。
-403. 冷门池最近财报不亏过滤的增量价值，逐年。交付路径 research/helper/403_pool_fin_filter/（report.md＋run.py＋output.txt，按P2固定表）。
-404. 冷门池按股价3-5/5-10/10-20/20+元分档表现。交付路径 research/helper/404_pool_price_bucket/（report.md＋run.py＋output.txt，按P2固定表）。
-405. 冷门池按流通市值五分位表现，含小市值容量警告。交付路径 research/helper/405_pool_mktcap/（report.md＋run.py＋output.txt，按P2固定表）。
-406. 冷门池涨停买不进比例与剔除后偏差估计。交付路径 research/helper/406_pool_limit_fill/（report.md＋run.py＋output.txt，按P2固定表）。
+397. W4 vs 主板等权按周超额t值、分年，含0.5%成本。交付路径 research/helper/397_w4_vs_ew_weekly/（report.md＋run.py＋output.txt，按P2固定表）。 ✅ 2026-12-12 06:15 W4对等权周超额t全期+1.31、2024-26仅+0.39衰减，未过线观察。
+398. W4 在大盘MA20上/下分别的表现，门控是否稳定改善。交付路径 research/helper/398_w4_regime/（report.md＋run.py＋output.txt，按P2固定表）。 ✅ 2026-12-12 06:15 MA20门控不稳定改善（仅下分段反转、仅上最差），不采纳。
+399. W4 持有1/2/3/5日退出对比(T+1，跌停顺延)。交付路径 research/helper/399_w4_holdN/（report.md＋run.py＋output.txt，按P2固定表）。 ✅ 2026-12-12 06:15 hold2终值5.3352最佳但优势集中2026、周差t=0.47非OOS，hold3/5弃。
+400. 冷门池纸面跟踪日志：自动每日更新候选与次日实际成交可行性。交付路径 research/helper/400_pool_paper_log/（report.md＋run.py＋output.txt，按P2固定表）。 ✅ 2026-12-12 06:15 可执行口径纸面日志脚本跑通回填自测过，可行性99.49%，最新候选次日未核实。
+401. 冷门池v2规则滚动样本外与三档成本终值。交付路径 research/helper/401_pool_v2_rolling/（report.md＋run.py＋output.txt，按P2固定表）。 ✅ 2026-12-12 06:15 可执行冷门0.5%终值2.7137、两段1.2473/2.2097，滚动伪OOS未过线观察。
+402. 冷门池vs同资格随机10000次分位，含两段。交付路径 research/helper/402_pool_vs_random/（report.md＋run.py＋output.txt，按P2固定表）。 ✅ 2026-12-12 06:15 随机10000次分位全期99.56但2021-23仅85.05、周t=1.27未过线。
+403. 冷门池最近财报不亏过滤的增量价值，逐年。交付路径 research/helper/403_pool_fin_filter/（report.md＋run.py＋output.txt，按P2固定表）。 ✅ 2026-12-12 06:15 财报不亏过滤2.082>基线1.891但周差t=0.43、逐年靠2025，不定稿加门。
+404. 冷门池按股价3-5/5-10/10-20/20+元分档表现。交付路径 research/helper/404_pool_price_bucket/（report.md＋run.py＋output.txt，按P2固定表）。 ✅ 2026-12-12 06:15 10-20元档2.305最高但t=0.64不显著，3-5元负边际，分档仅诊断。
+405. 冷门池按流通市值五分位表现，含小市值容量警告。交付路径 research/helper/405_pool_mktcap/（report.md＋run.py＋output.txt，按P2固定表）。 ✅ 2026-12-12 06:15 Q1可执行2.454>基线1.965 t=1.21不显著，容量瓶颈参与率，NAV上限约千万级。
+406. 冷门池涨停买不进比例与剔除后偏差估计。交付路径 research/helper/406_pool_limit_fill/（report.md＋run.py＋output.txt，按P2固定表）。 ✅ 2026-12-12 06:15 涨停买不进0.49%、剔除偏差≈0，次日追买-5.07%不补。
 407. 全项目已报告策略做Benjamini-Hochberg/Bonferroni多重检验校正汇总。交付路径 research/helper/407_multitest_bh/（report.md＋run.py＋output.txt，按P2固定表）。
 408. 退市股处理审计：抽20只退市股核对最后交易日收益与退市整理期处理。交付路径 research/helper/408_delist_audit/（report.md＋run.py＋output.txt，按P2固定表）。
 409. 时点ST标签审计：抽20只核对摘帽/戴帽日期。交付路径 research/helper/409_st_pit_audit/（report.md＋run.py＋output.txt，按P2固定表）。
