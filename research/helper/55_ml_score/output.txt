@@ -1,0 +1,78 @@
+DATA v2 T=1500 N=3446 2020-09-28..2026-12-08 lgbm=True
+/home/hatch/workspace/goals/goal-4/hidden_files/helper-55/run.py:44: RuntimeWarning: All-NaN slice encountered
+  with np.errstate(all="ignore"): hi60[59:]=np.nanmax(sw(Hf,60,axis=0),axis=2)
+WINDOW 2021-01-04..2026-11-30 1431 days elig_cells=3906323
+/home/hatch/workspace/goals/goal-4/hidden_files/helper-55/run.py:69: RuntimeWarning: All-NaN slice encountered
+  hi250[249:]=np.nanmax(sw(Hf,250,axis=0),axis=2); lo250[249:]=np.nanmin(sw(Lf,250,axis=0),axis=2)
+ANN ctrl_change rows=4029 in_panel=4029
+ANN earn_up rows=2734 in_panel=2734
+ANN buyback rows=4838 in_panel=4838
+ANN increase rows=4212 in_panel=4212
+ANN contract rows=7703 in_panel=7703
+ANN restructure rows=22082 in_panel=22082
+LHB rows=79126 in_panel=75928
+LHBSEAT inst_rows=93304 in_panel=93165 total_seat=758357
+MARGIN rows=2531602 in_panel=2509109 stocks_with=2134
+HOLDERS rows=162675 stocks_with=3109
+FIN rows=110761 stocks_with_roe=3392
+FEATURES 37 ['r1', 'r5', 'r10', 'r20', 'r60', 'vol20', 'amt20', 'amt5_20', 'off60', 'off250', 'pos250', 'ma20r', 'ma60r', 'up14', 'lu20', 'dn20', 'amp5', 'turn20', 'gap', 'logprice', 'ann_ctrl_change_20', 'ann_earn_up_20', 'ann_buyback_20', 'ann_increase_20', 'ann_contract_20', 'ann_restructure_20', 'lhb_cnt20', 'lhb_net20_amt', 'lhb_instnet20_amt', 'is_margin', 'margin_rz_chg5', 'margin_rz_amt20', 'holder_ratio_chg', 'fin_roe', 'fin_npmargin', 'fin_eps', 'mktcap_proxy']
+FP shape=(1500, 3446, 37) nan_share_elig=0.0286
+TRAIN lgbm feats=37->2022 ntrain=94332 ndays=47 pos_rate=0.1002
+TRAIN lgbm feats=37->2023 ntrain=232975 ndays=96 pos_rate=0.1002
+TRAIN lgbm feats=37->2024 ntrain=371302 ndays=143 pos_rate=0.1002
+TRAIN lgbm feats=37->2025 ntrain=406087 ndays=143 pos_rate=0.1002
+TRAIN lgbm feats=37->2026 ntrain=409372 ndays=143 pos_rate=0.1002
+IMPORTANCE lgbm feats=37 top10=[('holder_ratio_chg', 0.0466), ('pos250', 0.0458), ('off250', 0.045), ('amp5', 0.043), ('logprice', 0.0412), ('fin_eps', 0.0383), ('mktcap_proxy', 0.0375), ('fin_npmargin', 0.0358), ('r60', 0.0341), ('fin_roe', 0.0339)]
+TRAIN ridge feats=37->2022 ntrain=94332 ndays=47 pos_rate=0.1002
+TRAIN ridge feats=37->2023 ntrain=232975 ndays=96 pos_rate=0.1002
+TRAIN ridge feats=37->2024 ntrain=371302 ndays=143 pos_rate=0.1002
+TRAIN ridge feats=37->2025 ntrain=406087 ndays=143 pos_rate=0.1002
+TRAIN ridge feats=37->2026 ntrain=409372 ndays=143 pos_rate=0.1002
+IMPORTANCE ridge feats=37 top10=[('amt20', 0.0957), ('pos250', 0.0584), ('ma60r', 0.0577), ('r20', 0.0522), ('dn20', 0.0498), ('ma20r', 0.048), ('lhb_cnt20', 0.046), ('off250', 0.0438), ('amt5_20', 0.0435), ('logprice', 0.0384)]
+TRAIN lgbm feats=20->2022 ntrain=94332 ndays=47 pos_rate=0.1002
+TRAIN lgbm feats=20->2023 ntrain=232975 ndays=96 pos_rate=0.1002
+TRAIN lgbm feats=20->2024 ntrain=371302 ndays=143 pos_rate=0.1002
+TRAIN lgbm feats=20->2025 ntrain=406087 ndays=143 pos_rate=0.1002
+TRAIN lgbm feats=20->2026 ntrain=409372 ndays=143 pos_rate=0.1002
+IMPORTANCE lgbm feats=20 top10=[('amt20', 0.07), ('pos250', 0.0647), ('off250', 0.0639), ('amp5', 0.0623), ('logprice', 0.0602), ('dn20', 0.0577), ('turn20', 0.0573), ('r60', 0.0543), ('vol20', 0.0515), ('amt5_20', 0.0493)]
+IC lgbm_all ndays=1183 meanIC=-0.0729 ic_std=0.1997 top10_hit_topdecile=0.2048 top10_fwd10=-0.0015 bot10_fwd10=0.0010 by_year={'2022': -0.071, '2023': -0.083, '2024': -0.074, '2025': -0.0443, '2026': -0.0951}
+DECILE lgbm_all top_to_bottom_fwd10=[-0.0035, -0.0013, 0.0008, 0.0021, 0.0031, 0.0037, 0.0034, 0.0034, 0.0027, 0.0019]
+PORT lgbm_all K=10 H=10 cost=0.0025 med=0.1394 p10=0.0812 p90=0.2174 mdd_medcurve=-0.8826 ntr_med=1180 finals=[0.117, 0.074, 0.16, 0.121, 0.182, 0.393, 0.103, 0.198, 0.158, 0.082]
+PORT lgbm_all K=10 H=10 cost=0.005 med=0.1031 p10=0.0599 p90=0.1610 mdd_medcurve=-0.9044 ntr_med=1180 finals=[0.086, 0.055, 0.118, 0.089, 0.135, 0.291, 0.076, 0.147, 0.117, 0.061]
+PORT lgbm_all K=10 H=10 cost=0.01 med=0.0563 p10=0.0326 p90=0.0880 mdd_medcurve=-0.9458 ntr_med=1180 finals=[0.047, 0.03, 0.065, 0.049, 0.074, 0.16, 0.041, 0.08, 0.064, 0.033]
+SEG lgbm_all 2022-23 med=0.2326 p10=0.1547 mdd=-0.7674
+SEG lgbm_all 2024-26 med=0.4369 p10=0.3296 mdd=-0.5788
+YEAR lgbm_all 2022 med=0.3937 p10=0.2695
+YEAR lgbm_all 2023 med=0.5813 p10=0.5073
+YEAR lgbm_all 2024 med=0.5611 p10=0.4532
+YEAR lgbm_all 2025 med=1.2063 p10=0.9773
+YEAR lgbm_all 2026 med=0.7852 p10=0.6655
+WEEKLY lgbm_all nweeks=251 mean_excess=-0.00979 t=-3.08 p=0.0023
+COSTSCAN lgbm_all cost=0.0 med=0.1883
+COSTSCAN lgbm_all cost=0.015 med=0.0306
+COSTSCAN lgbm_all cost=0.02 med=0.0166
+COSTSCAN lgbm_all cost=0.03 med=0.0048
+CONC lgbm_all top3months=['2024-02', '2026-04', '2024-09'] share_of_log=-0.3502 ex_top3_med_approx=0.2434 worst_month=2024-01 -0.1738
+IC ridge_all ndays=1183 meanIC=0.0979 ic_std=0.1619 top10_hit_topdecile=0.0949 top10_fwd10=0.0078 bot10_fwd10=-0.0171 by_year={'2022': 0.0922, '2023': 0.1043, '2024': 0.0858, '2025': 0.1099, '2026': 0.097}
+DECILE ridge_all top_to_bottom_fwd10=[0.0076, 0.0065, 0.0054, 0.0042, 0.0032, 0.0019, 0.001, -0.0009, -0.0037, -0.0088]
+PORT ridge_all K=10 H=10 cost=0.005 med=1.1258 p10=0.8752 p90=1.5090 mdd_medcurve=-0.3830 ntr_med=1180 finals=[0.955, 1.147, 1.111, 1.452, 2.021, 1.141, 0.894, 1.152, 0.71, 1.07]
+IC lgbm_price ndays=1183 meanIC=-0.0720 ic_std=0.1993 top10_hit_topdecile=0.1986 top10_fwd10=-0.0077 bot10_fwd10=0.0008 by_year={'2022': -0.0673, '2023': -0.0835, '2024': -0.0714, '2025': -0.0428, '2026': -0.098}
+DECILE lgbm_price top_to_bottom_fwd10=[-0.0037, -0.0012, 0.0009, 0.0025, 0.0033, 0.0035, 0.0036, 0.0032, 0.0025, 0.0018]
+PORT lgbm_price K=10 H=10 cost=0.005 med=0.0437 p10=0.0313 p90=0.0825 mdd_medcurve=-0.9592 ntr_med=1180 finals=[0.082, 0.046, 0.032, 0.041, 0.034, 0.061, 0.029, 0.087, 0.049, 0.039]
+BENCH mainEW 2022-2026 fin=1.0873 mdd=-0.3080
+RANDOM top10 same-phases 30seeds med_of_med=0.5717 p10=0.5024 p90=0.6420
+VAR lgbm_all K=5 H=10 med=0.0550 p10=0.0225 mdd=-0.9522
+VAR lgbm_all K=20 H=10 med=0.1405 p10=0.0950 mdd=-0.8763
+VAR lgbm_all K=10 H=5 med=0.0290 p10=0.0135 mdd=-0.9750
+VAR lgbm_all K=10 H=20 med=0.2699 p10=0.2272 mdd=-0.7519
+CAPACITY cap=100000 per_name=10000.0 share_picks_amt20_lt_100x_per=0.2189 amt20_med=2836677 amt20_p10=555554
+CAPACITY cap=500000 per_name=50000.0 share_picks_amt20_lt_100x_per=0.6470 amt20_med=2836677 amt20_p10=555554
+CAPACITY cap=2000000 per_name=200000.0 share_picks_amt20_lt_100x_per=0.8852 amt20_med=2836677 amt20_p10=555554
+REGIME bench_above_ma20 ndays=648 top10_fwd10_net_mean=-0.0029
+REGIME bench_below_ma20 ndays=528 top10_fwd10_net_mean=-0.0124
+TRADES phase0 n=1180 mean_r=-0.0127 win=0.4169
+BEST10 [('2022-04-21', '000756', 1.2757), ('2023-09-11', '002855', 0.971), ('2022-03-08', '600056', 0.8688), ('2025-07-24', '601606', 0.8064), ('2024-02-07', '600520', 0.6557), ('2026-05-12', '603115', 0.6448), ('2025-09-18', '603226', 0.6439), ('2023-09-25', '603496', 0.607), ('2026-05-26', '603773', 0.5498), ('2026-04-23', '603773', 0.5111)]
+WORST10 [('2024-01-24', '603729', -0.4377), ('2026-06-24', '002491', -0.3948), ('2022-04-07', '002864', -0.3885), ('2024-03-28', '603221', -0.3825), ('2025-04-25', '603398', -0.3742), ('2026-08-19', '603823', -0.3617), ('2024-01-24', '600520', -0.3582), ('2024-01-24', '600630', -0.3428), ('2026-07-08', '603773', -0.3424), ('2024-10-29', '002693', -0.3372)]
+SHRINK ridge/lgbm_price portfolio only 0.5pct (full P2 grid on lgbm_all) due timeout/OOM; features/segments unchanged
+TRIALS main=3 models(lgbm_all,ridge_all,lgbm_price) + var4(K5,K20,H5,H20) + costscan4x3 + random30seeds(control) ; hyperparams fixed pre-run, no tuning search. Background ~15000 prior configs (LESSONS).
+UNVERIFIED northbound(0 rows) HF-minute-pilot(73 stocks,excluded) ann earn_up title-undercount fin pubDate PIT assumed holder notice PIT assumed margin/LHB lag1 assumed
