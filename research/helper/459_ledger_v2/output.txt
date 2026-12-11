@@ -1,0 +1,10 @@
+FIELD_COUNT trades_core=28 trades_ext=11 trades_v2=39 weekly_core=10 weekly_v2=13 judge_core=16 judge_v2=20
+TEST field_count PASS core28_not_29 ext11 trades39 weekly13 judge20 schema=v2
+TEST status_map PASS legacy5->['candidate', 'closed', 'open'] raw_status_kept=1 funnel_in_band0=1 canonical_prefix=1
+TEST w4_a95 PASS w4_arm=A95 count_for_judge=0 w4_exact_rejected=1 cold62_excluded=1
+TEST count_separation PASS event_n=13 judge_n=3 a95_single_closed_not_counted=1 not_selected/skipped_busy/open_not_counted=1
+TEST candidate_exempt PASS candidate_errors=0 selected_errors=open_ratio_band,lot100
+TEST judge_442 PASS branches=12/12 maintain=net>=+0.40%&t>=1.00 retire=net<=0|t<=0 boundary_inclusive=1
+SYNTH50 n=50 net_mean_05=+0.5000% weekly_t=2.2151 verdict=MAINTAIN_TO_100 synthetic_only=1
+COUNT_BASIS single_selected_closed_only event_layer_counts_toward_50=0
+ALL_TESTS PASS synthetic_only=1 paper_only=1 no_orders=1 no_repo_push=1
