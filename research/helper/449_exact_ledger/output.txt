@@ -1,0 +1,34 @@
+SRC442 helper-0647/442_exact_prereg report.md+output.txt (438 via gh_pat); 本项无新回测,合成样本仅自测
+HIST_EXACT signals=220 signal_days=169 ntr_med=140 weeks=303 window=2021-01-04..2026-11-27 panel=2020-09-28..2026-12-08 N=3446
+HIST_EXACT cost=0.25% FIN med=3.8403 p10=2.9044 p90=5.1266 MDDmed=-0.2839
+HIST_EXACT cost=0.5% FIN med=2.7787 p10=2.1006 p90=3.7106 MDDmed=-0.3045
+HIST_EXACT cost=1% FIN med=1.4513 p10=1.0965 p90=1.9423 MDDmed=-0.3821
+HIST_EXACT event n=220 mean=+0.0135 net05=+0.0085 med=+0.007 win=0.555 sd=0.0651
+HIST_EXACT segment2021-23 signals=86 ntr_med=57 fin0.5%med=2.1554 net05=+0.0197
+HIST_EXACT segment2024-26 signals=134 ntr_med=83 fin0.5%med=1.2944 net05=+0.0013
+HIST weekly_t_EXACT med=0.99 A95 med=1.31 EW terminal=1.338 mdd=-0.3055 yearly=未核实 random_control=未核实
+SCHEMA trade_fields=trade_id,arm,signal_id,entry_date,code,prev_close,open_ratio,entry_price,rp60,is_st_tminus1,lu_def,seed,n_candidates,selected,skip_reason,shared_signal,a95_only,exact_only,shares,notional,exit_date,exit_price,exit_deferred_days,gross_ret,net_ret_025,net_ret_05,net_ret_1,status
+SCHEMA weekly_fields=week_end,arm,nav_025,nav_05,nav_1,weekly_ret_05,ew_weekly_ret,weekly_excess_05,n_closed_cum,n_open
+SCHEMA judge_fields=read_stage,read_date,n_exact_closed,n_a95_closed,exact_net_mean_05,exact_weekly_t_vs_ew,n_weeks,exact_nav_05,a95_nav_05,nav_ratio_exact_a95,net_mean_diff_exact_a95,weekly_excess_diff_t,a95_only_n,a95_only_net_mean_05,verdict,disadvantage_flag
+RULE maintain net_mean05>=+0.40% AND weekly_t>=1.00 | retire net<=0 OR t<=0 | else extend100,100未达维持退役 | A95终值3.6591不沿用
+TEST dedup PASS dup_dropped=1 kept=5 shared_records=4 a95_only=000003 exact_only=0
+TEST select PASS seeded_pick=000003 reproducible=1 not_selected=2 busy_skipped=2 seed_gate=reject_empty
+TEST validate PASS good_errors=0 bad_errors=net_mismatch_net_ret_05,open_ratio_band,st_tminus1
+TEST dual_ledger PASS nav05_exact=1.024769 nav05_a95=0.978655 nav025_exact=1.032413 nav1_exact=1.009596 start=1.0000_each
+TEST weekly PASS excess=[0.01, -0.02, 0.03, 0.0] weekly_t=0.4804 n_weeks=4
+TEST compare PASS net_mean_diff=+0.013333 excess_diff_t=1.0000 nav_ratio=1.047120 a95_only_n=1 a95_only_net=-0.0450 disadvantage=0
+TEST judge n=49 net=0.02 t=3.0 stage=50 -> RECORD_ONLY
+TEST judge n=50 net=0.004 t=1.0 stage=50 -> MAINTAIN_TO_100
+TEST judge n=50 net=0.005 t=1.2 stage=50 -> MAINTAIN_TO_100
+TEST judge n=50 net=0.0 t=2.0 stage=50 -> RETIRE
+TEST judge n=50 net=-0.001 t=2.0 stage=50 -> RETIRE
+TEST judge n=50 net=0.01 t=0.0 stage=50 -> RETIRE
+TEST judge n=50 net=0.01 t=-0.1 stage=50 -> RETIRE
+TEST judge n=50 net=0.002 t=0.5 stage=50 -> INCONCLUSIVE_EXTEND_100
+TEST judge n=50 net=0.01 t=0.5 stage=50 -> INCONCLUSIVE_EXTEND_100
+TEST judge n=50 net=0.002 t=2.0 stage=50 -> INCONCLUSIVE_EXTEND_100
+TEST judge n=100 net=0.002 t=0.5 stage=100 -> RETIRE
+TEST judge n=100 net=0.005 t=1.2 stage=100 -> MAINTAIN
+TEST judge n=50 net=0.005 t=None stage=50 -> INSUFFICIENT_DATA_NO_READ
+TEST judge PASS branches=13/13 (maintain/retire_net/retire_t/inconclusive/record_only/100/insufficient)
+ALL_TESTS PASS synthetic_only=1 paper_only=1 no_orders=1
