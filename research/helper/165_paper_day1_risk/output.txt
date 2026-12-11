@@ -1,0 +1,17 @@
+FILE research/HELPER_TODO.md status=200 sha=3a5f95652ca24b72709c64c70da9eef3bb31b006 chars=29797
+FILE research/helper/146_auction_failure/report.md status=200 sha=0eb839226c681f4133d8ebce7a94da94f39b1896 chars=3238
+FILE research/helper/153_auction_day1_checklist/report.md status=200 sha=75d011d7e2e1bc25809eb92a7e0aa189fe0d1ace chars=6023
+FILE research/helper/160_dryrun_schedule/report.md status=200 sha=ba5e7826c8766e76eecaf3f540f3dd804a5f8904 chars=5035
+TODO146 checked=True line=146. crawl-auction 12-11手动跑failure原因核实（144遗留）：查该工作流最近运行与失败步骤，查不到标未核实，不重跑、不改工作流，12-14前给出处置建议。 ✅ 2026-12-11 23:39 12-11 13:35手动跑run 48721798911第5步auction.py失败，强证据指向正式撮合recs=0触发旧版SystemExit，代码已改未经Actions实跑、日志原文未核实，12-14 09:30前须确认启用并验收（146_auction_failure）。
+TODO153 checked=True line=153. crawl-auction 12-14首跑处置清单：146遗留，逐时点核查与recs=0判定，不重跑不改工作流。 ✅ 2026-12-11 23:49 清单已推，recs=0只存series属预期不算失败、双空或非第5步失败抄日志留档，修复未经Actions实跑未核实（153_auction_day1_checklist）。
+TODO160 checked=True line=160. 12-13 dry-run执行日程表：124执行日逐时顺序、输入来源（129/135/144/146）、失败记录与回退动作，执行日只照单验不改规则。 ✅ 2026-12-12 00:00 12-13 dry-run逐时日程表已推，真实竞价固定未核实待12-14，不重跑不改工作流（160_dryrun_schedule）。
+TODO165 checked=False line=165. 12-14纸面首日风险清单刷新：146/153/160遗留合并，crawl-auction启用确认与recs=0判定，不重跑不改工作流。
+KEYS research/helper/146_auction_failure/report.md 48721798911=2 recs=0=4 WARN no auction rows, series only=2 SystemExit=4 auc_202612.parquet=2 aucseries_202612.parquet=1 56710=1 1195438=1 2026-12-10T19:08:30Z=1 未核实=5 09:25=1 09:30=4 16:30=5 Actions=5 启用=4 B03=0
+CONCLUSION research/helper/146_auction_failure/report.md crawl-auction 12-11 13:35 手动跑 failure 已定位到第5步 `cd crawl && python auction.py`（256s 后失败、Release 未更新），强证据指向当日正式撮合 recs=0 触发旧版 `SystemExit("no auction rows")`，事后代码已改为空正式撮合时只存 series、16:30 补齐，但日志原文未核实且修复未经 Actions 实跑、12-11 16:30 定时未见运行，12-14 09
+KEYS research/helper/153_auction_day1_checklist/report.md 48721798911=1 recs=0=12 WARN no auction rows, series only=3 SystemExit=3 auc_202612.parquet=4 aucseries_202612.parquet=4 56710=1 1195438=1 2026-12-10T19:08:30Z=2 未核实=17 09:25=4 09:30=10 16:30=12 Actions=10 启用=8 B03=0
+CONCLUSION research/helper/153_auction_day1_checklist/report.md 12-14 首跑按「09:25 前确认启用与基线→09:30 查 schedule run（09:45 无则手动兜底一次）→看第5步与 WARN 判定 recs=0 类别→16:30 补跑后以 run success＋auc 含 12-14 行＋aucseries 更新三件套验收」执行，recs=0 只存 series 属预期内不算失败、双空或非第5步失败必须抄日志原文留档，且禁止重跑刷绿/改规则/冒充数据——无过线候选（本项为处置清单，不产生候选）。
+KEYS research/helper/160_dryrun_schedule/report.md 48721798911=1 recs=0=2 WARN no auction rows, series only=0 SystemExit=0 auc_202612.parquet=1 aucseries_202612.parquet=1 56710=1 1195438=1 2026-12-10T19:08:30Z=1 未核实=27 09:25=3 09:30=4 16:30=1 Actions=5 启用=3 B03=4
+CONCLUSION research/helper/160_dryrun_schedule/report.md 12-13 照 09:00 冻结备份→09:30 输入复核→10:00 候选回放→13:00 竞价回放→14:00 到期回填演练→15:00 串联→16:00 汇总三选一的顺序逐时验收即可，B03 真实竞价固定未核实待 12-14，失败只记录并按回退总则降级/恢复备份，全程不重跑工作流、不改工作流、不改规则——无过线候选（本项为日程表，不产生候选）。
+ENABLED_CHECK helper_has_no_actions_enabled_query=per_153_report; status=未核实
+RECS0_RULE success+WARN+series_only=预期内非失败; failure+step5+SystemExit=双空; failure_non_step5=非recs0异常 (153 table)
+DONE ok=4/4
