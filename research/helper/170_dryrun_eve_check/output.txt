@@ -1,0 +1,27 @@
+OK   TODO   research/HELPER_TODO.md chars=30354
+OK   161    research/helper/161_daily_landing/report.md chars=2493
+OK   160    research/helper/160_dryrun_schedule/report.md chars=5035
+OK   135    research/helper/135_dryrun_inputs/report.md chars=2937
+OK   144    research/helper/144_workflow_check/report.md chars=3235
+OK   129    research/helper/129_dryrun_prereg/report.md chars=3557
+OK   129清单  research/helper/129_dryrun_prereg/checklist.csv chars=1518
+sources ok=7/7
+date 2026-12-13 weekday=Sunday
+date 2026-12-14 weekday=Monday
+todo max_item=165 item170_in_todo=False item124_checked=False
+todo124=124. 12-14开盘前纸面系统就绪复核（12-13执行）：63/64/120记录器与9:25竞价工作流dry-run
+keys 161 hit=6/6
+keys 160 hit=5/5
+keys 135 hit=6/6
+keys 144 hit=5/5
+keys 129 hit=5/5
+failure_template 129 fields=6/6
+failure_template 160 fields=6/6
+checklist rows=17 chains={'准备': 2, '候选生成': 4, '竞价快照': 4, '到期回填': 4, '串联冒烟': 1, '汇总': 2} result_unverified=17/17 B03_result=未核实
+chain_limits 2026-12-13 (Sunday):
+ A 候选生成 上限=回放63信号日2026-12-09期望0/120信号日2026-12-08期望55 硬缺口=12-10/12-11全市场日线未落地(161),最新候选不可生成
+ B 竞价快照 上限=历史回放演练(B01/B02/B04) 硬缺口=真实9:25竞价缺(135),周日两条9:30工作流不触发(144),B03固定未核实待12-14
+ C 到期回填 上限=历史/合成样本演练+在持2只只读(到期2026-12-23) 硬缺口=演练样本未命名未核实(135),成本口径数值未核实(129),12-10/11收盘缺致在持表现回填不可更新(161)
+workflow 主源=crawl-auction(eltdx->Release auc_YYYYMM.parquet) 备查=auction-0930不可互换(144); 12-11手动跑failure run=48721798911 原因/启用状态未核实,不重跑不改工作流
+prep P01/P02(备份哈希/独立dry-run目录)135称未做,须12-13 09:00先做(160)
+conclusion 上限=回放通过、真实竞价未核实;三链路真实层均不可在12-13判定
