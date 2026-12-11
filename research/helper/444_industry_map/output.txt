@@ -1,0 +1,40 @@
+AUDIT index_first_info_sw.csv bytes=1537 sha256=c33a0e59afc7fdf38c9b25b958cfca602b307d61220e532bd9b6d29d33164a1f
+  rows=31 cols=['行业代码', '行业名称', '成份个数', '静态市盈率', 'TTM(滚动)市盈率', '市净率', '静态股息率']
+  SW_L1 indices=31 sum_constituent_counts=5225 has_stock_code_col=False constituent_mapping=ABSENT
+AUDIT sina_industry_members.csv bytes=85760 sha256=fb8187c7913d1d83ddf72dda82bece87ab25ae3c6f8d0debfcc6e0866d8b19a3
+  rows=2986 cols=['code', 'sector_label', 'sector_name']
+  SINA rows=2986 unique_codes=2981 dup_rows=5 sectors=49
+AUDIT stock_industry_change_cninfo.csv bytes=768 sha256=835ace8c24df470a4e7b84633171fb1b5b5ed33728ca2bb080221c3d85315e1c
+  rows=4 cols=['新证券简称', '行业中类', '行业大类', '行业次类', '行业门类', '机构名称', '行业编码', '分类标准', '分类标准编码', '证券代码', '变更日期']
+  CNINFO unique_stocks=1 standards=['中证行业分类标准', '中证行业分类标准(旧)', '巨潮行业分类标准', '申银万国行业分类标准']
+    000001 巨潮行业分类标准 code=Z07010101 date=2019-05-08
+    000001 中证行业分类标准(旧) code=06010101 date=2020-03-16
+    000001 申银万国行业分类标准 code=S480301 date=2021-07-30
+    000001 中证行业分类标准 code=40101010 date=2021-12-17
+AUDIT meta.csv bytes=132563 sha256=92e4c9d3c00ed18036c269a3323981abccfe4de6efc2dc7a970283f75877e74f
+  rows=3397 cols=['code', 'name', 'ipoDate', 'outDate', 'type', 'status']
+  META has_industry_col=False
+AUDIT cache_bk_members.pkl exists=True bytes=32192 NOT_unpickled content_UNVERIFIED
+LOCAL_REPO ~/workspace/ashare-data/research: no Shenwan constituent csv found (find *indust*/*_sw*/*bk_member*: only bk_members.py + cache_bk_members.pkl)
+CITED432 coverage panel_mapped=2261/3446 (0.6561) W4 mapped=151/247 (0.6113) unmapped=96 (0.3887) unique_unmapped_stocks=92
+UPLIFT target=80% W4_need_more_signals=47 (of 96 unmapped) panel_need_more_stocks=496
+UPLIFT target=90% W4_need_more_signals=72 (of 96 unmapped) panel_need_more_stocks=841
+UPLIFT target=95% W4_need_more_signals=84 (of 96 unmapped) panel_need_more_stocks=1013
+UPLIFT target=100% W4_need_more_signals=96 (of 96 unmapped) panel_need_more_stocks=1185
+RECALC mapped_n=151 industries=39 HHI_mapped_renorm=0.0500 eff_N=19.98 (432: 0.0500 / 19.98)
+RECALC top1 share_mapped=0.1060 share_full=0.0648
+RECALC top3 share_mapped=0.2848 share_full=0.1741
+RECALC top5 share_mapped=0.4040 share_full=0.2470
+RECALC top10 share_mapped=0.5960 share_full=0.3644
+RECALC HHI_full_bounds=[0.0187,0.1698] (432: [0.0187,0.1698]) width=0.1511
+RECALC if_unmapped_all_one_industry top1_share_full=0.3887 >> current_top1=0.0648 -> identity_of_largest_UNVERIFIED_until_mapped
+RECALC cost=0.25% excl_largest_ratio=0.5283 base=5.1597 excl=2.7257
+RECALC cost=0.5% excl_largest_ratio=0.5375 base=3.6568 excl=1.9657
+RECALC cost=1.0% excl_largest_ratio=0.5567 base=1.8316 excl=1.0196
+RECALC net05_share largest(化工)=0.3798 signal_share_full=0.0648 ratio=5.86x (432 DIST)
+SOURCES verified_local: sina48_snapshot(2832 excl_xingu,nonPIT) | SW_L1_index_list_only(31,no_mapping) | cninfo_change_sample(1_stock,has_SW_code_S480301_for_000001_2021-07-30)
+SOURCES unverified_candidates: cninfo_per_stock_industry_change_full_pull(PIT_history_if_complete,UNVERIFIED_coverage/rate) | akshare_SW_component(UNVERIFIED) | tushare_index_member/stock_basic(UNVERIFIED,token) | baostock_query_stock_industry(CSRC_not_SW,UNVERIFIED) | SW_official_constituent_download(UNVERIFIED) | eastmoney_board_members(not_SW,UNVERIFIED)
+PLAN 1)cninfo逐股拉92只未映射+231信号股行业变更史,取申银万国标准行,按变更日期PIT对齐;验收:信号覆盖>=95%且每笔有生效日期<=入场日
+PLAN 2)若cninfo覆盖不足,再试akshare/申万官网当前成分补静态映射,标注非PIT+幸存者偏差,不与PIT混报
+PLAN 3)补齐后原样重跑432三件套(分布/HHI界收窄/剔最大终值),最大行业身份重定;覆盖<90%不下行业结论
+NOTE no Shenwan mapping fabricated; all candidate-source availability UNVERIFIED until pulled; paper only
