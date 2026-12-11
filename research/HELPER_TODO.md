@@ -391,11 +391,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 282. 数据质量抽查：随机抽 50 只股票 20 个交易日，与第二数据源核对复权价。交付 research/helper/282_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:33 cache短窗收益可信但复权价水平不可用（仅42%格±0.1%内），水平过滤须preclose精确重建（282_data_quality）。
 283. 涨跌停判定口径审计：新股、注册制、ST 摘帽日的涨跌幅限制是否正确。交付 research/helper/283_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:33 非ST统一9.5%口径基本正确，ST在2026-07-06前5%限幅真涨跌停漏判近100%，含ST判定须年代×身份查表（283_limit_rules_audit）。
 284. 停牌/复牌顺延卖出逻辑审计：顺延期间的跌幅分布，对 62 终值的影响。交付 research/helper/284_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:33 顺延卖出68笔收益100%为负是拖累非注水，冻结价卖出会高估终值约0.07，62方向保守（284_halt_exit）。
-285. 交易成本现实性：印花税、佣金、最低佣金对小资金（5万/20万）的影响。交付 research/helper/285_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-286. 62 纸面跟踪脚本：每日 09:32 输出候选名称（不含代码以外要求）与门开状态，保存 research/helper/paper/ 日志。交付 research/helper/286_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-287. 62 纸面跟踪：2026-12 起每日候选清单与次日实际可买性回填模板。交付 research/helper/287_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-288. 冷门池候选的「买前检查清单」：ST、涨停、财报、价格、停牌，一页自动化脚本。交付 research/helper/288_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-289. 最长连续亏损周数与资金曲线压力测试：62 在 2022、2024-02 极端段的表现。交付 research/helper/289_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+285. 交易成本现实性：印花税、佣金、最低佣金对小资金（5万/20万）的影响。交付 research/helper/285_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:36 显性费用往返0.102%（假设未核实），回测0.5%给滑点留0.398pp缓冲，成败取决于真实滑点与换手（285_cost_realism）。
+286. 62 纸面跟踪脚本：每日 09:32 输出候选名称（不含代码以外要求）与门开状态，保存 research/helper/paper/ 日志。交付 research/helper/286_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:36 纸面脚本落地试跑信号日2026-12-08候选3只门暂定OPEN，09:32门为暂定待入场收盘确认，未设cron（286_paper_script）。
+287. 62 纸面跟踪：2026-12 起每日候选清单与次日实际可买性回填模板。交付 research/helper/287_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:36 纸面两模板+校验器交付，示例3行校验0错误、自测13/13（287_paper_template）。
+288. 冷门池候选的「买前检查清单」：ST、涨停、财报、价格、停牌，一页自动化脚本。交付 research/helper/288_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:36 买前五关脚本落地，首批两只五关全过、反例拦截有效，数据止12-08（288_prebuy_checklist）。
+289. 最长连续亏损周数与资金曲线压力测试：62 在 2022、2024-02 极端段的表现。交付 research/helper/289_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 03:36 最长连亏5周约−6.3%，但非盈利最长12周、水下269日，耐心预算须按一年做（289_loss_streak_stress）。
 290. 把 266–289 的结论汇总进 research/helper/290_summary/SUMMARY.md，活着/死掉各一句话＋数字。交付 research/helper/290_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
 
 ## 第5波派活（Hark 03:35）
