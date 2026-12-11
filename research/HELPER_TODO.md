@@ -443,12 +443,12 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 332. 39 回购：按回购占市值比分档，20/60日，两段，滚动样本外。交付 research/helper/332_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 04:29 回购市值分母可PIT构造覆盖100%但回购金额分子全缺（0/2139），分档未核实，基线复刻39（332_buyback_size）。
 333. 随机基线：对62同候选数随机抽股10000次，给出62终值的分位数。交付 research/helper/333_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 04:29 同候选数随机10000次62终值在99.71分位（0.5%随机中位1.044 vs62的2.599，p=0.003），但优势集中2024-26、未校正跨项搜索（333_random_baseline）。
 334. 打乱标签检验：对62各门分别置换检验，报 p 值。交付 research/helper/334_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 04:29 置换检验仅G2低成交额门过（p=0.001，Holm0.004），r20/off60/大盘门组合层p=0.187/0.345/0.305，62信息集中一道门（334_permutation）。
-335. 滚动样本外：62 用前3年定参、后1年检验，滚动逐年报告。交付 research/helper/335_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-336. 数据质量抽查：随机100只股票对照第二来源核对复权收盘价，报差异率。交付 research/helper/336_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-337. 退市股覆盖审计：2021至今退市主板股全部在池内的比例与缺失清单。交付 research/helper/337_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-338. 涨停买不进的识别口径复核：用分钟数据/封单代理对比日线口径的误判率。交付 research/helper/338_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-339. 所有已完成项终值数字一致性复核：随机抽10份报告重跑run.py，对比output.txt与report.md，列不一致处。交付 research/helper/339_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-340. 纸面跟踪日志模板：定义每日记录字段（候选、价格、状态、扣0.5%净收益），写入 research/helper/paper/README.md 并试填一日。交付 research/helper/340_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+335. 滚动样本外：62 用前3年定参、后1年检验，滚动逐年报告。交付 research/helper/335_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 04:47 滚动前3年定参连乘1.484 vs固定g20h10的1.974、0/30种子胜基线，滚动重选负价值不调参（335_rolling_oos）。
+336. 数据质量抽查：随机100只股票对照第二来源核对复权收盘价，报差异率。交付 research/helper/336_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 04:47 外部第二来源未核实，本地双源100只收益差异率0.0211%，cache疑只调送转不调现金分红、长期收益低估幅度未核实（336_price_check）。
+337. 退市股覆盖审计：2021至今退市主板股全部在池内的比例与缺失清单。交付 research/helper/337_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 04:47 2021至今176只退市主板四池代码覆盖176/176、有实际成交174/176，缺2只2021后零成交（337_delist_coverage）。
+338. 涨停买不进的识别口径复核：用分钟数据/封单代理对比日线口径的误判率。交付 research/helper/338_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 04:47 日线封板收盘=买不进误判率高（k5精确率0.577），须三态标注一字/封板未知/未封可买，封单真值未核实（338_limitup_id）。
+339. 所有已完成项终值数字一致性复核：随机抽10份报告重跑run.py，对比output.txt与report.md，列不一致处。交付 research/helper/339_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 04:47 抽10项配齐依赖后10/10逐字节复现、终值零漂移，但3/10报告复跑命令在系统环境跑不出（缺pyarrow/scipy未写环境）（339_consistency）。
+340. 纸面跟踪日志模板：定义每日记录字段（候选、价格、状态、扣0.5%净收益），写入 research/helper/paper/README.md 并试填一日。交付 research/helper/340_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 04:47 纸面日志31字段模板写入paper/README.md，试填2026-12-08候选3填2/8槽校验0错误，净收益未到期未核实（340_paper_log）。
 341. 62 各门（G2低成交额）样本外：按年份拆分G2门单独收益与置换p值。交付 research/helper/341_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
 342. 62 去掉G2门后的替代门搜索（成交额分位9档），报终值与置换p。交付 research/helper/342_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
 343. 62 在2026-01至今的纸面模拟逐日净值（扣0.5%）与随机基线对比。交付 research/helper/343_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
