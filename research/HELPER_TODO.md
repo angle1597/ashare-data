@@ -449,12 +449,12 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 338. 涨停买不进的识别口径复核：用分钟数据/封单代理对比日线口径的误判率。交付 research/helper/338_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 04:47 日线封板收盘=买不进误判率高（k5精确率0.577），须三态标注一字/封板未知/未封可买，封单真值未核实（338_limitup_id）。
 339. 所有已完成项终值数字一致性复核：随机抽10份报告重跑run.py，对比output.txt与report.md，列不一致处。交付 research/helper/339_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 04:47 抽10项配齐依赖后10/10逐字节复现、终值零漂移，但3/10报告复跑命令在系统环境跑不出（缺pyarrow/scipy未写环境）（339_consistency）。
 340. 纸面跟踪日志模板：定义每日记录字段（候选、价格、状态、扣0.5%净收益），写入 research/helper/paper/README.md 并试填一日。交付 research/helper/340_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 04:47 纸面日志31字段模板写入paper/README.md，试填2026-12-08候选3填2/8槽校验0错误，净收益未到期未核实（340_paper_log）。
-341. 62 各门（G2低成交额）样本外：按年份拆分G2门单独收益与置换p值。交付 research/helper/341_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-342. 62 去掉G2门后的替代门搜索（成交额分位9档），报终值与置换p。交付 research/helper/342_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-343. 62 在2026-01至今的纸面模拟逐日净值（扣0.5%）与随机基线对比。交付 research/helper/343_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-344. W4 容量曲线结果的敏感性：换手上限1/2/5%下终值损失拆解。交付 research/helper/344_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-345. 62 与W4 组合（5:5、7:3）的合并净值、回撤、相关性。交付 research/helper/345_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
-346. 62 行业集中度：各行业持仓占比与剔除最大行业后的终值。交付 research/helper/346_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
+341. 62 各门（G2低成交额）样本外：按年份拆分G2门单独收益与置换p值。交付 research/helper/341_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 05:02 G2边际置换2022–2025四连年显著（Holm后0.045/0.036/0.015/0.006）、2021/2026不显著，G2单独终值1.435回撤-0.387扛不住成本，无过线定级不变（341_g2_yearly）。
+342. 62 去掉G2门后的替代门搜索（成交额分位9档），报终值与置换p。交付 research/helper/342_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 05:02 成交额分位9档无一胜原G2 τ=0.2（终值2.535，τ=0.1为2.117、τ≥0.5全<0.86），保留原门无过线（342_g2_alt）。
+343. 62 在2026-01至今的纸面模拟逐日净值（扣0.5%）与随机基线对比。交付 research/helper/343_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 05:02 62在2026纸面新起跑中位净值0.9815（扣0.5%、数据至2026-12-08），胜随机0.7905/等权0.8435但绝对为负、周t=1.322不显著，少亏非赚钱（343_paper2026）。
+344. W4 容量曲线结果的敏感性：换手上限1/2/5%下终值损失拆解。交付 research/helper/344_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 05:02 W4容量损失只在100万×1%档实质存在（对数-0.3129=纯跳过-0.4960+补仓回收+0.1831），部分成交几乎消除，当日口径增益为事后选股（344_w4_capacity_sens）。
+345. 62 与W4 组合（5:5、7:3）的合并净值、回撤、相关性。交付 research/helper/345_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 05:02 62:W4组合5:5终值3.348回撤-19.0%、7:3终值3.093回撤-14.8%，日相关中位0.0339低相关源于W4空仓稀释，不过线（345_combo_weights）。
+346. 62 行业集中度：各行业持仓占比与剔除最大行业后的终值。交付 research/helper/346_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 05:02 申万一级未核实、代理仅覆盖35.1%入场，代理内最大已映射行业资金占比0.0227不集中，剔除终值2.716为事后诊断不加行业过滤（346_industry_conc）。
 347. 62 熊市段（2022、2024Q1）单独表现与最大回撤归因。交付 research/helper/347_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
 348. 62 入场口径：次日开盘 vs 次日VWAP vs 次日收盘，扣0.5%终值。交付 research/helper/348_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
 349. 62 持有期网格 5/10/15/20/30 日 邻域稳健性。交付 research/helper/349_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。
