@@ -1,0 +1,109 @@
+--- a/crawl/auction.py
++++ b/crawl/auction.py
+@@ -9,6 +9,64 @@
+ 
+ TAG = "auction"
+ NCLI = int(os.environ.get("NCLI", "12"))
++
++MAX_GAP = 15  # schedule 路径单跑最多回补的交易日数（含执行日）；超限响亮失败走手动 backfill
++
++
++def _is_workday(c, d):
++    try:
++        return bool(c.workdays.is_workday(d))
++    except Exception as e:
++        raise SystemExit(f"LOUD_FAIL_CALENDAR {d}: {e}")  # 日历不可用不猜工作日，宁红勿静默丢日
++
++
++def _asset_dates(exec_day):
++    """读 Release 上 auc_YYYYMM.parquet（执行月往前 3 个月）的 date 集合。
++    下载失败与资产不存在都拒绝猜缺口：403/429 立即停（不重试），其余失败按缺失处理，
++    3 个月都读不到 -> 响亮失败（首次建仓须先手动 backfill）。"""
++    pref = os.environ.get("OUT_PREFIX", "")
++    have, found = set(), False
++    y, m = exec_day.year, exec_day.month
++    for _ in range(3):
++        name = f"{pref}auc_{y}{m:02d}.parquet"
++        p = os.path.join(DATA, name)
++        ok = not ON_GH
++        if ON_GH:
++            r = gh("release", "download", TAG, "-p", name, "-D", DATA, "--clobber")
++            if r.returncode == 0:
++                ok = True
++            else:
++                err = ((r.stderr or "") + (r.stdout or "")).strip()
++                if "403" in err or "429" in err:
++                    raise SystemExit(f"RATE_LIMIT_STOP gh download {name}: {err[:200]}")
++        if ok and os.path.exists(p):
++            found = True
++            try:
++                col = pd.read_parquet(p, columns=["date"])["date"]
++            except Exception as e:
++                raise SystemExit(f"LOUD_FAIL_ASSET_READ {name}: {e}")
++            have |= {dt.date.fromisoformat(str(x)[:10]) for x in col.dropna().unique()}
++        m -= 1
++        if m == 0:
++            y, m = y - 1, 12
++    if not found or not have:
++        raise SystemExit("LOUD_FAIL_ASSET_MISSING auc 资产读不到/为空，拒绝猜缺口，先手动 backfill 建仓")
++    return have
++
++
++def plan_days(c, exec_day, have):
++    """schedule 路径：days = (资产 max_date, exec_day] 内的交易日，并集 {exec_day 若交易日}。
++    返回 [] 表示合法 SKIP（非交易日且无缺口）；缺口 >MAX_GAP 响亮失败。"""
++    gap, d = [], max(have) + dt.timedelta(days=1)
++    while d <= exec_day:
++        if _is_workday(c, d):
++            gap.append(d)
++        d += dt.timedelta(days=1)
++    if len(gap) > MAX_GAP:
++        raise SystemExit(f"LOUD_FAIL_GAP 缺口 {len(gap)} 交易日 > MAX_GAP={MAX_GAP}，需手动 backfill 核对")
++    days = sorted(set(gap) | ({exec_day} if _is_workday(c, exec_day) else set()))
++    return days
++
+ 
+ 
+ def main_codes(c):
+@@ -75,15 +133,37 @@
+     if os.environ.get("START"):
+         s0 = dt.date.fromisoformat(os.environ["START"]); e0 = dt.date.fromisoformat(os.environ.get("END") or str(today_cn()))
+         days = [d.date() for d in pd.bdate_range(s0, e0) if c.workdays.is_workday(d.date())]
+-    else:
+-        d = target_date(); exit_if_not_trading(d); days = [d]
++    elif os.environ.get("DATE"):  # 手动单日：严格化，填错非交易日不再绿灯假成功
++        d = target_date()
++        if os.environ.get("FORCE") != "1" and not _is_workday(c, d):
++            raise SystemExit(f"LOUD_FAIL_DATE DATE={d} 非交易日（填错参数？FORCE=1 才跑）")
++        days = [d]
++    else:  # schedule 路径：按资产 max_date 缺口回补，永不因非交易日绿灯丢日
++        if os.environ.get("LIMIT") or os.environ.get("CODES_SHARD"):
++            raise SystemExit("LOUD_FAIL_PARTIAL schedule 路径不许 LIMIT/CODES_SHARD（会把部分抓取误记为整日捕获），测试请带 DATE/START")
++        d = today_cn()
++        days = plan_days(c, d, _asset_dates(d))
++        if not days:
++            print(f"SKIP_NO_GAP {d} 非交易日且无缺口", flush=True)
++            raise SystemExit(0)  # 合法绿灯：仅此一种 SKIP
++        print(f"gap-fill days={[str(x) for x in days]}", flush=True)
+     print(f"{len(codes)} codes x {len(days)} days", flush=True)
+     a, s = run(days, codes, want_series)
+-    if a.empty: raise SystemExit("no auction rows")
++    if "err" in a and a.err.dropna().str.contains("403|429").any():
++        raise SystemExit("RATE_LIMIT_STOP 源站 403/429，停且不发布、不重试")  # 退出码 1
++    valid = set(a.loc[a.auc_price.notna(), "date"]) if "auc_price" in a else set()
++    missing = [x for x in days if x.isoformat() not in valid]
++    missing_hist = [x for x in missing if x != today_cn()]
++    if missing_hist:  # 历史缺口日源站无数：发布前响亮失败，max_date 不越过缺口，下跑重试/人工处置
++        raise SystemExit(f"LOUD_FAIL_EMPTY 历史日无正式撮合行 {[str(x) for x in missing_hist]}，不发布")
++    if a.empty and s.empty:
++        raise SystemExit("LOUD_FAIL_EMPTY no auction rows")  # 退出码 1（原 "no auction rows" 同为非 0）
++    if missing:  # 仅当日正式撮合未入库（09:30 档）：series 先落盘，16:30 档按缺口重抓当日
++        print(f"WARN_TODAY_FORMAL_PENDING {missing} series rows={len(s)}", flush=True)
+     if "err" in a: print("errors:", a.err.notna().sum(), a[a.err.notna()].head().to_dict("records"), flush=True)
+     out = []
+     pref = os.environ.get("OUT_PREFIX", "")
+-    for ym, g in a.groupby(a.date.str[:7].str.replace("-", "")):
++    for ym, g in (a.groupby(a.date.str[:7].str.replace("-", "")) if not a.empty else []):  # series-only 当日 a 可为空
+         out.append(upsert(TAG, f"{pref}auc_{ym}.parquet", g, ["date", "code"]))
+     if not s.empty:
+         for ym, g in s.groupby(s.date.str[:7].str.replace("-", "")):
