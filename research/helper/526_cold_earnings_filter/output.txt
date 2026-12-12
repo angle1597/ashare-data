@@ -1,0 +1,149 @@
+MANIFEST /home/hatch/workspace/18w-work/data/cache_full5_v2.npz sha256=d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605 bytes=83061558
+MANIFEST /home/hatch/workspace/18w-work/bs_aligned_v2.npz sha256=9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf bytes=28960007
+MANIFEST /home/hatch/workspace/18w-work/data/fin_bs.parquet sha256=7804ad7bdcd08cd16ff39950dcd8038238007f97e2805c37df44104117f05476 bytes=4296161
+/home/hatch/workspace/goals/goal-4/hidden_files/helper-0907/526_cold_earnings_filter/run.py:49: RuntimeWarning: All-NaN slice encountered
+  hi60[59:] = np.nanmax(sw(Hf, 60, axis=0), axis=2)
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446/3446
+WINDOW 2021-01-04..2026-11-30 ndays=1431 gate_open_signal_days=817/1429
+ENV numpy=1.26.4 pandas=2.1.4 (518基线1.9264为系统python numpy1.26的argsort并列序; venv numpy2.5同脚本基线1.8913, 差在分位并列排序, 过滤对比须同引擎内读)
+FIN_SOURCE fin_bs.csv.gz (converted from fin_bs.parquet via venv pandas to_csv)
+FIN rows=110761 unmapped_rows=0 codes_in_fin=3397 panel_main=3446 pub 2018-04-04..2026-11-02 stat 2018-03-31..2026-09-30 dup_code_stat=0 netProfit_empty=81 epsTTM_empty=187 netProfit_neg_share=0.1882 lag_pub_minus_stat_days med=31 p10=26 p90=116 min=3 max=529
+FIN panel_main_codes_absent_from_fin=49 fin_codes_not_in_panel_main=0
+BASE472 cost=gross term=1.3380 mdd=-0.3055 seg21-23=1.2009 seg24-26=1.1141
+BASE472 cost=0.25% term=1.2898 mdd=-0.3088 seg21-23=1.1793 seg24-26=1.0938
+BASE472 cost=0.5% term=1.2434 mdd=-0.3120 seg21-23=1.1580 seg24-26=1.0738
+BASE472 cost=1% term=1.1554 mdd=-0.3185 seg21-23=1.1165 seg24-26=1.0348
+TRIALS arms=9 (1 baseline replication + 8 filter variants incl 1 misaligned; costs/segments/years not new trials; prior ~15000 sets behind 62/518)
+ARM NOFILT [基线518复现] cost=0%: med=2.9473 p10=2.5757 p90=3.3655 mdd_med=-0.1977 ntr_med=686 occ=4.80 cand_total=5760
+ARM NOFILT [基线518复现] cost=0.25%: med=2.3819 p10=2.0823 p90=2.7431 mdd_med=-0.2169 ntr_med=686 occ=4.80 cand_total=5760
+ARM NOFILT [基线518复现] cost=0.5%: med=1.9264 p10=1.6831 p90=2.2308 mdd_med=-0.2457 ntr_med=686 occ=4.80 cand_total=5760
+ARM NOFILT [基线518复现] cost=1%: med=1.2667 p10=1.0987 p90=1.4682 mdd_med=-0.3302 ntr_med=686 occ=4.80 cand_total=5760
+ARM NP_PUB_S [主口径 netProfit>=0 pubDate<=s 缺失放行] cost=0%: med=3.0697 p10=2.6385 p90=3.6666 mdd_med=-0.1477 ntr_med=620 occ=4.34 cand_total=3705
+ARM NP_PUB_S [主口径 netProfit>=0 pubDate<=s 缺失放行] cost=0.25%: med=2.5460 p10=2.1878 p90=3.0403 mdd_med=-0.1662 ntr_med=620 occ=4.34 cand_total=3705
+ARM NP_PUB_S [主口径 netProfit>=0 pubDate<=s 缺失放行] cost=0.5%: med=2.1142 p10=1.8142 p90=2.5208 mdd_med=-0.1950 ntr_med=620 occ=4.34 cand_total=3705
+ARM NP_PUB_S [主口径 netProfit>=0 pubDate<=s 缺失放行] cost=1%: med=1.4657 p10=1.2478 p90=1.7320 mdd_med=-0.2594 ntr_med=620 occ=4.34 cand_total=3705
+ARM NP_PUB_S_MISSEXCL [同主口径 缺失剔除] cost=0%: med=3.0697 p10=2.6385 p90=3.6666 mdd_med=-0.1477 ntr_med=620 occ=4.34 cand_total=3705
+ARM NP_PUB_S_MISSEXCL [同主口径 缺失剔除] cost=0.25%: med=2.5460 p10=2.1878 p90=3.0403 mdd_med=-0.1662 ntr_med=620 occ=4.34 cand_total=3705
+ARM NP_PUB_S_MISSEXCL [同主口径 缺失剔除] cost=0.5%: med=2.1142 p10=1.8142 p90=2.5208 mdd_med=-0.1950 ntr_med=620 occ=4.34 cand_total=3705
+ARM NP_PUB_S_MISSEXCL [同主口径 缺失剔除] cost=1%: med=1.4657 p10=1.2478 p90=1.7320 mdd_med=-0.2594 ntr_med=620 occ=4.34 cand_total=3705
+ARM NP_STRICT [netProfit>=0 pubDate<s严格滞后] cost=0%: med=2.9307 p10=2.6451 p90=3.7590 mdd_med=-0.1475 ntr_med=619 occ=4.33 cand_total=3702
+ARM NP_STRICT [netProfit>=0 pubDate<s严格滞后] cost=0.25%: med=2.4389 p10=2.1950 p90=3.1118 mdd_med=-0.1713 ntr_med=619 occ=4.33 cand_total=3702
+ARM NP_STRICT [netProfit>=0 pubDate<s严格滞后] cost=0.5%: med=2.0256 p10=1.8220 p90=2.5761 mdd_med=-0.1970 ntr_med=619 occ=4.33 cand_total=3702
+ARM NP_STRICT [netProfit>=0 pubDate<s严格滞后] cost=1%: med=1.3972 p10=1.2465 p90=1.7655 mdd_med=-0.2598 ntr_med=619 occ=4.33 cand_total=3702
+ARM NP_ENTRY [netProfit>=0 pubDate<=t入场复核] cost=0%: med=3.1367 p10=2.5989 p90=3.7036 mdd_med=-0.1467 ntr_med=620 occ=4.34 cand_total=3704
+ARM NP_ENTRY [netProfit>=0 pubDate<=t入场复核] cost=0.25%: med=2.5971 p10=2.1467 p90=3.0869 mdd_med=-0.1662 ntr_med=620 occ=4.34 cand_total=3704
+ARM NP_ENTRY [netProfit>=0 pubDate<=t入场复核] cost=0.5%: med=2.1527 p10=1.7731 p90=2.5728 mdd_med=-0.1958 ntr_med=620 occ=4.34 cand_total=3704
+ARM NP_ENTRY [netProfit>=0 pubDate<=t入场复核] cost=1%: med=1.4743 p10=1.2096 p90=1.7869 mdd_med=-0.2608 ntr_med=620 occ=4.34 cand_total=3704
+ARM EPS_PUB_S [epsTTM>=0 pubDate<=s] cost=0%: med=2.8474 p10=2.4636 p90=3.3227 mdd_med=-0.1525 ntr_med=606 occ=4.25 cand_total=3574
+ARM EPS_PUB_S [epsTTM>=0 pubDate<=s] cost=0.25%: med=2.3669 p10=2.0446 p90=2.7651 mdd_med=-0.1690 ntr_med=606 occ=4.25 cand_total=3574
+ARM EPS_PUB_S [epsTTM>=0 pubDate<=s] cost=0.5%: med=1.9677 p10=1.6953 p90=2.3016 mdd_med=-0.1923 ntr_med=606 occ=4.25 cand_total=3574
+ARM EPS_PUB_S [epsTTM>=0 pubDate<=s] cost=1%: med=1.3532 p10=1.1659 p90=1.5957 mdd_med=-0.2563 ntr_med=606 occ=4.25 cand_total=3574
+ARM NP_ANNUAL [年报netProfit>=0 pubDate<=s] cost=0%: med=3.0474 p10=2.7233 p90=3.5323 mdd_med=-0.1634 ntr_med=633 occ=4.43 cand_total=4078
+ARM NP_ANNUAL [年报netProfit>=0 pubDate<=s] cost=0.25%: med=2.5188 p10=2.2291 p90=2.9010 mdd_med=-0.1833 ntr_med=633 occ=4.43 cand_total=4078
+ARM NP_ANNUAL [年报netProfit>=0 pubDate<=s] cost=0.5%: med=2.0747 p10=1.8237 p90=2.3825 mdd_med=-0.2124 ntr_med=633 occ=4.43 cand_total=4078
+ARM NP_ANNUAL [年报netProfit>=0 pubDate<=s] cost=1%: med=1.4026 p10=1.2172 p90=1.6069 mdd_med=-0.2724 ntr_med=633 occ=4.43 cand_total=4078
+ARM NP_ELIG_RECOMP [资格层剔亏损后重算分位] cost=0%: med=3.2513 p10=2.9432 p90=3.9555 mdd_med=-0.1513 ntr_med=652 occ=4.56 cand_total=4978
+ARM NP_ELIG_RECOMP [资格层剔亏损后重算分位] cost=0.25%: med=2.6617 p10=2.4008 p90=3.2509 mdd_med=-0.1674 ntr_med=652 occ=4.56 cand_total=4978
+ARM NP_ELIG_RECOMP [资格层剔亏损后重算分位] cost=0.5%: med=2.1791 p10=1.9647 p90=2.6719 mdd_med=-0.1900 ntr_med=652 occ=4.56 cand_total=4978
+ARM NP_ELIG_RECOMP [资格层剔亏损后重算分位] cost=1%: med=1.4604 p10=1.3242 p90=1.8055 mdd_med=-0.2522 ntr_med=652 occ=4.56 cand_total=4978
+ARM NP_STATDATE [错位-statDate前视诊断] cost=0%: med=2.7771 p10=2.4803 p90=3.2135 mdd_med=-0.1542 ntr_med=612 occ=4.29 cand_total=3664
+ARM NP_STATDATE [错位-statDate前视诊断] cost=0.25%: med=2.3019 p10=2.0579 p90=2.6984 mdd_med=-0.1736 ntr_med=612 occ=4.29 cand_total=3664
+ARM NP_STATDATE [错位-statDate前视诊断] cost=0.5%: med=1.9081 p10=1.7076 p90=2.2670 mdd_med=-0.2012 ntr_med=612 occ=4.29 cand_total=3664
+ARM NP_STATDATE [错位-statDate前视诊断] cost=1%: med=1.3197 p10=1.1762 p90=1.5834 mdd_med=-0.2646 ntr_med=612 occ=4.29 cand_total=3664
+RANDOM_ELIG cost=0%: med=1.7101 p10=1.3750 p90=2.1475 mdd_med=-0.2709 ntr_med=815 occ=5.70
+RANDOM_ELIG cost=0.25%: med=1.3261 p10=1.0653 p90=1.6665 mdd_med=-0.2967 ntr_med=815 occ=5.70
+RANDOM_ELIG cost=0.5%: med=1.0277 p10=0.8249 p90=1.2924 mdd_med=-0.3404 ntr_med=815 occ=5.70
+RANDOM_ELIG cost=1%: med=0.6161 p10=0.4936 p90=0.7759 mdd_med=-0.5042 ntr_med=815 occ=5.70
+WEEKLY NOFILT@0.5% strat_wk_mean=0.2165%
+WEEKLY NOFILT@0.5% vs BASE_gross: n=303 excess_mean=0.1249% excess_std=2.6263% t=0.83 p=0.4077 win=144/303
+WEEKLY NOFILT@0.5% vs BASE_0.5%: n=303 excess_mean=0.1491% excess_std=2.6301% t=0.99 p=0.3237 win=146/303
+WEEKLY NOFILT@0.5% vs RANDOM_0.5%: n=303 excess_mean=0.2107% excess_std=2.0228% t=1.81 p=0.0698 win=129/303
+WEEKLY NP_PUB_S@0.5% strat_wk_mean=0.2477%
+WEEKLY NP_PUB_S@0.5% vs BASE_gross: n=303 excess_mean=0.1561% excess_std=2.5661% t=1.06 p=0.2897 win=146/303
+WEEKLY NP_PUB_S@0.5% vs BASE_0.5%: n=303 excess_mean=0.1803% excess_std=2.5691% t=1.22 p=0.2219 win=147/303
+WEEKLY NP_PUB_S@0.5% vs RANDOM_0.5%: n=303 excess_mean=0.2419% excess_std=1.8803% t=2.24 p=0.0251 win=132/303
+WEEKLY NP_PUB_S@0.5% vs NOFILT_paired: n=303 excess_mean=0.0312% excess_std=1.2909% t=0.42 p=0.6740 win=126/303
+WEEKLY NP_PUB_S_MISSEXCL@0.5% strat_wk_mean=0.2477%
+WEEKLY NP_PUB_S_MISSEXCL@0.5% vs BASE_gross: n=303 excess_mean=0.1561% excess_std=2.5661% t=1.06 p=0.2897 win=146/303
+WEEKLY NP_PUB_S_MISSEXCL@0.5% vs BASE_0.5%: n=303 excess_mean=0.1803% excess_std=2.5691% t=1.22 p=0.2219 win=147/303
+WEEKLY NP_PUB_S_MISSEXCL@0.5% vs RANDOM_0.5%: n=303 excess_mean=0.2419% excess_std=1.8803% t=2.24 p=0.0251 win=132/303
+WEEKLY NP_PUB_S_MISSEXCL@0.5% vs NOFILT_paired: n=303 excess_mean=0.0312% excess_std=1.2909% t=0.42 p=0.6740 win=126/303
+WEEKLY NP_STRICT@0.5% strat_wk_mean=0.2425%
+WEEKLY NP_STRICT@0.5% vs BASE_gross: n=303 excess_mean=0.1509% excess_std=2.5621% t=1.03 p=0.3053 win=146/303
+WEEKLY NP_STRICT@0.5% vs BASE_0.5%: n=303 excess_mean=0.1751% excess_std=2.5652% t=1.19 p=0.2348 win=146/303
+WEEKLY NP_STRICT@0.5% vs RANDOM_0.5%: n=303 excess_mean=0.2367% excess_std=1.8760% t=2.20 p=0.0281 win=132/303
+WEEKLY NP_STRICT@0.5% vs NOFILT_paired: n=303 excess_mean=0.0260% excess_std=1.2824% t=0.35 p=0.7243 win=124/303
+WEEKLY NP_ENTRY@0.5% strat_wk_mean=0.2541%
+WEEKLY NP_ENTRY@0.5% vs BASE_gross: n=303 excess_mean=0.1625% excess_std=2.5636% t=1.10 p=0.2698 win=148/303
+WEEKLY NP_ENTRY@0.5% vs BASE_0.5%: n=303 excess_mean=0.1867% excess_std=2.5665% t=1.27 p=0.2054 win=148/303
+WEEKLY NP_ENTRY@0.5% vs RANDOM_0.5%: n=303 excess_mean=0.2483% excess_std=1.8776% t=2.30 p=0.0213 win=130/303
+WEEKLY NP_ENTRY@0.5% vs NOFILT_paired: n=303 excess_mean=0.0376% excess_std=1.2931% t=0.51 p=0.6126 win=126/303
+WEEKLY EPS_PUB_S@0.5% strat_wk_mean=0.2227%
+WEEKLY EPS_PUB_S@0.5% vs BASE_gross: n=303 excess_mean=0.1311% excess_std=2.6160% t=0.87 p=0.3830 win=140/303
+WEEKLY EPS_PUB_S@0.5% vs BASE_0.5%: n=303 excess_mean=0.1553% excess_std=2.6194% t=1.03 p=0.3021 win=142/303
+WEEKLY EPS_PUB_S@0.5% vs RANDOM_0.5%: n=303 excess_mean=0.2169% excess_std=1.9534% t=1.93 p=0.0533 win=125/303
+WEEKLY EPS_PUB_S@0.5% vs NOFILT_paired: n=303 excess_mean=0.0062% excess_std=1.3266% t=0.08 p=0.9352 win=125/303
+WEEKLY NP_ANNUAL@0.5% strat_wk_mean=0.2380%
+WEEKLY NP_ANNUAL@0.5% vs BASE_gross: n=303 excess_mean=0.1464% excess_std=2.6381% t=0.97 p=0.3340 win=151/303
+WEEKLY NP_ANNUAL@0.5% vs BASE_0.5%: n=303 excess_mean=0.1706% excess_std=2.6425% t=1.12 p=0.2610 win=153/303
+WEEKLY NP_ANNUAL@0.5% vs RANDOM_0.5%: n=303 excess_mean=0.2322% excess_std=1.9704% t=2.05 p=0.0402 win=129/303
+WEEKLY NP_ANNUAL@0.5% vs NOFILT_paired: n=303 excess_mean=0.0215% excess_std=1.1214% t=0.33 p=0.7384 win=124/303
+WEEKLY NP_ELIG_RECOMP@0.5% strat_wk_mean=0.2621%
+WEEKLY NP_ELIG_RECOMP@0.5% vs BASE_gross: n=303 excess_mean=0.1705% excess_std=2.6516% t=1.12 p=0.2630 win=139/303
+WEEKLY NP_ELIG_RECOMP@0.5% vs BASE_0.5%: n=303 excess_mean=0.1947% excess_std=2.6555% t=1.28 p=0.2018 win=141/303
+WEEKLY NP_ELIG_RECOMP@0.5% vs RANDOM_0.5%: n=303 excess_mean=0.2563% excess_std=1.9782% t=2.26 p=0.0241 win=123/303
+WEEKLY NP_ELIG_RECOMP@0.5% vs NOFILT_paired: n=303 excess_mean=0.0456% excess_std=1.3545% t=0.59 p=0.5578 win=129/303
+WEEKLY NP_STATDATE@0.5% strat_wk_mean=0.2191%
+WEEKLY NP_STATDATE@0.5% vs BASE_gross: n=303 excess_mean=0.1275% excess_std=2.5484% t=0.87 p=0.3837 win=145/303
+WEEKLY NP_STATDATE@0.5% vs BASE_0.5%: n=303 excess_mean=0.1517% excess_std=2.5517% t=1.04 p=0.3006 win=145/303
+WEEKLY NP_STATDATE@0.5% vs RANDOM_0.5%: n=303 excess_mean=0.2133% excess_std=1.8354% t=2.02 p=0.0431 win=131/303
+WEEKLY NP_STATDATE@0.5% vs NOFILT_paired: n=303 excess_mean=0.0026% excess_std=1.3598% t=0.03 p=0.9732 win=126/303
+SEGMENT NOFILT 2021-23 2021-01-04..2023-12-29 standalone: 0% med=1.3415 p10=1.2806 p90=1.4751 mdd_med=-0.1568 ntr_med=330 occ=4.55 | 0.25% med=1.2117 p10=1.1540 p90=1.3309 mdd_med=-0.1625 ntr_med=330 occ=4.55 | 0.5% med=1.0942 p10=1.0399 p90=1.2006 mdd_med=-0.1849 ntr_med=330 occ=4.55 | 1% med=0.8919 p10=0.8438 p90=0.9767 mdd_med=-0.2369 ntr_med=330 occ=4.55
+SEGMENT NOFILT 2024-26 2024-01-02..2026-11-30 standalone: 0% med=2.1823 p10=1.9056 p90=2.6017 mdd_med=-0.1817 ntr_med=357 occ=5.06 | 0.25% med=1.9557 p10=1.7103 p90=2.3323 mdd_med=-0.1892 ntr_med=357 occ=5.06 | 0.5% med=1.7523 p10=1.5347 p90=2.0872 mdd_med=-0.2005 ntr_med=357 occ=5.06 | 1% med=1.4059 p10=1.2350 p90=1.6772 mdd_med=-0.2250 ntr_med=357 occ=5.06
+YEAR NOFILT 2021 2021-01-04..2021-12-31 standalone: 0% med=1.0388 p10=0.9888 p90=1.0864 mdd_med=-0.1339 ntr_med=94 occ=4.02 | 0.25% med=1.0086 p10=0.9603 p90=1.0552 mdd_med=-0.1525 ntr_med=94 occ=4.02 | 0.5% med=0.9793 p10=0.9326 p90=1.0249 mdd_med=-0.1706 ntr_med=94 occ=4.02 | 1% med=0.9230 p10=0.8794 p90=0.9667 mdd_med=-0.2058 ntr_med=94 occ=4.02
+YEAR NOFILT 2022 2022-01-04..2022-12-30 standalone: 0% med=1.1182 p10=1.0663 p90=1.1881 mdd_med=-0.1631 ntr_med=127 occ=5.27 | 0.25% med=1.0749 p10=1.0241 p90=1.1415 mdd_med=-0.1667 ntr_med=127 occ=5.27 | 0.5% med=1.0331 p10=0.9835 p90=1.0972 mdd_med=-0.1702 ntr_med=127 occ=5.27 | 1% med=0.9541 p10=0.9068 p90=1.0135 mdd_med=-0.1772 ntr_med=127 occ=5.27
+YEAR NOFILT 2023 2023-01-03..2023-12-29 standalone: 0% med=1.1085 p10=1.0649 p90=1.1545 mdd_med=-0.1196 ntr_med=105 occ=4.34 | 0.25% med=1.0729 p10=1.0311 p90=1.1180 mdd_med=-0.1240 ntr_med=105 occ=4.34 | 0.5% med=1.0384 p10=0.9982 p90=1.0826 mdd_med=-0.1284 ntr_med=105 occ=4.34 | 1% med=0.9725 p10=0.9355 p90=1.0149 mdd_med=-0.1416 ntr_med=105 occ=4.34
+YEAR NOFILT 2024 2024-01-02..2024-12-31 standalone: 0% med=1.3311 p10=1.2371 p90=1.4437 mdd_med=-0.1774 ntr_med=102 occ=4.32 | 0.25% med=1.2910 p10=1.1993 p90=1.4011 mdd_med=-0.1842 ntr_med=102 occ=4.32 | 0.5% med=1.2520 p10=1.1625 p90=1.3596 mdd_med=-0.1914 ntr_med=102 occ=4.32 | 1% med=1.1773 p10=1.0922 p90=1.2802 mdd_med=-0.2154 ntr_med=102 occ=4.32
+YEAR NOFILT 2025 2025-01-02..2025-12-31 standalone: 0% med=1.6034 p10=1.5204 p90=1.7450 mdd_med=-0.1034 ntr_med=155 occ=6.54 | 0.25% med=1.5300 p10=1.4492 p90=1.6654 mdd_med=-0.1055 ntr_med=155 occ=6.54 | 0.5% med=1.4597 p10=1.3811 p90=1.5893 mdd_med=-0.1080 ntr_med=155 occ=6.54 | 1% med=1.3284 p10=1.2540 p90=1.4468 mdd_med=-0.1125 ntr_med=155 occ=6.54
+YEAR NOFILT 2026 2026-01-05..2026-11-30 standalone: 0% med=1.0807 p10=0.9814 p90=1.1607 mdd_med=-0.1316 ntr_med=92 occ=4.21 | 0.25% med=1.0501 p10=0.9535 p90=1.1281 mdd_med=-0.1382 ntr_med=92 occ=4.21 | 0.5% med=1.0204 p10=0.9262 p90=1.0963 mdd_med=-0.1447 ntr_med=92 occ=4.21 | 1% med=0.9631 p10=0.8739 p90=1.0351 mdd_med=-0.1582 ntr_med=92 occ=4.21
+SEGMENT NP_PUB_S 2021-23 2021-01-04..2023-12-29 standalone: 0% med=1.3887 p10=1.2577 p90=1.5151 mdd_med=-0.1279 ntr_med=305 occ=4.21 | 0.25% med=1.2643 p10=1.1434 p90=1.3794 mdd_med=-0.1301 ntr_med=305 occ=4.21 | 0.5% med=1.1510 p10=1.0394 p90=1.2558 mdd_med=-0.1366 ntr_med=305 occ=4.21 | 1% med=0.9544 p10=0.8587 p90=1.0406 mdd_med=-0.1739 ntr_med=305 occ=4.21
+SEGMENT NP_PUB_S 2024-26 2024-01-02..2026-11-30 standalone: 0% med=2.2674 p10=1.9088 p90=2.7248 mdd_med=-0.1432 ntr_med=316 occ=4.49 | 0.25% med=2.0601 p10=1.7354 p90=2.4746 mdd_med=-0.1522 ntr_med=316 occ=4.49 | 0.5% med=1.8715 p10=1.5775 p90=2.2491 mdd_med=-0.1619 ntr_med=316 occ=4.49 | 1% med=1.5439 p10=1.3032 p90=1.8572 mdd_med=-0.1843 ntr_med=316 occ=4.49
+YEAR NP_PUB_S 2021 2021-01-04..2021-12-31 standalone: 0% med=1.0925 p10=1.0608 p90=1.1203 mdd_med=-0.0795 ntr_med=89 occ=3.81 | 0.25% med=1.0627 p10=1.0320 p90=1.0898 mdd_med=-0.0962 ntr_med=89 occ=3.81 | 0.5% med=1.0334 p10=1.0040 p90=1.0600 mdd_med=-0.1147 ntr_med=89 occ=3.81 | 1% med=0.9777 p10=0.9500 p90=1.0028 mdd_med=-0.1507 ntr_med=89 occ=3.81
+YEAR NP_PUB_S 2022 2022-01-04..2022-12-30 standalone: 0% med=1.1426 p10=1.0975 p90=1.1770 mdd_med=-0.1442 ntr_med=116 occ=4.83 | 0.25% med=1.1025 p10=1.0585 p90=1.1363 mdd_med=-0.1472 ntr_med=116 occ=4.83 | 0.5% med=1.0639 p10=1.0209 p90=1.0969 mdd_med=-0.1502 ntr_med=116 occ=4.83 | 1% med=0.9906 p10=0.9494 p90=1.0220 mdd_med=-0.1562 ntr_med=116 occ=4.83
+YEAR NP_PUB_S 2023 2023-01-03..2023-12-29 standalone: 0% med=1.0695 p10=1.0445 p90=1.1163 mdd_med=-0.1126 ntr_med=96 occ=3.96 | 0.25% med=1.0382 p10=1.0139 p90=1.0837 mdd_med=-0.1192 ntr_med=96 occ=3.96 | 0.5% med=1.0077 p10=0.9841 p90=1.0520 mdd_med=-0.1260 ntr_med=96 occ=3.96 | 1% med=0.9492 p10=0.9270 p90=0.9911 mdd_med=-0.1573 ntr_med=96 occ=3.96
+YEAR NP_PUB_S 2024 2024-01-02..2024-12-31 standalone: 0% med=1.0841 p10=1.0148 p90=1.1263 mdd_med=-0.1432 ntr_med=88 occ=3.70 | 0.25% med=1.0549 p10=0.9873 p90=1.0963 mdd_med=-0.1522 ntr_med=88 occ=3.70 | 0.5% med=1.0265 p10=0.9605 p90=1.0670 mdd_med=-0.1619 ntr_med=88 occ=3.70 | 1% med=0.9717 p10=0.9089 p90=1.0107 mdd_med=-0.1843 ntr_med=88 occ=3.70
+YEAR NP_PUB_S 2025 2025-01-02..2025-12-31 standalone: 0% med=1.7285 p10=1.5041 p90=1.9197 mdd_med=-0.0930 ntr_med=142 occ=6.01 | 0.25% med=1.6559 p10=1.4395 p90=1.8403 mdd_med=-0.0958 ntr_med=142 occ=6.01 | 0.5% med=1.5863 p10=1.3775 p90=1.7641 mdd_med=-0.0985 ntr_med=142 occ=6.01 | 1% med=1.4551 p10=1.2610 p90=1.6205 mdd_med=-0.1044 ntr_med=142 occ=6.01
+YEAR NP_PUB_S 2026 2026-01-05..2026-11-30 standalone: 0% med=1.1057 p10=1.0676 p90=1.1352 mdd_med=-0.0938 ntr_med=79 occ=3.60 | 0.25% med=1.0788 p10=1.0416 p90=1.1078 mdd_med=-0.1026 ntr_med=79 occ=3.60 | 0.5% med=1.0526 p10=1.0162 p90=1.0809 mdd_med=-0.1139 ntr_med=79 occ=3.60 | 1% med=1.0018 p10=0.9679 p90=1.0290 mdd_med=-0.1367 ntr_med=79 occ=3.60
+MISSING 2021 sig_days=243 elig_stockdays=505605 elig_NP_missing=0.0001 mask_cells=728 mask_NP_missing=0.0000 mask_NP_neg_share=0.2775 mask_age_since_pub_days med=50 p90=157 age_since_stat med=83 p90=185
+MISSING 2022 sig_days=242 elig_stockdays=684587 elig_NP_missing=0.0000 mask_cells=1445 mask_NP_missing=0.0000 mask_NP_neg_share=0.3024 mask_age_since_pub_days med=46 p90=127 age_since_stat med=77 p90=154
+MISSING 2023 sig_days=242 elig_stockdays=698036 elig_NP_missing=0.0000 mask_cells=1200 mask_NP_missing=0.0000 mask_NP_neg_share=0.3200 mask_age_since_pub_days med=46 p90=119 age_since_stat med=81 p90=147
+MISSING 2024 sig_days=242 elig_stockdays=679367 elig_NP_missing=0.0000 mask_cells=2783 mask_NP_missing=0.0000 mask_NP_neg_share=0.3913 mask_age_since_pub_days med=124 p90=159 age_since_stat med=150 p90=186
+MISSING 2025 sig_days=243 elig_stockdays=704487 elig_NP_missing=0.0000 mask_cells=1360 mask_NP_missing=0.0000 mask_NP_neg_share=0.3507 mask_age_since_pub_days med=68 p90=131 age_since_stat med=108 p90=158
+MISSING 2026 sig_days=218 elig_stockdays=631409 elig_NP_missing=0.0000 mask_cells=909 mask_NP_missing=0.0000 mask_NP_neg_share=0.4114 mask_age_since_pub_days med=99 p90=160 age_since_stat med=128 p90=189
+MISSING ALL elig_NP_missing=0.0000 mask_NP_missing=0.0000 mask_NP_neg_share=0.3517 elig_NP_neg_share=0.1603
+BASKET ALL_clean_cand n=5760 matured=5760 pending=0 gross_mean=1.0080 net_mean@0.25%=0.5542% net_mean@0.5%=0.3042% net_mean@1%=-0.1958% net_med@0.5%=-0.0509% win@0.5%=0.4969 gross_p10=0.9079 gross_p90=1.0988
+BASKET kept_nonneg n=3705 matured=3705 pending=0 gross_mean=1.0125 net_mean@0.25%=0.9972% net_mean@0.5%=0.7472% net_mean@1%=0.2472% net_med@0.5%=0.0917% win@0.5%=0.5055 gross_p10=0.9165 gross_p90=1.0992
+BASKET removed_neg n=2055 matured=2055 pending=0 gross_mean=1.0001 net_mean@0.25%=-0.2444% net_mean@0.5%=-0.4944% net_mean@1%=-0.9944% net_med@0.5%=-0.2462% win@0.5%=0.4813 gross_p10=0.8776 gross_p90=1.0962
+BASKET missing n=0 matured=0 pending=0
+BASKET 2021_ALL n=525 matured=525 pending=0 gross_mean=1.0097 net_mean@0.25%=0.7157% net_mean@0.5%=0.4657% net_mean@1%=-0.0343% net_med@0.5%=-0.3177% win@0.5%=0.4762 gross_p10=0.9381 gross_p90=1.0866
+BASKET 2021_removed_neg n=157 matured=157 pending=0 gross_mean=1.0012 net_mean@0.25%=-0.1302% net_mean@0.5%=-0.3802% net_mean@1%=-0.8802% net_med@0.5%=-0.9086% win@0.5%=0.4522 gross_p10=0.9507 gross_p90=1.0611
+BASKET 2021_kept_nonneg n=368 matured=368 pending=0 gross_mean=1.0133 net_mean@0.25%=1.0766% net_mean@0.5%=0.8266% net_mean@1%=0.3266% net_med@0.5%=-0.2199% win@0.5%=0.4864 gross_p10=0.9337 gross_p90=1.0919
+BASKET 2022_ALL n=1045 matured=1045 pending=0 gross_mean=1.0208 net_mean@0.25%=1.8275% net_mean@0.5%=1.5775% net_mean@1%=1.0775% net_med@0.5%=0.7883% win@0.5%=0.5579 gross_p10=0.9421 gross_p90=1.1107
+BASKET 2022_removed_neg n=332 matured=332 pending=0 gross_mean=1.0179 net_mean@0.25%=1.5371% net_mean@0.5%=1.2871% net_mean@1%=0.7871% net_med@0.5%=0.5111% win@0.5%=0.5482 gross_p10=0.9503 gross_p90=1.0928
+BASKET 2022_kept_nonneg n=713 matured=713 pending=0 gross_mean=1.0221 net_mean@0.25%=1.9627% net_mean@0.5%=1.7127% net_mean@1%=1.2127% net_med@0.5%=0.9062% win@0.5%=0.5624 gross_p10=0.9361 gross_p90=1.1145
+BASKET 2023_ALL n=724 matured=724 pending=0 gross_mean=1.0146 net_mean@0.25%=1.2106% net_mean@0.5%=0.9606% net_mean@1%=0.4606% net_med@0.5%=0.0720% win@0.5%=0.5041 gross_p10=0.9512 gross_p90=1.0857
+BASKET 2023_removed_neg n=228 matured=228 pending=0 gross_mean=1.0161 net_mean@0.25%=1.3641% net_mean@0.5%=1.1141% net_mean@1%=0.6141% net_med@0.5%=0.8788% win@0.5%=0.5614 gross_p10=0.9529 gross_p90=1.0750
+BASKET 2023_kept_nonneg n=496 matured=496 pending=0 gross_mean=1.0139 net_mean@0.25%=1.1401% net_mean@0.5%=0.8901% net_mean@1%=0.3901% net_med@0.5%=-0.2601% win@0.5%=0.4778 gross_p10=0.9489 gross_p90=1.0903
+BASKET 2024_ALL n=1651 matured=1651 pending=0 gross_mean=0.9816 net_mean@0.25%=-2.0933% net_mean@0.5%=-2.3433% net_mean@1%=-2.8433% net_med@0.5%=-1.8616% win@0.5%=0.4125 gross_p10=0.8359 gross_p90=1.0989
+BASKET 2024_removed_neg n=653 matured=653 pending=0 gross_mean=0.9690 net_mean@0.25%=-3.3470% net_mean@0.5%=-3.5970% net_mean@1%=-4.0970% net_med@0.5%=-3.1055% win@0.5%=0.3844 gross_p10=0.7952 gross_p90=1.1147
+BASKET 2024_kept_nonneg n=998 matured=998 pending=0 gross_mean=0.9898 net_mean@0.25%=-1.2730% net_mean@0.5%=-1.5230% net_mean@1%=-2.0230% net_med@0.5%=-1.3506% win@0.5%=0.4309 gross_p10=0.8593 gross_p90=1.0862
+BASKET 2025_ALL n=1157 matured=1157 pending=0 gross_mean=1.0247 net_mean@0.25%=2.2238% net_mean@0.5%=1.9738% net_mean@1%=1.4738% net_med@0.5%=0.7101% win@0.5%=0.5575 gross_p10=0.9436 gross_p90=1.1003
+BASKET 2025_removed_neg n=406 matured=406 pending=0 gross_mean=1.0182 net_mean@0.25%=1.5662% net_mean@0.5%=1.3162% net_mean@1%=0.8162% net_med@0.5%=0.1796% win@0.5%=0.5123 gross_p10=0.9340 gross_p90=1.1150
+BASKET 2025_kept_nonneg n=751 matured=751 pending=0 gross_mean=1.0283 net_mean@0.25%=2.5793% net_mean@0.5%=2.3293% net_mean@1%=1.8293% net_med@0.5%=0.9318% win@0.5%=0.5819 gross_p10=0.9508 gross_p90=1.0925
+BASKET 2026_ALL n=658 matured=658 pending=0 gross_mean=1.0164 net_mean@0.25%=1.3884% net_mean@0.5%=1.1384% net_mean@1%=0.6384% net_med@0.5%=0.0962% win@0.5%=0.5137 gross_p10=0.9297 gross_p90=1.1028
+BASKET 2026_removed_neg n=279 matured=279 pending=0 gross_mean=1.0113 net_mean@0.25%=0.8842% net_mean@0.5%=0.6342% net_mean@1%=0.1342% net_med@0.5%=0.1279% win@0.5%=0.5341 gross_p10=0.9332 gross_p90=1.0816
+BASKET 2026_kept_nonneg n=379 matured=379 pending=0 gross_mean=1.0201 net_mean@0.25%=1.7595% net_mean@0.5%=1.5095% net_mean@1%=1.0095% net_med@0.5%=-0.0003% win@0.5%=0.4987 gross_p10=0.9272 gross_p90=1.1127
+FUNNEL clean_cand=5760 removed_neg=2055 removed_share=0.3568 kept=3705 missing=0
+NOTE netProfit=YTD cumulative (not single-quarter, no deducted-nonrecurring field in fin_bs, unverified); pubDate intraday timing unknown (strict arm covers same-day invisibility); restated/revised values in fin_bs cannot be detected locally (no vintage archive) => PIT by pubDate only, revision lookahead unverified; Cf split-adjusted only, dividend unverified; slippage beyond cost unverified; basket overlapping holds not independent. Paper only, no orders.
+Elapsed 30s
+DONE
