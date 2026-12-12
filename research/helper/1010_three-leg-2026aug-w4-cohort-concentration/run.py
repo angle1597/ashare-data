@@ -1,0 +1,285 @@
+#!/usr/bin/env python3
+"""1010 three-leg 2026-08 W4-leg cohort concentration: 2026-08-05+2026-08-26 share of positive contribution and cross-seed dispersion; descriptive only, trials=1.
+Engine imported verbatim from ~/workspace/helper981/run.py via 985/990 convention
+(945/949/955 frozen legs, zero new parameters): cold_A 8 slots hold10 lag1 close
+(gate t-1); W4 prev-day limit-up, no limit-up t-2, rp60<=0.5, open/prev-close in
+[0.96,0.97] buy at open, sell next close (limit-down defer), single ticket,
+1wan 100-share lot fraction f; panic LD>=50, 3 slots hold10 t+1 close. Sleeve
+1/3 monthly rebalance prior close, drift, net tau*c (949). Panel 942 ext to
+2026-12-11 (12-09..11 isST placeholder False, amount/turnover NaN, unverified).
+Main cost 0.5%. 1010 adds only concentration bookkeeping: positive-part
+per cohort (only contrib>0 seed-trades /30) vs cohort net mean, two-cohort
+(08-05+08-26) share of positive contribution at mean level and per seed,
+HHI/effective-N, and cross-seed dispersion (sd/IQR/p10/p90/range/CV/corr)
+of c0805/c0826/their sum/shares; plus inherited Aug overlap/cohort/event
+bookkeeping from 981/995/1000/1005 for reconciliation.
+Aug MTM contrib=(end_value-base_value)/W4 leg equity at prior close
+(2026-07-31) per seed, base=prior-close MTM if carried in else entry cap,
+end=net-of-cost exit value if exited in Aug else 2026-08-31 MTM (no exit cost
+yet); full-trade net05=gross-0.005. Assert W4 Aug median factor 1.0621 (981).
+Offline, local npz only."""
+import os, hashlib, warnings, importlib.util, collections
+warnings.filterwarnings('ignore')
+import numpy as np, pandas as pd
+spec = importlib.util.spec_from_file_location("h981", os.path.expanduser('~/workspace/helper981/run.py'))
+h = importlib.util.module_from_spec(spec); spec.loader.exec_module(h)
+Panel, run_cold, run_w4, run_panic, w4_events = h.Panel, h.run_cold, h.run_w4, h.run_panic, h.w4_events
+combine, summarize, weekly_log, mdd, stats = h.combine, h.summarize, h.weekly_log, h.mdd, h.stats
+COSTS = [0.0025, 0.005, 0.01]
+def sha(f): return hashlib.sha256(open(f,'rb').read()).hexdigest()
+
+def main():
+    ext=os.path.expanduser('~/workspace/helper942')
+    p=Panel(f"{ext}/cache_full5_v3_ext.npz", f"{ext}/bs_aligned_v3_ext.npz")
+    for f in p.files: print(f"MANIFEST {f} sha256={sha(f)} bytes={os.path.getsize(f)}")
+    a=p.di["2021-01-04"]; b=p.di["2026-12-11"]; dates=p.days[a:b+1]; ret_dates=dates[1:]
+    ret_yrs=np.array([int(x[:4]) for x in ret_dates]); ret_months=[x[:7] for x in ret_dates]
+    by=w4_events(p,a,b)
+    print(f"WINDOW {dates[0]}..{dates[-1]} ndays={b-a+1} w4_signal_days={len(by)} w4_signals={sum(len(v) for v in by.values())} panic_days_in_window={int((p.nDN[a:b]>=50).sum())}")
+    print("CONV1010 descriptive Aug2026 W4-leg cohort-concentration (08-05+08-26 share of positive contribution, seed dispersion) only, trials=1, 0 new params; engine imported from helper981/run.py (945/949/955 frozen via 959/964/981/985/990); W4 prev LU & no LU t-2 & rp60(t-1)<=0.5 & open/prevclose in [0.96,0.97] buy open, sell next close (LD defer), single ticket seed pick among same-day signals, f=1wan 100-share lot fraction (f=0 unbuyable but still occupies the ticket in engine); entry blocked while holding and on exit day (t<=free_after); Aug MTM contrib=(end-base)/W4 leg equity 2026-07-31 per seed, base=prior-close MTM if carried in else entry cap, end=net-of-cost exit value if exited in Aug else 2026-08-31 MTM (no exit cost yet); left=Aug entry & full gross<=-0.05 (977/981); representative seed=closest Aug factor to median (descriptive, declared); cold/panic counts=981 overlap口径")
+    ew=np.concatenate([[1.0],np.cumprod(1+p.mret[a+1:b+1])]); ew_w=weekly_log(ew,dates)
+    print(f"EW1010 term={ew[-1]:.4f} mdd={mdd(ew):.4f} nweeks={len(ew_w)}")
+    mo="2026-08"; idx=[t for t,x in enumerate(ret_months) if x==mo]
+    m_start=a+idx[0]+1; m_end=a+idx[-1]+1; prior=m_start-1
+    print(f"AUG1010 ndays={len(idx)} {p.days[m_start]}..{p.days[m_end]} prior_close={p.days[prior]}")
+    store={}
+    for cost in COSTS:
+        legs={}; legs_tr={}
+        for leg in ("cold","w4","panic"):
+            seeds=range(30) if leg in ("cold","w4") else [0]; eqs=[]
+            for sd in seeds:
+                if leg=="cold": eq,tr=run_cold(p,a,b,cost,sd)
+                elif leg=="w4": eq,tr=run_w4(p,a,b,cost,sd,by)
+                else: eq,tr,_=run_panic(p,a,b,cost,sd)
+                eqs.append(eq); legs_tr.setdefault(leg,[]).append(tr)
+            legs[leg]=np.array(eqs)
+            tm,t10,t90=stats(legs[leg][:,-1])
+            aug=np.prod(1+(legs[leg][:,1:]/legs[leg][:,:-1]-1)[:,idx],axis=1)
+            print(f"LEG1010 {leg} cost={cost:.3%} term_med={tm:.4f} p10={t10:.4f} p90={t90:.4f} mdd_med={stats([mdd(e) for e in legs[leg]])[0]:.4f} ntr_seed0={len(legs_tr[leg][0])} aug_factor_med={np.median(aug):.4f} aug_p10={np.percentile(aug,10):.4f} aug_p90={np.percentile(aug,90):.4f} aug_mean={np.mean(aug):.4f} aug_min={aug.min():.4f} aug_max={aug.max():.4f}")
+        eqs_net=[]; turns_all=[]
+        for sd in range(30):
+            lr=np.array([legs["cold"][sd][1:]/legs["cold"][sd][:-1]-1,
+                         legs["w4"][sd][1:]/legs["w4"][sd][:-1]-1,
+                         legs["panic"][0][1:]/legs["panic"][0][:-1]-1])
+            eq,turns,_=combine(lr,dates,"eq",cost); eqs_net.append(eq); turns_all+=turns
+        eqs_net=np.array(eqs_net); store[cost]=(legs,eqs_net,legs_tr)
+        aug=np.prod(1+(eqs_net[:,1:]/eqs_net[:,:-1]-1)[:,idx],axis=1)
+        print(f"COMBO1010 eq3net cost={cost:.3%} term_med={np.median(eqs_net[:,-1]):.4f} mdd_med={stats([mdd(e) for e in eqs_net])[0]:.4f} turn_mean={np.mean(turns_all):.4f} n_rebal_per_seed={len(turns_all)//30} aug_factor_med={np.median(aug):.4f} aug_p10={np.percentile(aug,10):.4f} aug_p90={np.percentile(aug,90):.4f}")
+        if cost==0.005:
+            summarize("eq3net cost=0.500%",eqs_net,dates,ret_yrs,ew_w)
+            for leg in ("cold","w4","panic"): summarize(f"{leg} cost=0.500%",legs[leg],dates,ret_yrs,ew_w)
+    cost=0.005; legs,eqs_net,legs_tr=store[cost]
+    def aug_factor(eq): return float(np.prod(1+(eq[1:]/eq[:-1]-1)[idx]))
+    w4_aug_seeds=np.array([aug_factor(e) for e in legs["w4"]])
+    w4_aug=float(np.median(w4_aug_seeds))
+    cold_aug=float(np.median([aug_factor(e) for e in legs["cold"]]))
+    panic_aug=aug_factor(legs["panic"][0])
+    combo_aug=float(np.median([aug_factor(e) for e in eqs_net]))
+    ew_aug=aug_factor(ew)
+    assert abs(w4_aug-1.0621)<5e-5, w4_aug
+    assert abs(combo_aug-1.0894)<5e-5 and abs(panic_aug-1.1612)<5e-5 and abs(cold_aug-1.0591)<5e-5
+    rep=int(np.argmin(np.abs(w4_aug_seeds-w4_aug)))
+    print(f"ASSERT1010 aug2026 w4_factor_med={w4_aug:.4f} expected981=1.0621 w4_p10={np.percentile(w4_aug_seeds,10):.4f} w4_p90={np.percentile(w4_aug_seeds,90):.4f} w4_mean={np.mean(w4_aug_seeds):.4f} w4_min={w4_aug_seeds.min():.4f} w4_max={w4_aug_seeds.max():.4f} seeds_gt1={int((w4_aug_seeds>1).sum())}/30 combo_med={combo_aug:.4f} cold_med={cold_aug:.4f} panic={panic_aug:.4f} ew={ew_aug:.4f} w4_combo_contrib_approx={(w4_aug-1)/3:.4f} rep_seed={rep} rep_aug={w4_aug_seeds[rep]:.4f}")
+    # per-seed W4 Aug overlap rows (981 trade_value口径)
+    seed_rows={}
+    for sd in range(30):
+        leg_eq0=float(legs["w4"][sd,idx[0]]); leg_eq1=float(legs["w4"][sd,idx[-1]+1])
+        assert abs(leg_eq1/leg_eq0-w4_aug_seeds[sd])<1e-12
+        ov=[tr for tr in legs_tr["w4"][sd] if tr[0]<=m_end and tr[1]>=m_start]
+        ov.sort(key=lambda tr:tr[0])
+        rows=[]
+        for tr in ov:
+            en,x,i,gross,capb,f,px=tr
+            base=capb*(1+f*(p.Cf[prior,i]/px-1)) if en<m_start else capb
+            endv=capb*(1+f*(gross-cost)) if x<=m_end else capb*(1+f*(p.Cf[m_end,i]/px-1))
+            rows.append(dict(sd=sd,ent=en,exit=x,i=int(i),gross=float(gross),capb=float(capb),
+                             f=float(f),px=float(px),base=float(base),endv=float(endv),
+                             contrib=float((endv-base)/leg_eq0),aug_seg=float(endv/base-1),
+                             net=float(gross-cost),leg_eq0=leg_eq0,
+                             left=bool(m_start<=en<=m_end and gross<=-0.05),
+                             kind=("carried_in+exited_aug" if en<m_start and x<=m_end else
+                                   "carried_in+carried_out" if en<m_start else
+                                   "entered_aug+exited_aug" if x<=m_end else "entered_aug+carried_out")))
+        assert abs(sum(r['contrib'] for r in rows)-(w4_aug_seeds[sd]-1))<1e-9
+        seed_rows[sd]=rows
+    def med_of(fn): return float(np.median([fn(seed_rows[sd]) for sd in range(30)]))
+    ov_med=med_of(len); pos_med=med_of(lambda rs: sum(r['contrib']>0 for r in rs))
+    neg_med=med_of(lambda rs: sum(r['contrib']<0 for r in rs))
+    zero_med=med_of(lambda rs: sum(r['contrib']==0 for r in rs))
+    assert ov_med==8 and pos_med==4 and neg_med==3, (ov_med,pos_med,neg_med)
+    print(f"W4_1010 overlap_med={ov_med:.1f} overlap_dist={dict(collections.Counter(len(seed_rows[sd]) for sd in range(30)))} entered_aug_med={med_of(lambda rs: sum(m_start<=r['ent']<=m_end for r in rs)):.1f} exited_aug_med={med_of(lambda rs: sum(m_start<=r['exit']<=m_end for r in rs)):.1f} carried_in_med={med_of(lambda rs: sum(r['ent']<m_start for r in rs)):.1f} carried_out_med={med_of(lambda rs: sum(r['exit']>m_end for r in rs)):.1f} pos_med={pos_med:.1f} neg_med={neg_med:.1f} zero_med={zero_med:.1f} sum_pos_med={med_of(lambda rs: sum(r['contrib'] for r in rs if r['contrib']>0)):.4f} sum_neg_med={med_of(lambda rs: sum(r['contrib'] for r in rs if r['contrib']<0)):.4f} sum_pos_mean={np.mean([sum(r['contrib'] for r in seed_rows[sd] if r['contrib']>0) for sd in range(30)]):.4f} sum_neg_mean={np.mean([sum(r['contrib'] for r in seed_rows[sd] if r['contrib']<0) for sd in range(30)]):.4f} best_med={med_of(lambda rs: max(r['contrib'] for r in rs)):.4f} worst_med={med_of(lambda rs: min(r['contrib'] for r in rs)):.4f}")
+    dist=collections.Counter((sum(r['contrib']>0 for r in seed_rows[sd]),sum(r['contrib']<0 for r in seed_rows[sd]),sum(r['contrib']==0 for r in seed_rows[sd])) for sd in range(30))
+    allrows=[r for sd in range(30) for r in seed_rows[sd]]
+    print("POSNEG1010 per_seed_pos_neg_zero_dist="+" ".join(f"{k[0]}pos/{k[1]}neg/{k[2]}zero:{v}seeds" for k,v in sorted(dist.items()))
+          +f" pooled{len(allrows)} pos={sum(r['contrib']>0 for r in allrows)} neg={sum(r['contrib']<0 for r in allrows)} zero={sum(r['contrib']==0 for r in allrows)}")
+    # kind split pooled
+    for kind in sorted(set(r['kind'] for r in allrows)):
+        ks=[r for r in allrows if r['kind']==kind]
+        print(f"KIND1010 {kind} pooled_n={len(ks)} per_seed_n_mean={len(ks)/30:.4f} per_seed_n_dist={dict(collections.Counter(sum(r['kind']==kind for r in seed_rows[sd]) for sd in range(30)))} pos={sum(r['contrib']>0 for r in ks)} neg={sum(r['contrib']<0 for r in ks)} zero={sum(r['contrib']==0 for r in ks)} contrib_sum_per_seed_mean={sum(r['contrib'] for r in ks)/30:.4f} contrib_med={np.median([r['contrib'] for r in ks]):.4f}")
+    # entry cohorts pooled (seed-trades, not independent)
+    for en in sorted(set(r['ent'] for r in allrows)):
+        ks=[r for r in allrows if r['ent']==en]
+        syms=collections.Counter(p.syms[r['i']] for r in ks)
+        print(f"COHORT1010 entry={p.days[en]} pooled_n={len(ks)} seeds_entering={len(set(r['sd'] for r in ks))} exits={dict(collections.Counter(p.days[r['exit']] for r in ks))} pos={sum(r['contrib']>0 for r in ks)} neg={sum(r['contrib']<0 for r in ks)} zero={sum(r['contrib']==0 for r in ks)} left_n={sum(r['left'] for r in ks)} contrib_med={np.median([r['contrib'] for r in ks]):.4f} contrib_mean={np.mean([r['contrib'] for r in ks]):.4f} contrib_sum_per_seed_mean={sum(r['contrib'] for r in ks)/30:.4f} full_net_med={np.median([r['net'] for r in ks]):.4f} distinct_syms={len(syms)} syms={dict(syms)}")
+    # distinct picked trades pooled
+    groups={}
+    for r in allrows: groups.setdefault((r['ent'],r['exit'],r['i']),[]).append(r)
+    print(f"PICK1010 distinct_picked_overlap_trades={len(groups)} pooled_seed_trades={len(allrows)}")
+    for (en,x,i),ks in sorted(groups.items()):
+        r0=ks[0]
+        print(f"PICK1010 entry={p.days[en]} exit={p.days[x]} sym={p.syms[i]} kind={r0['kind']} left={int(r0['left'])} picked_seeds={len(ks)}/30 prevclose={p.Cf[en-1,i]:.4f} open_px={r0['px']:.4f} open_ratio={r0['px']/p.Cf[en-1,i]:.4f} rp60_prev={p.rp60[en-1,i]:.4f} f={r0['f']:.4f} full_gross={r0['gross']:.4f} full_net05={r0['net']:.4f} aug_seg_med={np.median([r['aug_seg'] for r in ks]):.4f} contrib_leg_med={np.median([r['contrib'] for r in ks]):.4f} contrib_leg_mean={np.mean([r['contrib'] for r in ks]):.4f} contrib_leg_min={min(r['contrib'] for r in ks):.4f} contrib_leg_max={max(r['contrib'] for r in ks):.4f} contrib_sum_over_seeds={sum(r['contrib'] for r in ks):.4f}")
+    # event layer 15 signals + picked classification
+    evs=[]
+    for en in sorted(by):
+        if p.days[en][:7]!=mo: continue
+        for (i,op,x) in by[en]:
+            px=float(p.O[en,i]); sh=int(10100//(px*100))*100; f=sh*px/10100 if sh>0 else 0.0
+            evs.append(dict(en=en,i=i,sym=p.syms[i],op=op,x=x,px=px,
+                            gross=float(p.Cf[x,i]/px-1),f=float(f)))
+    left=[e for e in evs if e['gross']<=-0.05]; non=[e for e in evs if e['gross']>-0.05]
+    assert len(evs)==15 and len(left)==7 and len(non)==8, (len(evs),len(left))
+    def logsum(es): return float(np.sum(np.log1p(np.array([e['f'] for e in es])*(np.array([e['gross'] for e in es])-0.005)))) if es else 0.0
+    for name,es in (("all15",evs),("left7",left),("nonleft8",non)):
+        print(f"EVENT1010 w4_aug {name} n={len(es)} gross_med={np.median([e['gross'] for e in es]):.4f} gross_mean={np.mean([e['gross'] for e in es]):.4f} logsum_net05={logsum(es):.4f} f0_n={sum(e['f']==0 for e in es)} ever_picked={sum(any(tr[0]==e['en'] and tr[2]==e['i'] for sd in range(30) for tr in legs_tr['w4'][sd]) for e in es)} total_picks_across_seeds={sum(1 for e in es for sd in range(30) for tr in legs_tr['w4'][sd] if tr[0]==e['en'] and tr[2]==e['i'])}")
+    sig_days=sorted(set(e['en'] for e in evs))
+    print(f"SIGNAL1010 aug_signal_days={len(sig_days)} signals={len(evs)} per_day="+" ".join(f"{p.days[en]}:{sum(e['en']==en for e in evs)}" for en in sig_days))
+    for e in sorted(evs,key=lambda e:(e['en'],e['sym'])):
+        cls=collections.Counter()
+        for sd in range(30):
+            trs=legs_tr['w4'][sd]
+            if any(tr[0]==e['en'] and tr[2]==e['i'] for tr in trs): cls['picked']+=1
+            elif any(tr[0]==e['en'] for tr in trs): cls['other_same_day']+=1
+            elif any(tr[0]<e['en']<=tr[1] for tr in trs): cls['blocked_holding_or_exitday']+=1
+            else: cls['other_unclassified']+=1
+        assert sum(cls.values())==30
+        ks=[r for r in allrows if r['ent']==e['en'] and r['i']==e['i']]
+        print(f"EV1010 entry={p.days[e['en']]} exit={p.days[e['x']]} sym={e['sym']} left={int(e['gross']<=-0.05)} gross={e['gross']:.4f} f={e['f']:.4f} open_ratio={e['op']:.4f} rp60_prev={p.rp60[e['en']-1,e['i']]:.4f} picked={cls['picked']}/30 other_same_day={cls['other_same_day']} blocked_holding_or_exitday={cls['blocked_holding_or_exitday']} other_unclassified={cls['other_unclassified']} contrib_leg_med_if_picked={np.median([r['contrib'] for r in ks]) if ks else float('nan'):.4f} contrib_sum_over_seeds={sum(r['contrib'] for r in ks):.4f}")
+    # per-seed left vs nonleft-Aug vs carried split
+    def grp_stats(name,fn):
+        ns=np.array([sum(fn(r) for r in seed_rows[sd]) for sd in range(30)],float)
+        cs=np.array([sum(r['contrib'] for r in seed_rows[sd] if fn(r)) for sd in range(30)])
+        print(f"LEFT1010 {name} n_med={np.median(ns):.4f} n_mean={np.mean(ns):.4f} n_p10={np.percentile(ns,10):.4f} n_p90={np.percentile(ns,90):.4f} n_min={ns.min():.4f} n_max={ns.max():.4f} total_picks={int(ns.sum())} contrib_med={np.median(cs):.4f} contrib_mean={np.mean(cs):.4f} contrib_p10={np.percentile(cs,10):.4f} contrib_p90={np.percentile(cs,90):.4f} contrib_min={cs.min():.4f} contrib_max={cs.max():.4f} combo_approx_med={np.median(cs)/3:.4f}")
+        return ns,cs
+    nleft,cleft=grp_stats("left_aug_entry_gross_le_-0.05",lambda r:r['left'])
+    grp_stats("left_effective_f_gt0",lambda r:r['left'] and r['f']>0)
+    grp_stats("nonleft_aug_entry",lambda r:m_start<=r['ent']<=m_end and not r['left'])
+    grp_stats("carried_in_jul_entry",lambda r:r['ent']<m_start)
+    grp_stats("other_nonleft_plus_carried",lambda r:not r['left'])
+    neg_sums=np.array([sum(r['contrib'] for r in seed_rows[sd] if r['contrib']<0) for sd in range(30)])
+    print(f"LEFT1010 left_share_of_neg_contrib_med={np.median(cleft/neg_sums):.4f} seeds_picking_left={int((nleft>0).sum())}/30 seeds_picking_ge2left={int((nleft>=2).sum())}/30 total_left_picks={int(nleft.sum())} left_ever_picked_distinct={sum(1 for e in left if any(tr[0]==e['en'] and tr[2]==e['i'] for sd in range(30) for tr in legs_tr['w4'][sd]))}/7 nonleft_ever_picked_distinct={sum(1 for e in non if any(tr[0]==e['en'] and tr[2]==e['i'] for sd in range(30) for tr in legs_tr['w4'][sd]))}/8")
+    assert abs(np.median(cleft)-(-0.1736))<5e-5 and np.median(nleft)==3
+    # representative seed逐笔
+    rows=seed_rows[rep]; leg_eq0=rows[0]['leg_eq0']
+    print(f"REP1010 seed={rep} aug_factor={w4_aug_seeds[rep]:.4f} median={w4_aug:.4f} prior_close_eq={leg_eq0:.4f} aug31_eq={float(legs['w4'][rep,idx[-1]+1]):.4f} overlap={len(rows)} pos={sum(r['contrib']>0 for r in rows)} neg={sum(r['contrib']<0 for r in rows)} zero={sum(r['contrib']==0 for r in rows)} left_n={sum(r['left'] for r in rows)} sum_contrib={sum(r['contrib'] for r in rows):.4f} sum_pos={sum(r['contrib'] for r in rows if r['contrib']>0):.4f} sum_neg={sum(r['contrib'] for r in rows if r['contrib']<0):.4f} sum_left={sum(r['contrib'] for r in rows if r['left']):.4f}")
+    for r in rows:
+        print(f"WTR1010 seed={rep} sym={p.syms[r['i']]} kind={r['kind']} left={int(r['left'])} entry={p.days[r['ent']]} exit={p.days[r['exit']]} hold_td={r['exit']-r['ent']} prevclose={p.Cf[r['ent']-1,r['i']]:.4f} open_px={r['px']:.4f} open_ratio={r['px']/p.Cf[r['ent']-1,r['i']]:.4f} rp60_prev={p.rp60[r['ent']-1,r['i']]:.4f} f={r['f']:.4f} capb_legunits={r['capb']:.4f} base_value={r['base']:.4f} base_wt_prior_eq={r['base']/leg_eq0:.4f} end_value={r['endv']:.4f} full_gross={r['gross']:.4f} full_net05={r['net']:.4f} aug_seg_net_or_mtm={r['aug_seg']:.4f} aug_mtm_contrib_leg={r['contrib']:.4f} aug_combo_contrib_approx_1over3={r['contrib']/3:.4f} share_of_rep_aug_gain={r['contrib']/(w4_aug_seeds[rep]-1):.4f}")
+    srt=sorted(rows,key=lambda r:-r['contrib'])
+    print("RANK1010 "+" ".join(f"{k+1}:{p.syms[r['i']]}@{p.days[r['ent']]}={r['contrib']:.4f}/share{r['contrib']/(w4_aug_seeds[rep]-1):.4f}" for k,r in enumerate(srt))
+          +f" top1_share={srt[0]['contrib']/(w4_aug_seeds[rep]-1):.4f} top2_share={sum(r['contrib'] for r in srt[:2])/(w4_aug_seeds[rep]-1):.4f} worst_share={srt[-1]['contrib']/(w4_aug_seeds[rep]-1):.4f}")
+    # occupancy Aug close (held if ent<=t<exit), rep + across seeds
+    occ=np.array([[sum(1 for r in seed_rows[sd] if r['ent']<=t<r['exit']) for t in range(m_start,m_end+1)] for sd in range(30)])
+    print(f"OCC1010 aug_days={m_end-m_start+1} held_close_days_per_seed_dist={dict(collections.Counter(int(x) for x in occ.sum(axis=1)))} idle_close_days_med={float(np.median((1-occ).sum(axis=1))):.1f} rep_daily_held={list(occ[rep])} med_across_seeds_daily={[float(x) for x in np.median(occ,axis=0)]}")
+    # cold/panic contrast (981口径, as 985/990)
+    def trade_value(leg,tr,t,at_exit=False):
+        en,x,i,r=tr[0],tr[1],tr[2],tr[3]
+        if leg=="cold": return tr[4]*(1+r-cost) if at_exit else tr[4]*p.P[t,i]/p.P[en,i]
+        if leg=="panic": return tr[4]*(1+r-cost) if at_exit else tr[4]*p.Cf[t,i]/p.Cf[en,i]
+        capb,f,px=tr[4],tr[5],tr[6]
+        return capb*(1+f*(r-cost)) if at_exit else capb*(1+f*(p.Cf[t,i]/px-1))
+    for leg in ("cold","w4","panic"):
+        nseeds=30 if leg in ("cold","w4") else 1; rows2=[]
+        for sd in range(nseeds):
+            trs=legs_tr[leg][sd]; ov2=[tr for tr in trs if tr[0]<=m_end and tr[1]>=m_start]
+            eq0l=float(legs[leg][sd,idx[0]]); eq1l=float(legs[leg][sd,idx[-1]+1]); pnls=[]
+            for tr in ov2:
+                base=trade_value(leg,tr,prior) if tr[0]<m_start else tr[4]
+                endv=trade_value(leg,tr,tr[1],True) if tr[1]<=m_end else trade_value(leg,tr,m_end)
+                pnls.append((endv-base)/eq0l)
+            assert abs(sum(pnls)-(eq1l/eq0l-1))<1e-9
+            rows2.append(dict(nov=len(ov2),nent=sum(m_start<=tr[0]<=m_end for tr in trs),
+                nexit=sum(m_start<=tr[1]<=m_end for tr in trs),npos=sum(v>0 for v in pnls),
+                nneg=sum(v<0 for v in pnls),nzero=sum(v==0 for v in pnls),
+                sumpos=sum(v for v in pnls if v>0),sumneg=sum(v for v in pnls if v<0),
+                best=max(pnls) if pnls else 0.0,worst=min(pnls) if pnls else 0.0))
+        def med(k): return float(np.median([r[k] for r in rows2]))
+        def pc(k,q): return float(np.percentile([r[k] for r in rows2],q))
+        print(f"TRADE1010 {mo} {leg} nseeds={nseeds} overlap_med={med('nov'):.1f} overlap_p10={pc('nov',10):.1f} overlap_p90={pc('nov',90):.1f} entered_med={med('nent'):.1f} exited_med={med('nexit'):.1f} pos_med={med('npos'):.1f} neg_med={med('nneg'):.1f} zero_med={med('nzero'):.1f} sum_pos_legcontrib_med={med('sumpos'):.4f} sum_neg_legcontrib_med={med('sumneg'):.4f} best_legcontrib_med={med('best'):.4f} worst_legcontrib_med={med('worst'):.4f}")
+
+    # ---- 1010 focus: concentration of 2026-08-05 + 2026-08-26 cohorts in positive contribution, seed dispersion ----
+    en_a=p.di["2026-08-05"]; en_b=p.di["2026-08-26"]
+    def c_of(sd,en):
+        ks=[r for r in seed_rows[sd] if r['ent']==en]
+        assert len(ks)==1, (sd,p.days[en],len(ks))
+        return ks[0]['contrib']
+    ca=np.array([c_of(sd,en_a) for sd in range(30)])
+    cb=np.array([c_of(sd,en_b) for sd in range(30)])
+    c2=ca+cb
+    assert abs(ca.mean()-0.1817)<5e-5 and abs(cb.mean()-0.0638)<5e-5
+    assert (ca>0).all() and (cb>0).all()
+    pos_sums=np.array([sum(r['contrib'] for r in seed_rows[sd] if r['contrib']>0) for sd in range(30)])
+    neg_sums=np.array([sum(r['contrib'] for r in seed_rows[sd] if r['contrib']<0) for sd in range(30)])
+    net_gain=w4_aug_seeds-1
+    assert np.max(np.abs(pos_sums+neg_sums-net_gain))<1e-9
+    def dist(name,x):
+        print(f"DIST1010 {name} mean={x.mean():.4f} med={np.median(x):.4f} sd_pop={x.std():.4f} sd_samp={x.std(ddof=1):.4f} cv_pop={x.std()/x.mean() if x.mean()!=0 else float('nan'):.4f} p10={np.percentile(x,10):.4f} p25={np.percentile(x,25):.4f} p75={np.percentile(x,75):.4f} p90={np.percentile(x,90):.4f} iqr={np.percentile(x,75)-np.percentile(x,25):.4f} min={x.min():.4f} max={x.max():.4f} range={x.max()-x.min():.4f} distinct_4dp={len(set(np.round(x,4)))}")
+    dist("c0805",ca); dist("c0826",cb); dist("c_two_sum",c2)
+    dist("pos_sum_all8",pos_sums); dist("neg_sum_all8",neg_sums); dist("net_gain",net_gain)
+    dist("share_0805_of_pos",ca/pos_sums); dist("share_0826_of_pos",cb/pos_sums)
+    dist("share_two_of_pos",c2/pos_sums); dist("share_rest_pos_of_pos",(pos_sums-c2)/pos_sums)
+    dist("rest_pos_sum",pos_sums-c2); dist("rest_net_ex_two",net_gain-c2)
+    print(f"CORR1010 corr_c0805_c0826={np.corrcoef(ca,cb)[0,1]:.4f} corr_c_two_pos_sum={np.corrcoef(c2,pos_sums)[0,1]:.4f} corr_share_two_net_gain={np.corrcoef(c2/pos_sums,net_gain)[0,1]:.4f} corr_c_two_net_gain={np.corrcoef(c2,net_gain)[0,1]:.4f}")
+    # cohort-level: net mean vs positive-part per-seed mean (pos part counts only contrib>0 seed-trades in cohort, /30)
+    cohort_rows=[]
+    for en in sorted(set(r['ent'] for r in allrows)):
+        ks=[r for r in allrows if r['ent']==en]
+        net_mean=sum(r['contrib'] for r in ks)/30
+        pos_part=sum(r['contrib'] for r in ks if r['contrib']>0)/30
+        neg_part=sum(r['contrib'] for r in ks if r['contrib']<0)/30
+        cohort_rows.append((p.days[en],net_mean,pos_part,neg_part,len(ks),sum(r['contrib']>0 for r in ks)))
+        print(f"COHORTPOS1010 entry={p.days[en]} pooled_n={len(ks)} pos_n={sum(r['contrib']>0 for r in ks)} neg_n={sum(r['contrib']<0 for r in ks)} zero_n={sum(r['contrib']==0 for r in ks)} net_mean_per_seed={net_mean:.4f} pos_part_per_seed_mean={pos_part:.4f} neg_part_per_seed_mean={neg_part:.4f}")
+    tot_pos_part=sum(r[2] for r in cohort_rows)
+    tot_pos_cohort_net=sum(r[1] for r in cohort_rows if r[1]>0)
+    two_pos_part=sum(r[2] for r in cohort_rows if r[0] in ("2026-08-05","2026-08-26"))
+    two_net=sum(r[1] for r in cohort_rows if r[0] in ("2026-08-05","2026-08-26"))
+    assert abs(tot_pos_part-pos_sums.mean())<1e-9
+    assert abs(two_pos_part-c2.mean())<1e-9 and abs(two_net-c2.mean())<1e-9
+    print(f"CONC1010 pos_part_total_per_seed_mean={tot_pos_part:.4f} two_pos_part_mean={two_pos_part:.4f} share_two_of_pos_part_meanlevel={two_pos_part/tot_pos_part:.4f} share_0805_of_pos_part={ca.mean()/tot_pos_part:.4f} share_0826_of_pos_part={cb.mean()/tot_pos_part:.4f} rest_pos_part_mean={tot_pos_part-two_pos_part:.4f} share_rest_pos={1-two_pos_part/tot_pos_part:.4f} pos_cohort_net_total={tot_pos_cohort_net:.4f} two_net_mean={two_net:.4f} share_two_of_pos_cohort_net={two_net/tot_pos_cohort_net:.4f} net_gain_mean={net_gain.mean():.4f} two_over_net_gain_mean={two_net/net_gain.mean():.4f} neg_sum_mean={neg_sums.mean():.4f}")
+    # HHI across cohorts on positive-part shares (mean level) and per-seed across positive trades
+    shares_pospart=np.array([r[2]/tot_pos_part for r in cohort_rows])
+    hhi_cohort=float((shares_pospart**2).sum())
+    shares_netpos=np.array([max(r[1],0)/tot_pos_cohort_net for r in cohort_rows])
+    hhi_net=float((shares_netpos**2).sum())
+    hhi_seed=[]
+    for sd in range(30):
+        ps=np.array([r['contrib'] for r in seed_rows[sd] if r['contrib']>0])
+        hhi_seed.append(float(((ps/ps.sum())**2).sum()))
+    hhi_seed=np.array(hhi_seed)
+    print(f"HHI1010 cohort_pos_part_hhi={hhi_cohort:.4f} eff_n_cohort_pos_part={1/hhi_cohort:.4f} cohort_pos_net_hhi={hhi_net:.4f} eff_n_cohort_pos_net={1/hhi_net:.4f} per_seed_pos_trade_hhi_med={np.median(hhi_seed):.4f} per_seed_pos_trade_hhi_mean={hhi_seed.mean():.4f} per_seed_hhi_p10={np.percentile(hhi_seed,10):.4f} per_seed_hhi_p90={np.percentile(hhi_seed,90):.4f} per_seed_hhi_min={hhi_seed.min():.4f} per_seed_hhi_max={hhi_seed.max():.4f} eff_n_pos_trades_med={np.median(1/hhi_seed):.4f}")
+    for d,nm,pp,np_,n,pn in sorted(cohort_rows,key=lambda r:-r[2]):
+        print(f"POSRANK1010 entry={d} pos_part={pp:.4f} share_of_pos_part={pp/tot_pos_part:.4f} net_mean={nm:.4f} neg_part={np_:.4f} pooled_n={n} pos_n={pn}")
+    # symbol split inside two cohorts (queue-mean parts, 1000/1005口径)
+    for (en,x,i),ks in sorted([kv for kv in groups.items() if kv[0][0] in (en_a,en_b)]):
+        part=sum(r['contrib'] for r in ks)/30
+        print(f"SYM1010 entry={p.days[en]} sym={p.syms[i]} picked={len(ks)}/30 contrib_med={np.median([r['contrib'] for r in ks]):.4f} contrib_mean_picked={np.mean([r['contrib'] for r in ks]):.4f} queue_mean_part={part:.4f} share_of_pos_part_total={part/tot_pos_part:.4f} share_of_two={part/two_pos_part:.4f}")
+    # per-seed rows + share bands
+    sh2=c2/pos_sums
+    for sd in range(30):
+        sym_a=[r for r in seed_rows[sd] if r['ent']==en_a][0]
+        print(f"SEED1010 seed={sd} sym0805={p.syms[sym_a['i']]} c0805={ca[sd]:.4f} c0826={cb[sd]:.4f} c_two={c2[sd]:.4f} pos_sum={pos_sums[sd]:.4f} neg_sum={neg_sums[sd]:.4f} net_gain={net_gain[sd]:.4f} share_two_of_pos={sh2[sd]:.4f} share_0805_of_pos={ca[sd]/pos_sums[sd]:.4f} share_0826_of_pos={cb[sd]/pos_sums[sd]:.4f} rest_pos={pos_sums[sd]-c2[sd]:.4f} hhi_pos={hhi_seed[sd]:.4f}")
+    print(f"BAND1010 share_two_of_pos gt0.90={int((sh2>0.90).sum())}/30 gt0.85={int((sh2>0.85).sum())}/30 gt0.80={int((sh2>0.80).sum())}/30 lt0.75={int((sh2<0.75).sum())}/30 min_seed={int(np.argmin(sh2))} max_seed={int(np.argmax(sh2))} c_two_min_seed={int(np.argmin(c2))} c_two_max_seed={int(np.argmax(c2))} seeds_net_gain_le0={int((net_gain<=0).sum())}/30 seeds_two_gt_net_gain={int((c2>net_gain).sum())}/30 seeds_rest_net_neg={int(((net_gain-c2)<0).sum())}/30")
+    # bimodality of c0805 by picked symbol
+    for (en,x,i),ks in sorted([kv for kv in groups.items() if kv[0][0]==en_a]):
+        cs=np.array([r['contrib'] for r in ks])
+        print(f"BIMODAL1010 sym={p.syms[i]} n={len(ks)} c0805_med={np.median(cs):.4f} mean={cs.mean():.4f} sd_pop={cs.std():.4f} min={cs.min():.4f} max={cs.max():.4f} range={cs.max()-cs.min():.4f}")
+    print(f"EX1010 ex_two_factor_arith_med={np.median(1+net_gain-c2):.4f} ex_two_factor_arith_mean={np.mean(1+net_gain-c2):.4f} ex_two_seeds_gt1={int(((1+net_gain-c2)>1).sum())}/30 combo_approx_two_mean={c2.mean()/3:.4f} combo_approx_0805_mean={ca.mean()/3:.4f} combo_approx_0826_mean={cb.mean()/3:.4f}")
+    en_c=p.di["2026-08-24"]
+    in24=np.array([any(r['ent']==en_c for r in seed_rows[sd]) for sd in range(30)])
+    assert in24.sum()==13
+    for name,mask in (("entered_0824",in24),("not_entered_0824",~in24)):
+        print(f"GROUP1010 {name} n_seeds={int(mask.sum())} share_two_of_pos_med={np.median(sh2[mask]):.4f} share_two_of_pos_mean={sh2[mask].mean():.4f} share_two_min={sh2[mask].min():.4f} share_two_max={sh2[mask].max():.4f} rest_pos_med={np.median((pos_sums-c2)[mask]):.4f} rest_pos_mean={(pos_sums-c2)[mask].mean():.4f} c_two_med={np.median(c2[mask]):.4f} net_gain_med={np.median(net_gain[mask]):.4f} seeds_share_gt090={int((sh2[mask]>0.90).sum())}/{int(mask.sum())}")
+    print("TRIALS1010 trials=1; descriptive Aug2026 W4-leg concentration of 2026-08-05+2026-08-26 cohorts in positive contribution and cross-seed dispersion only, 0 new parameters, 0 search, no filter/rule; engine 981/959/964 inherited 945/949/955, queue口径 995/1000/1005, left definition 977/981, panel 942 ext; hist ~15000 param sets selection bias unchanged")
+    print("NOTE1010 positive contribution has two declared levels: (i) mean level pos_part = per-seed mean of sum of contrib>0 seed-trades (cohort pos_part counts only positive seed-trades in that cohort /30, so a net-negative cohort can still have pos_part>0; distinct from positive cohort net-mean total, both printed); (ii) per-seed share = (c0805+c0826)/that seed pos_sum, distribution over 30 seeds (seeds not independent, same signals/prices, differ by same-day pick and cap path); c0805/c0826 both >0 for 30/30 seeds so their pos_part equals net mean; HHI=sum of squared shares, eff_n=1/HHI, descriptive only; ex-two arithmetic assumes zero return and no replacement trade, not tradable; share of net gain not used per-seed because 9/30 seeds net_gain<=0 (see BAND1010) making ratio sign-unstable, mean-level two/net_gain_mean printed only; combo 1/3 approx ignores drift/rebalance; medians not additive; pooled seed-trades not independent; carried-in base 07-31 MTM, carried-out Aug MTM excludes exit cost/Sep move; 2026-12-09..11 isST placeholder unverified (942, does not affect Aug, affects full-window P2); dividend adjustment unverified; slippage/auction fill beyond fixed cost unverified; delisted final-crash completeness unverified. Paper only, no orders.")
+    print("DONE1010")
+
+if __name__=="__main__":
+    main()
