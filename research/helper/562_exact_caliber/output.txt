@@ -1,0 +1,18 @@
+CONSISTENCY all asserts PASS (220+9=229, 229+5=234, overlaps闭合, 566=375+189+2)
+SET adj220 ⊂ raw229 = preclose剔首行229 ⊂ preclose原234; adj独有0 raw独有(vs pre)0
+DIFF raw-adj = +9信号 (+4.09%), 信号日 169->174 (+5)
+DIFF pre_ex-raw = 0信号 (逐个相同,557); pre原-raw = +5 全为上市首日误报
+FUNNEL lu_prev: adj=90574 raw=96867 pre=97329 raw-adj=+6293 pre-raw=+462
+FUNNEL no_lu_prev2: adj=67927 raw=71429 pre=71652 raw-adj=+3502 pre-raw=+223
+FUNNEL main_valid: adj=54278 raw=56718 pre=56949 raw-adj=+2440 pre-raw=+231
+FUNNEL rp60: adj=11971 raw=12597 pre=12727 raw-adj=+626 pre-raw=+130
+FUNNEL signals: adj=220 raw=229 pre=234 raw-adj=+9 pre-raw=+5
+CELLS 涨停触发格 adj=94137 raw=100706 pre=101206 raw-adj=+6569 pre-raw=+500 (净; 独有格 pre566/raw66 见557)
+JUDGE50 示意: 历史信号率 raw/adj=1.0409; 满50笔期望多收约 2.05 笔 (按历史比例折算, 前瞻实际数未核实)
+JUDGE50 均值敏感度公式: 全样本 mean229-mean220 = (9/229)*(mean9-mean220); 9笔收益未核实(557无新回测), 方向/量级不可断言
+  若 mean9-mean220=+1% (假设值) 则全样本均值移 +0.0393%; 442维持线净均值>=+0.40%(559)
+  若 mean9-mean220=+2% (假设值) 则全样本均值移 +0.0786%; 442维持线净均值>=+0.40%(559)
+  若 mean9-mean220=+5% (假设值) 则全样本均值移 +0.1965%; 442维持线净均值>=+0.40%(559)
+FREQ 历史信号/年(1430交易日≈5.9年折算, 描述性): adj=37.2 raw=38.8 (242日/年为折算假设, 未核实)
+LEDGER 559: 220/220校验 derived220 official恒空 判别自测带/不带derived一致 -> adj口径台账可直接续用
+VERDICT 定版建议: 442判别期维持adj220冻结口径(不需新预注册); raw229/preclose229任一替换均属新口径须另立预注册并行影子记账、独立满50、不得混计; 若另立选preclose剔首行229(与raw历史同集但除权参考价正确), 不选raw定版; 官方涨停价到手同理另立
