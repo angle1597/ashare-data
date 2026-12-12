@@ -1,0 +1,10 @@
+FIELD_COUNT sections=7 weekly_fields=84 weekly13=13 judge20=20 row_fields=20 schema=v3
+EXAMPLE W4 candidates_new=0 candidates_cum=3 due=2 closed_week=2 closed_cum=3 net05_mean_week=-13.48% net05_sum_week=-26.96% net05_mean_cum=-8.16% net05_sum_cum=-24.48% pending_entry=0 pending_exit=0 count_for_judge=0
+EXAMPLE COLD62 candidates_new=2 candidates_cum=4 due=0 closed_week=0 closed_cum=0 net05_mean_week=未核实 net05_sum_week=未核实 net05_mean_cum=未核实 net05_sum_cum=未核实 pending_entry=2 pending_exit=2 count_for_judge=0
+TEST field_completeness PASS sections=7 fields=84 missing=0 weekly13_judge20_verbatim=1
+TEST align_469 PASS nav_fields_in_weekly13=1 judge_fields_in_judge20=1 row_fields_subset_trades67=1
+TEST count_for_judge PASS rows=7 all_0=1 cold62_arm_blank_event=1 w4_a95_event=1 judge_n=0
+TEST net05_recompute PASS closed=3 net05=gross-0.005 cum_mean=-8.16% cum_sum=-24.48% pending_unverified=4
+TEST gate_state PASS cold_gate_closed_listed0=1 cold_gate_open_listed2=1 w4_inband_week=0 pre_candidates_week=17
+TEST no_buy_instruction PASS banned_hits=0 paper_only=1 no_orders=1
+ALL_TESTS PASS example_week=2026-W50 rows=7 paper_only=1 no_orders=1
