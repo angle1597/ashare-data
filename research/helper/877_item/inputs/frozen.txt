@@ -1,0 +1,40 @@
+{
+  "frozen_at": "2026-12-12",
+  "train_window_claimed": "2021-01..2025-06",
+  "honesty": "rules were selected with full 2021-2026 sample knowledge; freeze is prospective only, replay/pre2021 are pseudo-OOS not true OOS",
+  "cost_roundtrip": 0.005,
+  "cost_sensitivity": [
+    0.0025,
+    0.01
+  ],
+  "universe": "main board 600/601/603/605/000/001/002/003, point-in-time isST, price>=3, delisted kept in panel (coverage unverified for 2018-20)",
+  "cold_A": {
+    "source": "62/522",
+    "elig": "traded,nhist>=120,Cf>=3,~isST,bad60==0",
+    "mask": "pct(r20)>0.6 & pct(off60)<=0.2 & pct(amt20)<=0.2",
+    "gate": "main EW level>MA20 on signal day",
+    "entry": "signal t-1 close -> buy t close, skip sealed limit-up/suspended",
+    "slots": 8,
+    "pick": "random among candidates, seeds 0-29, seed0 trades reported",
+    "hold_days": 10,
+    "exit": "close, limit-down/suspended defer"
+  },
+  "w4_firstboard_lowopen": {
+    "source": "514/523",
+    "signal": "prev day limit-up(R>=9.5%), no limit-up 2 days ago, ~isST, Cf>=3, rp60<=0.5",
+    "entry": "next open in [0.96,0.97]x prev close",
+    "size": "single slot, 10000 CNY whole-lot fraction f",
+    "exit": "next close, limit-down/suspended defer",
+    "pick": "random 1 among same-day, seeds 0-29"
+  },
+  "panic_leg": {
+    "source": "11 panic-only",
+    "trigger": "limit-down count (valid,~isST, all boards) >=50 on day t",
+    "pick": "lowest pct(r20)+pct(vr=V5/V60) rank-sum, main,~isST,Cf>=3",
+    "entry": "t+1 close, skip R>=9.5%/no price",
+    "slots": 3,
+    "hold_days": 10,
+    "exit": "close, limit-down/suspended defer"
+  },
+  "no_change_rule": "any parameter change = new frozen version, replay restarts"
+}
