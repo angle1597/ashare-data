@@ -1,0 +1,83 @@
+REGIME_SERIES panel 2018-01-02..2026-12-08 T=2167 main=3446 trend20_valid=2147 vol20_median=18.00%
+FILE daily_bs.parquet bytes=194997967 sha256=4d6797284bb9cd15b0b4044c6f996a88a2e5af87bc4ee23774bc174cb2cc2fbc num_rows=6648798
+LEAN_DECODE preclose n=6648798 null=2 date_dicts=[2168, 2168, 2168, 2168, 2168, 2168, 2168] code_dicts=[538, 530, 550, 526, 540, 534, 185]
+PANEL T=1500 N=3446 2020-09-28..2026-12-08
+ALIGN parquet_rows_in_panel=4737721/6648798
+FUNNEL adj lu_prev=90574 no_lu_prev2=67927 main_valid_nonST_price3=54278 rp60_le05=11971 open_band_9697=220
+FUNNEL preclose_raw lu_prev=97329 no_lu_prev2=71652 main_valid_nonST_price3=56949 rp60_le05=12727 open_band_9697=234
+FIRST_ROW_EXCLUDED n=5 2023-09-26/sh603276 2023-12-28/sh603004 2025-02-05/sz001395 2025-04-25/sh603202 2026-08-05/sz001232
+SETS adj=220 preclose_excl_first=229 adj_subset_pre=True extra=9 adj_only=0
+
+== ADJ220 n=220 defer_gt0=7 max_defer=1 exit_invalid=0 exit_sealed_dn=0 entry 2021-01-15..2026-11-26 mean_net005=+0.008498 ==
+REPRODUCE_576 funnel_adj220=220 mean_net005=+0.008498 OK
+GATE9Y T=2167 N=3446 2018-01-02..2026-12-08 main=3446 above_days=1174 above_frac=0.5418 ma20_nan_days=19
+GATE_ALIGN signal_date 2021-01-14..2026-11-25 distinct_signal_days=169 gate_on_events=71 gate_off_events=149 gate_on_signal_days=59 gate_off_signal_days=110 gate_on_entry_days=59 gate_off_entry_days=110
+GATE_DIST GATE_ON median=+0.016147 p10=+0.004067 p90=+0.045127 min=+0.000208 max=+0.064141
+GATE_DIST GATE_OFF median=-0.032335 p10=-0.068380 p90=-0.007682 min=-0.119934 max=-0.000363
+
+== W4_220 n=220 entry 2021-01-15..2026-11-26 net_mean=+0.850% net_med=+0.203% net_p10=-6.647% net_p90=+7.546% win=51.4% excess_mean=+0.635% excess_med=-0.175%
+COST W4_220 cost=0.25% net_mean=+1.100% excess_mean=+0.885%
+COST W4_220 cost=0.50% net_mean=+0.850% excess_mean=+0.635%
+COST W4_220 cost=1.00% net_mean=+0.350% excess_mean=+0.135%
+WEEKLY_T_EXCESS W4_220 t=+1.885 weeks=113
+STRAT W4_220 trend<=-5% n=103 share=46.8% net_mean=+1.900% net_med=+1.693% win=61.2% bench_mean=+0.679% excess_mean=+1.220% excess_med=+0.316% weekly_t_excess=+2.038 weeks=42
+STRAT W4_220 trend-5..0% n=68 share=30.9% net_mean=-0.002% net_med=-1.325% win=45.6% bench_mean=-0.432% excess_mean=+0.430% excess_med=-0.106% weekly_t_excess=+0.843 weeks=49
+STRAT W4_220 trend0..5% n=34 share=15.5% net_mean=+0.794% net_med=-0.285% win=47.1% bench_mean=+0.049% excess_mean=+0.745% excess_med=-0.258% weekly_t_excess=+0.813 weeks=30
+STRAT W4_220 trend>5% n=15 share=6.8% net_mean=-2.372% net_med=-3.965% win=20.0% bench_mean=+0.325% excess_mean=-2.697% excess_med=-4.004% weekly_t_excess=-2.064 weeks=7
+STRAT W4_220 vol<15% n=22 share=10.0% net_mean=+1.190% net_med=+1.016% win=63.6% bench_mean=-0.489% excess_mean=+1.679% excess_med=+0.255% weekly_t_excess=+1.992 weeks=20
+STRAT W4_220 vol15-25% n=122 share=55.5% net_mean=-0.190% net_med=-0.685% win=41.0% bench_mean=-0.365% excess_mean=+0.176% excess_med=-0.721% weekly_t_excess=+0.843 weeks=73
+STRAT W4_220 vol>25% n=76 share=34.5% net_mean=+2.420% net_med=+2.385% win=64.5% bench_mean=+1.349% excess_mean=+1.072% excess_med=+0.410% weekly_t_excess=+1.285 weeks=28
+SEG W4_220 2021-23 n=86 net_mean=+1.975% excess_mean=+1.816% win=60.5%
+SEG W4_220 2024-26 n=134 net_mean=+0.128% excess_mean=-0.122% win=45.5%
+SEG W4_220 2021 n=23 net_mean=+1.843% excess_mean=+1.263% win=52.2%
+SEG W4_220 2022 n=53 net_mean=+1.710% excess_mean=+1.686% win=60.4%
+SEG W4_220 2023 n=10 net_mean=+3.679% excess_mean=+3.774% win=80.0%
+SEG W4_220 2024 n=29 net_mean=+0.694% excess_mean=+0.867% win=48.3%
+SEG W4_220 2025 n=25 net_mean=+0.233% excess_mean=+0.070% win=48.0%
+SEG W4_220 2026 n=80 net_mean=-0.110% excess_mean=-0.541% win=43.8%
+ROLL3Y W4_220 2019-2021 n=23 excess_mean=+1.263% net_mean=+1.843%
+ROLL3Y W4_220 2020-2022 n=76 excess_mean=+1.558% net_mean=+1.750%
+ROLL3Y W4_220 2021-2023 n=86 excess_mean=+1.816% net_mean=+1.975%
+ROLL3Y W4_220 2022-2024 n=92 excess_mean=+1.655% net_mean=+1.604%
+ROLL3Y W4_220 2023-2025 n=64 excess_mean=+1.010% net_mean=+0.980%
+ROLL3Y W4_220 2024-2026 n=134 excess_mean=-0.122% net_mean=+0.128%
+MANIFEST /home/hatch/workspace/18w-work/data/cache_full5_9y.npz sha256=840f6d2f053aa328fdd2838d7b8adc2e88f3dc45d116a59dc11b21c7c79f0942 bytes=122883988
+MANIFEST /home/hatch/workspace/18w-work/bs_aligned_9y.npz sha256=e4eeb1bd576f029e14f7da06f435e61f722bcea1661bfea59ca7978706018fdb bytes=40545077
+PANEL9Y T=2167 N=3446 2018-01-02..2026-12-08 main=3446/3446
+REPRO n=7923 net_mean=+0.104% net_med=-0.230% win=48.6%  (593 ref n=7923 mean~+0.104% med~-0.230%)
+
+== COLD_GATEOPEN_7923 n=7923 entry 2018-07-16..2026-12-04 net_mean=+0.104% net_med=-0.230% net_p10=-9.518% net_p90=+8.923% win=48.6% excess_mean=+0.097% excess_med=-1.080%
+COST COLD_GATEOPEN_7923 cost=0.25% net_mean=+0.354% excess_mean=+0.347%
+COST COLD_GATEOPEN_7923 cost=0.50% net_mean=+0.104% excess_mean=+0.097%
+COST COLD_GATEOPEN_7923 cost=1.00% net_mean=-0.396% excess_mean=-0.403%
+WEEKLY_T_EXCESS COLD_GATEOPEN_7923 t=+0.175 weeks=283
+STRAT COLD_GATEOPEN_7923 trend<=-5% n=58 share=0.7% net_mean=+3.552% net_med=+3.370% win=70.7% bench_mean=+2.369% excess_mean=+1.183% excess_med=+1.129% weekly_t_excess=+1.951 weeks=9
+STRAT COLD_GATEOPEN_7923 trend-5..0% n=863 share=10.9% net_mean=+1.019% net_med=+0.720% win=55.7% bench_mean=+1.172% excess_mean=-0.153% excess_med=-1.129% weekly_t_excess=-2.012 weeks=76
+STRAT COLD_GATEOPEN_7923 trend0..5% n=2984 share=37.7% net_mean=-0.647% net_med=-1.086% win=43.1% bench_mean=-0.172% excess_mean=-0.475% excess_med=-1.510% weekly_t_excess=-0.031 weeks=176
+STRAT COLD_GATEOPEN_7923 trend>5% n=4018 share=50.7% net_mean=+0.416% net_med=+0.113% win=50.8% bench_mean=-0.145% excess_mean=+0.560% excess_med=-0.747% weekly_t_excess=+1.253 weeks=129
+STRAT COLD_GATEOPEN_7923 vol<15% n=2368 share=29.9% net_mean=+0.931% net_med=+0.024% win=50.2% bench_mean=+0.828% excess_mean=+0.103% excess_med=-1.113% weekly_t_excess=+0.482 weeks=114
+STRAT COLD_GATEOPEN_7923 vol15-25% n=3966 share=50.1% net_mean=-1.553% net_med=-1.313% win=42.1% bench_mean=-0.616% excess_mean=-0.937% excess_med=-1.736% weekly_t_excess=-1.511 weeks=142
+STRAT COLD_GATEOPEN_7923 vol>25% n=1589 share=20.1% net_mean=+3.009% net_med=+1.559% win=62.4% bench_mean=+0.338% excess_mean=+2.671% excess_med=+0.897% weekly_t_excess=+2.593 weeks=60
+SEG COLD_GATEOPEN_7923 2021-23 n=2655 net_mean=+1.254% excess_mean=+0.359% win=53.6%
+SEG COLD_GATEOPEN_7923 2024-26 n=3474 net_mean=-0.238% excess_mean=+0.334% win=48.1%
+SEG COLD_GATEOPEN_7923 2018 n=210 net_mean=-1.571% excess_mean=+0.339% win=40.0%
+SEG COLD_GATEOPEN_7923 2019 n=847 net_mean=-0.019% excess_mean=-0.840% win=48.8%
+SEG COLD_GATEOPEN_7923 2020 n=737 net_mean=-1.808% excess_mean=-0.954% win=34.9%
+SEG COLD_GATEOPEN_7923 2021 n=886 net_mean=+1.101% excess_mean=-0.011% win=53.7%
+SEG COLD_GATEOPEN_7923 2022 n=1048 net_mean=+1.571% excess_mean=+0.503% win=55.7%
+SEG COLD_GATEOPEN_7923 2023 n=721 net_mean=+0.982% excess_mean=+0.605% win=50.5%
+SEG COLD_GATEOPEN_7923 2024 n=1653 net_mean=-2.350% excess_mean=-0.161% win=41.2%
+SEG COLD_GATEOPEN_7923 2025 n=1154 net_mean=+1.973% excess_mean=+0.760% win=55.7%
+SEG COLD_GATEOPEN_7923 2026 n=667 net_mean=+1.172% excess_mean=+0.822% win=51.9%
+ROLL3Y COLD_GATEOPEN_7923 2018-2020 n=1794 excess_mean=-0.749% net_mean=-0.935%
+ROLL3Y COLD_GATEOPEN_7923 2019-2021 n=2470 excess_mean=-0.576% net_mean=-0.151%
+ROLL3Y COLD_GATEOPEN_7923 2020-2022 n=2671 excess_mean=-0.069% net_mean=+0.483%
+ROLL3Y COLD_GATEOPEN_7923 2021-2023 n=2655 excess_mean=+0.359% net_mean=+1.254%
+ROLL3Y COLD_GATEOPEN_7923 2022-2024 n=3422 excess_mean=+0.204% net_mean=-0.447%
+ROLL3Y COLD_GATEOPEN_7923 2023-2025 n=3528 excess_mean=+0.297% net_mean=-0.255%
+ROLL3Y COLD_GATEOPEN_7923 2024-2026 n=3474 excess_mean=+0.334% net_mean=-0.238%
+
+TRIALS 1 descriptive stratification: trend 4 bins x vol 3 bins, thresholds pre-fixed (-5/0/5%, 15/25% ann), 0 filters derived, 0 parameter scan; costs 0.25/0.5/1% deterministic shifts
+NOTE cold is gate-open only (above MA20 at signal), so down-trend bins are truncated by construction; W4 ungated. Bench excess is approximate (cold: lvl t->t+10 ignoring deferral; W4: lvl signal-close->exit-close vs open entry). Event layer, overlapping holds, weekly t no HAC/multiple-testing correction. Survivorship/delisted as inherited panels, unverified (未核实). Paper only, no candidate claimed.
+Elapsed 47s
+DONE
