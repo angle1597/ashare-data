@@ -1,0 +1,22 @@
+CHECK candidates_21 PASS eps1+W4_20 last_isST1=2
+CHECK auction_parse PASS 19/20 parsed, sh603825 missing synthetic
+CHECK band PASS inband=['sh600818', 'W4SYN03', 'W4SYN04'] missing=['sh603825']
+CHECK ledger_fields PASS 
+CHECK ledger_prefill PASS 
+CHECK counter_intake PASS counted=3/50 f0=1 nets=[0.015, -0.005, -0.015] state=COUNTING(not 50)
+CHECK correction_gate PASS in-band sh600818 last_isST=1 -> correction may remove, count 3->2 (1369/1372)
+BREAKPOINT B1 executor_placeholder: 1363 09:20 name unfilled -> day not counted until filled
+BREAKPOINT B2 auction_not_live: 1368 draft only, sina GBK/Referer/tencent-current assumption unverified, no live fetch yet
+BREAKPOINT B3 isST_unfilled: 1369 21/21 backfill blank, sh600818/sh603825 suspect; placeholder day bookkeeping not counting (1364)
+BREAKPOINT B4 name_blank: 1371 sz001234 name/eps_ttm/entry_price/gate blank pending close
+BREAKPOINT B5 w4_ledger_link: 1371 daily w4 count field vs 1372 counter intake manual join, no code link yet (this dryrun joins synthetically)
+BREAKPOINT B6 counter_timing: 1372 PENDING two-stage vs instant finalize undecided; gray correction <50 undecided
+BREAKPOINT B7 candidate_names: W4 18 codes beyond suspect2 not in pulled reports (synthetic placeholders here), need 1359 list at execution
+BREAKPOINT B8 panic_leg: nDN/50 gate + eps close-buy seal check only at close, not in morning chain
+TODO_BEFORE_0920 fill executor name (1363)
+TODO_BEFORE_0920 confirm seed=0/base 2026-12-11=1.0/W4 event layer/eps 240d line
+TODO_BEFORE_0920 load real W4 20 codes+prev_close template (1359)
+TODO_BEFORE_0920 verify sina hq fetch path+GBK decode+Referer (1368 draft)
+TODO_BEFORE_0920 isST backfill source/time or accept placeholder-not-counted
+TODO_BEFORE_0920 decide counter finalize timing (1372)
+SUMMARY1377 checks=7/7 PASS breakpoints=8 todo0920=6 network=0 backtest=0 real_count=0/50
