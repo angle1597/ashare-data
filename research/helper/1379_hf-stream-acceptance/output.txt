@@ -1,0 +1,30 @@
+FUNNEL manifest=10 SH/SZ=5/5 layer=2/3/5 bytes=82622374 (82.6224MB) stockdays=116
+GATES kept_rows_expect=27840 band=[23200,27956] retention_est_MB=0.6890-0.9493 cap_MB=1.8987 max_single_MB=12.0212
+TICKET P01 603353 SH COLD+W4 days=7 bytes=4977493 kept_expect=1680 ret_cap_B=114576 data/stock_1m/SH/603353.parquet
+TICKET P02 002778 SZ COLD+W4 days=39 bytes=7643045 kept_expect=9360 ret_cap_B=638352 data/stock_1m/SZ/002778.parquet
+TICKET P03 002231 SZ W4 days=3 bytes=10724573 kept_expect=720 ret_cap_B=49104 data/stock_1m/SZ/002231.parquet
+TICKET P04 600969 SH W4 days=3 bytes=10808229 kept_expect=720 ret_cap_B=49104 data/stock_1m/SH/600969.parquet
+TICKET P05 002246 SZ W4 days=6 bytes=11151189 kept_expect=1440 ret_cap_B=98208 data/stock_1m/SZ/002246.parquet
+TICKET P06 603325 SH COLD days=6 bytes=2207771 kept_expect=1440 ret_cap_B=98208 data/stock_1m/SH/603325.parquet
+TICKET P07 002364 SZ COLD days=4 bytes=12021246 kept_expect=960 ret_cap_B=65472 data/stock_1m/SZ/002364.parquet
+TICKET P08 603324 SH COLD days=14 bytes=4399015 kept_expect=3360 ret_cap_B=229152 data/stock_1m/SH/603324.parquet
+TICKET P09 002490 SZ COLD days=16 bytes=10808119 kept_expect=3840 ret_cap_B=261888 data/stock_1m/SZ/002490.parquet
+TICKET P10 603315 SH COLD days=18 bytes=7881694 kept_expect=4320 ret_cap_B=294624 data/stock_1m/SH/603315.parquet
+CASE good_batch_240 verdict=PASS expect=PASS OK []
+CASE bars241_ticket_warn verdict=WARN expect=WARN OK []
+CASE bars241_batch verdict=PASS expect=PASS OK []
+CASE byte_mismatch verdict=FAIL expect=FAIL OK ["P03 FAIL ['bytes_mismatch exp=10724573 got=10724572']", 'total_bytes exp=82622374 got=82622373']
+CASE missing_date verdict=FAIL expect=FAIL OK ["missing_dates=['D005']"]
+CASE extra_date verdict=FAIL expect=FAIL OK ["extra_dates=['D999']"]
+CASE bars199_out_of_band verdict=FAIL expect=FAIL OK ['bars_out_of_band D000=199', 'bars_out_of_band D001=199']
+CASE retained_over_cap verdict=FAIL expect=FAIL OK ['retained_over_cap cap=98208 got=98209']
+CASE cols_leak verdict=FAIL expect=FAIL OK ["cols_mismatch=['datetime', 'open', 'high', 'low', 'close', 'volume', 'amount']"]
+CASE dup_datetime verdict=FAIL expect=FAIL OK ['dup_datetimes=1']
+CASE source_not_deleted verdict=FAIL expect=FAIL OK ['source_not_deleted']
+CASE 403_stop_rest_not_attempted verdict=PARTIAL_STOP expect=PARTIAL_STOP OK ['P04 http_403_stop_source']
+CASE 403_then_continued verdict=FAIL expect=FAIL OK ['P04 http_403_stop_source', 'P05 attempted_after_stop']
+CASE 429_first_ticket verdict=PARTIAL_STOP expect=PARTIAL_STOP OK ['P01 http_429_stop_source']
+CASE fail_register_complete verdict=PASS expect=PASS OK []
+CASE fail_register_missing_action verdict=FAIL expect=FAIL OK []
+RESULT cases=16/16 PASS
+NOTE spec only; no HF download performed; pyarrow/HF streaming unverified
