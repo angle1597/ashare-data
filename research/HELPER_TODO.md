@@ -781,11 +781,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 618. W4门关主体负月{6,7,9,12}逐年：613负主体月按年笔数/均值，判负月是逐年同号还是2026主导，只描述不加门。交付 research/helper/618_w4_negmonths_yearly/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 11:10 负月整体2026主导非逐年同号（47笔净和90.87%来自2026，6/7月去2026转正，仅9月多年同号负），只描述不加门无过线（618_w4_negmonths_yearly）。
 619. 冷门两段删前5周池化边界：614两段删后t+0.347/-1.920的周数/均值/保留率全表，判早段主体是否仍为正，只描述。交付 research/helper/619_cold_eras_ex_top5/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 11:10 早段删前5周后主体只剩名义正（事件均值+0.111%/t+0.347，日等权/中位/正周全负，1%成本翻负），晚段t-1.920，只描述无过线（619_cold_eras_ex_top5）。
 620. 549数据落地复查十二：12-10/11日线或12月公告落地则真复跑，未落地更新缺失证据（与549合并判定）。交付 research/helper/620_data_landed_recheck12/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 11:10 数据未全落地与615逐项零变化（面板止12-08、daily_bs止12-09、公告止11-30、data-3y仅价格PARTIAL），新增可回测0天与549合并判定（620_data_landed_recheck12）。
-621. 冷门池滚动样本外：按年滚动：前N年定参数/规则，下一年纯样本外，输出逐年样本外周t、终值，不许事后挑年。交付 research/helper/621_cold_oos/（report.md含P2固定表+run.py+output.txt）。
-622. 冷门池参数邻域：门槛、持有天数、价格下限各±邻域网格，热力表看是否孤峰。交付 research/helper/622_cold_nbhd/（report.md含P2固定表+run.py+output.txt）。
-623. 冷门池滑点压测：买入加0.3/0.5/1%滑点、涨停附近成交加惩罚，看终值与t。交付 research/helper/623_cold_slip/（report.md含P2固定表+run.py+output.txt）。
-624. 冷门池资金容量：按成交额5%/10%上限限仓，估算10万/100万/1000万可容纳规模。交付 research/helper/624_cold_cap/（report.md含P2固定表+run.py+output.txt）。
-625. 冷门池持仓数分散：等权持5/10/20只组合版，给真实组合终值与回撤（非事件池）。交付 research/helper/625_cold_n/（report.md含P2固定表+run.py+output.txt）。
+621. 冷门池滚动样本外：按年滚动：前N年定参数/规则，下一年纯样本外，输出逐年样本外周t、终值，不许事后挑年。交付 research/helper/621_cold_oos/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 11:14 冻结逐年仅伪OOS；27格扩张窗滚动6折同选一格，OOS池化均值+0.706%/周t+1.298不过线，2024仍-2.123%（621_cold_oos）。
+622. 冷门池参数邻域：门槛、持有天数、价格下限各±邻域网格，热力表看是否孤峰。交付 research/helper/622_cold_nbhd/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 11:14 125格邻域非孤峰也非正平台（0格t≥1.96、中心排43/125、晚段仅40/125正），最高格不采用无过线（622_cold_nbhd）。
+623. 冷门池滑点压测：买入加0.3/0.5/1%滑点、涨停附近成交加惩罚，看终值与t。交付 research/helper/623_cold_slip/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 11:14 全池平衡额外滑点仅+0.104%（总成本0.604%归零），涨停附近惩罚非约束，无过线（623_cold_slip）。
+624. 冷门池资金容量：按成交额5%/10%上限限仓，估算10万/100万/1000万可容纳规模。交付 research/helper/624_cold_cap/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 11:14 容量边界单批100万八槽可容、1000万单批超限48.82%@5%不可容纳（成交额推算未核实），无过线（624_cold_cap）。
+625. 冷门池持仓数分散：等权持5/10/20只组合版，给真实组合终值与回撤（非事件池）。交付 research/helper/625_cold_n/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 11:14 N=5/10/20组合终值中位1.4326/1.8363/1.6035、回撤-42.7%/-29.5%/-27.7%，分散压回撤但周t≤1.403无过线（625_cold_n）。
 626. 冷门池组合版终值：把事件池做成真组合：每日最多N只、T+1、资金占用，输出三档成本终值中位p10p90。交付 research/helper/626_cold_port/（report.md含P2固定表+run.py+output.txt）。
 627. W4滚动样本外：W4规则逐年滚动样本外，补齐117缺的样本外证据。交付 research/helper/627_w4_oos/（report.md含P2固定表+run.py+output.txt）。
 628. W4组合版容量：W4按成交额限仓估容量与冲击成本。交付 research/helper/628_w4_cap/（report.md含P2固定表+run.py+output.txt）。
