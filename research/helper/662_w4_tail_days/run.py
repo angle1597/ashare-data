@@ -1,0 +1,168 @@
+"""662 W4 recent-segment (2024-26) right-tail days pre-entry features. Reuse 635 build_w4
+(220 events, adj caliber) exactly as 657. First reproduce 657 anchors: day-EW net@0.5%
++0.883%, 2024-26 day-EW +0.1588%, deleting global best5 -> 2024-26 -0.3293%.
+Then take best 5 entry days WITHIN 2024-26 (657 within-segment list) vs the other 94
+recent entry days; compare pre-entry fields only (611 definitions):
+  n_sig    = number of W4 signals filled that entry day (known at 09:25 auction)
+  ret20    = adj close C[t-1]/C[t-21]-1 (t=entry day; 20 intervals ending signal day)
+  amt_pct20= cross-sectional percentile (share <=) of 20d mean amount (t-20..t-1,
+             bs_aligned_v2 amt) among main-board stocks finite that signal day (611)
+Day-level primary (5 vs 94 days; ret20/amt_pct20 day-mean of that day's trades),
+trade-level secondary. Descriptive only: no ranking/filter rule, 0 new parameter cells.
+Paper only."""
+import os, gc, datetime as dt
+import numpy as np, pandas as pd
+
+src = open(os.path.expanduser("~/workspace/helper635_636/635_run.py")).read()
+exec(src.split("# ---- 635 appended")[0])  # defines build_w4/build_cold only
+df, O_, C_, days = build_w4(); gc.collect()
+assert len(df) == 220, len(df)
+df["net"] = df.gross - 0.005
+df["year"] = df.entry_date.str[:4].astype(int)
+day = df.groupby("entry_date").agg(n=("net","size"), m=("net","mean"), g=("gross","mean")).reset_index()
+day["year"] = day.entry_date.str[:4].astype(int)
+dew = day.m.mean()
+recent = day[day.year >= 2024].copy()
+dew_recent = recent.m.mean()
+gbest5 = day.nlargest(5, "m")
+recent_ex_gbest = recent[~recent.entry_date.isin(gbest5.entry_date)]
+dew_recent_ex = recent_ex_gbest.m.mean()
+print(f"ANCHOR657 dayEW_net005={dew*100:+.6f}% rounds={dew*100:+.3f}% ref657=+0.882558% diff_pp={(dew-0.00882558)*100:+.6f}")
+print(f"ANCHOR657 recent2024-26 days={len(recent)} dayEW={dew_recent*100:+.4f}% ref657=+0.1588%")
+print(f"ANCHOR657 global_best5={list(gbest5.entry_date)} recent_ex_globalbest5 days={len(recent_ex_gbest)} dayEW={dew_recent_ex*100:+.4f}% ref657=-0.3293%")
+assert abs(dew*100 - 0.883) < 0.0005
+assert abs(dew_recent*100 - 0.1588) < 0.00005
+assert abs(dew_recent_ex*100 - (-0.3293)) < 0.00005
+print("REPRODUCE657 OK")
+
+def wk_t(dates, vals):
+    wk = {}
+    for dte, v in zip(dates, vals):
+        y, w, _ = dt.date.fromisoformat(dte).isocalendar(); wk.setdefault((y, w), []).append(v)
+    m = np.array([np.mean(v) for _, v in sorted(wk.items())])
+    if len(m) < 2 or m.std(ddof=1) == 0: return float("nan"), len(m)
+    return float(m.mean()/(m.std(ddof=1)/np.sqrt(len(m)))), len(m)
+
+# ---- pre-entry features per trade (611 definitions verbatim) ----
+W = os.path.expanduser("~/workspace/18w-work")
+bs = np.load(f"{W}/bs_aligned_v2.npz", allow_pickle=False)
+AMT = bs["amt"].astype(float)
+assert [str(x)[:10] for x in bs["days"]] == list(days), "amt panel days mismatch"
+syms_bs = [str(s) for s in bs["syms"]]
+main = np.array([s[-6:][:3] in ("600","601","603","605","000","001","002","003") for s in syms_bs])
+amt_pos = np.where(np.isfinite(AMT) & (AMT > 0), AMT, np.nan)
+amt20_all = pd.DataFrame(amt_pos).rolling(20, min_periods=1).mean().to_numpy()
+amt20_cnt = pd.DataFrame(np.isfinite(amt_pos).astype(float)).rolling(20, min_periods=1).sum().to_numpy()
+
+def pct_rank(row_vals, v):
+    u = row_vals[main & np.isfinite(row_vals)]
+    return float((u <= v).mean()), int(len(u))
+
+rows = []
+for _, r in df.sort_values(["entry_date","sym"]).iterrows():
+    t, i = int(r.t), int(r.i)
+    c1, c21 = C_[t-1, i], C_[t-21, i]
+    ret20 = c1/c21 - 1 if np.isfinite(c1) and np.isfinite(c21) and c21 > 0 else np.nan
+    a20 = float(amt20_all[t-1, i]) if np.isfinite(amt20_all[t-1, i]) else np.nan
+    p20, n20 = pct_rank(amt20_all[t-1], a20) if np.isfinite(a20) else (np.nan, 0)
+    rows.append(dict(entry_date=r.entry_date, signal_date=r.signal_date, sym=r.sym, year=int(r.year),
+                     net=float(r.net), ret20=ret20, amt_pct20=p20, amt_pct20_univ=n20,
+                     amt20_days=int(amt20_cnt[t-1, i])))
+F = pd.DataFrame(rows)
+print(f"MISSING ret20={int(F.ret20.isna().sum())} amt_pct20={int(F.amt_pct20.isna().sum())} "
+      f"amt20_days_min={int(F.amt20_days.min())} amt20_days_max={int(F.amt20_days.max())} "
+      f"amt_univ_min={int(F.amt_pct20_univ.min())} amt_univ_max={int(F.amt_pct20_univ.max())}")
+
+# ---- recent best5 days vs rest ----
+rbest5 = recent.nlargest(5, "m").sort_values("m", ascending=False)
+tail_dates = list(rbest5.entry_date)
+print(f"RECENT_BEST5 dates={tail_dates} sum_pp={rbest5.m.sum()*100:+.4f} share_of_recent_sum={rbest5.m.sum()/recent.m.sum()*100:.2f}% ref657_sum=+70.9379pp")
+assert tail_dates == ['2026-08-05','2025-04-18','2026-03-27','2024-04-24','2026-07-07'], tail_dates
+rest = recent[~recent.entry_date.isin(tail_dates)]
+print(f"RECENT_REST days={len(rest)} dayEW={rest.m.mean()*100:+.4f}% ref657=-0.5875%")
+assert abs(rest.m.mean()*100 - (-0.5875)) < 0.00005
+
+F["is_tail"] = F.entry_date.isin(tail_dates)
+Fr = F[F.year >= 2024].copy()
+dayfeat = Fr.groupby("entry_date").agg(n=("net","size"), m=("net","mean"),
+                                       ret20=("ret20","mean"), amt_pct20=("amt_pct20","mean")).reset_index()
+dayfeat["is_tail"] = dayfeat.entry_date.isin(tail_dates)
+for _, r in dayfeat[dayfeat["is_tail"]].sort_values("m", ascending=False).iterrows():
+    trades = Fr[Fr.entry_date == r.entry_date]
+    print(f"TAILDAY {r.entry_date} n={int(r.n)} daymean_net005={r.m*100:+.4f}% ret20_daymean={r.ret20*100:+.4f}% "
+          f"amt_pct20_daymean={r.amt_pct20:.4f} syms={','.join(trades.sym)} "
+          f"ret20_trades={','.join(f'{x*100:+.2f}%' for x in trades.ret20)} "
+          f"amt_pct20_trades={','.join(f'{x:.4f}' for x in trades.amt_pct20)}")
+
+def auc(a, b):
+    a = np.asarray(a, float); b = np.asarray(b, float)
+    a = a[np.isfinite(a)]; b = b[np.isfinite(b)]
+    if len(a) == 0 or len(b) == 0: return float("nan")
+    return float(np.mean([(x > y) + 0.5*(x == y) for x in a for y in b]))
+
+def dist(lab, a, b, fmt):
+    a = pd.Series(a, dtype=float).dropna(); b = pd.Series(b, dtype=float).dropna()
+    def s(x): return (f"n={len(x)} mean={fmt(x.mean())} med={fmt(x.median())} "
+                      f"p10={fmt(x.quantile(.1))} p25={fmt(x.quantile(.25))} p75={fmt(x.quantile(.75))} "
+                      f"p90={fmt(x.quantile(.9))} min={fmt(x.min())} max={fmt(x.max())}")
+    inrange = int(((a >= b.min()) & (a <= b.max())).sum()) if len(b) else 0
+    print(f"DIST {lab} TAIL5 {s(a)}")
+    print(f"DIST {lab} REST {s(b)}")
+    print(f"DIST {lab} mean_diff={fmt(a.mean()-b.mean())} med_diff={fmt(a.median()-b.median())} "
+          f"AUC_tail_gt_rest={auc(a,b):.4f} tail_in_rest_range={inrange}/{len(a)} "
+          f"tail_above_rest_med={int((a > b.median()).sum())}/{len(a)}")
+
+pct = lambda x: f"{x*100:+.4f}%"
+num = lambda x: f"{x:.4f}"
+print("== DAY-LEVEL (5 tail days vs 94 rest days) ==")
+dist("day_n_sig", dayfeat[dayfeat["is_tail"]].n, dayfeat[~dayfeat["is_tail"]].n, num)
+dist("day_ret20", dayfeat[dayfeat["is_tail"]].ret20, dayfeat[~dayfeat["is_tail"]].ret20, pct)
+dist("day_amt_pct20", dayfeat[dayfeat["is_tail"]].amt_pct20, dayfeat[~dayfeat["is_tail"]].amt_pct20, num)
+print(f"REST_N_DIST " + " ".join(f"n={k}:{v}d" for k, v in dayfeat[~dayfeat["is_tail"]].n.value_counts().sort_index().items())
+      + " TAIL_N_DIST " + " ".join(f"n={k}:{v}d" for k, v in dayfeat[dayfeat["is_tail"]].n.value_counts().sort_index().items()))
+print("== TRADE-LEVEL (secondary) ==")
+print(f"TRADE_N tail={int(Fr["is_tail"].sum())} rest={int((~Fr["is_tail"]).sum())}")
+dist("trade_ret20", Fr[Fr["is_tail"]].ret20, Fr[~Fr["is_tail"]].ret20, pct)
+dist("trade_amt_pct20", Fr[Fr["is_tail"]].amt_pct20, Fr[~Fr["is_tail"]].amt_pct20, num)
+
+# ---- P2 background numbers (657 caliber, recomputed) ----
+def summ(lab, dsub, esub):
+    t, nw = wk_t(dsub.entry_date, dsub.m.values)
+    print(f"{lab} days={len(dsub)} events={len(esub)} dayEW={dsub.m.mean()*100:+.4f}% day_med={dsub.m.median()*100:+.4f}% "
+          f"pos_days={(dsub.m>0).mean()*100:.1f}% event_mean={esub.net.mean()*100:+.4f}% weekly_t_dayEW={t:+.3f} weeks={nw}")
+summ("ALL", day, df); summ("SEG2021-23", day[day.year<=2023], df[df.year<=2023]); summ("SEG2024-26", recent, df[df.year>=2024])
+for y in sorted(day.year.unique()): summ(f"YEAR{y}", day[day.year==y], df[df.year==y])
+for c in (0.0025, 0.005, 0.01):
+    print(f"COST {c*100:.2f}% event_mean={(df.gross.mean()-c)*100:+.4f}% dayEW={(day.g.mean()-c)*100:+.4f}% "
+          f"dayEW_2024-26={(recent.g.mean()-c)*100:+.4f}%")
+print(f"DAYMEAN_NET005 med={day.m.median()*100:+.4f}% p10={day.m.quantile(.1)*100:+.4f}% p90={day.m.quantile(.9)*100:+.4f}%")
+curve = np.cumprod(1+day.m.values); peak = np.maximum.accumulate(curve)
+print(f"CURVE ALL terminal={curve[-1]:.4f}x MDD={(curve/peak-1).min()*100:.2f}% days={len(day)}")
+t, nw = wk_t(day.entry_date, day.m.values); print(f"WEEKLY_T dayEW t={t:+.3f} weeks={nw}")
+
+# bench excess (652/657 caliber)
+d9 = np.load(f"{W}/data/cache_full5_9y.npz", allow_pickle=False)
+C9 = d9["C"].astype(float); V9 = d9["V"].astype(float)
+days9 = [str(x)[:10] for x in d9["days"]]; syms9 = [str(s) for s in d9["syms"]]
+main9 = np.array([s[-6:][:3] in ("600","601","603","605","000","001","002","003") for s in syms9])
+traded9 = np.isfinite(C9) & (np.nan_to_num(V9) > 0)
+Cf9 = C9.copy()
+for tt in range(1, len(days9)): Cf9[tt] = np.where(np.isfinite(Cf9[tt]), Cf9[tt], Cf9[tt-1])
+R9 = np.zeros_like(C9); R9[1:] = Cf9[1:]/Cf9[:-1]-1; R9[~np.isfinite(R9)] = 0; R9[0] = 0
+bad9 = np.abs(R9) > 0.25; Rc9 = np.where(bad9, 0.0, R9)
+m9 = main9 & traded9 & ~bad9 & (np.arange(len(days9))[:, None] > 0)
+mret = np.array([Rc9[tt, m9[tt]].mean() if m9[tt].any() else 0 for tt in range(len(days9))])
+lvl = np.cumprod(1+mret); di9 = {d: i for i, d in enumerate(days9)}
+df["bench"] = [lvl[di9[e]]/lvl[di9[s]]-1 for s, e in zip(df.signal_date, df.exit_date)]
+df["excess"] = df.net - df.bench
+dex = df.groupby("entry_date").excess.mean()
+day2 = day.set_index("entry_date"); day2["excess"] = dex; day2 = day2.reset_index()
+for lab, m in [("ALL", np.ones(len(day2),bool)), ("2021-23", (day2.year<=2023).values), ("2024-26", (day2.year>=2024).values)]:
+    sub = day2[m]; t, nw = wk_t(sub.entry_date, sub.excess.values)
+    print(f"BENCH_DAYEW {lab} excess_dayEW={sub.excess.mean()*100:+.4f}% weekly_t={t:+.3f} weeks={nw}")
+for y0 in range(2021, 2025):
+    sub = day2[(day2.year>=y0)&(day2.year<=y0+2)]
+    print(f"ROLL3Y {y0}-{y0+2} days={len(sub)} dayEW={sub.m.mean()*100:+.4f}% excess_dayEW={sub.excess.mean()*100:+.4f}%")
+print("TRIALS 1 fixed descriptive comparison (recent best5 days vs rest, 3 pre-entry fields); 0 new parameter cells, 0 ranking/filter rules derived")
+print("NOTE tail days selected ex-post by realized day mean; feature gaps are not a tradable signal. Survivorship/delisted & bench approx inherited 635/657, 未核实; weekly t no HAC. Paper only.")
+print("DONE")
