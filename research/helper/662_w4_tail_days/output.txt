@@ -1,0 +1,71 @@
+FILE daily_bs.parquet bytes=194997967 sha256=4d6797284bb9cd15b0b4044c6f996a88a2e5af87bc4ee23774bc174cb2cc2fbc num_rows=6648798
+LEAN_DECODE preclose n=6648798 null=2 date_dicts=[2168, 2168, 2168, 2168, 2168, 2168, 2168] code_dicts=[538, 530, 550, 526, 540, 534, 185]
+PANEL T=1500 N=3446 2020-09-28..2026-12-08
+ALIGN parquet_rows_in_panel=4737721/6648798
+FUNNEL adj lu_prev=90574 no_lu_prev2=67927 main_valid_nonST_price3=54278 rp60_le05=11971 open_band_9697=220
+FUNNEL preclose_raw lu_prev=97329 no_lu_prev2=71652 main_valid_nonST_price3=56949 rp60_le05=12727 open_band_9697=234
+FIRST_ROW_EXCLUDED n=5 2023-09-26/sh603276 2023-12-28/sh603004 2025-02-05/sz001395 2025-04-25/sh603202 2026-08-05/sz001232
+SETS adj=220 preclose_excl_first=229 adj_subset_pre=True extra=9 adj_only=0
+
+== ADJ220 n=220 defer_gt0=7 max_defer=1 exit_invalid=0 exit_sealed_dn=0 entry 2021-01-15..2026-11-26 mean_net005=+0.008498 ==
+REPRODUCE_576 funnel_adj220=220 mean_net005=+0.008498 OK
+GATE9Y T=2167 N=3446 2018-01-02..2026-12-08 main=3446 above_days=1174 above_frac=0.5418 ma20_nan_days=19
+GATE_ALIGN signal_date 2021-01-14..2026-11-25 distinct_signal_days=169 gate_on_events=71 gate_off_events=149 gate_on_signal_days=59 gate_off_signal_days=110 gate_on_entry_days=59 gate_off_entry_days=110
+GATE_DIST GATE_ON median=+0.016147 p10=+0.004067 p90=+0.045127 min=+0.000208 max=+0.064141
+GATE_DIST GATE_OFF median=-0.032335 p10=-0.068380 p90=-0.007682 min=-0.119934 max=-0.000363
+ANCHOR657 dayEW_net005=+0.882558% rounds=+0.883% ref657=+0.882558% diff_pp=+0.000000
+ANCHOR657 recent2024-26 days=99 dayEW=+0.1588% ref657=+0.1588%
+ANCHOR657 global_best5=['2022-03-03', '2026-08-05', '2022-09-26', '2025-04-18', '2026-03-27'] recent_ex_globalbest5 days=96 dayEW=-0.3293% ref657=-0.3293%
+REPRODUCE657 OK
+MISSING ret20=4 amt_pct20=0 amt20_days_min=4 amt20_days_max=20 amt_univ_min=3025 amt_univ_max=3202
+RECENT_BEST5 dates=['2026-08-05', '2025-04-18', '2026-03-27', '2024-04-24', '2026-07-07'] sum_pp=+70.9379 share_of_recent_sum=451.37% ref657_sum=+70.9379pp
+RECENT_REST days=94 dayEW=-0.5875% ref657=-0.5875%
+TAILDAY 2026-08-05 n=2 daymean_net005=+20.2913% ret20_daymean=-26.5095% amt_pct20_daymean=0.9509 syms=sh600105,sz001267 ret20_trades=-30.09%,-22.93% amt_pct20_trades=0.9900,0.9117
+TAILDAY 2025-04-18 n=1 daymean_net005=+14.0455% ret20_daymean=-13.5053% amt_pct20_daymean=0.5143 syms=sh603002 ret20_trades=-13.51% amt_pct20_trades=0.5143
+TAILDAY 2026-03-27 n=2 daymean_net005=+12.9925% ret20_daymean=-8.8154% amt_pct20_daymean=0.6727 syms=sh600682,sz002361 ret20_trades=-4.47%,-13.17% amt_pct20_trades=0.4312,0.9141
+TAILDAY 2024-04-24 n=2 daymean_net005=+12.4304% ret20_daymean=-5.7856% amt_pct20_daymean=0.2480 syms=sh600137,sz002883 ret20_trades=-5.50%,-6.08% amt_pct20_trades=0.0687,0.4274
+TAILDAY 2026-07-07 n=1 daymean_net005=+11.1783% ret20_daymean=+0.0746% amt_pct20_daymean=0.7419 syms=sh603118 ret20_trades=+0.07% amt_pct20_trades=0.7419
+== DAY-LEVEL (5 tail days vs 94 rest days) ==
+DIST day_n_sig TAIL5 n=5 mean=1.6000 med=2.0000 p10=1.0000 p25=1.0000 p75=2.0000 p90=2.0000 min=1.0000 max=2.0000
+DIST day_n_sig REST n=94 mean=1.3404 med=1.0000 p10=1.0000 p25=1.0000 p75=1.0000 p90=2.0000 min=1.0000 max=4.0000
+DIST day_n_sig mean_diff=0.2596 med_diff=1.0000 AUC_tail_gt_rest=0.6574 tail_in_rest_range=5/5 tail_above_rest_med=3/5
+DIST day_ret20 TAIL5 n=5 mean=-10.9082% med=-8.8154% p10=-21.3078% p25=-13.5053% p75=-5.7856% p90=-2.2695% min=-26.5095% max=+0.0746%
+DIST day_ret20 REST n=92 mean=-0.1142% med=+0.2177% p10=-16.1640% p25=-9.8865% p75=+9.3824% p90=+16.5971% min=-43.6005% max=+33.7940%
+DIST day_ret20 mean_diff=-10.7940% med_diff=-9.0330% AUC_tail_gt_rest=0.2696 tail_in_rest_range=5/5 tail_above_rest_med=0/5
+DIST day_amt_pct20 TAIL5 n=5 mean=0.6256 med=0.6727 p10=0.3545 p25=0.5143 p75=0.7419 p90=0.8673 min=0.2480 max=0.9509
+DIST day_amt_pct20 REST n=94 mean=0.5683 med=0.5751 p10=0.2193 p25=0.3612 p75=0.7651 p90=0.8995 min=0.0154 max=0.9991
+DIST day_amt_pct20 mean_diff=0.0572 med_diff=0.0975 AUC_tail_gt_rest=0.5553 tail_in_rest_range=5/5 tail_above_rest_med=3/5
+REST_N_DIST n=1:72d n=2:14d n=3:6d n=4:2d TAIL_N_DIST n=1:2d n=2:3d
+== TRADE-LEVEL (secondary) ==
+TRADE_N tail=8 rest=126
+DIST trade_ret20 TAIL5 n=8 mean=-11.9565% med=-9.6202% p10=-25.0765% p25=-15.8608% p75=-5.2384% p90=-3.1035% min=-30.0917% max=+0.0746%
+DIST trade_ret20 REST n=123 mean=-0.9439% med=-2.8391% p10=-17.5512% p25=-10.8439% p75=+8.9808% p90=+16.4768% min=-44.5933% max=+46.3259%
+DIST trade_ret20 mean_diff=-11.0126% med_diff=-6.7811% AUC_tail_gt_rest=0.2846 tail_in_rest_range=8/8 tail_above_rest_med=1/8
+DIST trade_amt_pct20 TAIL5 n=8 mean=0.6249 med=0.6281 p10=0.3198 p25=0.4303 p75=0.9123 p90=0.9369 min=0.0687 max=0.9900
+DIST trade_amt_pct20 REST n=126 mean=0.5920 med=0.6477 p10=0.1855 p25=0.3468 p75=0.8084 p90=0.9404 min=0.0154 max=0.9991
+DIST trade_amt_pct20 mean_diff=0.0329 med_diff=-0.0196 AUC_tail_gt_rest=0.5407 tail_in_rest_range=8/8 tail_above_rest_med=4/8
+ALL days=169 events=220 dayEW=+0.8826% day_med=+0.2042% pos_days=51.5% event_mean=+0.8498% weekly_t_dayEW=+1.702 weeks=113
+SEG2021-23 days=70 events=86 dayEW=+1.9062% day_med=+1.5107% pos_days=61.4% event_mean=+1.9746% weekly_t_dayEW=+2.513 weeks=49
+SEG2024-26 days=99 events=134 dayEW=+0.1588% day_med=-0.5592% pos_days=44.4% event_mean=+0.1279% weekly_t_dayEW=+0.215 weeks=64
+YEAR2021 days=21 events=23 dayEW=+1.6519% day_med=+0.2042% pos_days=52.4% event_mean=+1.8432% weekly_t_dayEW=+1.446 weeks=17
+YEAR2022 days=39 events=53 dayEW=+1.5886% day_med=+0.8158% pos_days=61.5% event_mean=+1.7101% weekly_t_dayEW=+0.835 weeks=22
+YEAR2023 days=10 events=10 dayEW=+3.6789% day_med=+3.9816% pos_days=80.0% event_mean=+3.6789% weekly_t_dayEW=+2.893 weeks=10
+YEAR2024 days=24 events=29 dayEW=+0.5961% day_med=+0.1100% pos_days=50.0% event_mean=+0.6937% weekly_t_dayEW=+0.321 weeks=19
+YEAR2025 days=21 events=25 dayEW=+0.8048% day_med=+0.7903% pos_days=52.4% event_mean=+0.2326% weekly_t_dayEW=+0.382 weeks=14
+YEAR2026 days=54 events=80 dayEW=-0.2869% day_med=-0.6757% pos_days=38.9% event_mean=-0.1100% weekly_t_dayEW=-0.166 weeks=31
+COST 0.25% event_mean=+1.0998% dayEW=+1.1326% dayEW_2024-26=+0.4088%
+COST 0.50% event_mean=+0.8498% dayEW=+0.8826% dayEW_2024-26=+0.1588%
+COST 1.00% event_mean=+0.3498% dayEW=+0.3826% dayEW_2024-26=-0.3412%
+DAYMEAN_NET005 med=+0.2042% p10=-5.9481% p90=+6.9369%
+CURVE ALL terminal=3.3166x MDD=-42.68% days=169
+WEEKLY_T dayEW t=+1.702 weeks=113
+BENCH_DAYEW ALL excess_dayEW=+0.8600% weekly_t=+1.815 weeks=113
+BENCH_DAYEW 2021-23 excess_dayEW=+1.9259% weekly_t=+2.425 weeks=49
+BENCH_DAYEW 2024-26 excess_dayEW=+0.1063% weekly_t=+0.392 weeks=64
+ROLL3Y 2021-2023 days=70 dayEW=+1.9062% excess_dayEW=+1.9259%
+ROLL3Y 2022-2024 days=73 dayEW=+1.5487% excess_dayEW=+1.8862%
+ROLL3Y 2023-2025 days=55 dayEW=+1.2363% excess_dayEW=+1.3105%
+ROLL3Y 2024-2026 days=99 dayEW=+0.1588% excess_dayEW=+0.1063%
+TRIALS 1 fixed descriptive comparison (recent best5 days vs rest, 3 pre-entry fields); 0 new parameter cells, 0 ranking/filter rules derived
+NOTE tail days selected ex-post by realized day mean; feature gaps are not a tradable signal. Survivorship/delisted & bench approx inherited 635/657, 未核实; weekly t no HAC. Paper only.
+DONE
