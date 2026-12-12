@@ -1536,11 +1536,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1195. eps两腿2022年9月收回逐腿构成：1185的9月超额+0.0784逐腿份额与5-7月对半拖累对照，只描述；交付 research/helper/1195_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 01:10 2022-09收回+0.0784冷门占0.7151恐慌0.2851不对称(5-7月对半),冷门收回拖累0.6237恐慌0.2737,只描述无过线(1195_eps-2022sep-recovery-leg-split)。
 1196. SUMMARY补1187–1191：五项结论补入research/helper/SUMMARY.md总表并核数字溯源，正式过线无则明说无；交付 research/helper/1196_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 01:10 1187-1191五行补入SUMMARY总表84→89行,41checks数字溯源fails=0,正式过线仍0(1196_summary-add-1187-1191)。
 
-1197. **w4-paper-live-ledger**（交付 research/helper/1197_w4-paper-live-ledger/，report.md按P2固定表＋可复跑命令＋output.txt）：把09:32信号流程累计的纸面记录对齐回测，逐日列信号/实际可成交/偏差。
-1198. **cold-eps-capacity**（交付 research/helper/1198_cold-eps-capacity/，report.md按P2固定表＋可复跑命令＋output.txt）：冷门eps腿资金容量：按成交额5%/10%上限重算终值，给10万/100万/1000万三档。
-1199. **cold-eps-slippage-grid**（交付 research/helper/1199_cold-eps-slippage-grid/，report.md按P2固定表＋可复跑命令＋output.txt）：滑点0/0.2/0.5/1%×成本三档网格，终值中位与是否仍>1。
-1200. **w4-param-neighborhood**（交付 research/helper/1200_w4-param-neighborhood/，report.md按P2固定表＋可复跑命令＋output.txt）：W4关键参数±1/±2邻域热图，看是否孤峰。
-1201. **w4-rolling-oos-12m**（交付 research/helper/1201_w4-rolling-oos-12m/，report.md按P2固定表＋可复跑命令＋output.txt）：W4 12月滚动样本外，逐窗终值与胜率。
+1197. **w4-paper-live-ledger**（交付 research/helper/1197_w4-paper-live-ledger/，report.md按P2固定表＋可复跑命令＋output.txt）：把09:32信号流程累计的纸面记录对齐回测，逐日列信号/实际可成交/偏差。 ✅ 2026-12-13 01:23 纸面记录仅12-11/12-12两条,W4真实纸面成交0笔配对0,偏差未核实;12-01..10回测7笔信号无纸面可对,12-11回测0笔(候选19只无一落带),无过线(1197_w4-paper-live-ledger)。
+1198. **cold-eps-capacity**（交付 research/helper/1198_cold-eps-capacity/，report.md按P2固定表＋可复跑命令＋output.txt）：冷门eps腿资金容量：按成交额5%/10%上限重算终值，给10万/100万/1000万三档。 ✅ 2026-12-13 01:23 10万/100万容量不绑定终值1.9868不变,1000万5%参与率→1.7759/10%→1.8996(离场不截断乐观口径),无过线(1198_cold-eps-capacity)。
+1199. **cold-eps-slippage-grid**（交付 research/helper/1199_cold-eps-slippage-grid/，report.md按P2固定表＋可复跑命令＋output.txt）：滑点0/0.2/0.5/1%×成本三档网格，终值中位与是否仍>1。 ✅ 2026-12-13 01:23 滑点×成本12格9格终值中位>1,成本0.5%下滑点1%跌至0.9428,平衡总摩擦插值1.42%(非实测),滑点与成本模型内等价真实滑点未核实,无过线(1199_cold-eps-slippage-grid)。
+1200. **w4-param-neighborhood**（交付 research/helper/1200_w4-param-neighborhood/，report.md按P2固定表＋可复跑命令＋output.txt）：W4关键参数±1/±2邻域热图，看是否孤峰。 ✅ 2026-12-13 01:23 中心格3.4146为25格最高=四邻中位1.8494的1.8463倍,低带平移-0.005塌至0.9282/带宽减半0.7789,高带行仍平台,单侧悬崖的峰不选参,无过线(1200_w4-param-neighborhood)。
+1201. **w4-rolling-oos-12m**（交付 research/helper/1201_w4-rolling-oos-12m/，report.md按P2固定表＋可复跑命令＋output.txt）：W4 12月滚动样本外，逐窗终值与胜率。 ✅ 2026-12-13 01:23 12月滚动20窗18窗终值中位>1胜等权16/20,但末完整窗2025-12..2026-11衰减至0.9913胜率0.4471,伪OOS非真样本外,无过线(1201_w4-rolling-oos-12m)。
 1202. **cold-eps-delist-stress**（交付 research/helper/1202_cold-eps-delist-stress/，report.md按P2固定表＋可复跑命令＋output.txt）：把退市最后崩跌段按-30%/-50%惩罚重算，确认含退市后结论不变。
 1203. **two-leg-vs-single-leg**（交付 research/helper/1203_two-leg-vs-single-leg/，report.md按P2固定表＋可复跑命令＋output.txt）：两腿合并与单腿各自风险收益、相关性、最大回撤对比。
 1204. **bear-regime-split**（交付 research/helper/1204_bear-regime-split/，report.md按P2固定表＋可复跑命令＋output.txt）：按沪深300 MA60/MA120划牛熊，分段看各候选收益。
