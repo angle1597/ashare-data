@@ -1193,9 +1193,9 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 933. T+1与涨跌停成交假设审计：抽取20笔交易逐笔核对可成交性；交付 research/helper/933_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 19:25 抽20笔入场一字/开盘涨停0/20、T+1可执行20/20,总体顺延8/247全负偏保守,竞价排队未核实,无过线（933_t1_limit_audit）。
 934. 停牌处理审计：停牌期间持仓估值与复牌后涨跌停连板对终值影响；交付 research/helper/934_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 19:25 W4持仓停牌0/247终值影响零,顺延8笔全跌停各1日,面板复牌首日35.50%触涨跌停,无过线（934_suspension）。
 935. R1池内分流 三档成本×两段×对照组 完整P2固定表；交付 research/helper/935_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 19:25 R1三档终值中位0.0049/0.0037/0.0022x、两段0.0396/0.0954,与439逐位对账,维持证伪无过线（935_r1_p2table）。
-936. R2公告窄口 事件后1/3/5/10日收益，剔除重叠事件后按周t值；交付 research/helper/936_*/（report.md+run.py+output.txt，按P2固定表）
-937. 因子衰减检验：各主线信号2021–2023 vs 2024–2026夏普对比；交付 research/helper/937_*/（report.md+run.py+output.txt，按P2固定表）
-938. 市场状态分段：指数20日涨跌/波动率三分位下各主线表现；交付 research/helper/938_*/（report.md+run.py+output.txt，按P2固定表）
-939. 多重检验校正：汇总至今所有试验数(trials)，给Bonferroni/BH后的显著性；交付 research/helper/939_*/（report.md+run.py+output.txt，按P2固定表）
-940. 数据落地缺口：12-10/11行情仍未落地，列出替代源并说明如何补，别再重复recheck；交付 research/helper/940_*/（report.md+run.py+output.txt，按P2固定表）
+936. R2公告窄口 事件后1/3/5/10日收益，剔除重叠事件后按周t值；交付 research/helper/936_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 19:30 剔重叠后4728笔/302周,事件后1/3/5/10日毛均值全负、扣0.5%周t -8.095至-4.409,维持证伪无过线（936_r2_event）。
+937. 因子衰减检验：各主线信号2021–2023 vs 2024–2026夏普对比；交付 research/helper/937_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 19:30 夏普两段冷门0.273→0.994反升、W4 1.486→0.511、恐慌1.001→0.464,2026三腿齐塌,维持观察无过线（937_decay）。
+938. 市场状态分段：指数20日涨跌/波动率三分位下各主线表现；交付 research/helper/938_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 19:30 三线状态偏好方向不一致多为构成效应,组间差|t|≤1.66,只描述不立过滤无过线（938_regime）。
+939. 多重检验校正：汇总至今所有试验数(trials)，给Bonferroni/BH后的显著性；交付 research/helper/939_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 19:30 trials下限15000校正后全部候选无一显著(最强t=4.171校正p=0.4549),BH存活0,无过线（939_multitest）。
+940. 数据落地缺口：12-10/11行情仍未落地，列出替代源并说明如何补，别再重复recheck；交付 research/helper/940_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 19:30 12-09/10/11 OHLCV已落地合并(2313238行重复0),真缺口面板止12-08与补数段9575行三字段空,无过线（940_data_gap）。
 941. 汇总 00_index.md：全部已完成项一句结论＋关键数字，标注通过/证伪/待定；交付 research/helper/941_*/（report.md+run.py+output.txt，按P2固定表）
