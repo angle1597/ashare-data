@@ -1,0 +1,214 @@
+repo_file path=crawl/zt.py status=200 chars=2531 sha=7671ccefa278
+  zt.py:1: """涨停池/炸板池/跌停池（东方财富 push2ex，保留约 1 个月历史）：主板，按年累积到 Release `ztpool` 的 zt_YYYY.parquet。
+  zt.py:2: 首跑（Release 上无文件）或 BACKFILL=1 时回抓最近 40 个自然日。"""
+  zt.py:3: import os, datetime as dt, requests, time
+  zt.py:4: import pandas as pd
+  zt.py:5: from common import *
+  zt.py:6: 
+  zt.py:7: TAG = "ztpool"
+  zt.py:8: H = {"User-Agent": "Mozilla/5.0", "Referer": "https://quote.eastmoney.com/"}
+  zt.py:9: POOLS = {"zt": ("getTopicZTPool", "fbt:asc"), "zb": ("getTopicZBPool", "fbt:asc"), "dt": ("getTopicDTPool", "fund:asc")}
+  zt.py:10: 
+  zt.py:11: 
+  zt.py:12: def pool(kind, day):
+  zt.py:13:     ep, sort = POOLS[kind]
+  zt.py:14:     def get():
+  zt.py:15:         r = requests.get(f"https://push2ex.eastmoney.com/{ep}", headers=H, timeout=20,
+  zt.py:16:                          params=dict(ut="<redacted>", dpt="wz.ztzt", Pageindex=0, pagesize=10000,
+  zt.py:17:                                      sort=sort, date=day.strftime("%Y%m%d")))
+  zt.py:18:         return r.json()
+  zt.py:19:     j = retry(get)
+  zt.py:20:     lst = ((j.get("data") or {}).get("pool")) or []
+  zt.py:21:     df = pd.DataFrame(lst)
+  zt.py:22:     if df.empty: return df
+  zt.py:23:     df = df[df.c.map(is_main)].copy()
+  zt.py:24:     if "zttj" in df:
+  zt.py:25:         df["zttj_days"] = df.zttj.map(lambda x: (x or {}).get("days")); df["zttj_ct"] = df.zttj.map(lambda x: (x or {}).get("ct"))
+  zt.py:26:         df = df.drop(columns="zttj")
+  zt.py:27:     for c in ("p", "ztp"):
+  zt.py:28:         if c in df: df[c] = df[c] / 1000
+  zt.py:29:     df.insert(0, "pool", kind); df.insert(0, "date", day.isoformat())
+  zt.py:30:     return df
+  zt.py:31: 
+  zt.py:32: 
+  zt.py:33: RENAME = dict(c="code", n="name", m="market", p="price", zdp="pct_chg", amount="amount", ltsz="float_mv", tshare="total_mv",
+  zt.py:34:               hs="turnover", lbc="limit_times", fbt="first_seal_time", lbt="last_seal_time", fund="seal_fund",
+  zt.py:35:               zbc="open_times", hybk="industry", ztp="limit_price", zf="amplitude", zs="speed", days="dt_days",
+  zt.py:36:               oc="dt_open_times", pe="pe")
+  zt.py:37: 
+  zt.py:38: if __name__ == "__main__":
+  zt.py:39:     d = target_date(); exit_if_not_trading(d)
+  zt.py:40:     have = fetch_asset(TAG, f"zt_{d.year}.parquet")
+  zt.py:41:     days = [d]
+  zt.py:42:     if os.environ.get("BACKFILL") == "1" or not have:
+  zt.py:43:         days = [d - dt.timedelta(days=i) for i in range(40, -1, -1)]
+  zt.py:44:     parts = []
+  zt.py:45:     for day in days:
+  zt.py:46:         if day.weekday() >= 5: continue
+  zt.py:47:         got = [pool(k, day) for k in POOLS]
+  zt.py:48:         n = {k: len(g) for k, g in zip(POOLS, got)}; print(day, n, flush=True)
+  zt.py:49:         parts += [g for g in got if not g.empty]; time.sleep(0.3)
+  zt.py:50:     if not parts: raise SystemExit("all pools empty")
+  zt.py:51:     df = pd.concat(parts, ignore_index=True).rename(columns=RENAME)
+  zt.py:52:     out = []
+  zt.py:53:     for y, g in df.groupby(df.date.str[:4]):
+  zt.py:54:         out.append(upsert(TAG, f"zt_{y}.parquet", g, ["date", "pool", "code"]))
+  zt.py:55:     publish(TAG, out, "主板涨停池/炸板池/跌停池，按年")
+repo_file path=crawl/common.py status=200 chars=3591 sha=567d2bd600fd
+  common.py:1: """爬虫公共工具：日期、交易日判断、主板过滤、Release 读写、按键去重累积。"""
+  common.py:2: import os, subprocess, datetime as dt, time
+  common.py:3: import pandas as pd
+  common.py:4: 
+  common.py:5: CN = dt.timezone(dt.timedelta(hours=8))
+  common.py:6: MAIN = ("600", "601", "603", "605", "000", "001", "002", "003")
+  common.py:7: DATA = "data"
+  common.py:8: ON_GH = bool(os.environ.get("GITHUB_ACTIONS"))
+  common.py:9: os.makedirs(DATA, exist_ok=True)
+  common.py:10: 
+  common.py:11: 
+  common.py:12: def is_main(code):
+  common.py:13:     return str(code).zfill(6)[:3] in MAIN
+  common.py:14: 
+  common.py:15: 
+  common.py:16: def today_cn():
+  common.py:17:     return dt.datetime.now(CN).date()
+  common.py:18: 
+  common.py:19: 
+  common.py:20: def target_date():
+  common.py:21:     s = (os.environ.get("DATE") or "").strip().replace("-", "")
+  common.py:22:     return dt.datetime.strptime(s, "%Y%m%d").date() if s else today_cn()
+  common.py:23: 
+  common.py:24: 
+  common.py:25: def is_trading(d):
+  common.py:26:     """先用通达信(eltdx)交易日历，失败用 baostock，最后退回工作日判断。"""
+  common.py:27:     try:
+  common.py:28:         import eltdx
+  common.py:29:         c = eltdx.Client()
+  common.py:30:         return bool(c.workdays.is_workday(d))
+  common.py:31:     except Exception as e:
+  common.py:32:         print("eltdx workday fail:", e, flush=True)
+  common.py:33:     try:
+  common.py:34:         import baostock as bs
+  common.py:35:         bs.login(); rs = bs.query_trade_dates(start_date=str(d), end_date=str(d))
+  common.py:36:         rows = []
+  common.py:37:         while rs.error_code == "0" and rs.next(): rows.append(rs.get_row_data())
+  common.py:38:         bs.logout()
+  common.py:39:         if rows: return rows[0][1] == "1"
+  common.py:40:     except Exception as e:
+  common.py:41:         print("baostock calendar fail:", e, flush=True)
+  common.py:42:     return d.weekday() < 5
+  common.py:43: 
+  common.py:44: 
+  common.py:45: def exit_if_not_trading(d):
+  common.py:46:     if os.environ.get("FORCE") == "1":
+  common.py:47:         return
+  common.py:48:     if not is_trading(d):
+  common.py:49:         print(f"{d} 不是交易日，退出", flush=True)
+  common.py:50:         raise SystemExit(0)
+  common.py:51: 
+  common.py:52: 
+  common.py:53: def gh(*args, check=False):
+  common.py:54:     return subprocess.run(["gh", *args], capture_output=True, text=True, check=check)
+  common.py:55: 
+  common.py:56: 
+  common.py:57: def fetch_asset(tag, name):
+  common.py:58:     """从 Release 下载已有文件到 data/（不存在就返回 None）。"""
+  common.py:59:     p = os.path.join(DATA, name)
+  common.py:60:     if ON_GH:
+  common.py:61:         gh("release", "download", tag, "-p", name, "-D", DATA, "--clobber")
+  common.py:62:     return p if os.path.exists(p) else None
+  common.py:63: 
+  common.py:64: 
+  common.py:65: def publish(tag, files, note="auto data"):
+  common.py:66:     files = [f for f in files if f and os.path.exists(f)]
+  common.py:67:     if not files:
+  common.py:68:         print("nothing to publish"); return
+  common.py:69:     if not ON_GH:
+  common.py:70:         print("local run, skip publish:", files); return
+  common.py:71:     if gh("release", "view", tag).returncode != 0:
+  common.py:72:         gh("release", "create", tag, "-t", tag, "-n", note)
+  common.py:73:     for i in range(0, len(files), 20):
+  common.py:74:         for k in range(3):
+  common.py:75:             r = gh("release", "upload", tag, *files[i:i + 20], "--clobber")
+  common.py:76:             if r.returncode == 0: break
+  common.py:77:             print("upload retry", r.stderr, flush=True); time.sleep(5 * (k + 1))
+  common.py:78:         else:
+  common.py:79:             raise SystemExit("upload failed: " + r.stderr)
+  common.py:80:     print("published", tag, [os.path.basename(f) for f in files], flush=True)
+  common.py:81: 
+  common.py:82: 
+  common.py:83: def upsert(tag, name, df, keys):
+  common.py:84:     """把 df 合并进 Release 上的 name（按 keys 去重，新数据覆盖旧数据），返回本地路径。"""
+  common.py:85:     p = fetch_asset(tag, name)
+  common.py:86:     if p:
+  common.py:87:         old = pd.read_parquet(p)
+  common.py:88:         df = pd.concat([old, df], ignore_index=True)
+  common.py:89:     df = df.drop_duplicates(keys, keep="last").reset_index(drop=True)
+  common.py:90:     p = os.path.join(DATA, name)
+  common.py:91:     try:
+  common.py:92:         df.to_parquet(p, index=False, compression="zstd")
+  common.py:93:     except Exception as e:
+  common.py:94:         print("parquet type fix:", e, flush=True)
+  common.py:95:         for c in df.columns:
+  common.py:96:             if df[c].dtype == object or str(df[c].dtype).startswith("str"):
+  common.py:97:                 df[c] = df[c].map(lambda v: None if v is None or (isinstance(v, float) and v != v) else str(v))
+  common.py:98:         df.to_parquet(p, index=False, compression="zstd")
+  common.py:99:     print(f"{name}: {len(df)} rows", flush=True)
+  common.py:100:     return p
+  common.py:101: 
+  common.py:102: 
+  common.py:103: def retry(fn, n=4, wait=2):
+  common.py:104:     for k in range(n):
+  common.py:105:         try:
+  common.py:106:             return fn()
+  common.py:107:         except Exception as e:
+  common.py:108:             if k == n - 1: raise
+  common.py:109:             print("retry:", type(e).__name__, e, flush=True); time.sleep(wait * (k + 1))
+repo_file path=.github/workflows/crawl-zt.yml status=200 chars=824 sha=61acb42c7c5c
+  crawl-zt.yml:1: name: crawl-zt
+  crawl-zt.yml:2: on:
+  crawl-zt.yml:3:   workflow_dispatch:
+  crawl-zt.yml:4:     inputs:
+  crawl-zt.yml:5:       date: {description: "交易日 YYYYMMDD（空=今天北京时间）", default: ""}
+  crawl-zt.yml:6:       force: {description: "1=非交易日也跑", default: "0"}
+  crawl-zt.yml:7:       backfill: {description: "1=回抓最近40天", default: "0"}
+  crawl-zt.yml:8:   schedule:
+  crawl-zt.yml:9:     - cron: "0 8 * * 1-5"   # 北京 16:00 周一至周五
+  crawl-zt.yml:10: permissions:
+  crawl-zt.yml:11:   contents: write
+  crawl-zt.yml:12: concurrency: {group: crawl-zt, cancel-in-progress: false}
+  crawl-zt.yml:13: jobs:
+  crawl-zt.yml:14:   run:
+  crawl-zt.yml:15:     runs-on: ubuntu-latest
+  crawl-zt.yml:16:     timeout-minutes: 60
+  crawl-zt.yml:17:     env: {PYTHONUNBUFFERED: "1", GH_TOKEN: "${{ github.token }}", DATE: "${{ inputs.date }}", FORCE: "${{ inputs.force }}", BACKFILL: "${{ inputs.backfill }}"}
+  crawl-zt.yml:18:     steps:
+  crawl-zt.yml:19:       - uses: actions/checkout@v4
+  crawl-zt.yml:20:       - uses: actions/setup-python@v5
+  crawl-zt.yml:21:         with: {python-version: "3.11"}
+  crawl-zt.yml:22:       - run: pip install -q requests pandas pyarrow eltdx baostock
+  crawl-zt.yml:23:       - run: cd crawl && python zt.py
+list_runs status=200 total=21 returned=5
+  run name=crawl-ann number=3 event=schedule conclusion=success created_at=2026-12-12T03:51:05Z updated_at=2026-12-12T03:51:53Z head_branch=main id=48927422889
+  run name=fetch-daily number=5 event=schedule conclusion=success created_at=2026-12-12T03:39:00Z updated_at=2026-12-12T08:42:17Z head_branch=main id=48926292728
+  run name=crawl-auction number=3 event=schedule conclusion=success created_at=2026-12-12T01:50:13Z updated_at=2026-12-12T01:50:54Z head_branch=main id=48915361903
+  run name=crawl-zt number=2 event=schedule conclusion=success created_at=2026-12-12T00:59:08Z updated_at=2026-12-12T00:59:59Z head_branch=main id=48909681713
+  run name=crawl-auction number=2 event=workflow_dispatch conclusion=failure created_at=2026-12-11T05:35:21Z updated_at=2026-12-11T05:40:55Z head_branch=main id=48721798911
+crawl_zt_in_latest5=1
+run_jobs crawl-zt#2 id=48909681713 status=200 jobs=1
+  job name=run conclusion=success started_at=2026-12-12T00:59:12Z completed_at=2026-12-12T00:59:59Z
+    step name=Set up job conclusion=success started_at=2026-12-12T00:59:12Z completed_at=2026-12-12T00:59:13Z
+    step name=Run actions/checkout@v4 conclusion=success started_at=2026-12-12T00:59:13Z completed_at=2026-12-12T00:59:44Z
+    step name=Run actions/setup-python@v5 conclusion=success started_at=2026-12-12T00:59:44Z completed_at=2026-12-12T00:59:44Z
+    step name=Run pip install -q requests pandas pyarrow eltdx baostock conclusion=success started_at=2026-12-12T00:59:44Z completed_at=2026-12-12T00:59:53Z
+    step name=Run cd crawl && python zt.py conclusion=success started_at=2026-12-12T00:59:53Z completed_at=2026-12-12T00:59:56Z
+    step name=Post Run actions/setup-python@v5 conclusion=success started_at=2026-12-12T00:59:56Z completed_at=2026-12-12T00:59:56Z
+    step name=Post Run actions/checkout@v4 conclusion=success started_at=2026-12-12T00:59:56Z completed_at=2026-12-12T00:59:56Z
+    step name=Complete job conclusion=success started_at=2026-12-12T00:59:56Z completed_at=2026-12-12T00:59:56Z
+release tag=ztpool status=200 updated_at=2026-12-10T19:06:36Z assets=1
+  asset name=zt_2026.parquet size=131348 created_at=2026-12-10T19:06:35Z updated_at=2026-12-10T19:06:36Z
+zt_log zt.2026-12-11.log mtime=1796978076: ["2026-12-11 {'zt': 53, 'zb': 15, 'dt': 6}", 'zt_2026.parquet: 153 rows', "local run, skip publish: ['data/zt_2026.parquet']"]
+zt_log zt.2026-12-12.log mtime=1797064176: ['2026-12-12 不是交易日，退出']
+local_zt_2026 exists=True size=29147
+local_zt_2026 rows=153 max_date=2026-12-11 counts={('2026-12-10', 'dt'): 1, ('2026-12-10', 'zb'): 23, ('2026-12-10', 'zt'): 55, ('2026-12-11', 'dt'): 6, ('2026-12-11', 'zb'): 15, ('2026-12-11', 'zt'): 53}
+summary zt_local_1211=see_counts skip_publish=see_common_py crawl_zt_schedule=see_yml_and_runs zt_release_asset_updated=see_release no_dispatch=True
