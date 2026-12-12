@@ -1,0 +1,16 @@
+PANEL cache_full5_9y days=2167 2018-01-02..2026-12-08
+DAILY_BS bytes=194997967 date_stat_pairs=[('2026-12-09', '2018-01-02'), ('2026-12-09', '2018-01-02'), ('2026-12-09', '2018-01-02'), ('2026-12-09', '2018-01-02'), ('2026-12-09', '2018-01-02'), ('2026-12-09', '2018-01-02'), ('2026-12-09', '2018-01-02')] max=2026-12-09 min=2018-01-02
+DAILY_BS cols_in_footer=date,code,open,high,close,preclose,volume,amount,turn,tradestatus,isST,pctChg
+DATA3Y 2026-12-08 rows=3192 nonempty={'amount': 3191, 'isST': 3192, 'turnover': 3191, 'close': 3192}
+DATA3Y 2026-12-09 rows=3192 nonempty={'close': 3192}
+DATA3Y 2026-12-10 rows=3192 nonempty={'close': 3192}
+DATA3Y 2026-12-11 rows=3191 nonempty={'close': 3191}
+ANN ann_202612.parquet bytes=279843 notice_date_stat_pairs=[('2026-12-12', '2026-12-07')] max=2026-12-12 min=2026-12-07 rows=未核实(no pyarrow in sandbox)
+ANN_LOG tail: 2026-12-07 106 | 2026-12-08 1996 | 2026-12-09 2032 | 2026-12-10 2074 | 2026-12-11 1735 | 2026-12-12 561 | ann_202612.parquet: 8503 rows
+LANDED full_daily_1210_1211_with_isST_amount=NO (daily_bs max 2026-12-09; panel max 2026-12-08; data-3y 12-10/11 price-only, amount/isST/turnover nonempty=0)
+LANDED dec_announcements=YES_PARTIAL (notice_date 2026-12-07..2026-12-12 in local parquet; fetched 2026-12-11, later announcements 未核实)
+RERUN_SCOPE panel rebuild +1 day to 2026-12-09 possible from daily_bs; 12-10/11 cannot enter isST/amount-filtered backtest; ann events notice<=2026-12-12 listable but entry/exit prices only to 2026-12-08 panel / 2026-12-09 daily_bs, so no new complete event-return window
+SPOTCHECK646 CLUSTER_FIRST years_parsed=9 n_sum=3402 ref_n=3402 weighted_net@0.5%=-0.076% ref=-0.076% diff_pp=-0.000
+SPOTCHECK646 INTERVAL_GE10 years_parsed=9 n_sum=2502 ref_n=2502 weighted_net@0.5%=+0.031% ref=+0.031% diff_pp=-0.000
+TRIALS 1 recheck (4 sources) + 1 arithmetic spotcheck (2 versions), 0 parameter scan
+DONE
