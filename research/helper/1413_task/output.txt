@@ -1,0 +1,24 @@
+PANEL cache_full5_v3_ext.npz days=1503 2020-09-28..2026-12-11 syms=3446 trading_days_after_2026-08-07=84 first_after=2026-08-10
+  2026-08-07 C_nonnan=3193 V_nonnan=3192
+  2026-12-08 C_nonnan=3192 V_nonnan=3191
+  2026-12-09 C_nonnan=3192 V_nonnan=3192
+  2026-12-11 C_nonnan=3191 V_nonnan=3191
+PANEL bs_aligned_v3_ext.npz days=1503 2020-09-28..2026-12-11 syms=3446 trading_days_after_2026-08-07=84 first_after=2026-08-10
+  2026-12-08 isST_true=140 amt_nonnan=3191
+  2026-12-09 isST_true=0 amt_nonnan=0
+  2026-12-11 isST_true=0 amt_nonnan=0
+PANEL turn_aligned_v3_ext.npz days=1503 2020-09-28..2026-12-11 syms=3446 trading_days_after_2026-08-07=84 first_after=2026-08-10
+DATA3Y total_rows=2313238 size=87988796 gap_rows=9575 gap_by_day={'2026-12-09': 3192, '2026-12-10': 3192, '2026-12-11': 3191} yr2026={'trading_days': 228, 'rows': 727091, 'stocks': 3212}
+HF1385 TOTAL got_bytes=82622374/82622374 found_stockdays=116/116 kept_rows=27956 expect240=27840 band=[23200,27956] retained_B=470788 retained_MB=0.4708 cap_MB=1.8987 B_per_row=16.84
+HF1385 BARS_PER_DAY_DIST {241: 116}
+HF1385 VERDICTS {'WARN': 10} BATCH=PASS
+HF1385 retained_files=10 retained_bytes=470788
+HF1389 INPUT remain n=919 bytes=7010232006 GB=7.010232 stockdays=10961 (929-10 done)
+HF1389 EXTRAP remain919 n=919 bytes=7010232006 | byte-method dl_s=3610.2(60.2min) dec_s=4227.9(70.5min) tot_s=7838.1(130.6min,2.18h) | count-method dl_s=3910.3(65.2min) dec_s=4579.4(76.3min) tot_s=8489.7(141.5min,2.36h) | inter
+HF1389 RETAIN_FULL rows=2669557 ret_B=44956195 ret_MB=44.96 | remain rows=2641601 ret_B=44485407 ret_MB=44.49 | byte-ratio对照 full_MB=40.42 (不可靠:留存由股日决定非文件大小)
+HF1389 CIRCUIT rules: 403/429/非200=整批立即停+余票not_attempted+不重试(承1385); 滚动10票dl速率<0.97MB/s(实测50%)暂停核查,<0.49MB/s(25%)停批; 单票实收字节!=清单字节=该票FAIL+整批停核(首批10/10逐字节等); 单票下载>3x(字节/1.94MB/s)超时停; 留存B/行>33.7(2x实测16.84)WARN核查, >~67(4x,约1385硬上限比
+HFBACKFILL pyarrow_unavailable=ModuleNotFoundError (date range cited from 1337 output, unverified here)
+GAP1413 hf_minute_missing_trading_days=84 2026-08-10..2026-12-11 daily_ohlcv_present_same_span=yes isST_amt_turn_missing_last3=2026-12-09..11
+CHANNELS1413 (plan only, none executed this item): 1)HF扩批929只历史流式(1389核算,止2026-08-07,补不了断档后); 2)日线新浪增量已通(12-09..11补9575行,data-3y manifest); 3)isST/amt/turnover回补源未核实(B渠道时点计划见1391,未实抓); 4)2026-08-08后分钟替代源(TDX/东财)未核实,沙箱受阻记录在案不绕; 5)竞价快照自2026-12-14起前向积累(首日落盘未核实)
+RULE1413 no_crawl_this_item; 403/429=stop_and_record_no_bypass_no_retry_storm
+DONE1413
