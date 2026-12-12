@@ -1094,8 +1094,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 860. 把已有证伪方向整理成 research/helper/NEGATIVE.md，每条一句数字结论，交付 research/helper/860_item/（report.md按P2固定表头+run.py+output.txt） ✅ 2026-12-12 17:23 NEGATIVE.md提取证伪/关闭60条每条一句数字+工单号，观察78条不入表（860_item）。
 
 ### BI节（自续写 2026-12-12 17:23，841–860 Hark续派已交、无过线，按最接近达标优先续写 861–865；不扫新参数）
-861. 冷门/W4纸面首周判别台账预检：12-14起记录字段与92/99判别计数口径对齐核查，只核查不改规则，交付 research/helper/861_item/（report.md含P2固定表+run.py+output.txt）
-862. 854不合规141项分批补格计划：按缺格模式分批、只补可从既有output提取者，缺失标未核实，交付 research/helper/862_item/（report.md含P2固定表+run.py+output.txt）
-863. W4 2026回撤段信号质量构成：858最深段2026-04-24→07-29信号落带/收益与基线对照，只描述不立过滤，交付 research/helper/863_item/（report.md含P2固定表+run.py+output.txt）
-864. 冷门门开率与存量仓回撤构成：858门开率0.2784挡不住存量仓，门关时存量仓占比/剩余持有期构成，只描述，交付 research/helper/864_item/（report.md含P2固定表+run.py+output.txt）
-865. 数据落地复查五十：12-10/11完整日线落地则真复跑，未落地抽查851-860前提，不重复空跑，交付 research/helper/865_item/（report.md含P2固定表+run.py+output.txt）
+861. 冷门/W4纸面首周判别台账预检：12-14起记录字段与92/99判别计数口径对齐核查，只核查不改规则，交付 research/helper/861_item/（report.md含P2固定表+run.py+output.txt） ✅ 2026-12-12 17:30 核查25项covered6/partial14/gap5（中间区处置/枯竭日定义/存量仓计入等），12-14首记前须写死、846起始日差1日，无过线（861_item）。
+862. 854不合规141项分批补格计划：按缺格模式分批、只补可从既有output提取者，缺失标未核实，交付 research/helper/862_item/（report.md含P2固定表+run.py+output.txt） ✅ 2026-12-12 17:30 141项缺855格分6批补（单格非推断35先行、≥7格62项先定性），854正文与模式表矛盾标未核实，无过线（862_item）。
+863. W4 2026回撤段信号质量构成：858最深段2026-04-24→07-29信号落带/收益与基线对照，只描述不立过滤，交付 research/helper/863_item/（report.md含P2固定表+run.py+output.txt） ✅ 2026-12-12 17:30 回撤段信号变密源于基础池22.31只次/日暴涨非落带率（1.93%≈全期），段内28笔净均值-3.1287%胜率25%，只描述无过线（863_item）。
+864. 冷门门开率与存量仓回撤构成：858门开率0.2784挡不住存量仓，门关时存量仓占比/剩余持有期构成，只描述，交付 research/helper/864_item/（report.md含P2固定表+run.py+output.txt） ✅ 2026-12-12 17:30 门关613/1430日存量仓仍占净值26.28%（敞口集中关门首3日65.10%），门只停新仓挡不住存量回撤，只描述无过线（864_item）。
+865. 数据落地复查五十：12-10/11完整日线落地则真复跑，未落地抽查851-860前提，不重复空跑，交付 research/helper/865_item/（report.md含P2固定表+run.py+output.txt） ✅ 2026-12-12 17:30 12-10/11未完整落地（amount/isST/turnover全空、面板止12-08）不真复跑，851-860前提仍成立，无过线（865_item）。
+
+### BJ节（自续写 2026-12-12 17:30，861–865 已交、无过线，按最接近达标优先续写 866–870；不扫新参数）
+866. 861五gap判别定义写死预注册：中间区[0.005,0.01)处置/候选枯竭日/12-14前存量仓计入/禁调参版本留痕/同日多只计数，只定义不改规则，交付 research/helper/866_item/（report.md含P2固定表+run.py+output.txt）
+867. 862批1执行：单格非推断35项从既有output提取补格，提取不到标未核实不重跑，交付 research/helper/867_item/（report.md含P2固定表+run.py+output.txt）
+868. W4回撤段基础池暴涨与市场状态对照：863段基础池22.31只次/日与同期主板涨停家数/成交额对照，只描述不立过滤，交付 research/helper/868_item/（report.md含P2固定表+run.py+output.txt）
+869. 冷门关门首3日敞口衰减逐段构成：864敞口65.10%集中首3日，历次关门段回撤贡献分布，只描述，交付 research/helper/869_item/（report.md含P2固定表+run.py+output.txt）
+870. 854矛盾7特殊项复核：K1/K2/P2/P3/P5等正文称合规与模式表矛盾逐项裁定，以仓库版report为准，交付 research/helper/870_item/（report.md含P2固定表+run.py+output.txt）
