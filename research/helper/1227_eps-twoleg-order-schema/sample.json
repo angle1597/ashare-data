@@ -1,0 +1,103 @@
+{
+ "schema_version": "1.0",
+ "record_type": "eps_twoleg_paper_order_table",
+ "status": "blocked_unverified",
+ "signal_date": "2026-12-09",
+ "entry_date": "2026-12-10",
+ "eps_cold_leg": {
+  "sleeve_weight": 0.5,
+  "slots": 8,
+  "hold_days": 10,
+  "gate_above20": true,
+  "eps_filter": {
+   "rule": "maskA_and_PIT_epsTTM_gt_0",
+   "eps_ttm_positive_required": true,
+   "fin_pubdate_max": "2026-11-02",
+   "verified": false
+  },
+  "funnel": {
+   "eligible": 2814,
+   "pool": 0,
+   "kept": 0,
+   "free_slots": 6
+  },
+  "positions": [
+   {
+    "code": "SIM000001",
+    "simulated": true,
+    "leg": "eps_cold",
+    "eps_flag": null,
+    "entry_date": "2026-12-10",
+    "sell_date": "2026-12-24",
+    "slot_weight_in_leg": 0.125,
+    "note": "占位模拟票,非真实候选;eps_flag未核实(12-09样本无eps字段)"
+   }
+  ]
+ },
+ "panic_leg": {
+  "sleeve_weight": 0.5,
+  "slots": 3,
+  "hold_days": 10,
+  "nDN": 12,
+  "trigger_threshold": 50,
+  "triggered": false,
+  "positions": []
+ },
+ "sleeve": {
+  "target_weights": {
+   "eps_cold": 0.5,
+   "panic": 0.5
+  },
+  "current_weights": {
+   "eps_cold": 0.56,
+   "panic": 0.44
+  },
+  "rebalance_rule": "monthly_first_trading_day_prior_close"
+ },
+ "rebalance_ledger": [
+  {
+   "date": "2026-12-09",
+   "leg": "eps_cold",
+   "weight_before": 0.56,
+   "weight_after": 0.5,
+   "transfer_weight": -0.06,
+   "debit": 0.0,
+   "credit": 0.06,
+   "simulated": true
+  },
+  {
+   "date": "2026-12-09",
+   "leg": "panic",
+   "weight_before": 0.44,
+   "weight_after": 0.5,
+   "transfer_weight": 0.06,
+   "debit": 0.06,
+   "credit": 0.0,
+   "simulated": true
+  }
+ ],
+ "selection": {
+  "method": "undefined",
+  "seed": null,
+  "deterministic_rule": null,
+  "candidate_order_hash": null
+ },
+ "cost": {
+  "roundtrip_tier": 0.005
+ },
+ "data_version": {
+  "panel_latest_date": "2026-12-09",
+  "fin_pubdate_max": "2026-11-02",
+  "isST_verified": false,
+  "amount_verified": false,
+  "turnover_verified": false,
+  "unverified_flags": [
+   "eps_flag_unverified",
+   "isST_amount_turnover_empty_2026-12-09",
+   "seed_pick_undefined",
+   "fin_daily_refresh_unverified",
+   "panic_nDN_from_1222_isST_placeholder"
+  ]
+ },
+ "_sample_source": "cold_2026-12-09.json(helper-63/paper)+1222(nDN_1209=12,fin_pubdate_max=2026-11-02);账本/当前权重为模拟漂移示例"
+}
