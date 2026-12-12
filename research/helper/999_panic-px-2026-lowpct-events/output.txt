@@ -1,0 +1,74 @@
+ASSERT999 ok events79 ev26=27 low_lt50=6 mid50_75=9 high_ge75=12 ge50=21 dec26=2026-12-04 dn=79 px=237 nb=2799 pctile=66.7 jul26_pctile_mean=50.9 isST_true={'2026-12-08': 140, '2026-12-09': 0, '2026-12-10': 0, '2026-12-11': 0}
+PANEL 2020-09-28..2026-12-11 T=1503 N=3446 main=3446 window=2021-01-04..2026-12-11
+EVENTS total=79 indep_iso_weeks=55 with_nb=75 executed_seq=48 ev26=27 low26=6 low_with_nb=6 low_exec=5
+DEF px=nonST_t-price_ge3 sequential; pctile=100*share month alldays px strictly below event px (989/994); 2026-12 verified 12-01..08 only
+DEF basket_gross=EW t+1 open to t+5 close (942 basket A); net05=gross-0.005; event layer overlaps, NOT portfolio terminal; cause unverified
+GROUPS 2026 by within-month px pctile
+GROUP LOW_lt50 n=6 with_nb=6 months=['2026-01', '2026-07', '2026-11'] pctile_mean=26.6 pctile_med=30.2 px_mean=143.7 dn_mean=66.0 dn_med=55.0 nb_mean=2878.5 exec=5 gross_mean=+0.0005 gross_med=+0.0092 gross_min=-0.0584 gross_max=+0.0547 gross_win=4/6 net05_mean=-0.0045 net05_med=+0.0042 net05_win=4/6
+GROUP MID_50_75 n=9 with_nb=9 months=['2026-01', '2026-03', '2026-06', '2026-07', '2026-10', '2026-11', '2026-12'] pctile_mean=61.1 pctile_med=61.9 px_mean=166.1 dn_mean=105.1 dn_med=79.0 nb_mean=2861.6 exec=5 gross_mean=-0.0053 gross_med=-0.0074 gross_min=-0.0587 gross_max=+0.0434 gross_win=4/9 net05_mean=-0.0103 net05_med=-0.0124 net05_win=4/9
+GROUP HIGH_ge75 n=12 with_nb=12 months=['2026-01', '2026-02', '2026-03', '2026-05', '2026-07', '2026-08', '2026-09', '2026-10', '2026-11'] pctile_mean=90.1 pctile_med=90.2 px_mean=164.7 dn_mean=94.5 dn_med=79.0 nb_mean=2859.3 exec=7 gross_mean=+0.0250 gross_med=+0.0344 gross_min=-0.0300 gross_max=+0.0772 gross_win=9/12 net05_mean=+0.0200 net05_med=+0.0294 net05_win=8/12
+GROUP GE50 n=21 with_nb=21 months=['2026-01', '2026-02', '2026-03', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10', '2026-11', '2026-12'] pctile_mean=77.7 pctile_med=83.3 px_mean=165.3 dn_mean=99.0 dn_med=79.0 nb_mean=2860.3 exec=12 gross_mean=+0.0120 gross_med=+0.0206 gross_min=-0.0587 gross_max=+0.0772 gross_win=13/21 net05_mean=+0.0070 net05_med=+0.0156 net05_win=12/21
+GROUP ALL2026 n=27 with_nb=27 months=['2026-01', '2026-02', '2026-03', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10', '2026-11', '2026-12'] pctile_mean=66.4 pctile_med=66.7 px_mean=160.5 dn_mean=91.7 dn_med=79.0 nb_mean=2864.3 exec=17 gross_mean=+0.0095 gross_med=+0.0146 gross_min=-0.0587 gross_max=+0.0772 gross_win=17/27 net05_mean=+0.0045 net05_med=+0.0096 net05_win=16/27
+DIFF LOW-GE50 gross_mean_diff=-0.0116 gross_med_diff=-0.0115 welch_t=-0.536 p=0.609 (n small/overlap, descriptive only)
+DIFF LOW-HIGH gross_mean_diff=-0.0245 gross_med_diff=-0.0252 welch_t=-1.120 p=0.300 (n small/overlap, descriptive only)
+DIFF LOW-MID gross_mean_diff=+0.0057 gross_med_diff=+0.0166 welch_t=0.243 p=0.814 (n small/overlap, descriptive only)
+MONTHLY2026 month n_ev low mid high pctile_mean gross_mean gross_med low_dates
+MON 2026-01 n_ev=4 low=2 mid=1 high=1 pctile_mean=55.0 gross_n=4 gross_mean=+0.0204 gross_med=+0.0163 low_dates=['2026-01-13', '2026-01-30']
+MON 2026-02 n_ev=1 low=0 mid=0 high=1 pctile_mean=85.7 gross_n=1 gross_mean=+0.0301 gross_med=+0.0301 low_dates=[]
+MON 2026-03 n_ev=2 low=0 mid=1 high=1 pctile_mean=72.7 gross_n=2 gross_mean=+0.0395 gross_med=+0.0395 low_dates=[]
+MON 2026-04 n_ev=0
+MON 2026-05 n_ev=1 low=0 mid=0 high=1 pctile_mean=83.3 gross_n=1 gross_mean=-0.0089 gross_med=-0.0089 low_dates=[]
+MON 2026-06 n_ev=1 low=0 mid=1 high=0 pctile_mean=61.9 gross_n=1 gross_mean=-0.0423 gross_med=-0.0423 low_dates=[]
+MON 2026-07 n_ev=7 low=3 mid=2 high=2 pctile_mean=50.9 gross_n=7 gross_mean=+0.0014 gross_med=+0.0004 low_dates=['2026-07-06', '2026-07-28', '2026-07-30']
+MON 2026-08 n_ev=1 low=0 mid=0 high=1 pctile_mean=95.2 gross_n=1 gross_mean=+0.0146 gross_med=+0.0146 low_dates=[]
+MON 2026-09 n_ev=1 low=0 mid=0 high=1 pctile_mean=90.5 gross_n=1 gross_mean=-0.0015 gross_med=-0.0015 low_dates=[]
+MON 2026-10 n_ev=3 low=0 mid=1 high=2 pctile_mean=84.3 gross_n=3 gross_mean=+0.0254 gross_med=+0.0388 low_dates=[]
+MON 2026-11 n_ev=5 low=1 mid=2 high=2 pctile_mean=66.7 gross_n=5 gross_mean=-0.0054 gross_med=-0.0376 low_dates=['2026-11-16']
+MON 2026-12 n_ev=1 low=0 mid=1 high=0 pctile_mean=66.7 gross_n=1 gross_mean=+0.0434 gross_med=+0.0434 low_dates=[]
+LOW_MONTH_CONC {'2026-01': 2, '2026-07': 3, '2026-11': 1} months_with_low=3 max_month_share=3/6=50.0%
+LOW_DETAIL date dn px month_n month_px_mean pctile nb gross net05 exec
+LOW 2026-01-13 dn=55 px=97 month_n=20 month_px_mean=98.2 pctile=35.0 nb=2930 gross=+0.0114 net05=+0.0064 exec=1
+LOW 2026-01-30 dn=55 px=96 month_n=20 month_px_mean=98.2 pctile=30.0 nb=2936 gross=+0.0070 net05=+0.0020 exec=1
+LOW 2026-07-06 dn=52 px=162 month_n=23 month_px_mean=170.6 pctile=17.4 nb=2854 gross=-0.0582 net05=-0.0632 exec=1
+LOW 2026-07-28 dn=54 px=163 month_n=23 month_px_mean=170.6 pctile=30.4 nb=2859 gross=+0.0463 net05=+0.0413 exec=1
+LOW 2026-07-30 dn=100 px=159 month_n=23 month_px_mean=170.6 pctile=8.7 nb=2840 gross=+0.0547 net05=+0.0497 exec=0
+LOW 2026-11-16 dn=80 px=185 month_n=21 month_px_mean=199.0 pctile=38.1 nb=2852 gross=-0.0584 net05=-0.0634 exec=1
+EV2026_DETAIL date group dn px pctile nb gross net05 exec
+EV26 2026-01-13 LOW dn=55 px=97 pctile=35.0 nb=2930 gross=+0.0114 net05=+0.0064 exec=1
+EV26 2026-01-15 MID dn=57 px=101 pctile=65.0 nb=2923 gross=+0.0213 net05=+0.0163 exec=0
+EV26 2026-01-16 HIGH dn=53 px=108 pctile=90.0 nb=2925 gross=+0.0421 net05=+0.0371 exec=0
+EV26 2026-01-30 LOW dn=55 px=96 pctile=30.0 nb=2936 gross=+0.0070 net05=+0.0020 exec=1
+EV26 2026-02-02 HIGH dn=117 px=100 pctile=85.7 nb=2931 gross=+0.0301 net05=+0.0251 exec=0
+EV26 2026-03-03 MID dn=79 px=95 pctile=50.0 nb=2937 gross=+0.0371 net05=+0.0321 exec=1
+EV26 2026-03-23 HIGH dn=98 px=124 pctile=95.5 nb=2916 gross=+0.0419 net05=+0.0369 exec=1
+EV26 2026-05-29 HIGH dn=59 px=118 pctile=83.3 nb=2869 gross=-0.0089 net05=-0.0139 exec=1
+EV26 2026-06-23 MID dn=50 px=145 pctile=61.9 nb=2865 gross=-0.0423 net05=-0.0473 exec=1
+EV26 2026-07-06 LOW dn=52 px=162 pctile=17.4 nb=2854 gross=-0.0582 net05=-0.0632 exec=1
+EV26 2026-07-08 HIGH dn=57 px=183 pctile=82.6 nb=2833 gross=+0.0004 net05=-0.0046 exec=0
+EV26 2026-07-13 HIGH dn=204 px=191 pctile=95.7 nb=2829 gross=-0.0300 net05=-0.0350 exec=1
+EV26 2026-07-17 MID dn=222 px=173 pctile=56.5 nb=2847 gross=-0.0238 net05=-0.0288 exec=0
+EV26 2026-07-20 MID dn=239 px=176 pctile=65.2 nb=2849 gross=+0.0206 net05=+0.0156 exec=1
+EV26 2026-07-28 LOW dn=54 px=163 pctile=30.4 nb=2859 gross=+0.0463 net05=+0.0413 exec=1
+EV26 2026-07-30 LOW dn=100 px=159 pctile=8.7 nb=2840 gross=+0.0547 net05=+0.0497 exec=0
+EV26 2026-08-19 HIGH dn=160 px=150 pctile=95.2 nb=2870 gross=+0.0146 net05=+0.0096 exec=1
+EV26 2026-09-28 HIGH dn=72 px=143 pctile=90.5 nb=2881 gross=-0.0015 net05=-0.0065 exec=1
+EV26 2026-10-22 MID dn=58 px=162 pctile=70.6 nb=2869 gross=-0.0074 net05=-0.0124 exec=1
+EV26 2026-10-29 HIGH dn=57 px=184 pctile=88.2 nb=2846 gross=+0.0449 net05=+0.0399 exec=1
+EV26 2026-10-30 HIGH dn=104 px=191 pctile=94.1 nb=2837 gross=+0.0388 net05=+0.0338 exec=0
+EV26 2026-11-16 LOW dn=80 px=185 pctile=38.1 nb=2852 gross=-0.0584 net05=-0.0634 exec=1
+EV26 2026-11-17 MID dn=82 px=195 pctile=52.4 nb=2838 gross=-0.0587 net05=-0.0637 exec=0
+EV26 2026-11-19 MID dn=80 px=211 pctile=61.9 nb=2827 gross=-0.0376 net05=-0.0426 exec=0
+EV26 2026-11-20 HIGH dn=86 px=234 pctile=85.7 nb=2797 gross=+0.0507 net05=+0.0457 exec=0
+EV26 2026-11-25 HIGH dn=67 px=250 pctile=95.2 nb=2778 gross=+0.0772 net05=+0.0722 exec=1
+EV26 2026-12-04 MID dn=79 px=237 pctile=66.7 nb=2799 gross=+0.0434 net05=+0.0384 exec=1
+NOTE low n=6, same-month events share month distribution and overlapping 5d baskets are not independent; no filter/rule, cause unverified
+EXEC cost=0.0025 term=1.6661 mdd=-0.1734 n=48
+EXEC cost=0.005 term=1.4791 mdd=-0.1759 n=48
+EXEC cost=0.01 term=1.1647 mdd=-0.1869 n=48
+SEG05 2021-23=1.1061 2024-26_ratio=1.3372
+YEARLY05_exec_curve={2021: 1.0765, 2022: 0.9787, 2023: 1.0498, 2024: 1.1054, 2025: 1.162, 2026: 1.0411}
+YEAR_EVENTS 2021=12 2022=12 2023=2 2024=19 2025=7 2026=27
+BENCH term=1.3572 mdd=-0.3080
+WEEKLY n=304 t_self=1.089 t_vs_bench=0.157
+TRIALS=1 descriptive 2026 low-pctile event composition only, no rule/filter/search; cause unverified
+DONE
