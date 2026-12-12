@@ -1,0 +1,54 @@
+PANEL 2020-09-28..2026-12-11 T=1503 N=3446 main=3446
+CONV1037 signal_day S=2026-12-10 09:32 table; data cutoff=2026-12-09 close; entry_day=2026-12-10; next_day_check=2026-12-11; capital=10000; panel 2020-09-28..2026-12-11 N=3446 main=3446; signal fields indexed <=cutoff only; check fields post-hoc S/S+1 actuals, not knowable at signal time; auction_0925 fields blank=未核实 (HELPER124竞价快照未验证); 2026-12-09..11 isST placeholder False unverified (942) if cutoff/entry in that range
+WARN1037 cutoff in 2026-12-09..11: isST占位False、amount/turnover缺失，未核实；信号计数须待真实isST复核
+
+[SIGNAL cold] timing: maskA/above/close/isST all @2026-12-09 close; gate_above_MA20=True (engine: gate closed -> no cold entry on S); candidates=3
+sym close_cutoff isST_cutoff intended_entry
+sh603378 3.8200 False 2026-12-10_close_if_gate_open
+sz002743 3.6100 False 2026-12-10_close_if_gate_open
+sz002816 14.9900 False 2026-12-10_close_if_gate_open
+
+[SIGNAL w4_pre] timing: LU@2026-12-09, no LU@2026-12-08, rp60/close/isST @2026-12-09 close; pre_candidates=15; entry conditional on S open ratio in [0.960,0.970] (09:25 auction snapshot 未核实 -> auction fields blank, band prices from cutoff close only)
+sym close_cutoff rp60_cutoff band_low band_high auction_open auction_ratio
+sh600114 20.5200 0.3763 19.6992 19.9044  未核实
+sh600749 11.7400 0.3306 11.2704 11.3878  未核实
+sh603122 10.5300 0.2933 10.1088 10.2141  未核实
+sh603203 37.6000 0.4634 36.0960 36.4720  未核实
+sh603320 15.6200 0.4605 14.9952 15.1514  未核实
+sh603370 24.9800 0.3873 23.9808 24.2306  未核实
+sh603418 41.7700 0.4008 40.0992 40.5169  未核实
+sh603929 93.3700 0.2131 89.6352 90.5689  未核实
+sh605366 6.9900 0.2573 6.7104 6.7803  未核实
+sz000428 3.7500 0.3534 3.6000 3.6375  未核实
+sz000592 6.5900 0.3174 6.3264 6.3923  未核实
+sz001212 26.2900 0.2984 25.2384 25.5013  未核实
+sz002339 6.4600 0.3722 6.2016 6.2662  未核实
+sz002724 10.4400 0.4810 10.0224 10.1268  未核实
+sz003005 13.9800 0.4393 13.4208 13.5606  未核实
+
+[SIGNAL panic] timing: nDN (main-board limit-down count) @2026-12-09 close=12; trigger(>=50)=False; ranked picks (r20/vr @2026-12-09 close, top10 shown, engine takes up to 3 free slots at S close)=0
+
+[CHECK post-hoc] entry-day 2026-12-10 actuals + next-day 2026-12-11 actuals backfilled AFTER the fact; sealed/suspended/close<3/lot-f were NOT all knowable at 09:32 on S; open_ratio uses daily-bar open (post-hoc), NOT 09:25 auction snapshot (未核实)
+leg sym entry_traded entry_sealed_LU entry_close entry_lt3 entry_px lot_shares lot_f open_ratio_actual w4_in_band next_traded next_sealed_LD next_close verdict
+cold sh603378 True False 3.7100 False 3.7100 2600 0.9646 1.0079 None True False 3.5800 可成交(事后核对)
+cold sz002743 True False 3.5300 False 3.5300 2800 0.9884 0.9972 None True False 3.6400 可成交(事后核对)
+cold sz002816 True False 14.8000 False 14.8000 600 0.8880 1.0113 None True False 14.8200 可成交(事后核对)
+w4 sh600114 True False 21.2000 False 20.9700 400 0.8388 1.0219 False True False 21.0700 未触发-开盘比不在[0.960,0.970]
+w4 sh600749 True True 12.9100 False 12.0300 800 0.9624 1.0247 False True False 13.6200 未触发-开盘比不在[0.960,0.970]
+w4 sh603122 True False 11.0600 False 10.2600 900 0.9234 0.9744 False True False 10.9000 未触发-开盘比不在[0.960,0.970]
+w4 sh603203 True True 41.3600 False 39.9100 200 0.7982 1.0614 False True False 39.8900 未触发-开盘比不在[0.960,0.970]
+w4 sh603320 True False 15.8000 False 15.0200 600 0.9012 0.9616 True True False 15.5300 可成交(事后核对)
+w4 sh603370 True True 27.4800 False 27.2500 300 0.8175 1.0909 False True False 30.2300 未触发-开盘比不在[0.960,0.970]
+w4 sh603418 True False 41.8500 False 42.4400 200 0.8488 1.0160 False True False 42.0200 未触发-开盘比不在[0.960,0.970]
+w4 sh603929 True False 92.0000 False 96.8500 100 0.9685 1.0373 False True False 88.5900 未触发-开盘比不在[0.960,0.970]
+w4 sh605366 True True 7.6900 False 7.2900 1300 0.9477 1.0429 False True False 7.8400 未触发-开盘比不在[0.960,0.970]
+w4 sz000428 True False 3.9900 False 3.6100 2700 0.9747 0.9627 True True False 3.9400 可成交(事后核对)
+w4 sz000592 True False 6.9400 False 6.4100 1500 0.9615 0.9727 False True False 6.9900 未触发-开盘比不在[0.960,0.970]
+w4 sz001212 True False 25.5900 False 26.7200 300 0.8016 1.0164 False True False 24.5500 未触发-开盘比不在[0.960,0.970]
+w4 sz002339 True False 6.9200 False 6.6900 1400 0.9366 1.0356 False True False 6.6800 未触发-开盘比不在[0.960,0.970]
+w4 sz002724 True False 11.1500 False 11.0000 900 0.9900 1.0536 False True False 10.7800 未触发-开盘比不在[0.960,0.970]
+w4 sz003005 True False 14.3000 False 14.4400 600 0.8664 1.0329 False True False 13.2100 未触发-开盘比不在[0.960,0.970]
+
+SUMMARY1037 S=2026-12-10 cutoff=2026-12-09 cold_candidates=3 gate_open=True w4_pre=15 w4_in_band_actual_open=2 ['sh603320', 'sz000428'] panic_nDN=12 panic_trigger=False panic_picks_shown=0 check_rows=18 verdicts={'可成交(事后核对)': 5, '未触发-开盘比不在[0.960,0.970]': 13}
+NOTE1037 paper only, no orders, no email; auction snapshot unverified (blank, not fabricated); isST 2026-12-09..11 placeholder unverified; sealed-limit proxy luS/dnS from daily bars, intraday queue fill unverified; slippage beyond lot-f unverified. trials=1 tool script, zero new parameters/search.
+DONE1037
