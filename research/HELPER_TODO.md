@@ -1308,11 +1308,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1021. 索引增量更新十一：把1007-1016结论并入research/helper/00_index.md，正式过线计数复核；交付 research/helper/1021_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 21:03 1007-1016共10行并入00_index.md旧条目零改动,正式过线复核仍0（1021_index-update11）。
 
 ### CJ节（自续写 2026-12-12 21:03，1017–1021 已交、无过线，按最接近达标优先续写 1022–1026；不扫新参数、不做data-recheck类）
-1022. 冷门rank13成员持续构成：1017的11只成员-日持续天数/Jaccard与rank18成员对照，只描述；交付 research/helper/1022_*/（report.md+run.py+output.txt，按P2固定表）
-1023. 恐慌对照6票rank1两票构成：1018的sh603037/sz001306逐日增量与同批sh605086及余批对照，只描述；交付 research/helper/1023_*/（report.md+run.py+output.txt，按P2固定表）
-1024. 恐慌2024-02-05篮子成分分布构成：1019成分股收益分位/跌停式与非跌停式逐日路径，只描述原因未核实；交付 research/helper/1024_*/（report.md+run.py+output.txt，按P2固定表）
-1025. 三腿2026-08 W4剩余正部8-31队列构成：1020的sh605006/sh600714入选种子与7-31带入对照，只描述；交付 research/helper/1025_*/（report.md+run.py+output.txt，按P2固定表）
-1026. DAILY_20261212终版二：22:00前汇总当日打勾计数（含1012-1021）、过线0、卡点与12-13的124触发，更新 research/helper/DAILY_20261212.md；交付 research/helper/1026_*/（report.md+run.py+output.txt，按P2固定表）
+1022. 冷门rank13成员持续构成：1017的11只成员-日持续天数/Jaccard与rank18成员对照，只描述；交付 research/helper/1022_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 21:11 rank13厚而轮换(11只平均持续1.6364日,≥2日4只贡献0.6111,相邻Jaccard均值0.2917)vs rank18薄而复现(6只平均1.8333日,≥2日贡献0.8182,含isST占位未核实),只描述无过线（1022_rank13-member-persistence-vs-rank18）。
+1023. 恐慌对照6票rank1两票构成：1018的sh603037/sz001306逐日增量与同批sh605086及余批对照，只描述；交付 research/helper/1023_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 21:11 rank1两票sh603037/sz001306合计-0.0704占对照6票54.31%,d9+d10占53.06%且d8-d10均排最负2位,逐日份额d5/d7/d8失真已标注,只描述无过线（1023_panic-mates6-rank1-two-daily）。
+1024. 恐慌2024-02-05篮子成分分布构成：1019成分股收益分位/跌停式与非跌停式逐日路径，只描述原因未核实；交付 research/helper/1024_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 21:11 2024-02-05篮子成分5日收益中位+0.1471/胜率0.9776,跌停式1233只与非跌停式1485只cum差k2最大+0.1047、k5收窄+0.0058,原因未核实无过线（1024_panic_20240205_basket_distribution）。
+1025. 三腿2026-08 W4剩余正部8-31队列构成：1020的sh605006/sh600714入选种子与7-31带入对照，只描述；交付 research/helper/1025_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 21:11 剩余正部均值0.0042中8-31占0.6642(sh605006占0.5489/sh600714占0.1153),7-31带入正部非零0.0014占0.3358全为sh603171,只描述无过线（1025_three-leg-2026aug-w4-0831-cohort）。
+1026. DAILY_20261212终版二：22:00前汇总当日打勾计数（含1012-1021）、过线0、卡点与12-13的124触发，更新 research/helper/DAILY_20261212.md；交付 research/helper/1026_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 21:11 DAILY_20261212终版二已推(打勾1013/当日870/1012-1021全打勾/正式过线0/卡点13/明日124)（1026_daily-final2）。
 
 1027. 冷门池v2 参数邻域：价格下限3/4/5元、市值分档，扣0.5%终值中位与两段；交付 research/helper/1027_*/（report.md+run.py+output.txt，按P2固定表）
 1028. 冷门池v2 滑点0.3/0.5/1%逐档终值与回撤；交付 research/helper/1028_*/（report.md+run.py+output.txt，按P2固定表）
