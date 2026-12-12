@@ -1,0 +1,25 @@
+BASE823 W4 mu0=0.00348 sd0=0.04660 s=0.07468 t0=1.30 weeks0=303 min_f_10y=0.895 max_g_10y=1.111 (source: 818 published output.txt)
+BASE823 COLD mu0=0.00223 sd0=0.02773 s=0.08043 t0=1.40 weeks0=303 min_f_10y=0.789 max_g_10y=1.234 (source: 818 published output.txt)
+RATIO823 COLD/W4 mu=0.6408 (low 35.9%) sd=0.5951 (low 40.5%) s=1.0770
+VERIFY_SIMPLE823 W4 min_f=0.933 max_g=1.071 vs 818 0.895/1.111 -> does NOT reproduce
+VERIFY_POOLED823 W4 min_f=0.895 max_g=1.111 vs 818 0.895/1.111 -> reproduces
+VERIFY_SIMPLE823 COLD min_f=0.867 max_g=1.154 vs 818 0.789/1.234 -> does NOT reproduce
+VERIFY_POOLED823 COLD min_f=0.789 max_g=1.234 vs 818 0.789/1.234 -> reproduces
+LOG823 ln_s_gap=+0.0741 = mu_part -0.4450 + sd_part +0.5191 gross=0.9641 residual_share=0.0768 hedge_multiple=13.02 offset_ratio=0.8573
+COMBO823 mu_from=W4 sd_from=W4 mu=0.00348 sd=0.04660 s=0.07468 implied_t0=1.300 N5:f=1.279,g=0.731 N10:f=0.895,g=1.111 N20:f=0.652,g=1.458
+COMBO823 mu_from=W4 sd_from=COLD mu=0.00348 sd=0.02773 s=0.12550 implied_t0=2.184 N5:f=0.289,g=1.906 N10:f=0.297,g=2.132 N20:f=0.270,g=2.557
+COMBO823 mu_from=COLD sd_from=W4 mu=0.00223 sd=0.04660 s=0.04785 implied_t0=0.833 N5:f=2.649,g=INFEASIBLE(g2=-0.467) N10:f=1.723,g=0.404 N20:f=1.181,g=0.838
+COMBO823 mu_from=COLD sd_from=COLD mu=0.00223 sd=0.02773 s=0.08042 implied_t0=1.400 N5:f=1.104,g=0.898 N10:f=0.789,g=1.234 N20:f=0.585,g=1.585
+DECOMP823 min_f N=5y W4=1.279 COLD=1.104 net=-0.174 order_mu_first mu=+1.370 sd=-1.544 order_sd_first sd=-0.990 mu=+0.815 shapley mu=+1.093 sd=-1.267 shapley_sum=-0.174 gross_hedge=2.360 residual_share=0.0739 hedge_multiple=13.53 mu_over_net=6.26 sd_over_net=7.26 offset_ratio=0.8623
+DECOMP823 min_f N=10y W4=0.895 COLD=0.789 net=-0.105 order_mu_first mu=+0.828 sd=-0.934 order_sd_first sd=-0.598 mu=+0.493 shapley mu=+0.661 sd=-0.766 shapley_sum=-0.105 gross_hedge=1.427 residual_share=0.0739 hedge_multiple=13.53 mu_over_net=6.26 sd_over_net=7.26 offset_ratio=0.8623
+DECOMP823 min_f N=20y W4=0.652 COLD=0.585 net=-0.067 order_mu_first mu=+0.529 sd=-0.596 order_sd_first sd=-0.382 mu=+0.315 shapley mu=+0.422 sd=-0.489 shapley_sum=-0.067 gross_hedge=0.911 residual_share=0.0739 hedge_multiple=13.53 mu_over_net=6.26 sd_over_net=7.26 offset_ratio=0.8623
+DECOMP823 max_g N=5y INFEASIBLE counterfactual (COLD mu + W4 sd: even g=0 pooled t<2); g-space Shapley undefined, g2-space decomposition below
+DECOMP823 max_g2 N=5y W4=0.534 COLD=0.806 net=+0.271 order_mu_first mu=-1.002 sd=+1.273 order_sd_first sd=+3.100 mu=-2.829 shapley mu=-1.915 sd=+2.187 shapley_sum=+0.271 gross_hedge=4.102 residual_share=0.0661 hedge_multiple=15.12 mu_over_net=7.06 sd_over_net=8.06 offset_ratio=0.8759
+DECOMP823 max_g N=10y W4=1.111 COLD=1.234 net=+0.124 order_mu_first mu=-0.707 sd=+0.830 order_sd_first sd=+1.022 mu=-0.898 shapley mu=-0.802 sd=+0.926 shapley_sum=+0.124 gross_hedge=1.728 residual_share=0.0715 hedge_multiple=13.98 mu_over_net=6.49 sd_over_net=7.49 offset_ratio=0.8665
+DECOMP823 max_g2 N=10y W4=1.233 COLD=1.523 net=+0.290 order_mu_first mu=-1.070 sd=+1.360 order_sd_first sd=+3.313 mu=-3.023 shapley mu=-2.046 sd=+2.336 shapley_sum=+0.290 gross_hedge=4.383 residual_share=0.0661 hedge_multiple=15.12 mu_over_net=7.06 sd_over_net=8.06 offset_ratio=0.8759
+DECOMP823 max_g N=20y W4=1.458 COLD=1.585 net=+0.127 order_mu_first mu=-0.621 sd=+0.748 order_sd_first sd=+1.098 mu=-0.972 shapley mu=-0.796 sd=+0.923 shapley_sum=+0.127 gross_hedge=1.719 residual_share=0.0738 hedge_multiple=13.55 mu_over_net=6.28 sd_over_net=7.28 offset_ratio=0.8626
+DECOMP823 max_g2 N=20y W4=2.127 COLD=2.513 net=+0.386 order_mu_first mu=-1.425 sd=+1.811 order_sd_first sd=+4.410 mu=-4.024 shapley mu=-2.725 sd=+3.111 shapley_sum=+0.386 gross_hedge=5.835 residual_share=0.0661 hedge_multiple=15.12 mu_over_net=7.06 sd_over_net=8.06 offset_ratio=0.8759
+SLACK823 N=5y margin_decay_tolerated W4=-0.279 COLD=-0.104 vol_amplification_tolerated W4=-0.269 COLD=-0.102
+SLACK823 N=10y margin_decay_tolerated W4=+0.105 COLD=+0.211 vol_amplification_tolerated W4=+0.111 COLD=+0.234
+SLACK823 N=20y margin_decay_tolerated W4=+0.348 COLD=+0.415 vol_amplification_tolerated W4=+0.458 COLD=+0.585
+DONE823 trials=16 counterfactual boundary solves (4 mu/sd combos x 3 horizons + verification); inputs=818 published numbers only; descriptive decomposition only, no candidate
