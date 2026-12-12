@@ -1,0 +1,75 @@
+MANIFEST /home/hatch/workspace/18w-work/data/cache_full5_9y.npz sha256=840f6d2f053aa328fdd2838d7b8adc2e88f3dc45d116a59dc11b21c7c79f0942 bytes=122883988
+MANIFEST /home/hatch/workspace/18w-work/bs_aligned_9y.npz sha256=e4eeb1bd576f029e14f7da06f435e61f722bcea1661bfea59ca7978706018fdb bytes=40545077
+PANEL9Y T=2167 N=3446 2018-01-02..2026-12-08 main=3446/3446
+REPRO n=7923 net_mean=+0.104% net_med=-0.230% win=48.6%  (593 ref n=7923 mean~+0.104% med~-0.230%)
+REPRO cold gate-open n=7923 net_mean@0.5%=+0.104% (658 anchor 7923/+0.104%)
+FUNNEL gate_open=7923 gap_finite=7923 low<-3%=58 body-3~+3%=7777 high>3%=88 nan=0
+ANCHOR653 high_n=88 net=-2.035% (ref -2.035%) body_n=7777 net=+0.152% (ref +0.152%)
+COST cost=0.25% high_net=-1.785% body_net=+0.402% diff=-2.187pp (cost-invariant)
+COST cost=0.50% high_net=-2.035% body_net=+0.152% diff=-2.187pp (cost-invariant)
+COST cost=1.00% high_net=-2.535% body_net=-0.348% diff=-2.187pp (cost-invariant)
+
+WEEKLY_PAIRED_DIFF weeks_paired=63 mean=-3.498pp med=-4.701pp sd=6.886pp neg_weeks=44/63 t=-4.032 (658 ref 63wk/-3.498pp/44neg/t=-4.032)
+PAIRED_DIST med=-4.701pp p10=-12.237pp p90=+6.189pp pos_weeks=19/63 (30.2%)
+
+== YEARLY paired diff (658 reproduction) ==
+YEAR 2018 paired_weeks=3 high_n=3 body_n=58 diff_mean=-3.723pp med=-3.534pp sd=2.816pp t=-2.290 neg=3/3
+YEAR 2019 paired_weeks=10 high_n=12 body_n=344 diff_mean=-3.149pp med=-3.232pp sd=4.390pp t=-2.268 neg=6/10
+YEAR 2020 paired_weeks=6 high_n=6 body_n=159 diff_mean=-7.421pp med=-6.482pp sd=7.141pp t=-2.545 neg=5/6
+YEAR 2021 paired_weeks=8 high_n=11 body_n=305 diff_mean=-4.586pp med=-5.014pp sd=5.721pp t=-2.267 neg=7/8
+YEAR 2022 paired_weeks=9 high_n=13 body_n=373 diff_mean=-1.978pp med=-3.094pp sd=6.729pp t=-0.882 neg=6/9
+YEAR 2023 paired_weeks=3 high_n=3 body_n=127 diff_mean=+3.149pp med=+0.693pp sd=12.482pp t=+0.437 neg=1/3
+YEAR 2024 paired_weeks=13 high_n=28 body_n=1343 diff_mean=-3.922pp med=-5.709pp sd=8.585pp t=-1.647 neg=8/13
+YEAR 2025 paired_weeks=8 high_n=9 body_n=233 diff_mean=-5.747pp med=-7.199pp sd=6.122pp t=-2.655 neg=7/8
+YEAR 2026 paired_weeks=3 high_n=3 body_n=64 diff_mean=+2.939pp med=+2.392pp sd=3.365pp t=+1.513 neg=1/3
+YEAR_SIGN neg=7/9 [2018, 2019, 2020, 2021, 2022, 2024, 2025] pos=2/9 [2023, 2026] (658 ref neg7/9, pos 2023/2026 each 3wk)
+REPRO658_OK pooled t=-4.032, yearly neg 7/9, 2023 +3.149pp/3wk, 2026 +2.939pp/3wk
+
+== 668 SPLIT n_high 1 vs >=2 ==
+N_HIGH_DIST n_high=1:47wk(47high) n_high=2:13wk(26high) n_high=5:3wk(15high) total_wk=63 total_high=88
+SPLIT pooled63 weeks=63 (100.0% of 63) high_n=88 body_n=3006 diff_mean=-3.498pp diff_sum=-220.378pp med=-4.701pp p10=-12.237pp p90=+6.189pp sd=6.886pp se=0.868pp t=-4.032 neg=44/63 (69.8%) pos=19/63 (30.2%) wk_high_avg=-2.722% wk_body_avg=+0.776% n_high_range=1..5 n_body_med=33
+SPLIT single_n1 weeks=47 (74.6% of 63) high_n=47 body_n=1583 diff_mean=-3.438pp diff_sum=-161.585pp med=-4.970pp p10=-11.771pp p90=+5.357pp sd=6.689pp se=0.976pp t=-3.524 neg=32/47 (68.1%) pos=15/47 (31.9%) wk_high_avg=-3.250% wk_body_avg=+0.188% n_high_range=1..1 n_body_med=28
+SPLIT multi_n>=2 weeks=16 (25.4% of 63) high_n=41 body_n=1423 diff_mean=-3.675pp diff_sum=-58.793pp med=-4.016pp p10=-11.743pp p90=+7.285pp sd=7.665pp se=1.916pp t=-1.918 neg=12/16 (75.0%) pos=4/16 (25.0%) wk_high_avg=-1.172% wk_body_avg=+2.502% n_high_range=2..5 n_body_med=52
+CONTRIB single_n1 share_of_pooled_diff_sum=+73.3% (pooled sum -220.378pp) contrib_to_pooled_mean=-2.565pp of -3.498pp
+CONTRIB multi_n>=2 share_of_pooled_diff_sum=+26.7% (pooled sum -220.378pp) contrib_to_pooled_mean=-0.933pp of -3.498pp
+DROP_SINGLE weeks_left=16 mean=-3.675pp t=-1.918 neg=12/16 (identical to multi_n>=2 row)
+DROP_MULTI weeks_left=47 mean=-3.438pp t=-3.524 neg=32/47 (identical to single_n1 row)
+GROUP_DIFF single_minus_multi=+0.237pp welch_se=2.150pp welch_t=+0.110 (descriptive, weeks not independent)
+
+== YEARLY by group ==
+YEARGRP 2018 n1 weeks=3 high_n=3 diff_mean=-3.723pp neg=3/3 t=-2.290
+YEARGRP 2018 n>=2 weeks=0
+YEARGRP 2019 n1 weeks=8 high_n=8 diff_mean=-2.618pp neg=4/8 t=-1.671
+YEARGRP 2019 n>=2 weeks=2 high_n=4 diff_mean=-5.271pp neg=2/2 t=nan(<3wk)
+YEARGRP 2020 n1 weeks=6 high_n=6 diff_mean=-7.421pp neg=5/6 t=-2.545
+YEARGRP 2020 n>=2 weeks=0
+YEARGRP 2021 n1 weeks=5 high_n=5 diff_mean=-6.294pp neg=5/5 t=-4.023
+YEARGRP 2021 n>=2 weeks=3 high_n=6 diff_mean=-1.739pp neg=2/3 t=-0.358
+YEARGRP 2022 n1 weeks=5 high_n=5 diff_mean=-2.601pp neg=3/5 t=-1.245
+YEARGRP 2022 n>=2 weeks=4 high_n=8 diff_mean=-1.200pp neg=3/4 t=-0.253
+YEARGRP 2023 n1 weeks=3 high_n=3 diff_mean=+3.149pp neg=1/3 t=+0.437
+YEARGRP 2023 n>=2 weeks=0
+YEARGRP 2024 n1 weeks=7 high_n=7 diff_mean=-2.621pp neg=4/7 t=-0.778
+YEARGRP 2024 n>=2 weeks=6 high_n=21 diff_mean=-5.440pp neg=4/6 t=-1.525
+YEARGRP 2025 n1 weeks=7 high_n=7 diff_mean=-5.769pp neg=6/7 t=-2.308
+YEARGRP 2025 n>=2 weeks=1 high_n=2 diff_mean=-5.595pp neg=1/1 t=nan(<3wk)
+YEARGRP 2026 n1 weeks=3 high_n=3 diff_mean=+2.939pp neg=1/3 t=+1.513
+YEARGRP 2026 n>=2 weeks=0
+SEGGRP 2018-20 pooled weeks=19 mean=-4.589pp med=-5.187pp neg=14/19 t=-3.738
+SEGGRP 2018-20 n1 weeks=17 mean=-4.508pp med=-5.187pp neg=12/17 t=-3.360
+SEGGRP 2018-20 n>=2 weeks=2 mean=-5.271pp t=nan
+SEGGRP 2021-23 pooled weeks=20 mean=-2.252pp med=-4.016pp neg=14/20 t=-1.365
+SEGGRP 2021-23 n1 weeks=13 mean=-2.695pp med=-4.970pp neg=9/13 t=-1.357
+SEGGRP 2021-23 n>=2 weeks=7 mean=-1.431pp med=-3.845pp neg=5/7 t=-0.457
+SEGGRP 2024-26 pooled weeks=24 mean=-3.673pp med=-4.504pp neg=16/24 t=-2.361
+SEGGRP 2024-26 n1 weeks=17 mean=-2.936pp med=-3.414pp neg=11/17 t=-1.594
+SEGGRP 2024-26 n>=2 weeks=7 mean=-5.462pp med=-5.595pp neg=5/7 t=-1.812
+POS6_LINK pos6wk n_high all 1: True (6/6 single); single-group pos weeks 15/47, multi-group pos weeks 4/16
+EXTREME single_n1 min 2020-W03 n_high=1 diff=-17.205pp drop_min_mean=-3.139pp drop_min_t=-3.307; max 2023-W29 n_high=1 diff=+16.677pp drop_max_mean=-3.875pp drop_max_t=-4.347
+EXTREME multi_n>=2 min 2024-W41 n_high=5 diff=-16.434pp drop_min_mean=-2.824pp drop_min_t=-1.538; max 2022-W22 n_high=2 diff=+12.335pp drop_max_mean=-4.742pp drop_max_t=-2.787
+
+ENTRY_RANGE 2018-07-16..2026-12-04
+TRIALS 1 descriptive split of pre-existing 63 paired weeks by observed n_high (threshold +3% inherited), 0 new params, 0 filters derived, no param scan
+NOTE event layer, overlapping 10d holds, paired weeks not independent, t no HAC/multiple-testing correction; survivorship/delisted as inherited panel, unverified (未核实). Descriptive only, no filter, no candidate claimed, paper only.
+Elapsed 22s
+DONE
