@@ -1,0 +1,77 @@
+PANEL 2020-09-28..2026-12-11 T=1503 N=3446 main=3446
+MANIFEST1286 /home/hatch/workspace/helper942/cache_full5_v3_ext.npz sha256=42f20d6ab600ddc727972be4ec1a950a2ada6ac9b2de0148910b218a4196cc56 bytes=83205738
+MANIFEST1286 /home/hatch/workspace/helper942/bs_aligned_v3_ext.npz sha256=93c60b5e23af748b9a28993e33fc02a980aef7eab69920d1b88ebe508f26b809 bytes=20746604
+MANIFEST1286 /home/hatch/workspace/ashare-data/research/data/cache_fin_bs.parquet sha256=7804ad7bdcd08cd16ff39950dcd8038238007f97e2805c37df44104117f05476 bytes=4296161
+WINDOW1286 2021-01-04..2026-12-11 ndays=1440 nrets=1439 panel=2020-09-28..2026-12-11 T=1503 N=3446 main=3446 placeholder_2026-12-09..11_isST_False_amount_missing_unverified
+CONV1286 anchor=maskA no filter; np=maskA&PIT latest-report netProfit>0 (pubDate<=signal t-1, YTD cumulative not TTM); placebo500: every signal day s remove exactly k_s=#{maskA[s] & not np>0} uniformly w/o replacement from maskA[s] (seed1286000+j), kept pool size/day identical to np; each placebo 30 picking seeds0-29 @0.5%, statistic=30-seed median, same as np; pctile=100*(#plac<x+0.5#plac==x)/500 p=(1+#plac>=x)/501 uncorrected; gate EW>MA20 t-1, t close entry, 8slot hold10, sealedLU excl/LD-susp defer; descriptive only, no frozen change
+FIN1286 rows=110761 codes=3397 matched_to_panel=3397 pubDate=2018-04-04..2026-11-02 netProfit_nan=81
+POOL1286 window_slice_a..b maskA_cells=8450 np_kept=5474 kept_share=0.6478 np_removed=2976 removed_share=0.3522 loss_cells=2976 missing_cells=0 signal_days_anchor=1235 signal_days_np=1137
+POOL1286 engine_signal_a-1..b-1 maskA_cells=8446 np_kept=5473 kept_share=0.6480 np_removed=2973 removed_share=0.3520 loss_cells=2973 missing_cells=0 signal_days_anchor=1234 signal_days_np=1136
+POOL1286 whole_panel maskA_cells=8450 np_kept=5474 kept_share=0.6478 np_removed=2976 removed_share=0.3522 loss_cells=2976 missing_cells=0 signal_days_anchor=1235 signal_days_np=1137
+REMOVAL1286 per_day pool_n_med=4.0 keep_n_med=2.0 removed_n_med=1.0 days_pool_gt0=1234 days_keep_eq_pool=515 days_keep_eq0_pool_gt0=98 (engine signal days a-1..b-1; placebo removes exactly pool_n-keep_n per day)
+EW1286 term=1.3572 mdd=-0.3080 nweeks=297 yr2021=1.2382 yr2022=0.9444 yr2023=1.0278 yr2024=1.0167 yr2025=1.3058 yr2026=0.8507
+WEEK1286 ncal_week_bins=310 nempty_bins=6 nweekly_rets=297 vectorised==weekly_log asserted on EW
+FASTCHK1286 run_fast eq+trades identical to engine run_cold: anchor/np seeds0-2 + placebo0 seeds0-1 @0.5%; placebo0 kept-per-day==np kept-per-day all days asserted
+CURVE1286 anchor cost=0.250% term_med=2.4714 p10=2.1543 p90=2.7914 min=1.8651 max=2.8843 mdd_med=-0.2169 mdd_p10=-0.2427 mdd_p90=-0.1881 seg21-23=1.2117 seg21-23_p10=1.1540 seg21-23_p90=1.3309 seg24-26=2.0050 seg24-26_p10=1.8103 seg24-26_p90=2.2210 yr2021=1.0086 yr2022=1.1365 yr2023=1.0614 yr2024=1.2398 yr2025=1.5048 yr2026=1.0582 weekly_t_self_med=1.81 vsEW_t_med=1.55 ntr_med=686.0 ntr_seed0=687 ntr_min=683 ntr_max=689 roll2021-2022=1.1497 roll2022-2023=1.2013 roll2023-2024=1.3285 roll2024-2025=1.8998
+CURVE1286 anchor cost=0.500% term_med=1.9978 p10=1.7411 p90=2.2738 min=1.5103 max=2.3470 mdd_med=-0.2458 mdd_p10=-0.2706 mdd_p90=-0.2122 seg21-23=1.0942 seg21-23_p10=1.0399 seg21-23_p90=1.2006 seg24-26=1.7973 seg24-26_p10=1.6225 seg24-26_p90=2.0121 yr2021=0.9793 yr2022=1.0905 yr2023=1.0271 yr2024=1.2014 yr2025=1.4338 yr2026=1.0275 weekly_t_self_med=1.35 vsEW_t_med=1.10 ntr_med=686.0 ntr_seed0=687 ntr_min=683 ntr_max=689 roll2021-2022=1.0714 roll2022-2023=1.1173 roll2023-2024=1.2471 roll2024-2025=1.7509 vsRAND_t_med=1.58 paired_dterm_vs_anchor_med=+0.0000 paired_dmdd_vs_anchor_med=+0.0000 paired_weekly_t_vs_anchor_med=nan seeds_term_above_anchor=0/30 seeds_mdd_better_anchor=0/30
+CURVE1286 anchor cost=1.000% term_med=1.3029 p10=1.1356 p90=1.5076 min=0.9897 max=1.5530 mdd_med=-0.3302 mdd_p10=-0.3766 mdd_p90=-0.2795 seg21-23=0.8919 seg21-23_p10=0.8438 seg21-23_p90=0.9767 seg24-26=1.4482 seg24-26_p10=1.3031 seg24-26_p90=1.6314 yr2021=0.9230 yr2022=1.0037 yr2023=0.9619 yr2024=1.1282 yr2025=1.3055 yr2026=0.9688 weekly_t_self_med=0.45 vsEW_t_med=0.21 ntr_med=686.0 ntr_seed0=687 ntr_min=683 ntr_max=689 roll2021-2022=0.9301 roll2022-2023=0.9663 roll2023-2024=1.0989 roll2024-2025=1.4867
+CURVE1286 np cost=0.250% term_med=2.5706 p10=2.2137 p90=3.0628 min=1.8232 max=3.4653 mdd_med=-0.1662 mdd_p10=-0.2028 mdd_p90=-0.1438 seg21-23=1.2643 seg21-23_p10=1.1434 seg21-23_p90=1.3794 seg24-26=2.0873 seg24-26_p10=1.7221 seg24-26_p90=2.3156 yr2021=1.0627 yr2022=1.1368 yr2023=1.0484 yr2024=1.0647 yr2025=1.6376 yr2026=1.1837 weekly_t_self_med=2.17 vsEW_t_med=1.70 ntr_med=620.0 ntr_seed0=619 ntr_min=617 ntr_max=622 roll2021-2022=1.2106 roll2022-2023=1.1898 roll2023-2024=1.1182 roll2024-2025=1.7004
+CURVE1286 np cost=0.500% term_med=2.1316 p10=1.8348 p90=2.5387 min=1.5103 max=2.8698 mdd_med=-0.1950 mdd_p10=-0.2352 mdd_p90=-0.1611 seg21-23=1.1510 seg21-23_p10=1.0394 seg21-23_p90=1.2558 seg24-26=1.9012 seg24-26_p10=1.5692 seg24-26_p90=2.1040 yr2021=1.0334 yr2022=1.0964 yr2023=1.0181 yr2024=1.0373 yr2025=1.5712 yr2026=1.1544 weekly_t_self_med=1.71 vsEW_t_med=1.29 ntr_med=620.0 ntr_seed0=619 ntr_min=617 ntr_max=622 roll2021-2022=1.1351 roll2022-2023=1.1138 roll2023-2024=1.0579 roll2024-2025=1.5880 vsRAND_t_med=2.01 paired_dterm_vs_anchor_med=+0.1198 paired_dmdd_vs_anchor_med=+0.0513 paired_weekly_t_vs_anchor_med=0.21 seeds_term_above_anchor=22/30 seeds_mdd_better_anchor=28/30
+CURVE1286 np cost=1.000% term_med=1.4764 p10=1.2608 p90=1.7433 min=1.0362 max=1.9676 mdd_med=-0.2594 mdd_p10=-0.3014 mdd_p90=-0.2210 seg21-23=0.9544 seg21-23_p10=0.8587 seg21-23_p90=1.0406 seg24-26=1.5704 seg24-26_p10=1.3036 seg24-26_p90=1.7444 yr2021=0.9777 yr2022=1.0190 yr2023=0.9602 yr2024=0.9847 yr2025=1.4410 yr2026=1.0978 weekly_t_self_med=0.82 vsEW_t_med=0.49 ntr_med=620.0 ntr_seed0=619 ntr_min=617 ntr_max=622 roll2021-2022=0.9979 roll2022-2023=0.9762 roll2023-2024=0.9470 roll2024-2025=1.3866
+RAND1286 elig_random cost=0.500% term_med=0.9426 p10=0.7083 p90=1.7251 min=0.6199 max=1.8946 mdd_med=-0.3910 mdd_p10=-0.4835 mdd_p90=-0.2734 seg21-23=0.9429 seg21-23_p10=0.8124 seg21-23_p90=1.3307 seg24-26=1.0272 seg24-26_p10=0.7409 seg24-26_p90=1.3076 yr2021=1.1283 yr2022=0.8759 yr2023=0.9856 yr2024=1.0812 yr2025=1.0704 yr2026=0.8275 weekly_t_self_med=-0.33 vsEW_t_med=-0.60 ntr_med=815.0 ntr_seed0=816 ntr_min=786 ntr_max=816 roll2021-2022=0.9775 roll2022-2023=0.8357 roll2023-2024=1.1361 roll2024-2025=1.2754 paired_weekly_t_vs_anchor_med=-1.58
+ANCHOR1286 anchor_term_med_0.5=1.9978 expected1.9978 diff=+0.0000 anchor_mdd_med=-0.2458 expected-0.2458 ntr_seed0=687 expected687
+NP1286 np_term_med_0.5=2.1316 expected1274_2.1316 diff=+0.0000 np_mdd_med=-0.1950 expected-0.1950 ntr_med=620.0 expected620 ntr_seed0=619 paired_weekly_t_vs_anchor_med=0.21 expected0.21
+RUN1286 placebo_reps=500 picking_seeds_per_rep=30 cost=0.500% workers=2 (fork, panel shared COW; per-rep identical to serial)
+ELAPSED1286 total_sec=470.5 workers=2 placebo_runs=15000
+DIST1286 placebo500 term_med n=500 mean=2.0217 sd=0.2371 min=1.4249 q1=1.5527 q5=1.6469 q10=1.7161 q25=1.8606 q50=2.0092 q75=2.1589 q90=2.3177 q95=2.4317 q99=2.5976 max=3.4481
+DIST1286 placebo500 mdd_med n=500 mean=-0.2125 sd=0.0175 min=-0.2801 q1=-0.2567 q5=-0.2432 q10=-0.2367 q25=-0.2243 q50=-0.2109 q75=-0.2004 q90=-0.1910 q95=-0.1868 q99=-0.1777 max=-0.1709
+DIST1286 placebo500 seg21-23 n=500 mean=1.0624 sd=0.0560 min=0.9178 q1=0.9394 q5=0.9722 q10=0.9898 q25=1.0221 q50=1.0654 q75=1.0991 q90=1.1373 q95=1.1571 q99=1.1879 max=1.2284
+DIST1286 placebo500 seg24-26 n=500 mean=1.9015 sd=0.2048 min=1.4278 q1=1.4731 q5=1.5937 q10=1.6602 q25=1.7684 q50=1.8893 q75=2.0329 q90=2.1517 q95=2.2349 q99=2.4970 max=3.1145
+DIST1286 placebo500 yr2021 n=500 mean=0.9576 sd=0.0253 min=0.8803 q1=0.8993 q5=0.9127 q10=0.9231 q25=0.9417 q50=0.9590 q75=0.9750 q90=0.9882 q95=0.9964 q99=1.0125 max=1.0277
+DIST1286 placebo500 yr2022 n=500 mean=1.0671 sd=0.0441 min=0.9452 q1=0.9774 q5=0.9953 q10=1.0091 q25=1.0365 q50=1.0667 q75=1.0975 q90=1.1263 q95=1.1458 q99=1.1622 max=1.2039
+DIST1286 placebo500 yr2023 n=500 mean=1.0393 sd=0.0227 min=0.9780 q1=0.9903 q5=1.0032 q10=1.0113 q25=1.0241 q50=1.0376 q75=1.0536 q90=1.0684 q95=1.0789 q99=1.0984 max=1.1222
+DIST1286 placebo500 yr2024 n=500 mean=1.1726 sd=0.0846 min=0.9994 q1=1.0193 q5=1.0445 q10=1.0667 q25=1.1061 q50=1.1681 q75=1.2307 q90=1.2836 q95=1.3183 q99=1.3699 max=1.5088
+DIST1286 placebo500 yr2025 n=500 mean=1.4700 sd=0.0930 min=1.2639 q1=1.2946 q5=1.3362 q10=1.3607 q25=1.4070 q50=1.4603 q75=1.5220 q90=1.5894 q95=1.6391 q99=1.7351 max=1.8022
+DIST1286 placebo500 yr2026 n=500 mean=1.0972 sd=0.0483 min=0.9376 q1=0.9993 q5=1.0229 q10=1.0340 q25=1.0686 q50=1.0955 q75=1.1293 q90=1.1577 q95=1.1726 q99=1.2180 max=1.3479
+DIST1286 placebo500 t_self_med n=500 mean=1.4424 sd=0.2326 min=0.7022 q1=0.8949 q5=1.0337 q10=1.1229 q25=1.2993 q50=1.4474 q75=1.5991 q90=1.7448 q95=1.7924 q99=1.9873 max=2.2423
+DIST1286 placebo500 t_ew_med n=500 mean=1.1299 sd=0.2346 min=0.4173 q1=0.5881 q5=0.7213 q10=0.8122 q25=0.9821 q50=1.1369 q75=1.2813 q90=1.4304 q95=1.4992 q99=1.6391 max=1.9150
+DIST1286 placebo500 t_vs_anchor_med n=500 mean=0.0323 sd=0.4508 min=-1.1788 q1=-1.0028 q5=-0.7306 q10=-0.5835 q25=-0.2501 q50=0.0435 q75=0.3277 q90=0.5819 q95=0.7559 q99=1.1036 max=1.6974
+DIST1286 placebo500 dterm_vs_anchor_med n=500 mean=0.0296 sd=0.2443 min=-0.5809 q1=-0.4673 q5=-0.3518 q10=-0.2880 q25=-0.1285 q50=0.0158 q75=0.1836 q90=0.3548 q95=0.4293 q99=0.6250 max=1.5904
+DIST1286 placebo500 dmdd_vs_anchor_med n=500 mean=0.0323 sd=0.0179 min=-0.0358 q1=-0.0117 q5=0.0011 q10=0.0077 q25=0.0203 q50=0.0347 q75=0.0449 q90=0.0540 q95=0.0597 q99=0.0681 max=0.0723
+DIST1286 placebo500 ntr_med n=500 mean=637.4010 sd=2.9726 min=628.5000 q1=630.0000 q5=633.0000 q10=634.0000 q25=635.0000 q50=637.0000 q75=639.0000 q90=641.0000 q95=642.0000 q99=645.0000 max=646.0000
+DIST1286 placebo500 roll2021-2022 n=500 mean=1.0216 sd=0.0487 min=0.8992 q1=0.9100 q5=0.9396 q10=0.9591 q25=0.9868 q50=1.0228 q75=1.0521 q90=1.0874 q95=1.1014 q99=1.1322 max=1.1531
+DIST1286 placebo500 roll2022-2023 n=500 mean=1.1096 sd=0.0530 min=0.9751 q1=0.9969 q5=1.0214 q10=1.0416 q25=1.0730 q50=1.1075 q75=1.1461 q90=1.1764 q95=1.1966 q99=1.2395 max=1.2761
+DIST1286 placebo500 roll2023-2024 n=500 mean=1.2213 sd=0.0904 min=1.0277 q1=1.0530 q5=1.0823 q10=1.1028 q25=1.1565 q50=1.2169 q75=1.2823 q90=1.3454 q95=1.3738 q99=1.4312 max=1.6717
+DIST1286 placebo500 roll2024-2025 n=500 mean=1.7304 sd=0.1670 min=1.3540 q1=1.4168 q5=1.4932 q10=1.5300 q25=1.6074 q50=1.7203 q75=1.8329 q90=1.9424 q95=2.0082 q99=2.1461 max=2.5216
+DIST1286 placebo500 kept_overlap_nppos_share n=500 mean=0.7119 sd=0.0037 min=0.6989 q1=0.7035 q5=0.7057 q10=0.7072 q25=0.7092 q50=0.7119 q75=0.7141 q90=0.7167 q95=0.7178 q99=0.7203 max=0.7236
+LOCATE1286 np term_med x=2.1316 placebo_pctile=70.20 placebo_ge=149/500 p_emp_addone=0.2994
+LOCATE1286 np mdd_med x=-0.1950 placebo_pctile=84.60 placebo_ge=77/500 p_emp_addone=0.1557
+LOCATE1286 np seg21-23 x=1.1510 placebo_pctile=94.00 placebo_ge=30/500 p_emp_addone=0.0619
+LOCATE1286 np seg24-26 x=1.9012 placebo_pctile=52.00 placebo_ge=240/500 p_emp_addone=0.4810
+LOCATE1286 np yr2021 x=1.0334 placebo_pctile=100.00 placebo_ge=0/500 p_emp_addone=0.0020
+LOCATE1286 np yr2022 x=1.0964 placebo_pctile=74.20 placebo_ge=129/500 p_emp_addone=0.2595
+LOCATE1286 np yr2023 x=1.0181 placebo_pctile=16.00 placebo_ge=420/500 p_emp_addone=0.8403
+LOCATE1286 np yr2024 x=1.0373 placebo_pctile=3.40 placebo_ge=483/500 p_emp_addone=0.9661
+LOCATE1286 np yr2025 x=1.5712 placebo_pctile=86.00 placebo_ge=70/500 p_emp_addone=0.1417
+LOCATE1286 np yr2026 x=1.1544 placebo_pctile=89.00 placebo_ge=55/500 p_emp_addone=0.1118
+LOCATE1286 np t_self_med x=1.7084 placebo_pctile=87.80 placebo_ge=61/500 p_emp_addone=0.1238
+LOCATE1286 np t_ew_med x=1.2910 placebo_pctile=76.00 placebo_ge=120/500 p_emp_addone=0.2415
+LOCATE1286 np t_vs_anchor_med x=0.2097 placebo_pctile=64.60 placebo_ge=177/500 p_emp_addone=0.3553
+LOCATE1286 np dterm_vs_anchor_med x=0.1198 placebo_pctile=65.80 placebo_ge=171/500 p_emp_addone=0.3433
+LOCATE1286 np dmdd_vs_anchor_med x=0.0513 placebo_pctile=86.60 placebo_ge=67/500 p_emp_addone=0.1357
+LOCATE1286 np ntr_med x=620.0000 placebo_pctile=0.00 placebo_ge=500/500 p_emp_addone=1.0000
+LOCATE1286 np roll2021-2022 x=1.1351 placebo_pctile=99.00 placebo_ge=5/500 p_emp_addone=0.0120
+LOCATE1286 np roll2022-2023 x=1.1138 placebo_pctile=54.20 placebo_ge=229/500 p_emp_addone=0.4591
+LOCATE1286 np roll2023-2024 x=1.0579 placebo_pctile=1.80 placebo_ge=491/500 p_emp_addone=0.9820
+LOCATE1286 np roll2024-2025 x=1.5880 placebo_pctile=20.40 placebo_ge=398/500 p_emp_addone=0.7964
+LOCATE1286 anchor term_med (no-removal, descriptive) x=1.9978 placebo_pctile=47.40 placebo_ge=263/500 p_emp_addone=0.5269
+LOCATE1286 anchor mdd_med (no-removal, descriptive) x=-0.2458 placebo_pctile=3.40 placebo_ge=483/500 p_emp_addone=0.9661
+LOCATE1286 anchor seg21-23 (no-removal, descriptive) x=1.0942 placebo_pctile=72.60 placebo_ge=137/500 p_emp_addone=0.2754
+LOCATE1286 anchor seg24-26 (no-removal, descriptive) x=1.7973 placebo_pctile=30.80 placebo_ge=346/500 p_emp_addone=0.6926
+LOCATE1286 anchor t_self_med (no-removal, descriptive) x=1.3546 placebo_pctile=32.60 placebo_ge=337/500 p_emp_addone=0.6747
+SHARE1286 placebo term_med>=2 share=0.5220 (261/500) >=np_term share=0.2980 (149/500) >=anchor_term share=0.5260 (263/500) mdd_med>=np_mdd(shallower) share=0.1540 (77/500) mdd_med>=anchor_mdd share=0.9660 (483/500) both_term>=np_and_mdd>=np share=0.0820 (41/500) seg21-23>1_and_seg24-26>1 share=0.8480
+HIST1286 placebo term_med bins [0.00,1.25)=0 [1.25,1.50)=2 [1.50,1.75)=59 [1.75,2.00)=178 [2.00,2.25)=185 [2.25,2.50)=67 [2.50,99.00)=9
+HIST1286 placebo mdd_med bins [-9.00,-0.30)=0 [-0.30,-0.25)=11 [-0.25,-0.20)=368 [-0.20,-0.15)=121 [-0.15,0.00)=0
+TRIALS1286 trials=1 placebo design (per-day exact-count random removal, 500 reps x 30 picking seeds = Monte-Carlo size, not parameter trials) + anchor + np cell from 1274; 0 new parameters, 0 search, no frozen-rule change; np definition/rule known on 2021-2026 sample, hist ~15000 param-set selection bias not removed, p uncorrected across located statistics, pseudo-OOS
+NOTE1286 2026-12-09..11 isST placeholder False/amount missing unverified; fin PIT pubDate<=t-1 same-day intraday timing unverified; netProfit YTD-cumulative not TTM, latest-report mixes stat quarters; restated financials unverified; delisted final-crash completeness unverified; dividend adjustment unverified; slippage beyond fixed cost unverified; placebo removes candidates uniformly within day only (no industry/size matching), so it tests random thinning, not every confound; 8-slot leg conflicts single-stock decision, research only. Paper only, no orders.
+DONE1286
