@@ -639,10 +639,10 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 514. W4滚动样本外与参数邻域：正式判定是否达标，给明确是/否。交付 research/helper/514_w4_gate/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:57 W4正式判定否：终值3.7996与两段过、滚动OOS2026折0.9913<1且邻格中位1.8788<2，维持观察不升级（514_w4_gate）。
 515. 随机对照升级：冷门池vs同换手随机1000次分位，给p值。交付 research/helper/515_cold_mc_pvalue/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:57 同换手随机1000次冷门仅92.30分位p=0.07792不显著（早段67.70分位），不过线观察（515_cold_mc_pvalue）。
 516. 全部已试策略总数统计与BH校正后，冷门池与W4还剩多少显著性。交付 research/helper/516_multi_test_final/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:57 两种m下限（17/494）校正后冷门与W4可交易显著性剩0，完整试验数未核实，维持观察（516_multi_test_final）。
-517. 中位数口径复核：冷门池终值中位与均值差异、30种子分布、单只票权重影响。交付 research/helper/517_cold_median_check/（report.md含P2固定表+run.py+output.txt）。
-518. 2026年以来实盘式样本外：冷门池规则冻结后2026-01至今逐周结果，不得改规则。交付 research/helper/518_cold_2026_frozen/（report.md含P2固定表+run.py+output.txt）。
-519. 数据止于2026-12-08的补数检查：列出缺失日、缺失票，补齐到最新交易日，重跑冷门池最近4周。交付 research/helper/519_data_update/（report.md含P2固定表+run.py+output.txt）。
-520. 历史涨停/退市/ST标签抽样核对：随机200个股日对照交易所公告口径，给错误率。交付 research/helper/520_label_audit/（report.md含P2固定表+run.py+output.txt）。
+517. 中位数口径复核：冷门池终值中位与均值差异、30种子分布、单只票权重影响。交付 research/helper/517_cold_median_check/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:05 中位不藏右尾（均值1.9386≈中位1.9264）但前5票占净收益中位0.6705、禁单票中位最低跌至1.7018，不过线观察（517_cold_median_check）。
+518. 2026年以来实盘式样本外：冷门池规则冻结后2026-01至今逐周结果，不得改规则。交付 research/helper/518_cold_2026_frozen/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:05 2026冻结回放0.5%终值1.0389不过线且全段伪OOS（真OOS=0天），周t不显著，维持观察/纸面（518_cold_2026_frozen）。
+519. 数据止于2026-12-08的补数检查：列出缺失日、缺失票，补齐到最新交易日，重跑冷门池最近4周。交付 research/helper/519_data_update/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:05 daily_bs实际止2026-12-09，缺12-10/12-11两日本地补不了未爬新源，最近4周6候选0笔完成最终未核实（519_data_update）。
+520. 历史涨停/退市/ST标签抽样核对：随机200个股日对照交易所公告口径，给错误率。交付 research/helper/520_label_audit/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:05 外部公告对照未核实，内部硬不一致全零，luS漏记ST 5%封板17769股日、cache/bs收盘差10.3028%口径待核（520_label_audit）。
 521. 本批全部结论汇总：逐项一行，按证伪/观察/过线分类，给唯一清单与下一步建议，交付总表。交付 research/helper/521_batch_summary/（report.md含P2固定表+run.py+output.txt）。
 
 ### I 节（Hark 2026-12-12 09:10 续派，522–545）
