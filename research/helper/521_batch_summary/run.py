@@ -61,9 +61,9 @@ def main():
             if n in CLASS:
                 assert GUARD[n] in concl, f"guard mismatch item {n}"
                 cls = CLASS[n]
-            elif "过线" in concl and "不过线" not in concl and "未过线" not in concl:
+            elif "过线" in concl and not any(x in concl for x in ("不过线","未过线","无过线","不构成")):
                 cls = "pass"
-            elif "证伪" in concl or "不过线" in concl:
+            elif any(x in concl for x in ("证伪","不过线","无过线")):
                 cls = "falsified"
             else:
                 cls = "watch"
@@ -78,7 +78,7 @@ def main():
     print("BASELINE cold_clean_0.5%_term_med=1.9264 src=TODO478/498/502/506 checked lines; "
           "seg2021-23/2024-26=1.0942/1.7523 weekly_t_vs_EW=0.99 src=TODO478; "
           "rolling_oos_3win=1.2432 t=0.31 src=TODO505; other P2 cells unverified in checked 497-506 lines")
-    print("NOTE unmarked 507-520 are unverified regardless of any local draft; rerun after TODO checkmarks land")
+    print("NOTE classification: pass requires explicit pass without negation; unmarked items unverified")
 
 if __name__ == "__main__":
     main()
