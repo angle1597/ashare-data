@@ -1,0 +1,47 @@
+[PASS] frozen_memo_1216: exists=True chars=2518 two_leg_paper=True
+CONV1203 eps-two=epscold(1132 maskA&PIT_epsTTM>0)+panic sleeve1/2 monthly rebalance prior close drift tau*c (1137); single legs same curves full weight; 30 paired seeds panic deterministic; risk per seed then median/p10/p90; daily Pearson corr simple rets, weekly W-FRI log; Sharpe/Sortino rf=0 ann252; trials=1 descriptive 0 new params
+FIN1203 rows=110761 codes=3397 pubDate=2018-04-04..2026-11-02 epsTTM_nan=187
+[PASS] frozen_conv_1203: epscold=maskA&PIT_epsTTM>0 + panic, sleeve1/2 monthly rebalance (1203)
+engine981 token=P1 frozen present=True
+engine981 token=self.maskA present=True
+engine981 token=self.above present=True
+engine981 token=nDN[t-1]>=50 present=True
+engine981 token=rng.choice present=True
+[PASS] engine981_p1_frozen: backtest engine exists locally; eps-cold pick uses rng.choice (seed-dependent)
+run1203 seeds30=True epsTTM=True
+standalone_frozen_rule_files_in_stage=[]
+[GAP] standalone_frozen_doc: no standalone P1_frozen_rules file in stage; rule lives in 981/1203 code+1216 memo
+data3y header=['date', 'code', 'symbol', 'open', 'high', 'low', 'close', 'volume', 'amount', 'prev_close', 'isST', 'turnover', 'source']
+data3y max_date=2026-12-11 per_day={'2026-12-08': {'rows': 3192, 'amount_empty': 1, 'isST_empty': 0, 'turnover_empty': 1}, '2026-12-09': {'rows': 3192, 'amount_empty': 3192, 'isST_empty': 3192, 'turnover_empty': 3192}, '2026-12-10': {'rows': 3192, 'amount_empty': 3192, 'isST_empty': 3192, 'turnover_empty': 3192}, '2026-12-11': {'rows': 3191, 'amount_empty': 3191, 'isST_empty': 3191, 'turnover_empty': 3191}}
+[PASS] panel_ohlcv_to_1211: max_date=2026-12-11 rows1211=3191
+[GAP] panel_3fields_1211: 2026-12-11 amount/isST/turnover empty=3191/3191/3191 of rows=3191 (ST gate unverified)
+gate day=2026-12-08 ew_lvl=1.379265 ma20=1.367137 above20=True panic_nDN=5 panic_trigger=False isST_true=140 amt_nonan=3191/3446
+gate day=2026-12-09 ew_lvl=1.364116 ma20=1.361331 above20=True panic_nDN=12 panic_trigger=False isST_true=0 amt_nonan=0/3446
+gate day=2026-12-10 ew_lvl=1.383589 ma20=1.357436 above20=True panic_nDN=7 panic_trigger=False isST_true=0 amt_nonan=0/3446
+gate day=2026-12-11 ew_lvl=1.390960 ma20=1.355164 above20=True panic_nDN=12 panic_trigger=False isST_true=0 amt_nonan=0/3446
+[PASS] gate_state_computable_1211: above20_1211=True (entry gate uses t-1; isST placeholder False 12-09..11, unverified)
+[PASS] panic_state_1211: nDN_1211=12 trigger50=False (isST placeholder caveat)
+fin_parquet exists=True bytes=4296161
+fin_read_error=ImportError: Unable to find a usable engine; tried using: 'pyarrow', 'fastparquet'.
+A suitable version of pyarrow or fastparquet is r
+[GAP] fin_eps_readable: system python has no parquet engine; 1203 FIN line is prior evidence only (pubDate..2026-11-02), daily refresh path unverified
+paper63 cold_files=['cold_2026-12-09.json']
+cold_latest signal_date=2026-12-09 rule=D+gate lag1 (62定稿): 8槽等权/持10日/T+1收盘买/门=入场日主板等权>20日线/无止盈止损
+cold_keys=['cumulative', 'data_gaps', 'data_latest_trading_day', 'disclaimer', 'earnings_excluded_rows', 'entry_date_est', 'equity_curve', 'funnel', 'item', 'next_day_candidates', 'prior_positions', 'rule', 'run_date', 'sell_date_est', 'signal_date']
+cold_funnel={'eligible': 2814, 'pool': 0, 'earnings_excluded': 0, 'kept': 0, 'free_slots': 6, 'gate_signal_day_above20': True} next_day_candidates=[]
+cold_format token=eps present=False
+cold_format token=panic present=False
+cold_format token=sleeve present=False
+cold_format token=gate_signal_day_above20 present=True
+[GAP] paper_signal_latest: latest cold signal=2026-12-09 (12-14 entry needs 12-11 signal; only 12-09 on disk)
+[GAP] order_table_eps_twoleg: 63 format = single cold leg (no eps filter field, no panic leg, no sleeve/rebalance fields); no eps-two-leg order table found
+repo_probe path=research/helper/1216_final-candidate-memo/report.md status=200 chars=2518
+repo_probe path=research/helper/paper/cold_2026-12-11.json status=404 chars=0
+repo_probe path=research/helper/paper/cold_2026-12-09.json status=200 chars=1676
+repo_probe path=research/helper/1219_crawl-zt-green-exit-audit/report.md status=200 chars=3811
+[PASS] repo_1216_memo: status=200
+[GAP] repo_cold_1211: status=404 (404=not landed)
+r1219 green_exit=True auction_same=True
+[PASS] crawl_risk_known: 1219: crawl-auction/zt green-exit silent drop-day risk; daily data refresh not guaranteed, no dispatch in this item
+summary checks=14 pass=8 gap=6
+verdict item1222 eps_twoleg_paper=NOT_READY gaps=signal_1211_missing+isST_amount_turnover_empty_1209_1211+no_eps_twoleg_order_table+seed_pick_undefined+fin_daily_refresh_unverified gate1211_computable=True no_dispatch=True no_order=True trials=0
