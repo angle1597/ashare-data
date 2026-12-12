@@ -1,0 +1,98 @@
+MANIFEST /home/hatch/workspace/18w-work/data/cache_full5_v2.npz sha256=d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605 bytes=83061558
+MANIFEST /home/hatch/workspace/18w-work/bs_aligned_v2.npz sha256=9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf bytes=28960007
+MANIFEST /home/hatch/workspace/18w-work/data/meta.csv sha256=92e4c9d3c00ed18036c269a3323981abccfe4de6efc2dc7a970283f75877e74f bytes=132563
+/home/hatch/workspace/goals/goal-4/hidden_files/helper-20261212-0827/499_cold_st_edge/run.py:57: RuntimeWarning: All-NaN slice encountered
+  hi60 = np.full_like(C, np.nan); hi60[59:] = np.nanmax(sw(Hf, 60, axis=0), axis=2)
+ITEM 499 TRIALS arms=4or3+1sens x costs(0.25/0.5/1%+gross diag) + segments/yearly/weekly, no param search; rule itself from full-sample history (~15000 sets, cf 478)
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446/3446
+META cols=['code', 'name', 'ipoDate', 'outDate', 'type', 'status'] rows=3397 has_industry_col=False outDate_nonnull=203 status_counts={'1': 3194, '0': 203}
+WINDOW 2021-01-04..2026-11-30 ndays=1431 gate_above_s_days=817
+FUNNEL elig_signal_stockdays=3900667 per_day=2729.6
+FUNNEL G1_r20>0.6 pass=1560270 share=0.4000
+FUNNEL G2_amt20<=0.2 pass=780137 share=0.2000
+FUNNEL G3_off60<=0.2 pass=780137 share=0.2000
+FUNNEL mask=8423 per_day=5.89 zero_cand_signal_days=204/1429
+DELIST_PROXY main_last_trade_before_2026-11-02=252 (delisted vs long-suspension not distinguished, unverified)
+FUNNEL CLEAN cand_total=5760 denom=5893 skip=133 skip_rate=0.0226 cand_days=741
+EDGE_CAND ST_next252 cells=253/5760 share=0.0439
+EDGE_CAND DELIST_outDate365 cells=0/5760 share=0.0000
+EDGE_CAND EDGE_union cells=253/5760 share=0.0439
+EDGE_CAND ST_only cells=253/5760 share=0.0439
+EDGE_CAND DELIST_only cells=0/5760 share=0.0000
+EDGE_CAND BOTH cells=0/5760 share=0.0000
+EDGE_CAND LASTTRADE_stop252 cells=0/5760 share=0.0000
+EDGE_CAND EDGE2_ST_or_stop252 cells=253/5760 share=0.0439
+EDGE_AUDIT cand_cells_from_gone_syms=96 min_days_entry_to_outDate_among_cand=436 meta_rows=3397 panel_syms=3446 syms_without_meta_outDate=3243
+EDGE_TRUNC entry_days_with_<252d_followup_in_panel=245 (entries after 2025-11-24; ST flag right-truncated, unverified beyond panel)
+FULL BASE cost=0%: med=2.9473 p10=2.5757 p90=3.3655 mdd_med=-0.1977 ntr_med=686 occ_mean=4.80
+FULL BASE cost=0.25%: med=2.3819 p10=2.0823 p90=2.7431 mdd_med=-0.2169 ntr_med=686 occ_mean=4.80
+FULL BASE cost=0.5%: med=1.9264 p10=1.6831 p90=2.2308 mdd_med=-0.2457 ntr_med=686 occ_mean=4.80
+FULL BASE cost=1%: med=1.2667 p10=1.0987 p90=1.4682 mdd_med=-0.3302 ntr_med=686 occ_mean=4.80
+FULL EXCL_EDGE cost=0%: med=2.6817 p10=2.3168 p90=3.2568 mdd_med=-0.1969 ntr_med=681 occ_mean=4.76
+FULL EXCL_EDGE cost=0.25%: med=2.1691 p10=1.8751 p90=2.6371 mdd_med=-0.2175 ntr_med=681 occ_mean=4.76
+FULL EXCL_EDGE cost=0.5%: med=1.7541 p10=1.5175 p90=2.1349 mdd_med=-0.2441 ntr_med=681 occ_mean=4.76
+FULL EXCL_EDGE cost=1%: med=1.1510 p10=0.9941 p90=1.3984 mdd_med=-0.3398 ntr_med=681 occ_mean=4.76
+PAIRED EXCL_EDGE/BASE @0.5% med_ratio=0.9530 p10=0.7500 p90=1.1557 share_seeds_above=0.3333
+FULL EXCL_STonly cost=0%: med=2.6817 p10=2.3168 p90=3.2568 mdd_med=-0.1969 ntr_med=681 occ_mean=4.76
+FULL EXCL_STonly cost=0.25%: med=2.1691 p10=1.8751 p90=2.6371 mdd_med=-0.2175 ntr_med=681 occ_mean=4.76
+FULL EXCL_STonly cost=0.5%: med=1.7541 p10=1.5175 p90=2.1349 mdd_med=-0.2441 ntr_med=681 occ_mean=4.76
+FULL EXCL_STonly cost=1%: med=1.1510 p10=0.9941 p90=1.3984 mdd_med=-0.3398 ntr_med=681 occ_mean=4.76
+PAIRED EXCL_STonly/BASE @0.5% med_ratio=0.9530 p10=0.7500 p90=1.1557 share_seeds_above=0.3333
+FULL EXCL_DELISTonly cost=0%: med=2.9473 p10=2.5757 p90=3.3655 mdd_med=-0.1977 ntr_med=686 occ_mean=4.80
+FULL EXCL_DELISTonly cost=0.25%: med=2.3819 p10=2.0823 p90=2.7431 mdd_med=-0.2169 ntr_med=686 occ_mean=4.80
+FULL EXCL_DELISTonly cost=0.5%: med=1.9264 p10=1.6831 p90=2.2308 mdd_med=-0.2457 ntr_med=686 occ_mean=4.80
+FULL EXCL_DELISTonly cost=1%: med=1.2667 p10=1.0987 p90=1.4682 mdd_med=-0.3302 ntr_med=686 occ_mean=4.80
+PAIRED EXCL_DELISTonly/BASE @0.5% med_ratio=1.0000 p10=1.0000 p90=1.0000 share_seeds_above=0.0000
+FULL EXCL_EDGE2 cost=0%: med=2.6817 p10=2.3168 p90=3.2568 mdd_med=-0.1969 ntr_med=681 occ_mean=4.76
+FULL EXCL_EDGE2 cost=0.25%: med=2.1691 p10=1.8751 p90=2.6371 mdd_med=-0.2175 ntr_med=681 occ_mean=4.76
+FULL EXCL_EDGE2 cost=0.5%: med=1.7541 p10=1.5175 p90=2.1349 mdd_med=-0.2441 ntr_med=681 occ_mean=4.76
+FULL EXCL_EDGE2 cost=1%: med=1.1510 p10=0.9941 p90=1.3984 mdd_med=-0.3398 ntr_med=681 occ_mean=4.76
+PAIRED EXCL_EDGE2/BASE @0.5% med_ratio=0.9530 p10=0.7500 p90=1.1557 share_seeds_above=0.3333
+FULL BASE_CRN cost=0%: med=3.1989 p10=2.4037 p90=4.1334 mdd_med=-0.1892 ntr_med=686 occ_mean=4.80
+FULL BASE_CRN cost=0.25%: med=2.5972 p10=1.9367 p90=3.3596 mdd_med=-0.2089 ntr_med=686 occ_mean=4.80
+FULL BASE_CRN cost=0.5%: med=2.1083 p10=1.5601 p90=2.7065 mdd_med=-0.2321 ntr_med=686 occ_mean=4.80
+FULL BASE_CRN cost=1%: med=1.3809 p10=1.0118 p90=1.7724 mdd_med=-0.2971 ntr_med=686 occ_mean=4.80
+PAIRED BASE_CRN/BASE @0.5% med_ratio=1.0552 p10=0.8001 p90=1.4663 share_seeds_above=0.5667
+FULL EXCL_EDGE_CRN cost=0%: med=2.6707 p10=2.3874 p90=3.5580 mdd_med=-0.1819 ntr_med=681 occ_mean=4.76
+FULL EXCL_EDGE_CRN cost=0.25%: med=2.1688 p10=1.9364 p90=2.9007 mdd_med=-0.2091 ntr_med=681 occ_mean=4.76
+FULL EXCL_EDGE_CRN cost=0.5%: med=1.7677 p10=1.5705 p90=2.3635 mdd_med=-0.2304 ntr_med=681 occ_mean=4.76
+FULL EXCL_EDGE_CRN cost=1%: med=1.1750 p10=1.0333 p90=1.5692 mdd_med=-0.3175 ntr_med=681 occ_mean=4.76
+PAIRED EXCL_EDGE_CRN/BASE @0.5% med_ratio=0.9590 p10=0.7451 p90=1.2306 share_seeds_above=0.5000
+PAIRED_CRN EXCL_EDGE_CRN/BASE_CRN @0.5% med_ratio=0.8499 p10=0.6914 p90=1.1428 share_seeds_above=0.3333 (common random numbers isolate filter/cap from reselection noise)
+TRADES BASE total_all_seeds=20583 per_seed_med=686
+ATTR total gross_sum=300.6947 net05_sum=197.7797 (unweighted sum over 30 seeds, not compounded)
+ATTR EDGE_union n=932 share_n=0.0453 uniq_syms=37 gross_mean=0.0507 gross_med=0.0065 win=0.5547 net05_sum=42.5884 share_net05_sum=0.2153 share_gross_sum=0.1571
+ATTR ST_only n=932 share_n=0.0453 uniq_syms=37 gross_mean=0.0507 gross_med=0.0065 win=0.5547 net05_sum=42.5884 share_net05_sum=0.2153 share_gross_sum=0.1571
+ATTR DELIST_only n=0
+ATTR BOTH n=0
+ATTR NONEDGE n=19651 share_n=0.9547 uniq_syms=640 gross_mean=0.0129 gross_med=0.0063 win=0.5133 net05_sum=155.1913 share_net05_sum=0.7847 share_gross_sum=0.8429
+ATTR holding_slot_days=205981 edge_slot_days=9328 share=0.0453
+ATTR edge_worst5 sz002058 2024-05-20->2024-06-03 gross=-0.1685 | sz002058 2024-05-20->2024-06-03 gross=-0.1685 | sz002620 2024-05-17->2024-05-31 gross=-0.1465 | sz002620 2024-05-17->2024-05-31 gross=-0.1465 | sz002620 2024-05-17->2024-05-31 gross=-0.1465
+ATTR edge_best5 sh603021 2024-10-11->2024-10-25 gross=0.8038 | sh603021 2024-10-11->2024-10-25 gross=0.8038 | sh603021 2024-10-11->2024-10-25 gross=0.8038 | sh603021 2024-10-11->2024-10-25 gross=0.8038 | sh603021 2024-10-11->2024-10-25 gross=0.8038
+SEGMENT 2021-23 BASE standalone: 0.25% med=1.2117 p10=1.1540 p90=1.3309 mdd_med=-0.1625 ntr_med=330 | 0.5% med=1.0942 p10=1.0399 p90=1.2006 mdd_med=-0.1849 ntr_med=330 | 1% med=0.8919 p10=0.8438 p90=0.9767 mdd_med=-0.2369 ntr_med=330
+SEGMENT 2021-23 EXCL_EDGE standalone: 0.25% med=1.2382 p10=1.1662 p90=1.3591 mdd_med=-0.1596 ntr_med=329 | 0.5% med=1.1166 p10=1.0523 p90=1.2253 mdd_med=-0.1812 ntr_med=329 | 1% med=0.9076 p10=0.8558 p90=0.9953 mdd_med=-0.2313 ntr_med=329
+SEGMENT 2024-26 BASE standalone: 0.25% med=1.9557 p10=1.7103 p90=2.3323 mdd_med=-0.1892 ntr_med=357 | 0.5% med=1.7523 p10=1.5347 p90=2.0872 mdd_med=-0.2005 ntr_med=357 | 1% med=1.4059 p10=1.2350 p90=1.6772 mdd_med=-0.2250 ntr_med=357
+SEGMENT 2024-26 EXCL_EDGE standalone: 0.25% med=1.7532 p10=1.4614 p90=1.9169 mdd_med=-0.1770 ntr_med=351 | 0.5% med=1.5731 p10=1.3109 p90=1.7259 mdd_med=-0.1890 ntr_med=351 | 1% med=1.2658 p10=1.0540 p90=1.3982 mdd_med=-0.2096 ntr_med=351
+YEAR 2021 2021-01-04..2021-12-31 BASE @0.5%: med=0.9793 p10=0.9326 p90=1.0249 mdd_med=-0.1706 ntr_med=94 occ=4.02
+YEAR 2021 2021-01-04..2021-12-31 EXCL_EDGE @0.5%: med=0.9793 p10=0.9326 p90=1.0249 mdd_med=-0.1706 ntr_med=94 occ=4.02
+YEAR 2022 2022-01-04..2022-12-30 BASE @0.5%: med=1.0331 p10=0.9835 p90=1.0972 mdd_med=-0.1702 ntr_med=127 occ=5.27
+YEAR 2022 2022-01-04..2022-12-30 EXCL_EDGE @0.5%: med=1.0503 p10=0.9965 p90=1.1203 mdd_med=-0.1665 ntr_med=126 occ=5.22
+YEAR 2023 2023-01-03..2023-12-29 BASE @0.5%: med=1.0384 p10=0.9982 p90=1.0826 mdd_med=-0.1284 ntr_med=105 occ=4.34
+YEAR 2023 2023-01-03..2023-12-29 EXCL_EDGE @0.5%: med=1.0217 p10=1.0068 p90=1.0499 mdd_med=-0.1340 ntr_med=105 occ=4.34
+YEAR 2024 2024-01-02..2024-12-31 BASE @0.5%: med=1.2520 p10=1.1625 p90=1.3596 mdd_med=-0.1914 ntr_med=102 occ=4.32
+YEAR 2024 2024-01-02..2024-12-31 EXCL_EDGE @0.5%: med=1.0761 p10=0.9965 p90=1.1720 mdd_med=-0.1843 ntr_med=99 occ=4.21
+YEAR 2025 2025-01-02..2025-12-31 BASE @0.5%: med=1.4597 p10=1.3811 p90=1.5893 mdd_med=-0.1080 ntr_med=155 occ=6.54
+YEAR 2025 2025-01-02..2025-12-31 EXCL_EDGE @0.5%: med=1.4357 p10=1.3343 p90=1.5854 mdd_med=-0.1001 ntr_med=154 occ=6.50
+YEAR 2026 2026-01-05..2026-11-30 BASE @0.5%: med=1.0204 p10=0.9262 p90=1.0963 mdd_med=-0.1447 ntr_med=92 occ=4.21
+YEAR 2026 2026-01-05..2026-11-30 EXCL_EDGE @0.5%: med=0.9868 p10=0.9336 p90=1.0441 mdd_med=-0.1181 ntr_med=90 occ=4.13
+BASE472 cost=gross term=1.3380 mdd=-0.3055 seg21-23=1.2009 seg24-26=1.1141 term_excl_first_day=1.3197
+BASE472 cost=0.25% term=1.2898 mdd=-0.3088 seg21-23=1.1793 seg24-26=1.0938 term_excl_first_day=1.2723
+BASE472 cost=0.5% term=1.2434 mdd=-0.3120 seg21-23=1.1580 seg24-26=1.0738 term_excl_first_day=1.2264
+BASE472 cost=1% term=1.1554 mdd=-0.3185 seg21-23=1.1165 seg24-26=1.0348 term_excl_first_day=1.1397
+WEEKLY BASE@0.5% vs BASE472_gross: n_weeks=303 excess_mean=0.1249% t=0.83 p=0.4084 win_weeks=144/303
+WEEKLY BASE@0.5% vs BASE472_0.5%: n_weeks=303 excess_mean=0.1491% t=0.99 p=0.3245 win_weeks=146/303
+WEEKLY EXCL_EDGE@0.5% vs BASE472_gross: n_weeks=303 excess_mean=0.0957% t=0.64 p=0.5209 win_weeks=142/303
+WEEKLY EXCL_EDGE@0.5% vs BASE472_0.5%: n_weeks=303 excess_mean=0.1199% t=0.80 p=0.4221 win_weeks=145/303
+WEEKLY_PAIRED EXCL_EDGE-BASE @0.5%: n_weeks=303 diff_mean=-0.0292% t=-0.81 p=0.4168 win_weeks=101/303 (seed-mean curves; paired t reflects within-sample determinism, not independent-sample significance)
+NOTE pseudo-OOS segments/yearly; no true rolling OOS. Slippage beyond cost unverified; Cf split-adjusted only (dividend unverified). Edge exclusion uses future ST/delist info: diagnostic only, NOT tradable. Elapsed 26s. Paper only, no orders.
+DONE
