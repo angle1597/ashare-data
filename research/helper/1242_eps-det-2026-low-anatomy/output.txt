@@ -1,0 +1,262 @@
+PANEL 2020-09-28..2026-12-11 T=1503 N=3446 main=3446
+MANIFEST1242 /home/hatch/workspace/helper942/cache_full5_v3_ext.npz sha256=42f20d6ab600ddc727972be4ec1a950a2ada6ac9b2de0148910b218a4196cc56 bytes=83205738
+MANIFEST1242 /home/hatch/workspace/helper942/bs_aligned_v3_ext.npz sha256=93c60b5e23af748b9a28993e33fc02a980aef7eab69920d1b88ebe508f26b809 bytes=20746604
+MANIFEST1242 /home/hatch/workspace/ashare-data/research/data/cache_fin_bs.parquet sha256=7804ad7bdcd08cd16ff39950dcd8038238007f97e2805c37df44104117f05476 bytes=4296161
+WINDOW1242 2021-01-04..2026-12-11 ndays=1440 nret=1439 panel=2020-09-28..2026-12-11 T=1503 N=3446 main=3446 placeholder_2026-12-09..11_isST_False_unverified
+CONV1242 epscold=maskA&PIT_epsTTM>0 8slots hold10 lag1close gate_t-1; random=30seeds rng.choice; det=1232 sha256('eps_twoleg_det_v1|eps_cold|signal_date(t-1)|code') hex asc tie code asc, take min(free,pool) assign free slots asc; engine run_cold copied verbatim except pick line; trials=1 descriptive 0 new params no rule selection no real candidate
+FIN1242 rows=110761 codes=3397 pubDate=2018-04-04..2026-11-02 epsTTM_nan=187
+EPS1242 fin_codes_matched_to_panel=3397/3397
+POOL1242 maskA_cells=8450 eps_pos_cells=5287 kept=0.6257 signal_days_orig=1235 signal_days_eps=1143
+EW1242 term=1.3572 mdd=-0.3080 nweeks=297 weekly_t_self=0.23 seg21-23=1.2018 seg24-26=1.1294 yr2021=1.2382 yr2022=0.9444 yr2023=1.0278 yr2024=1.0167 yr2025=1.3058 yr2026=0.8507
+LEG1242 epscold_random cost=0.250% term_med=2.3912 expected1235=2.3912 term_p10=2.0635 term_p90=2.7894 term_min=1.8236 term_max=2.9499 mdd_med=-0.1690 mdd_p10=-0.1937 mdd_p90=-0.1349 ntr_seed0=613 ntr_med=606.0 nseeds=30
+LEG1242 epscold_random cost=0.500% term_med=1.9868 expected1235=1.9868 term_p10=1.7125 term_p90=2.3209 term_min=1.5091 term_max=2.4689 mdd_med=-0.1923 mdd_p10=-0.2216 mdd_p90=-0.1522 ntr_seed0=613 ntr_med=606.0 nseeds=30
+LEG1242 epscold_random cost=1.000% term_med=1.3652 expected1235=1.3652 term_p10=1.1789 term_p90=1.6079 term_min=1.0340 term_max=1.7449 mdd_med=-0.2563 mdd_p10=-0.3158 mdd_p90=-0.2080 ntr_seed0=613 ntr_med=606.0 nseeds=30
+ASSERT1242 anchors epscold_random 2.3912/1.9868/1.3652 all match 4dp (random engine unchanged)
+ASSERT1242 yr2026_random_med=1.1661 expected1235=1.1661 match 4dp
+DET1242 cost=0.250% term=2.0094 mdd=-0.2041 ntr_closed=605 sel_days=334 bind_days_pool_gt_free=107 pool_le_free_days=227 pool_mean=3.49 pool_max=55 picks=607
+DET1242 cost=0.500% term=1.6774 mdd=-0.2320 ntr_closed=605 sel_days=334 bind_days_pool_gt_free=107 pool_le_free_days=227 pool_mean=3.49 pool_max=55 picks=607
+DET1242 cost=1.000% term=1.1702 mdd=-0.2874 ntr_closed=605 sel_days=334 bind_days_pool_gt_free=107 pool_le_free_days=227 pool_mean=3.49 pool_max=55 picks=607
+ASSERT1242 det rerun identical eq+trades at cost=0.500% (same input same output)
+ASSERT1242 det yr2026 factor=1.0654 expected1237=1.0654 match 4dp; seed yr2026 med=1.1661 asserted above
+ASSERT1242 meta random seed0 eq identical to eng.run_cold seed0 at cost=0.500% (metadata copy faithful)
+COMPARE1242 cost=0.250%
+RANK1242 term_cost0.250% det=2.0094 seed_med=2.3912 seed_p10=2.0635 seed_p90=2.7894 seed_min=1.8236 seed_max=2.9499 det_minus_med=-0.3818 below=2/30 equal=0 emp_pctile=6.7
+RANK1242 mdd_cost0.250% det=-0.2041 seed_med=-0.1690 seed_p10=-0.1937 seed_p90=-0.1349 seed_min=-0.2534 seed_max=-0.1308 det_minus_med=-0.0351 below=3/30 equal=0 emp_pctile=10.0
+RANK1242 seg21-23_cost0.250% det=1.2094 seed_med=1.2188 seed_p10=1.0929 seed_p90=1.3671 seed_min=1.0644 seed_max=1.4260 det_minus_med=-0.0094 below=12/30 equal=0 emp_pctile=40.0
+RANK1242 seg24-26_cost0.250% det=1.6615 seed_med=1.9230 seed_p10=1.7608 seed_p90=2.3595 seed_min=1.6182 seed_max=2.5232 det_minus_med=-0.2614 below=1/30 equal=0 emp_pctile=3.3
+RANK1242 yr2021_cost0.250% det=1.1099 seed_med=1.0606 seed_p10=1.0133 seed_p90=1.1248 seed_min=0.9991 seed_max=1.1397 det_minus_med=+0.0493 below=24/30 equal=0 emp_pctile=80.0
+RANK1242 yr2022_cost0.250% det=1.0696 seed_med=1.0981 seed_p10=1.0444 seed_p90=1.1532 seed_min=1.0091 seed_max=1.1750 det_minus_med=-0.0285 below=8/30 equal=0 emp_pctile=26.7
+RANK1242 yr2023_cost0.250% det=1.0187 seed_med=1.0398 seed_p10=0.9969 seed_p90=1.1157 seed_min=0.9519 seed_max=1.1223 det_minus_med=-0.0211 below=10/30 equal=0 emp_pctile=33.3
+RANK1242 yr2024_cost0.250% det=1.0447 seed_med=1.0688 seed_p10=1.0204 seed_p90=1.1466 seed_min=0.9618 seed_max=1.2328 det_minus_med=-0.0240 below=9/30 equal=0 emp_pctile=30.0
+RANK1242 yr2025_cost0.250% det=1.4611 seed_med=1.4676 seed_p10=1.3817 seed_p90=1.6622 seed_min=1.3210 seed_max=1.9705 det_minus_med=-0.0065 below=14/30 equal=0 emp_pctile=46.7
+RANK1242 yr2026_cost0.250% det=1.0885 seed_med=1.1935 seed_p10=1.1463 seed_p90=1.2857 seed_min=1.0863 seed_max=1.4534 det_minus_med=-0.1050 below=1/30 equal=0 emp_pctile=3.3
+WEEKLYT1242 cost=0.250% nweeks=297 det_t_self=1.59 det_t_vsEW=1.18 seed_t_self_med=1.91 seed_t_vsEW_med=1.48 ew_t_self=0.23
+RANK1242 weekly_t_self_cost0.250% det=1.59 seed_med=1.91 seed_p10=1.56 seed_p90=2.22 seed_min=1.36 seed_max=2.46 det_minus_med=-0.3227 below=4/30 equal=0 emp_pctile=13.3
+RANK1242 weekly_t_vsEW_cost0.250% det=1.18 seed_med=1.48 seed_p10=1.21 seed_p90=1.82 seed_min=0.96 seed_max=1.96 det_minus_med=-0.3032 below=2/30 equal=0 emp_pctile=6.7
+COMPARE1242 cost=0.500%
+RANK1242 term_cost0.500% det=1.6774 seed_med=1.9868 seed_p10=1.7125 seed_p90=2.3209 seed_min=1.5091 seed_max=2.4689 det_minus_med=-0.3095 below=3/30 equal=0 emp_pctile=10.0
+RANK1242 mdd_cost0.500% det=-0.2320 seed_med=-0.1923 seed_p10=-0.2216 seed_p90=-0.1522 seed_min=-0.2647 seed_max=-0.1331 det_minus_med=-0.0396 below=3/30 equal=0 emp_pctile=10.0
+RANK1242 seg21-23_cost0.500% det=1.1016 seed_med=1.1088 seed_p10=0.9948 seed_p90=1.2384 seed_min=0.9665 seed_max=1.2970 det_minus_med=-0.0073 below=12/30 equal=0 emp_pctile=40.0
+RANK1242 seg24-26_cost0.500% det=1.5227 seed_med=1.7528 seed_p10=1.6034 seed_p90=2.1483 seed_min=1.4774 seed_max=2.3338 det_minus_med=-0.2301 below=2/30 equal=0 emp_pctile=6.7
+RANK1242 yr2021_cost0.500% det=1.0808 seed_med=1.0318 seed_p10=0.9862 seed_p90=1.0945 seed_min=0.9724 seed_max=1.1090 det_minus_med=+0.0490 below=24/30 equal=0 emp_pctile=80.0
+RANK1242 yr2022_cost0.500% det=1.0303 seed_med=1.0572 seed_p10=1.0054 seed_p90=1.1102 seed_min=0.9728 seed_max=1.1309 det_minus_med=-0.0269 below=8/30 equal=0 emp_pctile=26.7
+RANK1242 yr2023_cost0.500% det=0.9893 seed_med=1.0097 seed_p10=0.9665 seed_p90=1.0809 seed_min=0.9234 seed_max=1.0878 det_minus_med=-0.0204 below=10/30 equal=0 emp_pctile=33.3
+RANK1242 yr2024_cost0.500% det=1.0207 seed_med=1.0412 seed_p10=0.9934 seed_p90=1.1162 seed_min=0.9365 seed_max=1.2015 det_minus_med=-0.0205 below=9/30 equal=0 emp_pctile=30.0
+RANK1242 yr2025_cost0.500% det=1.4003 seed_med=1.4066 seed_p10=1.3211 seed_p90=1.5994 seed_min=1.2611 seed_max=1.9023 det_minus_med=-0.0063 below=13/30 equal=0 emp_pctile=43.3
+RANK1242 yr2026_cost0.500% det=1.0654 seed_med=1.1661 seed_p10=1.1186 seed_p90=1.2570 seed_min=1.0624 seed_max=1.4312 det_minus_med=-0.1007 below=1/30 equal=0 emp_pctile=3.3
+WEEKLYT1242 cost=0.500% nweeks=297 det_t_self=1.15 det_t_vsEW=0.78 seed_t_self_med=1.48 seed_t_vsEW_med=1.08 ew_t_self=0.23
+RANK1242 weekly_t_self_cost0.500% det=1.15 seed_med=1.48 seed_p10=1.14 seed_p90=1.84 seed_min=0.89 seed_max=2.01 det_minus_med=-0.3239 below=5/30 equal=0 emp_pctile=16.7
+RANK1242 weekly_t_vsEW_cost0.500% det=0.78 seed_med=1.08 seed_p10=0.80 seed_p90=1.44 seed_min=0.54 seed_max=1.58 det_minus_med=-0.3017 below=3/30 equal=0 emp_pctile=10.0
+COMPARE1242 cost=1.000%
+RANK1242 term_cost1.000% det=1.1702 seed_med=1.3652 seed_p10=1.1789 seed_p90=1.6079 seed_min=1.0340 seed_max=1.7449 det_minus_med=-0.1951 below=3/30 equal=0 emp_pctile=10.0
+RANK1242 mdd_cost1.000% det=-0.2874 seed_med=-0.2563 seed_p10=-0.3158 seed_p90=-0.2080 seed_min=-0.3514 seed_max=-0.1556 det_minus_med=-0.0311 below=7/30 equal=0 emp_pctile=23.3
+RANK1242 seg21-23_cost1.000% det=0.9139 seed_med=0.9175 seed_p10=0.8191 seed_p90=1.0159 seed_min=0.7967 seed_max=1.0728 det_minus_med=-0.0035 below=13/30 equal=0 emp_pctile=43.3
+RANK1242 seg24-26_cost1.000% det=1.2803 seed_med=1.4634 seed_p10=1.3309 seed_p90=1.7830 seed_min=1.2327 seed_max=1.9981 det_minus_med=-0.1831 below=3/30 equal=0 emp_pctile=10.0
+RANK1242 yr2021_cost1.000% det=1.0248 seed_med=0.9771 seed_p10=0.9340 seed_p90=1.0362 seed_min=0.9211 seed_max=1.0498 det_minus_med=+0.0477 below=24/30 equal=0 emp_pctile=80.0
+RANK1242 yr2022_cost1.000% det=0.9558 seed_med=0.9789 seed_p10=0.9316 seed_p90=1.0288 seed_min=0.9014 seed_max=1.0474 det_minus_med=-0.0231 below=8/30 equal=0 emp_pctile=26.7
+RANK1242 yr2023_cost1.000% det=0.9331 seed_med=0.9519 seed_p10=0.9084 seed_p90=1.0174 seed_min=0.8691 seed_max=1.0220 det_minus_med=-0.0189 below=10/30 equal=0 emp_pctile=33.3
+RANK1242 yr2024_cost1.000% det=0.9747 seed_med=0.9886 seed_p10=0.9435 seed_p90=1.0601 seed_min=0.8878 seed_max=1.1418 det_minus_med=-0.0139 below=9/30 equal=0 emp_pctile=30.0
+RANK1242 yr2025_cost1.000% det=1.2861 seed_med=1.2989 seed_p10=1.2144 seed_p90=1.4810 seed_min=1.1496 seed_max=1.7728 det_minus_med=-0.0127 below=14/30 equal=0 emp_pctile=46.7
+RANK1242 yr2026_cost1.000% det=1.0213 seed_med=1.1133 seed_p10=1.0628 seed_p90=1.2022 seed_min=1.0164 seed_max=1.3883 det_minus_med=-0.0920 below=1/30 equal=0 emp_pctile=3.3
+WEEKLYT1242 cost=1.000% nweeks=297 det_t_self=0.27 det_t_vsEW=-0.01 seed_t_self_med=0.60 seed_t_vsEW_med=0.30 ew_t_self=0.23
+RANK1242 weekly_t_self_cost1.000% det=0.27 seed_med=0.60 seed_p10=0.24 seed_p90=1.02 seed_min=-0.06 seed_max=1.20 det_minus_med=-0.3278 below=4/30 equal=0 emp_pctile=13.3
+RANK1242 weekly_t_vsEW_cost1.000% det=-0.01 seed_med=0.30 seed_p10=-0.03 seed_p90=0.66 seed_min=-0.31 seed_max=0.84 det_minus_med=-0.3134 below=4/30 equal=0 emp_pctile=13.3
+RAND1242 rand-cold cost=0.500% term_med=0.9426 p10=0.7083 p90=1.7251 mdd_med=-0.3910 seg21-23_med=0.9429 seg24-26_med=1.0272 yr2026_med=0.8275 weekly_t_self_med=-0.33 weekly_t_vsEW_med=-0.60
+ROLL1242 seed_median_curve cost=0.500% roll2021-2022=1.0814 roll2022-2023=1.0746 roll2023-2024=1.0764 roll2024-2025=1.5299 pseudo_oos_true_oos_unverified
+ROLL1242 det_single_curve cost=0.500% roll2021-2022=1.1135 roll2022-2023=1.0192 roll2023-2024=1.0097 roll2024-2025=1.4292 pseudo_oos_true_oos_unverified
+DETTRADES1242 cost=0.500% n_closed=605 gross_mean=0.0140 gross_med=0.0058 win_share_gross_gt_cost=0.5041 max_gross=0.8542 min_gross=-0.1695 seed_ntr_med=606.0
+ANATOMY1242 basis: monthly factor = eq ratio over return-dates in month (2026-12 partial to 12-11); trades grouped by ENTRY date in 2026 unless stated; bind = entry day pool>free slots (hash/rng selection binds), le = pool<=free (all pool taken, only slot order differs); contrib = entcap*(gross-cost) in initial-eq units (entcap = slot cap at entry, compounded), descriptive only
+MONTH1242 2026-01 ret_days=20 2026-01-05..2026-01-30 det=1.0692 seed_med=1.0881 seed_p10=1.0615 seed_p90=1.1189 seed_min=1.0503 seed_max=1.1408 det_minus_med=-0.0188 below=7/30 equal=0/30 pctile=23.3 log_det_over_seedmed=-0.0174 cum_det=1.0692 cum_seed_med=1.0881 cum_below=7/30
+MONTH1242 2026-02 ret_days=14 2026-02-02..2026-02-27 det=1.0233 seed_med=1.0252 seed_p10=1.0208 seed_p90=1.0316 seed_min=1.0167 seed_max=1.0343 det_minus_med=-0.0019 below=8/30 equal=0/30 pctile=26.7 log_det_over_seedmed=-0.0019 cum_det=1.0941 cum_seed_med=1.1160 cum_below=7/30
+MONTH1242 2026-03 ret_days=22 2026-03-02..2026-03-31 det=0.9399 seed_med=0.9522 seed_p10=0.9337 seed_p90=0.9632 seed_min=0.9084 seed_max=0.9699 det_minus_med=-0.0123 below=4/30 equal=0/30 pctile=13.3 log_det_over_seedmed=-0.0130 cum_det=1.0283 cum_seed_med=1.0568 cum_below=2/30
+MONTH1242 2026-04 ret_days=21 2026-04-01..2026-04-30 det=0.9986 seed_med=1.0204 seed_p10=1.0001 seed_p90=1.0344 seed_min=0.9730 seed_max=1.0419 det_minus_med=-0.0218 below=3/30 equal=0/30 pctile=10.0 log_det_over_seedmed=-0.0216 cum_det=1.0269 cum_seed_med=1.0824 cum_below=3/30
+MONTH1242 2026-05 ret_days=18 2026-05-06..2026-05-29 det=0.9950 seed_med=0.9809 seed_p10=0.9690 seed_p90=1.0037 seed_min=0.9532 seed_max=1.0254 det_minus_med=+0.0141 below=25/30 equal=0/30 pctile=83.3 log_det_over_seedmed=+0.0143 cum_det=1.0218 cum_seed_med=1.0633 cum_below=3/30
+MONTH1242 2026-06 ret_days=21 2026-06-01..2026-06-30 det=1.0000 seed_med=1.0000 seed_p10=1.0000 seed_p90=1.0000 seed_min=1.0000 seed_max=1.0000 det_minus_med=+0.0000 below=0/30 equal=30/30 pctile=0.0 log_det_over_seedmed=+0.0000 cum_det=1.0218 cum_seed_med=1.0633 cum_below=3/30
+MONTH1242 2026-07 ret_days=23 2026-07-01..2026-07-31 det=1.0000 seed_med=1.0000 seed_p10=1.0000 seed_p90=1.0000 seed_min=1.0000 seed_max=1.0000 det_minus_med=+0.0000 below=0/30 equal=30/30 pctile=0.0 log_det_over_seedmed=+0.0000 cum_det=1.0218 cum_seed_med=1.0633 cum_below=3/30
+MONTH1242 2026-08 ret_days=21 2026-08-03..2026-08-31 det=1.0486 seed_med=1.0543 seed_p10=1.0305 seed_p90=1.0750 seed_min=1.0135 seed_max=1.0779 det_minus_med=-0.0057 below=10/30 equal=0/30 pctile=33.3 log_det_over_seedmed=-0.0054 cum_det=1.0715 cum_seed_med=1.1205 cum_below=4/30
+MONTH1242 2026-09 ret_days=21 2026-09-01..2026-09-30 det=1.0188 seed_med=1.0921 seed_p10=1.0216 seed_p90=1.1598 seed_min=1.0027 seed_max=1.2726 det_minus_med=-0.0732 below=2/30 equal=0/30 pctile=6.7 log_det_over_seedmed=-0.0694 cum_det=1.0917 cum_seed_med=1.2052 cum_below=1/30
+MONTH1242 2026-10 ret_days=17 2026-10-08..2026-10-30 det=0.9658 seed_med=0.9616 seed_p10=0.9550 seed_p90=0.9717 seed_min=0.9508 seed_max=0.9781 det_minus_med=+0.0042 below=23/30 equal=0/30 pctile=76.7 log_det_over_seedmed=+0.0043 cum_det=1.0544 cum_seed_med=1.1565 cum_below=0/30
+MONTH1242 2026-11 ret_days=21 2026-11-02..2026-11-30 det=1.0000 seed_med=1.0000 seed_p10=1.0000 seed_p90=1.0000 seed_min=1.0000 seed_max=1.0000 det_minus_med=+0.0000 below=0/30 equal=30/30 pctile=0.0 log_det_over_seedmed=+0.0000 cum_det=1.0544 cum_seed_med=1.1565 cum_below=0/30
+MONTH1242 2026-12 ret_days=9 2026-12-01..2026-12-11 det=1.0105 seed_med=1.0091 seed_p10=1.0068 seed_p90=1.0163 seed_min=1.0047 seed_max=1.0223 det_minus_med=+0.0014 below=20/30 equal=0/30 pctile=66.7 log_det_over_seedmed=+0.0014 cum_det=1.0654 cum_seed_med=1.1661 cum_below=1/30
+MONTHSUM1242 product_det_months=1.0654 assert=1.0654 sum_log_det_over_seedmed=-0.1087 tie_months_all_equal=3/12 months_below_le5_excl_ties=3/12 months_below_ge15=3/12 worst3=2026-09:-0.0694/below2,2026-04:-0.0216/below3,2026-01:-0.0174/below7 best3=2026-05:+0.0143/below25,2026-10:+0.0043/below23,2026-12:+0.0014/below20
+MONTHCOST1242 cost=0.250% below_by_month_2026=6,8,4,3,25,0,0,10,2,23,0,21 months_below_le5=6/12
+MONTHCOST1242 cost=1.000% below_by_month_2026=7,10,5,3,25,0,0,11,2,23,0,20 months_below_le5=6/12
+SEL2026_1242 sel_days det=41.0000 seed_med=41.0000 seed_min=39.0000 seed_max=42.0000 below=13/30
+SEL2026_1242 bind_days det=17.0000 seed_med=16.0000 seed_min=14.0000 seed_max=18.0000 below=24/30
+SEL2026_1242 le_days det=24.0000 seed_med=25.0000 seed_min=22.0000 seed_max=27.0000 below=4/30
+SEL2026_1242 bind_picks det=28.0000 seed_med=27.0000 seed_min=24.0000 seed_max=30.0000 below=19/30
+SEL2026_1242 le_picks det=45.0000 seed_med=47.0000 seed_min=43.0000 seed_max=51.0000 below=3/30
+SEL2026_1242 bind_pool_mean det=4.8824 seed_med=5.0000 seed_min=4.3333 seed_max=5.5714 below=13/30
+SEL2026_1242 bind_pool_max det=11.0000 seed_med=11.0000 seed_min=11.0000 seed_max=12.0000 below=0/30
+SEL2026_1242 le_pool_mean det=1.8750 seed_med=1.8846 seed_min=1.8077 seed_max=2.0000 below=10/30
+SEL2026_1242 free_mean det=3.3415 seed_med=3.3415 seed_min=3.1667 seed_max=3.5128 below=14/30
+SELMONTH1242 2026-01 det_sel_days=9 bind_days=7 le_days=2 bind_picks=9 le_picks=2
+SELMONTH1242 2026-02 det_sel_days=5 bind_days=0 le_days=5 bind_picks=0 le_picks=7
+SELMONTH1242 2026-03 det_sel_days=1 bind_days=0 le_days=1 bind_picks=0 le_picks=4
+SELMONTH1242 2026-04 det_sel_days=5 bind_days=1 le_days=4 bind_picks=3 le_picks=13
+SELMONTH1242 2026-05 det_sel_days=1 bind_days=1 le_days=0 bind_picks=4 le_picks=0
+SELMONTH1242 2026-06 det_sel_days=0 bind_days=0 le_days=0 bind_picks=0 le_picks=0
+SELMONTH1242 2026-07 det_sel_days=0 bind_days=0 le_days=0 bind_picks=0 le_picks=0
+SELMONTH1242 2026-08 det_sel_days=10 bind_days=5 le_days=5 bind_picks=8 le_picks=8
+SELMONTH1242 2026-09 det_sel_days=9 bind_days=3 le_days=6 bind_picks=4 le_picks=9
+SELMONTH1242 2026-10 det_sel_days=0 bind_days=0 le_days=0 bind_picks=0 le_picks=0
+SELMONTH1242 2026-11 det_sel_days=0 bind_days=0 le_days=0 bind_picks=0 le_picks=0
+SELMONTH1242 2026-12 det_sel_days=1 bind_days=0 le_days=1 bind_picks=0 le_picks=2
+TRADE1242 group=entry2026_all n det=71.0000 seed_med=72.0000 seed_p10=71.0000 seed_p90=73.0000 below=1/30
+TRADE1242 group=entry2026_all gross_mean det=0.0119 seed_med=0.0144 seed_p10=0.0115 seed_p90=0.0167 below=7/30
+TRADE1242 group=entry2026_all gross_med det=0.0013 seed_med=0.0052 seed_p10=0.0002 seed_p90=0.0059 below=4/30
+TRADE1242 group=entry2026_all gross_p10 det=-0.0772 seed_med=-0.0722 seed_p10=-0.0773 seed_p90=-0.0698 below=3/30
+TRADE1242 group=entry2026_all gross_p90 det=0.1130 seed_med=0.1107 seed_p10=0.1076 seed_p90=0.1128 below=27/30
+TRADE1242 group=entry2026_all win_gt_cost det=0.4789 seed_med=0.5034 seed_p10=0.4722 seed_p90=0.5206 below=4/30
+TRADE1242 group=entry2026_all capw_gross det=0.0073 seed_med=0.0158 seed_p10=0.0087 seed_p90=0.0250 below=1/30
+TRADE1242 group=entry2026_all contrib_sum det=0.0318 seed_med=0.1732 seed_p10=0.0644 seed_p90=0.3342 below=1/30
+TRADE1242 group=entry2026_all pos_contrib det=0.4732 seed_med=0.6514 seed_p10=0.5447 seed_p90=0.8006 below=0/30
+TRADE1242 group=entry2026_all neg_contrib det=-0.4415 seed_med=-0.4762 seed_p10=-0.5463 seed_p90=-0.3956 below=20/30
+TRADE1242 group=entry2026_all worst det=-0.1665 seed_med=-0.1665 seed_p10=-0.1665 seed_p90=-0.1665 below=0/30
+TRADE1242 group=entry2026_all best det=0.8542 seed_med=0.8542 seed_p10=0.8542 seed_p90=0.9881 below=1/30
+TRADE1242 group=entry2026_all share_le_m5 det=0.2254 seed_med=0.1944 seed_p10=0.1772 seed_p90=0.2222 below=29/30
+TRADE1242 group=entry2026_all share_ge_p10 det=0.1268 seed_med=0.1319 seed_p10=0.1111 seed_p90=0.1509 below=11/30
+TRADE1242 group=entry2026_all norm_contrib_sum det=0.0251 seed_med=0.1097 seed_p10=0.0442 seed_p90=0.1904 below=1/30
+TRADE1242 group=entry2026_all slotshare_mean det=0.1191 seed_med=0.1256 seed_p10=0.1195 seed_p90=0.1306 below=3/30
+TRADE1242 group=entry2026_all slotshare_med det=0.0977 seed_med=0.1097 seed_p10=0.0838 seed_p90=0.1206 below=8/30
+TRADE1242 group=entry2026_all entcap_med det=0.1626 seed_med=0.1862 seed_p10=0.1627 seed_p90=0.2275 below=3/30
+TRADE1242 group=entry2026_bind n det=28.0000 seed_med=27.0000 seed_p10=24.0000 seed_p90=29.1000 below=19/30
+TRADE1242 group=entry2026_bind gross_mean det=0.0053 seed_med=0.0130 seed_p10=-0.0010 seed_p90=0.0329 below=8/30
+TRADE1242 group=entry2026_bind gross_med det=-0.0111 seed_med=0.0029 seed_p10=-0.0102 seed_p90=0.0160 below=3/30
+TRADE1242 group=entry2026_bind gross_p10 det=-0.0754 seed_med=-0.0619 seed_p10=-0.0674 seed_p90=-0.0542 below=0/30
+TRADE1242 group=entry2026_bind gross_p90 det=0.0914 seed_med=0.0967 seed_p10=0.0623 seed_p90=0.1128 below=12/30
+TRADE1242 group=entry2026_bind win_gt_cost det=0.4643 seed_med=0.5000 seed_p10=0.4060 seed_p90=0.5560 below=10/30
+TRADE1242 group=entry2026_bind capw_gross det=0.0081 seed_med=0.0146 seed_p10=-0.0013 seed_p90=0.0358 below=12/30
+TRADE1242 group=entry2026_bind contrib_sum det=0.0175 seed_med=0.0494 seed_p10=-0.0379 seed_p90=0.1760 below=11/30
+TRADE1242 group=entry2026_bind pos_contrib det=0.1470 seed_med=0.1718 seed_p10=0.1079 seed_p90=0.3245 below=9/30
+TRADE1242 group=entry2026_bind neg_contrib det=-0.1296 seed_med=-0.1217 seed_p10=-0.1767 seed_p90=-0.1052 below=13/30
+TRADE1242 group=entry2026_bind worst det=-0.0856 seed_med=-0.0770 seed_p10=-0.0834 seed_p90=-0.0682 below=0/30
+TRADE1242 group=entry2026_bind best det=0.1549 seed_med=0.1549 seed_p10=0.1224 seed_p90=0.8542 below=14/30
+TRADE1242 group=entry2026_bind share_le_m5 det=0.2500 seed_med=0.2076 seed_p10=0.1476 seed_p90=0.2509 below=26/30
+TRADE1242 group=entry2026_bind share_ge_p10 det=0.1071 seed_med=0.1154 seed_p10=0.0417 seed_p90=0.1737 below=9/30
+TRADE1242 group=entry2026_bind norm_contrib_sum det=0.0120 seed_med=0.0319 seed_p10=-0.0194 seed_p90=0.1039 below=12/30
+TRADE1242 group=entry2026_bind slotshare_mean det=0.1211 seed_med=0.1215 seed_p10=0.1164 seed_p90=0.1268 below=14/30
+TRADE1242 group=entry2026_bind slotshare_med det=0.0986 seed_med=0.1029 seed_p10=0.0820 seed_p90=0.1209 below=12/30
+TRADE1242 group=entry2026_bind entcap_med det=0.1689 seed_med=0.1799 seed_p10=0.1469 seed_p90=0.2285 below=12/30
+TRADE1242 group=entry2026_le n det=43.0000 seed_med=45.0000 seed_p10=42.9000 seed_p90=47.1000 below=3/30
+TRADE1242 group=entry2026_le gross_mean det=0.0162 seed_med=0.0172 seed_p10=-0.0027 seed_p90=0.0219 below=11/30
+TRADE1242 group=entry2026_le gross_med det=0.0050 seed_med=0.0053 seed_p10=0.0031 seed_p90=0.0059 below=4/30
+TRADE1242 group=entry2026_le gross_p10 det=-0.1150 seed_med=-0.1130 seed_p10=-0.1151 seed_p90=-0.1109 below=3/30
+TRADE1242 group=entry2026_le gross_p90 det=0.1124 seed_med=0.1119 seed_p10=0.1022 seed_p90=0.1134 below=22/30
+TRADE1242 group=entry2026_le win_gt_cost det=0.4884 seed_med=0.5104 seed_p10=0.4773 seed_p90=0.5321 below=5/30
+TRADE1242 group=entry2026_le capw_gross det=0.0067 seed_med=0.0204 seed_p10=-0.0024 seed_p90=0.0289 below=7/30
+TRADE1242 group=entry2026_le contrib_sum det=0.0143 seed_med=0.1711 seed_p10=-0.0743 seed_p90=0.2391 below=7/30
+TRADE1242 group=entry2026_le pos_contrib det=0.3262 seed_med=0.4956 seed_p10=0.2859 seed_p90=0.6021 below=5/30
+TRADE1242 group=entry2026_le neg_contrib det=-0.3119 seed_med=-0.3373 seed_p10=-0.4081 seed_p90=-0.2880 below=21/30
+TRADE1242 group=entry2026_le worst det=-0.1665 seed_med=-0.1665 seed_p10=-0.1665 seed_p90=-0.1665 below=0/30
+TRADE1242 group=entry2026_le best det=0.8542 seed_med=0.8542 seed_p10=0.2010 seed_p90=0.9881 below=7/30
+TRADE1242 group=entry2026_le share_le_m5 det=0.2093 seed_med=0.1957 seed_p10=0.1774 seed_p90=0.2248 below=25/30
+TRADE1242 group=entry2026_le share_ge_p10 det=0.1395 seed_med=0.1333 seed_p10=0.1136 seed_p90=0.1710 below=21/30
+TRADE1242 group=entry2026_le norm_contrib_sum det=0.0131 seed_med=0.0971 seed_p10=-0.0343 seed_p90=0.1525 below=7/30
+TRADE1242 group=entry2026_le slotshare_mean det=0.1178 seed_med=0.1282 seed_p10=0.1196 seed_p90=0.1369 below=3/30
+TRADE1242 group=entry2026_le slotshare_med det=0.0933 seed_med=0.1108 seed_p10=0.0883 seed_p90=0.1214 below=7/30
+TRADE1242 group=entry2026_le entcap_med det=0.1511 seed_med=0.1865 seed_p10=0.1667 seed_p90=0.2347 below=1/30
+TRADE1242 group=carryin_exit2026_ent2025_all n det=8.0000 seed_med=8.0000 seed_p10=8.0000 seed_p90=8.0000 below=1/30
+TRADE1242 group=carryin_exit2026_ent2025_all gross_mean det=0.0330 seed_med=0.0502 seed_p10=0.0330 seed_p90=0.1018 below=0/30
+TRADE1242 group=carryin_exit2026_ent2025_all gross_med det=0.0230 seed_med=0.0229 seed_p10=0.0229 seed_p90=0.0230 below=19/30
+TRADE1242 group=carryin_exit2026_ent2025_all gross_p10 det=0.0007 seed_med=0.0007 seed_p10=-0.0001 seed_p90=0.0092 below=9/30
+TRADE1242 group=carryin_exit2026_ent2025_all gross_p90 det=0.0707 seed_med=0.1470 seed_p10=0.0707 seed_p90=0.2642 below=0/30
+TRADE1242 group=carryin_exit2026_ent2025_all win_gt_cost det=0.8750 seed_med=0.8750 seed_p10=0.8750 seed_p90=1.0000 below=0/30
+TRADE1242 group=carryin_exit2026_ent2025_all capw_gross det=0.0302 seed_med=0.0532 seed_p10=0.0322 seed_p90=0.0937 below=2/30
+TRADE1242 group=carryin_exit2026_ent2025_all contrib_sum det=0.0401 seed_med=0.0762 seed_p10=0.0444 seed_p90=0.1516 below=1/30
+TRADE1242 group=carryin_exit2026_ent2025_all pos_contrib det=0.0435 seed_med=0.0764 seed_p10=0.0468 seed_p90=0.1549 below=1/30
+TRADE1242 group=carryin_exit2026_ent2025_all neg_contrib det=-0.0034 seed_med=-0.0037 seed_p10=-0.0063 seed_p90=0.0000 below=18/30
+TRADE1242 group=carryin_exit2026_ent2025_all worst det=-0.0258 seed_med=-0.0258 seed_p10=-0.0258 seed_p90=0.0051 below=0/30
+TRADE1242 group=carryin_exit2026_ent2025_all best det=0.1370 seed_med=0.1702 seed_p10=0.1370 seed_p90=0.5610 below=0/30
+TRADE1242 group=carryin_exit2026_ent2025_all share_le_m5 det=0.0000 seed_med=0.0000 seed_p10=0.0000 seed_p90=0.0000 below=0/30
+TRADE1242 group=carryin_exit2026_ent2025_all share_ge_p10 det=0.1250 seed_med=0.2500 seed_p10=0.1250 seed_p90=0.2500 below=0/30
+TRADE1242 group=carryin_exit2026_ent2025_all norm_contrib_sum det=0.0254 seed_med=0.0487 seed_p10=0.0275 seed_p90=0.0893 below=2/30
+TRADE1242 group=carryin_exit2026_ent2025_all slotshare_mean det=0.1260 seed_med=0.1254 seed_p10=0.1241 seed_p90=0.1258 below=28/30
+TRADE1242 group=carryin_exit2026_ent2025_all slotshare_med det=0.1119 seed_med=0.1108 seed_p10=0.0940 seed_p90=0.1242 below=18/30
+TRADE1242 group=carryin_exit2026_ent2025_all entcap_med det=0.1756 seed_med=0.1793 seed_p10=0.1575 seed_p90=0.2067 below=12/30
+TRADE1242 group=carryin_exit2026_ent2025_bind n det=2.0000 seed_med=2.0000 seed_p10=2.0000 seed_p90=2.0000 below=0/30
+TRADE1242 group=carryin_exit2026_ent2025_bind gross_mean det=0.0265 seed_med=0.0953 seed_p10=0.0265 seed_p90=0.3104 below=1/30
+TRADE1242 group=carryin_exit2026_ent2025_bind gross_med det=0.0265 seed_med=0.0953 seed_p10=0.0265 seed_p90=0.3104 below=1/30
+TRADE1242 group=carryin_exit2026_ent2025_bind gross_p10 det=0.0216 seed_med=0.0354 seed_p10=0.0105 seed_p90=0.1100 below=7/30
+TRADE1242 group=carryin_exit2026_ent2025_bind gross_p90 det=0.0314 seed_med=0.1552 seed_p10=0.0314 seed_p90=0.5109 below=1/30
+TRADE1242 group=carryin_exit2026_ent2025_bind win_gt_cost det=1.0000 seed_med=1.0000 seed_p10=1.0000 seed_p90=1.0000 below=0/30
+TRADE1242 group=carryin_exit2026_ent2025_bind capw_gross det=0.0268 seed_med=0.1124 seed_p10=0.0254 seed_p90=0.3664 below=5/30
+TRADE1242 group=carryin_exit2026_ent2025_bind contrib_sum det=0.0066 seed_med=0.0371 seed_p10=0.0057 seed_p90=0.0875 below=6/30
+TRADE1242 group=carryin_exit2026_ent2025_bind pos_contrib det=0.0066 seed_med=0.0371 seed_p10=0.0057 seed_p90=0.0875 below=6/30
+TRADE1242 group=carryin_exit2026_ent2025_bind neg_contrib det=0.0000 seed_med=0.0000 seed_p10=0.0000 seed_p90=0.0000 below=0/30
+TRADE1242 group=carryin_exit2026_ent2025_bind worst det=0.0204 seed_med=0.0204 seed_p10=0.0051 seed_p90=0.0598 below=10/30
+TRADE1242 group=carryin_exit2026_ent2025_bind best det=0.0326 seed_med=0.1702 seed_p10=0.0326 seed_p90=0.5610 below=1/30
+TRADE1242 group=carryin_exit2026_ent2025_bind share_le_m5 det=0.0000 seed_med=0.0000 seed_p10=0.0000 seed_p90=0.0000 below=0/30
+TRADE1242 group=carryin_exit2026_ent2025_bind share_ge_p10 det=0.0000 seed_med=0.5000 seed_p10=0.0000 seed_p90=0.5000 below=0/30
+TRADE1242 group=carryin_exit2026_ent2025_bind norm_contrib_sum det=0.0042 seed_med=0.0209 seed_p10=0.0035 seed_p90=0.0542 below=8/30
+TRADE1242 group=carryin_exit2026_ent2025_bind slotshare_mean det=0.0965 seed_med=0.0866 seed_p10=0.0687 seed_p90=0.1425 below=20/30
+TRADE1242 group=carryin_exit2026_ent2025_bind slotshare_med det=0.0965 seed_med=0.0866 seed_p10=0.0687 seed_p90=0.1425 below=20/30
+TRADE1242 group=carryin_exit2026_ent2025_bind entcap_med det=0.1510 seed_med=0.1506 seed_p10=0.1075 seed_p90=0.2147 below=16/30
+TRADE1242 group=carryin_exit2026_ent2025_le n det=6.0000 seed_med=6.0000 seed_p10=6.0000 seed_p90=6.0000 below=1/30
+TRADE1242 group=carryin_exit2026_ent2025_le gross_mean det=0.0352 seed_med=0.0352 seed_p10=0.0300 seed_p90=0.0413 below=9/30
+TRADE1242 group=carryin_exit2026_ent2025_le gross_med det=0.0229 seed_med=0.0229 seed_p10=0.0161 seed_p90=0.0229 below=9/30
+TRADE1242 group=carryin_exit2026_ent2025_le gross_p10 det=-0.0068 seed_med=-0.0068 seed_p10=-0.0074 seed_p90=0.0115 below=9/30
+TRADE1242 group=carryin_exit2026_ent2025_le gross_p90 det=0.0896 seed_med=0.0896 seed_p10=0.0813 seed_p90=0.0896 below=9/30
+TRADE1242 group=carryin_exit2026_ent2025_le win_gt_cost det=0.8333 seed_med=0.8333 seed_p10=0.8333 seed_p90=1.0000 below=0/30
+TRADE1242 group=carryin_exit2026_ent2025_le capw_gross det=0.0310 seed_med=0.0365 seed_p10=0.0252 seed_p90=0.0499 below=8/30
+TRADE1242 group=carryin_exit2026_ent2025_le contrib_sum det=0.0335 seed_med=0.0425 seed_p10=0.0297 seed_p90=0.0648 below=6/30
+TRADE1242 group=carryin_exit2026_ent2025_le pos_contrib det=0.0369 seed_med=0.0450 seed_p10=0.0338 seed_p90=0.0680 below=5/30
+TRADE1242 group=carryin_exit2026_ent2025_le neg_contrib det=-0.0034 seed_med=-0.0037 seed_p10=-0.0063 seed_p90=0.0000 below=18/30
+TRADE1242 group=carryin_exit2026_ent2025_le worst det=-0.0258 seed_med=-0.0258 seed_p10=-0.0258 seed_p90=0.0110 below=0/30
+TRADE1242 group=carryin_exit2026_ent2025_le best det=0.1370 seed_med=0.1370 seed_p10=0.1370 seed_p90=0.1370 below=0/30
+TRADE1242 group=carryin_exit2026_ent2025_le share_le_m5 det=0.0000 seed_med=0.0000 seed_p10=0.0000 seed_p90=0.0000 below=0/30
+TRADE1242 group=carryin_exit2026_ent2025_le share_ge_p10 det=0.1667 seed_med=0.1667 seed_p10=0.1667 seed_p90=0.1667 below=0/30
+TRADE1242 group=carryin_exit2026_ent2025_le norm_contrib_sum det=0.0213 seed_med=0.0257 seed_p10=0.0163 seed_p90=0.0365 below=11/30
+TRADE1242 group=carryin_exit2026_ent2025_le slotshare_mean det=0.1358 seed_med=0.1381 seed_p10=0.1177 seed_p90=0.1439 below=12/30
+TRADE1242 group=carryin_exit2026_ent2025_le slotshare_med det=0.1308 seed_med=0.1211 seed_p10=0.0937 seed_p90=0.1397 below=23/30
+TRADE1242 group=carryin_exit2026_ent2025_le entcap_med det=0.2068 seed_med=0.1968 seed_p10=0.1640 seed_p90=0.2590 below=21/30
+TRADE1242 group=exit2026_all n det=79.0000 seed_med=80.0000 seed_p10=79.0000 seed_p90=81.0000 below=1/30
+TRADE1242 group=exit2026_all gross_mean det=0.0140 seed_med=0.0186 seed_p10=0.0139 seed_p90=0.0241 below=4/30
+TRADE1242 group=exit2026_all gross_med det=0.0059 seed_med=0.0071 seed_p10=0.0056 seed_p90=0.0096 below=4/30
+TRADE1242 group=exit2026_all gross_p10 det=-0.0771 seed_med=-0.0706 seed_p10=-0.0770 seed_p90=-0.0677 below=1/30
+TRADE1242 group=exit2026_all gross_p90 det=0.1131 seed_med=0.1130 seed_p10=0.1105 seed_p90=0.1142 below=20/30
+TRADE1242 group=exit2026_all win_gt_cost det=0.5190 seed_med=0.5432 seed_p10=0.5125 seed_p90=0.5679 below=4/30
+TRADE1242 group=exit2026_all capw_gross det=0.0096 seed_med=0.0189 seed_p10=0.0144 seed_p90=0.0279 below=0/30
+TRADE1242 group=exit2026_all contrib_sum det=0.0718 seed_med=0.2564 seed_p10=0.1722 seed_p90=0.4349 below=0/30
+TRADE1242 group=exit2026_all pos_contrib det=0.5167 seed_med=0.7395 seed_p10=0.6328 seed_p90=0.9060 below=0/30
+TRADE1242 group=exit2026_all neg_contrib det=-0.4449 seed_med=-0.4801 seed_p10=-0.5495 seed_p90=-0.4000 below=19/30
+TRADE1242 group=exit2026_all worst det=-0.1665 seed_med=-0.1665 seed_p10=-0.1665 seed_p90=-0.1665 below=0/30
+TRADE1242 group=exit2026_all best det=0.8542 seed_med=0.8542 seed_p10=0.8542 seed_p90=0.9881 below=1/30
+TRADE1242 group=exit2026_all share_le_m5 det=0.2025 seed_med=0.1750 seed_p10=0.1596 seed_p90=0.2000 below=29/30
+TRADE1242 group=exit2026_all share_ge_p10 det=0.1266 seed_med=0.1384 seed_p10=0.1224 seed_p90=0.1607 below=9/30
+TRADE1242 group=exit2026_all norm_contrib_sum det=0.0506 seed_med=0.1564 seed_p10=0.1010 seed_p90=0.2431 below=0/30
+TRADE1242 group=exit2026_all slotshare_mean det=0.1198 seed_med=0.1256 seed_p10=0.1200 seed_p90=0.1300 below=3/30
+TRADE1242 group=exit2026_all slotshare_med det=0.0980 seed_med=0.1101 seed_p10=0.0858 seed_p90=0.1198 below=8/30
+TRADE1242 group=exit2026_all entcap_med det=0.1626 seed_med=0.1859 seed_p10=0.1626 seed_p90=0.2251 below=3/30
+EQSTART1242 eq_at_2025-12-31 det=1.5744 seed_med=1.6964 seed_p10=1.3999 seed_p90=1.9688 below=9/30
+SLOTCAP1242 2025yearend sorted slot wealth det=0.1066,0.1180,0.1387,0.1562,0.1926,0.2112,0.2421,0.4090 seed_med_sorted=0.1020,0.1190,0.1423,0.1665,0.1909,0.2315,0.2758,0.4089 det_max_min_ratio=3.8385 seed_med_max_min_ratio=4.4846 ratio_below=11/30
+CONC1242 entry2026 top5_share_pos det=0.5350 seed_med=0.6058 seed_p10=0.5169 seed_p90=0.6904 below=5/30
+CONC1242 entry2026 bot5_share_neg det=0.3845 seed_med=0.4456 seed_p10=0.3757 seed_p90=0.5142 below=4/30
+CONC1242 entry2026 top1_contrib det=0.1132 seed_med=0.2400 seed_p10=0.1460 seed_p90=0.3727 below=1/30
+CONC1242 entry2026 bot1_contrib det=-0.0462 seed_med=-0.0661 seed_p10=-0.0872 seed_p90=-0.0480 below=28/30
+BOT101242 entry=2026-09-24 exit=2026-10-16 code=sh603281 gross=-0.1071 entcap=0.4119 contrib=-0.0462 bind=0 pool=2 free=3
+BOT101242 entry=2026-09-22 exit=2026-10-14 code=sz001259 gross=-0.1665 entcap=0.2159 contrib=-0.0370 bind=0 pool=3 free=6
+BOT101242 entry=2026-03-09 exit=2026-03-23 code=sz001202 gross=-0.1170 entcap=0.2556 contrib=-0.0312 bind=0 pool=4 free=7
+BOT101242 entry=2026-09-10 exit=2026-09-24 code=sz002700 gross=-0.0619 entcap=0.4414 contrib=-0.0296 bind=0 pool=1 free=3
+BOT101242 entry=2026-03-09 exit=2026-03-23 code=sh603657 gross=-0.1471 entcap=0.1698 contrib=-0.0258 bind=0 pool=4 free=7
+BOT101242 entry=2026-03-09 exit=2026-03-23 code=sh600846 gross=-0.1383 entcap=0.1352 contrib=-0.0194 bind=0 pool=4 free=7
+BOT101242 entry=2026-02-12 exit=2026-03-06 code=sz002976 gross=-0.0371 entcap=0.4214 contrib=-0.0178 bind=0 pool=2 free=4
+BOT101242 entry=2026-09-23 exit=2026-10-15 code=sh605186 gross=-0.1299 entcap=0.1258 contrib=-0.0170 bind=0 pool=1 free=3
+BOT101242 entry=2026-04-13 exit=2026-04-27 code=sh605086 gross=-0.0770 entcap=0.2026 contrib=-0.0166 bind=1 pool=4 free=3
+BOT101242 entry=2026-04-29 exit=2026-05-18 code=sz001328 gross=-0.0716 entcap=0.1860 contrib=-0.0142 bind=0 pool=3 free=3
+TOP101242 entry=2026-09-08 exit=2026-09-22 code=sh605058 gross=0.8542 entcap=0.1333 contrib=+0.1132 bind=0 pool=1 free=2
+TOP101242 entry=2026-08-13 exit=2026-08-27 code=sh603095 gross=0.2010 entcap=0.2564 contrib=+0.0503 bind=0 pool=2 free=2
+TOP101242 entry=2026-04-29 exit=2026-05-18 code=sh603697 gross=0.1103 entcap=0.3989 contrib=+0.0420 bind=0 pool=3 free=3
+TOP101242 entry=2026-01-12 exit=2026-01-26 code=sh603079 gross=0.1136 entcap=0.2227 contrib=+0.0242 bind=1 pool=4 free=2
+TOP101242 entry=2026-04-23 exit=2026-05-12 code=sz002830 gross=0.1130 entcap=0.2186 contrib=+0.0236 bind=0 pool=4 free=5
+TOP101242 entry=2026-09-24 exit=2026-10-16 code=sz001206 gross=0.0835 entcap=0.2464 contrib=+0.0194 bind=0 pool=2 free=3
+TOP101242 entry=2026-08-27 exit=2026-09-10 code=sz002700 gross=0.0677 entcap=0.3066 contrib=+0.0192 bind=1 pool=7 free=2
+TOP101242 entry=2026-01-13 exit=2026-01-27 code=sh605198 gross=0.1549 entcap=0.1266 contrib=+0.0190 bind=1 pool=2 free=1
+TOP101242 entry=2026-08-05 exit=2026-08-19 code=sh603801 gross=0.1231 entcap=0.1395 contrib=+0.0165 bind=0 pool=1 free=7
+TOP101242 entry=2026-08-24 exit=2026-09-07 code=sh603895 gross=0.1307 entcap=0.1218 contrib=+0.0153 bind=1 pool=7 free=2
+OPEN1242 entry=2026-12-04 code=sz002999 mark_gross_at_2026-12-11=0.0595 entcap=0.1064 bind=0 pool=2 free=8
+OPEN1242 entry=2026-12-04 code=sz001234 mark_gross_at_2026-12-11=0.0715 entcap=0.1546 bind=0 pool=2 free=8
+OPEN1242 det_open_n=2 seed_open_n_med=2.0
+TRIALS1242 trials=1 descriptive 2026 monthly/per-trade anatomy of 1237 low point only, 0 new parameters, 0 search, rule frozen 1232 (not selected by return), eps filter frozen 1132, engine 981 via 1235, panel 942 ext; hist ~15000 param sets selection bias not removed
+NOTE1242 anatomy describes this history only; single deterministic path is one draw from the seed distribution under hash-uniformity assumption (unverified); its percentile position describes this history only and does not upgrade the leg, prove equivalence to 30-seed median, or generate a real candidate; slot-assignment order in pool<=free branch follows 1232 text (hash order) vs engine cand-index order; fin PIT pubDate<=t-1 same-day timing unverified; 2026-12-09..11 isST placeholder/amount NaN unverified; delisted final-crash, dividend adjustment, slippage beyond fixed cost unverified. Paper only, no orders.
+DONE1242
