@@ -1,0 +1,35 @@
+INPUT stocks=929 stockdays=11077 bytes_sum=7092854380
+FUNNEL sources {'COLD': 729, 'W4': 139, 'COLD+W4': 61} exchange {'SH': 502, 'SZ': 427}
+CHECK n_stockdays_mismatch 0 hf_found_false 0
+TIER_THRESHOLDS n_stockdays (1/3,2/3)= {'COLD+W4': (11, 21), 'W4': (3, 3), 'COLD': (6, 14)}
+FUNNEL layer_x_tier {('COLD', 'high'): 232, ('COLD', 'low'): 300, ('COLD', 'mid'): 197, ('COLD+W4', 'high'): 18, ('COLD+W4', 'low'): 21, ('COLD+W4', 'mid'): 22, ('W4', 'high'): 8, ('W4', 'lowmid'): 131}
+SLOT P01 COLD+W4/low/SH pool=9 median_idx=4 -> 603353
+SLOT P02 COLD+W4/high/SZ pool=11 median_idx=5 -> 002778
+SLOT P03 W4/lowmid/SZ pool=71 median_idx=35 -> 002231
+SLOT P04 W4/lowmid/SH pool=60 median_idx=30 -> 600969
+SLOT P05 W4/high/SZ pool=3 median_idx=1 -> 002246
+SLOT P06 COLD/low/SH pool=171 median_idx=85 -> 603329
+SLOT P07 COLD/low/SZ pool=129 median_idx=64 -> 002364
+SLOT P08 COLD/mid/SH pool=113 median_idx=56 -> 603324
+SLOT P09 COLD/high/SZ pool=104 median_idx=52 -> 002490
+SLOT P10 COLD/high/SH pool=128 median_idx=64 -> 603315
+CONSTRAINTS initial_median {'small>=1': False, 'large>=1': True, 'seg2021-23>=3': True, 'seg2024-26>=3': True, 'crossyear>=1': True}
+REPAIR small>=1: P06 603329->603325 dist_from_median=1
+CONSTRAINTS final {'small>=1': True, 'large>=1': True, 'seg2021-23>=3': True, 'seg2024-26>=3': True, 'crossyear>=1': True}
+
+FIRST_BATCH_10
+P01 603353 SH layer=COLD+W4 tier=low n_stockdays=7 hf_MB=4.9775 bytes=4977493 years=[2022, 2025, 2026] 2022-06-02..2026-07-03 data/stock_1m/SH/603353.parquet
+P02 002778 SZ layer=COLD+W4 tier=high n_stockdays=39 hf_MB=7.6430 bytes=7643045 years=[2022, 2023, 2024, 2025] 2022-10-20..2025-05-29 data/stock_1m/SZ/002778.parquet
+P03 002231 SZ layer=W4 tier=lowmid n_stockdays=3 hf_MB=10.7246 bytes=10724573 years=[2022] 2022-09-28..2022-09-30 data/stock_1m/SZ/002231.parquet
+P04 600969 SH layer=W4 tier=lowmid n_stockdays=3 hf_MB=10.8082 bytes=10808229 years=[2026] 2026-07-20..2026-07-22 data/stock_1m/SH/600969.parquet
+P05 002246 SZ layer=W4 tier=high n_stockdays=6 hf_MB=11.1512 bytes=11151189 years=[2024, 2025] 2024-08-12..2025-09-24 data/stock_1m/SZ/002246.parquet
+P06 603325 SH layer=COLD tier=low n_stockdays=6 hf_MB=2.2078 bytes=2207771 years=[2024] 2024-08-12..2024-08-28 data/stock_1m/SH/603325.parquet
+P07 002364 SZ layer=COLD tier=low n_stockdays=4 hf_MB=12.0212 bytes=12021246 years=[2022] 2022-06-06..2022-06-21 data/stock_1m/SZ/002364.parquet
+P08 603324 SH layer=COLD tier=mid n_stockdays=14 hf_MB=4.3990 bytes=4399015 years=[2023] 2023-02-03..2023-02-28 data/stock_1m/SH/603324.parquet
+P09 002490 SZ layer=COLD tier=high n_stockdays=16 hf_MB=10.8081 bytes=10808119 years=[2022, 2024] 2022-05-20..2024-04-09 data/stock_1m/SZ/002490.parquet
+P10 603315 SH layer=COLD tier=high n_stockdays=18 hf_MB=7.8817 bytes=7881694 years=[2023, 2024] 2023-01-05..2024-08-19 data/stock_1m/SH/603315.parquet
+
+TOTAL download_bytes=82622374 download_MB=82.6224 share_of_929=1.1649%
+TOTAL stockdays=116 retention_MB_est=0.6890-0.9493 (240根/日,24.75/34.10B/行,承1370未核实)
+VERIFY layer {'COLD+W4': 2, 'W4': 3, 'COLD': 5} exchange {'SH': 5, 'SZ': 5} tier {'low': 3, 'high': 4, 'lowmid': 2, 'mid': 1} small 1 large 2 segA 7 segB 7 crossyear 5 unique 10
+NOTE only names listed; no HF download performed
