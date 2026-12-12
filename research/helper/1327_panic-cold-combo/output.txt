@@ -1,0 +1,80 @@
+PANEL 2020-09-28..2026-12-11 T=1503 N=3446 main=3446
+MANIFEST /home/hatch/workspace/helper942/cache_full5_v3_ext.npz sha256=42f20d6ab600ddc727972be4ec1a950a2ada6ac9b2de0148910b218a4196cc56 bytes=83205738
+MANIFEST /home/hatch/workspace/helper942/bs_aligned_v3_ext.npz sha256=93c60b5e23af748b9a28993e33fc02a980aef7eab69920d1b88ebe508f26b809 bytes=20746604
+WINDOW 2021-01-04..2026-12-11 ndays=1440 panic_trigger_days=79 panic_trigger_months=35
+CONV1327 cold maskA 8slot hold10 lag1 close gate above[t-1]; panic nDN[t-1]>=50 3slot hold10 entry t close; sleeves 1/2 monthly rebalance prior close drift tau*c (combine_k 1134/1137); 30 paired seeds panic deterministic; corr=daily leg equity simple rets per seed median/p10/p90; occupancy=[entry,exit) end-of-day from trades; exposure=0.5*cold_occ/8+0.5*panic_occ/3 slot approx; panel 942 ext to 2026-12-11 (12-09..11 placeholder unverified); trials=0 new params
+EW1327 term=1.3572 mdd=-0.3080 nweeks=297
+LEG1327 cost=0.250% cold_ntr_med=686.0 panic_ntr=120 panic_entry_days=41 rebal_turn_mean=0.0139 rebal_turn_med=0.0098 n_rebal_per_seed=71
+CURVE1327 cold cost=0.250% nseeds=30 term_med=2.4714 p10=2.1543 p90=2.7914 mdd_med=-0.2169 mdd_p10=-0.2427 mdd_p90=-0.1881 seg21-23_med=1.2117 seg21-23_p10=1.1540 seg21-23_p90=1.3309 seg24-26_med=2.0050 seg24-26_p10=1.8103 seg24-26_p90=2.2210 yr2021=1.0086 yr2022=1.1365 yr2023=1.0614 yr2024=1.2398 yr2025=1.5048 yr2026=1.0582 weekly_t_self_med=1.81 weekly_t_self_p10=1.45 weekly_t_self_p90=2.00 vsEW_t_med=1.55 vsEW_t_p10=1.22 vsEW_t_p90=1.79
+CURVE1327 panic cost=0.250% nseeds=1 term_med=2.4369 p10=2.4369 p90=2.4369 mdd_med=-0.3635 mdd_p10=-0.3635 mdd_p90=-0.3635 seg21-23_med=1.6346 seg21-23_p10=1.6346 seg21-23_p90=1.6346 seg24-26_med=1.4908 seg24-26_p10=1.4908 seg24-26_p90=1.4908 yr2021=1.3492 yr2022=1.1755 yr2023=1.0306 yr2024=1.1679 yr2025=1.3337 yr2026=0.9571 weekly_t_self_med=0.91 weekly_t_self_p10=0.91 weekly_t_self_p90=0.91 vsEW_t_med=0.73 vsEW_t_p10=0.73 vsEW_t_p90=0.73
+CURVE1327 combo cost=0.250% nseeds=30 term_med=2.5765 p10=2.4125 p90=2.7500 mdd_med=-0.2169 mdd_p10=-0.2250 mdd_p90=-0.2129 seg21-23_med=1.4313 seg21-23_p10=1.3978 seg21-23_p90=1.5000 seg24-26_med=1.7833 seg24-26_p10=1.6973 seg24-26_p90=1.8757 yr2021=1.1770 yr2022=1.1631 yr2023=1.0479 yr2024=1.2189 yr2025=1.4258 yr2026=1.0207 weekly_t_self_med=1.89 weekly_t_self_p10=1.68 weekly_t_self_p90=2.02 vsEW_t_med=1.61 vsEW_t_p10=1.43 vsEW_t_p90=1.74
+PAIR1327 cost=0.250% combo_vs_cold_weekly_t_med=-0.20 p10=-0.35 p90=-0.00
+PAIR1327 cost=0.250% combo_vs_panic_weekly_t_med=0.52 p10=0.33 p90=0.69
+LEG1327 cost=0.500% cold_ntr_med=686.0 panic_ntr=120 panic_entry_days=41 rebal_turn_mean=0.0138 rebal_turn_med=0.0098 n_rebal_per_seed=71
+CURVE1327 cold cost=0.500% nseeds=30 term_med=1.9978 p10=1.7411 p90=2.2738 mdd_med=-0.2458 mdd_p10=-0.2706 mdd_p90=-0.2122 seg21-23_med=1.0942 seg21-23_p10=1.0399 seg21-23_p90=1.2006 seg24-26_med=1.7973 seg24-26_p10=1.6225 seg24-26_p90=2.0121 yr2021=0.9793 yr2022=1.0905 yr2023=1.0271 yr2024=1.2014 yr2025=1.4338 yr2026=1.0275 weekly_t_self_med=1.35 weekly_t_self_p10=0.99 weekly_t_self_p90=1.57 vsEW_t_med=1.10 vsEW_t_p10=0.78 vsEW_t_p90=1.35
+CURVE1327 panic cost=0.500% nseeds=1 term_med=2.2082 p10=2.2082 p90=2.2082 mdd_med=-0.3672 mdd_p10=-0.3672 mdd_p90=-0.3672 seg21-23_med=1.5798 seg21-23_p10=1.5798 seg21-23_p90=1.5798 seg24-26_med=1.3977 seg24-26_p10=1.3977 seg24-26_p90=1.3977 yr2021=1.3301 yr2022=1.1554 yr2023=1.0280 yr2024=1.1423 yr2025=1.3179 yr2026=0.9284 weekly_t_self_med=0.75 weekly_t_self_p10=0.75 weekly_t_self_p90=0.75 vsEW_t_med=0.57 vsEW_t_p10=0.57 vsEW_t_p90=0.57
+CURVE1327 combo cost=0.500% nseeds=30 term_med=2.2019 p10=2.0585 p90=2.3513 mdd_med=-0.2286 mdd_p10=-0.2372 mdd_p90=-0.2188 seg21-23_med=1.3356 seg21-23_p10=1.3029 seg21-23_p90=1.3989 seg24-26_med=1.6348 seg24-26_p10=1.5535 seg24-26_p90=1.7259 yr2021=1.1510 yr2022=1.1291 yr2023=1.0293 yr2024=1.1864 yr2025=1.3824 yr2026=0.9903 weekly_t_self_med=1.51 weekly_t_self_p10=1.29 weekly_t_self_p90=1.64 vsEW_t_med=1.23 vsEW_t_p10=1.04 vsEW_t_p90=1.35
+PAIR1327 cost=0.500% combo_vs_cold_weekly_t_med=-0.05 p10=-0.21 p90=0.14
+PAIR1327 cost=0.500% combo_vs_panic_weekly_t_med=0.37 p10=0.17 p90=0.55
+LEG1327 cost=1.000% cold_ntr_med=686.0 panic_ntr=120 panic_entry_days=41 rebal_turn_mean=0.0137 rebal_turn_med=0.0100 n_rebal_per_seed=71
+CURVE1327 cold cost=1.000% nseeds=30 term_med=1.3029 p10=1.1356 p90=1.5076 mdd_med=-0.3302 mdd_p10=-0.3766 mdd_p90=-0.2795 seg21-23_med=0.8919 seg21-23_p10=0.8438 seg21-23_p90=0.9767 seg24-26_med=1.4482 seg24-26_p10=1.3031 seg24-26_p90=1.6314 yr2021=0.9230 yr2022=1.0037 yr2023=0.9619 yr2024=1.1282 yr2025=1.3055 yr2026=0.9688 weekly_t_self_med=0.45 weekly_t_self_p10=0.12 weekly_t_self_p90=0.70 vsEW_t_med=0.21 vsEW_t_p10=-0.12 vsEW_t_p90=0.46
+CURVE1327 panic cost=1.000% nseeds=1 term_med=1.8118 p10=1.8118 p90=1.8118 mdd_med=-0.3747 mdd_p10=-0.3747 mdd_p90=-0.3747 seg21-23_med=1.4754 seg21-23_p10=1.4754 seg21-23_p90=1.4754 seg24-26_med=1.2280 seg24-26_p10=1.2280 seg24-26_p90=1.2280 yr2021=1.2925 yr2022=1.1160 yr2023=1.0228 yr2024=1.0928 yr2025=1.2866 yr2026=0.8734 weekly_t_self_med=0.44 weekly_t_self_p10=0.44 weekly_t_self_p90=0.44 vsEW_t_med=0.26 vsEW_t_p10=0.26 vsEW_t_p90=0.26
+CURVE1327 combo cost=1.000% nseeds=30 term_med=1.6043 p10=1.4986 p90=1.7182 mdd_med=-0.2568 mdd_p10=-0.2637 mdd_p90=-0.2464 seg21-23_med=1.1629 seg21-23_p10=1.1319 seg21-23_p90=1.2168 seg24-26_med=1.3739 seg24-26_p10=1.3015 seg24-26_p90=1.4583 yr2021=1.1008 yr2022=1.0638 yr2023=0.9931 yr2024=1.1241 yr2025=1.3016 yr2026=0.9322 weekly_t_self_med=0.74 weekly_t_self_p10=0.53 weekly_t_self_p90=0.88 vsEW_t_med=0.45 vsEW_t_p10=0.27 vsEW_t_p90=0.62
+PAIR1327 cost=1.000% combo_vs_cold_weekly_t_med=0.23 p10=0.05 p90=0.44
+PAIR1327 cost=1.000% combo_vs_panic_weekly_t_med=0.06 p10=-0.14 p90=0.25
+ANCHOR1327 cold05_term_med=1.9978 expected1314=1.9978 panic05_term=2.2082 expected1314=2.2082 combo05_term_med=2.2019 expected1134_orig_twoleg=2.2019 combo_diff_vs1134=+0.0000
+CORR1327 cost=0.250% full_daily_corr_med=0.0943 p10=0.0831 p90=0.1021 cold_daily_vol_med=0.0123 panic_daily_vol=0.0150 combo_daily_vol_med=0.0101
+CORR1327 cost=0.500% full_daily_corr_med=0.0946 p10=0.0832 p90=0.1024 cold_daily_vol_med=0.0123 panic_daily_vol=0.0150 combo_daily_vol_med=0.0101
+CORR1327 cost=1.000% full_daily_corr_med=0.0946 p10=0.0829 p90=0.1020 cold_daily_vol_med=0.0124 panic_daily_vol=0.0151 combo_daily_vol_med=0.0101
+CORRSUB1327 full ndays=1439 corr_med=0.0946 p10=0.0832 p90=0.1024 cold_vol_med=0.0123 panic_vol=0.0150 panic_nonzero_days=418
+CORRSUB1327 yr2021 ndays=242 corr_med=0.0574 p10=0.0512 p90=0.0631 cold_vol_med=0.0082 panic_vol=0.0113 panic_nonzero_days=61
+CORRSUB1327 yr2022 ndays=242 corr_med=0.1207 p10=0.1118 p90=0.1335 cold_vol_med=0.0142 panic_vol=0.0147 panic_nonzero_days=70
+CORRSUB1327 yr2023 ndays=242 corr_med=0.0224 p10=0.0170 p90=0.0276 cold_vol_med=0.0078 panic_vol=0.0042 panic_nonzero_days=14
+CORRSUB1327 yr2024 ndays=242 corr_med=0.0879 p10=0.0697 p90=0.0966 cold_vol_med=0.0170 panic_vol=0.0227 panic_nonzero_days=107
+CORRSUB1327 yr2025 ndays=243 corr_med=0.0220 p10=-0.0084 p90=0.0743 cold_vol_med=0.0130 panic_vol=0.0101 panic_nonzero_days=42
+CORRSUB1327 yr2026 ndays=228 corr_med=0.1757 p10=0.1389 p90=0.1889 cold_vol_med=0.0110 panic_vol=0.0197 panic_nonzero_days=124
+CORRSUB1327 panic_trigger_months ndays=674 corr_med=0.1294 p10=0.1170 p90=0.1398 cold_vol_med=0.0131 panic_vol=0.0200 panic_nonzero_days=316
+CORRSUB1327 non_trigger_months ndays=765 corr_med=0.0284 p10=0.0160 p90=0.0366 cold_vol_med=0.0115 panic_vol=0.0084 panic_nonzero_days=102
+CORRSUB1327 panic_invested_days ndays=408 corr_med=0.1849 p10=0.1595 p90=0.1984 cold_vol_med=0.0107 panic_vol=0.0267 panic_nonzero_days=378
+CORRSUB1327 panic_flat_days ndays=1031 corr_med=0.0371 p10=0.0288 p90=0.0466 cold_vol_med=0.0128 panic_vol=0.0056 panic_nonzero_days=40
+TRIGM1327 yr2021 n_trigger_months=5 months=2021-01,2021-02,2021-07,2021-09,2021-10
+TRIGM1327 yr2022 n_trigger_months=6 months=2022-01,2022-03,2022-04,2022-06,2022-08,2022-10
+TRIGM1327 yr2023 n_trigger_months=2 months=2023-04,2023-12
+TRIGM1327 yr2024 n_trigger_months=7 months=2024-01,2024-02,2024-04,2024-06,2024-10,2024-11,2024-12
+TRIGM1327 yr2025 n_trigger_months=4 months=2025-01,2025-02,2025-04,2025-11
+TRIGM1327 yr2026 n_trigger_months=11 months=2026-01,2026-02,2026-03,2026-05,2026-06,2026-07,2026-08,2026-09,2026-10,2026-11,2026-12
+OCC1327 c_occ_mean med=4.7674 p10=4.7592 p90=4.7812
+OCC1327 p_occ_mean med=0.8375 p10=0.8375 p90=0.8375
+OCC1327 ovl_mean med=0.0000 p10=0.0000 p90=0.0000
+OCC1327 ovl_max med=0.0000 p10=0.0000 p90=0.0000
+OCC1327 ovl_day_share med=0.0000 p10=0.0000 p90=0.0000
+OCC1327 ovl_share_both_days med=0.0000 p10=0.0000 p90=0.0000
+OCC1327 ovl_per_panic_slot med=0.0000 p10=0.0000 p90=0.0000
+OCC1327 ovl_per_cold_slot med=0.0000 p10=0.0000 p90=0.0000
+OCC1327 ovl_per_min_slot med=0.0000 p10=0.0000 p90=0.0000
+OCC1327 both_day_share med=0.1521 p10=0.1521 p90=0.1528
+OCC1327 cold_full_share med=0.4410 p10=0.4367 p90=0.4480
+OCC1327 cold_empty_share med=0.2712 p10=0.2701 p90=0.2722
+OCC1327 panic_full_share med=0.2757 p10=0.2757 p90=0.2757
+OCC1327 panic_empty_share med=0.7167 p10=0.7167 p90=0.7167
+OCC1327 expo_mean med=0.4375 p10=0.4370 p90=0.4384
+OCC1327 expo_p10 med=0.0000 p10=0.0000 p90=0.0000
+OCC1327 expo_p50 med=0.5000 p10=0.5000 p90=0.5000
+OCC1327 expo_p90 med=0.7500 p10=0.7083 p90=0.7500
+OCC1327 expo_max med=1.0000 p10=1.0000 p90=1.0000
+OCC1327 expo_zero_share med=0.1403 p10=0.1396 p90=0.1410
+OCC1327 expo_ge09_share med=0.0708 p10=0.0694 p90=0.0716
+OCC1327 expo_full_share med=0.0556 p10=0.0542 p90=0.0577
+OCC1327 slots_mean med=5.6049 p10=5.5967 p90=5.6188
+OCC1327 cold_empty_slot_rate_on_panic_entry med=0.5579 p10=0.5515 p90=0.5643
+OCC1327 cold_occ_on_panic_entry med=3.5366 p10=3.4854 p90=3.5878
+OCC1327 cold_free_ge1_on_panic_entry med=0.7805 p10=0.7561 p90=0.8049
+OCC1327 cold_empty_slot_rate_on_trigger med=0.6946 p10=0.6915 p90=0.6979
+OCC1327 cold_occ_on_trigger med=2.4430 p10=2.4165 p90=2.4684
+OCC1327 ovl_on_panic_entry med=0.0000 p10=0.0000 p90=0.0000
+OCC1327 panic_entry_days=41 trigger_days=79 panic_occ_dist=0:0.7167,1:0.0049,2:0.0028,3:0.2757 panic_trades=120 max_single_name_weight_if_overlap=0.2292 (0.5/8 cold slot + 0.5/3 panic slot, slot approx)
+OVLEVER1327 panic_distinct_syms=116 cold_distinct_syms_pooled30=662 ever_same_sym_diff_time_pooled=37 per_seed_med=28.0 per_seed_min=24 per_seed_max=33 (same-day overlap above is 0: cold needs r20 pct>0.6, panic picks lowest r20+vr score, opposite tails)
+OVLSYM1327 distinct_overlap_syms_pooled30seeds=0 total_overlap_sym_days_pooled=0 top=
+NOTE1327 sleeves are separate capital: overlap does not block either leg's fills in this accounting, it concentrates single-name weight (slot approx max 0.2292); true shared-capital fill conflict / lot rounding / slippage beyond fixed cost unverified; exposure ignores MTM and slot-cap drift; panic flat most days so full-period corr is diluted by zero-return days (see panic_invested subset); medians across seeds not additive; legs selected knowing 2021-2026 outcomes (pseudo-OOS, hist ~15000 param sets, predecessor count unverified); delisted final-crash and dividend adjustment unverified; 2026-12-09..11 placeholder unverified; eps two-leg 2026 disadvantage months 2026-01/06/07/10 (1309/1314) cited only, not re-tested here; combo holds up to 11 names, conflicts single-stock decision, research only. Paper only, no orders.
+TRIALS1327 trials=0 new parameters, 0 search; descriptive combo of frozen legs only
+DONE1327
