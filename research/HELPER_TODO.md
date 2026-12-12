@@ -617,3 +617,30 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 494. 正式过线清单总复核：汇总所有项，按扣0.5%终值中位≥2倍＋两段赚＋滚动样本外成立严格筛，给出唯一清单与反例。交付 research/helper/494_final_gate/（report.md含P2固定表+run.py+output.txt）。
 495. 纸面跟踪周报模板：把已定稿规则的纸面候选、到期、收益按周汇总模板，固定字段，不含买入指令。交付 research/helper/495_paper_weekly/（report.md含P2固定表+run.py+output.txt）。
 496. 未覆盖新方向提案：帮手自提3个此前未试且可用现有数据验证的方向，写清假设、验证方式、证伪条件，并各做最小验证。交付 research/helper/496_new_directions/（report.md含P2固定表+run.py+output.txt）。
+
+### H 节（Hark 2026-12-12 08:05 续派，497–521）
+497. 冷门池逐年与分段再拆：干净口径62按年、按半年、按牛熊拆终值与周t，找收益是否只来自2024–25。交付 research/helper/497_cold_yearly/（report.md含P2固定表+run.py+output.txt）。
+498. 冷门池剔极端样本：去掉每年最好5笔/最好10笔后终值，验证右尾依赖。交付 research/helper/498_cold_tail_trim/（report.md含P2固定表+run.py+output.txt）。
+499. 冷门池ST边缘票拆账：收益有多少来自次年被ST/退市风险票，剔除后终值。交付 research/helper/499_cold_st_edge/（report.md含P2固定表+run.py+output.txt）。
+500. 冷门池行业集中度：按行业拆持仓与收益，单行业占比上限30%后终值。交付 research/helper/500_cold_industry/（report.md含P2固定表+run.py+output.txt）。
+501. 冷门池持仓数敏感：持5/10/20只与等权/市值权对比，终值、回撤、周t。交付 research/helper/501_cold_nholdings/（report.md含P2固定表+run.py+output.txt）。
+502. 冷门池调仓频率：周/双周/月调仓对终值与成本占比。交付 research/helper/502_cold_rebalance/（report.md含P2固定表+run.py+output.txt）。
+503. 冷门池容量：参与率5%/10%上限下1万/10万/100万账本可否成交，冲击成本估计。交付 research/helper/503_cold_capacity/（report.md含P2固定表+run.py+output.txt）。
+504. 冷门池滑点压力：买入加0.3/0.5/1%滑点叠加0.5%成本终值。交付 research/helper/504_cold_slippage/（report.md含P2固定表+run.py+output.txt）。
+505. 冷门池滚动样本外：前3年定参、下1年检验，三窗周t。交付 research/helper/505_cold_rolling_oos/（report.md含P2固定表+run.py+output.txt）。
+506. 冷门池纸面跟踪台账：自2026-12-14起每周记录候选、入场价、到期收益，固定字段。交付 research/helper/506_cold_paper_ledger/（report.md含P2固定表+run.py+output.txt）。
+507. 冷门定义替代：成交额分位vs换手率分位vs波动率分位，三者交叉终值。交付 research/helper/507_cold_def_alt/（report.md含P2固定表+run.py+output.txt）。
+508. 冷门池与大盘beta：对沪深300回归的alpha、beta与t值，剔除beta后是否仍有超额。交付 research/helper/508_cold_alpha_beta/（report.md含P2固定表+run.py+output.txt）。
+509. 冷门池熊市表现：指数回撤超10%的区间内收益与回撤。交付 research/helper/509_cold_bear/（report.md含P2固定表+run.py+output.txt）。
+510. 冷门池与R1/R2/W4相关性与合并组合回撤。交付 research/helper/510_cold_combo/（report.md含P2固定表+run.py+output.txt）。
+511. 冷门池入场时点：次日开盘/次日收盘/次日VWAP差异，一字板顺延处理。交付 research/helper/511_cold_entry_timing/（report.md含P2固定表+run.py+output.txt）。
+512. 冷门池持有期扫描：3/5/10/20日，只报全部结果不选最优，附多重检验折扣。交付 research/helper/512_cold_holding_scan/（report.md含P2固定表+run.py+output.txt）。
+513. W4滑点与封板假设压力：封板多封1/3日叠加滑点后终值与两段。交付 research/helper/513_w4_stress/（report.md含P2固定表+run.py+output.txt）。
+514. W4滚动样本外与参数邻域：正式判定是否达标，给明确是/否。交付 research/helper/514_w4_gate/（report.md含P2固定表+run.py+output.txt）。
+515. 随机对照升级：冷门池vs同换手随机1000次分位，给p值。交付 research/helper/515_cold_mc_pvalue/（report.md含P2固定表+run.py+output.txt）。
+516. 全部已试策略总数统计与BH校正后，冷门池与W4还剩多少显著性。交付 research/helper/516_multi_test_final/（report.md含P2固定表+run.py+output.txt）。
+517. 中位数口径复核：冷门池终值中位与均值差异、30种子分布、单只票权重影响。交付 research/helper/517_cold_median_check/（report.md含P2固定表+run.py+output.txt）。
+518. 2026年以来实盘式样本外：冷门池规则冻结后2026-01至今逐周结果，不得改规则。交付 research/helper/518_cold_2026_frozen/（report.md含P2固定表+run.py+output.txt）。
+519. 数据止于2026-12-08的补数检查：列出缺失日、缺失票，补齐到最新交易日，重跑冷门池最近4周。交付 research/helper/519_data_update/（report.md含P2固定表+run.py+output.txt）。
+520. 历史涨停/退市/ST标签抽样核对：随机200个股日对照交易所公告口径，给错误率。交付 research/helper/520_label_audit/（report.md含P2固定表+run.py+output.txt）。
+521. 本批全部结论汇总：逐项一行，按证伪/观察/过线分类，给唯一清单与下一步建议，交付总表。交付 research/helper/521_batch_summary/（report.md含P2固定表+run.py+output.txt）。
