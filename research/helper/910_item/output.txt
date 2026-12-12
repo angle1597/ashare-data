@@ -1,0 +1,52 @@
+file: /home/hatch/workspace/data-3y/ashare_mainboard_daily_20231212_20261211.csv.gz bytes= 87988796
+sha256= a248d3793764ea10b564ad09bda83da7833f4885aed96b09c1dbb7b95c000a69
+manifest_sha256= a248d3793764ea10b564ad09bda83da7833f4885aed96b09c1dbb7b95c000a69 match= True
+summary_sha256= a248d3793764ea10b564ad09bda83da7833f4885aed96b09c1dbb7b95c000a69 match= True total_rows= 2313238
+fields: ['date', 'code', 'symbol', 'open', 'high', 'low', 'close', 'volume', 'amount', 'prev_close', 'isST', 'turnover', 'source']
+2026-12-07 n=3193 amount_nonempty=3192 isST_nonempty=3193 turnover_nonempty=3192 close_nonempty=3193 volume_nonempty=3192
+2026-12-08 n=3192 amount_nonempty=3191 isST_nonempty=3192 turnover_nonempty=3191 close_nonempty=3192 volume_nonempty=3191
+2026-12-09 n=3192 amount_nonempty=0 isST_nonempty=0 turnover_nonempty=0 close_nonempty=3192 volume_nonempty=3192
+2026-12-10 n=3192 amount_nonempty=0 isST_nonempty=0 turnover_nonempty=0 close_nonempty=3192 volume_nonempty=3192
+2026-12-11 n=3191 amount_nonempty=0 isST_nonempty=0 turnover_nonempty=0 close_nonempty=3191 volume_nonempty=3191
+12-10/11 complete landed: False
+conclusion: not landed -> no new strategy rerun (no empty run); spot-check 901-905 anchors
+PANEL T=1500 2020-09-28..2026-12-08
+--- spot-check 901 exit=0
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446/3446 |match_orig=True
+FUNNEL lu_prev=80600 no_lu_prev2=61470 main_valid_nonST_price3=58272 rp60_le05=13001 open_band_9697=247 |match_orig=True
+ANCHOR A95 signals=247 days=186 orig=247/186 match=True |match_orig=True
+ANCHOR yearly signals=[27, 64, 12, 33, 26, 85] orig=[27,64,12,33,26,85] match=True |match_orig=True
+DONE trials=0 descriptive only, no param change, no new rule, paper only |match_orig=True
+--- spot-check 902 exit=0
+PANEL902 1500x3446 2020-09-28..2026-12-08 main_all=True |match_orig=True
+ANCHOR902 term_c0.250%=3.1188 term_c0.500%=2.5349 term_c1.000%=1.6756 p10=2.1854 p90=2.9467 ntr_med=675 (897载3.1188/2.5349/1.6756 p10=2.1854 p90=2.9467,675笔) |match_orig=True
+GATE902 analysis_days=1430 open=817 closed=613 share_closed_mean=0.2628 occ_closed_mean=2.1204 share_open_mean=0.8307 (897载613/1430,0.2628,2.1204) |match_orig=True
+ANCHOR9_902 n_extreme=9 n_zero=5 n_carry=4 zero_dates=['2022-04-25', '2022-04-26', '2026-07-13', '2026-07-17', '2026-07-20'] carry_dates=['2024-04-15', '2024-04-16', '2025-04-07', '2025-04-08'] match897=PASS |match_orig=True
+TRIALS902 trials=0 零新参零参数搜索;纯描述统计,只描述不立规则;极端日清单抄897/892,引擎逐字沿897,仅加前收快照 |match_orig=True
+DONE902 |match_orig=True
+--- spot-check 903 exit=0
+SHA GATE PASSED |match_orig=True
+SIGNAL ANCHOR PASSED 247/186 |match_orig=True
+ANCHOR898 cash=189/309 trade=120 yearly_cash={"2021": 33, "2022": 28, "2023": 41, "2024": 33, "2025": 38, "2026": 16} ew_cash_cum=2.052453 ew_trade_cum=-0.553455 |match_orig=True
+898 ANCHORS ALL PASSED (189/309, yearly 33/28/41/33/38/16, EW +2.0525/-0.5535, longest21, 2nd=2024-09-16..2024-12-23 len15) |match_orig=True
+FUNNEL_TOT seg15 weeks=15 lu_prev=7346 no_lu_prev2=5048 main_valid_nonST_price3=4577 rp60_le05=116 open_band_9697=0 conv={"no_lu_prev2_of_lu_prev": 0.6872, "main_valid_nonST_price3_of_no_lu_prev2": 0.9067, "rp60_le05_of_main_valid_nonST_price3": 0.0253, "open_band_9697_of_rp60_le05": 0.0} buckets={"open_missing": 1, "lt_0905": 0, "band_low_0905_096": 0, "band_hit": 0, "band_high_097_1095": 92, "se |match_orig=True
+DONE trials=0 descriptive only, no param change, no gate, paper only |match_orig=True
+--- spot-check 904 exit=0
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446/3446 numpy=1.26.4 |match_orig=True
+ANCHOR mask_cells_total=8425 by_year=728/1445/1200/2783/1360/909 orig526=728/1445/1200/2783/1360/909 total8425 |match_orig=True
+ANCHOR gate_open_clean_candidates=5760 orig526=5760 eps_kept=3574 orig526=3574 |match_orig=True
+ANCHOR904 flip_days=91 signal_days=1430 flip_freq=0.0636 expect899=91/1430=0.0636 |match_orig=True
+GATE ALL days=1430 flip=91 flip_share_of_year=0.0636 gate_open_days=817 gate_open_rate_all=0.5713 flip_gate_open=48 flip_gate_closed=43 flip_gate_open_rate=0.5275 nonflip=1339 nonflip_gate_open=769 nonflip_gate_closed=570 nonflip_gate_open_rate=0.5743 diff_flip_minus_nonflip_pp=-4.68 |match_orig=True
+DONE trials=0 estimate_only=1 rule_change=none paper_only=1 |match_orig=True
+--- spot-check 905 exit=0
+sha256= a248d3793764ea10b564ad09bda83da7833f4885aed96b09c1dbb7b95c000a69 |match_orig=True
+2026-12-10 n=3192 amount_nonempty=0 isST_nonempty=0 turnover_nonempty=0 close_nonempty=3192 volume_nonempty=3192 |match_orig=True
+2026-12-11 n=3191 amount_nonempty=0 isST_nonempty=0 turnover_nonempty=0 close_nonempty=3191 volume_nonempty=3191 |match_orig=True
+12-10/11 complete landed: False |match_orig=True
+PANEL T=1500 2020-09-28..2026-12-08 |match_orig=True
+2026-12-10 n=3192 amount_nonempty=0 isST_nonempty=0 turnover_nonempty=0 close_nonempty=3192 |match_orig=True
+2026-12-11 n=3191 amount_nonempty=0 isST_nonempty=0 turnover_nonempty=0 close_nonempty=3191 |match_orig=True
+12-10/11 complete landed: False |match_orig=True
+DONE905 |match_orig=True
+TRIALS trials=0 no param search, no rule change, paper only
+DONE910
