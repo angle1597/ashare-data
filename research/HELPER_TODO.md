@@ -1546,11 +1546,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1204. **bear-regime-split**（交付 research/helper/1204_bear-regime-split/，report.md按P2固定表＋可复跑命令＋output.txt）：按沪深300 MA60/MA120划牛熊，分段看各候选收益。 ✅ 2026-12-13 01:33 等权代理(真HS300未核实)牛706/熊455日:两腿牛1.5507熊1.1679,eps冷门熊仅1.0647靠恐慌腿撑,W4熊2.1245最强,无过线(1204_bear-regime-split)。
 1205. **cold-pool-turnover-cost**（交付 research/helper/1205_cold-pool-turnover-cost/，report.md按P2固定表＋可复跑命令＋output.txt）：冷门池换手与实际冲击成本估计，按成交额分档。 ✅ 2026-12-13 01:33 成交笔入场额中位0.350亿,100万/8槽往返冲击中位23.03bp(Y=1未核实)在50bp档内,满仓单票65.13bp超档,无过线(1205_cold-pool-turnover-cost)。
 1206. **limit-up-unfillable-audit**（交付 research/helper/1206_limit-up-unfillable-audit/，report.md按P2固定表＋可复跑命令＋output.txt）：审计涨停买不进样本占比，逐年，对结果的影响。 ✅ 2026-12-13 01:33 luS剔除75/3653=2.05%,延迟买入事件均值-3.12%远差可买池+1.20%,反事实终值1.8755<基线1.9868,剔除是保护项,无过线(1206_limit-up-unfillable-audit)。
-1207. **random-baseline-1000**（交付 research/helper/1207_random-baseline-1000/，report.md按P2固定表＋可复跑命令＋output.txt）：用1000组随机同数量选股做对照，给出分位数与p值。
-1208. **exam-K1-K2-rerun**（交付 research/helper/1208_exam-K1-K2-rerun/，report.md按P2固定表＋可复跑命令＋output.txt）：重跑K1(≈0.22%)与K2(1.41–1.44倍)并核对脚本口径，写入SUMMARY。
-1209. **sector-concentration**（交付 research/helper/1209_sector-concentration/，report.md按P2固定表＋可复跑命令＋output.txt）：候选持仓行业集中度，剔除最大行业后终值。
-1210. **size-bucket-split**（交付 research/helper/1210_size-bucket-split/，report.md按P2固定表＋可复跑命令＋output.txt）：按流通市值五分位分段，看收益是否只来自小票。
-1211. **price-floor-3-vs-5**（交付 research/helper/1211_price-floor-3-vs-5/，report.md按P2固定表＋可复跑命令＋output.txt）：价格门槛3元/5元/8元对比。
+1207. **random-baseline-1000**（交付 research/helper/1207_random-baseline-1000/，report.md按P2固定表＋可复跑命令＋output.txt）：用1000组随机同数量选股做对照，给出分位数与p值。 ✅ 2026-12-13 01:41 1000组随机两腿终值中位1.2008(0.5%),观测两腿2.1780 p=0.0090、eps冷门1.9868 p=0.0310,恐慌p≈0.064不显著,选择偏差未校正,无过线(1207_random-baseline-1000)。
+1208. **exam-K1-K2-rerun**（交付 research/helper/1208_exam-K1-K2-rerun/，report.md按P2固定表＋可复跑命令＋output.txt）：重跑K1(≈0.22%)与K2(1.41–1.44倍)并核对脚本口径，写入SUMMARY。 ✅ 2026-12-13 01:41 K1 0.2208%≈0.22%、K2 0.5%成本1.4140∈1.41-1.44逐位复现偏差0,含选择偏差,PIT对照1.3380,无过线(1208_exam-K1-K2-rerun)。
+1209. **sector-concentration**（交付 research/helper/1209_sector-concentration/，report.md按P2固定表＋可复跑命令＋output.txt）：候选持仓行业集中度，剔除最大行业后终值。 ✅ 2026-12-13 01:41 无PIT行业字段未核实,前缀代理最大603占0.3264/HHI0.2098,剔603两腿2.1780→2.3460但剔最小组亦升、选组前视不可归因,无过线(1209_sector-concentration)。
+1210. **size-bucket-split**（交付 research/helper/1210_size-bucket-split/，report.md按P2固定表＋可复跑命令＋output.txt）：按流通市值五分位分段，看收益是否只来自小票。 ✅ 2026-12-13 01:41 收益基本只来自小票:候选72.52%在最小市值Q1,Q1+Q2贡献终值增量98.05%,Q2单笔净均值1.71%最高,只描述无过线(1210_size-bucket-split)。
+1211. **price-floor-3-vs-5**（交付 research/helper/1211_price-floor-3-vs-5/，report.md按P2固定表＋可复跑命令＋output.txt）：价格门槛3元/5元/8元对比。 ✅ 2026-12-13 01:41 价格门槛3→5→8元eps冷门终值1.9868→1.5993→1.5032单调有害,两腿2.1780→2.0576→1.8753回撤不变,只描述无过线(1211_price-floor-3-vs-5)。
 1212. **report-quality-selfaudit**（交付 research/helper/1212_report-quality-selfaudit/，report.md按P2固定表＋可复跑命令＋output.txt）：自查近50项report.md是否都含P2固定表，缺项补齐。
 1213. **holding-period-grid**（交付 research/helper/1213_holding-period-grid/，report.md按P2固定表＋可复跑命令＋output.txt）：持有5/10/15/20日网格，含T+1与涨跌停。
 1214. **earnings-lookahead-check**（交付 research/helper/1214_earnings-lookahead-check/，report.md按P2固定表＋可复跑命令＋output.txt）：财报pubDate前视检查：随机抽100只核对公告日与可用日。
