@@ -1,0 +1,17 @@
+--- a/research/helper/1343_2015-backfill-pilot/run.py
++++ b/research/helper/1343_2015-backfill-pilot/run.py
+@@ -14,10 +14,11 @@
+ H = os.path.expanduser("~")
+ FIELDS = "date,code,open,high,low,close,preclose,volume,amount,turn,tradestatus,isST,pctChg"
+ MAIN = ("sh.60", "sz.000", "sz.001", "sz.002", "sz.003")
+-START, END = "2015-01-01", "2018-08-31"
+-SAMPLE = ["sh.600000", "sz.000001", "sh.601021", "sh.600432", "sz.000511"]
++START = os.environ.get("PILOT_START", "2015-01-01")
++END = os.environ.get("PILOT_END", "2018-08-31")
++SAMPLE = os.environ.get("PILOT_CODES", "sh.600000,sz.000001,sh.601021,sh.600432,sz.000511").split(",")
+ META = f"{H}/workspace/18w-work/data/meta.csv"
+-DAILY_BS = f"{H}/workspace/18w-work/data/daily_bs.parquet"
++DAILY_BS = os.environ.get("DAILY_BS", f"{H}/workspace/18w-work/data/daily_bs.parquet")
+ 
+ GATES = [
+     "门1 行数对账:2015年union交易日数;每只2015行数/缺日数(缺日须能由停牌/未上市/已退市解释)",
