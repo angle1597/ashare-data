@@ -1,0 +1,26 @@
+item=817_cold_template21_adopt check_date=2026-12-12 shadow_start=2026-12-14 days_before_start=2
+cols792=20 formal_nav_1pct_in_792=False
+cols812=21 formal_nav_1pct_index=16 prev=formal_nav_0.5pct next=shadow_and_nav_0.5pct
+check 792_20col_no_formal_nav_1pct: PASS
+check 812_21col_only_added_formal_nav_1pct: PASS
+workflow .github/workflows/auction-0930.yml status=200 recorder_refs=0
+workflow .github/workflows/backfill-ann.yml status=200 recorder_refs=0
+workflow .github/workflows/backfill-auction-tdx.yml status=200 recorder_refs=0
+workflow .github/workflows/backfill-hf.yml status=200 recorder_refs=0
+workflow .github/workflows/crawl-ann.yml status=200 recorder_refs=0
+workflow .github/workflows/crawl-auction.yml status=200 recorder_refs=0
+workflow .github/workflows/crawl-draft-test.yml status=200 recorder_refs=0
+workflow .github/workflows/crawl-zt.yml status=200 recorder_refs=0
+workflow .github/workflows/fetch-daily.yml status=200 recorder_refs=0
+workflow .github/workflows/fetch-fin.yml status=200 recorder_refs=0
+workflow .github/workflows/realtime-akshare-test.yml status=200 recorder_refs=0
+workflows_checked=11 live_snapshot_files=11 total_recorder_refs=0
+check all_11_workflows_zero_recorder_refs: PASS
+snapshot={'792_files': 3, '792_formal_nav_1pct_in_run_py': 0, '812_files': 4, '812_template_sha8': '26136305', '812_report_sha8': '03388eea', 'scripts_names': 131, 'scripts_recorder_like_names': 0, 'workflows': 11}
+check 812_template_in_repo_sha26136305: PASS
+check no_recorder_like_script_names: PASS
+adoption_in_repo=NOT_CONFIRMED (no workflow/script in repo references 21-col template; recorder is outside repo, still unverified)
+checklist_2026-12-14: 1)记录执行方确认改用812 cold_shadow_template21.csv(21列) 2)保留CONVENTION行,第3行起逐日一行 3)formal_nav_1pct逐日填(cost=0.01,6项口径) 4)无候选/双关日照常记行 5)首行落盘后回读表头21列+formal_nav_1pct在index16 6)若仍20列则c2事后重构有偏,须当日标注不得事后补
+checks_pass=5/5
+verdict=REPO_HAS_21COL_TEMPLATE__NO_INREPO_RECORDER__EXTERNAL_ADOPTION_STILL_UNVERIFIED__CHECKLIST_GIVEN
+no_rule_change=true no_792_file_change=true no_backtest=true
