@@ -1573,8 +1573,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1226. SUMMARY合并1192–1221：1221待合并段落+1202–1220结论补入SUMMARY总表并核溯源，过线无明说无；交付 research/helper/1226_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 02:02 SUMMARY合并1192-1221三十行89→119行,361checks/0fails,正式过线0(1226_summary-merge-1192-1221)。
 
 ### DO节（自续写 2026-12-13 02:02，1222–1226全交、无过线，按1222纸面未就绪+1223修复设计+1224恐慌拖累续写1227–1231；不扫新参数、不做索引空转）
-1227. eps两腿下单表格式最小定义：按1222缺口在本地定义eps/panic/sleeve三字段+月度再平衡账本的JSON schema并用12-09冷门样本模拟填充校验，不生成真实候选不dispatch；交付 research/helper/1227_*/（report.md+run.py+output.txt，按P2固定表）
-1228. crawl-auction修复补丁草案：1223设计落成auction.py单日分支diff草案+本地单元模拟（含MAX_GAP耗时上界估算），不改workflow不dispatch不推代码到crawl路径；交付 research/helper/1228_*/（report.md+run.py+output.txt，按P2固定表）
-1229. 恐慌腿2026拖累逐笔构成：1224恐慌0.9284的2026触发笔逐笔收益/持有期/月度扎堆，只描述不立过滤；交付 research/helper/1229_*/（report.md+run.py+output.txt，按P2固定表）
-1230. eps冷门2026正贡献逐月票构成：1224冷门1.1661逐月贡献票数/集中度（前5票份额），只描述；交付 research/helper/1230_*/（report.md+run.py+output.txt，按P2固定表）
-1231. SUMMARY补1222–1226：五项结论补入SUMMARY总表并核溯源，正式过线无明说无；交付 research/helper/1231_*/（report.md+run.py+output.txt，按P2固定表）
+1227. eps两腿下单表格式最小定义：按1222缺口在本地定义eps/panic/sleeve三字段+月度再平衡账本的JSON schema并用12-09冷门样本模拟填充校验，不生成真实候选不dispatch；交付 research/helper/1227_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 02:12 eps两腿下单表最小schema已定义(schema.json+模拟样本+7负例全拒,checks=12 fails=0),种子/三字段/eps标记未核实样本只能blocked_unverified,无过线(1227_eps-twoleg-order-schema)。
+1228. crawl-auction修复补丁草案：1223设计落成auction.py单日分支diff草案+本地单元模拟（含MAX_GAP耗时上界估算），不改workflow不dispatch不推代码到crawl路径；交付 research/helper/1228_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 02:12 crawl-auction修复diff草案落成(MAX_GAP=15回补+合法SKIP+响亮失败+403/429停,19场景checks=51 fails=0静默丢0),耗时上界未核实假设下<120分钟,未dispatch无过线(1228_crawl-auction-patch-draft)。
+1229. 恐慌腿2026拖累逐笔构成：1224恐慌0.9284的2026触发笔逐笔收益/持有期/月度扎堆，只描述不立过滤；交付 research/helper/1229_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 02:12 恐慌2026因子0.9284复现,入场39笔已平36胜率0.3889贡献-0.1561,负贡献扎堆2026-06入场6笔-0.2159零胜,只描述无过线(1229_panic-2026-drag-trades)。
+1230. eps冷门2026正贡献逐月票构成：1224冷门1.1661逐月贡献票数/集中度（前5票份额），只描述；交付 research/helper/1230_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 02:12 eps冷门2026因子1.1661复现,全年正贡献前5票份额中位0.6058、逐月前5份额中位≥0.8261靠少数大赢家,只描述无过线(1230_epscold-2026-monthly-concentration)。
+1231. SUMMARY补1222–1226：五项结论补入SUMMARY总表并核溯源，正式过线无明说无；交付 research/helper/1231_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 02:12 SUMMARY补1222-1226五项119→124行,78checks/0fails,正式过线0(1231_summary-add-1222-1226)。
+
+### DP节（自续写 2026-12-13 02:12，1227–1231全交、无过线，按1227种子未定+1228对HEAD未核实+1229/1230扎堆续写1232–1236；不扫新参数、不做索引空转）
+1232. eps两腿选股确定性规则定义：1227 schema种子字段落成确定性排序/并列打破规则文本+本地模拟校验（同输入同输出、与30种子中位口径差异说明），不生成真实候选不dispatch；交付 research/helper/1232_*/（report.md+run.py+output.txt，按P2固定表）
+1233. crawl-auction diff对仓库HEAD只读核对：1228草案上下文行与仓库crawl/auction.py现行版逐段比对可应用性（只读拉取，不推代码不dispatch），不可应用处列重生成清单；交付 research/helper/1233_*/（report.md+run.py+output.txt，按P2固定表）
+1234. 恐慌2026-06批次6笔构成：1229负贡献-0.2159零胜批次逐笔触发/入场/持有期/收益三段，只描述不立过滤；交付 research/helper/1234_*/（report.md+run.py+output.txt，按P2固定表）
+1235. eps冷门2026-09集中度构成：1230的09月HHI0.7183/最大单笔0.2400跨30种子分布与票数构成，只描述不立过滤；交付 research/helper/1235_*/（report.md+run.py+output.txt，按P2固定表）
+1236. SUMMARY补1227–1231：五项结论补入SUMMARY总表并核溯源，正式过线无明说无；交付 research/helper/1236_*/（report.md+run.py+output.txt，按P2固定表）
