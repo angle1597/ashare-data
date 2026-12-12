@@ -1,0 +1,38 @@
+1373 auction-ledger field map, synthetic only, 0 network, 0 backtest
+headers signals=30 daily=45 (1371 verbatim)
+MAP code (bare 6-digit) -> signals.code | prefix 6/9->sh,0/2/3->sz (1371 uses sz001234); signal_id=YYYYMMDD-w4_auction-<prefixed>
+MAP auction_price -> signals.open_price | float->str; None->blank (never 0)
+MAP (template prev_close, denominator) -> signals.prev_close | template value, NOT source prev_close (1368 keeps template on mismatch) | GAP 1368 row does not carry prev_close: mapper must receive template_prev separately
+MAP open_ratio -> signals.open_ratio | round 6dp; None->blank
+MAP pass_open_band True/False/None -> signals.pass_open_band | 1/0/blank (None never 0: missing != band-out)
+MAP reject_reason ''/outside_band/no_open_price -> signals.reject_reason | verbatim; ''->blank
+MAP source sina_hq/tencent_current_pre0930 -> signals.source_snapshot | fold: source@date auction_time | GAP no dedicated source column
+MAP auction_time -> signals.source_snapshot+notes | fold into snapshot string | GAP no dedicated column
+MAP auction_volume+volume_unit -> signals.notes | fold auction_volume=<raw>;volume_unit=unit_unverified | GAP no dedicated column; unit unverified
+MAP data_status ok/missing_auction -> signals.notes + daily.data_status/notes | row: notes tag data_status=...; daily: see aggregation | GAP no signals.data_status column
+MAP notes (partial_missing/mismatch/parse_error) -> signals.notes | verbatim, ';'-joined with folded tags
+MAP (derived) selected -> signals.selected | 1 only if pass=1 and chosen later; mapper leaves blank pending selection step | GAP 1368 does not decide selection
+MAP count(rows) -> daily.w4_candidates_today | int
+MAP count(pass=1) -> daily.w4_band_events_today | int; ALL missing -> blank not 0 (1358 via 1368 report)
+MAP any(pass=1) -> daily.w4_signal_day | 1/0; all missing -> blank
+MAP (batch) source/attempt log -> daily.data_source/data_asof/notes | source name; asof=date auction_time; partial_missing tag | GAP daily has no auction-specific source column
+SIGNAL {'signal_id': '20261214-w4_auction-sh600000', 'code': 'sh600000', 'open_price': '9.65', 'prev_close': '10.00', 'open_ratio': '0.965000', 'pass_open_band': '1', 'selected': '', 'reject_reason': '', 'source_snapshot': 'sina_hq@2026-12-14 09:25:03', 'notes': 'data_status=ok;auction_volume=123456;volume_unit=unit_unverified;partial_missing_1/3'}
+SIGNAL {'signal_id': '20261214-w4_auction-sz000001', 'code': 'sz000001', 'open_price': '9.90', 'prev_close': '10.00', 'open_ratio': '0.990000', 'pass_open_band': '0', 'selected': '', 'reject_reason': 'outside_band', 'source_snapshot': 'sina_hq@2026-12-14 09:25:03', 'notes': 'data_status=ok;auction_volume=123456;volume_unit=unit_unverified;partial_missing_1/3'}
+SIGNAL {'signal_id': '20261214-w4_auction-sh600001', 'code': 'sh600001', 'open_price': '', 'prev_close': '10.00', 'open_ratio': '', 'pass_open_band': '', 'selected': '', 'reject_reason': 'no_open_price', 'source_snapshot': '', 'notes': 'data_status=missing_auction;missing_row;partial_missing_1/3'}
+DAILY {'date': '2026-12-14', 'data_status': 'partial_missing_auction', 'w4_candidates_today': '3', 'w4_band_events_today': '1', 'w4_signal_day': '1', 'notes': 'auction_judged=2/3;auction_missing=1'}
+CHECK1373 headers_30_45_no_dup PASS
+CHECK1373 inband_pass1_reject_blank PASS
+CHECK1373 outband_pass0_outside_band PASS
+CHECK1373 missing_all_blank_not_zero PASS
+CHECK1373 missing_reason_and_status_tag PASS
+CHECK1373 missing_prev_close_kept_template PASS
+CHECK1373 code_prefix_sh_sz PASS
+CHECK1373 folded_source_time_volume PASS
+CHECK1373 selected_blank_pending PASS
+CHECK1373 daily_aggregation_3_1_1_partial PASS
+CHECK1373 daily_counts_match_signals PASS
+CHECK1373 csv_roundtrip_blanks PASS
+CHECK1373 all_missing_daily_blank_not_zero PASS
+all_missing_daily {'w4_candidates_today': '1', 'w4_band_events_today': '', 'w4_signal_day': '', 'data_status': 'missing_auction'}
+SUMMARY1373 checks=13/13 PASS cases=3 map_rows=16 gaps=7 network=0 backtest=0
+unverified: live auction values, volume unit, selected-step rule, daily data_status enum (partial_missing_auction proposed, not in 1345/1371), line name w4_auction proposed
