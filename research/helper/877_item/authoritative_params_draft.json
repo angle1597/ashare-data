@@ -1,0 +1,55 @@
+{
+  "decisions_proposed": [
+    {
+      "id": "D1_gate_timing",
+      "proposed": "signal_day",
+      "reason": "787: signal gate known before entry and matches P1 frozen text; entry gate known only at entry close same moment as close-buy (execution ambiguity/lookahead in paper bookkeeping); picking higher-terminal entry gate (2.5349 vs 1.9272) after seeing data is selection lookahead polluting paper OOS meaning",
+      "rejected_alternative": "entry_day(t+1)"
+    },
+    {
+      "id": "D2_eps_filter",
+      "proposed": "include_epsTTM_lt0_excluded",
+      "reason": "62定稿 execution layer explicitly includes it and standing discipline excludes loss-making names; cost is loss of direct comparability to backtest terminal, mitigated by shadow-recording excluded candidates",
+      "rejected_alternative": "no_eps_filter_match_frozen_and_backtest"
+    }
+  ],
+  "draft_id": "877_authoritative_params_draft_v0",
+  "no_change_rule": "if ratified: any parameter change = new version, old segment aborted, 3-month clock restarts, segments never pooled, no retroactive hash/backfill (866 G4)",
+  "params": {
+    "cost_roundtrip": 0.005,
+    "cost_sensitivity": [
+      0.0025,
+      0.01
+    ],
+    "eligibility": "traded, nhist>=120, signal_close>=3, ~isST, bad60(|daily R|>0.25 in last 60d)==0; entry day recheck traded/~sealed_limit_up",
+    "entry": "signal t close -> buy t+1 close (lag1), skip sealed limit-up/suspended",
+    "eps_backtest_caveat": "62 terminal backtest (median 2.535 at 0.5%) did NOT include eps filter; paper result with eps filter is NOT directly comparable to 2.535",
+    "eps_filter_PROPOSED": "INCLUDED as formal execution filter: latest epsTTM with pubDate<=signal day; epsTTM<0 excluded, no record kept, epsTTM>=0 kept; excluded names shadow-recorded, no backfill replacement beyond candidate pool rules",
+    "exit": "close after 10 trading days, limit-down-sealed/suspended defer to next sellable close, no stop-profit/stop-loss",
+    "gate_PROPOSED": "main-board equal-weight level > MA20 on SIGNAL day (t), known at t close before t+1 entry",
+    "gate_shadow_only": "entry-day gate and AND(both) gate recorded daily as shadow, not formal score",
+    "hold_days": 10,
+    "mask": "pct(r20)>0.6 & pct(off60)<=0.2 & pct(amt20)<=0.2 (r20 top40%)",
+    "pick": "random among candidates when candidates>empty slots, seed recorded per day; fewer candidates than slots -> cash, no filler",
+    "slots": 8,
+    "universe": "main board 600/601/603/605/000/001/002/003, point-in-time isST excluded, delisted kept in panel"
+  },
+  "pending_ratifier_confirmation": [
+    "C1: ratify D1 signal-day gate (or override to entry-day with written execution-timing definition for close-buy moment)",
+    "C2: ratify D2 include eps filter (or override to exclude for backtest comparability, accepting loss-making names may enter)",
+    "C3: eps data source/refresh cadence for daily paper recorder and handling when latest pubDate data is stale/missing (未核实 in this draft)",
+    "C4: random pick seed scheme for paper period (seed0-only vs recorded daily seed) and recorder code identifier for 866 G4 manifest",
+    "C5: confirm this file (once ratified, status/version/freeze_date updated and re-hashed) is the SINGLE authoritative param file superseding frozen cold_A vs 62 descriptor ambiguity; any later edit = new version per 866 G4"
+  ],
+  "proposed_for": "99冷门纸面期[2026-12-14,2027-03-14)首记前定版",
+  "ratification_required_before": "2026-12-14_first_record",
+  "rule_id_proposed": "cold_62_D_gate_lag1_authoritative_v1_if_ratified",
+  "sources": {
+    "audit_875": "875_item mismatches=2/6 gate_timing+eps_filter",
+    "frozen_rules_json": "research/helper/P1_frozen_rules/frozen_rules.json sha256_raw=33bd037bffda0600d3331beb42b642c68d3ed25e3fdc74c3de4362643d41da31 cold_A_canonical=301ed582f05d7157a70d01583ce079d3ea26e6336a7d726d0a8c5293bb15b2e6",
+    "gate_evidence_787": "research/helper/787_cold_gate_caliber/report.md git_blob=832c5ba863f96fd0b1047fa99934c84703d06f36",
+    "prereg_866_G4": "change=new_version_old_segment_aborted_clock_restart_no_retroactive_hash",
+    "rule62_final": "research/helper/62_cold_final/report.md sha256_raw=ef92bbefc56f8b1c6e4ab083d4b3eb3821bff8a2b49002cb933d9db2df1a1895 run.py sha256_raw=40a75b78e8e6cfc9155f52c951c464fa071084f1f9156c2e1c84979a1cf1343a descriptor=26694303e4182312543ac38f8d6ff2b299144454e891053770537bfecd926529"
+  },
+  "status": "DRAFT_NOT_RATIFIED_提案未定版_不得冒充已定版"
+}
