@@ -1,0 +1,47 @@
+== CHAIN1 522_cold_first_batch ==
+[522] file_report.md: PASS exists=True sha16=02645e883320a8bf
+[522] file_run.py: PASS exists=True sha16=d5ca41f2d0045e94
+[522] file_output.txt: PASS exists=True sha16=136dcbadf6bc3c22
+[522] ledger_fields_17: PASS n=17
+[522] template_rows_field_count: PASS rows=3 fields_per_row=[17, 17, 17]
+[522] template_rows_thresholds: PASS 603900:r20=0.6044,amt=0.1618,off=0.1001,candidate 001234:r20=0.6568,amt=0.1671,off=0.0519,candidate 002999:r20=0.6285,amt=0.1288,off=0.1504,candidate
+[522] first_batch_empty_not_silent: PASS signal=2026-12-09 gate_above=True elig_n=2814 raw_mask=0 rows=0 (空清单有日志,非没跑)
+[522] baseline_reproduced: PASS 0.5%终值中位1.9264 周t=0.83不显著 不过线(照录522 output)
+[522] synthetic_exclusion_branches: PASS cases=['skip_limitup', 'skip_suspended', 'candidate', 'candidate']
+[522] data_1210_1211: PENDING 缺2026-12-10/11全主板面板未核实; 最新信号日停在2026-12-09, 12-14开盘前数据落地必须重跑522, 首批0只结论届时作废重生成
+[522] names_exit_date: PENDING 模板批简称未核实, exit_date_planned超出面板日历未核实
+== CHAIN2 550_w4_ledger_ready ==
+[550] file_report.md: PASS exists=True sha16=fac3cedeff3f9c1e
+[550] file_run.py: PASS exists=True sha16=e941206a6b2f4d49
+[550] file_output.txt: PASS exists=True sha16=f54826e30c5a0597
+[550] file_ledger_template.csv: PASS exists=True sha16=d0946ce7f197da9e
+[550] ledger_fields_34: PASS n=34
+[550] dryrun_funnel: PASS 信号2026-12-07->入场2026-12-08 A95候选14 入带[0.96,0.97]0只 (示例非真信号)
+[550] example_row_required: PASS 示例行必填28/28 is_example=1 count_for_judge=0永不入判别
+[550] judge_selftest_10: PASS verdicts=['MAINTAIN', 'RETIRE', 'GAP_UNDEFINED', 'GAP_UNDEFINED', 'PENDING', 'MAINTAIN', 'RETIRE', 'RETIRE', 'GAP_UNDEFINED', 'GAP_UNDEFINED']
+[550] synthetic_recorder_row: PASS 34字段合成行生成+回读OK, NO_BAND不计数
+[550] exact_limit_price_raw: PENDING EXACT原始涨停价源未核实(limit_price_raw本地面板无此字段); 未接入前EXACT只记候选不判别, 禁复权价冒充
+[550] real_auction_0925: PENDING 09:25竞价价实时源未核实(dry-run用日线开盘代理); 12-14真实触发须填竞价成交价+recorded_at, 缺源标未核实不回填冒充
+== CHAIN3 124_via_471_preopen_checklist ==
+[124] file_report.md: PASS exists=True sha16=b2a1fdf20bf53c16
+[124] file_run.py: PASS exists=True sha16=d2804e5b4b967b64
+[124] file_output.txt: PASS exists=True sha16=0755b9cfd5dc095a
+[124] file_checklist.csv: PASS exists=True sha16=e3bf4a23f6b15c7a
+[124] file_checklist.md: PASS exists=True sha16=a43dcbaceb21d6b9
+[124] checklist_structure_rerun: PASS exit=0 checklist_md_tickboxes: 33; completeness_check: PASS (structure only; 124 not executed, chains unverified)
+[124] checklist_33_items: PASS total=33 by_result={'未核实': 31, '12-14待验': 2}
+[124] synthetic_auction_band: PASS 带[0.96,0.97]闭区间5点判定OK(合成,非真实竞价)
+[124] synthetic_expiry_backfill_idempotent: PASS net=0.095 (11/10-1-0.005) 两次一致无重复结算(合成样本)
+[124] failure_log_template: PASS 失败记录模板字段齐全(链路/记录器/输入/预期/实际/证据/影响/处置)
+[124] auction_replay_evidence_exists: PASS auction_2026-12-11_test date=2026-12-11 rows_main_board=3191 test_mode=True (回放证据,非12-14真实快照)
+[124] B07_B08_real_auction: PENDING B07真实9:25快照/B08当日W4真实竞价价=12-14待验; 12-12周六/12-13周日不可验, 禁写系统已就绪
+[124] recorders_63_64_120_rerun: PENDING 63/64/120记录器本体本轮未实跑(仅471清单结构+合成回放); 12-13 dry-run须逐项回填33项结果, 未填按未核实
+== SUMMARY ==
+CHAIN 522: PASS=9 FAIL=0 PENDING=2
+CHAIN 550: PASS=9 FAIL=0 PENDING=2
+CHAIN 124: PASS=11 FAIL=0 PENDING=2
+TOTAL checks=35 PASS=29 FAIL=0 PENDING=6
+GAPS_1214_REAL_TRIGGER: 1)12-10/11全主板面板落地后重跑522定首批 2)12-14 09:25真实竞价快照(B07/B08) 3)EXACT limit_price_raw原始涨停价源接入未核实 4)63/64/120记录器12-13逐项dry-run回填33项 5)模板批简称/exit_date未核实
+VERDICT 回放层三链路dry-run通过(失败0), 真实层未就绪: 真实竞价+EXACT价源+12-10/11数据三缺口未核实, 12-14只按冻结规则记录不调参, 无过线候选, 纸面only不下单
+TRIALS 1轮汇总dry-run(字段校验+公式自测+合成记录器), 无新参数无回测; 合成样本非收益证据
+DONE
