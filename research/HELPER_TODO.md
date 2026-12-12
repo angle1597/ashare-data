@@ -1799,11 +1799,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1395. R1滑点1%/2%压力测试。交付 research/helper/1395_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 07:25 0.5%基准再加滑点1%/2%终值中位0.0013/0.0004,基准已全灭滑点加速归零,无过线(1395_task)。
 1396. R1资金容量：按成交额5%上限估算可承载金额。交付 research/helper/1396_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 07:25 5%成交额上限单笔容量中位约3689万元(PIT20日均额)、篮子绑定上限中位约374万元,容量非约束但边际为负,无过线(1396_task)。
 1397. R1涨停买不进样本剔除后的重算。交付 research/helper/1397_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 07:25 涨停开38笔剔除后终值0.0037@0.5%,被剔样本净均值-4.96%更差,买不进非亏损来源,无过线(1397_task)。
-1398. R2公告窄口：事件日T+1开盘买入的三档成本结果。交付 research/helper/1398_task/（report.md+run.py+output.txt，按P2固定表）
-1399. R2按公告类型分组的命中率与t值。交付 research/helper/1399_task/（report.md+run.py+output.txt，按P2固定表）
-1400. R2随机对照组（同期同行业随机日）。交付 research/helper/1400_task/（report.md+run.py+output.txt，按P2固定表）
-1401. R3(W4)滚动样本外：12个月训练/3个月测试。交付 research/helper/1401_task/（report.md+run.py+output.txt，按P2固定表）
-1402. R3(W4)两段对照与逐年表。交付 research/helper/1402_task/（report.md+run.py+output.txt，按P2固定表）
+1398. R2公告窄口：事件日T+1开盘买入的三档成本结果。交付 research/helper/1398_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 07:35 T+1开盘买三档终值中位0.3490/0.1956/0.0610、事件周t-3.76@0.5%两段皆负,R2维持证伪无过线(1398_task)。
+1399. R2按公告类型分组的命中率与t值。交付 research/helper/1399_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 07:35 ctrl周t=-4.22显著负、earn事件均值-0.0078周t=-0.22不显著(篮子1.1352为稀疏抽样),两格不过线无过线(1399_task)。
+1400. R2随机对照组（同期同行业随机日）。交付 research/helper/1400_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 07:35 同行业映射缺失未核实;同股随机日200模拟全优于事件、同日随机股命中率0.61,R2维持证伪无过线(1400_task)。
+1401. R3(W4)滚动样本外：12个月训练/3个月测试。交付 research/helper/1401_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 07:35 滚动20窗伪OOS13窗>1但2026Q2起连续三窗<1(0.8503/0.9741/0.8525)信号骤升,衰减未分辨W4维持观察无正式过线(1401_task)。
+1402. R3(W4)两段对照与逐年表。交付 research/helper/1402_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 07:35 W4两段@0.5% 2.6825/1.2574皆>1但2026年0.8550转负、1%后段0.8299、周t1.51<2,维持观察不升级无正式过线(1402_task)。
 1403. 冷门池v2每周纸面跟踪账本：新增/剔除/收益。交付 research/helper/1403_task/（report.md+run.py+output.txt，按P2固定表）
 1404. 冷门池剔除近期财报亏损的前后对比。交付 research/helper/1404_task/（report.md+run.py+output.txt，按P2固定表）
 1405. 冷门池≥3元门槛敏感性（2/3/4/5元）。交付 research/helper/1405_task/（report.md+run.py+output.txt，按P2固定表）
