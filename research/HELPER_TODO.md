@@ -1318,10 +1318,10 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1028. 冷门池v2 滑点0.3/0.5/1%逐档终值与回撤；交付 research/helper/1028_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 21:17 滑点并入总成本0.3/0.5/1%终值中位2.3697/1.9978/1.3029、回撤-0.2222/-0.2458/-0.3302,终值=2平衡成本插值0.4987%,真实滑点未核实,无过线（1028_cold-slippage-tiers）。
 1029. 冷门池v2 资金容量：按当日成交额1%/2%/5%上限约束后的收益衰减；交付 research/helper/1029_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 21:17 容量拐点100万-1000万间:1万/10万不受1%成交额上限影响、100万终值1.9886近乎无损、1000万·1%塌至1.2143系仓位缩放,只描述无过线（1029_cold-capacity-amtcap）。
 1030. 冷门池v2 涨停买不进/跌停卖不出剔除后对照；交付 research/helper/1030_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 21:17 严格剔除版终值2.0435 vs基线1.9978差只来自中位1笔强制卖出及级联、次日重试1.9406拖累,涨跌停成交限制非冷门系统性问题,无过线（1030_cold-limitupdown-exclusion）。
-1031. 冷门池v2 滚动样本外：按年滚动12月训练/6月测试，逐窗t值；交付 research/helper/1031_*/（report.md+run.py+output.txt，按P2固定表）
-1032. 冷门池v2 按周等权t值与随机同数量主板对照组（1000次抽样）；交付 research/helper/1032_*/（report.md+run.py+output.txt，按P2固定表）
-1033. W4主线 参数邻域（持有天数±2、入选阈值±）终值热图；交付 research/helper/1033_*/（report.md+run.py+output.txt，按P2固定表）
-1034. W4主线 滚动样本外与逐年收益；交付 research/helper/1034_*/（report.md+run.py+output.txt，按P2固定表）
+1031. 冷门池v2 滚动样本外：按年滚动12月训练/6月测试，逐窗t值；交付 research/helper/1031_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 21:28 冻结零调参10窗伪样本外:8/10窗因子>1、9/10跑赢等权,收益集中后半段(前5窗0.9650/后5窗2.0561),逐窗|t|最高1.36无一≥2,无过线（1031_cold-rolling-oos）。
+1032. 冷门池v2 按周等权t值与随机同数量主板对照组（1000次抽样）；交付 research/helper/1032_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 21:28 随机1000次(0.5%档)对照:冷门终值居97.40分位、周t 98.60分位,但优势集中2024-26段(前段78.20分位不显著),随机显著≠达标,无过线（1032_cold-weekly-t-random1000）。
+1033. W4主线 参数邻域（持有天数±2、入选阈值±）终值热图；交付 research/helper/1033_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 21:28 W4邻域15格尖峰+悬崖非平台:en+2抬高(最高格4.9594回撤-0.4397)、en+3塌陷(0.5943..1.5220),最高格事后最大值不选参,冻结基线不变无过线（1033_w4-param-neighborhood）。
+1034. W4主线 滚动样本外与逐年收益；交付 research/helper/1034_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 21:28 W4滚动24月五窗因子1.9239→1.1483单调走弱,2026唯一负年0.8550(93信号量增质降、胜率0.42),伪样本外不消除选参偏差,无过线（1034_w4-rolling-oos-yearly）。
 1035. W4主线 资金容量与滑点档位；交付 research/helper/1035_*/（report.md+run.py+output.txt，按P2固定表）
 1036. W4主线 剔除最好3只/最好5%交易后的终值（依赖度）；交付 research/helper/1036_*/（report.md+run.py+output.txt，按P2固定表）
 1037. 纸面跟踪：每日09:32信号表与次日可成交性核对脚本；交付 research/helper/1037_*/（report.md+run.py+output.txt，按P2固定表）
