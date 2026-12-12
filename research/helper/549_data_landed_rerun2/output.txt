@@ -1,0 +1,32 @@
+PANEL 2020-09-28..2026-12-11 T=1503 N=3446 main=3446
+WINDOW full 2021-01-04..2026-12-11 ndays=1440 truncated_end=2026-12-08 new_trading_days=3 new_dates=['2026-12-09', '2026-12-10', '2026-12-11']
+FIELD 2026-12-08 C_nonnan=3192 amt_nonnan=3191 isST_true=140 maskA=3 above_gate=True
+FIELD 2026-12-09 C_nonnan=3192 amt_nonnan=0 isST_true=0 maskA=3 above_gate=True
+FIELD 2026-12-10 C_nonnan=3192 amt_nonnan=0 isST_true=0 maskA=4 above_gate=True
+FIELD 2026-12-11 C_nonnan=3191 amt_nonnan=0 isST_true=0 maskA=4 above_gate=True
+NEWDAY 2026-12-09 gate_above_t_1=True maskA_t_1=3 buyable_cand=3
+NEWDAY 2026-12-10 gate_above_t_1=True maskA_t_1=3 buyable_cand=3
+NEWDAY 2026-12-11 gate_above_t_1=True maskA_t_1=4 buyable_cand=4
+EW term=1.3572 mdd=-0.3080 weeks_t=(304, 0.6069850488997391)
+COLD cost=0.250% term_med=2.4714 p10=2.1543 p90=2.7914 mdd_med=-0.2169 ntr_med=686 ntr_range=683-689
+COLD_TRUNC1208 cost=0.250% term_med=2.4210 p10=2.1102 p90=2.7664 mdd_med=-0.2169 ntr_med=686 delta_term_med=+0.0504 delta_ratio_med=1.0173 new_entries_med=4.0 new_entries_range=4-4 exits_in_new_window_med=0.0 open_positions_at_1208_med=3.0 open_at_1211_med=7.0 entries_total_check_med=693.0
+COLD cost=0.500% term_med=1.9978 p10=1.7411 p90=2.2738 mdd_med=-0.2458 ntr_med=686 ntr_range=683-689
+COLD_TRUNC1208 cost=0.500% term_med=1.9555 p10=1.7051 p90=2.2538 mdd_med=-0.2458 ntr_med=686 delta_term_med=+0.0423 delta_ratio_med=1.0171 new_entries_med=4.0 new_entries_range=4-4 exits_in_new_window_med=0.0 open_positions_at_1208_med=3.0 open_at_1211_med=7.0 entries_total_check_med=693.0
+BASELINE_CHECK cold@0.5% term_med=1.9978 vs helper981 1.9978 diff=+0.0000
+WEEKLY cold@0.5% weeks=304 t_med=1.504 t_range=0.881..1.820
+YEARLY cold@0.5% factor_med {"2021": 0.9793, "2022": 1.0905, "2023": 1.0271, "2024": 1.2014, "2025": 1.4338, "2026": 1.0275}
+SEG cold@0.5% 2021-23=1.0942 2024-26=1.7973
+RANDOM_ELIG cost=0.500% term_med=0.9426 p10=0.7083 p90=1.7251 mdd_med=-0.3910 nseeds=30
+COLD cost=1.000% term_med=1.3029 p10=1.1356 p90=1.5076 mdd_med=-0.3302 ntr_med=686 ntr_range=683-689
+COLD_TRUNC1208 cost=1.000% term_med=1.2820 p10=1.1126 p90=1.4868 mdd_med=-0.3302 ntr_med=686 delta_term_med=+0.0209 delta_ratio_med=1.0167 new_entries_med=4.0 new_entries_range=4-4 exits_in_new_window_med=0.0 open_positions_at_1208_med=3.0 open_at_1211_med=7.0 entries_total_check_med=693.0
+ANN_DEC raw_rows=8503 notice 2026-12-07..2026-12-12 cols=['art_code', 'code', 'name', 'title', 'type_name', 'type_code', 'notice_date', 'display_time', 'ei_time', 'source']
+ANN_DEC classified_rows=227 by_cat={'restructure': 80, 'buyback': 64, 'increase': 36, 'contract': 34, 'ctrl_change': 13}
+ANN_DEC after_dedup_artcode_code=227 by_cat={'restructure': 80, 'buyback': 64, 'increase': 36, 'contract': 34, 'ctrl_change': 13}
+ANN_DEC overlap_with_classified2026=0 old_signal_max=2026-12-01
+R2_INC ctrl_change rows=13 main_board=13 signal_le_1211=10 signal_gt_1211_or_none=3 bucket={'post': 8, 'pre': 5} signal_range=2026-12-08..2026-12-10 dedup_code_signal=7 dedup_main_signal_le_1211=5
+R2_INC ctrl_change signal_by_date={'2026-12-08': 2, '2026-12-09': 2, '2026-12-10': 6, 'None': 3}
+R2_INC earn_up rows=0 main_board=0 signal_le_1211=0 signal_gt_1211_or_none=0 bucket={} signal_range=None..None dedup_code_signal=0 dedup_main_signal_le_1211=0
+R2_INC earn_up signal_by_date={}
+R2_NOTE returns not computed: hold5 exits for Dec signals fall beyond 2026-12-11 panel; increment counts only, per task; title-rule classification unverified vs body text
+TRIALS 0 new params; cold frozen maskA 8slot hold10 x3 costs x30 seeds (full+truncated), random elig 30 seeds; R2 existing title rules only
+DONE
