@@ -1,0 +1,63 @@
+FILE daily_bs.parquet bytes=194997967 sha256=4d6797284bb9cd15b0b4044c6f996a88a2e5af87bc4ee23774bc174cb2cc2fbc num_rows=6648798
+LEAN_DECODE preclose n=6648798 null=2 date_dicts=[2168, 2168, 2168, 2168, 2168, 2168, 2168] code_dicts=[538, 530, 550, 526, 540, 534, 185]
+PANEL T=1500 N=3446 2020-09-28..2026-12-08
+ALIGN parquet_rows_in_panel=4737721/6648798
+FUNNEL adj lu_prev=90574 no_lu_prev2=67927 main_valid_nonST_price3=54278 rp60_le05=11971 open_band_9697=220
+FUNNEL preclose_raw lu_prev=97329 no_lu_prev2=71652 main_valid_nonST_price3=56949 rp60_le05=12727 open_band_9697=234
+FIRST_ROW_EXCLUDED n=5 2023-09-26/sh603276 2023-12-28/sh603004 2025-02-05/sz001395 2025-04-25/sh603202 2026-08-05/sz001232
+SETS adj=220 preclose_excl_first=229 adj_subset_pre=True extra=9 adj_only=0
+
+== ADJ220 n=220 defer_gt0=7 max_defer=1 exit_invalid=0 exit_sealed_dn=0 entry 2021-01-15..2026-11-26 mean_net005=+0.008498 ==
+REPRODUCE_576 funnel_adj220=220 mean_net005=+0.008498 OK
+GATE9Y T=2167 N=3446 2018-01-02..2026-12-08 main=3446 above_days=1174 above_frac=0.5418 ma20_nan_days=19
+GATE_ALIGN signal_date 2021-01-14..2026-11-25 distinct_signal_days=169 gate_on_events=71 gate_off_events=149 gate_on_signal_days=59 gate_off_signal_days=110 gate_on_entry_days=59 gate_off_entry_days=110
+GATE_DIST GATE_ON median=+0.016147 p10=+0.004067 p90=+0.045127 min=+0.000208 max=+0.064141
+GATE_DIST GATE_OFF median=-0.032335 p10=-0.068380 p90=-0.007682 min=-0.119934 max=-0.000363
+REPRO_W4 n=220 entry 2021-01-15..2026-11-26 mean_net005=+0.008498 gate_off=149 gate_on=71 OK
+W4_FULL220 sequential taken_events=184 skipped_events=36 taken_basket_days=143 skipped_basket_days=26 active_days=290
+W4_GATEOFF149 sequential taken_events=126 skipped_events=23 taken_basket_days=94 skipped_basket_days=16 active_days=190
+MANIFEST /home/hatch/workspace/18w-work/data/cache_full5_9y.npz sha256=840f6d2f053aa328fdd2838d7b8adc2e88f3dc45d116a59dc11b21c7c79f0942 bytes=122883988
+MANIFEST /home/hatch/workspace/18w-work/bs_aligned_9y.npz sha256=e4eeb1bd576f029e14f7da06f435e61f722bcea1661bfea59ca7978706018fdb bytes=40545077
+PANEL9Y T=2167 N=3446 2018-01-02..2026-12-08 main=3446/3446
+REPRO n=7923 net_mean=+0.104% net_med=-0.230% win=48.6%  (593 ref n=7923 mean~+0.104% med~-0.230%)
+REPRO_COLD all_events=7923 window2021+ cohorts=772 events=6129 cohort_size_med=5 max=104 incomplete_exit_events_at_panel_end=3 active_days=1158
+CAL 2021-01-04..2026-12-08 n_days=1437 W4_active=290 cold_active=1158 both_active=178 neither=167 avg_invested W4=0.2011 cold=0.5910 max_invested W4=1.0000 cold=1.1333
+
+-- COST 0.25% --
+NAV W4 terminal=3.4854x maxDD=-31.64% peak=2026-04-24 trough=2026-07-29 daily_mean=+0.1050% daily_sd=1.924% ann_vol=30.5% worst_day=-10.00%(2024-02-02) best_day=+14.25%(2022-03-03)
+NAV COLD terminal=2.5429x maxDD=-18.18% peak=2024-12-12 trough=2024-12-25 daily_mean=+0.0703% daily_sd=1.031% ann_vol=16.4% worst_day=-8.54%(2024-12-23) best_day=+4.93%(2024-09-30)
+NAV JOINT50/50 terminal=3.2231x maxDD=-17.10% peak=2026-05-22 trough=2026-07-29 daily_mean=+0.0877% daily_sd=1.118% ann_vol=17.7% worst_day=-5.00%(2024-02-02) best_day=+7.47%(2021-04-16)
+
+-- COST 0.50% --
+NAV W4 terminal=2.4458x maxDD=-34.15% peak=2026-04-24 trough=2026-07-29 daily_mean=+0.0802% daily_sd=1.911% ann_vol=30.3% worst_day=-10.00%(2024-02-02) best_day=+14.00%(2022-03-03)
+NAV COLD terminal=2.0970x maxDD=-18.30% peak=2024-12-12 trough=2024-12-25 daily_mean=+0.0569% daily_sd=1.030% ann_vol=16.4% worst_day=-8.56%(2024-12-23) best_day=+4.91%(2024-09-30)
+NAV JOINT50/50 terminal=2.4498x maxDD=-18.54% peak=2026-05-22 trough=2026-07-29 daily_mean=+0.0685% daily_sd=1.113% ann_vol=17.7% worst_day=-5.00%(2024-02-02) best_day=+7.33%(2021-04-16)
+CORR pearson_all_days=+0.0607 spearman_all=+0.0412 pearson_both_active=+0.2303(n=178) pearson_either_active=+0.0604(n=1270)
+WEEKLY_T W4 weeks=304 week_mean=+0.3824% t=+1.564
+WEEKLY_T COLD weeks=304 week_mean=+0.2707% t=+2.030
+WEEKLY_T JOINT weeks=304 week_mean=+0.3251% t=+2.301
+PAIRED_WEEKLY_DIFF JOINT-W4 mean=-0.0574% t=-0.419 weeks=304
+PAIRED_WEEKLY_DIFF JOINT-COLD mean=+0.0543% t=+0.397 weeks=304
+SEG 2021-23 days=727 termW4=2.1524x termCOLD=1.2638x termJOINT=1.6937x joint_maxDD_inseg=-8.42% corr=+0.0831 both_active=83
+SEG 2024-26 days=710 termW4=1.1363x termCOLD=1.6592x termJOINT=1.4464x joint_maxDD_inseg=-18.54% corr=+0.0488 both_active=95
+SEG 2021 days=243 termW4=1.2122x termCOLD=1.0546x termJOINT=1.1403x joint_maxDD_inseg=-6.96% corr=+0.0864 both_active=25
+SEG 2022 days=242 termW4=1.2469x termCOLD=1.0772x termJOINT=1.1758x joint_maxDD_inseg=-8.42% corr=+0.1058 both_active=46
+SEG 2023 days=242 termW4=1.4240x termCOLD=1.1125x termJOINT=1.2632x joint_maxDD_inseg=-2.90% corr=-0.0135 both_active=12
+SEG 2024 days=242 termW4=1.0495x termCOLD=1.0656x termJOINT=1.0797x joint_maxDD_inseg=-10.95% corr=+0.0029 both_active=26
+SEG 2025 days=243 termW4=1.1131x termCOLD=1.4080x termJOINT=1.2630x joint_maxDD_inseg=-13.16% corr=+0.1561 both_active=24
+SEG 2026 days=225 termW4=0.9727x termCOLD=1.1059x termJOINT=1.0607x joint_maxDD_inseg=-18.54% corr=+0.0463 both_active=45
+ROLL250_CORR n=1188 min=-0.0345 p10=+0.0023 median=+0.0758 p90=+0.1197 max=+0.1815 share_negative=7.4%
+
+SENS_GATEOFF corr_all=+0.0435 corr_both_active=+0.3004(n=81)
+NAV W4_GATEOFF terminal=2.6248x maxDD=-33.51% peak=2026-06-09 trough=2026-07-29 daily_mean=+0.0786% daily_sd=1.526% ann_vol=24.2% worst_day=-10.00%(2024-02-02) best_day=+13.50%(2025-04-18)
+NAV JOINT_GATEOFF50/50 terminal=2.4846x maxDD=-18.54% peak=2026-05-22 trough=2026-07-29 daily_mean=+0.0677% daily_sd=0.939% ann_vol=14.9% worst_day=-5.00%(2024-02-02) best_day=+6.75%(2025-04-18)
+
+-- COST 1.00% --
+NAV W4 terminal=1.2012x maxDD=-42.48% peak=2024-07-01 trough=2026-07-29 daily_mean=+0.0304% daily_sd=1.893% ann_vol=30.0% worst_day=-10.00%(2024-02-02) best_day=+13.50%(2022-03-03)
+NAV COLD terminal=1.4257x maxDD=-22.84% peak=2023-02-09 trough=2024-09-18 daily_mean=+0.0300% daily_sd=1.030% ann_vol=16.4% worst_day=-8.61%(2024-12-23) best_day=+4.86%(2024-09-30)
+NAV JOINT50/50 terminal=1.4142x maxDD=-21.81% peak=2026-04-10 trough=2026-07-29 daily_mean=+0.0302% daily_sd=1.106% ann_vol=17.6% worst_day=-5.15%(2025-04-07) best_day=+7.05%(2021-04-16)
+
+TRIALS 1 primary (W4 full220 sequential + cold gate-open cohorts, 50/50 fixed, no weight scan) + 1 descriptive sensitivity (W4 gate-off149); costs 0.25/0.5/1% deterministic shifts
+NOTE portfolio-NAV caliber: W4 sequential skips overlapping baskets (not the 220-event mean); cold cohort=10% sleeve so idle capital dilutes; daily-rebalanced 50/50; basket/cohort daily equal-weight rebalancing differs slightly from event-mean compounding; cold P uses clipped Rc (|R|>25%->0, inherited 619); sealed-limit/open-fill/slippage beyond flat cost unverified (未核实); survivorship/delisted as inherited panels, unverified; correlation on zero-filled idle days is diluted toward 0, both-active corr is the conditional read; no fitting so no OOS, rolling corr descriptive only. Paper only, no candidate claimed.
+Elapsed 20s
+DONE
