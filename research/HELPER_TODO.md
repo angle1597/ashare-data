@@ -1622,11 +1622,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1261. SUMMARY补1252–1256：五项结论补入SUMMARY总表并核溯源，正式过线无明说无；交付 research/helper/1261_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 03:13 SUMMARY补1252-1256五项149→154行,93checks/0fails,正式过线0(1261_summary-add-1252-1256)。
 
 ## Hark 续派（2026-12-13 03:15）
-1262. 冷门池v2 近12个月逐月纸面跟踪净值(扣0.5%)。交付 research/helper/1262_*/ 含report.md(固定表头)、run.py、output.txt。
-1263. 冷门池 成交额分层(低/中/高)收益与t值。交付 research/helper/1263_*/ 含report.md(固定表头)、run.py、output.txt。
-1264. 冷门池 市值三分位对照。交付 research/helper/1264_*/ 含report.md(固定表头)、run.py、output.txt。
-1265. 冷门池 持有期5/8/13/20日邻域。交付 research/helper/1265_*/ 含report.md(固定表头)、run.py、output.txt。
-1266. 冷门池 止损线-6/-8/-10%邻域。交付 research/helper/1266_*/ 含report.md(固定表头)、run.py、output.txt。
+1262. 冷门池v2 近12个月逐月纸面跟踪净值(扣0.5%)。交付 research/helper/1262_*/ 含report.md(固定表头)、run.py、output.txt。 ✅ 2026-12-13 03:25 近12完整月累计0.9986(p10/p90 0.9351/1.1204)vs等权0.8563,靠门关避跌,全期1.9978<2无过线(1262_cold-v2-last12m-monthly)。
+1263. 冷门池 成交额分层(低/中/高)收益与t值。交付 research/helper/1263_*/ 含report.md(固定表头)、run.py、output.txt。 ✅ 2026-12-13 03:25 池内amt20低/中/高毛均值0.0066/0.0210/0.0160倒U,低层贡献0.0123,但与年份强混杂只描述不立过滤无过线(1263_cold-amt-tercile)。
+1264. 冷门池 市值三分位对照。交付 research/helper/1264_*/ 含report.md(固定表头)、run.py、output.txt。 ✅ 2026-12-13 03:25 PIT真市值可构造(totalShare+pubDate,纠正1027仅查npz),小市值层毛0.0207贡献0.5864最高但逐年不稳只描述无过线(1264_cold-mktcap-tercile)。
+1265. 冷门池 持有期5/8/13/20日邻域。交付 research/helper/1265_*/ 含report.md(固定表头)、run.py、output.txt。 ✅ 2026-12-13 03:25 持有5/8/10/13/20终值1.4619/1.6195/1.9978/1.5006/1.8256,10日是尖峰非平台不选参无过线(1265_cold-hold-neighborhood)。
+1266. 冷门池 止损线-6/-8/-10%邻域。交付 research/helper/1266_*/ 含report.md(固定表头)、run.py、output.txt。 ✅ 2026-12-13 03:25 止损-10/-8/-6%终值1.8807/1.7705/1.5090全劣于无止损1.9978且回撤无改善,不采纳无过线(1266_cold-stoploss-neighborhood)。
 1267. 冷门池 滑点0.3/0.5/1%下终值。交付 research/helper/1267_*/ 含report.md(固定表头)、run.py、output.txt。
 1268. 冷门池 资金容量:单票占当日成交额1%/3%/5%。交付 research/helper/1268_*/ 含report.md(固定表头)、run.py、output.txt。
 1269. 冷门池 同日候选超过N只时的排序规则对比(随机/市值/成交额)。交付 research/helper/1269_*/ 含report.md(固定表头)、run.py、output.txt。
