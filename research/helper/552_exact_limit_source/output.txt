@@ -1,0 +1,47 @@
+== INVENTORY ==
+NPZ bs_aligned.npz keys=['isST', 'amt', 'close_bs', 'days', 'syms'] days=2020-09-28..2026-12-08 T=1500 N=3446 limit_like=[]
+NPZ bs_aligned_9y.npz keys=['isST', 'amt', 'close_bs', 'days', 'syms'] days=2018-01-02..2026-12-08 T=2167 N=3446 limit_like=[]
+NPZ bs_aligned_stfiltered.npz keys=['isST', 'amt', 'close_bs', 'days', 'syms'] days=2020-09-28..2026-12-08 T=1500 N=3223 limit_like=[]
+NPZ bs_aligned_v2.npz keys=['isST', 'amt', 'close_bs', 'days', 'syms'] days=2020-09-28..2026-12-08 T=1500 N=3446 limit_like=[]
+NPZ cache_full5.npz keys=['O', 'C', 'H', 'L', 'V', 'days', 'syms'] days=2020-09-28..2026-12-08 T=1500 N=3446 limit_like=[]
+NPZ cache_full5_9y.npz keys=['O', 'C', 'H', 'L', 'V', 'days', 'syms'] days=2018-01-02..2026-12-08 T=2167 N=3446 limit_like=[]
+NPZ cache_full5_stfiltered.npz keys=['O', 'C', 'H', 'L', 'V', 'days', 'syms'] days=2020-09-28..2026-12-08 T=1500 N=3223 limit_like=[]
+NPZ cache_full5_v2.npz keys=['O', 'C', 'H', 'L', 'V', 'days', 'syms'] days=2020-09-28..2026-12-08 T=1500 N=3446 limit_like=[]
+NPZ top30_panel.npz keys=['entry_date', 'exit_date', 'entry_i', 'exit_i', 'syms', 'wret', 'buy', 'rank', 'top30', 'top1', 'cut30', 'ret1', 'ret20', 'ret60', 'ret5', 'dist60h', 'amt20', 'amt_chg', 'vol20', 'prev_ret', 'prev_top30', 'ld20', 'lu20', 'mon_gap', 'mon_ret', 'wed_cum', 'n_lu_week', 'n_ld_week', 'ld_day', 'lu_day', 'days', 'ld_week_max', 'ld_week_sum', 'panic_prev', 'panic_prev_any50', 'ew_ret', 'med_ret', 'top30_ret_mean', 'top30_ret_med', 'n_buy'] days=2020-09-28..2026-12-08 T=1500 N=3223 limit_like=[]
+NPZ turn_aligned.npz keys=['turn', 'days', 'syms'] days=2020-09-28..2026-12-08 T=1500 N=3446 limit_like=[]
+NPZ turn_aligned_stfiltered.npz keys=['turn', 'days', 'syms'] days=2020-09-28..2026-12-08 T=1500 N=3223 limit_like=[]
+NPZ turn_aligned_v2.npz keys=['turn', 'days', 'syms'] days=2020-09-28..2026-12-08 T=1500 N=3446 limit_like=[]
+PARQUET daily_bs.parquet bytes=194997967 magic=b'PAR1' footer_meta_len=17536 columns=['date', 'code', 'open', 'high', 'low', 'close', 'preclose', 'volume', 'amount', 'turn', 'tradestatus', 'isST', 'pctChg', None] limit_like=[]
+PARQUET fin_bs.parquet bytes=4296161 magic=b'PAR1' footer_meta_len=6417 columns=['code', 'pubDate', 'statDate', 'roeAvg', 'npMargin', 'gpMargin', 'netProfit', 'epsTTM', 'MBRevenue', 'totalShare', 'liqaShare', None] limit_like=[]
+PARQUET_READER pyarrow=MISSING fastparquet=MISSING -> parquet行数据本地当前环境不可读(只读到footer列名), preclose覆盖/取值未核实
+CSV meta.csv header=code,name,ipoDate,outDate,type,status
+CSV fin_bs.csv.gz header=code,pubDate,statDate,roeAvg,npMargin,gpMargin,netProfit,epsTTM,MBRevenue,totalShare,liqaShare
+FIND limit-named data files in 18w-work(maxdepth2): ['29_limitup_nextclose5d.py', '29_limitup_nextclose5d.log', '29_limitup_nextclose5d.json', '40_volume_limitdown_prereg.md', '40_volume_limitdown.py', '40_volume_limitdown.log', '40_volume_limitdown.json'] (均为脚本/日志,非字段源)
+
+== PANEL == T=1500 N=3446 2020-09-28..2026-12-08 main=3446 C_finite=0.9144 close_bs_finite=0.9166 isST_cells=202897
+MANIFEST /home/hatch/workspace/18w-work/data/cache_full5_v2.npz sha256=d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605 bytes=83061558
+MANIFEST /home/hatch/workspace/18w-work/bs_aligned_v2.npz sha256=9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf bytes=28960007
+MANIFEST /home/hatch/workspace/18w-work/data/daily_bs.parquet sha256=4d6797284bb9cd15b0b4044c6f996a88a2e5af87bc4ee23774bc174cb2cc2fbc bytes=194997967
+WINDOW entry 2021-01-04..2026-11-27 trading_days=1430 (438同窗)
+FUNNEL EXACT_adj(438复现) lu_prev=90574 no_lu_prev2=67927 main_valid_nonST_price3=54278 rp60_le05=11971 open_band_9697=220 signal_days=169  [438原文: lu_prev=90574 no_lu_prev2=67927 main_valid_nonST_price3=54278 rp60_le05=11971 open_band_9697=220 signal_days=169]
+FUNNEL EXACT_rawclose(未复权close_bs推算,其余同438) lu_prev=96867 no_lu_prev2=71429 main_valid_nonST_price3=56718 rp60_le05=12597 open_band_9697=229 signal_days=174
+OVERLAP adj=220 raw=229 both=220 adj_only=0 raw_only=9
+
+== ADJ_vs_RAW == both_finite=4726653 C==close_bs(<0.005)=4221333 share=0.8931 diff_share=0.1069
+ADJ_FACTOR_JUMP ratio日变>0.1% cells=1106 (除权除息/复权因子变更代理, 非官方除权日历=未核实) 涉及股票=709/3446
+LU_CELLS adj main=94137 close==lim(±0.001)=87289 close>lim+0.001=6848 close>lim+0.01=830 ST_cells=17012
+LU_CELLS raw main=100706 close==lim(±0.001)=95986 close>lim+0.001=4720 close>lim+0.01=2819 ST_cells=19407
+FILL prev_close为前向填充(停牌/无价) cells=139409 其中adj触发=494 raw触发=518 (填充前收≠复牌参考价, 官方口径未核实)
+ST isST_cells_main=202897 isST日变cells=874 (rate切换日: 5%↔10%阈值差5pp, 误判即整格错)
+
+== ROUNDING_BOUND ==
+prev=3.00 rate=10% lim_example=3.30 |lim-prev*(1+rate)|<=0.005元 rel<=0.152% 触发收益阈值∈[+9.8333%,+10.1667%]
+prev=3.00 rate=5% lim_example=3.15 |lim-prev*(1+rate)|<=0.005元 rel<=0.159% 触发收益阈值∈[+4.8333%,+5.1667%]
+prev=5.00 rate=10% lim_example=5.50 |lim-prev*(1+rate)|<=0.005元 rel<=0.091% 触发收益阈值∈[+9.9000%,+10.1000%]
+prev=5.00 rate=5% lim_example=5.25 |lim-prev*(1+rate)|<=0.005元 rel<=0.095% 触发收益阈值∈[+4.9000%,+5.1000%]
+prev=10.00 rate=10% lim_example=11.00 |lim-prev*(1+rate)|<=0.005元 rel<=0.045% 触发收益阈值∈[+9.9500%,+10.0500%]
+prev=10.00 rate=5% lim_example=10.50 |lim-prev*(1+rate)|<=0.005元 rel<=0.048% 触发收益阈值∈[+4.9500%,+5.0500%]
+prev=50.00 rate=10% lim_example=55.00 |lim-prev*(1+rate)|<=0.005元 rel<=0.009% 触发收益阈值∈[+9.9900%,+10.0100%]
+prev=50.00 rate=5% lim_example=52.50 |lim-prev*(1+rate)|<=0.005元 rel<=0.010% 触发收益阈值∈[+4.9900%,+5.0100%]
+NOTE 取整本身无误差(交易所亦四舍五入到分, 口径为442冻结定义); 误差只来自参考价≠前收填充值:除权除息日参考价=除权参考价、停牌复牌参考价、ST切换日rate, 三者本地均无官方字段=未核实
+VERDICT 原始涨停价字段: 本地所有字段源均无(limit_like全空); daily_bs.parquet有preclose列(footer列名证据)但无涨停价列, 且当前环境无parquet读取器, preclose行覆盖/是否除权参考价口径=未核实; 442 EXACT本就是面板推算口径(非官方价), 220信号可由复权面板逐格复现(见FUNNEL), 未复权close_bs推算为替代口径, 与adj重叠见OVERLAP; 官方涨停价若到手按442属新口径须另立预注册
