@@ -736,8 +736,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 585. 549数据落地复查五：12-10/11日线或12月公告落地则真复跑，未落地更新缺失证据（与549合并判定）。交付 research/helper/585_data_landed_recheck5/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 10:32 数据未全落地与580逐项零变化（面板止12-08、daily_bs止12-09、公告止11-30、data-3y仅价格PARTIAL），新增可回测0天与549合并判定不凑数（585_data_landed_recheck5）。
 
 ### R 节（自续写 2026-12-12 10:32，581–585 已交、无过线，按最接近达标优先续写 586–590；不扫新参数、不做索引/汇总空转）
-586. W4门关子集右尾审计：581门关149笔去最好5%后净均值/胜率/周t与最好10笔占比，判门关边际是否同样全靠右尾（576全220对照），只描述不加门。交付 research/helper/586_w4_gateoff_tail/（report.md含P2固定表+run.py+output.txt）。
-587. 冷门最好1%事件特征描述：582最好1%事件的候选数/入场日密度/时代构成 vs 其余99%，只描述不立过滤。交付 research/helper/587_cold_top1_features/（report.md含P2固定表+run.py+output.txt）。
-588. 冷门左尾审计：门开事件最差5%/1%均值与占比、三时代左尾变化（582右尾对称），判回撤来源，只描述。交付 research/helper/588_cold_left_tail/（report.md含P2固定表+run.py+output.txt）。
-589. W4成交额分位全样本描述：adj220涨停日成交额分位五分位×事件净均值/胜率（583延伸，事前可得字段），附多重比较折扣，不立过滤不改442。交付 research/helper/589_w4_amount_quintile/（report.md含P2固定表+run.py+output.txt）。
-590. 549数据落地复查六：12-10/11日线或12月公告落地则真复跑，未落地更新缺失证据（与549合并判定）。交付 research/helper/590_data_landed_recheck6/（report.md含P2固定表+run.py+output.txt）。
+586. W4门关子集右尾审计：581门关149笔去最好5%后净均值/胜率/周t与最好10笔占比，判门关边际是否同样全靠右尾（576全220对照），只描述不加门。交付 research/helper/586_w4_gateoff_tail/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 10:35 门关149边际全期不全靠右尾：最好8笔占净和67.26%、去尾141净+0.4350%/胜率57.45%/周t+1.2241，但正余量全在2021-23、2024-26去尾-0.3528%，不加门无过线（586_w4_gateoff_tail）。
+587. 冷门最好1%事件特征描述：582最好1%事件的候选数/入场日密度/时代构成 vs 其余99%，只描述不立过滤。交付 research/helper/587_cold_top1_features/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 10:35 冷门最好1%（79事件/41股）时代高度集中（2024-26占68.35%）、候选数中位反低于其余（8 vs 10），事后标签不可交易，不立过滤无过线（587_cold_top1_features）。
+588. 冷门左尾审计：门开事件最差5%/1%均值与占比、三时代左尾变化（582右尾对称），判回撤来源，只描述。交付 research/helper/588_cold_left_tail/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 10:35 冷门左尾为聚集事件：最差5%均值-18.264%、70.5%为2024年入场且前五入场日占56.6%，去尾转正为事后截断不可执行，只描述无过线（588_cold_left_tail）。
+589. W4成交额分位全样本描述：adj220涨停日成交额分位五分位×事件净均值/胜率（583延伸，事前可得字段），附多重比较折扣，不立过滤不改442。交付 research/helper/589_w4_amount_quintile/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 10:35 W4涨停日成交额分位全220无单调梯度（Spearman ρ=+0.026、p=0.699、五分位倒U峰在Q3），583偏高不扩展为全样本效应，不立过滤无过线（589_w4_amount_quintile）。
+590. 549数据落地复查六：12-10/11日线或12月公告落地则真复跑，未落地更新缺失证据（与549合并判定）。交付 research/helper/590_data_landed_recheck6/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 10:35 数据未全落地与585逐项零变化（面板止12-08、daily_bs止12-09、公告止11-30、data-3y仅价格PARTIAL），新增可回测0天与549合并判定不凑数（590_data_landed_recheck6）。
+
+### S 节（自续写 2026-12-12 10:35，586–590 已交、无过线，按最接近达标优先续写 591–595；不扫新参数、不做索引/汇总空转）
+591. W4门关2024-26段右尾与主体拆解：586近段去尾为负，逐年门关笔数/去尾均值/尾笔贡献，判近段主体是否已失效，只描述不加门不改442。交付 research/helper/591_w4_gateoff_recent/（report.md含P2固定表+run.py+output.txt）。
+592. 冷门2024-04左尾簇归因描述：588前五入场日的候选构成/行业或市值（字段可得才做，不可得写未核实）/同期等权表现，判聚集是系统性还是选股性，只描述。交付 research/helper/592_cold_lefttail_cluster/（report.md含P2固定表+run.py+output.txt）。
+593. 冷门事件同日聚集校正：7923事件按入场日等权 vs 事件加权净均值/周t对照（587/588聚集延伸），给有效样本诚实边界，只描述。交付 research/helper/593_cold_cluster_weight/（report.md含P2固定表+run.py+output.txt）。
+594. W4门开71笔右尾对照：门开子集去最好5%与最好10笔占比（586门关对照），判门开差是主体差还是尾差，只描述不加门。交付 research/helper/594_w4_gateon_tail/（report.md含P2固定表+run.py+output.txt）。
+595. 549数据落地复查七：12-10/11日线或12月公告落地则真复跑，未落地更新缺失证据（与549合并判定）。交付 research/helper/595_data_landed_recheck7/（report.md含P2固定表+run.py+output.txt）。
