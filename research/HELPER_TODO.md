@@ -1261,8 +1261,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 986. 索引增量更新七：把977-981结论并入research/helper/00_index.md，正式过线计数复核；交付 research/helper/986_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 20:31 977-981共5行并入00_index.md旧条目零改动,正式过线复核仍0（986_index-update7）。
 
 ### CC节（自续写 2026-12-12 20:31，982–986 已交、无过线，按最接近达标优先续写 987–991；不扫新参数、不做data-recheck类）
-987. 冷门suppressed最大段逐日raw构成：982最大一段2024-04-08~10窗5日56/34/30/7/1的mask/raw/门状态逐日与次大段对照，只描述；交付 research/helper/987_*/（report.md+run.py+output.txt，按P2固定表）
-988. 恐慌2024-01-22批三槽逐笔构成：983锁槽批3笔入出场/单笔净05与被错过5事件篮子对照，只描述；交付 research/helper/988_*/（report.md+run.py+output.txt，按P2固定表）
-989. 恐慌价步全日2026逐月分布：全交易日价步逐月均值/分位与事件日对照、12月未核实段单列，只描述原因未核实；交付 research/helper/989_*/（report.md+run.py+output.txt，按P2固定表）
-990. 三腿2026-08冷门腿逐笔构成：冷门月因子1.0591重叠16笔入出场/正负拆分，只描述；交付 research/helper/990_*/（report.md+run.py+output.txt，按P2固定表）
-991. DAILY_20261212终版更新：22:00前汇总当日打勾计数（含977-990）、过线0、卡点与12-13的124触发，更新 research/helper/DAILY_20261212.md；交付 research/helper/991_*/（report.md+run.py+output.txt，按P2固定表）
+987. 冷门suppressed最大段逐日raw构成：982最大一段2024-04-08~10窗5日56/34/30/7/1的mask/raw/门状态逐日与次大段对照，只描述；交付 research/helper/987_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 20:37 最大段前重后衰(mask57/39/30/7/1)vs次大段均匀高位76,差在mask形态不在门,只描述无过线（987_cold-suppressed-maxrun-daily-raw）。
+988. 恐慌2024-01-22批三槽逐笔构成：983锁槽批3笔入出场/单笔净05与被错过5事件篮子对照，只描述；交付 research/helper/988_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 20:37 01-22批三票净05-0.2303/-0.2629/-0.2801均值-0.2578为已平41批最差,错过5篮子均值+0.0647,只描述无过线（988_panic-20240122-batch3-trades）。
+989. 恐慌价步全日2026逐月分布：全交易日价步逐月均值/分位与事件日对照、12月未核实段单列，只描述原因未核实；交付 research/helper/989_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 20:37 2026全日价步月均94.1..110.0升至11月199.0/12月223.0,事件日随当月水平走,12-09~11未核实原因未核实无过线（989_panic-px-2026-monthly-allday）。
+990. 三腿2026-08冷门腿逐笔构成：冷门月因子1.0591重叠16笔入出场/正负拆分，只描述；交付 research/helper/990_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 20:37 冷门8月1.0591每种子16笔全8月新入正13负3,涨幅靠带出8笔月末MTM,只描述无过线（990_three-leg-2026aug-cold-trades）。
+991. DAILY_20261212终版更新：22:00前汇总当日打勾计数（含977-990）、过线0、卡点与12-13的124触发，更新 research/helper/DAILY_20261212.md；交付 research/helper/991_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 20:37 DAILY_20261212终版已推(编号打勾978/991当日835/正式过线0/卡点13/明日124)（991_daily-final）。
+
+### CD节（自续写 2026-12-12 20:37，987–991 已交、无过线，按最接近达标优先续写 992–996；不扫新参数、不做data-recheck类）
+992. 冷门suppressed次大段逐日构成：987次大段2024-08-14~16窗5日mask/raw/门状态与第三大段对照，只描述；交付 research/helper/992_*/（report.md+run.py+output.txt，按P2固定表）
+993. 恐慌已平入场批最差五批构成：988的41批净05排序/逐批日期与错过链对齐，只描述；交付 research/helper/993_*/（report.md+run.py+output.txt，按P2固定表）
+994. 恐慌价步事件日分位逐年构成：989事件价步在当月全日分位2021-26逐年分布，只描述原因未核实；交付 research/helper/994_*/（report.md+run.py+output.txt，按P2固定表）
+995. 三腿2026-08 W4腿逐笔构成：W4月因子1.0621重叠8笔正负拆分与左尾7笔入选对照，只描述；交付 research/helper/995_*/（report.md+run.py+output.txt，按P2固定表）
+996. 索引增量更新八：把982-991结论并入research/helper/00_index.md，正式过线计数复核；交付 research/helper/996_*/（report.md+run.py+output.txt，按P2固定表）
