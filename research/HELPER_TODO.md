@@ -1744,8 +1744,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1357. DAILY_2026-12-13预写：汇总1319–1352无过线结论与12-14纸面启动条件，22:00前终版更新；交付 research/helper/1357_*/（report.md+run.py+output.txt，按P2固定表）。 ✅ 2026-12-13 06:23 DAILY_2026-12-13预写已推research/helper/:1319-1352共34/34打勾正式过线为零,含12-14启动条件与待冻结8项,22:00前终版(1357_daily-20261213-draft)。
 
 ### EG节（自续写 2026-12-13 06:23，1353–1357全交、无过线；按1353竞价源/isST未核实、1355列裁剪、1354 env补丁续写1358–1362，不扫新参数）
-1358. 12-14竞价开盘价数据源与执行人规格：09:25快照来源/抓取时点/失败处置/缺失登记写成可执行规格，本地已有源优先、不绕限；交付 research/helper/1358_*/（report.md+run.py+output.txt，按P2固定表）。
-1359. isST三日占位影响核查：2026-12-09至11 isST全空对12-14 eps候选1只+W4候选20只的ST未知风险逐只登记与补数渠道，只登记不改规则；交付 research/helper/1359_*/（report.md+run.py+output.txt，按P2固定表）。
-1360. HF分钟批量下载成本决策核算：1355列裁剪34.2111%口径下929票/11077股日总下载量与分片数估算，对比整文件与逐票流式，给做/不做判据；交付 research/helper/1360_*/（report.md+run.py+output.txt，按P2固定表）。
-1361. 1343脚本DAILY_BS env覆盖补丁稿：按1354规格写补丁稿+本地dry-run校验，只交helper目录不改原脚本不推workflow；交付 research/helper/1361_*/（report.md+run.py+output.txt，按P2固定表）。
-1362. W4主判定层预注册：事件层vs成交层计数口径在满50笔前冻结（含f=0不成交型处置），沿92项线只登记不回测选参；交付 research/helper/1362_*/（report.md+run.py+output.txt，按P2固定表）。
+1358. 12-14竞价开盘价数据源与执行人规格：09:25快照来源/抓取时点/失败处置/缺失登记写成可执行规格，本地已有源优先、不绕限；交付 research/helper/1358_*/（report.md+run.py+output.txt，按P2固定表）。 ✅ 2026-12-13 06:29 竞价规格定死(主源新浪hq批量/备腾讯qt/push2禁用,09:25:10首抓最多3次09:29:30截止,403/429停源,缺失记no_open_price)校验32/32,执行人占位待09:20前填实,无过线(1358_auction-source-spec)。
+1359. isST三日占位影响核查：2026-12-09至11 isST全空对12-14 eps候选1只+W4候选20只的ST未知风险逐只登记与补数渠道，只登记不改规则；交付 research/helper/1359_*/（report.md+run.py+output.txt，按P2固定表）。 ✅ 2026-12-13 06:29 21只12-09~11 isST全空属实,最近值=1有2只W4候选(sh600818/sh603825,若仍ST则20→18待补数correction),eps候选=0,未改规则无过线(1359_isst-placeholder-impact)。
+1360. HF分钟批量下载成本决策核算：1355列裁剪34.2111%口径下929票/11077股日总下载量与分片数估算，对比整文件与逐票流式，给做/不做判据；交付 research/helper/1360_*/（report.md+run.py+output.txt，按P2固定表）。 ✅ 2026-12-13 06:29 一次性试点做逐票流式整文件不做Range列裁剪主路径:整文件7.092854GB/全9列3.275480GB/列裁剪2.426544GB(下界,修正2.963345GB未核实),留存65.8-90.7MB(1360_hf-batch-cost-decision)。
+1361. 1343脚本DAILY_BS env覆盖补丁稿：按1354规格写补丁稿+本地dry-run校验，只交helper目录不改原脚本不推workflow；交付 research/helper/1361_*/（report.md+run.py+output.txt，按P2固定表）。 ✅ 2026-12-13 06:29 1343 env补丁稿校验28/28(env未设与原版逐字一致/patch可git apply/原脚本不变),未推workflow落地待批准(1361_1343-env-patch-draft)。
+1362. W4主判定层预注册：事件层vs成交层计数口径在满50笔前冻结（含f=0不成交型处置），沿92项线只登记不回测选参；交付 research/helper/1362_*/（report.md+run.py+output.txt，按P2固定表）。 ✅ 2026-12-13 06:29 W4主判定层冻结事件层(成交双记不翻案/f=0计入主层/50笔整批/灰区延长至100/变更清零)校验12/12,待12-14 09:25前确认生效,无过线(1362_w4-judge-layer-prereg)。
+
+### EH节（自续写 2026-12-13 06:29，1358–1362全交、无过线；按1358执行人占位/1359两只ST嫌疑/1360流式试点续写1363–1367，不扫新参数）
+1363. 12-14纸面首日执行单：09:20执行人确认/09:25竞价抓取/收盘台账三时点checklist与失败分支，汇总1353/1358/1362冻结项；交付 research/helper/1363_*/（report.md+run.py+output.txt，按P2固定表）。
+1364. 两只ST嫌疑W4候选处置预登记：sh600818/sh603825若补数证实ST的correction流程与计数影响预写，不提前剔除；交付 research/helper/1364_*/（report.md+run.py+output.txt，按P2固定表）。
+1365. HF逐票流式试点脚本稿：按1360整文件流式口径写单票流式过滤脚本稿+本地小样本校验，只交稿不批量下载；交付 research/helper/1365_*/（report.md+run.py+output.txt，按P2固定表）。
+1366. 00_summary增量更新：1319–1362结论并入一页总览（正式过线为零/纸面两线/关闭清单），推research/helper/00_summary.md；交付 research/helper/1366_*/（report.md+run.py+output.txt，按P2固定表）。
+1367. DAILY_2026-12-13终版准备：1353–1362并入预写版并列22:00终版待填项，22:00前更新research/helper/DAILY_2026-12-13.md；交付 research/helper/1367_*/（report.md+run.py+output.txt，按P2固定表）。
