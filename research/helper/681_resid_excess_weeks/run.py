@@ -1,0 +1,466 @@
+"""676 cold 2025 residual ex-top1: 671 residual 210 events minus sz002871 single event (+68.401%), remaining 209 monthly/pos-weeks/excess/positive-body judgement (descriptive only, 0 new parameters). Reuses 671 construction/dedup/deletion definitions verbatim (build_cold, interval>=10 greedy dedup, delete top5 weeks then top3 months). Paper only, no rule, no candidate claim.
+Run: python research/helper/676_resid_ex_top1/run.py
+Local: python3 ~/workspace/goals/goal-4/hidden_files/helper-1227/676_resid_ex_top1/run.py > ~/workspace/goals/goal-4/hidden_files/helper-1227/676_resid_ex_top1/output.txt
+"""
+import os, datetime as _dt, gc
+import numpy as np, pandas as pd
+
+def build_cold():
+    """619 cold two-era ex-top5 pooled boundary (614 caliber), descriptive only; copied from 614 (608/603...). 608 cold top5-week concentration by year, descriptive only; copied from 603 (construction verbatim from 598/593/588), appended yearly top-k week sum-share section with 2025 reproduction asserts. Event construction verbatim from 588 (582/551/577/579, zero new params): 9y panel elig/mask, gate above[s], s=t-1, buy t close (skip sealed limit-up/suspended), sell +10d close (defer sealed limit-down/suspended up to 60d/panel end), gate-open events only, net=gross-0.5% (cost sensitivity 0.25/1% by shifting gross). Compare event-weighted vs entry-day-equal-weighted (mean within entry day, then mean over days); weekly-t: event version = ISO-week mean of events; day version = ISO-week mean of day-means; t across weeks. Also entry-day cluster-robust SE/t for event mean, one-way ICC/design-effect/effective-n by entry day, day-mean autocorrelation lags1/5/10 (overlap diagnostic). Eras 2018-20/2021-23/2024-26 + full + 2021-26 + yearly. Paper only, no filter derived."""
+    import os, hashlib, time, datetime as _dt
+    import numpy as np, pandas as pd
+    t0=time.time()
+    W=os.path.expanduser("~/workspace/18w-work")
+    FILES=(f"{W}/data/cache_full5_9y.npz", f"{W}/bs_aligned_9y.npz")
+    for f in FILES:
+        print(f"MANIFEST {f} sha256={hashlib.sha256(open(f,'rb').read()).hexdigest()} bytes={os.path.getsize(f)}",flush=True)
+    d=np.load(FILES[0],allow_pickle=False)
+    O,C,H,L,V=(d[k].astype(float) for k in "OCHLV")
+    days=[str(x)[:10] for x in d["days"]]; syms=[str(s) for s in d["syms"]]
+    T,N=C.shape
+    bs=np.load(FILES[1],allow_pickle=False); assert list(bs["days"])==days and list(bs["syms"])==syms
+    ISST=bs["isST"].astype(bool)
+    main=np.array([s[-6:][:3] in ("600","601","603","605","000","001","002","003") for s in syms])
+    print(f"PANEL9Y T={T} N={N} {days[0]}..{days[-1]} main={int(main.sum())}/{N}")
+    traded=np.isfinite(C)&(np.nan_to_num(V)>0)
+    Cf=C.copy()
+    for t in range(1,T): Cf[t]=np.where(np.isfinite(Cf[t]),Cf[t],Cf[t-1])
+    R=np.zeros_like(C); R[1:]=Cf[1:]/Cf[:-1]-1; R[~np.isfinite(R)]=0; R[0]=0
+    bad=np.abs(R)>0.25; Rc=np.where(bad,0.0,R)
+    Hf=np.where(np.isfinite(H),H,Cf); Lf=np.where(np.isfinite(L),L,Cf)
+    luS=traded&(R>=0.095)&(Cf>=Hf*0.999); dnS=traded&(R<=-0.095)&(Cf<=Lf*1.001)
+    def rsum(x,w):
+        cs=np.cumsum(x,0,dtype=float); out=cs.copy(); out[w:]=cs[w:]-cs[:-w]; return out
+    bad60=rsum(bad,61)
+    AMT=np.where(traded,Cf*np.nan_to_num(V),0.0); amt20=rsum(AMT,20)/20
+    r20=np.full_like(C,np.nan); r20[20:]=Cf[20:]/Cf[:-20]-1
+    from numpy.lib.stride_tricks import sliding_window_view as sw
+    hi60=np.full_like(C,np.nan)
+    with np.errstate(all="ignore"):
+        import warnings
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            hi60[59:]=np.nanmax(sw(Hf,60,axis=0),axis=2)
+    off60=Cf/hi60-1; nhist=np.cumsum(traded,0)
+    elig=main&traded&(nhist>=120)&(Cf>=3)&(~ISST)&(bad60==0)&np.isfinite(r20)&np.isfinite(off60)&(amt20>0)
+    def pct(x,el):
+        P_=np.full_like(x,np.nan)
+        for t in range(T):
+            idx=np.where(el[t])[0]
+            if len(idx)<300: continue
+            o=np.argsort(np.argsort(x[t,idx])); P_[t,idx]=(o+0.5)/len(idx)
+        return P_
+    pr,pa,po=pct(r20,elig),pct(amt20,elig),pct(off60,elig)
+    mask=elig&(pr>0.6)&(po<=0.2)&(pa<=0.2)
+    P=np.cumprod(1+Rc,axis=0)
+    m_=main&traded&~bad&(np.arange(T)[:,None]>0)
+    mret=np.array([Rc[t,m_[t]].mean() if m_[t].any() else 0 for t in range(T)])
+    lvl=np.cumprod(1+mret); ma20=pd.Series(lvl).rolling(20).mean().values; above=lvl>ma20
+    di={x:i for i,x in enumerate(days)}
+    exit_idx=np.full((T,N),T-1,dtype=int); ok_exit=traded&~dnS
+    for t in range(T-11,-1,-1):
+        e=t+10; ex=np.full(N,e); bad_e=~ok_exit[e]
+        for k in range(e+1,min(e+61,T)):
+            fix=bad_e&ok_exit[k]; ex=np.where(fix,k,ex); bad_e=bad_e&~ok_exit[k]
+            if not bad_e.any(): break
+        exit_idx[t]=ex
+    cand_cold=np.zeros_like(mask)
+    cand_cold[1:]=mask[:-1]&traded[1:]&~luS[1:]
+    ev_cold=[np.array([]) for _ in range(T)]
+    for t in range(1,T-1):
+        idx=np.where(cand_cold[t])[0]
+        if len(idx): ev_cold[t]=P[exit_idx[t,idx],idx]/P[t,idx]-1.0
+    gate_open_entry=np.zeros(T,bool); gate_open_entry[1:]=above[:-1]
+
+    def seg_bounds(a,b):
+        return di[next(x for x in days if x>=a)], max(i for i,x in enumerate(days) if x<=b)
+    ev_t=[]; ev_gross=[]
+    for t in range(1,T-1):
+        if gate_open_entry[t] and len(ev_cold[t]):
+            ev_t.extend([t]*len(ev_cold[t])); ev_gross.extend(ev_cold[t].tolist())
+    ev_t=np.array(ev_t); ev_gross=np.array(ev_gross); ev_net=ev_gross-0.005
+    years=np.array([int(days[t][:4]) for t in ev_t])
+    wk_key=np.array([f"{_dt.date.fromisoformat(days[t]).isocalendar()[0]}-{_dt.date.fromisoformat(days[t]).isocalendar()[1]:02d}" for t in ev_t])
+
+    print(f"REPRO n={len(ev_net)} net_mean={ev_net.mean()*100:+.3f}% net_med={np.median(ev_net)*100:+.3f}% win={(ev_net>0).mean()*100:.1f}%  (593 ref n=7923 mean~+0.104% med~-0.230%)")
+
+
+    return days,P,cand_cold,gate_open_entry,exit_idx,ev_t,ev_gross
+
+days,P,cand,gate,exidx,ev_t,ev_gross=build_cold(); gc.collect()
+# reconstruct events with stock id (same order as build_cold ev_t/ev_gross)
+rows=[]
+for t in range(1,len(days)-1):
+    if gate[t]:
+        for i in np.where(cand[t])[0]:
+            rows.append((t,int(i),P[exidx[t,i],i]/P[t,i]-1.0))
+df=pd.DataFrame(rows,columns=["t","i","gross"])
+assert len(df)==7923 and np.allclose(df.gross.values,ev_gross)
+df["net"]=df.gross-0.005; df["date"]=[days[t] for t in df.t]; df["year"]=df.date.str[:4].astype(int)
+print(f"ANCHOR635 n={len(df)} net_mean@0.5%={df.net.mean()*100:+.3f}% (ref 7923/+0.104%) entry {df.date.min()}..{df.date.max()} distinct_stocks={df.i.nunique()} entry_days={df.t.nunique()}")
+# bench approx 635 caliber: main-board EW lvl (9y panel), bench=lvl[min(t+10,T-1)]/lvl[t]-1, ignores deferral
+W=os.path.expanduser("~/workspace/18w-work")
+d9=np.load(f"{W}/data/cache_full5_9y.npz",allow_pickle=False)
+C9=d9["C"].astype(float); V9=d9["V"].astype(float)
+days9=[str(x)[:10] for x in d9["days"]]; syms9=[str(s) for s in d9["syms"]]; T9,N9=C9.shape
+assert days9==days
+main9=np.array([s[-6:][:3] in ("600","601","603","605","000","001","002","003") for s in syms9])
+traded9=np.isfinite(C9)&(np.nan_to_num(V9)>0)
+Cf9=C9.copy()
+for t in range(1,T9): Cf9[t]=np.where(np.isfinite(Cf9[t]),Cf9[t],Cf9[t-1])
+R9=np.zeros_like(C9); R9[1:]=Cf9[1:]/Cf9[:-1]-1; R9[~np.isfinite(R9)]=0; R9[0]=0
+bad9=np.abs(R9)>0.25; Rc9=np.where(bad9,0.0,R9)
+m9=main9&traded9&~bad9&(np.arange(T9)[:,None]>0)
+mret=np.array([Rc9[t,m9[t]].mean() if m9[t].any() else 0 for t in range(T9)])
+lvl=np.cumprod(1+mret)
+df["bench"]=[lvl[min(t+10,T9-1)]/lvl[t]-1.0 for t in df.t]
+df["excess"]=df.net-df.bench
+df["sym"]=[syms9[i] for i in df.i]
+del d9,C9,V9,Cf9,R9,Rc9,m9,traded9,bad9; gc.collect()
+
+dfs=df.sort_values(["i","t"]).reset_index(drop=True)
+def keep_cluster(d):
+    prev=d.groupby("i").t.shift(); return (prev.isna()|((d.t-prev)>1)).values
+def keep_allfirst(d):
+    return (d.groupby("i").cumcount()==0).values
+def keep_interval(d,gap,calendar=False):
+    keep=np.zeros(len(d),bool); last={}
+    keys=[_dt.date.fromisoformat(x) for x in d.date] if calendar else list(d.t)
+    for k,(key,i) in enumerate(zip(keys,d.i)):
+        if i not in last or ((key-last[i]).days if calendar else key-last[i])>=gap:
+            keep[k]=True; last[i]=key
+    return keep
+defs={"CLUSTER_FIRST_consec_trading_day":keep_cluster(dfs),
+      "ALLPERIOD_FIRST_alt":keep_allfirst(dfs),
+      "INTERVAL_GE10_trading_days":keep_interval(dfs,10),
+      "INTERVAL_GE10_calendar_days_alt":keep_interval(dfs,10,calendar=True)}
+for name,k in defs.items():
+    sub=dfs[k]; print(f"ANCHOR641_TRIAL {name} n={len(sub)} removed={len(dfs)-len(sub)} net_mean@0.5%={sub.net.mean()*100:+.3f}% net_med={sub.net.median()*100:+.3f}%")
+print("ANCHOR641_MATCH cluster_first=-0.076% ref / interval_ge10_trading=+0.031% ref; alternatives do not match")
+
+def wk_t(dates,vals):
+    wk={}
+    for d,v in zip(dates,vals):
+        y,w,_=_dt.date.fromisoformat(d).isocalendar(); wk.setdefault((y,w),[]).append(v)
+    m=np.array([np.mean(v) for _,v in sorted(wk.items())],dtype=float)
+    if len(m)<3 or m.std(ddof=1)==0: return float("nan"),len(m),m
+    return float(m.mean()/(m.std(ddof=1)/np.sqrt(len(m)))),len(m),m
+def line(lab,sub):
+    if len(sub)==0: print(f"{lab} n=0"); return
+    t,nw,_=wk_t(sub.date,sub.net.values); te,nwe,_=wk_t(sub.date,sub.excess.values)
+    print(f"{lab} n={len(sub)} net@0.25%={(sub.gross.mean()-0.0025)*100:+.3f}% net@0.5%={sub.net.mean()*100:+.3f}% net@1%={(sub.gross.mean()-0.01)*100:+.3f}% net_med={sub.net.median()*100:+.3f}% p10={sub.net.quantile(.1)*100:+.3f}% p90={sub.net.quantile(.9)*100:+.3f}% win={(sub.net>0).mean()*100:.1f}% weekly_t_net={t:+.3f} weeks={nw} bench_mean={sub.bench.mean()*100:+.3f}% excess_mean={sub.excess.mean()*100:+.3f}% excess_med={sub.excess.median()*100:+.3f}% weekly_t_excess_diff={te:+.3f}")
+def analyse(name,k):
+    sub=dfs[k].sort_values(["t","i"]).reset_index(drop=True)
+    print(f"\n== {name} ==")
+    line(f"ALL {name}",sub)
+    # descriptive pseudo drawdown: compound ISO-week mean net (overlapping holds, not a portfolio NAV)
+    _,nw,wm=wk_t(sub.date,sub.net.values); nav=np.cumprod(1+wm); peak=np.maximum.accumulate(nav)
+    print(f"WEEKMEAN_PSEUDO {name} weeks={nw} compounded_weekmean_terminal={nav[-1]:.4f}x max_dd={(nav/peak-1).min()*100:+.2f}% (descriptive only, overlapping, not executable NAV)")
+    for lab,m in [("SEG2021-23",(sub.year>=2021)&(sub.year<=2023)),("SEG2024-26",sub.year>=2024),("SEG2018-20",sub.year<=2020)]:
+        line(f"{lab} {name}",sub[m])
+    pos=[]
+    for y in range(2018,2027):
+        s=sub[sub.year==y]; line(f"YEAR{y} {name}",s)
+        if len(s) and s.net.mean()>0: pos.append(y)
+    print(f"POSITIVE_NETMEAN_YEARS {name} {pos} count={len(pos)}/9")
+    for y0 in range(2018,2025):
+        line(f"ROLL3Y{y0}-{y0+2} {name}",sub[(sub.year>=y0)&(sub.year<=y0+2)])
+
+
+
+# ---- 671: 2025 residual composition (666 caliber), descriptive only, 0 new parameters ----
+# Residual = 2025 interval>=10 events, delete top5 ISO weeks by week-mean net@0.5%, then delete
+# top3 entry-date months by event net sum (2025-02/05/04). Split residual months by sign of month
+# event-net sum (pos-month vs neg-month); single-stock concentration by event count and net sum.
+analyse("INTERVAL_GE10",defs["INTERVAL_GE10_trading_days"])
+sub=dfs[defs["INTERVAL_GE10_trading_days"]].sort_values(["t","i"]).reset_index(drop=True)
+assert len(sub)==2502
+def wkkey(d):
+    y,w,_=_dt.date.fromisoformat(d).isocalendar(); return f"{y}-W{w:02d}"
+sub["wk"]=[wkkey(d) for d in sub.date]
+sub["month"]=sub.date.str[:7]
+def tstat(x):
+    x=np.asarray(x,float)
+    if len(x)<3 or x.std(ddof=1)==0: return float("nan")
+    return float(x.mean()/(x.std(ddof=1)/np.sqrt(len(x))))
+def summ(lab,d):
+    if len(d)==0:
+        print(f"{lab} n=0"); return None
+    wm=d.groupby("wk").net.mean(); em=d.groupby("wk").excess.mean(); dm=d.groupby("date").net.mean()
+    print(f"{lab} n={len(d)} stocks={d.i.nunique()} entry_days={d.date.nunique()} weeks={d.wk.nunique()} entry={d.date.min()}..{d.date.max()} "
+          f"event_mean_net@0.25%={(d.gross.mean()-0.0025)*100:+.3f}% @0.5%={d.net.mean()*100:+.3f}% @1%={(d.gross.mean()-0.01)*100:+.3f}% "
+          f"event_med={d.net.median()*100:+.3f}% p10={d.net.quantile(.1)*100:+.3f}% p90={d.net.quantile(.9)*100:+.3f}% win={(d.net>0).mean()*100:.1f}% "
+          f"event_sum_net={d.net.sum()*100:+.3f}pp week_equal_mean={wm.mean()*100:+.3f}% week_med={wm.median()*100:+.3f}% weekmean_sum={wm.sum()*100:+.3f}pp weekly_t={tstat(wm):+.3f} pos_weeks={int((wm>0).sum())}/{len(wm)} "
+          f"day_equal_mean={dm.mean()*100:+.3f}% day_t={tstat(dm):+.3f} "
+          f"bench_mean={d.bench.mean()*100:+.3f}% excess_event_mean={d.excess.mean()*100:+.3f}% excess_week_equal={em.mean()*100:+.3f}% weekly_t_excess={tstat(em):+.3f}")
+    return wm
+
+sy=sub[sub.year==2025].copy()
+print("\n== 671 ANCHOR REPRO 666 (2025) ==")
+summ("Y2025_ALL",sy)
+wt=sy.groupby("wk").agg(n=("net","size"),mean_net=("net","mean")).reset_index().sort_values("mean_net",ascending=False)
+top5=wt.head(5)
+print(f"Y2025_TOP5WEEKS weeks={list(top5.wk)} n={int(top5.n.sum())} week_means={[round(v*100,3) for v in top5.mean_net]}")
+resid5=sy[~sy.wk.isin(top5.wk)].copy()
+summ("Y2025_EX_TOP5_RESID",resid5)
+mr=resid5.groupby("month").agg(n=("net","size"),sum_net=("net","sum"),mean_net=("net","mean")).reset_index().sort_values("sum_net",ascending=False)
+for r,row in enumerate(mr.itertuples(),1):
+    print(f"Y2025_RESID_MONTH_RANK{r} {row.month} n={int(row.n)} event_sum={row.sum_net*100:+.3f}pp event_mean={row.mean_net*100:+.3f}%")
+top3=list(mr.head(3).month)
+res=resid5[~resid5.month.isin(top3)].copy()
+summ("RESID210",res)
+print(f"ANCHOR666_CHECK resid n={len(res)} weeks={res.wk.nunique()} emean={res.net.mean()*100:+.3f}% weekly_t={tstat(res.groupby('wk').net.mean()):+.3f} top3={top3} (666 ref n=210 weeks=30 emean=+0.301% weekly_t=+0.649 top3=['2025-02','2025-05','2025-04'])")
+assert len(res)==210 and top3==['2025-02','2025-05','2025-04']
+
+print("\n== 671 RESID MONTH TABLE (by entry month, net@0.5%) ==")
+mg=res.groupby("month").agg(n=("net","size"),stocks=("i","nunique"),sum_net=("net","sum"),mean_net=("net","mean"),
+                            med_net=("net","median"),win=("net",lambda x:(x>0).mean()),
+                            bench=("bench","mean"),exc=("excess","mean")).reset_index().sort_values("sum_net",ascending=False)
+for row in mg.itertuples():
+    print(f"MONTH {row.month} sign={'POS' if row.sum_net>0 else 'NEG'} n={int(row.n)} ({row.n/len(res)*100:.1f}% resid) stocks={int(row.stocks)} "
+          f"event_sum={row.sum_net*100:+.3f}pp share_resid_sum={row.sum_net/res.net.sum()*100:+.1f}% event_mean={row.mean_net*100:+.3f}% "
+          f"event_med={row.med_net*100:+.3f}% win={row.win*100:.1f}% bench_mean={row.bench*100:+.3f}% excess_mean={row.exc*100:+.3f}%")
+pos_months=list(mg[mg.sum_net>0].month); neg_months=list(mg[mg.sum_net<=0].month)
+print(f"MONTH_SIGNS pos_months={pos_months} count={len(pos_months)} neg_months={neg_months} count={len(neg_months)} months_present={res.month.nunique()}")
+posm=res[res.month.isin(pos_months)].copy(); negm=res[res.month.isin(neg_months)].copy()
+summ("POS_MONTH_EVENTS",posm)
+summ("NEG_MONTH_EVENTS",negm)
+print(f"POSNEG_SPLIT pos_n={len(posm)} ({len(posm)/len(res)*100:.1f}%) pos_sum={posm.net.sum()*100:+.3f}pp pos_mean={posm.net.mean()*100:+.3f}% "
+      f"neg_n={len(negm)} ({len(negm)/len(res)*100:.1f}%) neg_sum={negm.net.sum()*100:+.3f}pp neg_mean={negm.net.mean()*100:+.3f}% "
+      f"resid_sum={res.net.sum()*100:+.3f}pp resid_mean={res.net.mean()*100:+.3f}% pos_sum_share_resid={posm.net.sum()/res.net.sum()*100:+.1f}% neg_sum_share_resid={negm.net.sum()/res.net.sum()*100:+.1f}%")
+# event-level sign split (supplementary, distinct from month sign)
+summ("POS_EVENT_NET_GT0",res[res.net>0])
+summ("NEG_EVENT_NET_LE0",res[res.net<=0])
+
+print("\n== 671 SINGLE-STOCK CONCENTRATION (resid210) ==")
+def stock_table(d,lab):
+    g=d.groupby(["i","sym"]).agg(n=("net","size"),sum_net=("net","sum"),mean_net=("net","mean"),
+                                 months=("month","nunique")).reset_index()
+    pos_sum=d.loc[d.net>0,"net"].sum(); tot=d.net.sum()
+    print(f"{lab} stocks={len(g)} events={len(d)} events_per_stock_mean={len(d)/len(g):.3f} max_events_one_stock={int(g.n.max())} "
+          f"stocks_n1={int((g.n==1).sum())} stocks_n2={int((g.n==2).sum())} stocks_n_ge3={int((g.n>=3).sum())} "
+          f"count_HHI={float(((g.n/len(d))**2).sum()):.4f} eff_stocks_by_count={1/float(((g.n/len(d))**2).sum()):.1f}")
+    by_sum=g.sort_values("sum_net",ascending=False)
+    for r,row in enumerate(by_sum.head(10).itertuples(),1):
+        print(f"{lab}_TOPSUM{r} sym={row.sym} n={int(row.n)} months={int(row.months)} sum_net={row.sum_net*100:+.3f}pp "
+              f"share_resid_sum={row.sum_net/tot*100:+.1f}% share_pos_event_sum={row.sum_net/pos_sum*100:+.1f}% mean_net={row.mean_net*100:+.3f}%")
+    for k in (1,3,5,10):
+        top=by_sum.head(k)
+        print(f"{lab}_TOP{k}_BYSUM stocks={k} n={int(top.n.sum())} ({top.n.sum()/len(d)*100:.1f}% events) sum_net={top.sum_net.sum()*100:+.3f}pp "
+              f"share_resid_sum={top.sum_net.sum()/tot*100:+.1f}% share_pos_event_sum={top.sum_net.sum()/pos_sum*100:+.1f}%")
+    by_cnt=g.sort_values(["n","sum_net"],ascending=False)
+    for r,row in enumerate(by_cnt.head(5).itertuples(),1):
+        print(f"{lab}_TOPCOUNT{r} sym={row.sym} n={int(row.n)} months={int(row.months)} sum_net={row.sum_net*100:+.3f}pp mean_net={row.mean_net*100:+.3f}%")
+    bot=g.sort_values("sum_net")
+    for r,row in enumerate(bot.head(5).itertuples(),1):
+        print(f"{lab}_BOTSUM{r} sym={row.sym} n={int(row.n)} sum_net={row.sum_net*100:+.3f}pp share_resid_sum={row.sum_net/tot*100:+.1f}% mean_net={row.mean_net*100:+.3f}%")
+    return g
+g=stock_table(res,"RESID")
+gp=stock_table(posm,"POSMONTH")
+gn=stock_table(negm,"NEGMONTH")
+# largest single events
+ev=res.sort_values("net",ascending=False)
+for r,row in enumerate(ev.head(5).itertuples(),1):
+    print(f"RESID_TOPEVENT{r} sym={row.sym} date={row.date} month={row.month} net={row.net*100:+.3f}% share_resid_sum={row.net/res.net.sum()*100:+.1f}%")
+for r,row in enumerate(ev.tail(5).iloc[::-1].itertuples(),1):
+    print(f"RESID_BOTEVENT{r} sym={row.sym} date={row.date} month={row.month} net={row.net*100:+.3f}% share_resid_sum={row.net/res.net.sum()*100:+.1f}%")
+# leave-out sensitivity (descriptive only): drop top-k stocks by sum / top-k events
+by_sum=g.sort_values("sum_net",ascending=False)
+for k in (1,3,5):
+    drop=set(by_sum.head(k).i); d=res[~res.i.isin(drop)]
+    print(f"LEAVEOUT_TOP{k}_STOCK_BYSUM dropped_syms={list(by_sum.head(k).sym)} n={len(d)} event_sum={d.net.sum()*100:+.3f}pp event_mean={d.net.mean()*100:+.3f}% weekly_t={tstat(d.groupby('wk').net.mean()):+.3f} weeks={d.wk.nunique()}")
+for k in (1,3,5,10):
+    d=res.drop(ev.head(k).index)
+    print(f"LEAVEOUT_TOP{k}_EVENT n={len(d)} event_sum={d.net.sum()*100:+.3f}pp event_mean={d.net.mean()*100:+.3f}% weekly_t={tstat(d.groupby('wk').net.mean()):+.3f} weeks={d.wk.nunique()}")
+# month leave-out: drop best remaining month
+best_month=mg.iloc[0].month; d=res[res.month!=best_month]
+print(f"LEAVEOUT_BEST_RESID_MONTH month={best_month} n={len(d)} event_sum={d.net.sum()*100:+.3f}pp event_mean={d.net.mean()*100:+.3f}% weekly_t={tstat(d.groupby('wk').net.mean()):+.3f} weeks={d.wk.nunique()}")
+# within pos-months: top stock share of pos-month sum
+print(f"POSMONTH_TOP1_SHARE top1_sum={gp.sort_values('sum_net',ascending=False).iloc[0].sum_net*100:+.3f}pp posmonth_sum={posm.net.sum()*100:+.3f}pp share={gp.sort_values('sum_net',ascending=False).iloc[0].sum_net/posm.net.sum()*100:+.1f}%")
+
+
+print("\n== 676 EX-TOP1 (resid210 minus sz002871 single event) ==")
+print(f"FUNNEL original_events=7923 dedup_interval_ge10=2502 y2025=358 ex_top5weeks=325 ex_top3months_resid210=210 ex_top1_event=209 trials_new_params=0")
+top1=res.loc[res.net.idxmax()]
+print(f"TOP1_EVENT sym={top1.sym} date={top1.date} month={top1.month} wk={top1.wk} net={top1.net*100:+.3f}% gross={top1.gross*100:+.3f}% bench={top1.bench*100:+.3f}% excess={top1.excess*100:+.3f}%")
+assert top1.sym=="sz002871" and abs(top1.net*100-68.401)<0.001
+ex=res.drop(top1.name).copy()
+assert len(ex)==209
+# anchor check vs 671
+print(f"ANCHOR671_CHECK resid210 n={len(res)} sum={res.net.sum()*100:+.3f}pp mean={res.net.mean()*100:+.3f}% top1={top1.sym} {top1.net*100:+.3f}% ex209 n={len(ex)} sum={ex.net.sum()*100:+.3f}pp mean={ex.net.mean()*100:+.3f}% weekly_t={tstat(ex.groupby('wk').net.mean()):+.3f} (671 ref resid210 sum=+63.118pp mean=+0.301%; top1 +68.401%; ex209 sum=-5.283pp mean=-0.025% weekly_t=+0.283)")
+summ("EX_TOP1_209",ex)
+summ("RESID210_REF",res)
+# monthly table ex-top1 (chronological + ranked sign)
+print("\n== 676 EX209 MONTH TABLE chronological (net@0.5%) ==")
+mgx=ex.groupby("month").agg(n=("net","size"),stocks=("i","nunique"),sum_net=("net","sum"),mean_net=("net","mean"),
+                            med_net=("net","median"),win=("net",lambda x:(x>0).mean()),
+                            bench=("bench","mean"),exc=("excess","mean"),weeks=("wk","nunique")).reset_index().sort_values("month")
+for row in mgx.itertuples():
+    print(f"EX_MONTH {row.month} sign={'POS' if row.sum_net>0 else 'NEG'} n={int(row.n)} ({row.n/len(ex)*100:.1f}% ex209) stocks={int(row.stocks)} weeks={int(row.weeks)} "
+          f"event_sum={row.sum_net*100:+.3f}pp event_mean={row.mean_net*100:+.3f}% event_med={row.med_net*100:+.3f}% win={row.win*100:.1f}% "
+          f"bench_mean={row.bench*100:+.3f}% excess_mean={row.exc*100:+.3f}% net@0.25%={(row.mean_net+0.0025)*100:+.3f}% net@1%={(row.mean_net-0.005)*100:+.3f}%")
+pos_mx=list(mgx[mgx.sum_net>0].month); neg_mx=list(mgx[mgx.sum_net<=0].month)
+print(f"EX_MONTH_SIGNS pos_months={pos_mx} count={len(pos_mx)}/9 neg_months={neg_mx} count={len(neg_mx)}/9")
+summ("EX_POS_MONTH_EVENTS_resigned",ex[ex.month.isin(pos_mx)])
+summ("EX_NEG_MONTH_EVENTS_resigned",ex[ex.month.isin(neg_mx)])
+print(f"EX_POSNEG_SPLIT pos_n={int(mgx[mgx.sum_net>0].n.sum())} pos_sum={mgx[mgx.sum_net>0].sum_net.sum()*100:+.3f}pp neg_n={int(mgx[mgx.sum_net<=0].n.sum())} neg_sum={mgx[mgx.sum_net<=0].sum_net.sum()*100:+.3f}pp ex_sum={ex.net.sum()*100:+.3f}pp")
+# original 671 pos/neg month membership, ex-top1 (2025-08 stays in original pos group)
+summ("EX_ORIG_POS_MONTH_EVENTS",ex[ex.month.isin(pos_months)])
+summ("EX_ORIG_NEG_MONTH_EVENTS",ex[ex.month.isin(neg_months)])
+# 2025-08 before/after
+summ("MONTH2025-08_BEFORE",res[res.month=="2025-08"])
+summ("MONTH2025-08_AFTER_EX_TOP1",ex[ex.month=="2025-08"])
+# weekly table ex
+print("\n== 676 EX209 WEEK TABLE (ISO week, net@0.5%) ==")
+wg=ex.groupby("wk").agg(n=("net","size"),mean_net=("net","mean"),sum_net=("net","sum"),bench=("bench","mean"),exc=("excess","mean")).reset_index().sort_values("wk")
+for row in wg.itertuples():
+    print(f"EX_WEEK {row.wk} n={int(row.n)} week_mean={row.mean_net*100:+.3f}% event_sum={row.sum_net*100:+.3f}pp bench_mean={row.bench*100:+.3f}% excess_mean={row.exc*100:+.3f}% sign={'POS' if row.mean_net>0 else 'NEG'}")
+wmx=wg.mean_net; emx=wg.exc
+print(f"EX_WEEKS weeks={len(wg)} pos_weeks={int((wmx>0).sum())}/{len(wg)} ({(wmx>0).mean()*100:.1f}%) week_equal_mean={wmx.mean()*100:+.3f}% week_med={wmx.median()*100:+.3f}% weekly_t={tstat(wmx):+.3f} "
+      f"pos_weekmean_sum={wmx[wmx>0].sum()*100:+.3f}pp neg_weekmean_sum={wmx[wmx<=0].sum()*100:+.3f}pp weekmean_sum={wmx.sum()*100:+.3f}pp "
+      f"excess_week_equal={emx.mean()*100:+.3f}% pos_excess_weeks={int((emx>0).sum())}/{len(wg)} weekly_t_excess={tstat(emx):+.3f}")
+# compare weeks before
+wgr=res.groupby("wk").net.mean()
+print(f"RESID210_WEEKS weeks={len(wgr)} pos_weeks={int((wgr>0).sum())}/{len(wgr)} week_equal_mean={wgr.mean()*100:+.3f}% weekly_t={tstat(wgr):+.3f}")
+# halves / quarters (calendar, descriptive)
+ex["half"]=np.where(ex.month<="2025-06","2025H1","2025H2")
+summ("EX_2025H1_months_le06",ex[ex.half=="2025H1"])
+summ("EX_2025H2_months_ge07",ex[ex.half=="2025H2"])
+for q,ms in [("Q1",["2025-01","2025-03"]),("Q2",["2025-06"]),("Q3",["2025-07","2025-08","2025-09"]),("Q4",["2025-10","2025-11","2025-12"])]:
+    summ(f"EX_{q}_residmonths",ex[ex.month.isin(ms)])
+# event sign + stock breadth ex
+summ("EX_POS_EVENT_NET_GT0",ex[ex.net>0])
+summ("EX_NEG_EVENT_NET_LE0",ex[ex.net<=0])
+gx=stock_table(ex,"EX209")
+evx=ex.sort_values("net",ascending=False)
+for r,row in enumerate(evx.head(5).itertuples(),1):
+    print(f"EX_TOPEVENT{r} sym={row.sym} date={row.date} month={row.month} net={row.net*100:+.3f}%")
+for r,row in enumerate(evx.tail(5).iloc[::-1].itertuples(),1):
+    print(f"EX_BOTEVENT{r} sym={row.sym} date={row.date} month={row.month} net={row.net*100:+.3f}%")
+# further leave-out from ex209 (descriptive robustness of any positive body)
+for k in (1,3,5,10):
+    d=ex.drop(evx.head(k).index)
+    print(f"EX_LEAVEOUT_NEXT_TOP{k}_EVENT n={len(d)} event_sum={d.net.sum()*100:+.3f}pp event_mean={d.net.mean()*100:+.3f}% weekly_t={tstat(d.groupby('wk').net.mean()):+.3f} weeks={d.wk.nunique()} pos_weeks={int((d.groupby('wk').net.mean()>0).sum())}/{d.wk.nunique()}")
+# excess breadth
+print(f"EX_EXCESS excess_event_mean={ex.excess.mean()*100:+.3f}% excess_med={ex.excess.median()*100:+.3f}% excess_pos_share={(ex.excess>0).mean()*100:.1f}% bench_mean={ex.bench.mean()*100:+.3f}% bench_med={ex.bench.median()*100:+.3f}%")
+print(f"EX_MONTH_EXCESS_POS months_excess_pos={list(mgx[mgx.exc>0].month)} count={int((mgx.exc>0).sum())}/9")
+# positive-body judgement inputs (all descriptive, no threshold rule invented: report signs jointly)
+print(f"POSITIVE_BODY_INPUTS event_mean@0.5%={ex.net.mean()*100:+.3f}% event_mean@0.25%={(ex.gross.mean()-0.0025)*100:+.3f}% event_mean@1%={(ex.gross.mean()-0.01)*100:+.3f}% "
+      f"event_med={ex.net.median()*100:+.3f}% win={(ex.net>0).mean()*100:.1f}% week_equal_mean={wmx.mean()*100:+.3f}% pos_weeks={int((wmx>0).sum())}/{len(wg)} weekly_t={tstat(wmx):+.3f} "
+      f"excess_mean={ex.excess.mean()*100:+.3f}% weekly_t_excess={tstat(emx):+.3f} pos_months_resigned={len(pos_mx)}/9 pos_month_events={int(mgx[mgx.sum_net>0].n.sum())}/{len(ex)} "
+      f"day_equal_mean={ex.groupby('date').net.mean().mean()*100:+.3f}% day_t={tstat(ex.groupby('date').net.mean()):+.3f}")
+
+print("\n== 671 BACKGROUND POOLED/SEGMENTS (interval>=10, un-deleted) ==")
+summ("ALL",sub)
+for lab,m in [("SEG2021-23",(sub.year>=2021)&(sub.year<=2023)),("SEG2024-26",sub.year>=2024),("SEG2018-20",sub.year<=2020)]:
+    summ(lab,sub[m])
+_,nw,wm=wk_t(sub.date,sub.net.values); nav=np.cumprod(1+wm); peak=np.maximum.accumulate(nav)
+print(f"WEEKMEAN_PSEUDO ALL weeks={nw} compounded_weekmean_terminal={nav[-1]:.4f}x max_dd={(nav/peak-1).min()*100:+.2f}% (descriptive only, overlapping, not executable NAV)")
+print("\nTRIALS 676: 0 new parameters/filters; ex-top1 is the single pre-specified deletion of 671 top event sz002871; monthly/weekly/excess splits descriptive only, not selection rules")
+print("TRIALS 671 (inherited): 0 new parameters/filters; construction/dedup/top5-week/top3-month deletion pre-specified by 641/651/656/661/666; pos/neg month sign, stock aggregation and leave-out are descriptive splits of same 210 events, not selection rules")
+print("NOTE descriptive only; month sign by event-net sum within residual (post-hoc); share of resid sum inflated because resid sum is small (+63.118pp) vs gross pos/neg sums, judge with absolute pp; weekly t no HAC/multiple-testing correction, overlapping 10d holds; bench excess approx 635 caliber (lvl t->t+10, ignores exit deferral); no同期随机 control constructed (未核实); survivorship/delisted as inherited 9y panel (未核实). Paper only, no rule/candidate claimed.")
+print("DONE")
+
+
+# ---- 681: ex-top1 209 excess weekly distribution/concentration (676 caliber), descriptive only, 0 new parameters ----
+# Week excess = ISO-week mean of event excess (net@0.5% - bench, 635 approx caliber inherited).
+# No threshold/bin/filter invented: sign split, quantiles, ranked cumulative shares, leave-out worst/best weeks.
+print("\n== 681 EX209 EXCESS WEEKLY DISTRIBUTION (ISO week mean excess, net@0.5%-bench) ==")
+print(f"FUNNEL681 original_events=7923 dedup_interval_ge10=2502 y2025=358 ex_top5weeks=325 ex_top3months_resid210=210 ex_top1_event=209 weeks=30 trials_new_params=0")
+wg681=(ex.groupby("wk").agg(n=("net","size"),stocks=("i","nunique"),entry_days=("date","nunique"),
+        first_date=("date","min"),last_date=("date","max"),
+        mean_net=("net","mean"),bench=("bench","mean"),exc=("excess","mean"),
+        exc_sum=("excess","sum"),exc_med=("excess","median"),
+        exc_pos=("excess",lambda x:(x>0).mean()))
+       .reset_index().sort_values("wk").reset_index(drop=True))
+assert len(wg681)==30 and int(wg681.n.sum())==209 and int((wg681.exc>0).sum())==9
+for row in wg681.itertuples():
+    print(f"EXCESS_WEEK {row.wk} {row.first_date}..{row.last_date} n={int(row.n)} stocks={int(row.stocks)} entry_days={int(row.entry_days)} "
+          f"week_net={row.mean_net*100:+.3f}% bench={row.bench*100:+.3f}% week_excess={row.exc*100:+.3f}% exc_event_sum={row.exc_sum*100:+.3f}pp "
+          f"exc_med={row.exc_med*100:+.3f}% exc_pos_share={row.exc_pos*100:.1f}% sign={'POS' if row.exc>0 else 'NEG'}")
+e681=wg681.exc.values
+pos681=wg681[wg681.exc>0].copy(); neg681=wg681[wg681.exc<=0].copy()
+pos_sum681=float(pos681.exc.sum()); neg_sum681=float(neg681.exc.sum()); tot681=float(wg681.exc.sum()); abs681=float(wg681.exc.abs().sum())
+qs681={q:float(np.quantile(e681,q)) for q in (0.0,0.1,0.25,0.5,0.75,0.9,1.0)}
+print(f"EXCESS_DIST weeks=30 pos_weeks={len(pos681)}/30 ({len(pos681)/30*100:.1f}%) neg_weeks={len(neg681)}/30 ({len(neg681)/30*100:.1f}%) "
+      f"week_equal_mean={e681.mean()*100:+.3f}% week_sd={e681.std(ddof=1)*100:.3f}% weekly_t={tstat(e681):+.3f} "
+      f"min={qs681[0.0]*100:+.3f}% p10={qs681[0.1]*100:+.3f}% p25={qs681[0.25]*100:+.3f}% med={qs681[0.5]*100:+.3f}% "
+      f"p75={qs681[0.75]*100:+.3f}% p90={qs681[0.9]*100:+.3f}% max={qs681[1.0]*100:+.3f}% "
+      f"pos_week_excess_sum={pos_sum681*100:+.3f}pp neg_week_excess_sum={neg_sum681*100:+.3f}pp total_week_excess_sum={tot681*100:+.3f}pp "
+      f"abs_week_excess_sum={abs681*100:.3f}pp pos_share_abs={pos_sum681/abs681*100:.1f}% neg_share_abs={abs(neg_sum681)/abs681*100:.1f}% "
+      f"pos_week_mean={pos681.exc.mean()*100:+.3f}% pos_week_med={pos681.exc.median()*100:+.3f}% "
+      f"neg_week_mean={neg681.exc.mean()*100:+.3f}% neg_week_med={neg681.exc.median()*100:+.3f}%")
+print(f"EXCESS_EVENT_VS_WEEK event_excess_mean={ex.excess.mean()*100:+.3f}% event_excess_med={ex.excess.median()*100:+.3f}% "
+      f"event_excess_pos={int((ex.excess>0).sum())}/{len(ex)} ({(ex.excess>0).mean()*100:.1f}%) event_excess_sum={ex.excess.sum()*100:+.3f}pp "
+      f"week_equal_excess={e681.mean()*100:+.3f}% bench_event_mean={ex.bench.mean()*100:+.3f}% net_event_mean@0.5%={ex.net.mean()*100:+.3f}%")
+# events inside pos/neg excess weeks
+for lab681,d681 in [("POS_EXCESS_WEEKS_EVENTS",ex[ex.wk.isin(pos681.wk)]),("NEG_EXCESS_WEEKS_EVENTS",ex[ex.wk.isin(neg681.wk)])]:
+    print(f"{lab681} weeks={d681.wk.nunique()} n={len(d681)} ({len(d681)/len(ex)*100:.1f}% events) stocks={d681.i.nunique()} entry_days={d681.date.nunique()} "
+          f"event_net_mean={d681.net.mean()*100:+.3f}% bench_mean={d681.bench.mean()*100:+.3f}% excess_mean={d681.excess.mean()*100:+.3f}% "
+          f"excess_med={d681.excess.median()*100:+.3f}% excess_pos_share={(d681.excess>0).mean()*100:.1f}% excess_sum={d681.excess.sum()*100:+.3f}pp win_net={(d681.net>0).mean()*100:.1f}%")
+# ranked concentration: largest positive weeks / most negative weeks, cumulative shares
+rank_pos681=pos681.sort_values("exc",ascending=False).reset_index(drop=True)
+rank_neg681=neg681.sort_values("exc").reset_index(drop=True)
+cum=0.0
+for r681,row in enumerate(rank_pos681.itertuples(),1):
+    cum+=float(row.exc)
+    print(f"POS_EXCESS_RANK{r681} {row.wk} n={int(row.n)} week_excess={row.exc*100:+.3f}% share_pos_sum={row.exc/pos_sum681*100:.1f}% cum_share_pos_sum={cum/pos_sum681*100:.1f}% cum_share_abs={cum/abs681*100:.1f}% week_net={row.mean_net*100:+.3f}% bench={row.bench*100:+.3f}%")
+cum=0.0
+for r681,row in enumerate(rank_neg681.itertuples(),1):
+    cum+=abs(float(row.exc))
+    print(f"NEG_EXCESS_RANK{r681} {row.wk} n={int(row.n)} week_excess={row.exc*100:+.3f}% share_neg_abs={abs(row.exc)/abs(neg_sum681)*100:.1f}% cum_share_neg_abs={cum/abs(neg_sum681)*100:.1f}% cum_share_abs={cum/abs681*100:.1f}% week_net={row.mean_net*100:+.3f}% bench={row.bench*100:+.3f}%")
+for k681 in (1,2,3,5,9):
+    top681=rank_pos681.head(k681)
+    print(f"POS_TOP{k681}_CONC weeks={list(top681.wk)} n={int(top681.n.sum())} excess_sum={top681.exc.sum()*100:+.3f}pp share_pos_sum={top681.exc.sum()/pos_sum681*100:.1f}% share_abs={top681.exc.sum()/abs681*100:.1f}%")
+for k681 in (1,2,3,5,10,15,21):
+    bot681=rank_neg681.head(k681)
+    print(f"NEG_BOT{k681}_CONC weeks={list(bot681.wk)} n={int(bot681.n.sum())} excess_sum={bot681.exc.sum()*100:+.3f}pp share_neg_abs={abs(bot681.exc.sum())/abs(neg_sum681)*100:.1f}% share_abs={abs(bot681.exc.sum())/abs681*100:.1f}%")
+# HHI-style concentration of absolute week excess (descriptive)
+shares681=np.abs(e681)/abs681
+print(f"EXCESS_ABS_HHI hhi={float((shares681**2).sum()):.4f} eff_weeks_by_abs={1/float((shares681**2).sum()):.1f}/30 "
+      f"pos_hhi_within_pos={float(((pos681.exc/pos_sum681)**2).sum()):.4f} eff_pos_weeks={1/float(((pos681.exc/pos_sum681)**2).sum()):.1f}/{len(pos681)} "
+      f"neg_hhi_within_neg={float(((neg681.exc.abs()/abs(neg_sum681))**2).sum()):.4f} eff_neg_weeks={1/float(((neg681.exc.abs()/abs(neg_sum681))**2).sum()):.1f}/{len(neg681)}")
+# leave-out worst/best weeks: does negative excess survive removing few worst weeks?
+for k681 in (1,2,3,5,10):
+    drop681=set(rank_neg681.head(k681).wk); rest681=wg681[~wg681.wk.isin(drop681)]
+    print(f"LEAVEOUT_WORST{k681}_EXCESS_WEEKS dropped={sorted(drop681)} weeks_left={len(rest681)} pos_weeks={int((rest681.exc>0).sum())}/{len(rest681)} "
+          f"week_equal_excess={rest681.exc.mean()*100:+.3f}% week_med={rest681.exc.median()*100:+.3f}% weekly_t={tstat(rest681.exc):+.3f} total_week_excess_sum={rest681.exc.sum()*100:+.3f}pp")
+for k681 in (1,2,3,5):
+    drop681=set(rank_pos681.head(k681).wk); rest681=wg681[~wg681.wk.isin(drop681)]
+    print(f"LEAVEOUT_BEST{k681}_EXCESS_WEEKS dropped={sorted(drop681)} weeks_left={len(rest681)} pos_weeks={int((rest681.exc>0).sum())}/{len(rest681)} "
+          f"week_equal_excess={rest681.exc.mean()*100:+.3f}% week_med={rest681.exc.median()*100:+.3f}% weekly_t={tstat(rest681.exc):+.3f} total_week_excess_sum={rest681.exc.sum()*100:+.3f}pp")
+# cross-tab net sign vs excess sign by week
+for netlab681,netmask681 in [("NET_POS",wg681.mean_net>0),("NET_NEG",wg681.mean_net<=0)]:
+    for exclab681,excmask681 in [("EXC_POS",wg681.exc>0),("EXC_NEG",wg681.exc<=0)]:
+        cell681=wg681[netmask681&excmask681]
+        print(f"CROSSTAB {netlab681}_{exclab681} weeks={len(cell681)}/30 n={int(cell681.n.sum()) if len(cell681) else 0} weeks_list={list(cell681.wk)} "
+              f"mean_week_net={cell681.mean_net.mean()*100:+.3f}% mean_bench={cell681.bench.mean()*100:+.3f}% mean_week_excess={cell681.exc.mean()*100:+.3f}%" if len(cell681) else f"CROSSTAB {netlab681}_{exclab681} weeks=0/30 n=0")
+# chronological breadth: first/second half of the 30 weeks, sign runs, transitions
+for lab681,part681 in [("FIRST15_WEEKS",wg681.head(15)),("LAST15_WEEKS",wg681.tail(15))]:
+    print(f"{lab681} {part681.wk.iloc[0]}..{part681.wk.iloc[-1]} n={int(part681.n.sum())} pos_excess_weeks={int((part681.exc>0).sum())}/{len(part681)} "
+          f"week_equal_excess={part681.exc.mean()*100:+.3f}% week_med={part681.exc.median()*100:+.3f}% weekly_t={tstat(part681.exc):+.3f} excess_sum={part681.exc.sum()*100:+.3f}pp")
+signs681=[1 if v>0 else -1 for v in e681]
+runs681=[]; cur681=signs681[0]; ln681=1
+for s681 in signs681[1:]:
+    if s681==cur681: ln681+=1
+    else: runs681.append((cur681,ln681)); cur681=s681; ln681=1
+runs681.append((cur681,ln681))
+print(f"EXCESS_SIGN_RUNS chronological={[('POS' if s>0 else 'NEG',l) for s,l in runs681]} transitions={len(runs681)-1} "
+      f"longest_pos_run={max([l for s,l in runs681 if s>0],default=0)} longest_neg_run={max([l for s,l in runs681 if s<0],default=0)}")
+# months represented among pos/neg excess-week events (event month, weeks may span months)
+for lab681,d681 in [("POS_WEEK_EVENT_MONTHS",ex[ex.wk.isin(pos681.wk)]),("NEG_WEEK_EVENT_MONTHS",ex[ex.wk.isin(neg681.wk)])]:
+    mm681=d681.groupby("month").size()
+    print(f"{lab681} months={list(mm681.index)} count={len(mm681)}/9 n_by_month={ {k:int(v) for k,v in mm681.items()} }")
+# halves by entry month (676 definition) excess weeks
+for lab681,d681 in [("H1_MONTHS_LE06",ex[ex.month<='2025-06']),("H2_MONTHS_GE07",ex[ex.month>='2025-07'])]:
+    w681=d681.groupby("wk").excess.mean()
+    print(f"EXCESS_{lab681} n={len(d681)} weeks={len(w681)} pos_excess_weeks={int((w681>0).sum())}/{len(w681)} week_equal_excess={w681.mean()*100:+.3f}% weekly_t={tstat(w681):+.3f} event_excess_mean={d681.excess.mean()*100:+.3f}%")
+print(f"BREADTH_INPUTS pos_excess_weeks={len(pos681)}/30 neg_excess_weeks={len(neg681)}/30 week_equal_excess={e681.mean()*100:+.3f}% week_med_excess={qs681[0.5]*100:+.3f}% "
+      f"p25={qs681[0.25]*100:+.3f}% p75={qs681[0.75]*100:+.3f}% neg_sum={neg_sum681*100:+.3f}pp pos_sum={pos_sum681*100:+.3f}pp "
+      f"worst1_share_neg_abs={abs(rank_neg681.iloc[0].exc)/abs(neg_sum681)*100:.1f}% worst3_share_neg_abs={abs(rank_neg681.head(3).exc.sum())/abs(neg_sum681)*100:.1f}% "
+      f"worst5_share_neg_abs={abs(rank_neg681.head(5).exc.sum())/abs(neg_sum681)*100:.1f}% best1_share_pos={rank_pos681.iloc[0].exc/pos_sum681*100:.1f}% "
+      f"best3_share_pos={rank_pos681.head(3).exc.sum()/pos_sum681*100:.1f}% eff_neg_weeks={1/float(((neg681.exc.abs()/abs(neg_sum681))**2).sum()):.1f}/{len(neg681)} "
+      f"eff_pos_weeks={1/float(((pos681.exc/pos_sum681)**2).sum()):.1f}/{len(pos681)}")
+print("TRIALS 681: 0 new parameters/filters/thresholds; week-excess sign/quantiles/ranked shares/leave-out are descriptive splits of same 209 events/30 weeks inherited from 676, not selection rules")
+print("NOTE681 descriptive only; bench excess approx 635 caliber (lvl t->t+10, ignores exit deferral); weekly t no HAC/multiple-testing correction, overlapping 10d holds; week sign post-hoc; no同期随机 control constructed (未核实); survivorship/delisted as inherited 9y panel (未核实). Paper only, no rule/candidate claimed.")
+print("DONE681")
