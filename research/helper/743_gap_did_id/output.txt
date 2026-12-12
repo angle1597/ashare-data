@@ -1,0 +1,42 @@
+== 743 DID RESIDUAL IDENTITY COMPOSITION (net@0.5%, deep<=-5%, descriptive only) ==
+SOURCE738 helper-1427/738_gap_day_effect output.txt CELL738/PAIRED738/DID738
+ANCHOR743 new16=-12.013% new17=-16.988% plat16=-12.264% plat17=-13.202% gap16=+0.251pp gap17=-3.786pp did=-4.036pp residual_share_of_new_deepening=81.1% assert OK (738)
+IDENTITY743 new_cells trades=4 distinct_identities=3 (sh603801 x2, sz002452, sh603429); 04-17 new: repeat 1/3 trades, new identities 2/3 trades
+-- per-trade residual contribution: excess vs counterfactual expected = new16 + plat_day_shift --
+COUNTERFACT743 expected_0417_new_if_only_plat_day_shift=-12.952% (=new16 -12.013% + plat_shift -0.939pp); mean_excess=-4.036pp = DiD residual
+TRADE743 sh603801 REPEAT(also sole 04-16 new) net=-19.243% excess_vs_expected=-6.291pp contrib_to_residual(excess/3)=-2.097pp share_of_residual=52.0% excess_vs_plat17mean=-6.041pp excess_vs_plat17med=-7.356pp
+TRADE743 sz002452 NEW_IDENTITY net=-16.582% excess_vs_expected=-3.630pp contrib_to_residual(excess/3)=-1.210pp share_of_residual=30.0% excess_vs_plat17mean=-3.380pp excess_vs_plat17med=-4.695pp
+TRADE743 sh603429 NEW_IDENTITY net=-15.139% excess_vs_expected=-2.187pp contrib_to_residual(excess/3)=-0.729pp share_of_residual=18.1% excess_vs_plat17mean=-1.937pp excess_vs_plat17med=-3.252pp
+SUM743 contributions sum=-4.036pp = did -4.036pp assert OK
+-- grouped: repeat vs new identities (weighted) --
+GROUP743 REPEAT sh603801 n=1 weight=33.3% mean=-19.243% med=-19.243% excess_vs_expected=-6.291pp weighted_contrib=-2.097pp share_of_residual=52.0% subgroup_pseudo_did=-6.291pp gap17_vs_plat17=-6.041pp
+GROUP743 NEW_IDENTITIES sz002452+sh603429 n=2 weight=66.7% mean=-15.861% med=-15.861% excess_vs_expected=-2.909pp weighted_contrib=-1.939pp share_of_residual=48.0% subgroup_pseudo_did=-2.909pp gap17_vs_plat17=-2.658pp
+GROUP743 check weighted: 1/3*-6.291 + 2/3*-2.909 = -4.036pp
+GROUP743 contrib_per_trade repeat=-2.097pp vs new_identity_avg=-0.970pp ratio=2.16x; repeat_excess_vs_newid_mean_excess ratio=2.16x
+-- leave-one-out / subgroup-only DiD (same gap16, plat shift) --
+LOO743 drop_sh603801 remaining_n=2 mean=-15.861% gap17=-2.658pp did=-2.909pp did_change_vs_full=+1.127pp
+LOO743 drop_sz002452 remaining_n=2 mean=-17.191% gap17=-3.989pp did=-4.239pp did_change_vs_full=-0.203pp
+LOO743 drop_sh603429 remaining_n=2 mean=-17.913% gap17=-4.710pp did=-4.961pp did_change_vs_full=-0.925pp
+SUBONLY743 only_repeat n=1 mean=-19.243% gap17=-6.041pp did=-6.291pp
+SUBONLY743 only_new_identities n=2 mean=-15.861% gap17=-2.658pp did=-2.909pp
+-- within-day gap17 decomposition (for cross-check; DiD = gap17 - gap16) --
+GAP17743 sh603801 REPEAT(also sole 04-16 new) excess_vs_plat17mean=-6.041pp contrib_to_gap17=-2.014pp share_of_gap17=53.2%
+GAP17743 sz002452 NEW_IDENTITY excess_vs_plat17mean=-3.380pp contrib_to_gap17=-1.127pp share_of_gap17=29.8%
+GAP17743 sh603429 NEW_IDENTITY excess_vs_plat17mean=-1.937pp contrib_to_gap17=-0.646pp share_of_gap17=17.1%
+GAP17743 sum_contrib=-3.786pp = gap17 -3.786pp; did = gap17 - gap16 = -3.786 - (+0.251) = -4.036pp (gap16 rests solely on repeat sh603801)
+-- depth vs 04-17 platform distribution --
+PLAT17DIST743 plat17 mean=-13.202% med=-11.887% min=-19.284%(sh603086) max=-9.751%(sh603599); new17 all 3 deeper than plat mean and median; only repeat sh603801 -19.243% near plat deepest -19.284% (diff +0.041pp shallower); new identities -16.582%/-15.139% shallower than plat deepest by +2.702pp/+4.145pp
+-- sensitivity: alternative day-shift benchmark = continuing platform paired shift (738 PAIRED) --
+PAIREDBENCH743 plat_continuing_paired_shift=-4.906pp (sh603086 -7.925pp, sh603599 -1.888pp) vs plat_cell_mean_shift=-0.939pp (diluted by entrants/exits, 738); expected_new17_under_paired_shift=-16.919% actual=-16.988% mean_excess=-0.069pp
+PAIREDBENCH743 sh603801 REPEAT(also sole 04-16 new) excess_vs_paired_expected=-2.323pp contrib=-0.774pp
+PAIREDBENCH743 sz002452 NEW_IDENTITY excess_vs_paired_expected=+0.337pp contrib=+0.112pp
+PAIREDBENCH743 sh603429 NEW_IDENTITY excess_vs_paired_expected=+1.780pp contrib=+0.594pp
+PAIREDBENCH743 repeat_contrib=-0.774pp new_identities_weighted_contrib=+0.706pp sum=-0.069pp; repeat own paired change=-7.230pp vs plat paired mean -4.906pp diff=-2.323pp
+-- cost sensitivity (uniform shift, excess/contributions invariant) --
+COST743 cost=0.25% new17_mean=-16.738% expected=-12.702% did=-4.036pp repeat_contrib=-2.097pp newid_contrib=-1.939pp (invariant)
+COST743 cost=0.50% new17_mean=-16.988% expected=-12.952% did=-4.036pp repeat_contrib=-2.097pp newid_contrib=-1.939pp (invariant)
+COST743 cost=1.00% new17_mean=-17.488% expected=-13.452% did=-4.036pp repeat_contrib=-2.097pp newid_contrib=-1.939pp (invariant)
+FUNNEL743 frozen deep12 (738): 2x2 cells n=1/3/3/4; this item uses new cells 1+3 trades, 3 distinct identities; 0 panel rerun
+TRIALS743 1 descriptive identity decomposition of 738 DiD residual, 0 new params fitted, 0 filters derived, no param scan
+NOTE743 repeat sh603801 is itself the sole 04-16 new baseline, so its residual = own deepening beyond plat shift (paired, identified); new identities have no 04-16 observation, so their residual mixes identity level vs sh603801-04-16 with any day interaction (not separable, unverified); adjacent-day holding overlap 9/10d not independent; window-first-seen only, out-of-window history unverified; survivorship/delisted unverified. Descriptive only, no filter, no candidate, paper only.
+DONE743
