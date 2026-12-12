@@ -708,8 +708,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 565. 12-13的124执行前材料就绪核验：清单/模板/记录器版本冻结清单，失败写原因不改规则。交付 research/helper/565_124_materials/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:57 材料5/5齐备（522/550/555/559/562探针200），124可于12-13按清单执行，真实层三缺口未核实不改规则（565_124_materials）。
 
 ### N 节（自续写 2026-12-12 09:57，561–565 已交，无过线，续写 566–570；不扫新参数）
-566. 索引增量更新七：549/556–565结论并入research/helper/00_index.md（561明示缺口），正式过线复核。交付 research/helper/566_index_update7/（report.md含P2固定表+run.py+output.txt）。
-567. 单票成本交叉点敏感：563的0.61%交叉点在种子数/成本口径（单边vs往返）下稳健性，只描述。交付 research/helper/567_single_cost_cross/（report.md含P2固定表+run.py+output.txt）。
-568. EXACT影子记账模板：562建议的preclose229影子台账字段模板（与442并行、独立满50、互不混用），只建模板不启动判定。交付 research/helper/568_exact_shadow_template/（report.md含P2固定表+run.py+output.txt）。
-569. 549数据落地复查三：12-10/11日线或12月公告落地则真复跑，未落地更新缺失证据（与549合并判定）。交付 research/helper/569_data_landed_recheck3/（report.md含P2固定表+run.py+output.txt）。
-570. 本批汇总：561–569逐项一行，分证伪/观察/过线，给12-13/12-14触发项清单。交付 research/helper/570_batch_summary_3/（report.md含P2固定表+run.py+output.txt）。
+566. 索引增量更新七：549/556–565结论并入research/helper/00_index.md（561明示缺口），正式过线复核。交付 research/helper/566_index_update7/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 10:02 索引541→552条（549/556–565共11条、旧条目零改动），正式过线复核仍0（566_index_update7）。
+567. 单票成本交叉点敏感：563的0.61%交叉点在种子数/成本口径（单边vs往返）下稳健性，只描述。交付 research/helper/567_single_cost_cross/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 10:02 0.61%交叉点嵌套种子稳（0.6127%→0.6022%）但独立50种子块散布0.4478–0.7362%、为往返合计折单边约0.30%，不过线（567_single_cost_cross）。
+568. EXACT影子记账模板：562建议的preclose229影子台账字段模板（与442并行、独立满50、互不混用），只建模板不启动判定。交付 research/helper/568_exact_shadow_template/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 10:02 preclose229影子台账42字段模板就绪NOT_STARTED，独立满50线写死与442/92防混账，启动须另立预注册（568_exact_shadow_template）。
+569. 549数据落地复查三：12-10/11日线或12月公告落地则真复跑，未落地更新缺失证据（与549合并判定）。交付 research/helper/569_data_landed_recheck3/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 10:02 数据仍未落地（面板止2026-12-08、daily_bs止12-09、公告止11-30，新增0天），与549合并判定不重跑不凑数（569_data_landed_recheck3）。
+570. 本批汇总：561–569逐项一行，分证伪/观察/过线，给12-13/12-14触发项清单。交付 research/helper/570_batch_summary_3/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 10:02 561–569证伪0/观察9/过线0，12-13跑124、12-14纸面台账与竞价快照只记录（570_batch_summary_3）。
+
+### O 节（自续写 2026-12-12 10:02，566–570 已交、无过线，按最接近达标优先续写 571–575；不扫新参数、不做索引/汇总空转）
+571. 冷门池持有期邻域描述：固定其余规则，持5/8/10/12/15日全列终值/回撤/周t/三档成本，不选最优、附多重比较折扣。交付 research/helper/571_cold_hold_nbhd/（report.md含P2固定表+run.py+output.txt）。
+572. W4口径差历史事件对照：adj220与preclose229两信号集事件净均值/胜率/周t差（多出的9笔单列），只描述不改442判别口径。交付 research/helper/572_w4_caliber_events/（report.md含P2固定表+run.py+output.txt）。
+573. 冷门与W4同日重叠与固定50/50组合：信号日重叠率、逐日收益相关、固定权重组合终值/回撤/周t，不优化权重。交付 research/helper/573_cold_w4_overlap/（report.md含P2固定表+run.py+output.txt）。
+574. 单票与八槽同种子配对差：558/563同抽样路径下终值差分布与单票胜率，只描述不推荐单票。交付 research/helper/574_single_vs_basket_paired/（report.md含P2固定表+run.py+output.txt）。
+575. 冷门池入场时点对照：次日开盘（基线）vs次日收盘买入同持有期，终值/回撤/周t/三档成本，不选最优。交付 research/helper/575_cold_entry_timing/（report.md含P2固定表+run.py+output.txt）。
