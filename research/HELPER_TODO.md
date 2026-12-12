@@ -1326,10 +1326,10 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1036. W4主线 剔除最好3只/最好5%交易后的终值（依赖度）；交付 research/helper/1036_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 21:33 W4依赖度极高:记账剔最好3笔终值3.4146→1.8950、剔最好8笔(5%)→1.0204其余150笔合计约零,种子间高度重叠,只描述无过线（1036_w4-remove-best-dependence）。
 1037. 纸面跟踪：每日09:32信号表与次日可成交性核对脚本；交付 research/helper/1037_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 21:33 09:32信号表+次日可成交性核对脚本交付示范跑通(S=2026-12-10冷门候选3门开/W4入带2/恐慌未触发),竞价字段留空未核实,无过线（1037_paper-signal-table-checker）。
 1038. 纸面跟踪：近20个交易日信号的T+1实际成交模拟与偏差统计；交付 research/helper/1038_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 21:33 近20日信号T+1模拟:恐慌触发6日成交18只、W4窄带确认率0.0225、冷门门开5/20日受门压制,样本大半未核实只描述,无过线（1038_paper-last20-t1-fill-sim）。
-1039. K1重跑：10日+50%事件随机命中率，解释0.221% vs 0.217%差异；交付 research/helper/1039_*/（report.md+run.py+output.txt，按P2固定表）
-1040. K2重跑：主板等权2021-01~2026-11终值1.41–1.44倍，含退市；交付 research/helper/1040_*/（report.md+run.py+output.txt，按P2固定表）
-1041. 退市股处理审计：抽10只退市股核对末日价与退市整理期成交；交付 research/helper/1041_*/（report.md+run.py+output.txt，按P2固定表）
-1042. ST剔除审计：真实ST时点vs当前ST标签差异对终值影响；交付 research/helper/1042_*/（report.md+run.py+output.txt，按P2固定表）
+1039. K1重跑：10日+50%事件随机命中率，解释0.221% vs 0.217%差异；交付 research/helper/1039_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 21:39 K1重跑主口径1519/687993=0.2208%,0.217→0.221差几乎全由宇宙扩大+223只解释(+0.0051pp),差值不显著t=0.19,无过线（1039_k1-10d50-random-hitrate）。
+1040. K2重跑：主板等权2021-01~2026-11终值1.41–1.44倍，含退市；交付 research/helper/1040_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 21:39 K2的1.41-1.44只在剔消失股幸存者口径复现(1.4301),含退市基准1.3462,差主要来自退市口径,原K2宇宙未核实,无过线（1040_k2-equalweight-rerun）。
+1041. 退市股处理审计：抽10只退市股核对末日价与退市整理期成交；交付 research/helper/1041_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 21:39 疑似退市178只崩跌大部在面板内(末日价中位0.43元/r60中位-58%),整理期成交不以成交行呈现未核实,等权乐观偏差上界1.3572→1.2832、冷门影响约0（1041_delisted-audit）。
+1042. ST剔除审计：真实ST时点vs当前ST标签差异对终值影响；交付 research/helper/1042_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 21:39 当前ST标签回溯使冷门终值1.9978→1.8653(低估非虚增,删戴帽前右尾),等权差仅+0.0026,含未来信息仅作审计不可选股,无过线（1042_st-pit-vs-current-audit）。
 1043. 市场环境分段：牛/熊/震荡三段下各主线表现；交付 research/helper/1043_*/（report.md+run.py+output.txt，按P2固定表）
 1044. 行业集中度：各主线持仓行业分布与单行业最大占比；交付 research/helper/1044_*/（report.md+run.py+output.txt，按P2固定表）
 1045. 换手与成本敏感：年换手率与0.25/0.5/1%成本下盈亏平衡点；交付 research/helper/1045_*/（report.md+run.py+output.txt，按P2固定表）
