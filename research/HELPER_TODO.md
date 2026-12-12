@@ -1587,8 +1587,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1236. SUMMARY补1227–1231：五项结论补入SUMMARY总表并核溯源，正式过线无明说无；交付 research/helper/1236_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 02:22 SUMMARY补1227-1231五项124→129行,71checks/0fails,正式过线0(1236_summary-add-1227-1231)。
 
 ### DQ节（自续写 2026-12-13 02:22，1232–1236全交、无过线，按1232确定性单路径未对照/1233 hunk2冲突/1235单票主导续写1237–1241；不扫新参数、不做索引空转）
-1237. eps确定性规则历史单路径对照：1232的sha256排序规则在冻结eps冷门腿上跑一条历史路径与30种子终值/回撤分布对照，只描述不选参不生成真实候选；交付 research/helper/1237_*/（report.md+run.py+output.txt，按P2固定表）
-1238. crawl-auction hunk2重生成草案：以1233的HEAD版auction.py为基线重做hunk2 diff草案+本地模拟（含与HEAD空守卫语义合并），不改workflow不dispatch不推代码到crawl路径；交付 research/helper/1238_*/（report.md+run.py+output.txt，按P2固定表）
-1239. 恐慌2026-06-24批三笔构成：1234占贡献0.6287批次逐笔触发/持有/离场三段与06-01批对照，只描述不立过滤；交付 research/helper/1239_*/（report.md+run.py+output.txt，按P2固定表）
-1240. eps冷门2026-09 sh605058单票解剖：1235的30/30种子最大单笔入场日分布/持有路径/贡献构成，只描述不立过滤；交付 research/helper/1240_*/（report.md+run.py+output.txt，按P2固定表）
-1241. SUMMARY补1232–1236：五项结论补入SUMMARY总表并核溯源，正式过线无明说无；交付 research/helper/1241_*/（report.md+run.py+output.txt，按P2固定表）
+1237. eps确定性规则历史单路径对照：1232的sha256排序规则在冻结eps冷门腿上跑一条历史路径与30种子终值/回撤分布对照，只描述不选参不生成真实候选；交付 research/helper/1237_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 02:32 确定性单路径终值三档2.0094/1.6774/1.1702全落30种子第7-10百分位低于p10,差距在2024-26尤其2026(1.0654第3.3百分位),单路径不等于中位,不升级无过线(1237_eps-deterministic-single-path)。
+1238. crawl-auction hunk2重生成草案：以1233的HEAD版auction.py为基线重做hunk2 diff草案+本地模拟（含与HEAD空守卫语义合并），不改workflow不dispatch不推代码到crawl路径；交付 research/helper/1238_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 02:32 以HEAD97行版重生成完整diff(124行2hunk,patched185行)双法apply exit0逐字节一致,25场景checks=68 fails=0静默丢0,common.py签名兼容未核实,未dispatch无过线(1238_crawl-auction-hunk2-regen)。
+1239. 恐慌2026-06-24批三笔构成：1234占贡献0.6287批次逐笔触发/持有/离场三段与06-01批对照，只描述不立过滤；交付 research/helper/1239_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 02:32 06-24批贡献-0.1357占06六笔-0.2159的0.6287,差-0.0556三段同时更差且0.7187集中单笔sh601778,只描述无过线(1239_panic-20260624-batch3)。
+1240. eps冷门2026-09 sh605058单票解剖：1235的30/30种子最大单笔入场日分布/持有路径/贡献构成，只描述不立过滤；交付 research/helper/1240_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 02:32 sh605058非30次独立命中:信号池仅7/3/3只同池重复装入,净贡献占09月正贡献中位0.8388,剔票余数30/30为负,只描述无过线(1240_epscold-sh605058-anatomy)。
+1241. SUMMARY补1232–1236：五项结论补入SUMMARY总表并核溯源，正式过线无明说无；交付 research/helper/1241_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 02:32 SUMMARY补1232-1236五项129→134行,78checks/0fails,正式过线0(1241_summary-add-1232-1236)。
+
+### DR节（自续写 2026-12-13 02:32，1237–1241全交、无过线，按1237单路径2026低落点/1238 common签名未核实/1240小池重复装入续写1242–1246；不扫新参数、不做索引空转）
+1242. eps确定性路径2026低落点构成：1237的det 2026因子1.0654(第3.3百分位)逐月/逐笔与30种子同月分布对照，hash绑定日与池≤空槽日分开，只描述不选参；交付 research/helper/1242_*/（report.md+run.py+output.txt，按P2固定表）
+1243. crawl-auction common.py HEAD签名只读核对：1238未核实项——仓库crawl/common.py的DATA/ON_GH/gh签名与schedule LIMIT/CODES_SHARD对1238草案兼容性逐项核，只读拉取不dispatch不推代码；交付 research/helper/1243_*/（report.md+run.py+output.txt，按P2固定表）
+1244. 恐慌离场日段全期分布：1239三段中exitd三笔全负，全期恐慌已平仓笔exitd/hold9分布逐年与贡献份额，只描述不立过滤；交付 research/helper/1244_*/（report.md+run.py+output.txt，按P2固定表）
+1245. eps冷门信号池规模全期分布：1240信号池仅7/3/3只，全期门开日maskA&eps池大小分布、池≤8槽日占比与入选集中度关系，只描述不立过滤；交付 research/helper/1245_*/（report.md+run.py+output.txt，按P2固定表）
+1246. SUMMARY补1237–1241：五项结论补入SUMMARY总表并核溯源，正式过线无明说无；交付 research/helper/1246_*/（report.md+run.py+output.txt，按P2固定表）
