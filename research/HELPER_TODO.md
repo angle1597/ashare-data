@@ -1322,10 +1322,10 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1032. 冷门池v2 按周等权t值与随机同数量主板对照组（1000次抽样）；交付 research/helper/1032_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 21:28 随机1000次(0.5%档)对照:冷门终值居97.40分位、周t 98.60分位,但优势集中2024-26段(前段78.20分位不显著),随机显著≠达标,无过线（1032_cold-weekly-t-random1000）。
 1033. W4主线 参数邻域（持有天数±2、入选阈值±）终值热图；交付 research/helper/1033_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 21:28 W4邻域15格尖峰+悬崖非平台:en+2抬高(最高格4.9594回撤-0.4397)、en+3塌陷(0.5943..1.5220),最高格事后最大值不选参,冻结基线不变无过线（1033_w4-param-neighborhood）。
 1034. W4主线 滚动样本外与逐年收益；交付 research/helper/1034_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 21:28 W4滚动24月五窗因子1.9239→1.1483单调走弱,2026唯一负年0.8550(93信号量增质降、胜率0.42),伪样本外不消除选参偏差,无过线（1034_w4-rolling-oos-yearly）。
-1035. W4主线 资金容量与滑点档位；交付 research/helper/1035_*/（report.md+run.py+output.txt，按P2固定表）
-1036. W4主线 剔除最好3只/最好5%交易后的终值（依赖度）；交付 research/helper/1036_*/（report.md+run.py+output.txt，按P2固定表）
-1037. 纸面跟踪：每日09:32信号表与次日可成交性核对脚本；交付 research/helper/1037_*/（report.md+run.py+output.txt，按P2固定表）
-1038. 纸面跟踪：近20个交易日信号的T+1实际成交模拟与偏差统计；交付 research/helper/1038_*/（report.md+run.py+output.txt，按P2固定表）
+1035. W4主线 资金容量与滑点档位；交付 research/helper/1035_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 21:33 W4要害是竞价滑点非全日容量:滑点+0.3%终值打到基线0.6533(2.2307),≤100万AMT约束基本不紧、1000万1-2%上限实打实缩仓,竞价真实滑点未核实,无过线（1035_w4-capacity-slippage）。
+1036. W4主线 剔除最好3只/最好5%交易后的终值（依赖度）；交付 research/helper/1036_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 21:33 W4依赖度极高:记账剔最好3笔终值3.4146→1.8950、剔最好8笔(5%)→1.0204其余150笔合计约零,种子间高度重叠,只描述无过线（1036_w4-remove-best-dependence）。
+1037. 纸面跟踪：每日09:32信号表与次日可成交性核对脚本；交付 research/helper/1037_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 21:33 09:32信号表+次日可成交性核对脚本交付示范跑通(S=2026-12-10冷门候选3门开/W4入带2/恐慌未触发),竞价字段留空未核实,无过线（1037_paper-signal-table-checker）。
+1038. 纸面跟踪：近20个交易日信号的T+1实际成交模拟与偏差统计；交付 research/helper/1038_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 21:33 近20日信号T+1模拟:恐慌触发6日成交18只、W4窄带确认率0.0225、冷门门开5/20日受门压制,样本大半未核实只描述,无过线（1038_paper-last20-t1-fill-sim）。
 1039. K1重跑：10日+50%事件随机命中率，解释0.221% vs 0.217%差异；交付 research/helper/1039_*/（report.md+run.py+output.txt，按P2固定表）
 1040. K2重跑：主板等权2021-01~2026-11终值1.41–1.44倍，含退市；交付 research/helper/1040_*/（report.md+run.py+output.txt，按P2固定表）
 1041. 退市股处理审计：抽10只退市股核对末日价与退市整理期成交；交付 research/helper/1041_*/（report.md+run.py+output.txt，按P2固定表）
