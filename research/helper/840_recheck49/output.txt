@@ -1,0 +1,26 @@
+840 recheck49 landing check
+PANEL exists=True size=83061558 days=1500 2020-09-28..2026-12-08
+panel has 2026-12-10=False 2026-12-11=False
+DAILY_BS exists=True size=194997967
+daily_bs footer read failed: No module named 'pyarrow' 未核实
+DATA3Y exists=True size=87988796
+data3y fields=date,code,symbol,open,high,low,close,volume,amount,prev_close,isST,turnover,source
+data3y 2026-12-09 rows=3192 amount_nn=0 isST_nn=0 turnover_nn=0
+data3y 2026-12-10 rows=3192 amount_nn=0 isST_nn=0 turnover_nn=0
+data3y 2026-12-11 rows=3191 amount_nn=0 isST_nn=0 turnover_nn=0
+VERDICT both_complete=False action=no_rerun_check_premises_only
+PREMISE 831 year2024 signals=88 deferred=11 share=0.1250 found=True
+PREMISE 831 conc 11/21=0.5238 rate_diff_pp=10.68 found=True
+ARITH831 11/88=0.1250 11/21=0.5238 report_has_12.50%=True
+PREMISE 832 cases_total=36 prediction_match=36/36 found=True
+PREMISE 832 should_fail_intercepted=20/20 blind=15/15 verdict=PASS found=True
+ARITH832 20+15+1=36 report_has_36/36=True
+PREMISE 833 CELL lines=24 all gap_at_adv=0 found=True
+PREMISE 833 ratio r=1.0769 ln_r=+0.0741 7.69/7.14 found=True
+ARITH833 cells=24 report_has_7.14=True report_has_0.0741=True
+PREMISE 834 anchor 2026-08-31 k=3 rows 0.9649/-0.0608 0.9676/+0.0119 0.9691/-0.0365 found=True
+PREMISE 834 aug kge3 pooled days=1 trades=3 hist2021-25 n=0 mean=-0.0285 found=True
+ARITH834 (-0.0608+0.0119-0.0365)/3=-0.0285 report_has_-2.85%=True
+PREMISE 831-834 DONE lines present found=True
+PREMISES 9/9 consistent
+DONE840 descriptive recheck only, no candidate, no rerun if data not landed
