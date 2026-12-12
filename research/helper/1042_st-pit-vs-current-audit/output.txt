@@ -1,0 +1,50 @@
+PANEL 2020-09-28..2026-12-11 T=1503 N=3446 main=3446
+MANIFEST1042 /home/hatch/workspace/helper942/cache_full5_v3_ext.npz sha256=42f20d6ab600ddc727972be4ec1a950a2ada6ac9b2de0148910b218a4196cc56 bytes=83205738
+MANIFEST1042 /home/hatch/workspace/helper942/bs_aligned_v3_ext.npz sha256=93c60b5e23af748b9a28993e33fc02a980aef7eab69920d1b88ebe508f26b809 bytes=20746604
+WINDOW1042 2021-01-04..2026-12-11 ndays=1440 N=3446 main=3446
+LABEL1042 pit_isST_lastday_placeholder=0 (2026-12-11, unverified, invalid as current label) pit_isST_2026-12-08=140 current_any20d_ending2026-12-08=145 ever_pit_ST=546 never_pit_ST=2900
+CONV1042 current=any isST in 20 trading days ending 2026-12-08 broadcast all history (lookahead by construction, audit only, not for picking); PIT=panel isST that day (12-09..11 placeholder False unverified); cold engine imported 981 verbatim, only ISST->broadcast + build() recomputes elig/maskA/ranks; gate above unchanged (mret excludes no ST); EW=mean Rc main&traded&~bad gross, three ST treatments; 30 paired seeds
+FUNNEL1042 both_nonST stockdays_all=4621781 stockdays_traded=4211502 stocks=3301 share_traded_stockdays=0.9268
+FUNNEL1042 both_ST stockdays_all=57795 stockdays_traded=57398 stocks=145 share_traded_stockdays=0.0126
+FUNNEL1042 A_pit_nonST_cur_ST_extra_excluded_by_current stockdays_all=151005 stockdays_traded=150285 stocks=145 share_traded_stockdays=0.0331
+FUNNEL1042 B_pit_ST_cur_nonST_included_by_current stockdays_all=131659 stockdays_traded=124914 stocks=398 share_traded_stockdays=0.0275
+FUNNEL1042 traded_stockdays_window=4544099 all_stockdays_window=4962240 pit_ST_stockdays_traded=182312 cur_ST_stockdays_traded=207683
+YEARDIFF1042 2021 ndays=243 A_traded_stockdays=28943 B_traded_stockdays=35477 pit_ST_traded=41433 cur_ST_traded=34899
+YEARDIFF1042 2022 ndays=242 A_traded_stockdays=29825 B_traded_stockdays=26250 pit_ST_traded=31340 cur_ST_traded=34915
+YEARDIFF1042 2023 ndays=242 A_traded_stockdays=30244 B_traded_stockdays=20350 pit_ST_traded=25128 cur_ST_traded=35022
+YEARDIFF1042 2024 ndays=242 A_traded_stockdays=29022 B_traded_stockdays=17966 pit_ST_traded=23943 cur_ST_traded=34999
+YEARDIFF1042 2025 ndays=243 A_traded_stockdays=24735 B_traded_stockdays=18048 pit_ST_traded=28362 cur_ST_traded=35049
+YEARDIFF1042 2026 ndays=228 A_traded_stockdays=7516 B_traded_stockdays=6823 pit_ST_traded=32106 cur_ST_traded=32799
+POOL1042 PIT elig_stockdays_window=3931963 elig_per_day_mean=2730.5 maskA_stockdays_window=8450 maskA_per_day_mean=5.87 maskA_days_nonempty=1235/1440
+EW1042 ew_noSTexcl_baseline term=1.3572 mdd=-0.3080 seg21-23=1.2018 seg24-26=1.1294 yr2021=1.2382 yr2022=0.9444 yr2023=1.0278 yr2024=1.0167 yr2025=1.3058 yr2026=0.8507 mean_names_per_day_window=3155.6
+EW1042 ew_PIT term=1.3740 mdd=-0.3033 seg21-23=1.1962 seg24-26=1.1487 yr2021=1.2164 yr2022=0.9466 yr2023=1.0389 yr2024=1.0308 yr2025=1.3022 yr2026=0.8558 mean_names_per_day_window=3029.0
+EW1042 ew_current term=1.3766 mdd=-0.3054 seg21-23=1.1995 seg24-26=1.1477 yr2021=1.2377 yr2022=0.9412 yr2023=1.0297 yr2024=1.0193 yr2025=1.3089 yr2026=0.8602 mean_names_per_day_window=3011.4
+EWDIFF1042 current_minus_PIT_term=+0.0026 ratio_current_over_PIT=1.0019 PIT_minus_noexcl=+0.0168 current_minus_noexcl=+0.0194
+EWSEGDIFF1042 21-23 PIT=1.1962 current=1.1995 diff=+0.0033 ratio=1.0027
+EWSEGDIFF1042 24-26 PIT=1.1487 current=1.1477 diff=-0.0010 ratio=0.9992
+ASSERT1042 ew_baseline_noSTexcl=1.3572 expected=1.3572 (981/1005 anchor)
+ASSERT1042 cold_PIT_cost0.5_term_med=1.9978 expected=1.9978 (1005 P2 anchor)
+PANEL 2020-09-28..2026-12-11 T=1503 N=3446 main=3446
+POOL1042 current elig_stockdays_window=3866786 elig_per_day_mean=2685.3 maskA_stockdays_window=8813 maskA_per_day_mean=6.12 maskA_days_nonempty=1238/1440
+POOLDIFF1042 elig_PIT_only_stockdays=119777 elig_current_only_stockdays=54600 maskA_PIT_only_stockdays=810 maskA_current_only_stockdays=1173 maskA_both_stockdays=7640 note=current_only_maskA_arises_from_B_inclusion_plus_percentile_rank_shifts
+COLD1042 PIT cost=0.250% term_med=2.4714 p10=2.1543 p90=2.7914 mdd_med=-0.2169 seg21-23_med=1.2117 seg24-26_med=2.0050 yr2021=1.0086 yr2022=1.1365 yr2023=1.0614 yr2024=1.2398 yr2025=1.5048 yr2026=1.0582 trades_seed0=687 trades_mean=686.1
+COLD1042 current cost=0.250% term_med=2.3049 p10=1.9257 p90=2.8612 mdd_med=-0.2064 seg21-23_med=1.2919 seg24-26_med=1.8004 yr2021=1.0139 yr2022=1.1991 yr2023=1.0515 yr2024=1.2169 yr2025=1.4013 yr2026=1.0729 trades_seed0=688 trades_mean=687.0
+COLDDIFF1042 cost=0.250% med_diff_current_minus_PIT=-0.1665 paired_diff_med=-0.0730 paired_diff_p10=-0.4716 paired_diff_p90=+0.2364 paired_ratio_med=0.9691 seeds_current_gt_PIT=14/30 seg21-23_med_diff=+0.0802 seg24-26_med_diff=-0.2046 seg21-23_paired_ratio_med=1.0297 seg24-26_paired_ratio_med=0.9232
+COLD1042 PIT cost=0.500% term_med=1.9978 p10=1.7411 p90=2.2738 mdd_med=-0.2458 seg21-23_med=1.0942 seg24-26_med=1.7973 yr2021=0.9793 yr2022=1.0905 yr2023=1.0271 yr2024=1.2014 yr2025=1.4338 yr2026=1.0275 trades_seed0=687 trades_mean=686.1
+COLD1042 current cost=0.500% term_med=1.8653 p10=1.5514 p90=2.3030 mdd_med=-0.2328 seg21-23_med=1.1646 seg24-26_med=1.6126 yr2021=0.9849 yr2022=1.1506 yr2023=1.0161 yr2024=1.1809 yr2025=1.3364 yr2026=1.0392 trades_seed0=688 trades_mean=687.0
+COLDDIFF1042 cost=0.500% med_diff_current_minus_PIT=-0.1325 paired_diff_med=-0.0713 paired_diff_p10=-0.3885 paired_diff_p90=+0.1950 paired_ratio_med=0.9628 seeds_current_gt_PIT=12/30 seg21-23_med_diff=+0.0704 seg24-26_med_diff=-0.1847 seg21-23_paired_ratio_med=1.0294 seg24-26_paired_ratio_med=0.9226
+COLD1042 PIT cost=1.000% term_med=1.3029 p10=1.1356 p90=1.5076 mdd_med=-0.3302 seg21-23_med=0.8919 seg24-26_med=1.4482 yr2021=0.9230 yr2022=1.0037 yr2023=0.9619 yr2024=1.1282 yr2025=1.3055 yr2026=0.9688 trades_seed0=687 trades_mean=686.1
+COLD1042 current cost=1.000% term_med=1.2210 p10=1.0064 p90=1.4909 mdd_med=-0.2924 seg21-23_med=0.9468 seg24-26_med=1.2931 yr2021=0.9294 yr2022=1.0591 yr2023=0.9503 yr2024=1.1120 yr2025=1.2129 yr2026=0.9747 trades_seed0=688 trades_mean=687.0
+COLDDIFF1042 cost=1.000% med_diff_current_minus_PIT=-0.0818 paired_diff_med=-0.0587 paired_diff_p10=-0.2624 paired_diff_p90=+0.1344 paired_ratio_med=0.9506 seeds_current_gt_PIT=10/30 seg21-23_med_diff=+0.0549 seg24-26_med_diff=-0.1551 seg21-23_paired_ratio_med=1.0288 seg24-26_paired_ratio_med=0.9180
+MECH1042 PIT_picks_total_pooled30seeds n=20583 gross_mean=0.0146 gross_med=0.0064 win=0.5569 stocks=662
+MECH1042 PIT_picks_of_currentST_stocks_deleted_by_current_label n=1008 gross_mean=0.0346 gross_med=-0.0059 win=0.4504 stocks=42 share_of_PIT_picks=0.0490
+MECH1042 current_picks_total_pooled30seeds n=20611 gross_mean=0.0137 gross_med=0.0066 win=0.5527 stocks=629
+MECH1042 current_picks_that_were_PIT_ST_at_signal_day_lookahead_included n=2283 gross_mean=0.0227 gross_med=0.0034 win=0.5414 stocks=61 share_of_current_picks=0.1108
+WEEKT1042 cold_PIT nweeks=297 t_self_med=1.35 vs_ewPIT_t_med=1.08
+WEEKT1042 cold_current nweeks=297 t_self_med=1.29 vs_ewPIT_t_med=0.93
+WEEKT1042 ew_noSTexcl_baseline nweeks=297 t_self=0.23
+WEEKT1042 ew_PIT nweeks=297 t_self=0.25
+WEEKT1042 ew_current nweeks=297 t_self=0.26
+TRIALS1042 trials=1 audit configuration (PIT vs one declared current label), 0 new strategy parameters, 0 search; cold rule inherited frozen 981/945, panel 942 ext; historical selection ~15000 param sets unchanged. Current-label caliber uses future ST information, audit对照 only, must not be used for picking; this backfill is precisely a survivorship/lookahead bias source. Paper only, no orders.
+NOTE1042 unverified: 2026-12-09..11 isST placeholder False (PIT caliber those 3d, current label ends 12-08 so unaffected); delisted final-crash completeness unverified; dividend adjustment unverified; slippage beyond fixed cost unverified; EW gross no cost/turnover; pooled seed trades not independent (same pool, overlapping).
+DONE1042
