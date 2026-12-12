@@ -1,0 +1,124 @@
+MANIFEST /home/hatch/workspace/18w-work/data/cache_full5_v2.npz sha256=d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605 bytes=83061558
+MANIFEST /home/hatch/workspace/18w-work/bs_aligned_v2.npz sha256=9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf bytes=28960007
+/home/hatch/workspace/goals/goal-4/hidden_files/helper-0837/512_cold_holding_scan/run.py:32: RuntimeWarning: All-NaN slice encountered
+  hi60=np.full_like(C,np.nan); hi60[59:]=np.nanmax(sw(Hf,60,axis=0),axis=2)
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446/3446
+WINDOW 2021-01-04..2026-11-30 ndays=1431 gate_above_s_days=817
+FUNNEL elig_signal_stockdays=3900667 per_day=2729.6
+FUNNEL G1_r20>0.6 pass=1560270 share=0.4000
+FUNNEL G2_amt20<=0.2 pass=780137 share=0.2000
+FUNNEL G3_off60<=0.2 pass=780137 share=0.2000
+FUNNEL mask=8423 per_day=5.89 zero_cand_signal_days=204/1429
+DELIST_PROXY main_last_trade_before_2026-11-02=252 of 3446 (delisted vs long-suspension not distinguished, unverified)
+FUNNEL CLEAN cand_total=5760 denom=5893 skip=133 skip_rate=0.0226 cand_from_gone=96
+FUNNEL RANDOM elig_pool_gate_days_cells=2194999
+BASE472 cost=gross term=1.3380 mdd=-0.3055 seg21-23=1.2009 seg24-26=1.1141 term_excl_first=1.3197 y2021=1.2278 y2022=0.9409 y2023=1.0396 y2024=1.0151 y2025=1.3017 y2026=0.8432
+BASE472 cost=0.25% term=1.2898 mdd=-0.3088 seg21-23=1.1793 seg24-26=1.0938 term_excl_first=1.2723 
+BASE472 cost=0.5% term=1.2434 mdd=-0.3120 seg21-23=1.1580 seg24-26=1.0738 term_excl_first=1.2264 
+BASE472 cost=1% term=1.1554 mdd=-0.3185 seg21-23=1.1165 seg24-26=1.0348 term_excl_first=1.1397 
+TRIALS_THIS_ITEM holdings=4 (3/5/10/20) x costs_reported=3 (0.25/0.5/1%, plus 0% diagnostic) =12 primary cells; controls per holding: base472 + random_same_holding; no selection of best
+MULTITEST primary_family_m=4 (0.5% vs base gross, one per holding) bonferroni_alpha=0.0125; expanded_m=12 (4 holdings x 3 costs) alpha=0.0042; historical_search_N>=15000 alpha=0.0000033 |z|~4.65 (497/HELPER context); holdings correlated so Bonferroni conservative, effective_m unverified
+HOLD3 FULL cost=0%: med=3.4463 p10=3.0965 p90=3.7088 mdd_med=-0.1615 ntr_med=1678 occ_mean=3.53
+HOLD3 FULL cost=0.25%: med=2.0165 p10=1.8001 p90=2.1878 mdd_med=-0.2187 ntr_med=1678 occ_mean=3.53
+HOLD3 FULL cost=0.5%: med=1.1954 p10=1.0573 p90=1.2945 mdd_med=-0.2778 ntr_med=1678 occ_mean=3.53
+HOLD3 FULL cost=1%: med=0.4285 p10=0.3739 p90=0.4654 mdd_med=-0.5941 ntr_med=1678 occ_mean=3.53
+HOLD3 RANDOM cost=0%: med=1.5211 p10=1.2257 p90=2.5273 mdd_med=-0.2480 ntr_med=2270 occ_mean=4.77
+HOLD3 RANDOM cost=0.25%: med=0.7482 p10=0.6026 p90=1.2451 mdd_med=-0.4122 ntr_med=2270 occ_mean=4.77
+HOLD3 RANDOM cost=0.5%: med=0.3674 p10=0.2957 p90=0.6123 mdd_med=-0.6389 ntr_med=2270 occ_mean=4.77
+HOLD3 RANDOM cost=1%: med=0.0881 p10=0.0708 p90=0.1473 mdd_med=-0.9127 ntr_med=2270 occ_mean=4.77
+HOLD3 WEEKLY@0.5% vs BASE_gross strat_wk_mean=0.0555% ctrl_wk_mean=0.0916%
+HOLD3 WEEKLY@0.5% vs BASE_gross: n=303 excess_mean=-0.0361% excess_std=2.6654% t=-0.24 p=0.8139 win=132/303
+HOLD3 WEEKLY@0.5% vs BASE_0.5% strat_wk_mean=0.0555% ctrl_wk_mean=0.0674%
+HOLD3 WEEKLY@0.5% vs BASE_0.5%: n=303 excess_mean=-0.0119% excess_std=2.6693% t=-0.08 p=0.9383 win=134/303
+HOLD3 WEEKLY@0.5% vs RANDOM_0.5% strat_wk_mean=0.0555% ctrl_wk_mean=-0.3066%
+HOLD3 WEEKLY@0.5% vs RANDOM_0.5%: n=303 excess_mean=0.3621% excess_std=1.6101% t=3.91 p=0.0001 win=133/303
+HOLD3 MULTITEST vsBASE_gross p_raw=0.8139 p_bonf_m4=1.0000 p_bonf_m12=1.0000 p_bonf_N15000=1.0000 | vsRANDOM p_raw=0.0001 p_bonf_m4=0.0004 p_bonf_m12=0.0013 p_bonf_N15000=1.0000
+HOLD3 TRADES total_all_seeds=50331 per_seed_med=1678 entry_weeks_unique=193 occ_mean=3.53
+HOLD3 PERTRADE gross_mean=1.0063 gross_med=1.0016 net0.5_mean=1.0013 net0.5_win=0.4548 (seed-pooled overlapping, descriptive only)
+HOLD3 SEGMENT 2021-23 2021-01-04..2023-12-29 standalone: 0% med=1.4227 p10=1.3490 p90=1.4767 mdd_med=-0.1615 ntr_med=812 | 0.25% med=1.1056 p10=1.0487 p90=1.1453 mdd_med=-0.2185 ntr_med=812 | 0.5% med=0.8633 p10=0.8163 p90=0.8965 mdd_med=-0.2714 ntr_med=812 | 1% med=0.5272 p10=0.4968 p90=0.5477 mdd_med=-0.4859 ntr_med=812
+HOLD3 SEGMENT 2024-26 2024-01-02..2026-11-30 standalone: 0% med=2.4269 p10=2.2243 p90=2.6423 mdd_med=-0.0972 ntr_med=865 | 0.25% med=1.8420 p10=1.6970 p90=2.0058 mdd_med=-0.1151 ntr_med=865 | 0.5% med=1.4002 p10=1.2950 p90=1.5251 mdd_med=-0.1376 ntr_med=865 | 1% med=0.8117 p10=0.7467 p90=0.8863 mdd_med=-0.3165 ntr_med=865
+HOLD3 YEAR 2021 2021-01-04..2021-12-31 standalone: 0% med=0.9703 p10=0.9525 p90=0.9920 mdd_med=-0.1417 ntr_med=227 | 0.25% med=0.9040 p10=0.8876 p90=0.9255 mdd_med=-0.1799 ntr_med=227 | 0.5% med=0.8423 p10=0.8273 p90=0.8637 mdd_med=-0.2162 ntr_med=227 | 1% med=0.7319 p10=0.7185 p90=0.7509 mdd_med=-0.2881 ntr_med=227 occ=2.89
+HOLD3 YEAR 2022 2022-01-04..2022-12-30 standalone: 0% med=1.3188 p10=1.2435 p90=1.3647 mdd_med=-0.0947 ntr_med=327 | 0.25% med=1.1912 p10=1.1220 p90=1.2329 mdd_med=-0.1026 ntr_med=327 | 0.5% med=1.0758 p10=1.0136 p90=1.1156 mdd_med=-0.1105 ntr_med=327 | 1% med=0.8771 p10=0.8270 p90=0.9131 mdd_med=-0.1644 ntr_med=327 occ=4.06
+HOLD3 YEAR 2023 2023-01-03..2023-12-29 standalone: 0% med=1.0965 p10=1.0661 p90=1.1222 mdd_med=-0.1009 ntr_med=255 | 0.25% med=1.0129 p10=0.9844 p90=1.0365 mdd_med=-0.1334 ntr_med=255 | 0.5% med=0.9357 p10=0.9091 p90=0.9574 mdd_med=-0.1757 ntr_med=255 | 1% med=0.7985 p10=0.7752 p90=0.8168 mdd_med=-0.2750 ntr_med=255 occ=3.16
+HOLD3 YEAR 2024 2024-01-02..2024-12-31 standalone: 0% med=1.4292 p10=1.3338 p90=1.5139 mdd_med=-0.0859 ntr_med=215 | 0.25% med=1.3333 p10=1.2460 p90=1.4126 mdd_med=-0.1006 ntr_med=215 | 0.5% med=1.2440 p10=1.1640 p90=1.3183 mdd_med=-0.1211 ntr_med=215 | 1% med=1.0833 p10=1.0165 p90=1.1484 mdd_med=-0.1721 ntr_med=215 occ=2.67
+HOLD3 YEAR 2025 2025-01-02..2025-12-31 standalone: 0% med=1.4669 p10=1.4027 p90=1.5573 mdd_med=-0.0689 ntr_med=413 | 0.25% med=1.2907 p10=1.2342 p90=1.3691 mdd_med=-0.0754 ntr_med=413 | 0.5% med=1.1358 p10=1.0861 p90=1.2037 mdd_med=-0.0838 ntr_med=413 | 1% med=0.8794 p10=0.8411 p90=0.9307 mdd_med=-0.1746 ntr_med=413 occ=5.13
+HOLD3 YEAR 2026 2026-01-05..2026-11-30 standalone: 0% med=1.1570 p10=1.0956 p90=1.2005 mdd_med=-0.0857 ntr_med=234 | 0.25% med=1.0752 p10=1.0187 p90=1.1166 mdd_med=-0.1004 ntr_med=234 | 0.5% med=0.9994 p10=0.9473 p90=1.0384 mdd_med=-0.1185 ntr_med=234 | 1% med=0.8635 p10=0.8189 p90=0.8978 mdd_med=-0.1899 ntr_med=234 occ=3.21
+HOLD5 FULL cost=0%: med=2.9378 p10=2.6120 p90=3.2703 mdd_med=-0.2311 ntr_med=1147 occ_mean=4.02
+HOLD5 FULL cost=0.25%: med=2.0485 p10=1.8103 p90=2.2653 mdd_med=-0.2721 ntr_med=1147 occ_mean=4.02
+HOLD5 FULL cost=0.5%: med=1.4279 p10=1.2564 p90=1.5731 mdd_med=-0.3533 ntr_med=1147 occ_mean=4.02
+HOLD5 FULL cost=1%: med=0.6950 p10=0.6078 p90=0.7607 mdd_med=-0.5574 ntr_med=1147 occ_mean=4.02
+HOLD5 RANDOM cost=0%: med=1.4345 p10=1.0152 p90=2.1947 mdd_med=-0.2869 ntr_med=1447 occ_mean=5.07
+HOLD5 RANDOM cost=0.25%: med=0.9129 p10=0.6455 p90=1.3981 mdd_med=-0.3799 ntr_med=1447 occ_mean=5.07
+HOLD5 RANDOM cost=0.5%: med=0.5845 p10=0.4100 p90=0.8896 mdd_med=-0.5188 ntr_med=1447 occ_mean=5.07
+HOLD5 RANDOM cost=1%: med=0.2499 p10=0.1648 p90=0.3590 mdd_med=-0.7564 ntr_med=1447 occ_mean=5.07
+HOLD5 WEEKLY@0.5% vs BASE_gross strat_wk_mean=0.1139% ctrl_wk_mean=0.0916%
+HOLD5 WEEKLY@0.5% vs BASE_gross: n=303 excess_mean=0.0223% excess_std=2.6509% t=0.15 p=0.8835 win=136/303
+HOLD5 WEEKLY@0.5% vs BASE_0.5% strat_wk_mean=0.1139% ctrl_wk_mean=0.0674%
+HOLD5 WEEKLY@0.5% vs BASE_0.5%: n=303 excess_mean=0.0465% excess_std=2.6545% t=0.31 p=0.7605 win=138/303
+HOLD5 WEEKLY@0.5% vs RANDOM_0.5% strat_wk_mean=0.1139% ctrl_wk_mean=-0.1600%
+HOLD5 WEEKLY@0.5% vs RANDOM_0.5%: n=303 excess_mean=0.2739% excess_std=1.7336% t=2.75 p=0.0063 win=125/303
+HOLD5 MULTITEST vsBASE_gross p_raw=0.8835 p_bonf_m4=1.0000 p_bonf_m12=1.0000 p_bonf_N15000=1.0000 | vsRANDOM p_raw=0.0063 p_bonf_m4=0.0252 p_bonf_m12=0.0757 p_bonf_N15000=1.0000
+HOLD5 TRADES total_all_seeds=34410 per_seed_med=1147 entry_weeks_unique=193 occ_mean=4.02
+HOLD5 PERTRADE gross_mean=1.0082 gross_med=1.0018 net0.5_mean=1.0032 net0.5_win=0.4675 (seed-pooled overlapping, descriptive only)
+HOLD5 SEGMENT 2021-23 2021-01-04..2023-12-29 standalone: 0% med=1.0801 p10=1.0399 p90=1.1879 mdd_med=-0.2308 ntr_med=554 | 0.25% med=0.9106 p10=0.8724 p90=0.9983 mdd_med=-0.2696 ntr_med=554 | 0.5% med=0.7686 p10=0.7322 p90=0.8392 mdd_med=-0.3128 ntr_med=554 | 1% med=0.5483 p10=0.5169 p90=0.5983 mdd_med=-0.4853 ntr_med=554
+HOLD5 SEGMENT 2024-26 2024-01-02..2026-11-30 standalone: 0% med=2.6331 p10=2.4507 p90=3.1661 mdd_med=-0.1292 ntr_med=593 | 0.25% med=2.1839 p10=2.0297 p90=2.6324 mdd_med=-0.1406 ntr_med=593 | 0.5% med=1.8111 p10=1.6810 p90=2.1880 mdd_med=-0.1542 ntr_med=593 | 1% med=1.2438 p10=1.1528 p90=1.5108 mdd_med=-0.1768 ntr_med=593
+HOLD5 YEAR 2021 2021-01-04..2021-12-31 standalone: 0% med=0.9233 p10=0.9011 p90=0.9462 mdd_med=-0.1784 ntr_med=158 | 0.25% med=0.8784 p10=0.8574 p90=0.9004 mdd_med=-0.2081 ntr_med=158 | 0.5% med=0.8357 p10=0.8157 p90=0.8568 mdd_med=-0.2373 ntr_med=158 | 1% med=0.7552 p10=0.7369 p90=0.7759 mdd_med=-0.2925 ntr_med=158 occ=3.38
+HOLD5 YEAR 2022 2022-01-04..2022-12-30 standalone: 0% med=1.1041 p10=1.0216 p90=1.1692 mdd_med=-0.1157 ntr_med=216 | 0.25% med=1.0323 p10=0.9547 p90=1.0930 mdd_med=-0.1210 ntr_med=216 | 0.5% med=0.9651 p10=0.8920 p90=1.0215 mdd_med=-0.1268 ntr_med=216 | 1% med=0.8432 p10=0.7783 p90=0.8920 mdd_med=-0.1745 ntr_med=216 occ=4.48
+HOLD5 YEAR 2023 2023-01-03..2023-12-29 standalone: 0% med=1.0787 p10=1.0562 p90=1.1138 mdd_med=-0.0989 ntr_med=176 | 0.25% med=1.0215 p10=1.0000 p90=1.0552 mdd_med=-0.1172 ntr_med=176 | 0.5% med=0.9677 p10=0.9468 p90=0.9997 mdd_med=-0.1407 ntr_med=176 | 1% med=0.8684 p10=0.8486 p90=0.8961 mdd_med=-0.2056 ntr_med=176 occ=3.64
+HOLD5 YEAR 2024 2024-01-02..2024-12-31 standalone: 0% med=1.3039 p10=1.2297 p90=1.3834 mdd_med=-0.1292 ntr_med=155 | 0.25% med=1.2404 p10=1.1708 p90=1.3166 mdd_med=-0.1406 ntr_med=155 | 0.5% med=1.1801 p10=1.1148 p90=1.2530 mdd_med=-0.1542 ntr_med=155 | 1% med=1.0680 p10=1.0106 p90=1.1349 mdd_med=-0.1768 ntr_med=155 occ=3.21
+HOLD5 YEAR 2025 2025-01-02..2025-12-31 standalone: 0% med=1.6669 p10=1.5660 p90=1.7955 mdd_med=-0.0827 ntr_med=282 | 0.25% med=1.5284 p10=1.4350 p90=1.6465 mdd_med=-0.0878 ntr_med=282 | 0.5% med=1.4013 p10=1.3148 p90=1.5096 mdd_med=-0.0950 ntr_med=282 | 1% med=1.1773 p10=1.1033 p90=1.2680 mdd_med=-0.1166 ntr_med=282 occ=5.86
+HOLD5 YEAR 2026 2026-01-05..2026-11-30 standalone: 0% med=1.1843 p10=1.1365 p90=1.2374 mdd_med=-0.0764 ntr_med=151 | 0.25% med=1.1301 p10=1.0840 p90=1.1809 mdd_med=-0.0858 ntr_med=151 | 0.5% med=1.0783 p10=1.0337 p90=1.1269 mdd_med=-0.0960 ntr_med=151 | 1% med=0.9813 p10=0.9396 p90=1.0259 mdd_med=-0.1274 ntr_med=151 occ=3.46
+HOLD10 FULL cost=0%: med=2.9473 p10=2.5757 p90=3.3655 mdd_med=-0.1977 ntr_med=686 occ_mean=4.80
+HOLD10 FULL cost=0.25%: med=2.3819 p10=2.0823 p90=2.7431 mdd_med=-0.2169 ntr_med=686 occ_mean=4.80
+HOLD10 FULL cost=0.5%: med=1.9264 p10=1.6831 p90=2.2308 mdd_med=-0.2457 ntr_med=686 occ_mean=4.80
+HOLD10 FULL cost=1%: med=1.2667 p10=1.0987 p90=1.4682 mdd_med=-0.3302 ntr_med=686 occ_mean=4.80
+HOLD10 RANDOM cost=0%: med=1.7101 p10=1.3750 p90=2.1475 mdd_med=-0.2709 ntr_med=815 occ_mean=5.70
+HOLD10 RANDOM cost=0.25%: med=1.3261 p10=1.0653 p90=1.6665 mdd_med=-0.2967 ntr_med=815 occ_mean=5.70
+HOLD10 RANDOM cost=0.5%: med=1.0277 p10=0.8249 p90=1.2924 mdd_med=-0.3404 ntr_med=815 occ_mean=5.70
+HOLD10 RANDOM cost=1%: med=0.6161 p10=0.4936 p90=0.7759 mdd_med=-0.5042 ntr_med=815 occ_mean=5.70
+HOLD10 WEEKLY@0.5% vs BASE_gross strat_wk_mean=0.2165% ctrl_wk_mean=0.0916%
+HOLD10 WEEKLY@0.5% vs BASE_gross: n=303 excess_mean=0.1249% excess_std=2.6263% t=0.83 p=0.4084 win=144/303
+HOLD10 WEEKLY@0.5% vs BASE_0.5% strat_wk_mean=0.2165% ctrl_wk_mean=0.0674%
+HOLD10 WEEKLY@0.5% vs BASE_0.5%: n=303 excess_mean=0.1491% excess_std=2.6301% t=0.99 p=0.3245 win=146/303
+HOLD10 WEEKLY@0.5% vs RANDOM_0.5% strat_wk_mean=0.2165% ctrl_wk_mean=0.0058%
+HOLD10 WEEKLY@0.5% vs RANDOM_0.5%: n=303 excess_mean=0.2107% excess_std=2.0228% t=1.81 p=0.0708 win=129/303
+HOLD10 MULTITEST vsBASE_gross p_raw=0.4084 p_bonf_m4=1.0000 p_bonf_m12=1.0000 p_bonf_N15000=1.0000 | vsRANDOM p_raw=0.0708 p_bonf_m4=0.2832 p_bonf_m12=0.8496 p_bonf_N15000=1.0000
+HOLD10 TRADES total_all_seeds=20583 per_seed_med=686 entry_weeks_unique=166 occ_mean=4.80
+HOLD10 PERTRADE gross_mean=1.0146 gross_med=1.0064 net0.5_mean=1.0096 net0.5_win=0.5151 (seed-pooled overlapping, descriptive only)
+HOLD10 SEGMENT 2021-23 2021-01-04..2023-12-29 standalone: 0% med=1.3415 p10=1.2806 p90=1.4751 mdd_med=-0.1568 ntr_med=330 | 0.25% med=1.2117 p10=1.1540 p90=1.3309 mdd_med=-0.1625 ntr_med=330 | 0.5% med=1.0942 p10=1.0399 p90=1.2006 mdd_med=-0.1849 ntr_med=330 | 1% med=0.8919 p10=0.8438 p90=0.9767 mdd_med=-0.2369 ntr_med=330
+HOLD10 SEGMENT 2024-26 2024-01-02..2026-11-30 standalone: 0% med=2.1823 p10=1.9056 p90=2.6017 mdd_med=-0.1817 ntr_med=357 | 0.25% med=1.9557 p10=1.7103 p90=2.3323 mdd_med=-0.1892 ntr_med=357 | 0.5% med=1.7523 p10=1.5347 p90=2.0872 mdd_med=-0.2005 ntr_med=357 | 1% med=1.4059 p10=1.2350 p90=1.6772 mdd_med=-0.2250 ntr_med=357
+HOLD10 YEAR 2021 2021-01-04..2021-12-31 standalone: 0% med=1.0388 p10=0.9888 p90=1.0864 mdd_med=-0.1339 ntr_med=94 | 0.25% med=1.0086 p10=0.9603 p90=1.0552 mdd_med=-0.1525 ntr_med=94 | 0.5% med=0.9793 p10=0.9326 p90=1.0249 mdd_med=-0.1706 ntr_med=94 | 1% med=0.9230 p10=0.8794 p90=0.9667 mdd_med=-0.2058 ntr_med=94 occ=4.02
+HOLD10 YEAR 2022 2022-01-04..2022-12-30 standalone: 0% med=1.1182 p10=1.0663 p90=1.1881 mdd_med=-0.1631 ntr_med=127 | 0.25% med=1.0749 p10=1.0241 p90=1.1415 mdd_med=-0.1667 ntr_med=127 | 0.5% med=1.0331 p10=0.9835 p90=1.0972 mdd_med=-0.1702 ntr_med=127 | 1% med=0.9541 p10=0.9068 p90=1.0135 mdd_med=-0.1772 ntr_med=127 occ=5.27
+HOLD10 YEAR 2023 2023-01-03..2023-12-29 standalone: 0% med=1.1085 p10=1.0649 p90=1.1545 mdd_med=-0.1196 ntr_med=105 | 0.25% med=1.0729 p10=1.0311 p90=1.1180 mdd_med=-0.1240 ntr_med=105 | 0.5% med=1.0384 p10=0.9982 p90=1.0826 mdd_med=-0.1284 ntr_med=105 | 1% med=0.9725 p10=0.9355 p90=1.0149 mdd_med=-0.1416 ntr_med=105 occ=4.34
+HOLD10 YEAR 2024 2024-01-02..2024-12-31 standalone: 0% med=1.3311 p10=1.2371 p90=1.4437 mdd_med=-0.1774 ntr_med=102 | 0.25% med=1.2910 p10=1.1993 p90=1.4011 mdd_med=-0.1842 ntr_med=102 | 0.5% med=1.2520 p10=1.1625 p90=1.3596 mdd_med=-0.1914 ntr_med=102 | 1% med=1.1773 p10=1.0922 p90=1.2802 mdd_med=-0.2154 ntr_med=102 occ=4.32
+HOLD10 YEAR 2025 2025-01-02..2025-12-31 standalone: 0% med=1.6034 p10=1.5204 p90=1.7450 mdd_med=-0.1034 ntr_med=155 | 0.25% med=1.5300 p10=1.4492 p90=1.6654 mdd_med=-0.1055 ntr_med=155 | 0.5% med=1.4597 p10=1.3811 p90=1.5893 mdd_med=-0.1080 ntr_med=155 | 1% med=1.3284 p10=1.2540 p90=1.4468 mdd_med=-0.1125 ntr_med=155 occ=6.54
+HOLD10 YEAR 2026 2026-01-05..2026-11-30 standalone: 0% med=1.0807 p10=0.9814 p90=1.1607 mdd_med=-0.1316 ntr_med=92 | 0.25% med=1.0501 p10=0.9535 p90=1.1281 mdd_med=-0.1382 ntr_med=92 | 0.5% med=1.0204 p10=0.9262 p90=1.0963 mdd_med=-0.1447 ntr_med=92 | 1% med=0.9631 p10=0.8739 p90=1.0351 mdd_med=-0.1582 ntr_med=92 occ=4.21
+HOLD20 FULL cost=0%: med=2.2646 p10=1.7226 p90=3.0828 mdd_med=-0.3130 ntr_med=400 occ_mean=5.60
+HOLD20 FULL cost=0.25%: med=2.0136 p10=1.5231 p90=2.7446 mdd_med=-0.3237 ntr_med=400 occ_mean=5.60
+HOLD20 FULL cost=0.5%: med=1.7900 p10=1.3464 p90=2.4431 mdd_med=-0.3382 ntr_med=400 occ_mean=5.60
+HOLD20 FULL cost=1%: med=1.4138 p10=1.0516 p90=1.9346 mdd_med=-0.3655 ntr_med=400 occ_mean=5.60
+HOLD20 RANDOM cost=0%: med=1.3108 p10=0.7829 p90=1.7363 mdd_med=-0.4033 ntr_med=440 occ_mean=6.23
+HOLD20 RANDOM cost=0.25%: med=1.1427 p10=0.6813 p90=1.5144 mdd_med=-0.4307 ntr_med=440 occ_mean=6.23
+HOLD20 RANDOM cost=0.5%: med=0.9959 p10=0.5927 p90=1.3210 mdd_med=-0.4586 ntr_med=440 occ_mean=6.23
+HOLD20 RANDOM cost=1%: med=0.7556 p10=0.4481 p90=1.0040 mdd_med=-0.5321 ntr_med=440 occ_mean=6.23
+HOLD20 WEEKLY@0.5% vs BASE_gross strat_wk_mean=0.1900% ctrl_wk_mean=0.0916%
+HOLD20 WEEKLY@0.5% vs BASE_gross: n=303 excess_mean=0.0984% excess_std=2.6367% t=0.65 p=0.5163 win=146/303
+HOLD20 WEEKLY@0.5% vs BASE_0.5% strat_wk_mean=0.1900% ctrl_wk_mean=0.0674%
+HOLD20 WEEKLY@0.5% vs BASE_0.5%: n=303 excess_mean=0.1226% excess_std=2.6375% t=0.81 p=0.4190 win=148/303
+HOLD20 WEEKLY@0.5% vs RANDOM_0.5% strat_wk_mean=0.1900% ctrl_wk_mean=-0.0151%
+HOLD20 WEEKLY@0.5% vs RANDOM_0.5%: n=303 excess_mean=0.2051% excess_std=2.2347% t=1.60 p=0.1112 win=144/303
+HOLD20 MULTITEST vsBASE_gross p_raw=0.5163 p_bonf_m4=1.0000 p_bonf_m12=1.0000 p_bonf_N15000=1.0000 | vsRANDOM p_raw=0.1112 p_bonf_m4=0.4449 p_bonf_m12=1.0000 p_bonf_N15000=1.0000
+HOLD20 TRADES total_all_seeds=12010 per_seed_med=400 entry_weeks_unique=104 occ_mean=5.60
+HOLD20 PERTRADE gross_mean=1.0182 gross_med=1.0102 net0.5_mean=1.0132 net0.5_win=0.5261 (seed-pooled overlapping, descriptive only)
+HOLD20 SEGMENT 2021-23 2021-01-04..2023-12-29 standalone: 0% med=1.1232 p10=1.0123 p90=1.1912 mdd_med=-0.3130 ntr_med=203 | 0.25% med=1.0548 p10=0.9501 p90=1.1197 mdd_med=-0.3237 ntr_med=203 | 0.5% med=0.9905 p10=0.8916 p90=1.0524 mdd_med=-0.3367 ntr_med=203 | 1% med=0.8731 p10=0.7849 p90=0.9286 mdd_med=-0.3622 ntr_med=203
+HOLD20 SEGMENT 2024-26 2024-01-02..2026-11-30 standalone: 0% med=1.8390 p10=1.6433 p90=2.2896 mdd_med=-0.1985 ntr_med=198 | 0.25% med=1.7328 p10=1.5476 p90=2.1609 mdd_med=-0.2029 ntr_med=198 | 0.5% med=1.6326 p10=1.4572 p90=2.0392 mdd_med=-0.2064 ntr_med=198 | 1% med=1.4488 p10=1.2916 p90=1.8154 mdd_med=-0.2152 ntr_med=198
+HOLD20 YEAR 2021 2021-01-04..2021-12-31 standalone: 0% med=1.0443 p10=1.0055 p90=1.0819 mdd_med=-0.1382 ntr_med=53 | 0.25% med=1.0272 p10=0.9889 p90=1.0642 mdd_med=-0.1420 ntr_med=53 | 0.5% med=1.0102 p10=0.9725 p90=1.0467 mdd_med=-0.1465 ntr_med=53 | 1% med=0.9771 p10=0.9404 p90=1.0125 mdd_med=-0.1647 ntr_med=53 occ=4.69
+HOLD20 YEAR 2022 2022-01-04..2022-12-30 standalone: 0% med=0.9115 p10=0.8787 p90=0.9499 mdd_med=-0.2750 ntr_med=73 | 0.25% med=0.8908 p10=0.8587 p90=0.9284 mdd_med=-0.2781 ntr_med=73 | 0.5% med=0.8705 p10=0.8390 p90=0.9072 mdd_med=-0.2811 ntr_med=73 | 1% med=0.8311 p10=0.8009 p90=0.8662 mdd_med=-0.2871 ntr_med=73 occ=6.49
+HOLD20 YEAR 2023 2023-01-03..2023-12-29 standalone: 0% med=1.1530 p10=1.0873 p90=1.2244 mdd_med=-0.1131 ntr_med=64 | 0.25% med=1.1305 p10=1.0659 p90=1.2010 mdd_med=-0.1174 ntr_med=64 | 0.5% med=1.1084 p10=1.0450 p90=1.1780 mdd_med=-0.1224 ntr_med=64 | 1% med=1.0653 p10=1.0041 p90=1.1332 mdd_med=-0.1315 ntr_med=64 occ=5.29
+HOLD20 YEAR 2024 2024-01-02..2024-12-31 standalone: 0% med=1.1966 p10=1.1216 p90=1.2906 mdd_med=-0.1949 ntr_med=57 | 0.25% med=1.1767 p10=1.1026 p90=1.2698 mdd_med=-0.1976 ntr_med=57 | 0.5% med=1.1570 p10=1.0838 p90=1.2492 mdd_med=-0.2003 ntr_med=57 | 1% med=1.1186 p10=1.0470 p90=1.2090 mdd_med=-0.2078 ntr_med=57 occ=5.04
+HOLD20 YEAR 2025 2025-01-02..2025-12-31 standalone: 0% med=1.4933 p10=1.3905 p90=1.5684 mdd_med=-0.0986 ntr_med=77 | 0.25% med=1.4590 p10=1.3583 p90=1.5326 mdd_med=-0.1010 ntr_med=77 | 0.5% med=1.4254 p10=1.3268 p90=1.4975 mdd_med=-0.1030 ntr_med=77 | 1% med=1.3604 p10=1.2658 p90=1.4296 mdd_med=-0.1075 ntr_med=77 occ=6.85
+HOLD20 YEAR 2026 2026-01-05..2026-11-30 standalone: 0% med=1.0899 p10=0.9468 p90=1.2044 mdd_med=-0.1476 ntr_med=52 | 0.25% med=1.0727 p10=0.9314 p90=1.1864 mdd_med=-0.1571 ntr_med=52 | 0.5% med=1.0556 p10=0.9163 p90=1.1687 mdd_med=-0.1684 ntr_med=52 | 1% med=1.0223 p10=0.8866 p90=1.1339 mdd_med=-0.1914 ntr_med=52 occ=4.79
+CHECK HOLD10@0.5% must reproduce 497 med=1.9264 (see HOLD10 FULL line above)
+NOTE no best holding selected; shorter holding = more trades/more cost drag and faster slot recycling, longer = fewer trades/higher occ; comparisons across holdings are not independent (same candidates, overlapping windows). Standalone year/segment=pseudo-OOS (rule+holdings full-sample specified); no true rolling OOS with parameter selection (selection prohibited by task). Slippage beyond cost unverified; Cf split-adjusted only, dividend unverified; delist vs long-suspension unverified. Paper only, no orders.
+Elapsed 38s
+DONE
