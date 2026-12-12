@@ -1693,3 +1693,25 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1316. np过滤2024-04上旬入场日构成：1311 top入场日的候选池规模/门状态/被剔保留构成，只描述不改冻结；交付 research/helper/1316_*/（report.md+run.py+output.txt，按P2固定表）。
 1317. 冷门9格2021去噪改格归因：1312唯一改格(小×高→大×中)的格内笔数/噪声份额构成，只描述不立双过滤；交付 research/helper/1317_*/（report.md+run.py+output.txt，按P2固定表）。
 1318. 恐慌腿顺延链部分填构成：1313唯一不一致触发2024-11-27的槽位/顺延链全期同类计数，只描述不改冻结；交付 research/helper/1318_*/（report.md+run.py+output.txt，按P2固定表）。
+
+## Hark 续派（2026-12-13 05:10，停止1300系列微切片描述；以下为实质稳健性/可执行性，按P2固定表，路径 research/helper/编号_主题/）
+1319. 冷门池v2最终规则 2026-01起逐日纸面跟踪台账：每日候选、是否涨停封死买不进、T+1卖出结果，累计与0.5%成本净值；交付 research/helper/1319_*/（report.md+run.py+output.txt，按P2固定表）。
+1320. 冷门池参数邻域：价格下限3/4/5元、财报不亏口径、市值分档各±一档，终值与t值热力表；交付 research/helper/1320_*/（report.md+run.py+output.txt，按P2固定表）。
+1321. 冷门池滑点压力：开盘买入加0.3/0.5/1%滑点后终值中位及两段；交付 research/helper/1321_*/（report.md+run.py+output.txt，按P2固定表）。
+1322. 冷门池资金容量：按单票占当日成交额0.5/1/2%上限，可投资金规模与终值衰减；交付 research/helper/1322_*/（report.md+run.py+output.txt，按P2固定表）。
+1323. 冷门池样本外：滚动12月训练/3月测试，逐窗口收益与胜率；交付 research/helper/1323_*/（report.md+run.py+output.txt，按P2固定表）。
+1324. 冷门池最坏情景：2015/2018/2024-01-02同类踩踏区间压力，最大回撤与恢复时间；交付 research/helper/1324_*/（report.md+run.py+output.txt，按P2固定表）。
+1325. R1池内分流 vs 等权基准：同期同成本对照，按周t值与逐年；交付 research/helper/1325_*/（report.md+run.py+output.txt，按P2固定表）。
+1326. R2公告窄口：事件数、随机对照命中率、含退市，扣0.5%后终值；交付 research/helper/1326_*/（report.md+run.py+output.txt，按P2固定表）。
+1327. 恐慌腿合并冷门池组合：两策略相关性、合并回撤、资金占用冲突；交付 research/helper/1327_*/（report.md+run.py+output.txt，按P2固定表）。
+1328. K1复核：10日+50%事件随机命中率用最新数据重算并解释与0.22%的偏差；交付 research/helper/1328_*/（report.md+run.py+output.txt，按P2固定表）。
+1329. K2复核：主板等权2021-01～2026-11终值用最新数据重算，核对1.41–1.44；交付 research/helper/1329_*/（report.md+run.py+output.txt，按P2固定表）。
+1330. 退市股处理审计：抽20只退市股核对最后交易价与归零处理，对结果影响；交付 research/helper/1330_*/（report.md+run.py+output.txt，按P2固定表）。
+1331. 涨跌停成交限制审计：一字板/T字板买入失败比例按年统计，对结果影响；交付 research/helper/1331_*/（report.md+run.py+output.txt，按P2固定表）。
+1332. ST剔除审计：真实ST判定时点与口径，误剔/漏剔抽查30例；交付 research/helper/1332_*/（report.md+run.py+output.txt，按P2固定表）。
+1333. 成本敏感度：0.25/0.5/1%之外加印花税调整前后（2023-08前后）分段；交付 research/helper/1333_*/（report.md+run.py+output.txt，按P2固定表）。
+1334. 换手与持仓天数分布：平均持仓、年换手，成本占收益比；交付 research/helper/1334_*/（report.md+run.py+output.txt，按P2固定表）。
+1335. 行业集中度：冷门池候选按行业占比，单一行业超30%的月份表现；交付 research/helper/1335_*/（report.md+run.py+output.txt，按P2固定表）。
+1336. 市场状态分层：指数20日趋势上/下/震荡三态下冷门池与恐慌腿收益；交付 research/helper/1336_*/（report.md+run.py+output.txt，按P2固定表）。
+1337. 数据完整性：2026-08-07之后数据源缺口，补源方案或标明截止，列受影响项目；交付 research/helper/1337_*/（report.md+run.py+output.txt，按P2固定表）。
+1338. 一页总览 research/helper/00_summary.md：达标线项目清单、证伪方向清单、仍待验证清单（取代各微切片索引）；交付 research/helper/1338_*/（report.md+run.py+output.txt，按P2固定表）。
