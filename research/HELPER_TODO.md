@@ -619,16 +619,16 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 496. 未覆盖新方向提案：帮手自提3个此前未试且可用现有数据验证的方向，写清假设、验证方式、证伪条件，并各做最小验证。交付 research/helper/496_new_directions/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:31 3个未试方向各一格全判死（隔夜-日内0.7173/下行半方差0.8402/量价吸收0.5954，0.5%成本两段皆亏），无过线（496_new_directions）。
 
 ### H 节（Hark 2026-12-12 08:05 续派，497–521）
-497. 冷门池逐年与分段再拆：干净口径62按年、按半年、按牛熊拆终值与周t，找收益是否只来自2024–25。交付 research/helper/497_cold_yearly/（report.md含P2固定表+run.py+output.txt）。
-498. 冷门池剔极端样本：去掉每年最好5笔/最好10笔后终值，验证右尾依赖。交付 research/helper/498_cold_tail_trim/（report.md含P2固定表+run.py+output.txt）。
-499. 冷门池ST边缘票拆账：收益有多少来自次年被ST/退市风险票，剔除后终值。交付 research/helper/499_cold_st_edge/（report.md含P2固定表+run.py+output.txt）。
-500. 冷门池行业集中度：按行业拆持仓与收益，单行业占比上限30%后终值。交付 research/helper/500_cold_industry/（report.md含P2固定表+run.py+output.txt）。
-501. 冷门池持仓数敏感：持5/10/20只与等权/市值权对比，终值、回撤、周t。交付 research/helper/501_cold_nholdings/（report.md含P2固定表+run.py+output.txt）。
-502. 冷门池调仓频率：周/双周/月调仓对终值与成本占比。交付 research/helper/502_cold_rebalance/（report.md含P2固定表+run.py+output.txt）。
-503. 冷门池容量：参与率5%/10%上限下1万/10万/100万账本可否成交，冲击成本估计。交付 research/helper/503_cold_capacity/（report.md含P2固定表+run.py+output.txt）。
-504. 冷门池滑点压力：买入加0.3/0.5/1%滑点叠加0.5%成本终值。交付 research/helper/504_cold_slippage/（report.md含P2固定表+run.py+output.txt）。
-505. 冷门池滚动样本外：前3年定参、下1年检验，三窗周t。交付 research/helper/505_cold_rolling_oos/（report.md含P2固定表+run.py+output.txt）。
-506. 冷门池纸面跟踪台账：自2026-12-14起每周记录候选、入场价、到期收益，固定字段。交付 research/helper/506_cold_paper_ledger/（report.md含P2固定表+run.py+output.txt）。
+497. 冷门池逐年与分段再拆：干净口径62按年、按半年、按牛熊拆终值与周t，找收益是否只来自2024–25。交付 research/helper/497_cold_yearly/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:42 收益主要来自2024–25（对数收益占比中位0.8450，剔除后其余年份合计1.1237），2021–23跑输基线、逐年/半年/牛熊周超额均不显著，不过线（497_cold_yearly）。
+498. 冷门池剔极端样本：去掉每年最好5笔/最好10笔后终值，验证右尾依赖。交付 research/helper/498_cold_tail_trim/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:42 右尾依赖极重：每年去最好5笔终值1.9264→0.7761、去10笔→0.5036且周超额显著为负，主体笔数不赚钱（498_cold_tail_trim）。
+499. 冷门池ST边缘票拆账：收益有多少来自次年被ST/退市风险票，剔除后终值。交付 research/helper/499_cold_st_edge/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:42 次年退市票贡献为零，次年ST边缘票占成交4.53%却贡献净收益和21.53%，事后剔除终值→1.7541（诊断不可交易）（499_cold_st_edge）。
+500. 冷门池行业集中度：按行业拆持仓与收益，单行业占比上限30%后终值。交付 research/helper/500_cold_industry/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:42 行业映射覆盖仅37.24%真实集中度未核实，30%上限几乎不绑定、表观增益经CRN证伪（med_ratio=1.0000），只可作无成本风控（500_cold_industry）。
+501. 冷门池持仓数敏感：持5/10/20只与等权/市值权对比，终值、回撤、周t。交付 research/helper/501_cold_nholdings/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:42 持5/10/20终值1.9487/2.0066/1.9485六格周t全不显著，市值权无字段未核实（amt20代理），不改8槽（501_cold_nholdings）。
+502. 冷门池调仓频率：周/双周/月调仓对终值与成本占比。交付 research/helper/502_cold_rebalance/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:42 周/双周/月调仓终值0.9904/1.5187/0.9762均低于滚动持10日1.9264，现金拖累吃掉成本节省（502_cold_rebalance）。
+503. 冷门池容量：参与率5%/10%上限下1万/10万/100万账本可否成交，冲击成本估计。交付 research/helper/503_cold_capacity/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:42 参与率5%/10%从未触发，真约束是1万一手门槛（终值1.5297）与100万冲击未核实（1.5307），10万最轻1.7643（503_cold_capacity）。
+504. 冷门池滑点压力：买入加0.3/0.5/1%滑点叠加0.5%成本终值。交付 research/helper/504_cold_slippage/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:42 0.5%成本叠滑点0.3/0.5/1%终值1.4945/1.2636/0.8326，早段滑点0.3%即<1，容忍上限在0.5%以内、量级未核实（504_cold_slippage）。
+505. 冷门池滚动样本外：前3年定参、下1年检验，三窗周t。交付 research/helper/505_cold_rolling_oos/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:42 真滚动OOS三窗连乘1.2432、合并周t=0.31不显著，训练最优系统性衰减=选择噪声，冻结规则为伪OOS（505_cold_rolling_oos）。
+506. 冷门池纸面跟踪台账：自2026-12-14起每周记录候选、入场价、到期收益，固定字段。交付 research/helper/506_cold_paper_ledger/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:42 纸面台账17字段模板定版（12-14起每周记候选/入场价/到期收益，示例未核实、无买入指令），基线复算1.9264（506_cold_paper_ledger）。
 507. 冷门定义替代：成交额分位vs换手率分位vs波动率分位，三者交叉终值。交付 research/helper/507_cold_def_alt/（report.md含P2固定表+run.py+output.txt）。
 508. 冷门池与大盘beta：对沪深300回归的alpha、beta与t值，剔除beta后是否仍有超额。交付 research/helper/508_cold_alpha_beta/（report.md含P2固定表+run.py+output.txt）。
 509. 冷门池熊市表现：指数回撤超10%的区间内收益与回撤。交付 research/helper/509_cold_bear/（report.md含P2固定表+run.py+output.txt）。
