@@ -1730,8 +1730,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1347. 北向季度快照版信号可行性：2024-08后季度披露下北向+冷门交叉的样本量与时滞核算，只判可行性不回测选参；交付 research/helper/1347_*/（report.md+run.py+output.txt，按P2固定表）。 ✅ 2026-12-13 06:14 北向季度版策略验证不可行:快照交叉每季中位1-3只/独立季8/0季填满8槽,信息年龄中位35日与10日持有错配,本地0行覆盖未核实(1347_north-quarterly-feasibility)。
 
 ### EE节（自续写 2026-12-13 06:14，1343–1347全交、无过线；按1343卡点/1345判别线缺口/1346清单第一步续写1348–1352，不扫新参数）
-1348. eps两腿纸面判别线预注册：基于1339/1345写死观察期长度、退役/维持线与灰区处置，12-14前冻结只登记不回测选参；交付 research/helper/1348_*/（report.md+run.py+output.txt，按P2固定表）。
-1349. HF分钟试点第一步清单：按1346实用口径生成信号股日拉取清单并核实HF文件组织/清单接口，只列清单不下载全量；交付 research/helper/1349_*/（report.md+run.py+output.txt，按P2固定表）。
-1350. 12-14纸面首日预演：用2026-12-11最新日线按1345模板干跑eps两腿+W4候选/触发/台账一行，核对字段可填性；交付 research/helper/1350_*/（report.md+run.py+output.txt，按P2固定表）。
-1351. 2015小闭环Actions路径核实：核实仓库workflow能否跑1343 --live五只（触发方式/输入/产物），只核实规格不dispatch全量；交付 research/helper/1351_*/（report.md+run.py+output.txt，按P2固定表）。
-1352. 北向方向关闭入账：合并17/51/1347证据写关闭判据与重开条件（日频恢复或独立季达标），不回测；交付 research/helper/1352_*/（report.md+run.py+output.txt，按P2固定表）。
+1348. eps两腿纸面判别线预注册：基于1339/1345写死观察期长度、退役/维持线与灰区处置，12-14前冻结只登记不回测选参；交付 research/helper/1348_*/（report.md+run.py+output.txt，按P2固定表）。 ✅ 2026-12-13 06:20 eps判别线冻结:240日主判定,退役NAV050<0.90或vsEW<0.95或回撤<-0.30,维持须四线+活动量全达,灰区只延长一次至360日,维持不等于过线(1348_eps-paper-prereg)。
+1349. HF分钟试点第一步清单：按1346实用口径生成信号股日拉取清单并核实HF文件组织/清单接口，只列清单不下载全量；交付 research/helper/1349_*/（report.md+run.py+output.txt，按P2固定表）。 ✅ 2026-12-13 06:20 清单11077股日/929只全在HF库,按票单文件下载量7.093GB为留存65.8-90.7MB的78.2倍,下一步逐票流式过滤或先探Range未核实(1349_hf-minute-manifest)。
+1350. 12-14纸面首日预演：用2026-12-11最新日线按1345模板干跑eps两腿+W4候选/触发/台账一行，核对字段可填性；交付 research/helper/1350_*/（report.md+run.py+output.txt，按P2固定表）。 ✅ 2026-12-13 06:20 12-14预演跑通:eps候选1只sz001234/恐慌nDN=12不触发/W4候选20只待竞价落带,daily45字段预填23,缺口name数据源/isST占位/种子与本金未冻结(1350_paper-day1-dryrun)。
+1351. 2015小闭环Actions路径核实：核实仓库workflow能否跑1343 --live五只（触发方式/输入/产物），只核实规格不dispatch全量；交付 research/helper/1351_*/（report.md+run.py+output.txt，按P2固定表）。 ✅ 2026-12-13 06:20 仓库11个workflow无一能跑1343五只,fetch-daily start=2015是10分片全量且merge覆盖data-latest,过五门前不可dispatch须新增pilot workflow(1351_2015-actions-path)。
+1352. 北向方向关闭入账：合并17/51/1347证据写关闭判据与重开条件（日频恢复或独立季达标），不回测；交付 research/helper/1352_*/（report.md+run.py+output.txt，按P2固定表）。 ✅ 2026-12-13 06:20 北向关闭入账:日频不可构造/季度交叉过薄/整季标记时滞错配,重开仅日频恢复/独立季≥20约2029Q3/升月频三条件之一(1352_north-closeout)。
+
+### EF节（自续写 2026-12-13 06:20，1348–1352全交、无过线；按1350开盘前待冻结/1351 pilot workflow/1349 Range探针续写1353–1357，不扫新参数）
+1353. 纸面开盘前冻结清单落地：1350待冻结8项（种子/净值基日/eps本金/name源/isST占位处置等）逐项给冻结值或未核实登记，12-14前生效；交付 research/helper/1353_*/（report.md+run.py+output.txt，按P2固定表）。
+1354. 2015 pilot workflow规格稿：按1351提案写专用workflow yaml草案+门4路径参数化方案，只交规格稿不推workflow不dispatch；交付 research/helper/1354_*/（report.md+run.py+output.txt，按P2固定表）。
+1355. HF Range部分读探针：单票parquet Range请求验行组裁剪可行性（限速单票，403/429即停），量下载放大倍数能否降；交付 research/helper/1355_*/（report.md+run.py+output.txt，按P2固定表）。
+1356. W4竞价落带记录器干跑：用1350的20只候选+历史竞价字段模拟09:25记录流程与填充判定，核字段缺口；交付 research/helper/1356_*/（report.md+run.py+output.txt，按P2固定表）。
+1357. DAILY_2026-12-13预写：汇总1319–1352无过线结论与12-14纸面启动条件，22:00前终版更新；交付 research/helper/1357_*/（report.md+run.py+output.txt，按P2固定表）。
