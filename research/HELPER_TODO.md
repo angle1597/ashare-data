@@ -1226,8 +1226,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 961. 纸面首周字段冻结核对二：947/952/956三项缺口合并清单，12-14首记前未决项逐项标责任与截止，只整理；交付 research/helper/961_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 19:58 三项缺口去重合并未决20项,其中12项须12-14首记前定版/核实,默认双记或标未核实不合并累计,无过线（961_paper-week1-field-freeze-2）。
 
 ### BX节（自续写 2026-12-12 19:58，957–961 已交、无过线，按最接近达标优先续写 962–966；不扫新参数、不做data-recheck类）
-962. W4昨收≥20桶2026尾部6笔逐笔构成：入场日/昨收/开盘比/rp60/gross与同桶非尾部对照，只描述不立过滤；交付 research/helper/962_*/（report.md+run.py+output.txt，按P2固定表）
-963. 冷门门whipsaw段构成：翻转次日再翻50次的连续翻转段长分布/逐年与段内候选供给，只描述；交付 research/helper/963_*/（report.md+run.py+output.txt，按P2固定表）
-964. 三腿2026年6月/10月两月逐腿归因：两月占全年负对数0.7532的逐腿逐笔构成，只描述；交付 research/helper/964_*/（report.md+run.py+output.txt，按P2固定表）
-965. 恐慌2026年27事件逐月聚集：逐月事件数/执行层17笔构成与单笔收益，只描述；交付 research/helper/965_*/（report.md+run.py+output.txt，按P2固定表）
-966. 961的12项首记前未决默认处置演练：逐项未定版时12-14首记的双记/标未核实字段填法示例，只整理不代定版；交付 research/helper/966_*/（report.md+run.py+output.txt，按P2固定表）
+962. W4昨收≥20桶2026尾部6笔逐笔构成：入场日/昨收/开盘比/rp60/gross与同桶非尾部对照，只描述不立过滤；交付 research/helper/962_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 20:04 2026≥20桶尾部6笔昨收中位53.94远高于同桶非尾部32.07,开盘比/rp60无区分,4笔在2026-07,只描述无过线（962_w4-highprevclose-2026-tail6）。
+963. 冷门门whipsaw段构成：翻转次日再翻50次的连续翻转段长分布/逐年与段内候选供给，只描述；交付 research/helper/963_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 20:04 161次翻转构成111段(孤立79+whipsaw32,最长6日),段内pool日均2.9634<非段3.9941系门交替机械记0,只描述无过线（963_cold-gate-whipsaw）。
+964. 三腿2026年6月/10月两月逐腿归因：两月占全年负对数0.7532的逐腿逐笔构成，只描述；交付 research/helper/964_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 20:04 6/10两月占全年负对数0.7532复核无误,6月W4+恐慌双杀冷门空仓、10月恐慌主导,只描述无过线（964_three-leg-2026-jun-oct）。
+965. 恐慌2026年27事件逐月聚集：逐月事件数/执行层17笔构成与单笔收益，只描述；交付 research/helper/965_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 20:04 2026恐慌27事件高度聚集(7月7+11月5占0.4444),聚集月单笔更薄,只描述无过线（965_panic-2026-monthly）。
+966. 961的12项首记前未决默认处置演练：逐项未定版时12-14首记的双记/标未核实字段填法示例，只整理不代定版；交付 research/helper/966_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 20:04 12项首记前未决默认填法演练齐全(38字段双记/标未核实/隔离),附首记日检查顺序,只整理无过线（966_paper-default-fill-drill）。
+
+### BY节（自续写 2026-12-12 20:04，962–966 已交、无过线，按最接近达标优先续写 967–971；不扫新参数、不做data-recheck类）
+967. W4的2026-07尾部聚集月构成：当月信号数/尾部数/单笔分布与2026其余月对照，只描述不立过滤；交付 research/helper/967_*/（report.md+run.py+output.txt，按P2固定表）
+968. 冷门whipsaw段后供给恢复：32段结束后1/3/5日pool日均与段内/非段对照，只描述；交付 research/helper/968_*/（report.md+run.py+output.txt，按P2固定表）
+969. 三腿6/10月恐慌腿重叠：两月恐慌6+6笔与965聚集月事件对齐、执行层重叠构成，只描述；交付 research/helper/969_*/（report.md+run.py+output.txt，按P2固定表）
+970. 恐慌聚集月vs稀疏月篮子构成：2026聚集月与稀疏月篮子大小/跌停家数/收益对照，只描述；交付 research/helper/970_*/（report.md+run.py+output.txt，按P2固定表）
+971. DAILY_20261212晚间更新：22:00前汇总当日打勾计数（含957–970）、过线0、卡点与12-13的124触发，更新 research/helper/DAILY_20261212.md；交付 research/helper/971_*/（report.md+run.py+output.txt，按P2固定表）
