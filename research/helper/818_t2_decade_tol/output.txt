@@ -1,0 +1,15 @@
+BASE818 W4 mu0=0.00348 sd0=0.04660 s_mu_over_sd=0.07468 t0=1.30 weeks0=303 min_f_10y=0.895 max_g_10y=1.111 (813: W4 0.895/1.111, COLD 0.789/1.234)
+BASE818 COLD mu0=0.00223 sd0=0.02773 s_mu_over_sd=0.08043 t0=1.40 weeks0=303 min_f_10y=0.789 max_g_10y=1.234 (813: W4 0.895/1.111, COLD 0.789/1.234)
+RATIO818 COLD/W4 mu=0.6408 sd=0.5950 s=1.0769 t0=1.0769
+LOG818 ln_s_gap=+0.0741 = ln_mu_gap -0.4450 - ln_sd_gap -0.5191 (mu part -0.4450, sd part +0.5191)
+COMBO818 mu_from=W4 sd_from=W4 mu=0.00348 sd=0.04660 s=0.07468 implied_t0=1.300 min_f=0.895 max_g=1.111
+COMBO818 mu_from=W4 sd_from=COLD mu=0.00348 sd=0.02773 s=0.12551 implied_t0=2.185 min_f=0.297 max_g=2.132
+COMBO818 mu_from=COLD sd_from=W4 mu=0.00223 sd=0.04660 s=0.04786 implied_t0=0.833 min_f=1.723 max_g=0.404
+COMBO818 mu_from=COLD sd_from=COLD mu=0.00223 sd=0.02773 s=0.08043 implied_t0=1.400 min_f=0.789 max_g=1.234
+DECOMP818 min_f gap_COLD_minus_W4=-0.105 order_mu_first mu=+0.828 sd=-0.934 order_sd_first sd=-0.598 mu=+0.492 shapley mu=+0.660 sd=-0.766 shapley_sum=-0.105
+DECOMP818 max_g gap_COLD_minus_W4=+0.124 order_mu_first mu=-0.707 sd=+0.831 order_sd_first sd=+1.022 mu=-0.898 shapley mu=-0.802 sd=+0.926 shapley_sum=+0.124
+SLACK818 margin_decay_tolerated W4=0.105 COLD=0.211 ratio=2.002 vol_amplification_tolerated W4=0.111 COLD=0.234 ratio=2.118 t0_ratio=1.0769 elasticity_ln_slack_f_over_ln_t=9.37 elasticity_ln_slack_g_over_ln_t=10.13
+SCALE818 W4 x2 min_f=0.895 max_g=1.111 x0.5 min_f=0.895 max_g=1.111
+SCALE818 COLD x2 min_f=0.789 max_g=1.234 x0.5 min_f=0.789 max_g=1.234
+EQUALT818 COLD_mu_rescaled_to_t0_1.30 mu=0.00207 min_f=0.895 max_g=1.111 (=W4 bounds) W4_mu_rescaled_to_t0_1.40 mu=0.00375 min_f=0.789 max_g=1.234 (=COLD bounds) residual_gap_after_equal_t=0.000
+DONE818 trials=8 counterfactual boundary solves (4 mu/sd combos x f/g) + scale/equal-t checks; inputs=813/808 published numbers only; descriptive decomposition only, no candidate
