@@ -1,0 +1,60 @@
+1238 crawl-auction hunk2 regen draft check (offline; no push/dispatch/network)
+head_auction.py lines=97 bytes=4525 sha256=783ac71581e52e50fe635b9ebba67d4fb698173bfa9a80ebfb6886943d883281
+head blob sha (from 1233 PAT get-file, recorded): bae85087ccc7dccc6057d9e3e1595472f4720fd1
+patch_draft.diff lines=124 sha256=a41f9f6521f7a8be9c71be8623a01755495576a6bacc184c0c7c962b6eef1193
+diff hunks=['@@ -9,6 +9,64 @@', '@@ -75,20 +133,50 @@']
+apply git: check/dry-run exit=0 apply exit=0
+apply patch: check/dry-run exit=0 apply exit=0
+patched lines=185 sha256=c43efba32ae5d1533ebc9f29d5159fa09aabca7429c3f8b7b719d5dde56a45a3
+py_compile patched: OK
+
+== TEXT CHECKS
+  diff file headers: ['--- a/crawl/auction.py', '+++ b/crawl/auction.py']
+  token 'MAX_GAP = 15': present
+  token 'SKIP_NO_GAP': present
+  token 'RATE_LIMIT_STOP': present
+  token '"403" in err or "429" in err': present
+  token 'LOUD_FAIL_GAP': present
+  token 'LOUD_FAIL_EMPTY': present
+  token 'LOUD_FAIL_DATE': present
+  token 'LOUD_FAIL_ASSET_MISSING': present
+  token 'LOUD_FAIL_SERIES': present
+  token 'WARN_TODAY_FORMAL_PENDING no auction rows, series only': present
+  token 'def plan_days': present
+  token 'def _asset_dates': present
+  token 'raise SystemExit(0)': present
+  token 'a_pub': present
+  patched 'if a.empty and s.empty:' count=1 (merged single guard)
+  order: RATE_LIMIT_STOP@6438 LOUD_FAIL_SERIES@7231 first upsert@8143
+
+== EXTRACTED REAL CODE (MAX_GAP=15)
+P1 normal Mon: days=['2026-12-07']
+P2 gap1 late Tue: days=['2026-12-07', '2026-12-08']
+P3 gap15 boundary: days=['2026-11-24', '2026-11-25', '2026-11-26', '2026-11-27', '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-14']
+P4 gap16 over limit: SystemExit LOUD_FAIL_GAP 缺口 16 交易日 > MAX_GAP=15，需手动 backfill 核对
+P5 Fri late to Sat: days=['2026-12-11']
+P6 weekend no gap SKIP: days=[]
+P7 holiday no gap SKIP: days=[]
+P8 pre-holiday late into holiday: days=['2026-12-23']
+P9 calendar fail: SystemExit LOUD_FAIL_CALENDAR 2026-12-05: calendar down (synthetic)
+A1 gh download 403 stop: SystemExit RATE_LIMIT_STOP gh download auc_202612.parquet: HTTP 403 rate limit
+A2 gh download 429 stop: SystemExit RATE_LIMIT_STOP gh download auc_202612.parquet: HTTP 429 too many
+A3 asset missing all 3 months: SystemExit LOUD_FAIL_ASSET_MISSING auc 资产读不到/为空，拒绝猜缺口，先手动 backfill 建仓
+A4 asset read ok: have=['2026-12-04', '2026-12-07']
+
+== TAIL MIRROR SIMULATION (pre-publish validation, merged empty guard)
+S1 normal: exits=[0] tags=['OK'] pub_auc=['2026-12-07'] pub_series=['2026-12-07'] lost=[] silent_lost=0
+S2 today pending a-empty then refill: exits=[0, 0] tags=['WARN_TODAY_FORMAL_PENDING series-only', 'OK'] pub_auc=['2026-12-07'] pub_series=['2026-12-07', '2026-12-07'] lost=[] silent_lost=0
+S3 today pending err-only rows then refill: exits=[0, 0] tags=['WARN_TODAY_FORMAL_PENDING series-only', 'OK'] pub_auc=['2026-12-07'] pub_series=['2026-12-07', '2026-12-07'] lost=[] silent_lost=0
+S4 gap batch hist ok + today pending: exits=[0, 0] tags=['WARN_TODAY_FORMAL_PENDING', 'OK'] pub_auc=['2026-12-04', '2026-12-07'] pub_series=['2026-12-04', '2026-12-07', '2026-12-07'] lost=[] silent_lost=0
+S5 both empty today: exits=[1] tags=['LOUD_FAIL_EMPTY no auction rows'] pub_auc=[] pub_series=[] lost=['2026-12-07'] silent_lost=0
+S6 series empty but expected: exits=[1] tags=['LOUD_FAIL_SERIES'] pub_auc=[] pub_series=[] lost=['2026-12-07'] silent_lost=0
+S7 SERIES=0 series empty ok: exits=[0] tags=['OK'] pub_auc=['2026-12-07'] pub_series=[] lost=[] silent_lost=0
+S8 pre-2025-07-22 no series ok: exits=[0] tags=['OK'] pub_auc=['2025-07-21'] pub_series=[] lost=[] silent_lost=0
+S9 hist day empty, series present: exits=[1] tags=['LOUD_FAIL_EMPTY hist'] pub_auc=[] pub_series=[] lost=['2026-12-07', '2026-12-08'] silent_lost=0
+S10 source err 403 stop: exits=[1] tags=['RATE_LIMIT_STOP'] pub_auc=[] pub_series=[] lost=['2026-12-07'] silent_lost=0
+S11 source err 429 stop: exits=[1] tags=['RATE_LIMIT_STOP'] pub_auc=[] pub_series=[] lost=['2026-12-07'] silent_lost=0
+S12 batch series missing hist day: exits=[1] tags=['LOUD_FAIL_SERIES'] pub_auc=[] pub_series=[] lost=['2026-12-04', '2026-12-07'] silent_lost=0
+
+SCENARIOS=25 CHECKS=68 FAILS=0 silent_lost_total=0 trials=0
+DONE no push, no dispatch, no workflow modified, no network
