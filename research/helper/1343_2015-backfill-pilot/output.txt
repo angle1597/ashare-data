@@ -1,0 +1,24 @@
+== DRY-RUN (no network) ==
+plan: 1x query_stock_basic + 5x query_history_k_data_plus 2015-01-01..2018-08-31
+fields=date,code,open,high,low,close,preclose,volume,amount,turn,tradestatus,isST,pctChg adjustflag=3 frequency=d interval>=1s stop-on-error/403/429 no-retry
+local meta rows=3397
+ sample sh.600000 {'code': 'sh.600000', 'name': '浦发银行', 'ipoDate': '1999-11-10', 'outDate': '', 'type': '1', 'status': '1'}
+ sample sz.000001 {'code': 'sz.000001', 'name': '平安银行', 'ipoDate': '1991-04-03', 'outDate': '', 'type': '1', 'status': '1'}
+ sample sh.601021 {'code': 'sh.601021', 'name': '春秋航空', 'ipoDate': '2015-01-21', 'outDate': '', 'type': '1', 'status': '1'}
+ sample sh.600432 {'code': 'sh.600432', 'name': '退市吉恩', 'ipoDate': '2003-09-05', 'outDate': '2018-07-13', 'type': '1', 'status': '0'}
+ sample sz.000511 {'code': 'sz.000511', 'name': '烯碳退', 'ipoDate': '1993-05-18', 'outDate': '2018-07-18', 'type': '1', 'status': '0'}
+baostock import: FAIL No module named 'baostock' (live需先装: pip install --target /tmp/bs_pkg baostock, 再 PYTHONPATH=/tmp/bs_pkg)
+daily_bs exists: True /home/hatch/workspace/18w-work/data/daily_bs.parquet
+门1 行数对账:2015年union交易日数;每只2015行数/缺日数(缺日须能由停牌/未上市/已退市解释)
+门2 isST真实性:样本isST_true>0且逐月/逐年变动(全0或全1=占位嫌疑,判未过/未核实)
+门3 退市覆盖:query_stock_basic中outDate落在2015-2017的主板股数>0;退市样本末行日期<=outDate且接近
+门4 2018重叠一致:2018-01样本行与本地daily_bs.parquet逐值比对(close/preclose/isST/tradestatus)
+门5 停牌占比:tradestatus=0占比在0..30%量级(全0或异常高=字段不可信)
+live命令: PYTHONPATH=/tmp/bs_pkg python3 -u run.py --live > output.txt 2>&1
+
+== LIVE attempt 2026-12-13 (single try, no retry) ==
+== LIVE pilot: 5 stocks, rate-limited, stop on error ==
+[Errno 104] Connection reset by peer
+接收数据异常，请稍后再试。
+login error_code=10002007 error_msg=网络接收错误。
+STOP login: error_code=10002007 error_msg=网络接收错误。 (按纪律停,不重试不绕限)
