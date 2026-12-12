@@ -1314,10 +1314,10 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1025. 三腿2026-08 W4剩余正部8-31队列构成：1020的sh605006/sh600714入选种子与7-31带入对照，只描述；交付 research/helper/1025_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 21:11 剩余正部均值0.0042中8-31占0.6642(sh605006占0.5489/sh600714占0.1153),7-31带入正部非零0.0014占0.3358全为sh603171,只描述无过线（1025_three-leg-2026aug-w4-0831-cohort）。
 1026. DAILY_20261212终版二：22:00前汇总当日打勾计数（含1012-1021）、过线0、卡点与12-13的124触发，更新 research/helper/DAILY_20261212.md；交付 research/helper/1026_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 21:11 DAILY_20261212终版二已推(打勾1013/当日870/1012-1021全打勾/正式过线0/卡点13/明日124)（1026_daily-final2）。
 
-1027. 冷门池v2 参数邻域：价格下限3/4/5元、市值分档，扣0.5%终值中位与两段；交付 research/helper/1027_*/（report.md+run.py+output.txt，按P2固定表）
-1028. 冷门池v2 滑点0.3/0.5/1%逐档终值与回撤；交付 research/helper/1028_*/（report.md+run.py+output.txt，按P2固定表）
-1029. 冷门池v2 资金容量：按当日成交额1%/2%/5%上限约束后的收益衰减；交付 research/helper/1029_*/（report.md+run.py+output.txt，按P2固定表）
-1030. 冷门池v2 涨停买不进/跌停卖不出剔除后对照；交付 research/helper/1030_*/（report.md+run.py+output.txt，按P2固定表）
+1027. 冷门池v2 参数邻域：价格下限3/4/5元、市值分档，扣0.5%终值中位与两段；交付 research/helper/1027_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 21:17 价格邻域非单调(≥4终值1.8234/≥5 2.0684,配对区间跨1),真市值无字段未核实、amt20代理三档与槽位饥饿不可分,邻域最高点不选参,无过线（1027_cold-price-floor-mktcap）。
+1028. 冷门池v2 滑点0.3/0.5/1%逐档终值与回撤；交付 research/helper/1028_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 21:17 滑点并入总成本0.3/0.5/1%终值中位2.3697/1.9978/1.3029、回撤-0.2222/-0.2458/-0.3302,终值=2平衡成本插值0.4987%,真实滑点未核实,无过线（1028_cold-slippage-tiers）。
+1029. 冷门池v2 资金容量：按当日成交额1%/2%/5%上限约束后的收益衰减；交付 research/helper/1029_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 21:17 容量拐点100万-1000万间:1万/10万不受1%成交额上限影响、100万终值1.9886近乎无损、1000万·1%塌至1.2143系仓位缩放,只描述无过线（1029_cold-capacity-amtcap）。
+1030. 冷门池v2 涨停买不进/跌停卖不出剔除后对照；交付 research/helper/1030_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 21:17 严格剔除版终值2.0435 vs基线1.9978差只来自中位1笔强制卖出及级联、次日重试1.9406拖累,涨跌停成交限制非冷门系统性问题,无过线（1030_cold-limitupdown-exclusion）。
 1031. 冷门池v2 滚动样本外：按年滚动12月训练/6月测试，逐窗t值；交付 research/helper/1031_*/（report.md+run.py+output.txt，按P2固定表）
 1032. 冷门池v2 按周等权t值与随机同数量主板对照组（1000次抽样）；交付 research/helper/1032_*/（report.md+run.py+output.txt，按P2固定表）
 1033. W4主线 参数邻域（持有天数±2、入选阈值±）终值热图；交付 research/helper/1033_*/（report.md+run.py+output.txt，按P2固定表）
