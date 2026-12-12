@@ -1,0 +1,13 @@
+PASS ledger_load_1371: fields={'daily.csv': 45, 'trades.csv': 37, 'signals.csv': 30} rows=1/1/1 base_nav=1.0 seed=0 eps_prefill_intact
+PASS counter_import_1381: rule_tail=judge-immediate-1375 count=0/50 state=COUNTING_50
+PASS day1_band3_ledger: accepted=3 counter=3/50 counted_sum=3 daily_cum=3 f0_rows=1 out_of_band_no_trade_row
+PASS undecided_then_resolve_ledger: undecided_counts0=True resolve->counted count=4 state=COUNTING_50 counter=4 counted_sum=4 daily_cum=4
+PASS reach50_pending_ledger: state=PENDING_JUDGE counter=50 counted_sum=50 daily_cum=50 trades_w4=50 signals=51 daily_rows=50
+PASS correction_rollback_ledger: effective_rollback count=49 state=COUNTING_50 counted_sum=49 daily_cum=49 corr_row_counts=0 correction_of=s6
+PASS refill50_pending_ledger: counter=50 state=PENDING_JUDGE counted_sum=50 daily_cum=50
+PASS finalize_terminal_ledger_note: verdict=RETIRED n=50 net_mean=0.0 daily_note=judge@50=RETIRED counted_sum=50
+PASS terminal_correction_note_only_ledger: note_only_no_reversal counter=50 snapshot_unchanged counted_sum=50 daily_cum=50 victim_row_counts=1 note_in_trade+daily
+PASS terminal_batch_rejected_no_rows: accepted=0 trades_rows_unchanged=52 counted_sum=50
+PASS eps_prefill_untouched_no_dup_ids: eps_row_intact trade_ids=52_unique signal_ids=52_unique
+TABLES daily_rows=51 trades_rows=52 signals_rows=52 w4_counted=50 counter=50/50 state=RETIRED verdict=RETIRED
+SUMMARY 11/11 PASS (1381计数器+1371三表串联干跑，合成非回测；真实计数仍0/50，未核实项见report)
