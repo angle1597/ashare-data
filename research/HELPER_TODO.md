@@ -607,11 +607,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 484. 多重检验折扣：统计仓内已试策略总数，做Bonferroni/BH校正后仍显著的清单。交付 research/helper/484_multiple_testing/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:08 已✅470/496、结论层p=17仅m=17下限Bonferroni存活4/BH8，分母≥470两者存活0，无可交易显著性（484_multiple_testing）。
 485. 策略相关性矩阵：各候选策略周收益相关系数与组合后回撤，找真正互补者。交付 research/helper/485_corr_matrix/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:08 周相关62-W4仅0.0155为真互补（组合2.8976/MDD-0.1908），三腿3.8568靠41右尾且核心分档未核实，组合与单票互斥仅研究（485_corr_matrix）。
 486. 市场状态分层：按指数20日涨跌/波动率分牛熊震荡，各策略分状态收益与t值。交付 research/helper/486_regime_split/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:08 状态方向因策略而反无通用门控：冷门牛市格2.5719配对t=0.99不显著、W4任一状态门控全输无门控3.6562，10格Bonferroni无过线（486_regime_split）。
-487. 2024年9月极端行情专项：924行情前后策略表现单独拆，剔除该段后结论是否成立。交付 research/helper/487_sep2024_excl/（report.md含P2固定表+run.py+output.txt）。
-488. 换手与成本拆账：每策略年换手、成本占毛收益比，成本占比>50%标红。交付 research/helper/488_turnover_cost/（report.md含P2固定表+run.py+output.txt）。
-489. 信号衰减曲线：信号日后T+1到T+20逐日累计超额，找最优持有期并检查是否前视。交付 research/helper/489_signal_decay/（report.md含P2固定表+run.py+output.txt）。
-490. T+1开盘买入与收盘买入差：同信号用次日开盘/次日收盘/次日VWAP三种成交价，量化执行假设敏感度。交付 research/helper/490_entry_price_variants/（report.md含P2固定表+run.py+output.txt）。
-491. 数据泄漏审计：逐项策略脚本检查是否使用未来财报日/复权因子/行业分类，列出疑点与修复。交付 research/helper/491_leak_audit/（report.md含P2固定表+run.py+output.txt）。
+487. 2024年9月极端行情专项：924行情前后策略表现单独拆，剔除该段后结论是否成立。交付 research/helper/487_sep2024_excl/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:16 剔924后两策略结论成立且相对等权更强（冷门1.9264→剔核心窗1.5925、W4 3.6677不变、等权1.3380→1.0443），924是等权命门非策略命门（487_sep2024_excl）。
+488. 换手与成本拆账：每策略年换手、成本占毛收益比，成本占比>50%标红。交付 research/helper/488_turnover_cost/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:16 年买入换手冷门15.4253/W4 25.9349/41 19.8947，0.5%成本利润占比三者全>50%标红、1%全红，无过线（488_turnover_cost）。
+489. 信号衰减曲线：信号日后T+1到T+20逐日累计超额，找最优持有期并检查是否前视。交付 research/helper/489_signal_decay/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:16 冷门超额累积至h=20边界+0.0170（20日外未测）、W4 h=1..2见顶后回吐至-0.0107，前视无迹象、40格Bonferroni不过线不改规则（489_signal_decay）。
+490. T+1开盘买入与收盘买入差：同信号用次日开盘/次日收盘/次日VWAP三种成交价，量化执行假设敏感度。交付 research/helper/490_entry_price_variants/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:16 冷门开盘/VWAP代理终值1.7117/1.7428逊收盘1.9149，W4收益全在开盘低开价（同池开盘1.9836 vs收盘0.4972），VWAP为代理未核实（490_entry_price_variants）。
+491. 数据泄漏审计：逐项策略脚本检查是否使用未来财报日/复权因子/行业分类，列出疑点与修复。交付 research/helper/491_leak_audit/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:16 386个run.py无未标注未来函数泄漏，泄漏面在Cf水平量/行业快照映射/同日门时点口径，无过线（491_leak_audit）。
 492. 复权口径一致性：前复权/后复权/不复权对收益与涨跌停判定的影响，核对除权日误判。交付 research/helper/492_adjust_check/（report.md含P2固定表+run.py+output.txt）。
 493. 报告数字复跑抽检：随机抽10份已✅报告，重跑run.py对比output.txt与report.md表头数字，不一致列清单。交付 research/helper/493_rerun_audit/（report.md含P2固定表+run.py+output.txt）。
 494. 正式过线清单总复核：汇总所有项，按扣0.5%终值中位≥2倍＋两段赚＋滚动样本外成立严格筛，给出唯一清单与反例。交付 research/helper/494_final_gate/（report.md含P2固定表+run.py+output.txt）。
