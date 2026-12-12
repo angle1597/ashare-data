@@ -1,0 +1,40 @@
+DATA v2 T=1500 N=3446 days 2020-09-28..2026-12-08
+INPUT_SHA256 /home/hatch/workspace/18w-work/data/cache_full5_v2.npz d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605
+INPUT_SHA256 /home/hatch/workspace/18w-work/bs_aligned_v2.npz 9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf
+TRIALS 3 directions x 1 frozen grid (x3 costs reported), no tuning
+WINDOW 2021-01-04..2026-11-30 (1431 trading days)
+FUNNEL main=3446 elig_stockdays_window=3906323
+BENCH472 canon_PIT_EW gross_term=1.3380 maxdd=-0.3055 seg21_23=1.2009 seg24_26=1.1141 weekly_t=0.582 (472: gross1.3380, 0.5%cost1.2434)
+FUNNEL sig1=82306 sig2=82487 sig3_raw=7528 fridays=302
+
+== D1_overnight_minus_intraday_topdecile_H5 cohorts=289 trades=79931 cohort_size_med=280 trade_gross_mean=-0.0005 median=-0.0037 win=0.4629
+ cost=0.0025 term=0.8289 maxdd=-0.1855 seg21_23=0.9358 seg24_26=0.8857 rand_term_med=0.8507 p10=0.8408 p90=0.8623
+ cost=0.005 term=0.7173 maxdd=-0.2940 seg21_23=0.8729 seg24_26=0.8217 rand_term_med=0.7361 p10=0.7276 p90=0.7462
+ cost=0.01 term=0.5370 maxdd=-0.4709 seg21_23=0.7595 seg24_26=0.7071 rand_term_med=0.5512 p10=0.5448 p90=0.5587
+ weekly n=303 t_vs0=-2.405 t_vs_bench=-1.611 t_vs_random=-0.485
+ yearly_0.5pct {2021: 0.9835, 2022: 0.9415, 2023: 0.9428, 2024: 0.9202, 2025: 1.009, 2026: 0.885}
+ rolling_pseudoOOS_frozen_rule y2024=0.9202 y2025=1.009 y2026=0.885
+ bootstrap_weekly1000 term_p10=0.5985 p50=0.7204 p90=0.8560
+ VERDICT DEAD (frozen criterion; 正式过线另需终值中位>=2)
+
+== D2_downside_semivar_share_topdecile_H5 cohorts=289 trades=81297 cohort_size_med=284 trade_gross_mean=0.0021 median=0.0000 win=0.4933
+ cost=0.0025 term=0.9709 maxdd=-0.0987 seg21_23=0.9819 seg24_26=0.9887 rand_term_med=0.8465 p10=0.8366 p90=0.8581
+ cost=0.005 term=0.8402 maxdd=-0.1711 seg21_23=0.9160 seg24_26=0.9172 rand_term_med=0.7325 p10=0.7240 p90=0.7426
+ cost=0.01 term=0.6291 maxdd=-0.3784 seg21_23=0.7970 seg24_26=0.7893 rand_term_med=0.5484 p10=0.5421 p90=0.5560
+ weekly n=303 t_vs0=-1.462 t_vs_bench=-1.156 t_vs_random=3.275
+ yearly_0.5pct {2021: 0.9977, 2022: 0.9646, 2023: 0.9517, 2024: 0.9625, 2025: 1.0154, 2026: 0.9385}
+ rolling_pseudoOOS_frozen_rule y2024=0.9625 y2025=1.0154 y2026=0.9385
+ bootstrap_weekly1000 term_p10=0.7249 p50=0.8408 p90=0.9746
+ VERDICT DEAD (frozen criterion; 正式过线另需终值中位>=2)
+
+== D3_volume_absorption_event_H10 cohorts=1138 trades=5617 cohort_size_med=4 trade_gross_mean=0.0066 median=-0.0014 win=0.4857
+ cost=0.0025 term=0.7914 maxdd=-0.3901 seg21_23=0.9683 seg24_26=0.8172 rand_term_med=0.7730 p10=0.6705 p90=1.0210
+ cost=0.005 term=0.5954 maxdd=-0.4628 seg21_23=0.8391 seg24_26=0.7096 rand_term_med=0.5816 p10=0.5044 p90=0.7682
+ cost=0.01 term=0.3369 maxdd=-0.6765 seg21_23=0.6299 seg24_26=0.5349 rand_term_med=0.3291 p10=0.2854 p90=0.4348
+ weekly n=303 t_vs0=-1.166 t_vs_bench=-3.090 t_vs_random=0.013
+ yearly_0.5pct {2021: 1.0939, 2022: 0.8776, 2023: 0.874, 2024: 0.8119, 2025: 1.192, 2026: 0.7332}
+ rolling_pseudoOOS_frozen_rule y2024=0.8119 y2025=1.192 y2026=0.7332
+ bootstrap_weekly1000 term_p10=0.3357 p50=0.6003 p90=1.0273
+ VERDICT DEAD (frozen criterion; 正式过线另需终值中位>=2)
+
+DONE 3 directions, no tuning, no retry
