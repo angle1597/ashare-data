@@ -1,0 +1,20 @@
+SRC966 helper961/report.md pre_1214_ids=1,2,3,4,5,6,7,14,15,16,19,20 n=12
+ITEMS966 total=12 fields_total=38 markers=DRAFT,假设,双记,未核实,核对,留空,记录,隔离 trials=0
+ITEM966 id=1 fields=4 names=gate_A_above_D,gate_B_above_Dminus1,gate_official,count_merge name=门时点A above[D] vs B above[D-1]
+ITEM966 id=2 fields=4 names=entry_price_assumed_Dplus1_open,entry_price_engine_D_close,entry_price_official,ret_gross/ret_net name=纸面成交假设(D+1开盘 vs D收盘,B成交未定)
+ITEM966 id=3 fields=3 names=row_prefix,in_official_cum,backfill_1204_B name=947的17行转正式/作废与B的12-04三行补记
+ITEM966 id=4 fields=3 names=eps_ttm,eps_filter_applied,eps_source name=eps_ttm过滤(875)
+ITEM966 id=5 fields=3 names=free_slots_before,holdings_real_paper,engine_sim_slots name=free_slots_before/真实空槽与在持
+ITEM966 id=6 fields=3 names=slot_id,pick_method,pick_seed name=slot_id/pick_method/抽取seed记录
+ITEM966 id=7 fields=3 names=isST,isST_source_date,elig_note name=12-09~11 isST占位False与elig虚增
+ITEM966 id=14 fields=3 names=auction_workflow_trigger,auction_last_run,auction_http_status name=竞价工作流触发时刻/最近run结论(B1)
+ITEM966 id=15 fields=3 names=seed_candidates_path,seed_path_confirmed_at,candidate_source name=63的seed candidates.csv实际路径(A1)
+ITEM966 id=16 fields=3 names=cache_end_date,Tminus1_date,funnel_anomaly name=120缓存止日与T-1是否为12-11(A2)
+ITEM966 id=19 fields=3 names=record_time,signal_known_at,timeline_conflict_note name=时序冲突:09:32记录 vs 9:20/9:25/9:26/15:30链路
+ITEM966 id=20 fields=3 names=rules_version,rules_frozen,version_change_note name=rules_version仍为DRAFT未冻结
+ORDER966 stage=12-13晚/12-14开盘前 ids=15,16,14 action=确认seed路径、缓存止日/T-1、竞价工作流触发与最近run
+ORDER966 stage=09:20前 ids=7,4,5,6 action=候选资格:isST占位标注、eps标未核实、空槽/槽位/seed标注
+ORDER966 stage=09:25-09:32 ids=1,19,2 action=门双记(provisional)、记录时刻双记、成交假设价双记
+ORDER966 stage=首记落表时 ids=3,20 action=RECON-隔离核对、rules_version维持DRAFT
+ORDER966 stage=15:30后/收盘回填 ids=1,19,2 action=gate_A收盘回填、时序冲突注记、ret仍留空
+CHECKS966 count12=OK ids_match_961pre=OK each_fields>=3=OK each_has_marker=OK order_covers12=OK no_official_claim=OK
