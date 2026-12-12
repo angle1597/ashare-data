@@ -1,0 +1,26 @@
+830 recheck47 landing check
+PANEL exists=True size=83061558 days=1500 2020-09-28..2026-12-08
+panel has 2026-12-10=False 2026-12-11=False
+DAILY_BS exists=True size=194997967
+daily_bs footer read failed: No module named 'pyarrow' 未核实
+DATA3Y exists=True size=87988796
+data3y fields=date,code,symbol,open,high,low,close,volume,amount,prev_close,isST,turnover,source
+data3y 2026-12-09 rows=3192 amount_nn=0 isST_nn=0 turnover_nn=0
+data3y 2026-12-10 rows=3192 amount_nn=0 isST_nn=0 turnover_nn=0
+data3y 2026-12-11 rows=3191 amount_nn=0 isST_nn=0 turnover_nn=0
+VERDICT both_complete=False action=no_rerun_check_premises_only
+PREMISE 826 kge8 signals=54 deferred_n=2 share=0.0370 found=True
+PREMISE 826 ordinary signals=583 deferred_n=19 share=0.0326 found=True
+PREMISE 826 defer means kge8=-0.2397 ordinary=-0.1066 found=True
+ARITH826 2/54=0.0370 19/583=0.0326 report_has_3.70%=True report_has_-23.97%=True
+PREMISE 827 header792_cols=20 formal_nav_1pct_present=False found=True
+PREMISE 827 FAIL exit=1 annotation_checks=9/9 found=True
+ARITH827 report_has_9/9=True
+PREMISE 828 misread lines=12 (5/10/20y x4) all gap=0 found=True
+PREMISE 828 deltas only -7.14%/+7.69% each year found=True
+ARITH828 misread_lines=12 deltas=['+7.69', '-7.14'] years=['10', '20', '5'] report_has_7.14=True
+PREMISE 829 EXTRA 2026-08-31 box=top op=0.9691 r=-0.0365 k=3 found=True
+PREMISE 829 allk aug2026 n=5 mean=-0.0590 dn=1 found=True
+ARITH829 (4*-0.0646 + -0.0365)/5=-0.0590 report_has_0.9691=True report_has_-5.90%=True
+PREMISES 9/9 consistent
+DONE830 descriptive recheck only, no candidate, no rerun if data not landed
