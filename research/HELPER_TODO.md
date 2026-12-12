@@ -644,3 +644,29 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 519. 数据止于2026-12-08的补数检查：列出缺失日、缺失票，补齐到最新交易日，重跑冷门池最近4周。交付 research/helper/519_data_update/（report.md含P2固定表+run.py+output.txt）。
 520. 历史涨停/退市/ST标签抽样核对：随机200个股日对照交易所公告口径，给错误率。交付 research/helper/520_label_audit/（report.md含P2固定表+run.py+output.txt）。
 521. 本批全部结论汇总：逐项一行，按证伪/观察/过线分类，给唯一清单与下一步建议，交付总表。交付 research/helper/521_batch_summary/（report.md含P2固定表+run.py+output.txt）。
+
+### I 节（Hark 2026-12-12 09:10 续派，522–545）
+522. 冷门池规则冻结纸面台账首周模板核验：用2026-12-14前最新数据生成首批候选清单，字段齐全、剔除涨停买不进。交付 research/helper/522_cold_first_batch/（report.md含P2固定表+run.py+output.txt）。
+523. W4观察名单降级复核：2026折0.9913的原因拆解（成交失败、跌停顺延、行情切换），给出是否值得继续观察。交付 research/helper/523_w4_2026_autopsy/（report.md含P2固定表+run.py+output.txt）。
+524. 冷门池2026年逐月结果：规则冻结，逐月终值与胜率，与主板等权对比。交付 research/helper/524_cold_2026_monthly/（report.md含P2固定表+run.py+output.txt）。
+525. 冷门池与同换手随机对照按年分位：每年单独给p值。交付 research/helper/525_cold_mc_by_year/（report.md含P2固定表+run.py+output.txt）。
+526. 冷门池最近财报不亏过滤的实际影响：加/不加该过滤终值、回撤、周t对比，标明财报字段来源与缺失率。交付 research/helper/526_cold_earnings_filter/（report.md含P2固定表+run.py+output.txt）。
+527. 冷门池价格≥3元过滤敏感：阈值2/3/5/8元对比。交付 research/helper/527_cold_price_floor/（report.md含P2固定表+run.py+output.txt）。
+528. 冷门池涨停买不进的票占比：信号日次日开盘涨停封死比例，按年给出。交付 research/helper/528_cold_limit_fill/（report.md含P2固定表+run.py+output.txt）。
+529. 冷门池T+1卖出日跌停卖不出占比与顺延后损失。交付 research/helper/529_cold_limitdown_exit/（report.md含P2固定表+run.py+output.txt）。
+530. 冷门池换手率分位阈值邻域：10/15/20/25/30分位全列，不选最优，附折扣。交付 research/helper/530_cold_pctile_nbhd/（report.md含P2固定表+run.py+output.txt）。
+531. 冷门池与市值分层：小/中/大市值三档终值与周t。交付 research/helper/531_cold_size_tiers/（report.md含P2固定表+run.py+output.txt）。
+532. 冷门池与上市年限：上市不足1年、1–3年、3年以上分档。交付 research/helper/532_cold_listing_age/（report.md含P2固定表+run.py+output.txt）。
+533. 冷门池与前期涨幅：近20/60日涨跌幅分档，找收益来源。交付 research/helper/533_cold_prior_return/（report.md含P2固定表+run.py+output.txt）。
+534. 冷门池信号拥挤度：同日信号数多/少时收益差异，大盘急跌日表现。交付 research/helper/534_cold_signal_count/（report.md含P2固定表+run.py+output.txt）。
+535. 冷门池等权vs波动率倒数加权终值与回撤。交付 research/helper/535_cold_weighting/（report.md含P2固定表+run.py+output.txt）。
+536. 冷门池多空对照：最热门（高换手）组同口径结果，验证冷热单调性。交付 research/helper/536_cold_hot_mirror/（report.md含P2固定表+run.py+output.txt）。
+537. 冷门池十分位单调性：换手率十分位逐档10日收益与t值。交付 research/helper/537_cold_decile/（report.md含P2固定表+run.py+output.txt）。
+538. 冷门池样本外压力：2018–2020若数据可得则补测，否则说明缺失，给明确结论。交付 research/helper/538_cold_pre2021/（report.md含P2固定表+run.py+output.txt）。
+539. 退市票处理审计：冷门池内退市/长期停牌票的估值口径与对结果影响。交付 research/helper/539_cold_delisting_audit/（report.md含P2固定表+run.py+output.txt）。
+540. 数据补齐后复跑：519完成后用最新交易日重跑冷门池全表并对比旧值。交付 research/helper/540_cold_rerun_latest/（report.md含P2固定表+run.py+output.txt）。
+541. 帮手结论自洽性抽查：随机抽10份已✅报告，从output.txt核对report.md数字逐项一致率。交付 research/helper/541_consistency_audit/（report.md含P2固定表+run.py+output.txt）。
+542. R1池内分流近况复核：用最新数据重跑，三档成本、两段、对照组、t值。交付 research/helper/542_r1_recheck/（report.md含P2固定表+run.py+output.txt）。
+543. R2公告窄口近况复核：同上，注明公告日期字段来源与未来函数检查。交付 research/helper/543_r2_recheck/（report.md含P2固定表+run.py+output.txt）。
+544. 未来函数全面审计：列出所有已✅回测用到的信号日期字段，逐项确认信号只用t−1及以前信息。交付 research/helper/544_lookahead_audit/（report.md含P2固定表+run.py+output.txt）。
+545. 本批汇总：522–544逐项一行，分证伪/观察/过线，给下一步建议。交付 research/helper/545_batch_summary_2/（report.md含P2固定表+run.py+output.txt）。
