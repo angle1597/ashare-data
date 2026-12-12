@@ -1,0 +1,118 @@
+MANIFEST /home/hatch/workspace/18w-work/data/daily_bs.parquet sha256=4d6797284bb9cd15b0b4044c6f996a88a2e5af87bc4ee23774bc174cb2cc2fbc bytes=194997967
+MANIFEST /home/hatch/workspace/18w-work/data/cache_full5_v2.npz sha256=d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605 bytes=83061558
+MANIFEST /home/hatch/workspace/18w-work/bs_aligned_v2.npz sha256=9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf bytes=28960007
+/home/hatch/workspace/goals/goal-4/hidden_files/helper-0837/519_data_update/run.py:112: RuntimeWarning: All-NaN slice encountered
+  hi60 = np.full_like(C,np.nan); hi60[59:] = np.nanmax(sw(Hf,60,axis=0),axis=2)
+PARQUET rows=6648798 cols=14 row_groups=7 schema=['date', 'code', 'open', 'high', 'low', 'close', 'preclose', 'volume', 'amount', 'turn', 'tradestatus', 'isST', 'pctChg', '__index_level_0__']
+PARQUET_DATE min=2018-01-02 max=2026-12-09 ndays=2168 distinct_codes=3397 main_codes=3397
+PARQUET_LAST25_DAYS date n codes main traded isST close_ok
+  2026-11-05 3195 3195 3195 3191 142 3195
+  2026-11-06 3195 3195 3195 3191 142 3195
+  2026-11-09 3195 3195 3195 3191 142 3195
+  2026-11-10 3195 3195 3195 3192 142 3195
+  2026-11-11 3195 3195 3195 3192 142 3195
+  2026-11-12 3195 3195 3195 3191 142 3195
+  2026-11-13 3194 3194 3194 3189 142 3194
+  2026-11-16 3194 3194 3194 3190 142 3194
+  2026-11-17 3194 3194 3194 3190 142 3194
+  2026-11-18 3194 3194 3194 3190 142 3194
+  2026-11-19 3194 3194 3194 3190 142 3194
+  2026-11-20 3194 3194 3194 3189 142 3194
+  2026-11-23 3194 3194 3194 3187 141 3194
+  2026-11-24 3194 3194 3194 3191 141 3194
+  2026-11-25 3194 3194 3194 3189 141 3194
+  2026-11-26 3194 3194 3194 3193 141 3194
+  2026-11-27 3194 3194 3194 3191 141 3194
+  2026-11-30 3194 3194 3194 3193 140 3194
+  2026-12-01 3194 3194 3194 3191 140 3194
+  2026-12-02 3194 3194 3194 3190 140 3194
+  2026-12-03 3194 3194 3194 3190 139 3194
+  2026-12-04 3194 3194 3194 3192 140 3194
+  2026-12-07 3194 3194 3194 3192 140 3194
+  2026-12-08 3194 3194 3194 3191 140 3194
+  2026-12-09 3194 3194 3194 3192 141 3194
+PARQUET_DUP date_code_dup=0
+MISSING_WEEKDAYS_IN_FILE_LAST90CAL ['2026-09-25', '2026-10-01', '2026-10-02', '2026-10-05', '2026-10-06', '2026-10-07'] (holidays not distinguished, unverified)
+LOCAL_EVIDENCE zt_pool_files=['zt_pool_20261209.parquet', 'zt_pool_20261210.parquet']
+LOCAL_EVIDENCE auction_2026-12-11_test date=2026-12-11 rows_main_board=3191 test_mode=True
+MISSING_DAYS after_max_to_latest=2026-12-11(Fri) missing=['2026-12-10', '2026-12-11']
+MISSING_TICKETS per_missing_day_exact=unverified ref_last_day_main=3194 ref_last_day_traded=3192 auction_1211_main_rows=3191 panel_syms_see_below
+LOCAL_SRC zt_pool_20261209.parquet rows=53 cols=['序号', '代码', '名称', '涨跌幅', '最新价', '成交额', '流通市值', '总市值', '换手率', '封板资金', '首次封板时间', '最后封板时间', '炸板次数', '涨停统计', '连板数', '所属行业']
+LOCAL_SRC zt_pool_20261210.parquet rows=59 cols=['序号', '代码', '名称', '涨跌幅', '最新价', '成交额', '流通市值', '总市值', '换手率', '封板资金', '首次封板时间', '最后封板时间', '炸板次数', '涨停统计', '连板数', '所属行业']
+LOCAL_SRC auction_2026-12-11_test.parquet rows=3191 cols=['date', 'snapshot_time', 'code', 'name', 'open', 'preclose', 'auction_gap_pct', 'volume_at_snapshot', 'amount_at_snapshot', 'last_at_snapshot']
+LOCAL_SRC margin_sse_daily.parquet rows=1438 cols=['信用交易日期', '融资余额', '融资买入额', '融券余量', '融券余量金额', '融券卖出量', '融资融券余额']
+LOCAL_SRC hist_002197 rows=10 days=['2026-11-27', '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10'] (single stock only)
+FILL_VERDICT parquet_extends_to_2026-12-09_one_day_fillable_see_EXTEND; zt_pool=limit-up subset only; auction1211=open snapshot test_mode intraday, no close/high/low/full volume/isST; hist=1 stock; no local full OHLCV+isST for 2026-12-10..11; not crawling new source per task; missing marked unverified
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446/3446
+EXTEND parquet_days_after_panel=['2026-12-09']
+EXTEND_OVERLAP 2026-12-08 matched=3194/3446 close_max_absdiff=0.000000 vol_ratio_med=100.000000 isST_agree=1.0000
+EXTEND_APPENDED 2026-12-09 matched=3194/3446 traded_status1=3192 isST=141 panel_now 2020-09-28..2026-12-09 T=1501
+PANEL_LAST10_DAYS date traded_main traded_all
+  2026-11-26 3193 3193
+  2026-11-27 3191 3191
+  2026-11-30 3193 3193
+  2026-12-01 3191 3191
+  2026-12-02 3190 3190
+  2026-12-03 3190 3190
+  2026-12-04 3192 3192
+  2026-12-07 3192 3192
+  2026-12-08 3191 3191
+  2026-12-09 3192 3192
+WINDOW 2021-01-04..2026-11-30 ndays=1431 gate_above_s_days=817 elig_per_day=2729.6 maskA_per_day=5.89
+DELIST_PROXY main_last_trade_before_2026-11-02=252 of 3446 (unverified)
+CELL A clean_cand=5760 denom=5893 skip=133 skip_rate=0.0226 cand_from_gone=96
+BASE472 cost=gross term=1.3380 mdd=-0.3055 seg21-23=1.2009 seg24-26=1.1141 y2021=1.2278 y2022=0.9409 y2023=1.0396 y2024=1.0151 y2025=1.3017 y2026=0.8432
+BASE472 cost=0.25% term=1.2898 mdd=-0.3088 seg21-23=1.1793 seg24-26=1.0938 
+BASE472 cost=0.5% term=1.2434 mdd=-0.3120 seg21-23=1.1580 seg24-26=1.0738 
+BASE472 cost=1% term=1.1554 mdd=-0.3185 seg21-23=1.1165 seg24-26=1.0348 
+FULL RANDOM_ELIG cost=0%: med=1.7101 p10=1.3750 p90=2.1475 mdd_med=-0.2709 ntr_med=815 occ_mean=5.70
+FULL RANDOM_ELIG cost=0.25%: med=1.3261 p10=1.0653 p90=1.6665 mdd_med=-0.2967 ntr_med=815 occ_mean=5.70
+FULL RANDOM_ELIG cost=0.5%: med=1.0277 p10=0.8249 p90=1.2924 mdd_med=-0.3404 ntr_med=815 occ_mean=5.70
+FULL RANDOM_ELIG cost=1%: med=0.6161 p10=0.4936 p90=0.7759 mdd_med=-0.5042 ntr_med=815 occ_mean=5.70
+FULL cell=A cost=0%: med=2.9473 p10=2.5757 p90=3.3655 mdd_med=-0.1977 ntr_med=686 occ_mean=4.80
+FULL cell=A cost=0.25%: med=2.3819 p10=2.0823 p90=2.7431 mdd_med=-0.2169 ntr_med=686 occ_mean=4.80
+FULL cell=A cost=0.5%: med=1.9264 p10=1.6831 p90=2.2308 mdd_med=-0.2457 ntr_med=686 occ_mean=4.80
+FULL cell=A cost=1%: med=1.2667 p10=1.0987 p90=1.4682 mdd_med=-0.3302 ntr_med=686 occ_mean=4.80
+WEEKLY cell=A@0.5% vs BASE_gross: n=303 excess_mean=0.1249% excess_std=2.6263% t=0.83 p=0.4084 win=144/303
+WEEKLY cell=A@0.5% vs RANDOM_0.5%: n=303 excess_mean=0.2107% excess_std=2.0228% t=1.81 p=0.0708 win=129/303
+SEGMENT cell=A 2021-23 standalone: 0% med=1.3415 p10=1.2806 p90=1.4751 mdd_med=-0.1568 ntr_med=330 | 0.25% med=1.2117 p10=1.1540 p90=1.3309 mdd_med=-0.1625 ntr_med=330 | 0.5% med=1.0942 p10=1.0399 p90=1.2006 mdd_med=-0.1849 ntr_med=330 | 1% med=0.8919 p10=0.8438 p90=0.9767 mdd_med=-0.2369 ntr_med=330
+SEGMENT cell=A 2024-26 standalone: 0% med=2.1823 p10=1.9056 p90=2.6017 mdd_med=-0.1817 ntr_med=357 | 0.25% med=1.9557 p10=1.7103 p90=2.3323 mdd_med=-0.1892 ntr_med=357 | 0.5% med=1.7523 p10=1.5347 p90=2.0872 mdd_med=-0.2005 ntr_med=357 | 1% med=1.4059 p10=1.2350 p90=1.6772 mdd_med=-0.2250 ntr_med=357
+YEAR cell=A 2021 standalone 0.5%: med=0.9793 p10=0.9326 p90=1.0249 mdd_med=-0.1706 ntr_med=94 occ=4.02
+YEAR cell=A 2022 standalone 0.5%: med=1.0331 p10=0.9835 p90=1.0972 mdd_med=-0.1702 ntr_med=127 occ=5.27
+YEAR cell=A 2023 standalone 0.5%: med=1.0384 p10=0.9982 p90=1.0826 mdd_med=-0.1284 ntr_med=105 occ=4.34
+YEAR cell=A 2024 standalone 0.5%: med=1.2520 p10=1.1625 p90=1.3596 mdd_med=-0.1914 ntr_med=102 occ=4.32
+YEAR cell=A 2025 standalone 0.5%: med=1.4597 p10=1.3811 p90=1.5893 mdd_med=-0.1080 ntr_med=155 occ=6.54
+YEAR cell=A 2026 standalone 0.5%: med=1.0204 p10=0.9262 p90=1.0963 mdd_med=-0.1447 ntr_med=92 occ=4.21
+RECENT4W entry_days 2026-11-12..2026-12-09 n=20 signal_days 2026-11-11..2026-12-08
+RECENT day entry=2026-11-12 signal=2026-11-11 gate_above=True raw_mask=0 clean_cand=0 codes=-
+RECENT day entry=2026-11-13 signal=2026-11-12 gate_above=True raw_mask=0 clean_cand=0 codes=-
+RECENT day entry=2026-11-16 signal=2026-11-13 gate_above=False raw_mask=1 clean_cand=0 codes=-
+RECENT day entry=2026-11-17 signal=2026-11-16 gate_above=False raw_mask=1 clean_cand=0 codes=-
+RECENT day entry=2026-11-18 signal=2026-11-17 gate_above=False raw_mask=0 clean_cand=0 codes=-
+RECENT day entry=2026-11-19 signal=2026-11-18 gate_above=False raw_mask=0 clean_cand=0 codes=-
+RECENT day entry=2026-11-20 signal=2026-11-19 gate_above=False raw_mask=0 clean_cand=0 codes=-
+RECENT day entry=2026-11-23 signal=2026-11-20 gate_above=False raw_mask=0 clean_cand=0 codes=-
+RECENT day entry=2026-11-24 signal=2026-11-23 gate_above=False raw_mask=0 clean_cand=0 codes=-
+RECENT day entry=2026-11-25 signal=2026-11-24 gate_above=False raw_mask=0 clean_cand=0 codes=-
+RECENT day entry=2026-11-26 signal=2026-11-25 gate_above=False raw_mask=2 clean_cand=0 codes=-
+RECENT day entry=2026-11-27 signal=2026-11-26 gate_above=False raw_mask=0 clean_cand=0 codes=-
+RECENT day entry=2026-11-30 signal=2026-11-27 gate_above=False raw_mask=2 clean_cand=0 codes=-
+RECENT day entry=2026-12-01 signal=2026-11-30 gate_above=False raw_mask=0 clean_cand=0 codes=-
+RECENT day entry=2026-12-02 signal=2026-12-01 gate_above=False raw_mask=5 clean_cand=0 codes=-
+RECENT day entry=2026-12-03 signal=2026-12-02 gate_above=False raw_mask=2 clean_cand=0 codes=-
+RECENT day entry=2026-12-04 signal=2026-12-03 gate_above=True raw_mask=3 clean_cand=3 codes=sz001223,sz001234,sz002999
+RECENT day entry=2026-12-07 signal=2026-12-04 gate_above=False raw_mask=0 clean_cand=0 codes=-
+RECENT day entry=2026-12-08 signal=2026-12-07 gate_above=False raw_mask=1 clean_cand=0 codes=-
+RECENT day entry=2026-12-09 signal=2026-12-08 gate_above=True raw_mask=3 clean_cand=3 codes=sh603900,sz001234,sz002999
+RECENT_CAND total=6 completed_hold10=0 open_marked=6
+RECENT_OPEN_MARK gross_mean=2.0071% gross_med=0.6944% net0.5_mean=1.5071% win_net=3/6 (marked at 2026-12-09, roundtrip cost deducted, incomplete unverified final)
+RECENT_ALL gross_mean=2.0071% net0.5_mean=1.5071%
+RECENT_PORT cost=0%: med=1.0151 p10=1.0151 p90=1.0151 mdd_med=-0.0034 ntr_med=0 occ_mean=0.65 (open positions marked at 2026-12-09 gross in curve; cost only on closed trades in run_port, so net understated cost for open - unverified)
+RECENT_PORT cost=0.25%: med=1.0151 p10=1.0151 p90=1.0151 mdd_med=-0.0034 ntr_med=0 occ_mean=0.65 (open positions marked at 2026-12-09 gross in curve; cost only on closed trades in run_port, so net understated cost for open - unverified)
+RECENT_PORT cost=0.5%: med=1.0151 p10=1.0151 p90=1.0151 mdd_med=-0.0034 ntr_med=0 occ_mean=0.65 (open positions marked at 2026-12-09 gross in curve; cost only on closed trades in run_port, so net understated cost for open - unverified)
+RECENT_PORT cost=1%: med=1.0151 p10=1.0151 p90=1.0151 mdd_med=-0.0034 ntr_med=0 occ_mean=0.65 (open positions marked at 2026-12-09 gross in curve; cost only on closed trades in run_port, so net understated cost for open - unverified)
+RECENT_PORT denom=6 skip_lu=0
+TRIALS 1 cell (A baseline, no new params) x3 costs + segments/years + 1 random control 30 seeds + recent20d rerun; rule family from full-sample history (~15000 sets, unverified count carried from 497)
+NOTE segment/year standalone=pseudo-OOS, no true rolling OOS (fixed rule); missing 2026-12-10..11 full panel unverified, recent open trades marked not final; slippage beyond cost unverified; Cf split-adjusted only, dividend unverified. Paper only, no orders.
+Elapsed 36s
+DONE
