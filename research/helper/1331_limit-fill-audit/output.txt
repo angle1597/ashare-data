@@ -1,0 +1,63 @@
+PANEL 2020-09-28..2026-12-11 T=1503 N=3446 main=3446
+WINDOW 2021-01-04..2026-12-11 days=1440 a=63 b=1502 quick=False main=3446 N=3446
+NOTE paper only; luS/dnS are 9.5% proxies (main non-ST limit 10%; ST 5%/STAR-ChiNext 20% not covered, panel main-board only, market counts excl isST); queue/partial fill unverified; 2026-12-09..11 isST/amount unverified
+DEF tol=max(0.011,0.001*C); yizi=LU&spread(O,H,L,C)<=tol; T=LU&L<O-tol&spread(O,H,C)<=tol; ordinary=other LU; LU=valid&R>=9.5%
+BASE cost=0.0025 final med=2.4714 p10=2.1543 p90=2.7914 mdd_med=-0.2169 trades_per_seed_mean=686.1
+BASE cost=0.0050 final med=1.9978 p10=1.7411 p90=2.2738 mdd_med=-0.2458 trades_per_seed_mean=686.1
+BASE cost=0.0100 final med=1.3029 p10=1.1356 p90=1.5076 mdd_med=-0.3302 trades_per_seed_mean=686.1
+ANCHOR1331 base_cost0.5_term_med=1.9978 expected=1.9978 diff=+0.0000
+VERIFY variant(both False)==run_cold seed0 OK
+COUNTERFACT allow_lu_buy_HYPOTHETICAL cost=0.0025 final med=2.4452 p10=1.9741 p90=2.8499 ratio_vs_base_med=0.9894 mdd_med=-0.2249
+COUNTERFACT allow_lu_buy_HYPOTHETICAL cost=0.0050 final med=1.9756 p10=1.5911 p90=2.2930 ratio_vs_base_med=0.9889 mdd_med=-0.2514
+COUNTERFACT allow_lu_buy_HYPOTHETICAL cost=0.0100 final med=1.2803 p10=1.0329 p90=1.4828 ratio_vs_base_med=0.9827 mdd_med=-0.3279
+COUNTERFACT ignore_dn_defer_HYPOTHETICAL cost=0.0025 final med=2.5313 p10=2.0286 p90=2.9545 ratio_vs_base_med=1.0242 mdd_med=-0.2061
+COUNTERFACT ignore_dn_defer_HYPOTHETICAL cost=0.0050 final med=2.0435 p10=1.6400 p90=2.3903 ratio_vs_base_med=1.0229 mdd_med=-0.2292
+COUNTERFACT ignore_dn_defer_HYPOTHETICAL cost=0.0100 final med=1.3359 p10=1.0711 p90=1.5638 ratio_vs_base_med=1.0253 mdd_med=-0.2966
+COUNTERFACT both_HYPOTHETICAL cost=0.0025 final med=2.4536 p10=2.1161 p90=2.9456 ratio_vs_base_med=0.9928 mdd_med=-0.2255
+COUNTERFACT both_HYPOTHETICAL cost=0.0050 final med=1.9862 p10=1.7082 p90=2.3858 ratio_vs_base_med=0.9942 mdd_med=-0.2452
+COUNTERFACT both_HYPOTHETICAL cost=0.0100 final med=1.2997 p10=1.1124 p90=1.5641 ratio_vs_base_med=0.9976 mdd_med=-0.3138
+MAIN cost=0.005 final_med=1.9978 mdd_of_median_eq=-0.2259 weekly_n=297 weekly_t=1.60
+EW_MAIN final=1.3742 mdd=-0.3080 weekly_t=0.47
+RAND cost=0.005 final med=0.9426 p10=0.7083 p90=1.7251 mdd_med=-0.3910
+SEG fresh 2021-23 2021-01-04..2023-12-29 cost=0.005 final med=1.0942 p10=1.0399 p90=1.2006 mdd_med=-0.1849
+SEG fresh 2024-26 2024-01-02..2026-12-11 cost=0.005 final med=1.8130 p10=1.5754 p90=2.1612 mdd_med=-0.2005
+SEG fresh 2021 2021-01-04..2021-12-31 cost=0.005 final med=0.9793 p10=0.9326 p90=1.0249 mdd_med=-0.1706
+SEG fresh 2022 2022-01-04..2022-12-30 cost=0.005 final med=1.0331 p10=0.9835 p90=1.0972 mdd_med=-0.1702
+SEG fresh 2023 2023-01-03..2023-12-29 cost=0.005 final med=1.0384 p10=0.9982 p90=1.0826 mdd_med=-0.1284
+SEG fresh 2024 2024-01-02..2024-12-31 cost=0.005 final med=1.2520 p10=1.1625 p90=1.3596 mdd_med=-0.1914
+SEG fresh 2025 2025-01-02..2025-12-31 cost=0.005 final med=1.4597 p10=1.3811 p90=1.5893 mdd_med=-0.1080
+SEG fresh 2026 2026-01-05..2026-12-11 cost=0.005 final med=1.0556 p10=0.9625 p90=1.1311 mdd_med=-0.1447
+MARKET by year (main non-ST stock-days): year days LU LU_per_day yizi yizi_share T T_share ordinary sealed_luS sealed_share_of_LU dnS
+MARKET 2021 days=243 LU=14537 LU_per_day=59.8 yizi=1315 yizi_share=0.0905 T=536 T_share=0.0369 ordinary=12686 ordinary_share=0.8727 sealed_luS=14271 sealed_share_of_LU=0.9817 dnS=3169 dnS_per_day=13.0
+MARKET 2022 days=242 LU=14749 LU_per_day=60.9 yizi=1223 yizi_share=0.0829 T=640 T_share=0.0434 ordinary=12886 ordinary_share=0.8737 sealed_luS=14573 sealed_share_of_LU=0.9881 dnS=4111 dnS_per_day=17.0
+MARKET 2023 days=242 LU=7875 LU_per_day=32.5 yizi=632 yizi_share=0.0803 T=313 T_share=0.0397 ordinary=6930 ordinary_share=0.8800 sealed_luS=7785 sealed_share_of_LU=0.9886 dnS=1502 dnS_per_day=6.2
+MARKET 2024 days=242 LU=15724 LU_per_day=65.0 yizi=1380 yizi_share=0.0878 T=1113 T_share=0.0708 ordinary=13231 ordinary_share=0.8415 sealed_luS=15190 sealed_share_of_LU=0.9660 dnS=6951 dnS_per_day=28.7
+MARKET 2025 days=243 LU=13764 LU_per_day=56.6 yizi=1165 yizi_share=0.0846 T=663 T_share=0.0482 ordinary=11936 ordinary_share=0.8672 sealed_luS=13637 sealed_share_of_LU=0.9908 dnS=4781 dnS_per_day=19.7
+MARKET 2026 days=228 LU=14774 LU_per_day=64.8 yizi=872 yizi_share=0.0590 T=531 T_share=0.0359 ordinary=13371 ordinary_share=0.9050 sealed_luS=14603 sealed_share_of_LU=0.9884 dnS=4486 dnS_per_day=19.7
+MARKET ALL days=1440 LU=81423 yizi=6587 yizi_share=0.0809 T=3796 T_share=0.0466 ordinary=71040 sealed_luS=80059 sealed_share_of_LU=0.9832 dnS=25000
+COLD_CAND by entry year t (cand=maskA[t-1]): cand sealed sealed_rate yizi_in_cand T_in_cand not_traded buyable | gate-on: cand sealed rate gate_days | fwd10 sealed-hypothetical vs buyable-cand vs actual-bought(pooled seeds, gross)
+COLD_CAND 2021 days=243 cand=725 cand_per_day=2.98 sealed=13 sealed_rate=0.0179 yizi_in_cand=0 T_in_cand=1 not_traded=0 buyable=712 | gate_days=168 gate_cand=530 gate_sealed=8 gate_sealed_rate=0.0151
+FWD10 2021 sealed_hypothetical[n=13 mean=+0.1163 med=+0.1670 win=0.692 censored=0] buyable_cand[n=712 mean=+0.0190 med=+0.0058 win=0.545] actual_bought_pooled[n=3023 mean=+0.0079 med=+0.0022 win=0.520]
+COLD_CAND 2022 days=242 cand=1448 cand_per_day=5.98 sealed=34 sealed_rate=0.0235 yizi_in_cand=1 T_in_cand=0 not_traded=0 buyable=1414 | gate_days=140 gate_cand=1073 gate_sealed=25 gate_sealed_rate=0.0233
+FWD10 2022 sealed_hypothetical[n=34 mean=-0.0149 med=-0.0338 win=0.353 censored=0] buyable_cand[n=1414 mean=+0.0222 med=+0.0152 win=0.608] actual_bought_pooled[n=3739 mean=+0.0098 med=+0.0045 win=0.530]
+COLD_CAND 2023 days=242 cand=1198 cand_per_day=4.95 sealed=10 sealed_rate=0.0083 yizi_in_cand=1 T_in_cand=0 not_traded=0 buyable=1188 | gate_days=113 gate_cand=729 gate_sealed=7 gate_sealed_rate=0.0096
+FWD10 2023 sealed_hypothetical[n=10 mean=+0.0143 med=+0.0021 win=0.600 censored=0] buyable_cand[n=1188 mean=+0.0107 med=+0.0015 win=0.512] actual_bought_pooled[n=3148 mean=+0.0083 med=+0.0086 win=0.572]
+COLD_CAND 2024 days=242 cand=2784 cand_per_day=11.50 sealed=82 sealed_rate=0.0295 yizi_in_cand=8 T_in_cand=2 not_traded=0 buyable=2702 | gate_days=119 gate_cand=1713 gate_sealed=60 gate_sealed_rate=0.0350
+FWD10 2024 sealed_hypothetical[n=82 mean=-0.0588 med=-0.0845 win=0.244 censored=0] buyable_cand[n=2702 mean=-0.0214 med=-0.0224 win=0.399] actual_bought_pooled[n=3149 mean=+0.0212 med=+0.0051 win=0.555]
+COLD_CAND 2025 days=243 cand=1355 cand_per_day=5.58 sealed=33 sealed_rate=0.0244 yizi_in_cand=3 T_in_cand=2 not_traded=0 buyable=1322 | gate_days=178 gate_cand=1178 gate_sealed=27 gate_sealed_rate=0.0229
+FWD10 2025 sealed_hypothetical[n=33 mean=+0.0293 med=-0.0366 win=0.333 censored=0] buyable_cand[n=1322 mean=+0.0246 med=+0.0126 win=0.598] actual_bought_pooled[n=4886 mean=+0.0279 med=+0.0150 win=0.627]
+COLD_CAND 2026 days=228 cand=936 cand_per_day=4.11 sealed=15 sealed_rate=0.0160 yizi_in_cand=1 T_in_cand=1 not_traded=1 buyable=920 | gate_days=103 gate_cand=684 gate_sealed=6 gate_sealed_rate=0.0088
+FWD10 2026 sealed_hypothetical[n=15 mean=-0.0643 med=-0.0428 win=0.200 censored=0] buyable_cand[n=897 mean=+0.0088 med=+0.0019 win=0.511] actual_bought_pooled[n=2638 mean=+0.0042 med=-0.0009 win=0.492]
+COLD_CAND ALL cand=8446 sealed=187 sealed_rate=0.0221 yizi_in_cand=14 T_in_cand=6 yiziT_share_of_sealed=0.1070 not_traded=1 buyable=8258 gate_cand=5907 gate_sealed=133 gate_sealed_rate=0.0225
+FWD10 ALL sealed_hypothetical[n=187 mean=-0.0196 med=-0.0532 win=0.326] buyable_cand[n=8235 mean=+0.0049 med=+0.0014 win=0.508] actual_bought_pooled[n=20583 mean=+0.0146 med=+0.0064 win=0.557]
+XCHECK1319 2026 cand=936 sealed=15 rate=0.0160 expected1319 cand=936 sealed=15 rate=0.0160
+SELL_DEFER pooled 30-seed trades cost=0.005 by entry year: trades deferred(hold>10) share extra_days dist(1/2/3+) mean_extra blocked_dnS_days blocked_nottraded_days ret_deferred ret_nondeferred deferral_gain_vs_t+10close
+SELL_DEFER 2021 trades=3023 deferred=30 share=0.0099 extra_dist_1=0 2=0 3plus=30 mean_extra=4.00 max_extra=4 blocked_dnS_days=30 blocked_nottraded_days=90 ret_deferred[n=30 mean=+0.0252 med=+0.0252 win=1.000] ret_nondeferred[n=2993 mean=+0.0077 med=+0.0022 win=0.515] deferral_gain[n=0]
+SELL_DEFER 2022 trades=3739 deferred=13 share=0.0035 extra_dist_1=13 2=0 3plus=0 mean_extra=1.00 max_extra=1 blocked_dnS_days=13 blocked_nottraded_days=0 ret_deferred[n=13 mean=+0.2347 med=+0.2347 win=1.000] ret_nondeferred[n=3726 mean=+0.0090 med=+0.0045 win=0.528] deferral_gain[n=13 mean=-0.0435 med=-0.0435 win=0.000]
+SELL_DEFER 2023 trades=3148 deferred=0 share=0.0000 extra_dist_1=0 2=0 3plus=0 mean_extra=nan max_extra=0 blocked_dnS_days=0 blocked_nottraded_days=0 ret_deferred[n=0] ret_nondeferred[n=3148 mean=+0.0083 med=+0.0086 win=0.572] deferral_gain[n=0]
+SELL_DEFER 2024 trades=3149 deferred=3 share=0.0010 extra_dist_1=1 2=0 3plus=2 mean_extra=2.33 max_extra=3 blocked_dnS_days=7 blocked_nottraded_days=0 ret_deferred[n=3 mean=+0.4183 med=+0.4471 win=1.000] ret_nondeferred[n=3146 mean=+0.0209 med=+0.0051 win=0.555] deferral_gain[n=3 mean=-0.2381 med=-0.3453 win=0.333]
+SELL_DEFER 2025 trades=4886 deferred=3 share=0.0006 extra_dist_1=3 2=0 3plus=0 mean_extra=1.00 max_extra=1 blocked_dnS_days=3 blocked_nottraded_days=0 ret_deferred[n=3 mean=+0.0454 med=+0.0454 win=1.000] ret_nondeferred[n=4883 mean=+0.0279 med=+0.0150 win=0.627] deferral_gain[n=3 mean=-0.0440 med=-0.0440 win=0.000]
+SELL_DEFER 2026 trades=2638 deferred=8 share=0.0030 extra_dist_1=8 2=0 3plus=0 mean_extra=1.00 max_extra=1 blocked_dnS_days=0 blocked_nottraded_days=8 ret_deferred[n=8 mean=-0.0131 med=-0.0131 win=0.000] ret_nondeferred[n=2630 mean=+0.0043 med=-0.0009 win=0.494] deferral_gain[n=8 mean=-0.0098 med=-0.0098 win=0.000]
+SELL_DEFER ALL trades=20583 deferred=57 share=0.0028 extra_dist_1=25 2=0 3plus=32 mean_extra=2.65 max_extra=4 blocked_dnS_days=53 blocked_nottraded_days=98 ret_deferred[n=57 mean=+0.0893 med=+0.0252 win=0.860] ret_nondeferred[n=20526 mean=+0.0144 med=+0.0063 win=0.556] deferral_gain[n=27 mean=-0.0552 med=-0.0435 win=0.037]
+SELL_DEFER_UNIQUE unique_trades=1932 unique_deferred=7 share=0.0036 deferred_list=[('2021-12-10', '2021-12-30', 'sh600421'), ('2022-08-16', '2022-08-31', 'sz000985'), ('2024-03-20', '2024-04-10', 'sh605180'), ('2024-03-22', '2024-04-12', 'sh603006'), ('2024-04-10', '2024-04-25', 'sh603657'), ('2025-08-27', '2025-09-11', 'sh603709'), ('2026-04-13', '2026-04-28', 'sh600119')]
+TRIALS new_params=0 frozen_rules=1 counterfactual_variants=2(+both) history_background~15000_param_sets
