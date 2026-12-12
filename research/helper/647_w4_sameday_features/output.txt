@@ -1,0 +1,74 @@
+FILE daily_bs.parquet bytes=194997967 sha256=4d6797284bb9cd15b0b4044c6f996a88a2e5af87bc4ee23774bc174cb2cc2fbc num_rows=6648798
+LEAN_DECODE preclose n=6648798 null=2 date_dicts=[2168, 2168, 2168, 2168, 2168, 2168, 2168] code_dicts=[538, 530, 550, 526, 540, 534, 185]
+PANEL T=1500 N=3446 2020-09-28..2026-12-08
+ALIGN parquet_rows_in_panel=4737721/6648798
+FUNNEL adj lu_prev=90574 no_lu_prev2=67927 main_valid_nonST_price3=54278 rp60_le05=11971 open_band_9697=220
+FUNNEL preclose_raw lu_prev=97329 no_lu_prev2=71652 main_valid_nonST_price3=56949 rp60_le05=12727 open_band_9697=234
+FIRST_ROW_EXCLUDED n=5 2023-09-26/sh603276 2023-12-28/sh603004 2025-02-05/sz001395 2025-04-25/sh603202 2026-08-05/sz001232
+SETS adj=220 preclose_excl_first=229 adj_subset_pre=True extra=9 adj_only=0
+
+== ADJ220 n=220 defer_gt0=7 max_defer=1 exit_invalid=0 exit_sealed_dn=0 entry 2021-01-15..2026-11-26 mean_net005=+0.008498 ==
+REPRODUCE_576 funnel_adj220=220 mean_net005=+0.008498 OK
+GATE9Y T=2167 N=3446 2018-01-02..2026-12-08 main=3446 above_days=1174 above_frac=0.5418 ma20_nan_days=19
+GATE_ALIGN signal_date 2021-01-14..2026-11-25 distinct_signal_days=169 gate_on_events=71 gate_off_events=149 gate_on_signal_days=59 gate_off_signal_days=110 gate_on_entry_days=59 gate_off_entry_days=110
+GATE_DIST GATE_ON median=+0.016147 p10=+0.004067 p90=+0.045127 min=+0.000208 max=+0.064141
+GATE_DIST GATE_OFF median=-0.032335 p10=-0.068380 p90=-0.007682 min=-0.119934 max=-0.000363
+ANCHOR_W4 n=220 net005_mean=+0.850% (635 ref +0.850%)
+PANEL v2 T=1500 N=3446 2020-09-28..2026-12-08 main=3446 cols=OCHLV (no amount/turnover, proxy used, 未核实)
+DAYS total_entry_days=169 single_days=132 multi_days=37 multi_events=88 single_events=132 max_per_day=4
+DAY_N_DIST 1:132days 2:26days 3:8days 4:3days
+GROUP MULTI n=88 days=37 net005_mean=+0.778% net_med=+0.369% win=53.4%
+  r20 med=-5.47% p25=-12.98% p75=+3.57% mean=-4.41%
+  volpct60(proxy,未核实) med=0.808 p25=0.591 p75=0.942 mean=0.733
+  volpct_x(proxy,未核实) med=0.809 p25=0.546 p75=0.904 mean=0.707
+GROUP SINGLE n=132 days=132 net005_mean=+0.898% net_med=-0.016% win=50.0%
+  r20 med=+0.42% p25=-8.46% p75=+9.00% mean=+0.18%
+  volpct60(proxy,未核实) med=0.861 p25=0.727 p75=0.958 mean=0.817
+  volpct_x(proxy,未核实) med=0.803 p25=0.605 p75=0.917 mean=0.735
+GROUP ALL220 n=220 days=169 net005_mean=+0.850% net_med=+0.203% win=51.4%
+  r20 med=-2.98% p25=-10.24% p75=+7.97% mean=-1.65%
+  volpct60(proxy,未核实) med=0.858 p25=0.692 p75=0.958 mean=0.783
+  volpct_x(proxy,未核实) med=0.808 p25=0.578 p75=0.915 mean=0.724
+DAY_EQUAL_WEIGHT mean_of_day_means=+0.883% days=169 (642 ref +0.858%)
+DAYGROUP MULTI_DAYS days=37 daymean_net=+0.829% daymean_med=+0.987% win_days=56.8% r20_daymean_med=-5.79% vp60_daymean_med=0.717
+DAYGROUP SINGLE_DAYS days=132 daymean_net=+0.898% daymean_med=-0.016% win_days=50.0% r20_daymean_med=+0.42% vp60_daymean_med=0.861
+KEEP1 first_by_panel_index mean=+0.641% last_by_panel_index mean=+1.187% (642 ref +0.672%)
+KEEP1_RANDOM seeds=10000 (rng seed0 stream) mean=+0.883% med=+0.883% p10=+0.694% p90=+1.073% min=+0.404% max=+1.372% share_le_+0.672%=7.4% share_neg=0.0%
+KEEP1 first_by_sym mean=+0.601% (642 ref +0.672%)
+KEEP1 first_by_code6 mean=+1.174% (642 ref +0.672%)
+KEEP1 last_by_code6 mean=+0.574% (642 ref +0.672%)
+KEEP1_SEED_SCAN seeds=0..9999 exact_+0.672%_hits=10 first_hits=[592, 1667, 2109, 2183, 3655, 4526, 5047, 5199, 5505, 5882]
+KEEP1_RANDOM_SEED seed=0 mean=+1.080%
+KEEP1_RANDOM_SEED seed=1 mean=+0.917%
+KEEP1_RANDOM_SEED seed=42 mean=+1.233%
+KEEP1_RANDOM_SEED seed=2026 mean=+0.820%
+SPEARMAN MULTI r20_vs_net005 rho=-0.085 n=88
+SPEARMAN ALL r20_vs_net005 rho=-0.070 n=220
+SPEARMAN MULTI volpct60_vs_net005 rho=+0.139 n=88
+SPEARMAN ALL volpct60_vs_net005 rho=+0.006 n=220
+SPEARMAN MULTI volpct_x_vs_net005 rho=+0.247 n=88
+SPEARMAN ALL volpct_x_vs_net005 rho=+0.135 n=220
+COST cost=0.25% net_mean=+1.100%
+COST cost=0.50% net_mean=+0.850%
+COST cost=1.00% net_mean=+0.350%
+EVENT_NET005 med=+0.203% p10=-6.647% p90=+7.546% win=51.4%
+SEG 2021-23 n=86 multi_n=28 net005_mean=+1.975% win=60.5%
+SEG 2024-26 n=134 multi_n=60 net005_mean=+0.128% win=45.5%
+SEG 2021 n=23 multi_n=4 net005_mean=+1.843% win=52.2%
+SEG 2022 n=53 multi_n=24 net005_mean=+1.710% win=60.4%
+SEG 2023 n=10 multi_n=0 net005_mean=+3.679% win=80.0%
+SEG 2024 n=29 multi_n=9 net005_mean=+0.694% win=48.3%
+SEG 2025 n=25 multi_n=8 net005_mean=+0.233% win=48.0%
+SEG 2026 n=80 multi_n=43 net005_mean=-0.110% win=43.8%
+WEEKLY_T_NET t=+1.817 weeks=113
+BENCH_EXCESS mean=+0.635% med=-0.175% weekly_t=+1.885 weeks=113 bench_mean=+0.214%
+GROUP_EXCESS MULTI excess_mean=+0.035% weekly_t=+0.352 weeks=31
+GROUP_EXCESS SINGLE excess_mean=+1.036% weekly_t=+1.813 weeks=101
+ROLL3Y 2021-2023 n=86 net005_mean=+1.975% excess_mean=+1.816%
+ROLL3Y 2022-2024 n=92 net005_mean=+1.604% excess_mean=+1.655%
+ROLL3Y 2023-2025 n=64 net005_mean=+0.980% excess_mean=+1.010%
+ROLL3Y 2024-2026 n=134 net005_mean=+0.128% excess_mean=-0.122%
+ENTRY_RANGE 2021-01-15..2026-11-26 SIGNAL_RANGE 2021-01-14..2026-11-25
+TRIALS 1 descriptive comparison (multi vs single day, 2 ex-ante fields + 1 proxy variant), keep1 variants first/last/10000 random draws, 0 ranking rule derived, 0 parameter scan
+NOTE r20 includes limit-up signal day by definition; volume percentiles are amount proxies (panel no amount/turnover) 未核实; overlapping/event layer; bench excess approx as 635; survivorship/delisted inherited, 未核实. Paper only, no candidate claimed, no ranking rule.
+DONE
