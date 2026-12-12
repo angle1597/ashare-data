@@ -1,0 +1,485 @@
+"""677 W4 right-tail three fields within-segment sign-flip permutation test: 672 early/recent standardized (Glass) diffs all flip sign; permute best5 labels within each segment, sign/magnitude distribution of the three field diffs, judge noise-scale vs systematic flip. Descriptive only, no ranking, no new parameter scan (permutation is a test, fixed seed/B). Reuse 672/667/662/635 build_w4
+(220 events, adj caliber) exactly as 657. First reproduce 657 anchors: day-EW net@0.5%
++0.883%, 2024-26 day-EW +0.1588%, deleting global best5 -> 2024-26 -0.3293%.
+Then take best 5 entry days WITHIN 2024-26 (657 within-segment list) vs the other 94
+recent entry days; compare pre-entry fields only (611 definitions):
+  n_sig    = number of W4 signals filled that entry day (known at 09:25 auction)
+  ret20    = adj close C[t-1]/C[t-21]-1 (t=entry day; 20 intervals ending signal day)
+  amt_pct20= cross-sectional percentile (share <=) of 20d mean amount (t-20..t-1,
+             bs_aligned_v2 amt) among main-board stocks finite that signal day (611)
+Day-level primary (5 vs 94 days; ret20/amt_pct20 day-mean of that day's trades),
+trade-level secondary. Descriptive only: no ranking/filter rule, 0 new parameter cells.
+Paper only."""
+import os, gc, datetime as dt
+import numpy as np, pandas as pd
+
+print("MANIFEST 677 signflip permutation B=50000 seed=20261212 within-segment label shuffle best5; pooled672 reproduced first; fields=n_sig/ret20/amt_pct20 day-level; 0 new params, no ranking, paper only")
+print("MANIFEST 672 pooled best10=early2021-23_best5+recent2024-26_best5 vs rest159d(ret20 rest157d); fields=n_sig/ret20/amt_pct20 day-level primary; pooled AUC + segment-rest-standardized z (x-rest_mean_seg)/rest_sd_seg + pair-weighted stratified AUC; 0 new params, no ranking, paper only")
+src = open(os.path.expanduser("~/workspace/helper635_636/635_run.py")).read()
+exec(src.split("# ---- 635 appended")[0])  # defines build_w4/build_cold only
+df, O_, C_, days = build_w4(); gc.collect()
+assert len(df) == 220, len(df)
+df["net"] = df.gross - 0.005
+df["year"] = df.entry_date.str[:4].astype(int)
+day = df.groupby("entry_date").agg(n=("net","size"), m=("net","mean"), g=("gross","mean")).reset_index()
+day["year"] = day.entry_date.str[:4].astype(int)
+dew = day.m.mean()
+recent = day[day.year >= 2024].copy()
+dew_recent = recent.m.mean()
+gbest5 = day.nlargest(5, "m")
+recent_ex_gbest = recent[~recent.entry_date.isin(gbest5.entry_date)]
+dew_recent_ex = recent_ex_gbest.m.mean()
+print(f"ANCHOR657 dayEW_net005={dew*100:+.6f}% rounds={dew*100:+.3f}% ref657=+0.882558% diff_pp={(dew-0.00882558)*100:+.6f}")
+print(f"ANCHOR657 recent2024-26 days={len(recent)} dayEW={dew_recent*100:+.4f}% ref657=+0.1588%")
+print(f"ANCHOR657 global_best5={list(gbest5.entry_date)} recent_ex_globalbest5 days={len(recent_ex_gbest)} dayEW={dew_recent_ex*100:+.4f}% ref657=-0.3293%")
+assert abs(dew*100 - 0.883) < 0.0005
+assert abs(dew_recent*100 - 0.1588) < 0.00005
+assert abs(dew_recent_ex*100 - (-0.3293)) < 0.00005
+print("REPRODUCE657 OK")
+
+def wk_t(dates, vals):
+    wk = {}
+    for dte, v in zip(dates, vals):
+        y, w, _ = dt.date.fromisoformat(dte).isocalendar(); wk.setdefault((y, w), []).append(v)
+    m = np.array([np.mean(v) for _, v in sorted(wk.items())])
+    if len(m) < 2 or m.std(ddof=1) == 0: return float("nan"), len(m)
+    return float(m.mean()/(m.std(ddof=1)/np.sqrt(len(m)))), len(m)
+
+# ---- pre-entry features per trade (611 definitions verbatim) ----
+W = os.path.expanduser("~/workspace/18w-work")
+bs = np.load(f"{W}/bs_aligned_v2.npz", allow_pickle=False)
+AMT = bs["amt"].astype(float)
+assert [str(x)[:10] for x in bs["days"]] == list(days), "amt panel days mismatch"
+syms_bs = [str(s) for s in bs["syms"]]
+main = np.array([s[-6:][:3] in ("600","601","603","605","000","001","002","003") for s in syms_bs])
+amt_pos = np.where(np.isfinite(AMT) & (AMT > 0), AMT, np.nan)
+amt20_all = pd.DataFrame(amt_pos).rolling(20, min_periods=1).mean().to_numpy()
+amt20_cnt = pd.DataFrame(np.isfinite(amt_pos).astype(float)).rolling(20, min_periods=1).sum().to_numpy()
+
+def pct_rank(row_vals, v):
+    u = row_vals[main & np.isfinite(row_vals)]
+    return float((u <= v).mean()), int(len(u))
+
+rows = []
+for _, r in df.sort_values(["entry_date","sym"]).iterrows():
+    t, i = int(r.t), int(r.i)
+    c1, c21 = C_[t-1, i], C_[t-21, i]
+    ret20 = c1/c21 - 1 if np.isfinite(c1) and np.isfinite(c21) and c21 > 0 else np.nan
+    a20 = float(amt20_all[t-1, i]) if np.isfinite(amt20_all[t-1, i]) else np.nan
+    p20, n20 = pct_rank(amt20_all[t-1], a20) if np.isfinite(a20) else (np.nan, 0)
+    rows.append(dict(entry_date=r.entry_date, signal_date=r.signal_date, sym=r.sym, year=int(r.year),
+                     net=float(r.net), ret20=ret20, amt_pct20=p20, amt_pct20_univ=n20,
+                     amt20_days=int(amt20_cnt[t-1, i])))
+F = pd.DataFrame(rows)
+print(f"MISSING ret20={int(F.ret20.isna().sum())} amt_pct20={int(F.amt_pct20.isna().sum())} "
+      f"amt20_days_min={int(F.amt20_days.min())} amt20_days_max={int(F.amt20_days.max())} "
+      f"amt_univ_min={int(F.amt_pct20_univ.min())} amt_univ_max={int(F.amt_pct20_univ.max())}")
+
+
+def auc(a, b):
+    a = np.asarray(a, float); b = np.asarray(b, float)
+    a = a[np.isfinite(a)]; b = b[np.isfinite(b)]
+    if len(a) == 0 or len(b) == 0: return float("nan")
+    return float(np.mean([(x > y) + 0.5*(x == y) for x in a for y in b]))
+
+def dist(lab, a, b, fmt):
+    a = pd.Series(a, dtype=float).dropna(); b = pd.Series(b, dtype=float).dropna()
+    def s(x): return (f"n={len(x)} mean={fmt(x.mean())} med={fmt(x.median())} "
+                      f"p10={fmt(x.quantile(.1))} p25={fmt(x.quantile(.25))} p75={fmt(x.quantile(.75))} "
+                      f"p90={fmt(x.quantile(.9))} min={fmt(x.min())} max={fmt(x.max())}")
+    inrange = int(((a >= b.min()) & (a <= b.max())).sum()) if len(b) else 0
+    print(f"DIST {lab} TAIL5 {s(a)}")
+    print(f"DIST {lab} REST {s(b)}")
+    print(f"DIST {lab} mean_diff={fmt(a.mean()-b.mean())} med_diff={fmt(a.median()-b.median())} "
+          f"AUC_tail_gt_rest={auc(a,b):.4f} tail_in_rest_range={inrange}/{len(a)} "
+          f"tail_above_rest_med={int((a > b.median()).sum())}/{len(a)}")
+    return dict(tail_mean=float(a.mean()), rest_mean=float(b.mean()), tail_med=float(a.median()), rest_med=float(b.median()),
+                mean_diff=float(a.mean()-b.mean()), med_diff=float(a.median()-b.median()), auc=auc(a,b),
+                above=int((a > b.median()).sum()), n_tail=len(a), n_rest=len(b))
+
+pct = lambda x: f"{x*100:+.4f}%"
+num = lambda x: f"{x:.4f}"
+
+def segment(label, seg_day, year_mask):
+    best5 = seg_day.nlargest(5, "m").sort_values("m", ascending=False)
+    tail_dates = list(best5.entry_date)
+    rest = seg_day[~seg_day.entry_date.isin(tail_dates)]
+    print(f"{label}_BEST5 dates={tail_dates} sum_pp={best5.m.sum()*100:+.4f} share_of_seg_sum={best5.m.sum()/seg_day.m.sum()*100:.2f}% seg_days={len(seg_day)} seg_dayEW={seg_day.m.mean()*100:+.4f}%")
+    print(f"{label}_REST days={len(rest)} dayEW={rest.m.mean()*100:+.4f}%")
+    Fs = F[year_mask].copy(); Fs["is_tail"] = Fs.entry_date.isin(tail_dates)
+    dayfeat = Fs.groupby("entry_date").agg(n=("net","size"), m=("net","mean"),
+                                           ret20=("ret20","mean"), amt_pct20=("amt_pct20","mean")).reset_index()
+    dayfeat["is_tail"] = dayfeat.entry_date.isin(tail_dates)
+    for _, r in dayfeat[dayfeat["is_tail"]].sort_values("m", ascending=False).iterrows():
+        trades = Fs[Fs.entry_date == r.entry_date]
+        print(f"{label}_TAILDAY {r.entry_date} n={int(r.n)} daymean_net005={r.m*100:+.4f}% ret20_daymean={r.ret20*100:+.4f}% "
+              f"amt_pct20_daymean={r.amt_pct20:.4f} syms={','.join(trades.sym)} "
+              f"ret20_trades={','.join(f'{x*100:+.2f}%' for x in trades.ret20)} "
+              f"amt_pct20_trades={','.join(f'{x:.4f}' for x in trades.amt_pct20)}")
+    print(f"== {label} DAY-LEVEL (5 tail vs {len(rest)} rest) ==")
+    out={}
+    out['n_sig']=dist(f"{label}_day_n_sig", dayfeat[dayfeat["is_tail"]].n, dayfeat[~dayfeat["is_tail"]].n, num)
+    out['ret20']=dist(f"{label}_day_ret20", dayfeat[dayfeat["is_tail"]].ret20, dayfeat[~dayfeat["is_tail"]].ret20, pct)
+    out['amt']=dist(f"{label}_day_amt_pct20", dayfeat[dayfeat["is_tail"]].amt_pct20, dayfeat[~dayfeat["is_tail"]].amt_pct20, num)
+    print(f"{label}_REST_N_DIST " + " ".join(f"n={k}:{v}d" for k, v in dayfeat[~dayfeat["is_tail"]].n.value_counts().sort_index().items())
+          + f" {label}_TAIL_N_DIST " + " ".join(f"n={k}:{v}d" for k, v in dayfeat[dayfeat["is_tail"]].n.value_counts().sort_index().items()))
+    print(f"== {label} TRADE-LEVEL (secondary) ==")
+    print(f"{label}_TRADE_N tail={int(Fs['is_tail'].sum())} rest={int((~Fs['is_tail']).sum())} missing_ret20_tail={int(Fs[Fs['is_tail']].ret20.isna().sum())} missing_ret20_rest={int(Fs[~Fs['is_tail']].ret20.isna().sum())}")
+    out['trade_ret20']=dist(f"{label}_trade_ret20", Fs[Fs["is_tail"]].ret20, Fs[~Fs["is_tail"]].ret20, pct)
+    out['trade_amt']=dist(f"{label}_trade_amt_pct20", Fs[Fs["is_tail"]].amt_pct20, Fs[~Fs["is_tail"]].amt_pct20, num)
+    return tail_dates, out, dayfeat
+
+recent_dates, R, recent_dayfeat = segment("RECENT2024-26", recent, F.year>=2024)
+assert recent_dates == ['2026-08-05','2025-04-18','2026-03-27','2024-04-24','2026-07-07'], recent_dates
+print(f"REPRODUCE662 recent_ret20_tail_mean={R['ret20']['tail_mean']*100:+.4f}% ref=-10.9082% rest_mean={R['ret20']['rest_mean']*100:+.4f}% ref=-0.1142%")
+assert abs(R['ret20']['tail_mean']*100 - (-10.9082)) < 0.00005
+assert abs(R['ret20']['rest_mean']*100 - (-0.1142)) < 0.00005
+print("REPRODUCE662 OK")
+
+early = day[day.year<=2023].copy()
+early_dates, E, early_dayfeat = segment("EARLY2021-23", early, F.year<=2023)
+
+print(f"ANCHOR667 early_ret20_tail_mean={E['ret20']['tail_mean']*100:+.4f}% ref=+0.1336% rest_mean={E['ret20']['rest_mean']*100:+.4f}% ref=-1.2682% recent_tail={R['ret20']['tail_mean']*100:+.4f}% ref=-10.9082% recent_rest={R['ret20']['rest_mean']*100:+.4f}% ref=-0.1142%")
+assert abs(E['ret20']['tail_mean']*100-0.1336)<0.00005 and abs(E['ret20']['rest_mean']*100-(-1.2682))<0.00005
+print("REPRODUCE667 OK")
+print("== OFFSET COMPARISON early vs recent (day-level) ==")
+for k in ['n_sig','ret20','amt']:
+    scale=100 if k=='ret20' else 1; unit='pp' if k=='ret20' else ''
+    print(f"COMPARE {k} early_mean_diff={E[k]['mean_diff']*scale:+.4f}{unit} recent_mean_diff={R[k]['mean_diff']*scale:+.4f}{unit} "
+          f"early_med_diff={E[k]['med_diff']*scale:+.4f}{unit} recent_med_diff={R[k]['med_diff']*scale:+.4f}{unit} "
+          f"early_AUC={E[k]['auc']:.4f} recent_AUC={R[k]['auc']:.4f} "
+          f"early_above_rest_med={E[k]['above']}/{E[k]['n_tail']} recent_above_rest_med={R[k]['above']}/{R[k]['n_tail']}")
+print(f"COMPARE ret20_levels early_tail={E['ret20']['tail_mean']*100:+.4f}% early_rest={E['ret20']['rest_mean']*100:+.4f}% recent_tail={R['ret20']['tail_mean']*100:+.4f}% recent_rest={R['ret20']['rest_mean']*100:+.4f}%")
+
+
+# ---- 672 pooled best10 vs rest + within-segment standardization ----
+print("== POOLED best10 (early5+recent5) vs rest (day-level) ==")
+early_dayfeat = early_dayfeat.copy(); early_dayfeat["seg"]="early2021-23"
+recent_dayfeat = recent_dayfeat.copy(); recent_dayfeat["seg"]="recent2024-26"
+P = pd.concat([early_dayfeat, recent_dayfeat], ignore_index=True)
+print(f"POOLED_N days={len(P)} tail={int(P.is_tail.sum())} rest={int((~P.is_tail).sum())} tail_early_share={(P[P.is_tail].seg=='early2021-23').mean()*100:.2f}% rest_early_share={(P[~P.is_tail].seg=='early2021-23').mean()*100:.2f}%")
+fields=[("n_sig","n",num,1,""),("ret20","ret20",pct,100,"pp"),("amt_pct20","amt_pct20",num,1,"")]
+glass_obs={}; pooled_obs={}
+for lab,col,fmt,scale,unit in fields:
+    tail=P[P.is_tail][col]; rest=P[~P.is_tail][col]
+    d=dist(f"POOLED_day_{lab}", tail, rest, fmt)
+    # within-segment: rest mean/sd standardization, Glass delta, stratified AUC
+    zs=[]; seg_info=[]
+    for seg, sub in P.groupby("seg"):
+        t=sub[sub.is_tail][col].dropna(); r=sub[~sub.is_tail][col].dropna()
+        sd=float(r.std(ddof=1)); mu=float(r.mean())
+        glass=(float(t.mean())-mu)/sd if sd else float("nan")
+        seg_info.append((seg,len(t),len(r),mu,sd,glass,auc(t,r)))
+        zz=sub.copy(); zz["z"]=(zz[col]-mu)/sd; zs.append(zz)
+    Z=pd.concat(zs, ignore_index=True)
+    zt=Z[Z.is_tail]["z"].dropna(); zr=Z[~Z.is_tail]["z"].dropna()
+    pairs=sum(nt*nr for _,nt,nr,_,_,_,_ in seg_info)
+    strat_auc=sum(nt*nr*a for _,nt,nr,_,_,_,a in seg_info)/pairs
+    pooled_rest_sd=float(rest.dropna().std(ddof=1))
+    pooled_glass=(float(tail.dropna().mean())-float(rest.dropna().mean()))/pooled_rest_sd
+    # composition-only expected pooled diff if tail had rest means per segment but tail seg mix vs rest seg mix
+    # E_mix = sum_seg tail_share_seg*rest_mean_seg - pooled_rest_mean
+    tail_clean=P[P.is_tail].dropna(subset=[col]); rest_clean=P[~P.is_tail].dropna(subset=[col])
+    mix=sum((tail_clean.seg==seg).mean()*mu for seg,_,_,mu,_,_,_ in seg_info)-float(rest_clean[col].mean())
+    print(f"STD {lab} pooled_mean_diff={d['mean_diff']*scale:+.4f}{unit} pooled_AUC={d['auc']:.4f} pooled_Glass_restSD={pooled_glass:+.4f} "
+          f"seg_z_tail_mean={zt.mean():+.4f} seg_z_rest_mean={zr.mean():+.4f} seg_z_diff={zt.mean()-zr.mean():+.4f} seg_z_AUC={auc(zt,zr):.4f} stratified_AUC_pairw={strat_auc:.4f} mix_only_diff={mix*scale:+.4f}{unit}")
+    glass_obs[lab]={seg:glass for seg,nt,nr,mu,sd,glass,a in seg_info}; pooled_obs[lab]=(d["mean_diff"],d["auc"],pooled_glass,zt.mean()-zr.mean(),strat_auc,mix)
+    for seg,nt,nr,mu,sd,glass,a in seg_info:
+        print(f"STDSEG {lab} {seg} tail_n={nt} rest_n={nr} rest_mean={fmt(mu)} rest_sd={fmt(sd) if lab=='ret20' else f'{sd:.4f}'} Glass_tail_vs_rest={glass:+.4f} AUC={a:.4f}")
+print("POOLED_NOTE pooled AUC mixes cross-segment pairs; seg_z/stratified AUC remove segment rest level/scale. Sign/magnitude gap = segment contamination diagnostic, descriptive only.")
+
+
+# ---- 677 permutation sign-flip test (within-segment label shuffle) ----
+import hashlib
+for _p in [os.path.expanduser("~/workspace/helper635_636/635_run.py"), f"{W}/bs_aligned_v2.npz", f"{W}/data/cache_full5_9y.npz"]:
+    _b=open(_p,"rb").read(); print(f"INPUT_SHA path={_p} bytes={len(_b)} sha256={hashlib.sha256(_b).hexdigest()}")
+# 672 anchors: Glass early/recent + pooled mean diff/AUC
+REF672={("n_sig","early2021-23"):-0.4193,("n_sig","recent2024-26"):+0.3727,
+        ("ret20","early2021-23"):+0.1419,("ret20","recent2024-26"):-0.7382,
+        ("amt_pct20","early2021-23"):-0.5183,("amt_pct20","recent2024-26"):+0.2272}
+for (lab,seg),ref in REF672.items():
+    got=glass_obs[lab][seg]; print(f"ANCHOR672 Glass {lab} {seg} got={got:+.4f} ref={ref:+.4f} diff={got-ref:+.6f}")
+    assert abs(got-ref)<0.00005,(lab,seg,got,ref)
+for lab,refdiff,refauc in [("n_sig",-0.0019,0.5327),("ret20",-0.047954,0.3930),("amt_pct20",-0.0340,0.4547)]:
+    print(f"ANCHOR672 pooled {lab} mean_diff={pooled_obs[lab][0]:+.6f} ref~{refdiff:+.6f} AUC={pooled_obs[lab][1]:.4f} ref={refauc:.4f}")
+print("REPRODUCE672 OK")
+B=50000; SEED=20261212; rng=np.random.default_rng(SEED)
+print(f"PERM_CONFIG B={B} seed={SEED} scheme=within each segment draw 5 pseudo-tail days uniformly without replacement from that segment entry days (early70/recent99), SAME draw applied to all 3 fields (preserves cross-field correlation; ret20 finite-subset within draw), early/recent draws independent; statistic Glass=(tail_mean-rest_mean)/rest_SD recomputed per draw; p=(1+#extreme)/(B+1) unless stated raw share")
+seg_frames={"early2021-23":early_dayfeat.reset_index(drop=True),"recent2024-26":recent_dayfeat.reset_index(drop=True)}
+seg_idx={}
+for seg,fr in seg_frames.items():
+    seg_idx[seg]=np.argsort(rng.random((B,len(fr))),axis=1)[:,:5]
+    print(f"PERM_SEG {seg} days={len(fr)} tail_obs={int(fr.is_tail.sum())} ret20_finite={int(np.isfinite(fr.ret20).sum())}")
+def perm_glass(fr,col,idx):
+    v=fr[col].to_numpy(float); fin=np.isfinite(v)
+    tot_n=int(fin.sum()); tot_s=float(np.nansum(v)); tot_q=float(np.nansum(v*v))
+    tv=v[idx]; tfin=np.isfinite(tv)
+    tn=tfin.sum(axis=1).astype(float); ts=np.where(tfin,tv,0.0).sum(axis=1); tq=np.where(tfin,tv*tv,0.0).sum(axis=1)
+    rn=tot_n-tn; rs=tot_s-ts; rq=tot_q-tq
+    rmean=rs/rn; rvar=(rq-rn*rmean*rmean)/(rn-1); rsd=np.sqrt(np.maximum(rvar,0))
+    return (ts/tn-rmean)/rsd
+perm={}; 
+for lab,col,fmt,scale,unit in fields:
+    perm[lab]={seg:perm_glass(seg_frames[seg],col,seg_idx[seg]) for seg in seg_frames}
+def p_ge(arr,thr): return float((1+np.sum(arr>=thr))/(len(arr)+1))
+for lab,col,fmt,scale,unit in fields:
+    Ge,Gr=perm[lab]["early2021-23"],perm[lab]["recent2024-26"]
+    oe,orr=glass_obs[lab]["early2021-23"],glass_obs[lab]["recent2024-26"]
+    for seg,G,o in [("early2021-23",Ge,oe),("recent2024-26",Gr,orr)]:
+        q=np.quantile(G,[.025,.25,.5,.75,.975])
+        print(f"PERM {lab} {seg} obsGlass={o:+.4f} perm_sd={G.std(ddof=1):.4f} q025={q[0]:+.4f} q25={q[1]:+.4f} med={q[2]:+.4f} q75={q[3]:+.4f} q975={q[4]:+.4f} "
+              f"P_pos={(G>0).mean():.4f} P_neg={(G<0).mean():.4f} P_zero={(G==0).mean():.4f} "
+              f"p_two_abs={p_ge(np.abs(G),abs(o)):.4f} p_one_obsdir={p_ge(G if o>0 else -G,abs(o)):.4f}")
+    D=Gr-Ge; Dobs=orr-oe; prod=-Ge*Gr; prodobs=-oe*orr
+    both_flip_abs=((Ge*Gr<0)&(np.abs(Ge)>=abs(oe))&(np.abs(Gr)>=abs(orr)))
+    print(f"FLIP {lab} obs_early={oe:+.4f} obs_recent={orr:+.4f} signs_opposite={bool(oe*orr<0)} "
+          f"P_signflip_null_rawshare={(Ge*Gr<0).mean():.4f} D_recent_minus_early_obs={Dobs:+.4f} perm_D_sd={D.std(ddof=1):.4f} p_D_two_abs={p_ge(np.abs(D),abs(Dobs)):.4f} "
+          f"negprod_obs={prodobs:+.4f} p_negprod_ge={p_ge(prod,prodobs):.4f} "
+          f"P_flip_and_both_abs_ge_obs_rawshare={both_flip_abs.mean():.4f} p_flip_and_both_abs={(1+both_flip_abs.sum())/(B+1):.4f}")
+flip_count=np.zeros(B,dtype=int); sumprod=np.zeros(B)
+for lab,_,_,_,_ in fields:
+    Ge,Gr=perm[lab]["early2021-23"],perm[lab]["recent2024-26"]
+    flip_count+=(Ge*Gr<0); sumprod+=(-Ge*Gr)
+sumprod_obs=sum(-glass_obs[lab]["early2021-23"]*glass_obs[lab]["recent2024-26"] for lab,_,_,_,_ in fields)
+print("JOINT flip_count_dist_rawshare "+" ".join(f"k={k}:{(flip_count==k).mean():.4f}" for k in range(4))
+      +f" P_all3_flip_rawshare={(flip_count==3).mean():.4f} obs_all3_flip=True "
+      f"sum_negprod_obs={sumprod_obs:+.4f} perm_sum_negprod_sd={sumprod.std(ddof=1):.4f} p_sum_negprod_ge={p_ge(sumprod,sumprod_obs):.4f}")
+print("PERM_NOTE null=field values exchangeable wrt best5 label within segment; rejects only random-5-days association, does not prove regime/systematic flip (best5 ex-post by realized return, 3 correlated fields, inherited segment split, no multiplicity correction claimed). Descriptive only.")
+
+# ---- P2 background numbers (657 caliber, recomputed) ----
+def summ(lab, dsub, esub):
+    t, nw = wk_t(dsub.entry_date, dsub.m.values)
+    print(f"{lab} days={len(dsub)} events={len(esub)} dayEW={dsub.m.mean()*100:+.4f}% day_med={dsub.m.median()*100:+.4f}% "
+          f"pos_days={(dsub.m>0).mean()*100:.1f}% event_mean={esub.net.mean()*100:+.4f}% weekly_t_dayEW={t:+.3f} weeks={nw}")
+summ("ALL", day, df); summ("SEG2021-23", day[day.year<=2023], df[df.year<=2023]); summ("SEG2024-26", recent, df[df.year>=2024])
+for y in sorted(day.year.unique()): summ(f"YEAR{y}", day[day.year==y], df[df.year==y])
+for c in (0.0025, 0.005, 0.01):
+    print(f"COST {c*100:.2f}% event_mean={(df.gross.mean()-c)*100:+.4f}% dayEW={(day.g.mean()-c)*100:+.4f}% "
+          f"dayEW_2024-26={(recent.g.mean()-c)*100:+.4f}%")
+print(f"DAYMEAN_NET005 med={day.m.median()*100:+.4f}% p10={day.m.quantile(.1)*100:+.4f}% p90={day.m.quantile(.9)*100:+.4f}%")
+curve = np.cumprod(1+day.m.values); peak = np.maximum.accumulate(curve)
+print(f"CURVE ALL terminal={curve[-1]:.4f}x MDD={(curve/peak-1).min()*100:.2f}% days={len(day)}")
+t, nw = wk_t(day.entry_date, day.m.values); print(f"WEEKLY_T dayEW t={t:+.3f} weeks={nw}")
+
+# bench excess (652/657 caliber)
+d9 = np.load(f"{W}/data/cache_full5_9y.npz", allow_pickle=False)
+C9 = d9["C"].astype(float); V9 = d9["V"].astype(float)
+days9 = [str(x)[:10] for x in d9["days"]]; syms9 = [str(s) for s in d9["syms"]]
+main9 = np.array([s[-6:][:3] in ("600","601","603","605","000","001","002","003") for s in syms9])
+traded9 = np.isfinite(C9) & (np.nan_to_num(V9) > 0)
+Cf9 = C9.copy()
+for tt in range(1, len(days9)): Cf9[tt] = np.where(np.isfinite(Cf9[tt]), Cf9[tt], Cf9[tt-1])
+R9 = np.zeros_like(C9); R9[1:] = Cf9[1:]/Cf9[:-1]-1; R9[~np.isfinite(R9)] = 0; R9[0] = 0
+bad9 = np.abs(R9) > 0.25; Rc9 = np.where(bad9, 0.0, R9)
+m9 = main9 & traded9 & ~bad9 & (np.arange(len(days9))[:, None] > 0)
+mret = np.array([Rc9[tt, m9[tt]].mean() if m9[tt].any() else 0 for tt in range(len(days9))])
+lvl = np.cumprod(1+mret); di9 = {d: i for i, d in enumerate(days9)}
+df["bench"] = [lvl[di9[e]]/lvl[di9[s]]-1 for s, e in zip(df.signal_date, df.exit_date)]
+df["excess"] = df.net - df.bench
+dex = df.groupby("entry_date").excess.mean()
+day2 = day.set_index("entry_date"); day2["excess"] = dex; day2 = day2.reset_index()
+for lab, m in [("ALL", np.ones(len(day2),bool)), ("2021-23", (day2.year<=2023).values), ("2024-26", (day2.year>=2024).values)]:
+    sub = day2[m]; t, nw = wk_t(sub.entry_date, sub.excess.values)
+    print(f"BENCH_DAYEW {lab} excess_dayEW={sub.excess.mean()*100:+.4f}% weekly_t={t:+.3f} weeks={nw}")
+for y0 in range(2021, 2025):
+    sub = day2[(day2.year>=y0)&(day2.year<=y0+2)]
+    print(f"ROLL3Y {y0}-{y0+2} days={len(sub)} dayEW={sub.m.mean()*100:+.4f}% excess_dayEW={sub.excess.mean()*100:+.4f}%")
+print("TRIALS 1 fixed descriptive sign-flip permutation test (3 fields x 2 segments, B=50000 seed=20261212, joint all-3 flip); permutation is a test not a parameter scan; 0 new parameter cells, 0 ranking/filter rules derived")
+print("NOTE tail days selected ex-post by realized day mean; feature gaps are not a tradable signal. Survivorship/delisted & bench approx inherited 635/657, 未核实; weekly t no HAC. Paper only.")
+
+# ---- 682 robustness: multi-seed + permutation split-half + day split-half (appended; 677 caliber verbatim above) ----
+print("MANIFEST682 robustness recheck of 677 only: (a) 5 contiguous seeds [20261212..20261216] x B=50000 same within-segment scheme (seed20261212 = 677 original, 4 new seeds); (b) permutation split-half: original-seed draws split first25000/second25000; (c) day split-half: 100 random partitions, each segment rest days split into complementary halves (early rest65->32/33, recent rest94->47/47), tail5 kept in both halves, Glass obs recomputed vs half-rest, permutation B=10000 within each half-pool (early pool37/38d, recent pool52d), partition seed=202612120682, sub-perm seed=202612120683; seed/partition/B counts are fixed recheck settings declared here, not scanned/selected by result; 0 new parameter cells, no ranking, paper only")
+def stats682(permd, obs, Bv):
+    out = {}; flip_count = np.zeros(Bv, dtype=int); sumprod = np.zeros(Bv); sumprod_obs = 0.0
+    for lab, col, fmt, scale, unit in fields:
+        Ge, Gr = permd[lab]["early2021-23"], permd[lab]["recent2024-26"]
+        oe, orr = obs[lab]
+        D = Gr - Ge; Dobs = orr - oe; prod = -Ge * Gr; prodobs = -oe * orr
+        both = ((Ge * Gr < 0) & (np.abs(Ge) >= abs(oe)) & (np.abs(Gr) >= abs(orr)))
+        out[lab] = dict(pflip=float((Ge * Gr < 0).mean()), pD=p_ge(np.abs(D), abs(Dobs)),
+                        pprod=p_ge(prod, prodobs), pboth=float((1 + both.sum()) / (Bv + 1)), Dobs=float(Dobs))
+        flip_count += (Ge * Gr < 0); sumprod += prod; sumprod_obs += prodobs
+    out["joint"] = dict(pall3=float((flip_count == 3).mean()), psum=p_ge(sumprod, sumprod_obs),
+                        sumobs=float(sumprod_obs))
+    return out
+obs677 = {lab: (glass_obs[lab]["early2021-23"], glass_obs[lab]["recent2024-26"]) for lab, *_ in fields}
+def perm_glass682(fr, col, idx):
+    # half-pool pseudo-draws can leave rest SD=0 (n_sig all-ones rest): Glass is then signed inf (limit), retained and counted, not dropped
+    with np.errstate(divide="ignore", invalid="ignore"):
+        return perm_glass(fr, col, idx)
+def print_stats682(tag, st):
+    for lab, *_ in fields:
+        s = st[lab]
+        print(f"{tag} {lab} P_flip_null={s['pflip']:.4f} p_D_two={s['pD']:.4f} p_negprod={s['pprod']:.4f} p_flip_and_both_abs={s['pboth']:.4f}")
+    print(f"{tag} JOINT P_all3_flip_null={st['joint']['pall3']:.4f} p_sum_negprod={st['joint']['psum']:.4f}")
+# (a) multi-seed
+seed_stats = {}
+for sd in [20261212, 20261213, 20261214, 20261215, 20261216]:
+    rng_s = np.random.default_rng(sd); idx_s = {}
+    for seg, fr in seg_frames.items():
+        idx_s[seg] = np.argsort(rng_s.random((B, len(fr))), axis=1)[:, :5]
+    perm_s = {lab: {seg: perm_glass682(seg_frames[seg], col, idx_s[seg]) for seg in seg_frames}
+              for lab, col, fmt, scale, unit in fields}
+    nf = int(sum((~np.isfinite(perm_s[lab][seg])).sum() for lab, *_ in fields for seg in seg_frames))
+    print(f"SEED682 seed={sd} nonfinite_perm_glass={nf}")
+    seed_stats[sd] = stats682(perm_s, obs677, B)
+    print_stats682(f"SEED682 seed={sd}", seed_stats[sd])
+ref677 = {"n_sig": (0.4963, 0.2535), "ret20": (0.4952, 0.1845), "amt_pct20": (0.4982, 0.2565)}
+for lab, (pf, pd_) in ref677.items():
+    got = seed_stats[20261212][lab]
+    print(f"ANCHOR677 seed20261212 {lab} P_flip got={got['pflip']:.4f} ref677={pf:.4f} p_D got={got['pD']:.4f} ref677={pd_:.4f}")
+    assert abs(got['pflip'] - pf) < 0.00005 and abs(got['pD'] - pd_) < 0.00005
+print(f"ANCHOR677 seed20261212 JOINT P_all3 got={seed_stats[20261212]['joint']['pall3']:.4f} ref677=0.1223 p_sum got={seed_stats[20261212]['joint']['psum']:.4f} ref677=0.1315")
+assert abs(seed_stats[20261212]['joint']['pall3'] - 0.1223) < 0.00005
+assert abs(seed_stats[20261212]['joint']['psum'] - 0.1315) < 0.00005
+print("REPRODUCE677_SEED OK")
+for lab, *_ in fields:
+    for key in ["pflip", "pD", "pprod", "pboth"]:
+        vals = np.array([seed_stats[sd][lab][key] for sd in seed_stats])
+        print(f"SEED682_SUM {lab} {key} mean={vals.mean():.4f} sd_across_seeds={vals.std(ddof=1):.4f} min={vals.min():.4f} max={vals.max():.4f} range={vals.max()-vals.min():.4f} mc_se_theory={np.sqrt(vals.mean()*(1-vals.mean())/B):.4f}")
+for key in ["pall3", "psum"]:
+    vals = np.array([seed_stats[sd]["joint"][key] for sd in seed_stats])
+    print(f"SEED682_SUM JOINT {key} mean={vals.mean():.4f} sd_across_seeds={vals.std(ddof=1):.4f} min={vals.min():.4f} max={vals.max():.4f} range={vals.max()-vals.min():.4f} mc_se_theory={np.sqrt(vals.mean()*(1-vals.mean())/B):.4f}")
+# (b) permutation split-half on original-seed draws (perm from 677 section)
+for half, sl in [("first25000", slice(0, 25000)), ("second25000", slice(25000, 50000))]:
+    perm_h = {lab: {seg: perm[lab][seg][sl] for seg in seg_frames} for lab, *_ in fields}
+    print_stats682(f"PERMSPLIT682 {half}", stats682(perm_h, obs677, 25000))
+# (c) day split-half: complementary half-rest subsamples, tail5 kept
+R682, BSUB = 100, 10000
+rng_part = np.random.default_rng(202612120682); rng_sub = np.random.default_rng(202612120683)
+rest_pos = {seg: np.where(~fr.is_tail.to_numpy())[0] for seg, fr in seg_frames.items()}
+tail_pos = {seg: np.where(fr.is_tail.to_numpy())[0] for seg, fr in seg_frames.items()}
+print(f"DAYSPLIT682_CONFIG partitions={R682} halves_evaluated={2*R682} B_sub={BSUB} early_rest={len(rest_pos['early2021-23'])} recent_rest={len(rest_pos['recent2024-26'])} tail_kept=5+5")
+rows682 = []; pair_all3 = []; nonfinite_sub = {(lab, seg): 0 for lab, *_ in fields for seg in seg_frames}
+for r in range(R682):
+    halves = {}
+    for seg, fr in seg_frames.items():
+        rp = rng_part.permutation(rest_pos[seg]); h = len(rp) // 2
+        halves[seg] = [np.sort(np.concatenate([tail_pos[seg], rp[:h]])),
+                       np.sort(np.concatenate([tail_pos[seg], rp[h:]]))]
+    pair_flags = []
+    for hi in range(2):
+        sub_frames = {seg: seg_frames[seg].iloc[halves[seg][hi]].reset_index(drop=True) for seg in seg_frames}
+        obs_sub = {}
+        for lab, col, fmt, scale, unit in fields:
+            g = {}
+            for seg, fr in sub_frames.items():
+                t = fr[fr.is_tail][col].dropna(); rr = fr[~fr.is_tail][col].dropna()
+                g[seg] = (float(t.mean()) - float(rr.mean())) / float(rr.std(ddof=1))
+            obs_sub[lab] = (g["early2021-23"], g["recent2024-26"])
+        idx_sub = {seg: np.argsort(rng_sub.random((BSUB, len(fr))), axis=1)[:, :5]
+                   for seg, fr in sub_frames.items()}
+        perm_sub = {lab: {seg: perm_glass682(sub_frames[seg], col, idx_sub[seg]) for seg in sub_frames}
+                    for lab, col, fmt, scale, unit in fields}
+        for lab, *_ in fields:
+            for seg in sub_frames:
+                nonfinite_sub[(lab, seg)] += int((~np.isfinite(perm_sub[lab][seg])).sum())
+        st = stats682(perm_sub, obs_sub, BSUB)
+        row = dict(partition=r, half=hi)
+        all3_obs = True
+        for lab, *_ in fields:
+            oe, orr = obs_sub[lab]
+            row[f"{lab}_Ge"], row[f"{lab}_Gr"] = oe, orr
+            row[f"{lab}_flip_obs"] = bool(oe * orr < 0); all3_obs &= bool(oe * orr < 0)
+            for key in ["pflip", "pD", "pprod", "pboth"]: row[f"{lab}_{key}"] = st[lab][key]
+        row["all3_flip_obs"] = bool(all3_obs)
+        row["joint_pall3"] = st["joint"]["pall3"]; row["joint_psum"] = st["joint"]["psum"]
+        rows682.append(row); pair_flags.append(bool(all3_obs))
+    pair_all3.append(tuple(pair_flags))
+H = pd.DataFrame(rows682)
+def q682(s): return f"med={s.median():.4f} p10={s.quantile(.1):.4f} p90={s.quantile(.9):.4f} min={s.min():.4f} max={s.max():.4f}"
+for lab, *_ in fields:
+    oe0, or0 = obs677[lab]
+    print(f"DAYSPLIT682 {lab} Glass_early_obs {q682(H[f'{lab}_Ge'])} sign_same_as677={(np.sign(H[f'{lab}_Ge'])==np.sign(oe0)).mean():.4f} "
+          f"Glass_recent_obs {q682(H[f'{lab}_Gr'])} sign_same_as677={(np.sign(H[f'{lab}_Gr'])==np.sign(or0)).mean():.4f} "
+          f"flip_obs_share={H[f'{lab}_flip_obs'].mean():.4f}")
+    print(f"DAYSPLIT682 {lab} P_flip_null {q682(H[f'{lab}_pflip'])} p_D_two {q682(H[f'{lab}_pD'])} share_pD_lt005={(H[f'{lab}_pD']<0.05).mean():.4f} "
+          f"p_negprod {q682(H[f'{lab}_pprod'])} p_flip_and_both_abs {q682(H[f'{lab}_pboth'])}")
+print(f"DAYSPLIT682 JOINT all3_flip_obs_share={H['all3_flip_obs'].mean():.4f} P_all3_flip_null {q682(H['joint_pall3'])} "
+      f"p_sum_negprod {q682(H['joint_psum'])} share_psum_lt005={(H['joint_psum']<0.05).mean():.4f}")
+both_halves = np.mean([a and b for a, b in pair_all3]); neither = np.mean([(not a) and (not b) for a, b in pair_all3])
+print(f"DAYSPLIT682 nonfinite_perm_glass_total={sum(nonfinite_sub.values())} of {2*R682*BSUB*3*2} field-segment draws (rest SD=0 signed-inf limit, retained) breakdown=" + " ".join(f"{lab}/{seg}:{v}" for (lab, seg), v in nonfinite_sub.items() if v))
+print(f"DAYSPLIT682 PAIR partitions={R682} both_halves_all3_flip_obs={both_halves:.4f} exactly_one={1-both_halves-neither:.4f} neither={neither:.4f}")
+print("TRIALS682 recheck settings fixed in code before running: 5 seeds x B=50000 (1 original + 4 new contiguous), perm split-half 2x25000, day split-half 100 partitions x 2 halves x B=10000; these are robustness recheck settings, not a parameter scan; 0 new parameter cells, 0 ranking/filter rules derived, no seed/partition selected by result")
+print("NOTE682 day split-half keeps tail5 fixed and halves only rest days, so it tests rest-subsample stability of Glass/p, not tail resampling or new-sample replication; subsample p-values are descriptive distributions, not independent tests. Descriptive only, paper only.")
+
+
+# ---- 687 ret20 early weakest-link decomposition (appended; 682 caliber verbatim above) ----
+print("MANIFEST687 decompose 682 day split-half ret20 early Glass only: 100 partitions x 2 complementary halves (same partition seed 202612120682 / sub-perm seed 202612120683, B_sub=10000, tail5 kept, rest halved); per-partition flip composition, flipped vs non-flipped half Glass/rest-mean/rest-SD and segment-diff p_D distribution, per-partition pair p_D, fixed-bin histogram, leave-one-partition-out (LOPO) ranges for sign-same share / flip share / median p_D / share p_D<0.05; bins/thresholds fixed descriptive, not scanned; 0 new parameter cells, no ranking, paper only")
+# regenerate partitions with fresh rng_part (same seed/sequence as 682 loop: rng_part used only for partitions)
+rng_part687=np.random.default_rng(202612120682)
+halves687=[]
+for r in range(R682):
+    hh={}
+    for seg,fr in seg_frames.items():
+        rp=rng_part687.permutation(rest_pos[seg]); h=len(rp)//2
+        hh[seg]=[np.sort(np.concatenate([tail_pos[seg],rp[:h]])),np.sort(np.concatenate([tail_pos[seg],rp[h:]]))]
+    halves687.append(hh)
+# per-half early ret20 rest mean/sd + tail mean, verify Glass matches H
+rows687=[]
+for r in range(R682):
+    for hi in range(2):
+        fr=seg_frames["early2021-23"].iloc[halves687[r]["early2021-23"][hi]].reset_index(drop=True)
+        t=fr[fr.is_tail]["ret20"].dropna(); rr=fr[~fr.is_tail]["ret20"].dropna()
+        g=(float(t.mean())-float(rr.mean()))/float(rr.std(ddof=1))
+        rows687.append(dict(partition=r,half=hi,rest_n=len(rr),tail_mean=float(t.mean()),rest_mean=float(rr.mean()),rest_sd=float(rr.std(ddof=1)),glass687=g))
+G687=pd.DataFrame(rows687)
+assert np.allclose(G687.glass687.values,H["ret20_Ge"].values), "687 partition regeneration Glass mismatch vs 682 H"
+print("REPRODUCE682_PARTITIONS OK ret20_Ge 200 halves match")
+H687=H.copy(); H687["rest_n"]=G687.rest_n.values; H687["rest_mean"]=G687.rest_mean.values; H687["rest_sd"]=G687.rest_sd.values; H687["tail_mean"]=G687.tail_mean.values
+H687["early_flip"]=H687["ret20_Ge"]<=0  # 677 early Glass +0.1419 >0; sign_same in 682 = Ge>0 (no zero check below)
+print(f"WEAK687 ret20 early Glass677={obs677['ret20'][0]:+.4f} recent677={obs677['ret20'][1]:+.4f} tail_mean_early={H687.tail_mean.iloc[0]*100:+.4f}% halves={len(H687)} Ge_pos={int((H687.ret20_Ge>0).sum())} Ge_neg={int((H687.ret20_Ge<0).sum())} Ge_zero={int((H687.ret20_Ge==0).sum())} sign_same_share={(H687.ret20_Ge>0).mean():.4f} Gr_neg={int((H687.ret20_Gr<0).sum())}/200 flip_obs_share={H687.ret20_flip_obs.mean():.4f}")
+# per-partition composition
+comp=[]
+for r,sub in H687.groupby("partition"):
+    comp.append(dict(partition=r,n_flip=int(sub.early_flip.sum()),pD_min=float(sub.ret20_pD.min()),pD_max=float(sub.ret20_pD.max()),pD_mean=float(sub.ret20_pD.mean()),Ge_min=float(sub.ret20_Ge.min()),Ge_max=float(sub.ret20_Ge.max())))
+C687=pd.DataFrame(comp)
+for k in (0,1,2):
+    print(f"PART687 partitions_with_{k}_early_flipped_halves={int((C687.n_flip==k).sum())}/100 share={(C687.n_flip==k).mean():.4f}")
+print(f"PART687 flipped_halves_total={int(H687.early_flip.sum())} distinct_partitions_with_flip={int((C687.n_flip>0).sum())} max_flips_per_partition={int(C687.n_flip.max())} flipped_by_halfsize rest32={int(H687[H687.rest_n==32].early_flip.sum())}/{int((H687.rest_n==32).sum())} rest33={int(H687[H687.rest_n==33].early_flip.sum())}/{int((H687.rest_n==33).sum())}")
+print(f"PART687 flipped_by_halfindex half0={int(H687[H687.half==0].early_flip.sum())}/100 half1={int(H687[H687.half==1].early_flip.sum())}/100")
+# algebraic bound check: complementary half rest means weighted avg vs tail mean
+wavg=[]
+for r,sub in H687.groupby("partition"):
+    wavg.append(float((sub.rest_mean*sub.rest_n).sum()/sub.rest_n.sum()))
+wavg=np.array(wavg)
+print(f"PART687 complementary_rest_mean_weighted_avg min={wavg.min()*100:+.4f}% max={wavg.max()*100:+.4f}% tail_mean={H687.tail_mean.iloc[0]*100:+.4f}% both_halves_rest_mean_above_tail_partitions={int(sum(1 for r,sub in H687.groupby('partition') if (sub.rest_mean>sub.tail_mean).all()))}")
+# flipped vs non-flipped distributions
+def q687(s,scale=1,unit=""):
+    return f"n={len(s)} med={s.median()*scale:+.4f}{unit} p10={s.quantile(.1)*scale:+.4f}{unit} p90={s.quantile(.9)*scale:+.4f}{unit} min={s.min()*scale:+.4f}{unit} max={s.max()*scale:+.4f}{unit} mean={s.mean()*scale:+.4f}{unit}"
+for lab,mask in [("flipped_Ge_le0",H687.early_flip),("nonflipped_Ge_gt0",~H687.early_flip)]:
+    sub=H687[mask]
+    print(f"HALF687 {lab} Glass_early {q687(sub.ret20_Ge)}")
+    print(f"HALF687 {lab} rest_mean_ret20 {q687(sub.rest_mean,100,'%')} rest_sd_ret20 {q687(sub.rest_sd,100,'%')}")
+    print(f"HALF687 {lab} Glass_recent {q687(sub.ret20_Gr)} D_recent_minus_early {q687(sub.ret20_Gr-sub.ret20_Ge)}")
+    print(f"HALF687 {lab} p_D {q687(sub.ret20_pD)} share_pD_lt005={(sub.ret20_pD<0.05).mean():.4f} share_pD_lt010={(sub.ret20_pD<0.10).mean():.4f} share_pD_lt020={(sub.ret20_pD<0.20).mean():.4f}")
+    print(f"HALF687 {lab} p_negprod {q687(sub.ret20_pprod)} p_flip_and_both_abs {q687(sub.ret20_pboth)}")
+print(f"ALL687 p_D {q687(H687.ret20_pD)} share_pD_lt005={(H687.ret20_pD<0.05).mean():.4f} share_pD_lt010={(H687.ret20_pD<0.10).mean():.4f} share_pD_lt020={(H687.ret20_pD<0.20).mean():.4f} share_pD_ge050={(H687.ret20_pD>=0.50).mean():.4f}")
+# fixed-bin histogram p_D overall and flipped
+bins=[(0,0.05),(0.05,0.10),(0.10,0.20),(0.20,0.30),(0.30,0.50),(0.50,1.0001)]
+for lab,sub in [("all200",H687),("flipped",H687[H687.early_flip]),("nonflipped",H687[~H687.early_flip])]:
+    counts=[int(((sub.ret20_pD>=a)&(sub.ret20_pD<b)).sum()) for a,b in bins]
+    print(f"HIST687 p_D {lab} bins[0,.05,.10,.20,.30,.50,1] counts={counts} shares={[round(c/len(sub),4) if len(sub) else None for c in counts]}")
+# per-partition pair p_D concentration
+print(f"PAIR687 pD_min_per_partition {q687(C687.pD_min)} partitions_both_halves_pD_lt005={int((C687.pD_max<0.05).sum())} exactly_one_half_pD_lt005={int(((C687.pD_min<0.05)&(C687.pD_max>=0.05)).sum())} neither={int((C687.pD_min>=0.05).sum())}")
+print(f"PAIR687 partitions_both_halves_pD_lt010={int((C687.pD_max<0.10).sum())} exactly_one_half_pD_lt010={int(((C687.pD_min<0.10)&(C687.pD_max>=0.10)).sum())} neither_lt010={int((C687.pD_min>=0.10).sum())} partitions_pD_mean_lt010={int((C687.pD_mean<0.10).sum())}")
+low=H687.nsmallest(10,"ret20_pD")
+print("LOWP687 10_smallest_pD_halves " + "; ".join(f"part{int(r.partition)}_half{int(r.half)}_pD={r.ret20_pD:.4f}_Ge={r.ret20_Ge:+.4f}_Gr={r.ret20_Gr:+.4f}_flip={bool(r.early_flip)}" for r in low.itertuples()))
+print(f"LOWP687 distinct_partitions_in_10_smallest_pD={low.partition.nunique()} flipped_among_10_smallest={int(low.early_flip.sum())}")
+# LOPO jackknife over 100 partitions
+def summ687(sub):
+    return dict(sign_same=float((sub.ret20_Ge>0).mean()),flip_share=float(sub.ret20_flip_obs.mean()),med_pD=float(sub.ret20_pD.median()),share_pD_lt005=float((sub.ret20_pD<0.05).mean()),med_Ge=float(sub.ret20_Ge.median()))
+full687=summ687(H687)
+lopo=[]
+for r in range(100):
+    s=summ687(H687[H687.partition!=r]); s["partition"]=r; lopo.append(s)
+L687=pd.DataFrame(lopo)
+for key in ["sign_same","flip_share","med_pD","share_pD_lt005","med_Ge"]:
+    print(f"LOPO687 {key} full={full687[key]:.4f} lopo_min={L687[key].min():.4f} lopo_max={L687[key].max():.4f} max_abs_change={float((L687[key]-full687[key]).abs().max()):.4f}")
+# correlation descriptive (Spearman via ranks) Ge vs pD, |D| vs pD
+def spear687(a,b):
+    return float(pd.Series(a).rank().corr(pd.Series(b).rank()))
+print(f"CORR687 spearman_Ge_vs_pD={spear687(H687.ret20_Ge,H687.ret20_pD):+.4f} spearman_absD_vs_pD={spear687((H687.ret20_Gr-H687.ret20_Ge).abs(),H687.ret20_pD):+.4f} spearman_rest_mean_vs_Ge={spear687(H687.rest_mean,H687.ret20_Ge):+.4f}")
+print("TRIALS687 fixed decomposition of 682 split-half only: 100 partitions/200 halves/B_sub=10000 inherited, fixed p bins and 0.05/0.10/0.20 descriptive cutoffs, LOPO 100 deletions; 0 new parameter cells, 0 ranking/filter rules, no partition selected by result")
+print("NOTE687 halves within a partition are complementary and partitions overlap; flipped/nonflipped and p distributions are descriptive, not independent tests; tail5 fixed, rest halved only. Descriptive only, paper only.")
+print("DONE")
