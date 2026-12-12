@@ -1176,3 +1176,26 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 918. 913窄池2024贡献集中：2024窄池入场逐月笔数/ret05和构成与最大单月份额，只描述不立规则，交付 research/helper/918_item/（report.md含P2固定表+run.py+output.txt）
 919. 914整月eps剔除对照：2026-02的epsTTM剔除占比在全部月份排名与逐年最高月构成，只估算不改规则，交付 research/helper/919_item/（report.md含P2固定表+run.py+output.txt）
 920. 数据落地复查五十九：12-10/11完整日线落地则真复跑，未落地抽查911-915前提，不重复空跑，交付 research/helper/920_item/（report.md含P2固定表+run.py+output.txt）
+
+## Hark 续派（2026-12-12 19:10，注意：停止刷「data landing recheck」类低价值项，优先下列实质研究）
+921. 冷门池v2 纸面跟踪日志：每日09:32记录信号、次日开盘成交假设，累计表 research/helper/921_paper_log/；交付 research/helper/921_*/（report.md+run.py+output.txt，按P2固定表）
+922. 117 滚动样本外复核：W4 用12个月训练/3个月测试滚动，三档成本，报告每窗终值与t值；交付 research/helper/922_*/（report.md+run.py+output.txt，按P2固定表）
+923. W4 参数邻域：核心参数±20%九宫格，终值热力表，找悬崖点；交付 research/helper/923_*/（report.md+run.py+output.txt，按P2固定表）
+924. W4 滑点压力：额外0.5%/1%/1.5%单边滑点下终值中位与回撤；交付 research/helper/924_*/（report.md+run.py+output.txt，按P2固定表）
+925. W4 资金容量：按当日成交额2%/5%上限约束，100万/500万/2000万本金下终值；交付 research/helper/925_*/（report.md+run.py+output.txt，按P2固定表）
+926. W4 逐年与逐月收益分布，最差连续亏损月数，最长回撤持续天数；交付 research/helper/926_*/（report.md+run.py+output.txt，按P2固定表）
+927. W4 对照：同期等权主板、随机同数量选股1000次，给出分位数与t值；交付 research/helper/927_*/（report.md+run.py+output.txt，按P2固定表）
+928. 冷门池 涨停买不进约束：剔除一字板/开盘涨停后命中率与终值变化；交付 research/helper/928_*/（report.md+run.py+output.txt，按P2固定表）
+929. 冷门池 最近财报不亏过滤前后对比，含退市样本，两段分开；交付 research/helper/929_*/（report.md+run.py+output.txt，按P2固定表）
+930. 考题K1/K2 复跑并附可复跑命令，与0.22%、1.41–1.44倍对账，差异逐项解释；交付 research/helper/930_*/（report.md+run.py+output.txt，按P2固定表）
+931. 含退市存活偏差审计：退市前60日收益并入后，各主线终值下调幅度；交付 research/helper/931_*/（report.md+run.py+output.txt，按P2固定表）
+932. 真实ST剔除口径复核：ST戴帽/摘帽日期对齐，抽10只核对；交付 research/helper/932_*/（report.md+run.py+output.txt，按P2固定表）
+933. T+1与涨跌停成交假设审计：抽取20笔交易逐笔核对可成交性；交付 research/helper/933_*/（report.md+run.py+output.txt，按P2固定表）
+934. 停牌处理审计：停牌期间持仓估值与复牌后涨跌停连板对终值影响；交付 research/helper/934_*/（report.md+run.py+output.txt，按P2固定表）
+935. R1池内分流 三档成本×两段×对照组 完整P2固定表；交付 research/helper/935_*/（report.md+run.py+output.txt，按P2固定表）
+936. R2公告窄口 事件后1/3/5/10日收益，剔除重叠事件后按周t值；交付 research/helper/936_*/（report.md+run.py+output.txt，按P2固定表）
+937. 因子衰减检验：各主线信号2021–2023 vs 2024–2026夏普对比；交付 research/helper/937_*/（report.md+run.py+output.txt，按P2固定表）
+938. 市场状态分段：指数20日涨跌/波动率三分位下各主线表现；交付 research/helper/938_*/（report.md+run.py+output.txt，按P2固定表）
+939. 多重检验校正：汇总至今所有试验数(trials)，给Bonferroni/BH后的显著性；交付 research/helper/939_*/（report.md+run.py+output.txt，按P2固定表）
+940. 数据落地缺口：12-10/11行情仍未落地，列出替代源并说明如何补，别再重复recheck；交付 research/helper/940_*/（report.md+run.py+output.txt，按P2固定表）
+941. 汇总 00_index.md：全部已完成项一句结论＋关键数字，标注通过/证伪/待定；交付 research/helper/941_*/（report.md+run.py+output.txt，按P2固定表）
