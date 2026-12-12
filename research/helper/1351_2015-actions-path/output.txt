@@ -1,0 +1,126 @@
+== 1351 Actions path check (get-file/list-runs only, no dispatch) ==
+workflows_status=200 n_workflows=11 ['auction-0930.yml', 'backfill-ann.yml', 'backfill-auction-tdx.yml', 'backfill-hf.yml', 'crawl-ann.yml', 'crawl-auction.yml', 'crawl-draft-test.yml', 'crawl-zt.yml', 'fetch-daily.yml', 'fetch-fin.yml', 'realtime-akshare-test.yml']
+[auction-0930.yml] sha=d49530453a93 dispatch=True schedule=True inputs=[] baostock_pip_or_ref=False ref1343=False
+[backfill-ann.yml] sha=bfb04fed9e02 dispatch=True schedule=False inputs=['years'] baostock_pip_or_ref=False ref1343=False
+    - run: pip install -q requests pandas pyarrow
+    - run: cd crawl && python ann.py
+[backfill-auction-tdx.yml] sha=063f42d97d38 dispatch=True schedule=False inputs=['start', 'end', 'shards', 'limit', 'market', 'series'] baostock_pip_or_ref=False ref1343=False
+    - run: pip install -q pandas pyarrow eltdx
+    - run: cd crawl && python auction.py
+[backfill-hf.yml] sha=66b87253e449 dispatch=True schedule=False inputs=['shards', 'limit', 'start'] baostock_pip_or_ref=False ref1343=False
+    - run: pip install -q pandas pyarrow huggingface_hub
+    - run: df -h / && cd crawl && python hf_backfill.py
+[crawl-ann.yml] sha=72a55293bc56 dispatch=True schedule=True inputs=['date', 'force', 'start', 'end'] baostock_pip_or_ref=True ref1343=False
+    - run: pip install -q requests pandas pyarrow eltdx baostock
+    - run: cd crawl && python ann.py
+[crawl-auction.yml] sha=79f58e6e6cda dispatch=True schedule=True inputs=['date', 'force', 'limit'] baostock_pip_or_ref=True ref1343=False
+    - run: pip install -q pandas pyarrow eltdx baostock
+    - run: cd crawl && python auction.py
+[crawl-draft-test.yml] sha=009165ea4c7f dispatch=True schedule=False inputs=['date'] baostock_pip_or_ref=True ref1343=False
+    - run: pip install -q requests pandas pyarrow eltdx baostock
+    artifacts_inline=[] artifacts_block=['crawl-draft-test-${{ inputs.date }}']
+[crawl-zt.yml] sha=61acb42c7c5c dispatch=True schedule=True inputs=['date', 'force', 'backfill'] baostock_pip_or_ref=True ref1343=False
+    - run: pip install -q requests pandas pyarrow eltdx baostock
+    - run: cd crawl && python zt.py
+[fetch-daily.yml] sha=c6d704bece9b dispatch=True schedule=True inputs=['start'] baostock_pip_or_ref=True ref1343=False
+    - run: pip install -q baostock pandas pyarrow
+    - run: python fetch_bs.py --shard ${{ matrix.i }} --n 10
+    - run: pip install -q pandas pyarrow
+    - run: python fetch_bs.py --merge
+    artifacts_inline=[('shard-${{ matrix.i }}', 'out/')] artifacts_block=[]
+[fetch-fin.yml] sha=b30118554398 dispatch=True schedule=False inputs=[] baostock_pip_or_ref=True ref1343=False
+    - run: pip install -q baostock pandas pyarrow
+    - run: python fetch_fin.py --shard ${{ matrix.i }} --n 20
+    - run: pip install -q pandas pyarrow
+    - run: python fetch_fin.py --merge
+    artifacts_inline=[('fin-${{ matrix.i }}', 'outfin/')] artifacts_block=[]
+[realtime-akshare-test.yml] sha=677aba4d4cb1 dispatch=True schedule=False inputs=['date'] baostock_pip_or_ref=False ref1343=False
+    - run: pip install -q akshare pandas pyarrow requests
+    artifacts_inline=[] artifacts_block=['realtime-akshare-test-${{ inputs.date }}']
+
+== fetch-daily.yml full ==
+name: fetch-daily
+on:
+  workflow_dispatch:
+    inputs:
+      start: {description: "start date", default: "2018-01-01"}
+  schedule:
+    - cron: "30 10 * * 1-5"   # 北京 18:30 周一至周五
+permissions:
+  contents: write
+concurrency: {group: fetch-daily, cancel-in-progress: false}
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy: {fail-fast: false, max-parallel: 4, matrix: {i: [0,1,2,3,4,5,6,7,8,9]}}
+    env: {START: "${{ inputs.start || '2018-01-01' }}", PYTHONUNBUFFERED: "1"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q baostock pandas pyarrow
+      - run: python fetch_bs.py --shard ${{ matrix.i }} --n 10
+      - uses: actions/upload-artifact@v4
+        with: {name: "shard-${{ matrix.i }}", path: out/, retention-days: 3}
+  merge:
+    needs: shard
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q pandas pyarrow
+      - uses: actions/download-artifact@v4
+        with: {path: out/}
+      - run: python fetch_bs.py --merge
+      - name: publish release asset
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          gh release view data-latest >/dev/null 2>&1 || gh release create data-latest -t "data-latest" -n "auto data"
+          gh release upload data-latest daily_bs.parquet meta.csv --clobber
+
+== fetch_bs.py status=200 sha=6cd8adae64c5 ==
+  START = os.environ.get("START", "2018-01-01")
+  END = dt.date.today().isoformat()
+  codes = m.code.tolist()[i::n]
+  add_argument("--shard", type=int); ap.add_argument("--n", type=int, default=10); ap.add_argument("--merge", action="store_true")
+  outDate == "") | (df.outDate >= START)].sort_values("code").reset_index(drop=True)
+  to_parquet(f"{OUT}/shard_{i}.parquet"); m.to_csv(f"{OUT}/meta.csv", index=False)
+  to_parquet("daily_bs.parquet", compression="zstd")
+  bs.login()
+  bs.login()
+fetch_bs has --codes/--limit/--sample: False
+
+== 1343 in repo: status=200 sha=e43bdd1d2188 bytes=7767 ==
+  SAMPLE = ["sh.600000", "sz.000001", "sh.601021", "sh.600432", "sz.000511"]
+  START, END = "2015-01-01", "2018-08-31"
+  META = f"{H}/workspace/18w-work/data/meta.csv"
+  DAILY_BS = f"{H}/workspace/18w-work/data/daily_bs.parquet"
+  add_argument("--live", action="store_true")
+1343 live reads META: False (dry only); gate4 DAILY_BS in try/except: True
+
+== list-runs status=200 total_count=21 returned=5 ==
+ 2026-12-12T03:51:05Z crawl-ann event=schedule status=completed conclusion=success id=48927422889 branch=main
+ 2026-12-12T03:39:00Z fetch-daily event=schedule status=completed conclusion=success id=48926292728 branch=main
+ 2026-12-12T01:50:13Z crawl-auction event=schedule status=completed conclusion=success id=48915361903 branch=main
+ 2026-12-12T00:59:08Z crawl-zt event=schedule status=completed conclusion=success id=48909681713 branch=main
+ 2026-12-11T05:35:21Z crawl-auction event=workflow_dispatch status=completed conclusion=failure id=48721798911 branch=main
+
+== checks ==
+ any_workflow_refs_1343=False
+ fetch_daily_dispatch=True
+ fetch_daily_inputs_only_start=True
+ fetch_daily_matrix_10_shards=True
+ fetch_daily_installs_baostock=True
+ fetch_daily_runs_fetch_bs_shard=True
+ fetch_daily_artifact_shard_out_retention3=True
+ fetch_daily_merge_clobbers_release=True
+ fetch_bs_no_sample_arg=True
+ fetch_bs_end_is_today=True
+ pilot_script_in_repo=True
+ pilot_daily_bs_path_hardcoded_local=True
+ recent_fetch_daily_success=True
+
+VERDICT: 现有workflow无一能跑1343 --live五只小样本(无1343引用/无codes输入);fetch-daily dispatch start=2015-01-01是10分片全量回填+merge覆盖data-latest release,不是小闭环,过门前不可dispatch;须新增专用pilot workflow(或给fetch_bs加codes/limit)后才能在Actions跑五只,且门4需另供daily_bs.parquet并改硬编码路径,否则门4未核实。
