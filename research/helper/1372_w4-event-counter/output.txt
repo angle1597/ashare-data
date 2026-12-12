@@ -1,0 +1,20 @@
+PASS case1_pending_at_50: count=50 state=PENDING_JUDGE
+PASS case1_retire_trade_layer_no_reversal: net_mean=0.0 verdict=RETIRED trade_contrib=0.03(只描述)
+PASS case2_maintain: n=50 net_mean=0.02 weekly_t=42.4264 n_weeks=10
+PASS case3_gray_at_50: net_mean=0.0075 state=GRAY_EXTEND_100
+PASS case3_maintain_at_100: n=100 net_mean=0.01375 weekly_t=9.5651
+PASS case4_downgrade_at_100: net_mean=0.0075 verdict=DOWNGRADED_ARCHIVE
+PASS case5_high_mean_low_t_gray: net_mean=0.015 weekly_t=1.0 verdict=GRAY_EXTEND
+PASS case6_before_f0_49: count=49
+PASS case6_f0_counted: n=50 f0_n=1
+PASS case7_correction_rollback: removed count=49 state=COUNTING_50 count=49 state=COUNTING_50
+PASS case7_refill_to_50: count=50 state=PENDING_JUDGE
+PASS case7_post_terminal_note_only: note_only_no_reversal verdict=RETIRED notes=['correction_after_terminal:e402:isST_correction']
+PASS case8_whole_day_batch_53: n_judge=53 (48+整批5)
+PASS case9_ineligible_rejected: count=1 rejected=[('e505', 'out_of_band_or_no_open'), ('e506', 'proxy_dryrun_never_counts'), ('dup2', 'duplicate_code_same_day'), ('und1', 'exit_undecided_pending')] before_start=[('e507', 'entry_before_2026-12-14')]
+PASS case9_undecided_resolved_counts: counted count=2 state=COUNTING_50 count=2
+PASS case10_same_rule_no_reset: same_fingerprint_no_reset count=30
+PASS case10_rule_change_reset: reset epoch=2 count=0 archived=1 archives=[{'epoch': 1, 'rule': 'band[0.96,0.97]|rp60<=0.5|hold1|cost0.005|50/0.005/0.01/t>2|event-layer|f0-in|gray100', 'count': 30, 'state': 'COUNTING_50', 'verdict': None, 'reason': 'synthetic_change'}]
+PASS case11_single_week_t_undefined_gray: net_mean=0.02 weekly_t=None verdict=GRAY_EXTEND
+PASS case12_correction_during_gray: mid_ok=True n_judge=100 verdict=DOWNGRADED_ARCHIVE
+SUMMARY 19/19 PASS (12合成用例/逻辑校验，非回测；真实计数仍0/50，未核实项见report)
