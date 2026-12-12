@@ -1,0 +1,474 @@
+#!/usr/bin/env python3
+"""1292 np-filter yearly attribution: why was np (1274 latest-report
+netProfit>0) at placebo pctile 100.00 in 2021 but 3.40 in 2024 (1286)?
+Descriptive composition only, no frozen-rule change, no new filter search.
+
+Frozen (1274/1286 verbatim): 62 maskA (main-board 3446 incl delisted, PIT
+isST excl, price>=3, listed>=120d, bad60==0, elig-inner r20 pct>0.6 &
+off60 pct<=0.2 & amt20 pct<=0.2); gate main EW>MA20 judged t-1, entry t
+close, 8 slots hold10 close sell, sealed-LU excl / LD-suspension defer,
+random pick when pool>free slots. Engine helper981 Panel+run_cold; panel
+helper942 ext to 2026-12-11 (2026-12-09..11 isST placeholder False, amount
+missing, unverified). np = maskA & PIT latest-report (pubDate<=signal t-1)
+netProfit>0 (YTD cumulative, not TTM). Anchors asserted first: anchor
+0.5% term med 1.9978, np 2.1316, np yearly 1.0334/1.0964/1.0181/1.0373/
+1.5712/1.1544 (1274/1286).
+
+Attribution, two layers, both by ENTRY year (portfolio yearly factors are
+by calendar return date; late-Dec entries exit next year, so layers do not
+add up to yearly factors exactly):
+ (1) CAND: every executable candidate entry (gate on at t-1, maskA[t-1],
+     traded[t], not sealed-LU[t]), hypothetical hold-10 exit with the same
+     LD/suspension defer to <=2026-12-11, gross return P[exit]/P[t]-1
+     (P = cumprod(1+Rc) as in engine). Split kept (netProfit>0 at t-1) vs
+     removed (netProfit<=0) vs missing. Overlapping entries (same stock
+     many days, 10d holds overlap) are NOT independent; Welch t printed is
+     naive/descriptive only.
+ (2) SEL: anchor actually-selected closed trades pooled over 30 picking
+     seeds @0.5%, split kept vs removed by netProfit sign at entry-1;
+     plus np-selected trades (kept by construction) for composition shift.
+     Same trade repeats across seeds; counts are seed-pooled, not
+     independent samples.
+Offline; pyarrow from /tmp/pylibs if present. Paper only, no orders."""
+import os, sys, hashlib, warnings, importlib.util
+warnings.filterwarnings('ignore')
+if os.path.isdir('/tmp/pylibs'):
+    sys.path.insert(0, '/tmp/pylibs')
+import numpy as np, pandas as pd
+spec = importlib.util.spec_from_file_location(
+    'h981', os.path.expanduser('~/workspace/helper981/run.py'))
+h = importlib.util.module_from_spec(spec); spec.loader.exec_module(h)
+def sha(f): return hashlib.sha256(open(f, 'rb').read()).hexdigest()
+
+P = A = B = None
+WEEK_PAIRS = EW_W = None
+SEG_MASKS = YR_MASKS = ROLL_MASKS = None
+ANCH_W = ANCH_TERM = ANCH_MDD = None
+
+def run_fast(cand_by_t, cost, seed):
+    """run_cold copy (1286); precomputed candidates, asserted vs engine."""
+    rng = np.random.default_rng(seed); K = 8
+    cap = np.full(K, 1.0 / K); hold = [-1] * K; ent = [0] * K; exd = [0] * K
+    entcap = [0.0] * K; eq = np.zeros(B - A + 1); trades = []
+    traded, dnS, above, Pm = P.traded, P.dnS, P.above, P.P
+    for t in range(A, B + 1):
+        for j in range(K):
+            i = hold[j]
+            if i >= 0 and t >= exd[j] and ((traded[t, i] and not dnS[t, i]) or t == B):
+                r = Pm[t, i] / Pm[ent[j], i] - 1; cap[j] *= (1 + r - cost)
+                trades.append((ent[j], t, i, float(r), float(entcap[j])))
+                hold[j] = -1
+        if t < B and above[t - 1]:
+            free = [j for j in range(K) if hold[j] < 0]
+            if free:
+                cand = cand_by_t[t]
+                held = [x for x in hold if x >= 0]
+                cl = cand[~np.isin(cand, held)] if held else cand
+                if len(cl):
+                    pick = list(rng.choice(cl, len(free), replace=False)) if len(cl) > len(free) else list(cl)
+                    for j, i in zip(free, pick):
+                        hold[j] = int(i); ent[j] = t; exd[j] = t + 10; entcap[j] = cap[j]
+        v = cap.copy()
+        for j in range(K):
+            if hold[j] >= 0:
+                v[j] = cap[j] * Pm[t, hold[j]] / Pm[ent[j], hold[j]]
+        eq[t - A] = v.sum()
+    return eq, trades
+
+def cand_from_mask(mask):
+    cand = [None] * (B + 1)
+    for t in range(A, B):
+        cand[t] = np.where(mask[t - 1] & P.traded[t] & ~P.luS[t])[0]
+    cand[B] = np.empty(0, dtype=int)
+    return cand
+
+def weekly_logs(eqs):
+    le = np.log(np.maximum(eqs, 1e-12))
+    return le[:, WEEK_PAIRS[1]] - le[:, WEEK_PAIRS[0]]
+
+def t_rows(x):
+    return x.mean(1) / (x.std(1, ddof=1) / np.sqrt(x.shape[1]))
+
+def summarize(eqs, ntrs):
+    eqs = np.asarray(eqs, float); rets = eqs[:, 1:] / eqs[:, :-1] - 1
+    mdds = np.array([h.mdd(e) for e in eqs]); lw = weekly_logs(eqs)
+    out = dict(term_med=float(np.median(eqs[:, -1])),
+               term_p10=float(np.percentile(eqs[:, -1], 10)),
+               term_p90=float(np.percentile(eqs[:, -1], 90)),
+               term_min=float(eqs[:, -1].min()), term_max=float(eqs[:, -1].max()),
+               mdd_med=float(np.median(mdds)),
+               mdd_p10=float(np.percentile(mdds, 10)),
+               mdd_p90=float(np.percentile(mdds, 90)),
+               t_self_med=float(np.median(t_rows(lw))),
+               t_ew_med=float(np.median(t_rows(lw - EW_W))),
+               ntr_med=float(np.median(ntrs)), ntr_seed0=int(ntrs[0]),
+               ntr_min=int(min(ntrs)), ntr_max=int(max(ntrs)))
+    for nm, m in SEG_MASKS:
+        vals = np.prod(1 + rets[:, m], axis=1)
+        out[f'seg{nm}'] = float(np.median(vals))
+        out[f'seg{nm}_p10'] = float(np.percentile(vals, 10))
+        out[f'seg{nm}_p90'] = float(np.percentile(vals, 90))
+    for nm, m in YR_MASKS:
+        out[f'yr{nm}'] = float(np.median(np.prod(1 + rets[:, m], axis=1)))
+    med = np.median(eqs, axis=0); r = med[1:] / med[:-1] - 1
+    for nm, m in ROLL_MASKS:
+        out[f'roll{nm}'] = float(np.prod(1 + r[m]))
+    if ANCH_W is not None:
+        out['t_vs_anchor_med'] = float(np.median(t_rows(lw - ANCH_W)))
+        out['dterm_vs_anchor_med'] = float(np.median(eqs[:, -1] - ANCH_TERM))
+        out['dmdd_vs_anchor_med'] = float(np.median(mdds - ANCH_MDD))
+        out['seeds_term_above_anchor'] = int((eqs[:, -1] > ANCH_TERM).sum())
+        out['seeds_mdd_better_anchor'] = int((mdds > ANCH_MDD).sum())
+    return out
+
+def curve_line(tag, s, extra=""):
+    return (f"{tag} term_med={s['term_med']:.4f} p10={s['term_p10']:.4f} p90={s['term_p90']:.4f} "
+            f"min={s['term_min']:.4f} max={s['term_max']:.4f} mdd_med={s['mdd_med']:.4f} "
+            f"mdd_p10={s['mdd_p10']:.4f} mdd_p90={s['mdd_p90']:.4f} "
+            f"seg21-23={s['seg21-23']:.4f} seg21-23_p10={s['seg21-23_p10']:.4f} seg21-23_p90={s['seg21-23_p90']:.4f} "
+            f"seg24-26={s['seg24-26']:.4f} seg24-26_p10={s['seg24-26_p10']:.4f} seg24-26_p90={s['seg24-26_p90']:.4f} "
+            + " ".join(f"yr{y}={s[f'yr{y}']:.4f}" for y in range(2021, 2027))
+            + f" weekly_t_self_med={s['t_self_med']:.2f} vsEW_t_med={s['t_ew_med']:.2f} "
+            f"ntr_med={s['ntr_med']:.1f} ntr_seed0={s['ntr_seed0']} ntr_min={s['ntr_min']} ntr_max={s['ntr_max']} "
+            + " ".join(f"roll{k}={s[f'roll{k}']:.4f}" for k in
+                       ('2021-2022', '2022-2023', '2023-2024', '2024-2025')) + extra)
+
+def comp_line(tag, r):
+    """Composition of gross per-entry/per-trade returns r (1d array)."""
+    r = np.asarray(r, float); n = len(r)
+    if n == 0:
+        return f"{tag} n=0"
+    srt = np.sort(r)
+    return (f"{tag} n={n} mean={r.mean():+.4f} med={np.median(r):+.4f} sd={r.std(ddof=1) if n>1 else 0:.4f} "
+            f"q10={np.percentile(r,10):+.4f} q90={np.percentile(r,90):+.4f} win={np.mean(r>0):.4f} "
+            f"lt-0.20={np.mean(r<-0.20):.4f} lt-0.10={np.mean(r<-0.10):.4f} "
+            f"gt0.10={np.mean(r>0.10):.4f} gt0.20={np.mean(r>0.20):.4f} gt0.50={np.mean(r>0.50):.4f} "
+            f"sum={r.sum():+.4f} sum_pos={r[r>0].sum():+.4f} sum_neg={r[r<0].sum():+.4f} "
+            f"worst5_sum={srt[:5].sum():+.4f} best5_sum={srt[-5:].sum():+.4f} "
+            f"mean_net0.5={r.mean()-0.005:+.4f}")
+
+def welch(a, b):
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    if len(a) < 2 or len(b) < 2:
+        return float('nan')
+    return float((a.mean() - b.mean()) /
+                 np.sqrt(a.var(ddof=1) / len(a) + b.var(ddof=1) / len(b)))
+
+def main():
+    global P, A, B, WEEK_PAIRS, EW_W, SEG_MASKS, YR_MASKS, ROLL_MASKS
+    global ANCH_W, ANCH_TERM, ANCH_MDD
+    ext = os.path.expanduser('~/workspace/helper942')
+    P = h.Panel(f"{ext}/cache_full5_v3_ext.npz", f"{ext}/bs_aligned_v3_ext.npz")
+    fin_path = os.path.expanduser('~/workspace/ashare-data/research/data/cache_fin_bs.parquet')
+    for f in P.files + [fin_path]:
+        print(f"MANIFEST1292 {f} sha256={sha(f)} bytes={os.path.getsize(f)}")
+    A = P.di["2021-01-04"]; B = P.di["2026-12-11"]
+    dates = P.days[A:B + 1]; ret_yrs = np.array([int(d[:4]) for d in dates[1:]])
+    print(f"WINDOW1292 {dates[0]}..{dates[-1]} ndays={B-A+1} nrets={len(dates)-1} "
+          f"panel={P.days[0]}..{P.days[-1]} T={P.T} N={P.N} main={int(P.main.sum())} "
+          f"placeholder_2026-12-09..11_isST_False_amount_missing_unverified")
+    print("CONV1292 anchor=maskA no filter; np=maskA&PIT latest-report netProfit>0 (pubDate<=signal t-1, "
+          "YTD cumulative not TTM); attribution by ENTRY year: CAND=gate-on executable candidate entries "
+          "(maskA[t-1]&traded[t]&~sealedLU[t]) hypothetical hold10 exit w/ LD-susp defer, gross P[exit]/P[t]-1, "
+          "kept netProfit>0@t-1 vs removed netProfit<=0@t-1 vs missing; SEL=anchor selected closed trades "
+          "pooled 30 seeds @0.5% split same way + np-selected; overlapping entries/seed repeats NOT independent, "
+          "Welch t naive descriptive; gate EW>MA20 t-1, t close entry, 8slot hold10; descriptive only, no frozen change")
+
+    fin = pd.read_parquet(fin_path, columns=['code', 'pubDate', 'statDate', 'netProfit'])
+    fin['netProfit'] = pd.to_numeric(fin['netProfit'], errors='coerce')
+    fin['pubDate'] = fin['pubDate'].astype(str); fin['statDate'] = fin['statDate'].astype(str)
+    fin = fin.sort_values(['code', 'pubDate', 'statDate'])
+    days_arr = np.array(P.days); sym_idx = {s: i for i, s in enumerate(P.syms)}
+    npv = np.full((P.T, P.N), np.nan); matched = 0
+    for code, g in fin.groupby('code', sort=False):
+        sym = code.replace('.', '')
+        if sym not in sym_idx:
+            continue
+        matched += 1
+        k = np.searchsorted(g['pubDate'].values, days_arr, side='right') - 1
+        ok = k >= 0; kk = np.maximum(k, 0)
+        npv[:, sym_idx[sym]] = np.where(ok, g['netProfit'].values.astype(float)[kk], np.nan)
+    print(f"FIN1292 rows={len(fin)} codes={fin['code'].nunique()} matched_to_panel={matched} "
+          f"pubDate={fin['pubDate'].min()}..{fin['pubDate'].max()} netProfit_nan={int(fin['netProfit'].isna().sum())}")
+
+    base = P.maskA.copy()
+    np_pos = np.isfinite(npv) & (npv > 0)
+    np_loss = np.isfinite(npv) & (npv <= 0)
+    np_mask = base & np_pos
+    # yearly pool composition (signal-day year, engine signal range a-1..b-1)
+    sig_yrs = np.array([int(P.days[s][:4]) for s in range(A - 1, B)])
+    for y in range(2021, 2027):
+        rows = np.arange(A - 1, B)[sig_yrs == y]
+        n0 = int(base[rows].sum()); kept = int(np_mask[rows].sum())
+        loss = int((base[rows] & np_loss[rows]).sum())
+        miss = int((base[rows] & ~np.isfinite(npv[rows])).sum())
+        print(f"POOLYR1292 signal_yr{y} maskA_cells={n0} kept={kept} removed_loss={loss} "
+              f"removed_share={loss/n0 if n0 else float('nan'):.4f} missing={miss} "
+              f"signal_days={int((base[rows].sum(1)>0).sum())} "
+              f"gate_on_signal_days={int(P.above[rows].sum())}")
+    n0 = int(base[A:B + 1].sum()); kept = int(np_mask[A:B + 1].sum())
+    print(f"POOL1292 window maskA_cells={n0} np_kept={kept} kept_share={kept/n0:.4f} "
+          f"removed={n0-kept} removed_share={(n0-kept)/n0:.4f} "
+          f"loss_cells={int((base[A:B+1]&np_loss[A:B+1]).sum())} "
+          f"missing_cells={int((base[A:B+1]&~np.isfinite(npv[A:B+1])).sum())}")
+
+    ew = np.concatenate([[1.0], np.cumprod(1 + P.mret[A + 1:B + 1])])
+    ew_w = h.weekly_log(ew, dates)
+    ew_y = {y: float(np.prod(1 + P.mret[A + 1:B + 1][ret_yrs == y])) for y in range(2021, 2027)}
+    print(f"EW1292 term={ew[-1]:.4f} mdd={h.mdd(ew):.4f} nweeks={len(ew_w)} "
+          + " ".join(f"yr{y}={ew_y[y]:.4f}" for y in range(2021, 2027)))
+    dts = pd.to_datetime(dates)
+    bin_end = dts + pd.to_timedelta(4 - dts.dayofweek, unit='D')
+    all_bins = pd.date_range(bin_end[0], bin_end[-1], freq='7D')
+    last_idx = {be: i for i, be in enumerate(bin_end)}
+    bin_idx = np.array([last_idx.get(be, -1) for be in all_bins])
+    ok = (bin_idx[:-1] >= 0) & (bin_idx[1:] >= 0)
+    WEEK_PAIRS = (bin_idx[:-1][ok], bin_idx[1:][ok])
+    le = np.log(np.maximum(ew, 1e-12))
+    EW_W = le[WEEK_PAIRS[1]] - le[WEEK_PAIRS[0]]
+    assert len(EW_W) == len(ew_w) and np.allclose(EW_W, ew_w.values)
+    print(f"WEEK1292 nweekly_rets={len(EW_W)} vectorised==weekly_log asserted on EW")
+    SEG_MASKS = [("21-23", ret_yrs <= 2023), ("24-26", ret_yrs >= 2024)]
+    YR_MASKS = [(str(y), ret_yrs == y) for y in range(2021, 2027)]
+    ROLL_MASKS = [(f"{y0}-{y0+1}", (ret_yrs >= y0) & (ret_yrs <= y0 + 1)) for y0 in range(2021, 2025)]
+
+    cand_anchor, cand_np, cand_elig = cand_from_mask(base), cand_from_mask(np_mask), cand_from_mask(P.elig)
+    for nm, mask, cand in (('anchor', base, cand_anchor), ('np', np_mask, cand_np)):
+        P.maskA = mask
+        for sd in range(3):
+            eq0, tr0 = h.run_cold(P, A, B, 0.005, sd)
+            eq1, tr1 = run_fast(cand, 0.005, sd)
+            assert np.array_equal(eq0, eq1) and tr0 == tr1, (nm, sd)
+    P.maskA = base
+    print("FASTCHK1292 run_fast eq+trades identical to engine run_cold: anchor/np seeds0-2 @0.5%")
+
+    def run30(cand, cost):
+        eqs, ntrs, all_tr = [], [], []
+        for sd in range(30):
+            eq, tr = run_fast(cand, cost, sd)
+            eqs.append(eq); ntrs.append(len(tr)); all_tr.append(tr)
+        return np.array(eqs), ntrs, all_tr
+
+    anchor_eqs = {c: run30(cand_anchor, c) for c in h.COSTS}
+    ANCH_W = weekly_logs(anchor_eqs[0.005][0])
+    ANCH_TERM = anchor_eqs[0.005][0][:, -1]
+    ANCH_MDD = np.array([h.mdd(e) for e in anchor_eqs[0.005][0]])
+    np_eqs = {c: run30(cand_np, c) for c in h.COSTS}
+    rand_eqs, rand_ntrs, _ = run30(cand_elig, 0.005)
+    rand_w = weekly_logs(rand_eqs)
+    summ = {}
+    for nm, store in (('anchor', anchor_eqs), ('np', np_eqs)):
+        for c in h.COSTS:
+            s = summarize(store[c][0], store[c][1]); summ[(nm, c)] = s
+            extra = ""
+            if c == 0.005:
+                extra = (f" vsRAND_t_med={np.median(t_rows(weekly_logs(store[c][0]) - rand_w)):.2f}"
+                         f" paired_dterm_vs_anchor_med={s['dterm_vs_anchor_med']:+.4f}"
+                         f" paired_dmdd_vs_anchor_med={s['dmdd_vs_anchor_med']:+.4f}"
+                         f" paired_weekly_t_vs_anchor_med={s['t_vs_anchor_med']:.2f}"
+                         f" seeds_term_above_anchor={s['seeds_term_above_anchor']}/30"
+                         f" seeds_mdd_better_anchor={s['seeds_mdd_better_anchor']}/30")
+            print(curve_line(f"CURVE1292 {nm} cost={c:.3%}", s, extra))
+    rs = summarize(rand_eqs, rand_ntrs); summ[('rand', 0.005)] = rs
+    print(curve_line("RAND1292 elig_random cost=0.500%", rs,
+                     f" paired_weekly_t_vs_anchor_med={rs['t_vs_anchor_med']:.2f}"))
+    a_s, n_s = summ[('anchor', 0.005)], summ[('np', 0.005)]
+    print(f"ANCHOR1292 anchor_term_med_0.5={a_s['term_med']:.4f} expected1.9978 diff={a_s['term_med']-1.9978:+.4f} "
+          f"anchor_mdd_med={a_s['mdd_med']:.4f} expected-0.2458 ntr_seed0={a_s['ntr_seed0']} expected687 "
+          + " ".join(f"yr{y}={a_s[f'yr{y}']:.4f}" for y in range(2021, 2027)))
+    exp_yr = [1.0334, 1.0964, 1.0181, 1.0373, 1.5712, 1.1544]
+    print(f"NP1292 np_term_med_0.5={n_s['term_med']:.4f} expected1274_2.1316 diff={n_s['term_med']-2.1316:+.4f} "
+          f"np_mdd_med={n_s['mdd_med']:.4f} expected-0.1950 ntr_med={n_s['ntr_med']:.1f} expected620 "
+          f"ntr_seed0={n_s['ntr_seed0']} paired_weekly_t_vs_anchor_med={n_s['t_vs_anchor_med']:.2f} expected0.21 "
+          + " ".join(f"yr{y}={n_s[f'yr{y}']:.4f}" for y in range(2021, 2027))
+          + " expected_yr=" + "/".join(f"{v:.4f}" for v in exp_yr))
+    assert abs(a_s['term_med'] - 1.9978) < 5e-5 and abs(a_s['mdd_med'] + 0.2458) < 5e-5 and a_s['ntr_seed0'] == 687
+    assert abs(n_s['term_med'] - 2.1316) < 5e-5 and abs(n_s['mdd_med'] + 0.1950) < 5e-5
+    assert n_s['ntr_med'] == 620.0 and n_s['ntr_seed0'] == 619
+    for y, v in zip(range(2021, 2027), exp_yr):
+        assert abs(n_s[f'yr{y}'] - v) < 5e-5, (y, n_s[f'yr{y}'], v)
+    print("ASSERT1292 anchor1.9978 np2.1316 np_yearly_all_match_1274_1286")
+
+    # ---- layer 1: executable candidate entries, hypothetical hold10 ----
+    # exit index per (entry t, stock i): first x>=t+10, x<=B, traded & ~dnS, else B
+    cand_rows = []  # (entry_t, stock, gross_r, cls) cls: 1 kept, -1 removed, 0 missing
+    for t in range(A, B):
+        if not P.above[t - 1]:
+            continue
+        idx = cand_anchor[t]
+        if len(idx) == 0:
+            continue
+        for i in idx:
+            x = t + 10
+            while x < B and not (P.traded[x, i] and not P.dnS[x, i]):
+                x += 1
+            if x > B:
+                x = B
+            r = P.P[x, i] / P.P[t, i] - 1
+            v = npv[t - 1, i]
+            cls = 1 if (np.isfinite(v) and v > 0) else (-1 if (np.isfinite(v) and v <= 0) else 0)
+            cand_rows.append((t, int(i), float(r), cls, x))
+    cand_rows = np.array([(t, i, r, c, x) for t, i, r, c, x in cand_rows],
+                         dtype=[('t', int), ('i', int), ('r', float), ('c', int), ('x', int)])
+    entry_yrs = np.array([int(P.days[t][:4]) for t in cand_rows['t']])
+    print(f"CANDALL1292 executable_candidate_entries={len(cand_rows)} "
+          f"kept={int((cand_rows['c']==1).sum())} removed={int((cand_rows['c']==-1).sum())} "
+          f"missing={int((cand_rows['c']==0).sum())} entry_days={len(np.unique(cand_rows['t']))} "
+          f"distinct_stocks={len(np.unique(cand_rows['i']))}")
+    cand_stats = {}
+    for y in list(range(2021, 2027)) + ['ALL']:
+        m = np.ones(len(cand_rows), bool) if y == 'ALL' else entry_yrs == y
+        sub = cand_rows[m]
+        rk = sub['r'][sub['c'] == 1]; rr = sub['r'][sub['c'] == -1]; rm = sub['r'][sub['c'] == 0]
+        cand_stats[y] = (rk, rr)
+        print(comp_line(f"CAND1292 yr{y} all", sub['r']))
+        print(comp_line(f"CAND1292 yr{y} kept_np_pos", rk))
+        print(comp_line(f"CAND1292 yr{y} removed_np_loss", rr))
+        if len(rm):
+            print(comp_line(f"CAND1292 yr{y} missing", rm))
+        share_r = len(rr) / len(sub) if len(sub) else float('nan')
+        # decomposition of all-candidate mean: share_k*mean_k + share_r*mean_r (+missing)
+        contrib_k = (len(rk) / len(sub)) * rk.mean() if len(rk) and len(sub) else 0.0
+        contrib_r = (len(rr) / len(sub)) * rr.mean() if len(rr) and len(sub) else 0.0
+        print(f"CANDDIFF1292 yr{y} n_all={len(sub)} removed_share={share_r:.4f} "
+              f"distinct_kept={len(np.unique(sub['i'][sub['c']==1]))} "
+              f"distinct_removed={len(np.unique(sub['i'][sub['c']==-1]))} "
+              f"entry_days={len(np.unique(sub['t']))} "
+              f"mean_kept_minus_removed={rk.mean()-rr.mean():+.4f} "
+              f"med_kept_minus_removed={np.median(rk)-np.median(rr):+.4f} "
+              f"win_kept_minus_removed={np.mean(rk>0)-np.mean(rr>0):+.4f} "
+              f"naive_welch_t_kept_vs_removed={welch(rk, rr):+.2f} "
+              f"contrib_to_all_mean_kept={contrib_k:+.4f} contrib_removed={contrib_r:+.4f} "
+              f"all_mean_check={sub['r'].mean():+.4f}")
+
+    # ---- layer 2: actually selected trades pooled over 30 seeds @0.5% ----
+    def sel_rows(all_tr):
+        rows = []
+        for sd, tr in enumerate(all_tr):
+            for ent, ex, i, r, cap in tr:
+                v = npv[ent - 1, i]
+                cls = 1 if (np.isfinite(v) and v > 0) else (-1 if (np.isfinite(v) and v <= 0) else 0)
+                rows.append((ent, ex, i, r, cls, sd))
+        return rows
+    anch_sel = sel_rows(anchor_eqs[0.005][2])
+    np_sel = sel_rows(np_eqs[0.005][2])
+    assert all(c == 1 for *_, c, sd in [(e, x, i, r, c, s) for e, x, i, r, c, s in np_sel])
+    print(f"SELALL1292 anchor_selected_pooled30={len(anch_sel)} "
+          f"kept={sum(1 for r in anch_sel if r[4]==1)} removed={sum(1 for r in anch_sel if r[4]==-1)} "
+          f"missing={sum(1 for r in anch_sel if r[4]==0)} np_selected_pooled30={len(np_sel)} (all kept asserted)")
+    sel_stats = {}
+    for y in list(range(2021, 2027)) + ['ALL']:
+        def pick(rows, cls=None):
+            return np.array([r[3] for r in rows
+                             if (y == 'ALL' or int(P.days[r[0]][:4]) == y)
+                             and (cls is None or r[4] == cls)], float)
+        ak, ar, aa, nps = pick(anch_sel, 1), pick(anch_sel, -1), pick(anch_sel), pick(np_sel)
+        sel_stats[y] = (ak, ar, nps)
+        print(comp_line(f"SEL1292 yr{y} anchor_all_pooled30", aa))
+        print(comp_line(f"SEL1292 yr{y} anchor_kept_np_pos", ak))
+        print(comp_line(f"SEL1292 yr{y} anchor_removed_np_loss", ar))
+        print(comp_line(f"SEL1292 yr{y} np_selected", nps))
+        print(f"SELDIFF1292 yr{y} anchor_n_pooled={len(aa)} per_seed={len(aa)/30:.2f} "
+              f"removed_share_anchor_sel={len(ar)/len(aa) if len(aa) else float('nan'):.4f} "
+              f"np_n_pooled={len(nps)} per_seed={len(nps)/30:.2f} "
+              f"mean_kept_minus_removed_anchor={ak.mean()-ar.mean() if len(ak) and len(ar) else float('nan'):+.4f} "
+              f"mean_np_sel_minus_anchor_all={nps.mean()-aa.mean() if len(nps) and len(aa) else float('nan'):+.4f} "
+              f"mean_np_sel_minus_anchor_kept={nps.mean()-ak.mean() if len(nps) and len(ak) else float('nan'):+.4f} "
+              f"naive_welch_t_anchor_kept_vs_removed={welch(ak, ar):+.2f}")
+
+    # ---- day-equal-weighted CAND (each entry day total weight 1, split
+    # among that day's candidates; approximates slot/random-pick weighting
+    # vs raw candidate count which lets huge-pool crash days dominate) ----
+    day_n = {}
+    for t in cand_rows['t']:
+        day_n[int(t)] = day_n.get(int(t), 0) + 1
+    w_all = np.array([1.0 / day_n[int(t)] for t in cand_rows['t']])
+    for y in list(range(2021, 2027)) + ['ALL']:
+        m = np.ones(len(cand_rows), bool) if y == 'ALL' else entry_yrs == y
+        out = {}
+        for cls, nm in ((1, 'kept'), (-1, 'removed')):
+            mm = m & (cand_rows['c'] == cls)
+            out[nm] = (float(np.sum(w_all[mm] * cand_rows['r'][mm]) / np.sum(w_all[mm])),
+                       float(np.sum(w_all[mm])))
+        print(f"CANDW1292 yr{y} day_equal_weighted kept_mean={out['kept'][0]:+.4f} "
+              f"removed_mean={out['removed'][0]:+.4f} gap_kept_minus_removed={out['kept'][0]-out['removed'][0]:+.4f} "
+              f"kept_dayweight_share={out['kept'][1]/(out['kept'][1]+out['removed'][1]):.4f} "
+              f"removed_dayweight_share={out['removed'][1]/(out['kept'][1]+out['removed'][1]):.4f} "
+              f"entry_days={len(np.unique(cand_rows['t'][m]))} "
+              f"max_cand_one_day={max(day_n[int(t)] for t in np.unique(cand_rows['t'][m]))}")
+    # monthly split for the two extreme years (entry month)
+    for y in (2021, 2024):
+        for mo in range(1, 13):
+            ym = f"{y}-{mo:02d}"
+            cm = np.array([P.days[t][:7] == ym for t in cand_rows['t']])
+            def cstat(cls):
+                r = cand_rows['r'][cm & (cand_rows['c'] == cls)]
+                return f"n={len(r)} mean={r.mean():+.4f}" if len(r) else "n=0 mean=na"
+            def sstat(rows, cls=None):
+                r = np.array([r[3] for r in rows if P.days[r[0]][:7] == ym
+                              and (cls is None or r[4] == cls)], float)
+                return f"n={len(r)} mean={r.mean():+.4f}" if len(r) else "n=0 mean=na"
+            print(f"MONTH1292 {ym} cand_kept[{cstat(1)}] cand_removed[{cstat(-1)}] "
+                  f"sel_anchor_kept[{sstat(anch_sel,1)}] sel_anchor_removed[{sstat(anch_sel,-1)}] "
+                  f"sel_np[{sstat(np_sel)}] cand_entry_days={len(np.unique(cand_rows['t'][cm])) if cm.any() else 0}")
+
+    # ---- 2021 vs 2024 extreme contrast (1286 placebo pctiles 100.00 / 3.40) ----
+    for layer, stats in (('CAND', cand_stats), ('SEL_anchor', {y: (v[0], v[1]) for y, v in sel_stats.items()})):
+        k21, r21 = stats[2021]; k24, r24 = stats[2024]
+        print(f"EXTREME1292 {layer} 2021 kept_mean={k21.mean():+.4f} removed_mean={r21.mean():+.4f} "
+              f"gap={k21.mean()-r21.mean():+.4f} removed_share={len(r21)/(len(k21)+len(r21)):.4f} "
+              f"removed_win={np.mean(r21>0):.4f} removed_lt-0.10={np.mean(r21<-0.10):.4f} "
+              f"removed_gt0.20={np.mean(r21>0.20):.4f} | 2024 kept_mean={k24.mean():+.4f} "
+              f"removed_mean={r24.mean():+.4f} gap={k24.mean()-r24.mean():+.4f} "
+              f"removed_share={len(r24)/(len(k24)+len(r24)):.4f} removed_win={np.mean(r24>0):.4f} "
+              f"removed_lt-0.10={np.mean(r24<-0.10):.4f} removed_gt0.20={np.mean(r24>0.20):.4f} | "
+              f"gap_2021_minus_2024={(k21.mean()-r21.mean())-(k24.mean()-r24.mean()):+.4f}")
+    # concentration: top-2 entry months by return-sum within a slice
+    for y in (2021, 2024):
+        for nm, rows in (('sel_anchor_removed', [r for r in anch_sel if r[4] == -1]),
+                         ('sel_anchor_kept', [r for r in anch_sel if r[4] == 1]),
+                         ('sel_np', np_sel)):
+            sub = [r for r in rows if int(P.days[r[0]][:4]) == y]
+            bym = {}
+            for r in sub:
+                bym.setdefault(P.days[r[0]][:7], []).append(r[3])
+            top2 = sorted(bym.items(), key=lambda kv: -sum(kv[1]))[:2]
+            top_r = [v for _, vs in top2 for v in vs]
+            rest = [r[3] for r in sub if P.days[r[0]][:7] not in {k for k, _ in top2}]
+            print(f"CONC1292 yr{y} {nm} n={len(sub)} mean={np.mean([r[3] for r in sub]):+.4f} "
+                  f"top2_months_by_sum={[(k, len(vs), round(float(np.mean(vs)),4)) for k, vs in top2]} "
+                  f"top2_n_share={len(top_r)/len(sub):.4f} top2_mean={np.mean(top_r):+.4f} "
+                  f"ex_top2_n={len(rest)} ex_top2_mean={np.mean(rest) if rest else float('nan'):+.4f}")
+        cm = entry_yrs == y
+        for cls, nm in ((1, 'cand_kept'), (-1, 'cand_removed')):
+            sub_t = cand_rows['t'][cm & (cand_rows['c'] == cls)]
+            sub_r = cand_rows['r'][cm & (cand_rows['c'] == cls)]
+            bym = {}
+            for t, r in zip(sub_t, sub_r):
+                bym.setdefault(P.days[t][:7], []).append(r)
+            worst2 = sorted(bym.items(), key=lambda kv: sum(kv[1]))[:2]
+            w_r = [v for _, vs in worst2 for v in vs]
+            rest = [r for t, r in zip(sub_t, sub_r) if P.days[t][:7] not in {k for k, _ in worst2}]
+            print(f"CONC1292 yr{y} {nm} n={len(sub_r)} mean={sub_r.mean():+.4f} "
+                  f"worst2_months_by_sum={[(k, len(vs), round(float(np.mean(vs)),4)) for k, vs in worst2]} "
+                  f"worst2_n_share={len(w_r)/len(sub_r):.4f} worst2_mean={np.mean(w_r):+.4f} "
+                  f"ex_worst2_n={len(rest)} ex_worst2_mean={np.mean(rest) if rest else float('nan'):+.4f}")
+
+    print(f"YEARFACTOR1292 anchor_yr=" + "/".join(f"{a_s[f'yr{y}']:.4f}" for y in range(2021, 2027))
+          + " np_yr=" + "/".join(f"{n_s[f'yr{y}']:.4f}" for y in range(2021, 2027))
+          + " np_minus_anchor_yr=" + "/".join(f"{n_s[f'yr{y}']-a_s[f'yr{y}']:+.4f}" for y in range(2021, 2027))
+          + " placebo_pctile_1286=100.00/74.20/16.00/3.40/86.00/89.00 (quoted from 1286, not rerun)")
+    print("TRIALS1292 trials=0 new parameters / 0 search; 1 attribution design (2 layers x yearly kept-vs-removed) "
+          "on anchor+np cells from 1274, placebo pctiles quoted from 1286; rule/np definition known on "
+          "2021-2026 sample, hist ~15000 param-set selection bias not removed, pseudo-OOS, "
+          "yearly gaps descriptive (overlapping entries, seed repeats, entry-year vs calendar-factor mismatch)")
+    print("NOTE1292 2026-12-09..11 isST placeholder False/amount missing unverified; fin PIT pubDate<=t-1 "
+          "same-day intraday timing unverified; netProfit YTD-cumulative not TTM, latest-report mixes stat "
+          "quarters; restated financials unverified; delisted final-crash completeness unverified; dividend "
+          "adjustment unverified; slippage beyond fixed cost unverified; CAND hypothetical entries ignore "
+          "8-slot capacity/held-stock exclusion (SEL layer covers selected trades); 8-slot leg conflicts "
+          "single-stock decision, research only. Paper only, no orders.")
+    print("DONE1292")
+
+if __name__ == "__main__":
+    main()
