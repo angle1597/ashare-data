@@ -1723,8 +1723,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1342. 2015压力数据可行性：本地与仓库已有源能否拼2015主板日线+ST口径，缺口清单与最小补源路径，不爬取不绕限；交付 research/helper/1342_*/（report.md+run.py+output.txt，按P2固定表）。 ✅ 2026-12-13 06:04 2015有条件可行:本地0行,fetch-daily start前移2015-01-01同口径回填,先5只小闭环验isST点时与退市覆盖过五门再全量(1342_2015-data-feasibility)。
 
 ### ED节（自续写 2026-12-13 06:04，549+1339–1342全交、无过线；按1341/1342/1337发现续写1343–1347，不扫新参数）
-1343. 2015回填小闭环：fetch-daily start=2015-01-01先5只验isST点时/退市覆盖/preclose，过门再报全量方案，不绕限；交付 research/helper/1343_*/（report.md+run.py+output.txt，按P2固定表）。
-1344. 含ST分段封板修正版终值：ST断点前5%/后10%封板逻辑下含ST冷门全口径复核（1332/1341修正），只核算不作候选；交付 research/helper/1344_*/（report.md+run.py+output.txt，按P2固定表）。
-1345. 真纸面台账自动化规格：eps两腿+W4自2026-12-14起逐日记录字段/触发/判别线写成可执行规格与空台账模板；交付 research/helper/1345_*/（report.md+run.py+output.txt，按P2固定表）。
-1346. 分钟数据分片补源试点：HF 1min信号票子集分片流式试点（W4/冷门历史信号票），量级与单文件上限核实；交付 research/helper/1346_*/（report.md+run.py+output.txt，按P2固定表）。
-1347. 北向季度快照版信号可行性：2024-08后季度披露下北向+冷门交叉的样本量与时滞核算，只判可行性不回测选参；交付 research/helper/1347_*/（report.md+run.py+output.txt，按P2固定表）。
+1343. 2015回填小闭环：fetch-daily start=2015-01-01先5只验isST点时/退市覆盖/preclose，过门再报全量方案，不绕限；交付 research/helper/1343_*/（report.md+run.py+output.txt，按P2固定表）。 ✅ 2026-12-13 06:14 沙箱baostock login被reset(error10002007,单试不重试)五门未核实,5只计划+dry-run脚本就绪须Actions跑--live定性后再议全量(1343_2015-backfill-pilot)。
+1344. 含ST分段封板修正版终值：ST断点前5%/后10%封板逻辑下含ST冷门全口径复核（1332/1341修正），只核算不作候选；交付 research/helper/1344_*/（report.md+run.py+output.txt，按P2固定表）。 ✅ 2026-12-13 06:14 分段封板修正含ST终值2.1885@0.5%(非2.5457),对剔ST基线1.9978溢价约10%周t=0.26不可区分,增益大半口径幻觉只核算不作候选(1344_st-segmented-limit)。
+1345. 真纸面台账自动化规格：eps两腿+W4自2026-12-14起逐日记录字段/触发/判别线写成可执行规格与空台账模板；交付 research/helper/1345_*/（report.md+run.py+output.txt，按P2固定表）。 ✅ 2026-12-13 06:14 eps两腿+W4真纸面台账规格+三模板(daily45/trades37/signals30字段)校验15规则全PASS,W4判别沿92项,eps判别线未核实须预注册(1345_paper-ledger-spec)。
+1346. 分钟数据分片补源试点：HF 1min信号票子集分片流式试点（W4/冷门历史信号票），量级与单文件上限核实；交付 research/helper/1346_*/（report.md+run.py+output.txt，按P2固定表）。 ✅ 2026-12-13 06:14 信号票并集929只,实用口径11077股日/65.8-90.7MB/2-3分片可交,按票全历史7.2-9.9GB不可行,成败在流式过滤粒度,08-08后359股日无源(1346_minute-shard-pilot)。
+1347. 北向季度快照版信号可行性：2024-08后季度披露下北向+冷门交叉的样本量与时滞核算，只判可行性不回测选参；交付 research/helper/1347_*/（report.md+run.py+output.txt，按P2固定表）。 ✅ 2026-12-13 06:14 北向季度版策略验证不可行:快照交叉每季中位1-3只/独立季8/0季填满8槽,信息年龄中位35日与10日持有错配,本地0行覆盖未核实(1347_north-quarterly-feasibility)。
+
+### EE节（自续写 2026-12-13 06:14，1343–1347全交、无过线；按1343卡点/1345判别线缺口/1346清单第一步续写1348–1352，不扫新参数）
+1348. eps两腿纸面判别线预注册：基于1339/1345写死观察期长度、退役/维持线与灰区处置，12-14前冻结只登记不回测选参；交付 research/helper/1348_*/（report.md+run.py+output.txt，按P2固定表）。
+1349. HF分钟试点第一步清单：按1346实用口径生成信号股日拉取清单并核实HF文件组织/清单接口，只列清单不下载全量；交付 research/helper/1349_*/（report.md+run.py+output.txt，按P2固定表）。
+1350. 12-14纸面首日预演：用2026-12-11最新日线按1345模板干跑eps两腿+W4候选/触发/台账一行，核对字段可填性；交付 research/helper/1350_*/（report.md+run.py+output.txt，按P2固定表）。
+1351. 2015小闭环Actions路径核实：核实仓库workflow能否跑1343 --live五只（触发方式/输入/产物），只核实规格不dispatch全量；交付 research/helper/1351_*/（report.md+run.py+output.txt，按P2固定表）。
+1352. 北向方向关闭入账：合并17/51/1347证据写关闭判据与重开条件（日频恢复或独立季达标），不回测；交付 research/helper/1352_*/（report.md+run.py+output.txt，按P2固定表）。
