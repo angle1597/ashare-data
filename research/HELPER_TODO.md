@@ -1627,11 +1627,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1264. 冷门池 市值三分位对照。交付 research/helper/1264_*/ 含report.md(固定表头)、run.py、output.txt。 ✅ 2026-12-13 03:25 PIT真市值可构造(totalShare+pubDate,纠正1027仅查npz),小市值层毛0.0207贡献0.5864最高但逐年不稳只描述无过线(1264_cold-mktcap-tercile)。
 1265. 冷门池 持有期5/8/13/20日邻域。交付 research/helper/1265_*/ 含report.md(固定表头)、run.py、output.txt。 ✅ 2026-12-13 03:25 持有5/8/10/13/20终值1.4619/1.6195/1.9978/1.5006/1.8256,10日是尖峰非平台不选参无过线(1265_cold-hold-neighborhood)。
 1266. 冷门池 止损线-6/-8/-10%邻域。交付 research/helper/1266_*/ 含report.md(固定表头)、run.py、output.txt。 ✅ 2026-12-13 03:25 止损-10/-8/-6%终值1.8807/1.7705/1.5090全劣于无止损1.9978且回撤无改善,不采纳无过线(1266_cold-stoploss-neighborhood)。
-1267. 冷门池 滑点0.3/0.5/1%下终值。交付 research/helper/1267_*/ 含report.md(固定表头)、run.py、output.txt。
-1268. 冷门池 资金容量:单票占当日成交额1%/3%/5%。交付 research/helper/1268_*/ 含report.md(固定表头)、run.py、output.txt。
-1269. 冷门池 同日候选超过N只时的排序规则对比(随机/市值/成交额)。交付 research/helper/1269_*/ 含report.md(固定表头)、run.py、output.txt。
-1270. 冷门池 2015/2018/2022熊市段单独表现。交付 research/helper/1270_*/ 含report.md(固定表头)、run.py、output.txt。
-1271. 冷门池 剔除前10%大赢家后的终值(去运气)。交付 research/helper/1271_*/ 含report.md(固定表头)、run.py、output.txt。
+1267. 冷门池 滑点0.3/0.5/1%下终值。交付 research/helper/1267_*/ 含report.md(固定表头)、run.py、output.txt。 ✅ 2026-12-13 03:36 滑点0.3/0.5/1%终值2.3697/1.9978/1.3029,平衡成本0.4988%正压冻结假设,真实滑点未核实无过线(1267_cold-slippage-tiers)。
+1268. 冷门池 资金容量:单票占当日成交额1%/3%/5%。交付 research/helper/1268_*/ 含report.md(固定表头)、run.py、output.txt。 ✅ 2026-12-13 03:36 1%参与率容量约100万(1.9863),1000万1%/3%/5%终值1.2081/1.6685/1.8550,锚1.9978<2无过线(1268_cold-capacity-amtshare)。
+1269. 冷门池 同日候选超过N只时的排序规则对比(随机/市值/成交额)。交付 research/helper/1269_*/ 含report.md(固定表头)、run.py、output.txt。 ✅ 2026-12-13 03:36 排序amt20升/降2.0216/2.0499仅胜随机17/30在离散内,市值双向低于随机,不选参无过线(1269_cold-pick-ordering)。
+1270. 冷门池 2015/2018/2022熊市段单独表现。交付 research/helper/1270_*/ 含report.md(固定表头)、run.py、output.txt。 ✅ 2026-12-13 03:36 2015数据缺失未核实,2018可交易段0.9010vs等权0.8554,2022年1.0905,熊市相对抗跌绝对亏无过线(1270_cold-bear-segments)。
+1271. 冷门池 剔除前10%大赢家后的终值(去运气)。交付 research/helper/1271_*/ 含report.md(固定表头)、run.py、output.txt。 ✅ 2026-12-13 03:36 剔前10%大赢家逐笔净均值转负-0.0105、路径终值塌至0.4219,收益靠极少数大赢家无过线(1271_cold-ex-top10-winners)。
 1272. 冷门池 随机同池对照1000次分布与p值。交付 research/helper/1272_*/ 含report.md(固定表头)、run.py、output.txt。
 1273. 冷门池 退市/ST摘帽前后样本影响。交付 research/helper/1273_*/ 含report.md(固定表头)、run.py、output.txt。
 1274. 冷门池 财报亏损过滤有无对比。交付 research/helper/1274_*/ 含report.md(固定表头)、run.py、output.txt。
