@@ -1,0 +1,41 @@
+== 1354 pilot workflow draft validation (local only, no dispatch) ==
+draft=/home/hatch/workspace/goals/goal-4/hidden_files/helper-0617-1213/1354_2015-pilot-workflow-spec/pilot_workflow_draft.yml bytes=5132
+workflow_name=pilot-2015 triggers=['workflow_dispatch'] inputs=['codes', 'end', 'start']
+jobs=['pilot'] steps=8
+ step: checkout（只读）
+ step: setup-python 3.11（与 fetch-daily 对齐）
+ step: 输入校验（恰好5只/主板前缀/日期与跨度，任一不过即停）
+ step: 安装依赖（与 fetch-daily shard job 对齐）
+ step: 门4比对源只读下载（download only，绝不 upload/覆盖 data-latest）
+ step: 跑1343五门 pilot（门1行数/门2 isST/门3退市/门4重叠/门5停牌，脚本内判定）
+ step: 门1-5输出完整性检查（五门标记齐全才算跑完，缺一即失败）
+ step: 上传产物 artifact（唯一产物通道，不写 release）
+codes_default=sh.600000,sz.000001,sh.601021,sh.600432,sz.000511
+start_default=2015-01-01 end_default=2018-08-31
+permissions={'contents': 'read'} DAILY_BS=${{ github.workspace }}/pilot_ref/daily_bs.parquet
+== checks ==
+ trigger_only_workflow_dispatch=True
+ inputs_exactly_codes_start_end=True
+ codes_default_5_stocks_1343=True
+ start_default_2015_01_01=True
+ end_default_2018_08_31=True
+ inputs_all_required_string=True
+ env_passes_codes_start_end=True
+ input_guard_5_mainboard_span=True
+ artifact_upload_pilot_output_retention3=True
+ no_release_upload=True
+ no_clobber=True
+ permissions_contents_read_only=True
+ no_git_push_or_commit=True
+ gate4_daily_bs_env_param=True
+ gate4_release_download_readonly=True
+ runs_1343_live_tee=True
+ gate_check_step_covers_gate1_to_gate5=True
+ gate_check_step_exists_always=True
+ stop_403_429_pipefail_and_grep=True
+ no_retry_no_continue_on_error=True
+ python311_baostock_pandas_pyarrow=True
+ no_matrix_no_fetch_bs_fullpath=True
+ single_job_timeout30_concurrency=True
+checks_pass=23/23
+VERDICT: 草案结构校验全过——仅workflow_dispatch、codes五只/start/end输入带1343默认值、产物仅artifact(retention3)、contents:read且无release upload/--clobber(绝不写data-latest)、门4走DAILY_BS env+只读download、门1-5有独立完整性检查步骤、403/429/STOP停机不重试;落地仍须先给1343脚本加env覆盖补丁并经批准推入.github/workflows后才可dispatch,本项未推未dispatch。
