@@ -1,0 +1,162 @@
+== ENV ==
+LIB pyarrow=MISSING
+LIB fastparquet=MISSING
+LIB polars=MISSING
+LIB duckdb=MISSING
+LIB pandas=available
+LIB numpy=available
+READER no parquet lib; self-written reader: thrift-compact footer/page headers + ctypes libzstd.so.1 ZSTD_decompress (codec=6 ZSTD) + RLE/bit-packed-hybrid dict indices (enc 0/3/8), read-only, no install, no external data
+FILE bytes=194997967 sha256=4d6797284bb9cd15b0b4044c6f996a88a2e5af87bc4ee23774bc174cb2cc2fbc created_by=parquet-cpp-arrow version 26.0.1 num_rows=6648798 row_groups=7 columns=['date', 'code', 'open', 'high', 'low', 'close', 'preclose', 'volume', 'amount', 'turn', 'tradestatus', 'isST', 'pctChg', '__index_level_0__']
+DECODED date n=6648798 dtype=<U10
+DECODED code n=6648798 dtype=<U9
+DECODED open n=6648798 dtype=float64
+DECODED close n=6648798 dtype=float64
+DECODED preclose n=6648798 dtype=float64
+DECODED tradestatus n=6648798 dtype=int32
+DECODED isST n=6648798 dtype=int32
+DECODED pctChg n=6648798 dtype=float64
+
+== COVERAGE == rows=6648798 codes=3397 dates=2168 2018-01-02..2026-12-09
+COVER preclose null=2 null_share=0.000000 zero=0 neg=0 min=0.13 max=2601.0
+COVER close null=2 null_share=0.000000 zero=0 neg=0 min=0.13 max=2601.0
+COVER open null=2 null_share=0.000000 zero=0 neg=0 min=0.13 max=2587.98
+COVER pctChg null=11015 null_share=0.001657 zero=267943 neg=3241131 min=-96.4431 max=1917.4185
+COVER tradestatus=0 rows=55760 preclose_null=2 close_null=2
+COVER tradestatus=1 rows=6593038 preclose_null=0 close_null=0
+PRECLOSE_NULL_ROW date=2019-12-16 code=sz.000043 close=nan tradestatus=0 isST=0
+PRECLOSE_NULL_ROW date=2018-12-26 code=sz.000022 close=nan tradestatus=0 isST=0
+ORDER rows_sorted_code_then_date_violations=0 codes_contiguous_blocks=3397
+FIRST_ROW_PER_CODE n=3397 preclose_null=0 preclose==close(<0.005)=237 date_range=2018-01-02..2026-11-03
+YEAR 2018 rows=680632 codes=2835 preclose_null=1
+YEAR 2019 rows=699809 codes=2910 preclose_null=1
+YEAR 2020 rows=717114 codes=3043 preclose_null=0
+YEAR 2021 rows=750951 codes=3155 preclose_null=0
+YEAR 2022 rows=762501 codes=3207 preclose_null=0
+YEAR 2023 rows=771522 codes=3231 preclose_null=0
+YEAR 2024 rows=771516 codes=3221 preclose_null=0
+YEAR 2025 rows=772807 codes=3213 preclose_null=0
+YEAR 2026 rows=721946 codes=3212 preclose_null=0
+
+== PRECLOSE vs PREV_CLOSE (same code, previous row) ==
+PAIRS n=6645399 equal(<0.005)=6623631 equal_share=0.996724 unequal=21768 unequal_share=0.003276
+UNEQUAL preclose<prev=21764 preclose>prev=4 distinct_codes=3087 distinct_dates=1544
+UNEQUAL ratio-1 quantiles p1=-0.3426 p5=-0.2876 p25=-0.0276 p50=-0.0134 p75=-0.0063 p95=-0.0020 p99=-0.0009
+UNEQUAL |ratio-1| in (0,0.001] n=281
+UNEQUAL |ratio-1| in (0.001,0.01] n=8269
+UNEQUAL |ratio-1| in (0.01,0.05] n=10420
+UNEQUAL |ratio-1| in (0.05,0.2] n=1036
+UNEQUAL |ratio-1| in (0.2,10] n=1762
+GAP consecutive_trading_day(gap=1) pairs=6645399 unequal=21768 unequal_share=0.003276
+GAP gap>1(suspension/absence) pairs=0 unequal=0 unequal_share=nan
+UNEQUAL_YEAR 2018 pairs=677796 unequal=2244 share=0.0033
+UNEQUAL_YEAR 2019 pairs=699727 unequal=2119 share=0.0030
+UNEQUAL_YEAR 2020 pairs=716970 unequal=2116 share=0.0030
+UNEQUAL_YEAR 2021 pairs=750829 unequal=2219 share=0.0030
+UNEQUAL_YEAR 2022 pairs=762430 unequal=2200 share=0.0029
+UNEQUAL_YEAR 2023 pairs=771463 unequal=2227 share=0.0029
+UNEQUAL_YEAR 2024 pairs=771492 unequal=2807 share=0.0036
+UNEQUAL_YEAR 2025 pairs=772769 unequal=2941 share=0.0038
+UNEQUAL_YEAR 2026 pairs=721923 unequal=2895 share=0.0040
+PCTCHG_CHECK n=6637783 |close/preclose-1)*100-pctChg| median=0.000018 p99=0.000050 max=0.000061 share<0.01pp=1.000000 share<0.1pp=1.000000
+PCTCHG_CHECK_PREVCLOSE n=6634387 median=0.000019 p99=0.000050 share<0.01pp=0.996721 (对照:用前日close算pctChg的一致性)
+EXDIV_EXAMPLE code=sh.600733 date=2018-09-19 prev_close=52.69 preclose=15.05 ratio=0.2856 close=15.05 pctChg=0.0 isST=0
+EXDIV_EXAMPLE code=sz.002594 date=2025-07-29 prev_close=337.00 preclose=111.01 ratio=0.3294 close=111.42 pctChg=0.3693 isST=0
+EXDIV_EXAMPLE code=sh.603716 date=2018-04-25 prev_close=67.30 preclose=26.88 ratio=0.3994 close=28.80 pctChg=7.142858 isST=0
+EXDIV_EXAMPLE code=sz.000564 date=2021-12-31 prev_close=4.28 preclose=1.80 ratio=0.4206 close=1.71 pctChg=-5.0 isST=1
+EXDIV_EXAMPLE code=sh.600734 date=2022-02-15 prev_close=2.86 preclose=1.23 ratio=0.4301 close=1.29 pctChg=4.878 isST=1
+EXDIV_EXAMPLE code=sz.002717 date=2018-04-24 prev_close=28.78 preclose=12.44 ratio=0.4322 close=12.96 pctChg=4.180068 isST=0
+EXDIV_EXAMPLE code=sz.002831 date=2019-05-13 prev_close=50.78 preclose=22.89 ratio=0.4508 close=21.08 pctChg=-7.907381 isST=0
+EXDIV_EXAMPLE code=sz.002913 date=2022-05-20 prev_close=62.86 preclose=30.58 ratio=0.4865 close=30.24 pctChg=-1.1118 isST=0
+PRE_GT_PREV_EXAMPLE code=sh.600145 date=2020-06-30 prev_close=1.87 preclose=2.85 ratio=1.5241 close=2.71 pctChg=-4.9123 isST=1
+PRE_GT_PREV_EXAMPLE code=sh.600483 date=2019-07-30 prev_close=8.01 preclose=8.22 ratio=1.0262 close=8.22 pctChg=0.0 isST=0
+PRE_GT_PREV_EXAMPLE code=sz.000029 date=2019-07-26 prev_close=10.97 preclose=11.17 ratio=1.0182 close=11.17 pctChg=0.0 isST=0
+PRE_GT_PREV_EXAMPLE code=sz.000029 date=2019-07-30 prev_close=10.97 preclose=11.17 ratio=1.0182 close=11.17 pctChg=0.0 isST=0
+PRE_GT_PREV_EXAMPLE code=sz.002428 date=2026-07-03 prev_close=106.90 preclose=106.89 ratio=0.9999 close=105.07 pctChg=-1.7027 isST=0
+
+== EXACT_FUNNEL (438口径, 只换涨停判定参考价) ==
+ALIGN panel T=1500 N=3446 2020-09-28..2026-12-08 parquet_rows_in_panel=4737721/6648798 parquet_codes_in_panel=3371 panel_syms_with_bs_rows=3371
+DECODE_VALIDATE close_pq vs bs_aligned close_bs both=4737721 max_abs_diff=0.000117 equal(<0.005)_share=1.000000
+DECODE_VALIDATE isST_pq vs bs_aligned isST cells=4737721 agree_share=1.000000 preclose_matrix_finite=4737721 finite_share_of_panel=0.9166
+FUNNEL adj lu_prev=90574 no_lu_prev2=67927 main_valid_nonST_price3=54278 rp60_le05=11971 open_band_9697=220 signal_days=169
+FUNNEL raw_prevclose lu_prev=96867 no_lu_prev2=71429 main_valid_nonST_price3=56718 rp60_le05=12597 open_band_9697=229 signal_days=174
+FUNNEL preclose lu_prev=97329 no_lu_prev2=71652 main_valid_nonST_price3=56949 rp60_le05=12727 open_band_9697=234 signal_days=178
+OVERLAP adj=220 raw_prevclose=229 both=220 adj_only=0 raw_prevclose_only=9
+OVERLAP adj=220 preclose=234 both=220 adj_only=0 preclose_only=14
+OVERLAP raw_prevclose=229 preclose=234 both=229 raw_prevclose_only=0 preclose_only=5
+LU_CELLS_MAIN adj=94137
+LU_CELLS_MAIN raw=100706
+LU_CELLS_MAIN pre=101206
+LU_DIFF raw_only=66 pre_only=566 raw_only_with_preclose!=prevclose_filled=0 pre_only_with_preclose!=prevclose_filled=189
+LU_DIFF adj_only=116 pre_only=7185 adj_only_with_preclose!=prevclose_filled=1 pre_only_with_preclose!=prevclose_filled=183
+LU_DIFF adj_only=119 raw_only=6688 adj_only_with_preclose!=prevclose_filled=7 raw_only_with_preclose!=prevclose_filled=0
+SIGNAL_RAW_ONLY_vs_ADJ entry=2021-04-20 sym=sz002460 lu_day=2021-04-19 preclose_lu=95.18 prevclose_bs_filled=95.18 close_bs_lu=104.70 adjC_lu=69.3687 adjC_prev_filled=63.0612 lim_pre=104.70 isST_lu=False preclose_eq_prev=True
+SIGNAL_RAW_ONLY_vs_ADJ entry=2021-10-14 sym=sh601528 lu_day=2021-10-13 preclose_lu=10.43 prevclose_bs_filled=10.43 close_bs_lu=11.47 adjC_lu=8.6659 adjC_prev_filled=7.8802 lim_pre=11.47 isST_lu=False preclose_eq_prev=True
+SIGNAL_RAW_ONLY_vs_ADJ entry=2022-04-06 sym=sh601919 lu_day=2022-04-01 preclose_lu=15.50 prevclose_bs_filled=15.50 close_bs_lu=17.05 adjC_lu=12.8561 adjC_prev_filled=11.6873 lim_pre=17.05 isST_lu=False preclose_eq_prev=True
+SIGNAL_RAW_ONLY_vs_ADJ entry=2022-05-19 sym=sz002881 lu_day=2022-05-18 preclose_lu=31.89 prevclose_bs_filled=31.89 close_bs_lu=35.08 adjC_lu=27.3171 adjC_prev_filled=24.8330 lim_pre=35.08 isST_lu=False preclose_eq_prev=True
+SIGNAL_RAW_ONLY_vs_ADJ entry=2022-06-16 sym=sh603383 lu_day=2022-06-15 preclose_lu=24.38 prevclose_bs_filled=24.38 close_bs_lu=26.82 adjC_lu=21.7691 adjC_prev_filled=19.7886 lim_pre=26.82 isST_lu=False preclose_eq_prev=True
+SIGNAL_RAW_ONLY_vs_ADJ entry=2022-09-21 sym=sh605133 lu_day=2022-09-20 preclose_lu=27.78 prevclose_bs_filled=27.78 close_bs_lu=30.56 adjC_lu=23.3583 adjC_prev_filled=21.2334 lim_pre=30.56 isST_lu=False preclose_eq_prev=True
+SIGNAL_RAW_ONLY_vs_ADJ entry=2023-08-25 sym=sz001309 lu_day=2023-08-24 preclose_lu=65.93 prevclose_bs_filled=65.93 close_bs_lu=72.52 adjC_lu=27.5672 adjC_prev_filled=25.0621 lim_pre=72.52 isST_lu=False preclose_eq_prev=True
+SIGNAL_RAW_ONLY_vs_ADJ entry=2024-02-27 sym=sz003025 lu_day=2024-02-26 preclose_lu=11.74 prevclose_bs_filled=11.74 close_bs_lu=12.91 adjC_lu=10.6285 adjC_prev_filled=9.6653 lim_pre=12.91 isST_lu=False preclose_eq_prev=True
+SIGNAL_RAW_ONLY_vs_ADJ entry=2024-03-07 sym=sz003021 lu_day=2024-03-06 preclose_lu=65.73 prevclose_bs_filled=65.73 close_bs_lu=72.30 adjC_lu=50.8382 adjC_prev_filled=46.2184 lim_pre=72.30 isST_lu=False preclose_eq_prev=True
+SIGNAL_PRE_ONLY_vs_ADJ entry=2021-04-20 sym=sz002460 lu_day=2021-04-19 preclose_lu=95.18 prevclose_bs_filled=95.18 close_bs_lu=104.70 adjC_lu=69.3687 adjC_prev_filled=63.0612 lim_pre=104.70 isST_lu=False preclose_eq_prev=True
+SIGNAL_PRE_ONLY_vs_ADJ entry=2021-10-14 sym=sh601528 lu_day=2021-10-13 preclose_lu=10.43 prevclose_bs_filled=10.43 close_bs_lu=11.47 adjC_lu=8.6659 adjC_prev_filled=7.8802 lim_pre=11.47 isST_lu=False preclose_eq_prev=True
+SIGNAL_PRE_ONLY_vs_ADJ entry=2022-04-06 sym=sh601919 lu_day=2022-04-01 preclose_lu=15.50 prevclose_bs_filled=15.50 close_bs_lu=17.05 adjC_lu=12.8561 adjC_prev_filled=11.6873 lim_pre=17.05 isST_lu=False preclose_eq_prev=True
+SIGNAL_PRE_ONLY_vs_ADJ entry=2022-05-19 sym=sz002881 lu_day=2022-05-18 preclose_lu=31.89 prevclose_bs_filled=31.89 close_bs_lu=35.08 adjC_lu=27.3171 adjC_prev_filled=24.8330 lim_pre=35.08 isST_lu=False preclose_eq_prev=True
+SIGNAL_PRE_ONLY_vs_ADJ entry=2022-06-16 sym=sh603383 lu_day=2022-06-15 preclose_lu=24.38 prevclose_bs_filled=24.38 close_bs_lu=26.82 adjC_lu=21.7691 adjC_prev_filled=19.7886 lim_pre=26.82 isST_lu=False preclose_eq_prev=True
+SIGNAL_PRE_ONLY_vs_ADJ entry=2022-09-21 sym=sh605133 lu_day=2022-09-20 preclose_lu=27.78 prevclose_bs_filled=27.78 close_bs_lu=30.56 adjC_lu=23.3583 adjC_prev_filled=21.2334 lim_pre=30.56 isST_lu=False preclose_eq_prev=True
+SIGNAL_PRE_ONLY_vs_ADJ entry=2023-08-25 sym=sz001309 lu_day=2023-08-24 preclose_lu=65.93 prevclose_bs_filled=65.93 close_bs_lu=72.52 adjC_lu=27.5672 adjC_prev_filled=25.0621 lim_pre=72.52 isST_lu=False preclose_eq_prev=True
+SIGNAL_PRE_ONLY_vs_ADJ entry=2023-09-26 sym=sh603276 lu_day=2023-09-25 preclose_lu=25.73 prevclose_bs_filled=nan close_bs_lu=30.54 adjC_lu=23.5774 adjC_prev_filled=nan lim_pre=28.30 isST_lu=False preclose_eq_prev=False
+SIGNAL_PRE_ONLY_vs_ADJ entry=2023-12-28 sym=sh603004 lu_day=2023-12-27 preclose_lu=16.80 prevclose_bs_filled=nan close_bs_lu=30.08 adjC_lu=30.0800 adjC_prev_filled=nan lim_pre=18.48 isST_lu=False preclose_eq_prev=False
+SIGNAL_PRE_ONLY_vs_ADJ entry=2024-02-27 sym=sz003025 lu_day=2024-02-26 preclose_lu=11.74 prevclose_bs_filled=11.74 close_bs_lu=12.91 adjC_lu=10.6285 adjC_prev_filled=9.6653 lim_pre=12.91 isST_lu=False preclose_eq_prev=True
+SIGNAL_PRE_ONLY_vs_ADJ entry=2024-03-07 sym=sz003021 lu_day=2024-03-06 preclose_lu=65.73 prevclose_bs_filled=65.73 close_bs_lu=72.30 adjC_lu=50.8382 adjC_prev_filled=46.2184 lim_pre=72.30 isST_lu=False preclose_eq_prev=True
+SIGNAL_PRE_ONLY_vs_ADJ entry=2025-02-05 sym=sz001395 lu_day=2025-01-27 preclose_lu=19.08 prevclose_bs_filled=nan close_bs_lu=49.50 adjC_lu=36.7383 adjC_prev_filled=nan lim_pre=20.99 isST_lu=False preclose_eq_prev=False
+SIGNAL_PRE_ONLY_vs_ADJ entry=2025-04-25 sym=sh603202 lu_day=2025-04-24 preclose_lu=93.50 prevclose_bs_filled=nan close_bs_lu=116.00 adjC_lu=116.0000 adjC_prev_filled=nan lim_pre=102.85 isST_lu=False preclose_eq_prev=False
+SIGNAL_PRE_ONLY_vs_ADJ entry=2026-08-05 sym=sz001232 lu_day=2026-08-04 preclose_lu=84.46 prevclose_bs_filled=nan close_bs_lu=208.01 adjC_lu=208.0100 adjC_prev_filled=nan lim_pre=92.91 isST_lu=False preclose_eq_prev=False
+SIGNAL_PRE_ONLY_vs_RAW entry=2023-09-26 sym=sh603276 lu_day=2023-09-25 preclose_lu=25.73 prevclose_bs_filled=nan close_bs_lu=30.54 adjC_lu=23.5774 adjC_prev_filled=nan lim_pre=28.30 isST_lu=False preclose_eq_prev=False
+SIGNAL_PRE_ONLY_vs_RAW entry=2023-12-28 sym=sh603004 lu_day=2023-12-27 preclose_lu=16.80 prevclose_bs_filled=nan close_bs_lu=30.08 adjC_lu=30.0800 adjC_prev_filled=nan lim_pre=18.48 isST_lu=False preclose_eq_prev=False
+SIGNAL_PRE_ONLY_vs_RAW entry=2025-02-05 sym=sz001395 lu_day=2025-01-27 preclose_lu=19.08 prevclose_bs_filled=nan close_bs_lu=49.50 adjC_lu=36.7383 adjC_prev_filled=nan lim_pre=20.99 isST_lu=False preclose_eq_prev=False
+SIGNAL_PRE_ONLY_vs_RAW entry=2025-04-25 sym=sh603202 lu_day=2025-04-24 preclose_lu=93.50 prevclose_bs_filled=nan close_bs_lu=116.00 adjC_lu=116.0000 adjC_prev_filled=nan lim_pre=102.85 isST_lu=False preclose_eq_prev=False
+SIGNAL_PRE_ONLY_vs_RAW entry=2026-08-05 sym=sz001232 lu_day=2026-08-04 preclose_lu=84.46 prevclose_bs_filled=nan close_bs_lu=208.01 adjC_lu=208.0100 adjC_prev_filled=nan lim_pre=92.91 isST_lu=False preclose_eq_prev=False
+
+== ATTRIBUTION ==
+FINITE close_bs=4737721 preclose=4737721 CB_finite_PRE_nan=0 PRE_finite_CB_nan=0
+SUSPENSION tradestatus0 pairs=55587 preclose_unequal_prev=134 close==preclose(<0.005)=55584
+TRADING tradestatus1 pairs=6589812 preclose_unequal_prev=21634 share=0.003283
+CLASSIFY raw_only_vs_pre total=66 preclose_nan=0 preclose_eq_prevfilled=66 preclose_neq_prevfilled=0 prevfilled_nan(first_bs_row)=0
+CLASSIFY pre_only_vs_raw total=566 preclose_nan=0 preclose_eq_prevfilled=377 preclose_neq_prevfilled=189 prevfilled_nan(first_bs_row)=375
+CLASSIFY adj_only_vs_pre total=116 preclose_nan=0 preclose_eq_prevfilled=115 preclose_neq_prevfilled=1 prevfilled_nan(first_bs_row)=0
+CLASSIFY pre_only_vs_adj total=7185 preclose_nan=0 preclose_eq_prevfilled=7002 preclose_neq_prevfilled=183 prevfilled_nan(first_bs_row)=375
+CLASSIFY raw_only_vs_adj total=6688 preclose_nan=0 preclose_eq_prevfilled=6688 preclose_neq_prevfilled=0 prevfilled_nan(first_bs_row)=0
+PRE_ONLY_SIGNAL_DETAIL sym=sh603276 lu_day=2023-09-25 first_bs_row_date=2023-09-25 close/preclose-1=+0.1869 (>>10% => 非涨停价封板, 疑上市初期无涨跌幅/首日, 官方口径未核实)
+PRE_ONLY_SIGNAL_DETAIL sym=sh603004 lu_day=2023-12-27 first_bs_row_date=2023-12-27 close/preclose-1=+0.7905 (>>10% => 非涨停价封板, 疑上市初期无涨跌幅/首日, 官方口径未核实)
+PRE_ONLY_SIGNAL_DETAIL sym=sz001395 lu_day=2025-01-27 first_bs_row_date=2025-01-27 close/preclose-1=+1.5943 (>>10% => 非涨停价封板, 疑上市初期无涨跌幅/首日, 官方口径未核实)
+PRE_ONLY_SIGNAL_DETAIL sym=sh603202 lu_day=2025-04-24 first_bs_row_date=2025-04-24 close/preclose-1=+0.2406 (>>10% => 非涨停价封板, 疑上市初期无涨跌幅/首日, 官方口径未核实)
+PRE_ONLY_SIGNAL_DETAIL sym=sz001232 lu_day=2026-08-04 first_bs_row_date=2026-08-04 close/preclose-1=+1.4628 (>>10% => 非涨停价封板, 疑上市初期无涨跌幅/首日, 官方口径未核实)
+RAW_ONLY_ADJ_GAP sym=sz002460 lu_day=2021-04-19 adjC=69.3687 lim_adj=69.37 gap=-0.0013 adj_ratio=1.100021 raw_close_eq_lim_pre=True
+RAW_ONLY_ADJ_GAP sym=sh601528 lu_day=2021-10-13 adjC=8.6659 lim_adj=8.67 gap=-0.0041 adj_ratio=1.099712 raw_close_eq_lim_pre=True
+RAW_ONLY_ADJ_GAP sym=sh601919 lu_day=2022-04-01 adjC=12.8561 lim_adj=12.86 gap=-0.0039 adj_ratio=1.100000 raw_close_eq_lim_pre=True
+RAW_ONLY_ADJ_GAP sym=sz002881 lu_day=2022-05-18 adjC=27.3171 lim_adj=27.32 gap=-0.0029 adj_ratio=1.100031 raw_close_eq_lim_pre=True
+RAW_ONLY_ADJ_GAP sym=sh603383 lu_day=2022-06-15 adjC=21.7691 lim_adj=21.77 gap=-0.0009 adj_ratio=1.100082 raw_close_eq_lim_pre=True
+RAW_ONLY_ADJ_GAP sym=sh605133 lu_day=2022-09-20 adjC=23.3583 lim_adj=23.36 gap=-0.0017 adj_ratio=1.100072 raw_close_eq_lim_pre=True
+RAW_ONLY_ADJ_GAP sym=sz001309 lu_day=2023-08-24 adjC=27.5672 lim_adj=27.57 gap=-0.0028 adj_ratio=1.099954 raw_close_eq_lim_pre=True
+RAW_ONLY_ADJ_GAP sym=sz003025 lu_day=2024-02-26 adjC=10.6285 lim_adj=10.63 gap=-0.0015 adj_ratio=1.099659 raw_close_eq_lim_pre=True
+RAW_ONLY_ADJ_GAP sym=sz003021 lu_day=2024-03-06 adjC=50.8382 lim_adj=50.84 gap=-0.0018 adj_ratio=1.099954 raw_close_eq_lim_pre=True
+RAW_ONLY_CELL 2020-11-03 sz000591 preclose=4.3500 prevfilled=4.3500 close=4.7800 lim_pre=4.79 lim_raw=4.78 isST=False
+RAW_ONLY_CELL 2020-11-10 sz002629 preclose=2.1000 prevfilled=2.1000 close=2.2000 lim_pre=2.21 lim_raw=2.20 isST=True
+RAW_ONLY_CELL 2020-11-11 sh600290 preclose=2.1000 prevfilled=2.1000 close=2.2000 lim_pre=2.21 lim_raw=2.20 isST=True
+RAW_ONLY_CELL 2020-11-26 sz000509 preclose=2.1000 prevfilled=2.1000 close=2.2000 lim_pre=2.21 lim_raw=2.20 isST=True
+RAW_ONLY_CELL 2020-12-14 sh600616 preclose=7.4500 prevfilled=7.4500 close=8.1900 lim_pre=8.20 lim_raw=8.19 isST=False
+RAW_ONLY_CELL 2020-12-21 sz002063 preclose=7.9500 prevfilled=7.9500 close=8.7400 lim_pre=8.75 lim_raw=8.74 isST=False
+RAW_ONLY_CELL 2021-02-03 sz002984 preclose=34.8500 prevfilled=34.8500 close=38.3300 lim_pre=38.34 lim_raw=38.33 isST=False
+RAW_ONLY_CELL 2021-02-19 sh605099 preclose=30.0500 prevfilled=30.0500 close=33.0500 lim_pre=33.06 lim_raw=33.05 isST=False
+RAW_ONLY_CELL 2021-02-22 sh600403 preclose=3.5500 prevfilled=3.5500 close=3.9000 lim_pre=3.91 lim_raw=3.90 isST=False
+RAW_ONLY_CELL 2021-03-25 sh600666 preclose=1.3000 prevfilled=1.3000 close=1.3600 lim_pre=1.37 lim_raw=1.36 isST=True
+RAW_ONLY_CELL_STATS n=66 preclose-prevfilled min=0.0000 max=0.0000 close-lim_pre min=-0.0100 max=-0.0100 ST_share=0.455
+PRE_ONLY_EQ_CELL 2022-06-09 sz002586 preclose=4.3000 prevfilled=4.3000 close=4.5100 lim_pre=4.51 lim_raw=4.52 isST=True
+PRE_ONLY_EQ_CELL 2026-06-29 sh603959 preclose=4.3000 prevfilled=4.3000 close=4.5100 lim_pre=4.51 lim_raw=4.52 isST=True
+PRECLOSE_SUBCENT share_off_cent(>0.01cent)=0.000000 n=0 max_off=0.0000cent
+FUNNEL preclose_decimal lu_prev=97327 no_lu_prev2=71650 main_valid_nonST_price3=56949 rp60_le05=12727 open_band_9697=234 signal_days=178 overlap_adj=220 overlap_raw=229 overlap_pre_float=234
+LU_CELLS_MAIN preclose_decimal=101203
+FUNNEL raw_decimal lu_prev=96807 no_lu_prev2=71386 main_valid_nonST_price3=56696 rp60_le05=12593 open_band_9697=229 signal_days=174 overlap_adj=220 overlap_raw=229 overlap_pre_float=229
+LU_CELLS_MAIN raw_decimal=100639
+VERDICT see report
