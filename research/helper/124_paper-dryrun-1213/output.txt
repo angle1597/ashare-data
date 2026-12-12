@@ -1,0 +1,31 @@
+date_check 2026-12-13 weekday=Sunday 2026-12-14 weekday=Monday
+dry_dir=/tmp/h124_dry_vesz17b_ (P02 independent output dir; formal records untouched)
+fetch 63_script path=research/helper/63_paper_track/paper_track.py status=200 sha=62052002c6a6 chars=13610 sha256=6398fd14c89eb756
+fetch 64_script path=research/helper/64_auction_paper/auction_paper.py status=200 sha=b2b44f70c75b chars=7570 sha256=fab158cb9eb39ac7
+fetch 120_script path=research/helper/120_w4_paper/run.py status=200 sha=61afa57cce48 chars=11105 sha256=abfeaf34279cf2fc
+fetch cold_json path=research/helper/paper/cold_2026-12-09.json status=200 sha=247dde11e2d5 chars=1676 sha256=be39e47229280781
+fetch w4_json path=research/helper/paper/w4_2026-12-09.json status=200 sha=2574a0e2efea chars=38536 sha256=c303bae2553e261a
+fetch cold_auction_json path=research/helper/paper/cold_auction_2026-12-09.json status=200 sha=aa5773040501 chars=1999 sha256=79e2c981fb013547
+fetch seed_csv path=research/helper/62_cold_final/candidates.csv status=200 sha=026050e35525 chars=687 sha256=78a658a128b79781
+fetch checklist path=research/helper/129_dryrun_prereg/checklist.csv status=200 sha=fa7207fbd831 chars=1518 sha256=6cf04518d21d9a59
+fetch auction_yml path=.github/workflows/crawl-auction.yml status=200 sha=79f58e6e6cda chars=921 sha256=156426b5b001152b
+checklist129 rows=17 ids=['P01', 'P02', 'A01', 'A02', 'A03', 'A04', 'B01', 'B02', 'B03', 'B04', 'C01', 'C02', 'C03', 'C04', 'D01', 'D02', 'D03']
+data3y_tail dates=['2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11'] rows_kept=12767 per_date={'2026-12-08': 3192, '2026-12-09': 3192, '2026-12-10': 3192, '2026-12-11': 3191}
+data3y_2026-12-11 amount_blank=3191/3191 isST_blank=3191/3191
+A_120_original exit=0
+A_120_stdout_tail=  sz002899 英派斯 close_T-1=17.83 rp60=0.436865 band=[17.1168,17.2951] auction=None status=candidate_auction_未核实 exit=None gross=None |   sz002955 鸿合科技 close_T-1=30.55 rp60=0.418773 band=[29.328,29.6335] auction=None status=candidate_auction_未核实 exit=None gross=None |   sz002997 瑞鹄模具 close_T-1=23.09 rp60=0.340058 band=[22.1664,22.3973] auction=None status=candidate_auction_未核实 exit=None gross=None | wrote /tmp/h124_dry_vesz17b_/w4_out/w4_2026-12-09.json
+A_120_generated file=w4_2026-12-09.json n=55 funnel={'universe': 3446, 'main_board': 3446, 'valid_nonST_T-1': 3052, 'price>=3': 2831, 'T-1_limit_up>=9.5%': 97, 'T-2_not_limit_up': 84, 'rp60<=0.5': 55} formal_n=55 syms_identical=True dup_keys=0
+A_63_original exit=1 last_line=ImportError: Missing optional dependency 'fastparquet'. fastparquet is required for parquet support. Use pip or conda to install fastparquet.
+B_64_original exit=1 last_line=ImportError: Missing optional dependency 'fastparquet'. fastparquet is required for parquet support. Use pip or conda to install fastparquet.
+A_63_formal signal=2026-12-09 candidates=0 funnel={'eligible': 2814, 'pool': 0, 'earnings_excluded': 0, 'kept': 0, 'free_slots': 6, 'gate_signal_day_above20': True} positions=[('001234', 19.72, '2026-12-23', 'open'), ('002999', 5.11, '2026-12-23', 'open')]
+B_120_proxy_replay source=proxy_open_not_0925_auction entry=2026-12-09 candidates=55 covered=55 missing=[] proxy_open_in_band_0.96_0.97=2 real_0925=0 unverified
+B_64_formal rows=2 real_0925=0 proxy=2 gap_median_pct=0.0048
+B_workflow crawl-auction cron_0930=True cron_1630=True sunday_trigger=False (1-5 only)
+B_workflow_runs total_count=21 crawl_auction_in_latest_page=2 latest id=48915361903 event=schedule conclusion=success created=2026-12-12T01:50:13Z
+C_synthetic_backfill cost=0.005 result=[('SYN1', 0.095), ('SYN2', -0.055)] manual_check_SYN1=0.095 idempotent=True
+C_missing_price_sample result=skip_and_record_failure (no price invented)
+C_open_position code=001234 entry=19.72 sell_date=2026-12-23 status=open close_2026-12-11=20.540 mtm_ret=0.041582 not_settled=True
+C_open_position code=002999 entry=5.11 sell_date=2026-12-23 status=open close_2026-12-11=5.340 mtm_ret=0.04501 not_settled=True
+C_cumulative closed_n=0 open_n=2 win_rate=None
+verdict_chainA_120=PASS_replay chainA_63=FAIL_original_script_env chainB=PASS_proxy_replay_real_0925_unverified chainC=PASS_synthetic_rehearsal
+overall=some_chain_failed_with_reason (129 option2) + real_auction_unverified_until_2026-12-14
