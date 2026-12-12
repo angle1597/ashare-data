@@ -1313,3 +1313,24 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1024. 恐慌2024-02-05篮子成分分布构成：1019成分股收益分位/跌停式与非跌停式逐日路径，只描述原因未核实；交付 research/helper/1024_*/（report.md+run.py+output.txt，按P2固定表）
 1025. 三腿2026-08 W4剩余正部8-31队列构成：1020的sh605006/sh600714入选种子与7-31带入对照，只描述；交付 research/helper/1025_*/（report.md+run.py+output.txt，按P2固定表）
 1026. DAILY_20261212终版二：22:00前汇总当日打勾计数（含1012-1021）、过线0、卡点与12-13的124触发，更新 research/helper/DAILY_20261212.md；交付 research/helper/1026_*/（report.md+run.py+output.txt，按P2固定表）
+
+1027. 冷门池v2 参数邻域：价格下限3/4/5元、市值分档，扣0.5%终值中位与两段；交付 research/helper/1027_*/（report.md+run.py+output.txt，按P2固定表）
+1028. 冷门池v2 滑点0.3/0.5/1%逐档终值与回撤；交付 research/helper/1028_*/（report.md+run.py+output.txt，按P2固定表）
+1029. 冷门池v2 资金容量：按当日成交额1%/2%/5%上限约束后的收益衰减；交付 research/helper/1029_*/（report.md+run.py+output.txt，按P2固定表）
+1030. 冷门池v2 涨停买不进/跌停卖不出剔除后对照；交付 research/helper/1030_*/（report.md+run.py+output.txt，按P2固定表）
+1031. 冷门池v2 滚动样本外：按年滚动12月训练/6月测试，逐窗t值；交付 research/helper/1031_*/（report.md+run.py+output.txt，按P2固定表）
+1032. 冷门池v2 按周等权t值与随机同数量主板对照组（1000次抽样）；交付 research/helper/1032_*/（report.md+run.py+output.txt，按P2固定表）
+1033. W4主线 参数邻域（持有天数±2、入选阈值±）终值热图；交付 research/helper/1033_*/（report.md+run.py+output.txt，按P2固定表）
+1034. W4主线 滚动样本外与逐年收益；交付 research/helper/1034_*/（report.md+run.py+output.txt，按P2固定表）
+1035. W4主线 资金容量与滑点档位；交付 research/helper/1035_*/（report.md+run.py+output.txt，按P2固定表）
+1036. W4主线 剔除最好3只/最好5%交易后的终值（依赖度）；交付 research/helper/1036_*/（report.md+run.py+output.txt，按P2固定表）
+1037. 纸面跟踪：每日09:32信号表与次日可成交性核对脚本；交付 research/helper/1037_*/（report.md+run.py+output.txt，按P2固定表）
+1038. 纸面跟踪：近20个交易日信号的T+1实际成交模拟与偏差统计；交付 research/helper/1038_*/（report.md+run.py+output.txt，按P2固定表）
+1039. K1重跑：10日+50%事件随机命中率，解释0.221% vs 0.217%差异；交付 research/helper/1039_*/（report.md+run.py+output.txt，按P2固定表）
+1040. K2重跑：主板等权2021-01~2026-11终值1.41–1.44倍，含退市；交付 research/helper/1040_*/（report.md+run.py+output.txt，按P2固定表）
+1041. 退市股处理审计：抽10只退市股核对末日价与退市整理期成交；交付 research/helper/1041_*/（report.md+run.py+output.txt，按P2固定表）
+1042. ST剔除审计：真实ST时点vs当前ST标签差异对终值影响；交付 research/helper/1042_*/（report.md+run.py+output.txt，按P2固定表）
+1043. 市场环境分段：牛/熊/震荡三段下各主线表现；交付 research/helper/1043_*/（report.md+run.py+output.txt，按P2固定表）
+1044. 行业集中度：各主线持仓行业分布与单行业最大占比；交付 research/helper/1044_*/（report.md+run.py+output.txt，按P2固定表）
+1045. 换手与成本敏感：年换手率与0.25/0.5/1%成本下盈亏平衡点；交付 research/helper/1045_*/（report.md+run.py+output.txt，按P2固定表）
+1046. 失败案例库：各主线最差10笔交易共同特征，只描述；交付 research/helper/1046_*/（report.md+run.py+output.txt，按P2固定表）
