@@ -1,0 +1,77 @@
+rechecked 2026-12-13 02:47 CST repo=angle1597/ashare-data method=gh_pat.py get-file crawl/common.py (read-only, no dispatch, no push)
+  crawl/common.py status=200 blob=567d2bd600fde9917efecb575691056c38f1cdb4 same_as_1243=True lines=109 sha256=3a03de8544ee34622772bb5e5959965ec356099b580f872cee67eaac4db70830
+  [OK] HEAD 未漂移: blob 与 1243 快照一致, 无 403/429 :: 567d2bd600fde9917efecb575691056c38f1cdb4
+  [OK] 快照 sha256 与 meta 一致
+
+== 0. 静态结构 (行号源于快照) ==
+  def gh lines 53-54
+  def fetch_asset lines 57-62
+  def publish lines 65-80
+  def upsert lines 83-100
+  def retry lines 103-109
+  [OK] publish 全文无 403/429 字面/分类
+  [OK] fetch_asset 全文无 403/429 字面/分类
+  [OK] fetch_asset: gh 下载返回值未赋值, 只看本地文件存在与否 :: lines 57-62
+  [OK] publish: view 只分 rc==0/!=0 (403 与不存在同路)
+  [OK] publish: create 返回值未检查
+  [OK] publish: upload 每批最多 3 次, 失败 sleep 5*(k+1), --clobber 覆盖
+  [OK] publish: 每批 20 文件分批上传
+  [OK] upsert: fetch_asset 返回 None 即按无旧数据处理 (只写新 df)
+
+== 1. publish 逐路径 (mock gh) ==
+  [OK] P1 空/不存在文件过滤后直接返回, 不调 gh
+  [OK] P2 本地 (ON_GH=False) 跳过发布, 不调 gh
+  [OK] P3 view 成功+upload 成功: 2 次 gh, --clobber :: [('release', 'view', 't'), ('release', 'upload', 't', 'a.parquet', '--clobber')]
+  [OK] P4 view 非零->create->upload (Release 不存在正道)
+  [OK] P5 view 403 被误判为不存在->create(403 被忽略)->upload 再试 3 次: 共 5 次 gh + sleep 5/10/15 :: calls=5 sleeps=[5, 10, 15] exit=upload failed: HTTP 403
+  [WARN] publish 403 全程不分类: view/create/upload 共 5 次请求打在限流上 :: 与 403/429 停不重试纪律冲突
+  [OK] P6 upload 429 同样重试满 3 次, sleep 含末次失败后无谓的 15s :: calls=4 sleeps=[5, 10, 15]
+  [WARN] publish upload 429 重试 3 次不立即停 :: 末次失败后仍 sleep 15s 才抛
+  [OK] P7 非限流瞬时失败 (500x2 后成功) 重试有效: 修复须保留非 403/429 重试
+  [OK] P8 失败信息只取 stderr: 错误只在 stdout 时 SystemExit 信息为空尾 :: 'upload failed: '
+  [OK] P9 21 文件分 2 批: 第 1 批 20 个已 --clobber 落 Release 后第 2 批才失败 = 部分发布 :: upload_calls=4 batch_files=[20, 1, 1, 1]
+  [WARN] publish 分批部分发布: 前批已覆盖、后批失败, Release 处于新旧混合态 :: 最小修复不解决, 残余风险
+  [OK] P10 create 失败被忽略且 upload 成功则照常发布 (view 瞬时失败+Release 已存在时靠此兜底)
+
+== 2. fetch_asset 逐路径 (mock gh) ==
+  [OK] F1 本地无文件+ON_GH=False -> None, 不调 gh
+  [OK] F2 本地有文件+ON_GH=False -> 返回本地路径
+  [OK] F3 ON_GH 下载成功 -> 返回路径
+  [OK] F4 下载 403/429/资产不存在+本地无文件 -> 三者同为 None 且无任何打印, 调用方无法区分
+  [WARN] fetch_asset 403/429 与资产真不存在不可区分 -> upsert 按新建处理 :: 覆盖旧资产的历史丢失主路
+  [OK] F5 下载 429 失败但本地有旧文件 -> 静默返回旧文件 (无警告), 基底可能是过期版
+  [WARN] fetch_asset 失败+本地旧文件静默用旧基底合并 :: Release 上更新的行会被旧基底+新批覆盖丢失
+  [OK] F6 下载 rc=0 但文件未落盘 (pattern 不匹配等) -> 同样 None
+  [OK] F7 gh 本体不存在 -> 异常响亮上抛 (此路不静默)
+
+== 3. upsert 链: None/旧基底 -> 写新文件 -> publish --clobber 覆盖 ==
+  [OK] U1 下载 403+本地无文件: upsert 不报错, 只写新批 1 行 (Release 旧历史行不在合并内) :: rows=1
+  [WARN] U1 后 publish --clobber 即以新批覆盖 Release 旧资产, 历史静默丢失 :: 全程无报错/无警告
+  [OK] U2 下载 429+本地旧基底: 合并旧基底+新批 (Release 独有更新行不在内, 发布后丢失) :: dates=['2026-12-10', '2026-12-12']
+  [OK] U3 本地文件损坏: read_parquet 响亮上抛, 发布前停 (此路安全)
+  [OK] U4 auction publish(TAG,out) + common upload --clobber: upsert 写出的文件直接覆盖同名旧资产
+
+== 4. auction 暴露面: auc vs aucseries (HEAD + 1238 草案) ==
+  head_auction.py:92 upsert\(TAG, f"\{pref\}auc_\{ym\}\.parquet"
+  [OK] HEAD auction 调用点存在 :: upsert\(TAG, f"\{pref\}auc_\{ym\}\.parquet" :: line=92
+  head_auction.py:95 upsert\(TAG, f"\{pref\}aucseries_\{ym\}\.parquet"
+  [OK] HEAD auction 调用点存在 :: upsert\(TAG, f"\{pref\}aucseries_\{ym\}\.parquet" :: line=95
+  head_auction.py:96 publish\(TAG, out
+  [OK] HEAD auction 调用点存在 :: publish\(TAG, out :: line=96
+  [OK] 1238 草案 _asset_dates 只预下载 auc_ 资产, 新增代码无 aucseries 预下载
+  [OK] 1238 草案预下载路已分 403/429 立即停 (auc 基底在本地, upsert 再下载失败也返回该基底)
+  [WARN] aucseries 无预下载: GH 新 runner 本地必无文件, 下载失败即 U1 覆盖丢失路 :: auc 有草案预下载兜底, series 没有
+  [OK] 相邻 retry() 通用重试同样不分异常类型 (本项范围外, 仅记录) :: line=103
+
+== 5. 最小修复设计草案的分类器真值表 (仅设计验证, 未落地) ==
+  [OK] 分类器 rc=1 err='HTTP 403: API rate limit exceeded' -> rate=True
+  [OK] 分类器 rc=1 err='HTTP 429' -> rate=True
+  [OK] 分类器 rc=1 err='secondary rate limit' -> rate=True
+  [OK] 分类器 rc=1 err='HTTP 500' -> rate=False
+  [OK] 分类器 rc=1 err='release not found' -> rate=False
+  [OK] 分类器 rc=1 err='no assets match auc_202612.parquet' -> rate=False
+  [OK] 分类器 rc=0 err='' -> rate=False
+  注: gh 真实 stderr 措辞本项未联网实测 (未核实); 落地前须以真实缺失资产/限流样本校准 not-found 判定
+
+CHECKS=44 FAILS=0 WARNS=7 trials=0
+VERDICT: 两条 WARN 均属实且可复现 (publish 403/429 不停重试; fetch_asset 失败不可区分 -> upsert+publish --clobber 可静默覆盖旧资产); 最小修复只写设计草案, 未改代码
