@@ -1,0 +1,35 @@
+== 1383 isST 12-09补数入登记 (只登记不改规则) ==
+FUNNEL stage0_1369_register_rows=21 eps=1 W4=20 last_isST_1=2 last_isST_0=19
+SOURCE1380 /home/hatch/workspace/goals/goal-4/hidden_files/helper-loop/1380_isst-channel-a-dryrun/output.txt size=9649
+FUNNEL stage1_parsed1380 pkl21_rows=21 csv21_rows=21
+REG1383 eps sz001234 last=0@2026-12-08 isST_2026-12-09=0 12-10=NO_ROW 12-11=NO_ROW flip_vs_1208=False
+REG1383 W4 sh600127 last=0@2026-12-08 isST_2026-12-09=0 12-10=NO_ROW 12-11=NO_ROW flip_vs_1208=False
+REG1383 W4 sh600149 last=0@2026-12-08 isST_2026-12-09=0 12-10=NO_ROW 12-11=NO_ROW flip_vs_1208=False
+REG1383 W4 sh600396 last=0@2026-12-08 isST_2026-12-09=0 12-10=NO_ROW 12-11=NO_ROW flip_vs_1208=False
+REG1383 W4 sh600682 last=0@2026-12-08 isST_2026-12-09=0 12-10=NO_ROW 12-11=NO_ROW flip_vs_1208=False
+REG1383 W4 sh600706 last=0@2026-12-08 isST_2026-12-09=0 12-10=NO_ROW 12-11=NO_ROW flip_vs_1208=False
+REG1383 W4 sh600719 last=0@2026-12-08 isST_2026-12-09=0 12-10=NO_ROW 12-11=NO_ROW flip_vs_1208=False
+REG1383 W4 sh601086 last=0@2026-12-08 isST_2026-12-09=0 12-10=NO_ROW 12-11=NO_ROW flip_vs_1208=False
+REG1383 W4 sh603696 last=0@2026-12-08 isST_2026-12-09=0 12-10=NO_ROW 12-11=NO_ROW flip_vs_1208=False
+REG1383 W4 sh603755 last=0@2026-12-08 isST_2026-12-09=0 12-10=NO_ROW 12-11=NO_ROW flip_vs_1208=False
+REG1383 W4 sh603991 last=0@2026-12-08 isST_2026-12-09=0 12-10=NO_ROW 12-11=NO_ROW flip_vs_1208=False
+REG1383 W4 sh605011 last=0@2026-12-08 isST_2026-12-09=0 12-10=NO_ROW 12-11=NO_ROW flip_vs_1208=False
+REG1383 W4 sz000759 last=0@2026-12-08 isST_2026-12-09=0 12-10=NO_ROW 12-11=NO_ROW flip_vs_1208=False
+REG1383 W4 sz001219 last=0@2026-12-08 isST_2026-12-09=0 12-10=NO_ROW 12-11=NO_ROW flip_vs_1208=False
+REG1383 W4 sz001230 last=0@2026-12-08 isST_2026-12-09=0 12-10=NO_ROW 12-11=NO_ROW flip_vs_1208=False
+REG1383 W4 sz002162 last=0@2026-12-08 isST_2026-12-09=0 12-10=NO_ROW 12-11=NO_ROW flip_vs_1208=False
+REG1383 W4 sz002432 last=0@2026-12-08 isST_2026-12-09=0 12-10=NO_ROW 12-11=NO_ROW flip_vs_1208=False
+REG1383 W4 sz002623 last=0@2026-12-08 isST_2026-12-09=0 12-10=NO_ROW 12-11=NO_ROW flip_vs_1208=False
+REG1383 W4 sz003039 last=0@2026-12-08 isST_2026-12-09=0 12-10=NO_ROW 12-11=NO_ROW flip_vs_1208=False
+REG1383 W4 sh600818 last=1@2026-12-08 isST_2026-12-09=1 12-10=NO_ROW 12-11=NO_ROW flip_vs_1208=False
+REG1383 W4 sh603825 last=1@2026-12-08 isST_2026-12-09=1 12-10=NO_ROW 12-11=NO_ROW flip_vs_1208=False
+FUNNEL stage2_filled_1209=21/21 eq1=2['sh600818', 'sh603825'] eq0=19 flips_vs_1208=0[]
+FUNNEL stage3_gap_1210_1211_cells=42/42 (NO_ROW=本地无源,转B渠道)
+REGISTER_CSV /home/hatch/workspace/goals/goal-4/hidden_files/helper-0657-1213/1383_isst-1209-register/register.csv rows=21
+== 12-10/11缺口转B渠道时点计划 (承1376, 只登记不执行) ==
+PLAN_B 2026-12-14 08:30 B渠道(GitHub Actions爬虫增量)单次尝试补21只12-10/11 isST;先验产物含isST字段且口径与daily_bs一致,否则只登记不触发;403/429停源记录不绕过不重试
+PLAN_B 2026-12-14 08:50 C渠道仅核嫌疑sh600818/sh603825公告生效日(A/B已同口径补齐可跳过);冲突保持待定
+PLAN_B 2026-12-14 09:05 填本登记表12-10/11列+来源+时间,按1369触发表更新correction(证实ST=1追加correction行不改原行,最坏W4 20->18;=0清除标记;空=待定占位不计数)
+PLAN_B 2026-12-14 09:20 截止复核21行逐行状态,未补行明示待定,嫌疑2只单独点名;09:25竞价前候选口径冻结
+CHECKS filled21=21/21 eq1_2=2 eq0_19=19 flips0=0 gap42=42 cross_csv1208=21/21 PASS
+NOTE 本轮未联网未爬取未改规则未改1369原表;12-10/11真实isST未核实;parquet本体逐行一致性未核实(承1380)
