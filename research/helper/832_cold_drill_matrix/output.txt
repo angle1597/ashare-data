@@ -1,0 +1,175 @@
+item=832_cold_drill_matrix drill=true real_first_record=false
+source822_check=research/helper/822_cold_first_readback/check_first_row.py git_sha=bff6b889c5bca3cd2b364b8326c5f053c537885a embedded_verbatim=true
+baseline=21col812_header+CONVENTION+first_row formal_nav_1pct=1.0 single_change_per_case=true
+checker_scope=header_cols+header_names_order+formal_index16+convention_row+first_row_fields+first_row_formal_float_only
+case BASE [对照] 无改错基线正例: expect=PASS(对照) got_exit=0 -> MATCH
+  OK 表头恰21列且列名顺序与812模板一致
+  OK formal_nav_1pct 在 index16
+  OK CONVENTION 行存在且21字段
+  OK 首数据行21字段
+  OK 首数据行 formal_nav_1pct 可解析为浮点: 1.0
+case A1 [列数] 删notes列(表头20列,formal_nav_1pct仍在): expect=FAIL(应拦截) got_exit=1 -> MATCH
+  FAIL 表头只有20列（疑似误用792旧模板，缺 formal_nav_1pct）。处置：当日用 mislabel_20col_template.md 标注（写明误用事实与日期），不得事后补造 formal_nav_1pct、不得事后改表头冒充21列首记；次日起改用812的21列模板 cold_shadow_template21.csv。
+case A2 [列数] 删formal_nav_1pct列(表头20列,827同款): expect=FAIL(应拦截) got_exit=1 -> MATCH
+  FAIL 表头只有20列（疑似误用792旧模板，缺 formal_nav_1pct）。处置：当日用 mislabel_20col_template.md 标注（写明误用事实与日期），不得事后补造 formal_nav_1pct、不得事后改表头冒充21列首记；次日起改用812的21列模板 cold_shadow_template21.csv。
+case A3 [列数] 表头加extra_col列(22列): expect=FAIL(应拦截) got_exit=1 -> MATCH
+  FAIL 表头 22 列，须恰21列
+case A4 [列数] 首数据行删1字段(20字段,表头21): expect=FAIL(应拦截) got_exit=1 -> MATCH
+  OK 表头恰21列且列名顺序与812模板一致
+  OK formal_nav_1pct 在 index16
+  OK CONVENTION 行存在且21字段
+  FAIL 首数据行 20 字段，须21字段
+case A5 [列数] 首数据行加1字段(22字段,表头21): expect=FAIL(应拦截) got_exit=1 -> MATCH
+  OK 表头恰21列且列名顺序与812模板一致
+  OK formal_nav_1pct 在 index16
+  OK CONVENTION 行存在且21字段
+  FAIL 首数据行 22 字段，须21字段
+case A6 [列数] CONVENTION行删1字段(20字段): expect=FAIL(应拦截) got_exit=1 -> MATCH
+  OK 表头恰21列且列名顺序与812模板一致
+  OK formal_nav_1pct 在 index16
+  FAIL CONVENTION 行 20 字段，须21字段
+case B1 [列名] notes改名为note: expect=FAIL(应拦截) got_exit=1 -> MATCH
+  FAIL index20 列名 'note' != 模板 'notes'
+case B2 [列名] formal_nav_1pct拼写改formal_nav_1_pct: expect=FAIL(应拦截) got_exit=1 -> MATCH
+  FAIL index16 列名 'formal_nav_1_pct' != 模板 'formal_nav_1pct'
+case B3 [列名] formal_nav_1pct大小写改Formal_Nav_1pct: expect=FAIL(应拦截) got_exit=1 -> MATCH
+  FAIL index16 列名 'Formal_Nav_1pct' != 模板 'formal_nav_1pct'
+case B4 [列名] formal_nav_1pct首尾加空格(校验strip): expect=PASS(不拦截/盲区) got_exit=0 -> MATCH
+  OK 表头恰21列且列名顺序与812模板一致
+  OK formal_nav_1pct 在 index16
+  OK CONVENTION 行存在且21字段
+  OK 首数据行21字段
+  OK 首数据行 formal_nav_1pct 可解析为浮点: 1.0
+case B5 [列名] notes列名改空字符串: expect=FAIL(应拦截) got_exit=1 -> MATCH
+  FAIL index20 列名 '' != 模板 'notes'
+case B6 [列名] signal_index_level与entry_index_level列名互换: expect=FAIL(应拦截) got_exit=1 -> MATCH
+  FAIL index5 列名 'entry_index_level' != 模板 'signal_index_level'
+  FAIL index7 列名 'signal_index_level' != 模板 'entry_index_level'
+case C1 [formal位置] formal_nav_1pct与formal_nav_0.5pct互换(移到index15): expect=FAIL(应拦截) got_exit=1 -> MATCH
+  FAIL index15 列名 'formal_nav_1pct' != 模板 'formal_nav_0.5pct'
+  FAIL index16 列名 'formal_nav_0.5pct' != 模板 'formal_nav_1pct'
+case C2 [formal位置] formal_nav_1pct移到表尾index20: expect=FAIL(应拦截) got_exit=1 -> MATCH
+  FAIL index16 列名 'shadow_and_nav_0.5pct' != 模板 'formal_nav_1pct'
+  FAIL index17 列名 'shadow_and_nav_1pct' != 模板 'shadow_and_nav_0.5pct'
+  FAIL index18 列名 'data_source_and_timestamp' != 模板 'shadow_and_nav_1pct'
+  FAIL index19 列名 'notes' != 模板 'data_source_and_timestamp'
+  FAIL index20 列名 'formal_nav_1pct' != 模板 'notes'
+case C3 [formal位置] formal_nav_1pct缺失但以extra_col凑满21列: expect=FAIL(应拦截) got_exit=1 -> MATCH
+  FAIL index16 列名 'extra_col' != 模板 'formal_nav_1pct'
+case C4 [formal位置] formal_nav_1pct重名(顶替shadow_and_nav_1pct,index18): expect=FAIL(应拦截) got_exit=1 -> MATCH
+  FAIL index18 列名 'formal_nav_1pct' != 模板 'shadow_and_nav_1pct'
+case C5 [formal位置] formal_nav_1pct重名(顶替formal_nav_0.5pct,index15): expect=FAIL(应拦截) got_exit=1 -> MATCH
+  FAIL index15 列名 'formal_nav_1pct' != 模板 'formal_nav_0.5pct'
+case D1 [数值格式] formal_nav_1pct=NA非数字: expect=FAIL(应拦截) got_exit=1 -> MATCH
+  OK 表头恰21列且列名顺序与812模板一致
+  OK formal_nav_1pct 在 index16
+  OK CONVENTION 行存在且21字段
+  OK 首数据行21字段
+  FAIL 首数据行 formal_nav_1pct='NA' 不可解析为浮点
+case D2 [数值格式] formal_nav_1pct=空: expect=FAIL(应拦截) got_exit=1 -> MATCH
+  OK 表头恰21列且列名顺序与812模板一致
+  OK formal_nav_1pct 在 index16
+  OK CONVENTION 行存在且21字段
+  OK 首数据行21字段
+  FAIL 首数据行 formal_nav_1pct='' 不可解析为浮点
+case D3 [数值格式] formal_nav_1pct=1.0%百分号: expect=FAIL(应拦截) got_exit=1 -> MATCH
+  OK 表头恰21列且列名顺序与812模板一致
+  OK formal_nav_1pct 在 index16
+  OK CONVENTION 行存在且21字段
+  OK 首数据行21字段
+  FAIL 首数据行 formal_nav_1pct='1.0%' 不可解析为浮点
+case D4 [数值格式] formal_nav_1pct=1,000.0千分位(引号内单字段): expect=FAIL(应拦截) got_exit=1 -> MATCH
+  OK 表头恰21列且列名顺序与812模板一致
+  OK formal_nav_1pct 在 index16
+  OK CONVENTION 行存在且21字段
+  OK 首数据行21字段
+  FAIL 首数据行 formal_nav_1pct='1,000.0' 不可解析为浮点
+case D5 [数值格式] formal_nav_1pct=nan(float可解析): expect=PASS(不拦截/盲区) got_exit=0 -> MATCH
+  OK 表头恰21列且列名顺序与812模板一致
+  OK formal_nav_1pct 在 index16
+  OK CONVENTION 行存在且21字段
+  OK 首数据行21字段
+  OK 首数据行 formal_nav_1pct 可解析为浮点: nan
+case D6 [数值格式] formal_nav_1pct=inf(float可解析): expect=PASS(不拦截/盲区) got_exit=0 -> MATCH
+  OK 表头恰21列且列名顺序与812模板一致
+  OK formal_nav_1pct 在 index16
+  OK CONVENTION 行存在且21字段
+  OK 首数据行21字段
+  OK 首数据行 formal_nav_1pct 可解析为浮点: inf
+case D7 [数值格式] formal_nav_1pct=-1.0负净值(无范围查): expect=PASS(不拦截/盲区) got_exit=0 -> MATCH
+  OK 表头恰21列且列名顺序与812模板一致
+  OK formal_nav_1pct 在 index16
+  OK CONVENTION 行存在且21字段
+  OK 首数据行21字段
+  OK 首数据行 formal_nav_1pct 可解析为浮点: -1.0
+case D8 [数值格式] formal_nav_1pct=0零净值(无范围查): expect=PASS(不拦截/盲区) got_exit=0 -> MATCH
+  OK 表头恰21列且列名顺序与812模板一致
+  OK formal_nav_1pct 在 index16
+  OK CONVENTION 行存在且21字段
+  OK 首数据行21字段
+  OK 首数据行 formal_nav_1pct 可解析为浮点: 0.0
+case D9 [数值格式] formal_nav_1pct=1_0下划线(float=10.0): expect=PASS(不拦截/盲区) got_exit=0 -> MATCH
+  OK 表头恰21列且列名顺序与812模板一致
+  OK formal_nav_1pct 在 index16
+  OK CONVENTION 行存在且21字段
+  OK 首数据行21字段
+  OK 首数据行 formal_nav_1pct 可解析为浮点: 10.0
+case D10 [数值格式] formal_nav_1pct=全角１.０(float可解析): expect=PASS(不拦截/盲区) got_exit=0 -> MATCH
+  OK 表头恰21列且列名顺序与812模板一致
+  OK formal_nav_1pct 在 index16
+  OK CONVENTION 行存在且21字段
+  OK 首数据行21字段
+  OK 首数据行 formal_nav_1pct 可解析为浮点: 1.0
+case D11 [数值格式] formal_nav_1pct=空格包1.0(strip后可解析): expect=PASS(不拦截/盲区) got_exit=0 -> MATCH
+  OK 表头恰21列且列名顺序与812模板一致
+  OK formal_nav_1pct 在 index16
+  OK CONVENTION 行存在且21字段
+  OK 首数据行21字段
+  OK 首数据行 formal_nav_1pct 可解析为浮点: 1.0
+case D12 [数值格式] formal_nav_1pct=1e0科学计数(合法float): expect=PASS(不拦截/盲区) got_exit=0 -> MATCH
+  OK 表头恰21列且列名顺序与812模板一致
+  OK formal_nav_1pct 在 index16
+  OK CONVENTION 行存在且21字段
+  OK 首数据行21字段
+  OK 首数据行 formal_nav_1pct 可解析为浮点: 1.0
+case E1 [其他列] formal_nav_0.5pct=NA(不查): expect=PASS(不拦截/盲区) got_exit=0 -> MATCH
+  OK 表头恰21列且列名顺序与812模板一致
+  OK formal_nav_1pct 在 index16
+  OK CONVENTION 行存在且21字段
+  OK 首数据行21字段
+  OK 首数据行 formal_nav_1pct 可解析为浮点: 1.0
+case E2 [其他列] shadow_and_nav_1pct=空(不查): expect=PASS(不拦截/盲区) got_exit=0 -> MATCH
+  OK 表头恰21列且列名顺序与812模板一致
+  OK formal_nav_1pct 在 index16
+  OK CONVENTION 行存在且21字段
+  OK 首数据行21字段
+  OK 首数据行 formal_nav_1pct 可解析为浮点: 1.0
+case E3 [其他列] signal_index_level=abc(不查): expect=PASS(不拦截/盲区) got_exit=0 -> MATCH
+  OK 表头恰21列且列名顺序与812模板一致
+  OK formal_nav_1pct 在 index16
+  OK CONVENTION 行存在且21字段
+  OK 首数据行21字段
+  OK 首数据行 formal_nav_1pct 可解析为浮点: 1.0
+case E4 [其他列] entry_date=not-a-date(不查): expect=PASS(不拦截/盲区) got_exit=0 -> MATCH
+  OK 表头恰21列且列名顺序与812模板一致
+  OK formal_nav_1pct 在 index16
+  OK CONVENTION 行存在且21字段
+  OK 首数据行21字段
+  OK 首数据行 formal_nav_1pct 可解析为浮点: 1.0
+case E5 [其他列] signal_gate_open=9(不查门控取值): expect=PASS(不拦截/盲区) got_exit=0 -> MATCH
+  OK 表头恰21列且列名顺序与812模板一致
+  OK formal_nav_1pct 在 index16
+  OK CONVENTION 行存在且21字段
+  OK 首数据行21字段
+  OK 首数据行 formal_nav_1pct 可解析为浮点: 1.0
+case E6 [其他列] 第2数据行formal_nav_1pct=NA(只查首数据行): expect=PASS(不拦截/盲区) got_exit=0 -> MATCH
+  OK 表头恰21列且列名顺序与812模板一致
+  OK formal_nav_1pct 在 index16
+  OK CONVENTION 行存在且21字段
+  OK 首数据行21字段
+  OK 首数据行 formal_nav_1pct 可解析为浮点: 1.0
+cases_total=36 prediction_match=36/36
+should_fail_intercepted=20/20
+blind_not_intercepted=15/15 ids=B4,D5,D6,D7,D8,D9,D10,D11,D12,E1,E2,E3,E4,E5,E6
+note=verdict_PASS_means_matrix_predictions_match_actual_not_full_interception
+verdict=PASS
