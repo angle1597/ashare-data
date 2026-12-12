@@ -1502,8 +1502,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1171. SUMMARY补1162–1166：五项结论补入research/helper/SUMMARY.md总表并核数字溯源，正式过线无则明说无；交付 research/helper/1171_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 00:34 1162-1166五行补入SUMMARY总表59→64行,22个关键数字溯源checks=30 fails=0,正式过线仍0(1171_summary-add-1162-1166)。
 
 ### DG节（自续写 2026-12-13 00:34，DF节1167–1171全交、无过线，按1167隔夜放大/1169 cold未落地续写1172–1176；不扫新参数、不做索引空转）
-1172. W4顺延隔夜段非顺延对照：1167顺延隔夜超额-0.7299与非顺延246笔隔夜段分布对照，只描述不立过滤；交付 research/helper/1172_*/（report.md+run.py+output.txt，按P2固定表）
-1173. 冷门eps去重FE首日敏感性：1168去重权重57.69%压04-01，剔04-01后FE与全去重对照，只描述不立过滤；交付 research/helper/1173_*/（report.md+run.py+output.txt，按P2固定表）
-1174. 12-11日线amount/isST缺口本地补源核对：1169缺口三字段本地其他数据源是否有12-11值只读核对，缺失写证据不凑数；交付 research/helper/1174_*/（report.md+run.py+output.txt，按P2固定表）
-1175. eps恢复三笔后回撤加深构成：1170回撤-0.2561→-0.2769谷底时点与逐腿归因，只描述；交付 research/helper/1175_*/（report.md+run.py+output.txt，按P2固定表）
-1176. SUMMARY补1167–1171：五项结论补入research/helper/SUMMARY.md总表并核数字溯源，正式过线无则明说无；交付 research/helper/1176_*/（report.md+run.py+output.txt，按P2固定表）
+1172. W4顺延隔夜段非顺延对照：1167顺延隔夜超额-0.7299与非顺延246笔隔夜段分布对照，只描述不立过滤；交付 research/helper/1172_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 00:39 顺延9笔隔夜超额均值-0.0811胜率0/9全低于非顺延p10-0.0241,第一夜同口径仍左偏第二夜8/8负,只描述无过线(1172_w4-deferred-overnight-vs-nondeferred)。
+1173. 冷门eps去重FE首日敏感性：1168去重权重57.69%压04-01，剔04-01后FE与全去重对照，只描述不立过滤；交付 research/helper/1173_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 00:39 剔04-01去重FE不塌(A-0.0845/B重去重-0.0745 vs全-0.0739),但有效信息约2.5个有效日,只描述无过线(1173_cold-eps-dedup-fe-firstday-sensitivity)。
+1174. 12-11日线amount/isST缺口本地补源核对：1169缺口三字段本地其他数据源是否有12-11值只读核对，缺失写证据不凑数；交付 research/helper/1174_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 00:39 本地其他源均无12-11 amount/isST/turnover真值(helper942延段nonnan=0/3446、v2止12-08、cold止12-09),缺口未补无过线(1174_1211-amount-isst-gap-local-sources)。
+1175. eps恢复三笔后回撤加深构成：1170回撤-0.2561→-0.2769谷底时点与逐腿归因，只描述；交付 research/helper/1175_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 00:39 恢复三笔回撤加深纯谷底效应(峰2022-04-06谷2024-02-07同全剔,谷值比0.9720,两笔谷前一日入场浮亏约-0.10),只描述无过线(1175_eps-restore3-drawdown-composition)。
+1176. SUMMARY补1167–1171：五项结论补入research/helper/SUMMARY.md总表并核数字溯源，正式过线无则明说无；交付 research/helper/1176_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 00:39 1167-1171五行补入SUMMARY总表64→69行,24个数字溯源checks=32 fails=0,正式过线仍0(1176_summary-add-1167-1171)。
+
+### DH节（自续写 2026-12-13 00:39，DG节1172–1176全交、无过线，按1172隔夜左尾/1174缺口未补续写1177–1181；不扫新参数、不做索引空转）
+1177. W4非顺延隔夜负段逐年与入场日内抵消：1172非顺延隔夜均值-0.0052与入场日内段逐年对照，只描述不立过滤；交付 research/helper/1177_*/（report.md+run.py+output.txt，按P2固定表）
+1178. 冷门eps去重有效日数与FE标准误量级：1173有效日2.5149下FE-0.0739的聚类标准误量级估计，只描述不立过滤；交付 research/helper/1178_*/（report.md+run.py+output.txt，按P2固定表）
+1179. 12-14信号生成缺口清单复核：1174缺口+1169 cold未落地合并为12-14开盘前必须补齐清单与责任路径只读核对，缺失写证据；交付 research/helper/1179_*/（report.md+run.py+output.txt，按P2固定表）
+1180. eps两腿谷底2024-02-07同期等权对照：1175谷日两腿与主板等权峰谷对照判系统性，只描述；交付 research/helper/1180_*/（report.md+run.py+output.txt，按P2固定表）
+1181. SUMMARY补1172–1176：五项结论补入research/helper/SUMMARY.md总表并核数字溯源，正式过线无则明说无；交付 research/helper/1181_*/（report.md+run.py+output.txt，按P2固定表）
