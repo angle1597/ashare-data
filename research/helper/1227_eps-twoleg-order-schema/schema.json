@@ -1,0 +1,422 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "eps_twoleg_paper_order_table",
+ "type": "object",
+ "required": [
+  "schema_version",
+  "record_type",
+  "status",
+  "signal_date",
+  "entry_date",
+  "eps_cold_leg",
+  "panic_leg",
+  "sleeve",
+  "rebalance_ledger",
+  "selection",
+  "cost",
+  "data_version"
+ ],
+ "properties": {
+  "schema_version": {
+   "type": "string",
+   "enum": [
+    "1.0"
+   ]
+  },
+  "record_type": {
+   "type": "string",
+   "enum": [
+    "eps_twoleg_paper_order_table"
+   ]
+  },
+  "status": {
+   "type": "string",
+   "enum": [
+    "record_only",
+    "blocked_unverified",
+    "paper_ready"
+   ]
+  },
+  "signal_date": {
+   "type": "string",
+   "format": "date"
+  },
+  "entry_date": {
+   "type": "string",
+   "format": "date"
+  },
+  "eps_cold_leg": {
+   "type": "object",
+   "required": [
+    "sleeve_weight",
+    "slots",
+    "hold_days",
+    "gate_above20",
+    "eps_filter",
+    "funnel",
+    "positions"
+   ],
+   "properties": {
+    "sleeve_weight": {
+     "type": "number",
+     "const": 0.5
+    },
+    "slots": {
+     "type": "integer",
+     "const": 8
+    },
+    "hold_days": {
+     "type": "integer",
+     "const": 10
+    },
+    "gate_above20": {
+     "type": "boolean"
+    },
+    "eps_filter": {
+     "type": "object",
+     "required": [
+      "rule",
+      "eps_ttm_positive_required",
+      "fin_pubdate_max",
+      "verified"
+     ],
+     "properties": {
+      "rule": {
+       "type": "string",
+       "enum": [
+        "maskA_and_PIT_epsTTM_gt_0"
+       ]
+      },
+      "eps_ttm_positive_required": {
+       "type": "boolean",
+       "const": true
+      },
+      "fin_pubdate_max": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "verified": {
+       "type": "boolean"
+      }
+     }
+    },
+    "funnel": {
+     "type": "object",
+     "required": [
+      "eligible",
+      "pool",
+      "kept",
+      "free_slots"
+     ],
+     "properties": {
+      "eligible": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "pool": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "kept": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "free_slots": {
+       "type": "integer",
+       "minimum": 0
+      }
+     }
+    },
+    "positions": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/position"
+     }
+    }
+   }
+  },
+  "panic_leg": {
+   "type": "object",
+   "required": [
+    "sleeve_weight",
+    "slots",
+    "hold_days",
+    "nDN",
+    "trigger_threshold",
+    "triggered",
+    "positions"
+   ],
+   "properties": {
+    "sleeve_weight": {
+     "type": "number",
+     "const": 0.5
+    },
+    "slots": {
+     "type": "integer",
+     "const": 3
+    },
+    "hold_days": {
+     "type": "integer",
+     "const": 10
+    },
+    "nDN": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "trigger_threshold": {
+     "type": "integer",
+     "const": 50
+    },
+    "triggered": {
+     "type": "boolean"
+    },
+    "positions": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/position"
+     }
+    }
+   }
+  },
+  "sleeve": {
+   "type": "object",
+   "required": [
+    "target_weights",
+    "current_weights",
+    "rebalance_rule"
+   ],
+   "properties": {
+    "target_weights": {
+     "type": "object",
+     "required": [
+      "eps_cold",
+      "panic"
+     ],
+     "properties": {
+      "eps_cold": {
+       "type": "number",
+       "const": 0.5
+      },
+      "panic": {
+       "type": "number",
+       "const": 0.5
+      }
+     }
+    },
+    "current_weights": {
+     "type": "object",
+     "required": [
+      "eps_cold",
+      "panic"
+     ],
+     "properties": {
+      "eps_cold": {
+       "type": "number"
+      },
+      "panic": {
+       "type": "number"
+      }
+     }
+    },
+    "rebalance_rule": {
+     "type": "string",
+     "enum": [
+      "monthly_first_trading_day_prior_close"
+     ]
+    }
+   }
+  },
+  "rebalance_ledger": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "date",
+     "leg",
+     "weight_before",
+     "weight_after",
+     "transfer_weight",
+     "debit",
+     "credit",
+     "simulated"
+    ],
+    "properties": {
+     "date": {
+      "type": "string",
+      "format": "date"
+     },
+     "leg": {
+      "type": "string",
+      "enum": [
+       "eps_cold",
+       "panic",
+       "cash"
+      ]
+     },
+     "weight_before": {
+      "type": "number"
+     },
+     "weight_after": {
+      "type": "number"
+     },
+     "transfer_weight": {
+      "type": "number"
+     },
+     "debit": {
+      "type": "number",
+      "minimum": 0
+     },
+     "credit": {
+      "type": "number",
+      "minimum": 0
+     },
+     "simulated": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  "selection": {
+   "type": "object",
+   "required": [
+    "method",
+    "seed",
+    "deterministic_rule",
+    "candidate_order_hash"
+   ],
+   "properties": {
+    "method": {
+     "type": "string",
+     "enum": [
+      "seeded_rng",
+      "deterministic_sort",
+      "undefined"
+     ]
+    },
+    "seed": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "deterministic_rule": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "candidate_order_hash": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "cost": {
+   "type": "object",
+   "required": [
+    "roundtrip_tier"
+   ],
+   "properties": {
+    "roundtrip_tier": {
+     "type": "number",
+     "enum": [
+      0.0025,
+      0.005,
+      0.01
+     ]
+    }
+   }
+  },
+  "data_version": {
+   "type": "object",
+   "required": [
+    "panel_latest_date",
+    "fin_pubdate_max",
+    "isST_verified",
+    "amount_verified",
+    "turnover_verified",
+    "unverified_flags"
+   ],
+   "properties": {
+    "panel_latest_date": {
+     "type": "string",
+     "format": "date"
+    },
+    "fin_pubdate_max": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "isST_verified": {
+     "type": "boolean"
+    },
+    "amount_verified": {
+     "type": "boolean"
+    },
+    "turnover_verified": {
+     "type": "boolean"
+    },
+    "unverified_flags": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ },
+ "$defs": {
+  "position": {
+   "type": "object",
+   "required": [
+    "code",
+    "simulated",
+    "leg",
+    "eps_flag",
+    "entry_date",
+    "sell_date",
+    "slot_weight_in_leg"
+   ],
+   "properties": {
+    "code": {
+     "type": "string",
+     "pattern": "^(SIM[0-9]{6}|[0-9]{6})$"
+    },
+    "simulated": {
+     "type": "boolean"
+    },
+    "leg": {
+     "type": "string",
+     "enum": [
+      "eps_cold",
+      "panic"
+     ]
+    },
+    "eps_flag": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    },
+    "entry_date": {
+     "type": "string",
+     "format": "date"
+    },
+    "sell_date": {
+     "type": "string",
+     "format": "date"
+    },
+    "slot_weight_in_leg": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    }
+   }
+  }
+ }
+}
