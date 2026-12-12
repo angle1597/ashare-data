@@ -1,0 +1,94 @@
+PANEL 2020-09-28..2026-12-11 T=1503 N=3446 main=3446
+MANIFEST1240 /home/hatch/workspace/helper942/cache_full5_v3_ext.npz sha256=42f20d6ab600ddc727972be4ec1a950a2ada6ac9b2de0148910b218a4196cc56 bytes=83205738
+MANIFEST1240 /home/hatch/workspace/helper942/bs_aligned_v3_ext.npz sha256=93c60b5e23af748b9a28993e33fc02a980aef7eab69920d1b88ebe508f26b809 bytes=20746604
+MANIFEST1240 /home/hatch/workspace/ashare-data/research/data/cache_fin_bs.parquet sha256=7804ad7bdcd08cd16ff39950dcd8038238007f97e2805c37df44104117f05476 bytes=4296161
+WINDOW1240 2021-01-04..2026-12-11 ndays=1440 nret=1439 panel=2020-09-28..2026-12-11 T=1503 N=3446 main=3446 focus_month=2026-09 ndays_sep=21 target=sh605058 placeholder_2026-12-09..11_isST_False_unverified
+CONV1240 epscold=maskA&PIT_epsTTM>0 8slots hold10 lag1close gate_t-1 30seeds; group=entry_month=2026-09 closed_trades_only; contrib_i=entcap_i*(r_i-cost)=entcap_i*r_i-entcap_i*cost abs equity PnL start=1 cost=0.5% main; share_pos=contrib/pos_sum share_net=contrib/net_sum (net_sum can be <=0, split reported); path=signal_day(t-1)+entry..exit OHLC/R/cum_vs_entry_close/V/AMT/luS/dnS/LU/LD/traded/isST from panel; seeds overlap same pool, frequencies not independent; trials=1 descriptive 0 new params no filter
+FIN1240 rows=110761 codes=3397 pubDate=2018-04-04..2026-11-02 epsTTM_nan=187
+EPS1240 fin_codes_matched_to_panel=3397/3397
+POOL1240 maskA_cells=8450 eps_pos_cells=5287 kept=0.6257 signal_days_orig=1235 signal_days_eps=1143
+EW1240 term=1.3572 mdd=-0.3080 nweeks=297
+CURVE959 mainboardEW term_med=1.3572 p10=1.3572 p90=1.3572 mdd_med=-0.3080 mdd_p10=-0.3080 mdd_p90=-0.3080 seg21-23=1.2018 seg24-26=1.1294 yr2021=1.2382 yr2022=0.9444 yr2023=1.0278 yr2024=1.0167 yr2025=1.3058 yr2026=0.8507 weekly_t_self_med=0.23 vsEW_t_med=nan roll2021-2022=1.1693 roll2022-2023=0.9706 roll2023-2024=1.0449 roll2024-2025=1.3276
+LEG1240 epscold cost=0.250% term_med=2.3912 expected=2.3912 term_p10=2.0635 term_p90=2.7894 mdd_med=-0.1690 mdd_p10=-0.1937 mdd_p90=-0.1349 ntr_seed0=613 ntr_med=606.0 nseeds=30
+LEG1240 epscold cost=0.500% term_med=1.9868 expected=1.9868 term_p10=1.7125 term_p90=2.3209 mdd_med=-0.1923 mdd_p10=-0.2216 mdd_p90=-0.1522 ntr_seed0=613 ntr_med=606.0 nseeds=30
+LEG1240 epscold cost=1.000% term_med=1.3652 expected=1.3652 term_p10=1.1789 term_p90=1.6079 mdd_med=-0.2563 mdd_p10=-0.3158 mdd_p90=-0.2080 ntr_seed0=613 ntr_med=606.0 nseeds=30
+ASSERT1240 anchors epscold 2.3912/1.9868/1.3652 all match 4dp (1235)
+CURVE959 epscold cost=0.500% term_med=1.9868 p10=1.7125 p90=2.3209 mdd_med=-0.1923 mdd_p10=-0.2216 mdd_p90=-0.1522 seg21-23=1.1088 seg24-26=1.7528 yr2021=1.0318 yr2022=1.0572 yr2023=1.0097 yr2024=1.0412 yr2025=1.4066 yr2026=1.1661 weekly_t_self_med=1.48 vsEW_t_med=1.08 roll2021-2022=1.0814 roll2022-2023=1.0746 roll2023-2024=1.0764 roll2024-2025=1.5299
+RAND1240 rand-cold cost=0.500% term_med=0.9426 p10=0.7083 p90=1.7251 mdd_med=-0.3910
+CURVE959 rand-cold cost=0.500% term_med=0.9426 p10=0.7083 p90=1.7251 mdd_med=-0.3910 mdd_p10=-0.4835 mdd_p90=-0.2734 seg21-23=0.9429 seg24-26=1.0272 yr2021=1.1283 yr2022=0.8759 yr2023=0.9856 yr2024=1.0812 yr2025=1.0704 yr2026=0.8275 weekly_t_self_med=-0.33 vsEW_t_med=-0.60 roll2021-2022=0.9775 roll2022-2023=0.8357 roll2023-2024=1.1361 roll2024-2025=1.2754
+YEAR1240 yr2026_epscold_med=1.1661 expected1235=1.1661 p10=1.1186 p90=1.2570 min=1.0624 max=1.4312 seeds_neg=0/30
+YEARTIER1240 cost=0.250% yr2026_epscold_med=1.1935 p10=1.1463 p90=1.2857
+YEARTIER1240 cost=1.000% yr2026_epscold_med=1.1133 p10=1.0628 p90=1.2022
+SEPFACTOR1240 month=2026-09 factor_med=1.0921 p10=1.0216 p90=1.1598 min=1.0027 max=1.2726 seeds_neg=0/30 expected1235_med=1.0921
+ASSERT1240 sep anchors yr2026=1.1661 sep_factor=1.0921 hhi_med=0.7183 expected=0.7183 max_pos_contrib_med=0.2400 expected=0.2400 max_code=sh605058 seeds_is_max=30/30 target_entries_per_seed=1/1 all match 1235
+ENTRY1240 target=sh605058 total_entries_pooled30seeds=30 distinct_entry_dates=3 distinct_exit_dates=3
+ENTRY1240 entry=2026-09-04 exit=2026-09-18 seeds=1/30 share=0.0333 hold_td=10 gross_r_med=0.7255 gross_r_min=0.7255 gross_r_max=0.7255 net_r_med=0.7205 entcap_med=0.2029 entcap_p10=0.2029 entcap_p90=0.2029 entcap_min=0.2029 entcap_max=0.2029 contrib_med=0.1462 contrib_min=0.1462 contrib_max=0.1462 share_pos_med=0.8265 seeds=3
+ENTRY1240 entry=2026-09-08 exit=2026-09-22 seeds=23/30 share=0.7667 hold_td=10 gross_r_med=0.8542 gross_r_min=0.8542 gross_r_max=0.8542 net_r_med=0.8492 entcap_med=0.3002 entcap_p10=0.1911 entcap_p90=0.4273 entcap_min=0.1693 entcap_max=0.5379 contrib_med=0.2550 contrib_min=0.1438 contrib_max=0.4567 share_pos_med=0.8429 seeds=0,1,4,6,7,8,9,10,11,12,13,14,15,17,18,20,21,22,23,24,26,28,29
+ENTRY1240 entry=2026-09-10 exit=2026-09-24 seeds=6/30 share=0.2000 hold_td=10 gross_r_med=0.9881 gross_r_min=0.9881 gross_r_max=0.9881 net_r_med=0.9831 entcap_med=0.1894 entcap_p10=0.1241 entcap_p90=0.4426 entcap_min=0.1077 entcap_max=0.5713 contrib_med=0.1862 contrib_min=0.1059 contrib_max=0.5617 share_pos_med=0.7673 seeds=2,5,16,19,25,27
+DIST1240 target_gross_r n=30 med=0.8542 p10=0.8542 p90=0.9881 min=0.7255 max=0.9881 mean=0.8767
+DIST1240 target_net_r n=30 med=0.8492 p10=0.8492 p90=0.9831 min=0.7205 max=0.9831 mean=0.8717
+DIST1240 target_entcap n=30 med=0.2826 p10=0.1757 p90=0.4389 min=0.1077 max=0.5713 mean=0.2858
+DIST1240 target_gross_contrib n=30 med=0.2414 p10=0.1470 p90=0.3749 min=0.1065 max=0.5645 mean=0.2500
+DIST1240 target_cost_drag n=30 med=0.0014 p10=0.0009 p90=0.0022 min=0.0005 max=0.0029 mean=0.0014
+DIST1240 target_contrib n=30 med=0.2400 p10=0.1460 p90=0.3727 min=0.1059 max=0.5617 mean=0.2486
+DIST1240 target_share_pos n=30 med=0.8388 p10=0.6842 p90=0.9165 min=0.6234 max=0.9609 mean=0.8304
+DIST1240 target_share_net n=30 med=1.8348 p10=-9.1686 p90=3.3195 min=-24.6941 max=4.9989 mean=-0.6973
+DIST1240 target_contrib_over_abs_neg n=30 med=1.2815 p10=0.6471 p90=1.8286 min=0.5514 max=3.7437 mean=1.3251
+DIST1240 target_pos_sum n=30 med=0.2879 p10=0.1884 p90=0.4055 min=0.1699 max=0.6140 mean=0.2950
+DIST1240 target_neg_sum n=30 med=-0.1929 p10=-0.2357 p90=-0.1563 min=-0.2957 max=-0.1425 mean=-0.1946
+DIST1240 target_net_sum n=30 med=0.1099 p10=-0.0237 p90=0.2098 min=-0.0594 max=0.4640 mean=0.1004
+DIST1240 target_pos_sum_ex n=30 med=0.0443 p10=0.0229 p90=0.0721 min=0.0114 max=0.1012 mean=0.0464
+DIST1240 target_net_sum_ex n=30 med=-0.1460 p10=-0.1930 p90=-0.0973 min=-0.2510 max=-0.0414 mean=-0.1481
+DIST1240 target_hhi n=30 med=0.7183 p10=0.5217 p90=0.8435 min=0.4593 max=0.9248 mean=0.7167
+DIST1240 target_hhi_ex n=30 med=0.4955 p10=0.4558 p90=0.6672 min=0.3744 max=0.9636 mean=0.5409
+DIST1240 target_second_pos_contrib n=30 med=0.0250 p10=0.0139 p90=0.0451 min=0.0112 max=0.0636 mean=0.0280
+COUNT1240 seeds_net_sum_pos=22/30 seeds_net_sum_le0=8/30 seeds_share_pos_gt0.5=30/30 seeds_share_pos_gt0.8=23/30 seeds_net_sum_ex_neg=30/30 seeds_contrib_gt_abs_neg=20/30
+DIST1240 target_share_net_netpos_only n=22 med=2.0293 p10=1.3478 p90=3.4667 min=1.2106 max=4.9989 mean=2.3199
+DIST1240 target_share_net_netle0_only n=8 med=-6.9653 p10=-16.5598 p90=-3.6934 min=-24.6941 max=-3.2263 mean=-8.9945
+DECOMP1240 identity contrib=entcap*r-entcap*cost max_abs_err=5.551e-17 cost_drag_over_gross_contrib_med=0.0059 cost_over_gross_r_med=0.0059
+PATHSUM1240 entry=2026-09-04 exit=2026-09-18 entry_close=27.4700 exit_close=47.4000 gross_r_engine=0.7255 cum_P_exit=0.7255 close_ratio_exit=0.7255 max_close_hold=48.7600 max_close_date=2026-09-17 min_close_hold=27.4700 luS_days_hold_ex_entry=5 LU_days_hold_ex_entry=5 dnS_days_hold_ex_entry=0 LD_days_hold_ex_entry=0 entry_luS=False traded_all_signal_to_exit=True
+PATH1240 entry=2026-09-04 date=2026-09-03 off=-1 role=signal O=27.8800 H=28.1600 L=27.3700 C=27.9300 R=0.0116 cum=nan V=15796 AMT=43977244 luS=0 dnS=0 LU=0 LD=0 traded=1 isST=0
+PATH1240 entry=2026-09-04 date=2026-09-04 off=+0 role=entry O=28.0100 H=28.5000 L=27.3000 C=27.4700 R=-0.0165 cum=0.0000 V=15900 AMT=44388984 luS=0 dnS=0 LU=0 LD=0 traded=1 isST=0
+PATH1240 entry=2026-09-04 date=2026-09-07 off=+1 role=hold O=27.5300 H=28.6500 L=27.5300 C=28.5400 R=0.0390 cum=0.0390 V=23494 AMT=66510332 luS=0 dnS=0 LU=0 LD=0 traded=1 isST=0
+PATH1240 entry=2026-09-04 date=2026-09-08 off=+2 role=hold O=28.3900 H=29.2000 L=28.3900 C=28.7300 R=0.0067 cum=0.0459 V=23635 AMT=68264632 luS=0 dnS=0 LU=0 LD=0 traded=1 isST=0
+PATH1240 entry=2026-09-04 date=2026-09-09 off=+3 role=hold O=28.8500 H=30.1000 L=28.7700 C=29.6400 R=0.0317 cum=0.0790 V=35198 AMT=104246280 luS=0 dnS=0 LU=0 LD=0 traded=1 isST=0
+PATH1240 entry=2026-09-04 date=2026-09-10 off=+4 role=hold O=29.5000 H=30.3900 L=29.0300 C=30.2800 R=0.0216 cum=0.1023 V=49935 AMT=149744752 luS=0 dnS=0 LU=0 LD=0 traded=1 isST=0
+PATH1240 entry=2026-09-04 date=2026-09-11 off=+5 role=hold O=30.0000 H=33.3100 L=29.8000 C=33.3100 R=0.1001 cum=0.2126 V=97322 AMT=314312192 luS=1 dnS=0 LU=1 LD=0 traded=1 isST=0
+PATH1240 entry=2026-09-04 date=2026-09-14 off=+6 role=hold O=32.6800 H=36.6400 L=31.8200 C=36.6400 R=0.1000 cum=0.3338 V=160174 AMT=555040256 luS=1 dnS=0 LU=1 LD=0 traded=1 isST=0
+PATH1240 entry=2026-09-04 date=2026-09-15 off=+7 role=hold O=36.3000 H=40.3000 L=36.3000 C=40.3000 R=0.0999 cum=0.4671 V=186978 AMT=745090944 luS=1 dnS=0 LU=1 LD=0 traded=1 isST=0
+PATH1240 entry=2026-09-04 date=2026-09-16 off=+8 role=hold O=40.5000 H=44.3300 L=40.1600 C=44.3300 R=0.1000 cum=0.6138 V=108626 AMT=462543456 luS=1 dnS=0 LU=1 LD=0 traded=1 isST=0
+PATH1240 entry=2026-09-04 date=2026-09-17 off=+9 role=hold O=47.0000 H=48.7600 L=45.0000 C=48.7600 R=0.0999 cum=0.7750 V=225974 AMT=1080766720 luS=1 dnS=0 LU=1 LD=0 traded=1 isST=0
+PATH1240 entry=2026-09-04 date=2026-09-18 off=+10 role=exit O=49.0000 H=50.6200 L=46.6800 C=47.4000 R=-0.0279 cum=0.7255 V=261563 AMT=1267180160 luS=0 dnS=0 LU=0 LD=0 traded=1 isST=0
+PATHSUM1240 entry=2026-09-08 exit=2026-09-22 entry_close=28.7300 exit_close=53.2700 gross_r_engine=0.8542 cum_P_exit=0.8542 close_ratio_exit=0.8542 max_close_hold=53.2700 max_close_date=2026-09-22 min_close_hold=28.7300 luS_days_hold_ex_entry=6 LU_days_hold_ex_entry=6 dnS_days_hold_ex_entry=0 LD_days_hold_ex_entry=0 entry_luS=False traded_all_signal_to_exit=True
+PATH1240 entry=2026-09-08 date=2026-09-07 off=-1 role=signal O=27.5300 H=28.6500 L=27.5300 C=28.5400 R=0.0390 cum=nan V=23494 AMT=66510332 luS=0 dnS=0 LU=0 LD=0 traded=1 isST=0
+PATH1240 entry=2026-09-08 date=2026-09-08 off=+0 role=entry O=28.3900 H=29.2000 L=28.3900 C=28.7300 R=0.0067 cum=0.0000 V=23635 AMT=68264632 luS=0 dnS=0 LU=0 LD=0 traded=1 isST=0
+PATH1240 entry=2026-09-08 date=2026-09-09 off=+1 role=hold O=28.8500 H=30.1000 L=28.7700 C=29.6400 R=0.0317 cum=0.0317 V=35198 AMT=104246280 luS=0 dnS=0 LU=0 LD=0 traded=1 isST=0
+PATH1240 entry=2026-09-08 date=2026-09-10 off=+2 role=hold O=29.5000 H=30.3900 L=29.0300 C=30.2800 R=0.0216 cum=0.0540 V=49935 AMT=149744752 luS=0 dnS=0 LU=0 LD=0 traded=1 isST=0
+PATH1240 entry=2026-09-08 date=2026-09-11 off=+3 role=hold O=30.0000 H=33.3100 L=29.8000 C=33.3100 R=0.1001 cum=0.1594 V=97322 AMT=314312192 luS=1 dnS=0 LU=1 LD=0 traded=1 isST=0
+PATH1240 entry=2026-09-08 date=2026-09-14 off=+4 role=hold O=32.6800 H=36.6400 L=31.8200 C=36.6400 R=0.1000 cum=0.2753 V=160174 AMT=555040256 luS=1 dnS=0 LU=1 LD=0 traded=1 isST=0
+PATH1240 entry=2026-09-08 date=2026-09-15 off=+5 role=hold O=36.3000 H=40.3000 L=36.3000 C=40.3000 R=0.0999 cum=0.4027 V=186978 AMT=745090944 luS=1 dnS=0 LU=1 LD=0 traded=1 isST=0
+PATH1240 entry=2026-09-08 date=2026-09-16 off=+6 role=hold O=40.5000 H=44.3300 L=40.1600 C=44.3300 R=0.1000 cum=0.5430 V=108626 AMT=462543456 luS=1 dnS=0 LU=1 LD=0 traded=1 isST=0
+PATH1240 entry=2026-09-08 date=2026-09-17 off=+7 role=hold O=47.0000 H=48.7600 L=45.0000 C=48.7600 R=0.0999 cum=0.6972 V=225974 AMT=1080766720 luS=1 dnS=0 LU=1 LD=0 traded=1 isST=0
+PATH1240 entry=2026-09-08 date=2026-09-18 off=+8 role=hold O=49.0000 H=50.6200 L=46.6800 C=47.4000 R=-0.0279 cum=0.6498 V=261563 AMT=1267180160 luS=0 dnS=0 LU=0 LD=0 traded=1 isST=0
+PATH1240 entry=2026-09-08 date=2026-09-21 off=+9 role=hold O=48.0000 H=49.9900 L=45.0000 C=48.4300 R=0.0217 cum=0.6857 V=255031 AMT=1205492992 luS=0 dnS=0 LU=0 LD=0 traded=1 isST=0
+PATH1240 entry=2026-09-08 date=2026-09-22 off=+10 role=exit O=48.5000 H=53.2700 L=47.7000 C=53.2700 R=0.0999 cum=0.8542 V=255940 AMT=1302590720 luS=1 dnS=0 LU=1 LD=0 traded=1 isST=0
+PATHSUM1240 entry=2026-09-10 exit=2026-09-24 entry_close=30.2800 exit_close=60.2000 gross_r_engine=0.9881 cum_P_exit=0.9881 close_ratio_exit=0.9881 max_close_hold=60.2000 max_close_date=2026-09-24 min_close_hold=30.2800 luS_days_hold_ex_entry=7 LU_days_hold_ex_entry=7 dnS_days_hold_ex_entry=0 LD_days_hold_ex_entry=0 entry_luS=False traded_all_signal_to_exit=True
+PATH1240 entry=2026-09-10 date=2026-09-09 off=-1 role=signal O=28.8500 H=30.1000 L=28.7700 C=29.6400 R=0.0317 cum=nan V=35198 AMT=104246280 luS=0 dnS=0 LU=0 LD=0 traded=1 isST=0
+PATH1240 entry=2026-09-10 date=2026-09-10 off=+0 role=entry O=29.5000 H=30.3900 L=29.0300 C=30.2800 R=0.0216 cum=0.0000 V=49935 AMT=149744752 luS=0 dnS=0 LU=0 LD=0 traded=1 isST=0
+PATH1240 entry=2026-09-10 date=2026-09-11 off=+1 role=hold O=30.0000 H=33.3100 L=29.8000 C=33.3100 R=0.1001 cum=0.1001 V=97322 AMT=314312192 luS=1 dnS=0 LU=1 LD=0 traded=1 isST=0
+PATH1240 entry=2026-09-10 date=2026-09-14 off=+2 role=hold O=32.6800 H=36.6400 L=31.8200 C=36.6400 R=0.1000 cum=0.2100 V=160174 AMT=555040256 luS=1 dnS=0 LU=1 LD=0 traded=1 isST=0
+PATH1240 entry=2026-09-10 date=2026-09-15 off=+3 role=hold O=36.3000 H=40.3000 L=36.3000 C=40.3000 R=0.0999 cum=0.3309 V=186978 AMT=745090944 luS=1 dnS=0 LU=1 LD=0 traded=1 isST=0
+PATH1240 entry=2026-09-10 date=2026-09-16 off=+4 role=hold O=40.5000 H=44.3300 L=40.1600 C=44.3300 R=0.1000 cum=0.4640 V=108626 AMT=462543456 luS=1 dnS=0 LU=1 LD=0 traded=1 isST=0
+PATH1240 entry=2026-09-10 date=2026-09-17 off=+5 role=hold O=47.0000 H=48.7600 L=45.0000 C=48.7600 R=0.0999 cum=0.6103 V=225974 AMT=1080766720 luS=1 dnS=0 LU=1 LD=0 traded=1 isST=0
+PATH1240 entry=2026-09-10 date=2026-09-18 off=+6 role=hold O=49.0000 H=50.6200 L=46.6800 C=47.4000 R=-0.0279 cum=0.5654 V=261563 AMT=1267180160 luS=0 dnS=0 LU=0 LD=0 traded=1 isST=0
+PATH1240 entry=2026-09-10 date=2026-09-21 off=+7 role=hold O=48.0000 H=49.9900 L=45.0000 C=48.4300 R=0.0217 cum=0.5994 V=255031 AMT=1205492992 luS=0 dnS=0 LU=0 LD=0 traded=1 isST=0
+PATH1240 entry=2026-09-10 date=2026-09-22 off=+8 role=hold O=48.5000 H=53.2700 L=47.7000 C=53.2700 R=0.0999 cum=0.7592 V=255940 AMT=1302590720 luS=1 dnS=0 LU=1 LD=0 traded=1 isST=0
+PATH1240 entry=2026-09-10 date=2026-09-23 off=+9 role=hold O=52.6300 H=58.6000 L=52.4700 C=58.6000 R=0.1001 cum=0.9353 V=218978 AMT=1243558912 luS=1 dnS=0 LU=1 LD=0 traded=1 isST=0
+PATH1240 entry=2026-09-10 date=2026-09-24 off=+10 role=exit O=58.0000 H=60.4500 L=56.7000 C=60.2000 R=0.0273 cum=0.9881 V=222884 AMT=1319514240 luS=0 dnS=0 LU=0 LD=0 traded=1 isST=0
+SIGNAL1240 entry=2026-09-04 signal=2026-09-03 gate_above=True n_elig=2904 n_maskA=9 n_maskA_eps=7 target_in_elig=True target_in_maskA=True target_in_maskA_eps=True epsTTM=0.965550 fin_pubDate=2026-08-28 fin_statDate=2026-06-30 eps_fin_latest=0.965550 eps_rank_desc_in_maskA_eps=1/7 eps_rank_pct=0.1429 r20=0.0784 r20_rank_desc_in_maskA_eps=2/7 r20_rank_desc_in_elig=620/2904 signal_close=27.9300 entry_close=27.4700 entry_day_R=-0.0165 entry_luS=False seeds_with_this_entry=1/30
+SIGNAL1240 entry=2026-09-08 signal=2026-09-07 gate_above=True n_elig=2901 n_maskA=5 n_maskA_eps=3 target_in_elig=True target_in_maskA=True target_in_maskA_eps=True epsTTM=0.965550 fin_pubDate=2026-08-28 fin_statDate=2026-06-30 eps_fin_latest=0.965550 eps_rank_desc_in_maskA_eps=1/3 eps_rank_pct=0.3333 r20=0.0645 r20_rank_desc_in_maskA_eps=3/3 r20_rank_desc_in_elig=629/2901 signal_close=28.5400 entry_close=28.7300 entry_day_R=0.0067 entry_luS=False seeds_with_this_entry=23/30
+SIGNAL1240 entry=2026-09-10 signal=2026-09-09 gate_above=True n_elig=2909 n_maskA=4 n_maskA_eps=3 target_in_elig=True target_in_maskA=True target_in_maskA_eps=True epsTTM=0.965550 fin_pubDate=2026-08-28 fin_statDate=2026-06-30 eps_fin_latest=0.965550 eps_rank_desc_in_maskA_eps=1/3 eps_rank_pct=0.3333 r20=0.0877 r20_rank_desc_in_maskA_eps=2/3 r20_rank_desc_in_elig=511/2909 signal_close=29.6400 entry_close=30.2800 entry_day_R=0.0216 entry_luS=False seeds_with_this_entry=6/30
+CSV1240 wrote sh605058_per_seed.csv rows=30 sh605058_paths.csv rows=36 sh605058_signal_pool.csv rows=3 sh605058_distributions.csv rows=19
+TRIALS1240 trials=1; descriptive single-ticket anatomy only, 0 new parameters, 0 search, no rule/filter/weight change; eps filter frozen 1132, engine 981 via 1235, panel 942 ext; hist ~15000 param sets selection bias not removed
+NOTE1240 closed trades only by entry month 2026-09; 30 seeds draw from same candidate pool and overlap, cross-seed entry frequencies/contrib levels are not independent samples and entcap mixes equity scale with ticket return (gross_r/entcap reported separately); share_net denominator net_sum<=0 in some seeds so share_net is split by sign and not a bounded share there; ex-ticket pos/net/HHI is arithmetic remainder of the same realised trades, not a re-run without the ticket (slots would refill, unverified); path prices are panel OHLC/Cf as stored, adjustment/dividend basis unverified, V/AMT units as stored unverified; fin PIT pubDate<=t-1 same-day timing unverified; 2026-12-09..11 isST placeholder/amount NaN unverified; delisted final-crash and slippage beyond fixed cost unverified. Descriptive only, no filter, paper only, no orders.
+DONE1240
