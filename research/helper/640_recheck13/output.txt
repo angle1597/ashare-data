@@ -1,0 +1,68 @@
+CHECK_TIME_CST 2026-12-12 11:32:50
+PANEL cache_full5_v2.npz 2020-09-28..2026-12-08 ndays=1500 size=83061558 dec09_11_present=[]
+PANEL cache_full5.npz 2020-09-28..2026-12-08 ndays=1500 size=83061558 dec09_11_present=[]
+PANEL cache_full5_9y.npz 2018-01-02..2026-12-08 ndays=2167 size=122883988 dec09_11_present=[]
+PANEL cache_full5_stfiltered.npz 2020-09-28..2026-12-08 ndays=1500 size=193544808 dec09_11_present=[]
+DAILY_BS col=date min=2018-01-02 max=2026-12-09 rows=6648798 size=194997967
+ANN_RAW_2026_MONTHS ['202601', '202602', '202603', '202604', '202605', '202606', '202607', '202608', '202609', '202610', '202611'] dec_file []
+ANN_CLASSIFIED_2026 /home/hatch/workspace/goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/classified/ann_classified_2026.parquet rows 6127 {'announce_date': '2026-01-01..2026-11-30', 'disclose_ts': '2025-12-31 15:33:45..2026-11-30 22:00:01', 'signal_date': '2026-01-05..2026-12-01'}
+ANN_CLASSIFIED_2026 /home/hatch/workspace/goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/pkg/classified/ann_classified_2026.parquet rows 6127 {'announce_date': '2026-01-01..2026-11-30', 'disclose_ts': '2025-12-31 15:33:45..2026-11-30 22:00:01', 'signal_date': '2026-01-05..2026-12-01'}
+LOCAL_CLONE_DEC_FILES_NOT_PANEL ['hist_002197_20261208_20261210_sina.json', 'zt_pool_20261210.parquet', 'zt_pool_dtgc_20261210.parquet']
+DATA3Y file=ashare_mainboard_daily_20231212_20261211.csv.gz size=87988796 total_rows=2313238 range=2023-12-12..2026-12-11
+DATA3Y 2026-12-09 rows=3192 blank_amount=3192 blank_isST=3192 blank_turnover=3192 blank_close=0 blank_volume=0 sources={'sina_kline': 3192}
+DATA3Y 2026-12-10 rows=3192 blank_amount=3192 blank_isST=3192 blank_turnover=3192 blank_close=0 blank_volume=0 sources={'sina_kline': 3192}
+DATA3Y 2026-12-11 rows=3191 blank_amount=3191 blank_isST=3191 blank_turnover=3191 blank_close=0 blank_volume=0 sources={'sina_kline': 3191}
+DATA3Y price_rows_1210_1211_present=True amount_isST_turnover_complete=False
+DATA3Y_VERDICT PARTIAL_PRICE_ONLY 价格行在但amount/isST/turnover空白, 冷门(成交额最低20%)新信号与点时ST过滤不可构造, 不算549全落地
+REPO research/data status=200 entries=18 names=['README.md', 'cache_bk_members.pkl', 'cache_bkflow_hist.pkl', 'cache_cyq5.npz', 'cache_events5.pkl', 'cache_fin_bs.parquet', 'cache_float.pkl', 'cache_full5.npz.part00', 'cache_full5.npz.part01', 'cache_full5.npz.part02', 'cache_full5.npz.part03', 'cache_full5.npz.part04', 'cache_gdhs_res.pkl', 'cache_inst_res.pkl', 'cache_pre_top.pkl.part00', 'cache_pre_top.pkl.part01', 'r18w_dragon_sentiment.npz', 'v2']
+REPO research/data dec_shard_present=False dec_names=[]
+REPO research/data/v2 status=200 entries=13 names=['MANIFEST.json', 'README.md', 'bs_aligned_9y.npz.part00', 'bs_aligned_v2.npz.part00', 'cache_full5_9y.npz.part00a', 'cache_full5_9y.npz.part00b', 'cache_full5_9y.npz.part01a', 'cache_full5_9y.npz.part01b', 'cache_full5_9y.npz.part02', 'cache_full5_v2.npz.part00a', 'cache_full5_v2.npz.part00b', 'cache_full5_v2.npz.part01', 'turn_aligned_v2.npz.part00']
+REPO research/data/v2 dec_shard_present=False dec_names=[]
+REPO cache_full5_v2.npz parts total=83061558 local=83061558 equal=True
+REPO cache_full5_9y.npz parts total=122883988 local=122883988 equal=True
+VERDICT NOT_LANDED_FULL 549口径未全落地(面板/daily_bs/公告/仓内无12-10/11全字段日线与12月公告); data3y_price_only=True, 不重跑冷门+R2不凑数
+PROBE_DONE
+TRIM640 data not landed -> independent spot-check of 638 (delete best 1/3/5 cold events)
+MANIFEST /home/hatch/workspace/18w-work/data/cache_full5_9y.npz sha256=840f6d2f053aa328fdd2838d7b8adc2e88f3dc45d116a59dc11b21c7c79f0942 bytes=122883988
+MANIFEST /home/hatch/workspace/18w-work/bs_aligned_9y.npz sha256=e4eeb1bd576f029e14f7da06f435e61f722bcea1661bfea59ca7978706018fdb bytes=40545077
+PANEL9Y T=2167 N=3446 2018-01-02..2026-12-08 main=3446/3446
+REPRO640 gate_open_cold_events=7923 (626/639 ref 7923)
+TRIM640 cost=0.25% all n=7923 mean=+0.354% median=+0.020% win=50.1% event_t=+3.204 sum=+2807.0pp
+TRIM640 cost=0.25% delete_best1 n=7922 mean=+0.336% median=+0.020% win=50.1% event_t=+3.083 sum=+2664.9pp
+TRIM640 cost=0.25% delete_best3 n=7920 mean=+0.305% median=+0.020% win=50.1% event_t=+2.852 sum=+2412.1pp
+TRIM640 cost=0.25% delete_best5 n=7918 mean=+0.277% median=+0.019% win=50.1% event_t=+2.635 sum=+2190.1pp
+TRIM640 cost=0.50% all n=7923 mean=+0.104% median=-0.230% win=48.6% event_t=+0.943 sum=+826.2pp
+TRIM640 cost=0.50% delete_best1 n=7922 mean=+0.086% median=-0.230% win=48.6% event_t=+0.792 sum=+684.4pp
+TRIM640 cost=0.50% delete_best3 n=7920 mean=+0.055% median=-0.230% win=48.5% event_t=+0.511 sum=+432.1pp
+TRIM640 cost=0.50% delete_best5 n=7918 mean=+0.027% median=-0.231% win=48.5% event_t=+0.253 sum=+210.6pp
+TRIM640 cost=1.00% all n=7923 mean=-0.396% median=-0.730% win=44.9% event_t=-3.579 sum=-3135.3pp
+TRIM640 cost=1.00% delete_best1 n=7922 mean=-0.414% median=-0.730% win=44.9% event_t=-3.790 sum=-3276.6pp
+TRIM640 cost=1.00% delete_best3 n=7920 mean=-0.445% median=-0.730% win=44.9% event_t=-4.171 sum=-3527.9pp
+TRIM640 cost=1.00% delete_best5 n=7918 mean=-0.473% median=-0.731% win=44.8% event_t=-4.510 sum=-3748.4pp
+CONTRIB640 cost=0.50% sum_all=+826.2pp best1_share_of_sum=17.16% best3_share=47.70% best5_share=74.51% best5_values_pct=[141.77, 130.97, 121.32, 118.86, 102.66]
+BEST640 entry=2024-03-19 sym=sh605180 exit=2024-04-02 net@0.5%=+141.77%
+BEST640 entry=2025-02-28 sym=sz002105 exit=2025-03-14 net@0.5%=+130.97%
+BEST640 entry=2025-03-03 sym=sz002105 exit=2025-03-17 net@0.5%=+121.32%
+BEST640 entry=2024-03-18 sym=sh605180 exit=2024-04-01 net@0.5%=+118.86%
+BEST640 entry=2024-03-15 sym=sh605180 exit=2024-03-29 net@0.5%=+102.66%
+WORST640 entry=2024-04-03 sym=sh603188 exit=2024-04-19 net@0.5%=-31.27%
+WORST640 entry=2020-01-10 sym=sh603389 exit=2020-02-04 net@0.5%=-30.79%
+WORST640 entry=2024-04-03 sym=sz000679 exit=2024-04-19 net@0.5%=-30.61%
+WORST640 entry=2020-01-13 sym=sh603389 exit=2020-02-04 net@0.5%=-30.57%
+WORST640 entry=2024-04-01 sym=sh600421 exit=2024-04-17 net@0.5%=-30.19%
+YEAR640 2018 cost=0.50% n=210 mean=-1.571% event_t=-2.861 after_delete_global_best5 n=210 mean=-1.571% event_t=-2.861
+YEAR640 2019 cost=0.50% n=847 mean=-0.019% event_t=-0.066 after_delete_global_best5 n=847 mean=-0.019% event_t=-0.066
+YEAR640 2020 cost=0.50% n=737 mean=-1.808% event_t=-5.673 after_delete_global_best5 n=737 mean=-1.808% event_t=-5.673
+YEAR640 2021 cost=0.50% n=886 mean=+1.101% event_t=+4.617 after_delete_global_best5 n=886 mean=+1.101% event_t=+4.617
+YEAR640 2022 cost=0.50% n=1048 mean=+1.571% event_t=+6.758 after_delete_global_best5 n=1048 mean=+1.571% event_t=+6.758
+YEAR640 2023 cost=0.50% n=721 mean=+0.982% event_t=+3.717 after_delete_global_best5 n=721 mean=+0.982% event_t=+3.717
+YEAR640 2024 cost=0.50% n=1653 mean=-2.350% event_t=-7.140 after_delete_global_best5 n=1650 mean=-2.574% event_t=-8.507
+YEAR640 2025 cost=0.50% n=1154 mean=+1.973% event_t=+6.685 after_delete_global_best5 n=1152 mean=+1.757% event_t=+6.943
+YEAR640 2026 cost=0.50% n=667 mean=+1.172% event_t=+2.982 after_delete_global_best5 n=667 mean=+1.172% event_t=+2.982
+SEG640 2021-2023 cost=0.50% n=2655 mean=+1.254% event_t=+8.888 after_delete_best5 mean=+1.254% event_t=+8.888
+SEG640 2024-2026 cost=0.50% n=3474 mean=-0.238% event_t=-1.174 after_delete_best5 mean=-0.415% event_t=-2.230
+
+TRIALS 1 landing probe (620 caliber, 0 rerun if not landed) + 1 trim spot-check (638) x 3 costs x delete-best 1/3/5; 0 new filters, 0 parameter scan
+NOTE event_t treats overlapping 10d events as independent (overstates significance; weekly/portfolio t in 626/639 is the stricter caliber); trim is descriptive robustness, not a selection rule; extra slippage/impact and survivorship/delisted unverified. Paper only.
+Elapsed 7s
+DONE
