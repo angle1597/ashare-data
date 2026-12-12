@@ -776,11 +776,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 614. 冷门删前5周后逐年t：608删前5周2025保留、其余塌，逐年删后t与周数全表，判主体显著性逐年诚实边界，只描述。交付 research/helper/614_cold_ex_top5week_t/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 11:04 删前5周后0/9年t≥1.96（2025最厚t+1.791仍未过、2021/2022塌至+0.328/+0.713、2023/2026翻负），只描述无过线（614_cold_ex_top5week_t）。
 615. 549数据落地复查十一：12-10/11日线或12月公告落地则真复跑，未落地更新缺失证据（与549合并判定）。交付 research/helper/615_data_landed_recheck11/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 11:04 数据未全落地与610逐项零变化（面板止12-08、daily_bs止12-09、公告止11-30、data-3y仅价格PARTIAL），新增可回测0天与549合并判定（615_data_landed_recheck11）。
 ### X 节（自续写 2026-12-12 11:04，611–615 已交、无过线，按最接近达标优先续写 616–620；不扫新参数、不做索引/汇总空转）
-616. W4 07-28两笔个案描述：611极端两笔入场前后路径/量价（事前可得字段单列），判极端是续跌还是跳空，只描述不立过滤。交付 research/helper/616_w4_0728_cases/（report.md含P2固定表+run.py+output.txt）。
-617. 冷门2025宽主体月份构成：612的2025正月9/12逐月日等权均值/周数，判宽主体是逐月均匀还是少数月，只描述。交付 research/helper/617_cold_2025_months/（report.md含P2固定表+run.py+output.txt）。
-618. W4门关主体负月{6,7,9,12}逐年：613负主体月按年笔数/均值，判负月是逐年同号还是2026主导，只描述不加门。交付 research/helper/618_w4_negmonths_yearly/（report.md含P2固定表+run.py+output.txt）。
-619. 冷门两段删前5周池化边界：614两段删后t+0.347/-1.920的周数/均值/保留率全表，判早段主体是否仍为正，只描述。交付 research/helper/619_cold_eras_ex_top5/（report.md含P2固定表+run.py+output.txt）。
-620. 549数据落地复查十二：12-10/11日线或12月公告落地则真复跑，未落地更新缺失证据（与549合并判定）。交付 research/helper/620_data_landed_recheck12/（report.md含P2固定表+run.py+output.txt）。
+616. W4 07-28两笔个案描述：611极端两笔入场前后路径/量价（事前可得字段单列），判极端是续跌还是跳空，只描述不立过滤。交付 research/helper/616_w4_0728_cases/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 11:10 两笔极端均入场后盘中续跌非跳空（入场日盘中-6.50%/-7.20%收最低、次日隔夜仅-1.71%/-0.56%盘中再跌），只描述不立过滤无过线（616_w4_0728_cases）。
+617. 冷门2025宽主体月份构成：612的2025正月9/12逐月日等权均值/周数，判宽主体是逐月均匀还是少数月，只描述。交付 research/helper/617_cold_2025_months/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 11:10 2025宽主体符号逐月均匀（正月9/12）但贡献靠少数月（前3月占日等权和68.9%、删后均值+2.430%→+1.135%仍正），只描述无过线（617_cold_2025_months）。
+618. W4门关主体负月{6,7,9,12}逐年：613负主体月按年笔数/均值，判负月是逐年同号还是2026主导，只描述不加门。交付 research/helper/618_w4_negmonths_yearly/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 11:10 负月整体2026主导非逐年同号（47笔净和90.87%来自2026，6/7月去2026转正，仅9月多年同号负），只描述不加门无过线（618_w4_negmonths_yearly）。
+619. 冷门两段删前5周池化边界：614两段删后t+0.347/-1.920的周数/均值/保留率全表，判早段主体是否仍为正，只描述。交付 research/helper/619_cold_eras_ex_top5/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 11:10 早段删前5周后主体只剩名义正（事件均值+0.111%/t+0.347，日等权/中位/正周全负，1%成本翻负），晚段t-1.920，只描述无过线（619_cold_eras_ex_top5）。
+620. 549数据落地复查十二：12-10/11日线或12月公告落地则真复跑，未落地更新缺失证据（与549合并判定）。交付 research/helper/620_data_landed_recheck12/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 11:10 数据未全落地与615逐项零变化（面板止12-08、daily_bs止12-09、公告止11-30、data-3y仅价格PARTIAL），新增可回测0天与549合并判定（620_data_landed_recheck12）。
 621. 冷门池滚动样本外：按年滚动：前N年定参数/规则，下一年纯样本外，输出逐年样本外周t、终值，不许事后挑年。交付 research/helper/621_cold_oos/（report.md含P2固定表+run.py+output.txt）。
 622. 冷门池参数邻域：门槛、持有天数、价格下限各±邻域网格，热力表看是否孤峰。交付 research/helper/622_cold_nbhd/（report.md含P2固定表+run.py+output.txt）。
 623. 冷门池滑点压测：买入加0.3/0.5/1%滑点、涨停附近成交加惩罚，看终值与t。交付 research/helper/623_cold_slip/（report.md含P2固定表+run.py+output.txt）。
