@@ -1637,10 +1637,10 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1274. 冷门池 财报亏损过滤有无对比。交付 research/helper/1274_*/ 含report.md(固定表头)、run.py、output.txt。 ✅ 2026-12-13 03:51 eps/np/年报亏损过滤终值1.9868/2.1316/2.1303回撤全改善但配对周差t≤0.23样本内多格,无过线不改冻结(1274_cold-loss-filter)。
 1275. 冷门池 价格<3元边界与5元边界对比。交付 research/helper/1275_*/ 含report.md(固定表头)、run.py、output.txt。 ✅ 2026-12-13 03:51 无下限1.2249(0/30胜锚,<3元锁槽轮动腰斩),≥4为2.0597配对≈锚,≥5为2.2927事后最大不选参无过线(1275_cold-price-boundary)。
 1276. 冷门池 次日开盘涨停买不进比例统计。交付 research/helper/1276_*/ 含report.md(固定表头)、run.py、output.txt。 ✅ 2026-12-13 03:51 次日开盘涨停候选0.4744%/抽中中位3笔,远小于收盘封板剔除2.2535%,非系统性问题无过线(1276_cold-nextopen-limitup)。
-1277. 冷门池 周内星期几入场差异。交付 research/helper/1277_*/ 含report.md(固定表头)、run.py、output.txt。
-1278. 冷门池 滚动样本外:2年训练1年测试逐年。交付 research/helper/1278_*/ 含report.md(固定表头)、run.py、output.txt。
-1279. 冷门池 与大盘涨跌(沪深300 20日)条件分段。交付 research/helper/1279_*/ 含report.md(固定表头)、run.py、output.txt。
-1280. 冷门池 连续亏损后停手规则有效性。交付 research/helper/1280_*/ 含report.md(固定表头)、run.py、output.txt。
-1281. 冷门池 行业集中度上限(单行业≤30%)影响。交付 research/helper/1281_*/ 含report.md(固定表头)、run.py、output.txt。
+1277. 冷门池 周内星期几入场差异。交付 research/helper/1277_*/ 含report.md(固定表头)、run.py、output.txt。 ✅ 2026-12-13 03:57 周五毛均值0.0204最高靠右尾且分段反转(21-23最差→24-26最好),事后图案不立过滤无过线(1277_cold-weekday-entry)。
+1278. 冷门池 滚动样本外:2年训练1年测试逐年。交付 research/helper/1278_*/ 含report.md(固定表头)、run.py、output.txt。 ✅ 2026-12-13 03:57 2年训练1年测试4折测试因子全>1拼接1.8659,但零拟合伪样本外,2026衰减0.7917无过线(1278_cold-rolling-2y1y)。
+1279. 冷门池 与大盘涨跌(沪深300 20日)条件分段。交付 research/helper/1279_*/ 含report.md(固定表头)、run.py、output.txt。 ✅ 2026-12-13 03:57 沪深300本地缺失用等权20日代理降级,高段贡献0.8273但非单调且与门纠缠,真指数未核实无过线(1279_cold-hs300-regime)。
+1280. 冷门池 连续亏损后停手规则有效性。交付 research/helper/1280_*/ 含report.md(固定表头)、run.py、output.txt。 ✅ 2026-12-13 03:57 连亏5笔停10日终值2.4721名义过2但p10<2回撤更深配对周差t0.63,回撤停手1.8761,不选参无过线(1280_cold-loss-streak-stop)。
+1281. 冷门池 行业集中度上限(单行业≤30%)影响。交付 research/helper/1281_*/ 含report.md(固定表头)、run.py、output.txt。 ✅ 2026-12-13 03:57 行业映射覆盖仅0.3496<90%降级,≤30%上限基本不绑定(30种子仅跳过3候选),2.0893为重排噪声无过线(1281_cold-industry-cap)。
 1282. 1254/1255/1252 描述性发现合并为可检验假设清单,每条给预注册检验。交付 research/helper/1282_*/ 含report.md(固定表头)、run.py、output.txt。
 1283. 全部已完成项 trials总数登记与多重检验校正(Bonferroni/BH)汇总。交付 research/helper/1283_*/ 含report.md(固定表头)、run.py、output.txt。
