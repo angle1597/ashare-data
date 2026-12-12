@@ -1,0 +1,132 @@
+pulled 2026-12-13 02:37-02:38 CST repo=angle1597/ashare-data method=gh_pat.py get-file (read-only, no dispatch, no push)
+  crawl/common.py status=200 blob=567d2bd600fde9917efecb575691056c38f1cdb4 snapshot=head_common.py lines=109 sha256=3a03de8544ee34622772bb5e5959965ec356099b580f872cee67eaac4db70830
+  crawl/auction.py status=200 blob=bae85087ccc7dccc6057d9e3e1595472f4720fd1 snapshot=head_auction.py lines=97 sha256=783ac71581e52e50fe635b9ebba67d4fb698173bfa9a80ebfb6886943d883281
+  .github/workflows/crawl-auction.yml status=200 blob=79f58e6e6cdad8a2d73d44ee1f47d0f2ae35c80f snapshot=head_wf_crawl-auction.yml lines=24 sha256=156426b5b001152b3f95b21efbdb11f8a378557074dd8ee5551519ae3a0ce382
+  .github/workflows/auction-0930.yml status=200 blob=d49530453a9301b7b3bb9e757d19c02f8bebf9c9 snapshot=head_wf_auction-0930.yml lines=35 sha256=cf3d8252622034a3fac93bb4b522120fa313bdf38a22bf0d900123ae0ac52fff
+
+== 1. 基线未漂移 ==
+  [OK] crawl/auction.py HEAD 与 1238 基线逐字节一致 (blob bae85087)
+
+== 2. common.py AST: 定义与签名 ==
+  assigns: {'CN': 'dt.timezone(dt.timedelta(hours=8))', 'MAIN': '("600", "601", "603", "605", "000", "001", "002", "003")', 'DATA': '"data"', 'ON_GH': 'bool(os.environ.get("GITHUB_ACTIONS"))'}
+  def is_main(code)  line 12
+  def today_cn()  line 16
+  def target_date()  line 20
+  def is_trading(d)  line 25
+  def exit_if_not_trading(d)  line 45
+  def gh(*args, check=False)  line 53
+  def fetch_asset(tag, name)  line 57
+  def publish(tag, files, note='auto data')  line 65
+  def upsert(tag, name, df, keys)  line 83
+  def retry(fn, n=4, wait=2)  line 103
+  [OK] DATA = "data" (相对路径 str) :: "data"
+  [OK] ON_GH = bool(os.environ.get("GITHUB_ACTIONS")) :: bool(os.environ.get("GITHUB_ACTIONS"))
+  [OK] 无 __all__: from common import * 导出全部非下划线名
+  [OK] 签名 is_main(code) :: got (code)
+  [OK] 签名 today_cn() :: got ()
+  [OK] 签名 target_date() :: got ()
+  [OK] 签名 is_trading(d) :: got (d)
+  [OK] 签名 exit_if_not_trading(d) :: got (d)
+  [OK] 签名 gh(*args, check=False) :: got (*args, check=False)
+  [OK] 签名 fetch_asset(tag, name) :: got (tag, name)
+  [OK] 签名 publish(tag, files, note='auto data') :: got (tag, files, note='auto data')
+  [OK] 签名 upsert(tag, name, df, keys) :: got (tag, name, df, keys)
+  [OK] 签名 retry(fn, n=4, wait=2) :: got (fn, n=4, wait=2)
+  [OK] import 时 makedirs(DATA): 草案 join(DATA,name) 目录必存在
+
+== 3. 草案+HEAD 依赖的 common 符号逐项存在 ==
+  [OK] 草案新增代码引用 DATA
+  [OK] common 定义 DATA
+  [OK] 草案新增代码引用 ON_GH
+  [OK] common 定义 ON_GH
+  [OK] 草案新增代码引用 gh
+  [OK] common 定义 gh
+  [OK] 草案新增代码引用 today_cn
+  [OK] common 定义 today_cn
+  [OK] 草案新增代码引用 target_date
+  [OK] common 定义 target_date
+  [OK] HEAD auction.py 调用 is_main()
+  [OK] common 定义 is_main()
+  [OK] HEAD auction.py 调用 retry()
+  [OK] common 定义 retry()
+  [OK] HEAD auction.py 调用 upsert()
+  [OK] common 定义 upsert()
+  [OK] HEAD auction.py 调用 publish()
+  [OK] common 定义 publish()
+  [OK] HEAD auction.py 调用 today_cn()
+  [OK] common 定义 today_cn()
+
+== 4. import * 实测 + gh 调用形状 (mock subprocess, 不真跑 gh) ==
+  [OK] import * 可见 DATA :: str
+  [OK] import * 可见 ON_GH :: bool
+  [OK] import * 可见 gh :: function
+  [OK] import * 可见 today_cn :: function
+  [OK] import * 可见 target_date :: function
+  [OK] import * 可见 is_main :: function
+  [OK] import * 可见 retry :: function
+  [OK] import * 可见 upsert :: function
+  [OK] import * 可见 publish :: function
+  [OK] DATA=='data' 且 import 建目录 :: cwd=/tmp/tmpumtno99z
+  [OK] 本地 (无 GITHUB_ACTIONS) ON_GH is False :: False
+  gh argv=['gh', 'release', 'download', 'auction', '-p', 'auc_202612.parquet', '-D', 'data', '--clobber'] kw={'capture_output': True, 'text': True, 'check': False} -> rc=1 stdout='out403' stderr='err429'
+  [OK] gh(*args) 透传 argv 与草案参数逐项一致
+  [OK] gh 默认 check=False+capture_output+text: 非零不抛, 草案可读 returncode/stderr/stdout :: {'capture_output': True, 'text': True, 'check': False}
+  [OK] 草案 err 拼接 ((r.stderr or '')+(r.stdout or '')) 可用且含 403/429 字面
+  [OK] inspect gh 签名 :: (*args, check=False)
+  [OK] today_cn() -> date (无参)
+  [OK] target_date() DATE='20261211' :: 2026-12-11
+  [OK] target_date() DATE='2026-12-11' :: 2026-12-11
+  [OK] target_date() DATE='' :: 2026-12-13
+  [OK] target_date() DATE 畸形响亮 ValueError (不静默) :: time data '2026/12/11' does not match format '%Y%m%d'
+  [OK] is_main 主板口径未变 (600/000 入, 300/688 出)
+  [OK] GITHUB_ACTIONS=true 时 ON_GH=True, DATA=data :: True data
+
+== 5. 调用形状与 common 既有用法对照 ==
+  [OK] 草案 gh 下载调用文本存在
+  [OK] common.fetch_asset 同形状调用 (仅 tag/TAG 变量名差): 草案与既有用法一致
+  [OK] 草案与 common 同为 os.path.join(DATA, name)
+  [OK] HEAD upsert(tag,name,df,keys) 4 参 = common 签名
+  [OK] HEAD publish(tag,files,note) 3 参 = common 签名
+  [OK] exit_if_not_trading 仍在 common (草案删调用不破 common, 其他脚本不受影响)
+
+== 6. schedule LIMIT/CODES_SHARD (crawl-auction.yml HEAD) ==
+  [OK] schedule 北京 9:30 周一至周五 :: - cron: "30 1 * * 1-5"
+  [OK] schedule 北京 16:30 周一至周五 :: - cron: "30 8 * * 1-5"
+  [OK] job env DATE=inputs.date :: DATE: "${{ inputs.date }}"
+  [OK] job env FORCE=inputs.force :: FORCE: "${{ inputs.force }}"
+  [OK] job env LIMIT=inputs.limit :: LIMIT: "${{ inputs.limit }}"
+  [OK] cwd=crawl 后跑 auction.py (DATA=crawl/data, 草案/common 同进程同目录) :: cd crawl && python auction.py
+  [OK] timeout 120 分钟 :: timeout-minutes: 120
+  [OK] workflow 未设 CODES_SHARD (草案/HEAD 默认值路径)
+  [OK] workflow 未设 START (草案/HEAD 默认值路径)
+  [OK] workflow 未设 END: (草案/HEAD 默认值路径)
+  [OK] workflow 未设 SERIES (草案/HEAD 默认值路径)
+  [OK] workflow 未设 OUT_PREFIX (草案/HEAD 默认值路径)
+  [OK] workflow 未设 MARKET (草案/HEAD 默认值路径)
+  [OK] workflow 未设 NCLI (草案/HEAD 默认值路径)
+  [OK] 草案 DATE 分支条件: 空串为假 -> schedule 路径
+  [OK] 草案 schedule 拦截条件: LIMIT/CODES_SHARD 非空才 LOUD_FAIL_PARTIAL
+  matrix schedule 9:30/16:30 (inputs 空 -> DATE/FORCE/LIMIT 全空串): env={'DATE': '', 'FORCE': '', 'LIMIT': ''} -> schedule缺口回补
+  [OK] 分支矩阵: schedule 9:30/16:30 (inputs 空 -> DATE/FORCE/LIMIT 全空串) :: schedule缺口回补
+  matrix dispatch 只填 limit 不填 date (HEAD 旧行为=今天限量跑): env={'DATE': '', 'FORCE': '0', 'LIMIT': '50'} -> LOUD_FAIL_PARTIAL
+  [OK] 分支矩阵: dispatch 只填 limit 不填 date (HEAD 旧行为=今天限量跑) :: LOUD_FAIL_PARTIAL
+  matrix dispatch date+limit (测试正道): env={'DATE': '20261211', 'FORCE': '0', 'LIMIT': '50'} -> DATE手动单日
+  [OK] 分支矩阵: dispatch date+limit (测试正道) :: DATE手动单日
+  matrix dispatch 只填 date: env={'DATE': '20261211', 'FORCE': '0', 'LIMIT': ''} -> DATE手动单日
+  [OK] 分支矩阵: dispatch 只填 date :: DATE手动单日
+  matrix dispatch force=1 不填 date (FORCE 在 schedule 路径被忽略): env={'DATE': '', 'FORCE': '1', 'LIMIT': ''} -> schedule缺口回补
+  [OK] 分支矩阵: dispatch force=1 不填 date (FORCE 在 schedule 路径被忽略) :: schedule缺口回补
+  matrix dispatch 全空 (=schedule 同路): env={'DATE': '', 'FORCE': '0', 'LIMIT': ''} -> schedule缺口回补
+  [OK] 分支矩阵: dispatch 全空 (=schedule 同路) :: schedule缺口回补
+  [OK] auction-0930.yml 不跑 crawl/auction.py 且无 LIMIT/CODES_SHARD (不受草案影响)
+
+== 7. 残余风险 (WARN, 非签名不兼容) ==
+  [WARN] publish 上传失败重试 3 次 (sleep 5/10/15s), 不分 403/429 :: 与 403/429 停纪律冲突, common 既有行为, 草案未改; 落地时是否顺带改由父级定
+  [WARN] fetch_asset 忽略 gh 下载 returncode (含 403/429/资产不存在一律按本地有无) :: upsert 经此合并: auc 已被草案 _asset_dates 预下载到本地故基底在; aucseries 未预下载, 下载失败且本地无文件时会以新批覆盖 Release 旧资产 (common 既有风险, 非草案引入)
+  [WARN] ON_GH=bool(env): GITHUB_ACTIONS='false' 非空串也为 True :: GH 官方恒设 'true', 实际无碍; 仅本地误设该变量时草案会走 gh 下载路径
+  [WARN] 草案多次调用 today_cn() (新增代码 2 处), common 无缓存 :: 跨午夜瞬间 missing_hist 判定可能把当日 pending 误判历史日 -> LOUD_FAIL_EMPTY 响亮失败 (不静默, 下跑自愈)
+  [WARN] gh CLI 本体在 ubuntu-latest 是否预装未在本项实测 :: 既有 fetch_asset/publish 已依赖 gh, 非草案新增依赖; 未核实
+  [WARN] schedule 时 inputs 上下文为空串为 GitHub Actions 平台语义, 本项未 dispatch 实测 :: 按文档语义 + env 模板推断; 未核实 (不 dispatch 是本项约束)
+
+CHECKS=86 FAILS=0 WARNS=6 trials=0
+VERDICT: COMPATIBLE (签名/调用形状/schedule 环境均兼容, 残余 WARN 见上)
