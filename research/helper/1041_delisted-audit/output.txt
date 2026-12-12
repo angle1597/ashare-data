@@ -1,0 +1,86 @@
+PANEL 2020-09-28..2026-12-11 T=1503 N=3446 main=3446
+MANIFEST /home/hatch/workspace/helper942/cache_full5_v3_ext.npz sha256=42f20d6ab600ddc727972be4ec1a950a2ada6ac9b2de0148910b218a4196cc56 bytes=83205738
+MANIFEST /home/hatch/workspace/helper942/bs_aligned_v3_ext.npz sha256=93c60b5e23af748b9a28993e33fc02a980aef7eab69920d1b88ebe508f26b809 bytes=20746604
+WINDOW 2021-01-04..2026-12-11 ndays=1440 panel=2020-09-28..2026-12-11 T=1503 N=3446 main=3446
+CONV1041 suspected=main & >=1 traded day (finite C & V>0) & last traded <2026-12-11 & none after; cannot separate delisting/long-suspension/merger/code-change offline, external truth UNVERIFIED, gap tiers reported; sample10=default_rng(1041) choice without replacement from suspected in symbol order, draw order kept; r20/r60 over traded days (close vs 20/60 traded days earlier); limit-down-style: ret<=-0.095 or (isST & ret<=-0.045), counted with close<=low*1.001; V unit derived amt/(C*V)~100 => V in lots(100sh), reported wan-lots; EW scenario multiplier=prod(1-(1-rho)/Ntraded(last day)), rho=recovery fraction of last price, scenario not estimate; trials=1
+VUNIT amt/(C*V) median=100.12 p10=98.98 p90=119.83 n=4723006
+COUNT1041 universe=3446 main=3446 traded_final_day=3191 never_traded=77 never_but_finiteC=2 suspected=178 suspected_in_window_last>=2021-01-04=177
+NEVER1041 sh600485 finiteC 2020-09-28..2021-06-01 n=161 C=1.39..1.39 Vfinite=160 Vpos=0 isSTdays=160
+NEVER1041 sh600677 finiteC 2020-09-28..2021-03-18 n=112 C=3.01..3.01 Vfinite=111 Vpos=0 isSTdays=111
+BYYEAR1041 2020=1 2021=18 2022=34 2023=37 2024=43 2025=24 2026=21
+GAP1041 gap1-59 n=6
+GAP1041 gap60-249 n=16
+GAP1041 gap>=250 n=156
+GAPQ1041 gap_trading_days p0=1.0000 p10=167.5000 p25=487.2500 p50=715.5000 p75=1083.7500 p90=1225.7000 p100=1451.0000
+LASTPX1041 p0=0.1400 p10=0.2500 p25=0.3625 p50=0.4300 p75=0.7375 p90=1.9360 p100=18.8500 lt1=149 1to3=14 ge3=15 isST_last=70 nonST_last=108 ge3_nonST=13
+TAIL1041 frozen_finiteC_after_last n=70 of_suspected=178 tail_len_q p0=9.0000 p10=16.9000 p25=20.0000 p50=28.5000 p75=37.0000 p90=42.0000 p100=57.0000 tail_and_isSTlast=70 tail_and_nonST=0 isSTlast_no_tail=0
+POP1041 lastret n=178 p0=-0.1176 p10=-0.0674 p25=-0.0513 p50=-0.0438 p75=0.0089 p90=0.0788 p100=0.1154 mean=-0.0167
+POP1041 r20traded n=178 p0=-0.9089 p10=-0.6337 p25=-0.5900 p50=-0.3591 p75=-0.0545 p90=0.1242 p100=0.4603 mean=-0.3129
+POP1041 r60traded n=169 p0=-0.9381 p10=-0.8349 p25=-0.7432 p50=-0.5806 p75=-0.3958 p90=-0.0333 p100=0.8868 mean=-0.5185 share_r60<=-0.5=0.6154
+POP1041 vol20med/prior60med n=167 p0=0.0064 p10=0.0768 p25=0.4495 p50=1.1913 p75=2.1631 p90=3.1691 p100=14.3644
+POP1041 span_last20traded_calendardays n=178 p0=20.0000 p10=20.0000 p25=20.0000 p50=21.0000 p75=41.0000 p90=49.0000 p100=65.0000
+POP1041 limitdown_days_last20 p0=0.0000 p10=0.0000 p25=3.0000 p50=6.0000 p75=12.0000 p90=15.0000 p100=17.0000 share_lastday_limitdownstyle=0.3539 n_lastday_ld=63
+POP1041 STlast n=70 lastpx_med=0.4500 lastret_med=-0.0499 r60_med=-0.7071 r60_n=70
+POP1041 nonSTlast n=108 lastpx_med=0.4200 lastret_med=0.0000 r60_med=-0.4836 r60_n=99
+BAD1041 |ret|>0.25 in last60 traded intervals 17/10401 (engine Rc clips these to 0 in P/EW)
+EW1041 term=1.3572 mdd=-0.3080 expected1005 term1.3572 mdd-0.3080
+SCEN1041 all_suspected_in_window n=177 sum1/N=0.05604 mult_rho0=0.94549 mult_rho0.5=0.97237 ew_term_rho0=1.2832 ew_term_rho0.5=1.3197
+SCEN1041 gap>=60 n=171 sum1/N=0.05416 mult_rho0=0.94727 mult_rho0.5=0.97328 ew_term_rho0=1.2857 ew_term_rho0.5=1.3209
+SCEN1041 gap>=250 n=155 sum1/N=0.04914 mult_rho0=0.95204 mult_rho0.5=0.97573 ew_term_rho0=1.2921 ew_term_rho0.5=1.3243
+SCEN1041 lastpx<3 n=162 sum1/N=0.05130 mult_rho0=0.94999 mult_rho0.5=0.97467 ew_term_rho0=1.2893 ew_term_rho0.5=1.3228
+SCEN1041 lastpx<1 n=148 sum1/N=0.04685 mult_rho0=0.95422 mult_rho0.5=0.97684 ew_term_rho0=1.2951 ew_term_rho0.5=1.3258
+SCEN1041 isST_last n=70 sum1/N=0.02205 mult_rho0=0.97819 mult_rho0.5=0.98903 ew_term_rho0=1.3276 ew_term_rho0.5=1.3423
+SCEN1041 lastpx>=3_nonST n=13 sum1/N=0.00410 mult_rho0=0.99590 mult_rho0.5=0.99795 ew_term_rho0=1.3517 ew_term_rho0.5=1.3544
+COLD1041 suspected_ever_elig_last60cal=17/178 ever_maskA_last60cal=0/178
+LEG1041 cold cost=0.500% term_med=1.9978 ntr_seed0=687
+LEG1041 w4 cost=0.500% term_med=3.4146 ntr_seed0=158
+LEG1041 panic cost=0.500% term_med=2.2082 ntr_seed0=120
+COMBO1041 eq3net cost=0.500% term_med=2.6656 expected1005 2.6656
+BASELINE1041 copied_from_1005_not_recomputed_except_0.5pct_asserted: combo_costs_0.25/0.5/1=3.3397/2.6656/1.6991 cold=2.4714/1.9978/1.3029 w4=4.8644/3.4146/1.6782 panic=2.4369/2.2082/1.8118 ew=1.3572
+FROZEN1041 cold trades_pooled=20583 trades_in_suspected=417 exits_after_last_traded=0 examples=none
+FROZEN1041 w4 trades_pooled=4740 trades_in_suspected=197 exits_after_last_traded=0 examples=none
+FROZEN1041 panic trades_pooled=120 trades_in_suspected=2 exits_after_last_traded=0 examples=none
+SAMPLE1041 seed=1041 draw_order=sz002665,sz000982,sh603157,sz000732,sz000662,sh600290,sz000806,sz000961,sh600636,sh601198
+ONE1041 #1 sz002665 first=2020-09-28 last=2024-06-27 gap_to_end=597 ntraded=905 isST_last=True lastpx=0.3700 lastret=-0.0513 r20=-0.6337 r60=-0.8318 ld_lastday=True ld_last5=3 ld_last20=15 span20=20 tail_frozen_days=42 ew_weight_at_exit=0.000315 Ntr_exit=3174 elig_last60cal=False maskA_last60cal=False cold_trades_pooled30=0 vol_last_wanlots=22.60 vol20med_wanlots=4.82 vol_prior60med_wanlots=38.13 vol_ratio=0.1265
+PATH1041 sz002665 dates20=05-30,05-31,06-03,06-04,06-05,06-06,06-07,06-11,06-12,06-13,06-14,06-17,06-18,06-19,06-20,06-21,06-24,06-25,06-26,06-27
+PATH1041 sz002665 closes20=0.96,0.91,0.86,0.82,0.78,0.74,0.70,0.67,0.64,0.61,0.58,0.55,0.52,0.49,0.47,0.45,0.43,0.41,0.39,0.37
+PATH1041 sz002665 vol_wanlots20=8.3,5.4,4.9,4.9,5.0,3.5,11.4,4.8,5.3,5.1,1.9,1.4,2.2,1.0,4.0,1.5,0.9,1.0,5.3,22.6
+ONE1041 #2 sz000982 first=2020-09-28 last=2024-06-21 gap_to_end=601 ntraded=901 isST_last=False lastpx=0.1800 lastret=-0.0526 r20=-0.7711 r60=-0.8317 ld_lastday=False ld_last5=2 ld_last20=10 span20=20 tail_frozen_days=0 ew_weight_at_exit=0.000314 Ntr_exit=3182 elig_last60cal=False maskA_last60cal=False cold_trades_pooled30=0 vol_last_wanlots=561.15 vol20med_wanlots=105.45 vol_prior60med_wanlots=85.90 vol_ratio=1.2276
+PATH1041 sz000982 dates20=05-24,05-27,05-28,05-29,05-30,05-31,06-03,06-04,06-05,06-06,06-07,06-11,06-12,06-13,06-14,06-17,06-18,06-19,06-20,06-21
+PATH1041 sz000982 closes20=0.78,0.70,0.63,0.57,0.62,0.56,0.50,0.47,0.42,0.39,0.35,0.31,0.28,0.28,0.26,0.23,0.23,0.21,0.19,0.18
+PATH1041 sz000982 vol_wanlots20=42.0,54.5,23.6,32.5,549.3,493.1,383.2,399.4,440.2,153.4,57.5,40.9,13.5,14.6,35.0,18.1,967.5,369.6,403.4,561.2
+ONE1041 #3 sh603157 first=2020-09-28 last=2022-05-17 gap_to_end=1111 ntraded=378 isST_last=False lastpx=0.5900 lastret=-0.0781 r20=-0.2719 r60=-0.4947 ld_lastday=False ld_last5=0 ld_last20=4 span20=34 tail_frozen_days=0 ew_weight_at_exit=0.000321 Ntr_exit=3115 elig_last60cal=False maskA_last60cal=False cold_trades_pooled30=0 vol_last_wanlots=9.54 vol20med_wanlots=6.29 vol_prior60med_wanlots=6.66 vol_ratio=0.9453
+PATH1041 sh603157 dates20=03-24,03-25,03-28,03-29,03-30,04-22,04-25,04-26,04-27,04-28,04-29,05-05,05-06,05-09,05-10,05-11,05-12,05-13,05-16,05-17
+PATH1041 sh603157 closes20=0.77,0.73,0.73,0.70,0.67,0.71,0.69,0.64,0.58,0.52,0.57,0.55,0.58,0.61,0.62,0.62,0.62,0.62,0.64,0.59
+PATH1041 sh603157 vol_wanlots20=6.1,8.5,8.4,6.8,7.7,31.0,11.3,11.0,8.5,6.5,5.4,3.4,3.1,2.0,2.0,2.0,2.6,3.5,4.4,9.5
+ONE1041 #4 sz000732 first=2020-09-28 last=2023-06-02 gap_to_end=855 ntraded=647 isST_last=True lastpx=0.4300 lastret=-0.0444 r20=-0.5700 r60=-0.6446 ld_lastday=False ld_last5=2 ld_last20=12 span20=20 tail_frozen_days=43 ew_weight_at_exit=0.000314 Ntr_exit=3183 elig_last60cal=False maskA_last60cal=False cold_trades_pooled30=0 vol_last_wanlots=40.73 vol20med_wanlots=7.84 vol_prior60med_wanlots=40.58 vol_ratio=0.1932
+PATH1041 sz000732 dates20=05-08,05-09,05-10,05-11,05-12,05-15,05-16,05-17,05-18,05-19,05-22,05-23,05-24,05-25,05-26,05-29,05-30,05-31,06-01,06-02
+PATH1041 sz000732 closes20=0.95,0.90,0.92,0.90,0.91,0.87,0.83,0.79,0.75,0.71,0.67,0.64,0.61,0.58,0.55,0.52,0.49,0.47,0.45,0.43
+PATH1041 sz000732 vol_wanlots20=47.0,70.2,50.5,46.5,36.8,77.2,60.8,11.5,8.0,7.6,6.7,3.5,0.6,0.3,0.7,1.2,1.3,1.7,4.2,40.7
+ONE1041 #5 sz000662 first=2020-09-28 last=2021-04-09 gap_to_end=1376 ntraded=101 isST_last=False lastpx=0.2500 lastret=0.0870 r20=0.1364 r60=-0.7184 ld_lastday=False ld_last5=0 ld_last20=0 span20=20 tail_frozen_days=0 ew_weight_at_exit=0.000328 Ntr_exit=3047 elig_last60cal=False maskA_last60cal=False cold_trades_pooled30=0 vol_last_wanlots=54.26 vol20med_wanlots=28.17 vol_prior60med_wanlots=19.50 vol_ratio=1.4443
+PATH1041 sz000662 dates20=03-12,03-15,03-16,03-17,03-18,03-19,03-22,03-23,03-24,03-25,03-26,03-29,03-30,03-31,04-01,04-02,04-06,04-07,04-08,04-09
+PATH1041 sz000662 closes20=0.20,0.21,0.23,0.23,0.23,0.23,0.23,0.22,0.21,0.21,0.22,0.22,0.21,0.21,0.21,0.23,0.23,0.23,0.23,0.25
+PATH1041 sz000662 vol_wanlots20=56.3,28.3,36.9,54.8,34.1,26.0,20.3,16.3,29.4,39.8,22.7,24.5,14.1,11.3,15.8,45.6,23.7,28.0,44.0,54.3
+ONE1041 #6 sh600290 first=2020-09-28 last=2023-12-25 gap_to_end=717 ntraded=781 isST_last=True lastpx=0.3700 lastret=-0.0513 r20=-0.6337 r60=-0.7431 ld_lastday=True ld_last5=3 ld_last20=15 span20=20 tail_frozen_days=15 ew_weight_at_exit=0.000313 Ntr_exit=3191 elig_last60cal=False maskA_last60cal=False cold_trades_pooled30=0 vol_last_wanlots=5.53 vol20med_wanlots=1.42 vol_prior60med_wanlots=11.20 vol_ratio=0.1267
+PATH1041 sh600290 dates20=11-28,11-29,11-30,12-01,12-04,12-05,12-06,12-07,12-08,12-11,12-12,12-13,12-14,12-15,12-18,12-19,12-20,12-21,12-22,12-25
+PATH1041 sh600290 closes20=0.96,0.91,0.86,0.82,0.78,0.74,0.70,0.67,0.64,0.61,0.58,0.55,0.52,0.49,0.47,0.45,0.43,0.41,0.39,0.37
+PATH1041 sh600290 vol_wanlots20=1.6,0.6,0.9,3.5,3.4,0.7,2.6,2.3,3.2,1.7,0.8,0.5,0.4,0.4,1.1,0.9,1.2,2.0,3.0,5.5
+ONE1041 #7 sz000806 first=2020-09-28 last=2023-07-05 gap_to_end=834 ntraded=639 isST_last=False lastpx=0.4300 lastret=0.0000 r20=-0.2833 r60=-0.4941 ld_lastday=False ld_last5=0 ld_last20=3 span20=48 tail_frozen_days=0 ew_weight_at_exit=0.000314 Ntr_exit=3181 elig_last60cal=False maskA_last60cal=False cold_trades_pooled30=0 vol_last_wanlots=36.64 vol20med_wanlots=14.81 vol_prior60med_wanlots=8.59 vol_ratio=1.7238
+PATH1041 sz000806 dates20=04-24,04-25,04-26,04-27,04-28,06-13,06-14,06-15,06-16,06-19,06-20,06-21,06-26,06-27,06-28,06-29,06-30,07-03,07-04,07-05
+PATH1041 sz000806 closes20=0.57,0.55,0.55,0.53,0.50,0.54,0.50,0.47,0.48,0.50,0.47,0.45,0.48,0.50,0.49,0.48,0.45,0.43,0.43,0.43
+PATH1041 sz000806 vol_wanlots20=6.1,8.2,8.2,14.3,15.3,113.9,28.9,15.6,16.2,10.9,11.7,23.8,14.0,16.0,11.2,12.2,10.4,15.4,22.5,36.6
+ONE1041 #8 sz000961 first=2020-09-28 last=2024-05-08 gap_to_end=632 ntraded=870 isST_last=True lastpx=0.5600 lastret=-0.0508 r20=-0.4510 r60=-0.5520 ld_lastday=True ld_last5=4 ld_last20=8 span20=21 tail_frozen_days=45 ew_weight_at_exit=0.000314 Ntr_exit=3183 elig_last60cal=False maskA_last60cal=False cold_trades_pooled30=0 vol_last_wanlots=11.10 vol20med_wanlots=81.64 vol_prior60med_wanlots=108.40 vol_ratio=0.7531
+PATH1041 sz000961 dates20=04-03,04-08,04-09,04-10,04-11,04-12,04-15,04-16,04-17,04-18,04-19,04-22,04-24,04-25,04-26,04-29,04-30,05-06,05-07,05-08
+PATH1041 sz000961 closes20=0.99,0.96,0.97,0.94,0.93,0.89,0.85,0.80,0.87,0.84,0.76,0.84,0.80,0.76,0.72,0.68,0.65,0.62,0.59,0.56
+PATH1041 sz000961 vol_wanlots20=103.8,81.6,50.6,84.4,81.6,116.8,138.3,118.9,128.0,92.1,315.7,99.3,8.4,4.5,7.2,3.5,1.6,1.8,4.9,11.1
+ONE1041 #9 sh600636 first=2020-09-28 last=2026-06-22 gap_to_end=118 ntraded=1365 isST_last=False lastpx=1.7100 lastret=-0.0707 r20=-0.4199 r60=-0.6215 ld_lastday=False ld_last5=0 ld_last20=8 span20=39 tail_frozen_days=0 ew_weight_at_exit=0.000314 Ntr_exit=3187 elig_last60cal=False maskA_last60cal=False cold_trades_pooled30=0 vol_last_wanlots=17.72 vol20med_wanlots=17.14 vol_prior60med_wanlots=4.10 vol_ratio=4.1823
+PATH1041 sh600636 dates20=04-23,04-24,04-27,04-28,04-29,06-01,06-02,06-03,06-04,06-05,06-08,06-09,06-10,06-11,06-12,06-15,06-16,06-17,06-18,06-22
+PATH1041 sh600636 closes20=2.80,2.68,2.55,2.42,2.30,2.50,2.25,2.03,1.90,1.91,1.90,1.71,1.54,1.60,1.64,1.80,1.81,1.85,1.84,1.71
+PATH1041 sh600636 vol_wanlots20=14.0,28.0,1.4,23.1,16.6,87.0,32.4,23.7,36.7,18.9,14.5,22.5,22.1,14.1,9.3,9.0,15.3,12.6,14.4,17.7
+ONE1041 #10 sh601198 first=2020-09-28 last=2026-09-14 gap_to_end=58 ntraded=1425 isST_last=False lastpx=13.0600 lastret=-0.0061 r20=-0.0453 r60=-0.0297 ld_lastday=False ld_last5=0 ld_last20=0 span20=20 tail_frozen_days=0 ew_weight_at_exit=0.000314 Ntr_exit=3187 elig_last60cal=True maskA_last60cal=False cold_trades_pooled30=0 vol_last_wanlots=74.18 vol20med_wanlots=25.86 vol_prior60med_wanlots=23.54 vol_ratio=1.0987
+PATH1041 sh601198 dates20=08-18,08-19,08-20,08-21,08-24,08-25,08-26,08-27,08-28,08-31,09-01,09-02,09-03,09-04,09-07,09-08,09-09,09-10,09-11,09-14
+PATH1041 sh601198 closes20=13.48,13.54,13.54,13.60,13.67,13.64,14.00,14.10,14.05,14.07,14.19,13.98,14.08,14.17,14.00,13.34,13.15,13.36,13.14,13.06
+PATH1041 sh601198 vol_wanlots20=17.2,30.8,15.9,19.9,14.5,11.2,35.4,25.7,27.5,20.6,30.2,18.5,17.8,26.0,21.2,84.2,39.5,34.6,47.4,74.2
+NOTE1041 external delisting truth UNVERIFIED (offline, no external list checked); suspected set mixes delisting, long suspension, merger absorption, code change, recent halt; post-last-trade terminal/OTC recovery UNVERIFIED; frozen tail = finite close & no volume, whether delisting-consolidation trades are missing from panel UNVERIFIED; 2026-12-09..11 isST placeholder False/amount NaN unverified (942); dividend adjustment unverified; EW scenario is arithmetic upper bound, not an estimate; combo needs 3 sleeves, conflicts single-stock decision, research only. Paper only, no orders.
+TRIALS1041 trials=1; audit only, 0 new parameters, 0 search, sample seed fixed 1041; engine imported 981, panel 942 two npz
+DONE1041
