@@ -1178,11 +1178,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 920. 数据落地复查五十九：12-10/11完整日线落地则真复跑，未落地抽查911-915前提，不重复空跑，交付 research/helper/920_item/（report.md含P2固定表+run.py+output.txt） ✅ 2026-12-12 19:11 12-10/11完整日线仍未落地(面板止12-08,本地3y文件该两日amount/isST/turnover非空0),911-915锚点抽查全过,无过线（920_item）。
 
 ## Hark 续派（2026-12-12 19:10，注意：停止刷「data landing recheck」类低价值项，优先下列实质研究）
-921. 冷门池v2 纸面跟踪日志：每日09:32记录信号、次日开盘成交假设，累计表 research/helper/921_paper_log/；交付 research/helper/921_*/（report.md+run.py+output.txt，按P2固定表）
-922. 117 滚动样本外复核：W4 用12个月训练/3个月测试滚动，三档成本，报告每窗终值与t值；交付 research/helper/922_*/（report.md+run.py+output.txt，按P2固定表）
-923. W4 参数邻域：核心参数±20%九宫格，终值热力表，找悬崖点；交付 research/helper/923_*/（report.md+run.py+output.txt，按P2固定表）
-924. W4 滑点压力：额外0.5%/1%/1.5%单边滑点下终值中位与回撤；交付 research/helper/924_*/（report.md+run.py+output.txt，按P2固定表）
-925. W4 资金容量：按当日成交额2%/5%上限约束，100万/500万/2000万本金下终值；交付 research/helper/925_*/（report.md+run.py+output.txt，按P2固定表）
+921. 冷门池v2 纸面跟踪日志：每日09:32记录信号、次日开盘成交假设，累计表 research/helper/921_paper_log/；交付 research/helper/921_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 19:14 纸面日志模板26列(gate双记+eps占位应对875未定版,rules_version=DRAFT)+2026-12-08示例行(pool=1,次日开盘未核实标EXAMPLE)+09:32流程,无过线（921_paper_log）。
+922. 117 滚动样本外复核：W4 用12个月训练/3个月测试滚动，三档成本，报告每窗终值与t值；交付 research/helper/922_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 19:14 W4固定参20窗滚动(无重估非真调参OOS)0.5%下12/20窗>1中位1.0242,池化2.0191周t=+1.60,2026年0.8568早期强近期弱,未过强显著线（922_item）。
+923. W4 参数邻域：核心参数±20%九宫格，终值热力表，找悬崖点；交付 research/helper/923_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 19:14 W4中心格九宫格孤峰3.7996最高,其余八格1.1669-2.3249,12边7条达悬崖判据,±20%邻域不平坦参数脆弱,trials=9不改规则（923_item）。
+924. W4 滑点压力：额外0.5%/1%/1.5%单边滑点下终值中位与回撤；交付 research/helper/924_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 19:14 W4滑点极脆弱:额外单边0.5/1/1.5%终值0.9378/0.2311/0.0570,盈亏平衡单边约0.48%(2024-26段约0.20%/边)（924_item）。
+925. W4 资金容量：按当日成交额2%/5%上限约束，100万/500万/2000万本金下终值；交付 research/helper/925_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 19:14 W4容量天花板千万级:信号日估算成交额中位3.49亿(估算未核实),2000万2%上限终值1.8319受限占比0.9091,无过线（925_item）。
 926. W4 逐年与逐月收益分布，最差连续亏损月数，最长回撤持续天数；交付 research/helper/926_*/（report.md+run.py+output.txt，按P2固定表）
 927. W4 对照：同期等权主板、随机同数量选股1000次，给出分位数与t值；交付 research/helper/927_*/（report.md+run.py+output.txt，按P2固定表）
 928. 冷门池 涨停买不进约束：剔除一字板/开盘涨停后命中率与终值变化；交付 research/helper/928_*/（report.md+run.py+output.txt，按P2固定表）
