@@ -680,8 +680,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 
 
 ### J 节（自续写 2026-12-12 09:35，522–545 全交、无过线，按最接近达标优先续写 546–550；不扫新参数）
-546. D10高换手排除格预注册复核：冷门基线仅加turn20十分位D10排除一格（537证据），2018–20+2021–26双窗、三档成本、周t，增量不显著或样本外不成立则永久不进定稿。交付 research/helper/546_d10_exclusion/（report.md含P2固定表+run.py+output.txt）。
-547. 冷门2018–20失败归因：逐年门开天数/候选数/事件净均值拆解538的0.8831，是门失效、候选枯竭还是单笔边际为负。交付 research/helper/547_cold_pre2021_autopsy/（report.md含P2固定表+run.py+output.txt）。
-548. P3回绕修正重报：修正t=0下标回绕后三腿2018–20终值重报并与P3原值逐项对比（544已证W4/恐慌不受影响，须数字落盘）。交付 research/helper/548_p3_wrap_fix/（report.md含P2固定表+run.py+output.txt）。
-549. 数据落地真复跑（条件项）：12-10/11日线与12月公告任一落地后，冷门+R2用新数据重跑并标注新增样本天数；未落地则写缺失证据不凑数。交付 research/helper/549_data_landed_rerun/（report.md含P2固定表+run.py+output.txt）。
-550. W4判别台账就绪核验：442满50笔判别的信号记录器dry-run（字段/判别公式/退役线写死），12-14起只记录不调参。交付 research/helper/550_w4_ledger_ready/（report.md含P2固定表+run.py+output.txt）。
+546. D10高换手排除格预注册复核：冷门基线仅加turn20十分位D10排除一格（537证据），2018–20+2021–26双窗、三档成本、周t，增量不显著或样本外不成立则永久不进定稿。交付 research/helper/546_d10_exclusion/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:42 D10排除双窗未过门槛（2021–26配对t=0.18、2018–20反向t=-0.42），永久不进定稿，池内D10是右尾非毒丸（546_d10_exclusion）。
+547. 冷门2018–20失败归因：逐年门开天数/候选数/事件净均值拆解538的0.8831，是门失效、候选枯竭还是单笔边际为负。交付 research/helper/547_cold_pre2021_autopsy/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:42 2018–20失败主因单笔边际为负（事件净-0.935%/笔），门未失效（无门反事实0.7636更差），候选枯竭次要（547_cold_pre2021_autopsy）。
+548. P3回绕修正重报：修正t=0下标回绕后三腿2018–20终值重报并与P3原值逐项对比（544已证W4/恐慌不受影响，须数字落盘）。交付 research/helper/548_p3_wrap_fix/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:42 回绕修正重报：冷门0.8831/组合1.2895，W4 2.2108与恐慌1.0982不变，P3方向不变（548_p3_wrap_fix）。
+549. 数据落地真复跑（条件项）：12-10/11日线与12月公告任一落地后，冷门+R2用新数据重跑并标注新增样本天数；未落地则写缺失证据不凑数。交付 research/helper/549_data_landed_rerun/（report.md含P2固定表+run.py+output.txt）。 【2026-12-12 09:42 数据未落地未打勾：面板止2026-12-08，证据549_data_landed_rerun，落地后重跑。】
+550. W4判别台账就绪核验：442满50笔判别的信号记录器dry-run（字段/判别公式/退役线写死），12-14起只记录不调参。交付 research/helper/550_w4_ledger_ready/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:42 W4台账就绪（34字段模板、判别公式自测10/10），92与442两套线不可混用，EXACT涨停价源未核实（550_w4_ledger_ready）。
+
+### K 节（自续写 2026-12-12 09:42，546–550 已交（549 条件未满足），无过线，续写 551–555；不扫新参数）
+551. 冷门边际状态依赖量化：事件净均值按年/门开强度分层（547延伸，只描述不做新过滤规则），给状态切换的诚实边界。交付 research/helper/551_cold_regime_margin/（report.md含P2固定表+run.py+output.txt）。
+552. EXACT涨停价源核验：442判别所需原始涨停价字段本地可得性与口径（550遗留），不可得写缺失证据。交付 research/helper/552_exact_limit_source/（report.md含P2固定表+run.py+output.txt）。
+553. 冷门右尾贡献审计：BASE∩D10右尾（546）与最好5%交易剔除后终值，判收益集中度。交付 research/helper/553_cold_right_tail/（report.md含P2固定表+run.py+output.txt）。
+554. 549数据落地复查：12-10/11日线或12月公告落地则真复跑，未落地更新缺失证据（与549合并判定，不重复打勾）。交付 research/helper/554_data_landed_recheck/（report.md含P2固定表+run.py+output.txt）。
+555. 12-14开盘前就绪总核验：522模板/550台账/124记录器三链路dry-run汇总，失败写原因不改规则。交付 research/helper/555_preopen_ready/（report.md含P2固定表+run.py+output.txt）。
