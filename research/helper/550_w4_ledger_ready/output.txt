@@ -1,0 +1,24 @@
+CRITERIA_92_A95 92. W4晚段衰减判别：固定中心格（开盘带[0.96,0.97]、rp60≤0.5、持1日、扣0.5%）只记录2026-12-14起新信号，满50笔净均值<0.005退役、≥0.01且周t>2维持观察，期间禁调参禁延迟追价。
+CRITERIA_442_EXACT 442. W4精确涨停阈值版预注册：以438 EXACT口径冻结参数、与A95并行纸面跟踪判别标准（满50笔净均值/周t），不得沿用A95历史终值。交付 research/helper/442_exact_prereg/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 06:58 EXACT冻结与A95同起点并行纸面，满50笔维持线净均值≥+0.40%且周t≥1.00、≤0退役，不沿用A95终值3.6591（442_exact_prereg）。
+CRITERIA_NOTE 两套判据不同: 92=A95(W4中心格)退役<0.005/维持>=0.01且周t>2; 442=EXACT维持>=0.004且周t>=1.0/退役<=0; 中间区原判据未规定=GAP_UNDEFINED不升级不自创动作
+MANIFEST /home/hatch/workspace/18w-work/data/cache_full5_v2.npz sha256=d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605 bytes=83061558
+MANIFEST /home/hatch/workspace/18w-work/bs_aligned_v2.npz sha256=9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf bytes=28960007
+PANEL 2020-09-28..2026-12-08 T=1500 N=3446 latest_entry_dryrun=2026-12-08 signal_day=2026-12-07
+FUNNEL main=3446 cand_A95=14 band_hit=0 (open_ratio in [0.96,0.97]); 12-10/11及以后日线不在面板, 未核实不编
+EXACT_NOTE 面板为复权价, EXACT需未复权昨收/涨停价(limit_price_raw)原始价源; 本地面板无此字段=未核实, 12-14前未接入则EXACT账只记候选不判别, 禁用复权价冒充精确涨停
+LEDGER_TEMPLATE_HEADER fields=34
+signal_id,ledger_version,strategy_variant,is_example,count_for_judge,signal_date,entry_date,symbol,is_st_pit,prev_close_adj,signal_close_adj,signal_ret,limit_rule,limit_threshold,limit_price_raw,limit_hit,prev2_limit_hit,rp60,open_ratio,band_low,band_high,band_hit,entry_open,exit_date_planned,exit_date_actual,exit_close,gross_ret,cost_rate,net_ret,exit_deferred,status,week_id,recorded_at,note
+EXAMPLE-2026-12-08-sh600059-A95,550-v1,A95_W4,1,0,2026-12-07,2026-12-08,sh600059,0,7.85,8.64,0.100637,A95_R>=0.095,0.095,,1,0,0.214425,1.041667,0.96,0.97,0,9.0,"next_trading_day_close(en+1,defer_if_limitdown_or_suspended)",,,,0.005,,,EXAMPLE_DRYRUN,2026-W50,dry-run,"示例非真信号:面板最新日dry-run,入场日在12-14判别起点前,count_for_judge=0永不入满50判别"
+EXAMPLE_ROW_CHECK required_filled=28/28 missing=[] band_hit=0 status=EXAMPLE_DRYRUN count_for_judge=0
+SELFTEST A95_W4 n=50 mean=0.012100000000000001 weekly_t=120.99999999999989 n_weeks=10 verdict=MAINTAIN expect=MAINTAIN
+SELFTEST A95_W4 n=50 mean=0.004 weekly_t=1.383505805528217e+16 n_weeks=10 verdict=RETIRE expect=RETIRE
+SELFTEST A95_W4 n=50 mean=0.006999999999999999 weekly_t=2.4211351596743796e+16 n_weeks=10 verdict=GAP_UNDEFINED expect=GAP_UNDEFINED
+SELFTEST A95_W4 n=50 mean=0.012500000000000002 weekly_t=1.3636363636363638 n_weeks=10 verdict=GAP_UNDEFINED expect=GAP_UNDEFINED
+SELFTEST A95_W4 n=45 mean=None weekly_t=None n_weeks=None verdict=PENDING expect=PENDING
+SELFTEST EXACT n=50 mean=0.0051 weekly_t=51.0 n_weeks=10 verdict=MAINTAIN expect=MAINTAIN
+SELFTEST EXACT n=50 mean=0.0 weekly_t=nan n_weeks=10 verdict=RETIRE expect=RETIRE
+SELFTEST EXACT n=50 mean=-0.002 weekly_t=-1.383505805528217e+16 n_weeks=10 verdict=RETIRE expect=RETIRE
+SELFTEST EXACT n=50 mean=0.002 weekly_t=1.3835058055282168e+16 n_weeks=10 verdict=GAP_UNDEFINED expect=GAP_UNDEFINED
+SELFTEST EXACT n=50 mean=0.0049999999999999975 weekly_t=0.5999999999999999 n_weeks=10 verdict=GAP_UNDEFINED expect=GAP_UNDEFINED
+SELFTEST example_excluded_from_judge=OK
+READY A95记录器就绪(字段34/判别公式/退役线写死,自测10/10); EXACT字段就绪但limit_price_raw原始价源未核实; 2026-12-14起只记录不调参,满50笔按各自判据判,中间区不升级
