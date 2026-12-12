@@ -786,11 +786,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 623. 冷门池滑点压测：买入加0.3/0.5/1%滑点、涨停附近成交加惩罚，看终值与t。交付 research/helper/623_cold_slip/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 11:14 全池平衡额外滑点仅+0.104%（总成本0.604%归零），涨停附近惩罚非约束，无过线（623_cold_slip）。
 624. 冷门池资金容量：按成交额5%/10%上限限仓，估算10万/100万/1000万可容纳规模。交付 research/helper/624_cold_cap/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 11:14 容量边界单批100万八槽可容、1000万单批超限48.82%@5%不可容纳（成交额推算未核实），无过线（624_cold_cap）。
 625. 冷门池持仓数分散：等权持5/10/20只组合版，给真实组合终值与回撤（非事件池）。交付 research/helper/625_cold_n/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 11:14 N=5/10/20组合终值中位1.4326/1.8363/1.6035、回撤-42.7%/-29.5%/-27.7%，分散压回撤但周t≤1.403无过线（625_cold_n）。
-626. 冷门池组合版终值：把事件池做成真组合：每日最多N只、T+1、资金占用，输出三档成本终值中位p10p90。交付 research/helper/626_cold_port/（report.md含P2固定表+run.py+output.txt）。
-627. W4滚动样本外：W4规则逐年滚动样本外，补齐117缺的样本外证据。交付 research/helper/627_w4_oos/（report.md含P2固定表+run.py+output.txt）。
-628. W4组合版容量：W4按成交额限仓估容量与冲击成本。交付 research/helper/628_w4_cap/（report.md含P2固定表+run.py+output.txt）。
-629. W4参数邻域：W4关键参数±邻域热力表。交付 research/helper/629_w4_nbhd/（report.md含P2固定表+run.py+output.txt）。
-630. W4与冷门池相关性：两策略日收益相关、联合组合终值与回撤。交付 research/helper/630_corr/（report.md含P2固定表+run.py+output.txt）。
+626. 冷门池组合版终值：把事件池做成真组合：每日最多N只、T+1、资金占用，输出三档成本终值中位p10p90。交付 research/helper/626_cold_port/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 11:19 每日新买≤2只组合终值中位1.4197（p10 1.2930/p90 1.5593）、回撤-27.3%、周t+1.142，1%成本0.9569无过线（626_cold_port）。
+627. W4滚动样本外：W4规则逐年滚动样本外，补齐117缺的样本外证据。交付 research/helper/627_w4_oos/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 11:19 冻结门关逐年6/6正仅伪OOS且2026近零，真扩张窗/滚动选参OOS池化-0.3594%/-1.4592%双负，无过线（627_w4_oos）。
+628. W4组合版容量：W4按成交额限仓估容量与冲击成本。交付 research/helper/628_w4_cap/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 11:19 W4容量10万/100万不受限、1000万单槽超限25.45%@5%（竞价额未知真实更低），冲击只给平衡预算无过线（628_w4_cap）。
+629. W4参数邻域：W4关键参数±邻域热力表。交付 research/helper/629_w4_nbhd/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 11:19 W4中心非孤峰（一步邻居5/5正、近邻25/26正）但后段中心仅+0.1279%、2026负，不挑格无过线（629_w4_nbhd）。
+630. W4与冷门池相关性：两策略日收益相关、联合组合终值与回撤。交付 research/helper/630_corr/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 11:19 双活跃日相关+0.2303，50/50联合终值2.4498x/回撤-18.54%（≈W4终值、回撤砍半）但差t不显著无过线（630_corr）。
 631. 2026年纸面跟踪台账：按每日信号建立纸面台账：入场价、T+1可成交性、10日后结果，只记录。交付 research/helper/631_paper2026/（report.md含P2固定表+run.py+output.txt）。
 632. 信号当日可买性审计：历史信号中涨停封死买不进的比例，逐年，对终值的影响。交付 research/helper/632_buyable/（report.md含P2固定表+run.py+output.txt）。
 633. 退市与幸存者核实：核实面板含退市股数量、退市前最后60日处理，修612标注的未核实。交付 research/helper/633_delist/（report.md含P2固定表+run.py+output.txt）。
