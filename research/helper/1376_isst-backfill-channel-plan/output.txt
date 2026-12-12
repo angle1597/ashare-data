@@ -1,0 +1,22 @@
+PLAN1376 codes=21 eps=1 W4=20 suspects=sh600818,sh603825 channels=4(A首选/B备选/C备选/X排除) schedule_steps=6 deadline=2026-12-14T09:20
+CHANNEL1376 A首选 | 本地日线增量 daily_bs/baostock增量重跑对齐 | 口径:与历史isST同口径(1359首选, bs_aligned_v2至2026-12-08) | 状态:12-09~11可得性未核实 | 失败处置:403/429立即停该源记录不绕过不重试风暴; 转B一次; 仍无则保持待定
+CHANNEL1376 B备选 | GitHub Actions爬虫增量(仓库workflow) | 口径:须确认产物含isST字段且口径与daily_bs一致, 否则只登记不触发 | 状态:workflow/产物字段未核实 | 失败处置:失败/无isST字段则弃用该次结果; 403/429停源; 不为补数新推workflow(待批准)
+CHANNEL1376 C备选 | 交易所公告/监管ST名单核对(仅嫌疑2只优先) | 口径:公告生效日口径, 与日线isST可能差一日, 须注生效日 | 状态:渠道与时点未核实(1359) | 失败处置:与A/B冲突时保持待定不触发, 待同口径源裁定; 不以名称前缀代替
+CHANNEL1376 X排除 | 新浪getKLineData / 名称ST前缀 | 口径:无isST字段(1359实测)/name无数据源(1353冻结留空) | 状态:不可补 | 失败处置:不使用, 不得据涨幅推断摘帽(1359: isST=1行4.59%|pct|>5.5%)
+SCHEDULE1376 2026-12-13 20:00 | A渠道可得性探查准备: 确认执行人/脚本入口/目标日期12-09~11清单(21只), 只准备不提前判定 | 执行人填实; 未填实则12-14按未补数处置
+SCHEDULE1376 2026-12-14 08:00 | A渠道正式补数尝试(单次, 限速); 成功则抽21只isST(12-11优先, 附12-09/10) | 原始产物留档+来源/时间待填register.csv
+SCHEDULE1376 2026-12-14 08:30 | A失败(403/429/无数据)则停A, 转B一次; B无isST字段即弃 | 失败原因逐项记录, 不绕限不换IP不重试风暴
+SCHEDULE1376 2026-12-14 08:50 | C渠道仅核嫌疑sh600818/sh603825公告生效日(若A/B已同口径补齐可跳过) | 与A/B一致才可作佐证; 冲突保持待定
+SCHEDULE1376 2026-12-14 09:05 | 填1369 register.csv: 补数值0/1+来源+时间, 按1369触发表更新correction触发/处置 | 证实ST=1触发correction追加行(不改原行); 0清除标记; 空=待定占位不计数
+SCHEDULE1376 2026-12-14 09:20 | 截止复核: 21行逐行状态确认, 未补行明示待定, 嫌疑2只单独点名 | 09:25竞价前候选口径冻结; 证实ST最坏W4 20->18
+CORRECTION1376 填register.csv(补数值/来源/时间)->1369触发表: 1=触发correction追加行不改原行,候选20->18最坏; 0=清除标记计数不变; 空=待定占位日不计数不提前剔除; 非法值拒绝
+CHECKS1376 9/9 PASS
+CHECK1376 codes21_unique=PASS
+CHECK1376 suspects_in_21=PASS
+CHECK1376 schedule_sorted=PASS
+CHECK1376 all_before_or_at_deadline_0914_0920=PASS
+CHECK1376 deadline_is_last=PASS
+CHECK1376 stop_rule_403_429_written=PASS
+CHECK1376 correction_link_written=PASS
+CHECK1376 sina_excluded=PASS
+CHECK1376 no_crawl_in_plan_only=PASS
