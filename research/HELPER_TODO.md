@@ -658,11 +658,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 524. 冷门池2026年逐月结果：规则冻结，逐月终值与胜率，与主板等权对比。交付 research/helper/524_cold_2026_monthly/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:12 2026逐月6月>1、4月空仓、2月<1（9月0.9052最差），超额正月多靠空仓躲跌，全年1.0389周t=1.08不显著不过线（524_cold_2026_monthly）。
 525. 冷门池与同换手随机对照按年分位：每年单独给p值。交付 research/helper/525_cold_mc_by_year/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:12 逐年同换手随机对照六年无一年p<0.05（2021年12.10分位被反超、2025年91.80分位p=0.08292最高），Holm后0/6显著不过线（525_cold_mc_by_year）。
 526. 冷门池最近财报不亏过滤的实际影响：加/不加该过滤终值、回撤、周t对比，标明财报字段来源与缺失率。交付 research/helper/526_cold_earnings_filter/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:12 财报不亏过滤升终值1.9264→2.1142降回撤但配对周t=0.42不显著、与479方向相反、字段修订前视未核实，观察不采纳无过线（526_cold_earnings_filter）。
-527. 冷门池价格≥3元过滤敏感：阈值2/3/5/8元对比。交付 research/helper/527_cold_price_floor/（report.md含P2固定表+run.py+output.txt）。
-528. 冷门池涨停买不进的票占比：信号日次日开盘涨停封死比例，按年给出。交付 research/helper/528_cold_limit_fill/（report.md含P2固定表+run.py+output.txt）。
-529. 冷门池T+1卖出日跌停卖不出占比与顺延后损失。交付 research/helper/529_cold_limitdown_exit/（report.md含P2固定表+run.py+output.txt）。
-530. 冷门池换手率分位阈值邻域：10/15/20/25/30分位全列，不选最优，附折扣。交付 research/helper/530_cold_pctile_nbhd/（report.md含P2固定表+run.py+output.txt）。
-531. 冷门池与市值分层：小/中/大市值三档终值与周t。交付 research/helper/531_cold_size_tiers/（report.md含P2固定表+run.py+output.txt）。
+527. 冷门池价格≥3元过滤敏感：阈值2/3/5/8元对比。交付 research/helper/527_cold_price_floor/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:17 价格下限2/3/5/8元终值2.0497/1.9264/2.2592/1.8717非单调、配对t全不显著，维持3元不选最优（527_cold_price_floor）。
+528. 冷门池涨停买不进的票占比：信号日次日开盘涨停封死比例，按年给出。交付 research/helper/528_cold_limit_fill/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:17 次日开盘涨停封死仅28/5894=0.48%（收盘封板2.26%），被剔笔事后毛均值-2.78%，涨停买不进非损耗来源不改规则（528_cold_limit_fill）。
+529. 冷门池T+1卖出日跌停卖不出占比与顺延后损失。交付 research/helper/529_cold_limitdown_exit/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:17 卖出日封跌停篮子率0.5556%、顺延均1.31日、终值拖累中位-0.0558，小概率小拖累不改定级（529_cold_limitdown_exit）。
+530. 冷门池换手率分位阈值邻域：10/15/20/25/30分位全列，不选最优，附折扣。交付 research/helper/530_cold_pctile_nbhd/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:17 换手分位10–30全邻域终值0.7801–1.0313救不回冷门定义，amt20同五档A20仍最高但邻域非单调，维持amt20≤0.2不改阈值（530_cold_pctile_nbhd）。
+531. 冷门池与市值分层：小/中/大市值三档终值与周t。交付 research/helper/531_cold_size_tiers/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:17 冷门本质小市值池（候选88.98%最小三分位、小档终值2.5099）但对基线周t=1.82不显著无滚动OOS，不过线不改定稿（531_cold_size_tiers）。
 532. 冷门池与上市年限：上市不足1年、1–3年、3年以上分档。交付 research/helper/532_cold_listing_age/（report.md含P2固定表+run.py+output.txt）。
 533. 冷门池与前期涨幅：近20/60日涨跌幅分档，找收益来源。交付 research/helper/533_cold_prior_return/（report.md含P2固定表+run.py+output.txt）。
 534. 冷门池信号拥挤度：同日信号数多/少时收益差异，大盘急跌日表现。交付 research/helper/534_cold_signal_count/（report.md含P2固定表+run.py+output.txt）。
