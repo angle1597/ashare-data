@@ -1765,8 +1765,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1372. W4事件计数器逻辑校验：按1362事件层50笔判别写计数器并用合成序列校验灰区延长/f=0/correction剔除；交付 research/helper/1372_*/（report.md+run.py+output.txt，按P2固定表）。 ✅ 2026-12-13 06:40 W4事件计数器按1362实现(f=0计入/correction回退/50笔三分支/灰区延至100/变更清零),合成12例19/19 PASS,真实计数0/50,无过线(1372_w4-event-counter)。
 
 ### EJ节（自续写 2026-12-13 06:40，1368–1372全交、无过线；按1368未实抓/1370名单未核实/1372两阶段判定续写1373–1377，不扫新参数）
-1373. 竞价脚本与台账字段对接校验：1368输出字段映射到1345 signals/daily竞价字段，合成一例全链路校验缺失登记一致性；交付 research/helper/1373_*/（report.md+run.py+output.txt，按P2固定表）。
-1374. HF首批10只真实名单生成：从1349清单口径按1370选取规则落真实代码（清单不在仓库则重算信号票并集来源并登记未核实），只列名单不下载；交付 research/helper/1374_*/（report.md+run.py+output.txt，按P2固定表）。
-1375. W4计数器判定两阶段裁定登记：PENDING_JUDGE→finalize与当刻判定等价条件写死，12-14前生效只登记不改判别线；交付 research/helper/1375_*/（report.md+run.py+output.txt，按P2固定表）。
-1376. isST补数渠道实测准备：21只登记表补数来源候选（本地日线增量/Actions）与12-14前补数时点计划，只计划不爬取不绕限；交付 research/helper/1376_*/（report.md+run.py+output.txt，按P2固定表）。
-1377. 12-14首日全链路干跑汇总：1368脚本稿+1369登记表+1371空表+1372计数器串联干跑一遍，列断点与09:20前待填项；交付 research/helper/1377_*/（report.md+run.py+output.txt，按P2固定表）。
+1373. 竞价脚本与台账字段对接校验：1368输出字段映射到1345 signals/daily竞价字段，合成一例全链路校验缺失登记一致性；交付 research/helper/1373_*/（report.md+run.py+output.txt，按P2固定表）。 ✅ 2026-12-13 06:44 1368竞价字段16行映射1345 signals30/daily45,合成3例13/13 PASS缺失留空不填0,7处无专列折叠登记(prev_close须另收),无过线(1373_auction-ledger-field-map)。
+1374. HF首批10只真实名单生成：从1349清单口径按1370选取规则落真实代码（清单不在仓库则重算信号票并集来源并登记未核实），只列名单不下载；交付 research/helper/1374_*/（report.md+run.py+output.txt，按P2固定表）。 ✅ 2026-12-13 06:44 HF首批10只真实名单落名(603353/002778/002231/600969/002246/603325/002364/603324/002490/603315,双源2+W4独占3+冷门独占5,SH/SZ各5),下载82.6224MB/116股日,只列名未下载,无过线(1374_hf-first-batch-names)。
+1375. W4计数器判定两阶段裁定登记：PENDING_JUDGE→finalize与当刻判定等价条件写死，12-14前生效只登记不改判别线；交付 research/helper/1375_*/（report.md+run.py+output.txt，按P2固定表）。 ✅ 2026-12-13 06:44 W4计数器裁定当刻判定为正式口径(finalize不晚于下一事件入账,PENDING仅correction窗口,终局后只注记不回滚),合成8例9/9 PASS判别线不改,无过线(1375_w4-counter-judge-timing)。
+1376. isST补数渠道实测准备：21只登记表补数来源候选（本地日线增量/Actions）与12-14前补数时点计划，只计划不爬取不绕限；交付 research/helper/1376_*/（report.md+run.py+output.txt，按P2固定表）。 ✅ 2026-12-13 06:44 isST补数计划定A本地daily_bs增量首选/B Actions备选/C公告仅核两嫌疑,6步时点全在12-14 09:20前403/429停源,校验9/9只计划未爬取,无过线(1376_isst-backfill-channel-plan)。
+1377. 12-14首日全链路干跑汇总：1368脚本稿+1369登记表+1371空表+1372计数器串联干跑一遍，列断点与09:20前待填项；交付 research/helper/1377_*/（report.md+run.py+output.txt，按P2固定表）。 ✅ 2026-12-13 06:44 12-14全链路串联合成干跑7/7 PASS(21候选→落带3→台账45/37/30→计数器3/50),断点8条09:20前待填6项,无过线(1377_day1-fullchain-dryrun)。
+
+### EK节（自续写 2026-12-13 06:44，1373–1377全交、无过线；按1373 prev_close无专列/1374真实名单/1376 A渠道续写1378–1382，不扫新参数）
+1378. signals模板prev_close专列补丁稿：按1373折叠登记给1345 signals加列方案与旧表兼容校验，只交补丁稿不改已冻结模板原件；交付 research/helper/1378_*/（report.md+run.py+output.txt，按P2固定表）。
+1379. HF首批10只流式执行验收规格：按1374名单+1365脚本稿写下载/留存/股日验收门与403/429停源处置，只规格不下载；交付 research/helper/1379_*/（report.md+run.py+output.txt，按P2固定表）。
+1380. isST补数A渠道干跑：本地daily_bs增量路径存在性与21只覆盖干跑校验（只读本地，不爬取），缺口登记；交付 research/helper/1380_*/（report.md+run.py+output.txt，按P2固定表）。
+1381. W4计数器合并版脚本稿：1372计数器+1375当刻判定裁定合并为单文件可执行稿，合成回归全过；交付 research/helper/1381_*/（report.md+run.py+output.txt，按P2固定表）。
+1382. DAILY_2026-12-13增量：1363–1377并入预写版，22:00终版待填项更新；交付 research/helper/1382_*/（report.md+run.py+output.txt，按P2固定表）。
