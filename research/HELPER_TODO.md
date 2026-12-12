@@ -1566,8 +1566,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1221. SUMMARY补1192–1196：五项结论补入research/helper/SUMMARY.md总表并核数字溯源，正式过线无则明说无；交付 research/helper/1221_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 01:54 SUMMARY补1192-1196五行待合并段落备齐(89→94行),溯源34checks 0fails,正式过线0(1221_summary-add-1192-1196)。
 
 ### DN节（自续写 2026-12-13 01:54，1202–1221全交、无过线，按1216唯一纸面线eps两腿+1219爬虫风险续写1222–1226；不扫新参数、不做索引空转）
-1222. eps两腿纸面跟踪就绪核对：冻结规则下12-14起每日信号生成路径只读核对（数据/门状态/下单表格式），缺失写证据不dispatch；交付 research/helper/1222_*/（report.md+run.py+output.txt，按P2固定表）
-1223. crawl-auction绿灯退出修复方案：1219同病路径的最小修复设计+本地模拟验证（不改workflow、不dispatch），交付 research/helper/1223_*/（report.md+run.py+output.txt，按P2固定表）
-1224. eps两腿2026年逐月构成：1215最差月三月在2026，逐月逐腿份额与累计曲线对照，只描述；交付 research/helper/1224_*/（report.md+run.py+output.txt，按P2固定表）
-1225. W4 2026再拖累14笔构成：1217的2026扎堆逐笔入场/隔夜/离场三段，只描述不立过滤；交付 research/helper/1225_*/（report.md+run.py+output.txt，按P2固定表）
-1226. SUMMARY合并1192–1221：1221待合并段落+1202–1220结论补入SUMMARY总表并核溯源，过线无明说无；交付 research/helper/1226_*/（report.md+run.py+output.txt，按P2固定表）
+1222. eps两腿纸面跟踪就绪核对：冻结规则下12-14起每日信号生成路径只读核对（数据/门状态/下单表格式），缺失写证据不dispatch；交付 research/helper/1222_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 02:02 eps两腿12-14纸面未就绪NOT_READY(checks=14 pass=8 gap=6):门开恐慌不触发,但12-11信号/两腿下单表/种子选股/三字段真值全缺,只能record-only不得编候选,无过线(1222_eps-paper-readiness)。
+1223. crawl-auction绿灯退出修复方案：1219同病路径的最小修复设计+本地模拟验证（不改workflow、不dispatch），交付 research/helper/1223_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 02:02 crawl-auction最小修复=只改auction.py单日分支缺口回补(上限15日)+合法SKIP+响亮失败,模拟10场景静默丢8→0日、迟到40/40全丢→0,未改workflow未dispatch(1223_crawl-auction-green-exit-fix)。
+1224. eps两腿2026年逐月构成：1215最差月三月在2026，逐月逐腿份额与累计曲线对照，只描述；交付 research/helper/1224_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 02:02 2026两腿1.0506(0.5%)全靠eps冷门1.1661抵恐慌0.9284拖累,最差三月10/06/07恐慌份额0.82-1.00占负月对数亏损0.9318,只描述无过线(1224_eps-twoleg-2026-monthly)。
+1225. W4 2026再拖累14笔构成：1217的2026扎堆逐笔入场/隔夜/离场三段，只描述不立过滤；交付 research/helper/1225_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 02:02 2026再拖累14笔合计-1.4167入场占48.54%/离场40.93%/隔夜10.53%,12/14扎堆06-08月,只描述无过线(1225_w4-2026-drag14-threeseg)。
+1226. SUMMARY合并1192–1221：1221待合并段落+1202–1220结论补入SUMMARY总表并核溯源，过线无明说无；交付 research/helper/1226_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 02:02 SUMMARY合并1192-1221三十行89→119行,361checks/0fails,正式过线0(1226_summary-merge-1192-1221)。
+
+### DO节（自续写 2026-12-13 02:02，1222–1226全交、无过线，按1222纸面未就绪+1223修复设计+1224恐慌拖累续写1227–1231；不扫新参数、不做索引空转）
+1227. eps两腿下单表格式最小定义：按1222缺口在本地定义eps/panic/sleeve三字段+月度再平衡账本的JSON schema并用12-09冷门样本模拟填充校验，不生成真实候选不dispatch；交付 research/helper/1227_*/（report.md+run.py+output.txt，按P2固定表）
+1228. crawl-auction修复补丁草案：1223设计落成auction.py单日分支diff草案+本地单元模拟（含MAX_GAP耗时上界估算），不改workflow不dispatch不推代码到crawl路径；交付 research/helper/1228_*/（report.md+run.py+output.txt，按P2固定表）
+1229. 恐慌腿2026拖累逐笔构成：1224恐慌0.9284的2026触发笔逐笔收益/持有期/月度扎堆，只描述不立过滤；交付 research/helper/1229_*/（report.md+run.py+output.txt，按P2固定表）
+1230. eps冷门2026正贡献逐月票构成：1224冷门1.1661逐月贡献票数/集中度（前5票份额），只描述；交付 research/helper/1230_*/（report.md+run.py+output.txt，按P2固定表）
+1231. SUMMARY补1222–1226：五项结论补入SUMMARY总表并核溯源，正式过线无明说无；交付 research/helper/1231_*/（report.md+run.py+output.txt，按P2固定表）
