@@ -1,0 +1,28 @@
+OLD30 fields=30 prev_close_count=1 prev_close_col=24
+NEW31 fields=31 inserted=prev_close_source@25 neighbours=prev_close,prev_close_source,open_ratio
+PASS old30_has_prev_close_exactly_once
+PASS duplicate_prev_close_31_rejected
+PASS new31_unique_and_order_preserved
+MIGRATED {'signal_id': 's1', 'line': 'w4', 'open_price': '9.65', 'prev_close': '10.00', 'prev_close_source': '', 'open_ratio': '0.965000', 'pass_open_band': '1', 'reject_reason': ''}
+MIGRATED {'signal_id': 's2', 'line': 'w4', 'open_price': '', 'prev_close': '10.00', 'prev_close_source': '', 'open_ratio': '', 'pass_open_band': '', 'reject_reason': 'no_open_price'}
+MIGRATED {'signal_id': 's3', 'line': 'eps_cold', 'open_price': '', 'prev_close': '', 'prev_close_source': '', 'open_ratio': '', 'pass_open_band': '', 'reject_reason': ''}
+PASS migrate_old_values_verbatim
+PASS migrate_source_blank_not_zero_not_guessed
+PASS old_blank_prev_close_stays_blank_not_zero
+PASS missing_auction_prev_close_kept_blanks_kept
+PASS migrated_rows_validate [[], [], []]
+PASS new_row_template_prev_validates
+PASS new_row_source_missing_blank_value_validates
+NEG zero_prev_close errors=['prev_close_not_positive']
+PASS reject_zero_prev_close
+NEG ratio_mismatch errors=['open_ratio_mismatch']
+PASS reject_ratio_mismatch
+NEG ratio_without_prev_close errors=['ratio_band_without_prev_close']
+PASS reject_ratio_without_prev_close
+NEG source_enum errors=['prev_close_source_enum']
+PASS reject_source_enum
+NEG source_missing_with_value errors=['source_missing_but_value_present']
+PASS reject_source_missing_with_value
+PASS csv_roundtrip_header_and_blanks
+SUMMARY1378 checks=16/16 PASS old_fields=30 new_fields=31 inserted=prev_close_source duplicate_prev_close=rejected network=0 backtest=0
+RESULT PASS
