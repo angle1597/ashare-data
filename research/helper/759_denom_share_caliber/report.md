@@ -20,7 +20,7 @@
 
 可复跑命令：`python research/helper/759_denom_share_caliber/run.py`
 
-## 逐歩份额对照（output.txt STEP759）
+## 逐步份额对照（output.txt STEP759）
 
 | 步 | 效应 | 线性份额 | 对数份额 | 差(对数−线性,pp) | log/线性比 |
 |---|---|---|---|---|---|
