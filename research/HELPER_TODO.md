@@ -1281,8 +1281,14 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1000. 三腿2026-08 W4腿8-05大涨笔构成：995队列均值+0.1817一笔的入选种子/昨收/开盘比与同月其余笔对照，只描述；交付 research/helper/1000_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 20:42 8-05队列+0.1817由两只同日信号对半拼成入场侧分不开差距全在离场,只描述无过线（1000_three-leg-2026aug-w4-0805）。
 1001. DAILY_20261212夜间终版：22:00前汇总当日打勾计数（含982-996）、过线0、卡点与12-13的124触发，更新 research/helper/DAILY_20261212.md；交付 research/helper/1001_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 20:42 DAILY_20261212夜间终版已推(含982-1000、正式过线0、卡点13、明日124)（1001_daily-night-final）。
 ### CF节（自续写 2026-12-12 20:42，997–1001 已交、无过线，按最接近达标优先续写 1002–1006；不扫新参数、不做data-recheck类）
-1002. 冷门suppressed排序带构成：997排序128/76/35/31/28的top5后连续带逐段总量与门状态，只描述；交付 research/helper/1002_*/（report.md+run.py+output.txt，按P2固定表）
-1003. 恐慌最差五批持有6-10日差形成构成：998增量-0.0100..-0.0906逐日路径与来源篮子对照，只描述；交付 research/helper/1003_*/（report.md+run.py+output.txt，按P2固定表）
-1004. 恐慌价步分位与篮子收益全期关系：79事件分位三分组篮子net05与逐年符号，只描述原因未核实；交付 research/helper/1004_*/（report.md+run.py+output.txt，按P2固定表）
-1005. 三腿2026-08 W4腿次大队列8-26构成：1000次大队列+0.0638逐笔与8-05对照，只描述；交付 research/helper/1005_*/（report.md+run.py+output.txt，按P2固定表）
-1006. 索引增量更新九：把992-1001结论并入research/helper/00_index.md，正式过线计数复核；交付 research/helper/1006_*/（report.md+run.py+output.txt，按P2固定表）
+1002. 冷门suppressed排序带构成：997排序128/76/35/31/28的top5后连续带逐段总量与门状态，只描述；交付 research/helper/1002_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 20:46 top5后rank6-18连续带合计91占0.2339间隔最大5,带内仅6/13段全门关,只描述无过线（1002_cold-suppressed-rank-band）。
+1003. 恐慌最差五批持有6-10日差形成构成：998增量-0.0100..-0.0906逐日路径与来源篮子对照，只描述；交付 research/helper/1003_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 20:46 最差五批d6-d10增量合计-0.2409占最终差92.95%,d9+d10占80.10%,只描述无过线（1003_panic-worst5-gap-path）。
+1004. 恐慌价步分位与篮子收益全期关系：79事件分位三分组篮子net05与逐年符号，只描述原因未核实；交付 research/helper/1004_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 20:46 分位三组高组独正net05+0.0289低/中同负非单调,含月内未来信息不可作过滤,原因未核实无过线（1004_panic-px-pct-basket-relation）。
+1005. 三腿2026-08 W4腿次大队列8-26构成：1000次大队列+0.0638逐笔与8-05对照，只描述；交付 research/helper/1005_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 20:46 8-26队列+0.0638单信号全种子同票,仅8-05的0.3508,只描述无过线（1005_three-leg-2026aug-w4-0826）。
+1006. 索引增量更新九：把992-1001结论并入research/helper/00_index.md，正式过线计数复核；交付 research/helper/1006_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 20:46 992-1001共10行并入00_index.md旧条目零改动,正式过线复核仍0（1006_index-update9）。
+### CG节（自续写 2026-12-12 20:46，1002–1006 已交、无过线，按最接近达标优先续写 1007–1011；不扫新参数、不做data-recheck类）
+1007. 冷门suppressed连续带门开日构成：1002带内65段-日门开18日pool/suppressed拆分与全门关段对照，只描述；交付 research/helper/1007_*/（report.md+run.py+output.txt，按P2固定表）
+1008. 恐慌最差五批d9+d10形成构成：1003的d9+d10占80.10%逐批逐票拆分，只描述；交付 research/helper/1008_*/（report.md+run.py+output.txt，按P2固定表）
+1009. 恐慌价步分位高组dn纠缠构成：1004高组dn均值244.6与低/中约97的事件构成，只描述原因未核实；交付 research/helper/1009_*/（report.md+run.py+output.txt，按P2固定表）
+1010. 三腿2026-08 W4腿队列集中度构成：8-05/8-26两队列占正贡献份额与种子间离散，只描述；交付 research/helper/1010_*/（report.md+run.py+output.txt，按P2固定表）
+1011. 索引增量更新十：把1002-1006结论并入research/helper/00_index.md，正式过线计数复核；交付 research/helper/1011_*/（report.md+run.py+output.txt，按P2固定表）
