@@ -1615,11 +1615,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1256. SUMMARY补1247–1251：五项结论补入SUMMARY总表并核溯源，正式过线无明说无；交付 research/helper/1256_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 03:03 SUMMARY补1247-1251五项144→149行,96checks/0fails,正式过线0(1256_summary-add-1247-1251)。
 
 ### DU节（自续写 2026-12-13 03:03，1252–1256全交、无过线，按1252槽号-cap梯度/1253 _is_not_found未核实/1255单日87笔续写1257–1261；不扫新参数、不做索引空转）
-1257. eps det hash序传导拆分：1252 hash序-份额相关0.0984 below30/30，绑定/池≤空槽两分支hash序→入槽序号→cap序传导逐年，只描述不改规则；交付 research/helper/1257_*/（report.md+run.py+output.txt，按P2固定表）
-1258. crawl common _is_not_found措辞校准只读核对：1253未核实项——gh CLI not-found实际措辞/退出码与草案判定逐项核，只读不改代码不dispatch；交付 research/helper/1258_*/（report.md+run.py+output.txt，按P2固定表）
-1259. 恐慌exitd日EW与超额全期构成：1254离场日ew_exitd与exitd超额叠加，全期已平仓笔两成分逐年/逐批分布，只描述不立过滤；交付 research/helper/1259_*/（report.md+run.py+output.txt，按P2固定表）
-1260. eps冷门2024-04-10单日87笔构成：1255占gt20入选0.3258且norm=-0.7214单日入选票/种子复制/贡献构成，只描述不立过滤；交付 research/helper/1260_*/（report.md+run.py+output.txt，按P2固定表）
-1261. SUMMARY补1252–1256：五项结论补入SUMMARY总表并核溯源，正式过线无明说无；交付 research/helper/1261_*/（report.md+run.py+output.txt，按P2固定表）
+1257. eps det hash序传导拆分：1252 hash序-份额相关0.0984 below30/30，绑定/池≤空槽两分支hash序→入槽序号→cap序传导逐年，只描述不改规则；交付 research/helper/1257_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 03:13 hash序→入槽序号恒等无衰减,瓶颈在序号→cap序(绑定0.0375 below26/30、池≤空槽0.1233 below25/30,逐年翻号),hash序→份额靠槽号→份额梯度0.4981/0.3399,只描述无过线(1257_eps-det-hash-transmission)。
+1258. crawl common _is_not_found措辞校准只读核对：1253未核实项——gh CLI not-found实际措辞/退出码与草案判定逐项核，只读不改代码不dispatch；交付 research/helper/1258_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 03:13 草案_is_not_found命中release not found/no assets match/API404,漏判no assets to download(checks=11/fails=1,漏判为响亮停不静默覆盖),落地前应补该措辞,未改代码未dispatch(1258_crawl-common-is-not-found-wording)。
+1259. 恐慌exitd日EW与超额全期构成：1254离场日ew_exitd与exitd超额叠加，全期已平仓笔两成分逐年/逐批分布，只描述不立过滤；交付 research/helper/1259_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 03:13 全期120笔exitd近零是两成分大额抵消(ew c_exit+0.0927 vs超额-0.0875,净/毛0.0023),超额占方差0.7374、|超额|>|EW|占80/120,1254双负批非常态,只描述无过线(1259_panic-exitd-ew-excess-fullperiod)。
+1260. eps冷门2024-04-10单日87笔构成：1255占gt20入选0.3258且norm=-0.7214单日入选票/种子复制/贡献构成，只描述不立过滤；交付 research/helper/1260_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 03:13 2024-04-10的87笔去重仅39只票(每票复制1–7次,8只候选未抽中),35/39只norm为负、胜率7/87,正贡献单票sh603657独占正和0.8836,只描述无过线(1260_epscold-20240410-87picks)。
+1261. SUMMARY补1252–1256：五项结论补入SUMMARY总表并核溯源，正式过线无明说无；交付 research/helper/1261_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 03:13 SUMMARY补1252-1256五项149→154行,93checks/0fails,正式过线0(1261_summary-add-1252-1256)。
 
 ## Hark 续派（2026-12-13 03:15）
 1262. 冷门池v2 近12个月逐月纸面跟踪净值(扣0.5%)。交付 research/helper/1262_*/ 含report.md(固定表头)、run.py、output.txt。
