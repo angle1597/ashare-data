@@ -1,0 +1,162 @@
+PANEL 2020-09-28..2026-12-11 T=1503 N=3446 main=3446
+MANIFEST1214 /home/hatch/workspace/helper942/cache_full5_v3_ext.npz sha256=42f20d6ab600ddc727972be4ec1a950a2ada6ac9b2de0148910b218a4196cc56 bytes=83205738
+MANIFEST1214 /home/hatch/workspace/helper942/bs_aligned_v3_ext.npz sha256=93c60b5e23af748b9a28993e33fc02a980aef7eab69920d1b88ebe508f26b809 bytes=20746604
+MANIFEST1214 /home/hatch/workspace/ashare-data/research/data/cache_fin_bs.parquet sha256=7804ad7bdcd08cd16ff39950dcd8038238007f97e2805c37df44104117f05476 bytes=4296161
+WINDOW1214 2021-01-04..2026-12-11 ndays=1440 nret=1439 panel=2020-09-28..2026-12-11 T=1503 N=3446 main=3446 placeholder_2026-12-09..11_isST_False_unverified
+CONV1214 signal day s=t-1 (entry t close, lag1); usable iff latest pubDate<=days[s] (1210 pit_panel searchsorted side=right-1); sample seed=1214 100 distinct stocks from epscold candidate cells s in window entry<=b, one random cell/stock; external announcement date unverified offline; trials=1 audit
+FIN1214 rows=110761 codes=3397 pubDate=2018-04-04..2026-11-02 statDate=2018-03-31..2026-09-30 epsTTM_nan=187 liqaShare_nan=2203 liqaShare_le0=280
+SANITY1214 stat_to_pub_lag_days med=31 p10=26 p90=116 min=3 max=529 pub_before_stat=0 pub_weekday_mon_fri=87160 sat=23596 sun=5
+DUP1214 dup_groups=11434 dup_rows=23126 max_group=5 last_row_is_max_statDate_groups=11434/11434 eps_sign_disagree_groups=505 eps_value_diff_groups=11345 liqa_diff_groups=2039 (sort code,pubDate stable: picked row=last in parquet order within group)
+PIT1214 fin_codes_matched=3397 of 3397
+POOL1214 maskA_cells=8450 eps_pos_cells=5287 kept=0.6257 signal_days_eps=1143 (1210: 8450/5287/0.6257/1143)
+AUDIT1214 maskA cells=8446 violations_pub_gt_signal=0 bisect_mismatch=0 no_row=0 eps_nan_used=0 same_day_pub_eq_signal=86 (0.0102) age_days med=70 p10=12 p90=152 max=186 next_pub_le_entry_day_excluded=97 next_pub_eq_entry_day=77 dup_group_used=1736 dup_sign_disagree_used=56
+AUDIT1214 epscold_candidates cells=5286 violations_pub_gt_signal=0 bisect_mismatch=0 no_row=0 eps_nan_used=0 same_day_pub_eq_signal=57 (0.0108) age_days med=63 p10=11 p90=150 max=186 next_pub_le_entry_day_excluded=64 next_pub_eq_entry_day=52 dup_group_used=1012 dup_sign_disagree_used=2
+AUDIT1214 epscold_cells_1210conv_incl_last_day=5287 executable_signal_cells=5286 last_day_cells=1
+SAMPLE1214 candidate_distinct_stocks=700 sampled=100 seed=1214 cols: n sym signal_t-1 entry_t used_pubDate statDate epsTTM liqaShare age_days next_pubDate verdict external
+SAMPLE1214   1 sh600080 signal=2021-12-16 entry=2021-12-17 pub=2021-10-28 stat=2021-09-30 epsTTM=0.0695 liqaShare=373270285 age=49d next_pub=2022-04-22 PASS external_unverified
+SAMPLE1214   2 sh600455 signal=2024-07-04 entry=2024-07-05 pub=2024-04-27 stat=2024-03-31 epsTTM=0.4206 liqaShare=62458000 age=68d next_pub=2024-08-17 PASS external_unverified
+SAMPLE1214   3 sh600592 signal=2022-06-07 entry=2022-06-08 pub=2022-04-23 stat=2022-03-31 epsTTM=0.6451 liqaShare=399553571 age=45d next_pub=2022-08-27 PASS external_unverified
+SAMPLE1214   4 sh600638 signal=2023-11-15 entry=2023-11-16 pub=2023-10-18 stat=2023-09-30 epsTTM=0.0943 liqaShare=673396786 age=28d next_pub=2024-04-30 PASS external_unverified
+SAMPLE1214   5 sh600689 signal=2024-07-04 entry=2024-07-05 pub=2024-04-30 stat=2024-03-31 epsTTM=0.0998 liqaShare=152204143 age=65d next_pub=2024-08-31 PASS external_unverified
+SAMPLE1214   6 sh600697 signal=2025-03-18 entry=2025-03-19 pub=2024-10-29 stat=2024-09-30 epsTTM=0.1235 liqaShare=155376015 age=140d next_pub=2025-04-17 PASS external_unverified
+SAMPLE1214   7 sh600712 signal=2024-06-27 entry=2024-06-28 pub=2024-04-27 stat=2024-03-31 epsTTM=0.0254 liqaShare=538648371 age=61d next_pub=2024-08-10 PASS external_unverified
+SAMPLE1214   8 sh600729 signal=2026-04-08 entry=2026-04-09 pub=2025-10-30 stat=2025-09-30 epsTTM=3.1393 liqaShare=192482844 age=160d next_pub=2026-04-18 PASS external_unverified
+SAMPLE1214   9 sh600774 signal=2022-05-10 entry=2022-05-11 pub=2022-04-30 stat=2022-03-31 epsTTM=0.2935 liqaShare=294842131 age=10d next_pub=2022-08-31 PASS external_unverified
+SAMPLE1214  10 sh600826 signal=2023-12-12 entry=2023-12-13 pub=2023-10-28 stat=2023-09-30 epsTTM=0.6863 liqaShare=417482448 age=45d next_pub=2024-04-11 PASS external_unverified
+SAMPLE1214  11 sh600883 signal=2024-03-14 entry=2024-03-15 pub=2023-10-27 stat=2023-09-30 epsTTM=0.4361 liqaShare=236088000 age=139d next_pub=2024-04-16 PASS external_unverified
+SAMPLE1214  12 sh601086 signal=2025-04-03 entry=2025-04-07 pub=2024-10-31 stat=2024-09-30 epsTTM=0.0972 liqaShare=666000000 age=154d next_pub=2025-04-12 PASS external_unverified
+SAMPLE1214  13 sh603048 signal=2024-03-28 entry=2024-03-29 pub=2023-10-31 stat=2023-09-30 epsTTM=0.2064 liqaShare=37720000 age=149d next_pub=2024-04-27 PASS external_unverified
+SAMPLE1214  14 sh603051 signal=2025-02-10 entry=2025-02-11 pub=2024-10-30 stat=2024-09-30 epsTTM=0.0956 liqaShare=50920139 age=103d next_pub=2025-04-28 PASS external_unverified
+SAMPLE1214  15 sh603061 signal=2024-05-27 entry=2024-05-28 pub=2024-04-27 stat=2024-03-31 epsTTM=1.1298 liqaShare=41826334 age=30d next_pub=2024-08-01 PASS external_unverified
+SAMPLE1214  16 sh603086 signal=2024-04-01 entry=2024-04-02 pub=2023-10-28 stat=2023-09-30 epsTTM=0.1539 liqaShare=434813143 age=156d next_pub=2024-04-30 PASS external_unverified
+SAMPLE1214  17 sh603095 signal=2022-07-19 entry=2022-07-20 pub=2022-04-28 stat=2022-03-31 epsTTM=2.4348 liqaShare=37399900 age=82d next_pub=2022-08-19 PASS external_unverified
+SAMPLE1214  18 sh603135 signal=2025-12-11 entry=2025-12-12 pub=2025-10-30 stat=2025-09-30 epsTTM=0.0736 liqaShare=252657156 age=42d next_pub=2026-04-28 PASS external_unverified
+SAMPLE1214  19 sh603180 signal=2023-11-23 entry=2023-11-24 pub=2023-10-28 stat=2023-09-30 epsTTM=1.8070 liqaShare=154256882 age=26d next_pub=2024-04-26 PASS external_unverified
+SAMPLE1214  20 sh603182 signal=2024-04-01 entry=2024-04-02 pub=2023-10-26 stat=2023-09-30 epsTTM=0.6535 liqaShare=93078672 age=158d next_pub=2024-04-16 PASS external_unverified
+SAMPLE1214  21 sh603186 signal=2022-06-02 entry=2022-06-06 pub=2022-04-19 stat=2022-03-31 epsTTM=1.4483 liqaShare=141713512 age=44d next_pub=2022-08-16 PASS external_unverified
+SAMPLE1214  22 sh603209 signal=2024-03-11 entry=2024-03-12 pub=2023-10-31 stat=2023-09-30 epsTTM=0.8268 liqaShare=183225000 age=132d next_pub=2024-03-21 PASS external_unverified
+SAMPLE1214  23 sh603226 signal=2022-07-14 entry=2022-07-15 pub=2022-04-27 stat=2022-03-31 epsTTM=0.0253 liqaShare=273455208 age=78d next_pub=2022-08-26 PASS external_unverified
+SAMPLE1214  24 sh603319 signal=2022-04-08 entry=2022-04-11 pub=2022-03-31 stat=2021-12-31 epsTTM=1.1877 liqaShare=160609845 age=8d next_pub=2022-04-29 PASS external_unverified
+SAMPLE1214  25 sh603332 signal=2025-11-05 entry=2025-11-06 pub=2025-10-28 stat=2025-09-30 epsTTM=0.2506 liqaShare=216347184 age=8d next_pub=2026-04-18 PASS external_unverified
+SAMPLE1214  26 sh603333 signal=2023-09-06 entry=2023-09-07 pub=2023-07-29 stat=2023-06-30 epsTTM=0.0167 liqaShare=621527586 age=39d next_pub=2023-10-20 PASS external_unverified
+SAMPLE1214  27 sh603366 signal=2024-07-22 entry=2024-07-23 pub=2024-04-26 stat=2024-03-31 epsTTM=0.2052 liqaShare=806139761 age=87d next_pub=2024-08-16 PASS external_unverified
+SAMPLE1214  28 sh603506 signal=2024-03-29 entry=2024-04-01 pub=2023-10-28 stat=2023-09-30 epsTTM=0.6242 liqaShare=187777779 age=153d next_pub=2024-04-20 PASS external_unverified
+SAMPLE1214  29 sh603551 signal=2022-08-17 entry=2022-08-18 pub=2022-04-29 stat=2022-03-31 epsTTM=0.0677 liqaShare=133736339 age=110d next_pub=2022-08-30 PASS external_unverified
+SAMPLE1214  30 sh603579 signal=2021-09-29 entry=2021-09-30 pub=2021-08-27 stat=2021-06-30 epsTTM=1.6734 liqaShare=140000481 age=33d next_pub=2021-10-28 PASS external_unverified
+SAMPLE1214  31 sh603587 signal=2025-08-13 entry=2025-08-14 pub=2025-04-29 stat=2025-03-31 epsTTM=0.5789 liqaShare=474092787 age=106d next_pub=2025-08-28 PASS external_unverified
+SAMPLE1214  32 sh603669 signal=2021-10-11 entry=2021-10-12 pub=2021-08-21 stat=2021-06-30 epsTTM=0.2138 liqaShare=713443018 age=51d next_pub=2021-10-30 PASS external_unverified
+SAMPLE1214  33 sh603677 signal=2023-09-07 entry=2023-09-08 pub=2023-08-24 stat=2023-06-30 epsTTM=0.3545 liqaShare=192143072 age=14d next_pub=2023-10-25 PASS external_unverified
+SAMPLE1214  34 sh603682 signal=2024-04-10 entry=2024-04-11 pub=2024-03-30 stat=2023-12-31 epsTTM=0.2092 liqaShare=472500000 age=11d next_pub=2024-04-30 PASS external_unverified
+SAMPLE1214  35 sh603685 signal=2024-08-20 entry=2024-08-21 pub=2024-08-15 stat=2024-06-30 epsTTM=0.4997 liqaShare=169007404 age=5d next_pub=2024-10-30 PASS external_unverified
+SAMPLE1214  36 sh603700 signal=2025-05-28 entry=2025-05-29 pub=2025-04-30 stat=2025-03-31 epsTTM=0.3393 liqaShare=203242000 age=28d next_pub=2025-08-29 PASS external_unverified
+SAMPLE1214  37 sh603768 signal=2023-01-20 entry=2023-01-30 pub=2022-10-29 stat=2022-09-30 epsTTM=0.2815 liqaShare=204000000 age=83d next_pub=2023-04-26 PASS external_unverified
+SAMPLE1214  38 sh603798 signal=2024-07-02 entry=2024-07-03 pub=2024-04-27 stat=2024-03-31 epsTTM=0.2165 liqaShare=256449650 age=66d next_pub=2024-08-31 PASS external_unverified
+SAMPLE1214  39 sh603803 signal=2023-09-06 entry=2023-09-07 pub=2023-08-30 stat=2023-06-30 epsTTM=0.0279 liqaShare=421055557 age=7d next_pub=2023-10-28 PASS external_unverified
+SAMPLE1214  40 sh603869 signal=2021-05-07 entry=2021-05-10 pub=2021-04-30 stat=2021-03-31 epsTTM=0.2963 liqaShare=504500508 age=7d next_pub=2021-08-28 PASS external_unverified
+SAMPLE1214  41 sh603918 signal=2022-09-21 entry=2022-09-22 pub=2022-08-30 stat=2022-06-30 epsTTM=0.1734 liqaShare=364571698 age=22d next_pub=2022-10-28 PASS external_unverified
+SAMPLE1214  42 sh603928 signal=2024-03-22 entry=2024-03-25 pub=2023-10-28 stat=2023-09-30 epsTTM=0.4567 liqaShare=201600000 age=146d next_pub=2024-04-26 PASS external_unverified
+SAMPLE1214  43 sh603958 signal=2024-07-05 entry=2024-07-08 pub=2024-04-27 stat=2024-03-31 epsTTM=0.0532 liqaShare=219360000 age=69d next_pub=2024-08-28 PASS external_unverified
+SAMPLE1214  44 sh603966 signal=2021-06-29 entry=2021-06-30 pub=2021-04-28 stat=2021-03-31 epsTTM=0.7606 liqaShare=212124123 age=62d next_pub=2021-08-24 PASS external_unverified
+SAMPLE1214  45 sh603967 signal=2022-08-16 entry=2022-08-17 pub=2022-08-12 stat=2022-06-30 epsTTM=0.6597 liqaShare=346666710 age=4d next_pub=2022-10-28 PASS external_unverified
+SAMPLE1214  46 sh605003 signal=2025-09-11 entry=2025-09-12 pub=2025-08-15 stat=2025-06-30 epsTTM=0.6090 liqaShare=110000000 age=27d next_pub=2025-10-23 PASS external_unverified
+SAMPLE1214  47 sh605033 signal=2026-01-21 entry=2026-01-22 pub=2025-10-29 stat=2025-09-30 epsTTM=0.2203 liqaShare=135200000 age=84d next_pub=2026-04-29 PASS external_unverified
+SAMPLE1214  48 sh605050 signal=2025-12-31 entry=2026-01-05 pub=2025-10-31 stat=2025-09-30 epsTTM=0.7262 liqaShare=492829181 age=61d next_pub=2026-04-17 PASS external_unverified
+SAMPLE1214  49 sh605077 signal=2024-09-25 entry=2024-09-26 pub=2024-08-22 stat=2024-06-30 epsTTM=1.0645 liqaShare=296994880 age=34d next_pub=2024-10-25 PASS external_unverified
+SAMPLE1214  50 sh605186 signal=2025-02-07 entry=2025-02-10 pub=2024-10-31 stat=2024-09-30 epsTTM=0.1324 liqaShare=136000000 age=99d next_pub=2025-04-30 PASS external_unverified
+SAMPLE1214  51 sh605255 signal=2023-02-20 entry=2023-02-21 pub=2022-10-28 stat=2022-09-30 epsTTM=0.1847 liqaShare=33520000 age=115d next_pub=2023-04-26 PASS external_unverified
+SAMPLE1214  52 sh605258 signal=2022-10-21 entry=2022-10-24 pub=2022-08-09 stat=2022-06-30 epsTTM=0.5268 liqaShare=37790000 age=73d next_pub=2022-10-26 PASS external_unverified
+SAMPLE1214  53 sh605287 signal=2024-03-15 entry=2024-03-18 pub=2023-10-31 stat=2023-09-30 epsTTM=1.4884 liqaShare=87956273 age=136d next_pub=2024-04-30 PASS external_unverified
+SAMPLE1214  54 sh605305 signal=2022-01-25 entry=2022-01-26 pub=2021-10-28 stat=2021-09-30 epsTTM=2.0118 liqaShare=27500000 age=89d next_pub=2022-04-15 PASS external_unverified
+SAMPLE1214  55 sh605388 signal=2024-10-23 entry=2024-10-24 pub=2024-08-26 stat=2024-06-30 epsTTM=0.0744 liqaShare=600484000 age=58d next_pub=2024-10-30 PASS external_unverified
+SAMPLE1214  56 sh605500 signal=2026-08-14 entry=2026-08-17 pub=2026-04-28 stat=2026-03-31 epsTTM=0.0589 liqaShare=414400000 age=108d next_pub=2026-08-25 PASS external_unverified
+SAMPLE1214  57 sh605555 signal=2022-12-12 entry=2022-12-13 pub=2022-10-29 stat=2022-09-30 epsTTM=1.2932 liqaShare=70000000 age=44d next_pub=2023-04-28 PASS external_unverified
+SAMPLE1214  58 sh605567 signal=2024-04-02 entry=2024-04-03 pub=2023-10-28 stat=2023-09-30 epsTTM=0.1122 liqaShare=123588050 age=157d next_pub=2024-04-27 PASS external_unverified
+SAMPLE1214  59 sz000058 signal=2022-11-16 entry=2022-11-17 pub=2022-10-28 stat=2022-09-30 epsTTM=0.0099 liqaShare=984683779 age=19d next_pub=2023-04-27 PASS external_unverified
+SAMPLE1214  60 sz000548 signal=2025-02-12 entry=2025-02-13 pub=2024-10-26 stat=2024-09-30 epsTTM=0.3457 liqaShare=499188811 age=109d next_pub=2025-04-03 PASS external_unverified
+SAMPLE1214  61 sz000565 signal=2021-11-29 entry=2021-11-30 pub=2021-10-28 stat=2021-09-30 epsTTM=0.2023 liqaShare=433592220 age=32d next_pub=2022-03-31 PASS external_unverified
+SAMPLE1214  62 sz000668 signal=2022-07-06 entry=2022-07-07 pub=2022-04-30 stat=2022-03-31 epsTTM=1.6229 liqaShare=146688393 age=67d next_pub=2022-08-24 PASS external_unverified
+SAMPLE1214  63 sz001268 signal=2022-12-22 entry=2022-12-23 pub=2022-10-25 stat=2022-09-30 epsTTM=0.7895 liqaShare=26983334 age=58d next_pub=2023-04-26 PASS external_unverified
+SAMPLE1214  64 sz001277 signal=2025-11-05 entry=2025-11-06 pub=2025-10-27 stat=2025-09-30 epsTTM=1.3605 liqaShare=45382821 age=9d next_pub=2026-03-31 PASS external_unverified
+SAMPLE1214  65 sz001278 signal=2025-08-01 entry=2025-08-04 pub=2025-04-30 stat=2025-03-31 epsTTM=0.0365 liqaShare=50534501 age=93d next_pub=2025-08-28 PASS external_unverified
+SAMPLE1214  66 sz001336 signal=2024-03-18 entry=2024-03-19 pub=2023-10-31 stat=2023-09-30 epsTTM=0.6096 liqaShare=28557260 age=139d next_pub=2024-04-27 PASS external_unverified
+SAMPLE1214  67 sz001368 signal=2024-04-09 entry=2024-04-10 pub=2024-03-28 stat=2023-12-31 epsTTM=0.9028 liqaShare=28000000 age=12d next_pub=2024-04-16 PASS external_unverified
+SAMPLE1214  68 sz002105 signal=2025-02-27 entry=2025-02-28 pub=2024-10-26 stat=2024-09-30 epsTTM=0.0011 liqaShare=364471975 age=124d next_pub=2025-04-23 PASS external_unverified
+SAMPLE1214  69 sz002187 signal=2022-09-07 entry=2022-09-08 pub=2022-08-29 stat=2022-06-30 epsTTM=0.1194 liqaShare=342422568 age=9d next_pub=2022-10-28 PASS external_unverified
+SAMPLE1214  70 sz002188 signal=2024-03-22 entry=2024-03-25 pub=2024-03-13 stat=2023-12-31 epsTTM=0.0691 liqaShare=240883257 age=9d next_pub=2024-04-30 PASS external_unverified
+SAMPLE1214  71 sz002275 signal=2023-02-22 entry=2023-02-23 pub=2022-10-29 stat=2022-09-30 epsTTM=0.6386 liqaShare=553687966 age=116d next_pub=2023-04-28 PASS external_unverified
+SAMPLE1214  72 sz002322 signal=2026-06-09 entry=2026-06-10 pub=2026-04-24 stat=2026-03-31 epsTTM=0.5619 liqaShare=351399679 age=46d next_pub=2026-08-13 PASS external_unverified
+SAMPLE1214  73 sz002560 signal=2022-03-23 entry=2022-03-24 pub=2022-03-19 stat=2021-12-31 epsTTM=0.0464 liqaShare=441524614 age=4d next_pub=2022-04-22 PASS external_unverified
+SAMPLE1214  74 sz002562 signal=2023-06-30 entry=2023-07-03 pub=2023-04-29 stat=2023-03-31 epsTTM=0.2006 liqaShare=700118025 age=62d next_pub=2023-08-12 PASS external_unverified
+SAMPLE1214  75 sz002575 signal=2024-08-06 entry=2024-08-07 pub=2024-04-30 stat=2024-03-31 epsTTM=0.0043 liqaShare=588720000 age=98d next_pub=2024-08-30 PASS external_unverified
+SAMPLE1214  76 sz002631 signal=2024-08-09 entry=2024-08-12 pub=2024-04-30 stat=2024-03-31 epsTTM=0.0419 liqaShare=654944505 age=101d next_pub=2024-08-31 PASS external_unverified
+SAMPLE1214  77 sz002634 signal=2021-11-19 entry=2021-11-22 pub=2021-10-28 stat=2021-09-30 epsTTM=0.1184 liqaShare=370653542 age=22d next_pub=2022-04-28 PASS external_unverified
+SAMPLE1214  78 sz002724 signal=2022-12-26 entry=2022-12-27 pub=2022-10-27 stat=2022-09-30 epsTTM=0.3353 liqaShare=369632736 age=60d next_pub=2023-04-28 PASS external_unverified
+SAMPLE1214  79 sz002827 signal=2022-07-06 entry=2022-07-07 pub=2022-04-27 stat=2022-03-31 epsTTM=0.1988 liqaShare=276000000 age=70d next_pub=2022-08-24 PASS external_unverified
+SAMPLE1214  80 sz002830 signal=2021-06-15 entry=2021-06-16 pub=2021-04-30 stat=2021-03-31 epsTTM=0.2423 liqaShare=66665000 age=46d next_pub=2021-08-31 PASS external_unverified
+SAMPLE1214  81 sz002846 signal=2022-06-06 entry=2022-06-07 pub=2022-04-26 stat=2022-03-31 epsTTM=0.0444 liqaShare=222845266 age=41d next_pub=2022-08-30 PASS external_unverified
+SAMPLE1214  82 sz002861 signal=2021-08-20 entry=2021-08-23 pub=2021-04-23 stat=2021-03-31 epsTTM=0.3734 liqaShare=83247113 age=119d next_pub=2021-08-30 PASS external_unverified
+SAMPLE1214  83 sz002873 signal=2023-09-05 entry=2023-09-06 pub=2023-08-29 stat=2023-06-30 epsTTM=0.4529 liqaShare=223093064 age=7d next_pub=2023-10-30 PASS external_unverified
+SAMPLE1214  84 sz002890 signal=2021-08-16 entry=2021-08-17 pub=2021-04-27 stat=2021-03-31 epsTTM=0.4114 liqaShare=47622761 age=111d next_pub=2021-08-25 PASS external_unverified
+SAMPLE1214  85 sz002892 signal=2021-12-03 entry=2021-12-06 pub=2021-10-25 stat=2021-09-30 epsTTM=0.4578 liqaShare=116144945 age=39d next_pub=2022-04-25 PASS external_unverified
+SAMPLE1214  86 sz002923 signal=2024-04-25 entry=2024-04-26 pub=2023-10-28 stat=2023-09-30 epsTTM=0.3566 liqaShare=257435729 age=180d next_pub=2024-04-27 PASS external_unverified
+SAMPLE1214  87 sz002975 signal=2022-10-26 entry=2022-10-27 pub=2022-10-26 stat=2022-09-30 epsTTM=1.2626 liqaShare=38934592 age=0d next_pub=2023-04-26 PASS external_unverified
+SAMPLE1214  88 sz002981 signal=2024-06-07 entry=2024-06-11 pub=2024-04-30 stat=2024-03-31 epsTTM=1.2811 liqaShare=84750000 age=38d next_pub=2024-08-31 PASS external_unverified
+SAMPLE1214  89 sz002989 signal=2022-07-01 entry=2022-07-04 pub=2022-04-28 stat=2022-03-31 epsTTM=0.7414 liqaShare=76340000 age=64d next_pub=2022-08-29 PASS external_unverified
+SAMPLE1214  90 sz002999 signal=2026-12-03 entry=2026-12-04 pub=2026-10-29 stat=2026-09-30 epsTTM=0.1744 liqaShare=344711157 age=35d next_pub=- PASS external_unverified
+SAMPLE1214  91 sz003001 signal=2022-08-15 entry=2022-08-16 pub=2022-04-29 stat=2022-03-31 epsTTM=0.7987 liqaShare=47604331 age=108d next_pub=2022-08-29 PASS external_unverified
+SAMPLE1214  92 sz003002 signal=2026-08-19 entry=2026-08-20 pub=2026-04-29 stat=2026-03-31 epsTTM=0.8230 liqaShare=182847275 age=112d next_pub=2026-08-29 PASS external_unverified
+SAMPLE1214  93 sz003003 signal=2025-03-21 entry=2025-03-24 pub=2024-10-30 stat=2024-09-30 epsTTM=0.3969 liqaShare=116105882 age=142d next_pub=2025-04-29 PASS external_unverified
+SAMPLE1214  94 sz003005 signal=2022-06-13 entry=2022-06-14 pub=2022-04-29 stat=2022-03-31 epsTTM=0.8008 liqaShare=36460000 age=45d next_pub=2022-08-16 PASS external_unverified
+SAMPLE1214  95 sz003007 signal=2021-08-24 entry=2021-08-25 pub=2021-04-30 stat=2021-03-31 epsTTM=0.5297 liqaShare=20000000 age=116d next_pub=2021-08-25 PASS external_unverified
+SAMPLE1214  96 sz003008 signal=2022-03-21 entry=2022-03-22 pub=2021-10-22 stat=2021-09-30 epsTTM=0.6941 liqaShare=39445573 age=150d next_pub=2022-04-11 PASS external_unverified
+SAMPLE1214  97 sz003010 signal=2024-03-14 entry=2024-03-15 pub=2023-10-31 stat=2023-09-30 epsTTM=0.4131 liqaShare=72278542 age=135d next_pub=2024-04-29 PASS external_unverified
+SAMPLE1214  98 sz003012 signal=2024-08-12 entry=2024-08-13 pub=2024-04-27 stat=2024-03-31 epsTTM=0.6034 liqaShare=1166679075 age=107d next_pub=2024-08-30 PASS external_unverified
+SAMPLE1214  99 sz003036 signal=2024-04-11 entry=2024-04-12 pub=2023-10-30 stat=2023-09-30 epsTTM=0.6571 liqaShare=56706250 age=164d next_pub=2024-04-16 PASS external_unverified
+SAMPLE1214 100 sz003043 signal=2024-05-17 entry=2024-05-20 pub=2024-04-30 stat=2024-03-31 epsTTM=1.1108 liqaShare=30142729 age=17d next_pub=2024-08-30 PASS external_unverified
+SAMPLE1214 violations=0/100 same_day_boundary=1/100
+EW1214 term=1.3572 mdd=-0.3080 nweeks=297
+VAR1214 epscold-frozen cost=0.250% term_med=2.3912 p10=2.0635 p90=2.7894 mdd_med=-0.1690 ntr_med=606.0 pool_cells=5287 seeds_ge2=29/30
+VAR1214 epscold-frozen cost=0.500% term_med=1.9868 p10=1.7125 p90=2.3209 mdd_med=-0.1923 ntr_med=606.0 pool_cells=5287 seeds_ge2=15/30
+VAR1214 epscold-frozen cost=1.000% term_med=1.3652 p10=1.1789 p90=1.6079 mdd_med=-0.2563 ntr_med=606.0 pool_cells=5287 seeds_ge2=0/30
+CURVE959 epscold-frozen cost=0.500% term_med=1.9868 p10=1.7125 p90=2.3209 mdd_med=-0.1923 mdd_p10=-0.2216 mdd_p90=-0.1522 seg21-23=1.1088 seg24-26=1.7528 yr2021=1.0318 yr2022=1.0572 yr2023=1.0097 yr2024=1.0412 yr2025=1.4066 yr2026=1.1661 weekly_t_self_med=1.48 vsEW_t_med=1.08 roll2021-2022=1.0814 roll2022-2023=1.0746 roll2023-2024=1.0764 roll2024-2025=1.5299
+ANCHOR1214 epscold 0.25/0.5/1% = 2.3912/1.9868/1.3652 match 4dp
+POOL1214 strict_pub_lt_signal cells=5287 diff_vs_frozen=6
+DIFF1214 strict sym=sz000919 signal=2021-03-30 frozen_in=1 frozen_pub=2021-03-30 frozen_eps=0.1292 variant_pub=2020-10-30 variant_eps=-0.0267
+DIFF1214 strict sym=sz002982 signal=2022-03-23 frozen_in=1 frozen_pub=2022-03-23 frozen_eps=0.2520 variant_pub=2021-10-26 variant_eps=-0.1509
+DIFF1214 strict sym=sh603822 signal=2023-04-21 frozen_in=0 frozen_pub=2023-04-21 frozen_eps=-0.6504 variant_pub=2022-10-25 variant_eps=0.8614
+DIFF1214 strict sym=sh603226 signal=2023-10-31 frozen_in=0 frozen_pub=2023-10-31 frozen_eps=-0.0234 variant_pub=2023-08-24 variant_eps=0.0122
+DIFF1214 strict sym=sz003001 signal=2024-04-17 frozen_in=1 frozen_pub=2024-04-17 frozen_eps=0.1485 variant_pub=2023-10-26 variant_eps=-0.6812
+DIFF1214 strict sym=sh603385 signal=2024-04-26 frozen_in=0 frozen_pub=2024-04-26 frozen_eps=-0.4420 variant_pub=2023-10-27 variant_eps=0.0173
+VAR1214 epscold-strict-lt-signal cost=0.250% term_med=2.2758 p10=1.9778 p90=2.6935 mdd_med=-0.1667 ntr_med=606.0 pool_cells=5287 seeds_ge2=26/30
+VAR1214 epscold-strict-lt-signal cost=0.500% term_med=1.8891 p10=1.6421 p90=2.2429 mdd_med=-0.1943 ntr_med=606.0 pool_cells=5287 seeds_ge2=11/30
+VAR1214 epscold-strict-lt-signal cost=1.000% term_med=1.3047 p10=1.1331 p90=1.5565 mdd_med=-0.2586 ntr_med=606.0 pool_cells=5287 seeds_ge2=0/30
+CURVE959 epscold-strict-lt-signal cost=0.500% term_med=1.8891 p10=1.6421 p90=2.2429 mdd_med=-0.1943 mdd_p10=-0.2227 mdd_p90=-0.1582 seg21-23=1.0716 seg24-26=1.7507 yr2021=0.9983 yr2022=1.0604 yr2023=1.0151 yr2024=1.0376 yr2025=1.4010 yr2026=1.1638 weekly_t_self_med=1.39 vsEW_t_med=1.01 roll2021-2022=1.0449 roll2022-2023=1.0735 roll2023-2024=1.0742 roll2024-2025=1.5239
+POOL1214 lag_pub_le_prev_trading_day cells=5288 diff_vs_frozen=7
+DIFF1214 lag1trading sym=sz000919 signal=2021-03-30 frozen_in=1 frozen_pub=2021-03-30 frozen_eps=0.1292 variant_pub=2020-10-30 variant_eps=-0.0267
+DIFF1214 lag1trading sym=sz002982 signal=2022-03-23 frozen_in=1 frozen_pub=2022-03-23 frozen_eps=0.2520 variant_pub=2021-10-26 variant_eps=-0.1509
+DIFF1214 lag1trading sym=sh603822 signal=2023-04-21 frozen_in=0 frozen_pub=2023-04-21 frozen_eps=-0.6504 variant_pub=2022-10-25 variant_eps=0.8614
+DIFF1214 lag1trading sym=sh603226 signal=2023-10-31 frozen_in=0 frozen_pub=2023-10-31 frozen_eps=-0.0234 variant_pub=2023-08-24 variant_eps=0.0122
+DIFF1214 lag1trading sym=sz003001 signal=2024-04-17 frozen_in=1 frozen_pub=2024-04-17 frozen_eps=0.1485 variant_pub=2023-10-26 variant_eps=-0.6812
+DIFF1214 lag1trading sym=sh603385 signal=2024-04-26 frozen_in=0 frozen_pub=2024-04-26 frozen_eps=-0.4420 variant_pub=2023-10-27 variant_eps=0.0173
+DIFF1214 lag1trading sym=sz002105 signal=2024-08-26 frozen_in=0 frozen_pub=2024-08-24 frozen_eps=-0.0080 variant_pub=2024-04-27 variant_eps=0.0316
+VAR1214 epscold-lag1trading cost=0.250% term_med=2.2758 p10=1.9778 p90=2.6935 mdd_med=-0.1667 ntr_med=606.0 pool_cells=5288 seeds_ge2=26/30
+VAR1214 epscold-lag1trading cost=0.500% term_med=1.8891 p10=1.6421 p90=2.2429 mdd_med=-0.1943 ntr_med=606.0 pool_cells=5288 seeds_ge2=11/30
+VAR1214 epscold-lag1trading cost=1.000% term_med=1.3047 p10=1.1331 p90=1.5565 mdd_med=-0.2586 ntr_med=606.0 pool_cells=5288 seeds_ge2=0/30
+CURVE959 epscold-lag1trading cost=0.500% term_med=1.8891 p10=1.6421 p90=2.2429 mdd_med=-0.1943 mdd_p10=-0.2227 mdd_p90=-0.1582 seg21-23=1.0716 seg24-26=1.7507 yr2021=0.9983 yr2022=1.0604 yr2023=1.0151 yr2024=1.0376 yr2025=1.4010 yr2026=1.1638 weekly_t_self_med=1.39 vsEW_t_med=1.01 roll2021-2022=1.0449 roll2022-2023=1.0735 roll2023-2024=1.0742 roll2024-2025=1.5239
+POOL1214 VOID_lookahead_pub_le_entry cells=5289 diff_vs_frozen=6
+DIFF1214 VOIDlookahead sym=sz002982 signal=2022-03-22 frozen_in=0 frozen_pub=2021-10-26 frozen_eps=-0.1509 variant_pub=2022-03-23 variant_eps=0.2520
+DIFF1214 VOIDlookahead sym=sh600228 signal=2022-04-29 frozen_in=0 frozen_pub=2021-10-30 frozen_eps=-0.0828 variant_pub=2022-04-30 variant_eps=0.0762
+DIFF1214 VOIDlookahead sym=sh603226 signal=2023-10-30 frozen_in=1 frozen_pub=2023-08-24 frozen_eps=0.0122 variant_pub=2023-10-31 variant_eps=-0.0234
+DIFF1214 VOIDlookahead sym=sz002105 signal=2024-08-23 frozen_in=1 frozen_pub=2024-04-27 frozen_eps=0.0316 variant_pub=2024-08-24 variant_eps=-0.0080
+DIFF1214 VOIDlookahead sym=sh603895 signal=2026-04-22 frozen_in=0 frozen_pub=2025-10-31 frozen_eps=-1.3714 variant_pub=2026-04-23 variant_eps=0.1702
+DIFF1214 VOIDlookahead sym=sh605151 signal=2026-04-24 frozen_in=0 frozen_pub=2025-10-30 frozen_eps=-0.1082 variant_pub=2026-04-27 variant_eps=0.1504
+VAR1214 VOID-lookahead-entryday cost=0.250% term_med=2.2910 p10=2.0313 p90=2.7566 mdd_med=-0.1814 ntr_med=608.0 pool_cells=5289 seeds_ge2=27/30
+VAR1214 VOID-lookahead-entryday cost=0.500% term_med=1.8945 p10=1.6862 p90=2.2921 mdd_med=-0.2025 ntr_med=608.0 pool_cells=5289 seeds_ge2=10/30
+VAR1214 VOID-lookahead-entryday cost=1.000% term_med=1.3085 p10=1.1606 p90=1.5856 mdd_med=-0.2749 ntr_med=608.0 pool_cells=5289 seeds_ge2=0/30
+CURVE959 VOID-lookahead-entryday cost=0.500% term_med=1.8945 p10=1.6862 p90=2.2921 mdd_med=-0.2025 mdd_p10=-0.2453 mdd_p90=-0.1719 seg21-23=1.0956 seg24-26=1.7759 yr2021=1.0318 yr2022=1.0572 yr2023=0.9962 yr2024=1.0255 yr2025=1.4084 yr2026=1.2129 weekly_t_self_med=1.39 vsEW_t_med=1.03 roll2021-2022=1.0814 roll2022-2023=1.0618 roll2023-2024=1.0452 roll2024-2025=1.4205
+CURVE959 mainboardEW term_med=1.3572 p10=1.3572 p90=1.3572 mdd_med=-0.3080 mdd_p10=-0.3080 mdd_p90=-0.3080 seg21-23=1.2018 seg24-26=1.1294 yr2021=1.2382 yr2022=0.9444 yr2023=1.0278 yr2024=1.0167 yr2025=1.3058 yr2026=0.8507 weekly_t_self_med=0.23 vsEW_t_med=nan roll2021-2022=1.1693 roll2022-2023=0.9706 roll2023-2024=1.0449 roll2024-2025=1.3276
+RAND1214 rand-cold-elig cost=0.500% term_med=0.9426 p10=0.7083 p90=1.7251 mdd_med=-0.3910
+CURVE959 rand-cold cost=0.500% term_med=0.9426 p10=0.7083 p90=1.7251 mdd_med=-0.3910 mdd_p10=-0.4835 mdd_p90=-0.2734 seg21-23=0.9429 seg24-26=1.0272 yr2021=1.1283 yr2022=0.8759 yr2023=0.9856 yr2024=1.0812 yr2025=1.0704 yr2026=0.8275 weekly_t_self_med=-0.33 vsEW_t_med=-0.60 roll2021-2022=0.9775 roll2022-2023=0.8357 roll2023-2024=1.1361 roll2024-2025=1.2754
+TRIALS1214 trials=1; audit + 3 predeclared timing sensitivities (strict/extra-lag/VOID lookahead diagnostic), 0 parameter search, no rule change; eps filter frozen 1132, engine 981, panel 942 ext; hist ~15000 param sets selection bias not removed
+NOTE1214 internal consistency only: parquet pubDate taken as announcement date, external announcement date/time-of-day unverified offline (same-day pubDate==signal day: intraday timing unverified, but entry is next-day close so an evening announcement on signal day is still usable before entry; strict variant bounds this); restatements/corrections after pubDate unverified (parquet is latest snapshot, epsTTM/liqaShare values may have been revised after first publication - unverified); duplicate (code,pubDate) picked row = last in parquet order after stable sort, statDate ordering checked, vendor row-order guarantee unverified; 2026-12-09..11 isST placeholder False/amount NaN unverified (942); delisted final-crash completeness unverified; dividend adjustment unverified; slippage beyond fixed cost unverified; legs selected knowing 2021-2026 in-sample/pseudo-OOS, true OOS unverified; 2021 from 01-04, 2026 to 12-11 incomplete. Paper only, no orders.
+DONE1214
