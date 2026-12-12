@@ -1,0 +1,76 @@
+FILE daily_bs.parquet bytes=194997967 sha256=4d6797284bb9cd15b0b4044c6f996a88a2e5af87bc4ee23774bc174cb2cc2fbc num_rows=6648798
+LEAN_DECODE amount n=6648798 null=11015 schema_has_amount=True
+LEAN_DECODE preclose n=6648798 null=2 date_dicts=[2168, 2168, 2168, 2168, 2168, 2168, 2168] code_dicts=[538, 530, 550, 526, 540, 534, 185]
+PANEL T=1500 N=3446 2020-09-28..2026-12-08
+ALIGN parquet_rows_in_panel=4737721/6648798
+FUNNEL adj lu_prev=90574 no_lu_prev2=67927 main_valid_nonST_price3=54278 rp60_le05=11971 open_band_9697=220
+FUNNEL preclose_raw lu_prev=97329 no_lu_prev2=71652 main_valid_nonST_price3=56949 rp60_le05=12727 open_band_9697=234
+FIRST_ROW_EXCLUDED n=5 2023-09-26/sh603276 2023-12-28/sh603004 2025-02-05/sz001395 2025-04-25/sh603202 2026-08-05/sz001232
+SETS adj=220 preclose_excl_first=229 adj_subset_pre=True extra=9 adj_only=0
+
+== REPRO adj220 n=220 top10_amt_pct_lu_median=0.892545 (583: 0.892545) rest210_median=0.790720 (583: 0.790720) total_net005_sum=+1.869564 net005_mean=+0.008498 win_net=0.5136 ==
+
+== A_FIXED_BANDS_0-0.2-0.4-0.6-0.8-1 ==
+Q1 n=2 amt_pct_range=[0.077220,0.145899] amt_pct_median=0.111559 gross_mean=+0.027015 net005_mean=+0.022015 net005_median=+0.022015 net005_sd=0.033893 net005_se=0.023966 win_net=0.5000 win_gross=1.0000 net005_sum=+0.044029 share_total_net=+0.0236 top10_count=0
+Q2 n=13 amt_pct_range=[0.209470,0.389152] amt_pct_median=0.311650 gross_mean=-0.027125 net005_mean=-0.032125 net005_median=-0.043961 net005_sd=0.058634 net005_se=0.016262 win_net=0.3077 win_gross=0.3077 net005_sum=-0.417619 share_total_net=-0.2234 top10_count=0
+Q3 n=23 amt_pct_range=[0.408163,0.587682] amt_pct_median=0.524125 gross_mean=+0.026564 net005_mean=+0.021564 net005_median=+0.016912 net005_sd=0.074311 net005_se=0.015495 win_net=0.6087 win_gross=0.6087 net005_sum=+0.495964 share_total_net=+0.2653 top10_count=1
+Q4 n=76 amt_pct_range=[0.611164,0.799807] amt_pct_median=0.717958 gross_mean=+0.008533 net005_mean=+0.003533 net005_median=-0.002153 net005_sd=0.060844 net005_se=0.006979 win_net=0.4737 win_gross=0.5132 net005_sum=+0.268503 share_total_net=+0.1436 top10_count=2
+Q5 n=106 amt_pct_range=[0.800315,0.999373] amt_pct_median=0.916040 gross_mean=+0.018950 net005_mean=+0.013950 net005_median=+0.006203 net005_sd=0.065833 net005_se=0.006394 win_net=0.5472 win_gross=0.5943 net005_sum=+1.478686 share_total_net=+0.7909 top10_count=7
+ADJACENT_DIFF net005_mean Q2-Q1=-0.054139 Q3-Q2=+0.053688 Q4-Q3=-0.018031 Q5-Q4=+0.010417
+MONOTONE_increasing=False Q5-Q1=-0.008065
+T_VS0 Q1 t=+0.9186 p=0.526999 p_bonf_x5=1.000000
+T_VS0 Q2 t=-1.9754 p=0.071674 p_bonf_x5=0.358372
+T_VS0 Q3 t=+1.3917 p=0.177937 p_bonf_x5=0.889685
+T_VS0 Q4 t=+0.5062 p=0.614201 p_bonf_x5=1.000000
+T_VS0 Q5 t=+2.1816 p=0.031369 p_bonf_x5=0.156843
+-- pairwise Welch A_FIXED_BANDS_0-0.2-0.4-0.6-0.8-1, Bonferroni x10 (alpha 0.005) --
+PAIR Q2-Q1 diff_mean=-0.054139 t=-1.8693 p=0.196682 p_bonf_x10=1.000000
+PAIR Q3-Q1 diff_mean=-0.000451 t=-0.0158 p=0.988831 p_bonf_x10=1.000000
+PAIR Q4-Q1 diff_mean=-0.018482 t=-0.7404 p=0.578540 p_bonf_x10=1.000000
+PAIR Q5-Q1 diff_mean=-0.008065 t=-0.3251 p=0.794323 p_bonf_x10=1.000000
+PAIR Q3-Q2 diff_mean=+0.053688 t=+2.3902 p=0.023293 p_bonf_x10=0.232931
+PAIR Q4-Q2 diff_mean=+0.035657 t=+2.0149 p=0.060264 p_bonf_x10=0.602643
+PAIR Q5-Q2 diff_mean=+0.046074 t=+2.6367 p=0.017980 p_bonf_x10=0.179796
+PAIR Q4-Q3 diff_mean=-0.018031 t=-1.0610 p=0.296772 p_bonf_x10=1.000000
+PAIR Q5-Q3 diff_mean=-0.007614 t=-0.4542 p=0.652947 p_bonf_x10=1.000000
+PAIR Q5-Q4 diff_mean=+0.010417 t=+1.1005 p=0.272680 p_bonf_x10=1.000000
+KRUSKAL H=6.7093 p=0.152069
+
+== B_SAMPLE_QUINTILES_44EACH ==
+Q1 n=44 amt_pct_range=[0.077220,0.634796] amt_pct_median=0.472908 gross_mean=+0.006039 net005_mean=+0.001039 net005_median=-0.001186 net005_sd=0.067235 net005_se=0.010136 win_net=0.4773 win_gross=0.5227 net005_sum=+0.045694 share_total_net=+0.0244 top10_count=1
+Q2 n=44 amt_pct_range=[0.638968,0.749525] amt_pct_median=0.693960 gross_mean=+0.009940 net005_mean=+0.004940 net005_median=-0.002153 net005_sd=0.058860 net005_se=0.008873 win_net=0.4773 win_gross=0.5227 net005_sum=+0.217341 share_total_net=+0.1163 top10_count=0
+Q3 n=44 amt_pct_range=[0.752435,0.836226] amt_pct_median=0.792725 gross_mean=+0.022463 net005_mean=+0.017463 net005_median=+0.015649 net005_sd=0.065689 net005_se=0.009903 win_net=0.5909 win_gross=0.5909 net005_sum=+0.768357 share_total_net=+0.4110 top10_count=3
+Q4 n=44 amt_pct_range=[0.836891,0.921826] amt_pct_median=0.882251 gross_mean=+0.020856 net005_mean=+0.015856 net005_median=+0.007047 net005_sd=0.063969 net005_se=0.009644 win_net=0.5455 win_gross=0.6364 net005_sum=+0.697661 share_total_net=+0.3732 top10_count=3
+Q5 n=44 amt_pct_range=[0.922854,0.999373] amt_pct_median=0.966442 gross_mean=+0.008193 net005_mean=+0.003193 net005_median=-0.005438 net005_sd=0.070276 net005_se=0.010595 win_net=0.4773 win_gross=0.5000 net005_sum=+0.140510 share_total_net=+0.0752 top10_count=3
+ADJACENT_DIFF net005_mean Q2-Q1=+0.003901 Q3-Q2=+0.012523 Q4-Q3=-0.001607 Q5-Q4=-0.012663
+MONOTONE_increasing=False Q5-Q1=+0.002155
+T_VS0 Q1 t=+0.1025 p=0.918870 p_bonf_x5=1.000000
+T_VS0 Q2 t=+0.5567 p=0.580638 p_bonf_x5=1.000000
+T_VS0 Q3 t=+1.7634 p=0.084941 p_bonf_x5=0.424704
+T_VS0 Q4 t=+1.6442 p=0.107431 p_bonf_x5=0.537153
+T_VS0 Q5 t=+0.3014 p=0.764547 p_bonf_x5=1.000000
+-- pairwise Welch B_SAMPLE_QUINTILES_44EACH, Bonferroni x10 (alpha 0.005) --
+PAIR Q2-Q1 diff_mean=+0.003901 t=+0.2896 p=0.772845 p_bonf_x10=1.000000
+PAIR Q3-Q1 diff_mean=+0.016424 t=+1.1590 p=0.249656 p_bonf_x10=1.000000
+PAIR Q4-Q1 diff_mean=+0.014817 t=+1.0591 p=0.292531 p_bonf_x10=1.000000
+PAIR Q5-Q1 diff_mean=+0.002155 t=+0.1470 p=0.883501 p_bonf_x10=1.000000
+PAIR Q3-Q2 diff_mean=+0.012523 t=+0.9418 p=0.348959 p_bonf_x10=1.000000
+PAIR Q4-Q2 diff_mean=+0.010916 t=+0.8330 p=0.407167 p_bonf_x10=1.000000
+PAIR Q5-Q2 diff_mean=-0.001746 t=-0.1264 p=0.899756 p_bonf_x10=1.000000
+PAIR Q4-Q3 diff_mean=-0.001607 t=-0.1162 p=0.907736 p_bonf_x10=1.000000
+PAIR Q5-Q3 diff_mean=-0.014269 t=-0.9839 p=0.327918 p_bonf_x10=1.000000
+PAIR Q5-Q4 diff_mean=-0.012663 t=-0.8839 p=0.379256 p_bonf_x10=1.000000
+KRUSKAL H=3.1631 p=0.530917
+
+SPEARMAN amt_pct_lu vs net005 rho=+0.026216 p=0.698984
+PEARSON amt_pct_lu vs net005 r=+0.059791 p=0.377463 (reference, fat right tail)
+SEGMENT 2021-2023 n=86 net005_mean=+0.019746 win_net=0.6047 spearman_rho=-0.145677 p=0.180788
+SEGMENT 2024-2026 n=134 net005_mean=+0.001279 win_net=0.4552 spearman_rho=+0.106385 p=0.221164
+YEAR 2021 n=23 net005_mean=+0.018432 win_net=0.5217 spearman_rho=-0.075099 p=0.733437
+YEAR 2022 n=53 net005_mean=+0.017101 win_net=0.6038 spearman_rho=-0.105386 p=0.452638
+YEAR 2023 n=10 net005_mean=+0.036789 win_net=0.8000 spearman_rho=-0.830303 p=0.002940
+YEAR 2024 n=29 net005_mean=+0.006937 win_net=0.4828 spearman_rho=+0.146305 p=0.448863
+YEAR 2025 n=25 net005_mean=+0.002326 win_net=0.4800 spearman_rho=+0.077692 p=0.712029
+YEAR 2026 n=80 net005_mean=-0.001100 win_net=0.4375 spearman_rho=+0.102157 p=0.367215
+TRIALS 1 descriptive calibre, 2 pre-declared quintile views (fixed bands + sample quintiles) of 1 ex-ante field; tests shown: per view 5 one-sample t (Bonferroni x5), 10 pairwise Welch (Bonferroni x10), 1 Kruskal; Spearman full + 2 segments + yearly reference. No threshold scan, no filter proposed, 442 unchanged. Note this field was flagged by 583 on the SAME 220 events, so all p-values here are in-sample/descriptive and further discounted by that prior look; Bonferroni above does not cover the 583 selection step.
+NOTE amt_pct denominator=main-board panel stocks with finite amount>0 that day (panel 3446 incl delisted, not full-market); amount unit/coverage beyond parquet column unverified; open-fill and sealed-limit-down deferral approx unverified as in 576/583. Events overlap in time and are not independent, so t/Kruskal p-values are optimistic. Paper only, no orders.
