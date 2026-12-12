@@ -1,0 +1,47 @@
+/home/hatch/workspace/goals/goal-4/hidden_files/helper-20261212-1527/out/770_cold_filter_marginal/run.py:51: RuntimeWarning: All-NaN slice encountered
+  hi60 = np.full_like(C, np.nan); hi60[59:] = np.nanmax(sw(Hf, 60, axis=0), axis=2)
+PANEL cache_full5_v2+bs_aligned_v2 T=1500 N=3446 2020-09-28..2026-12-08
+FIN fin_bs.csv.gz rows=110761 pubDate 2018-04-04..2026-11-02 epsTTM nonnull=110574
+FIN coverage stock-days hasfin=0.9573 loss(epsTTM<0)=0.2321 of panel; loss among hasfin=0.2424
+
+CELL FULL_price+fin price_on=True fin_on=True
+ FUNNEL signal_window=2020-12-31..2026-11-27 elig_stockdays=3903491 cand_stockdays_all=5277 cand_stockdays_gateopen=3649 exec_cand_stockdays=3572 exec_days=692 cand_per_execday=5.16 trades_med=606
+ COST 0.0025 terminal med=2.3824 p10=2.0151 p90=2.7619
+ COST 0.0050 terminal med=1.9806 p10=1.6679 p90=2.2983
+ COST 0.0100 terminal med=1.3602 p10=1.1434 p90=1.5927
+ COST 0.0050 terminal med=1.9806 p10=1.6679 p90=2.2983 mdd_med=-0.1923
+ SEG 2021-23 med=1.1088 p10=0.9948 | 2024-26 med=1.7497 p10=1.5821
+ YEARLY med 2021:+0.0318 2022:+0.0572 2023:+0.0097 2024:+0.0412 2025:+0.4179 2026:+0.1467
+ WEEKLY n=303 mean_log_excess_vs_EW=+0.00086 t_vs_EW=+0.580
+
+CELL DROP_price_fin_only price_on=False fin_on=True
+ FUNNEL signal_window=2020-12-31..2026-11-27 elig_stockdays=4130616 cand_stockdays_all=5547 cand_stockdays_gateopen=3824 exec_cand_stockdays=3748 exec_days=704 cand_per_execday=5.32 trades_med=490
+ COST 0.0050 terminal med=1.8074 p10=1.4363 p90=2.1445 mdd_med=-0.1787
+ SEG 2021-23 med=1.2794 p10=1.1632 | 2024-26 med=1.8130 p10=1.6611
+ YEARLY med 2021:+0.0953 2022:+0.0606 2023:+0.0877 2024:+0.0223 2025:+0.4195 2026:-0.0325
+ WEEKLY n=303 mean_log_excess_vs_EW=+0.00056 t_vs_EW=+0.387
+
+CELL DROP_fin_price_only=frozen price_on=True fin_on=False
+ FUNNEL signal_window=2020-12-31..2026-11-27 elig_stockdays=3903491 cand_stockdays_all=8425 cand_stockdays_gateopen=5894 exec_cand_stockdays=5754 exec_days=741 cand_per_execday=7.77 trades_med=686
+ COST 0.0050 terminal med=1.9272 p10=1.6709 p90=2.2990 mdd_med=-0.2455
+ SEG 2021-23 med=1.0942 p10=1.0399 | 2024-26 med=1.7810 p10=1.4975
+ YEARLY med 2021:-0.0207 2022:+0.0905 2023:+0.0271 2024:+0.2022 2025:+0.4520 2026:+0.0036
+ WEEKLY n=303 mean_log_excess_vs_EW=+0.00077 t_vs_EW=+0.519
+
+CELL DROP_both price_on=False fin_on=False
+ FUNNEL signal_window=2020-12-31..2026-11-27 elig_stockdays=4130616 cand_stockdays_all=9691 cand_stockdays_gateopen=6705 exec_cand_stockdays=6523 exec_days=753 cand_per_execday=8.66 trades_med=290
+ COST 0.0050 terminal med=1.2249 p10=1.1139 p90=1.4444 mdd_med=-0.1805
+ SEG 2021-23 med=1.1620 p10=1.0530 | 2024-26 med=1.6774 p10=1.4356
+ YEARLY med 2021:-0.0171 2022:+0.1652 2023:+0.0120 2024:+0.0342 2025:+0.0452 2026:-0.0049
+ WEEKLY n=303 mean_log_excess_vs_EW=-0.00072 t_vs_EW=-0.461
+
+MARGINAL (0.5% cost, median terminal, log diff vs FULL, weekly paired t of median-curve log diff vs FULL)
+ FULL_price+fin: med=1.9806 ratio_vs_FULL=1.0000 logdiff=+0.0000 weekly_t_vs_FULL=+nan
+ DROP_price_fin_only: med=1.8074 ratio_vs_FULL=0.9126 logdiff=-0.0915 weekly_t_vs_FULL=-0.519
+ DROP_fin_price_only=frozen: med=1.9272 ratio_vs_FULL=0.9731 logdiff=-0.0273 weekly_t_vs_FULL=-0.112
+ DROP_both: med=1.2249 ratio_vs_FULL=0.6185 logdiff=-0.4805 weekly_t_vs_FULL=-1.461
+ PRICE marginal (fin on): FULL/DROP_price=1.0958 ; (fin off): DROP_fin/DROP_both=1.5734
+ FIN marginal (price on): FULL/DROP_fin=1.0277 ; (price off): DROP_price/DROP_both=1.4755
+ ANCHOR frozen DROP_fin med=1.9272 vs P1 frozen cold_A 1.9264 diff=+0.0008
+ EW main-board daily-rebal no-cost terminal 2021-01-04..2026-11-30 = 1.3631
+TRIALS 4 cells, no parameter search; seeds 0-29 per cell (paired rng streams not identical picks)
