@@ -1,0 +1,104 @@
+=== A 日线面板 helper942/*_v3_ext.npz ===
+cache_full5_v3_ext.npz shape_days=1503 syms=3446 range=2020-09-28..2026-12-11 keys=['O', 'C', 'H', 'L', 'V', 'days', 'syms']
+  2026-12-04 O_nonnan=3193 C_nonnan=3193 H_nonnan=3193 L_nonnan=3193 V_nonnan=3192
+  2026-12-07 O_nonnan=3193 C_nonnan=3193 H_nonnan=3193 L_nonnan=3193 V_nonnan=3192
+  2026-12-08 O_nonnan=3192 C_nonnan=3192 H_nonnan=3192 L_nonnan=3192 V_nonnan=3191
+  2026-12-09 O_nonnan=3192 C_nonnan=3192 H_nonnan=3192 L_nonnan=3192 V_nonnan=3192
+  2026-12-10 O_nonnan=3192 C_nonnan=3192 H_nonnan=3192 L_nonnan=3192 V_nonnan=3192
+  2026-12-11 O_nonnan=3191 C_nonnan=3191 H_nonnan=3191 L_nonnan=3191 V_nonnan=3191
+  days_after_2026-08-07=84 last5=['2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11']
+bs_aligned_v3_ext.npz shape_days=1503 syms=3446 range=2020-09-28..2026-12-11 keys=['isST', 'amt', 'days', 'syms']
+  2026-12-04 isST_true=140 amt_nonnan=3192
+  2026-12-07 isST_true=140 amt_nonnan=3192
+  2026-12-08 isST_true=140 amt_nonnan=3191
+  2026-12-09 isST_true=0 amt_nonnan=0
+  2026-12-10 isST_true=0 amt_nonnan=0
+  2026-12-11 isST_true=0 amt_nonnan=0
+  days_after_2026-08-07=84 last5=['2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11']
+turn_aligned_v3_ext.npz shape_days=1503 syms=3446 range=2020-09-28..2026-12-11 keys=['turn', 'days', 'syms']
+  2026-12-04 turn_nonnan=3192
+  2026-12-07 turn_nonnan=3192
+  2026-12-08 turn_nonnan=3191
+  2026-12-09 turn_nonnan=0
+  2026-12-10 turn_nonnan=0
+  2026-12-11 turn_nonnan=0
+  days_after_2026-08-07=84 last5=['2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11']
+
+=== B data-3y manifest/summary (文件自报, 本脚本只读summary.json) ===
+total_rows=2313238 gap_rows=9575 gap_by_day={'2026-12-09': 3192, '2026-12-10': 3192, '2026-12-11': 3191} by_year2026={'trading_days': 228, 'rows': 727091, 'stocks': 3212}
+manifest口径: 2023-12-12..2026-12-11, 727交易日, 12-09..11新浪补9575行 amount/isST/turnover留空, 官方preclose全程缺失(见manifest.md)
+
+=== C HF分钟 (本地hf_backfill样本 + TODO第3项记录) ===
+hf_auc_s00.parquet rows=1356 cols=['code', 'auc_price', 'auc_vol_sh', 'auc_amt', 'date', 'auc_exact'] date=[2021-01-04..2026-08-07] n_nonempty=1356
+hf_m5_s00.parquet rows=66407 cols=['code', 'timestamp', 'open', 'high', 'low', 'close', 'volume', 'turnover'] timestamp=[2021-01-04 09:30:00..2026-08-07 10:25:00] n_nonempty=66407
+TODO第3项记录(未在本机全量核实): 试点73只/93650股日 2021-01-04..2026-08-06; HF数据集止于2026-08-07; 原始约35GB, 全量3446只须分片流式
+GAP_HF: 2026-08-07之后分钟数据本地无全量源; 2026-08-08..2026-12-11 日线面板该段84个交易日有日线、无分钟
+
+=== D 财报 cache_fin_bs.parquet ===
+cache_fin_bs rows=110761 cols=['code', 'pubDate', 'statDate', 'roeAvg', 'npMargin', 'gpMargin', 'netProfit', 'epsTTM', 'MBRevenue', 'totalShare', 'liqaShare', '__index_level_0__'] pubDate=[2018-04-04..2026-11-02] n_nonempty=110761 statDate=[2018-03-31..2026-09-30] n_nonempty=110761
+
+=== E 爬虫本地表 .crawl-tmp/run + fixes/run (只读) ===
+.crawl-tmp/run/ann/data/ann_202612.parquet rows=8503 cols=['art_code', 'code', 'name', 'title', 'type_name', 'type_code', 'notice_date', 'display_time', 'ei_time', 'source'] notice_date=[2026-12-07..2026-12-12] n_nonempty=8503 display_time=[2026-12-06 15:30:39:383..2026-12-12 00:00:00] n_nonempty=8503 ei_time=[2026-12-06 15:31:12:000..2026-12-11 16:34:10.0] n_nonempty=4274
+.crawl-tmp/run/margin/data/margin_2026.parquet rows=10864 cols=['DATE', 'MARKET', 'SCODE', 'SECNAME', 'RZYE', 'RQYL', 'RZRQYE', 'RQYE', 'RQMCL', 'RZRQYECZ', 'RZMRE', 'SZ', 'RZYEZB', 'RZMRE3D', 'RZMRE5D', 'RZMRE10D', 'RZCHE', 'RZCHE3D', 'RZCHE5D', 'RZCHE10D', 'RZJME', 'RZJME3D', 'RZJME5D', 'RZJME10D', 'RQMCL3D', 'RQMCL5D', 'RQMCL10D', 'RQCHL', 'RQCHL3D', 'RQCHL5D', 'RQCHL10D', 'RQJMG', 'RQJMG3D', 'RQJMG5D', 'RQJMG10D', 'SPJ', 'ZDF', 'RCHANGE3DCP', 'RCHANGE5DCP', 'RCHANGE10DCP', 'KCB', 'TRADE_MARKET_CODE', 'TRADE_MARKET', 'FIN_BALANCE_GR', 'SECUCODE'] DATE=[2026-12-04..2026-12-11] n_nonempty=10864
+.crawl-tmp/run/holders/data/holdernum.parquet rows=0 cols=['SECURITY_CODE', 'SECUCODE', 'SECURITY_NAME_ABBR', 'HOLDER_NUM', 'PRE_HOLDER_NUM', 'HOLDER_NUM_CHANGE', 'HOLDER_NUM_RATIO', 'INTERVAL_CHRATE', 'END_DATE', 'PRE_END_DATE', 'PRE_E_DATE', 'AVG_MARKET_CAP', 'AVG_HOLD_NUM', 'TOTAL_MARKET_CAP', 'TOTAL_A_SHARES', 'HOLD_NOTICE_DATE', 'HOLD_N_DATE', 'CHANGE_SHARES', 'CHANGE_REASON', 'CLOSE_PRICE', 'TRADE_MARKET_CODE', 'ORG_CODE', 'REPORT'] END_DATE=ALL_EMPTY PRE_END_DATE=ALL_EMPTY PRE_E_DATE=ALL_EMPTY HOLD_NOTICE_DATE=ALL_EMPTY HOLD_N_DATE=ALL_EMPTY
+.crawl-tmp/run/zt/data/zt_2026.parquet rows=153 cols=['date', 'pool', 'code', 'market', 'name', 'price', 'pct_chg', 'amount', 'float_mv', 'total_mv', 'turnover', 'limit_times', 'first_seal_time', 'last_seal_time', 'seal_fund', 'open_times', 'industry', 'zttj_days', 'zttj_ct', 'limit_price', 'amplitude', 'speed', 'pe', 'fba', 'dt_days', 'dt_open_times'] date=[2026-12-10..2026-12-11] n_nonempty=153 limit_times=[1.0..5.0] n_nonempty=108 first_seal_time=[100233.0..95933.0] n_nonempty=146 last_seal_time=[100327.0..95933.0] n_nonempty=115 open_times=[0.0..6.0] n_nonempty=146 zttj_days=[0.0..9.0] n_nonempty=146 dt_days=[1.0..2.0] n_nonempty=7 dt_open_times=[0.0..6.0] n_nonempty=7
+.crawl-tmp/run/hot/data/hot_2026.parquet rows=632 cols=['date', 'source', 'list', 'rank', 'code', 'rank_chg', 'extra', 'name', 'heat', 'pct_chg', 'time', 'main_board'] date=[2026-12-10..2026-12-11] n_nonempty=632 time=[04:03..16:34] n_nonempty=632
+run/lhb/data/*.parquet NO_FILE rows=0
+run/north/data/*.parquet NO_FILE rows=0
+run/auction/data/*.parquet NO_FILE rows=0
+run/bigorder/data/*.parquet NO_FILE rows=0
+run/board/data/*.parquet NO_FILE rows=0
+.crawl-tmp/fixes/run/lhb/data/lhb_2026.parquet rows=54 cols=['TRADE_DATE', 'DEAL_AMOUNT_RATIO', 'BILLBOARD_DEAL_AMT', 'FREE_MARKET_CAP', 'EXPLAIN', 'SECUCODE', 'SECURITY_CODE', 'CLOSE_PRICE', 'CHANGE_RATE', 'TURNOVERRATE', 'D1_CLOSE_ADJCHRATE', 'D2_CLOSE_ADJCHRATE', 'D5_CLOSE_ADJCHRATE', 'D10_CLOSE_ADJCHRATE', 'SECURITY_NAME_ABBR', 'EXPLANATION', 'BILLBOARD_SELL_AMT', 'BILLBOARD_BUY_AMT', 'SECURITY_INNER_CODE', 'BILLBOARD_NET_AMT', 'DEAL_NET_RATIO', 'ACCUM_AMOUNT', 'MARKET', 'CHANGE_TYPE', 'TRADE_ID', 'BUY_SEAT', 'SELL_SEAT', 'BUY_RATIO', 'SELL_RATIO', 'TRADE_MARKET', 'D30_CLOSE_ADJCHRATE', 'D20_CLOSE_ADJCHRATE', 'TRADE_MARKET_CODE', 'BUY_SEAT_NEW', 'SELL_SEAT_NEW', 'SECURITY_TYPE_CODE', 'SUM_BUY_AMT', 'SUM_SELL_AMT', 'NET_BS_AMT'] TRADE_DATE=[2026-12-10..2026-12-10] n_nonempty=54
+.crawl-tmp/fixes/run/lhb/data/lhbseat_2026.parquet rows=516 cols=['SECURITY_CODE', 'SECUCODE', 'TRADE_DATE', 'OPERATEDEPT_CODE', 'OPERATEDEPT_NAME', 'EXPLANATION', 'CHANGE_RATE', 'CLOSE_PRICE', 'ACCUM_AMOUNT', 'ACCUM_VOLUME', 'BUY', 'SELL', 'NET', 'RISE_PROBABILITY_3DAY', 'TOTAL_BUYER_SALESTIMES_3DAY', 'CHANGE_TYPE', 'OPERATEDEPT_CODE_OLD', 'TOTAL_BUYRIO', 'TOTAL_SELLRIO', 'TRADE_ID', 'side'] TRADE_DATE=[2026-12-10..2026-12-10] n_nonempty=516 RISE_PROBABILITY_3DAY=[100.0..90.0] n_nonempty=430 TOTAL_BUYER_SALESTIMES_3DAY=[1.0..939.0] n_nonempty=430
+.crawl-tmp/fixes/run/holders/data/holdernum.parquet rows=87 cols=['SECURITY_CODE', 'SECUCODE', 'SECURITY_NAME_ABBR', 'HOLDER_NUM', 'PRE_HOLDER_NUM', 'HOLDER_NUM_CHANGE', 'HOLDER_NUM_RATIO', 'INTERVAL_CHRATE', 'END_DATE', 'PRE_END_DATE', 'PRE_E_DATE', 'AVG_MARKET_CAP', 'AVG_HOLD_NUM', 'TOTAL_MARKET_CAP', 'TOTAL_A_SHARES', 'HOLD_NOTICE_DATE', 'HOLD_N_DATE', 'CHANGE_SHARES', 'CHANGE_REASON', 'CLOSE_PRICE', 'TRADE_MARKET_CODE', 'ORG_CODE', 'REPORT'] END_DATE=[2026-07-31..2026-12-08] n_nonempty=87 PRE_END_DATE=[2026-06-30..2026-11-30] n_nonempty=87 PRE_E_DATE=[06/30..11/30] n_nonempty=87 HOLD_NOTICE_DATE=[2026-12-09..2026-12-10] n_nonempty=87 HOLD_N_DATE=[12/09..12/10] n_nonempty=87
+.crawl-tmp/fixes/run/board_test/data/board_2026.parquet rows=3 cols=['date', 'kind', 'code', 'name', 'price', 'pct_chg', 'volume', 'amount', 'turnover', 'mktcap', 'n_up', 'n_down', 'main_net', 'main_net_pct', 'xl_net', 'xl_net_pct', 'l_net', 'l_net_pct', 'm_net', 'm_net_pct', 's_net', 's_net_pct', 'leader_name', 'leader_code', 'rank_amount', 'rank_main_net'] date=[2026-12-10..2026-12-10] n_nonempty=3
+.crawl-tmp/fixes/run/board_test/data/boardmem_202612.parquet rows=1 cols=['date', 'code', 'name', 'pct_chg', 'amount', 'main_net', 'board', 'kind'] date=[2026-12-10..2026-12-10] n_nonempty=1
+fixes/run/north_day/data/*.parquet NO_FILE rows=0
+fixes/run/north_q/data/*.parquet NO_FILE rows=0
+fflow_sina files=17 (s0单分片样本, 非全市场)
+  s0_fflow_sina_2024.parquet rows=482 cols=['date', 'code', 'trade', 'changeratio', 'turnover', 'netamount', 'ratioamount', 'r0_net', 'r0_ratio', 'r0x_ratio', 'cnt_r0x_ratio', 'cate_ra', 'cate_na'] date=[2024-01-02..2024-12-31] n_nonempty=482
+  s0_fflow_sina_2025.parquet rows=486 cols=['date', 'code', 'trade', 'changeratio', 'turnover', 'netamount', 'ratioamount', 'r0_net', 'r0_ratio', 'r0x_ratio', 'cnt_r0x_ratio', 'cate_ra', 'cate_na'] date=[2025-01-02..2025-12-31] n_nonempty=486
+  s0_fflow_sina_2026.parquet rows=456 cols=['date', 'code', 'trade', 'changeratio', 'turnover', 'netamount', 'ratioamount', 'r0_net', 'r0_ratio', 'r0x_ratio', 'cnt_r0x_ratio', 'cate_ra', 'cate_na'] date=[2026-01-05..2026-12-11] n_nonempty=456
+
+=== F ashare-data/research/data parquet盘点 ===
+bond_china_yield_govt10y.parquet rows=1482 cols=['曲线名称', '日期', '3月', '6月', '1年', '3年', '5年', '7年', '10年', '30年']
+bond_china_yield_raw.parquet rows=4446 cols=['曲线名称', '日期', '3月', '6月', '1年', '3年', '5年', '7年', '10年', '30年']
+cache_fin_bs.parquet rows=110761 cols=['code', 'pubDate', 'statDate', 'roeAvg', 'npMargin', 'gpMargin', 'netProfit', 'epsTTM', 'MBRevenue', 'totalShare', 'liqaShare', '__index_level_0__'] pubDate=[2018-04-04..2026-11-02] n_nonempty=110761 statDate=[2018-03-31..2026-09-30] n_nonempty=110761
+fund_new_found_em_raw.parquet rows=7361 cols=['基金代码', '基金简称', '发行公司', '基金类型', '集中认购期', '募集份额', '成立日期', '成立来涨幅', '基金经理', '申购状态', '优惠费率']
+fund_new_issue_weekly.parquet rows=199 cols=['week', 'n_funds', 'total_shares']
+margin_sse_daily.parquet rows=1438 cols=['信用交易日期', '融资余额', '融资买入额', '融券余量', '融券余量金额', '融券卖出量', '融资融券余额']
+zt_pool_20261209.parquet rows=53 cols=['序号', '代码', '名称', '涨跌幅', '最新价', '成交额', '流通市值', '总市值', '换手率', '封板资金', '首次封板时间', '最后封板时间', '炸板次数', '涨停统计', '连板数', '所属行业']
+zt_pool_20261210.parquet rows=59 cols=['序号', '代码', '名称', '涨跌幅', '最新价', '成交额', '流通市值', '总市值', '换手率', '封板资金', '首次封板时间', '最后封板时间', '炸板次数', '涨停统计', '连板数', '所属行业']
+zt_pool_dtgc_20261209.parquet rows=7 cols=['序号', '代码', '名称', '涨跌幅', '最新价', '成交额', '流通市值', '总市值', '动态市盈率', '换手率', '封单资金', '最后封板时间', '板上成交额', '连续跌停', '开板次数', '所属行业']
+zt_pool_dtgc_20261210.parquet rows=1 cols=['序号', '代码', '名称', '涨跌幅', '最新价', '成交额', '流通市值', '总市值', '动态市盈率', '换手率', '封单资金', '最后封板时间', '板上成交额', '连续跌停', '开板次数', '所属行业']
+other_files: ['README.md', 'cache_bk_members.pkl', 'cache_bkflow_hist.pkl', 'cache_cyq5.npz', 'cache_events5.pkl', 'cache_float.pkl', 'cache_full5.npz.part00', 'cache_full5.npz.part01', 'cache_full5.npz.part02', 'cache_full5.npz.part03', 'cache_full5.npz.part04', 'cache_gdhs_res.pkl', 'cache_inst_res.pkl', 'cache_pre_top.pkl.part00', 'cache_pre_top.pkl.part01', 'hist_002197_20261208_20261210_sina.json', 'margin_szse_daily_progress.json', 'r18w_dragon_sentiment.npz', 'zt_pool_runs.log']
+
+=== G HELPER_TODO未打勾项与数据卡点分类 ===
+numbered_items=1338 unchecked=17 unchecked_ids=[3, 5, 17, 39, 41, 51, 92, 94, 96, 99, 100, 549, 1334, 1335, 1336, 1337, 1338]
+[DATA_BLOCKED] 3. 用 HF vessel888/china-a-share-1min-ohlcv 算 2021–2026 每只主板股每日：开盘 5 分钟涨幅和量、尾盘 30 分钟涨幅和量、日内最高时点，存 parquet 推仓库。 【试点 2026-12-11 13:50，未打勾：73只、93650股日（2021-01-04至2026-08-06）已算并推 research/helper/03_HF一分钟日内/；全量3446只受阻——HF原始约35
+[DATA_BLOCKED] 5. 龙虎榜、北向持股、融资余额、股东户数四个爬虫全量回填 2021 至今，推仓库并写字段说明。 【2026-12-11 16:26 三源已推 research/helper/05_crawlers_backfill/：龙虎榜明细79126行+席位758357行、融资2531602行（缺2021-06-30源站空）、股东户数162675行，均2021至今0重复；北向源站繁忙0行未回填（2024-08-19后仅季度披露），待Actions
+[DATA_BLOCKED] 17. 北向持股连续 5 日增加且股价未涨（5 日涨幅<3%），持 10／20 日。 【卡点 2026-12-11 17:52 未打勾：北向0行，源站三探针code9701服务器繁忙、Release north 404；2024-08-19后无日频、信号不可构造，证据+可复跑脚本已推 research/helper/17_north/，数据到位重测。】
+[DATA_BLOCKED] 39. 回购专项：回购金额占市值比例、回购价上限相对现价溢价，分档测 20/60 日。 【卡点 2026-12-11 18:29 未打勾：04表无回购金额/价上限/市值字段，核心两分档n=0未核实；plan基线持20超额+1.4133%周t=0.491、篮子1.1977未过线，证据推 research/helper/39_buyback/，补正文爬取后重测。】
+[DATA_BLOCKED] 41. 股权激励草案公告：行权价相对现价、业绩考核目标高低，测 20/60/120 日。 【卡点 2026-12-11 18:35 未打勾：行权价/考核目标字段缺失核心分档n=0未核实；草案基线持20超额+1.2623% t=3.929、持60+2.9818% t=4.171但回撤-42.5%/-53.0%观察未过线，推 research/helper/41_incentive/，补正文解析后只测首版重测。】
+[DATA_BLOCKED] 51. 北向持股 + 冷门池交叉。 【卡点 2026-12-11 18:54 未打勾：北向仍0行code9701，季度版每季冷门候选中位仅3只结构性过薄，证据推 research/helper/51_north_cold/。】
+[FUTURE_SAMPLE] 92. W4晚段衰减判别：固定中心格（开盘带[0.96,0.97]、rp60≤0.5、持1日、扣0.5%）只记录2026-12-14起新信号，满50笔净均值<0.005退役、≥0.01且周t>2维持观察，期间禁调参禁延迟追价。
+[FUTURE_SAMPLE] 94. 81质押排雷预注册复核：62基线冻结仅剔总质押>30%一格（扣0.5%），2018–20+纸面期双样本外回撤不劣且终值差≥0才列排雷名单候选，否则永久不进定稿。 【半判定 2026-12-11 22:52 未打勾：2018–20双腿过线（EXCL30终值1.0839 vs基线1.0315、回撤-0.1845 vs -0.2142）但增量周t=0.476不显著、纸面期未开始未核实，不列排雷候选，待纸面期同标准复判（94_pledg
+[FUTURE_SAMPLE] 96. 竞价快照成本实测：12-14起真实9:25快照满20个交易日后一次性判冷门/W4竞价填充与滑点（5万/20万两档），不满足则成本假设上调至实测95分位重报、平衡成本<1%降级。
+[FUTURE_SAMPLE] 99. 冷门纸面跟踪判别：62规则全冻结纸面3个月（12-14起）逐日记候选数/门状态/扣0.5%净收益，期满累计≤0或候选枯竭日占比≥50%则降级观察，期间禁改规则禁叠过滤。
+[FUTURE_SAMPLE] 100. WEEKLY_2与月度诚实复核：12-17前更新周报、其后每月结算纸面收益与92–99判别进度、入账新增试验数、续写DEAD_ENDS，无过线明说无。 【定义见 research/helper/92_100_plan/plan.md，2026-12-11 22:26】
+[DATA_BLOCKED] 549. 数据落地真复跑（条件项）：12-10/11日线与12月公告任一落地后，冷门+R2用新数据重跑并标注新增样本天数；未落地则写缺失证据不凑数。交付 research/helper/549_data_landed_rerun/（report.md含P2固定表+run.py+output.txt）。 【2026-12-12 09:42 数据未落地未打勾：面板止2026-12-08，证据549_data_landed_rerun，落地后
+[QUEUE] 1334. 换手与持仓天数分布：平均持仓、年换手，成本占收益比；交付 research/helper/1334_*/（report.md+run.py+output.txt，按P2固定表）。
+[QUEUE] 1335. 行业集中度：冷门池候选按行业占比，单一行业超30%的月份表现；交付 research/helper/1335_*/（report.md+run.py+output.txt，按P2固定表）。
+[QUEUE] 1336. 市场状态分层：指数20日趋势上/下/震荡三态下冷门池与恐慌腿收益；交付 research/helper/1336_*/（report.md+run.py+output.txt，按P2固定表）。
+[QUEUE] 1337. 数据完整性：2026-08-07之后数据源缺口，补源方案或标明截止，列受影响项目；交付 research/helper/1337_*/（report.md+run.py+output.txt，按P2固定表）。
+[QUEUE] 1338. 一页总览 research/helper/00_summary.md：达标线项目清单、证伪方向清单、仍待验证清单（取代各微切片索引）；交付 research/helper/1338_*/（report.md+run.py+output.txt，按P2固定表）。
+category_counts= {'DATA_BLOCKED': 7, 'FUTURE_SAMPLE': 5, 'QUEUE': 5}
+
+=== H 缺口汇总(机器可读) ===
+GAP1 HF分钟: 止2026-08-07(TODO记录), 之后无全量分钟源, 本地仅1只hf_backfill样本
+GAP2 日线amount/isST/turnover: 2026-12-09..11占位/NaN(新浪无此字段), 官方preclose全程缺失
+GAP3 北向: 本地0行, 2024-08-19后无日频(季度披露), 源站繁忙code9701(TODO记录)
+GAP4 公告正文字段: 回购金额/价上限/激励行权价/考核目标缺失(TODO 39/41), 本地ann仅2026-12月表
+GAP5 财报: pubDate max见D段, statDate max见D段; 其后新财报未补(未核实应补量)
+GAP6 龙虎榜/股东户数本地run目录: lhb run无文件(仅fixes测试表), holders见E段; 全量回填表在仓库Release未在本机核实(TODO第5项自报行数)
+DONE1337
