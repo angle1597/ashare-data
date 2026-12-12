@@ -247,7 +247,7 @@ def main():
     # ---- dry-run 5 场景不变量(21 列)----
     rows = synthetic_rows()
     buf = io.StringIO()
-    w = csv.DictWriter(buf, fieldnames=TEMPLATE_COLUMNS)
+    w = csv.DictWriter(buf, fieldnames=TEMPLATE_COLUMNS, lineterminator="\n")
     w.writeheader()
     for r in rows:
         w.writerow(r)
