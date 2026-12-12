@@ -1,0 +1,53 @@
+item=812_cold_template21 deliver_date=2026-12-12 shadow_start=2026-12-14
+shadow_start_weekday=Monday deliver_before_start=True days_before_start=2
+check deliver_before_2026-12-14_first_record: PASS
+expected_hash=741eae4d98f76651ec303fe65036a09920abb680f38b12e32023f578ba06b337
+recomputed_hash=741eae4d98f76651ec303fe65036a09920abb680f38b12e32023f578ba06b337
+hash_match=True
+check hash_matches_792_797_802_frozen: PASS
+control_mutate_slots_8_to_9: hash_changed=True
+check control_hash_sensitive[slots_8_to_9]: PASS
+template_cols_792=20 formal_nav_1pct_in_792=False
+template_cols=21 unique=21 formal_nav_1pct_in_template=True formal_nav_1pct_index=16 prev_col=formal_nav_0.5pct next_col=shadow_and_nav_0.5pct
+template=entry_date,signal_date,signal_gate_open,entry_gate_open,and_gate_open,signal_index_level,signal_ma20,entry_index_level,entry_ma20,formal_candidates,formal_buys,shadow_and_buys,shadow_entry_buys_descriptive,blocked_by_and,exits_due_today,formal_nav_0.5pct,formal_nav_1pct,shadow_and_nav_0.5pct,shadow_and_nav_1pct,data_source_and_timestamp,notes
+only_added_vs_792=['formal_nav_1pct'] original_20_order_preserved=True
+check template_21_cols_no_dup: PASS
+check only_addition_is_formal_nav_1pct_after_formal_nav_0.5pct: PASS
+criterion c1_nav_ratio_0.5pct>=1.10: needs=['formal_nav_0.5pct', 'shadow_and_nav_0.5pct'] missing_in_template=[]
+criterion c2_nav_ratio_1pct>=1.05: needs=['formal_nav_1pct', 'shadow_and_nav_1pct'] missing_in_template=[]
+criterion c3_blocked_mean<=-1pct_win<=45pct: needs=['blocked_by_and', 'exits_due_today'] missing_in_template=[]
+criterion c4_drawdown_tol_5pp: needs=['formal_nav_0.5pct', 'shadow_and_nav_0.5pct'] missing_in_template=[]
+criterion c5_shadow_trades>=60pct_formal: needs=['formal_buys', 'shadow_and_buys'] missing_in_template=[]
+criterion_field_gaps=[]
+check all_5_criteria_fields_in_template_c2_closed: PASS
+conventions_count=6
+convention 1_cost_application: 往返总成本:每笔净因子=(卖出价/买入价)*(1-cost);cost 取 0.005 记 0.5% 列、0.01 记 1% 列;未平仓标记时即预扣全额往返成本,卖出日不重复扣
+convention 2_slot_weight_and_cash: 8 槽等权:每笔入场分配额=入场前当日 NAV/8;空槽为现金收益 0 不计息;NAV=现金+全部持仓标记值;复利经后续入场分配额体现;首记前起始 NAV=1.0
+convention 3_slot_contention: 槽满处置:8 槽全满时新候选跳过不买、不替换、不排队;同日候选多于空槽数时按 formal_candidates 原顺序取前空槽数;被跳过代码记当日 notes 的 slot_full_skip=代码清单;正式账与 AND 影子账各自独立 8 槽同法;blocked 队列只跟踪不占影子槽
+convention 4_actual_exit_date: 实际卖出日:exits_due_today 记到期代码;到期日可卖则当日收盘卖,跌停封死/停牌顺延至首个可卖交易日收盘;卖出当日行 notes 记 actual_exit=代码@实际卖出日(到期日);blocked 同法记 blocked_actual_exit=代码@实际卖出日(到期日)
+convention 5_price_basis: 价格源与复权:买入/卖出/标记收益用后复权收盘价;封涨停/跌停封死判定用不复权价;价格源与时间戳逐日记 data_source_and_timestamp,全程同一源不得中途换源;停牌标记用最近可得后复权收盘价;退市用最后可得收盘价并在 notes 标注 delisted_last_close
+convention 6_nav_marking: 未平仓标记:逐日收盘标记,NAV 含未平仓;单笔标记值=分配额*(标记价/买入价)*(1-cost);正式与影子同法;无候选/双关日照常记行;缺数据日 notes 标注缺失原因不得事后补记门状态
+convention_notes=CONVENTION_FROZEN_2026-12-12_before_first_record_2026-12-14;1_cost=roundtrip_total_net_factor=(exit/entry)*(1-cost)_cost_0.005_or_0.01_pre-deducted_in_marking_no_double_charge_at_exit;2_slot_weight=8_slots_each_entry_alloc=NAV_before_entry/8_empty_slot_cash_0_no_interest_NAV=cash+marked_positions_start_NAV=1.0;3_slot_full=skip_no_replace_no_queue_same_day_take_in_formal_candidates_order_skipped_in_notes_slot_full_skip=;formal_and_shadow_each_own_8_slots_blocked_no_slot;4_actual_exit=due_in_exits_due_today_defer_sealed_limit_down_or_suspension_to_first_sellable_close_notes_actual_exit=code@actual(due)_blocked_actual_exit=code@actual(due);5_price=hfq_close_for_returns_unadjusted_for_limit_lock_judgement_source_in_data_source_and_timestamp_same_source_throughout_suspension_last_close_delisted_last_close_noted;6_nav_marking=daily_close_incl_open_positions_alloc*(mark/entry)*(1-cost)_formal_shadow_same_method_record_row_even_no_candidate_or_both_closed
+check six_conventions_defined: PASS
+check convention_notes_cover_6_items: PASS
+template_file=cold_shadow_template21.csv rows=2 header_cols=21 first_row_cols=21 first_row_entry_date=CONVENTION_FROZEN_NOT_DATA
+check template_file_header_eq_21_cols: PASS
+check template_file_first_row_is_convention_row: PASS
+--- dry-run synthetic rows (EXAMPLE_NOT_DATA, not market data, not signals) ---
+entry_date,signal_date,signal_gate_open,entry_gate_open,and_gate_open,signal_index_level,signal_ma20,entry_index_level,entry_ma20,formal_candidates,formal_buys,shadow_and_buys,shadow_entry_buys_descriptive,blocked_by_and,exits_due_today,formal_nav_0.5pct,formal_nav_1pct,shadow_and_nav_0.5pct,shadow_and_nav_1pct,data_source_and_timestamp,notes
+EXAMPLE_NOT_DATA,EXAMPLE,True,True,True,EXAMPLE,EXAMPLE,EXAMPLE,EXAMPLE,EXAMPLE_A;EXAMPLE_B,EXAMPLE_A;EXAMPLE_B,EXAMPLE_A;EXAMPLE_B,EXAMPLE_A;EXAMPLE_B,,,EXAMPLE,EXAMPLE,EXAMPLE,EXAMPLE,EXAMPLE_NOT_DATA,dry_run_scenario=both_open
+EXAMPLE_NOT_DATA,EXAMPLE,True,False,False,EXAMPLE,EXAMPLE,EXAMPLE,EXAMPLE,EXAMPLE_A;EXAMPLE_B,EXAMPLE_A;EXAMPLE_B,,,EXAMPLE_A;EXAMPLE_B,,EXAMPLE,EXAMPLE,EXAMPLE,EXAMPLE,EXAMPLE_NOT_DATA,dry_run_scenario=signal_only_blocked
+EXAMPLE_NOT_DATA,EXAMPLE,False,True,False,EXAMPLE,EXAMPLE,EXAMPLE,EXAMPLE,EXAMPLE_A;EXAMPLE_B,,,EXAMPLE_A;EXAMPLE_B,,,EXAMPLE,EXAMPLE,EXAMPLE,EXAMPLE,EXAMPLE_NOT_DATA,dry_run_scenario=entry_only
+EXAMPLE_NOT_DATA,EXAMPLE,False,False,False,EXAMPLE,EXAMPLE,EXAMPLE,EXAMPLE,EXAMPLE_A;EXAMPLE_B,,,,,,EXAMPLE,EXAMPLE,EXAMPLE,EXAMPLE,EXAMPLE_NOT_DATA,dry_run_scenario=both_closed
+EXAMPLE_NOT_DATA,EXAMPLE,True,True,True,EXAMPLE,EXAMPLE,EXAMPLE,EXAMPLE,,,,,,,EXAMPLE,EXAMPLE,EXAMPLE,EXAMPLE,EXAMPLE_NOT_DATA,dry_run_scenario=both_open_no_candidate
+scenario both_open: signal=True entry=True formal=2 and=2 entry_desc=2 blocked=0 invariants=PASS
+scenario signal_only_blocked: signal=True entry=False formal=2 and=0 entry_desc=0 blocked=2 invariants=PASS
+scenario entry_only: signal=False entry=True formal=0 and=0 entry_desc=2 blocked=0 invariants=PASS
+scenario both_closed: signal=False entry=False formal=0 and=0 entry_desc=0 blocked=0 invariants=PASS
+scenario both_open_no_candidate: signal=True entry=True formal=0 and=0 entry_desc=0 blocked=0 invariants=PASS
+check dry_run_5_scenarios_gate_invariants_21col: PASS
+
+checks_pass=11/11
+verdict=TEMPLATE21_DELIVERED__FORMAL_NAV_1PCT_ADDED__6_CONVENTIONS_FROZEN__HASH_UNCHANGED__READY_FOR_2026-12-14_FIRST_RECORD
+adoption=use cold_shadow_template21.csv from 2026-12-14; keep CONVENTION row, record from next row; skip entry_date starting with CONVENTION at readout; 792 original files untouched; rule change would need new preregistration
+no_rule_change=true no_792_file_change=true no_backtest_run=true no_parameter_search=true synthetic_rows_only=true
