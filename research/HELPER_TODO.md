@@ -643,7 +643,7 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 518. 2026年以来实盘式样本外：冷门池规则冻结后2026-01至今逐周结果，不得改规则。交付 research/helper/518_cold_2026_frozen/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:05 2026冻结回放0.5%终值1.0389不过线且全段伪OOS（真OOS=0天），周t不显著，维持观察/纸面（518_cold_2026_frozen）。
 519. 数据止于2026-12-08的补数检查：列出缺失日、缺失票，补齐到最新交易日，重跑冷门池最近4周。交付 research/helper/519_data_update/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:05 daily_bs实际止2026-12-09，缺12-10/12-11两日本地补不了未爬新源，最近4周6候选0笔完成最终未核实（519_data_update）。
 520. 历史涨停/退市/ST标签抽样核对：随机200个股日对照交易所公告口径，给错误率。交付 research/helper/520_label_audit/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:05 外部公告对照未核实，内部硬不一致全零，luS漏记ST 5%封板17769股日、cache/bs收盘差10.3028%口径待核（520_label_audit）。
-521. 本批全部结论汇总：逐项一行，按证伪/观察/过线分类，给唯一清单与下一步建议，交付总表。交付 research/helper/521_batch_summary/（report.md含P2固定表+run.py+output.txt）。
+521. 本批全部结论汇总：逐项一行，按证伪/观察/过线分类，给唯一清单与下一步建议，交付总表。交付 research/helper/521_batch_summary/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:10 497–520全24项无一过线（证伪14/观察10/过线0），冷门与W4维持观察/纸面不升级（521_batch_summary）。
 
 ### I 节（Hark 2026-12-12 09:10 续派，522–545）
 522. 冷门池规则冻结纸面台账首周模板核验：用2026-12-14前最新数据生成首批候选清单，字段齐全、剔除涨停买不进。交付 research/helper/522_cold_first_batch/（report.md含P2固定表+run.py+output.txt）。
@@ -670,3 +670,4 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 543. R2公告窄口近况复核：同上，注明公告日期字段来源与未来函数检查。交付 research/helper/543_r2_recheck/（report.md含P2固定表+run.py+output.txt）。
 544. 未来函数全面审计：列出所有已✅回测用到的信号日期字段，逐项确认信号只用t−1及以前信息。交付 research/helper/544_lookahead_audit/（report.md含P2固定表+run.py+output.txt）。
 545. 本批汇总：522–544逐项一行，分证伪/观察/过线，给下一步建议。交付 research/helper/545_batch_summary_2/（report.md含P2固定表+run.py+output.txt）。
+
