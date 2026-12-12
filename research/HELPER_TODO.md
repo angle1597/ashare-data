@@ -694,8 +694,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 555. 12-14开盘前就绪总核验：522模板/550台账/124记录器三链路dry-run汇总，失败写原因不改规则。交付 research/helper/555_preopen_ready/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:47 回放层三链路dry-run过（35项PASS29/FAIL0/PENDING6），真实层三缺口（12-10/11面板、12-14真实竞价、EXACT原始涨停价源）未核实，不改规则（555_preopen_ready）。
 
 ### L 节（自续写 2026-12-12 09:47，551–555 已交、541/544 补勾，无过线，续写 556–560；不扫新参数）
-556. 索引增量更新六：把541/544/546–555结论并入research/helper/00_index.md，正式过线计数复核。交付 research/helper/556_index_update6/（report.md含P2固定表+run.py+output.txt）。
-557. preclose字段核验（552遗留）：daily_bs.parquet的preclose覆盖率与除权参考价口径，未复权推算涨停价与adj版差异归因，不可读写缺失证据。交付 research/helper/557_preclose_check/（report.md含P2固定表+run.py+output.txt）。
-558. 冷门单票抽样分布：每信号日从候选随机抽1只（单票规则对照八槽篮子，553右尾延伸），终值分布与翻倍概率，只描述不推荐。交付 research/helper/558_cold_single_pick/（report.md含P2固定表+run.py+output.txt）。
-559. EXACT台账limit_price_raw推算值填充dry-run：按552口径填550台账字段并标注derived，判别公式不变、官方价不混入。交付 research/helper/559_exact_ledger_fill/（report.md含P2固定表+run.py+output.txt）。
-560. DAILY_20261212增量汇总二：更新至555、正式过线复核、12-14触发项与数据落地卡点。交付 research/helper/560_daily_update2/（report.md含P2固定表+run.py+output.txt）。
+556. 索引增量更新六：把541/544/546–555结论并入research/helper/00_index.md，正式过线计数复核。交付 research/helper/556_index_update6/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:53 索引453→464条（541/544/546-555共11条），正式过线仍0；467-540/542/543/545未并入已明示缺口（556_index_update6）。
+557. preclose字段核验（552遗留）：daily_bs.parquet的preclose覆盖率与除权参考价口径，未复权推算涨停价与adj版差异归因，不可读写缺失证据。交付 research/helper/557_preclose_check/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:53 preclose可读且为除权参考价口径（覆盖6,648,798行空值2行），preclose推算EXACT=234剔5首日误报后=raw229、adj220为真子集（557_preclose_check）。
+558. 冷门单票抽样分布：每信号日从候选随机抽1只（单票规则对照八槽篮子，553右尾延伸），终值分布与翻倍概率，只描述不推荐。交付 research/helper/558_cold_single_pick/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:53 单票200种子中位2.2118/P(≥2)=0.58高于八槽，但p10 1.1780、MDD-0.3890、周t=0.99不显著、去最好1笔降至1.5694，不过线不推荐单票（558_cold_single_pick）。
+559. EXACT台账limit_price_raw推算值填充dry-run：按552口径填550台账字段并标注derived，判别公式不变、官方价不混入。交付 research/helper/559_exact_ledger_fill/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:53 EXACT推算填充dry-run全过（220/220校验、official恒空、判别自测10/10、442线不变），12-14记录器可直接用（559_exact_ledger_fill）。
+560. DAILY_20261212增量汇总二：更新至555、正式过线复核、12-14触发项与数据落地卡点。交付 research/helper/560_daily_update2/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:53 DAILY_20261212更新至555（打勾542/555、未打勾13均为条件/未来/卡点），正式过线=0（560_daily_update2）。
+
+### M 节（自续写 2026-12-12 09:53，556–560 已交，无过线，续写 561–565；不扫新参数）
+561. 索引缺口补齐：467–540/542/543/545并入research/helper/00_index.md（556明示缺口），正式过线复核。交付 research/helper/561_index_gap/（report.md含P2固定表+run.py+output.txt）。
+562. EXACT口径三版对照定版建议：adj220/raw229/preclose229（557）对442判别口径的影响与是否需另立预注册，只建议不改442。交付 research/helper/562_exact_caliber/（report.md含P2固定表+run.py+output.txt）。
+563. 冷门单票翻倍概率诚实边界：558的P(≥2)=0.58在成本/滑点/右尾剔除下衰减表，与八槽同表对照，只描述。交付 research/helper/563_single_pick_bounds/（report.md含P2固定表+run.py+output.txt）。
+564. 549数据落地复查二：12-10/11日线或12月公告落地则真复跑，未落地更新缺失证据（与549/554合并判定）。交付 research/helper/564_data_landed_recheck2/（report.md含P2固定表+run.py+output.txt）。
+565. 12-13的124执行前材料就绪核验：清单/模板/记录器版本冻结清单，失败写原因不改规则。交付 research/helper/565_124_materials/（report.md含P2固定表+run.py+output.txt）。
