@@ -1,0 +1,36 @@
+MANIFEST /home/hatch/workspace/18w-work/data/fin_bs.parquet sha256=7804ad7bdcd08cd16ff39950dcd8038238007f97e2805c37df44104117f05476 bytes=4296161
+MANIFEST /home/hatch/workspace/18w-work/data/cache_full5_9y.npz sha256=840f6d2f053aa328fdd2838d7b8adc2e88f3dc45d116a59dc11b21c7c79f0942 bytes=122883988
+FIN634 rows=110761 cols=['code', 'pubDate', 'statDate', 'roeAvg', 'npMargin', 'gpMargin', 'netProfit', 'epsTTM', 'MBRevenue', 'totalShare', 'liqaShare'] panel T=2167 N=3446 2018-01-02..2026-12-08
+LAG634 pub_minus_stat_days median=31 p10=26 p90=116 min=3 max=529 pub_le_stat=0 lag_gt_120=2522
+COVER634 fin_codes=3397 in_panel=3397 not_in_panel=0 panel_no_fin=49 netProfit_missing=81 netProfit_neg_share=0.1882
+DUP634 same_code_statDate_rows=0 same_code_pubDate_groups_gt1=11434 max_group=5 same_pub_sign_differs_groups=2161 (e.g. annual+Q1 same day; tie must take latest statDate)
+FLAG634 stock_days=7467482 correct_loss=1318421 (17.66%) naive_loss=1354202 (18.13%) disagree=322877 (4.324% of stock-days)
+FLAG634 naive_excludes_correct_keeps=179329 naive_keeps_correct_excludes=143548 has_correct=6678221 has_naive=6808224
+YEAR634 2018 disagree_stock_days=17037 share=2.035% correct_loss_share=6.92%
+YEAR634 2019 disagree_stock_days=32795 share=3.900% correct_loss_share=10.97%
+YEAR634 2020 disagree_stock_days=51070 share=6.099% correct_loss_share=18.04%
+YEAR634 2021 disagree_stock_days=35718 share=4.265% correct_loss_share=14.03%
+YEAR634 2022 disagree_stock_days=37075 share=4.446% correct_loss_share=18.03%
+YEAR634 2023 disagree_stock_days=37767 share=4.529% correct_loss_share=20.16%
+YEAR634 2024 disagree_stock_days=37931 share=4.548% correct_loss_share=22.40%
+YEAR634 2025 disagree_stock_days=35294 share=4.215% correct_loss_share=23.58%
+YEAR634 2026 disagree_stock_days=38190 share=4.926% correct_loss_share=25.40%
+SAMEDAY634 pubDates_on_trading_days=1308/2167 distinct_pubDates=1504
+SAMEDAY634 correct_flag_change_stock_days=9034 (filter pubDate<=T uses report on its pubDate; whether disclosed before close unverified)
+SPOT634 2018-04-02 sh600026 correct[none] loss=False | naive[stat=2018-03-31 pub=2018-04-28 netProfit=-4.878e+07] loss=True
+SPOT634 2019-03-18 sz002638 correct[stat=2018-09-30 pub=2018-10-26 netProfit=7.086e+07] loss=False | naive[stat=2018-12-31 pub=2019-04-30 netProfit=-1.251e+09] loss=True
+SPOT634 2020-02-24 sz000821 correct[stat=2019-09-30 pub=2019-10-31 netProfit=1.381e+08] loss=False | naive[stat=2019-12-31 pub=2020-04-30 netProfit=-5.276e+08] loss=True
+SPOT634 2020-07-22 sh600297 correct[stat=2020-03-31 pub=2020-04-29 netProfit=-3.857e+08] loss=True | naive[stat=2020-06-30 pub=2020-08-29 netProfit=6.513e+08] loss=False
+SPOT634 2021-04-02 sh603000 correct[stat=2020-09-30 pub=2020-10-28 netProfit=1.012e+08] loss=False | naive[stat=2021-03-31 pub=2021-04-30 netProfit=-3.3e+07] loss=True
+SPOT634 2022-03-03 sh603161 correct[stat=2021-09-30 pub=2021-10-29 netProfit=3.753e+07] loss=False | naive[stat=2021-12-31 pub=2022-04-28 netProfit=-4.676e+07] loss=True
+SPOT634 2023-01-13 sz002669 correct[stat=2022-09-30 pub=2022-10-29 netProfit=-3.203e+07] loss=True | naive[stat=2022-12-31 pub=2023-04-15 netProfit=5.068e+07] loss=False
+SPOT634 2023-08-04 sh600116 correct[stat=2023-03-31 pub=2023-04-26 netProfit=-4.967e+07] loss=True | naive[stat=2023-06-30 pub=2023-08-18 netProfit=1.464e+07] loss=False
+SPOT634 2024-04-26 sh601908 correct[stat=2023-12-31 pub=2024-04-18 netProfit=1.975e+08] loss=False | naive[stat=2024-03-31 pub=2024-04-30 netProfit=-4.727e+08] loss=True
+SPOT634 2025-04-01 sh600608 correct[stat=2024-09-30 pub=2024-10-30 netProfit=-7.831e+05] loss=True | naive[stat=2025-03-31 pub=2025-04-29 netProfit=2.501e+05] loss=False
+SPOT634 2026-02-24 sh603077 correct[stat=2025-09-30 pub=2025-10-29 netProfit=7.644e+07] loss=False | naive[stat=2025-12-31 pub=2026-04-21 netProfit=-7.127e+08] loss=True
+SPOT634 2026-10-30 sz002175 correct[stat=2026-06-30 pub=2026-08-29 netProfit=1.697e+06] loss=False | naive[stat=2026-09-30 pub=2026-10-31 netProfit=-4.117e+06] loss=True
+CODE634 local_18wwork_py_using_pubDate=['10_rounds_C.py', '23_earnings_filter.py', '28_failed_squeeze.py', '29_active_dig.py', '29b_scf_fix.py'] using_statDate=['10_rounds_C.py']
+TRIALS 1 audit, 0 new rules/params; flag=latest disclosed netProfit<0 (23_earnings_filter MAIN caliber), missing!=loss
+NOTE pubDate is disclosure date in fin_bs (provenance vs exchange announcements unverified); same-day pubDate<=T may use after-close disclosure (unverified); same code+pubDate multiple reports tie-broken to latest statDate here, 23 code sorts by pubDate only so tie order depends on source row order (unverified in that script); deducted-profit field absent (23 prereg), not proxied.
+Elapsed 21s
+DONE
