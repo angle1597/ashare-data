@@ -629,11 +629,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 504. 冷门池滑点压力：买入加0.3/0.5/1%滑点叠加0.5%成本终值。交付 research/helper/504_cold_slippage/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:42 0.5%成本叠滑点0.3/0.5/1%终值1.4945/1.2636/0.8326，早段滑点0.3%即<1，容忍上限在0.5%以内、量级未核实（504_cold_slippage）。
 505. 冷门池滚动样本外：前3年定参、下1年检验，三窗周t。交付 research/helper/505_cold_rolling_oos/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:42 真滚动OOS三窗连乘1.2432、合并周t=0.31不显著，训练最优系统性衰减=选择噪声，冻结规则为伪OOS（505_cold_rolling_oos）。
 506. 冷门池纸面跟踪台账：自2026-12-14起每周记录候选、入场价、到期收益，固定字段。交付 research/helper/506_cold_paper_ledger/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:42 纸面台账17字段模板定版（12-14起每周记候选/入场价/到期收益，示例未核实、无买入指令），基线复算1.9264（506_cold_paper_ledger）。
-507. 冷门定义替代：成交额分位vs换手率分位vs波动率分位，三者交叉终值。交付 research/helper/507_cold_def_alt/（report.md含P2固定表+run.py+output.txt）。
-508. 冷门池与大盘beta：对沪深300回归的alpha、beta与t值，剔除beta后是否仍有超额。交付 research/helper/508_cold_alpha_beta/（report.md含P2固定表+run.py+output.txt）。
-509. 冷门池熊市表现：指数回撤超10%的区间内收益与回撤。交付 research/helper/509_cold_bear/（report.md含P2固定表+run.py+output.txt）。
-510. 冷门池与R1/R2/W4相关性与合并组合回撤。交付 research/helper/510_cold_combo/（report.md含P2固定表+run.py+output.txt）。
-511. 冷门池入场时点：次日开盘/次日收盘/次日VWAP差异，一字板顺延处理。交付 research/helper/511_cold_entry_timing/（report.md含P2固定表+run.py+output.txt）。
+507. 冷门定义替代：成交额分位vs换手率分位vs波动率分位，三者交叉终值。交付 research/helper/507_cold_def_alt/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:52 换手/波动分位不能替代成交额定义冷门（T/V终值0.7801/0.7967、交叉格0.95–1.10晚段全<1），维持成交额基线1.9264观察无过线（507_cold_def_alt）。
+508. 冷门池与大盘beta：对沪深300回归的alpha、beta与t值，剔除beta后是否仍有超额。交付 research/helper/508_cold_alpha_beta/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:52 对主板等权代理beta=0.4798、alpha+0.1725%/周t=1.39不显著，剔beta超额集中2024–26，沪深300未核实，不过线（508_cold_alpha_beta）。
+509. 冷门池熊市表现：指数回撤超10%的区间内收益与回撤。交付 research/helper/509_cold_bear/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:52 熊市靠门+现金躲跌（熊日归因1.0844 vs等权0.5416）非逆势赚钱，熊周超额t=1.55不显著、1%成本转负，不过线（509_cold_bear）。
+510. 冷门池与R1/R2/W4相关性与合并组合回撤。交付 research/helper/510_cold_combo/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:52 冷门+W4相关0.0105、合并终值2.8957回撤-0.1891分散成立但t=1.45不构成新过线，R1/R2并入即摧毁组合（510_cold_combo）。
+511. 冷门池入场时点：次日开盘/次日收盘/次日VWAP差异，一字板顺延处理。交付 research/helper/511_cold_entry_timing/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:52 一字/封涨停买不进应放弃不顺延（三价D0终值全最高，顺延单调降终值恶化回撤），VWAP代理未核实，无过线（511_cold_entry_timing）。
 512. 冷门池持有期扫描：3/5/10/20日，只报全部结果不选最优，附多重检验折扣。交付 research/helper/512_cold_holding_scan/（report.md含P2固定表+run.py+output.txt）。
 513. W4滑点与封板假设压力：封板多封1/3日叠加滑点后终值与两段。交付 research/helper/513_w4_stress/（report.md含P2固定表+run.py+output.txt）。
 514. W4滚动样本外与参数邻域：正式判定是否达标，给明确是/否。交付 research/helper/514_w4_gate/（report.md含P2固定表+run.py+output.txt）。
