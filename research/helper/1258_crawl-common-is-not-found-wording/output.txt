@@ -1,0 +1,18 @@
+draft_regex \b404\b|not found|no assets? (match|found)|could not find
+gh_local version=2.102.0 auth=not_logged_in view_nonexistent_exit=4 (gh help exit-codes: 0成功/1失败/2取消/4需认证)
+api_get_release_nonexistent status=404 message=Not Found
+[OK] release_missing verdict=命中 got=NOT_FOUND(None/基底) want=NOT_FOUND(None/基底) sample='release not found' source=gh2.102.0二进制字符串(唯一1处)
+[OK] asset_pattern_no_match verdict=命中 got=NOT_FOUND(None/基底) want=NOT_FOUND(None/基底) sample='no assets match the file pattern' source=gh2.102.0二进制字符串(唯一1处)
+[FAIL] release_no_assets verdict=漏判 got=LOUD_FAIL_FETCH want=NOT_FOUND(None/基底) sample='no assets to download' source=gh2.102.0二进制字符串(唯一1处)
+[OK] asset_not_found_fmt verdict=命中 got=NOT_FOUND(None/基底) want=NOT_FOUND(None/基底) sample='asset %s not found in release %s' source=gh2.102.0二进制字符串(verify-asset语境,download是否用未核实)
+[OK] api_404 verdict=命中 got=NOT_FOUND(None/基底) want=NOT_FOUND(None/基底) sample='HTTP 404: Not Found (https://api.github.com/repos/angle1597/ashare-data/releases/tags/helper1258-nonexistent-tag-xyz)' source=PAT get-release实测status=404 message=Not Found; gh格式串'HTTP %d: %s (%s)'二进制字符串
+[OK] auth_required_rc4 verdict=正确响亮停/限流停 got=LOUD_FAIL_FETCH want=LOUD_FAIL_FETCH sample='To get started with GitHub CLI, please run:  gh auth login\nAlternatively, populate the GH_TOKEN environment variable with a GitHub API authentication token.' source=本机实跑 gh release view 不存在tag --repo angle1597/ashare-data, exit=4, stderr原文
+[OK] rate_403_with_notfound verdict=正确响亮停/限流停 got=RATE_LIMIT_STOP want=RATE_LIMIT_STOP sample='HTTP 403: API rate limit exceeded; release not found' source=构造边界样本(验_is_rate优先于_is_not_found)
+[OK] err_4040_boundary verdict=正确响亮停/限流停 got=LOUD_FAIL_FETCH want=LOUD_FAIL_FETCH sample='error 4040 weird' source=构造边界样本(1253同款词界)
+[OK] http500 verdict=正确响亮停/限流停 got=LOUD_FAIL_FETCH want=LOUD_FAIL_FETCH sample='HTTP 500: Internal Server Error' source=构造边界样本(gh格式串HTTP %d: %s)
+[OK] failed_download_asset verdict=正确响亮停/限流停 got=LOUD_FAIL_FETCH want=LOUD_FAIL_FETCH sample='failed to download asset %s: %w' source=gh2.102.0二进制字符串(%w为底层错误,内容未核实)
+[OK] exit_code_not_distinguishing failure=1 auth=4 cancel=2 (gh help exit-codes原文); 草案靠措辞不靠退出码, 与此一致
+finding漏判1: 'no assets to download' 不被 'no assets? (match|found)' 命中 -> LOUD_FAIL_FETCH(响亮停, 不静默覆盖; 但空Release首次建仓会响亮失败需人工)
+finding未核实: fetch_asset恒带 -p name 时, 空Release走 'no assets match the file pattern' 还是 'no assets to download' 未核实(二进制字符串不能定分支顺序; 本机gh未登录跑不了, 未用令牌未登录)
+finding建议(不落地): 正则加 'no assets to download'; 'could not find' 在download语境无来源样本(二进制24处均为其他语境), 保留的误判风险未核实, 删除则漏判方向为响亮停
+checks=11 fails=1
