@@ -1,0 +1,113 @@
+1223 crawl-auction green-exit fix simulation (local only, no dispatch, no workflow change)
+calendar: weekday=trading, synthetic holiday 2026-12-24..2026-12-31 (8d), MAX_GAP=15
+
+== S1 normal Mon both slots on time intended=['2026-12-07']
+  OLD exec=2026-12-07(Mon) exit=0 OK fetched=['2026-12-07']
+  OLD exec=2026-12-07(Mon) exit=0 OK fetched=['2026-12-07']
+  OLD captured=['2026-12-04', '2026-12-07'] lost=[] silent_lost=0 green=0 legit_skip=0 loud=0 requested_days=2 runs=2
+  NEW exec=2026-12-07(Mon) exit=0 OK fetched=['2026-12-07']
+  NEW exec=2026-12-07(Mon) exit=0 OK fetched=['2026-12-07']
+  NEW captured=['2026-12-04', '2026-12-07'] lost=[] silent_lost=0 green=0 legit_skip=0 loud=0 requested_days=2 runs=2
+
+== S2 Sat run, no gap (Fri captured) intended=[]
+  OLD exec=2026-12-12(Sat) exit=0 GREEN_EXIT 2026-12-12 不是交易日，退出（无发布无告警）
+  OLD captured=['2026-12-04', '2026-12-11'] lost=[] silent_lost=0 green=1 legit_skip=0 loud=0 requested_days=0 runs=1
+  NEW exec=2026-12-12(Sat) exit=0 SKIP_NO_GAP exec=2026-12-12 非交易日且无缺口（合法绿灯）
+  NEW captured=['2026-12-04', '2026-12-11'] lost=[] silent_lost=0 green=0 legit_skip=1 loud=0 requested_days=0 runs=1
+
+== S3 Mon 09:30 late to Tue, 16:30 on time intended=['2026-12-07', '2026-12-08']
+  OLD exec=2026-12-07(Mon) exit=0 OK fetched=['2026-12-07']
+  OLD exec=2026-12-08(Tue) exit=0 OK fetched=['2026-12-08']
+  OLD exec=2026-12-08(Tue) exit=0 OK fetched=['2026-12-08']
+  OLD captured=['2026-12-04', '2026-12-07', '2026-12-08'] lost=[] silent_lost=0 green=0 legit_skip=0 loud=0 requested_days=3 runs=3
+  NEW exec=2026-12-07(Mon) exit=0 OK fetched=['2026-12-07']
+  NEW exec=2026-12-08(Tue) exit=0 OK fetched=['2026-12-08']
+  NEW exec=2026-12-08(Tue) exit=0 OK fetched=['2026-12-08']
+  NEW captured=['2026-12-04', '2026-12-07', '2026-12-08'] lost=[] silent_lost=0 green=0 legit_skip=0 loud=0 requested_days=3 runs=3
+
+== S4 Mon both slots late to Tue intended=['2026-12-07', '2026-12-08']
+  OLD exec=2026-12-08(Tue) exit=0 OK fetched=['2026-12-08']
+  OLD exec=2026-12-08(Tue) exit=0 OK fetched=['2026-12-08']
+  OLD exec=2026-12-08(Tue) exit=0 OK fetched=['2026-12-08']
+  OLD exec=2026-12-08(Tue) exit=0 OK fetched=['2026-12-08']
+  OLD captured=['2026-12-04', '2026-12-08'] lost=['2026-12-07'] silent_lost=1 green=0 legit_skip=0 loud=0 requested_days=4 runs=4
+  NEW exec=2026-12-08(Tue) exit=0 OK fetched=['2026-12-07', '2026-12-08']
+  NEW exec=2026-12-08(Tue) exit=0 OK fetched=['2026-12-08']
+  NEW exec=2026-12-08(Tue) exit=0 OK fetched=['2026-12-08']
+  NEW exec=2026-12-08(Tue) exit=0 OK fetched=['2026-12-08']
+  NEW captured=['2026-12-04', '2026-12-07', '2026-12-08'] lost=[] silent_lost=0 green=0 legit_skip=0 loud=0 requested_days=5 runs=4
+
+== S5 Fri both late to Sat, Mon normal intended=['2026-12-11', '2026-12-14']
+  OLD exec=2026-12-12(Sat) exit=0 GREEN_EXIT 2026-12-12 不是交易日，退出（无发布无告警）
+  OLD exec=2026-12-12(Sat) exit=0 GREEN_EXIT 2026-12-12 不是交易日，退出（无发布无告警）
+  OLD exec=2026-12-14(Mon) exit=0 OK fetched=['2026-12-14']
+  OLD exec=2026-12-14(Mon) exit=0 OK fetched=['2026-12-14']
+  OLD captured=['2026-12-04', '2026-12-10', '2026-12-14'] lost=['2026-12-11'] silent_lost=1 green=2 legit_skip=0 loud=0 requested_days=2 runs=4
+  NEW exec=2026-12-12(Sat) exit=0 OK fetched=['2026-12-11']
+  NEW exec=2026-12-12(Sat) exit=0 SKIP_NO_GAP exec=2026-12-12 非交易日且无缺口（合法绿灯）
+  NEW exec=2026-12-14(Mon) exit=0 OK fetched=['2026-12-14']
+  NEW exec=2026-12-14(Mon) exit=0 OK fetched=['2026-12-14']
+  NEW captured=['2026-12-04', '2026-12-10', '2026-12-11', '2026-12-14'] lost=[] silent_lost=0 green=0 legit_skip=1 loud=0 requested_days=3 runs=4
+
+== S6 Fri both late to Mon intended=['2026-12-11', '2026-12-14']
+  OLD exec=2026-12-14(Mon) exit=0 OK fetched=['2026-12-14']
+  OLD exec=2026-12-14(Mon) exit=0 OK fetched=['2026-12-14']
+  OLD exec=2026-12-14(Mon) exit=0 OK fetched=['2026-12-14']
+  OLD exec=2026-12-14(Mon) exit=0 OK fetched=['2026-12-14']
+  OLD captured=['2026-12-04', '2026-12-10', '2026-12-14'] lost=['2026-12-11'] silent_lost=1 green=0 legit_skip=0 loud=0 requested_days=4 runs=4
+  NEW exec=2026-12-14(Mon) exit=0 OK fetched=['2026-12-11', '2026-12-14']
+  NEW exec=2026-12-14(Mon) exit=0 OK fetched=['2026-12-14']
+  NEW exec=2026-12-14(Mon) exit=0 OK fetched=['2026-12-14']
+  NEW exec=2026-12-14(Mon) exit=0 OK fetched=['2026-12-14']
+  NEW captured=['2026-12-04', '2026-12-10', '2026-12-11', '2026-12-14'] lost=[] silent_lost=0 green=0 legit_skip=0 loud=0 requested_days=5 runs=4
+
+== S7 pre-holiday Wed late into holiday, post-holiday Fri normal intended=['2026-12-23', '2027-01-01']
+  OLD exec=2026-12-28(Mon) exit=0 GREEN_EXIT 2026-12-28 不是交易日，退出（无发布无告警）
+  OLD exec=2026-12-28(Mon) exit=0 GREEN_EXIT 2026-12-28 不是交易日，退出（无发布无告警）
+  OLD exec=2027-01-01(Fri) exit=0 OK fetched=['2027-01-01']
+  OLD exec=2027-01-01(Fri) exit=0 OK fetched=['2027-01-01']
+  OLD captured=['2026-12-22', '2027-01-01'] lost=['2026-12-23'] silent_lost=1 green=2 legit_skip=0 loud=0 requested_days=2 runs=4
+  NEW exec=2026-12-28(Mon) exit=0 OK fetched=['2026-12-23']
+  NEW exec=2026-12-28(Mon) exit=0 SKIP_NO_GAP exec=2026-12-28 非交易日且无缺口（合法绿灯）
+  NEW exec=2027-01-01(Fri) exit=0 OK fetched=['2027-01-01']
+  NEW exec=2027-01-01(Fri) exit=0 OK fetched=['2027-01-01']
+  NEW captured=['2026-12-22', '2026-12-23', '2027-01-01'] lost=[] silent_lost=0 green=0 legit_skip=1 loud=0 requested_days=3 runs=4
+
+== S8 Mon lost + source empty for Mon on Tue backfill intended=['2026-12-07', '2026-12-08']
+  OLD exec=2026-12-08(Tue) exit=0 OK fetched=['2026-12-08']
+  OLD exec=2026-12-08(Tue) exit=0 OK fetched=['2026-12-08']
+  OLD captured=['2026-12-04', '2026-12-08'] lost=['2026-12-07'] silent_lost=1 green=0 legit_skip=0 loud=0 requested_days=2 runs=2
+  NEW exec=2026-12-08(Tue) exit=1 LOUD_FAIL empty=['2026-12-07']
+  NEW exec=2026-12-08(Tue) exit=0 OK fetched=['2026-12-08']
+  NEW captured=['2026-12-04', '2026-12-08'] lost=['2026-12-07'] silent_lost=0 green=0 legit_skip=0 loud=1 requested_days=3 runs=2
+
+== S9 explicit DATE=Sat (mis-param) intended=[]
+  OLD exec=2026-12-12(Sat) exit=0 GREEN_EXIT 2026-12-12 不是交易日，退出（无发布无告警）
+  OLD captured=['2026-12-04', '2026-12-11'] lost=[] silent_lost=0 green=1 legit_skip=0 loud=0 requested_days=0 runs=1
+  NEW exec=2026-12-12(Sat) exit=1 LOUD_FAIL explicit DATE=2026-12-12 非交易日且 FORCE!=1（填错参数不再假成功）
+  NEW captured=['2026-12-04', '2026-12-11'] lost=[] silent_lost=0 green=0 legit_skip=0 loud=1 requested_days=0 runs=1
+
+== S10 Mon-Wed all late to Thu intended=['2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10']
+  OLD exec=2026-12-10(Thu) exit=0 OK fetched=['2026-12-10']
+  OLD exec=2026-12-10(Thu) exit=0 OK fetched=['2026-12-10']
+  OLD captured=['2026-12-04', '2026-12-10'] lost=['2026-12-07', '2026-12-08', '2026-12-09'] silent_lost=3 green=0 legit_skip=0 loud=0 requested_days=2 runs=2
+  NEW exec=2026-12-10(Thu) exit=0 OK fetched=['2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10']
+  NEW exec=2026-12-10(Thu) exit=0 OK fetched=['2026-12-10']
+  NEW captured=['2026-12-04', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10'] lost=[] silent_lost=0 green=0 legit_skip=0 loud=0 requested_days=5 runs=2
+
+== AGGREGATE S1-S10
+OLD runs=27 requested_days=21 lost=8 silent_lost=8 green_exit=6 legit_skip=0 loud_fail=0
+NEW runs=27 requested_days=29 lost=1 silent_lost=0 green_exit=0 legit_skip=3 loud_fail=2
+
+== DELAY SWEEP isolated double-slot delay, 40 trading days from 2026-12-07
+delay=+0d OLD lost=0/40 silent=0 loud=0 req_days=120 | NEW lost=0/40 silent=0 loud=0 req_days=120
+delay=+1d OLD lost=40/40 silent=40 loud=0 req_days=102 | NEW lost=0/40 silent=0 loud=0 req_days=142
+delay=+2d OLD lost=40/40 silent=40 loud=0 req_days=86 | NEW lost=0/40 silent=0 loud=0 req_days=157
+delay=+3d OLD lost=40/40 silent=40 loud=0 req_days=86 | NEW lost=0/40 silent=0 loud=0 req_days=180
+delay=+4d OLD lost=40/40 silent=40 loud=0 req_days=86 | NEW lost=0/40 silent=0 loud=0 req_days=203
+
+== NORMAL-DAY COST
+OLD normal Mon 2 slots requested_days=2 (extra vs OLD = 0)
+NEW normal Mon 2 slots requested_days=2 (extra vs OLD = 0)
+
+DONE no dispatch, no workflow modified, no network in simulation
