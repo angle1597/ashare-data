@@ -1,0 +1,30 @@
+SCHEMA fields34原序保留=OK fields36=36 新增=limit_price_source,limit_price_official_raw(插在limit_price_raw后) ledger_version=559-v2-derived
+MANIFEST /home/hatch/workspace/18w-work/data/cache_full5_v2.npz sha256=d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605 bytes=83061558
+MANIFEST /home/hatch/workspace/18w-work/bs_aligned_v2.npz sha256=9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf bytes=28960007
+PANEL 2020-09-28..2026-12-08 T=1500 N=3446 main=3446
+FILL220 signals=220 signal_days=169 validate_pass=220/220 source_derived=220 official_blank=220 limit_eq_matrix=220 close_eq_limit(<0.001)=211 prev_filled_flagged=0
+LATEST signal=2026-12-07 entry=2026-12-08 exact_cand=14 band_hit=0 validate_pass=14/14 A95对照行三字段空=True validate=[]
+EXAMPLE_ROWS_CSV
+signal_id,ledger_version,strategy_variant,is_example,count_for_judge,signal_date,entry_date,symbol,is_st_pit,prev_close_adj,signal_close_adj,signal_ret,limit_rule,limit_threshold,limit_price_raw,limit_price_source,limit_price_official_raw,limit_hit,prev2_limit_hit,rp60,open_ratio,band_low,band_high,band_hit,entry_open,exit_date_planned,exit_date_actual,exit_close,gross_ret,cost_rate,net_ret,exit_deferred,status,week_id,recorded_at,note
+EXAMPLE-2026-12-08-sh600059-EXACT,559-v2-derived,EXACT,1,0,2026-12-07,2026-12-08,sh600059,0,7.85,8.64,0.100637,"EXACT_CLOSE>=RHU(prev_close_filled*(1+rate),2)",0.1,8.64,derived,,1,0,0.214425,1.041667,0.96,0.97,0,9.0,"next_trading_day_close(en+1,defer_if_limitdown_or_suspended)",,,,0.005,,,EXAMPLE_DRYRUN,2026-W50,dry-run,"dry-run示例非真信号,count_for_judge=0永不入满50判别;limit_price_raw=面板推算derived非官方涨停价,official留空"
+EXAMPLE-2026-12-08-sh600059-A95_W4,559-v2-derived,A95_W4,1,0,2026-12-07,2026-12-08,sh600059,0,7.85,8.64,0.100637,A95_R>=0.095,0.095,,,,1,0,0.214425,1.041667,0.96,0.97,0,9.0,"next_trading_day_close(en+1,defer_if_limitdown_or_suspended)",,,,0.005,,,EXAMPLE_DRYRUN,2026-W50,dry-run,"dry-run示例非真信号,count_for_judge=0永不入满50判别"
+UNIT rounding_half_up 5/5 (7.85→8.64, ST 10.10→10.61, 3.00→3.30/3.15, 6.1932→6.81); prev缺失/NaN/0→None不填
+NEGATIVE 官方价混入 rejected=['官方价字段须留空(混入)']
+NEGATIVE source冒充official rejected=['EXACT source须=derived']
+NEGATIVE source缺标注 rejected=['EXACT source须=derived']
+NEGATIVE 推算价篡改+0.01 rejected=['limit_price_raw!=推算值']
+NEGATIVE A95行填derived混账 rejected=['A95行limit_price_raw须空(防混账)', 'A95行limit_price_source须空(防混账)']
+NEGATIVE EXACT未填 rejected=['EXACT source须=derived', 'EXACT limit_price_raw未填']
+NEGATIVE_TESTS 6/6 全部拒绝
+JUDGE A95_W4 verdict=MAINTAIN expect=MAINTAIN with_derived_fields_same=OK
+JUDGE A95_W4 verdict=RETIRE expect=RETIRE with_derived_fields_same=OK
+JUDGE A95_W4 verdict=GAP_UNDEFINED expect=GAP_UNDEFINED with_derived_fields_same=OK
+JUDGE A95_W4 verdict=GAP_UNDEFINED expect=GAP_UNDEFINED with_derived_fields_same=OK
+JUDGE A95_W4 verdict=PENDING expect=PENDING with_derived_fields_same=OK
+JUDGE EXACT verdict=MAINTAIN expect=MAINTAIN with_derived_fields_same=OK
+JUDGE EXACT verdict=RETIRE expect=RETIRE with_derived_fields_same=OK
+JUDGE EXACT verdict=RETIRE expect=RETIRE with_derived_fields_same=OK
+JUDGE EXACT verdict=GAP_UNDEFINED expect=GAP_UNDEFINED with_derived_fields_same=OK
+JUDGE EXACT verdict=GAP_UNDEFINED expect=GAP_UNDEFINED with_derived_fields_same=OK
+JUDGE dry-run行(220+14)混入计数 n=0 verdict=PENDING (442满50线: 净均值>=0.004且周t>=1维持/<=0退役, 未改)
+VERDICT 填充规则就绪: EXACT行limit_price_raw=round_half_up(前收填充*(1+rate),2)+source=derived+official恒空; 220/220历史信号与最新日候选校验全过, 负例全拒, 判别公式不变; 官方涨停价仍本地不可得=未核实, 到手须另立预注册不得替换; 无过线候选
