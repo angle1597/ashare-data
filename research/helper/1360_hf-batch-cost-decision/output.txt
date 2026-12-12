@@ -1,0 +1,40 @@
+MANIFEST stocks=929 stockdays=11077 SH=502 SZ=427 found={'True': 929} total_bytes=7092854380 total_GB=7.092854 total_GiB=6.6057
+FILE_SIZE mean_MB=7.6349 median_MB=7.4061 p90_MB=11.1306 max_MB=14.8801 min_MB=0.1267 max_lt_40MB=True
+EXCHANGE SH stocks=502 bytes=3607574485 GB=3.607574
+EXCHANGE SZ stocks=427 bytes=3485279895 GB=3.485280
+RETAINED stockdays=11077 rows_est=2658480 bytes_est=65797380-90654168 MB_est=65.8-90.7 shards40MB=2-3
+CALIBER full100 frac=1.000000 bytes=7092854380 GB=7.092854 GiB=6.6057 shards40MB_if_stored=178 per_stock_mean_MB=7.6349 per_stock_max_MB=14.8801 amplification_vs_retained_hi=78.2x saving_vs_full_GB=0.000000 saving_x=1.00x
+CALIBER rg_all9_46.1800pct frac=0.461800 bytes=3275480154 GB=3.275480 GiB=3.0505 shards40MB_if_stored=82 per_stock_mean_MB=3.5258 per_stock_max_MB=6.8716 amplification_vs_retained_hi=36.1x saving_vs_full_GB=3.817374 saving_x=2.17x
+CALIBER rg_tsohlcv_34.2111pct frac=0.342111 bytes=2426543500 GB=2.426544 GiB=2.2599 shards40MB_if_stored=61 per_stock_mean_MB=2.6120 per_stock_max_MB=5.0906 amplification_vs_retained_hi=26.8x saving_vs_full_GB=4.666311 saving_x=2.92x
+REQUESTS full_or_streaming logical_lb=929 http_hops_lb=1858 throttle_1req_per_s_floor_min=15.5
+REQUESTS range_hit1rg logical_lb=1858 http_hops_lb=3716 throttle_1req_per_s_floor_min=31.0
+REQUESTS range_hit2rg logical_lb=2787 http_hops_lb=5574 throttle_1req_per_s_floor_min=46.5
+REQUESTS range_hit3rg logical_lb=3716 http_hops_lb=7432 throttle_1req_per_s_floor_min=61.9
+REQUESTS range_footer2step_hit1rg logical_lb=2787 http_hops_lb=5574 throttle_1req_per_s_floor_min=46.5
+REQUESTS range_naive_6col_separate_hit1rg logical_lb=6503 http_hops_lb=13006 throttle_1req_per_s_floor_min=108.4
+FOOTER_FIRST per_stock_body_B=3844 total_body_MB=3.57 tail64KB_total_MB=60.88 tail16KB_total_MB=15.22 requests_logical=929 (1355单票外推,未核实)
+CAP tsohlcv_all_rg_frac=0.750560 (1355三行组ts+ohlcv列字节和5540147+footer3844)/7386468
+K_SCENARIO hit_rg=1 all9_frac=0.461800 all9_GB=3.275480 tsohlcv_frac=0.342111 tsohlcv_GB=2.426544 tsohlcv_shards40MB=61
+K_SCENARIO hit_rg=2 all9_frac=0.923600 all9_GB=6.550960 tsohlcv_frac=0.684222 tsohlcv_GB=4.853087 tsohlcv_shards40MB=122
+K_SCENARIO hit_rg=3 all9_frac=1.000000 all9_GB=7.092854 tsohlcv_frac=0.750560 tsohlcv_GB=5.323616 tsohlcv_shards40MB=134
+SPAN gt_365d stocks=261 frac=0.2809
+SPAN gt_1461d stocks=32 frac=0.0344
+SPAN gt_2922d stocks=0 frac=0.0000
+SPAN distinct_years>=2 stocks=316 frac=0.3402
+SPAN distinct_years>=3 stocks=118 frac=0.1270
+SPAN distinct_years>=5 stocks=5 frac=0.0054
+SPAN median_days=28 max_days=1950 single_stockday_stocks=0
+SMALL_FILE le_3.5MB stocks=85 frac=0.0915 bytes=231119017 GB=0.231119 share=0.0326
+SMALL_FILE le_1000000B stocks=1 frac=0.0011
+SMALL_FILE le_3500000B stocks=85 frac=0.0915
+SMALL_FILE le_7000000B stocks=416 frac=0.4478
+ADJUSTED_SMALLFILE all9_bytes=3399868410 all9_GB=3.399868 tsohlcv_bytes=2520943942 tsohlcv_GB=2.520944 tsohlcv_shards40MB=64 (单行组代理假设,未核实)
+SPAN mean_days=298.4 rg_calendar_days_est=1566 expected_hit_rg_mean=1.1906 (均匀边界模型,未核实)
+ADJUSTED_SPAN_MODEL all9_GB=3.996801 tsohlcv_GB=2.963345 tsohlcv_shards40MB=75 (模型估算,未核实)
+BANDWIDTH 1MBps full100_min=118.2 rg_all9_46.1800pct_min=54.6 rg_tsohlcv_34.2111pct_min=40.4
+BANDWIDTH 5MBps full100_min=23.6 rg_all9_46.1800pct_min=10.9 rg_tsohlcv_34.2111pct_min=8.1
+BANDWIDTH 20MBps full100_min=5.9 rg_all9_46.1800pct_min=2.7 rg_tsohlcv_34.2111pct_min=2.0
+BREAKEVEN rg_all9_46.1800pct saved_GB=3.817374 extra_logical_req=929 at_1req_per_s_extra_s=929 breakeven_MBps=4.1091 at_0.2s_per_req_breakeven_MBps=20.5456
+BREAKEVEN rg_tsohlcv_34.2111pct saved_GB=4.666311 extra_logical_req=929 at_1req_per_s_extra_s=929 breakeven_MBps=5.0229 at_0.2s_per_req_breakeven_MBps=25.1147
+DISK full_store_GB=7.092854 shards40MB=178 streaming_peak_MB=14.8801+retained_hi_MB=90.7 range_tsohlcv_peak_seg_MB=5.0906+retained_hi_MB=90.7
+DONE1360 trials=1 arithmetic_only no_download no_network no_push
