@@ -653,11 +653,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 521. 本批全部结论汇总：逐项一行，按证伪/观察/过线分类，给唯一清单与下一步建议，交付总表。交付 research/helper/521_batch_summary/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:10 497–520全24项无一过线（证伪14/观察10/过线0），冷门与W4维持观察/纸面不升级（521_batch_summary）。
 
 ### I 节（Hark 2026-12-12 09:10 续派，522–545）
-522. 冷门池规则冻结纸面台账首周模板核验：用2026-12-14前最新数据生成首批候选清单，字段齐全、剔除涨停买不进。交付 research/helper/522_cold_first_batch/（report.md含P2固定表+run.py+output.txt）。
-523. W4观察名单降级复核：2026折0.9913的原因拆解（成交失败、跌停顺延、行情切换），给出是否值得继续观察。交付 research/helper/523_w4_2026_autopsy/（report.md含P2固定表+run.py+output.txt）。
-524. 冷门池2026年逐月结果：规则冻结，逐月终值与胜率，与主板等权对比。交付 research/helper/524_cold_2026_monthly/（report.md含P2固定表+run.py+output.txt）。
-525. 冷门池与同换手随机对照按年分位：每年单独给p值。交付 research/helper/525_cold_mc_by_year/（report.md含P2固定表+run.py+output.txt）。
-526. 冷门池最近财报不亏过滤的实际影响：加/不加该过滤终值、回撤、周t对比，标明财报字段来源与缺失率。交付 research/helper/526_cold_earnings_filter/（report.md含P2固定表+run.py+output.txt）。
+522. 冷门池规则冻结纸面台账首周模板核验：用2026-12-14前最新数据生成首批候选清单，字段齐全、剔除涨停买不进。交付 research/helper/522_cold_first_batch/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:12 首周模板核验通过但首批为空（最新信号日2026-12-09门开raw_mask=0、候选0只不凑数），模板批3只17字段齐全非封涨停，基线1.9264复现周t=0.83不过线，12-10/11数据落地须重跑（522_cold_first_batch）。
+523. W4观察名单降级复核：2026折0.9913的原因拆解（成交失败、跌停顺延、行情切换），给出是否值得继续观察。交付 research/helper/523_w4_2026_autopsy/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:12 W4降级退役候选观察：2026折0.9913亏在毛边际塌陷（事件毛均值0.0899%<0.5%成本、信号暴增稀释）非成交失败/跌停顺延，只留442满50笔判别（523_w4_2026_autopsy）。
+524. 冷门池2026年逐月结果：规则冻结，逐月终值与胜率，与主板等权对比。交付 research/helper/524_cold_2026_monthly/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:12 2026逐月6月>1、4月空仓、2月<1（9月0.9052最差），超额正月多靠空仓躲跌，全年1.0389周t=1.08不显著不过线（524_cold_2026_monthly）。
+525. 冷门池与同换手随机对照按年分位：每年单独给p值。交付 research/helper/525_cold_mc_by_year/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:12 逐年同换手随机对照六年无一年p<0.05（2021年12.10分位被反超、2025年91.80分位p=0.08292最高），Holm后0/6显著不过线（525_cold_mc_by_year）。
+526. 冷门池最近财报不亏过滤的实际影响：加/不加该过滤终值、回撤、周t对比，标明财报字段来源与缺失率。交付 research/helper/526_cold_earnings_filter/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:12 财报不亏过滤升终值1.9264→2.1142降回撤但配对周t=0.42不显著、与479方向相反、字段修订前视未核实，观察不采纳无过线（526_cold_earnings_filter）。
 527. 冷门池价格≥3元过滤敏感：阈值2/3/5/8元对比。交付 research/helper/527_cold_price_floor/（report.md含P2固定表+run.py+output.txt）。
 528. 冷门池涨停买不进的票占比：信号日次日开盘涨停封死比例，按年给出。交付 research/helper/528_cold_limit_fill/（report.md含P2固定表+run.py+output.txt）。
 529. 冷门池T+1卖出日跌停卖不出占比与顺延后损失。交付 research/helper/529_cold_limitdown_exit/（report.md含P2固定表+run.py+output.txt）。
