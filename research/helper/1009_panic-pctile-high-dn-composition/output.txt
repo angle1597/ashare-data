@@ -1,0 +1,213 @@
+ASSERT1009 ok (1004 anchors) events79 low13 mid22 high44 ge50=66 with_nb75 yearly12/12/2/19/7/27 ev26=27 low26=6 dec26=2026-12-04 dn=79 px=237 nb=2799 pctile=66.7 isST_true={'2026-12-08': 140, '2026-12-09': 0, '2026-12-10': 0, '2026-12-11': 0}
+PANEL 2020-09-28..2026-12-11 T=1503 N=3446 main=3446 window=2021-01-04..2026-12-11
+EVENTS total=79 indep_iso_weeks=55 with_nb=75 no_nb=['2021-01-11', '2021-01-29', '2021-02-01', '2021-02-05'] executed_seq=48
+DEF groups=LOW pctile<50 / MID 50-<75 / HIGH >=75 (994/999 buckets, not sample terciles); px=nonST_t-price_ge3 sequential; pctile=100*share month alldays px strictly below event px; 2026-12 verified 12-01..08 only
+DEF basket_gross=EW t+1 open to t+5 close (942 basket A); net05=gross-0.005; event layer overlaps, NOT portfolio terminal; cause unverified
+GROUPS_FULL 2021-26 by within-month px pctile
+GROUP LOW_lt50 n=13 with_nb=13 share=0.1646 years={'2021': 2, '2022': 2, '2024': 3, '2026': 6} pctile_mean=27.1 pctile_med=30.0 pctile_min=8.7 pctile_max=40.9 px_mean=156.5 dn_mean=97.3 dn_med=55.0 nb_mean=2842.4 exec=11 gross_mean=-0.0008 gross_med=+0.0024 gross_sd=0.0378 gross_min=-0.0584 gross_max=+0.0547 gross_win=7/13 net05_mean=-0.0058 net05_med=-0.0026 net05_win=6/13 net05_t_vs0=-0.550 p=0.592
+GROUP MID_50_75 n=22 with_nb=20 share=0.2785 years={'2021': 2, '2022': 4, '2024': 6, '2025': 1, '2026': 9} pctile_mean=61.5 pctile_med=62.5 pctile_min=50.0 pctile_max=73.9 px_mean=187.1 dn_mean=96.8 dn_med=70.5 nb_mean=2842.3 exec=13 gross_mean=-0.0126 gross_med=-0.0025 gross_sd=0.0553 gross_min=-0.1709 gross_max=+0.0583 gross_win=10/20 net05_mean=-0.0176 net05_med=-0.0075 net05_win=9/20 net05_t_vs0=-1.423 p=0.171
+GROUP HIGH_ge75 n=44 with_nb=42 share=0.5570 years={'2021': 8, '2022': 6, '2023': 2, '2024': 10, '2025': 6, '2026': 12} pctile_mean=89.0 pctile_med=90.2 pctile_min=76.2 pctile_max=95.7 px_mean=200.9 dn_mean=244.6 dn_med=83.0 nb_mean=2807.2 exec=24 gross_mean=+0.0339 gross_med=+0.0354 gross_sd=0.0494 gross_min=-0.1275 gross_max=+0.1469 gross_win=34/42 net05_mean=+0.0289 net05_med=+0.0304 net05_win=33/42 net05_t_vs0=3.797 p=0.000
+GROUP GE50 n=66 with_nb=62 share=0.8354 years={'2021': 10, '2022': 10, '2023': 2, '2024': 16, '2025': 7, '2026': 21} pctile_mean=79.8 pctile_med=83.3 pctile_min=50.0 pctile_max=95.7 px_mean=196.3 dn_mean=195.3 dn_med=78.5 nb_mean=2818.5 exec=37 gross_mean=+0.0189 gross_med=+0.0277 gross_sd=0.0555 gross_min=-0.1709 gross_max=+0.1469 gross_win=44/62 net05_mean=+0.0139 net05_med=+0.0227 net05_win=42/62 net05_t_vs0=1.978 p=0.052
+GROUP ALL79 n=79 with_nb=75 share=1.0000 years={'2021': 12, '2022': 12, '2023': 2, '2024': 19, '2025': 7, '2026': 27} pctile_mean=71.2 pctile_med=80.0 pctile_min=8.7 pctile_max=95.7 px_mean=189.8 dn_mean=179.2 dn_med=74.0 nb_mean=2822.7 exec=48 gross_mean=+0.0155 gross_med=+0.0241 gross_sd=0.0531 gross_min=-0.1709 gross_max=+0.1469 gross_win=51/75 net05_mean=+0.0105 net05_med=+0.0191 net05_win=48/75 net05_t_vs0=1.714 p=0.091
+DIFF HIGH-LOW net05_mean_diff=+0.0347 net05_med_diff=+0.0330 welch_t=2.678 p=0.013 (overlap/same-month, descriptive only)
+DIFF MID-LOW net05_mean_diff=-0.0118 net05_med_diff=-0.0049 welch_t=-0.730 p=0.471 (overlap/same-month, descriptive only)
+DIFF HIGH-MID net05_mean_diff=+0.0466 net05_med_diff=+0.0378 welch_t=3.204 p=0.003 (overlap/same-month, descriptive only)
+DIFF GE50-LOW net05_mean_diff=+0.0197 net05_med_diff=+0.0253 welch_t=1.560 p=0.132 (overlap/same-month, descriptive only)
+CORR_FULL n=75 spearman_rho=+0.4330 p=0.000 pearson_r=+0.3125 p=0.006 (overlap, descriptive)
+CORR_SEG 2021-23 n=22 spearman_rho=+0.7818 p=0.000 net05_mean=+0.0132 net05_med=+0.0206
+CORR_SEG 2024-26 n=53 spearman_rho=+0.3251 p=0.018 net05_mean=+0.0094 net05_med=+0.0163
+YEAR_GROUP year group n with_nb pctile_mean net05_mean net05_med net05_win sign_mean
+YG 2021 LOW n=2 with_nb=2 pctile_mean=28.1 net05_mean=-0.0085 net05_med=-0.0085 net05_win=1/2 sign=-
+YG 2021 MID n=2 with_nb=0 pctile_mean=56.7 net05=NA
+YG 2021 HIGH n=8 with_nb=6 pctile_mean=89.7 net05_mean=+0.0238 net05_med=+0.0239 net05_win=6/6 sign=+
+YG 2021 ALL n=12 with_nb=8 pctile_mean=73.9 net05_mean=+0.0157 net05_med=+0.0150 net05_win=7/8 sign=+
+YEAR_SIGN 2021 n=12 with_nb=8 spearman=+0.9286 p=0.001 high_minus_low=+0.0323 hl_sign=+ mono_low_mid_high=None
+YG 2022 LOW n=2 with_nb=2 pctile_mean=17.9 net05_mean=-0.0058 net05_med=-0.0058 net05_win=0/2 sign=-
+YG 2022 MID n=4 with_nb=4 pctile_mean=68.8 net05_mean=-0.0455 net05_med=-0.0570 net05_win=1/4 sign=-
+YG 2022 HIGH n=6 with_nb=6 pctile_mean=89.3 net05_mean=+0.0514 net05_med=+0.0534 net05_win=6/6 sign=+
+YG 2022 ALL n=12 with_nb=12 pctile_mean=70.6 net05_mean=+0.0096 net05_med=+0.0202 net05_win=7/12 sign=+
+YEAR_SIGN 2022 n=12 with_nb=12 spearman=+0.7881 p=0.002 high_minus_low=+0.0572 hl_sign=+ mono_low_mid_high=False
+YG 2023 LOW n=0 with_nb=0
+YG 2023 MID n=0 with_nb=0
+YG 2023 HIGH n=2 with_nb=2 pctile_mean=85.5 net05_mean=+0.0246 net05_med=+0.0246 net05_win=2/2 sign=+
+YG 2023 ALL n=2 with_nb=2 pctile_mean=85.5 net05_mean=+0.0246 net05_med=+0.0246 net05_win=2/2 sign=+
+YEAR_SIGN 2023 n=2 with_nb=2 spearman=NA high_minus_low=NA hl_sign=NA mono_low_mid_high=None
+YG 2024 LOW n=3 with_nb=3 pctile_mean=33.6 net05_mean=-0.0064 net05_med=-0.0234 net05_win=1/3 sign=-
+YG 2024 MID n=6 with_nb=6 pctile_mean=60.8 net05_mean=-0.0162 net05_med=+0.0041 net05_win=3/6 sign=-
+YG 2024 HIGH n=10 with_nb=10 pctile_mean=87.4 net05_mean=+0.0269 net05_med=+0.0302 net05_win=7/10 sign=+
+YG 2024 ALL n=19 with_nb=19 pctile_mean=70.5 net05_mean=+0.0080 net05_med=+0.0206 net05_win=11/19 sign=+
+YEAR_SIGN 2024 n=19 with_nb=19 spearman=+0.2807 p=0.244 high_minus_low=+0.0332 hl_sign=+ mono_low_mid_high=False
+YG 2025 LOW n=0 with_nb=0
+YG 2025 MID n=1 with_nb=1 pctile_mean=50.0 net05_mean=+0.0197 net05_med=+0.0197 net05_win=1/1 sign=+
+YG 2025 HIGH n=6 with_nb=6 pctile_mean=89.4 net05_mean=+0.0344 net05_med=+0.0388 net05_win=4/6 sign=+
+YG 2025 ALL n=7 with_nb=7 pctile_mean=83.8 net05_mean=+0.0323 net05_med=+0.0233 net05_win=5/7 sign=+
+YEAR_SIGN 2025 n=7 with_nb=7 spearman=+0.7143 p=0.071 high_minus_low=NA hl_sign=NA mono_low_mid_high=None
+YG 2026 LOW n=6 with_nb=6 pctile_mean=26.6 net05_mean=-0.0045 net05_med=+0.0042 net05_win=4/6 sign=-
+YG 2026 MID n=9 with_nb=9 pctile_mean=61.1 net05_mean=-0.0103 net05_med=-0.0124 net05_win=4/9 sign=-
+YG 2026 HIGH n=12 with_nb=12 pctile_mean=90.1 net05_mean=+0.0200 net05_med=+0.0294 net05_win=8/12 sign=+
+YG 2026 ALL n=27 with_nb=27 pctile_mean=66.4 net05_mean=+0.0045 net05_med=+0.0096 net05_win=16/27 sign=+
+YEAR_SIGN 2026 n=27 with_nb=27 spearman=+0.2468 p=0.215 high_minus_low=+0.0245 hl_sign=+ mono_low_mid_high=False
+SIGN_SUMMARY high_gt_low_years=[2021, 2022, 2024, 2026] high_lt_low_years=[] of=4 mono_years=[] mono_of=3
+GROUP_YEAR_SIGNS LOW pos_years=[] neg_years=[2021, 2022, 2024, 2026]
+GROUP_YEAR_SIGNS MID pos_years=[2025] neg_years=[2022, 2024, 2026]
+GROUP_YEAR_SIGNS HIGH pos_years=[2021, 2022, 2023, 2024, 2025, 2026] neg_years=[]
+DN_COMP_DEF dn=limit-down-ish count (R<=-0.095) on event day; groups as 1004; quantiles linear interpolation; topk_share=sum(top k dn)/sum(group dn); leave_topk_mean=mean of remaining dn; accounting only, no threshold/rule, cause unverified
+DNSTAT LOW_lt50 n=13 sum=1265 mean=97.3 sd=104.6 min=51 p25=53.0 med=55.0 p75=80.0 p90=138.4 max=433 top1_share=0.3423 top2_share=0.4593 top3_share=0.5383 top5_share=0.6585 top10_share=0.8767 leave_top1_mean=69.3(n=12) leave_top2_mean=62.2(n=11) leave_top3_mean=58.4(n=10) leave_top5_mean=54.0(n=8) leave_top10_mean=52.0(n=3)
+DNSTAT MID_50_75 n=22 sum=2130 mean=96.8 sd=68.3 min=50 p25=58.8 med=70.5 p75=81.5 p90=218.3 max=286 top1_share=0.1343 top2_share=0.2465 top3_share=0.3507 top5_share=0.4770 top10_share=0.6610 leave_top1_mean=87.8(n=21) leave_top2_mean=80.2(n=20) leave_top3_mean=72.8(n=19) leave_top5_mean=65.5(n=17) leave_top10_mean=60.2(n=12)
+DNSTAT HIGH_ge75 n=44 sum=10763 mean=244.6 sd=451.3 min=50 p25=64.0 med=83.0 p75=163.0 p90=660.6 max=2436 top1_share=0.2263 top2_share=0.3617 top3_share=0.4695 top5_share=0.6262 top10_share=0.7334 leave_top1_mean=193.7(n=43) leave_top2_mean=163.6(n=42) leave_top3_mean=139.3(n=41) leave_top5_mean=103.2(n=39) leave_top10_mean=84.4(n=34)
+DNSTAT HIGH_with_nb n=42 sum=10649 mean=253.5 sd=460.2 min=51 p25=65.5 med=89.0 p75=169.0 p90=754.2 max=2436 top1_share=0.2288 top2_share=0.3656 top3_share=0.4745 top5_share=0.6329 top10_share=0.7413 leave_top1_mean=200.3(n=41) leave_top2_mean=168.9(n=40) leave_top3_mean=143.5(n=39) leave_top5_mean=105.6(n=37) leave_top10_mean=86.1(n=32)
+DNSTAT HIGH_exec n=24 sum=6929 mean=288.7 sd=575.0 min=51 p25=63.5 med=76.5 p75=135.2 p90=873.2 max=2436 top1_share=0.3516 top2_share=0.5618 top3_share=0.7293 top5_share=0.7818 top10_share=0.8679 leave_top1_mean=195.3(n=23) leave_top2_mean=138.0(n=22) leave_top3_mean=89.3(n=21) leave_top5_mean=79.6(n=19) leave_top10_mean=65.4(n=14)
+DNSTAT HIGH_nonexec n=20 sum=3834 mean=191.7 sd=235.3 min=50 p25=64.0 med=95.0 p75=182.2 p90=379.8 max=886 top1_share=0.2311 top2_share=0.4400 top3_share=0.5269 top5_share=0.6406 top10_share=0.8279 leave_top1_mean=155.2(n=19) leave_top2_mean=119.3(n=18) leave_top3_mean=106.7(n=17) leave_top5_mean=91.9(n=15) leave_top10_mean=66.0(n=10)
+DNSTAT ALL79 n=79 sum=14158 mean=179.2 sd=347.4 min=50 p25=57.0 med=74.0 p75=137.0 p90=257.2 max=2436 top1_share=0.1721 top2_share=0.2750 top3_share=0.3569 top5_share=0.4761 top10_share=0.5849 leave_top1_mean=150.3(n=78) leave_top2_mean=133.3(n=77) leave_top3_mean=119.8(n=76) leave_top5_mean=100.2(n=74) leave_top10_mean=85.2(n=69)
+DN_GAP HIGH-LOW mean_diff=+147.3 med_diff=+28.0 p75_diff=+83.0 p90_diff=+522.2 high_sum=10763 high_sum_at_LOW_mean_x44=4281.5 excess=6481.5
+DN_GAP HIGH-MID mean_diff=+147.8 med_diff=+12.5 p75_diff=+81.5 p90_diff=+442.3 high_sum=10763 high_sum_at_MID_mean_x44=4260.0 excess=6503.0
+DN_YEAR year group n dn_sum dn_mean dn_med dn_max share_of_group_dn_sum
+DNY 2021 LOW n=2 dn_sum=125 dn_mean=62.5 dn_med=62.5 dn_max=72 share_of_group_dn_sum=0.0988
+DNY 2021 MID n=2 dn_sum=114 dn_mean=57.0 dn_med=57.0 dn_max=61 share_of_group_dn_sum=0.0535
+DNY 2021 HIGH n=8 dn_sum=623 dn_mean=77.9 dn_med=64.5 dn_max=181 share_of_group_dn_sum=0.0579
+DNY 2022 LOW n=2 dn_sum=110 dn_mean=55.0 dn_med=55.0 dn_max=59 share_of_group_dn_sum=0.0870
+DNY 2022 MID n=4 dn_sum=290 dn_mean=72.5 dn_med=71.0 dn_max=84 share_of_group_dn_sum=0.1362
+DNY 2022 HIGH n=6 dn_sum=1493 dn_mean=248.8 dn_med=105.0 dn_max=886 share_of_group_dn_sum=0.1387
+DNY 2023 LOW n=0
+DNY 2023 MID n=0
+DNY 2023 HIGH n=2 dn_sum=106 dn_mean=53.0 dn_med=53.0 dn_max=55 share_of_group_dn_sum=0.0098
+DNY 2024 LOW n=3 dn_sum=634 dn_mean=211.3 dn_med=148.0 dn_max=433 share_of_group_dn_sum=0.5012
+DNY 2024 MID n=6 dn_sum=723 dn_mean=120.5 dn_med=67.5 dn_max=286 share_of_group_dn_sum=0.3394
+DNY 2024 HIGH n=10 dn_sum=4466 dn_mean=446.6 dn_med=161.5 dn_max=1457 share_of_group_dn_sum=0.4149
+DNY 2025 LOW n=0
+DNY 2025 MID n=1 dn_sum=57 dn_mean=57.0 dn_med=57.0 dn_max=57 share_of_group_dn_sum=0.0268
+DNY 2025 HIGH n=6 dn_sum=2941 dn_mean=490.2 dn_med=101.5 dn_max=2436 share_of_group_dn_sum=0.2733
+DNY 2026 LOW n=6 dn_sum=396 dn_mean=66.0 dn_med=55.0 dn_max=100 share_of_group_dn_sum=0.3130
+DNY 2026 MID n=9 dn_sum=946 dn_mean=105.1 dn_med=79.0 dn_max=239 share_of_group_dn_sum=0.4441
+DNY 2026 HIGH n=12 dn_sum=1134 dn_mean=94.5 dn_med=79.0 dn_max=204 share_of_group_dn_sum=0.1054
+DN_TOP HIGH rank=1 2025-04-07 group=HIGH dn=2436 share=0.2263 cum_share=0.2263 px=223 pctile=90.5 net05=+0.0682 exec=1
+DN_TOP HIGH rank=2 2024-02-05 group=HIGH dn=1457 share=0.1354 cum_share=0.3617 px=359 pctile=80.0 net05=+0.1419 exec=1
+DN_TOP HIGH rank=3 2024-10-09 group=HIGH dn=1160 share=0.1078 cum_share=0.4695 px=239 pctile=83.3 net05=-0.0224 exec=1
+DN_TOP HIGH rank=4 2022-04-25 group=HIGH dn=886 share=0.0823 cum_share=0.5518 px=207 pctile=78.9 net05=+0.0394 exec=0
+DN_TOP HIGH rank=5 2024-04-16 group=HIGH dn=801 share=0.0744 cum_share=0.6262 px=312 pctile=95.0 net05=+0.0306 exec=0
+DN_TOP HIGH rank=6 2024-02-07 group=HIGH dn=333 share=0.0309 cum_share=0.6572 px=381 pctile=93.3 net05=+0.1297 exec=0
+DN_TOP HIGH rank=7 2022-04-26 group=HIGH dn=250 share=0.0232 cum_share=0.6804 px=237 pctile=94.7 net05=+0.0762 exec=0
+DN_TOP HIGH rank=8 2026-07-13 group=HIGH dn=204 share=0.0190 cum_share=0.6993 px=191 pctile=95.7 net05=-0.0350 exec=1
+DN_TOP HIGH rank=9 2025-04-08 group=HIGH dn=186 share=0.0173 cum_share=0.7166 px=233 pctile=95.2 net05=+0.0840 exec=0
+DN_TOP HIGH rank=10 2021-09-27 group=HIGH dn=181 share=0.0168 cum_share=0.7334 px=133 pctile=80.0 net05=+0.0048 exec=0
+DN_TOP HIGH rank=11 2024-02-06 group=HIGH dn=172 share=0.0160 cum_share=0.7494 px=361 pctile=86.7 net05=+0.0988 exec=0
+DN_TOP HIGH rank=12 2026-08-19 group=HIGH dn=160 share=0.0149 cum_share=0.7643 px=150 pctile=95.2 net05=+0.0096 exec=1
+DN_TOP LOW rank=1 2024-02-28 group=LOW dn=433 share=0.3423 cum_share=0.3423 px=281 pctile=33.3 net05=+0.0471 exec=1
+DN_TOP LOW rank=2 2024-12-17 group=LOW dn=148 share=0.1170 cum_share=0.4593 px=116 pctile=40.9 net05=-0.0234 exec=1
+DN_TOP LOW rank=3 2026-07-30 group=LOW dn=100 share=0.0791 cum_share=0.5383 px=159 pctile=8.7 net05=+0.0497 exec=0
+DN_TOP LOW rank=4 2026-11-16 group=LOW dn=80 share=0.0632 cum_share=0.6016 px=185 pctile=38.1 net05=-0.0634 exec=1
+DN_TOP LOW rank=5 2021-09-24 group=LOW dn=72 share=0.0569 cum_share=0.6585 px=111 pctile=25.0 net05=-0.0244 exec=1
+DN_TOP MID rank=1 2024-04-15 group=MID dn=286 share=0.1343 cum_share=0.1343 px=272 pctile=55.0 net05=-0.0154 exec=1
+DN_TOP MID rank=2 2026-07-20 group=MID dn=239 share=0.1122 cum_share=0.2465 px=176 pctile=65.2 net05=+0.0156 exec=1
+DN_TOP MID rank=3 2026-07-17 group=MID dn=222 share=0.1042 cum_share=0.3507 px=173 pctile=56.5 net05=-0.0288 exec=0
+DN_TOP MID rank=4 2024-12-23 group=MID dn=185 share=0.0869 cum_share=0.4376 px=150 pctile=68.2 net05=-0.0025 exec=0
+DN_TOP MID rank=5 2022-04-21 group=MID dn=84 share=0.0394 cum_share=0.4770 px=147 pctile=63.2 net05=-0.0942 exec=1
+DN_TOP ALL rank=1 2025-04-07 group=HIGH dn=2436 share=0.1721 cum_share=0.1721 px=223 pctile=90.5 net05=+0.0682 exec=1
+DN_TOP ALL rank=2 2024-02-05 group=HIGH dn=1457 share=0.1029 cum_share=0.2750 px=359 pctile=80.0 net05=+0.1419 exec=1
+DN_TOP ALL rank=3 2024-10-09 group=HIGH dn=1160 share=0.0819 cum_share=0.3569 px=239 pctile=83.3 net05=-0.0224 exec=1
+DN_TOP ALL rank=4 2022-04-25 group=HIGH dn=886 share=0.0626 cum_share=0.4195 px=207 pctile=78.9 net05=+0.0394 exec=0
+DN_TOP ALL rank=5 2024-04-16 group=HIGH dn=801 share=0.0566 cum_share=0.4761 px=312 pctile=95.0 net05=+0.0306 exec=0
+DN_TOP ALL rank=6 2024-02-28 group=LOW dn=433 share=0.0306 cum_share=0.5066 px=281 pctile=33.3 net05=+0.0471 exec=1
+DN_TOP ALL rank=7 2024-02-07 group=HIGH dn=333 share=0.0235 cum_share=0.5302 px=381 pctile=93.3 net05=+0.1297 exec=0
+DN_TOP ALL rank=8 2024-04-15 group=MID dn=286 share=0.0202 cum_share=0.5504 px=272 pctile=55.0 net05=-0.0154 exec=1
+DN_TOP ALL rank=9 2022-04-26 group=HIGH dn=250 share=0.0177 cum_share=0.5680 px=237 pctile=94.7 net05=+0.0762 exec=0
+DN_TOP ALL rank=10 2026-07-20 group=MID dn=239 share=0.0169 cum_share=0.5849 px=176 pctile=65.2 net05=+0.0156 exec=1
+DN_TOP ALL rank=11 2026-07-17 group=MID dn=222 share=0.0157 cum_share=0.6006 px=173 pctile=56.5 net05=-0.0288 exec=0
+DN_TOP ALL rank=12 2026-07-13 group=HIGH dn=204 share=0.0144 cum_share=0.6150 px=191 pctile=95.7 net05=-0.0350 exec=1
+DN_OVERLAP high_dn_le_low_med(55)=6/44 high_dn_le_mid_med(70)=16/44 high_dn_le_low_max(433)=39/44 high_dn_le_mid_max(286)=38/44 low_dn_ge_high_med(83)=3/13 mid_dn_ge_high_med=5/22
+DN_CORR ALL79 n=79 spearman_pctile_dn=+0.2582 p=0.022 spearman_dn_net05=+0.1878 p=0.107 (n=75) (overlap/same-month, descriptive only)
+DN_CORR ALL_with_nb n=75 spearman_pctile_dn=+0.2828 p=0.014 spearman_dn_net05=+0.1878 p=0.107 (n=75) (overlap/same-month, descriptive only)
+DN_CORR HIGH_with_nb n=42 spearman_pctile_dn=+0.0734 p=0.644 spearman_dn_net05=+0.2044 p=0.194 (n=42) (overlap/same-month, descriptive only)
+DN_CORR LOWMID_with_nb n=33 spearman_pctile_dn=+0.2527 p=0.156 spearman_dn_net05=-0.0050 p=0.978 (n=33) (overlap/same-month, descriptive only)
+DN_NOTE mean gap is composition accounting only; whether pctile, dn, px, month or something else drives basket returns is unverified; no decomposition/attribution, no filter
+EV_DETAIL date group dn px pctile nb gross net05 exec
+EV 2021-01-11 MID dn=53 px=210 pctile=60.0 nb=None gross=None net05=None exec=0
+EV 2021-01-29 HIGH dn=50 px=239 pctile=95.0 nb=None gross=None net05=None exec=0
+EV 2021-02-01 MID dn=61 px=241 pctile=53.3 nb=None gross=None net05=None exec=0
+EV 2021-02-05 HIGH dn=64 px=259 pctile=86.7 nb=None gross=None net05=None exec=0
+EV 2021-07-27 HIGH dn=75 px=175 pctile=81.8 nb=2681 gross=+0.0271 net05=+0.0221 exec=1
+EV 2021-07-28 HIGH dn=52 px=192 pctile=95.5 nb=2661 gross=+0.0425 net05=+0.0375 exec=0
+EV 2021-09-01 HIGH dn=65 px=138 pctile=95.0 nb=2734 gross=+0.0498 net05=+0.0448 exec=1
+EV 2021-09-24 LOW dn=72 px=111 pctile=25.0 nb=2753 gross=-0.0194 net05=-0.0244 exec=1
+EV 2021-09-27 HIGH dn=181 px=133 pctile=80.0 nb=2737 gross=+0.0098 net05=+0.0048 exec=0
+EV 2021-09-29 HIGH dn=80 px=137 pctile=90.0 nb=2737 gross=+0.0129 net05=+0.0079 exec=0
+EV 2021-10-13 LOW dn=53 px=138 pctile=31.2 nb=2744 gross=+0.0124 net05=+0.0074 exec=1
+EV 2021-10-28 HIGH dn=56 px=178 pctile=93.8 nb=2716 gross=+0.0308 net05=+0.0258 exec=1
+EV 2022-01-25 HIGH dn=69 px=141 pctile=84.2 nb=2786 gross=+0.0190 net05=+0.0140 exec=1
+EV 2022-01-27 HIGH dn=80 px=150 pctile=94.7 nb=2782 gross=+0.0537 net05=+0.0487 exec=0
+EV 2022-03-08 MID dn=70 px=127 pctile=73.9 nb=2813 gross=-0.0690 net05=-0.0740 exec=1
+EV 2022-03-15 HIGH dn=130 px=164 pctile=95.7 nb=2777 gross=+0.0631 net05=+0.0581 exec=1
+EV 2022-04-11 LOW dn=51 px=117 pctile=26.3 nb=2830 gross=+0.0024 net05=-0.0026 exec=1
+EV 2022-04-21 MID dn=84 px=147 pctile=63.2 nb=2812 gross=-0.0892 net05=-0.0942 exec=1
+EV 2022-04-22 MID dn=72 px=155 pctile=68.4 nb=2805 gross=-0.0350 net05=-0.0400 exec=0
+EV 2022-04-25 HIGH dn=886 px=207 pctile=78.9 nb=2750 gross=+0.0444 net05=+0.0394 exec=0
+EV 2022-04-26 HIGH dn=250 px=237 pctile=94.7 nb=2714 gross=+0.0812 net05=+0.0762 exec=0
+EV 2022-06-29 LOW dn=59 px=137 pctile=9.5 nb=2825 gross=-0.0040 net05=-0.0090 exec=1
+EV 2022-08-31 MID dn=64 px=151 pctile=69.6 nb=2839 gross=+0.0314 net05=+0.0264 exec=1
+EV 2022-10-28 HIGH dn=78 px=204 pctile=87.5 nb=2791 gross=+0.0769 net05=+0.0719 exec=1
+EV 2023-04-25 HIGH dn=51 px=186 pctile=94.7 nb=2862 gross=+0.0351 net05=+0.0301 exec=1
+EV 2023-12-22 HIGH dn=55 px=187 pctile=76.2 nb=2884 gross=+0.0241 net05=+0.0191 exec=1
+EV 2024-01-22 HIGH dn=107 px=251 pctile=86.4 nb=2821 gross=+0.0348 net05=+0.0298 exec=1
+EV 2024-01-29 MID dn=64 px=211 pctile=63.6 nb=2861 gross=-0.1709 net05=-0.1759 exec=1
+EV 2024-01-30 HIGH dn=74 px=227 pctile=77.3 nb=2848 gross=-0.1275 net05=-0.1325 exec=0
+EV 2024-01-31 HIGH dn=144 px=258 pctile=95.5 nb=2817 gross=-0.0896 net05=-0.0946 exec=0
+EV 2024-02-01 LOW dn=53 px=273 pctile=26.7 nb=2801 gross=-0.0378 net05=-0.0428 exec=0
+EV 2024-02-02 MID dn=56 px=299 pctile=53.3 nb=2775 gross=+0.0374 net05=+0.0324 exec=0
+EV 2024-02-05 HIGH dn=1457 px=359 pctile=80.0 nb=2718 gross=+0.1469 net05=+0.1419 exec=1
+EV 2024-02-06 HIGH dn=172 px=361 pctile=86.7 nb=2709 gross=+0.1038 net05=+0.0988 exec=0
+EV 2024-02-07 HIGH dn=333 px=381 pctile=93.3 nb=2694 gross=+0.1347 net05=+0.1297 exec=0
+EV 2024-02-28 LOW dn=433 px=281 pctile=33.3 nb=2793 gross=+0.0521 net05=+0.0471 exec=1
+EV 2024-04-15 MID dn=286 px=272 pctile=55.0 nb=2805 gross=-0.0104 net05=-0.0154 exec=1
+EV 2024-04-16 HIGH dn=801 px=312 pctile=95.0 nb=2760 gross=+0.0356 net05=+0.0306 exec=0
+EV 2024-06-06 MID dn=71 px=332 pctile=57.9 nb=2709 gross=+0.0156 net05=+0.0106 exec=1
+EV 2024-10-09 HIGH dn=1160 px=239 pctile=83.3 nb=2812 gross=-0.0174 net05=-0.0224 exec=1
+EV 2024-11-01 HIGH dn=151 px=183 pctile=95.2 nb=2855 gross=+0.0717 net05=+0.0667 exec=1
+EV 2024-11-18 HIGH dn=67 px=171 pctile=81.0 nb=2875 gross=+0.0256 net05=+0.0206 exec=1
+EV 2024-11-26 MID dn=61 px=161 pctile=66.7 nb=2887 gross=+0.0583 net05=+0.0533 exec=1
+EV 2024-12-17 LOW dn=148 px=116 pctile=40.9 nb=2934 gross=-0.0184 net05=-0.0234 exec=1
+EV 2024-12-23 MID dn=185 px=150 pctile=68.2 nb=2896 gross=+0.0025 net05=-0.0025 exec=0
+EV 2025-01-03 HIGH dn=111 px=203 pctile=77.8 nb=2846 gross=-0.0061 net05=-0.0111 exec=1
+EV 2025-01-06 HIGH dn=64 px=207 pctile=83.3 nb=2839 gross=-0.0070 net05=-0.0120 exec=0
+EV 2025-01-10 HIGH dn=52 px=217 pctile=94.4 nb=2831 gross=+0.0592 net05=+0.0542 exec=1
+EV 2025-02-28 MID dn=57 px=166 pctile=50.0 nb=2890 gross=+0.0247 net05=+0.0197 exec=1
+EV 2025-04-07 HIGH dn=2436 px=223 pctile=90.5 nb=2825 gross=+0.0732 net05=+0.0682 exec=1
+EV 2025-04-08 HIGH dn=186 px=233 pctile=95.2 nb=2815 gross=+0.0890 net05=+0.0840 exec=0
+EV 2025-11-21 HIGH dn=92 px=113 pctile=95.0 nb=2915 gross=+0.0283 net05=+0.0233 exec=1
+EV 2026-01-13 LOW dn=55 px=97 pctile=35.0 nb=2930 gross=+0.0114 net05=+0.0064 exec=1
+EV 2026-01-15 MID dn=57 px=101 pctile=65.0 nb=2923 gross=+0.0213 net05=+0.0163 exec=0
+EV 2026-01-16 HIGH dn=53 px=108 pctile=90.0 nb=2925 gross=+0.0421 net05=+0.0371 exec=0
+EV 2026-01-30 LOW dn=55 px=96 pctile=30.0 nb=2936 gross=+0.0070 net05=+0.0020 exec=1
+EV 2026-02-02 HIGH dn=117 px=100 pctile=85.7 nb=2931 gross=+0.0301 net05=+0.0251 exec=0
+EV 2026-03-03 MID dn=79 px=95 pctile=50.0 nb=2937 gross=+0.0371 net05=+0.0321 exec=1
+EV 2026-03-23 HIGH dn=98 px=124 pctile=95.5 nb=2916 gross=+0.0419 net05=+0.0369 exec=1
+EV 2026-05-29 HIGH dn=59 px=118 pctile=83.3 nb=2869 gross=-0.0089 net05=-0.0139 exec=1
+EV 2026-06-23 MID dn=50 px=145 pctile=61.9 nb=2865 gross=-0.0423 net05=-0.0473 exec=1
+EV 2026-07-06 LOW dn=52 px=162 pctile=17.4 nb=2854 gross=-0.0582 net05=-0.0632 exec=1
+EV 2026-07-08 HIGH dn=57 px=183 pctile=82.6 nb=2833 gross=+0.0004 net05=-0.0046 exec=0
+EV 2026-07-13 HIGH dn=204 px=191 pctile=95.7 nb=2829 gross=-0.0300 net05=-0.0350 exec=1
+EV 2026-07-17 MID dn=222 px=173 pctile=56.5 nb=2847 gross=-0.0238 net05=-0.0288 exec=0
+EV 2026-07-20 MID dn=239 px=176 pctile=65.2 nb=2849 gross=+0.0206 net05=+0.0156 exec=1
+EV 2026-07-28 LOW dn=54 px=163 pctile=30.4 nb=2859 gross=+0.0463 net05=+0.0413 exec=1
+EV 2026-07-30 LOW dn=100 px=159 pctile=8.7 nb=2840 gross=+0.0547 net05=+0.0497 exec=0
+EV 2026-08-19 HIGH dn=160 px=150 pctile=95.2 nb=2870 gross=+0.0146 net05=+0.0096 exec=1
+EV 2026-09-28 HIGH dn=72 px=143 pctile=90.5 nb=2881 gross=-0.0015 net05=-0.0065 exec=1
+EV 2026-10-22 MID dn=58 px=162 pctile=70.6 nb=2869 gross=-0.0074 net05=-0.0124 exec=1
+EV 2026-10-29 HIGH dn=57 px=184 pctile=88.2 nb=2846 gross=+0.0449 net05=+0.0399 exec=1
+EV 2026-10-30 HIGH dn=104 px=191 pctile=94.1 nb=2837 gross=+0.0388 net05=+0.0338 exec=0
+EV 2026-11-16 LOW dn=80 px=185 pctile=38.1 nb=2852 gross=-0.0584 net05=-0.0634 exec=1
+EV 2026-11-17 MID dn=82 px=195 pctile=52.4 nb=2838 gross=-0.0587 net05=-0.0637 exec=0
+EV 2026-11-19 MID dn=80 px=211 pctile=61.9 nb=2827 gross=-0.0376 net05=-0.0426 exec=0
+EV 2026-11-20 HIGH dn=86 px=234 pctile=85.7 nb=2797 gross=+0.0507 net05=+0.0457 exec=0
+EV 2026-11-25 HIGH dn=67 px=250 pctile=95.2 nb=2778 gross=+0.0772 net05=+0.0722 exec=1
+EV 2026-12-04 MID dn=79 px=237 pctile=66.7 nb=2799 gross=+0.0434 net05=+0.0384 exec=1
+NOTE same-month events share month distribution and overlapping 5d baskets are not independent; yearly cells small (2023 n=2, no LOW/MID); no filter/rule, cause unverified
+EXEC cost=0.0025 term=1.6661 mdd=-0.1734 n=48
+EXEC cost=0.005 term=1.4791 mdd=-0.1759 n=48
+EXEC cost=0.01 term=1.1647 mdd=-0.1869 n=48
+SEG05 2021-23=1.1061 2024-26_ratio=1.3372
+YEARLY05_exec_curve={2021: 1.0765, 2022: 0.9787, 2023: 1.0498, 2024: 1.1054, 2025: 1.162, 2026: 1.0411}
+YEAR_EVENTS 2021=12 2022=12 2023=2 2024=19 2025=7 2026=27
+BENCH term=1.3572 mdd=-0.3080
+WEEKLY n=304 t_self=1.089 t_vs_bench=0.157
+TRIALS=1 descriptive dn-composition accounting only, zero new parameters, no rule/filter/search; cause unverified
+DONE
