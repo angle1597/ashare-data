@@ -715,8 +715,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 570. 本批汇总：561–569逐项一行，分证伪/观察/过线，给12-13/12-14触发项清单。交付 research/helper/570_batch_summary_3/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 10:02 561–569证伪0/观察9/过线0，12-13跑124、12-14纸面台账与竞价快照只记录（570_batch_summary_3）。
 
 ### O 节（自续写 2026-12-12 10:02，566–570 已交、无过线，按最接近达标优先续写 571–575；不扫新参数、不做索引/汇总空转）
-571. 冷门池持有期邻域描述：固定其余规则，持5/8/10/12/15日全列终值/回撤/周t/三档成本，不选最优、附多重比较折扣。交付 research/helper/571_cold_hold_nbhd/（report.md含P2固定表+run.py+output.txt）。
-572. W4口径差历史事件对照：adj220与preclose229两信号集事件净均值/胜率/周t差（多出的9笔单列），只描述不改442判别口径。交付 research/helper/572_w4_caliber_events/（report.md含P2固定表+run.py+output.txt）。
-573. 冷门与W4同日重叠与固定50/50组合：信号日重叠率、逐日收益相关、固定权重组合终值/回撤/周t，不优化权重。交付 research/helper/573_cold_w4_overlap/（report.md含P2固定表+run.py+output.txt）。
-574. 单票与八槽同种子配对差：558/563同抽样路径下终值差分布与单票胜率，只描述不推荐单票。交付 research/helper/574_single_vs_basket_paired/（report.md含P2固定表+run.py+output.txt）。
-575. 冷门池入场时点对照：次日开盘（基线）vs次日收盘买入同持有期，终值/回撤/周t/三档成本，不选最优。交付 research/helper/575_cold_entry_timing/（report.md含P2固定表+run.py+output.txt）。
+571. 冷门池持有期邻域描述：固定其余规则，持5/8/10/12/15日全列终值/回撤/周t/三档成本，不选最优、附多重比较折扣。交付 research/helper/571_cold_hold_nbhd/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 10:12 持5/8/10/12/15日0.5%中位1.4437/1.6363/1.8782/1.7755/1.3928，最好档周t=1.5688经Bonferroni校正p=0.5887不显著，不选最优不过线（571_cold_hold_nbhd）。
+572. W4口径差历史事件对照：adj220与preclose229两信号集事件净均值/胜率/周t差（多出的9笔单列），只描述不改442判别口径。交付 research/helper/572_w4_caliber_events/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 10:12 adj220净均值+0.8498%/胜率51.36%/周t=1.8168 vs preclose229 +0.8107%/50.66%/1.7666，多出9笔净均值-0.1461%，442维持adj220（572_w4_caliber_events）。
+573. 冷门与W4同日重叠与固定50/50组合：信号日重叠率、逐日收益相关、固定权重组合终值/回撤/周t，不优化权重。交付 research/helper/573_cold_w4_overlap/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 10:12 冷门741日∩W4 169日交集56日（Jaccard 0.0656、同股同日2个），逐日相关0.0722/双有仓0.2437，固定50/50组合0.5%终值2.4659/MDD-0.1673/周t=2.311，未优化权重、组合口径非单策略过线（573_cold_w4_overlap）。
+574. 单票与八槽同种子配对差：558/563同抽样路径下终值差分布与单票胜率，只描述不推荐单票。交付 research/helper/574_single_vs_basket_paired/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 10:12 同种子配对差中位+0.3327、单票胜率0.6600，但log Spearman仅0.0298近独立抽签、2024-26段反转-0.2700，不过线不推荐单票（574_single_vs_basket_paired）。
+575. 冷门池入场时点对照：次日开盘（基线）vs次日收盘买入同持有期，终值/回撤/周t/三档成本，不选最优。交付 research/helper/575_cold_entry_timing/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 10:12 开盘买0.5%中位1.9357 vs收盘1.8782，两段方向相反、周t近同1.4508/1.4546、回撤更深，差异噪声量级不选最优不过线（575_cold_entry_timing）。
+
+### P 节（自续写 2026-12-12 10:12，571–575 已交、无过线，按最接近达标优先续写 576–580；不扫新参数、不做索引/汇总空转）
+576. W4右尾贡献审计：adj220事件去最好5%笔后净均值/胜率/周t与最好10笔占比，判收益集中度（553冷门版对照）。交付 research/helper/576_w4_right_tail/（report.md含P2固定表+run.py+output.txt）。
+577. 冷门门关日反事实边际：门above关日BASE候选同口径事件净均值 vs 门开日，只描述门的作用不改门。交付 research/helper/577_cold_gateoff_margin/（report.md含P2固定表+run.py+output.txt）。
+578. W4开盘带邻域描述：[0.95,0.96]/[0.96,0.97]/[0.97,0.98]/[0.98,0.99]四带事件净均值/胜率/周t全列，附多重比较折扣，不选最优不改442。交付 research/helper/578_w4_band_nbhd/（report.md含P2固定表+run.py+output.txt）。
+579. 冷门候选密度与前瞻边际：候选日候选数分位 vs 事件净均值（只描述状态依赖，不立新过滤）。交付 research/helper/579_cold_density_margin/（report.md含P2固定表+run.py+output.txt）。
+580. 549数据落地复查四：12-10/11日线或12月公告落地则真复跑，未落地更新缺失证据（与549合并判定）。交付 research/helper/580_data_landed_recheck4/（report.md含P2固定表+run.py+output.txt）。
