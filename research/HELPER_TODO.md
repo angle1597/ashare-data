@@ -1077,11 +1077,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 843. W4 滑点压力：0.5%/1%/1.5%单边，终值中位与回撤，交付 research/helper/843_item/（report.md按P2固定表头+run.py+output.txt） ✅ 2026-12-12 17:14 单边滑点0.5/1/1.5%终值1.8693/0.4633/0.1141x，叠加0.5%往返单边0.5%已0.9315x，无过线（843_item）。
 844. W4 资金容量：按成交额5%上限，1万/10万/100万资金逐档终值，交付 research/helper/844_item/（report.md按P2固定表头+run.py+output.txt） ✅ 2026-12-12 17:14 成交额5%封顶1万/10万零咬合、100万仅封中位10.5/154笔，≤100万约束是整手与回撤非容量，无过线（844_item）。
 845. W4 剔除最好3个月/最好5笔后的终值（防运气），交付 research/helper/845_item/（report.md按P2固定表头+run.py+output.txt） ✅ 2026-12-12 17:14 剔最好5笔3.7996→1.5744x、剔最好3月→1.7719x、并集→1.1695x，终值依赖极少数右尾，无过线（845_item）。
-846. 冷门池纸面跟踪：自12-15起每日记录入选、次日可买性、T+1收益，写 tracking.csv，交付 research/helper/846_item/（report.md按P2固定表头+run.py+output.txt）
-847. 冷门池 v2 随机对照：同规模随机主板池1000次，给出分位数，交付 research/helper/847_item/（report.md按P2固定表头+run.py+output.txt）
-848. 冷门池按市值三档分段结果，交付 research/helper/848_item/（report.md按P2固定表头+run.py+output.txt）
-849. 冷门池剔除涨停买不进票后的真实成交率统计，交付 research/helper/849_item/（report.md按P2固定表头+run.py+output.txt）
-850. R1池内分流：与等权基准逐年对比含t值，交付 research/helper/850_item/（report.md按P2固定表头+run.py+output.txt）
+846. 冷门池纸面跟踪：自12-15起每日记录入选、次日可买性、T+1收益，写 tracking.csv，交付 research/helper/846_item/（report.md按P2固定表头+run.py+output.txt） ✅ 2026-12-12 17:18 记录器就绪tracking.csv仅表头0行不伪造、自测11/11，12-15起正式逐日记，无过线（846_item）。
+847. 冷门池 v2 随机对照：同规模随机主板池1000次，给出分位数，交付 research/helper/847_item/（report.md按P2固定表头+run.py+output.txt） ✅ 2026-12-12 17:18 冷门v2无门版居随机1000次99.10分位但p未校正、周t=1.1898不显著，维持纸面观察无过线（847_item）。
+848. 冷门池按市值三档分段结果，交付 research/helper/848_item/（report.md按P2固定表头+run.py+output.txt） ✅ 2026-12-12 17:18 候选88.98%在小市值档、小档2.5099但周t=1.82/1.38不显著无滚动OOS，不过线（848_item）。
+849. 冷门池剔除涨停买不进票后的真实成交率统计，交付 research/helper/849_item/（report.md按P2固定表头+run.py+output.txt） ✅ 2026-12-12 17:18 剔封涨停后成交率0.9991，槽填充中位0.5257空槽主因候选稀缺非涨停，无过线（849_item）。
+850. R1池内分流：与等权基准逐年对比含t值，交付 research/helper/850_item/（report.md按P2固定表头+run.py+output.txt） ✅ 2026-12-12 17:18 三组逐年超额18格全负、全期周t=-5.21/-3.34/-4.82，R1维持证伪无过线（850_item）。
 851. R2公告窄口：事件窗口前后20日累计超额，按公告类型分，交付 research/helper/851_item/（report.md按P2固定表头+run.py+output.txt）
 852. R2 事件随机对照：随机日期1000次的命中率分布，交付 research/helper/852_item/（report.md按P2固定表头+run.py+output.txt）
 853. K1/K2 考题复跑存档：脚本放 research/helper/exam/ 并写偏差原因，交付 research/helper/853_item/（report.md按P2固定表头+run.py+output.txt）
