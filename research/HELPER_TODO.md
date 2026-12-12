@@ -1557,9 +1557,10 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1215. **yearly-worst-month-anatomy**（交付 research/helper/1215_yearly-worst-month-anatomy/，report.md按P2固定表＋可复跑命令＋output.txt）：最差5个月逐月拆解，哪条腿、哪些票。
 1216. **final-candidate-memo**（交付 research/helper/1216_final-candidate-memo/，report.md按P2固定表＋可复跑命令＋output.txt）：只写一页：现有证据下哪条线值得继续纸面跟踪、哪些应放弃，数字全部引用已有output.txt。
 
-### DL节（自续写 2026-12-13 01:10，DK节1192–1196全交、无过线，按1192离场不回补/1194 zt未补/1195收回不对称续写1197–1201；不扫新参数、不做索引空转）
-1197. W4左尾离场回补笔构成：1192部分回补9笔与再拖累18笔逐年/量级对照，只描述不立过滤；交付 research/helper/1197_*/（report.md+run.py+output.txt，按P2固定表）
-1198. 冷门保留组10日前向分布逐年：1193保留组均值-0.0996/sd0.1027逐年与被剔组对照，只描述不立过滤；交付 research/helper/1198_*/（report.md+run.py+output.txt，按P2固定表）
-1199. crawl-zt迟到档绿灯退出影响面：1194非交易日SystemExit(0)下其他crawl workflow同类路径只读核对，不dispatch，缺失写证据；交付 research/helper/1199_*/（report.md+run.py+output.txt，按P2固定表）
-1200. eps两腿2022年10-12月逐腿构成：1195的9月收回后四季度超额逐腿份额与累计缺口对照，只描述；交付 research/helper/1200_*/（report.md+run.py+output.txt，按P2固定表）
-1201. SUMMARY补1192–1196：五项结论补入research/helper/SUMMARY.md总表并核数字溯源，正式过线无则明说无；交付 research/helper/1201_*/（report.md+run.py+output.txt，按P2固定表）
+
+### DM节（自续写 2026-12-13 01:10，1197-1216为并发新增实质项优先执行；本批顺延1217–1221避免重号，不扫新参数）
+1217. W4左尾离场回补笔构成：1192部分回补9笔与再拖累18笔逐年/量级对照，只描述不立过滤；交付 research/helper/1217_*/（report.md+run.py+output.txt，按P2固定表）
+1218. 冷门保留组10日前向分布逐年：1193保留组均值-0.0996/sd0.1027逐年与被剔组对照，只描述不立过滤；交付 research/helper/1218_*/（report.md+run.py+output.txt，按P2固定表）
+1219. crawl-zt迟到档绿灯退出影响面：1194非交易日SystemExit(0)下其他crawl workflow同类路径只读核对，不dispatch，缺失写证据；交付 research/helper/1219_*/（report.md+run.py+output.txt，按P2固定表）
+1220. eps两腿2022年10-12月逐腿构成：1195的9月收回后四季度超额逐腿份额与累计缺口对照，只描述；交付 research/helper/1220_*/（report.md+run.py+output.txt，按P2固定表）
+1221. SUMMARY补1192–1196：五项结论补入research/helper/SUMMARY.md总表并核数字溯源，正式过线无则明说无；交付 research/helper/1221_*/（report.md+run.py+output.txt，按P2固定表）
