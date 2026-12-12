@@ -1,0 +1,17 @@
+sample_source=cold_2026-12-09.json(helper-63/paper)
+sample signal=2026-12-09 entry=2026-12-10 gate=True funnel={'eligible': 2814, 'pool': 0, 'kept': 0, 'free_slots': 6} panic_nDN=12 triggered=False cost=0.005 status=blocked_unverified
+[PASS] simulated_sample_valid: errors=[]
+[PASS] sleeve_weights_sum_1: 0.5+0.5=1.0
+[PASS] ledger_debit_eq_credit: debit=0.06 credit=0.06
+[PASS] ledger_drift_consistent: before 0.56+0.44=1 after 0.5+0.5=1 transfer -0.06/+0.06(模拟)
+[PASS] placeholder_only_no_real_candidate: SIM000001占位,eps_flag=null未核实
+[PASS] neg_missing_panic_leg_rejected: errors=['missing:panic_leg']
+[PASS] neg_missing_eps_filter_rejected: errors=['missing:eps_filter.rule', 'missing:eps_filter.eps_ttm_positive_required', 'missing:eps_filter.fin_pubdate_max', 'missing:eps_filter.verified', 'enum:eps_filter.rule', 'const:eps_ttm_positive_required']
+[PASS] neg_bad_cost_enum_rejected: errors=['enum:cost.roundtrip_tier']
+[PASS] neg_weights_sum_1.2_rejected: errors=['current_weights_sum!=1']
+[PASS] neg_ledger_imbalance_rejected: errors=['ledger_debit!=credit']
+[PASS] neg_panic_trigger_mismatch_nDN12_rejected: errors=['panic_triggered_mismatch_nDN']
+[PASS] neg_paper_ready_with_unverified_rejected: errors=['undefined_selection_not_paper_ready', 'paper_ready_with_unverified_flags']
+wrote schema.json sample.json
+summary checks=12 fails=0 negatives=7 trials=0
+verdict item1227 eps_twoleg_order_schema=DEFINED sample_simulated_valid=True real_candidate_generated=False dispatch=False status_blocked_unverified=True no_passing_candidate=True
