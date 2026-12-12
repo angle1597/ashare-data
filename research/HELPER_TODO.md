@@ -1541,11 +1541,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1199. **cold-eps-slippage-grid**（交付 research/helper/1199_cold-eps-slippage-grid/，report.md按P2固定表＋可复跑命令＋output.txt）：滑点0/0.2/0.5/1%×成本三档网格，终值中位与是否仍>1。 ✅ 2026-12-13 01:23 滑点×成本12格9格终值中位>1,成本0.5%下滑点1%跌至0.9428,平衡总摩擦插值1.42%(非实测),滑点与成本模型内等价真实滑点未核实,无过线(1199_cold-eps-slippage-grid)。
 1200. **w4-param-neighborhood**（交付 research/helper/1200_w4-param-neighborhood/，report.md按P2固定表＋可复跑命令＋output.txt）：W4关键参数±1/±2邻域热图，看是否孤峰。 ✅ 2026-12-13 01:23 中心格3.4146为25格最高=四邻中位1.8494的1.8463倍,低带平移-0.005塌至0.9282/带宽减半0.7789,高带行仍平台,单侧悬崖的峰不选参,无过线(1200_w4-param-neighborhood)。
 1201. **w4-rolling-oos-12m**（交付 research/helper/1201_w4-rolling-oos-12m/，report.md按P2固定表＋可复跑命令＋output.txt）：W4 12月滚动样本外，逐窗终值与胜率。 ✅ 2026-12-13 01:23 12月滚动20窗18窗终值中位>1胜等权16/20,但末完整窗2025-12..2026-11衰减至0.9913胜率0.4471,伪OOS非真样本外,无过线(1201_w4-rolling-oos-12m)。
-1202. **cold-eps-delist-stress**（交付 research/helper/1202_cold-eps-delist-stress/，report.md按P2固定表＋可复跑命令＋output.txt）：把退市最后崩跌段按-30%/-50%惩罚重算，确认含退市后结论不变。
-1203. **two-leg-vs-single-leg**（交付 research/helper/1203_two-leg-vs-single-leg/，report.md按P2固定表＋可复跑命令＋output.txt）：两腿合并与单腿各自风险收益、相关性、最大回撤对比。
-1204. **bear-regime-split**（交付 research/helper/1204_bear-regime-split/，report.md按P2固定表＋可复跑命令＋output.txt）：按沪深300 MA60/MA120划牛熊，分段看各候选收益。
-1205. **cold-pool-turnover-cost**（交付 research/helper/1205_cold-pool-turnover-cost/，report.md按P2固定表＋可复跑命令＋output.txt）：冷门池换手与实际冲击成本估计，按成交额分档。
-1206. **limit-up-unfillable-audit**（交付 research/helper/1206_limit-up-unfillable-audit/，report.md按P2固定表＋可复跑命令＋output.txt）：审计涨停买不进样本占比，逐年，对结果的影响。
+1202. **cold-eps-delist-stress**（交付 research/helper/1202_cold-eps-delist-stress/，report.md按P2固定表＋可复跑命令＋output.txt）：把退市最后崩跌段按-30%/-50%惩罚重算，确认含退市后结论不变。 ✅ 2026-12-13 01:33 持仓中消失(退市代理未核实)0/18207笔,-30%/-50%压力与基准恒等1.9868(0.5%),荒谬上界-50%仍1.3723>等权,无过线(1202_cold-eps-delist-stress)。
+1203. **two-leg-vs-single-leg**（交付 research/helper/1203_two-leg-vs-single-leg/，report.md按P2固定表＋可复跑命令＋output.txt）：两腿合并与单腿各自风险收益、相关性、最大回撤对比。 ✅ 2026-12-13 01:33 两腿日相关0.1009波动/Sharpe优于单腿,但回撤-0.2332深于eps冷门-0.1923、终值2.1780低于恐慌2.2082(0.5%),周差t不显著,无过线(1203_two-leg-vs-single-leg)。
+1204. **bear-regime-split**（交付 research/helper/1204_bear-regime-split/，report.md按P2固定表＋可复跑命令＋output.txt）：按沪深300 MA60/MA120划牛熊，分段看各候选收益。 ✅ 2026-12-13 01:33 等权代理(真HS300未核实)牛706/熊455日:两腿牛1.5507熊1.1679,eps冷门熊仅1.0647靠恐慌腿撑,W4熊2.1245最强,无过线(1204_bear-regime-split)。
+1205. **cold-pool-turnover-cost**（交付 research/helper/1205_cold-pool-turnover-cost/，report.md按P2固定表＋可复跑命令＋output.txt）：冷门池换手与实际冲击成本估计，按成交额分档。 ✅ 2026-12-13 01:33 成交笔入场额中位0.350亿,100万/8槽往返冲击中位23.03bp(Y=1未核实)在50bp档内,满仓单票65.13bp超档,无过线(1205_cold-pool-turnover-cost)。
+1206. **limit-up-unfillable-audit**（交付 research/helper/1206_limit-up-unfillable-audit/，report.md按P2固定表＋可复跑命令＋output.txt）：审计涨停买不进样本占比，逐年，对结果的影响。 ✅ 2026-12-13 01:33 luS剔除75/3653=2.05%,延迟买入事件均值-3.12%远差可买池+1.20%,反事实终值1.8755<基线1.9868,剔除是保护项,无过线(1206_limit-up-unfillable-audit)。
 1207. **random-baseline-1000**（交付 research/helper/1207_random-baseline-1000/，report.md按P2固定表＋可复跑命令＋output.txt）：用1000组随机同数量选股做对照，给出分位数与p值。
 1208. **exam-K1-K2-rerun**（交付 research/helper/1208_exam-K1-K2-rerun/，report.md按P2固定表＋可复跑命令＋output.txt）：重跑K1(≈0.22%)与K2(1.41–1.44倍)并核对脚本口径，写入SUMMARY。
 1209. **sector-concentration**（交付 research/helper/1209_sector-concentration/，report.md按P2固定表＋可复跑命令＋output.txt）：候选持仓行业集中度，剔除最大行业后终值。
