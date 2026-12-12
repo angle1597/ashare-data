@@ -1,0 +1,115 @@
+TODO done_items=526 total_lines=680
+SCAN run_py=20 report_md_522_536=15
+FILE 522_cold_first_batch/run.py lines=298
+FILE 523_w4_2026_autopsy/run.py lines=338
+FILE 524_cold_2026_monthly/run.py lines=267
+FILE 525_cold_mc_by_year/run.py lines=349
+FILE 526_cold_earnings_filter/run.py lines=328
+FILE 527_cold_price_floor/run.py lines=220
+FILE 528_cold_limit_fill/run.py lines=208
+FILE 529_cold_limitdown_exit/run.py lines=208
+FILE 530_cold_pctile_nbhd/run.py lines=224
+FILE 531_cold_size_tiers/run.py lines=307
+FILE 532_cold_listing_age/run.py lines=268
+FILE 533_cold_prior_return/run.py lines=293
+FILE 534_cold_signal_count/run.py lines=272
+FILE 535_cold_weighting/run.py lines=261
+FILE 536_cold_hot_mirror/run.py lines=227
+FILE P_replay/run.py lines=351
+FILE 537_cold_decile/run.py lines=250
+FILE 538_cold_pre2021/run.py lines=219
+FILE 539_cold_delisting_audit/run.py lines=298
+FILE 540_cold_rerun_latest/run.py lines=232
+== FIELD_FREQ field files hits ==
+FIELD r20 files=19 hits=107
+FIELD off60 files=19 hits=70
+FIELD amt20 files=19 hits=78
+FIELD turn20 files=4 hits=28
+FIELD isST files=20 hits=46
+FIELD ISST files=20 hits=75
+FIELD above files=19 hits=105
+FIELD rp60 files=2 hits=11
+FIELD nDN files=1 hits=2
+FIELD vr files=1 hits=6
+FIELD pubDate files=2 hits=24
+FIELD statDate files=2 hits=13
+FIELD netProfit files=1 hits=12
+FIELD epsTTM files=1 hits=5
+FIELD luS files=19 hits=68
+FIELD dnS files=19 hits=58
+FIELD bad60 files=19 hits=42
+FIELD nhist files=19 hits=47
+FIELD elig files=19 hits=204
+FIELD maskA files=2 hits=7
+FIELD Cf files=20 hits=411
+FIELD AMT files=19 hits=41
+FIELD LU files=2 hits=6
+FIELD LD files=1 hits=3
+FIELD traded files=19 hits=285
+FIELD valid files=20 hits=96
+== PATTERNS name files hits ==
+PATTERN lag_t_minus1 files=20 hits=120
+PATTERN lag_en_minus2 files=2 hits=2
+PATTERN signal_s_index files=10 hits=29
+PATTERN entry_t_exec_filter files=20 hits=106
+PATTERN shift_neg files=0 hits=0
+PATTERN rolling_center files=0 hits=0
+PATTERN bfill files=0 hits=0
+PATTERN interpolate files=0 hits=0
+PATTERN merge_asof files=0 hits=0
+PATTERN pubDate_le_s files=2 hits=11
+PATTERN statDate_effective_labelled files=1 hits=3
+PATTERN rolling_past files=20 hits=23
+PATTERN rsum_past files=19 hits=78
+PATTERN guard_t_minus1_ge0 files=1 hits=1
+PATTERN guard_max_a_2 files=1 hits=1
+== P_REPLAY_GUARDS ==
+P_LINE 126: def run_cold(p,a,b,cost,seed):
+P_LINE 139: if t<b and p.above[t-1]:
+P_LINE 140: cand=np.where(p.maskA[t-1] & p.traded[t] & ~p.luS[t])[0]
+P_LINE 155: def w4_events(p,a,b):
+P_LINE 157: for en in range(max(a,2),b):
+P_LINE 158: cnd=np.where(p.LU[en-1]&~p.LU[en-2]&p.main&p.valid[en-1]&~p.ISST[en-1]
+P_LINE 173: def run_w4(p,a,b,cost,seed,by):
+P_LINE 208: def run_panic(p,a,b,cost,seed=0):
+P_LINE 220: if t<b and t-1>=0 and p.nDN[t-1]>=50:
+TRADES_PRE2021 total=413 by_leg={'cold': 295, 'w4': 73, 'panic': 45} anomaly_signal_gt_entry=1 by_leg={'cold': 1}
+ANOMALY leg=cold sym=sh603900 signal=2026-12-08 entry=2018-01-02 exit=2018-01-16 gross=0.096808 net=0.091808
+FIRST cold signal=2026-12-08 entry=2018-01-02 anomaly_in_leg=1
+FIRST w4 signal=2018-02-08 entry=2018-02-09 anomaly_in_leg=0
+FIRST panic signal=2018-05-30 entry=2018-05-31 anomaly_in_leg=0
+REPRO cold_no_guard t=0 above[t-1]=True maskA[t-1]=True signal_day=2026-12-08 entry_day=2018-01-02 -> WRAPAROUND
+REPRO panic_guard t=0 (t-1>=0)=False -> blocked, no signal
+REPRO w4_guard en starts at max(a,2)=2 en-1=1 en-2=0 -> indices >=0, no wraparound
+== WINDOW_STARTS 522-536 ==
+WIN 522_cold_first_batch: S,E = di["2021-01-04"], di["2026-11-30"]
+WIN 523_w4_2026_autopsy: S,E=di["2021-01-04"],di["2026-11-30"]; ND=E-S+1
+WIN 524_cold_2026_monthly: S, E = di["2021-01-04"], di["2026-11-30"]   # 497 上下文窗
+WIN 525_cold_mc_by_year: S, E = di["2021-01-04"], di["2026-11-30"]
+WIN 526_cold_earnings_filter: S, E = di["2021-01-04"], di["2026-11-30"]
+WIN 527_cold_price_floor: S, E = di["2021-01-04"], di["2026-11-30"]
+WIN 528_cold_limit_fill: di={x:i for i,x in enumerate(days)}; S,E=di["2021-01-04"],di["2026-11-30"]
+WIN 529_cold_limitdown_exit: S, E = di["2021-01-04"], di["2026-11-30"]
+WIN 530_cold_pctile_nbhd: S,E=di["2021-01-04"],di["2026-11-30"]
+WIN 531_cold_size_tiers: di = {x: i for i, x in enumerate(days)}; S, E = di["2021-01-04"], di["2026-11-30"]
+WIN 532_cold_listing_age: di = {x: i for i, x in enumerate(days)}; S, E = di["2021-01-04"], di["2026-11-30"]
+WIN 533_cold_prior_return: S, E = di["2021-01-04"], di["2026-11-30"]
+WIN 534_cold_signal_count: S, E = di["2021-01-04"], di["2026-11-30"]
+WIN 535_cold_weighting: S,E=di["2021-01-04"],di["2026-11-30"]
+WIN 536_cold_hot_mirror: S,E=di["2021-01-04"],di["2026-11-30"]
+== RISK_REGISTER ==
+RISK HIGH 选择层前视: 规则/参数在2021-26全样本上选出(~15000组试验量级,计数未核实), 回放与2018-20均为伪OOS
+RISK HIGH P3冷门腿t=0下标回绕: run_cold无t>=1守卫, a=0时above[-1]/maskA[-1]/days[-1]=面板末日信号买入2018-01-02(实证1笔,终值约+0.005偏乐观,538已修正0.8883->0.8831); W4(max(a,2))与恐慌腿(t-1>=0)不受影响
+RISK HIGH 宇宙名单后验: 3446只为后期名单回溯填2018-20, 当年退市且不在名单者缺失数量未核实, 幸存者偏差方向偏乐观幅度未核实
+RISK MED Cf水平量: 价>=3门与amt20=Cf*V用前复权式粗复权价, 历史水平被未来送转回溯缩放(491: 价门255文件/amt191文件); 定稿mask翻转0(384)只保定稿信号, 价格分档类结论翻转量未核实; 现金分红未调绝对终值偏低量级未核实
+RISK MED isST逐日PIT但源头生效时刻/事后修订未核实; 信号日s用ISST[s], 入场t=s+1, 若s日晚间公告ST则t日实际不可买而回测已买
+RISK MED 财报pubDate<=s同日边界+修订值无vintage: 526主口径同日披露盘前/盘后未知, 严格版pubDate<s已备; 526过滤未采纳, 冻结三腿不含财报字段
+RISK MED 行业当前快照映射回填历史(491: 25个行业文件15个快照/仅5个严格PIT); 冻结三腿不用行业, 行业类已✅结论量级未核实
+RISK MED 同日执行过滤: 冷门/恐慌t收盘买却用luS[t]/R[t]<9.5%剔除, t日收盘信息与成交同刻, 盘中可近似观察封板但非严格事前; 480量化偏差近零
+RISK LOW W4开盘带[0.96,0.97]须09:25竞价下单, 09:31后追价不成立(119); 信号本身t-1已知, 属执行约束非前视
+RISK LOW W4事件预计算exit扫描未来跌停顺延+面板末x>=T丢弃事件: 顺延为固定执行规则合法, 末端丢弃在窗口贴面板末时可能截断, 量级未核实
+RISK LOW rp60 rolling60 min_periods=1: 上市初期窗口不足60日仍出值, 用的是过去信息无前视, 但与off60(须满60)口径不一致
+RISK LOW rsum早期窗口: amt20/bad60在面板最初w日内为累计和而非满窗, 只用过去无前视; nhist>=120暖机使实际信号远离面板首行(唯P3冷门a=0回绕例外)
+RISK_COUNT HIGH=3 MED=5 LOW=4 total=12
+VERDICT field_layer=clean_except_P3_cold_wraparound selection_layer=lookahead_true_OOS_starts_at_freeze
+NOTE paper only; no GitHub push; HELPER_TODO untouched; unverified items marked in report
