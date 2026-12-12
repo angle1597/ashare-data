@@ -1,0 +1,35 @@
+PANEL920 cache_full5_v2.npz T=1500 2020-09-28..2026-12-08 tail=['2026-12-02', '2026-12-03', '2026-12-04', '2026-12-07', '2026-12-08'] keys=['C', 'H', 'L', 'O', 'V', 'days', 'syms']
+PANEL920 bs_aligned_v2.npz T=1500 2020-09-28..2026-12-08 tail=['2026-12-02', '2026-12-03', '2026-12-04', '2026-12-07', '2026-12-08'] keys=['amt', 'close_bs', 'days', 'isST', 'syms']
+FILE920 exists=True path=/home/hatch/workspace/data-3y/ashare_mainboard_daily_20231212_20261211.csv.gz
+FILE920 bytes=87988796 sha256=a248d3793764ea10b564ad09bda83da7833f4885aed96b09c1dbb7b95c000a69 manifest_match=True summary_match=True total_rows=2313238
+fields: ['date', 'code', 'symbol', 'open', 'high', 'low', 'close', 'volume', 'amount', 'prev_close', 'isST', 'turnover', 'source']
+DAY920 2026-12-07 n=3193 close_nonempty=3193 volume_nonempty=3192 amount_nonempty=3192 isST_nonempty=3193 turnover_nonempty=3192 prev_close_nonempty=3193 sources={'local_v2_cache': 3193}
+DAY920 2026-12-08 n=3192 close_nonempty=3192 volume_nonempty=3191 amount_nonempty=3191 isST_nonempty=3192 turnover_nonempty=3191 prev_close_nonempty=3192 sources={'local_v2_cache': 3192}
+DAY920 2026-12-09 n=3192 close_nonempty=3192 volume_nonempty=3192 amount_nonempty=0 isST_nonempty=0 turnover_nonempty=0 prev_close_nonempty=3192 sources={'sina_kline': 3192}
+DAY920 2026-12-10 n=3192 close_nonempty=3192 volume_nonempty=3192 amount_nonempty=0 isST_nonempty=0 turnover_nonempty=0 prev_close_nonempty=3192 sources={'sina_kline': 3192}
+DAY920 2026-12-11 n=3191 close_nonempty=3191 volume_nonempty=3191 amount_nonempty=0 isST_nonempty=0 turnover_nonempty=0 prev_close_nonempty=3191 sources={'sina_kline': 3191}
+LANDED920 complete_12-10/11=False panel_last=2026-12-08
+conclusion920: not landed (3y file exists, Dec9-11 Sina fill amount/isST/turnover blank, not repo complete daily) -> no true rerun, spot-check 911-915 anchors, trials=0
+ANCHOR920 item=911 file=output.txt needle='JOINT_HIGH75 all71 months=5/71' found=True
+ANCHOR920 item=911 file=output.txt needle='signals=58 share_2026_signals=0.6824' found=True
+ANCHOR920 item=911 file=output.txt needle='YEAR 2026 *incomplete entry_days=218 signals=85' found=True
+CHECK920 911 anchors PASS
+ANCHOR920 item=912 file=output.txt needle='LOW1 2024-09-16..2024-12-23 len=15' found=True
+ANCHOR920 item=912 file=output.txt needle='conv=0.0253' found=True
+ANCHOR920 item=912 file=output.txt needle='LOW2 2025-06-30..2025-09-15 len=12' found=True
+ANCHOR920 item=912 file=output.txt needle='conv=0.0255' found=True
+CHECK920 912 anchors PASS
+ANCHOR920 item=913 file=output.txt needle='TOTAL913 analysis_days=1430' found=True
+ANCHOR920 item=913 file=output.txt needle='gate_open=817' found=True
+ANCHOR920 item=913 file=output.txt needle='pool_pos=738 narrow_days=302' found=True
+CHECK920 913 anchors PASS
+ANCHOR920 item=914 file=output.txt needle='MONTH 2026-02 signal_days=14 flip_days=7 flip_share=0.5000 cand=109 removed_share=0.8991' found=True
+CHECK920 914 anchors PASS
+ANCHOR920 item=915 file=output.txt needle='LANDED915 complete_12-10/11=False' found=True
+ANCHOR920 item=915 file=output.txt needle='CHECK915 906 71mo pearson=0.0139 PASS' found=True
+ANCHOR920 item=915 file=output.txt needle='CHECK915 910 conclusion_recheck landed=False' found=True
+ANCHOR920 item=915 file=report.md needle='906-910锚点抽查全过' found=True
+CHECK920 915 anchors PASS
+CHECK920 915 conclusion_recheck landed=False match=True PASS
+TRIALS920 trials=0 no param search, no rule change, paper only, no orders
+DONE920
