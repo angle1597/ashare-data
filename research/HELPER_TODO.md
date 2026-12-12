@@ -1474,8 +1474,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1151. SUMMARY补1142–1146：五项结论补入research/helper/SUMMARY.md总表并核数字溯源，正式过线无则明说无；交付 research/helper/1151_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 00:12 1142-1146五行补入SUMMARY总表39→44行,29个数字溯源fails=0,正式过线仍0(1151_summary-add-1142-1146)。
 
 ### DC节（自续写 2026-12-13 00:12，124+DB节1147–1151全交、无过线，按124记录器失败/1147去运气/1149左尾扎堆续写1152–1156；不扫新参数、不做索引空转）
-1152. 63/64记录器venv重跑：用~/workspace/venv-paper/bin/python重跑124失败的63/64原记录器dry-run，验fastparquet修复与输出一致性，失败写原因不改规则；交付 research/helper/1152_*/（report.md+run.py+output.txt，按P2固定表）
-1153. eps两腿剔最好5%逐年：1147剔后终值逐年/两段构成，判依赖是否集中某年，只描述；交付 research/helper/1153_*/（report.md+run.py+output.txt，按P2固定表）
-1154. W4离场日内顺延错位9笔展开：1148的-0.7758顺延笔逐笔/逐年，判口径错位还是真拖累，只描述不改规则；交付 research/helper/1154_*/（report.md+run.py+output.txt，按P2固定表）
-1155. 冷门eps被剔2024-04左尾同日保留对照：1149的2024-04扎堆日被剔vs保留同日分布，判选股放大是否同日成立，只描述不立过滤；交付 research/helper/1155_*/（report.md+run.py+output.txt，按P2固定表）
-1156. SUMMARY补1147–1151：五项结论补入research/helper/SUMMARY.md总表并核数字溯源，正式过线无则明说无；交付 research/helper/1156_*/（report.md+run.py+output.txt，按P2固定表）
+1152. 63/64记录器venv重跑：用~/workspace/venv-paper/bin/python重跑124失败的63/64原记录器dry-run，验fastparquet修复与输出一致性，失败写原因不改规则；交付 research/helper/1152_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 00:23 fastparquet修复成立,63/64原记录器venv重跑均exit=0且输出与正式记录一致(63仅run_date异/64零差异),真实9:25竞价待12-14未核实不宣称就绪无过线(1152_recorder-venv-rerun)。
+1153. eps两腿剔最好5%逐年：1147剔后终值逐年/两段构成，判依赖是否集中某年，只描述；交付 research/helper/1153_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 00:23 eps两腿剔最好5%依赖偏2024(份额中位0.2790)但不集中单年(有效年数4.7736、只恢复2024终值仅1.2337),2024峰由恐慌腿驱动,只描述无过线(1153_eps-two-leg-exbest5-yearly)。
+1154. W4离场日内顺延错位9笔展开：1148的-0.7758顺延笔逐笔/逐年，判口径错位还是真拖累，只描述不改规则；交付 research/helper/1154_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 00:23 W4顺延9笔-0.7758以真拖累为主(8笔收盘跌停顺延-0.7609,其中当日崩跌-0.6207),仅1笔-0.0149属口径错位,只描述不改规则无过线(1154_w4-exit-intraday-deferred9)。
+1155. 冷门eps被剔2024-04左尾同日保留对照：1149的2024-04扎堆日被剔vs保留同日分布，判选股放大是否同日成立，只描述不立过滤；交付 research/helper/1155_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 00:23 2024-04扎堆5日选股放大同日成立(5/5日被剔全低于保留、尾率0.3812 vs 0.0295)但扎堆日按尾选出量级上偏、全2024同日固定效应差仅-0.0185,只描述不立过滤无过线(1155_cold-eps-removed-202404-sameday-kept)。
+1156. SUMMARY补1147–1151：五项结论补入research/helper/SUMMARY.md总表并核数字溯源，正式过线无则明说无；交付 research/helper/1156_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 00:23 1147-1151五行补入SUMMARY总表44→49行,30个数字溯源fails=0,正式过线仍0(1156_summary-add-1147-1151)。
+
+### DD节（自续写 2026-12-13 00:23，DC节1152–1156全交、无过线，按1152记录器修复/1153恐慌驱动2024峰/1154顺延真拖累续写1157–1161；不扫新参数、不做索引空转）
+1157. eps两腿剔最好5%之2024恐慌驱动展开：1153的恐慌腿2024份额0.5682逐笔/入场日构成与eps冷门腿2025峰对照，只描述；交付 research/helper/1157_*/（report.md+run.py+output.txt，按P2固定表）
+1158. W4顺延簇2024-02-27同期对照：1154的4笔-0.2680簇同期等权与同日其他W4笔对照，判系统性还是选股性，只描述不改规则；交付 research/helper/1158_*/（report.md+run.py+output.txt，按P2固定表）
+1159. 冷门eps被剔2024同日固定效应逐月：1155的全2024差-0.0185逐月展开与4月上偏量级对照，只描述不立过滤；交付 research/helper/1159_*/（report.md+run.py+output.txt，按P2固定表）
+1160. 12-14首日真竞价核对清单脚本：基于1152修复后记录器写12-14 9:25真实竞价核对清单与可复跑校验脚本（当日未到只验脚本dry-run，真实结果未核实），不改规则；交付 research/helper/1160_*/（report.md+run.py+output.txt，按P2固定表）
+1161. SUMMARY补1152–1156：五项结论补入research/helper/SUMMARY.md总表并核数字溯源，正式过线无则明说无；交付 research/helper/1161_*/（report.md+run.py+output.txt，按P2固定表）
