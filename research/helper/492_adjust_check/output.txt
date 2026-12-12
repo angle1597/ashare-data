@@ -1,0 +1,75 @@
+MANIFEST /home/hatch/workspace/18w-work/data/cache_full5_v2.npz sha256=d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605 bytes=83061558
+MANIFEST /home/hatch/workspace/18w-work/bs_aligned_v2.npz sha256=9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf bytes=28960007
+TRIALS 1 audit calibre set (Cf/Cb/Cr) + 2 EW decompositions (same-elig returns / own-gate), no search/selection
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446/3446 keys_cache=['O', 'C', 'H', 'L', 'V', 'days', 'syms'] keys_bs=['isST', 'amt', 'close_bs', 'days', 'syms'] # 无分红/因子/涨跌停价字段
+WINDOW returns 2021-01-04..2026-11-30 ndays=1431 base_close=2020-12-31
+CONSTRUCT Cb=Cf/ratio_first stocks_with_ratio=3371/3446 ratio_first med=1.0000 p10=0.6591 min=0.0234 share_ratio_first<0.99=23.1573%
+FUNNEL panel_cells=5169000 both_valid=4726653 lim_sample_cells=4090083 step_cells_in_lim=1035 step_stocks_in_lim=654 window_weeks=303 weeks_with_step=133
+STEP step_size med=39.32% p10=20.65% p90=46.81% max=200.87% share_step_down=0.0000%
+LIMIT Cf_front sealedLU=72984 sealedLD=22352 ret>=9.5%=74551 ret<=-9.5%=26216 sealedLU_rate=1.7844% sealedLD_rate=0.5465%
+LIMIT Cb_back sealedLU=72984 sealedLD=22352 ret>=9.5%=74552 ret<=-9.5%=26215 sealedLU_rate=1.7844% sealedLD_rate=0.5465%
+LIMIT Cr_raw sealedLU=72975 sealedLD=22377 ret>=9.5%=74541 ret<=-9.5%=27250 sealedLU_rate=1.7842% sealedLD_rate=0.5471%
+CONFUSE Cb_back_vs_Cf all n=4090083 sealedLU:Cf=72984 Cb_back=72984 false+=0 miss=0 | sealedLD:Cf=22352 Cb_back=22352 false+=0 miss=0 | up9.5:Cf=74551 Cb_back=74552 false+=1 miss=0 | dn9.5:Cf=26216 Cb_back=26215 false+=1 miss=2
+CONFUSE Cb_back_vs_Cf step n=1035 sealedLU:Cf=9 Cb_back=9 false+=0 miss=0 | sealedLD:Cf=1 Cb_back=1 false+=0 miss=0 | up9.5:Cf=11 Cb_back=11 false+=0 miss=0 | dn9.5:Cf=3 Cb_back=3 false+=0 miss=0
+CONFUSE Cb_back_vs_Cf nonstep n=4089048 sealedLU:Cf=72975 Cb_back=72975 false+=0 miss=0 | sealedLD:Cf=22351 Cb_back=22351 false+=0 miss=0 | up9.5:Cf=74540 Cb_back=74541 false+=1 miss=0 | dn9.5:Cf=26213 Cb_back=26212 false+=1 miss=2
+CONFUSE Cr_raw_vs_Cf all n=4090083 sealedLU:Cf=72984 Cr_raw=72975 false+=0 miss=9 | sealedLD:Cf=22352 Cr_raw=22377 false+=25 miss=0 | up9.5:Cf=74551 Cr_raw=74541 false+=1 miss=11 | dn9.5:Cf=26216 Cr_raw=27250 false+=1034 miss=0
+CONFUSE Cr_raw_vs_Cf step n=1035 sealedLU:Cf=9 Cr_raw=0 false+=0 miss=9 | sealedLD:Cf=1 Cr_raw=26 false+=25 miss=0 | up9.5:Cf=11 Cr_raw=0 false+=0 miss=11 | dn9.5:Cf=3 Cr_raw=1035 false+=1032 miss=0
+CONFUSE Cr_raw_vs_Cf nonstep n=4089048 sealedLU:Cf=72975 Cr_raw=72975 false+=0 miss=0 | sealedLD:Cf=22351 Cr_raw=22351 false+=0 miss=0 | up9.5:Cf=74540 Cr_raw=74541 false+=1 miss=0 | dn9.5:Cf=26213 Cr_raw=26215 false+=2 miss=0
+STEPRET Cf_front n=1035 med=-0.38% p10=-3.43% p90=3.21% share<=-9.5%=0.29% share>=9.5%=1.06%
+STEPRET Cb_back n=1035 med=-0.38% p10=-3.43% p90=3.21% share<=-9.5%=0.29% share>=9.5%=1.06%
+STEPRET Cr_raw n=1035 med=-27.42% p10=-32.80% p90=-17.51% share<=-9.5%=100.00% share>=9.5%=0.00%
+NONSTEP ret_diff_Cf_minus_Cr n=4089048 share|diff|>0.1%=0.0000% max|diff|=0.0000%
+BACK_IDENTITY ret_diff_Cb_minus_Cf n=4090083 max|diff|=2.22e-16 share|diff|>1e-9=0.0000%
+STEPYEAR 2021 step_cells=244 Cr_false_sealedLD=7 Cr_false_dn9.5=244 Cr_miss_up9.5=1
+STEPYEAR 2022 step_cells=246 Cr_false_sealedLD=5 Cr_false_dn9.5=244 Cr_miss_up9.5=4
+STEPYEAR 2023 step_cells=200 Cr_false_sealedLD=6 Cr_false_dn9.5=200 Cr_miss_up9.5=3
+STEPYEAR 2024 step_cells=135 Cr_false_sealedLD=2 Cr_false_dn9.5=135 Cr_miss_up9.5=0
+STEPYEAR 2025 step_cells=90 Cr_false_sealedLD=1 Cr_false_dn9.5=90 Cr_miss_up9.5=2
+STEPYEAR 2026 step_cells=120 Cr_false_sealedLD=4 Cr_false_dn9.5=119 Cr_miss_up9.5=1
+WORST_STEP date,sym,step_pct,R_Cf,R_Cr,sealed_lo
+  2025-07-29,sz002594,200.87%,-0.53%,-66.94%,False
+  2022-05-20,sz002913,105.56%,-1.11%,-51.89%,False
+  2021-05-27,sz002990,101.03%,-1.77%,-51.14%,False
+  2022-06-01,sh603659,100.62%,5.26%,-47.53%,False
+  2022-05-16,sz002709,99.61%,-2.90%,-51.36%,False
+  2023-06-06,sh603876,86.67%,0.55%,-46.14%,False
+  2023-05-23,sh605117,80.05%,-1.04%,-45.04%,False
+  2021-04-22,sz002911,76.89%,-2.91%,-45.11%,False
+  2021-05-13,sz002886,74.66%,-0.75%,-43.18%,False
+  2021-04-21,sz002925,72.08%,-0.22%,-42.02%,False
+ANOM nonstep |Rf|>10.5% up=0 dn=85 up_sealed_hi=0 dn_sealed_lo=26 dn_months_MayJul=65/85 up_months_MayJul=0/0
+ANOM nonstep |Rf|>11.0% up=0 dn=60 up_sealed_hi=0 dn_sealed_lo=16 dn_months_MayJul=44/60 up_months_MayJul=0/0
+DIV_THEORY cash-dividend yield d -> true LU close return vs unadjusted prev close =1.10*(1-d)-1; true LD =0.90*(1-d)-1 (Cf/Cb/Cr三口径同错, 因Cf不调现金分红见387)
+  d=1% LU_ret=8.90% LD_ret=-10.90% LU_missed_by_9.5proxy=True
+  d=2% LU_ret=7.80% LD_ret=-11.80% LU_missed_by_9.5proxy=True
+  d=3% LU_ret=6.70% LD_ret=-12.70% LU_missed_by_9.5proxy=True
+  d=5% LU_ret=4.50% LD_ret=-14.50% LU_missed_by_9.5proxy=True
+FUNNEL472 elig_stockdays_window=4093668 per_day=2860.7
+EW A_same_elig_ret_Cf_front term_gross=1.3380 mdd=-0.3055 seg21-23=1.2009 seg24-26=1.1141 y2021=1.2278 y2022=0.9409 y2023=1.0396 y2024=1.0151 y2025=1.3017 y2026=0.8432
+EW A_same_elig_ret_Cf_front weekly_log n=303 mean=0.0961% std=2.8749% t=0.58 p=0.5611
+COST A_same_elig_ret_Cf_front total_oneway_turnover=14.6553 months=71 cost0.25% term=1.2898 mdd=-0.3088 cost0.50% term=1.2434 mdd=-0.3120 cost1.00% term=1.1554 mdd=-0.3185
+EW A_same_elig_ret_Cf_front elig_nan_ret_cells=0
+EW A_same_elig_ret_Cb_back term_gross=1.3380 mdd=-0.3055 seg21-23=1.2009 seg24-26=1.1141 y2021=1.2278 y2022=0.9409 y2023=1.0396 y2024=1.0151 y2025=1.3017 y2026=0.8432
+EW A_same_elig_ret_Cb_back weekly_log n=303 mean=0.0961% std=2.8749% t=0.58 p=0.5611
+COST A_same_elig_ret_Cb_back total_oneway_turnover=14.6553 months=71 cost0.25% term=1.2898 mdd=-0.3088 cost0.50% term=1.2434 mdd=-0.3120 cost1.00% term=1.1554 mdd=-0.3185
+EW A_same_elig_ret_Cb_back elig_nan_ret_cells=0
+EW A_same_elig_ret_Cr_raw term_gross=1.2135 mdd=-0.3183 seg21-23=1.1264 seg24-26=1.0773 y2021=1.1997 y2022=0.9200 y2023=1.0205 y2024=1.0015 y2025=1.2901 y2026=0.8338
+EW A_same_elig_ret_Cr_raw weekly_log n=303 mean=0.0639% std=2.8766% t=0.39 p=0.6994
+COST A_same_elig_ret_Cr_raw total_oneway_turnover=14.6966 months=71 cost0.25% term=1.1697 mdd=-0.3215 cost0.50% term=1.1275 mdd=-0.3253 cost1.00% term=1.0475 mdd=-0.3413
+EW A_same_elig_ret_Cr_raw elig_nan_ret_cells=0
+PAIRED A Cb_back-Cf daily_mean=+0.0000%/day t=2.03 p=0.0423 term_ratio=1.0000 term_diff=+0.0000
+PAIRED A Cr_raw-Cf daily_mean=-0.0068%/day t=-16.71 p=2.081e-57 term_ratio=0.9070 term_diff=-0.1245
+ROLL252 Cr/Cf term_ratio n=1180 med=0.9824 p10=0.9771 p90=0.9910 min=0.9713 max=0.9912 | Cf_roll_term med=1.0701
+EW B_own_gate3_ret_Cf_Cf_front term_gross=1.3380 mdd=-0.3055 seg21-23=1.2009 seg24-26=1.1141 y2021=1.2278 y2022=0.9409 y2023=1.0396 y2024=1.0151 y2025=1.3017 y2026=0.8432
+EW B_own_gate3_ret_Cf_Cf_front weekly_log n=303 mean=0.0961% std=2.8749% t=0.58 p=0.5611
+EW B_own_gate3_ret_Cf_Cf_front elig_stockdays=4093668 per_day=2860.7
+EW B_own_gate3_ret_Cf_Cb_back term_gross=1.3377 mdd=-0.3060 seg21-23=1.2018 seg24-26=1.1131 y2021=1.2272 y2022=0.9421 y2023=1.0394 y2024=1.0154 y2025=1.3002 y2026=0.8431
+EW B_own_gate3_ret_Cf_Cb_back weekly_log n=303 mean=0.0960% std=2.8782% t=0.58 p=0.5618
+EW B_own_gate3_ret_Cf_Cb_back elig_stockdays=4113183 per_day=2874.3
+EW B_own_gate3_ret_Cf_Cr_raw term_gross=1.3383 mdd=-0.3058 seg21-23=1.2020 seg24-26=1.1134 y2021=1.2275 y2022=0.9418 y2023=1.0397 y2024=1.0151 y2025=1.3008 y2026=0.8432
+EW B_own_gate3_ret_Cf_Cr_raw weekly_log n=303 mean=0.0962% std=2.8774% t=0.58 p=0.5611
+EW B_own_gate3_ret_Cf_Cr_raw elig_stockdays=4108237 per_day=2870.9
+PAIRED B Cb_back_gate-Cf_gate daily_mean=-0.0000%/day t=-0.04 p=0.9714 term_ratio=0.9998 elig_flip_cells=21871
+PAIRED B Cr_raw_gate-Cf_gate daily_mean=+0.0000%/day t=0.20 p=0.838 term_ratio=1.0002 elig_flip_cells=14569
+NOTE 同期随机对照不适用: 本项无选股信号, 对照=472主板等权PIT规范毛终值1.3380(本脚本A_Cf复现核对) + 三口径配对差
+DONE
