@@ -1,0 +1,83 @@
+PANEL 2020-09-28..2026-12-11 T=1503 N=3446 main=3446
+MANIFEST /home/hatch/workspace/helper942/cache_full5_v3_ext.npz sha256=42f20d6ab600ddc727972be4ec1a950a2ada6ac9b2de0148910b218a4196cc56 bytes=83205738
+MANIFEST /home/hatch/workspace/helper942/bs_aligned_v3_ext.npz sha256=93c60b5e23af748b9a28993e33fc02a980aef7eab69920d1b88ebe508f26b809 bytes=20746604
+WINDOW 2021-01-04..2026-12-11 ndays=1440 ret_days=1439
+CONV1117 panic frozen via 981 run_panic: trigger nDN[t-1]>=50, picks lowest qr(r20)+qr(vr) at t-1 (main&valid&nonST(PIT)&Cf>=3), 3 slots, entry close t skipping R[t]>=0.095 with same-day next-ranked substitution (no next-day deferral), exit close t+10 deferred if untraded/limit-down-close, cost once at exit (1+r-cost), open-at-end MTM in eq no exit cost; deterministic single path; panel=942 ext (12-09..11 isST placeholder False unverified); pseudo-OOS only: params selected on full sample, NO refit, rule identical every fold, true OOS from 2026-12-12 freeze; 2021 initial not test fold; test folds 2022-2026 restart empty slots base=prior year last trading day
+EW1117 term=1.3572 mdd=-0.3080 nweeks=297 yr2021=1.2382 yr2022=0.9444 yr2023=1.0278 yr2024=1.0167 yr2025=1.3058 yr2026=0.8507
+DELIST1117 never_traded=77 ever_traded=3369 proxy_gap_gt60=172 proxy_gap_gt20=176 proxy_gap_gt120=161 last_traded_year_counter=2020:1,2021:18,2022:34,2023:37,2024:43,2025:24,2026:15 (proxy only: delist vs long suspension/data gap indistinguishable, unverified; exclusion uses future info, lookahead diagnostic)
+PANIC1117 cost=0.250% term=2.4369 p10=2.4369 p90=2.4369 mdd=-0.3635 ntr_completed=120 panic_trigger_days=79 nseeds=1(deterministic)
+CURVE959 panic cost=0.250% term_med=2.4369 p10=2.4369 p90=2.4369 mdd_med=-0.3635 mdd_p10=-0.3635 mdd_p90=-0.3635 seg21-23=1.6346 seg24-26=1.4908 yr2021=1.3492 yr2022=1.1755 yr2023=1.0306 yr2024=1.1679 yr2025=1.3337 yr2026=0.9571 weekly_t_self_med=0.91 vsEW_t_med=0.73 roll2021-2022=1.5861 roll2022-2023=1.2115 roll2023-2024=1.2036 roll2024-2025=1.5576
+PANIC1117 cost=0.500% term=2.2082 p10=2.2082 p90=2.2082 mdd=-0.3672 ntr_completed=120 panic_trigger_days=79 nseeds=1(deterministic)
+CURVE959 panic cost=0.500% term_med=2.2082 p10=2.2082 p90=2.2082 mdd_med=-0.3672 mdd_p10=-0.3672 mdd_p90=-0.3672 seg21-23=1.5798 seg24-26=1.3977 yr2021=1.3301 yr2022=1.1554 yr2023=1.0280 yr2024=1.1423 yr2025=1.3179 yr2026=0.9284 weekly_t_self_med=0.75 vsEW_t_med=0.57 roll2021-2022=1.5368 roll2022-2023=1.1877 roll2023-2024=1.1743 roll2024-2025=1.5055
+PANIC1117 cost=1.000% term=1.8118 p10=1.8118 p90=1.8118 mdd=-0.3747 ntr_completed=120 panic_trigger_days=79 nseeds=1(deterministic)
+CURVE959 panic cost=1.000% term_med=1.8118 p10=1.8118 p90=1.8118 mdd_med=-0.3747 mdd_p10=-0.3747 mdd_p90=-0.3747 seg21-23=1.4754 seg24-26=1.2280 yr2021=1.2925 yr2022=1.1160 yr2023=1.0228 yr2024=1.0928 yr2025=1.2866 yr2026=0.8734 weekly_t_self_med=0.44 vsEW_t_med=0.26 roll2021-2022=1.4424 roll2022-2023=1.1414 roll2023-2024=1.1177 roll2024-2025=1.4060
+ASSERT1117 panic term 0.5% = 2.2082 required anchor (4dp)
+ASSERT1117 continuous yearly factors 0.5% 2021-2026 = 1.3301/1.1554/1.0280/1.1423/1.3179/0.9284 matches prior CURVE959 panic
+ASSERT1117 variant-runner base mode reproduces 981 run_panic exactly (max eq diff 0.00e+00); base_skip_counts={'limitup_Rge095': 2, 'of_which_sealed_luS': 2} entry_Rge095_in_trades=0 entry_sealed_luS_in_trades=0
+RAND1117 cost=0.500% term_med=1.3066 p10=0.8731 p90=1.9047 mdd_med=-0.3002 ntr_med=120.0 ntr_seed0=120 pool=main&valid&nonST&Cf>=3&R[t]<0.095 same trigger/slots/hold
+CURVE959 rand cost=0.500% term_med=1.3066 p10=0.8731 p90=1.9047 mdd_med=-0.3002 mdd_p10=-0.4398 mdd_p90=-0.2425 seg21-23=1.1241 seg24-26=1.1738 yr2021=1.1319 yr2022=0.9354 yr2023=1.0361 yr2024=0.9866 yr2025=1.1535 yr2026=1.0198 weekly_t_self_med=0.34 vsEW_t_med=0.09 roll2021-2022=1.0586 roll2022-2023=0.9930 roll2023-2024=1.0402 roll2024-2025=1.1903
+DIFFT1117 weekly_log_t panic_self=0.75 panic_vs_EW=0.57 panic_vs_rand_med=0.56 panic_vs_rand_p10=-0.05 panic_vs_rand_p90=1.25 nweeks=297
+FOLDDEF1117 test_years=2022-2026 (2021 initial, not OOS); restart base=prior year last trading day, empty slots, identical frozen rule, refit=none; chained pseudo-OOS = product of restart yearly factors (deterministic)
+YEARSTATE1117 year=2021 ret_days=242 base=2021-01-04 end=2021-12-31 panic_trigger_days_in_fold=12 ew_fac=1.2382 prior_cont_fac=na prior_years=none(initial) refit=none
+YEARCONT1117 year=2021 cost=0.500% fac=1.3301 trades_exit=18 trades_entry=18 (continuous curve slice, carryover included)
+YEAR1117 year=2021 cost=0.250% restart_fac=1.3492 weekly_t_self=1.29 weekly_t_vsEW=0.23 nweeks=51 trades_completed=18 panic_trigger_days=12 mdd=-0.0889 ew_fac=1.2382 fac_minus_ew=+0.1111
+YEAR1117 year=2021 cost=0.500% restart_fac=1.3301 weekly_t_self=1.23 weekly_t_vsEW=0.17 nweeks=51 trades_completed=18 panic_trigger_days=12 mdd=-0.0934 ew_fac=1.2382 fac_minus_ew=+0.0919
+YEAR1117 year=2021 cost=1.000% restart_fac=1.2925 weekly_t_self=1.12 weekly_t_vsEW=0.05 nweeks=51 trades_completed=18 panic_trigger_days=12 mdd=-0.1024 ew_fac=1.2382 fac_minus_ew=+0.0544
+YEARRAND1117 year=2021 cost=0.500% restart_fac_med=1.1319 fac_p10=0.9610 fac_p90=1.3671 trades_completed_med=18.0
+YEARSTATE1117 year=2022 ret_days=242 base=2021-12-31 end=2022-12-30 panic_trigger_days_in_fold=12 ew_fac=0.9444 prior_cont_fac=1.3301 prior_years=2021-2021 refit=none
+YEARCONT1117 year=2022 cost=0.500% fac=1.1554 trades_exit=21 trades_entry=21 (continuous curve slice, carryover included)
+YEAR1117 year=2022 cost=0.250% restart_fac=1.2265 weekly_t_self=0.95 weekly_t_vsEW=1.42 nweeks=48 trades_completed=21 panic_trigger_days=12 mdd=-0.1950 ew_fac=0.9444 fac_minus_ew=+0.2822
+YEAR1117 year=2022 cost=0.500% restart_fac=1.2058 weekly_t_self=0.87 weekly_t_vsEW=1.35 nweeks=48 trades_completed=21 panic_trigger_days=12 mdd=-0.1975 ew_fac=0.9444 fac_minus_ew=+0.2614
+YEAR1117 year=2022 cost=1.000% restart_fac=1.1652 weekly_t_self=0.71 weekly_t_vsEW=1.21 nweeks=48 trades_completed=21 panic_trigger_days=12 mdd=-0.2024 ew_fac=0.9444 fac_minus_ew=+0.2208
+YEARRAND1117 year=2022 cost=0.500% restart_fac_med=0.9574 fac_p10=0.8444 fac_p90=1.0577 trades_completed_med=21.0
+YEARSTATE1117 year=2023 ret_days=242 base=2022-12-30 end=2023-12-29 panic_trigger_days_in_fold=2 ew_fac=1.0278 prior_cont_fac=1.5368 prior_years=2021-2022 refit=none
+YEARCONT1117 year=2023 cost=0.500% fac=1.0280 trades_exit=3 trades_entry=6 (continuous curve slice, carryover included)
+YEAR1117 year=2023 cost=0.250% restart_fac=1.0317 weekly_t_self=0.71 weekly_t_vsEW=0.18 nweeks=48 trades_completed=3 panic_trigger_days=2 mdd=-0.0319 ew_fac=1.0278 fac_minus_ew=+0.0039
+YEAR1117 year=2023 cost=0.500% restart_fac=1.0291 weekly_t_self=0.66 weekly_t_vsEW=0.16 nweeks=48 trades_completed=3 panic_trigger_days=2 mdd=-0.0343 ew_fac=1.0278 fac_minus_ew=+0.0014
+YEAR1117 year=2023 cost=1.000% restart_fac=1.0239 weekly_t_self=0.56 weekly_t_vsEW=0.12 nweeks=48 trades_completed=3 panic_trigger_days=2 mdd=-0.0391 ew_fac=1.0278 fac_minus_ew=-0.0038
+YEARRAND1117 year=2023 cost=0.500% restart_fac_med=1.0441 fac_p10=0.9715 fac_p90=1.1452 trades_completed_med=3.0
+YEARSTATE1117 year=2024 ret_days=242 base=2023-12-29 end=2024-12-31 panic_trigger_days_in_fold=19 ew_fac=1.0167 prior_cont_fac=1.5798 prior_years=2021-2023 refit=none
+YEARCONT1117 year=2024 cost=0.500% fac=1.1423 trades_exit=27 trades_entry=27 (continuous curve slice, carryover included)
+YEAR1117 year=2024 cost=0.250% restart_fac=1.1870 weekly_t_self=-0.42 weekly_t_vsEW=-0.19 nweeks=51 trades_completed=24 panic_trigger_days=19 mdd=-0.3544 ew_fac=1.0167 fac_minus_ew=+0.1704
+YEAR1117 year=2024 cost=0.500% restart_fac=1.1639 weekly_t_self=-0.47 weekly_t_vsEW=-0.24 nweeks=51 trades_completed=24 panic_trigger_days=19 mdd=-0.3566 ew_fac=1.0167 fac_minus_ew=+0.1472
+YEAR1117 year=2024 cost=1.000% restart_fac=1.1188 weekly_t_self=-0.58 weekly_t_vsEW=-0.34 nweeks=51 trades_completed=24 panic_trigger_days=19 mdd=-0.3609 ew_fac=1.0167 fac_minus_ew=+0.1022
+YEARRAND1117 year=2024 cost=0.500% restart_fac_med=0.9984 fac_p10=0.8145 fac_p90=1.2860 trades_completed_med=24.0
+YEARSTATE1117 year=2025 ret_days=243 base=2024-12-31 end=2025-12-31 panic_trigger_days_in_fold=7 ew_fac=1.3058 prior_cont_fac=1.8047 prior_years=2021-2024 refit=none
+YEARCONT1117 year=2025 cost=0.500% fac=1.3179 trades_exit=15 trades_entry=12 (continuous curve slice, carryover included)
+YEAR1117 year=2025 cost=0.250% restart_fac=1.3843 weekly_t_self=2.37 weekly_t_vsEW=0.04 nweeks=52 trades_completed=12 panic_trigger_days=7 mdd=-0.0555 ew_fac=1.3058 fac_minus_ew=+0.0785
+YEAR1117 year=2025 cost=0.500% restart_fac=1.3716 weekly_t_self=2.31 weekly_t_vsEW=-0.00 nweeks=52 trades_completed=12 panic_trigger_days=7 mdd=-0.0555 ew_fac=1.3058 fac_minus_ew=+0.0657
+YEAR1117 year=2025 cost=1.000% restart_fac=1.3464 weekly_t_self=2.17 weekly_t_vsEW=-0.09 nweeks=52 trades_completed=12 panic_trigger_days=7 mdd=-0.0555 ew_fac=1.3058 fac_minus_ew=+0.0405
+YEARRAND1117 year=2025 cost=0.500% restart_fac_med=1.2043 fac_p10=1.1298 fac_p90=1.2808 trades_completed_med=12.0
+YEARSTATE1117 year=2026 ret_days=228 base=2025-12-31 end=2026-12-11 panic_trigger_days_in_fold=27 ew_fac=0.8507 prior_cont_fac=2.3784 prior_years=2021-2025 refit=none
+YEARCONT1117 year=2026 cost=0.500% fac=0.9284 trades_exit=36 trades_entry=36 (continuous curve slice, carryover included)
+YEAR1117 year=2026 cost=0.250% restart_fac=0.9422 weekly_t_self=-0.20 weekly_t_vsEW=0.48 nweeks=47 trades_completed=36 panic_trigger_days=27 mdd=-0.2462 ew_fac=0.8507 fac_minus_ew=+0.0915
+YEAR1117 year=2026 cost=0.500% restart_fac=0.9139 weekly_t_self=-0.28 weekly_t_vsEW=0.38 nweeks=47 trades_completed=36 panic_trigger_days=27 mdd=-0.2501 ew_fac=0.8507 fac_minus_ew=+0.0632
+YEAR1117 year=2026 cost=1.000% restart_fac=0.8597 weekly_t_self=-0.45 weekly_t_vsEW=0.17 nweeks=47 trades_completed=36 panic_trigger_days=27 mdd=-0.2720 ew_fac=0.8507 fac_minus_ew=+0.0091
+YEARRAND1117 year=2026 cost=0.500% restart_fac_med=0.9424 fac_p10=0.7447 fac_p90=1.1794 trades_completed_med=36.0
+CHAIN1117 cost=0.250% pseudoOOS_2022-2026_chained_restart=1.9590 chained_2021-2026=2.6432
+CHAIN1117 cost=0.500% pseudoOOS_2022-2026_chained_restart=1.8104 chained_2021-2026=2.4080
+CHAIN1117 cost=1.000% pseudoOOS_2022-2026_chained_restart=1.5451 chained_2021-2026=1.9971
+CHAIN1117 continuous_2022-2026_fac=1.6601 ew_2022-2026_fac=1.0961 (difference vs chained restart = year-boundary carryover/empty-slot restart)
+DIAGDEF1117 variants at all 3 costs, trigger nDN unchanged in all: base=engine (skip R[t]>=0.095, same-day substitution); excl_delist_proxy=base+bar 172 proxy names from picks (lookahead); allow_all=no entry R filter (sealed one-word entries allowed, unbuyable in reality); sealed_only=skip luS only, allow non-sealed limit-up close entry; excl_delist+sealed_only=both
+DIAG1117 variant=base cost=0.250% term=2.4369 diff_vs_base=+0.0000 ratio_vs_base=1.0000 mdd=-0.3635 ntr_completed=120 trades_in_delist_proxy=2 skip={'limitup_Rge095': 2, 'of_which_sealed_luS': 2}
+DIAG1117 variant=base cost=0.500% term=2.2082 diff_vs_base=+0.0000 ratio_vs_base=1.0000 mdd=-0.3672 ntr_completed=120 trades_in_delist_proxy=2 skip={'limitup_Rge095': 2, 'of_which_sealed_luS': 2}
+DIAG1117 variant=base cost=1.000% term=1.8118 diff_vs_base=+0.0000 ratio_vs_base=1.0000 mdd=-0.3747 ntr_completed=120 trades_in_delist_proxy=2 skip={'limitup_Rge095': 2, 'of_which_sealed_luS': 2}
+DIAG1117 variant=excl_delist_proxy cost=0.250% term=2.7603 diff_vs_base=+0.3234 ratio_vs_base=1.1327 mdd=-0.3642 ntr_completed=120 trades_in_delist_proxy=0 skip={'excluded_delisted_proxy': 3, 'limitup_Rge095': 1, 'of_which_sealed_luS': 1}
+DIAG1117 variant=excl_delist_proxy cost=0.500% term=2.5018 diff_vs_base=+0.2936 ratio_vs_base=1.1330 mdd=-0.3679 ntr_completed=120 trades_in_delist_proxy=0 skip={'excluded_delisted_proxy': 3, 'limitup_Rge095': 1, 'of_which_sealed_luS': 1}
+DIAG1117 variant=excl_delist_proxy cost=1.000% term=2.0537 diff_vs_base=+0.2419 ratio_vs_base=1.1335 mdd=-0.3753 ntr_completed=120 trades_in_delist_proxy=0 skip={'excluded_delisted_proxy': 3, 'limitup_Rge095': 1, 'of_which_sealed_luS': 1}
+DIAG1117 variant=allow_all_limitup cost=0.250% term=2.4806 diff_vs_base=+0.0437 ratio_vs_base=1.0179 mdd=-0.3633 ntr_completed=120 trades_in_delist_proxy=3 skip={'entered_Rge095': 2, 'entered_sealed_luS': 2}
+DIAG1117 variant=allow_all_limitup cost=0.500% term=2.2480 diff_vs_base=+0.0398 ratio_vs_base=1.0180 mdd=-0.3670 ntr_completed=120 trades_in_delist_proxy=3 skip={'entered_Rge095': 2, 'entered_sealed_luS': 2}
+DIAG1117 variant=allow_all_limitup cost=1.000% term=1.8449 diff_vs_base=+0.0331 ratio_vs_base=1.0183 mdd=-0.3744 ntr_completed=120 trades_in_delist_proxy=3 skip={'entered_Rge095': 2, 'entered_sealed_luS': 2}
+DIAG1117 variant=sealed_only_excl cost=0.250% term=2.4369 diff_vs_base=+0.0000 ratio_vs_base=1.0000 mdd=-0.3635 ntr_completed=120 trades_in_delist_proxy=2 skip={'sealed_luS': 2}
+DIAG1117 variant=sealed_only_excl cost=0.500% term=2.2082 diff_vs_base=+0.0000 ratio_vs_base=1.0000 mdd=-0.3672 ntr_completed=120 trades_in_delist_proxy=2 skip={'sealed_luS': 2}
+DIAG1117 variant=sealed_only_excl cost=1.000% term=1.8118 diff_vs_base=+0.0000 ratio_vs_base=1.0000 mdd=-0.3747 ntr_completed=120 trades_in_delist_proxy=2 skip={'sealed_luS': 2}
+DIAG1117 variant=excl_delist_plus_sealed_only cost=0.250% term=2.7603 diff_vs_base=+0.3234 ratio_vs_base=1.1327 mdd=-0.3642 ntr_completed=120 trades_in_delist_proxy=0 skip={'excluded_delisted_proxy': 3, 'sealed_luS': 1}
+DIAG1117 variant=excl_delist_plus_sealed_only cost=0.500% term=2.5018 diff_vs_base=+0.2936 ratio_vs_base=1.1330 mdd=-0.3679 ntr_completed=120 trades_in_delist_proxy=0 skip={'excluded_delisted_proxy': 3, 'sealed_luS': 1}
+DIAG1117 variant=excl_delist_plus_sealed_only cost=1.000% term=2.0537 diff_vs_base=+0.2419 ratio_vs_base=1.1335 mdd=-0.3753 ntr_completed=120 trades_in_delist_proxy=0 skip={'excluded_delisted_proxy': 3, 'sealed_luS': 1}
+DELISTTRADE1117 sym=sz000638 entry=2021-01-12 exit=2021-01-26 gross_r=-0.0971 last_traded=2026-04-13 gap_days=164
+DELISTTRADE1117 sym=sh603963 entry=2024-02-06 exit=2024-02-28 gross_r=0.1747 last_traded=2025-02-07 gap_days=450
+LIMIT1117 base_trades_entry_Rge095=0 base_trades_entry_sealed_luS=0 base_trades_exit_Rle-095=0 (exit limit-down already deferred by engine except final day b)
+ASSERT1117 all anchors passed (panic 0.5% term 2.2082, continuous yearly, variant-runner==engine)
+TRIALS1117 trials=1; yearly pseudo-OOS folds of frozen panic only + 2 declared diagnostic exclusion variants (delist-proxy, limit-up entry), 0 new parameters, 0 refit, 0 search; engine 981, panel 942 ext, convention 1116
+NOTE1117 pseudo-OOS not true OOS: rule/params selected knowing 2021-2026 (hist ~15000 param sets), yearly folds cannot remove selection bias; true OOS from 2026-12-12 freeze, no data yet; deterministic single path (no seed dispersion, p10=p90=term is not a confidence interval); restart folds start empty slots at prior year-end base, chained restart != continuous curve; 2026 incomplete to 2026-12-11, 12-09..11 isST placeholder False/amount NaN unverified (942); yearly weekly t ~52 weeks noisy, 10d overlapping holds + clustered panic entries make weekly returns autocorrelated, t overstated; delist proxy unverified (no delist flag in panel, long suspension/data gap indistinguishable, exclusion lookahead); sealed luS is price-shape proxy, order-book queue/fill at close unverified; dividend adjustment unverified; slippage beyond fixed cost unverified. Paper only, no orders.
+DONE1117
