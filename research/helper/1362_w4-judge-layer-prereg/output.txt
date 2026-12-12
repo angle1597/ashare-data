@@ -1,0 +1,46 @@
+INPUT1362 /home/hatch/workspace/goals/goal-4/hidden_files/helper-0617-1213/HELPER_TODO.md sha256=a5d76a10f5428224c96a094dcf426c1343f1e99984282cf9f10b09b6f15a5089 bytes=560081
+INPUT1362 /home/hatch/workspace/goals/goal-4/hidden_files/helper-0507-1213/1340_w4-ledger-2026/report.md sha256=d7004fac636485ba58a3dbff4f85067ba2866409854d308e5f599c59f84121b2 bytes=10353
+INPUT1362 /home/hatch/workspace/goals/goal-4/hidden_files/helper-0507-1213/1340_w4-ledger-2026/output.txt sha256=e87df274a22fc758c27f57697bd58b634813aca733c70e51bcd470613e3b2e85 bytes=13806
+INPUT1362 /home/hatch/workspace/goals/goal-4/hidden_files/helper-0617-1213/1356_w4-auction-recorder-dryrun/report.md sha256=b73f535dca3bcbb6ab69d0222644e92b8a8faca1e78742921f0a0873f969dffa bytes=7268
+INPUT1362 /home/hatch/workspace/goals/goal-4/hidden_files/helper-0617-1213/1356_w4-auction-recorder-dryrun/output.txt sha256=b091e1724b49986241d57fac1daf0cf6e926f2e9d8fd55e2094fb728410159dd bytes=8269
+INPUT1362 /home/hatch/workspace/goals/goal-4/hidden_files/helper-0617-1213/1353_paper-freeze-checklist/report.md sha256=69876c147d3e4c6c00f9a25f5075b109650812e5ecc1c198aee66514e35dcb93 bytes=9406
+LINE92 92. W4晚段衰减判别：固定中心格（开盘带[0.96,0.97]、rp60≤0.5、持1日、扣0.5%）只记录2026-12-14起新信号，满50笔净均值<0.005退役、≥0.01且周t>2维持观察，期间禁调参禁延迟追价。
+LINE92_PARSE band=[0.96,0.97] rp60<=0.5 hold=1d cost=0.5% start=2026-12-14 n_judge=50 retire_mean<0.005 keep_mean>=0.01_and_weekly_t>2 no_tuning no_chase_delay
+LINE92_GAPS layer=unspecified net_weighting=unspecified weekly_t_def=unspecified grey_zone=unspecified
+COUNT1340 event_n=93 signal_days=61 events_per_signal_day=1.5246 port_trades_per_seed=49 entry_days_ref=227 official_92=0/50
+MEAN1340 cost0.5% event_unweighted=-0.0049 event_fweighted=-0.0017 port_unweighted_med=-0.0043 port_fweighted_med=-0.0004 retire_line=0.0050
+ANTICHERRY1362 all_4_layer_weighting_variants_2026_below_retire_line=1 max_variant=-0.0004 note=layer_choice_not_picking_a_passing_history
+F0_1340 event_f0=2/93=0.0215 seed0_port_f0=1/49=0.0204 seed0_f0_case=2026-08-10_sz001232_gross=-0.1147_f=0_occupies_slot_no_money
+PACE1362 ref_only event_rate=0.4097/entry_day days_to_50_event=122.0 port_rate=0.2159/entry_day days_to_50_port=231.6 ratio=1.8980 forecast=unverified_density_varies
+POWER1362 event_gross_sd_2026=0.0742 se_mean_at_n50=0.0105 se_at_n100=0.0074 thresholds_0.005_0.01_within_1se_at_50=1 noisy_judge_disclosed
+STATE1356 candidates=20 proxy_in_band=1 code=sh603991 proxy_ratio=0.9673 lots=0 f=0.0000 proxy_not_counted=1 real_paper=0d/0trades
+STATE1353 rng_seed=0_frozen(1353_supersedes_1356_unfrozen_note) w4_main_layer=pending_parent grey_default=continue_observing dual_layer_reporting=1
+PREREG1362 main_layer=EVENT(全部落带事件)为主判定层
+PREREG1362 main_reason=92判的是信号边际衰减;事件层不受单票抽签/占用删失/f=0整手污染,到50笔约快一倍,方差来源最少
+PREREG1362 count_unit=entry_date>=2026-12-14且pass_open_band=1且离场已决的事件,同日多只全计,同股同日一笔
+PREREG1362 batch_rule=累计首次>=50的入场日整批纳入(n_judge>=50),禁日内挑笔凑50
+PREREG1362 net_def=net=gross-0.005逐笔不加权均值;gross=exit/entry-1照引擎;f加权/胜率/剔f0只作敏感性并报
+PREREG1362 weekly_t=按entry_date的ISO年-周分组,周值=该周事件net均值,一样本t=mean_w/(sd_w/sqrt(n_w)),ddof=1;n_w<2则t未定义=未达维持线
+PREREG1362 dual_record=成交层(单票选中,rng_seed=0照1353)同步双记:selected_n含f0/filled_n剔f0/f加权贡献均值/NAV周t,只描述不翻案不换层
+PREREG1362 f0_event=f=0事件计入主层(信号真实存在,价格路径可算),标f0=1,剔f0敏感性并报不得作判定
+PREREG1362 f0_port=f=0选中笔照引擎占槽不成交,contribution=0,selected_n计入/filled_n不计,禁跳过改选禁事后剔除
+PREREG1362 no_open=no_open_price/带外/停牌无开盘=候选不计事件;离场未决(跌停停牌顺延/数据缺)不计入50,决后按entry_date归批,禁替代补位
+PREREG1362 judge_50=net_mean<0.005退役;>=0.01且weekly_t>2维持观察;其余=灰区
+PREREG1362 grey=灰区只延长一次至累计100事件同线终判;100仍灰区=未达维持线,W4降级归档停活跃纸面(不宣称边际为零)
+PREREG1362 divergence=主层退役则退役(成交层幸运不翻案);主层维持但成交层f加权均值<0只标实现未核实,不升级不加仓
+PREREG1362 no_tuning=带宽/rp60/持1日/成本/阈值/层级/f0处置/灰区规则全冻结;任一变更=新预注册且计数清零重起,旧段归档;禁延迟追价禁提前判
+PREREG1362 effective=父级确认后生效,须在2026-12-14首个计数事件(09:25落带判定)前;未确认前双层并记,不得宣称退役/维持
+CHECK1362 main_layer_named=PASS
+CHECK1362 main_reason_given=PASS
+CHECK1362 dual_record=PASS
+CHECK1362 f0_both_layers=PASS
+CHECK1362 judge_50_lines=PASS
+CHECK1362 grey_terminal=PASS
+CHECK1362 no_tuning_reset=PASS
+CHECK1362 weekly_t_formula=PASS
+CHECK1362 batch_no_cherry=PASS
+CHECK1362 unresolved_no_substitute=PASS
+CHECK1362 effective_deadline=PASS
+CHECK1362 thresholds_unchanged_from_92=PASS
+SUMMARY1362 main_layer=EVENT dual_record=1 f0_event_counts=1 f0_port_occupies=1 judge_at=50batch grey_extend_once_to=100 checks=12/12 trials=0_new_params_0_search_0_backtest paper_only no_repo_push TODO_untouched
+DONE1362
