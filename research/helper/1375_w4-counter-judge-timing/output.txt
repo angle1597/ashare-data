@@ -1,0 +1,11 @@
+PASS case1_equivalence_no_correction: immediate={'n': 50, 'mean': 0.02, 'weekly_t': 5.999999999999999, 'branch': 'MAINTAIN', 'threshold': 50} pending_finalize={'n': 50, 'mean': 0.02, 'weekly_t': 5.999999999999999, 'branch': 'MAINTAIN', 'threshold': 50}
+PASS case2a_in_window_rollback: disp=EFFECTIVE_ROLLBACK_FILL_LATER state=COUNTING n=49
+PASS case2b_fill_then_judge: after fill snap={'n': 50, 'mean': 0.0, 'weekly_t': 0.0, 'branch': 'RETIRED', 'threshold': 50}
+PASS case3_late_correction_no_rollback: next_post=IGNORED_FINAL snap={'n': 50, 'mean': 0.0, 'weekly_t': 0.0, 'branch': 'RETIRED', 'threshold': 50} disp=NOTE_ONLY_NO_ROLLBACK n=50
+PASS case4_post_finalize_note_only: disp=NOTE_ONLY_NO_ROLLBACK snap={'n': 50, 'mean': 0.02, 'weekly_t': 5.999999999999999, 'branch': 'MAINTAIN', 'threshold': 50}
+PASS case5_gray_correction_fill_100: snap50={'n': 50, 'mean': 0.0075, 'weekly_t': 45.00000000000005, 'branch': 'GRAY_EXTEND', 'threshold': 50} disp=EFFECTIVE_GRAY_POOL_FILL_TO_100 snap100={'n': 100, 'mean': 0.007505, 'weekly_t': 68.73863542433766, 'branch': 'DOWNGRADED_ARCHIVE', 'threshold': 100}
+PASS case6_next_event_forces_finalize: ret=GRAY_EXTEND snap50={'n': 50, 'mean': 0.0075, 'weekly_t': 45.00000000000005, 'branch': 'GRAY_EXTEND', 'threshold': 50} pool_n=55
+PASS case7_overshoot_correction_still_pending: disp=EFFECTIVE_STILL_PENDING snap={'n': 52, 'mean': 0.0, 'weekly_t': 0.0, 'branch': 'RETIRED', 'threshold': 50}
+PASS case8_equivalence_at_100: immediate={'n': 100, 'mean': 0.01375, 'weekly_t': 6.346400907989775, 'branch': 'MAINTAIN', 'threshold': 100} pending_finalize={'n': 100, 'mean': 0.01375, 'weekly_t': 6.346400907989775, 'branch': 'MAINTAIN', 'threshold': 100}
+SUMMARY 9/9 PASS
+RULING immediate-anchored; PENDING only correction window; finalize before next event posting; in-window correction rollback+fill; post-final note only; gray-pool correction effective to 100; thresholds 50/100 0.005/0.01/t>2 unchanged
