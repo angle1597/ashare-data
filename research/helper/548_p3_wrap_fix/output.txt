@@ -1,0 +1,49 @@
+/home/hatch/workspace/goals/goal-4/hidden_files/helper-20261212-0917/P_replay/run.py:90: RuntimeWarning: All-NaN slice encountered
+  if self.T>=60: hi60[59:] = np.nanmax(sw(Hf,60,axis=0),axis=2)
+/home/hatch/workspace/goals/goal-4/hidden_files/helper-20261212-0917/P_replay/run.py:120: RuntimeWarning: invalid value encountered in divide
+  self.vr = V5/V60
+GUARD cold_orig_has_t_ge_1=False (期望False, 即回绕源)
+GUARD w4_events_range_max_a_2=True (en-2>=0恒成立)
+GUARD panic_has_t_minus1_ge_0=True
+PANEL 2018-01-02..2026-12-08 T=2167 N=3446 main=3446
+MANIFEST9Y /home/hatch/workspace/18w-work/data/cache_full5_9y.npz sha256=840f6d2f053aa328fdd2838d7b8adc2e88f3dc45d116a59dc11b21c7c79f0942 bytes=122883988
+MANIFEST9Y /home/hatch/workspace/18w-work/bs_aligned_9y.npz sha256=e4eeb1bd576f029e14f7da06f435e61f722bcea1661bfea59ca7978706018fdb bytes=40545077
+WINDOW a=0(2018-01-02) b=729(2020-12-31) ndays=730 panel_last=2026-12-08
+WRAP_CHECK above[-1]=True maskA[-1]_n=3 (原版t=0读到的即此末日门/候选)
+REPRO_ORIG cold cost=0.0025: term_med=0.9724 orig=0.9724 diff=+0.000000 ntr0=295 anomaly_signal_gt_entry=1 [{'leg': 'cold', 'sym': 'sh603900', 'signal': '2026-12-08', 'entry': '2018-01-02', 'exit': '2018-01-16', 'entry_px': 28.51, 'exit_px': 31.27, 'gross': 0.096808, 'net': 0.094308, 'forced': 0}]
+REPRO_ORIG cold cost=0.005: term_med=0.8883 orig=0.8883 diff=+0.000000 ntr0=295 anomaly_signal_gt_entry=1 [{'leg': 'cold', 'sym': 'sh603900', 'signal': '2026-12-08', 'entry': '2018-01-02', 'exit': '2018-01-16', 'entry_px': 28.51, 'exit_px': 31.27, 'gross': 0.096808, 'net': 0.091808, 'forced': 0}]
+REPRO_ORIG cold cost=0.01: term_med=0.7410 orig=0.7410 diff=+0.000000 ntr0=295 anomaly_signal_gt_entry=1 [{'leg': 'cold', 'sym': 'sh603900', 'signal': '2026-12-08', 'entry': '2018-01-02', 'exit': '2018-01-16', 'entry_px': 28.51, 'exit_px': 31.27, 'gross': 0.096808, 'net': 0.086808, 'forced': 0}]
+== P3_FIXED 2018-01-02..2020-12-31 ndays=730
+P3_FIXED cold cost=0.0025: term_med=0.9665 p10=0.8845 p90=1.0300 mdd_med=-0.2594 ntr0=294
+P3_FIXED cold cost=0.005: term_med=0.8831 p10=0.8070 p90=0.9412 mdd_med=-0.2802 ntr0=294
+P3_FIXED cold cost=0.01: term_med=0.7370 p10=0.6716 p90=0.7856 mdd_med=-0.3376 ntr0=294
+P3_FIXED w4 cost=0.0025: term_med=2.6269 p10=2.4237 p90=2.9069 mdd_med=-0.1723 ntr0=73
+P3_FIXED w4 cost=0.005: term_med=2.2108 p10=2.0389 p90=2.4476 mdd_med=-0.1825 ntr0=73
+P3_FIXED w4 cost=0.01: term_med=1.5641 p10=1.4410 p90=1.7331 mdd_med=-0.2026 ntr0=73
+P3_FIXED panic cost=0.0025: term_med=1.1400 p10=1.1400 p90=1.1400 mdd_med=-0.2599 ntr0=45
+P3_FIXED panic cost=0.005: term_med=1.0982 p10=1.0982 p90=1.0982 mdd_med=-0.2658 ntr0=45
+P3_FIXED panic cost=0.01: term_med=1.0190 p10=1.0190 p90=1.0190 mdd_med=-0.2775 ntr0=45
+P3_FIXED combo3leg_equal_daily: term=1.2895 mdd=-0.1212
+P3_FIXED EW_main_gross: term=0.9571 mdd=-0.3949
+== COMPARE fixed vs P3_orig (0.5%为主, 三成本全列)
+COMPARE cold cost=0.0025: fixed=0.9665 orig=0.9724 diff=-0.0059 (-0.60%)
+COMPARE cold cost=0.005: fixed=0.8831 orig=0.8883 diff=-0.0051 (-0.58%)
+COMPARE cold cost=0.01: fixed=0.7370 orig=0.7410 diff=-0.0039 (-0.53%)
+COMPARE cold @0.5% p10 fixed=0.8070 orig=0.8126 | p90 fixed=0.9412 orig=0.9467 | mdd_med fixed=-0.2802 orig=-0.2819 | ntr0 fixed=294 orig=295
+ANOMALY cold seed0 trades=294 signal_gt_entry=0 first_signal=2018-07-13 first_entry=2018-07-16
+COMPARE w4 cost=0.0025: fixed=2.6269 orig=2.6269 diff=+0.0000 (+0.00%)
+COMPARE w4 cost=0.005: fixed=2.2108 orig=2.2108 diff=+0.0000 (+0.00%)
+COMPARE w4 cost=0.01: fixed=1.5641 orig=1.5641 diff=+0.0000 (+0.00%)
+COMPARE w4 @0.5% p10 fixed=2.0389 orig=2.0389 | p90 fixed=2.4476 orig=2.4476 | mdd_med fixed=-0.1825 orig=-0.1825 | ntr0 fixed=73 orig=73
+ANOMALY w4 seed0 trades=73 signal_gt_entry=0 first_signal=2018-02-08 first_entry=2018-02-09
+COMPARE panic cost=0.0025: fixed=1.1400 orig=1.1400 diff=+0.0000 (+0.00%)
+COMPARE panic cost=0.005: fixed=1.0982 orig=1.0982 diff=+0.0000 (+0.00%)
+COMPARE panic cost=0.01: fixed=1.0190 orig=1.0190 diff=+0.0000 (+0.00%)
+COMPARE panic @0.5% p10 fixed=1.0982 orig=1.0982 | p90 fixed=1.0982 orig=1.0982 | mdd_med fixed=-0.2658 orig=-0.2658 | ntr0 fixed=45 orig=45
+ANOMALY panic seed0 trades=45 signal_gt_entry=0 first_signal=2018-05-30 first_entry=2018-05-31
+COMPARE combo term fixed=1.2895 orig=1.2920 diff=-0.0025 mdd fixed=-0.1212 orig=-0.1211
+COMPARE ew_main_gross fixed=0.9571 orig=0.9571 (对照不变校验)
+PANIC_DAYS n=38 ['2018-01-31', '2018-02-01', '2018-02-02', '2018-02-05', '2018-02-06', '2018-02-09', '2018-03-23', '2018-05-30', '2018-06-15', '2018-06-19', '2018-06-21', '2018-08-06', '2018-10-11', '2018-10-18', '2018-11-23', '2019-01-30', '2019-01-31', '2019-03-08', '2019-03-14', '2019-04-25', '2019-04-26', '2019-04-29', '2019-05-06', '2019-05-20', '2019-09-26', '2020-01-23', '2020-02-03', '2020-02-26', '2020-02-28', '2020-03-09', '2020-03-16', '2020-03-23', '2020-04-27', '2020-04-28', '2020-07-15', '2020-07-16', '2020-07-24', '2020-12-29']
+TRIALS 0 new parameter sets (1 guard fix, 3 frozen legs x3 costs, 30 seeds cold/w4, panic deterministic)
+NOTE pseudo-OOS only; 2018-20 universe survivorship/delisted coverage unverified; 2018H1 truncated by nhist>=120 warmup (no 2017 data); slippage beyond cost unverified; Cf dividend adjustment unverified. Paper only, no orders.
+DONE
