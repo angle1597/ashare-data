@@ -1516,8 +1516,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1181. SUMMARY补1172–1176：五项结论补入research/helper/SUMMARY.md总表并核数字溯源，正式过线无则明说无；交付 research/helper/1181_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 00:44 1172-1176五行补入SUMMARY总表69→74行,47个数字溯源checks=49 fails=0,正式过线仍0(1181_summary-add-1172-1176)。
 
 ### DI节（自续写 2026-12-13 00:44，DH节1177–1181全交、无过线，按1177入场衰减/1179缺口未补续写1182–1186；不扫新参数、不做索引空转）
-1182. W4非顺延入场日内段逐年衰减构成：1177入场日内+0.0171→+0.0068逐年笔数/胜率/右尾构成，只描述不立过滤；交付 research/helper/1182_*/（report.md+run.py+output.txt，按P2固定表）
-1183. 冷门eps FE保守SE与10日窗口重叠折算：1178保守端SE下窗口重叠有效样本折算量级，只描述不立过滤；交付 research/helper/1183_*/（report.md+run.py+output.txt，按P2固定表）
-1184. 12-14缺口zt_pool与竞价责任路径复核：1179清单中zt_pool止12-10/真竞价未核实两项只读复核是否补齐，缺失写证据；交付 research/helper/1184_*/（report.md+run.py+output.txt，按P2固定表）
-1185. eps两腿2022走弱段等权对照：1180超额来源中2022段两腿与等权逐月对照，只描述；交付 research/helper/1185_*/（report.md+run.py+output.txt，按P2固定表）
-1186. SUMMARY补1177–1181：五项结论补入research/helper/SUMMARY.md总表并核数字溯源，正式过线无则明说无；交付 research/helper/1186_*/（report.md+run.py+output.txt，按P2固定表）
+1182. W4非顺延入场日内段逐年衰减构成：1177入场日内+0.0171→+0.0068逐年笔数/胜率/右尾构成，只描述不立过滤；交付 research/helper/1182_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 00:51 入场日内衰减-0.0104中非正笔恶化占约78%(胜率66.67%→53.33%、均亏-0.0205→-0.0321、左尾7.41%→21.11%),右尾未消失,只描述无过线(1182_w4-nondeferred-intraday-decay)。
+1183. 冷门eps FE保守SE与10日窗口重叠折算：1178保守端SE下窗口重叠有效样本折算量级，只描述不立过滤；交付 research/helper/1183_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 00:51 窗口平均共享7.6/10收益日,相关上界有效日2.5149→1.1342、SE膨胀1.4891倍至0.0228-0.0262,c未核实,只描述无过线(1183_cold-eps-fe-se-window-overlap)。
+1184. 12-14缺口zt_pool与竞价责任路径复核：1179清单中zt_pool止12-10/真竞价未核实两项只读复核是否补齐，缺失写证据；交付 research/helper/1184_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 00:51 zt12-11本地已抓未发布(Release停12-10)、真竞价仍未核实,W4 record-only,无过线(1184_1214-ztpool-auction-gap-recheck)。
+1185. eps两腿2022走弱段等权对照：1180超额来源中2022段两腿与等权逐月对照，只描述；交付 research/helper/1185_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 00:51 2022走弱超额-0.0947主因5-7月错过等权反弹(累计-0.1334)非4月崩盘,只描述无过线(1185_eps-2022-vs-ew-monthly)。
+1186. SUMMARY补1177–1181：五项结论补入research/helper/SUMMARY.md总表并核数字溯源，正式过线无则明说无；交付 research/helper/1186_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 00:51 1177-1181五行补入SUMMARY总表74→79行,43数字溯源checks=46 fails=0,正式过线仍0(1186_summary-add-1177-1181)。
+
+### DJ节（自续写 2026-12-13 00:51，DI节1182–1186全交、无过线，按1182左尾恶化/1184 zt未发布续写1187–1191；不扫新参数、不做索引空转）
+1187. W4入场日内左尾逐年与隔夜同笔对照：1182左尾≤-0.03占比21.11%笔的隔夜段同笔对照，只描述不立过滤；交付 research/helper/1187_*/（report.md+run.py+output.txt，按P2固定表）
+1188. 冷门eps有效日折算下FE量级复述：1183上界SE下FE-0.0739与等权10日波动量级对照，只描述不立过滤；交付 research/helper/1188_*/（report.md+run.py+output.txt，按P2固定表）
+1189. zt_pool 12-11未发布原因只读核对：1184 skip publish路径与crawl-zt schedule证据只读核对，不dispatch，缺失写证据；交付 research/helper/1189_*/（report.md+run.py+output.txt，按P2固定表）
+1190. eps两腿5-7月2022落后逐腿构成：1185两腿同向落后中冷门/恐慌逐月份额，只描述；交付 research/helper/1190_*/（report.md+run.py+output.txt，按P2固定表）
+1191. SUMMARY补1182–1186：五项结论补入research/helper/SUMMARY.md总表并核数字溯源，正式过线无则明说无；交付 research/helper/1191_*/（report.md+run.py+output.txt，按P2固定表）
