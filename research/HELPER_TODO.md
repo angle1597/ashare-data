@@ -1620,3 +1620,27 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1259. 恐慌exitd日EW与超额全期构成：1254离场日ew_exitd与exitd超额叠加，全期已平仓笔两成分逐年/逐批分布，只描述不立过滤；交付 research/helper/1259_*/（report.md+run.py+output.txt，按P2固定表）
 1260. eps冷门2024-04-10单日87笔构成：1255占gt20入选0.3258且norm=-0.7214单日入选票/种子复制/贡献构成，只描述不立过滤；交付 research/helper/1260_*/（report.md+run.py+output.txt，按P2固定表）
 1261. SUMMARY补1252–1256：五项结论补入SUMMARY总表并核溯源，正式过线无明说无；交付 research/helper/1261_*/（report.md+run.py+output.txt，按P2固定表）
+
+## Hark 续派（2026-12-13 03:15）
+1262. 冷门池v2 近12个月逐月纸面跟踪净值(扣0.5%)。交付 research/helper/1262_*/ 含report.md(固定表头)、run.py、output.txt。
+1263. 冷门池 成交额分层(低/中/高)收益与t值。交付 research/helper/1263_*/ 含report.md(固定表头)、run.py、output.txt。
+1264. 冷门池 市值三分位对照。交付 research/helper/1264_*/ 含report.md(固定表头)、run.py、output.txt。
+1265. 冷门池 持有期5/8/13/20日邻域。交付 research/helper/1265_*/ 含report.md(固定表头)、run.py、output.txt。
+1266. 冷门池 止损线-6/-8/-10%邻域。交付 research/helper/1266_*/ 含report.md(固定表头)、run.py、output.txt。
+1267. 冷门池 滑点0.3/0.5/1%下终值。交付 research/helper/1267_*/ 含report.md(固定表头)、run.py、output.txt。
+1268. 冷门池 资金容量:单票占当日成交额1%/3%/5%。交付 research/helper/1268_*/ 含report.md(固定表头)、run.py、output.txt。
+1269. 冷门池 同日候选超过N只时的排序规则对比(随机/市值/成交额)。交付 research/helper/1269_*/ 含report.md(固定表头)、run.py、output.txt。
+1270. 冷门池 2015/2018/2022熊市段单独表现。交付 research/helper/1270_*/ 含report.md(固定表头)、run.py、output.txt。
+1271. 冷门池 剔除前10%大赢家后的终值(去运气)。交付 research/helper/1271_*/ 含report.md(固定表头)、run.py、output.txt。
+1272. 冷门池 随机同池对照1000次分布与p值。交付 research/helper/1272_*/ 含report.md(固定表头)、run.py、output.txt。
+1273. 冷门池 退市/ST摘帽前后样本影响。交付 research/helper/1273_*/ 含report.md(固定表头)、run.py、output.txt。
+1274. 冷门池 财报亏损过滤有无对比。交付 research/helper/1274_*/ 含report.md(固定表头)、run.py、output.txt。
+1275. 冷门池 价格<3元边界与5元边界对比。交付 research/helper/1275_*/ 含report.md(固定表头)、run.py、output.txt。
+1276. 冷门池 次日开盘涨停买不进比例统计。交付 research/helper/1276_*/ 含report.md(固定表头)、run.py、output.txt。
+1277. 冷门池 周内星期几入场差异。交付 research/helper/1277_*/ 含report.md(固定表头)、run.py、output.txt。
+1278. 冷门池 滚动样本外:2年训练1年测试逐年。交付 research/helper/1278_*/ 含report.md(固定表头)、run.py、output.txt。
+1279. 冷门池 与大盘涨跌(沪深300 20日)条件分段。交付 research/helper/1279_*/ 含report.md(固定表头)、run.py、output.txt。
+1280. 冷门池 连续亏损后停手规则有效性。交付 research/helper/1280_*/ 含report.md(固定表头)、run.py、output.txt。
+1281. 冷门池 行业集中度上限(单行业≤30%)影响。交付 research/helper/1281_*/ 含report.md(固定表头)、run.py、output.txt。
+1282. 1254/1255/1252 描述性发现合并为可检验假设清单,每条给预注册检验。交付 research/helper/1282_*/ 含report.md(固定表头)、run.py、output.txt。
+1283. 全部已完成项 trials总数登记与多重检验校正(Bonferroni/BH)汇总。交付 research/helper/1283_*/ 含report.md(固定表头)、run.py、output.txt。
