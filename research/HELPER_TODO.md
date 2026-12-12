@@ -1791,3 +1791,28 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1390. prev_close_source上游产出方核实：template_prev/daily_prev_close两来源的产出脚本/时点/缺失率在本地与仓库核实，枚举签核建议，只核实不改模板；交付 research/helper/1390_*/（report.md+run.py+output.txt，按P2固定表）。
 1391. B渠道isST补数执行稿：按1383时点计划写12-14 08:30单次补数执行稿+失败分支（403/429停源转C核嫌疑），只交稿不实抓；交付 research/helper/1391_*/（report.md+run.py+output.txt，按P2固定表）。
 1392. DAILY_2026-12-13增量二：1378–1387并入预写版，22:00终版待填项更新；交付 research/helper/1392_*/（report.md+run.py+output.txt，按P2固定表）。
+
+
+## Hark 追加（2026-12-13 07:10）
+1393. R1池内分流：三档成本下逐年终值与回撤。交付 research/helper/1393_task/（report.md+run.py+output.txt，按P2固定表）
+1394. R1池参数邻域（阈值±20%）稳定性。交付 research/helper/1394_task/（report.md+run.py+output.txt，按P2固定表）
+1395. R1滑点1%/2%压力测试。交付 research/helper/1395_task/（report.md+run.py+output.txt，按P2固定表）
+1396. R1资金容量：按成交额5%上限估算可承载金额。交付 research/helper/1396_task/（report.md+run.py+output.txt，按P2固定表）
+1397. R1涨停买不进样本剔除后的重算。交付 research/helper/1397_task/（report.md+run.py+output.txt，按P2固定表）
+1398. R2公告窄口：事件日T+1开盘买入的三档成本结果。交付 research/helper/1398_task/（report.md+run.py+output.txt，按P2固定表）
+1399. R2按公告类型分组的命中率与t值。交付 research/helper/1399_task/（report.md+run.py+output.txt，按P2固定表）
+1400. R2随机对照组（同期同行业随机日）。交付 research/helper/1400_task/（report.md+run.py+output.txt，按P2固定表）
+1401. R3(W4)滚动样本外：12个月训练/3个月测试。交付 research/helper/1401_task/（report.md+run.py+output.txt，按P2固定表）
+1402. R3(W4)两段对照与逐年表。交付 research/helper/1402_task/（report.md+run.py+output.txt，按P2固定表）
+1403. 冷门池v2每周纸面跟踪账本：新增/剔除/收益。交付 research/helper/1403_task/（report.md+run.py+output.txt，按P2固定表）
+1404. 冷门池剔除近期财报亏损的前后对比。交付 research/helper/1404_task/（report.md+run.py+output.txt，按P2固定表）
+1405. 冷门池≥3元门槛敏感性（2/3/4/5元）。交付 research/helper/1405_task/（report.md+run.py+output.txt，按P2固定表）
+1406. 退市股在各主线中的损失占比。交付 research/helper/1406_task/（report.md+run.py+output.txt，按P2固定表）
+1407. T+1与涨跌停限制对各主线收益的拆分。交付 research/helper/1407_task/（report.md+run.py+output.txt，按P2固定表）
+1408. 按市值五分位的各主线表现。交付 research/helper/1408_task/（report.md+run.py+output.txt，按P2固定表）
+1409. 按月份季节性检查各主线是否集中在个别月。交付 research/helper/1409_task/（report.md+run.py+output.txt，按P2固定表）
+1410. 各主线持仓重叠度与组合后回撤。交付 research/helper/1410_task/（report.md+run.py+output.txt，按P2固定表）
+1411. 最大回撤期间逐笔归因。交付 research/helper/1411_task/（report.md+run.py+output.txt，按P2固定表）
+1412. 每日09:32信号记录与事后收益对账表。交付 research/helper/1412_task/（report.md+run.py+output.txt，按P2固定表）
+1413. 数据源断档（HF止于2026-08-07）补数方案与可用性。交付 research/helper/1413_task/（report.md+run.py+output.txt，按P2固定表）
+1414. 综合：所有主线统一口径汇总表（样本数/区间/成本/分段/对照组/t值/终值/回撤）。交付 research/helper/1414_task/（report.md+run.py+output.txt，按P2固定表）
