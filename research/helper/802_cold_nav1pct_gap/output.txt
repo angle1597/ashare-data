@@ -1,0 +1,55 @@
+item=802_cold_nav1pct_gap check_date=2026-12-12 shadow_start=2026-12-14
+shadow_start_weekday=Monday check_before_start=True days_before_start=2
+check check_before_2026-12-14_first_record: PASS
+expected_hash=741eae4d98f76651ec303fe65036a09920abb680f38b12e32023f578ba06b337
+recomputed_hash=741eae4d98f76651ec303fe65036a09920abb680f38b12e32023f578ba06b337
+hash_match=True
+check hash_matches_792_frozen: PASS
+rules_top_keys=['candidate_source', 'cost_primary', 'cost_sensitivity', 'descriptive_shadow_gate', 'entry', 'entry_gate_timing', 'exit', 'formal_gate', 'gate_definition', 'historical_selection_disclosure', 'on_fail_or_inconclusive', 'on_pass', 'pass_criteria_all_required', 'prereg_date', 'prereg_id', 'primary_shadow_gate', 'readout', 'shadow_start', 'signal_gate_timing', 'slots', 'universe']
+rules_all_keys_count=33
+rules_keys_mentioning_template_or_nav_column=[]
+check rules_hash_input_has_no_template_or_column_key: PASS
+frozen_cost_sensitivity=[0.0025, 0.01] frozen_c2_threshold=1.05
+check c2_cost_and_threshold_already_frozen: PASS
+template_cols_before=20 formal_nav_1pct_in_template=False shadow_and_nav_1pct_in_template=True
+c2_missing_before=['formal_nav_1pct']
+check gap_confirmed_c2_missing_formal_nav_1pct: PASS
+template_cols_after_minimal_add=21 unique=21
+c2_missing_after_minimal_add=[]
+template_hash_before=251f67d8e0d7da18fdea4bce7bcabd2b864a482d5a7071ac96cb16aa419f7867
+template_hash_after_minimal_add=7af280a0f8b699c1517c9ea18255d47b2f232537d4564b3c6b6e9b8733d7ad41
+rules_hash_after_minimal_add=741eae4d98f76651ec303fe65036a09920abb680f38b12e32023f578ba06b337
+check minimal_add_closes_c2_gap_no_dup: PASS
+check minimal_add_does_not_touch_rules_hash: PASS
+template_cols_after_audit_add=26 unique=26
+rules_hash_after_audit_add=741eae4d98f76651ec303fe65036a09920abb680f38b12e32023f578ba06b337
+check audit_add_also_does_not_touch_rules_hash: PASS
+control_mutate_slots_8_to_9: hash_changed=True
+check control_hash_sensitive[slots_8_to_9]: PASS
+control_mutate_c2_threshold_1.05_to_1.04: hash_changed=True
+check control_hash_sensitive[c2_threshold_1.05_to_1.04]: PASS
+control_mutate_cost_sensitivity_drop_1pct: hash_changed=True
+check control_hash_sensitive[cost_sensitivity_drop_1pct]: PASS
+
+--- reconstruction arithmetic (EXAMPLE_NOT_DATA, not market data, not a backtest) ---
+example_nav_0.5pct=1.2 roundtrips_n=10 implied_nav_1pct=1.141044
+example_nav_0.5pct=1.2 roundtrips_n=30 implied_nav_1pct=1.031679
+example_nav_0.5pct=1.2 roundtrips_n=60 implied_nav_1pct=0.886968
+example_nav_0.5pct=1.2 roundtrips_n=120 implied_nav_1pct=0.655594
+implied_nav_1pct_spread_across_n=0.485450 (same 0.5pct terminal, 1pct terminal not identifiable from NAV column alone)
+check nav_1pct_not_identifiable_from_nav_0.5pct_alone: PASS
+example_trades=8 direct_nav_1pct=1.002911340032 reconstructed_nav_1pct=1.002911340032 abs_diff=0.000e+00
+check reconstruction_exact_iff_full_trade_list_and_fixed_convention: PASS
+reconstruction_degrees_of_freedom_count=6
+degree_1: cost_application: 0.5%/1% 是往返总成本还是单边、扣在买入/卖出/两端各半
+degree_2: slot_weight_and_cash: 8 槽每槽权重、空槽现金占比、复利再投入口径
+degree_3: slot_contention: 槽满时新候选跳过/替换/排队(每日新批次与 10 日持有重叠)
+degree_4: actual_exit_date: exits_due_today 是到期日,跌停封死/停牌顺延的实际卖出日无列
+degree_5: price_basis: 买入/卖出价无列,外部行情的复权口径/停牌价/退市价须回填选源
+degree_6: nav_marking: 未平仓按收盘标记只在 792 报告散文、未进 RULES 哈希字段
+note=each degree chosen at readout (after seeing ratio near 1.05) is a researcher degree of freedom; chosen and written before 2026-12-14 first record, reconstruction is deterministic arithmetic but still depends on external price backfill (buy/exit prices absent from template)
+
+checks_pass=13/13
+verdict=ADD_COLUMN_BEFORE_FIRST_RECORD__HASH_UNTOUCHED__RECONSTRUCTION_ONLY_UNBIASED_IF_CONVENTION_FROZEN_BEFORE_START
+decision_evidence=minimal_add_1col_20to21_closes_c2; audit_add_6col_20to26_also_hash_safe; no_rows_yet_before_2026-12-14_so_no_retroactive_rewrite; if_not_added_must_freeze_reconstruction_convention_in_first_row_notes_before_any_outcome_seen
+no_rule_change=true no_backtest_run=true no_parameter_search=true synthetic_examples_only=true
