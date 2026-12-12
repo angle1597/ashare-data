@@ -1434,11 +1434,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1119. 三腿组合按主板市值三分位分段：小/中/大盘收益与t值；交付 research/helper/1119_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 23:31 面板无市值字段,流通市值代理未核实三分位下冷门82.65%压小盘档,W4/恐慌峰在中盘档,合并大盘档67笔净均-0.0055近零,只描述无过线（1119_three-leg-cap-proxy-tertile）。
 1120. 三腿组合按行业前五大聚集度：持仓行业集中度与回撤关系；交付 research/helper/1120_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 23:31 面板/引擎无行业字段,行业聚集度未核实不编;替代持仓集中度深回撤日远高于浅回撤日但与次日收益相关仅0.0123-0.0321,主要代理仓位暴露,不立过滤无过线（1120_three-leg-holding-concentration-no-industry-field）。
 1121. 纸面跟踪日志核对：09:32信号日志与事后实际成交可得性（涨停/停牌）逐笔核对，列买不进比例；交付 research/helper/1121_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 23:31 正式09:32日志仅1信号日可买1/1硬买不进0/1但无成交回填,买不进比例样本1未核实;三腿历史演练硬买不进率冷门0.0227/W4 0.0488/恐慌0.0253,无过线（1121_paper-log-fillability-audit）。
-1122. 考题复核K1/K2用最新数据重算一遍，确认数字未漂移（0.22%、1.41–1.44倍）；交付 research/helper/1122_*/（report.md+run.py+output.txt，按P2固定表）
-1123. 随机基线：同换手同持仓数的随机选股1000次，三腿终值分位；交付 research/helper/1123_*/（report.md+run.py+output.txt，按P2固定表）
-1124. 三腿组合T+1与开盘集合竞价成交假设对比：次日开盘/次日均价/次日收盘三种成交价终值；交付 research/helper/1124_*/（report.md+run.py+output.txt，按P2固定表）
-1125. 冷门池v2入选票财报亏损/ST摘帽边界审计：抽50只核对规则是否漏网；交付 research/helper/1125_*/（report.md+run.py+output.txt，按P2固定表）
-1126. 三腿组合剔除2026年单日最大三个盈利日后终值（去运气检验）；交付 research/helper/1126_*/（report.md+run.py+output.txt，按P2固定表）
+1122. 考题复核K1/K2用最新数据重算一遍，确认数字未漂移（0.22%、1.41–1.44倍）；交付 research/helper/1122_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 23:37 K1/K2原窗逐位复现0.2208%/1.4140(0.5%成本),延至12-11为0.2206%/1.4273仍在0.22%与1.41-1.44内,数字未漂移,无过线（1122_k1k2-exam-recheck）。
+1123. 随机基线：同换手同持仓数的随机选股1000次，三腿终值分位；交付 research/helper/1123_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 23:37 每腿1000次随机真实终值分位W4/组合100.00、冷门97.40、恐慌93.10最弱,但分位不校正全样本选腿偏差,无新过线（1123_random-baseline-1000draws-percentile）。
+1124. 三腿组合T+1与开盘集合竞价成交假设对比：次日开盘/次日均价/次日收盘三种成交价终值；交付 research/helper/1124_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 23:37 现行实为混合口径(冷门/恐慌收盘、W4开盘买收盘卖),买卖同改纯口径组合终值开盘1.8045/均价1.3265/收盘1.3491均远低于现行2.6656,主因W4日内时点,无过线（1124_three-leg-execution-price-open-vwap-close）。
+1125. 冷门池v2入选票财报亏损/ST摘帽边界审计：抽50只核对规则是否漏网；交付 research/helper/1125_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 23:37 maskA规则内漏网0但无财报过滤,PIT亏损入选3154/8439=37.37%与不买亏损纪律冲突,ST摘帽边界小,未改规则无过线（1125_cold-v2-loss-st-boundary-audit）。
+1126. 三腿组合剔除2026年单日最大三个盈利日后终值（去运气检验）；交付 research/helper/1126_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 23:37 剔2026最大3盈利日组合终值2.6656→2.4560(定日口径)/2.3405(逐种子),2026年因子0.9457→0.8555/0.8306,2026相对等权优势约等于这3日,无过线（1126_three-leg-2026-top3-days-removed）。
 1127. 三腿组合牛熊分段：按沪深300 250日线上/下分段收益与t值；交付 research/helper/1127_*/（report.md+run.py+output.txt，按P2固定表）
 1128. 1%成本档下三腿组合是否仍为正，逐腿列出盈亏平衡成本；交付 research/helper/1128_*/（report.md+run.py+output.txt，按P2固定表）
 1129. 退市与长期停牌样本对结果的影响：含/不含退市前60日对比；交付 research/helper/1129_*/（report.md+run.py+output.txt，按P2固定表）
