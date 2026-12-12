@@ -1,0 +1,105 @@
+FILE daily_bs.parquet bytes=194997967 sha256=4d6797284bb9cd15b0b4044c6f996a88a2e5af87bc4ee23774bc174cb2cc2fbc num_rows=6648798
+LEAN_DECODE preclose n=6648798 null=2 date_dicts=[2168, 2168, 2168, 2168, 2168, 2168, 2168] code_dicts=[538, 530, 550, 526, 540, 534, 185]
+PANEL T=1500 N=3446 2020-09-28..2026-12-08
+ALIGN parquet_rows_in_panel=4737721/6648798
+FUNNEL adj lu_prev=90574 no_lu_prev2=67927 main_valid_nonST_price3=54278 rp60_le05=11971 open_band_9697=220
+FUNNEL preclose_raw lu_prev=97329 no_lu_prev2=71652 main_valid_nonST_price3=56949 rp60_le05=12727 open_band_9697=234
+FIRST_ROW_EXCLUDED n=5 2023-09-26/sh603276 2023-12-28/sh603004 2025-02-05/sz001395 2025-04-25/sh603202 2026-08-05/sz001232
+SETS adj=220 preclose_excl_first=229 adj_subset_pre=True extra=9 adj_only=0
+
+== ADJ220 n=220 defer_gt0=7 max_defer=1 exit_invalid=0 exit_sealed_dn=0 entry 2021-01-15..2026-11-26 mean_net005=+0.008498 ==
+REPRODUCE_576 funnel_adj220=220 mean_net005=+0.008498 OK
+GATE9Y T=2167 N=3446 2018-01-02..2026-12-08 main=3446 above_days=1174 above_frac=0.5418 ma20_nan_days=19
+GATE_ALIGN signal_date 2021-01-14..2026-11-25 distinct_signal_days=169 gate_on_events=71 gate_off_events=149 gate_on_signal_days=59 gate_off_signal_days=110 gate_on_entry_days=59 gate_off_entry_days=110
+GATE_DIST GATE_ON median=+0.016147 p10=+0.004067 p90=+0.045127 min=+0.000208 max=+0.064141
+GATE_DIST GATE_OFF median=-0.032335 p10=-0.068380 p90=-0.007682 min=-0.119934 max=-0.000363
+ANCHOR_W4 n=220 net005_event_mean=+0.849802% (635/647 ref +0.850%)
+REF642 dayEW=+0.858% keep1=+0.672% (rounded anchors via 647; 642 source not local, 未核实)
+VAR group=entry_date                                     +0.882558% groups=169 diff_vs_642=+0.024558pp 
+VAR group=signal_date                                    +0.882558% groups=169 diff_vs_642=+0.024558pp 
+VAR group=exit_date                                      +0.830114% groups=170 diff_vs_642=-0.027886pp 
+PARTITION entry_vs_signal group_size_seq_identical=True days=169/169
+VAR group=nominal_exit_t+1                               +0.882558% groups=169 diff_vs_642=+0.024558pp 
+VAR group=mixed(defer->exit,else entry)                  +0.815659% groups=171 diff_vs_642=-0.042341pp 
+VAR group=entry_ISOweek                                  +0.875112% groups=113 diff_vs_642=+0.017112pp 
+VAR group=signal_ISOweek                                 +0.940454% groups=112 diff_vs_642=+0.082454pp 
+VAR group=exit_ISOweek                                   +0.712168% groups=112 diff_vs_642=-0.145832pp 
+VAR cost_additive=0.250%                                 +1.132558% groups=169 diff_vs_642=+0.274558pp 
+VAR cost_additive=0.500%                                 +0.882558% groups=169 diff_vs_642=+0.024558pp 
+VAR cost_additive=0.525%                                 +0.857558% groups=169 diff_vs_642=-0.000442pp HIT_ROUNDS_0.858
+VAR cost_additive=1.000%                                 +0.382558% groups=169 diff_vs_642=-0.475442pp 
+VAR cost_multiplicative_0.5%                             +0.875646% groups=169 diff_vs_642=+0.017646pp 
+VAR cost_split_0.25/0.25                                 +0.876910% groups=169 diff_vs_642=+0.018910pp 
+VAR cost_0.5+stamp0.05_proceeds                          +0.831867% groups=169 diff_vs_642=-0.026133pp 
+VAR cost_per_day_shared(g-0.005/n)                       +0.943456% groups=169 diff_vs_642=+0.085456pp 
+IMPLIED_COST gross_dayEW=1.382558% cost_for_0.858=0.524558pp rounding_interval=[0.5241,0.5251]pp
+DEFER n_gt0=7 max=1 days_affected=5
+VAR defer_exclude_events                                 +1.017718% groups=167 diff_vs_642=+0.159718pp 
+VAR defer_exclude_days                                   +1.069403% groups=164 diff_vs_642=+0.211403pp 
+VAR defer_none_exit_t+1close                             +0.960652% groups=169 diff_vs_642=+0.102652pp 
+VAR defer_none_key=exit_date                             +0.916991% groups=170 diff_vs_642=+0.058991pp 
+VAR agg_event_mean(n-weighted)                           +0.849802% groups=169 diff_vs_642=-0.008198pp 
+VAR agg_median_daymeans                                  +0.204225% groups=169 diff_vs_642=-0.653775pp 
+VAR agg_mean_day_medians                                 +0.853531% groups=169 diff_vs_642=-0.004469pp 
+VAR agg_geom_daymeans                                    +0.711954% groups=169 diff_vs_642=-0.146046pp 
+VAR agg_sqrt_n_weighted                                  +0.870705% groups=169 diff_vs_642=+0.012705pp 
+VAR agg_1over_n_weighted                                 +0.892357% groups=169 diff_vs_642=+0.034357pp 
+VAR agg_cap_n_at2                                        +0.872860% groups=169 diff_vs_642=+0.014860pp 
+VAR agg_single_multi_group_equal                         +0.863127% groups=169 diff_vs_642=+0.005127pp 
+VAR agg_trim_day_1pct                                    +0.779583% groups=169 diff_vs_642=-0.078417pp 
+VAR agg_winsor_day_1_99                                  +0.815652% groups=169 diff_vs_642=-0.042348pp 
+VAR agg_winsor_event_1_99                                +0.869808% groups=169 diff_vs_642=+0.011808pp 
+VAR agg_daymean_rounded_2dec_pct                         +0.882485% groups=169 diff_vs_642=+0.024485pp 
+VAR agg_event_rounded_2dec_pct                           +0.882525% groups=169 diff_vs_642=+0.024525pp 
+VAR agg_drop_first_day                                   +0.900620% groups=169 diff_vs_642=+0.042620pp 
+VAR agg_drop_last_day                                    +0.881935% groups=169 diff_vs_642=+0.023935pp 
+VAR agg_sum_div_170                                      +0.877367% groups=169 diff_vs_642=+0.019367pp 
+VAR agg_sum_div_174                                      +0.857198% groups=169 diff_vs_642=-0.000802pp 
+IMPLIED_DENOM sum_daymeans=149.152365pp-days denom_for_0.858=173.8373 (actual 169)
+IMPLIED_DROPDAY mean_for_168d=+5.0084% IMPLIED_ADDDAY mean_for_170d=-3.2924%
+VAR ret_log_gross-cost                                   +0.689361% groups=169 diff_vs_642=-0.168639pp 
+VAR ret_(ex-en)/ex-cost                                  +0.503590% groups=169 diff_vs_642=-0.354410pp 
+VAR ret_net_clip_pm10pct                                 +0.617554% groups=169 diff_vs_642=-0.240446pp 
+VAR agg_withinday_vol_entry_weighted                     +1.088946% groups=169 diff_vs_642=+0.230946pp 
+VAR agg_withinday_vol_signal_weighted                    +1.072985% groups=169 diff_vs_642=+0.214985pp 
+DROP_EVENT in_642_rounding_interval=3/220 [('2022-09-21', 'sz002377', 0.858462, 0), ('2023-08-25', 'sh603103', 0.857719, 0), ('2026-11-06', 'sz001330', 0.85843, 0)]
+CLOSEST_DROP drop_event 2023-08-25 sh603103 net=+5.056% defer=0 day_n=1 -> +0.857719% diff=-0.000281pp
+CLOSEST_DROP drop_day 2023-08-25 n=1 daymean=+5.056% -> +0.857719% diff=-0.000281pp
+CLOSEST_DROP drop_event 2026-11-06 sz001330 net=+7.101% defer=0 day_n=2 -> +0.858430% diff=+0.000430pp
+CLOSEST_DROP drop_event 2022-09-21 sz002377 net=+4.645% defer=0 day_n=2 -> +0.858462% diff=+0.000462pp
+CLOSEST_DROP drop_event 2022-10-31 sz000530 net=+4.900% defer=0 day_n=1 -> +0.858645% diff=+0.000645pp
+CLOSEST_DROP drop_day 2022-10-31 n=1 daymean=+4.900% -> +0.858645% diff=+0.000645pp
+CLOSEST_DROP drop_day 2022-05-19 n=3 daymean=+5.170% -> +0.857040% diff=-0.000960pp
+CLOSEST_DROP drop_event 2022-03-08 sz002599 net=+4.845% defer=0 day_n=1 -> +0.858973% diff=+0.000973pp
+VAR drop_boundary 2022-02-28 sz002679 oratio=0.96999     +0.878819% groups=168 diff_vs_642=+0.020819pp 
+VAR drop_boundary 2024-02-01 sz003007 oratio=0.96996     +0.926314% groups=168 diff_vs_642=+0.068314pp 
+VAR drop_boundary 2024-06-24 sz002173 oratio=0.96996     +0.880253% groups=168 diff_vs_642=+0.022253pp 
+VAR drop_boundary 2024-02-21 sz002194 oratio=0.96005     +0.880804% groups=169 diff_vs_642=+0.022804pp 
+VAR drop_boundary 2021-10-15 sz002455 oratio=0.96005     +0.886596% groups=168 diff_vs_642=+0.028596pp 
+VAR drop_boundary 2022-05-23 sh600521 oratio=0.96995     +0.907149% groups=168 diff_vs_642=+0.049149pp 
+VAR drop_boundary 2026-07-13 sh600376 oratio=0.96995     +0.880789% groups=169 diff_vs_642=+0.022789pp 
+VAR drop_boundary 2026-11-26 sh600088 oratio=0.96994     +0.886958% groups=169 diff_vs_642=+0.028958pp 
+SCALE daymean_sd=5.9314pp SE_dayEW=0.4563pp diff_exact=+0.024558pp diff_over_SE=0.054
+EXACT647 dayEW=0.882558% days=169 (rounds +0.883%); 642 interval [0.8575,0.8585)
+COST cost=0.25% event_net_mean=+1.100% dayEW=+1.133%
+COST cost=0.50% event_net_mean=+0.850% dayEW=+0.883%
+COST cost=1.00% event_net_mean=+0.350% dayEW=+0.383%
+EVENT_NET005 med=+0.203% p10=-6.647% p90=+7.546% win=51.4%
+SEG 2021-23 n=86 net005_mean=+1.975% win=60.5%
+SEG 2024-26 n=134 net005_mean=+0.128% win=45.5%
+SEG 2021 n=23 net005_mean=+1.843% win=52.2%
+SEG 2022 n=53 net005_mean=+1.710% win=60.4%
+SEG 2023 n=10 net005_mean=+3.679% win=80.0%
+SEG 2024 n=29 net005_mean=+0.694% win=48.3%
+SEG 2025 n=25 net005_mean=+0.233% win=48.0%
+SEG 2026 n=80 net005_mean=-0.110% win=43.8%
+WEEKLY_T_NET t=+1.817 weeks=113
+BENCH_EXCESS mean=+0.635% weekly_t=+1.885 weeks=113 bench_mean=+0.214%
+ROLL3Y 2021-2023 n=86 net005_mean=+1.975% excess_mean=+1.816%
+ROLL3Y 2022-2024 n=92 net005_mean=+1.604% excess_mean=+1.655%
+ROLL3Y 2023-2025 n=64 net005_mean=+0.980% excess_mean=+1.010%
+ROLL3Y 2024-2026 n=134 net005_mean=+0.128% excess_mean=-0.122%
+ENTRY_RANGE 2021-01-15..2026-11-26 SIGNAL_RANGE 2021-01-14..2026-11-25 entry_days=169
+TRIALS 50 named variants + 220 single-event drops + 169 single-day drops + sym drops; 0 rules derived, 0 parameter scan for picking
+NOTE 642 source absent locally, its caliber 未核实; survivorship/delisted inherited from 635, 未核实. Paper only, reconciliation only.
+DONE
