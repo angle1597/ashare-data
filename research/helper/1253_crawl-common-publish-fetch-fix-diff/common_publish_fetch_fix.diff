@@ -1,0 +1,89 @@
+--- a/crawl/common.py
++++ b/crawl/common.py
+@@ -1,5 +1,5 @@
+ """爬虫公共工具：日期、交易日判断、主板过滤、Release 读写、按键去重累积。"""
+-import os, subprocess, datetime as dt, time
++import os, re, subprocess, datetime as dt, time
+ import pandas as pd
+ 
+ CN = dt.timezone(dt.timedelta(hours=8))
+@@ -54,12 +54,40 @@
+     return subprocess.run(["gh", *args], capture_output=True, text=True, check=check)
+ 
+ 
++def _gh_err(r):
++    return ((r.stderr or "") + (r.stdout or "")).strip()
++
++
++def _is_rate(r):
++    e = _gh_err(r).lower()
++    return bool(re.search(r"\b(403|429)\b", e)) or "rate limit" in e
++
++
++def _is_not_found(r):
++    # 草案措辞, 落地前须以 gh 真实 stderr 校准 (1248 未核实项)
++    e = _gh_err(r).lower()
++    return bool(re.search(r"\b404\b|not found|no assets? (match|found)|could not find", e))
++
++
+ def fetch_asset(tag, name):
+-    """从 Release 下载已有文件到 data/（不存在就返回 None）。"""
++    """从 Release 下载已有文件到 data/（明确不存在才返回 None）。
++
++    403/429 立即停 (本地有旧文件也不返回旧基底); 其他下载失败响亮停,
++    不再与资产不存在混同, 防 upsert+publish --clobber 静默覆盖旧资产。
++    """
+     p = os.path.join(DATA, name)
+-    if ON_GH:
+-        gh("release", "download", tag, "-p", name, "-D", DATA, "--clobber")
+-    return p if os.path.exists(p) else None
++    if not ON_GH:
++        return p if os.path.exists(p) else None
++    r = gh("release", "download", tag, "-p", name, "-D", DATA, "--clobber")
++    if r.returncode == 0:
++        if os.path.exists(p):
++            return p
++        raise SystemExit(f"LOUD_FAIL_FETCH {tag}/{name}: download rc=0 but file missing")
++    if _is_rate(r):
++        raise SystemExit(f"RATE_LIMIT_STOP fetch {tag}/{name}: {_gh_err(r)}")
++    if _is_not_found(r):
++        return p if os.path.exists(p) else None
++    raise SystemExit(f"LOUD_FAIL_FETCH {tag}/{name}: {_gh_err(r)}")
+ 
+ 
+ def publish(tag, files, note="auto data"):
+@@ -68,15 +96,29 @@
+         print("nothing to publish"); return
+     if not ON_GH:
+         print("local run, skip publish:", files); return
+-    if gh("release", "view", tag).returncode != 0:
+-        gh("release", "create", tag, "-t", tag, "-n", note)
++    r = gh("release", "view", tag)
++    if r.returncode != 0:
++        if _is_rate(r):
++            raise SystemExit(f"RATE_LIMIT_STOP view {tag}: {_gh_err(r)}")
++        r = gh("release", "create", tag, "-t", tag, "-n", note)
++        if r.returncode != 0:
++            if _is_rate(r):
++                raise SystemExit(f"RATE_LIMIT_STOP create {tag}: {_gh_err(r)}")
++            # create 非限流失败 (如 already exists): 复查 view, 成功才继续 (保留旧兜底)
++            r2 = gh("release", "view", tag)
++            if r2.returncode != 0:
++                if _is_rate(r2):
++                    raise SystemExit(f"RATE_LIMIT_STOP view {tag}: {_gh_err(r2)}")
++                raise SystemExit(f"LOUD_FAIL_CREATE {tag}: {_gh_err(r)} | view: {_gh_err(r2)}")
+     for i in range(0, len(files), 20):
+         for k in range(3):
+             r = gh("release", "upload", tag, *files[i:i + 20], "--clobber")
+             if r.returncode == 0: break
+-            print("upload retry", r.stderr, flush=True); time.sleep(5 * (k + 1))
+-        else:
+-            raise SystemExit("upload failed: " + r.stderr)
++            if _is_rate(r):
++                raise SystemExit(f"RATE_LIMIT_STOP upload {tag}: {_gh_err(r)}")
++            if k == 2:
++                raise SystemExit("upload failed: " + _gh_err(r))
++            print("upload retry", _gh_err(r), flush=True); time.sleep(5 * (k + 1))
+     print("published", tag, [os.path.basename(f) for f in files], flush=True)
+ 
+ 
