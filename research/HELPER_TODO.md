@@ -1429,11 +1429,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1114. 三腿组合资金容量：按个股前20日成交额5%/10%上限限仓，重算终值，估可承载资金规模；交付 research/helper/1114_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 23:26 前20日成交额5%/10%限仓近似口径下初始AUM约1000万元为保留率≥0.90上限,3000万保留率0.7898/0.8900、1亿0.5939/0.7052,瓶颈W4单票全仓,小资金保留率>1为样本内假象,无过线（1114_three-leg-capacity-amt20-cap）。
 1115. W4延1日参数邻域：持仓日数/止损线/候选数各±1档的终值热力表，判平台还是尖峰；交付 research/helper/1115_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 23:26 trials=7邻域中心延1日终值4.9594为7格最高,6邻格全低于中心且中位仅0.5221倍,判尖峰非平台,不改规则无过线（1115_w4-delay1-param-neighborhood）。
 1116. 冷门池v2滚动样本外：每年用前期定参、次年检验，逐年列收益与t值；交付 research/helper/1116_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 23:26 冻结冷门2022-26逐年重启年因子全>1连乘2.2007 vs等权1.0961,但逐年周t除2025年1.96外仅0.01-0.78且选参用过全样本,伪OOS未崩非真样本外,无过线（1116_cold-pool-v2-rolling-pseudo-oos-yearly）。
-1117. 恐慌腿滚动样本外：同上，且列退市股与涨跌停买不进剔除前后差；交付 research/helper/1117_*/（report.md+run.py+output.txt，按P2固定表）
-1118. 三腿相关性与最差周：逐周收益相关矩阵，最差10周的三腿贡献；交付 research/helper/1118_*/（report.md+run.py+output.txt，按P2固定表）
-1119. 三腿组合按主板市值三分位分段：小/中/大盘收益与t值；交付 research/helper/1119_*/（report.md+run.py+output.txt，按P2固定表）
-1120. 三腿组合按行业前五大聚集度：持仓行业集中度与回撤关系；交付 research/helper/1120_*/（report.md+run.py+output.txt，按P2固定表）
-1121. 纸面跟踪日志核对：09:32信号日志与事后实际成交可得性（涨停/停牌）逐笔核对，列买不进比例；交付 research/helper/1121_*/（report.md+run.py+output.txt，按P2固定表）
+1117. 恐慌腿滚动样本外：同上，且列退市股与涨跌停买不进剔除前后差；交付 research/helper/1117_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 23:31 恐慌逐年重启2022-25年因子全>1但2026年0.9139<1且输随机中位,伪OOS非真定参;退市代理剔除终值差+0.2936用未来信息不可交易,涨停完全不剔差+0.0398,无过线（1117_panic-leg-rolling-pseudo-oos-delist-limitup）。
+1118. 三腿相关性与最差周：逐周收益相关矩阵，最差10周的三腿贡献；交付 research/helper/1118_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 23:31 三腿逐周相关近零(冷-W4 0.0093/冷-恐0.0796/W4-恐0.0603)大半空仓稀释,双非零周冷-恐0.2422;最差10周恐慌主导前5、W4主导后5、冷门0周,只描述无过线（1118_three-leg-weekly-correlation-worst-weeks）。
+1119. 三腿组合按主板市值三分位分段：小/中/大盘收益与t值；交付 research/helper/1119_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 23:31 面板无市值字段,流通市值代理未核实三分位下冷门82.65%压小盘档,W4/恐慌峰在中盘档,合并大盘档67笔净均-0.0055近零,只描述无过线（1119_three-leg-cap-proxy-tertile）。
+1120. 三腿组合按行业前五大聚集度：持仓行业集中度与回撤关系；交付 research/helper/1120_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 23:31 面板/引擎无行业字段,行业聚集度未核实不编;替代持仓集中度深回撤日远高于浅回撤日但与次日收益相关仅0.0123-0.0321,主要代理仓位暴露,不立过滤无过线（1120_three-leg-holding-concentration-no-industry-field）。
+1121. 纸面跟踪日志核对：09:32信号日志与事后实际成交可得性（涨停/停牌）逐笔核对，列买不进比例；交付 research/helper/1121_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 23:31 正式09:32日志仅1信号日可买1/1硬买不进0/1但无成交回填,买不进比例样本1未核实;三腿历史演练硬买不进率冷门0.0227/W4 0.0488/恐慌0.0253,无过线（1121_paper-log-fillability-audit）。
 1122. 考题复核K1/K2用最新数据重算一遍，确认数字未漂移（0.22%、1.41–1.44倍）；交付 research/helper/1122_*/（report.md+run.py+output.txt，按P2固定表）
 1123. 随机基线：同换手同持仓数的随机选股1000次，三腿终值分位；交付 research/helper/1123_*/（report.md+run.py+output.txt，按P2固定表）
 1124. 三腿组合T+1与开盘集合竞价成交假设对比：次日开盘/次日均价/次日收盘三种成交价终值；交付 research/helper/1124_*/（report.md+run.py+output.txt，按P2固定表）
