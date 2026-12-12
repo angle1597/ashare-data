@@ -1,0 +1,26 @@
+CHECK 1368_template_prev_param=6
+CHECK 1368_template_prev_dict_index=1
+CHECK 1373_template_prev_param=3
+CHECK 1371_prev_close_header_only=1
+CHECK collect_3y_prev_close=4
+CHECK collect_3y_prev_eq_C_im1=1
+CHECK collect_3y_prev_of_chain=1
+HEADER date,code,symbol,open,high,low,close,volume,amount,prev_close,isST,turnover,source
+HAS_PREV_CLOSE True COL_IDX_1BASED 10
+DAILY total=2313238 prev_close_missing=793 missing_rate=0.000343
+SRC local_v2_cache rows=2303663 missing=793 rate=0.000344
+SRC sina_kline rows=9575 missing=0 rate=0.000000
+CONSISTENCY vs_prior_row_close checked=2309257 ok_le0.005=2309257 bad=0 ok_rate=1.000000 bad_examples=[]
+DEC11 rows=3191 prev_close_missing=0 rate=0.000000
+RECENT 2026-12-01 rows=3193 missing=0
+RECENT 2026-12-02 rows=3192 missing=0
+RECENT 2026-12-03 rows=3193 missing=1
+RECENT 2026-12-04 rows=3193 missing=1
+RECENT 2026-12-07 rows=3193 missing=0
+RECENT 2026-12-08 rows=3192 missing=0
+RECENT 2026-12-09 rows=3192 missing=0
+RECENT 2026-12-10 rows=3192 missing=0
+RECENT 2026-12-11 rows=3191 missing=0
+PRECISION le2dp_effective=2193587 gt2dp_effective=118858
+NOTE prior_row_may_not_be_immediate_prev_trading_day_after_suspension; local_v2 prev=C[i-1] (prev cache day, NaN if suspended) vs sina prev_of=prev returned bar
+SUMMARY1390 daily_prev_close_exists=1 template_prev_producer_script_found=0 enum4_signoff=retain_with_rename_note
