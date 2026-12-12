@@ -1,0 +1,35 @@
+CHECK1358 spec_field_primary_source=PASS sina_hq_batch
+CHECK1358 spec_field_fallback_source=PASS tencent_qt_batch
+CHECK1358 spec_field_first_fetch_at=PASS 09:25:10
+CHECK1358 spec_field_retry_at=PASS ['09:25:40', '09:26:10']
+CHECK1358 spec_field_max_attempts_primary=PASS 3
+CHECK1358 spec_field_judge_deadline=PASS 09:29:30
+CHECK1358 spec_field_on_403_429_primary=PASS stop_primary_no_retry_record_then_one_fallback_attempt
+CHECK1358 spec_field_on_403_429_fallback=PASS stop_all_record_missing
+CHECK1358 spec_field_missing_reject_reason=PASS no_open_price
+CHECK1358 spec_field_missing_data_status=PASS missing_auction
+CHECK1358 spec_field_partial_missing=PASS judge_present_only_missing_not_out_of_band
+CHECK1358 spec_field_all_missing_daily=PASS w4_band_events_today=blank(not 0)+notes=auction_missing_all
+CHECK1358 spec_field_late_fetch_after_0930=PASS audit_only_no_entry_judgement_no_backfill
+CHECK1358 spec_field_source_snapshot_fmt=PASS {source}_20261214_auction_{HHMM}
+CHECK1358 spec_field_record_fields=PASS ['auction_time', 'auction_price', 'auction_volume', 'open_ratio', 'pass_open_band', 'rejec
+CHECK1358 spec_field_executor=PASS UNASSIGNED_PARENT_TO_FILL
+CHECK1358 spec_field_executor_backup=PASS UNASSIGNED_PARENT_TO_FILL
+CHECK1358 spec_field_executor_fill_deadline=PASS 2026-12-14 09:20 Asia/Shanghai
+CHECK1358 retry_cap_le3=PASS 
+CHECK1358 deadline_before_0930=PASS 
+CHECK1358 403_stop_no_retry_primary=PASS 
+CHECK1358 executor_is_placeholder_not_fabricated=PASS 
+CHECK1358 rng_seed_frozen_1353=PASS 
+CHECK1358 evidence_brief_sina_batch=PASS 
+CHECK1358 evidence_brief_tencent_fallback=PASS 
+CHECK1358 evidence_brief_open_idx1_absent_unverified=PASS sina open idx1 not parsed locally -> must cross-check live, unverified
+CHECK1358 evidence_push2_ratelimited_1211=PASS 
+CHECK1358 evidence_collect3y_403_stop=PASS 
+CHECK1358 recorder_rows20=PASS rows=20 codes=['sh600127', 'sh600149', 'sh600396', 'sh600682', 'sh600706', 'sh600719', 'sh601086', 'sh603696', 'sh603755', 'sh603991', 'sh605011', 'sz000759', 'sz001219', 'sz001230', 'sz002162', 'sz002432', 'sz002623', 'sz003039', 'sh600818', 'sh603825']
+CHECK1358 recorder_cols_cover_record_fields=PASS cols=24 missing=[]
+CHECK1358 band_recompute_0960_0970=PASS bad=[]
+CHECK1358 recorder_auction_blank_prefetch=PASS 20/20 blank as expected pre-12-14
+INPUT1358 recorder_template sha256=aabaefb6d73f18c3f111e50881f16c67a01f4ab434cc1153e30c2f7697581064
+SUMMARY1358 checks=32/32 PASS candidates=20 primary=sina_hq_batch(1req) fallback=tencent_qt_batch(1req) attempts<=3 deadline=09:29:30 executor=UNASSIGNED_PARENT_TO_FILL trials=0 paper_only no_network no_repo_push TODO_untouched
+DONE1358
