@@ -1,0 +1,37 @@
+venv=/home/hatch/workspace/venv-paper/bin/python exit=0 python=3.12.3 fastparquet=2026.11.0 pandas=3.1.2 numpy=2.5.5
+dry_dir=/tmp/h1152_dry_w7m95rit (formal records read-only, untouched)
+fetch 63_script path=research/helper/63_paper_track/paper_track.py status=200 sha=62052002c6a6 chars=13610 sha256=6398fd14c89eb756
+fetch 64_script path=research/helper/64_auction_paper/auction_paper.py status=200 sha=b2b44f70c75b chars=7570 sha256=fab158cb9eb39ac7
+fetch cold_json path=research/helper/paper/cold_2026-12-09.json status=200 sha=247dde11e2d5 chars=1676 sha256=be39e47229280781
+fetch cold_auction_json path=research/helper/paper/cold_auction_2026-12-09.json status=200 sha=aa5773040501 chars=1999 sha256=79e2c981fb013547
+fetch seed_csv path=research/helper/62_cold_final/candidates.csv status=200 sha=026050e35525 chars=687 sha256=78a658a128b79781
+fetch 124_report path=research/helper/124_paper-dryrun-1213/report.md status=200 sha=b0d1e157f5a7 chars=4469 sha256=70a80a1ba5cad2c9
+63_original_venv exit=0
+63_original_venv_stdout: cache 2020-09-28..2026-12-08 (1500d x 3446); daily_bs max 2026-12-09; extending ['2026-12-09']
+63_original_venv_stdout:   2026-12-09: matched 3194, missing(no row -> not traded) 252
+63_original_venv_stdout: PANEL T=1501 N=3446 2020-09-28..2026-12-09; signal_day=2026-12-09 run_date=2026-12-12
+63_original_venv_stdout: DATA GAPS: ['2026-12-10 收盘不在本地数据（未核实，不编价格/候选）', '2026-12-11 收盘不在本地数据（未核实，不编价格/候选）']
+63_original_venv_stdout: FUNNEL 2026-12-09: main=3446 traded=3192 eligible=2814 r20>0.6=1126 +amt<=0.2=108 +off<=0.2=0; gate(signal day, info only) above20=True
+63_original_venv_stdout:   zero-candidate day: closest offp among two-of-three passers = 0.222 (cutoff 0.20)
+63_original_venv_stdout: LEDGER seed positions: 2
+63_original_venv_stdout: POSITION {"sym": "sz001234", "code": "001234", "name": "泰慕士", "signal_date": "2026-12-08", "entry_date": "2026-12-09", "entry_price": 19.72, "sell_date": "2026-12-23", "source": "62_cold_final/candidates.csv", "status": "open", "latest_close": 19.72, "latest_date": "2026-12-09", "mtm_ret": 0.0, "days_held": 0}
+63_original_venv_stdout: POSITION {"sym": "sz002999", "code": "002999", "name": "天禾股份", "signal_date": "2026-12-08", "entry_date": "2026-12-09", "entry_price": 5.11, "sell_date": "2026-12-23", "source": "62_cold_final/candidates.csv", "status": "open", "latest_close": 5.11, "latest_date": "2026-12-09", "mtm_ret": 0.0, "days_held": 0}
+63_original_venv_stdout: CUMULATIVE {"closed_n": 0, "win_rate": null, "mean_net_ret": null, "median_net_ret": null, "open_n": 2, "equity_latest": 1.0, "equity_max_drawdown": 0.0, "cost_assumed": 0.005, "note": "closed_n=0 时胜率/收益为 null（未核实，不编）；equity 为 8 槽等权、空槽现金、未扣未平仓成本"}
+63_original_venv_stdout: CANDIDATES signal=2026-12-09 pool=0 earnings_excluded=0 kept=0 free_slots=6
+63_original_venv_stdout: WROTE /tmp/h1152_dry_w7m95rit/paper_dry/cold_2026-12-09.json candidates=0 open=2 closed=0
+64_original_venv exit=0
+64_original_venv_stdout: signal=2026-12-09 rows=2 candidate=0 position=2
+64_original_venv_stdout: real_0925=0 proxy_gap=2 missing_gap=0
+64_original_venv_stdout: gap_pct median=0.0048 mean=0.0048 min=-0.1908 max=0.2004 gt5=0 lt-5=0 sealed_like=0
+64_original_venv_stdout: 001234 泰慕士 role=position target=2026-12-09 proxy_open=20.0 preclose=19.96 gap_pct_proxy=0.2004 auction_0925=None status=proxy_only_auction_未核实
+64_original_venv_stdout: 002999 天禾股份 role=position target=2026-12-09 proxy_open=5.23 preclose=5.24 gap_pct_proxy=-0.1908 auction_0925=None status=proxy_only_auction_未核实
+64_original_venv_stdout: wrote /tmp/h1152_dry_w7m95rit/paper_dry/cold_auction_2026-12-09.json and /tmp/h1152_dry_w7m95rit/paper_dry/cold_auction_2026-12-09.csv
+dry_files=['cold_2026-12-09.json', 'cold_auction_2026-12-09.csv', 'cold_auction_2026-12-09.json']
+compare63 formal_signal=2026-12-09 regenerated_signal=2026-12-09 diff_fields=1
+compare63_diff .run_date: formal='2026-12-11' regenerated='2026-12-12'
+compare63 funnel={'eligible': 2814, 'pool': 0, 'earnings_excluded': 0, 'kept': 0, 'free_slots': 6, 'gate_signal_day_above20': True} candidates=0 positions=[('001234', 19.72, '2026-12-23', 'open'), ('002999', 5.11, '2026-12-23', 'open')] cumulative={'closed_n': 0, 'win_rate': None, 'mean_net_ret': None, 'median_net_ret': None, 'open_n': 2, 'equity_latest': 1.0, 'equity_max_drawdown': 0.0, 'cost_assumed': 0.005, 'note': 'closed_n=0 时胜率/收益为 null（未核实，不编）；equity 为 8 槽等权、空槽现金、未扣未平仓成本'}
+compare63 identical_except_run_date=True
+compare64 formal_signal=2026-12-09 regenerated_signal=2026-12-09 diff_fields=0
+compare64 gap_stats={'n_rows': 2, 'n_candidate': 0, 'n_position': 2, 'n_real_0925': 0, 'n_proxy_gap': 2, 'n_missing_gap': 0, 'gap_pct_median': 0.0048, 'gap_pct_mean': 0.0048, 'gap_pct_min': -0.1908, 'gap_pct_max': 0.2004, 'n_gap_gt_5pct': 0, 'n_gap_lt_minus_5pct': 0, 'n_gap_abs_ge_9p5pct_sealed_like': 0}
+compare64 identical=True
+verdict fastparquet_fix=PASS_both_exit0 real_0925_auction=unverified_not_tested_here no_rule_change=True formal_records_untouched=True
