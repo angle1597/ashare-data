@@ -1,0 +1,35 @@
+== 738 GAP DAY EFFECT VS NEW-STOCK EFFECT (net@0.5%, deep<=-5%, descriptive only) ==
+SOURCE733 research/helper/733_gap_newticket output.txt; SOURCE728 research/helper/728_gap_jump_steps output.txt DAY728/CLASS728/PAIRED728
+ANCHOR738 new_mean=-15.744% plat_mean=-12.800% gap=-2.944pp new17=-16.988% plat17=-13.202% plat16=-12.264% assert OK (733)
+-- 2x2 cells: entry day x new/platform (deep only) --
+CELL738 2019-04-16 NEW n=1 mean=-12.013% med=-12.013% min=-12.013% max=-12.013% trades=sh603801:-12.013%
+CELL738 2019-04-16 PLAT n=3 mean=-12.264% med=-11.359% min=-17.569% max=-7.863% trades=sh603208:-17.569%,sh603086:-11.359%,sh603599:-7.863%
+CELL738 2019-04-17 NEW n=3 mean=-16.988% med=-16.582% min=-19.243% max=-15.139% trades=sh603801:-19.243%,sz002452:-16.582%,sh603429:-15.139%
+CELL738 2019-04-17 PLAT n=4 mean=-13.202% med=-11.887% min=-19.284% max=-9.751% trades=sh603086:-19.284%,sz002825:-12.137%,sh603966:-11.637%,sh603599:-9.751%
+CELL738 2019-04-16 PRIOR_NONDEEP n=1 mean=-10.377% trades=sz002735:-10.377% (excluded from 733 plat pool)
+CELL738 2019-04-16 NONDEEP_ALLSCOPE n=2 mean=2.619% trades=sz002825:-0.230%,sh603966:+5.469% (728 CLASS728 scope=all); 2019-04-17 nondeep n=0
+-- day overall (728 DAY728) vs cells --
+DAY738 2019-04-16 n=7 n_neg=6 n_deep=5 deep/all=71.4% mean_all=-7.706% deep_mean=-11.836% deep_med=-11.359% cells_recompute_deep_mean=-11.836% assert OK
+DAY738 2019-04-17 n=7 n_neg=7 n_deep=7 deep/all=100.0% mean_all=-14.825% deep_mean=-14.825% deep_med=-15.139% cells_recompute_deep_mean=-14.825% assert OK
+DAY738 change_0416_to_0417 deep_mean -11.836%->-14.825% delta=-2.989pp mean_all delta=-7.119pp deep_breadth 5/7=71.4%->7/7=100.0%
+-- decomposition: within-day gap, across-day change, diff-in-diff --
+GAP738 within_day_0416 new-plat=+0.251pp within_day_0417 new-plat=-3.786pp swing=-4.036pp
+CHANGE738 across_day NEW -12.013%->-16.988% delta=-4.975pp PLAT -12.264%->-13.202% delta=-0.939pp
+DID738 diff_in_diff=-4.036pp (=new_change -4.975 - plat_day_shift -0.939); plat day shift explains 18.9% of new deepening, residual 81.1%
+COUNTERFACT738 if_0417_new_only_got_plat_day_shift expected=-12.952% actual=-16.988% excess=-4.036pp
+COUNTERFACT738 if_0417_new_equalled_0417_plat expected=-13.202% actual=-16.988% excess=-3.786pp; day_deep_mean_would_be=-13.202% vs actual -14.825%
+DAYMIX738 pooled_gap=-2.944pp new_reweighted_to_plat_daymix=-14.856% gap=-2.056pp simple_avg_day_gaps=-1.768pp (733: -2.056pp/-1.768pp)
+-- continuing stocks paired 04-16->04-17 (728 PAIRED728): pure day shift on same stock --
+PAIRED738 sh603086 PLAT -11.359%->-19.284% delta=-7.925pp
+PAIRED738 sh603599 PLAT -7.863%->-9.751% delta=-1.888pp
+PAIRED738 sh603801 NEW(platform4 frame both days) -12.013%->-19.243% delta=-7.230pp
+PAIRED738 plat_continuing_mean_delta=-4.906pp new_continuing_delta=-7.230pp deepest_0417=PLAT sh603086 -19.284% deeper_than_deepest_new sh603801 -19.243% by -0.041pp
+STEP738 728 STEPDECOMP 04-16->04-17 deep_mean change=-2.989pp contrib_continuing_deepening=-2.435pp contrib_inflow_magnitude=-1.979pp contrib_exit_composition=+1.425pp
+-- cost sensitivity (uniform shift, gaps invariant) --
+COST738 cost=0.25% new17_mean=-16.738% plat17_mean=-12.952% gap17=-3.786pp gap16=+0.251pp did=-4.036pp (invariant)
+COST738 cost=0.50% new17_mean=-16.988% plat17_mean=-13.202% gap17=-3.786pp gap16=+0.251pp did=-4.036pp (invariant)
+COST738 cost=1.00% new17_mean=-17.488% plat17_mean=-13.702% gap17=-3.786pp gap16=+0.251pp did=-4.036pp (invariant)
+FUNNEL738 frozen deep12=04-16 deep5(new1+plat3+prior_nondeep1)+04-17 deep7(new3+plat4); 2x2 cells n=1/3/3/4; 0 panel rerun
+TRIALS738 1 descriptive day-vs-new decomposition of 733/728 frozen cells, 0 new params fitted, 0 filters derived, no param scan
+NOTE738 single event; 04-16 new n=1 so gap16/DiD rest on one trade; 04-17 new are 2 new identities + sh603801 repeat (identity vs day confounded); adjacent-day holding overlap 9/10d (728), not independent; window-first-seen only, out-of-window history unverified; survivorship/delisted unverified. Descriptive only, no filter, no candidate, paper only.
+DONE738
