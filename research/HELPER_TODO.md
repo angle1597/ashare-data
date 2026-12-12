@@ -1601,8 +1601,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1246. SUMMARY补1237–1241：五项结论补入SUMMARY总表并核溯源，正式过线无明说无；交付 research/helper/1246_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 02:45 SUMMARY补1237-1241五项134→139行,102checks/0fails,正式过线0(1246_summary-add-1237-1241)。
 
 ### DS节（自续写 2026-12-13 02:45，1242–1246全交、无过线，按1242 cap权重错配/1243 common既有风险/1244 exitd近零续写1247–1251；不扫新参数、不做索引空转）
-1247. eps确定性槽位cap错配全期构成：1242池≤空槽日正贡献below0/30,全期det各槽cap离散与入选票贡献权重错配逐年,只描述不改规则；交付 research/helper/1247_*/（report.md+run.py+output.txt，按P2固定表）
-1248. crawl common publish/fetch_asset既有风险只读核对：1243两条最重WARN——publish重试不分403/429、fetch_asset忽略returncode覆盖旧资产,逐路径核对+最小修复设计,不改代码不dispatch；交付 research/helper/1248_*/（report.md+run.py+output.txt，按P2固定表）
-1249. 恐慌2024 exitd最差年构成：1244的2024 c_exit=-0.1929/exitd均值-0.0171正8/27,逐批构成与hold9对照,只描述不立过滤；交付 research/helper/1249_*/（report.md+run.py+output.txt，按P2固定表）
-1250. eps冷门2024大池簇构成：1245的2024池均值8.1933由3-4月大池簇(max64)拉高,大池日入选/集中度/贡献与小池日对照,只描述不立过滤；交付 research/helper/1250_*/（report.md+run.py+output.txt，按P2固定表）
-1251. SUMMARY补1242–1246：五项结论补入SUMMARY总表并核溯源，正式过线无明说无；交付 research/helper/1251_*/（report.md+run.py+output.txt，按P2固定表）
+1247. eps确定性槽位cap错配全期构成：1242池≤空槽日正贡献below0/30,全期det各槽cap离散与入选票贡献权重错配逐年,只描述不改规则；交付 research/helper/1247_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 02:55 全期错配是赢家系统性落小槽非槽更离散:cap加权-等权gap-0.0017 below2/30、赢家平均份额0.1196 below0/30、逐年gap六年全负,更正1242 below0/30为全部正贡献(池≤空槽below5/30),只描述无过线(1247_eps-det-slotcap-mismatch-fullperiod)。
+1248. crawl common publish/fetch_asset既有风险只读核对：1243两条最重WARN——publish重试不分403/429、fetch_asset忽略returncode覆盖旧资产,逐路径核对+最小修复设计,不改代码不dispatch；交付 research/helper/1248_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 02:55 publish/fetch_asset两WARN属实且更重:403下publish共5请求才停、fetch失败与资产不存在不可区分可经--clobber静默覆盖旧资产,最小修复草案已写未落地,checks=44/fails=0/WARN=7未dispatch(1248_crawl-common-publish-fetch-risk)。
+1249. 恐慌2024 exitd最差年构成：1244的2024 c_exit=-0.1929/exitd均值-0.0171正8/27,逐批构成与hold9对照,只描述不立过滤；交付 research/helper/1249_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 02:55 恐慌2024 exitd拖累高度集中:06-07批c_exit=-0.0997占全年0.5167、最差3批占0.9262,hold9部+0.5083仍盖住(c_net=+0.2446),只描述无过线(1249_panic-2024-exitd-worstyear)。
+1250. eps冷门2024大池簇构成：1245的2024池均值8.1933由3-4月大池簇(max64)拉高,大池日入选/集中度/贡献与小池日对照,只描述不立过滤；交付 research/helper/1250_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 02:55 eps2024大池簇:3-4月25门开日占0.2101贡献池和0.6667,raw>20的13日占池和0.6308却只占入选0.1024且norm贡献-0.4234对raw≤8组2.6271,只描述无过线(1250_epscold-2024-bigpool-cluster)。
+1251. SUMMARY补1242–1246：五项结论补入SUMMARY总表并核溯源，正式过线无明说无；交付 research/helper/1251_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 02:55 SUMMARY补1242-1246五项139→144行,92checks/0fails,正式过线0(1251_summary-add-1242-1246)。
+
+### DT节（自续写 2026-12-13 02:55，1247–1251全交、无过线，按1247赢家落小槽/1248覆盖旧资产/1249单批占半续写1252–1256；不扫新参数、不做索引空转）
+1252. eps det赢家落小槽机制构成：1247赢家平均份额0.1196 below0/30,hash序与槽cap序相关/入槽序号与收益关系逐年,只描述不改规则；交付 research/helper/1252_*/（report.md+run.py+output.txt，按P2固定表）
+1253. crawl common publish/fetch最小修复diff草案：1248设计落成common.py diff草案+本地模拟(403/429立即停、fetch失败不覆盖),不改代码路径不dispatch；交付 research/helper/1253_*/（report.md+run.py+output.txt，按P2固定表）
+1254. 恐慌2024-06-07批构成：1249占全年exit拖累0.5167批次逐笔触发/持有/离场三段与2024其余批对照,只描述不立过滤；交付 research/helper/1254_*/（report.md+run.py+output.txt，按P2固定表）
+1255. eps冷门2024 raw>20十三日入选构成：1250大池日入选票贡献/集中度与raw≤8组逐笔对照,只描述不立过滤；交付 research/helper/1255_*/（report.md+run.py+output.txt，按P2固定表）
+1256. SUMMARY补1247–1251：五项结论补入SUMMARY总表并核溯源，正式过线无明说无；交付 research/helper/1256_*/（report.md+run.py+output.txt，按P2固定表）
