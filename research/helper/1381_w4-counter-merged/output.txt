@@ -1,0 +1,29 @@
+PASS A1_pending_at_50: count=50 state=PENDING_JUDGE
+PASS A1_retire_trade_layer_no_reversal: net_mean=0.0 verdict=RETIRED trade_contrib=0.03(只描述)
+PASS A2_maintain: n=50 net_mean=0.02 weekly_t=42.4264
+PASS A3_gray_auto_finalized_by_next_batch: state=PENDING_JUDGE count=100
+PASS A3_maintain_at_100: n=100 net_mean=0.01375 weekly_t=9.5651
+PASS A4_downgrade_at_100: net_mean=0.0075 verdict=DOWNGRADED_ARCHIVE
+PASS A5_high_mean_low_t_gray: net_mean=0.015 weekly_t=1.0 verdict=GRAY_EXTEND
+PASS A6_before_f0_49: count=49
+PASS A6_f0_counted: n=50 f0_n=1
+PASS A7_correction_rollback: effective_rollback count=49 state=COUNTING_50 count=49 state=COUNTING_50
+PASS A7_refill_to_50: count=50 state=PENDING_JUDGE
+PASS A7_post_terminal_note_only: note_only_no_reversal verdict=RETIRED notes=['seq53 correction_after_terminal:e402:isST_correction']
+PASS A8_whole_day_batch_53: count=53 (48+整批5)
+PASS A8_overshoot_correction_still_pending: effective_still_pending count=52 state=PENDING_JUDGE n_judge=52 verdict=RETIRED
+PASS A9_ineligible_rejected: count=1 rejected=[('e505', 'out_of_band_or_no_open'), ('e506', 'proxy_dryrun_never_counts'), ('dup2', 'duplicate_code_same_day'), ('und1', 'exit_undecided_pending')]
+PASS A9_undecided_resolved_counts: counted count=2 state=COUNTING_50 count=2
+PASS A10_same_rule_no_reset: same_fingerprint_no_reset count=30
+PASS A10_rule_change_reset: reset epoch=2 count=0 archived=1 archives=[{'epoch': 1, 'rule': 'band[0.96,0.97]|rp60<=0.5|hold1|cost0.005|50/0.005/0.01/t>2|event-layer|f0-in|gray100|judge-immediate-1375', 'count': 30, 'state': 'COUNTING_50', 'verdict': None, 'reason': 'synthetic'}]
+PASS A11_single_week_t_undefined_gray: net_mean=0.02 weekly_t=None verdict=GRAY_EXTEND
+PASS A12_correction_during_gray: effective_gray_pool count=59 state=GRAY_EXTEND_100 n_judge=100 verdict=DOWNGRADED_ARCHIVE
+PASS B1_equivalence_no_correction_50: immediate={'checkpoint': 50, 'n_judge': 50, 'net_mean': 0.02, 'weekly_t': 6.0, 'n_weeks': 10, 'f0_n': 0, 'verdict': 'MAINTAIN', 'trade_contrib_mean_descriptive_only': 0.0} pending={'checkpoint': 50, 'n_judge': 50, 'net_mean': 0.02, 'weekly_t': 6.0, 'n_weeks': 10, 'f0_n': 0, 'verdict': 'MAINTAIN', 'trade_contrib_mean_descriptive_only': 0.0}
+PASS B2_next_event_forces_finalize_terminal: verdict=RETIRED next_accepted=0 correction=note_only_no_reversal
+PASS B3_next_event_forces_finalize_gray: snap50={'checkpoint': 50, 'n_judge': 50, 'net_mean': 0.0075, 'weekly_t': 45.0, 'n_weeks': 10, 'f0_n': 0, 'verdict': 'GRAY_EXTEND', 'trade_contrib_mean_descriptive_only': 0.0} pool=55 state=GRAY_EXTEND_100
+PASS B4_post_finalize_note_only: note_only_no_reversal snap={'checkpoint': 50, 'n_judge': 50, 'net_mean': 0.02, 'weekly_t': 6.0, 'n_weeks': 10, 'f0_n': 0, 'verdict': 'MAINTAIN', 'trade_contrib_mean_descriptive_only': 0.0}
+PASS B5_gray_correction_below50_fill100: effective_gray_pool count=49 state=GRAY_EXTEND_100 mid_ok=True n=100 net_mean=0.007505 verdict=DOWNGRADED_ARCHIVE
+PASS B6_equivalence_at_100: immediate={'checkpoint': 100, 'n_judge': 100, 'net_mean': 0.01375, 'weekly_t': 6.3464, 'n_weeks': 20, 'f0_n': 0, 'verdict': 'MAINTAIN', 'trade_contrib_mean_descriptive_only': 0.0} pending={'checkpoint': 100, 'n_judge': 100, 'net_mean': 0.01375, 'weekly_t': 6.3464, 'n_weeks': 20, 'f0_n': 0, 'verdict': 'MAINTAIN', 'trade_contrib_mean_descriptive_only': 0.0}
+PASS B7_resolve_forces_finalize: out=note_only_terminal verdict=RETIRED count=50
+PASS B8_rule_change_forces_finalize_then_reset: reset epoch=2 count=0 archived=1 archives=[{'epoch': 1, 'rule': 'band[0.96,0.97]|rp60<=0.5|hold1|cost0.005|50/0.005/0.01/t>2|event-layer|f0-in|gray100|judge-immediate-1375', 'count': 50, 'state': 'RETIRED', 'verdict': 'RETIRED', 'reason': 'synthetic'}]
+SUMMARY 28/28 PASS (1372计数器+1375当刻判定合并回归，合成非回测；真实计数仍0/50，未核实项见report)
