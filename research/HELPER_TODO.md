@@ -663,11 +663,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 529. 冷门池T+1卖出日跌停卖不出占比与顺延后损失。交付 research/helper/529_cold_limitdown_exit/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:17 卖出日封跌停篮子率0.5556%、顺延均1.31日、终值拖累中位-0.0558，小概率小拖累不改定级（529_cold_limitdown_exit）。
 530. 冷门池换手率分位阈值邻域：10/15/20/25/30分位全列，不选最优，附折扣。交付 research/helper/530_cold_pctile_nbhd/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:17 换手分位10–30全邻域终值0.7801–1.0313救不回冷门定义，amt20同五档A20仍最高但邻域非单调，维持amt20≤0.2不改阈值（530_cold_pctile_nbhd）。
 531. 冷门池与市值分层：小/中/大市值三档终值与周t。交付 research/helper/531_cold_size_tiers/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:17 冷门本质小市值池（候选88.98%最小三分位、小档终值2.5099）但对基线周t=1.82不显著无滚动OOS，不过线不改定稿（531_cold_size_tiers）。
-532. 冷门池与上市年限：上市不足1年、1–3年、3年以上分档。交付 research/helper/532_cold_listing_age/（report.md含P2固定表+run.py+output.txt）。
-533. 冷门池与前期涨幅：近20/60日涨跌幅分档，找收益来源。交付 research/helper/533_cold_prior_return/（report.md含P2固定表+run.py+output.txt）。
-534. 冷门池信号拥挤度：同日信号数多/少时收益差异，大盘急跌日表现。交付 research/helper/534_cold_signal_count/（report.md含P2固定表+run.py+output.txt）。
-535. 冷门池等权vs波动率倒数加权终值与回撤。交付 research/helper/535_cold_weighting/（report.md含P2固定表+run.py+output.txt）。
-536. 冷门池多空对照：最热门（高换手）组同口径结果，验证冷热单调性。交付 research/helper/536_cold_hot_mirror/（report.md含P2固定表+run.py+output.txt）。
+532. 冷门池与上市年限：上市不足1年、1–3年、3年以上分档。交付 research/helper/532_cold_listing_age/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:21 冷门本质老票池（≥3年占84.48%、终值1.9196与基线不可区分；<1年0.9303毒档），三档vs等权周t全不显著不过线（532_cold_listing_age）。
+533. 冷门池与前期涨幅：近20/60日涨跌幅分档，找收益来源。交付 research/helper/533_cold_prior_return/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:21 收益不随前期涨幅单调（Spearman≈0），12档终值全低于基线1.9264、Holm校正全不显著，不加过滤不过线（533_cold_prior_return）。
+534. 冷门池信号拥挤度：同日信号数多/少时收益差异，大盘急跌日表现。交付 research/helper/534_cold_signal_count/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:21 拥挤非单调（21+档事件净均值-2.9566%但仅28天）、急跌单笔强但周t≤1.92，任一子集跑输全集不可交易化（534_cold_signal_count）。
+535. 冷门池等权vs波动率倒数加权终值与回撤。交付 research/helper/535_cold_weighting/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:21 波动率倒数加权证伪：终值1.8350<等权1.9264、仅1/30种子胜、回撤更深，维持等权（535_cold_weighting）。
+536. 冷门池多空对照：最热门（高换手）组同口径结果，验证冷热单调性。交付 research/helper/536_cold_hot_mirror/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:21 成交额冷热严格单调（1.9264>1.3174>0.9873>0.2521>0.2403、ρ=-1），换手倒U非单调，两热门镜像双崩无过线（536_cold_hot_mirror）。
 537. 冷门池十分位单调性：换手率十分位逐档10日收益与t值。交付 research/helper/537_cold_decile/（report.md含P2固定表+run.py+output.txt）。
 538. 冷门池样本外压力：2018–2020若数据可得则补测，否则说明缺失，给明确结论。交付 research/helper/538_cold_pre2021/（report.md含P2固定表+run.py+output.txt）。
 539. 退市票处理审计：冷门池内退市/长期停牌票的估值口径与对结果影响。交付 research/helper/539_cold_delisting_audit/（report.md含P2固定表+run.py+output.txt）。
