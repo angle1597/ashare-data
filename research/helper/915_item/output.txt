@@ -1,0 +1,29 @@
+PANEL915 cache_full5_v2.npz T=1500 2020-09-28..2026-12-08 tail=['2026-12-02', '2026-12-03', '2026-12-04', '2026-12-07', '2026-12-08'] keys=['C', 'H', 'L', 'O', 'V', 'days', 'syms']
+PANEL915 bs_aligned_v2.npz T=1500 2020-09-28..2026-12-08 tail=['2026-12-02', '2026-12-03', '2026-12-04', '2026-12-07', '2026-12-08'] keys=['amt', 'close_bs', 'days', 'isST', 'syms']
+FILE915 bytes=87988796 sha256=a248d3793764ea10b564ad09bda83da7833f4885aed96b09c1dbb7b95c000a69 manifest_match=True summary_match=True total_rows=2313238
+fields: ['date', 'code', 'symbol', 'open', 'high', 'low', 'close', 'volume', 'amount', 'prev_close', 'isST', 'turnover', 'source']
+DAY915 2026-12-07 n=3193 close_nonempty=3193 volume_nonempty=3192 amount_nonempty=3192 isST_nonempty=3193 turnover_nonempty=3192 prev_close_nonempty=3193 sources={'local_v2_cache': 3193}
+DAY915 2026-12-08 n=3192 close_nonempty=3192 volume_nonempty=3191 amount_nonempty=3191 isST_nonempty=3192 turnover_nonempty=3191 prev_close_nonempty=3192 sources={'local_v2_cache': 3192}
+DAY915 2026-12-09 n=3192 close_nonempty=3192 volume_nonempty=3192 amount_nonempty=0 isST_nonempty=0 turnover_nonempty=0 prev_close_nonempty=3192 sources={'sina_kline': 3192}
+DAY915 2026-12-10 n=3192 close_nonempty=3192 volume_nonempty=3192 amount_nonempty=0 isST_nonempty=0 turnover_nonempty=0 prev_close_nonempty=3192 sources={'sina_kline': 3192}
+DAY915 2026-12-11 n=3191 close_nonempty=3191 volume_nonempty=3191 amount_nonempty=0 isST_nonempty=0 turnover_nonempty=0 prev_close_nonempty=3191 sources={'sina_kline': 3191}
+LANDED915 complete_12-10/11=False
+conclusion915: not landed (Sina fill amount/isST/turnover blank) -> no true rerun, spot-check 906-910 anchors, trials=0
+--- spot-check 906 exit=0 lines=110
+--- spot-check 907 exit=0 lines=126
+--- spot-check 908 exit=0 lines=7554
+--- spot-check 909 exit=0 lines=58
+ANCHOR915 item=906 pattern=^CORR monthly_2021-01\.\.2026-11 n=(\d+) pearson=([-\d.]+) found=[('71', '0.0139')]
+CHECK915 906 71mo pearson=0.0139 PASS
+ANCHOR915 item=907 pattern=^DIST conv_all_cash_segs (\{.*\}) found=['{"n": 53, "mean": 0.2019, "median": 0.1786, "p5": 0.0498, "p10": 0.0657, "p25": 0.1051, "p75": 0.278, "p90": 0.3844, "p95": 0.4298, "min": 0.0253, "max": 0.5733}']
+CHECK915 907 dist={'n': 53, 'mean': 0.2019, 'median': 0.1786, 'p5': 0.0498, 'p10': 0.0657, 'p25': 0.1051, 'p75': 0.278, 'p90': 0.3844, 'p95': 0.4298, 'min': 0.0253, 'max': 0.5733}
+CHECK915 907 53segs median=0.1786 min=0.0253 PASS
+ANCHOR915 item=908 pattern=^POOL908 gate_open_days=(\d+) pool_pos_days=(\d+) found=[('817', '738')]
+ANCHOR915 item=908 pattern=^NARROW908 all narrow_days=(\d+) found=['302']
+CHECK915 908 pool_le4=302/738 PASS
+ANCHOR915 item=909 pattern=kge4_flip_days=(\d+) expect904=8 found=['8']
+ANCHOR915 item=909 pattern=^SUM909 days=(\d+).*total_candidates=(\d+) found=[('8', '49')]
+CHECK915 909 kge4_flip=8days 49candidates PASS
+CHECK915 910 conclusion_recheck landed=False (910: not landed -> no rerun) match=True PASS
+TRIALS915 trials=0 no param search, no rule change, paper only, no orders
+DONE915
