@@ -1642,5 +1642,12 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1279. 冷门池 与大盘涨跌(沪深300 20日)条件分段。交付 research/helper/1279_*/ 含report.md(固定表头)、run.py、output.txt。 ✅ 2026-12-13 03:57 沪深300本地缺失用等权20日代理降级,高段贡献0.8273但非单调且与门纠缠,真指数未核实无过线(1279_cold-hs300-regime)。
 1280. 冷门池 连续亏损后停手规则有效性。交付 research/helper/1280_*/ 含report.md(固定表头)、run.py、output.txt。 ✅ 2026-12-13 03:57 连亏5笔停10日终值2.4721名义过2但p10<2回撤更深配对周差t0.63,回撤停手1.8761,不选参无过线(1280_cold-loss-streak-stop)。
 1281. 冷门池 行业集中度上限(单行业≤30%)影响。交付 research/helper/1281_*/ 含report.md(固定表头)、run.py、output.txt。 ✅ 2026-12-13 03:57 行业映射覆盖仅0.3496<90%降级,≤30%上限基本不绑定(30种子仅跳过3候选),2.0893为重排噪声无过线(1281_cold-industry-cap)。
-1282. 1254/1255/1252 描述性发现合并为可检验假设清单,每条给预注册检验。交付 research/helper/1282_*/ 含report.md(固定表头)、run.py、output.txt。
-1283. 全部已完成项 trials总数登记与多重检验校正(Bonferroni/BH)汇总。交付 research/helper/1283_*/ 含report.md(固定表头)、run.py、output.txt。
+1282. 1254/1255/1252 描述性发现合并为可检验假设清单,每条给预注册检验。交付 research/helper/1282_*/ 含report.md(固定表头)、run.py、output.txt。 ✅ 2026-12-13 04:01 1252/1254/1255拆12条预注册假设,既有数据可确认0条,全部等2026-12-14起新样本一次判定,Holm校正,无过线(1282_hypotheses-prereg-list)。
+1283. 全部已完成项 trials总数登记与多重检验校正(Bonferroni/BH)汇总。交付 research/helper/1283_*/ 含report.md(固定表头)、run.py、output.txt。 ✅ 2026-12-13 04:01 本批1262-1281 trials合计58格,1272的p值Bonferroni/BH校正后0显著,全历史总数未核实不编,无过线(1283_trials-registry-correction)。
+
+### DV节（自续写 2026-12-13 04:01，Hark续派1262–1283全交、无过线，按1280停手名义过2未做安慰剂/1274过滤配对t弱/1283校正后0显著续写1284–1288；不扫新参数、不做索引空转）
+1284. SUMMARY合并1262–1283：22项结论补入SUMMARY总表并核溯源，正式过线无明说无；交付 research/helper/1284_*/（report.md+run.py+output.txt，按P2固定表）。
+1285. 冷门连亏停手安慰剂格：1280(a)同停手天数随机停手/随机触发对照，判增益是否路径分叉噪声，只描述不改冻结；交付 research/helper/1285_*/（report.md+run.py+output.txt，按P2固定表）。
+1286. 冷门亏损过滤安慰剂格：1274 np过滤同剔除比例随机剔除对照，判过滤增益是否随机剔除噪声，只描述不改冻结；交付 research/helper/1286_*/（report.md+run.py+output.txt，按P2固定表）。
+1287. 冷门小市值×amt20中层交叉构成：1264小市值层与1263中层重叠笔数/贡献构成，只描述不立双过滤；交付 research/helper/1287_*/（report.md+run.py+output.txt，按P2固定表）。
+1288. eps两腿与冷门单腿近12月对照：1216唯一纸面线eps两腿 vs 冷门单腿2025-12..2026-11逐月因子对照，只描述不升级单腿；交付 research/helper/1288_*/（report.md+run.py+output.txt，按P2固定表）。
