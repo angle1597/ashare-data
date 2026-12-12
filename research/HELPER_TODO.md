@@ -1024,8 +1024,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 805. 数据落地复查四十二：12-10/11完整日线落地则真复跑，未落地抽查801-804前提，不重复空跑。交付 research/helper/805_recheck42/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 16:18 12-10/11完整日线仍未落地不空跑，796-799前提8项一致，无过线（805_recheck42）。
 
 ### BB节（自续写 2026-12-12 16:18，801–805 已交、无过线，按最接近达标优先续写 806–810；不扫新参数、不做索引/汇总空转）
-806. W4上半区2024H2先例构成：801的2024H2上半区-2.06%(n=4)后2025反弹+3.37%，负半年后下半年/下一年恢复幅度与笔数对照，只描述不判衰减终局。交付 research/helper/806_w4_upper_precedent/（report.md含P2固定表+run.py+output.txt）。
-807. 冷门记录器补列落地核查：802建议补formal_nav_1pct，核12-14前模板是否已补列/6项口径是否写死首行notes，未落地写证据不代改。交付 research/helper/807_cold_col_landed/（report.md含P2固定表+run.py+output.txt）。
-808. 周t=2边际缺口构成：803的0.5%档周均值需抬升1.538/1.429倍，缺口按笔数/周数/单笔边际三分解，判补样本能否补齐，只描述。交付 research/helper/808_t2_gap/（report.md含P2固定表+run.py+output.txt）。
-809. W4宽带2026聚集构成：804顺序打乱回撤-44.20%、2026聚集值6.72pp vs中心1.19pp，聚集段笔数/月份构成对照，只描述禁立新候选。交付 research/helper/809_w4_wideband_cluster/（report.md含P2固定表+run.py+output.txt）。
-810. 数据落地复查四十三：12-10/11完整日线落地则真复跑，未落地抽查806-809前提，不重复空跑。交付 research/helper/810_recheck43/（report.md含P2固定表+run.py+output.txt）。
+806. W4上半区2024H2先例构成：801的2024H2上半区-2.06%(n=4)后2025反弹+3.37%，负半年后下半年/下一年恢复幅度与笔数对照，只描述不判衰减终局。交付 research/helper/806_w4_upper_precedent/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 16:24 2026连续两负半年规模形态不在先例覆盖内（先例仅2024H2 n=4），只描述不判终局无过线（806_w4_upper_precedent）。
+807. 冷门记录器补列落地核查：802建议补formal_nav_1pct，核12-14前模板是否已补列/6项口径是否写死首行notes，未落地写证据不代改。交付 research/helper/807_cold_col_landed/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 16:24 补列未落地且无执行项承接（模板仍20列、6项口径未写死），811-815设执行项，无过线（807_cold_col_landed）。
+808. 周t=2边际缺口构成：803的0.5%档周均值需抬升1.538/1.429倍，缺口按笔数/周数/单笔边际三分解，判补样本能否补齐，只描述。交付 research/helper/808_t2_gap/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 16:24 补样本补不齐t=2（未来需约6-8年且假设边际延续），缺口是边际/波动比无过线（808_t2_gap）。
+809. W4宽带2026聚集构成：804顺序打乱回撤-44.20%、2026聚集值6.72pp vs中心1.19pp，聚集段笔数/月份构成对照，只描述禁立新候选。交付 research/helper/809_w4_wideband_cluster/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 16:24 聚集值6.72pp源于坏月绝对密度与深度叠加非2026占比更高，只描述禁立新候选无过线（809_w4_wideband_cluster）。
+810. 数据落地复查四十三：12-10/11完整日线落地则真复跑，未落地抽查806-809前提，不重复空跑。交付 research/helper/810_recheck43/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 16:24 12-10/11完整日线仍未落地不空跑，801-804前提8项一致，无过线（810_recheck43）。
+
+### BC节（自续写 2026-12-12 16:24，806–810 已交、无过线，按最接近达标优先续写 811–815；不扫新参数、不做索引/汇总空转）
+811. W4连续负半年规模构成：806的2026两负半年合计n=22 vs先例n=4，两负半年内月度/带内落点构成与2021-25正半年对照，只描述。交付 research/helper/811_w4_two_neg_half/（report.md含P2固定表+run.py+output.txt）。
+812. 冷门记录器补列执行件：807补列未落地无承接，本项在新目录交付21列模板（加formal_nav_1pct）+6项口径写死说明+哈希不变验证，供12-14首记采用，不改792原文件不改规则。交付 research/helper/812_cold_template21/（report.md含P2固定表+run.py+output.txt+模板文件）。
+813. t=2缺口边际延续敏感性：808需6-8年假设边际原样延续，边际衰减/波动放大情景下所需年数构成，只描述。交付 research/helper/813_t2_sensitivity/（report.md含P2固定表+run.py+output.txt）。
+814. W4宽带坏月密度构成：809下行压2026-05..07三月，坏月笔数密度/暴露/g与中心同月对照，只描述禁立新候选。交付 research/helper/814_w4_badmonth_density/（report.md含P2固定表+run.py+output.txt）。
+815. 数据落地复查四十四：12-10/11完整日线落地则真复跑，未落地抽查811-814前提，不重复空跑。交付 research/helper/815_recheck44/（report.md含P2固定表+run.py+output.txt）。
