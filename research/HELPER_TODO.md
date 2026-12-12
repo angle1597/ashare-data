@@ -612,11 +612,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 489. 信号衰减曲线：信号日后T+1到T+20逐日累计超额，找最优持有期并检查是否前视。交付 research/helper/489_signal_decay/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:16 冷门超额累积至h=20边界+0.0170（20日外未测）、W4 h=1..2见顶后回吐至-0.0107，前视无迹象、40格Bonferroni不过线不改规则（489_signal_decay）。
 490. T+1开盘买入与收盘买入差：同信号用次日开盘/次日收盘/次日VWAP三种成交价，量化执行假设敏感度。交付 research/helper/490_entry_price_variants/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:16 冷门开盘/VWAP代理终值1.7117/1.7428逊收盘1.9149，W4收益全在开盘低开价（同池开盘1.9836 vs收盘0.4972），VWAP为代理未核实（490_entry_price_variants）。
 491. 数据泄漏审计：逐项策略脚本检查是否使用未来财报日/复权因子/行业分类，列出疑点与修复。交付 research/helper/491_leak_audit/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:16 386个run.py无未标注未来函数泄漏，泄漏面在Cf水平量/行业快照映射/同日门时点口径，无过线（491_leak_audit）。
-492. 复权口径一致性：前复权/后复权/不复权对收益与涨跌停判定的影响，核对除权日误判。交付 research/helper/492_adjust_check/（report.md含P2固定表+run.py+output.txt）。
-493. 报告数字复跑抽检：随机抽10份已✅报告，重跑run.py对比output.txt与report.md表头数字，不一致列清单。交付 research/helper/493_rerun_audit/（report.md含P2固定表+run.py+output.txt）。
-494. 正式过线清单总复核：汇总所有项，按扣0.5%终值中位≥2倍＋两段赚＋滚动样本外成立严格筛，给出唯一清单与反例。交付 research/helper/494_final_gate/（report.md含P2固定表+run.py+output.txt）。
-495. 纸面跟踪周报模板：把已定稿规则的纸面候选、到期、收益按周汇总模板，固定字段，不含买入指令。交付 research/helper/495_paper_weekly/（report.md含P2固定表+run.py+output.txt）。
-496. 未覆盖新方向提案：帮手自提3个此前未试且可用现有数据验证的方向，写清假设、验证方式、证伪条件，并各做最小验证。交付 research/helper/496_new_directions/（report.md含P2固定表+run.py+output.txt）。
+492. 复权口径一致性：前复权/后复权/不复权对收益与涨跌停判定的影响，核对除权日误判。交付 research/helper/492_adjust_check/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:31 前/后复权收益与封板判定恒等（差异0格），不复权1035个送转除权日100%误判大跌、等权终值少记9.30%（1.2135 vs基线1.3380），现金除息为三口径共同盲区逐日识别未核实（492_adjust_check）。
+493. 报告数字复跑抽检：随机抽10份已✅报告，重跑run.py对比output.txt与report.md表头数字，不一致列清单。交付 research/helper/493_rerun_audit/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:31 固定种子抽10份全部跑通，9份实质一致、1份真不一致（171的run.py不产生其output.txt的PAT存在性行），表头691个数字token缺失51个已列清单归类（493_rerun_audit）。
+494. 正式过线清单总复核：汇总所有项，按扣0.5%终值中位≥2倍＋两段赚＋滚动样本外成立严格筛，给出唯一清单与反例。交付 research/helper/494_final_gate/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:31 正式过线=0（480项已✅独立复算：线1通过49、线2通过3、线3滚动OOS通过0），最近反例401死在滚动伪OOS（494_final_gate）。
+495. 纸面跟踪周报模板：把已定稿规则的纸面候选、到期、收益按周汇总模板，固定字段，不含买入指令。交付 research/helper/495_paper_weekly/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:31 纸面周报模板定版（7段84字段对齐469/442，示例W50周W4到期2笔净均值-13.48%、冷门4行未到期未核实，纸面only无买入指令）（495_paper_weekly）。
+496. 未覆盖新方向提案：帮手自提3个此前未试且可用现有数据验证的方向，写清假设、验证方式、证伪条件，并各做最小验证。交付 research/helper/496_new_directions/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:31 3个未试方向各一格全判死（隔夜-日内0.7173/下行半方差0.8402/量价吸收0.5954，0.5%成本两段皆亏），无过线（496_new_directions）。
 
 ### H 节（Hark 2026-12-12 08:05 续派，497–521）
 497. 冷门池逐年与分段再拆：干净口径62按年、按半年、按牛熊拆终值与周t，找收益是否只来自2024–25。交付 research/helper/497_cold_yearly/（report.md含P2固定表+run.py+output.txt）。
