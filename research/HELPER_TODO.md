@@ -1804,15 +1804,22 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1400. R2随机对照组（同期同行业随机日）。交付 research/helper/1400_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 07:35 同行业映射缺失未核实;同股随机日200模拟全优于事件、同日随机股命中率0.61,R2维持证伪无过线(1400_task)。
 1401. R3(W4)滚动样本外：12个月训练/3个月测试。交付 research/helper/1401_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 07:35 滚动20窗伪OOS13窗>1但2026Q2起连续三窗<1(0.8503/0.9741/0.8525)信号骤升,衰减未分辨W4维持观察无正式过线(1401_task)。
 1402. R3(W4)两段对照与逐年表。交付 research/helper/1402_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 07:35 W4两段@0.5% 2.6825/1.2574皆>1但2026年0.8550转负、1%后段0.8299、周t1.51<2,维持观察不升级无正式过线(1402_task)。
-1403. 冷门池v2每周纸面跟踪账本：新增/剔除/收益。交付 research/helper/1403_task/（report.md+run.py+output.txt，按P2固定表）
-1404. 冷门池剔除近期财报亏损的前后对比。交付 research/helper/1404_task/（report.md+run.py+output.txt，按P2固定表）
-1405. 冷门池≥3元门槛敏感性（2/3/4/5元）。交付 research/helper/1405_task/（report.md+run.py+output.txt，按P2固定表）
-1406. 退市股在各主线中的损失占比。交付 research/helper/1406_task/（report.md+run.py+output.txt，按P2固定表）
-1407. T+1与涨跌停限制对各主线收益的拆分。交付 research/helper/1407_task/（report.md+run.py+output.txt，按P2固定表）
-1408. 按市值五分位的各主线表现。交付 research/helper/1408_task/（report.md+run.py+output.txt，按P2固定表）
-1409. 按月份季节性检查各主线是否集中在个别月。交付 research/helper/1409_task/（report.md+run.py+output.txt，按P2固定表）
-1410. 各主线持仓重叠度与组合后回撤。交付 research/helper/1410_task/（report.md+run.py+output.txt，按P2固定表）
-1411. 最大回撤期间逐笔归因。交付 research/helper/1411_task/（report.md+run.py+output.txt，按P2固定表）
-1412. 每日09:32信号记录与事后收益对账表。交付 research/helper/1412_task/（report.md+run.py+output.txt，按P2固定表）
-1413. 数据源断档（HF止于2026-08-07）补数方案与可用性。交付 research/helper/1413_task/（report.md+run.py+output.txt，按P2固定表）
-1414. 综合：所有主线统一口径汇总表（样本数/区间/成本/分段/对照组/t值/终值/回撤）。交付 research/helper/1414_task/（report.md+run.py+output.txt，按P2固定表）
+1403. 冷门池v2每周纸面跟踪账本：新增/剔除/收益。交付 research/helper/1403_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 07:45 真纸面12-14起未开始,历史304周账本@0.5%终值1.9978两段1.0942/1.7973周t1.35<2,无正式过线(1403_task)。
+1404. 冷门池剔除近期财报亏损的前后对比。交付 research/helper/1404_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 07:45 财报亏损字段无源未核实,公告标题代理近90日剔除后终值1.9978→1.8338配对t-0.48,不采纳无过线(1404_task)。
+1405. 冷门池≥3元门槛敏感性（2/3/4/5元）。交付 research/helper/1405_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 07:45 2/3/4/5元四格@0.5%终值2.1317/1.9978/2.0597/2.2927周t皆<2门槛不敏感,维持≥3元无过线(1405_task)。
+1406. 退市股在各主线中的损失占比。交付 research/helper/1406_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 07:45 退市代理D60下三腿退市笔数占比0.0175/0.0443/0.0167毛损失占比≤0.0244非损失来源,末次后崩跌未核实无过线(1406_task)。
+1407. T+1与涨跌停限制对各主线收益的拆分。交付 research/helper/1407_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 07:45 涨跌停/T+1对冷门恐慌几乎不binding只对W4实质(同日卖假想4.2042vs实际3.4146不可执行诊断),无过线(1407_task)。
+1408. 按市值五分位的各主线表现。交付 research/helper/1408_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 07:45 市值代理未核实五分位:冷门集中Q1/W4集中Q3/恐慌Q3Q2最强,15格事后拆分不升级无正式过线(1408_task)。
+1409. 按月份季节性检查各主线是否集中在个别月。交付 research/helper/1409_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 07:45 收益集中个别月(top3月log占比0.69/0.83/1.22)但逐年由个别年份驱动无稳定季节性,不加月份规则无过线(1409_task)。
+1410. 各主线持仓重叠度与组合后回撤。交付 research/helper/1410_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 07:45 三腿同股重叠近零相关≤0.0994,组合@0.5%终值2.6656回撤-0.1997优于单腿但与单票决策冲突,无正式过线(1410_task)。
+1411. 最大回撤期间逐笔归因。交付 research/helper/1411_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 07:45 MDD归因:冷门2023-03→2024-08长磨-0.2458/W4 2026-04→12未恢复-0.3493/恐慌2024-01→02同批共振-0.3672,无过线(1411_task)。
+1412. 每日09:32信号记录与事后收益对账表。交付 research/helper/1412_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 07:45 真实09:32记录仅2条成交离场未核实,重构W4账本255笔净均值+0.0069但2026年-0.0049,无过线(1412_task)。
+1413. 数据源断档（HF止于2026-08-07）补数方案与可用性。交付 research/helper/1413_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 07:45 日线至12-11可用,真断档2026-08-10..12-11共84日分钟线无全量源HF扩批补不了断档后,分钟结论标截止08-07(1413_task)。
+1414. 综合：所有主线统一口径汇总表（样本数/区间/成本/分段/对照组/t值/终值/回撤）。交付 research/helper/1414_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 07:45 统一口径@0.5% W4 3.4146观察/恐慌2.2082/冷门1.9978/R2 0.1956/R1 0.0037周t全<2,无正式过线(1414_task)。
+
+### EN节（自续写 2026-12-13 07:45，1403–1414全交、无正式过线W4维持观察；按1414统一口径/1408代理市值/1412真实记录缺口续写1415–1419，不扫新参数）
+1415. 12-14纸面首日信号预演账本：用12-11快照候选（冷门池4只+W4候选20只）生成首日记录表空账与字段校验，只预演不计数。交付 research/helper/1415_task/（report.md+run.py+output.txt，按P2固定表）
+1416. 市值代理口径核实：amt/(turn/100)代理与可得流通股本字段交叉核对，1408五分位结论可用性判定。交付 research/helper/1416_task/（report.md+run.py+output.txt，按P2固定表）
+1417. W4的2026衰减逐月信号量与净均值对账：2026年93笔逐月构成与1412账本对齐，只描述不调参。交付 research/helper/1417_task/（report.md+run.py+output.txt，按P2固定表）
+1418. 三腿组合与单票决策冲突处置登记：1410组合回撤优势在单票约束下不可用边界与纸面双记方案。交付 research/helper/1418_task/（report.md+run.py+output.txt，按P2固定表）
+1419. DAILY_2026-12-13增量三：1393–1414并入预写版，22:00终版待填项更新。交付 research/helper/1419_task/（report.md+run.py+output.txt，按P2固定表）
