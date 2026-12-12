@@ -1,0 +1,12 @@
+REGISTER1369 funnel: candidates21 -> rows=21 eps=1 W4=20 last_isST_1=2 last_isST_0=19 pending=21 blank_backfill=21 unique_codes=21
+REGISTER1369 suspects_last_isST_1=sh600818,sh603825 eps=sz001234
+CASE1369 合成例A_证实ST backfill='1' trigger=是 expect=是 ok=True disp=证实ST:台账追加correction行(不改原行),候选计数修正,已成事件则从事件层主计数剔除并顺延补满,判别线不变
+CASE1369 合成例B_证实非ST backfill='0' trigger=否 expect=否 ok=True disp=证实非ST:清除嫌疑标记,计数不变
+CASE1369 合成例C_未补数 backfill='' trigger=待定 expect=待定 ok=True disp=未补数:保持标记,占位日不计数,不提前剔除
+CASE1369 合成例D_非法值2 trigger=拒绝 ok=True
+CASE1369 checks=4/4
+SCENARIO1369 confirmed_ST=0 W4_candidates=20
+SCENARIO1369 confirmed_ST=1 W4_candidates=19
+SCENARIO1369 confirmed_ST=2 W4_candidates=18
+NOTE1369 登记表非回测:0新参数/0搜索/0成交,补数值全空待填,真实isST(2026-12-09..11)未核实,不提前剔除任何候选
+WROTE register.csv rows=21 fields=代码/候选层/最近isST/补数值/补数来源/补数时间/correction触发/处置
