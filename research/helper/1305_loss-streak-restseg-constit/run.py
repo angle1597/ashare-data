@@ -1,0 +1,518 @@
+#!/usr/bin/env python3
+"""1305 Rest-segment constitution of loss-streak-stop gain (paper only).
+Question: in 1305, rest (=total-stop-post10 log-ratio days outside stop and
+post10 windows) covariance share Cov(rest,total)/Var(total) was 0.5103 (F1285)
+and 0.6082 (F1295) -- the largest share. What time periods constitute rest,
+and where does real rest (+0.0703 median) and its per-period pieces sit in
+the same placebo families? Descriptive only: no new family/parameter, no
+selection, no freeze change. Reuses 1305 verbatim engines/families/seeds:
+F1285 200/seed gate-open spacing>=11, F1295 100/seed uniform spacing>=21,
+0.5% only for placebo (secondary joint/rest unverified). Rest split
+pre-declared by calendar year 2021-2026, two segments 2021-23/2024-26, and
+gate-open vs gate-closed return days (gate judged t-1 for return day t);
+per-piece: real median/mean, placebo pooled median, percentile/add-one p of
+real median, per-seed percentile/p median, Cov(piece,total)/Var(total)
+(summing to rest share, asserted), Var(piece)/Var(total), corr(piece,total),
+mean share. Anchors asserted vs 1305 (rest med +0.0703, cov shares
+0.5103/0.6082, marginal replicas 559/6000 & 357/3000). Frozen 1280/1285/
+1293/1295/1305口径; trials=1 descriptive constitution + prior items; hist
+~15000 selection bias not removed, p uncorrected. Offline local npz."""
+import os, sys, hashlib, warnings
+warnings.filterwarnings('ignore')
+import numpy as np, pandas as pd
+sys.path.insert(0, os.path.expanduser('~/workspace/helper981'))
+from run import Panel, run_cold, weekly_log, mdd, COSTS
+
+def sha(f): return hashlib.sha256(open(f, 'rb').read()).hexdigest()
+def q(v, ps=(1, 5, 10, 25, 50, 75, 90, 95, 99), signed=False):
+    v = np.asarray(v, float); f = "{:+.4f}" if signed else "{:.4f}"
+    return " ".join(f"q{int(x)}=" + f.format(np.percentile(v, x)) for x in ps)
+def locate(x, dist):
+    dist = np.asarray(dist, float)
+    pct = 100.0 * ((dist < x).sum() + 0.5 * (dist == x).sum()) / len(dist)
+    p = (1.0 + (dist >= x).sum()) / (len(dist) + 1.0)
+    return pct, p
+def ranks(v):
+    v = np.asarray(v, float); order = np.argsort(v, kind='mergesort')
+    r = np.empty(len(v), float); r[order] = np.arange(len(v), dtype=float)
+    # average ties
+    sv = v[order]; i = 0
+    while i < len(v):
+        j = i
+        while j + 1 < len(v) and sv[j + 1] == sv[i]: j += 1
+        if j > i: r[order[i:j+1]] = r[order[i:j+1]].mean()
+        i = j + 1
+    return r
+def corr(x, y): return float(np.corrcoef(np.asarray(x, float), np.asarray(y, float))[0, 1])
+def spear(x, y): return corr(ranks(x), ranks(y))
+
+def run_stop(p, a, b, cost, seed, mode, cand_lists):
+    """1280/1295 run_stop verbatim (triggers as start-day ints)."""
+    assert mode in ('none', 'A')
+    rng = np.random.default_rng(seed); K = 8
+    cap = np.full(K, 1.0 / K); hold = [-1] * K; ent = [0] * K; exd = [0] * K; entcap = [0.0] * K
+    eq = np.zeros(b - a + 1); trades = []; entries = []
+    closed_net = []; last_close_day = -10**9; stop_until = -10**9
+    triggers = []; stopped_days = []
+    for t in range(a, b + 1):
+        if mode == 'A' and t > a and t > stop_until:
+            if (last_close_day == t - 1 and stop_until < t - 1
+                    and len(closed_net) >= 5 and all(x < 0 for x in closed_net[-5:])):
+                stop_until = t + 9; triggers.append(t)
+        stopped = (t <= stop_until)
+        if stopped and t < b: stopped_days.append(t)
+        for j in range(K):
+            i = hold[j]
+            if i >= 0 and t >= exd[j] and ((p.traded[t, i] and not p.dnS[t, i]) or t == b):
+                r = p.P[t, i] / p.P[ent[j], i] - 1; cap[j] *= (1 + r - cost)
+                trades.append((ent[j], t, i, float(r), float(entcap[j]))); hold[j] = -1
+                closed_net.append(float(r - cost)); last_close_day = t
+        if t < b and not stopped and p.above[t - 1]:
+            free = [j for j in range(K) if hold[j] < 0]; held = {h for h in hold if h >= 0}
+            cl = [i for i in cand_lists[t] if i not in held]
+            if free and cl:
+                pick = list(rng.choice(cl, len(free), replace=False)) if len(cl) > len(free) else list(cl)
+                for j, i in zip(free, pick):
+                    hold[j] = int(i); ent[j] = t; exd[j] = t + 10; entcap[j] = cap[j]; entries.append(t)
+        v = cap.copy()
+        for j in range(K):
+            if hold[j] >= 0: v[j] = cap[j] * p.P[t, hold[j]] / p.P[ent[j], hold[j]]
+        eq[t - a] = v.sum()
+    return eq, trades, entries, triggers, stopped_days
+
+def run_placebo(p, a, b, cost, seed, blocked, cand_lists):
+    """1285/1295 run_placebo verbatim."""
+    rng = np.random.default_rng(seed); K = 8
+    cap = np.full(K, 1.0 / K); hold = [-1] * K; ent = [0] * K; exd = [0] * K
+    eq = np.zeros(b - a + 1); n_closed = 0; entries = []
+    stopped_days = [t for t in range(a, b) if blocked[t]]
+    for t in range(a, b + 1):
+        for j in range(K):
+            i = hold[j]
+            if i >= 0 and t >= exd[j] and ((p.traded[t, i] and not p.dnS[t, i]) or t == b):
+                r = p.P[t, i] / p.P[ent[j], i] - 1; cap[j] *= (1 + r - cost)
+                hold[j] = -1; n_closed += 1
+        if t < b and not blocked[t] and p.above[t - 1]:
+            free = [j for j in range(K) if hold[j] < 0]; held = {h for h in hold if h >= 0}
+            cl = [i for i in cand_lists[t] if i not in held]
+            if free and cl:
+                pick = list(rng.choice(cl, len(free), replace=False)) if len(cl) > len(free) else list(cl)
+                for j, i in zip(free, pick):
+                    hold[j] = int(i); ent[j] = t; exd[j] = t + 10; entries.append(t)
+        v = cap.copy()
+        for j in range(K):
+            if hold[j] >= 0: v[j] = cap[j] * p.P[t, hold[j]] / p.P[ent[j], hold[j]]
+        eq[t - a] = v.sum()
+    return eq, n_closed, entries, stopped_days
+
+def draw_starts_1285(rng, gate_starts, k):
+    """1285 draw_starts verbatim: uniform k-subset of gate-open starts,
+    conditioned spacing>=11, rejection sampling."""
+    gs = np.array(gate_starts)
+    for attempt in range(1, 100001):
+        s = np.sort(rng.choice(gs, size=k, replace=False))
+        if k == 1 or np.all(np.diff(s) >= 11):
+            return [int(x) for x in s], attempt
+    raise RuntimeError("placebo rejection sampling failed")
+
+def draw_starts_1295(rng, a, b, k):
+    """1295 draw_starts verbatim: uniform k-subset of t in [a+1,b-19],
+    spacing>=21, gap transformation."""
+    lo, hi = a + 1, b - 19
+    N = hi - lo + 1
+    y = np.sort(rng.choice(N - 20 * (k - 1), size=k, replace=False))
+    starts = [int(lo + y[i] + 20 * i) for i in range(k)]
+    assert all(starts[i+1] - starts[i] >= 21 for i in range(k - 1))
+    assert lo <= starts[0] and starts[-1] <= hi
+    return starts
+
+def decompose(d, a, triggers, stopped_days, ret_yrs, gate_ret=None):
+    """1293/1295 decompose verbatim."""
+    n = len(d)
+    m_stop = np.zeros(n, bool); m_post = np.zeros(n, bool)
+    for t in stopped_days:
+        if a + 1 <= t <= a + n: m_stop[t - a - 1] = True
+    for t in triggers:
+        for s in range(t + 10, t + 20):
+            if a + 1 <= s <= a + n: m_post[s - a - 1] = True
+    m_post &= ~m_stop
+    post_yr = {y: float(d[m_post & (ret_yrs == y)].sum()) for y in range(2021, 2027)}
+    m_rest = ~m_stop & ~m_post
+    rest_yr = {y: float(d[m_rest & (ret_yrs == y)].sum()) for y in range(2021, 2027)}
+    if gate_ret is None: gate_ret = np.zeros(n, bool)
+    out = dict(stop=float(d[m_stop].sum()), post=float(d[m_post].sum()),
+               rest=float(d[m_rest].sum()), total=float(d.sum()),
+               n_stop_ret=int(m_stop.sum()), n_post_ret=int(m_post.sum()),
+               n_rest_ret=int(m_rest.sum()),
+               n_rest_gate=int((m_rest & gate_ret).sum()),
+               n_rest_nogate=int((m_rest & ~gate_ret).sum()),
+               rest_gate=float(d[m_rest & gate_ret].sum()),
+               rest_nogate=float(d[m_rest & ~gate_ret].sum()),
+               post_yr=post_yr, rest_yr=rest_yr)
+    assert abs(sum(rest_yr.values()) - out['rest']) < 1e-9
+    assert abs(out['rest_gate'] + out['rest_nogate'] - out['rest']) < 1e-9
+    assert abs(out['stop'] + out['post'] + out['rest'] - out['total']) < 1e-9
+    return out
+
+def main():
+    ext = os.path.expanduser('~/workspace/helper942')
+    p = Panel(f"{ext}/cache_full5_v3_ext.npz", f"{ext}/bs_aligned_v3_ext.npz")
+    for f in p.files: print(f"MANIFEST1305 {f} sha256={sha(f)} bytes={os.path.getsize(f)}")
+    a = p.di["2021-01-04"]; b = p.di["2026-12-11"]; dates = p.days[a:b+1]
+    ret_yrs = np.array([int(x[:4]) for x in dates[1:]])
+    gate_ret = np.array([bool(p.above[a+i]) for i in range(b-a)])  # return day t=a+1+i, gate judged t-1
+    gate_days = sum(1 for t in range(a, b) if p.above[t-1])
+    print(f"WINDOW1305 {dates[0]}..{dates[-1]} ndays={b-a+1} nrets={b-a} entry_days={b-a} gate_open_entry_days={gate_days} main={int(p.main.sum())}")
+    print("CONV1305 frozen=1280/1285/1293/1295 (62 maskA, gate t-1, t close entry, 8slot hold10, 30 pick seeds); NO new family: F1285=1285 gate-open starts spacing>=11 R=200/seed start-rng1285000+100000+sd*1000+rep, F1295=1295 uniform starts[a+1,b-19] spacing>=21 R=100/seed start-rng1295000+sd*1000+rep; term/post10/rest-by-year-seg-gate computed on every path; placebo at 0.5% only")
+    ew = np.concatenate([[1.0], np.cumprod(1 + p.mret[a+1:b+1])]); ew_w = weekly_log(ew, dates)
+    print(f"EW1305 term={ew[-1]:.4f} mdd={mdd(ew):.4f} nweeks={len(ew_w)} weekly_t_self={ew_w.values.mean()/(ew_w.values.std(ddof=1)/np.sqrt(len(ew_w))):.2f}")
+    cand_lists = [None] * (b + 1)
+    for t in range(a, b):
+        cand_lists[t] = [int(i) for i in np.where(p.maskA[t-1] & p.traded[t] & ~p.luS[t])[0]]
+    gate_starts = [t for t in range(a + 1, b - 9) if p.above[t-1]]
+    print(f"GATESTARTS1305 n={len(gate_starts)} first={p.days[gate_starts[0]]} last={p.days[gate_starts[-1]]} (1285 pool: gate-open entry days t in (a,b-10])")
+
+    dts = pd.to_datetime(dates)
+    friday = dts + pd.to_timedelta((4 - dts.dayofweek) % 7, unit='D')
+    all_fri = pd.date_range(friday.min(), friday.max(), freq='W-FRI')
+    fri_to_bin = {f: i for i, f in enumerate(all_fri)}
+    wk_end = np.full(len(all_fri), -1)
+    for i, f in enumerate(friday): wk_end[fri_to_bin[f]] = i
+    wk_valid = (wk_end[1:] >= 0) & (wk_end[:-1] >= 0)
+    def weekly_mat(eqs):
+        le = np.log(np.maximum(eqs, 1e-12))[:, np.maximum(wk_end, 0)]
+        le[:, wk_end < 0] = np.nan
+        return np.diff(le, axis=1)[:, wk_valid]
+    def weekly_t_mat(wm):
+        return wm.mean(axis=1) / (wm.std(axis=1, ddof=1) / np.sqrt(wm.shape[1]))
+    ew_wv = ew_w.values
+
+    # ---- real anchor/(a), all costs (assert vs 1285/1295) ----
+    real = {}
+    for cost in COSTS:
+        anch_eqs, A_eqs = [], []
+        A_trig, A_stop, A_stop_gate, A_ent, anch_ent, A_closed, anch_closed = [], [], [], [], [], [], []
+        A_triggers, A_stopped = [], []
+        for sd in range(30):
+            eq0, tr0, ent0, _, _ = run_stop(p, a, b, cost, sd, 'none', cand_lists)
+            if sd == 0:
+                eqc, trc = run_cold(p, a, b, cost, 0)
+                assert np.array_equal(eq0, eqc) and tr0 == trc, "none seed0 != helper981 run_cold"
+            eqA, trA, entA, trigA, sdaysA = run_stop(p, a, b, cost, sd, 'A', cand_lists)
+            assert len(sdaysA) == 10 * len(trigA)
+            anch_eqs.append(eq0); A_eqs.append(eqA)
+            A_trig.append(len(trigA)); A_stop.append(len(sdaysA))
+            A_stop_gate.append(sum(1 for t in sdaysA if p.above[t-1]))
+            A_ent.append(len(entA)); anch_ent.append(len(ent0))
+            A_closed.append(len(trA)); anch_closed.append(len(tr0))
+            A_triggers.append(trigA); A_stopped.append(sdaysA)
+        anch_eqs = np.array(anch_eqs); A_eqs = np.array(A_eqs)
+        real[cost] = dict(anch=anch_eqs, A=A_eqs, trig=A_trig, triggers=A_triggers,
+                          stopped=A_stopped, stop_gate=A_stop_gate, ent=A_ent,
+                          anch_ent=anch_ent, closed=A_closed, anch_closed=anch_closed)
+        anch_w = weekly_mat(anch_eqs); A_w = weekly_mat(A_eqs)
+        assert anch_w.shape[1] == len(ew_w)
+        if cost == 0.005:
+            lw = weekly_log(A_eqs[0], dates); aw = weekly_log(anch_eqs[0], dates)
+            assert np.allclose(A_w[0], lw.values) and np.allclose(anch_w[0], aw.values)
+        pair_wt = weekly_t_mat(A_w - anch_w)
+        for nm, eqs, wt, wte, ent, closed in (
+                ('anchor', anch_eqs, weekly_t_mat(anch_w), weekly_t_mat(anch_w - ew_wv), anch_ent, anch_closed),
+                ('streak5_stop10', A_eqs, weekly_t_mat(A_w), weekly_t_mat(A_w - ew_wv), A_ent, A_closed)):
+            term = eqs[:, -1]; md = np.array([mdd(e) for e in eqs])
+            lr = np.diff(np.log(eqs), axis=1)
+            seg = {s: np.exp(lr[:, m].sum(axis=1)) for s, m in
+                   (("21-23", ret_yrs <= 2023), ("24-26", ret_yrs >= 2024))}
+            yrs = {y: float(np.median(np.exp(lr[:, ret_yrs == y].sum(axis=1)))) for y in range(2021, 2027)}
+            med = np.median(eqs, axis=0); r = med[1:] / med[:-1] - 1
+            roll = {f"{y0}-{y0+1}": float(np.prod(1 + r[(ret_yrs >= y0) & (ret_yrs <= y0 + 1)]))
+                    for y0 in range(2021, 2025)}
+            print(f"CURVE1305 {nm} cost={cost:.3%} term_med={np.median(term):.4f} p10={np.percentile(term,10):.4f} p90={np.percentile(term,90):.4f} "
+                  f"min={term.min():.4f} max={term.max():.4f} mdd_med={np.median(md):.4f} mdd_p10={np.percentile(md,10):.4f} mdd_p90={np.percentile(md,90):.4f} "
+                  f"seg21-23_med={np.median(seg['21-23']):.4f} seg21-23_p10={np.percentile(seg['21-23'],10):.4f} seg21-23_p90={np.percentile(seg['21-23'],90):.4f} "
+                  f"seg24-26_med={np.median(seg['24-26']):.4f} seg24-26_p10={np.percentile(seg['24-26'],10):.4f} seg24-26_p90={np.percentile(seg['24-26'],90):.4f} "
+                  + " ".join(f"yr{y}={yrs[y]:.4f}" for y in range(2021, 2027))
+                  + f" weekly_t_self_med={np.median(wt):.2f} vsEW_t_med={np.median(wte):.2f} entries_med={np.median(ent):.1f} closed_med={np.median(closed):.1f} "
+                  + " ".join(f"roll{k}={v:.4f}" for k, v in roll.items()))
+        print(f"STOPA1305 cost={cost:.3%} triggers_med={np.median(A_trig):.1f} triggers_p10={np.percentile(A_trig,10):.1f} triggers_p90={np.percentile(A_trig,90):.1f} "
+              f"triggers_min={min(A_trig)} triggers_max={max(A_trig)} stopped_days_med={np.median(A_stop):.1f} stopped_gateopen_days_med={np.median(A_stop_gate):.1f} "
+              f"pair_weekly_diff_t_med={np.median(pair_wt):.2f} pair_weekly_diff_t_p10={np.percentile(pair_wt,10):.2f} pair_weekly_diff_t_p90={np.percentile(pair_wt,90):.2f} "
+              f"dterm_med={np.median(A_eqs[:,-1]-anch_eqs[:,-1]):+.4f} seeds_beat_anchor={int((A_eqs[:,-1]>anch_eqs[:,-1]).sum())}/30")
+
+    R5 = real[0.005]
+    anch_eqs, A_eqs = R5['anch'], R5['A']
+    anch_term, A_term = anch_eqs[:, -1], A_eqs[:, -1]
+    real_dec = []
+    for sd in range(30):
+        d = np.diff(np.log(A_eqs[sd])) - np.diff(np.log(anch_eqs[sd]))
+        real_dec.append(decompose(d, a, R5['triggers'][sd], R5['stopped'][sd], ret_yrs, gate_ret))
+    comp = {part: np.array([x[part] for x in real_dec]) for part in ('stop', 'post', 'rest', 'total')}
+    post_real = comp['post']; k_real = np.array(R5['trig'], float)
+    for part in ('stop', 'post', 'rest', 'total'):
+        v = comp[part]
+        print(f"REAL1305 {part} med={np.median(v):+.4f} mean={v.mean():+.4f} q10={np.percentile(v,10):+.4f} q90={np.percentile(v,90):+.4f} "
+              f"share_pos={(v>0).mean():.4f} min={v.min():+.4f} max={v.max():+.4f}")
+    print(f"REAL1305 post_per_trigger med={np.median(post_real/k_real):+.4f} post_ret_days_med={np.median([x['n_post_ret'] for x in real_dec]):.1f} "
+          f"post_ret_days_min={min(x['n_post_ret'] for x in real_dec)} post_ret_days_max={max(x['n_post_ret'] for x in real_dec)} "
+          f"stop_ret_days_med={np.median([x['n_stop_ret'] for x in real_dec]):.1f} k_med={np.median(k_real):.1f} k_min={int(k_real.min())} k_max={int(k_real.max())} "
+          + " ".join(f"post_yr{y}_med={np.median([x['post_yr'][y] for x in real_dec]):+.4f}" for y in range(2021, 2027)))
+    # identity: total == log(A_term/anchor_term same seed)
+    ident = np.max(np.abs(comp['total'] - np.log(A_term / anch_term)))
+    print(f"IDENT1305 real max|total-log(A_term/anchor_term)|={ident:.3e}")
+    assert ident < 1e-9
+    assert abs(np.median(anch_term) - 1.9978) < 5e-5
+    assert abs(np.median(A_term) - 2.4721) < 5e-5
+    assert np.median(k_real) == 19.0
+    assert abs(np.median(post_real) - 0.1677) < 5e-5
+    assert abs(np.median(comp['stop']) - (-0.0227)) < 5e-5
+    assert abs(np.median(comp['total']) - 0.2321) < 5e-5
+    assert int((post_real > 0).sum()) == 29
+    print("ANCHOR1305 asserted vs 1285/1295: anchor_term_med=1.9978 A_term_med=2.4721 triggers_med=19 post10_med=+0.1677 stop_med=-0.0227 total_med=+0.2321 post_share_pos=29/30; none seed0 verbatim vs helper981 all costs; weekly vectorized == weekly_log seed0")
+    # real 30-seed pair dependence (descriptive, same history)
+    vt = np.var(comp['total'], ddof=1)
+    print(f"REALJOINT1305 n=30 corr_term_post={corr(A_term, post_real):.4f} spearman_term_post={spear(A_term, post_real):.4f} "
+          f"corr_total_post={corr(comp['total'], post_real):.4f} corr_total_stop={corr(comp['total'], comp['stop']):.4f} corr_total_rest={corr(comp['total'], comp['rest']):.4f} "
+          f"corr_post_stop={corr(post_real, comp['stop']):.4f} corr_post_rest={corr(post_real, comp['rest']):.4f} "
+          f"var_total={vt:.4f} cov_share_post={np.cov(post_real, comp['total'], ddof=1)[0,1]/vt:.4f} "
+          f"cov_share_stop={np.cov(comp['stop'], comp['total'], ddof=1)[0,1]/vt:.4f} cov_share_rest={np.cov(comp['rest'], comp['total'], ddof=1)[0,1]/vt:.4f} "
+          f"var_post_over_var_total={np.var(post_real, ddof=1)/vt:.4f} (30 seeds share one history: descriptive only)")
+
+
+    # ---- 1305 real rest constitution (descriptive) ----
+    rest_yr_real = {y: np.array([x['rest_yr'][y] for x in real_dec]) for y in range(2021, 2027)}
+    rest_seg_real = {'21-23': sum(rest_yr_real[y] for y in (2021,2022,2023)),
+                     '24-26': sum(rest_yr_real[y] for y in (2024,2025,2026))}
+    rest_gate_real = {'gate': np.array([x['rest_gate'] for x in real_dec]),
+                      'nogate': np.array([x['rest_nogate'] for x in real_dec])}
+    assert abs(np.median(comp['rest']) - 0.0703) < 5e-5
+    print(f"REALREST1305 rest med={np.median(comp['rest']):+.4f} mean={comp['rest'].mean():+.4f} "
+          f"n_rest_ret_med={np.median([x['n_rest_ret'] for x in real_dec]):.1f} "
+          f"n_rest_gate_med={np.median([x['n_rest_gate'] for x in real_dec]):.1f} "
+          f"n_rest_nogate_med={np.median([x['n_rest_nogate'] for x in real_dec]):.1f} "
+          f"share_of_ret_days={np.median([x['n_rest_ret'] for x in real_dec])/(b-a):.4f}")
+    for y in range(2021, 2027):
+        v = rest_yr_real[y]
+        print(f"REALREST1305 yr{y} med={np.median(v):+.4f} mean={v.mean():+.4f} q10={np.percentile(v,10):+.4f} q90={np.percentile(v,90):+.4f} share_pos={(v>0).mean():.4f} min={v.min():+.4f} max={v.max():+.4f}")
+    for nm, v in list(rest_seg_real.items()) + list(rest_gate_real.items()):
+        print(f"REALREST1305 {nm} med={np.median(v):+.4f} mean={v.mean():+.4f} q10={np.percentile(v,10):+.4f} q90={np.percentile(v,90):+.4f} share_pos={(v>0).mean():.4f} min={v.min():+.4f} max={v.max():+.4f}")
+    vt_r = np.var(comp['total'], ddof=1)
+    for nm, v in [('rest', comp['rest'])] + [(f'yr{y}', rest_yr_real[y]) for y in range(2021,2027)] + list(rest_seg_real.items()) + list(rest_gate_real.items()):
+        print(f"REALRESTCOV1305 {nm} cov_share_vs_total={np.cov(v, comp['total'], ddof=1)[0,1]/vt_r:.4f} var_over_var_total={np.var(v, ddof=1)/vt_r:.4f} corr_vs_total={corr(v, comp['total']):.4f} corr_vs_rest={corr(v, comp['rest']):.4f} (30 seeds one history, descriptive)")
+
+    blocked0 = np.zeros(p.T, bool)
+    eqp0, _, _, _ = run_placebo(p, a, b, 0.005, 0, blocked0, cand_lists)
+    assert np.array_equal(eqp0, anch_eqs[0])
+    blockedA = np.zeros(p.T, bool)
+    for t in R5['stopped'][0]: blockedA[t] = True
+    eqpA, _, _, _ = run_placebo(p, a, b, 0.005, 0, blockedA, cand_lists)
+    assert np.array_equal(eqpA, A_eqs[0])
+    print("ENGINE1305 placebo empty-blocked == anchor seed0, placebo (a)-stopped-set == (a) seed0 (asserted verbatim)")
+
+    anch_w = weekly_mat(anch_eqs)
+    A_med = float(np.median(A_term)); post_med = float(np.median(post_real))
+    seg_masks = (ret_yrs <= 2023, ret_yrs >= 2024)
+
+    def run_family(name, R, draw_fn):
+        P = {k2: np.zeros((30, R)) for k2 in
+             ('post', 'stop', 'rest', 'total', 'term', 'ent', 'closed',
+              'stop_gate', 'start_gate_n', 'n_post_ret', 'n_stop_ret',
+              'n_rest_ret', 'n_rest_gate', 'rest_gate', 'rest_nogate')}
+        P['rest_yr'] = np.zeros((30, R, 6))
+        eqs_all = np.zeros((30 * R, b - a + 1))
+        attempts = []
+        for sd in range(30):
+            k = int(k_real[sd])
+            d_anch = np.diff(np.log(anch_eqs[sd]))
+            for rep in range(R):
+                starts, att = draw_fn(sd, rep, k); attempts.append(att)
+                blocked = np.zeros(p.T, bool)
+                for s in starts: blocked[s:s+10] = True
+                eq, ncl, ent, sdays = run_placebo(p, a, b, 0.005, sd, blocked, cand_lists)
+                assert len(sdays) == 10 * k
+                eqs_all[sd * R + rep] = eq
+                d = np.diff(np.log(eq)) - d_anch
+                dec = decompose(d, a, starts, sdays, ret_yrs, gate_ret)
+                for part in ('post', 'stop', 'rest', 'total'):
+                    P[part][sd, rep] = dec[part]
+                P['term'][sd, rep] = eq[-1]
+                P['ent'][sd, rep] = len(ent); P['closed'][sd, rep] = ncl
+                P['stop_gate'][sd, rep] = sum(1 for t in sdays if p.above[t-1])
+                P['start_gate_n'][sd, rep] = sum(1 for t in starts if p.above[t-1])
+                P['n_post_ret'][sd, rep] = dec['n_post_ret']
+                P['n_stop_ret'][sd, rep] = dec['n_stop_ret']
+                P['n_rest_ret'][sd, rep] = dec['n_rest_ret']
+                P['n_rest_gate'][sd, rep] = dec['n_rest_gate']
+                P['rest_gate'][sd, rep] = dec['rest_gate']
+                P['rest_nogate'][sd, rep] = dec['rest_nogate']
+                for yi, y in enumerate(range(2021, 2027)):
+                    P['rest_yr'][sd, rep, yi] = dec['rest_yr'][y]
+        # identity on every path: total == log(term/anchor_term same seed)
+        ident_f = np.max(np.abs(P['total'] - np.log(P['term'] / anch_term[:, None])))
+        assert ident_f < 1e-9, ident_f
+        # batch curve stats
+        lr = np.diff(np.log(eqs_all), axis=1)
+        seg1 = np.exp(lr[:, seg_masks[0]].sum(axis=1)); seg2 = np.exp(lr[:, seg_masks[1]].sum(axis=1))
+        yr_med = {y: float(np.median(np.exp(lr[:, ret_yrs == y].sum(axis=1)))) for y in range(2021, 2027)}
+        run_max = np.maximum.accumulate(eqs_all, axis=1)
+        mdd_all = (eqs_all / run_max - 1).min(axis=1)
+        wm = weekly_mat(eqs_all)
+        wt = weekly_t_mat(wm); wt_ew = weekly_t_mat(wm - ew_wv)
+        anch_w_rep = np.repeat(anch_w, R, axis=0)
+        pair_wt = weekly_t_mat(wm - anch_w_rep)
+        del eqs_all, lr, wm, run_max
+        term, post, total = P['term'], P['post'], P['total']
+        print(f"PLACEBO1305 {name} reps_per_seed={R} paths={30*R} k_med={np.median(k_real):.1f} stopped_days_per_path=10k_exact "
+              f"n_stop_ret_med={np.median(P['n_stop_ret']):.1f} n_post_ret_med={np.median(P['n_post_ret']):.1f} n_post_ret_min={int(P['n_post_ret'].min())} n_post_ret_max={int(P['n_post_ret'].max())} "
+              f"start_gateopen_share_pooled={P['start_gate_n'].sum()/(k_real.sum()*R):.4f} stopped_gateopen_days_med={np.median(P['stop_gate']):.1f} "
+              f"stopped_gateopen_p10={np.percentile(P['stop_gate'],10):.1f} stopped_gateopen_p90={np.percentile(P['stop_gate'],90):.1f} "
+              f"(real_stopped_gateopen_med={np.median(R5['stop_gate']):.1f}) entries_med={np.median(P['ent']):.1f} entries_p10={np.percentile(P['ent'],10):.1f} "
+              f"entries_p90={np.percentile(P['ent'],90):.1f} closed_med={np.median(P['closed']):.1f} draw_attempts_mean={np.mean(attempts):.2f} attempts_max={max(attempts)} "
+              f"max_ident_err={ident_f:.3e}")
+        print(f"DIST1305 {name}_term pooled_n={term.size} mean={term.mean():.4f} sd={term.std(ddof=1):.4f} min={term.min():.4f} max={term.max():.4f} {q(term)} "
+              f"share_ge2={(term>=2).mean():.4f} share_ge_Amed={(term>=A_med).mean():.4f}")
+        for part in ('post', 'stop', 'rest', 'total'):
+            v = P[part].ravel(); rv = comp[part]
+            print(f"DIST1305 {name}_{part} pooled_n={v.size} mean={v.mean():+.4f} sd={v.std(ddof=1):.4f} min={v.min():+.4f} max={v.max():+.4f} {q(v, signed=True)} "
+                  f"share_pos={(v>0).mean():.4f} share_ge_real_median={(v>=np.median(rv)).mean():.4f} real_median={np.median(rv):+.4f}")
+        print(f"DIST1305 {name}_curve mdd_pooled_med={np.median(mdd_all):.4f} mdd_q10={np.percentile(mdd_all,10):.4f} mdd_q90={np.percentile(mdd_all,90):.4f} "
+              f"seg21-23_pooled_med={np.median(seg1):.4f} seg21-23_q10={np.percentile(seg1,10):.4f} seg21-23_q90={np.percentile(seg1,90):.4f} "
+              f"seg24-26_pooled_med={np.median(seg2):.4f} seg24-26_q10={np.percentile(seg2,10):.4f} seg24-26_q90={np.percentile(seg2,90):.4f} "
+              + " ".join(f"yr{y}_pooled_med={yr_med[y]:.4f}" for y in range(2021, 2027))
+              + f" weekly_t_self_pooled_med={np.median(wt):.2f} weekly_t_q10={np.percentile(wt,10):.2f} weekly_t_q90={np.percentile(wt,90):.2f} "
+              f"vsEW_pooled_med={np.median(wt_ew):.2f} pair_vs_anchor_t_pooled_med={np.median(pair_wt):.2f} "
+              f"pair_q10={np.percentile(pair_wt,10):.2f} pair_q90={np.percentile(pair_wt,90):.2f} pair_share_pos={(pair_wt>0).mean():.4f}")
+        # marginal locations (one must replicate its anchor item exactly)
+        for stat, mat, obs in (('term', term, A_med), ('post', post, post_med)):
+            pcts, ps = [], []
+            real_vec = A_term if stat == 'term' else post_real
+            for sd in range(30):
+                pct, pv = locate(real_vec[sd], mat[sd]); pcts.append(pct); ps.append(pv)
+            pcts = np.array(pcts); ps = np.array(ps)
+            pct_pool, p_pool = locate(obs, mat.ravel())
+            print(f"LOCATE1305 {name}_{stat} obs_median={obs:+.4f} pooled_percentile={pct_pool:.2f} pooled_addone_p={p_pool:.4f} "
+                  f"placebo_ge_obs_count={int((mat>=obs).sum())}/{mat.size} per_seed_percentile_med={np.median(pcts):.2f} "
+                  f"pct_p10={np.percentile(pcts,10):.2f} pct_p90={np.percentile(pcts,90):.2f} per_seed_p_med={np.median(ps):.4f} "
+                  f"seeds_p_le_0.05={int((ps<=0.05).sum())}/30 seeds_percentile_le_50={int((pcts<=50).sum())}/30")
+        # ---- joint same-path ----
+        tf, pf, totf = term.ravel(), post.ravel(), total.ravel()
+        sf, rf = P['stop'].ravel(), P['rest'].ravel()
+        vt_f = np.var(totf, ddof=1)
+        print(f"JOINT1305 {name}_corr corr_term_post={corr(tf, pf):.4f} spearman_term_post={spear(tf, pf):.4f} "
+              f"corr_logterm_post={corr(np.log(tf), pf):.4f} corr_total_post={corr(totf, pf):.4f} "
+              f"corr_total_stop={corr(totf, sf):.4f} corr_total_rest={corr(totf, rf):.4f} "
+              f"corr_post_stop={corr(pf, sf):.4f} corr_post_rest={corr(pf, rf):.4f} corr_stop_rest={corr(sf, rf):.4f}")
+        print(f"JOINT1305 {name}_covshare var_total={vt_f:.4f} var_post={np.var(pf, ddof=1):.4f} var_stop={np.var(sf, ddof=1):.4f} var_rest={np.var(rf, ddof=1):.4f} "
+              f"cov_share_post={np.cov(pf, totf, ddof=1)[0,1]/vt_f:.4f} cov_share_stop={np.cov(sf, totf, ddof=1)[0,1]/vt_f:.4f} "
+              f"cov_share_rest={np.cov(rf, totf, ddof=1)[0,1]/vt_f:.4f} var_post_over_var_total={np.var(pf, ddof=1)/vt_f:.4f} "
+              f"slope_total_on_post={np.cov(pf, totf, ddof=1)[0,1]/np.var(pf, ddof=1):.4f} r2_total_post={corr(totf, pf)**2:.4f}")
+        ge_t = tf >= A_med; ge_p = pf >= post_med
+        both = int((ge_t & ge_p).sum()); t_only = int((ge_t & ~ge_p).sum())
+        p_only = int((~ge_t & ge_p).sum()); neither = int((~ge_t & ~ge_p).sum())
+        n = len(tf); mt, mp = ge_t.mean(), ge_p.mean(); joint = both / n
+        indep = mt * mp
+        odds = (both * neither) / max(t_only * p_only, 1)
+        phi = (both * neither - t_only * p_only) / np.sqrt(max((both+t_only)*(p_only+neither)*(both+p_only)*(t_only+neither), 1))
+        print(f"JOINT1305 {name}_exceed_medians n={n} both={both} term_only={t_only} post_only={p_only} neither={neither} "
+              f"share_both={joint:.4f} share_term={mt:.4f} share_post={mp:.4f} independence_product={indep:.4f} "
+              f"expected_both_count_indep={indep*n:.1f} ratio_joint_over_indep={joint/indep:.4f} "
+              f"joint_addone_p={(1+both)/(n+1):.4f} cond_post_ge_given_term_ge={both/max(both+t_only,1):.4f} "
+              f"cond_term_ge_given_post_ge={both/max(both+p_only,1):.4f} cond_post_ge_given_term_lt={p_only/max(p_only+neither,1):.4f} "
+              f"odds_ratio={odds:.4f} phi={phi:.4f}")
+        print(f"JOINT1305 {name}_cond_medians post_med_given_term_ge={np.median(pf[ge_t]):+.4f} post_med_given_term_lt={np.median(pf[~ge_t]):+.4f} "
+              f"term_med_given_post_ge={np.median(tf[ge_p]):.4f} term_med_given_post_lt={np.median(tf[~ge_p]):.4f} "
+              f"total_med_given_post_ge={np.median(totf[ge_p]):+.4f} total_med_given_post_lt={np.median(totf[~ge_p]):+.4f}")
+        # quadrant vs own-family medians
+        qt = tf >= np.median(tf); qp = pf >= np.median(pf)
+        print(f"JOINT1305 {name}_quadrant_own_medians share_both_above={(qt & qp).mean():.4f} share_term_only={(qt & ~qp).mean():.4f} "
+              f"share_post_only={(~qt & qp).mean():.4f} share_neither={(~qt & ~qp).mean():.4f} (independence both=0.2500)")
+        # same-seed real pair exceedance
+        ge_t_sd = term >= A_term[:, None]; ge_p_sd = post >= post_real[:, None]
+        joint_sd_share = (ge_t_sd & ge_p_sd).mean(axis=1)
+        indep_sd = ge_t_sd.mean(axis=1) * ge_p_sd.mean(axis=1)
+        print(f"JOINT1305 {name}_exceed_same_seed pooled_share_both={(ge_t_sd & ge_p_sd).mean():.4f} "
+              f"pooled_share_term={ge_t_sd.mean():.4f} pooled_share_post={ge_p_sd.mean():.4f} "
+              f"mean_per_seed_indep_product={indep_sd.mean():.4f} ratio={(ge_t_sd & ge_p_sd).mean()/indep_sd.mean():.4f} "
+              f"per_seed_joint_share_med={np.median(joint_sd_share):.4f} p10={np.percentile(joint_sd_share,10):.4f} p90={np.percentile(joint_sd_share,90):.4f} "
+              f"per_seed_term_share_med={np.median(ge_t_sd.mean(axis=1)):.4f} per_seed_post_share_med={np.median(ge_p_sd.mean(axis=1)):.4f} "
+              f"cond_post_given_term_same_seed={(ge_t_sd & ge_p_sd).sum()/max(ge_t_sd.sum(),1):.4f} "
+              f"cond_term_given_post_same_seed={(ge_t_sd & ge_p_sd).sum()/max(ge_p_sd.sum(),1):.4f}")
+        # per-seed percentile pair
+        pct_t = np.array([locate(A_term[sd], term[sd])[0] for sd in range(30)])
+        pct_p = np.array([locate(post_real[sd], post[sd])[0] for sd in range(30)])
+        print(f"JOINT1305 {name}_seed_percentile_pair corr_pct_term_pct_post={corr(pct_t, pct_p):.4f} "
+              f"spearman={spear(pct_t, pct_p):.4f} pct_term_med={np.median(pct_t):.2f} pct_post_med={np.median(pct_p):.2f} "
+              f"seeds_both_pct_ge90={int(((pct_t>=90)&(pct_p>=90)).sum())}/30 seeds_both_pct_ge80={int(((pct_t>=80)&(pct_p>=80)).sum())}/30 "
+              f"seeds_term_ge90={int((pct_t>=90).sum())}/30 seeds_post_ge90={int((pct_p>=90).sum())}/30 "
+              f"seeds_both_pct_le50={int(((pct_t<=50)&(pct_p<=50)).sum())}/30")
+        # ---- 1305 rest constitution + placebo localization ----
+        pieces = [('rest', P['rest'], comp['rest'])]
+        for yi, y in enumerate(range(2021, 2027)):
+            pieces.append((f'yr{y}', P['rest_yr'][:, :, yi], rest_yr_real[y]))
+        pieces.append(('seg21-23', P['rest_yr'][:, :, :3].sum(axis=2), rest_seg_real['21-23']))
+        pieces.append(('seg24-26', P['rest_yr'][:, :, 3:].sum(axis=2), rest_seg_real['24-26']))
+        pieces.append(('gate', P['rest_gate'], rest_gate_real['gate']))
+        pieces.append(('nogate', P['rest_nogate'], rest_gate_real['nogate']))
+        print(f"RESTDAYS1305 {name} n_rest_ret_med={np.median(P['n_rest_ret']):.1f} n_rest_gate_med={np.median(P['n_rest_gate']):.1f} "
+              f"n_rest_nogate_med={np.median(P['n_rest_ret']-P['n_rest_gate']):.1f} share_of_ret_days={np.median(P['n_rest_ret'])/(b-a):.4f} "
+              f"(real n_rest_med={np.median([x['n_rest_ret'] for x in real_dec]):.1f} gate_med={np.median([x['n_rest_gate'] for x in real_dec]):.1f})")
+        cov_sum_yr = 0.0; cov_sum_gate = 0.0
+        for nm, mat, rv in pieces:
+            v = mat.ravel(); obs = float(np.median(rv))
+            pct_pool, p_pool = locate(obs, v)
+            pcts = np.array([locate(rv[sd], mat[sd])[0] for sd in range(30)])
+            ps = np.array([locate(rv[sd], mat[sd])[1] for sd in range(30)])
+            covsh = np.cov(v, totf, ddof=1)[0, 1] / vt_f
+            if nm.startswith('yr'): cov_sum_yr += covsh
+            if nm in ('gate', 'nogate'): cov_sum_gate += covsh
+            print(f"REST1305 {name}_{nm} real_med={obs:+.4f} real_mean={rv.mean():+.4f} placebo_med={np.median(v):+.4f} placebo_mean={v.mean():+.4f} "
+                  f"placebo_q10={np.percentile(v,10):+.4f} placebo_q90={np.percentile(v,90):+.4f} placebo_sd={v.std(ddof=1):.4f} "
+                  f"pooled_percentile={pct_pool:.2f} pooled_addone_p={p_pool:.4f} ge_count={int((v>=obs).sum())}/{v.size} "
+                  f"per_seed_pct_med={np.median(pcts):.2f} per_seed_p_med={np.median(ps):.4f} seeds_p_le_0.05={int((ps<=0.05).sum())}/30 "
+                  f"cov_share_vs_total={covsh:.4f} var_over_var_total={np.var(v, ddof=1)/vt_f:.4f} corr_vs_total={corr(v, totf):.4f} corr_vs_rest={corr(v, rf):.4f}")
+        rest_covsh = np.cov(rf, totf, ddof=1)[0, 1] / vt_f
+        print(f"RESTCOV1305 {name} cov_share_rest={rest_covsh:.4f} sum_yr_cov_shares={cov_sum_yr:.4f} sum_gate_cov_shares={cov_sum_gate:.4f} "
+              f"var_rest_over_var_total={np.var(rf, ddof=1)/vt_f:.4f} corr_rest_total={corr(rf, totf):.4f} "
+              f"mean_rest={rf.mean():+.4f} mean_total={totf.mean():+.4f} mean_post={pf.mean():+.4f} mean_stop={sf.mean():+.4f}")
+        assert abs(cov_sum_yr - rest_covsh) < 1e-9 and abs(cov_sum_gate - rest_covsh) < 1e-9
+        if name.startswith('F1285'): assert abs(rest_covsh - 0.5103) < 5e-5, rest_covsh
+        if name.startswith('F1295'): assert abs(rest_covsh - 0.6082) < 5e-5, rest_covsh
+        # conditional: rest given term exceedance (descriptive constitution of upper tail)
+        ge_t2 = tf >= A_med
+        print(f"RESTCOND1305 {name} rest_med_given_term_ge_Amed={np.median(rf[ge_t2]):+.4f} rest_med_given_term_lt={np.median(rf[~ge_t2]):+.4f} "
+              f"rest_mean_given_term_ge={rf[ge_t2].mean():+.4f} rest_mean_given_term_lt={rf[~ge_t2].mean():+.4f} n_ge={int(ge_t2.sum())}")
+        return P
+
+    def draw1285(sd, rep, k):
+        rng_s = np.random.default_rng(1285000 + 1 * 100000 + sd * 1000 + rep)
+        starts, att = draw_starts_1285(rng_s, gate_starts, k)
+        assert len(starts) == k and all(p.above[t-1] for t in starts)
+        return starts, att
+    def draw1295(sd, rep, k):
+        rng_s = np.random.default_rng(1295000 + sd * 1000 + rep)
+        return draw_starts_1295(rng_s, a, b, k), 1
+
+    P1285 = run_family('F1285_gateopen_spacing11', 200, draw1285)
+    # anchor replication: 1285 terminal marginal
+    assert int((P1285['term'] >= A_med).sum()) == 559, int((P1285['term'] >= A_med).sum())
+    assert abs(np.median(P1285['term']) - 1.8537) < 5e-5
+    pct_c, p_c = locate(A_med, P1285['term'].ravel())
+    assert abs(p_c - 0.0933) < 5e-5 and abs(pct_c - 90.68) < 5e-3, (pct_c, p_c)
+    print(f"REPLICA1305 F1285 term marginal == 1285: pooled_med={np.median(P1285['term']):.4f} ge_count=559/6000 percentile={pct_c:.2f} addone_p={p_c:.4f} (asserted)")
+    del P1285
+
+    P1295 = run_family('F1295_uniform_spacing21', 100, draw1295)
+    assert int((P1295['post'] >= post_med).sum()) == 357, int((P1295['post'] >= post_med).sum())
+    assert abs(np.median(P1295['post']) - 0.0406) < 5e-5
+    assert abs(np.median(P1295['term']) - 1.9171) < 5e-5
+    pct_c2, p_c2 = locate(post_med, P1295['post'].ravel())
+    assert abs(p_c2 - 0.1193) < 5e-5 and abs(pct_c2 - 88.10) < 5e-3, (pct_c2, p_c2)
+    assert np.all(P1295['n_post_ret'] == 10 * k_real[:, None])
+    print(f"REPLICA1305 F1295 post marginal == 1295: pooled_med={np.median(P1295['post']):+.4f} ge_count=357/3000 percentile={pct_c2:.2f} addone_p={p_c2:.4f} term_pooled_med={np.median(P1295['term']):.4f} (asserted)")
+    del P1295
+
+    print("TRIALS1305 trials=1 descriptive rest-constitution of 2 pre-existing placebo families (F1285 6000 + F1295 3000 = 9000 MC paths @0.5%, MC size not parameter trials; rest split by year/seg/gate pre-declared, no new family/parameter) + 1300 joint + 1280 2 cells + 1285 1 family + 1295 1 family/2 diagnostics + 1293 decomposition; 0 search, no selection, frozen unchanged; hist ~15000 param-set selection bias not removed, p uncorrected")
+    print("NOTE1305 rest is residual days outside stop/post10 windows (not a traded segment); pooled p mixes pick seeds and compares 30-seed medians to single-path level (same caveat as 1285/1295 marginal pooled p); per-seed/same-seed joint shares are the seed-matched descriptive; 30 seeds share one 2021-2026 history, no joint significance is claimed and marginal p values must not be multiplied/combined as if independent; F1285 post10 windows may overlap next stop (stop priority) and truncate at sample end (n_post_ret printed), F1295 post10 exactly 10k; families differ in start pool/spacing by original design, joint is within-family same-path, cross-family only consistency; secondary costs 0.25%/1% joint unverified; 2026-12-09..11 isST placeholder False/amount missing unverified; delisted final-crash, dividends, slippage beyond fixed cost unverified; pseudo-OOS. Paper only, no orders.")
+    print("DONE1305")
+
+if __name__ == "__main__":
+    main()
