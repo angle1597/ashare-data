@@ -1,0 +1,15 @@
+rule_version=eps_twoleg_det_v1 signal_date=2026-12-09 simulated_only=True real_candidate=False dispatch=False
+eps pool_ordered_n=24 free_slots=6 picks=['SIM000034', 'SIM000025', 'SIM000006', 'SIM000040', 'SIM000032', 'SIM000017']
+panic pool_ordered_n=17 free_slots=3 picks=['SIM100006', 'SIM100013', 'SIM100004']
+selection method=deterministic_sort seed=None candidate_order_hash=c558888b56c63067f8cc156577d451cdab3fb044ea3848a3ac1cdfd6da31987b
+[PASS] same_input_same_output_50x: eps_pick=['SIM000034', 'SIM000025', 'SIM000006', 'SIM000040', 'SIM000032', 'SIM000017'] panic_pick=['SIM100006', 'SIM100013', 'SIM100004']
+[PASS] input_shuffle_invariant_21x: reverse+20 shuffles, order/picks/hash identical
+[PASS] filters_exclude_ineligible: eps_excl_absent=['SIM000002', 'SIM000007', 'SIM000009', 'SIM000011', 'SIM000013'] panic_excl_absent=['SIM100001', 'SIM100008', 'SIM100010', 'SIM100012', 'SIM100099']
+[PASS] tie_break_code_asc: eps_tie_order=['SIM000010', 'SIM000020', 'SIM000030'] panic_tie_order=['SIM100010', 'SIM100020', 'SIM100030']
+[PASS] boundaries_gate_smallpool_dup: gate_off=([], []) pool3_free8_picks=3 dup_rejected=True
+[PASS] hash_reranks_by_signal_date: 365 sim dates pool_n=24 pick_freq min=75 median=90.0 max=112 expected~91.2
+synthetic_only det_single_path_mean=0.000333 seed30_median=-0.000583 seed30_p10=-0.005500 seed30_p90=0.005833 det_minus_median=0.000917 det_below_count=21/30
+[PASS] det_vs_seed30_median_not_equivalent: deterministic=one path, seed30 median=distribution centre; equality not claimed, full-path rerun required before any equivalence/terminal claim
+[PASS] selection_schema_fields: method=deterministic_sort seed=None rule_len=775 hash_len=64
+summary checks=8 fails=0 trials_rule_defined=1 trials_backtest_param_sets=0
+verdict item1232 deterministic_rule=DEFINED eps_hash_sort+panic_score_sort_tiebreak same_input_same_output=True shuffle_invariant=True det_eq_seed30_median=False real_candidate_generated=False dispatch=False no_passing_candidate=True
