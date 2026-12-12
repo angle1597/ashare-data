@@ -1,0 +1,77 @@
+FILE daily_bs.parquet bytes=194997967 sha256=4d6797284bb9cd15b0b4044c6f996a88a2e5af87bc4ee23774bc174cb2cc2fbc num_rows=6648798
+LEAN_DECODE preclose n=6648798 null=2 date_dicts=[2168, 2168, 2168, 2168, 2168, 2168, 2168] code_dicts=[538, 530, 550, 526, 540, 534, 185]
+PANEL T=1500 N=3446 2020-09-28..2026-12-08
+ALIGN parquet_rows_in_panel=4737721/6648798
+FUNNEL adj lu_prev=90574 no_lu_prev2=67927 main_valid_nonST_price3=54278 rp60_le05=11971 open_band_9697=220
+FUNNEL preclose_raw lu_prev=97329 no_lu_prev2=71652 main_valid_nonST_price3=56949 rp60_le05=12727 open_band_9697=234
+FIRST_ROW_EXCLUDED n=5 2023-09-26/sh603276 2023-12-28/sh603004 2025-02-05/sz001395 2025-04-25/sh603202 2026-08-05/sz001232
+SETS adj=220 preclose_excl_first=229 adj_subset_pre=True extra=9 adj_only=0
+
+== ADJ220 n=220 defer_gt0=7 max_defer=1 exit_invalid=0 exit_sealed_dn=0 entry 2021-01-15..2026-11-26 mean_net005=+0.008498 ==
+REPRODUCE_576 funnel_adj220=220 mean_net005=+0.008498 OK
+GATE9Y T=2167 N=3446 2018-01-02..2026-12-08 main=3446 above_days=1174 above_frac=0.5418 ma20_nan_days=19
+GATE_ALIGN signal_date 2021-01-14..2026-11-25 distinct_signal_days=169 gate_on_events=71 gate_off_events=149 gate_on_signal_days=59 gate_off_signal_days=110 gate_on_entry_days=59 gate_off_entry_days=110
+GATE_DIST GATE_ON median=+0.016147 p10=+0.004067 p90=+0.045127 min=+0.000208 max=+0.064141
+GATE_DIST GATE_OFF median=-0.032335 p10=-0.068380 p90=-0.007682 min=-0.119934 max=-0.000363
+
+-- FULL220 n=220 share=1.0000 entry 2021-01-15..2026-11-26 --
+STAT FULL220 cost=0.0000 n=220 mean_net=+0.013498 median_net=+0.007026 p10=-0.061470 p90=+0.080464 win_rate=0.5545 sd=0.065074 sum_net=+2.969564
+STAT FULL220 cost=0.0025 n=220 mean_net=+0.010998 median_net=+0.004526 p10=-0.063970 p90=+0.077964 win_rate=0.5409 sd=0.065074 sum_net=+2.419564
+STAT FULL220 cost=0.0050 n=220 mean_net=+0.008498 median_net=+0.002026 p10=-0.066470 p90=+0.075464 win_rate=0.5136 sd=0.065074 sum_net=+1.869564
+STAT FULL220 cost=0.0100 n=220 mean_net=+0.003498 median_net=-0.002974 p10=-0.071470 p90=+0.070464 win_rate=0.4773 sd=0.065074 sum_net=+0.769564
+WEEKLY FULL220 cost=0.0050 n_weeks=113 weekly_mean=+0.008751 weekly_sd=0.051204 weekly_t=+1.8168
+SEGMENT FULL220 2021-2023 n=86 mean_net005=+0.019746 median=+0.016010 win=0.6047 weekly_t=+2.6182 n_weeks=49
+SEGMENT FULL220 2024-2026 n=134 mean_net005=+0.001279 median=-0.005296 win=0.4552 weekly_t=+0.3128 n_weeks=64
+YEAR FULL220 2021 n=23 mean_net005=+0.018432 median=+0.002042 win=0.5217
+YEAR FULL220 2022 n=53 mean_net005=+0.017101 median=+0.016912 win=0.6038
+YEAR FULL220 2023 n=10 mean_net005=+0.036789 median=+0.039816 win=0.8000
+YEAR FULL220 2024 n=29 mean_net005=+0.006937 median=-0.000420 win=0.4828
+YEAR FULL220 2025 n=25 mean_net005=+0.002326 median=-0.001915 win=0.4800
+YEAR FULL220 2026 n=80 mean_net005=-0.001100 median=-0.006066 win=0.4375
+
+-- GATE_ON n=71 share=0.3227 entry 2021-02-26..2026-09-11 --
+STAT GATE_ON cost=0.0000 n=71 mean_net=+0.004944 median_net=-0.006593 p10=-0.062703 p90=+0.076190 win_rate=0.3944 sd=0.069156 sum_net=+0.351012
+STAT GATE_ON cost=0.0025 n=71 mean_net=+0.002444 median_net=-0.009093 p10=-0.065203 p90=+0.073690 win_rate=0.3521 sd=0.069156 sum_net=+0.173512
+STAT GATE_ON cost=0.0050 n=71 mean_net=-0.000056 median_net=-0.011593 p10=-0.067703 p90=+0.071190 win_rate=0.3380 sd=0.069156 sum_net=-0.003988
+STAT GATE_ON cost=0.0100 n=71 mean_net=-0.005056 median_net=-0.016593 p10=-0.072703 p90=+0.066190 win_rate=0.3099 sd=0.069156 sum_net=-0.358988
+WEEKLY GATE_ON cost=0.0050 n_weeks=44 weekly_mean=+0.000786 weekly_sd=0.059141 weekly_t=+0.0881
+SEGMENT GATE_ON 2021-2023 n=28 mean_net005=+0.013565 median=-0.003699 win=0.4643 weekly_t=+0.4843 n_weeks=20
+SEGMENT GATE_ON 2024-2026 n=43 mean_net005=-0.008926 median=-0.017953 win=0.2558 weekly_t=-0.2985 n_weeks=24
+YEAR GATE_ON 2021 n=7 mean_net005=+0.005030 median=-0.006570 win=0.2857
+YEAR GATE_ON 2022 n=16 mean_net005=+0.015224 median=+0.002567 win=0.5000
+YEAR GATE_ON 2023 n=5 mean_net005=+0.020204 median=+0.000092 win=0.6000
+YEAR GATE_ON 2024 n=9 mean_net005=-0.019232 median=-0.020704 win=0.2222
+YEAR GATE_ON 2025 n=11 mean_net005=-0.008639 median=-0.011593 win=0.2727
+YEAR GATE_ON 2026 n=23 mean_net005=-0.005030 median=-0.017953 win=0.2609
+
+-- GATE_OFF n=149 share=0.6773 entry 2021-01-15..2026-11-26 --
+STAT GATE_OFF cost=0.0000 n=149 mean_net=+0.017574 median_net=+0.017488 p10=-0.060922 p90=+0.084682 win_rate=0.6309 sd=0.062867 sum_net=+2.618552
+STAT GATE_OFF cost=0.0025 n=149 mean_net=+0.015074 median_net=+0.014988 p10=-0.063422 p90=+0.082182 win_rate=0.6309 sd=0.062867 sum_net=+2.246052
+STAT GATE_OFF cost=0.0050 n=149 mean_net=+0.012574 median_net=+0.012488 p10=-0.065922 p90=+0.079682 win_rate=0.5973 sd=0.062867 sum_net=+1.873552
+STAT GATE_OFF cost=0.0100 n=149 mean_net=+0.007574 median_net=+0.007488 p10=-0.070922 p90=+0.074682 win_rate=0.5570 sd=0.062867 sum_net=+1.128552
+WEEKLY GATE_OFF cost=0.0050 n_weeks=71 weekly_mean=+0.013291 weekly_sd=0.044821 weekly_t=+2.4986
+SEGMENT GATE_OFF 2021-2023 n=58 mean_net005=+0.022731 median=+0.020605 win=0.6724 weekly_t=+3.7104 n_weeks=29
+SEGMENT GATE_OFF 2024-2026 n=91 mean_net005=+0.006101 median=+0.005288 win=0.5495 weekly_t=+0.6809 n_weeks=42
+YEAR GATE_OFF 2021 n=16 mean_net005=+0.024296 median=+0.016500 win=0.6250
+YEAR GATE_OFF 2022 n=37 mean_net005=+0.017913 median=+0.020496 win=0.6486
+YEAR GATE_OFF 2023 n=5 mean_net005=+0.053374 median=+0.050556 win=1.0000
+YEAR GATE_OFF 2024 n=20 mean_net005=+0.018713 median=+0.024241 win=0.6000
+YEAR GATE_OFF 2025 n=14 mean_net005=+0.010942 median=+0.010162 win=0.6429
+YEAR GATE_OFF 2026 n=57 mean_net005=+0.000486 median=+0.001667 win=0.5088
+DIFF cost=0.0025 mean_on_minus_off=-0.012630 median_diff=-0.024081 win_diff_pp=-27.8760 event_welch_t=-1.3035 p=0.1948
+DIFF cost=0.0050 mean_on_minus_off=-0.012630 median_diff=-0.024081 win_diff_pp=-25.9287 event_welch_t=-1.3035 p=0.1948
+DIFF cost=0.0100 mean_on_minus_off=-0.012630 median_diff=-0.024081 win_diff_pp=-24.7188 event_welch_t=-1.3035 p=0.1948
+DIFF_WEEKLY on_weeks=44 off_weeks=71 weekly_mean_diff=-0.012505 welch_t=-1.2045 p=0.2323 weekly_t_on=+0.0881 weekly_t_off=+2.4986 weekly_t_full=+1.8168
+PAIRED_WEEKLY on-off common_weeks=2 diff_mean=-0.031019 diff_sd=0.018383 paired_t=-2.3864 (only weeks containing both strata; descriptive)
+SEG_DIFF 2021-2023 n_on=28 n_off=58 mean_net005_on=+0.013565 mean_net005_off=+0.022731 diff=-0.009166 win_on=0.4643 win_off=0.6724
+SEG_DIFF 2024-2026 n_on=43 n_off=91 mean_net005_on=-0.008926 mean_net005_off=+0.006101 diff=-0.015026 win_on=0.2558 win_off=0.5495
+YEAR_DIFF 2021 n_on=7 n_off=16 diff_mean_net005=-0.019266
+YEAR_DIFF 2022 n_on=16 n_off=37 diff_mean_net005=-0.002689
+YEAR_DIFF 2023 n_on=5 n_off=5 diff_mean_net005=-0.033170
+YEAR_DIFF 2024 n_on=9 n_off=20 diff_mean_net005=-0.037945
+YEAR_DIFF 2025 n_on=11 n_off=14 diff_mean_net005=-0.019581
+YEAR_DIFF 2026 n_on=23 n_off=57 diff_mean_net005=-0.005516
+COMPARE_577 cold 2021-26 gate_on net_mean=+0.409% (n=6129) gate_off=-0.465% (n=2583) diff=+0.874pp cr_t=+1.08; eras diff 2018-20 -0.065pp / 2021-23 -0.691pp / 2024-26 +2.079pp. Cold=10d hold stock-days, W4=1d events: sign/magnitude analogue only, not same-unit.
+TRIALS 1 descriptive binary split (gate above at t-1, frozen 577 definition) x costs 0/0.25/0.5/1% + segments/years; 0 new parameters, 0 threshold scan, no gate added to W4, no selection.
+NOTE descriptive only: gate state correlates with market regime, split is not a tradable filter claim and no W4 gate change proposed; weekly means may contain both strata in same week (paired common-week diff shown); event Welch ignores same-day/week clustering -> t overstated, magnitude unverified; gate from 9y panel joined by date to v2-panel events (panel universes differ, 未核实 impact); sealed limit-down deferral approx no volume/queue check (unverified); open-fill assumption unverified. Paper only, no orders, no candidate.
+DONE
