@@ -1198,4 +1198,10 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 938. 市场状态分段：指数20日涨跌/波动率三分位下各主线表现；交付 research/helper/938_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 19:30 三线状态偏好方向不一致多为构成效应,组间差|t|≤1.66,只描述不立过滤无过线（938_regime）。
 939. 多重检验校正：汇总至今所有试验数(trials)，给Bonferroni/BH后的显著性；交付 research/helper/939_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 19:30 trials下限15000校正后全部候选无一显著(最强t=4.171校正p=0.4549),BH存活0,无过线（939_multitest）。
 940. 数据落地缺口：12-10/11行情仍未落地，列出替代源并说明如何补，别再重复recheck；交付 research/helper/940_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 19:30 12-09/10/11 OHLCV已落地合并(2313238行重复0),真缺口面板止12-08与补数段9575行三字段空,无过线（940_data_gap）。
-941. 汇总 00_index.md：全部已完成项一句结论＋关键数字，标注通过/证伪/待定；交付 research/helper/941_*/（report.md+run.py+output.txt，按P2固定表）
+941. 汇总 00_index.md：全部已完成项一句结论＋关键数字，标注通过/证伪/待定；交付 research/helper/941_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 19:33 全量索引00_index.md已更新,总948项打勾924,正式过线0/证伪77/待定871,无过线（941_index）。
+
+942. 面板npz补齐12-09~12-11：用data-3y合并csv把cache面板延至2026-12-11，amount/isST/turnover缺口标未核实，延后三腿冻结规则重跑对账；交付 research/helper/942_*/（report.md+run.py+output.txt，按P2固定表）
+943. 冷门62 2026年逐月归因：候选数/门状态/净收益逐月拆，判2026夏普塌陷是候选枯竭还是收益翻负；交付 research/helper/943_*/（report.md+run.py+output.txt，按P2固定表）
+944. W4 2026衰减构成：信号数/落点分布/单笔均值逐年对比2021-25，判衰减是量还是质；交付 research/helper/944_*/（report.md+run.py+output.txt，按P2固定表）
+945. 三腿组合相关性与再平衡：冷门/W4/恐慌日净值相关矩阵、等权/波动倒数两口径终值与回撤，零新参；交付 research/helper/945_*/（report.md+run.py+output.txt，按P2固定表）
+946. DAILY_20261212定稿：汇总当日全部打勾项计数、过线0、卡点与明日触发项（124于12-13），写 research/helper/DAILY_20261212.md；交付 research/helper/946_*/（report.md+run.py+output.txt，按P2固定表）
