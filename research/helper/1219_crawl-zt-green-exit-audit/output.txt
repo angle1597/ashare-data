@@ -1,0 +1,242 @@
+ref1194 status=200 sha=0b496a15d895 mentions_SystemExit0=True
+workflows_total=11
+wf_list name=auction-0930.yml size=1289 sha=d49530453a93
+wf_list name=backfill-ann.yml size=805 sha=bfb04fed9e02
+wf_list name=backfill-auction-tdx.yml size=1425 sha=063f42d97d38
+wf_list name=backfill-hf.yml size=973 sha=66b87253e449
+wf_list name=crawl-ann.yml size=984 sha=72a55293bc56
+wf_list name=crawl-auction.yml size=1057 sha=79f58e6e6cda
+wf_list name=crawl-draft-test.yml size=5242 sha=009165ea4c7f
+wf_list name=crawl-zt.yml size=884 sha=61acb42c7c5c
+wf_list name=fetch-daily.yml size=1509 sha=c6d704bece9b
+wf_list name=fetch-fin.yml size=1152 sha=b30118554398
+wf_list name=realtime-akshare-test.yml size=3263 sha=677aba4d4cb1
+
+WF auction-0930.yml sha=d49530453a93 schedule=True cron=['30 1 * * 1-5'] dispatch=True inputs_guess=[] steps_markers=5 invokes=['research/helper/02_auction-0930/collect_auction_0930.py'] verify_kw={'verify': 0, 'alert': 0, 'notify': 0, 'max_date': 0, 'fail': 1}
+  yml| - cron: "30 1 * * 1-5"
+  yml| timeout-minutes: 15
+  yml| run: python research/helper/02_auction-0930/collect_auction_0930.py --out research/data/auction
+script path=research/helper/02_auction-0930/collect_auction_0930.py fetched=True sha=707a7994d504 lines=100
+  script research/helper/02_auction-0930/collect_auction_0930.py counts={'gap': 12}
+    research/helper/02_auction-0930/collect_auction_0930.py:53: return 0
+    research/helper/02_auction-0930/collect_auction_0930.py:96: return 0
+    research/helper/02_auction-0930/collect_auction_0930.py:100: sys.exit(main())
+
+WF backfill-ann.yml sha=bfb04fed9e02 schedule=False cron=[] dispatch=True inputs_guess=['matrix'] steps_markers=4 invokes=['crawl/ann.py'] verify_kw={'verify': 0, 'alert': 0, 'notify': 0, 'max_date': 0, 'fail': 1}
+  yml| timeout-minutes: 340
+  yml| - run: cd crawl && python ann.py
+script path=crawl/ann.py fetched=True sha=311e8d47b503 lines=83
+  script crawl/ann.py counts={'exit_if_not_trading': 1, 'target_date': 1, 'today_cn': 1, 'publish': 1}
+    crawl/ann.py:3: 日常：DATE(默认今天) 前 4 天 ~ 后 1 天（盘后公告的 notice_date 记为次日）。回填：START/END 环境变量。"""
+    crawl/ann.py:70: if os.environ.get("START"):
+    crawl/ann.py:71: s = dt.date.fromisoformat(os.environ["START"]); e = dt.date.fromisoformat(os.environ.get("END") or str(today_cn()))
+    crawl/ann.py:73: d = target_date(); exit_if_not_trading(d)
+    crawl/ann.py:74: s, e = d - dt.timedelta(days=4), d + dt.timedelta(days=1)
+    crawl/ann.py:77: r = fetch(day); rows += r; print(day, len(r), flush=True); day += dt.timedelta(days=1)
+    crawl/ann.py:79: if df.empty: raise SystemExit("no rows")
+
+WF backfill-auction-tdx.yml sha=063f42d97d38 schedule=False cron=[] dispatch=True inputs_guess=['matrix'] steps_markers=4 invokes=['crawl/auction.py'] verify_kw={'verify': 0, 'alert': 0, 'notify': 0, 'max_date': 0, 'fail': 1}
+  yml| timeout-minutes: 340
+  yml| - run: cd crawl && python auction.py
+script path=crawl/auction.py fetched=True sha=bae85087ccc7 lines=97
+  script crawl/auction.py counts={'exit_if_not_trading': 1, 'target_date': 1, 'today_cn': 1, 'publish': 1}
+    crawl/auction.py:4: Release `auction`。回填：START/END（YYYY-MM-DD），SERIES=0 只取正式撮合。CODES_SHARD=i/n 分片。"""
+    crawl/auction.py:75: if os.environ.get("START"):
+    crawl/auction.py:76: s0 = dt.date.fromisoformat(os.environ["START"]); e0 = dt.date.fromisoformat(os.environ.get("END") or str(today_cn()))
+    crawl/auction.py:77: days = [d.date() for d in pd.bdate_range(s0, e0) if c.workdays.is_workday(d.date())]
+    crawl/auction.py:79: d = target_date(); exit_if_not_trading(d); days = [d]
+    crawl/auction.py:82: if a.empty and s.empty: raise SystemExit("no auction rows")
+    crawl/auction.py:86: if a.empty:
+    crawl/auction.py:93: if not s.empty:
+
+WF backfill-hf.yml sha=66b87253e449 schedule=False cron=[] dispatch=True inputs_guess=['matrix'] steps_markers=4 invokes=['crawl/hf_backfill.py'] verify_kw={'verify': 0, 'alert': 0, 'notify': 0, 'max_date': 0, 'fail': 1}
+  yml| timeout-minutes: 340
+  yml| - run: df -h / && cd crawl && python hf_backfill.py
+script path=crawl/hf_backfill.py fetched=True sha=b2cfb4f632d4 lines=73
+  script crawl/hf_backfill.py counts={'backfill': 2, 'publish': 1}
+    crawl/hf_backfill.py:12: START = pd.Timestamp(os.environ.get("START", "2021-01-01"))
+    crawl/hf_backfill.py:30: df = df[df.timestamp >= START]
+    crawl/hf_backfill.py:31: if df.empty: return None, None
+
+WF crawl-ann.yml sha=72a55293bc56 schedule=True cron=['0 11 * * 1-5'] dispatch=True inputs_guess=[] steps_markers=4 invokes=['crawl/ann.py'] verify_kw={'verify': 0, 'alert': 0, 'notify': 0, 'max_date': 0, 'fail': 0}
+  yml| - cron: "0 11 * * 1-5"   # 北京 19:00 周一至周五
+  yml| concurrency: {group: crawl-ann, cancel-in-progress: false}
+  yml| timeout-minutes: 120
+  yml| env: {PYTHONUNBUFFERED: "1", GH_TOKEN: "${{ github.token }}", DATE: "${{ inputs.date }}", FORCE: "${{ inputs.force }}", START: "${{ inputs.start }}", END: "${{ inputs.end }}"}
+  yml| - run: cd crawl && python ann.py
+  script crawl/ann.py counts={'exit_if_not_trading': 1, 'target_date': 1, 'today_cn': 1, 'publish': 1}
+    crawl/ann.py:3: 日常：DATE(默认今天) 前 4 天 ~ 后 1 天（盘后公告的 notice_date 记为次日）。回填：START/END 环境变量。"""
+    crawl/ann.py:70: if os.environ.get("START"):
+    crawl/ann.py:71: s = dt.date.fromisoformat(os.environ["START"]); e = dt.date.fromisoformat(os.environ.get("END") or str(today_cn()))
+    crawl/ann.py:73: d = target_date(); exit_if_not_trading(d)
+    crawl/ann.py:74: s, e = d - dt.timedelta(days=4), d + dt.timedelta(days=1)
+    crawl/ann.py:77: r = fetch(day); rows += r; print(day, len(r), flush=True); day += dt.timedelta(days=1)
+    crawl/ann.py:79: if df.empty: raise SystemExit("no rows")
+
+WF crawl-auction.yml sha=79f58e6e6cda schedule=True cron=['30 1 * * 1-5', '30 8 * * 1-5'] dispatch=True inputs_guess=[] steps_markers=4 invokes=['crawl/auction.py'] verify_kw={'verify': 0, 'alert': 0, 'notify': 0, 'max_date': 0, 'fail': 0}
+  yml| - cron: "30 1 * * 1-5"   # 北京 9:30 周一至周五（主跑：9:25 撮合刚结束即采）
+  yml| - cron: "30 8 * * 1-5"   # 北京 16:30 周一至周五（补跑/校验：upsert 按 date+code 去重，重复跑安全）
+  yml| concurrency: {group: crawl-auction, cancel-in-progress: false}
+  yml| timeout-minutes: 120
+  yml| env: {PYTHONUNBUFFERED: "1", GH_TOKEN: "${{ github.token }}", DATE: "${{ inputs.date }}", FORCE: "${{ inputs.force }}", LIMIT: "${{ inputs.limit }}"}
+  yml| - run: cd crawl && python auction.py
+  script crawl/auction.py counts={'exit_if_not_trading': 1, 'target_date': 1, 'today_cn': 1, 'publish': 1}
+    crawl/auction.py:4: Release `auction`。回填：START/END（YYYY-MM-DD），SERIES=0 只取正式撮合。CODES_SHARD=i/n 分片。"""
+    crawl/auction.py:75: if os.environ.get("START"):
+    crawl/auction.py:76: s0 = dt.date.fromisoformat(os.environ["START"]); e0 = dt.date.fromisoformat(os.environ.get("END") or str(today_cn()))
+    crawl/auction.py:77: days = [d.date() for d in pd.bdate_range(s0, e0) if c.workdays.is_workday(d.date())]
+    crawl/auction.py:79: d = target_date(); exit_if_not_trading(d); days = [d]
+    crawl/auction.py:82: if a.empty and s.empty: raise SystemExit("no auction rows")
+    crawl/auction.py:86: if a.empty:
+    crawl/auction.py:93: if not s.empty:
+
+WF crawl-draft-test.yml sha=009165ea4c7f schedule=False cron=[] dispatch=True inputs_guess=[] steps_markers=13 invokes=['research/crawl_draft/lhb.py', 'research/crawl_draft/holders.py', 'research/crawl_draft/fflow.py', 'research/crawl_draft/north.py', 'research/crawl_draft/board.py'] verify_kw={'verify': 0, 'alert': 0, 'notify': 0, 'max_date': 0, 'fail': 10}
+  yml| concurrency: {group: crawl-draft-test, cancel-in-progress: false}
+  yml| timeout-minutes: 60
+  yml| DATE: "${{ inputs.date }}"
+  yml| if START="$DATE" END="$DATE" python lhb.py; then echo "lhb=PASS" >> "$GITHUB_WORKSPACE/draft-test-results.txt"; else echo "lhb=FAIL" >> "$GITHUB_WORKSPACE/draft-test-results.txt"; fi
+  yml| # #3 holders：HOLD_NOTICE_DATE 已修；SINCE_DAYS=2（窗口 测试日-2d → 测试日）
+  yml| if SINCE_DAYS=2 python holders.py; then echo "holders=PASS" >> "$GITHUB_WORKSPACE/draft-test-results.txt"; else echo "holders=FAIL" >> "$GITHUB_WORKSPACE/draft-test-results.txt"; fi
+  yml| if MODE=sina_hist LIMIT=2 python fflow.py; then echo "fflow-sina_hist=PASS" >> "$GITHUB_WORKSPACE/draft-test-results.txt"; else echo "fflow-sina_hist=FAIL" >> "$GITHUB_WORKSPACE/draft-test-results.txt"; fi
+  yml| if MODE=em_hist LIMIT=2 python fflow.py; then echo "fflow-em_hist=PASS" >> "$GITHUB_WORKSPACE/draft-test-results.txt"; else echo "fflow-em_hist=FAIL" >> "$GITHUB_WORKSPACE/draft-test-results.txt"; fi
+  yml| if python north.py; then echo "north=PASS" >> "$GITHUB_WORKSPACE/draft-test-results.txt"; else echo "north=FAIL" >> "$GITHUB_WORKSPACE/draft-test-results.txt"; fi
+  yml| if timeout 900 python board.py; then echo "board=PASS" >> "$GITHUB_WORKSPACE/draft-test-results.txt"; else echo "board=FAIL" >> "$GITHUB_WORKSPACE/draft-test-results.txt"; fi
+script path=research/crawl_draft/lhb.py fetched=True sha=08ae9f153ee1 lines=46
+  script research/crawl_draft/lhb.py counts={'exit_if_not_trading': 1, 'target_date': 1, 'today_cn': 1, 'publish': 1}
+    research/crawl_draft/lhb.py:3: 日常：DATE 当天（默认今天）。回填：START/END。"""
+    research/crawl_draft/lhb.py:20: if df.empty: out.append(df); continue
+    research/crawl_draft/lhb.py:28: if os.environ.get("START"):
+    research/crawl_draft/lhb.py:29: s, e = dt.date.fromisoformat(os.environ["START"]), dt.date.fromisoformat(os.environ.get("END") or str(today_cn()))
+    research/crawl_draft/lhb.py:31: d = target_date(); exit_if_not_trading(d); s = e = d
+    research/crawl_draft/lhb.py:35: nxt = min(e, cur + dt.timedelta(days=30))
+    research/crawl_draft/lhb.py:37: print(cur, nxt, len(a), len(sb), flush=True); cur = nxt + dt.timedelta(days=1)
+    research/crawl_draft/lhb.py:39: if a.empty: raise SystemExit("龙虎榜无数据（可能尚未发布）")
+    research/crawl_draft/lhb.py:43: if not sb.empty:
+script path=research/crawl_draft/holders.py fetched=True sha=1784e547c7f5 lines=27
+  script research/crawl_draft/holders.py counts={'target_date': 1, 'publish': 1}
+    research/crawl_draft/holders.py:15: since = target_date() - dt.timedelta(days=int(os.environ.get("SINCE_DAYS", "120")))
+    research/crawl_draft/holders.py:21: if df.empty: continue
+script path=research/crawl_draft/fflow.py fetched=True sha=ad66a8c098f4 lines=109
+  script research/crawl_draft/fflow.py counts={'exit_if_not_trading': 1, 'target_date': 1, 'publish': 1}
+    research/crawl_draft/fflow.py:23: raise RuntimeError("meta.csv 未找到：fflow 需要 data-latest Release 的 meta.csv（本地请把 meta.csv 放在 data/ 下，或在 GitHub Actions 环境运行）；未拿到代码表前无法继续")
+    research/crawl_draft/fflow.py:40: if df.empty: return df
+    research/crawl_draft/fflow.py:52: if df.empty: return df
+    research/crawl_draft/fflow.py:67: if df is not None and not df.empty: out.append(df)
+    research/crawl_draft/fflow.py:81: d = target_date(); exit_if_not_trading(d)
+    research/crawl_draft/fflow.py:97: if df.empty: raise SystemExit("no fflow")
+    research/crawl_draft/fflow.py:101: if df.empty: raise SystemExit("no fflow rows (em_hist, empty table)")
+    research/crawl_draft/fflow.py:106: if df.empty: raise SystemExit("no fflow rows (sina_hist, empty table)")
+script path=research/crawl_draft/north.py fetched=True sha=a958276bf18e lines=21
+  script research/crawl_draft/north.py counts={'target_date': 1, 'today_cn': 1, 'publish': 1}
+    research/crawl_draft/north.py:11: if os.environ.get("START"):
+    research/crawl_draft/north.py:12: f = f"(INTERVAL_TYPE=\"1\")(TRADE_DATE>='{os.environ['START']}')(TRADE_DATE<='{os.environ.get('END') or today_cn()}')"
+    research/crawl_draft/north.py:14: f = f"(INTERVAL_TYPE=\"1\")(TRADE_DATE>='{target_date() - dt.timedelta(days=120)}')"
+    research/crawl_draft/north.py:17: if df.empty: raise SystemExit("no north rows")
+script path=research/crawl_draft/board.py fetched=True sha=a85d97b27528 lines=51
+  script research/crawl_draft/board.py counts={'exit_if_not_trading': 1, 'target_date': 1, 'publish': 1}
+    research/crawl_draft/board.py:30: d = target_date(); exit_if_not_trading(d)
+    research/crawl_draft/board.py:44: if m.empty: continue
+
+WF crawl-zt.yml sha=61acb42c7c5c schedule=True cron=['0 8 * * 1-5'] dispatch=True inputs_guess=[] steps_markers=4 invokes=['crawl/zt.py'] verify_kw={'verify': 0, 'alert': 0, 'notify': 0, 'max_date': 0, 'fail': 0}
+  yml| - cron: "0 8 * * 1-5"   # 北京 16:00 周一至周五
+  yml| concurrency: {group: crawl-zt, cancel-in-progress: false}
+  yml| timeout-minutes: 60
+  yml| env: {PYTHONUNBUFFERED: "1", GH_TOKEN: "${{ github.token }}", DATE: "${{ inputs.date }}", FORCE: "${{ inputs.force }}", BACKFILL: "${{ inputs.backfill }}"}
+  yml| - run: cd crawl && python zt.py
+script path=crawl/zt.py fetched=True sha=7671ccefa278 lines=55
+  script crawl/zt.py counts={'exit_if_not_trading': 1, 'target_date': 1, 'BACKFILL': 2, 'publish': 1}
+    crawl/zt.py:22: if df.empty: return df
+    crawl/zt.py:35: zbc="open_times", hybk="industry", ztp="limit_price", zf="amplitude", zs="speed", days="dt_days",
+    crawl/zt.py:39: d = target_date(); exit_if_not_trading(d)
+    crawl/zt.py:41: days = [d]
+    crawl/zt.py:43: days = [d - dt.timedelta(days=i) for i in range(40, -1, -1)]
+    crawl/zt.py:49: parts += [g for g in got if not g.empty]; time.sleep(0.3)
+    crawl/zt.py:50: if not parts: raise SystemExit("all pools empty")
+
+WF fetch-daily.yml sha=c6d704bece9b schedule=True cron=['30 10 * * 1-5'] dispatch=True inputs_guess=[] steps_markers=11 invokes=['fetch_bs.py'] verify_kw={'verify': 0, 'alert': 0, 'notify': 0, 'max_date': 0, 'fail': 1}
+  yml| - cron: "30 10 * * 1-5"   # 北京 18:30 周一至周五
+  yml| concurrency: {group: fetch-daily, cancel-in-progress: false}
+  yml| timeout-minutes: 340
+  yml| - run: python fetch_bs.py --shard ${{ matrix.i }} --n 10
+  yml| - run: python fetch_bs.py --merge
+script path=fetch_bs.py fetched=True sha=6cd8adae64c5 lines=66
+  script fetch_bs.py counts={'missing': 3}
+    fetch_bs.py:6: START = os.environ.get("START", "2018-01-01")
+    fetch_bs.py:22: return df[(df.outDate == "") | (df.outDate >= START)].sort_values("code").reset_index(drop=True)
+    fetch_bs.py:34: rows, ec, em = q(bs.query_history_k_data_plus(c, FIELDS, start_date=START, end_date=END, frequency="d", adjustflag="3"))
+    fetch_bs.py:35: if ec != "0": raise RuntimeError(em)
+
+WF fetch-fin.yml sha=b30118554398 schedule=False cron=[] dispatch=True inputs_guess=[] steps_markers=11 invokes=['fetch_fin.py'] verify_kw={'verify': 0, 'alert': 0, 'notify': 0, 'max_date': 0, 'fail': 1}
+  yml| timeout-minutes: 340
+  yml| - run: python fetch_fin.py --shard ${{ matrix.i }} --n 20
+  yml| - run: python fetch_fin.py --merge
+script path=fetch_fin.py fetched=True sha=1c7ff62bd92f lines=34
+  script fetch_fin.py counts={}
+
+WF realtime-akshare-test.yml sha=677aba4d4cb1 schedule=False cron=[] dispatch=True inputs_guess=[] steps_markers=7 invokes=['research/crawl_draft/realtime_akshare_test.py'] verify_kw={'verify': 0, 'alert': 0, 'notify': 0, 'max_date': 0, 'fail': 2}
+  yml| concurrency: {group: realtime-akshare-test, cancel-in-progress: false}
+  yml| timeout-minutes: 30
+  yml| DATE: "${{ inputs.date }}"
+  yml| if python realtime_akshare_test.py; then echo "realtime=OVERALL_PASS" >> "$GITHUB_WORKSPACE/realtime-test-results.txt"; else echo "realtime=OVERALL_FAIL" >> "$GITHUB_WORKSPACE/realtime-test-results.txt"; fi
+script path=research/crawl_draft/realtime_akshare_test.py fetched=True sha=0cc7bef1f334 lines=154
+  script research/crawl_draft/realtime_akshare_test.py counts={}
+    research/crawl_draft/realtime_akshare_test.py:15: from datetime import datetime, timedelta, timezone
+    research/crawl_draft/realtime_akshare_test.py:25: BEIJING = timezone(timedelta(hours=8))
+    research/crawl_draft/realtime_akshare_test.py:150: return 0 if overall else 1
+    research/crawl_draft/realtime_akshare_test.py:154: raise SystemExit(main())
+script path=crawl/common.py fetched=True sha=567d2bd600fd lines=109
+
+COMMON crawl/common.py counts={'exit_if_not_trading': 1, 'SystemExit(0)': 1, 'target_date': 1, 'today_cn': 2, 'is_trading': 2, 'FORCE': 1, 'publish': 4, 'skip': 1}
+  crawl/common.py:12: def is_main(code):
+  crawl/common.py:16: def today_cn():
+  crawl/common.py:20: def target_date():
+  crawl/common.py:22:     return dt.datetime.strptime(s, "%Y%m%d").date() if s else today_cn()
+  crawl/common.py:25: def is_trading(d):
+  crawl/common.py:42:     return d.weekday() < 5
+  crawl/common.py:45: def exit_if_not_trading(d):
+  crawl/common.py:46:     if os.environ.get("FORCE") == "1":
+  crawl/common.py:48:     if not is_trading(d):
+  crawl/common.py:50:         raise SystemExit(0)
+  crawl/common.py:53: def gh(*args, check=False):
+  crawl/common.py:57: def fetch_asset(tag, name):
+  crawl/common.py:65: def publish(tag, files, note="auto data"):
+  crawl/common.py:79:             raise SystemExit("upload failed: " + r.stderr)
+  crawl/common.py:83: def upsert(tag, name, df, keys):
+  crawl/common.py:103: def retry(fn, n=4, wait=2):
+script path=research/crawl_draft/common.py fetched=True sha=567d2bd600fd lines=109
+
+COMMON research/crawl_draft/common.py counts={'exit_if_not_trading': 1, 'SystemExit(0)': 1, 'target_date': 1, 'today_cn': 2, 'is_trading': 2, 'FORCE': 1, 'publish': 4, 'skip': 1}
+  research/crawl_draft/common.py:12: def is_main(code):
+  research/crawl_draft/common.py:16: def today_cn():
+  research/crawl_draft/common.py:20: def target_date():
+  research/crawl_draft/common.py:22:     return dt.datetime.strptime(s, "%Y%m%d").date() if s else today_cn()
+  research/crawl_draft/common.py:25: def is_trading(d):
+  research/crawl_draft/common.py:42:     return d.weekday() < 5
+  research/crawl_draft/common.py:45: def exit_if_not_trading(d):
+  research/crawl_draft/common.py:46:     if os.environ.get("FORCE") == "1":
+  research/crawl_draft/common.py:48:     if not is_trading(d):
+  research/crawl_draft/common.py:50:         raise SystemExit(0)
+  research/crawl_draft/common.py:53: def gh(*args, check=False):
+  research/crawl_draft/common.py:57: def fetch_asset(tag, name):
+  research/crawl_draft/common.py:65: def publish(tag, files, note="auto data"):
+  research/crawl_draft/common.py:79:             raise SystemExit("upload failed: " + r.stderr)
+  research/crawl_draft/common.py:83: def upsert(tag, name, df, keys):
+  research/crawl_draft/common.py:103: def retry(fn, n=4, wait=2):
+
+SUMMARY
+summary wf=auction-0930.yml script=research/helper/02_auction-0930/collect_auction_0930.py counts={'gap': 12}
+summary wf=backfill-ann.yml script=crawl/ann.py counts={'exit_if_not_trading': 1, 'target_date': 1, 'today_cn': 1, 'publish': 1}
+summary wf=backfill-auction-tdx.yml script=crawl/auction.py counts={'exit_if_not_trading': 1, 'target_date': 1, 'today_cn': 1, 'publish': 1}
+summary wf=backfill-hf.yml script=crawl/hf_backfill.py counts={'backfill': 2, 'publish': 1}
+summary wf=crawl-ann.yml script=crawl/ann.py counts={'exit_if_not_trading': 1, 'target_date': 1, 'today_cn': 1, 'publish': 1}
+summary wf=crawl-auction.yml script=crawl/auction.py counts={'exit_if_not_trading': 1, 'target_date': 1, 'today_cn': 1, 'publish': 1}
+summary wf=crawl-draft-test.yml script=research/crawl_draft/lhb.py counts={'exit_if_not_trading': 1, 'target_date': 1, 'today_cn': 1, 'publish': 1}
+summary wf=crawl-draft-test.yml script=research/crawl_draft/holders.py counts={'target_date': 1, 'publish': 1}
+summary wf=crawl-draft-test.yml script=research/crawl_draft/fflow.py counts={'exit_if_not_trading': 1, 'target_date': 1, 'publish': 1}
+summary wf=crawl-draft-test.yml script=research/crawl_draft/north.py counts={'target_date': 1, 'today_cn': 1, 'publish': 1}
+summary wf=crawl-draft-test.yml script=research/crawl_draft/board.py counts={'exit_if_not_trading': 1, 'target_date': 1, 'publish': 1}
+summary wf=crawl-zt.yml script=crawl/zt.py counts={'exit_if_not_trading': 1, 'target_date': 1, 'BACKFILL': 2, 'publish': 1}
+summary wf=fetch-daily.yml script=fetch_bs.py counts={'missing': 3}
+summary wf=fetch-fin.yml script=fetch_fin.py counts={}
+summary wf=realtime-akshare-test.yml script=research/crawl_draft/realtime_akshare_test.py counts={}
+dispatch_executed=0 pushes=0
