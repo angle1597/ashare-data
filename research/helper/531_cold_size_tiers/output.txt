@@ -1,0 +1,152 @@
+MANIFEST /home/hatch/workspace/18w-work/data/cache_full5_v2.npz sha256=d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605 bytes=83061558
+MANIFEST /home/hatch/workspace/18w-work/bs_aligned_v2.npz sha256=9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf bytes=28960007
+MANIFEST /home/hatch/workspace/18w-work/turn_aligned_v2.npz sha256=43e4695b4dceeec8d3c37cf305648aac585d636d52299904c5605fa40f403eec bytes=16213104
+MANIFEST /home/hatch/workspace/18w-work/data/fin_bs.csv.gz sha256=a53db26c2335563c1707318b0c9fd826cdbbdda34d7456c49195d509f54e716e bytes=3961269
+/home/hatch/workspace/goals/goal-4/hidden_files/helper-0907/531_cold_size_tiers/run.py:49: RuntimeWarning: All-NaN slice encountered
+  hi60 = np.full_like(C, np.nan); hi60[59:] = np.nanmax(sw(Hf, 60, axis=0), axis=2)
+/home/hatch/workspace/goals/goal-4/hidden_files/helper-0907/531_cold_size_tiers/run.py:107: RuntimeWarning: divide by zero encountered in divide
+  PROXY = np.where(np.isfinite(AMT_BS) & (AMT_BS > 0) & np.isfinite(TURN) & (TURN > 0), AMT_BS/(TURN/100.0), np.nan)
+ENV numpy=1.26.4 pandas=2.1.4 scipy=scipy.stats
+DATA_KEYS cache=['O', 'C', 'H', 'L', 'V', 'days', 'syms'] bs=['isST', 'amt', 'close_bs', 'days', 'syms'] turn=['turn', 'days', 'syms'] -> no shares/mktcap in panels; fin_bs has totalShare/liqaShare+pubDate (see FIN lines)
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446/3446
+WINDOW 2021-01-04..2026-11-30 ndays=1431 gate_above_s_days=817
+FUNNEL elig_signal_stockdays=3900667 per_day=2729.6
+FUNNEL mask=8423 per_day=5.89 zero_cand_signal_days=204/1429
+DELIST_PROXY main_last_trade_before_2026-11-02=252/3446 (delisted vs long-suspension not distinguished, unverified)
+FIN_SOURCE fin_bs.csv.gz (converted from fin_bs.parquet; parquet unreadable by system python, no pyarrow)
+FIN rows=110761 unmapped_rows=0 codes=3397 pub 2018-04-04..2026-11-02 stat 2018-03-31..2026-09-30 totalShare_missing=0.0017 liqaShare_missing=0.0199 totalShare_le0=0 liqaShare_le0=280
+FIN panel_main_codes_absent_from_fin=49 fin_codes_not_in_panel_main=0
+PRICE_BASIS C/close_bs n=4512185 med=1.0000 p10=0.8731 p90=1.0000 share_|ratio-1|>0.01=0.1032 (cap uses close_bs, not Cf)
+CAP_COVERAGE elig_stockdays_window cap_finite=3900624/3900667 share=1.0000
+FUNNEL CLEAN cand_total=5760 denom=5893 skip_lu_or_susp=133 skip_rate=0.0226 cand_from_gone=96 cand_days=741
+TIER SMALL cand=5125 share_of_clean=0.8898 cand_days=719 cap_CNY p10=1.495e+09 med=2.322e+09 p90=3.64e+09 amt20_pctile_med=0.1186
+TIER MID cand=592 share_of_clean=0.1028 cand_days=375 cap_CNY p10=4.606e+09 med=5.854e+09 p90=8.653e+09 amt20_pctile_med=0.1455
+TIER LARGE cand=43 share_of_clean=0.0075 cand_days=43 cap_CNY p10=1.056e+10 med=1.578e+10 p90=3.117e+10 amt20_pctile_med=0.1593
+TIER MISSING_CAP cand=0 share=0.0000; ALL cand cap_CNY p10=1.523e+09 med=2.482e+09 p90=4.775e+09
+AGREE floatcap_liqa vs totalcap_tercile n=5760 same_tier_share=0.9290 spearman=0.6044
+AGREE proxy_amt_turn vs totalcap_tercile n=5760 same_tier_share=0.9347 spearman=0.6484
+AGREE totalcap_strict_pub vs totalcap_tercile n=5760 same_tier_share=1.0000 spearman=0.9997
+AGREE proxy_vs_floatcap_level n=5760 med_ratio_proxy/floatcap=0.9987 (proxy~float cap, not total cap; amt20 alone is liquidity not cap)
+BASE472 cost=gross term=1.3380 mdd=-0.3055 seg21-23=1.2009 seg24-26=1.1141
+BASE472 cost=0.25% term=1.2898 mdd=-0.3088 seg21-23=1.1793 seg24-26=1.0938
+BASE472 cost=0.5% term=1.2434 mdd=-0.3120 seg21-23=1.1580 seg24-26=1.0738
+BASE472 cost=1% term=1.1554 mdd=-0.3185 seg21-23=1.1165 seg24-26=1.0348
+TRIALS 531: 3 cap tiers (predefined universe terciles, no threshold search) + BASE + RAND = 5 arms x 3 costs(+gross); prior family ~15000 sets; tiering is descriptive, picking best tier post hoc is selection
+FULL BASE_all cost=0%: med=2.9473 p10=2.5757 p90=3.3655 mdd_med=-0.1977 ntr_med=686 occ_mean=4.80
+FULL BASE_all cost=0.25%: med=2.3819 p10=2.0823 p90=2.7431 mdd_med=-0.2169 ntr_med=686 occ_mean=4.80
+FULL BASE_all cost=0.5%: med=1.9264 p10=1.6831 p90=2.2308 mdd_med=-0.2457 ntr_med=686 occ_mean=4.80
+FULL BASE_all cost=1%: med=1.2667 p10=1.0987 p90=1.4682 mdd_med=-0.3302 ntr_med=686 occ_mean=4.80
+FULL TIER_SMALL cost=0%: med=3.7111 p10=3.1072 p90=4.4385 mdd_med=-0.1702 ntr_med=653 occ_mean=4.56
+FULL TIER_SMALL cost=0.25%: med=3.0497 p10=2.5445 p90=3.6453 mdd_med=-0.1823 ntr_med=653 occ_mean=4.56
+FULL TIER_SMALL cost=0.5%: med=2.5099 p10=2.0870 p90=2.9941 mdd_med=-0.2094 ntr_med=653 occ_mean=4.56
+FULL TIER_SMALL cost=1%: med=1.7004 p10=1.4010 p90=2.0201 mdd_med=-0.2947 ntr_med=653 occ_mean=4.56
+FULL TIER_MID cost=0%: med=1.1542 p10=1.1542 p90=1.1542 mdd_med=-0.2000 ntr_med=212 occ_mean=1.48
+FULL TIER_MID cost=0.25%: med=1.0713 p10=1.0713 p90=1.0713 mdd_med=-0.2148 ntr_med=212 occ_mean=1.48
+FULL TIER_MID cost=0.5%: med=0.9978 p10=0.9978 p90=0.9978 mdd_med=-0.2288 ntr_med=212 occ_mean=1.48
+FULL TIER_MID cost=1%: med=0.8742 p10=0.8742 p90=0.8742 mdd_med=-0.2544 ntr_med=212 occ_mean=1.48
+FULL TIER_LARGE cost=0%: med=1.0619 p10=1.0619 p90=1.0619 mdd_med=-0.0830 ntr_med=21 occ_mean=0.15
+FULL TIER_LARGE cost=0.25%: med=1.0530 p10=1.0530 p90=1.0530 mdd_med=-0.0818 ntr_med=21 occ_mean=0.15
+FULL TIER_LARGE cost=0.5%: med=1.0444 p10=1.0444 p90=1.0444 mdd_med=-0.0806 ntr_med=21 occ_mean=0.15
+FULL TIER_LARGE cost=1%: med=1.0279 p10=1.0279 p90=1.0279 mdd_med=-0.0784 ntr_med=21 occ_mean=0.15
+FULL RAND_elig cost=0%: med=1.7101 p10=1.3750 p90=2.1475 mdd_med=-0.2709 ntr_med=815 occ_mean=5.70
+FULL RAND_elig cost=0.25%: med=1.3261 p10=1.0653 p90=1.6665 mdd_med=-0.2967 ntr_med=815 occ_mean=5.70
+FULL RAND_elig cost=0.5%: med=1.0277 p10=0.8249 p90=1.2924 mdd_med=-0.3404 ntr_med=815 occ_mean=5.70
+FULL RAND_elig cost=1%: med=0.6161 p10=0.4936 p90=0.7759 mdd_med=-0.5042 ntr_med=815 occ_mean=5.70
+WEEKLY BASE_all@0.5% vs BASE472_gross: n=303 excess=0.1249%/wk t=0.83 p=0.4084 win=144/303
+WEEKLY BASE_all@0.5% vs RAND_elig: n=303 excess=0.2107%/wk t=1.81 p=0.0708 win=129/303
+WEEKLY TIER_SMALL@0.5% vs BASE472_gross: n=303 excess=0.2123%/wk t=1.38 p=0.1673 win=145/303
+WEEKLY TIER_SMALL@0.5% vs BASE_all: n=303 excess=0.0874%/wk t=1.82 p=0.0693 win=122/303
+WEEKLY TIER_SMALL@0.5% vs RAND_elig: n=303 excess=0.2981%/wk t=2.50 p=0.0129 win=127/303
+WEEKLY TIER_MID@0.5% vs BASE472_gross: n=303 excess=-0.0923%/wk t=-0.60 p=0.5488 win=132/303
+WEEKLY TIER_MID@0.5% vs BASE_all: n=303 excess=-0.2172%/wk t=-1.79 p=0.0742 win=109/303
+WEEKLY TIER_MID@0.5% vs RAND_elig: n=303 excess=-0.0065%/wk t=-0.06 p=0.9529 win=113/303
+WEEKLY TIER_LARGE@0.5% vs BASE472_gross: n=303 excess=-0.0772%/wk t=-0.48 p=0.6330 win=136/303
+WEEKLY TIER_LARGE@0.5% vs BASE_all: n=303 excess=-0.2021%/wk t=-1.47 p=0.1434 win=108/303
+WEEKLY TIER_LARGE@0.5% vs RAND_elig: n=303 excess=0.0086%/wk t=0.07 p=0.9420 win=123/303
+WEEKLY RAND_elig@0.5% vs BASE472_gross: n=303 excess=-0.0858%/wk t=-0.78 p=0.4348 win=121/303
+WEEKLY RAND_elig@0.5% vs BASE_all: n=303 excess=-0.2107%/wk t=-1.81 p=0.0708 win=119/303
+WEEKLY_DIFF TIER_SMALL-TIER_MID@0.5%: excess=0.3046%/wk t=2.40 p=0.0169 win=124/303
+WEEKLY_DIFF TIER_SMALL-TIER_LARGE@0.5%: excess=0.2895%/wk t=2.18 p=0.0303 win=125/303
+WEEKLY_DIFF TIER_MID-TIER_LARGE@0.5%: excess=-0.0151%/wk t=-0.19 p=0.8470 win=95/303
+EVENT BASE_all cost=0.0025 n=5760 net_mean=0.5542% net_med=0.1991% win=0.5141
+EVENT BASE_all cost=0.0050 n=5760 net_mean=0.3042% net_med=-0.0509% win=0.4969
+EVENT BASE_all cost=0.0100 n=5760 net_mean=-0.1958% net_med=-0.5509% win=0.4608
+EVENT BASE_all ex_top5pct@0.5% n=5472 net_mean=-1.1659%
+EVENT_SEG BASE_all 2021-23 n=2292 net_mean@0.5%=1.1359% win=0.5227
+EVENT_SEG BASE_all 2024-26 n=3468 net_mean@0.5%=-0.2454% win=0.4798
+EVENT_SEG BASE_all 2021 n=522 net_mean@0.5%=0.4723% win=0.4770
+EVENT_SEG BASE_all 2022 n=1048 net_mean@0.5%=1.5710% win=0.5573
+EVENT_SEG BASE_all 2023 n=722 net_mean@0.5%=0.9840% win=0.5055
+EVENT_SEG BASE_all 2024 n=1653 net_mean@0.5%=-2.3495% win=0.4120
+EVENT_SEG BASE_all 2025 n=1151 net_mean@0.5%=1.9670% win=0.5560
+EVENT_SEG BASE_all 2026 n=664 net_mean@0.5%=1.1577% win=0.5166
+EVENT TIER_SMALL cost=0.0025 n=5125 net_mean=0.6077% net_med=0.2940% win=0.5216
+EVENT TIER_SMALL cost=0.0050 n=5125 net_mean=0.3577% net_med=0.0440% win=0.5042
+EVENT TIER_SMALL cost=0.0100 n=5125 net_mean=-0.1423% net_med=-0.4560% win=0.4695
+EVENT TIER_SMALL ex_top5pct@0.5% n=4868 net_mean=-1.1465%
+EVENT_SEG TIER_SMALL 2021-23 n=1922 net_mean@0.5%=1.2931% win=0.5364
+EVENT_SEG TIER_SMALL 2024-26 n=3203 net_mean@0.5%=-0.2036% win=0.4849
+EVENT_SEG TIER_SMALL 2021 n=425 net_mean@0.5%=0.5497% win=0.4776
+EVENT_SEG TIER_SMALL 2022 n=895 net_mean@0.5%=1.5195% win=0.5642
+EVENT_SEG TIER_SMALL 2023 n=602 net_mean@0.5%=1.4815% win=0.5365
+EVENT_SEG TIER_SMALL 2024 n=1562 net_mean@0.5%=-2.3310% win=0.4168
+EVENT_SEG TIER_SMALL 2025 n=1027 net_mean@0.5%=2.0489% win=0.5579
+EVENT_SEG TIER_SMALL 2026 n=614 net_mean@0.5%=1.4407% win=0.5358
+EVENT TIER_MID cost=0.0025 n=592 net_mean=-0.0393% net_med=-0.7798% win=0.4358
+EVENT TIER_MID cost=0.0050 n=592 net_mean=-0.2893% net_med=-1.0298% win=0.4206
+EVENT TIER_MID cost=0.0100 n=592 net_mean=-0.7893% net_med=-1.5298% win=0.3750
+EVENT TIER_MID ex_top5pct@0.5% n=562 net_mean=-1.5048%
+EVENT_SEG TIER_MID 2021-23 n=355 net_mean@0.5%=0.2558% win=0.4394
+EVENT_SEG TIER_MID 2024-26 n=237 net_mean@0.5%=-1.1057% win=0.3924
+EVENT_SEG TIER_MID 2021 n=87 net_mean@0.5%=-0.1984% win=0.4138
+EVENT_SEG TIER_MID 2022 n=149 net_mean@0.5%=1.9384% win=0.5235
+EVENT_SEG TIER_MID 2023 n=119 net_mean@0.5%=-1.5191% win=0.3529
+EVENT_SEG TIER_MID 2024 n=78 net_mean@0.5%=-3.1066% win=0.3077
+EVENT_SEG TIER_MID 2025 n=109 net_mean@0.5%=0.8823% win=0.5046
+EVENT_SEG TIER_MID 2026 n=50 net_mean@0.5%=-2.3181% win=0.2800
+EVENT TIER_LARGE cost=0.0025 n=43 net_mean=2.3500% net_med=1.9433% win=0.6977
+EVENT TIER_LARGE cost=0.0050 n=43 net_mean=2.1000% net_med=1.6933% win=0.6744
+EVENT TIER_LARGE cost=0.0100 n=43 net_mean=1.6000% net_med=1.1933% win=0.6047
+EVENT TIER_LARGE ex_top5pct@0.5% n=40 net_mean=0.4593%
+EVENT_SEG TIER_LARGE 2021-23 n=15 net_mean@0.5%=1.8100% win=0.7333
+EVENT_SEG TIER_LARGE 2024-26 n=28 net_mean@0.5%=2.2554% win=0.6429
+EVENT_SEG TIER_LARGE 2021 n=10 net_mean@0.5%=3.0196% win=1.0000
+EVENT_SEG TIER_LARGE 2022 n=4 net_mean@0.5%=-0.5974% win=0.2500
+EVENT_SEG TIER_LARGE 2023 n=1 net_mean@0.5%=-0.6567% win=0.0000
+EVENT_SEG TIER_LARGE 2024 n=13 net_mean@0.5%=-0.0361% win=0.4615
+EVENT_SEG TIER_LARGE 2025 n=15 net_mean@0.5%=4.2414% win=0.8000
+SEGMENT 2021-23 BASE_all standalone: 0% med=1.3415 p10=1.2806 p90=1.4751 mdd_med=-0.1568 ntr_med=330 | 0.25% med=1.2117 p10=1.1540 p90=1.3309 mdd_med=-0.1625 ntr_med=330 | 0.5% med=1.0942 p10=1.0399 p90=1.2006 mdd_med=-0.1849 ntr_med=330 | 1% med=0.8919 p10=0.8438 p90=0.9767 mdd_med=-0.2369 ntr_med=330
+SEGMENT 2024-26 BASE_all standalone: 0% med=2.1823 p10=1.9056 p90=2.6017 mdd_med=-0.1817 ntr_med=357 | 0.25% med=1.9557 p10=1.7103 p90=2.3323 mdd_med=-0.1892 ntr_med=357 | 0.5% med=1.7523 p10=1.5347 p90=2.0872 mdd_med=-0.2005 ntr_med=357 | 1% med=1.4059 p10=1.2350 p90=1.6772 mdd_med=-0.2250 ntr_med=357
+YEAR 2021 2021-01-04..2021-12-31 BASE_all: 0% med=1.0388 p10=0.9888 p90=1.0864 mdd_med=-0.1339 ntr_med=94 | 0.25% med=1.0086 p10=0.9603 p90=1.0552 mdd_med=-0.1525 ntr_med=94 | 0.5% med=0.9793 p10=0.9326 p90=1.0249 mdd_med=-0.1706 ntr_med=94 | 1% med=0.9230 p10=0.8794 p90=0.9667 mdd_med=-0.2058 ntr_med=94 occ=4.02
+YEAR 2022 2022-01-04..2022-12-30 BASE_all: 0% med=1.1182 p10=1.0663 p90=1.1881 mdd_med=-0.1631 ntr_med=127 | 0.25% med=1.0749 p10=1.0241 p90=1.1415 mdd_med=-0.1667 ntr_med=127 | 0.5% med=1.0331 p10=0.9835 p90=1.0972 mdd_med=-0.1702 ntr_med=127 | 1% med=0.9541 p10=0.9068 p90=1.0135 mdd_med=-0.1772 ntr_med=127 occ=5.27
+YEAR 2023 2023-01-03..2023-12-29 BASE_all: 0% med=1.1085 p10=1.0649 p90=1.1545 mdd_med=-0.1196 ntr_med=105 | 0.25% med=1.0729 p10=1.0311 p90=1.1180 mdd_med=-0.1240 ntr_med=105 | 0.5% med=1.0384 p10=0.9982 p90=1.0826 mdd_med=-0.1284 ntr_med=105 | 1% med=0.9725 p10=0.9355 p90=1.0149 mdd_med=-0.1416 ntr_med=105 occ=4.34
+YEAR 2024 2024-01-02..2024-12-31 BASE_all: 0% med=1.3311 p10=1.2371 p90=1.4437 mdd_med=-0.1774 ntr_med=102 | 0.25% med=1.2910 p10=1.1993 p90=1.4011 mdd_med=-0.1842 ntr_med=102 | 0.5% med=1.2520 p10=1.1625 p90=1.3596 mdd_med=-0.1914 ntr_med=102 | 1% med=1.1773 p10=1.0922 p90=1.2802 mdd_med=-0.2154 ntr_med=102 occ=4.32
+YEAR 2025 2025-01-02..2025-12-31 BASE_all: 0% med=1.6034 p10=1.5204 p90=1.7450 mdd_med=-0.1034 ntr_med=155 | 0.25% med=1.5300 p10=1.4492 p90=1.6654 mdd_med=-0.1055 ntr_med=155 | 0.5% med=1.4597 p10=1.3811 p90=1.5893 mdd_med=-0.1080 ntr_med=155 | 1% med=1.3284 p10=1.2540 p90=1.4468 mdd_med=-0.1125 ntr_med=155 occ=6.54
+YEAR 2026 2026-01-05..2026-11-30 BASE_all: 0% med=1.0807 p10=0.9814 p90=1.1607 mdd_med=-0.1316 ntr_med=92 | 0.25% med=1.0501 p10=0.9535 p90=1.1281 mdd_med=-0.1382 ntr_med=92 | 0.5% med=1.0204 p10=0.9262 p90=1.0963 mdd_med=-0.1447 ntr_med=92 | 1% med=0.9631 p10=0.8739 p90=1.0351 mdd_med=-0.1582 ntr_med=92 occ=4.21
+SEGMENT 2021-23 TIER_SMALL standalone: 0% med=1.3693 p10=1.2493 p90=1.4690 mdd_med=-0.1233 ntr_med=309 | 0.25% med=1.2450 p10=1.1351 p90=1.3344 mdd_med=-0.1312 ntr_med=309 | 0.5% med=1.1309 p10=1.0313 p90=1.2121 mdd_med=-0.1506 ntr_med=309 | 1% med=0.9320 p10=0.8510 p90=0.9998 mdd_med=-0.2028 ntr_med=309
+SEGMENT 2024-26 TIER_SMALL standalone: 0% med=2.6363 p10=2.2995 p90=2.8848 mdd_med=-0.1557 ntr_med=343 | 0.25% med=2.3727 p10=2.0698 p90=2.6018 mdd_med=-0.1653 ntr_med=343 | 0.5% med=2.1352 p10=1.8592 p90=2.3464 mdd_med=-0.1748 ntr_med=343 | 1% med=1.7298 p10=1.4995 p90=1.9071 mdd_med=-0.1965 ntr_med=343
+YEAR 2021 2021-01-04..2021-12-31 TIER_SMALL: 0% med=1.0632 p10=1.0331 p90=1.0988 mdd_med=-0.0983 ntr_med=85 | 0.25% med=1.0349 p10=1.0060 p90=1.0697 mdd_med=-0.1137 ntr_med=85 | 0.5% med=1.0072 p10=0.9796 p90=1.0412 mdd_med=-0.1311 ntr_med=85 | 1% med=0.9541 p10=0.9287 p90=0.9865 mdd_med=-0.1654 ntr_med=85 occ=3.67
+YEAR 2022 2022-01-04..2022-12-30 TIER_SMALL: 0% med=1.1521 p10=1.0930 p90=1.1834 mdd_med=-0.1413 ntr_med=123 | 0.25% med=1.1091 p10=1.0522 p90=1.1394 mdd_med=-0.1449 ntr_med=123 | 0.5% med=1.0676 p10=1.0129 p90=1.0970 mdd_med=-0.1485 ntr_med=123 | 1% med=0.9889 p10=0.9384 p90=1.0157 mdd_med=-0.1587 ntr_med=123 occ=5.09
+YEAR 2023 2023-01-03..2023-12-29 TIER_SMALL: 0% med=1.1209 p10=1.0862 p90=1.1888 mdd_med=-0.1111 ntr_med=98 | 0.25% med=1.0870 p10=1.0537 p90=1.1534 mdd_med=-0.1162 ntr_med=98 | 0.5% med=1.0541 p10=1.0222 p90=1.1189 mdd_med=-0.1210 ntr_med=98 | 1% med=0.9911 p10=0.9613 p90=1.0529 mdd_med=-0.1333 ntr_med=98 occ=4.07
+YEAR 2024 2024-01-02..2024-12-31 TIER_SMALL: 0% med=1.2991 p10=1.2394 p90=1.3769 mdd_med=-0.1557 ntr_med=97 | 0.25% med=1.2607 p10=1.2033 p90=1.3369 mdd_med=-0.1653 ntr_med=97 | 0.5% med=1.2234 p10=1.1683 p90=1.2981 mdd_med=-0.1748 ntr_med=97 | 1% med=1.1519 p10=1.1010 p90=1.2236 mdd_med=-0.1965 ntr_med=97 occ=4.08
+YEAR 2025 2025-01-02..2025-12-31 TIER_SMALL: 0% med=1.6235 p10=1.5346 p90=1.8068 mdd_med=-0.1003 ntr_med=149 | 0.25% med=1.5520 p10=1.4668 p90=1.7260 mdd_med=-0.1052 ntr_med=149 | 0.5% med=1.4835 p10=1.4018 p90=1.6486 mdd_med=-0.1076 ntr_med=149 | 1% med=1.3551 p10=1.2800 p90=1.5037 mdd_med=-0.1139 ntr_med=149 occ=6.31
+YEAR 2026 2026-01-05..2026-11-30 TIER_SMALL: 0% med=1.1071 p10=1.0223 p90=1.1980 mdd_med=-0.0934 ntr_med=89 | 0.25% med=1.0770 p10=0.9946 p90=1.1657 mdd_med=-0.1001 ntr_med=89 | 0.5% med=1.0476 p10=0.9676 p90=1.1341 mdd_med=-0.1068 ntr_med=89 | 1% med=0.9911 p10=0.9156 p90=1.0734 mdd_med=-0.1207 ntr_med=89 occ=4.07
+SEGMENT 2021-23 TIER_MID standalone: 0% med=1.0166 p10=1.0166 p90=1.0166 mdd_med=-0.1414 ntr_med=120 | 0.25% med=0.9797 p10=0.9797 p90=0.9797 mdd_med=-0.1553 ntr_med=120 | 0.5% med=0.9449 p10=0.9449 p90=0.9449 mdd_med=-0.1686 ntr_med=120 | 1% med=0.8810 p10=0.8810 p90=0.8810 mdd_med=-0.1933 ntr_med=120
+SEGMENT 2024-26 TIER_MID standalone: 0% med=1.1167 p10=1.1167 p90=1.1167 mdd_med=-0.0870 ntr_med=92 | 0.25% med=1.0815 p10=1.0815 p90=1.0815 mdd_med=-0.0903 ntr_med=92 | 0.5% med=1.0480 p10=1.0480 p90=1.0480 mdd_med=-0.0940 ntr_med=92 | 1% med=0.9857 p10=0.9857 p90=0.9857 mdd_med=-0.1063 ntr_med=92
+YEAR 2021 2021-01-04..2021-12-31 TIER_MID: 0% med=0.9687 p10=0.9687 p90=0.9687 mdd_med=-0.0936 ntr_med=25 | 0.25% med=0.9611 p10=0.9611 p90=0.9611 mdd_med=-0.0991 ntr_med=25 | 0.5% med=0.9537 p10=0.9537 p90=0.9537 mdd_med=-0.1046 ntr_med=25 | 1% med=0.9390 p10=0.9390 p90=0.9390 mdd_med=-0.1153 ntr_med=25 occ=1.09
+YEAR 2022 2022-01-04..2022-12-30 TIER_MID: 0% med=1.0996 p10=1.0996 p90=1.0996 mdd_med=-0.0929 ntr_med=54 | 0.25% med=1.0818 p10=1.0818 p90=1.0818 mdd_med=-0.0958 ntr_med=54 | 0.5% med=1.0643 p10=1.0643 p90=1.0643 mdd_med=-0.0987 ntr_med=54 | 1% med=1.0302 p10=1.0302 p90=1.0302 mdd_med=-0.1044 ntr_med=54 occ=2.23
+YEAR 2023 2023-01-03..2023-12-29 TIER_MID: 0% med=0.9451 p10=0.9451 p90=0.9451 mdd_med=-0.0702 ntr_med=39 | 0.25% med=0.9336 p10=0.9336 p90=0.9336 mdd_med=-0.0800 ntr_med=39 | 0.5% med=0.9224 p10=0.9224 p90=0.9224 mdd_med=-0.0897 ntr_med=39 | 1% med=0.9005 p10=0.9005 p90=0.9005 mdd_med=-0.1100 ntr_med=39 occ=1.61
+YEAR 2024 2024-01-02..2024-12-31 TIER_MID: 0% med=1.0045 p10=1.0045 p90=1.0045 mdd_med=-0.0870 ntr_med=29 | 0.25% med=0.9956 p10=0.9956 p90=0.9956 mdd_med=-0.0903 ntr_med=29 | 0.5% med=0.9868 p10=0.9868 p90=0.9868 mdd_med=-0.0935 ntr_med=29 | 1% med=0.9694 p10=0.9694 p90=0.9694 mdd_med=-0.0998 ntr_med=29 occ=1.20
+YEAR 2025 2025-01-02..2025-12-31 TIER_MID: 0% med=1.1304 p10=1.1304 p90=1.1304 mdd_med=-0.0323 ntr_med=36 | 0.25% med=1.1156 p10=1.1156 p90=1.1156 mdd_med=-0.0341 ntr_med=36 | 0.5% med=1.1011 p10=1.1011 p90=1.1011 mdd_med=-0.0358 ntr_med=36 | 1% med=1.0731 p10=1.0731 p90=1.0731 mdd_med=-0.0394 ntr_med=36 occ=1.56
+YEAR 2026 2026-01-05..2026-11-30 TIER_MID: 0% med=0.9486 p10=0.9486 p90=0.9486 mdd_med=-0.0871 ntr_med=24 | 0.25% med=0.9415 p10=0.9415 p90=0.9415 mdd_med=-0.0930 ntr_med=24 | 0.5% med=0.9344 p10=0.9344 p90=0.9344 mdd_med=-0.0989 ntr_med=24 | 1% med=0.9206 p10=0.9206 p90=0.9206 mdd_med=-0.1108 ntr_med=24 occ=1.10
+SEGMENT 2021-23 TIER_LARGE standalone: 0% med=1.0048 p10=1.0048 p90=1.0048 mdd_med=-0.0116 ntr_med=7 | 0.25% med=1.0025 p10=1.0025 p90=1.0025 mdd_med=-0.0128 ntr_med=7 | 0.5% med=1.0003 p10=1.0003 p90=1.0003 mdd_med=-0.0140 ntr_med=7 | 1% med=0.9960 p10=0.9960 p90=0.9960 mdd_med=-0.0163 ntr_med=7
+SEGMENT 2024-26 TIER_LARGE standalone: 0% med=1.0550 p10=1.0550 p90=1.0550 mdd_med=-0.0806 ntr_med=14 | 0.25% med=1.0494 p10=1.0494 p90=1.0494 mdd_med=-0.0806 ntr_med=14 | 0.5% med=1.0439 p10=1.0439 p90=1.0439 mdd_med=-0.0805 ntr_med=14 | 1% med=1.0333 p10=1.0333 p90=1.0333 mdd_med=-0.0803 ntr_med=14
+YEAR 2021 2021-01-04..2021-12-31 TIER_LARGE: 0% med=1.0112 p10=1.0112 p90=1.0112 mdd_med=-0.0037 ntr_med=2 | 0.25% med=1.0106 p10=1.0106 p90=1.0106 mdd_med=-0.0037 ntr_med=2 | 0.5% med=1.0099 p10=1.0099 p90=1.0099 mdd_med=-0.0037 ntr_med=2 | 1% med=1.0086 p10=1.0086 p90=1.0086 mdd_med=-0.0037 ntr_med=2 occ=0.10
+YEAR 2022 2022-01-04..2022-12-30 TIER_LARGE: 0% med=0.9947 p10=0.9947 p90=0.9947 mdd_med=-0.0077 ntr_med=3 | 0.25% med=0.9938 p10=0.9938 p90=0.9938 mdd_med=-0.0079 ntr_med=3 | 0.5% med=0.9929 p10=0.9929 p90=0.9929 mdd_med=-0.0082 ntr_med=3 | 1% med=0.9911 p10=0.9911 p90=0.9911 mdd_med=-0.0090 ntr_med=3 occ=0.12
+YEAR 2023 2023-01-03..2023-12-29 TIER_LARGE: 0% med=0.9998 p10=0.9998 p90=0.9998 mdd_med=-0.0038 ntr_med=1 | 0.25% med=0.9995 p10=0.9995 p90=0.9995 mdd_med=-0.0038 ntr_med=1 | 0.5% med=0.9992 p10=0.9992 p90=0.9992 mdd_med=-0.0038 ntr_med=1 | 1% med=0.9986 p10=0.9986 p90=0.9986 mdd_med=-0.0038 ntr_med=1 occ=0.04
+YEAR 2024 2024-01-02..2024-12-31 TIER_LARGE: 0% med=1.0263 p10=1.0263 p90=1.0263 mdd_med=-0.0806 ntr_med=7 | 0.25% med=1.0239 p10=1.0239 p90=1.0239 mdd_med=-0.0806 ntr_med=7 | 0.5% med=1.0214 p10=1.0214 p90=1.0214 mdd_med=-0.0805 ntr_med=7 | 1% med=1.0165 p10=1.0165 p90=1.0165 mdd_med=-0.0803 ntr_med=7 occ=0.33
+YEAR 2025 2025-01-02..2025-12-31 TIER_LARGE: 0% med=1.0310 p10=1.0310 p90=1.0310 mdd_med=-0.0056 ntr_med=6 | 0.25% med=1.0289 p10=1.0289 p90=1.0289 mdd_med=-0.0056 ntr_med=6 | 0.5% med=1.0269 p10=1.0269 p90=1.0269 mdd_med=-0.0056 ntr_med=6 | 1% med=1.0229 p10=1.0229 p90=1.0229 mdd_med=-0.0056 ntr_med=6 occ=0.25
+YEAR 2026 2026-01-05..2026-11-30 TIER_LARGE: 0% med=1.0000 p10=1.0000 p90=1.0000 mdd_med=0.0000 ntr_med=0 | 0.25% med=1.0000 p10=1.0000 p90=1.0000 mdd_med=0.0000 ntr_med=0 | 0.5% med=1.0000 p10=1.0000 p90=1.0000 mdd_med=0.0000 ntr_med=0 | 1% med=1.0000 p10=1.0000 p90=1.0000 mdd_med=0.0000 ntr_med=0 occ=0.00
+NOTE PIT cap = close_bs[s]*totalShare(latest pubDate<=s); pubDate intraday timing unknown (strict agreement above); fin_bs restated values cannot be detected locally (no vintage archive) => revision lookahead unverified; shares update only at disclosure, cap between disclosures moves with price only; amt20 proxy is liquidity NOT cap (all candidates amt20 pctile<=0.2 by construction, tercile-by-amt20 would label ~all small); segment/year standalone=pseudo-OOS, no true rolling OOS; slippage beyond cost unverified; Cf split-only dividend unverified. Paper only, no orders.
+Elapsed 35s
+DONE
