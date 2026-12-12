@@ -1,0 +1,30 @@
+1368 auction-fetch draft, synthetic samples only, 0 network, 0 backtest
+spec main=sina_hq_batch backup=tencent_qt_once push2=banned attempts=['09:25:10', '09:25:40', '09:26:10'] cutoff=09:29:30 hard_stop=09:30:00 band=[0.96,0.97]
+batch_url_example https://hq.sinajs.cn/list=sh600000,sz000001,sh600001,sz000002,sh600002
+CHECK1368 parse_fields PASS 600000={'code': '600000', 'name': 'SYN_A', 'open': 9.65, 'prev_close': 10.0, 'current': 9.65, 'volume_raw': '123456', 'volume_unit': 'unit_unverified', 'date': '2026-12-14', 'time': '09:25:03', 'source': 'sina_hq'}
+CHECK1368 parse_empty_payload PASS 
+case1 600000 {'code': '600000', 'auction_price': 9.65, 'auction_time': '09:25:03', 'auction_volume': '123456', 'volume_unit': 'unit_unverified', 'open_ratio': 0.965, 'pass_open_band': True, 'reject_reason': '', 'data_status': 'ok', 'source': 'sina_hq', 'notes': 'partial_missing_2/5'}
+case1 000001 {'code': '000001', 'auction_price': 9.9, 'auction_time': '09:25:03', 'auction_volume': '123456', 'volume_unit': 'unit_unverified', 'open_ratio': 0.99, 'pass_open_band': False, 'reject_reason': 'outside_band', 'data_status': 'ok', 'source': 'sina_hq', 'notes': 'partial_missing_2/5'}
+case1 600001 {'code': '600001', 'auction_price': None, 'open_ratio': None, 'pass_open_band': None, 'reject_reason': 'no_open_price', 'data_status': 'missing_auction', 'notes': 'missing_row;partial_missing_2/5'}
+case1 000002 {'code': '000002', 'auction_price': None, 'open_ratio': None, 'pass_open_band': None, 'reject_reason': 'no_open_price', 'data_status': 'missing_auction', 'notes': 'open_le_zero;partial_missing_2/5'}
+case1 600002 {'code': '600002', 'auction_price': 9.6, 'auction_time': '09:25:03', 'auction_volume': '123456', 'volume_unit': 'unit_unverified', 'open_ratio': 0.96, 'pass_open_band': True, 'reject_reason': '', 'data_status': 'ok', 'source': 'sina_hq', 'notes': 'open_current_mismatch;partial_missing_2/5'}
+CHECK1368 case1_in_band PASS 
+CHECK1368 case1_out_band PASS 
+CHECK1368 case1_missing_row_no_open_price PASS 
+CHECK1368 case1_open_zero_no_open_price PASS 
+CHECK1368 case1_edge_mismatch_judged_by_open PASS 
+CHECK1368 case1_one_attempt PASS log=['main_attempt1_09:25:10_ok']
+case2 log=['main_attempt1_09:25:10_stale_or_empty_batch', 'main_attempt2_09:25:40_ok'] attempts=2
+CHECK1368 case2_stale_retry_then_ok PASS 
+case3 calls=['sina', 'tencent'] log=['main_http_403_stop_source_no_retry', 'backup_once reason=sina_403'] 600000={'code': '600000', 'auction_price': 9.7, 'auction_time': '09:25:03', 'auction_volume': '', 'volume_unit': 'unit_unverified', 'open_ratio': 0.97, 'pass_open_band': True, 'reject_reason': '', 'data_status': 'ok', 'source': 'tencent_current_pre0930', 'notes': ''}
+CHECK1368 case3_403_stop_backup_once PASS 
+case4 calls=['sina', 'tencent'] log=['main_http_429_stop_source_no_retry', 'backup_once reason=sina_429', 'backup_http_403_stop_all_missing']
+CHECK1368 case4_both_rate_limited_all_missing PASS 
+case5 calls=[('sina', '09:25:10'), ('sina', '09:25:40'), ('sina', '09:26:10'), ('tencent', '09:26:10')] log=['main_attempt1_09:25:10_timeout', 'main_attempt2_09:25:40_timeout', 'main_attempt3_09:26:10_timeout', 'backup_once reason=main_3_attempts_exhausted', 'backup_timeout_all_missing']
+CHECK1368 case5_retry_cap_3_plus_backup1 PASS 
+case6 calls=[] log=['refused_after_cutoff now=09:29:31 cutoff=09:29:30 audit_only_no_entry_judgement']
+CHECK1368 case6_after_cutoff_no_fetch PASS 
+case7 row={'code': '600000', 'auction_price': None, 'open_ratio': None, 'pass_open_band': None, 'reject_reason': 'no_open_price', 'data_status': 'missing_auction', 'notes': 'short_fields_3'} log=['main_attempt1_09:25:10_ok']
+CHECK1368 case7_short_row_missing PASS 
+SUMMARY1368 checks=14/14 PASS synthetic_codes=5 cases=7 network=0 backtest=0
+unverified: sina open[1]/volume[8] index+unit, tencent current=auction print, 09:25:10 settle lag, live fetch never run
