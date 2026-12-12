@@ -1188,11 +1188,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 928. 冷门池 涨停买不进约束：剔除一字板/开盘涨停后命中率与终值变化；交付 research/helper/928_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 19:18 冷门基线已剔封涨停含9个一字板,再剔开盘涨停仅去8笔入场,终值2.5349→2.6145配对差中位0含抽样噪声,约束不伤引擎（928_item）。
 929. 冷门池 最近财报不亏过滤前后对比，含退市样本，两段分开；交付 research/helper/929_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 19:18 epsTTM≥0过滤全程有害2.5349→2.0443(仅2/30 seeds占优),2024-26段2.2465→1.7442,不采纳无过线（929_item）。
 930. 考题K1/K2 复跑并附可复跑命令，与0.22%、1.41–1.44倍对账，差异逐项解释；交付 research/helper/930_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 19:18 K1复跑0.2208%对0.22%仅四舍五入差,K2毛1.5202/0.5%成本1.4140逐位复现,毛偏高系Cf≥3选择偏差占94.10%（930_item）。
-931. 含退市存活偏差审计：退市前60日收益并入后，各主线终值下调幅度；交付 research/helper/931_*/（report.md+run.py+output.txt，按P2固定表）
-932. 真实ST剔除口径复核：ST戴帽/摘帽日期对齐，抽10只核对；交付 research/helper/932_*/（report.md+run.py+output.txt，按P2固定表）
-933. T+1与涨跌停成交假设审计：抽取20笔交易逐笔核对可成交性；交付 research/helper/933_*/（report.md+run.py+output.txt，按P2固定表）
-934. 停牌处理审计：停牌期间持仓估值与复牌后涨跌停连板对终值影响；交付 research/helper/934_*/（report.md+run.py+output.txt，按P2固定表）
-935. R1池内分流 三档成本×两段×对照组 完整P2固定表；交付 research/helper/935_*/（report.md+run.py+output.txt，按P2固定表）
+931. 含退市存活偏差审计：退市前60日收益并入后，各主线终值下调幅度；交付 research/helper/931_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 19:25 退市175只前60日中位-53.75%,并入等权下调-5.97%/冷门62下调-17.43%/W4反升+38.73%,现主线本已含退市无需重述,无过线（931_survivorship）。
+932. 真实ST剔除口径复核：ST戴帽/摘帽日期对齐，抽10只核对；交付 research/helper/932_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 19:25 isST切换874例与限幅指纹对齐,抽10只10/10方向正确可作PIT剔除,公告日逐例未核实,无过线（932_st_align）。
+933. T+1与涨跌停成交假设审计：抽取20笔交易逐笔核对可成交性；交付 research/helper/933_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 19:25 抽20笔入场一字/开盘涨停0/20、T+1可执行20/20,总体顺延8/247全负偏保守,竞价排队未核实,无过线（933_t1_limit_audit）。
+934. 停牌处理审计：停牌期间持仓估值与复牌后涨跌停连板对终值影响；交付 research/helper/934_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 19:25 W4持仓停牌0/247终值影响零,顺延8笔全跌停各1日,面板复牌首日35.50%触涨跌停,无过线（934_suspension）。
+935. R1池内分流 三档成本×两段×对照组 完整P2固定表；交付 research/helper/935_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 19:25 R1三档终值中位0.0049/0.0037/0.0022x、两段0.0396/0.0954,与439逐位对账,维持证伪无过线（935_r1_p2table）。
 936. R2公告窄口 事件后1/3/5/10日收益，剔除重叠事件后按周t值；交付 research/helper/936_*/（report.md+run.py+output.txt，按P2固定表）
 937. 因子衰减检验：各主线信号2021–2023 vs 2024–2026夏普对比；交付 research/helper/937_*/（report.md+run.py+output.txt，按P2固定表）
 938. 市场状态分段：指数20日涨跌/波动率三分位下各主线表现；交付 research/helper/938_*/（report.md+run.py+output.txt，按P2固定表）
