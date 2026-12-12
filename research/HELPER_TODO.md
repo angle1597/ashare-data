@@ -634,11 +634,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 509. 冷门池熊市表现：指数回撤超10%的区间内收益与回撤。交付 research/helper/509_cold_bear/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:52 熊市靠门+现金躲跌（熊日归因1.0844 vs等权0.5416）非逆势赚钱，熊周超额t=1.55不显著、1%成本转负，不过线（509_cold_bear）。
 510. 冷门池与R1/R2/W4相关性与合并组合回撤。交付 research/helper/510_cold_combo/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:52 冷门+W4相关0.0105、合并终值2.8957回撤-0.1891分散成立但t=1.45不构成新过线，R1/R2并入即摧毁组合（510_cold_combo）。
 511. 冷门池入场时点：次日开盘/次日收盘/次日VWAP差异，一字板顺延处理。交付 research/helper/511_cold_entry_timing/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:52 一字/封涨停买不进应放弃不顺延（三价D0终值全最高，顺延单调降终值恶化回撤），VWAP代理未核实，无过线（511_cold_entry_timing）。
-512. 冷门池持有期扫描：3/5/10/20日，只报全部结果不选最优，附多重检验折扣。交付 research/helper/512_cold_holding_scan/（report.md含P2固定表+run.py+output.txt）。
-513. W4滑点与封板假设压力：封板多封1/3日叠加滑点后终值与两段。交付 research/helper/513_w4_stress/（report.md含P2固定表+run.py+output.txt）。
-514. W4滚动样本外与参数邻域：正式判定是否达标，给明确是/否。交付 research/helper/514_w4_gate/（report.md含P2固定表+run.py+output.txt）。
-515. 随机对照升级：冷门池vs同换手随机1000次分位，给p值。交付 research/helper/515_cold_mc_pvalue/（report.md含P2固定表+run.py+output.txt）。
-516. 全部已试策略总数统计与BH校正后，冷门池与W4还剩多少显著性。交付 research/helper/516_multi_test_final/（report.md含P2固定表+run.py+output.txt）。
+512. 冷门池持有期扫描：3/5/10/20日，只报全部结果不选最优，附多重检验折扣。交付 research/helper/512_cold_holding_scan/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:57 持3/5/10/20日终值1.1954/1.4279/1.9264/1.7900无一≥2，校正后p全=1，短持有被成本吃掉，无过线（512_cold_holding_scan）。
+513. W4滑点与封板假设压力：封板多封1/3日叠加滑点后终值与两段。交付 research/helper/513_w4_stress/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:57 W4封板+滑点双脆弱：多封1/3日终值2.9253/2.8148、叠滑点0.3%晚段跌破1，多持3日崩至0.6930，不过线观察（513_w4_stress）。
+514. W4滚动样本外与参数邻域：正式判定是否达标，给明确是/否。交付 research/helper/514_w4_gate/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:57 W4正式判定否：终值3.7996与两段过、滚动OOS2026折0.9913<1且邻格中位1.8788<2，维持观察不升级（514_w4_gate）。
+515. 随机对照升级：冷门池vs同换手随机1000次分位，给p值。交付 research/helper/515_cold_mc_pvalue/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:57 同换手随机1000次冷门仅92.30分位p=0.07792不显著（早段67.70分位），不过线观察（515_cold_mc_pvalue）。
+516. 全部已试策略总数统计与BH校正后，冷门池与W4还剩多少显著性。交付 research/helper/516_multi_test_final/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:57 两种m下限（17/494）校正后冷门与W4可交易显著性剩0，完整试验数未核实，维持观察（516_multi_test_final）。
 517. 中位数口径复核：冷门池终值中位与均值差异、30种子分布、单只票权重影响。交付 research/helper/517_cold_median_check/（report.md含P2固定表+run.py+output.txt）。
 518. 2026年以来实盘式样本外：冷门池规则冻结后2026-01至今逐周结果，不得改规则。交付 research/helper/518_cold_2026_frozen/（report.md含P2固定表+run.py+output.txt）。
 519. 数据止于2026-12-08的补数检查：列出缺失日、缺失票，补齐到最新交易日，重跑冷门池最近4周。交付 research/helper/519_data_update/（report.md含P2固定表+run.py+output.txt）。
