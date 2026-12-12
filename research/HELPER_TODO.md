@@ -743,8 +743,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 590. 549数据落地复查六：12-10/11日线或12月公告落地则真复跑，未落地更新缺失证据（与549合并判定）。交付 research/helper/590_data_landed_recheck6/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 10:35 数据未全落地与585逐项零变化（面板止12-08、daily_bs止12-09、公告止11-30、data-3y仅价格PARTIAL），新增可回测0天与549合并判定不凑数（590_data_landed_recheck6）。
 
 ### S 节（自续写 2026-12-12 10:35，586–590 已交、无过线，按最接近达标优先续写 591–595；不扫新参数、不做索引/汇总空转）
-591. W4门关2024-26段右尾与主体拆解：586近段去尾为负，逐年门关笔数/去尾均值/尾笔贡献，判近段主体是否已失效，只描述不加门不改442。交付 research/helper/591_w4_gateoff_recent/（report.md含P2固定表+run.py+output.txt）。
-592. 冷门2024-04左尾簇归因描述：588前五入场日的候选构成/行业或市值（字段可得才做，不可得写未核实）/同期等权表现，判聚集是系统性还是选股性，只描述。交付 research/helper/592_cold_lefttail_cluster/（report.md含P2固定表+run.py+output.txt）。
-593. 冷门事件同日聚集校正：7923事件按入场日等权 vs 事件加权净均值/周t对照（587/588聚集延伸），给有效样本诚实边界，只描述。交付 research/helper/593_cold_cluster_weight/（report.md含P2固定表+run.py+output.txt）。
-594. W4门开71笔右尾对照：门开子集去最好5%与最好10笔占比（586门关对照），判门开差是主体差还是尾差，只描述不加门。交付 research/helper/594_w4_gateon_tail/（report.md含P2固定表+run.py+output.txt）。
-595. 549数据落地复查七：12-10/11日线或12月公告落地则真复跑，未落地更新缺失证据（与549合并判定）。交付 research/helper/595_data_landed_recheck7/（report.md含P2固定表+run.py+output.txt）。
+591. W4门关2024-26段右尾与主体拆解：586近段去尾为负，逐年门关笔数/去尾均值/尾笔贡献，判近段主体是否已失效，只描述不加门不改442。交付 research/helper/591_w4_gateoff_recent/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 10:42 近段主体点估计失效但由2026主导（2024-26去尾86笔-0.3528%周t-0.2487；2024去尾+0.9033%/2025+0.0980%仍非负、2026去尾-0.9032%占63%），不判均匀失效不加门无过线（591_w4_gateoff_recent）。
+592. 冷门2024-04左尾簇归因描述：588前五入场日的候选构成/行业或市值（字段可得才做，不可得写未核实）/同期等权表现，判聚集是系统性还是选股性，只描述。交付 research/helper/592_cold_lefttail_cluster/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 10:42 左尾簇=系统性下跌×冷门放大×候选暴增（前五日等权10日-6.179%~-8.876%、候选净-13.461%~-16.256%再低6.627~8.783pp、候选31~91只；行业/市值无字段未核实），不立过滤无过线（592_cold_lefttail_cluster）。
+593. 冷门事件同日聚集校正：7923事件按入场日等权 vs 事件加权净均值/周t对照（587/588聚集延伸），给有效样本诚实边界，只描述。交付 research/helper/593_cold_cluster_weight/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 10:42 名义7923为聚集假象（诚实上限1078入场日/283周/约108非重叠窗口；周cluster t全期+0.160、2021-26+0.498均不显著），只描述无过线（593_cold_cluster_weight）。
+594. W4门开71笔右尾对照：门开子集去最好5%与最好10笔占比（586门关对照），判门开差是主体差还是尾差，只描述不加门。交付 research/helper/594_w4_gateon_tail/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 10:42 门开-门关差-1.2630pp是主体差非尾差（门开尾贡献反高+0.2884pp、主体差-1.5515pp；去尾差扩大-1.6429pp六年全负），不加门无过线（594_w4_gateon_tail）。
+595. 549数据落地复查七：12-10/11日线或12月公告落地则真复跑，未落地更新缺失证据（与549合并判定）。交付 research/helper/595_data_landed_recheck7/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 10:42 数据未全落地与590逐项零变化（面板止12-08、daily_bs止12-09、公告止11-30、data-3y仅价格PARTIAL），新增可回测0天与549合并判定（595_data_landed_recheck7）。
+
+### T 节（自续写 2026-12-12 10:42，591–595 已交、无过线，按最接近达标优先续写 596–600；不扫新参数、不做索引/汇总空转）
+596. W4门关2026年57笔月度拆解：591的2026去尾-0.9032%按月笔数/净均值/去尾均值，判负主体是全年均匀还是少数月份，只描述不加门。交付 research/helper/596_w4_gateoff_2026_monthly/（report.md含P2固定表+run.py+output.txt）。
+597. 冷门候选量最高十分位入场日边际：592候选暴增延伸，按入场日候选数分位（事前可得）报事件净均值/日等权均值/等权差，只描述不立过滤。交付 research/helper/597_cold_crowded_days/（report.md含P2固定表+run.py+output.txt）。
+598. 冷门cluster校正分时代显著性：593周cluster t分三时代与逐年（2021-23 t+3.541为唯一显著段），判显著性是否只剩早段，只描述。交付 research/helper/598_cold_cluster_eras/（report.md含P2固定表+run.py+output.txt）。
+599. W4门开-门关差逐年尾/主体分解：594分解按年拆（尾贡献差 vs 主体贡献差），判主体差是否逐年同号，只描述不加门。交付 research/helper/599_w4_gate_diff_yearly/（report.md含P2固定表+run.py+output.txt）。
+600. 549数据落地复查八：12-10/11日线或12月公告落地则真复跑，未落地更新缺失证据（与549合并判定）。交付 research/helper/600_data_landed_recheck8/（report.md含P2固定表+run.py+output.txt）。
