@@ -1,0 +1,109 @@
+MANIFEST root=/home/hatch/workspace/goals/goal-4/hidden_files run_py_files=386 unique_content=378 dup_copies=8 total_lines=91078 self_excluded=491
+PATTERN shift_neg files=0 lines=0 share_files=0.0000
+PATTERN rolling_center files=0 lines=0 share_files=0.0000
+PATTERN bfill_method files=0 lines=0 share_files=0.0000
+PATTERN interpolate files=0 lines=0 share_files=0.0000
+PATTERN merge_asof files=0 lines=0 share_files=0.0000
+PATTERN scaler_fit files=0 lines=0 share_files=0.0000
+PATTERN shuffle_split files=0 lines=0 share_files=0.0000
+PATTERN pubDate files=28 lines=166 share_files=0.0725
+PATTERN statDate files=22 lines=80 share_files=0.0570
+PATTERN fin_value files=32 lines=156 share_files=0.0829
+PATTERN Cf_any files=285 lines=3346 share_files=0.7383
+PATTERN close_bs files=18 lines=60 share_files=0.0466
+PATTERN industry_any files=25 lines=333 share_files=0.0648
+PATTERN isST_pit files=301 lines=1239 share_files=0.7798
+PATTERN oracle_label files=34 lines=86 share_files=0.0881
+PATTERN future_index files=123 lines=319 share_files=0.3187
+PATTERN same_day_gate files=176 lines=558 share_files=0.4560
+FIN pub_only=6 stat_only=0 both=22 fin_value_files=32 fin_value_no_pub=5
+FIN_VALUE_NO_PUBDATE helper-237/run.py
+FIN_VALUE_NO_PUBDATE helper-267/run.py
+FIN_VALUE_NO_PUBDATE helper-287/run.py
+FIN_VALUE_NO_PUBDATE helper-319/run.py
+FIN_VALUE_NO_PUBDATE helper-340/run.py
+FIN_STATDATE_EFFECTIVE_LINES=4 labelled_files=2 unlabelled_files=0
+  STAT_EFF LABELLED helper-0747/479_cold_rule_sens/run.py:14 filter-only (percentile denominator not recomputed), statDate<=T (unpublished),
+  STAT_EFF LABELLED helper-0747/479_cold_rule_sens/run.py:100 NP_STAT = grid("netProfit", "statDate")                       # misaligned lookahead
+  STAT_EFF LABELLED helper-0747/479_cold_rule_sens/run.py:101 NP_ANN = grid("netProfit", subset=fin["statDate"].str[5:7] == "12")
+  STAT_EFF LABELLED helper-248/run.py:83 print(f"FIN dup code+statDate (restatement-like) with mixed eps sign: {int(((g2.min()<0)&(g2.max()>=0)).sum())} "
+FUTURE_INDEX lines=319 label_exit_entry_ctx=277 unclassified=42 unclassified_files=23
+  FUT_UNCLASS helper-0527/386_limit_board_audit/run.py:305 key=dt.date.fromisoformat(ds).isocalendar()[:2]; wk[key]=wk.get(key,0.0)+np.log(cur[i+1]/cur[i])
+  FUT_UNCLASS helper-0527/387_adj_audit/run.py:39 steps = [(days[ii[s+1]], float(r[s]), float(r[s+1]),
+  FUT_UNCLASS helper-0527/387_adj_audit/run.py:40 float(b[ii[s+1]]/b[ii[s]]-1), float(a[ii[s+1]]/a[ii[s]]-1))
+  FUT_UNCLASS helper-0527/387_adj_audit/run.py:46 step_days = set(ii[s+1] for s in np.where(step_mask)[0])
+  FUT_UNCLASS helper-20/run.py:169 var["S1_top80"]=summarize("V_S1_top80",[(s+1,topk(smart,s,80),s) for s in month_ends if days[s+1]>="2021-01-04"])
+  FUT_UNCLASS helper-20/run.py:170 var["S1_top120"]=summarize("V_S1_top120",[(s+1,topk(smart,s,120),s) for s in month_ends if days[s+1]>="2021-01-04"])
+  FUT_UNCLASS helper-20/run.py:171 var["S1_night_only"]=summarize("V_S1_night",[(s+1,topk(roll20(night),s,100),s) for s in month_ends if days[s+1]>="2021-01-04"])
+  FUT_UNCLASS helper-20/run.py:172 var["S1_mom20"]=summarize("V_S1_mom20",[(s+1,topk(mom20,s,100),s) for s in month_ends if days[s+1]>="2021-01-04"])
+  FUT_UNCLASS helper-20261212-0507/364_paper_fill5d/run.py:225 rows20 = [r for s in range(T-21, T-1) if above[s+1] for r in day_rows(s)]
+  FUT_UNCLASS helper-20261212-0507/364_paper_fill5d/run.py:226 print(f"CONTEXT last20_signal {days[T-21]}..{days[T-2]} gateopen_days={sum(bool(above[s+1]) for s in range(T-21,T-1))}/20")
+  FUT_UNCLASS helper-26deep/26_deep/run.py:230 adj_ratios=[round(meds[i+1]/meds[i],3) if meds[i]>0 else None for i in range(4)],
+  FUT_UNCLASS helper-289/run.py:153 if i == len(dd) - 1 or week_keys[i + 1] != k:
+  FUT_UNCLASS helper-289/run.py:319 if i == len(dd) - 1 or dd[i + 1][:7] != x[:7]:
+  FUT_UNCLASS helper-336/run.py:91 step_list.append((days[ii[s + 1]], syms[j], float(r[s]), float(r[s + 1])))
+  FUT_UNCLASS helper-34/34_delisted/run.py:353 if (vals[i] - 1) * (vals[i + 1] - 1) <= 0 and vals[i] != vals[i + 1]:
+  FUT_UNCLASS helper-34/34_delisted/run.py:354 be = round(float(grid[i] + (1 - vals[i]) * 0.001 / (vals[i + 1] - vals[i])), 4); break
+  FUT_UNCLASS helper-42/42_unlock/run.py:111 rec["post20"]=Cf[t+20,i]/Cf[t-1,i]-1; rec["post20_bench"]=float(np.prod(1+mkt[t:t+21])-1)
+  FUT_UNCLASS helper-44/run.py:198 if meds[i]>=1>=meds[i+1]: be=round(costs[i]+(meds[i]-1)/(meds[i]-meds[i+1])*0.001,4)
+  FUT_UNCLASS helper-46/run.py:226 if meds[i]>=1>=meds[i+1]: be=round(costs[i]+(meds[i]-1)/(meds[i]-meds[i+1])*0.001,4)
+  FUT_UNCLASS helper-52/run.py:210 if meds[i]>=1>=meds[i+1]: be=round(costs[i]+(meds[i]-1)/(meds[i]-meds[i+1])*0.001,4)
+  FUT_UNCLASS helper-58/run.py:176 if days[s+1]<"2021-07-01": continue  # 120日预热后首个完整月末起(面板始于2021-01)
+  FUT_UNCLASS helper-58/run.py:198 if days[s+1]<"2021-01-04": continue
+  FUT_UNCLASS helper-65/65_cold_intraday_entry/run.py:198 cand = mask.copy(); cand[:s] = False; cand[e+1:] = False
+  FUT_UNCLASS helper-65/65_cold_intraday_entry/run.py:443 if (meds[i]-1)*(meds[i+1]-1) <= 0 and meds[i] != meds[i+1]:
+  FUT_UNCLASS helper-65/65_cold_intraday_entry/run.py:444 be = round(float(costs[i]+(1-meds[i])*(costs[i+1]-costs[i])/(meds[i+1]-meds[i])), 4); break
+ADJ Cf_files=285 price_gate_level=255 amt_Cf_x_V=191 ratio_use=285 close_bs_read=18 Cf_without_close_bs=270
+INDUSTRY files=25 snapshot_or_sina=15 pit_marked=5 neither=8
+  IND_SNAPSHOT helper-0517/370_2026_attrib/run.py
+  IND_SNAPSHOT helper-0527/380_w4_ind_mktcap_filter/run.py
+  IND_SNAPSHOT helper-0647/444_industry_map/run.py
+  IND_SNAPSHOT helper-0717/458_industry_pit_bounds/run.py
+  IND_SNAPSHOT helper-106/106_breakout_week/run.py
+  IND_SNAPSHOT helper-107/107_rotation_source/run.py
+  IND_SNAPSHOT helper-20261212-0447/346_industry_conc/run.py
+  IND_SNAPSHOT helper-20261212-0657/447_sw_pilot/run.py
+  IND_SNAPSHOT helper-20261212-0707/452_sw_signal_map/run.py
+  IND_SNAPSHOT helper-270/run.py
+  IND_SNAPSHOT helper-291/run.py
+  IND_SNAPSHOT helper-318/run.py
+  IND_SNAPSHOT helper-45/run.py
+  IND_SNAPSHOT helper-71/71_industry_neutral/run.py
+  IND_SNAPSHOT helper-loop/stage/432_industry/run.py
+  IND_PIT helper-0717/458_industry_pit_bounds/run.py
+  IND_PIT helper-0727/462_sw_gap20/run.py
+  IND_PIT helper-0737/467_sw_std_substitute/run.py
+  IND_PIT helper-20261212-0657/447_sw_pilot/run.py
+  IND_PIT helper-20261212-0707/452_sw_signal_map/run.py
+ST isST_files=301 st_name_pattern_files=6 st_name_without_isST=2
+  ST_NAME_ONLY helper-0737/470_cold_order_sim/run.py
+  ST_NAME_ONLY helper-287/run.py
+SAME_DAY_GATE files=176 lines=558
+SAME_DAY_SPLIT above_t_files=136 elig_t_files=150 NOTE t_semantics_varies_signal_or_entry_manual_check_required
+  SAME_DAY_EX helper-0517/366_gate_ma/run.py lines=[6, 15, 81]
+  SAME_DAY_EX helper-0517/367_pick_rank/run.py lines=[83, 84, 87, 106]
+  SAME_DAY_EX helper-0517/368_slots/run.py lines=[6, 77, 79, 94]
+  SAME_DAY_EX helper-0517/369_threshold_grid/run.py lines=[86]
+  SAME_DAY_EX helper-0517/370_2026_attrib/run.py lines=[83, 84, 110, 230]
+  SAME_DAY_EX helper-0517/371_vs_equalweight/run.py lines=[94, 109]
+  SAME_DAY_EX helper-0527/372_suspend_limitdown_defer/run.py lines=[5, 65, 88, 89, 94, 95]
+  SAME_DAY_EX helper-0527/373_mktcap_quintile/run.py lines=[13, 105, 106, 138, 140, 156]
+  SAME_DAY_EX helper-0527/374_listing_age/run.py lines=[8, 11, 120, 123, 147, 148]
+  SAME_DAY_EX helper-0527/375_price_band/run.py lines=[33, 129, 157, 190, 193, 214]
+  SAME_DAY_EX helper-0527/381_combo_2026/run.py lines=[13, 14, 31, 73, 144, 154]
+  SAME_DAY_EX helper-0527/384_lookahead_audit/run.py lines=[8, 9, 75, 79, 137, 139]
+  SAME_DAY_EX helper-0527/386_limit_board_audit/run.py lines=[249, 250, 286, 287]
+  SAME_DAY_EX helper-0527/388_cost_model/run.py lines=[160, 168, 169, 174, 175]
+  SAME_DAY_EX helper-0527/389_62_capacity/run.py lines=[72, 86, 87, 92, 93]
+ORACLE_LABEL files=34
+SPOT 478_cold_full_replay found=1 ['helper-0747/478_cold_full_replay/run.py']
+SPOT 384_lookahead_audit found=1 ['helper-0527/384_lookahead_audit/run.py']
+SPOT 385_fin_announce_align found=1 ['helper-0527/385_fin_announce_align/run.py']
+SPOT 416_lookahead_check found=1 ['helper-0557/416_lookahead_check/run.py']
+SPOT 436_lookahead found=1 ['helper-0617/out/436_lookahead/run.py']
+SPOT 380_w4_ind_mktcap_filter found=1 ['helper-0527/380_w4_ind_mktcap_filter/run.py']
+SPOT 444_industry_map found=1 ['helper-0647/444_industry_map/run.py']
+SPOT 458_industry_pit_bounds found=1 ['helper-0717/458_industry_pit_bounds/run.py']
+SPOT 479_cold_rule_sens found=1 ['helper-0747/479_cold_rule_sens/run.py']
+NOTE static scan only; hit!=leak, no-hit!=clean (vendor timestamps/adj-factor/industry history not in code).
+NOTE no backtest rerun in 491; terminal/cost/drawdown cells are n/a, not inherited as own evidence.
