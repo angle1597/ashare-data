@@ -1,0 +1,71 @@
+ASSERT984 ok events79 dec26_single=2026-12-04 dn=79 px=237 nb=2799 nov26_px_mean=215.0 isST_true={'2026-12-04': 140, '2026-12-08': 140, '2026-12-09': 0, '2026-12-10': 0, '2026-12-11': 0}
+PANEL 2020-09-28..2026-12-11 T=1503 N=3446 main=3446 window=2021-01-04..2026-12-11
+EVENTS total=79 indep_iso_weeks=55 with_nb=75 executed_seq=48 ev26=27 exec26=17
+DEF px=nonST_t-price_ge3 sequential_order_dependent ST_and_lt3_counted_in_ST_step cause_unverified
+FUNNEL_ORDER main>traded_t>nonST_t>price_ge3>nhist_ge120>traded_t1>open_finite_t1>open_lt_1095
+DEC_EVENT date=2026-12-04 dn=79 px=237 px_share_of_nonST=7.76% nb=2799 exec=True gross_t1open_t5close=0.0434 isST_true_main=140
+DEC_FUNNEL step=main remain=3446 excluded_this_step=NA
+DEC_FUNNEL step=traded_t remain=3192 excluded_this_step=254
+DEC_FUNNEL step=nonST_t remain=3053 excluded_this_step=139
+DEC_FUNNEL step=price_ge3 remain=2816 excluded_this_step=237
+DEC_FUNNEL step=nhist_ge120 remain=2807 excluded_this_step=9
+DEC_FUNNEL step=traded_t1 remain=2807 excluded_this_step=0
+DEC_FUNNEL step=open_finite_t1 remain=2807 excluded_this_step=0
+DEC_FUNNEL step=open_lt_1095 remain=2799 excluded_this_step=8
+DEC_FUNNEL_LIST [3446, 3192, 3053, 2816, 2807, 2807, 2807, 2799] total_excluded_main_to_nb=647 px_share_of_total_excluded=36.63%
+DEC_DAILY 2026-12 all trading days to 12-11 (12-09..11 isST placeholder False UNVERIFIED; 12-11 px t-only nb=NA)
+DAY 2026-12-01 dn=18 px=216 px_share=7.08% funnel=[3446, 3191, 3053, 2837, 2828, 2828, 2828, 2816] nb_elig=2816 isST_true_main=140
+DAY 2026-12-02 dn=0 px=213 px_share=6.98% funnel=[3446, 3190, 3053, 2840, 2831, 2831, 2831, 2820] nb_elig=2820 isST_true_main=140
+DAY 2026-12-03 dn=19 px=211 px_share=6.91% funnel=[3446, 3190, 3053, 2842, 2833, 2832, 2832, 2821] nb_elig=2821 isST_true_main=139
+DAY 2026-12-04 dn=79 px=237 px_share=7.76% funnel=[3446, 3192, 3053, 2816, 2807, 2807, 2807, 2799] nb_elig=2799 isST_true_main=140 <--DEC_EVENT
+DAY 2026-12-07 dn=47 px=240 px_share=7.86% funnel=[3446, 3192, 3053, 2813, 2804, 2803, 2803, 2800] nb_elig=2800 isST_true_main=140
+DAY 2026-12-08 dn=5 px=221 px_share=7.24% funnel=[3446, 3191, 3052, 2831, 2822, 2822, 2822, 2816] nb_elig=2816 isST_true_main=140
+DAY 2026-12-09 dn=12 px=285 px_share=8.93% funnel=[3446, 3192, 3192, 2907, 2898, 2898, 2898, 2894] nb_elig=2894 isST_true_main=0 isST_UNVERIFIED
+DAY 2026-12-10 dn=7 px=274 px_share=8.58% funnel=[3446, 3192, 3192, 2918, 2909, 2908, 2908, 2900] nb_elig=2900 isST_true_main=0 isST_UNVERIFIED
+DAY 2026-12-11 dn=12 px=274 px_share=8.59% funnel_partial main=3446 traded_t=3191 nonST_t=3191 price_ge3=2917 nb_elig=NA(no_t+1) isST_true_main=0 isST_UNVERIFIED
+DIST 2026-12-01..08_pre_placeholder_funnel_complete n=6 px mean=223.0 med=218.5 sd=12.5 min=211 p10=212.0 p25=213.8 p75=233.0 p90=238.5 max=240 | nb_elig mean=2812.0 med=2816.0 min=2799 max=2821
+DIST 2026-12-01..10_980scope_incl_placeholder_09_10 n=8 px mean=237.1 med=229.0 sd=28.4 min=211 p10=212.4 p25=215.2 p75=248.5 p90=277.3 max=285 | nb_elig mean=2833.2 med=2818.0 min=2799 max=2900
+DIST 2026-12-01..11_px_only_incl_placeholder_09_11 n=9 px mean=241.2 med=237.0 sd=29.2 min=211 p10=212.6 p25=216.0 p75=274.0 p90=276.2 max=285
+DIST 2026-12-09..11_placeholder_segment_px_only n=3 px mean=277.7 med=274.0 sd=6.4 min=274 p10=274.0 p25=274.0 p75=279.5 p90=282.8 max=285
+DIST 2026-11_alldays n=21 px mean=199.0 med=187.0 sd=26.6 min=168 p10=173.0 p25=176.0 p75=220.0 p90=234.0 max=250 | nb_elig mean=2830.9 med=2840.0 min=2778 max=2863
+DIST 2021-25_Dec_alldays_pooled n=111 px mean=137.4 med=142.0 sd=30.6 min=76 p10=98.0 p25=112.0 p75=165.0 p90=175.0 max=201 | nb_elig mean=2872.3 med=2888.0 min=2754 max=2972
+DIST 2021-12_alldays n=23 px mean=127.9 med=123.0 sd=19.2 min=96 p10=103.4 p25=113.0 p75=146.5 p90=149.8 max=153 | nb_elig mean=2781.8 med=2780.0 min=2754 max=2819
+DIST 2022-12_alldays n=22 px mean=156.4 med=154.0 sd=12.3 min=138 p10=141.1 p25=146.0 p75=167.0 p90=171.9 max=175 | nb_elig mean=2850.0 med=2850.0 min=2836 max=2870
+DIST 2023-12_alldays n=21 px mean=177.0 med=176.0 sd=11.2 min=160 p10=165.0 p25=169.0 p75=185.0 p90=194.0 max=201 | nb_elig mean=2892.4 med=2896.0 min=2874 max=2909
+DIST 2024-12_alldays n=22 px mean=122.3 med=117.5 sd=29.1 min=76 p10=90.5 p25=101.0 p75=150.0 p90=161.9 max=171 | nb_elig mean=2920.5 med=2922.0 min=2884 max=2972
+DIST 2025-12_alldays n=23 px mean=106.7 med=109.0 sd=9.1 min=91 p10=93.2 p25=98.5 p75=112.5 p90=116.0 max=119 | nb_elig mean=2919.8 med=2915.0 min=2906 max=2937
+NOV_DAILY_PX 11-02:187 11-03:187 11-04:181 11-05:168 11-06:176 11-09:174 11-10:174 11-11:169 11-12:173 11-13:181 11-16:185 11-17:195 11-18:195 11-19:211 11-20:234 11-23:228 11-24:233 11-25:250 11-26:245 11-27:220 11-30:213
+PCTILE px237_vs_2026-12-01..08_alldays n=6 share_below=66.7% share_le=83.3% diff_vs_mean=+14.0 diff_vs_med=+18.5
+PCTILE px237_vs_2026-11_alldays n=21 share_below=90.5% share_le=90.5% diff_vs_mean=+38.0 diff_vs_med=+50.0
+PCTILE px237_vs_2021-25_Dec_alldays n=111 share_below=100.0% share_le=100.0% diff_vs_mean=+99.6 diff_vs_med=+95.0
+PCTILE px237_vs_2026-11_events n=5 share_below=80.0% share_le=80.0% diff_vs_mean=+22.0 diff_vs_med=+26.0
+PCTILE px237_vs_2021-25_Dec_events n=3 share_below=100.0% share_le=100.0% diff_vs_mean=+86.0 diff_vs_med=+87.0
+CMP_EVENT 2026-11-16 dn=80 px=185 nb=2852 funnel=[3446, 3190, 3049, 2864, 2855, 2855, 2855, 2852]
+CMP_EVENT 2026-11-17 dn=82 px=195 nb=2838 funnel=[3446, 3190, 3049, 2854, 2845, 2845, 2845, 2838]
+CMP_EVENT 2026-11-19 dn=80 px=211 nb=2827 funnel=[3446, 3190, 3049, 2838, 2829, 2829, 2829, 2827]
+CMP_EVENT 2026-11-20 dn=86 px=234 nb=2797 funnel=[3446, 3189, 3049, 2815, 2806, 2804, 2804, 2797]
+CMP_EVENT 2026-11-25 dn=67 px=250 nb=2778 funnel=[3446, 3189, 3050, 2800, 2791, 2791, 2791, 2778]
+CMP_EVENT 2023-12-22 dn=55 px=187 nb=2884 funnel=[3446, 3190, 3093, 2906, 2886, 2886, 2886, 2884]
+CMP_EVENT 2024-12-17 dn=148 px=116 nb=2934 funnel=[3446, 3163, 3070, 2954, 2943, 2943, 2943, 2934]
+CMP_EVENT 2024-12-23 dn=185 px=150 nb=2896 funnel=[3446, 3164, 3069, 2919, 2909, 2908, 2908, 2896]
+MEAN_FUNNEL dec26_single_event n=1 main=3446.0 traded_t=3192.0 nonST_t=3053.0 price_ge3=2816.0 nhist_ge120=2807.0 traded_t1=2807.0 open_finite_t1=2807.0 open_lt_1095=2799.0 px_mean=237.0
+MEAN_FUNNEL nov26_events n=5 main=3446.0 traded_t=3189.6 nonST_t=3049.2 price_ge3=2834.2 nhist_ge120=2825.2 traded_t1=2824.8 open_finite_t1=2824.8 open_lt_1095=2818.4 px_mean=215.0
+MEAN_FUNNEL 2021-25_Dec_events n=3 main=3446.0 traded_t=3172.3 nonST_t=3077.3 price_ge3=2926.3 nhist_ge120=2912.7 traded_t1=2912.3 open_finite_t1=2912.3 open_lt_1095=2904.7 px_mean=151.0
+MEAN_FUNNEL 2026-12-01..08_alldays n=6 main=3446.0 traded_t=3191.0 nonST_t=3052.8 price_ge3=2829.8 nhist_ge120=2820.8 traded_t1=2820.5 open_finite_t1=2820.5 open_lt_1095=2812.0 px_mean=223.0
+MEAN_FUNNEL 2026-11_alldays n=21 main=3446.0 traded_t=3190.5 nonST_t=3050.1 price_ge3=2851.1 nhist_ge120=2840.7 traded_t1=2840.3 open_finite_t1=2840.3 open_lt_1095=2830.9 px_mean=199.0
+MEAN_FUNNEL 2021-25_Dec_alldays n=111 main=3446.0 traded_t=3163.5 nonST_t=3046.7 price_ge3=2909.3 nhist_ge120=2882.3 traded_t1=2881.4 open_finite_t1=2881.4 open_lt_1095=2872.3 px_mean=137.4
+DIFF dec_event_minus_nov26_event_mean px=+22.0 nb=-19.4
+DIFF dec_event_minus_oldDec_event_mean px=+86.0 nb=-105.7
+DIFF dec_event_minus_dec01_08_allday_mean px=+14.0 nb=-13.0
+NOTE dec_event_2026-12-04 precedes isST placeholder segment; placeholder inflates 12-09..11 nonST base and px, unverified
+NOTE single event: no Dec-2026 event-layer mean/median beyond the event itself; cause unverified
+EXEC cost=0.0025 term=1.6661 mdd=-0.1734 n=48
+EXEC cost=0.005 term=1.4791 mdd=-0.1759 n=48
+EXEC cost=0.01 term=1.1647 mdd=-0.1869 n=48
+SEG05 2021-23=1.1061 2024-26_ratio=1.3372
+YEARLY05_exec_curve={2021: 1.0765, 2022: 0.9787, 2023: 1.0498, 2024: 1.1054, 2025: 1.162, 2026: 1.0411}
+YEAR_EVENTS 2021=12 2022=12 2023=2 2024=19 2025=7 2026=27
+BENCH term=1.3572 mdd=-0.3080
+WEEKLY n=304 t_self=1.089 t_vs_bench=0.157
+TRIALS=1 descriptive Dec single-event px composition only, no rule/filter/search; cause unverified
+DONE
