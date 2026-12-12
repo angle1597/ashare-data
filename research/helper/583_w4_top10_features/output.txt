@@ -1,0 +1,69 @@
+FILE daily_bs.parquet bytes=194997967 sha256=4d6797284bb9cd15b0b4044c6f996a88a2e5af87bc4ee23774bc174cb2cc2fbc num_rows=6648798
+LEAN_DECODE amount n=6648798 null=11015 schema_has_amount=True
+LEAN_DECODE preclose n=6648798 null=2 date_dicts=[2168, 2168, 2168, 2168, 2168, 2168, 2168] code_dicts=[538, 530, 550, 526, 540, 534, 185]
+PANEL T=1500 N=3446 2020-09-28..2026-12-08
+ALIGN parquet_rows_in_panel=4737721/6648798
+FUNNEL adj lu_prev=90574 no_lu_prev2=67927 main_valid_nonST_price3=54278 rp60_le05=11971 open_band_9697=220
+FUNNEL preclose_raw lu_prev=97329 no_lu_prev2=71652 main_valid_nonST_price3=56949 rp60_le05=12727 open_band_9697=234
+FIRST_ROW_EXCLUDED n=5 2023-09-26/sh603276 2023-12-28/sh603004 2025-02-05/sz001395 2025-04-25/sh603202 2026-08-05/sz001232
+SETS adj=220 preclose_excl_first=229 adj_subset_pre=True extra=9 adj_only=0
+CACHE_KEYS ['O', 'C', 'H', 'L', 'V', 'days', 'syms'] has_amount=False parquet_schema=['date', 'code', 'open', 'high', 'low', 'close', 'preclose', 'volume', 'amount', 'turn', 'tradestatus', 'isST', 'pctChg', '__index_level_0__']
+
+== REPRO adj220 n=220 top10_sum_net005=+1.822159 total_sum_net005=+1.869564 top10_share=0.9746 (576: 0.9746) rest210_sum_net005=+0.047405 top10_gross_min=+0.137835 rest_gross_max=+0.130556 ==
+MISSING rp60 top10=0/10 rest210=0/210
+MISSING band_pos top10=0/10 rest210=0/210
+MISSING amt_pct_lu top10=0/10 rest210=0/210
+MISSING amt_pct_entry top10=0/10 rest210=0/210
+MISSING amt_lu top10=0/10 rest210=0/210
+MISSING amt_entry top10=0/10 rest210=0/210
+
+FEATURE rp60_t-1
+  TOP10  n=10 mean=+0.343600 median=+0.377720 sd=0.146583 p10=+0.116164 p25=+0.253333 p75=+0.472818 p90=+0.477721 min=+0.115470 max=+0.487488
+  REST210 n=210 mean=+0.352241 median=+0.365712 sd=0.099111 p10=+0.213115 p25=+0.281047 p75=+0.433307 p90=+0.473209 min=+0.101327 max=+0.497462
+  DIFF top10-rest mean=-0.008641 median=+0.012008 auc_P_top_gt_rest=0.5186
+
+FEATURE band_pos_0to1
+  TOP10  n=10 mean=+0.589991 median=+0.594180 sd=0.294508 p10=+0.244261 p25=+0.464259 p75=+0.857815 p90=+0.921474 min=+0.038415 max=+0.935484
+  REST210 n=210 mean=+0.564154 median=+0.558164 sd=0.291960 p10=+0.153846 p25=+0.323947 p75=+0.824374 p90=+0.956521 min=+0.004700 max=+0.999250
+  DIFF top10-rest mean=+0.025836 median=+0.036016 auc_P_top_gt_rest=0.5269
+
+FEATURE open_ratio
+  TOP10  n=10 mean=+0.965900 median=+0.965942 sd=0.002945 p10=+0.962443 p25=+0.964643 p75=+0.968578 p90=+0.969215 min=+0.960384 max=+0.969355
+  REST210 n=210 mean=+0.965642 median=+0.965582 sd=0.002920 p10=+0.961538 p25=+0.963239 p75=+0.968244 p90=+0.969565 min=+0.960047 max=+0.969992
+  DIFF top10-rest mean=+0.000258 median=+0.000360 auc_P_top_gt_rest=0.5269
+
+FEATURE amt_pct_lu_day_t-1
+  TOP10  n=10 mean=+0.842304 median=+0.892545 sd=0.163892 p10=+0.724227 p25=+0.784464 p75=+0.944857 p90=+0.990324 min=+0.440764 max=+0.994669
+  REST210 n=210 mean=+0.752901 median=+0.790720 sd=0.191801 p10=+0.478794 p25=+0.661458 p75=+0.904842 p90=+0.964752 min=+0.077220 max=+0.999373
+  DIFF top10-rest mean=+0.089403 median=+0.101825 auc_P_top_gt_rest=0.6586
+
+FEATURE amt_pct_entry_day_t_expost
+  TOP10  n=10 mean=+0.917771 median=+0.927110 sd=0.084921 p10=+0.855058 p25=+0.899247 p75=+0.980636 p90=+0.994008 min=+0.711146 max=+0.996509
+  REST210 n=210 mean=+0.798905 median=+0.835150 sd=0.156254 p10=+0.594087 p25=+0.704427 p75=+0.921658 p90=+0.966808 min=+0.054143 max=+0.999060
+  DIFF top10-rest mean=+0.118867 median=+0.091961 auc_P_top_gt_rest=0.7624
+
+FEATURE amt_lu_yuan (raw, yuan as in parquet; unit unverified beyond column name)
+  TOP10 n=10 mean=1308580197 median=542829895 p25=270210722 p75=1280377847 min=65297883 max=7010825031
+  REST210 n=210 mean=589639917 median=283407117 p25=159617616 p75=590625639 min=12556987 max=8186049499
+
+FEATURE amt_entry_yuan (raw, yuan as in parquet; unit unverified beyond column name)
+  TOP10 n=10 mean=1980528822 median=996748290 p25=551845719 p75=1859165550 min=204973767 max=9157198776
+  REST210 n=210 mean=660252531 median=350400381 p25=187146421 p75=715642438 min=5525097 max=6339863272
+
+== TOP10 DETAIL ==
+TOP rank=1 entry=2022-03-03 lu=2022-03-02 sym=sh603963 gross=+0.260000 net005=+0.255000 rp60=0.465986 band_pos=0.038415 open_ratio=0.960384 amt_pct_lu=0.440764 amt_pct_entry=0.711146 amt_lu=65297883 amt_entry=204973767
+TOP rank=2 entry=2026-08-05 lu=2026-08-04 sym=sz001267 gross=+0.253148 net005=+0.248148 rp60=0.116241 band_pos=0.570003 open_ratio=0.965700 amt_pct_lu=0.880527 amt_pct_entry=0.903762 amt_lu=752887199 amt_entry=1031135878
+TOP rank=3 entry=2026-03-27 lu=2026-03-26 sym=sz002361 gross=+0.247920 net005=+0.242920 rp60=0.335267 band_pos=0.935484 open_ratio=0.969355 amt_pct_lu=0.958268 amt_pct_entry=0.986495 amt_lu=1875878838 amt_entry=3538826350
+TOP rank=4 entry=2024-04-24 lu=2024-04-23 sym=sz002883 gross=+0.207627 net005=+0.202627 rp60=0.308800 band_pos=0.919918 open_ratio=0.969199 amt_pct_lu=0.822167 amt_pct_entry=0.871049 amt_lu=239758076 amt_entry=303150726
+TOP rank=5 entry=2026-08-05 lu=2026-08-04 sym=sh600105 gross=+0.162678 net005=+0.157678 rp60=0.115470 band_pos=0.267133 open_ratio=0.962671 amt_pct_lu=0.994669 amt_pct_entry=0.993730 amt_lu=7010825031 amt_entry=9157198776
+TOP rank=6 entry=2022-09-26 lu=2022-09-23 sym=sz002514 gross=+0.156051 net005=+0.151051 rp60=0.487488 band_pos=0.913580 open_ratio=0.969136 amt_pct_lu=0.989841 amt_pct_entry=0.996509 amt_lu=1456208063 amt_entry=2020828738
+TOP rank=7 entry=2026-07-31 lu=2026-07-30 sym=sh603171 gross=+0.152000 net005=+0.147000 rp60=0.234843 band_pos=0.455269 open_ratio=0.964553 amt_pct_lu=0.755723 amt_pct_entry=0.897742 amt_lu=361568662 amt_entry=962360702
+TOP rank=8 entry=2022-05-19 lu=2022-05-18 sym=sz002518 gross=+0.149444 net005=+0.144444 rp60=0.420174 band_pos=0.618357 open_ratio=0.966184 amt_pct_lu=0.904563 amt_pct_entry=0.943123 amt_lu=457354693 amt_entry=715264511
+TOP rank=9 entry=2025-04-18 lu=2025-04-17 sym=sh603002 gross=+0.145455 net005=+0.140455 rp60=0.475096 band_pos=0.491228 open_ratio=0.964912 amt_pct_lu=0.771897 amt_pct_entry=0.911097 amt_lu=237718429 amt_entry=497372789
+TOP rank=10 entry=2021-10-20 lu=2021-10-19 sym=sz002538 gross=+0.137835 net005=+0.132835 rp60=0.476636 band_pos=0.690519 open_ratio=0.966905 amt_pct_lu=0.904624 amt_pct_entry=0.963058 amt_lu=628305096 amt_entry=1374175985
+
+== REST210 gross context ==
+REST210 gross mean=+0.005226 median=+0.003829 net005_mean=+0.000226
+TOP10 gross mean=+0.187216 median=+0.159364 net005_mean=+0.182216
+TRIALS 1 descriptive calibre: 3 features (rp60, band_pos, amt_pct) x top10 vs rest210; amt_pct shown at 2 timings (t-1 primary, t ex-post); zero new params, no scan, no threshold, no filter proposed.
+NOTE n=10: power very low, all diffs descriptive only, ex-post grouping by realised gross; any apparent separation is hypothesis-generating at most and must not be turned into a filter on this sample. amt_pct denominator=main-board panel stocks with finite amount>0 that day (panel 3446 incl delisted, not full-market); amount unit/coverage beyond parquet column unverified; open-fill and sealed-limit-down deferral approx unverified as in 576. Paper only, no orders.
