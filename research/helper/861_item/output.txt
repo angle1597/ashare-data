@@ -1,0 +1,32 @@
+item=861_paper_ledger_precheck date=2026-12-12 paper_start_92_99=2026-12-14 formal_paper_rows=0
+sources=HELPER_TODO:92,99,63,120,846; 846_item/tracking21col; 763_w4_paper_log/20col; 287(52+21); 340_paper_README31; 812_template21; 63_cold_2026-12-09.json; 120_w4_json=未核实(404未拉到)
+check92 items=13 covered=3 partial=7 gap=3 covered_rate=0.2308 covered_or_partial_rate=0.7692
+92-1 status=partial need=只记2026-12-14起新信号(起始过滤) evidence=763 signal_date可过滤;无起始守卫/冻结标记列
+92-2 status=partial need=信号定义:T-1涨停且此前未涨停 evidence=763 signal_pct+lu_t_1+lu_t_2;但763口径t-1,t-2双未涨停严于120的T-2未涨停,92原文未写明取哪版
+92-3 status=covered need=rp60<=0.5 evidence=763 rp60列
+92-4 status=partial need=开盘带[0.96,0.97]落带判定 evidence=763 entry_open/entry_open_chg_pct/in_band_3_4pct;120称9:26竞价价判带,763用日线开盘代理,actual_buy_price=未核实
+92-5 status=partial need=满50笔计数(笔=落带成交且已完成?) evidence=763 status=completed_sim可数;92未定义笔是信号/落带/成交/完成,未完成与顺延是否计入未写
+92-6 status=covered need=扣0.5%净收益逐笔 evidence=763 net_ret_pct_cost0p5+gross_ret_pct
+92-7 status=covered need=净均值<0.005退役 / >=0.01维持(均值可算) evidence=由92-6逐笔直算
+92-8 status=partial need=周t>2(周分组键+周聚合+t公式) evidence=signal/entry/sell三日期都在可分组;但按哪日归周、周内均值还是求和、t对0还是对基准,92未预注册
+92-9 status=gap need=中间区[0.005,0.01)及>=0.01但t<=2的处置 evidence=92原文无此格处置
+92-10 status=gap need=期间禁调参(参数版本留痕) evidence=763日志无参数版本/哈希列(437有指纹但非92台账列)
+92-11 status=partial need=禁延迟追价(入场时点证据) evidence=entry_date=信号次日可核;无9:25/9:26竞价快照时间戳列,120的竞价价未核实
+92-12 status=gap need=同日多只落带如何计数(全记/单票) evidence=763全记逐只;92未定单票选择或全记等权,763报告亦注未定
+92-13 status=partial need=卖出顺延(跌停/停牌)实际卖出日 evidence=763仅sell_date一列+status,无计划/实际双列
+check99 items=12 covered=3 partial=7 gap=2 covered_rate=0.2500 covered_or_partial_rate=0.8333
+99-1 status=partial need=12-14起纸面3个月(起止日) evidence=812模板12-14首记;846记录器START=2026-12-15且拒绝更早行,与99的12-14差1日;3个月到期日(自然月/交易日)未写
+99-2 status=covered need=逐日候选数 evidence=812 formal_candidates清单/287 candidates_n/63 funnel.pool;846仅逐只行、零入选日无行须靠日志注明
+99-3 status=covered need=逐日门状态 evidence=812 signal/entry/and_gate_open三列;287 gate_entry;846 gate_open单列且来源未核实
+99-4 status=partial need=扣0.5%净收益逐日/累计<=0判别 evidence=812 formal_nav_0.5pct逐日NAV(未平仓预扣全额成本);累计指NAV-1还是逐笔净和,99未写
+99-5 status=gap need=候选枯竭日定义 evidence=99未定义:零候选?候选<空槽?门关日算不算?287 zero_candidate_yn/812空清单只能算零候选一种
+99-6 status=partial need=枯竭占比分母(3个月交易日/缺数据日) evidence=812无候选/双关日照常记行可作分母;缺数据日计入与否未写
+99-7 status=covered need=成交/买入数与可买性 evidence=812 formal_buys;287 buyable_yn+unbuyable_reason;846 buyable+reason
+99-8 status=partial need=持有10日退出与顺延实际日 evidence=812 exits_due_today+notes自由文本actual_exit;287 actual_exit_date/price双列;846 exit=T+2描述列非62持10日口径,单独用846不够
+99-9 status=partial need=62规则全冻结留痕(版本/哈希) evidence=812冻结哈希在报告不在逐行;340 strategy_version逐日;846无版本列
+99-10 status=partial need=禁叠过滤(被过滤留痕) evidence=287 exclude_reason+漏斗;63 earnings_excluded;812无逐只排除列
+99-11 status=partial need=期满未平仓估值 evidence=812逐日标记NAV含未平仓;63 equity未扣未平仓成本与812预扣口径不一致
+99-12 status=gap need=12-14前存量仓(首批2只卖12-23)是否计入累计 evidence=99未写;63 prior_positions单列、812起始NAV=1.0
+total items=25 covered=6 partial=14 gap=5 covered_rate=0.2400 covered_or_partial_rate=0.8000
+key_conflicts=846_START_2026-12-15_vs_99_2026-12-14; 763_lu_t1t2_stricter_than_120; 846_exit_T+2_vs_62_hold10; 63_equity_no_open_cost_vs_812_prededuct
+verdict=NOT_READY_AS_IS_字段大体在但5项gap+多项口径未预注册,首记前须写死(本项只核查不改规则)
