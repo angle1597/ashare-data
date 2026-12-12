@@ -1,0 +1,15 @@
+mode=dry (12-14 not yet reached; validating checker on existing 1152/formal evidence)
+[PASS] dry.fetch_1152_output: path=research/helper/1152_recorder-venv-rerun/output.txt status=200 chars=5000
+[PASS] dry.recorder_exit_codes: parsed_from_1152_output={'63_original_venv': '0', '64_original_venv': '0'} (1152: venv-paper rerun, fastparquet fix)
+[PASS] dry.1152_real_0925_line: 1152 stdout real_0925/proxy_gap/missing_gap=('0', '2', '0') -> real auction unverified pre-12-14
+[PASS] dry.fetch_formal_64_json: path=research/helper/paper/cold_auction_2026-12-09.json status=200 chars=1999
+[PASS] dry.formal64.top_fields: all 8 present signal_date=2026-12-09
+[PASS] dry.formal64.gap_stats_fields: gap_stats={'n_rows': 2, 'n_candidate': 0, 'n_position': 2, 'n_real_0925': 0, 'n_proxy_gap': 2, 'n_missing_gap': 0, 'gap_pct_median': 0.0048, 'gap_pct_mean': 0.0048, 'gap_pct_min': -0.1908, 'gap_pct_max': 0.2004, 'n_gap_gt_5pct': 0, 'n_gap_lt_minus_5pct': 0, 'n_gap_abs_ge_9p5pct_sealed_like': 0}
+[PASS] dry.formal64.row_fields: rows=2 missing=[]
+[PASS] dry.formal64.real_0925_count: recount=0 gap_stats.n_real_0925=0 n_rows=2
+[PASS] dry.formal64.proxy_gap_recompute: gap_pct_proxy matches (proxy_open/preclose-1)*100 for all rows with proxy
+[UNVERIFIED] dry.formal64.real_vs_proxy_diff: computed=0/2 diffs(code,real-proxy,diff_pct)=[('001234', None, None), ('002999', None, None)] -- no real 09:25 price yet, diff unverified
+  row 001234 泰慕士 role=position target=2026-12-09 source=proxy_open_not_0925_auction auction_0925=None vol_lots=None orders=None unmatched=None proxy_open=20.0 preclose=19.96 gap_pct_proxy=0.2004 status=proxy_only_auction_未核实
+  row 002999 天禾股份 role=position target=2026-12-09 source=proxy_open_not_0925_auction auction_0925=None vol_lots=None orders=None unmatched=None proxy_open=5.23 preclose=5.24 gap_pct_proxy=-0.1908 status=proxy_only_auction_未核实
+[UNVERIFIED] dry.real_auction_present: n_real_0925=0/2: expected 0 before 2026-12-14 first snapshot; live mode must show n_real_0925==n_rows>0 to PASS
+verdict dry_checker=PASS real_0925_auction=unverified_until_2026-12-14 no_rule_change=True repo_writes=none
