@@ -1,0 +1,17 @@
+FIELDS count=42 (550的34+559的2+影子专属6=42)
+HEADER signal_id,ledger_version,strategy_variant,is_example,count_for_judge,signal_date,entry_date,symbol,is_st_pit,prev_close_adj,signal_close_adj,signal_ret,limit_rule,limit_threshold,limit_price_raw,limit_price_source,limit_price_official_raw,limit_hit,prev2_limit_hit,rp60,open_ratio,band_low,band_high,band_hit,entry_open,exit_date_planned,exit_date_actual,exit_close,gross_ret,cost_rate,net_ret,exit_deferred,status,week_id,recorded_at,note,preclose_raw,preclose_source,is_first_row,entry_ref_type,shadow_prereg_id,shadow_start_date
+RHU preclose=7.85 rate=0.1 limit=8.64 expect=8.64 PASS
+RHU preclose=4.35 rate=0.1 limit=4.79 expect=4.79 PASS
+RHU preclose=10.1 rate=0.05 limit=10.61 expect=10.61 PASS
+RHU preclose=3.0 rate=0.1 limit=3.30 expect=3.30 PASS
+RHU preclose=3.0 rate=0.05 limit=3.15 expect=3.15 PASS
+LIMIT_HIT exact=1 below=0 first_row_excluded=0 preclose_missing=None(未核实不编) PASS
+NET_RET exit10/entry9.5-1-0.005=0.047632 PASS
+EXAMPLE validate=PASS count_for_judge=0 status=EXAMPLE_DRYRUN
+NEGATIVE 6/6 rejected (442/92混入,official填值,source冒充,未启动计数,首行触发) PASS
+JUDGE_NOT_STARTED verdict=PENDING_NOT_STARTED n_counted=0 (合成50笔也不判定,模板不启动) PASS
+JUDGE_FORMULA maintain: verdict=MAINTAIN n=50 mean=1.0000% weekly_t=60.0 PASS (合成,非收益证据)
+JUDGE_FORMULA retire: verdict=RETIRE n=50 mean=-0.1000% weekly_t=None PASS (合成,非收益证据)
+JUDGE_FORMULA gap: verdict=GAP_UNDEFINED n=50 mean=0.2000% weekly_t=None PASS (合成,非收益证据)
+CSV_TEMPLATE header42+example1行 与FIELDS一致 PASS
+VERDICT 模板自检全过;状态=NOT_STARTED(未另立预注册);独立满50线已写死但不启动;与442(adj220)/92(A95)互不混用;无过线候选
