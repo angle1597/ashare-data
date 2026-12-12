@@ -1453,8 +1453,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1136. SUMMARY补1127–1131：把1127–1130结论补入research/helper/SUMMARY.md总表并核数字溯源，正式过线无则明说无；交付 research/helper/1136_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 23:44 1127-1130四行补入SUMMARY总表25→29行,26个关键数字逐字溯源全OK fails=0,正式过线仍0(1136_summary-add-1127-1131)。
 
 ### CZ节（自续写 2026-12-12 23:44，CY节1132–1136全交、无过线，按1132回撤改善/1133隔夜负段/1134两腿发现续写1137–1141；不扫新参数、不做索引空转）
-1137. eps过滤冷门+恐慌两腿版：1132的epsTTM>0冷门与恐慌1/2等权（口径同1134），终值/回撤/逐年与1134两腿及三腿对照，trials=1不改冻结；交付 research/helper/1137_*/（report.md+run.py+output.txt，按P2固定表）
-1138. W4入场日收盘卖一格：1133隔夜段为负，W4改开盘买入场日收盘卖（只吃入场日内段）一格预注册，终值/回撤/逐年与现行次日收盘卖对照，trials=1不改冻结；交付 research/helper/1138_*/（report.md+run.py+output.txt，按P2固定表）
-1139. 两腿版成本压力：1134两腿1%成本终值与盈亏平衡成本插值，逐腿对照1128，trials=1只描述；交付 research/helper/1139_*/（report.md+run.py+output.txt，按P2固定表）
-1140. 冷门eps过滤逐年候选枯竭审计：1132过滤后逐年候选数/门开率/笔数与原冷门对照，判回撤改善是否靠少交易，只描述；交付 research/helper/1140_*/（report.md+run.py+output.txt，按P2固定表）
-1141. SUMMARY补1132–1136：五项结论补入research/helper/SUMMARY.md总表并核数字溯源，正式过线无则明说无；交付 research/helper/1141_*/（report.md+run.py+output.txt，按P2固定表）
+1137. eps过滤冷门+恐慌两腿版：1132的epsTTM>0冷门与恐慌1/2等权（口径同1134），终值/回撤/逐年与1134两腿及三腿对照，trials=1不改冻结；交付 research/helper/1137_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 23:52 eps冷门+恐慌两腿0.5%终值中位2.1780回撤-0.2332逐年6/6正,与1134两腿基本打平(比0.9891配对t0.16)eps回撤改善未传导组合层,伪样本外真OOS未核实无过线(1137_eps-cold-panic-two-leg)。
+1138. W4入场日收盘卖一格：1133隔夜段为负，W4改开盘买入场日收盘卖（只吃入场日内段）一格预注册，终值/回撤/逐年与现行次日收盘卖对照，trials=1不改冻结；交付 research/helper/1138_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 23:52 入场日收盘卖假想终值4.2042回撤-0.2331优于现行3.4146,但T+1当日买不能当日卖不可执行只诊断,配对t0.35,无过线(1138_w4-entryclose-sell-nonexec)。
+1139. 两腿版成本压力：1134两腿1%成本终值与盈亏平衡成本插值，逐腿对照1128，trials=1只描述；交付 research/helper/1139_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 23:52 两腿1%成本终值1.6043回撤-0.2568,盈亏平衡插值1.7529%高于三腿1.5894%,逐腿复核1128全等,trials=1无过线(1139_two-leg-1pct-breakeven)。
+1140. 冷门eps过滤逐年候选枯竭审计：1132过滤后逐年候选数/门开率/笔数与原冷门对照，判回撤改善是否靠少交易，只描述；交付 research/helper/1140_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 23:52 eps剔除率逐年升至2024-26年43-45%,入场693→608笔利用率59.83%→52.85%,回撤改善约一半量级与少交易同阶不能排除靠少交易,无过线(1140_cold-eps-yearly-exhaustion-audit)。
+1141. SUMMARY补1132–1136：五项结论补入research/helper/SUMMARY.md总表并核数字溯源，正式过线无则明说无；交付 research/helper/1141_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 23:52 1132-1136五行补入SUMMARY总表29→34行,31个关键数字逐字溯源fails=0,正式过线仍0(1141_summary-add-1132-1136)。
+
+### DA节（自续写 2026-12-12 23:52，CZ节1137–1141全交、无过线，按1137打平/1138不可执行/1140少交易疑点续写1142–1146；不扫新参数、不做索引空转）
+1142. eps两腿成本压力：1137两腿1%成本终值与盈亏平衡插值，逐腿对照1139/1128，trials=1只描述；交付 research/helper/1142_*/（report.md+run.py+output.txt，按P2固定表）
+1143. W4次日开盘卖一格：1138不可执行的T+1可执行版，开盘买次日开盘卖（避离场日日内段）一格预注册，终值/回撤/逐年与现行次日收盘卖对照，trials=1不改冻结；交付 research/helper/1143_*/（report.md+run.py+output.txt，按P2固定表）
+1144. 冷门eps被剔候选前向收益逐年：1140的2024被剔尾部更差逐年展开，被剔vs保留前向分布，只描述不立过滤；交付 research/helper/1144_*/（report.md+run.py+output.txt，按P2固定表）
+1145. 两腿版逐年vs等权周t：1134两腿逐年周差t与1137eps两腿并排，判哪年靠运气，只描述；交付 research/helper/1145_*/（report.md+run.py+output.txt，按P2固定表）
+1146. SUMMARY补1137–1141：五项结论补入research/helper/SUMMARY.md总表并核数字溯源，正式过线无则明说无；交付 research/helper/1146_*/（report.md+run.py+output.txt，按P2固定表）
