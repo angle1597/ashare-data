@@ -1,0 +1,42 @@
+orig=/home/hatch/workspace/goals/goal-4/hidden_files/helper-0557-1213/1343_2015-backfill-pilot/run.py bytes=8317 sha256=ba6a8a8b7562fd40fca479327cfec1fd5c382bbe5f761f53e2dd50a5c86ac61d
+check replace1_old_occurs_exactly_once=True count=1 old='START, END = "2015-01-01", "2018-08-31"'
+check replace1_new_present_once=True new='START = os.environ.get("PILOT_START", "2015-01-01")\nEND = os.environ.get("PILOT_END", "2018-08-31")'
+check replace2_old_occurs_exactly_once=True count=1 old='SAMPLE = ["sh.600000", "sz.000001", "sh.601021", "sh.600432", "sz.000511"]'
+check replace2_new_present_once=True new='SAMPLE = os.environ.get("PILOT_CODES", "sh.600000,sz.000001,sh.601021,sh.600432,sz.000511").split(",")'
+check replace3_old_occurs_exactly_once=True count=1 old='DAILY_BS = f"{H}/workspace/18w-work/data/daily_bs.parquet"'
+check replace3_new_present_once=True new='DAILY_BS = os.environ.get("DAILY_BS", f"{H}/workspace/18w-work/data/daily_bs.parquet")'
+check default_or_env_token_present[sh.600000,sz.000001,sh.601021,sh.600432,sz.000511]=True
+check default_or_env_token_present["2015-01-01"]=True
+check default_or_env_token_present["2018-08-31"]=True
+check default_or_env_token_present[f"{H}/workspace/18w-work/data/daily_bs.parquet"]=True
+check default_or_env_token_present["PILOT_CODES"]=True
+check default_or_env_token_present["PILOT_START"]=True
+check default_or_env_token_present["PILOT_END"]=True
+check default_or_env_token_present["DAILY_BS"]=True
+check only_target_lines_changed_revert_equals_orig=True
+diff_minus_lines=3 diff_plus_lines=4
+check diff_is_3_minus_4_plus=True
+check orig_compiles=True
+check patched_compiles=True
+patch_written=/home/hatch/workspace/goals/goal-4/hidden_files/helper-0617-1213/1361_1343-env-patch-draft/1343_env_override.patch bytes=968
+draft_written=/home/hatch/workspace/goals/goal-4/hidden_files/helper-0617-1213/1361_1343-env-patch-draft/run_patched_draft.py bytes=8433
+constants_orig=[["sh.600000", "sz.000001", "sh.601021", "sh.600432", "sz.000511"], "2015-01-01", "2018-08-31", "/home/hatch/workspace/18w-work/data/daily_bs.parquet"]
+constants_patched_no_env=[["sh.600000", "sz.000001", "sh.601021", "sh.600432", "sz.000511"], "2015-01-01", "2018-08-31", "/home/hatch/workspace/18w-work/data/daily_bs.parquet"]
+check constants_no_env_identical=True rc=0/0 err=''/''
+dry_orig_rc=0 stdout_bytes=1794 stderr_bytes=0
+dry_patched_no_env_rc=0 stdout_bytes=1794 stderr_bytes=0
+check dry_no_env_stdout_identical=True
+check dry_no_env_stderr_identical=True
+dry_patched_env_equals_defaults_rc=0 stdout_bytes=1794
+check dry_env_equals_defaults_stdout_identical=True
+dry_custom_rc=0 plan_line=['plan: 1x query_stock_basic + 2x query_history_k_data_plus 2016-01-01..2016-12-31'] daily_bs_line=['daily_bs exists: False /tmp/pilot_ref/daily_bs.parquet']
+check dry_env_custom_codes_and_range_in_plan=True
+check dry_env_custom_daily_bs_path_used=True
+constants_patched_custom=[["sh.600000", "sz.000001"], "2015-01-01", "2018-08-31", "/tmp/pilot_ref/daily_bs.parquet"]
+check constants_env_custom_applied=True
+check patch_git_apply_check_ok=True rc=0 err=''
+check patch_applied_equals_draft=True rc=0
+check orig_file_unchanged_sha256=True sha256_after=ba6a8a8b7562fd40fca479327cfec1fd5c382bbe5f761f53e2dd50a5c86ac61d
+checks_pass=28/28
+note: META仍硬编码本地路径,仅dry()用;--live不用META,Actions跑--live不受影响(未核实Actions实跑)
+note: PILOT_CODES带空格/空串时split不清洗,靠1354 workflow输入校验步先行拦截(恰5只/主板正则)
