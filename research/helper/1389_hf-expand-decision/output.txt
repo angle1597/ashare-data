@@ -1,0 +1,29 @@
+INPUT first n=10 bytes=82622374 dl_s=42.55 dec_s=49.83 tot_s=92.38 ret_B=470788 rows=27956 stockdays=116 bars_per_day=241 src_rows=6876439
+INPUT full929 n=929 bytes=7092854380 GB=7.092854 stockdays=11077 mean_file_MB=7.6349 median_file_MB=7.4061 max_file_B=14880092 max_stockdays=137 sd_per_stock=11.92
+INPUT remain n=919 bytes=7010232006 GB=7.010232 stockdays=10961 (929-10 done)
+RATE dl_Bps=1941771 dl_MB_s=1.9418 dec_srcMB_s=1.6581 dec_srcrows_s=137998 per_stock_dl_s=4.255 dec_s=4.983 tot_s=9.238 first_mean_file_MB=8.2622 vs_full_mean_MB=7.6349 ratio=1.0822
+RETAIN B_per_row=16.8403 B_per_stockday=4058.5 ret_ratio=0.005698 (0.570%) amplification=175.5x
+EXTRAP full929 n=929 bytes=7092854380 | byte-method dl_s=3652.8(60.9min) dec_s=4277.7(71.3min) tot_s=7930.5(132.2min,2.20h) | count-method dl_s=3952.9(65.9min) dec_s=4629.2(77.2min) tot_s=8582.1(143.0min,2.38h) | interval_tot_min=[132.2,143.0]
+EXTRAP remain919 n=919 bytes=7010232006 | byte-method dl_s=3610.2(60.2min) dec_s=4227.9(70.5min) tot_s=7838.1(130.6min,2.18h) | count-method dl_s=3910.3(65.2min) dec_s=4579.4(76.3min) tot_s=8489.7(141.5min,2.36h) | interval_tot_min=[130.6,141.5]
+SENS remain dl_rate_x1.0: dl_only_slow_tot_min=130.6 both_slow_tot_min=130.6
+SENS remain dl_rate_x0.5: dl_only_slow_tot_min=190.8 both_slow_tot_min=261.3
+SENS remain dl_rate_x0.25: dl_only_slow_tot_min=311.1 both_slow_tot_min=522.5
+RETAIN_FULL rows=2669557 ret_B=44956195 ret_MB=44.96 | remain rows=2641601 ret_B=44485407 ret_MB=44.49 | byte-ratio对照 full_MB=40.42 (不可靠:留存由股日决定非文件大小)
+RETAIN per_stock_avg_MB=0.0484 max_stock_est_B=556017 (137股日) cap1385_MB=1.8987/116股日 cap_B_per_stockday~16368 = 4.03x实测
+DISK serial_delete_source peak_B~60392304 peak_MB~60.39 (=留存累计44.96+最大源文件14.88+最大单票留存暂存0.56) | 若整批100只源不删~763MB/批 | 若929源全留=7.093GB
+CAP40 retained_full_MB=44.96 shards40MB_merged=2 stocks_per_40MB~827 max_source_MB=14.88<40 max_stock_retained_MB=0.56<<40 batch100_retained_MB~4.84 batch100_source_MB~763>>40(源绝不打包推送)
+BATCHES remain919 manifest-order chunk100 byte-method-est:
+ B01 n=100 codes=600051..600819 bytes=1080845928 MB=1080.8 stockdays=1190 est_dl_min=9.3 est_dec_min=10.9 est_tot_min=20.1 est_retained_MB=4.83 cum_bytes_MB=1080.8 cum_tot_min=20.1
+ B02 n=100 codes=600822..603173 bytes=692083231 MB=692.1 stockdays=912 est_dl_min=5.9 est_dec_min=7.0 est_tot_min=12.9 est_retained_MB=3.70 cum_bytes_MB=1772.9 cum_tot_min=33.0
+ B03 n=100 codes=603176..603636 bytes=610575622 MB=610.6 stockdays=1197 est_dl_min=5.2 est_dec_min=6.1 est_tot_min=11.4 est_retained_MB=4.86 cum_bytes_MB=2383.5 cum_tot_min=44.4
+ B04 n=100 codes=603637..605055 bytes=625448821 MB=625.4 stockdays=1295 est_dl_min=5.4 est_dec_min=6.3 est_tot_min=11.7 est_retained_MB=5.26 cum_bytes_MB=3009.0 cum_tot_min=56.1
+ B05 n=100 codes=605056..000663 bytes=666585556 MB=666.6 stockdays=1381 est_dl_min=5.7 est_dec_min=6.7 est_tot_min=12.4 est_retained_MB=5.60 cum_bytes_MB=3675.5 cum_tot_min=68.5
+ B06 n=100 codes=000668..002066 bytes=652392462 MB=652.4 stockdays=1149 est_dl_min=5.6 est_dec_min=6.6 est_tot_min=12.2 est_retained_MB=4.66 cum_bytes_MB=4327.9 cum_tot_min=80.7
+ B07 n=100 codes=002069..002671 bytes=1090722951 MB=1090.7 stockdays=1066 est_dl_min=9.4 est_dec_min=11.0 est_tot_min=20.3 est_retained_MB=4.33 cum_bytes_MB=5418.7 cum_tot_min=101.0
+ B08 n=100 codes=002678..002962 bytes=732406291 MB=732.4 stockdays=1427 est_dl_min=6.3 est_dec_min=7.4 est_tot_min=13.6 est_retained_MB=5.79 cum_bytes_MB=6151.1 cum_tot_min=114.6
+ B09 n=100 codes=002963..002227 bytes=695205680 MB=695.2 stockdays=1165 est_dl_min=6.0 est_dec_min=7.0 est_tot_min=13.0 est_retained_MB=4.73 cum_bytes_MB=6846.3 cum_tot_min=127.6
+ B10 n=19 codes=002306..002977 bytes=163965464 MB=164.0 stockdays=179 est_dl_min=1.4 est_dec_min=1.6 est_tot_min=3.1 est_retained_MB=0.73 cum_bytes_MB=7010.2 cum_tot_min=130.6
+CIRCUIT dl_rate_full_MB_s=1.942 warn50pct=0.971 stop25pct=0.485 single_ticket_timeout_example_maxfile_s=7.7 x3=23.0
+CIRCUIT rules: 403/429/非200=整批立即停+余票not_attempted+不重试(承1385); 滚动10票dl速率<0.97MB/s(实测50%)暂停核查,<0.49MB/s(25%)停批; 单票实收字节!=清单字节=该票FAIL+整批停核(首批10/10逐字节等); 单票下载>3x(字节/1.94MB/s)超时停; 留存B/行>33.7(2x实测16.84)WARN核查, >~67(4x,约1385硬上限比)停批; 股日缺失>0或根数∉[200,241]停批; 磁盘可用<1GB停(峰值仅~60MB,留足批源误删余量)
+NOTE 线性外推未核实: 首批仅10只/82.6MB, HF限速阈值未知(10票全200未触发), 长时速率衰减/并发收益均未核实; 串行并发=1承1385
+DONE1389 trials=1 no_download no_push
