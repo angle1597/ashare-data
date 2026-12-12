@@ -1751,8 +1751,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1362. W4主判定层预注册：事件层vs成交层计数口径在满50笔前冻结（含f=0不成交型处置），沿92项线只登记不回测选参；交付 research/helper/1362_*/（report.md+run.py+output.txt，按P2固定表）。 ✅ 2026-12-13 06:29 W4主判定层冻结事件层(成交双记不翻案/f=0计入主层/50笔整批/灰区延长至100/变更清零)校验12/12,待12-14 09:25前确认生效,无过线(1362_w4-judge-layer-prereg)。
 
 ### EH节（自续写 2026-12-13 06:29，1358–1362全交、无过线；按1358执行人占位/1359两只ST嫌疑/1360流式试点续写1363–1367，不扫新参数）
-1363. 12-14纸面首日执行单：09:20执行人确认/09:25竞价抓取/收盘台账三时点checklist与失败分支，汇总1353/1358/1362冻结项；交付 research/helper/1363_*/（report.md+run.py+output.txt，按P2固定表）。
-1364. 两只ST嫌疑W4候选处置预登记：sh600818/sh603825若补数证实ST的correction流程与计数影响预写，不提前剔除；交付 research/helper/1364_*/（report.md+run.py+output.txt，按P2固定表）。
-1365. HF逐票流式试点脚本稿：按1360整文件流式口径写单票流式过滤脚本稿+本地小样本校验，只交稿不批量下载；交付 research/helper/1365_*/（report.md+run.py+output.txt，按P2固定表）。
-1366. 00_summary增量更新：1319–1362结论并入一页总览（正式过线为零/纸面两线/关闭清单），推research/helper/00_summary.md；交付 research/helper/1366_*/（report.md+run.py+output.txt，按P2固定表）。
-1367. DAILY_2026-12-13终版准备：1353–1362并入预写版并列22:00终版待填项，22:00前更新research/helper/DAILY_2026-12-13.md；交付 research/helper/1367_*/（report.md+run.py+output.txt，按P2固定表）。
+1363. 12-14纸面首日执行单：09:20执行人确认/09:25竞价抓取/收盘台账三时点checklist与失败分支，汇总1353/1358/1362冻结项；交付 research/helper/1363_*/（report.md+run.py+output.txt，按P2固定表）。 ✅ 2026-12-13 06:35 三时点checklist16项+失败分支6条冻结,执行人占位09:20前填实否则当日不计数,无过线(1363_paper-day1-runbook)。
+1364. 两只ST嫌疑W4候选处置预登记：sh600818/sh603825若补数证实ST的correction流程与计数影响预写，不提前剔除；交付 research/helper/1364_*/（report.md+run.py+output.txt，按P2固定表）。 ✅ 2026-12-13 06:35 不提前剔除,证实ST走correction追加行最坏候选20→18(-10%),事件层最多顺延补2笔,无过线(1364_st-suspect-correction)。
+1365. HF逐票流式试点脚本稿：按1360整文件流式口径写单票流式过滤脚本稿+本地小样本校验，只交稿不批量下载；交付 research/helper/1365_*/（report.md+run.py+output.txt，按P2固定表）。 ✅ 2026-12-13 06:35 逐票流式过滤脚本稿小样本15→10行校验PASS,pyarrow/HF真实流式未核实不批量下载,无过线(1365_hf-stream-pilot)。
+1366. 00_summary增量更新：1319–1362结论并入一页总览（正式过线为零/纸面两线/关闭清单），推research/helper/00_summary.md；交付 research/helper/1366_*/（report.md+run.py+output.txt，按P2固定表）。 ✅ 2026-12-13 06:35 00_summary并入1319-1362共44/44,正式过线为零/eps纸面+W4观察,无过线(1366_summary-increment)。
+1367. DAILY_2026-12-13终版准备：1353–1362并入预写版并列22:00终版待填项，22:00前更新research/helper/DAILY_2026-12-13.md；交付 research/helper/1367_*/（report.md+run.py+output.txt，按P2固定表）。 ✅ 2026-12-13 06:35 DAILY_2026-12-13并入1353-1362共10/10并列22:00终版待填4项,仍预写版,无过线(1367_daily-final-prep)。
+
+### EI节（自续写 2026-12-13 06:35，1363–1367全交、无过线；按1363执行人/1365流式稿/1364 correction续写1368–1372，不扫新参数）
+1368. 竞价抓取脚本稿：按1358规格写新浪hq批量解析+重试/停源逻辑，本地样本解析校验，只交稿不实抓；交付 research/helper/1368_*/（report.md+run.py+output.txt，按P2固定表）。
+1369. isST补数登记表生成：21只候选补数状态登记表模板+correction触发校验（1364流程落地），只登记不改规则；交付 research/helper/1369_*/（report.md+run.py+output.txt，按P2固定表）。
+1370. HF试点首批分片计划：929只按11077股日分首批10只试点清单与下载量/留存估算，承1365脚本稿；交付 research/helper/1370_*/（report.md+run.py+output.txt，按P2固定表）。
+1371. eps台账首日空表生成器：按1345模板生成12-14 daily/trades/signals空表并校验字段与冻结值预填；交付 research/helper/1371_*/（report.md+run.py+output.txt，按P2固定表）。
+1372. W4事件计数器逻辑校验：按1362事件层50笔判别写计数器并用合成序列校验灰区延长/f=0/correction剔除；交付 research/helper/1372_*/（report.md+run.py+output.txt，按P2固定表）。
