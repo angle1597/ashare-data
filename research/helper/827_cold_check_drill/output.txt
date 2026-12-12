@@ -1,0 +1,21 @@
+item=827_cold_check_drill drill=true real_first_record=false
+source792=research/helper/792_cold_and_shadow_prereg/output.txt sha=d9e8c15bac2cf08926b945a5e85e330fa16cfc18
+source822_check=research/helper/822_cold_first_readback/check_first_row.py sha=bff6b889c5bca3cd2b364b8326c5f053c537885a
+source822_template=research/helper/822_cold_first_readback/mislabel_20col_template.md sha=f1376c6afd0203cbeac631d64fcfca069ba878fd
+header792_cols=20 formal_nav_1pct_present=False
+header792=entry_date,signal_date,signal_gate_open,entry_gate_open,and_gate_open,signal_index_level,signal_ma20,entry_index_level,entry_ma20,formal_candidates,formal_buys,shadow_and_buys,shadow_entry_buys_descriptive,blocked_by_and,exits_due_today,formal_nav_0.5pct,shadow_and_nav_0.5pct,shadow_and_nav_1pct,data_source_and_timestamp,notes
+  FAIL 表头只有20列（疑似误用792旧模板，缺 formal_nav_1pct）。处置：当日用 mislabel_20col_template.md 标注（写明误用事实与日期），不得事后补造 formal_nav_1pct、不得事后改表头冒充21列首记；次日起改用812的21列模板 cold_shadow_template21.csv。
+FAIL
+case drill_792_20col: expect=FAIL got_exit=1 -> PASS
+annotation_check[标注为演练]: PASS
+annotation_check[标注日期为演练日2026-12-12]: PASS
+annotation_check[假设误用日2026-12-14写明]: PASS
+annotation_check[缺列事实formal_nav_1pct]: PASS
+annotation_check[禁止事后补造]: PASS
+annotation_check[c2缺失处置]: PASS
+annotation_check[次日纠正812模板]: PASS
+annotation_check[校验FAIL输出粘贴]: PASS
+annotation_check[无未填占位符]: PASS
+annotation_checks=9/9
+misuse_path_12_14_walkable=true
+verdict=PASS
