@@ -602,11 +602,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 479. 冷门池规则敏感性：价格门槛3/4/5元、市值分位、财报不亏口径替换，报告结论是否稳健。交付 research/helper/479_cold_rule_sens/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:00 冷门价格门3/4/5元平坦稳健、市值替代崩塌0.848、财报过滤一律降终值，维持观察不加过滤（479_cold_rule_sens）。
 480. 涨停买不进现实度：对所有策略，用日内最高=收盘涨停近似排除封死票，核对成交限制是否过松或过严。交付 research/helper/480_limit_up_realism/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:00 封死排除对收盘入场略过严但偏差近零、对开盘入场误用为前视删除，一字板虚构收益+9.10%须排除（480_limit_up_realism）。
 481. 跌停卖不出压力：持有期末遇跌停顺延的概率与尾部损失，对终值p10的影响。交付 research/helper/481_limit_down_exit/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:00 跌停顺延62概率0.19%小拖累、W4事件层3.24%且每多封1日终值中位掉约23%，不改观察定级（481_limit_down_exit）。
-482. 退市与ST幸存者偏差体检：核对数据集中退市股覆盖率、退市前60日收益处理，估算漏掉退市对终值的高估幅度。交付 research/helper/482_delist_bias/（report.md含P2固定表+run.py+output.txt）。
-483. 随机基准蒙特卡洛：同换手同持有期的随机选股1000次，给出策略终值在随机分布中的分位。交付 research/helper/483_random_baseline_mc/（report.md含P2固定表+run.py+output.txt）。
-484. 多重检验折扣：统计仓内已试策略总数，做Bonferroni/BH校正后仍显著的清单。交付 research/helper/484_multiple_testing/（report.md含P2固定表+run.py+output.txt）。
-485. 策略相关性矩阵：各候选策略周收益相关系数与组合后回撤，找真正互补者。交付 research/helper/485_corr_matrix/（report.md含P2固定表+run.py+output.txt）。
-486. 市场状态分层：按指数20日涨跌/波动率分牛熊震荡，各策略分状态收益与t值。交付 research/helper/486_regime_split/（report.md含P2固定表+run.py+output.txt）。
+482. 退市与ST幸存者偏差体检：核对数据集中退市股覆盖率、退市前60日收益处理，估算漏掉退市对终值的高估幅度。交付 research/helper/482_delist_bias/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:08 幸存者偏差小量非注水：退市176/176在面板、漏删使等权终值高估+1.15%、冷门校正后约+1.47%不显著，无过线（482_delist_bias）。
+483. 随机基准蒙特卡洛：同换手同持有期的随机选股1000次，给出策略终值在随机分布中的分位。交付 research/helper/483_random_baseline_mc/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:08 同换手同持有随机1000次冷门96.40分位、W4资格匹配100.00/同低开带99.40分位，但周超额t=0.80/1.29不显著，不过线维持观察（483_random_baseline_mc）。
+484. 多重检验折扣：统计仓内已试策略总数，做Bonferroni/BH校正后仍显著的清单。交付 research/helper/484_multiple_testing/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:08 已✅470/496、结论层p=17仅m=17下限Bonferroni存活4/BH8，分母≥470两者存活0，无可交易显著性（484_multiple_testing）。
+485. 策略相关性矩阵：各候选策略周收益相关系数与组合后回撤，找真正互补者。交付 research/helper/485_corr_matrix/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:08 周相关62-W4仅0.0155为真互补（组合2.8976/MDD-0.1908），三腿3.8568靠41右尾且核心分档未核实，组合与单票互斥仅研究（485_corr_matrix）。
+486. 市场状态分层：按指数20日涨跌/波动率分牛熊震荡，各策略分状态收益与t值。交付 research/helper/486_regime_split/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:08 状态方向因策略而反无通用门控：冷门牛市格2.5719配对t=0.99不显著、W4任一状态门控全输无门控3.6562，10格Bonferroni无过线（486_regime_split）。
 487. 2024年9月极端行情专项：924行情前后策略表现单独拆，剔除该段后结论是否成立。交付 research/helper/487_sep2024_excl/（report.md含P2固定表+run.py+output.txt）。
 488. 换手与成本拆账：每策略年换手、成本占毛收益比，成本占比>50%标红。交付 research/helper/488_turnover_cost/（report.md含P2固定表+run.py+output.txt）。
 489. 信号衰减曲线：信号日后T+1到T+20逐日累计超额，找最优持有期并检查是否前视。交付 research/helper/489_signal_decay/（report.md含P2固定表+run.py+output.txt）。
