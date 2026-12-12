@@ -1,0 +1,23 @@
+PANEL 2020-09-28..2026-12-11 T=1503 N=3446 main=3446
+MANIFEST1422 /home/hatch/workspace/helper942/cache_full5_v3_ext.npz sha256=42f20d6ab600ddc727972be4ec1a950a2ada6ac9b2de0148910b218a4196cc56 bytes=83205738
+MANIFEST1422 /home/hatch/workspace/helper942/bs_aligned_v3_ext.npz sha256=93c60b5e23af748b9a28993e33fc02a980aef7eab69920d1b88ebe508f26b809 bytes=20746604
+MANIFEST1422 /home/hatch/workspace/ashare-data/research/data/cache_fin_bs.parquet sha256=7804ad7bdcd08cd16ff39950dcd8038238007f97e2805c37df44104117f05476 bytes=4296161
+WINDOW1422 signal_day=2026-12-11 idx=1502 prev_day=2026-12-10 panel=2020-09-28..2026-12-11 T=1503 N=3446 main=3446
+CONV1422 maskA=elig&(pr>0.6)&(po<=0.2)&(pa<=0.2) [helper981 build]; elig=main&traded&nhist>=120&Cf>=3&~ISST&bad60==0&finite(r20,off60)&amt20>0; eps=maskA&PIT_epsTTM>0(pubDate<=2026-12-11) [1350]; gate=above[s], gate_prev=above[s-1] [1415]; W4=LU[s]&~LU[s-1]&main&valid&~ISST&Cf>=3&rp60<=0.5; isST 2026-12-09..11 placeholder False unverified; trials=0; paper only
+RECOMPUTE1422 elig_s=2908 maskA_s=4 elig_match=1 maskA_match=1
+FUNNEL1422 fin_matched=3397/3397 elig_s=2908 maskA_s=4 eps_candidates=1 gate_above_s=1 gate_above_prev=1 panic_nDN_s=12
+STOCK1422 sym=sz001234 in_maskA=1 in_eps=1 price_Cf=20.5400 isST_s=0(placeholder_unverified) traded_s=1 valid_s=1 nhist=1192 bad60=0 r20=-0.0087 pr=0.6656(>0.6:1) off60=-0.4198 po=0.0552(<=0.2:1) amt20=412954.9 pa=0.1811(<=0.2:1) rp60=0.1924 LU_s=0 luS_s=0 epsTTM_PIT=0.4494 eps_pubDate=2026-10-28 eps_finite=1 eps_pos=1 next_fin_record=none reason=in_eps:epsTTM>0_PIT
+STOCK1422 sym=sh603378 in_maskA=1 in_eps=0 price_Cf=3.5800 isST_s=0(placeholder_unverified) traded_s=1 valid_s=1 nhist=1502 bad60=0 r20=-0.0083 pr=0.6676(>0.6:1) off60=-0.5169 po=0.0108(<=0.2:1) amt20=242280.8 pa=0.0600(<=0.2:1) rp60=0.1674 LU_s=0 luS_s=0 epsTTM_PIT=-3.3584 eps_pubDate=2026-10-31 eps_finite=1 eps_pos=0 next_fin_record=none reason=not_in_eps:epsTTM<=0_PIT
+STOCK1422 sym=sz002743 in_maskA=1 in_eps=0 price_Cf=3.6400 isST_s=0(placeholder_unverified) traded_s=1 valid_s=1 nhist=1492 bad60=0 r20=-0.0136 pr=0.6494(>0.6:1) off60=-0.3430 po=0.1405(<=0.2:1) amt20=176730.1 pa=0.0232(<=0.2:1) rp60=0.1403 LU_s=0 luS_s=0 epsTTM_PIT=-4.1234 eps_pubDate=2026-10-30 eps_finite=1 eps_pos=0 next_fin_record=none reason=not_in_eps:epsTTM<=0_PIT
+STOCK1422 sym=sz002816 in_maskA=1 in_eps=0 price_Cf=14.8200 isST_s=0(placeholder_unverified) traded_s=1 valid_s=1 nhist=1485 bad60=0 r20=0.1193 pr=0.9366(>0.6:1) off60=-0.3531 po=0.1281(<=0.2:1) amt20=379775.8 pa=0.1559(<=0.2:1) rp60=0.3610 LU_s=0 luS_s=0 epsTTM_PIT=-0.0634 eps_pubDate=2026-10-30 eps_finite=1 eps_pos=0 next_fin_record=none reason=not_in_eps:epsTTM<=0_PIT
+FIELDNOTE1422 name=unverified_no_source_in_panel; amt/turnover_12-09..11=NaN_unverified(942); eps_entry_day_filter=traded[entry]&~luS[entry]_pending_2026-12-14; gate_is_market_level_not_per_stock
+BOOKS1422 eps_n=1 eps=['sz001234'] maskA_n=4 maskA=['sh603378', 'sz001234', 'sz002743', 'sz002816'] W4_n=20 W4=['sh600127', 'sh600149', 'sh600396', 'sh600682', 'sh600706', 'sh600719', 'sh600818', 'sh601086', 'sh603696', 'sh603755', 'sh603825', 'sh603991', 'sh605011', 'sz000759', 'sz001219', 'sz001230', 'sz002162', 'sz002432', 'sz002623', 'sz003039']
+VALIDATE1422 case=real_2026-12-11 ok=1 fails=[] overlaps={'eps&maskA': ['sz001234'], 'eps&W4': [], 'maskA&W4': []}
+VALIDATE1422 case=mut_eps_leaks_maskA_name ok=0 fails=["eps_book!=['sz001234'] got=['sh603378', 'sz001234']"] overlaps={'eps&maskA': ['sh603378', 'sz001234'], 'eps&W4': [], 'maskA&W4': []}
+VALIDATE1422 case=mut_eps_missing_sz001234 ok=0 fails=["eps_book!=['sz001234'] got=[]"] overlaps={'eps&maskA': [], 'eps&W4': [], 'maskA&W4': []}
+VALIDATE1422 case=mut_maskA_missing_one ok=0 fails=['maskA_n=3!=4'] overlaps={'eps&maskA': ['sz001234'], 'eps&W4': [], 'maskA&W4': []}
+VALIDATE1422 case=mut_w4_contains_eps_name ok=0 fails=["eps_W4_overlap_unregistered=['sz001234']", "maskA_W4_overlap_unregistered=['sz001234']"] overlaps={'eps&maskA': ['sz001234'], 'eps&W4': ['sz001234'], 'maskA&W4': ['sz001234']}
+VALIDATE1422 case=mut_w4_n19 ok=0 fails=['w4_n=19!=20'] overlaps={'eps&maskA': ['sz001234'], 'eps&W4': [], 'maskA&W4': []}
+SUMMARY1422 maskA=4 eps=1 W4=20 real_ok=1 mutations_caught=5/5 gate_above_s=1 gate_above_prev=1
+NOTE1422 register only: no new backtest, no passing candidate claimed; eps book=1 name, maskA book=4 research pool, W4 book=20 pre-candidates; mixing the three books on day 1 is the failure this check guards. Paper only, no orders.
+DONE1422
