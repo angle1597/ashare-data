@@ -1330,7 +1330,14 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1040. K2重跑：主板等权2021-01~2026-11终值1.41–1.44倍，含退市；交付 research/helper/1040_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 21:39 K2的1.41-1.44只在剔消失股幸存者口径复现(1.4301),含退市基准1.3462,差主要来自退市口径,原K2宇宙未核实,无过线（1040_k2-equalweight-rerun）。
 1041. 退市股处理审计：抽10只退市股核对末日价与退市整理期成交；交付 research/helper/1041_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 21:39 疑似退市178只崩跌大部在面板内(末日价中位0.43元/r60中位-58%),整理期成交不以成交行呈现未核实,等权乐观偏差上界1.3572→1.2832、冷门影响约0（1041_delisted-audit）。
 1042. ST剔除审计：真实ST时点vs当前ST标签差异对终值影响；交付 research/helper/1042_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 21:39 当前ST标签回溯使冷门终值1.9978→1.8653(低估非虚增,删戴帽前右尾),等权差仅+0.0026,含未来信息仅作审计不可选股,无过线（1042_st-pit-vs-current-audit）。
-1043. 市场环境分段：牛/熊/震荡三段下各主线表现；交付 research/helper/1043_*/（report.md+run.py+output.txt，按P2固定表）
-1044. 行业集中度：各主线持仓行业分布与单行业最大占比；交付 research/helper/1044_*/（report.md+run.py+output.txt，按P2固定表）
-1045. 换手与成本敏感：年换手率与0.25/0.5/1%成本下盈亏平衡点；交付 research/helper/1045_*/（report.md+run.py+output.txt，按P2固定表）
-1046. 失败案例库：各主线最差10笔交易共同特征，只描述；交付 research/helper/1046_*/（report.md+run.py+output.txt，按P2固定表）
+1043. 市场环境分段：牛/熊/震荡三段下各主线表现；交付 research/helper/1043_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 21:44 滞后环境标签下等权牛熊无分离,三腿方向相反(W4收益集中熊+震荡、冷门恐慌偏牛),组合平坦靠对冲,只描述不立择时无过线（1043_market-regime-segments）。
+1044. 行业集中度：各主线持仓行业分布与单行业最大占比；交付 research/helper/1044_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 21:44 行业字段本地缺失未核实不可算,代理口径集中度由槽数结构决定、全期单票不沉淀(top1≤0.0185),补行业映射后重跑,无过线（1044_industry-concentration）。
+1045. 换手与成本敏感：年换手率与0.25/0.5/1%成本下盈亏平衡点；交付 research/helper/1045_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 21:44 W4换手最高(双边53.49/年)成本斜率最陡,冷门终值=2平衡成本0.4987%压在主档无余量,恐慌换手最低曲线最平,无过线（1045_turnover-cost-breakeven）。
+1046. 失败案例库：各主线最差10笔交易共同特征，只描述；交付 research/helper/1046_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 21:44 三腿最差10笔共同形状是入场时段扎堆(冷门同月/恐慌同日/W4同年),入场特征与全部池重合,事后特征不立过滤,无过线（1046_failure-case-library）。
+
+### CK节（自续写 2026-12-12 21:44，1027–1046 全交、无过线，按最接近达标优先续写 1047–1051；不扫新参数、不做索引空转）
+1047. W4 en+2邻域格依赖度：1033最高格(en+2/rp60≤0.5/窄带)剔最好3笔/5%与逐年，只描述不选参；交付 research/helper/1047_*/（report.md+run.py+output.txt，按P2固定表）
+1048. 冷门price5邻域格对照：1027的price≥5格逐年/两段/随机elig对照分位，只描述不选参；交付 research/helper/1048_*/（report.md+run.py+output.txt，按P2固定表）
+1049. 三腿组合依赖度：组合剔各腿最好5%笔后的终值与单腿剔除对照，只描述；交付 research/helper/1049_*/（report.md+run.py+output.txt，按P2固定表）
+1050. 恐慌腿随机对照：同结构随机1000次(0.5%档)终值/周t分位，只描述；交付 research/helper/1050_*/（report.md+run.py+output.txt，按P2固定表）
+1051. DAILY_20261212终版三：22:00前汇总当日打勾计数（含1027-1046）、过线0、卡点与12-13的124触发，更新 research/helper/DAILY_20261212.md；交付 research/helper/1051_*/（report.md+run.py+output.txt，按P2固定表）
