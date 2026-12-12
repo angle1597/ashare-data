@@ -1,0 +1,23 @@
+FUNNEL stage0 名单21(eps1+W4 20) 12-09=1有2(sh600818,sh603825) =0有19 缺口21x2=42格
+SYNTH1 全成功无翻转 filled=42/42 flips=0 corr触发=2 清除=19
+SYNTH2 翻转2只(sh600818摘帽/eps新戴帽) filled=42/42 flips=2 corr触发=2
+SYNTH3 部分缺失 filled=40/42 待定=2
+SYNTH4 非法值1格 filled=41/42 拒绝1格
+BRANCH OK_FULL 停源=False 下一步=09:05填表 登记=42/42填入,按触发表裁定
+BRANCH OK_PARTIAL 停源=False 下一步=已得格填表+08:50转C核嫌疑缺格 登记=缺格标未核实保留,correction待定
+BRANCH HTTP_403 停源=True 下一步=停B源记录→08:50转C核两嫌疑 登记=42格未核实保留,不绕过不重试
+BRANCH HTTP_429 停源=True 下一步=停B源记录→08:50转C核两嫌疑 登记=42格未核实保留,不重试风暴
+BRANCH TIMEOUT 停源=True 下一步=单次超时即停(不重试)→08:50转C核两嫌疑 登记=42格未核实保留
+BRANCH EMPTY_TABLE 停源=False 下一步=弃用该次结果→08:50转C核两嫌疑 登记=42格未核实保留
+BRANCH NO_ISST_FIELD 停源=False 下一步=弃用该次结果(1376)→08:50转C 登记=只登记不触发
+BRANCH ILLEGAL_VALUE 停源=False 下一步=非法格拒绝,其余格照填 登记=非法格标未核实,correction待定
+BRANCH C_CONFLICT 停源=False 下一步=保持待定不触发,待同口径源裁定 登记=嫌疑标未核实保留
+BRANCH C_AGREE 停源=False 下一步=C作佐证登记注生效日 登记=与B一致才可佐证,不单独触发剔除
+DEADLINE 08:30 -> 可填表裁定
+DEADLINE 08:50 -> 可填表裁定
+DEADLINE 09:05 -> 可填表裁定
+DEADLINE 09:20 -> 可填表裁定
+DEADLINE 09:21 -> 逾截止:只登记未核实,09:32信号按待定口径(占位不计数/不提前剔除)
+DEADLINE 09:32 -> 逾截止:只登记未核实,09:32信号按待定口径(占位不计数/不提前剔除)
+CHECKS filled42=42 flips_synth2=2 partial40=40 illegal41=41 branches=10 deadline0920=PASS
+PASS 1391合成干跑(全部SYNTH,真实12-10/11 isST未核实,未实抓)
