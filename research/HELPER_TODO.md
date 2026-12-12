@@ -672,10 +672,10 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 538. 冷门池样本外压力：2018–2020若数据可得则补测，否则说明缺失，给明确结论。交付 research/helper/538_cold_pre2021/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:35 2018–20样本外不成立（0.5%终值0.8831、两段皆<1、周t不显著），P3的0.8883含t=0回绕1笔已修正，幸存者未核实（538_cold_pre2021）。
 539. 退市票处理审计：冷门池内退市/长期停牌票的估值口径与对结果影响。交付 research/helper/539_cold_delisting_audit/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:35 退市/长停口径无实质影响（持仓gone占1.83%、卡死0笔、期末未平仓0，-30%/-100%计提与基线1.9264相同）（539_cold_delisting_audit）。
 540. 数据补齐后复跑：519完成后用最新交易日重跑冷门池全表并对比旧值。交付 research/helper/540_cold_rerun_latest/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:35 数据未补齐（面板止2026-12-08、12-10/11缺未核实），同窗复跑全表与旧值差0.0000，不过线维持观察（540_cold_rerun_latest）。
-541. 帮手结论自洽性抽查：随机抽10份已✅报告，从output.txt核对report.md数字逐项一致率。交付 research/helper/541_consistency_audit/（report.md含P2固定表+run.py+output.txt）。
+541. 帮手结论自洽性抽查：随机抽10份已✅报告，从output.txt核对report.md数字逐项一致率。交付 research/helper/541_consistency_audit/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:47 抽10份1395个结果数一致率99.50%（去重99.42%），未匹配6值均为引用/二次计算、无抄写错误，整数未审计（541_consistency_audit，补勾：标题含✅致漏勾）。
 542. R1池内分流近况复核：用最新数据重跑，三档成本、两段、对照组、t值。交付 research/helper/542_r1_recheck/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:35 R1池内分流维持证伪（0.5%终值中位0.0037、回撤-0.9969、周t=-3.048），不进纸面（542_r1_recheck）。
 543. R2公告窄口近况复核：同上，注明公告日期字段来源与未来函数检查。交付 research/helper/543_r2_recheck/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:35 R2公告窄口维持证伪（持5净均值-1.16%、周t=-5.42），本地无12月新公告，同窗复核非新样本外（543_r2_recheck）。
-544. 未来函数全面审计：列出所有已✅回测用到的信号日期字段，逐项确认信号只用t−1及以前信息。交付 research/helper/544_lookahead_audit/（report.md含P2固定表+run.py+output.txt）。
+544. 未来函数全面审计：列出所有已✅回测用到的信号日期字段，逐项确认信号只用t−1及以前信息。交付 research/helper/544_lookahead_audit/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:47 字段层基本干净（20脚本信号s收盘构造、无未来shift/bfill），唯P3冷门腿t=0回绕1笔已修正，选择层前视与真OOS未起算为高风险，无过线（544_lookahead_audit，补勾：标题含✅致漏勾）。
 545. 本批汇总：522–544逐项一行，分证伪/观察/过线，给下一步建议。交付 research/helper/545_batch_summary_2/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:35 522–544共23项证伪11/观察12/过线0，无过线候选，冷门观察不升级、R1/R2关闭（545_batch_summary_2）。
 
 
@@ -687,8 +687,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 550. W4判别台账就绪核验：442满50笔判别的信号记录器dry-run（字段/判别公式/退役线写死），12-14起只记录不调参。交付 research/helper/550_w4_ledger_ready/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:42 W4台账就绪（34字段模板、判别公式自测10/10），92与442两套线不可混用，EXACT涨停价源未核实（550_w4_ledger_ready）。
 
 ### K 节（自续写 2026-12-12 09:42，546–550 已交（549 条件未满足），无过线，续写 551–555；不扫新参数）
-551. 冷门边际状态依赖量化：事件净均值按年/门开强度分层（547延伸，只描述不做新过滤规则），给状态切换的诚实边界。交付 research/helper/551_cold_regime_margin/（report.md含P2固定表+run.py+output.txt）。
-552. EXACT涨停价源核验：442判别所需原始涨停价字段本地可得性与口径（550遗留），不可得写缺失证据。交付 research/helper/552_exact_limit_source/（report.md含P2固定表+run.py+output.txt）。
-553. 冷门右尾贡献审计：BASE∩D10右尾（546）与最好5%交易剔除后终值，判收益集中度。交付 research/helper/553_cold_right_tail/（report.md含P2固定表+run.py+output.txt）。
-554. 549数据落地复查：12-10/11日线或12月公告落地则真复跑，未落地更新缺失证据（与549合并判定，不重复打勾）。交付 research/helper/554_data_landed_recheck/（report.md含P2固定表+run.py+output.txt）。
-555. 12-14开盘前就绪总核验：522模板/550台账/124记录器三链路dry-run汇总，失败写原因不改规则。交付 research/helper/555_preopen_ready/（report.md含P2固定表+run.py+output.txt）。
+551. 冷门边际状态依赖量化：事件净均值按年/门开强度分层（547延伸，只描述不做新过滤规则），给状态切换的诚实边界。交付 research/helper/551_cold_regime_margin/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:47 冷门边际状态给的且门开强度弱相关、无干净切换边界（逐年净5/9年正、三时代-0.935%/+1.254%/-0.238%），不立新过滤、维持观察（551_cold_regime_margin）。
+552. EXACT涨停价源核验：442判别所需原始涨停价字段本地可得性与口径（550遗留），不可得写缺失证据。交付 research/helper/552_exact_limit_source/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:47 原始涨停价字段本地不可得，但442 EXACT本为面板推算口径、220信号逐格复现，limit_price_raw填推算值标注即可、官方价属新口径须另立预注册（552_exact_limit_source）。
+553. 冷门右尾贡献审计：BASE∩D10右尾（546）与最好5%交易剔除后终值，判收益集中度。交付 research/helper/553_cold_right_tail/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:47 右尾极端集中且不在D10：去最好5%笔终值0.6903、其余95%净贡献为负，BASE∩D10仅占净收益3.5%，维持观察（553_cold_right_tail）。
+554. 549数据落地复查：12-10/11日线或12月公告落地则真复跑，未落地更新缺失证据（与549合并判定，不重复打勾）。交付 research/helper/554_data_landed_recheck/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:47 数据仍未落地（面板止2026-12-08、公告止2026-11-30、新增样本0天），与549合并判定不重复打勾、不凑数（554_data_landed_recheck）。
+555. 12-14开盘前就绪总核验：522模板/550台账/124记录器三链路dry-run汇总，失败写原因不改规则。交付 research/helper/555_preopen_ready/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:47 回放层三链路dry-run过（35项PASS29/FAIL0/PENDING6），真实层三缺口（12-10/11面板、12-14真实竞价、EXACT原始涨停价源）未核实，不改规则（555_preopen_ready）。
+
+### L 节（自续写 2026-12-12 09:47，551–555 已交、541/544 补勾，无过线，续写 556–560；不扫新参数）
+556. 索引增量更新六：把541/544/546–555结论并入research/helper/00_index.md，正式过线计数复核。交付 research/helper/556_index_update6/（report.md含P2固定表+run.py+output.txt）。
+557. preclose字段核验（552遗留）：daily_bs.parquet的preclose覆盖率与除权参考价口径，未复权推算涨停价与adj版差异归因，不可读写缺失证据。交付 research/helper/557_preclose_check/（report.md含P2固定表+run.py+output.txt）。
+558. 冷门单票抽样分布：每信号日从候选随机抽1只（单票规则对照八槽篮子，553右尾延伸），终值分布与翻倍概率，只描述不推荐。交付 research/helper/558_cold_single_pick/（report.md含P2固定表+run.py+output.txt）。
+559. EXACT台账limit_price_raw推算值填充dry-run：按552口径填550台账字段并标注derived，判别公式不变、官方价不混入。交付 research/helper/559_exact_ledger_fill/（report.md含P2固定表+run.py+output.txt）。
+560. DAILY_20261212增量汇总二：更新至555、正式过线复核、12-14触发项与数据落地卡点。交付 research/helper/560_daily_update2/（report.md含P2固定表+run.py+output.txt）。
