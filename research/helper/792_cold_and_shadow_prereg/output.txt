@@ -1,0 +1,24 @@
+prereg_id=792_cold_and_shadow_prereg date=2026-12-12 shadow_start=2026-12-14
+rules_sha256=741eae4d98f76651ec303fe65036a09920abb680f38b12e32023f578ba06b337
+formal=signal_gate_only primary_shadow=signal_and_entry descriptive_shadow=entry_gate_only
+entry_gate_timing=known_only_at_buy_close (shadow ledger hypothetical, not cleanly executable)
+readout: >=120 trading days AND >=30 completed formal trades AND >=10 completed blocked trades; extend 60d blocks, max 240d then inconclusive
+pass(all): {"shadow_and_nav_ratio_vs_formal_at_0.5pct_min": 1.1, "shadow_and_nav_ratio_vs_formal_at_1pct_min": 1.05, "blocked_cohort_mean_net_10d_max": -0.01, "blocked_cohort_win_rate_max": 0.45, "drawdown_tolerance_pp_vs_formal": 0.05, "shadow_trade_count_min_frac_of_formal": 0.6}
+on_pass=qualifies_only_to_preregister_execution_feasibility_test_no_auto_switch
+
+--- daily record template (one row per trading day from 2026-12-14; do not fabricate calendar) ---
+entry_date,signal_date,signal_gate_open,entry_gate_open,and_gate_open,signal_index_level,signal_ma20,entry_index_level,entry_ma20,formal_candidates,formal_buys,shadow_and_buys,shadow_entry_buys_descriptive,blocked_by_and,exits_due_today,formal_nav_0.5pct,shadow_and_nav_0.5pct,shadow_and_nav_1pct,data_source_and_timestamp,notes
+EXAMPLE_NOT_DATA,EXAMPLE,,,,,,,,,,,,,,,,,,,example row only - delete before use
+
+check slots==8: PASS
+check cost_primary==0.005: PASS
+check single_primary_shadow: PASS
+check template_cols>=20: PASS
+check report_contains[741eae4d98f76651ec303fe6]: PASS
+check report_contains[事后浮现]: PASS
+check report_contains[选择层前视]: PASS
+check report_contains[待纸面期]: PASS
+check report_contains[2026-12-14]: PASS
+check report_contains[不自动切换]: PASS
+SELF_CHECK=PASS
+no_backtest_run=true no_parameter_search=true historical_numbers_cited_from_787_only=true
