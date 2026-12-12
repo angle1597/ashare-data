@@ -791,13 +791,18 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 628. W4组合版容量：W4按成交额限仓估容量与冲击成本。交付 research/helper/628_w4_cap/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 11:19 W4容量10万/100万不受限、1000万单槽超限25.45%@5%（竞价额未知真实更低），冲击只给平衡预算无过线（628_w4_cap）。
 629. W4参数邻域：W4关键参数±邻域热力表。交付 research/helper/629_w4_nbhd/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 11:19 W4中心非孤峰（一步邻居5/5正、近邻25/26正）但后段中心仅+0.1279%、2026负，不挑格无过线（629_w4_nbhd）。
 630. W4与冷门池相关性：两策略日收益相关、联合组合终值与回撤。交付 research/helper/630_corr/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 11:19 双活跃日相关+0.2303，50/50联合终值2.4498x/回撤-18.54%（≈W4终值、回撤砍半）但差t不显著无过线（630_corr）。
-631. 2026年纸面跟踪台账：按每日信号建立纸面台账：入场价、T+1可成交性、10日后结果，只记录。交付 research/helper/631_paper2026/（report.md含P2固定表+run.py+output.txt）。
-632. 信号当日可买性审计：历史信号中涨停封死买不进的比例，逐年，对终值的影响。交付 research/helper/632_buyable/（report.md含P2固定表+run.py+output.txt）。
-633. 退市与幸存者核实：核实面板含退市股数量、退市前最后60日处理，修612标注的未核实。交付 research/helper/633_delist/（report.md含P2固定表+run.py+output.txt）。
-634. 财报亏损过滤复核：最近财报不亏过滤的点时间正确性（用公告日而非报告期）逐项抽查。交付 research/helper/634_fin_pit/（report.md含P2固定表+run.py+output.txt）。
-635. 市场状态分层：按大盘涨跌/波动分层看冷门池与W4超额，只描述。交付 research/helper/635_regime/（report.md含P2固定表+run.py+output.txt）。
-636. 行业集中度：冷门池入选的行业分布与最大行业占比，剔除最大行业后t。交付 research/helper/636_industry/（report.md含P2固定表+run.py+output.txt）。
-637. 市值分层：按流通市值五分位看收益与t。交付 research/helper/637_mcap/（report.md含P2固定表+run.py+output.txt）。
-638. 极端值删除稳健性：删最好1/3/5只事件后均值与t，逐年。交付 research/helper/638_trim/（report.md含P2固定表+run.py+output.txt）。
-639. 随机基准蒙特卡洛：同条件随机选股1000次，给冷门池终值的分位数。交付 research/helper/639_mc/（report.md含P2固定表+run.py+output.txt）。
-640. 数据落地复查十三：12-10/11日线或公告落地则真复跑，否则不要再重复空跑，改做上面任一未完成项。交付 research/helper/640_recheck13/（report.md含P2固定表+run.py+output.txt）。
+631. 2026年纸面跟踪台账：按每日信号建立纸面台账：入场价、T+1可成交性、10日后结果，只记录。交付 research/helper/631_paper2026/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 11:34 2026台账冷门667笔已结664均净@0.5%+1.158%、W4 80笔-0.110%，只记录无过线（631_paper2026）。
+632. 信号当日可买性审计：历史信号中涨停封死买不进的比例，逐年，对终值的影响。交付 research/helper/632_buyable/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 11:34 冷门封涨停142/6268=2.27%、封板后均净-2.568%，剔除终值2.2754>含封板2.1483非虚高，W4封板0/220（632_buyable）。
+633. 退市与幸存者核实：核实面板含退市股数量、退市前最后60日处理，修612标注的未核实。交付 research/helper/633_delist/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 11:34 面板含退市203只、最后60日中位-57.77%、冷门退市前60日入场0次，等权含退市1.3039 vs剔除1.4810幸存者偏差+17.70pp，完整性未核实（633_delist）。
+634. 财报亏损过滤复核：最近财报不亏过滤的点时间正确性（用公告日而非报告期）逐项抽查。交付 research/helper/634_fin_pit/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 11:34 本地过滤确用pubDate≤T，用statDate会错判4.324%股日，盘后披露/tie顺序未核实（634_fin_pit）。
+635. 市场状态分层：按大盘涨跌/波动分层看冷门池与W4超额，只描述。交付 research/helper/635_regime/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 11:34 冷门/W4超额集中高波动（vol>25%冷门+2.671%周t+2.593），只描述不立过滤无过线（635_regime）。
+636. 行业集中度：冷门池入选的行业分布与最大行业占比，剔除最大行业后t。交付 research/helper/636_industry/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 11:34 行业字段无PIT来源未核实，代理603占31.50%剔除后周t+0.175→-0.593，单票集中低（636_industry）。
+637. 市值分层：按流通市值五分位看收益与t。交付 research/helper/637_mcap/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 11:34 冷门本身小市值池Q1占74.8%，分层非单调Spearman=-0.019，无市值梯度无过线（637_mcap）。
+638. 极端值删除稳健性：删最好1/3/5只事件后均值与t，逐年。交付 research/helper/638_trim/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 11:34 冷门最好5事件占净和74.5%（仅2只股重叠），删后均值+0.104%→+0.027%，极脆弱无过线（638_trim）。
+639. 随机基准蒙特卡洛：同条件随机选股1000次，给冷门池终值的分位数。交付 research/helper/639_mc/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 11:34 冷门组合终值中位1.4190居配对随机99.8分位，但周t+1.134、1%成本0.9567<1且不校正多重检验，不过线（639_mc）。
+640. 数据落地复查十三：12-10/11日线或公告落地则真复跑，否则不要再重复空跑，改做上面任一未完成项。交付 research/helper/640_recheck13/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 11:34 数据仍未全落地与620零变化，改做638抽查复核一致（640_recheck13）。
+641. 冷门重叠事件去重版：同股连日入场只留首笔/间隔≥10日一笔，重算事件均值、周t与组合终值，判638极端集中是否重叠记账放大。交付 research/helper/641_dedup/（report.md含P2固定表+run.py+output.txt）。
+642. W4去重与簇稳健：同日多信号/同股重复入场去重后均值与周t，删最好5笔对照638附录口径。交付 research/helper/642_w4_dedup/（report.md含P2固定表+run.py+output.txt）。
+643. 冷门入场价可执行性：入场日开盘涨幅分档（<-3%/-3~0/0~3/>3%）后10日净收益与t，只描述不立过滤。交付 research/helper/643_entry_gap/（report.md含P2固定表+run.py+output.txt）。
+644. 组合现金拖累分解：626组合逐年现金占比、闲置天数与满仓反事实终值差，判终值缺口来自信号枯竭还是仓位上限。交付 research/helper/644_cash_drag/（report.md含P2固定表+run.py+output.txt）。
+645. 数据落地复查十四：12-10/11日线或公告落地则真复跑，未落地改做641-644任一独立抽查，不重复空跑。交付 research/helper/645_recheck14/（report.md含P2固定表+run.py+output.txt）。
