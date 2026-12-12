@@ -1446,8 +1446,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1131. 汇总页：把已完成项里通过严谨度检查的结论整理成一页中文总表（结论、数字、局限），放 research/helper/SUMMARY.md；交付 research/helper/1131_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 23:41 SUMMARY.md一页总表25行已推,正式过线0,组合靠W4时点与少数盈利日,滑点/容量/邻域尖峰/伪OOS/亏损入选五关未过（1131_summary-rigor-table）。
 
 ### CY节（自续写 2026-12-12 23:41，CX节1112–1131全交、无过线，按1124/1125/1126发现续写1132–1136；不扫新参数、不做索引空转）
-1132. 冷门亏损过滤一格预注册：maskA加PIT epsTTM>0一格（1125亏损入选37.37%），其余冻结不变，终值/回撤/逐年与原冷门对照，trials=1不改冻结规则；交付 research/helper/1132_*/（report.md+run.py+output.txt，按P2固定表）
-1133. W4日内时点分解：1124对照，W4开盘买收盘卖收益拆隔夜/日内两段逐年与头部笔构成，只描述；交付 research/helper/1133_*/（report.md+run.py+output.txt，按P2固定表）
-1134. 组合剔W4两腿版：冷门+恐慌等权组合终值/回撤/逐年与三腿对照，判组合对W4依赖，只描述不改规则；交付 research/helper/1134_*/（report.md+run.py+output.txt，按P2固定表）
-1135. 恐慌触发密度与年因子：逐年触发日数/笔数与年因子关系（1117的2026年27触发日年因子0.9139），只描述不立过滤；交付 research/helper/1135_*/（report.md+run.py+output.txt，按P2固定表）
-1136. SUMMARY补1127–1131：把1127–1130结论补入research/helper/SUMMARY.md总表并核数字溯源，正式过线无则明说无；交付 research/helper/1136_*/（report.md+run.py+output.txt，按P2固定表）
+1132. 冷门亏损过滤一格预注册：maskA加PIT epsTTM>0一格（1125亏损入选37.37%），其余冻结不变，终值/回撤/逐年与原冷门对照，trials=1不改冻结规则；交付 research/helper/1132_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 23:44 maskA加PIT epsTTM>0一格trials=1:0.5%终值中位1.9868(原1.9978差-0.0110)、回撤-0.1923改善+0.0535、两段1.1088/1.7528逐年全正笔数687→613,但终值<2且真样本外未核实,无过线不改冻结(1132_cold-loss-filter-eps-positive)。
+1133. W4日内时点分解：1124对照，W4开盘买收盘卖收益拆隔夜/日内两段逐年与头部笔构成，只描述；交付 research/helper/1133_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 23:44 W4实际开盘买次日收盘卖255笔持有对数和+2.5067全靠两段日内(入场日+3.7612/离场日+0.9429),持有隔夜-2.1975胜率0.2745,入场前跳空均值-3.43%未持有不可得,2026转负top10占0.6926,只描述无过线(1133_w4-overnight-intraday-decomp)。
+1134. 组合剔W4两腿版：冷门+恐慌等权组合终值/回撤/逐年与三腿对照，判组合对W4依赖，只描述不改规则；交付 research/helper/1134_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 23:44 剔W4两腿0.5%终值中位2.2019回撤-0.2286两段1.3356/1.6348逐年五正一负,仅三腿2.6656的0.8260且0/30种子追平,依赖集中2021-23段;伪样本外真OOS未核实、vs等权周差t中位1.23不过2,无过线(1134_two-leg-no-w4)。
+1135. 恐慌触发密度与年因子：逐年触发日数/笔数与年因子关系（1117的2026年27触发日年因子0.9139），只描述不立过滤；交付 research/helper/1135_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 23:44 恐慌触发日与年因子r=-0.4496(n=6 p=0.3711不显著),超额相关+0.2266、剔2026翻+0.2185,负相关由2026单年(27触发日因子0.9139)与坏市混杂驱动,只描述不立过滤无过线(1135_panic-trigger-density-yearly)。
+1136. SUMMARY补1127–1131：把1127–1130结论补入research/helper/SUMMARY.md总表并核数字溯源，正式过线无则明说无；交付 research/helper/1136_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 23:44 1127-1130四行补入SUMMARY总表25→29行,26个关键数字逐字溯源全OK fails=0,正式过线仍0(1136_summary-add-1127-1131)。
+
+### CZ节（自续写 2026-12-12 23:44，CY节1132–1136全交、无过线，按1132回撤改善/1133隔夜负段/1134两腿发现续写1137–1141；不扫新参数、不做索引空转）
+1137. eps过滤冷门+恐慌两腿版：1132的epsTTM>0冷门与恐慌1/2等权（口径同1134），终值/回撤/逐年与1134两腿及三腿对照，trials=1不改冻结；交付 research/helper/1137_*/（report.md+run.py+output.txt，按P2固定表）
+1138. W4入场日收盘卖一格：1133隔夜段为负，W4改开盘买入场日收盘卖（只吃入场日内段）一格预注册，终值/回撤/逐年与现行次日收盘卖对照，trials=1不改冻结；交付 research/helper/1138_*/（report.md+run.py+output.txt，按P2固定表）
+1139. 两腿版成本压力：1134两腿1%成本终值与盈亏平衡成本插值，逐腿对照1128，trials=1只描述；交付 research/helper/1139_*/（report.md+run.py+output.txt，按P2固定表）
+1140. 冷门eps过滤逐年候选枯竭审计：1132过滤后逐年候选数/门开率/笔数与原冷门对照，判回撤改善是否靠少交易，只描述；交付 research/helper/1140_*/（report.md+run.py+output.txt，按P2固定表）
+1141. SUMMARY补1132–1136：五项结论补入research/helper/SUMMARY.md总表并核数字溯源，正式过线无则明说无；交付 research/helper/1141_*/（report.md+run.py+output.txt，按P2固定表）
