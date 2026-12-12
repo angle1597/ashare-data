@@ -1136,8 +1136,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 890. 数据落地复查五十三：12-10/11完整日线落地则真复跑，未落地抽查881-885前提，不重复空跑，交付 research/helper/890_item/（report.md含P2固定表+run.py+output.txt） ✅ 2026-12-12 18:12 12-10/11未完整落地不真复跑（amount/isST/turnover非空全0），881-885前提39/39全MATCH，无过线（890_item）。
 
 ### BO节（自续写 2026-12-12 18:12，886–890 已交、无过线，按最接近达标优先续写 891–895；不扫新参数）
-891. 887的K1/K2定版前处置清单：三哈希过期与eps过滤/formal_candidates_n计数顺序逐项给处置选项与影响面，只提案不改规则，交付 research/helper/891_item/（report.md含P2固定表+run.py+output.txt）
-892. 888极端跌停日时序：≥100家9日与冷门关门段/恐慌触发日相对位置逐日对齐，只描述不立规则，交付 research/helper/892_item/（report.md含P2固定表+run.py+output.txt）
-893. 886周t口径敏感性：含现金周309周 vs 仅有交易周的周t/对照差值t对比，只描述不改参数，交付 research/helper/893_item/（report.md含P2固定表+run.py+output.txt）
-894. 889的A95 2026信号集中度：2026占34.41%信号的逐月分布与单月最大占比，只描述不改参数，交付 research/helper/894_item/（report.md含P2固定表+run.py+output.txt）
-895. 数据落地复查五十四：12-10/11完整日线落地则真复跑，未落地抽查886-890前提，不重复空跑，交付 research/helper/895_item/（report.md含P2固定表+run.py+output.txt）
+891. 887的K1/K2定版前处置清单：三哈希过期与eps过滤/formal_candidates_n计数顺序逐项给处置选项与影响面，只提案不改规则，交付 research/helper/891_item/（report.md含P2固定表+run.py+output.txt） ✅ 2026-12-12 18:20 K1三哈希与K2计数顺序各给三处置+定版前执行顺序，只提案未改规则，无过线（891_item）。
+892. 888极端跌停日时序：≥100家9日与冷门关门段/恐慌触发日相对位置逐日对齐，只描述不立规则，交付 research/helper/892_item/（report.md含P2固定表+run.py+output.txt） ✅ 2026-12-12 18:20 ≥100家9日只落十段中4段、无一在段首/末3日（相对位置中位0.5455），8/9成恐慌簇，只描述无过线（892_item）。
+893. 886周t口径敏感性：含现金周309周 vs 仅有交易周的周t/对照差值t对比，只描述不改参数，交付 research/helper/893_item/（report.md含P2固定表+run.py+output.txt） ✅ 2026-12-12 18:20 剔189现金周周均值放大2.575倍但t几乎不变（2.63→2.67等），886周t对现金周口径不敏感，无过线（893_item）。
+894. 889的A95 2026信号集中度：2026占34.41%信号的逐月分布与单月最大占比，只描述不改参数，交付 research/helper/894_item/（report.md含P2固定表+run.py+output.txt） ✅ 2026-12-12 18:20 A95 2026共85信号、最大月07月20个（23.53%）、前3月58.82%，是全年信号率抬升+下半年偏重非单月爆发，无过线（894_item）。
+895. 数据落地复查五十四：12-10/11完整日线落地则真复跑，未落地抽查886-890前提，不重复空跑，交付 research/helper/895_item/（report.md含P2固定表+run.py+output.txt） ✅ 2026-12-12 18:20 12-10/11未完整落地不真复跑（amount/isST/turnover非空全0），886-890前提无矛盾，无过线（895_item）。
+
+### BP节（自续写 2026-12-12 18:20，891–895 已交、无过线，按最接近达标优先续写 896–900；不扫新参数）
+896. 894的A95信号率抬升市场对照：2026信号率 vs 2021-25逐年与同期涨停家数/成交额对照，只描述不改参数，交付 research/helper/896_item/（report.md含P2固定表+run.py+output.txt）
+897. 892恐慌簇与冷门存量仓敞口对齐：8/9极端日在恐慌簇内，极端日冷门存量仓敞口/剩余持有期构成，只描述不立规则，交付 research/helper/897_item/（report.md含P2固定表+run.py+output.txt）
+898. 893现金周189周逐年分布：116空仓周逐年/连续空仓最长段与同期等权收益对照，只描述不改参数，交付 research/helper/898_item/（report.md含P2固定表+run.py+output.txt）
+899. 891的K2计数顺序翻转频率估算：用既有候选池记录估formal_candidates_n过滤前后计数差翻转枯竭判定的频率，估不出标未核实，只估算不改规则，交付 research/helper/899_item/（report.md含P2固定表+run.py+output.txt）
+900. 数据落地复查五十五：12-10/11完整日线落地则真复跑，未落地抽查891-895前提，不重复空跑，交付 research/helper/900_item/（report.md含P2固定表+run.py+output.txt）
