@@ -1,0 +1,30 @@
+item=822_cold_first_readback cols=21 formal_nav_1pct_index=16
+header=entry_date,signal_date,signal_gate_open,entry_gate_open,and_gate_open,signal_index_level,signal_ma20,entry_index_level,entry_ma20,formal_candidates,formal_buys,shadow_and_buys,shadow_entry_buys_descriptive,blocked_by_and,exits_due_today,formal_nav_0.5pct,formal_nav_1pct,shadow_and_nav_0.5pct,shadow_and_nav_1pct,data_source_and_timestamp,notes
+case pos_21col: expect=PASS got_exit=0 -> PASS
+  OK 表头恰21列且列名顺序与812模板一致
+  OK formal_nav_1pct 在 index16
+  OK CONVENTION 行存在且21字段
+  OK 首数据行21字段
+  OK 首数据行 formal_nav_1pct 可解析为浮点: 1.0
+  PASS
+case neg_20col: expect=FAIL got_exit=1 -> PASS
+  FAIL 表头只有20列（疑似误用792旧模板，缺 formal_nav_1pct）。处置：当日用 mislabel_20col_template.md 标注（写明误用事实与日期），不得事后补造 formal_nav_1pct、不得事后改表头冒充21列首记；次日起改用812的21列模板 cold_shadow_template21.csv。
+  FAIL
+case neg_swapped_nav_cols: expect=FAIL got_exit=1 -> PASS
+  FAIL index15 列名 'formal_nav_1pct' != 模板 'formal_nav_0.5pct'
+  FAIL index16 列名 'formal_nav_0.5pct' != 模板 'formal_nav_1pct'
+  FAIL
+case neg_no_convention: expect=FAIL got_exit=1 -> PASS
+  OK 表头恰21列且列名顺序与812模板一致
+  OK formal_nav_1pct 在 index16
+  FAIL 第2行 CONVENTION 行不存在（须保留模板 CONVENTION_FROZEN 行）
+  FAIL
+case neg_formal_nav_1pct_not_float: expect=FAIL got_exit=1 -> PASS
+  OK 表头恰21列且列名顺序与812模板一致
+  OK formal_nav_1pct 在 index16
+  OK CONVENTION 行存在且21字段
+  OK 首数据行21字段
+  FAIL 首数据行 formal_nav_1pct='NA' 不可解析为浮点
+  FAIL
+selftest_pass=5/5
+verdict=PASS
