@@ -1,0 +1,34 @@
+item=846_cold_paper_tracking today=2026-12-12 formal_start=2026-12-15 formal_record_today=false paper_only=true
+tracking_csv=/home/hatch/workspace/goals/goal-4/hidden_files/helper-20261212-1707/846_item/tracking.csv header_cols=21 created=true data_rows=0
+tracking_header=signal_date,entry_date,code,signal_close,amt20_pct,r20_pct,off60_pct,gate_open,entry_open,entry_prev_close,buyable,buyable_reason,entry_close,ret_t1_close_open_pct,ret_t1_net05_pct,exit_date,exit_close,ret_exec_net05_pct,data_source,recorded_at,notes
+selftest init_header_only: PASS
+selftest init_idempotent: PASS
+selftest guard_reject_2026-12-14: PASS
+selftest guard_reject_2026-12-16: PASS
+selftest append_start_day: PASS
+selftest guard_duplicate: PASS
+selftest buyable_normal: PASS
+selftest buyable_sealed: PASS
+selftest buyable_no_data: PASS
+selftest ret_t1: PASS
+selftest ret_missing_blank: PASS
+selftest_passed=11/11
+replay_drill=true formal_record=false latest_complete_signal=2026-12-08
+replay_note=预演近似复刻62掩码(isST=0代st_cnt<3,gate未核实不施加),不写tracking.csv,不得当正式候选
+replay_day signal_date=2026-11-25 elig=2756 selected=2
+replay_day signal_date=2026-11-26 elig=2763 selected=0
+replay_day signal_date=2026-11-27 elig=2787 selected=2
+replay_day signal_date=2026-11-30 elig=2795 selected=0
+replay_day signal_date=2026-12-01 elig=2791 selected=5
+replay_day signal_date=2026-12-02 elig=2795 selected=2
+replay_day signal_date=2026-12-03 elig=2796 selected=3
+replay_day signal_date=2026-12-04 elig=2770 selected=0
+replay_day signal_date=2026-12-07 elig=2769 selected=1
+replay_day signal_date=2026-12-08 elig=2785 selected=3
+funnel elig_complete_fields=2785 selected=3 drill_signal_date=2026-12-08 entry_date=2026-12-09 exit_date=2026-12-10
+selected=3 buyable_next_day=3 sealed_limit_up=0 no_data=0
+ret_t1_close_open_pct mean=-2.2960 median=-2.2945 n=3 (描述性,T+1当日不可卖)
+ret_exec_t2close_vs_entryopen_net05_pct mean=0.0799 median=0.2500 n=3
+replay_codes_sample=001234,002999,603900
+note=verdict_PASS_means_recorder_ready_and_drill_ok_not_strategy_pass
+verdict=PASS
