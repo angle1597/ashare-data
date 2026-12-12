@@ -1,0 +1,18 @@
+item=875_62_param_hash_fill date=2026-12-12 audit_only=1 rules_changed=0 backtest=none
+src P1_frozen_rules/frozen_rules.json git_blob_sha=aa1d1df7e1260c4d7d6c39e543d93e4e95c7838b bytes=1680 sha256_raw=33bd037bffda0600d3331beb42b642c68d3ed25e3fdc74c3de4362643d41da31
+src 62_cold_final/report.md git_blob_sha=b78d4510c6463c875fe36e6ed91f28cb79d907dc bytes=10648 sha256_raw=ef92bbefc56f8b1c6e4ab083d4b3eb3821bff8a2b49002cb933d9db2df1a1895
+src 62_cold_final/run.py git_blob_sha=0069b20e3f1980096f2f8683491aa0da7a7f73f8 bytes=16085 sha256_raw=40a75b78e8e6cfc9155f52c951c464fa071084f1f9156c2e1c84979a1cf1343a
+cold_A_canonical_sha256=301ed582f05d7157a70d01583ce079d3ea26e6336a7d726d0a8c5293bb15b2e6
+rule62_descriptor_sha256=26694303e4182312543ac38f8d6ff2b299144454e891053770537bfecd926529
+fill_866_G4_primary=frozen_rules.json sha256_raw 33bd037bffda0600d3331beb42b642c68d3ed25e3fdc74c3de4362643d41da31 (file-level, any byte change detectable)
+fill_866_G4_param_level=cold_A canonical 301ed582f05d7157a70d01583ce079d3ea26e6336a7d726d0a8c5293bb15b2e6
+check mask thresholds 0.6/0.2/0.2 -> MATCH
+check slots=8 hold=10 cost=0.5% -> MATCH
+check elig nhist>=120 price>=3 ~isST bad60==0 -> MATCH
+check gate timing: frozen=signal day vs 62定稿=entry day(t+1) -> MISMATCH
+check epsTTM<0 filter: 62 execution-layer present vs frozen absent -> MISMATCH
+check pick random among candidates -> MATCH (seed recording wording differs)
+consistency_checks=6 mismatches=2
+g4_change_recount_executable=CONDITIONAL: hash-compare+segment-close+clock-restart is mechanically executable once ONE authoritative param file is designated; with gate-timing/eps discrepancies between frozen_rules cold_A and 62定稿, a future gate/eps edit cannot yet be classified as change-vs-correction
+action_before_first_record_2026-12-14=designate authoritative file (recommend frozen_rules.json) and resolve gate timing + eps filter in writing BEFORE first record; per 866 G4 no retroactive fill after first record
+verdict=HASH_FILLED_WITH_DISCREPANCY_62参数哈希已定位算得,但冻结件与62定稿两处口径不一致,首记前须定版权威件;规则未改,无过线候选
