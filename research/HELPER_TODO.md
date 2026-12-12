@@ -1794,11 +1794,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 
 
 ## Hark 追加（2026-12-13 07:10）
-1393. R1池内分流：三档成本下逐年终值与回撤。交付 research/helper/1393_task/（report.md+run.py+output.txt，按P2固定表）
-1394. R1池参数邻域（阈值±20%）稳定性。交付 research/helper/1394_task/（report.md+run.py+output.txt，按P2固定表）
-1395. R1滑点1%/2%压力测试。交付 research/helper/1395_task/（report.md+run.py+output.txt，按P2固定表）
-1396. R1资金容量：按成交额5%上限估算可承载金额。交付 research/helper/1396_task/（report.md+run.py+output.txt，按P2固定表）
-1397. R1涨停买不进样本剔除后的重算。交付 research/helper/1397_task/（report.md+run.py+output.txt，按P2固定表）
+1393. R1池内分流：三档成本下逐年终值与回撤。交付 research/helper/1393_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 07:25 三档成本六年逐年终值全<1(0.5%逐年0.8558/0.1497/0.3645/0.2430/0.7897/0.5021、年内回撤-30%至-89%),R1维持证伪无过线(1393_task)。
+1394. R1池参数邻域（阈值±20%）稳定性。交付 research/helper/1394_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 07:25 LU40±20%(≥5/6/8)×r20三档9格终值中位0.0035-0.0115全灭整片为负不选格,R1维持证伪无过线(1394_task)。
+1395. R1滑点1%/2%压力测试。交付 research/helper/1395_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 07:25 0.5%基准再加滑点1%/2%终值中位0.0013/0.0004,基准已全灭滑点加速归零,无过线(1395_task)。
+1396. R1资金容量：按成交额5%上限估算可承载金额。交付 research/helper/1396_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 07:25 5%成交额上限单笔容量中位约3689万元(PIT20日均额)、篮子绑定上限中位约374万元,容量非约束但边际为负,无过线(1396_task)。
+1397. R1涨停买不进样本剔除后的重算。交付 research/helper/1397_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 07:25 涨停开38笔剔除后终值0.0037@0.5%,被剔样本净均值-4.96%更差,买不进非亏损来源,无过线(1397_task)。
 1398. R2公告窄口：事件日T+1开盘买入的三档成本结果。交付 research/helper/1398_task/（report.md+run.py+output.txt，按P2固定表）
 1399. R2按公告类型分组的命中率与t值。交付 research/helper/1399_task/（report.md+run.py+output.txt，按P2固定表）
 1400. R2随机对照组（同期同行业随机日）。交付 research/helper/1400_task/（report.md+run.py+output.txt，按P2固定表）
