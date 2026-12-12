@@ -1,0 +1,37 @@
+OLD30 fields=30 prev_close_col=24 NEW31 fields=31 prev_close_source_col=25 neighbours=prev_close,prev_close_source,open_ratio
+ENUM_FREEZE=['', 'template_prev', 'daily_prev_close', 'missing'] excluded=auction_source_prev_close(sina[2]/tencent[4])
+PASS header31_unique_order_preserved
+PASS enum_freeze_exact_4_values
+CASE c1_template_inband {'code': 'sh600000', 'open_price': '9.65', 'prev_close': '10.00', 'prev_close_source': 'template_prev', 'open_ratio': '0.965000', 'pass_open_band': '1', 'reject_reason': ''} notes= data_status=ok;auction_volume=123456;volume_unit=unit_unverified
+CASE c2_template_outband {'code': 'sz000001', 'open_price': '9.90', 'prev_close': '10.00', 'prev_close_source': 'template_prev', 'open_ratio': '0.990000', 'pass_open_band': '0', 'reject_reason': 'outside_band'} notes= data_status=ok;auction_volume=123456;volume_unit=unit_unverified
+CASE c3_auction_missing_template_kept {'code': 'sh600001', 'open_price': '', 'prev_close': '10.00', 'prev_close_source': 'template_prev', 'open_ratio': '', 'pass_open_band': '', 'reject_reason': 'no_open_price'} notes= data_status=missing_auction;missing_row
+CASE c4_daily_fallback {'code': 'sh600002', 'open_price': '9.65', 'prev_close': '10.00', 'prev_close_source': 'daily_prev_close', 'open_ratio': '0.965000', 'pass_open_band': '1', 'reject_reason': ''} notes= data_status=ok;prev_close_fallback_daily;auction_volume=123456;volume_unit=unit_unverified
+CASE c5_both_missing_auction_present {'code': 'sz000002', 'open_price': '9.65', 'prev_close': '', 'prev_close_source': 'missing', 'open_ratio': '', 'pass_open_band': '', 'reject_reason': 'no_prev_close'} notes= data_status=ok;auction_volume=123456;volume_unit=unit_unverified
+CASE c6_both_missing_auction_missing {'code': 'sh600003', 'open_price': '', 'prev_close': '', 'prev_close_source': 'missing', 'open_ratio': '', 'pass_open_band': '', 'reject_reason': 'no_open_price'} notes= data_status=missing_auction;missing_row
+CASE c7_template_daily_conflict {'code': 'sh600004', 'open_price': '9.65', 'prev_close': '10.00', 'prev_close_source': 'template_prev', 'open_ratio': '0.965000', 'pass_open_band': '1', 'reject_reason': ''} notes= data_status=ok;prev_close_daily_mismatch_template_kept;auction_volume=123456;volume_unit=unit_unverified
+CASE c8_template_invalid_zero_daily_fallback {'code': 'sh600005', 'open_price': '9.65', 'prev_close': '10.00', 'prev_close_source': 'daily_prev_close', 'open_ratio': '0.965000', 'pass_open_band': '1', 'reject_reason': ''} notes= data_status=ok;prev_close_template_invalid;prev_close_fallback_daily;auction_volume=123456;volume_unit=unit_unverified
+CASE c9_ratio_denominator_mismatch {'code': 'sh600006', 'open_price': '9.65', 'prev_close': '10.00', 'prev_close_source': 'template_prev', 'open_ratio': '0.965000', 'pass_open_band': '1', 'reject_reason': ''} notes= data_status=ok;auction_volume=123456;volume_unit=unit_unverified;ratio_denominator_mismatch
+PASS c1_template_source_inband
+PASS c2_template_source_outband
+PASS c3_auction_missing_prev_and_source_kept_blanks_kept
+PASS c4_daily_fallback_source_and_tag
+PASS c5_missing_source_blanks_not_zero_no_prev_close
+PASS c6_both_missing_no_open_price_precedence
+PASS c7_conflict_template_wins_tagged
+PASS c8_invalid_template_falls_back_daily_tagged
+PASS c9_ratio_recomputed_mismatch_tagged
+PASS all_cases_validate_new_w4 {}
+PASS legacy_migrate_blank_source_valid_as_legacy
+PASS legacy_blank_source_rejected_as_new_w4
+NEG auction_source_as_source_enum errors=['prev_close_source_enum']
+PASS reject_auction_source_as_source_enum
+NEG missing_with_value errors=['source_missing_but_value_present']
+PASS reject_missing_with_value
+NEG claimed_source_blank_value errors=['source_claimed_but_value_blank']
+PASS reject_claimed_source_blank_value
+NEG zero_prev_close errors=['prev_close_not_positive']
+PASS reject_zero_prev_close
+PASS csv_roundtrip_31_header_source_blanks
+SUMMARY1384 checks=19/19 PASS cases=9 neg=4 enum=4 old_fields=30 new_fields=31 network=0 backtest=0
+unverified: parent sign-off on enum freeze, reject_reason=no_prev_close proposed value, template_prev upstream producer/timing, daily_prev_close upstream field, >2dp input precision
+RESULT PASS
