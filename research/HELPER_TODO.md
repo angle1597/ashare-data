@@ -1535,3 +1535,24 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1194. crawl-zt补齐判据与防复发只读核对：1189双因下dispatch date=20261211的backfill参数、发布后验收判据与迟到档防复发路径只读核对，不dispatch，缺失写证据；交付 research/helper/1194_*/（report.md+run.py+output.txt，按P2固定表）
 1195. eps两腿2022年9月收回逐腿构成：1185的9月超额+0.0784逐腿份额与5-7月对半拖累对照，只描述；交付 research/helper/1195_*/（report.md+run.py+output.txt，按P2固定表）
 1196. SUMMARY补1187–1191：五项结论补入research/helper/SUMMARY.md总表并核数字溯源，正式过线无则明说无；交付 research/helper/1196_*/（report.md+run.py+output.txt，按P2固定表）
+
+1197. **w4-paper-live-ledger**（交付 research/helper/1197_w4-paper-live-ledger/，report.md按P2固定表＋可复跑命令＋output.txt）：把09:32信号流程累计的纸面记录对齐回测，逐日列信号/实际可成交/偏差。
+1198. **cold-eps-capacity**（交付 research/helper/1198_cold-eps-capacity/，report.md按P2固定表＋可复跑命令＋output.txt）：冷门eps腿资金容量：按成交额5%/10%上限重算终值，给10万/100万/1000万三档。
+1199. **cold-eps-slippage-grid**（交付 research/helper/1199_cold-eps-slippage-grid/，report.md按P2固定表＋可复跑命令＋output.txt）：滑点0/0.2/0.5/1%×成本三档网格，终值中位与是否仍>1。
+1200. **w4-param-neighborhood**（交付 research/helper/1200_w4-param-neighborhood/，report.md按P2固定表＋可复跑命令＋output.txt）：W4关键参数±1/±2邻域热图，看是否孤峰。
+1201. **w4-rolling-oos-12m**（交付 research/helper/1201_w4-rolling-oos-12m/，report.md按P2固定表＋可复跑命令＋output.txt）：W4 12月滚动样本外，逐窗终值与胜率。
+1202. **cold-eps-delist-stress**（交付 research/helper/1202_cold-eps-delist-stress/，report.md按P2固定表＋可复跑命令＋output.txt）：把退市最后崩跌段按-30%/-50%惩罚重算，确认含退市后结论不变。
+1203. **two-leg-vs-single-leg**（交付 research/helper/1203_two-leg-vs-single-leg/，report.md按P2固定表＋可复跑命令＋output.txt）：两腿合并与单腿各自风险收益、相关性、最大回撤对比。
+1204. **bear-regime-split**（交付 research/helper/1204_bear-regime-split/，report.md按P2固定表＋可复跑命令＋output.txt）：按沪深300 MA60/MA120划牛熊，分段看各候选收益。
+1205. **cold-pool-turnover-cost**（交付 research/helper/1205_cold-pool-turnover-cost/，report.md按P2固定表＋可复跑命令＋output.txt）：冷门池换手与实际冲击成本估计，按成交额分档。
+1206. **limit-up-unfillable-audit**（交付 research/helper/1206_limit-up-unfillable-audit/，report.md按P2固定表＋可复跑命令＋output.txt）：审计涨停买不进样本占比，逐年，对结果的影响。
+1207. **random-baseline-1000**（交付 research/helper/1207_random-baseline-1000/，report.md按P2固定表＋可复跑命令＋output.txt）：用1000组随机同数量选股做对照，给出分位数与p值。
+1208. **exam-K1-K2-rerun**（交付 research/helper/1208_exam-K1-K2-rerun/，report.md按P2固定表＋可复跑命令＋output.txt）：重跑K1(≈0.22%)与K2(1.41–1.44倍)并核对脚本口径，写入SUMMARY。
+1209. **sector-concentration**（交付 research/helper/1209_sector-concentration/，report.md按P2固定表＋可复跑命令＋output.txt）：候选持仓行业集中度，剔除最大行业后终值。
+1210. **size-bucket-split**（交付 research/helper/1210_size-bucket-split/，report.md按P2固定表＋可复跑命令＋output.txt）：按流通市值五分位分段，看收益是否只来自小票。
+1211. **price-floor-3-vs-5**（交付 research/helper/1211_price-floor-3-vs-5/，report.md按P2固定表＋可复跑命令＋output.txt）：价格门槛3元/5元/8元对比。
+1212. **report-quality-selfaudit**（交付 research/helper/1212_report-quality-selfaudit/，report.md按P2固定表＋可复跑命令＋output.txt）：自查近50项report.md是否都含P2固定表，缺项补齐。
+1213. **holding-period-grid**（交付 research/helper/1213_holding-period-grid/，report.md按P2固定表＋可复跑命令＋output.txt）：持有5/10/15/20日网格，含T+1与涨跌停。
+1214. **earnings-lookahead-check**（交付 research/helper/1214_earnings-lookahead-check/，report.md按P2固定表＋可复跑命令＋output.txt）：财报pubDate前视检查：随机抽100只核对公告日与可用日。
+1215. **yearly-worst-month-anatomy**（交付 research/helper/1215_yearly-worst-month-anatomy/，report.md按P2固定表＋可复跑命令＋output.txt）：最差5个月逐月拆解，哪条腿、哪些票。
+1216. **final-candidate-memo**（交付 research/helper/1216_final-candidate-memo/，report.md按P2固定表＋可复跑命令＋output.txt）：只写一页：现有证据下哪条线值得继续纸面跟踪、哪些应放弃，数字全部引用已有output.txt。
