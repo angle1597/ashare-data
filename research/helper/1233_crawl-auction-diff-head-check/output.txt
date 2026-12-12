@@ -1,0 +1,64 @@
+1233 crawl-auction diff vs HEAD check (offline; no push/dispatch/network)
+head_auction.py lines=97 bytes=4525 sha256=783ac71581e52e50fe635b9ebba67d4fb698173bfa9a80ebfb6886943d883281
+head blob sha (from PAT get-file, recorded): bae85087ccc7dccc6057d9e3e1595472f4720fd1
+patch_draft.diff lines=109 sha256=dc09f3d2af29901f60caf76e1ce6250f26619ea36069ed022ec4b618778951b2
+diff header=['--- a/crawl/auction.py', '+++ b/crawl/auction.py'] hunks=2
+
+== HUNK 1 @@ -9,6 +9,64 @@ old_side=6 added=58
+  ctx HEAD:9 MATCH ''
+  ctx HEAD:10 MATCH 'TAG = "auction"'
+  ctx HEAD:11 MATCH 'NCLI = int(os.environ.get("NCLI", "12"))'
+  ctx HEAD:12 MATCH ''
+  ctx HEAD:13 MATCH ''
+  ctx HEAD:14 MATCH 'def main_codes(c):'
+  hunk1 verdict=APPLIES_CLEAN_OFFSET_0 mismatches=0/6
+
+== HUNK 2 @@ -75,15 +133,37 @@ old_side=15 added=26
+  ctx HEAD:75 MATCH '    if os.environ.get("START"):'
+  ctx HEAD:76 MATCH '        s0 = dt.date.fromisoformat(os.environ["START"]); e0 = dt.date.fromisoformat(os.environ.get("END") or str(today_cn()))'
+  ctx HEAD:77 MATCH '        days = [d.date() for d in pd.bdate_range(s0, e0) if c.workdays.is_workday(d.date())]'
+  del HEAD:78 MATCH '    else:'
+  del HEAD:79 MATCH '        d = target_date(); exit_if_not_trading(d); days = [d]'
+  ctx HEAD:80 MATCH '    print(f"{len(codes)} codes x {len(days)} days", flush=True)'
+  ctx HEAD:81 MATCH '    a, s = run(days, codes, want_series)'
+  del HEAD:82 MISMATCH '    if a.empty: raise SystemExit("no auction rows")'
+      actual HEAD:82 = '    if a.empty and s.empty: raise SystemExit("no auction rows")'; exact elsewhere at nowhere
+  ctx HEAD:83 MATCH '    if "err" in a: print("errors:", a.err.notna().sum(), a[a.err.notna()].head().to_dict("records"), flush=True)'
+  ctx HEAD:84 MATCH '    out = []'
+  ctx HEAD:85 MATCH '    pref = os.environ.get("OUT_PREFIX", "")'
+  del HEAD:86 MISMATCH '    for ym, g in a.groupby(a.date.str[:7].str.replace("-", "")):'
+      actual HEAD:86 = '    if a.empty:'; exact elsewhere at nowhere
+  ctx HEAD:87 MISMATCH '        out.append(upsert(TAG, f"{pref}auc_{ym}.parquet", g, ["date", "code"]))'
+      actual HEAD:87 = '        # 9:30 主跑时 TDX opening_match_history 的当日正式撮合可能尚未入库'; exact elsewhere at nowhere
+  ctx HEAD:88 MISMATCH '    if not s.empty:'
+      actual HEAD:88 = '        # （2026-12-11 午间实测 recs=0）；先存竞价过程快照，正式撮合由 16:30 补跑补齐'; exact elsewhere at [93]
+  ctx HEAD:89 MISMATCH '        for ym, g in s.groupby(s.date.str[:7].str.replace("-", "")):'
+      actual HEAD:89 = '        print("WARN no auction rows, series only", flush=True)'; exact elsewhere at [94]
+  hunk2 verdict=CONFLICT_NOT_APPLICABLE mismatches=5/15
+apply full diff: {'git_apply_check': 1, 'patch_dry_run': 1, 'patch_dry_run_fuzz3': 1}
+apply hunk1 alone: {'git_apply_check': 0, 'patch_dry_run': 0, 'patch_dry_run_fuzz3': 0}
+apply hunk2 alone: {'git_apply_check': 1, 'patch_dry_run': 1, 'patch_dry_run_fuzz3': 1}
+
+== HEAD vs 1228-base divergence (tail, HEAD:82-97)
+  HEAD token 'if a.empty and s.empty: raise SystemExit("no auction rows")': present
+  HEAD token 'print("WARN no auction rows, series only", flush=True)': present
+  HEAD token 'if a.empty:': present
+  HEAD token 'else:': present
+  draft deletes/replaces old form starting 'if a.empty: raise SystemExit("no auction rows")': in_diff=True, exact-in-HEAD=False
+  draft deletes/replaces old form starting 'for ym, g in a.groupby': in_diff=True, exact-in-HEAD=True
+
+== draft-added-code symbol dependence (HEAD text only; common.py not pulled this item)
+  DATA: in HEAD text=False (else presumed from 'from common import *', UNVERIFIED here)
+  ON_GH: in HEAD text=False (else presumed from 'from common import *', UNVERIFIED here)
+  gh(: in HEAD text=False (else presumed from 'from common import *', UNVERIFIED here)
+  today_cn: in HEAD text=True (else presumed from 'from common import *', UNVERIFIED here)
+  target_date: in HEAD text=True (else presumed from 'from common import *', UNVERIFIED here)
+  exit_if_not_trading: in HEAD text=True (else presumed from 'from common import *', UNVERIFIED here)
+  upsert: in HEAD text=True (else presumed from 'from common import *', UNVERIFIED here)
+  publish: in HEAD text=True (else presumed from 'from common import *', UNVERIFIED here)
+  is_main: in HEAD text=True (else presumed from 'from common import *', UNVERIFIED here)
+  retry: in HEAD text=True (else presumed from 'from common import *', UNVERIFIED here)
+
+VERDICTS hunk1=APPLIES_CLEAN_OFFSET_0 hunk2=CONFLICT_NOT_APPLICABLE full_diff=NOT_APPLICABLE_AS_IS
+CHECKS=16 FAILS=0 trials=0
+DONE no push, no dispatch, no HELPER_TODO/SUMMARY edit, no network in run.py
