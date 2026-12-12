@@ -1,0 +1,43 @@
+1228 crawl-auction patch draft unit simulation (local only, no dispatch, no push)
+MAX_GAP=15 synthetic holiday 2026-12-24..2026-12-31
+T1 normal Mon: exits=[0] tags=['OK'] fetched=['2026-12-07'] lost=[] silent_lost=0
+T2 duplicate same-day 2nd slot: exits=[0, 0] tags=['OK', 'OK'] fetched=['2026-12-07', '2026-12-07'] lost=[] silent_lost=0
+T3 gap1 late to Tue: exits=[0] tags=['OK'] fetched=['2026-12-07', '2026-12-08'] lost=[] silent_lost=0
+T4 gap15 boundary: exits=[0] tags=['OK'] fetched=['2026-11-24', '2026-11-25', '2026-11-26', '2026-11-27', '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-14'] lost=[] silent_lost=0
+T5 gap16 over limit: exits=[1] tags=['LOUD_FAIL_GAP'] fetched=[] lost=['2026-12-14'] silent_lost=0
+T6 Fri late to Sat: exits=[0] tags=['OK'] fetched=['2026-12-11'] lost=[] silent_lost=0
+T7 weekend SKIP_NO_GAP: exits=[0] tags=['SKIP_NO_GAP'] fetched=[] lost=[] silent_lost=0
+T8a holiday SKIP_NO_GAP: exits=[0] tags=['SKIP_NO_GAP'] fetched=[] lost=[] silent_lost=0
+T8b pre-holiday late into holiday: exits=[0] tags=['OK'] fetched=['2026-12-23'] lost=[] silent_lost=0
+T9 asset HTTP 403 stop: exits=[1] tags=['RATE_LIMIT_STOP'] fetched=[] lost=['2026-12-07'] silent_lost=0
+T10 asset HTTP 429 stop: exits=[1] tags=['RATE_LIMIT_STOP'] fetched=[] lost=['2026-12-07'] silent_lost=0
+T11 empty source hist gap day: exits=[1] tags=['LOUD_FAIL_EMPTY'] fetched=[] lost=['2026-12-07', '2026-12-08'] silent_lost=0
+T12 asset missing: exits=[1] tags=['LOUD_FAIL_ASSET_MISSING'] fetched=[] lost=['2026-12-07'] silent_lost=0
+T12b asset empty set: exits=[1] tags=['LOUD_FAIL_ASSET_MISSING'] fetched=[] lost=['2026-12-07'] silent_lost=0
+T13 manual DATE=Sat no FORCE: exits=[1] tags=['LOUD_FAIL_DATE'] fetched=[] lost=[] silent_lost=0
+T13b manual DATE=Sat FORCE=1: exits=[0] tags=['OK'] fetched=['2026-12-12'] lost=[] silent_lost=0
+T14 today formal pending then 16:30 refill: exits=[0, 0] tags=['WARN_TODAY_FORMAL_PENDING', 'OK'] fetched=['2026-12-07', '2026-12-07'] lost=[] silent_lost=0
+T15 calendar fail: exits=[1] tags=['LOUD_FAIL_CALENDAR'] fetched=[] lost=['2026-12-07'] silent_lost=0
+T16 Mon-Wed late to Thu, rerun idempotent: exits=[0, 0] tags=['OK', 'OK'] fetched=['2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-10'] lost=[] silent_lost=0
+
+== MAX_GAP TIME UPPER BOUND (parametric, assumptions UNVERIFIED, no measured per-day time in 1223)
+days=1 stock-days=3400 batches(/12 threads)=284 L=0.05s->0.2min L=0.1s->0.5min L=0.2s->0.9min L=0.5s->2.4min L=1.0s->4.7min
+days=15 stock-days=51000 batches(/12 threads)=4250 L=0.05s->3.5min L=0.1s->7.1min L=0.2s->14.2min L=0.5s->35.4min L=1.0s->70.8min
+break-even L for 15-day gap within 120min timeout: 1.69s per stock-day (assumes N_codes=3400 UNVERIFIED; calibrate from run() 'done ... stock-days in Xs' log before landing)
+
+== PATCH DRAFT TEXT CHECKS
+  token 'MAX_GAP = 15': present
+  token 'SKIP_NO_GAP': present
+  token 'RATE_LIMIT_STOP': present
+  token '"403" in err or "429" in err': present
+  token 'LOUD_FAIL_GAP': present
+  token 'LOUD_FAIL_EMPTY': present
+  token 'LOUD_FAIL_DATE': present
+  token 'LOUD_FAIL_ASSET_MISSING': present
+  token 'def plan_days': present
+  token 'def _asset_dates': present
+  token 'raise SystemExit(0)': present
+  diff file headers: ['--- a/crawl/auction.py', '+++ b/crawl/auction.py']
+
+CHECKS=51 FAILS=0 silent_lost_total=0 (asserted per scenario)
+DONE no dispatch, no workflow modified, no push, no network
