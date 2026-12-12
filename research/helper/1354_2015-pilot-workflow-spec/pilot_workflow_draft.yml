@@ -1,0 +1,120 @@
+# 1354 规格草案（DRAFT ONLY）：2015 pilot 专用 workflow
+# 状态：仅规格稿，未推仓库、未放入 .github/workflows、未 dispatch。
+# 依据：1351 提案（新增专用 pilot workflow，与 fetch-daily 全量路径隔离）
+#       + 1343 五只五门脚本 + 1342 五门验收标准。
+# 落地前置（本项不做）：1343 run.py 需先加 env 覆盖补丁，见 report.md「门4路径参数化方案」：
+#   PILOT_CODES / PILOT_START / PILOT_END / DAILY_BS（缺省值=现硬编码，向后兼容）。
+# 红线：只读权限；绝不写 data-latest、绝不 --clobber 覆盖任何 release 资产；
+#       产物只有 artifact；403/429 或 error_code!=0 立即停、不重试不绕限。
+name: pilot-2015
+
+on:
+  workflow_dispatch:
+    inputs:
+      codes:
+        description: "恰好5只主板代码，逗号分隔（baostock格式 sh.60xxxx/sz.00xxxx）"
+        required: true
+        default: "sh.600000,sz.000001,sh.601021,sh.600432,sz.000511"
+        type: string
+      start:
+        description: "起始日 YYYY-MM-DD"
+        required: true
+        default: "2015-01-01"
+        type: string
+      end:
+        description: "结束日 YYYY-MM-DD（与 start 跨度上限 1461 天，防误跑全量）"
+        required: true
+        default: "2018-08-31"
+        type: string
+
+# 只读：本 workflow 不写仓库、不写 release、不推任何资产
+permissions:
+  contents: read
+
+concurrency:
+  group: pilot-2015
+  cancel-in-progress: false
+
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PILOT_CODES: "${{ inputs.codes }}"
+      PILOT_START: "${{ inputs.start }}"
+      PILOT_END: "${{ inputs.end }}"
+      # 门4比对源：runner 工作区内的相对路径，由下方只读下载步骤填充；
+      # 1343 脚本补丁后读此 env，未设时回退原硬编码本地路径（本地跑法不变）
+      DAILY_BS: "${{ github.workspace }}/pilot_ref/daily_bs.parquet"
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - name: checkout（只读）
+        uses: actions/checkout@v4
+
+      - name: setup-python 3.11（与 fetch-daily 对齐）
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 输入校验（恰好5只/主板前缀/日期与跨度，任一不过即停）
+        run: |
+          python3 - <<'PY'
+          import datetime as dt, os, re, sys
+          codes = [c.strip() for c in os.environ["PILOT_CODES"].split(",") if c.strip()]
+          assert len(codes) == 5, f"codes 必须恰好5只，实际 {len(codes)}: {codes}"
+          assert len(set(codes)) == 5, f"codes 有重复: {codes}"
+          pat = re.compile(r"^(sh\.60\d{4}|sz\.00[0-3]\d{3})$")
+          bad = [c for c in codes if not pat.match(c)]
+          assert not bad, f"非主板前缀代码: {bad}"
+          start = dt.date.fromisoformat(os.environ["PILOT_START"])
+          end = dt.date.fromisoformat(os.environ["PILOT_END"])
+          assert start < end, f"start 必须 < end: {start}..{end}"
+          assert (end - start).days <= 1461, f"跨度 {(end-start).days} 天超 1461 上限，疑似全量误跑，停"
+          print(f"inputs OK codes={codes} {start}..{end} span_days={(end-start).days}")
+          PY
+
+      - name: 安装依赖（与 fetch-daily shard job 对齐）
+        run: pip install -q baostock pandas pyarrow
+
+      - name: 门4比对源只读下载（download only，绝不 upload/覆盖 data-latest）
+        env:
+          GH_TOKEN: "${{ github.token }}"
+        run: |
+          mkdir -p pilot_ref
+          gh release download data-latest -p daily_bs.parquet -D pilot_ref
+          ls -l pilot_ref/daily_bs.parquet
+
+      - name: 跑1343五门 pilot（门1行数/门2 isST/门3退市/门4重叠/门5停牌，脚本内判定）
+        # 脚本纪律（1343 已实现）：请求间隔>=1s；error_code!=0 或含 403/429
+        # 即打印 STOP 并 exit 2，不重试不绕限。本步不设 continue-on-error，
+        # pipefail 保证 tee 不吞退出码；失败即整 job 失败（artifact 仍上传留证）。
+        run: |
+          set -o pipefail
+          python research/helper/1343_2015-backfill-pilot/run.py --live 2>&1 | tee pilot-output.txt
+
+      - name: 门1-5输出完整性检查（五门标记齐全才算跑完，缺一即失败）
+        if: always()
+        run: |
+          fail=0
+          for g in gate1 gate2 gate3 gate4 gate5; do
+            if grep -q "\[$g\]" pilot-output.txt; then
+              echo "[$g] present"
+            else
+              echo "[$g] MISSING（未核实，不得报过门）"
+              fail=1
+            fi
+          done
+          if grep -qE "STOP|403|429" pilot-output.txt; then
+            echo "检测到 STOP/403/429：按纪律停机记录，不重试不绕限"
+            fail=1
+          fi
+          exit $fail
+
+      - name: 上传产物 artifact（唯一产物通道，不写 release）
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: "pilot-2015-${{ github.run_id }}"
+          path: pilot-output.txt
+          retention-days: 3
+          if-no-files-found: error
