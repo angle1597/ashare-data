@@ -1,0 +1,441 @@
+#!/usr/bin/env python3
+"""1290 eps two-leg last-12-month panic-leg monthly contribution decomposition:
+which months make up the 1288 two-leg lead over cold single-leg and single-month
+dependence (cumulative diff excluding 2026-03). Descriptive only, trials=1,
+0 new parameters, no search; does not upgrade the single leg, 1216 unchanged.
+Paper only, no orders. Decomposition (0.5%): per seed/month exact log split
+ln(two/cold)=ln(two/epscold)[panic-sleeve component]+ln(epscold/cold)
+[eps-filter component]; leave-one-month-out cumulative diffs; sleeve log-return
+attribution tracking combine_k weights (daily log(1+r) allocated pro rata to
+w_i*r_i, rebalance cost log separate, assigned to the month entered).
+Anchors asserted 4dp: cold 0.5% 1.9978, two 2.1780, cum12 two 1.0234 vs
+cold 0.9986 (1288), plus epscold/panic/2026 anchors from 1288.
+Legs frozen: eps-cold = 1132 maskA & PIT epsTTM>0 (8 slots hold10 lag1 close,
+gate EW>MA20 t-1, sealed-LU excl / LD-suspension defer, random pick pool>free);
+panic = LD>=50 (nDN t-1), 3 slots hold10 t+1 close (981 run_panic);
+two-leg = sleeve 1/2 each, monthly rebalance at prior close, intra-month drift,
+rebalance cost tau*c (1137/1203 combine_k verbatim). Cold single = 62 maskA
+no-eps same engine full weight. 30 paired seeds (cold/epscold seed s, panic
+deterministic). Costs 0.25/0.5/1%, main 0.5%. Panel 942 ext to 2026-12-11
+(2026-12-09..11 isST placeholder False, amount NaN, unverified).
+Monthly factor = prod of daily simple rets dated in month; cum12 rebased at
+2025-11-28 close; paired monthly diff = per-seed two factor - cold factor.
+Last12 drawdown = per-seed MDD of rebased curve over window + peak/trough of
+pointwise-median rebased curve. Historical replay, NOT true paper tracking /
+true OOS (rules selected knowing 2021-2026, hist ~15000 param sets).
+Anchors asserted 4dp: cold 0.5% 1.9978, epscold 1.9868, two 2.1780,
+two/eps/panic 2026(to 12-11) 1.0506/1.1661/0.9284, cold cum12 0.9986 (1262),
+rand two-leg 0.5% 1.1660 (1203). Offline; pyarrow from /tmp/pylibs if present."""
+import os, sys, hashlib, warnings, importlib.util
+warnings.filterwarnings('ignore')
+if os.path.isdir('/tmp/pylibs'):
+    sys.path.insert(0, '/tmp/pylibs')
+import numpy as np, pandas as pd
+spec = importlib.util.spec_from_file_location(
+    'eng981', os.path.expanduser('~/workspace/helper981/run.py'))
+eng = importlib.util.module_from_spec(spec); spec.loader.exec_module(eng)
+
+def sha(f): return hashlib.sha256(open(f, 'rb').read()).hexdigest()
+def med(v): return float(np.median(np.asarray(v, float)))
+def q(v):
+    v = np.asarray(v, float)
+    return float(np.median(v)), float(np.percentile(v, 10)), float(np.percentile(v, 90))
+
+def combine_k(leg_rets, dates, rebal_cost):
+    """1137/1203 verbatim."""
+    R = leg_rets.T; k = R.shape[1]
+    months = [d[:7] for d in dates]
+    w = np.full(k, 1.0/k); val = 1.0; eq = [1.0]; turns = []
+    for t in range(len(R)):
+        if months[t+1] != months[t]:
+            target = np.full(k, 1.0/k)
+            turn = float(np.abs(target - w).sum() / 2); turns.append(turn); w = target
+            val *= (1 - turn * rebal_cost)
+        r = float(w @ R[t]); val *= (1 + r); eq.append(val)
+        w = w * (1 + R[t]) / (1 + r)
+    return np.array(eq), turns
+
+def main():
+    ext = os.path.expanduser('~/workspace/helper942')
+    p = eng.Panel(f"{ext}/cache_full5_v3_ext.npz", f"{ext}/bs_aligned_v3_ext.npz")
+    fin_path = os.path.expanduser('~/workspace/ashare-data/research/data/cache_fin_bs.parquet')
+    for f in p.files + [fin_path]:
+        print(f"MANIFEST1290 {f} sha256={sha(f)} bytes={os.path.getsize(f)}")
+    a = p.di["2021-01-04"]; b = p.di["2026-12-11"]
+    dates = p.days[a:b+1]; ret_dates = dates[1:]
+    ret_yrs = np.array([int(d[:4]) for d in ret_dates])
+    ret_months = [d[:7] for d in ret_dates]
+    print(f"WINDOW1290 {dates[0]}..{dates[-1]} ndays={b-a+1} nrets={len(ret_dates)} "
+          f"panel={p.days[0]}..{p.days[-1]} T={p.T} N={p.N} main={int(p.main.sum())} "
+          f"panic_days_in_window={int((p.nDN[a:b]>=50).sum())} "
+          f"placeholder_2026-12-09..11_isST_False_amount_missing_unverified")
+    print("CONV1290 eps-two=epscold(1132 maskA&PIT_epsTTM>0)+panic sleeve1/2 monthly rebalance "
+          "prior close drift tau*c (1137/1203 combine_k); cold-single=62 maskA no-eps full weight; "
+          "30 paired seeds panic deterministic; monthly factor=prod daily rets in month; "
+          "cum12 rebased 2025-11-28 close; last12=2025-12..2026-11 full + 2026-12 partial separate; "
+          "descriptive only, no single-leg upgrade, 1216 unchanged, trials=1")
+
+    # eps PIT panel, 1203/1274 construction (latest pubDate<=day; signal day t-1)
+    fin = pd.read_parquet(fin_path, columns=['code', 'pubDate', 'epsTTM'])
+    fin['epsTTM'] = pd.to_numeric(fin['epsTTM'], errors='coerce')
+    fin['pubDate'] = fin['pubDate'].astype(str)
+    fin = fin.sort_values(['code', 'pubDate'])
+    print(f"FIN1290 rows={len(fin)} codes={fin['code'].nunique()} "
+          f"pubDate={fin['pubDate'].min()}..{fin['pubDate'].max()} epsTTM_nan={int(fin['epsTTM'].isna().sum())}")
+    days_arr = np.array(p.days)
+    eps = np.full((p.T, p.N), np.nan)
+    sym_idx = {s: i for i, s in enumerate(p.syms)}
+    matched = 0
+    for code, g in fin.groupby('code'):
+        sym = code.replace('.', '')
+        if sym not in sym_idx:
+            continue
+        matched += 1
+        k = np.searchsorted(g['pubDate'].values, days_arr, side='right') - 1
+        vals = g['epsTTM'].values.astype(float)
+        eps[:, sym_idx[sym]] = np.where(k >= 0, vals[np.maximum(k, 0)], np.nan)
+    mask_orig = p.maskA.copy()
+    mask_eps = mask_orig & np.isfinite(eps) & (eps > 0)
+    sl = slice(a, b + 1)
+    n0 = int(mask_orig[sl].sum()); n1 = int(mask_eps[sl].sum())
+    print(f"POOL1290 fin_codes_matched={matched}/{fin['code'].nunique()} maskA_cells={n0} "
+          f"eps_pos_cells={n1} kept={n1/n0:.4f} signal_days_orig={int((mask_orig[sl].sum(1)>0).sum())} "
+          f"signal_days_eps={int((mask_eps[sl].sum(1)>0).sum())}")
+
+    ew = np.concatenate([[1.0], np.cumprod(1 + p.mret[a+1:b+1])])
+    ew_w = eng.weekly_log(ew, dates)
+    print(f"EW1290 term={ew[-1]:.4f} mdd={eng.mdd(ew):.4f} nweeks={len(ew_w)} "
+          f"weekly_t_self={ew_w.values.mean()/(ew_w.values.std(ddof=1)/np.sqrt(len(ew_w))):.2f}")
+
+    # fast weekly log (1274 method), asserted vs engine once below
+    _dt = pd.to_datetime(dates)
+    _labels = pd.Series(np.zeros(len(dates)), index=_dt).resample('W-FRI').last().index
+    _lab_of = _dt + pd.to_timedelta((4 - _dt.dayofweek) % 7, unit='D')
+    _end_idx = np.array([int(np.where(_lab_of == lab)[0][-1])
+                         if (_lab_of == lab).any() else -1 for lab in _labels])
+    def weekly_logs(eqs):
+        lv = np.log(np.maximum(eqs[:, np.maximum(_end_idx, 0)], 1e-12))
+        lv[:, _end_idx < 0] = np.nan
+        return [pd.Series(np.diff(lv[k]), index=_labels[1:]).dropna()
+                for k in range(len(eqs))]
+    def weekly_ts(eqs, other=None):
+        logs = weekly_logs(eqs); ts = []
+        for k in range(len(eqs)):
+            if other is None:
+                v = logs[k].values
+            else:
+                df = pd.concat([logs[k], other[k] if isinstance(other, list) else other],
+                               axis=1, join='inner').dropna()
+                v = (df.iloc[:, 0] - df.iloc[:, 1]).values
+            ts.append(v.mean() / (v.std(ddof=1) / np.sqrt(len(v))))
+        return ts
+    _chk = weekly_logs(ew[None, :])[0]
+    assert len(_chk) == len(ew_w) and np.max(np.abs(_chk.values - ew_w.values)) < 1e-12
+    print(f"CHECK1290 fast_weekly_log_vs_helper981 maxdiff={np.max(np.abs(_chk.values-ew_w.values)):.2e} nweeks={len(ew_w)}")
+
+    def factors(eqs, keys):
+        rets = eqs[:, 1:] / eqs[:, :-1] - 1; out = {}
+        for k in sorted(set(keys)):
+            m = np.array([x == k for x in keys])
+            out[k] = np.prod(1 + rets[:, m], axis=1)
+        return out
+
+    exp_term = {0.0025: dict(cold=None, epscold=2.3912, panic=2.4369, two=2.5198),
+                0.005: dict(cold=1.9978, epscold=1.9868, panic=2.2082, two=2.1780),
+                0.01: dict(cold=None, epscold=1.3652, panic=1.8118, two=1.6293)}
+    store = {}
+    for cost in eng.COSTS:
+        curves = {}; ntrs = {}
+        for leg, mask in (("cold", mask_orig), ("epscold", mask_eps), ("panic", mask_orig)):
+            p.maskA = mask
+            seeds = [0] if leg == "panic" else range(30)
+            eqs, nt = [], []
+            for sd in seeds:
+                if leg == "panic":
+                    eq, tr, _ = eng.run_panic(p, a, b, cost, sd)
+                else:
+                    eq, tr = eng.run_cold(p, a, b, cost, sd)
+                eqs.append(eq); nt.append(len(tr))
+            curves[leg] = np.array(eqs); ntrs[leg] = nt
+        p.maskA = mask_orig
+        two, turns = [], []
+        for sd in range(30):
+            lr = np.array([curves["epscold"][sd][1:]/curves["epscold"][sd][:-1]-1,
+                           curves["panic"][0][1:]/curves["panic"][0][:-1]-1])
+            eq, tn = combine_k(lr, dates, cost)
+            two.append(eq); turns += tn
+        curves["two"] = np.array(two)
+        store[cost] = (curves, ntrs)
+        print(f"REBAL1290 cost={cost:.3%} turn_mean={np.mean(turns):.4f} n_rebal_per_seed={len(turns)//30}")
+        for name in ("two", "cold", "epscold", "panic"):
+            eqs = curves[name]
+            rets = eqs[:, 1:] / eqs[:, :-1] - 1
+            tm, t10, t90 = q(eqs[:, -1]); dm, d10, d90 = q([eng.mdd(e) for e in eqs])
+            seg = {s: [np.prod(1 + rets[k, m]) for k in range(len(eqs))]
+                   for s, m in (("21-23", ret_yrs <= 2023), ("24-26", ret_yrs >= 2024))}
+            yrs = factors(eqs, [d[:4] for d in ret_dates])
+            eqs30 = np.repeat(eqs, 30, axis=0) if len(eqs) == 1 else eqs
+            t_self = weekly_ts(eqs30); t_ew = weekly_ts(eqs30, ew_w)
+            medc = np.median(eqs30, axis=0); r = medc[1:] / medc[:-1] - 1
+            roll = {f"{y0}-{y0+1}": float(np.prod(1 + r[(ret_yrs >= y0) & (ret_yrs <= y0 + 1)]))
+                    for y0 in range(2021, 2025)}
+            exp = exp_term[cost][name]
+            if exp is not None:
+                assert abs(tm - exp) < 5e-5, (name, cost, tm, exp)
+            nt = ntrs.get(name, [])
+            print(f"CURVE1290 {name} cost={cost:.3%} term_med={tm:.4f} p10={t10:.4f} p90={t90:.4f} "
+                  f"min={eqs[:, -1].min():.4f} max={eqs[:, -1].max():.4f} "
+                  f"mdd_med={dm:.4f} mdd_p10={d10:.4f} mdd_p90={d90:.4f} "
+                  f"seg21-23={med(seg['21-23']):.4f} seg21-23_p10={np.percentile(seg['21-23'],10):.4f} seg21-23_p90={np.percentile(seg['21-23'],90):.4f} "
+                  f"seg24-26={med(seg['24-26']):.4f} seg24-26_p10={np.percentile(seg['24-26'],10):.4f} seg24-26_p90={np.percentile(seg['24-26'],90):.4f} "
+                  + " ".join(f"yr{y}={med(yrs[str(y)]):.4f}" for y in range(2021, 2027))
+                  + f" weekly_t_self_med={med(t_self):.2f} vsEW_t_med={med(t_ew):.2f} "
+                  + (f"ntr_med={np.median(nt):.1f} ntr_seed0={nt[0]} ntr_min={min(nt)} ntr_max={max(nt)} " if nt else "ntr=na(combo) ")
+                  + " ".join(f"roll{k}={v:.4f}" for k, v in roll.items())
+                  + (f" anchor_expected={exp:.4f} diff={tm-exp:+.4f}" if exp is not None else ""))
+    curves, ntrs = store[0.005]
+    # 2026 (to 12-11) anchors 1215/1203
+    y26 = {nm: med(factors(curves[nm], [d[:4] for d in ret_dates])["2026"])
+           for nm in ("two", "epscold", "panic", "cold")}
+    print(f"ANCHOR1290 cold_term={med(curves['cold'][:, -1]):.4f} exp1.9978 "
+          f"epscold_term={med(curves['epscold'][:, -1]):.4f} exp1.9868 "
+          f"two_term={med(curves['two'][:, -1]):.4f} exp2.1780 "
+          f"yr2026_to12-11 two={y26['two']:.4f} exp1.0506 epscold={y26['epscold']:.4f} exp1.1661 "
+          f"panic={y26['panic']:.4f} exp0.9284 cold={y26['cold']:.4f}")
+    assert abs(y26['two'] - 1.0506) < 5e-5 and abs(y26['epscold'] - 1.1661) < 5e-5 \
+        and abs(y26['panic'] - 0.9284) < 5e-5
+
+    # random two-leg control 0.5% (1203 verbatim pools)
+    p.maskA = mask_orig
+    rcold = np.array([eng.run_cold(p, a, b, 0.005, sd, rand=True)[0] for sd in range(30)])
+    rpanic = np.array([eng.run_panic(p, a, b, 0.005, sd, rand=True)[0] for sd in range(30)])
+    req = np.array([combine_k(np.array([rcold[sd][1:]/rcold[sd][:-1]-1,
+                                         rpanic[sd][1:]/rpanic[sd][:-1]-1]),
+                               dates, 0.005)[0] for sd in range(30)])
+    assert abs(med(req[:, -1]) - 1.1660) < 5e-5
+    rrets = req[:, 1:] / req[:, :-1] - 1
+    rseg = {s: med([np.prod(1 + rrets[k, m]) for k in range(30)])
+            for s, m in (("21-23", ret_yrs <= 2023), ("24-26", ret_yrs >= 2024))}
+    ry = factors(req, [d[:4] for d in ret_dates])
+    print(f"RAND1290 rand-two-leg cost=0.500% term_med={med(req[:, -1]):.4f} "
+          f"p10={np.percentile(req[:, -1],10):.4f} p90={np.percentile(req[:, -1],90):.4f} "
+          f"mdd_med={med([eng.mdd(e) for e in req]):.4f} seg21-23={rseg['21-23']:.4f} seg24-26={rseg['24-26']:.4f} "
+          f"yr2026={med(ry['2026']):.4f} weekly_t_self_med={med(weekly_ts(req)):.2f} "
+          f"vsEW_t_med={med(weekly_ts(req, ew_w)):.2f} anchor1203=1.1660")
+
+    # ---- last-12 monthly comparison, 0.5% ----
+    months = ["2025-12"] + [f"2026-{m:02d}" for m in range(1, 13)]
+    mf = {nm: factors(curves[nm], ret_months) for nm in ("two", "cold", "epscold", "panic")}
+    ew_m = factors(ew[None, :], ret_months)
+    base_i = max(i for i, d in enumerate(dates) if d < "2025-12-01")
+    print(f"LAST12BASE1290 base_date={dates[base_i]} two_nav_med={med(curves['two'][:, base_i]):.4f} "
+          f"cold_nav_med={med(curves['cold'][:, base_i]):.4f} epscold_nav_med={med(curves['epscold'][:, base_i]):.4f} "
+          f"panic_nav={curves['panic'][0, base_i]:.4f} ew_nav={ew[base_i]:.4f}")
+    print("MONTH1290 cols: month ndays gate_open panic_entry_days two_med two_p10 two_p90 "
+          "cold_med cold_p10 cold_p90 epscold_med panic ew diff_two_minus_cold_med diff_p10 diff_p90 "
+          "seeds_two_gt_cold cum_two_med cum_two_p10 cum_two_p90 cum_cold_med cum_cold_p10 cum_cold_p90 "
+          "cum_epscold_med cum_panic cum_ew cumdiff_med cumdiff_p10 cumdiff_p90 seeds_cum_two_gt_cold")
+    for mo in months:
+        idx = [t for t, x in enumerate(ret_months) if x == mo]
+        tdays = [a + i for i, d in enumerate(dates) if d[:7] == mo]
+        gate = sum(1 for t in tdays if t > a and p.above[t-1])
+        pan = sum(1 for t in tdays if t > a and p.nDN[t-1] >= 50)
+        end_i = idx[-1] + 1
+        cum = {nm: curves[nm][:, end_i] / curves[nm][:, base_i]
+               for nm in ("two", "cold", "epscold", "panic")}
+        diff = mf["two"][mo] - mf["cold"][mo]
+        cdiff = cum["two"] - cum["cold"]
+        t_, t1, t9 = q(mf["two"][mo]); c_, c1, c9 = q(mf["cold"][mo])
+        d_, d1, d9 = q(diff)
+        ct, ct1, ct9 = q(cum["two"]); cc, cc1, cc9 = q(cum["cold"]); cd, cd1, cd9 = q(cdiff)
+        print(f"MONTH1290 {mo} ndays={len(idx)} gate_open={gate} panic_entry_days={pan} "
+              f"two_med={t_:.4f} two_p10={t1:.4f} two_p90={t9:.4f} "
+              f"cold_med={c_:.4f} cold_p10={c1:.4f} cold_p90={c9:.4f} "
+              f"epscold_med={med(mf['epscold'][mo]):.4f} panic={mf['panic'][mo][0]:.4f} ew={ew_m[mo][0]:.4f} "
+              f"diff_med={d_:+.4f} diff_p10={d1:+.4f} diff_p90={d9:+.4f} "
+              f"seeds_two_gt_cold={int((diff > 0).sum())}/30 "
+              f"cum_two_med={ct:.4f} cum_two_p10={ct1:.4f} cum_two_p90={ct9:.4f} "
+              f"cum_cold_med={cc:.4f} cum_cold_p10={cc1:.4f} cum_cold_p90={cc9:.4f} "
+              f"cum_epscold_med={med(cum['epscold']):.4f} cum_panic={cum['panic'][0]:.4f} "
+              f"cum_ew={ew[end_i]/ew[base_i]:.4f} "
+              f"cumdiff_med={cd:+.4f} cumdiff_p10={cd1:+.4f} cumdiff_p90={cd9:+.4f} "
+              f"seeds_cum_two_gt_cold={int((cdiff > 0).sum())}/30")
+    for label, endmo in (("full12_2025-12..2026-11", "2026-11"),
+                         ("incl_partial_..2026-12-11", "2026-12")):
+        mos = [m for m in months if m <= endmo]
+        end_i = [t for t, x in enumerate(ret_months) if x == endmo][-1] + 1
+        cum = {nm: curves[nm][:, end_i] / curves[nm][:, base_i]
+               for nm in ("two", "cold", "epscold", "panic")}
+        cdiff = cum["two"] - cum["cold"]
+        ratio = cum["two"] / cum["cold"]
+        print(f"SUM1290 {label} cum_two_med={med(cum['two']):.4f} cum_two_p10={np.percentile(cum['two'],10):.4f} "
+              f"cum_two_p90={np.percentile(cum['two'],90):.4f} cum_cold_med={med(cum['cold']):.4f} "
+              f"cum_cold_p10={np.percentile(cum['cold'],10):.4f} cum_cold_p90={np.percentile(cum['cold'],90):.4f} "
+              f"cum_epscold_med={med(cum['epscold']):.4f} cum_panic={cum['panic'][0]:.4f} "
+              f"cum_ew={ew[end_i]/ew[base_i]:.4f} cumdiff_med={med(cdiff):+.4f} "
+              f"cumdiff_p10={np.percentile(cdiff,10):+.4f} cumdiff_p90={np.percentile(cdiff,90):+.4f} "
+              f"cumratio_med={med(ratio):.4f} cum_two_p90_minus_p10={np.percentile(cum['two'],90)-np.percentile(cum['two'],10):.4f} "
+              f"cum_cold_p90_minus_p10={np.percentile(cum['cold'],90)-np.percentile(cum['cold'],10):.4f} "
+              f"seeds_cum_two_gt_cold={int((cdiff > 0).sum())}/30 "
+              f"pos_months_two_med={sum(1 for m in mos if med(mf['two'][m]) > 1)}/{len(mos)} "
+              f"pos_months_cold_med={sum(1 for m in mos if med(mf['cold'][m]) > 1)}/{len(mos)} "
+              f"pos_months_ew={sum(1 for m in mos if ew_m[m][0] > 1)}/{len(mos)} "
+              f"months_two_med_gt_cold_med={sum(1 for m in mos if med(mf['two'][m]) > med(mf['cold'][m]))}/{len(mos)} "
+              f"worst_month_two_med={min(mos, key=lambda m: med(mf['two'][m]))}={min(med(mf['two'][m]) for m in mos):.4f} "
+              f"worst_month_cold_med={min(mos, key=lambda m: med(mf['cold'][m]))}={min(med(mf['cold'][m]) for m in mos):.4f} "
+              f"best_month_two_med={max(mos, key=lambda m: med(mf['two'][m]))}={max(med(mf['two'][m]) for m in mos):.4f} "
+              f"best_month_cold_med={max(mos, key=lambda m: med(mf['cold'][m]))}={max(med(mf['cold'][m]) for m in mos):.4f}")
+        if endmo == "2026-11":
+            assert abs(med(cum['cold']) - 0.9986) < 5e-5, med(cum['cold'])
+            print(f"ANCHOR1290 cold_cum12_med={med(cum['cold']):.4f} exp1262=0.9986 diff={med(cum['cold'])-0.9986:+.4f}")
+    # last12 drawdown segments (rebased, per-seed MDD + median-curve peak/trough)
+    for label, endmo in (("full12", "2026-11"), ("incl_partial", "2026-12")):
+        end_i = [t for t, x in enumerate(ret_months) if x == endmo][-1] + 1
+        for nm in ("two", "cold", "epscold", "panic"):
+            reb = curves[nm][:, base_i:end_i+1] / curves[nm][:, base_i][:, None]
+            mdds = [eng.mdd(e) for e in reb]
+            medc = np.median(reb, axis=0)
+            pk = np.maximum.accumulate(medc); dd = medc / pk - 1
+            tr = int(np.argmin(dd)); pki = int(np.argmax(medc[:tr+1])) if tr > 0 else 0
+            print(f"DD1290 {label} {nm} mdd_med={med(mdds):.4f} mdd_p10={np.percentile(mdds,10):.4f} "
+                  f"mdd_p90={np.percentile(mdds,90):.4f} medcurve_mdd={dd[tr]:.4f} "
+                  f"medcurve_peak={dates[base_i+pki]}={medc[pki]:.4f} medcurve_trough={dates[base_i+tr]}={medc[tr]:.4f} "
+                  f"medcurve_end={medc[-1]:.4f} medcurve_min={medc.min():.4f}@{dates[base_i+int(np.argmin(medc))]} "
+                  f"medcurve_max={medc.max():.4f}@{dates[base_i+int(np.argmax(medc))]}")
+        reb_ew = ew[base_i:end_i+1] / ew[base_i]
+        pk = np.maximum.accumulate(reb_ew); dd = reb_ew / pk - 1
+        tr = int(np.argmin(dd)); pki = int(np.argmax(reb_ew[:tr+1])) if tr > 0 else 0
+        print(f"DD1290 {label} ew mdd={dd[tr]:.4f} peak={dates[base_i+pki]}={reb_ew[pki]:.4f} "
+              f"trough={dates[base_i+tr]}={reb_ew[tr]:.4f} end={reb_ew[-1]:.4f}")
+        # paired last12 mdd diff two vs cold
+        def reb_of(nm):
+            return curves[nm][:, base_i:end_i+1] / curves[nm][:, base_i][:, None]
+        ddiff = np.array([eng.mdd(e) for e in reb_of("two")]) - \
+                np.array([eng.mdd(e) for e in reb_of("cold")])
+        print(f"DDPAIR1290 {label} two_minus_cold_mdd_med={med(ddiff):+.4f} "
+              f"p10={np.percentile(ddiff,10):+.4f} p90={np.percentile(ddiff,90):+.4f} "
+              f"seeds_two_shallower={int((ddiff > 0).sum())}/30")
+
+    # ---- 1290 decomposition, 0.5%, full12 2025-12..2026-11 ----
+    mos12 = months[:12]
+    assert mos12[0] == "2025-12" and mos12[-1] == "2026-11" and len(mos12) == 12
+    # sleeve log attribution, tracking combine_k weights exactly
+    attr = {k: {mo: np.zeros(30) for mo in mos12} for k in ("eps", "panic", "rebal")}
+    max_recon = 0.0; zero_r_offset_days = 0
+    for sd in range(30):
+        R = np.array([curves["epscold"][sd][1:]/curves["epscold"][sd][:-1]-1,
+                      curves["panic"][0][1:]/curves["panic"][0][:-1]-1]).T
+        dmonths = [d[:7] for d in dates]
+        w = np.full(2, 0.5); val = 1.0; eq = [1.0]
+        for t in range(len(R)):
+            mo = ret_months[t]
+            if dmonths[t+1] != dmonths[t]:
+                target = np.full(2, 0.5)
+                turn = float(np.abs(target - w).sum() / 2); w = target
+                val *= (1 - turn * 0.005)
+                if mo in attr["rebal"]:
+                    attr["rebal"][mo][sd] += np.log(1 - turn * 0.005)
+            r = float(w @ R[t]); val *= (1 + r); eq.append(val)
+            if mo in attr["eps"]:
+                if abs(r) > 1e-15:
+                    lg = np.log(1 + r)
+                    attr["eps"][mo][sd] += lg * (w[0] * R[t, 0] / r)
+                    attr["panic"][mo][sd] += lg * (w[1] * R[t, 1] / r)
+                elif abs(w[0]*R[t,0]) > 1e-15 or abs(w[1]*R[t,1]) > 1e-15:
+                    zero_r_offset_days += 1
+            w = w * (1 + R[t]) / (1 + r)
+        max_recon = max(max_recon, float(np.max(np.abs(np.array(eq) - curves["two"][sd]))))
+    print(f"ATTRCHK1290 combine_recon_maxdiff={max_recon:.2e} zero_r_offset_days={zero_r_offset_days}")
+    assert max_recon < 1e-9
+    def ld(num, den, mo):
+        return np.log(mf[num][mo] / mf[den][mo])
+    print("MONTH1290 cols: month two_med cold_med epscold_med panic dtot_med[ln two/cold] "
+          "dtot_p10 dtot_p90 dpanic_med[ln two/epscold] dpanic_p10 dpanic_p90 deps_med[ln epscold/cold] "
+          "deps_p10 deps_p90 seeds_dtot_pos attr_eps_log_med attr_panic_log_med attr_rebal_log_med "
+          "two_log_med[ln two factor]")
+    dtot_med, dpan_med, deps_med = {}, {}, {}
+    for mo in mos12:
+        dt, dp, de = ld("two", "cold", mo), ld("two", "epscold", mo), ld("epscold", "cold", mo)
+        assert np.max(np.abs(dt - dp - de)) < 1e-12
+        dtot_med[mo], dpan_med[mo], deps_med[mo] = med(dt), med(dp), med(de)
+        print(f"MONTH1290 {mo} two_med={med(mf['two'][mo]):.4f} cold_med={med(mf['cold'][mo]):.4f} "
+              f"epscold_med={med(mf['epscold'][mo]):.4f} panic={mf['panic'][mo][0]:.4f} "
+              f"dtot_med={med(dt):+.4f} dtot_p10={np.percentile(dt,10):+.4f} dtot_p90={np.percentile(dt,90):+.4f} "
+              f"dpanic_med={med(dp):+.4f} dpanic_p10={np.percentile(dp,10):+.4f} dpanic_p90={np.percentile(dp,90):+.4f} "
+              f"deps_med={med(de):+.4f} deps_p10={np.percentile(de,10):+.4f} deps_p90={np.percentile(de,90):+.4f} "
+              f"seeds_dtot_pos={int((dt>0).sum())}/30 seeds_dpanic_pos={int((dp>0).sum())}/30 "
+              f"attr_eps_log_med={med(attr['eps'][mo]):+.4f} attr_panic_log_med={med(attr['panic'][mo]):+.4f} "
+              f"attr_rebal_log_med={med(attr['rebal'][mo]):+.4f} "
+              f"two_log_med={med(np.log(mf['two'][mo])):+.4f}")
+    end_nov = [t for t, x in enumerate(ret_months) if x == "2026-11"][-1] + 1
+    cum = {nm: curves[nm][:, end_nov] / curves[nm][:, base_i]
+           for nm in ("two", "cold", "epscold", "panic")}
+    assert abs(med(cum["two"]) - 1.0234) < 5e-5 and abs(med(cum["cold"]) - 0.9986) < 5e-5
+    print(f"ANCHOR1290 cum12 two_med={med(cum['two']):.4f} exp1288=1.0234 diff={med(cum['two'])-1.0234:+.4f} "
+          f"cold_med={med(cum['cold']):.4f} exp1288=0.9986 diff={med(cum['cold'])-0.9986:+.4f} "
+          f"cold_term={med(curves['cold'][:,-1]):.4f} exp1.9978 two_term={med(curves['two'][:,-1]):.4f} exp2.1780")
+    def cumline(label, c):
+        # c: dict of per-seed cum factors (panic len1)
+        dt = np.log(c["two"]/c["cold"]); dp = np.log(c["two"]/c["epscold"]); de = np.log(c["epscold"]/c["cold"])
+        diff = c["two"] - c["cold"]; ratio = c["two"]/c["cold"]
+        print(f"CUM1290 {label} two_med={med(c['two']):.4f} two_p10={np.percentile(c['two'],10):.4f} two_p90={np.percentile(c['two'],90):.4f} "
+              f"cold_med={med(c['cold']):.4f} cold_p10={np.percentile(c['cold'],10):.4f} cold_p90={np.percentile(c['cold'],90):.4f} "
+              f"epscold_med={med(c['epscold']):.4f} panic={c['panic'][0]:.4f} "
+              f"diff_med={med(diff):+.4f} diff_p10={np.percentile(diff,10):+.4f} diff_p90={np.percentile(diff,90):+.4f} "
+              f"ratio_med={med(ratio):.4f} seeds_two_gt_cold={int((diff>0).sum())}/30 "
+              f"dtot_log_med={med(dt):+.4f} dtot_log_p10={np.percentile(dt,10):+.4f} dtot_log_p90={np.percentile(dt,90):+.4f} "
+              f"dpanic_log_med={med(dp):+.4f} dpanic_log_p10={np.percentile(dp,10):+.4f} dpanic_log_p90={np.percentile(dp,90):+.4f} "
+              f"deps_log_med={med(de):+.4f} deps_log_p10={np.percentile(de,10):+.4f} deps_log_p90={np.percentile(de,90):+.4f}")
+        return diff
+    cumline("full12_2025-12..2026-11", cum)
+    exmar = {nm: cum[nm] / mf[nm]["2026-03"] for nm in cum}
+    cumline("ex2026-03_11months", exmar)
+    # leave-one-month-out
+    lomo = {}
+    for mo in mos12:
+        c = {nm: cum[nm] / mf[nm][mo] for nm in cum}
+        diff = c["two"] - c["cold"]; lomo[mo] = med(diff)
+        print(f"LOMO1290 ex_{mo} two_med={med(c['two']):.4f} cold_med={med(c['cold']):.4f} "
+              f"diff_med={med(diff):+.4f} diff_p10={np.percentile(diff,10):+.4f} diff_p90={np.percentile(diff,90):+.4f} "
+              f"ratio_med={med(c['two']/c['cold']):.4f} seeds_two_gt_cold={int((diff>0).sum())}/30 "
+              f"dtot_log_med={med(np.log(c['two']/c['cold'])):+.4f}")
+    worst_lomo = min(lomo, key=lomo.get); best_lomo = max(lomo, key=lomo.get)
+    print(f"LOMOSUM1290 min_diff_ex_month={worst_lomo}={lomo[worst_lomo]:+.4f} "
+          f"max_diff_ex_month={best_lomo}={lomo[best_lomo]:+.4f} "
+          f"n_lomo_diff_med_neg={sum(1 for v in lomo.values() if v<0)}/12")
+    # concentration from monthly medians (medians not additive; labelled as such)
+    for nm, d in (("dtot", dtot_med), ("dpanic", dpan_med), ("deps", deps_med)):
+        pos = sum(v for v in d.values() if v > 0); neg = sum(v for v in d.values() if v < 0)
+        srt = sorted(d.items(), key=lambda kv: -kv[1])
+        print(f"CONC1290 {nm} sum_monthly_medians={sum(d.values()):+.4f} gross_pos={pos:+.4f} gross_neg={neg:+.4f} "
+              f"n_pos_months={sum(1 for v in d.values() if v>0)}/12 "
+              f"top1={srt[0][0]}={srt[0][1]:+.4f} top1_share_gross_pos={srt[0][1]/pos:.4f} "
+              f"top3_share_gross_pos={sum(v for _,v in srt[:3])/pos:.4f} "
+              f"mar2026-03={d['2026-03']:+.4f} mar_share_gross_pos={d['2026-03']/pos if pos else float('nan'):.4f} "
+              f"mar_share_net_sum_medians={d['2026-03']/sum(d.values()):.4f} "
+              f"rank_desc=" + ",".join(f"{k}:{v:+.4f}" for k, v in srt))
+    # attribution cumulative sums of monthly medians + per-seed totals
+    for k in ("eps", "panic", "rebal"):
+        tot = sum(attr[k][mo] for mo in mos12)
+        print(f"ATTRCUM1290 {k} per_seed_total_log_med={med(tot):+.4f} p10={np.percentile(tot,10):+.4f} "
+              f"p90={np.percentile(tot,90):+.4f} sum_monthly_medians={sum(med(attr[k][mo]) for mo in mos12):+.4f}")
+    two_log_tot = np.log(cum["two"])
+    print(f"ATTRCUM1290 two_total_log_med={med(two_log_tot):+.4f} "
+          f"panic_attr_pos_months_med={sum(1 for mo in mos12 if med(attr['panic'][mo])>0)}/12 "
+          f"panic_attr_neg_months_med={sum(1 for mo in mos12 if med(attr['panic'][mo])<0)}/12")
+    print("TRIALS1290 trials=1; descriptive last12 panic-leg monthly contribution decomposition of two-leg lead vs cold only, "
+          "0 new parameters, 0 search, no filter/weight/rule change, no single-leg upgrade, "
+          "1216 conclusion unchanged; legs frozen 62/1132/981, rebalance 1137/1203, panel 942 ext; "
+          "hist ~15000 param-set selection bias not removed")
+    print("NOTE1290 historical replay on extended panel, not true paper tracking and not true OOS "
+          "(two-leg paper tracking in progress per 1216, true OOS unverified); monthly/cum medians "
+          "not additive; panic deterministic (one path shared by all seeds); 2026-12 partial to 12-11, "
+          "2026-12-09..11 isST placeholder False/amount missing unverified; fin PIT pubDate<=t-1 "
+          "same-day intraday timing unverified; delisted final-crash completeness unverified; "
+          "dividend adjustment unverified; slippage beyond fixed cost unverified; rebalance tau*c "
+          "combined convention unverified; two sleeves / 8+3 slots conflict single-stock decision, "
+          "research only. Paper only, no orders.")
+    print("DONE1290")
+
+if __name__ == "__main__":
+    main()
