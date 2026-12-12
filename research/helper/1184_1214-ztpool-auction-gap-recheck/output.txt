@@ -1,0 +1,52 @@
+repo_file path=research/helper/1179_1214-signal-gap-checklist/report.md status=200 chars=3084 sha=7fb9ba2a6141
+1179_line: | 入场与离场时点 | 不适用（核对项）；12-14真实9:25竞价仍未核实（只有test_mode样本） |
+1179_line: | 对照组（主板等权＋同期随机）及差值的 t 值 | 不适用（核对项）；对照探针cold_2026-12-09.json仓库200（1676字符）证明404为真缺失；zt_pool对照20261210仓库亦404，仓库路径未核实（见清单6） |
+1179_line: | 结论一句 | 缺口仍在：12-11 amount/isST/turnover三字段本地与仓库均无真值、cold_2026-12-10/11.json本地与仓库均无（404）、zt_pool最新只到20261210、真实9:25竞价未核实；仅OHLCV/prev_close已本地落地（3191行齐），12-14开盘前必须补齐清单见下，未补前cold/W4信号口径保持未核实、不得用12-08旧值冒充。 |
+1179_line: | 5 | 真实9:25竞价（W4低开3–4%判定） | ⚠️未核实 | helper-02样本date=2026-12-11、test_mode=True、snapshot_time=13:29:15、unverified含auction_unmatched_volume/turnover_at_0930 | 只能12-14 09:25实盘验证；开盘前无法补齐，W4保持record-only、不得按未核实竞价下单 |
+1179_line: | 6 | zt_pool涨停池12-11（W4/恐慌日辅助） | ❌本地缺、仓库未核实 | 克隆research/data zt_pool仅20261209/20261210、无20261211文件；仓库zt_pool_20261211=404且对照20261210亦404（克隆有、仓库无，仓库路径口径未核实） | 16:30爬取zt项/Actions补20261211并核对入仓路径；补齐前涨停判定只能用本地OHLCV近似且isST缺失，口径未核实 |
+1179_line: | 7 | 恐慌日触发（跌停≥50）判定 | ⚠️部分可算 | 12-11 close/prev_close齐（3191行），但isST缺（清单2）、zt_pool缺（清单6），ST股涨跌幅口径无法区分 | 依赖2/6；未补前触发只记录不执行（沿现行record-only） |
+repo_file path=research/helper/1179_1214-signal-gap-checklist/output.txt status=200 chars=3211 sha=874ddd6e1224
+1179_output: repo_probe path=research/data/zt_pool_20261211.parquet status=404 content_chars=0
+1179_output: repo_probe path=research/data/zt_pool_20261210.parquet status=404 content_chars=0
+1179_output: clone_zt_pool_files=['zt_pool_20261209.parquet', 'zt_pool_20261210.parquet']
+1179_output: auction_test date=2026-12-11 test_mode=True snapshot_time=13:29:15 unverified=['auction_unmatched_volume', 'turnover_at_0930']
+1179_output: verdict item1179 gap1211_3fields=STILL_EMPTY cold1211=NOT_LANDED zt_pool1211=see_probe auction0925_real=UNVERIFIED(test_mode_only) forced_pick_ohlcv_input=LANDED_LOCAL no_fill=True no_rule_change=True
+repo_file path=research/data/zt_pool_20261211.parquet status=404 chars=0 sha=
+repo_file path=research/data/zt_pool_20261210.parquet status=404 chars=0 sha=
+repo_file path=research/helper/paper/cold_2026-12-09.json status=200 chars=1676 sha=247dde11e2d5
+repo_file path=.github/workflows/crawl-zt.yml status=200 chars=824 sha=61acb42c7c5c
+  resp .github/workflows/crawl-zt.yml: - cron: "0 8 * * 1-5"   # 北京 16:00 周一至周五
+repo_file path=.github/workflows/crawl-auction.yml status=200 chars=921 sha=79f58e6e6cda
+  resp .github/workflows/crawl-auction.yml: - cron: "30 1 * * 1-5"   # 北京 9:30 周一至周五（主跑：9:25 撮合刚结束即采）
+  resp .github/workflows/crawl-auction.yml: - cron: "30 8 * * 1-5"   # 北京 16:30 周一至周五（补跑/校验：upsert 按 date+code 去重，重复跑安全）
+repo_file path=crawl/zt.py status=200 chars=2531 sha=7671ccefa278
+  resp crawl/zt.py: """涨停池/炸板池/跌停池（东方财富 push2ex，保留约 1 个月历史）：主板，按年累积到 Release `ztpool` 的 zt_YYYY.parquet。
+  resp crawl/zt.py: TAG = "ztpool"
+repo_file path=crawl/auction.py status=200 chars=4195 sha=bae85087ccc7
+  resp crawl/auction.py: Release `auction`。回填：START/END（YYYY-MM-DD），SERIES=0 只取正式撮合。CODES_SHARD=i/n 分片。"""
+  resp crawl/auction.py: TAG = "auction"
+  resp crawl/auction.py: t = c.trades.opening_match_history(code, day.strftime("%Y%m%d"))
+  resp crawl/auction.py: # 9:30 主跑时 TDX opening_match_history 的当日正式撮合可能尚未入库
+release tag=ztpool status=200 updated_at=2026-12-10T19:06:36Z assets=1
+  asset name=zt_2026.parquet size=131348 updated_at=2026-12-10T19:06:36Z
+release tag=auction status=200 updated_at=2026-12-10T21:07:17Z assets=1001
+  asset name=aucseries_202612.parquet size=1195438 updated_at=2026-12-10T19:08:30Z
+  asset name=auc_202612.parquet size=56710 updated_at=2026-12-10T19:08:30Z
+list_runs status=200 total=21 returned=5
+  run name=crawl-ann number=3 event=schedule conclusion=success created_at=2026-12-12T03:51:05Z id=48927422889
+  run name=fetch-daily number=5 event=schedule conclusion=success created_at=2026-12-12T03:39:00Z id=48926292728
+  run name=crawl-auction number=3 event=schedule conclusion=success created_at=2026-12-12T01:50:13Z id=48915361903
+  run name=crawl-zt number=2 event=schedule conclusion=success created_at=2026-12-12T00:59:08Z id=48909681713
+  run name=crawl-auction number=2 event=workflow_dispatch conclusion=failure created_at=2026-12-11T05:35:21Z id=48721798911
+clone_zt_pool_files=['zt_pool_20261209.parquet', 'zt_pool_20261210.parquet', 'zt_pool_dtgc_20261209.parquet', 'zt_pool_dtgc_20261210.parquet', 'zt_pool_runs.log']
+local_zt_2026 exists=True size=29147
+local_zt_2026 rows=153 max_date=2026-12-11 counts={('2026-12-10', 'dt'): 1, ('2026-12-10', 'zb'): 23, ('2026-12-10', 'zt'): 55, ('2026-12-11', 'dt'): 6, ('2026-12-11', 'zb'): 15, ('2026-12-11', 'zt'): 53}
+zt_log zt.2026-12-11.log: ["2026-12-11 {'zt': 53, 'zb': 15, 'dt': 6}", "local run, skip publish: ['data/zt_2026.parquet']"]
+zt_log zt.2026-12-12.log: ['2026-12-12 不是交易日，退出']
+zt_pool_runs date=20261211 run_at_bj=2026-12-11 07:10:06 zt_rows=59 stale=True detail=rows=59 | STALE? identical to zt_pool_20261210.parquet，不落盘 | probe 模式，不落盘
+zt_pool_runs date=20261211 run_at_bj=2026-12-11 07:10:18 zt_rows=59 stale=True detail=rows=59 | STALE? identical to zt_pool_20261210.parquet，不落盘 | 当天未收盘，不写正式文件（16:30 后再跑）
+auction_test date=2026-12-11 test_mode=True snapshot_time=13:29:15 unverified=['auction_unmatched_volume', 'turnover_at_0930']
+local_dir=~/workspace/goals/goal-4/hidden_files/helper-64/paper cold_auction_files=['cold_auction_2026-12-09.csv', 'cold_auction_2026-12-09.json']
+local_dir=~/workspace/goals/goal-4/hidden_files/helper-64/64_auction_paper cold_auction_files=['cold_auction_2026-12-09.csv', 'cold_auction_2026-12-09.json']
+summary zt_repo_20261211=see_probe zt_release_asset_updated=2026-12-10T19:06:36Z zt_local_20261211=see_counts auction_release_auc202612_updated=2026-12-10T19:08:30Z real_0925_1214=UNVERIFIED(not_yet_2026-12-14)
+verdict item1184 zt_pool_1211=LOCAL_ONLY_NOT_PUBLISHED auction_real_0925=UNVERIFIED responsibility=crawl-zt_16:00BJ+crawl-auction_09:30/16:30BJ no_dispatch=True no_fill=True no_rule_change=True
