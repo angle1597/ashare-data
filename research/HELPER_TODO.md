@@ -1551,11 +1551,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1209. **sector-concentration**（交付 research/helper/1209_sector-concentration/，report.md按P2固定表＋可复跑命令＋output.txt）：候选持仓行业集中度，剔除最大行业后终值。 ✅ 2026-12-13 01:41 无PIT行业字段未核实,前缀代理最大603占0.3264/HHI0.2098,剔603两腿2.1780→2.3460但剔最小组亦升、选组前视不可归因,无过线(1209_sector-concentration)。
 1210. **size-bucket-split**（交付 research/helper/1210_size-bucket-split/，report.md按P2固定表＋可复跑命令＋output.txt）：按流通市值五分位分段，看收益是否只来自小票。 ✅ 2026-12-13 01:41 收益基本只来自小票:候选72.52%在最小市值Q1,Q1+Q2贡献终值增量98.05%,Q2单笔净均值1.71%最高,只描述无过线(1210_size-bucket-split)。
 1211. **price-floor-3-vs-5**（交付 research/helper/1211_price-floor-3-vs-5/，report.md按P2固定表＋可复跑命令＋output.txt）：价格门槛3元/5元/8元对比。 ✅ 2026-12-13 01:41 价格门槛3→5→8元eps冷门终值1.9868→1.5993→1.5032单调有害,两腿2.1780→2.0576→1.8753回撤不变,只描述无过线(1211_price-floor-3-vs-5)。
-1212. **report-quality-selfaudit**（交付 research/helper/1212_report-quality-selfaudit/，report.md按P2固定表＋可复跑命令＋output.txt）：自查近50项report.md是否都含P2固定表，缺项补齐。
-1213. **holding-period-grid**（交付 research/helper/1213_holding-period-grid/，report.md按P2固定表＋可复跑命令＋output.txt）：持有5/10/15/20日网格，含T+1与涨跌停。
-1214. **earnings-lookahead-check**（交付 research/helper/1214_earnings-lookahead-check/，report.md按P2固定表＋可复跑命令＋output.txt）：财报pubDate前视检查：随机抽100只核对公告日与可用日。
-1215. **yearly-worst-month-anatomy**（交付 research/helper/1215_yearly-worst-month-anatomy/，report.md按P2固定表＋可复跑命令＋output.txt）：最差5个月逐月拆解，哪条腿、哪些票。
-1216. **final-candidate-memo**（交付 research/helper/1216_final-candidate-memo/，report.md按P2固定表＋可复跑命令＋output.txt）：只写一页：现有证据下哪条线值得继续纸面跟踪、哪些应放弃，数字全部引用已有output.txt。
+1212. **report-quality-selfaudit**（交付 research/helper/1212_report-quality-selfaudit/，report.md按P2固定表＋可复跑命令＋output.txt）：自查近50项report.md是否都含P2固定表，缺项补齐。 ✅ 2026-12-13 01:48 近50项(1162-1211)report全含P2表14要素缺项0,可复跑命令50/50,数字逐字一致未核实,无过线(1212_report-quality-selfaudit)。
+1213. **holding-period-grid**（交付 research/helper/1213_holding-period-grid/，report.md按P2固定表＋可复跑命令＋output.txt）：持有5/10/15/20日网格，含T+1与涨跌停。 ✅ 2026-12-13 01:48 持有5/10/15/20日终值1.2348/1.9868/1.5131/2.3274(0.5%)非单调,10日回撤最浅-0.1923,周差t均不显著,不改冻结无过线(1213_holding-period-grid)。
+1214. **earnings-lookahead-check**（交付 research/helper/1214_earnings-lookahead-check/，report.md按P2固定表＋可复跑命令＋output.txt）：财报pubDate前视检查：随机抽100只核对公告日与可用日。 ✅ 2026-12-13 01:48 pubDate全量5286格违规0、抽100只违规0/100,严格<信号日终值1.9868→1.8891在噪声内,外部公告日未核实,无过线(1214_earnings-lookahead-check)。
+1215. **yearly-worst-month-anatomy**（交付 research/helper/1215_yearly-worst-month-anatomy/，report.md按P2固定表＋可复跑命令＋output.txt）：最差5个月逐月拆解，哪条腿、哪些票。 ✅ 2026-12-13 01:48 最差5月2026-10/2022-04/2024-01/2026-06/2026-07,恐慌腿占亏损0.74-1.00,五月占负月对数亏损0.5665,无过线(1215_yearly-worst-month-anatomy)。
+1216. **final-candidate-memo**（交付 research/helper/1216_final-candidate-memo/，report.md按P2固定表＋可复跑命令＋output.txt）：只写一页：现有证据下哪条线值得继续纸面跟踪、哪些应放弃，数字全部引用已有output.txt。 ✅ 2026-12-13 01:48 无过线候选,唯一继续纸面跟踪冻结eps两腿2.1780(0.5%),W4与单独立项/新过滤放弃,引用核对75项0失败(1216_final-candidate-memo)。
 
 
 ### DM节（自续写 2026-12-13 01:10，1197-1216为并发新增实质项优先执行；本批顺延1217–1221避免重号，不扫新参数）
