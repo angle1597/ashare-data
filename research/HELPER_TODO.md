@@ -1070,3 +1070,25 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 838. t=2误读斜率年限衰减构成：833斜率/pp在5/10/20年逐策略逐边界衰减比与min_f/max_g差异，只描述。交付 research/helper/838_t2_slope_decay/（report.md含P2固定表+run.py+output.txt）。
 839. W4八月k=2整池构成：834历年8月k=2三日6笔落点/收益与k=1/k=3整池对照，只描述不立过滤。交付 research/helper/839_w4_aug_k2/（report.md含P2固定表+run.py+output.txt）。
 840. 数据落地复查四十九：12-10/11完整日线落地则真复跑，未落地抽查836-839前提，不重复空跑。交付 research/helper/840_recheck49/（report.md含P2固定表+run.py+output.txt）。
+
+## Hark 续派（12-12 17:10）
+841. W4 参数邻域：持有期/入场阈值各±2档网格，三档成本，两段+逐年，交付 research/helper/841_item/（report.md按P2固定表头+run.py+output.txt）
+842. W4 滚动样本外：每年只用此前数据定参，报告逐年样本外终值，交付 research/helper/842_item/（report.md按P2固定表头+run.py+output.txt）
+843. W4 滑点压力：0.5%/1%/1.5%单边，终值中位与回撤，交付 research/helper/843_item/（report.md按P2固定表头+run.py+output.txt）
+844. W4 资金容量：按成交额5%上限，1万/10万/100万资金逐档终值，交付 research/helper/844_item/（report.md按P2固定表头+run.py+output.txt）
+845. W4 剔除最好3个月/最好5笔后的终值（防运气），交付 research/helper/845_item/（report.md按P2固定表头+run.py+output.txt）
+846. 冷门池纸面跟踪：自12-15起每日记录入选、次日可买性、T+1收益，写 tracking.csv，交付 research/helper/846_item/（report.md按P2固定表头+run.py+output.txt）
+847. 冷门池 v2 随机对照：同规模随机主板池1000次，给出分位数，交付 research/helper/847_item/（report.md按P2固定表头+run.py+output.txt）
+848. 冷门池按市值三档分段结果，交付 research/helper/848_item/（report.md按P2固定表头+run.py+output.txt）
+849. 冷门池剔除涨停买不进票后的真实成交率统计，交付 research/helper/849_item/（report.md按P2固定表头+run.py+output.txt）
+850. R1池内分流：与等权基准逐年对比含t值，交付 research/helper/850_item/（report.md按P2固定表头+run.py+output.txt）
+851. R2公告窄口：事件窗口前后20日累计超额，按公告类型分，交付 research/helper/851_item/（report.md按P2固定表头+run.py+output.txt）
+852. R2 事件随机对照：随机日期1000次的命中率分布，交付 research/helper/852_item/（report.md按P2固定表头+run.py+output.txt）
+853. K1/K2 考题复跑存档：脚本放 research/helper/exam/ 并写偏差原因，交付 research/helper/853_item/（report.md按P2固定表头+run.py+output.txt）
+854. 全部已完成项的 report.md 表头合规自查，列出不合规编号并补齐，交付 research/helper/854_item/（report.md按P2固定表头+run.py+output.txt）
+855. 幸存者偏差专项：退市股在各策略中的占比与亏损贡献，交付 research/helper/855_item/（report.md按P2固定表头+run.py+output.txt）
+856. T+1与涨跌停限制：对所有主线策略统计被拒成交比例及对终值影响，交付 research/helper/856_item/（report.md按P2固定表头+run.py+output.txt）
+857. 月度换仓 vs 周度换仓成本敏感性对照，交付 research/helper/857_item/（report.md按P2固定表头+run.py+output.txt）
+858. 最大回撤区间复盘：各主线最差3段的原因与规避规则可行性，交付 research/helper/858_item/（report.md按P2固定表头+run.py+output.txt）
+859. 策略间相关性矩阵与组合：W4+冷门池+R2等权组合的终值回撤，交付 research/helper/859_item/（report.md按P2固定表头+run.py+output.txt）
+860. 把已有证伪方向整理成 research/helper/NEGATIVE.md，每条一句数字结论，交付 research/helper/860_item/（report.md按P2固定表头+run.py+output.txt）
