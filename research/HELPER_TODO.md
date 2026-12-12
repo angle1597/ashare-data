@@ -1247,8 +1247,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 976. 索引增量更新六：把967-975结论并入research/helper/00_index.md，正式过线计数复核；交付 research/helper/976_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 20:22 942-975共34行并入00_index.md(967-975指定9行+942-966缺口25行,旧条目零改动),正式过线复核仍0（976_index-update6）。
 
 ### CA节（自续写 2026-12-12 20:22，972–976 已交、无过线，按最接近达标优先续写 977–981；不扫新参数、不做data-recheck类）
-977. W4的2026-08左尾7笔逐笔构成：入场日/昨收/开盘比/rp60/gross与同月非左尾8笔对照，只描述不立过滤；交付 research/helper/977_*/（report.md+run.py+output.txt，按P2固定表）
-978. 冷门whipsaw段末关组suppressed日构成：关组段后1-5日门关但mask>0日逐日计数/mask分布与开组对照，只描述；交付 research/helper/978_*/（report.md+run.py+output.txt，按P2固定表）
-979. 恐慌锁槽错过37事件聚集结构：连续错过链长分布/逐年与错过链内篮子收益，只描述；交付 research/helper/979_*/（report.md+run.py+output.txt，按P2固定表）
-980. 恐慌nb价≥3步剔除构成：2026逐月跌破3元家数与2021-25同月对照、与nb下移对齐，只描述原因未核实；交付 research/helper/980_*/（report.md+run.py+output.txt，按P2固定表）
-981. 三腿2026-08月归因：逐腿月因子与W4左尾月在组合层贡献拆分，只描述；交付 research/helper/981_*/（report.md+run.py+output.txt，按P2固定表）
+977. W4的2026-08左尾7笔逐笔构成：入场日/昨收/开盘比/rp60/gross与同月非左尾8笔对照，只描述不立过滤；交付 research/helper/977_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 20:25 左尾7笔昨收中位18.0/开盘比0.9678/rp60 0.4206 vs非左尾8笔15.4/0.9649/0.3522,两组大面积重叠,只描述不立过滤无过线（977_w4-2026aug-lefttail-trades）。
+978. 冷门whipsaw段末关组suppressed日构成：关组段后1-5日门关但mask>0日逐日计数/mask分布与开组对照，只描述；交付 research/helper/978_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 20:25 关组段后90段-日门关72/suppressed67日(0.7444)总量389占raw0.9153,mask口径68日仅差1日,开组supp仅8日,只描述无过线（978_cold-whipsaw-endclosed-suppressed-days）。
+979. 恐慌锁槽错过37事件聚集结构：连续错过链长分布/逐年与错过链内篮子收益，只描述；交付 research/helper/979_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 20:25 37错过聚成20链(长分布1x10/2x6/3x2/4x1/5x1,最长5链2024-01-29..02-02),链长与篮子净05无单调(Spearman-0.1467),只描述无过线（979_panic-missed-chain-structure）。
+980. 恐慌nb价≥3步剔除构成：2026逐月跌破3元家数与2021-25同月对照、与nb下移对齐，只描述原因未核实；交付 research/helper/980_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 20:25 价≥3步剔除2026年1月100.5→11月215.0增114.5账面解释nb下移110.1,1-10月仍低于2021-25同月,原因未核实无过线（980_panic-price-step-exclusion）。
+981. 三腿2026-08月归因：逐腿月因子与W4左尾月在组合层贡献拆分，只描述；交付 research/helper/981_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 20:25 2026-08组合1.0894为2026最好月恐慌腿1.1612主导,W4左尾组合层拖累中位-0.0579被右尾与恐慌盖过,只描述无过线（981_three-leg-2026aug-w4-lefttail）。
+
+### CB节（自续写 2026-12-12 20:25，977–981 已交、无过线，按最接近达标优先续写 982–986；不扫新参数、不做data-recheck类）
+982. 冷门suppressed总量集中度：978关组suppressed总量389的逐段贡献分布/最大一段128构成与开组对照，只描述；交付 research/helper/982_*/（report.md+run.py+output.txt，按P2固定表）
+983. 恐慌最长错过链5逐事件构成：2024-01-29..02-02五事件dn/nb/篮子净05与同期接到事件对照，只描述；交付 research/helper/983_*/（report.md+run.py+output.txt，按P2固定表）
+984. 恐慌价步剔除2026-12单事件构成：12月单事件237.0的漏斗逐级与全交易日12月价步分布对照，只描述原因未核实；交付 research/helper/984_*/（report.md+run.py+output.txt，按P2固定表）
+985. 三腿2026-08恐慌腿逐笔构成：恐慌腿月因子1.1612的入场笔/槽位/单笔净收益拆分，只描述；交付 research/helper/985_*/（report.md+run.py+output.txt，按P2固定表）
+986. 索引增量更新七：把977-981结论并入research/helper/00_index.md，正式过线计数复核；交付 research/helper/986_*/（report.md+run.py+output.txt，按P2固定表）
