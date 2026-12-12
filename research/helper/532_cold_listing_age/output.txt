@@ -1,0 +1,147 @@
+MANIFEST /home/hatch/workspace/18w-work/data/cache_full5_v2.npz sha256=d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605 bytes=83061558
+MANIFEST /home/hatch/workspace/18w-work/bs_aligned_v2.npz sha256=9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf bytes=28960007
+MANIFEST /home/hatch/workspace/18w-work/data/meta.csv sha256=92e4c9d3c00ed18036c269a3323981abccfe4de6efc2dc7a970283f75877e74f bytes=132563
+/home/hatch/workspace/goals/goal-4/hidden_files/helper-0907/532_cold_listing_age/run.py:45: RuntimeWarning: All-NaN slice encountered
+  hi60 = np.full_like(C, np.nan); hi60[59:] = np.nanmax(sw(Hf, 60, axis=0), axis=2)
+ENV numpy=1.26.4 pandas=2.1.4 scipy=scipy.stats
+DATA_KEYS cache=['O', 'C', 'H', 'L', 'V', 'days', 'syms'] bs=['isST', 'amt', 'close_bs', 'days', 'syms'] -> no listing-date field in panels; meta.csv ipoDate used (see IPO lines)
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446/3446
+WINDOW 2021-01-04..2026-11-30 ndays=1431 gate_above_s_days=817
+FUNNEL elig_signal_stockdays=3900667 per_day=2729.6
+FUNNEL mask=8423 per_day=5.89 zero_cand_signal_days=204/1429
+DELIST_PROXY main_last_trade_before_2026-11-02=252/3446 (delisted vs long-suspension not distinguished, unverified)
+IPO_SOURCE meta.csv rows=3397 cols=['code', 'name', 'ipoDate', 'outDate', 'type', 'status', 'code6'] panel_syms=3446 covered=3397 missing=49 missing_traded_cells=0 ipo_range=1990-12-10..2026-11-03 outDate_nonempty=203 dup_code6=0
+AGE_SUPPLY LT1 elig_stockdays=51081 share_elig=0.0131 mask_cells=168 share_mask=0.0199
+AGE_SUPPLY Y1_3 elig_stockdays=229697 share_elig=0.0589 mask_cells=1127 share_mask=0.1338
+AGE_SUPPLY GE3 elig_stockdays=3619889 share_elig=0.9280 mask_cells=7128 share_mask=0.8463
+AGE_SUPPLY UNKNOWN elig_stockdays=0 mask_cells=0 (missing ipoDate, unverified)
+AGE_XCHECK ipo_within_panel=384 first_traded_minus_ipo_days_med=0.0 share_first_trade_>30d_after_ipo=0.0000
+FUNNEL CLEAN cand_total=5760 denom=5893 skip_lu_or_susp=133 skip_rate=0.0226 cand_from_gone=96 cand_days=741
+BAND LT1 cand=109 share_of_clean=0.0189 cand_days=80 skip=2/111 age_yrs p10=0.575 med=0.728 p90=0.936 cand_by_entry_year={'2021': 44, '2022': 4, '2023': 46, '2024': 5, '2025': 4, '2026': 6}
+BAND Y1_3 cand=785 share_of_clean=0.1363 cand_days=348 skip=28/813 age_yrs p10=1.225 med=1.971 p90=2.767 cand_by_entry_year={'2021': 63, '2022': 231, '2023': 128, '2024': 222, '2025': 87, '2026': 54}
+BAND GE3 cand=4866 share_of_clean=0.8448 cand_days=733 skip=103/4969 age_yrs p10=4.016 med=8.407 p90=27.188 cand_by_entry_year={'2021': 415, '2022': 813, '2023': 548, '2024': 1426, '2025': 1060, '2026': 604}
+BAND UNKNOWN_AGE cand=0 share=0.0000; ALL cand age_yrs p10=2.215 med=7.285 p90=26.363 finite=5760/5760
+BASE472 cost=gross term=1.3380 mdd=-0.3055 seg21-23=1.2009 seg24-26=1.1141
+BASE472 cost=0.25% term=1.2898 mdd=-0.3088 seg21-23=1.1793 seg24-26=1.0938
+BASE472 cost=0.5% term=1.2434 mdd=-0.3120 seg21-23=1.1580 seg24-26=1.0738
+BASE472 cost=1% term=1.1554 mdd=-0.3185 seg21-23=1.1165 seg24-26=1.0348
+TRIALS 532: 3 listing-age bands (task-predefined <1/1-3/>=3y, no threshold search) + BASE + RAND = 5 arms x 3 costs(+gross); prior family ~15000 sets and item77 tested age priority on old calibre; banding descriptive, picking best band post hoc is selection
+FULL BASE_all cost=0%: med=2.9473 p10=2.5757 p90=3.3655 mdd_med=-0.1977 ntr_med=686 occ_mean=4.80
+FULL BASE_all cost=0.25%: med=2.3819 p10=2.0823 p90=2.7431 mdd_med=-0.2169 ntr_med=686 occ_mean=4.80
+FULL BASE_all cost=0.5%: med=1.9264 p10=1.6831 p90=2.2308 mdd_med=-0.2457 ntr_med=686 occ_mean=4.80
+FULL BASE_all cost=1%: med=1.2667 p10=1.0987 p90=1.4682 mdd_med=-0.3302 ntr_med=686 occ_mean=4.80
+FULL BAND_LT1 cost=0%: med=0.9565 p10=0.9565 p90=0.9565 mdd_med=-0.1057 ntr_med=41 occ_mean=0.29
+FULL BAND_LT1 cost=0.25%: med=0.9432 p10=0.9432 p90=0.9432 mdd_med=-0.1153 ntr_med=41 occ_mean=0.29
+FULL BAND_LT1 cost=0.5%: med=0.9303 p10=0.9303 p90=0.9303 mdd_med=-0.1246 ntr_med=41 occ_mean=0.29
+FULL BAND_LT1 cost=1%: med=0.9059 p10=0.9059 p90=0.9059 mdd_med=-0.1426 ntr_med=41 occ_mean=0.29
+FULL BAND_Y1_3 cost=0%: med=1.1076 p10=1.0839 p90=1.1409 mdd_med=-0.2484 ntr_med=204 occ_mean=1.43
+FULL BAND_Y1_3 cost=0.25%: med=1.0404 p10=1.0185 p90=1.0692 mdd_med=-0.2574 ntr_med=204 occ_mean=1.43
+FULL BAND_Y1_3 cost=0.5%: med=0.9794 p10=0.9582 p90=1.0040 mdd_med=-0.2717 ntr_med=204 occ_mean=1.43
+FULL BAND_Y1_3 cost=1%: med=0.8716 p10=0.8521 p90=0.8899 mdd_med=-0.3024 ntr_med=204 occ_mean=1.43
+FULL BAND_GE3 cost=0%: med=2.8510 p10=2.4885 p90=3.2714 mdd_med=-0.1652 ntr_med=661 occ_mean=4.62
+FULL BAND_GE3 cost=0.25%: med=2.3394 p10=2.0350 p90=2.6952 mdd_med=-0.1858 ntr_med=661 occ_mean=4.62
+FULL BAND_GE3 cost=0.5%: med=1.9196 p10=1.6633 p90=2.2207 mdd_med=-0.2154 ntr_med=661 occ_mean=4.62
+FULL BAND_GE3 cost=1%: med=1.2940 p10=1.1111 p90=1.5082 mdd_med=-0.3052 ntr_med=661 occ_mean=4.62
+FULL RAND_elig cost=0%: med=1.7101 p10=1.3750 p90=2.1475 mdd_med=-0.2709 ntr_med=815 occ_mean=5.70
+FULL RAND_elig cost=0.25%: med=1.3261 p10=1.0653 p90=1.6665 mdd_med=-0.2967 ntr_med=815 occ_mean=5.70
+FULL RAND_elig cost=0.5%: med=1.0277 p10=0.8249 p90=1.2924 mdd_med=-0.3404 ntr_med=815 occ_mean=5.70
+FULL RAND_elig cost=1%: med=0.6161 p10=0.4936 p90=0.7759 mdd_med=-0.5042 ntr_med=815 occ_mean=5.70
+WEEKLY BASE_all@0.5% vs BASE472_gross: n=303 excess=0.1249%/wk t=0.83 p=0.4084 win=144/303
+WEEKLY BASE_all@0.5% vs RAND_elig: n=303 excess=0.2107%/wk t=1.81 p=0.0708 win=129/303
+WEEKLY BAND_LT1@0.5% vs BASE472_gross: n=303 excess=-0.1154%/wk t=-0.70 p=0.4840 win=133/303
+WEEKLY BAND_LT1@0.5% vs BASE_all: n=303 excess=-0.2403%/wk t=-1.68 p=0.0947 win=110/303
+WEEKLY BAND_LT1@0.5% vs RAND_elig: n=303 excess=-0.0296%/wk t=-0.24 p=0.8075 win=122/303
+WEEKLY BAND_Y1_3@0.5% vs BASE472_gross: n=303 excess=-0.0967%/wk t=-0.61 p=0.5430 win=130/303
+WEEKLY BAND_Y1_3@0.5% vs BASE_all: n=303 excess=-0.2216%/wk t=-1.80 p=0.0725 win=115/303
+WEEKLY BAND_Y1_3@0.5% vs RAND_elig: n=303 excess=-0.0109%/wk t=-0.09 p=0.9282 win=122/303
+WEEKLY BAND_GE3@0.5% vs BASE472_gross: n=303 excess=0.1294%/wk t=0.87 p=0.3860 win=138/303
+WEEKLY BAND_GE3@0.5% vs BASE_all: n=303 excess=0.0045%/wk t=0.09 p=0.9267 win=116/303
+WEEKLY BAND_GE3@0.5% vs RAND_elig: n=303 excess=0.2152%/wk t=1.92 p=0.0555 win=125/303
+WEEKLY RAND_elig@0.5% vs BASE472_gross: n=303 excess=-0.0858%/wk t=-0.78 p=0.4348 win=121/303
+WEEKLY RAND_elig@0.5% vs BASE_all: n=303 excess=-0.2107%/wk t=-1.81 p=0.0708 win=119/303
+WEEKLY_DIFF BAND_LT1-BAND_Y1_3@0.5%: excess=-0.0187%/wk t=-0.23 p=0.8149 win=95/303
+WEEKLY_DIFF BAND_LT1-BAND_GE3@0.5%: excess=-0.2448%/wk t=-1.72 p=0.0866 win=109/303
+WEEKLY_DIFF BAND_Y1_3-BAND_GE3@0.5%: excess=-0.2261%/wk t=-1.74 p=0.0835 win=115/303
+EVENT BASE_all cost=0.0025 n=5760 net_mean=0.5542% net_med=0.1991% win=0.5141
+EVENT BASE_all cost=0.0050 n=5760 net_mean=0.3042% net_med=-0.0509% win=0.4969
+EVENT BASE_all cost=0.0100 n=5760 net_mean=-0.1958% net_med=-0.5509% win=0.4608
+EVENT BASE_all ex_top5pct@0.5% n=5472 net_mean=-1.1659%
+EVENT_SEG BASE_all 2021-23 n=2292 net_mean@0.5%=1.1359% win=0.5227
+EVENT_SEG BASE_all 2024-26 n=3468 net_mean@0.5%=-0.2454% win=0.4798
+EVENT_SEG BASE_all 2021 n=522 net_mean@0.5%=0.4723% win=0.4770
+EVENT_SEG BASE_all 2022 n=1048 net_mean@0.5%=1.5710% win=0.5573
+EVENT_SEG BASE_all 2023 n=722 net_mean@0.5%=0.9840% win=0.5055
+EVENT_SEG BASE_all 2024 n=1653 net_mean@0.5%=-2.3495% win=0.4120
+EVENT_SEG BASE_all 2025 n=1151 net_mean@0.5%=1.9670% win=0.5560
+EVENT_SEG BASE_all 2026 n=664 net_mean@0.5%=1.1577% win=0.5166
+EVENT BAND_LT1 cost=0.0025 n=109 net_mean=-1.2578% net_med=-2.5586% win=0.2661
+EVENT BAND_LT1 cost=0.0050 n=109 net_mean=-1.5078% net_med=-2.8086% win=0.2569
+EVENT BAND_LT1 cost=0.0100 n=109 net_mean=-2.0078% net_med=-3.3086% win=0.1927
+EVENT BAND_LT1 ex_top5pct@0.5% n=103 net_mean=-3.0381%
+EVENT_SEG BAND_LT1 2021-23 n=94 net_mean@0.5%=-2.5279% win=0.2340
+EVENT_SEG BAND_LT1 2024-26 n=15 net_mean@0.5%=4.8846% win=0.4000
+EVENT_SEG BAND_LT1 2021 n=44 net_mean@0.5%=-4.1877% win=0.1136
+EVENT_SEG BAND_LT1 2022 n=4 net_mean@0.5%=-3.4976% win=0.2500
+EVENT_SEG BAND_LT1 2023 n=46 net_mean@0.5%=-0.8560% win=0.3478
+EVENT_SEG BAND_LT1 2024 n=5 net_mean@0.5%=-3.0470% win=0.4000
+EVENT_SEG BAND_LT1 2025 n=4 net_mean@0.5%=26.2946% win=0.7500
+EVENT_SEG BAND_LT1 2026 n=6 net_mean@0.5%=-2.7790% win=0.1667
+EVENT BAND_Y1_3 cost=0.0025 n=785 net_mean=1.2468% net_med=0.0119% win=0.5006
+EVENT BAND_Y1_3 cost=0.0050 n=785 net_mean=0.9968% net_med=-0.2381% win=0.4790
+EVENT BAND_Y1_3 cost=0.0100 n=785 net_mean=0.4968% net_med=-0.7381% win=0.4497
+EVENT BAND_Y1_3 ex_top5pct@0.5% n=745 net_mean=-0.6882%
+EVENT_SEG BAND_Y1_3 2021-23 n=422 net_mean@0.5%=2.1295% win=0.5118
+EVENT_SEG BAND_Y1_3 2024-26 n=363 net_mean@0.5%=-0.3199% win=0.4408
+EVENT_SEG BAND_Y1_3 2021 n=63 net_mean@0.5%=3.4941% win=0.4444
+EVENT_SEG BAND_Y1_3 2022 n=231 net_mean@0.5%=2.6936% win=0.5498
+EVENT_SEG BAND_Y1_3 2023 n=128 net_mean@0.5%=0.4398% win=0.4766
+EVENT_SEG BAND_Y1_3 2024 n=222 net_mean@0.5%=-1.1227% win=0.3874
+EVENT_SEG BAND_Y1_3 2025 n=87 net_mean@0.5%=2.3736% win=0.6322
+EVENT_SEG BAND_Y1_3 2026 n=54 net_mean@0.5%=-1.3593% win=0.3519
+EVENT BAND_GE3 cost=0.0025 n=4866 net_mean=0.4831% net_med=0.3000% win=0.5218
+EVENT BAND_GE3 cost=0.0050 n=4866 net_mean=0.2331% net_med=0.0500% win=0.5051
+EVENT BAND_GE3 cost=0.0100 n=4866 net_mean=-0.2669% net_med=-0.4500% win=0.4686
+EVENT BAND_GE3 ex_top5pct@0.5% n=4622 net_mean=-1.2001%
+EVENT_SEG BAND_GE3 2021-23 n=1776 net_mean@0.5%=1.0937% win=0.5405
+EVENT_SEG BAND_GE3 2024-26 n=3090 net_mean@0.5%=-0.2615% win=0.4848
+EVENT_SEG BAND_GE3 2021 n=415 net_mean@0.5%=0.5077% win=0.5205
+EVENT_SEG BAND_GE3 2022 n=813 net_mean@0.5%=1.2770% win=0.5609
+EVENT_SEG BAND_GE3 2023 n=548 net_mean@0.5%=1.2655% win=0.5255
+EVENT_SEG BAND_GE3 2024 n=1426 net_mean@0.5%=-2.5381% win=0.4158
+EVENT_SEG BAND_GE3 2025 n=1060 net_mean@0.5%=1.8418% win=0.5491
+EVENT_SEG BAND_GE3 2026 n=604 net_mean@0.5%=1.4218% win=0.5348
+SEGMENT 2021-23 BASE_all standalone: 0% med=1.3415 p10=1.2806 p90=1.4751 mdd_med=-0.1568 ntr_med=330 | 0.25% med=1.2117 p10=1.1540 p90=1.3309 mdd_med=-0.1625 ntr_med=330 | 0.5% med=1.0942 p10=1.0399 p90=1.2006 mdd_med=-0.1849 ntr_med=330 | 1% med=0.8919 p10=0.8438 p90=0.9767 mdd_med=-0.2369 ntr_med=330
+SEGMENT 2024-26 BASE_all standalone: 0% med=2.1823 p10=1.9056 p90=2.6017 mdd_med=-0.1817 ntr_med=357 | 0.25% med=1.9557 p10=1.7103 p90=2.3323 mdd_med=-0.1892 ntr_med=357 | 0.5% med=1.7523 p10=1.5347 p90=2.0872 mdd_med=-0.2005 ntr_med=357 | 1% med=1.4059 p10=1.2350 p90=1.6772 mdd_med=-0.2250 ntr_med=357
+YEAR 2021 2021-01-04..2021-12-31 BASE_all: 0% med=1.0388 p10=0.9888 p90=1.0864 mdd_med=-0.1339 ntr_med=94 | 0.25% med=1.0086 p10=0.9603 p90=1.0552 mdd_med=-0.1525 ntr_med=94 | 0.5% med=0.9793 p10=0.9326 p90=1.0249 mdd_med=-0.1706 ntr_med=94 | 1% med=0.9230 p10=0.8794 p90=0.9667 mdd_med=-0.2058 ntr_med=94 occ=4.02
+YEAR 2022 2022-01-04..2022-12-30 BASE_all: 0% med=1.1182 p10=1.0663 p90=1.1881 mdd_med=-0.1631 ntr_med=127 | 0.25% med=1.0749 p10=1.0241 p90=1.1415 mdd_med=-0.1667 ntr_med=127 | 0.5% med=1.0331 p10=0.9835 p90=1.0972 mdd_med=-0.1702 ntr_med=127 | 1% med=0.9541 p10=0.9068 p90=1.0135 mdd_med=-0.1772 ntr_med=127 occ=5.27
+YEAR 2023 2023-01-03..2023-12-29 BASE_all: 0% med=1.1085 p10=1.0649 p90=1.1545 mdd_med=-0.1196 ntr_med=105 | 0.25% med=1.0729 p10=1.0311 p90=1.1180 mdd_med=-0.1240 ntr_med=105 | 0.5% med=1.0384 p10=0.9982 p90=1.0826 mdd_med=-0.1284 ntr_med=105 | 1% med=0.9725 p10=0.9355 p90=1.0149 mdd_med=-0.1416 ntr_med=105 occ=4.34
+YEAR 2024 2024-01-02..2024-12-31 BASE_all: 0% med=1.3311 p10=1.2371 p90=1.4437 mdd_med=-0.1774 ntr_med=102 | 0.25% med=1.2910 p10=1.1993 p90=1.4011 mdd_med=-0.1842 ntr_med=102 | 0.5% med=1.2520 p10=1.1625 p90=1.3596 mdd_med=-0.1914 ntr_med=102 | 1% med=1.1773 p10=1.0922 p90=1.2802 mdd_med=-0.2154 ntr_med=102 occ=4.32
+YEAR 2025 2025-01-02..2025-12-31 BASE_all: 0% med=1.6034 p10=1.5204 p90=1.7450 mdd_med=-0.1034 ntr_med=155 | 0.25% med=1.5300 p10=1.4492 p90=1.6654 mdd_med=-0.1055 ntr_med=155 | 0.5% med=1.4597 p10=1.3811 p90=1.5893 mdd_med=-0.1080 ntr_med=155 | 1% med=1.3284 p10=1.2540 p90=1.4468 mdd_med=-0.1125 ntr_med=155 occ=6.54
+YEAR 2026 2026-01-05..2026-11-30 BASE_all: 0% med=1.0807 p10=0.9814 p90=1.1607 mdd_med=-0.1316 ntr_med=92 | 0.25% med=1.0501 p10=0.9535 p90=1.1281 mdd_med=-0.1382 ntr_med=92 | 0.5% med=1.0204 p10=0.9262 p90=1.0963 mdd_med=-0.1447 ntr_med=92 | 1% med=0.9631 p10=0.8739 p90=1.0351 mdd_med=-0.1582 ntr_med=92 occ=4.21
+SEGMENT 2021-23 BAND_LT1 standalone: 0% med=0.9281 p10=0.9281 p90=0.9281 mdd_med=-0.0829 ntr_med=34 | 0.25% med=0.9184 p10=0.9184 p90=0.9184 mdd_med=-0.0924 ntr_med=34 | 0.5% med=0.9089 p10=0.9089 p90=0.9089 mdd_med=-0.1018 ntr_med=34 | 1% med=0.8905 p10=0.8905 p90=0.8905 mdd_med=-0.1200 ntr_med=34
+SEGMENT 2024-26 BAND_LT1 standalone: 0% med=1.0298 p10=1.0298 p90=1.0298 mdd_med=-0.0253 ntr_med=7 | 0.25% med=1.0271 p10=1.0271 p90=1.0271 mdd_med=-0.0262 ntr_med=7 | 0.5% med=1.0245 p10=1.0245 p90=1.0245 mdd_med=-0.0271 ntr_med=7 | 1% med=1.0194 p10=1.0194 p90=1.0194 mdd_med=-0.0288 ntr_med=7
+YEAR 2021 2021-01-04..2021-12-31 BAND_LT1: 0% med=0.9509 p10=0.9509 p90=0.9509 mdd_med=-0.0648 ntr_med=16 | 0.25% med=0.9462 p10=0.9462 p90=0.9462 mdd_med=-0.0689 ntr_med=16 | 0.5% med=0.9415 p10=0.9415 p90=0.9415 mdd_med=-0.0729 ntr_med=16 | 1% med=0.9321 p10=0.9321 p90=0.9321 mdd_med=-0.0809 ntr_med=16 occ=0.66
+YEAR 2022 2022-01-04..2022-12-30 BAND_LT1: 0% med=0.9844 p10=0.9844 p90=0.9844 mdd_med=-0.0271 ntr_med=4 | 0.25% med=0.9832 p10=0.9832 p90=0.9832 mdd_med=-0.0273 ntr_med=4 | 0.5% med=0.9821 p10=0.9821 p90=0.9821 mdd_med=-0.0279 ntr_med=4 | 1% med=0.9797 p10=0.9797 p90=0.9797 mdd_med=-0.0296 ntr_med=4 occ=0.17
+YEAR 2023 2023-01-03..2023-12-29 BAND_LT1: 0% med=0.9918 p10=0.9918 p90=0.9918 mdd_med=-0.0352 ntr_med=14 | 0.25% med=0.9874 p10=0.9874 p90=0.9874 mdd_med=-0.0387 ntr_med=14 | 0.5% med=0.9829 p10=0.9829 p90=0.9829 mdd_med=-0.0423 ntr_med=14 | 1% med=0.9742 p10=0.9742 p90=0.9742 mdd_med=-0.0494 ntr_med=14 occ=0.58
+YEAR 2024 2024-01-02..2024-12-31 BAND_LT1: 0% med=0.9808 p10=0.9808 p90=0.9808 mdd_med=-0.0253 ntr_med=3 | 0.25% med=0.9799 p10=0.9799 p90=0.9799 mdd_med=-0.0256 ntr_med=3 | 0.5% med=0.9790 p10=0.9790 p90=0.9790 mdd_med=-0.0258 ntr_med=3 | 1% med=0.9772 p10=0.9772 p90=0.9772 mdd_med=-0.0264 ntr_med=3 occ=0.12
+YEAR 2025 2025-01-02..2025-12-31 BAND_LT1: 0% med=1.0203 p10=1.0203 p90=1.0203 mdd_med=-0.0104 ntr_med=1 | 0.25% med=1.0199 p10=1.0199 p90=1.0199 mdd_med=-0.0104 ntr_med=1 | 0.5% med=1.0196 p10=1.0196 p90=1.0196 mdd_med=-0.0104 ntr_med=1 | 1% med=1.0188 p10=1.0188 p90=1.0188 mdd_med=-0.0104 ntr_med=1 occ=0.07
+YEAR 2026 2026-01-05..2026-11-30 BAND_LT1: 0% med=0.9917 p10=0.9917 p90=0.9917 mdd_med=-0.0123 ntr_med=2 | 0.25% med=0.9911 p10=0.9911 p90=0.9911 mdd_med=-0.0126 ntr_med=2 | 0.5% med=0.9905 p10=0.9905 p90=0.9905 mdd_med=-0.0129 ntr_med=2 | 1% med=0.9893 p10=0.9893 p90=0.9893 mdd_med=-0.0135 ntr_med=2 occ=0.09
+SEGMENT 2021-23 BAND_Y1_3 standalone: 0% med=1.2250 p10=1.2013 p90=1.2520 mdd_med=-0.0961 ntr_med=123 | 0.25% med=1.1823 p10=1.1592 p90=1.2074 mdd_med=-0.1013 ntr_med=123 | 0.5% med=1.1415 p10=1.1191 p90=1.1649 mdd_med=-0.1064 ntr_med=123 | 1% med=1.0650 p10=1.0442 p90=1.0856 mdd_med=-0.1165 ntr_med=123
+SEGMENT 2024-26 BAND_Y1_3 standalone: 0% med=0.9077 p10=0.8955 p90=0.9501 mdd_med=-0.2474 ntr_med=81 | 0.25% med=0.8826 p10=0.8708 p90=0.9224 mdd_med=-0.2537 ntr_med=81 | 0.5% med=0.8587 p10=0.8467 p90=0.8960 mdd_med=-0.2600 ntr_med=81 | 1% med=0.8139 p10=0.8022 p90=0.8468 mdd_med=-0.2725 ntr_med=81
+YEAR 2021 2021-01-04..2021-12-31 BAND_Y1_3: 0% med=0.9959 p10=0.9959 p90=0.9959 mdd_med=-0.0788 ntr_med=17 | 0.25% med=0.9907 p10=0.9907 p90=0.9907 mdd_med=-0.0830 ntr_med=17 | 0.5% med=0.9854 p10=0.9854 p90=0.9854 mdd_med=-0.0872 ntr_med=17 | 1% med=0.9752 p10=0.9752 p90=0.9752 mdd_med=-0.0954 ntr_med=17 occ=0.70
+YEAR 2022 2022-01-04..2022-12-30 BAND_Y1_3: 0% med=1.2279 p10=1.2012 p90=1.2518 mdd_med=-0.0527 ntr_med=66 | 0.25% med=1.2040 p10=1.1781 p90=1.2275 mdd_med=-0.0541 ntr_med=66 | 0.5% med=1.1805 p10=1.1553 p90=1.2038 mdd_med=-0.0554 ntr_med=66 | 1% med=1.1347 p10=1.1112 p90=1.1576 mdd_med=-0.0582 ntr_med=66 occ=2.74
+YEAR 2023 2023-01-03..2023-12-29 BAND_Y1_3: 0% med=1.0055 p10=1.0055 p90=1.0127 mdd_med=-0.0653 ntr_med=40 | 0.25% med=0.9930 p10=0.9930 p90=1.0003 mdd_med=-0.0672 ntr_med=40 | 0.5% med=0.9808 p10=0.9808 p90=0.9880 mdd_med=-0.0691 ntr_med=40 | 1% med=0.9569 p10=0.9569 p90=0.9641 mdd_med=-0.0735 ntr_med=40 occ=1.65
+YEAR 2024 2024-01-02..2024-12-31 BAND_Y1_3: 0% med=0.8365 p10=0.8253 p90=0.8721 mdd_med=-0.2474 ntr_med=40 | 0.25% med=0.8257 p10=0.8145 p90=0.8606 mdd_med=-0.2537 ntr_med=40 | 0.5% med=0.8150 p10=0.8040 p90=0.8493 mdd_med=-0.2600 ntr_med=40 | 1% med=0.7941 p10=0.7832 p90=0.8271 mdd_med=-0.2725 ntr_med=40 occ=1.64
+YEAR 2025 2025-01-02..2025-12-31 BAND_Y1_3: 0% med=1.0804 p10=1.0804 p90=1.0804 mdd_med=-0.0352 ntr_med=26 | 0.25% med=1.0711 p10=1.0711 p90=1.0711 mdd_med=-0.0350 ntr_med=26 | 0.5% med=1.0619 p10=1.0619 p90=1.0619 mdd_med=-0.0347 ntr_med=26 | 1% med=1.0441 p10=1.0441 p90=1.0441 mdd_med=-0.0342 ntr_med=26 occ=1.08
+YEAR 2026 2026-01-05..2026-11-30 BAND_Y1_3: 0% med=1.0061 p10=1.0061 p90=1.0061 mdd_med=-0.0244 ntr_med=15 | 0.25% med=1.0015 p10=1.0015 p90=1.0015 mdd_med=-0.0250 ntr_med=15 | 0.5% med=0.9969 p10=0.9969 p90=0.9969 mdd_med=-0.0266 ntr_med=15 | 1% med=0.9879 p10=0.9879 p90=0.9879 mdd_med=-0.0334 ntr_med=15 occ=0.68
+SEGMENT 2021-23 BAND_GE3 standalone: 0% med=1.2738 p10=1.2068 p90=1.3156 mdd_med=-0.1405 ntr_med=313 | 0.25% med=1.1554 p10=1.0950 p90=1.1950 mdd_med=-0.1567 ntr_med=313 | 0.5% med=1.0479 p10=0.9936 p90=1.0854 mdd_med=-0.1758 ntr_med=313 | 1% med=0.8641 p10=0.8178 p90=0.8952 mdd_med=-0.2217 ntr_med=313
+SEGMENT 2024-26 BAND_GE3 standalone: 0% med=2.2648 p10=2.0034 p90=2.4623 mdd_med=-0.1647 ntr_med=349 | 0.25% med=2.0402 p10=1.8003 p90=2.2124 mdd_med=-0.1729 ntr_med=349 | 0.5% med=1.8375 p10=1.6174 p90=1.9875 mdd_med=-0.1834 ntr_med=349 | 1% med=1.4881 p10=1.3047 p90=1.6041 mdd_med=-0.2062 ntr_med=349
+YEAR 2021 2021-01-04..2021-12-31 BAND_GE3: 0% med=1.0111 p10=0.9878 p90=1.0296 mdd_med=-0.1404 ntr_med=91 | 0.25% med=0.9828 p10=0.9598 p90=1.0009 mdd_med=-0.1562 ntr_med=91 | 0.5% med=0.9552 p10=0.9326 p90=0.9730 mdd_med=-0.1724 ntr_med=91 | 1% med=0.9021 p10=0.8804 p90=0.9194 mdd_med=-0.2040 ntr_med=91 occ=3.92
+YEAR 2022 2022-01-04..2022-12-30 BAND_GE3: 0% med=1.0827 p10=1.0500 p90=1.1700 mdd_med=-0.1431 ntr_med=121 | 0.25% med=1.0425 p10=1.0109 p90=1.1269 mdd_med=-0.1467 ntr_med=121 | 0.5% med=1.0037 p10=0.9732 p90=1.0853 mdd_med=-0.1503 ntr_med=121 | 1% med=0.9302 p10=0.9018 p90=1.0065 mdd_med=-0.1574 ntr_med=121 occ=5.02
+YEAR 2023 2023-01-03..2023-12-29 BAND_GE3: 0% med=1.0981 p10=1.0651 p90=1.1574 mdd_med=-0.1222 ntr_med=96 | 0.25% med=1.0660 p10=1.0338 p90=1.1240 mdd_med=-0.1286 ntr_med=96 | 0.5% med=1.0347 p10=1.0033 p90=1.0915 mdd_med=-0.1350 ntr_med=96 | 1% med=0.9748 p10=0.9449 p90=1.0292 mdd_med=-0.1586 ntr_med=96 occ=3.97
+YEAR 2024 2024-01-02..2024-12-31 BAND_GE3: 0% med=1.3589 p10=1.2978 p90=1.4686 mdd_med=-0.1632 ntr_med=97 | 0.25% med=1.3201 p10=1.2602 p90=1.4268 mdd_med=-0.1687 ntr_med=97 | 0.5% med=1.2823 p10=1.2237 p90=1.3862 mdd_med=-0.1770 ntr_med=97 | 1% med=1.2092 p10=1.1535 p90=1.3081 mdd_med=-0.2010 ntr_med=97 occ=4.11
+YEAR 2025 2025-01-02..2025-12-31 BAND_GE3: 0% med=1.6344 p10=1.4496 p90=1.9241 mdd_med=-0.1025 ntr_med=152 | 0.25% med=1.5609 p10=1.3836 p90=1.8381 mdd_med=-0.1049 ntr_med=152 | 0.5% med=1.4905 p10=1.3204 p90=1.7555 mdd_med=-0.1078 ntr_med=152 | 1% med=1.3587 p10=1.2023 p90=1.5991 mdd_med=-0.1137 ntr_med=152 occ=6.41
+YEAR 2026 2026-01-05..2026-11-30 BAND_GE3: 0% med=1.0961 p10=1.0023 p90=1.1499 mdd_med=-0.1205 ntr_med=91 | 0.25% med=1.0654 p10=0.9737 p90=1.1179 mdd_med=-0.1271 ntr_med=91 | 0.5% med=1.0356 p10=0.9458 p90=1.0868 mdd_med=-0.1338 ntr_med=91 | 1% med=0.9782 p10=0.8926 p90=1.0269 mdd_med=-0.1478 ntr_med=91 occ=4.18
+NOTE age = signal day s minus meta.csv ipoDate (calendar days); meta.csv snapshot vintage and ipoDate accuracy vs exchange records unverified; missing ipoDate counted above (band arms exclude unknown, BASE includes all); elig nhist>=120 traded days truncates LT1 to ~0.5-1y; segment/year standalone=pseudo-OOS, no true rolling OOS; slippage beyond cost unverified; Cf split-only dividend unverified. Paper only, no orders.
+Elapsed 48s
+DONE
