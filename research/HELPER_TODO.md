@@ -1336,8 +1336,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1046. 失败案例库：各主线最差10笔交易共同特征，只描述；交付 research/helper/1046_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 21:44 三腿最差10笔共同形状是入场时段扎堆(冷门同月/恐慌同日/W4同年),入场特征与全部池重合,事后特征不立过滤,无过线（1046_failure-case-library）。
 
 ### CK节（自续写 2026-12-12 21:44，1027–1046 全交、无过线，按最接近达标优先续写 1047–1051；不扫新参数、不做索引空转）
-1047. W4 en+2邻域格依赖度：1033最高格(en+2/rp60≤0.5/窄带)剔最好3笔/5%与逐年，只描述不选参；交付 research/helper/1047_*/（report.md+run.py+output.txt，按P2固定表）
-1048. 冷门price5邻域格对照：1027的price≥5格逐年/两段/随机elig对照分位，只描述不选参；交付 research/helper/1048_*/（report.md+run.py+output.txt，按P2固定表）
-1049. 三腿组合依赖度：组合剔各腿最好5%笔后的终值与单腿剔除对照，只描述；交付 research/helper/1049_*/（report.md+run.py+output.txt，按P2固定表）
-1050. 恐慌腿随机对照：同结构随机1000次(0.5%档)终值/周t分位，只描述；交付 research/helper/1050_*/（report.md+run.py+output.txt，按P2固定表）
-1051. DAILY_20261212终版三：22:00前汇总当日打勾计数（含1027-1046）、过线0、卡点与12-13的124触发，更新 research/helper/DAILY_20261212.md；交付 research/helper/1051_*/（report.md+run.py+output.txt，按P2固定表）
+1047. W4 en+2邻域格依赖度：1033最高格(en+2/rp60≤0.5/窄带)剔最好3笔/5%与逐年，只描述不选参；交付 research/helper/1047_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 21:57 en+2格依赖更深:剔最好3笔4.9594→2.2104即反转en+1优势,15格事后最高只描述不选参,无过线（1047_w4-en2-cell-dependence）。
+1048. 冷门price5邻域格对照：1027的price≥5格逐年/两段/随机elig对照分位，只描述不选参；交付 research/helper/1048_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 21:57 price5随机分位97.70与基线97.40几乎无差,优势全在2024-26段,邻域最高点对照不构成选参,无过线（1048_cold-price5-cell-control）。
+1049. 三腿组合依赖度：组合剔各腿最好5%笔后的终值与单腿剔除对照，只描述；交付 research/helper/1049_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 21:57 组合三腿全剔最好5%终值2.6656→0.9989,六年对数终值约全由各腿最好5%笔撑起,只描述无过线（1049_combo-remove-best-dependence）。
+1050. 恐慌腿随机对照：同结构随机1000次(0.5%档)终值/周t分位，只描述；交付 research/helper/1050_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 21:57 恐慌随机1000次:随机中位终值1.3278已吃时点大半,选票增量92.60分位p=0.0749未显著,无过线（1050_panic-random1000）。
+1051. DAILY_20261212终版三：22:00前汇总当日打勾计数（含1027-1046）、过线0、卡点与12-13的124触发，更新 research/helper/DAILY_20261212.md；交付 research/helper/1051_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 21:57 DAILY_20261212终版三已推(打勾1034/当日891/1027-1046全打勾/正式过线0/卡点13/明日124)（1051_daily-final3）。
+
+### CL节（自续写 2026-12-12 21:57，1047–1051 全交、无过线，按最接近达标优先续写 1052–1056；不扫新参数、不做索引空转）
+1052. W4随机对照：同结构随机1000次(0.5%档)终值/周t分位，只描述；交付 research/helper/1052_*/（report.md+run.py+output.txt，按P2固定表）
+1053. 冷门剔最好5%依赖度：冷门单腿记账剔最好3笔/5%与逐年，只描述；交付 research/helper/1053_*/（report.md+run.py+output.txt，按P2固定表）
+1054. 恐慌剔最好5%依赖度：恐慌单腿记账剔最好3笔/5%与逐年，只描述；交付 research/helper/1054_*/（report.md+run.py+output.txt，按P2固定表）
+1055. 三腿2026年衰减汇总对照：各腿2026因子/笔数/胜率与2021-25均值对照，只描述原因未核实；交付 research/helper/1055_*/（report.md+run.py+output.txt，按P2固定表）
+1056. 组合滚动样本外：24月窗步进12月五窗因子/周t/vs等权，冻结零调参伪样本外；交付 research/helper/1056_*/（report.md+run.py+output.txt，按P2固定表）
