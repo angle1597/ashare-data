@@ -1439,8 +1439,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1124. 三腿组合T+1与开盘集合竞价成交假设对比：次日开盘/次日均价/次日收盘三种成交价终值；交付 research/helper/1124_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 23:37 现行实为混合口径(冷门/恐慌收盘、W4开盘买收盘卖),买卖同改纯口径组合终值开盘1.8045/均价1.3265/收盘1.3491均远低于现行2.6656,主因W4日内时点,无过线（1124_three-leg-execution-price-open-vwap-close）。
 1125. 冷门池v2入选票财报亏损/ST摘帽边界审计：抽50只核对规则是否漏网；交付 research/helper/1125_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 23:37 maskA规则内漏网0但无财报过滤,PIT亏损入选3154/8439=37.37%与不买亏损纪律冲突,ST摘帽边界小,未改规则无过线（1125_cold-v2-loss-st-boundary-audit）。
 1126. 三腿组合剔除2026年单日最大三个盈利日后终值（去运气检验）；交付 research/helper/1126_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 23:37 剔2026最大3盈利日组合终值2.6656→2.4560(定日口径)/2.3405(逐种子),2026年因子0.9457→0.8555/0.8306,2026相对等权优势约等于这3日,无过线（1126_three-leg-2026-top3-days-removed）。
-1127. 三腿组合牛熊分段：按沪深300 250日线上/下分段收益与t值；交付 research/helper/1127_*/（report.md+run.py+output.txt，按P2固定表）
-1128. 1%成本档下三腿组合是否仍为正，逐腿列出盈亏平衡成本；交付 research/helper/1128_*/（report.md+run.py+output.txt，按P2固定表）
-1129. 退市与长期停牌样本对结果的影响：含/不含退市前60日对比；交付 research/helper/1129_*/（report.md+run.py+output.txt，按P2固定表）
-1130. 三腿组合月度换仓日偏移（每月不同起始日）稳健性：5种偏移终值分布；交付 research/helper/1130_*/（report.md+run.py+output.txt，按P2固定表）
-1131. 汇总页：把已完成项里通过严谨度检查的结论整理成一页中文总表（结论、数字、局限），放 research/helper/SUMMARY.md；交付 research/helper/1131_*/（report.md+run.py+output.txt，按P2固定表）
+1127. 三腿组合牛熊分段：按沪深300 250日线上/下分段收益与t值；交付 research/helper/1127_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 23:41 本地无沪深300日线,用主板等权250日线代理(沪深300口径未核实):组合线上794日因子1.9189/周t2.88,线下459日1.2315/0.53,差t0.55不显著,只描述无过线（1127_three-leg-bull-bear-250d-proxy）。
+1128. 1%成本档下三腿组合是否仍为正，逐腿列出盈亏平衡成本；交付 research/helper/1128_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 23:41 1%成本组合终值1.6991仍正且胜等权1.3572,逐腿全正;盈亏平衡往返成本插值终值=1组合1.5894%/冷门1.3151%/W4 1.3615%/恐慌2.4857%,trials=6,无过线（1128_three-leg-1pct-breakeven）。
+1129. 退市与长期停牌样本对结果的影响：含/不含退市前60日对比；交付 research/helper/1129_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 23:41 剔退市代理股前60日入场三腿与组合终值差全+0.0000,候选层从未绑定该窗口,长停牌持仓顺延中位2-3笔最长4日,退市/长停牌不构成终值解释项,无过线（1129_delist-pre60-long-suspension-impact）。
+1130. 三腿组合月度换仓日偏移（每月不同起始日）稳健性：5种偏移终值分布；交付 research/helper/1130_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 23:41 换仓偏移0/+5/+10/+15/+20日终值2.6656/2.7517/2.6705/2.6852/2.6392 max/min=1.0426,月初调仓不靠挑日子,trials=5不挑优,无过线（1130_three-leg-rebalance-offset）。
+1131. 汇总页：把已完成项里通过严谨度检查的结论整理成一页中文总表（结论、数字、局限），放 research/helper/SUMMARY.md；交付 research/helper/1131_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-12 23:41 SUMMARY.md一页总表25行已推,正式过线0,组合靠W4时点与少数盈利日,滑点/容量/邻域尖峰/伪OOS/亏损入选五关未过（1131_summary-rigor-table）。
+
+### CY节（自续写 2026-12-12 23:41，CX节1112–1131全交、无过线，按1124/1125/1126发现续写1132–1136；不扫新参数、不做索引空转）
+1132. 冷门亏损过滤一格预注册：maskA加PIT epsTTM>0一格（1125亏损入选37.37%），其余冻结不变，终值/回撤/逐年与原冷门对照，trials=1不改冻结规则；交付 research/helper/1132_*/（report.md+run.py+output.txt，按P2固定表）
+1133. W4日内时点分解：1124对照，W4开盘买收盘卖收益拆隔夜/日内两段逐年与头部笔构成，只描述；交付 research/helper/1133_*/（report.md+run.py+output.txt，按P2固定表）
+1134. 组合剔W4两腿版：冷门+恐慌等权组合终值/回撤/逐年与三腿对照，判组合对W4依赖，只描述不改规则；交付 research/helper/1134_*/（report.md+run.py+output.txt，按P2固定表）
+1135. 恐慌触发密度与年因子：逐年触发日数/笔数与年因子关系（1117的2026年27触发日年因子0.9139），只描述不立过滤；交付 research/helper/1135_*/（report.md+run.py+output.txt，按P2固定表）
+1136. SUMMARY补1127–1131：把1127–1130结论补入research/helper/SUMMARY.md总表并核数字溯源，正式过线无则明说无；交付 research/helper/1136_*/（report.md+run.py+output.txt，按P2固定表）
