@@ -1082,13 +1082,20 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 848. 冷门池按市值三档分段结果，交付 research/helper/848_item/（report.md按P2固定表头+run.py+output.txt） ✅ 2026-12-12 17:18 候选88.98%在小市值档、小档2.5099但周t=1.82/1.38不显著无滚动OOS，不过线（848_item）。
 849. 冷门池剔除涨停买不进票后的真实成交率统计，交付 research/helper/849_item/（report.md按P2固定表头+run.py+output.txt） ✅ 2026-12-12 17:18 剔封涨停后成交率0.9991，槽填充中位0.5257空槽主因候选稀缺非涨停，无过线（849_item）。
 850. R1池内分流：与等权基准逐年对比含t值，交付 research/helper/850_item/（report.md按P2固定表头+run.py+output.txt） ✅ 2026-12-12 17:18 三组逐年超额18格全负、全期周t=-5.21/-3.34/-4.82，R1维持证伪无过线（850_item）。
-851. R2公告窄口：事件窗口前后20日累计超额，按公告类型分，交付 research/helper/851_item/（report.md按P2固定表头+run.py+output.txt）
-852. R2 事件随机对照：随机日期1000次的命中率分布，交付 research/helper/852_item/（report.md按P2固定表头+run.py+output.txt）
-853. K1/K2 考题复跑存档：脚本放 research/helper/exam/ 并写偏差原因，交付 research/helper/853_item/（report.md按P2固定表头+run.py+output.txt）
-854. 全部已完成项的 report.md 表头合规自查，列出不合规编号并补齐，交付 research/helper/854_item/（report.md按P2固定表头+run.py+output.txt）
-855. 幸存者偏差专项：退市股在各策略中的占比与亏损贡献，交付 research/helper/855_item/（report.md按P2固定表头+run.py+output.txt）
-856. T+1与涨跌停限制：对所有主线策略统计被拒成交比例及对终值影响，交付 research/helper/856_item/（report.md按P2固定表头+run.py+output.txt）
-857. 月度换仓 vs 周度换仓成本敏感性对照，交付 research/helper/857_item/（report.md按P2固定表头+run.py+output.txt）
-858. 最大回撤区间复盘：各主线最差3段的原因与规避规则可行性，交付 research/helper/858_item/（report.md按P2固定表头+run.py+output.txt）
-859. 策略间相关性矩阵与组合：W4+冷门池+R2等权组合的终值回撤，交付 research/helper/859_item/（report.md按P2固定表头+run.py+output.txt）
-860. 把已有证伪方向整理成 research/helper/NEGATIVE.md，每条一句数字结论，交付 research/helper/860_item/（report.md按P2固定表头+run.py+output.txt）
+851. R2公告窄口：事件窗口前后20日累计超额，按公告类型分，交付 research/helper/851_item/（report.md按P2固定表头+run.py+output.txt） ✅ 2026-12-12 17:23 R2超额全在事件前/事件日、可买段CAR[1,20]扣0.5%为-0.0048/-0.0041，维持证伪无过线（851_item）。
+852. R2 事件随机对照：随机日期1000次的命中率分布，交付 research/helper/852_item/（report.md按P2固定表头+run.py+output.txt） ✅ 2026-12-12 17:23 earn命中率0.5329居随机1000次第1.0000分位但效应不可买、ctrl0.4548仅0.7040分位，R2维持证伪无过线（852_item）。
+853. K1/K2 考题复跑存档：脚本放 research/helper/exam/ 并写偏差原因，交付 research/helper/853_item/（report.md按P2固定表头+run.py+output.txt） ✅ 2026-12-12 17:23 K1=1519/687993=0.2208%、K2毛1.5202/成本1.4140逐位复现偏差0，脚本存exam/（853_item）。
+854. 全部已完成项的 report.md 表头合规自查，列出不合规编号并补齐，交付 research/helper/854_item/（report.md按P2固定表头+run.py+output.txt） ✅ 2026-12-12 17:23 本地覆盖781/844、P2表头合规640/781=0.8195、不合规141项清单与应补内容在报告、未核实63项（854_item）。
+855. 幸存者偏差专项：退市股在各策略中的占比与亏损贡献，交付 research/helper/855_item/（report.md按P2固定表头+run.py+output.txt） ✅ 2026-12-12 17:23 退市占比冷门1.80%/W4 4.38%/恐慌1.71%，三腿终值非靠忽略退市刷出，无过线（855_item）。
+856. T+1与涨跌停限制：对所有主线策略统计被拒成交比例及对终值影响，交付 research/helper/856_item/（report.md按P2固定表头+run.py+output.txt） ✅ 2026-12-12 17:23 买入被拒冷门2.31%/恐慌1.64%、卖出顺延≤2.56%，强行成交终值比0.97-1.06，限制非终值来源，无过线（856_item）。
+857. 月度换仓 vs 周度换仓成本敏感性对照，交付 research/helper/857_item/（report.md按P2固定表头+run.py+output.txt） ✅ 2026-12-12 17:23 冷门降节拍伤收益（0.5%周度1.9850/月度1.1702<每日2.5349）、等权基准降节拍省成本，无过线（857_item）。
+858. 最大回撤区间复盘：各主线最差3段的原因与规避规则可行性，交付 research/helper/858_item/（report.md按P2固定表头+run.py+output.txt） ✅ 2026-12-12 17:23 三主线最差回撤成因各异、择时类规避已有全灭证据，不立新规则，无过线（858_item）。
+859. 策略间相关性矩阵与组合：W4+冷门池+R2等权组合的终值回撤，交付 research/helper/859_item/（report.md按P2固定表头+run.py+output.txt） ✅ 2026-12-12 17:23 三袖低相关但R2负期望拖累等权组合0.5%终值0.6484/回撤-0.5076，远逊去R2两袖3.3372，无过线（859_item）。
+860. 把已有证伪方向整理成 research/helper/NEGATIVE.md，每条一句数字结论，交付 research/helper/860_item/（report.md按P2固定表头+run.py+output.txt） ✅ 2026-12-12 17:23 NEGATIVE.md提取证伪/关闭60条每条一句数字+工单号，观察78条不入表（860_item）。
+
+### BI节（自续写 2026-12-12 17:23，841–860 Hark续派已交、无过线，按最接近达标优先续写 861–865；不扫新参数）
+861. 冷门/W4纸面首周判别台账预检：12-14起记录字段与92/99判别计数口径对齐核查，只核查不改规则，交付 research/helper/861_item/（report.md含P2固定表+run.py+output.txt）
+862. 854不合规141项分批补格计划：按缺格模式分批、只补可从既有output提取者，缺失标未核实，交付 research/helper/862_item/（report.md含P2固定表+run.py+output.txt）
+863. W4 2026回撤段信号质量构成：858最深段2026-04-24→07-29信号落带/收益与基线对照，只描述不立过滤，交付 research/helper/863_item/（report.md含P2固定表+run.py+output.txt）
+864. 冷门门开率与存量仓回撤构成：858门开率0.2784挡不住存量仓，门关时存量仓占比/剩余持有期构成，只描述，交付 research/helper/864_item/（report.md含P2固定表+run.py+output.txt）
+865. 数据落地复查五十：12-10/11完整日线落地则真复跑，未落地抽查851-860前提，不重复空跑，交付 research/helper/865_item/（report.md含P2固定表+run.py+output.txt）
