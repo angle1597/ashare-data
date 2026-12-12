@@ -1422,3 +1422,25 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1109. 恐慌2026超额正尾构成：1104对照，超额最高5入场日票数/等权与07-07单日+0.4004构成，只描述不立过滤；交付 research/helper/1109_*/（report.md+run.py+output.txt，按P2固定表）
 1110. 组合S1段7月逐周三腿贡献：1105对照，7月逐周精确贡献与恐慌份额0.8279的周分布，只描述；交付 research/helper/1110_*/（report.md+run.py+output.txt，按P2固定表）
 1111. 三腿2026冷门单负/恐慌单负日构成：1106对照，另两腿单负日逐月与组合日收益，只描述；交付 research/helper/1111_*/（report.md+run.py+output.txt，按P2固定表）
+
+### CX节（Hark 续写 2026-12-12 23:15，偏稳健性/容量/样本外/纸面核对，少做逐周描述）
+1112. 三腿组合0.5%成本下按年逐年收益与回撤表（2021–2026），含对照组等权；交付 research/helper/1112_*/（report.md+run.py+output.txt，按P2固定表）
+1113. 三腿组合滑点压力：单边额外+0.2%/+0.5%滑点后终值与回撤，找拐点；交付 research/helper/1113_*/（report.md+run.py+output.txt，按P2固定表）
+1114. 三腿组合资金容量：按个股前20日成交额5%/10%上限限仓，重算终值，估可承载资金规模；交付 research/helper/1114_*/（report.md+run.py+output.txt，按P2固定表）
+1115. W4延1日参数邻域：持仓日数/止损线/候选数各±1档的终值热力表，判平台还是尖峰；交付 research/helper/1115_*/（report.md+run.py+output.txt，按P2固定表）
+1116. 冷门池v2滚动样本外：每年用前期定参、次年检验，逐年列收益与t值；交付 research/helper/1116_*/（report.md+run.py+output.txt，按P2固定表）
+1117. 恐慌腿滚动样本外：同上，且列退市股与涨跌停买不进剔除前后差；交付 research/helper/1117_*/（report.md+run.py+output.txt，按P2固定表）
+1118. 三腿相关性与最差周：逐周收益相关矩阵，最差10周的三腿贡献；交付 research/helper/1118_*/（report.md+run.py+output.txt，按P2固定表）
+1119. 三腿组合按主板市值三分位分段：小/中/大盘收益与t值；交付 research/helper/1119_*/（report.md+run.py+output.txt，按P2固定表）
+1120. 三腿组合按行业前五大聚集度：持仓行业集中度与回撤关系；交付 research/helper/1120_*/（report.md+run.py+output.txt，按P2固定表）
+1121. 纸面跟踪日志核对：09:32信号日志与事后实际成交可得性（涨停/停牌）逐笔核对，列买不进比例；交付 research/helper/1121_*/（report.md+run.py+output.txt，按P2固定表）
+1122. 考题复核K1/K2用最新数据重算一遍，确认数字未漂移（0.22%、1.41–1.44倍）；交付 research/helper/1122_*/（report.md+run.py+output.txt，按P2固定表）
+1123. 随机基线：同换手同持仓数的随机选股1000次，三腿终值分位；交付 research/helper/1123_*/（report.md+run.py+output.txt，按P2固定表）
+1124. 三腿组合T+1与开盘集合竞价成交假设对比：次日开盘/次日均价/次日收盘三种成交价终值；交付 research/helper/1124_*/（report.md+run.py+output.txt，按P2固定表）
+1125. 冷门池v2入选票财报亏损/ST摘帽边界审计：抽50只核对规则是否漏网；交付 research/helper/1125_*/（report.md+run.py+output.txt，按P2固定表）
+1126. 三腿组合剔除2026年单日最大三个盈利日后终值（去运气检验）；交付 research/helper/1126_*/（report.md+run.py+output.txt，按P2固定表）
+1127. 三腿组合牛熊分段：按沪深300 250日线上/下分段收益与t值；交付 research/helper/1127_*/（report.md+run.py+output.txt，按P2固定表）
+1128. 1%成本档下三腿组合是否仍为正，逐腿列出盈亏平衡成本；交付 research/helper/1128_*/（report.md+run.py+output.txt，按P2固定表）
+1129. 退市与长期停牌样本对结果的影响：含/不含退市前60日对比；交付 research/helper/1129_*/（report.md+run.py+output.txt，按P2固定表）
+1130. 三腿组合月度换仓日偏移（每月不同起始日）稳健性：5种偏移终值分布；交付 research/helper/1130_*/（report.md+run.py+output.txt，按P2固定表）
+1131. 汇总页：把已完成项里通过严谨度检查的结论整理成一页中文总表（结论、数字、局限），放 research/helper/SUMMARY.md；交付 research/helper/1131_*/（report.md+run.py+output.txt，按P2固定表）
