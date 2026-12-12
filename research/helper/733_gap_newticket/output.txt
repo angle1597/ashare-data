@@ -1,0 +1,65 @@
+== 733 GAP JUMP FIRST-SEEN NEW-STOCK MAGNITUDE COMPOSITION (net@0.5%, deep<=-5%, descriptive only) ==
+SOURCE728 research/helper/728_gap_jump_steps output.txt CLASS728_JUMP2/CLASS728/INFLOW728/PAIRED728; values 3-decimal as printed there
+ANCHOR733 new_mean=-15.744% (728 -15.744%) plat_repeat_deep_mean=-12.800% (728 -12.800%) gap=-2.944pp assert OK
+POOL733 NEW n=4 unique_stocks=3 mean=-15.744% med=-15.861% min=-19.243% max=-12.013% range=7.230pp sd_sample=3.013pp sum=-62.977pp
+POOL733 PLAT_REPEAT_DEEP n=7 unique_stocks=5 mean=-12.800% med=-11.637% min=-19.284% max=-7.863% range=11.421pp sd_sample=4.130pp sum=-89.600pp
+GAP733 mean_gap=-2.944pp median_gap=-4.223pp new_deeper_than_plat_mean=3/4 new_deeper_than_plat_med=4/4
+-- per-trade new vs platform same-day / pooled --
+TRADE733 NEW 2019-04-16 sh603801 net=-12.013% excess_vs_plat_pooled_mean=+0.787pp excess_vs_plat_sameday_mean=+0.251pp plat_sameday_n=3 plat_sameday_mean=-12.264% plat_sameday_med=-11.359% deeper_than_sameday_plat=2/3
+TRADE733 NEW 2019-04-17 sh603801 net=-19.243% excess_vs_plat_pooled_mean=-6.443pp excess_vs_plat_sameday_mean=-6.041pp plat_sameday_n=4 plat_sameday_mean=-13.202% plat_sameday_med=-11.887% deeper_than_sameday_plat=3/4
+TRADE733 NEW 2019-04-17 sz002452 net=-16.582% excess_vs_plat_pooled_mean=-3.782pp excess_vs_plat_sameday_mean=-3.380pp plat_sameday_n=4 plat_sameday_mean=-13.202% plat_sameday_med=-11.887% deeper_than_sameday_plat=3/4
+TRADE733 NEW 2019-04-17 sh603429 net=-15.139% excess_vs_plat_pooled_mean=-2.339pp excess_vs_plat_sameday_mean=-1.937pp plat_sameday_n=4 plat_sameday_mean=-13.202% plat_sameday_med=-11.887% deeper_than_sameday_plat=3/4
+TRADE733 PLAT 2019-04-16 sh603208 net=-17.569% excess_vs_plat_pooled_mean=-4.769pp
+TRADE733 PLAT 2019-04-16 sh603086 net=-11.359% excess_vs_plat_pooled_mean=+1.441pp
+TRADE733 PLAT 2019-04-16 sh603599 net=-7.863% excess_vs_plat_pooled_mean=+4.937pp
+TRADE733 PLAT 2019-04-17 sh603086 net=-19.284% excess_vs_plat_pooled_mean=-6.484pp
+TRADE733 PLAT 2019-04-17 sz002825 net=-12.137% excess_vs_plat_pooled_mean=+0.663pp
+TRADE733 PLAT 2019-04-17 sh603966 net=-11.637% excess_vs_plat_pooled_mean=+1.163pp
+TRADE733 PLAT 2019-04-17 sh603599 net=-9.751% excess_vs_plat_pooled_mean=+3.049pp
+-- leave-one-out (single-extreme test) --
+LOO733 drop_new 2019-04-16 sh603801 -12.013% rest_n=3 rest_mean=-16.988% rest_med=-16.582% gap_vs_plat=-4.188pp
+LOO733 drop_new 2019-04-17 sh603801 -19.243% rest_n=3 rest_mean=-14.578% rest_med=-15.139% gap_vs_plat=-1.778pp
+LOO733 drop_new 2019-04-17 sz002452 -16.582% rest_n=3 rest_mean=-15.465% rest_med=-15.139% gap_vs_plat=-2.665pp
+LOO733 drop_new 2019-04-17 sh603429 -15.139% rest_n=3 rest_mean=-15.946% rest_med=-16.582% gap_vs_plat=-3.146pp
+LOO733 drop_plat 2019-04-16 sh603208 -17.569% rest_n=6 rest_mean=-12.005% gap_new_vs_rest=-3.739pp
+LOO733 drop_plat 2019-04-16 sh603086 -11.359% rest_n=6 rest_mean=-13.040% gap_new_vs_rest=-2.704pp
+LOO733 drop_plat 2019-04-16 sh603599 -7.863% rest_n=6 rest_mean=-13.623% gap_new_vs_rest=-2.121pp
+LOO733 drop_plat 2019-04-17 sh603086 -19.284% rest_n=6 rest_mean=-11.719% gap_new_vs_rest=-4.025pp
+LOO733 drop_plat 2019-04-17 sz002825 -12.137% rest_n=6 rest_mean=-12.910% gap_new_vs_rest=-2.834pp
+LOO733 drop_plat 2019-04-17 sh603966 -11.637% rest_n=6 rest_mean=-12.994% gap_new_vs_rest=-2.750pp
+LOO733 drop_plat 2019-04-17 sh603599 -9.751% rest_n=6 rest_mean=-13.308% gap_new_vs_rest=-2.436pp
+EXCESS733 2019-04-17 sh603801 excess=-6.443pp share_of_total_excess_sum=54.7% (total -11.777pp over 4 trades)
+EXCESS733 2019-04-17 sz002452 excess=-3.782pp share_of_total_excess_sum=32.1% (total -11.777pp over 4 trades)
+EXCESS733 2019-04-17 sh603429 excess=-2.339pp share_of_total_excess_sum=19.9% (total -11.777pp over 4 trades)
+EXCESS733 2019-04-16 sh603801 excess=+0.787pp share_of_total_excess_sum=-6.7% (total -11.777pp over 4 trades)
+COUNTERFACT733 replace_deepest_new(-19.243) with plat_mean(-12.800): new_mean=-14.133% gap=-1.333pp
+COUNTERFACT733 replace_deepest_new with shallowest_new(-12.013): new_mean=-13.937%
+-- entry-day composition / day-mix standardization --
+DAY733 2019-04-16 new_n=1 new_mean=-12.013% new_med=-12.013% plat_n=3 plat_mean=-12.264% plat_med=-11.359% mean_gap=+0.251pp
+DAY733 2019-04-17 new_n=3 new_mean=-16.988% new_med=-16.582% plat_n=4 plat_mean=-13.202% plat_med=-11.887% mean_gap=-3.786pp
+DAYMIX733 new_day_share_0417=3/4=75.0% plat_day_share_0417=4/7=57.1% new_reweighted_to_plat_daymix=-14.856% gap=-2.056pp plat_reweighted_to_new_daymix=-12.968% gap=-2.777pp simple_avg_of_day_gaps=-1.768pp
+-- unique-stock view (sh603801 counted twice in the 4) --
+UNIQUE733 first_appearance_only n=3 mean=-14.578% med=-15.139% gap_vs_plat=-1.778pp trades=[('2019-04-16', 'sh603801', -12.013), ('2019-04-17', 'sz002452', -16.582), ('2019-04-17', 'sh603429', -15.139)]
+UNIQUE733 per_stock_mean_of_means n_stocks=3 mean=-15.783% stock_means={'sh603801': -15.628, 'sz002452': -16.582, 'sh603429': -15.139} sh603801_second_minus_first=-7.230pp (adjacent-day, 9/10 holding days overlap per 728)
+-- rank within jump deep 12 (incl. prior_nondeep sz002735 -10.377%) --
+RANK733 1/12 2019-04-17 sh603086 PLAT net=-19.284%
+RANK733 2/12 2019-04-17 sh603801 NEW net=-19.243%
+RANK733 3/12 2019-04-16 sh603208 PLAT net=-17.569%
+RANK733 4/12 2019-04-17 sz002452 NEW net=-16.582%
+RANK733 5/12 2019-04-17 sh603429 NEW net=-15.139%
+RANK733 6/12 2019-04-17 sz002825 PLAT net=-12.137%
+RANK733 7/12 2019-04-16 sh603801 NEW net=-12.013%
+RANK733 8/12 2019-04-17 sh603966 PLAT net=-11.637%
+RANK733 9/12 2019-04-16 sh603086 PLAT net=-11.359%
+RANK733 10/12 2019-04-16 sz002735 PRIOR_NONDEEP net=-10.377%
+RANK733 11/12 2019-04-17 sh603599 PLAT net=-9.751%
+RANK733 12/12 2019-04-16 sh603599 PLAT net=-7.863%
+RANK733 new_in_deepest5=3_of_top5 new_ranks=[2, 4, 5, 7]
+-- cost sensitivity (uniform shift, classification unchanged: shallowest plat -7.863% still deep at 0.25%) --
+COST733 cost=0.25% new_mean=-15.494% plat_mean=-12.550% gap=-2.944pp (gap invariant under uniform cost shift)
+COST733 cost=0.50% new_mean=-15.744% plat_mean=-12.800% gap=-2.944pp (gap invariant under uniform cost shift)
+COST733 cost=1.00% new_mean=-16.244% plat_mean=-13.300% gap=-2.944pp (gap invariant under uniform cost shift)
+PERM733 exact_label_permutation n=4v7 combos=330 share_with_gap<=-2.944pp: 43/330=0.130 (descriptive only; adjacent-day trades share 9/10 holding days, not independent, not a significance claim)
+TRIALS733 1 descriptive composition of 728 new-stock 4 vs platform repeat-deep 7, 0 new params fitted, 0 filters derived, no param scan
+NOTE733 single event, new n=4 trades / 3 unique stocks (sh603801 twice), platform n=7/5 unique; window-first-seen only, out-of-window history unverified (未核实); survivorship/delisted unverified (未核实). Descriptive only, no filter, no candidate, paper only.
+DONE733
