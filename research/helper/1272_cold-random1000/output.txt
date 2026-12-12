@@ -1,0 +1,69 @@
+PANEL 2020-09-28..2026-12-11 T=1503 N=3446 main=3446
+MANIFEST1272 /home/hatch/workspace/helper942/cache_full5_v3_ext.npz sha256=42f20d6ab600ddc727972be4ec1a950a2ada6ac9b2de0148910b218a4196cc56 bytes=83205738
+MANIFEST1272 /home/hatch/workspace/helper942/bs_aligned_v3_ext.npz sha256=93c60b5e23af748b9a28993e33fc02a980aef7eab69920d1b88ebe508f26b809 bytes=20746604
+WINDOW1272 2021-01-04..2026-12-11 ndays=1440 nrets=1439 main=3446
+CONV1272 cold-v2=62 maskA no-eps; gate EW>MA20 t-1; t close entry lag1; 8slot hold10 close; sealedLU excl/LD-susp defer; pool>free rng.choice; MAIN rand=elig[t-1] pool same gate/slots/hold/cost (engine rand=True) 1000 seeds 0..999 @0.5%; SUB cold=maskA pool 1000 seeds 0..999 @0.5% (seed/pick-luck distribution, not a null); pctile=100*(#rand<x+0.5#rand==x)/1000; p_emp=(1+#rand>=x)/1001 uncorrected; trials=1 descriptive, 1000=MC size not param trials
+EW1272 term=1.3572 mdd=-0.3080 nweeks=297 weekly_t_self=0.23
+WEEK1272 ncal_week_bins=310 nempty_bins=6 nweekly_rets=297 vectorised==weekly_log asserted on EW
+FASTCHK1272 run_cold_fast eq+trades identical to engine run_cold: cold seeds0-2 + rand seeds0-2 @0.5%
+RUN1272 tasks=2060 workers=2 (fork, panel shared COW; per-seed identical to serial)
+ELAPSED1272 total_sec=95.3 workers=2 tasks=2060
+CURVE1272 cold cost=0.250% term_med=2.4714 p10=2.1543 p90=2.7914 min=1.8651 max=2.8843 mdd_med=-0.2169 mdd_p10=-0.2427 mdd_p90=-0.1881 seg21-23=1.2117 seg21-23_p10=1.1540 seg21-23_p90=1.3309 seg24-26=2.0050 seg24-26_p10=1.8103 seg24-26_p90=2.2210 yr2021=1.0086 yr2022=1.1365 yr2023=1.0614 yr2024=1.2398 yr2025=1.5048 yr2026=1.0582 weekly_t_self_med=1.81 vsEW_t_med=1.55 roll2021-2022=1.1497 roll2022-2023=1.2013 roll2023-2024=1.3285 roll2024-2025=1.8998 ntr_med=686.0 ntr_seed0=687 ntr_min=683 ntr_max=689
+CURVE1272 cold cost=0.500% term_med=1.9978 p10=1.7411 p90=2.2738 min=1.5103 max=2.3470 mdd_med=-0.2458 mdd_p10=-0.2706 mdd_p90=-0.2122 seg21-23=1.0942 seg21-23_p10=1.0399 seg21-23_p90=1.2006 seg24-26=1.7973 seg24-26_p10=1.6225 seg24-26_p90=2.0121 yr2021=0.9793 yr2022=1.0905 yr2023=1.0271 yr2024=1.2014 yr2025=1.4338 yr2026=1.0275 weekly_t_self_med=1.35 vsEW_t_med=1.10 roll2021-2022=1.0714 roll2022-2023=1.1173 roll2023-2024=1.2471 roll2024-2025=1.7509 ntr_med=686.0 ntr_seed0=687 ntr_min=683 ntr_max=689
+CURVE1272 cold cost=1.000% term_med=1.3029 p10=1.1356 p90=1.5076 min=0.9897 max=1.5530 mdd_med=-0.3302 mdd_p10=-0.3766 mdd_p90=-0.2795 seg21-23=0.8919 seg21-23_p10=0.8438 seg21-23_p90=0.9767 seg24-26=1.4482 seg24-26_p10=1.3031 seg24-26_p90=1.6314 yr2021=0.9230 yr2022=1.0037 yr2023=0.9619 yr2024=1.1282 yr2025=1.3055 yr2026=0.9688 weekly_t_self_med=0.45 vsEW_t_med=0.21 roll2021-2022=0.9301 roll2022-2023=0.9663 roll2023-2024=1.0989 roll2024-2025=1.4867 ntr_med=686.0 ntr_seed0=687 ntr_min=683 ntr_max=689
+RAND30_1272 elig-random cost=0.500% term_med=0.9426 p10=0.7083 p90=1.7251 min=0.6199 max=1.8946 mdd_med=-0.3910 mdd_p10=-0.4835 mdd_p90=-0.2734 seg21-23=0.9429 seg21-23_p10=0.8124 seg21-23_p90=1.3307 seg24-26=1.0272 seg24-26_p10=0.7409 seg24-26_p90=1.3076 yr2021=1.1283 yr2022=0.8759 yr2023=0.9856 yr2024=1.0812 yr2025=1.0704 yr2026=0.8275 weekly_t_self_med=-0.33 vsEW_t_med=-0.60 roll2021-2022=0.9775 roll2022-2023=0.8357 roll2023-2024=1.1361 roll2024-2025=1.2754 ntr_med=815.0
+WEEKCHK1272 cold_seed0 weekly_t vectorised=1.372522 weekly_log=1.372522 equal
+ANCHOR1272 cold30_term_med_0.5=1.9978 expected~1.9978 diff=+0.0000 rand30_term_med_0.5=0.9426 expected~0.9426 diff=+0.0000 cold_ntr_med=686.0 cold_ntr_seed0=687
+DIST1272 rand1000_MAIN_elig term n=1000 mean=1.0669 sd=0.3777 min=0.3193 q1=0.5083 q5=0.5988 q10=0.6758 q25=0.8032 q50=0.9881 q75=1.2546 q90=1.5772 q95=1.7806 q99=2.3246 max=3.3272
+DIST1272 rand1000_MAIN_elig mdd n=1000 mean=-0.3721 sd=0.0822 min=-0.6917 q1=-0.5808 q5=-0.5179 q10=-0.4850 q25=-0.4247 q50=-0.3661 q75=-0.3109 q90=-0.2709 q95=-0.2509 q99=-0.2235 max=-0.1945
+DIST1272 rand1000_MAIN_elig weekly_t_self n=1000 mean=-0.1752 sd=0.6803 min=-2.8607 q1=-1.6683 q5=-1.2504 q10=-1.0234 q25=-0.6250 q50=-0.2133 q75=0.2825 q90=0.7226 q95=0.9735 q99=1.4874 max=2.0918
+DIST1272 rand1000_MAIN_elig weekly_t_vsEW n=1000 mean=-0.4507 sd=0.7514 min=-3.6223 q1=-2.1342 q5=-1.6569 q10=-1.3848 q25=-0.9513 q50=-0.4852 q75=0.0630 q90=0.5368 q95=0.8194 q99=1.4046 max=1.8910
+DIST1272 rand1000_MAIN_elig seg21-23 n=1000 mean=0.9635 sd=0.2008 min=0.5256 q1=0.6123 q5=0.6836 q10=0.7359 q25=0.8257 q50=0.9278 q75=1.0751 q90=1.2397 q95=1.3432 q99=1.5643 max=1.7156
+DIST1272 rand1000_MAIN_elig seg24-26 n=1000 mean=1.1031 sd=0.2932 min=0.5091 q1=0.6492 q5=0.7231 q10=0.7841 q25=0.9030 q50=1.0558 q75=1.2511 q90=1.4439 q95=1.6083 q99=2.0653 max=3.1698
+DIST1272 rand1000_MAIN_elig yr2021 n=1000 mean=1.1261 sd=0.1381 min=0.7992 q1=0.8601 q5=0.9193 q10=0.9585 q25=1.0266 q50=1.1129 q75=1.2094 q90=1.3061 q95=1.3761 q99=1.4945 max=1.7033
+DIST1272 rand1000_MAIN_elig yr2022 n=1000 mean=0.8674 sd=0.1171 min=0.5808 q1=0.6425 q5=0.7004 q10=0.7299 q25=0.7854 q50=0.8563 q75=0.9328 q90=1.0251 q95=1.0693 q99=1.1910 max=1.4598
+DIST1272 rand1000_MAIN_elig yr2023 n=1000 mean=0.9867 sd=0.0979 min=0.6999 q1=0.7845 q5=0.8429 q10=0.8693 q25=0.9196 q50=0.9803 q75=1.0432 q90=1.1060 q95=1.1642 q99=1.2797 max=1.4252
+DIST1272 rand1000_MAIN_elig yr2024 n=1000 mean=1.1580 sd=0.1463 min=0.7701 q1=0.8772 q5=0.9543 q10=0.9866 q25=1.0518 q50=1.1458 q75=1.2457 q90=1.3536 q95=1.4203 q99=1.5634 max=1.7224
+DIST1272 rand1000_MAIN_elig yr2025 n=1000 mean=1.0931 sd=0.1629 min=0.6994 q1=0.7892 q5=0.8610 q10=0.8942 q25=0.9762 q50=1.0790 q75=1.1878 q90=1.2950 q95=1.3985 q99=1.5565 max=1.6998
+DIST1272 rand1000_MAIN_elig yr2026 n=1000 mean=0.8696 sd=0.1320 min=0.5457 q1=0.6321 q5=0.6846 q10=0.7179 q25=0.7758 q50=0.8554 q75=0.9404 q90=1.0388 q95=1.1087 q99=1.2825 max=1.4608
+DIST1272 rand1000_MAIN_elig ntr_closed n=1000 mean=814.4910 sd=6.7831 min=721.0000 q1=801.9900 q5=813.0000 q10=814.0000 q25=815.0000 q50=815.0000 q75=816.0000 q90=816.0000 q95=816.0000 q99=816.0000 max=816.0000
+SHARE1272 rand1000_MAIN_elig term>=2 share=0.0270 term>=1 share=0.4860 term>EW(1.3572) share=0.1850 mdd>=-0.25 share=0.0490 weekly_t_self>=2 share=0.0010
+DIST1272 cold1000_SUB_maskA term n=1000 mean=1.9968 sd=0.3096 min=1.3210 q1=1.4161 q5=1.5596 q10=1.6144 q25=1.7773 q50=1.9682 q75=2.1838 q90=2.3983 q95=2.5235 q99=2.9043 max=3.5744
+DIST1272 cold1000_SUB_maskA mdd n=1000 mean=-0.2445 sd=0.0346 min=-0.3498 q1=-0.3248 q5=-0.3032 q10=-0.2904 q25=-0.2688 q50=-0.2440 q75=-0.2206 q90=-0.1995 q95=-0.1879 q99=-0.1709 max=-0.1395
+DIST1272 cold1000_SUB_maskA weekly_t_self n=1000 mean=1.2972 sd=0.3089 min=0.4300 q1=0.5985 q5=0.8061 q10=0.8876 q25=1.0820 q50=1.2963 q75=1.4955 q90=1.6919 q95=1.7946 q99=2.1053 max=2.3493
+DIST1272 cold1000_SUB_maskA weekly_t_vsEW n=1000 mean=1.0695 sd=0.3116 min=0.2032 q1=0.3721 q5=0.5695 q10=0.6555 q25=0.8544 q50=1.0639 q75=1.2749 q90=1.4622 q95=1.5795 q99=1.8829 max=2.0810
+DIST1272 cold1000_SUB_maskA seg21-23 n=1000 mean=1.1054 sd=0.0723 min=0.9020 q1=0.9589 q5=0.9952 q10=1.0133 q25=1.0550 q50=1.1030 q75=1.1551 q90=1.1922 q95=1.2283 q99=1.2855 max=1.4077
+DIST1272 cold1000_SUB_maskA seg24-26 n=1000 mean=1.8062 sd=0.2521 min=1.1978 q1=1.3240 q5=1.4480 q10=1.5143 q25=1.6271 q50=1.7831 q75=1.9524 q90=2.1453 q95=2.2400 q99=2.5598 max=3.1663
+DIST1272 cold1000_SUB_maskA yr2021 n=1000 mean=0.9779 sd=0.0309 min=0.8855 q1=0.9100 q5=0.9284 q10=0.9365 q25=0.9562 q50=0.9779 q75=0.9990 q90=1.0175 q95=1.0294 q99=1.0457 max=1.0827
+DIST1272 cold1000_SUB_maskA yr2022 n=1000 mean=1.0930 sd=0.0517 min=0.9550 q1=0.9806 q5=1.0129 q10=1.0278 q25=1.0564 q50=1.0913 q75=1.1252 q90=1.1631 q95=1.1825 q99=1.2245 max=1.2511
+DIST1272 cold1000_SUB_maskA yr2023 n=1000 mean=1.0345 sd=0.0385 min=0.9400 q1=0.9556 q5=0.9727 q10=0.9855 q25=1.0077 q50=1.0330 q75=1.0599 q90=1.0833 q95=1.0983 q99=1.1235 max=1.2055
+DIST1272 cold1000_SUB_maskA yr2024 n=1000 mean=1.2120 sd=0.0912 min=0.9923 q1=1.0449 q5=1.0787 q10=1.1041 q25=1.1509 q50=1.1989 q75=1.2658 q90=1.3324 q95=1.3700 q99=1.4779 max=1.7193
+DIST1272 cold1000_SUB_maskA yr2025 n=1000 mean=1.4217 sd=0.1245 min=1.0728 q1=1.1663 q5=1.2351 q10=1.2635 q25=1.3370 q50=1.4142 q75=1.4981 q90=1.5761 q95=1.6398 q99=1.7301 max=1.9270
+DIST1272 cold1000_SUB_maskA yr2026 n=1000 mean=1.0494 sd=0.0950 min=0.8019 q1=0.8666 q5=0.9125 q10=0.9335 q25=0.9802 q50=1.0396 q75=1.1146 q90=1.1730 q95=1.2136 q99=1.3114 max=1.4300
+DIST1272 cold1000_SUB_maskA ntr_closed n=1000 mean=686.4110 sd=1.6226 min=682.0000 q1=683.0000 q5=684.0000 q10=684.0000 q25=685.0000 q50=686.0000 q75=688.0000 q90=688.0000 q95=689.0000 q99=690.0000 max=691.0000
+SHARE1272 cold1000_SUB_maskA term>=2 share=0.4510 term>=1 share=1.0000 term>EW(1.3572) share=0.9970 mdd>=-0.25 share=0.5810 weekly_t_self>=2 share=0.0170
+HIST1272 rand1000_MAIN_elig term bins=[0.00,0.50)=9,[0.50,0.75)=169,[0.75,1.00)=336,[1.00,1.25)=232,[1.25,1.50)=136,[1.50,1.75)=60,[1.75,2.00)=31,[2.00,2.50)=21,[2.50,3.00)=5,[3.00,inf)=1
+HIST1272 cold1000_SUB_maskA term bins=[0.00,0.50)=0,[0.50,0.75)=0,[0.75,1.00)=0,[1.00,1.25)=0,[1.25,1.50)=29,[1.50,1.75)=187,[1.75,2.00)=333,[2.00,2.50)=395,[2.50,3.00)=50,[3.00,inf)=6
+LOCATE1272 cold30med term x=1.9978 rand1000_pctile=97.20 n_rand>=x=28/1000 p_emp_addone=0.0290 rand_med=0.9881 rand_q95=1.7806 rand_q99=2.3246 rand_max=3.3272
+LOCATE1272 cold30med mdd x=-0.2458 rand1000_pctile=95.60 n_rand>=x=44/1000 p_emp_addone=0.0450 rand_med=-0.3661 rand_q95=-0.2509 rand_q99=-0.2235 rand_max=-0.1945
+LOCATE1272 cold30med weekly_t_self x=1.3546 rand1000_pctile=98.40 n_rand>=x=16/1000 p_emp_addone=0.0170 rand_med=-0.2133 rand_q95=0.9735 rand_q99=1.4874 rand_max=2.0918
+LOCATE1272 cold30med weekly_t_vsEW x=1.1046 rand1000_pctile=98.00 n_rand>=x=20/1000 p_emp_addone=0.0210 rand_med=-0.4852 rand_q95=0.8194 rand_q99=1.4046 rand_max=1.8910
+LOCATE1272 cold30med seg21-23 x=1.0942 rand1000_pctile=76.90 n_rand>=x=231/1000 p_emp_addone=0.2318 rand_med=0.9278 rand_q95=1.3432 rand_q99=1.5643 rand_max=1.7156
+LOCATE1272 cold30med seg24-26 x=1.7973 rand1000_pctile=97.60 n_rand>=x=24/1000 p_emp_addone=0.0250 rand_med=1.0558 rand_q95=1.6083 rand_q99=2.0653 rand_max=3.1698
+LOCATE1272 cold30med yr2021 x=0.9793 rand1000_pctile=13.20 n_rand>=x=868/1000 p_emp_addone=0.8681 rand_med=1.1129 rand_q95=1.3761 rand_q99=1.4945 rand_max=1.7033
+LOCATE1272 cold30med yr2022 x=1.0905 rand1000_pctile=96.20 n_rand>=x=38/1000 p_emp_addone=0.0390 rand_med=0.8563 rand_q95=1.0693 rand_q99=1.1910 rand_max=1.4598
+LOCATE1272 cold30med yr2023 x=1.0271 rand1000_pctile=69.30 n_rand>=x=307/1000 p_emp_addone=0.3077 rand_med=0.9803 rand_q95=1.1642 rand_q99=1.2797 rand_max=1.4252
+LOCATE1272 cold30med yr2024 x=1.2014 rand1000_pctile=65.50 n_rand>=x=345/1000 p_emp_addone=0.3457 rand_med=1.1458 rand_q95=1.4203 rand_q99=1.5634 rand_max=1.7224
+LOCATE1272 cold30med yr2025 x=1.4338 rand1000_pctile=96.50 n_rand>=x=35/1000 p_emp_addone=0.0360 rand_med=1.0790 rand_q95=1.3985 rand_q99=1.5565 rand_max=1.6998
+LOCATE1272 cold30med yr2026 x=1.0275 rand1000_pctile=88.90 n_rand>=x=111/1000 p_emp_addone=0.1119 rand_med=0.8554 rand_q95=1.1087 rand_q99=1.2825 rand_max=1.4608
+LOCATE1272 cold1000med term x=1.9682 rand1000_pctile=96.90 n_rand>=x=31/1000 p_emp_addone=0.0320 rand_med=0.9881 rand_q95=1.7806 rand_q99=2.3246 rand_max=3.3272
+LOCATE1272 cold1000med mdd x=-0.2440 rand1000_pctile=96.00 n_rand>=x=40/1000 p_emp_addone=0.0410 rand_med=-0.3661 rand_q95=-0.2509 rand_q99=-0.2235 rand_max=-0.1945
+LOCATE1272 cold1000med weekly_t_self x=1.2963 rand1000_pctile=98.30 n_rand>=x=17/1000 p_emp_addone=0.0180 rand_med=-0.2133 rand_q95=0.9735 rand_q99=1.4874 rand_max=2.0918
+LOCATE1272 cold1000med weekly_t_vsEW x=1.0639 rand1000_pctile=98.00 n_rand>=x=20/1000 p_emp_addone=0.0210 rand_med=-0.4852 rand_q95=0.8194 rand_q99=1.4046 rand_max=1.8910
+LOCATE1272 cold1000med seg21-23 x=1.1030 rand1000_pctile=78.10 n_rand>=x=219/1000 p_emp_addone=0.2198 rand_med=0.9278 rand_q95=1.3432 rand_q99=1.5643 rand_max=1.7156
+LOCATE1272 cold1000med seg24-26 x=1.7831 rand1000_pctile=97.50 n_rand>=x=25/1000 p_emp_addone=0.0260 rand_med=1.0558 rand_q95=1.6083 rand_q99=2.0653 rand_max=3.1698
+OVERLAP1272 cold1000_term>rand1000_med(0.9881) share=1.0000 cold>rand_q90(1.5772) share=0.9370 cold>rand_q95(1.7806) share=0.7440 cold>rand_q99(2.3246) share=0.1290 same-seed-number cold>rand share=0.9550 (arbitrary pairing, descriptive only) median_ratio_cold_over_rand_same_seed=1.9769
+OLD1032_1272 reference only (1032 report via HELPER_TODO line): rand1000 cold term pctile=97.40 weekly_t pctile=98.60 seg21-23 pctile=78.20; panel/pool details of 1032 not re-verified here (unverified), compare LOCATE1272 cold30med lines above
+TRIALS1272 trials=1; one frozen rule vs elig-random control, 1000+1000 seed draws = MC size not parameter trials; 0 new parameters, 0 search, no new filter/rule; rule frozen 62 maskA, engine 981, panel 942 ext; hist ~15000 param-set selection bias not removed; p uncorrected for multiplicity
+NOTE1272 seed distribution on one fixed history is not a sampling distribution over histories; cold1000 (SUB) is pick-luck spread of the rule itself, not a null; rand1000 (MAIN) keeps gate/slots/hold/cost so it tests maskA filter vs elig-random only, not gate/timing value; 2026-12-09..11 isST placeholder False/amount missing unverified; delisted final-crash completeness unverified; dividend adjustment unverified; slippage beyond fixed cost unverified; random-significant != passing (term med>=2 / segment / t bars judged in report). Paper only, no orders.
+DONE1272
