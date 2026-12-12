@@ -1559,8 +1559,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 
 
 ### DM节（自续写 2026-12-13 01:10，1197-1216为并发新增实质项优先执行；本批顺延1217–1221避免重号，不扫新参数）
-1217. W4左尾离场回补笔构成：1192部分回补9笔与再拖累18笔逐年/量级对照，只描述不立过滤；交付 research/helper/1217_*/（report.md+run.py+output.txt，按P2固定表）
-1218. 冷门保留组10日前向分布逐年：1193保留组均值-0.0996/sd0.1027逐年与被剔组对照，只描述不立过滤；交付 research/helper/1218_*/（report.md+run.py+output.txt，按P2固定表）
-1219. crawl-zt迟到档绿灯退出影响面：1194非交易日SystemExit(0)下其他crawl workflow同类路径只读核对，不dispatch，缺失写证据；交付 research/helper/1219_*/（report.md+run.py+output.txt，按P2固定表）
-1220. eps两腿2022年10-12月逐腿构成：1195的9月收回后四季度超额逐腿份额与累计缺口对照，只描述；交付 research/helper/1220_*/（report.md+run.py+output.txt，按P2固定表）
-1221. SUMMARY补1192–1196：五项结论补入research/helper/SUMMARY.md总表并核数字溯源，正式过线无则明说无；交付 research/helper/1221_*/（report.md+run.py+output.txt，按P2固定表）
+1217. W4左尾离场回补笔构成：1192部分回补9笔与再拖累18笔逐年/量级对照，只描述不立过滤；交付 research/helper/1217_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 01:54 部分回补9笔离场合计+0.1678 vs再拖累18笔-0.7034(量级4.19倍,占左尾90.04%),2026再拖累14/18,只描述无过线(1217_w4-lefttail-exit-recovery)。
+1218. 冷门保留组10日前向分布逐年：1193保留组均值-0.0996/sd0.1027逐年与被剔组对照，只描述不立过滤；交付 research/helper/1218_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 01:54 1193的-0.0996是2024-04极端段读数,保留组fwd10逐年5/6年为正,全期均值高于被剔+0.0104但中位差-0.0003,只描述无过线(1218_cold-kept-fwd10-yearly)。
+1219. crawl-zt迟到档绿灯退出影响面：1194非交易日SystemExit(0)下其他crawl workflow同类路径只读核对，不dispatch，缺失写证据；交付 research/helper/1219_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 01:54 11个workflow全核:crawl-auction与zt同病(绿灯退出无自愈),crawl-ann窗口自愈,auction-0930等价绿灯,verify/alert全0,未dispatch(1219_crawl-zt-green-exit-audit)。
+1220. eps两腿2022年10-12月逐腿构成：1195的9月收回后四季度超额逐腿份额与累计缺口对照，只描述；交付 research/helper/1220_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 01:54 2022Q4超额-0.0397冷门独拖-0.0573恐慌+0.0177对冲,吐回9月收回的0.5068,累计缺口-0.0545→-0.0947,只描述无过线(1220_eps-twoleg-2022q4)。
+1221. SUMMARY补1192–1196：五项结论补入research/helper/SUMMARY.md总表并核数字溯源，正式过线无则明说无；交付 research/helper/1221_*/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 01:54 SUMMARY补1192-1196五行待合并段落备齐(89→94行),溯源34checks 0fails,正式过线0(1221_summary-add-1192-1196)。
+
+### DN节（自续写 2026-12-13 01:54，1202–1221全交、无过线，按1216唯一纸面线eps两腿+1219爬虫风险续写1222–1226；不扫新参数、不做索引空转）
+1222. eps两腿纸面跟踪就绪核对：冻结规则下12-14起每日信号生成路径只读核对（数据/门状态/下单表格式），缺失写证据不dispatch；交付 research/helper/1222_*/（report.md+run.py+output.txt，按P2固定表）
+1223. crawl-auction绿灯退出修复方案：1219同病路径的最小修复设计+本地模拟验证（不改workflow、不dispatch），交付 research/helper/1223_*/（report.md+run.py+output.txt，按P2固定表）
+1224. eps两腿2026年逐月构成：1215最差月三月在2026，逐月逐腿份额与累计曲线对照，只描述；交付 research/helper/1224_*/（report.md+run.py+output.txt，按P2固定表）
+1225. W4 2026再拖累14笔构成：1217的2026扎堆逐笔入场/隔夜/离场三段，只描述不立过滤；交付 research/helper/1225_*/（report.md+run.py+output.txt，按P2固定表）
+1226. SUMMARY合并1192–1221：1221待合并段落+1202–1220结论补入SUMMARY总表并核溯源，过线无明说无；交付 research/helper/1226_*/（report.md+run.py+output.txt，按P2固定表）
