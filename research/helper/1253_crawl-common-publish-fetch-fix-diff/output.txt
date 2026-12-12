@@ -1,0 +1,68 @@
+orig_sha256 3a03de8544ee34622772bb5e5959965ec356099b580f872cee67eaac4db70830 orig_lines 109
+patched_sha256 077c328362ee2081feff36e1210e3e74ca868bed4f32b75e0797fa38dcc997a2 patched_lines 151
+diff_lines 89 added 52 removed 10
+[OK] patch_file_matches_embedded_diff /home/hatch/workspace/goals/goal-4/hidden_files/helper-0257-1213/1253/common_publish_fetch_fix.diff
+[OK] patched_compiles
+[OK] unchanged_is_main
+[OK] unchanged_today_cn
+[OK] unchanged_target_date
+[OK] unchanged_is_trading
+[OK] unchanged_exit_if_not_trading
+[OK] unchanged_gh
+[OK] unchanged_upsert
+[OK] unchanged_retry
+[OK] only_fetch_publish_changed_plus_helpers ['_gh_err', '_is_not_found', '_is_rate']
+== fetch_asset ==
+[OK] fetch_local_missing_none
+[OK] fetch_local_existing_path
+[OK] fetch_download_ok
+[OK] fetch_403_stop_no_none exit=RATE_LIMIT_STOP fetch t/x.parquet: HTTP 403: rate limit exceeded gh_calls=1 sleeps=[]
+[OK] fetch_403_one_call
+[OK] fetch_429_old_file_not_returned exit=RATE_LIMIT_STOP fetch t/x.parquet: HTTP 429 too many requests gh_calls=1 sleeps=[]
+[OK] fetch_429_old_file_intact
+[OK] fetch_403_stdout_only_stop exit=RATE_LIMIT_STOP fetch t/x.parquet: HTTP 403 forbidden gh_calls=1 sleeps=[]
+[OK] fetch_rate_limit_text_stop exit=RATE_LIMIT_STOP fetch t/x.parquet: API rate limit exceeded gh_calls=1 sleeps=[]
+[OK] fetch_not_found_none_first_build
+[OK] fetch_not_found_local_base_kept
+[OK] fetch_500_loud_not_none exit=LOUD_FAIL_FETCH t/x.parquet: HTTP 500 server error gh_calls=1 sleeps=[]
+[OK] fetch_4030_not_rate_but_loud exit=LOUD_FAIL_FETCH t/x.parquet: error 4030 weird gh_calls=1 sleeps=[]
+[OK] fetch_rc0_no_file_loud exit=LOUD_FAIL_FETCH t/x.parquet: download rc=0 but file missing gh_calls=1 sleeps=[]
+== publish ==
+nothing to publish
+[OK] publish_empty_no_gh
+local run, skip publish: ['/tmp/helper1253_8obdafpp/a.txt']
+[OK] publish_local_skip_no_gh
+published t ['a.txt']
+[OK] publish_normal_view_upload
+published t ['a.txt']
+[OK] publish_create_then_upload
+[OK] publish_view_403_stop exit=RATE_LIMIT_STOP view t: HTTP 403 rate limit gh_calls=1 sleeps=[]
+[OK] publish_view_403_one_call_no_create_upload
+[OK] publish_create_429_stop exit=RATE_LIMIT_STOP create t: HTTP 429 gh_calls=2 sleeps=[]
+[OK] publish_create_429_no_upload
+published t ['a.txt']
+[OK] publish_create_exists_recheck_view_ok
+[OK] publish_create_fail_view_fail_loud exit=LOUD_FAIL_CREATE t: create boomout-detail | view: still missing gh_calls=3 sleeps=[]
+[OK] publish_create_fail_no_upload
+[OK] publish_upload_429_stop exit=RATE_LIMIT_STOP upload t: HTTP 429 rate limit gh_calls=2 sleeps=[]
+[OK] publish_upload_429_zero_retry_zero_sleep
+[OK] publish_upload_403_stdout_stop exit=RATE_LIMIT_STOP upload t: HTTP 403 gh_calls=2 sleeps=[]
+[OK] publish_upload_403_zero_sleep
+upload retry HTTP 500
+upload retry HTTP 500
+published t ['a.txt']
+[OK] publish_upload_500_retry_recovers sleeps=[5, 10]
+upload retry HTTP 500detail-a
+upload retry HTTP 500
+[OK] publish_upload_500_exhausted exit=upload failed: HTTP 500detail-z gh_calls=4 sleeps=[5, 10]
+[OK] publish_upload_no_sleep_after_last sleeps=[5, 10]
+published t ['f0.txt', 'f1.txt', 'f2.txt', 'f3.txt', 'f4.txt', 'f5.txt', 'f6.txt', 'f7.txt', 'f8.txt', 'f9.txt', 'f10.txt', 'f11.txt', 'f12.txt', 'f13.txt', 'f14.txt', 'f15.txt', 'f16.txt', 'f17.txt', 'f18.txt', 'f19.txt', 'f20.txt']
+[OK] publish_21_files_two_batches_20_1 batch_sizes=[20, 1]
+== upsert 覆盖链 (fetch 失败不写不发) ==
+[OK] upsert_fetch_403_stop exit=RATE_LIMIT_STOP fetch t/x.parquet: HTTP 403 rate limit gh_calls=1 sleeps=[]
+[OK] upsert_fetch_403_no_file_no_publish
+[OK] upsert_fetch_429_stop exit=RATE_LIMIT_STOP fetch t/x.parquet: HTTP 429 gh_calls=1 sleeps=[]
+[OK] upsert_fetch_429_old_bytes_intact_no_publish
+[OK] upsert_fetch_500_loud_stop exit=LOUD_FAIL_FETCH t/x.parquet: HTTP 500 gh_calls=1 sleeps=[]
+[OK] upsert_fetch_500_old_bytes_intact_no_publish
+checks=50 fails=0
