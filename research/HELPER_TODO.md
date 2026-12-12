@@ -1017,8 +1017,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 800. 数据落地复查四十一：12-10/11完整日线落地则真复跑，未落地抽查796-799前提，不重复空跑。交付 research/helper/800_recheck41/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 16:14 12-10/11完整日线仍未落地不空跑，791-794与796-799前提12项一致，无过线（800_recheck41）。
 
 ### BA节（自续写 2026-12-12 16:14，796–800 已交、无过线，按最接近达标优先续写 801–805；不扫新参数、不做索引/汇总空转）
-801. W4单信号日上半区翻负构成：796单信号日上半区层内均值+2.38%翻-2.29%、下半区反升+1.82%，按年/月拆两半区层内均值与笔数，判翻负是2026独有还是历年噪声，只描述不立过滤。交付 research/helper/801_w4_single_upper/（report.md含P2固定表+run.py+output.txt）。
-802. 冷门记录器缺列处置核查：797缺formal_nav_1pct列，核补列是否触冻结哈希/判别c2可否事后无偏重构，给12-14首记前定夺证据，只核查不改规则。交付 research/helper/802_cold_nav1pct_gap/（report.md含P2固定表+run.py+output.txt）。
-803. 同成本平衡成本滑点余量构成：798同成本平衡成本W4 1.354%/冷门1.192%，对照竞价滑点假设档位余量与周t=2所需边际，只描述。交付 research/helper/803_samecost_breakeven/（report.md含P2固定表+run.py+output.txt）。
-804. W4宽带格回撤构成：799宽带格回撤中位-57.61% vs中心-31.11%，回撤时段/笔数密度/连亏串构成对照，判薄边际放大回撤的机械来源，只描述禁立新候选。交付 research/helper/804_w4_wideband_dd/（report.md含P2固定表+run.py+output.txt）。
-805. 数据落地复查四十二：12-10/11完整日线落地则真复跑，未落地抽查801-804前提，不重复空跑。交付 research/helper/805_recheck42/（report.md含P2固定表+run.py+output.txt）。
+801. W4单信号日上半区翻负构成：796单信号日上半区层内均值+2.38%翻-2.29%、下半区反升+1.82%，按年/月拆两半区层内均值与笔数，判翻负是2026独有还是历年噪声，只描述不立过滤。交付 research/helper/801_w4_single_upper/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 16:18 上半区逐年翻负2026独有（2021-25全正、2026-2.29% n=22两半年皆负），只描述不立过滤无过线（801_w4_single_upper）。
+802. 冷门记录器缺列处置核查：797缺formal_nav_1pct列，核补列是否触冻结哈希/判别c2可否事后无偏重构，给12-14首记前定夺证据，只核查不改规则。交付 research/helper/802_cold_nav1pct_gap/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 16:18 首记前应补formal_nav_1pct列（不触冻结哈希、不补c2重构有偏），只核查未改规则无过线（802_cold_nav1pct_gap）。
+803. 同成本平衡成本滑点余量构成：798同成本平衡成本W4 1.354%/冷门1.192%，对照竞价滑点假设档位余量与周t=2所需边际，只描述。交付 research/helper/803_samecost_breakeven/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 16:18 平衡成本余量不薄但周t=2余量第一档耗尽（所需成本W4约0.020%/冷门0.205%），无过线（803_samecost_breakeven）。
+804. W4宽带格回撤构成：799宽带格回撤中位-57.61% vs中心-31.11%，回撤时段/笔数密度/连亏串构成对照，判薄边际放大回撤的机械来源，只描述禁立新候选。交付 research/helper/804_w4_wideband_dd/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 16:18 宽带回撤深是笔数密度约1.8倍+漂移六成的机械放大非单笔更毒，禁立新候选无过线（804_w4_wideband_dd）。
+805. 数据落地复查四十二：12-10/11完整日线落地则真复跑，未落地抽查801-804前提，不重复空跑。交付 research/helper/805_recheck42/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 16:18 12-10/11完整日线仍未落地不空跑，796-799前提8项一致，无过线（805_recheck42）。
+
+### BB节（自续写 2026-12-12 16:18，801–805 已交、无过线，按最接近达标优先续写 806–810；不扫新参数、不做索引/汇总空转）
+806. W4上半区2024H2先例构成：801的2024H2上半区-2.06%(n=4)后2025反弹+3.37%，负半年后下半年/下一年恢复幅度与笔数对照，只描述不判衰减终局。交付 research/helper/806_w4_upper_precedent/（report.md含P2固定表+run.py+output.txt）。
+807. 冷门记录器补列落地核查：802建议补formal_nav_1pct，核12-14前模板是否已补列/6项口径是否写死首行notes，未落地写证据不代改。交付 research/helper/807_cold_col_landed/（report.md含P2固定表+run.py+output.txt）。
+808. 周t=2边际缺口构成：803的0.5%档周均值需抬升1.538/1.429倍，缺口按笔数/周数/单笔边际三分解，判补样本能否补齐，只描述。交付 research/helper/808_t2_gap/（report.md含P2固定表+run.py+output.txt）。
+809. W4宽带2026聚集构成：804顺序打乱回撤-44.20%、2026聚集值6.72pp vs中心1.19pp，聚集段笔数/月份构成对照，只描述禁立新候选。交付 research/helper/809_w4_wideband_cluster/（report.md含P2固定表+run.py+output.txt）。
+810. 数据落地复查四十三：12-10/11完整日线落地则真复跑，未落地抽查806-809前提，不重复空跑。交付 research/helper/810_recheck43/（report.md含P2固定表+run.py+output.txt）。
