@@ -1,0 +1,116 @@
+FILE daily_bs.parquet bytes=194997967 sha256=4d6797284bb9cd15b0b4044c6f996a88a2e5af87bc4ee23774bc174cb2cc2fbc num_rows=6648798
+LEAN_DECODE preclose n=6648798 null=2 date_dicts=[2168, 2168, 2168, 2168, 2168, 2168, 2168] code_dicts=[538, 530, 550, 526, 540, 534, 185]
+PANEL T=1500 N=3446 2020-09-28..2026-12-08
+ALIGN parquet_rows_in_panel=4737721/6648798
+FUNNEL adj lu_prev=90574 no_lu_prev2=67927 main_valid_nonST_price3=54278 rp60_le05=11971 open_band_9697=220
+FUNNEL preclose_raw lu_prev=97329 no_lu_prev2=71652 main_valid_nonST_price3=56949 rp60_le05=12727 open_band_9697=234
+FIRST_ROW_EXCLUDED n=5 2023-09-26/sh603276 2023-12-28/sh603004 2025-02-05/sz001395 2025-04-25/sh603202 2026-08-05/sz001232
+SETS adj=220 preclose_excl_first=229 adj_subset_pre=True extra=9 adj_only=0
+
+== ADJ220 n=220 defer_gt0=7 max_defer=1 exit_invalid=0 exit_sealed_dn=0 entry 2021-01-15..2026-11-26 mean_net005=+0.008498 ==
+REPRODUCE_576 funnel_adj220=220 mean_net005=+0.008498 OK
+GATE9Y T=2167 N=3446 2018-01-02..2026-12-08 main=3446 above_days=1174 above_frac=0.5418 ma20_nan_days=19
+GATE_ALIGN signal_date 2021-01-14..2026-11-25 distinct_signal_days=169 gate_on_events=71 gate_off_events=149 gate_on_signal_days=59 gate_off_signal_days=110 gate_on_entry_days=59 gate_off_entry_days=110
+GATE_DIST GATE_ON median=+0.016147 p10=+0.004067 p90=+0.045127 min=+0.000208 max=+0.064141
+GATE_DIST GATE_OFF median=-0.032335 p10=-0.068380 p90=-0.007682 min=-0.119934 max=-0.000363
+
+== 628 W4 CAPACITY ==
+AMOUNT_DEF yuan_est=Cf*V*100, V assumed lots, Cf adjusted close not raw/VWAP, official amount absent -> UNVERIFIED; entry buy is at OPEN auction, auction amount/share unknown -> entry-day full-day amount overstates auction capacity, UNVERIFIED
+
+-- FULL220 n=220 entry_days=169 entry 2021-01-15..2026-11-26 gross_mean=+0.013498 --
+AMT_WAN628 FULL220 amt_sig p5=6080.6 p10=7731.9 p25=16125.3 p50=29170.9 p75=64649.5 p90=152371.7 p95=238939.9 mean=63770.5 min=1196.98 max=840483.3 zeros=0
+AMT_WAN628 FULL220 amt_entry p5=8798.7 p10=12393.6 p25=19915.6 p50=36268.7 p75=75531.4 p90=174019.3 p95=258746.7 mean=72061.4 min=553.20 max=955600.7 zeros=0
+AMT_WAN628 FULL220 amt20_sig p5=2770.7 p10=3609.4 p25=7411.2 p50=16575.5 p75=37097.1 p90=100776.9 p95=160603.9 mean=42965.5 min=683.08 max=634583.9 zeros=0
+AMT_WAN628 FULL220 amt_exit p5=4183.6 p10=7420.4 p25=13362.6 p50=26638.7 p75=59015.1 p90=124852.3 p95=208400.9 mean=56289.7 min=877.47 max=757611.6 zeros=0
+AMT_RATIO628 FULL220 entry/sig med=1.183 p10=0.786 p90=2.047 exit/entry med=0.676
+PERDAY628 FULL220 days=169 mean=1.3018 med=1.0 p90=2.0 max=4 dist=1:132 2:26 3:8 4:3
+OVER628 FULL220 rate=5% capital_wan=10 slots=1 order_wan=10.00 over_sig=0.00% over_entry=0.00% over_amt20sig=0.00% over_exit_sell=0.00% part_entry_med=0.028% p90=0.081% p99=0.340% fill_frac_entry_mean=1.0000 fill_frac_exit_mean=1.0000
+OVER628 FULL220 rate=5% capital_wan=10 slots=8 order_wan=1.25 over_sig=0.00% over_entry=0.00% over_amt20sig=0.00% over_exit_sell=0.00% part_entry_med=0.003% p90=0.010% p99=0.042% fill_frac_entry_mean=1.0000 fill_frac_exit_mean=1.0000
+OVER628 FULL220 rate=5% capital_wan=100 slots=1 order_wan=100.00 over_sig=1.82% over_entry=0.45% over_amt20sig=3.64% over_exit_sell=0.45% part_entry_med=0.276% p90=0.807% p99=3.397% fill_frac_entry_mean=0.9967 fill_frac_exit_mean=0.9974
+OVER628 FULL220 rate=5% capital_wan=100 slots=8 order_wan=12.50 over_sig=0.00% over_entry=0.00% over_amt20sig=0.00% over_exit_sell=0.00% part_entry_med=0.034% p90=0.101% p99=0.425% fill_frac_entry_mean=1.0000 fill_frac_exit_mean=1.0000
+OVER628 FULL220 rate=5% capital_wan=1000 slots=1 order_wan=1000.00 over_sig=32.73% over_entry=25.45% over_amt20sig=54.09% over_exit_sell=40.45% part_entry_med=2.757% p90=8.069% p99=33.969% fill_frac_entry_mean=0.9040 fill_frac_exit_mean=0.8286
+OVER628 FULL220 rate=5% capital_wan=1000 slots=8 order_wan=125.00 over_sig=2.27% over_entry=0.91% over_amt20sig=4.55% over_exit_sell=2.27% part_entry_med=0.345% p90=1.009% p99=4.246% fill_frac_entry_mean=0.9959 fill_frac_exit_mean=0.9957
+OVER628 FULL220 rate=10% capital_wan=10 slots=1 order_wan=10.00 over_sig=0.00% over_entry=0.00% over_amt20sig=0.00% over_exit_sell=0.00% part_entry_med=0.028% p90=0.081% p99=0.340% fill_frac_entry_mean=1.0000 fill_frac_exit_mean=1.0000
+OVER628 FULL220 rate=10% capital_wan=10 slots=8 order_wan=1.25 over_sig=0.00% over_entry=0.00% over_amt20sig=0.00% over_exit_sell=0.00% part_entry_med=0.003% p90=0.010% p99=0.042% fill_frac_entry_mean=1.0000 fill_frac_exit_mean=1.0000
+OVER628 FULL220 rate=10% capital_wan=100 slots=1 order_wan=100.00 over_sig=0.00% over_entry=0.45% over_amt20sig=1.36% over_exit_sell=0.45% part_entry_med=0.276% p90=0.807% p99=3.397% fill_frac_entry_mean=0.9980 fill_frac_exit_mean=0.9994
+OVER628 FULL220 rate=10% capital_wan=100 slots=8 order_wan=12.50 over_sig=0.00% over_entry=0.00% over_amt20sig=0.00% over_exit_sell=0.00% part_entry_med=0.034% p90=0.101% p99=0.425% fill_frac_entry_mean=1.0000 fill_frac_exit_mean=1.0000
+OVER628 FULL220 rate=10% capital_wan=1000 slots=1 order_wan=1000.00 over_sig=15.91% over_entry=7.27% over_amt20sig=36.36% over_exit_sell=15.00% part_entry_med=2.757% p90=8.069% p99=33.969% fill_frac_entry_mean=0.9727 fill_frac_exit_mean=0.9368
+OVER628 FULL220 rate=10% capital_wan=1000 slots=8 order_wan=125.00 over_sig=0.45% over_entry=0.45% over_amt20sig=2.27% over_exit_sell=0.45% part_entry_med=0.345% p90=1.009% p99=4.246% fill_frac_entry_mean=0.9975 fill_frac_exit_mean=0.9986
+IMPLIED_MAXCAP628 FULL220 rate=5% slots=1 base=entry p5=439.9 p10=619.7 p25=995.8 p50=1813.4 p75=3776.6 p90=8701.0 p95=12937.3 mean=3603.1 min=27.66 max=47780.0 zeros=0
+IMPLIED_MAXCAP628 FULL220 rate=5% slots=8 base=entry p5=3519.5 p10=4957.4 p25=7966.2 p50=14507.5 p75=30212.6 p90=69607.7 p95=103498.7 mean=28824.6 min=221.28 max=382240.3 zeros=0
+IMPLIED_MAXCAP628 FULL220 rate=10% slots=1 base=entry p5=879.9 p10=1239.4 p25=1991.6 p50=3626.9 p75=7553.1 p90=17401.9 p95=25874.7 mean=7206.1 min=55.32 max=95560.1 zeros=0
+IMPLIED_MAXCAP628 FULL220 rate=10% slots=8 base=entry p5=7039.0 p10=9914.9 p25=15932.5 p50=29014.9 p75=60425.1 p90=139215.5 p95=206997.4 mean=57649.1 min=442.56 max=764480.5 zeros=0
+DAYBATCH628 FULL220 rate=5% eq_daycap_wan p5=476.0 p10=552.0 p25=1094.6 p50=1811.4 p75=3466.2 p90=6456.2 p95=10696.2 mean=3310.9 min=27.66 max=34778.4 zeros=0 ge10w=100.00% ge100w=99.41% ge1000w=78.70% sum_daycap_wan p5=476.0 p10=632.1 p25=1194.7 p50=2116.0 p75=4280.5 p90=10294.1 p95=18202.7 mean=4690.4 min=27.66 max=53172.2 zeros=0 sum_ge100w=99.41% sum_ge1000w=81.66%
+DAYBATCH628 FULL220 rate=10% eq_daycap_wan p5=952.0 p10=1104.0 p25=2189.3 p50=3622.9 p75=6932.5 p90=12912.4 p95=21392.4 mean=6621.8 min=55.32 max=69556.8 zeros=0 ge10w=100.00% ge100w=99.41% ge1000w=93.49% sum_daycap_wan p5=952.0 p10=1264.3 p25=2389.3 p50=4231.9 p75=8560.9 p90=20588.2 p95=36405.4 mean=9380.8 min=55.32 max=106344.4 zeros=0 sum_ge100w=99.41% sum_ge1000w=93.49%
+SEG628 FULL220 2021-2023 n=86 gross_mean=+0.024746 net005_mean=+0.019746 amt_entry_med_wan=28507.7 amt_sig_med_wan=24137.4 over5_entry_100w1=1.16% over5_entry_1000w8=2.33% over5_entry_1000w1=32.56% over10_entry_1000w1=10.47%
+SEG628 FULL220 2024-2026 n=134 gross_mean=+0.006279 net005_mean=+0.001279 amt_entry_med_wan=44233.1 amt_sig_med_wan=32244.2 over5_entry_100w1=0.00% over5_entry_1000w8=0.00% over5_entry_1000w1=20.90% over10_entry_1000w1=5.22%
+SEG628 FULL220 2021 n=23 gross_mean=+0.023432 net005_mean=+0.018432 amt_entry_med_wan=24998.0 amt_sig_med_wan=15338.2 over5_entry_100w1=4.35% over5_entry_1000w8=8.70% over5_entry_1000w1=47.83% over10_entry_1000w1=30.43%
+SEG628 FULL220 2022 n=53 gross_mean=+0.022101 net005_mean=+0.017101 amt_entry_med_wan=36476.4 amt_sig_med_wan=27777.4 over5_entry_100w1=0.00% over5_entry_1000w8=0.00% over5_entry_1000w1=26.42% over10_entry_1000w1=3.77%
+SEG628 FULL220 2023 n=10 gross_mean=+0.041789 net005_mean=+0.036789 amt_entry_med_wan=36206.4 amt_sig_med_wan=24037.9 over5_entry_100w1=0.00% over5_entry_1000w8=0.00% over5_entry_1000w1=30.00% over10_entry_1000w1=0.00%
+SEG628 FULL220 2024 n=29 gross_mean=+0.011937 net005_mean=+0.006937 amt_entry_med_wan=17989.4 amt_sig_med_wan=17174.0 over5_entry_100w1=0.00% over5_entry_1000w8=0.00% over5_entry_1000w1=51.72% over10_entry_1000w1=17.24%
+SEG628 FULL220 2025 n=25 gross_mean=+0.007326 net005_mean=+0.002326 amt_entry_med_wan=40967.6 amt_sig_med_wan=27560.0 over5_entry_100w1=0.00% over5_entry_1000w8=0.00% over5_entry_1000w1=20.00% over10_entry_1000w1=4.00%
+SEG628 FULL220 2026 n=80 gross_mean=+0.003900 net005_mean=-0.001100 amt_entry_med_wan=66144.1 amt_sig_med_wan=52492.9 over5_entry_100w1=0.00% over5_entry_1000w8=0.00% over5_entry_1000w1=10.00% over10_entry_1000w1=1.25%
+COST628 FULL220 cost=0.0025 mean_net=+0.010998 median_net=+0.004526 win=0.5409
+COST628 FULL220 cost=0.0050 mean_net=+0.008498 median_net=+0.002026 win=0.5136
+COST628 FULL220 cost=0.0100 mean_net=+0.003498 median_net=-0.002974 win=0.4773
+BREAKEVEN628 FULL220 gross_mean=+0.013498 gross_median=+0.007026 extra_budget_over_0.5pct_to_zero_mean=+0.008498 total_cost_to_zero_mean=+0.013498 total_cost_to_zero_median=+0.007026 (arithmetic budget only, impact vs participation relation UNVERIFIED, no function fitted)
+PARTBUCKET628 FULL220 capital_wan=100 part_entry=(0%,1%] n=204 gross_mean=+0.015659 net005_mean=+0.010659 (ex-post full-day amount bucket, descriptive, not impact estimate)
+PARTBUCKET628 FULL220 capital_wan=100 part_entry=(1%,5%] n=15 gross_mean=-0.019237 net005_mean=-0.024237 (ex-post full-day amount bucket, descriptive, not impact estimate)
+PARTBUCKET628 FULL220 capital_wan=100 part_entry=(5%,10%] n=0 gross_mean=+nan net005_mean=+nan (ex-post full-day amount bucket, descriptive, not impact estimate)
+PARTBUCKET628 FULL220 capital_wan=100 part_entry=(10%,999%] n=1 gross_mean=+0.063761 net005_mean=+0.058761 (ex-post full-day amount bucket, descriptive, not impact estimate)
+PARTBUCKET628 FULL220 capital_wan=1000 part_entry=(0%,1%] n=40 gross_mean=+0.023822 net005_mean=+0.018822 (ex-post full-day amount bucket, descriptive, not impact estimate)
+PARTBUCKET628 FULL220 capital_wan=1000 part_entry=(1%,5%] n=124 gross_mean=+0.013448 net005_mean=+0.008448 (ex-post full-day amount bucket, descriptive, not impact estimate)
+PARTBUCKET628 FULL220 capital_wan=1000 part_entry=(5%,10%] n=40 gross_mean=+0.014348 net005_mean=+0.009348 (ex-post full-day amount bucket, descriptive, not impact estimate)
+PARTBUCKET628 FULL220 capital_wan=1000 part_entry=(10%,999%] n=16 gross_mean=-0.014050 net005_mean=-0.019050 (ex-post full-day amount bucket, descriptive, not impact estimate)
+
+-- GATE_OFF149 n=149 entry_days=110 entry 2021-01-15..2026-11-26 gross_mean=+0.017574 --
+AMT_WAN628 GATE_OFF149 amt_sig p5=5368.7 p10=7731.3 p25=16133.0 p50=28718.0 p75=66517.9 p90=136435.5 p95=195389.1 mean=61105.0 min=1196.98 max=840483.3 zeros=0
+AMT_WAN628 GATE_OFF149 amt_entry p5=7430.3 p10=12381.1 p25=17740.9 p50=36435.1 p75=82014.9 p90=161617.5 p95=217497.7 mean=68889.5 min=553.20 max=643227.2 zeros=0
+AMT_WAN628 GATE_OFF149 amt20_sig p5=2865.3 p10=3748.0 p25=7665.9 p50=18369.5 p75=42024.4 p90=112819.7 p95=167475.1 mean=45962.6 min=683.08 max=634583.9 zeros=0
+AMT_WAN628 GATE_OFF149 amt_exit p5=4128.2 p10=6872.5 p25=13260.4 p50=26826.7 p75=61983.9 p90=123610.9 p95=218625.5 mean=56186.0 min=877.47 max=642905.9 zeros=0
+AMT_RATIO628 GATE_OFF149 entry/sig med=1.180 p10=0.786 p90=2.048 exit/entry med=0.724
+PERDAY628 GATE_OFF149 days=110 mean=1.3545 med=1.0 p90=2.0 max=4 dist=1:81 2:22 3:4 4:3
+OVER628 GATE_OFF149 rate=5% capital_wan=10 slots=1 order_wan=10.00 over_sig=0.00% over_entry=0.00% over_amt20sig=0.00% over_exit_sell=0.00% part_entry_med=0.027% p90=0.081% p99=0.409% fill_frac_entry_mean=1.0000 fill_frac_exit_mean=1.0000
+OVER628 GATE_OFF149 rate=5% capital_wan=10 slots=8 order_wan=1.25 over_sig=0.00% over_entry=0.00% over_amt20sig=0.00% over_exit_sell=0.00% part_entry_med=0.003% p90=0.010% p99=0.051% fill_frac_entry_mean=1.0000 fill_frac_exit_mean=1.0000
+OVER628 GATE_OFF149 rate=5% capital_wan=100 slots=1 order_wan=100.00 over_sig=2.68% over_entry=0.67% over_amt20sig=2.68% over_exit_sell=0.67% part_entry_med=0.274% p90=0.808% p99=4.093% fill_frac_entry_mean=0.9951 fill_frac_exit_mean=0.9962
+OVER628 GATE_OFF149 rate=5% capital_wan=100 slots=8 order_wan=12.50 over_sig=0.00% over_entry=0.00% over_amt20sig=0.00% over_exit_sell=0.00% part_entry_med=0.034% p90=0.101% p99=0.512% fill_frac_entry_mean=1.0000 fill_frac_exit_mean=1.0000
+OVER628 GATE_OFF149 rate=5% capital_wan=1000 slots=1 order_wan=1000.00 over_sig=32.89% over_entry=28.86% over_amt20sig=53.02% over_exit_sell=39.60% part_entry_med=2.745% p90=8.077% p99=40.933% fill_frac_entry_mean=0.8915 fill_frac_exit_mean=0.8237
+OVER628 GATE_OFF149 rate=5% capital_wan=1000 slots=8 order_wan=125.00 over_sig=3.36% over_entry=1.34% over_amt20sig=4.03% over_exit_sell=2.68% part_entry_med=0.343% p90=1.010% p99=5.117% fill_frac_entry_mean=0.9940 fill_frac_exit_mean=0.9938
+OVER628 GATE_OFF149 rate=10% capital_wan=10 slots=1 order_wan=10.00 over_sig=0.00% over_entry=0.00% over_amt20sig=0.00% over_exit_sell=0.00% part_entry_med=0.027% p90=0.081% p99=0.409% fill_frac_entry_mean=1.0000 fill_frac_exit_mean=1.0000
+OVER628 GATE_OFF149 rate=10% capital_wan=10 slots=8 order_wan=1.25 over_sig=0.00% over_entry=0.00% over_amt20sig=0.00% over_exit_sell=0.00% part_entry_med=0.003% p90=0.010% p99=0.051% fill_frac_entry_mean=1.0000 fill_frac_exit_mean=1.0000
+OVER628 GATE_OFF149 rate=10% capital_wan=100 slots=1 order_wan=100.00 over_sig=0.00% over_entry=0.67% over_amt20sig=1.34% over_exit_sell=0.67% part_entry_med=0.274% p90=0.808% p99=4.093% fill_frac_entry_mean=0.9970 fill_frac_exit_mean=0.9992
+OVER628 GATE_OFF149 rate=10% capital_wan=100 slots=8 order_wan=12.50 over_sig=0.00% over_entry=0.00% over_amt20sig=0.00% over_exit_sell=0.00% part_entry_med=0.034% p90=0.101% p99=0.512% fill_frac_entry_mean=1.0000 fill_frac_exit_mean=1.0000
+OVER628 GATE_OFF149 rate=10% capital_wan=1000 slots=1 order_wan=1000.00 over_sig=16.78% over_entry=8.05% over_amt20sig=34.90% over_exit_sell=16.78% part_entry_med=2.745% p90=8.077% p99=40.933% fill_frac_entry_mean=0.9671 fill_frac_exit_mean=0.9278
+OVER628 GATE_OFF149 rate=10% capital_wan=1000 slots=8 order_wan=125.00 over_sig=0.67% over_entry=0.67% over_amt20sig=2.01% over_exit_sell=0.67% part_entry_med=0.343% p90=1.010% p99=5.117% fill_frac_entry_mean=0.9963 fill_frac_exit_mean=0.9980
+IMPLIED_MAXCAP628 GATE_OFF149 rate=5% slots=1 base=entry p5=371.5 p10=619.1 p25=887.0 p50=1821.8 p75=4100.7 p90=8080.9 p95=10874.9 mean=3444.5 min=27.66 max=32161.4 zeros=0
+IMPLIED_MAXCAP628 GATE_OFF149 rate=5% slots=8 base=entry p5=2972.1 p10=4952.4 p25=7096.4 p50=14574.1 p75=32806.0 p90=64647.0 p95=86999.1 mean=27555.8 min=221.28 max=257290.9 zeros=0
+IMPLIED_MAXCAP628 GATE_OFF149 rate=10% slots=1 base=entry p5=743.0 p10=1238.1 p25=1774.1 p50=3643.5 p75=8201.5 p90=16161.8 p95=21749.8 mean=6889.0 min=55.32 max=64322.7 zeros=0
+IMPLIED_MAXCAP628 GATE_OFF149 rate=10% slots=8 base=entry p5=5944.3 p10=9904.8 p25=14192.7 p50=29148.1 p75=65611.9 p90=129294.0 p95=173998.2 mean=55111.6 min=442.56 max=514581.8 zeros=0
+DAYBATCH628 GATE_OFF149 rate=5% eq_daycap_wan p5=491.9 p10=552.2 p25=1067.7 p50=1837.3 p75=3911.2 p90=6442.9 p95=10405.2 mean=3419.6 min=27.66 max=34778.4 zeros=0 ge10w=100.00% ge100w=99.09% ge1000w=75.45% sum_daycap_wan p5=491.9 p10=632.5 p25=1232.0 p50=2122.0 p75=5255.3 p90=10252.5 p95=17258.2 mean=4665.7 min=27.66 max=36507.7 zeros=0 sum_ge100w=99.09% sum_ge1000w=80.00%
+DAYBATCH628 GATE_OFF149 rate=10% eq_daycap_wan p5=983.8 p10=1104.3 p25=2135.4 p50=3674.6 p75=7822.3 p90=12885.7 p95=20810.3 mean=6839.3 min=55.32 max=69556.8 zeros=0 ge10w=100.00% ge100w=99.09% ge1000w=93.64% sum_daycap_wan p5=983.8 p10=1265.0 p25=2464.1 p50=4244.0 p75=10510.6 p90=20505.0 p95=34516.4 mean=9331.4 min=55.32 max=73015.4 zeros=0 sum_ge100w=99.09% sum_ge1000w=93.64%
+SEG628 GATE_OFF149 2021-2023 n=58 gross_mean=+0.027731 net005_mean=+0.022731 amt_entry_med_wan=27871.3 amt_sig_med_wan=22160.0 over5_entry_100w1=1.72% over5_entry_1000w8=3.45% over5_entry_1000w1=36.21% over10_entry_1000w1=12.07%
+SEG628 GATE_OFF149 2024-2026 n=91 gross_mean=+0.011101 net005_mean=+0.006101 amt_entry_med_wan=40967.6 amt_sig_med_wan=32190.5 over5_entry_100w1=0.00% over5_entry_1000w8=0.00% over5_entry_1000w1=24.18% over10_entry_1000w1=5.49%
+SEG628 GATE_OFF149 2021 n=16 gross_mean=+0.029296 net005_mean=+0.024296 amt_entry_med_wan=20890.8 amt_sig_med_wan=14942.3 over5_entry_100w1=6.25% over5_entry_1000w8=12.50% over5_entry_1000w1=50.00% over10_entry_1000w1=31.25%
+SEG628 GATE_OFF149 2022 n=37 gross_mean=+0.022913 net005_mean=+0.017913 amt_entry_med_wan=37016.4 amt_sig_med_wan=29113.4 over5_entry_100w1=0.00% over5_entry_1000w8=0.00% over5_entry_1000w1=29.73% over10_entry_1000w1=5.41%
+SEG628 GATE_OFF149 2023 n=5 gross_mean=+0.058374 net005_mean=+0.053374 amt_entry_med_wan=24568.2 amt_sig_med_wan=20804.2 over5_entry_100w1=0.00% over5_entry_1000w8=0.00% over5_entry_1000w1=40.00% over10_entry_1000w1=0.00%
+SEG628 GATE_OFF149 2024 n=20 gross_mean=+0.023713 net005_mean=+0.018713 amt_entry_med_wan=17477.5 amt_sig_med_wan=18439.1 over5_entry_100w1=0.00% over5_entry_1000w8=0.00% over5_entry_1000w1=55.00% over10_entry_1000w1=15.00%
+SEG628 GATE_OFF149 2025 n=14 gross_mean=+0.015942 net005_mean=+0.010942 amt_entry_med_wan=41696.4 amt_sig_med_wan=25976.0 over5_entry_100w1=0.00% over5_entry_1000w8=0.00% over5_entry_1000w1=28.57% over10_entry_1000w1=7.14%
+SEG628 GATE_OFF149 2026 n=57 gross_mean=+0.005486 net005_mean=+0.000486 amt_entry_med_wan=62563.3 amt_sig_med_wan=51854.8 over5_entry_100w1=0.00% over5_entry_1000w8=0.00% over5_entry_1000w1=12.28% over10_entry_1000w1=1.75%
+COST628 GATE_OFF149 cost=0.0025 mean_net=+0.015074 median_net=+0.014988 win=0.6309
+COST628 GATE_OFF149 cost=0.0050 mean_net=+0.012574 median_net=+0.012488 win=0.5973
+COST628 GATE_OFF149 cost=0.0100 mean_net=+0.007574 median_net=+0.007488 win=0.5570
+BREAKEVEN628 GATE_OFF149 gross_mean=+0.017574 gross_median=+0.017488 extra_budget_over_0.5pct_to_zero_mean=+0.012574 total_cost_to_zero_mean=+0.017574 total_cost_to_zero_median=+0.017488 (arithmetic budget only, impact vs participation relation UNVERIFIED, no function fitted)
+PARTBUCKET628 GATE_OFF149 capital_wan=100 part_entry=(0%,1%] n=137 gross_mean=+0.020041 net005_mean=+0.015041 (ex-post full-day amount bucket, descriptive, not impact estimate)
+PARTBUCKET628 GATE_OFF149 capital_wan=100 part_entry=(1%,5%] n=11 gross_mean=-0.017348 net005_mean=-0.022348 (ex-post full-day amount bucket, descriptive, not impact estimate)
+PARTBUCKET628 GATE_OFF149 capital_wan=100 part_entry=(5%,10%] n=0 gross_mean=+nan net005_mean=+nan (ex-post full-day amount bucket, descriptive, not impact estimate)
+PARTBUCKET628 GATE_OFF149 capital_wan=100 part_entry=(10%,999%] n=1 gross_mean=+0.063761 net005_mean=+0.058761 (ex-post full-day amount bucket, descriptive, not impact estimate)
+PARTBUCKET628 GATE_OFF149 capital_wan=1000 part_entry=(0%,1%] n=30 gross_mean=+0.029715 net005_mean=+0.024715 (ex-post full-day amount bucket, descriptive, not impact estimate)
+PARTBUCKET628 GATE_OFF149 capital_wan=1000 part_entry=(1%,5%] n=76 gross_mean=+0.014420 net005_mean=+0.009420 (ex-post full-day amount bucket, descriptive, not impact estimate)
+PARTBUCKET628 GATE_OFF149 capital_wan=1000 part_entry=(5%,10%] n=31 gross_mean=+0.024460 net005_mean=+0.019460 (ex-post full-day amount bucket, descriptive, not impact estimate)
+PARTBUCKET628 GATE_OFF149 capital_wan=1000 part_entry=(10%,999%] n=12 gross_mean=-0.010589 net005_mean=-0.015589 (ex-post full-day amount bucket, descriptive, not impact estimate)
+WEEKLY628 FULL220 n=220 n_weeks=113 weekly_mean=+0.008751 weekly_t=+1.8168 net005_mean=+0.008498 net005_median=+0.002026 p10=-0.066470 p90=+0.075464 win=0.5136
+WEEKLY628 GATE_OFF149 n=149 n_weeks=71 weekly_mean=+0.013291 weekly_t=+2.4986 net005_mean=+0.012574 net005_median=+0.012488 p10=-0.065922 p90=+0.079682 win=0.5973
+WEEKLY628 GATE_ON71 n=71 n_weeks=44 weekly_mean=+0.000786 weekly_t=+0.0881 net005_mean=-0.000056 net005_median=-0.011593 p10=-0.067703 p90=+0.071190 win=0.3380
+TRIALS628 1 frozen W4 rule (618/576 construction, FULL220 + GATE_OFF149 descriptive subsets); capacity grid 2 rates x 3 capitals x 2 slots x 4 amount bases + same-day batch, all reported, 0 params selected, 0 filters derived, no impact function.
+NOTE628 amount estimated Cf*V*100 UNVERIFIED; open-auction amount unknown so entry-day participation understates auction participation (capacity overstated); caps are assumed participation limits not impact estimates; fill_frac is mechanical cap arithmetic assuming capped remainder unfilled, price impact/slippage within cap UNVERIFIED; hold t->t+1 so capital recycles ~next day but signals sparse (entry days above), idle-cash drag not in capacity numbers; sealed-LD deferral approx. Paper only, no orders, no candidate.
+DONE628
