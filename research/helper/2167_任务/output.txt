@@ -1,0 +1,26 @@
+FUNNEL ledgers=4 events=8 downgrade_records=12 trials=0
+LEDGER 62 version=48-v2150 rows=3 downgrade=G1,G2,G4,G5 terminals=['filled_downgraded', 'unfilled', 'pre_fail']
+LEDGER W4 version=2145-v1 rows=2 downgrade=G2,G4,G5 terminals=['filled_downgraded', 'pre_fail']
+LEDGER formal version=probe-v0 rows=2 downgrade=G1,G2,G5 terminals=['pre_fail', 'not_issued']
+LEDGER panic version=probe-v0 rows=1 downgrade=G2,G5 terminals=['zero_downgraded']
+PASS baseline_reconcile_clean []
+PASS total_8_partition {'filled_downgraded': 2, 'unfilled': 1, 'pre_fail': 3, 'not_issued': 1, 'zero_downgraded': 1}
+PASS issued6_pre3_attempts3
+PASS attempts3_filled_downgraded2_unfilled1_verified0
+PASS downgrade_by_gap_2_4_2_4
+PASS downgrade_by_leg_4_3_3_2
+PASS marks_consistent_per_ledger
+PASS main_denom_0_record_only_8 main_denom=0 record_only=8
+PASS no_stop_trigger cum_main=0<min_milestone=30
+PASS signal_unique_8
+PASS versions_R1
+PASS neg_mark_missing_ledger_header D1 ledger W4 downgrade ('G2', 'G5')!=('G2', 'G4', 'G5');D1 row S2167-W4-1 downgrade ('G2', 'G4', 'G5')!=ledger ('G2', 'G5');D1 row S2167-W4-2 downgrade ('G2', 'G4', 'G5')!=ledger ('G2', 'G5');D1 downgrade records 11 unique 11 !=12
+PASS neg_mark_missing_single_row D1 row S2167-62-1 downgrade ('G2', 'G4', 'G5')!=ledger ('G1', 'G2', 'G4', 'G5')
+PASS neg_denom_counts_downgraded_filled D2 downgraded/non-verified counted in main denom: ['S2167-62-1', 'S2167-W4-1']
+PASS neg_duplicate_entry_cross_ledger R1 row version mismatch S2167-62-1;R2 duplicate signal_id S2167-62-1 in 62 and W4;R2 row leg 62 != ledger W4 (S2167-62-1);R3 leg W4 rows 3!=2;R4 total rows 9!=8;D1 row S2167-62-1 downgrade ('G1', 'G2', 'G4', 'G5')!=ledger ('G2', 'G4', 'G5')
+PASS neg_duplicate_entry_same_ledger R2 duplicate signal_id S2167-P-1 in panic and panic;R3 leg panic rows 2!=1;R4 total rows 9!=8
+PASS neg_missing_row R3 leg formal rows 1!=2;R4 total rows 7!=8
+PASS neg_version_mismatch R1 version mismatch W4: 2145-vX!=2145-v1
+PASS neg_record_only_off D3 non-record_only row under downgrade
+SUMMARY checks=19 pass=19 fail=0
+CONCLUSION downgrade+B four-ledger entry consistent, main_denom=0 record-only no stop trigger, reconciler catches mark-missing/denom-miscount/duplicate; formal_pass=0, no pass claim.
