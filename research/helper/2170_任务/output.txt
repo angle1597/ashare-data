@@ -1,0 +1,33 @@
+SEQ S1 > S2 > S3 > S4 > S5 > S6 > S7 > S8 > GATE_RECONCILER_PASS > S9
+PASS gate_position_unique S8后S9前唯一门位
+PASS nine_steps_preserved 不删不换序2168九步
+SCENARIO 全就绪(假设) triggers=[] path=S1 > S2 > S3 > S4 > S5 > S6 > S7 > S8 > GATE:PASS > S9 outcome=S9_REACHED main_denom=沿2166主判单计issued6/attempts3(构造)
+SCENARIO 组合B降级 triggers=['G1', 'G2', 'G4', 'G5'] path=S1 > S2 > S3 > S4 > S5 > S6 > S7 > S8 > GATE:PASS > S9 outcome=S9_REACHED main_denom=0只记录(2167)
+SCENARIO isST事前失败 triggers=['G1'] path=S1 > S2 > S3 > S4 > S5 > S6 > S7 > S8 > GATE:PASS > S9 outcome=S9_REACHED main_denom=填充分母排除事前失败行;具体数未核实
+PASS scenario_ready_unique_path 
+PASS scenario_downgrade_unique_path 
+PASS scenario_isST_unique_path 
+PASS downgrade_pass_but_denom0 对账PASS≠计主判,降级分母0只记录
+PASS paths_distinct_by_trigger_label 
+PASS R4_isolated_captured 
+PASS inject_R0_MISSING_INPUT errors=['R0_MISSING_INPUT']
+SCENARIO fault_R0_MISSING_INPUT triggers=['R0_MISSING_INPUT'] path=S1 > S2 > S3 > S4 > S5 > S6 > S7 > S8 > GATE:FAIL:R0_MISSING_INPUT > ROLLBACK->S6 > SOURCE_FIXED_RERUN > S6 > S7 > S8 > GATE:PASS > S9 outcome=S9_REACHED main_denom=n/a
+PASS rollback_R0_MISSING_INPUT ->S6重跑后PASS
+PASS inject_R1_VERSION_MISMATCH errors=['R1_VERSION_MISMATCH']
+SCENARIO fault_R1_VERSION_MISMATCH triggers=['R1_VERSION_MISMATCH'] path=S1 > S2 > S3 > S4 > S5 > S6 > S7 > S8 > GATE:FAIL:R1_VERSION_MISMATCH > ROLLBACK->S6 > SOURCE_FIXED_RERUN > S6 > S7 > S8 > GATE:PASS > S9 outcome=S9_REACHED main_denom=n/a
+PASS rollback_R1_VERSION_MISMATCH ->S6重跑后PASS
+PASS inject_R2_DUPLICATE_SIGNAL errors=['R2_DUPLICATE_SIGNAL']
+SCENARIO fault_R2_DUPLICATE_SIGNAL triggers=['R2_DUPLICATE_SIGNAL'] path=S1 > S2 > S3 > S4 > S5 > S6 > S7 > S8 > GATE:FAIL:R2_DUPLICATE_SIGNAL > ROLLBACK->S6 > SOURCE_FIXED_RERUN > S6 > S7 > S8 > GATE:PASS > S9 outcome=S9_REACHED main_denom=n/a
+PASS rollback_R2_DUPLICATE_SIGNAL ->S6重跑后PASS
+PASS inject_R3_LEG_COUNT_MISMATCH errors=['R3_LEG_COUNT_MISMATCH', 'R4_TOTAL_MISMATCH']
+SCENARIO fault_R3_LEG_COUNT_MISMATCH triggers=['R3_LEG_COUNT_MISMATCH'] path=S1 > S2 > S3 > S4 > S5 > S6 > S7 > S8 > GATE:FAIL:R3_LEG_COUNT_MISMATCH,R4_TOTAL_MISMATCH > ROLLBACK->S6 > SOURCE_FIXED_RERUN > S6 > S7 > S8 > GATE:PASS > S9 outcome=S9_REACHED main_denom=n/a
+PASS rollback_R3_LEG_COUNT_MISMATCH ->S6重跑后PASS
+PASS R3_isolated_rollback_S7 errors=['R3_LEG_COUNT_MISMATCH']
+SCENARIO fault_R3_isolated triggers=['R3'] path=S1 > S2 > S3 > S4 > S5 > S6 > S7 > S8 > GATE:FAIL:R3_LEG_COUNT_MISMATCH > ROLLBACK->S7 > SOURCE_FIXED_RERUN > S7 > S8 > GATE:PASS > S9 outcome=S9_REACHED main_denom=n/a
+PASS rollback_R3_isolated_path 
+SCENARIO unfixable path=GATE:FAIL > ROLLBACK->S6 > GATE:FAIL > STOP_RECORD_ONLY_NO_DENOMINATOR
+PASS second_fail_stops_no_s9 二次FAIL停/无分母/不入S9
+PASS rollback_map_complete_unique 
+PASS s9_never_before_pass 
+FUNNEL steps=9 gate=1 scenarios=3 fault_injections=5 rollback_targets=['S6', 'S7']
+SUMMARY checks=21 pass=21 fail=0
