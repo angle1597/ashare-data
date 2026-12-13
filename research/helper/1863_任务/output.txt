@@ -1,0 +1,46 @@
+== REPO INVENTORY (local clone, git ls-files) ==
+clone HEAD: 34181d974ad7b2e0f81a2c3fefb6117c53272da4 2026-12-11 03:41:35 +0800 add research cache data  tracked files: 618
+ ls-files grep -i bk: ['research/all/bk.py', 'research/all/bk_members.py', 'research/all/bkflow.py', 'research/all/bkflow_bt.py', 'research/all/bkflow_hist.py', 'research/all/bkflow_quad.py', 'research/all/push_bk.py', 'research/data/cache_bk_members.pkl', 'research/data/cache_bkflow_hist.pkl']
+ ls-files grep -i board: ['research/crawl_draft/board.py']
+ ls-files grep -i industry: []
+ ls-files grep -i sector: ['research/18w/sector/analyze.py', 'research/18w/sector/prep.py', 'research/18w/sector/report.md', 'research/18w/sector/tails.py', 'research/all/r18w_sector/analyze.py', 'research/all/r18w_sector/prep.py', 'research/all/r18w_sector/report.md', 'research/all/r18w_sector/tails.py', 'research/all/r18w_sector/tails.txt']
+ research/data/: ['research/data/README.md', 'research/data/cache_bk_members.pkl', 'research/data/cache_bkflow_hist.pkl', 'research/data/cache_cyq5.npz', 'research/data/cache_events5.pkl', 'research/data/cache_fin_bs.parquet', 'research/data/cache_float.pkl', 'research/data/cache_full5.npz.part00', 'research/data/cache_full5.npz.part01', 'research/data/cache_full5.npz.part02', 'research/data/cache_full5.npz.part03', 'research/data/cache_full5.npz.part04', 'research/data/cache_gdhs_res.pkl', 'research/data/cache_inst_res.pkl', 'research/data/cache_pre_top.pkl.part00', 'research/data/cache_pre_top.pkl.part01', 'research/data/r18w_dragon_sentiment.npz']
+
+== BK MEMBERS == boards=48 rows=2843 unique_codes=2838 covered_main=2261/3446=0.6561
+ bk codes not in universe: 577 Counter({'300': 460, '900': 52, '200': 37, '600': 13, '000': 12, '601': 2, '002': 1})
+ bkflow_hist: boards=48 same_names=True rows/board=2500 dates 2016-08-16..2026-12-10 member_lists=NO (board aggregates only)
+
+== CANDIDATE POOL (1851 funnel) == stock-days=5766 labeled=2335=0.4050 unlabeled=3431=0.5950
+ unique stocks=813 labeled=342 unlabeled=471
+
+== VINTAGE (meta.csv IPO dates; meta name = current name, not PIT) ==
+ main labeled  : n=2261 with_ipo=2231 ipo_med=2003 ipo_max_date=2015-06-29 ipo>=2016=0.0000 prefix={'600': 808, '601': 135, '603': 107, '000': 468, '001': 3, '002': 740}
+ main unlabeled: n=1185 with_ipo=1166 ipo_med=2018 ipo_max_date=2026-11-03 ipo>=2016=0.9297 prefix={'600': 44, '601': 97, '603': 518, '605': 113, '000': 18, '001': 120, '002': 233, '003': 42}
+ cand labeled  : n=342 with_ipo=342 ipo_med=2003 ipo_max_date=2015-06-29 ipo>=2016=0.0000 prefix={'600': 113, '601': 3, '603': 33, '000': 73, '002': 120}
+ cand unlabeled: n=471 with_ipo=471 ipo_med=2018 ipo_max_date=2025-12-30 ipo>=2016=0.9469 prefix={'600': 3, '601': 4, '603': 218, '605': 68, '001': 50, '002': 101, '003': 27}
+
+== NAME RULES validation on labeled (current meta names) ==
+ main labeled: n=2261 fired=481=0.2127 agree=360/481=0.7484
+   top mismatches (pred->true): [(('电器行业', '发电设备'), 9), (('化工行业', '农药化肥'), 6), (('电子器件', '电子信息'), 6), (('生物制药', '商业百货'), 5), (('电器行业', '家电行业'), 5), (('公路桥梁', '建筑建材'), 4), (('有色金属', '化工行业'), 4), (('酿酒行业', '酒店旅游'), 3)]
+ cand labeled: n=342 fired=59=0.1725 agree=43/59=0.7288
+   top mismatches (pred->true): [(('生物制药', '钢铁行业'), 1), (('传媒娱乐', '交通运输'), 1), (('电子器件', '开发区'), 1), (('化工行业', '综合行业'), 1), (('机械行业', '电子器件'), 1), (('电子器件', '食品行业'), 1), (('电器行业', '机械行业'), 1), (('生物制药', '其它行业'), 1)]
+
+== NAME RULES completion on unlabeled candidates ==
+ unique unlabeled stocks hit=67/471=0.1423
+ unlabeled stock-days hit=474/3431=0.1382
+ candidate coverage after name rules: stock-days 0.4872 (2809/5766), unique 0.5031
+ hit board distribution: [('生物制药', 9), ('电子器件', 9), ('家具行业', 8), ('食品行业', 7), ('电子信息', 7), ('电器行业', 7), ('机械行业', 5), ('汽车制造', 2), ('传媒娱乐', 2), ('交通运输', 2), ('供水供气', 2), ('建筑建材', 1), ('环保行业', 1), ('石油行业', 1), ('化工行业', 1), ('纺织行业', 1), ('电力行业', 1), ('印刷包装', 1)]
+ sample hits: [('sh600939', '重庆建工', '建筑建材'), ('sh601279', '英利汽车', '汽车制造'), ('sh601595', '上海电影', '传媒娱乐'), ('sh603057', '紫燕食品', '食品行业'), ('sh603079', '圣达生物', '生物制药'), ('sh603138', '海量数据', '电子信息'), ('sh603177', '德创环保', '环保行业'), ('sh603180', '金牌家居', '家具行业'), ('sh603216', '梦天家居', '家具行业'), ('sh603221', '爱丽家居', '家具行业'), ('sh603232', '格尔软件', '电子信息'), ('sh603286', '日盈电子', '电子器件'), ('sh603303', '得邦照明', '电器行业'), ('sh603320', '迪贝电气', '电器行业'), ('sh603326', '我乐家居', '家具行业')]
+ still unlabeled unique=404 sample: [('sh600936', '北投科技'), ('sh601068', '中铝国际'), ('sh601086', '国芳集团'), ('sh603013', '亚普股份'), ('sh603016', '新宏泰'), ('sh603028', '赛福天'), ('sh603032', '德新科技'), ('sh603033', '三维股份'), ('sh603036', '如通股份'), ('sh603037', '凯众股份'), ('sh603038', '华立股份'), ('sh603041', '美思德'), ('sh603042', '华脉科技'), ('sh603045', '福达合金'), ('sh603048', '浙江黎明')]
+  miss name contains 科技: 58/404
+  miss name contains 股份: 109/404
+  miss name contains 新材: 19/404
+  miss name contains 集团: 11/404
+  miss name contains 控股: 3/404
+  miss name contains 实业: 1/404
+  miss name contains 发展: 1/404
+  miss name contains 智能: 9/404
+  miss name contains 材料: 1/404
+  miss name contains 工业: 2/404
+
+TRIALS1863 audit only: 1 funnel reconstruction + 1 strict rule set; no parameter search, no backtest, no passing verdict.
