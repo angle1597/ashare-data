@@ -2255,8 +2255,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1739. DAILY_2026-12-13增量1730-1734校验。交付 research/helper/1739_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 16:37 增量1730-1734校验5/5(checks16 fails0),新增过线宣称0,DAILY未并入记缺口,非22:00终版(1739_task)。
 
 ### GQ节（自续写 2026-12-13 16:37，1735 dw正比/1736三层出现/1737预热后454来自17日/1738首日联动，续写1740–1744；不扫阈值、不挑月份）
-1740. dw权重倍数构成：1735 dw为k=8组6倍的十组dw/贡献构成，只描述。交付 research/helper/1740_task/（report.md+run.py+output.txt，按P2固定表）
-1741. sz002789 pre1215层多出6次构成：1736多出6次gate开日的日期/串构成，只描述。交付 research/helper/1741_task/（report.md+run.py+output.txt，按P2固定表）
-1742. 预热后17个贡献日构成：1737空仓gate开17日的gate/候选/逐年构成，只描述。交付 research/helper/1742_task/（report.md+run.py+output.txt，按P2固定表）
-1743. 首日记录待冻结分支核对：1738 A/B分支逐项首日执行核对表，只记录待12-14前冻结。交付 research/helper/1743_task/（report.md+run.py+output.txt，按P2固定表）
-1744. DAILY_2026-12-13增量1735-1739校验。交付 research/helper/1744_task/（report.md+run.py+output.txt，按P2固定表）
+1740. dw权重倍数构成：1735 dw为k=8组6倍的十组dw/贡献构成，只描述。交付 research/helper/1740_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 16:43 dw倍数(相对最小正dw)恰为9-k:k=3为+6倍/k=5为+4/k=8为+1/k=9为0/k=30为-21,贡献还乘月-等权log故k=30占净基准差-52.05%、k=9贡献恰0、正贡献仅2026-10五组+166.54%抵消率57.10%,只描述不报过线(1740_task)。
+1741. sz002789 pre1215层多出6次构成：1736多出6次gate开日的日期/串构成，只描述。交付 research/helper/1741_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 16:43 多出6次:2024年3次(04-02/03/08)夹在gate关首串内为pre混合串L=4前3位(seq631缺席切串),2025年3次独立成纯gate开串L=2/L=1且其后无gate关出现,只描述不报过线(1741_task)。
+1742. 预热后17个贡献日构成：1737空仓gate开17日的gate/候选/逐年构成，只描述。交付 research/helper/1742_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 16:43 17日=15个无候选全30日(450,99.12%,mask_prev恒0)+2个有候选2种子日(4,cand_n=7),共8串多日串3条占79.30%、2024-02-23~03-04七日串210占46.26%,只描述不报过线(1742_task)。
+1743. 首日记录待冻结分支核对：1738 A/B分支逐项首日执行核对表，只记录待12-14前冻结。交付 research/helper/1743_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 16:43 九项逐项列A/B原文、A/B首日条件式执行动作、冻结前状态与冻结勾选确认点,checks122/122,只记录待12-14前冻结不替裁定(1743_task)。
+1744. DAILY_2026-12-13增量1735-1739校验。交付 research/helper/1744_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 16:43 增量1735-1739校验5/5(checks16 fails0),新增过线宣称0,DAILY未并入记缺口,非22:00终版(1744_task)。
+
+### GR节（自续写 2026-12-13 16:43，1740 dw倍数9-k/1741混合串切串/1742八串构成/1743勾选确认点，续写1745–1749；不扫阈值、不挑月份）
+1745. k=30组负dw构成：1740 k=30组dw-0.066667为-21倍、占净基准差-52.05%的组/月构成，只描述。交付 research/helper/1745_task/（report.md+run.py+output.txt，按P2固定表）
+1746. sz002789 seq631缺席切串构成：1741 seq631的04-01缺席切开pre串idx0/idx1的相邻构成，只描述。交付 research/helper/1746_task/（report.md+run.py+output.txt，按P2固定表）
+1747. 17日8串构成：1742多日串3条占79.30%与单日串5条的逐串/逐年构成，只描述。交付 research/helper/1747_task/（report.md+run.py+output.txt，按P2固定表）
+1748. 首日冻结勾选确认点汇总：1743九项冻结勾选确认点逐项汇总表，只记录待12-14前冻结。交付 research/helper/1748_task/（report.md+run.py+output.txt，按P2固定表）
+1749. DAILY_2026-12-13增量1740-1744校验。交付 research/helper/1749_task/（report.md+run.py+output.txt，按P2固定表）
