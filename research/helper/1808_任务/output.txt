@@ -1,0 +1,26 @@
+PASS diff_fields_9 signal_price,price_source,substitute_used,substitute_kind,dev_auction_signal_pct,prev_close,limit_price,recorder_signal_price,status/missing_reason/upstream_ref
+PASS invariant_8_listed 1798称14项相同全表未核实,只列1803坐实8项
+PASS missing_auction 
+PASS missing_first_min 
+PASS formula_buy_constructed 构造价10->10.02=+0.2%非真实
+PASS formula_sell_sign 卖反号,有利记负(1790 R2)
+SCEN S1官方未到源竞价/首分钟通 field_diff=9/9 validA/B=1/1 slippage=可算 verdict_diff=无
+SCEN S2官方到源 field_diff=0/9 validA/B=1/1 slippage=可算 verdict_diff=无
+SCEN S3竞价源不通 field_diff=8/9 validA/B=0/0 slippage=不可算 verdict_diff=无
+SCEN S4首分钟源不通 field_diff=9/9 validA/B=0/0 slippage=不可算 verdict_diff=无
+SCEN S5除权日官方未到源 field_diff=9/9 validA/B=1/1 slippage=可算 verdict_diff=无
+PASS five_scenarios_verdict_identical 1803主判判定异=0
+PASS S2_converges_zero 
+PASS source_down_both_missing 
+PASS death_strict_gt =0.15不降级,>0.15才降级(1790 R3)
+PASS gate_day1_not_met 首日腿数远<30只记录不判定
+PASS gate_boundary 
+PASS median_constructed 构造中位演练非真实判定
+TIMELINE 盘前: 冻结勾选状态留痕(A/B未勾选则missing纪律);signal系按已冻口径填或空;定记录路径/填写人(U4未核实)
+TIMELINE 09:25: auction_price+source时间戳;不通记missing_auction不编价(U1未核实)
+TIMELINE 09:31: first_min_price+first_min_source时间戳;不通记missing_first_min(U2未核实)
+TIMELINE 收盘后: 建齐当日腿含封死/停牌入缺失分母;notes entry_close/exit_close/morning_proxy;跑summary只看门槛状态
+TIMELINE 判定: 满30腿且买卖各>=10且缺失率<=30%前只记录;首日不判定不报过线
+PASS timeline_5_steps 
+PASS no_real_legs_claimed 真实0腿,本演练构造场景5,未核实:U1/U2源可达,官方preclose时点,limit_price公式,缺失率分子口径
+checks 15/15 fails=0
