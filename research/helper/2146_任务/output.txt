@@ -1,0 +1,46 @@
+== 字段计数与交集 ==
+F2129=31 F2135=16 MERGED=48
+SHARED=4 MONTH_ONLY=28 TRADE_ONLY=16
+CHECK count_2129_eq_31: PASS 
+CHECK count_2135_eq_16: PASS 
+CHECK count_merged_eq_48: PASS 31+16+row_kind
+CHECK no_duplicate_field_names: PASS 
+CHECK intersection_31_16_empty: PASS 2129∩2135=[]
+CHECK row_kind_not_in_either_source: PASS 
+
+== row_kind分区互斥完备 ==
+CHECK partition_pairwise_disjoint: PASS 
+CHECK partition_union_complete: PASS 4+28+16=48
+CHECK partition_counts_4_28_16: PASS 
+CHECK every_field_exactly_one_partition: PASS 
+CHECK legal_kinds_exactly_two: PASS 
+
+== 正测试:合法构造表 ==
+CHECK valid_table_passes: PASS rows=4 errs=[]
+CHECK valid_table_both_kinds_present: PASS 
+CHECK empty_table_passes_vacuously: PASS 空表结构合法,样本0不等于格式错
+
+== 负测试:每类须被捕获 ==
+CHECK neg_missing_field: PASS expect~MISSING_FIELD:counted got=['row0:MISSING_FIELD:counted', 'row0:DEC2026_COUNTED_NOT_0']
+CHECK neg_extra_field: PASS expect~EXTRA_FIELD:extra_col got=['row0:EXTRA_FIELD:extra_col']
+CHECK neg_renamed_field: PASS expect~MISSING_FIELD:nav got=['row2:MISSING_FIELD:nav', 'row2:EXTRA_FIELD:nav2']
+CHECK neg_bad_row_kind: PASS expect~BAD_ROW_KIND got=["row0:BAD_ROW_KIND:'DAILY'"]
+CHECK neg_row_kind_none: PASS expect~BAD_ROW_KIND got=['row0:BAD_ROW_KIND:None']
+CHECK neg_cross_fill_month_gets_breaker: PASS expect~CROSS_FILL:MONTH_CHECK:trigger_k3 got=['row0:CROSS_FILL:MONTH_CHECK:trigger_k3=1']
+CHECK neg_cross_fill_trade_gets_weight: PASS expect~CROSS_FILL:TRADE_EXIT:w_half got=['row2:CROSS_FILL:TRADE_EXIT:w_half=0.5']
+CHECK neg_cross_fill_trade_gets_counted: PASS expect~COUNTED_ON_TRADE_ROW got=['row2:CROSS_FILL:TRADE_EXIT:counted=1', 'row2:COUNTED_ON_TRADE_ROW']
+CHECK neg_duplicate_month_key: PASS expect~DUPLICATE_KEY got=["row4:DUPLICATE_KEY:('MONTH_CHECK', '2026-12', '62')"]
+CHECK neg_duplicate_trade_seq: PASS expect~DUPLICATE_KEY got=["row4:DUPLICATE_KEY:('TRADE_EXIT', 1)"]
+CHECK neg_action_not_record_only: PASS expect~ACTION_NOT_RECORD_ONLY got=["row2:ACTION_NOT_RECORD_ONLY:'STOP_LEG'"]
+CHECK neg_breaker_wrong_leg: PASS expect~BREAKER_LEG_NOT_62 got=["row2:BREAKER_LEG_NOT_62:'W4'"]
+CHECK neg_shared_leg_null: PASS expect~SHARED_NULL:leg got=['row0:SHARED_NULL:leg']
+CHECK neg_dec2026_counted1: PASS expect~DEC2026_COUNTED_NOT_0 got=['row0:DEC2026_COUNTED_NOT_0']
+CHECK neg_pending_carries_weight: PASS expect~PENDING_CARRIES_NUMERIC got=['row1:PENDING_CARRIES_NUMERIC']
+CHECK neg_row_not_dict: PASS expect~NOT_A_DICT got=['row4:NOT_A_DICT']
+
+== 唯一影子账本格式判定 ==
+VERDICT 可作唯一影子账本格式(条件式):结构层完备互斥且校验器可机检拦截串行/缺多字段;条件=每次入账前必跑本校验器,且先冻结leg枚举(PANIC码未核实)/data_status枚举/逐字段类型与必填性,否则只能抓结构错、抓不了语义错
+CHECK verdict_conditional_yes: PASS 
+
+CHECKS 31/31 PASS
+CONCLUSION 48字段合并表独立校验:计数48/交集空/分区4+28+16互斥完备/负测试16类全捕获;可作唯一影子账本格式(条件式,见VERDICT);只干跑,不报过线。
