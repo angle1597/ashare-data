@@ -1,0 +1,68 @@
+MODE local-dry-run no-network record-only
+NOTE external reachability not tested in this run -> unverified for all six sources
+
+CSV /home/hatch/workspace/data-3y/ashare_mainboard_daily_20231212_20261211.csv.gz exists=True size=87988796
+CSV_HEADER ['date', 'code', 'symbol', 'open', 'high', 'low', 'close', 'volume', 'amount', 'prev_close', 'isST', 'turnover', 'source']
+CSV_HAS_NAME_FIELD False
+CSV_HAS_OFFICIAL_PRECLOSE_FIELD False
+CSV_TOTAL_ROWS 2313238
+CSV_LAST_NONBLANK isST=2026-12-08
+CSV_LAST_NONBLANK amount=2026-12-08
+CSV_LAST_NONBLANK turnover=2026-12-08
+CSV_LAST_NONBLANK prev_close=2026-12-11
+CSV_DATE 2026-12-08 n=3192 blank: isST=0/3192 amount=1/3192 turnover=1/3192 prev_close=0/3192
+CSV_DATE 2026-12-09 n=3192 blank: isST=3192/3192 amount=3192/3192 turnover=3192/3192 prev_close=0/3192
+CSV_DATE 2026-12-10 n=3192 blank: isST=3192/3192 amount=3192/3192 turnover=3192/3192 prev_close=0/3192
+CSV_DATE 2026-12-11 n=3191 blank: isST=3191/3191 amount=3191/3191 turnover=3191/3191 prev_close=0/3191
+
+NPZ /home/hatch/workspace/18w-work/data/cache_full5_v2.npz exists=True size=83061558
+NPZ_KEYS ['O', 'C', 'H', 'L', 'V', 'days', 'syms']
+NPZ_DAYS first=2020-09-28 last=2026-12-08
+
+NPZ /home/hatch/workspace/18w-work/bs_aligned_v2.npz exists=True size=28960007
+NPZ_KEYS ['isST', 'amt', 'close_bs', 'days', 'syms']
+NPZ_DAYS first=2020-09-28 last=2026-12-08
+
+NPZ /home/hatch/workspace/18w-work/turn_aligned_v2.npz exists=True size=16213104
+NPZ_KEYS ['turn', 'days', 'syms']
+NPZ_DAYS first=2020-09-28 last=2026-12-08
+
+SCRIPT_FIELD_EVIDENCE (grep only, scripts not executed, no network)
+SCRIPT isST workspace/ashare-data/fetch_bs.py exists=True size=3601 pattern_hits=1 first=FIELDS = "date,code,open,high,low,close,preclose,volume,amount,turn,tradestatus,isST,pctChg"
+SCRIPT isST workspace/data-3y/collect_3y.py exists=True size=8123 pattern_hits=2 first=amt, isst, turn = bs["amt"], bs["isST"], tn["turn"]
+SCRIPT amount workspace/ashare-data/fetch_bs.py exists=True size=3601 pattern_hits=1 first=FIELDS = "date,code,open,high,low,close,preclose,volume,amount,turn,tradestatus,isST,pctChg"
+SCRIPT amount workspace/data-3y/collect_3y.py exists=True size=8123 pattern_hits=1 first="volume", "amount", "prev_close", "isST", "turnover", "source"])
+SCRIPT amount workspace/helper-02-auction/collect_auction_0930.py exists=True size=4506 pattern_hits=2 first="成交额": "amount_at_snapshot", "最新价": "last_at_snapshot",
+SCRIPT official_preclose workspace/ashare-data/fetch_bs.py exists=True size=3601 pattern_hits=1 first=FIELDS = "date,code,open,high,low,close,preclose,volume,amount,turn,tradestatus,isST,pctChg"
+SCRIPT official_preclose workspace/helper-02-auction/collect_auction_0930.py exists=True size=4506 pattern_hits=1 first=preclose=df["昨收"].astype(float),
+SCRIPT official_preclose workspace/data-3y/collect_3y.py exists=True size=8123 pattern_hits=4 first=w.writerow(["date", "symbol", "open", "high", "low", "close", "volume_shares", "prev_close"])
+SCRIPT name workspace/ashare-data/fetch_bs.py exists=True size=3601 pattern_hits=2 first=rows, _, _ = q(bs.query_stock_basic())
+SCRIPT name workspace/helper-02-auction/collect_auction_0930.py exists=True size=4506 pattern_hits=1 first="code6": "code", "名称": "name", "成交量": "volume_at_snapshot",
+SCRIPT name workspace/ashare-data/crawl/zt.py exists=True size=2665 pattern_hits=1 first=RENAME = dict(c="code", n="name", m="market", p="price", zdp="pct_chg", amount="amount", ltsz="float_mv", tshare="total_
+SCRIPT name workspace/ashare-data/crawl/ann.py exists=True size=4135 pattern_hits=2 first=rows.append(dict(art_code=a["art_code"], code=code, name=c.get("short_name"), title=a.get("title"),
+SCRIPT auction workspace/ashare-data/crawl/auction.py exists=True size=4213 pattern_hits=2 first=t = c.trades.opening_match_history(code, day.strftime("%Y%m%d"))
+SCRIPT auction workspace/helper-02-auction/collect_auction_0930.py exists=True size=4506 pattern_hits=5 first=Source: Sina full-market spot (akshare stock_zh_a_spot_sina) -- Eastmoney push2
+SCRIPT auction workspace/ashare-data/crawl/hf_backfill.py exists=True size=4139 pattern_hits=4 first=抽主板（含退市）每日 09:30 bar（=竞价；沪市精确，深市混入 9:30 首笔连续竞价 → auc_exact=False）和 5 分钟线。
+SCRIPT first_minute workspace/ashare-data/crawl/hf_backfill.py exists=True size=4139 pattern_hits=3 first="""历史回填：HuggingFace 数据集 vessel888/china-a-share-1min-ohlcv（Apache-2.0，2010-01-04 ~ 2026-08-06/07）
+SCRIPT first_minute workspace/helper-02-auction/collect_auction_0930.py exists=True size=4506 pattern_hits=0 first=NONE
+LOCAL_ARTIFACT workspace/ashare-data/daily_bs.parquet exists=False
+LOCAL_ARTIFACT workspace/ashare-data/meta.csv exists=False
+LOCAL_ARTIFACT workspace/ashare-data/out exists=False
+
+LOCAL_AUCTION_MINUTE_ARTIFACTS
+ARTIFACT /home/hatch/workspace/helper-02-auction/results/auction_2026-12-11_test.json exists=True
+ARTIFACT_JSON {'date': '2026-12-11', 'test_mode': True, 'snapshot_time': '13:29:15', 'rows_main_board': 3191, 'unverified': ['auction_unmatched_volume', 'turnover_at_0930']}
+ARTIFACT /home/hatch/workspace/helper-02-auction/results/auction_2026-12-11_test.parquet exists=True size=174087
+PARQUET_READABLE False (ModuleNotFoundError: no pyarrow/fastparquet) -> parquet columns unverified in this run
+ARTIFACT_DIR workspace/.crawl-tmp/run/auction/data exists=True entries=0
+LOCAL_HF_AUC_M5_PARQUET count=0 []
+
+SIX_SOURCE_RECORD (local coverage + script evidence; external reachability unverified)
+SOURCE isST | local: csv last_nonblank=2026-12-08, blank 12-09~11 all rows (see CSV_DATE) | script: fetch_bs.py FIELDS has isST; collect_3y sina segment leaves blank | gap: 12-09~11 + 12-14 values absent locally | script_pattern_hits=3 | reachability=unverified-no-network
+SOURCE amount | local: csv last_nonblank=2026-12-08, blank 12-09~11 all rows | script: fetch_bs.py FIELDS has amount; helper-02 spot has amount_at_snapshot (snapshot, not daily amount) | gap: 12-09~11 daily amount absent locally | script_pattern_hits=4 | reachability=unverified-no-network
+SOURCE official_preclose | local: csv has no preclose field; prev_close last_nonblank=2026-12-11 (derived prior close per 1658/manifest) | script: fetch_bs.py FIELDS has preclose; helper-02 labels sina 昨收 as preclose (official nature unverified) | gap: no local official-preclose series; 12-14 value absent | script_pattern_hits=6 | reachability=unverified-no-network
+SOURCE name | local: csv has no name field; no local meta.csv (see LOCAL_ARTIFACT) | script: fetch_bs meta name / helper-02 名称->name / zt.py pool name / ann.py short_name (partial universes) | gap: no local full-universe name table | script_pattern_hits=6 | reachability=unverified-no-network
+SOURCE auction | local: helper-02 test parquet 2026-12-11 test_mode snapshot 13:29 (not 09:25); .crawl-tmp auction data dir entries printed above; hf auc parquet count printed above | script: crawl/auction.py TDX auc_price; helper-02 sina 今开; hf_backfill 09:30 bar (hist. to 2026-08 per docstring, unverified here) | gap: no local 12-14 09:25 snapshot (future); source reachability unverified (no network) | script_pattern_hits=11 | reachability=unverified-no-network
+SOURCE first_minute | local: no local first-minute artifact found above | script: hf_backfill 1min source + 5min resample; no explicit 09:31/first_min extraction token in checked scripts | gap: 09:31 first-minute price has no local data and no explicit extraction script; unverified | script_pattern_hits=3 | reachability=unverified-no-network
+
+DONE record-only, no network, no strategy judgment, no candidate list
