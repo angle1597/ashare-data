@@ -1,0 +1,18 @@
+ROW seq=1 ret=-0.05 nav=0.950000 consec_loss=1 dd=-0.050000 trig=k3=0,k4=0,k5=0,k6=0,dd10=0,dd15=0,dd20=0 action=RECORD_ONLY
+ROW seq=2 ret=-0.04 nav=0.912000 consec_loss=2 dd=-0.088000 trig=k3=0,k4=0,k5=0,k6=0,dd10=0,dd15=0,dd20=0 action=RECORD_ONLY
+ROW seq=3 ret=-0.06 nav=0.857280 consec_loss=3 dd=-0.142720 trig=k3=1,k4=0,k5=0,k6=0,dd10=1,dd15=0,dd20=0 action=RECORD_ONLY
+ROW seq=4 ret=-0.03 nav=0.831562 consec_loss=4 dd=-0.168438 trig=k3=1,k4=1,k5=0,k6=0,dd10=1,dd15=1,dd20=0 action=RECORD_ONLY
+ROW seq=5 ret=0.08 nav=0.898087 consec_loss=0 dd=-0.101913 trig=k3=0,k4=0,k5=0,k6=0,dd10=1,dd15=0,dd20=0 action=RECORD_ONLY
+ROW seq=6 ret=-0.12 nav=0.790316 consec_loss=1 dd=-0.209684 trig=k3=0,k4=0,k5=0,k6=0,dd10=1,dd15=1,dd20=1 action=RECORD_ONLY
+ROW seq=7 ret=0.02 nav=0.806122 consec_loss=0 dd=-0.193878 trig=k3=0,k4=0,k5=0,k6=0,dd10=1,dd15=1,dd20=0 action=RECORD_ONLY
+FIELDS n=16 trade_seq,exit_date,net_ret,nav,peak_nav,consec_loss,dd_from_peak,trigger_k3,trigger_k4,trigger_k5,trigger_k6,trigger_dd10,trigger_dd15,trigger_dd20,first_trigger_any,action
+FIRST_TRIGGER seq=3
+CHECK fields16 PASS
+CHECK lines7 PASS
+CHECK first_trigger_3 PASS
+CHECK k4_at_4 PASS
+CHECK dd10_at_3 PASS
+CHECK action_record_only PASS
+CHECK no_auto_change PASS
+SUMMARY checks=7 pass=7 fail=0
+VERDICT melt_shadow_ledger_prereg fields=16 lines=7 record_only never_auto_change_position review_at_paper_milestones dry_run_only no_pass_claim
