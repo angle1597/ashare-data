@@ -1,0 +1,38 @@
+MATRIX ordered_first_hit: 1 S8守恒破STOP_BOOKING > 2 二次FAIL STOP_REFUSE_DENOM > 3 无PASS STOP_REFUSE_DENOM_NO_PASS > 4 PASS+denomNone STOP_REFUSE_DENOM > 5 GAP+denom>0 STOP_INCONSISTENT > 6 身份无效STOP_RECORD_ROW(行级) > 7 首FAIL NOT_STOP_ROLLBACK_RETRY > 8 GAP+denom0 NOT_STOP_RECORD_ONLY > 9 无GAP+denom>0 NOT_STOP_PAPER_MAIN > 10 无GAP+denom0 NOT_STOP_EMPTY_RECORD; blind=+UNVERIFIED_VALUE正交标注不翻转停/不停
+SCEN A全就绪假设(2178) args=(False, 'PASS', False, 2, 'OK', True) -> 不停 NOT_STOP_PAPER_MAIN+UNVERIFIED_VALUE
+PASS scen_A全就绪假设(2178)
+SCEN B组合B降级G1G2G4G5(2178) args=(False, 'PASS', True, 0, 'OK', True) -> 不停 NOT_STOP_RECORD_ONLY+UNVERIFIED_VALUE
+PASS scen_B组合B降级G1G2G4G5(2178)
+SCEN C对账器FAIL(2178原情形=2176首FAIL) args=(False, 'FIRST_FAIL', False, None, 'OK', True) -> 不停 NOT_STOP_ROLLBACK_RETRY+UNVERIFIED_VALUE
+PASS scen_C对账器FAIL(2178原情形=2176首FAIL)
+SCEN 盲区WHATEVER/FORMAL未核实(2174) args=(False, 'PASS', False, 0, 'OK', True) -> 不停 NOT_STOP_EMPTY_RECORD+UNVERIFIED_VALUE
+PASS scen_盲区WHATEVER/FORMAL未核实(2174)
+SCEN 二次FAIL(2176) args=(False, 'SECOND_FAIL', False, None, 'OK', True) -> 停 STOP_REFUSE_DENOM+UNVERIFIED_VALUE
+PASS scen_二次FAIL(2176)
+EXTRA s8_priority_stop -> 停 STOP_BOOKING+UNVERIFIED_VALUE
+PASS s8_priority_stop
+EXTRA gap_positive_inconsistent -> 停 STOP_INCONSISTENT+UNVERIFIED_VALUE
+PASS gap_positive_inconsistent
+EXTRA pass_denom_none_stop -> 停 STOP_REFUSE_DENOM
+PASS pass_denom_none_stop
+EXTRA no_pass_stop -> 停 STOP_REFUSE_DENOM_NO_PASS
+PASS no_pass_stop
+EXTRA missing_terminal_row_stop -> 停 STOP_RECORD_ROW:MISSING
+PASS missing_terminal_row_stop
+EXTRA leg_mismatch_row_stop -> 停 STOP_RECORD_ROW:LEG_MISMATCH+UNVERIFIED_VALUE
+PASS leg_mismatch_row_stop
+EXTRA extra_field_row_stop -> 停 STOP_RECORD_ROW:EXTRA+UNVERIFIED_VALUE
+PASS extra_field_row_stop
+EXTRA blind_alone_not_stop_no_main_denom -> 不停 NOT_STOP_RECORD_ONLY+UNVERIFIED_VALUE
+PASS blind_alone_not_stop_no_main_denom
+enumerated=384 code_counts={'NOT_STOP_EMPTY_RECORD': 2, 'NOT_STOP_PAPER_MAIN': 2, 'NOT_STOP_RECORD_ONLY': 2, 'NOT_STOP_ROLLBACK_RETRY': 12, 'STOP_BOOKING': 192, 'STOP_INCONSISTENT': 8, 'STOP_RECORD_ROW:EXTRA': 18, 'STOP_RECORD_ROW:LEG_MISMATCH': 18, 'STOP_RECORD_ROW:MISSING': 18, 'STOP_REFUSE_DENOM': 64, 'STOP_REFUSE_DENOM_NO_PASS': 48}
+stop=366 not_stop=18
+PASS enum_384_all_single_code
+PASS blind_never_flips_stop_or_code 盲区只加UNVERIFIED标注,不验合法性不归一化不进判停分母
+PASS second_fail_always_stop
+PASS s8_always_stop_booking
+PASS first_fail_no_higher_trigger_not_terminal_stop
+PASS not_stop_implies_pass_or_first_fail_and_identity_ok_and_no_s8
+PASS paper_main_implies_pass_no_gap_denom_pos
+NOTE 停记!=策略判停: cum未达30/43/97/385不判停不偷看(2178),不触发停记; GO仅纸面记录/计数资格非下单
+SUMMARY checks=20 pass=20 fail=0
