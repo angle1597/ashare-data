@@ -1,0 +1,363 @@
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446 window=2021-01-04..2026-11-30 ndays=1431
+DEF1847 62 frozen (1765/1844 verbatim): signal t-1 mask r20 pct>0.6 & amt20 pct<=0.2 & off60 pct<=0.2 within elig, EW gate above[t-1], shuffled-first (rng(k,t)) at t close, sealed luS -> pend substitute first non-sealed, Hd=10 close sell defer limit-down/suspension, flat cost at exit (1+r-cost). Arm price3: elig requires RAW>=3. Arm nofloor: elig requires RAW finite only (price floor dropped); percentile ranks recomputed within nofloor elig (universe expansion consequence). All other filters identical: main, ~ISST point-in-time, hist>=120, bad60==0, amt_raw>0.
+FUNNEL price3 elig_days_med=2865 mask_days_med=4 gate_days=817/1430 cand_days=736 cand_pool_total=5766
+DEF1872 existing perturbation arms only, no new params: force_any/force_low3/force_st/force_susp (1862 triggers), stop8/stop12 (1854: close breach ent<t<plan_ex, sell t+1 defer dnS/not-traded), earn_filter (1846: mask & ~loss, loss=PIT pubDate netProfit<0), pretend_sealed/skip_sealed (1844: buy shuffled-first even if luS / sealed-first no buy no pend). Baseline=62 price3. Resync: trades matched in order by identical (sym,ent,ex); divergence episode=maximal stretch of unmatched trades between matched trades; duration_trading_days = next matched ent - first unmatched ent (min of both arms); no later matched trade => censored, lower bound e0-first_unmatched_ent. Permanent resync = matched trade after last unmatched (suffix identical thereafter). Paths cash-independent: same at all costs, main trace 0.5%.
+EARN cands_days_base=736 cands_days_filter=687 pool_base=5766 pool_filter=3591
+CELL 62_baseline_flat0.0025 med=2.9899 p10=1.4304 p90=5.1810 min=0.6517 max=6.9778 below1=0.0667 ge2=0.7667 mdd_med=-0.4010 mdd_worst=-0.5651 seg21_23=1.5472 seg24_26=1.8977 yrs=2021=1.0029 2022=1.0882 2023=1.2926 2024=1.2603 2025=1.3702 2026=0.9836 wk_t0_med=2.079 wk_tEW_med=1.361 wk_tEW_p10=0.274 eqw_term=1.3631 nweeks=302
+FUNNELRUN baseline cost=0.0025 trades_med=98 trades_pooled=2940
+CELL 62_baseline_flat0.005 med=2.3442 p10=1.1194 p90=4.0664 min=0.5091 max=5.4812 below1=0.1000 ge2=0.5667 mdd_med=-0.4215 mdd_worst=-0.6058 seg21_23=1.3698 seg24_26=1.6807 yrs=2021=0.9682 2022=1.0379 2023=1.2426 2024=1.2143 2025=1.3006 2026=0.9520 wk_t0_med=1.795 wk_tEW_med=1.006 wk_tEW_p10=-0.120 eqw_term=1.3631 nweeks=302
+FUNNELRUN baseline cost=0.005 trades_med=98 trades_pooled=2940
+CELL 62_baseline_flat0.01 med=1.4380 p10=0.6843 p90=2.5003 min=0.3102 max=3.3760 below1=0.2333 ge2=0.2333 mdd_med=-0.4675 mdd_worst=-0.7252 seg21_23=1.0726 seg24_26=1.3170 yrs=2021=0.9023 2022=0.9438 2023=1.1479 2024=1.1269 2025=1.1716 2026=0.8915 wk_t0_med=1.157 wk_tEW_med=0.343 wk_tEW_p10=-0.961 eqw_term=1.3631 nweeks=302
+FUNNELRUN baseline cost=0.01 trades_med=98 trades_pooled=2940
+CELL 62_force_any_flat0.0025 med=2.6763 p10=1.2063 p90=4.7617 min=0.6517 max=5.5940 below1=0.0667 ge2=0.7000 mdd_med=-0.3951 mdd_worst=-0.5651 seg21_23=1.5472 seg24_26=1.6346 yrs=2021=1.0029 2022=1.0882 2023=1.2926 2024=1.2687 2025=1.2264 2026=0.9836 wk_t0_med=1.996 wk_tEW_med=1.144 wk_tEW_p10=-0.648 eqw_term=1.3631 nweeks=302
+FUNNELRUN force_any cost=0.0025 trades_med=98 trades_pooled=2953
+CELL 62_force_any_flat0.005 med=2.0955 p10=0.9437 p90=3.7367 min=0.5091 max=4.3810 below1=0.1333 ge2=0.5333 mdd_med=-0.4207 mdd_worst=-0.6058 seg21_23=1.3698 seg24_26=1.4454 yrs=2021=0.9682 2022=1.0379 2023=1.2426 2024=1.2224 2025=1.1641 2026=0.9520 wk_t0_med=1.675 wk_tEW_med=0.776 wk_tEW_p10=-1.042 eqw_term=1.3631 nweeks=302
+FUNNELRUN force_any cost=0.005 trades_med=98 trades_pooled=2953
+CELL 62_force_any_flat0.01 med=1.2823 p10=0.5764 p90=2.2969 min=0.3102 max=2.6822 below1=0.3000 ge2=0.2333 mdd_med=-0.4698 mdd_worst=-0.7252 seg21_23=1.0726 seg24_26=1.1276 yrs=2021=0.9023 2022=0.9438 2023=1.1479 2024=1.1346 2025=1.0483 2026=0.8915 wk_t0_med=0.990 wk_tEW_med=0.069 wk_tEW_p10=-1.729 eqw_term=1.3631 nweeks=302
+FUNNELRUN force_any cost=0.01 trades_med=98 trades_pooled=2953
+CELL 62_force_low3_flat0.0025 med=2.6763 p10=1.2063 p90=4.7617 min=0.6517 max=5.5940 below1=0.0667 ge2=0.7000 mdd_med=-0.3951 mdd_worst=-0.5651 seg21_23=1.5472 seg24_26=1.6346 yrs=2021=1.0029 2022=1.0882 2023=1.2926 2024=1.2687 2025=1.2264 2026=0.9836 wk_t0_med=1.996 wk_tEW_med=1.144 wk_tEW_p10=-0.648 eqw_term=1.3631 nweeks=302
+FUNNELRUN force_low3 cost=0.0025 trades_med=98 trades_pooled=2953
+CELL 62_force_low3_flat0.005 med=2.0955 p10=0.9437 p90=3.7367 min=0.5091 max=4.3810 below1=0.1333 ge2=0.5333 mdd_med=-0.4207 mdd_worst=-0.6058 seg21_23=1.3698 seg24_26=1.4454 yrs=2021=0.9682 2022=1.0379 2023=1.2426 2024=1.2224 2025=1.1641 2026=0.9520 wk_t0_med=1.675 wk_tEW_med=0.776 wk_tEW_p10=-1.042 eqw_term=1.3631 nweeks=302
+FUNNELRUN force_low3 cost=0.005 trades_med=98 trades_pooled=2953
+CELL 62_force_low3_flat0.01 med=1.2823 p10=0.5764 p90=2.2969 min=0.3102 max=2.6822 below1=0.3000 ge2=0.2333 mdd_med=-0.4698 mdd_worst=-0.7252 seg21_23=1.0726 seg24_26=1.1276 yrs=2021=0.9023 2022=0.9438 2023=1.1479 2024=1.1346 2025=1.0483 2026=0.8915 wk_t0_med=0.990 wk_tEW_med=0.069 wk_tEW_p10=-1.729 eqw_term=1.3631 nweeks=302
+FUNNELRUN force_low3 cost=0.01 trades_med=98 trades_pooled=2953
+CELL 62_force_st_flat0.0025 med=2.7232 p10=1.1982 p90=4.7246 min=0.6517 max=5.3718 below1=0.1000 ge2=0.7667 mdd_med=-0.3992 mdd_worst=-0.5651 seg21_23=1.5472 seg24_26=1.7172 yrs=2021=1.0029 2022=1.0882 2023=1.2926 2024=1.2603 2025=1.2768 2026=0.9836 wk_t0_med=2.027 wk_tEW_med=1.276 wk_tEW_p10=-0.662 eqw_term=1.3631 nweeks=302
+FUNNELRUN force_st cost=0.0025 trades_med=98 trades_pooled=2950
+CELL 62_force_st_flat0.005 med=2.1323 p10=0.9373 p90=3.7076 min=0.5091 max=4.2160 below1=0.1333 ge2=0.5333 mdd_med=-0.4215 mdd_worst=-0.6058 seg21_23=1.3698 seg24_26=1.5184 yrs=2021=0.9682 2022=1.0379 2023=1.2426 2024=1.2143 2025=1.2118 2026=0.9520 wk_t0_med=1.760 wk_tEW_med=0.939 wk_tEW_p10=-1.053 eqw_term=1.3631 nweeks=302
+FUNNELRUN force_st cost=0.005 trades_med=98 trades_pooled=2950
+CELL 62_force_st_flat0.01 med=1.3050 p10=0.5725 p90=2.2790 min=0.3102 max=2.5922 below1=0.2667 ge2=0.2333 mdd_med=-0.4675 mdd_worst=-0.7252 seg21_23=1.0726 seg24_26=1.1862 yrs=2021=0.9023 2022=0.9438 2023=1.1479 2024=1.1269 2025=1.0912 2026=0.8915 wk_t0_med=1.064 wk_tEW_med=0.175 wk_tEW_p10=-1.737 eqw_term=1.3631 nweeks=302
+FUNNELRUN force_st cost=0.01 trades_med=98 trades_pooled=2950
+CELL 62_force_susp_flat0.0025 med=2.6662 p10=1.2063 p90=4.7617 min=0.6517 max=5.4223 below1=0.0667 ge2=0.7000 mdd_med=-0.3951 mdd_worst=-0.5651 seg21_23=1.5472 seg24_26=1.6317 yrs=2021=1.0029 2022=1.0882 2023=1.2926 2024=1.2603 2025=1.2264 2026=0.9836 wk_t0_med=1.979 wk_tEW_med=1.112 wk_tEW_p10=-0.648 eqw_term=1.3631 nweeks=302
+FUNNELRUN force_susp cost=0.0025 trades_med=98 trades_pooled=2953
+CELL 62_force_susp_flat0.005 med=2.0849 p10=0.9437 p90=3.7367 min=0.5091 max=4.2462 below1=0.1333 ge2=0.5333 mdd_med=-0.4207 mdd_worst=-0.6058 seg21_23=1.3698 seg24_26=1.4428 yrs=2021=0.9682 2022=1.0379 2023=1.2426 2024=1.2143 2025=1.1641 2026=0.9520 wk_t0_med=1.654 wk_tEW_med=0.759 wk_tEW_p10=-1.042 eqw_term=1.3631 nweeks=302
+FUNNELRUN force_susp cost=0.005 trades_med=98 trades_pooled=2953
+CELL 62_force_susp_flat0.01 med=1.2725 p10=0.5764 p90=2.2969 min=0.3102 max=2.5991 below1=0.3000 ge2=0.2333 mdd_med=-0.4698 mdd_worst=-0.7252 seg21_23=1.0726 seg24_26=1.1271 yrs=2021=0.9023 2022=0.9438 2023=1.1479 2024=1.1269 2025=1.0483 2026=0.8915 wk_t0_med=0.964 wk_tEW_med=0.033 wk_tEW_p10=-1.729 eqw_term=1.3631 nweeks=302
+FUNNELRUN force_susp cost=0.01 trades_med=98 trades_pooled=2953
+CELL 62_stop8_flat0.0025 med=2.3667 p10=0.9753 p90=5.1547 min=0.4618 max=7.8938 below1=0.1333 ge2=0.6667 mdd_med=-0.3915 mdd_worst=-0.7097 seg21_23=1.4325 seg24_26=1.8440 yrs=2021=0.9652 2022=1.0734 2023=1.2926 2024=1.3169 2025=1.3459 2026=0.9289 wk_t0_med=1.971 wk_tEW_med=1.237 wk_tEW_p10=-0.478 eqw_term=1.3631 nweeks=302
+FUNNELRUN stop8 cost=0.0025 trades_med=100 trades_pooled=2992
+CELL 62_stop8_flat0.005 med=1.8504 p10=0.7571 p90=4.0258 min=0.3587 max=6.1704 below1=0.1667 ge2=0.4667 mdd_med=-0.4191 mdd_worst=-0.7504 seg21_23=1.2664 seg24_26=1.6304 yrs=2021=0.9294 2022=1.0236 2023=1.2426 2024=1.2690 2025=1.2746 2026=0.8990 wk_t0_med=1.707 wk_tEW_med=0.884 wk_tEW_p10=-0.880 eqw_term=1.3631 nweeks=302
+FUNNELRUN stop8 cost=0.005 trades_med=100 trades_pooled=2992
+CELL 62_stop8_flat0.01 med=1.1299 p10=0.4580 p90=2.4510 min=0.2160 max=3.7632 below1=0.4000 ge2=0.2667 mdd_med=-0.4828 mdd_worst=-0.8157 seg21_23=0.9889 seg24_26=1.2735 yrs=2021=0.8616 2022=0.9305 2023=1.1479 2024=1.1781 2025=1.1426 2026=0.8418 wk_t0_med=1.061 wk_tEW_med=0.165 wk_tEW_p10=-1.613 eqw_term=1.3631 nweeks=302
+FUNNELRUN stop8 cost=0.01 trades_med=100 trades_pooled=2992
+CELL 62_stop12_flat0.0025 med=2.7862 p10=1.2814 p90=4.9959 min=0.5819 max=6.9401 below1=0.0667 ge2=0.6667 mdd_med=-0.3965 mdd_worst=-0.5936 seg21_23=1.4995 seg24_26=1.7436 yrs=2021=1.0029 2022=1.0947 2023=1.2926 2024=1.2523 2025=1.2945 2026=0.9886 wk_t0_med=2.071 wk_tEW_med=1.355 wk_tEW_p10=0.089 eqw_term=1.3631 nweeks=302
+FUNNELRUN stop12 cost=0.0025 trades_med=98 trades_pooled=2943
+CELL 62_stop12_flat0.005 med=2.1844 p10=1.0025 p90=3.9207 min=0.4544 max=5.4508 below1=0.1000 ge2=0.6000 mdd_med=-0.4194 mdd_worst=-0.6475 seg21_23=1.3275 seg24_26=1.5438 yrs=2021=0.9682 2022=1.0441 2023=1.2426 2024=1.2066 2025=1.2289 2026=0.9569 wk_t0_med=1.798 wk_tEW_med=0.982 wk_tEW_p10=-0.310 eqw_term=1.3631 nweeks=302
+FUNNELRUN stop12 cost=0.005 trades_med=98 trades_pooled=2943
+CELL 62_stop12_flat0.01 med=1.3403 p10=0.6125 p90=2.4103 min=0.2766 max=3.3563 below1=0.3333 ge2=0.1667 mdd_med=-0.4785 mdd_worst=-0.7523 seg21_23=1.0394 seg24_26=1.2092 yrs=2021=0.9023 2022=0.9494 2023=1.1479 2024=1.1197 2025=1.1071 2026=0.8962 wk_t0_med=1.130 wk_tEW_med=0.254 wk_tEW_p10=-1.121 eqw_term=1.3631 nweeks=302
+FUNNELRUN stop12 cost=0.01 trades_med=98 trades_pooled=2943
+CELL 62_earn_filter_flat0.0025 med=3.6287 p10=2.2613 p90=7.6512 min=1.8792 max=30.7989 below1=0.0000 ge2=0.9333 mdd_med=-0.3063 mdd_worst=-0.4841 seg21_23=2.1098 seg24_26=1.8569 yrs=2021=1.1409 2022=1.3132 2023=1.3820 2024=1.1120 2025=1.4345 2026=1.0356 wk_t0_med=2.370 wk_tEW_med=1.640 wk_tEW_p10=0.916 eqw_term=1.3631 nweeks=302
+FUNNELRUN earn_filter cost=0.0025 trades_med=93 trades_pooled=2787
+CELL 62_earn_filter_flat0.005 med=2.8828 p10=1.7945 p90=6.0877 min=1.4905 max=24.5882 below1=0.0000 ge2=0.8667 mdd_med=-0.3232 mdd_worst=-0.5026 seg21_23=1.8835 seg24_26=1.6530 yrs=2021=1.1019 2022=1.2593 2023=1.3321 2024=1.0712 2025=1.3655 2026=1.0050 wk_t0_med=2.131 wk_tEW_med=1.243 wk_tEW_p10=0.484 eqw_term=1.3631 nweeks=302
+FUNNELRUN earn_filter cost=0.005 trades_med=93 trades_pooled=2787
+CELL 62_earn_filter_flat0.01 med=1.8163 p10=1.1282 p90=3.8474 min=0.9361 max=15.6456 below1=0.0667 ge2=0.4333 mdd_med=-0.3691 mdd_worst=-0.5434 seg21_23=1.4998 seg24_26=1.3086 yrs=2021=1.0275 2022=1.1576 2023=1.2371 2024=0.9938 2025=1.2368 2026=0.9462 wk_t0_med=1.432 wk_tEW_med=0.558 wk_tEW_p10=-0.407 eqw_term=1.3631 nweeks=302
+FUNNELRUN earn_filter cost=0.01 trades_med=93 trades_pooled=2787
+CELL 62_pretend_sealed_flat0.0025 med=2.2956 p10=1.3384 p90=4.6674 min=0.6092 max=6.1163 below1=0.0667 ge2=0.6667 mdd_med=-0.4176 mdd_worst=-0.6384 seg21_23=1.4089 seg24_26=1.8357 yrs=2021=1.0029 2022=1.0189 2023=1.2926 2024=1.2179 2025=1.3702 2026=0.9786 wk_t0_med=1.945 wk_tEW_med=1.129 wk_tEW_p10=0.208 eqw_term=1.3631 nweeks=302
+FUNNELRUN pretend_sealed cost=0.0025 trades_med=98 trades_pooled=2940
+CELL 62_pretend_sealed_flat0.005 med=1.7985 p10=1.0472 p90=3.6624 min=0.4758 max=4.8032 below1=0.1000 ge2=0.4333 mdd_med=-0.4407 mdd_worst=-0.6689 seg21_23=1.2470 seg24_26=1.6257 yrs=2021=0.9682 2022=0.9716 2023=1.2426 2024=1.1734 2025=1.3006 2026=0.9471 wk_t0_med=1.598 wk_tEW_med=0.801 wk_tEW_p10=-0.235 eqw_term=1.3631 nweeks=302
+FUNNELRUN pretend_sealed cost=0.005 trades_med=98 trades_pooled=2940
+CELL 62_pretend_sealed_flat0.01 med=1.1019 p10=0.6399 p90=2.2509 min=0.2897 max=2.9569 below1=0.3333 ge2=0.1667 mdd_med=-0.4913 mdd_worst=-0.7528 seg21_23=0.9760 seg24_26=1.2738 yrs=2021=0.9023 2022=0.8832 2023=1.1479 2024=1.0890 2025=1.1716 2026=0.8869 wk_t0_med=0.957 wk_tEW_med=-0.038 wk_tEW_p10=-1.079 eqw_term=1.3631 nweeks=302
+FUNNELRUN pretend_sealed cost=0.01 trades_med=98 trades_pooled=2940
+CELL 62_skip_sealed_flat0.0025 med=2.9899 p10=1.4180 p90=5.1765 min=0.6011 max=6.6926 below1=0.0667 ge2=0.7667 mdd_med=-0.4042 mdd_worst=-0.5651 seg21_23=1.5472 seg24_26=1.8357 yrs=2021=1.0029 2022=1.0884 2023=1.2926 2024=1.2603 2025=1.3702 2026=0.9836 wk_t0_med=2.079 wk_tEW_med=1.361 wk_tEW_p10=0.265 eqw_term=1.3631 nweeks=302
+FUNNELRUN skip_sealed cost=0.0025 trades_med=98 trades_pooled=2940
+CELL 62_skip_sealed_flat0.005 med=2.3446 p10=1.1097 p90=4.0629 min=0.4695 max=5.2558 below1=0.1000 ge2=0.5667 mdd_med=-0.4244 mdd_worst=-0.6095 seg21_23=1.3698 seg24_26=1.6257 yrs=2021=0.9682 2022=1.0381 2023=1.2426 2024=1.2143 2025=1.3006 2026=0.9520 wk_t0_med=1.803 wk_tEW_med=1.020 wk_tEW_p10=-0.129 eqw_term=1.3631 nweeks=302
+FUNNELRUN skip_sealed cost=0.005 trades_med=98 trades_pooled=2940
+CELL 62_skip_sealed_flat0.01 med=1.4389 p10=0.6783 p90=2.4983 min=0.2859 max=3.2355 below1=0.2667 ge2=0.2333 mdd_med=-0.4678 mdd_worst=-0.7467 seg21_23=1.0726 seg24_26=1.2738 yrs=2021=0.9023 2022=0.9440 2023=1.1479 2024=1.1269 2025=1.1716 2026=0.8915 wk_t0_med=1.166 wk_tEW_med=0.308 wk_tEW_p10=-0.961 eqw_term=1.3631 nweeks=302
+FUNNELRUN skip_sealed cost=0.01 trades_med=98 trades_pooled=2940
+ANCHOR baseline cost=0.0025 med=2.9899 must=2.9899 match=True
+ANCHOR baseline cost=0.005 med=2.3442 must=2.3442 match=True
+ANCHOR baseline cost=0.01 med=1.4380 must=1.438 match=True
+ANCHOR force_any cost=0.0025 med=2.6763 must=2.6763 match=True
+ANCHOR force_any cost=0.005 med=2.0955 must=2.0955 match=True
+ANCHOR force_any cost=0.01 med=1.2823 must=1.2823 match=True
+ANCHOR stop8 cost=0.005 med=1.8504 must=1.8504 match=True
+ANCHOR stop12 cost=0.005 med=2.1844 must=2.1844 match=True
+ANCHOR earn_filter cost=0.005 med=2.8828 must=2.8828 match=True
+ANCHOR pretend_sealed cost=0.005 med=1.7985 must=1.7985 match=True
+COSTINVARIANT trade paths identical across 0.25/0.5/1% all 10 arms: True
+SEED arm=force_any seed=0 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=1.6742 fin_pert=1.6742 ratio=1.0000
+SEED arm=force_any seed=1 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=4.2160 fin_pert=4.2160 ratio=1.0000
+SEED arm=force_any seed=2 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=2.1243 fin_pert=2.1243 ratio=1.0000
+SEED arm=force_any seed=3 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=5.2558 fin_pert=3.4726 ratio=0.6607
+SEED arm=force_any seed=4 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=4.0497 fin_pert=4.0497 ratio=1.0000
+SEED arm=force_any seed=5 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=2.3498 fin_pert=2.3498 ratio=1.0000
+SEED arm=force_any seed=6 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=2.4955 fin_pert=2.4955 ratio=1.0000
+SEED arm=force_any seed=7 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=1.3556 fin_pert=1.1453 ratio=0.8449
+SEED arm=force_any seed=8 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=3.7019 fin_pert=3.7019 ratio=1.0000
+SEED arm=force_any seed=9 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=2.4340 fin_pert=1.4365 ratio=0.5902
+SEED arm=force_any seed=10 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=1.8675 fin_pert=1.8675 ratio=1.0000
+SEED arm=force_any seed=11 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=3.2854 fin_pert=3.2854 ratio=1.0000
+SEED arm=force_any seed=12 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=1.9794 fin_pert=1.9794 ratio=1.0000
+SEED arm=force_any seed=13 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=1.8493 fin_pert=1.6522 ratio=0.8934
+SEED arm=force_any seed=14 nbase=98 npert=99 matched=83 n_episodes=2 first_div=2024-04-02 first_resync=2024-04-30 first_dur_td=18 perm_resync=2025-12-09 fin_base=5.4812 fin_pert=4.3810 ratio=0.7993
+SEED arm=force_any seed=15 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=0.5091 fin_pert=0.5091 ratio=1.0000
+SEED arm=force_any seed=16 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=1.2129 fin_pert=1.2129 ratio=1.0000
+SEED arm=force_any seed=17 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=1.1377 fin_pert=1.0956 ratio=0.9631
+SEED arm=force_any seed=18 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=0.5391 fin_pert=0.5391 ratio=1.0000
+SEED arm=force_any seed=19 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=1.5666 fin_pert=0.8431 ratio=0.5382
+SEED arm=force_any seed=20 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=0.9548 fin_pert=0.9548 ratio=1.0000
+SEED arm=force_any seed=21 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=3.0869 fin_pert=2.1759 ratio=0.7049
+SEED arm=force_any seed=22 nbase=98 npert=98 matched=97 n_episodes=1 first_div=2024-04-02 first_resync=2024-04-30 first_dur_td=18 perm_resync=2024-04-30 fin_base=1.7011 fin_pert=1.7071 ratio=1.0035
+SEED arm=force_any seed=23 nbase=98 npert=99 matched=83 n_episodes=2 first_div=2024-04-02 first_resync=2024-04-30 first_dur_td=18 perm_resync=2025-12-09 fin_base=2.3506 fin_pert=2.1699 ratio=0.9231
+SEED arm=force_any seed=24 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=2.6037 fin_pert=2.1945 ratio=0.8428
+SEED arm=force_any seed=25 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=3.0369 fin_pert=2.6001 ratio=0.8562
+SEED arm=force_any seed=26 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=3.5985 fin_pert=3.5985 ratio=1.0000
+SEED arm=force_any seed=27 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=3.2258 fin_pert=2.0666 ratio=0.6406
+SEED arm=force_any seed=28 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=2.3386 fin_pert=2.3386 ratio=1.0000
+SEED arm=force_any seed=29 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=1.7552 fin_pert=1.1499 ratio=0.6551
+ARM arm=force_any seeds_diverged=14/30 episodes_pooled=16 censored_episodes=0 dur_td[n=16 med=154.0 p10=18.0 p90=154.0 min=18 max=154 mean=128.5] first_ep_dur_td[n=14 med=154.0 p10=18.0 p90=154.0 min=18 max=154 mean=124.9] share_dur_le10=0.0000 le30=0.1875 le60=0.1875 le120=0.1875 le250=1.0000 med_ratio=1.0000 med_diff=-0.2487
+SEED arm=force_low3 seed=0 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=1.6742 fin_pert=1.6742 ratio=1.0000
+SEED arm=force_low3 seed=1 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=4.2160 fin_pert=4.2160 ratio=1.0000
+SEED arm=force_low3 seed=2 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=2.1243 fin_pert=2.1243 ratio=1.0000
+SEED arm=force_low3 seed=3 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=5.2558 fin_pert=3.4726 ratio=0.6607
+SEED arm=force_low3 seed=4 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=4.0497 fin_pert=4.0497 ratio=1.0000
+SEED arm=force_low3 seed=5 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=2.3498 fin_pert=2.3498 ratio=1.0000
+SEED arm=force_low3 seed=6 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=2.4955 fin_pert=2.4955 ratio=1.0000
+SEED arm=force_low3 seed=7 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=1.3556 fin_pert=1.1453 ratio=0.8449
+SEED arm=force_low3 seed=8 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=3.7019 fin_pert=3.7019 ratio=1.0000
+SEED arm=force_low3 seed=9 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=2.4340 fin_pert=1.4365 ratio=0.5902
+SEED arm=force_low3 seed=10 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=1.8675 fin_pert=1.8675 ratio=1.0000
+SEED arm=force_low3 seed=11 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=3.2854 fin_pert=3.2854 ratio=1.0000
+SEED arm=force_low3 seed=12 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=1.9794 fin_pert=1.9794 ratio=1.0000
+SEED arm=force_low3 seed=13 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=1.8493 fin_pert=1.6522 ratio=0.8934
+SEED arm=force_low3 seed=14 nbase=98 npert=99 matched=83 n_episodes=2 first_div=2024-04-02 first_resync=2024-04-30 first_dur_td=18 perm_resync=2025-12-09 fin_base=5.4812 fin_pert=4.3810 ratio=0.7993
+SEED arm=force_low3 seed=15 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=0.5091 fin_pert=0.5091 ratio=1.0000
+SEED arm=force_low3 seed=16 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=1.2129 fin_pert=1.2129 ratio=1.0000
+SEED arm=force_low3 seed=17 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=1.1377 fin_pert=1.0956 ratio=0.9631
+SEED arm=force_low3 seed=18 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=0.5391 fin_pert=0.5391 ratio=1.0000
+SEED arm=force_low3 seed=19 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=1.5666 fin_pert=0.8431 ratio=0.5382
+SEED arm=force_low3 seed=20 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=0.9548 fin_pert=0.9548 ratio=1.0000
+SEED arm=force_low3 seed=21 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=3.0869 fin_pert=2.1759 ratio=0.7049
+SEED arm=force_low3 seed=22 nbase=98 npert=98 matched=97 n_episodes=1 first_div=2024-04-02 first_resync=2024-04-30 first_dur_td=18 perm_resync=2024-04-30 fin_base=1.7011 fin_pert=1.7071 ratio=1.0035
+SEED arm=force_low3 seed=23 nbase=98 npert=99 matched=83 n_episodes=2 first_div=2024-04-02 first_resync=2024-04-30 first_dur_td=18 perm_resync=2025-12-09 fin_base=2.3506 fin_pert=2.1699 ratio=0.9231
+SEED arm=force_low3 seed=24 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=2.6037 fin_pert=2.1945 ratio=0.8428
+SEED arm=force_low3 seed=25 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=3.0369 fin_pert=2.6001 ratio=0.8562
+SEED arm=force_low3 seed=26 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=3.5985 fin_pert=3.5985 ratio=1.0000
+SEED arm=force_low3 seed=27 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=3.2258 fin_pert=2.0666 ratio=0.6406
+SEED arm=force_low3 seed=28 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=2.3386 fin_pert=2.3386 ratio=1.0000
+SEED arm=force_low3 seed=29 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=1.7552 fin_pert=1.1499 ratio=0.6551
+ARM arm=force_low3 seeds_diverged=14/30 episodes_pooled=16 censored_episodes=0 dur_td[n=16 med=154.0 p10=18.0 p90=154.0 min=18 max=154 mean=128.5] first_ep_dur_td[n=14 med=154.0 p10=18.0 p90=154.0 min=18 max=154 mean=124.9] share_dur_le10=0.0000 le30=0.1875 le60=0.1875 le120=0.1875 le250=1.0000 med_ratio=1.0000 med_diff=-0.2487
+SEED arm=force_st seed=0 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=1.6742 fin_pert=1.6742 ratio=1.0000
+SEED arm=force_st seed=1 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=4.2160 fin_pert=4.2160 ratio=1.0000
+SEED arm=force_st seed=2 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=2.1243 fin_pert=2.1243 ratio=1.0000
+SEED arm=force_st seed=3 nbase=98 npert=98 matched=94 n_episodes=1 first_div=2025-04-23 first_resync=2025-06-25 first_dur_td=41 perm_resync=2025-06-25 fin_base=5.2558 fin_pert=3.3838 ratio=0.6438
+SEED arm=force_st seed=4 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=4.0497 fin_pert=4.0497 ratio=1.0000
+SEED arm=force_st seed=5 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=2.3498 fin_pert=2.3498 ratio=1.0000
+SEED arm=force_st seed=6 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=2.4955 fin_pert=2.4955 ratio=1.0000
+SEED arm=force_st seed=7 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=1.3556 fin_pert=1.7057 ratio=1.2583
+SEED arm=force_st seed=8 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=3.7019 fin_pert=3.7019 ratio=1.0000
+SEED arm=force_st seed=9 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=2.4340 fin_pert=2.1404 ratio=0.8794
+SEED arm=force_st seed=10 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=1.8675 fin_pert=1.8675 ratio=1.0000
+SEED arm=force_st seed=11 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=3.2854 fin_pert=3.2854 ratio=1.0000
+SEED arm=force_st seed=12 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=1.9794 fin_pert=1.9794 ratio=1.0000
+SEED arm=force_st seed=13 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=1.8493 fin_pert=1.5909 ratio=0.8603
+SEED arm=force_st seed=14 nbase=98 npert=98 matched=94 n_episodes=1 first_div=2025-04-23 first_resync=2025-06-25 first_dur_td=41 perm_resync=2025-06-25 fin_base=5.4812 fin_pert=3.7585 ratio=0.6857
+SEED arm=force_st seed=15 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=0.5091 fin_pert=0.5091 ratio=1.0000
+SEED arm=force_st seed=16 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=1.2129 fin_pert=1.2129 ratio=1.0000
+SEED arm=force_st seed=17 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=1.1377 fin_pert=1.1800 ratio=1.0372
+SEED arm=force_st seed=18 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=0.5391 fin_pert=0.5391 ratio=1.0000
+SEED arm=force_st seed=19 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=1.5666 fin_pert=0.7798 ratio=0.4978
+SEED arm=force_st seed=20 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=0.9548 fin_pert=0.9548 ratio=1.0000
+SEED arm=force_st seed=21 nbase=98 npert=98 matched=94 n_episodes=1 first_div=2025-04-23 first_resync=2025-06-25 first_dur_td=41 perm_resync=2025-06-25 fin_base=3.0869 fin_pert=2.6313 ratio=0.8524
+SEED arm=force_st seed=22 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=1.7011 fin_pert=1.7011 ratio=1.0000
+SEED arm=force_st seed=23 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=2.3506 fin_pert=2.4971 ratio=1.0624
+SEED arm=force_st seed=24 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=2.6037 fin_pert=1.8478 ratio=0.7097
+SEED arm=force_st seed=25 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=3.0369 fin_pert=2.9371 ratio=0.9671
+SEED arm=force_st seed=26 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=3.5985 fin_pert=3.5985 ratio=1.0000
+SEED arm=force_st seed=27 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=3.2258 fin_pert=2.2522 ratio=0.6982
+SEED arm=force_st seed=28 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=2.3386 fin_pert=2.3386 ratio=1.0000
+SEED arm=force_st seed=29 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=1.7552 fin_pert=1.0997 ratio=0.6266
+ARM arm=force_st seeds_diverged=13/30 episodes_pooled=13 censored_episodes=0 dur_td[n=13 med=154.0 p10=41.0 p90=154.0 min=41 max=154 mean=127.9] first_ep_dur_td[n=13 med=154.0 p10=41.0 p90=154.0 min=41 max=154 mean=127.9] share_dur_le10=0.0000 le30=0.0000 le60=0.2308 le120=0.2308 le250=1.0000 med_ratio=1.0000 med_diff=-0.2118
+SEED arm=force_susp seed=0 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=1.6742 fin_pert=1.6742 ratio=1.0000
+SEED arm=force_susp seed=1 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=4.2160 fin_pert=4.2160 ratio=1.0000
+SEED arm=force_susp seed=2 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=2.1243 fin_pert=2.1243 ratio=1.0000
+SEED arm=force_susp seed=3 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=5.2558 fin_pert=3.4726 ratio=0.6607
+SEED arm=force_susp seed=4 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=4.0497 fin_pert=4.0497 ratio=1.0000
+SEED arm=force_susp seed=5 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=2.3498 fin_pert=2.3498 ratio=1.0000
+SEED arm=force_susp seed=6 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=2.4955 fin_pert=2.4955 ratio=1.0000
+SEED arm=force_susp seed=7 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=1.3556 fin_pert=1.1453 ratio=0.8449
+SEED arm=force_susp seed=8 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=3.7019 fin_pert=3.7019 ratio=1.0000
+SEED arm=force_susp seed=9 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=2.4340 fin_pert=1.4365 ratio=0.5902
+SEED arm=force_susp seed=10 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=1.8675 fin_pert=1.8675 ratio=1.0000
+SEED arm=force_susp seed=11 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=3.2854 fin_pert=3.2854 ratio=1.0000
+SEED arm=force_susp seed=12 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=1.9794 fin_pert=1.9794 ratio=1.0000
+SEED arm=force_susp seed=13 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=1.8493 fin_pert=1.6522 ratio=0.8934
+SEED arm=force_susp seed=14 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=5.4812 fin_pert=4.2462 ratio=0.7747
+SEED arm=force_susp seed=15 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=0.5091 fin_pert=0.5091 ratio=1.0000
+SEED arm=force_susp seed=16 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=1.2129 fin_pert=1.2129 ratio=1.0000
+SEED arm=force_susp seed=17 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=1.1377 fin_pert=1.0956 ratio=0.9631
+SEED arm=force_susp seed=18 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=0.5391 fin_pert=0.5391 ratio=1.0000
+SEED arm=force_susp seed=19 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=1.5666 fin_pert=0.8431 ratio=0.5382
+SEED arm=force_susp seed=20 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=0.9548 fin_pert=0.9548 ratio=1.0000
+SEED arm=force_susp seed=21 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=3.0869 fin_pert=2.1759 ratio=0.7049
+SEED arm=force_susp seed=22 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=1.7011 fin_pert=1.7011 ratio=1.0000
+SEED arm=force_susp seed=23 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=2.3506 fin_pert=2.1031 ratio=0.8947
+SEED arm=force_susp seed=24 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=2.6037 fin_pert=2.1945 ratio=0.8428
+SEED arm=force_susp seed=25 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=3.0369 fin_pert=2.6001 ratio=0.8562
+SEED arm=force_susp seed=26 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=3.5985 fin_pert=3.5985 ratio=1.0000
+SEED arm=force_susp seed=27 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=3.2258 fin_pert=2.0666 ratio=0.6406
+SEED arm=force_susp seed=28 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=2.3386 fin_pert=2.3386 ratio=1.0000
+SEED arm=force_susp seed=29 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=1.7552 fin_pert=1.1499 ratio=0.6551
+ARM arm=force_susp seeds_diverged=13/30 episodes_pooled=13 censored_episodes=0 dur_td[n=13 med=154.0 p10=154.0 p90=154.0 min=154 max=154 mean=154.0] first_ep_dur_td[n=13 med=154.0 p10=154.0 p90=154.0 min=154 max=154 mean=154.0] share_dur_le10=0.0000 le30=0.0000 le60=0.0000 le120=0.0000 le250=1.0000 med_ratio=1.0000 med_diff=-0.2593
+SEED arm=stop8 seed=0 nbase=98 npert=100 matched=86 n_episodes=5 first_div=2022-03-07 first_resync=2022-03-31 first_dur_td=18 perm_resync=2026-04-09 fin_base=1.6742 fin_pert=1.5597 ratio=0.9316
+SEED arm=stop8 seed=1 nbase=98 npert=100 matched=77 n_episodes=9 first_div=2021-08-25 first_resync=2021-11-12 first_dur_td=50 perm_resync=never fin_base=4.2160 fin_pert=3.9333 ratio=0.9329
+SEED arm=stop8 seed=2 nbase=98 npert=100 matched=84 n_episodes=6 first_div=2021-07-23 first_resync=2021-11-12 first_dur_td=73 perm_resync=2026-04-09 fin_base=2.1243 fin_pert=1.8145 ratio=0.8541
+SEED arm=stop8 seed=3 nbase=98 npert=100 matched=79 n_episodes=8 first_div=2021-07-23 first_resync=2021-11-12 first_dur_td=73 perm_resync=never fin_base=5.2558 fin_pert=6.1704 ratio=1.1740
+SEED arm=stop8 seed=4 nbase=98 npert=100 matched=82 n_episodes=7 first_div=2021-08-25 first_resync=2021-11-12 first_dur_td=50 perm_resync=never fin_base=4.0497 fin_pert=6.0524 ratio=1.4945
+SEED arm=stop8 seed=5 nbase=98 npert=100 matched=84 n_episodes=7 first_div=2021-08-25 first_resync=2021-11-12 first_dur_td=50 perm_resync=2026-04-09 fin_base=2.3498 fin_pert=1.7501 ratio=0.7448
+SEED arm=stop8 seed=6 nbase=98 npert=100 matched=74 n_episodes=9 first_div=2021-07-23 first_resync=2021-11-12 first_dur_td=73 perm_resync=never fin_base=2.4955 fin_pert=1.5771 ratio=0.6320
+SEED arm=stop8 seed=7 nbase=98 npert=100 matched=82 n_episodes=9 first_div=2021-08-25 first_resync=2021-11-12 first_dur_td=50 perm_resync=2026-04-09 fin_base=1.3556 fin_pert=1.0584 ratio=0.7807
+SEED arm=stop8 seed=8 nbase=98 npert=99 matched=89 n_episodes=7 first_div=2021-08-25 first_resync=2021-11-12 first_dur_td=50 perm_resync=2026-04-09 fin_base=3.7019 fin_pert=3.6526 ratio=0.9867
+SEED arm=stop8 seed=9 nbase=98 npert=99 matched=83 n_episodes=6 first_div=2021-07-23 first_resync=2021-11-12 first_dur_td=73 perm_resync=2026-04-09 fin_base=2.4340 fin_pert=1.8085 ratio=0.7430
+SEED arm=stop8 seed=10 nbase=98 npert=98 matched=90 n_episodes=4 first_div=2022-03-07 first_resync=2022-05-16 first_dur_td=45 perm_resync=2026-04-09 fin_base=1.8675 fin_pert=1.8863 ratio=1.0101
+SEED arm=stop8 seed=11 nbase=98 npert=100 matched=76 n_episodes=7 first_div=2021-07-23 first_resync=2021-11-12 first_dur_td=73 perm_resync=2026-04-09 fin_base=3.2854 fin_pert=2.9030 ratio=0.8836
+SEED arm=stop8 seed=12 nbase=98 npert=100 matched=86 n_episodes=5 first_div=2021-08-25 first_resync=2021-11-12 first_dur_td=50 perm_resync=2026-04-09 fin_base=1.9794 fin_pert=2.0914 ratio=1.0566
+SEED arm=stop8 seed=13 nbase=98 npert=100 matched=81 n_episodes=10 first_div=2021-08-25 first_resync=2021-11-12 first_dur_td=50 perm_resync=never fin_base=1.8493 fin_pert=1.5054 ratio=0.8141
+SEED arm=stop8 seed=14 nbase=98 npert=100 matched=82 n_episodes=8 first_div=2021-07-23 first_resync=2021-11-12 first_dur_td=73 perm_resync=2026-08-04 fin_base=5.4812 fin_pert=4.0052 ratio=0.7307
+SEED arm=stop8 seed=15 nbase=98 npert=100 matched=77 n_episodes=10 first_div=2021-08-25 first_resync=2021-11-12 first_dur_td=50 perm_resync=never fin_base=0.5091 fin_pert=0.3587 ratio=0.7045
+SEED arm=stop8 seed=16 nbase=98 npert=99 matched=80 n_episodes=7 first_div=2022-03-07 first_resync=2022-05-16 first_dur_td=45 perm_resync=2026-04-09 fin_base=1.2129 fin_pert=0.7548 ratio=0.6223
+SEED arm=stop8 seed=17 nbase=98 npert=99 matched=77 n_episodes=8 first_div=2021-07-23 first_resync=2021-11-12 first_dur_td=73 perm_resync=2026-04-09 fin_base=1.1377 fin_pert=0.9865 ratio=0.8671
+SEED arm=stop8 seed=18 nbase=98 npert=98 matched=83 n_episodes=6 first_div=2022-03-07 first_resync=2022-05-16 first_dur_td=45 perm_resync=2026-04-09 fin_base=0.5391 fin_pert=0.4681 ratio=0.8684
+SEED arm=stop8 seed=19 nbase=98 npert=101 matched=72 n_episodes=9 first_div=2021-07-23 first_resync=2021-11-12 first_dur_td=73 perm_resync=2026-04-09 fin_base=1.5666 fin_pert=1.0084 ratio=0.6437
+SEED arm=stop8 seed=20 nbase=98 npert=101 matched=79 n_episodes=10 first_div=2021-08-25 first_resync=2021-11-12 first_dur_td=50 perm_resync=2026-08-04 fin_base=0.9548 fin_pert=0.7574 ratio=0.7932
+SEED arm=stop8 seed=21 nbase=98 npert=100 matched=75 n_episodes=9 first_div=2021-07-23 first_resync=2021-11-12 first_dur_td=73 perm_resync=never fin_base=3.0869 fin_pert=3.3753 ratio=1.0934
+SEED arm=stop8 seed=22 nbase=98 npert=99 matched=84 n_episodes=6 first_div=2022-03-07 first_resync=2022-03-31 first_dur_td=18 perm_resync=2026-04-09 fin_base=1.7011 fin_pert=1.3186 ratio=0.7751
+SEED arm=stop8 seed=23 nbase=98 npert=100 matched=86 n_episodes=6 first_div=2021-07-23 first_resync=2021-11-12 first_dur_td=73 perm_resync=2026-04-09 fin_base=2.3506 fin_pert=2.2737 ratio=0.9673
+SEED arm=stop8 seed=24 nbase=98 npert=100 matched=75 n_episodes=7 first_div=2021-07-23 first_resync=2021-11-12 first_dur_td=73 perm_resync=2026-04-09 fin_base=2.6037 fin_pert=4.2112 ratio=1.6174
+SEED arm=stop8 seed=25 nbase=98 npert=100 matched=83 n_episodes=7 first_div=2022-03-07 first_resync=2022-03-31 first_dur_td=18 perm_resync=2026-04-09 fin_base=3.0369 fin_pert=2.4158 ratio=0.7955
+SEED arm=stop8 seed=26 nbase=98 npert=99 matched=88 n_episodes=6 first_div=2021-08-25 first_resync=2021-11-12 first_dur_td=50 perm_resync=2026-08-04 fin_base=3.5985 fin_pert=3.3608 ratio=0.9339
+SEED arm=stop8 seed=27 nbase=98 npert=101 matched=77 n_episodes=9 first_div=2021-07-23 first_resync=2021-11-12 first_dur_td=73 perm_resync=2026-04-09 fin_base=3.2258 fin_pert=2.1220 ratio=0.6578
+SEED arm=stop8 seed=28 nbase=98 npert=100 matched=83 n_episodes=6 first_div=2021-07-23 first_resync=2021-11-12 first_dur_td=73 perm_resync=2026-04-09 fin_base=2.3386 fin_pert=2.5124 ratio=1.0743
+SEED arm=stop8 seed=29 nbase=98 npert=99 matched=87 n_episodes=7 first_div=2021-07-23 first_resync=2021-11-12 first_dur_td=73 perm_resync=never fin_base=1.7552 fin_pert=1.2719 ratio=0.7247
+ARM arm=stop8 seeds_diverged=30/30 episodes_pooled=220 censored_episodes=8 dur_td[n=212 med=38.0 p10=18.0 p90=73.0 min=11 max=93 mean=38.4] first_ep_dur_td[n=30 med=50.0 p10=42.3 p90=73.0 min=18 max=73 mean=57.0] share_dur_le10=0.0000 le30=0.4670 le60=0.8491 le120=1.0000 le250=1.0000 med_ratio=0.8606 med_diff=-0.4938
+SEED arm=stop12 seed=0 nbase=98 npert=98 matched=96 n_episodes=2 first_div=2025-03-27 first_resync=2025-04-23 first_dur_td=18 perm_resync=2026-04-09 fin_base=1.6742 fin_pert=1.3740 ratio=0.8207
+SEED arm=stop12 seed=1 nbase=98 npert=98 matched=95 n_episodes=3 first_div=2024-04-02 first_resync=2024-04-30 first_dur_td=18 perm_resync=never fin_base=4.2160 fin_pert=4.1076 ratio=0.9743
+SEED arm=stop12 seed=2 nbase=98 npert=98 matched=96 n_episodes=2 first_div=2024-04-02 first_resync=2024-04-30 first_dur_td=18 perm_resync=2026-04-09 fin_base=2.1243 fin_pert=2.1382 ratio=1.0065
+SEED arm=stop12 seed=3 nbase=98 npert=98 matched=95 n_episodes=3 first_div=2024-04-02 first_resync=2024-04-30 first_dur_td=18 perm_resync=never fin_base=5.2558 fin_pert=5.4508 ratio=1.0371
+SEED arm=stop12 seed=4 nbase=98 npert=98 matched=94 n_episodes=4 first_div=2024-04-02 first_resync=2024-04-30 first_dur_td=18 perm_resync=never fin_base=4.0497 fin_pert=3.8999 ratio=0.9630
+SEED arm=stop12 seed=5 nbase=98 npert=99 matched=93 n_episodes=4 first_div=2021-08-25 first_resync=2021-11-12 first_dur_td=50 perm_resync=2025-04-23 fin_base=2.3498 fin_pert=2.4172 ratio=1.0287
+SEED arm=stop12 seed=6 nbase=98 npert=98 matched=94 n_episodes=4 first_div=2024-04-02 first_resync=2024-04-30 first_dur_td=18 perm_resync=never fin_base=2.4955 fin_pert=2.1941 ratio=0.8792
+SEED arm=stop12 seed=7 nbase=98 npert=99 matched=93 n_episodes=4 first_div=2021-08-25 first_resync=2021-11-12 first_dur_td=50 perm_resync=2025-04-23 fin_base=1.3556 fin_pert=1.2717 ratio=0.9381
+SEED arm=stop12 seed=8 nbase=98 npert=98 matched=94 n_episodes=4 first_div=2022-03-31 first_resync=2022-05-16 first_dur_td=27 perm_resync=2026-04-09 fin_base=3.7019 fin_pert=3.0920 ratio=0.8352
+SEED arm=stop12 seed=9 nbase=98 npert=98 matched=95 n_episodes=3 first_div=2022-12-14 first_resync=2023-01-05 first_dur_td=15 perm_resync=2026-04-09 fin_base=2.4340 fin_pert=2.1748 ratio=0.8935
+SEED arm=stop12 seed=10 nbase=98 npert=98 matched=96 n_episodes=2 first_div=2022-03-31 first_resync=2022-05-16 first_dur_td=27 perm_resync=2024-04-30 fin_base=1.8675 fin_pert=1.8854 ratio=1.0096
+SEED arm=stop12 seed=11 nbase=98 npert=98 matched=96 n_episodes=2 first_div=2024-04-02 first_resync=2024-04-30 first_dur_td=18 perm_resync=2025-04-23 fin_base=3.2854 fin_pert=2.6777 ratio=0.8150
+SEED arm=stop12 seed=12 nbase=98 npert=98 matched=96 n_episodes=2 first_div=2024-04-02 first_resync=2024-04-30 first_dur_td=18 perm_resync=2026-04-09 fin_base=1.9794 fin_pert=2.0059 ratio=1.0134
+SEED arm=stop12 seed=13 nbase=98 npert=98 matched=95 n_episodes=3 first_div=2024-04-02 first_resync=2024-04-30 first_dur_td=18 perm_resync=never fin_base=1.8493 fin_pert=1.7640 ratio=0.9539
+SEED arm=stop12 seed=14 nbase=98 npert=98 matched=94 n_episodes=4 first_div=2022-03-31 first_resync=2022-05-16 first_dur_td=27 perm_resync=2026-04-09 fin_base=5.4812 fin_pert=5.2468 ratio=0.9572
+SEED arm=stop12 seed=15 nbase=98 npert=98 matched=94 n_episodes=4 first_div=2022-12-14 first_resync=2023-01-05 first_dur_td=15 perm_resync=never fin_base=0.5091 fin_pert=0.4603 ratio=0.9041
+SEED arm=stop12 seed=16 nbase=98 npert=98 matched=95 n_episodes=3 first_div=2022-03-31 first_resync=2022-05-16 first_dur_td=27 perm_resync=2025-04-23 fin_base=1.2129 fin_pert=1.1440 ratio=0.9431
+SEED arm=stop12 seed=17 nbase=98 npert=98 matched=93 n_episodes=5 first_div=2022-03-31 first_resync=2022-05-16 first_dur_td=27 perm_resync=2025-04-23 fin_base=1.1377 fin_pert=1.0171 ratio=0.8941
+SEED arm=stop12 seed=18 nbase=98 npert=98 matched=95 n_episodes=3 first_div=2022-03-31 first_resync=2022-05-16 first_dur_td=27 perm_resync=2025-04-23 fin_base=0.5391 fin_pert=0.4544 ratio=0.8430
+SEED arm=stop12 seed=19 nbase=98 npert=98 matched=96 n_episodes=2 first_div=2024-05-17 first_resync=2024-08-01 first_dur_td=53 perm_resync=2025-04-23 fin_base=1.5666 fin_pert=1.4998 ratio=0.9574
+SEED arm=stop12 seed=20 nbase=98 npert=98 matched=96 n_episodes=2 first_div=2024-04-02 first_resync=2024-04-30 first_dur_td=18 perm_resync=2025-04-23 fin_base=0.9548 fin_pert=0.8710 ratio=0.9122
+SEED arm=stop12 seed=21 nbase=98 npert=98 matched=94 n_episodes=4 first_div=2024-04-02 first_resync=2024-04-30 first_dur_td=18 perm_resync=never fin_base=3.0869 fin_pert=2.6997 ratio=0.8746
+SEED arm=stop12 seed=22 nbase=98 npert=98 matched=95 n_episodes=3 first_div=2024-04-02 first_resync=2024-04-30 first_dur_td=18 perm_resync=2026-04-09 fin_base=1.7011 fin_pert=1.5313 ratio=0.9002
+SEED arm=stop12 seed=23 nbase=98 npert=98 matched=97 n_episodes=1 first_div=2024-04-02 first_resync=2024-04-30 first_dur_td=18 perm_resync=2024-04-30 fin_base=2.3506 fin_pert=2.4252 ratio=1.0318
+SEED arm=stop12 seed=24 nbase=98 npert=98 matched=96 n_episodes=2 first_div=2024-04-02 first_resync=2024-04-30 first_dur_td=18 perm_resync=2025-04-23 fin_base=2.6037 fin_pert=2.5643 ratio=0.9849
+SEED arm=stop12 seed=25 nbase=98 npert=98 matched=96 n_episodes=2 first_div=2024-04-03 first_resync=2024-04-30 first_dur_td=17 perm_resync=2025-04-23 fin_base=3.0369 fin_pert=2.9277 ratio=0.9640
+SEED arm=stop12 seed=26 nbase=98 npert=98 matched=97 n_episodes=1 first_div=2024-04-02 first_resync=2024-04-30 first_dur_td=18 perm_resync=2024-04-30 fin_base=3.5985 fin_pert=3.4377 ratio=0.9553
+SEED arm=stop12 seed=27 nbase=98 npert=98 matched=97 n_episodes=1 first_div=2025-03-27 first_resync=2025-04-23 first_dur_td=18 perm_resync=2025-04-23 fin_base=3.2258 fin_pert=2.9150 ratio=0.9037
+SEED arm=stop12 seed=28 nbase=98 npert=99 matched=96 n_episodes=1 first_div=2021-08-25 first_resync=2021-11-12 first_dur_td=50 perm_resync=2021-11-12 fin_base=2.3386 fin_pert=2.3473 ratio=1.0037
+SEED arm=stop12 seed=29 nbase=98 npert=98 matched=93 n_episodes=5 first_div=2022-12-14 first_resync=2023-01-05 first_dur_td=15 perm_resync=never fin_base=1.7552 fin_pert=1.4882 ratio=0.8479
+ARM arm=stop12 seeds_diverged=30/30 episodes_pooled=85 censored_episodes=8 dur_td[n=77 med=18.0 p10=18.0 p90=27.0 min=15 max=53 mean=21.4] first_ep_dur_td[n=30 med=18.0 p10=16.8 p90=50.0 min=15 max=53 mean=23.8] share_dur_le10=0.0000 le30=0.9221 le60=1.0000 le120=1.0000 le250=1.0000 med_ratio=0.9485 med_diff=-0.1598
+SEED arm=earn_filter seed=0 nbase=98 npert=93 matched=38 n_episodes=22 first_div=2021-04-15 first_resync=2021-05-12 first_dur_td=16 perm_resync=2026-09-22 fin_base=1.6742 fin_pert=3.2904 ratio=1.9654
+SEED arm=earn_filter seed=1 nbase=98 npert=93 matched=39 n_episodes=23 first_div=2021-05-27 first_resync=2021-07-09 first_dur_td=30 perm_resync=2026-09-22 fin_base=4.2160 fin_pert=2.2029 ratio=0.5225
+SEED arm=earn_filter seed=2 nbase=98 npert=93 matched=40 n_episodes=23 first_div=2021-04-15 first_resync=2021-05-12 first_dur_td=16 perm_resync=never fin_base=2.1243 fin_pert=2.5867 ratio=1.2176
+SEED arm=earn_filter seed=3 nbase=98 npert=93 matched=39 n_episodes=25 first_div=2021-03-31 first_resync=2021-05-12 first_dur_td=26 perm_resync=never fin_base=5.2558 fin_pert=6.3131 ratio=1.2012
+SEED arm=earn_filter seed=4 nbase=98 npert=93 matched=41 n_episodes=23 first_div=2021-03-31 first_resync=2021-04-15 first_dur_td=10 perm_resync=never fin_base=4.0497 fin_pert=24.5882 ratio=6.0715
+SEED arm=earn_filter seed=5 nbase=98 npert=93 matched=37 n_episodes=21 first_div=2021-05-27 first_resync=2021-07-09 first_dur_td=30 perm_resync=never fin_base=2.3498 fin_pert=1.4987 ratio=0.6378
+SEED arm=earn_filter seed=6 nbase=98 npert=93 matched=41 n_episodes=24 first_div=2021-06-25 first_resync=2021-07-09 first_dur_td=10 perm_resync=never fin_base=2.4955 fin_pert=2.5512 ratio=1.0224
+SEED arm=earn_filter seed=7 nbase=98 npert=93 matched=41 n_episodes=23 first_div=2021-04-15 first_resync=2021-05-12 first_dur_td=16 perm_resync=2026-09-22 fin_base=1.3556 fin_pert=3.9603 ratio=2.9214
+SEED arm=earn_filter seed=8 nbase=98 npert=93 matched=39 n_episodes=21 first_div=2021-03-31 first_resync=2021-05-12 first_dur_td=26 perm_resync=never fin_base=3.7019 fin_pert=3.3543 ratio=0.9061
+SEED arm=earn_filter seed=9 nbase=98 npert=93 matched=37 n_episodes=21 first_div=2021-04-15 first_resync=2021-05-12 first_dur_td=16 perm_resync=never fin_base=2.4340 fin_pert=6.0627 ratio=2.4909
+SEED arm=earn_filter seed=10 nbase=98 npert=93 matched=37 n_episodes=21 first_div=2021-04-15 first_resync=2021-05-12 first_dur_td=16 perm_resync=never fin_base=1.8675 fin_pert=3.6230 ratio=1.9400
+SEED arm=earn_filter seed=11 nbase=98 npert=93 matched=37 n_episodes=21 first_div=2021-03-31 first_resync=2021-05-12 first_dur_td=26 perm_resync=never fin_base=3.2854 fin_pert=2.8634 ratio=0.8715
+SEED arm=earn_filter seed=12 nbase=98 npert=93 matched=39 n_episodes=24 first_div=2021-04-15 first_resync=2021-05-12 first_dur_td=16 perm_resync=2026-09-22 fin_base=1.9794 fin_pert=2.8325 ratio=1.4310
+SEED arm=earn_filter seed=13 nbase=98 npert=92 matched=41 n_episodes=24 first_div=2021-03-31 first_resync=2021-05-12 first_dur_td=26 perm_resync=never fin_base=1.8493 fin_pert=3.4466 ratio=1.8638
+SEED arm=earn_filter seed=14 nbase=98 npert=93 matched=37 n_episodes=23 first_div=2021-04-15 first_resync=2021-05-12 first_dur_td=16 perm_resync=never fin_base=5.4812 fin_pert=2.5969 ratio=0.4738
+SEED arm=earn_filter seed=15 nbase=98 npert=93 matched=38 n_episodes=20 first_div=2021-04-15 first_resync=2021-05-12 first_dur_td=16 perm_resync=2026-09-22 fin_base=0.5091 fin_pert=1.8080 ratio=3.5509
+SEED arm=earn_filter seed=16 nbase=98 npert=93 matched=39 n_episodes=26 first_div=2021-03-31 first_resync=2021-05-12 first_dur_td=26 perm_resync=never fin_base=1.2129 fin_pert=2.4260 ratio=2.0002
+SEED arm=earn_filter seed=17 nbase=98 npert=93 matched=38 n_episodes=24 first_div=2021-03-31 first_resync=2021-05-12 first_dur_td=26 perm_resync=never fin_base=1.1377 fin_pert=5.1689 ratio=4.5434
+SEED arm=earn_filter seed=18 nbase=98 npert=93 matched=42 n_episodes=21 first_div=2021-05-27 first_resync=2021-07-09 first_dur_td=30 perm_resync=never fin_base=0.5391 fin_pert=3.1021 ratio=5.7544
+SEED arm=earn_filter seed=19 nbase=98 npert=93 matched=36 n_episodes=23 first_div=2021-03-31 first_resync=2021-05-12 first_dur_td=26 perm_resync=never fin_base=1.5666 fin_pert=2.7086 ratio=1.7290
+SEED arm=earn_filter seed=20 nbase=98 npert=93 matched=39 n_episodes=25 first_div=2021-03-31 first_resync=2021-05-12 first_dur_td=26 perm_resync=never fin_base=0.9548 fin_pert=3.5995 ratio=3.7698
+SEED arm=earn_filter seed=21 nbase=98 npert=92 matched=43 n_episodes=24 first_div=2021-03-31 first_resync=2021-05-12 first_dur_td=26 perm_resync=2026-09-22 fin_base=3.0869 fin_pert=2.5884 ratio=0.8385
+SEED arm=earn_filter seed=22 nbase=98 npert=93 matched=39 n_episodes=23 first_div=2021-04-15 first_resync=2021-05-12 first_dur_td=16 perm_resync=never fin_base=1.7011 fin_pert=2.5400 ratio=1.4931
+SEED arm=earn_filter seed=23 nbase=98 npert=93 matched=38 n_episodes=22 first_div=2021-04-15 first_resync=2021-05-12 first_dur_td=16 perm_resync=never fin_base=2.3506 fin_pert=2.3936 ratio=1.0183
+SEED arm=earn_filter seed=24 nbase=98 npert=93 matched=35 n_episodes=22 first_div=2021-03-31 first_resync=2021-04-15 first_dur_td=10 perm_resync=2026-09-22 fin_base=2.6037 fin_pert=3.9885 ratio=1.5319
+SEED arm=earn_filter seed=25 nbase=98 npert=93 matched=39 n_episodes=22 first_div=2021-04-15 first_resync=2021-05-12 first_dur_td=16 perm_resync=never fin_base=3.0369 fin_pert=1.4905 ratio=0.4908
+SEED arm=earn_filter seed=26 nbase=98 npert=93 matched=37 n_episodes=21 first_div=2021-03-31 first_resync=2021-04-15 first_dur_td=10 perm_resync=2026-09-22 fin_base=3.5985 fin_pert=3.6960 ratio=1.0271
+SEED arm=earn_filter seed=27 nbase=98 npert=92 matched=42 n_episodes=21 first_div=2021-06-10 first_resync=2021-07-09 first_dur_td=20 perm_resync=never fin_base=3.2258 fin_pert=8.0756 ratio=2.5034
+SEED arm=earn_filter seed=28 nbase=98 npert=93 matched=35 n_episodes=21 first_div=2021-04-15 first_resync=2021-05-12 first_dur_td=16 perm_resync=never fin_base=2.3386 fin_pert=2.9022 ratio=1.2410
+SEED arm=earn_filter seed=29 nbase=98 npert=93 matched=38 n_episodes=22 first_div=2021-03-31 first_resync=2021-05-12 first_dur_td=26 perm_resync=never fin_base=1.7552 fin_pert=1.6738 ratio=0.9537
+ARM arm=earn_filter seeds_diverged=30/30 episodes_pooled=676 censored_episodes=22 dur_td[n=654 med=30.0 p10=10.0 p90=75.0 min=10 max=150 mean=34.6] first_ep_dur_td[n=30 med=16.0 p10=10.0 p90=26.4 min=10 max=30 mean=20.1] share_dur_le10=0.1682 le30=0.5352 le60=0.8624 le120=0.9939 le250=1.0000 med_ratio=1.4620 med_diff=+0.5386
+SEED arm=pretend_sealed seed=0 nbase=98 npert=98 matched=92 n_episodes=1 first_div=2022-06-28 first_resync=2022-10-18 first_dur_td=74 perm_resync=2022-10-18 fin_base=1.6742 fin_pert=1.4796 ratio=0.8838
+SEED arm=pretend_sealed seed=1 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=4.2160 fin_pert=4.2160 ratio=1.0000
+SEED arm=pretend_sealed seed=2 nbase=98 npert=98 matched=97 n_episodes=1 first_div=2022-08-23 first_resync=2022-09-07 first_dur_td=11 perm_resync=2022-09-07 fin_base=2.1243 fin_pert=1.9104 ratio=0.8993
+SEED arm=pretend_sealed seed=3 nbase=98 npert=98 matched=89 n_episodes=1 first_div=2022-05-16 first_resync=2022-10-18 first_dur_td=104 perm_resync=2022-10-18 fin_base=5.2558 fin_pert=4.0514 ratio=0.7708
+SEED arm=pretend_sealed seed=4 nbase=98 npert=98 matched=92 n_episodes=1 first_div=2022-06-28 first_resync=2022-10-18 first_dur_td=74 perm_resync=2022-10-18 fin_base=4.0497 fin_pert=1.6867 ratio=0.4165
+SEED arm=pretend_sealed seed=5 nbase=98 npert=98 matched=88 n_episodes=2 first_div=2022-06-28 first_resync=2022-10-18 first_dur_td=74 perm_resync=2023-01-05 fin_base=2.3498 fin_pert=1.1912 ratio=0.5069
+SEED arm=pretend_sealed seed=6 nbase=98 npert=98 matched=97 n_episodes=1 first_div=2022-08-23 first_resync=2022-09-07 first_dur_td=11 perm_resync=2022-09-07 fin_base=2.4955 fin_pert=2.2442 ratio=0.8993
+SEED arm=pretend_sealed seed=7 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=1.3556 fin_pert=1.3556 ratio=1.0000
+SEED arm=pretend_sealed seed=8 nbase=98 npert=98 matched=92 n_episodes=1 first_div=2022-06-28 first_resync=2022-10-18 first_dur_td=74 perm_resync=2022-10-18 fin_base=3.7019 fin_pert=3.6192 ratio=0.9777
+SEED arm=pretend_sealed seed=9 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=2.4340 fin_pert=2.4340 ratio=1.0000
+SEED arm=pretend_sealed seed=10 nbase=98 npert=98 matched=92 n_episodes=1 first_div=2022-06-28 first_resync=2022-10-18 first_dur_td=74 perm_resync=2022-10-18 fin_base=1.8675 fin_pert=1.7486 ratio=0.9363
+SEED arm=pretend_sealed seed=11 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=3.2854 fin_pert=3.2854 ratio=1.0000
+SEED arm=pretend_sealed seed=12 nbase=98 npert=98 matched=97 n_episodes=1 first_div=2022-08-23 first_resync=2022-09-07 first_dur_td=11 perm_resync=2022-09-07 fin_base=1.9794 fin_pert=1.6935 ratio=0.8556
+SEED arm=pretend_sealed seed=13 nbase=98 npert=98 matched=92 n_episodes=1 first_div=2022-06-28 first_resync=2022-10-18 first_dur_td=74 perm_resync=2022-10-18 fin_base=1.8493 fin_pert=1.8484 ratio=0.9995
+SEED arm=pretend_sealed seed=14 nbase=98 npert=98 matched=90 n_episodes=1 first_div=2022-05-30 first_resync=2022-10-18 first_dur_td=94 perm_resync=2022-10-18 fin_base=5.4812 fin_pert=2.9573 ratio=0.5395
+SEED arm=pretend_sealed seed=15 nbase=98 npert=98 matched=92 n_episodes=1 first_div=2022-06-28 first_resync=2022-10-18 first_dur_td=74 perm_resync=2022-10-18 fin_base=0.5091 fin_pert=0.4758 ratio=0.9345
+SEED arm=pretend_sealed seed=16 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=1.2129 fin_pert=1.2129 ratio=1.0000
+SEED arm=pretend_sealed seed=17 nbase=98 npert=98 matched=92 n_episodes=1 first_div=2022-06-28 first_resync=2022-10-18 first_dur_td=74 perm_resync=2022-10-18 fin_base=1.1377 fin_pert=1.0575 ratio=0.9295
+SEED arm=pretend_sealed seed=18 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=0.5391 fin_pert=0.5391 ratio=1.0000
+SEED arm=pretend_sealed seed=19 nbase=98 npert=98 matched=94 n_episodes=1 first_div=2022-11-02 first_resync=2023-01-05 first_dur_td=45 perm_resync=2023-01-05 fin_base=1.5666 fin_pert=1.7285 ratio=1.1034
+SEED arm=pretend_sealed seed=20 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=0.9548 fin_pert=0.9548 ratio=1.0000
+SEED arm=pretend_sealed seed=21 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=3.0869 fin_pert=3.0869 ratio=1.0000
+SEED arm=pretend_sealed seed=22 nbase=98 npert=98 matched=97 n_episodes=1 first_div=2022-08-23 first_resync=2022-09-07 first_dur_td=11 perm_resync=2022-09-07 fin_base=1.7011 fin_pert=1.4555 ratio=0.8556
+SEED arm=pretend_sealed seed=23 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=2.3506 fin_pert=2.3506 ratio=1.0000
+SEED arm=pretend_sealed seed=24 nbase=98 npert=98 matched=96 n_episodes=1 first_div=2026-08-18 first_resync=2026-09-22 first_dur_td=25 perm_resync=2026-09-22 fin_base=2.6037 fin_pert=2.2934 ratio=0.8808
+SEED arm=pretend_sealed seed=25 nbase=98 npert=98 matched=91 n_episodes=2 first_div=2022-06-28 first_resync=2022-10-18 first_dur_td=74 perm_resync=2024-04-30 fin_base=3.0369 fin_pert=1.7049 ratio=0.5614
+SEED arm=pretend_sealed seed=26 nbase=98 npert=98 matched=90 n_episodes=1 first_div=2022-05-30 first_resync=2022-10-18 first_dur_td=94 perm_resync=2022-10-18 fin_base=3.5985 fin_pert=4.8032 ratio=1.3348
+SEED arm=pretend_sealed seed=27 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=3.2258 fin_pert=3.2258 ratio=1.0000
+SEED arm=pretend_sealed seed=28 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=2.3386 fin_pert=2.3386 ratio=1.0000
+SEED arm=pretend_sealed seed=29 nbase=98 npert=98 matched=88 n_episodes=2 first_div=2022-05-16 first_resync=2022-10-18 first_dur_td=104 perm_resync=2024-04-30 fin_base=1.7552 fin_pert=1.0889 ratio=0.6204
+ARM arm=pretend_sealed seeds_diverged=19/30 episodes_pooled=22 censored_episodes=0 dur_td[n=22 med=74.0 p10=11.0 p90=94.0 min=11 max=104 mean=57.1] first_ep_dur_td[n=19 med=74.0 p10=11.0 p90=96.0 min=11 max=104 mean=61.9] share_dur_le10=0.0000 le30=0.3182 le60=0.4091 le120=1.0000 le250=1.0000 med_ratio=0.9570 med_diff=-0.5457
+SEED arm=skip_sealed seed=0 nbase=98 npert=98 matched=97 n_episodes=1 first_div=2022-06-29 first_resync=2022-07-14 first_dur_td=11 perm_resync=2022-07-14 fin_base=1.6742 fin_pert=1.8155 ratio=1.0844
+SEED arm=skip_sealed seed=1 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=4.2160 fin_pert=4.2160 ratio=1.0000
+SEED arm=skip_sealed seed=2 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=2.1243 fin_pert=2.1243 ratio=1.0000
+SEED arm=skip_sealed seed=3 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=5.2558 fin_pert=5.2558 ratio=1.0000
+SEED arm=skip_sealed seed=4 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=4.0497 fin_pert=4.0497 ratio=1.0000
+SEED arm=skip_sealed seed=5 nbase=98 npert=98 matched=96 n_episodes=2 first_div=2022-06-29 first_resync=2022-07-14 first_dur_td=11 perm_resync=2022-11-17 fin_base=2.3498 fin_pert=2.3529 ratio=1.0013
+SEED arm=skip_sealed seed=6 nbase=98 npert=98 matched=97 n_episodes=1 first_div=2022-08-24 first_resync=2022-09-07 first_dur_td=10 perm_resync=2022-09-07 fin_base=2.4955 fin_pert=2.8386 ratio=1.1375
+SEED arm=skip_sealed seed=7 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=1.3556 fin_pert=1.3556 ratio=1.0000
+SEED arm=skip_sealed seed=8 nbase=98 npert=98 matched=97 n_episodes=1 first_div=2022-06-29 first_resync=2022-07-14 first_dur_td=11 perm_resync=2022-07-14 fin_base=3.7019 fin_pert=3.4719 ratio=0.9379
+SEED arm=skip_sealed seed=9 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=2.4340 fin_pert=2.4340 ratio=1.0000
+SEED arm=skip_sealed seed=10 nbase=98 npert=98 matched=97 n_episodes=1 first_div=2022-06-29 first_resync=2022-07-14 first_dur_td=11 perm_resync=2022-07-14 fin_base=1.8675 fin_pert=1.9003 ratio=1.0176
+SEED arm=skip_sealed seed=11 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=3.2854 fin_pert=3.2854 ratio=1.0000
+SEED arm=skip_sealed seed=12 nbase=98 npert=98 matched=97 n_episodes=1 first_div=2022-08-24 first_resync=2022-09-07 first_dur_td=10 perm_resync=2022-09-07 fin_base=1.9794 fin_pert=1.8832 ratio=0.9514
+SEED arm=skip_sealed seed=13 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=1.8493 fin_pert=1.8493 ratio=1.0000
+SEED arm=skip_sealed seed=14 nbase=98 npert=98 matched=97 n_episodes=1 first_div=2022-05-31 first_resync=2022-06-15 first_dur_td=10 perm_resync=2022-06-15 fin_base=5.4812 fin_pert=4.1812 ratio=0.7628
+SEED arm=skip_sealed seed=15 nbase=98 npert=98 matched=97 n_episodes=1 first_div=2022-06-29 first_resync=2022-07-14 first_dur_td=11 perm_resync=2022-07-14 fin_base=0.5091 fin_pert=0.4695 ratio=0.9221
+SEED arm=skip_sealed seed=16 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=1.2129 fin_pert=1.2129 ratio=1.0000
+SEED arm=skip_sealed seed=17 nbase=98 npert=98 matched=97 n_episodes=1 first_div=2022-06-29 first_resync=2022-07-14 first_dur_td=11 perm_resync=2022-07-14 fin_base=1.1377 fin_pert=1.1269 ratio=0.9905
+SEED arm=skip_sealed seed=18 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=0.5391 fin_pert=0.5391 ratio=1.0000
+SEED arm=skip_sealed seed=19 nbase=98 npert=98 matched=97 n_episodes=1 first_div=2022-11-03 first_resync=2022-11-17 first_dur_td=10 perm_resync=2022-11-17 fin_base=1.5666 fin_pert=1.5069 ratio=0.9619
+SEED arm=skip_sealed seed=20 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=0.9548 fin_pert=0.9548 ratio=1.0000
+SEED arm=skip_sealed seed=21 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=3.0869 fin_pert=3.0869 ratio=1.0000
+SEED arm=skip_sealed seed=22 nbase=98 npert=98 matched=97 n_episodes=1 first_div=2022-08-24 first_resync=2022-09-07 first_dur_td=10 perm_resync=2022-09-07 fin_base=1.7011 fin_pert=1.6501 ratio=0.9700
+SEED arm=skip_sealed seed=23 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=2.3506 fin_pert=2.3506 ratio=1.0000
+SEED arm=skip_sealed seed=24 nbase=98 npert=98 matched=97 n_episodes=1 first_div=2026-08-19 first_resync=2026-09-02 first_dur_td=10 perm_resync=2026-09-02 fin_base=2.6037 fin_pert=2.4324 ratio=0.9342
+SEED arm=skip_sealed seed=25 nbase=98 npert=98 matched=96 n_episodes=2 first_div=2022-06-29 first_resync=2022-07-14 first_dur_td=11 perm_resync=2024-04-30 fin_base=3.0369 fin_pert=2.9151 ratio=0.9599
+SEED arm=skip_sealed seed=26 nbase=98 npert=98 matched=97 n_episodes=1 first_div=2022-05-31 first_resync=2022-06-15 first_dur_td=10 perm_resync=2022-06-15 fin_base=3.5985 fin_pert=3.7490 ratio=1.0418
+SEED arm=skip_sealed seed=27 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=3.2258 fin_pert=3.2258 ratio=1.0000
+SEED arm=skip_sealed seed=28 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=2.3386 fin_pert=2.3386 ratio=1.0000
+SEED arm=skip_sealed seed=29 nbase=98 npert=98 matched=96 n_episodes=2 first_div=2022-05-17 first_resync=2022-05-31 first_dur_td=10 perm_resync=2024-04-30 fin_base=1.7552 fin_pert=1.5813 ratio=0.9010
+ARM arm=skip_sealed seeds_diverged=15/30 episodes_pooled=18 censored_episodes=0 dur_td[n=18 med=10.5 p10=10.0 p90=12.8 min=10 max=17 mean=11.2] first_ep_dur_td[n=15 med=10.0 p10=10.0 p90=11.0 min=10 max=11 mean=10.5] share_dur_le10=0.5000 le30=1.0000 le60=1.0000 le120=1.0000 le250=1.0000 med_ratio=1.0000 med_diff=+0.0004
+POOLED all9arms episodes=1079 censored=38 dur_td n=1041 med=29.0 p10=10.0 p25=18.0 p75=48.0 p90=90.0 min=10 max=154 mean=40.0 cal_days med=42 p90=133 max=230 le10=0.1143 le30=0.5293 le60=0.8232 le120=0.9491 le250=1.0000 gt250=0.0000
+HIST all9arms 0-10:119 11-30:432 31-60:306 61-120:131 121-250:53 251-inf:0
+POOLED oneoff_force_stop episodes=363 censored=16 dur_td n=347 med=29.0 p10=18.0 p25=18.0 p75=53.5 p90=154.0 min=11 max=154 mean=50.6 cal_days med=46 p90=230 max=230 le10=0.0000 le30=0.5072 le60=0.7666 le120=0.8588 le250=1.0000 gt250=0.0000
+HIST oneoff_force_stop 0-10:0 11-30:176 31-60:90 61-120:32 121-250:49 251-inf:0
+POOLED persistent_filter_sealed episodes=716 censored=22 dur_td n=694 med=29.0 p10=10.0 p25=12.0 p75=45.0 p90=75.0 min=10 max=150 mean=34.7 cal_days med=42 p90=112 max=220 le10=0.1715 le30=0.5403 le60=0.8516 le120=0.9942 le250=1.0000 gt250=0.0000
+HIST persistent_filter_sealed 0-10:119 11-30:256 31-60:216 61-120:99 121-250:4 251-inf:0
+TRIALS arms=9 perturbations x30 seeds, costs 3 (paths identical), new_param_search=0, episodes pooled non-independent
+NOTE resync requires identical (sym,ent,ex); same-day same-stock re-entry with different exit counts unmatched; duration from first unmatched entry, not perturbation trigger day (force/stop trigger precedes first unmatched entry by construction in most cases); earn_filter/pretend/skip are persistent rule changes so resync is temporary and re-divergence follows; force/stop are state-contingent one-off exits but can recur on later trades.
