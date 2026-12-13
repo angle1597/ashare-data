@@ -1,0 +1,31 @@
+SRC terminal 2144_classify_2149_ring1_2158_signal=['ATTEMPT_UNFILLED', 'FILLED', 'NOT_ISSUED', 'PRECHECK_FAIL']
+SRC terminal 2158_panic_daykind=['A(day)']
+SRC terminal 2160_2169_probe_dryrun=['FILLED', 'WHATEVER']
+SRC terminal 2164_probe_rows_bool=['True']
+SRC terminal 2166_rehearsal=['attempt_filled', 'attempt_unfilled', 'not_issued', 'precheck_fail', 'zero_day']
+SRC terminal 2167_rehearsal=['filled_downgraded', 'filled_verified', 'not_issued', 'pre_fail', 'unfilled', 'zero_downgraded', 'zero_verified']
+SRC leg 2150_48enum=['62', 'PANIC', 'W4']
+SRC leg formal_labels=['FORMAL', 'FORMAL0932', 'formal', '正式09:32']
+SRC leg panic_labels=['PANIC', 'panic', '恐慌']
+SRC leg cold_labels=['62', '62冷门']
+terminal distinct sourced values=18 (str=17 bool=1)
+COUNTERFACTUAL closed2144set rejects sourced variants n=14 ['A(day)', 'True', 'WHATEVER', 'attempt_filled', 'attempt_unfilled', 'filled_downgraded', 'filled_verified', 'not_issued', 'pre_fail', 'precheck_fail', 'unfilled', 'zero_day', 'zero_downgraded', 'zero_verified']
+PASS no定版 declaration for probe terminal/leg domain 
+PASS decision B existence-only B_维持未核实只记存在性
+PASS terminal spellings conflict (>1 source set, pairwise unequal) 
+PASS closed 2144 set would reject sourced variants n=14
+PASS 48 leg enum has no formal code 
+PASS formal leg has >=4 competing labels 
+PASS panic leg has >=3 competing labels 
+PASS formal FILLED existence RECORDABLE_EXISTENCE_ONLY+UNVERIFIED_VALUE
+PASS panic lowercase rehearsal spelling recorded unverified RECORDABLE_EXISTENCE_ONLY+UNVERIFIED_VALUE
+PASS 2167 downgraded spelling recorded unverified RECORDABLE_EXISTENCE_ONLY+UNVERIFIED_VALUE
+PASS 2164 bool True presence recorded unverified RECORDABLE_EXISTENCE_ONLY+UNVERIFIED_VALUE
+PASS unknown WHATEVER recorded unverified(not legalised) RECORDABLE_EXISTENCE_ONLY+UNVERIFIED_VALUE
+PASS missing terminal rejected MISSING:terminal
+PASS empty terminal rejected MISSING:terminal
+PASS missing leg rejected MISSING:leg
+PASS leg mismatch rejected LEG_MISMATCH
+PASS extra counted field rejected EXTRA_OR_MISSING_FIELD
+TABLE first-day: record probe5 identity + terminal/leg presence + verbatim value flagged UNVERIFIED; do NOT validate enum legality, do NOT enter judging denominator, do NOT normalise spellings (normalisation map itself unverified); upgrade only when upstream定版升v1
+SUMMARY checks=17 pass=17 fail=0
