@@ -1,0 +1,71 @@
+CHECK report_contains[只预注册，不判定] PASS
+CHECK report_contains[样本=12-14起纸面逐笔] PASS
+CHECK report_contains[判死线预先固定不许事后改] PASS
+CHECK report_contains[无新回测] PASS
+CHECK report_contains[2.2633] PASS
+CHECK report_contains[2.4006] PASS
+CHECK report_contains[1.8616] PASS
+CHECK report_contains[1.8718] PASS
+CHECK report_contains[0.9615] PASS
+CHECK report_contains[0.9957] PASS
+CHECK report_contains[2.4260] PASS
+CHECK report_contains[2.7549] PASS
+CHECK report_contains[1.9305] PASS
+CHECK report_contains[2.2613] PASS
+CHECK report_contains[中位>0.15%候选降级] PASS
+CHECK report_contains[0.1%过 / 0.2%不过] PASS
+CHECK report_contains[恰等于 0.15% 不降级] PASS
+CHECK report_contains[不证明] PASS
+CHECK report_contains[slippage_pct = (first_min_price - auction_price) / auction_price * 100] PASS
+CHECK report_contains[slippage_pct = (auction_price - first_min_price) / auction_price * 100] PASS
+CHECK report_contains[dev_auction_signal_pct] PASS
+CHECK report_contains[dev_close_first_pct] PASS
+CHECK report_contains[09:25] PASS
+CHECK report_contains[09:31] PASS
+CHECK report_contains[不用日线 open 冒充] PASS
+CHECK report_contains[有效腿满 30 腿] PASS
+CHECK report_contains[买腿≥10] PASS
+CHECK report_contains[卖腿≥10] PASS
+CHECK report_contains[只记录不判定] PASS
+CHECK report_contains[第 180 个交易日] PASS
+CHECK report_contains[p75] PASS
+CHECK report_contains[p90] PASS
+CHECK report_contains[missing_auction] PASS
+CHECK report_contains[missing_first_min] PASS
+CHECK report_contains[sealed_limit] PASS
+CHECK report_contains[缺失率] PASS
+CHECK report_contains[>30%] PASS
+CHECK report_contains[403/429] PASS
+CHECK report_contains[禁止事后改判死线] PASS
+CHECK report_contains[禁止挑笔] PASS
+CHECK report_contains[禁止扫阈值救活] PASS
+CHECK report_contains[禁止提前判定] PASS
+CHECK report_contains[未核实] PASS
+CHECK field_in_report[trade_id] PASS
+CHECK field_in_report[leg_id] PASS
+CHECK field_in_report[strategy_id] PASS
+CHECK field_in_report[signal_date] PASS
+CHECK field_in_report[leg_date] PASS
+CHECK field_in_report[side] PASS
+CHECK field_in_report[code] PASS
+CHECK field_in_report[signal_price] PASS
+CHECK field_in_report[auction_price] PASS
+CHECK field_in_report[auction_source] PASS
+CHECK field_in_report[first_min_price] PASS
+CHECK field_in_report[first_min_source] PASS
+CHECK field_in_report[close_price] PASS
+CHECK field_in_report[price_source] PASS
+CHECK field_in_report[dev_auction_signal_pct] PASS
+CHECK field_in_report[dev_close_first_pct] PASS
+CHECK field_in_report[slippage_pct] PASS
+CHECK field_in_report[valid_flag] PASS
+CHECK field_in_report[missing_reason] PASS
+CHECK field_in_report[notes] PASS
+CHECK csv_header_field_count_20 PASS
+CHECK csv_header_unique_fields PASS
+CHECK csv_header_no_spaces PASS
+CHECK no_verdict_claimed PASS
+TEMPLATE_CSV_HEADER trade_id,leg_id,strategy_id,signal_date,leg_date,side,code,signal_price,auction_price,auction_source,first_min_price,first_min_source,close_price,price_source,dev_auction_signal_pct,dev_close_first_pct,slippage_pct,valid_flag,missing_reason,notes
+FIELD_COUNT 20
+SUMMARY checks=67 pass=67 fail=0
+VERDICT preregistration_only sample=0 kill_line_median_gt_0.15pct min_valid_legs=30 min_buy=10 min_sell=10
