@@ -1,0 +1,23 @@
+== 2211 三前置真实落盘字段定位（只定位不真抓取）==
+tree blobs=7999 truncated=False; code_search已知词total=0（索引不可用,不作不存在证据）
+扫描: 非helper文本644个(bad=0) 命中=['research/HELPER_TODO.md']; helper>=2100文本329个(bad=0) 命中94个 ext={'py': 32, 'txt': 31, 'md': 31}
+P1 逐行分类 候选字段=['classification_explicit', 'filled_verified', 'filled_downgraded'] 真实落盘定位=None（未核实）
+P2 main_counted 候选字段=['main_counted', 'main_counted_explicit'] 真实落盘定位=None（未核实）
+P3 对账PASS 候选字段=['reconciliation_pass'] 真实落盘定位=None（未核实）
+明示位字段classification_explicit/reconciliation_pass仅见于规格目录['2185_任务', '2201_任务', '2205_任务', '2206_任务']
+账本模板127表头无三前置列; paper_tracking表头=日期|股票|买入价|状态|备注无三前置列
+CHECK tree_complete_not_truncated PASS
+CHECK code_search_zero_not_used_as_absence PASS
+CHECK nonhelper_all_scanned_no_bad PASS
+CHECK nonhelper_only_todo_mentions PASS
+CHECK helper2100_all_scanned_no_bad PASS
+CHECK helper_hits_only_spec_ext_no_data_file PASS
+CHECK explicit_fields_only_in_spec_dirs PASS
+CHECK filename_no_main_counted PASS
+CHECK ledger_template_no_precondition_cols PASS
+CHECK paper_tracking_no_precondition_cols PASS
+CHECK all_three_unlocated_unverified PASS
+VERDICT first_window_judgeable=False filled_verified=None landing=NO_GO_REFUSE_DENOM
+CHECK unlocated_keeps_first_window_unjudgeable_none_not_zero PASS
+SUMMARY checks=12 pass=12 fail=0
+CONCLUSION 三前置真实落盘字段在已扫描范围内均未定位到（仅helper规格词与TODO提及，账本模板无对应列，未扫描范围未核实），维持首窗不可判、filled_verified=None不填0，正式过线0。
