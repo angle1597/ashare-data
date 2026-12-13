@@ -1,0 +1,38 @@
+RULE1457 Q1 回填按seq全局严格递增推进: 每步新轮询seq=上一步+1, 同轮同源多行共享同一seq与fetch_ts(1452 M5)
+RULE1457 Q2 seq与fetch_ts同序: seq越大fetch_ts不得越小; 同seq不得对应两个fetch_ts
+RULE1457 Q3 每行fetch_seq跨步非递减, fetch三件套每步同生同死(1452 M3), 不得回退到未核实
+RULE1457 Q4 W4 arrival四字段只许未核实->实填一次: first_arrival一经锁定, 后续轮询只更新fetch三件套, 不得覆盖/回填改写
+RULE1457 Q5 first_arrival_seq<=当前fetch_seq且其fetch_ts须等于该seq轮询的fetch_ts; approx=(first_arrival-09:25:00)秒, by_deadline=(first_arrival<=09:29:00)
+RULE1457 Q6 eps/maskA收盘账arrival四字段全程恒未核实(1452 M4), 收盘轮询seq排在W4竞价轮询之后, 不得倒填竞价时刻
+RULE1457 Q7 标注全程恒定: src_ts/src_lag_s/freshness_verdict恒未核实, lag_label恒approx_arrival_not_src_lag_未核实, 不因到齐/收盘/复抓改写
+RULE1457 Q8 sz001234两账同轮共享seq且原始收盘值一致(1452 M7); 复抓只更新fetch三件套, 原始值与标注不变
+STEP1457 S0_empty ok=1 fails=[] w4_arrived=0/20 by_deadline=0 late=0 seqs=[] close_arrival_filled=0 annot_ok_rows=25/25
+STEP1457 S1_w4_polled_none_arrived ok=1 fails=[] w4_arrived=0/20 by_deadline=0 late=0 seqs=[1] close_arrival_filled=0 annot_ok_rows=25/25
+STEP1457 S2_w4_arrived12 ok=1 fails=[] w4_arrived=12/20 by_deadline=12 late=0 seqs=[2] close_arrival_filled=0 annot_ok_rows=25/25
+STEP1457 S3_w4_arrived17 ok=1 fails=[] w4_arrived=17/20 by_deadline=17 late=0 seqs=[3] close_arrival_filled=0 annot_ok_rows=25/25
+STEP1457 S4_w4_arrived20_late3 ok=1 fails=[] w4_arrived=20/20 by_deadline=17 late=3 seqs=[4] close_arrival_filled=0 annot_ok_rows=25/25
+STEP1457 S5_close_fetched ok=1 fails=[] w4_arrived=20/20 by_deadline=17 late=3 seqs=[4, 5] close_arrival_filled=0 annot_ok_rows=25/25
+STEP1457 S6_close_refetched ok=1 fails=[] w4_arrived=20/20 by_deadline=17 late=3 seqs=[4, 6] close_arrival_filled=0 annot_ok_rows=25/25
+BATCH1457 first_seq=2 n=12 approx_s=31.0 by_deadline=True first_ts=2026-12-14T09:25:31.000+08:00
+BATCH1457 first_seq=3 n=5 approx_s=239.5 by_deadline=True first_ts=2026-12-14T09:28:59.500+08:00
+BATCH1457 first_seq=4 n=3 approx_s=271.0 by_deadline=False first_ts=2026-12-14T09:29:31.000+08:00
+HIST1457 steps=7 ok=1 fails=[] w4_fetch_seq_final=4 close_fetch_seq_final=6 sz001234_eps_seq=6 sz001234_maskA_seq=6
+MUT1457 first_arrival_overwritten_by_later_poll caught=1
+MUT1457 arrival_retracted_to_unverified caught=1
+MUT1457 seq_reused_diff_ts caught=1
+MUT1457 seq_ts_order_inverted caught=1
+MUT1457 fetch_seq_regressed caught=1
+MUT1457 fetch_retracted caught=1
+MUT1457 first_seq_after_fetch_seq caught=1
+MUT1457 first_ts_not_seq_ts caught=1
+MUT1457 approx_wrong caught=1
+MUT1457 deadline_verdict_flipped_late caught=1
+MUT1457 arrival_half_filled_midway caught=1
+MUT1457 src_ts_filled_at_close caught=1
+MUT1457 lag_label_rewritten_on_refetch caught=1
+MUT1457 freshness_pass_after_arrival caught=1
+MUT1457 close_arrival_filled caught=1
+MUT1457 sz001234_raw_mismatch caught=1
+MUT1457 fetch_trio_half_at_transition caught=1
+MUT1457 trade_date_drift caught=1
+SUMMARY1457 steps_ok=7/7 hist_ok=1 mutations_caught=18/18 rows=25 fetch_fields=13 seq_rules=8 w4_arrived_final=20 by_deadline=17 late=3 real_fetch=0 orders=0 counted=0 dryrun_only=1 synth=1
