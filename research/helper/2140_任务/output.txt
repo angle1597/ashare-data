@@ -1,0 +1,56 @@
+== 验收字段清单 ==
+FIELD leg_id/trade_id/strategy_id/signal_date/leg_date/side/code | 事前 | 必填=是 | code 6位、side buy/sell、leg_id防重；不合格抛错不记录(2115)
+FIELD signal_price | 事前(前收) | 必填=否 | 缺失只dev_auction_signal_pct留空+notes，不使滑点腿失效(2115)
+FIELD auction_price | 09:25竞价 | 必填=是(有效腿) | 有限且>0；缺失->missing_auction, valid_flag=0, slippage留空，不用日线open冒充
+FIELD auction_source | 09:25竞价 | 必填=是 | 须标源标识；源可达性/403/429处置见失败一；未标源不验收(未核实)
+FIELD capture_ts_auction | 09:25后 | 必填=是(清单新增留痕) | 记录实际抓取时刻；迟抓/补抓须在notes标明，不得冒充09:25实时快照(实抓未核实,2134)
+FIELD first_min_price | 09:31首分钟 | 必填=是(有效腿) | bar_close=09:31 bar收盘(end)或last_trade=09:30:00<=t<09:31:00末笔，二选一逐腿标注不混用(2115)
+FIELD first_min_source | 09:31首分钟 | 必填=是 | 须含定义(bar_close/last_trade)+源+bar_label；HF须end，start硬拒(2122/2127)
+FIELD bar_label/bar_label_verified | 事前声明 | 必填=是 | 默认end；HF start即使verified=true仍拒；非HF start须verified=true；未知源end警告+留痕source_label_unverified(2127)
+FIELD close_price/price_source | 收盘后 | 必填=否 | 缺失只dev_close_first_pct留空+notes，不使滑点腿失效(2115)
+FIELD status(sealed_limit/suspended/not_executed) | 当日 | 必填=条件 | 显式传入优先于missing_*；valid_flag=0不插补(2115)
+FIELD slippage_pct/dev_* | 事后计算 | 必填=有效腿是 | 买(first-auction)/auction*100 卖反向，带符号不截断；缺失腿slippage留空(2115)
+FIELD valid_flag/missing_reason/notes | 事后 | 必填=是 | 优先级 sealed/suspended/not_executed > missing_auction > missing_first_min > anomaly_price(2115)
+PASS fields20_exact 
+PASS acceptance_covers_0925_and_0931 
+
+== 基线(构造,非真实行情): 正常腿 ==
+BASE valid=1 reason='' slippage=0.5000% action=accept: 有效腿入汇总(只记录不判定,W4判死线未核实)
+PASS base_valid_slippage_0.5 
+
+== 失败一: 09:25竞价源403/429 (或竞价价缺失) ==
+F1 valid=0 reason=missing_auction slippage=None action=STOP_NO_RETRY: 403/429立停记录,不绕过不重试风暴,本腿记missing_auction,当日该源停采待人工核实
+PASS f1_429_stop_missing_auction 
+F1b valid=0 reason=missing_auction action=record_only: 不用日线open/close冒充竞价价,回退=只记缺失腿
+PASS f1b_missing_auction_no_daily_open_substitute 
+
+== 失败二: 09:31首分钟缺失 / HF误标start ==
+F2 valid=0 reason=missing_first_min slippage=None action=record_only: 不拿09:30竞价bar/相邻分钟冒充首分钟,回退=只记缺失腿
+PASS f2_missing_first_min_no_adjacent_bar 
+F2b HF start -> ValueError: HF start refused (2122/2127) (CLI应exit2零落盘,2127)
+PASS f2b_hf_start_hard_refused_even_verified 
+F2c 非HF start未verified -> ValueError: non-HF start requires bar_label_verified=true (2127)
+PASS f2c_nonhf_start_unverified_refused 
+F2d 未知源end valid=1 action=accept: 有效腿入汇总(只记录不判定,W4判死线未核实) WARN source_label_unverified留痕
+PASS f2d_unknown_end_warns_traces 
+
+== 失败三: 封板/停牌/异常价 (优先级) ==
+F3 sealed_limit valid=0 reason=sealed_limit action=record_only: valid_flag=0,slippage留空,不插补
+PASS f3_sealed_limit_priority_over_missing 
+F3 suspended valid=0 reason=suspended action=record_only: valid_flag=0,slippage留空,不插补
+PASS f3_suspended_priority_over_missing 
+F3 not_executed valid=0 reason=not_executed action=record_only: valid_flag=0,slippage留空,不插补
+PASS f3_not_executed_priority_over_missing 
+F3 anomaly valid=0 reason=anomaly_price action=record_only: 异常价不修正不插补,留原始值供审计
+PASS f3_anomaly_price 
+PASS priority_auction_over_first_min 
+
+== 回退口径汇总 ==
+FALLBACK 1)任一失败: valid_flag=0+missing_reason+slippage留空,只记录不判定,不插补不冒充
+FALLBACK 2)403/429: 立停该源当日采集并记录,不绕过/不换源冒充同源;换源须新源先按2122核bar_label
+FALLBACK 3)HF历史回补: 2026-08-07后覆盖未核实(2122),不得默认HF已更新;深市09:30bar量混首笔不可当纯竞价
+FALLBACK 4)实抓未验收前: 纸面腿只记构造/缺失状态,不宣称数据源就绪(2134),不报过线
+PASS fallback_lines_printed 
+
+SUMMARY checks=15 pass=15 fail=0
+VERDICT checklist_finalized dry_run_3_failures_simulated no_fetch live_reachability_unverified record_only
