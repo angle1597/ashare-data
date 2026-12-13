@@ -1,0 +1,105 @@
+PANEL T=727 N=3282 days 2023-12-12..2026-12-11 rows=2313238 amount_missing=11703 isST_missing=9575
+SPEC entry_window 2024-03-15..2026-12-11 open_band=[0.96,0.97] rp60<=0.5 price>=3 limitup_R>=0.095 prev2_not_limitup hold=1d cost=0.005 line=0.005 maintain=0.01+weekly_t>2
+UNIVERSE symbols_with_rows=3282 main_board=3282 (1557 report: 3282 with rows, universe 3446 incl delisted - not re-derived here)
+FUNNEL pre_open_candidates=6416 -> in_band_signals=137 signal_days=100 zero_lot_f0=2 hold_gt1=2
+  YEAR 2024: signals=20 signal_days=18 net_mean=0.00545 gross_mean=0.01045 f0=0
+  YEAR 2025: signals=26 signal_days=22 net_mean=0.00830 gross_mean=0.01330 f0=0
+  YEAR 2026: signals=91 signal_days=60 net_mean=-0.00628 gross_mean=-0.00128 f0=2
+F0_SIGNALS (event layer, chronological index 1-based):
+  f0 event#99 entry=2026-08-10 sym=sz001232 px=191.00 gross=-0.11471 net=-0.11971 capnet=-0.00000 hold=1
+  f0 event#118 entry=2026-11-05 sym=sh603186 px=140.40 gross=0.00855 net=0.00355 capnet=0.00000 hold=1
+VALIDATION fin_med=1.2270 seg2026_med=0.8369 trades/seed=83 (1557/1552/1562 target 1.2270/0.8369/83)
+  exec trades/seed all30=[83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83]
+  exec f0 per seed: min=1 max=1
+  exec f0 trade# per seed: [[64], [64], [64], [64], [64], [64], [64], [64], [64], [64], [64], [64], [64], [64], [64], [64], [64], [64], [64], [64], [64], [64], [64], [64], [64], [64], [64], [64], [64], [64]]
+
+== P2 PORTFOLIO (exec 30 seeds, capital f-weighted) ==
+  cost=0.0025 fin_med=1.4827 p10=1.1229 p90=1.7583
+  cost=0.0050 fin_med=1.2270 p10=0.9292 p90=1.4568
+  cost=0.0100 fin_med=0.8391 p10=0.6353 p90=0.9988
+  cost=0.0050 maxdd_med=-0.3620 p10=-0.4911 p90=-0.3217
+  seg 2024-03-15..2025-12-31 med_ratio=1.5156 (1562 cites 1.5156 from 1557; ratio-to-start here may differ in base) seg2026_med=0.8369
+  year 2024: terminal_ratio_med=1.1384 window=2024-03-15..2024-12-31
+  year 2025: terminal_ratio_med=1.3436 window=2025-01-02..2025-12-31
+  year 2026: terminal_ratio_med=0.8369 window=2026-01-05..2026-12-11
+
+== A) 1362 EVENT LAYER (incl f=0, same-day all count, unweighted net) ==
+  EVENT_incl_f0(=1362/C3) net: n=137 cum@50=0.00649 batch50(n=50,day=2026-03-04,mean=0.00649) batch100(n=100,day=2026-08-13,mean=0.00259) cum@end=-0.00180 roll50@end=-0.00533 dist_roll=-0.01033 dist_cum=-0.00680 roll_windows_below=67/88=0.7614 last50_window=2026-07-22..2026-12-09
+  EVENT_incl_f0(=1362/C3) net weekly_t(1362def) all: weeks=62 t=0.1177 weekmean=0.00084; last50: weeks=17 t=-0.4474
+  EVENT_incl_f0(=1362/C3) net classify cum@end=below_retire_line(<0.005) batch50=gray(extend_to_100_per_1362; undefined_per_92; binary_per_1557) roll50@end=below_retire_line(<0.005)
+  EVENT_incl_f0(=1362/C3) net 2026only: n=91 mean=-0.00628
+
+== C4) EVENT EXCL f=0 (sensitivity; 1362 explicitly includes, this is NOT 1362) ==
+  EVENT_excl_f0(C4) net: n=135 cum@50=0.00649 batch50(n=50,day=2026-03-04,mean=0.00649) batch100(n=100,day=2026-08-14,mean=0.00300) cum@end=-0.00097 roll50@end=-0.00390 dist_roll=-0.00890 dist_cum=-0.00597 roll_windows_below=65/86=0.7558 last50_window=2026-07-21..2026-12-09
+  EVENT_excl_f0(C4) net weekly_t(1362def) all: weeks=62 t=0.1388 weekmean=0.00098; last50: weeks=17 t=-0.3760
+  EVENT_excl_f0(C4) net classify cum@end=below_retire_line(<0.005) batch50=gray(extend_to_100_per_1362; undefined_per_92; binary_per_1557) roll50@end=below_retire_line(<0.005)
+  EVENT_excl_f0(C4) net 2026only: n=89 mean=-0.00512
+
+== B/C2) 1557 EXECUTION LAYER (only filled shares>0 count, S06) ==
+  EXEC_excl_f0(=1557/C2) net: n/seed=[82]
+  EXEC_excl_f0(=1557/C2) net cum@50: med=0.01218 p10=0.00755 p90=0.01405 share<line=0.000 (0/30) dist_med=0.00718
+  EXEC_excl_f0(=1557/C2) net cum@end: med=0.00362 p10=-0.00052 p90=0.00605 share<line=0.733 (22/30) dist_med=-0.00138
+  EXEC_excl_f0(=1557/C2) net roll50@end: med=0.00065 p10=-0.00763 p90=0.00382 share<line=0.933 (28/30) dist_med=-0.00435
+  EXEC_excl_f0(=1557/C2) net first_roll50_cross: seeds=30/30 med_trade#=53.0 range=(51, 58)
+  EXEC_excl_f0(=1557/C2) net first_cum_cross: seeds=24/30 med_trade#=58.0 range=(51, 81)
+  EXEC_excl_f0(=1557/C2) net weekly_t(1362def applied to exec, sensitivity only) all_med=0.5163 last50_med=0.0066 (1557 does not define exec weekly t: unverified as trigger)
+  EXEC_excl_f0(=1557/C2) net 2026only: n/seed_med=48 mean_med=-0.00280 share<line=1.000
+
+== C1) ENGINE-HISTORICAL EXEC INCL f=0 (83/seed; conflicts with 1557 S06) ==
+  EXEC_incl_f0(C1) net: n/seed=[83]
+  EXEC_incl_f0(C1) net cum@50: med=0.01218 p10=0.00755 p90=0.01405 share<line=0.000 (0/30) dist_med=0.00718
+  EXEC_incl_f0(C1) net cum@end: med=0.00213 p10=-0.00196 p90=0.00453 share<line=0.933 (28/30) dist_med=-0.00287
+  EXEC_incl_f0(C1) net roll50@end: med=-0.00490 p10=-0.01318 p90=-0.00173 share<line=1.000 (30/30) dist_med=-0.00990
+  EXEC_incl_f0(C1) net first_roll50_cross: seeds=30/30 med_trade#=53.0 range=(51, 58)
+  EXEC_incl_f0(C1) net first_cum_cross: seeds=29/30 med_trade#=58.0 range=(51, 82)
+  EXEC_incl_f0(C1) net weekly_t(1362def applied to exec, sensitivity only) all_med=0.4874 last50_med=-0.4527 (1557 does not define exec weekly t: unverified as trigger)
+  EXEC_incl_f0(C1) net 2026only: n/seed_med=49 mean_med=-0.00518 share<line=1.000
+
+== CAPNET对照 (f*net; never trigger per 1557/1362 sensitivity-only) ==
+  EVENT_incl_f0 capnet: n=137 cum@50=0.00660 batch50(n=50,day=2026-03-04,mean=0.00660) batch100(n=100,day=2026-08-13,mean=0.00485) cum@end=0.00044 roll50@end=-0.00137 dist_roll=-0.00637 dist_cum=-0.00456 roll_windows_below=63/88=0.7159 last50_window=2026-07-22..2026-12-09
+  EVENT_incl_f0 capnet weekly_t(1362def) all: weeks=62 t=0.3673 weekmean=0.00239; last50: weeks=17 t=-0.2202
+  EVENT_incl_f0 capnet classify cum@end=below_retire_line(<0.005) batch50=gray(extend_to_100_per_1362; undefined_per_92; binary_per_1557) roll50@end=below_retire_line(<0.005)
+  EVENT_incl_f0 capnet 2026only: n=91 mean=-0.00297
+  EXEC_excl_f0 capnet: n/seed=[82]
+  EXEC_excl_f0 capnet cum@50: med=0.01198 p10=0.00762 p90=0.01386 share<line=0.000 (0/30) dist_med=0.00698
+  EXEC_excl_f0 capnet cum@end: med=0.00436 p10=0.00073 p90=0.00674 share<line=0.633 (19/30) dist_med=-0.00064
+  EXEC_excl_f0 capnet roll50@end: med=0.00119 p10=-0.00580 p90=0.00470 share<line=0.933 (28/30) dist_med=-0.00381
+  EXEC_excl_f0 capnet first_roll50_cross: seeds=29/30 med_trade#=55.0 range=(52, 81)
+  EXEC_excl_f0 capnet first_cum_cross: seeds=21/30 med_trade#=58.0 range=(51, 82)
+  EXEC_excl_f0 capnet weekly_t(1362def applied to exec, sensitivity only) all_med=0.6471 last50_med=0.1395 (1557 does not define exec weekly t: unverified as trigger)
+  EXEC_excl_f0 capnet 2026only: n/seed_med=48 mean_med=-0.00192 share<line=1.000
+  EXEC_incl_f0 capnet: n/seed=[83]
+  EXEC_incl_f0 capnet cum@50: med=0.01198 p10=0.00762 p90=0.01386 share<line=0.000 (0/30) dist_med=0.00698
+  EXEC_incl_f0 capnet cum@end: med=0.00431 p10=0.00072 p90=0.00666 share<line=0.633 (19/30) dist_med=-0.00069
+  EXEC_incl_f0 capnet roll50@end: med=-0.00168 p10=-0.00867 p90=0.00183 share<line=1.000 (30/30) dist_med=-0.00668
+  EXEC_incl_f0 capnet first_roll50_cross: seeds=30/30 med_trade#=55.0 range=(52, 83)
+  EXEC_incl_f0 capnet first_cum_cross: seeds=21/30 med_trade#=58.0 range=(51, 82)
+  EXEC_incl_f0 capnet weekly_t(1362def applied to exec, sensitivity only) all_med=0.7439 last50_med=-0.1539 (1557 does not define exec weekly t: unverified as trigger)
+  EXEC_incl_f0 capnet 2026only: n/seed_med=49 mean_med=-0.00188 share<line=1.000
+
+== DELTAS f=0 denominator (excl minus incl) ==
+  event cum50: incl=0.00649 excl=0.00649 delta=+0.00000
+  event cum_end: incl=-0.00180 excl=-0.00097 delta=+0.00083
+  event roll50: incl=-0.00533 excl=-0.00390 delta=+0.00144
+  exec(med) cum@50: incl=0.01218 excl=0.01218 delta=+0.00000
+  exec(med) cum@end: incl=0.00213 excl=0.00362 delta=+0.00149
+  exec(med) roll50@end: incl=-0.00490 excl=0.00065 delta=+0.00555
+  event batch50: incl n=50 mean=0.00649 excl n=50 mean=0.00649
+  event batch100: incl n=100 mean=0.00259 excl n=100 mean=0.00300
+
+== CROSS-CHECK vs 1562/1557 constants (tol 5e-5) ==
+  PASS event_incl cum50: recomputed=0.00649 target=0.00649
+  PASS event_incl cum_end: recomputed=-0.00180 target=-0.00180
+  PASS event_incl roll50: recomputed=-0.00533 target=-0.00533
+  PASS exec_incl cum@50 med: recomputed=0.01218 target=0.01218
+  PASS exec_incl cum@end med: recomputed=0.00213 target=0.00213
+  PASS exec_incl roll50 med: recomputed=-0.00490 target=-0.00490
+  PASS fin_med: recomputed=1.22698 target=1.22700
+  PASS seg2026_med: recomputed=0.83692 target=0.83690
+  funnel 6416/137/100: PASS
+  ALL_CROSSCHECK=PASS
+
+FORWARD92/1362 events_on_or_after_2026-12-14=0 panel_last_day=2026-12-11 (forward batch not started; historical readings above are sensitivity only)
+LAST_SIGNAL 2026-12-09 sz002848 FIRST_SIGNAL 2024-04-19 sh603065
+
+TRIALS new_params=0; compare-only, no adjudication/retirement/rule change; base W4 from prior ~15000 sets (1557 report), selection bias not removed; 2021-23 full-period ledger, control equal-weight diff t (cited 0.122 in 1557), auction fill/slippage, exact limit-up price source, price adjustment caliber: unverified here
