@@ -1,0 +1,35 @@
+BOOK1452 book=eps rows=1 orig_fields=10 fetch13=13 total_fields=23 arrival_applicable=0
+BOOK1452 book=maskA rows=4 orig_fields=7 fetch13=13 total_fields=20 arrival_applicable=0
+BOOK1452 book=W4 rows=20 orig_fields=9 fetch13=13 total_fields=22 arrival_applicable=1
+RULE1452 M1 三账每行齐13字段(trade_date,code+11并入), 缺一/多一即整行未核实; code=symbol后6位
+RULE1452 M2 空表初态: fetch_start_ts/fetch_ts/fetch_seq/arrival四字段=未核实, src_ts/src_lag_s/freshness_verdict恒字面量未核实, lag_label恒approx_arrival_not_src_lag_未核实
+RULE1452 M3 fetch三件套同生同死: fetch_start_ts/fetch_ts/fetch_seq要么全未核实(未抓)要么全实填(ISO8601毫秒+08:00/int>=1), 不得半填
+RULE1452 M4 arrival_lag_approx_s/first_arrival_*/arrival_by_deadline只对W4竞价有定义; eps/maskA收盘账恒未核实, 填数值/bool即违规
+RULE1452 M5 同一轮询同源多行共享同一fetch_seq与fetch_ts(1447每轮每源一次); 同seq不得对应两个fetch_ts, seq全局严格递增
+RULE1452 M6 snapshot_ts(1432 S8)与fetch_ts是两个时刻, 不得互填; src_ts(1432 S1)并入后恒未核实, 不得因S1登记而填具体时刻
+RULE1452 M7 sz001234在eps/maskA两账: 原始收盘值须一致(1432 S7); fetch出处可同轮共享或分轮各记, 但seq不得冲突复用
+RULE1452 M8 W4未到齐/pending时fetch三件套可记本轮轮询, arrival四字段仍未核实, 不得用fetch_ts冒充first_arrival
+EMPTY1452 rows=25 eps=1 maskA=4 W4=20 ok=1 fails=[]
+SYNTH1452 case=w4_arrived_plus_close_fetched ok=1 fails=[] w4_approx=6.2 w4_by_deadline=True close_arrival=未核实 freshness=未核实
+SYNTH1452 case=w4_pending_polled_not_arrived ok=1 fails=[] fetch_recorded=1 arrival=未核实
+MUT1452 drop_fetch_ts_w4 caught=1
+MUT1452 drop_lag_label_maskA caught=1
+MUT1452 extra_snapshot_as_fetch caught=1
+MUT1452 code_symbol_mismatch caught=1
+MUT1452 trade_date_wrong_eps caught=1
+MUT1452 src_ts_fabricated_w4 caught=1
+MUT1452 src_lag_numeric_maskA caught=1
+MUT1452 freshness_pass_eps caught=1
+MUT1452 lag_label_rewritten_w4 caught=1
+MUT1452 arrival_approx_on_eps caught=1
+MUT1452 by_deadline_on_maskA caught=1
+MUT1452 first_arrival_on_eps caught=1
+MUT1452 fetch_trio_half_filled caught=1
+MUT1452 fetch_ts_no_tz_maskA caught=1
+MUT1452 fetch_seq_zero caught=1
+MUT1452 seq_reused_diff_ts caught=1
+MUT1452 approx_value_wrong_w4 caught=1
+MUT1452 arrival_half_filled_w4 caught=1
+MUT1452 maskA_eps_raw_mismatch caught=1
+MUT1452 w4_row_dropped caught=1
+SUMMARY1452 empty_ok=1 synth_ok=1 pending_ok=1 mutations_caught=20/20 rows=25 fetch_fields=13 merge_rules=8 real_fetch=0 orders=0 counted=0 precheck_only=1
