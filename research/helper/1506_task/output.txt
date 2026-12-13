@@ -1,0 +1,21 @@
+1506 冷门Q1老段age重叠系数与Jaccard分歧登记
+来源: 1501_task/output.txt 原样继承; range_len=max-min; 只登记不升级; 新参数=0
+间隙内 n=5 ages=[199, 202, 203, 205, 218] range=[199,218] inside_len=19
+
+三组宽度构成:
+group | n | range | inside_len | group_len | inter | union | width_ratio_group/inside | overlap=inter/min | jaccard=inter/union | overlap-jaccard | inter/inside | inter/group
+带外快上 | n=4 | [202,219] | inside_len=19 | group_len=17 | inter=16 | union=20 | width_ratio=0.8947 | overlap=0.9412 | jaccard=0.8000 | diff=0.1412 | inter/inside=0.8421 | inter/group=0.9412
+带外慢下 | n=16 | [199,219] | inside_len=19 | group_len=20 | inter=19 | union=20 | width_ratio=1.0526 | overlap=1.0000 | jaccard=0.9500 | diff=0.0500 | inter/inside=1.0000 | inter/group=0.9500
+带外慢上 | n=3 | [199,205] | inside_len=19 | group_len=6 | inter=6 | union=19 | width_ratio=0.3158 | overlap=1.0000 | jaccard=0.3158 | diff=0.6842 | inter/inside=0.3158 | inter/group=1.0000
+
+1-jaccard 的宽度构成 (union = inter + inside多出 + 组多出):
+带外快上: union=20 = inter 16 + inside多出 3 + 组多出 1; 1-jaccard=0.2000 = (3+1)/20; 多出宽度中 inside侧占 0.7500, 组侧占 0.2500
+带外慢下: union=20 = inter 19 + inside多出 0 + 组多出 1; 1-jaccard=0.0500 = (0+1)/20; 多出宽度中 inside侧占 0.0000, 组侧占 1.0000
+带外慢上: union=19 = inter 6 + inside多出 13 + 组多出 0; 1-jaccard=0.6842 = (13+0)/19; 多出宽度中 inside侧占 1.0000, 组侧占 0.0000
+
+分歧解释:
+带外慢上: group_len=6 全含于间隙宽 inside_len=19 内 (range[199,205] 在 [199,218] 内), inter=6=group_len; overlap 分母取 min(19,6)=6 故 overlap=6/6=1.0000 (只问窄者是否被全含); jaccard 分母取 union=19 故 jaccard=6/19=0.3158 (还罚间隙侧多出的13宽, 占多出宽度100%); diff=0.6842, 为三组最大。
+带外慢下: group_len=20, inside_len=19, inter=19=inside_len (间隙全含于组range[199,219]内); overlap=19/min(19,20)=19/19=1.0000; jaccard=19/20=0.9500, 仅组侧多出1宽; 两者都高, diff=0.0500。
+带外快上: group_len=17, inside_len=19, inter=16, 两侧都多出 (inside多出3 + 组多出1); overlap=16/min(19,17)=16/17=0.9412; jaccard=16/20=0.8000; diff=0.1412, 居中。
+
+注: seed非独立 (同年末), 各组样本同源相关, 不作独立证据计数; 本项只登记度量分歧的算术构成, 不升级任何结论, 无过线候选, 新参数=0。
