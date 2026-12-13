@@ -1,0 +1,14 @@
+CHECK1 exact_match SYNTHETIC list_version='v2.1' baseline_version='v2.1' decision=ENABLE_GATE_PASS reasons=version_exact_match PASS
+CHECK2 version_mismatch SYNTHETIC list_version='v2.0' baseline_version='v2.1' decision=NO_GO+STOP reasons=mismatch:version PASS
+CHECK3 list_missing_none SYNTHETIC list_version=None baseline_version='v2.1' decision=NO_GO+STOP reasons=missing:list_version PASS
+CHECK4 baseline_missing_none SYNTHETIC list_version='v2.1' baseline_version=None decision=NO_GO+STOP reasons=missing:baseline_version PASS
+CHECK5 both_missing SYNTHETIC list_version=None baseline_version=None decision=NO_GO+STOP reasons=missing:list_version,missing:baseline_version PASS
+CHECK6 list_blank SYNTHETIC list_version='   ' baseline_version='v2.1' decision=NO_GO+STOP reasons=missing:list_version PASS
+CHECK7 baseline_empty SYNTHETIC list_version='v2.1' baseline_version='' decision=NO_GO+STOP reasons=missing:baseline_version PASS
+CHECK8 both_blank_same SYNTHETIC list_version='  ' baseline_version='  ' decision=NO_GO+STOP reasons=missing:list_version,missing:baseline_version PASS
+CHECK9 case_only_diff SYNTHETIC list_version='V2.1' baseline_version='v2.1' decision=NO_GO+STOP reasons=mismatch:version,case_only_difference PASS
+CHECK10 prefix_diff SYNTHETIC list_version='rel-v2.1' baseline_version='v2.1' decision=NO_GO+STOP reasons=mismatch:version,prefix_suffix_difference PASS
+CHECK11 suffix_diff SYNTHETIC list_version='v2.1-rc1' baseline_version='v2.1' decision=NO_GO+STOP reasons=mismatch:version,prefix_suffix_difference PASS
+CHECK12 whitespace_padded_diff SYNTHETIC list_version=' v2.1 ' baseline_version='v2.1' decision=NO_GO+STOP reasons=mismatch:version,whitespace_only_difference PASS
+CHECKS 12/12 PASS
+FORMAL_PASS_CANDIDATES 0
