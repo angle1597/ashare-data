@@ -1,0 +1,79 @@
+== 2128 canonical fill-denominator partition, constructed signals only ==
+canonical: executable=pre-checks(data/eligibility/leg-precondition); attempted=executable&reached_intended_time; sealed/suspended/lot/unverifiable=attempted_unfilled
+
+[LEDGER 15 constructed signals]
+S01 62_entry     buy  pre_fail=None            fill_fail=None               terminal=filled
+S02 62_entry     buy  pre_fail=None            fill_fail=sealed_limit_up    terminal=attempted_unfilled
+S03 62_entry     buy  pre_fail=ineligible_ST   fill_fail=None               terminal=non_executable
+S04 W4           buy  pre_fail=None            fill_fail=None               terminal=filled
+S05 W4           buy  pre_fail=None            fill_fail=None               terminal=filled
+S06 W4           buy  pre_fail=None            fill_fail=None               terminal=filled
+S07 W4           buy  pre_fail=band_outside    fill_fail=None               terminal=non_executable
+S08 PANIC_entry  buy  pre_fail=None            fill_fail=None               terminal=filled
+S09 PANIC_entry  buy  pre_fail=None            fill_fail=suspended          terminal=attempted_unfilled
+S10 formal0932   buy  pre_fail=None            fill_fail=None               terminal=filled
+S11 formal0932   buy  pre_fail=None            fill_fail=unverifiable       terminal=attempted_unfilled
+S12 62_exit      sell pre_fail=None            fill_fail=None               terminal=filled
+S13 62_entry     buy  pre_fail=None            fill_fail=lot_infeasible     terminal=attempted_unfilled
+S14 62_entry     buy  pre_fail=ineligible_ST   fill_fail=sealed_limit_up    terminal=non_executable
+S15 62_exit      sell pre_fail=None            fill_fail=sealed_limit_down  terminal=attempted_unfilled
+
+[CANONICAL metrics per stratum; ALL descriptive only]
+62_entry           issued=5 non_exe=2 executable/attempted=3 unfilled=2 filled=1 exec_rate=0.6000 fill_rate=0.3333 filled/issued=0.2000
+W4                 issued=4 non_exe=1 executable/attempted=3 unfilled=0 filled=3 exec_rate=0.7500 fill_rate=1.0000 filled/issued=0.7500
+PANIC_entry        issued=2 non_exe=0 executable/attempted=2 unfilled=1 filled=1 exec_rate=1.0000 fill_rate=0.5000 filled/issued=0.5000
+formal0932         issued=2 non_exe=0 executable/attempted=2 unfilled=1 filled=1 exec_rate=1.0000 fill_rate=0.5000 filled/issued=0.5000
+62_exit            issued=2 non_exe=0 executable/attempted=2 unfilled=1 filled=1 exec_rate=1.0000 fill_rate=0.5000 filled/issued=0.5000
+ALL12_2123subset   issued=12 non_exe=2 executable/attempted=10 unfilled=3 filled=7 exec_rate=0.8333 fill_rate=0.7000 filled/issued=0.5833
+ALL                issued=15 non_exe=3 executable/attempted=12 unfilled=5 filled=7 exec_rate=0.8000 fill_rate=0.5833 filled/issued=0.4667
+
+[THREE READINGS on 2123 12-signal subset]
+A_2123      exec=8/12=0.6667 fill=7/8=0.8750 attempted=8<=executable OK; sealed hits exec only
+B_literal   exec=8/12=0.6667 fill=7/10=0.7000 attempted=10>executable=8 INVARIANT_BROKEN; sealed double-counted
+C_canonical exec=10/12=0.8333 fill=7/10=0.7000 attempted=executable OK; sealed hits fill only
+all readings filled/issued=7/12=0.5833 (partition only reallocates failure attribution)
+
+[JUDGE-TABLE dry run: canonical denominators, each rate judged at OWN denominator milestone]
+k=23 n=30 rate=0.7667 wilson95=[0.5907,0.8821] judge=STOP_wilson_upper_lt_0.90 audit=AUDIT_point_lt_0.95
+k=24 n=30 rate=0.8000 wilson95=[0.6269,0.9050] judge=inconclusive_continue audit=AUDIT_point_lt_0.95
+k=34 n=43 rate=0.7907 wilson95=[0.6479,0.8858] judge=STOP_wilson_upper_lt_0.90 audit=AUDIT_point_lt_0.95
+k=43 n=43 rate=1.0000 wilson95=[0.9180,1.0000] judge=EXEC_OK_wilson_lower_ge_0.90 audit=no_audit
+k=81 n=97 rate=0.8351 wilson95=[0.7487,0.8958] judge=STOP_wilson_upper_lt_0.90 audit=AUDIT_point_lt_0.95
+k=82 n=97 rate=0.8454 wilson95=[0.7604,0.9040] judge=inconclusive_continue audit=AUDIT_point_lt_0.95
+k=94 n=97 rate=0.9691 wilson95=[0.9130,0.9894] judge=EXEC_OK_wilson_lower_ge_0.90 audit=no_audit
+k=334 n=385 rate=0.8675 wilson95=[0.8300,0.8978] judge=STOP_wilson_upper_lt_0.90 audit=AUDIT_point_lt_0.95
+k=359 n=385 rate=0.9325 wilson95=[0.9029,0.9535] judge=EXEC_OK_wilson_lower_ge_0.90 audit=AUDIT_point_lt_0.95
+k=0 n=29 rate=0.0000 wilson95=[0.0000,0.1170] judge=not_milestone_no_verdict audit=AUDIT_point_lt_0.95
+k=29 n=29 rate=1.0000 wilson95=[0.8830,1.0000] judge=not_milestone_no_verdict audit=no_audit
+
+[DIVERGENCE scenarios: constructed cumulative counters]
+scen1 sealed16/issued97 filled81:
+  canonical exec 97/97 judge=EXEC_OK_wilson_lower_ge_0.90 | fill 81/97 judge=STOP_wilson_upper_lt_0.90  -> STOP attributed to fill only
+  A_2123    exec 81/97 judge=STOP_wilson_upper_lt_0.90 | fill 81/81 judge=not_milestone_no_verdict  -> STOP on exec, fill never reaches milestone
+  B_literal exec 81/97 judge=STOP_wilson_upper_lt_0.90 | fill 81/97 judge=STOP_wilson_upper_lt_0.90  -> same 16 failures STOP both rates (double)
+scen2 ST_misinclusion16/issued97 filled81:
+  canonical exec 81/97 judge=STOP_wilson_upper_lt_0.90 | fill 81/81 judge=not_milestone_no_verdict  -> STOP attributed to exec only (pipeline)
+scen3 pre_fail8+sealed8/issued97 filled81:
+  canonical exec 89/97 judge=inconclusive_continue audit=AUDIT_point_lt_0.95 | fill 81/89 judge=not_milestone_no_verdict audit=AUDIT_point_lt_0.95
+  note fill denominator 89 not milestone: no fill verdict until attempted hits 97 (issued>97 needed)
+
+slippage unchanged by this ruling: valid=6 slips=[-0.05, 0.04, 0.08, 0.12, 0.18, 0.2] median=+0.1000% (<30 legs, no verdict)
+CHECK partition_exhaustive_disjoint_15 PASS non_exe3=S03/S07/S14 unfilled5=S02/S09/S11/S13/S15 filled7
+CHECK invariant_filled_le_attempted_eq_exe_le_issued PASS 
+CHECK canonical_12subset_handcalc PASS exec10/12=0.8333 fill7/10=0.7000 (2123 was 8/12,7/8)
+CHECK canonical_15_handcalc PASS exec12/15=0.8000 fill7/12=0.5833
+CHECK per_stratum_handcalc PASS 62e 3/5 exe 1/3 fill; W4 3/4,3/3; PANIC 2/2,1/2; exit 2/2,1/2
+CHECK double_failure_precedence_S14 PASS ST+sealed counted once as non-executable, not in fill denominator
+CHECK lot_and_exit_sealed_in_fill_S13_S15 PASS 
+CHECK readingB_breaks_invariant PASS attempted10>executable8
+CHECK filled_over_issued_reading_invariant PASS 7/12 under A/B/C
+CHECK exec_times_fill_equals_filled_over_issued PASS 
+CHECK wilson_boundaries_2117_unchanged PASS 
+CHECK no_peeking_off_milestone PASS 
+CHECK divergence_scen1_attribution PASS 
+CHECK divergence_scen2_attribution PASS 
+CHECK slippage_median_unchanged PASS 
+CHECK no_network_imports PASS imports=['ast', 'math', 'os', 'statistics']
+
+SUMMARY checks=16 pass=16 fail=0
+VERDICT canonical_partition sealed/suspended/lot->fill_only precheck_fail->exec_only 12subset exec=10/12 fill=7/10 (2123:8/12,7/8) filled/issued=7/12 invariant_ok dry_run_only real_rates=unverified no_pass_claim
