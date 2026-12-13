@@ -2842,8 +2842,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 2173. 首日go/no-go判据矩阵：2168执行单+GAP8+对账器PASS+分母状态合成开盘前判据表，三情形干跑落唯一结论，只判据不下单。交付 research/helper/2173_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 03:20 有序6行go/no-go矩阵132组合唯一、三情形落GO_PAPER_MAIN/GO_RECORD_ONLY/NO_GO_REFUSE_DENOM，checks11/11，正式过线0（2173_任务）。
 
 ### AJ节（自续写 2026-12-14 03:20，2169-2173全交、正式过线0；按2169 terminal盲区/2171分母同名三物/2170+2173串联，只派开盘前能改变执行的实证，不扫阈值救活、不换分半方式）
-2174. terminal枚举与leg码值域溯源：仓库内2164/2169及前置报告全量检索terminal取值与leg码定义，定首日可记值域或维持未核实只记存在性，二选一落表干跑。交付 research/helper/2174_任务/（report.md+run.py+output.txt，按P2固定表）
-2175. 分母限定名入判据矩阵：2173矩阵「分母>0」按2171三物改限定名（issued/attempts/filled_verified）逐行重写+132组合重枚举唯一性与三情形重演，只判据不下单。交付 research/helper/2175_任务/（report.md+run.py+output.txt，按P2固定表）
-2176. 对账门与go/no-go串联唯一路径：2170的S8后PASS门与2173六行矩阵合成单状态机，三情形+二次FAIL情形重演落唯一终态验收，只演练不真抓取。交付 research/helper/2176_任务/（report.md+run.py+output.txt，按P2固定表）
-2177. 补丁锚点漂移检测：2172的2调用点+1打印字面锚点对2129生成器现行文本逐锚核对（行号/上下文哈希），漂移则规格失效判据干跑，只规格不改生成器。交付 research/helper/2177_任务/（report.md+run.py+output.txt，按P2固定表）
-2178. 首日记录最小集执行卡：2169可记集+2171限定名+2173判据合成一页开盘前执行卡（记什么/不记什么/何时停），三情形干跑落唯一动作，只判据不下单。交付 research/helper/2178_任务/（report.md+run.py+output.txt，按P2固定表）
+2174. terminal枚举与leg码值域溯源：仓库内2164/2169及前置报告全量检索terminal取值与leg码定义，定首日可记值域或维持未核实只记存在性，二选一落表干跑。交付 research/helper/2174_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 03:24 无定版terminal枚举（18拼写互斥、闭集四值误拒14）与正式leg码（4标签并存），选B维持未核实只记存在性原样标UNVERIFIED不进分母，checks17/17（2174_任务）。
+2175. 分母限定名入判据矩阵：2173矩阵「分母>0」按2171三物改限定名（issued/attempts/filled_verified）逐行重写+132组合重枚举唯一性与三情形重演，只判据不下单。交付 research/helper/2175_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 03:24 裸分母改限定名三元组后132组合仍唯一、三情形不变，A源版filled_verified未核实=None被拒（旧裸分母=3掩盖缺口），checks17/17（2175_任务）。
+2176. 对账门与go/no-go串联唯一路径：2170的S8后PASS门与2173六行矩阵合成单状态机，三情形+二次FAIL情形重演落唯一终态验收，只演练不真抓取。交付 research/helper/2176_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 03:24 PASS门+六行矩阵单状态机198枚举每组恰一终态，二次FAIL落NO_GO_REFUSE_DENOM不入S9，checks16/16（2176_任务）。
+2177. 补丁锚点漂移检测：2172的2调用点+1打印字面锚点对2129生成器现行文本逐锚核对（行号/上下文哈希），漂移则规格失效判据干跑，只规格不改生成器。交付 research/helper/2177_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 03:24 三锚310/314/315行全GREEN零漂移、2172规格仍有效，漂移判据AMBER/REVIEW/RED负测试8/8（2177_任务）。
+2178. 首日记录最小集执行卡：2169可记集+2171限定名+2173判据合成一页开盘前执行卡（记什么/不记什么/何时停），三情形干跑落唯一动作，只判据不下单。交付 research/helper/2178_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 03:24 执行卡只记身份5字段+三限定分母、矩阵首命中定唯一动作，三情形GO_PAPER_MAIN/GO_RECORD_ONLY/NO_GO_REFUSE_DENOM，checks17/17（2178_任务）。
+
+### AK节（自续写 2026-12-14 03:24，2174-2178全交、正式过线0；按2174值域未定版/2175 filled_verified未核实/2178执行卡，只派开盘前能改变执行的实证，不扫阈值救活、不换分半方式）
+2179. filled_verified来源溯源：2175被拒的A源版filled_verified=None逐源查2166/2167/2171原始计数出处，定首日该限定名可记/不可记与缺失时判据落点干跑。交付 research/helper/2179_任务/（report.md+run.py+output.txt，按P2固定表）
+2180. UNVERIFIED原样值隔离审计：2174选B后原样terminal/leg值与三限定分母的隔离规则（不归一化/不进分母/不进判定）负测试干跑，污染路径逐条封堵验收。交付 research/helper/2180_任务/（report.md+run.py+output.txt，按P2固定表）
+2181. 执行卡与单状态机一致性：2178执行卡三情形动作对2176单状态机终态逐情形对表+198枚举抽样重演，任一不一致判执行卡失效。交付 research/helper/2181_任务/（report.md+run.py+output.txt，按P2固定表）
+2182. 锚点GREEN有效期判据：2177三锚全GREEN后定复核触发条件（生成器任一提交/首日前最后一次）与过期未复核时补丁规格自动降级规则干跑，只规格不改生成器。交付 research/helper/2182_任务/（report.md+run.py+output.txt，按P2固定表）
+2183. 首日停记触发表：2178何时停+2176二次FAIL+2174值域盲区合成停记触发矩阵，三情形+盲区情形干跑落唯一停/不停，只判据不下单。交付 research/helper/2183_任务/（report.md+run.py+output.txt，按P2固定表）
