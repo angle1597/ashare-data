@@ -1,0 +1,77 @@
+MANIFEST /home/hatch/workspace/18w-work/data/cache_full5_v2.npz sha256=d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605 bytes=83061558
+MANIFEST /home/hatch/workspace/18w-work/bs_aligned_v2.npz sha256=9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf bytes=28960007
+MANIFEST /home/hatch/workspace/18w-work/turn_aligned_v2.npz sha256=43e4695b4dceeec8d3c37cf305648aac585d636d52299904c5605fa40f403eec bytes=16213104
+panel 2020-09-28..2026-12-08 T=1500 N=3446
+signal_days 2020-11-03..2026-11-24 funnel(stock-days) {'finite_close': 4635124, 'nonST': 4442880, 'price>=3': 4197149, 'eligible': 4174577}
+chase_stock_days=10717 chase_episodes=3445
+shifted t0-10 chase kept=3410/3445 dropped=35
+HOT thresholds (p75 kept t0-10, full-sample descriptive): vol20>=0.0446337 turn20>=6.06064
+both_hot n=542 tail=10 share=1.85%
+rest n=2868 tail=88 share=3.07%
+all n=3410 tail=98 share=2.87% fwd_finite=3410/3410
+
+anchors BEFORE dedup (2058/2053 reproduction):
+2024: both n=98 tail=2 share=2.04% | rest n=664 tail=28 share=4.22% | diff=-2.18pp
+2025: both n=104 tail=0 share=0.00% | rest n=534 tail=19 share=3.56% | diff=-3.56pp
+2026: both n=143 tail=1 share=0.70% | rest n=444 tail=8 share=1.80% | diff=-1.10pp
+2024-26: both n=345 tail=3 share=0.87% | rest n=1642 tail=55 share=3.35% | diff=-2.48pp
+
+sz000158 pair found n=2 indices=[1602, 1603]
+PAIR sym=sz000158 t0=2024-09-23 t_idx=965 eplen=1 ep_interval=2024-09-23..2024-09-23 both_hot=True tail=True fwd10=+0.6450 price_t0=11.83 price_t0+10=19.46 fwd_window=2024-09-23..2024-10-14 prior10=+0.6685 prior10_window=2024-09-05..2024-09-23 feat20_window=2024-08-09..2024-09-05 turn_m10=7.908 vol_m10=0.05022
+PAIR sym=sz000158 t0=2024-09-25 t_idx=967 eplen=15 ep_interval=2024-09-25..2024-10-22 both_hot=True tail=True fwd10=+0.9114 price_t0=12.08 price_t0+10=23.09 fwd_window=2024-09-25..2024-10-16 prior10=+0.7038 prior10_window=2024-09-09..2024-09-25 feat20_window=2024-08-13..2024-09-09 turn_m10=8.589 vol_m10=0.05175
+sz000158 kept episodes 2024-26 total=2 both_hot=2 both_tail=2
+  CTX t0=2024-09-23 eplen=1 both_hot=True tail=True fwd10=+0.6450
+  CTX t0=2024-09-25 eplen=15 both_hot=True tail=True fwd10=+0.9114
+2024-26 both_hot tail episodes n=3:
+  TAIL sym=sh603629 t0=2026-04-17 eplen=6 fwd10=+0.5065
+  TAIL sym=sz000158 t0=2024-09-23 eplen=1 fwd10=+0.6450
+  TAIL sym=sz000158 t0=2024-09-25 eplen=15 fwd10=+0.9114
+
+t0 gap trading_days=2 (2024-09-23 -> 2024-09-25); between day(s): 2024-09-24
+OVERLAP episode_interval[t0,t0+eplen-1] (eplen=future info): A=2024-09-23..2024-09-23 (1d) B=2024-09-25..2024-10-22 (15d) inter=0d union=17d inter/min_len=0.0% jaccard=0.0%
+OVERLAP prior10_window[t0-10,t0]: A=2024-09-05..2024-09-23 (11d) B=2024-09-09..2024-09-25 (11d) inter=9d union=13d inter/min_len=81.8% jaccard=69.2%
+OVERLAP fwd10_window[t0,t0+10]: A=2024-09-23..2024-10-14 (11d) B=2024-09-25..2024-10-16 (11d) inter=9d union=13d inter/min_len=81.8% jaccard=69.2%
+OVERLAP feature20_window[t0-29,t0-10]: A=2024-08-09..2024-09-05 (20d) B=2024-08-13..2024-09-09 (20d) inter=18d union=22d inter/min_len=90.0% jaccard=81.8%
+OVERLAP full_span[t0-10,t0+10]: A=2024-09-05..2024-10-14 (21d) B=2024-09-09..2024-10-16 (21d) inter=19d union=23d inter/min_len=90.5% jaccard=82.6%
+shared fwd-window closes: 2024-09-25:C=12.08(vsA+2.11%,vsB+0.00%) 2024-09-26:C=12.35(vsA+4.40%,vsB+2.24%) 2024-09-27:C=11.99(vsA+1.35%,vsB-0.75%) 2024-09-30:C=13.19(vsA+11.50%,vsB+9.19%) 2024-10-08:C=14.51(vsA+22.65%,vsB+20.12%) 2024-10-09:C=15.96(vsA+34.91%,vsB+32.12%) 2024-10-10:C=17.1(vsA+44.55%,vsB+41.56%) 2024-10-11:C=17.69(vsA+49.54%,vsB+46.44%) 2024-10-14:C=19.46(vsA+64.50%,vsB+61.09%)
+A endpoint 2024-10-14 C=19.46 fwd=+0.6450; B endpoint 2024-10-16 C=23.09 fwd=+0.9114; B t0 vs A t0 price +0.0211
+
+AFTER dedup keep-earliest(2024-09-23): dropped idx=1603 t0=2024-09-25
+2024: both n=97 tail=1 share=1.03% | rest n=664 tail=28 share=4.22% | diff=-3.19pp
+2025: both n=104 tail=0 share=0.00% | rest n=534 tail=19 share=3.56% | diff=-3.56pp
+2026: both n=143 tail=1 share=0.70% | rest n=444 tail=8 share=1.80% | diff=-1.10pp
+2024-26: both n=344 tail=2 share=0.58% | rest n=1642 tail=55 share=3.35% | diff=-2.77pp
+full-sample both_hot after: n=541 tail=9 share=1.66% (before n=542 tail=10 share=1.85%)
+
+AFTER dedup keep-latest(2024-09-25) sensitivity: dropped idx=1602 t0=2024-09-23
+2024: both n=97 tail=1 share=1.03% | rest n=664 tail=28 share=4.22% | diff=-3.19pp
+2025: both n=104 tail=0 share=0.00% | rest n=534 tail=19 share=3.56% | diff=-3.56pp
+2026: both n=143 tail=1 share=0.70% | rest n=444 tail=8 share=1.80% | diff=-1.10pp
+2024-26: both n=344 tail=2 share=0.58% | rest n=1642 tail=55 share=3.35% | diff=-2.77pp
+full-sample both_hot after: n=541 tail=9 share=1.66% (before n=542 tail=10 share=1.85%)
+
+group fwd10 (for P2; gross, net=gross-cost flat):
+2024 both_hot BEFORE n=98 tail=2 share=2.04% fwd10 mean=-0.0894 p10/med/p90=-0.3097/-0.1304/+0.1623 net0.25%_med=-0.1329,mean=-0.0919 net0.5%_med=-0.1354,mean=-0.0944 net1%_med=-0.1404,mean=-0.0994
+2024 both_hot AFTER keep-earliest n=97 tail=1 share=1.03% fwd10 mean=-0.0998 p10/med/p90=-0.3101/-0.1328/+0.1518 net0.25%_med=-0.1353,mean=-0.1023 net0.5%_med=-0.1378,mean=-0.1048 net1%_med=-0.1428,mean=-0.1098
+2024-26 both_hot BEFORE n=345 tail=3 share=0.87% fwd10 mean=-0.0537 p10/med/p90=-0.2581/-0.0836/+0.1855 net0.25%_med=-0.0861,mean=-0.0562 net0.5%_med=-0.0886,mean=-0.0587 net1%_med=-0.0936,mean=-0.0637
+2024-26 both_hot AFTER keep-earliest n=344 tail=2 share=0.58% fwd10 mean=-0.0565 p10/med/p90=-0.2582/-0.0849/+0.1812 net0.25%_med=-0.0874,mean=-0.0590 net0.5%_med=-0.0899,mean=-0.0615 net1%_med=-0.0949,mean=-0.0665
+2024-26 rest (unchanged) n=1642 tail=55 share=3.35% fwd10 mean=-0.0198 p10/med/p90=-0.2482/-0.0628/+0.2672 net0.25%_med=-0.0653,mean=-0.0223 net0.5%_med=-0.0678,mean=-0.0248 net1%_med=-0.0728,mean=-0.0298
+2025 both_hot (unchanged) n=104 tail=0 share=0.00% fwd10 mean=-0.0245 p10/med/p90=-0.2090/-0.0391/+0.2043 net0.25%_med=-0.0416,mean=-0.0270 net0.5%_med=-0.0441,mean=-0.0295 net1%_med=-0.0491,mean=-0.0345
+2026 both_hot (unchanged) n=143 tail=1 share=0.70% fwd10 mean=-0.0505 p10/med/p90=-0.2542/-0.0862/+0.2020 net0.25%_med=-0.0887,mean=-0.0530 net0.5%_med=-0.0912,mean=-0.0555 net1%_med=-0.0962,mean=-0.0605
+
+delta 2024-26 both: n 345->344 tail 3->2 share 0.87%->0.58% (-0.29pp); rest unchanged 55/1642=3.35%
+delta 2024 both: n 98->97 tail 2->1 share 2.04%->1.03% (-1.01pp); rest unchanged 28/664=4.22%
+CHECK anchor_chase_10717_3445 PASS
+CHECK eligible_anchor_4174577 PASS
+CHECK kept_3410_both542 PASS
+CHECK thresholds_anchor PASS
+CHECK anchor_2024_both_2of98_2.04_rest_28of664_4.22 PASS
+CHECK anchor_2025_both_0of104_rest_19of534_3.56 PASS
+CHECK anchor_2026_both_1of143_0.70_rest_8of444_1.80 PASS
+CHECK anchor_2426_both_tail3_two_sz000158 PASS
+CHECK pair_t0_gap_2d PASS
+CHECK after_2426_both_2of344_2024_1of97 PASS
+CHECKS all_pass=True n=10
+
+trials=0 (no search/model/rule/threshold scan; single pre-specified dedup of the named pair, descriptive only, no pass claim per 292)
+limits: dedup applies ONLY to this named pair, not a general overlap correction for other episodes (other near-duplicate episodes may exist, uncorrected here); keep-earliest vs keep-latest gives identical counts/shares (both tail), fwd10 level differs; episode interval uses eplen=future info; turn %/price adjustment unverified; fwd10 close-to-close hypothetical, sealed limit-up/suspension fill not simulated unverified; C[t+10] NaN excluded (bias unverified); both_hot post-hoc full-sample p75 non-tradable; 2026 incomplete year
