@@ -1,0 +1,71 @@
+1678 映射校验(只记录不判定)
+1672字段总数=20 有对应=9 无对应=7 时点错位=4
+  [无对应] trade_id <- -:- | 1668无往返编号字段
+  [无对应] leg_id <- -:- | 1668无逐腿编号;62槽位/W4单槽非leg_id
+  [有对应] strategy_id <- 盘前:62轨/W4轨(隐含分轨) | 1668以62/W4分节,无同名字段,靠分节区分
+  [无对应] signal_date <- 盘前:t-1/前一交易日(隐含) | 1668无同名字段,仅t-1记法
+  [有对应] leg_date <- 盘前/收盘后:12-14执行日/t/exit_date | 日期隐含于时点与exit_date,无同名字段
+  [无对应] side <- -:买入(t收盘买)/卖出(exit)隐含 | 1668无side字段,方向靠动作隐含
+  [有对应] code <- 盘前:candidate_codes/preselected标的 | 候选代码集对应单腿code,粒度不同(集vs单)
+  [时点错位] signal_price <- 盘前:prev_close(非官方preclose) | 值同为前收,但1668prev_close服务W4限价,62入场为t收盘;且官方preclose本地无字段
+  [有对应] auction_price <- 09:25竞价:auction_open | 同为09:25竞价价,命名不同;1668另有open_ratio/open_class
+  [有对应] auction_source <- 09:25竞价:记录所用source(降级动作)/snapshot_status | 1668要求记source但无同名字段;快照状态另有snapshot_status
+  [时点错位] first_min_price <- 09:32(含09:31):first_min_price | 字段同名,但1668归入09:32时点、1672定义09:31首根bar收盘,标签差1分钟
+  [有对应] first_min_source <- 09:32(含09:31):first_min_source(+first_min_time) | 同名对应;1668另有first_min_time,1672无独立时间戳字段
+  [时点错位] close_price <- 收盘后:62 t收盘买入场价/W4 exit_close | 单字段兼62入场价(当日)与W4离场价(次日),1668分属不同时点/动作
+  [无对应] price_source <- -:- | 1668无signal/close来源字段;仅竞价source与first_min_source
+  [有对应] dev_auction_signal_pct <- 09:25竞价:open_ratio(派生:open_ratio-1) | 1668记比值,1672记偏差%,可派生非同名
+  [无对应] dev_close_first_pct <- -:- | 1668无收盘/首分钟偏差字段(snapshot_dev_pct为快照vs日线open,不同)
+  [时点错位] slippage_pct <- 09:32/收盘后:print_slippage_pct(近似) | 1668为轨B print滑点,1672为竞价->首分钟;且62回测t收盘成交,晨间代理与收盘入场时点不一致(1665已声明局限)
+  [无对应] valid_flag <- 盘前/盘中:data_status/snapshot_status(近似) | 1668状态字段不等于是否计入滑点中位,无同义字段
+  [有对应] missing_reason <- 盘前/盘中:missing_reason | 同名;1668枚举未列全,1672枚举7值
+  [有对应] notes <- 盘前/盘中:notes | 同名;两边均跨时点补记、无时间戳
+1668字段组总数=39 有对应=6 无对应=27 时点错位=6
+  [无对应] 盘前:gate水平/MA20/above[t-1] -> -
+  [无对应] 盘前:n_elig/n_mask/n_candidates -> -
+  [有对应] 盘前:candidate_codes -> code
+  [无对应] 盘前:shuffle_order -> -
+  [无对应] 盘前:8槽空槽/每槽0.125 -> -
+  [无对应] 盘前:candidate_frozen -> -
+  [无对应] 盘前:preselected_limit/preselect_hash -> -
+  [无对应] 盘前:slot_free_limit/slot_free_print -> -
+  [时点错位] 盘前:prev_close -> signal_price
+  [无对应] 盘前:limit_price=0.97x前收 -> -
+  [无对应] 盘前:strict_flag/rp60/涨停标记 -> -
+  [无对应] 盘前/盘中:data_status -> valid_flag(近似)
+  [有对应] 盘前/盘中:missing_reason -> missing_reason
+  [有对应] 盘前/盘中:notes -> notes
+  [无对应] 盘前:isST/amount/turnover -> -
+  [无对应] 盘前:name -> -
+  [时点错位] 盘前:官方preclose -> signal_price(非官方替代)
+  [有对应] 09:25:auction_open -> auction_price
+  [有对应] 09:25:open_ratio -> dev_auction_signal_pct(派生)
+  [无对应] 09:25:open_class三分类 -> -
+  [无对应] 09:25:limit_event_fill/limit_fill_price -> -
+  [无对应] 09:25:print_inband/带内哈希预选 -> -
+  [无对应] 09:25/盘中:snapshot_status -> missing_reason(部分)
+  [时点错位] 09:32:first_min_price -> first_min_price
+  [无对应] 09:32:first_min_time -> -
+  [有对应] 09:32:first_min_source -> first_min_source
+  [无对应] 09:32:print_event_fill/print_fill_price -> -
+  [时点错位] 09:32:print_slippage_pct -> slippage_pct(近似)
+  [无对应] 收盘后:daily_open -> -
+  [无对应] 收盘后:snapshot_dev_pct/anomaly_count -> -
+  [无对应] 收盘后:daily_summary五计数 -> -
+  [无对应] 收盘后:elig[12-14]复核 -> -
+  [无对应] 收盘后:封死/替补pending_since/nosub/never_filled -> missing_reason=sealed_limit(部分)
+  [时点错位] 收盘后:t收盘买原始+前复权入场价 -> close_price(原始价部分)
+  [无对应] 收盘后:计划离场日 -> leg_date(卖腿,部分)
+  [无对应] 收盘后:三成本槽位资金/组合净值/等权基准 -> -
+  [时点错位] 收盘后:exit_date/exit_close/exit_delay_reason -> leg_date/close_price(部分)
+  [无对应] 收盘后:gross_ret/net_ret三成本/cum_net05_factor -> -
+  [无对应] 收盘后:六源补齐复跑比对 -> -
+1668各时点字段组数: {'盘前': 14, '盘前/盘中': 3, '09:25': 5, '09:25/盘中': 1, '09:32': 5, '收盘后': 11}
+五时点=盘前/09:25竞价/09:32(含09:31)/盘中(无新增)/收盘后
+check 1672恰20字段: PASS
+check 20字段分类和=20: PASS
+check 1668分类和=总数: PASS
+check 时点错位20侧=4: PASS
+check 无对应20侧=7: PASS
+check 有对应20侧=9: PASS
+checks 6/6 PASS
