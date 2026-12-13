@@ -1,0 +1,77 @@
+PANEL T=727 N=3282 days 2023-12-12..2026-12-11 rows=2313238 amount_missing=11703 isST_missing=9575
+SPEC entry_window 2024-03-15..2026-12-11 open_band=[0.96,0.97] rp60<=0.5 price>=3 limitup_R>=0.095 prev2_not_limitup hold=1d cost=0.005 line_net_mean=0.005
+UNIVERSE symbols_with_rows=3282 main_board=3282 (1557 report: 3282 with rows, universe 3446 incl delisted - not re-derived here)
+FUNNEL pre_open_candidates=6416 -> in_band_signals=137 signal_days=100 zero_lot_f0=2 hold_gt1=2
+  YEAR 2024: signals=20 signal_days=18 net_mean=0.00545 gross_mean=0.01045
+  YEAR 2025: signals=26 signal_days=22 net_mean=0.00830 gross_mean=0.01330
+  YEAR 2026: signals=91 signal_days=60 net_mean=-0.00628 gross_mean=-0.00128
+VALIDATION fin_med=1.2270 seg2026_med=0.8369 trades/seed=83 (1557/1552 target 1.2270/0.8369/83)
+  exec trades/seed all30=[83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83]
+  exec zero_lot_in_trades per seed: min=1 max=1 (note: engine counts f=0 picks as trades; 1557 flow S06 says only shares>0 counts)
+
+== THREE READINGS (net=gross-0.5%, line=0.005; dist=value-line) ==
+  EXEC net cum@50: med=0.01218 p10=0.00755 p90=0.01405 share<line=0.000 (0/30) dist_med=0.00718
+  EXEC net cum@end: med=0.00213 p10=-0.00196 p90=0.00453 share<line=0.933 (28/30) dist_med=-0.00287
+  EXEC net roll50@end: med=-0.00490 p10=-0.01318 p90=-0.00173 share<line=1.000 (30/30) dist_med=-0.00990
+  EXEC net first_roll50_cross: seeds=30/30 med_trade#=53.0 range=(51, 58)
+  EXEC net first_cum_cross: seeds=29/30 med_trade#=58.0 range=(51, 82)
+  EXEC net last50_start_date range=2025-11-21..2025-11-21
+  EVENT net: cum@50=0.00649 cum@end137=-0.00180 roll50@end=-0.00533 dist_roll=-0.01033 dist_cum=-0.00680 roll_windows_below=67/88=0.7614 last50_window=2026-07-22..2026-12-09
+  EVENT net sum_last50=-0.26666 needed=0.25000 deficit=0.51666; sum_all137=-0.24657 needed=0.68500 deficit=0.93157
+  2026only net: event_n=91 event_mean=-0.00628 exec/seed_med=49 exec_mean_med=-0.00518 share<line=1.000
+  EXEC capnet cum@50: med=0.01198 p10=0.00762 p90=0.01386 share<line=0.000 (0/30) dist_med=0.00698
+  EXEC capnet cum@end: med=0.00431 p10=0.00072 p90=0.00666 share<line=0.633 (19/30) dist_med=-0.00069
+  EXEC capnet roll50@end: med=-0.00168 p10=-0.00867 p90=0.00183 share<line=1.000 (30/30) dist_med=-0.00668
+  EXEC capnet first_roll50_cross: seeds=30/30 med_trade#=55.0 range=(52, 83)
+  EXEC capnet first_cum_cross: seeds=21/30 med_trade#=58.0 range=(51, 82)
+  EXEC capnet last50_start_date range=2025-11-21..2025-11-21
+  EVENT capnet: cum@50=0.00660 cum@end137=0.00044 roll50@end=-0.00137 dist_roll=-0.00637 dist_cum=-0.00456 roll_windows_below=63/88=0.7159 last50_window=2026-07-22..2026-12-09
+  EVENT capnet sum_last50=-0.06843 needed=0.25000 deficit=0.31843; sum_all137=0.06077 needed=0.68500 deficit=0.62423
+  2026only capnet: event_n=91 event_mean=-0.00297 exec/seed_med=49 exec_mean_med=-0.00188 share<line=1.000
+
+FORWARD92 signals_on_or_after_2026-12-14=0 panel_last_day=2026-12-11 (92 original text: only record new signals from 2026-12-14, judge at 50 filled)
+LAST_SIGNAL 2026-12-09 sz002848 FIRST_SIGNAL 2024-04-19 sh603065
+
+== COST ARITHMETIC (gross mean minus cost; no new backtest) ==
+  event_all137: n=137 gross_mean=0.00320 net@0.25%=0.00070 net@0.5%=-0.00180 net@1%=-0.00680 breakeven_cost=0.00320
+  event_last50: n=50 gross_mean=-0.00033 net@0.25%=-0.00283 net@0.5%=-0.00533 net@1%=-0.01033 breakeven_cost=-0.00033
+  event_2026: n=91 gross_mean=-0.00128 net@0.25%=-0.00378 net@0.5%=-0.00628 net@1%=-0.01128 breakeven_cost=-0.00128
+
+== SIGNAL-SPEC AUDIT (every in-band signal, recomputed) ==
+  open_ratio min=0.96008 max=0.96996 band=[0.96,0.97]
+  sig_R min=0.09566 (>=0.095 required); prev2_limitup_count=0 (0 required)
+  rp60 max=0.49746 (<=0.5); sig_close min=3.20 (>=3)
+  isST_signal_day values=[0.0] (0 only); hold_days dist={1: 135, 2: 2}
+  f lot_fraction: min=0.0000 med=0.9405 max=1.0000 zero=2
+
+== CROSS-CHECK vs 1557 output.txt constants (tol 5e-5) ==
+  PASS ('net', 'cum@50'): recomputed=0.01218 1557=0.01218
+  PASS ('net', 'cum@end'): recomputed=0.00213 1557=0.00213
+  PASS ('net', 'roll50@end'): recomputed=-0.00490 1557=-0.00490
+  PASS ('capnet', 'cum@50'): recomputed=0.01198 1557=0.01198
+  PASS ('capnet', 'cum@end'): recomputed=0.00431 1557=0.00431
+  PASS ('capnet', 'roll50@end'): recomputed=-0.00168 1557=-0.00168
+  PASS ('net', 'event_cum50'): recomputed=0.00649 1557=0.00649
+  PASS ('net', 'event_cum_end'): recomputed=-0.00180 1557=-0.00180
+  PASS ('net', 'event_roll50'): recomputed=-0.00533 1557=-0.00533
+  PASS ('capnet', 'event_cum50'): recomputed=0.00660 1557=0.00660
+  PASS ('capnet', 'event_cum_end'): recomputed=0.00044 1557=0.00044
+  PASS ('capnet', 'event_roll50'): recomputed=-0.00137 1557=-0.00137
+  PASS ('net', '2026_event'): recomputed=-0.00628 1557=-0.00628
+  PASS ('net', '2026_exec'): recomputed=-0.00518 1557=-0.00518
+  funnel 6416/137/100: PASS fin1.2270/seg26_0.8369: PASS
+  ALL_CROSSCHECK=PASS
+
+== ANTI-EVASION EVIDENCE: verbatim TODO lines (local copy) ==
+  TODO[92] 92. W4晚段衰减判别：固定中心格（开盘带[0.96,0.97]、rp60≤0.5、持1日、扣0.5%）只记录2026-12-14起新信号，满50笔净均值<0.005退役、≥0.01且周t>2维持观察，期间禁调参禁延迟追价。
+  TODO[442] 442. W4精确涨停阈值版预注册：以438 EXACT口径冻结参数、与A95并行纸面跟踪判别标准（满50笔净均值/周t），不得沿用A95历史终值。交付 research/helper/442_exact_prereg/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 06:58 EXACT冻结与A95同起点并行纸面，满50笔维持线净均值≥+0.40%且周t≥1.00、≤0退役，不沿用A95终值3.6591（442_exact_prereg）。
+  TODO[550] 550. W4判别台账就绪核验：442满50笔判别的信号记录器dry-run（字段/判别公式/退役线写死），12-14起只记录不调参。交付 research/helper/550_w4_ledger_ready/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 09:42 W4台账就绪（34字段模板、判别公式自测10/10），92与442两套线不可混用，EXACT涨停价源未核实（550_w4_ledger_ready）。
+  TODO[1362] 1362. W4主判定层预注册：事件层vs成交层计数口径在满50笔前冻结（含f=0不成交型处置），沿92项线只登记不回测选参；交付 research/helper/1362_*/（report.md+run.py+output.txt，按P2固定表）。 ✅ 2026-12-13 06:29 W4主判定层冻结事件层(成交双记不翻案/f=0计入主层/50笔整批/灰区延长至100/变更清零)校验12/12,待12-14 09:25前确认生效,无过线(1362_w4-judge-layer-prereg)。
+  TODO[1552] 1552. W4晚段衰减与容量：2026段终值0.8369的信号数/填充/单笔分解与停手判别进度。交付 research/helper/1552_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 11:48 W4衰减在收益不在稀缺:2026信号密度升但单笔净均值-0.628%,92停手线已越(滚动50净均值中位-0.490%),维持观察不调参(1552_task)。
+  TODO[1557] 1557. W4停手判别预注册执行稿：92线已越后的纸面记录字段与退役判定流程（只写流程不退役）。交付 research/helper/1557_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 11:57 W4停手状态=已触发待裁定(滚动50净均值中位-0.490%),冻结20字段纸面账+13步判定流程,不退役不改规则(1557_task)。
+  TODO[1562] 1562. W4待裁定材料包：1557执行稿下裁定所需证据汇总（滚动50/累计/事件层三读法对照与防洗线核查），只汇总不裁定。交付 research/helper/1562_task/（report.md+run.py+output.txt，按P2固定表）
+  SHA256[:16] helper-1147-1213/1557_task/run.py = f9ae98d9ce576fc8 bytes=13210
+  SHA256[:16] helper-1147-1213/1557_task/output.txt = f60fe1cfa3425b2f bytes=7828
+  SHA256[:16] helper-1147-1213/1557_task/report.md = 651e1ce8df2c494e bytes=8088
+
+TRIALS new_params=0; no adjudication/retirement/rule change in this pack; base W4 from prior ~15000 sets (1557 report), selection bias not removed; 2021-23 full-period ledger, weekly-t maintain line, auction fill/slippage: unverified here
