@@ -1,0 +1,32 @@
+ENUM2175 total=132 dist={'GO_PAPER_MAIN': 1, 'GO_RECORD_ATTEMPTS_ONLY': 1, 'GO_RECORD_ONLY': 10, 'NO_GO_INCONSISTENT': 10, 'NO_GO_REFUSE_DENOM': 44, 'NO_GO_STOP_BOOKING': 66}
+CHECK enum132_total: PASS
+CHECK enum132_dist_matches_2175: PASS {'GO_PAPER_MAIN': 1, 'GO_RECORD_ATTEMPTS_ONLY': 1, 'GO_RECORD_ONLY': 10, 'NO_GO_INCONSISTENT': 10, 'NO_GO_REFUSE_DENOM': 44, 'NO_GO_STOP_BOOKING': 66}
+ENUM_EXT total=220 dist={'GO_PAPER_EMPTY_RECORD': 1, 'GO_PAPER_MAIN': 1, 'GO_RECORD_ATTEMPTS_ONLY': 1, 'GO_RECORD_ONLY': 20, 'NO_GO_INCONSISTENT': 10, 'NO_GO_REFUSE_DENOM': 77, 'NO_GO_STOP_BOOKING': 110}
+CHECK enum_ext_total_220: PASS
+CHECK a_source_none_always_refuse_when_conservation_ok: PASS [('NO_GO_REFUSE_DENOM', 'row2', ('fv_none',)), ('NO_GO_REFUSE_DENOM', 'row2', ('fv_none', 'recon_fail')), ('NO_GO_REFUSE_DENOM', 'row2', ('fv_none',)), ('NO_GO_REFUSE_DENOM', 'row2', ('fv_none', 'recon_fail'))]
+EXPLICIT0 gap=('GO_RECORD_ONLY', 'row4', ()) nogap=('GO_RECORD_ATTEMPTS_ONLY', 'row6b', ()) empty=('GO_PAPER_EMPTY_RECORD', 'row6a', ())
+CHECK explicit0_continues_judging: PASS
+PAIRS total=88 decidable=22 code_diff_decidable=22 landing_diff_all=88 same_code_only_under_stop={('NO_GO_STOP_BOOKING', 'cons_broken'): 44, ('NO_GO_REFUSE_DENOM', 'recon_fail'): 22}
+CHECK pairs_88: PASS
+CHECK zero_vs_none_code_differs_when_decidable: PASS 22/22
+CHECK zero_vs_none_full_landing_never_identical: PASS 88/88（同主码仅出现在守恒破/对账FAIL停机语境，pinpoint仍异）
+2185x2175 cases=32 missing_landings=112 refused=112 explicit0_landings=6 go=6
+CHECK 2185_cases_32: PASS
+CHECK 2185_missing_any_none_always_refused_in_matrix: PASS 112/112
+CHECK 2185_explicit0_recordable_continues_in_matrix: PASS 6/6
+NEG fv=False -> NO_GO_REFUSE_DENOM row2 ('invalid_type:filled_verified=bool',)
+NEG fv=True -> NO_GO_REFUSE_DENOM row2 ('invalid_type:filled_verified=bool',)
+NEG fv='0' -> NO_GO_REFUSE_DENOM row2 ('invalid_type:filled_verified=str',)
+NEG fv='None' -> NO_GO_REFUSE_DENOM row2 ('invalid_type:filled_verified=str',)
+NEG fv='' -> NO_GO_REFUSE_DENOM row2 ('invalid_type:filled_verified=str',)
+NEG fv=0.0 -> NO_GO_REFUSE_DENOM row2 ('invalid_type:filled_verified=float',)
+NEG fv=-0.0 -> NO_GO_REFUSE_DENOM row2 ('invalid_type:filled_verified=float',)
+NEG fv=[] -> NO_GO_REFUSE_DENOM row2 ('invalid_type:filled_verified=list',)
+NEG fv={} -> NO_GO_REFUSE_DENOM row2 ('invalid_type:filled_verified=dict',)
+NEG fv=nan -> NO_GO_REFUSE_DENOM row2 ('invalid_type:filled_verified=float',)
+CHECK confuser_fv_all_refused_not_zero: PASS 10/10
+CHECK confuser_issued_attempts_refused: PASS 5/5
+NEG fv=-1 -> ('NO_GO_INCONSISTENT_DENOM_TRIPLE', 'row2b', ('hierarchy_broken_or_negative',)) fv=4>attempts -> ('NO_GO_INCONSISTENT_DENOM_TRIPLE', 'row2b', ('hierarchy_broken_or_negative',))
+CHECK negative_or_over_attempts_row2b_distinct: PASS
+CHECK positive_control_fv1_go_paper_main: PASS ('GO_PAPER_MAIN', 'row5', ())
+SUMMARY checks=15 pass=15 fail=0
