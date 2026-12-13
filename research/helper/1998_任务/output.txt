@@ -1,0 +1,53 @@
+/home/hatch/workspace/goals/goal-4/hidden_files/helper-2307-1213/1998_task/run.py:57: RuntimeWarning: All-NaN slice encountered
+  H60[t] = np.nanmax(H[t-59:t+1], axis=0); L60[t] = np.nanmin(L[t-59:t+1], axis=0)
+SHA cache d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605
+SHA bs 9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf
+panel T=1500 N=3446 2020-09-28..2026-12-08 main_all=True
+FUNNEL train: cand=5611 cand_days=680 band_hits=103 hit_rate=0.0184
+FUNNEL test: cand=7382 cand_days=616 band_hits=144 hit_rate=0.0195
+FUNNEL full: cand=12993 cand_days=1296 band_hits=247 hit_rate=0.0190
+SIGNALS full days=186 total=247 train_total=103 test_total=144
+train2021-23 cost=0.0025 terminal_med=3.1037 p10=2.5691 p90=3.4608 mdd_med=-0.1511 n_trades_med=64
+train2021-23 cost=0.0050 terminal_med=2.6825 p10=2.2186 p90=2.9912 mdd_med=-0.1734 n_trades_med=64
+train2021-23 cost=0.0100 terminal_med=2.0017 p10=1.6529 p90=2.2322 mdd_med=-0.2224 n_trades_med=64
+test2024-26 cost=0.0025 terminal_med=1.6201 p10=1.3746 p90=2.1366 mdd_med=-0.3240 n_trades_med=86
+test2024-26 cost=0.0050 terminal_med=1.3281 p10=1.1269 p90=1.7510 mdd_med=-0.3510 n_trades_med=86
+test2024-26 cost=0.0100 terminal_med=0.8914 p10=0.7563 p90=1.1744 mdd_med=-0.4144 n_trades_med=86
+full cost=0.0025 terminal_med=5.3617 p10=4.0772 p90=6.6792 mdd_med=-0.3012 n_trades_med=150
+full cost=0.0050 terminal_med=3.7996 p10=2.8857 p90=4.7325 mdd_med=-0.3247 n_trades_med=150
+full cost=0.0100 terminal_med=1.9034 p10=1.4421 p90=2.3701 mdd_med=-0.3933 n_trades_med=150
+YEAR 2021 signals=27 cost=0.0050 terminal_med=1.5208 p10=1.3394 p90=1.5273 mdd_med=-0.0884 n_trades_med=21
+YEAR 2022 signals=64 cost=0.0050 terminal_med=1.3216 p10=1.1945 p90=1.4788 mdd_med=-0.1734 n_trades_med=32
+YEAR 2023 signals=12 cost=0.0050 terminal_med=1.3429 p10=1.3429 p90=1.4666 mdd_med=-0.0427 n_trades_med=11
+YEAR 2024 signals=33 cost=0.0050 terminal_med=1.1454 p10=1.0099 p90=1.2245 mdd_med=-0.1450 n_trades_med=25
+YEAR 2025 signals=26 cost=0.0050 terminal_med=1.3436 p10=1.2958 p90=1.3905 mdd_med=-0.2085 n_trades_med=17
+YEAR 2026 signals=85 cost=0.0050 terminal_med=0.9913 p10=0.8131 p90=1.2270 mdd_med=-0.3284 n_trades_med=44
+RANDOM train2021-23 cost=0.0050 terminal_med=0.7861 p10=0.5483 p90=1.1108
+RANDOM test2024-26 cost=0.0050 terminal_med=1.0108 p10=0.6452 p90=1.3087
+RANDOM full cost=0.0050 terminal_med=0.6756 p10=0.3700 p90=1.1093
+EW train2021-23 terminal=1.2009 (daily main-board EW, non-ST t-1, price>=3, no cost)
+EW test2024-26 terminal=1.0833 (daily main-board EW, non-ST t-1, price>=3, no cost)
+EW full terminal=1.3009 (daily main-board EW, non-ST t-1, price>=3, no cost)
+EVENT train2021-23 n=103 weeks=55 net_mean=0.0179 net_median=0.0151 win_net=0.6019 weekly_t=2.9040 weekly_diff_vs_EW_t=3.4566 weekly_diff_mean=0.0218
+EVENT test2024-26 n=144 weeks=66 net_mean=0.0002 net_median=-0.0061 win_net=0.4375 weekly_t=0.2819 weekly_diff_vs_EW_t=1.2564 weekly_diff_mean=0.0086
+EVENT full n=247 weeks=121 net_mean=0.0076 net_median=0.0017 win_net=0.5061 weekly_t=1.9142 weekly_diff_vs_EW_t=3.0878 weekly_diff_mean=0.0146
+TRIALS: 1 frozen rule x 3 costs x 3 periods + 6 yearly + 3 random; params tuned=0
+PASS panel 1500x3446
+PASS full signals=247 (44 replication)
+PASS train+test signals=full
+PASS funnel cand train+test=full
+PASS full 0.5% median=3.7996+-0.002
+PASS train 0.5% median=2.6825+-0.002 (44 seg21-23)
+SEGSTYLE test2024-26 within-full median=1.3892 vs standalone=1.3281
+PASS seg-style 24-26=1.3892+-0.002 (44)
+PASS train2021-23 cost monotonic med
+PASS train2021-23 p10<=med<=p90
+PASS test2024-26 cost monotonic med
+PASS test2024-26 p10<=med<=p90
+PASS full cost monotonic med
+PASS full p10<=med<=p90
+PASS all signals T+1 exit, band, non-ST, rp60<=0.5
+PASS no params tuned (frozen)
+PASS split is 2024 boundary
+checks 16/16
+结论: W4冻结参数2021-23训练段0.5%终值中位2.6825、2024-26检验段1.3281(1%成本0.8914),检验段仍>1但参数系全样本发现属伪样本外、未做代码末位奇偶分半,不报过线候选,维持观察。
