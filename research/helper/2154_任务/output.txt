@@ -1,0 +1,73 @@
+== inputs (2149 constructed day, reused as probe counts) ==
+FILLED_2149 {'62': 1, 'W4': 2, 'FORMAL0932': 1, 'PANIC': 0} total 4
+PANIC_PROBE hypothetical_filled=1 (not in 2149 day; spec unverified)
+
+== field overlap ==
+OVERLAP W4_20_vs_F48=[] n=0
+OVERLAP PROBE_5_vs_F48=['leg'] n=1
+CHECK w4_zero_name_overlap PASS 
+CHECK probe_overlap_leg_only PASS 
+
+== Option A1: expand row_kind enum only, keep 48 fields ==
+A1 W4: fields=20 kept_in_48=[] dropped_or_EXTRA_FIELD=20 ['signal_id', 'date', 'day_index', 'code', 'open_ratio', 'rp60', 'sort_key', 'fill_status', 'entry_price', 'exit_price', 'net_return', 'band_recorded', 'band_counted', 'seq_candidate', 'seq_recorded', 'seq_counted', 'seq_skip_reason', 'primary_ledger', 'is_primary_counted', 'spec_version']
+CHECK a1_W4_lossy PASS dropped=20/20
+A1 FORMAL0932_probe: fields=5 kept_in_48=['leg'] dropped_or_EXTRA_FIELD=4 ['signal_id', 'date', 'code', 'terminal']
+CHECK a1_FORMAL0932_probe_lossy PASS dropped=4/5
+A1 PANIC_probe: fields=5 kept_in_48=['leg'] dropped_or_EXTRA_FIELD=4 ['signal_id', 'date', 'code', 'terminal']
+CHECK a1_PANIC_probe_lossy PASS dropped=4/5
+A1 lossless_non62_fills=0/3 (W4x2+formalx1 of 2149; panic probe likewise 0/1)
+CHECK a1_no_lossless PASS 
+
+== Option A2: expand enum + union all fields into one wide table ==
+A2 union_fields=69 (=48+20+1 terminal; signal_id/date/code already in W4 set)
+CHECK a2_union_69 PASS 
+A2 sparsity MONTH_CHECK: applicable=32/69 forced_None>=37 (53.6%)
+A2 sparsity TRADE_EXIT_62: applicable=20/69 forced_None>=49 (71.0%)
+A2 sparsity W4_SIGNAL: applicable=24/69 forced_None>=45 (65.2%)
+A2 sparsity FORMAL_FILL_probe: applicable=8/69 forced_None>=61 (88.4%)
+A2 sparsity PANIC_FILL_probe: applicable=8/69 forced_None>=61 (88.4%)
+CHECK a2_w4_forced_none_45 PASS 
+A2 validator: row_kinds=5 key_domains=5 (check_month+leg / trade_seq / signal_id x3 legs) type_table_cells=69x5=345 pairwise_partition_pairs=10
+A2 breaks_2146_exact48_check=True (field count 48->69: every existing validator/spec_version must bump; old rows gain 21 forced-None columns)
+CHECK a2_type_cells_345 PASS 
+
+== Option B: per-leg independent ledgers, 48 table unchanged ==
+B ledger shadow48_MONTH+TRADE62: fields=48
+B ledger W4_dual2145: fields=20
+B ledger FORMAL0932_probe: fields=5
+B ledger PANIC_probe: fields=5
+B schemas=4 total_field_defs=78 max_table_fields=48 type_table_cells=126 (48-table 2 kinds + others 1 kind each)
+B breaks_2146_exact48_check=False (48 spec/validator/history untouched)
+B extra_component=cross_ledger_reconciler (unique signal_id across legs, filled-count conservation vs 2144 terminal counts, version alignment)
+CHECK b_total_defs_78 PASS 
+CHECK b_type_cells_126 PASS 
+
+== denominator contamination dry-run (constructed counts) ==
+POP {'MONTH_CHECK': 6, 'TRADE_EXIT_62': 1, 'W4_SIGNAL': 3, 'FORMAL_FILL': 1, 'PANIC_FILL_probe': 1} total_rows=12
+DENOM month_counted_sum=3 (shadow-count denominator, 2142)
+DENOM w4_92 {'band_recorded': 3, 'band_counted': 2, 'seq_counted': 1, 'primary_band': 2, 'primary_seq': 1, 'primary_none': 0} (92 judge: full-50 of primary ledger only, 2145)
+DENOM breaker62 trade_rows=1 (consec/dd trigger base, 2142)
+DENOM formal0932=unverified panic=unverified (no judge denominator specified upstream)
+A_naive count_all_rows_as_trade_base=12 vs true62=1 inflation=x12
+A_naive sum_counted_like_columns=6 (month3+band2+seq1; double-counts W4 fills, mixes 3 denominators)
+A_filtered (row_kind discipline, 2142/2146 condition 4): denominators exact month=3 w4_primary_band=2 breaker=1
+B_naive cross-ledger sum requires explicit UNION+reconciler; no single-table count(*) can mix denominators, but a hand-built union reintroduces same risk
+CHECK a_naive_inflation_12x PASS 
+CHECK a_naive_counted_like_6 PASS 
+CHECK w4_primary_unique PASS 
+
+== dual-ledger (2145) interaction ==
+A: band_counted/seq_counted/is_primary_counted become columns beside month 'counted'; single-primary rule must be re-expressed as cross-column validator rule; primary_ledger config row has no natural row_kind (config-in-table problem)
+B: 2145 spec_version=2145-v1, sort_key, slot rule, single-primary unchanged; W4 judge denominator physically isolated from month counted / 62 breaker
+B cost: filled-total / same-day multi-leg view needs reconciler join on signal_id(date_code); duplicate signal_id across ledgers only caught there
+A cost: one join-free table, one validator to run; but every query must filter row_kind first (2142 nav warning extends to counted/nav/net_ret*)
+NOTE net_return(W4,2145) vs net_ret(62,2142) near-name pair joins nav/nav_leg_* as cross-kind aggregation hazard under A; under B they live in different tables
+CHECK near_name_pair PASS 
+
+== migration / history ==
+A1: enum-only, 48 checks pass, but fills lossy (above) -> not lossless adjudication
+A2: additive columns; existing MONTH/TRADE rows valid after backfill-None, but 2146/2150 exact-48 validator rejects new table until re-versioned; 2150 type table 48 rows -> 69 rows x 5 kinds re-freeze
+B: zero migration for 48/W4 existing specs; formal/panic ledgers start empty at own v1; rollback = drop new ledger, no shared-table surgery
+CHECK migration_stated PASS 
+
+SUMMARY checks=16 pass=16 fail=0
