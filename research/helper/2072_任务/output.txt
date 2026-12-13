@@ -1,0 +1,131 @@
+MANIFEST /home/hatch/workspace/18w-work/data/cache_full5_v2.npz sha256=d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605 bytes=83061558
+MANIFEST /home/hatch/workspace/18w-work/bs_aligned_v2.npz sha256=9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf bytes=28960007
+MANIFEST /home/hatch/workspace/18w-work/data/daily_bs.parquet sha256=4d6797284bb9cd15b0b4044c6f996a88a2e5af87bc4ee23774bc174cb2cc2fbc bytes=194997967
+MANIFEST trials=0 frozen 2032 gate / 2047 age0based / 2052 spell / 2067 W44-W45, no new threshold/scan, descriptive only
+IDENTITY fwd10(s+1)-fwd10(s)=A*mret[s+11]-A*mret[s+1], A=prod_{s+2..s+10}(1+mret); enter=A*m_in, leave=-A*m_out
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446/3446
+SAMPLE signal_days=1417 2021-01-04..2026-11-10 closed=602 open=815
+HEADLINE fwd10 closed_mean=-0.0007 open_mean=+0.0062 diff=-0.006855 naive_t_overlap=-2.834
+SEG 2021-23 closed_n=305 open_n=422 diff=+0.0000
+SEG 2024-26 closed_n=297 open_n=393 diff=-0.0141
+YEAR_DIFF 2021 closed_n=74 open_n=169 diff=+0.0056
+YEAR_DIFF 2022 closed_n=103 open_n=139 diff=+0.0059
+YEAR_DIFF 2023 closed_n=128 open_n=114 diff=-0.0053
+YEAR_DIFF 2024 closed_n=124 open_n=118 diff=-0.0137
+YEAR_DIFF 2025 closed_n=64 open_n=179 diff=+0.0006
+YEAR_DIFF 2026 closed_n=109 open_n=96 diff=-0.0161
+WEEKLY_EW n_weeks=300 mean=+0.0016 med=+0.0033 t_vs0=+1.006 (descriptive)
+
+ANCHOR spell156 2026-10-19..2026-11-09 n=16 mean=-0.0249 contrib=-0.000827
+ANCHOR W44 2026-10-26..2026-10-30 n=5 mean=+0.0164 med=+0.0208 contrib=+0.000085 share_of_spell156=-10.3% fwd10=[-0.0143, 0.0208, 0.0177, 0.0253, 0.0326]
+ANCHOR W45 2026-11-02..2026-11-06 n=5 mean=-0.0499 med=-0.0423 contrib=-0.000466 share_of_spell156=+56.3% fwd10=[-0.0042, -0.0163, -0.0423, -0.0812, -0.1054]
+
+== W44 TRANSITIONS (signal s->s+1; out=s+1 leaves, in=s+11 enters; 9/10 core days shared) ==
+STEP W44 2026-10-26->2026-10-27 fwd10 -0.0143->+0.0208 delta=+0.0351 | out 2026-10-27 mret=-0.0216 leave_contrib=+0.0218 | in 2026-11-10 mret=+0.0132 enter_contrib=+0.0133 | A_core9=1.0076 resid=1.39e-17 | log_delta=+0.0350 log_leave=+0.0219 log_enter=+0.0131
+STEP W44 2026-10-27->2026-10-28 fwd10 +0.0208->+0.0177 delta=-0.0031 | out 2026-10-28 mret=+0.0115 leave_contrib=-0.0116 | in 2026-11-11 mret=+0.0083 enter_contrib=+0.0084 | A_core9=1.0093 resid=2.64e-16 | log_delta=-0.0031 log_leave=-0.0114 log_enter=+0.0083
+STEP W44 2026-10-28->2026-10-29 fwd10 +0.0177->+0.0253 delta=+0.0076 | out 2026-10-29 mret=-0.0200 leave_contrib=+0.0207 | in 2026-11-12 mret=-0.0127 enter_contrib=-0.0132 | A_core9=1.0384 resid=-2.90e-16 | log_delta=+0.0074 log_leave=+0.0202 log_enter=-0.0127
+STEP W44 2026-10-29->2026-10-30 fwd10 +0.0253->+0.0326 delta=+0.0073 | out 2026-10-30 mret=-0.0241 leave_contrib=+0.0254 | in 2026-11-13 mret=-0.0172 enter_contrib=-0.0180 | A_core9=1.0506 resid=2.36e-16 | log_delta=+0.0071 log_leave=+0.0244 log_enter=-0.0173
+GRADIENT W44 first=-0.0143 last=+0.0326 delta=+0.0469 steps=4 leave_net=+0.0564 share_of_delta=+120.3% enter_net=-0.0095 share_of_delta=-20.3% identity_resid=2.29e-16
+GROSS W44 leave_pos=+0.0679 leave_neg=-0.0116 enter_pos=+0.0217 enter_neg=-0.0312 gross_abs=0.1323 net_over_gross=35.4%
+COUNTERFACT W44 if_enter_mret_zero_gradient=+0.0564 (+120.3% of actual) if_leave_retained_gradient=-0.0095 (-20.3% of actual) fixed_window_gradient=+0.0000 (same 10d for all signals)
+OVERLAP W44 adjacent_shared=9/10 jaccard=0.818 first_last_shared=6/10 distinct_outcome_days=14 window_days=50 overlap_factor=3.57
+
+== W45 TRANSITIONS (signal s->s+1; out=s+1 leaves, in=s+11 enters; 9/10 core days shared) ==
+STEP W45 2026-11-02->2026-11-03 fwd10 -0.0042->-0.0163 delta=-0.0120 | out 2026-11-03 mret=-0.0018 leave_contrib=+0.0018 | in 2026-11-17 mret=-0.0139 enter_contrib=-0.0138 | A_core9=0.9976 resid=-4.32e-16 | log_delta=-0.0122 log_leave=+0.0018 log_enter=-0.0140
+STEP W45 2026-11-03->2026-11-04 fwd10 -0.0163->-0.0423 delta=-0.0261 | out 2026-11-04 mret=+0.0172 leave_contrib=-0.0167 | in 2026-11-18 mret=-0.0097 enter_contrib=-0.0094 | A_core9=0.9671 resid=-1.94e-16 | log_delta=-0.0269 log_leave=-0.0171 log_enter=-0.0098
+STEP W45 2026-11-04->2026-11-05 fwd10 -0.0423->-0.0812 delta=-0.0389 | out 2026-11-05 mret=+0.0192 leave_contrib=-0.0180 | in 2026-11-19 mret=-0.0222 enter_contrib=-0.0209 | A_core9=0.9397 resid=2.91e-16 | log_delta=-0.0415 log_leave=-0.0190 log_enter=-0.0225
+STEP W45 2026-11-05->2026-11-06 fwd10 -0.0812->-0.1054 delta=-0.0241 | out 2026-11-06 mret=-0.0145 leave_contrib=+0.0135 | in 2026-11-20 mret=-0.0404 enter_contrib=-0.0376 | A_core9=0.9323 resid=-1.32e-16 | log_delta=-0.0266 log_leave=+0.0146 log_enter=-0.0412
+GRADIENT W45 first=-0.0042 last=-0.1054 delta=-0.1011 steps=4 leave_net=-0.0194 share_of_delta=+19.1% enter_net=-0.0818 share_of_delta=+80.9% identity_resid=-4.72e-16
+GROSS W45 leave_pos=+0.0153 leave_neg=-0.0347 enter_pos=+0.0000 enter_neg=-0.0818 gross_abs=0.1317 net_over_gross=76.8%
+COUNTERFACT W45 if_enter_mret_zero_gradient=-0.0194 (+19.1% of actual) if_leave_retained_gradient=-0.0818 (+80.9% of actual) fixed_window_gradient=+0.0000 (same 10d for all signals)
+OVERLAP W45 adjacent_shared=9/10 jaccard=0.818 first_last_shared=6/10 distinct_outcome_days=14 window_days=50 overlap_factor=3.57
+
+== BRIDGE_W44last_to_W45first TRANSITIONS (signal s->s+1; out=s+1 leaves, in=s+11 enters; 9/10 core days shared) ==
+STEP BRIDGE_W44last_to_W45first 2026-10-30->2026-11-02 fwd10 +0.0326->-0.0042 delta=-0.0368 | out 2026-11-02 mret=+0.0206 leave_contrib=-0.0208 | in 2026-11-16 mret=-0.0158 enter_contrib=-0.0160 | A_core9=1.0118 resid=1.11e-16 | log_delta=-0.0363 log_leave=-0.0204 log_enter=-0.0159
+GRADIENT BRIDGE_W44last_to_W45first first=+0.0326 last=-0.0042 delta=-0.0368 steps=1 leave_net=-0.0208 share_of_delta=+56.6% enter_net=-0.0160 share_of_delta=+43.4% identity_resid=1.11e-16
+GROSS BRIDGE_W44last_to_W45first leave_pos=+0.0000 leave_neg=-0.0208 enter_pos=+0.0000 enter_neg=-0.0160 gross_abs=0.0368 net_over_gross=100.0%
+COUNTERFACT BRIDGE_W44last_to_W45first if_enter_mret_zero_gradient=-0.0208 (+56.6% of actual) if_leave_retained_gradient=-0.0160 (+43.4% of actual) fixed_window_gradient=+0.0000 (same 10d for all signals)
+OVERLAP BRIDGE_W44last_to_W45first adjacent_shared=9/10 jaccard=0.818 first_last_shared=9/10 distinct_outcome_days=11 window_days=20 overlap_factor=1.82
+
+== W44W45_CHAIN10 TRANSITIONS (signal s->s+1; out=s+1 leaves, in=s+11 enters; 9/10 core days shared) ==
+STEP W44W45_CHAIN10 2026-10-26->2026-10-27 fwd10 -0.0143->+0.0208 delta=+0.0351 | out 2026-10-27 mret=-0.0216 leave_contrib=+0.0218 | in 2026-11-10 mret=+0.0132 enter_contrib=+0.0133 | A_core9=1.0076 resid=1.39e-17 | log_delta=+0.0350 log_leave=+0.0219 log_enter=+0.0131
+STEP W44W45_CHAIN10 2026-10-27->2026-10-28 fwd10 +0.0208->+0.0177 delta=-0.0031 | out 2026-10-28 mret=+0.0115 leave_contrib=-0.0116 | in 2026-11-11 mret=+0.0083 enter_contrib=+0.0084 | A_core9=1.0093 resid=2.64e-16 | log_delta=-0.0031 log_leave=-0.0114 log_enter=+0.0083
+STEP W44W45_CHAIN10 2026-10-28->2026-10-29 fwd10 +0.0177->+0.0253 delta=+0.0076 | out 2026-10-29 mret=-0.0200 leave_contrib=+0.0207 | in 2026-11-12 mret=-0.0127 enter_contrib=-0.0132 | A_core9=1.0384 resid=-2.90e-16 | log_delta=+0.0074 log_leave=+0.0202 log_enter=-0.0127
+STEP W44W45_CHAIN10 2026-10-29->2026-10-30 fwd10 +0.0253->+0.0326 delta=+0.0073 | out 2026-10-30 mret=-0.0241 leave_contrib=+0.0254 | in 2026-11-13 mret=-0.0172 enter_contrib=-0.0180 | A_core9=1.0506 resid=2.36e-16 | log_delta=+0.0071 log_leave=+0.0244 log_enter=-0.0173
+STEP W44W45_CHAIN10 2026-10-30->2026-11-02 fwd10 +0.0326->-0.0042 delta=-0.0368 | out 2026-11-02 mret=+0.0206 leave_contrib=-0.0208 | in 2026-11-16 mret=-0.0158 enter_contrib=-0.0160 | A_core9=1.0118 resid=1.11e-16 | log_delta=-0.0363 log_leave=-0.0204 log_enter=-0.0159
+STEP W44W45_CHAIN10 2026-11-02->2026-11-03 fwd10 -0.0042->-0.0163 delta=-0.0120 | out 2026-11-03 mret=-0.0018 leave_contrib=+0.0018 | in 2026-11-17 mret=-0.0139 enter_contrib=-0.0138 | A_core9=0.9976 resid=-4.32e-16 | log_delta=-0.0122 log_leave=+0.0018 log_enter=-0.0140
+STEP W44W45_CHAIN10 2026-11-03->2026-11-04 fwd10 -0.0163->-0.0423 delta=-0.0261 | out 2026-11-04 mret=+0.0172 leave_contrib=-0.0167 | in 2026-11-18 mret=-0.0097 enter_contrib=-0.0094 | A_core9=0.9671 resid=-1.94e-16 | log_delta=-0.0269 log_leave=-0.0171 log_enter=-0.0098
+STEP W44W45_CHAIN10 2026-11-04->2026-11-05 fwd10 -0.0423->-0.0812 delta=-0.0389 | out 2026-11-05 mret=+0.0192 leave_contrib=-0.0180 | in 2026-11-19 mret=-0.0222 enter_contrib=-0.0209 | A_core9=0.9397 resid=2.91e-16 | log_delta=-0.0415 log_leave=-0.0190 log_enter=-0.0225
+STEP W44W45_CHAIN10 2026-11-05->2026-11-06 fwd10 -0.0812->-0.1054 delta=-0.0241 | out 2026-11-06 mret=-0.0145 leave_contrib=+0.0135 | in 2026-11-20 mret=-0.0404 enter_contrib=-0.0376 | A_core9=0.9323 resid=-1.32e-16 | log_delta=-0.0266 log_leave=+0.0146 log_enter=-0.0412
+GRADIENT W44W45_CHAIN10 first=-0.0143 last=-0.1054 delta=-0.0911 steps=9 leave_net=+0.0162 share_of_delta=-17.7% enter_net=-0.1073 share_of_delta=+117.7% identity_resid=-1.25e-16
+GROSS W44W45_CHAIN10 leave_pos=+0.0832 leave_neg=-0.0671 enter_pos=+0.0217 enter_neg=-0.1289 gross_abs=0.3009 net_over_gross=30.3%
+COUNTERFACT W44W45_CHAIN10 if_enter_mret_zero_gradient=+0.0162 (-17.7% of actual) if_leave_retained_gradient=-0.1073 (+117.7% of actual) fixed_window_gradient=+0.0000 (same 10d for all signals)
+OVERLAP W44W45_CHAIN10 adjacent_shared=9/10 jaccard=0.818 first_last_shared=1/10 distinct_outcome_days=19 window_days=100 overlap_factor=5.26
+
+== W44 CALENDAR LOG CONTRIB to mean_log1p_fwd10=+0.0162 (weight=windows_containing/5) ==
+CAL W44 2026-10-27 in_windows=1/5 mret=-0.0216 contrib_meanlog=-0.0044
+CAL W44 2026-10-28 in_windows=2/5 mret=+0.0115 contrib_meanlog=+0.0046
+CAL W44 2026-10-29 in_windows=3/5 mret=-0.0200 contrib_meanlog=-0.0121
+CAL W44 2026-10-30 in_windows=4/5 mret=-0.0241 contrib_meanlog=-0.0195
+CAL W44 2026-11-02 in_windows=5/5 mret=+0.0206 contrib_meanlog=+0.0204
+CAL W44 2026-11-03 in_windows=5/5 mret=-0.0018 contrib_meanlog=-0.0018
+CAL W44 2026-11-04 in_windows=5/5 mret=+0.0172 contrib_meanlog=+0.0171
+CAL W44 2026-11-05 in_windows=5/5 mret=+0.0192 contrib_meanlog=+0.0190
+CAL W44 2026-11-06 in_windows=5/5 mret=-0.0145 contrib_meanlog=-0.0146
+CAL W44 2026-11-09 in_windows=5/5 mret=+0.0007 contrib_meanlog=+0.0007
+CAL W44 2026-11-10 in_windows=4/5 mret=+0.0132 contrib_meanlog=+0.0105
+CAL W44 2026-11-11 in_windows=3/5 mret=+0.0083 contrib_meanlog=+0.0050
+CAL W44 2026-11-12 in_windows=2/5 mret=-0.0127 contrib_meanlog=-0.0051
+CAL W44 2026-11-13 in_windows=1/5 mret=-0.0172 contrib_meanlog=-0.0035
+CAL_SUM W44 pos=+0.0771 neg=-0.0610 net=+0.0162 resid=1.46e-16
+
+== W45 CALENDAR LOG CONTRIB to mean_log1p_fwd10=-0.0520 (weight=windows_containing/5) ==
+CAL W45 2026-11-03 in_windows=1/5 mret=-0.0018 contrib_meanlog=-0.0004
+CAL W45 2026-11-04 in_windows=2/5 mret=+0.0172 contrib_meanlog=+0.0068
+CAL W45 2026-11-05 in_windows=3/5 mret=+0.0192 contrib_meanlog=+0.0114
+CAL W45 2026-11-06 in_windows=4/5 mret=-0.0145 contrib_meanlog=-0.0117
+CAL W45 2026-11-09 in_windows=5/5 mret=+0.0007 contrib_meanlog=+0.0007
+CAL W45 2026-11-10 in_windows=5/5 mret=+0.0132 contrib_meanlog=+0.0131
+CAL W45 2026-11-11 in_windows=5/5 mret=+0.0083 contrib_meanlog=+0.0083
+CAL W45 2026-11-12 in_windows=5/5 mret=-0.0127 contrib_meanlog=-0.0127
+CAL W45 2026-11-13 in_windows=5/5 mret=-0.0172 contrib_meanlog=-0.0173
+CAL W45 2026-11-16 in_windows=5/5 mret=-0.0158 contrib_meanlog=-0.0159
+CAL W45 2026-11-17 in_windows=4/5 mret=-0.0139 contrib_meanlog=-0.0112
+CAL W45 2026-11-18 in_windows=3/5 mret=-0.0097 contrib_meanlog=-0.0059
+CAL W45 2026-11-19 in_windows=2/5 mret=-0.0222 contrib_meanlog=-0.0090
+CAL W45 2026-11-20 in_windows=1/5 mret=-0.0404 contrib_meanlog=-0.0082
+CAL_SUM W45 pos=+0.0403 neg=-0.0923 net=-0.0520 resid=0.00e+00
+
+MEAN_DIFF W45-W44 fwd10_mean=-0.0663 meanlog_diff=-0.0681
+CALDIFF 2026-10-27 mret=-0.0216 w44=1/5 w45=0/5 contrib_to_meanlog_diff=+0.0044
+CALDIFF 2026-10-28 mret=+0.0115 w44=2/5 w45=0/5 contrib_to_meanlog_diff=-0.0046
+CALDIFF 2026-10-29 mret=-0.0200 w44=3/5 w45=0/5 contrib_to_meanlog_diff=+0.0121
+CALDIFF 2026-10-30 mret=-0.0241 w44=4/5 w45=0/5 contrib_to_meanlog_diff=+0.0195
+CALDIFF 2026-11-02 mret=+0.0206 w44=5/5 w45=0/5 contrib_to_meanlog_diff=-0.0204
+CALDIFF 2026-11-03 mret=-0.0018 w44=5/5 w45=1/5 contrib_to_meanlog_diff=+0.0015
+CALDIFF 2026-11-04 mret=+0.0172 w44=5/5 w45=2/5 contrib_to_meanlog_diff=-0.0102
+CALDIFF 2026-11-05 mret=+0.0192 w44=5/5 w45=3/5 contrib_to_meanlog_diff=-0.0076
+CALDIFF 2026-11-06 mret=-0.0145 w44=5/5 w45=4/5 contrib_to_meanlog_diff=+0.0029
+CALDIFF 2026-11-09 mret=+0.0007 w44=5/5 w45=5/5 contrib_to_meanlog_diff=+0.0000
+CALDIFF 2026-11-10 mret=+0.0132 w44=4/5 w45=5/5 contrib_to_meanlog_diff=+0.0026
+CALDIFF 2026-11-11 mret=+0.0083 w44=3/5 w45=5/5 contrib_to_meanlog_diff=+0.0033
+CALDIFF 2026-11-12 mret=-0.0127 w44=2/5 w45=5/5 contrib_to_meanlog_diff=-0.0076
+CALDIFF 2026-11-13 mret=-0.0172 w44=1/5 w45=5/5 contrib_to_meanlog_diff=-0.0138
+CALDIFF 2026-11-16 mret=-0.0158 w44=0/5 w45=5/5 contrib_to_meanlog_diff=-0.0159
+CALDIFF 2026-11-17 mret=-0.0139 w44=0/5 w45=4/5 contrib_to_meanlog_diff=-0.0112
+CALDIFF 2026-11-18 mret=-0.0097 w44=0/5 w45=3/5 contrib_to_meanlog_diff=-0.0059
+CALDIFF 2026-11-19 mret=-0.0222 w44=0/5 w45=2/5 contrib_to_meanlog_diff=-0.0090
+CALDIFF 2026-11-20 mret=-0.0404 w44=0/5 w45=1/5 contrib_to_meanlog_diff=-0.0082
+
+== CHECKS ==
+CHECK reconcile_headline PASS
+CHECK anchor_spell156 PASS
+CHECK anchor_W45 PASS
+CHECK anchor_W44 PASS
+CHECK identity_W45 PASS
+CHECK identity_W44 PASS
+CHECK identity_chain PASS
+CHECK consecutive_W44W45 PASS
+CHECK W45_all5_neg_strictly_decreasing PASS
+RUNTIME_SEC 7.0
+NOTE gradient across consecutive signal days is 100% window replacement by identity (9/10 days shared); enter/leave split shows which side drives it. Overlapping windows are not independent evidence. EW index-level gross, no costs/trades; no new threshold, no pass claim; paper only.
