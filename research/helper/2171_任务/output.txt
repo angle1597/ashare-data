@@ -1,0 +1,37 @@
+TRACE2166 per-row issued/attempts contribution (1=计入分母):
+  62-F2 acct62_shadow48 precheck_fail issued+1 attempts+0
+  62-G0 acct62_shadow48 not_issued issued+0 attempts+0
+  62-F3c acct62_shadow48 attempt_filled issued+1 attempts+1
+  W4-F3a acctW4_2145 attempt_filled issued+1 attempts+1
+  W4-F5 acctW4_2145 attempt_unfilled issued+1 attempts+1
+  FORMAL-F2 acctFormal_probe precheck_fail issued+1 attempts+0
+  FORMAL-F6 acctFormal_probe precheck_fail issued+1 attempts+0
+  PANIC-F0a acctPanic_probe zero_day issued+0 attempts+0
+  SUBTOTAL acct62_shadow48 rows=3 issued/attempts=(2, 1)
+  SUBTOTAL acctW4_2145 rows=2 issued/attempts=(2, 2)
+  SUBTOTAL acctFormal_probe rows=2 issued/attempts=(2, 0)
+  SUBTOTAL acctPanic_probe rows=1 issued/attempts=(0, 0)
+DENOM2166 issued=6=pre3+attempts3 attempts=3=filled2+unfilled1 x4-wrong=24/12
+TRACE2167 per-row main_denom contribution (filled_verified&main_counted):
+  S2167-62-1 62 filled_downgraded main_counted=False main_denom+0
+  S2167-62-2 62 unfilled main_counted=False main_denom+0
+  S2167-62-3 62 pre_fail main_counted=False main_denom+0
+  S2167-W4-1 W4 filled_downgraded main_counted=False main_denom+0
+  S2167-W4-2 W4 pre_fail main_counted=False main_denom+0
+  S2167-F-1 formal pre_fail main_counted=False main_denom+0
+  S2167-F-2 formal not_issued main_counted=False main_denom+0
+  S2167-P-1 panic zero_downgraded main_counted=False main_denom+0
+DENOM2167 main_denom=0 (filled_verified0,filled_downgraded2 excluded,record_only8) ; same-rows issued/attempts-style=6/3
+CROSS 2166-rows under2167-style filled-count=2(attempt_filled,verified未单列未核实) !=2166 issued/attempts 6/3
+PASS trace2166_6_3
+PASS trace2167_0
+PASS same_partition_diff_denom 同为issued6/attempts3分区,2167主判分母却是0->名称同义不同物
+PASS neg2166_report_x4_24_12 ['R4 denom reported=(24, 12) primary-only=(6, 3)']
+PASS neg2166_rows_x4_pollution polluted=(24, 12) errs=["R2 duplicate ['62-F2', '62-F2', '62-F2', '62-F2', '62-G0', '62-G0', '62-G0', '62-G0', '62-F3c', '62-F3c', '62-F3c', '62-F3c', 'W4-F3a', 'W4-F3a', 'W4-F3a', 'W4-F3a', 'W4-F5', 'W4-F5', 'W4-F5', 'W4-F5', 'FORMAL-F2', 'FORMAL-F2', 'FORMAL-F2', 'FORMAL-F2', 'FORMAL-F6', 'FORMAL-F6', 'FORMAL-F6', 'FORMAL-F6', 'PANIC-F0a', 'PANIC-F0a', 'PANIC-F0a', 'PANIC-F0a']", 'R4 total rows 32!=8', 'R4 denom primary-only (24, 12)!=(6,3)']
+PASS neg2167_rows_x4_masked_by_zero 0x4=0分母值不变掩盖污染,仅靠rows32!=8/R2捕获 errs=['R2 duplicate', 'R4 total rows 32!=8']
+PASS neg2167_report_x4_of_issued 把issued x4=24报作main_denom被拒
+PASS neg2167_downgraded_counted_then_x4 ["D2 non-verified counted ['S2167-62-1', 'S2167-W4-1']"]
+PASS denom_name_not_unique {'2166 issued分母': 6, '2166 attempts分母': 3, '2167 main_denom(filled_verified)': 0}
+PASS per_leg_vs_total2166 里程碑cum逐腿[2,2,2,0]与总分母6亦不同层级,混报即错
+SUMMARY checks=10 pass=10 fail=0
+CONCLUSION 分母口径不唯一:2166的6/3=issued/attempts单计,2167的0=filled_verified主判计数;须限定名denom_issued/denom_attempts/denom_main_filled_verified分开报,裸称判停分母禁用;2167的0对x4污染免疫掩盖,须靠行数/R2兜底。正式过线0不报过线。
