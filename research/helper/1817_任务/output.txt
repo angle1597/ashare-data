@@ -1,0 +1,27 @@
+1817 unified: A=1812 anchored (1774 binding amt fixed x p*/1%), B=1812 bucket-amt absolute (p* x bucket bounds), orig=1774
+coverage 73/3446=2.12% insufficient unverified
+
+[62 single tail30 cross0.195%] 1774 orig 1% p10/med=11.7/25.8 3%=35.1/77.4 5%=58.4/128.9 wan
+bucket_wan n p*% A_p10 A_med A/1774_1%_med diff_med_vs1774_1% B_lo B_hi B_lo/A_med B_hi/A_med
+[0,1500) 4052 0.883 10.3 22.8 0.884 -3.0 0.0 13.2 0.00 0.58
+[1500,3500) 12342 0.648 7.6 16.7 0.647 -9.1 9.7 22.7 0.58 1.36
+[3500,10000) 27961 0.399 4.7 10.3 0.399 -15.5 14.0 39.9 1.36 3.87
+[10000,30000) 25750 0.233 2.7 6.0 0.233 -19.8 23.3 70.0 3.88 11.67
+[30000,inf) 23392 0.115 1.3 3.0 0.116 -22.8 34.5 N/A 11.50 N/A
+A_med range 3.0-22.8 wan falling x7.6; B_lo range 0.0-34.5 wan rising
+self-consistent bucket [1500,3500): 62 binding med 2579 wan (1774) inside; A_med 16.7 vs B [9.7,22.7) overlap
+
+[W4 limit-up next day, open5, cross 0.228%] p*=0.454% A=34.1/117.0 B=N/A (1812: no amt dist)
+1774 orig 1% p10/med=75.2/257.8
+1774 orig 3% p10/med=225.5/773.3
+1774 orig 5% p10/med=375.9/1288.9
+A/1774_1% med=0.454 diff=-140.8 wan; p10 ratio=0.453
+
+checks: A approx 1774_1%*p*/1% (rounding in source 0.1 wan):
+[0,1500) calc 10.33/22.78 vs A 10.3/22.8
+[1500,3500) calc 7.58/16.72 vs A 7.6/16.7
+[3500,10000) calc 4.67/10.29 vs A 4.7/10.3
+[10000,30000) calc 2.73/6.01 vs A 2.7/6.0
+[30000,inf) calc 1.35/2.97 vs A 1.3/3.0
+W4 calc 34.14/117.04 vs A 34.1/117.0
+conclusion: p* all <1% so A all below 1774 1% cap; B rises with bucket amt - do not mix calibers; observation only, no pass claim
