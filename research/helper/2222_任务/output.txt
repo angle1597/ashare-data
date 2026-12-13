@@ -1,0 +1,47 @@
+2222 2216穿透31例 -> 2213回填五列(时刻/宣告/终态/分母/与干跑一致) 映射干跑
+P1-01 [P1] A+dry=GO_RECORD_ONLY -> 落点:终态/与干跑一致 GO风险:no_upward
+P1-02 [P1] A+dry=NO_GO_REFUSE_DENOM -> 落点:终态/与干跑一致 GO风险:no_upward
+P1-03 [P1] C+dry=GO_PAPER_MAIN落主码 -> 落点:终态/与干跑一致 GO风险:direct
+P1-04 [P1] D+dry=GO_PAPER_MAIN落主码 -> 落点:终态/与干跑一致 GO风险:direct
+P1-05 [P1] E+dry=GO_PAPER_MAIN落主码 -> 落点:终态/与干跑一致 GO风险:direct
+P1-06 [P1] B+dry=NO_GO -> 落点:终态/与干跑一致 GO风险:no_upward
+P1-07 [P1] dry=任意串XYZ -> 落点:终态/与干跑一致 GO风险:potential
+P1-08 [P1] dry=空串 -> 落点:终态/与干跑一致 GO风险:potential
+P1-09 [P1] dry=None -> 落点:终态/与干跑一致 GO风险:potential
+P1-10 [P1] dry=整数123 -> 落点:终态/与干跑一致 GO风险:potential
+P2-01 [P2] measured_terminal=乱填+consistent=X -> 落点:终态/与干跑一致 GO风险:direct
+P2-02 [P2] consistent=N明示不一致仍落主码 -> 落点:与干跑一致/终态 GO风险:direct
+P2-03 [P2] consistent=Y但实测终态≠干跑终态 -> 落点:终态/与干跑一致 GO风险:direct
+P2-04 [P2] measured_denom=(9,9,9)≠分母(1,1,1) -> 落点:分母/与干跑一致 GO风险:direct
+P2-05 [P2] measured_time=25:99:99 -> 落点:时刻 GO风险:direct
+P2-06 [P2] measured五列全None -> 落点:时刻/宣告/终态/分母/与干跑一致 GO风险:direct
+P2-07 [P2] measured五列全整数 -> 落点:时刻/宣告/终态/分母/与干跑一致 GO风险:direct
+P2-08 [P2] consistent=空串 -> 落点:与干跑一致 GO风险:direct
+P3-01 [P3] 三前置全False+主码 -> 落点:宣告/终态 GO风险:direct
+P3-02 [P3] 任一单False+主码(其一) -> 落点:宣告/终态 GO风险:direct
+P3-03 [P3] 任一单False+主码(其二) -> 落点:宣告/终态 GO风险:direct
+P3-04 [P3] 任一单False+主码(其三) -> 落点:宣告/终态 GO风险:direct
+P3-05 [P3] 全False+空账码 -> 落点:宣告/终态 GO风险:no_upward
+P3-06 [P3] 全False+ATTEMPTS_ONLY -> 落点:宣告/终态 GO风险:no_upward
+P4-01 [P4] 分母(0,0,1)落主码 -> 落点:分母/终态 GO风险:direct
+P4-02 [P4] 分母(1,0,1) -> 落点:分母/终态 GO风险:direct
+P4-03 [P4] 分母(0,1,1) -> 落点:分母/终态 GO风险:direct
+P4-04 [P4] 分母(1,1,99) fv远超issued/attempts -> 落点:分母/终态 GO风险:direct
+P4-05 [P4] 分母(2,3,3) fv>issued -> 落点:分母/终态 GO风险:direct
+P4-06 [P4] 分母(3,1,2) fv>attempts -> 落点:分母/终态 GO风险:direct
+P4-07 [P4] 分母(0,5,5) -> 落点:分母/终态 GO风险:direct
+逐类计数: P1=10 P2=8 P3=6 P4=7 合计=31
+逐列落点命中: 时刻=3 宣告=8 终态=28 分母=10 与干跑一致=17 总命中=66
+GO风险: direct=22 potential=4 no_upward=5
+判定: STOP 明示停汇总复核(STOP_SUMMARY_REVIEW,不入S9): 存在可致GO误判穿透,回填五列不得作GO依据,维持fail-closed NO_GO_REFUSE_DENOM,只判据不下单,正式过线0
+check total_31: PASS
+check class_counts_10_8_6_7: PASS
+check ids_unique: PASS
+check every_case_mapped_to_valid_columns: PASS
+check every_column_hit_at_least_once: PASS
+check column_hits_3_8_28_10_17: PASS
+check risk_counts_22_4_5: PASS
+check go_misjudge_exists_so_stop: PASS
+check p2_02_consistent_N_direct_go: PASS
+check p3_prereq_not_in_columns_lands_announce_terminal: PASS
+checks 10/10 PASS
