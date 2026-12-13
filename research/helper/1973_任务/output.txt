@@ -1,0 +1,34 @@
+DEF1973 tier2->tier1 promotion criteria design: all gates AND (G0 provenance/frozen, G1 frequency, G2 concentration, G3 adjudication, G4 honest probe, G5 semantic equivalence, G6 boundary drills); any fail stays tier2; design only, not implemented; industry caliber UNVERIFIED
+CRIT1973 min_dedup_reg=20 min_indep_docs=10 min_distinct_weeks=4 window_days=180 max_doc_share=0.3 max_week_share=0.5 min_adjudicated_n=15 min_precision=0.9 min_precision_wilson_lb95=0.7 min_honest_probe_n=100 max_honest_false=0 min_semantic_n=15 min_semantic_equiv_rate=0.9 min_boundary_drills=20 min_boundary_categories=4
+SCHEMA1973 registration_fields=pattern_key,doc_id,week,text_hash,context_span,source_log_id,adjudication,honest_category_or_D honest_categories=negation,quoted_listing,provable_methodology_with_derivation,conditional_or_hypothetical forbidden_category=D_unconditional_guarantee
+DEMOTE1973 probation_triggers=100 probation_days=90 max_confirmed_false=1 max_false_rate=0.02 action=demote_to_tier2_revise_boundary_recount
+LEDGER1973 raw=29 dedup=19 indep_docs=19 distinct_weeks=5 max_doc_share=0.0526 max_week_share=0.3158
+BOUND1973 honest_zero_false_upper95 n=50:0.0582 n=100:0.0295 n=300:0.0099 (0 false in 100 probes still allows true false rate up to ~2.95%)
+DRILL1973 pattern=机制上保证 raw=34 dedup=30 docs=18 weeks=9 max_doc_share=0.13 max_week_share=0.27 adj=27/30 precision=0.9000 wilson_lb95=0.7438 honest_false=0/140 semantic=28/30 rate=0.9333 verdict=PROMOTE_CANDIDATE failed=none expected=PROMOTE_CANDIDATE
+DRILL1973 pattern=构造上必然 raw=34 dedup=11 docs=7 weeks=3 max_doc_share=0.13 max_week_share=0.27 adj=27/30 precision=0.9000 wilson_lb95=0.7438 honest_false=0/140 semantic=28/30 rate=0.9333 verdict=STAY_TIER2 failed=G1_frequency expected=STAY_TIER2
+DRILL1973 pattern=形式上保证 raw=34 dedup=30 docs=18 weeks=9 max_doc_share=0.55 max_week_share=0.27 adj=27/30 precision=0.9000 wilson_lb95=0.7438 honest_false=0/140 semantic=28/30 rate=0.9333 verdict=STAY_TIER2 failed=G2_concentration expected=STAY_TIER2
+DRILL1973 pattern=逻辑上保证 raw=34 dedup=30 docs=18 weeks=9 max_doc_share=0.13 max_week_share=0.27 adj=24/30 precision=0.8000 wilson_lb95=0.6269 honest_false=0/140 semantic=28/30 rate=0.9333 verdict=STAY_TIER2 failed=G3_adjudication expected=STAY_TIER2
+DRILL1973 pattern=数学上保证 raw=34 dedup=30 docs=18 weeks=9 max_doc_share=0.13 max_week_share=0.27 adj=27/30 precision=0.9000 wilson_lb95=0.7438 honest_false=2/140 semantic=28/30 rate=0.9333 verdict=STAY_TIER2 failed=G4_honest_probe expected=STAY_TIER2
+DRILL1973 pattern=设计上保证 raw=34 dedup=30 docs=18 weeks=9 max_doc_share=0.13 max_week_share=0.27 adj=27/30 precision=0.9000 wilson_lb95=0.7438 honest_false=0/40 semantic=28/30 rate=0.9333 verdict=STAY_TIER2 failed=G4_honest_probe expected=STAY_TIER2
+DRILL1973 pattern=原理上决定 raw=34 dedup=30 docs=18 weeks=9 max_doc_share=0.13 max_week_share=0.27 adj=27/30 precision=0.9000 wilson_lb95=0.7438 honest_false=0/140 semantic=22/30 rate=0.7333 verdict=STAY_TIER2 failed=G5_semantic_equiv expected=STAY_TIER2
+DRILL1973 pattern=机制性决定 raw=34 dedup=30 docs=18 weeks=9 max_doc_share=0.13 max_week_share=0.27 adj=27/30 precision=0.9000 wilson_lb95=0.7438 honest_false=0/140 semantic=28/30 rate=0.9333 verdict=STAY_TIER2 failed=G6_boundary_drills expected=STAY_TIER2
+DRILL1973 pattern=构造性保证 raw=80 dedup=12 docs=6 weeks=9 max_doc_share=0.13 max_week_share=0.27 adj=27/30 precision=0.9000 wilson_lb95=0.7438 honest_false=0/140 semantic=28/30 rate=0.9333 verdict=STAY_TIER2 failed=G1_frequency expected=STAY_TIER2
+DRILL1973 pattern=形式性必然 raw=34 dedup=30 docs=18 weeks=9 max_doc_share=0.13 max_week_share=0.80 adj=27/30 precision=0.9000 wilson_lb95=0.7438 honest_false=0/140 semantic=28/30 rate=0.9333 verdict=STAY_TIER2 failed=G2_concentration expected=STAY_TIER2
+DRILL1973 pattern=逻辑性保证 raw=34 dedup=30 docs=18 weeks=9 max_doc_share=0.13 max_week_share=0.27 adj=10/10 precision=1.0000 wilson_lb95=0.7225 honest_false=0/140 semantic=10/10 rate=1.0000 verdict=STAY_TIER2 failed=G3_adjudication,G5_semantic_equiv expected=STAY_TIER2
+DRILL1973 pattern=数学性必然 raw=34 dedup=20 docs=10 weeks=4 max_doc_share=0.30 max_week_share=0.50 adj=14/15 precision=0.9333 wilson_lb95=0.7018 honest_false=0/100 semantic=14/15 rate=0.9333 verdict=PROMOTE_CANDIDATE failed=none expected=PROMOTE_CANDIDATE
+DRILL1973 pattern=设计性决定 raw=34 dedup=30 docs=18 weeks=9 max_doc_share=0.13 max_week_share=0.27 adj=27/30 precision=0.9000 wilson_lb95=0.7438 honest_false=0/140 semantic=28/30 rate=0.9333 verdict=STAY_TIER2 failed=G0_provenance_frozen expected=STAY_TIER2
+DRILL1973 pattern=原理上保证 raw=34 dedup=30 docs=18 weeks=9 max_doc_share=0.13 max_week_share=0.27 adj=18/20 precision=0.9000 wilson_lb95=0.6990 honest_false=0/140 semantic=19/20 rate=0.9500 verdict=STAY_TIER2 failed=G3_adjudication expected=STAY_TIER2
+DRILL1973 pattern=机制上必然 raw=34 dedup=30 docs=18 weeks=9 max_doc_share=0.13 max_week_share=0.27 adj=27/30 precision=0.9000 wilson_lb95=0.7438 honest_false=1/200 semantic=28/30 rate=0.9333 verdict=STAY_TIER2 failed=G4_honest_probe expected=STAY_TIER2
+SUM1973 drills=15 promote_candidate=2 stay_tier2=13 gate_failures={'G0_provenance_frozen': 1, 'G1_frequency': 2, 'G2_concentration': 2, 'G3_adjudication': 3, 'G4_honest_probe': 3, 'G5_semantic_equiv': 2, 'G6_boundary_drills': 1}
+NOTE1973 synthetic drills prove criteria self-consistency only, not real registration frequency or honest false rate (both UNVERIFIED); thresholds frozen, not scanned; no implementation, no pass claim, formal_pass=0
+CHECK1973 expected_verdicts_all ok=True
+CHECK1973 promote_count_2 ok=True
+CHECK1973 every_gate_exercised ok=True
+CHECK1973 ledger_dedup ok=True
+CHECK1973 wilson_borderline ok=True
+CHECK1973 honest_upper_bound ok=True
+CHECK1973 zero_tolerance_honest ok=True
+CHECK1973 design_only ok=True
+CHECK1973 industry_unverified ok=True
+CHECK1973 no_pass_claim ok=True
+checks 10/10
