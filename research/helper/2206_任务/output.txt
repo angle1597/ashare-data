@@ -1,0 +1,31 @@
+== 2206 三前置明示位数据源命令清单（只清单不真抓取）==
+P1 逐行分类 | 明示位=classification_explicit + 每条 filled 行终类
+   期望值域: classification_explicit is True 且每行终类 in {filled_verified, filled_downgraded}（逐行, 非汇总数）
+   数据源候选: 首日纸面账本逐行终类落盘字段（候选, 未核实）
+   已核实命令: None | 状态: 未核实: 2166 仅 attempt_filled 无 verified/downgraded 单列, 2179/2185 明示真实落盘字段未核实, 无已核实命令
+   缺失落点: filled_verified=None -> NO_GO_REFUSE_DENOM（不填0）
+P2 main_counted 明示 | 明示位=main_counted_explicit + 每条 verified 行 main_counted
+   期望值域: main_counted_explicit is True 且每条 verified 行 type(main_counted) is bool; denom=count(verified 且 main_counted=True)
+   数据源候选: 首日纸面账本 verified 行 main_counted 落盘字段（候选, 未核实）
+   已核实命令: None | 状态: 未核实: 2166 无 main_counted 字段, 2179 明示落盘字段未核实, 无已核实命令
+   缺失落点: filled_verified=None -> NO_GO_REFUSE_DENOM（不填0）
+P3 对账 PASS | 明示位=reconciliation_pass + issued/attempts/denom
+   期望值域: reconciliation_pass is True 且 issued>=attempts>=denom>=0 （三段不等式逐段成立, PASS 标签不能覆盖不等式破裂）
+   数据源候选: 对账器 R1-R4 输出（2160/2166 规格/演练, 首日真实运行未核实）
+   已核实命令: None | 状态: 未核实: 对账器仅规格与构造演练（2160/2166）, 首日真实数据源命令未核实, 无已核实命令
+   缺失落点: filled_verified=None -> NO_GO_REFUSE_DENOM（不填0）
+CHECK bits_exactly_p1_p2_p3 PASS
+CHECK each_bit_has_domain_and_candidate PASS
+CHECK no_fabricated_command PASS
+CHECK missing_value_none_not_zero PASS
+CHECK landing_unique_no_go PASS
+CHECK p1_domain_accepts_enum_rejects_unclassified PASS
+CHECK p2_domain_strict_bool_rejects_int1 PASS
+CHECK p3_domain_inequality PASS
+VERDICT {'first_window_judgeable': False, 'filled_verified': None, 'landing': 'NO_GO_REFUSE_DENOM', 'missing_bits': ['P1', 'P2', 'P3']}
+CHECK any_bit_no_command_first_window_unjudgeable PASS
+CHECK hypo_1_of_3_still_unjudgeable PASS
+CHECK hypo_2_of_3_still_unjudgeable PASS
+CHECK hypo_3_of_3_judgeable_logic_only PASS
+SUMMARY checks=12 pass=12 fail=0
+CONCLUSION P1/P2/P3逐位均无真实已核实数据源命令（未核实, 不编命令）, 维持首窗不可判: filled_verified=None 落 NO_GO_REFUSE_DENOM 不填0, 正式过线0。
