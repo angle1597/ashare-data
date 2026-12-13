@@ -1,0 +1,16 @@
+BASELINE1482 ledgers=3 entries=7 violations=[] ok=1
+MUT1482 seq_gap expected=seq_gap caught=1 violations=hash_chain_break,ref_dangling,seq_gap
+MUT1482 seq_dup expected=seq_dup caught=1 violations=seq_dup
+MUT1482 seq_out_of_order expected=seq_out_of_order caught=1 violations=hash_chain_break,seq_out_of_order
+MUT1482 seq_start_not_1 expected=seq_start_not_1 caught=1 violations=seq_gap,seq_start_not_1
+MUT1482 ref_dangling expected=ref_dangling caught=1 violations=ref_dangling
+MUT1482 ref_forward expected=ref_forward caught=1 violations=ref_forward
+MUT1482 ref_self expected=ref_self caught=1 violations=ref_self
+MUT1482 ref_unknown_ledger expected=ref_unknown_ledger caught=1 violations=ref_unknown_ledger
+MUT1482 duplicate_append_exact expected=duplicate_append_event caught=1 violations=duplicate_append_event,duplicate_append_idem,hash_chain_break,seq_dup
+MUT1482 duplicate_append_new_seq expected=duplicate_append_idem caught=1 violations=duplicate_append_event,duplicate_append_idem
+MUT1482 duplicate_append_cross_ledger expected=duplicate_append_event caught=1 violations=duplicate_append_event,duplicate_append_idem
+MUT1482 hash_tamper expected=hash_mismatch caught=1 violations=hash_mismatch
+MUT1482 hash_chain_break expected=hash_chain_break caught=1 violations=hash_chain_break
+SUMMARY1482 baseline_ok=1 mutations_caught=13/13 detection_rate=1.000 false_positive=0 real_fetch=0 pick_n=0 orders=0
+NOTE1482 dry-run synthetic only; no real 12-14 logs fetched, real-log integrity unverified, no pass candidate.
