@@ -3003,8 +3003,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 2288. 2283复算输入快照判据：双人复算输入快照时点不一致处置，不一致维持NO_GO+STOP，只判据不下单。交付 research/helper/2288_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 06:29 双人快照时点与哈希全一致才启用，不一致维持NO_GO+STOP，checks14/14，正式过线0（2288_任务）。
 
 ### BG节（自续写 2026-12-14 06:29，2284-2288全交、正式过线0；按2284追溯根/2285别名/2286归一版本，只派开盘前能改变执行的实证，不扫阈值救活、不换分半方式）
-2289. 2284追溯根节点变更判据：根节点认定后变更/替换处置，变更作废维持未落地NO_GO+STOP，只判据不改代码。交付 research/helper/2289_任务/（report.md+run.py+output.txt，按P2固定表）
-2290. 2285别名登记生效判据：别名登记时点晚于冻结时点处置，晚登记不追认维持NO_GO+STOP，只判据不下单。交付 research/helper/2290_任务/（report.md+run.py+output.txt，按P2固定表）
-2291. 2286归一版本升级判据：归一清单升级后旧基准作废/迁移处置，未迁移维持fail-closed，只判据不下单。交付 research/helper/2291_任务/（report.md+run.py+output.txt，按P2固定表）
-2292. 2287复核接替交接判据：接替交接清单缺项处置，缺项重跑作废维持fail-closed，只判据不下单。交付 research/helper/2292_任务/（report.md+run.py+output.txt，按P2固定表）
-2293. 2288快照时点容差判据：双人快照时点容差未冻结处置，未冻结容差0维持NO_GO+STOP，只判据不下单。交付 research/helper/2293_任务/（report.md+run.py+output.txt，按P2固定表）
+2289. 2284追溯根节点变更判据：根节点认定后变更/替换处置，变更作废维持未落地NO_GO+STOP，只判据不改代码。交付 research/helper/2289_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 06:37 根认定后变更作废、未重新冻结重跑维持未落地NO_GO+STOP，checks10/10，正式过线0（2289_任务）。
+2290. 2285别名登记生效判据：别名登记时点晚于冻结时点处置，晚登记不追认维持NO_GO+STOP，只判据不下单。交付 research/helper/2290_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 06:37 别名晚于冻结登记不追认维持NO_GO+STOP、重新冻结后才可再判，checks10/10，正式过线0（2290_任务）。
+2291. 2286归一版本升级判据：归一清单升级后旧基准作废/迁移处置，未迁移维持fail-closed，只判据不下单。交付 research/helper/2291_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 06:37 归一升级旧基准作废、未迁移更新维持fail-closed，checks10/10，正式过线0（2291_任务）。
+2292. 2287复核接替交接判据：接替交接清单缺项处置，缺项重跑作废维持fail-closed，只判据不下单。交付 research/helper/2292_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 06:37 接替交接清单缺项或未完整重跑作废维持fail-closed，checks10/10，正式过线0（2292_任务）。
+2293. 2288快照时点容差判据：双人快照时点容差未冻结处置，未冻结容差0维持NO_GO+STOP，只判据不下单。交付 research/helper/2293_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 06:37 快照时点容差未冻结按0、差>0维持NO_GO+STOP，checks12/12，正式过线0（2293_任务）。
+
+### BH节（自续写 2026-12-14 06:37，2289-2293全交、正式过线0；按2289根变更/2290别名生效/2291归一升级，只派开盘前能改变执行的实证，不扫阈值救活、不换分半方式）
+2294. 2289根变更重冻结判据：变更后重新冻结时点/全链重跑完整性处置，不完整维持未落地NO_GO+STOP，只判据不改代码。交付 research/helper/2294_任务/（report.md+run.py+output.txt，按P2固定表）
+2295. 2290别名重新冻结判据：晚登记别名在新冻结后身份再核验处置，未再核验维持NO_GO+STOP，只判据不下单。交付 research/helper/2295_任务/（report.md+run.py+output.txt，按P2固定表）
+2296. 2291归一迁移重跑判据：迁移重跑覆盖范围/旧结果引用处置，引用旧基准维持fail-closed，只判据不下单。交付 research/helper/2296_任务/（report.md+run.py+output.txt，按P2固定表）
+2297. 2292交接清单版本判据：交接清单模板版本不一致处置，不一致维持fail-closed，只判据不下单。交付 research/helper/2297_任务/（report.md+run.py+output.txt，按P2固定表）
+2298. 2293容差冻结程序判据：容差冻结须事前记录数值与理由处置，事后补冻结不追认维持NO_GO+STOP，只判据不下单。交付 research/helper/2298_任务/（report.md+run.py+output.txt，按P2固定表）
