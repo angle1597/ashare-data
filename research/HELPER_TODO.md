@@ -2143,8 +2143,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1659. DAILY_2026-12-13增量1650-1654校验。交付 research/helper/1659_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 14:57 DAILY增量1650-1654逐字校验5/5,新增过线宣称0,增量稿非22:00终版(1659_task)。
 
 ### GA节（自续写 2026-12-13 14:57，1655滑点红利仅约0.1%/1656真实费分半过但滑点未含，续写1660–1664；不扫新参数）
-1660. 62单票滑点0.1%奇偶分半：1655口径(真实费+整手+单边滑点0.1%)每半五线判定（292门槛）。交付 research/helper/1660_task/（report.md+run.py+output.txt，按P2固定表）
-1661. 62单票滑点0.2%奇偶分半：1655口径单边滑点0.2%每半五线判定。交付 research/helper/1661_task/（report.md+run.py+output.txt，按P2固定表）
-1662. 候选定级卡v2：并入1655/1656滑点与真实费分半证据更新1657定级，只用已有数字。交付 research/helper/1662_task/（report.md+run.py+output.txt，按P2固定表）
-1663. 12-14六源补齐执行检查脚本：1658清单逐源可达性/字段dry-run，只记录不判定。交付 research/helper/1663_task/（report.md+run.py+output.txt，按P2固定表）
-1664. DAILY_2026-12-13增量1655-1659校验。交付 research/helper/1664_task/（report.md+run.py+output.txt，按P2固定表）
+1660. 62单票滑点0.1%奇偶分半：1655口径(真实费+整手+单边滑点0.1%)每半五线判定（292门槛）。交付 research/helper/1660_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 15:03 滑点0.1%奇偶分半四格五线全5/5(奇2.2633/2.4006、偶1.8616/1.8718<2)按292门槛可称过线候选,带降格标注:偶半未达2、奇半前段仅1.0686/1.0973、真实滑点未核实(1660_task)。
+1661. 62单票滑点0.2%奇偶分半：1655口径单边滑点0.2%每半五线判定。交付 research/helper/1661_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 15:03 滑点0.2%分半奇4/5(前段0.9615/0.9957被压穿1)偶5/5,两半未全过降级观察不称候选,四格≥2全NO(1661_task)。
+1662. 候选定级卡v2：并入1655/1656滑点与真实费分半证据更新1657定级，只用已有数字。交付 research/helper/1662_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 15:03 定级卡v2维持1657定级:同一62族带降格标注候选,1656分半过但滑点未含、1655滑点0.2%跌破,可引用仍flat0.5%,31项校验PASS(1662_task)。
+1663. 12-14六源补齐执行检查脚本：1658清单逐源可达性/字段dry-run，只记录不判定。交付 research/helper/1663_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 15:03 六源dry-run:isST/amount止于12-08、preclose/name本地无字段、竞价仅12-11测试快照、首分钟无数据无脚本,可达性未核实只记录(1663_task)。
+1664. DAILY_2026-12-13增量1655-1659校验。交付 research/helper/1664_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 15:03 DAILY增量1655-1659校验5/5,新增过线宣称1项单列(1656带降格标注),增量稿非终版(1664_task)。
+
+### GB节（自续写 2026-12-13 15:03，1660滑点0.1%分半过/1661滑点0.2%分半不过，候选生死系于真实滑点，续写1665–1669；不扫阈值）
+1665. 纸面滑点实测预注册：12-14起逐笔记录信号价/竞价价/首分钟价/收盘价偏差与判死线（实测单边滑点中位>0.15%候选降级），只预注册不判定。交付 research/helper/1665_task/（report.md+run.py+output.txt，按P2固定表）
+1666. 候选定级卡v3：并入1660/1661滑点分半证据更新定级，只用已有数字。交付 research/helper/1666_task/（report.md+run.py+output.txt，按P2固定表）
+1667. 62滑点0.1%单票2026近端逐月：近端强度与回撤，只描述不挑月份。交付 research/helper/1667_task/（report.md+run.py+output.txt，按P2固定表）
+1668. 12-14首日执行单v2：按1663六源缺口更新时点与补齐责任，只记录。交付 research/helper/1668_task/（report.md+run.py+output.txt，按P2固定表）
+1669. DAILY_2026-12-13增量1660-1664校验。交付 research/helper/1669_task/（report.md+run.py+output.txt，按P2固定表）
