@@ -1,0 +1,53 @@
+== simulated legs (constructed numbers, not market data) ==
+trade_id,leg_id,strategy_id,signal_date,leg_date,side,code,signal_price,auction_price,auction_source,first_min_price,first_min_source,close_price,price_source,dev_auction_signal_pct,dev_close_first_pct,slippage_pct,valid_flag,missing_reason,notes
+SIM-T1,SIM-T1-buy,W4,2026-12-11,2026-12-14,buy,600000,10.0,9.65,sim_snapshot 09:25:00,9.7,bar_close bar_label=end bar_time=09:31,9.9,sim_daily_raw,-0.03499999999999992,0.020618556701031077,0.5181347150258957,1,none,simulated dry-run only
+SIM-T1,SIM-T1-sell,W4,2026-12-11,2026-12-14,sell,600000,10.2,10.0,sim_snapshot 09:25:00,9.95,bar_close bar_label=end bar_time=09:31:00,9.8,sim_daily_raw,-0.019607843137254832,-0.015075376884421954,0.5000000000000071,1,none,simulated dry-run only
+SIM-T2,SIM-T2-buy,W4,2026-12-11,2026-12-14,buy,600000,10.0,10.0,sim_snapshot 09:25:00,9.98,sim bar_close 09:31,10.1,sim_daily_raw,0.0,0.012024048096192397,-0.19999999999999576,1,none,simulated dry-run only
+SIM-T3,SIM-T3-buy,W4,2026-12-11,2026-12-14,buy,600000,10.0,,sim_snapshot 09:25:00,9.99,sim bar_close 09:31,10.0,sim_daily_raw,,0.0010010010010010895,,0,missing_auction,simulated dry-run only
+SIM-T4,SIM-T4-buy,W4,2026-12-11,2026-12-14,buy,600000,10.0,9.66,sim_snapshot 09:25:00,,bar_close bar_label=end target=09:31 not_found,9.8,sim_daily_raw,-0.03400000000000003,,,0,missing_first_min,simulated dry-run only
+SIM-T5,SIM-T5-buy,W4,2026-12-11,2026-12-14,buy,600000,10.0,11.0,sim_snapshot 09:25:00,11.0,sim bar_close 09:31,11.0,sim_daily_raw,0.10000000000000009,0.0,,0,sealed_limit,simulated dry-run only
+SIM-T6,SIM-T6-sell,W4,2026-12-11,2026-12-14,sell,600000,10.0,,sim_snapshot 09:25:00,,,,sim_daily_raw,,,,0,suspended,simulated dry-run only
+SIM-T7,SIM-T7-buy,W4,2026-12-11,2026-12-14,buy,600000,10.0,9.65,sim_snapshot 09:25:00,0.0,sim bar_close 09:31,9.9,sim_daily_raw,-0.03499999999999992,,,0,anomaly_price,simulated dry-run only
+SIM-T8,SIM-T8-buy,W4,2026-12-11,2026-12-14,buy,600000,10.0,9.65,sim_snapshot 09:25:00,9.69,last_trade tick_time=09:30:59,9.9,sim_daily_raw,-0.03499999999999992,0.021671826625387025,0.41450777202071654,1,none,simulated dry-run only
+SIM-T9,SIM-T9-buy,W4,2026-12-11,2026-12-14,buy,600000,10.0,9.65,sim_snapshot 09:25:00,9.68,bar_close bar_label=start bar_time=09:30,,sim_daily_raw,-0.03499999999999992,,0.3108808290155374,1,none,simulated dry-run only; close_price missing: dev_close_first_pct blank
+CHECK fields_20_exact_order PASS n_fields=20
+CHECK every_row_20_keys_in_order PASS n_rows=10
+CHECK strategy_id_W4_separate_stratum PASS
+CHECK buy_slippage_handcalc PASS slippage_pct=0.5181 expect=0.5181
+CHECK dev_auction_signal_1665_formula PASS dev=-0.03499999999999992
+CHECK dev_close_first_1665_formula PASS
+CHECK sell_slippage_handcalc PASS slippage_pct=0.5000 expect=0.5000
+CHECK favorable_negative_not_truncated PASS slippage_pct=-0.2000 expect=-0.2000
+CHECK valid_rows_reason_none PASS
+CHECK missing_handling[SIM-T3-buy] PASS valid=0 reason=missing_auction
+CHECK missing_handling[SIM-T4-buy] PASS valid=0 reason=missing_first_min
+CHECK missing_handling[SIM-T5-buy] PASS valid=0 reason=sealed_limit
+CHECK missing_handling[SIM-T6-sell] PASS valid=0 reason=suspended
+CHECK missing_handling[SIM-T7-buy] PASS valid=0 reason=anomaly_price
+CHECK missing_auction_price_blank_not_faked PASS
+CHECK missing_first_min_price_blank_not_adjacent_bar PASS bar_close bar_label=end target=09:31 not_found
+CHECK last_trade_before_093100 PASS first=9.69 src=last_trade tick_time=09:30:59
+CHECK bar_label_start_explicit_0930 PASS
+CHECK bar_label_end_default_rejects_0930_only PASS 09:30-labeled bar not silently taken as 09:31 end-labeled
+CHECK last_trade_at_093100_excluded PASS last_trade no_tick_before_09:31:00
+CHECK extract_none_spec PASS
+CHECK close_missing_valid_but_dev_blank PASS
+CHECK bad_side_rejected PASS
+CHECK bad_code_rejected PASS
+CHECK bad_status_rejected PASS
+CHECK csv_roundtrip_header_and_rows PASS rows=10
+CHECK csv_duplicate_leg_id_refused PASS
+wrote 2 legs -> /tmp/tmp5ttsmrn_/cli_legs.csv
+{"n_legs": 2, "n_valid": 2, "n_buy_valid": 1, "n_sell_valid": 1, "n_missing": 0, "missing_rate": 0.0, "slippage_median": 0.5090673575129514, "slippage_p75": 0.5136010362694235, "slippage_p90": 0.5163212435233069, "slippage_mean": 0.5090673575129514, "share_gt_0.10pct": 1.0, "share_gt_0.20pct": 1.0, "buy_median": 0.5181347150258957, "sell_median": 0.5000000000000071, "abs_median": 0.5090673575129514, "verdict": "record_only_no_w4_kill_line_in_1665_unverified"}
+CHECK cli_json_to_csv PASS
+SUMMARY_JSON {"n_legs": 10, "n_valid": 5, "n_buy_valid": 4, "n_sell_valid": 1, "n_missing": 5, "missing_rate": 0.5, "slippage_median": 0.41450777202071654, "slippage_p75": 0.5000000000000071, "slippage_p90": 0.5108808290155402, "slippage_mean": 0.3087046632124322, "share_gt_0.10pct": 0.8, "share_gt_0.20pct": 0.8, "buy_median": 0.36269430051812696, "sell_median": 0.5000000000000071, "abs_median": 0.41450777202071654, "verdict": "record_only_no_w4_kill_line_in_1665_unverified"}
+CHECK summarize_counts PASS valid=5/10 missing_rate=0.5
+CHECK summarize_median_handcalc PASS median=0.4145 expect=0.4145
+CHECK summarize_p75_p90_linear_interp PASS p75=0.5000 p90=0.5109
+CHECK summarize_shares_and_abs_median PASS
+CHECK summarize_no_verdict_no_62_kill_line PASS
+CHECK recorder_no_network_imports PASS imports=['argparse', 'csv', 'json', 'math', 'os', 'sys']
+CHECK recorder_no_workflow_or_order_tokens PASS
+SUMMARY checks=35 pass=35 fail=0
+READINESS first_min_extractor=YES(bar_close_end/start+last_trade) w4_leg_recorder_20fields=YES live_workflow_installed=NO real_fetch=NO w4_own_kill_line_in_1665=NO_unverified
+VERDICT recorder_dry_run_only simulated_snapshot no_verdict no_pass_claim
