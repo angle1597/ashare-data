@@ -1,0 +1,64 @@
+panel 2020-09-28..2026-12-08 T=1500 N=3446
+signal_days 2020-11-03..2026-11-24 funnel(stock-days) {'finite_close': 4635124, 'nonST': 4442880, 'price>=3': 4197149, 'eligible': 4174577}
+chase_stock_days=10717 chase_episodes=3445
+chase episodes_by_year 2020=54 2021=604 2022=508 2023=286 2024=765 2025=639 2026=589
+shifted t0-10 chase kept=3410/3445 dropped=35
+turn20_m10 p10/p25/med/p75/p90 = 0.9242/1.65/3.22/6.061/10.38
+vol20_m10 p10/p25/med/p75/p90 = 0.01589/0.02248/0.03265/0.04463/0.0556
+fwd10 finite=3410/3410
+HOT thresholds (p75 of kept chase t0-10 dist, full-sample, descriptive): vol20>=0.0446337 turn20>=6.06064
+
+group fwd10 distribution (gross; net=gross-cost flat):
+all_kept n=3410 share=100.0% vol_med=0.03265 turn_med=3.22 fwd10 mean=-0.0252 p10/p25/med/p75/p90=-0.2508/-0.1777/-0.0686/+0.0686/+0.2595 win>0=35.7% ge+50%=2.87% le-20%=20.1% net0.25%_med=-0.0711,mean=-0.0277 net0.5%_med=-0.0736,mean=-0.0302 net1%_med=-0.0786,mean=-0.0352
+both_hot n=542 share=15.9% vol_med=0.05517 turn_med=10.51 fwd10 mean=-0.0423 p10/p25/med/p75/p90=-0.2554/-0.1803/-0.0765/+0.0610/+0.2033 win>0=36.9% ge+50%=1.85% le-20%=21.6% net0.25%_med=-0.0790,mean=-0.0448 net0.5%_med=-0.0815,mean=-0.0473 net1%_med=-0.0865,mean=-0.0523
+rest_not_both n=2868 share=84.1% vol_med=0.02957 turn_med=2.622 fwd10 mean=-0.0220 p10/p25/med/p75/p90=-0.2498/-0.1766/-0.0679/+0.0696/+0.2745 win>0=35.5% ge+50%=3.07% le-20%=19.8% net0.25%_med=-0.0704,mean=-0.0245 net0.5%_med=-0.0729,mean=-0.0270 net1%_med=-0.0779,mean=-0.0320
+vol_hot n=853 share=25.0% vol_med=0.0532 turn_med=7.77 fwd10 mean=-0.0335 p10/p25/med/p75/p90=-0.2555/-0.1771/-0.0708/+0.0697/+0.2319 win>0=36.2% ge+50%=2.34% le-20%=20.3% net0.25%_med=-0.0733,mean=-0.0360 net0.5%_med=-0.0758,mean=-0.0385 net1%_med=-0.0808,mean=-0.0435
+rest_not_vol n=2557 share=75.0% vol_med=0.02769 turn_med=2.427 fwd10 mean=-0.0225 p10/p25/med/p75/p90=-0.2485/-0.1780/-0.0685/+0.0679/+0.2739 win>0=35.5% ge+50%=3.05% le-20%=20.0% net0.25%_med=-0.0710,mean=-0.0250 net0.5%_med=-0.0735,mean=-0.0275 net1%_med=-0.0785,mean=-0.0325
+turn_hot n=853 share=25.0% vol_med=0.04903 turn_med=9.295 fwd10 mean=-0.0439 p10/p25/med/p75/p90=-0.2555/-0.1886/-0.0791/+0.0570/+0.2057 win>0=34.7% ge+50%=1.88% le-20%=21.8% net0.25%_med=-0.0816,mean=-0.0464 net0.5%_med=-0.0841,mean=-0.0489 net1%_med=-0.0891,mean=-0.0539
+rest_not_turn n=2557 share=75.0% vol_med=0.02815 turn_med=2.329 fwd10 mean=-0.0190 p10/p25/med/p75/p90=-0.2494/-0.1741/-0.0664/+0.0715/+0.2808 win>0=36.1% ge+50%=3.21% le-20%=19.5% net0.25%_med=-0.0689,mean=-0.0215 net0.5%_med=-0.0714,mean=-0.0240 net1%_med=-0.0764,mean=-0.0290
+neither_hot n=2246 share=65.9% vol_med=0.02631 turn_med=2.106 fwd10 mean=-0.0191 p10/p25/med/p75/p90=-0.2480/-0.1754/-0.0673/+0.0698/+0.2808 win>0=36.2% ge+50%=3.21% le-20%=19.7% net0.25%_med=-0.0698,mean=-0.0216 net0.5%_med=-0.0723,mean=-0.0241 net1%_med=-0.0773,mean=-0.0291
+
+hot vs rest differences (descriptive; episodes overlap, naive t inflated):
+both_hot minus rest_not_both: mean_diff=-0.0203 med_diff=-0.0086 KS_fwd=0.043 welch_t_naive=-2.13
+vol_hot minus rest_not_vol: mean_diff=-0.0111 med_diff=-0.0024 KS_fwd=0.026 welch_t_naive=-1.31
+turn_hot minus rest_not_turn: mean_diff=-0.0248 med_diff=-0.0127 KS_fwd=0.042 welch_t_naive=-2.97
+
+weekly (t0 ISO week) paired mean fwd10 diff, weeks with both groups:
+both_hot vs rest_not_both: paired_weeks=190 weekly_mean_diff=-0.0057 weekly_med_diff=-0.0172 weekly_t=-0.41 share_weeks_hot_better=45.3%
+vol_hot vs rest_not_vol: paired_weeks=217 weekly_mean_diff=-0.0082 weekly_med_diff=-0.0159 weekly_t=-0.55 share_weeks_hot_better=44.7%
+turn_hot vs rest_not_turn: paired_weeks=230 weekly_mean_diff=-0.0121 weekly_med_diff=-0.0251 weekly_t=-1.03 share_weeks_hot_better=45.7%
+
+segments (fwd10 median/mean, net0.5% median):
+2021-23 both_hot n=190 med=-0.0568 mean=-0.0230 net0.5_med=-0.0618 win>0=37.4%
+2021-23 rest_not_both n=1196 med=-0.0782 mean=-0.0249 net0.5_med=-0.0832 win>0=35.5%
+2021-23 vol_hot n=296 med=-0.0568 mean=-0.0168 net0.5_med=-0.0618 win>0=37.5%
+2021-23 rest_not_vol n=1090 med=-0.0787 mean=-0.0268 net0.5_med=-0.0837 win>0=35.3%
+2021-23 turn_hot n=295 med=-0.0765 mean=-0.0403 net0.5_med=-0.0815 win>0=34.2%
+2021-23 rest_not_turn n=1091 med=-0.0733 mean=-0.0205 net0.5_med=-0.0783 win>0=36.2%
+2024-26 both_hot n=345 med=-0.0836 mean=-0.0537 net0.5_med=-0.0886 win>0=36.2%
+2024-26 rest_not_both n=1642 med=-0.0628 mean=-0.0198 net0.5_med=-0.0678 win>0=35.4%
+2024-26 vol_hot n=549 med=-0.0784 mean=-0.0439 net0.5_med=-0.0834 win>0=35.2%
+2024-26 rest_not_vol n=1438 med=-0.0627 mean=-0.0187 net0.5_med=-0.0677 win>0=35.7%
+2024-26 turn_hot n=550 med=-0.0813 mean=-0.0464 net0.5_med=-0.0863 win>0=34.5%
+2024-26 rest_not_turn n=1437 med=-0.0619 mean=-0.0177 net0.5_med=-0.0669 win>0=36.0%
+
+yearly hot vs rest (fwd10 median/mean):
+2020 both_hot n=7 med=+0.0258 mean=-0.0043 | rest_not_both n=30 med=-0.0722 mean=-0.0290 | vol_hot n=8 med=+0.0304 mean=+0.0584 | rest_not_vol n=29 med=-0.0882 mean=-0.0471 | turn_hot n=8 med=+0.0304 mean=+0.0022 | rest_not_turn n=29 med=-0.0882 mean=-0.0316
+2021 both_hot n=91 med=-0.0107 mean=+0.0109 | rest_not_both n=504 med=-0.0487 mean=-0.0040 | vol_hot n=145 med=-0.0334 mean=+0.0020 | rest_not_vol n=450 med=-0.0458 mean=-0.0029 | turn_hot n=129 med=-0.0303 mean=-0.0145 | rest_not_turn n=466 med=-0.0454 mean=+0.0019
+2022 both_hot n=62 med=-0.1631 mean=-0.0944 | rest_not_both n=443 med=-0.1091 mean=-0.0435 | vol_hot n=101 med=-0.1275 mean=-0.0621 | rest_not_vol n=404 med=-0.1125 mean=-0.0467 | turn_hot n=92 med=-0.1679 mean=-0.1121 | rest_not_turn n=413 med=-0.1034 mean=-0.0359
+2023 both_hot n=37 med=-0.0234 mean=+0.0132 | rest_not_both n=249 med=-0.0917 mean=-0.0344 | vol_hot n=50 med=-0.0224 mean=+0.0201 | rest_not_vol n=236 med=-0.0937 mean=-0.0385 | turn_hot n=74 med=-0.0359 mean=+0.0040 | rest_not_turn n=212 med=-0.0969 mean=-0.0395
+2024 both_hot n=98 med=-0.1304 mean=-0.0894 | rest_not_both n=664 med=-0.0587 mean=-0.0137 | vol_hot n=213 med=-0.0880 mean=-0.0614 | rest_not_vol n=549 med=-0.0565 mean=-0.0087 | turn_hot n=143 med=-0.1117 mean=-0.0688 | rest_not_turn n=619 med=-0.0578 mean=-0.0129
+2025 both_hot n=104 med=-0.0391 mean=-0.0245 | rest_not_both n=534 med=-0.0696 mean=-0.0215 | vol_hot n=141 med=-0.0386 mean=-0.0064 | rest_not_vol n=497 med=-0.0740 mean=-0.0264 | turn_hot n=192 med=-0.0655 mean=-0.0382 | rest_not_turn n=446 med=-0.0663 mean=-0.0150
+2026 both_hot n=143 med=-0.0862 mean=-0.0505 | rest_not_both n=444 med=-0.0644 mean=-0.0268 | vol_hot n=195 med=-0.0928 mean=-0.0520 | rest_not_vol n=392 med=-0.0611 mean=-0.0229 | turn_hot n=215 med=-0.0778 mean=-0.0389 | rest_not_turn n=372 med=-0.0662 mean=-0.0289
+CHECK anchor_chase_10717_3445 PASS
+CHECK eligible_anchor_4174577 PASS
+CHECK kept_3410_anchor2038 PASS
+CHECK vol_turn_med_anchor2038 PASS
+CHECK fwd_finite_all PASS
+CHECK partition_both_rest PASS
+CHECK hot_shares_quartile PASS
+CHECK net_shift_identity PASS
+CHECKS all_pass=True n=8
+
+trials2043=3 descriptive comparisons (both/vol/turn hot vs rest), fixed p75 quartile, no threshold scan, no model, no rule, no pass claim (292); grouping is post-hoc and non-tradable (membership needs future +50% completion; p75 is full-sample)
+limits: turn % assumed from 2007口径 unverified; prices adjustment口径 unverified; fwd10 close-to-close hypothetical, sealed limit-up/suspension fill not simulated unverified; C[t+10] NaN excluded in eligibility (bias unverified); episodes overlap across stocks/time, not independent, naive t inflated; 2020/2026 incomplete years
