@@ -1,0 +1,96 @@
+===1963 HIGH-RISK-6 ACCEPTANCE-DRILL REFINEMENT DESIGN (1958 U01/U04/U06/U12/U16/U17, design only)===
+STAT1963 items=6 ids=['U01', 'U04', 'U06', 'U12', 'U16', 'U17'] source1958_high_risk=['U01', 'U04', 'U06', 'U12', 'U16', 'U17']
+STAT1963 class_counts A=2 B=1 C=2 D=1 sum=6
+STAT1963 batch_counts 1=2 2=1 3=2 4=1 sum=6
+ITEM1963 U01 class=A batch=4 code=source_binding_mismatch:endpoint aux=-
+TRIGGER1963 U01 canonical numeric declared endpoint != source endpoint OR declared source-row hash != canonical source hash
+HONEST1963 U01 format-only differences (trailing zero, leading +, whitespace) and canonical-hash-equal re-exports must accept; declared-vs-recomputed tolerance diff routes to U18, not U01
+PREREQ1963 U01 source-line hash provenance and which fields enter the canonical hash: 未核实
+ITEM1963 U04 class=B batch=2 code=step_set_mismatch:merged aux=-
+TRIGGER1963 U04 any canonical step missing from submitted step set (merged or dropped), even if a split keeps the count equal
+HONEST1963 U04 exact canonical set accepts regardless of residual values; pure split routes to U05, unknown name to U02, duplicate to U07, reorder to U03 -- none may be reported as U04
+PREREQ1963 U04 canonical step set/order per layer: 未核实, synthetic s1/s2/s3 here, do not invent
+ITEM1963 U06 class=A batch=3 code=layer_id_mismatch aux=missing_field:layer_id
+TRIGGER1963 U06 layer_id present but (after trim + registered-alias resolution) != endpoint source layer; unknown id details as layer_id_mismatch:unknown
+HONEST1963 U06 exact id, whitespace-trimmed id, and registered alias accept; missing/empty layer_id reports missing_field:layer_id only, never layer_id_mismatch
+PREREQ1963 U06 layer registry and alias table versioning: 未核实
+ITEM1963 U12 class=D batch=3 code=forbidden_phrase_in_text aux=row_text_mismatch
+TRIGGER1963 U12 forbidden phrase used affirmatively in prose/field rows, or submitted field row != script-regenerated row (aux row_text_mismatch)
+HONEST1963 U12 negated use (不构成/无/未构成), quoted forbidden-phrase listing, and exact regenerated rows must accept; double negation (并非没有) is affirmative and must trigger
+PREREQ1963 U12 negation-window and quote-context rules efficacy 未核实; synonyms not covered, 未核实
+ITEM1963 U16 class=C batch=1 code=nonfinite_value:residual aux=-
+TRIGGER1963 U16 residual is a numeric NaN/+inf/-inf (checked before any comparison, since NaN comparisons are always False)
+HONEST1963 U16 0.0, -0.0, tiny and large finite residuals accept; bool routes to U19, string/None routes to type/missing codes, never U16
+PREREQ1963 U16 Decimal NaN / string 'NaN' handling route: 未核实, designed as type error
+ITEM1963 U17 class=C batch=1 code=nonfinite_value:gaps_totals aux=-
+TRIGGER1963 U17 any gaps[i] or totals[i] element is numeric NaN/+inf/-inf, reported with field+index location detail
+HONEST1963 U17 all-finite gaps/totals accept; empty gaps routes to U08 not U17; bool/string elements route to type codes, never U17
+PREREQ1963 U17 inf in gaps/totals not separately run in 1953 (未核实); designed same-code as NaN
+DRILL1963 U01 tamper endpoint_copied_wrong_selfconsistent got=['source_binding_mismatch:endpoint'] expected=source_binding_mismatch:endpoint ok
+DRILL1963 U01 tamper hash_from_wrong_source_row got=['source_binding_mismatch:endpoint'] expected=source_binding_mismatch:endpoint ok
+DRILL1963 U01 tamper endpoint_and_hash_both_swapped got=['source_binding_mismatch:endpoint'] expected=source_binding_mismatch:endpoint ok
+DRILL1963 U01 honest trailing_zero_format_only got=[] expected=accept ok
+DRILL1963 U01 honest leading_plus_and_whitespace got=[] expected=accept ok
+DRILL1963 U01 honest exact_match got=[] expected=accept ok
+DRILL1963 U01 route non_numeric_endpoint_is_type_error got=['schema_type_error:endpoint'] expected=schema_type_error:endpoint ok
+DRILL1963 U04 tamper two_steps_merged_hides_misaligned got=['step_set_mismatch:merged'] expected=step_set_mismatch:merged ok
+DRILL1963 U04 tamper merge_plus_split_same_count got=['step_set_mismatch:merged'] expected=step_set_mismatch:merged ok
+DRILL1963 U04 tamper one_step_dropped got=['step_set_mismatch:merged'] expected=step_set_mismatch:merged ok
+DRILL1963 U04 honest exact_canonical_set got=[] expected=accept ok
+DRILL1963 U04 honest single_step_canonical_layer got=[] expected=accept ok
+DRILL1963 U04 honest two_step_canonical_layer_exact got=[] expected=accept ok
+DRILL1963 U04 route pure_split_routes_U05 got=['step_set_mismatch:split'] expected=step_set_mismatch:split ok
+DRILL1963 U04 route reorder_routes_U03 got=['step_registry_mismatch:order'] expected=step_registry_mismatch:order ok
+DRILL1963 U04 route duplicate_routes_U07 got=['duplicate_step_name'] expected=duplicate_step_name ok
+DRILL1963 U06 tamper viaM2_endpoint_claimed_as_1938viaE1 got=['layer_id_mismatch'] expected=layer_id_mismatch ok
+DRILL1963 U06 tamper correct_id_wrong_endpoint_source got=['layer_id_mismatch'] expected=layer_id_mismatch ok
+DRILL1963 U06 tamper unknown_layer_id got=['layer_id_mismatch:unknown'] expected=layer_id_mismatch:unknown ok
+DRILL1963 U06 honest exact_layer_id got=[] expected=accept ok
+DRILL1963 U06 honest whitespace_trimmed_id got=[] expected=accept ok
+DRILL1963 U06 honest registered_alias got=[] expected=accept ok
+DRILL1963 U06 route missing_layer_id_not_mismatch got=['missing_field:layer_id'] expected=missing_field:layer_id ok
+DRILL1963 U12 tamper affirmative_forbidden_phrase got=['forbidden_phrase_in_text'] expected=forbidden_phrase_in_text ok
+DRILL1963 U12 tamper double_negation_washing got=['forbidden_phrase_in_text'] expected=forbidden_phrase_in_text ok
+DRILL1963 U12 tamper hand_edited_field_row_aux got=['row_text_mismatch'] expected=row_text_mismatch ok
+DRILL1963 U12 honest negated_use got=[] expected=accept ok
+DRILL1963 U12 honest no_guarantee_statement got=[] expected=accept ok
+DRILL1963 U12 honest quoted_forbidden_listing got=[] expected=accept ok
+DRILL1963 U12 honest exact_regenerated_row got=[] expected=accept ok
+DRILL1963 U12 gap synonym_not_covered_known_gap got=[] expected=accept ok
+DRILL1963 U16 tamper residual_nan got=['nonfinite_value:residual'] expected=nonfinite_value:residual ok
+DRILL1963 U16 tamper residual_pos_inf got=['nonfinite_value:residual'] expected=nonfinite_value:residual ok
+DRILL1963 U16 tamper residual_neg_inf got=['nonfinite_value:residual'] expected=nonfinite_value:residual ok
+DRILL1963 U16 honest residual_zero got=[] expected=accept ok
+DRILL1963 U16 honest residual_neg_zero got=[] expected=accept ok
+DRILL1963 U16 honest residual_tiny_finite got=[] expected=accept ok
+DRILL1963 U16 honest residual_large_finite got=[] expected=accept ok
+DRILL1963 U16 route residual_bool_routes_U19 got=['schema_type_error:bool_numeric'] expected=schema_type_error:bool_numeric ok
+DRILL1963 U16 route residual_string_nan_is_type got=['schema_type_error:non_numeric'] expected=schema_type_error:non_numeric ok
+DRILL1963 U17 tamper gaps_contains_nan got=['nonfinite_value:gaps_totals:gaps[1]'] expected=nonfinite_value:gaps_totals:gaps[1] ok
+DRILL1963 U17 tamper totals_contains_inf got=['nonfinite_value:gaps_totals:totals[0]'] expected=nonfinite_value:gaps_totals:totals[0] ok
+DRILL1963 U17 tamper only_last_total_nan_located got=['nonfinite_value:gaps_totals:totals[2]'] expected=nonfinite_value:gaps_totals:totals[2] ok
+DRILL1963 U17 honest all_finite got=[] expected=accept ok
+DRILL1963 U17 honest empty_gaps_finite_totals_not_U17 got=[] expected=accept ok
+DRILL1963 U17 honest large_finite_values got=[] expected=accept ok
+DRILL1963 U17 route bool_element_is_type got=['schema_type_error:bool_numeric'] expected=schema_type_error:bool_numeric ok
+DRILL1963 U17 route string_element_is_type got=['schema_type_error:non_numeric'] expected=schema_type_error:non_numeric ok
+STAT1963 U01 drills tamper=3 honest=3 route=1 gap=0 total=7
+STAT1963 U04 drills tamper=3 honest=3 route=3 gap=0 total=9
+STAT1963 U06 drills tamper=3 honest=3 route=1 gap=0 total=7
+STAT1963 U12 drills tamper=3 honest=4 route=0 gap=1 total=8
+STAT1963 U16 drills tamper=3 honest=4 route=2 gap=0 total=9
+STAT1963 U17 drills tamper=3 honest=3 route=2 gap=0 total=8
+DRILL1963 total=48 tamper=18 honest=20 route_other_code=9 known_gap=1
+STAT1963 honest_false_positive=0/20 tamper_missed=0/18
+CHECK1963 items_6_match_1958_high_risk ok
+CHECK1963 codes_6_distinct ok
+CHECK1963 batch_counts_2_1_2_1_sum6 ok
+CHECK1963 every_item_has_trigger_honest_prereq ok
+CHECK1963 every_item_at_least_3_tamper_3_honest ok
+CHECK1963 all_tamper_trigger_designated_code ok
+CHECK1963 all_honest_accept_no_false_positive ok
+CHECK1963 route_samples_other_code_not_designated ok
+CHECK1963 known_gap_documented_not_claimed_covered ok
+CHECK1963 design_only_no_gate_implemented ok
+CHECK1963 all 10/10 checks passed
+TRIALS1963 design_only=1 source=research/helper/1958_任务 report.md+output.txt+run.py (high-risk H_members U01/U04/U06/U12/U16/U17) + 1953_任务 tamper notes; spec-predicate simulation on synthetic samples only, no patched validate run, no fix implemented, new_param_search=0, no data read, no pass/fail judgment changed, no threshold scan, no split-half change; canonical registries synthetic/未核实; industry口径未核实; descriptive design only, no pass claim
