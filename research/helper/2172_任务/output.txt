@@ -1,0 +1,31 @@
+PATCH2172 P1 landing check_date UNVERIFIED->None x3; P2 jan2027 check_date+ind_through UNVERIFIED->None x3rows; P3 LAND print literal; P4 no-global-replace/no-validator-conversion
+REG2172 hist_rows=174 hist_placeholder_pre=0 hist_diff_cells=0 state_regen_match=True violations2129=0 stop_leg_months=33/174
+REG2172 62 CONT/HALVE/STOP/RECOVER=26/3/22/7
+REG2172 W4 CONT/HALVE/STOP/RECOVER=43/11/3/1
+REG2172 PANIC CONT/HALVE/STOP/RECOVER=34/13/8/3
+REG2172 placeholder_cells pre=9(hist0+land3+jan6) post=0 diff_cells_total=9 diff_fields=['check_date', 'ind_through'] diff_rows=[174, 175, 176, 177, 178, 179]
+LAND2172 62 check_date=None ind_through=2026-11-30 state=STOP counted=0 validate2129=[] s7=PASS
+LAND2172 W4 check_date=None ind_through=2026-11-30 state=STOP counted=0 validate2129=[] s7=PASS
+LAND2172 PANIC check_date=None ind_through=2026-11-30 state=STOP counted=0 validate2129=[] s7=PASS
+TEMPLATE2172 2027-01 62 check_date=None ind_through=None state=PENDING counted=1 validate2129=[] s7=PASS
+TEMPLATE2172 2027-01 W4 check_date=None ind_through=None state=PENDING counted=1 validate2129=[] s7=PASS
+TEMPLATE2172 2027-01 PANIC check_date=None ind_through=None state=PENDING counted=1 validate2129=[] s7=PASS
+EQUIV2172 convert2165(pre)==post:True log_pre=9 log_post=0 (log_post=0即生成器改净,2165判据)
+S7PRE2172 land_pre=['REJECT:BAD_FORMAT:check_date', 'REJECT:BAD_FORMAT:check_date', 'REJECT:BAD_FORMAT:check_date'] jan_pre=['REJECT:BAD_FORMAT:check_date', 'REJECT:BAD_FORMAT:check_date', 'REJECT:BAD_FORMAT:check_date'] (补丁前残留占位恒拒,属预期)
+PASS hist174_zero_placeholder_zero_diff 
+PASS hist_state_regen_and_violations0 
+PASS hist_months_stop33_unchanged 
+PASS placeholder_9_to_0 
+PASS diff_scope_only_9_date_cells 
+PASS land_post_none_stop_counted0_s7pass 
+PASS jan_post_double_none_pending_counted1_s7pass 
+PASS patch_equiv_2165_S2_conversion 
+PASS post_conversion_log_zero_clean 
+PASS pre_residual_placeholder_s7_reject 
+PASS weights_state_counted_unchanged_180 
+PASS data_status_untouched_none 
+PASS no_global_replace_data_status_legal_kept 
+PASS patch_no_manufactured_pass_counted1_missing 
+PASS land_ind_through_none_missing 
+PASS 2129_validator_blind_to_dates_patch_needed_for_2159 
+SUMMARY checks=16 pass=16 fail=0
