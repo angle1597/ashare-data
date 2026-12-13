@@ -1977,11 +1977,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1527. 纸面跟踪信号：近20个交易日命中率与随机基线对照。交付 research/helper/1527_3/（report.md按P2固定表＋run.py＋output.txt） ✅ 2026-12-13 11:13 真实纸面已完成样本0命中率未核实,代理W4命中0.6875(n=16)/冷门0.6354仅描述无过线(1527_3)。
 1528. R1池内分流：参数邻域(±20%)稳健性热力图。交付 research/helper/1528_4/（report.md按P2固定表＋run.py＋output.txt） ✅ 2026-12-13 11:13 R1邻域13配置终值@0.5%全<1中心0.2467,稳定亏损平台无过线(1528_4)。
 1529. R2公告窄口：事件后1/3/5/10日收益分布含退市。交付 research/helper/1529_5/（report.md按P2固定表＋run.py＋output.txt） ✅ 2026-12-13 11:13 控股权2234/预增2523笔事件后净均值全负,R2窄口维持证伪不进纸面(1529_5)。
-1530. R3(W4)滚动样本外：24个月训练+6个月测试。交付 research/helper/1530_6/（report.md按P2固定表＋run.py＋output.txt）
-1531. 滑点0.3/0.5/1%对三条主线终值中位影响。交付 research/helper/1531_7/（report.md按P2固定表＋run.py＋output.txt）
-1532. 资金容量：单票占当日成交额1%/3%/5%下的收益衰减。交付 research/helper/1532_8/（report.md按P2固定表＋run.py＋output.txt）
-1533. 最小市值/成交额门槛敏感性。交付 research/helper/1533_9/（report.md按P2固定表＋run.py＋output.txt）
-1534. 换手上限与持仓周期(3/5/10/20日)网格。交付 research/helper/1534_10/（report.md按P2固定表＋run.py＋output.txt）
+1530. R3(W4)滚动样本外：24个月训练+6个月测试。交付 research/helper/1530_6/（report.md按P2固定表＋run.py＋output.txt） ✅ 2026-12-13 11:19 W4滚动24+6两窗测试1.0729/0.6828合并0.7756随机增量负,伪OOS未过线维持观察(1530_6)。
+1531. 滑点0.3/0.5/1%对三条主线终值中位影响。交付 research/helper/1531_7/（report.md按P2固定表＋run.py＋output.txt） ✅ 2026-12-13 11:19 额外滑点1%冷门0.8333/W4 0.9482双破1仅恐慌1.3892,周t全<2无过线(1531_7)。
+1532. 资金容量：单票占当日成交额1%/3%/5%下的收益衰减。交付 research/helper/1532_8/（report.md按P2固定表＋run.py＋output.txt） ✅ 2026-12-13 11:19 冷门单槽13.3万守1%参与率/39.8万守3%,纸面1万与20万无容量衰减,非过线(1532_8)。
+1533. 最小市值/成交额门槛敏感性。交付 research/helper/1533_9/（report.md按P2固定表＋run.py＋output.txt） ✅ 2026-12-13 11:19 成交额门槛抬高不改善冷门篮子且候选枯竭,市值未核实不设新门槛(1533_9)。
+1534. 换手上限与持仓周期(3/5/10/20日)网格。交付 research/helper/1534_10/（report.md按P2固定表＋run.py＋output.txt） ✅ 2026-12-13 11:19 平台换手上限≥3%×持10日终值2.13-2.26周t≤1.916不显著,无过线原口径不变(1534_10)。
 1535. 分行业剔除：逐一剔除行业后终值变化。交付 research/helper/1535_11/（report.md按P2固定表＋run.py＋output.txt）
 1536. 大盘下跌周(指数周跌>3%)内的表现。交付 research/helper/1536_12/（report.md按P2固定表＋run.py＋output.txt）
 1537. 2024-09行情前后两段对比。交付 research/helper/1537_13/（report.md按P2固定表＋run.py＋output.txt）
