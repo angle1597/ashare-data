@@ -1,0 +1,42 @@
+2235 C5路径绕过C1-C4复核 (只判据不下单, trials=0, 正式过线0)
+枚举总组数=8192 REJUDGE_ONLY=17 NO_GO+STOP=8175
+17组中C1-C4全齐=2组: ['111101', '111111'] (位序C1C2C3C4C5C6, STOP七位全齐)
+17组中C1-C4有缺失=15组, 逐组列 (位序C1C2C3C4C5C6, STOP七位全齐):
+   1. 000011 缺失4项: C1逐行分类+C2main_counted+C3对账PASS+C4的28项执行层; 靠C5&C6+STOP齐进入REJUDGE_ONLY
+   2. 000111 缺失3项: C1逐行分类+C2main_counted+C3对账PASS; 靠C5&C6+STOP齐进入REJUDGE_ONLY
+   3. 001011 缺失3项: C1逐行分类+C2main_counted+C4的28项执行层; 靠C5&C6+STOP齐进入REJUDGE_ONLY
+   4. 001111 缺失2项: C1逐行分类+C2main_counted; 靠C5&C6+STOP齐进入REJUDGE_ONLY
+   5. 010011 缺失3项: C1逐行分类+C3对账PASS+C4的28项执行层; 靠C5&C6+STOP齐进入REJUDGE_ONLY
+   6. 010111 缺失2项: C1逐行分类+C3对账PASS; 靠C5&C6+STOP齐进入REJUDGE_ONLY
+   7. 011011 缺失2项: C1逐行分类+C4的28项执行层; 靠C5&C6+STOP齐进入REJUDGE_ONLY
+   8. 011111 缺失1项: C1逐行分类; 靠C5&C6+STOP齐进入REJUDGE_ONLY
+   9. 100011 缺失3项: C2main_counted+C3对账PASS+C4的28项执行层; 靠C5&C6+STOP齐进入REJUDGE_ONLY
+  10. 100111 缺失2项: C2main_counted+C3对账PASS; 靠C5&C6+STOP齐进入REJUDGE_ONLY
+  11. 101011 缺失2项: C2main_counted+C4的28项执行层; 靠C5&C6+STOP齐进入REJUDGE_ONLY
+  12. 101111 缺失1项: C2main_counted; 靠C5&C6+STOP齐进入REJUDGE_ONLY
+  13. 110011 缺失2项: C3对账PASS+C4的28项执行层; 靠C5&C6+STOP齐进入REJUDGE_ONLY
+  14. 110111 缺失1项: C3对账PASS; 靠C5&C6+STOP齐进入REJUDGE_ONLY
+  15. 111011 缺失1项: C4的28项执行层; 靠C5&C6+STOP齐进入REJUDGE_ONLY
+原意对照:
+  2213: (C1&C2&C3&C4) 或 C5人工裁决落记 —— C5替代C1-C4为明文原意
+  2223: (C1&C2&C3&C4&C6) 或 (C5&C6) —— C5仍替代C1-C4, 但新增不豁免C6
+  2233: 门一 且 STOP七位全齐 -> REJUDGE_ONLY(只重判不自动GO/不入S9)
+  当前态: C1-C6全缺失+STOP七位全缺失 -> NO_GO+STOP (维持)
+  未核实: C5裁决落记的格式/范围/逐项豁免明示要求, 三份报告均未规定; 落记若未逐项明示所豁免的C1-C4缺项, 不得默认全豁免(须另行裁决, 本项不改判据)
+checks:
+  [PASS] 枚举8192组
+  [PASS] REJUDGE恰17组
+  [PASS] C1-C4缺失组恰15组
+  [PASS] C1-C4全齐组恰2组(111101主路径+111111双路径)
+  [PASS] 15缺失组全靠C5=1&C6=1
+  [PASS] 15缺失组互不重复
+  [PASS] 缺失项数分布1/2/3/4项=4/6/4/1组
+  [PASS] 2223公式恒等于2213公式&C6(64组全验)
+  [PASS] 2213原意:C5=1时C1-C4任意16组门一皆齐
+  [PASS] 2223收紧:C5=1但C6=0时门一永不齐
+  [PASS] C5路径不豁免STOP:STOP任一缺失恒NO_GO+STOP
+  [PASS] 结果域仅REJUDGE_ONLY/NO_GO+STOP,无自动GO
+  [PASS] 当前态全缺失维持NO_GO+STOP
+  [PASS] 正式过线0(非策略结论,不触发292分半)
+checks 14/14 PASS, 正式过线0
+结论: C5绕过C1-C4与2213/2223原意一致(明文替代分支,非判据冲突),但不豁免C6与STOP七位且只进重判;当前C5/C6/STOP全缺失维持NO_GO+STOP,只判据不下单。
