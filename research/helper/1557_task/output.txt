@@ -1,0 +1,64 @@
+PANEL T=727 N=3282 days 2023-12-12..2026-12-11 rows=2313238 amount_missing=11703 isST_missing=9575
+ENTRY window 2024-03-15..2026-12-11 cost=0.005 stop_line_net_mean=0.005
+FUNNEL pre_open_candidates=6416 signals=137 signal_days=100 (1552 target 6416/137/100)
+VALIDATION fin_med=1.2270 seg2026_med=0.8369 trades/seed=83 (1552 target 1.2270/0.8369/83)
+
+== ROLLING-50 DISCRIMINATION STATE (net = gross-0.5%, line 0.005) ==
+  EXEC net cum@50: med=0.01218 p10=0.00755 p90=0.01405 share<line=0.000 dist_med=0.00718
+  EXEC net cum@end83: med=0.00213 p10=-0.00196 p90=0.00453 share<line=0.933 dist_med=-0.00287
+  EXEC net roll50@end: med=-0.00490 p10=-0.01318 p90=-0.00173 share<line=1.000 dist_med=-0.00990
+  EXEC net first_roll50_cross_trade#: seeds=30/30 med=53.0 range=(51, 58)
+  EXEC net first_cum_cross_trade#: seeds=29/30 med=58.0 range=(51, 82)
+  EVENT net: cum50=0.00649 cum137=-0.00180 roll50_end=-0.00533 roll_windows_below=0.7614 (67/88) last50_window=2026-07-22..2026-12-09
+  2026only net: event_n=91 event_mean=-0.00628 exec/seed_med=49 exec_mean_med=-0.00518 share<line=1.000 (restart-count reading: NOT armed, see anti-evasion rule)
+  EXEC capnet cum@50: med=0.01198 p10=0.00762 p90=0.01386 share<line=0.000 dist_med=0.00698
+  EXEC capnet cum@end83: med=0.00431 p10=0.00072 p90=0.00666 share<line=0.633 dist_med=-0.00069
+  EXEC capnet roll50@end: med=-0.00168 p10=-0.00867 p90=0.00183 share<line=1.000 dist_med=-0.00668
+  EXEC capnet first_roll50_cross_trade#: seeds=30/30 med=55.0 range=(52, 83)
+  EXEC capnet first_cum_cross_trade#: seeds=21/30 med=58.0 range=(51, 82)
+  EVENT capnet: cum50=0.00660 cum137=0.00044 roll50_end=-0.00137 roll_windows_below=0.7159 (63/88) last50_window=2026-07-22..2026-12-09
+  2026only capnet: event_n=91 event_mean=-0.00297 exec/seed_med=49 exec_mean_med=-0.00188 share<line=1.000 (restart-count reading: NOT armed, see anti-evasion rule)
+
+  EVENT net sum_last50=-0.26666 sum_needed_for_line=0.25000 deficit=0.51666 (= 51.67pp summed over 50 trades)
+  EVENT net cum137_sum=-0.24657 cum_needed=0.68500 deficit=0.93157
+  zero_lot_signals(f=0,price>100)=2 hold>1=2 last_signal=2026-12-09 sz002848
+
+== PAPER LEDGER FIELDS (one row per signal day decision + one per filled trade) ==
+  F01 ledger_id: seq, immutable, append-only; corrections as new row referencing old id
+  F02 rule_version: frozen W4 spec hash/date; any change = new rule, new ledger, old one closed not edited
+  F03 signal_date / entry_date: en-1 close signal; en entry; both trading-day dates, no backdating
+  F04 symbol / name_at_signal: code + name as of signal day (PIT; later ST/name change does not rewrite row)
+  F05 isST_signal_day: 0/1/unknown from PIT source; unknown = ineligible, never assumed 0
+  F06 signal_close, signal_R, prev2_R: limit-up evidence: R>=9.5% and en-2 not limit-up
+  F07 rp60, price_ge3: 60d relative position value + close>=3 flag, with warm-up window stated
+  F08 candidates_that_day: all pre-open candidates + all in-band signals that day (funnel denominator)
+  F09 selection_method+seed: same-day pick: pre-registered RNG seed/algorithm fixed before open, or 'only signal'; seed logged before 09:25
+  F10 open_ratio, entry_open_px: en open / signal close, must be in [0.96,0.97]; auction indicative ratio at 09:25 if available, else 'unverified'
+  F11 fill_status: filled / no-fill(reason: out-of-band, suspended, no open, zero-lot f=0, occupied) ; only filled counts toward 50
+  F12 shares, lot_fraction_f, notional: 100-share lots on 10000 paper capital; f=shares*px/10000
+  F13 exit_date, exit_close_px, hold_days: en+1 close; deferral reason if suspended/limit-down (each deferred day logged)
+  F14 gross_r, cost_rate, net_r: net = gross - 0.005 fixed; capnet f*net reported alongside, never substituted for net in trigger
+  F15 cum_n, cum_mean_net: filled count and cumulative net mean after this trade closes
+  F16 roll50_mean_net, dist_to_line: mean of last 50 filled (blank until n>=50) and roll50-0.005
+  F17 trigger_flag: ARMED(n<50)/OK(roll50>=line)/TRIGGERED(roll50<line, latched) after each close-out
+  F18 data_source+snapshot: file/source + as-of timestamp for every price/isST input; amount missing flagged, not blocking return
+  F19 recorder / reviewer: who/what script wrote the row and who independently checked it; timestamps
+  F20 notes_deviation: any deviation from frozen spec, verbatim; deviation trade still counted, flagged, never silently dropped
+  CSV_HEADER ledger_id,rule_version,signal_date,symbol,isST_signal_day,signal_close,rp60,candidates_that_day,selection_method+seed,open_ratio,fill_status,shares,exit_date,gross_r,cum_n,roll50_mean_net,trigger_flag,data_source+snapshot,recorder,notes_deviation
+
+== RETIREMENT JUDGEMENT FLOW (process only, no retirement executed here) ==
+  S01 T-1 after close: script scans frozen W4, writes candidate list + selection seed BEFORE entry day open; no manual add/remove.
+  S02 T 09:25: record auction indicative open ratio if source exists (else 'unverified'); T open: fill only if actual open ratio in [0.96,0.97] and not occupied and shares>0, else no-fill row with reason.
+  S03 T+1 close: exit at close; suspended/limit-down -> defer day by day, each day logged; T+1 executability is the only bookkeeping (no same-day-close returns).
+  S04 Close-out day after data lands: recorder appends gross/cost/net/cum/roll50/trigger_flag; reviewer independently recomputes from raw snapshot within 1 trading day; mismatch -> correction row, original kept.
+  S05 Missing data: isST unknown -> ineligible that day; open missing -> no-fill; exit price missing -> stay open, do not mark at stale price for trigger; amount missing -> flag only. Missing never filled with assumed values.
+  S06 Denominator: only filled trades (shares>0) count toward 50; no-fill/occupied/out-of-band/zero-lot rows are logged but never pad or shrink the count; event layer (all signals) is audit only.
+  S07 Trigger (primary, frozen here): after a close-out with cum_n>=50, if roll50_mean_net < 0.005 -> TRIGGERED, latched one-way; later roll50 back above line does NOT auto-cancel. Cumulative mean reported as confirmation, not an alternative to shop between.
+  S08 Anti-evasion: no restart of count (e.g. 2026-only 49 trades), no cost/layer/denominator switch, no parameter retune to rescue; any such change closes this ledger as TRIGGERED-unresolved and starts a new preregistration with fresh OOS.
+  S09 On TRIGGERED: within 1 trading day notify mainline with ledger + recomputation; freeze new paper entries pending adjudication (signal recording continues, event layer only); no real money at any stage (paper only).
+  S10 Review checklist before any retirement decision: PIT isST, no lookahead, fills at open not close, cost 0.5% applied once, deferrals correct, seed pre-dated open, full-period (2021-) ledger reconciled or marked unverified, independent rerun matches.
+  S11 Adjudication is mainline's, not this draft's: confirm -> retire W4 and archive ledger; reject only for documented data/process error (not for 'mean might recover'), with error and corrected numbers published in ledger.
+  S12 Reinstatement after retirement requires new preregistration + fresh 50 filled OOS paper trades under unchanged-or-new spec declared in advance; historical crossed state stays on record.
+  S13 Current state entering this draft: historical replay already TRIGGERED on both readings (see above), so status = TRIGGERED-pending-adjudication, not OK and not retired; this draft only freezes how that is recorded and decided.
+
+TRIALS new_params=0; frozen W4, cost 0.5%, line 0.005, window 50 all pre-existing (92/1552); primary-reading freeze (rolling50 executed) is post-hoc relative to already-crossed data and is declared as such; base rule from prior ~15000 sets, selection bias not removed; 2021-23 full-period ledger unverified in 3y window
