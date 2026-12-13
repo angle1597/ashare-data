@@ -2178,8 +2178,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1684. DAILY_2026-12-13增量1675-1679校验。交付 research/helper/1684_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 15:26 DAILY增量1675-1679校验5/5(checks56 fails0),新增过线宣称0项单列,无新过线升级,增量稿非22:00终版(1684_task)。
 
 ### GF节（自续写 2026-12-13 15:26，1680来源逐年翻转/1682避跌左尾集中/1683 pre被挡，续写1685–1689；不扫阈值、不挑月份）
-1685. 62持仓贡献逐年与候选池强度对照：1680持仓对数逐年 vs同期pre候选数/重叠率，只描述。交付 research/helper/1685_task/（report.md+run.py+output.txt，按P2固定表）
-1686. gate左尾月构成：1682空仓连乘最负十月逐月gate关日数/等权跌幅，只描述不改gate。交付 research/helper/1686_task/（report.md+run.py+output.txt，按P2固定表）
-1687. pre-only日后续表现：1683被挡479日次日/五日等权与候选股表现，只描述不立规则。交付 research/helper/1687_task/（report.md+run.py+output.txt，按P2固定表）
-1688. 12-14冻结清单汇总：1681修复稿+1663六源+1668执行单三表合并冻结版，只记录。交付 research/helper/1688_task/（report.md+run.py+output.txt，按P2固定表）
-1689. DAILY_2026-12-13增量1680-1684校验。交付 research/helper/1689_task/（report.md+run.py+output.txt，按P2固定表）
+1685. 62持仓贡献逐年与候选池强度对照：1680持仓对数逐年 vs同期pre候选数/重叠率，只描述。交付 research/helper/1685_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 15:35 持仓对数(1万)2021-26为-0.1956/+0.1320/+0.2235/+0.1244/+0.1119/-0.0395,对pre日数n=6正共动+0.8966系两端年驱动、完整年n=4消失(-0.0448),对重叠率负共动,只描述不报过线(1685_task)。
+1686. gate左尾月构成：1682空仓连乘最负十月逐月gate关日数/等权跌幅，只描述不改gate。交付 research/helper/1686_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 15:35 最负十月150空仓日(占614日24.43%)连乘-57.28%、cash对数占毛负73.20%,其余51月464日连乘+70.46%,避跌系左尾集中,只描述不改gate(1686_task)。
+1687. pre-only日后续表现：1683被挡479日次日/五日等权与候选股表现，只描述不立规则。交付 research/helper/1687_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 15:35 pre-only被挡479日等权次日/五日均值-0.03%/-0.19%弱于overlap,候选五日日均超额+0.66%但池化只·日-0.32%、每串首日超额-0.02%,只描述不立规则(1687_task)。
+1688. 12-14冻结清单汇总：1681修复稿+1663六源+1668执行单三表合并冻结版，只记录。交付 research/helper/1688_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 15:35 冻结清单合并24条(1663六源6+1668五时点11+1681修复7)逐项标源checks12/12,缺口与未核实原样保留,只记录不判定不宣称就绪(1688_task)。
+1689. DAILY_2026-12-13增量1680-1684校验。交付 research/helper/1689_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 15:35 增量1680-1684五结论校验5/5(checks66 fails0),新增过线宣称0项单列,增量稿非22:00终版(1689_task)。
+
+### GG节（自续写 2026-12-13 15:35，1685共动两端驱动/1686左尾十月/1687被挡候选口径翻转，续写1690–1694；不扫阈值、不挑月份）
+1690. gate左尾十月持仓对照：1686最负十月同期持仓对数/等权/gate开日构成，只描述。交付 research/helper/1690_task/（report.md+run.py+output.txt，按P2固定表）
+1691. pre-only候选口径翻转分解：1687日均 vs池化符号差的大候选日权重构成，只描述。交付 research/helper/1691_task/（report.md+run.py+output.txt，按P2固定表）
+1692. 持仓对数逐月分布：1685逐年扩逐月持仓/空仓对数与正月占比，只描述不挑月份。交付 research/helper/1692_task/（report.md+run.py+output.txt，按P2固定表）
+1693. 12-14冻结清单缺口责任表：1688的24条按缺口类型/补齐时点/责任归类，只记录。交付 research/helper/1693_task/（report.md+run.py+output.txt，按P2固定表）
+1694. DAILY_2026-12-13增量1685-1689校验。交付 research/helper/1694_task/（report.md+run.py+output.txt，按P2固定表）
