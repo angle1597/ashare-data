@@ -1,0 +1,625 @@
+"""1901 composition of 1896 2024 single-year caliber gap for 62 cold-pool
+nofilter: unique-equal minus seed-weighted = -1.529pp in 2024 (entry year,
+FULL universe). Descriptive accounting only: decompose pooled-minus-unique
+(+1.529pp) by seed multiplicity (nseed), return bins, pool size, half,
+quarter, and per-trade shift contributors. No rule change, no threshold
+scan, no re-split, no passing claim. Engine/data verbatim 1870/1896;
+FULL anchors must reproduce 2.9899/2.3442/1.4380 or stop.
+"""
+import os, warnings, hashlib
+warnings.filterwarnings("ignore")
+import numpy as np, pandas as pd
+from scipy import stats
+from numpy.lib.stride_tricks import sliding_window_view as sw
+
+CHECKS = []
+def check(name, ok):
+    CHECKS.append((name, bool(ok)))
+    print(f"CHECK1901 {name} ok={bool(ok)}")
+    return bool(ok)
+
+W = os.path.expanduser("~/workspace/18w-work")
+for p in [f"{W}/data/cache_full5_v2.npz", f"{W}/bs_aligned_v2.npz"]:
+    print(f"INPUT {p} sha256={hashlib.sha256(open(p,'rb').read()).hexdigest()[:16]} size={os.path.getsize(p)}")
+d = np.load(f"{W}/data/cache_full5_v2.npz", allow_pickle=True)
+O, C, H, L, V = [d[k].astype(float) for k in "OCHLV"]
+days = [str(x)[:10] for x in d["days"]]; syms = [str(s) for s in d["syms"]]
+bs = np.load(f"{W}/bs_aligned_v2.npz", allow_pickle=True)
+assert list(bs["days"]) == days and list(bs["syms"]) == syms
+ISST = bs["isST"].astype(bool); RAW = bs["close_bs"].astype(float); AMTBS = bs["amt"].astype(float)
+T, N = C.shape
+main = np.array([s[-6:][:3] in ("600","601","603","605","000","001","002","003") for s in syms])
+traded = np.isfinite(C) & (np.nan_to_num(V) > 0)
+Cf = C.copy()
+for t in range(1, T): Cf[t] = np.where(np.isfinite(Cf[t]), Cf[t], Cf[t-1])
+R = np.zeros_like(C); R[1:] = Cf[1:]/Cf[:-1]-1; R[~np.isfinite(R)] = 0; R[0] = 0
+bad = np.abs(R) > 0.25; Rc = np.where(bad, 0.0, R)
+s0 = days.index("2021-01-04"); e0 = max(i for i, x in enumerate(days) if x <= "2026-11-30")
+dts = days[s0:e0+1]
+print(f"PANEL T={T} N={N} {days[0]}..{days[-1]} main={int(main.sum())} window={days[s0]}..{days[e0]} ndays={e0-s0+1}")
+
+# ---------- shared weekly/EW (1870 verbatim) ----------
+wk = pd.Series(dts).str[:4] + "-" + pd.Series(pd.to_datetime(dts)).dt.isocalendar().week.astype(str).str.zfill(2)
+GROUPS = list(wk.groupby(wk).indices.values())
+def weekly(curves):
+    ext = np.hstack([np.ones((len(curves),1)), curves])
+    return np.array([[ext[k][idx[-1]+1]/ext[k][idx[0]]-1 for idx in GROUPS] for k in range(len(curves))])
+def curve_stats(name, curves, mret):
+    fin_ = curves[:,-1]; ext = np.hstack([np.ones((len(curves),1)), curves])
+    mdd = (ext/np.maximum.accumulate(ext,1)-1).min(1)
+    eqw = np.cumprod(1+mret[s0:e0+1]); we = weekly(eqw[None,:])[0]; w = weekly(curves)
+    t0 = [stats.ttest_1samp(w[k],0).statistic for k in range(len(curves))]
+    te = [stats.ttest_rel(w[k],we).statistic for k in range(len(curves))]
+    segs=[]; yrs=[]
+    for y0,y1 in [(2021,2023),(2024,2026)]:
+        idx=[i for i,x in enumerate(dts) if y0<=int(x[:4])<=y1]
+        base=curves[:,idx[0]-1] if idx[0]>0 else np.ones(len(curves))
+        segs.append(float(np.median(curves[:,idx[-1]]/base)))
+    for y in range(2021,2027):
+        idx=[i for i,x in enumerate(dts) if int(x[:4])==y]
+        base=curves[:,idx[0]-1] if idx[0]>0 else np.ones(len(curves))
+        yrs.append(float(np.median(curves[:,idx[-1]]/base)))
+    o=dict(med=float(np.median(fin_)),p10=float(np.percentile(fin_,10)),p90=float(np.percentile(fin_,90)),
+           mn=float(fin_.min()),mx=float(fin_.max()),below1=float((fin_<1).mean()),ge2=float((fin_>=2).mean()),
+           mdd_med=float(np.median(mdd)),mdd_worst=float(mdd.min()),segs=segs,yrs=yrs,
+           eqw=float(eqw[-1]),t0=float(np.median(t0)),t0_p10=float(np.percentile(t0,10)),
+           te=float(np.median(te)),te_p10=float(np.percentile(te,10)))
+    print(f"CELL {name} med={o['med']:.4f} p10={o['p10']:.4f} p90={o['p90']:.4f} min={o['mn']:.4f} max={o['mx']:.4f} "
+          f"below1={o['below1']:.4f} ge2={o['ge2']:.4f} mdd_med={o['mdd_med']:.4f} mdd_worst={o['mdd_worst']:.4f} "
+          f"seg21_23={segs[0]:.4f} seg24_26={segs[1]:.4f} yrs="+" ".join(f"{2021+i}={y:.4f}" for i,y in enumerate(yrs))+
+          f" wk_t0_med={o['t0']:.3f} wk_t0_p10={o['t0_p10']:.3f} wk_tEW_med={o['te']:.3f} wk_tEW_p10={o['te_p10']:.3f} "
+          f"eqw_term={o['eqw']:.4f} nweeks={len(GROUPS)}")
+    return o, fin_, mdd, w
+
+# ---------- 62 features (1870/1890 verbatim, nofilter arm) ----------
+Hf = np.where(np.isfinite(H), H, Cf); Lf = np.where(np.isfinite(L), L, Cf)
+luS = traded & (R >= 0.095) & (Cf >= Hf*0.999)
+dnS = traded & (R <= -0.095) & (Cf <= Lf*1.001)
+def rsum(x,w):
+    cs=np.cumsum(x,0,dtype=float); out=cs.copy(); out[w:]=cs[w:]-cs[:-w]; return out
+bad60 = rsum(bad,61)
+amt_raw = rsum(np.where(traded & np.isfinite(AMTBS) & (AMTBS>0), AMTBS/100.0, 0.0),20)/20
+r20 = np.full_like(C,np.nan); r20[20:] = Cf[20:]/Cf[:-20]-1
+hi60 = np.full_like(C,np.nan); hi60[59:] = np.nanmax(sw(Hf,60,axis=0),axis=2)
+off60 = Cf/hi60-1; nhist = np.cumsum(traded,0)
+base_elig = traded & (nhist>=120) & (bad60==0) & np.isfinite(r20) & np.isfinite(off60) & main & (~ISST)
+elig_b = base_elig & np.isfinite(RAW) & (RAW>=3) & (amt_raw>0)
+def pct_within(x,elig):
+    Pp=np.full_like(x,np.nan)
+    for t in range(T):
+        idx=np.where(elig[t])[0]
+        if len(idx)<300: continue
+        o=np.argsort(np.argsort(x[t,idx])); Pp[t,idx]=(o+0.5)/len(idx)
+    return Pp
+P = np.cumprod(1+Rc,axis=0)
+m = main & traded & ~bad & (np.arange(T)[:,None]>0)
+mret = np.array([Rc[t,m[t]].mean() if m[t].any() else 0 for t in range(T)])
+lvl=np.cumprod(1+mret); ma=pd.Series(lvl).rolling(20).mean().values; above=lvl>ma
+mask = elig_b & (pct_within(r20,elig_b)>0.6) & (pct_within(amt_raw,elig_b)<=0.2) & (pct_within(off60,elig_b)<=0.2)
+last_digit = np.array([int(s[-1]) for s in syms])
+parity = {"odd": last_digit % 2 == 1, "even": last_digit % 2 == 0}
+print(f"PARITY1901 odd_codes={int(parity['odd'].sum())} even_codes={int(parity['even'].sum())} main_odd={int((main&parity['odd']).sum())} main_even={int((main&parity['even']).sum())}")
+
+def make_cands(mask_):
+    c=[None]*T
+    for t in range(s0,e0):
+        if not above[t-1]: continue
+        idx=np.where(mask_[t-1] & traded[t] & elig_b[t])[0]
+        if len(idx): c[t]=idx
+    return c
+CANDS = {"FULL": make_cands(mask), "FULL_rand": make_cands(elig_b)}  # FULL only; no re-split run
+for label, cands in CANDS.items():
+    tot=sum(len(c) for c in cands[s0:e0] if c is not None)
+    nd=sum(1 for c in cands[s0:e0] if c is not None)
+    print(f"FUNNEL1901 {label} cand_days={nd} cand_pool_total={tot} pool_per_cand_day={tot/max(nd,1):.2f}")
+
+def run62(k,cost,cands,Hd=10):
+    cash=1.0; hold=-1; ent=0; exd=0; pend=-1; pend_att=-1; att_day=-1
+    eq=np.zeros(e0-s0+1); att=blk=sub=entries=ntr=0; trade_r=[]; detail=[]
+    for t in range(s0,e0+1):
+        if hold>=0 and t>=exd and (traded[t,hold] and not dnS[t,hold] or t==e0):
+            r=P[t,hold]/P[ent,hold]-1; cash*=(1+r-cost); ntr+=1; trade_r.append(r)
+            detail.append((ent,t,int(hold),float(r),att_day)); hold=-1
+        if t<e0:
+            if pend>=0 and traded[t,pend] and not luS[t,pend]:
+                hold=pend; ent=t; exd=t+Hd; entries+=1; att_day=pend_att; pend=-1
+            if cands[t] is not None and hold<0 and pend<0:
+                cl=[int(i) for i in cands[t]]
+                rng=np.random.default_rng((k,t)); rng.shuffle(cl)
+                att+=1; i=cl[0]
+                if luS[t,i]:
+                    blk+=1
+                    rest=[x for x in cl[1:] if not luS[t,x]]
+                    if rest: pend=rest[0]; pend_att=t; sub+=1
+                else:
+                    hold=i; ent=t; exd=t+Hd; entries+=1; att_day=t
+        eq[t-s0]=cash*P[t,hold]/P[ent,hold] if hold>=0 else cash
+    return eq,dict(att=att,blk=blk,sub=sub,entries=entries,ntr=ntr,trade_r=trade_r,detail=detail)
+
+def run_cell(name, cands, cost):
+    curves=[]; sts=[]
+    for k in range(30):
+        eq,st=run62(k,cost,cands); curves.append(eq); sts.append(st)
+    curves=np.array(curves); o,fin_,mdd,w=curve_stats(name,curves,mret)
+    print(f"FUNNEL1901 {name} att_med={np.median([x['att'] for x in sts]):.0f} "
+          f"entries_med={np.median([x['entries'] for x in sts]):.0f} trades_med={np.median([x['ntr'] for x in sts]):.0f} "
+          f"blk_med={np.median([x['blk'] for x in sts]):.0f} "
+          f"entries_pooled={sum(x['entries'] for x in sts)} trades_pooled={sum(x['ntr'] for x in sts)}")
+    return o,fin_,mdd,sts,w
+
+
+CELLS = {}
+for cost in [0.0025, 0.005, 0.01]:
+    CELLS[("FULL", cost)] = run_cell(f"FULL62_nofilter_flat{cost}", CANDS["FULL"], cost)
+CELLS[("FULL", "rand")] = run_cell("FULL62_rand_elig_flat0.005", CANDS["FULL_rand"], 0.005)
+must = {("FULL", 0.0025): 2.9899, ("FULL", 0.005): 2.3442, ("FULL", 0.01): 1.4380}
+ok_anchor = all(abs(CELLS[k][0]['med'] - v) < 0.00005 for k, v in must.items())
+print(f"ANCHOR1901 meds={{ {', '.join(chr(39)+f'FULL_{c}'+chr(39)+': '+str(round(CELLS[('FULL',c)][0]['med'],4)) for c in [0.0025,0.005,0.01])} }} must1896={must} match={ok_anchor}")
+check("anchor1896_FULL_medians", ok_anchor)
+if not ok_anchor:
+    print("STOP anchor mismatch UNVERIFIED"); raise SystemExit(1)
+o, fin_, _, sts, w = CELLS[("FULL", 0.005)]
+tr = [stats.ttest_rel(w[k], CELLS[("FULL", "rand")][4][k]).statistic for k in range(30)]
+print(f"CTRL1901 FULL med={o['med']:.4f} rand_med={CELLS[('FULL','rand')][0]['med']:.4f} "
+      f"rand_inc={o['med']-CELLS[('FULL','rand')][0]['med']:.4f} wk_t_rand_med={np.median(tr):.3f} wk_t_rand_p10={np.percentile(tr,10):.3f}")
+
+# ---------- 1901 definition (fixed before computing) ----------
+# Scope: FULL 62 nofilter filled trades with ENTRY year 2024 (1896 year=
+# entry year), unique (entry_day, stock); nseed=#seeds (of 30) filling it;
+# r=gross-0.5% flat. Target gap G=uniq_equal-seed_weighted=-1.529pp (1896);
+# decompose D=seed_weighted-uniq_equal=+1.529pp. Per-trade shift
+# s_i=(nseed_i/Sum_nseed - 1/U)*r_i, sum s_i=D. Fixed decompositions, all
+# reported: (a) nseed bins 30/20-29/10-19/<10 (1896 frozen) and finer
+# 1/2/3/4-9/10-19/20-29/30; (b) return bins r>=+5% / |r|<5% / r<=-5%
+# (1891/1896 frozen), plus r>=+20% tail split of the >=+5% bin;
+# (c) nseed-bin(4) x return-bin(3) cross; (d) pool-day bins 1-3/4-7/>=8
+# (1896 frozen); (e) stock parity half (descriptive within FULL, NOT a
+# re-split run); (f) entry quarter; (g) top/bottom 10 shift contributors,
+# pos/neg gross, concentration. Flat cost shifts every r equally, so D is
+# cost-invariant (checked at 0.25/0.5/1%). No p-values (clustered trades,
+# pooled rows resample same trade), no causal claim, nseed is mechanical.
+print("DEF1901 scope=FULL62nofilter_entry2024; D=seed_weighted-uniq_equal; "
+      "nseed_bins=30,20-29,10-19,<10 and 1,2,3,4-9,10-19,20-29,30; "
+      "r_bins=ge+5pct,mid_abs_lt5,le-5pct,tail_ge+20pct; pool_bins=1-3,4-7,ge8; "
+      "half,quarter; shift=(nseed/Sum-1/U)*r; descriptive only")
+
+rows = []
+cands = CANDS["FULL"]
+for sd, st in enumerate(CELLS[("FULL", 0.005)][3]):
+    for ent, exd, i, r_gross, att_day in st["detail"]:
+        rows.append(dict(sd=sd, en=ent, ex=exd, i=i, r=r_gross - 0.005,
+                         year=int(days[ent][:4]), month=int(days[ent][5:7]),
+                         half="ODD" if parity["odd"][i] else "EVEN",
+                         pool_day=(len(cands[att_day]) if cands[att_day] is not None else 0)))
+df_ = pd.DataFrame(rows)
+g = df_.groupby(["en", "i"])
+check("r_constant_within_unique", (g.r.max() - g.r.min()).max() < 1e-12)
+u_all = g.agg(nseed=("sd", "count"), r=("r", "first"), year=("year", "first"),
+              month=("month", "first"), half=("half", "first"),
+              pool_day=("pool_day", "first")).reset_index()
+u = u_all[u_all.year == 2024].copy().reset_index(drop=True)
+U = len(u); S = int(u.nseed.sum())
+pooled = float(np.average(u.r, weights=u.nseed)); uniq = float(u.r.mean()); D = pooled - uniq
+u["shift_c"] = (u.nseed / S - 1.0 / U) * u.r
+u["w_pool"] = u.nseed / S; u["w_uniq"] = 1.0 / U
+print(f"GAP1901 uniq={U} pooled_rows={S} rows_per_seed={S/30:.2f} entry_days={u.en.nunique()} "
+      f"stocks={u.i.nunique()} nseed_mean={u.nseed.mean():.4f} nseed_med={u.nseed.median():.1f} "
+      f"nseed_min={int(u.nseed.min())} nseed_max={int(u.nseed.max())} "
+      f"seed_weighted={pooled:+.5f} uniq_equal={uniq:+.5f} pooled_minus_uniq={D:+.5f} "
+      f"uniq_minus_pooled={-D:+.5f} corr_pearson={u.nseed.corr(u.r):+.4f} "
+      f"corr_spearman={stats.spearmanr(u.nseed,u.r).statistic:+.4f} "
+      f"cov_pop={np.cov(u.nseed,u.r,ddof=0)[0,1]:+.6f} cov_over_mean_nseed={np.cov(u.nseed,u.r,ddof=0)[0,1]/u.nseed.mean():+.5f} "
+      f"win_uniq={(u.r>0).mean():.4f} win_pooled={np.average(u.r>0,weights=u.nseed):.4f} "
+      f"r_med_uniq={u.r.median():+.4f} r_sd_uniq={u.r.std(ddof=1):.4f} "
+      f"r_min={u.r.min():+.4f} r_max={u.r.max():+.4f}")
+check("uniq113_pooled480_vs1896", U == 113 and S == 480)
+check("means_vs1896_rounded", abs(pooled - 0.01708) < 0.000005 + 1e-9 or round(pooled, 5) == 0.01708)
+check("uniq_mean_vs1896_rounded", round(uniq, 5) == 0.00178)
+check("gap_vs1896_rounded", round(D, 5) == 0.01529)
+check("shift_sum_eq_D", abs(u.shift_c.sum() - D) < 1e-12)
+check("cov_identity", abs(np.cov(u.nseed, u.r, ddof=0)[0,1] / u.nseed.mean() - D) < 1e-12)
+# cost invariance: shifting r by constant c leaves D unchanged
+for c in [0.0025, 0.01]:
+    rc = u.r + (0.005 - c)
+    Dc = float(np.average(rc, weights=u.nseed) - rc.mean())
+    print(f"COST1901 flat={c} seed_weighted={np.average(rc,weights=u.nseed):+.5f} uniq_equal={rc.mean():+.5f} D={Dc:+.5f}")
+    check(f"D_cost_invariant_{c}", abs(Dc - D) < 1e-12)
+# weight-shift mass
+dw = u.w_pool - u.w_uniq
+print(f"WEIGHT1901 pos_dw_sum={dw[dw>0].sum():.4f} neg_dw_sum={dw[dw<0].sum():.4f} "
+      f"n_upweighted={int((dw>0).sum())} n_downweighted={int((dw<0).sum())} "
+      f"breakeven_nseed={S/U:.4f} shift_pos_sum={u.loc[u.shift_c>0,'shift_c'].sum():+.5f} "
+      f"shift_neg_sum={u.loc[u.shift_c<0,'shift_c'].sum():+.5f} "
+      f"gross_abs_shift={u.shift_c.abs().sum():.5f} net_over_gross={D/u.shift_c.abs().sum():.4f}")
+check("dw_sums_zero", abs(dw.sum()) < 1e-12)
+
+def decomp(tag, labels, order=None):
+    """labels: Series of bin name per row of u. Prints contrib accounting."""
+    tot = 0.0
+    for lab in (order if order is not None else dict.fromkeys(labels)):
+        s = u[labels == lab]
+        if len(s) == 0:
+            print(f"DECOMP1901 {tag} bin={lab} uniq=0"); continue
+        cu = s.r.sum() / U; cp = (s.nseed * s.r).sum() / S; dd = cp - cu; tot += dd
+        print(f"DECOMP1901 {tag} bin={lab} uniq={len(s)} uniq_share={len(s)/U:.4f} "
+              f"pooled_rows={int(s.nseed.sum())} pooled_share={s.nseed.sum()/S:.4f} "
+              f"nseed_mean={s.nseed.mean():.2f} r_uniq_mean={s.r.mean():+.4f} "
+              f"r_pool_mean={np.average(s.r,weights=s.nseed):+.4f} win_uniq={(s.r>0).mean():.4f} "
+              f"contrib_uniq={cu:+.5f} contrib_pool={cp:+.5f} D_contrib={dd:+.5f} "
+              f"D_share={dd/D:+.4f}")
+    print(f"DECOMP1901 {tag} TOTAL D_contrib_sum={tot:+.5f} D={D:+.5f}")
+    check(f"decomp_sum_{tag}", abs(tot - D) < 1e-12)
+
+nb4 = pd.cut(u.nseed, [0, 9, 19, 29, 30], labels=["<10", "10-19", "20-29", "30"])
+decomp("nseed4", nb4.astype(str), ["30","20-29","10-19","<10"])
+nb7 = pd.cut(u.nseed, [0, 1, 2, 3, 9, 19, 29, 30],
+             labels=["1", "2", "3", "4-9", "10-19", "20-29", "30"])
+decomp("nseed7", nb7.astype(str), ["1","2","3","4-9","10-19","20-29","30"])
+rb = np.where(u.r >= 0.05, "ge+5pct", np.where(u.r <= -0.05, "le-5pct", "mid_abs_lt5"))
+decomp("rbin3", pd.Series(rb, index=u.index), ["ge+5pct","mid_abs_lt5","le-5pct"])
+rb4 = np.where(u.r >= 0.20, "ge+20pct", np.where(u.r >= 0.05, "+5to+20pct",
+               np.where(u.r <= -0.05, "le-5pct", "mid_abs_lt5")))
+decomp("rbin4", pd.Series(rb4, index=u.index), ["ge+20pct","+5to+20pct","mid_abs_lt5","le-5pct"])
+decomp("cross_nseed4_x_rbin3", pd.Series([f"{a}|{b}" for a, b in zip(nb4.astype(str), rb)], index=u.index), [f"{a}|{b}" for a in ["30","20-29","10-19","<10"] for b in ["ge+5pct","mid_abs_lt5","le-5pct"]])
+pb = np.where(u.pool_day <= 3, "pool1-3", np.where(u.pool_day <= 7, "pool4-7", "pool_ge8"))
+decomp("poolbin", pd.Series(pb, index=u.index), ["pool1-3","pool4-7","pool_ge8"])
+decomp("half", u.half, ["ODD","EVEN"])
+decomp("quarter", pd.Series([f"2024Q{(m-1)//3+1}" for m in u.month], index=u.index), ["2024Q1","2024Q2","2024Q3","2024Q4"])
+
+# exact nseed distribution (multiplicity histogram)
+for ns in sorted(u.nseed.unique()):
+    s = u[u.nseed == ns]
+    print(f"NSEEDDIST1901 nseed={int(ns)} uniq={len(s)} pooled_rows={int(s.nseed.sum())} "
+          f"r_uniq_mean={s.r.mean():+.4f} D_contrib={s.shift_c.sum():+.5f}")
+check("nseeddist_uniq_sum", sum(len(u[u.nseed == ns]) for ns in u.nseed.unique()) == U)
+
+# top/bottom shift contributors within 2024
+us = u.sort_values("shift_c", ascending=False)
+for tag, part in [("top", us.head(10)), ("bot", us.tail(10).iloc[::-1])]:
+    for _, row in part.iterrows():
+        print(f"SHIFT1901 {tag} date={days[int(row.en)]} code={syms[int(row.i)]} half={row.half} "
+              f"r={row.r:+.4f} nseed={int(row.nseed)} pool_day={int(row.pool_day)} "
+              f"w_pool={row.w_pool:.4f} w_uniq={row.w_uniq:.4f} shift={row.shift_c:+.5f} "
+              f"shift_share_of_D={row.shift_c/D:+.4f}")
+for k in [1, 3, 5, 10]:
+    print(f"CONC1901 top{k}_shift_sum={us.head(k).shift_c.sum():+.5f} share_of_D={us.head(k).shift_c.sum()/D:+.4f} "
+          f"bot{k}_shift_sum={us.tail(k).shift_c.sum():+.5f} share_of_D={us.tail(k).shift_c.sum()/D:+.4f} "
+          f"D_excl_top{k}_reweighted=NA_accounting_only")
+# leave-one-out accounting for single biggest |shift| trades (descriptive):
+# recompute both means without that unique trade (weights renormalised)
+for _, row in us.reindex(us.shift_c.abs().sort_values(ascending=False).index).head(5).iterrows():
+    s = u.drop(row.name)
+    Dl = float(np.average(s.r, weights=s.nseed) - s.r.mean())
+    print(f"LOO1901 drop date={days[int(row.en)]} code={syms[int(row.i)]} r={row.r:+.4f} "
+          f"nseed={int(row.nseed)} shift={row.shift_c:+.5f} D_without={Dl:+.5f} "
+          f"uniq_without={s.r.mean():+.5f} pooled_without={np.average(s.r,weights=s.nseed):+.5f}")
+# context: same gap other entry years (1896 values recomputed, for scale only)
+for y in sorted(u_all.year.unique()):
+    s = u_all[u_all.year == y]
+    print(f"YEARCTX1901 year={int(y)} uniq={len(s)} pooled_rows={int(s.nseed.sum())} "
+          f"nseed_mean={s.nseed.mean():.2f} seed_weighted={np.average(s.r,weights=s.nseed):+.5f} "
+          f"uniq_equal={s.r.mean():+.5f} D={np.average(s.r,weights=s.nseed)-s.r.mean():+.5f}")
+check("yearctx_2024_eq_D", abs(float(np.average(u.r, weights=u.nseed) - u.r.mean()) - D) < 1e-12)
+
+print("TRIALS1901 reuse 1870/1896 frozen 62 nofilter FULL engine; decompositions pre-stated in DEF1901; "
+      "new_param_search=0; no threshold scan, no re-split, no five-line verdict, no passing claim (292); descriptive only")
+print("NOTE1901 nseed is mechanical fill multiplicity across 30 seeds (single slot, 10d hold, path-dependent), "
+      "not an ex-ante signal; unique trades cluster by day/regime and pooled rows resample them, neither is "
+      "independent; gap decomposition is accounting, not causal and not a tradable weighting; "
+      "delisting coverage unverified; entry-year 2024 trades may exit in 2025; data to 2026-11-30.")
+npass = sum(1 for _, ok in CHECKS if ok)
+print(f"CHECKS1901 passed={npass}/{len(CHECKS)}")
+assert npass == len(CHECKS)
+
+# ---------- 1906 appended: cross-year net/gross cancellation (descriptive) ----------
+# Verbatim 1901 above (engine/trades/caliber + its 21 checks). New tables only.
+# G = uniq_equal - seed_weighted (pp in prints x100). Per-trade shift to G:
+# g_i=(1/U - nseed_i/S)*r_i, sum=G. Gross_trade=sum|g_i| (1901 definition,
+# anchor 2024 net/gross=20.16%). Return bins (task 6-box, 1901 tails kept):
+# le-5 r<=-.05; -5~-2 -.05<r<=-.02; -2~0 -.02<r<=0; 0~2 0<r<=.02;
+# 2~5 .02<r<=.05; gt5 r>.05. Gross_box6=sum|box contrib to G|.
+# Both ratios reported; box share = box_contrib/G (explodes if G~0, flagged).
+CHECKS1906 = []
+def check1906(name, ok):
+    CHECKS1906.append((name, bool(ok)))
+    print(f"CHECK1906 {name} ok={bool(ok)}")
+    return bool(ok)
+print("DEF1906 G=uniq_equal-seed_weighted; gross_trade=sum|g_i| (1901); "
+      "bins6=le-5,-5~-2,-2~0,0~2,2~5,gt5 (pct, upper-incl except le-5); "
+      "gross_box6=sum|box_contrib|; ratios=|G|/gross; descriptive only")
+BIN6 = ["le-5","-5~-2","-2~0","0~2","2~5","gt5"]
+def bin6(r):
+    if r <= -0.05: return "le-5"
+    if r <= -0.02: return "-5~-2"
+    if r <= 0.0: return "-2~0"
+    if r <= 0.02: return "0~2"
+    if r <= 0.05: return "2~5"
+    return "gt5"
+def scope1906(tag, s):
+    s = s.copy().reset_index(drop=True)
+    Uu = len(s); Ss = int(s.nseed.sum())
+    uniq_m = float(s.r.mean()); seed_m = float(np.average(s.r, weights=s.nseed))
+    G = uniq_m - seed_m
+    g = (1.0/Uu - s.nseed/Ss) * s.r
+    gross_trade = float(g.abs().sum())
+    s["bin6"] = [bin6(x) for x in s.r]; s["g"] = g
+    box = {}
+    for b in BIN6:
+        t = s[s.bin6 == b]
+        box[b] = (len(t), float(t.g.sum()), float(t.r.mean()) if len(t) else float("nan"),
+                  float(t.nseed.mean()) if len(t) else float("nan"))
+    gross_box = sum(abs(v[1]) for v in box.values())
+    print(f"YEAR1906 scope={tag} uniq={Uu} pooled_rows={Ss} entry_days={s.en.nunique()} "
+          f"stocks={s.i.nunique()} nseed_mean={s.nseed.mean():.4f} "
+          f"uniq_equal_pp={uniq_m*100:+.4f} seed_weighted_pp={seed_m*100:+.4f} G_pp={G*100:+.4f} "
+          f"gross_trade_pp={gross_trade*100:.4f} net_over_gross_trade={abs(G)/gross_trade:.4f} "
+          f"gross_box6_pp={gross_box*100:.4f} net_over_gross_box6={abs(G)/gross_box:.4f} "
+          f"g_pos_pp={g[g>0].sum()*100:+.4f} g_neg_pp={g[g<0].sum()*100:+.4f} "
+          f"corr_pearson={s.nseed.corr(s.r):+.4f}")
+    for b in BIN6:
+        n, c, rm, nm = box[b]
+        share = c/G if G != 0 else float("nan")
+        print(f"BOX1906 scope={tag} bin={b} uniq={n} uniq_share={n/Uu:.4f} "
+              f"r_mean_pp={rm*100:+.4f} nseed_mean={nm:.4f} contrib_G_pp={c*100:+.4f} "
+              f"share_of_G={share:+.4f}")
+    check1906(f"{tag}_g_sum_eq_G", abs(float(g.sum()) - G) < 1e-12)
+    check1906(f"{tag}_box_sum_eq_G", abs(sum(v[1] for v in box.values()) - G) < 1e-12)
+    check1906(f"{tag}_box_uniq_sum", sum(v[0] for v in box.values()) == Uu)
+    return dict(tag=tag, U=Uu, S=Ss, G=G, gross_trade=gross_trade, gross_box=gross_box, box=box)
+res = {}
+for y in range(2021, 2027):
+    res[y] = scope1906(str(y), u_all[u_all.year == y])
+res["FULL"] = scope1906("FULL2021-2026", u_all)
+# anchors: 1901 2024 + 1896 full
+a = res[2024]
+check1906("anchor2024_G_-1.529pp", round(a["G"]*100, 3) == -1.529)
+check1906("anchor2024_uniq113_entry17", a["U"] == 113 and u_all[u_all.year==2024].en.nunique() == 17)
+check1906("anchor2024_net_over_gross_trade_20.16pct", round(abs(a["G"])/a["gross_trade"]*100, 2) == 20.16)
+check1906("anchor2024_le-5_share_107.7pct", round(a["box"]["le-5"][1]/a["G"]*100, 1) == 107.7)
+check1906("anchorFULL_G_-0.153pp_1896", round(res["FULL"]["G"]*100, 3) == -0.153)
+check1906("years_uniq_sum_eq_FULL585", sum(res[y]["U"] for y in range(2021,2027)) == res["FULL"]["U"] == 585)
+# rankings (descriptive): weakest cancellation = highest net/gross
+for key, lab in [("gross_trade","trade"), ("gross_box","box6")]:
+    rank = sorted(range(2021,2027), key=lambda y: abs(res[y]["G"])/res[y][key], reverse=True)
+    print(f"RANK1906 by_net_over_gross_{lab}_desc=" + " ".join(
+        f"{y}:{abs(res[y]['G'])/res[y][key]*100:.2f}%" for y in rank))
+print("TRIALS1906 reuse 1901/1896 frozen 62 nofilter FULL; new_param_search=0; "
+      "no threshold scan, no re-split, no five-line verdict, no passing claim (292); descriptive only")
+print("NOTE1906 yearly G sign flips are accounting of seed-multiplicity weighting, not a signal; "
+      "box shares unstable when |G| small; 2026 is Jan-Nov entry year (data to 2026-11-30, exits may "
+      "extend past entry year); unique trades cluster by entry day, pooled rows resample them, neither "
+      "independent; delisting coverage unverified.")
+npass6 = sum(1 for _, ok in CHECKS1906 if ok)
+print(f"CHECKS1906 passed={npass6}/{len(CHECKS1906)} (plus CHECKS1901 above)")
+assert npass6 == len(CHECKS1906)
+
+# ---------- 1911 appended: within-box cancellation composition (descriptive) ----------
+# Verbatim 1906 above (incl. 1901 engine + 1906 tables/checks). New tables only.
+# Scope: FULL + each entry year 2021-2026, same six return bins as 1906.
+# g_i=(1/U-nseed_i/S)*r_i within scope; box net=sum g_i in box (1906 contrib);
+# box gross_trade=sum|g_i| in box; box net/gross=|net|/gross_trade;
+# box cancellation=gross_trade-|net| (pp); cancel share within scope =
+# box cancellation / sum_box cancellation (= gross_trade_total-gross_box6).
+# Within-box corr = Pearson/Spearman(nseed, r) over unique trades in box
+# (NA if n<3 or either side constant). No p-values (clustered trades).
+CHECKS1911 = []
+def check1911(name, ok):
+    CHECKS1911.append((name, bool(ok)))
+    print(f"CHECK1911 {name} ok={bool(ok)}")
+    return bool(ok)
+print("DEF1911 within-box: net=sum g_i; gross_trade=sum|g_i|; net_over_gross=|net|/gross; "
+      "cancel=gross-|net|; cancel_share=cancel/sum_box_cancel; "
+      "corr=Pearson/Spearman(nseed,r) within box; descriptive only")
+def corr_pair(x, y):
+    if len(x) < 3 or np.std(x) == 0 or np.std(y) == 0:
+        return float("nan"), float("nan")
+    return float(np.corrcoef(x, y)[0, 1]), float(stats.spearmanr(x, y).statistic)
+box_rows = []  # (scope, bin, n, net, gross, netgross, cancel, cancel_share, pear, spear)
+for tag, s_all in [(str(y), u_all[u_all.year == y]) for y in range(2021, 2027)] + [("FULL2021-2026", u_all)]:
+    s = s_all.copy().reset_index(drop=True)
+    Uu = len(s); Ss = int(s.nseed.sum())
+    s["g"] = (1.0/Uu - s.nseed/Ss) * s.r
+    s["bin6"] = [bin6(x) for x in s.r]
+    G = float(s.g.sum()); gross_tot = float(s.g.abs().sum())
+    raw = []
+    for b in BIN6:
+        t = s[s.bin6 == b]
+        net = float(t.g.sum()); gross = float(t.g.abs().sum())
+        pear, spear = corr_pair(t.nseed.values.astype(float), t.r.values.astype(float))
+        raw.append(dict(bin=b, n=len(t), net=net, gross=gross,
+                        netgross=(abs(net)/gross if gross > 0 else float("nan")),
+                        cancel=gross-abs(net), pear=pear, spear=spear,
+                        r_mean=float(t.r.mean()) if len(t) else float("nan"),
+                        nseed_mean=float(t.nseed.mean()) if len(t) else float("nan"),
+                        g_pos=float(t.g[t.g > 0].sum()), g_neg=float(t.g[t.g < 0].sum())))
+    cancel_tot = sum(x["cancel"] for x in raw)
+    gross_box6 = sum(abs(x["net"]) for x in raw)
+    print(f"SCOPE1911 scope={tag} uniq={Uu} G_pp={G*100:+.4f} gross_trade_pp={gross_tot*100:.4f} "
+          f"net_over_gross_trade={abs(G)/gross_tot:.4f} gross_box6_pp={gross_box6*100:.4f} "
+          f"net_over_gross_box6={abs(G)/gross_box6:.4f} cancel_within_box_pp={cancel_tot*100:.4f} "
+          f"cancel_share_of_gross_trade={cancel_tot/gross_tot:.4f}")
+    for x in raw:
+        x["cancel_share"] = x["cancel"]/cancel_tot if cancel_tot > 0 else float("nan")
+        print(f"BOX1911 scope={tag} bin={x['bin']} uniq={x['n']} uniq_share={x['n']/Uu:.4f} "
+              f"net_pp={x['net']*100:+.4f} gross_trade_pp={x['gross']*100:.4f} "
+              f"net_over_gross={x['netgross']:.4f} cancel_pp={x['cancel']*100:.4f} "
+              f"cancel_share={x['cancel_share']:.4f} r_mean_pp={x['r_mean']*100:+.4f} "
+              f"nseed_mean={x['nseed_mean']:.4f} g_pos_pp={x['g_pos']*100:+.4f} g_neg_pp={x['g_neg']*100:+.4f} "
+              f"corr_pearson={x['pear']:+.4f} corr_spearman={x['spear']:+.4f}")
+        box_rows.append((tag, x))
+    rank_cancel = sorted(raw, key=lambda x: x["cancel"], reverse=True)
+    rank_ng = sorted(raw, key=lambda x: x["netgross"])
+    print(f"RANK1911 scope={tag} by_cancel_desc=" + " ".join(
+        f"{x['bin']}:{x['cancel']*100:.3f}pp/{x['cancel_share']*100:.1f}%" for x in rank_cancel) +
+        " by_net_over_gross_asc=" + " ".join(
+        f"{x['bin']}:{x['netgross']*100:.1f}%" for x in rank_ng))
+    check1911(f"{tag}_box_net_sum_eq_G", abs(sum(x["net"] for x in raw) - G) < 1e-12)
+    check1911(f"{tag}_box_gross_sum_eq_gross_trade", abs(sum(x["gross"] for x in raw) - gross_tot) < 1e-12)
+    check1911(f"{tag}_cancel_eq_gross_minus_grossbox6", abs(cancel_tot - (gross_tot - gross_box6)) < 1e-12)
+    check1911(f"{tag}_box_uniq_sum", sum(x["n"] for x in raw) == Uu)
+    check1911(f"{tag}_cancel_shares_sum1", abs(sum(x["cancel_share"] for x in raw) - 1) < 1e-12)
+# anchors from 1906 (task-stated, rounded)
+exp_G = {2021: 0.378, 2022: 0.908, 2023: -0.902, 2024: -1.529, 2025: -0.420, 2026: 0.386}
+for y in range(2021, 2027):
+    check1911(f"anchor{y}_G_pp", round(res[y]["G"]*100, 3) == exp_G[y])
+trade_ratios = [abs(res[y]["G"])/res[y]["gross_trade"]*100 for y in range(2021, 2027)]
+box_ratios = [abs(res[y]["G"])/res[y]["gross_box"]*100 for y in range(2021, 2027)]
+print(f"ANCHOR1911 trade_net_over_gross_pct_range={min(trade_ratios):.2f}-{max(trade_ratios):.2f} "
+      f"box_net_over_gross_pct_range={min(box_ratios):.2f}-{max(box_ratios):.2f}")
+check1911("anchor_trade_ratio_range_11.4-26.2", round(min(trade_ratios), 1) == 11.4 and round(max(trade_ratios), 1) == 26.2)
+check1911("anchor_box_ratio_range_36.7-92.8", abs(min(box_ratios) - 36.7) < 0.1 and abs(max(box_ratios) - 92.8) < 0.1)  # 2026=36.65% boundary rounding in 1906 table
+# cross-box correspondence: does within-box |corr(nseed,r)| track net/gross or cancel share?
+for lab, rows_ in [("year_boxes36", [x for tag, x in box_rows if tag != "FULL2021-2026"]),
+                   ("FULL_boxes6", [x for tag, x in box_rows if tag == "FULL2021-2026"])]:
+    ng = np.array([x["netgross"] for x in rows_]); cs = np.array([x["cancel_share"] for x in rows_])
+    ap = np.array([abs(x["pear"]) for x in rows_]); asp = np.array([abs(x["spear"]) for x in rows_])
+    pp_ = np.array([x["pear"] for x in rows_])
+    def cc(a, b):
+        m = np.isfinite(a) & np.isfinite(b)
+        return float(np.corrcoef(a[m], b[m])[0, 1]), float(stats.spearmanr(a[m], b[m]).statistic), int(m.sum())
+    for nm, a, b in [("netgross_vs_absPearson", ng, ap), ("netgross_vs_absSpearman", ng, asp),
+                     ("cancelshare_vs_absPearson", cs, ap), ("netgross_vs_signedPearson", ng, pp_)]:
+        p_, sp_, n_ = cc(a, b)
+        print(f"CROSS1911 set={lab} pair={nm} n_boxes={n_} pearson={p_:+.4f} spearman={sp_:+.4f}")
+# pooled-by-bin across years (descriptive averages of year-box stats, unweighted)
+for b in BIN6:
+    rows_ = [x for tag, x in box_rows if tag != "FULL2021-2026" and x["bin"] == b]
+    print(f"BINAVG1911 bin={b} years=6 uniq_total={sum(x['n'] for x in rows_)} "
+          f"net_over_gross_mean={np.mean([x['netgross'] for x in rows_]):.4f} "
+          f"net_over_gross_min={min(x['netgross'] for x in rows_):.4f} "
+          f"net_over_gross_max={max(x['netgross'] for x in rows_):.4f} "
+          f"cancel_share_mean={np.mean([x['cancel_share'] for x in rows_]):.4f} "
+          f"cancel_pp_total={sum(x['cancel'] for x in rows_)*100:.4f} "
+          f"abs_pearson_mean={np.nanmean([abs(x['pear']) for x in rows_]):.4f} "
+          f"pearson_mean={np.nanmean([x['pear'] for x in rows_]):+.4f}")
+print("TRIALS1911 reuse 1906/1901/1896 frozen 62 nofilter FULL; new_param_search=0; "
+      "no threshold scan, no re-split, no five-line verdict, no passing claim (292); descriptive only")
+print("NOTE1911 within a return bin r has (near-)fixed sign, so sign(g_i) is set by nseed vs "
+      "breakeven S/U; box net/gross reflects weight split across that breakeven, while corr(nseed,r) "
+      "measures slope inside the bin -- related but not the same quantity; small boxes (n as low as 5) "
+      "make corr unstable; unique trades cluster by entry day, neither caliber independent; "
+      "2026 is Jan-Nov entry year; delisting coverage unverified; data to 2026-11-30.")
+npass11 = sum(1 for _, ok in CHECKS1911 if ok)
+print(f"CHECKS1911 passed={npass11}/{len(CHECKS1911)} (plus CHECKS1901/1906 above)")
+assert npass11 == len(CHECKS1911)
+
+# ---------- 1916 appended: extreme composition inside the two tail boxes ----------
+# Verbatim 1911 above (incl. 1901/1906 engines, tables, checks). New tables only.
+# Scope: FULL + each entry year; tail boxes gt5 (r>+.05) and le-5 (r<=-.05),
+# same bins as 1906/1911; g_i=(1/U-nseed_i/S)*r_i within scope (1911).
+# Box cancel = gross-|net| = 2*min(P,N), P=sum g_i>0, N=sum |g_i<0|.
+# Cancel attribution (exact accounting, descriptive): a subgroup's cancel_attr
+# = 2 * (its gross on the box minority sign side); sums to box cancel.
+# Extreme bands fixed round numbers stated before computing (no scan):
+# gt5: 5~10 (.05<r<=.10), 10~20 (.10<r<=.20), gt20 (r>.20; 1901 tail was >=+.20,
+# boundary differs, noted); le-5: -10~-5 (-.10<r<=-.05), -20~-10 (-.20<r<=-.10),
+# le-20 (r<=-.20). nseed bands = 1901 frozen fine bins 1/2/3/4-9/10-19/20-29/30.
+CHECKS1916 = []
+def check1916(name, ok):
+    CHECKS1916.append((name, bool(ok)))
+    print(f"CHECK1916 {name} ok={bool(ok)}")
+    return bool(ok)
+print("DEF1916 tails=gt5(r>+.05),le-5(r<=-.05); cancel=gross-|net|=2*min(P,N); "
+      "cancel_attr_sub=2*subgroup_gross_on_box_minority_sign_side (sums to box cancel); "
+      "extreme_bands=5~10/10~20/gt20 and -10~-5/-20~-10/le-20 (fixed round, no scan); "
+      "nseed_bands=1,2,3,4-9,10-19,20-29,30 (1901 frozen); descriptive only")
+def xband(tail, r):
+    if tail == "gt5":
+        return "5~10" if r <= 0.10 else ("10~20" if r <= 0.20 else "gt20")
+    return "-10~-5" if r > -0.10 else ("-20~-10" if r > -0.20 else "le-20")
+XBANDS = {"gt5": ["5~10", "10~20", "gt20"], "le-5": ["-10~-5", "-20~-10", "le-20"]}
+def nsband(n):
+    return str(n) if n <= 3 else ("4-9" if n <= 9 else ("10-19" if n <= 19 else ("20-29" if n <= 29 else "30")))
+NSBANDS = ["1", "2", "3", "4-9", "10-19", "20-29", "30"]
+tail_rows = {}
+for tag, s_all in [(str(y), u_all[u_all.year == y]) for y in range(2021, 2027)] + [("FULL2021-2026", u_all)]:
+    s = s_all.copy().reset_index(drop=True)
+    Uu = len(s); Ss = int(s.nseed.sum()); be = Ss / Uu
+    s["g"] = (1.0 / Uu - s.nseed / Ss) * s.r
+    s["bin6"] = [bin6(x) for x in s.r]
+    for tail in ["gt5", "le-5"]:
+        t = s[s.bin6 == tail].copy()
+        P = float(t.g[t.g > 0].sum()); Nn = float(-t.g[t.g < 0].sum())
+        net = float(t.g.sum()); gross = float(t.g.abs().sum()); cancel = gross - abs(net)
+        minority = "pos" if P <= Nn else "neg"
+        t["cattr"] = 2.0 * np.where(t.g > 0, t.g, 0.0) if minority == "pos" else 2.0 * np.where(t.g < 0, -t.g, 0.0)
+        t["xband"] = [xband(tail, x) for x in t.r]
+        t["nsband"] = [nsband(int(x)) for x in t.nseed]
+        pear, spear = corr_pair(t.nseed.values.astype(float), t.r.values.astype(float))
+        pear_abs, spear_abs = corr_pair(t.nseed.values.astype(float), t.r.abs().values.astype(float))
+        print(f"TAIL1916 scope={tag} tail={tail} uniq={len(t)} uniq_share_scope={len(t)/Uu:.4f} "
+              f"breakeven_nseed={be:.4f} n_nseed_above_be={int((t.nseed>be).sum())} n_below_be={int((t.nseed<be).sum())} "
+              f"r_mean_pp={t.r.mean()*100:+.4f} r_med_pp={t.r.median()*100:+.4f} r_min_pp={t.r.min()*100:+.4f} r_max_pp={t.r.max()*100:+.4f} "
+              f"nseed_mean={t.nseed.mean():.4f} nseed_med={t.nseed.median():.1f} nseed_min={int(t.nseed.min())} nseed_max={int(t.nseed.max())} "
+              f"pooled_rows={int(t.nseed.sum())} net_pp={net*100:+.4f} gross_pp={gross*100:.4f} "
+              f"g_pos_pp={P*100:+.4f} g_neg_pp={-Nn*100:+.4f} minority_side={minority} "
+              f"cancel_pp={cancel*100:.4f} net_over_gross={abs(net)/gross:.4f} "
+              f"corr_nseed_r_pearson={pear:+.4f} spearman={spear:+.4f} corr_nseed_absr_pearson={pear_abs:+.4f} spearman={spear_abs:+.4f}")
+        check1916(f"{tag}_{tail}_cancel_eq_2minPN", abs(cancel - 2 * min(P, Nn)) < 1e-12)
+        check1916(f"{tag}_{tail}_cattr_sum_eq_cancel", abs(float(t.cattr.sum()) - cancel) < 1e-12)
+        for kind, col, bands in [("XBAND", "xband", XBANDS[tail]), ("NSBAND", "nsband", NSBANDS)]:
+            tot_n = 0; tot_gross = 0.0; tot_cattr = 0.0
+            for b in bands:
+                q = t[t[col] == b]
+                qnet = float(q.g.sum()); qgross = float(q.g.abs().sum()); qcattr = float(q.cattr.sum())
+                tot_n += len(q); tot_gross += qgross; tot_cattr += qcattr
+                print(f"{kind}1916 scope={tag} tail={tail} band={b} uniq={len(q)} "
+                      f"uniq_share_tail={len(q)/len(t) if len(t) else float('nan'):.4f} "
+                      f"r_mean_pp={q.r.mean()*100 if len(q) else float('nan'):+.4f} r_med_pp={q.r.median()*100 if len(q) else float('nan'):+.4f} "
+                      f"r_extreme_pp={(q.r.max() if tail=='gt5' else q.r.min())*100 if len(q) else float('nan'):+.4f} "
+                      f"nseed_mean={q.nseed.mean() if len(q) else float('nan'):.4f} nseed_med={q.nseed.median() if len(q) else float('nan'):.1f} "
+                      f"pooled_rows={int(q.nseed.sum())} net_pp={qnet*100:+.4f} gross_pp={qgross*100:.4f} "
+                      f"gross_share_tail={qgross/gross if gross>0 else float('nan'):.4f} "
+                      f"own_cancel_pp={(qgross-abs(qnet))*100:.4f} "
+                      f"g_pos_pp={float(q.g[q.g>0].sum())*100:+.4f} g_neg_pp={float(q.g[q.g<0].sum())*100:+.4f} "
+                      f"cancel_attr_pp={qcattr*100:.4f} cancel_attr_share={qcattr/cancel if cancel>0 else float('nan'):.4f}")
+            check1916(f"{tag}_{tail}_{kind}_uniq_sum", tot_n == len(t))
+            check1916(f"{tag}_{tail}_{kind}_gross_sum", abs(tot_gross - gross) < 1e-12)
+            check1916(f"{tag}_{tail}_{kind}_cattr_sum", abs(tot_cattr - cancel) < 1e-12)
+        # concentration by |g|
+        tt = t.reindex(t.g.abs().sort_values(ascending=False).index)
+        for k in [1, 3, 5, 10]:
+            top = tt.head(k)
+            print(f"CONC1916 scope={tag} tail={tail} top{k}_by_absg gross_share={float(top.g.abs().sum())/gross:.4f} "
+                  f"cancel_attr_share={float(top.cattr.sum())/cancel if cancel>0 else float('nan'):.4f} "
+                  f"net_pp={float(top.g.sum())*100:+.4f}")
+        tail_rows[(tag, tail)] = t
+# FULL cross: extreme band x coarse nseed (<10/10-19/20-29/30, 1901 frozen coarse)
+for tail in ["gt5", "le-5"]:
+    t = tail_rows[("FULL2021-2026", tail)].copy()
+    gross = float(t.g.abs().sum()); cancel = float(t.cattr.sum())
+    def coarse(n): return "<10" if n < 10 else ("10-19" if n <= 19 else ("20-29" if n <= 29 else "30"))
+    t["coarse"] = [coarse(int(x)) for x in t.nseed]
+    tot = 0
+    for xb in XBANDS[tail]:
+        for cb in ["<10", "10-19", "20-29", "30"]:
+            q = t[(t.xband == xb) & (t.coarse == cb)]; tot += len(q)
+            print(f"CROSS1916 tail={tail} xband={xb} nseed_coarse={cb} uniq={len(q)} "
+                  f"r_mean_pp={q.r.mean()*100 if len(q) else float('nan'):+.4f} nseed_mean={q.nseed.mean() if len(q) else float('nan'):.4f} "
+                  f"net_pp={float(q.g.sum())*100:+.4f} gross_pp={float(q.g.abs().sum())*100:.4f} "
+                  f"gross_share={float(q.g.abs().sum())/gross:.4f} cancel_attr_pp={float(q.cattr.sum())*100:.4f} "
+                  f"cancel_attr_share={float(q.cattr.sum())/cancel if cancel>0 else float('nan'):.4f}")
+    check1916(f"FULL_{tail}_cross_uniq_sum", tot == len(t))
+    tt = t.reindex(t.g.abs().sort_values(ascending=False).index).head(10)
+    for _, row in tt.iterrows():
+        print(f"TOP1916 tail={tail} date={days[int(row.en)]} code={syms[int(row.i)]} r_pp={row.r*100:+.4f} "
+              f"nseed={int(row.nseed)} g_pp={row.g*100:+.4f} cancel_attr_pp={row.cattr*100:.4f} xband={row.xband}")
+# anchors from 1911 report (rounded)
+full_gt = tail_rows[("FULL2021-2026", "gt5")]; full_le = tail_rows[("FULL2021-2026", "le-5")]
+check1916("anchor_FULL_gt5_uniq128_le5_uniq125", len(full_gt) == 128 and len(full_le) == 125)
+b1911 = {(tag, x["bin"]): x for tag, x in box_rows}
+check1916("anchor_FULL_gt5_cancel_share_46.9", round(b1911[("FULL2021-2026", "gt5")]["cancel_share"] * 100, 1) == 46.9)
+check1916("anchor_FULL_le5_cancel_share_32.7", round(b1911[("FULL2021-2026", "le-5")]["cancel_share"] * 100, 1) == 32.7)
+two_tail = [b1911[(str(y), "gt5")]["cancel_share"] + b1911[(str(y), "le-5")]["cancel_share"] for y in range(2021, 2027)]
+print("TWOTAIL1916 yearly_cancel_share_pct=" + " ".join(f"{y}:{v*100:.1f}" for y, v in zip(range(2021, 2027), two_tail)))
+check1916("anchor_two_tail_range_exact_67.7-92.6_1911rounded67.8", round(min(two_tail) * 100, 1) == 67.7 and round(max(two_tail) * 100, 1) == 92.6)  # 1911 text 67.8 = sum of rounded shares
+print("TRIALS1916 reuse 1911/1906/1901/1896 frozen 62 nofilter FULL; new_param_search=0; "
+      "extreme/nseed bands fixed round/frozen, no threshold scan, no re-split, no five-line verdict, "
+      "no passing claim (292); descriptive only")
+print("NOTE1916 cancel_attr is exact accounting by minority sign side, not causal contribution; "
+      "removing a subgroup would change U/S/breakeven and all g_i; nseed is mechanical fill multiplicity; "
+      "unique trades cluster by entry day, not independent, no p-values; 2026 is Jan-Nov entry year; "
+      "delisting coverage unverified; data to 2026-11-30.")
+npass16 = sum(1 for _, ok in CHECKS1916 if ok)
+print(f"CHECKS1916 passed={npass16}/{len(CHECKS1916)} (plus CHECKS1901/1906/1911 above)")
+assert npass16 == len(CHECKS1916)
