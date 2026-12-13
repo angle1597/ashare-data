@@ -1,0 +1,80 @@
+INVENTORY helper02_auction_snapshot_test exists=True bytes=174087 note=2026-12-11 intraday pipeline test, NOT a 09:25/09:30 snapshot; first real 09:30 snapshot due 2026-12-14
+INVENTORY hf_backfill_auc_s00 exists=True bytes=25264 note=1 stock (000001 SZ, auc_exact=False), auc_price := 09:30 1min bar open by construction
+INVENTORY hf_backfill_m5_s00 exists=True bytes=1643858 note=1 stock 5min bars
+INVENTORY hf_1min_expert_lane_B dir_parquet_files=17 path=/home/hatch/workspace/expert-lane-B/hfdata note=per-stock HF 1min parquet (vessel888), ends 2026-08-07 half day
+INVENTORY hf_intraday_pilot73 exists=True bytes=8120316 note=73 stocks daily aggregates incl open_px/open5_ret, 2021-01-04..2026-08-06
+INVENTORY tdx_auction_crawler dir_parquet_files=0 path=/home/hatch/workspace/.crawl-tmp/run/auction note=eltdx 7709 reset in sandbox (auction.log); no rows
+INVENTORY true_0915_0925_indicative_path=NONE_LOCAL unmatched_volume=NONE_LOCAL UNVERIFIED
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 window=2021-01-04..2026-11-30 main=3446
+W4 strict1596_prior2 candidates=12749 cand_days=1295
+W4 strict1596_prior2 below_0.96_leak n=179 share_cand=0.0140 op_med=0.9519 op_p10=0.9265 op_p90=0.9589 exit_nextclose_ret_n=179 mean=0.0025 med=0.0082 win=0.5587 gross_no_cost
+W4 strict1596_prior2 inband_0.96_0.97 n=240 share_cand=0.0188 op_med=0.9658 op_p10=0.9615 op_p90=0.9695 exit_nextclose_ret_n=240 mean=0.0110 med=0.0059 win=0.5458 gross_no_cost
+W4 strict1596_prior2 above_0.97_nofill n=12330 share_cand=0.9671 op_med=1.0118 op_p10=0.9878 op_p90=1.0587 exit_nextclose_ret_n=12329 mean=0.0028 med=-0.0004 win=0.4915 gross_no_cost
+W4 strict1596_prior2 limit097_auction_fills=419 leak_share_of_fills=0.4272 inband_share_cand=0.0188
+W4 strict1596_prior2 limit097_all_fills_blended n=419 exit_ret_mean=0.0074 med=0.0070 win=0.5513 gross_no_cost_single_slot_ignored
+W4 strict1596_prior2 near_edge_0.96 within_0.002=62 within_0.005=166
+W4 strict1596_prior2 near_edge_0.97 within_0.002=154 within_0.005=364
+W4 frozen1600_prior1 candidates=12982 cand_days=1297
+W4 frozen1600_prior1 below_0.96_leak n=187 share_cand=0.0144 op_med=0.9517 op_p10=0.9252 op_p90=0.9589 exit_nextclose_ret_n=187 mean=0.0057 med=0.0111 win=0.5668 gross_no_cost
+W4 frozen1600_prior1 inband_0.96_0.97 n=247 share_cand=0.0190 op_med=0.9657 op_p10=0.9615 op_p90=0.9695 exit_nextclose_ret_n=247 mean=0.0126 med=0.0067 win=0.5466 gross_no_cost
+W4 frozen1600_prior1 above_0.97_nofill n=12548 share_cand=0.9666 op_med=1.0118 op_p10=0.9877 op_p90=1.0586 exit_nextclose_ret_n=12547 mean=0.0030 med=0.0000 win=0.4929 gross_no_cost
+W4 frozen1600_prior1 limit097_auction_fills=434 leak_share_of_fills=0.4309 inband_share_cand=0.0190
+W4 frozen1600_prior1 limit097_all_fills_blended n=434 exit_ret_mean=0.0096 med=0.0078 win=0.5553 gross_no_cost_single_slot_ignored
+W4 frozen1600_prior1 near_edge_0.96 within_0.002=65 within_0.005=172
+W4 frozen1600_prior1 near_edge_0.97 within_0.002=158 within_0.005=378
+IDENTITY 000001 auc_gap_minus_panel_open_gap n=1356 med=0.000000 p90abs=0.000000 maxabs=0.000000 share_abs_le_0.001=1.0000 SZ_auc_exact=False
+MINPROXY all_stockdays n=19832 stocks=17
+MINPROXY all_stockdays c930_vs_o930 med=0.00000 mean=0.00001 p10=0.00000 p90=0.00000 medabs=0.00000 share_abs_gt_0.005=0.0077
+MINPROXY all_stockdays o931_vs_o930 med=0.00000 mean=0.00002 p10=-0.00270 p90=0.00285 medabs=0.00105 share_abs_gt_0.005=0.0845
+MINPROXY all_stockdays c931_vs_o930 med=0.00000 mean=-0.00043 p10=-0.00837 p90=0.00745 medabs=0.00348 share_abs_gt_0.005=0.3602
+MINPROXY all_stockdays c934_vs_o930 med=0.00000 mean=-0.00014 p10=-0.01046 p90=0.00993 medabs=0.00455 share_abs_gt_0.005=0.4606
+MINPROXY all_stockdays band_agree_o931 agree=0.9960 true_in_n=107 proxy_in_n=103 false_in=38 false_out=42 recall=0.6075
+MINPROXY all_stockdays band_agree_c934 agree=0.9846 true_in_n=107 proxy_in_n=224 false_in=211 false_out=94 recall=0.1215
+MINPROXY gap_inband_0.96_0.97 n=107 stocks=16
+MINPROXY gap_inband_0.96_0.97 c930_vs_o930 med=0.00000 mean=0.00013 p10=0.00000 p90=0.00000 medabs=0.00000 share_abs_gt_0.005=0.0093
+MINPROXY gap_inband_0.96_0.97 o931_vs_o930 med=0.00000 mean=0.00085 p10=-0.00644 p90=0.00813 medabs=0.00306 share_abs_gt_0.005=0.3271
+MINPROXY gap_inband_0.96_0.97 c931_vs_o930 med=0.00000 mean=-0.00162 p10=-0.02250 p90=0.01672 medabs=0.01033 share_abs_gt_0.005=0.7196
+MINPROXY gap_inband_0.96_0.97 c934_vs_o930 med=0.00000 mean=0.00077 p10=-0.02577 p90=0.02893 medabs=0.01539 share_abs_gt_0.005=0.8598
+MINPROXY gap_inband_0.96_0.97 band_agree_o931 agree=0.6075 true_in_n=107 proxy_in_n=65 false_in=0 false_out=42 recall=0.6075
+MINPROXY gap_inband_0.96_0.97 band_agree_c934 agree=0.1215 true_in_n=107 proxy_in_n=13 false_in=0 false_out=94 recall=0.1215
+MINPROXY gap_0.94_0.99_near n=1579 stocks=17
+MINPROXY gap_0.94_0.99_near c930_vs_o930 med=0.00000 mean=0.00013 p10=0.00000 p90=0.00000 medabs=0.00000 share_abs_gt_0.005=0.0228
+MINPROXY gap_0.94_0.99_near o931_vs_o930 med=0.00000 mean=0.00086 p10=-0.00317 p90=0.00613 medabs=0.00168 share_abs_gt_0.005=0.1805
+MINPROXY gap_0.94_0.99_near c931_vs_o930 med=0.00000 mean=-0.00005 p10=-0.01480 p90=0.01428 medabs=0.00719 share_abs_gt_0.005=0.6377
+MINPROXY gap_0.94_0.99_near c934_vs_o930 med=0.00141 mean=0.00160 p10=-0.01857 p90=0.02129 medabs=0.00924 share_abs_gt_0.005=0.7106
+MINPROXY gap_0.94_0.99_near band_agree_o931 agree=0.9500 true_in_n=107 proxy_in_n=102 false_in=37 false_out=42 recall=0.6075
+MINPROXY gap_0.94_0.99_near band_agree_c934 agree=0.8505 true_in_n=107 proxy_in_n=155 false_in=142 false_out=94 recall=0.1215
+MINPROXY ex_SH_inband n=101 stocks=13
+MINPROXY ex_SH_inband c930_vs_o930 med=0.00000 mean=0.00013 p10=0.00000 p90=0.00000 medabs=0.00000 share_abs_gt_0.005=0.0099
+MINPROXY ex_SH_inband o931_vs_o930 med=0.00000 mean=0.00088 p10=-0.00656 p90=0.00891 medabs=0.00313 share_abs_gt_0.005=0.3465
+MINPROXY ex_SH_inband c931_vs_o930 med=0.00000 mean=-0.00156 p10=-0.02254 p90=0.01807 medabs=0.01081 share_abs_gt_0.005=0.7228
+MINPROXY ex_SH_inband c934_vs_o930 med=0.00145 mean=0.00118 p10=-0.02703 p90=0.02902 medabs=0.01548 share_abs_gt_0.005=0.8614
+MINPROXY ex_SH_inband band_agree_o931 agree=0.6139 true_in_n=101 proxy_in_n=62 false_in=0 false_out=39 recall=0.6139
+MINPROXY ex_SH_inband band_agree_c934 agree=0.1188 true_in_n=101 proxy_in_n=12 false_in=0 false_out=89 recall=0.1188
+MINPROXY ex_SZ_inband n=6 stocks=3
+MINPROXY ex_SZ_inband c930_vs_o930 med=-0.00015 mean=0.00010 p10=-0.00183 p90=0.00227 medabs=0.00023 share_abs_gt_0.005=0.0000
+MINPROXY ex_SZ_inband o931_vs_o930 med=-0.00011 mean=0.00047 p10=-0.00199 p90=0.00351 medabs=0.00176 share_abs_gt_0.005=0.0000
+MINPROXY ex_SZ_inband c931_vs_o930 med=-0.00231 mean=-0.00247 p10=-0.01361 p90=0.00851 medabs=0.00785 share_abs_gt_0.005=0.6667
+MINPROXY ex_SZ_inband c934_vs_o930 med=-0.00813 mean=-0.00618 p10=-0.01858 p90=0.00818 medabs=0.01128 share_abs_gt_0.005=0.8333
+MINPROXY ex_SZ_inband band_agree_o931 agree=0.5000 true_in_n=6 proxy_in_n=3 false_in=0 false_out=3 recall=0.5000
+MINPROXY ex_SZ_inband band_agree_c934 agree=0.1667 true_in_n=6 proxy_in_n=1 false_in=0 false_out=5 recall=0.1667
+MINPROXY prevLU_ge9.5pct n=278 stocks=14
+MINPROXY prevLU_ge9.5pct c930_vs_o930 med=0.00000 mean=-0.00028 p10=0.00000 p90=0.00000 medabs=0.00000 share_abs_gt_0.005=0.0683
+MINPROXY prevLU_ge9.5pct o931_vs_o930 med=-0.00071 mean=-0.00182 p10=-0.01048 p90=0.00706 medabs=0.00408 share_abs_gt_0.005=0.4388
+MINPROXY prevLU_ge9.5pct c931_vs_o930 med=0.00000 mean=-0.00040 p10=-0.03353 p90=0.02976 medabs=0.01508 share_abs_gt_0.005=0.7914
+MINPROXY prevLU_ge9.5pct c934_vs_o930 med=0.00000 mean=0.00108 p10=-0.03729 p90=0.04075 medabs=0.01755 share_abs_gt_0.005=0.7770
+MINPROXY prevLU_ge9.5pct band_agree_o931 agree=0.9676 true_in_n=7 proxy_in_n=6 false_in=4 false_out=5 recall=0.2857
+MINPROXY prevLU_ge9.5pct band_agree_c934 agree=0.9424 true_in_n=7 proxy_in_n=9 false_in=9 false_out=7 recall=0.0000
+MINPROXY prevLU_and_gap_0.94_0.99 n=40 stocks=10
+MINPROXY prevLU_and_gap_0.94_0.99 c930_vs_o930 med=0.00000 mean=-0.00022 p10=-0.00012 p90=0.00000 medabs=0.00000 share_abs_gt_0.005=0.0500
+MINPROXY prevLU_and_gap_0.94_0.99 o931_vs_o930 med=-0.00260 mean=-0.00226 p10=-0.01089 p90=0.00603 medabs=0.00530 share_abs_gt_0.005=0.5000
+MINPROXY prevLU_and_gap_0.94_0.99 c931_vs_o930 med=0.00174 mean=-0.00392 p10=-0.04326 p90=0.02255 medabs=0.01337 share_abs_gt_0.005=0.8500
+MINPROXY prevLU_and_gap_0.94_0.99 c934_vs_o930 med=0.01273 mean=0.00698 p10=-0.04356 p90=0.04130 medabs=0.01960 share_abs_gt_0.005=0.9000
+MINPROXY prevLU_and_gap_0.94_0.99 band_agree_o931 agree=0.7750 true_in_n=7 proxy_in_n=6 false_in=4 false_out=5 recall=0.2857
+MINPROXY prevLU_and_gap_0.94_0.99 band_agree_c934 agree=0.7500 true_in_n=7 proxy_in_n=3 false_in=3 false_out=7 recall=0.0000
+PILOT73 all n=93577 stocks=73 open5ret_med=0.00000 medabs=0.00550 p10=-0.01204 p90=0.01191 band_agree_c934=0.9839 true_in_n=538 false_in=1064 false_out=438 recall=0.1859
+PILOT73 inband n=538 stocks=72 open5ret_med=0.00229 medabs=0.01267 p10=-0.02512 p90=0.02822 band_agree_c934=0.1859 true_in_n=538 false_in=0 false_out=438 recall=0.1859
+PILOT73 near_0.94_0.99 n=8678 stocks=73 open5ret_med=0.00207 medabs=0.00928 p10=-0.01719 p90=0.02083 band_agree_c934=0.8697 true_in_n=538 false_in=693 false_out=438 recall=0.1859
+NOTE auction_price_equals_open_by_construction deviation_identically_0_not_evidence
+NOTE minute_proxy_is_post_auction_continuous_slippage NOT_0925_indicative_path UNVERIFIED
+DONE
