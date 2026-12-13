@@ -1,0 +1,29 @@
+SEQ S1 > S2 > S3 > S4 > S5 > S6 > S7 > S8 > GATE_RECONCILER_PASS > VERDICT_6ROW > TERMINAL > S9_if_GO
+PASS gate_after_S8_before_verdict_S9 
+PASS terminals_equal_2173_six_rows 
+SCENARIO 全就绪(假设) gaps=[] denom_if_pass=3 path=S1 > S2 > S3 > S4 > S5 > S6 > S7 > S8 > GATE:PASS > VERDICT:GO_PAPER_MAIN > S9 terminal=GO_PAPER_MAIN
+SCENARIO 组合B降级 gaps=['G1', 'G2', 'G4', 'G5'] denom_if_pass=0 path=S1 > S2 > S3 > S4 > S5 > S6 > S7 > S8 > GATE:PASS > VERDICT:GO_RECORD_ONLY > S9 terminal=GO_RECORD_ONLY
+SCENARIO isST事前失败 gaps=['G1'] denom_if_pass=0 path=S1 > S2 > S3 > S4 > S5 > S6 > S7 > S8 > GATE:PASS > VERDICT:GO_RECORD_ONLY > S9 terminal=GO_RECORD_ONLY
+SCENARIO 二次FAIL gaps=[] denom_if_pass=None path=S1 > S2 > S3 > S4 > S5 > S6 > S7 > S8 > GATE:FAIL:R1_VERSION_MISMATCH > ROLLBACK->S6 > S6 > S7 > S8 > GATE:FAIL:R1_VERSION_MISMATCH > VERDICT:NO_GO_REFUSE_DENOM terminal=NO_GO_REFUSE_DENOM
+PASS scenario_ready_terminal 
+PASS scenario_downgrade_terminal PASS≠计主判,分母0只记录入S9记录位
+PASS scenario_isST_terminal 与组合B同终态不同触发标签,每情形终态唯一
+PASS scenario_second_fail_terminal 2173情形C(对账FAIL)在此机为非终态首FAIL回退,二次FAIL才落行2终态
+PASS four_scenarios_single_terminal_each 
+SCENARIO 首FAIL修正后PASS(组合B) gaps=['G1', 'G2', 'G4', 'G5'] denom_if_pass=0 path=S1 > S2 > S3 > S4 > S5 > S6 > S7 > S8 > GATE:FAIL:R3_LEG_COUNT_MISMATCH > ROLLBACK->S7 > S7 > S8 > GATE:PASS > VERDICT:GO_RECORD_ONLY > S9 terminal=GO_RECORD_ONLY
+PASS retry_pass_rollback_S7_then_verdict 
+SCENARIO S8守恒破 gaps=[] denom_if_pass=3 path=S1 > S2 > S3 > S4 > S5 > S6 > S7 > S8 > S8:CONSERVATION_BROKEN > VERDICT:NO_GO_STOP_BOOKING terminal=NO_GO_STOP_BOOKING
+PASS conservation_break_row1_no_gate_no_s9 
+SCENARIO GAP触发误计分母 gaps=['G5'] denom_if_pass=3 path=S1 > S2 > S3 > S4 > S5 > S6 > S7 > S8 > GATE:PASS > VERDICT:NO_GO_INCONSISTENT terminal=NO_GO_INCONSISTENT
+PASS inconsistent_row3_terminal_no_s9 纠正须新一轮运行重入门,本轮不循环救活
+SCENARIO 无GAP空账 gaps=[] denom_if_pass=0 path=S1 > S2 > S3 > S4 > S5 > S6 > S7 > S8 > GATE:PASS > VERDICT:GO_PAPER_EMPTY_RECORD > S9 terminal=GO_PAPER_EMPTY_RECORD
+PASS empty_row6 
+SCENARIO PASS但分母None gaps=[] denom_if_pass=None path=S1 > S2 > S3 > S4 > S5 > S6 > S7 > S8 > GATE:PASS > VERDICT:NO_GO_REFUSE_DENOM terminal=NO_GO_REFUSE_DENOM
+PASS pass_but_denom_none_row2 
+enumerated=198 terminal_counts={'NO_GO_REFUSE_DENOM': 55, 'GO_PAPER_EMPTY_RECORD': 2, 'GO_PAPER_MAIN': 2, 'NO_GO_STOP_BOOKING': 99, 'GO_RECORD_ONLY': 20, 'NO_GO_INCONSISTENT': 20}
+PASS enum_198_all_single_terminal 
+PASS enum_s9_iff_go_terminal 
+PASS enum_go_implies_gate_pass_and_conservation 
+PASS enum_second_fail_never_go 
+FUNNEL steps=9 gate=1 verdict_rows=6 terminals=6 scenarios=4 enum=198
+SUMMARY checks=16 pass=16 fail=0
