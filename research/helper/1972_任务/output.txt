@@ -1,0 +1,40 @@
+DEF1972 narrative template for 1967 equivalence line (a+t,b-t,c-t); exact p_sync UNVERIFIED; design only, formal_pass=0
+TEMPLATE1972 decl_verbatim=【等价集声明】removed长度=nb-np，设计矩阵[1,nb,np,removed]秩3、零空间1维；系数等价集为(a,b,c)->(a+t,b-t,c-t)（t为任意实数），预测不变；本句单变量归因可被等价改写，数据不能裁决，精确p_sync未核实。
+TEMPLATE1972 vars=nb/np/removed directions=同向/反向/未定 form=描述性地，间隔与{var}的样本内关联为{方向}（非因果识别）。+等价集声明
+RULE1972 attribution(var+causal_marker) requires verbatim decl; codes=missing_equiv_decl/decl_tampered/forbidden_certainty_or_rank/exact_value_claim/sign_claim_without_t
+HONEST1972 pass=12/12 false_intercept=0
+TAMPER1972 delete_decl_nb codes=missing_equiv_decl expected=missing_equiv_decl hit=True
+TAMPER1972 delete_decl_np codes=missing_equiv_decl expected=missing_equiv_decl hit=True
+TAMPER1972 delete_decl_removed codes=missing_equiv_decl expected=missing_equiv_decl hit=True
+TAMPER1972 truncate_decl codes=decl_tampered expected=decl_tampered hit=True
+TAMPER1972 flip_t_sign_b codes=decl_tampered expected=decl_tampered hit=True
+TAMPER1972 rank3_to_rank4 codes=decl_tampered,forbidden_certainty_or_rank expected=decl_tampered hit=True
+TAMPER1972 unverified_to_verified codes=decl_tampered expected=decl_tampered hit=True
+TAMPER1972 add_unique_cause codes=forbidden_certainty_or_rank expected=forbidden_certainty_or_rank hit=True
+TAMPER1972 add_proven codes=forbidden_certainty_or_rank expected=forbidden_certainty_or_rank hit=True
+TAMPER1972 exact_p_sync codes=exact_value_claim expected=exact_value_claim hit=True
+TAMPER1972 sign_nb_no_t codes=sign_claim_without_t expected=sign_claim_without_t hit=True
+TAMPER1972 sign_np_no_t codes=sign_claim_without_t expected=sign_claim_without_t hit=True
+TAMPER1972 because_nb_no_decl codes=missing_equiv_decl expected=missing_equiv_decl hit=True
+TAMPER1972 removed_causes_no_decl codes=missing_equiv_decl expected=missing_equiv_decl hit=True
+TAMPER1972 fake_decl codes=decl_tampered,forbidden_certainty_or_rank expected=decl_tampered hit=True
+TAMPER1972 reverse_t_direction codes=decl_tampered expected=decl_tampered hit=True
+TAMPER1972 intercepted=16/16 expected_code=16/16
+GAP1972 semantic_paraphrase_no_token registered_not_intercepted=4/4 (known gap, not counted as intercept)
+CODES1972 distinct=5 decl_tampered,exact_value_claim,forbidden_certainty_or_rank,missing_equiv_decl,sign_claim_without_t
+NOTE1972 descriptive/identity sentences need no decl; sign at specified t= allowed; paraphrase without var/causal token is registered gap only; no implementation, no threshold scan
+CHECK1972 honest_all_pass ok=True
+CHECK1972 tamper_all_intercepted ok=True
+CHECK1972 tamper_expected_code_all ok=True
+CHECK1972 gap_registered_4 ok=True
+CHECK1972 decl_has_equiv_line ok=True
+CHECK1972 decl_has_rank3_null1 ok=True
+CHECK1972 decl_has_identity ok=True
+CHECK1972 decl_has_unverified ok=True
+CHECK1972 decl_no_exact_p ok=True
+CHECK1972 templates_3_vars ok=True
+CHECK1972 codes_distinct_5 ok=True
+CHECK1972 sign_exception_with_t ok=True
+CHECK1972 descriptive_no_decl_pass ok=True
+CHECK1972 design_only_formal_pass_0 ok=True
+checks 14/14
