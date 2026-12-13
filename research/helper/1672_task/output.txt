@@ -1,0 +1,31 @@
+== 1672 纸面滑点记录器骨架 MOCK dry-run（只记录不判定）==
+字段数=20 表头=trade_id,leg_id,strategy_id,signal_date,leg_date,side,code,signal_price,auction_price,auction_source,first_min_price,first_min_source,close_price,price_source,dev_auction_signal_pct,dev_close_first_pct,slippage_pct,valid_flag,missing_reason,notes
+  [PASS] 1665字段恰20个且无重复
+  [PASS] CSV模板表头=20字段
+  MOCK append MOCK001-buy side=buy dev_auction_signal=1.0101% dev_close_first=0.7984% slippage=0.2000% valid=1
+  MOCK append MOCK001-sell side=sell dev_auction_signal=-0.4975% dev_close_first=-0.4004% slippage=0.1000% valid=1
+  [PASS] MOCK买腿滑点=(10.02-10.00)/10.00=+0.2000%
+  [PASS] MOCK卖腿滑点=(10.00-9.99)/10.00=+0.1000%（反号）
+  [PASS] 竞价偏差只记录=(10.00/9.90-1)=+1.0101%
+  [PASS] 收盘偏差只记录=(10.10/10.02-1)=+0.7984%
+  [PASS] CSV回读2笔且leg_id/滑点不变
+  [PASS] 重复leg_id拒绝append
+  MOCK汇总: {"strategy_id": "62", "attempt_legs": 2, "valid_legs": 2, "buy_legs": 1, "sell_legs": 1, "missing_legs": 0, "missing_rate": 0.0, "slippage_median_pct": 0.14999999999999683, "slippage_p75_pct": 0.1749999999999963, "slippage_p90_pct": 0.18999999999999598, "slippage_mean_pct": 0.14999999999999683, "buy_median_pct": 0.19999999999999576, "sell_median_pct": 0.09999999999999788, "abs_median_pct": 0.14999999999999683, "gt_0.10_share": 0.5, "gt_0.20_share": 0.0, "status": "未达门槛只记录（不判定）"}
+  [PASS] MOCK汇总中位=(0.2+0.1)/2=0.1500%
+  [PASS] MOCK汇总p75=0.1750%/p90=0.1900%（线性插值）
+  [PASS] MOCK缺失率=0、买卖各1腿
+  [PASS] 未满30腿状态=未达门槛只记录（不判定）
+  [PASS] MOCK临时文件已随TemporaryDirectory删除
+  [PASS] 有利偏差记负值（买10.00->9.98=-0.2000%）
+  [PASS] side不合法拒绝
+  [PASS] 价格<=0拒绝
+  [PASS] code非6位拒绝
+  [PASS] 未知字段拒绝
+  [PASS] 手填滑点与公式不一致拒绝
+  [PASS] 缺竞价价+valid0+missing_auction接受且滑点为空
+  [PASS] 缺竞价价却valid1拒绝
+  [PASS] 门槛状态函数: 30腿/买卖各>=10/缺失率<=30%->达到门槛待判定
+  [PASS] 门槛状态函数: 缺失率>30%->未达门槛只记录
+  [PASS] 门槛状态函数: 买腿<10->未达门槛只记录
+checks: 24/24 PASS
+结论: 骨架dry-run完成，只记录不判定；MOCK数据未写入任何真实记录文件。
