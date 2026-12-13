@@ -1,0 +1,70 @@
+manifest /home/hatch/workspace/18w-work/data/cache_full5_v2.npz sha256=d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605 bytes=83061558
+manifest /home/hatch/workspace/18w-work/bs_aligned_v2.npz sha256=9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf bytes=28960007
+manifest /home/hatch/workspace/18w-work/turn_aligned_v2.npz sha256=43e4695b4dceeec8d3c37cf305648aac585d636d52299904c5605fa40f403eec bytes=16213104
+panel 2020-09-28..2026-12-08 T=1500 N=3446
+signal_days 2020-11-03..2026-11-24 funnel(stock-days) {'finite_close': 4635124, 'nonST': 4442880, 'price>=3': 4197149, 'eligible': 4174577}
+chase_stock_days=10717 chase_episodes=3445
+shifted t0-10 chase kept=3410/3445 dropped=35
+HOT thresholds (p75 kept t0-10, full-sample descriptive): vol20>=0.0446337 turn20>=6.06064
+both_hot n=542 tail=10 share=1.85%
+rest n=2868 tail=88 share=3.07%
+all n=3410 tail=98 share=2.87% fwd_finite=3410/3410
+
+group fwd10 (2024-26 scope, for P2; gross, net=gross-cost flat):
+2024-26 both_hot n=345 tail=3 share=0.87% fwd10 mean=-0.0537 p10/med/p90=-0.2581/-0.0836/+0.1855 net0.25%_med=-0.0861,mean=-0.0562 net0.5%_med=-0.0886,mean=-0.0587 net1%_med=-0.0936,mean=-0.0637
+2024-26 rest n=1642 tail=55 share=3.35% fwd10 mean=-0.0198 p10/med/p90=-0.2482/-0.0628/+0.2672 net0.25%_med=-0.0653,mean=-0.0223 net0.5%_med=-0.0678,mean=-0.0248 net1%_med=-0.0728,mean=-0.0298
+2024-26 all n=1987 tail=58 share=2.92% fwd10 mean=-0.0257 p10/med/p90=-0.2516/-0.0656/+0.2537 net0.25%_med=-0.0681,mean=-0.0282 net0.5%_med=-0.0706,mean=-0.0307 net1%_med=-0.0756,mean=-0.0357
+group fwd10 (full sample anchors):
+all both_hot n=542 tail=10 share=1.85% fwd10 mean=-0.0423 p10/med/p90=-0.2554/-0.0765/+0.2033 net0.25%_med=-0.0790,mean=-0.0448 net0.5%_med=-0.0815,mean=-0.0473 net1%_med=-0.0865,mean=-0.0523
+all rest n=2868 tail=88 share=3.07% fwd10 mean=-0.0220 p10/med/p90=-0.2498/-0.0679/+0.2745 net0.25%_med=-0.0704,mean=-0.0245 net0.5%_med=-0.0729,mean=-0.0270 net1%_med=-0.0779,mean=-0.0320
+all kept n=3410 tail=98 share=2.87% fwd10 mean=-0.0252 p10/med/p90=-0.2508/-0.0686/+0.2595 net0.25%_med=-0.0711,mean=-0.0277 net0.5%_med=-0.0736,mean=-0.0302 net1%_med=-0.0786,mean=-0.0352
+
+yearly 2024-26 (+2021-23 reference): both vs rest tail, gap arithmetic
+(expected_both_tail = both_n * rest_share_same_period; deficit = expected - actual; descriptive arithmetic, no test)
+2021-23(ref): both n=190 tail=7 share=3.68% | rest n=1196 tail=33 share=2.76% | all n=1386 tail=40 share=2.89% | diff_both-rest=+0.93pp ratio=1.335 | both_share_of_eps=13.7% both_share_of_tails=17.5% | expected_both_tail_at_rest_share=5.24 deficit=-1.76
+2024: both n=98 tail=2 share=2.04% | rest n=664 tail=28 share=4.22% | all n=762 tail=30 share=3.94% | diff_both-rest=-2.18pp ratio=0.484 | both_share_of_eps=12.9% both_share_of_tails=6.7% | expected_both_tail_at_rest_share=4.13 deficit=+2.13
+2025: both n=104 tail=0 share=0.00% | rest n=534 tail=19 share=3.56% | all n=638 tail=19 share=2.98% | diff_both-rest=-3.56pp ratio=0.000 | both_share_of_eps=16.3% both_share_of_tails=0.0% | expected_both_tail_at_rest_share=3.70 deficit=+3.70
+2026: both n=143 tail=1 share=0.70% | rest n=444 tail=8 share=1.80% | all n=587 tail=9 share=1.53% | diff_both-rest=-1.10pp ratio=0.388 | both_share_of_eps=24.4% both_share_of_tails=11.1% | expected_both_tail_at_rest_share=2.58 deficit=+1.58
+2024-26: both n=345 tail=3 share=0.87% | rest n=1642 tail=55 share=3.35% | all n=1987 tail=58 share=2.92% | diff_both-rest=-2.48pp ratio=0.260 | both_share_of_eps=17.4% both_share_of_tails=5.2% | expected_both_tail_at_rest_share=11.56 deficit=+8.56
+
+deficit decomposition 2024-26 (sum of yearly deficits=7.41; note pooled 2024-26 deficit=8.56 differs by weighting):
+  2024 deficit=+2.13 contribution=28.8% of yearly-sum deficit
+  2025 deficit=+3.70 contribution=49.9% of yearly-sum deficit
+  2026 deficit=+1.58 contribution=21.3% of yearly-sum deficit
+
+years both_share < rest_share within 2024-26:
+  2024 both 2.04% vs rest 4.22% below=True
+  2025 both 0.00% vs rest 3.56% below=True
+  2026 both 0.70% vs rest 1.80% below=True
+  count_below=3/3
+
+leave-one-year-out of 2024-26 (does gap survive removing any single year?):
+  excl 2024: both n=247 tail=1 share=0.40% | rest n=978 tail=27 share=2.76% | diff=-2.36pp ratio=0.147 expected=6.82 deficit=+5.82
+  excl 2025: both n=241 tail=3 share=1.24% | rest n=1108 tail=36 share=3.25% | diff=-2.00pp ratio=0.383 expected=7.83 deficit=+4.83
+  excl 2026: both n=202 tail=2 share=0.99% | rest n=1198 tail=47 share=3.92% | diff=-2.93pp ratio=0.252 expected=7.92 deficit=+5.92
+
+each single year alone vs other two pooled already shown; cumulative 2024, 2024-25, 2024-26:
+  2024: both 2/98=2.04% rest 28/664=4.22% diff=-2.18pp
+  2024-25: both 2/202=0.99% rest 47/1198=3.92% diff=-2.93pp
+  2024-26: both 3/345=0.87% rest 55/1642=3.35% diff=-2.48pp
+
+per-year fwd10 median/mean/p90 (context, descriptive):
+  2024 both n=98 med=-0.1304 mean=-0.0894 p90=+0.1623 max=+0.9114
+  2024 rest n=664 med=-0.0587 mean=-0.0137 p90=+0.2528 max=+1.4545
+  2025 both n=104 med=-0.0391 mean=-0.0245 p90=+0.2043 max=+0.4259
+  2025 rest n=534 med=-0.0696 mean=-0.0215 p90=+0.3008 max=+1.4311
+  2026 both n=143 med=-0.0862 mean=-0.0505 p90=+0.2020 max=+0.5065
+  2026 rest n=444 med=-0.0644 mean=-0.0268 p90=+0.2618 max=+1.0066
+CHECK anchor_chase_10717_3445 PASS
+CHECK eligible_anchor_4174577 PASS
+CHECK kept_3410_anchor2038 PASS
+CHECK both542_rest2868_anchor2043 PASS
+CHECK tail_anchor2048_both10_rest88 PASS
+CHECK late_anchor2048_both3of345_rest55of1642 PASS
+CHECK yearly_late_sums_to_late PASS
+CHECK fwd_finite_all PASS
+CHECK thresholds_anchor2043 PASS
+CHECKS all_pass=True n=9
+
+trials=0 (no search/model/rule/threshold scan; fixed frozen definitions from 2043/2048, descriptive yearly decomposition only, no pass claim per 292)
+limits: turn % assumed from 2007 unverified; price adjustment unverified; fwd10 close-to-close hypothetical, sealed limit-up/suspension fill not simulated unverified; C[t+10] NaN excluded in eligibility (bias unverified); episodes overlap not independent; 2026 incomplete year (signals to 2026-11-24); both_hot yearly tail counts are 0-few, shares noisy; expected/deficit is arithmetic at rest share, not a statistical test
