@@ -1,0 +1,16 @@
+CASE on_time_independent_pass: status=ENABLE_CRITERION_ONLY reason=declaration_on_time_independent_identity_passed expected=ENABLE_CRITERION_ONLY PASS
+CASE declaration_equals_reverify_time: status=ENABLE_CRITERION_ONLY reason=declaration_on_time_independent_identity_passed expected=ENABLE_CRITERION_ONLY PASS
+CASE late_declaration_1s: status=NO_GO+STOP reason=late_declaration_no_retroactive_recognition expected=NO_GO+STOP PASS
+CASE late_declaration_despite_pass_and_independent: status=NO_GO+STOP reason=late_declaration_no_retroactive_recognition expected=NO_GO+STOP PASS
+CASE missing_declaration: status=NO_GO+STOP reason=missing_or_unparseable_time_fail_closed expected=NO_GO+STOP PASS
+CASE missing_reverify_time: status=NO_GO+STOP reason=missing_or_unparseable_time_fail_closed expected=NO_GO+STOP PASS
+CASE unparseable_declaration_time: status=NO_GO+STOP reason=missing_or_unparseable_time_fail_closed expected=NO_GO+STOP PASS
+CASE reverifier_equals_registrar: status=NO_GO+STOP reason=reverifier_equals_registrar_conflict expected=NO_GO+STOP PASS
+CASE reverifier_equals_freezer: status=NO_GO+STOP reason=reverifier_equals_freezer_conflict expected=NO_GO+STOP PASS
+CASE identity_reverification_fails: status=NO_GO+STOP reason=identity_reverification_not_passed expected=NO_GO+STOP PASS
+CASE identity_reverification_unknown: status=NO_GO+STOP reason=identity_reverification_not_passed expected=NO_GO+STOP PASS
+CASE missing_reverifier: status=NO_GO+STOP reason=missing_identity_field_fail_closed expected=NO_GO+STOP PASS
+CASE late_then_new_round: round1=NO_GO+STOP(late_declaration_no_retroactive_recognition) round2=ENABLE_CRITERION_ONLY(declaration_on_time_independent_identity_passed) expected=round1 NO_GO+STOP/round2 ENABLE_CRITERION_ONLY PASS
+CHECKS 13/13 PASS
+FORMAL_PASS_CANDIDATES 0
+SYNTHETIC only; criterion only; no orders; no real money
