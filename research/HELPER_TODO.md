@@ -2290,11 +2290,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1764. DAILY_2026-12-13增量1755-1759校验。交付 research/helper/1764_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 17:03 增量1755-1759校验5/5(checks21 fails0),新增过线宣称0,DAILY未并入记缺口,非22:00终版(1764_task)。
 
 ### GV节（自续写 2026-12-13 17:03，1760 gap盖不住resid/1761第二紧off60占67%/1762恰2条件/1763非直接22格，续写1765–1769；不扫阈值、不挑月份）
-1765. N2 resid逐种子构成：1760负8笔resid逐种子/两格本金构成，只描述。交付 research/helper/1765_task/（report.md+run.py+output.txt，按P2固定表）
-1766. s2分组余量构成：1761 off60组与amt组s2逐日余量构成，只描述。交付 research/helper/1766_task/（report.md+run.py+output.txt，按P2固定表）
-1767. 恰2条件三组构成：1762 BC/AB/AC三组逐日/成员构成，只描述。交付 research/helper/1767_task/（report.md+run.py+output.txt，按P2固定表）
-1768. 非直接22格逐格构成：1763 N01–N22逐共同点/逐九项构成，只记录待12-14前冻结。交付 research/helper/1768_task/（report.md+run.py+output.txt，按P2固定表）
-1769. DAILY_2026-12-13增量1760-1764校验。交付 research/helper/1769_task/（report.md+run.py+output.txt，按P2固定表）
+1765. N2 resid逐种子构成：1760负8笔resid逐种子/两格本金构成，只描述。交付 research/helper/1765_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 17:13 resid三分解1万合计-0.025406(稀释25.29%/滑点25.81%/卖费48.90%,最低佣金8/8绑定),10万-0.018521(稀释3.87%),两格差稀释改善占82.90%,只描述不报过线(1765_task)。
+1766. s2分组余量构成：1761 off60组与amt组s2逐日余量构成，只描述。交付 research/helper/1766_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 17:13 off60组8日s2合计+1.2105占67.23%(2025三日占组内48.59%),amt组5日+0.5901占32.77%(7月串2占66.99%),只描述不报过线(1766_task)。
+1767. 恰2条件三组构成：1762 BC/AB/AC三组逐日/成员构成，只描述。交付 research/helper/1767_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 17:13 恰2成员BC1049/225唯一94全勤留存中位91.22%>AB379/98>AC170/67,388唯一仅2只跨组,补齐ABC恒0,只描述不报过线(1767_task)。
+1768. 非直接22格逐格构成：1763 N01–N22逐共同点/逐九项构成，只记录待12-14前冻结。交付 research/helper/1768_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 17:13 N01-N22逐格构成逐共同点4/0/0/9/9逐九项2/2/2/2/3/3/3/3/2双向22,○4/◐2/—16,只记录待12-14前冻结,checks45/45(1768_task)。
+1769. DAILY_2026-12-13增量1760-1764校验。交付 research/helper/1769_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 17:13 增量1760-1764校验5/5(checks21 fails0),新增过线宣称0,DAILY未并入记缺口,非22:00终版(1769_task)。
 
 
 ## Hark 追加 W6（2026-12-13 17:10）
