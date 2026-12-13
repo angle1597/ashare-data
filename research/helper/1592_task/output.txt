@@ -1,0 +1,75 @@
+PANEL T=727 N=3282 2023-12-12..2026-12-11 rows=2313238
+FUNNEL pre=6416 signals=137 signal_days=100 f0=2 marked=4 (1587/1582 target 6416/137/100/2/4)
+POOL_DIST {1: 74, 2: 36, 3: 15, 4: 12} pool1=74
+EXEC trades_per_seed=[83] fin_med=1.2270 fin_p10=0.9292 fin_p90=1.4568 (target 83, 1.2270/0.9292/1.4568)
+EXEC_DIST exec0=25 exec30=61 partial=51 (1587 target 25/61/51)
+MARKED_EXEC #33sh603072=16/30(pool2,H) #38sz001382=12/30(pool2,H) #88sz001399=0/30(pool1,H) #99sz001232=30/30(pool1,HSP)
+CELLS ALL137 signals=137 cells=4110 SELECTED=2490(60.6%) POOL_LOSE=840(20.4%) EXIT_DAY_BLOCK=763(18.6%) OCCUPIED_OPEN=17(0.4%)
+CELLS EXEC0 signals=25 cells=750 SELECTED=0(0.0%) POOL_LOSE=0(0.0%) EXIT_DAY_BLOCK=733(97.7%) OCCUPIED_OPEN=17(2.3%)
+CELLS PARTIAL signals=51 cells=1530 SELECTED=660(43.1%) POOL_LOSE=840(54.9%) EXIT_DAY_BLOCK=30(2.0%) OCCUPIED_OPEN=0(0.0%)
+CELLS EXEC30 signals=61 cells=1830 SELECTED=1830(100.0%) POOL_LOSE=0(0.0%) EXIT_DAY_BLOCK=0(0.0%) OCCUPIED_OPEN=0(0.0%)
+CELLS EXEC0_POOL1 signals=11 cells=330 SELECTED=0(0.0%) POOL_LOSE=0(0.0%) EXIT_DAY_BLOCK=313(94.8%) OCCUPIED_OPEN=17(5.2%)
+CELLS EXEC0_POOLGT1 signals=14 cells=420 SELECTED=0(0.0%) POOL_LOSE=0(0.0%) EXIT_DAY_BLOCK=420(100.0%) OCCUPIED_OPEN=0(0.0%)
+EXEC0_CLASS {'PURE_OCCUPANCY': 25}
+EXEC0_BY_POOL {1: 11, 2: 4, 3: 6, 4: 4} ALL_BY_POOL {1: 74, 2: 36, 3: 15, 4: 12}
+EXEC0_BY_YEAR {'2024': 1, '2025': 6, '2026': 18} ALL_BY_YEAR {'2024': 20, '2025': 26, '2026': 91}
+EXEC0_F0 1 EXEC0_MARKED [88]
+
+OCC_SOURCE EXEC0 blocked_cells=750 distinct_blocked_signals=25 distinct_occupants=21
+  by_code {'EXIT_DAY_BLOCK': 733, 'OCCUPIED_OPEN': 17}
+  entry_lag_days {1: 750}
+  exit_offset_days {-1: 17, 0: 733} (0=exit same day, <0=exit after)
+  occ_hold {1: 733, 2: 17}
+  occ_pool {1: 540, 2: 90, 3: 120}
+  occ_f0_cells 0 occ_marked_cells 0
+  top_occupants: #117sz002105(entry2026-11-04,hold1)=90cells/3sig #128sh603725(entry2026-11-25,hold1)=90cells/3sig #43sz002246(entry2025-09-23,hold1)=60cells/2sig #89sz002189(entry2026-07-27,hold1)=60cells/2sig #57sz000830(entry2026-04-08,hold1)=56cells/4sig #58sz002274(entry2026-04-08,hold1)=40cells/4sig #11sz001231(entry2024-08-05,hold1)=30cells/1sig #22sz001236(entry2025-01-16,hold1)=30cells/1sig #28sz002631(entry2025-03-05,hold1)=30cells/1sig #30sz002253(entry2025-03-10,hold1)=30cells/1sig #79sh601069(entry2026-07-06,hold1)=30cells/1sig #100sh603232(entry2026-08-13,hold1)=30cells/1sig
+  blocked_entry_days=16
+
+OCC_SOURCE ALL137 blocked_cells=780 distinct_blocked_signals=27 distinct_occupants=22
+  by_code {'EXIT_DAY_BLOCK': 763, 'OCCUPIED_OPEN': 17}
+  entry_lag_days {1: 763, 2: 17}
+  exit_offset_days {-1: 17, 0: 763} (0=exit same day, <0=exit after)
+  occ_hold {1: 746, 2: 34}
+  occ_pool {1: 553, 2: 107, 3: 120}
+  occ_f0_cells 0 occ_marked_cells 0
+  top_occupants: #117sz002105(entry2026-11-04,hold1)=90cells/3sig #128sh603725(entry2026-11-25,hold1)=90cells/3sig #43sz002246(entry2025-09-23,hold1)=60cells/2sig #89sz002189(entry2026-07-27,hold1)=60cells/2sig #57sz000830(entry2026-04-08,hold1)=56cells/4sig #58sz002274(entry2026-04-08,hold1)=40cells/4sig #102sh600367(entry2026-08-19,hold2)=34cells/2sig #11sz001231(entry2024-08-05,hold1)=30cells/1sig #22sz001236(entry2025-01-16,hold1)=30cells/1sig #28sz002631(entry2025-03-05,hold1)=30cells/1sig #30sz002253(entry2025-03-10,hold1)=30cells/1sig #79sh601069(entry2026-07-06,hold1)=30cells/1sig
+  blocked_entry_days=18
+
+EXEC0_TABLE idx sym entry pool f net hold reason | SEL POOL_LOSE EXIT_DAY OCC_OPEN | occupants(idx:sym x seeds) | class
+  #12 sz000702 2024-08-06 pool=1 f=0.9933 net=-0.05997 hold=1 - | 0 0 30 0 | #11sz001231x30(en2024-08-05,x2024-08-06,h1) | PURE_OCCUPANCY
+  #23 sz002799 2025-01-17 pool=1 f=0.9306 net=0.06119 hold=1 - | 0 0 30 0 | #22sz001236x30(en2025-01-16,x2025-01-17,h1) | PURE_OCCUPANCY
+  #26 sh605086 2025-01-21 pool=1 f=0.9120 net=-0.03033 hold=1 - | 0 0 30 0 | #25sh605588x17(en2025-01-20,x2025-01-21,h1) #24sh600657x13(en2025-01-20,x2025-01-21,h1) | PURE_OCCUPANCY
+  #29 sh600318 2025-03-06 pool=1 f=0.9262 net=-0.00738 hold=1 - | 0 0 30 0 | #28sz002631x30(en2025-03-05,x2025-03-06,h1) | PURE_OCCUPANCY
+  #31 sz002622 2025-03-11 pool=1 f=0.9920 net=0.00790 hold=1 - | 0 0 30 0 | #30sz002253x30(en2025-03-10,x2025-03-11,h1) | PURE_OCCUPANCY
+  #44 sh600735 2025-09-24 pool=2 f=0.9584 net=-0.04507 hold=1 - | 0 0 30 0 | #43sz002246x30(en2025-09-23,x2025-09-24,h1) | PURE_OCCUPANCY
+  #45 sh600798 2025-09-24 pool=2 f=0.9844 net=-0.03537 hold=1 - | 0 0 30 0 | #43sz002246x30(en2025-09-23,x2025-09-24,h1) | PURE_OCCUPANCY
+  #59 sh600531 2026-04-09 pool=4 f=0.9464 net=-0.00278 hold=1 - | 0 0 30 0 | #57sz000830x14(en2026-04-08,x2026-04-09,h1) #58sz002274x10(en2026-04-08,x2026-04-09,h1) #56sh600623x6(en2026-04-08,x2026-04-09,h1) | PURE_OCCUPANCY
+  #60 sz002155 2026-04-09 pool=4 f=0.9264 net=-0.01795 hold=1 - | 0 0 30 0 | #57sz000830x14(en2026-04-08,x2026-04-09,h1) #58sz002274x10(en2026-04-08,x2026-04-09,h1) #56sh600623x6(en2026-04-08,x2026-04-09,h1) | PURE_OCCUPANCY
+  #61 sz002716 2026-04-09 pool=4 f=0.9648 net=-0.01661 hold=1 - | 0 0 30 0 | #57sz000830x14(en2026-04-08,x2026-04-09,h1) #58sz002274x10(en2026-04-08,x2026-04-09,h1) #56sh600623x6(en2026-04-08,x2026-04-09,h1) | PURE_OCCUPANCY
+  #62 sz002928 2026-04-09 pool=4 f=0.9948 net=0.02636 hold=1 - | 0 0 30 0 | #57sz000830x14(en2026-04-08,x2026-04-09,h1) #58sz002274x10(en2026-04-08,x2026-04-09,h1) #56sh600623x6(en2026-04-08,x2026-04-09,h1) | PURE_OCCUPANCY
+  #80 sh603118 2026-07-07 pool=1 f=0.9051 net=0.11178 hold=1 - | 0 0 30 0 | #79sh601069x30(en2026-07-06,x2026-07-07,h1) | PURE_OCCUPANCY
+  #88 sz001399 2026-07-22 pool=1 f=0.8043 net=-0.04305 hold=1 H | 0 0 30 0 | #87sh603533x18(en2026-07-21,x2026-07-22,h1) #86sh600969x12(en2026-07-21,x2026-07-22,h1) | PURE_OCCUPANCY
+  #90 sz002080 2026-07-28 pool=2 f=1.0000 net=-0.13260 hold=1 - | 0 0 30 0 | #89sz002189x30(en2026-07-27,x2026-07-28,h1) | PURE_OCCUPANCY
+  #91 sz002636 2026-07-28 pool=2 f=0.6177 net=-0.12172 hold=1 - | 0 0 30 0 | #89sz002189x30(en2026-07-27,x2026-07-28,h1) | PURE_OCCUPANCY
+  #101 sh600578 2026-08-14 pool=1 f=0.9585 net=-0.07855 hold=1 - | 0 0 30 0 | #100sh603232x30(en2026-08-13,x2026-08-14,h1) | PURE_OCCUPANCY
+  #104 sz001338 2026-08-20 pool=1 f=0.9340 net=-0.05639 hold=1 - | 0 0 13 17 | #102sh600367x17(en2026-08-19,x2026-08-21,h2) #103sz001366x13(en2026-08-19,x2026-08-20,h1) | PURE_OCCUPANCY
+  #108 sz002047 2026-08-27 pool=1 f=0.9800 net=-0.00500 hold=1 - | 0 0 30 0 | #107sh600470x30(en2026-08-26,x2026-08-27,h1) | PURE_OCCUPANCY
+  #118 sh603186 2026-11-05 pool=3 f=0.0000 net=0.00355 hold=1 - | 0 0 30 0 | #117sz002105x30(en2026-11-04,x2026-11-05,h1) | PURE_OCCUPANCY
+  #119 sz000636 2026-11-05 pool=3 f=0.9540 net=-0.01475 hold=1 - | 0 0 30 0 | #117sz002105x30(en2026-11-04,x2026-11-05,h1) | PURE_OCCUPANCY
+  #120 sz002436 2026-11-05 pool=3 f=0.8100 net=-0.05500 hold=1 - | 0 0 30 0 | #117sz002105x30(en2026-11-04,x2026-11-05,h1) | PURE_OCCUPANCY
+  #124 sh603078 2026-11-20 pool=1 f=0.7815 net=-0.02343 hold=1 - | 0 0 30 0 | #123sz002463x30(en2026-11-19,x2026-11-20,h1) | PURE_OCCUPANCY
+  #129 sh600088 2026-11-26 pool=3 f=0.9808 net=-0.00500 hold=1 - | 0 0 30 0 | #128sh603725x30(en2026-11-25,x2026-11-26,h1) | PURE_OCCUPANCY
+  #130 sh603122 2026-11-26 pool=3 f=0.9720 net=0.00529 hold=1 - | 0 0 30 0 | #128sh603725x30(en2026-11-25,x2026-11-26,h1) | PURE_OCCUPANCY
+  #131 sz002275 2026-11-26 pool=3 f=0.9380 net=0.02933 hold=1 - | 0 0 30 0 | #128sh603725x30(en2026-11-25,x2026-11-26,h1) | PURE_OCCUPANCY
+
+PARTIAL_BLOCKED (partial signals with any occupancy-blocked cells):
+  #105 sh600683 2026-08-21 pool=1 sel=13 pool_lose=0 exit_day=17 occ_open=0 occupants={102: 17}
+  #106 sh603095 2026-08-24 pool=1 sel=17 pool_lose=0 exit_day=13 occ_open=0 occupants={105: 13}
+LEDGER EXEC0 n=25 event_net_mean=-0.02022 median=-0.01661 f_mean=0.8866 f_net_sum=-0.43963 (ex-post descriptive only)
+LEDGER PARTIAL n=51 event_net_mean=0.00351 median=-0.00191 f_mean=0.9045 f_net_sum=0.27685 (ex-post descriptive only)
+LEDGER EXEC30 n=61 event_net_mean=0.00131 median=-0.00269 f_mean=0.9163 f_net_sum=0.22355 (ex-post descriptive only)
+LEDGER ALL n=137 event_net_mean=-0.00180 median=-0.00572 f_mean=0.9065 f_net_sum=0.06077 (ex-post descriptive only)
+EXEC0_ENTRY_DAYS 16 signals_per_day_dist {1: 11, 2: 2, 3: 2, 4: 1}
+VERIFY_88 {'EXIT_DAY_BLOCK': 30} occupants={87: 18, 86: 12} (1587: EXIT_DAY 30, #87x18 #86x12)
+TRIALS: 0 new strategy params; full-sample censor attribution only. Audit only, no adjudication, no rule change (incl. same-day re-entry), disposition PENDING_PREREG.
+UNVERIFIED: exact limit price source, adjustment caliber, auction fill/slippage, 2021-23, benchmark diff-t (cited 1557/1567), forcing-chain counterfactuals not simulated; occupant net/f ex-post not causal.
