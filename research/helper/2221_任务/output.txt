@@ -1,0 +1,21 @@
+ACTION F1 证据位=原文已替换(2186/2183替换后sha+diff+时点+复核) 采集人=未核实/待指派 命令=python3 ~/workspace/custom-connectors/custom.github-pat/bin/gh_pat.py get-file angle1597 ashare-data research/helper/2186_任务/report.md ; 同式 get-file research/helper/2183_任务/report.md (已核实:2026-12-14 status200, sha 0338bb5f6cbf5d7627a04589c6ff98e9c7c89e0d / 7b25807ce84fad38aa8af4ebeff9252eec8f8c71, 仍为替换前sha); diff生成无已核实命令 落点=research/helper/2221_任务/evidence_F1.md(待采集时新建,本项未创建) 时刻=替换推送完成当日、验收开始前;具体钟点未核实/待指派时定 可执行=False
+ACTION F2 证据位=X02替换后sha(前后sha对+验收所对sha+时点+复拉核对) 采集人=未核实/待指派 命令=同F1两条PAT get-file复拉2186/2183 report.md取现行sha与验收记录所对sha比对(已核实类);验收记录本身的产生无已核实命令 落点=research/helper/2221_任务/evidence_F2.md(待采集时新建,本项未创建) 时刻=F1采集后、验收结论落记前同日;具体钟点未核实/待指派时定 可执行=False
+ACTION F3 证据位=X03同批替换(同批commit/batch+文件清单含2186与2183+两时点) 采集人=未核实/待指派 命令=无已核实命令(PAT helper已核实子命令中无查commit/batch清单者,不编命令;待指派时补已核实方式) 落点=research/helper/2221_任务/evidence_F3.md(待采集时新建,本项未创建) 时刻=替换推送完成当日;具体钟点未核实/待指派时定 可执行=False
+ACTION F4 证据位=U01执行卡落点(卡路径/编号+行段定位+摘录或hash+落记时点) 采集人=未核实/待指派 命令=无已核实命令(执行卡路径未核实,路径确认前不预写命令;确认后才可用PAT get-file类复核) 落点=research/helper/2221_任务/evidence_F4.md(待采集时新建,本项未创建) 时刻=首日采集当日、采纳宣称前;具体钟点未核实/待指派时定 可执行=False
+ACTION F5 证据位=V02验收人(姓名/标识+≠作者声明+时点+28项结论落记绑替换后sha) 采集人=未核实/待指派(且须≠修订稿作者,2215判据;人选未定) 命令=无已核实命令(验收人未定,验收/落记方式无已核实命令,不编) 落点=research/helper/2221_任务/evidence_F5.md(待采集时新建,本项未创建) 时刻=F1-F4证据齐后同日验收;具体钟点未核实/待指派时定 可执行=False
+CURRENT verdict=NOT_ADOPTED_DOWNGRADE missing=['F1', 'F2', 'F3', 'F4', 'F5']
+HYPOTHETICAL_ALL_READY verdict=READY_TO_COLLECT_NOT_ADOPTED missing=[]
+SINGLE_FLIP all_downgrade=True [True, True, True, True, True]
+CHECK C01_五位齐全F1-F5 PASS
+CHECK C02_每位四栏非空 PASS
+CHECK C03_采集人全未核实待指派不编人名 PASS
+CHECK C04_命令只PAT_getfile或明示无 PASS
+CHECK C05_F3F4F5明示无已核实命令 PASS
+CHECK C06_落点均2221目录待建未创建 PASS
+CHECK C07_时刻均相对触发加钟点未核实 PASS
+CHECK C08_当前五位全不可执行维持降级 PASS
+CHECK C09_任一位无动作翻转降级 PASS
+CHECK C10_假设全齐只可采集不等于采纳 PASS
+CHECK C11_F5保留≠作者约束 PASS
+CHECK C12_正式过线0不下单 PASS
+SUMMARY checks=12 pass=12 fail=0 trials=0 正式过线=0
