@@ -1,0 +1,74 @@
+== 2205 首日记录模板改版稿字段表 ==
+record_date                  date YYYY-MM-DD                                      必填=True 首日记录日期, 明示0只属当日不沿用(2197)
+go_code                      enum四值:GO_PAPER_MAIN/GO_RECORD_ONLY/GO_RECORD_ATTEMPTS_ONLY/GO_PAPER_EMPTY_RECORD 必填=True 2201须改项; 简称ATTEMPTS_ONLY/EMPTY_RECORD不作合法值, 防歧义
+gap_flag                     bool明示位 true/false                                   必填=True 2201须改项; 缺位/None/字符串/1一律拒, 不得由空缺推断无GAP
+issued                       int>=0                                               必填=True 分母三元组(2201已核实口径)
+attempts                     int>=0                                               必填=True 分母三元组
+filled_verified              int>=0明示值                                            必填=True 明示0可记入分母; None/"0"/bool不可记(2192/2197)
+classification_explicit      bool明示位                                              必填=True 2185三前置(2201已核实字段, 保留)
+main_counted_explicit        bool明示位                                              必填=True 2185三前置(保留)
+reconciliation_pass          bool明示位                                              必填=True 2185三前置(保留)
+scenario_id                  enum A/B/C/D/E                                       必填=True 2198五情形/2203回填行标识
+dry_run_terminal             str(预置)                                              必填=True 2203干跑终态预置, 不得冒充实测
+measured_time                time或待填                                              必填=True 2203回填列:时刻
+measured_announcement        str或待填                                               必填=True 2203回填列:宣告
+measured_terminal            str或待填                                               必填=True 2203回填列:终态
+measured_denom               (issued,attempts,filled_verified)或待填                 必填=True 2203回填列:分母
+consistent_with_dry_run      Y/N或待填                                               必填=True 2203: 任一不一致即停汇总复核, 复核清零前不入S9
+
+== 四码落点 (2197规则 -> 改版稿字段) ==
+GO_PAPER_MAIN              gap_flag=False denom=(1,1,1) errs=[]
+GO_RECORD_ONLY             gap_flag=True denom=(1,1,0) errs=[]
+GO_RECORD_ATTEMPTS_ONLY    gap_flag=False denom=(1,2,0) errs=[]
+GO_PAPER_EMPTY_RECORD      gap_flag=False denom=(0,0,0) errs=[]
+回填行 A全顺              干跑终态=GO_PAPER_MAIN 实测列=待填(不预填)
+回填行 B首FAIL回退成功       干跑终态=GO_PAPER_MAIN 实测列=待填(不预填)
+回填行 C二次FAIL          干跑终态=NO_GO_REFUSE_DENOM 实测列=待填(不预填)
+回填行 D污染              干跑终态=GO_RECORD_ONLY 实测列=待填(不预填)
+回填行 E同刻              干跑终态=NO_GO_REFUSE_DENOM 实测列=待填(不预填)
+
+全组合枚举24组: 可达码=['GO_PAPER_EMPTY_RECORD', 'GO_PAPER_MAIN', 'GO_RECORD_ATTEMPTS_ONLY', 'GO_RECORD_ONLY'] 未定义组合=7组[(False, 1, 0, 0), (True, 0, 0, 1), (True, 0, 1, 1), (True, 0, 2, 1), (True, 1, 0, 1), (True, 1, 1, 1), (True, 1, 2, 1)]
+
+== 负测试 (须全拒) ==
+fv=0冒充GO_PAPER_MAIN                errs=['go_code与落码规则不符: 填GO_PAPER_MAIN 应GO_RECORD_ATTEMPTS_ONLY']
+gap_flag缺位None                     errs=['gap_flag非bool明示位:None']
+gap_flag字符串'true'                  errs=["gap_flag非bool明示位:'true'"]
+gap_flag整数1                        errs=['gap_flag非bool明示位:1']
+go_code简称ATTEMPTS_ONLY             errs=["go_code非四值枚举:'ATTEMPTS_ONLY'"]
+go_code简称EMPTY_RECORD              errs=["go_code非四值枚举:'EMPTY_RECORD'"]
+go_code表外值                         errs=["go_code非四值枚举:'GO'"]
+filled_verified=None(2192不可记)      errs=['filled_verified非int>=0明示值:None']
+filled_verified='0'字符串             errs=["filled_verified非int>=0明示值:'0'"]
+filled_verified=True bool          errs=['filled_verified非int>=0明示值:True']
+GAP+0误填ATTEMPTS_ONLY               errs=['go_code与落码规则不符: 填GO_RECORD_ATTEMPTS_ONLY 应GO_RECORD_ONLY']
+空账误填RECORD_ONLY                    errs=['go_code与落码规则不符: 填GO_RECORD_ONLY 应GO_PAPER_EMPTY_RECORD']
+缺回填列measured_denom                 errs=['缺字段:measured_denom']
+scenario_id表外F                     errs=["scenario_id非A-E:'F'"]
+
+checks 25/25
+[PASS] 落点:GO_PAPER_MAIN 
+[PASS] 落点:GO_RECORD_ONLY 
+[PASS] 落点:GO_RECORD_ATTEMPTS_ONLY 
+[PASS] 落点:GO_PAPER_EMPTY_RECORD 
+[PASS] 四码枚举恰四值且互异 
+[PASS] go_code/gap_flag两须改字段入表 
+[PASS] 五情形回填列齐全(2203七列) scenario_id,dry_run_terminal,measured_time,measured_announcement,measured_terminal,measured_denom,consistent_with_dry_run
+[PASS] 五情形A-E干跑终态预置齐全 
+[PASS] 四码逐一可达 
+[PASS] 未定义组合fail-closed显式拒(不硬凑) 
+[PASS] fv=0永不落GO_PAPER_MAIN 
+[PASS] 负测试拒:fv=0冒充GO_PAPER_MAIN 
+[PASS] 负测试拒:gap_flag缺位None 
+[PASS] 负测试拒:gap_flag字符串'true' 
+[PASS] 负测试拒:gap_flag整数1 
+[PASS] 负测试拒:go_code简称ATTEMPTS_ONLY 
+[PASS] 负测试拒:go_code简称EMPTY_RECORD 
+[PASS] 负测试拒:go_code表外值 
+[PASS] 负测试拒:filled_verified=None(2192不可记) 
+[PASS] 负测试拒:filled_verified='0'字符串 
+[PASS] 负测试拒:filled_verified=True bool 
+[PASS] 负测试拒:GAP+0误填ATTEMPTS_ONLY 
+[PASS] 负测试拒:空账误填RECORD_ONLY 
+[PASS] 负测试拒:缺回填列measured_denom 
+[PASS] 负测试拒:scenario_id表外F 
+结论: 改版稿四码逐一有落点、gap_flag明示位与五情形回填列齐全, 文本层可采纳; 原模板未核实未替换、生产未采纳前维持fail-closed, 只改版稿不下单, 正式过线0。
