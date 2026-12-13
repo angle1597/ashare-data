@@ -1,0 +1,44 @@
+FREEZE1432 signal_day=2026-12-11 fill_day=2026-12-14 eps_n=1 maskA_n=4 W4_n=20 rows=25 freeze_only=1 count=0 real_1214_filled=0
+BOOKS1432 eps=['sz001234'] epsTTM_PIT_sz001234=0.4494(from1422) maskA=['sh603378', 'sz001234', 'sz002743', 'sz002816'] W4_n=20
+STEP1432 S0 identity_freeze book=eps+maskA+W4 fields=book,symbol,row_id deps=- note=开盘前；25行名单冻结，增删即停
+STEP1432 S1 source_readiness book=all fields=auction_ready,daily_ready,isST_ready,src_ts deps=S0 note=开盘前/09:25前；源未就绪先登记，不填值
+STEP1432 S2 w4_auction_raw book=W4 fields=prev_close_1211,auction_price,open_price deps=S1 note=09:25竞价后；时效最先，只填原始值
+STEP1432 S3 w4_derived book=W4 fields=open_ratio,in_band,disposition deps=S2 note=原始齐且源就绪才派生；落带口径用既有W4规则，本项不改
+STEP1432 S4 maskA_close_raw book=maskA fields=traded_1214,close_1214,isST_1214,sealed_LU_1214 deps=S1 note=收盘后；研究池登记，无入场价字段
+STEP1432 S5 eps_entry_raw book=eps fields=traded_1214,close_1214,isST_1214,sealed_LU_1214 deps=S1,S4 note=收盘后；与maskA同名行原始值须一致
+STEP1432 S6 eps_derived book=eps fields=entry_eligible,entry_price_close,disposition deps=S5 note=traded且非封涨停且close齐才填入场价
+STEP1432 S7 cross_book_validate book=eps+maskA+W4 fields=counts,overlaps,leak_check deps=S3,S6 note=三账齐/缺失清单齐后才校验
+STEP1432 S8 snapshot_missing_list book=all fields=snapshot_ts,missing_list,pending_list deps=S7 note=冻结快照；不计数、不算收益、不下单
+DISPOSE1432 case=identity_extra_or_missing fields=book,symbol action=全账halt，先过防混记校验再谈回填 forbid=不得静默增删行
+DISPOSE1432 case=auction_source_not_ready fields=auction_price,open_ratio,in_band,disposition action=全填未核实，status=pending_source forbid=不得用close/盘中价/昨收替代，不得记未落带/无交易
+DISPOSE1432 case=auction_symbol_missing fields=auction_price,open_ratio,in_band action=该行未核实，status=missing_symbol forbid=不得记out_of_band
+DISPOSE1432 case=prev_close_missing fields=open_ratio,in_band action=ratio与in_band=未核实，原始auction价可留 forbid=不得用其他日收盘替代
+DISPOSE1432 case=daily_source_not_ready fields=traded,close,sealed_LU action=eps/maskA相关字段未核实，status=pending_source forbid=不得用open/竞价价替代close
+DISPOSE1432 case=traded_or_sealed_missing fields=entry_eligible,entry_price_close action=eligible=未核实，entry_price留空 forbid=不得默认可入场
+DISPOSE1432 case=close_missing fields=entry_price_close action=entry_price留空，status=pending_close forbid=不得用open替代
+DISPOSE1432 case=isST_placeholder_or_not_ready fields=isST_1214 action=isST=未核实并带占位风险标记 forbid=不得断言非ST（12-09..11占位False先例）
+DISPOSE1432 case=maskA_eps_raw_mismatch fields=sz001234 traded/close/isST/sealed action=S7校验fail，回查原始源 forbid=不得两账各填一值
+DISPOSE1432 case=duplicate_or_overwrite fields=any filled field action=拒绝覆盖，保留首填并登记conflict forbid=不得后填覆盖先填
+DISPOSE1432 case=out_of_order_fill fields=derived/disposition/entry_price action=拒绝该次回填，回到前置步 forbid=不得先派生后补原始
+VALIDATE1432 case=books_real_1211 ok=1 fails=[]
+VALIDATE1432 case=frozen_order ok=1 fails=[] seq=S0,S1,S2,S3,S4,S5,S6,S7,S8
+SIM1432 case=synth_all_ready ok=1 fails=[] filled=81 w4_unverified_fields=0 counted=0
+SIM1432 case=synth_auction_not_ready ok=1 fails=[] filled=81 w4_unverified_fields=60 counted=0
+MUT1432 case=order_S3_before_S2 caught=1 fails=['S3_before_dep_S2']
+MUT1432 case=order_S6_before_S5 caught=1 fails=['S6_before_dep_S5']
+MUT1432 case=order_skip_S1_source caught=1 fails=['S2_before_dep_S1', 'S4_before_dep_S1', 'S5_before_dep_S1']
+MUT1432 case=order_S8_before_S7 caught=1 fails=['S8_before_dep_S7']
+MUT1432 case=auction_not_ready_fake_fill caught=1 fails=['w4_fill_while_auction_not_ready:auction_price=SYNTH_FAKE', 'overwrite_forbidden:W4/sh600127/auction_price']
+MUT1432 case=auction_substitute_close caught=1 fails=['w4_fill_while_auction_not_ready:auction_price=SYNTH_CLOSE', 'w4_substitute_forbidden:auction_price<-close', 'overwrite_forbidden:W4/sh600127/auction_price']
+MUT1432 case=missing_marked_out_of_band caught=1 fails=['missing_marked_as_no_trade', 'overwrite_forbidden:W4/sh600127/disposition']
+MUT1432 case=maskA_name_leaks_eps caught=1 fails=['symbol_not_in_book:eps/sh603378']
+MUT1432 case=w4_name_leaks_eps caught=1 fails=['symbol_not_in_book:eps/sh600127']
+MUT1432 case=maskA_entry_price caught=1 fails=['maskA_entry_price_leak', 'entry_price_before_traded_1214', 'entry_price_before_sealed_LU_1214', 'entry_price_before_close_1214']
+MUT1432 case=overwrite_close caught=1 fails=['overwrite_forbidden:eps/sz001234/close_1214']
+MUT1432 case=entry_price_before_raw caught=1 fails=['entry_price_before_traded_1214', 'entry_price_before_sealed_LU_1214', 'entry_price_before_close_1214']
+MUT1432 case=count_before_validate caught=1 fails=['count_before_cross_book_validate', 'counting_forbidden_in_1432_freeze']
+MUT1432 case=books_eps_leak caught=1 fails=["eps_book!=['sz001234'] got=['sh603378', 'sz001234']"]
+MUT1432 case=books_w4_overlap_eps caught=1 fails=["eps_W4_overlap_unregistered=['sz001234']", "maskA_W4_overlap_unregistered=['sz001234']"]
+SUMMARY1432 steps=9 dispositions=11 rows=25 eps=1 maskA=4 W4=20 books_ok=1 order_ok=1 mutations_caught=15/15 freeze_only=1 counted=0
+NOTE1432 freeze only: no real 2026-12-14 values filled, no counting, no passing candidate; auction not ready => W4 fields unverified, never substituted. Paper only.
+DONE1432
