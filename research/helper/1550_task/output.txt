@@ -1,0 +1,73 @@
+COLUMNS ['date', 'symbol', 'open', 'high', 'low', 'close', 'volume', 'isST', 'turnover'] industry_column_present=False
+PANEL T=727 N=3282 days 2023-12-12..2026-12-11 rows=2313238
+SIGNAL window 2024-03-14..2026-12-09 (665 days)
+INPUT industry_csv=/home/hatch/workspace/goals/goal-4/hidden_files/helper-45/sina_industry_members.csv sha256[:16]=fb8187c7913d1d83
+MAPPING rows_all=2986 rows_excl_xingu=2832 xingu_rows=154 sectors=48 dup_ignored=3 csv_codes_not_in_panel=831
+MAPPING panel_mapped=2123/3282 (0.6469) panel_unmapped=1159 (0.3531)
+MAPPING unmapped_reason xingu_only_or_also=27 absent_from_csv_entirely=1132 (xingu excluded by 45/1535 convention; absent = not in 2026-12-11 snapshot)
+MAPPING csv_codes_by_prefix 600:822 601:140 603:117 605:0 000:482 001:17 002:743 003:0
+MAPPING sector_sizes n=48 median=40.5 max=247 (电子信息) min=6
+FUNNEL elig_stockdays_signalwindow=1908060 elig_distinct=3179
+FUNNEL cand_stockdays=4928 unmapped=3101 (0.6293) mapped=1827 (0.3707) [1535 check: 4928 / 3101 / 0.6293]
+DISTINCT cand_stocks=630 unmapped=375 (0.5952) mapped=255 (0.4048)
+DISTINCT cand_rate_among_panel unmapped_stocks_becoming_cand=375/1159 (0.3236) mapped=255/2123 (0.1201)
+REPEAT unmapped cand_days_per_stock median=5.0 mean=8.27 p90=18.0 max=109 share_1day=0.1947 share_ge10days=0.3227
+REPEAT mapped cand_days_per_stock median=4.0 mean=7.16 p90=18.0 max=55 share_1day=0.2471 share_ge10days=0.2667
+TOP10 unmapped cand stocks(code:days): 603709:109 002963:60 002105:57 002830:46 605303:46 603177:40 001211:38 001202:34 001225:29 002942:28
+CONC top10_unmapped_share_of_unmapped_sd=0.1570 top10_mapped_share_of_mapped_sd=0.1872
+YEAR 2024 cand_sd=2653 unmapped_sd=1555 (0.5861) cand_distinct=375 unmapped_distinct=219 (0.5840)
+YEAR 2025 cand_sd=1361 unmapped_sd=896 (0.6583) cand_distinct=272 unmapped_distinct=165 (0.6066)
+YEAR 2026 cand_sd=914 unmapped_sd=650 (0.7112) cand_distinct=205 unmapped_distinct=140 (0.6829)
+BOARD prefix: panel_n panel_unmapped_share cand_distinct cand_unm_distinct cand_unm_share_distinct cand_sd cand_unm_sd cand_unm_share_sd
+BOARD 600 panel=779 panel_unm_share=0.0475 cand_distinct=89 cand_unm_distinct=2 (0.0225) cand_sd=707 unm_sd=8 (0.0113)
+BOARD 601 panel=229 panel_unm_share=0.4236 cand_distinct=7 cand_unm_distinct=3 (0.4286) cand_sd=29 unm_sd=13 (0.4483)
+BOARD 603 panel=623 panel_unm_share=0.8283 cand_distinct=197 cand_unm_distinct=173 (0.8782) cand_sd=1473 unm_sd=1298 (0.8812)
+BOARD 605 panel=113 panel_unm_share=1.0000 cand_distinct=62 cand_unm_distinct=62 (1.0000) cand_sd=522 unm_sd=522 (1.0000)
+BOARD 000 panel=431 panel_unm_share=0.0070 cand_distinct=55 cand_unm_distinct=0 (0.0000) cand_sd=360 unm_sd=0 (0.0000)
+BOARD 001 panel=123 panel_unm_share=0.9756 cand_distinct=49 cand_unm_distinct=49 (1.0000) cand_sd=439 unm_sd=439 (1.0000)
+BOARD 002 panel=942 panel_unm_share=0.2452 cand_distinct=151 cand_unm_distinct=66 (0.4371) cand_sd=1280 unm_sd=703 (0.5492)
+BOARD 003 panel=42 panel_unm_share=1.0000 cand_distinct=20 cand_unm_distinct=20 (1.0000) cand_sd=118 unm_sd=118 (1.0000)
+BOARD SH_6xx panel=1744 panel_unm_share=0.4375 cand_distinct=355 cand_unm_share_distinct=0.6761 cand_sd=2731 unm_share_sd=0.6741
+BOARD SZ_0xx panel=1538 panel_unm_share=0.2575 cand_distinct=275 cand_unm_share_distinct=0.4909 cand_sd=2197 unm_share_sd=0.5735
+PRICE unmapped sd=3101 p10/25/50/75/90=5.07/7.94/11.65/16.71/23.16 bins 3-5:0.0948 5-10:0.2899 10-20:0.4628 20-50:0.1461 50-+:0.0064
+LIQ unmapped turn20_med=1.8534 amt20_med=36344879 amt20_p25/p75=23758077/47946728
+PRICE mapped sd=1827 p10/25/50/75/90=3.50/4.11/5.15/7.75/11.56 bins 3-5:0.4735 5-10:0.3706 10-20:0.1511 20-50:0.0049 50-+:0.0000
+LIQ mapped turn20_med=1.7340 amt20_med=35405560 amt20_p25/p75=25432342/45462489
+ST cand_signalday_isST values={0.0: 4928} missing=0 (0 by eligibility construction)
+LIFE unmapped n=375 everST_share=0.0480 st_day_share_med=0.0000 isst_missing_share_med=0.0041 traded_in_last5_panel_days_share=0.9973 first_panel_day_after_start_share=0.0293 panel_traded_days_med=727
+LIFE mapped n=255 everST_share=0.2157 st_day_share_med=0.0000 isst_missing_share_med=0.0041 traded_in_last5_panel_days_share=0.9843 first_panel_day_after_start_share=0.0000 panel_traded_days_med=727
+LIFE panel_unmapped n=1159 everST_share=0.0518 st_day_share_med=0.0000 isst_missing_share_med=0.0041 traded_in_last5_panel_days_share=0.9871 first_panel_day_after_start_share=0.0785 panel_traded_days_med=727
+LIFE panel_mapped n=2123 everST_share=0.1300 st_day_share_med=0.0000 isst_missing_share_med=0.0041 traded_in_last5_panel_days_share=0.9647 first_panel_day_after_start_share=0.0009 panel_traded_days_med=727
+REASON xingu_excluded cand_distinct=3 cand_sd=11 (0.0035 of unmapped sd) everST=0.0000 still_trading_proxy=1.0000
+REASON absent_from_csv cand_distinct=372 cand_sd=3090 (0.9965 of unmapped sd) everST=0.0484 still_trading_proxy=0.9973
+REPO research/helper/45_sector_rotation/sina_industry_members.csv status=200 chars=62458 lines=2987 head='code,sector_label,sector_name'
+REPO sina_csv codes=2981 local_codes=2981 symdiff=0
+REPO research/helper/452_sw_signal_map/sw_signal_map.csv status=200 chars=19104 lines=232 head='code,n_signals,first_entry,last_entry,sina_mapped,delisted_outDate,records,sw_rows,sw_first,sw_last,sw_code_last,menlei_'
+REPO sw_signal_map stocks=231 overlap_unmapped_cand=32/375 overlap_mapped_cand=21/255 hit_with_sw_rows_gt0=32 hit_with_menlei=32 (452: W4 signal stocks only, SW coverage 204/231, strict PIT 211/247)
+REPO research/helper/457_sw_gap/sw_gap27.csv status=200 chars=2336 lines=28 head='code,category,n_signals,first_entry,sina_mapped,delisted_outDate,records,sw_rows,cause,alt_source_byte_presence'
+REPO research/helper/462_sw_gap20/records_f002v.csv status=200 chars=4119 lines=86 head='code,prev_records457,records_now,F002V,VARYDATE,F003V,F004V'
+REPO research/helper/467_sw_std_substitute/std_summary.csv status=200 chars=458 lines=6 head='standard,rows_gap20,stocks_gap20,f004v_distinct_latest_gap20,varydate_min,varydate_max,consistency_vs_sw_204'
+REPO research/all/bk_members.py status=200 chars=1008 lines=20 head='import json,time,urllib.request,pickle,os'
+REPO research/crawl_draft/board.py status=200 chars=2573 lines=51 head='"""行业/概念/地域板块每日资金流与成交额排行 + 每个板块当日成分股快照（东方财富 push2 行情接口，收盘后跑）。'
+REPO_DIR research/data status=200 entries=18
+REPO_DIR research/data match file research/data/cache_bk_members.pkl size=32192
+REPO_DIR research/helper status=200 entries=1000 (API listing cap; absence beyond cap UNVERIFIED)
+REPO_DIR research/helper match dir research/helper/1044_industry-concentration size=0
+REPO_DIR research/helper match dir research/helper/1120_three-leg-holding-concentration-no-industry-field size=0
+REPO_DIR research/helper match dir research/helper/1209_sector-concentration size=0
+REPO_DIR research/helper match dir research/helper/1281_cold-industry-cap size=0
+REPO_DIR research/helper match dir research/helper/1335_industry-concentration size=0
+REPO_DIR research/helper match dir research/helper/270_industry size=0
+REPO_DIR research/helper match dir research/helper/318_industry size=0
+REPO_DIR research/helper match dir research/helper/346_industry_conc size=0
+REPO_DIR research/helper match dir research/helper/432_industry size=0
+REPO_DIR research/helper match dir research/helper/444_industry_map size=0
+REPO_DIR research/helper match dir research/helper/447_sw_pilot size=0
+REPO_DIR research/helper match dir research/helper/452_sw_signal_map size=0
+REPO_DIR research/helper match dir research/helper/457_sw_gap size=0
+REPO_DIR research/helper match dir research/helper/458_industry_pit_bounds size=0
+REPO_DIR research/helper match dir research/helper/45_sector_rotation size=0
+REPO_DIR research/helper match dir research/helper/462_sw_gap20 size=0
+REPO_DIR research/helper match dir research/helper/467_sw_std_substitute size=0
+JSON {"cand_sd": 4928, "unmapped_sd": 3101, "unmapped_sd_share": 0.6293, "cand_distinct": 630, "unmapped_distinct": 375, "unmapped_distinct_share": 0.5952, "panel_n": 3282, "panel_unmapped": 1159, "unmapped_xingu": 3, "unmapped_absent_csv": 372, "repo": {"research/helper/45_sector_rotation/sina_industry_members.csv": {"status": 200, "lines": 2987, "chars": 62458}, "research/helper/452_sw_signal_map/sw_signal_map.csv": {"status": 200, "lines": 232, "chars": 19104}, "research/helper/457_sw_gap/sw_gap27.csv": {"status": 200, "lines": 28, "chars": 2336}, "research/helper/462_sw_gap20/records_f002v.csv": {"status": 200, "lines": 86, "chars": 4119}, "research/helper/467_sw_std_substitute/std_summary.csv": {"status": 200, "lines": 6, "chars": 458}, "research/all/bk_members.py": {"status": 200, "lines": 20, "chars": 1008}, "research/crawl_draft/board.py": {"status": 200, "lines": 51, "chars": 2573}}}
+TRIALS audit_configs=1 backtest_configs=0 params_searched=0; no imputation, no filter, background 1535 terminal values cited not rerun
