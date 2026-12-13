@@ -2192,8 +2192,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1694. DAILY_2026-12-13增量1685-1689校验。交付 research/helper/1694_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 15:39 增量1685-1689校验5/5(checks101 fails0),新增过线宣称0,DAILY仍预写版未并入1685-1689记缺口,非22:00终版(1694_task)。
 
 ### GH节（自续写 2026-12-13 15:39，1690空仓占左尾超额87.69%/1691大候选日权重/1692右尾幅度，续写1695–1699；不扫阈值、不挑月份）
-1695. 左尾十月持仓47日构成：1690 gate关仍持仓47日的入场时点/持有跨度/对数贡献，只描述。交付 research/helper/1695_task/（report.md+run.py+output.txt，按P2固定表）
-1696. pre-only大候选日逐年权重：1691 n≥11大日逐年日数/池化权重/share，只描述。交付 research/helper/1696_task/（report.md+run.py+output.txt，按P2固定表）
-1697. 持仓右尾月集中度：1692持仓对数top5/top10月占比与去右尾后合计，只描述不挑月份。交付 research/helper/1697_task/（report.md+run.py+output.txt，按P2固定表）
-1698. 冻结清单未核实13条补齐路径：1693未核实类逐条可补来源/时点，只记录。交付 research/helper/1698_task/（report.md+run.py+output.txt，按P2固定表）
-1699. DAILY_2026-12-13增量1690-1694校验。交付 research/helper/1699_task/（report.md+run.py+output.txt，按P2固定表）
+1695. 左尾十月持仓47日构成：1690 gate关仍持仓47日的入场时点/持有跨度/对数贡献，只描述。交付 research/helper/1695_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 15:45 gate关仍持仓中位47日来自每种子8笔10日交易,入场全在gate开日,age6-10占74.88%,slog-0.0751/xlog+0.0827(1万)卖出日与非卖出日相抵,只描述(1695_task)。
+1696. pre-only大候选日逐年权重：1691 n≥11大日逐年日数/池化权重/share，只描述。交付 research/helper/1696_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 15:45 pre-only大日45日中2024占29日、池化权重0.7986、share_of_gap1.0398,n≥21的13日全在2024,只描述不报过线(1696_task)。
+1697. 持仓右尾月集中度：1692持仓对数top5/top10月占比与去右尾后合计，只描述不挑月份。交付 research/helper/1697_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 15:45 持仓top5月合计+0.5018占净合计140.67%(1万),去top5净-0.1451、去top10净-0.4308,净合计全靠右尾月,只描述(1697_task)。
+1698. 冻结清单未核实13条补齐路径：1693未核实类逐条可补来源/时点，只记录。交付 research/helper/1698_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 15:45 未核实13条逐条补齐路径已列(盘前4/收盘后4/当日快照4),来源可达性全未核实,只记录不判定就绪(1698_task)。
+1699. DAILY_2026-12-13增量1690-1694校验。交付 research/helper/1699_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 15:45 增量1690-1694校验5/5(checks84 fails0),新增过线宣称0,DAILY未并入记缺口,非22:00终版(1699_task)。
+
+### GI节（自续写 2026-12-13 15:45，1695跨度恒10日/1696大日2024独占/1697右尾撑净合计，续写1700–1704；不扫阈值、不挑月份）
+1700. 左尾持仓卖出日构成：1695卖出日7.43日xlog-0.0866的逐月/逐笔分布，只描述。交付 research/helper/1700_task/（report.md+run.py+output.txt，按P2固定表）
+1701. pre-only 2024大日候选构成：1696的29日候选股重复度/行业未核实标注，只描述。交付 research/helper/1701_task/（report.md+run.py+output.txt，按P2固定表）
+1702. 持仓右尾月与gate开占比：1697 top10月gate开日占比 vs其余月，只描述不挑月份。交付 research/helper/1702_task/（report.md+run.py+output.txt，按P2固定表）
+1703. 冻结清单当日不可补造项清单：1698当日快照/首分钟4项的记录字段与缺失标注法，只记录。交付 research/helper/1703_task/（report.md+run.py+output.txt，按P2固定表）
+1704. DAILY_2026-12-13增量1695-1699校验。交付 research/helper/1704_task/（report.md+run.py+output.txt，按P2固定表）
