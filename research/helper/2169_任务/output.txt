@@ -1,0 +1,43 @@
+F48 n=48 probe=['signal_id', 'date', 'code', 'leg', 'terminal'] matrix={'shadow48': '48-v2150', 'w4': '2145-v1', 'formal': 'probe-v0', 'panic': 'probe-v0'}
+intersection=['leg'] probe_only=['code', 'date', 'signal_id', 'terminal'] f48_only_n=47
+PASS 48 fields
+PASS probe5
+PASS intersection leg only
+PASS probe_only 4
+PASS f48_only 47
+GAP ('signal生成规则/触发时点', '未核实(09:32腿名义)', '未核实(恐慌触发阈值未列)', '无对应字段')
+GAP ('universe/ST/退市口径', '未核实', '未核实', '无')
+GAP ('入场价/离场价/持有期', '未核实', '未核实', '48逐笔有exit_date/net_ret但属62')
+GAP ('成本口径', '未核实', '未核实', '48无成本字段')
+GAP ('filled判定/未填充处置', '未核实', '未核实', '48有exec_filled属月检')
+GAP ('terminal枚举取值域', '未核实', '未核实', '48无terminal')
+GAP ('判停分母/counting规则', '未核实', '未核实', '48 counted属月检不可借')
+GAP ('收益/nav/回撤字段', '缺', '缺', '48 net_ret/nav属62')
+GAP ('data_status/notes', '缺(探针无)', '缺(探针无)', '48共享字段探针未含')
+GAP ('row_kind/spec_version行内字段', '缺(版本只在账级矩阵)', '缺', '48有row_kind无spec_version')
+GAP ('回填规则(v1定版后)', '未核实(2164要求明示)', '未核实', '不适用')
+GAP ('49字段修订(censored)入矩阵', '矩阵仍48-v2150未更新', '同左', '2159已49字段,2164矩阵未跟')
+PASS gaps>=10
+NOTE leg codes FORMAL/PANIC unverified labels for dry-run only
+formal identity recordable RECORDABLE_IDENTITY_ONLY
+PASS formal identity recordable
+panic identity recordable RECORDABLE_IDENTITY_ONLY
+PASS panic identity recordable
+return field rejected EXTRA_FIELD
+PASS return field rejected
+counted denominator rejected EXTRA_FIELD
+PASS counted denominator rejected
+data_status rejected(not in probe) EXTRA_FIELD
+PASS data_status rejected(not in probe)
+missing terminal rejected MISSING
+PASS missing terminal rejected
+missing code rejected MISSING
+PASS missing code rejected
+leg mismatch rejected LEG_MISMATCH
+PASS leg mismatch rejected
+premature v1 rejected R1_VERSION_MISMATCH
+PASS premature v1 rejected
+unknown terminal value passes unchecked(enum gap) RECORDABLE_IDENTITY_ONLY
+PASS unknown terminal value passes unchecked(enum gap)
+BOUNDARY recordable=identity5+terminal-presence only; NOT recordable=return/nav/counted-denominator/verdict/data_status/any extra; terminal enum & leg code & denominator unverified => no judging, no denominator contribution
+SUMMARY checks=16 pass=16 fail=0
