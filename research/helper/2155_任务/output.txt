@@ -1,0 +1,54 @@
+ALIGN2155 field | generator_actual | spec2150 | verdict
+ALIGN2155 leg actual=['62', 'PANIC', 'W4'] spec=['62', 'PANIC', 'W4'] outside_spec=- dead_spec_values=- none_vs_required=False -> ALIGNED
+ALIGN2155 data_status actual=['None'] spec=['CONSTRUCTED_DRYRUN', 'PENDING', 'UNVERIFIED', 'VERIFIED'] outside_spec=- dead_spec_values=['CONSTRUCTED_DRYRUN', 'PENDING', 'UNVERIFIED', 'VERIFIED'] none_vs_required=True -> MISMATCH
+ALIGN2155 prev_state actual=['CONTINUE', 'HALVE', 'RECOVER', 'STOP'] spec=['CONTINUE', 'RECOVER', 'REDUCE', 'STOP'] outside_spec=['HALVE'] dead_spec_values=['REDUCE'] none_vs_required=False -> MISMATCH
+ALIGN2155 state actual=['CONTINUE', 'HALVE', 'PENDING', 'RECOVER', 'STOP'] spec=['CONTINUE', 'PENDING', 'RECOVER', 'REDUCE', 'STOP'] outside_spec=['HALVE'] dead_spec_values=['REDUCE'] none_vs_required=False -> MISMATCH
+ALIGN2155 verdict actual=['AVOIDED_LOSS', 'MISSED_GAIN', 'None'] spec=['AVOIDED_LOSS', 'CENSORED', 'FALSE_STOP'] outside_spec=['MISSED_GAIN'] dead_spec_values=['CENSORED', 'FALSE_STOP'] none_vs_required=False -> MISMATCH
+ALIGN2155 check_date actual_incl_UNVERIFIED spec=C(valid date; PENDING may None) UNVERIFIED_ok_nonpending=False UNVERIFIED_ok_pending=False -> MISMATCH
+ALIGN2155 ind_through same -> MISMATCH (2027-01 template)
+ALIGN2155 episode_id actual={None} spec=str|None -> UNVERIFIED_TYPE (no assignment in generator)
+ALIGN2155 notes actual=['first_counted_shadow_month_indicators_pending', 'hist_dryrun_not_shadow_sample', 'landing_recorded_not_counted_2124'] spec=str required -> ALIGNED
+ALIGN2155 episode_labels=['AVOIDED', 'MISSED'] censored_flag=[0, 1] cooccur=[('W4', 'AVOIDED', 1), ('PANIC', 'AVOIDED', 1)] -> CENSORED is orthogonal flag, not a verdict value
+IMPACT2155 HALVE month rows=27/174 would BAD_ENUM under 2150; data_status=None on all 174 hist +3 landing +3 template rows vs 2150 R
+NEG2155 leg_PANIC_accepted validator=accept expected=accept
+CHECK leg_PANIC_accepted PASS 
+NEG2155 leg_62_W4_accepted validator=accept expected=accept
+CHECK leg_62_W4_accepted PASS 
+NEG2155 state_HALVE_rejected validator=reject expected=reject
+CHECK state_HALVE_rejected PASS 
+NEG2155 prev_HALVE_rejected validator=reject expected=reject
+CHECK prev_HALVE_rejected PASS 
+NEG2155 state_REDUCE_accepted_dead validator=accept expected=accept
+CHECK state_REDUCE_accepted_dead PASS 
+NEG2155 verdict_MISSED_GAIN_rejected validator=reject expected=reject
+CHECK verdict_MISSED_GAIN_rejected PASS 
+NEG2155 verdict_AVOIDED_LOSS_accepted validator=accept expected=accept
+CHECK verdict_AVOIDED_LOSS_accepted PASS 
+NEG2155 verdict_FALSE_STOP_accepted_dead validator=accept expected=accept
+CHECK verdict_FALSE_STOP_accepted_dead PASS 
+NEG2155 verdict_CENSORED_accepted_dead validator=accept expected=accept
+CHECK verdict_CENSORED_accepted_dead PASS 
+NEG2155 verdict_None_accepted validator=accept expected=accept
+CHECK verdict_None_accepted PASS 
+NEG2155 data_status_None_rejected validator=reject expected=reject
+CHECK data_status_None_rejected PASS 
+NEG2155 data_status_CONSTRUCTED_accepted_dead validator=accept expected=accept
+CHECK data_status_CONSTRUCTED_accepted_dead PASS 
+NEG2155 data_status_VERIFIED_accepted_dead validator=accept expected=accept
+CHECK data_status_VERIFIED_accepted_dead PASS 
+NEG2155 check_date_UNVERIFIED_rejected validator=reject expected=reject
+CHECK check_date_UNVERIFIED_rejected PASS 
+NEG2155 check_date_None_pending_accepted validator=accept expected=accept
+CHECK check_date_None_pending_accepted PASS 
+NEG2155 check_date_None_nonpending_rejected validator=reject expected=reject
+CHECK check_date_None_nonpending_rejected PASS 
+NEG2155 leg_lowercase_panic_rejected validator=reject expected=reject
+CHECK leg_lowercase_panic_rejected PASS 
+NEG2155 episode_label_MISSED_rejected_as_verdict validator=reject expected=reject
+CHECK episode_label_MISSED_rejected_as_verdict PASS 
+CHECK leg_aligned PASS 
+CHECK state_mismatch_is_HALVE_vs_REDUCE PASS 
+CHECK verdict_mismatch_MISSED_GAIN PASS 
+CHECK data_status_all_none PASS 
+CHECK censored_orthogonal PASS 
+SUM2155 mismatches=state/prev(HALVE vs REDUCE),verdict(MISSED_GAIN vs FALSE_STOP/CENSORED),data_status(None vs R+4 dead values),date_placeholder(UNVERIFIED); aligned=leg,notes,verdict_None,AVOIDED_LOSS; unverified=episode_id_type,row_kind/action(no 2129 counterpart) checks 23/23 no_generator_change no_pass_claim
