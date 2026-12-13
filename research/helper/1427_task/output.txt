@@ -1,0 +1,28 @@
+PANEL 2020-09-28..2026-12-11 T=1503 N=3446 main=3446
+MANIFEST1427 /home/hatch/workspace/helper942/cache_full5_v3_ext.npz sha256=42f20d6ab600ddc727972be4ec1a950a2ada6ac9b2de0148910b218a4196cc56 bytes=83205738
+MANIFEST1427 /home/hatch/workspace/helper942/bs_aligned_v3_ext.npz sha256=93c60b5e23af748b9a28993e33fc02a980aef7eab69920d1b88ebe508f26b809 bytes=20746604
+MANIFEST1427 /home/hatch/workspace/ashare-data/research/data/cache_fin_bs.parquet sha256=7804ad7bdcd08cd16ff39950dcd8038238007f97e2805c37df44104117f05476 bytes=4296161
+WINDOW1427 signal_day=2026-12-11 entry_day_rehearsal=2026-12-14 idx=1502 panel=2020-09-28..2026-12-11 T=1503 N=3446 main=3446
+CONV1427 eps=maskA&PIT_epsTTM>0(pubDate<=2026-12-11)[1350/1422]; maskA=cold research pool 4; W4=LU[s]&~LU[s-1]&main&valid&~ISST&Cf>=3&rp60<=0.5 pre-candidates 20; entry/exit rules per 1415 ledger; 12-14 fields empty, status=REHEARSAL_NOT_COUNTED count_flag=0; isST 2026-12-09..11 placeholder False unverified; trials=0; paper only
+FUNNEL1427 fin_matched=3397/3397 elig_s=2908 maskA_s=4 eps_candidates=1 eps_excluded_epsTTM_le0=3 W4_precandidates=20 gate_above_s=1 gate_above_prev=1 panic_nDN_s=12 rows_total=25 distinct_syms=24
+BOOKS1427 eps=['sz001234'] maskA=['sh603378', 'sz001234', 'sz002743', 'sz002816'] W4=['sh600127', 'sh600149', 'sh600396', 'sh600682', 'sh600706', 'sh600719', 'sh600818', 'sh601086', 'sh603696', 'sh603755', 'sh603825', 'sh603991', 'sh605011', 'sz000759', 'sz001219', 'sz001230', 'sz002162', 'sz002432', 'sz002623', 'sz003039']
+TABLE1427 book=eps rows=1 file=/home/hatch/workspace/helper1427/book_eps_20261214.csv sha256=e530300022df630e7fc26ac7f1c02b0d30b2cfb393a64e65bb8c844312346f37 empty_fields=11/row
+TABLE1427 book=maskA rows=4 file=/home/hatch/workspace/helper1427/book_maskA_20261214.csv sha256=0d81a982081eef284f17246cbef1027e737a9f790d99ff3c07c3fa84b7bb18cc empty_fields=11/row
+TABLE1427 book=W4 rows=20 file=/home/hatch/workspace/helper1427/book_W4_20261214.csv sha256=6e79579355bb16208dd519a1eaf9de3f587c5cde0636f060a87c1ccbe4d41c2b empty_fields=11/row
+VALIDATE1427 case=real_tables ok=1 fails=[] overlaps={'eps&maskA': ['sz001234'], 'eps&W4': [], 'maskA&W4': []}
+VALIDATE1427 case=real_sets_1422logic ok=1 fails=[]
+VALIDATE1427 case=mut_eps_leaks_maskA_name ok=0 fails=['eps_rows=2!=1', 'eps_sh603378_in_flags=(0, 1, 0)!=membership(1, 1, 0)', 'maskA_sh603378_in_flags=(0, 1, 0)!=membership(1, 1, 0)']
+VALIDATE1427 case=mut_eps_missing_sz001234 ok=0 fails=['eps_rows=0!=1', 'maskA_sz001234_in_flags=(1, 1, 0)!=membership(0, 1, 0)', "eps_book!=['sz001234'] got=[]"]
+VALIDATE1427 case=mut_maskA_missing_one ok=0 fails=['maskA_rows=3!=4', 'maskA_n=3!=4']
+VALIDATE1427 case=mut_w4_contains_eps_name ok=0 fails=['W4_sz001234_eps_fields_filled_mixing_risk', 'eps_sz001234_in_flags=(1, 1, 0)!=membership(1, 1, 1)', 'maskA_sz001234_in_flags=(1, 1, 0)!=membership(1, 1, 1)']
+VALIDATE1427 case=mut_w4_n19 ok=0 fails=['W4_rows=19!=20', 'w4_n=19!=20']
+VALIDATE1427 case=mut_count_flag_set_1 ok=0 fails=['eps_sz001234_counted_status=REHEARSAL_NOT_COUNTED/1']
+VALIDATE1427 case=mut_prefilled_open_1214 ok=0 fails=['W4_sh600127_prefilled_open_1214=10.00']
+VALIDATE1427 case=mut_wrong_entry_date ok=0 fails=['maskA_sh603378_dates=2026-12-11/2026-12-11']
+VALIDATE1427 case=mut_dup_sym_in_maskA ok=0 fails=['maskA_dup_sym', 'eps_sz001234_in_flags=(1, 1, 0)!=membership(1, 0, 0)', "eps_not_subset_maskA extra=['sz001234']"]
+VALIDATE1427 case=mut_book_label_mixed ok=0 fails=['maskA_sh603378_book_label=eps']
+VALIDATE1427 case=mut_in_W4_flag_wrong ok=0 fails=['eps_sz001234_in_flags=(1, 1, 1)!=membership(1, 1, 0)']
+VALIDATE1427 case=mut_w4_row_epsTTM_filled ok=0 fails=['W4_sh600127_eps_fields_filled_mixing_risk']
+SUMMARY1427 rows_eps=1 rows_maskA=4 rows_W4=20 rows_total=25 distinct_syms=24 real_ok=1 mutations_caught=12/12 gate_above_s=1 gate_above_prev=1
+NOTE1427 rehearsal only, NOT counted: no 2026-12-14 prices exist in panel (ends 2026-12-11), all 12-14 fields empty by construction; eps book=1 name, maskA=4 research pool, W4=20 pre-candidates; no return numbers claimed. Paper only, no orders.
+DONE1427
