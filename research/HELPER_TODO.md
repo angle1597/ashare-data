@@ -2136,8 +2136,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1653. 纸面首周预演：以2026-12-11数据mock填12-14执行单，标mock不判定。交付 research/helper/1653_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 14:51 MOCK预演59字段可填20/缺39(09:25/09:32全缺),不判定不生成名单(1653_task)。
 1654. DAILY_2026-12-13增量1645-1649校验。交付 research/helper/1654_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 14:51 DAILY增量1645-1649校验5/5,1645/1646达292门槛均带降格标注非两条独立策略(1654_task)。
 ### FZ节（自续写 2026-12-13 14:51，候选真实成本/滑点叠加与纸面就绪收尾；不扫新参数）
-1655. 62单票真实费+滑点叠加：1650口径加单边滑点0.1/0.2%终值。交付 research/helper/1655_task/（report.md+run.py+output.txt，按P2固定表）
-1656. 62单票奇偶分半真实费版：1650口径每半五线。交付 research/helper/1656_task/（report.md+run.py+output.txt，按P2固定表）
-1657. 候选一页定级卡：1636/1645/1646三变体证据与降格标注汇总，只用已有数字。交付 research/helper/1657_task/（report.md+run.py+output.txt，按P2固定表）
-1658. 12-14数据补齐清单复核：isST/amount/preclose来源与时点，只记录。交付 research/helper/1658_task/（report.md+run.py+output.txt，按P2固定表）
-1659. DAILY_2026-12-13增量1650-1654校验。交付 research/helper/1659_task/（report.md+run.py+output.txt，按P2固定表）
+1655. 62单票真实费+滑点叠加：1650口径加单边滑点0.1/0.2%终值。交付 research/helper/1655_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 14:57 单边滑点0.1%终值1万2.4260/10万2.7549仍>假设版2.3442、0.2%跌破至1.9305/2.2613,费用红利只够单边约0.1%滑点,未分半不报过线(1655_task)。
+1656. 62单票奇偶分半真实费版：1650口径每半五线。交付 research/helper/1656_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 14:57 真实费+整手奇偶分半四格(两半×1万/10万)五线全5/5(奇2.7301/2.9142、偶2.1317/2.2500)按292门槛可称过线候选,但滑点未含、偶半跨2源于删滑点缓冲,降格标注可引用仍flat0.5%版(1656_task)。
+1657. 候选一页定级卡：1636/1645/1646三变体证据与降格标注汇总，只用已有数字。交付 research/helper/1657_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 14:57 1636/1645/1646定级为同一62族一个过线候选非三条独立策略(各两半5/5、每变体一半<2、周t约1.0),逐字校验51项PASS,0/19源文件无此数标未核实(1657_task)。
+1658. 12-14数据补齐清单复核：isST/amount/preclose来源与时点，只记录。交付 research/helper/1658_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 14:57 12-09~11新浪段isST/amount/turnover三日100%空白、官方preclose无字段(prev_close=昨收mismatch=0)、面板止于12-08,12-14开盘前须补六源补不齐只记录(1658_task)。
+1659. DAILY_2026-12-13增量1650-1654校验。交付 research/helper/1659_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 14:57 DAILY增量1650-1654逐字校验5/5,新增过线宣称0,增量稿非22:00终版(1659_task)。
+
+### GA节（自续写 2026-12-13 14:57，1655滑点红利仅约0.1%/1656真实费分半过但滑点未含，续写1660–1664；不扫新参数）
+1660. 62单票滑点0.1%奇偶分半：1655口径(真实费+整手+单边滑点0.1%)每半五线判定（292门槛）。交付 research/helper/1660_task/（report.md+run.py+output.txt，按P2固定表）
+1661. 62单票滑点0.2%奇偶分半：1655口径单边滑点0.2%每半五线判定。交付 research/helper/1661_task/（report.md+run.py+output.txt，按P2固定表）
+1662. 候选定级卡v2：并入1655/1656滑点与真实费分半证据更新1657定级，只用已有数字。交付 research/helper/1662_task/（report.md+run.py+output.txt，按P2固定表）
+1663. 12-14六源补齐执行检查脚本：1658清单逐源可达性/字段dry-run，只记录不判定。交付 research/helper/1663_task/（report.md+run.py+output.txt，按P2固定表）
+1664. DAILY_2026-12-13增量1655-1659校验。交付 research/helper/1664_task/（report.md+run.py+output.txt，按P2固定表）
