@@ -1,0 +1,43 @@
+RING1 62-1 leg=62 terminal=FILLED reasons=[]
+RING1 62-2 leg=62 terminal=PRECHECK_FAIL reasons=['ISST_BLANK_1209_1211', 'sealed']
+RING1 62-3 leg=62 terminal=ATTEMPT_UNFILLED reasons=['sealed']
+RING1 W4-000001 leg=W4 terminal=FILLED reasons=[]
+RING1 W4-600002 leg=W4 terminal=FILLED reasons=[]
+RING1 W4-600003 leg=W4 terminal=ATTEMPT_UNFILLED reasons=['sealed']
+RING1 W4-600004 leg=W4 terminal=PRECHECK_FAIL reasons=['ISST_BLANK_1209_1211']
+RING1 W4-600005 leg=W4 terminal=NOT_ISSUED reasons=['GATE_CLOSED']
+RING1 0932-1 leg=正式09:32 terminal=PRECHECK_FAIL reasons=['RECORDER_C2A']
+RING1 0932-2 leg=正式09:32 terminal=FILLED reasons=[]
+RING1 TERMINAL {'FILLED': 4, 'PRECHECK_FAIL': 3, 'ATTEMPT_UNFILLED': 2, 'NOT_ISSUED': 1} constructed=10 issued=9 attempts=6 filled=4 panic_kind=A zero_days=1
+CHECK ring1_unique_terminal PASS 
+CHECK ring1_counts PASS {'FILLED': 4, 'PRECHECK_FAIL': 3, 'ATTEMPT_UNFILLED': 2, 'NOT_ISSUED': 1}
+CHECK ring1_partition PASS issued=9 attempts=6
+RING1 W4 {'FILLED': 2, 'ATTEMPT_UNFILLED': 1, 'PRECHECK_FAIL': 1, 'NOT_ISSUED': 1} issued=4 attempts=3
+CHECK ring1_w4_counts PASS 
+RING2 adapter_A1 feed=3 excluded_precheck=1 excluded_not_issued=1
+RING2 primary=None rows=3 {'band_recorded': 3, 'band_counted': 2, 'seq_candidate': 1, 'seq_counted': 1, 'primary_counted': 0} seq_pick=['000001']
+CHECK ring2_primary_None PASS {'band_recorded': 3, 'band_counted': 2, 'seq_candidate': 1, 'seq_counted': 1, 'primary_counted': 0}
+RING2 primary=seq rows=3 {'band_recorded': 3, 'band_counted': 2, 'seq_candidate': 1, 'seq_counted': 1, 'primary_counted': 1} seq_pick=['000001']
+CHECK ring2_primary_seq PASS {'band_recorded': 3, 'band_counted': 2, 'seq_candidate': 1, 'seq_counted': 1, 'primary_counted': 1}
+RING2 primary=band rows=3 {'band_recorded': 3, 'band_counted': 2, 'seq_candidate': 1, 'seq_counted': 1, 'primary_counted': 2} seq_pick=['000001']
+CHECK ring2_primary_band PASS {'band_recorded': 3, 'band_counted': 2, 'seq_candidate': 1, 'seq_counted': 1, 'primary_counted': 2}
+CHECK ring2_feed_eq_w4_attempts PASS 
+CHECK ring2_band_counted_eq_w4_filled PASS 
+CHECK ring2_seq_pick_code_asc_first PASS 
+BREAKPOINT1 naive_feed_all_issued rows=4 band_recorded=4 vs ring1_w4_attempts=3 -> 事前失败被band账误记, 必须A1过滤(上游未定版,未核实)
+CHECK breakpoint1_naive_mismatch_detected PASS 
+CHECK ring3_field_counts PASS 
+RING3 signal_day legal_rows=0 errs=[] filled_total=4 filled_by_leg={'62': 1, 'W4': 2, '正式09:32': 1}
+CHECK ring3_empty_table_legal PASS 
+RING3 62_exit_probe errs=[]
+CHECK ring3_62_exit_probe_pass PASS 
+BREAKPOINT2 w4_as_trade_exit errs=["row0:BREAKER_LEG_NOT_62:'W4'"]
+CHECK breakpoint2_w4_leg_rejected PASS 
+BREAKPOINT2 dual_ledger_fields errs=['row0:EXTRA_FIELD:band_counted', 'row0:EXTRA_FIELD:seq_counted', 'row0:EXTRA_FIELD:signal_id', 'row0:EXTRA_FIELD:terminal']
+CHECK breakpoint2_extra_fields_rejected PASS 
+BREAKPOINT2 filled_total=4 enterable_62_exit=1 unenterable=['W4-000001', 'W4-600002', '0932-2'] count=3 -> 48字段表为62影子账, W4双账/正式腿填充无损入账不可能(须新row_kind或独立W4账, 上游未定版未核实)
+CHECK breakpoint2_unenterable_count PASS 
+CHAIN constructed=10 issued=9 attempts=6 filled=4 | ring2_feed=3 band_recorded=3 band_counted=2 seq_counted=1 primary(None)=0 | ring3_day0_rows=0 exit_probe_rows=1 unenterable_filled=3
+CHECK chain_reconcile_ring1_ring2 PASS 
+CHECK chain_breakpoint_ring3_documented PASS 
+SUMMARY checks=19 pass=19 fail=0
