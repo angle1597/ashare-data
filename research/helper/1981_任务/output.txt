@@ -1,0 +1,23 @@
+TEMPLATE: be点值双标:口径一 {p1}(隐含|r| {r1}pp)、口径二 {p2}(隐含|r| {r2}pp);夹逼区间 ({lo}, {hi}];两口径不取平均;逐笔|r|未核实,只描述不报过线。
+HONEST  : be点值双标:口径一 5.8393(隐含|r| 13.8333pp)、口径二 5.8074(隐含|r| 16.6667pp);夹逼区间 (5.7952, 5.8410];两口径不取平均;逐笔|r|未核实,只描述不报过线。
+差值核对(仅上游给定数算术): 5.8393-5.8074 = 0.0319 (上游:0.0319,U/100=0.83归一化恒等式后果)
+------------------------------------------------------------------------
+[PASS] honest_canonical: expect=ACCEPT got=ACCEPT
+[PASS] honest_spaces_fullwidth: expect=ACCEPT got=ACCEPT
+[PASS] tamper_average_value: expect=E_AVG_VALUE got=REJECT['E_AVG_VALUE']
+[PASS] tamper_average_claim: expect=E_AVG_CLAIM got=REJECT['E_AVG_CLAIM', 'E_MISSING_NO_AVG_DECL']
+[PASS] tamper_single_point: expect=E_SINGLE_POINT got=REJECT['E_SINGLE_POINT']
+[PASS] tamper_endpoint_lo: expect=E_BRACKET_ENDPOINT got=REJECT['E_BRACKET_ENDPOINT']
+[PASS] tamper_endpoint_hi: expect=E_BRACKET_ENDPOINT got=REJECT['E_BRACKET_ENDPOINT']
+[PASS] tamper_openness_closed_left: expect=E_BRACKET_OPENNESS got=REJECT['E_BRACKET_OPENNESS']
+[PASS] tamper_openness_open_right: expect=E_BRACKET_OPENNESS got=REJECT['E_BRACKET_OPENNESS']
+[PASS] tamper_label_swap: expect=E_LABEL_SWAP got=REJECT['E_LABEL_SWAP']
+[PASS] tamper_point_value: expect=E_POINT_VALUE got=REJECT['E_POINT_VALUE']
+[PASS] tamper_implied_r: expect=E_POINT_VALUE got=REJECT['E_POINT_VALUE']
+[PASS] tamper_missing_bracket: expect=E_MISSING_BRACKET got=REJECT['E_MISSING_BRACKET']
+[PASS] tamper_missing_no_avg_decl: expect=E_MISSING_NO_AVG_DECL got=REJECT['E_MISSING_NO_AVG_DECL']
+[PASS] tamper_missing_unverified: expect=E_MISSING_UNVERIFIED got=REJECT['E_MISSING_UNVERIFIED']
+[PASS] tamper_overclaim_pass: expect=E_OVERCLAIM_PASS got=REJECT['E_OVERCLAIM_PASS']
+------------------------------------------------------------------------
+checks 16/16
+结论:诚实引用全接受、篡改全拦截(具名错误码);逐笔|r|未核实,只设计不报过线。
