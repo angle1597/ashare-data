@@ -1,0 +1,33 @@
+ANNOTATION 首FAIL停汇总+回退≤1次、二次FAIL才终态 (首FAIL中间态=INTERIM:STOP_SUMMARY_ROLLBACK, 非终态不入S9; 二次FAIL才NO_GO_REFUSE_DENOM)
+PASS annotation_semantics_encoded 
+TABLE A全就绪假设 card_trace=GATE:PASS > TERMINAL:GO_PAPER_MAIN > S9 card_terminal=GO_PAPER_MAIN rollbacks=0 machine_terminal=GO_PAPER_MAIN trace_match=True path=S1 > S2 > S3 > S4 > S5 > S6 > S7 > S8 > GATE:PASS > VERDICT:GO_PAPER_MAIN > S9
+TABLE B组合B降级 card_trace=GATE:PASS > TERMINAL:GO_RECORD_ONLY > S9 card_terminal=GO_RECORD_ONLY rollbacks=0 machine_terminal=GO_RECORD_ONLY trace_match=True path=S1 > S2 > S3 > S4 > S5 > S6 > S7 > S8 > GATE:PASS > VERDICT:GO_RECORD_ONLY > S9
+TABLE C对账器FAIL card_trace=GATE:FAIL > INTERIM:STOP_SUMMARY_ROLLBACK->S6:NO_DENOM_NO_S9 > GATE:FAIL > TERMINAL:NO_GO_REFUSE_DENOM card_terminal=NO_GO_REFUSE_DENOM rollbacks=1 machine_terminal=NO_GO_REFUSE_DENOM trace_match=True path=S1 > S2 > S3 > S4 > S5 > S6 > S7 > S8 > GATE:FAIL:R1_VERSION_MISMATCH > ROLLBACK->S6 > S6 > S7 > S8 > GATE:FAIL:R1_VERSION_MISMATCH > VERDICT:NO_GO_REFUSE_DENOM
+PASS A_label_and_timing_match 分母2 vs 3同>0类, PASS后定终态入S9
+PASS B_label_and_timing_match 同输入同终态, 只记录不计主判
+PASS C_first_fail_nonterminal_both 加注卡首FAIL停汇总+回退中间态, 不再首FAIL即终态码(2181失效点已补)
+PASS C_second_fail_terminal_both 二次FAIL才终态, 不入S9
+PASS C_rollback_exactly_once_both 回退恰1次至责任步S6(R1)
+PASS three_scenarios_trace_all_match 
+TABLE 首FAIL修正后PASS card_trace=GATE:FAIL > INTERIM:STOP_SUMMARY_ROLLBACK->S7:NO_DENOM_NO_S9 > GATE:PASS > TERMINAL:GO_RECORD_ONLY > S9 terminal=GO_RECORD_ONLY rollbacks=1
+PASS fail_then_pass_not_miskilled R3回退S7修正后PASS落GO_RECORD_ONLY, 首FAIL未落终态
+enumerated=198 terminal_counts={'NO_GO_REFUSE_DENOM': 55, 'GO_PAPER_EMPTY_RECORD': 2, 'GO_PAPER_MAIN': 2, 'NO_GO_STOP_BOOKING': 99, 'GO_RECORD_ONLY': 20, 'NO_GO_INCONSISTENT': 20} interim_card=66 interim_machine=66 rollback_hist={0: 132, 1: 66} second_fail_cases=33 old_card_timing_mismatch=66
+PASS enum_198_total 
+PASS enum_terminal_label_198_match 终态标签198/198
+PASS enum_timing_trace_198_match 归一事件列(标签+首FAIL中间态+回退+二次FAIL终态+S9)198/198全等
+PASS enum_counts_match_2176 
+PASS enum_interim_66_both 守恒ok且门序含FAIL: 11x1x2x3=66, 卡机中间态组数同
+PASS enum_first_fail_never_terminal_card 66组首FAIL时刻卡均停汇总中间态, 无一给终态码/S9
+PASS enum_rollback_le1_all 回退0次132组/1次66组/>1次0组
+PASS enum_second_fail_terminal_all 二次FAIL 33组全落NO_GO_REFUSE_DENOM终态不入S9(11x1x1x3)
+PASS enum_s9_iff_go_both 
+PASS enum_conservation_broken_no_gate_no_interim 守恒破99组行1终态, 不入门/不回退/无中间态, 加注不影响行1优先序
+PASS old_unannotated_still_invalid_regression 未加注旧卡同66组首FAIL仍给终态码, 维持失效; 加注确改变时序语义非空转
+PASS all_traces_timing_valid 
+PASS negative_tamper_scenario_cell_invalid 篡改B格终态判维持失效
+PASS negative_tamper_enum_timing_invalid 篡改枚举一格首FAIL时序判维持失效
+PASS negative_double_rollback_rejected 回退2次的trace被时序合法性判据拒绝
+PASS terminals_six_interim_not_terminal 
+CARD_VERDICT VALID_ANNOTATED label_layer=198/198 timing_layer=198/198 interim=66/66 rollback_max=1
+CONCLUSION 加注版执行卡与2176单状态机三情形+198枚举标签与时序全一致(首FAIL停汇总非终态回退<=1次、二次FAIL才终态), 2181时序失效点已补; 未加注版仍失效. 只演练不下单不报过线, 正式过线0.
+SUMMARY checks=24 pass=24 fail=0
