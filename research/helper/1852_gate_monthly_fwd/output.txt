@@ -1,0 +1,104 @@
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446 window=2021-01-04..2026-11-30 ndays=1431
+DEF1852 gate: mret=main&traded&~bad daily EW mean Rc; lvl=cumprod(1+mret); above=lvl>MA20(lvl); day-t decision state=above[t-1]; month share=mean(above[t-1], t in m); open month share>0.5; fwd=EW compounded return of m+1 gross no cost; month-end state=above[last day m] robustness; same-month EW return = mechanical contrast only.
+FUNNEL1852 gate_days=817/1430 cand_days=736
+ANCHOR1852 62_current_flat0.005 med=2.3442 must=2.3442 p10=1.1194 p90=4.0664 min=0.5091 max=5.4812 below1=0.1000 ge2=0.5667 mdd_med=-0.4215 mdd_worst=-0.6058 eqw_term=1.3631 match=True
+ANCHORSEG1852 seg21_23=1.3698
+ANCHORSEG1852 seg24_26=1.6807
+ANCHORYRS1852 2021=0.9682 2022=1.0379 2023=1.2426 2024=1.2143 2025=1.3006 2026=0.9520
+MONTH1852 2021-01 ndays=20 gate_share=0.2000 open_month=0 end_state=0 ew_month=-0.0592 ew_next=0.0398
+MONTH1852 2021-02 ndays=15 gate_share=0.4000 open_month=0 end_state=1 ew_month=0.0398 ew_next=0.0321
+MONTH1852 2021-03 ndays=23 gate_share=0.9565 open_month=1 end_state=1 ew_month=0.0321 ew_next=0.0057
+MONTH1852 2021-04 ndays=21 gate_share=0.8095 open_month=1 end_state=0 ew_month=0.0057 ew_next=0.0537
+MONTH1852 2021-05 ndays=18 gate_share=0.7778 open_month=1 end_state=1 ew_month=0.0537 ew_next=0.0116
+MONTH1852 2021-06 ndays=21 gate_share=0.8571 open_month=1 end_state=1 ew_month=0.0116 ew_next=-0.0229
+MONTH1852 2021-07 ndays=22 gate_share=0.7273 open_month=1 end_state=0 ew_month=-0.0229 ew_next=0.0777
+MONTH1852 2021-08 ndays=22 gate_share=0.7727 open_month=1 end_state=1 ew_month=0.0777 ew_next=-0.0080
+MONTH1852 2021-09 ndays=20 gate_share=0.8000 open_month=1 end_state=0 ew_month=-0.0080 ew_next=-0.0217
+MONTH1852 2021-10 ndays=16 gate_share=0.0000 open_month=0 end_state=0 ew_month=-0.0217 ew_next=0.0805
+MONTH1852 2021-11 ndays=22 gate_share=0.6818 open_month=1 end_state=1 ew_month=0.0805 ew_next=0.0490
+MONTH1852 2021-12 ndays=23 gate_share=1.0000 open_month=1 end_state=1 ew_month=0.0490 ew_next=-0.0820
+MONTH1852 2022-01 ndays=19 gate_share=0.6316 open_month=1 end_state=0 ew_month=-0.0820 ew_next=0.0512
+MONTH1852 2022-02 ndays=16 gate_share=0.3750 open_month=0 end_state=1 ew_month=0.0512 ew_next=-0.0385
+MONTH1852 2022-03 ndays=23 gate_share=0.2609 open_month=0 end_state=1 ew_month=-0.0385 ew_next=-0.1345
+MONTH1852 2022-04 ndays=19 gate_share=0.2105 open_month=0 end_state=0 ew_month=-0.1345 ew_next=0.1080
+MONTH1852 2022-05 ndays=19 gate_share=0.6316 open_month=1 end_state=1 ew_month=0.1080 ew_next=0.0660
+MONTH1852 2022-06 ndays=21 gate_share=1.0000 open_month=1 end_state=1 ew_month=0.0660 ew_next=0.0233
+MONTH1852 2022-07 ndays=21 gate_share=0.9048 open_month=1 end_state=1 ew_month=0.0233 ew_next=-0.0188
+MONTH1852 2022-08 ndays=23 gate_share=0.7826 open_month=1 end_state=0 ew_month=-0.0188 ew_next=-0.0792
+MONTH1852 2022-09 ndays=21 gate_share=0.0952 open_month=0 end_state=0 ew_month=-0.0792 ew_next=0.0141
+MONTH1852 2022-10 ndays=16 gate_share=0.4375 open_month=0 end_state=0 ew_month=0.0141 ew_next=0.0993
+MONTH1852 2022-11 ndays=22 gate_share=0.9545 open_month=1 end_state=1 ew_month=0.0993 ew_next=-0.0339
+MONTH1852 2022-12 ndays=22 gate_share=0.5455 open_month=1 end_state=0 ew_month=-0.0339 ew_next=0.0704
+MONTH1852 2023-01 ndays=16 gate_share=0.8750 open_month=1 end_state=1 ew_month=0.0704 ew_next=0.0288
+MONTH1852 2023-02 ndays=20 gate_share=0.9500 open_month=1 end_state=1 ew_month=0.0288 ew_next=-0.0260
+MONTH1852 2023-03 ndays=23 gate_share=0.2174 open_month=0 end_state=0 ew_month=-0.0260 ew_next=-0.0298
+MONTH1852 2023-04 ndays=19 gate_share=0.2105 open_month=0 end_state=0 ew_month=-0.0298 ew_next=-0.0167
+MONTH1852 2023-05 ndays=20 gate_share=0.0500 open_month=0 end_state=0 ew_month=-0.0167 ew_next=0.0253
+MONTH1852 2023-06 ndays=20 gate_share=0.5500 open_month=1 end_state=1 ew_month=0.0253 ew_next=0.0272
+MONTH1852 2023-07 ndays=21 gate_share=0.8571 open_month=1 end_state=1 ew_month=0.0272 ew_next=-0.0495
+MONTH1852 2023-08 ndays=23 gate_share=0.3043 open_month=0 end_state=0 ew_month=-0.0495 ew_next=0.0020
+MONTH1852 2023-09 ndays=20 gate_share=0.3500 open_month=0 end_state=0 ew_month=0.0020 ew_next=-0.0120
+MONTH1852 2023-10 ndays=17 gate_share=0.1176 open_month=0 end_state=1 ew_month=-0.0120 ew_next=0.0328
+MONTH1852 2023-11 ndays=22 gate_share=1.0000 open_month=1 end_state=1 ew_month=0.0328 ew_next=-0.0186
+MONTH1852 2023-12 ndays=21 gate_share=0.1429 open_month=0 end_state=1 ew_month=-0.0186 ew_next=-0.1534
+MONTH1852 2024-01 ndays=22 gate_share=0.1818 open_month=0 end_state=0 ew_month=-0.1534 ew_next=0.0501
+MONTH1852 2024-02 ndays=15 gate_share=0.3333 open_month=0 end_state=1 ew_month=0.0501 ew_next=0.0454
+MONTH1852 2024-03 ndays=21 gate_share=0.9048 open_month=1 end_state=1 ew_month=0.0454 ew_next=-0.0129
+MONTH1852 2024-04 ndays=20 gate_share=0.3000 open_month=0 end_state=1 ew_month=-0.0129 ew_next=-0.0233
+MONTH1852 2024-05 ndays=20 gate_share=0.7000 open_month=1 end_state=0 ew_month=-0.0233 ew_next=-0.0969
+MONTH1852 2024-06 ndays=19 gate_share=0.0000 open_month=0 end_state=0 ew_month=-0.0969 ew_next=0.0079
+MONTH1852 2024-07 ndays=23 gate_share=0.0000 open_month=0 end_state=1 ew_month=0.0079 ew_next=-0.0334
+MONTH1852 2024-08 ndays=22 gate_share=0.4545 open_month=0 end_state=1 ew_month=-0.0334 ew_next=0.2061
+MONTH1852 2024-09 ndays=19 gate_share=0.5263 open_month=1 end_state=1 ew_month=0.2061 ew_next=0.0549
+MONTH1852 2024-10 ndays=18 gate_share=1.0000 open_month=1 end_state=1 ew_month=0.0549 ew_next=0.0478
+MONTH1852 2024-11 ndays=21 gate_share=0.8571 open_month=1 end_state=1 ew_month=0.0478 ew_next=-0.0325
+MONTH1852 2024-12 ndays=22 gate_share=0.6818 open_month=1 end_state=0 ew_month=-0.0325 ew_next=-0.0203
+MONTH1852 2025-01 ndays=18 gate_share=0.1667 open_month=0 end_state=1 ew_month=-0.0203 ew_next=0.0550
+MONTH1852 2025-02 ndays=18 gate_share=1.0000 open_month=1 end_state=1 ew_month=0.0550 ew_next=0.0058
+MONTH1852 2025-03 ndays=21 gate_share=0.8095 open_month=1 end_state=0 ew_month=0.0058 ew_next=-0.0193
+MONTH1852 2025-04 ndays=21 gate_share=0.2381 open_month=0 end_state=1 ew_month=-0.0193 ew_next=0.0505
+MONTH1852 2025-05 ndays=19 gate_share=1.0000 open_month=1 end_state=1 ew_month=0.0505 ew_next=0.0411
+MONTH1852 2025-06 ndays=20 gate_share=0.8500 open_month=1 end_state=1 ew_month=0.0411 ew_next=0.0409
+MONTH1852 2025-07 ndays=23 gate_share=1.0000 open_month=1 end_state=1 ew_month=0.0409 ew_next=0.0716
+MONTH1852 2025-08 ndays=21 gate_share=1.0000 open_month=1 end_state=1 ew_month=0.0716 ew_next=0.0086
+MONTH1852 2025-09 ndays=22 gate_share=0.7727 open_month=1 end_state=1 ew_month=0.0086 ew_next=0.0241
+MONTH1852 2025-10 ndays=17 gate_share=0.8824 open_month=1 end_state=1 ew_month=0.0241 ew_next=0.0015
+MONTH1852 2025-11 ndays=20 gate_share=0.6500 open_month=1 end_state=0 ew_month=0.0015 ew_next=0.0149
+MONTH1852 2025-12 ndays=23 gate_share=0.4348 open_month=0 end_state=1 ew_month=0.0149 ew_next=0.0671
+MONTH1852 2026-01 ndays=20 gate_share=1.0000 open_month=1 end_state=1 ew_month=0.0671 ew_next=0.0375
+MONTH1852 2026-02 ndays=14 gate_share=0.8571 open_month=1 end_state=1 ew_month=0.0375 ew_next=-0.0810
+MONTH1852 2026-03 ndays=22 gate_share=0.2727 open_month=0 end_state=0 ew_month=-0.0810 ew_next=0.0417
+MONTH1852 2026-04 ndays=21 gate_share=0.7143 open_month=1 end_state=1 ew_month=0.0417 ew_next=-0.0456
+MONTH1852 2026-05 ndays=18 gate_share=0.5556 open_month=1 end_state=0 ew_month=-0.0456 ew_next=-0.0788
+MONTH1852 2026-06 ndays=21 gate_share=0.0000 open_month=0 end_state=0 ew_month=-0.0788 ew_next=-0.0300
+MONTH1852 2026-07 ndays=23 gate_share=0.0000 open_month=0 end_state=1 ew_month=-0.0300 ew_next=0.0785
+MONTH1852 2026-08 ndays=21 gate_share=1.0000 open_month=1 end_state=1 ew_month=0.0785 ew_next=-0.0220
+MONTH1852 2026-09 ndays=21 gate_share=0.5714 open_month=1 end_state=0 ew_month=-0.0220 ew_next=-0.1076
+MONTH1852 2026-10 ndays=17 gate_share=0.0000 open_month=0 end_state=0 ew_month=-0.1076 ew_next=-0.0082
+MONTH1852 2026-11 ndays=21 gate_share=0.1429 open_month=0 end_state=0 ew_month=-0.0082 ew_next=NA_no_next_month_in_data
+FUNNEL1852 months=71 2021-01..2026-11 fwd_obs=70 predictor_months=2021-01..2026-10 fwd_months=2021-02..2026-11 open_months=42 closed_months=28 end_open=43 end_closed=27 share_mean=0.5736 share_med=0.6408
+GROUP1852 ALL_fwd n=70 mean=0.0070 med=0.0083 sd=0.0590 win=0.5714 min=-0.1534 max=0.2061 t_vs0=0.996 group_compounded=1.4488 group_seq_mdd=-0.2643 share_mean=0.5736
+GROUP1852 OPEN_share_fwd n=42 mean=-0.0015 med=0.0036 sd=0.0491 win=0.5238 min=-0.1076 max=0.0777 t_vs0=-0.202 group_compounded=0.8917 group_seq_mdd=-0.2948 share_mean=0.8190
+GROUP1852 CLOSED_share_fwd n=28 mean=0.0199 med=0.0287 sd=0.0703 win=0.6429 min=-0.1534 max=0.2061 t_vs0=1.494 group_compounded=1.6247 group_seq_mdd=-0.1678 share_mean=0.2055
+DIFF1852 OPEN_minus_CLOSED_share_fwd mean_diff=-0.0214 med_diff=-0.0251 welch_t=-1.398 welch_p=0.1691 win_diff=-0.1190
+GROUP1852 ENDOPEN_fwd n=43 mean=0.0064 med=0.0086 sd=0.0604 win=0.5814 min=-0.1534 max=0.2061 t_vs0=0.696 group_compounded=1.2199 group_seq_mdd=-0.3540 share_mean=0.6827
+GROUP1852 ENDCLOSED_fwd n=27 mean=0.0080 med=0.0079 sd=0.0577 win=0.5556 min=-0.1076 max=0.1080 t_vs0=0.720 group_compounded=1.1876 group_seq_mdd=-0.2688 share_mean=0.3998
+DIFF1852 ENDOPEN_minus_ENDCLOSED_fwd mean_diff=-0.0016 med_diff=0.0007 welch_t=-0.110 welch_p=0.9130 win_diff=0.0258
+GROUP1852 OPEN_share_same_month n=42 mean=0.0329 med=0.0351 sd=0.0493 win=0.7857 min=-0.0820 max=0.2061 t_vs0=4.319 group_compounded=3.7133 group_seq_mdd=-0.0820 share_mean=0.8190
+GROUP1852 CLOSED_share_same_month n=28 mean=-0.0335 med=-0.0238 sd=0.0511 win=0.2500 min=-0.1534 max=0.0512 t_vs0=-3.473 group_compounded=0.3701 group_seq_mdd=-0.6321 share_mean=0.2055
+DIFF1852 OPEN_minus_CLOSED_same_month_MECHANICAL mean_diff=0.0664 med_diff=0.0590 welch_t=5.401 welch_p=0.0000 win_diff=0.5357
+CORR1852 share_vs_fwd pearson=-0.1163 pearson_p=0.3375 spearman=-0.1627 spearman_p=0.1784 ols_slope_per_1.0_share=-0.0203 slope_per_10pp=-0.0020 intercept=0.0187 slope_p=0.3375
+CORR1852 share_vs_same_month pearson=0.6202 pearson_p=0.0000 spearman=0.6848 spearman_p=0.0000 ols_slope_per_1.0_share=0.1092 slope_per_10pp=0.0109 intercept=-0.0563 slope_p=0.0000
+AUTOCORR1852 share lag1=0.1647 n=70
+AUTOCORR1852 fwd lag1=-0.0234 n=70
+SEG1852 seg21_23 n=36 open_n=21 closed_n=15 open_mean=0.0049 closed_mean=0.0033 diff=0.0017 welch_t=0.078 welch_p=0.9386 all_mean=0.0042 share_mean=0.5677
+SEG1852 seg24_26 n=34 open_n=21 closed_n=13 open_mean=-0.0080 closed_mean=0.0390 diff=-0.0470 welch_t=-2.258 welch_p=0.0343 all_mean=0.0100 share_mean=0.5799
+YEAR1852 2021 n=12 open_n=9 closed_n=3 open_mean=0.0070 closed_mean=0.0508 diff=-0.0438 all_fwd_mean=0.0180 share_mean=0.6652 endopen_n=7
+YEAR1852 2022 n=12 open_n=7 closed_n=5 open_mean=0.0113 closed_mean=0.0097 diff=0.0016 all_fwd_mean=0.0106 share_mean=0.5691 endopen_n=6
+YEAR1852 2023 n=12 open_n=5 closed_n=7 open_mean=-0.0076 closed_mean=-0.0217 diff=0.0141 all_fwd_mean=-0.0158 share_mean=0.4687 endopen_n=7
+YEAR1852 2024 n=12 open_n=6 closed_n=6 open_mean=-0.0100 closed_mean=0.0421 diff=-0.0521 all_fwd_mean=0.0161 share_mean=0.4950 endopen_n=8
+YEAR1852 2025 n=12 open_n=9 closed_n=3 open_mean=0.0210 closed_mean=0.0575 diff=-0.0365 all_fwd_mean=0.0302 share_mean=0.7337 endopen_n=10
+YEAR1852 2026 n=10 open_n=6 closed_n=4 open_mean=-0.0496 closed_mean=0.0205 diff=-0.0701 all_fwd_mean=-0.0216 share_mean=0.4971 endopen_n=5
+EXTREME1852 worst5=2023-12:share0.14:fwd-0.1534,2022-03:share0.26:fwd-0.1345,2026-09:share0.57:fwd-0.1076,2024-05:share0.70:fwd-0.0969,2021-12:share1.00:fwd-0.0820 best5=2026-07:share0.00:fwd0.0785,2021-10:share0.00:fwd0.0805,2022-10:share0.44:fwd0.0993,2022-04:share0.21:fwd0.1080,2024-08:share0.45:fwd0.2061
+TRIALS1852 groupings=2 predeclared (share-majority, month-end state) x fwd + 1 mechanical same-month contrast; threshold 0.5 frozen majority, no scan, no gate tuning, no split-half, no passing verdict (292); monthly fwd non-overlapping but share autocorrelated -> t/p optimistic; EW gross no cost, incl ST/low-price (1765 caliber)
+NOTE1852 description only; compare 1796 (gate picks beta timing not stock excess), 1801 (positive contribution concentrated 2024/2026), 1811 (absence pricing divergence = blocked excess); this item adds only the ex-ante monthly-share -> next-month EW cut, does not re-claim those conclusions.
