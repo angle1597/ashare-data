@@ -2269,8 +2269,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1749. DAILY_2026-12-13增量1740-1744校验。交付 research/helper/1749_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 16:48 增量1740-1744校验5/5(checks16 fails0),新增过线宣称0,DAILY未并入记缺口,非22:00终版(1749_task)。
 
 ### GS节（自续写 2026-12-13 16:48，1745负贡献78%/1746 pct_r20未过/1747多日串79%/1748勾选表，续写1750–1754；不扫阈值、不挑月份）
-1750. 其余三负组构成：1745其余三负组占全部负贡献21.78%的逐组/逐月构成，只描述。交付 research/helper/1750_task/（report.md+run.py+output.txt，按P2固定表）
-1751. sz002789 pct_r20三项分位构成：1746信号日三项分位与13个pre出现日的分位构成，只描述。交付 research/helper/1751_task/（report.md+run.py+output.txt，按P2固定表）
-1752. 多日串三条逐串构成：1747多日串3条各自的日期/候选/逐年构成，只描述。交付 research/helper/1752_task/（report.md+run.py+output.txt，按P2固定表）
-1753. 共同确认点与九项勾选联动：1748共同确认点对九项勾选的联动清单，只记录待12-14前冻结。交付 research/helper/1753_task/（report.md+run.py+output.txt，按P2固定表）
-1754. DAILY_2026-12-13增量1745-1749校验。交付 research/helper/1754_task/（report.md+run.py+output.txt，按P2固定表）
+1750. 其余三负组构成：1745其余三负组占全部负贡献21.78%的逐组/逐月构成，只描述。交付 research/helper/1750_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 16:53 其余三负组全在2022-04(k=5/8/8同入场同卖出21笔),dw全正合计+0.066667×月-等权log-0.003074,贡献-0.000205占负贡献21.78%、净基准差-14.49%,组内4:1:1,只描述不报过线(1750_task)。
+1751. sz002789 pct_r20三项分位构成：1746信号日三项分位与13个pre出现日的分位构成，只描述。交付 research/helper/1751_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 16:53 焦点日2024-03-29 pct_r20=0.5803唯一不过且低于13个pre日全部(中位0.8061最低0.6472),pct_amt=0.1161/pct_off60=0.0634均过,13日binding amt8/off60 4/r20 1,只描述不报过线(1751_task)。
+1752. 多日串三条逐串构成：1747多日串3条各自的日期/候选/逐年构成，只描述。交付 research/helper/1752_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 16:53 多日串3条逐串:串3 2021-11-10~11占360的16.67%、串6 2024-02-23~03-04七日210占58.33%且占2024年100%、串8 2026-11-11~13占25.00%,12日全无候选,只描述不报过线(1752_task)。
+1753. 共同确认点与九项勾选联动：1748共同确认点对九项勾选的联动清单，只记录待12-14前冻结。交付 research/helper/1753_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 16:53 共同确认点5项对九项勾选45格联动矩阵(直接23/通用4/待核实2/无直接16),全待勾选只记录待12-14前冻结不替裁定,checks78/78(1753_task)。
+1754. DAILY_2026-12-13增量1745-1749校验。交付 research/helper/1754_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 16:53 增量1745-1749校验5/5(checks21 fails0),新增过线宣称0,DAILY未并入记缺口,非22:00终版(1754_task)。
+
+### GT节（自续写 2026-12-13 16:53，1750三负组同月/1751 binding构成/1752串6独占2024/1753联动矩阵，续写1755–1759；不扫阈值、不挑月份）
+1755. 三负组同入场同卖出构成：1750三组同入场2022-03-31同卖出2022-04-18的21笔逐组构成，只描述。交付 research/helper/1755_task/（report.md+run.py+output.txt，按P2固定表）
+1756. 13日binding构成：1751 binding amt8/off60 4/r20 1的逐日分位余量构成，只描述。交付 research/helper/1756_task/（report.md+run.py+output.txt，按P2固定表）
+1757. 串6七日逐日构成：1752串6七日210的逐日候选/gate构成，只描述。交付 research/helper/1757_task/（report.md+run.py+output.txt，按P2固定表）
+1758. 联动矩阵直接23格逐项：1753直接23格逐共同点/逐九项构成，只记录待12-14前冻结。交付 research/helper/1758_task/（report.md+run.py+output.txt，按P2固定表）
+1759. DAILY_2026-12-13增量1750-1754校验。交付 research/helper/1759_task/（report.md+run.py+output.txt，按P2固定表）
