@@ -1,0 +1,62 @@
+BASE2186 sha0=1f77c24c1b761660e37f705ebbaaf385f1ba8c6d anchors=310/314/315 unverified=4 window=[2026-12-14T09:00:00+08:00,2026-12-14T09:25:00+08:00)
+SCHED 09:00 主执行 进窗宣告 DUE_FINAL_RECHECK；冻结基线 sha0/三锚310·314·315/UNVERIFIED=4；窗前复核不顶替 || 未宣告也已进窗，禁落码
+SCHED 09:01 主执行 PAT get-file 拉现行生成器 blob sha 并记录拉取时点 || 拉不到/status非200 -> DEGRADED_UNKNOWN 立即宣告、禁落码
+SCHED 09:02 复核者 现行 sha 与 sha0 比对 || 任一不同 -> STALE_GENERATOR_CHANGED 立即宣告（不等09:25）、禁自动落码
+SCHED 09:03 复核者 锚A1：310行落点调用精确文本唯一命中+行/上下文哈希 || 缺失/重复/文本变=RED；仅行号移=AMBER；上下文变=REVIEW
+SCHED 09:04 复核者 锚A1 判定落记（行号/哈希/等级） || 未落记视为未复核，仍 DUE、禁落码
+SCHED 09:05 复核者 锚A3：314行打印字面 check_date=UNVERIFIED 精确唯一+哈希 || 同09:03分级
+SCHED 09:06 复核者 锚A3 判定落记 || 未落记视为未复核，仍 DUE、禁落码
+SCHED 09:07 复核者 锚A2：315行模板调用精确文本唯一命中+行/上下文哈希 || 同09:03分级
+SCHED 09:08 复核者 锚A2 判定落记 || 未落记视为未复核，仍 DUE、禁落码
+SCHED 09:09 复核者 全文件 UNVERIFIED 计数须=4 || ≠4 -> RED，规格失效须重出
+SCHED 09:10 复核者 汇总总判定 GREEN/AMBER/REVIEW/RED（取最重一级） || 判定不出 -> 仍 DUE、禁落码，不猜
+SCHED 09:11 主执行 写复核记录：完成时点+所对 sha+总判定+三锚哈希 || 无记录=无合格复核，09:25 照常降级
+SCHED 09:12 宣告 按总判定宣告唯一状态（见判定函数） || GREEN/AMBER且sha合才解除禁落码；其余维持禁止
+SCHED 09:13 主执行 若已 VALID：落码前再拉一次 sha 防窗内变更；未 VALID：补跑缺项 || sha 再变 -> 立即 STALE，VALID 作废
+SCHED 09:14 复核者 未完成项续跑/复核记录补全 || 仍 DUE、禁落码
+SCHED 09:15 主执行 进度自检：sha/三锚/计数/记录四项齐否，缺项点名 || 缺任一 -> 仍 DUE、禁落码
+SCHED 09:16 复核者 缺项补跑（只补缺，不重判已记项） || 仍 DUE、禁落码
+SCHED 09:17 主执行 若 REVIEW：人工看邻行语义；若 RED/STALE：停自动路径 || REVIEW 未重判前禁自动落码；RED 须重出规格
+SCHED 09:18 复核者 REVIEW 重判或维持；其余情形续补缺项 || 无新合格判定 -> 状态不变
+SCHED 09:19 主执行 二次 sha 拉取与比对（防窗内提交） || 变化 -> 立即 STALE 宣告
+SCHED 09:20 宣告 未 VALID 则升级提醒：距降级宣告剩5分钟，点名缺项 || 仍 DUE、禁落码，不延期
+SCHED 09:21 复核者 最后补跑窗口：只做能在一分钟内落记的缺项 || 做不完不算合格，不预支
+SCHED 09:22 主执行 复核记录完整性终检（时点在窗内+sha合+判定合法） || 任一不合 -> 不合格，09:25 降级
+SCHED 09:23 宣告 预宣告：合格则 VALID 持续至15:00或sha变；不合格则09:25降级 || 预宣告不改变状态
+SCHED 09:24 主执行 窗内最后一分钟：合格记录须在此分钟内完成落记（<09:25:00） || 09:25:00 起完成的一律迟到，不追溯首日
+SCHED 09:25 宣告 出窗判定：有合格窗内复核 -> VALID 持续；无 -> EXPIRED_DEGRADED 降级宣告 || 降级即禁自动落码；迟到复核只恢复后续 VALID_NEXT_USE_ONLY
+CASE S1_sha_same_anchors_green_in_window now=09:12:00 got=VALID_GREEN_FIRST_DAY want=VALID_GREEN_FIRST_DAY action=announce_valid_apply_by_exact_text_until_1500_or_sha_change
+PASS S1_sha_same_anchors_green_in_window
+CASE S2_sha_changed_stale_immediate_0902 now=09:02:00 got=STALE_GENERATOR_CHANGED want=STALE_GENERATOR_CHANGED action=announce_now_no_auto_apply_rerun_on_current_sha
+PASS S2_sha_changed_stale_immediate_0902
+CASE S3a_no_recheck_0920_still_due now=09:20:00 got=DUE_FINAL_RECHECK want=DUE_FINAL_RECHECK action=in_window_recheck_now_no_apply_until_green_or_amber
+PASS S3a_no_recheck_0920_still_due
+CASE S3b_no_recheck_0925_expired now=09:25:00 got=EXPIRED_DEGRADED want=EXPIRED_DEGRADED action=announce_at_0925_no_auto_apply_final_recheck_missed
+PASS S3b_no_recheck_0925_expired
+CASE B1_0900_exact_window_start_due now=09:00:00 got=DUE_FINAL_RECHECK want=DUE_FINAL_RECHECK action=in_window_recheck_now_no_apply_until_green_or_amber
+PASS B1_0900_exact_window_start_due
+CASE B2_092459_still_due_not_expired now=09:24:59 got=DUE_FINAL_RECHECK want=DUE_FINAL_RECHECK action=in_window_recheck_now_no_apply_until_green_or_amber
+PASS B2_092459_still_due_not_expired
+CASE B3_092500_exact_expired now=09:25:00 got=EXPIRED_DEGRADED want=EXPIRED_DEGRADED action=announce_at_0925_no_auto_apply_final_recheck_missed
+PASS B3_092500_exact_expired
+CASE B4_recheck_done_092459_valid now=09:25:00 got=VALID_GREEN_FIRST_DAY want=VALID_GREEN_FIRST_DAY action=announce_valid_apply_by_exact_text_until_1500_or_sha_change
+PASS B4_recheck_done_092459_valid
+CASE B5_recheck_done_092500_late_next_use_only now=09:25:00 got=VALID_NEXT_USE_ONLY want=VALID_NEXT_USE_ONLY action=announce_late_no_retroactive_first_day
+PASS B5_recheck_done_092500_late_next_use_only
+CASE B6_pre_window_recheck_085959_not_satisfy now=09:25:00 got=EXPIRED_DEGRADED want=EXPIRED_DEGRADED action=announce_at_0925_no_auto_apply_final_recheck_missed
+PASS B6_pre_window_recheck_085959_not_satisfy
+CASE B7_sha_unknown_fail_closed now=09:01:00 got=DEGRADED_UNKNOWN want=DEGRADED_UNKNOWN action=announce_now_no_auto_apply_rerun_2177
+PASS B7_sha_unknown_fail_closed
+CASE B8_amber_in_window_valid_relocate now=09:12:00 got=VALID_AMBER_RELOCATE_FIRST_DAY want=VALID_AMBER_RELOCATE_FIRST_DAY action=announce_valid_apply_by_exact_text_until_1500_or_sha_change
+PASS B8_amber_in_window_valid_relocate
+CASE B9_review_in_window_no_auto_apply now=09:12:00 got=REVIEW_NO_AUTO_APPLY want=REVIEW_NO_AUTO_APPLY action=announce_now_manual_review_then_rejudge
+PASS B9_review_in_window_no_auto_apply
+CASE B10_sha_changes_after_valid_stale now=09:13:00 got=STALE_GENERATOR_CHANGED want=STALE_GENERATOR_CHANGED action=announce_now_no_auto_apply_rerun_on_current_sha
+PASS B10_sha_changes_after_valid_stale
+PASS schedule_covers_0900_to_0925_each_minute_once
+PASS schedule_every_row_has_owner_action_fallback
+PASS degrade_announce_points_present
+ENUM2186 combos=120 all_single_known_state=True
+PASS enum_all_single_known_state
+PASS no_valid_when_sha_unknown_or_changed
+SUMMARY checks=19 pass=19 fail=0
