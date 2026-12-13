@@ -1,0 +1,30 @@
+PASS 逐字原文5段齐全且均入report
+PASS 冲突本体成立:true分支与恒false通则并存
+PASS 四码定义齐全
+PASS 两种裁法齐全且substitute_used取值互斥
+PASS 裁法A逐码列影响(4/4)
+PASS 裁法B逐码列影响(4/4)
+PASS 两裁法均列1681字段影响
+PASS 两裁法均列记录器校验
+PASS 两裁法均列通则/口径改法
+PASS report含A/B两表与待冻结
+PASS report不替裁定不判定就绪
+PASS report含P2固定表
+PASS report保留未核实
+PASS 作用域问题已记录(1703对象E5/E6/E8/E10 vs signal_price盘前已知)
+裁法A 替代源允许但substitute_used=true且单独标记（改1703通则为例外条款）
+  not_captured: 不套用：非缺失，status不记missing、missing_reason留空
+  route_unverified: 不套用：只表路线未验证，不表已用替代源（沿1713缺口4）
+  script_not_ready: 不受影响：仍只表E6脚本未盘前就绪
+  upstream_missing: 不因替代源触发；派生量须继承substitute标记与否待冻结明示
+  1681字段: signal_price保留prev_close_raw值；price_source二选一保留；增substitute_kind联动；dev_auction_signal_pct按signal_price冻结定义算且须可分层标记；除权差异未核实
+  记录器校验: price_source=prev_close_raw⇔substitute_kind=prev_close_raw⇔substitute_used=true；official_preclose⇒false+kind留空；白名单外true一律拒；汇总须能按substitute_used分层/剔除
+裁法B 恒false通则优先、替代源禁用/只记missing（改signal_price口径）
+  not_captured: 被迫承接：官方preclose未到记status=missing+not_captured，但语义被拉伸（prev_close本身并非未采到）
+  route_unverified: 仅当官方preclose路线未验证时并列，不表禁用本身
+  script_not_ready: 不受影响：仍只表E6脚本未盘前就绪
+  upstream_missing: 传导新增：dev_auction_signal_pct因signal_price缺失记upstream_missing+upstream_ref
+  1681字段: signal_price在官方preclose到源前留空(空≠0)、price_source不得填prev_close_raw；等于把1681冻结定义由前收原始价改成官方preclose专属，口径变更须留痕/新编号；W4 prev_close/limit_price分列字段是否同禁待冻结明示
+  记录器校验: substitute_used=true一律拒；price_source=prev_close_raw一律拒；signal_price空⇒status=missing且missing_reason非空；substitute_kind恒空或删字段
+checks 14/14 PASS
+note: 只记录两种裁法及影响待12-14前冻结，不替裁定、不判定就绪、不报过线；官方preclose到源时点/除权差异/1672的20字段未核实
