@@ -1,0 +1,35 @@
+1505 W4 lt020 slack critical-margin registration (descriptive only, no filter)
+source: 1500_task/output.txt inherited 4dp A/B; new_params=0; no pass/fail
+A=2021:+0.0000 2022:+0.0000 2023:+0.0000 2024:+0.0000 2025:+0.0000 2026:-0.1415
+B=2021:-0.0270 2022:+0.1467 2023:+0.0000 2024:+0.1471 2025:+0.0000 2026:+0.0887
+unit_2021_deduction=0.0270 offset_cap_inherited=0.2830 offset_cap/unit=10.4815
+
+scenario | B_S | A_S | |A_S| | slack=B_S-|A_S| | crit_mult=slack/0.027 | slack_after_1_deduction | remaining_mult_after_1 | crit_deduction_amount=slack | slack/B2022 | slack/B2024 | slack/offset_cap
+base[2026] | +0.0887 | -0.1415 | 0.1415 | -0.0528 | -1.9556 | -0.0798 | -2.9556 | -0.0528 | -0.3599 | -0.3589 | -0.1866
++2022[2026,2022] | +0.2354 | -0.1415 | 0.1415 | +0.0939 | +3.4778 | +0.0669 | +2.4778 | +0.0939 | +0.6401 | +0.6383 | +0.3318
++2022+2021[2026,2022,2021] | +0.2084 | -0.1415 | 0.1415 | +0.0669 | +2.4778 | +0.0399 | +1.4778 | +0.0669 | +0.4560 | +0.4548 | +0.2364
++2024[2026,2024] | +0.2358 | -0.1415 | 0.1415 | +0.0943 | +3.4926 | +0.0673 | +2.4926 | +0.0943 | +0.6428 | +0.6411 | +0.3332
++2024+2021[2026,2024,2021] | +0.2088 | -0.1415 | 0.1415 | +0.0673 | +2.4926 | +0.0403 | +1.4926 | +0.0673 | +0.4588 | +0.4575 | +0.2378
++2022+2024[2026,2022,2024] | +0.3825 | -0.1415 | 0.1415 | +0.2410 | +8.9259 | +0.2140 | +7.9259 | +0.2410 | +1.6428 | +1.6383 | +0.8516
++2022+2024+2021[2026,2022,2024,2021] | +0.3555 | -0.1415 | 0.1415 | +0.2140 | +7.9259 | +0.1870 | +6.9259 | +0.2140 | +1.4588 | +1.4548 | +0.7562
+
+composition (slack = base_slack + added B contributions; base_slack=-0.0528):
++2022[2026,2022]: slack +0.0939 = base -0.0528 + (+0.1467) ; added_total=+0.1467 ; B2022=+0.1467 (+5.4333 units, 1.0000xB2022, 0.9973xB2024)
++2022+2021[2026,2022,2021]: slack +0.0669 = base -0.0528 + (+0.1467) + (-0.0270) ; added_total=+0.1197 ; B2022=+0.1467 (+5.4333 units, 1.0000xB2022, 0.9973xB2024) B2021=-0.0270 (-1.0000 units, 0.1840xB2022, 0.1835xB2024)
++2024[2026,2024]: slack +0.0943 = base -0.0528 + (+0.1471) ; added_total=+0.1471 ; B2024=+0.1471 (+5.4481 units, 1.0027xB2022, 1.0000xB2024)
++2024+2021[2026,2024,2021]: slack +0.0673 = base -0.0528 + (+0.1471) + (-0.0270) ; added_total=+0.1201 ; B2024=+0.1471 (+5.4481 units, 1.0027xB2022, 1.0000xB2024) B2021=-0.0270 (-1.0000 units, 0.1840xB2022, 0.1835xB2024)
++2022+2024[2026,2022,2024]: slack +0.2410 = base -0.0528 + (+0.1467) + (+0.1471) ; added_total=+0.2938 ; B2022=+0.1467 (+5.4333 units, 1.0000xB2022, 0.9973xB2024) B2024=+0.1471 (+5.4481 units, 1.0027xB2022, 1.0000xB2024)
++2022+2024+2021[2026,2022,2024,2021]: slack +0.2140 = base -0.0528 + (+0.1467) + (+0.1471) + (-0.0270) ; added_total=+0.2668 ; B2022=+0.1467 (+5.4333 units, 1.0000xB2022, 0.9973xB2024) B2024=+0.1471 (+5.4481 units, 1.0027xB2022, 1.0000xB2024) B2021=-0.0270 (-1.0000 units, 0.1840xB2022, 0.1835xB2024)
+
+single-year B contribution scale:
+B2022=+0.1467 = 5.4333 units of 0.027; base deficit |-0.0528| consumes 0.3599 of B2022; one 2021 deduction consumes 0.1840 of B2022
+B2024=+0.1471 = 5.4481 units of 0.027; base deficit |-0.0528| consumes 0.3589 of B2024; one 2021 deduction consumes 0.1835 of B2024
+B2022+B2024=+0.2938 = 10.8815 units; (B2022+B2024)/offset_cap=1.0382
+
+reading (descriptive, no filter set):
+- base[2026] slack -0.0528 is already negative: crit_mult -1.9556, i.e. 1.9556 units short before any 2021-style deduction; after one deduction slack -0.0798, remaining_mult -2.9556.
+- +2022 slack +0.0939 bears 3.4778 units; after one deduction +0.0669 remains (2.4778 units), matching the +2022+2021 row.
+- +2024 slack +0.0943 bears 3.4926 units; after one deduction +0.0673 remains (2.4926 units), matching the +2024+2021 row.
+- +2022+2024 slack +0.2410 bears 8.9259 units; after one deduction +0.2140 remains (7.9259 units), matching the +2022+2024+2021 row.
+- crit_deduction_amount equals slack itself in every row: a further deduction larger than slack (when slack>0) would push slack below zero.
+conclusion: descriptive registration only; no filter, no pass candidate, new_params=0.
