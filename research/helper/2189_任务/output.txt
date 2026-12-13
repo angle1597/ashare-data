@@ -1,0 +1,22 @@
+PASS orig_2184_short_has_rollback_and_second_terminal 首FAIL停汇总+回退≤1次、二次FAIL才终态
+PASS orig_2184_landing_interim_no_terminal_code
+PASS orig_2184_short_alone_lacks_explicit_pause_ne_terminal 短句本身未明示,须定版句补明(实质区分在落地语义段)
+PASS orig_2183_first_fail_not_stop_rollback
+PASS orig_2183_second_fail_terminal_stop
+PASS final_sentence_explicit_pause_ne_terminal 停汇总=暂停待回退≠终态停记（首FAIL停汇总仅暂停官方汇总待回退≤1次重跑，不给终态码、不入S9；终态停记仅二次FAIL落NO_GO_REFUSE_DENOM）
+COMBO C/fail1/SUMMARY/rb0 matrix_terminal=False card_with_sentence=False card_without=True
+PASS surface_C/fail1/SUMMARY/rb0_cleared_with_sentence
+PASS surface_C/fail1/SUMMARY/rb0_true_conflict_without_sentence
+COMBO C/fail1/SUMMARY/rb1 matrix_terminal=False card_with_sentence=False card_without=True
+PASS surface_C/fail1/SUMMARY/rb1_cleared_with_sentence
+PASS surface_C/fail1/SUMMARY/rb1_true_conflict_without_sentence
+REACHABLE n=24
+PASS reachable_24
+CONFLICTS with_sentence=0 []
+CONFLICTS without_sentence=2 [('C', 1, 'SUMMARY', 0), ('C', 1, 'SUMMARY', 1)]
+PASS conflicts_zero_with_sentence
+PASS conflicts_exactly_2_without_sentence
+PASS second_fail_terminal_unchanged_6
+PASS first_fail_pause_rollback_le1
+SUMMARY checks=15 pass=15 fail=0
+checks 15/15
