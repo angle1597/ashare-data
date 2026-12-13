@@ -1,0 +1,45 @@
+TEMPLATE_FIELDS 21
+FIELD date str True 入账日,首日=2026-12-14
+FIELD leg enum:62冷门/W4/恐慌/正式09:32 True 分腿判定,合并仅描述
+FIELD day_kind enum:NORMAL/A_无信号有心跳证据/B_全事前失败/C1_发出未知/C2a_核查记录缺失/C2b_填充记录缺失 True 2143空账归属;无证据无信号改记C1
+FIELD heartbeat_evidence bool True A类必填True,否则C1
+FIELD issued int>=0|null True 发出数;仅C1可为null(不编分母)
+FIELD precheck_fail int>=0 True 事前失败(含isST留空ISST_BLANK_1209_1211),双失败事前优先单计
+FIELD attempts int>=0 True 尝试=可执行;填充分母
+FIELD filled int>=0 True 填充数
+FIELD not_issued int>=0 False gate关未发出,不计任何分母
+FIELD executable_rate float|null False attempts/issued;0/0记null(NA)永不记0%
+FIELD fill_rate float|null False filled/attempts;attempts=0记null
+FIELD cum_issued int>=0 True 累计发出(可执行率里程碑分母)
+FIELD cum_attempts int>=0 True 累计尝试(填充率里程碑分母)
+FIELD cum_executable_success int>=0 True 累计可执行成功=累计attempts
+FIELD cum_fill_success int>=0 True 累计填充成功=累计filled
+FIELD stop_check_executable enum:NA/未达里程碑/判停/达标/未判定 True 2137里程碑30/43/97/385,各率自身分母
+FIELD stop_check_fill enum:NA/未达里程碑/判停/达标/未判定 True 填充里程碑须等尝试=M,里程碑间不偷看
+FIELD zero_days int>=0 True A类累计
+FIELD missing_days int>=0 True C1累计;缺失日10%/30%线沿2143不动
+FIELD slippage_p95 float|null False 滑点线0.15%沿2117;无填充样本n=0记null
+FIELD notes str False 原因码/证据链接;事后信息不回改
+MILESTONES {30: (23, None), 43: (34, 43), 97: (81, 94), 385: (334, 359)}
+BLANK {"date": null, "leg": null, "day_kind": null, "heartbeat_evidence": null, "issued": null, "precheck_fail": null, "attempts": null, "filled": null, "not_issued": null, "executable_rate": null, "fill_rate": null, "cum_issued": null, "cum_attempts": null, "cum_executable_success": null, "cum_fill_success": null, "stop_check_executable": null, "stop_check_fill": null, "zero_days": null, "missing_days": null, "slippage_p95": null, "notes": null}
+FILL1 {"date": "2026-12-14", "leg": "62冷门", "day_kind": "NORMAL", "heartbeat_evidence": true, "issued": 3, "precheck_fail": 1, "attempts": 2, "filled": 1, "not_issued": 0, "executable_rate": 0.6666666666666666, "fill_rate": 0.5, "cum_issued": 3, "cum_attempts": 2, "cum_executable_success": 2, "cum_fill_success": 1, "stop_check_executable": "未达里程碑", "stop_check_fill": "未达里程碑", "zero_days": 0, "missing_days": 0, "slippage_p95": null, "notes": null} errs []
+CHECK 填例1无违规 PASS
+CHECK 填例1可执行率2/3 PASS
+CHECK 填例1填充率1/2 PASS
+CHECK 填例1未达里程碑不判停 PASS
+FILL2 {"date": "2026-12-14", "leg": "W4", "day_kind": "B_全事前失败", "heartbeat_evidence": true, "issued": 2, "precheck_fail": 2, "attempts": 0, "filled": 0, "not_issued": null, "executable_rate": 0.0, "fill_rate": null, "cum_issued": 2, "cum_attempts": 0, "cum_executable_success": 0, "cum_fill_success": 0, "stop_check_executable": "未达里程碑", "stop_check_fill": "NA", "zero_days": 0, "missing_days": 0, "slippage_p95": null, "notes": null} errs []
+CHECK 填例2无违规 PASS
+CHECK 填例2可执行率0/2=0 PASS
+CHECK 填例2填充率NA非0% PASS
+CHECK 里程碑97/81判停 PASS
+CHECK 里程碑97/82未判定 PASS
+CHECK 里程碑97/94达标 PASS
+CHECK 里程碑30/23判停 PASS
+CHECK 里程碑30/30未判定达标不可能 PASS
+CHECK 里程碑43/43达标 PASS
+CHECK 里程碑385/334判停 PASS
+CHECK 0/0记NA PASS
+CHECK 负测试filled>attempts捕获 PASS
+CHECK 负测试A无证据捕获 PASS
+CHECK 负测试空白模板必填缺失捕获 PASS
+SUMMARY checks=18 pass=18 fail=0
