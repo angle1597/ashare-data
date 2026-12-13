@@ -1,0 +1,34 @@
+SRC2166 {'rows': 8, 'issued': 6, 'attempts': 3, 'filled': 2, 'attempt_filled': 2, 'attempt_unfilled': 1, 'filled_verified': None, 'filled_downgraded': None, 'main_counted': None}
+SRC2167 {'rows': 8, 'issued': 6, 'attempts': 3, 'filled': 2, 'filled_verified': 0, 'filled_downgraded': 2, 'unfilled': 1, 'main_denom': 0}
+SRC2171 cross_filled=2 verified=未单列/未核实 denom2167_main=0
+SRC2175 A_construct=(6,3,2) A_sourced=(6,3,None)->NO_GO_REFUSE_DENOM
+PASS src2166_filled2_no_verified_field
+PASS src2166_possible_verified_range_0_1_2_unknown filled=2 alone cannot pin verified; imputing 2 or 0 both unsourced
+PASS src2167_verified0_explicit_partition
+PASS src2167_zero_is_downgrade_scenario_not_A
+PASS explicit0_ne_missing_None
+PASS derive_2166_style_None
+PASS derive_2167_style_explicit0
+PASS derive_construct_verified2_recordable construct only, not 2166 source data
+PASS derive_partial_1verified_1unclassified_None partial classification -> whole denom None, not 1
+PASS derive_verified_missing_main_counted_None
+PASS derive_downgraded_counted_D2
+PASS derive_no_filled_rows_explicit0 0 recordable only when filled set explicitly empty/classified
+CASE A_sourced_missing_refused -> NO_GO_REFUSE_DENOM (exp NO_GO_REFUSE_DENOM)
+PASS A_sourced_missing_refused
+CASE A_construct_verified2_main -> GO_PAPER_MAIN (exp GO_PAPER_MAIN)
+PASS A_construct_verified2_main
+CASE B_downgrade_explicit0_record_only -> GO_RECORD_ONLY (exp GO_RECORD_ONLY)
+PASS B_downgrade_explicit0_record_only
+CASE noGAP_explicit0_attempts_only -> GO_RECORD_ATTEMPTS_ONLY (exp GO_RECORD_ATTEMPTS_ONLY)
+PASS noGAP_explicit0_attempts_only
+CASE GAP_missing_still_refused_not_record_only -> NO_GO_REFUSE_DENOM (exp NO_GO_REFUSE_DENOM)
+PASS GAP_missing_still_refused_not_record_only
+CASE reconciler_fail_missing_refused -> NO_GO_REFUSE_DENOM (exp NO_GO_REFUSE_DENOM)
+PASS reconciler_fail_missing_refused
+PASS neg_impute_filled_as_verified_rejected filled=2 != verified=2 without per-row split
+PASS neg_impute_zero_from_2167_rejected 2167 downgrade 0 cannot fill A-scenario None
+PASS neg_attempts3_as_denom_rejected 2175: attempts=3 masquerading as denom>0 masked the gap
+PASS neg_hierarchy_fv_gt_attempts
+CONCLUSION 2166 filled=2无verified单列->denom_main_filled_verified=None不可记(非0非2);2167的0为降级分区明示可记但不适用于A;首日须逐行filled_verified/filled_downgraded+main_counted明示且对账PASS才可记,缺失落2175行2 NO_GO_REFUSE_DENOM。正式过线0不报过线。
+SUMMARY checks=22 pass=22 fail=0
