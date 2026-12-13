@@ -1,0 +1,14 @@
+SYNTHETIC2281 synthetic cases only, no market data, criterion only, no orders
+FROZEN_RULES2281 {'name': ['strip', 'casefold'], 'code': ['strip'], 'price': ['numeric'], 'date': ['date_iso']}
+CHECK2281 C1 frozen=False expected_pass=False got_pass=False reason=unfrozen_format_or_value_diff:name ok=True note=unfrozen space diff
+CHECK2281 C2 frozen=False expected_pass=False got_pass=False reason=unfrozen_format_or_value_diff:name ok=True note=unfrozen case diff
+CHECK2281 C3 frozen=False expected_pass=False got_pass=False reason=unfrozen_format_or_value_diff:price ok=True note=unfrozen numeric repr diff
+CHECK2281 C4 frozen=False expected_pass=False got_pass=False reason=unfrozen_format_or_value_diff:date ok=True note=unfrozen date format diff
+CHECK2281 C5 frozen=False expected_pass=True got_pass=True reason=exact_equal ok=True note=unfrozen exact equal
+CHECK2281 C6 frozen=True expected_pass=True got_pass=True reason=equal_after_frozen_normalization ok=True note=frozen whitelist strip/casefold/numeric/date_iso all normalize equal
+CHECK2281 C7 frozen=True expected_pass=False got_pass=False reason=diff_after_allowed_normalization:code ok=True note=frozen but code casefold not in whitelist
+CHECK2281 C8 frozen=True expected_pass=False got_pass=False reason=not_normalizable:price:numeric separator/space not in whitelist ok=True note=frozen but thousand separator not in whitelist
+CHECK2281 C9 frozen=True expected_pass=False got_pass=False reason=diff_after_allowed_normalization:price ok=True note=frozen normalized value still differs
+CHECK2281 C10 frozen=True expected_pass=False got_pass=False reason=field_set_diff ok=True note=frozen missing field
+CHECK2281 C11 frozen=True expected_pass=False got_pass=False reason=not_normalizable:date:date format not in whitelist ok=True note=frozen date format outside whitelist
+SUM2281 checks=11 passed=11 failed=0 formal_pass_candidates=0 conclusion=unfrozen_any_format_diff_fail_closed;frozen_whitelist_only;outside_whitelist_fail_closed
