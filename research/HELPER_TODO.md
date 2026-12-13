@@ -2954,8 +2954,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 2253. 2248串联重判输入冻结快照判据：08:30快照清单构成/截止后解除证据落记下一轮，任一线未清维持NO_GO+STOP，只判据不下单。交付 research/helper/2253_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 05:17 08:30快照冻结、截止后证据入下一轮，任一线未清NO_GO+STOP全清仅重判，checks3/3，正式过线0（2253_任务）。
 
 ### AZ节（自续写 2026-12-14 05:17，2249-2253全交、正式过线0；按2249时戳来源/2250独立性/2252检测缺位，只派开盘前能改变执行的实证，不扫阈值救活、不换分半方式）
-2254. 2249时戳来源三级可信度与签字采信矩阵：system/exchange/signed_log与manual_claim逐组合判，来源未核实维持未落地，只判据不改代码。交付 research/helper/2254_任务/（report.md+run.py+output.txt，按P2固定表）
-2255. 2250验收人回避名单判据：验收人与执行人/裁决人/采集人任一重合即冲突，冲突落记不采信维持NO_GO+STOP，只判据不下单。交付 research/helper/2255_任务/（report.md+run.py+output.txt，按P2固定表）
-2256. 2251明示照发回执判据：09:00照发回执时戳/原文哈希/接收人三证据位，缺一视为未照发维持fail-closed，只判据不下单。交付 research/helper/2256_任务/（report.md+run.py+output.txt，按P2固定表）
-2257. 2252 B1-B8独立证据互斥判据：同一证据复用于多项检测是否计独立逐对判，复用降级缺位维持fail-closed，只判据不下单。交付 research/helper/2257_任务/（report.md+run.py+output.txt，按P2固定表）
-2258. 2253下一轮重判触发判据：截止后证据齐备时下一轮最早重判时刻/输入清单冻结，任一线未清维持NO_GO+STOP，只判据不下单。交付 research/helper/2258_任务/（report.md+run.py+output.txt，按P2固定表）
+2254. 2249时戳来源三级可信度与签字采信矩阵：system/exchange/signed_log与manual_claim逐组合判，来源未核实维持未落地，只判据不改代码。交付 research/helper/2254_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 05:29 system/exchange(L1)/signed_log(L2)在≤08:30:00采信、逾期不采信，manual_claim(L3)任何时刻来源未核实不采信维持未落地，checks21/21，正式过线0（2254_任务）。
+2255. 2250验收人回避名单判据：验收人与执行人/裁决人/采集人任一重合即冲突，冲突落记不采信维持NO_GO+STOP，只判据不下单。交付 research/helper/2255_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 05:29 验收人与执行人/裁决人/采集人任一重合即冲突落记不采信维持NO_GO+STOP，验收记录未核实按不采信，checks17/17，正式过线0（2255_任务）。
+2256. 2251明示照发回执判据：09:00照发回执时戳/原文哈希/接收人三证据位，缺一视为未照发维持fail-closed，只判据不下单。交付 research/helper/2256_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 05:29 09:00照发回执须时戳(≤09:00:00)/原文哈希/接收人三证据齐备相符，缺一/迟发/不符视为未照发维持fail-closed，checks6/6，正式过线0（2256_任务）。
+2257. 2252 B1-B8独立证据互斥判据：同一证据复用于多项检测是否计独立逐对判，复用降级缺位维持fail-closed，只判据不下单。交付 research/helper/2257_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 05:29 B1-B8同一证据复用不计独立、复用涉及项全降级缺位、任一缺位维持fail-closed，真实证据未核实按缺位，checks27/27，正式过线0（2257_任务）。
+2258. 2253下一轮重判触发判据：截止后证据齐备时下一轮最早重判时刻/输入清单冻结，任一线未清维持NO_GO+STOP，只判据不下单。交付 research/helper/2258_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 05:29 截止后四线证据齐备且输入清单冻结核实最早下一轮08:30冻结时重判，任一未清/未冻结/未核实维持NO_GO+STOP、全清仅重判不自动GO，checks10/10，正式过线0（2258_任务）。
+
+### BA节（自续写 2026-12-14 05:29，2254-2258全交、正式过线0；按2254 manual_claim不采信/2256回执三证据/2257复用降级，只派开盘前能改变执行的实证，不扫阈值救活、不换分半方式）
+2259. 2254 L1/L2来源降级触发判据：system/exchange/signed_log证据链断裂时降至manual_claim的逐项判据，降级即不采信维持未落地，只判据不改代码。交付 research/helper/2259_任务/（report.md+run.py+output.txt，按P2固定表）
+2260. 2255回避名单采集动作表：执行人/裁决人/采集人/验收人四名单采集人/命令/落点/时刻，任一名单无动作冲突不可判维持NO_GO+STOP，只动作表不下单。交付 research/helper/2260_任务/（report.md+run.py+output.txt，按P2固定表）
+2261. 2256回执哈希基准冻结判据：原文哈希基准生成时刻/生成人/与照发原文逐字核对法，基准未冻结回执不采信维持fail-closed，只判据不下单。交付 research/helper/2261_任务/（report.md+run.py+output.txt，按P2固定表）
+2262. 2257复用降级后补证判据：降级缺位项补独立证据的时限/新证据独立性复核，补证未齐维持fail-closed，只判据不下单。交付 research/helper/2262_任务/（report.md+run.py+output.txt，按P2固定表）
+2263. 2258下一轮重判输入清单构成判据：四线证据逐项清单/冻结哈希/缺项落点，任一缺项不触发重判维持NO_GO+STOP，只判据不下单。交付 research/helper/2263_任务/（report.md+run.py+output.txt，按P2固定表）
