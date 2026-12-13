@@ -2082,8 +2082,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1612. 月份/星期效应：W4/62信号按月、按星期的收益，判断是否季节性假象。交付 research/helper/1612_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 13:49 34格周t无一过Bonferroni(临界3.210最大2.415);62月份异质性强(Kruskal p中位0.0004,10月+6.96%/1月+5.02%)但每格约6回合与段行情混杂,不挑月份无过线(1612_task)。
 1613. 滚动样本外三：W4/62用36月训练12月测试滚动，参数选择稳定性与OOS终值。交付 research/helper/1613_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 13:49 36/12三折冻结版拼接OOS组合5:5终值1.7007(p10 1.5299,周t vs等权1.397),邻域重选版仅1.4522无增益;伪OOS诚实标注无过线(1613_task)。
 1614. 多重检验修正：本仓库已测方向总数估计，对最优几项做Bonferroni/BH修正后的显著性。交付 research/helper/1614_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 13:49 已测方向估计15000~18723,所需|z|门槛4.65~4.69,最优19统计量Bonferroni/BH修正后存活0/19;无过线定级不变(1614_task)。
-1615. 数据泄漏排查：W4/62所用特征是否含当日收盘后信息，逐特征时点清单。交付 research/helper/1615_task/（report.md+run.py+output.txt，按P2固定表）
-1616. 最大回撤与连亏：W4/62最大回撤、最长未创新高天数、最长连亏笔数，1万本金折算金额。交付 research/helper/1616_task/（report.md+run.py+output.txt，按P2固定表）
-1617. 持有期敏感：W4/62持有3/5/10/15日终值表，扣0.5%，两段。交付 research/helper/1617_task/（report.md+run.py+output.txt，按P2固定表）
-1618. DAILY终版收口：只允许1项，22:00终版并入1585–1599结论，其余审计类任务暂停，优先上面的实质性检验。交付 research/helper/1618_task/（report.md+run.py+output.txt，按P2固定表）
+1615. 数据泄漏排查：W4/62所用特征是否含当日收盘后信息，逐特征时点清单。交付 research/helper/1615_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 13:56 查出真前视:62 gate above[t]用入场日收盘(156/1430天与lag版翻转、78天靠当日收盘打开),终值2.5349须标含同日gate信息待lag重跑;价≥3/amt20前复权水平含未来因子;双腿信号本体时点干净,无过线(1615_task)。
+1616. 最大回撤与连亏：W4/62最大回撤、最长未创新高天数、最长连亏笔数，1万本金折算金额。交付 research/helper/1616_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 13:56 0.5%下62最大回撤中位-21.57%/未创新高274日/连亏12笔,W4 -33.38%/271日/6笔(回撤集中2026),5:5组合-19.02%/169日;锚点精确对齐无过线(1616_task)。
+1617. 持有期敏感：W4/62持有3/5/10/15日终值表，扣0.5%，两段。交付 research/helper/1617_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 13:56 W4持3/5/10/15日终值1.1926/1.1225/0.3755/0.3276边只在1日;62为1.0286/1.6103/2.5349/1.8439倒U原10日最高;8格不挑最优无过线(1617_task)。
+1618. DAILY终版收口：只允许1项，22:00终版并入1585–1599结论，其余审计类任务暂停，优先上面的实质性检验。交付 research/helper/1618_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 13:56 预写版:逐字抽1585-1614三十结论校验30/30过线0,DAILY增量稿在1618_task/标注非22:00终版,终版待并入缺85号与后续结论(1618_task)。
 1619. 总结报告：帮手全部项目中过线/证伪/未定清单，各一句数字结论，只用已有output.txt数字，禁止手写。交付 research/helper/1619_task/（report.md+run.py+output.txt，按P2固定表）
+
+### FS节（自续写 2026-12-13 13:56，1615查出62 gate同日收盘前视优先修复验证；不扫新参数）
+1620. 62 gate lag重跑：above[t-1]版全样本终值/两段/逐年/周t vs原版2.5349，量化前视贡献。交付 research/helper/1620_task/（report.md+run.py+output.txt，按P2固定表）
+1621. 62前复权水平修正：价≥3与amt20改不复权/点时口径重跑终值差。交付 research/helper/1621_task/（report.md+run.py+output.txt，按P2固定表）
+1622. W4开盘带竞价可执行：09:25竞价价与开盘价偏差分布代理检验，带内信号竞价时点可判定率。交付 research/helper/1622_task/（report.md+run.py+output.txt，按P2固定表）
+1623. 62封板替补同日信息修正：剔封死后不替补/次日替补两口径终值差。交付 research/helper/1623_task/（report.md+run.py+output.txt，按P2固定表）
+1624. 双腿定级复核：汇总1605-1623证据，62/W4维持观察/降级判定表，只用已有output数字。交付 research/helper/1624_task/（report.md+run.py+output.txt，按P2固定表）
