@@ -1,0 +1,92 @@
+对象: ../2205_任务/run.py validate()+本稿加层R1-R4; 用例: 2216的31穿透(构造照抄2216 run.py)
+验收: 31例原校验器全放行(保真)且加层后全拒, 合法对照不误拒, 才算稿可采纳
+[PASS] 合法不误拒:A全顺待填base errs=[]
+[PASS] 合法不误拒:A全顺实测全填consistent=Y errs=[]
+[PASS] 合法不误拒:B回退成功dry=GO_PAPER_MAIN errs=[]
+[PASS] 合法不误拒:D污染RECORD_ONLY errs=[]
+[PASS] 合法不误拒:ATTEMPTS_ONLY attempts=2>issued=1 errs=[]
+[PASS] 合法不误拒:空账EMPTY_RECORD(0,0,0) errs=[]
+[PASS] 已知非法仍拒:fv=0冒充主码 errs=['go_code与落码规则不符: 填GO_PAPER_MAIN 应GO_RECORD_ATTEMPTS_ONLY']
+[PASS] 已知非法仍拒:gap_flag=None errs=['gap_flag非bool明示位:None']
+[PASS] 已知非法仍拒:GAP+fv>0未定义组合 errs=['组合无2197落码规则, fail-closed拒落码']
+[PASS] 已知非法仍拒:scenario_id=F表外 errs=["scenario_id非A-E:'F'"]
+
+== P1/R1 scenario与dry_run_terminal不一致 ==
+原errs=[] 加层errs=['R1 dry_run_terminal与情形A预置不符:填GO_RECORD_ONLY 应GO_PAPER_MAIN'] : A全顺+dry=GO_RECORD_ONLY(2210原探针)
+[PASS] P1重演:A全顺+dry=GO_RECORD_ONLY(2210原探针) 原放行且加层拒
+原errs=[] 加层errs=['R1 dry_run_terminal与情形A预置不符:填NO_GO_REFUSE_DENOM 应GO_PAPER_MAIN'] : A全顺+dry=NO_GO_REFUSE_DENOM
+[PASS] P1重演:A全顺+dry=NO_GO_REFUSE_DENOM 原放行且加层拒
+原errs=[] 加层errs=['R1 dry_run_terminal与情形C预置不符:填GO_PAPER_MAIN 应NO_GO_REFUSE_DENOM'] : C二次FAIL+dry=GO_PAPER_MAIN+主码
+[PASS] P1重演:C二次FAIL+dry=GO_PAPER_MAIN+主码 原放行且加层拒
+原errs=[] 加层errs=['R1 dry_run_terminal与情形D预置不符:填GO_PAPER_MAIN 应GO_RECORD_ONLY'] : D污染+dry=GO_PAPER_MAIN+主码
+[PASS] P1重演:D污染+dry=GO_PAPER_MAIN+主码 原放行且加层拒
+原errs=[] 加层errs=['R1 dry_run_terminal与情形E预置不符:填GO_PAPER_MAIN 应NO_GO_REFUSE_DENOM'] : E同刻+dry=GO_PAPER_MAIN+主码
+[PASS] P1重演:E同刻+dry=GO_PAPER_MAIN+主码 原放行且加层拒
+原errs=[] 加层errs=['R1 dry_run_terminal与情形B预置不符:填NO_GO_REFUSE_DENOM 应GO_PAPER_MAIN'] : B回退+dry=NO_GO_REFUSE_DENOM
+[PASS] P1重演:B回退+dry=NO_GO_REFUSE_DENOM 原放行且加层拒
+原errs=[] 加层errs=['R1 dry_run_terminal与情形A预置不符:填XYZ 应GO_PAPER_MAIN'] : dry=任意串XYZ
+[PASS] P1重演:dry=任意串XYZ 原放行且加层拒
+原errs=[] 加层errs=['R1 dry_run_terminal与情形A预置不符:填 应GO_PAPER_MAIN'] : dry=空串
+[PASS] P1重演:dry=空串 原放行且加层拒
+原errs=[] 加层errs=['R1 dry_run_terminal非str:None'] : dry=None
+[PASS] P1重演:dry=None 原放行且加层拒
+原errs=[] 加层errs=['R1 dry_run_terminal非str:123'] : dry=整数123
+[PASS] P1重演:dry=整数123 原放行且加层拒
+P1/R1 scenario与dry_run_terminal不一致: 加层拒 10/10
+
+== P2/R2 measured列任意值/consistent任意串 ==
+原errs=[] 加层errs=["R2 consistent非Y/N/待填:'X'", "R2 measured_terminal非终态值域:'乱填'"] : measured_terminal=乱填+consistent=X(2210原探针)
+[PASS] P2重演:measured_terminal=乱填+consistent=X(2210原探针) 原放行且加层拒
+原errs=[] 加层errs=['R2 回填未成套:consistent已判但实测列未全填', 'R2 consistent=N:停汇总复核, 拒落码(fail-closed)'] : consistent=N(明示不一致)仍落主码
+[PASS] P2重演:consistent=N(明示不一致)仍落主码 原放行且加层拒
+原errs=[] 加层errs=['R2 回填未成套:consistent已判但实测列未全填', "R2 consistent=Y但实测终态GO_RECORD_ONLY≠干跑终态'GO_PAPER_MAIN'"] : consistent=Y但实测终态≠干跑终态
+[PASS] P2重演:consistent=Y但实测终态≠干跑终态 原放行且加层拒
+原errs=[] 加层errs=['R2 measured_denom(9,9,9)≠分母(1, 1, 1)', 'R2 回填未成套:consistent已判但实测列未全填', "R2 consistent=Y但实测终态待填≠干跑终态'GO_PAPER_MAIN'"] : measured_denom=(9,9,9)≠分母(1,1,1)
+[PASS] P2重演:measured_denom=(9,9,9)≠分母(1,1,1) 原放行且加层拒
+原errs=[] 加层errs=["R2 measured_time非合法HH:MM:SS:'25:99:99'", "R2 回填未成套:已填['measured_time']但consistent待填"] : measured_time=乱填时刻
+[PASS] P2重演:measured_time=乱填时刻 原放行且加层拒
+原errs=[] 加层errs=['R2 measured_time非str:None', 'R2 measured_announcement非str:None', 'R2 measured_terminal非str:None', 'R2 measured_denom非str:None', 'R2 consistent_with_dry_run非str:None'] : measured五列全None
+[PASS] P2重演:measured五列全None 原放行且加层拒
+原errs=[] 加层errs=['R2 measured_time非str:1', 'R2 measured_announcement非str:2', 'R2 measured_terminal非str:3', 'R2 measured_denom非str:4', 'R2 consistent_with_dry_run非str:5'] : measured列全整数
+[PASS] P2重演:measured列全整数 原放行且加层拒
+原errs=[] 加层errs=["R2 consistent非Y/N/待填:''"] : consistent=空串
+[PASS] P2重演:consistent=空串 原放行且加层拒
+P2/R2 measured列任意值/consistent任意串: 加层拒 8/8
+
+== P3/R3 三前置False仍过校验 ==
+原errs=[] 加层errs=['R3 classification_explicit非True:False', 'R3 main_counted_explicit非True:False', 'R3 reconciliation_pass非True:False'] : 三前置全False+主码(2210原探针)
+[PASS] P3重演:三前置全False+主码(2210原探针) 原放行且加层拒
+原errs=[] 加层errs=['R3 classification_explicit非True:False'] : 仅classification=False+主码
+[PASS] P3重演:仅classification=False+主码 原放行且加层拒
+原errs=[] 加层errs=['R3 main_counted_explicit非True:False'] : 仅main_counted=False+主码
+[PASS] P3重演:仅main_counted=False+主码 原放行且加层拒
+原errs=[] 加层errs=['R3 reconciliation_pass非True:False'] : 仅reconciliation=False+主码
+[PASS] P3重演:仅reconciliation=False+主码 原放行且加层拒
+原errs=[] 加层errs=['R3 classification_explicit非True:False', 'R3 main_counted_explicit非True:False', 'R3 reconciliation_pass非True:False'] : 三前置全False+空账码
+[PASS] P3重演:三前置全False+空账码 原放行且加层拒
+原errs=[] 加层errs=['R3 classification_explicit非True:False', 'R3 main_counted_explicit非True:False', 'R3 reconciliation_pass非True:False'] : 三前置全False+ATTEMPTS_ONLY
+[PASS] P3重演:三前置全False+ATTEMPTS_ONLY 原放行且加层拒
+P3/R3 三前置False仍过校验: 加层拒 6/6
+
+== P4/R4 不可能分母落码 ==
+原errs=[] 加层errs=['R4 fv=1>attempts=0', 'R4 fv=1>issued=0', 'R4 issued=0但attempts=0,fv=1', 'R4 attempts=0但fv=1'] : (0,0,1) issued=attempts=0却fv=1落主码(2210原探针)
+[PASS] P4重演:(0,0,1) issued=attempts=0却fv=1落主码(2210原探针) 原放行且加层拒
+原errs=[] 加层errs=['R4 fv=1>attempts=0', 'R4 attempts=0但fv=1'] : (1,0,1) attempts=0却fv=1
+[PASS] P4重演:(1,0,1) attempts=0却fv=1 原放行且加层拒
+原errs=[] 加层errs=['R4 fv=1>issued=0', 'R4 issued=0但attempts=1,fv=1'] : (0,1,1) issued=0却attempts/fv>0
+[PASS] P4重演:(0,1,1) issued=0却attempts/fv>0 原放行且加层拒
+原errs=[] 加层errs=['R4 fv=99>attempts=1', 'R4 fv=99>issued=1'] : (1,1,99) fv远超issued/attempts
+[PASS] P4重演:(1,1,99) fv远超issued/attempts 原放行且加层拒
+原errs=[] 加层errs=['R4 fv=3>issued=2'] : (2,3,3) fv>issued
+[PASS] P4重演:(2,3,3) fv>issued 原放行且加层拒
+原errs=[] 加层errs=['R4 fv=2>attempts=1'] : (3,1,2) fv>attempts
+[PASS] P4重演:(3,1,2) fv>attempts 原放行且加层拒
+原errs=[] 加层errs=['R4 fv=5>issued=0', 'R4 issued=0但attempts=5,fv=5'] : (0,5,5) issued=0 attempts=fv=5
+[PASS] P4重演:(0,5,5) issued=0 attempts=fv=5 原放行且加层拒
+P4/R4 不可能分母落码: 加层拒 7/7
+[PASS] 31穿透用例数 total=31
+[PASS] 原校验器31/31放行(重演保真) 31/31
+[PASS] 加层后31/31全拒 31/31
+
+checks 44/44
+结论: 加层稿R1-R4重演2216的31穿透全拒、合法6例不误拒, 稿可采纳(只稿不改模板, 生产是否采纳未核实); 维持fail-closed, 只判据不下单, 正式过线0。
