@@ -1,0 +1,66 @@
+=== 情形A 无信号(12-14构造: 四腿规则评估完成, 均零发出) ===
+A 62_entry: issued=0 exec=NA(0/0) fill=NA(0/0) filled=0 precheck_fail=0 attempt_unfilled=0 zero_days=1 missing_days=0 recorder_fail_signals=0
+   判停归属 exec:NA_0/0不判定 fill:NA_0/0不判定 审计:无 invariant=OK
+A W4: issued=0 exec=NA(0/0) fill=NA(0/0) filled=0 precheck_fail=0 attempt_unfilled=0 zero_days=1 missing_days=0 recorder_fail_signals=0
+   判停归属 exec:NA_0/0不判定 fill:NA_0/0不判定 审计:无 invariant=OK
+A PANIC_entry: issued=0 exec=NA(0/0) fill=NA(0/0) filled=0 precheck_fail=0 attempt_unfilled=0 zero_days=1 missing_days=0 recorder_fail_signals=0
+   判停归属 exec:NA_0/0不判定 fill:NA_0/0不判定 审计:无 invariant=OK
+A formal0932: issued=0 exec=NA(0/0) fill=NA(0/0) filled=0 precheck_fail=0 attempt_unfilled=0 zero_days=1 missing_days=0 recorder_fail_signals=0
+   判停归属 exec:NA_0/0不判定 fill:NA_0/0不判定 审计:无 invariant=OK
+CHECK A_issued_exec_filled_all_zero PASS
+CHECK A_rates_NA_not_zero PASS
+CHECK A_no_milestone_no_audit PASS
+A证据门探针: 无心跳无评估 -> 记C1 zero_days=0 missing_days=1
+CHECK A_without_evidence_reclassified_C1 PASS
+
+=== 情形B 信号全事前失败(构造: 62:1 ST误纳 / W4:2 带外+数据迟到 / 恐慌:1 无空槽 / 09:32:1 价<3) ===
+B 62_entry: issued=1 exec=0/1=0.0000 fill=NA(0/0) filled=0 precheck_fail=1 attempt_unfilled=0 zero_days=0 missing_days=0 recorder_fail_signals=0
+   判停归属 exec:未达里程碑不判定 fill:NA_0/0不判定 审计:可执行审计 invariant=OK
+B W4: issued=2 exec=0/2=0.0000 fill=NA(0/0) filled=0 precheck_fail=2 attempt_unfilled=0 zero_days=0 missing_days=0 recorder_fail_signals=0
+   判停归属 exec:未达里程碑不判定 fill:NA_0/0不判定 审计:可执行审计 invariant=OK
+B PANIC_entry: issued=1 exec=0/1=0.0000 fill=NA(0/0) filled=0 precheck_fail=1 attempt_unfilled=0 zero_days=0 missing_days=0 recorder_fail_signals=0
+   判停归属 exec:未达里程碑不判定 fill:NA_0/0不判定 审计:可执行审计 invariant=OK
+B formal0932: issued=1 exec=0/1=0.0000 fill=NA(0/0) filled=0 precheck_fail=1 attempt_unfilled=0 zero_days=0 missing_days=0 recorder_fail_signals=0
+   判停归属 exec:未达里程碑不判定 fill:NA_0/0不判定 审计:可执行审计 invariant=OK
+CHECK B_exec_zero_fill_NA PASS
+CHECK B_audit_exec_only PASS
+CHECK B_day1_no_milestone_no_stop PASS
+CHECK B_invariant PASS
+
+=== 情形C 记录器失败(三亚型) ===
+C C1_issued未知: issued=0 exec=NA(0/0) fill=NA(0/0) filled=0 precheck_fail=0 attempt_unfilled=0 zero_days=0 missing_days=1 recorder_fail_signals=0
+   判停归属 exec:NA_0/0不判定 fill:NA_0/0不判定 审计:记录器审计 invariant=OK
+C C2a_已知issued核查记录缺失: issued=2 exec=0/2=0.0000 fill=NA(0/0) filled=0 precheck_fail=2 attempt_unfilled=0 zero_days=0 missing_days=0 recorder_fail_signals=2
+   判停归属 exec:未达里程碑不判定 fill:NA_0/0不判定 审计:可执行审计,记录器审计 invariant=OK
+C C2b_已证可执行填充记录缺失: issued=2 exec=2/2=1.0000 fill=0/2=0.0000 filled=0 precheck_fail=0 attempt_unfilled=2 zero_days=0 missing_days=0 recorder_fail_signals=2
+   判停归属 exec:未达里程碑不判定 fill:未达里程碑不判定 审计:填充审计,记录器审计 invariant=OK
+CHECK C1_no_fabricated_denominator PASS
+CHECK C2a_exec_fail_fill_NA PASS
+CHECK C2b_fill_zero_of_attempts PASS
+CHECK C_all_recorder_audit PASS
+CHECK C_invariant PASS
+
+=== 累计到里程碑的判停归属(构造续跑, 验证归属不串) ===
+B30 B累计: issued=30 exec=0/30=0.0000 fill=NA(0/0) filled=0 precheck_fail=30 attempt_unfilled=0 zero_days=0 missing_days=0 recorder_fail_signals=0
+   判停归属 exec:判停 fill:NA_0/0不判定 审计:可执行审计 invariant=OK
+   Wilson95 exec0/30上界=0.1135 (<0.90判停, 2137边界成功<=23)
+CHECK B30_stop_exec_only PASS
+C2a30 C2a累计: issued=30 exec=0/30=0.0000 fill=NA(0/0) filled=0 precheck_fail=30 attempt_unfilled=0 zero_days=0 missing_days=0 recorder_fail_signals=30
+   判停归属 exec:判停 fill:NA_0/0不判定 审计:可执行审计,记录器审计 invariant=OK
+CHECK C2a30_stop_exec_only PASS
+C2b30 C2b累计: issued=30 exec=30/30=1.0000 fill=0/30=0.0000 filled=0 precheck_fail=0 attempt_unfilled=30 zero_days=0 missing_days=0 recorder_fail_signals=30
+   判停归属 exec:未判定 fill:判停 审计:填充审计,记录器审计 invariant=OK
+CHECK C2b30_stop_fill_only PASS
+C1x30 C1累计: issued=0 exec=NA(0/0) fill=NA(0/0) filled=0 precheck_fail=0 attempt_unfilled=0 zero_days=0 missing_days=30 recorder_fail_signals=0
+   判停归属 exec:NA_0/0不判定 fill:NA_0/0不判定 审计:记录器审计 invariant=OK
+   缺失日占比=1.0000 (>0.30不判定; 两率NA, 不判停任一率, 暂停判定先修记录器)
+CHECK C1x30_no_stop_but_no_judgment PASS
+Ax30 A累计: issued=0 exec=NA(0/0) fill=NA(0/0) filled=0 precheck_fail=0 attempt_unfilled=0 zero_days=30 missing_days=0 recorder_fail_signals=0
+   判停归属 exec:NA_0/0不判定 fill:NA_0/0不判定 审计:无 invariant=OK
+CHECK Ax30_still_NA PASS
+MIX 混合: issued=2 exec=1/2=0.5000 fill=0/1=0.0000 filled=0 precheck_fail=1 attempt_unfilled=1 zero_days=1 missing_days=0 recorder_fail_signals=1
+   判停归属 exec:未达里程碑不判定 fill:未达里程碑不判定 审计:可执行审计,填充审计,记录器审计 invariant=OK
+CHECK mix_partition_invariant PASS
+
+SUMMARY checks=19 pass=19 fail=0
+VERDICT empty_ledger A:0/0_NA_no_milestone(requires_heartbeat+eval_evidence) B:exec0/issued_fill_NA_stop_exec_only_at_milestone C1:unknown_issued_no_denominator_missing_day_no_stop_no_judgment C2a:exec0/issued_stop_exec_pipeline C2b:fill0/attempts_stop_fill_only dry_run_only real_1214_outcome=unverified no_pass_claim
