@@ -1,0 +1,70 @@
+CASE F1_403_issued未知 2140=F1 -> C1 rate_hit=none audit=recorder expect=C1/none
+PASS case:F1_403_issued未知 
+CASE F1_403_事前未证 2140=F1 -> C2a rate_hit=executable audit=recorder expect=C2a/executable
+PASS case:F1_403_事前未证 
+CASE F1_缺竞价价_已证可执行填充未证 2140=F1 -> C2b rate_hit=fill audit=recorder expect=C2b/fill
+PASS case:F1_缺竞价价_已证可执行填充未证 
+CASE F1_缺竞价价_已证填充 2140=F1 -> C2b_slip_only rate_hit=slip_only audit=recorder expect=C2b_slip_only/slip_only
+PASS case:F1_缺竞价价_已证填充 
+CASE F2_缺首分钟_事前未证 2140=F2 -> C2a rate_hit=executable audit=recorder expect=C2a/executable
+PASS case:F2_缺首分钟_事前未证 
+CASE F2_缺首分钟_已证可执行 2140=F2 -> C2b rate_hit=fill audit=recorder expect=C2b/fill
+PASS case:F2_缺首分钟_已证可执行 
+CASE F2_缺首分钟_已证填充 2140=F2 -> C2b_slip_only rate_hit=slip_only audit=recorder expect=C2b_slip_only/slip_only
+PASS case:F2_缺首分钟_已证填充 
+CASE F2_HFstart硬拒_清单在_事前未证 2140=F2 -> C2a rate_hit=executable audit=recorder expect=C2a/executable
+PASS case:F2_HFstart硬拒_清单在_事前未证 
+CASE F2_HFstart硬拒_清单在_已证可执行 2140=F2 -> C2b rate_hit=fill audit=recorder expect=C2b/fill
+PASS case:F2_HFstart硬拒_清单在_已证可执行 
+CASE F2_HFstart硬拒_清单亦失 2140=F2 -> C1 rate_hit=none audit=recorder expect=C1/none
+PASS case:F2_HFstart硬拒_清单亦失 
+CASE F2_未知源end警告_已证填充 2140=F2 -> VALID_WARN rate_hit=none audit=none expect=VALID_WARN/none
+PASS case:F2_未知源end警告_已证填充 
+CASE F3_封板尝试前已证 2140=F3 -> B rate_hit=executable audit=none expect=B/executable
+PASS case:F3_封板尝试前已证 
+CASE F3_停牌尝试前已证 2140=F3 -> B rate_hit=executable audit=none expect=B/executable
+PASS case:F3_停牌尝试前已证 
+CASE F3_封板并发F1缺竞价价 2140=F3+F1 -> B rate_hit=executable audit=none expect=B/executable
+PASS case:F3_封板并发F1缺竞价价 
+CASE F3_已证可执行后封板市场证据 2140=F3 -> GENUINE_UNFILLED rate_hit=fill audit=none expect=GENUINE_UNFILLED/fill
+PASS case:F3_已证可执行后封板市场证据 
+CASE F3_未执行无原因_已证可执行 2140=F3 -> C2b rate_hit=fill audit=recorder expect=C2b/fill
+PASS case:F3_未执行无原因_已证可执行 
+CASE F3_未执行无原因_事前未证 2140=F3 -> C2a rate_hit=executable audit=recorder expect=C2a/executable
+PASS case:F3_未执行无原因_事前未证 
+CASE F3_异常价_已证填充 2140=F3 -> C2b_slip_only rate_hit=slip_only audit=recorder expect=C2b_slip_only/slip_only
+PASS case:F3_异常价_已证填充 
+CASE F3_异常价_已证可执行填充未证 2140=F3 -> C2b rate_hit=fill audit=recorder expect=C2b/fill
+PASS case:F3_异常价_已证可执行填充未证 
+CASE F3_异常价_事前未证 2140=F3 -> C2a rate_hit=executable audit=recorder expect=C2a/executable
+PASS case:F3_异常价_事前未证 
+CASE 资格源isST缺口 2140=- -> B rate_hit=executable audit=pipeline expect=B/executable
+PASS case:资格源isST缺口 
+CASE 同故障资格未证兼竞价源挂 2140=F1 -> B rate_hit=executable audit=pipeline expect=B/executable
+PASS case:同故障资格未证兼竞价源挂 
+CASE signal或close缺失_已证填充 2140=- -> VALID rate_hit=none audit=none expect=VALID/none
+PASS case:signal或close缺失_已证填充 
+CASE capture_ts缺失_已证填充 2140=- -> C2b_slip_only rate_hit=slip_only audit=recorder expect=C2b_slip_only/slip_only
+PASS case:capture_ts缺失_已证填充 
+CASE A_有心跳评估证据 2140=- -> A rate_hit=none audit=none expect=A/none
+PASS case:A_有心跳评估证据 
+CASE A_无证据改C1 2140=- -> C1 rate_hit=none audit=recorder expect=C1/none
+PASS case:A_无证据改C1 
+TERMINAL_COUNTS {'A': 1, 'B': 5, 'C1': 3, 'C2a': 5, 'C2b': 5, 'C2b_slip_only': 4, 'GENUINE_UNFILLED': 1, 'VALID': 1, 'VALID_WARN': 1} total 26 cases 26
+PASS partition_no_double_no_漏 sum=26 n=26
+MAP F1 -> ['B', 'C1', 'C2a', 'C2b', 'C2b_slip_only']
+PASS map_multi:F1 ['B', 'C1', 'C2a', 'C2b', 'C2b_slip_only']
+MAP F2 -> ['C1', 'C2a', 'C2b', 'C2b_slip_only', 'VALID_WARN']
+PASS map_multi:F2 ['C1', 'C2a', 'C2b', 'C2b_slip_only', 'VALID_WARN']
+MAP F3 -> ['B', 'C2a', 'C2b', 'C2b_slip_only', 'GENUINE_UNFILLED']
+PASS map_multi:F3 ['B', 'C2a', 'C2b', 'C2b_slip_only', 'GENUINE_UNFILLED']
+PASS C1_no_rate {'none'}
+PASS C2a_only_executable {'executable'}
+PASS C2b_only_fill {'fill'}
+PASS slip_only_no_rate {'slip_only'}
+PASS B_only_executable {'executable'}
+PASS genuine_not_recorder 
+LEDGER missing_day_legs=3 C2_legs=14 disjoint_total=17
+PASS missing_day_disjoint_C2 
+SUMMARY checks=37 pass=37 fail=0
+VERDICT mapping_aligned unique_attribution_R1_R6 dry_run_only no_fetch no_pass_claim
