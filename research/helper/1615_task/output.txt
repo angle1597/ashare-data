@@ -1,0 +1,46 @@
+FEATURE_TIMING feature|leg|window|knowable_clock|decision_deadline|verdict
+FEATURE PASS 62 mask r20=Cf[t-1]/Cf[t-21]-1 pct in elig[t-1]|62|t-21..t-1 close|knowable=0|deadline=2|OK
+FEATURE PASS 62 mask amt20=mean(Cf*V,t-20..t-1) pct in elig[t-1]|62|t-20..t-1 close/vol|knowable=0|deadline=2|OK_TIME_qfq_level_see_below
+FEATURE PASS 62 mask off60=Cf[t-1]/max(H,t-60..t-1)-1 pct in elig[t-1]|62|t-60..t-1 high/close|knowable=0|deadline=2|OK
+FEATURE PASS 62 elig[t-1]: traded,nhist>=120,bad60(|R|>25% t-61..t-1),amt20>0|62|up to t-1 close|knowable=0|deadline=2|OK
+FEATURE PASS 62 elig[t-1] price Cf[t-1]>=3 (qfq level)|62|t-1 qfq close|knowable=0|deadline=2|LEAK_qfq_level_uses_future_adj_factor
+FEATURE PASS 62 elig[t-1] ~isST[t-1]|62|t-1 ST status|knowable=0|deadline=2|OK_if_isST_stamped_effective_day_unverified
+FEATURE FLAG 62 gate above[t]=EQW_lvl[t]>MA20(lvl[t-19..t])|62|t close, all main-board|knowable=3|deadline=2|SAME_DAY_CLOSE
+FEATURE FLAG 62 entry recheck elig[t] (Cf[t]>=3,amt20/r20/off60/bad60/nhist at t)|62|t close/vol|knowable=3|deadline=2|SAME_DAY_CLOSE
+FEATURE FLAG 62 entry traded[t] (V[t]>0 full day)|62|t full-day volume|knowable=3|deadline=2|SAME_DAY_CLOSE_mostly_executability
+FEATURE FLAG 62 entry ~luS[t] sealed LU (R[t],Cf[t] vs H[t]) + substitute pick|62|t close/high|knowable=3|deadline=2|SAME_DAY_CLOSE_executability_plus_substitution
+FEATURE PASS 62 entry ~isST[t] (inside elig[t])|62|ST effective t, announced t-1 eve|knowable=0|deadline=2|OK_if_effective_day_stamp_unverified
+FEATURE FLAG 62 exit defer dnS[exit]/halt, sell close|62|exit-day close/low|knowable=3|deadline=2|SAME_DAY_CLOSE_executability
+FEATURE PASS W4 LU[t-1] R>=9.5%, ~LU[t-2],~LU[t-3] (strict)|W4|t-3..t-1 close|knowable=0|deadline=1|OK
+FEATURE PASS W4 rp60[t-1]=(Cf-L60)/(H60-L60), H/L window t-60..t-1 incl LU day|W4|t-60..t-1 high/low/close|knowable=0|deadline=1|OK_scale_invariant_to_qfq
+FEATURE PASS W4 ~isST[t-1], Cf[t-1]>=3, valid[t-1]|W4|t-1 status/qfq close|knowable=0|deadline=1|price_LEAK_qfq_level_isST_unverified_stamp
+FEATURE PASS W4 open band O[t]/Cf[t-1] in [0.96,0.97], fill at O[t]|W4|t 09:25 auction print|knowable=1|deadline=1|AUCTION_SIMULTANEOUS_lower_bound_not_enforceable_in_auction
+FEATURE PASS W4 lot fraction from O[t] (qfq open)|W4|t 09:25 auction print|knowable=1|deadline=1|AUCTION_SIMULTANEOUS_qfq_level
+FEATURE PASS W4 entry-day isST[t] NOT checked|W4|-|knowable=0|deadline=1|OMISSION_not_leakage
+FEATURE FLAG W4 exit defer R<=-9.5%/halt at exit close|W4|exit-day close|knowable=3|deadline=2|SAME_DAY_CLOSE_executability
+FEATURE PASS 1608 netProfit latest pubDate<=signal(t-1)|audit|announcement date|knowable=0|deadline=2|BOUNDARY_pubDate_eq_signal_intraday_timing_unverified
+FEATURE PASS 1610 liqaShare last pubDate<=t-1 x close_bs[t-1] quintile t-1|diag|announcement date + t-1 raw close|knowable=0|deadline=2|BOUNDARY_pubDate_eq_signal_unverified
+FEATURE PASS 1609 seg_above[t]=lvl[t-1]>MA20[t-1]|diag|t-20..t-1|knowable=0|deadline=2|OK
+FEATURE FLAG 1611 industry static snapshot 2026-12-11 applied 2021-26|diag|2026 classification|knowable=3|deadline=2|LEAK_classification_diagnostic_only_not_frozen_leg
+FEATURE FLAG 1613 frozen params/centre chosen on full sample|diag|full sample|knowable=3|deadline=2|SELECTION_pseudo_OOS_acknowledged
+FEATURE PASS 1612 month/weekday of entry, 1614 counts|diag|calendar/no feature|knowable=0|deadline=2|OK_posthoc_grouping_only
+FEATURE_SUMMARY total=25 clock_flagged=8 (clock codes 0=t-1close 1=t0925 2=t1457deadline 3=t1500close)
+SOURCE pattern=mask_?\[t-1\] hits=13 1596_task:119 1605_task:85 1606_task:88 1607_task:67 1607_task:69 1607_task:77 1608_task:104 1608_task:117
+SOURCE pattern=above\[t\] hits=17 1596_task:118 1605_task:84 1606_task:87 1607_task:68 1607_task:71 1607_task:76 1608_task:103 1608_task:107
+SOURCE pattern=elig\[t\] hits=22 1596_task:47 1596_task:119 1605_task:65 1605_task:85 1606_task:47 1606_task:88 1607_task:49 1607_task:69
+SOURCE pattern=luS\[t\] hits=11 1596_task:119 1606_task:88 1607_task:69 1607_task:77 1608_task:104 1608_task:117 1609_task:150 1610_task:172
+SOURCE pattern=LU\[t-1\] hits=8 1596_task:68 1605_task:222 1606_task:66 1609_task:99 1610_task:121 1611_task:85 1612_task:68 1613_task:71
+SOURCE pattern=rp60\[t-1\] hits=8 1596_task:69 1605_task:223 1606_task:66 1609_task:100 1610_task:122 1611_task:86 1612_task:69 1613_task:72
+SOURCE pattern=O\[t, cand\] hits=7 1596_task:73 1605_task:229 1609_task:104 1610_task:126 1611_task:89 1612_task:72 1613_task:75
+SOURCE pattern=bisect_right\(pubs hits=1 1608_task:96
+SOURCE pattern=searchsorted\(days_arr hits=1 1610_task:86
+SOURCE pattern=sina_industry_members hits=2 1611_task:16 1611_task:135
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446 window=2021-01-04..2026-11-30
+GATE entry_days=1430 above_t_days=817 above_tminus1_days=817 flip_days=156 open_only_by_t_close=78 closed_only_by_t_close=78
+FUNNEL62 mask_tminus1_stockdays=8423 after_gate_t=5793 after_gate_tminus1_counterfactual=5894 after_elig_t_recheck=5788 after_sealed_excl=5654
+ENTRY_RECHECK base_mask_gate_stockdays=5793 fail_elig_t=5 not_traded_t=1 isST_t=0 Cf_t_lt3=4 sealed_luS_t=134 sealed_share=0.023131
+QFQ syms_maxdev_gt1pct=798/3446 elig_except_price_stockdays_window=4130616 excluded_by_qfq_price_but_raw_ge3=12684 included_by_qfq_but_raw_lt3=0 amt20_uses_qfq_Cf_times_V_bs_amt_field_exists=True
+W4 strict preband_candidates=12768 inband_signals=240 entry_day_isST_unchecked=0 raw_close_tminus1_lt3_despite_qfq_ge3=0
+ISST transitions_panel=874 share=0.039253 stamp_semantics=UNVERIFIED_effective_vs_announcement_day
+FIN rows=110761 pubDate_on_trading_day=63268 share=0.571212 pubDate_range=2018-04-04..2026-11-02 intraday_release_time=UNVERIFIED
+DONE
