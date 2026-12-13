@@ -1,0 +1,22 @@
+panel 2020-09-28..2026-12-08 T=1500 N=3446
+signal_days 2020-11-03..2026-11-24 funnel(stock-days) {'finite_close': 4635124, 'nonST': 4442880, 'price>=3': 4197149, 'eligible': 4174577}
+eligible_stock_days=4174577 hit_stock_days=10053 hit_rate=0.2408%
+episodes_dedup=3253 unique_hit_stocks=1602 episode_len median=2.0 p90=7.0 max=25 len1_share=41.9%
+
+year eligible hit_stockdays hit_rate% episodes_starting
+2020 112698 181 0.1606 60
+2021 660693 1710 0.2588 569
+2022 689155 1548 0.2246 464
+2023 702841 920 0.1309 277
+2024 681012 1967 0.2888 685
+2025 704585 2166 0.3074 668
+2026 623593 1561 0.2503 530
+
+feature | hit p10/median/p90 | all p10/median/p90 | nonhit_median | ep1st_median | std_diff(hit-all,transf) | KS(hit,all)
+mcap_proxy_yi | 16.91/41.87/165 | 19.05/59.76/360.1 | 59.83 | 44.49 | -0.379 | 0.151
+turn20_pct | 1.005/3.499/10.75 | 0.5123/1.615/5.982 | 1.612 | 3.347 | +0.721 | 0.302
+prior20_ret | -0.1208/0.07238/0.4052 | -0.1275/-0.004967/0.1476 | -0.005085 | 0.04124 | +0.527 | 0.278
+vol20_std | 0.01723/0.03493/0.05675 | 0.01199/0.02254/0.04252 | 0.02252 | 0.03304 | +0.795 | 0.331
+
+trials=0 (no model/parameter selection); descriptive only; no buy rule; no pass claim
+limits: mcap proxy approx unverified; turn unit % assumed from 2007口径 unverified; prices unadjusted口径 unverified; C[t+10] NaN (suspension/delist) excluded, not carried; hit stock-days overlap heavily, episodes are the dedup count
