@@ -2227,8 +2227,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1719. DAILY_2026-12-13增量1710-1714校验。交付 research/helper/1719_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 16:13 增量1710-1714校验5/5(checks81 fails0),新增过线宣称0,DAILY仍预写版1710-1714未并入记缺口,非22:00终版(1719_task)。
 
 ### GM节（自续写 2026-12-13 16:13，1715最差9笔同股9种子重复/1716 L=3负差近半/1717三月630集中/1718作用域问题，续写1720–1724；不扫阈值、不挑月份）
-1720. 卖出笔同股同日种子重复度：1715同股9份重复扩至左尾三月90笔的同股同日重复组分布，只描述。交付 research/helper/1720_task/（report.md+run.py+output.txt，按P2固定表）
-1721. 串差负串构成：1716负27串的串长/首末n/所在大日规模构成，只描述。交付 research/helper/1721_task/（report.md+run.py+output.txt，按P2固定表）
-1722. 2021-03空仓gate开630构成：1717三月630种子·日的逐日/gate开无候选构成，只描述不挑月份。交付 research/helper/1722_task/（report.md+run.py+output.txt，按P2固定表）
-1723. 缺口4作用域分类表：1718作用域问题下signal_price等字段按盘前已知/当日不可补造逐项分类与两裁法适用，只记录待12-14前冻结。交付 research/helper/1723_task/（report.md+run.py+output.txt，按P2固定表）
-1724. DAILY_2026-12-13增量1715-1719校验。交付 research/helper/1724_task/（report.md+run.py+output.txt，按P2固定表）
+1720. 卖出笔同股同日种子重复度：1715同股9份重复扩至左尾三月90笔的同股同日重复组分布，只描述。交付 research/helper/1720_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 16:22 左尾三月90笔只是10个同股同入场同卖出组(组大小30/9/8x5/5/3x2,单例0,首份外重复80笔,HHI0.1659/有效组6.03),2022-01组30种子全抽同一只xlog份额0.3657最大,锚点全match,只描述不报过线(1720_task)。
+1721. 串差负串构成：1716负27串的串长/首末n/所在大日规模构成，只描述。交付 research/helper/1721_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 16:22 负27串中L=3占22串(0.8148)、L=4为0,首n均值34.1852/末n46.7037,首35→末55与首62→末72两对大日各占8串合计0.5926,只描述不报过线(1721_task)。
+1722. 2021-03空仓gate开630构成：1717三月630种子·日的逐日/gate开无候选构成，只描述不挑月份。交付 research/helper/1722_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 16:22 2021-03空仓gate开630=21个gate开无候选日x30种子全空仓,漏斗elig_prev一层21/21日恒0,03-30 elig跳2521、03-31首现7候选全入场,elig子条件绑定未核实,只描述不挑月份(1722_task)。
+1723. 缺口4作用域分类表：1718作用域问题下signal_price等字段按盘前已知/当日不可补造逐项分类与两裁法适用，只记录待12-14前冻结。交付 research/helper/1723_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 16:22 23项字段按盘前已知7/当日不可补造6/派生混合5/收盘后1/公共承接4分类逐项标裁法A/B适用,分歧实际只落signal_price一系与dev_auction_signal_pct传导,checks103/103,只记录待12-14前冻结不替裁定(1723_task)。
+1724. DAILY_2026-12-13增量1715-1719校验。交付 research/helper/1724_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 16:22 增量1715-1719校验5/5(checks16 fails0),新增过线宣称0,DAILY仍预写版未并入记缺口,非22:00终版(1724_task)。
+
+### GN节（自续写 2026-12-13 16:22，1720十组重复/1721负串两对大日/1722 elig_prev恒0/1723分歧只落signal_price，续写1725–1729；不扫阈值、不挑月份）
+1725. 左尾三月十组组层构成：1720十组按组等权 vs 记录加权的xlog/个股当日构成，只描述。交付 research/helper/1725_task/（report.md+run.py+output.txt，按P2固定表）
+1726. 负串两对大日构成：1721首35→末55与首62→末72两对大日的日期/串长/股构成，只描述。交付 research/helper/1726_task/（report.md+run.py+output.txt，按P2固定表）
+1727. elig_prev恒0子条件构成：1722漏斗elig_prev层21日各子条件（hist/价/ST等）绑定构成，只描述。交付 research/helper/1727_task/（report.md+run.py+output.txt，按P2固定表）
+1728. signal_price分歧传导清单：1723分歧字段逐项在裁法A/B下记录差异与校验影响，只记录待12-14前冻结。交付 research/helper/1728_task/（report.md+run.py+output.txt，按P2固定表）
+1729. DAILY_2026-12-13增量1720-1724校验。交付 research/helper/1729_task/（report.md+run.py+output.txt，按P2固定表）
