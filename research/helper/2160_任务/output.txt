@@ -1,0 +1,50 @@
+== same-day four-leg population ==
+POP {'MONTH_CHECK': 6, 'TRADE_EXIT': 1, 'W4_SIGNAL': 3, 'FORMAL_FILL': 1, 'PANIC_FILL': 1} total 12 truth {'month_counted': 3, 'breaker62': 1, 'w4_primary_band': 2}
+CHECK pop_12_four_legs PASS 
+
+== A2 guard: wrapper + lint (69 fields, 5 row_kinds, 345 type cells) ==
+A2 wrapped denominators {'month_counted': 3, 'breaker62': 1, 'w4_primary_band': 2}
+CHECK a2_wrapped_exact PASS 
+A2 reject (None, None) ROW_KIND_FILTER_REQUIRED
+A2 reject ('MONTH_CHECK', 'band_counted') COLUMN_NOT_IN_KIND:band_counted
+A2 reject ('W4_SIGNAL', 'counted') COLUMN_NOT_IN_KIND:counted
+A2 reject ('TRADE_EXIT', 'net_return') COLUMN_NOT_IN_KIND:net_return
+CHECK a2_wrapper_rejects_4of4 PASS 
+A2 lint naive_count_all ['NO_ROW_KIND']
+A2 lint counted_sum ['NO_ROW_KIND', 'COUNTED_LIKE_UNFILTERED']
+A2 lint net_mix ['NO_ROW_KIND', 'NEAR_NAME_COAGG']
+A2 lint filtered_ok clean
+A2 lint wrapper_ok clean
+A2 lint raw_file_read clean
+A2 naive count=12 vs breaker62=1 inflation=x12; raw-read bypass silent=True
+CHECK a2_lint_catches_3_sql_mistakes PASS 
+CHECK a2_lint_no_false_positive_ok PASS 
+CHECK a2_raw_bypass_silent PASS 
+A2 new_components 7 ['schema69', 'validator_5branch', 'type_table_345_refreeze', 'migrate_existing_rows_+21None', 'wrapper', 'lint', 'primary_ledger_config_home'] negtests>= 23
+
+== B reconciler spec R1 version R2 cross-leg signal unique R3 conservation R4 total ==
+B base errors []
+CHECK b_base_clean_12rows PASS 
+B fault dup_across_legs -> ['DUP_SIGNAL:SW4-1:w4+formal', 'CONSERVATION:W4:4!=3', 'TOTAL_ROWS:13!=12']
+B fault missing_panic_row -> ['CONSERVATION:PANIC:0!=1', 'TOTAL_ROWS:11!=12']
+B fault version_mismatch -> ['VERSION:w4']
+B fault missing_62_row -> ['CONSERVATION:62:0!=1', 'TOTAL_ROWS:11!=12']
+B fault extra_formal -> ['CONSERVATION:FORMAL0932:2!=1', 'TOTAL_ROWS:13!=12']
+CHECK b_faults_detected_5of5 PASS 
+B denominators {'month_counted': 3, 'breaker62': 1, 'w4_primary_band': 2}
+CHECK b_denominators_exact PASS 
+B forget-reconciler: denominators exact, cross-leg checks absent (no silent denominator change)
+B new_components 5 ['reconciler_R1_R4', 'formal_probe_schema', 'panic_probe_schema', 'version_matrix', 'official_summary_entry'] negtests>= 8
+CHECK b_components_fewer PASS 
+
+== first-day gates (declared in docstring) ==
+A2 {'G1': True, 'G2': False, 'G3': True, 'G4': False, 'G5': False} pass 2 /5
+B {'G1': True, 'G2': True, 'G3': True, 'G4': True, 'G5': True} pass 5 /5
+CHECK a2_gates_2of5 PASS 
+CHECK b_gates_5of5 PASS 
+SENSITIVITY raw-access-blocked(unverified): A2 3/5 still <5 (G4 refreeze,G5 config-home)
+SENSITIVITY formal/panic full-spec-required-day1: B G5 fail -> neither full-spec day1; B probe-only lands
+CHECK sensitivity_stated PASS 
+CHECK no_strategy_claim PASS ledger landing != strategy evidence; formal/panic judge spec unverified
+
+SUMMARY checks=14 pass=14 fail=0
