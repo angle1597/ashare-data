@@ -1,0 +1,64 @@
+CARD 1636 anchor_med=2.1868 verdict=VERDICT both_halves_5of5=True PASSING_CANDIDATE
+CARD 1636 ODD med025/05/10=2.1733/1.8486/1.3292 p10=1.6713 p90=2.2174 mdd_med=-0.1982 trades_med=551 wk_t_vsEQW=1.018 seg=1.1332/1.6363 y2025=1.5609 y2026=0.9487 fiveline=5/5 rand_incr=1.0693 resample_p10=1.5550
+CARD 1636 EVEN med025/05/10=2.5764/2.1979/1.6131 p10=1.9978 p90=2.4153 mdd_med=-0.1604 trades_med=525 wk_t_vsEQW=1.040 seg=1.2594/1.7319 y2025=1.3666 y2026=1.1413 fiveline=5/5 rand_incr=1.2332 resample_p10=2.0214
+CARD 1645 anchor_med=2.3442 verdict=VERDICT both_halves_1slot_5of5=True PASSING_CANDIDATE
+CARD 1645 ODD med025/05/10=2.5930/2.0377/1.2560 p10=1.2773 p90=3.7763 mdd_med=-0.5099 trades_med=97 wk_t_vsEQW=1.083 seg=1.0176/1.9774 y2025=1.4140 y2026=1.2398 fiveline=5/5 rand_incr=1.2126 resample_p10=1.4951
+CARD 1645 EVEN med025/05/10=2.0015/1.5890/0.9998 p10=1.1571 p90=2.5241 mdd_med=-0.4463 trades_med=93 wk_t_vsEQW=0.671 seg=1.2108/1.4723 y2025=1.6471 y2026=0.9991 fiveline=5/5 rand_incr=0.6091 resample_p10=1.1867
+CARD 1646 anchor_med=2.1970 verdict=VERDICT both_halves_5of5=True PASSING_CANDIDATE
+CARD 1646 ODD med025/05/10=2.1733/1.8486/1.3292 p10=1.6713 p90=2.2174 mdd_med=-0.1982 trades_med=551 wk_t_vsEQW=1.018 seg=1.1332/1.6363 y2025=1.5609 y2026=0.9487 fiveline=5/5 rand_incr=0.9420 resample_p10=1.5550
+CARD 1646 EVEN med025/05/10=2.5532/2.1900/1.6038 p10=2.0012 p90=2.4245 mdd_med=-0.1597 trades_med=525 wk_t_vsEQW=1.019 seg=1.2594/1.7309 y2025=1.3603 y2026=1.1400 fiveline=5/5 rand_incr=1.2834 resample_p10=1.9962
+CHECK PASS 1636_anchor 2.1868==2.1868
+CHECK PASS 1636_odd_med
+CHECK PASS 1636_even_med
+CHECK PASS 1636_wk_t
+CHECK PASS 1636_rand_incr
+CHECK PASS 1636_resample_p10
+CHECK PASS 1636_fiveline_5of5_both
+CHECK PASS 1636_verdict_passing
+CHECK PASS 1645_anchor 2.3442==2.3442
+CHECK PASS 1645_odd_med
+CHECK PASS 1645_even_med
+CHECK PASS 1645_wk_t
+CHECK PASS 1645_rand_incr
+CHECK PASS 1645_resample_p10
+CHECK PASS 1645_fiveline_5of5_both
+CHECK PASS 1645_verdict_passing
+CHECK PASS 1646_anchor 2.1970==2.1970
+CHECK PASS 1646_odd_med
+CHECK PASS 1646_even_med
+CHECK PASS 1646_wk_t
+CHECK PASS 1646_rand_incr
+CHECK PASS 1646_resample_p10
+CHECK PASS 1646_fiveline_5of5_both
+CHECK PASS 1646_verdict_passing
+CHECK PASS same_family_1636_1646_odd_identical elig[t]->elig[t-1] odd half unchanged per 1646 report
+CHECK PASS 1645_same_family_phrase mask/gate/elig/随机对照与1636一致
+CHECK PASS 1645_same_family_phrase 唯一组合：1641的K=1单票引擎 + 1636的奇偶分半
+CHECK PASS 1646_same_family_phrase
+CHECK PASS shared_anchor_1636_1645
+CHECK PASS 1636_label 奇半中位1.8486未达≥2目标
+CHECK PASS 1636_label 8槽非单票
+CHECK PASS 1636_label elig[t]残余未修
+CHECK PASS 1636_label 2025=1.5609独撑近端
+CHECK PASS 1636_label 未校正多重检验
+CHECK PASS 1636_label 真实滑点/冲击成本未核实
+CHECK PASS 1636_label 2026奇半0.9487
+CHECK PASS 1645_label 偶半中位1.5890未达≥2
+CHECK PASS 1645_label 奇半前段仅1.0176
+CHECK PASS 1645_label 回撤-50.99%/-44.63%
+CHECK PASS 1645_label 1%成本偶半0.9998
+CHECK PASS 1645_label 未校正多重检验
+CHECK PASS 1645_label 真实滑点/全仓冲击成本
+CHECK PASS 1645_label 靠2025=1.6471
+CHECK PASS 1646_label 奇半中位1.8486未达≥2目标
+CHECK PASS 1646_label 8槽非单票
+CHECK PASS 1646_label 2025=1.5609独撑近端
+CHECK PASS 1646_label 未校正多重检验与种子间相关
+CHECK PASS 1646_label 真实滑点/冲击成本未核实
+CHECK PASS ge2_only_one_half_each_variant 1636/1646 odd<2 even>=2; 1645 reversed
+CHECK PASS cost1pct_fragile 1636odd=1.3292 1646odd=1.3292 1645even=0.9998
+NOTE multiple_testing_0of19_in_sources=NOT_FOUND -> report as 未核实, do not invent; sources only say 未校正多重检验
+CHECK PASS 0of19_absent_not_invented
+SUMMARY checks=51 pass=51 fail=0
+VERDICT one_62family_three_variants_all_both_halves_5of5_but_each_one_half_below2_grading=PASSING_CANDIDATE_WITH_DOWNGRADE_LABELS not_three_independent_strategies
+DONE
