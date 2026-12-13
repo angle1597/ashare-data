@@ -1,0 +1,64 @@
+files=2 unique_content=1 chars=2186 lines=51
+sha256_embedded=14dd77554a8d958d2e35fb2da8b8082e244d90ebd5431bfabd90639d54977a45
+keyword_scan (case-insensitive, per file identical):
+  对账: 0 lines=[]
+  对帐: 0 lines=[]
+  核对: 0 lines=[]
+  校验: 0 lines=[]
+  门禁: 0 lines=[]
+  放行: 0 lines=[]
+  拦截: 0 lines=[]
+  分母: 0 lines=[]
+  denom: 0 lines=[]
+  denominator: 0 lines=[]
+  verify: 0 lines=[]
+  valid: 0 lines=[]
+  gate: 0 lines=[]
+  check: 0 lines=[]
+  reconcile: 0 lines=[]
+  assert: 0 lines=[]
+  raise: 0 lines=[]
+  exit: 1 lines=[35]
+  sys.exit: 0 lines=[]
+keyword_total_hits=1
+defs=['rep']
+imports=['import sys, json, statistics', 'from concurrent.futures import ThreadPoolExecutor', 'from backtest import *', 'from collections import defaultdict']
+calls=['ThreadPoolExecutor', 'defaultdict', 'enumerate', 'features', 'fn', 'int', 'kline_cached', 'len', 'limit_pct', 'list', 'max', 'outcome', 'print', 'range', 'rep', 'rotation', 'sorted', 'stats', 'sum', 'universe', 'zip']
+string_keys_or_labels=['above', 'all', 'base_ok', 'br', 'c', 'code', 'd', 'exit_d', 'idx r5<-2 (after drop)', 'idx r5>=2', 'idx<=MA20', 'idx>MA20', 'lim', 'lu', 'lu%<1', 'lu%>=1', 'lu%>=2', 'mean', 'mean<1', 'mean>=1', 'r5', 'rot', 'score', 'signals', 'smart', 'sym', 'symbol', 'upr', 'upr<=0.5', 'upr>0.5']
+division_sites=5
+  L14: k[i]['c'] / k[i - 1]['c']
+  L18: lu[d] / tot[d]
+  L18: sum((x > 0 for x in up[d])) / len(up[d])
+  L22: br[d]['mean'] / 100
+  L26: idx[j] / idx[j - 5]
+compare_sites=21
+  L4: len(sys.argv) > 1
+  L11: len(k) < 80
+  L16: p >= lim - 0.3
+  L18: x > 0
+  L23: j >= 19
+  L26: j >= 5
+  L29: len(k) < 80
+  L32: f['score'] < 70
+  L32: f['smart'] <= 0
+  L35: ixv[d] > (ma20[d] or 0)
+  L43: e['br']['lu'] >= 1
+  L44: e['br']['lu'] < 1
+  L45: e['br']['lu'] >= 2
+  L46: e['br']['upr'] > 0.5
+  L47: e['br']['upr'] <= 0.5
+  L48: e['r5'] < -2
+  L48: e['r5'] is not None
+  L49: e['r5'] >= 2
+  L49: e['r5'] is not None
+  L50: e['br']['mean'] >= 1
+  L51: e['br']['mean'] < 1
+checks=8/8
+  PASS two_files_same_sha_source
+  PASS embedded_51_lines
+  PASS reconcile_keywords_zero
+  PASS english_gate_check_zero
+  PASS only_def_is_rep
+  PASS star_import_backtest
+  PASS division_sites_ge5
+  PASS no_sys_exit_call
