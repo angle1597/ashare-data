@@ -1,0 +1,68 @@
+== 8 combos x 4 scenarios ==
+P1=1 P2=1 P3=1 mixed              -> filled_verified=2 landing=RECORDABLE missing=[] ok
+P1=1 P2=1 P3=1 all_downgraded     -> filled_verified=0 landing=RECORDABLE missing=[] ok
+P1=1 P2=1 P3=1 verified_none_main -> filled_verified=0 landing=RECORDABLE missing=[] ok
+P1=1 P2=1 P3=1 empty              -> filled_verified=0 landing=RECORDABLE missing=[] ok
+P1=1 P2=1 P3=0 mixed              -> filled_verified=None landing=NO_GO_REFUSE_DENOM missing=['P3_reconciliation'] ok
+P1=1 P2=1 P3=0 all_downgraded     -> filled_verified=None landing=NO_GO_REFUSE_DENOM missing=['P3_reconciliation'] ok
+P1=1 P2=1 P3=0 verified_none_main -> filled_verified=None landing=NO_GO_REFUSE_DENOM missing=['P3_reconciliation'] ok
+P1=1 P2=1 P3=0 empty              -> filled_verified=None landing=NO_GO_REFUSE_DENOM missing=['P3_reconciliation'] ok
+P1=1 P2=0 P3=1 mixed              -> filled_verified=None landing=NO_GO_REFUSE_DENOM missing=['P2_main_counted'] ok
+P1=1 P2=0 P3=1 all_downgraded     -> filled_verified=None landing=NO_GO_REFUSE_DENOM missing=['P2_main_counted'] ok
+P1=1 P2=0 P3=1 verified_none_main -> filled_verified=None landing=NO_GO_REFUSE_DENOM missing=['P2_main_counted'] ok
+P1=1 P2=0 P3=1 empty              -> filled_verified=None landing=NO_GO_REFUSE_DENOM missing=['P2_main_counted'] ok
+P1=1 P2=0 P3=0 mixed              -> filled_verified=None landing=NO_GO_REFUSE_DENOM missing=['P2_main_counted', 'P3_reconciliation'] ok
+P1=1 P2=0 P3=0 all_downgraded     -> filled_verified=None landing=NO_GO_REFUSE_DENOM missing=['P2_main_counted', 'P3_reconciliation'] ok
+P1=1 P2=0 P3=0 verified_none_main -> filled_verified=None landing=NO_GO_REFUSE_DENOM missing=['P2_main_counted', 'P3_reconciliation'] ok
+P1=1 P2=0 P3=0 empty              -> filled_verified=None landing=NO_GO_REFUSE_DENOM missing=['P2_main_counted', 'P3_reconciliation'] ok
+P1=0 P2=1 P3=1 mixed              -> filled_verified=None landing=NO_GO_REFUSE_DENOM missing=['P1_classification'] ok
+P1=0 P2=1 P3=1 all_downgraded     -> filled_verified=None landing=NO_GO_REFUSE_DENOM missing=['P1_classification'] ok
+P1=0 P2=1 P3=1 verified_none_main -> filled_verified=None landing=NO_GO_REFUSE_DENOM missing=['P1_classification'] ok
+P1=0 P2=1 P3=1 empty              -> filled_verified=None landing=NO_GO_REFUSE_DENOM missing=['P1_classification'] ok
+P1=0 P2=1 P3=0 mixed              -> filled_verified=None landing=NO_GO_REFUSE_DENOM missing=['P1_classification', 'P3_reconciliation'] ok
+P1=0 P2=1 P3=0 all_downgraded     -> filled_verified=None landing=NO_GO_REFUSE_DENOM missing=['P1_classification', 'P3_reconciliation'] ok
+P1=0 P2=1 P3=0 verified_none_main -> filled_verified=None landing=NO_GO_REFUSE_DENOM missing=['P1_classification', 'P3_reconciliation'] ok
+P1=0 P2=1 P3=0 empty              -> filled_verified=None landing=NO_GO_REFUSE_DENOM missing=['P1_classification', 'P3_reconciliation'] ok
+P1=0 P2=0 P3=1 mixed              -> filled_verified=None landing=NO_GO_REFUSE_DENOM missing=['P1_classification', 'P2_main_counted'] ok
+P1=0 P2=0 P3=1 all_downgraded     -> filled_verified=None landing=NO_GO_REFUSE_DENOM missing=['P1_classification', 'P2_main_counted'] ok
+P1=0 P2=0 P3=1 verified_none_main -> filled_verified=None landing=NO_GO_REFUSE_DENOM missing=['P1_classification', 'P2_main_counted'] ok
+P1=0 P2=0 P3=1 empty              -> filled_verified=None landing=NO_GO_REFUSE_DENOM missing=['P1_classification', 'P2_main_counted'] ok
+P1=0 P2=0 P3=0 mixed              -> filled_verified=None landing=NO_GO_REFUSE_DENOM missing=['P1_classification', 'P2_main_counted', 'P3_reconciliation'] ok
+P1=0 P2=0 P3=0 all_downgraded     -> filled_verified=None landing=NO_GO_REFUSE_DENOM missing=['P1_classification', 'P2_main_counted', 'P3_reconciliation'] ok
+P1=0 P2=0 P3=0 verified_none_main -> filled_verified=None landing=NO_GO_REFUSE_DENOM missing=['P1_classification', 'P2_main_counted', 'P3_reconciliation'] ok
+P1=0 P2=0 P3=0 empty              -> filled_verified=None landing=NO_GO_REFUSE_DENOM missing=['P1_classification', 'P2_main_counted', 'P3_reconciliation'] ok
+PASS cases_32 cases=32
+PASS recordable_only_all_present recordable=4/32 (仅111组合x4场景)
+PASS missing_any_always_none none=28/32
+PASS all_combo_expectations
+
+== 明示0 vs 缺失None 区分 ==
+all_downgraded: filled_verified=0 type=int landing=RECORDABLE
+verified_none_main: filled_verified=0 type=int landing=RECORDABLE
+empty: filled_verified=0 type=int landing=RECORDABLE
+PASS explicit_zero_recordable
+
+== 对账不等式单独击穿（PASS 明示在场亦不可记） ==
+issued<attempts: issued=3 attempts=4 -> None NO_GO_REFUSE_DENOM missing=['P3_reconciliation']
+PASS inequality_break_issued<attempts
+attempts<denom(2): issued=5 attempts=1 -> None NO_GO_REFUSE_DENOM missing=['P3_reconciliation']
+PASS inequality_break_attempts<denom(2)
+attempts<0: issued=0 attempts=-1 -> None NO_GO_REFUSE_DENOM missing=['P3_reconciliation']
+PASS inequality_break_attempts<0
+
+== 明示在场但数据不一致（伪明示） ==
+P1明示但一行终类缺失: -> None NO_GO_REFUSE_DENOM missing=['P1_classification']
+PASS fake_explicit_P1明示但一行终类缺失
+P1明示但终类非法值: -> None NO_GO_REFUSE_DENOM missing=['P1_classification']
+PASS fake_explicit_P1明示但终类非法值
+P2明示但verified行main_counted缺失: -> None NO_GO_REFUSE_DENOM missing=['P2_main_counted']
+PASS fake_explicit_P2明示但verified行main_counted缺失
+P2明示但main_counted非布尔(1): -> None NO_GO_REFUSE_DENOM missing=['P2_main_counted']
+PASS fake_explicit_P2明示但main_counted非布尔(1)
+
+== 落点唯一性 ==
+missing-combo landings=['NO_GO_REFUSE_DENOM']
+PASS landing_unique_no_go
+
+checks: 13/13 PASS
+结论: 三前置齐备才可记（含明示0），缺任一恒None不填0、落点唯一NO_GO_REFUSE_DENOM；正式过线0。
