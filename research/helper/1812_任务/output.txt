@@ -1,0 +1,63 @@
+INPUT 1807五桶尾盘冲击中位0.208/0.242/0.309/0.404/0.575% cross=0.195; 涨停次日0.338% cross_W4=0.228; 1774上限62单票1%=11.7/25.8万 W4=75.2/257.8万
+COVERAGE pilot=73/3446=2.12% 未核实 (1807)
+== 1 成交额五桶尾盘: p*反解 + 本金区间双口径 (Y=0.5, f中位) ==
+BUCKET AMT[0,1500) n=4052 f_p50=0.1539 sigma=1.628 impact_recalc=0.207 impact_1807=0.208 vs_cross=ABOVE p_star%=0.883 scale_vs_1pct=0.883
+  PRINCIPAL_A_1774anchored_wan p10档=10.3 中位档=22.8 (绑定额固定1169/2579万假设对照)
+  PRINCIPAL_B_bucketamt_wan [0.0, 13.2)
+  SENS f_p10 p_star%=0.535 A中位档万=13.8
+  SENS f_p90 p_star%=1.405 A中位档万=36.2
+  SENS Y03 p_star%=2.453 A中位档万=63.3
+  SENS Y10 p_star%=0.221 A中位档万=5.7
+  CHECK_IMPACT diff_recalc_minus_1807=-0.001 (转录圆整)
+BUCKET AMT[1500,3500) n=12342 f_p50=0.1457 sigma=1.849 impact_recalc=0.242 impact_1807=0.242 vs_cross=ABOVE p_star%=0.648 scale_vs_1pct=0.648
+  PRINCIPAL_A_1774anchored_wan p10档=7.6 中位档=16.7 (绑定额固定1169/2579万假设对照)
+  PRINCIPAL_B_bucketamt_wan [9.7, 22.7)
+  SENS f_p10 p_star%=0.433 A中位档万=11.2
+  SENS f_p90 p_star%=0.975 A中位档万=25.2
+  SENS Y03 p_star%=1.801 A中位档万=46.5
+  SENS Y10 p_star%=0.162 A中位档万=4.2
+  CHECK_IMPACT diff_recalc_minus_1807=+0.000 (转录圆整)
+BUCKET AMT[3500,10000) n=27961 f_p50=0.1390 sigma=2.301 impact_recalc=0.309 impact_1807=0.309 vs_cross=ABOVE p_star%=0.399 scale_vs_1pct=0.399
+  PRINCIPAL_A_1774anchored_wan p10档=4.7 中位档=10.3 (绑定额固定1169/2579万假设对照)
+  PRINCIPAL_B_bucketamt_wan [14.0, 39.9)
+  SENS f_p10 p_star%=0.268 A中位档万=6.9
+  SENS f_p90 p_star%=0.598 A中位档万=15.4
+  SENS Y03 p_star%=1.109 A中位档万=28.6
+  SENS Y10 p_star%=0.100 A中位档万=2.6
+  CHECK_IMPACT diff_recalc_minus_1807=-0.000 (转录圆整)
+BUCKET AMT[10000,30000) n=25750 f_p50=0.1294 sigma=2.904 impact_recalc=0.404 impact_1807=0.404 vs_cross=ABOVE p_star%=0.233 scale_vs_1pct=0.233
+  PRINCIPAL_A_1774anchored_wan p10档=2.7 中位档=6.0 (绑定额固定1169/2579万假设对照)
+  PRINCIPAL_B_bucketamt_wan [23.3, 70.0)
+  SENS f_p10 p_star%=0.155 A中位档万=4.0
+  SENS f_p90 p_star%=0.354 A中位档万=9.1
+  SENS Y03 p_star%=0.648 A中位档万=16.7
+  SENS Y10 p_star%=0.058 A中位档万=1.5
+  CHECK_IMPACT diff_recalc_minus_1807=-0.000 (转录圆整)
+BUCKET AMT[30000,inf) n=23392 f_p50=0.1176 sigma=3.944 impact_recalc=0.575 impact_1807=0.575 vs_cross=ABOVE p_star%=0.115 scale_vs_1pct=0.115
+  PRINCIPAL_A_1774anchored_wan p10档=1.3 中位档=3.0 (绑定额固定1169/2579万假设对照)
+  PRINCIPAL_B_bucketamt_wan [34.5, N/A) 上界不存在
+  SENS f_p10 p_star%=0.075 A中位档万=1.9
+  SENS f_p90 p_star%=0.174 A中位档万=4.5
+  SENS Y03 p_star%=0.319 A中位档万=8.2
+  SENS Y10 p_star%=0.029 A中位档万=0.7
+  CHECK_IMPACT diff_recalc_minus_1807=+0.000 (转录圆整)
+== 2 涨停次日开盘5分 W4: p*反解 + 1774 W4锚定本金区间 (Y=0.5, f中位) ==
+LU_NEXT n=1639 f_p50=0.1841 sigma=2.904 impact_recalc=0.338 impact_1807=0.338 cross=0.228 vs_cross=ABOVE p_star%=0.454 scale_vs_1pct=0.454
+  PRINCIPAL_A_1774W4anchored_wan p10档=34.1 中位档=117.0 (绑定额7518/25778万, 全天额口径竞价容量未核实)
+  PRINCIPAL_B_bucketamt_wan N/A (1807未给涨停次日成交额分布, 仅x桶计数薄层)
+  SENS f_p10 p_star%=0.258 A中位档万=66.4
+  SENS f_p90 p_star%=1.089 A中位档万=280.8
+  SENS Y03 p_star%=1.261 A中位档万=325.1
+  SENS Y10 p_star%=0.113 A中位档万=29.3
+  CHECK_IMPACT diff_recalc_minus_1807=+0.000 (转录圆整)
+== 3 checks ==
+CHECK_AMT_SUM n=93497 vs 1807 f_nonnull=93497 diff=0
+CHECK_CAP62 1%*bind=11.7/25.8 vs 1774 11.7/25.8
+CHECK_CAPW4 1%*bind=75.2/257.8 vs 1774 75.2/257.8
+CHECK_PSTAR AMT[0,1500) impact_at_pstar=0.195 cross=0.195
+CHECK_PSTAR AMT[1500,3500) impact_at_pstar=0.195 cross=0.195
+CHECK_PSTAR AMT[3500,10000) impact_at_pstar=0.195 cross=0.195
+CHECK_PSTAR AMT[10000,30000) impact_at_pstar=0.195 cross=0.195
+CHECK_PSTAR AMT[30000,inf) impact_at_pstar=0.195 cross=0.195
+CHECK_PSTAR LU impact_at_pstar=0.228 cross=0.228
+NOTE 覆盖不足未核实: 试点73/3446=2.12%非冷门池/非各线成交股; 交叉持固定未核实(1793交叉随本金档变); sigma/f/Y/平方根律沿1797-1807假设未校准, 代理冲击!=真实滑点; 只描述降级观察不报过线
