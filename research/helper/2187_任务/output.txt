@@ -1,0 +1,17 @@
+2187 stop-matrix x annotated-card x state-machine consistency
+combos_total=108 reachable=24 unreachable=84
+unreachable_breakdown nonC_with_fail=54 rollback_over_cap=36 rollback_without_fail=30 (categories overlap, sum may exceed unreachable)
+dispositions={'CONTINUE': 16, 'PAUSE_SUMMARY_ROLLBACK': 2, 'TERMINAL_STOP': 6}
+check matrix_stop_eq_card_terminal: n=24
+check card_terminal_eq_machine_no_go: n=24
+check second_fail_all_targets_stop: n=6
+check second_fail_denom_refused: n=2
+check first_fail_not_terminal_rollback_le1: n=6
+check ab_blind_never_stop: n=9
+check exactly_one_disposition: n=24
+conflicts_merged_semantics=0
+literal_surface_pause_vs_matrix_notstop=2 (only if pause-summary misread as terminal stop-record)
+  SURFACE C/fail1/SUMMARY/rb0
+  SURFACE C/fail1/SUMMARY/rb1
+verdict=VALID conflicts=0 under merged semantics: pause-summary != terminal stop-record; second FAIL = TERMINAL_STOP = NO_GO_REFUSE_DENOM
+formal_pass_candidates=0 (consistency check only, no strategy claim)
