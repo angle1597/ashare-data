@@ -1,0 +1,124 @@
+TIMELINE 09:00 进窗DUE_FINAL_RECHECK,冻结基线sha0/三锚310·314·315/UNVERIFIED=4
+TIMELINE 09:01 拉现行生成器sha(演练输入,不真抓取)
+TIMELINE 09:02 sha比对:未知->DEGRADED_UNKNOWN宣告;变化->STALE_GENERATOR_CHANGED宣告
+TIMELINE 09:03-09:09 三锚310/314/315核对+UNVERIFIED计数=4(2188:只记存在性)
+TIMELINE 09:10 汇总判定GREEN/AMBER/REVIEW/RED(取最重)
+TIMELINE 09:11 写复核记录(时点+所对sha+判定+三锚哈希)
+TIMELINE 09:12 宣告: GREEN/AMBER且sha合才解除禁落码;REVIEW/RED维持禁止
+TIMELINE 09:13 2188隔离门预检:原样值存在性包,污染路径全拒
+TIMELINE 09:14 2185前置P1逐行分类/P2 main_counted明示核对(缺失先标记)
+TIMELINE 09:15 对账门第1次判定(P3+隔离门): PASS/FAIL
+TIMELINE 09:16 首FAIL:停汇总INTERIM(暂停待回退,非终态,无分母不入S9)
+TIMELINE 09:17 回退责任步重跑(<=1次)
+TIMELINE 09:18 对账门第2次判定: PASS续行/二次FAIL->NO_GO_REFUSE_DENOM终态
+TIMELINE 09:19 二次sha拉取比对(防窗内变更,变->STALE作废)
+TIMELINE 09:20 2185三前置终核:齐备记denom(含明示0),缺任一恒None->NO_GO_REFUSE_DENOM
+TIMELINE 09:21 终态宣告: GO_*(入S9) / NO_GO_*(不入S9) 恰一
+TIMELINE 09:25 出窗:有合格窗内复核VALID持续;无->EXPIRED_DEGRADED降级宣告
+
+SCENARIO A_all_smooth terminal=GO_PAPER_MAIN denom=2 rollback=0 s9=True
+  09:00 DUE_FINAL_RECHECK freeze sha0/anchors310,314,315/UNVERIFIED=4
+  09:01 pull sha (drill input=ok)
+  09:02 sha match sha0
+  09:03-09:09 anchors310/314/315 + UNVERIFIED=4 existence-only -> GREEN
+  09:10 verdict=GREEN
+  09:11 write recheck record
+  09:12 VALID_GREEN_FIRST_DAY declare
+  09:13 2188 isolation precheck input=clean (contamination rejected)
+  09:14 2185 P1=1 P2=1 explicit-check
+  09:15 gate attempt1: iso_clean=True recon_pass=True P3_label=True -> PASS
+  09:19 second sha check input=ok
+  09:20 filled_verified=2 recordable (explicit, incl. explicit 0)
+  09:21 GO_PAPER_MAIN declare, enter S9
+  09:25 VALID continues to 15:00 or sha change
+
+SCENARIO B_first_fail_rollback_ok terminal=GO_PAPER_MAIN denom=2 rollback=1 s9=True
+  09:00 DUE_FINAL_RECHECK freeze sha0/anchors310,314,315/UNVERIFIED=4
+  09:01 pull sha (drill input=ok)
+  09:02 sha match sha0
+  09:03-09:09 anchors310/314/315 + UNVERIFIED=4 existence-only -> GREEN
+  09:10 verdict=GREEN
+  09:11 write recheck record
+  09:12 VALID_GREEN_FIRST_DAY declare
+  09:13 2188 isolation precheck input=contaminated_fixed (contamination rejected)
+  09:14 2185 P1=1 P2=1 explicit-check
+  09:15 gate attempt1: iso_clean=False recon_pass=False P3_label=True -> FAIL
+  09:16 INTERIM STOP_SUMMARY rollback<=1 (pause, no denom, no S9, non-terminal)
+  09:17 rollback to responsibility step and rerun
+  09:18 gate attempt2: iso_clean=True recon_pass=True P3_label=True -> PASS
+  09:19 second sha check input=ok
+  09:20 filled_verified=2 recordable (explicit, incl. explicit 0)
+  09:21 GO_PAPER_MAIN declare, enter S9
+  09:25 VALID continues to 15:00 or sha change
+
+SCENARIO C1_second_fail terminal=NO_GO_REFUSE_DENOM denom=None rollback=1 s9=False
+  09:00 DUE_FINAL_RECHECK freeze sha0/anchors310,314,315/UNVERIFIED=4
+  09:01 pull sha (drill input=ok)
+  09:02 sha match sha0
+  09:03-09:09 anchors310/314/315 + UNVERIFIED=4 existence-only -> GREEN
+  09:10 verdict=GREEN
+  09:11 write recheck record
+  09:12 VALID_GREEN_FIRST_DAY declare
+  09:13 2188 isolation precheck input=contaminated_persistent (contamination rejected)
+  09:14 2185 P1=1 P2=1 explicit-check
+  09:15 gate attempt1: iso_clean=False recon_pass=False P3_label=True -> FAIL
+  09:16 INTERIM STOP_SUMMARY rollback<=1 (pause, no denom, no S9, non-terminal)
+  09:17 rollback to responsibility step and rerun
+  09:18 gate attempt2: iso_clean=False recon_pass=False P3_label=True -> FAIL
+  09:18 second FAIL -> NO_GO_REFUSE_DENOM terminal, denom=None, no S9
+
+SCENARIO C2_precondition_missing terminal=NO_GO_REFUSE_DENOM denom=None rollback=0 s9=False
+  09:00 DUE_FINAL_RECHECK freeze sha0/anchors310,314,315/UNVERIFIED=4
+  09:01 pull sha (drill input=ok)
+  09:02 sha match sha0
+  09:03-09:09 anchors310/314/315 + UNVERIFIED=4 existence-only -> GREEN
+  09:10 verdict=GREEN
+  09:11 write recheck record
+  09:12 VALID_GREEN_FIRST_DAY declare
+  09:13 2188 isolation precheck input=clean (contamination rejected)
+  09:14 2185 P1=1 P2=0 explicit-check
+  09:15 gate attempt1: iso_clean=True recon_pass=True P3_label=True -> PASS
+  09:19 second sha check input=ok
+  09:20 filled_verified=None missing=['P2_main_counted'] (never fill 0)
+  09:21 NO_GO_REFUSE_DENOM declare, no S9
+
+SCENARIO C3_explicit_zero terminal=GO_RECORD_ONLY denom=0 rollback=0 s9=True
+  09:00 DUE_FINAL_RECHECK freeze sha0/anchors310,314,315/UNVERIFIED=4
+  09:01 pull sha (drill input=ok)
+  09:02 sha match sha0
+  09:03-09:09 anchors310/314/315 + UNVERIFIED=4 existence-only -> GREEN
+  09:10 verdict=GREEN
+  09:11 write recheck record
+  09:12 VALID_GREEN_FIRST_DAY declare
+  09:13 2188 isolation precheck input=clean (contamination rejected)
+  09:14 2185 P1=1 P2=1 explicit-check
+  09:15 gate attempt1: iso_clean=True recon_pass=True P3_label=True -> PASS
+  09:19 second sha check input=ok
+  09:20 filled_verified=0 recordable (explicit, incl. explicit 0)
+  09:21 GO_RECORD_ONLY declare, enter S9
+  09:25 VALID continues to 15:00 or sha change
+
+ENUM combos=1440 terminals={'DEGRADED_UNKNOWN': 360, 'EXPIRED_DEGRADED': 144, 'GO_PAPER_MAIN': 8, 'NO_GO_REFUSE_DENOM': 248, 'RED_SPEC_INVALID': 144, 'REVIEW_BAN': 144, 'STALE_GENERATOR_CHANGED': 392}
+ENUM distinct_action_sequences=296
+CHECK A_terminal_GO_PAPER_MAIN_denom2_s9 PASS
+CHECK B_first_fail_interim_then_GO_rollback1 PASS
+CHECK C1_second_fail_NO_GO_denomNone_noS9 PASS
+CHECK C2_missing_P2_None_NO_GO_not_zero PASS
+CHECK C3_explicit_zero_recordable_GO_RECORD_ONLY PASS
+CHECK enum_1440_each_exactly_one_terminal PASS
+CHECK enum_deterministic_unique_sequence_per_combo PASS
+CHECK rollback_never_above_1 PASS
+CHECK s9_iff_GO_terminal PASS
+CHECK denom_recorded_only_GO PASS
+CHECK second_fail_always_NO_GO PASS
+CHECK missing_precondition_at_denom_step_always_None_NO_GO PASS
+CHECK sha_changed_or_unknown_never_GO_no_gate PASS
+CHECK anchor_none_always_EXPIRED_0925 PASS
+CHECK review_red_ban_before_gate PASS
+CHECK late_sha_change_voids_before_denom PASS
+CHECK contamination_never_passes_gate_attempt1 PASS
+CHECK interim_never_terminal_no_denom_no_s9_at_0916 PASS
+CHECK timeline_monotonic_scenario_actions PASS
+CHECK neg_tampered_terminal_caught PASS
+CHECK neg_missing_fill_zero_would_break_None_rule PASS
+SUMMARY checks=21 pass=21 fail=0
