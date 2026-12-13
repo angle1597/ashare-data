@@ -1,0 +1,53 @@
+PANEL T=727 N=3282 2023-12-12..2026-12-11 rows=2313238
+FUNNEL pre=6416 signals=137 signal_days=100 f0=2 (1567 target 6416/137/100/2)
+VALIDATION fin_med=1.2270 trades/seed=83 f0pos=[(64,)]
+F0 event#99 entry=2026-08-10 sym=sz001232 px=191.00 lot_cost=19100.00 capital=10000 shortfall=9100.00 shares=0 f=0.0 gross=-0.11471 net=-0.11971 sig=2026-08-07 sigR=0.12149 prev2R=-0.11555 rp60=0.4206 op_ratio=0.96324 exit=2026-08-11 hold=1
+F0 event#118 entry=2026-11-05 sym=sh603186 px=140.40 lot_cost=14040.00 capital=10000 shortfall=4040.00 shares=0 f=0.0 gross=0.00855 net=0.00355 sig=2026-11-04 sigR=0.09998 prev2R=-0.10001 rp60=0.2413 op_ratio=0.96681 exit=2026-11-06 hold=1
+
+PATH sz001232 (raw panel rows; prev_close field as in file)
+  2026-08-04 O=234.35 H=234.50 L=188.99 C=208.01 prev_close_field=nan vol=33254837 amt=6883459584 isST=0.0 src=local_v2_cache
+  2026-08-05 O=200.00 H=209.68 L=190.88 C=199.91 prev_close_field=208.01 vol=23481206 amt=4686728192 isST=0.0 src=local_v2_cache
+  2026-08-06 O=183.00 H=190.57 L=175.18 C=176.81 prev_close_field=199.91 vol=20721656 amt=3785924608 isST=0.0 src=local_v2_cache
+  2026-08-07 O=172.00 H=204.90 L=172.00 C=198.29 prev_close_field=176.81 vol=24219364 amt=4585772032 isST=0.0 src=local_v2_cache
+  2026-08-10 O=191.00 H=191.49 L=178.13 C=180.10 prev_close_field=198.29 vol=16586772 amt=3030958592 isST=0.0 src=local_v2_cache
+  2026-08-11 O=175.05 H=177.99 L=168.85 C=169.09 prev_close_field=180.1 vol=12257569 amt=2100679936 isST=0.0 src=local_v2_cache
+  2026-08-12 O=169.06 H=171.19 L=165.91 C=170.70 prev_close_field=169.09 vol=9209111 amt=1552605440 isST=0.0 src=local_v2_cache
+  2026-08-13 O=171.13 H=175.09 L=167.29 C=167.29 prev_close_field=170.7 vol=9091102 amt=1556164224 isST=0.0 src=local_v2_cache
+  2026-08-14 O=167.29 H=167.95 L=160.79 C=161.27 prev_close_field=167.29 vol=8287994 amt=1350446848 isST=0.0 src=local_v2_cache
+
+PATH sh603186 (raw panel rows; prev_close field as in file)
+  2026-11-02 O=150.08 H=152.80 L=143.02 C=146.69 prev_close_field=147.29 vol=17315925 amt=2569791744 isST=0.0 src=local_v2_cache
+  2026-11-03 O=142.19 H=148.54 L=132.02 C=132.02 prev_close_field=146.69 vol=21055312 amt=2905662464 isST=0.0 src=local_v2_cache
+  2026-11-04 O=133.90 H=145.22 L=130.16 C=145.22 prev_close_field=132.02 vol=23464840 amt=3239947008 isST=0.0 src=local_v2_cache
+  2026-11-05 O=140.40 H=151.60 L=139.61 C=148.13 prev_close_field=145.22 vol=23478301 amt=3444500480 isST=0.0 src=local_v2_cache
+  2026-11-06 O=134.00 H=148.00 L=133.42 C=141.60 prev_close_field=148.13 vol=18724086 amt=2601068800 isST=0.0 src=local_v2_cache
+  2026-11-09 O=143.72 H=153.72 L=138.70 C=148.51 prev_close_field=141.6 vol=16628900 amt=2446416896 isST=0.0 src=local_v2_cache
+
+CONTEXT 2026-08-10 sz001232: same_day_signals=1 ['sz001232']
+  picked_in_seeds=30/30 prev_trade_counter=Counter({('2026-08-05', 'sz001267', '2026-08-06'): 15, ('2026-08-05', 'sh600105', '2026-08-06'): 15}) next_trade_counter=Counter({('2026-08-13', 'sh603232'): 30})
+  signals_between_prev_exit_and_entry: check prev exit < entry in all picked seeds (engine free_after rule)
+
+CONTEXT 2026-11-05 sh603186: same_day_signals=3 ['sh603186', 'sz000636', 'sz002436']
+  picked_in_seeds=0/30 prev_trade_counter=Counter() next_trade_counter=Counter()
+  signals_between_prev_exit_and_entry: check prev exit < entry in all picked seeds (engine free_after rule)
+
+PX_DIST signals px>100: 2/137 px in (50,100]: 4 px<=50: 131 max_px=191.00 f0_iff_px>100: True
+  f among filled: min=0.5400 med=0.9405 max=1.0000; filled px max=77.21
+SIGR_DIST min=0.09566 med=0.10000 max=0.12149 >0.105: 1 >0.10: 80
+  sigR>10.5% entry=2026-08-10 sym=sz001232 sig=2026-08-07 sigR=0.12149 sigclose=198.29 px=191.00 f=0.0000 net=-0.11971
+
+INFLUENCE event roll50 incl=-0.00533 excl_f0=-0.00390 delta=+0.00144
+  exec incl roll50 med=-0.00490 share<0.005=1.000
+  exec excl roll50 med=0.00065 share<0.005=0.933
+  HYPOTHETICAL_ARITHMETIC sz001232 one_lot=19100.00 = 1.910x 10k capital; at exactly that capital f would be 1.0 by construction (not a recommendation to resize)
+  HYPOTHETICAL_ARITHMETIC sh603186 one_lot=14040.00 = 1.404x 10k capital; at exactly that capital f would be 1.0 by construction (not a recommendation to resize)
+
+PREREG_SUGGESTION (suggest-only, no adjudication): see report.md; key: decide f=0 counting BEFORE forward batch, by fillability known at entry (px>100 at 10k), never by realized net; dual-ledger event+filled; freeze capital/lot rule; log f=0 with reason; any change applies prospectively only.
+TRIALS new_params=0; auction fill/slippage, exact limit-up price, adjustment caliber, corporate actions: unverified
+HISTORY sz001232 panel_rows=88 first=2026-08-04 last=2026-12-11 first_prev_close=nan
+  sz001232 2026-08-07 ordinal_in_own_rows=4
+  sz001232 2026-08-10 ordinal_in_own_rows=5
+HISTORY sh603186 panel_rows=727 first=2023-12-12 last=2026-12-11 first_prev_close=34.74
+  sh603186 2026-11-04 ordinal_in_own_rows=700
+  sh603186 2026-11-05 ordinal_in_own_rows=701
+SHORT_HISTORY signals_age<60d_at_signal=4/137 [('2025-03-27', 'sh603072', 53, 0.3274, -0.04603, 0.97), ('2025-04-16', 'sz001382', 17, 0.2114, -0.00191, 0.9076), ('2026-07-22', 'sz001399', 18, 0.115, -0.04305, 0.8043), ('2026-08-10', 'sz001232', 4, 0.4206, -0.11971, 0.0)]
