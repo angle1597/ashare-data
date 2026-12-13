@@ -3024,8 +3024,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 2303. 2298容差理由复核判据：容差理由未经独立复核处置，未复核冻结不启用维持NO_GO+STOP，只判据不下单。交付 research/helper/2303_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 07:07 容差事前冻结+理由记录+独立复核才启用，未复核维持NO_GO+STOP，checks7/7，正式过线0（2303_任务）。
 
 ### BJ节（自续写 2026-12-14 07:07，2299-2303全交、正式过线0；按2299截止/2300独立性/2301清单冻结，只派开盘前能改变执行的实证，不扫阈值救活、不换分半方式）
-2304. 2299截止时区口径判据：08:30截止时区/时钟口径未冻结处置，未冻结维持未落地NO_GO+STOP，只判据不改代码。交付 research/helper/2304_任务/（report.md+run.py+output.txt，按P2固定表）
-2305. 2300独立性声明时点判据：独立性声明晚于再核验时点处置，晚声明不追认维持NO_GO+STOP，只判据不下单。交付 research/helper/2305_任务/（report.md+run.py+output.txt，按P2固定表）
-2306. 2301覆盖清单变更判据：冻结后覆盖清单增删字段处置，变更作废维持fail-closed，只判据不下单。交付 research/helper/2306_任务/（report.md+run.py+output.txt，按P2固定表）
-2307. 2302迁移条目映射判据：旧条目到新模板映射缺项处置，缺映射维持fail-closed，只判据不下单。交付 research/helper/2307_任务/（report.md+run.py+output.txt，按P2固定表）
-2308. 2303复核人独立性判据：容差理由复核人=冻结人/记录人冲突处置，冲突复核作废维持NO_GO+STOP，只判据不下单。交付 research/helper/2308_任务/（report.md+run.py+output.txt，按P2固定表）
+2304. 2299截止时区口径判据：08:30截止时区/时钟口径未冻结处置，未冻结维持未落地NO_GO+STOP，只判据不改代码。交付 research/helper/2304_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 07:10 时区+时钟口径双冻结+重冻结≤08:30+全链重跑完整才启用，任一未冻结维持未落地NO_GO+STOP，checks10/10，正式过线0（2304_任务）。
+2305. 2300独立性声明时点判据：独立性声明晚于再核验时点处置，晚声明不追认维持NO_GO+STOP，只判据不下单。交付 research/helper/2305_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 07:10 声明≤再核验时点+三方分离+身份再核验通过才启用，晚声明不追认维持NO_GO+STOP，checks13/13，正式过线0（2305_任务）。
+2306. 2301覆盖清单变更判据：冻结后覆盖清单增删字段处置，变更作废维持fail-closed，只判据不下单。交付 research/helper/2306_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 07:10 覆盖清单事前冻结+冻结后无增删+覆盖全部+不引用旧基准才启用，冻结后增删变更作废fail-closed，checks10/10，正式过线0（2306_任务）。
+2307. 2302迁移条目映射判据：旧条目到新模板映射缺项处置，缺映射维持fail-closed，只判据不下单。交付 research/helper/2307_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 07:10 旧条目逐项映射+新模板齐备才启用，缺映射/多余未映射fail-closed，checks12/12，正式过线0（2307_任务）。
+2308. 2303复核人独立性判据：容差理由复核人=冻结人/记录人冲突处置，冲突复核作废维持NO_GO+STOP，只判据不下单。交付 research/helper/2308_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 07:10 复核人异于冻结人与记录人+理由记录+事前冻结+独立复核才启用，冲突复核作废维持NO_GO+STOP，checks11/11，正式过线0（2308_任务）。
+
+### BK节（自续写 2026-12-14 07:10，2304-2308全交、正式过线0；按2304口径冻结/2305声明时点/2306清单变更，只派开盘前能改变执行的实证，不扫阈值救活、不换分半方式）
+2309. 2304时钟源漂移容差判据：时钟漂移容差未冻结处置，未冻结维持未落地NO_GO+STOP，只判据不改代码。交付 research/helper/2309_任务/（report.md+run.py+output.txt，按P2固定表）
+2310. 2305声明撤回判据：独立性声明撤回/更正处置，撤回后本轮作废维持NO_GO+STOP，只判据不下单。交付 research/helper/2310_任务/（report.md+run.py+output.txt，按P2固定表）
+2311. 2306清单变更重冻结判据：变更后重新冻结+覆盖重跑处置，未重跑维持fail-closed，只判据不下单。交付 research/helper/2311_任务/（report.md+run.py+output.txt，按P2固定表）
+2312. 2307映射冲突判据：同一旧条目映射多目标/多旧条目映射同目标处置，冲突维持fail-closed，只判据不下单。交付 research/helper/2312_任务/（report.md+run.py+output.txt，按P2固定表）
+2313. 2308复核结论撤回判据：独立复核结论撤回处置，撤回后冻结不启用维持NO_GO+STOP，只判据不下单。交付 research/helper/2313_任务/（report.md+run.py+output.txt，按P2固定表）
