@@ -1,0 +1,19 @@
+PASS 7条缺口全覆盖(编号1-7)
+PASS 每条含字段名/类型/取值域/缺失标注/1703映射/1681同步
+PASS 1703四码全映射
+PASS 缺口3承接四码
+PASS 缺口1区分script_not_ready与not_captured
+PASS 缺口2/7 upstream_missing且数值留空
+PASS 缺口4替代源不误记missing且不套route_unverified
+PASS 缺口5 close_price空不填0
+PASS 缺口6正常无码不新增字段/码
+PASS substitute_used恒false与缺口4冲突已明标待冻结
+gap1 field=script_ready_at+missing_reason type=timestamp|null / enum codes=script_not_ready(主);not_captured(对照区分)
+gap2 field=slippage_status+missing_reason+upstream_ref type=enum / enum / ref|null codes=upstream_missing(主)
+gap3 field=missing_reason+substitute_used+status type=enum[] / bool / enum codes=四码全承接:not_captured/route_unverified/script_not_ready/upstream_missing
+gap4 field=substitute_used+substitute_kind+price_source type=bool / enum|null / enum codes=无新码：route_unverified不套用(只表未验证)；与1703恒false通则冲突待冻结对齐
+gap5 field=close_status+missing_reason type=enum / enum codes=not_captured(主);upstream_missing(传导时)
+gap6 field=(无新增字段)notes type=enum标签 codes=四码不覆盖(正常无码，不新增码)
+gap7 field=dev_close_first_status+missing_reason+upstream_ref type=enum / enum / ref|null codes=upstream_missing(主)
+checks 10/10 PASS
+note: 设计只记录待12-14前冻结，不判定就绪；1672的20字段是否已含公共三字段未核实
