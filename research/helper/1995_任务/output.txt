@@ -1,0 +1,42 @@
+data=/home/hatch/workspace/data-3y/ashare_mainboard_daily_20231212_20261211.csv.gz
+rows=2313238 codes=3282 days=727 range=2023-12-12..2026-12-11
+latest_day=2026-12-11 rows=3191 amount_na=3191 isST_na=3191 source=['sina_kline']
+
+== 累计日报(最近6个信号日) ==
+signal_day funnel: traded -> elig -> r20>0.6 -> +amt<=0.2 -> +off<=0.2(candidates) | entry_day gate buyable sealed t1_mean%
+2026-12-04 traded=3192 elig=2807 r20=1123 +amt=89 cand=0 entry=2026-12-07 gate=CLOSED buyable=0 sealed=0 t1_mean=n/a
+  isST最近可得日=2026-12-04 候选代码=[]
+2026-12-07 traded=3192 elig=2804 r20=1122 +amt=122 cand=1 entry=2026-12-08 gate=OPEN buyable=1 sealed=0 t1_mean=3.4197% 
+  isST最近可得日=2026-12-07 候选代码=['001234']
+2026-12-08 traded=3191 elig=2822 r20=1129 +amt=126 cand=3 entry=2026-12-09 gate=OPEN buyable=3 sealed=0 t1_mean=-2.5479% 
+  isST最近可得日=2026-12-08 候选代码=['001234', '002999', '603900']
+2026-12-09 traded=3192 elig=2815 r20=1126 +amt=108 cand=0 entry=2026-12-10 gate=OPEN buyable=0 sealed=0 t1_mean=n/a
+  isST最近可得日=2026-12-08 候选代码=[]
+2026-12-10 traded=3192 elig=2826 r20=1130 +amt=97 cand=1 entry=2026-12-11 gate=OPEN buyable=1 sealed=0 t1_mean=1.9355% 
+  isST最近可得日=2026-12-08 候选代码=['001234']
+2026-12-11 traded=3191 elig=2826 r20=1130 +amt=118 cand=2 entry=未核实(次日未到) gate=未核实 buyable=未核实 sealed=未核实 t1_mean=未核实
+  isST最近可得日=2026-12-08 候选代码=['001234', '600719']
+
+== 日报日(最近交易日)候选明细 ==
+signal_day=2026-12-11 candidates=2 entry_day=未核实 gate=未核实 buyable=未核实 t1=未核实
+001234 close=20.54 r20=-0.87% r20p=0.666 amt20=41295491 amtp=0.164 off60=-41.98% offp=0.054 isST最近可得=0 nhist=727 epsTTM=未核实 次日可买=未核实 T+1=未核实
+600719 close=6.16 r20=-1.91% r20p=0.625 amt20=45060592 amtp=0.189 off60=-31.56% offp=0.189 isST最近可得=0 nhist=727 epsTTM=未核实 次日可买=未核实 T+1=未核实
+
+== 前一信号日候选次日回填 ==
+signal_day=2026-12-10 entry_day=2026-12-11 gate=OPEN candidates=1 buyable=1 sealed=[]
+001234 signal_close=20.15 entry_close=20.54 entry_ret=1.94% sealed=否 buyable=是 T+1信号至入场收盘=1.9355%
+
+累计已回填信号日=5 候选合计=5 可买合计=5 封涨停合计=0 T+1信号至入场收盘均值=-0.4577% 中位=-1.2024% n=5
+PASS: 最新交易日为数据末日且次日不在数据内
+PASS: 漏斗单调不增(每日)
+PASS: 日报候选全满足三阈值
+PASS: 日报候选全满足elig(主板/价>=3/非ST最近可得/上市>=120)
+PASS: 前日可买+封板+未成交=候选数
+PASS: 封涨停判据复核
+PASS: T+1涨幅公式复核
+PASS: isST陈旧已标注(最新日isST全空)
+PASS: 12-08候选与62定稿财报过滤前3只一致
+PASS: 不报过线(无分半验证)
+
+checks 10/10
+结论: 日报日2026-12-11候选2只(财报过滤前/名称与eps未核实),次日可买性与T+1未核实;前日2026-12-10候选1只入场2026-12-11门OPEN可买1只封涨停0只,纸面跟踪观察不报过线。
