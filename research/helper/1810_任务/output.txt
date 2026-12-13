@@ -1,0 +1,38 @@
+SRC 1805/1800 SHIFT delta0..10 flat0.5% 30seeds/delta; delta20 NOT run (expectation only)
+PERDELTA delta phase_residue_mod10 term_med med_ratio_vs0 log_mean trades trades_ret att_jaccard roll_fwd_mean per_trade_log_mean
+PERDELTA 0 0 2.3442 1.0000 0.7576 98 1.0000 1.0000 0.00 0.00773
+PERDELTA 1 1 1.8563 0.7919 0.6590 84 0.8571 0.0370 1.73 0.00785
+PERDELTA 2 2 1.9587 0.8356 0.7318 81 0.8265 0.0426 1.77 0.00903
+PERDELTA 3 3 1.5135 0.6456 0.3054 81 0.8265 0.0484 2.21 0.00377
+PERDELTA 4 4 1.0413 0.4442 0.1469 79 0.8061 0.0541 2.45 0.00186
+PERDELTA 5 5 1.8254 0.7787 0.6827 77 0.7857 0.0773 3.18 0.00887
+PERDELTA 6 6 1.6717 0.7131 0.5506 78 0.7959 0.0894 3.29 0.00706
+PERDELTA 7 7 2.0861 0.8899 0.8718 78 0.7959 0.1017 3.82 0.01118
+PERDELTA 8 8 1.7470 0.7452 0.4481 75 0.7653 0.1143 3.62 0.00597
+PERDELTA 9 9 1.1170 0.4765 0.1188 79 0.8061 0.1747 3.85 0.00150
+PERDELTA 10 0 2.1508 0.9175 0.6925 96 0.9796 0.9797 4.00 0.00721
+COMB hold=10 interval_formula=10+w w_mean_from_delta10_roll=4.00 interval_mean_implied=14.00 window_over_trades0=14.60 note=window/trades includes pre-first-candidate span,only_order_check
+SNAP delta10 t+10<=next_tooth_t+10+w gap_pool_empty_by_construction roll_snaps_to_next_tooth jaccard=0.9797 trades_ret=0.9796 term_med=2.1508 med_ratio_vs0=0.9175 dlog_vs0=-0.0651
+GROUP delta1_9 log_mean_of_means=0.5017 term_med_mean=1.6463 trades_mean=79.11 trades_ret_mean=0.8073 jaccard_mean=0.0822 jaccard_max=0.1747 roll_mean=2.88 per_trade_log=0.00634
+GROUP delta10 log_mean_of_means=0.6925 term_med_mean=2.1508 trades_mean=96.00 trades_ret_mean=0.9796 jaccard_mean=0.9797 jaccard_max=0.9797 roll_mean=4.00 per_trade_log=0.00721
+MISPHASE delta1_9 jaccard_monotone_increasing=True jaccard_delta9=0.1747 jump_delta9_to_10=0.8050 trades_jump_delta9_to_10=17 note=delta9_partial_snap_when_pool_empty_until_next_tooth
+BOUNDARY_IDEAL m=1 delta=10 teeth_lost=1 jaccard_ideal=0.9898 trades_ideal=97 observed_jaccard=0.9797 jaccard_shortfall_vs_ideal=-0.0101 observed_trades=96 trades_shortfall_vs_ideal=-1
+BOUNDARY_IDEAL m=2 delta=20 teeth_lost=2 jaccard_ideal=0.9796 trades_ideal=96 observed=NOT_RUN
+DELTA20_EXPECTATION status=NOT_RUN_unverified nominal_phase_residue=0 snap_requires=no_candidate_in_[t+20,t+20+w1) w1_mean=4.00 cand_day_density=0.5143 illustrative_P_no_cand_at_mean_w_indep=0.0556 note=Jensen_lower_bound_under_independence_only,candidate_clustering_unverified
+DELTA20_EXPECTATION jaccard_direction=well_below_delta10_0.9797_toward_delta1_9_mean_0.0822 trades_direction=le_delta10_96_busy_skip_from_roll_compression log_terminal_direction=le_delta10_0.6925_regress_toward_delta1_9_mean_0.5017 point_values=NOT_GIVEN_unverified
+CONDITIONAL extra_trades_lost_vs_delta10=1 dlog_at_delta10_per_trade=-0.0072 terminal_factor=0.9928 note=arithmetic_under_constant_per_trade_assumption_not_a_forecast
+CONDITIONAL extra_trades_lost_vs_delta10=2 dlog_at_delta10_per_trade=-0.0144 terminal_factor=0.9857 note=arithmetic_under_constant_per_trade_assumption_not_a_forecast
+CONDITIONAL extra_trades_lost_vs_delta10=5 dlog_at_delta10_per_trade=-0.0361 terminal_factor=0.9646 note=arithmetic_under_constant_per_trade_assumption_not_a_forecast
+CONDITIONAL extra_trades_lost_vs_delta10=10 dlog_at_delta10_per_trade=-0.0721 terminal_factor=0.9304 note=arithmetic_under_constant_per_trade_assumption_not_a_forecast
+CONDITIONAL extra_trades_lost_vs_delta10=17 dlog_at_delta10_per_trade=-0.1226 terminal_factor=0.8846 note=arithmetic_under_constant_per_trade_assumption_not_a_forecast
+REGRESSION_CONTEXT delta1_9_log_mean_sd_ddof1=0.2655 delta10_minus_delta1_9_mean=+0.1908 ratio_to_sd=0.7189 delta7_log_mean=0.8718 note=single_delta10_realisation_cannot_separate_date_identity_edge_from_redraw_luck
+CHECK delta10_jaccard_0.9797 PASS
+CHECK delta10_trades_ret_0.9796 PASS
+CHECK delta10_med_ratio_0.9175 PASS
+CHECK delta1_9_jaccard_mean_0.0822 PASS
+CHECK jaccard_monotone_delta1_10 PASS
+CHECK interval_mean_14_from_roll10 PASS
+CHECK boundary_ideal_m1_jaccard_0.9898 PASS
+CHECK delta20_not_in_source PASS
+TRIALS1810 recomputed_cells=11delta_x30seeds_from_1805 delta20_formulas_only no_new_engine_paths no_holding_change no_threshold_scan prior_cumulative=unverified
+CHECKS n=8 fails=0
