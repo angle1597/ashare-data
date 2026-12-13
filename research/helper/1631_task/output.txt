@@ -1,0 +1,17 @@
+TEMPLATE candidates_daily.csv fields=41 rows=0 errors=0
+  header=trade_date,code,name,prev_close,prev_limit_up,prior1_limit_up,prior2_limit_up,strict_flag,rp60,is_st,price_ge3,candidate_frozen,preselected_limit,preselect_hash,slot_free_limit,slot_free_print,auction_open,open_ratio,open_class,daily_open,snapshot_dev_pct,limit_price,limit_event_fill,limit_fill_price,print_inband,first_min_price,first_min_time,first_min_source,print_event_fill,print_fill_price,print_slippage_pct,exit_date,exit_close,exit_delay_reason,limit_gross_ret,limit_net_ret_05,print_gross_ret,print_net_ret_05,data_status,missing_reason,notes
+TEMPLATE trades_dual_track.csv fields=20 rows=0 errors=0
+  header=track,trade_date,code,name,entry_price,entry_basis,open_ratio,open_class,leak_flag,shares_10k,exit_date,exit_close,exit_delay_reason,gross_ret,net_ret_025,net_ret_05,net_ret_10,cum_net05_factor,data_status,notes
+TEMPLATE daily_summary.csv fields=15 rows=0 errors=0
+  header=trade_date,is_trading_day,snapshot_status,n_candidates_frozen,n_strict,n_inband,n_leak_lt096,n_above097,preselected_code,limit_slot_fill,print_slot_fill,slot_occupied_by,anomaly_count,missing_reason,notes
+SELFTEST synth_good errors=[]
+SELFTEST synth_bad_caught=2 ['candidates_daily.csv:2 print fill but not inband', 'candidates_daily.csv:2 print fill missing first_min_price']
+PRESELECT seed=1631 date=2026-12-14 codes=['600000', '000001', '002001'] pick=600000
+CLASSIFY 0.9599=leak 0.96=inband 0.97=inband 0.9701=above
+VERDICT_SYNTH dead -> ('RETIRED_DEAD', 'n=20净均值-1.0000%<=0,该执行法判死')
+VERDICT_SYNTH weak -> ('PAPER_WEAK', 'n=20净均值+0.2000%中位+0.2000%>0但未达强线,继续纸面不升级')
+VERDICT_SYNTH pass -> ('PAPER_PASS', 'n=30净均值+1.0000%中位+1.0000%,纸面过线(不升级真钱)')
+VERDICT_SYNTH extend -> ('EXTEND', '成交5<15,延长至120日')
+VERDICT_SYNTH unjudgeable -> ('RETIRED_UNJUDGEABLE', '120日成交5<15,样本不足退役')
+RULES start=2026-12-14 cost_main=0.005 band=[0.96,0.97] review_days=60 review_limit_fills=30 min_fills=15 extend_days=120 pass_mean>0.0 strong_mean>=0.005(n>=30) data_missing_max=0.2 print_src_missing_max=0.3
+STATUS templates_ok validator_ok verdict_fn_ok paper_only no_orders
