@@ -1,0 +1,23 @@
+inputs w_mean=4.00 J10=0.9797 J1-9mean=0.0822 N=98 trades10=96 retain10=0.9796
+candidate density p=736/1431=0.5143 a=1-p=0.4857
+interval mean=10+w=14.00 window/N=14.6020
+boundary_ideal_J_upper=(N-2)/N=0.9796 trades_upper=96
+delta10 boundary ideal=0.9898 actual J10=0.9797 diff=-0.0101
+Jensen lower bound E[a^w] >= a^w_mean = 0.0556
+deterministic w=4: mean=4.0000 P(w=0)=0.0000 E[a^w]=0.0556 q10/q50/q90=4/4/4
+Poisson(4) assumption: mean=4.0000 P(w=0)=0.0183 E[a^w]=0.1278 q10/q50/q90=2/4/7
+Geometric q=0.2 assumption: mean=4.0000 P(w=0)=0.2000 E[a^w]=0.3271 q10/q50/q90=0/3/10
+Two-point 0/8 assumption: mean=4.0000 P(w=0)=0.5000 E[a^w]=0.5015 q10/q50/q90=0/0/8
+mean-only extreme M=8: P(w=0)=0.5000 E[a^w]=0.5015 -> sup->1 as M grows, mean alone gives no nontrivial upper bound
+mean-only extreme M=20: P(w=0)=0.8000 E[a^w]=0.8000 -> sup->1 as M grows, mean alone gives no nontrivial upper bound
+mean-only extreme M=100: P(w=0)=0.9600 E[a^w]=0.9600 -> sup->1 as M grows, mean alone gives no nontrivial upper bound
+s_scenario s I=(N-2)s J_all_retained J_upper_M=I
+deterministic_w4 s=0.0556 I=5.34 J_all_retained=0.0283 J_upper=0.0545
+poisson4 s=0.1278 I=12.27 J_all_retained=0.0675 J_upper=0.1252
+geometric_q0.2 s=0.3271 I=31.40 J_all_retained=0.1931 J_upper=0.3204
+twopoint_0_8 s=0.5015 I=48.15 J_all_retained=0.3301 J_upper=0.4913
+s_needed_for_J10=0.9797: I=96.01 s=1.0001
+s_needed_for_J1-9mean=0.0822: I=14.74 s=0.1535
+geometric-implied daily candidate q=1/(1+w_mean)=0.2000 vs overall density p=0.5143 ratio=2.5716 (conditional density unverified)
+log gap delta10 vs delta1-9 mean=0.1908 = 0.7186 x sd19 0.2655
+checks 4 fails 0
