@@ -1,0 +1,41 @@
+RULE 2174B verbatim+UNVERIFIED: no_normalise/no_denom/no_judgment/no_filled_evidence
+RULE denom qualified triple only: denom_issued/denom_attempts/denom_main_filled_verified; bare denom banned
+RULE judge inputs only: s8/reconciler/gaps/qualified_triple (2175); terminal/leg never inputs
+PASS pos_verbatim_preserved 大小写/中文标签/bool True/WHATEVER逐字原样
+PASS pos_distinct_not_merged 6组拼写保持互异,不折叠
+PASS pos_render_verbatim_flag 报表原样+UNVERIFIED同出
+PASS block_norm_case_upper 'precheck_fail'不变
+PASS block_norm_case_lower 'FILLED'不变
+PASS block_norm_strip_space ' FILLED '不变
+PASS block_norm_bool_to_filled True不变
+PASS block_norm_bool_to_int_count True不变
+PASS block_syn_pre_fail 映射未核实,封堵
+PASS block_syn_downgraded_filled 映射未核实,封堵
+PASS block_syn_zero_day 映射未核实,封堵
+PASS block_syn_formal_leg 映射未核实,封堵
+PASS block_syn_panic_leg 映射未核实,封堵
+PASS block_syn_whatever_legal 映射未核实,封堵
+PASS block_into_denom_issued 不得数terminal/leg生成分母,结果None非0
+PASS block_into_denom_attempts 不得数terminal/leg生成分母,结果None非0
+PASS block_into_denom_main_filled_verified 不得数terminal/leg生成分母,结果None非0
+PASS block_downgraded_as_verified filled_downgraded不得计入filled_verified(2171)
+PASS block_bare_denom_cn
+PASS block_bare_denom_main
+PASS block_bare_denom_en
+PASS block_attempts_substitute_main attempts=3不得冒充主判(2175 A源数据版教训)
+PASS block_issued_substitute_main
+PASS block_x4_hierarchy_or_incomplete x4污染值24/12/24层级破拒
+PASS pos_qualified_triple 2166式6/3与2167式0并列(2171)
+PASS block_terminal_into_judgment FILLED不得触发GO_PAPER_MAIN
+PASS block_leg_into_judgment
+PASS block_counted_into_judgment counted/main_counted走私拒
+PASS pos_judge_ignores_rows_gap_record_only 行中有FILLED亦不改判:只认三元组filled_verified=0
+PASS pos_judge_none_refused verified未核实=None拒绝,不以attempts代入
+PASS block_extra_verified_field
+PASS block_extra_counted_field
+PASS block_groupby_leg_normalise formal/FORMAL/正式09:32不得合并逐腿cum
+PASS pos_groupby_leg_exact
+PASS block_groupby_terminal_casefold
+PASS block_missing_terminal_still_reject 隔离不等于放行缺失:存在性仍验
+PASS block_leg_mismatch_still_reject
+SUMMARY checks=37 pass=37 fail=0
