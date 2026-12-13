@@ -2123,8 +2123,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1643. 62全修正年份集中压力：剔2025拼接+LOYO六格。交付 research/helper/1643_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 14:41 剔2025拼接1.3954(p10 1.2292周t0.860)LOYO最低,2025占对数收益56.24%强度过半靠2025且剔后低于1.44,定级不升(1643_task)。
 1644. 1636候选定级与纸面判死线预注册+DAILY增量1634-1639。交付 research/helper/1644_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 14:41 定级过线候选降格标注(奇1.8486<2/8槽非单票/周t约1.0/多重检验0/19),12-14起120交易日判死线预注册,DAILY增量校验6/6(1644_task)。
 ### FX节（自续写 2026-12-13 14:42，1641单票/1640 elig[t-1]均未分半，按292门槛补分半；不扫新参数）
-1645. 62全修正单票1槽代码末位奇偶分半：每半单独五线判定（292门槛）。交付 research/helper/1645_task/（report.md+run.py+output.txt，按P2固定表）
-1646. 62 elig[t-1]改版代码末位奇偶分半：每半单独五线判定。交付 research/helper/1646_task/（report.md+run.py+output.txt，按P2固定表）
-1647. 62全修正滑点敏感：0.5%费外加单边滑点0.1/0.2/0.3%终值/p10/两段。交付 research/helper/1647_task/（report.md+run.py+output.txt，按P2固定表）
-1648. 12-14纸面首日一页执行单：合并1630/1631/1638/1644字段与判死线，缺字段清单。交付 research/helper/1648_task/（report.md+run.py+output.txt，按P2固定表）
-1649. DAILY_2026-12-13增量1640-1644+22:00终版骨架校验。交付 research/helper/1649_task/（report.md+run.py+output.txt，按P2固定表）
+1645. 62全修正单票1槽代码末位奇偶分半：每半单独五线判定（292门槛）。交付 research/helper/1645_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 14:47 单票1槽奇偶分半两半五线5/5(奇2.0377≥2/偶1.5890<2,回撤-51%/-45%,1%成本偶0.9998),按292门槛可称过线候选但偶半未达2、离散大(1645_task)。
+1646. 62 elig[t-1]改版代码末位奇偶分半：每半单独五线判定。交付 research/helper/1646_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 14:47 elig[t-1]改版奇偶分半两半5/5(奇1.8486/偶2.1900),改版可称过线候选,保留8槽非单票/奇2026=0.9487/周t约1.0标注(1646_task)。
+1647. 62全修正滑点敏感：0.5%费外加单边滑点0.1/0.2/0.3%终值/p10/两段。交付 research/helper/1647_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 14:47 单边滑点0.1/0.2/0.3%终值1.8493/1.5637/1.3208(p10 1.5113/1.2793/1.0829,周t 0.969/0.488/-0.023),滑点0.2%即打掉大半边际,无新过线(1647_task)。
+1648. 12-14纸面首日一页执行单：合并1630/1631/1638/1644字段与判死线，缺字段清单。交付 research/helper/1648_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 14:47 12-14纸面首日一页执行单(四时点字段/缺字段不可冻结/判死线只记录),校验48/48、15/15 PASS(1648_task)。
+1649. DAILY_2026-12-13增量1640-1644+22:00终版骨架校验。交付 research/helper/1649_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 14:47 DAILY增量1640-1644逐字校验5/5,新增过线0、1636候选降格标注,22:00终版骨架待填1645-1648(1649_task)。
+
+### FY节（自续写 2026-12-13 14:47，1645/1646分半两半过后攻击单票真实成本/年份集中/试次账；不扫新参数）
+1650. 62单票1槽真实费+整手：1万/10万本金终值 vs假设版2.3442。交付 research/helper/1650_task/（report.md+run.py+output.txt，按P2固定表）
+1651. 62单票1槽年份集中：剔2025拼接+LOYO。交付 research/helper/1651_task/（report.md+run.py+output.txt，按P2固定表）
+1652. 62候选试次账本：HELPER_TODO中62相关试验计数与多重检验标注，只用已有记录。交付 research/helper/1652_task/（report.md+run.py+output.txt，按P2固定表）
+1653. 纸面首周预演：以2026-12-11数据mock填12-14执行单，标mock不判定。交付 research/helper/1653_task/（report.md+run.py+output.txt，按P2固定表）
+1654. DAILY_2026-12-13增量1645-1649校验。交付 research/helper/1654_task/（report.md+run.py+output.txt，按P2固定表）
