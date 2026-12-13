@@ -1,0 +1,48 @@
+CHECK D01 [2186逐行diff] must=1 09:01行加R1: 宣告同分钟连带临时停记, 冻结入账/分母/汇总, 至对现行sha重跑2177式核对恢复VALID且停记矩阵重判 || 证据:逐行diff该行+行号 || 不过:未采纳降级
+CHECK D02 [2186逐行diff] must=1 09:02行加R1同D01(STALE当分钟宣告不等09:25) || 证据:逐行diff该行 || 不过:未采纳降级
+CHECK D03 [2186逐行diff] must=1 09:25行加R1同D01(EXPIRED_DEGRADED) || 证据:逐行diff该行 || 不过:未采纳降级
+CHECK D04 [2186逐行diff] must=1 09:10 REVIEW/RED行加R1同D01(2200稿漏此行, 须补行或书面证明该时点不入120组合且重算组合数, 不得默认覆盖) || 证据:补行diff或排除证明+重算 || 不过:未采纳降级: 09:10的30组合无文本落点
+CHECK D05 [2186逐行diff] must=1 R2同刻合并宣告落到具名行(2200稿只写同刻行未指行号, 验收时须指明落点行): 同分钟只发一条, 优先序降级>停>不停, 写明两触发源 || 证据:落点行号+diff || 不过:未采纳降级: 落点不明=不可执行
+CHECK D06 [2186逐行diff] must=1 R3触发时点=任一降级宣告分钟(非仅09:12宣告行): 降级前不停/暂缓判定自动作废恢复后重判不得沿用, 停判定不作废 || 证据:diff明示触发时点 || 不过:未采纳降级: 09:25降级时09:12行已过, 只挂09:12覆盖不了
+CHECK E01 [2183逐行diff] must=1 停记矩阵表头加列判定落记时钟时点(R4), 每行判定必须落记时点 || 证据:表头diff || 不过:未采纳降级
+CHECK E02 [2183逐行diff] must=1 无时点判定按同刻冲突fail-closed明示入矩阵注(R4) || 证据:注文diff || 不过:未采纳降级
+CHECK E03 [2183逐行diff] must=1 行7-10(暂缓/不停)逐行加注降级宣告时自动作废(R3), 4行无一漏 || 证据:4行diff || 不过:未采纳降级
+CHECK E04 [2183逐行diff] must=1 行1-6(停)逐行加注不作废只严不松(R3), 6行无一漏 || 证据:6行diff || 不过:未采纳降级
+CHECK X01 [diff完整性] must=1 两文件diff只有上述新增, 无删行/改写原判定/改时点/改状态码; 有额外改动逐条说明并重验受影响组合 || 证据:完整diff全文 || 不过:未采纳降级
+CHECK X02 [diff完整性] must=1 替换前后两文件blob sha+替换时点落记, 验收对替换后sha做, 不对2200稿sha做 || 证据:sha前后对照 || 不过:未采纳降级
+CHECK X03 [diff完整性] must=1 2186与2183同批替换: 只换一份=部分采纳=未采纳(另一份仍是旧口径, 冲突定义不变) || 证据:两文件同批证据 || 不过:未采纳降级
+CHECK X04 [diff完整性] must=1 2186/2183的run.py/output.txt若随改须重跑且checks全过; 未随改须明示旧checks不覆盖新文本 || 证据:重跑输出或明示 || 不过:未采纳降级
+CHECK C01 [120组合] must=1 按2193口径重演: 降级4时点(09:01/09:02/09:10/09:25)x停记10行x相对序3=120, 口径不许改小救活 || 证据:枚举输出120行 || 不过:未采纳降级
+CHECK C02 [120组合] must=1 旧口径复现冲突96(降级先40+同刻40+停记先陈旧不停16, 干净24), 证明枚举器没被改软 || 证据:旧冲突计数 || 不过:未采纳降级
+CHECK C03 [120组合] must=1 替换后文本口径冲突0/120, 每组合恰一处置, 无未定/双发宣告 || 证据:新冲突计数=0 || 不过:未采纳降级
+CHECK C04 [120组合] must=1 TODO三时点子集90组合冲突亦0(旧72), 与120口径结论一致 || 证据:子集计数 || 不过:未采纳降级
+CHECK S01 [三情形] must=1 2200三情形终态不变: A=GO_PAPER_MAIN B=GO_PAPER_MAIN C=NO_GO_REFUSE_DENOM || 证据:三情形输出 || 不过:未采纳降级
+CHECK S02 [三情形] must=1 2186三情形S1 VALID/S2 STALE/S3 DUE->EXPIRED终态与动作不变(与S01的A/B/C不同名不同义, 分开核) || 证据:S1-S3输出 || 不过:未采纳降级
+CHECK S03 [三情形] must=1 2183情形A不停主判/B不停只记录/C首FAIL不停回退/盲区不停标注/二次FAIL停, 终态不变 || 证据:五情形输出 || 不过:未采纳降级
+CHECK U01 [未采纳降级明示] must=1 未替换或任一必过项不过时, 执行卡/当日记录明示: R1-R4未采纳未生效, 2186/2183原文为准 || 证据:明示文本落点 || 不过:无明示=验收不过且须补明示
+CHECK U02 [未采纳降级明示] must=1 明示冲突现状: 现规格120组合冲突96未清零(降级先40/同刻40全冲突), 不得宣称两宣告时序一致 || 证据:明示文本 || 不过:同U01
+CHECK U03 [未采纳降级明示] must=1 明示fail-closed处置: 降级宣告后冻结入账/分母/汇总与不停判定沿用, 直至采纳验收通过或人工裁决落记, 不临场分叉 || 证据:明示文本 || 不过:同U01
+CHECK U04 [未采纳降级明示] must=1 明示部分采纳/逐字替换2200稿但D04/D05/D06未补, 一律按未采纳降级, 不报部分生效 || 证据:明示文本 || 不过:同U01
+CHECK V01 [验收裁决] must=1 裁决规则: 必过项全过才判采纳验收通过(仅文本层); 任一不过=未采纳降级并列失败项id, 不扫阈值不换组合口径救活 || 证据:裁决记录 || 不过:未采纳降级
+CHECK V02 [验收裁决] must=1 验收人!=修订稿作者(防自证, 沿2186查sha与判定不一人包办), 验收时点与所对sha落记 || 证据:验收记录 || 不过:未采纳降级
+CHECK V03 [验收裁决] must=1 通过也只到文本层: 生产执行/真实首日时序未核实, 正式过线0, 不报策略过线, 292分半门槛不变 || 证据:裁决记录明示 || 不过:降级观察
+COMBOS total=120 old_conflicts=96 by_order={'downgrade_first': 40, 'same': 40, 'stop_first': 16} clean=24 subset90_old=72 revised_conflicts=0
+SCENARIOS {'A': 'GO_PAPER_MAIN', 'B': 'GO_PAPER_MAIN', 'C': 'NO_GO_REFUSE_DENOM'} unchanged=True
+DOWNGRADE_TEXT 【未采纳降级明示】2200的R1-R4修订稿尚未通过采纳验收(2186/2183原文未替换或必过项未全过), R1-R4未生效; 以2186/2183原文为准。现规格降级宣告与停记宣告120组合冲突96未清零, 不得宣称时序一致; 降级宣告后冻结入账/分母/汇总, 降级前不停/暂缓判定不得沿用, 直至采纳验收通过或人工裁决落记。正式过线0。
+VERDICT current_unreplaced=NOT_ADOPTED_DOWNGRADE failed=['D01', 'D02', 'D03', 'D04', 'D05', 'D06', 'E01', 'E02', 'E03', 'E04', 'X01', 'X02', 'X03', 'X04', 'C01', 'C02', 'C03', 'C04', 'S01', 'S02', 'S03', 'U01', 'U02', 'U03', 'U04', 'V01', 'V02', 'V03']
+VERDICT verbatim_2200_replacement=NOT_ADOPTED_DOWNGRADE failed=['D04', 'D05', 'D06']
+VERDICT supplemented_all_pass=ACCEPT_TEXT_ONLY failed=[]
+VERDICT partial_2186_only=NOT_ADOPTED_DOWNGRADE failed=['E01', 'E02', 'E03', 'E04', 'X03']
+PASS check1
+PASS check2
+PASS check3
+PASS check4
+PASS check5
+PASS check6
+PASS check7
+PASS check8
+PASS check9
+PASS check10
+PASS check11
+PASS check12
+SUMMARY checks=12 pass=12 fail=0
