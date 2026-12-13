@@ -1,0 +1,38 @@
+== 2175判据矩阵(限定名,首命中唯一;裸称分母禁用) ==
+1 S8守恒破(三分母无关) -> NO_GO_STOP_BOOKING
+2 对账器FAIL/无PASS 或 denom_issued/denom_attempts/denom_main_filled_verified任一=None -> NO_GO_REFUSE_DENOM
+2b 非负/层级破 not(denom_issued>=denom_attempts>=denom_main_filled_verified) -> NO_GO_INCONSISTENT_DENOM_TRIPLE
+3 GAP触发 且 denom_main_filled_verified>0 -> NO_GO_INCONSISTENT(降级filled误计主判;denom_issued/attempts>0不触发本行)
+4 GAP触发 且 denom_main_filled_verified=0 -> GO_RECORD_ONLY(即使denom_issued=6/denom_attempts=3)
+5 无GAP+PASS 且 denom_main_filled_verified>0 -> GO_PAPER_MAIN(cum里程碑未达不判停不偷看)
+6a 无GAP+PASS 且 denom_main_filled_verified=0 且 denom_issued=denom_attempts=0 -> GO_PAPER_EMPTY_RECORD
+6b 无GAP+PASS 且 denom_main_filled_verified=0 且 denom_issued/denom_attempts>0 -> GO_RECORD_ATTEMPTS_ONLY
+三物源: 2166 denom_issued=6/denom_attempts=3(filled2的verified未单列=未核实); 2167同分区denom_issued/attempts式=6/3但denom_main_filled_verified=0 (2171)
+
+== 132组合重枚举唯一性 ==
+enumerated=132 profiles=[(None, None, None), (6, 3, 0), (6, 3, 2)] verdict_counts={'NO_GO_REFUSE_DENOM': 44, 'NO_GO_STOP_BOOKING': 66, 'GO_RECORD_ATTEMPTS_ONLY': 1, 'GO_PAPER_MAIN': 1, 'GO_RECORD_ONLY': 10, 'NO_GO_INCONSISTENT': 10}
+PASS enum_132_single_verdict
+PASS enum_counts_66_44_10_10_1_1 {'NO_GO_REFUSE_DENOM': 44, 'NO_GO_STOP_BOOKING': 66, 'GO_RECORD_ATTEMPTS_ONLY': 1, 'GO_PAPER_MAIN': 1, 'GO_RECORD_ONLY': 10, 'NO_GO_INCONSISTENT': 10}
+PASS fail_always_no_go
+PASS gap_never_full_go
+PASS gap_filled_pos_inconsistent
+PASS gap_filled_zero_record_despite_issued_attempts_pos 旧裸读issued>0/attempts>0会误落行3,限定filled_verified=0才行4
+
+== 三情形重演(构造,非真实发生) ==
+A全就绪构造档: gaps=[] pass=True denom_issued=6 denom_attempts=3 denom_main_filled_verified=2 -> GO_PAPER_MAIN | filled_verified>0为构造假设;2166 filled2的verified未单列未核实,不得冒充源数据
+PASS scenario_A全就绪构造档
+B组合B降级: gaps=['G1', 'G2', 'G4', 'G5'] pass=True denom_issued=6 denom_attempts=3 denom_main_filled_verified=0 -> GO_RECORD_ONLY | 2167型:issued/attempts式6/3但filled_verified=0,只记录不计主判
+PASS scenario_B组合B降级
+C对账器FAIL: gaps=[] pass=False denom_issued=None denom_attempts=None denom_main_filled_verified=None -> NO_GO_REFUSE_DENOM | 无PASS三物全None,拒绝官方汇总/判停
+PASS scenario_C对账器FAIL
+PASS three_unique
+A源数据版: denom_issued=6 denom_attempts=3 denom_main_filled_verified=None(未核实) -> NO_GO_REFUSE_DENOM
+PASS scenario_A_sourced_filled_unverified_refused
+PASS partial_none_any_named_refused
+PASS conservation_priority
+PASS empty_triple_zero
+PASS attempts_only_no_gap
+PASS triple_hierarchy_break_captured issued<attempts / attempts<filled_verified / 负数 均拒(132枚举外负例)
+PASS no_bare_denom_in_matrix
+
+SUMMARY checks=17 pass=17 fail=0
