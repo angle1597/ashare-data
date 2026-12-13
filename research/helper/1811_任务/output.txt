@@ -1,0 +1,44 @@
+FUNNEL1811 trials=0_param_search cells=transcribed_recalc_only src=1796B+1796C2+1801year+1806top5 descriptive_no_gate_tuning
+== A cash_vs_EW accounting (1796B gate空仓项 = 现金0 - 等权, 仅gate现金日) ==
+PRICE1811_A 2021 ndays=243 gate_open_share=0.6914 closed_days_derived=75 gate_cash_days=61 cash_vs_EW_sum=-0.0763 per_cash_day=-0.001251 implied_EW_log_on_cash_days=+0.0763 ew_log_year=+0.2261 paired_med_ref=-0.6636 all_closed_EW_sum=NA_unverified
+PRICE1811_A 2022 ndays=242 gate_open_share=0.5785 closed_days_derived=102 gate_cash_days=56 cash_vs_EW_sum=+0.0210 per_cash_day=+0.000375 implied_EW_log_on_cash_days=-0.0210 ew_log_year=-0.0572 paired_med_ref=-0.1461 all_closed_EW_sum=NA_unverified
+PRICE1811_A 2023 ndays=242 gate_open_share=0.4669 closed_days_derived=129 gate_cash_days=81 cash_vs_EW_sum=-0.0150 per_cash_day=-0.000185 implied_EW_log_on_cash_days=+0.0150 ew_log_year=+0.0274 paired_med_ref=-0.1233 all_closed_EW_sum=NA_unverified
+PRICE1811_A 2024 ndays=242 gate_open_share=0.4917 closed_days_derived=123 gate_cash_days=79 cash_vs_EW_sum=+0.1930 per_cash_day=+0.002443 implied_EW_log_on_cash_days=-0.1930 ew_log_year=+0.0165 paired_med_ref=+0.4994 all_closed_EW_sum=NA_unverified
+PRICE1811_A 2025 ndays=243 gate_open_share=0.7325 closed_days_derived=65 gate_cash_days=33 cash_vs_EW_sum=-0.0614 per_cash_day=-0.001861 implied_EW_log_on_cash_days=+0.0614 ew_log_year=+0.2669 paired_med_ref=-0.0104 all_closed_EW_sum=NA_unverified
+PRICE1811_A 2026 ndays=219 gate_open_share=0.4521 closed_days_derived=120 gate_cash_days=91 cash_vs_EW_sum=+0.1382 per_cash_day=+0.001519 implied_EW_log_on_cash_days=-0.1382 ew_log_year=-0.1699 paired_med_ref=+0.3226 all_closed_EW_sum=NA_unverified
+PRICE1811_A ALL gate_cash_days=401 cash_vs_EW_sum=+0.1995 reported1796=+0.1996 per_cash_day=+0.000498
+CHECK1811 A_sum_vs_1796_0.1996_tol2e-4=True
+CHECK1811 A_cash_days_401=True
+CHECK1811 A_closed_days_integer=True
+PRICE1811_A pos_years=[2022, 2024, 2026] neg_years=[2021, 2023, 2025] pos_sum=+0.3522 neg_sum=-0.1527
+== B cash_vs_basket signal-day fwd10 (1796C2; per-signal mean, overlap, do NOT sum) ==
+PRICE1811_B 2021 closed_signals=42 cash_vs_EW_fwd10=-0.0130 minus_excess=+0.0203 cash_vs_basket_fwd10=-0.0334 identity_resid=+0.0001 | open_signals=122 open_excess=-0.0029 closed_minus_open_excess=+0.0232
+PRICE1811_B 2022 closed_signals=81 cash_vs_EW_fwd10=-0.0103 minus_excess=+0.0151 cash_vs_basket_fwd10=-0.0254 identity_resid=+0.0000 | open_signals=131 open_excess=+0.0058 closed_minus_open_excess=+0.0093
+PRICE1811_B 2023 closed_signals=111 cash_vs_EW_fwd10=+0.0036 minus_excess=+0.0106 cash_vs_basket_fwd10=-0.0070 identity_resid=+0.0000 | open_signals=109 open_excess=+0.0089 closed_minus_open_excess=+0.0017
+PRICE1811_B 2024 closed_signals=103 cash_vs_EW_fwd10=+0.0118 minus_excess=+0.0001 cash_vs_basket_fwd10=+0.0117 identity_resid=+0.0000 | open_signals=105 open_excess=+0.0022 closed_minus_open_excess=-0.0021
+PRICE1811_B 2025 closed_signals=58 cash_vs_EW_fwd10=-0.0145 minus_excess=+0.0058 cash_vs_basket_fwd10=-0.0203 identity_resid=+0.0000 | open_signals=175 open_excess=+0.0128 closed_minus_open_excess=-0.0070
+PRICE1811_B 2026 closed_signals=80 cash_vs_EW_fwd10=+0.0175 minus_excess=+0.0008 cash_vs_basket_fwd10=+0.0167 identity_resid=+0.0000 | open_signals=94 open_excess=+0.0121 closed_minus_open_excess=-0.0113
+PRICE1811_B ALL closed_signals=475 cash_vs_EW_fwd10=+0.0017 minus_excess=+0.0077 cash_vs_basket_fwd10=-0.0061 identity_resid=+0.0001 | open_signals=736 open_excess=+0.0068 closed_minus_open_excess=+0.0009
+CHECK1811 B_identity_tol2e-4_all_years=True
+CHECK1811 B_closed_excess_ALL_0.0077_ge_open_0.0068=True
+CHECK1811 B_signal_counts=True
+PRICE1811_B sign_flip_years_cashEW_vs_cashBasket=[2023] ALL_cash_vs_EW=+0.0017 ALL_cash_vs_basket=-0.0061
+== C 1806 top5 months closed-day cash pricing (daily basket def, coverage differs) ==
+PRICE1811_C 2022-04 closed_days=15 cash_vs_EW=+0.1335 per_closed_day=+0.008900 cash_vs_basket_daily=+0.2258 basket_coverage_days=10 divergence_basket_minus_EW=-0.0923 paired_med_ref=+0.2517
+PRICE1811_C 2026-06 closed_days=21 cash_vs_EW=+0.0820 per_closed_day=+0.003905 cash_vs_basket_daily=+0.1139 basket_coverage_days=16 divergence_basket_minus_EW=-0.0319 paired_med_ref=+0.2235
+PRICE1811_C 2024-01 closed_days=18 cash_vs_EW=+0.1535 per_closed_day=+0.008528 cash_vs_basket_daily=-0.1494 basket_coverage_days=15 divergence_basket_minus_EW=+0.3029 paired_med_ref=+0.2190
+PRICE1811_C 2024-02 closed_days=10 cash_vs_EW=-0.0126 per_closed_day=-0.001260 cash_vs_basket_daily=+0.0500 basket_coverage_days=1 divergence_basket_minus_EW=-0.0626 paired_med_ref=+0.1493
+PRICE1811_C 2024-06 closed_days=19 cash_vs_EW=+0.1020 per_closed_day=+0.005368 cash_vs_basket_daily=+0.1204 basket_coverage_days=19 divergence_basket_minus_EW=-0.0184 paired_med_ref=+0.1468
+PRICE1811_C TOP5 closed_days=83 cash_vs_EW_sum=+0.4584 cash_vs_basket_sum=+0.3607 divergence=+0.0977 paired_sum=+0.9903 reported1806_basket_closed=-0.3607
+CHECK1811 C_basket_closed_sum_vs_1806=True
+CHECK1811 C_paired_sum_0.9904=True
+CHECK1811 C_2024_01_sign_flip=True
+== D yearly side-by-side (A: realized cash days; B: fwd10 closed signals) ==
+PRICE1811_D 2021 A_cash_vs_EW_sum=-0.0763 A_per_day=-0.001251 B_cash_vs_EW_fwd10=-0.0130 B_cash_vs_basket_fwd10=-0.0334 B_excess_forgone=+0.0203 paired_med=-0.6636 daily_basket_year_sum=NA_unverified all_closed_EW_sum=NA_unverified
+PRICE1811_D 2022 A_cash_vs_EW_sum=+0.0210 A_per_day=+0.000375 B_cash_vs_EW_fwd10=-0.0103 B_cash_vs_basket_fwd10=-0.0254 B_excess_forgone=+0.0151 paired_med=-0.1461 daily_basket_year_sum=NA_unverified all_closed_EW_sum=NA_unverified
+PRICE1811_D 2023 A_cash_vs_EW_sum=-0.0150 A_per_day=-0.000185 B_cash_vs_EW_fwd10=+0.0036 B_cash_vs_basket_fwd10=-0.0070 B_excess_forgone=+0.0106 paired_med=-0.1233 daily_basket_year_sum=NA_unverified all_closed_EW_sum=NA_unverified
+PRICE1811_D 2024 A_cash_vs_EW_sum=+0.1930 A_per_day=+0.002443 B_cash_vs_EW_fwd10=+0.0118 B_cash_vs_basket_fwd10=+0.0117 B_excess_forgone=+0.0001 paired_med=+0.4994 daily_basket_year_sum=NA_unverified all_closed_EW_sum=NA_unverified
+PRICE1811_D 2025 A_cash_vs_EW_sum=-0.0614 A_per_day=-0.001861 B_cash_vs_EW_fwd10=-0.0145 B_cash_vs_basket_fwd10=-0.0203 B_excess_forgone=+0.0058 paired_med=-0.0104 daily_basket_year_sum=NA_unverified all_closed_EW_sum=NA_unverified
+PRICE1811_D 2026 A_cash_vs_EW_sum=+0.1382 A_per_day=+0.001519 B_cash_vs_EW_fwd10=+0.0175 B_cash_vs_basket_fwd10=+0.0167 B_excess_forgone=+0.0008 paired_med=+0.3226 daily_basket_year_sum=NA_unverified all_closed_EW_sum=NA_unverified
+NOTE1811 description only: no gate tuning, no threshold scan, 0 parameter search; cash=0; A uses gate-cash days only (401d, subset of ~614 closed days, rest unverified); B fwd10 windows overlap, per-signal means must not be summed/annualized; 1796 basket (fwd10) != 1806 basket (same-day), coverage days differ in C (2024-02 basket_n=1); medians across seeds do not add; pseudo-OOS, true OOS from 2026-12-14 unverified; no split-half, no passing verdict (292).
+CHECKS1811 9/9 passed
