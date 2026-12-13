@@ -1,0 +1,16 @@
+TASK2282 synthetic_cases_only=1 backtest=0 orders=0 trials=1 formal_pass=0
+RULE reviewer!=judge and reviewer!=submitter; conflict_or_unverified=VOID_FAIL_CLOSED; requeue_requires=new_evidence+new_ts+independent_review
+CHECK2282 01 reviewer_equals_judge status=VOID_FAIL_CLOSED reason=reviewer_equals_judge expected=VOID_FAIL_CLOSED ok=1
+CHECK2282 02 reviewer_equals_submitter status=VOID_FAIL_CLOSED reason=reviewer_equals_submitter expected=VOID_FAIL_CLOSED ok=1
+CHECK2282 03 reviewer_alias_of_judge_case_space status=VOID_FAIL_CLOSED reason=reviewer_equals_judge expected=VOID_FAIL_CLOSED ok=1
+CHECK2282 04 identity_unverified_flag status=VOID_FAIL_CLOSED reason=identity_unverified expected=VOID_FAIL_CLOSED ok=1
+CHECK2282 05 reviewer_identity_missing status=VOID_FAIL_CLOSED reason=identity_unverified expected=VOID_FAIL_CLOSED ok=1
+CHECK2282 06 judge_identity_missing status=VOID_FAIL_CLOSED reason=identity_unverified expected=VOID_FAIL_CLOSED ok=1
+CHECK2282 07 no_new_evidence_same_id status=NO_REQUEUE reason=missing:new_evidence expected=NO_REQUEUE ok=1
+CHECK2282 08 no_new_evidence_none status=NO_REQUEUE reason=missing:new_evidence expected=NO_REQUEUE ok=1
+CHECK2282 09 ts_not_new_equal status=NO_REQUEUE reason=missing:new_ts expected=NO_REQUEUE ok=1
+CHECK2282 10 ts_not_new_earlier status=NO_REQUEUE reason=missing:new_ts expected=NO_REQUEUE ok=1
+CHECK2282 11 review_not_pass status=NO_REQUEUE reason=missing:independent_review_pass expected=NO_REQUEUE ok=1
+CHECK2282 12 all_three_independent status=REQUEUE_ALLOWED reason=new_evidence+new_ts+independent_review expected=REQUEUE_ALLOWED ok=1
+INVARIANT2282 conflict_or_unverified_never_requeues=1
+SUM2282 checks=12 passed=12 failed=0 void_fail_closed=6 no_requeue=5 requeue_allowed=1 formal_pass=0 orders=0
