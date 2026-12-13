@@ -1,0 +1,27 @@
+ROW src=2134 status=PASS_WITH_GAP timing=09:25 gap=信号最新日2026-12-11,12-11有行3191/无行255原因未核实;12-14交易日历未核实 downgrade=09:25前以manifest/日历再核;无行股不入信号,不编原因
+ROW src=2134/2144 status=GAP timing=09:25 gap=12-09~11 isST/amount/turnover留空,资格核查不能由此文件核实 downgrade=记事前失败ISST_BLANK_1209_1211(2144),不入填充分母,不事后回改
+ROW src=2134/2140 status=GAP timing=09:25 gap=记录器实时可达性未核实(HF/TDX7709/新浪/东财分钟) downgrade=按2140清单实抓验收;403/429立停该源当日采集,不绕过不换源冒充
+ROW src=2140 status=READY_CHECKLIST timing=09:25 gap=09:25竞价验收:auction_price>0+source非空+capture_ts留痕 downgrade=缺一记valid_flag=0,missing_auction,滑点留空,不用日线open冒充
+ROW src=2140 status=GAP timing=09:25 gap=capture_ts_auction未落入20字段(notes vs新字段未定) downgrade=先落notes/采集日志,迟抓标明,不冒充09:25实时快照;定版盘后
+ROW src=2140 status=READY_CHECKLIST timing=09:31 gap=09:31首分钟:end取09:31bar不误取09:30竞价bar;HF start硬拒 downgrade=无bar记missing_first_min;HF start抛错零落盘,不静默改end
+ROW src=2140 status=READY_CHECKLIST timing=09:31 gap=封板/停牌/未执行/异常价优先级sealed/suspended/not_executed>missing_auction>missing_first_min>anomaly downgrade=valid_flag=0滑点留空不插补,异常原始值留审计
+ROW src=2140 status=GAP timing=09:31 gap=HF覆盖止2026-08-07后未核实;TDX秒级last_trade未核实;他源bar标记未核实 downgrade=不默认HF已更新;非HF start未verified拒绝;未知源end警告留痕
+ROW src=2134->2146 status=READY_CONDITIONAL timing=盘后 gap=62熔断影子账本:2134时未立,2146判48字段可作唯一格式(条件式31/31) downgrade=入账前必跑校验器errs非空拒入;枚举/类型未冻结前只记构造/PENDING
+ROW src=2134->2145 status=GAP timing=盘后 gap=W4中间区/92主判:2145双账定版17/17,primary_ledger未定 downgrade=双账只记录不计主判;首笔计数前定死,切换=新版本新计数,不事后取优
+ROW src=2145 status=GAP timing=盘后 gap=未填充计分子/递补/周t聚合未裁定 downgrade=默认不计+None不递补;改动升spec_version重计数
+ROW src=2134->2144 status=READY_DRYRUN timing=盘后 gap=判停定版/首日入账:2144合并生成器29/29唯一终类归属 downgrade=盘后按生成器入账;真实信号/心跳未核实则空账A/C1纪律,不编分母
+ROW src=2144 status=GAP timing=盘后 gap=C1补账/冲减missing_days未实现 downgrade=追加更正流程另行定版,首日只记missing_days不回改
+ROW src=2146 status=GAP timing=盘后 gap=校验器盲区:类型/范围/日期/跨行时序/nav恒等式未覆盖;恐慌腿枚举PANIC占位未核实 downgrade=冻结枚举与逐字段类型后另加语义校验;先按row_kind过滤禁跨行型聚合
+ROW src=2134 status=PASS timing=盘后 gap=真实纸面样本0笔 downgrade=只记构造/缺失状态,不宣称数据源/策略就绪,不报过线
+TIMING_COUNTS {'09:25': 5, '09:31': 3, '盘后': 7}
+STATUS_COUNTS {'PASS_WITH_GAP': 1, 'GAP': 8, 'READY_CHECKLIST': 3, 'READY_CONDITIONAL': 1, 'READY_DRYRUN': 1, 'PASS': 1}
+CHECK rows_15 PASS
+CHECK all_timing_in_0925_0931_panhou PASS
+CHECK all_have_downgrade PASS
+CHECK all_have_source PASS
+CHECK sources_cover_2134_2140_2144_2145_2146 PASS
+CHECK each_timing_nonempty PASS
+CHECK gaps_present_not_all_ready PASS
+CHECK no_fetch_no_order_declared PASS
+SUMMARY checks=8 pass=8 fail=0
+VERDICT preopen_checklist_merged gaps_with_timing_and_downgrade no_fetch no_order not_all_ready record_only
