@@ -1,0 +1,60 @@
+1574 12-14串行超时压缩 (只排程不实抓 real_fetch=0 orders=0 rules_changed=0 trials=0)
+source=1569任务/假设耗时/截止/依赖(未核实); 真实耗时/人数/提前可做性未核实; 合并不假设省时
+funnel gaps=15 serial_sum 08:30=40min/窗30 09:20=105min pre0920_total=145min all=151min
+LB 1exec all-to-0920: need start<=08:00-(145-80)min = 06:55:00 (lead 65min); 08:30 subset alone lead>=10min
+LB execs 08:30窗: ceil(40/30)=2; pre0920 ceil(145/80)=2 (deps may raise, checked by schedule below)
+
+[A 1人 08:00 全15] keep=15 deferred=[] violations=[2, 7, 8, 9, 10, 11, 12, 13, 14] feasible=0 min_slack_pre0925=-65.0min
+  exec1: GAP3[08:00:00-08:10:00] GAP4[08:10:00-08:20:00] GAP5[08:20:00-08:30:00] GAP8[08:30:00-08:40:00] GAP15[08:40:00-08:50:00] GAP6[08:50:00-08:55:00] GAP1[08:55:00-09:10:00] GAP2[09:10:00-09:25:00] GAP10[09:25:00-09:45:00] GAP12[09:45:00-10:00:00] GAP9[10:00:00-10:10:00] GAP13[10:10:00-10:20:00] GAP11[10:20:00-10:25:00] GAP7[10:25:00-10:26:00] GAP14[10:26:00-10:31:00] load=151min
+
+[B 1人 06:55(提前65) 全15] keep=15 deferred=[] violations=[] feasible=1 min_slack_pre0925=0.0min
+  exec1: GAP3[06:55:00-07:05:00] GAP4[07:05:00-07:15:00] GAP5[07:15:00-07:25:00] GAP8[07:25:00-07:35:00] GAP15[07:35:00-07:45:00] GAP6[07:45:00-07:50:00] GAP1[07:50:00-08:05:00] GAP2[08:05:00-08:20:00] GAP10[08:20:00-08:40:00] GAP12[08:40:00-08:55:00] GAP9[08:55:00-09:05:00] GAP13[09:05:00-09:15:00] GAP11[09:15:00-09:20:00] GAP7[09:25:10-09:26:10] GAP14[09:26:10-09:31:10] load=151min
+
+[C 2人 08:00 全15] keep=15 deferred=[] violations=[] feasible=1 min_slack_pre0925=0.0min
+  exec1: GAP3[08:00:00-08:10:00] GAP5[08:10:00-08:20:00] GAP8[08:20:00-08:30:00] GAP1[08:30:00-08:45:00] GAP12[08:45:00-09:00:00] GAP13[09:00:00-09:10:00] GAP7[09:25:10-09:26:10] load=71min
+  exec2: GAP4[08:00:00-08:10:00] GAP15[08:10:00-08:20:00] GAP6[08:20:00-08:25:00] GAP10[08:25:00-08:45:00] GAP2[08:45:00-09:00:00] GAP9[09:00:00-09:10:00] GAP11[09:10:00-09:15:00] GAP14[09:26:10-09:31:10] load=80min
+
+[D 2人 07:50(提前10) 全15] keep=15 deferred=[] violations=[] feasible=1 min_slack_pre0925=10.0min
+  exec1: GAP3[07:50:00-08:00:00] GAP5[08:00:00-08:10:00] GAP8[08:10:00-08:20:00] GAP1[08:20:00-08:35:00] GAP12[08:35:00-08:50:00] GAP13[08:50:00-09:00:00] GAP7[09:25:10-09:26:10] load=71min
+  exec2: GAP4[07:50:00-08:00:00] GAP15[08:00:00-08:10:00] GAP6[08:10:00-08:15:00] GAP10[08:15:00-08:35:00] GAP2[08:35:00-08:50:00] GAP9[08:50:00-09:00:00] GAP11[09:00:00-09:05:00] GAP14[09:26:10-09:31:10] load=80min
+
+[E 3人 08:00 全15] keep=15 deferred=[] violations=[] feasible=1 min_slack_pre0925=10.0min
+  exec1: GAP3[08:00:00-08:10:00] GAP8[08:10:00-08:20:00] GAP1[08:20:00-08:35:00] GAP9[08:35:00-08:45:00] GAP11[08:45:00-08:50:00] load=50min
+  exec2: GAP4[08:00:00-08:10:00] GAP15[08:10:00-08:20:00] GAP2[08:20:00-08:35:00] GAP13[08:35:00-08:45:00] GAP7[09:25:10-09:26:10] load=46min
+  exec3: GAP5[08:00:00-08:10:00] GAP6[08:10:00-08:15:00] GAP10[08:15:00-08:35:00] GAP12[08:35:00-08:50:00] GAP14[09:26:10-09:31:10] load=55min
+
+[F 1人 08:00 核心10(降级5)] keep=10 deferred=[9, 10, 11, 12, 13] violations=[2, 8] feasible=0 min_slack_pre0925=-10.0min
+  exec1: GAP3[08:00:00-08:10:00] GAP4[08:10:00-08:20:00] GAP5[08:20:00-08:30:00] GAP8[08:30:00-08:40:00] GAP15[08:40:00-08:50:00] GAP6[08:50:00-08:55:00] GAP1[08:55:00-09:10:00] GAP2[09:10:00-09:25:00] GAP7[09:25:10-09:26:10] GAP14[09:26:10-09:31:10] load=91min
+
+[G 1人 07:50(提前10) 核心10(降级5)] keep=10 deferred=[9, 10, 11, 12, 13] violations=[] feasible=1 min_slack_pre0925=0.0min
+  exec1: GAP3[07:50:00-08:00:00] GAP4[08:00:00-08:10:00] GAP5[08:10:00-08:20:00] GAP8[08:20:00-08:30:00] GAP15[08:30:00-08:40:00] GAP6[08:40:00-08:45:00] GAP1[08:45:00-09:00:00] GAP2[09:00:00-09:15:00] GAP7[09:25:10-09:26:10] GAP14[09:26:10-09:31:10] load=91min
+
+[H 1人 07:30(提前30) 核心10+11/9/13(降级10/12)] keep=13 deferred=[10, 12] violations=[] feasible=1 min_slack_pre0925=0.0min
+  exec1: GAP3[07:30:00-07:40:00] GAP4[07:40:00-07:50:00] GAP5[07:50:00-08:00:00] GAP8[08:00:00-08:10:00] GAP15[08:10:00-08:20:00] GAP6[08:20:00-08:25:00] GAP1[08:25:00-08:40:00] GAP2[08:40:00-08:55:00] GAP9[08:55:00-09:05:00] GAP13[09:05:00-09:15:00] GAP11[09:15:00-09:20:00] GAP7[09:25:10-09:26:10] GAP14[09:26:10-09:31:10] load=116min
+
+[task_merging: handoffs 15->4 packs, duration sum unchanged, saving unverified=0 assumed]
+  补数包[3,4,5,8] sum_dur=40min blast_max=5/15
+  cold包[1,2,11] sum_dur=35min blast_max=2/15
+  竞价包[6,15,7,14] sum_dur=21min blast_max=3/15
+  影子复核包[9,10,12,13] sum_dur=55min blast_max=1/15
+  packs_total=151min == all 151min
+
+[degradation_priority: drop in order, each=按1569处置标未核实不计数,非静默跳过]
+  drop GAP10 dur=20min blast=1/15 cum_saved=20min
+  drop GAP12 dur=15min blast=1/15 cum_saved=35min
+  drop GAP9 dur=10min blast=1/15 cum_saved=45min
+  drop GAP13 dur=10min blast=1/15 cum_saved=55min
+  drop GAP11 dur=5min blast=1/15 cum_saved=60min
+  never_drop P0=[3,4,5,8,6,15,7] (blast5/5/5/4, GAP6处置波及全部信号, GAP7首抓固定时点) P1=[1,2,14]
+CHECK 1569 totals 40/105/6: PASS
+CHECK A 1人08:00全15 infeasible: PASS
+CHECK B 1人提前65全15 feasible: PASS
+CHECK C 2人08:00全15 feasible: PASS
+CHECK E 3人08:00全15 feasible: PASS
+CHECK F 1人08:00核心仍infeasible(08:30窗): PASS
+CHECK G 1人提前10+降级5核心feasible: PASS
+CHECK packs cover15 no overlap: PASS
+CHECK defer set zero-downstream: PASS
+CHECK neg: dropping P0 GAP3 flagged blast5: PASS
+checks 10/10 PASS
+conclusion: no passing candidate; compression options are schedule-only, real duration/headcount/early-start feasibility unverified
