@@ -1,0 +1,39 @@
+PANEL T=727 N=3282 2023-12-12..2026-12-11 rows=2313238
+FUNNEL pre=6416 signals=137 signal_days=100 f0=2 (1572 target 6416/137/100/2)
+MARKS hist<60=4 |sigR|>10.5%=1 |prev2R|>10.5%=1 union(hist|sigR)=4 union2(+prev2R)=4 overlap_hist_sigR=1
+MARKED union2 list (event# entry sym age sigR prev2R rp60 f net):
+  #33 2025-03-27 sh603072 age=53 sigR=0.10000 prev2R=0.02095 rp60=0.3274 f=0.9700 net=-0.04603 hist=True sigRmark=False prev2mark=False
+  #38 2025-04-16 sz001382 age=17 sigR=0.10005 prev2R=0.03450 rp60=0.2114 f=0.9076 net=-0.00191 hist=True sigRmark=False prev2mark=False
+  #88 2026-07-22 sz001399 age=18 sigR=0.09984 prev2R=0.07784 rp60=0.1150 f=0.8043 net=-0.04305 hist=True sigRmark=False prev2mark=False
+  #99 2026-08-10 sz001232 age=4 sigR=0.12149 prev2R=-0.11555 rp60=0.4206 f=0.0000 net=-0.11971 hist=True sigRmark=True prev2mark=True
+AGE_DIST <20=3 20-59=1 60-119=6 >=120=127 min=4 med=588
+AGE nearest above 60: [84, 87, 87, 107, 114] ; below: [53, 18, 17, 4]
+|sigR| max=0.12149 2nd=0.10112 >0.105=1 in(0.10,0.105]=79
+|prev2R| max=0.11555 >0.105=1 in(0.10,0.105]=3 prev2R<-0.105=1
+
+EVENT layer (net, cost0.5%):
+  incl_all        n=137 mean=-0.00180 med=-0.00572 win=0.438 roll50=-0.00533 sum=-0.2466
+  excl_m_hist    n=133 mean=-0.00027 med=-0.00559 win=0.451 roll50=-0.00296 sum=-0.0359  marked_only n=4 mean=-0.05268 med=-0.04454 win=0.000 roll50=-0.05268 sum=-0.2107
+  excl_m_sigR    n=136 mean=-0.00093 med=-0.00566 win=0.441 roll50=-0.00307 sum=-0.1269  marked_only n=1 mean=-0.11971 med=-0.11971 win=0.000 roll50=-0.11971 sum=-0.1197
+  excl_m_prev2R  n=136 mean=-0.00093 med=-0.00566 win=0.441 roll50=-0.00307 sum=-0.1269  marked_only n=1 mean=-0.11971 med=-0.11971 win=0.000 roll50=-0.11971 sum=-0.1197
+  excl_m_union   n=133 mean=-0.00027 med=-0.00559 win=0.451 roll50=-0.00296 sum=-0.0359  marked_only n=4 mean=-0.05268 med=-0.04454 win=0.000 roll50=-0.05268 sum=-0.2107
+  excl_m_union2  n=133 mean=-0.00027 med=-0.00559 win=0.451 roll50=-0.00296 sum=-0.0359  marked_only n=4 mean=-0.05268 med=-0.04454 win=0.000 roll50=-0.05268 sum=-0.2107
+  YEAR 2024 incl n=20 mean=0.00545 | excl_union n=20 mean=0.00545
+  YEAR 2025 incl n=26 mean=0.00830 | excl_union n=24 mean=0.01099
+  YEAR 2026 incl n=91 mean=-0.00628 | excl_union n=89 mean=-0.00459
+
+EXEC baseline trades/seed=83 fin_med=1.2270 p10=0.9292 p90=1.4568 dd_med=-0.3620 (1572 fin_med target 1.2270)
+  baseline roll50 med=-0.00490 marked_union_in_exec per seed=Counter({2: 12, 1: 10, 3: 8}) marked_union2=Counter({2: 12, 1: 10, 3: 8})
+EXEC modeA post-hoc drop marked from executed list (roll50 of remaining):
+  drop_m_hist    n/seed=Counter({81: 12, 82: 10, 80: 8}) roll50_med=0.00065 share<0.005=0.933
+  drop_m_sigR    n/seed=Counter({82: 30}) roll50_med=0.00065 share<0.005=0.933
+  drop_m_union   n/seed=Counter({81: 12, 82: 10, 80: 8}) roll50_med=0.00065 share<0.005=0.933
+  drop_m_union2  n/seed=Counter({81: 12, 82: 10, 80: 8}) roll50_med=0.00065 share<0.005=0.933
+EXEC modeB skip marked in candidate pool + re-select (audit sensitivity, NOT a rule):
+  skip_m_hist    trades/seed=Counter({82: 30}) fin_med=1.1146 p10=0.9236 dd_med=-0.3725 roll50_med=0.00055 share_roll50<0.005=0.933
+  skip_m_sigR    trades/seed=Counter({82: 30}) fin_med=1.2270 p10=0.9292 dd_med=-0.3620 roll50_med=0.00065 share_roll50<0.005=0.933
+  skip_m_union   trades/seed=Counter({82: 30}) fin_med=1.1146 p10=0.9236 dd_med=-0.3725 roll50_med=0.00055 share_roll50<0.005=0.933
+  skip_m_union2  trades/seed=Counter({82: 30}) fin_med=1.1146 p10=0.9236 dd_med=-0.3725 roll50_med=0.00055 share_roll50<0.005=0.933
+
+TRIALS: 0 new strategy params; sensitivity variants counted: 5 mark definitions x (event excl + exec modeA/B subsets as printed). Audit only, no adjudication, no rule change.
+UNVERIFIED: listing/resumption cause of short history, exact limit price source, adjustment caliber, auction fill/slippage, 2021-23, benchmark diff-t (cited 1557/1567).
