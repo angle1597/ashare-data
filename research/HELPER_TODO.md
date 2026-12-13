@@ -2379,3 +2379,31 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1832. 容量A口径p*适用性取证准备：1827的p*=0.648%套桶外股所需字段与判定口径清单，覆盖未核实，只准备。交付 research/helper/1832_任务/（report.md+run.py+output.txt，按P2固定表）
 1833. R1九项来源取证清单：1828来源未核实逐项给定位路径/判定标准，全☐待裁定。交付 research/helper/1833_任务/（report.md+run.py+output.txt，按P2固定表）
 1834. DAILY_2026-12-13增量1825-1829校验与22:00合并345项(1480-1824)五片×69归片核对。交付 research/helper/1834_任务/（report.md+run.py+output.txt，按P2固定表）
+
+
+## Hark续派（12-13晚）
+1835. R1池内分流：最新10个交易日信号的逐日复盘表（命中、次日可成交性、扣0.5%成本后收益）。交付路径 research/helper/1835_*/，report.md按P2固定表。
+1836. 冷门池v2逐只纸面跟踪台账：入池日、涨停封死否、T+1可卖日、当前浮盈，按日更新。交付路径 research/helper/1836_*/，report.md按P2固定表。
+1837. 达标线项目的参数邻域热力图：±20%邻域内扣0.5%终值中位与最差值。交付路径 research/helper/1837_*/，report.md按P2固定表。
+1838. 滑点压力测试：成本加到1%+开盘跳空吃一档，终值与回撤是否仍>1.5倍。交付路径 research/helper/1838_*/，report.md按P2固定表。
+1839. 资金容量：10万/50万/200万三档，按成交额5%上限重算终值。交付路径 research/helper/1839_*/，report.md按P2固定表。
+1840. 滚动样本外：2019-2026每年用前3年定参、下一年检验，逐年表。交付路径 research/helper/1840_*/，report.md按P2固定表。
+1841. 熊市段专项：2022与2024初，主要策略逐月回撤与对照组比较。交付路径 research/helper/1841_*/，report.md按P2固定表。
+1842. 退市股前60日行为：入池信号在退市股中的占比与亏损贡献。交付路径 research/helper/1842_*/，report.md按P2固定表。
+1843. K1/K2考题重算复核：用最新数据重跑，确认0.22%与1.41-1.44倍仍成立。交付路径 research/helper/1843_*/，report.md按P2固定表。
+1844. 涨停买不进剔除前后对比：各主线终值差，量化可成交性偏差。交付路径 research/helper/1844_*/，report.md按P2固定表。
+1845. 按月换手率与实际成本拆解：0.25/0.5/1%三档下年化成本占毛收益比。交付路径 research/helper/1845_*/，report.md按P2固定表。
+1846. 财报不亏过滤的增益检验：加/不加该过滤，t值与回撤对比。交付路径 research/helper/1846_*/，report.md按P2固定表。
+1847. ≥3元过滤的增益检验与低价股尾部风险。交付路径 research/helper/1847_*/，report.md按P2固定表。
+1848. 信号拥挤度：同日信号数>10时次日收益是否衰减。交付路径 research/helper/1848_*/，report.md按P2固定表。
+1849. 周内效应：周一至周五入场的收益差异与t值。交付路径 research/helper/1849_*/，report.md按P2固定表。
+1850. 市值分组（五分位）收益单调性与对照组。交付路径 research/helper/1850_*/，report.md按P2固定表。
+1851. 行业中性化：主线收益剔除行业暴露后是否仍显著。交付路径 research/helper/1851_*/，report.md按P2固定表。
+1852. 大盘择时闸门（gate）重合年份逐月前瞻对照，仅用事前数据。交付路径 research/helper/1852_*/，report.md按P2固定表。
+1853. 持有期敏感性：3/5/10/20日持有各档终值与回撤。交付路径 research/helper/1853_*/，report.md按P2固定表。
+1854. 止损规则对比：无止损/-8%/-12%，按T+1真实可卖计。交付路径 research/helper/1854_*/，report.md按P2固定表。
+1855. 数据质量审计：缺失、复权错误、停牌填充，逐项列影响。交付路径 research/helper/1855_*/，report.md按P2固定表。
+1856. 各主线两两相关性与组合后回撤（等权组合）。交付路径 research/helper/1856_*/，report.md按P2固定表。
+1857. 纸面跟踪周报模板：自动汇总本周信号、成交、盈亏、与指数对照。交付路径 research/helper/1857_*/，report.md按P2固定表。
+1858. 证伪清单：列出已被推翻的方向及证据路径，写入00_index.md。交付路径 research/helper/1858_*/，report.md按P2固定表。
+1859. 全部已交付项number-check：随机抽10份report，脚本重跑对比output.txt，列偏差。交付路径 research/helper/1859_*/，report.md按P2固定表。
