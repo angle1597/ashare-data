@@ -1,0 +1,83 @@
+SRC92 n=50 retire_mean_lt=0.005 keep_mean_ge=0.010_and_wkt_gt=2 middle=mean>=0.005_and_(mean<0.010_or_wkt<=2) from=2026-12-14 cost=0.5%
+SRCFREQ band=247/1431=0.172607/day seq=150/1431=0.104822/day ratio_seq_over_band_days=1.6467 (2120/2125/2113)
+SRCSIGMA sigma_alloc=0.062085 sigma_lot=0.057730 mu_hist_med=0.010340 (2113,0.5%成本) odd_med=2.1283(4/5) even_med=1.6787(3/5) (2120)
+ASSUME A1_freq_const A2_year=td/242 A3_cal=td*365.25/242 A4_normal_indep_hist_sigma_wkt_excluded A5_extend_cumulative_same_lines_for_comparison_only
+ZONE mean=0.0049 wk_t=3.0 -> 退役区
+ZONE mean=0.0050 wk_t=3.0 -> 中间区(92未规定)
+ZONE mean=0.0099 wk_t=3.0 -> 中间区(92未规定)
+ZONE mean=0.0100 wk_t=2.0 -> 中间区(92未规定)
+ZONE mean=0.0100 wk_t=2.1 -> 维持区
+ZONE mean=0.0200 wk_t=1.0 -> 中间区(92未规定)
+BASE50 band td=289.7 yrs=1.197 cal=437.2
+BASE50 seq td=477.0 yrs=1.971 cal=719.9
+OPT maintain add_trades=0 add_td_band=0.0 add_td_seq=0.0 terminal_date=undefined_unless_new_rule ongoing_signals_per_242d band=41.77 seq=25.37
+OPT retire add_trades=0 add_td_band=0.0 add_td_seq=0.0 foregone_signals_per_242d band=41.77 seq=25.37 rebuild50_td_band=289.7 rebuild50_td_seq=477.0(new_version_new_count_2117)
+OPT extend add_k=50 total_N=100 add_td_band=289.7 add_yrs_band=1.197 add_cal_band=437.2 add_td_seq=477.0 add_yrs_seq=1.971 add_cal_seq=719.9 total_td_band=579.4 total_td_seq=954.0
+OPT extend add_k=100 total_N=150 add_td_band=579.4 add_yrs_band=2.394 add_cal_band=874.4 add_td_seq=954.0 add_yrs_seq=3.942 add_cal_seq=1439.9 total_td_band=869.0 total_td_seq=1431.0
+OPT extend add_k=150 total_N=200 add_td_band=869.0 add_yrs_band=3.591 add_cal_band=1311.6 add_td_seq=1431.0 add_yrs_seq=5.913 add_cal_seq=2159.8 total_td_band=1158.7 total_td_seq=1908.0
+OPT extend add_k=335 total_N=385 add_td_band=1940.8 add_yrs_band=8.020 add_cal_band=2929.3 add_td_seq=3195.9 add_yrs_seq=13.206 add_cal_seq=4823.6 total_td_band=2230.5 total_td_seq=3672.9
+PREC hw=0.0100 alloc n_req=148.08 ceil=149 add_over50=98.08 add_td_band=568.2 add_td_seq=935.6 total_td_seq=1412.6 total_yrs_seq=5.837
+PREC hw=0.0100 lot n_req=128.03 ceil=129 add_over50=78.03 add_td_band=452.1 add_td_seq=744.4 total_td_seq=1221.4 total_yrs_seq=5.047
+PREC hw=0.0050 alloc n_req=592.31 ceil=593 add_over50=542.31 add_td_band=3141.9 add_td_seq=5173.6 total_td_seq=5650.6 total_yrs_seq=23.350
+PREC hw=0.0050 lot n_req=512.12 ceil=513 add_over50=462.12 add_td_band=2677.3 add_td_seq=4408.7 total_td_seq=4885.7 total_yrs_seq=20.189
+PREC hw=0.0025 alloc n_req=2369.22 ceil=2370 add_over50=2319.22 add_td_band=13436.5 add_td_seq=22125.4 total_td_seq=22602.4 total_yrs_seq=93.398
+PREC hw=0.0025 lot n_req=2048.50 ceil=2049 add_over50=1998.50 add_td_band=11578.3 add_td_seq=19065.7 total_td_seq=19542.7 total_yrs_seq=80.755
+CIHW n=50 se=0.00878 hw95=0.01721 hw_over_middle_width0.005=3.44
+CIHW n=100 se=0.00621 hw95=0.01217 hw_over_middle_width0.005=2.43
+CIHW n=150 se=0.00507 hw95=0.00994 hw_over_middle_width0.005=1.99
+CIHW n=200 se=0.00439 hw95=0.00860 hw_over_middle_width0.005=1.72
+CIHW n=385 se=0.00316 hw95=0.00620 hw_over_middle_width0.005=1.24
+CIHW n=593 se=0.00255 hw95=0.00500 hw_over_middle_width0.005=1.00
+PROB n=50 mu=0.0000 se=0.00878 p_retire=0.7155 p_middle_meanonly=0.1572 p_mean_ge0.01=0.1274 sum=1.0000
+PROB n=50 mu=0.0050 se=0.00878 p_retire=0.5000 p_middle_meanonly=0.2155 p_mean_ge0.01=0.2845 sum=1.0000
+PROB n=50 mu=0.0075 se=0.00878 p_retire=0.3879 p_middle_meanonly=0.2242 p_mean_ge0.01=0.3879 sum=1.0000
+PROB n=50 mu=0.0100 se=0.00878 p_retire=0.2845 p_middle_meanonly=0.2155 p_mean_ge0.01=0.5000 sum=1.0000
+PROB n=50 mu=0.0150 se=0.00878 p_retire=0.1274 p_middle_meanonly=0.1572 p_mean_ge0.01=0.7155 sum=1.0000
+PROB n=100 mu=0.0000 se=0.00621 p_retire=0.7897 p_middle_meanonly=0.1567 p_mean_ge0.01=0.0536 sum=1.0000
+PROB n=100 mu=0.0050 se=0.00621 p_retire=0.5000 p_middle_meanonly=0.2897 p_mean_ge0.01=0.2103 sum=1.0000
+PROB n=100 mu=0.0075 se=0.00621 p_retire=0.3436 p_middle_meanonly=0.3128 p_mean_ge0.01=0.3436 sum=1.0000
+PROB n=100 mu=0.0100 se=0.00621 p_retire=0.2103 p_middle_meanonly=0.2897 p_mean_ge0.01=0.5000 sum=1.0000
+PROB n=100 mu=0.0150 se=0.00621 p_retire=0.0536 p_middle_meanonly=0.1567 p_mean_ge0.01=0.7897 sum=1.0000
+PROB n=150 mu=0.0000 se=0.00507 p_retire=0.8380 p_middle_meanonly=0.1377 p_mean_ge0.01=0.0243 sum=1.0000
+PROB n=150 mu=0.0050 se=0.00507 p_retire=0.5000 p_middle_meanonly=0.3380 p_mean_ge0.01=0.1620 sum=1.0000
+PROB n=150 mu=0.0075 se=0.00507 p_retire=0.3109 p_middle_meanonly=0.3781 p_mean_ge0.01=0.3109 sum=1.0000
+PROB n=150 mu=0.0100 se=0.00507 p_retire=0.1620 p_middle_meanonly=0.3380 p_mean_ge0.01=0.5000 sum=1.0000
+PROB n=150 mu=0.0150 se=0.00507 p_retire=0.0243 p_middle_meanonly=0.1377 p_mean_ge0.01=0.8380 sum=1.0000
+NEEDM2 m1=0.0050 add_k=50 total_N=100 m2_ge_for_cum_keep=0.0150 m2_lt_for_cum_retire=0.0050 m2_middle_width=0.0100
+NEEDM2 m1=0.0050 add_k=100 total_N=150 m2_ge_for_cum_keep=0.0125 m2_lt_for_cum_retire=0.0050 m2_middle_width=0.0075
+NEEDM2 m1=0.0050 add_k=150 total_N=200 m2_ge_for_cum_keep=0.0117 m2_lt_for_cum_retire=0.0050 m2_middle_width=0.0067
+NEEDM2 m1=0.0075 add_k=50 total_N=100 m2_ge_for_cum_keep=0.0125 m2_lt_for_cum_retire=0.0025 m2_middle_width=0.0100
+NEEDM2 m1=0.0075 add_k=100 total_N=150 m2_ge_for_cum_keep=0.0112 m2_lt_for_cum_retire=0.0037 m2_middle_width=0.0075
+NEEDM2 m1=0.0075 add_k=150 total_N=200 m2_ge_for_cum_keep=0.0108 m2_lt_for_cum_retire=0.0042 m2_middle_width=0.0067
+NEEDM2 m1=0.0100 add_k=50 total_N=100 m2_ge_for_cum_keep=0.0100 m2_lt_for_cum_retire=0.0000 m2_middle_width=0.0100
+NEEDM2 m1=0.0100 add_k=100 total_N=150 m2_ge_for_cum_keep=0.0100 m2_lt_for_cum_retire=0.0025 m2_middle_width=0.0075
+NEEDM2 m1=0.0100 add_k=150 total_N=200 m2_ge_for_cum_keep=0.0100 m2_lt_for_cum_retire=0.0033 m2_middle_width=0.0067
+TSCALE t_at50=1.0 weeks_multiplier_to_reach2=4.0000 extra_weeks_frac=3.0000 note=ceteris_paribus_only
+TSCALE t_at50=1.5 weeks_multiplier_to_reach2=1.7778 extra_weeks_frac=0.7778 note=ceteris_paribus_only
+TSCALE t_at50=1.8 weeks_multiplier_to_reach2=1.2346 extra_weeks_frac=0.2346 note=ceteris_paribus_only
+TSCALE t_at50=2.0 weeks_multiplier_to_reach2=1.0000 extra_weeks_frac=0.0000 note=ceteris_paribus_only
+EXEC2117 n=30 td_band=173.8 td_seq=286.2
+EXEC2117 n=43 td_band=249.1 td_seq=410.2
+EXEC2117 n=97 td_band=562.0 td_seq=925.4
+EXEC2117 n=385 td_band=2230.5 td_seq=3672.9
+GAP1 92净均值分子口径(全band信号vs顺序单票成交)未核实,天数差1.647倍,须首笔入账前定死(2125-GAP2)
+GAP2 92周t聚合口径(周定义/空仓周/权重)未核实,周t落区概率与延长周数不可算(2125-GAP3)
+GAP3 未来信号频率/sigma未核实,天数与概率为历史窗假设下界(同日相关设计效应未扣,2113/2117)
+GAP4 维持选项若无新判别时点则期限无界,监控人力/机会成本无源数据未核实
+GAP5 退役后重启=新版本新计数(2117),旧50笔能否复用未核实
+GAP6 延长增量/上限/停止规则未预注册:见中间区后再定延长有可选停止(optional stopping)问题,须裁定时一次定死增量与终点
+GAP7 滑点线2110/2117冲突与执行判停独立于本三选项,任一选项下仍可触发降级(2125#4/#5)
+GAP8 延长累计重判vs只判新增段:92原文未规定,本表A5只作对照口径,裁定须二选一写明
+CHECK zone_partition PASS
+CHECK base50_days_match2125 PASS
+CHECK extend50_equals_base50 PASS
+CHECK prec_hw005_match2113 PASS
+CHECK cihw50_gt_middle_width PASS
+CHECK prob_sums_to1 PASS
+CHECK needm2_arithmetic PASS
+CHECK needm2_width_shrinks_with_k PASS
+CHECK tscale_arithmetic PASS
+CHECK no_line_change PASS
+CHECK gaps_ge6 PASS
+CHECKS2130 11/11 PASS
+VERDICT2130 材料only不预设结论:维持/退役新增0笔0日(维持无新时点则无界,退役重启须重付满50约289.7/477.0交易日);延长+50再付289.7/477.0日、+100再付579.4/954.0日,CI半宽50笔0.01721->100笔0.01217->150笔0.00994仍大于中间区宽0.005,精度半宽0.005需总量约593笔;判别线0.005/0.01/周t>2不变,trials=0
