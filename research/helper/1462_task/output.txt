@@ -1,0 +1,35 @@
+RULE1462 L1 截止快照(09:29:00): 只认first_arrival<=09:29:00的17笔进deadline批; 未到齐3笔arrival四字段保持未核实, 不预填False/不冒充到齐
+RULE1462 L2 迟到标注: 迟到笔到齐时一次性实填arrival四字段, arrival_by_deadline=False, approx=(first_arrival-09:25:00)秒如实记(合成271.0), 不回填改小/不倒填截止前时刻
+RULE1462 L3 不得晋升: 迟到笔后续轮询/收盘/复抓只许更新fetch三件套, first_arrival与by_deadline=False一经锁定不得改True/覆盖/撤回(1457 Q4)
+RULE1462 L4 并入顺序: 按first_arrival_seq升序并入(seq2批12 -> seq3批5 -> seq4迟到批3), 迟到3笔恒排并入序第18-20位, 不得插队到准时批之前
+RULE1462 L5 计数口径: by_deadline计数恒17、late恒3、arrived恒20; 迟到笔不进deadline批计数, 也不得删行凑数(三账恒25行)
+RULE1462 L6 派生处置标签只在台账层(late_arrived_excluded_from_deadline_batch), 不改写原行disposition(恒未核实, 待真实规则处置)
+RULE1462 L7 迟到原因不编: src_ts/src_lag_s/freshness_verdict恒未核实, lag_label恒approx_arrival_not_src_lag_未核实, 不因迟到填源延迟/新鲜度结论
+RULE1462 L8 收盘账隔离: eps/maskA arrival四字段恒未核实, 迟到标注不复制到收盘账; sz001234两账共享seq不变(1457 Q6/Q8)
+STEP1462 S0_empty ok=1 fails=[] w4_arrived=0/20 by_deadline=0 late=0 late3_unfilled=3 annot_ok_rows=25/25
+STEP1462 S1_w4_polled_none_arrived ok=1 fails=[] w4_arrived=0/20 by_deadline=0 late=0 late3_unfilled=3 annot_ok_rows=25/25
+STEP1462 S2_w4_arrived12 ok=1 fails=[] w4_arrived=12/20 by_deadline=12 late=0 late3_unfilled=3 annot_ok_rows=25/25
+STEP1462 S3_deadline_snapshot_arrived17 ok=1 fails=[] w4_arrived=17/20 by_deadline=17 late=0 late3_unfilled=3 annot_ok_rows=25/25
+STEP1462 S4_late3_arrived20 ok=1 fails=[] w4_arrived=20/20 by_deadline=17 late=3 late3_unfilled=0 annot_ok_rows=25/25
+STEP1462 S5_close_fetched ok=1 fails=[] w4_arrived=20/20 by_deadline=17 late=3 late3_unfilled=0 annot_ok_rows=25/25
+STEP1462 S6_close_refetched ok=1 fails=[] w4_arrived=20/20 by_deadline=17 late=3 late3_unfilled=0 annot_ok_rows=25/25
+LATE1462 merge_pos=18 symbol=sz002432 first_seq=4 first_ts=2026-12-14T09:29:31.000+08:00 approx_s=271.0 by_deadline=False disposition=未核实 derived=late_arrived_excluded_from_deadline_batch src_lag_s=未核实 freshness=未核实
+LATE1462 merge_pos=19 symbol=sz002623 first_seq=4 first_ts=2026-12-14T09:29:31.000+08:00 approx_s=271.0 by_deadline=False disposition=未核实 derived=late_arrived_excluded_from_deadline_batch src_lag_s=未核实 freshness=未核实
+LATE1462 merge_pos=20 symbol=sz003039 first_seq=4 first_ts=2026-12-14T09:29:31.000+08:00 approx_s=271.0 by_deadline=False disposition=未核实 derived=late_arrived_excluded_from_deadline_batch src_lag_s=未核实 freshness=未核实
+MERGE1462 order_n=20 batches=seq2:12,seq3:5,seq4_late:3 late_positions=18,19,20 deadline_batch_n=17 late_n=3 arrived_n=20
+HIST1462 steps=7 ok=1 fails=[] late_syms=sz002432,sz002623,sz003039
+MUT1462 late_promoted_to_true caught=1
+MUT1462 late_backdated_before_deadline caught=1
+MUT1462 late_row_dropped caught=1
+MUT1462 late_merged_before_ontime caught=1
+MUT1462 late_counted_in_deadline_batch caught=1
+MUT1462 late_arrival_erased_at_close caught=1
+MUT1462 late_prefilled_false_before_arrival caught=1
+MUT1462 late_approx_zeroed caught=1
+MUT1462 late_first_seq_reordered_to_3 caught=1
+MUT1462 late_src_lag_filled_as_cause caught=1
+MUT1462 late_freshness_pass caught=1
+MUT1462 late_disposition_rewritten caught=1
+MUT1462 late_label_copied_to_close_book caught=1
+MUT1462 ontime_demoted_to_make_room caught=1
+SUMMARY1462 steps_ok=7/7 hist_ok=1 mutations_caught=14/14 rows=25 late_rules=8 by_deadline=17 late=3 arrived=20 late_first_seq=4 late_approx_s=271.0 real_fetch=0 orders=0 counted=0 dryrun_only=1 synth=1
