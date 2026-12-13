@@ -1,0 +1,34 @@
+1818 1813冻结表->1808五步干跑字段映射核对 (不替裁定,全pending)
+rows=17 aligned=4 partial=8 gap=5
+S1 | 竞价快照 auction_price(09:25,U1) | 1808步=09:25 | auction_price+source时间戳;缺->missing_auction,valid=0 | partial | 缺口:1813覆盖率100%/>=70%提案、容差窗、超时10s/重试1提案在1808五步无对应字段/动作 | pending
+S2 | 首分钟价 first_min_price(09:31,U2) | 1808步=09:31 | first_min_price+first_min_source含时间戳;缺->missing_first_min,valid=0 | partial | 缺口:覆盖率/超时/重试提案同S1无对应;分钟bar起止定义两报告均未核实 | pending
+S3 | 官方preclose/signal_price(U3) | 1808步=盘前 | signal系9字段A填prev_close_raw+标记/B空 | partial | 缺口:1813到源时刻记录、100%覆盖/逐标的标缺在1808盘前步无计数动作 | pending
+S4 | limit_price派生+涨停封死状态 | 1808步=收盘后 | 仅提封死腿计入缺失率分母,无字段名 | gap | 缺口:1808五步无limit_price/封死状态字段名、状态时间戳、派生公式(未核实)落点 | pending
+S5 | 停牌状态 | 1808步=收盘后 | 仅提停牌腿计入缺失率分母,无字段名 | gap | 缺口:1808五步无停牌状态字段/生效日期/point-in-time核对落点 | pending
+S6 | 逐日isST(point-in-time,止12-08) | 1808步=NONE | 仅P2表提isST止12-08,五步无此步 | gap | 缺口:1808五步无isST字段/过期判定/未核实标记动作,12-14用止12-08表过期风险无落点 | pending
+S7 | 收盘价 entry_close/exit_close+morning_proxy(U5) | 1808步=收盘后 | notes必填entry_close/exit_close/morning_proxy | partial | 缺口:1813 source/取价时刻/100%覆盖/缺失是否影响valid在1808无对应 | pending
+N1 | 缺失率分子口径(是否含signal缺失) | 1808步=判定 | 判定步标未核实;收盘后只定分母含封死/停牌 | partial | 缺口:1813要求分子分母原始计数都留痕,1808无原始计数留痕动作 | pending
+N2 | 1798「14项相同」全表 | 1808步=NONE | 1808只坐实不变8项,全表未逐项拉取未核实 | partial | 缺口:无核对时点/责任步;8与14差6项未核实 | pending
+N3 | 记录路径/填写人(U4) | 1808步=盘前 | 定记录路径与填写人写入notes | aligned | 缺口:无 | pending
+N4 | P3校验器是否强制 | 1808步=收盘后 | missing_reason豁免留痕(P3默认非裁定),强制未核实 | partial | 缺口:强制/人工二选一未定,1808无校验执行步 | pending
+I1 | missing两码不变 | 1808步=09:25/09:31 | missing_auction/missing_first_min,valid=0 | aligned | 缺口:无 | pending
+I2 | 判死线中位严格>0.15% | 1808步=判定 | 0.1500不降/0.1501降演练 | aligned | 缺口:无 | pending
+I3 | 门槛有效腿>=30且买卖各>=10且缺失率<=30% | 1808步=判定 | 首日未满只记录不判定 | aligned | 缺口:无 | pending
+R1 | [反向]signal系9字段逐字段名 | 1808步=盘前 | 1808称9字段、1813只提signal_price/preclose | gap | 缺口:两报告均未逐列9字段名,映射只能到组、不能到字段,未核实 | pending
+R2 | [反向]冻结勾选留痕+收盘后跑summary | 1808步=盘前/收盘后 | 1808有动作,1813冻结表无对应判定标准 | gap | 缺口:summary只看门槛状态无输出字段标准;勾选留痕格式未核实 | pending
+R3 | [反向]route_unverified+slippage公式(1808不变8项) | 1808步=NONE | 1813不变项未逐项列此二项 | partial | 缺口:1813只列missing两码/判死线/门槛/到源!=过线/冻结纪律,此二项靠转引未核实 | pending
+gap_or_partial=13 ids=S1,S2,S3,S4,S5,S6,S7,N1,N2,N4,R1,R2,R3
+pure_gap=5 ids=S4,S5,S6,R1,R2
+CHECK total17: PASS
+CHECK S1-S7各一次: PASS
+CHECK N1-N4各一次: PASS
+CHECK aligned+partial+gap=total: PASS
+CHECK aligned4_partial8_gap5: PASS
+CHECK S6无1808步: PASS
+CHECK 1808五步均被引用: PASS
+CHECK 反向行3: PASS
+CHECK 不变项3全aligned: PASS
+CHECK 非aligned均有缺口说明: PASS
+CHECK aligned均无缺口说明: PASS
+CHECK 判死线严格大于0.15且门槛30/10/30硬编码核对: PASS
+checks 12/12
