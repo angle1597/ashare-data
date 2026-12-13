@@ -1,0 +1,58 @@
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446 window=2021-01-04..2026-11-30 ndays=1431
+FIELDS bs_files=['amt', 'close_bs', 'days', 'isST', 'syms'] raw_close_finite_traded=1.000000 amt_gt0_traded=1.000000 amt_nan_or_nonpos_traded=1
+FIELDS amt/(100*close_bs*V) pct1/10/50/90/99=0.9673/0.9889/1.0001/1.0120/1.0317 within1pct_of_1=0.7506 (V in lots, amt in yuan, resid=VWAP vs close)
+FIELDS qfq C/close_bs syms_maxdev_gt1pct=798/3446 parquet_schema=date,code,open,high,low,close,preclose,volume,amount,turn,tradestatus,isST,pctChg (footer read; no pyarrow locally, values via bs_aligned_v2)
+EQW terminal=1.3631 nweeks=302
+FUNNEL orig elig_stockdays_win=3903491 mask_stockdays_win=8425 final_cand_stockdays_gate=5654 trades_med=675
+RESULT orig cost0.0025 med=3.1188 p10=2.6800 p90=3.6198 mdd_med=-0.1933 mdd_worst=-0.2601
+RESULT orig cost0.005 med=2.5349 p10=2.1854 p90=2.9467 mdd_med=-0.2157 mdd_worst=-0.2916
+RESULT orig cost0.01 med=1.6756 p10=1.4528 p90=1.9600 mdd_med=-0.2863 mdd_worst=-0.3866
+SEG orig 2021-23 med=1.1748 2024-26 med=2.1621 2021=0.9909 2022=1.0924 2023=1.0784 2024=1.2202 2025=1.6181 2026=1.0952
+WEEKT orig vsEQW t_med=1.658 p10=1.335 p90=1.934 weekly_mean_t_med=2.313
+ROLL orig pseudoOOS_2023-26_yearly_fixed med=2.3806 p10=2.0658 p90=2.8694 (params full-sample, pseudo only)
+FUNNEL price elig_stockdays_win=3916175 mask_stockdays_win=8713 final_cand_stockdays_gate=5798 trades_med=679
+RESULT price cost0.0025 med=2.9357 p10=2.5435 p90=3.8200 mdd_med=-0.2031 mdd_worst=-0.2902
+RESULT price cost0.005 med=2.3820 p10=2.0639 p90=3.1224 mdd_med=-0.2206 mdd_worst=-0.3214
+RESULT price cost0.01 med=1.5675 p10=1.3584 p90=2.0852 mdd_med=-0.2891 mdd_worst=-0.3841
+SEG price 2021-23 med=1.2088 2024-26 med=1.9811 2021=0.9902 2022=1.1426 2023=1.0570 2024=1.2136 2025=1.5716 2026=1.0863
+WEEKT price vsEQW t_med=1.504 p10=1.078 p90=1.905 weekly_mean_t_med=2.282
+ROLL price pseudoOOS_2023-26_yearly_fixed med=2.1253 p10=1.9015 p90=2.5848 (params full-sample, pseudo only)
+FUNNEL amt elig_stockdays_win=3903491 mask_stockdays_win=8266 final_cand_stockdays_gate=5547 trades_med=671
+RESULT amt cost0.0025 med=2.9249 p10=2.5935 p90=4.0839 mdd_med=-0.2004 mdd_worst=-0.2482
+RESULT amt cost0.005 med=2.3717 p10=2.0988 p90=3.3133 mdd_med=-0.2261 mdd_worst=-0.2747
+RESULT amt cost0.01 med=1.5588 p10=1.3724 p90=2.1800 mdd_med=-0.3095 mdd_worst=-0.3819
+SEG amt 2021-23 med=1.1057 2024-26 med=2.2188 2021=0.9076 2022=1.1595 2023=1.0427 2024=1.2389 2025=1.5376 2026=1.1197
+WEEKT amt vsEQW t_med=1.562 p10=1.213 p90=2.085 weekly_mean_t_med=2.350
+ROLL amt pseudoOOS_2023-26_yearly_fixed med=2.2860 p10=1.9214 p90=3.1126 (params full-sample, pseudo only)
+FUNNEL both elig_stockdays_win=3916175 mask_stockdays_win=8291 final_cand_stockdays_gate=5558 trades_med=670
+RESULT both cost0.0025 med=3.0702 p10=2.4733 p90=3.7764 mdd_med=-0.2022 mdd_worst=-0.2829
+RESULT both cost0.005 med=2.5018 p10=2.0114 p90=3.0904 mdd_med=-0.2233 mdd_worst=-0.2960
+RESULT both cost0.01 med=1.6595 p10=1.3298 p90=2.0693 mdd_med=-0.2979 mdd_worst=-0.3852
+SEG both 2021-23 med=1.0853 2024-26 med=2.3092 2021=0.9155 2022=1.1559 2023=1.0492 2024=1.2310 2025=1.6496 2026=1.1209
+WEEKT both vsEQW t_med=1.724 p10=1.278 p90=1.963 weekly_mean_t_med=2.296
+ROLL both pseudoOOS_2023-26_yearly_fixed med=2.4163 p10=1.9623 p90=2.8204 (params full-sample, pseudo only)
+FUNNEL both_rc elig_stockdays_win=3916175 mask_stockdays_win=8281 final_cand_stockdays_gate=5550 trades_med=671
+RESULT both_rc cost0.0025 med=3.1361 p10=2.6658 p90=3.7325 mdd_med=-0.1898 mdd_worst=-0.2744
+RESULT both_rc cost0.005 med=2.5539 p10=2.1752 p90=3.0379 mdd_med=-0.2148 mdd_worst=-0.2850
+RESULT both_rc cost0.01 med=1.6926 p10=1.4300 p90=2.0113 mdd_med=-0.2826 mdd_worst=-0.3443
+SEG both_rc 2021-23 med=1.1720 2024-26 med=2.1965 2021=0.9276 2022=1.1930 2023=1.0573 2024=1.2360 2025=1.5959 2026=1.0845
+WEEKT both_rc vsEQW t_med=1.676 p10=1.306 p90=1.999 weekly_mean_t_med=2.373
+ROLL both_rc pseudoOOS_2023-26_yearly_fixed med=2.2987 p10=2.0120 p90=2.6156 (params full-sample, pseudo only)
+OVERLAP price vs orig mask_win orig=8425 var=8713 inter=8266 added=447 removed=159 jaccard=0.9317
+PAIRED price-orig cost0.0025 med_diff=-0.1831 paired_ratio_med=0.9526 p10=0.7617 p90=1.2782 seeds_var_gt_orig=12/30
+PAIRED price-orig cost0.005 med_diff=-0.1529 paired_ratio_med=0.9490 p10=0.7621 p90=1.2822 seeds_var_gt_orig=11/30
+PAIRED price-orig cost0.01 med_diff=-0.1080 paired_ratio_med=0.9383 p10=0.7610 p90=1.2904 seeds_var_gt_orig=11/30
+OVERLAP amt vs orig mask_win orig=8425 var=8266 inter=7666 added=600 removed=759 jaccard=0.8494
+PAIRED amt-orig cost0.0025 med_diff=-0.1939 paired_ratio_med=0.8909 p10=0.7345 p90=1.3513 seeds_var_gt_orig=10/30
+PAIRED amt-orig cost0.005 med_diff=-0.1632 paired_ratio_med=0.8852 p10=0.7290 p90=1.3425 seeds_var_gt_orig=10/30
+PAIRED amt-orig cost0.01 med_diff=-0.1168 paired_ratio_med=0.8760 p10=0.7176 p90=1.3246 seeds_var_gt_orig=10/30
+OVERLAP both vs orig mask_win orig=8425 var=8291 inter=7618 added=673 removed=807 jaccard=0.8373
+PAIRED both-orig cost0.0025 med_diff=-0.0486 paired_ratio_med=0.9626 p10=0.7283 p90=1.2330 seeds_var_gt_orig=13/30
+PAIRED both-orig cost0.005 med_diff=-0.0331 paired_ratio_med=0.9555 p10=0.7273 p90=1.2239 seeds_var_gt_orig=13/30
+PAIRED both-orig cost0.01 med_diff=-0.0160 paired_ratio_med=0.9443 p10=0.7113 p90=1.2041 seeds_var_gt_orig=13/30
+OVERLAP both_rc vs orig mask_win orig=8425 var=8281 inter=7613 added=668 removed=812 jaccard=0.8372
+PAIRED both_rc-orig cost0.0025 med_diff=+0.0172 paired_ratio_med=1.0172 p10=0.7269 p90=1.2007 seeds_var_gt_orig=17/30
+PAIRED both_rc-orig cost0.005 med_diff=+0.0190 paired_ratio_med=1.0159 p10=0.7230 p90=1.2000 seeds_var_gt_orig=17/30
+PAIRED both_rc-orig cost0.01 med_diff=+0.0170 paired_ratio_med=1.0172 p10=0.7149 p90=1.1983 seeds_var_gt_orig=17/30
+NOTE gate=above[t] same-day kept as orig to isolate qfq fix; stacking with 1620 gate-lag not tested
+DONE
