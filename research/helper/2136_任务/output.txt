@@ -1,0 +1,14 @@
+OPT maintain extra_trades=0 extra_days_band=0.0 extra_days_seq=0.0
+OPT retire extra_trades=0 extra_days_band=0.0 extra_days_seq=0.0
+OPT extend50 extra_trades=50 extra_days_band=289.7 extra_days_seq=477.0
+OPT extend100 extra_trades=100 extra_days_band=579.4 extra_days_seq=954.0
+BASE50 days_band=289.7 days_seq=477.0
+DRAFT trigger=at_50_middle_zone extend_once=+50 total=100 judge=cumulative_same_lines(0.005/0.01/weekly_t>2) cap=one_extension_only final_if_still_middle=retire_or_new_ruling_required effective=False
+CHECK base50_band_289.7 PASS
+CHECK base50_seq_477.0 PASS
+CHECK extend50_same_cost PASS
+CHECK lines_unchanged PASS
+CHECK not_effective PASS
+CHECK cap_one PASS
+SUMMARY checks=6 pass=6 fail=0
+VERDICT extension_draft_not_effective extend50_cost_band289.7_seq477.0d ci_halfwidth_still_gt_zone_width per2130 pending_ruling no_pass_claim
