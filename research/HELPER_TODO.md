@@ -2603,3 +2603,25 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1992. 1987标注句的同义改写缺口登记：接1968/1977两层与七门判据的适用边界，精确值未核实，只设计。交付 research/helper/1992_任务/（report.md+run.py+output.txt，按P2固定表）
 1993. 1988附表位置与1986合并模板的报告结构合并：七门表/附表/双声明的固定顺序与错位拦截，只设计不改判定。交付 research/helper/1993_任务/（report.md+run.py+output.txt，按P2固定表）
 1994. DAILY_2026-12-14第十片预填：1985-1989结论按1944归片规则预填并校验，只准备不建仓库DAILY文件。交付 research/helper/1994_任务/（report.md+run.py+output.txt，按P2固定表）
+
+### IH节（Hark 2026-12-13 23:15 续写：回到真实数据回测，少做纯流程设计）
+1995. 冷门池v2纸面跟踪日报：按62规则每日收盘后记录候选、次日可买性（非涨停封死）、T+1收益，累计到交付目录，数字从脚本输出复制。交付 research/helper/1995_任务/（report.md+run.py+output.txt，按P2固定表）
+1996. R1池内分流策略：三档成本(0.25/0.5/1%)终值、两段、逐年、对照组、按周t值、滚动样本外，含退市。交付 research/helper/1996_任务/（report.md+run.py+output.txt，按P2固定表）
+1997. R2公告窄口策略：同上固定表，剔除涨停买不进样本，报告实际可成交样本数。交付 research/helper/1997_任务/（report.md+run.py+output.txt，按P2固定表）
+1998. R3(W4)策略滚动样本外复核：用2021-2023训练、2024-2026检验，参数不得事后调。交付 research/helper/1998_任务/（report.md+run.py+output.txt，按P2固定表）
+1999. 主板等权基准重算(K2)：2021-01~2026-11终值，核对1.41-1.44倍并列出差异来源。交付 research/helper/1999_任务/（report.md+run.py+output.txt，按P2固定表）
+2000. 事件随机命中率(K1)重算：10日+50%应约0.22%，解释0.221%与0.217%差异。交付 research/helper/2000_任务/（report.md+run.py+output.txt，按P2固定表）
+2001. 117参数邻域：对117主要参数各±20%网格，报告终值热力表与稳定区间，不选最优点。交付 research/helper/2001_任务/（report.md+run.py+output.txt，按P2固定表）
+2002. 滑点敏感性：成交价按开盘价+0/0.5/1%滑点，对比三档成本终值。交付 research/helper/2002_任务/（report.md+run.py+output.txt，按P2固定表）
+2003. 资金容量：按每票成交额的1%/5%上限约束，估算10万/100万/1000万可容纳规模。交付 research/helper/2003_任务/（report.md+run.py+output.txt，按P2固定表）
+2004. 涨停买不进约束审计：逐笔统计一字板/封死未成交比例，对终值的影响。交付 research/helper/2004_任务/（report.md+run.py+output.txt，按P2固定表）
+2005. 退市股处理审计：抽20只退市股核对数据是否含退市前最后价格与归零处理。交付 research/helper/2005_任务/（report.md+run.py+output.txt，按P2固定表）
+2006. ST判定审计：真实ST时点与名称含ST差异，统计误剔/漏剔数量。交付 research/helper/2006_任务/（report.md+run.py+output.txt，按P2固定表）
+2007. 换手率分层：按流通市值五分位×换手三分位，列等权收益与t值。交付 research/helper/2007_任务/（report.md+run.py+output.txt，按P2固定表）
+2008. 月份效应：按月份分组的策略收益，检验是否集中于个别月份(春节前后/年报季)。交付 research/helper/2008_任务/（report.md+run.py+output.txt，按P2固定表）
+2009. 大盘状态分段：指数20日线上下、波动率高低分段下的策略表现与回撤。交付 research/helper/2009_任务/（report.md+run.py+output.txt，按P2固定表）
+2010. 最大回撤与连亏分析：最长连亏周数、回撤修复时间、最差10周明细。交付 research/helper/2010_任务/（report.md+run.py+output.txt，按P2固定表）
+2011. 随机对照组：同一持仓数随机选主板股1000次，给出策略终值所处分位。交付 research/helper/2011_任务/（report.md+run.py+output.txt，按P2固定表）
+2012. 信号衰减：信号发出后第1/2/3/5日再买入的终值，检验时效性。交付 research/helper/2012_任务/（report.md+run.py+output.txt，按P2固定表）
+2013. 持仓周期敏感性：持有3/5/10/20日对比，固定表，成本三档。交付 research/helper/2013_任务/（report.md+run.py+output.txt，按P2固定表）
+2014. 诚实总结：把已完成项中真正过线(扣0.5%终值中位≥2倍、两段赚、样本外成立)的列出，其余明确写未过线；不再新增纯模板/预填设计项，优先真实数据回测。交付 research/helper/2014_任务/（report.md+run.py+output.txt，按P2固定表）
