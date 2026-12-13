@@ -1,0 +1,47 @@
+SPEC1447 fields=13 rules=8 ok=1 fails=[]
+FIELD1447 trade_date type=str YYYY-MM-DD caliber=固定2026-12-14, 与1442行date一致 dispose=不一致->整行未核实不入S2
+FIELD1447 code type=str 6位 caliber=沿1442/1432账内代码, 本项不新增 dispose=缺失->missing_symbol未核实
+FIELD1447 fetch_start_ts type=str ISO8601毫秒+08:00 caliber=本机发起该次轮询时刻(Asia/Shanghai本地钟) dispose=缺失->该轮记录未核实, 不得用fetch_ts倒推
+FIELD1447 fetch_ts type=str ISO8601毫秒+08:00 caliber=本机收到并解析完响应时刻; [fetch_start_ts,fetch_ts]为到齐不确定区间 dispose=缺失/无毫秒/无+08:00->未核实, 不得补造
+FIELD1447 fetch_seq type=int>=1 caliber=本轮运行内全局轮询序号, 严格递增, 每轮每源一次 dispose=缺失/重复/倒退->时序未核实, 到齐判定降级未核实
+FIELD1447 src_ts type=str字面量未核实 caliber=1442: 真实源无日内时间戳字段 dispose=出现任何具体时刻->违规, 整行未核实
+FIELD1447 src_lag_s type=str字面量未核实 caliber=src_ts未核实故源延迟不可算; 1437的src_lag<=30s在真实源上不可验 dispose=出现任何数值->违规, 不得判新鲜度过/不过
+FIELD1447 arrival_lag_approx_s type=float秒(1位小数)或未核实 caliber=近似量=first_arrival_fetch_ts-2026-12-14T09:25:00+08:00名义时刻; 只是本机到齐晚于名义时刻的量, 不是源延迟 dispose=未到齐->未核实; 负值->未到齐(09:25前不得记正式撮合到齐)
+FIELD1447 lag_label type=str字面量 caliber=固定approx_arrival_not_src_lag_未核实, 与arrival_lag_approx_s同行出现 dispose=缺失/改写->近似量未核实, 不得单独引用数值
+FIELD1447 first_arrival_fetch_ts type=str ISO8601毫秒+08:00或未核实 caliber=该code首次行齐且date=2026-12-14且err空那轮的fetch_ts, 一经写入不可回改/不可被后续轮次覆盖 dispose=未到齐->未核实; 被改小->违规整行未核实
+FIELD1447 first_arrival_seq type=int>=1或未核实 caliber=first_arrival对应的fetch_seq, 不可回改 dispose=与first_arrival_fetch_ts不一致->未核实
+FIELD1447 arrival_by_deadline type=bool或未核实 caliber=本机口径: first_arrival_fetch_ts<=09:29:00+08:00; 只判本机到齐是否赶上截止, 不判源新鲜度 dispose=未到齐->未核实(过截止记pending_source, 沿1442 delay分支)
+FIELD1447 freshness_verdict type=str字面量未核实 caliber=源新鲜度因src_ts缺失恒未核实; arrival近似量与deadline均不得升级为新鲜度通过 dispose=出现pass/fail/新鲜/陈旧断言->违规
+RULE1447 R1 fetch_ts/fetch_start_ts/first_arrival_fetch_ts一律Asia/Shanghai ISO8601毫秒+08:00, 禁UTC裸值/无时区/仅HH:MM/仅date冒充
+RULE1447 R2 src_ts与src_lag_s恒为字面量未核实(非null非0非空串), 任何数值化即违规
+RULE1447 R3 arrival_lag_approx_s必须与lag_label同行, 引用时必须带approx/未核实标注, 禁简写为src_lag/延迟/新鲜度
+RULE1447 R4 09:25:00前fetch到的行不记first_arrival(正式撮合未发生), arrival近似量不得为负后仍记到齐
+RULE1447 R5 first_arrival一经写入不可回改, 后续轮次只追加新fetch记录不覆盖首次到齐
+RULE1447 R6 fetch_seq全局严格递增, 同seq不得对应两个fetch_ts, 时序靠seq+fetch_ts双记
+RULE1447 R7 arrival_by_deadline只判本机09:29截止, freshness_verdict恒未核实, 二者不得混同
+RULE1447 R8 本机钟未校时核实前, fetch_ts只作本机相对时序与到齐记录, 不得宣称与交易所时钟的绝对偏差
+REC1447 code=600000 seq=1 fetch_ts=2026-12-14T09:25:06.250+08:00 src_ts=未核实 src_lag_s=未核实 arrival_lag_approx_s=6.2 lag_label=approx_arrival_not_src_lag_未核实 first_arrival=2026-12-14T09:25:06.250+08:00 by_deadline=True freshness=未核实
+REC1447 code=000001 seq=2 fetch_ts=2026-12-14T09:26:01.500+08:00 src_ts=未核实 src_lag_s=未核实 arrival_lag_approx_s=未核实 lag_label=approx_arrival_not_src_lag_未核实 first_arrival=未核实 by_deadline=未核实 freshness=未核实
+REC1447 code=600000 seq=3 fetch_ts=2026-12-14T09:30:02.000+08:00 src_ts=未核实 src_lag_s=未核实 arrival_lag_approx_s=6.2 lag_label=approx_arrival_not_src_lag_未核实 first_arrival=2026-12-14T09:25:06.250+08:00 by_deadline=True freshness=未核实
+REC1447 code=000002 seq=4 fetch_ts=2026-12-14T09:30:11.000+08:00 src_ts=未核实 src_lag_s=未核实 arrival_lag_approx_s=311.0 lag_label=approx_arrival_not_src_lag_未核实 first_arrival=2026-12-14T09:30:11.000+08:00 by_deadline=False freshness=未核实
+RECORDS1447 n=4 ok=1 fails=[]
+MUT1447 src_ts_fabricated caught=1
+MUT1447 src_lag_numeric caught=1
+MUT1447 src_lag_zero caught=1
+MUT1447 lag_label_dropped caught=1
+MUT1447 freshness_pass_claimed caught=1
+MUT1447 fetch_ts_no_tz caught=1
+MUT1447 fetch_ts_no_ms caught=1
+MUT1447 fetch_ts_utc_offset caught=1
+MUT1447 fetch_ts_hhmm_only caught=1
+MUT1447 approx_value_wrong caught=1
+MUT1447 arrival_before_0925 caught=1
+MUT1447 deadline_verdict_wrong caught=1
+MUT1447 fetch_seq_zero caught=1
+MUT1447 trade_date_wrong caught=1
+MUT1447 extra_src_field caught=1
+MUT1447 seq_duplicate caught=1
+MUT1447 first_arrival_rewritten caught=1
+MUT1447 spec_drop_src_lag caught=1
+MUT1447 spec_drop_rules caught=1
+SUMMARY1447 spec_ok=1 records_ok=1 mutations_caught=19/19 fields=13 rules=8 real_fetch=0 orders=0 counted=0 freeze_only=1
