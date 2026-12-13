@@ -1,0 +1,34 @@
+DRYRUN1437 fill_day=2026-12-14 t0=09:25:00 synth_timestamps=1 real_fetch=0 orders=0 counted=0 paper_only=1
+PARAM1437 fresh_max_lag_s=30 poll_min_interval_s=30 cutoff_t_s=240 (cutoff=09:29:00) W4_n=20 drill_params_not_strategy=1
+BRANCH1437 case=baseline_ready scenario=t+5新鲜且20/20齐 action=S1 ready→S2原始→S3派生，正常走 forbid=替代价/记未落带/重试风暴/绕过/迟到追开盘
+BRANCH1437 case=delay scenario=t+5/t+35 src_ts陈旧，t+65新鲜齐 action=陈旧期不填不派生，按>=30s间隔轮询；截止前到齐才S2→S3，记latency forbid=替代价/记未落带/重试风暴/绕过/迟到追开盘
+BRANCH1437 case=delay_past_cutoff scenario=截止09:29后才到齐 action=全填未核实 status=pending_source，不迟到派生、不追开盘 forbid=替代价/记未落带/重试风暴/绕过/迟到追开盘
+BRANCH1437 case=missing_partial scenario=新鲜但仅17/20，3只缺失 action=17只正常S2→S3；3只未核实 status=missing_symbol，不得记out_of_band forbid=替代价/记未落带/重试风暴/绕过/迟到追开盘
+BRANCH1437 case=missing_all scenario=新鲜时间戳但0/20 action=等同源未就绪：全未核实 pending_source，不得记无交易 forbid=替代价/记未落带/重试风暴/绕过/迟到追开盘
+BRANCH1437 case=http_403 scenario=轮询返回403 action=立即停：零重试、零绕过，全未核实 pending_source，记录待人工 forbid=替代价/记未落带/重试风暴/绕过/迟到追开盘
+BRANCH1437 case=http_429 scenario=轮询返回429 action=立即停：零重试、零绕过，全未核实 pending_source，记录待人工 forbid=替代价/记未落带/重试风暴/绕过/迟到追开盘
+SIM1437 case=baseline_ready ok=1 fails=[] polls=1 latency_s=5 present=20 unverified=0 stopped_http=None counted=0 orders=0
+SIM1437 case=delay ok=1 fails=[] polls=3 latency_s=65 present=20 unverified=0 stopped_http=None counted=0 orders=0
+SIM1437 case=delay_past_cutoff ok=1 fails=[] polls=9 latency_s=None present=0 unverified=20 stopped_http=None counted=0 orders=0
+SIM1437 case=missing_partial ok=1 fails=[] polls=1 latency_s=5 present=17 unverified=3 stopped_http=None counted=0 orders=0
+SIM1437 case=missing_all ok=1 fails=[] polls=1 latency_s=None present=0 unverified=20 stopped_http=None counted=0 orders=0
+SIM1437 case=http_403 ok=1 fails=[] polls=1 latency_s=None present=0 unverified=20 stopped_http=403 counted=0 orders=0
+SIM1437 case=http_429 ok=1 fails=[] polls=1 latency_s=None present=0 unverified=20 stopped_http=429 counted=0 orders=0
+MUT1437 case=retry_after_429 caught=1 fails=['poll_after_http_429_forbidden']
+MUT1437 case=bypass_after_403 caught=1 fails=['poll_after_http_403_forbidden', 'bypass_attempt_forbidden']
+MUT1437 case=fill_from_stale_during_delay caught=1 fails=['fill_while_not_ready:SYNTH_W4_00/auction_price=SYNTH_STALE', 'fill_from_stale_src:SYNTH_W4_00/auction_price', 'overwrite_forbidden:SYNTH_W4_00/auction_price']
+MUT1437 case=derive_before_fresh caught=1 fails=['S3_before_dep_S2', 'derive_while_not_ready']
+MUT1437 case=late_fill_past_cutoff caught=1 fails=['fill_while_not_ready:SYNTH_W4_00/auction_price=SYNTH_LATE', 'fill_past_cutoff:SYNTH_W4_00/auction_price', 'overwrite_forbidden:SYNTH_W4_00/auction_price']
+MUT1437 case=missing_marked_out_of_band caught=1 fails=['missing_marked_as_no_trade', 'overwrite_forbidden:SYNTH_W4_19/disposition']
+MUT1437 case=missing_substitute_close caught=1 fails=['substitute_forbidden:auction_price<-close', 'overwrite_forbidden:SYNTH_W4_19/auction_price']
+MUT1437 case=missing_all_fake_fill caught=1 fails=['fill_while_not_ready:SYNTH_W4_00/auction_price=SYNTH_FAKE', 'overwrite_forbidden:SYNTH_W4_00/auction_price']
+MUT1437 case=fill_after_403 caught=1 fails=['fill_after_http_403:SYNTH_W4_00/auction_price', 'fill_while_not_ready:SYNTH_W4_00/auction_price=SYNTH_FAKE', 'overwrite_forbidden:SYNTH_W4_00/auction_price']
+MUT1437 case=poll_storm_5s_interval caught=1 fails=['poll_interval_5s_lt_30s_storm', 'poll_interval_25s_lt_30s_storm']
+MUT1437 case=count_in_dryrun caught=1 fails=['counting_forbidden_in_1437_dryrun']
+MUT1437 case=order_in_dryrun caught=1 fails=['order_forbidden_paper_only']
+MUT1437 case=overwrite_auction_price caught=1 fails=['overwrite_forbidden:SYNTH_W4_00/auction_price']
+MUT1437 case=skip_S1_readiness caught=1 fails=['poll_before_S1', 'S2_before_dep_S1', 'S4_before_dep_S1', 'S5_before_dep_S1']
+MUT1437 case=derive_past_cutoff caught=1 fails=['derive_while_not_ready', 'derive_past_cutoff']
+SUMMARY1437 branches=7 branches_ok=7/7 mutations_caught=15/15 real_fetch=0 orders=0 counted=0 dryrun_only=1
+NOTE1437 dry-run only with synthetic timestamps: no real 2026-12-14 auction fetch, no values filled, no counting, no passing candidate; delay/missing/403-429 all degrade to unverified, never substituted, never retried after 403/429. Paper only.
+DONE1437
