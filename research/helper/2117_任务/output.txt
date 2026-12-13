@@ -1,0 +1,49 @@
+TRIALS2117 trials=1 preregistration_only no_return_significance no_pass_claim
+FORMULA n=ceil(1.96^2*p*(1-p)/E^2) normal_approx_planning; reporting_interval=Wilson95
+
+[SAMPLE_SIZE binomial proportion]
+p=0.50 E=0.15:n=43 E=0.10:n=97 E=0.05:n=385
+p=0.80 E=0.15:n=28 E=0.10:n=62 E=0.05:n=246
+p=0.90 E=0.15:n=16 E=0.10:n=35 E=0.05:n=139
+p=0.95 E=0.15:n=9 E=0.10:n=19 E=0.05:n=73
+PRIMARY worst_case_p0.5: +-10pp n=97 (judgment), +-5pp n=385 (extended), +-15pp n=43 (early_look)
+EXPECTED_p0.9: +-10pp n=35, +-5pp n=139 (only if true rate near 0.9; not assumed for judgment gate)
+
+[TRADING_DAYS = n / freq_per_day; years=days/242 assumption]
+62cold_entry freq=0.068484/day src=2113:98笔/种子/1431日 n35:511.1d/2.11y n43:627.9d/2.59y n97:1416.4d/5.85y n139:2029.7d/8.39y n385:5621.8d/23.23y
+W4_sequential freq=0.104822/day src=2113:150笔/种子/1431日(单票顺序) n35:333.9d/1.38y n43:410.2d/1.70y n97:925.4d/3.82y n139:1326.1d/5.48y n385:3672.9d/15.18y
+W4_band_all freq=0.172607/day src=2113:band全信号247/1431日(同日多只相关) n35:202.8d/0.84y n43:249.1d/1.03y n97:562.0d/2.32y n139:805.3d/3.33y n385:2230.5d/9.22y
+PANIC_entry freq=0.083857/day src=2113:120入场/1431日(41入场日同日多笔相关) n35:417.4d/1.72y n43:512.8d/2.12y n97:1156.7d/4.78y n139:1657.6d/6.85y n385:4591.1d/18.97y
+formal0932 freq=1.000000/day src=每日09:32一票规则假设;2085实测仅1笔,频率未核实 n35:35.0d/0.14y n43:43.0d/0.18y n97:97.0d/0.40y n139:139.0d/0.57y n385:385.0d/1.59y
+NOTE clustered legs (W4_band_all/PANIC same-day multiples) effective_n<nominal; days are lower bounds, design effect unverified
+NOTE 62 exit legs lag entry by hold10; entry-signal n is primary unit, exit fill tracked as separate stratum
+
+[WILSON DECISION TABLE at preset milestones only: 30/43/97/385]
+stop_if Wilson95 upper < threshold; execution_ok_if Wilson95 lower >= threshold; else inconclusive_continue
+thr=0.90 n=30 stop_if_success<=23 (0.767) ok_if_success>=None (nan)
+thr=0.90 n=43 stop_if_success<=34 (0.791) ok_if_success>=43 (1.000)
+thr=0.90 n=97 stop_if_success<=81 (0.835) ok_if_success>=94 (0.969)
+thr=0.90 n=385 stop_if_success<=334 (0.868) ok_if_success>=359 (0.932)
+thr=0.95 n=30 stop_if_success<=26 (0.867) ok_if_success>=None (nan)
+thr=0.95 n=43 stop_if_success<=38 (0.884) ok_if_success>=None (nan)
+thr=0.95 n=97 stop_if_success<=87 (0.897) ok_if_success>=97 (1.000)
+thr=0.95 n=385 stop_if_success<=357 (0.927) ok_if_success>=375 (0.974)
+
+[SLIPPAGE companion: exceedance rate P(single_side_slippage>0.15%) is binomial]
+median>0.15% <=> exceedance>50% approx; estimating exceedance +-10pp worst-case n=97 valid legs, +-5pp n=385
+1665 gate retained: judgment at >=30 valid legs and buy>=10 and sell>=10, median>0.15% downgrade; 30-leg median is coarse, exceedance CI reported alongside
+CHECK n_worst_10pp_97 PASS
+CHECK n_worst_5pp_385 PASS
+CHECK n_worst_15pp_43 PASS
+CHECK n_p09_10pp_35 PASS
+CHECK n_p09_5pp_139 PASS
+CHECK days_62_n97_1416 PASS
+CHECK days_W4band_n97_562 PASS
+CHECK days_panic_n385_4591 PASS
+CHECK wilson_bounds_ordered PASS
+CHECK wilson_narrower_at_385 PASS
+CHECK stop_region_below_ok_region PASS
+CHECK freq_order_band_gt_seq PASS
+
+CHECKS 12/12
+SUM2117 primary_n97_pm10pp extended_n385_pm5pp days62=1416/5622 W4band=562/2231 panic=1157/4591 formal0932=97/385 no_return_test no_pass
