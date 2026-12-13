@@ -1,0 +1,14 @@
+system L1 08:29:59 ACCEPT_IN_TIME
+system L1 08:30:00 ACCEPT_IN_TIME
+system L1 08:30:01 REJECT_LATE_KEEP_NOT_LANDED
+exchange L1 08:29:59 ACCEPT_IN_TIME
+exchange L1 08:30:00 ACCEPT_IN_TIME
+exchange L1 08:30:01 REJECT_LATE_KEEP_NOT_LANDED
+signed_log L2 08:29:59 ACCEPT_IN_TIME
+signed_log L2 08:30:00 ACCEPT_IN_TIME
+signed_log L2 08:30:01 REJECT_LATE_KEEP_NOT_LANDED
+manual_claim L3 08:29:59 REJECT_SOURCE_UNVERIFIED_KEEP_NOT_LANDED
+manual_claim L3 08:30:00 REJECT_SOURCE_UNVERIFIED_KEEP_NOT_LANDED
+manual_claim L3 08:30:01 REJECT_SOURCE_UNVERIFIED_KEEP_NOT_LANDED
+checks 21 / 21
+conclusion: system/exchange(L1)/signed_log(L2)在≤08:30:00采信、>08:30:00逾期不采信，manual_claim(L3)任何时刻来源未核实不采信维持未落地；真实证据未核实按缺位fail-closed。
