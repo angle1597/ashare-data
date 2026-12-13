@@ -1,0 +1,19 @@
+当日不可补造项总数=4(1698当日快照/首分钟4项=E5/E6/E8/E10)
+公共记录字段=item_id,trade_date,capture_window,captured_at(Asia/Shanghai),source_route,raw_ref,status,missing_reason,substitute_used,recorded_at
+E5-0925 窗口=2026-12-14 09:25当日 | 专属字段=snapshot_status,route_id(三路线哪条未核实),row_count,universe_covered | 缺失status=missing | 缺失标注=snapshot记missing,不插补;2026-12-11测试快照不替代;数值字段留空不填0 | 来源可达性=未核实
+E6-0932 窗口=脚本盘前就绪;数据09:31后、09:32汇总截止前 | 专属字段=script_ready_at,first_min_status,extracted_at,row_count | 缺失status=missing_first_min | 缺失标注=记missing_first_min;脚本未盘前就绪与数据未到分别写missing_reason,不以09:32后数据冒充首分钟 | 来源可达性=未核实
+E8-close-daily 窗口=快照09:25当日;计数汇总收盘后 | 专属字段=snapshot_ref(E5状态),daily_ref,count_value,count_computed_at | 缺失status=missing | 缺失标注=无09:25快照则count_value留空、status记missing,不编计数;与日线缺失分开记missing_reason | 来源可达性=未核实
+E10-close-W4 窗口=快照/首分钟当日上午;成交汇总收盘后 | 专属字段=auction_snapshot_ref(E5状态),first_min_price_ref(E6状态),fill_summary_status | 缺失status=missing | 缺失标注=竞价/首分钟任一缺失则只记缺失因,fill_summary_status记missing,不编成交价 | 来源可达性=未核实
+missing_reason码(本项拟定,非既有证据)=not_captured(当日未采到);route_unverified(路线未验证可达);script_not_ready(脚本未盘前就绪);upstream_missing(上游E5/E6缺失传导)
+通则:status=missing/missing_first_min时数值字段留空(空≠0);substitute_used恒记false,禁止插补/替代/事后补造;迟到采集如实记captured_at,不改标为窗口内
+PASS 总数4且id=E5/E6/E8/E10
+PASS 每项窗口/字段/缺失标注非空
+PASS 缺失status仅missing/missing_first_min
+PASS E6缺失status=missing_first_min
+PASS 公共字段含status/missing_reason/substitute_used
+PASS report含全部条目id
+PASS report含P2固定表
+PASS report含空≠0与禁止替代
+PASS report不判定就绪
+PASS report保留未核实
+checks 10/10 PASS
