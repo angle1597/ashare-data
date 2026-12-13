@@ -1,0 +1,47 @@
+1510 W4 lt020 critical-multiple unit-composition registration (descriptive only, no filter)
+source: 1505_task/output.txt inherited 4dp A/B; new_params=0; no pass/fail
+A=2021:+0.0000 2022:+0.0000 2023:+0.0000 2024:+0.0000 2025:+0.0000 2026:-0.1415
+B=2021:-0.0270 2022:+0.1467 2023:+0.0000 2024:+0.1471 2025:+0.0000 2026:+0.0887
+unit=0.0270 base_slack=-0.0528 base_gap=|base_slack|=0.0528 offset_cap_inherited=0.2830
+
+unit counts (B contribution / 0.027):
+B2022=+0.1467 = 5.4333 units
+B2024=+0.1471 = 5.4481 units
+B2024-B2022=+0.0004 = 0.0148 units; B2024/B2022=1.0027
+B2022+B2024=+0.2938 = 10.8815 units
+base_gap=0.0528 = 1.9556 units; one_deduction=0.0270 = 1.0000 units
+
+base-gap consumption (gap share of each B contribution; remainder = slack share):
+B2022=+0.1467: gap/B2022=0.3599 slack=+0.0939 slack/B2022=0.6401 gap_share+slack_share=1.0000
+B2024=+0.1471: gap/B2024=0.3589 slack=+0.0943 slack/B2024=0.6411 gap_share+slack_share=1.0000
+B2022+B2024=+0.2938: gap/B2022+B2024=0.1797 slack=+0.2410 slack/B2022+B2024=0.8203 gap_share+slack_share=1.0000
+
+one-deduction consumption (0.027 share):
+unit/B2022=0.1840
+unit/B2024=0.1835
+unit/B2022+B2024=0.0919
+unit/slack[+2022[2026,2022]]=0.2875 (slack=+0.0939)
+unit/slack[+2022+2021[2026,2022,2021]]=0.4036 (slack=+0.0669)
+unit/slack[+2024[2026,2024]]=0.2863 (slack=+0.0943)
+unit/slack[+2024+2021[2026,2024,2021]]=0.4012 (slack=+0.0673)
+unit/slack[+2022+2024[2026,2022,2024]]=0.1120 (slack=+0.2410)
+unit/slack[+2022+2024+2021[2026,2022,2024,2021]]=0.1262 (slack=+0.2140)
+
+critical-multiple composition: crit = gross_added_units - gap_units - deduction_units
+scenario | gross_added | gross_units | -gap_units | -deduction_units(2021) | crit_mult | slack | check crit*0.027
+base[2026] | +0.0000 | 0.0000 | -1.9556 | -0.0000 | -1.9556 | -0.0528 | -0.0528
++2022[2026,2022] | +0.1467 | 5.4333 | -1.9556 | -0.0000 | +3.4778 | +0.0939 | +0.0939
++2022+2021[2026,2022,2021] | +0.1467 | 5.4333 | -1.9556 | -1.0000 | +2.4778 | +0.0669 | +0.0669
++2024[2026,2024] | +0.1471 | 5.4481 | -1.9556 | -0.0000 | +3.4926 | +0.0943 | +0.0943
++2024+2021[2026,2024,2021] | +0.1471 | 5.4481 | -1.9556 | -1.0000 | +2.4926 | +0.0673 | +0.0673
++2022+2024[2026,2022,2024] | +0.2938 | 10.8815 | -1.9556 | -0.0000 | +8.9259 | +0.2410 | +0.2410
++2022+2024+2021[2026,2022,2024,2021] | +0.2938 | 10.8815 | -1.9556 | -1.0000 | +7.9259 | +0.2140 | +0.2140
+
+reading (descriptive, no filter set):
+- B2022 and B2024 are near-equal unit bundles: 5.4333 vs 5.4481 units, differing by 0.0148 units (+0.0004).
+- The base gap (0.0528 = 1.9556 units) consumes 0.3599 of B2022 and 0.3589 of B2024 (both ~0.36); the remainders 0.6401 / 0.6411 are the slack shares.
+- Hence single-add crit: 2022 path 5.4333-1.9556=3.4778; 2024 path 5.4481-1.9556=3.4926; difference 0.0148 units equals the B2024-B2022 unit difference.
+- Both added: 10.8815-1.9556=8.9259; gap consumes only 0.1797 of the combined bundle, slack share 0.8203.
+- One 2021 deduction (1.0000 unit) consumes 0.1840 of B2022 / 0.1835 of B2024 and lowers every crit by exactly 1.0000 (e.g. +2022 3.4778 -> 2.4778).
+- Base alone: gross 0.0000 units - gap 1.9556 units = crit -1.9556; no deduction is needed to be below zero.
+conclusion: descriptive registration only; no filter, no pass candidate, new_params=0.
