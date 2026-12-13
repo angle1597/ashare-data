@@ -1,0 +1,60 @@
+panel 2020-09-28..2026-12-08 T=1500 N=3446
+signal_days 2020-11-03..2026-11-24 funnel(stock-days) {'finite_close': 4635124, 'nonST': 4442880, 'price>=3': 4197149, 'eligible': 4174577}
+hit_stock_days=10053 hit_episodes=3253 chase_stock_days=10717 chase_episodes=3445
+hit ep_len median=2.0 p90=7.0 max=25 len1_share=41.9% unique_stocks=1602
+hit episodes_by_year 2020=60 2021=569 2022=464 2023=277 2024=685 2025=668 2026=530
+chase ep_len median=2.0 p90=7.0 max=25 len1_share=41.4% unique_stocks=1694
+chase episodes_by_year 2020=54 2021=604 2022=508 2023=286 2024=765 2025=639 2026=589
+same_stock_t0_both=11
+
+feature | hit_ep1st p10/med/p90 | chase_ep1st p10/med/p90 | std_diff(chase-hit,transf) | KS | chase_in_hit_p10p90% | hit_in_chase_p10p90%
+mcap_proxy_yi | 17.26/44.49/198 | 17.6/47.12/207.2 | +0.048 | 0.037 | 79.9 | 80.0
+amt20_yi | 0.266/1.263/9.472 | 0.3534/1.878/14.24 | +0.267 | 0.118 | 78.8 | 77.9
+turn20_pct | 0.9636/3.347/10.65 | 2.075/5.855/14.82 | +0.673 | 0.274 | 77.8 | 64.0
+vol20_std | 0.01625/0.03304/0.05576 | 0.04132/0.05028/0.06438 | +1.360 | 0.595 | 70.8 | 27.6
+prior20_ret | -0.1622/0.04124/0.3134 | 0.3621/0.5853/0.8686 | +2.106 | 0.832 | 7.2 | 7.0
+
+segment medians (episode-first):
+2021-23 n_hit=1310 n_chase=1398 mcap_proxy_yi:hit=37.57,chase=40.18 amt20_yi:hit=0.851,chase=1.431 turn20_pct:hit=2.756,chase=5.496 vol20_std:hit=0.0314,chase=0.04968 prior20_ret:hit=0.04782,chase=0.5964
+2024-26 n_hit=1883 n_chase=1993 mcap_proxy_yi:hit=52.85,chase=55.13 amt20_yi:hit=1.635,chase=2.329 turn20_pct:hit=3.79,chase=6.217 vol20_std:hit=0.03447,chase=0.05066 prior20_ret:hit=0.03598,chase=0.5767
+yearly medians mcap/turn/vol (hit|chase):
+2020 n=60|54 mcap_proxy_yi=48.12|46.03 turn20_pct=2.925|4.807 vol20_std=0.03004|0.04825
+2021 n=569|604 mcap_proxy_yi=42.53|45.88 turn20_pct=2.73|5.227 vol20_std=0.03157|0.04935
+2022 n=464|508 mcap_proxy_yi=33.46|36.22 turn20_pct=2.85|5.562 vol20_std=0.03301|0.05183
+2023 n=277|286 mcap_proxy_yi=33.79|38.44 turn20_pct=2.735|5.971 vol20_std=0.02606|0.04749
+2024 n=685|765 mcap_proxy_yi=40.39|42.16 turn20_pct=2.928|5.175 vol20_std=0.03614|0.05182
+2025 n=668|639 mcap_proxy_yi=52.26|52.77 turn20_pct=4.059|6.899 vol20_std=0.03057|0.04892
+2026 n=530|589 mcap_proxy_yi=75.58|85.09 turn20_pct=4.523|7.094 vol20_std=0.03748|0.05164
+
+shifted t0-10: hit kept=3227/3253 dropped=26 chase kept=3410/3445 dropped=35
+feat_at_t0_repro_maxabs=1.388e-17 n_checked=1000
+
+feature | t0-10 hit p10/med/p90 | t0-10 chase p10/med/p90 | std_diff_m10 (t0) | KS_m10 (t0) | KS_ratio_m10/t0 | chase_in_hitband% m10 (t0) | hit_in_chaseband% m10 (t0)
+mcap_proxy_yi | 17.17/43.2/190 | 17.28/44.39/191.6 | +0.017 (+0.048) | 0.020 (0.037) | 0.543 | 80.1 (79.9) | 80.0 (80.0)
+amt20_yi | 0.2416/1.07/7.744 | 0.2594/1.197/9.049 | +0.079 (+0.267) | 0.041 (0.118) | 0.346 | 79.8 (78.8) | 80.3 (77.9)
+turn20_pct | 0.8626/2.939/9.485 | 0.9242/3.22/10.38 | +0.101 (+0.673) | 0.050 (0.274) | 0.184 | 78.7 (77.8) | 80.6 (64.0)
+vol20_std | 0.01536/0.02979/0.05235 | 0.01589/0.03265/0.0556 | +0.164 (+1.360) | 0.078 (0.595) | 0.132 | 78.2 (70.8) | 81.9 (27.6)
+prior20_ret | -0.1453/0.02809/0.283 | -0.1601/0.03784/0.2952 | +0.002 (+2.106) | 0.036 (0.832) | 0.043 | 77.9 (7.2) | 82.3 (7.0)
+
+within-group median change t0-10 -> t0 (kept episodes only for t0 side):
+mcap_proxy_yi hit_med_m10=43.2 hit_med_t0kept=44.49 chase_med_m10=44.39 chase_med_t0kept=47.3
+amt20_yi hit_med_m10=1.07 hit_med_t0kept=1.266 chase_med_m10=1.197 chase_med_t0kept=1.878
+turn20_pct hit_med_m10=2.939 hit_med_t0kept=3.359 chase_med_m10=3.22 chase_med_t0kept=5.849
+vol20_std hit_med_m10=0.02979 hit_med_t0kept=0.03306 chase_med_m10=0.03265 chase_med_t0kept=0.05028
+prior20_ret hit_med_m10=0.02809 hit_med_t0kept=0.04113 chase_med_m10=0.03784 chase_med_t0kept=0.5848
+
+segment medians at t0-10:
+2021-23 n_hit=1304 n_chase=1386 mcap_proxy_yi:hit=36.52,chase=38.48 amt20_yi:hit=0.6974,chase=0.8318 turn20_pct:hit=2.402,chase=2.675 vol20_std:hit=0.02836,chase=0.0311 prior20_ret:hit=0.02966,chase=0.04313
+2021-23 KS_m10 mcap_proxy_yi=0.034 amt20_yi=0.059 turn20_pct=0.070 vol20_std=0.084 prior20_ret=0.053 std_diff_m10 mcap_proxy_yi=+0.058 amt20_yi=+0.122 turn20_pct=+0.122 vol20_std=+0.143 prior20_ret=+0.059
+2024-26 n_hit=1877 n_chase=1987 mcap_proxy_yi:hit=50.97,chase=51.95 amt20_yi:hit=1.356,chase=1.536 turn20_pct:hit=3.213,chase=3.658 vol20_std:hit=0.03057,chase=0.03399 prior20_ret:hit=0.02583,chase=0.03298
+2024-26 KS_m10 mcap_proxy_yi=0.013 amt20_yi=0.043 turn20_pct=0.057 vol20_std=0.091 prior20_ret=0.047 std_diff_m10 mcap_proxy_yi=+0.002 amt20_yi=+0.067 turn20_pct=+0.094 vol20_std=+0.189 prior20_ret=-0.031
+CHECK anchor_hit_10053_3253 PASS
+CHECK anchor_chase_10717_3445 PASS
+CHECK feat_complete PASS
+CHECK eligible_anchor_4174577 PASS
+CHECK shifted_kept_positive PASS
+CHECK feat_at_repro PASS
+CHECKS all_pass=True n=6
+
+trials2038=0 (no model/threshold scan; fixed -10d shift); descriptive only; no buy rule; no pass claim (292)
+limits: mcap proxy amt/(turn/100) approx unverified, amt unit unverified; turn % assumed from 2007口径 unverified; prices adjustment口径 unverified; chase t0 features include the prior-10d run-up window itself (mechanical inflation of turn/vol vs hit t0 pre-window); C[t+10] NaN excluded in eligibility; episodes overlap across stocks/time, not independent
