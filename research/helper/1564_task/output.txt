@@ -1,0 +1,31 @@
+== 1564 execution sheet 2026-12-14 Mon (Asia/Shanghai) dry-run ==
+source=1559 gaps=15 closed=0 open_unverified=15 (transcribed, not re-probed)
+slot 08:30: n=4 gaps=[3, 4, 5, 8]
+slot 09:20: n=9 gaps=[1, 2, 6, 9, 10, 11, 12, 13, 15]
+slot 09:25: n=2 gaps=[7, 14]
+GAP3 [08:30] 12-09 isST/amount/turnover字段 | action=B渠道单次补数(1391稿)回填12-09三字段,补后重数非空 | evidence=补数落盘文件+行数/三字段非空计数打印(对照1559:0/3192)+来源渠道记录 | deadline=2026-12-14 08:30 | degrade=三字段标未核实;依赖12-09的ST剔除/量额过滤信号作废不计数,prev_close(3192/3192)可留痕但不单独计数 | deps=- | status=未核实
+GAP4 [08:30] 12-10 isST/amount/turnover字段 | action=B渠道单次补数回填12-10三字段,补后重数非空 | evidence=补数落盘文件+行数/三字段非空计数打印(对照1559:0/3192)+来源渠道记录 | deadline=2026-12-14 08:30 | degrade=三字段标未核实;依赖12-10的ST剔除/量额过滤及cold_12-10生成信号作废不计数 | deps=- | status=未核实
+GAP5 [08:30] 12-11 isST/amount/turnover字段 | action=B渠道单次补数回填12-11三字段,补后重数非空 | evidence=补数落盘文件+行数/三字段非空计数打印(对照1559:0/3191)+来源渠道记录 | deadline=2026-12-14 08:30 | degrade=三字段标未核实;依赖12-11的ST剔除/量额过滤及cold_12-11生成信号作废不计数 | deps=- | status=未核实
+GAP8 [08:30] isST候选格(21候选42格) | action=补数后逐格核21候选isST,含sh600818/sh603825嫌疑格 | evidence=42格逐格核对表(格值+来源)+嫌疑2格单独结论行 | deadline=2026-12-14 08:30 | degrade=42格标未核实+影子18/20口径;ST嫌疑未清的候选信号作废不计数,不进正式纸面账 | deps=[3, 4, 5] | status=未核实
+GAP1 [09:20] cold_2026-12-10信号文件 | action=数据落地后重跑63生成cold_12-10并推仓库;未落地不编候选 | evidence=仓库文件200回执+文件字节数+生成输入日期行 | deadline=2026-12-14 09:20 | degrade=cold_12-10标未核实(1559仓库404);该日cold信号整批作废不计数,不以手工候选替代 | deps=[4, 8] | status=未核实
+GAP2 [09:20] cold_2026-12-11信号文件 | action=数据落地后重跑63生成cold_12-11并推仓库;未落地不编候选 | evidence=仓库文件200回执+文件字节数+生成输入日期行 | deadline=2026-12-14 09:20 | degrade=cold_12-11标未核实(1559仓库404);该日cold信号整批作废不计数,不以手工候选替代 | deps=[5, 8] | status=未核实
+GAP6 [09:20] 竞价执行人/备份 | action=填实执行人/备份姓名或账号(1358唯一待填项) | evidence=1358/1363执行人栏填实文本+备份行,留痕可查 | deadline=2026-12-14 09:20 | degrade=执行人标未核实;当日09:25首抓即便抓到也只记record-only,当日全部信号不计数 | deps=- | status=未核实
+GAP9 [09:20] prev_close来源枚举签核 | action=首记前签核prev_close_source枚举/template_prev产出 | evidence=签核枚举表(取值全集)+产出脚本路径/运行输出行 | deadline=2026-12-14 09:20 | degrade=prev_close值可用(9575/9575)但来源列标未核实;依赖来源可信度的开盘比信号只记record-only不计数 | deps=- | status=未核实
+GAP10 [09:20] pending补丁实施 | action=走1512清单+批复实施三账pending补丁 | evidence=实施完成记录+批复留痕+实施后隔离检出复测输出(1512干跑20/20非实施证据) | deadline=2026-12-14 09:20 | degrade=补丁标未核实/未实施;首日人工复核漏检面并在纸面账标注,pending相关信号不计数 | deps=- | status=未核实
+GAP11 [09:20] cold落地+12-14记录责任 | action=cold双文件落地并写死12-14记录责任方(846起始12-15差1日) | evidence=cold_12-10/11双200回执+责任方书面行(谁记12-14) | deadline=2026-12-14 09:20 | degrade=责任方标未核实;12-14记录只作影子账,不进正式累计/不计数,不得事后补记为正式 | deps=[1, 2] | status=未核实
+GAP12 [09:20] 权威参数定版 | action=定版权威参数件并消除门时点/eps过滤2处不一致,补version | evidence=frozen_rules.json新版回执+version字段+2处不一致消除对照行 | deadline=2026-12-14 09:20 | degrade=参数标未核实(1559无version);双口径双记不合并累计,受2处不一致影响的信号不计数 | deps=- | status=未核实
+GAP13 [09:20] formal_nav同步/name留空 | action=核仓库外记录器formal_nav_1pct 21列同步;name维持正式留空 | evidence=21列同步核对表+name留空/code唯一键确认行 | deadline=2026-12-14 09:20 | degrade=formal_nav标未核实;净值列只记影子值不进正式NAV累计,name留空不填、不按记忆补名 | deps=- | status=未核实
+GAP15 [09:20] 交易日历/W4主判定层 | action=确认2026-12-14交易日历+W4主判定层真值并留痕 | evidence=日历确认来源行+W4主判定层定版行;exit_due_date据此可填 | deadline=2026-12-14 09:20 | degrade=日历/W4主层标未核实,exit_due_date留空;W4信号只记record-only不计数,不判定触发/到期 | deps=- | status=未核实
+GAP7 [09:25] 竞价主源首抓 | action=按1358规格09:25:10首抓新浪hq批量(备源腾讯qt;push2禁用主源),重试09:25:40/09:26:10,09:29:30截止 | evidence=首抓原始快照落盘+fetch_ts+请求/响应状态行;403/429停源记录 | deadline=2026-12-14 09:25:10 | degrade=403/429停源不重试、缺失记no_open_price标未核实;无开盘价的W4开盘比信号作废不计数,不以昨收/现价冒充 | deps=[6, 15] | status=未核实
+GAP14 [09:25] src_ts/src_lag/滑点 | action=首抓带fetch_ts近似标签;滑点纸面成交后实测回填 | evidence=fetch_ts标签行+src_ts/src_lag未核实标注;滑点回填表(成交后) | deadline=2026-12-14 09:25首抓后 | degrade=src_ts/src_lag恒标未核实、滑点标未核实;时滞/滑点敏感结论不计数,纸面成交价不宣称可实盘复现 | deps=[7] | status=未核实
+check coverage_15: PASS
+check slot_counts_4_9_2: PASS
+check all_have_degradation_unverified: PASS
+check all_have_void_rule: PASS
+check all_have_evidence: PASS
+check validate_no_errors: PASS
+check drop_one_gap: PASS
+check empty_degradation: PASS
+check cycle_3_8: PASS
+check later_dep_slot: PASS
+== SUMMARY gaps=15 closed=0 open_unverified=15 slots=08:30:4/09:20:9/09:25:2 checks=10/10 real_fetch=0 orders=0 repo_push=0 rules_changed=0 trials=0 ==
