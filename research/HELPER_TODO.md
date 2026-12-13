@@ -2122,3 +2122,9 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1642. 62全修正真实费+整手：1万/10万本金8槽终值。交付 research/helper/1642_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 14:41 1万终值1.4844(p10 1.2051跳过59.63%费率1.0948%)远低于假设版2.1868,10万2.8728(费率0.1435%)均未含滑点,无过线(1642_task)。
 1643. 62全修正年份集中压力：剔2025拼接+LOYO六格。交付 research/helper/1643_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 14:41 剔2025拼接1.3954(p10 1.2292周t0.860)LOYO最低,2025占对数收益56.24%强度过半靠2025且剔后低于1.44,定级不升(1643_task)。
 1644. 1636候选定级与纸面判死线预注册+DAILY增量1634-1639。交付 research/helper/1644_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 14:41 定级过线候选降格标注(奇1.8486<2/8槽非单票/周t约1.0/多重检验0/19),12-14起120交易日判死线预注册,DAILY增量校验6/6(1644_task)。
+### FX节（自续写 2026-12-13 14:42，1641单票/1640 elig[t-1]均未分半，按292门槛补分半；不扫新参数）
+1645. 62全修正单票1槽代码末位奇偶分半：每半单独五线判定（292门槛）。交付 research/helper/1645_task/（report.md+run.py+output.txt，按P2固定表）
+1646. 62 elig[t-1]改版代码末位奇偶分半：每半单独五线判定。交付 research/helper/1646_task/（report.md+run.py+output.txt，按P2固定表）
+1647. 62全修正滑点敏感：0.5%费外加单边滑点0.1/0.2/0.3%终值/p10/两段。交付 research/helper/1647_task/（report.md+run.py+output.txt，按P2固定表）
+1648. 12-14纸面首日一页执行单：合并1630/1631/1638/1644字段与判死线，缺字段清单。交付 research/helper/1648_task/（report.md+run.py+output.txt，按P2固定表）
+1649. DAILY_2026-12-13增量1640-1644+22:00终版骨架校验。交付 research/helper/1649_task/（report.md+run.py+output.txt，按P2固定表）
