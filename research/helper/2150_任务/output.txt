@@ -1,0 +1,108 @@
+== frozen enums ==
+ENUM row_kind=['MONTH_CHECK', 'TRADE_EXIT'] source=2142新增判别
+ENUM leg=['62', 'PANIC', 'W4'] source=62/W4原文;PANIC占位未核实
+ENUM data_status=['CONSTRUCTED_DRYRUN', 'PENDING', 'UNVERIFIED', 'VERIFIED'] source=仅CONSTRUCTED_DRYRUN见2142;余新定版未核实
+ENUM prev_state=['CONTINUE', 'RECOVER', 'REDUCE', 'STOP'] source=
+ENUM state=['CONTINUE', 'PENDING', 'RECOVER', 'REDUCE', 'STOP'] source=
+ENUM verdict=['AVOIDED_LOSS', 'CENSORED', 'FALSE_STOP'] source=2129误杀/躲亏/删失语义;英文码新定版未核实
+ENUM action=['RECORD_ONLY'] source=2135/2142原文
+
+== 48-field spec (field|type|month|trade|constraint) ==
+SPEC row_kind|enum|R|R|row_kind枚举
+SPEC check_month|str:YYYY-MM|R|F|合法年月
+SPEC check_date|str:YYYY-MM-DD|C|F|PENDING可None;余必填合法日期
+SPEC ind_through|str:YYYY-MM-DD|C|F|PENDING可None;余必填;<=check_date
+SPEC leg|enum|R|R|leg枚举;逐笔恒62
+SPEC sel126|float|C|F|PENDING须None;余必填>0有限
+SPEC sel252|float|C|F|同sel126
+SPEC f_act126|float|O|F|可None(未核实);PENDING须None;>0有限
+SPEC prev_state|enum|R|F|prev_state枚举(无PENDING)
+SPEC state|enum|R|F|state枚举
+SPEC w_full|float|C|F|PENDING须None;余必填∈{0,0.5,1}
+SPEC w_half|float|C|F|同w_full
+SPEC w_nostop|float|C|F|同w_full
+SPEC counted|int|R|F|∈{0,1},bool禁;2026-12须0
+SPEC shadow_month_factor|float|O|F|月末填;>0有限
+SPEC nav_leg_full|float|O|F|月末填;>0有限
+SPEC nav_leg_half|float|O|F|同上
+SPEC nav_leg_nostop|float|O|F|同上
+SPEC nav_combo_full|float|O|F|同上
+SPEC nav_combo_half|float|O|F|同上
+SPEC nav_combo_nostop|float|O|F|同上
+SPEC episode_id|str|O|F|非空串或None(类型新定版,原文未列)
+SPEC episode_shadow_factor|float|O|F|>0有限或None
+SPEC verdict|enum|O|F|verdict枚举或None
+SPEC forgone_full|float|O|F|>0有限或None
+SPEC forgone_half|float|O|F|>0有限或None
+SPEC exec_executable|int|O|F|∈{0,1}或None,bool禁
+SPEC exec_filled|int|O|F|∈{0,1}或None,bool禁
+SPEC exec_slippage|float|O|F|有限或None
+SPEC half_lot_feasible|int|O|F|∈{0,1}或None,bool禁
+SPEC data_status|enum|R|R|data_status枚举
+SPEC notes|str|R|R|可空串,禁None
+SPEC trade_seq|int|F|R|>=1,bool/float禁
+SPEC exit_date|str:YYYY-MM-DD|F|R|合法日期
+SPEC net_ret|float|F|R|>-1有限,字符串禁
+SPEC nav|float|F|R|>0有限,NaN/inf禁
+SPEC peak_nav|float|F|R|>0有限
+SPEC consec_loss|int|F|R|>=0,bool禁
+SPEC dd_from_peak|float|F|R|∈[-1,0]有限
+SPEC trigger_k3|int|F|R|∈{0,1},bool禁
+SPEC trigger_k4|int|F|R|同上
+SPEC trigger_k5|int|F|R|同上
+SPEC trigger_k6|int|F|R|同上
+SPEC trigger_dd10|int|F|R|同上
+SPEC trigger_dd15|int|F|R|同上
+SPEC trigger_dd20|int|F|R|同上
+SPEC first_trigger_any|int|F|O|>=1或None(首触发前)
+SPEC action|enum|F|R|恒RECORD_ONLY
+CHECK spec_covers_48_exact: PASS spec=48 merged=48
+CHECK partition_4_28_16: PASS 
+CHECK spec_req_codes_valid: PASS 
+CHECK cross_fill_spec_consistent: PASS 
+CHECK enums_closed_nonempty: PASS 
+
+== positive dry-run ==
+rows=4 errs=[]
+CHECK positive_4rows_clean: PASS 
+CHECK empty_table_clean: PASS 
+
+== type-blindness negative tests ==
+CHECK neg_sel126_string: PASS errs=["row0 BAD_TYPE sel126='0.9678' want float"]
+CHECK neg_counted_bool: PASS errs=['row0 BAD_TYPE counted=True want int']
+CHECK neg_w_half_string: PASS errs=["row0 BAD_TYPE w_half='0.5' want float"]
+CHECK neg_w_half_range: PASS errs=['row0 BAD_RANGE w_half=0.7']
+CHECK neg_check_date_slash: PASS errs=["row0 BAD_FORMAT check_date='2026/12/01'"]
+CHECK neg_check_date_invalid_day: PASS errs=["row0 BAD_FORMAT check_date='2026-02-30'"]
+CHECK neg_check_month_bad: PASS errs=["row0 BAD_FORMAT check_month='2026-13'"]
+CHECK neg_leg_lowercase_panic: PASS errs=["row1 BAD_ENUM leg='panic'"]
+CHECK neg_leg_chinese: PASS errs=["row1 BAD_ENUM leg='恐慌'"]
+CHECK neg_data_status_unknown: PASS errs=["row0 BAD_ENUM data_status='OK'"]
+CHECK neg_state_unknown: PASS errs=["row0 BAD_ENUM state='HOLD'"]
+CHECK neg_prev_state_pending: PASS errs=["row0 BAD_ENUM prev_state='PENDING'"]
+CHECK neg_verdict_unknown: PASS errs=["row0 BAD_ENUM verdict='误杀'"]
+CHECK neg_episode_id_int: PASS errs=['row0 BAD_TYPE episode_id=123 want str']
+CHECK neg_exec_filled_2: PASS errs=['row0 BAD_RANGE exec_filled=2']
+CHECK neg_exec_filled_bool: PASS errs=['row0 BAD_TYPE exec_filled=True want int']
+CHECK neg_notes_none: PASS errs=['row0 MISSING_REQUIRED notes']
+CHECK neg_sel126_missing_stop: PASS errs=['row0 MISSING_REQUIRED(cond) sel126']
+CHECK neg_sel126_negative: PASS errs=['row0 BAD_RANGE sel126=-0.5']
+CHECK neg_f_act126_string: PASS errs=["row0 BAD_TYPE f_act126='0.9' want float"]
+CHECK neg_trade_seq_float: PASS errs=['row2 BAD_TYPE trade_seq=1.0 want int']
+CHECK neg_trade_seq_bool: PASS errs=['row2 BAD_TYPE trade_seq=True want int']
+CHECK neg_trigger_bool: PASS errs=['row2 BAD_TYPE trigger_k3=True want int']
+CHECK neg_net_ret_string: PASS errs=["row2 BAD_TYPE net_ret='-0.05' want float"]
+CHECK neg_nav_nan: PASS errs=['row2 BAD_TYPE nav=nan want float']
+CHECK neg_nav_inf: PASS errs=['row2 BAD_TYPE nav=inf want float']
+CHECK neg_nav_negative: PASS errs=['row2 BAD_RANGE nav=-0.95']
+CHECK neg_dd_positive: PASS errs=['row2 BAD_RANGE dd_from_peak=0.01']
+CHECK neg_first_trigger_zero: PASS errs=['row2 BAD_RANGE first_trigger_any=0']
+CHECK neg_exit_date_none: PASS errs=['row2 MISSING_REQUIRED exit_date']
+CHECK neg_action_lowercase: PASS errs=["row2 BAD_ENUM action='record_only'"]
+CHECK neg_consec_loss_float: PASS errs=['row2 BAD_TYPE consec_loss=1.5 want int']
+CHECK neg_ind_through_after_check: PASS errs=['row0 IND_THROUGH_AFTER_CHECK']
+CHECK neg_pending_with_sel: PASS errs=["row1 PENDING_NUMERIC ['sel126']"]
+CHECK neg_cross_fill_type_ok_but_wrong_row: PASS errs=['row2 CROSS_FILL w_half=0.5']
+
+CHECKS 42/42 PASS
+CONCLUSION type/requiredness spec frozen for 48 fields and upgraded validator captures type-blindness mutations in dry-run; leg PANIC / data_status / verdict enum alignment with 2129 generator UNVERIFIED, so conditional-format prerequisites NOT fully cleared; no pass claim.
