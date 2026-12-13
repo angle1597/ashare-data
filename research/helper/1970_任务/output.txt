@@ -1,0 +1,45 @@
+DEF1970 failure-mode design for 1965 re-pull ROW acceptance; design only, unit UNVERIFIED, no attribution, no pass claim
+BASE1970 neg_count=47 neg5=[591930.21, 3112176.27, 3192674.3, 5370407.51, 6021310.78] segments=11 fields=10
+BASE1970 statmonth_neg_counts={'03': 8, '06': 12, '09': 17, '12': 10} sum=47 statmonth_min_log10={'03': 6.0887, '06': 6.8622, '09': 5.7723, '12': 6.4571}
+ORDER1970 L0_freeze_log_attempts > L1_control_never_loss4 > L2_schema_roster_dup > L3_count47 > L4_values5_exact > L5_statmonth > L6_provenance; earliest upstream failure is primary, downstream failures are symptoms not independent evidence
+ORDER1970 L5_statmonth is derived: primary only when L3_count47 and L4_values5_exact both pass, else it localizes nothing by itself
+COVER1970 gate_failure_subsets=31 (2^5-1) each_resolves_to_one_primary=True primary_counts={'L1_control_never_loss4': 16, 'L2_schema_roster_dup': 8, 'L3_count47': 4, 'L4_values5_exact': 2, 'L5_statmonth': 1}
+HONEST1970 honest_pass_kinds=5 ['row_order', 'whitespace', 'trailing_zero_format', 'iso_date_format', 'log_min_within_half_ulp_0.00005']
+HONEST1970 never_honest_kinds=10 ['count_ne_47', 'value_off_ge_0.01', 'near_neighbour_substitute', 'scale_ratio_rescale', 'month_count_transfer', 'log_min_beyond_rounding', 'control_changed', 'missing_or_null_field', 'duplicate_hash_or_key', 'drop_or_add_rows_to_force_47']
+HONEST1970 explained != pass: documented restatement still fails the frozen baseline; remedy is re-baseline with 1940/1955/1960/1965 recomputed, never mix old 5 with new rows
+HONEST1970 hash-only diff with documented algorithm change = CONDITIONAL (content passes, provenance identity does not)
+DRILL1970 all_exact failed=[] -> PASS primary=none
+DRILL1970 row_order_only failed=[] -> HONEST_PASS primary=none
+DRILL1970 trailing_zero_only failed=[] -> HONEST_PASS primary=none
+DRILL1970 log_min_half_ulp failed=[] -> HONEST_PASS primary=none
+DRILL1970 hash_only_documented failed=[] -> CONDITIONAL primary=L6_provenance
+DRILL1970 control_changed_reest_ok failed=['L1_control_never_loss4'] -> STOP_NO_ATTRIBUTION primary=L1_control_never_loss4
+DRILL1970 missing_field failed=['L2_schema_roster_dup'] -> STOP_NO_ATTRIBUTION primary=L2_schema_roster_dup
+DRILL1970 duplicate_hash_count48 failed=['L2_schema_roster_dup', 'L3_count47'] -> STOP_NO_ATTRIBUTION primary=L2_schema_roster_dup
+DRILL1970 count46 failed=['L3_count47', 'L5_statmonth'] -> STOP_NO_ATTRIBUTION primary=L3_count47
+DRILL1970 count48_no_dup failed=['L3_count47', 'L5_statmonth'] -> STOP_NO_ATTRIBUTION primary=L3_count47
+DRILL1970 value_off_0.01 failed=['L4_values5_exact'] -> STOP_NO_ATTRIBUTION primary=L4_values5_exact
+DRILL1970 value_scale_x10000 failed=['L4_values5_exact', 'L5_statmonth'] -> STOP_NO_ATTRIBUTION primary=L4_values5_exact
+DRILL1970 month_transfer_47_5ok failed=['L5_statmonth'] -> STOP_NO_ATTRIBUTION primary=L5_statmonth
+DRILL1970 log_min_beyond_rounding failed=['L5_statmonth'] -> STOP_NO_ATTRIBUTION primary=L5_statmonth
+DRILL1970 restatement_documented failed=['L4_values5_exact'] -> EXPLAINED_FAIL_REBASELINE primary=L4_values5_exact
+DRILL1970 everything_fails failed=['L1_control_never_loss4', 'L2_schema_roster_dup', 'L3_count47', 'L4_values5_exact', 'L5_statmonth'] -> STOP_NO_ATTRIBUTION primary=L1_control_never_loss4
+TALLY1970 drills=16 CONDITIONAL=1 EXPLAINED_FAIL_REBASELINE=1 HONEST_PASS=3 PASS=1 STOP_NO_ATTRIBUTION=10
+NOTE1970 drills are synthetic design exercises, not observed re-pull results; no threshold scan, no split-half change, formal pass candidates=0
+CHECK1970 baseline_count_47 ok=True
+CHECK1970 baseline_neg5_sorted ok=True
+CHECK1970 baseline_fields_10 ok=True
+CHECK1970 gates_5_ordered ok=True
+CHECK1970 subsets_31_all_resolve ok=True
+CHECK1970 primary_counts_halving ok=True
+CHECK1970 drills_all_match_expected ok=True
+CHECK1970 drills_16 ok=True
+CHECK1970 tally_stop_10 ok=True
+CHECK1970 tally_honest_3 ok=True
+CHECK1970 cent_diff_never_honest ok=True
+CHECK1970 scale_never_rescaled ok=True
+CHECK1970 explained_is_not_pass ok=True
+CHECK1970 statmonth_derived ok=True
+CHECK1970 control_precedes_all ok=True
+CHECK1970 unit_unverified_design_only ok=True
+checks 16/16
