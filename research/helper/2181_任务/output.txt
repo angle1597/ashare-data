@@ -1,0 +1,21 @@
+TABLE A全就绪假设 card_action=GO_PAPER_MAIN machine_terminal=GO_PAPER_MAIN label_match=True path=S1 > S2 > S3 > S4 > S5 > S6 > S7 > S8 > GATE:PASS > VERDICT:GO_PAPER_MAIN > S9
+TABLE B组合B降级 card_action=GO_RECORD_ONLY machine_terminal=GO_RECORD_ONLY label_match=True path=S1 > S2 > S3 > S4 > S5 > S6 > S7 > S8 > GATE:PASS > VERDICT:GO_RECORD_ONLY > S9
+TABLE C对账器FAIL card_action=NO_GO_REFUSE_DENOM machine_terminal=NO_GO_REFUSE_DENOM label_match=True path=S1 > S2 > S3 > S4 > S5 > S6 > S7 > S8 > GATE:FAIL:R1_VERSION_MISMATCH > ROLLBACK->S6 > S6 > S7 > S8 > GATE:FAIL:R1_VERSION_MISMATCH > VERDICT:NO_GO_REFUSE_DENOM
+PASS A_label_match denom值2 vs 3不同但同>0类,终态同
+PASS A_denom_sign_class_same 
+PASS B_label_match 同输入同终态
+PASS C_label_match_only_after_second_fail 标签须二次FAIL才对上
+PASS C_timing_mismatch_detected 卡首FAIL即终态码NO_GO_REFUSE_DENOM, 状态机首FAIL非终态回退interim=True -> 任一不一致判执行卡失效(未加注版)
+PASS clarified_reading_would_match 加注'首FAIL非终态回退<=1,二次FAIL才NO_GO'后C全程一致
+enumerated=198 terminal_counts={'NO_GO_REFUSE_DENOM': 55, 'GO_PAPER_EMPTY_RECORD': 2, 'GO_PAPER_MAIN': 2, 'NO_GO_STOP_BOOKING': 99, 'GO_RECORD_ONLY': 20, 'NO_GO_INCONSISTENT': 20} interim_first_fail_cases=66
+PASS enum_198_total 
+PASS enum_198_label_all_match 终局快照下卡动作==机终态 198/198
+PASS enum_counts_match_2176 
+PASS enum_s9_iff_go 
+PASS enum_interim_gap_quantified 198中66组含首FAIL中间态(守恒ok且门序含FAIL: 11x1x2x3), 卡在该时刻恒给终态码而机非终态
+PASS negative_tamper_scenario_cell_invalid 篡改B格GO_RECORD_ONLY->GO_PAPER_MAIN判失效=True
+PASS negative_tamper_enum_cell_invalid 篡改枚举一格判失效
+PASS terminals_six_no_seventh 
+CARD_VERDICT INVALID_UNANNOTATED label_layer=198/198+三情形标签全对 timing_layer=C首FAIL时序不一致
+CONCLUSION 标签层全一致但C情形时序不一致(卡首FAIL即终态码 vs 机首FAIL非终态回退),按任一不一致判执行卡失效;加注首FAIL回退条款后复验方有效,不下单不报过线。
+SUMMARY checks=14 pass=14 fail=0
