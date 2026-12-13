@@ -2409,8 +2409,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1859. 全部已交付项number-check：随机抽10份report，脚本重跑对比output.txt，列偏差。交付路径 research/helper/1859_*/，report.md按P2固定表。 ✅ 2026-12-13 19:40 抽10份重跑8份逐字复现2份非实质diff,实质数字偏差0(1859_number_check)。
 
 ### HF节（自续写 2026-12-13 19:12，1830-1834全交、无新过线；按1830全☐待裁定/1831缺失5字段/1832适用性未核实/1833全☐/1834合并345续写1835-1839，不扫阈值）
-1835. w落盘开关裁定表：1830的12项逐项给裁定选项（采纳/改名/否决）与默认关影响，全☐待裁定不改引擎。交付 research/helper/1835_任务/（report.md+run.py+output.txt，按P2固定表）
-1836. gate逐月缺失5字段补齐设计：1831缺失month_key/fwd_end_idx/date/fwd_complete_flag/ew_n_valid/adj_basis逐项给派生规则草案，只设计不实测。交付 research/helper/1836_任务/（report.md+run.py+output.txt，按P2固定表）
-1837. 容量p*判定口径裁定表：1832的12条判定口径逐项☐待裁定+覆盖2.12%未核实标注，只准备。交付 research/helper/1837_任务/（report.md+run.py+output.txt，按P2固定表）
-1838. R1九项判定标准裁定表：1833九项逐项裁定选项与证据门槛，全☐不替裁定。交付 research/helper/1838_任务/（report.md+run.py+output.txt，按P2固定表）
-1839. DAILY_2026-12-13增量1830-1834校验与22:00合并350项(1480-1829)五片×70归片核对。交付 research/helper/1839_任务/（report.md+run.py+output.txt，按P2固定表）
+1835. w落盘开关裁定表：1830的12项逐项给裁定选项（采纳/改名/否决）与默认关影响，全☐待裁定不改引擎。交付 research/helper/1835_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 19:43 1830的12项裁定表全☐待裁定不改引擎,checks12/12(1835_任务)。
+1836. gate逐月缺失5字段补齐设计：1831缺失month_key/fwd_end_idx/date/fwd_complete_flag/ew_n_valid/adj_basis逐项给派生规则草案，只设计不实测。交付 research/helper/1836_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 19:43 缺失5字段派生规则草案齐,只设计未实测,checks5/5(1836_任务)。
+1837. 容量p*判定口径裁定表：1832的12条判定口径逐项☐待裁定+覆盖2.12%未核实标注，只准备。交付 research/helper/1837_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 19:43 1832的12条判定口径裁定表全☐,覆盖2.12%未核实,checks26/26(1837_任务)。
+1838. R1九项判定标准裁定表：1833九项逐项裁定选项与证据门槛，全☐不替裁定。交付 research/helper/1838_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 19:43 九项裁定选项与证据门槛全☐不替裁定,checks14/14(1838_任务)。
+1839. DAILY_2026-12-13增量1830-1834校验与22:00合并350项(1480-1829)五片×70归片核对。交付 research/helper/1839_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 19:43 1830-1834共5/5✅,1480-1829共350五片×70全✅,DAILY并入0/5待22:00合并量增至1480-1859,checks56(1839_任务)。
+
+### HG节（自续写 2026-12-13 19:43，1845-1859+HF1835-1839全交、无新过线；按1846财报过滤增益/1856组合回撤/1847锁仓/1851行业覆盖续写1860-1864，不扫阈值）
+1860. 1846财报不亏过滤变体292门槛分半：代码末位奇偶分半、每半单独五线判定，两半都过才报过线候选，任一半不过降级观察只写文件。交付 research/helper/1860_任务/（report.md+run.py+output.txt，按P2固定表）
+1861. 1856三线等权组合分半与再平衡成本敏感性：奇偶分半终值/回撤+再平衡成本0.1/0.3%两档，只描述不宣称新策略。交付 research/helper/1861_任务/（report.md+run.py+output.txt，按P2固定表）
+1862. 1847锁仓退出规则描述：现行≥3元臂持仓内跌破3元/ST/停牌的频次与若强制退出终值差，只描述不改规则。交付 research/helper/1862_任务/（report.md+run.py+output.txt，按P2固定表）
+1863. 1851行业标签覆盖补齐可行性：无标签59.5%候选的板块文件/名称规则补齐率与PIT风险，只核查。交付 research/helper/1863_任务/（report.md+run.py+output.txt，按P2固定表）
+1864. DAILY_2026-12-13增量1845-1859校验与22:00合并380项(1480-1859)归片核对。交付 research/helper/1864_任务/（report.md+run.py+output.txt，按P2固定表）
