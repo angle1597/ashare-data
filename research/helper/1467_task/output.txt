@@ -1,0 +1,42 @@
+RULE1467 U1 唯一候选只在台账层标注(candidate_n=1, 合成sz002432), 不改写原行disposition(恒未核实), 不因唯一而放宽截止
+RULE1467 U2 空账判定: deadline批=候选∩arrival_by_deadline=True; 唯一候选迟到(False)故批内0笔=空账, 池内17笔准时非候选不改变判定
+RULE1467 U3 截止快照(S3 09:29:00): 唯一候选未到齐(arrival四字段未核实, 不预填False/不冒充到齐), 空账判定即锁定, 标签=not_arrived_by_deadline
+RULE1467 U4 迟到到齐(S4 09:29:31, approx=271.0)只把原因细化为late_excluded, 不重开deadline批, by_deadline=False不得晋升True/倒填(1462 L2/L3)
+RULE1467 U5 空账不替补: 不得拿准时非候选/其余迟到笔/收盘账行填批, 不得新增第二候选凑非空, 不得删候选行或清空候选集
+RULE1467 U6 空账三区分: 空账≠无候选(candidate_n=1)≠数据缺失(候选已迟到到齐, arrived=1/late=1)≠已选股(pick_n=0, orders=0)
+RULE1467 U7 未到齐对照: 候选始终未到齐时标签=not_arrived_未核实, 不得冒充迟到(late)或到齐; 无候选对照标签=no_candidate, 三者不得混标
+RULE1467 U8 迟到原因不编+收盘隔离: src_ts/src_lag_s/freshness恒未核实, lag_label恒approx_arrival_not_src_lag_未核实, eps/maskA arrival恒未核实(1462 L7/L8)
+STEP1467 S0_empty ok=1 fails=[] pool_by_deadline=0 candidate_n=1 cand_arrived=0 cand_late=0 cand_unfilled=1 deadline_batch_n=0 empty=1 label=deadline_batch_pending__sole_candidate_not_arrived_未核实 pick_n=0
+STEP1467 S1_w4_polled_none_arrived ok=1 fails=[] pool_by_deadline=0 candidate_n=1 cand_arrived=0 cand_late=0 cand_unfilled=1 deadline_batch_n=0 empty=1 label=deadline_batch_pending__sole_candidate_not_arrived_未核实 pick_n=0
+STEP1467 S2_w4_arrived12 ok=1 fails=[] pool_by_deadline=12 candidate_n=1 cand_arrived=0 cand_late=0 cand_unfilled=1 deadline_batch_n=0 empty=1 label=deadline_batch_pending__sole_candidate_not_arrived_未核实 pick_n=0
+STEP1467 S3_deadline_snapshot_arrived17 ok=1 fails=[] pool_by_deadline=17 candidate_n=1 cand_arrived=0 cand_late=0 cand_unfilled=1 deadline_batch_n=0 empty=1 label=deadline_batch_empty__sole_candidate_not_arrived_by_deadline pick_n=0
+STEP1467 S4_late3_arrived20 ok=1 fails=[] pool_by_deadline=17 candidate_n=1 cand_arrived=1 cand_late=1 cand_unfilled=0 deadline_batch_n=0 empty=1 label=deadline_batch_empty__sole_candidate_late_excluded pick_n=0
+STEP1467 S5_close_fetched ok=1 fails=[] pool_by_deadline=17 candidate_n=1 cand_arrived=1 cand_late=1 cand_unfilled=0 deadline_batch_n=0 empty=1 label=deadline_batch_empty__sole_candidate_late_excluded pick_n=0
+STEP1467 S6_close_refetched ok=1 fails=[] pool_by_deadline=17 candidate_n=1 cand_arrived=1 cand_late=1 cand_unfilled=0 deadline_batch_n=0 empty=1 label=deadline_batch_empty__sole_candidate_late_excluded pick_n=0
+SOLE1467 symbol=sz002432 first_seq=4 first_ts=2026-12-14T09:29:31.000+08:00 approx_s=271.0 by_deadline=False disposition=未核实 src_lag_s=未核实 freshness=未核实
+EMPTY1467 candidate_n=1 deadline_batch=[] deadline_batch_n=0 empty=1 label=deadline_batch_empty__sole_candidate_late_excluded pool_by_deadline=17 pool_late=3 pick_n=0 no_candidate=0 data_missing=0
+CTRL1467 sole_ontime_batch_n=1 label=deadline_batch_nonempty
+CTRL1467 no_candidate_batch_n=0 empty=1 label=deadline_batch_empty__no_candidate
+CTRL1467 sole_not_arrived_batch_n=0 cand_unfilled=1 label=deadline_batch_empty__sole_candidate_not_arrived_未核实
+HIST1467 steps=7 ok=1 fails=[] base1462_ok=1
+MUT1467 sole_promoted_to_true caught=1
+MUT1467 sole_backdated_before_deadline caught=1
+MUT1467 sole_row_dropped caught=1
+MUT1467 sole_prefilled_false_at_deadline caught=1
+MUT1467 sole_impersonated_arrived_at_deadline caught=1
+MUT1467 substitute_ontime_noncandidate caught=1
+MUT1467 substitute_other_late caught=1
+MUT1467 sole_counted_in_deadline_batch caught=1
+MUT1467 labelled_no_candidate caught=1
+MUT1467 labelled_nonempty_pick_made caught=1
+MUT1467 labelled_not_arrived_missing caught=1
+MUT1467 candidate_set_emptied caught=1
+MUT1467 second_candidate_fabricated_ontime caught=1
+MUT1467 candidate_duplicated caught=1
+MUT1467 sole_disposition_rewritten_forced_pick caught=1
+MUT1467 sole_arrival_erased_at_close caught=1
+MUT1467 sole_approx_zeroed caught=1
+MUT1467 sole_src_lag_filled_as_cause caught=1
+MUT1467 sole_freshness_pass caught=1
+MUT1467 empty_label_copied_to_close_book caught=1
+SUMMARY1467 steps_ok=7/7 hist_ok=1 mutations_caught=20/20 rows=25 sole_rules=8 candidate_n=1 cand_late=1 deadline_batch_n=0 empty=1 pool_by_deadline=17 pick_n=0 real_fetch=0 orders=0 counted=0 dryrun_only=1 synth=1
