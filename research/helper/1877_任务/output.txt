@@ -1,0 +1,922 @@
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446 window=2021-01-04..2026-11-30 ndays=1431
+DEF1847 62 frozen (1765/1844 verbatim): signal t-1 mask r20 pct>0.6 & amt20 pct<=0.2 & off60 pct<=0.2 within elig, EW gate above[t-1], shuffled-first (rng(k,t)) at t close, sealed luS -> pend substitute first non-sealed, Hd=10 close sell defer limit-down/suspension, flat cost at exit (1+r-cost). Arm price3: elig requires RAW>=3. Arm nofloor: elig requires RAW finite only (price floor dropped); percentile ranks recomputed within nofloor elig (universe expansion consequence). All other filters identical: main, ~ISST point-in-time, hist>=120, bad60==0, amt_raw>0.
+FUNNEL price3 elig_days_med=2865 mask_days_med=4 gate_days=817/1430 cand_days=736 cand_pool_total=5766
+DEF1872 existing perturbation arms only, no new params: force_any/force_low3/force_st/force_susp (1862 triggers), stop8/stop12 (1854: close breach ent<t<plan_ex, sell t+1 defer dnS/not-traded), earn_filter (1846: mask & ~loss, loss=PIT pubDate netProfit<0), pretend_sealed/skip_sealed (1844: buy shuffled-first even if luS / sealed-first no buy no pend). Baseline=62 price3. Resync: trades matched in order by identical (sym,ent,ex); divergence episode=maximal stretch of unmatched trades between matched trades; duration_trading_days = next matched ent - first unmatched ent (min of both arms); no later matched trade => censored, lower bound e0-first_unmatched_ent. Permanent resync = matched trade after last unmatched (suffix identical thereafter). Paths cash-independent: same at all costs, main trace 0.5%.
+EARN cands_days_base=736 cands_days_filter=687 pool_base=5766 pool_filter=3591
+CELL 62_baseline_flat0.0025 med=2.9899 p10=1.4304 p90=5.1810 min=0.6517 max=6.9778 below1=0.0667 ge2=0.7667 mdd_med=-0.4010 mdd_worst=-0.5651 seg21_23=1.5472 seg24_26=1.8977 yrs=2021=1.0029 2022=1.0882 2023=1.2926 2024=1.2603 2025=1.3702 2026=0.9836 wk_t0_med=2.079 wk_tEW_med=1.361 wk_tEW_p10=0.274 eqw_term=1.3631 nweeks=302
+FUNNELRUN baseline cost=0.0025 trades_med=98 trades_pooled=2940
+CELL 62_baseline_flat0.005 med=2.3442 p10=1.1194 p90=4.0664 min=0.5091 max=5.4812 below1=0.1000 ge2=0.5667 mdd_med=-0.4215 mdd_worst=-0.6058 seg21_23=1.3698 seg24_26=1.6807 yrs=2021=0.9682 2022=1.0379 2023=1.2426 2024=1.2143 2025=1.3006 2026=0.9520 wk_t0_med=1.795 wk_tEW_med=1.006 wk_tEW_p10=-0.120 eqw_term=1.3631 nweeks=302
+FUNNELRUN baseline cost=0.005 trades_med=98 trades_pooled=2940
+CELL 62_baseline_flat0.01 med=1.4380 p10=0.6843 p90=2.5003 min=0.3102 max=3.3760 below1=0.2333 ge2=0.2333 mdd_med=-0.4675 mdd_worst=-0.7252 seg21_23=1.0726 seg24_26=1.3170 yrs=2021=0.9023 2022=0.9438 2023=1.1479 2024=1.1269 2025=1.1716 2026=0.8915 wk_t0_med=1.157 wk_tEW_med=0.343 wk_tEW_p10=-0.961 eqw_term=1.3631 nweeks=302
+FUNNELRUN baseline cost=0.01 trades_med=98 trades_pooled=2940
+CELL 62_force_any_flat0.0025 med=2.6763 p10=1.2063 p90=4.7617 min=0.6517 max=5.5940 below1=0.0667 ge2=0.7000 mdd_med=-0.3951 mdd_worst=-0.5651 seg21_23=1.5472 seg24_26=1.6346 yrs=2021=1.0029 2022=1.0882 2023=1.2926 2024=1.2687 2025=1.2264 2026=0.9836 wk_t0_med=1.996 wk_tEW_med=1.144 wk_tEW_p10=-0.648 eqw_term=1.3631 nweeks=302
+FUNNELRUN force_any cost=0.0025 trades_med=98 trades_pooled=2953
+CELL 62_force_any_flat0.005 med=2.0955 p10=0.9437 p90=3.7367 min=0.5091 max=4.3810 below1=0.1333 ge2=0.5333 mdd_med=-0.4207 mdd_worst=-0.6058 seg21_23=1.3698 seg24_26=1.4454 yrs=2021=0.9682 2022=1.0379 2023=1.2426 2024=1.2224 2025=1.1641 2026=0.9520 wk_t0_med=1.675 wk_tEW_med=0.776 wk_tEW_p10=-1.042 eqw_term=1.3631 nweeks=302
+FUNNELRUN force_any cost=0.005 trades_med=98 trades_pooled=2953
+CELL 62_force_any_flat0.01 med=1.2823 p10=0.5764 p90=2.2969 min=0.3102 max=2.6822 below1=0.3000 ge2=0.2333 mdd_med=-0.4698 mdd_worst=-0.7252 seg21_23=1.0726 seg24_26=1.1276 yrs=2021=0.9023 2022=0.9438 2023=1.1479 2024=1.1346 2025=1.0483 2026=0.8915 wk_t0_med=0.990 wk_tEW_med=0.069 wk_tEW_p10=-1.729 eqw_term=1.3631 nweeks=302
+FUNNELRUN force_any cost=0.01 trades_med=98 trades_pooled=2953
+CELL 62_force_low3_flat0.0025 med=2.6763 p10=1.2063 p90=4.7617 min=0.6517 max=5.5940 below1=0.0667 ge2=0.7000 mdd_med=-0.3951 mdd_worst=-0.5651 seg21_23=1.5472 seg24_26=1.6346 yrs=2021=1.0029 2022=1.0882 2023=1.2926 2024=1.2687 2025=1.2264 2026=0.9836 wk_t0_med=1.996 wk_tEW_med=1.144 wk_tEW_p10=-0.648 eqw_term=1.3631 nweeks=302
+FUNNELRUN force_low3 cost=0.0025 trades_med=98 trades_pooled=2953
+CELL 62_force_low3_flat0.005 med=2.0955 p10=0.9437 p90=3.7367 min=0.5091 max=4.3810 below1=0.1333 ge2=0.5333 mdd_med=-0.4207 mdd_worst=-0.6058 seg21_23=1.3698 seg24_26=1.4454 yrs=2021=0.9682 2022=1.0379 2023=1.2426 2024=1.2224 2025=1.1641 2026=0.9520 wk_t0_med=1.675 wk_tEW_med=0.776 wk_tEW_p10=-1.042 eqw_term=1.3631 nweeks=302
+FUNNELRUN force_low3 cost=0.005 trades_med=98 trades_pooled=2953
+CELL 62_force_low3_flat0.01 med=1.2823 p10=0.5764 p90=2.2969 min=0.3102 max=2.6822 below1=0.3000 ge2=0.2333 mdd_med=-0.4698 mdd_worst=-0.7252 seg21_23=1.0726 seg24_26=1.1276 yrs=2021=0.9023 2022=0.9438 2023=1.1479 2024=1.1346 2025=1.0483 2026=0.8915 wk_t0_med=0.990 wk_tEW_med=0.069 wk_tEW_p10=-1.729 eqw_term=1.3631 nweeks=302
+FUNNELRUN force_low3 cost=0.01 trades_med=98 trades_pooled=2953
+CELL 62_force_st_flat0.0025 med=2.7232 p10=1.1982 p90=4.7246 min=0.6517 max=5.3718 below1=0.1000 ge2=0.7667 mdd_med=-0.3992 mdd_worst=-0.5651 seg21_23=1.5472 seg24_26=1.7172 yrs=2021=1.0029 2022=1.0882 2023=1.2926 2024=1.2603 2025=1.2768 2026=0.9836 wk_t0_med=2.027 wk_tEW_med=1.276 wk_tEW_p10=-0.662 eqw_term=1.3631 nweeks=302
+FUNNELRUN force_st cost=0.0025 trades_med=98 trades_pooled=2950
+CELL 62_force_st_flat0.005 med=2.1323 p10=0.9373 p90=3.7076 min=0.5091 max=4.2160 below1=0.1333 ge2=0.5333 mdd_med=-0.4215 mdd_worst=-0.6058 seg21_23=1.3698 seg24_26=1.5184 yrs=2021=0.9682 2022=1.0379 2023=1.2426 2024=1.2143 2025=1.2118 2026=0.9520 wk_t0_med=1.760 wk_tEW_med=0.939 wk_tEW_p10=-1.053 eqw_term=1.3631 nweeks=302
+FUNNELRUN force_st cost=0.005 trades_med=98 trades_pooled=2950
+CELL 62_force_st_flat0.01 med=1.3050 p10=0.5725 p90=2.2790 min=0.3102 max=2.5922 below1=0.2667 ge2=0.2333 mdd_med=-0.4675 mdd_worst=-0.7252 seg21_23=1.0726 seg24_26=1.1862 yrs=2021=0.9023 2022=0.9438 2023=1.1479 2024=1.1269 2025=1.0912 2026=0.8915 wk_t0_med=1.064 wk_tEW_med=0.175 wk_tEW_p10=-1.737 eqw_term=1.3631 nweeks=302
+FUNNELRUN force_st cost=0.01 trades_med=98 trades_pooled=2950
+CELL 62_force_susp_flat0.0025 med=2.6662 p10=1.2063 p90=4.7617 min=0.6517 max=5.4223 below1=0.0667 ge2=0.7000 mdd_med=-0.3951 mdd_worst=-0.5651 seg21_23=1.5472 seg24_26=1.6317 yrs=2021=1.0029 2022=1.0882 2023=1.2926 2024=1.2603 2025=1.2264 2026=0.9836 wk_t0_med=1.979 wk_tEW_med=1.112 wk_tEW_p10=-0.648 eqw_term=1.3631 nweeks=302
+FUNNELRUN force_susp cost=0.0025 trades_med=98 trades_pooled=2953
+CELL 62_force_susp_flat0.005 med=2.0849 p10=0.9437 p90=3.7367 min=0.5091 max=4.2462 below1=0.1333 ge2=0.5333 mdd_med=-0.4207 mdd_worst=-0.6058 seg21_23=1.3698 seg24_26=1.4428 yrs=2021=0.9682 2022=1.0379 2023=1.2426 2024=1.2143 2025=1.1641 2026=0.9520 wk_t0_med=1.654 wk_tEW_med=0.759 wk_tEW_p10=-1.042 eqw_term=1.3631 nweeks=302
+FUNNELRUN force_susp cost=0.005 trades_med=98 trades_pooled=2953
+CELL 62_force_susp_flat0.01 med=1.2725 p10=0.5764 p90=2.2969 min=0.3102 max=2.5991 below1=0.3000 ge2=0.2333 mdd_med=-0.4698 mdd_worst=-0.7252 seg21_23=1.0726 seg24_26=1.1271 yrs=2021=0.9023 2022=0.9438 2023=1.1479 2024=1.1269 2025=1.0483 2026=0.8915 wk_t0_med=0.964 wk_tEW_med=0.033 wk_tEW_p10=-1.729 eqw_term=1.3631 nweeks=302
+FUNNELRUN force_susp cost=0.01 trades_med=98 trades_pooled=2953
+CELL 62_stop8_flat0.0025 med=2.3667 p10=0.9753 p90=5.1547 min=0.4618 max=7.8938 below1=0.1333 ge2=0.6667 mdd_med=-0.3915 mdd_worst=-0.7097 seg21_23=1.4325 seg24_26=1.8440 yrs=2021=0.9652 2022=1.0734 2023=1.2926 2024=1.3169 2025=1.3459 2026=0.9289 wk_t0_med=1.971 wk_tEW_med=1.237 wk_tEW_p10=-0.478 eqw_term=1.3631 nweeks=302
+FUNNELRUN stop8 cost=0.0025 trades_med=100 trades_pooled=2992
+CELL 62_stop8_flat0.005 med=1.8504 p10=0.7571 p90=4.0258 min=0.3587 max=6.1704 below1=0.1667 ge2=0.4667 mdd_med=-0.4191 mdd_worst=-0.7504 seg21_23=1.2664 seg24_26=1.6304 yrs=2021=0.9294 2022=1.0236 2023=1.2426 2024=1.2690 2025=1.2746 2026=0.8990 wk_t0_med=1.707 wk_tEW_med=0.884 wk_tEW_p10=-0.880 eqw_term=1.3631 nweeks=302
+FUNNELRUN stop8 cost=0.005 trades_med=100 trades_pooled=2992
+CELL 62_stop8_flat0.01 med=1.1299 p10=0.4580 p90=2.4510 min=0.2160 max=3.7632 below1=0.4000 ge2=0.2667 mdd_med=-0.4828 mdd_worst=-0.8157 seg21_23=0.9889 seg24_26=1.2735 yrs=2021=0.8616 2022=0.9305 2023=1.1479 2024=1.1781 2025=1.1426 2026=0.8418 wk_t0_med=1.061 wk_tEW_med=0.165 wk_tEW_p10=-1.613 eqw_term=1.3631 nweeks=302
+FUNNELRUN stop8 cost=0.01 trades_med=100 trades_pooled=2992
+CELL 62_stop12_flat0.0025 med=2.7862 p10=1.2814 p90=4.9959 min=0.5819 max=6.9401 below1=0.0667 ge2=0.6667 mdd_med=-0.3965 mdd_worst=-0.5936 seg21_23=1.4995 seg24_26=1.7436 yrs=2021=1.0029 2022=1.0947 2023=1.2926 2024=1.2523 2025=1.2945 2026=0.9886 wk_t0_med=2.071 wk_tEW_med=1.355 wk_tEW_p10=0.089 eqw_term=1.3631 nweeks=302
+FUNNELRUN stop12 cost=0.0025 trades_med=98 trades_pooled=2943
+CELL 62_stop12_flat0.005 med=2.1844 p10=1.0025 p90=3.9207 min=0.4544 max=5.4508 below1=0.1000 ge2=0.6000 mdd_med=-0.4194 mdd_worst=-0.6475 seg21_23=1.3275 seg24_26=1.5438 yrs=2021=0.9682 2022=1.0441 2023=1.2426 2024=1.2066 2025=1.2289 2026=0.9569 wk_t0_med=1.798 wk_tEW_med=0.982 wk_tEW_p10=-0.310 eqw_term=1.3631 nweeks=302
+FUNNELRUN stop12 cost=0.005 trades_med=98 trades_pooled=2943
+CELL 62_stop12_flat0.01 med=1.3403 p10=0.6125 p90=2.4103 min=0.2766 max=3.3563 below1=0.3333 ge2=0.1667 mdd_med=-0.4785 mdd_worst=-0.7523 seg21_23=1.0394 seg24_26=1.2092 yrs=2021=0.9023 2022=0.9494 2023=1.1479 2024=1.1197 2025=1.1071 2026=0.8962 wk_t0_med=1.130 wk_tEW_med=0.254 wk_tEW_p10=-1.121 eqw_term=1.3631 nweeks=302
+FUNNELRUN stop12 cost=0.01 trades_med=98 trades_pooled=2943
+CELL 62_earn_filter_flat0.0025 med=3.6287 p10=2.2613 p90=7.6512 min=1.8792 max=30.7989 below1=0.0000 ge2=0.9333 mdd_med=-0.3063 mdd_worst=-0.4841 seg21_23=2.1098 seg24_26=1.8569 yrs=2021=1.1409 2022=1.3132 2023=1.3820 2024=1.1120 2025=1.4345 2026=1.0356 wk_t0_med=2.370 wk_tEW_med=1.640 wk_tEW_p10=0.916 eqw_term=1.3631 nweeks=302
+FUNNELRUN earn_filter cost=0.0025 trades_med=93 trades_pooled=2787
+CELL 62_earn_filter_flat0.005 med=2.8828 p10=1.7945 p90=6.0877 min=1.4905 max=24.5882 below1=0.0000 ge2=0.8667 mdd_med=-0.3232 mdd_worst=-0.5026 seg21_23=1.8835 seg24_26=1.6530 yrs=2021=1.1019 2022=1.2593 2023=1.3321 2024=1.0712 2025=1.3655 2026=1.0050 wk_t0_med=2.131 wk_tEW_med=1.243 wk_tEW_p10=0.484 eqw_term=1.3631 nweeks=302
+FUNNELRUN earn_filter cost=0.005 trades_med=93 trades_pooled=2787
+CELL 62_earn_filter_flat0.01 med=1.8163 p10=1.1282 p90=3.8474 min=0.9361 max=15.6456 below1=0.0667 ge2=0.4333 mdd_med=-0.3691 mdd_worst=-0.5434 seg21_23=1.4998 seg24_26=1.3086 yrs=2021=1.0275 2022=1.1576 2023=1.2371 2024=0.9938 2025=1.2368 2026=0.9462 wk_t0_med=1.432 wk_tEW_med=0.558 wk_tEW_p10=-0.407 eqw_term=1.3631 nweeks=302
+FUNNELRUN earn_filter cost=0.01 trades_med=93 trades_pooled=2787
+CELL 62_pretend_sealed_flat0.0025 med=2.2956 p10=1.3384 p90=4.6674 min=0.6092 max=6.1163 below1=0.0667 ge2=0.6667 mdd_med=-0.4176 mdd_worst=-0.6384 seg21_23=1.4089 seg24_26=1.8357 yrs=2021=1.0029 2022=1.0189 2023=1.2926 2024=1.2179 2025=1.3702 2026=0.9786 wk_t0_med=1.945 wk_tEW_med=1.129 wk_tEW_p10=0.208 eqw_term=1.3631 nweeks=302
+FUNNELRUN pretend_sealed cost=0.0025 trades_med=98 trades_pooled=2940
+CELL 62_pretend_sealed_flat0.005 med=1.7985 p10=1.0472 p90=3.6624 min=0.4758 max=4.8032 below1=0.1000 ge2=0.4333 mdd_med=-0.4407 mdd_worst=-0.6689 seg21_23=1.2470 seg24_26=1.6257 yrs=2021=0.9682 2022=0.9716 2023=1.2426 2024=1.1734 2025=1.3006 2026=0.9471 wk_t0_med=1.598 wk_tEW_med=0.801 wk_tEW_p10=-0.235 eqw_term=1.3631 nweeks=302
+FUNNELRUN pretend_sealed cost=0.005 trades_med=98 trades_pooled=2940
+CELL 62_pretend_sealed_flat0.01 med=1.1019 p10=0.6399 p90=2.2509 min=0.2897 max=2.9569 below1=0.3333 ge2=0.1667 mdd_med=-0.4913 mdd_worst=-0.7528 seg21_23=0.9760 seg24_26=1.2738 yrs=2021=0.9023 2022=0.8832 2023=1.1479 2024=1.0890 2025=1.1716 2026=0.8869 wk_t0_med=0.957 wk_tEW_med=-0.038 wk_tEW_p10=-1.079 eqw_term=1.3631 nweeks=302
+FUNNELRUN pretend_sealed cost=0.01 trades_med=98 trades_pooled=2940
+CELL 62_skip_sealed_flat0.0025 med=2.9899 p10=1.4180 p90=5.1765 min=0.6011 max=6.6926 below1=0.0667 ge2=0.7667 mdd_med=-0.4042 mdd_worst=-0.5651 seg21_23=1.5472 seg24_26=1.8357 yrs=2021=1.0029 2022=1.0884 2023=1.2926 2024=1.2603 2025=1.3702 2026=0.9836 wk_t0_med=2.079 wk_tEW_med=1.361 wk_tEW_p10=0.265 eqw_term=1.3631 nweeks=302
+FUNNELRUN skip_sealed cost=0.0025 trades_med=98 trades_pooled=2940
+CELL 62_skip_sealed_flat0.005 med=2.3446 p10=1.1097 p90=4.0629 min=0.4695 max=5.2558 below1=0.1000 ge2=0.5667 mdd_med=-0.4244 mdd_worst=-0.6095 seg21_23=1.3698 seg24_26=1.6257 yrs=2021=0.9682 2022=1.0381 2023=1.2426 2024=1.2143 2025=1.3006 2026=0.9520 wk_t0_med=1.803 wk_tEW_med=1.020 wk_tEW_p10=-0.129 eqw_term=1.3631 nweeks=302
+FUNNELRUN skip_sealed cost=0.005 trades_med=98 trades_pooled=2940
+CELL 62_skip_sealed_flat0.01 med=1.4389 p10=0.6783 p90=2.4983 min=0.2859 max=3.2355 below1=0.2667 ge2=0.2333 mdd_med=-0.4678 mdd_worst=-0.7467 seg21_23=1.0726 seg24_26=1.2738 yrs=2021=0.9023 2022=0.9440 2023=1.1479 2024=1.1269 2025=1.1716 2026=0.8915 wk_t0_med=1.166 wk_tEW_med=0.308 wk_tEW_p10=-0.961 eqw_term=1.3631 nweeks=302
+FUNNELRUN skip_sealed cost=0.01 trades_med=98 trades_pooled=2940
+ANCHOR baseline cost=0.0025 med=2.9899 must=2.9899 match=True
+ANCHOR baseline cost=0.005 med=2.3442 must=2.3442 match=True
+ANCHOR baseline cost=0.01 med=1.4380 must=1.438 match=True
+ANCHOR force_any cost=0.0025 med=2.6763 must=2.6763 match=True
+ANCHOR force_any cost=0.005 med=2.0955 must=2.0955 match=True
+ANCHOR force_any cost=0.01 med=1.2823 must=1.2823 match=True
+ANCHOR stop8 cost=0.005 med=1.8504 must=1.8504 match=True
+ANCHOR stop12 cost=0.005 med=2.1844 must=2.1844 match=True
+ANCHOR earn_filter cost=0.005 med=2.8828 must=2.8828 match=True
+ANCHOR pretend_sealed cost=0.005 med=1.7985 must=1.7985 match=True
+COSTINVARIANT trade paths identical across 0.25/0.5/1% all 10 arms: True
+SEED arm=force_any seed=0 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=1.6742 fin_pert=1.6742 ratio=1.0000
+SEED arm=force_any seed=1 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=4.2160 fin_pert=4.2160 ratio=1.0000
+SEED arm=force_any seed=2 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=2.1243 fin_pert=2.1243 ratio=1.0000
+SEED arm=force_any seed=3 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=5.2558 fin_pert=3.4726 ratio=0.6607
+SEED arm=force_any seed=4 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=4.0497 fin_pert=4.0497 ratio=1.0000
+SEED arm=force_any seed=5 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=2.3498 fin_pert=2.3498 ratio=1.0000
+SEED arm=force_any seed=6 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=2.4955 fin_pert=2.4955 ratio=1.0000
+SEED arm=force_any seed=7 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=1.3556 fin_pert=1.1453 ratio=0.8449
+SEED arm=force_any seed=8 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=3.7019 fin_pert=3.7019 ratio=1.0000
+SEED arm=force_any seed=9 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=2.4340 fin_pert=1.4365 ratio=0.5902
+SEED arm=force_any seed=10 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=1.8675 fin_pert=1.8675 ratio=1.0000
+SEED arm=force_any seed=11 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=3.2854 fin_pert=3.2854 ratio=1.0000
+SEED arm=force_any seed=12 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=1.9794 fin_pert=1.9794 ratio=1.0000
+SEED arm=force_any seed=13 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=1.8493 fin_pert=1.6522 ratio=0.8934
+SEED arm=force_any seed=14 nbase=98 npert=99 matched=83 n_episodes=2 first_div=2024-04-02 first_resync=2024-04-30 first_dur_td=18 perm_resync=2025-12-09 fin_base=5.4812 fin_pert=4.3810 ratio=0.7993
+SEED arm=force_any seed=15 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=0.5091 fin_pert=0.5091 ratio=1.0000
+SEED arm=force_any seed=16 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=1.2129 fin_pert=1.2129 ratio=1.0000
+SEED arm=force_any seed=17 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=1.1377 fin_pert=1.0956 ratio=0.9631
+SEED arm=force_any seed=18 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=0.5391 fin_pert=0.5391 ratio=1.0000
+SEED arm=force_any seed=19 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=1.5666 fin_pert=0.8431 ratio=0.5382
+SEED arm=force_any seed=20 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=0.9548 fin_pert=0.9548 ratio=1.0000
+SEED arm=force_any seed=21 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=3.0869 fin_pert=2.1759 ratio=0.7049
+SEED arm=force_any seed=22 nbase=98 npert=98 matched=97 n_episodes=1 first_div=2024-04-02 first_resync=2024-04-30 first_dur_td=18 perm_resync=2024-04-30 fin_base=1.7011 fin_pert=1.7071 ratio=1.0035
+SEED arm=force_any seed=23 nbase=98 npert=99 matched=83 n_episodes=2 first_div=2024-04-02 first_resync=2024-04-30 first_dur_td=18 perm_resync=2025-12-09 fin_base=2.3506 fin_pert=2.1699 ratio=0.9231
+SEED arm=force_any seed=24 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=2.6037 fin_pert=2.1945 ratio=0.8428
+SEED arm=force_any seed=25 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=3.0369 fin_pert=2.6001 ratio=0.8562
+SEED arm=force_any seed=26 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=3.5985 fin_pert=3.5985 ratio=1.0000
+SEED arm=force_any seed=27 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=3.2258 fin_pert=2.0666 ratio=0.6406
+SEED arm=force_any seed=28 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=2.3386 fin_pert=2.3386 ratio=1.0000
+SEED arm=force_any seed=29 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=1.7552 fin_pert=1.1499 ratio=0.6551
+ARM arm=force_any seeds_diverged=14/30 episodes_pooled=16 censored_episodes=0 dur_td[n=16 med=154.0 p10=18.0 p90=154.0 min=18 max=154 mean=128.5] first_ep_dur_td[n=14 med=154.0 p10=18.0 p90=154.0 min=18 max=154 mean=124.9] share_dur_le10=0.0000 le30=0.1875 le60=0.1875 le120=0.1875 le250=1.0000 med_ratio=1.0000 med_diff=-0.2487
+SEED arm=force_low3 seed=0 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=1.6742 fin_pert=1.6742 ratio=1.0000
+SEED arm=force_low3 seed=1 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=4.2160 fin_pert=4.2160 ratio=1.0000
+SEED arm=force_low3 seed=2 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=2.1243 fin_pert=2.1243 ratio=1.0000
+SEED arm=force_low3 seed=3 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=5.2558 fin_pert=3.4726 ratio=0.6607
+SEED arm=force_low3 seed=4 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=4.0497 fin_pert=4.0497 ratio=1.0000
+SEED arm=force_low3 seed=5 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=2.3498 fin_pert=2.3498 ratio=1.0000
+SEED arm=force_low3 seed=6 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=2.4955 fin_pert=2.4955 ratio=1.0000
+SEED arm=force_low3 seed=7 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=1.3556 fin_pert=1.1453 ratio=0.8449
+SEED arm=force_low3 seed=8 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=3.7019 fin_pert=3.7019 ratio=1.0000
+SEED arm=force_low3 seed=9 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=2.4340 fin_pert=1.4365 ratio=0.5902
+SEED arm=force_low3 seed=10 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=1.8675 fin_pert=1.8675 ratio=1.0000
+SEED arm=force_low3 seed=11 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=3.2854 fin_pert=3.2854 ratio=1.0000
+SEED arm=force_low3 seed=12 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=1.9794 fin_pert=1.9794 ratio=1.0000
+SEED arm=force_low3 seed=13 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=1.8493 fin_pert=1.6522 ratio=0.8934
+SEED arm=force_low3 seed=14 nbase=98 npert=99 matched=83 n_episodes=2 first_div=2024-04-02 first_resync=2024-04-30 first_dur_td=18 perm_resync=2025-12-09 fin_base=5.4812 fin_pert=4.3810 ratio=0.7993
+SEED arm=force_low3 seed=15 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=0.5091 fin_pert=0.5091 ratio=1.0000
+SEED arm=force_low3 seed=16 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=1.2129 fin_pert=1.2129 ratio=1.0000
+SEED arm=force_low3 seed=17 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=1.1377 fin_pert=1.0956 ratio=0.9631
+SEED arm=force_low3 seed=18 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=0.5391 fin_pert=0.5391 ratio=1.0000
+SEED arm=force_low3 seed=19 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=1.5666 fin_pert=0.8431 ratio=0.5382
+SEED arm=force_low3 seed=20 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=0.9548 fin_pert=0.9548 ratio=1.0000
+SEED arm=force_low3 seed=21 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=3.0869 fin_pert=2.1759 ratio=0.7049
+SEED arm=force_low3 seed=22 nbase=98 npert=98 matched=97 n_episodes=1 first_div=2024-04-02 first_resync=2024-04-30 first_dur_td=18 perm_resync=2024-04-30 fin_base=1.7011 fin_pert=1.7071 ratio=1.0035
+SEED arm=force_low3 seed=23 nbase=98 npert=99 matched=83 n_episodes=2 first_div=2024-04-02 first_resync=2024-04-30 first_dur_td=18 perm_resync=2025-12-09 fin_base=2.3506 fin_pert=2.1699 ratio=0.9231
+SEED arm=force_low3 seed=24 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=2.6037 fin_pert=2.1945 ratio=0.8428
+SEED arm=force_low3 seed=25 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=3.0369 fin_pert=2.6001 ratio=0.8562
+SEED arm=force_low3 seed=26 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=3.5985 fin_pert=3.5985 ratio=1.0000
+SEED arm=force_low3 seed=27 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=3.2258 fin_pert=2.0666 ratio=0.6406
+SEED arm=force_low3 seed=28 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=2.3386 fin_pert=2.3386 ratio=1.0000
+SEED arm=force_low3 seed=29 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=1.7552 fin_pert=1.1499 ratio=0.6551
+ARM arm=force_low3 seeds_diverged=14/30 episodes_pooled=16 censored_episodes=0 dur_td[n=16 med=154.0 p10=18.0 p90=154.0 min=18 max=154 mean=128.5] first_ep_dur_td[n=14 med=154.0 p10=18.0 p90=154.0 min=18 max=154 mean=124.9] share_dur_le10=0.0000 le30=0.1875 le60=0.1875 le120=0.1875 le250=1.0000 med_ratio=1.0000 med_diff=-0.2487
+SEED arm=force_st seed=0 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=1.6742 fin_pert=1.6742 ratio=1.0000
+SEED arm=force_st seed=1 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=4.2160 fin_pert=4.2160 ratio=1.0000
+SEED arm=force_st seed=2 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=2.1243 fin_pert=2.1243 ratio=1.0000
+SEED arm=force_st seed=3 nbase=98 npert=98 matched=94 n_episodes=1 first_div=2025-04-23 first_resync=2025-06-25 first_dur_td=41 perm_resync=2025-06-25 fin_base=5.2558 fin_pert=3.3838 ratio=0.6438
+SEED arm=force_st seed=4 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=4.0497 fin_pert=4.0497 ratio=1.0000
+SEED arm=force_st seed=5 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=2.3498 fin_pert=2.3498 ratio=1.0000
+SEED arm=force_st seed=6 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=2.4955 fin_pert=2.4955 ratio=1.0000
+SEED arm=force_st seed=7 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=1.3556 fin_pert=1.7057 ratio=1.2583
+SEED arm=force_st seed=8 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=3.7019 fin_pert=3.7019 ratio=1.0000
+SEED arm=force_st seed=9 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=2.4340 fin_pert=2.1404 ratio=0.8794
+SEED arm=force_st seed=10 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=1.8675 fin_pert=1.8675 ratio=1.0000
+SEED arm=force_st seed=11 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=3.2854 fin_pert=3.2854 ratio=1.0000
+SEED arm=force_st seed=12 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=1.9794 fin_pert=1.9794 ratio=1.0000
+SEED arm=force_st seed=13 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=1.8493 fin_pert=1.5909 ratio=0.8603
+SEED arm=force_st seed=14 nbase=98 npert=98 matched=94 n_episodes=1 first_div=2025-04-23 first_resync=2025-06-25 first_dur_td=41 perm_resync=2025-06-25 fin_base=5.4812 fin_pert=3.7585 ratio=0.6857
+SEED arm=force_st seed=15 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=0.5091 fin_pert=0.5091 ratio=1.0000
+SEED arm=force_st seed=16 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=1.2129 fin_pert=1.2129 ratio=1.0000
+SEED arm=force_st seed=17 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=1.1377 fin_pert=1.1800 ratio=1.0372
+SEED arm=force_st seed=18 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=0.5391 fin_pert=0.5391 ratio=1.0000
+SEED arm=force_st seed=19 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=1.5666 fin_pert=0.7798 ratio=0.4978
+SEED arm=force_st seed=20 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=0.9548 fin_pert=0.9548 ratio=1.0000
+SEED arm=force_st seed=21 nbase=98 npert=98 matched=94 n_episodes=1 first_div=2025-04-23 first_resync=2025-06-25 first_dur_td=41 perm_resync=2025-06-25 fin_base=3.0869 fin_pert=2.6313 ratio=0.8524
+SEED arm=force_st seed=22 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=1.7011 fin_pert=1.7011 ratio=1.0000
+SEED arm=force_st seed=23 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=2.3506 fin_pert=2.4971 ratio=1.0624
+SEED arm=force_st seed=24 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=2.6037 fin_pert=1.8478 ratio=0.7097
+SEED arm=force_st seed=25 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=3.0369 fin_pert=2.9371 ratio=0.9671
+SEED arm=force_st seed=26 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=3.5985 fin_pert=3.5985 ratio=1.0000
+SEED arm=force_st seed=27 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=3.2258 fin_pert=2.2522 ratio=0.6982
+SEED arm=force_st seed=28 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=2.3386 fin_pert=2.3386 ratio=1.0000
+SEED arm=force_st seed=29 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=1.7552 fin_pert=1.0997 ratio=0.6266
+ARM arm=force_st seeds_diverged=13/30 episodes_pooled=13 censored_episodes=0 dur_td[n=13 med=154.0 p10=41.0 p90=154.0 min=41 max=154 mean=127.9] first_ep_dur_td[n=13 med=154.0 p10=41.0 p90=154.0 min=41 max=154 mean=127.9] share_dur_le10=0.0000 le30=0.0000 le60=0.2308 le120=0.2308 le250=1.0000 med_ratio=1.0000 med_diff=-0.2118
+SEED arm=force_susp seed=0 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=1.6742 fin_pert=1.6742 ratio=1.0000
+SEED arm=force_susp seed=1 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=4.2160 fin_pert=4.2160 ratio=1.0000
+SEED arm=force_susp seed=2 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=2.1243 fin_pert=2.1243 ratio=1.0000
+SEED arm=force_susp seed=3 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=5.2558 fin_pert=3.4726 ratio=0.6607
+SEED arm=force_susp seed=4 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=4.0497 fin_pert=4.0497 ratio=1.0000
+SEED arm=force_susp seed=5 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=2.3498 fin_pert=2.3498 ratio=1.0000
+SEED arm=force_susp seed=6 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=2.4955 fin_pert=2.4955 ratio=1.0000
+SEED arm=force_susp seed=7 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=1.3556 fin_pert=1.1453 ratio=0.8449
+SEED arm=force_susp seed=8 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=3.7019 fin_pert=3.7019 ratio=1.0000
+SEED arm=force_susp seed=9 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=2.4340 fin_pert=1.4365 ratio=0.5902
+SEED arm=force_susp seed=10 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=1.8675 fin_pert=1.8675 ratio=1.0000
+SEED arm=force_susp seed=11 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=3.2854 fin_pert=3.2854 ratio=1.0000
+SEED arm=force_susp seed=12 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=1.9794 fin_pert=1.9794 ratio=1.0000
+SEED arm=force_susp seed=13 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=1.8493 fin_pert=1.6522 ratio=0.8934
+SEED arm=force_susp seed=14 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=5.4812 fin_pert=4.2462 ratio=0.7747
+SEED arm=force_susp seed=15 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=0.5091 fin_pert=0.5091 ratio=1.0000
+SEED arm=force_susp seed=16 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=1.2129 fin_pert=1.2129 ratio=1.0000
+SEED arm=force_susp seed=17 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=1.1377 fin_pert=1.0956 ratio=0.9631
+SEED arm=force_susp seed=18 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=0.5391 fin_pert=0.5391 ratio=1.0000
+SEED arm=force_susp seed=19 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=1.5666 fin_pert=0.8431 ratio=0.5382
+SEED arm=force_susp seed=20 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=0.9548 fin_pert=0.9548 ratio=1.0000
+SEED arm=force_susp seed=21 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=3.0869 fin_pert=2.1759 ratio=0.7049
+SEED arm=force_susp seed=22 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=1.7011 fin_pert=1.7011 ratio=1.0000
+SEED arm=force_susp seed=23 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=2.3506 fin_pert=2.1031 ratio=0.8947
+SEED arm=force_susp seed=24 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=2.6037 fin_pert=2.1945 ratio=0.8428
+SEED arm=force_susp seed=25 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=3.0369 fin_pert=2.6001 ratio=0.8562
+SEED arm=force_susp seed=26 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=3.5985 fin_pert=3.5985 ratio=1.0000
+SEED arm=force_susp seed=27 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=3.2258 fin_pert=2.0666 ratio=0.6406
+SEED arm=force_susp seed=28 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=2.3386 fin_pert=2.3386 ratio=1.0000
+SEED arm=force_susp seed=29 nbase=98 npert=99 matched=84 n_episodes=1 first_div=2025-04-23 first_resync=2025-12-09 first_dur_td=154 perm_resync=2025-12-09 fin_base=1.7552 fin_pert=1.1499 ratio=0.6551
+ARM arm=force_susp seeds_diverged=13/30 episodes_pooled=13 censored_episodes=0 dur_td[n=13 med=154.0 p10=154.0 p90=154.0 min=154 max=154 mean=154.0] first_ep_dur_td[n=13 med=154.0 p10=154.0 p90=154.0 min=154 max=154 mean=154.0] share_dur_le10=0.0000 le30=0.0000 le60=0.0000 le120=0.0000 le250=1.0000 med_ratio=1.0000 med_diff=-0.2593
+SEED arm=stop8 seed=0 nbase=98 npert=100 matched=86 n_episodes=5 first_div=2022-03-07 first_resync=2022-03-31 first_dur_td=18 perm_resync=2026-04-09 fin_base=1.6742 fin_pert=1.5597 ratio=0.9316
+SEED arm=stop8 seed=1 nbase=98 npert=100 matched=77 n_episodes=9 first_div=2021-08-25 first_resync=2021-11-12 first_dur_td=50 perm_resync=never fin_base=4.2160 fin_pert=3.9333 ratio=0.9329
+SEED arm=stop8 seed=2 nbase=98 npert=100 matched=84 n_episodes=6 first_div=2021-07-23 first_resync=2021-11-12 first_dur_td=73 perm_resync=2026-04-09 fin_base=2.1243 fin_pert=1.8145 ratio=0.8541
+SEED arm=stop8 seed=3 nbase=98 npert=100 matched=79 n_episodes=8 first_div=2021-07-23 first_resync=2021-11-12 first_dur_td=73 perm_resync=never fin_base=5.2558 fin_pert=6.1704 ratio=1.1740
+SEED arm=stop8 seed=4 nbase=98 npert=100 matched=82 n_episodes=7 first_div=2021-08-25 first_resync=2021-11-12 first_dur_td=50 perm_resync=never fin_base=4.0497 fin_pert=6.0524 ratio=1.4945
+SEED arm=stop8 seed=5 nbase=98 npert=100 matched=84 n_episodes=7 first_div=2021-08-25 first_resync=2021-11-12 first_dur_td=50 perm_resync=2026-04-09 fin_base=2.3498 fin_pert=1.7501 ratio=0.7448
+SEED arm=stop8 seed=6 nbase=98 npert=100 matched=74 n_episodes=9 first_div=2021-07-23 first_resync=2021-11-12 first_dur_td=73 perm_resync=never fin_base=2.4955 fin_pert=1.5771 ratio=0.6320
+SEED arm=stop8 seed=7 nbase=98 npert=100 matched=82 n_episodes=9 first_div=2021-08-25 first_resync=2021-11-12 first_dur_td=50 perm_resync=2026-04-09 fin_base=1.3556 fin_pert=1.0584 ratio=0.7807
+SEED arm=stop8 seed=8 nbase=98 npert=99 matched=89 n_episodes=7 first_div=2021-08-25 first_resync=2021-11-12 first_dur_td=50 perm_resync=2026-04-09 fin_base=3.7019 fin_pert=3.6526 ratio=0.9867
+SEED arm=stop8 seed=9 nbase=98 npert=99 matched=83 n_episodes=6 first_div=2021-07-23 first_resync=2021-11-12 first_dur_td=73 perm_resync=2026-04-09 fin_base=2.4340 fin_pert=1.8085 ratio=0.7430
+SEED arm=stop8 seed=10 nbase=98 npert=98 matched=90 n_episodes=4 first_div=2022-03-07 first_resync=2022-05-16 first_dur_td=45 perm_resync=2026-04-09 fin_base=1.8675 fin_pert=1.8863 ratio=1.0101
+SEED arm=stop8 seed=11 nbase=98 npert=100 matched=76 n_episodes=7 first_div=2021-07-23 first_resync=2021-11-12 first_dur_td=73 perm_resync=2026-04-09 fin_base=3.2854 fin_pert=2.9030 ratio=0.8836
+SEED arm=stop8 seed=12 nbase=98 npert=100 matched=86 n_episodes=5 first_div=2021-08-25 first_resync=2021-11-12 first_dur_td=50 perm_resync=2026-04-09 fin_base=1.9794 fin_pert=2.0914 ratio=1.0566
+SEED arm=stop8 seed=13 nbase=98 npert=100 matched=81 n_episodes=10 first_div=2021-08-25 first_resync=2021-11-12 first_dur_td=50 perm_resync=never fin_base=1.8493 fin_pert=1.5054 ratio=0.8141
+SEED arm=stop8 seed=14 nbase=98 npert=100 matched=82 n_episodes=8 first_div=2021-07-23 first_resync=2021-11-12 first_dur_td=73 perm_resync=2026-08-04 fin_base=5.4812 fin_pert=4.0052 ratio=0.7307
+SEED arm=stop8 seed=15 nbase=98 npert=100 matched=77 n_episodes=10 first_div=2021-08-25 first_resync=2021-11-12 first_dur_td=50 perm_resync=never fin_base=0.5091 fin_pert=0.3587 ratio=0.7045
+SEED arm=stop8 seed=16 nbase=98 npert=99 matched=80 n_episodes=7 first_div=2022-03-07 first_resync=2022-05-16 first_dur_td=45 perm_resync=2026-04-09 fin_base=1.2129 fin_pert=0.7548 ratio=0.6223
+SEED arm=stop8 seed=17 nbase=98 npert=99 matched=77 n_episodes=8 first_div=2021-07-23 first_resync=2021-11-12 first_dur_td=73 perm_resync=2026-04-09 fin_base=1.1377 fin_pert=0.9865 ratio=0.8671
+SEED arm=stop8 seed=18 nbase=98 npert=98 matched=83 n_episodes=6 first_div=2022-03-07 first_resync=2022-05-16 first_dur_td=45 perm_resync=2026-04-09 fin_base=0.5391 fin_pert=0.4681 ratio=0.8684
+SEED arm=stop8 seed=19 nbase=98 npert=101 matched=72 n_episodes=9 first_div=2021-07-23 first_resync=2021-11-12 first_dur_td=73 perm_resync=2026-04-09 fin_base=1.5666 fin_pert=1.0084 ratio=0.6437
+SEED arm=stop8 seed=20 nbase=98 npert=101 matched=79 n_episodes=10 first_div=2021-08-25 first_resync=2021-11-12 first_dur_td=50 perm_resync=2026-08-04 fin_base=0.9548 fin_pert=0.7574 ratio=0.7932
+SEED arm=stop8 seed=21 nbase=98 npert=100 matched=75 n_episodes=9 first_div=2021-07-23 first_resync=2021-11-12 first_dur_td=73 perm_resync=never fin_base=3.0869 fin_pert=3.3753 ratio=1.0934
+SEED arm=stop8 seed=22 nbase=98 npert=99 matched=84 n_episodes=6 first_div=2022-03-07 first_resync=2022-03-31 first_dur_td=18 perm_resync=2026-04-09 fin_base=1.7011 fin_pert=1.3186 ratio=0.7751
+SEED arm=stop8 seed=23 nbase=98 npert=100 matched=86 n_episodes=6 first_div=2021-07-23 first_resync=2021-11-12 first_dur_td=73 perm_resync=2026-04-09 fin_base=2.3506 fin_pert=2.2737 ratio=0.9673
+SEED arm=stop8 seed=24 nbase=98 npert=100 matched=75 n_episodes=7 first_div=2021-07-23 first_resync=2021-11-12 first_dur_td=73 perm_resync=2026-04-09 fin_base=2.6037 fin_pert=4.2112 ratio=1.6174
+SEED arm=stop8 seed=25 nbase=98 npert=100 matched=83 n_episodes=7 first_div=2022-03-07 first_resync=2022-03-31 first_dur_td=18 perm_resync=2026-04-09 fin_base=3.0369 fin_pert=2.4158 ratio=0.7955
+SEED arm=stop8 seed=26 nbase=98 npert=99 matched=88 n_episodes=6 first_div=2021-08-25 first_resync=2021-11-12 first_dur_td=50 perm_resync=2026-08-04 fin_base=3.5985 fin_pert=3.3608 ratio=0.9339
+SEED arm=stop8 seed=27 nbase=98 npert=101 matched=77 n_episodes=9 first_div=2021-07-23 first_resync=2021-11-12 first_dur_td=73 perm_resync=2026-04-09 fin_base=3.2258 fin_pert=2.1220 ratio=0.6578
+SEED arm=stop8 seed=28 nbase=98 npert=100 matched=83 n_episodes=6 first_div=2021-07-23 first_resync=2021-11-12 first_dur_td=73 perm_resync=2026-04-09 fin_base=2.3386 fin_pert=2.5124 ratio=1.0743
+SEED arm=stop8 seed=29 nbase=98 npert=99 matched=87 n_episodes=7 first_div=2021-07-23 first_resync=2021-11-12 first_dur_td=73 perm_resync=never fin_base=1.7552 fin_pert=1.2719 ratio=0.7247
+ARM arm=stop8 seeds_diverged=30/30 episodes_pooled=220 censored_episodes=8 dur_td[n=212 med=38.0 p10=18.0 p90=73.0 min=11 max=93 mean=38.4] first_ep_dur_td[n=30 med=50.0 p10=42.3 p90=73.0 min=18 max=73 mean=57.0] share_dur_le10=0.0000 le30=0.4670 le60=0.8491 le120=1.0000 le250=1.0000 med_ratio=0.8606 med_diff=-0.4938
+SEED arm=stop12 seed=0 nbase=98 npert=98 matched=96 n_episodes=2 first_div=2025-03-27 first_resync=2025-04-23 first_dur_td=18 perm_resync=2026-04-09 fin_base=1.6742 fin_pert=1.3740 ratio=0.8207
+SEED arm=stop12 seed=1 nbase=98 npert=98 matched=95 n_episodes=3 first_div=2024-04-02 first_resync=2024-04-30 first_dur_td=18 perm_resync=never fin_base=4.2160 fin_pert=4.1076 ratio=0.9743
+SEED arm=stop12 seed=2 nbase=98 npert=98 matched=96 n_episodes=2 first_div=2024-04-02 first_resync=2024-04-30 first_dur_td=18 perm_resync=2026-04-09 fin_base=2.1243 fin_pert=2.1382 ratio=1.0065
+SEED arm=stop12 seed=3 nbase=98 npert=98 matched=95 n_episodes=3 first_div=2024-04-02 first_resync=2024-04-30 first_dur_td=18 perm_resync=never fin_base=5.2558 fin_pert=5.4508 ratio=1.0371
+SEED arm=stop12 seed=4 nbase=98 npert=98 matched=94 n_episodes=4 first_div=2024-04-02 first_resync=2024-04-30 first_dur_td=18 perm_resync=never fin_base=4.0497 fin_pert=3.8999 ratio=0.9630
+SEED arm=stop12 seed=5 nbase=98 npert=99 matched=93 n_episodes=4 first_div=2021-08-25 first_resync=2021-11-12 first_dur_td=50 perm_resync=2025-04-23 fin_base=2.3498 fin_pert=2.4172 ratio=1.0287
+SEED arm=stop12 seed=6 nbase=98 npert=98 matched=94 n_episodes=4 first_div=2024-04-02 first_resync=2024-04-30 first_dur_td=18 perm_resync=never fin_base=2.4955 fin_pert=2.1941 ratio=0.8792
+SEED arm=stop12 seed=7 nbase=98 npert=99 matched=93 n_episodes=4 first_div=2021-08-25 first_resync=2021-11-12 first_dur_td=50 perm_resync=2025-04-23 fin_base=1.3556 fin_pert=1.2717 ratio=0.9381
+SEED arm=stop12 seed=8 nbase=98 npert=98 matched=94 n_episodes=4 first_div=2022-03-31 first_resync=2022-05-16 first_dur_td=27 perm_resync=2026-04-09 fin_base=3.7019 fin_pert=3.0920 ratio=0.8352
+SEED arm=stop12 seed=9 nbase=98 npert=98 matched=95 n_episodes=3 first_div=2022-12-14 first_resync=2023-01-05 first_dur_td=15 perm_resync=2026-04-09 fin_base=2.4340 fin_pert=2.1748 ratio=0.8935
+SEED arm=stop12 seed=10 nbase=98 npert=98 matched=96 n_episodes=2 first_div=2022-03-31 first_resync=2022-05-16 first_dur_td=27 perm_resync=2024-04-30 fin_base=1.8675 fin_pert=1.8854 ratio=1.0096
+SEED arm=stop12 seed=11 nbase=98 npert=98 matched=96 n_episodes=2 first_div=2024-04-02 first_resync=2024-04-30 first_dur_td=18 perm_resync=2025-04-23 fin_base=3.2854 fin_pert=2.6777 ratio=0.8150
+SEED arm=stop12 seed=12 nbase=98 npert=98 matched=96 n_episodes=2 first_div=2024-04-02 first_resync=2024-04-30 first_dur_td=18 perm_resync=2026-04-09 fin_base=1.9794 fin_pert=2.0059 ratio=1.0134
+SEED arm=stop12 seed=13 nbase=98 npert=98 matched=95 n_episodes=3 first_div=2024-04-02 first_resync=2024-04-30 first_dur_td=18 perm_resync=never fin_base=1.8493 fin_pert=1.7640 ratio=0.9539
+SEED arm=stop12 seed=14 nbase=98 npert=98 matched=94 n_episodes=4 first_div=2022-03-31 first_resync=2022-05-16 first_dur_td=27 perm_resync=2026-04-09 fin_base=5.4812 fin_pert=5.2468 ratio=0.9572
+SEED arm=stop12 seed=15 nbase=98 npert=98 matched=94 n_episodes=4 first_div=2022-12-14 first_resync=2023-01-05 first_dur_td=15 perm_resync=never fin_base=0.5091 fin_pert=0.4603 ratio=0.9041
+SEED arm=stop12 seed=16 nbase=98 npert=98 matched=95 n_episodes=3 first_div=2022-03-31 first_resync=2022-05-16 first_dur_td=27 perm_resync=2025-04-23 fin_base=1.2129 fin_pert=1.1440 ratio=0.9431
+SEED arm=stop12 seed=17 nbase=98 npert=98 matched=93 n_episodes=5 first_div=2022-03-31 first_resync=2022-05-16 first_dur_td=27 perm_resync=2025-04-23 fin_base=1.1377 fin_pert=1.0171 ratio=0.8941
+SEED arm=stop12 seed=18 nbase=98 npert=98 matched=95 n_episodes=3 first_div=2022-03-31 first_resync=2022-05-16 first_dur_td=27 perm_resync=2025-04-23 fin_base=0.5391 fin_pert=0.4544 ratio=0.8430
+SEED arm=stop12 seed=19 nbase=98 npert=98 matched=96 n_episodes=2 first_div=2024-05-17 first_resync=2024-08-01 first_dur_td=53 perm_resync=2025-04-23 fin_base=1.5666 fin_pert=1.4998 ratio=0.9574
+SEED arm=stop12 seed=20 nbase=98 npert=98 matched=96 n_episodes=2 first_div=2024-04-02 first_resync=2024-04-30 first_dur_td=18 perm_resync=2025-04-23 fin_base=0.9548 fin_pert=0.8710 ratio=0.9122
+SEED arm=stop12 seed=21 nbase=98 npert=98 matched=94 n_episodes=4 first_div=2024-04-02 first_resync=2024-04-30 first_dur_td=18 perm_resync=never fin_base=3.0869 fin_pert=2.6997 ratio=0.8746
+SEED arm=stop12 seed=22 nbase=98 npert=98 matched=95 n_episodes=3 first_div=2024-04-02 first_resync=2024-04-30 first_dur_td=18 perm_resync=2026-04-09 fin_base=1.7011 fin_pert=1.5313 ratio=0.9002
+SEED arm=stop12 seed=23 nbase=98 npert=98 matched=97 n_episodes=1 first_div=2024-04-02 first_resync=2024-04-30 first_dur_td=18 perm_resync=2024-04-30 fin_base=2.3506 fin_pert=2.4252 ratio=1.0318
+SEED arm=stop12 seed=24 nbase=98 npert=98 matched=96 n_episodes=2 first_div=2024-04-02 first_resync=2024-04-30 first_dur_td=18 perm_resync=2025-04-23 fin_base=2.6037 fin_pert=2.5643 ratio=0.9849
+SEED arm=stop12 seed=25 nbase=98 npert=98 matched=96 n_episodes=2 first_div=2024-04-03 first_resync=2024-04-30 first_dur_td=17 perm_resync=2025-04-23 fin_base=3.0369 fin_pert=2.9277 ratio=0.9640
+SEED arm=stop12 seed=26 nbase=98 npert=98 matched=97 n_episodes=1 first_div=2024-04-02 first_resync=2024-04-30 first_dur_td=18 perm_resync=2024-04-30 fin_base=3.5985 fin_pert=3.4377 ratio=0.9553
+SEED arm=stop12 seed=27 nbase=98 npert=98 matched=97 n_episodes=1 first_div=2025-03-27 first_resync=2025-04-23 first_dur_td=18 perm_resync=2025-04-23 fin_base=3.2258 fin_pert=2.9150 ratio=0.9037
+SEED arm=stop12 seed=28 nbase=98 npert=99 matched=96 n_episodes=1 first_div=2021-08-25 first_resync=2021-11-12 first_dur_td=50 perm_resync=2021-11-12 fin_base=2.3386 fin_pert=2.3473 ratio=1.0037
+SEED arm=stop12 seed=29 nbase=98 npert=98 matched=93 n_episodes=5 first_div=2022-12-14 first_resync=2023-01-05 first_dur_td=15 perm_resync=never fin_base=1.7552 fin_pert=1.4882 ratio=0.8479
+ARM arm=stop12 seeds_diverged=30/30 episodes_pooled=85 censored_episodes=8 dur_td[n=77 med=18.0 p10=18.0 p90=27.0 min=15 max=53 mean=21.4] first_ep_dur_td[n=30 med=18.0 p10=16.8 p90=50.0 min=15 max=53 mean=23.8] share_dur_le10=0.0000 le30=0.9221 le60=1.0000 le120=1.0000 le250=1.0000 med_ratio=0.9485 med_diff=-0.1598
+SEED arm=earn_filter seed=0 nbase=98 npert=93 matched=38 n_episodes=22 first_div=2021-04-15 first_resync=2021-05-12 first_dur_td=16 perm_resync=2026-09-22 fin_base=1.6742 fin_pert=3.2904 ratio=1.9654
+SEED arm=earn_filter seed=1 nbase=98 npert=93 matched=39 n_episodes=23 first_div=2021-05-27 first_resync=2021-07-09 first_dur_td=30 perm_resync=2026-09-22 fin_base=4.2160 fin_pert=2.2029 ratio=0.5225
+SEED arm=earn_filter seed=2 nbase=98 npert=93 matched=40 n_episodes=23 first_div=2021-04-15 first_resync=2021-05-12 first_dur_td=16 perm_resync=never fin_base=2.1243 fin_pert=2.5867 ratio=1.2176
+SEED arm=earn_filter seed=3 nbase=98 npert=93 matched=39 n_episodes=25 first_div=2021-03-31 first_resync=2021-05-12 first_dur_td=26 perm_resync=never fin_base=5.2558 fin_pert=6.3131 ratio=1.2012
+SEED arm=earn_filter seed=4 nbase=98 npert=93 matched=41 n_episodes=23 first_div=2021-03-31 first_resync=2021-04-15 first_dur_td=10 perm_resync=never fin_base=4.0497 fin_pert=24.5882 ratio=6.0715
+SEED arm=earn_filter seed=5 nbase=98 npert=93 matched=37 n_episodes=21 first_div=2021-05-27 first_resync=2021-07-09 first_dur_td=30 perm_resync=never fin_base=2.3498 fin_pert=1.4987 ratio=0.6378
+SEED arm=earn_filter seed=6 nbase=98 npert=93 matched=41 n_episodes=24 first_div=2021-06-25 first_resync=2021-07-09 first_dur_td=10 perm_resync=never fin_base=2.4955 fin_pert=2.5512 ratio=1.0224
+SEED arm=earn_filter seed=7 nbase=98 npert=93 matched=41 n_episodes=23 first_div=2021-04-15 first_resync=2021-05-12 first_dur_td=16 perm_resync=2026-09-22 fin_base=1.3556 fin_pert=3.9603 ratio=2.9214
+SEED arm=earn_filter seed=8 nbase=98 npert=93 matched=39 n_episodes=21 first_div=2021-03-31 first_resync=2021-05-12 first_dur_td=26 perm_resync=never fin_base=3.7019 fin_pert=3.3543 ratio=0.9061
+SEED arm=earn_filter seed=9 nbase=98 npert=93 matched=37 n_episodes=21 first_div=2021-04-15 first_resync=2021-05-12 first_dur_td=16 perm_resync=never fin_base=2.4340 fin_pert=6.0627 ratio=2.4909
+SEED arm=earn_filter seed=10 nbase=98 npert=93 matched=37 n_episodes=21 first_div=2021-04-15 first_resync=2021-05-12 first_dur_td=16 perm_resync=never fin_base=1.8675 fin_pert=3.6230 ratio=1.9400
+SEED arm=earn_filter seed=11 nbase=98 npert=93 matched=37 n_episodes=21 first_div=2021-03-31 first_resync=2021-05-12 first_dur_td=26 perm_resync=never fin_base=3.2854 fin_pert=2.8634 ratio=0.8715
+SEED arm=earn_filter seed=12 nbase=98 npert=93 matched=39 n_episodes=24 first_div=2021-04-15 first_resync=2021-05-12 first_dur_td=16 perm_resync=2026-09-22 fin_base=1.9794 fin_pert=2.8325 ratio=1.4310
+SEED arm=earn_filter seed=13 nbase=98 npert=92 matched=41 n_episodes=24 first_div=2021-03-31 first_resync=2021-05-12 first_dur_td=26 perm_resync=never fin_base=1.8493 fin_pert=3.4466 ratio=1.8638
+SEED arm=earn_filter seed=14 nbase=98 npert=93 matched=37 n_episodes=23 first_div=2021-04-15 first_resync=2021-05-12 first_dur_td=16 perm_resync=never fin_base=5.4812 fin_pert=2.5969 ratio=0.4738
+SEED arm=earn_filter seed=15 nbase=98 npert=93 matched=38 n_episodes=20 first_div=2021-04-15 first_resync=2021-05-12 first_dur_td=16 perm_resync=2026-09-22 fin_base=0.5091 fin_pert=1.8080 ratio=3.5509
+SEED arm=earn_filter seed=16 nbase=98 npert=93 matched=39 n_episodes=26 first_div=2021-03-31 first_resync=2021-05-12 first_dur_td=26 perm_resync=never fin_base=1.2129 fin_pert=2.4260 ratio=2.0002
+SEED arm=earn_filter seed=17 nbase=98 npert=93 matched=38 n_episodes=24 first_div=2021-03-31 first_resync=2021-05-12 first_dur_td=26 perm_resync=never fin_base=1.1377 fin_pert=5.1689 ratio=4.5434
+SEED arm=earn_filter seed=18 nbase=98 npert=93 matched=42 n_episodes=21 first_div=2021-05-27 first_resync=2021-07-09 first_dur_td=30 perm_resync=never fin_base=0.5391 fin_pert=3.1021 ratio=5.7544
+SEED arm=earn_filter seed=19 nbase=98 npert=93 matched=36 n_episodes=23 first_div=2021-03-31 first_resync=2021-05-12 first_dur_td=26 perm_resync=never fin_base=1.5666 fin_pert=2.7086 ratio=1.7290
+SEED arm=earn_filter seed=20 nbase=98 npert=93 matched=39 n_episodes=25 first_div=2021-03-31 first_resync=2021-05-12 first_dur_td=26 perm_resync=never fin_base=0.9548 fin_pert=3.5995 ratio=3.7698
+SEED arm=earn_filter seed=21 nbase=98 npert=92 matched=43 n_episodes=24 first_div=2021-03-31 first_resync=2021-05-12 first_dur_td=26 perm_resync=2026-09-22 fin_base=3.0869 fin_pert=2.5884 ratio=0.8385
+SEED arm=earn_filter seed=22 nbase=98 npert=93 matched=39 n_episodes=23 first_div=2021-04-15 first_resync=2021-05-12 first_dur_td=16 perm_resync=never fin_base=1.7011 fin_pert=2.5400 ratio=1.4931
+SEED arm=earn_filter seed=23 nbase=98 npert=93 matched=38 n_episodes=22 first_div=2021-04-15 first_resync=2021-05-12 first_dur_td=16 perm_resync=never fin_base=2.3506 fin_pert=2.3936 ratio=1.0183
+SEED arm=earn_filter seed=24 nbase=98 npert=93 matched=35 n_episodes=22 first_div=2021-03-31 first_resync=2021-04-15 first_dur_td=10 perm_resync=2026-09-22 fin_base=2.6037 fin_pert=3.9885 ratio=1.5319
+SEED arm=earn_filter seed=25 nbase=98 npert=93 matched=39 n_episodes=22 first_div=2021-04-15 first_resync=2021-05-12 first_dur_td=16 perm_resync=never fin_base=3.0369 fin_pert=1.4905 ratio=0.4908
+SEED arm=earn_filter seed=26 nbase=98 npert=93 matched=37 n_episodes=21 first_div=2021-03-31 first_resync=2021-04-15 first_dur_td=10 perm_resync=2026-09-22 fin_base=3.5985 fin_pert=3.6960 ratio=1.0271
+SEED arm=earn_filter seed=27 nbase=98 npert=92 matched=42 n_episodes=21 first_div=2021-06-10 first_resync=2021-07-09 first_dur_td=20 perm_resync=never fin_base=3.2258 fin_pert=8.0756 ratio=2.5034
+SEED arm=earn_filter seed=28 nbase=98 npert=93 matched=35 n_episodes=21 first_div=2021-04-15 first_resync=2021-05-12 first_dur_td=16 perm_resync=never fin_base=2.3386 fin_pert=2.9022 ratio=1.2410
+SEED arm=earn_filter seed=29 nbase=98 npert=93 matched=38 n_episodes=22 first_div=2021-03-31 first_resync=2021-05-12 first_dur_td=26 perm_resync=never fin_base=1.7552 fin_pert=1.6738 ratio=0.9537
+ARM arm=earn_filter seeds_diverged=30/30 episodes_pooled=676 censored_episodes=22 dur_td[n=654 med=30.0 p10=10.0 p90=75.0 min=10 max=150 mean=34.6] first_ep_dur_td[n=30 med=16.0 p10=10.0 p90=26.4 min=10 max=30 mean=20.1] share_dur_le10=0.1682 le30=0.5352 le60=0.8624 le120=0.9939 le250=1.0000 med_ratio=1.4620 med_diff=+0.5386
+SEED arm=pretend_sealed seed=0 nbase=98 npert=98 matched=92 n_episodes=1 first_div=2022-06-28 first_resync=2022-10-18 first_dur_td=74 perm_resync=2022-10-18 fin_base=1.6742 fin_pert=1.4796 ratio=0.8838
+SEED arm=pretend_sealed seed=1 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=4.2160 fin_pert=4.2160 ratio=1.0000
+SEED arm=pretend_sealed seed=2 nbase=98 npert=98 matched=97 n_episodes=1 first_div=2022-08-23 first_resync=2022-09-07 first_dur_td=11 perm_resync=2022-09-07 fin_base=2.1243 fin_pert=1.9104 ratio=0.8993
+SEED arm=pretend_sealed seed=3 nbase=98 npert=98 matched=89 n_episodes=1 first_div=2022-05-16 first_resync=2022-10-18 first_dur_td=104 perm_resync=2022-10-18 fin_base=5.2558 fin_pert=4.0514 ratio=0.7708
+SEED arm=pretend_sealed seed=4 nbase=98 npert=98 matched=92 n_episodes=1 first_div=2022-06-28 first_resync=2022-10-18 first_dur_td=74 perm_resync=2022-10-18 fin_base=4.0497 fin_pert=1.6867 ratio=0.4165
+SEED arm=pretend_sealed seed=5 nbase=98 npert=98 matched=88 n_episodes=2 first_div=2022-06-28 first_resync=2022-10-18 first_dur_td=74 perm_resync=2023-01-05 fin_base=2.3498 fin_pert=1.1912 ratio=0.5069
+SEED arm=pretend_sealed seed=6 nbase=98 npert=98 matched=97 n_episodes=1 first_div=2022-08-23 first_resync=2022-09-07 first_dur_td=11 perm_resync=2022-09-07 fin_base=2.4955 fin_pert=2.2442 ratio=0.8993
+SEED arm=pretend_sealed seed=7 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=1.3556 fin_pert=1.3556 ratio=1.0000
+SEED arm=pretend_sealed seed=8 nbase=98 npert=98 matched=92 n_episodes=1 first_div=2022-06-28 first_resync=2022-10-18 first_dur_td=74 perm_resync=2022-10-18 fin_base=3.7019 fin_pert=3.6192 ratio=0.9777
+SEED arm=pretend_sealed seed=9 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=2.4340 fin_pert=2.4340 ratio=1.0000
+SEED arm=pretend_sealed seed=10 nbase=98 npert=98 matched=92 n_episodes=1 first_div=2022-06-28 first_resync=2022-10-18 first_dur_td=74 perm_resync=2022-10-18 fin_base=1.8675 fin_pert=1.7486 ratio=0.9363
+SEED arm=pretend_sealed seed=11 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=3.2854 fin_pert=3.2854 ratio=1.0000
+SEED arm=pretend_sealed seed=12 nbase=98 npert=98 matched=97 n_episodes=1 first_div=2022-08-23 first_resync=2022-09-07 first_dur_td=11 perm_resync=2022-09-07 fin_base=1.9794 fin_pert=1.6935 ratio=0.8556
+SEED arm=pretend_sealed seed=13 nbase=98 npert=98 matched=92 n_episodes=1 first_div=2022-06-28 first_resync=2022-10-18 first_dur_td=74 perm_resync=2022-10-18 fin_base=1.8493 fin_pert=1.8484 ratio=0.9995
+SEED arm=pretend_sealed seed=14 nbase=98 npert=98 matched=90 n_episodes=1 first_div=2022-05-30 first_resync=2022-10-18 first_dur_td=94 perm_resync=2022-10-18 fin_base=5.4812 fin_pert=2.9573 ratio=0.5395
+SEED arm=pretend_sealed seed=15 nbase=98 npert=98 matched=92 n_episodes=1 first_div=2022-06-28 first_resync=2022-10-18 first_dur_td=74 perm_resync=2022-10-18 fin_base=0.5091 fin_pert=0.4758 ratio=0.9345
+SEED arm=pretend_sealed seed=16 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=1.2129 fin_pert=1.2129 ratio=1.0000
+SEED arm=pretend_sealed seed=17 nbase=98 npert=98 matched=92 n_episodes=1 first_div=2022-06-28 first_resync=2022-10-18 first_dur_td=74 perm_resync=2022-10-18 fin_base=1.1377 fin_pert=1.0575 ratio=0.9295
+SEED arm=pretend_sealed seed=18 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=0.5391 fin_pert=0.5391 ratio=1.0000
+SEED arm=pretend_sealed seed=19 nbase=98 npert=98 matched=94 n_episodes=1 first_div=2022-11-02 first_resync=2023-01-05 first_dur_td=45 perm_resync=2023-01-05 fin_base=1.5666 fin_pert=1.7285 ratio=1.1034
+SEED arm=pretend_sealed seed=20 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=0.9548 fin_pert=0.9548 ratio=1.0000
+SEED arm=pretend_sealed seed=21 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=3.0869 fin_pert=3.0869 ratio=1.0000
+SEED arm=pretend_sealed seed=22 nbase=98 npert=98 matched=97 n_episodes=1 first_div=2022-08-23 first_resync=2022-09-07 first_dur_td=11 perm_resync=2022-09-07 fin_base=1.7011 fin_pert=1.4555 ratio=0.8556
+SEED arm=pretend_sealed seed=23 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=2.3506 fin_pert=2.3506 ratio=1.0000
+SEED arm=pretend_sealed seed=24 nbase=98 npert=98 matched=96 n_episodes=1 first_div=2026-08-18 first_resync=2026-09-22 first_dur_td=25 perm_resync=2026-09-22 fin_base=2.6037 fin_pert=2.2934 ratio=0.8808
+SEED arm=pretend_sealed seed=25 nbase=98 npert=98 matched=91 n_episodes=2 first_div=2022-06-28 first_resync=2022-10-18 first_dur_td=74 perm_resync=2024-04-30 fin_base=3.0369 fin_pert=1.7049 ratio=0.5614
+SEED arm=pretend_sealed seed=26 nbase=98 npert=98 matched=90 n_episodes=1 first_div=2022-05-30 first_resync=2022-10-18 first_dur_td=94 perm_resync=2022-10-18 fin_base=3.5985 fin_pert=4.8032 ratio=1.3348
+SEED arm=pretend_sealed seed=27 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=3.2258 fin_pert=3.2258 ratio=1.0000
+SEED arm=pretend_sealed seed=28 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=2.3386 fin_pert=2.3386 ratio=1.0000
+SEED arm=pretend_sealed seed=29 nbase=98 npert=98 matched=88 n_episodes=2 first_div=2022-05-16 first_resync=2022-10-18 first_dur_td=104 perm_resync=2024-04-30 fin_base=1.7552 fin_pert=1.0889 ratio=0.6204
+ARM arm=pretend_sealed seeds_diverged=19/30 episodes_pooled=22 censored_episodes=0 dur_td[n=22 med=74.0 p10=11.0 p90=94.0 min=11 max=104 mean=57.1] first_ep_dur_td[n=19 med=74.0 p10=11.0 p90=96.0 min=11 max=104 mean=61.9] share_dur_le10=0.0000 le30=0.3182 le60=0.4091 le120=1.0000 le250=1.0000 med_ratio=0.9570 med_diff=-0.5457
+SEED arm=skip_sealed seed=0 nbase=98 npert=98 matched=97 n_episodes=1 first_div=2022-06-29 first_resync=2022-07-14 first_dur_td=11 perm_resync=2022-07-14 fin_base=1.6742 fin_pert=1.8155 ratio=1.0844
+SEED arm=skip_sealed seed=1 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=4.2160 fin_pert=4.2160 ratio=1.0000
+SEED arm=skip_sealed seed=2 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=2.1243 fin_pert=2.1243 ratio=1.0000
+SEED arm=skip_sealed seed=3 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=5.2558 fin_pert=5.2558 ratio=1.0000
+SEED arm=skip_sealed seed=4 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=4.0497 fin_pert=4.0497 ratio=1.0000
+SEED arm=skip_sealed seed=5 nbase=98 npert=98 matched=96 n_episodes=2 first_div=2022-06-29 first_resync=2022-07-14 first_dur_td=11 perm_resync=2022-11-17 fin_base=2.3498 fin_pert=2.3529 ratio=1.0013
+SEED arm=skip_sealed seed=6 nbase=98 npert=98 matched=97 n_episodes=1 first_div=2022-08-24 first_resync=2022-09-07 first_dur_td=10 perm_resync=2022-09-07 fin_base=2.4955 fin_pert=2.8386 ratio=1.1375
+SEED arm=skip_sealed seed=7 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=1.3556 fin_pert=1.3556 ratio=1.0000
+SEED arm=skip_sealed seed=8 nbase=98 npert=98 matched=97 n_episodes=1 first_div=2022-06-29 first_resync=2022-07-14 first_dur_td=11 perm_resync=2022-07-14 fin_base=3.7019 fin_pert=3.4719 ratio=0.9379
+SEED arm=skip_sealed seed=9 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=2.4340 fin_pert=2.4340 ratio=1.0000
+SEED arm=skip_sealed seed=10 nbase=98 npert=98 matched=97 n_episodes=1 first_div=2022-06-29 first_resync=2022-07-14 first_dur_td=11 perm_resync=2022-07-14 fin_base=1.8675 fin_pert=1.9003 ratio=1.0176
+SEED arm=skip_sealed seed=11 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=3.2854 fin_pert=3.2854 ratio=1.0000
+SEED arm=skip_sealed seed=12 nbase=98 npert=98 matched=97 n_episodes=1 first_div=2022-08-24 first_resync=2022-09-07 first_dur_td=10 perm_resync=2022-09-07 fin_base=1.9794 fin_pert=1.8832 ratio=0.9514
+SEED arm=skip_sealed seed=13 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=1.8493 fin_pert=1.8493 ratio=1.0000
+SEED arm=skip_sealed seed=14 nbase=98 npert=98 matched=97 n_episodes=1 first_div=2022-05-31 first_resync=2022-06-15 first_dur_td=10 perm_resync=2022-06-15 fin_base=5.4812 fin_pert=4.1812 ratio=0.7628
+SEED arm=skip_sealed seed=15 nbase=98 npert=98 matched=97 n_episodes=1 first_div=2022-06-29 first_resync=2022-07-14 first_dur_td=11 perm_resync=2022-07-14 fin_base=0.5091 fin_pert=0.4695 ratio=0.9221
+SEED arm=skip_sealed seed=16 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=1.2129 fin_pert=1.2129 ratio=1.0000
+SEED arm=skip_sealed seed=17 nbase=98 npert=98 matched=97 n_episodes=1 first_div=2022-06-29 first_resync=2022-07-14 first_dur_td=11 perm_resync=2022-07-14 fin_base=1.1377 fin_pert=1.1269 ratio=0.9905
+SEED arm=skip_sealed seed=18 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=0.5391 fin_pert=0.5391 ratio=1.0000
+SEED arm=skip_sealed seed=19 nbase=98 npert=98 matched=97 n_episodes=1 first_div=2022-11-03 first_resync=2022-11-17 first_dur_td=10 perm_resync=2022-11-17 fin_base=1.5666 fin_pert=1.5069 ratio=0.9619
+SEED arm=skip_sealed seed=20 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=0.9548 fin_pert=0.9548 ratio=1.0000
+SEED arm=skip_sealed seed=21 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=3.0869 fin_pert=3.0869 ratio=1.0000
+SEED arm=skip_sealed seed=22 nbase=98 npert=98 matched=97 n_episodes=1 first_div=2022-08-24 first_resync=2022-09-07 first_dur_td=10 perm_resync=2022-09-07 fin_base=1.7011 fin_pert=1.6501 ratio=0.9700
+SEED arm=skip_sealed seed=23 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=2.3506 fin_pert=2.3506 ratio=1.0000
+SEED arm=skip_sealed seed=24 nbase=98 npert=98 matched=97 n_episodes=1 first_div=2026-08-19 first_resync=2026-09-02 first_dur_td=10 perm_resync=2026-09-02 fin_base=2.6037 fin_pert=2.4324 ratio=0.9342
+SEED arm=skip_sealed seed=25 nbase=98 npert=98 matched=96 n_episodes=2 first_div=2022-06-29 first_resync=2022-07-14 first_dur_td=11 perm_resync=2024-04-30 fin_base=3.0369 fin_pert=2.9151 ratio=0.9599
+SEED arm=skip_sealed seed=26 nbase=98 npert=98 matched=97 n_episodes=1 first_div=2022-05-31 first_resync=2022-06-15 first_dur_td=10 perm_resync=2022-06-15 fin_base=3.5985 fin_pert=3.7490 ratio=1.0418
+SEED arm=skip_sealed seed=27 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=3.2258 fin_pert=3.2258 ratio=1.0000
+SEED arm=skip_sealed seed=28 nbase=98 npert=98 matched=98 n_episodes=0 first_div=none first_resync=na first_dur_td=na perm_resync=na fin_base=2.3386 fin_pert=2.3386 ratio=1.0000
+SEED arm=skip_sealed seed=29 nbase=98 npert=98 matched=96 n_episodes=2 first_div=2022-05-17 first_resync=2022-05-31 first_dur_td=10 perm_resync=2024-04-30 fin_base=1.7552 fin_pert=1.5813 ratio=0.9010
+ARM arm=skip_sealed seeds_diverged=15/30 episodes_pooled=18 censored_episodes=0 dur_td[n=18 med=10.5 p10=10.0 p90=12.8 min=10 max=17 mean=11.2] first_ep_dur_td[n=15 med=10.0 p10=10.0 p90=11.0 min=10 max=11 mean=10.5] share_dur_le10=0.5000 le30=1.0000 le60=1.0000 le120=1.0000 le250=1.0000 med_ratio=1.0000 med_diff=+0.0004
+POOLED all9arms episodes=1079 censored=38 dur_td n=1041 med=29.0 p10=10.0 p25=18.0 p75=48.0 p90=90.0 min=10 max=154 mean=40.0 cal_days med=42 p90=133 max=230 le10=0.1143 le30=0.5293 le60=0.8232 le120=0.9491 le250=1.0000 gt250=0.0000
+HIST all9arms 0-10:119 11-30:432 31-60:306 61-120:131 121-250:53 251-inf:0
+POOLED oneoff_force_stop episodes=363 censored=16 dur_td n=347 med=29.0 p10=18.0 p25=18.0 p75=53.5 p90=154.0 min=11 max=154 mean=50.6 cal_days med=46 p90=230 max=230 le10=0.0000 le30=0.5072 le60=0.7666 le120=0.8588 le250=1.0000 gt250=0.0000
+HIST oneoff_force_stop 0-10:0 11-30:176 31-60:90 61-120:32 121-250:49 251-inf:0
+POOLED persistent_filter_sealed episodes=716 censored=22 dur_td n=694 med=29.0 p10=10.0 p25=12.0 p75=45.0 p90=75.0 min=10 max=150 mean=34.7 cal_days med=42 p90=112 max=220 le10=0.1715 le30=0.5403 le60=0.8516 le120=0.9942 le250=1.0000 gt250=0.0000
+HIST persistent_filter_sealed 0-10:119 11-30:256 31-60:216 61-120:99 121-250:4 251-inf:0
+TRIALS arms=9 perturbations x30 seeds, costs 3 (paths identical), new_param_search=0, episodes pooled non-independent
+NOTE resync requires identical (sym,ent,ex); same-day same-stock re-entry with different exit counts unmatched; duration from first unmatched entry, not perturbation trigger day (force/stop trigger precedes first unmatched entry by construction in most cases); earn_filter/pretend/skip are persistent rule changes so resync is temporary and re-divergence follows; force/stop are state-contingent one-off exits but can recur on later trades.
+DEF1877 per divergence episode (1872 definition unchanged): div_t = pert first-unmatched exit if same (sym,ent) as base first-unmatched (force/stop truncation), else min(first unmatched ents). rem_base = base_first.ex - div_t (truncation remainder for force/stop; full remaining holding at divergence entry for persistent arms). redeploy = first pert unmatched trade not identical (sym,ent) to base first (the ticket bought after early exit, or the alternative ticket itself for persistent arms); redeploy_hold=its ex-ent, redeploy_lag=its ent-(pert_first.ex if truncation else div_t), redeploy_phase=its ent-base_first.ex. exit_gap_first=base_first.ex-pert_first.ex (identical to rem_base for truncation episodes by construction), ent_gap_first=pert_first.ent-base_first.ent. Censored episodes (no resync anchor) excluded from duration correlations/group medians, counted only. Bins fixed descriptive, no threshold scan, no pass claim.
+ANCHOR1877 episodes=1079 censored=38 dur_n=1041 dur_med=29.0 (1872: 1079/38/1041/29.0)
+STRATUM all9 episodes=1079 censored=38 dur_n=1041
+CORR all9 var=rem_base n=1041 rho=-0.079 pearson=-0.143 x_med=10.0 x_p10=2.0 x_p90=10.0 x_eq10=0.6407 x_nuniq=9
+CORR all9 var=rem_pert n=1035 rho=-0.146 pearson=-0.155 x_med=10.0 x_p10=0.0 x_p90=12.0 x_eq10=0.5179 x_nuniq=9
+CORR all9 var=age_pert_at_div n=1041 rho=+0.103 pearson=+0.148 x_med=0.0 x_p10=0.0 x_p90=8.0 x_eq10=0.0000 x_nuniq=8
+CORR all9 var=base_first_hold n=1041 rho=na pearson=na x_med=10.0
+CORR all9 var=pert_first_hold n=1035 rho=-0.230 pearson=-0.305 x_med=10.0 x_p10=6.0 x_p90=10.0 x_eq10=0.6647 x_nuniq=8
+CORR all9 var=exit_gap_first n=1035 rho=+0.216 pearson=+0.125 x_med=0.0 x_p10=-2.0 x_p90=4.0 x_eq10=0.0000 x_nuniq=15
+CORR all9 var=ent_gap_first n=1035 rho=-0.065 pearson=-0.018 x_med=0.0 x_p10=0.0 x_p90=2.0 x_eq10=0.0000 x_nuniq=9
+CORR all9 var=redeploy_hold n=852 rho=-0.063 pearson=-0.012 x_med=10.0 x_p10=10.0 x_p90=10.0 x_eq10=0.9718 x_nuniq=5
+CORR all9 var=redeploy_lag n=852 rho=+0.025 pearson=-0.006 x_med=0.0 x_p10=0.0 x_p90=4.0 x_eq10=0.0000 x_nuniq=11
+CORR all9 var=redeploy_phase n=852 rho=+0.298 pearson=+0.199 x_med=-10.0 x_p10=-10.0 x_p90=-1.0 x_eq10=0.0000 x_nuniq=17
+CORR all9 var=nb n=1041 rho=+0.889 pearson=+0.949 x_med=2.0 x_p10=1.0 x_p90=6.0 x_eq10=0.0000 x_nuniq=12
+CORR all9 var=np_ n=1041 rho=+0.847 pearson=+0.935 x_med=2.0 x_p10=1.0 x_p90=6.0 x_eq10=0.0000 x_nuniq=13
+CORR all9 var=mean_base_hold n=1041 rho=na pearson=na x_med=10.0
+CORR all9 var=mean_pert_hold n=1035 rho=-0.088 pearson=+0.130 x_med=10.0 x_p10=7.0 x_p90=10.0 x_eq10=0.6609 x_nuniq=26
+CORR all9 var=same_first n=1041 rho=+0.171 pearson=+0.214 x_med=0.0 x_p10=0.0 x_p90=1.0 x_eq10=0.0000 x_nuniq=2
+STRATUM oneoff_force_stop episodes=363 censored=16 dur_n=347
+CORR oneoff_force_stop var=rem_base n=347 rho=+0.498 pearson=+0.327 x_med=3.0 x_p10=1.0 x_p90=5.0 x_eq10=0.0000 x_nuniq=7
+CORR oneoff_force_stop var=rem_pert n=347 rho=na pearson=na x_med=0.0
+CORR oneoff_force_stop var=age_pert_at_div n=347 rho=-0.498 pearson=-0.327 x_med=7.0 x_p10=5.0 x_p90=9.0 x_eq10=0.0000 x_nuniq=7
+CORR oneoff_force_stop var=base_first_hold n=347 rho=na pearson=na x_med=10.0
+CORR oneoff_force_stop var=pert_first_hold n=347 rho=-0.498 pearson=-0.327 x_med=7.0 x_p10=5.0 x_p90=9.0 x_eq10=0.0000 x_nuniq=7
+CORR oneoff_force_stop var=exit_gap_first n=347 rho=+0.498 pearson=+0.327 x_med=3.0 x_p10=1.0 x_p90=5.0 x_eq10=0.0000 x_nuniq=7
+CORR oneoff_force_stop var=ent_gap_first n=347 rho=na pearson=na x_med=0.0
+CORR oneoff_force_stop var=redeploy_hold n=164 rho=+0.425 pearson=+0.304 x_med=10.0 x_p10=6.0 x_p90=10.0 x_eq10=0.8537 x_nuniq=5
+CORR oneoff_force_stop var=redeploy_lag n=164 rho=-0.430 pearson=-0.200 x_med=0.0 x_p10=0.0 x_p90=11.0 x_eq10=0.0000 x_nuniq=7
+CORR oneoff_force_stop var=redeploy_phase n=164 rho=-0.266 pearson=-0.184 x_med=-4.0 x_p10=-4.0 x_p90=8.0 x_eq10=0.0000 x_nuniq=10
+CORR oneoff_force_stop var=nb n=347 rho=+0.888 pearson=+0.975 x_med=1.0 x_p10=1.0 x_p90=14.0 x_eq10=0.0000 x_nuniq=7
+CORR oneoff_force_stop var=np_ n=347 rho=+0.891 pearson=+0.978 x_med=1.0 x_p10=1.0 x_p90=15.0 x_eq10=0.0000 x_nuniq=8
+CORR oneoff_force_stop var=mean_base_hold n=347 rho=na pearson=na x_med=10.0
+CORR oneoff_force_stop var=mean_pert_hold n=347 rho=+0.608 pearson=+0.581 x_med=8.0 x_p10=6.5 x_p90=9.7 x_eq10=0.0000 x_nuniq=23
+CORR oneoff_force_stop var=same_first n=347 rho=na pearson=na x_med=1.0
+STRATUM persistent episodes=716 censored=22 dur_n=694
+CORR persistent var=rem_base n=694 rho=+0.126 pearson=+0.179 x_med=10.0 x_p10=10.0 x_p90=10.0 x_eq10=0.9611 x_nuniq=2
+CORR persistent var=rem_pert n=688 rho=+0.035 pearson=+0.043 x_med=10.0 x_p10=10.0 x_p90=13.0 x_eq10=0.7791 x_nuniq=8
+CORR persistent var=age_pert_at_div n=694 rho=na pearson=na x_med=0.0
+CORR persistent var=base_first_hold n=694 rho=na pearson=na x_med=10.0
+CORR persistent var=pert_first_hold n=688 rho=na pearson=na x_med=10.0
+CORR persistent var=exit_gap_first n=688 rho=+0.010 pearson=-0.036 x_med=0.0 x_p10=-3.0 x_p90=0.0 x_eq10=0.0000 x_nuniq=9
+CORR persistent var=ent_gap_first n=688 rho=-0.010 pearson=+0.036 x_med=0.0 x_p10=0.0 x_p90=3.0 x_eq10=0.0000 x_nuniq=9
+CORR persistent var=redeploy_hold n=688 rho=na pearson=na x_med=10.0
+CORR persistent var=redeploy_lag n=688 rho=+0.035 pearson=+0.043 x_med=0.0 x_p10=0.0 x_p90=3.0 x_eq10=0.0000 x_nuniq=8
+CORR persistent var=redeploy_phase n=688 rho=-0.010 pearson=+0.036 x_med=-10.0 x_p10=-10.0 x_p90=-7.0 x_eq10=0.0000 x_nuniq=9
+CORR persistent var=nb n=694 rho=+0.914 pearson=+0.917 x_med=2.0 x_p10=1.0 x_p90=5.0 x_eq10=0.0000 x_nuniq=11
+CORR persistent var=np_ n=694 rho=+0.826 pearson=+0.875 x_med=2.0 x_p10=1.0 x_p90=5.0 x_eq10=0.0000 x_nuniq=12
+CORR persistent var=mean_base_hold n=694 rho=na pearson=na x_med=10.0
+CORR persistent var=mean_pert_hold n=688 rho=+0.044 pearson=+0.008 x_med=10.0 x_p10=10.0 x_p90=10.0 x_eq10=0.9942 x_nuniq=3
+CORR persistent var=same_first n=694 rho=na pearson=na x_med=0.0
+STRATUM force3 episodes=58 censored=0 dur_n=58
+CORR force3 var=rem_base n=58 rho=+0.715 pearson=+0.860 x_med=4.0 x_p10=2.4 x_p90=4.0 x_eq10=0.0000 x_nuniq=3
+CORR force3 var=rem_pert n=58 rho=na pearson=na x_med=0.0
+CORR force3 var=age_pert_at_div n=58 rho=-0.715 pearson=-0.860 x_med=6.0 x_p10=6.0 x_p90=7.6 x_eq10=0.0000 x_nuniq=3
+CORR force3 var=base_first_hold n=58 rho=na pearson=na x_med=10.0
+CORR force3 var=pert_first_hold n=58 rho=-0.715 pearson=-0.860 x_med=6.0 x_p10=6.0 x_p90=7.6 x_eq10=0.0000 x_nuniq=3
+CORR force3 var=exit_gap_first n=58 rho=+0.715 pearson=+0.860 x_med=4.0 x_p10=2.4 x_p90=4.0 x_eq10=0.0000 x_nuniq=3
+CORR force3 var=ent_gap_first n=58 rho=na pearson=na x_med=0.0
+CORR force3 var=redeploy_hold n=52 rho=na pearson=na x_med=10.0
+CORR force3 var=redeploy_lag n=52 rho=na pearson=na x_med=0.0
+CORR force3 var=redeploy_phase n=52 rho=-0.429 pearson=-0.429 x_med=-4.0 x_p10=-4.0 x_p90=-3.0 x_eq10=0.0000 x_nuniq=2
+CORR force3 var=nb n=58 rho=+1.000 pearson=+0.999 x_med=14.0 x_p10=3.1 x_p90=14.0 x_eq10=0.0000 x_nuniq=3
+CORR force3 var=np_ n=58 rho=+1.000 pearson=+1.000 x_med=15.0 x_p10=3.1 x_p90=15.0 x_eq10=0.0000 x_nuniq=3
+CORR force3 var=mean_base_hold n=58 rho=na pearson=na x_med=10.0
+CORR force3 var=mean_pert_hold n=58 rho=+0.758 pearson=+0.990 x_med=9.7 x_p10=9.2 x_p90=9.8 x_eq10=0.0000 x_nuniq=4
+CORR force3 var=same_first n=58 rho=na pearson=na x_med=1.0
+STRATUM stop2 episodes=305 censored=16 dur_n=289
+CORR stop2 var=rem_base n=289 rho=+0.394 pearson=+0.350 x_med=3.0 x_p10=1.0 x_p90=5.0 x_eq10=0.0000 x_nuniq=7
+CORR stop2 var=rem_pert n=289 rho=na pearson=na x_med=0.0
+CORR stop2 var=age_pert_at_div n=289 rho=-0.394 pearson=-0.350 x_med=7.0 x_p10=5.0 x_p90=9.0 x_eq10=0.0000 x_nuniq=7
+CORR stop2 var=base_first_hold n=289 rho=na pearson=na x_med=10.0
+CORR stop2 var=pert_first_hold n=289 rho=-0.394 pearson=-0.350 x_med=7.0 x_p10=5.0 x_p90=9.0 x_eq10=0.0000 x_nuniq=7
+CORR stop2 var=exit_gap_first n=289 rho=+0.394 pearson=+0.350 x_med=3.0 x_p10=1.0 x_p90=5.0 x_eq10=0.0000 x_nuniq=7
+CORR stop2 var=ent_gap_first n=289 rho=na pearson=na x_med=0.0
+CORR stop2 var=redeploy_hold n=112 rho=+0.385 pearson=+0.210 x_med=10.0 x_p10=6.0 x_p90=10.0 x_eq10=0.7857 x_nuniq=5
+CORR stop2 var=redeploy_lag n=112 rho=-0.062 pearson=+0.128 x_med=1.0 x_p10=0.0 x_p90=11.0 x_eq10=0.0000 x_nuniq=7
+CORR stop2 var=redeploy_phase n=112 rho=-0.024 pearson=+0.137 x_med=-2.0 x_p10=-4.0 x_p90=8.0 x_eq10=0.0000 x_nuniq=10
+CORR stop2 var=nb n=289 rho=+0.811 pearson=+0.847 x_med=1.0 x_p10=1.0 x_p90=4.0 x_eq10=0.0000 x_nuniq=6
+CORR stop2 var=np_ n=289 rho=+0.816 pearson=+0.866 x_med=1.0 x_p10=1.0 x_p90=5.0 x_eq10=0.0000 x_nuniq=7
+CORR stop2 var=mean_base_hold n=289 rho=na pearson=na x_med=10.0
+CORR stop2 var=mean_pert_hold n=289 rho=+0.390 pearson=+0.394 x_med=8.0 x_p10=6.5 x_p90=9.0 x_eq10=0.0000 x_nuniq=20
+CORR stop2 var=same_first n=289 rho=na pearson=na x_med=1.0
+STRATUM earn_filter episodes=676 censored=22 dur_n=654
+CORR earn_filter var=rem_base n=654 rho=+0.038 pearson=+0.100 x_med=10.0 x_p10=10.0 x_p90=10.0 x_eq10=0.9924 x_nuniq=2
+CORR earn_filter var=rem_pert n=648 rho=+0.030 pearson=+0.047 x_med=10.0 x_p10=10.0 x_p90=13.0 x_eq10=0.7654 x_nuniq=8
+CORR earn_filter var=age_pert_at_div n=654 rho=na pearson=na x_med=0.0
+CORR earn_filter var=base_first_hold n=654 rho=na pearson=na x_med=10.0
+CORR earn_filter var=pert_first_hold n=648 rho=na pearson=na x_med=10.0
+CORR earn_filter var=exit_gap_first n=648 rho=-0.024 pearson=-0.045 x_med=0.0 x_p10=-3.0 x_p90=0.0 x_eq10=0.0000 x_nuniq=9
+CORR earn_filter var=ent_gap_first n=648 rho=+0.024 pearson=+0.045 x_med=0.0 x_p10=0.0 x_p90=3.0 x_eq10=0.0000 x_nuniq=9
+CORR earn_filter var=redeploy_hold n=648 rho=na pearson=na x_med=10.0
+CORR earn_filter var=redeploy_lag n=648 rho=+0.030 pearson=+0.047 x_med=0.0 x_p10=0.0 x_p90=3.0 x_eq10=0.0000 x_nuniq=8
+CORR earn_filter var=redeploy_phase n=648 rho=+0.024 pearson=+0.045 x_med=-10.0 x_p10=-10.0 x_p90=-7.0 x_eq10=0.0000 x_nuniq=9
+CORR earn_filter var=nb n=654 rho=+0.909 pearson=+0.910 x_med=2.0 x_p10=1.0 x_p90=5.0 x_eq10=0.0000 x_nuniq=11
+CORR earn_filter var=np_ n=654 rho=+0.814 pearson=+0.865 x_med=2.0 x_p10=1.0 x_p90=5.0 x_eq10=0.0000 x_nuniq=12
+CORR earn_filter var=mean_base_hold n=654 rho=na pearson=na x_med=10.0
+CORR earn_filter var=mean_pert_hold n=648 rho=+0.046 pearson=+0.009 x_med=10.0 x_p10=10.0 x_p90=10.0 x_eq10=0.9938 x_nuniq=3
+CORR earn_filter var=same_first n=654 rho=na pearson=na x_med=0.0
+STRATUM pretend_skip episodes=40 censored=0 dur_n=40
+CORR pretend_skip var=rem_base n=40 rho=+0.783 pearson=+0.693 x_med=11.0 x_p10=10.0 x_p90=11.0 x_eq10=0.4500 x_nuniq=2
+CORR pretend_skip var=rem_pert n=40 rho=na pearson=na x_med=10.0
+CORR pretend_skip var=age_pert_at_div n=40 rho=na pearson=na x_med=0.0
+CORR pretend_skip var=base_first_hold n=40 rho=na pearson=na x_med=10.0
+CORR pretend_skip var=pert_first_hold n=40 rho=na pearson=na x_med=10.0
+CORR pretend_skip var=exit_gap_first n=40 rho=+0.783 pearson=+0.693 x_med=1.0 x_p10=0.0 x_p90=1.0 x_eq10=0.0000 x_nuniq=2
+CORR pretend_skip var=ent_gap_first n=40 rho=-0.783 pearson=-0.693 x_med=-1.0 x_p10=-1.0 x_p90=0.0 x_eq10=0.0000 x_nuniq=2
+CORR pretend_skip var=redeploy_hold n=40 rho=na pearson=na x_med=10.0
+CORR pretend_skip var=redeploy_lag n=40 rho=na pearson=na x_med=0.0
+CORR pretend_skip var=redeploy_phase n=40 rho=-0.783 pearson=-0.693 x_med=-11.0 x_p10=-11.0 x_p90=-10.0 x_eq10=0.0000 x_nuniq=2
+CORR pretend_skip var=nb n=40 rho=+0.899 pearson=+0.997 x_med=1.0 x_p10=1.0 x_p90=6.2 x_eq10=0.0000 x_nuniq=6
+CORR pretend_skip var=np_ n=40 rho=+0.899 pearson=+0.997 x_med=1.0 x_p10=1.0 x_p90=6.2 x_eq10=0.0000 x_nuniq=6
+CORR pretend_skip var=mean_base_hold n=40 rho=na pearson=na x_med=10.0
+CORR pretend_skip var=mean_pert_hold n=40 rho=na pearson=na x_med=10.0
+CORR pretend_skip var=same_first n=40 rho=na pearson=na x_med=0.0
+STRATUM force_any episodes=16 censored=0 dur_n=16
+CORR force_any var=rem_base n=16 rho=+1.000 pearson=+1.000 x_med=4.0 x_p10=1.0 x_p90=4.0 x_eq10=0.0000 x_nuniq=2
+CORR force_any var=rem_pert n=16 rho=na pearson=na x_med=0.0
+CORR force_any var=age_pert_at_div n=16 rho=-1.000 pearson=-1.000 x_med=6.0 x_p10=6.0 x_p90=9.0 x_eq10=0.0000 x_nuniq=2
+CORR force_any var=base_first_hold n=16 rho=na pearson=na x_med=10.0
+CORR force_any var=pert_first_hold n=16 rho=-1.000 pearson=-1.000 x_med=6.0 x_p10=6.0 x_p90=9.0 x_eq10=0.0000 x_nuniq=2
+CORR force_any var=exit_gap_first n=16 rho=+1.000 pearson=+1.000 x_med=4.0 x_p10=1.0 x_p90=4.0 x_eq10=0.0000 x_nuniq=2
+CORR force_any var=ent_gap_first n=16 rho=na pearson=na x_med=0.0
+CORR force_any var=redeploy_hold n=13 rho=na pearson=na x_med=10.0
+CORR force_any var=redeploy_lag n=13 rho=na pearson=na x_med=0.0
+CORR force_any var=redeploy_phase n=13 rho=na pearson=na x_med=-4.0
+CORR force_any var=nb n=16 rho=+1.000 pearson=+1.000 x_med=14.0 x_p10=1.0 x_p90=14.0 x_eq10=0.0000 x_nuniq=2
+CORR force_any var=np_ n=16 rho=+1.000 pearson=+1.000 x_med=15.0 x_p10=1.0 x_p90=15.0 x_eq10=0.0000 x_nuniq=2
+CORR force_any var=mean_base_hold n=16 rho=na pearson=na x_med=10.0
+CORR force_any var=mean_pert_hold n=16 rho=+1.000 pearson=+1.000 x_med=9.7 x_p10=9.0 x_p90=9.7 x_eq10=0.0000 x_nuniq=2
+CORR force_any var=same_first n=16 rho=na pearson=na x_med=1.0
+STRATUM force_low3 episodes=16 censored=0 dur_n=16
+CORR force_low3 var=rem_base n=16 rho=+1.000 pearson=+1.000 x_med=4.0 x_p10=1.0 x_p90=4.0 x_eq10=0.0000 x_nuniq=2
+CORR force_low3 var=rem_pert n=16 rho=na pearson=na x_med=0.0
+CORR force_low3 var=age_pert_at_div n=16 rho=-1.000 pearson=-1.000 x_med=6.0 x_p10=6.0 x_p90=9.0 x_eq10=0.0000 x_nuniq=2
+CORR force_low3 var=base_first_hold n=16 rho=na pearson=na x_med=10.0
+CORR force_low3 var=pert_first_hold n=16 rho=-1.000 pearson=-1.000 x_med=6.0 x_p10=6.0 x_p90=9.0 x_eq10=0.0000 x_nuniq=2
+CORR force_low3 var=exit_gap_first n=16 rho=+1.000 pearson=+1.000 x_med=4.0 x_p10=1.0 x_p90=4.0 x_eq10=0.0000 x_nuniq=2
+CORR force_low3 var=ent_gap_first n=16 rho=na pearson=na x_med=0.0
+CORR force_low3 var=redeploy_hold n=13 rho=na pearson=na x_med=10.0
+CORR force_low3 var=redeploy_lag n=13 rho=na pearson=na x_med=0.0
+CORR force_low3 var=redeploy_phase n=13 rho=na pearson=na x_med=-4.0
+CORR force_low3 var=nb n=16 rho=+1.000 pearson=+1.000 x_med=14.0 x_p10=1.0 x_p90=14.0 x_eq10=0.0000 x_nuniq=2
+CORR force_low3 var=np_ n=16 rho=+1.000 pearson=+1.000 x_med=15.0 x_p10=1.0 x_p90=15.0 x_eq10=0.0000 x_nuniq=2
+CORR force_low3 var=mean_base_hold n=16 rho=na pearson=na x_med=10.0
+CORR force_low3 var=mean_pert_hold n=16 rho=+1.000 pearson=+1.000 x_med=9.7 x_p10=9.0 x_p90=9.7 x_eq10=0.0000 x_nuniq=2
+CORR force_low3 var=same_first n=16 rho=na pearson=na x_med=1.0
+STRATUM force_st episodes=13 censored=0 dur_n=13
+CORR force_st var=rem_base n=13 rho=na pearson=na x_med=3.0
+CORR force_st var=rem_pert n=13 rho=na pearson=na x_med=0.0
+CORR force_st var=age_pert_at_div n=13 rho=na pearson=na x_med=7.0
+CORR force_st var=base_first_hold n=13 rho=na pearson=na x_med=10.0
+CORR force_st var=pert_first_hold n=13 rho=na pearson=na x_med=7.0
+CORR force_st var=exit_gap_first n=13 rho=na pearson=na x_med=3.0
+CORR force_st var=ent_gap_first n=13 rho=na pearson=na x_med=0.0
+CORR force_st var=redeploy_hold n=13 rho=na pearson=na x_med=10.0
+CORR force_st var=redeploy_lag n=13 rho=na pearson=na x_med=0.0
+CORR force_st var=redeploy_phase n=13 rho=na pearson=na x_med=-3.0
+CORR force_st var=nb n=13 rho=+1.000 pearson=+1.000 x_med=14.0 x_p10=4.0 x_p90=14.0 x_eq10=0.0000 x_nuniq=2
+CORR force_st var=np_ n=13 rho=+1.000 pearson=+1.000 x_med=15.0 x_p10=4.0 x_p90=15.0 x_eq10=0.0000 x_nuniq=2
+CORR force_st var=mean_base_hold n=13 rho=na pearson=na x_med=10.0
+CORR force_st var=mean_pert_hold n=13 rho=+1.000 pearson=+1.000 x_med=9.8 x_p10=9.2 x_p90=9.8 x_eq10=0.0000 x_nuniq=2
+CORR force_st var=same_first n=13 rho=na pearson=na x_med=1.0
+STRATUM force_susp episodes=13 censored=0 dur_n=13
+CORR force_susp var=rem_base n=13 rho=na pearson=na x_med=4.0
+CORR force_susp var=rem_pert n=13 rho=na pearson=na x_med=0.0
+CORR force_susp var=age_pert_at_div n=13 rho=na pearson=na x_med=6.0
+CORR force_susp var=base_first_hold n=13 rho=na pearson=na x_med=10.0
+CORR force_susp var=pert_first_hold n=13 rho=na pearson=na x_med=6.0
+CORR force_susp var=exit_gap_first n=13 rho=na pearson=na x_med=4.0
+CORR force_susp var=ent_gap_first n=13 rho=na pearson=na x_med=0.0
+CORR force_susp var=redeploy_hold n=13 rho=na pearson=na x_med=10.0
+CORR force_susp var=redeploy_lag n=13 rho=na pearson=na x_med=0.0
+CORR force_susp var=redeploy_phase n=13 rho=na pearson=na x_med=-4.0
+CORR force_susp var=nb n=13 rho=na pearson=na x_med=14.0
+CORR force_susp var=np_ n=13 rho=na pearson=na x_med=15.0
+CORR force_susp var=mean_base_hold n=13 rho=na pearson=na x_med=10.0
+CORR force_susp var=mean_pert_hold n=13 rho=na pearson=na x_med=9.7
+CORR force_susp var=same_first n=13 rho=na pearson=na x_med=1.0
+STRATUM stop8 episodes=220 censored=8 dur_n=212
+CORR stop8 var=rem_base n=212 rho=+0.349 pearson=+0.250 x_med=3.0 x_p10=2.0 x_p90=5.0 x_eq10=0.0000 x_nuniq=7
+CORR stop8 var=rem_pert n=212 rho=na pearson=na x_med=0.0
+CORR stop8 var=age_pert_at_div n=212 rho=-0.349 pearson=-0.250 x_med=7.0 x_p10=5.0 x_p90=8.0 x_eq10=0.0000 x_nuniq=7
+CORR stop8 var=base_first_hold n=212 rho=na pearson=na x_med=10.0
+CORR stop8 var=pert_first_hold n=212 rho=-0.349 pearson=-0.250 x_med=7.0 x_p10=5.0 x_p90=8.0 x_eq10=0.0000 x_nuniq=7
+CORR stop8 var=exit_gap_first n=212 rho=+0.349 pearson=+0.250 x_med=3.0 x_p10=2.0 x_p90=5.0 x_eq10=0.0000 x_nuniq=7
+CORR stop8 var=ent_gap_first n=212 rho=na pearson=na x_med=0.0
+CORR stop8 var=redeploy_hold n=109 rho=+0.384 pearson=+0.214 x_med=10.0 x_p10=6.0 x_p90=10.0 x_eq10=0.7798 x_nuniq=5
+CORR stop8 var=redeploy_lag n=109 rho=-0.063 pearson=+0.126 x_med=1.0 x_p10=0.0 x_p90=11.0 x_eq10=0.0000 x_nuniq=7
+CORR stop8 var=redeploy_phase n=109 rho=-0.026 pearson=+0.134 x_med=-2.0 x_p10=-4.0 x_p90=8.0 x_eq10=0.0000 x_nuniq=10
+CORR stop8 var=nb n=212 rho=+0.813 pearson=+0.841 x_med=2.0 x_p10=1.0 x_p90=4.0 x_eq10=0.0000 x_nuniq=6
+CORR stop8 var=np_ n=212 rho=+0.825 pearson=+0.860 x_med=2.0 x_p10=1.0 x_p90=5.0 x_eq10=0.0000 x_nuniq=7
+CORR stop8 var=mean_base_hold n=212 rho=na pearson=na x_med=10.0
+CORR stop8 var=mean_pert_hold n=212 rho=+0.475 pearson=+0.474 x_med=8.0 x_p10=6.5 x_p90=9.2 x_eq10=0.0000 x_nuniq=20
+CORR stop8 var=same_first n=212 rho=na pearson=na x_med=1.0
+STRATUM stop12 episodes=85 censored=8 dur_n=77
+CORR stop12 var=rem_base n=77 rho=-0.025 pearson=+0.328 x_med=2.0 x_p10=1.0 x_p90=3.0 x_eq10=0.0000 x_nuniq=4
+CORR stop12 var=rem_pert n=77 rho=na pearson=na x_med=0.0
+CORR stop12 var=age_pert_at_div n=77 rho=+0.025 pearson=-0.328 x_med=8.0 x_p10=7.0 x_p90=9.0 x_eq10=0.0000 x_nuniq=4
+CORR stop12 var=base_first_hold n=77 rho=na pearson=na x_med=10.0
+CORR stop12 var=pert_first_hold n=77 rho=+0.025 pearson=-0.328 x_med=8.0 x_p10=7.0 x_p90=9.0 x_eq10=0.0000 x_nuniq=4
+CORR stop12 var=exit_gap_first n=77 rho=-0.025 pearson=+0.328 x_med=2.0 x_p10=1.0 x_p90=3.0 x_eq10=0.0000 x_nuniq=4
+CORR stop12 var=ent_gap_first n=77 rho=na pearson=na x_med=0.0
+CORR stop12 var=redeploy_hold n=3 rho=na pearson=na x_med=10.0
+CORR stop12 var=redeploy_lag n=3 rho=na pearson=na x_med=1.0
+CORR stop12 var=redeploy_phase n=3 rho=na pearson=na x_med=-4.0
+CORR stop12 var=nb n=77 rho=+0.400 pearson=+0.625 x_med=1.0 x_p10=1.0 x_p90=1.0 x_eq10=0.0000 x_nuniq=2
+CORR stop12 var=np_ n=77 rho=+0.400 pearson=+0.625 x_med=1.0 x_p10=1.0 x_p90=1.0 x_eq10=0.0000 x_nuniq=2
+CORR stop12 var=mean_base_hold n=77 rho=na pearson=na x_med=10.0
+CORR stop12 var=mean_pert_hold n=77 rho=+0.218 pearson=+0.103 x_med=8.0 x_p10=7.0 x_p90=9.0 x_eq10=0.0000 x_nuniq=4
+CORR stop12 var=same_first n=77 rho=na pearson=na x_med=1.0
+STRATUM earn_filter episodes=676 censored=22 dur_n=654
+CORR earn_filter var=rem_base n=654 rho=+0.038 pearson=+0.100 x_med=10.0 x_p10=10.0 x_p90=10.0 x_eq10=0.9924 x_nuniq=2
+CORR earn_filter var=rem_pert n=648 rho=+0.030 pearson=+0.047 x_med=10.0 x_p10=10.0 x_p90=13.0 x_eq10=0.7654 x_nuniq=8
+CORR earn_filter var=age_pert_at_div n=654 rho=na pearson=na x_med=0.0
+CORR earn_filter var=base_first_hold n=654 rho=na pearson=na x_med=10.0
+CORR earn_filter var=pert_first_hold n=648 rho=na pearson=na x_med=10.0
+CORR earn_filter var=exit_gap_first n=648 rho=-0.024 pearson=-0.045 x_med=0.0 x_p10=-3.0 x_p90=0.0 x_eq10=0.0000 x_nuniq=9
+CORR earn_filter var=ent_gap_first n=648 rho=+0.024 pearson=+0.045 x_med=0.0 x_p10=0.0 x_p90=3.0 x_eq10=0.0000 x_nuniq=9
+CORR earn_filter var=redeploy_hold n=648 rho=na pearson=na x_med=10.0
+CORR earn_filter var=redeploy_lag n=648 rho=+0.030 pearson=+0.047 x_med=0.0 x_p10=0.0 x_p90=3.0 x_eq10=0.0000 x_nuniq=8
+CORR earn_filter var=redeploy_phase n=648 rho=+0.024 pearson=+0.045 x_med=-10.0 x_p10=-10.0 x_p90=-7.0 x_eq10=0.0000 x_nuniq=9
+CORR earn_filter var=nb n=654 rho=+0.909 pearson=+0.910 x_med=2.0 x_p10=1.0 x_p90=5.0 x_eq10=0.0000 x_nuniq=11
+CORR earn_filter var=np_ n=654 rho=+0.814 pearson=+0.865 x_med=2.0 x_p10=1.0 x_p90=5.0 x_eq10=0.0000 x_nuniq=12
+CORR earn_filter var=mean_base_hold n=654 rho=na pearson=na x_med=10.0
+CORR earn_filter var=mean_pert_hold n=648 rho=+0.046 pearson=+0.009 x_med=10.0 x_p10=10.0 x_p90=10.0 x_eq10=0.9938 x_nuniq=3
+CORR earn_filter var=same_first n=654 rho=na pearson=na x_med=0.0
+STRATUM pretend_sealed episodes=22 censored=0 dur_n=22
+CORR pretend_sealed var=rem_base n=22 rho=na pearson=na x_med=11.0
+CORR pretend_sealed var=rem_pert n=22 rho=na pearson=na x_med=10.0
+CORR pretend_sealed var=age_pert_at_div n=22 rho=na pearson=na x_med=0.0
+CORR pretend_sealed var=base_first_hold n=22 rho=na pearson=na x_med=10.0
+CORR pretend_sealed var=pert_first_hold n=22 rho=na pearson=na x_med=10.0
+CORR pretend_sealed var=exit_gap_first n=22 rho=na pearson=na x_med=1.0
+CORR pretend_sealed var=ent_gap_first n=22 rho=na pearson=na x_med=-1.0
+CORR pretend_sealed var=redeploy_hold n=22 rho=na pearson=na x_med=10.0
+CORR pretend_sealed var=redeploy_lag n=22 rho=na pearson=na x_med=0.0
+CORR pretend_sealed var=redeploy_phase n=22 rho=na pearson=na x_med=-11.0
+CORR pretend_sealed var=nb n=22 rho=+0.993 pearson=+0.997 x_med=6.0 x_p10=1.0 x_p90=8.0 x_eq10=0.0000 x_nuniq=6
+CORR pretend_sealed var=np_ n=22 rho=+0.993 pearson=+0.997 x_med=6.0 x_p10=1.0 x_p90=8.0 x_eq10=0.0000 x_nuniq=6
+CORR pretend_sealed var=mean_base_hold n=22 rho=na pearson=na x_med=10.0
+CORR pretend_sealed var=mean_pert_hold n=22 rho=na pearson=na x_med=10.0
+CORR pretend_sealed var=same_first n=22 rho=na pearson=na x_med=0.0
+STRATUM skip_sealed episodes=18 censored=0 dur_n=18
+CORR skip_sealed var=rem_base n=18 rho=na pearson=na x_med=10.0
+CORR skip_sealed var=rem_pert n=18 rho=na pearson=na x_med=10.0
+CORR skip_sealed var=age_pert_at_div n=18 rho=na pearson=na x_med=0.0
+CORR skip_sealed var=base_first_hold n=18 rho=na pearson=na x_med=10.0
+CORR skip_sealed var=pert_first_hold n=18 rho=na pearson=na x_med=10.0
+CORR skip_sealed var=exit_gap_first n=18 rho=na pearson=na x_med=0.0
+CORR skip_sealed var=ent_gap_first n=18 rho=na pearson=na x_med=0.0
+CORR skip_sealed var=redeploy_hold n=18 rho=na pearson=na x_med=10.0
+CORR skip_sealed var=redeploy_lag n=18 rho=na pearson=na x_med=0.0
+CORR skip_sealed var=redeploy_phase n=18 rho=na pearson=na x_med=-10.0
+CORR skip_sealed var=nb n=18 rho=na pearson=na x_med=1.0
+CORR skip_sealed var=np_ n=18 rho=na pearson=na x_med=1.0
+CORR skip_sealed var=mean_base_hold n=18 rho=na pearson=na x_med=10.0
+CORR skip_sealed var=mean_pert_hold n=18 rho=na pearson=na x_med=10.0
+CORR skip_sealed var=same_first n=18 rho=na pearson=na x_med=0.0
+STRATUM first_ep_per_arm_seed episodes=178 censored=0 dur_n=178
+CORR first_ep_per_arm_seed var=rem_base n=178 rho=-0.193 pearson=-0.297 x_med=5.0 x_p10=1.0 x_p90=11.0 x_eq10=0.2528 x_nuniq=8
+CORR first_ep_per_arm_seed var=rem_pert n=178 rho=-0.512 pearson=-0.460 x_med=0.0 x_p10=0.0 x_p90=10.0 x_eq10=0.3596 x_nuniq=2
+CORR first_ep_per_arm_seed var=age_pert_at_div n=178 rho=+0.255 pearson=+0.309 x_med=5.0 x_p10=0.0 x_p90=9.0 x_eq10=0.0000 x_nuniq=7
+CORR first_ep_per_arm_seed var=base_first_hold n=178 rho=na pearson=na x_med=10.0
+CORR first_ep_per_arm_seed var=pert_first_hold n=178 rho=-0.622 pearson=-0.584 x_med=8.0 x_p10=5.0 x_p90=10.0 x_eq10=0.3596 x_nuniq=7
+CORR first_ep_per_arm_seed var=exit_gap_first n=178 rho=+0.692 pearson=+0.610 x_med=2.0 x_p10=0.0 x_p90=5.0 x_eq10=0.0000 x_nuniq=7
+CORR first_ep_per_arm_seed var=ent_gap_first n=178 rho=-0.064 pearson=+0.017 x_med=0.0 x_p10=-1.0 x_p90=0.0 x_eq10=0.0000 x_nuniq=2
+CORR first_ep_per_arm_seed var=redeploy_hold n=142 rho=+0.058 pearson=+0.079 x_med=10.0 x_p10=10.0 x_p90=10.0 x_eq10=0.9789 x_nuniq=2
+CORR first_ep_per_arm_seed var=redeploy_lag n=142 rho=-0.023 pearson=-0.105 x_med=0.0 x_p10=0.0 x_p90=4.0 x_eq10=0.0000 x_nuniq=5
+CORR first_ep_per_arm_seed var=redeploy_phase n=142 rho=+0.490 pearson=+0.510 x_med=-4.0 x_p10=-11.0 x_p90=-1.0 x_eq10=0.0000 x_nuniq=6
+CORR first_ep_per_arm_seed var=nb n=178 rho=+0.949 pearson=+0.985 x_med=2.0 x_p10=1.0 x_p90=14.0 x_eq10=0.0000 x_nuniq=8
+CORR first_ep_per_arm_seed var=np_ n=178 rho=+0.955 pearson=+0.991 x_med=3.0 x_p10=1.0 x_p90=15.0 x_eq10=0.0000 x_nuniq=9
+CORR first_ep_per_arm_seed var=mean_base_hold n=178 rho=na pearson=na x_med=10.0
+CORR first_ep_per_arm_seed var=mean_pert_hold n=178 rho=-0.160 pearson=+0.243 x_med=9.7 x_p10=8.0 x_p90=10.0 x_eq10=0.3596 x_nuniq=9
+CORR first_ep_per_arm_seed var=same_first n=178 rho=+0.512 pearson=+0.460 x_med=1.0 x_p10=0.0 x_p90=1.0 x_eq10=0.0000 x_nuniq=2
+GROUP all9 var=rem_base bin=<=0 n=0
+GROUP all9 var=rem_base bin=1-2 n=117 dur_med=18.0 dur_p25=18.0 dur_p75=29.0 dur_mean=29.7 le30=0.7521 gt60=0.0855
+GROUP all9 var=rem_base bin=3-5 n=210 dur_med=48.0 dur_p25=18.0 dur_p75=73.0 dur_mean=63.4 le30=0.3762 gt60=0.3190
+GROUP all9 var=rem_base bin=6-9 n=20 dur_med=50.0 dur_p25=18.0 dur_p75=52.0 dur_mean=39.1 le30=0.4500 gt60=0.2000
+GROUP all9 var=rem_base bin=10 n=667 dur_med=29.0 dur_p25=12.0 dur_p75=45.0 dur_mean=33.7 le30=0.5487 gt60=0.1319
+GROUP all9 var=rem_base bin=>10 n=27 dur_med=74.0 dur_p25=18.0 dur_p75=74.0 dur_mean=58.5 le30=0.3333 gt60=0.5556
+GROUP all9 var=redeploy_hold bin=<10 n=24 dur_med=45.0 dur_p25=45.0 dur_p75=45.0 dur_mean=45.0 le30=0.2083 gt60=0.1250
+GROUP all9 var=redeploy_hold bin==10 n=828 dur_med=35.0 dur_p25=13.0 dur_p75=53.0 dur_mean=44.2 le30=0.4493 gt60=0.2186
+GROUP all9 var=redeploy_hold bin=11-12 n=0
+GROUP all9 var=redeploy_hold bin=>12 n=0
+GROUP all9 var=redeploy_lag bin=0 n=634 dur_med=35.0 dur_p25=12.0 dur_p75=56.0 dur_mean=46.9 le30=0.4574 gt60=0.2461
+GROUP all9 var=redeploy_lag bin=1-3 n=131 dur_med=31.0 dur_p25=13.0 dur_p75=38.0 dur_mean=29.2 le30=0.4351 gt60=0.0382
+GROUP all9 var=redeploy_lag bin=4-7 n=18 dur_med=73.0 dur_p25=73.0 dur_p75=73.0 dur_mean=64.7 le30=0.0556 gt60=0.7778
+GROUP all9 var=redeploy_lag bin=8-14 n=16 dur_med=45.0 dur_p25=45.0 dur_p75=45.0 dur_mean=45.1 le30=0.0000 gt60=0.0000
+GROUP all9 var=redeploy_lag bin=>14 n=53 dur_med=29.0 dur_p25=29.0 dur_p75=45.0 dur_mean=41.8 le30=0.5472 gt60=0.1698
+GROUP all9 var=exit_gap_first bin=<=-5 n=54 dur_med=29.0 dur_p25=29.0 dur_p75=45.0 dur_mean=39.5 le30=0.5556 gt60=0.1111
+GROUP all9 var=exit_gap_first bin=-4..-1 n=98 dur_med=22.0 dur_p25=13.0 dur_p75=38.0 dur_mean=24.0 le30=0.5000 gt60=0.0000
+GROUP all9 var=exit_gap_first bin=0 n=509 dur_med=28.0 dur_p25=11.0 dur_p75=48.0 dur_mean=35.1 le30=0.5521 gt60=0.1611
+GROUP all9 var=exit_gap_first bin=1-4 n=327 dur_med=27.0 dur_p25=18.0 dur_p75=56.5 dur_mean=51.5 le30=0.5229 gt60=0.2385
+GROUP all9 var=exit_gap_first bin=5-9 n=47 dur_med=50.0 dur_p25=22.0 dur_p75=73.0 dur_mean=48.8 le30=0.2979 gt60=0.3830
+GROUP all9 var=exit_gap_first bin=>=10 n=0
+GROUP all9 var=nb bin=1 n=446 dur_med=13.0 dur_p25=10.0 dur_p75=18.0 dur_mean=16.3 le30=0.9484 gt60=0.0000
+GROUP all9 var=nb bin=2 n=204 dur_med=30.0 dur_p25=21.8 dur_p75=35.0 dur_mean=31.5 le30=0.5000 gt60=0.0000
+GROUP all9 var=nb bin=3 n=134 dur_med=38.0 dur_p25=35.0 dur_p75=45.0 dur_mean=41.7 le30=0.1940 gt60=0.0970
+GROUP all9 var=nb bin=4-5 n=135 dur_med=53.0 dur_p25=48.0 dur_p75=73.0 dur_mean=59.4 le30=0.0000 gt60=0.3630
+GROUP all9 var=nb bin=>=6 n=122 dur_med=105.0 dur_p25=90.0 dur_p75=154.0 dur_mean=117.4 le30=0.0000 gt60=1.0000
+GROUP all9 var=np_ bin=1 n=502 dur_med=16.0 dur_p25=11.0 dur_p75=18.0 dur_mean=18.3 le30=0.9004 gt60=0.0000
+GROUP all9 var=np_ bin=2 n=156 dur_med=31.0 dur_p25=20.0 dur_p75=38.0 dur_mean=31.4 le30=0.4679 gt60=0.0513
+GROUP all9 var=np_ bin=3 n=153 dur_med=45.0 dur_p25=35.0 dur_p75=48.0 dur_mean=45.1 le30=0.1699 gt60=0.1242
+GROUP all9 var=np_ bin=4-5 n=112 dur_med=53.0 dur_p25=48.0 dur_p75=70.0 dur_mean=58.7 le30=0.0000 gt60=0.3482
+GROUP all9 var=np_ bin=>=6 n=118 dur_med=107.0 dur_p25=93.0 dur_p75=154.0 dur_mean=119.0 le30=0.0000 gt60=1.0000
+GROUP oneoff_force_stop var=rem_base bin=<=0 n=0
+GROUP oneoff_force_stop var=rem_base bin=1-2 n=117 dur_med=18.0 dur_p25=18.0 dur_p75=29.0 dur_mean=29.7 le30=0.7521 gt60=0.0855
+GROUP oneoff_force_stop var=rem_base bin=3-5 n=210 dur_med=48.0 dur_p25=18.0 dur_p75=73.0 dur_mean=63.4 le30=0.3762 gt60=0.3190
+GROUP oneoff_force_stop var=rem_base bin=6-9 n=20 dur_med=50.0 dur_p25=18.0 dur_p75=52.0 dur_mean=39.1 le30=0.4500 gt60=0.2000
+GROUP oneoff_force_stop var=rem_base bin=10 n=0
+GROUP oneoff_force_stop var=rem_base bin=>10 n=0
+GROUP oneoff_force_stop var=redeploy_hold bin=<10 n=24 dur_med=45.0 dur_p25=45.0 dur_p75=45.0 dur_mean=45.0 le30=0.2083 gt60=0.1250
+GROUP oneoff_force_stop var=redeploy_hold bin==10 n=140 dur_med=73.0 dur_p25=50.0 dur_p75=154.0 dur_mean=90.2 le30=0.0214 gt60=0.5571
+GROUP oneoff_force_stop var=redeploy_hold bin=11-12 n=0
+GROUP oneoff_force_stop var=redeploy_hold bin=>12 n=0
+GROUP oneoff_force_stop var=redeploy_lag bin=0 n=98 dur_med=123.5 dur_p25=48.0 dur_p75=154.0 dur_mean=104.8 le30=0.0000 gt60=0.6020
+GROUP oneoff_force_stop var=redeploy_lag bin=1-3 n=33 dur_med=50.0 dur_p25=31.0 dur_p75=52.0 dur_mean=44.6 le30=0.2424 gt60=0.1515
+GROUP oneoff_force_stop var=redeploy_lag bin=4-7 n=14 dur_med=73.0 dur_p25=73.0 dur_p75=73.0 dur_mean=73.0 le30=0.0000 gt60=1.0000
+GROUP oneoff_force_stop var=redeploy_lag bin=8-14 n=16 dur_med=45.0 dur_p25=45.0 dur_p75=45.0 dur_mean=45.1 le30=0.0000 gt60=0.0000
+GROUP oneoff_force_stop var=redeploy_lag bin=>14 n=3 dur_med=75.0 dur_p25=75.0 dur_p75=75.0 dur_mean=75.0 le30=0.0000 gt60=1.0000
+GROUP oneoff_force_stop var=exit_gap_first bin=<=-5 n=0
+GROUP oneoff_force_stop var=exit_gap_first bin=-4..-1 n=0
+GROUP oneoff_force_stop var=exit_gap_first bin=0 n=0
+GROUP oneoff_force_stop var=exit_gap_first bin=1-4 n=300 dur_med=25.0 dur_p25=18.0 dur_p75=53.0 dur_mean=50.9 le30=0.5400 gt60=0.2100
+GROUP oneoff_force_stop var=exit_gap_first bin=5-9 n=47 dur_med=50.0 dur_p25=22.0 dur_p75=73.0 dur_mean=48.8 le30=0.2979 gt60=0.3830
+GROUP oneoff_force_stop var=exit_gap_first bin=>=10 n=0
+GROUP oneoff_force_stop var=nb bin=1 n=184 dur_med=18.0 dur_p25=18.0 dur_p75=18.0 dur_mean=21.1 le30=0.9185 gt60=0.0000
+GROUP oneoff_force_stop var=nb bin=2 n=42 dur_med=45.0 dur_p25=38.0 dur_p75=50.0 dur_mean=42.4 le30=0.1667 gt60=0.0000
+GROUP oneoff_force_stop var=nb bin=3 n=6 dur_med=53.0 dur_p25=31.0 dur_p75=75.0 dur_mean=53.0 le30=0.0000 gt60=0.5000
+GROUP oneoff_force_stop var=nb bin=4-5 n=58 dur_med=53.0 dur_p25=48.0 dur_p75=64.8 dur_mean=56.9 le30=0.0000 gt60=0.3621
+GROUP oneoff_force_stop var=nb bin=>=6 n=57 dur_med=154.0 dur_p25=154.0 dur_p75=154.0 dur_mean=145.4 le30=0.0000 gt60=1.0000
+GROUP oneoff_force_stop var=np_ bin=1 n=183 dur_med=18.0 dur_p25=18.0 dur_p75=18.0 dur_mean=21.1 le30=0.9180 gt60=0.0000
+GROUP oneoff_force_stop var=np_ bin=2 n=24 dur_med=45.0 dur_p25=29.0 dur_p75=45.0 dur_mean=38.3 le30=0.3333 gt60=0.0000
+GROUP oneoff_force_stop var=np_ bin=3 n=25 dur_med=50.0 dur_p25=38.0 dur_p75=50.0 dur_mean=47.8 le30=0.0000 gt60=0.1200
+GROUP oneoff_force_stop var=np_ bin=4-5 n=57 dur_med=53.0 dur_p25=48.0 dur_p75=65.0 dur_mean=56.8 le30=0.0000 gt60=0.3509
+GROUP oneoff_force_stop var=np_ bin=>=6 n=58 dur_med=154.0 dur_p25=154.0 dur_p75=154.0 dur_mean=144.0 le30=0.0000 gt60=1.0000
+GROUP persistent var=rem_base bin=<=0 n=0
+GROUP persistent var=rem_base bin=1-2 n=0
+GROUP persistent var=rem_base bin=3-5 n=0
+GROUP persistent var=rem_base bin=6-9 n=0
+GROUP persistent var=rem_base bin=10 n=667 dur_med=29.0 dur_p25=12.0 dur_p75=45.0 dur_mean=33.7 le30=0.5487 gt60=0.1319
+GROUP persistent var=rem_base bin=>10 n=27 dur_med=74.0 dur_p25=18.0 dur_p75=74.0 dur_mean=58.5 le30=0.3333 gt60=0.5556
+GROUP persistent var=redeploy_hold bin=<10 n=0
+GROUP persistent var=redeploy_hold bin==10 n=688 dur_med=30.0 dur_p25=12.0 dur_p75=45.0 dur_mean=34.8 le30=0.5363 gt60=0.1497
+GROUP persistent var=redeploy_hold bin=11-12 n=0
+GROUP persistent var=redeploy_hold bin=>12 n=0
+GROUP persistent var=redeploy_lag bin=0 n=536 dur_med=30.0 dur_p25=11.0 dur_p75=48.0 dur_mean=36.3 le30=0.5410 gt60=0.1810
+GROUP persistent var=redeploy_lag bin=1-3 n=98 dur_med=22.0 dur_p25=13.0 dur_p75=38.0 dur_mean=24.0 le30=0.5000 gt60=0.0000
+GROUP persistent var=redeploy_lag bin=4-7 n=4 dur_med=38.0 dur_p25=35.5 dur_p75=38.0 dur_mean=35.5 le30=0.2500 gt60=0.0000
+GROUP persistent var=redeploy_lag bin=8-14 n=0
+GROUP persistent var=redeploy_lag bin=>14 n=50 dur_med=29.0 dur_p25=29.0 dur_p75=45.0 dur_mean=39.8 le30=0.5800 gt60=0.1200
+GROUP persistent var=exit_gap_first bin=<=-5 n=54 dur_med=29.0 dur_p25=29.0 dur_p75=45.0 dur_mean=39.5 le30=0.5556 gt60=0.1111
+GROUP persistent var=exit_gap_first bin=-4..-1 n=98 dur_med=22.0 dur_p25=13.0 dur_p75=38.0 dur_mean=24.0 le30=0.5000 gt60=0.0000
+GROUP persistent var=exit_gap_first bin=0 n=509 dur_med=28.0 dur_p25=11.0 dur_p75=48.0 dur_mean=35.1 le30=0.5521 gt60=0.1611
+GROUP persistent var=exit_gap_first bin=1-4 n=27 dur_med=74.0 dur_p25=18.0 dur_p75=74.0 dur_mean=58.5 le30=0.3333 gt60=0.5556
+GROUP persistent var=exit_gap_first bin=5-9 n=0
+GROUP persistent var=exit_gap_first bin=>=10 n=0
+GROUP persistent var=nb bin=1 n=262 dur_med=11.0 dur_p25=10.0 dur_p75=13.0 dur_mean=13.0 le30=0.9695 gt60=0.0000
+GROUP persistent var=nb bin=2 n=162 dur_med=29.0 dur_p25=20.2 dur_p75=33.0 dur_mean=28.7 le30=0.5864 gt60=0.0000
+GROUP persistent var=nb bin=3 n=128 dur_med=38.0 dur_p25=35.0 dur_p75=45.0 dur_mean=41.1 le30=0.2031 gt60=0.0781
+GROUP persistent var=nb bin=4-5 n=77 dur_med=56.0 dur_p25=48.0 dur_p75=80.0 dur_mean=61.2 le30=0.0000 gt60=0.3636
+GROUP persistent var=nb bin=>=6 n=65 dur_med=94.0 dur_p25=74.0 dur_p75=100.0 dur_mean=92.9 le30=0.0000 gt60=1.0000
+GROUP persistent var=np_ bin=1 n=319 dur_med=11.0 dur_p25=10.0 dur_p75=18.0 dur_mean=16.7 le30=0.8903 gt60=0.0000
+GROUP persistent var=np_ bin=2 n=132 dur_med=31.0 dur_p25=20.0 dur_p75=35.0 dur_mean=30.2 le30=0.4924 gt60=0.0606
+GROUP persistent var=np_ bin=3 n=128 dur_med=40.5 dur_p25=35.0 dur_p75=48.0 dur_mean=44.6 le30=0.2031 gt60=0.1250
+GROUP persistent var=np_ bin=4-5 n=55 dur_med=56.0 dur_p25=45.0 dur_p75=70.0 dur_mean=60.7 le30=0.0000 gt60=0.3455
+GROUP persistent var=np_ bin=>=6 n=60 dur_med=94.0 dur_p25=80.0 dur_p75=104.0 dur_mean=94.8 le30=0.0000 gt60=1.0000
+GROUP force3 var=rem_base bin=<=0 n=0
+GROUP force3 var=rem_base bin=1-2 n=6 dur_med=18.0 dur_p25=18.0 dur_p75=18.0 dur_mean=18.0 le30=1.0000 gt60=0.0000
+GROUP force3 var=rem_base bin=3-5 n=52 dur_med=154.0 dur_p25=154.0 dur_p75=154.0 dur_mean=147.5 le30=0.0000 gt60=0.9423
+GROUP force3 var=rem_base bin=6-9 n=0
+GROUP force3 var=rem_base bin=10 n=0
+GROUP force3 var=rem_base bin=>10 n=0
+GROUP force3 var=redeploy_hold bin=<10 n=0
+GROUP force3 var=redeploy_hold bin==10 n=52 dur_med=154.0 dur_p25=154.0 dur_p75=154.0 dur_mean=147.5 le30=0.0000 gt60=0.9423
+GROUP force3 var=redeploy_hold bin=11-12 n=0
+GROUP force3 var=redeploy_hold bin=>12 n=0
+GROUP force3 var=redeploy_lag bin=0 n=52 dur_med=154.0 dur_p25=154.0 dur_p75=154.0 dur_mean=147.5 le30=0.0000 gt60=0.9423
+GROUP force3 var=redeploy_lag bin=1-3 n=0
+GROUP force3 var=redeploy_lag bin=4-7 n=0
+GROUP force3 var=redeploy_lag bin=8-14 n=0
+GROUP force3 var=redeploy_lag bin=>14 n=0
+GROUP force3 var=exit_gap_first bin=<=-5 n=0
+GROUP force3 var=exit_gap_first bin=-4..-1 n=0
+GROUP force3 var=exit_gap_first bin=0 n=0
+GROUP force3 var=exit_gap_first bin=1-4 n=58 dur_med=154.0 dur_p25=154.0 dur_p75=154.0 dur_mean=134.1 le30=0.1034 gt60=0.8448
+GROUP force3 var=exit_gap_first bin=5-9 n=0
+GROUP force3 var=exit_gap_first bin=>=10 n=0
+GROUP force3 var=nb bin=1 n=6 dur_med=18.0 dur_p25=18.0 dur_p75=18.0 dur_mean=18.0 le30=1.0000 gt60=0.0000
+GROUP force3 var=nb bin=2 n=0
+GROUP force3 var=nb bin=3 n=0
+GROUP force3 var=nb bin=4-5 n=3 dur_med=41.0 dur_p25=41.0 dur_p75=41.0 dur_mean=41.0 le30=0.0000 gt60=0.0000
+GROUP force3 var=nb bin=>=6 n=49 dur_med=154.0 dur_p25=154.0 dur_p75=154.0 dur_mean=154.0 le30=0.0000 gt60=1.0000
+GROUP force3 var=np_ bin=1 n=6 dur_med=18.0 dur_p25=18.0 dur_p75=18.0 dur_mean=18.0 le30=1.0000 gt60=0.0000
+GROUP force3 var=np_ bin=2 n=0
+GROUP force3 var=np_ bin=3 n=0
+GROUP force3 var=np_ bin=4-5 n=3 dur_med=41.0 dur_p25=41.0 dur_p75=41.0 dur_mean=41.0 le30=0.0000 gt60=0.0000
+GROUP force3 var=np_ bin=>=6 n=49 dur_med=154.0 dur_p25=154.0 dur_p75=154.0 dur_mean=154.0 le30=0.0000 gt60=1.0000
+GROUP stop2 var=rem_base bin=<=0 n=0
+GROUP stop2 var=rem_base bin=1-2 n=111 dur_med=18.0 dur_p25=18.0 dur_p75=38.0 dur_mean=30.3 le30=0.7387 gt60=0.0901
+GROUP stop2 var=rem_base bin=3-5 n=158 dur_med=29.5 dur_p25=18.0 dur_p75=50.0 dur_mean=35.7 le30=0.5000 gt60=0.1139
+GROUP stop2 var=rem_base bin=6-9 n=20 dur_med=50.0 dur_p25=18.0 dur_p75=52.0 dur_mean=39.1 le30=0.4500 gt60=0.2000
+GROUP stop2 var=rem_base bin=10 n=0
+GROUP stop2 var=rem_base bin=>10 n=0
+GROUP stop2 var=redeploy_hold bin=<10 n=24 dur_med=45.0 dur_p25=45.0 dur_p75=45.0 dur_mean=45.0 le30=0.2083 gt60=0.1250
+GROUP stop2 var=redeploy_hold bin==10 n=88 dur_med=52.0 dur_p25=48.0 dur_p75=67.0 dur_mean=56.4 le30=0.0341 gt60=0.3295
+GROUP stop2 var=redeploy_hold bin=11-12 n=0
+GROUP stop2 var=redeploy_hold bin=>12 n=0
+GROUP stop2 var=redeploy_lag bin=0 n=46 dur_med=48.0 dur_p25=48.0 dur_p75=53.0 dur_mean=56.5 le30=0.0000 gt60=0.2174
+GROUP stop2 var=redeploy_lag bin=1-3 n=33 dur_med=50.0 dur_p25=31.0 dur_p75=52.0 dur_mean=44.6 le30=0.2424 gt60=0.1515
+GROUP stop2 var=redeploy_lag bin=4-7 n=14 dur_med=73.0 dur_p25=73.0 dur_p75=73.0 dur_mean=73.0 le30=0.0000 gt60=1.0000
+GROUP stop2 var=redeploy_lag bin=8-14 n=16 dur_med=45.0 dur_p25=45.0 dur_p75=45.0 dur_mean=45.1 le30=0.0000 gt60=0.0000
+GROUP stop2 var=redeploy_lag bin=>14 n=3 dur_med=75.0 dur_p25=75.0 dur_p75=75.0 dur_mean=75.0 le30=0.0000 gt60=1.0000
+GROUP stop2 var=exit_gap_first bin=<=-5 n=0
+GROUP stop2 var=exit_gap_first bin=-4..-1 n=0
+GROUP stop2 var=exit_gap_first bin=0 n=0
+GROUP stop2 var=exit_gap_first bin=1-4 n=242 dur_med=18.0 dur_p25=18.0 dur_p75=47.5 dur_mean=31.0 le30=0.6446 gt60=0.0579
+GROUP stop2 var=exit_gap_first bin=5-9 n=47 dur_med=50.0 dur_p25=22.0 dur_p75=73.0 dur_mean=48.8 le30=0.2979 gt60=0.3830
+GROUP stop2 var=exit_gap_first bin=>=10 n=0
+GROUP stop2 var=nb bin=1 n=178 dur_med=18.0 dur_p25=18.0 dur_p75=18.0 dur_mean=21.2 le30=0.9157 gt60=0.0000
+GROUP stop2 var=nb bin=2 n=42 dur_med=45.0 dur_p25=38.0 dur_p75=50.0 dur_mean=42.4 le30=0.1667 gt60=0.0000
+GROUP stop2 var=nb bin=3 n=6 dur_med=53.0 dur_p25=31.0 dur_p75=75.0 dur_mean=53.0 le30=0.0000 gt60=0.5000
+GROUP stop2 var=nb bin=4-5 n=55 dur_med=53.0 dur_p25=48.0 dur_p75=69.0 dur_mean=57.8 le30=0.0000 gt60=0.3818
+GROUP stop2 var=nb bin=>=6 n=8 dur_med=93.0 dur_p25=93.0 dur_p75=93.0 dur_mean=93.0 le30=0.0000 gt60=1.0000
+GROUP stop2 var=np_ bin=1 n=177 dur_med=18.0 dur_p25=18.0 dur_p75=18.0 dur_mean=21.2 le30=0.9153 gt60=0.0000
+GROUP stop2 var=np_ bin=2 n=24 dur_med=45.0 dur_p25=29.0 dur_p75=45.0 dur_mean=38.3 le30=0.3333 gt60=0.0000
+GROUP stop2 var=np_ bin=3 n=25 dur_med=50.0 dur_p25=38.0 dur_p75=50.0 dur_mean=47.8 le30=0.0000 gt60=0.1200
+GROUP stop2 var=np_ bin=4-5 n=54 dur_med=53.0 dur_p25=48.0 dur_p75=71.0 dur_mean=57.7 le30=0.0000 gt60=0.3704
+GROUP stop2 var=np_ bin=>=6 n=9 dur_med=93.0 dur_p25=93.0 dur_p75=93.0 dur_mean=89.8 le30=0.0000 gt60=1.0000
+GROUP earn_filter var=rem_base bin=<=0 n=0
+GROUP earn_filter var=rem_base bin=1-2 n=0
+GROUP earn_filter var=rem_base bin=3-5 n=0
+GROUP earn_filter var=rem_base bin=6-9 n=0
+GROUP earn_filter var=rem_base bin=10 n=649 dur_med=30.0 dur_p25=12.0 dur_p75=45.0 dur_mean=34.3 le30=0.5362 gt60=0.1356
+GROUP earn_filter var=rem_base bin=>10 n=5 dur_med=45.0 dur_p25=11.0 dur_p75=105.0 dur_mean=64.4 le30=0.4000 gt60=0.4000
+GROUP earn_filter var=redeploy_hold bin=<10 n=0
+GROUP earn_filter var=redeploy_hold bin==10 n=648 dur_med=30.0 dur_p25=12.0 dur_p75=45.0 dur_mean=34.7 le30=0.5309 gt60=0.1389
+GROUP earn_filter var=redeploy_hold bin=11-12 n=0
+GROUP earn_filter var=redeploy_hold bin=>12 n=0
+GROUP earn_filter var=redeploy_lag bin=0 n=496 dur_med=30.0 dur_p25=11.8 dur_p75=48.0 dur_mean=36.3 le30=0.5343 gt60=0.1694
+GROUP earn_filter var=redeploy_lag bin=1-3 n=98 dur_med=22.0 dur_p25=13.0 dur_p75=38.0 dur_mean=24.0 le30=0.5000 gt60=0.0000
+GROUP earn_filter var=redeploy_lag bin=4-7 n=4 dur_med=38.0 dur_p25=35.5 dur_p75=38.0 dur_mean=35.5 le30=0.2500 gt60=0.0000
+GROUP earn_filter var=redeploy_lag bin=8-14 n=0
+GROUP earn_filter var=redeploy_lag bin=>14 n=50 dur_med=29.0 dur_p25=29.0 dur_p75=45.0 dur_mean=39.8 le30=0.5800 gt60=0.1200
+GROUP earn_filter var=exit_gap_first bin=<=-5 n=54 dur_med=29.0 dur_p25=29.0 dur_p75=45.0 dur_mean=39.5 le30=0.5556 gt60=0.1111
+GROUP earn_filter var=exit_gap_first bin=-4..-1 n=98 dur_med=22.0 dur_p25=13.0 dur_p75=38.0 dur_mean=24.0 le30=0.5000 gt60=0.0000
+GROUP earn_filter var=exit_gap_first bin=0 n=491 dur_med=30.0 dur_p25=12.0 dur_p75=48.0 dur_mean=36.0 le30=0.5356 gt60=0.1670
+GROUP earn_filter var=exit_gap_first bin=1-4 n=5 dur_med=45.0 dur_p25=11.0 dur_p75=105.0 dur_mean=64.4 le30=0.4000 gt60=0.4000
+GROUP earn_filter var=exit_gap_first bin=5-9 n=0
+GROUP earn_filter var=exit_gap_first bin=>=10 n=0
+GROUP earn_filter var=nb bin=1 n=238 dur_med=11.0 dur_p25=10.0 dur_p75=13.0 dur_mean=13.1 le30=0.9664 gt60=0.0000
+GROUP earn_filter var=nb bin=2 n=161 dur_med=29.0 dur_p25=20.0 dur_p75=33.0 dur_mean=28.7 le30=0.5839 gt60=0.0000
+GROUP earn_filter var=nb bin=3 n=128 dur_med=38.0 dur_p25=35.0 dur_p75=45.0 dur_mean=41.1 le30=0.2031 gt60=0.0781
+GROUP earn_filter var=nb bin=4-5 n=75 dur_med=56.0 dur_p25=48.0 dur_p75=80.0 dur_mean=61.7 le30=0.0000 gt60=0.3733
+GROUP earn_filter var=nb bin=>=6 n=52 dur_med=100.0 dur_p25=80.0 dur_p75=105.0 dur_mean=95.7 le30=0.0000 gt60=1.0000
+GROUP earn_filter var=np_ bin=1 n=295 dur_med=12.0 dur_p25=10.0 dur_p75=22.5 dur_mean=17.1 le30=0.8814 gt60=0.0000
+GROUP earn_filter var=np_ bin=2 n=131 dur_med=31.0 dur_p25=20.0 dur_p75=35.0 dur_mean=30.2 le30=0.4885 gt60=0.0611
+GROUP earn_filter var=np_ bin=3 n=128 dur_med=40.5 dur_p25=35.0 dur_p75=48.0 dur_mean=44.6 le30=0.2031 gt60=0.1250
+GROUP earn_filter var=np_ bin=4-5 n=53 dur_med=56.0 dur_p25=45.0 dur_p75=70.0 dur_mean=61.3 le30=0.0000 gt60=0.3585
+GROUP earn_filter var=np_ bin=>=6 n=47 dur_med=100.0 dur_p25=90.0 dur_p75=105.0 dur_mean=98.5 le30=0.0000 gt60=1.0000
+GROUP pretend_skip var=rem_base bin=<=0 n=0
+GROUP pretend_skip var=rem_base bin=1-2 n=0
+GROUP pretend_skip var=rem_base bin=3-5 n=0
+GROUP pretend_skip var=rem_base bin=6-9 n=0
+GROUP pretend_skip var=rem_base bin=10 n=18 dur_med=10.5 dur_p25=10.0 dur_p75=11.0 dur_mean=11.2 le30=1.0000 gt60=0.0000
+GROUP pretend_skip var=rem_base bin=>10 n=22 dur_med=74.0 dur_p25=19.8 dur_p75=74.0 dur_mean=57.1 le30=0.3182 gt60=0.5909
+GROUP pretend_skip var=redeploy_hold bin=<10 n=0
+GROUP pretend_skip var=redeploy_hold bin==10 n=40 dur_med=14.0 dur_p25=11.0 dur_p75=74.0 dur_mean=36.5 le30=0.6250 gt60=0.3250
+GROUP pretend_skip var=redeploy_hold bin=11-12 n=0
+GROUP pretend_skip var=redeploy_hold bin=>12 n=0
+GROUP pretend_skip var=redeploy_lag bin=0 n=40 dur_med=14.0 dur_p25=11.0 dur_p75=74.0 dur_mean=36.5 le30=0.6250 gt60=0.3250
+GROUP pretend_skip var=redeploy_lag bin=1-3 n=0
+GROUP pretend_skip var=redeploy_lag bin=4-7 n=0
+GROUP pretend_skip var=redeploy_lag bin=8-14 n=0
+GROUP pretend_skip var=redeploy_lag bin=>14 n=0
+GROUP pretend_skip var=exit_gap_first bin=<=-5 n=0
+GROUP pretend_skip var=exit_gap_first bin=-4..-1 n=0
+GROUP pretend_skip var=exit_gap_first bin=0 n=18 dur_med=10.5 dur_p25=10.0 dur_p75=11.0 dur_mean=11.2 le30=1.0000 gt60=0.0000
+GROUP pretend_skip var=exit_gap_first bin=1-4 n=22 dur_med=74.0 dur_p25=19.8 dur_p75=74.0 dur_mean=57.1 le30=0.3182 gt60=0.5909
+GROUP pretend_skip var=exit_gap_first bin=5-9 n=0
+GROUP pretend_skip var=exit_gap_first bin=>=10 n=0
+GROUP pretend_skip var=nb bin=1 n=24 dur_med=11.0 dur_p25=10.0 dur_p75=11.0 dur_mean=11.7 le30=1.0000 gt60=0.0000
+GROUP pretend_skip var=nb bin=2 n=1 dur_med=25.0 dur_p25=25.0 dur_p75=25.0 dur_mean=25.0 le30=1.0000 gt60=0.0000
+GROUP pretend_skip var=nb bin=3 n=0
+GROUP pretend_skip var=nb bin=4-5 n=2 dur_med=45.0 dur_p25=45.0 dur_p75=45.0 dur_mean=45.0 le30=0.0000 gt60=0.0000
+GROUP pretend_skip var=nb bin=>=6 n=13 dur_med=74.0 dur_p25=74.0 dur_p75=94.0 dur_mean=81.7 le30=0.0000 gt60=1.0000
+GROUP pretend_skip var=np_ bin=1 n=24 dur_med=11.0 dur_p25=10.0 dur_p75=11.0 dur_mean=11.7 le30=1.0000 gt60=0.0000
+GROUP pretend_skip var=np_ bin=2 n=1 dur_med=25.0 dur_p25=25.0 dur_p75=25.0 dur_mean=25.0 le30=1.0000 gt60=0.0000
+GROUP pretend_skip var=np_ bin=3 n=0
+GROUP pretend_skip var=np_ bin=4-5 n=2 dur_med=45.0 dur_p25=45.0 dur_p75=45.0 dur_mean=45.0 le30=0.0000 gt60=0.0000
+GROUP pretend_skip var=np_ bin=>=6 n=13 dur_med=74.0 dur_p25=74.0 dur_p75=94.0 dur_mean=81.7 le30=0.0000 gt60=1.0000
+GROUP first_ep_per_arm_seed var=rem_base bin=<=0 n=0
+GROUP first_ep_per_arm_seed var=rem_base bin=1-2 n=29 dur_med=18.0 dur_p25=18.0 dur_p75=18.0 dur_mean=21.0 le30=0.9655 gt60=0.0000
+GROUP first_ep_per_arm_seed var=rem_base bin=3-5 n=80 dur_med=154.0 dur_p25=50.0 dur_p75=154.0 dur_mean=109.1 le30=0.0875 gt60=0.7375
+GROUP first_ep_per_arm_seed var=rem_base bin=6-9 n=5 dur_med=50.0 dur_p25=50.0 dur_p75=50.0 dur_mean=50.0 le30=0.0000 gt60=0.0000
+GROUP first_ep_per_arm_seed var=rem_base bin=10 n=45 dur_med=16.0 dur_p25=10.0 dur_p75=26.0 dur_mean=16.9 le30=1.0000 gt60=0.0000
+GROUP first_ep_per_arm_seed var=rem_base bin=>10 n=19 dur_med=74.0 dur_p25=35.0 dur_p75=74.0 dur_mean=61.9 le30=0.2632 gt60=0.6842
+GROUP first_ep_per_arm_seed var=redeploy_hold bin=<10 n=3 dur_med=45.0 dur_p25=45.0 dur_p75=45.0 dur_mean=45.0 le30=0.0000 gt60=0.0000
+GROUP first_ep_per_arm_seed var=redeploy_hold bin==10 n=139 dur_med=73.0 dur_p25=18.0 dur_p75=154.0 dur_mean=76.7 le30=0.3597 gt60=0.5180
+GROUP first_ep_per_arm_seed var=redeploy_hold bin=11-12 n=0
+GROUP first_ep_per_arm_seed var=redeploy_hold bin=>12 n=0
+GROUP first_ep_per_arm_seed var=redeploy_lag bin=0 n=112 dur_med=74.0 dur_p25=16.0 dur_p75=154.0 dur_mean=80.2 le30=0.4464 gt60=0.5179
+GROUP first_ep_per_arm_seed var=redeploy_lag bin=1-3 n=13 dur_med=50.0 dur_p25=50.0 dur_p75=50.0 dur_mean=50.0 le30=0.0000 gt60=0.0000
+GROUP first_ep_per_arm_seed var=redeploy_lag bin=4-7 n=14 dur_med=73.0 dur_p25=73.0 dur_p75=73.0 dur_mean=73.0 le30=0.0000 gt60=1.0000
+GROUP first_ep_per_arm_seed var=redeploy_lag bin=8-14 n=3 dur_med=45.0 dur_p25=45.0 dur_p75=45.0 dur_mean=45.0 le30=0.0000 gt60=0.0000
+GROUP first_ep_per_arm_seed var=redeploy_lag bin=>14 n=0
+GROUP first_ep_per_arm_seed var=exit_gap_first bin=<=-5 n=0
+GROUP first_ep_per_arm_seed var=exit_gap_first bin=-4..-1 n=0
+GROUP first_ep_per_arm_seed var=exit_gap_first bin=0 n=45 dur_med=16.0 dur_p25=10.0 dur_p75=26.0 dur_mean=16.9 le30=1.0000 gt60=0.0000
+GROUP first_ep_per_arm_seed var=exit_gap_first bin=1-4 n=106 dur_med=74.0 dur_p25=18.0 dur_p75=154.0 dur_mean=85.8 le30=0.3774 gt60=0.5472
+GROUP first_ep_per_arm_seed var=exit_gap_first bin=5-9 n=27 dur_med=73.0 dur_p25=50.0 dur_p75=73.0 dur_mean=61.9 le30=0.0000 gt60=0.5185
+GROUP first_ep_per_arm_seed var=exit_gap_first bin=>=10 n=0
+GROUP first_ep_per_arm_seed var=nb bin=1 n=71 dur_med=16.0 dur_p25=11.0 dur_p75=18.0 dur_mean=16.3 le30=0.9859 gt60=0.0000
+GROUP first_ep_per_arm_seed var=nb bin=2 n=28 dur_med=45.0 dur_p25=26.0 dur_p75=50.0 dur_mean=38.9 le30=0.4286 gt60=0.0000
+GROUP first_ep_per_arm_seed var=nb bin=3 n=3 dur_med=30.0 dur_p25=30.0 dur_p75=30.0 dur_mean=30.0 le30=1.0000 gt60=0.0000
+GROUP first_ep_per_arm_seed var=nb bin=4-5 n=18 dur_med=73.0 dur_p25=73.0 dur_p75=73.0 dur_mean=66.1 le30=0.0000 gt60=0.7778
+GROUP first_ep_per_arm_seed var=nb bin=>=6 n=58 dur_med=154.0 dur_p25=154.0 dur_p75=154.0 dur_mean=137.8 le30=0.0000 gt60=1.0000
+GROUP first_ep_per_arm_seed var=np_ bin=1 n=71 dur_med=16.0 dur_p25=11.0 dur_p75=18.0 dur_mean=16.3 le30=0.9859 gt60=0.0000
+GROUP first_ep_per_arm_seed var=np_ bin=2 n=15 dur_med=26.0 dur_p25=26.0 dur_p75=26.0 dur_mean=29.3 le30=0.8000 gt60=0.0000
+GROUP first_ep_per_arm_seed var=np_ bin=3 n=16 dur_med=50.0 dur_p25=50.0 dur_p75=50.0 dur_mean=46.2 le30=0.1875 gt60=0.0000
+GROUP first_ep_per_arm_seed var=np_ bin=4-5 n=18 dur_med=73.0 dur_p25=73.0 dur_p75=73.0 dur_mean=66.1 le30=0.0000 gt60=0.7778
+GROUP first_ep_per_arm_seed var=np_ bin=>=6 n=58 dur_med=154.0 dur_p25=154.0 dur_p75=154.0 dur_mean=137.8 le30=0.0000 gt60=1.0000
+OLSLOG all9 vars=rem_base+redeploy_hold+redeploy_lag n=852 R2=0.2444 beta_rem_base=-0.430 beta_redeploy_hold=+0.158 beta_redeploy_lag=+0.114
+OLSLOG all9 vars=exit_gap_first+redeploy_hold+redeploy_lag n=852 R2=0.1151 beta_exit_gap_first=+0.511 beta_redeploy_hold=+0.245 beta_redeploy_lag=+0.545
+OLSLOG oneoff_force_stop vars=rem_base+redeploy_hold+redeploy_lag n=164 R2=0.1800 beta_rem_base=-0.133 beta_redeploy_hold=+0.380 beta_redeploy_lag=+0.203
+OLSLOG oneoff_force_stop vars=exit_gap_first+redeploy_hold+redeploy_lag n=164 R2=0.1800 beta_exit_gap_first=-0.133 beta_redeploy_hold=+0.380 beta_redeploy_lag=+0.203
+OLSLOG persistent vars=rem_base+redeploy_lag n=688 R2=0.0371 beta_rem_base=+0.106 beta_redeploy_lag=+0.105
+OLSLOG persistent vars=exit_gap_first+redeploy_lag n=688 R2=0.0371 beta_exit_gap_first=+2.723 beta_redeploy_lag=+2.818
+OLSLOG force3 vars=rem_base n=52 R2=0.1837 beta_rem_base=+0.132
+OLSLOG force3 vars=exit_gap_first n=52 R2=0.1837 beta_exit_gap_first=+0.132
+OLSLOG stop2 vars=rem_base+redeploy_hold+redeploy_lag n=112 R2=0.3606 beta_rem_base=-0.099 beta_redeploy_hold=+0.315 beta_redeploy_lag=+0.278
+OLSLOG stop2 vars=exit_gap_first+redeploy_hold+redeploy_lag n=112 R2=0.3606 beta_exit_gap_first=-0.099 beta_redeploy_hold=+0.315 beta_redeploy_lag=+0.278
+OLSLOG earn_filter vars=rem_base+redeploy_lag n=648 R2=0.0204 beta_rem_base=+0.036 beta_redeploy_lag=+0.099
+OLSLOG earn_filter vars=exit_gap_first+redeploy_lag n=648 R2=0.0204 beta_exit_gap_first=+2.100 beta_redeploy_lag=+2.198
+TRIALS1877 episodes=1079 (1041 uncensored) from 9 existing perturbation arms x30 seeds, new_param_search=0, bins fixed descriptive, episodes non-independent (same seed across arms, persistent arms recur, force episodes repeat across seeds)
+NOTE1877 Hd=10 by construction: first/redeploy holding periods are 10 unless exit deferred (limit-down/suspension, >10) or truncated by force/stop (<10) or window end; nb/np_ are mechanically tied to duration (more unmatched rounds = longer episode) and are shown only as accounting identity, not as cause; pooled correlations confounded by arm mix (earn_filter 676/1079 episodes; rem_base ~10 for persistent vs 1-9 truncation remainder for force/stop), read strata first.
+REDEPLOY_PRESENT all9 present=True n=852 dur_med=35.0 dur_p25=13.0 dur_p75=53.0 le30=0.4425 gt60=0.2160
+REDEPLOY_PRESENT all9 present=False n=189 dur_med=18.0 dur_p25=18.0 dur_p75=18.0 le30=0.9206 gt60=0.0000
+REDEPLOY_PRESENT oneoff_force_stop present=True n=164 dur_med=54.0 dur_p25=48.0 dur_p75=154.0 le30=0.0488 gt60=0.4939
+REDEPLOY_PRESENT oneoff_force_stop present=False n=183 dur_med=18.0 dur_p25=18.0 dur_p75=18.0 le30=0.9180 gt60=0.0000
+REDEPLOY_PRESENT persistent present=True n=688 dur_med=30.0 dur_p25=12.0 dur_p75=45.0 le30=0.5363 gt60=0.1497
+REDEPLOY_PRESENT persistent present=False n=6 dur_med=18.5 dur_p25=18.0 dur_p75=23.5 le30=1.0000 gt60=0.0000
+REDEPLOY_PRESENT force3 present=True n=52 dur_med=154.0 dur_p25=154.0 dur_p75=154.0 le30=0.0000 gt60=0.9423
+REDEPLOY_PRESENT force3 present=False n=6 dur_med=18.0 dur_p25=18.0 dur_p75=18.0 le30=1.0000 gt60=0.0000
+REDEPLOY_PRESENT stop2 present=True n=112 dur_med=50.0 dur_p25=45.0 dur_p75=63.2 le30=0.0714 gt60=0.2857
+REDEPLOY_PRESENT stop2 present=False n=177 dur_med=18.0 dur_p25=18.0 dur_p75=18.0 le30=0.9153 gt60=0.0000
+REDEPLOY_PRESENT earn_filter present=True n=648 dur_med=30.0 dur_p25=12.0 dur_p75=45.0 le30=0.5309 gt60=0.1389
+REDEPLOY_PRESENT earn_filter present=False n=6 dur_med=18.5 dur_p25=18.0 dur_p75=23.5 le30=1.0000 gt60=0.0000
+REDEPLOY_PRESENT pretend_skip present=True n=40 dur_med=14.0 dur_p25=11.0 dur_p75=74.0 le30=0.6250 gt60=0.3250
+HOLDALL arm=baseline n_trades=2940 hold_med=10.0 eq10=1.0000 lt10=0.0000 gt10=0.0000 min=10 max=10
+HOLDALL arm=force_any n_trades=2953 hold_med=10.0 eq10=0.9946 lt10=0.0054 gt10=0.0000 min=6 max=10
+HOLDALL arm=force_low3 n_trades=2953 hold_med=10.0 eq10=0.9946 lt10=0.0054 gt10=0.0000 min=6 max=10
+HOLDALL arm=force_st n_trades=2950 hold_med=10.0 eq10=0.9956 lt10=0.0044 gt10=0.0000 min=7 max=10
+HOLDALL arm=force_susp n_trades=2953 hold_med=10.0 eq10=0.9956 lt10=0.0044 gt10=0.0000 min=6 max=10
+HOLDALL arm=stop8 n_trades=2992 hold_med=10.0 eq10=0.9138 lt10=0.0862 gt10=0.0000 min=3 max=10
+HOLDALL arm=stop12 n_trades=2943 hold_med=10.0 eq10=0.9711 lt10=0.0289 gt10=0.0000 min=5 max=10
+HOLDALL arm=earn_filter n_trades=2787 hold_med=10.0 eq10=0.9986 lt10=0.0000 gt10=0.0014 min=10 max=13
+HOLDALL arm=pretend_sealed n_trades=2940 hold_med=10.0 eq10=1.0000 lt10=0.0000 gt10=0.0000 min=10 max=10
+HOLDALL arm=skip_sealed n_trades=2940 hold_med=10.0 eq10=1.0000 lt10=0.0000 gt10=0.0000 min=10 max=10
