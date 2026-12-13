@@ -1,0 +1,22 @@
+S0 current_all_unassigned trigger=True outcome=EARLY_FINALIZE_V2_VERBATIM_NO_GO_REFUSE_DENOM
+CHECK S0_current_triggers_v2 PASS
+S1 all_ontime_0800 trigger=False outcome=REJUDGE_REQUIRED_NOT_GO
+CHECK S1_all_ontime_only_rejudge_not_go PASS
+S2 F3_late_0831 trigger=True outcome=EARLY_FINALIZE_V2_VERBATIM_NO_GO_REFUSE_DENOM
+CHECK S2_one_late_triggers PASS
+S3 F2_ts_missing trigger=True outcome=EARLY_FINALIZE_V2_VERBATIM_NO_GO_REFUSE_DENOM
+CHECK S3_missing_ts_triggers PASS
+S4 oral_only_no_landing trigger=True outcome=EARLY_FINALIZE_V2_VERBATIM_NO_GO_REFUSE_DENOM
+CHECK S4_oral_only_triggers PASS
+S5 all_late_0859 trigger=True outcome=EARLY_FINALIZE_V2_VERBATIM_NO_GO_REFUSE_DENOM note=record_next_round_only
+CHECK S5_late_before_0900_still_v2_no_spot_change PASS
+S6 boundary_0830 trigger=False outcome=REJUDGE_REQUIRED_NOT_GO
+CHECK S6_boundary_inclusive_ontime PASS
+S7 F5_is_author trigger=True outcome=EARLY_FINALIZE_V2_VERBATIM_NO_GO_REFUSE_DENOM
+CHECK S7_F5_author_triggers PASS
+S8 F1_command_partial trigger=True outcome=EARLY_FINALIZE_V2_VERBATIM_NO_GO_REFUSE_DENOM
+CHECK S8_partial_command_triggers PASS
+CHECK deadline_before_announce_30min_buffer PASS
+CHECK required_evidence_five_elements PASS
+CHECK no_auto_go_outcome_exists PASS
+SUMMARY checks=12 pass=12 fail=0 trials=0 正式过线=0
