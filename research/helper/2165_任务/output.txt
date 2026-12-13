@@ -1,0 +1,29 @@
+ORDER清单:
+  S0 原始行冻结留档(不原地改,转换产生新行+转换日志)
+  S1 占位扫描:仅check_date/ind_through两日期字段查=='UNVERIFIED';data_status=='UNVERIFIED'是合法四值之一,禁止转换
+  S2 生成器侧转换点(校验前唯一转换点):两日期字段占位->None,逐处记日志;其余字段一律不转;转换幂等
+  S3 字段集:49字段齐(含新增censored),缺/多字段先拒,不进入枚举判定
+  S4 枚举:state/prev含HALVE不含REDUCE;verdict=MISSED_GAIN/AVOIDED_LOSS/None,死值FALSE_STOP/CENSORED/简写拒
+  S5 censored正交:int{0,1}或None,bool禁;与verdict任意组合合法
+  S6 data_status:月检O(None=月末未填,填须四值);逐笔R(None拒,未核实沿2159)
+  S7 日期条件:残留占位串恒拒BAD_FORMAT;PENDING双None可;counted=0落点check_date可None但ind_through须合法日期;counted=1非PENDING任一None=MISSING;非None须合法YYYY-MM-DD
+  S8 处置唯一:按S3->S7首个错误定唯一REJECT码;全过=PASS(可带转换日志);不叠加多处置、不事后改码
+PASS 落点counted0占位转None后过 got=PASS log=['check_date:UNVERIFIED->None']
+PASS 模板PENDING双占位转None后过 got=PASS log=['check_date:UNVERIFIED->None', 'ind_through:UNVERIFIED->None']
+PASS HALVE+MISSED_GAIN+censored1+data_statusNone月检过 got=PASS log=[]
+PASS data_status=UNVERIFIED合法值不转换过 got=PASS log=[]
+PASS AVOIDED_LOSS+censored1共现过 got=PASS log=[]
+PASS 漏转:占位直入校验器恒拒 got=REJECT:BAD_FORMAT:check_date exp=REJECT:BAD_FORMAT:check_date
+PASS counted1占位转None后仍MISSING不放行 got=REJECT:MISSING:check_date exp=REJECT:MISSING:check_date
+PASS counted0但ind_through占位转None后MISSING got=REJECT:MISSING:ind_through exp=REJECT:MISSING:ind_through
+PASS 逐笔data_statusNone拒 got=REJECT:MISSING:data_status exp=REJECT:MISSING:data_status
+PASS REDUCE死值拒 got=REJECT:BAD_ENUM:state exp=REJECT:BAD_ENUM:state
+PASS FALSE_STOP死值拒 got=REJECT:BAD_ENUM:verdict exp=REJECT:BAD_ENUM:verdict
+PASS CENSORED作verdict拒 got=REJECT:BAD_ENUM:verdict exp=REJECT:BAD_ENUM:verdict
+PASS censored=True拒 got=REJECT:BAD_CENSORED exp=REJECT:BAD_CENSORED
+PASS 乱序捕获:校验先于转换误拒落点行 
+PASS 误转捕获:全字段转换毁data_status合法值 
+PASS 转换幂等:二次转换无日志结果不变 
+PASS 处置唯一:多错按序只报首错 REJECT:BAD_ENUM:state
+PASS 原始行冻结:转换不原地改 
+SUMMARY checks=18 pass=18 fail=0
