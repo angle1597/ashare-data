@@ -2996,8 +2996,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 2283. 2278双人复算环境一致性判据：复算环境/版本不一致处置，不一致维持NO_GO+STOP，只判据不下单。交付 research/helper/2283_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 06:19 双人复算环境/版本/输入与结果哈希全一致才启用，不一致维持NO_GO+STOP，checks11/11，正式过线0（2283_任务）。
 
 ### BF节（自续写 2026-12-14 06:19，2279-2283全交、正式过线0；按2279追溯完整性/2280身份核验/2281归一冻结，只派开盘前能改变执行的实证，不扫阈值救活、不换分半方式）
-2284. 2279追溯完整性证明判据：追溯链断点/根节点认定未核实处置，未核实维持未落地，只判据不改代码。交付 research/helper/2284_任务/（report.md+run.py+output.txt，按P2固定表）
-2285. 2280身份标识变更判据：冻结后标识变更/别名处置，变更作废维持NO_GO+STOP，只判据不下单。交付 research/helper/2285_任务/（report.md+run.py+output.txt，按P2固定表）
-2286. 2281归一清单版本判据：归一清单版本与基准版本不一致处置，不一致维持fail-closed，只判据不下单。交付 research/helper/2286_任务/（report.md+run.py+output.txt，按P2固定表）
-2287. 2282复核人轮换判据：复核人中途更换/接替处置，更换后须重新复核否则作废维持fail-closed，只判据不下单。交付 research/helper/2287_任务/（report.md+run.py+output.txt，按P2固定表）
-2288. 2283复算输入快照判据：双人复算输入快照时点不一致处置，不一致维持NO_GO+STOP，只判据不下单。交付 research/helper/2288_任务/（report.md+run.py+output.txt，按P2固定表）
+2284. 2279追溯完整性证明判据：追溯链断点/根节点认定未核实处置，未核实维持未落地，只判据不改代码。交付 research/helper/2284_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 06:29 追溯链完整且根唯一已核实才启用，断点/根未核实维持未落地NO_GO+STOP，checks12/12，正式过线0（2284_任务）。
+2285. 2280身份标识变更判据：冻结后标识变更/别名处置，变更作废维持NO_GO+STOP，只判据不下单。交付 research/helper/2285_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 06:29 冻结标识精确一致才启用，变更/别名未登记作废维持NO_GO+STOP，checks14/14，正式过线0（2285_任务）。
+2286. 2281归一清单版本判据：归一清单版本与基准版本不一致处置，不一致维持fail-closed，只判据不下单。交付 research/helper/2286_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 06:29 归一版本与基准精确一致才启用，不一致fail-closed维持NO_GO+STOP，checks12/12，正式过线0（2286_任务）。
+2287. 2282复核人轮换判据：复核人中途更换/接替处置，更换后须重新复核否则作废维持fail-closed，只判据不下单。交付 research/helper/2287_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 06:29 同一复核人全程或接替完整重跑才启用，更换未重核作废fail-closed，checks14/14，正式过线0（2287_任务）。
+2288. 2283复算输入快照判据：双人复算输入快照时点不一致处置，不一致维持NO_GO+STOP，只判据不下单。交付 research/helper/2288_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 06:29 双人快照时点与哈希全一致才启用，不一致维持NO_GO+STOP，checks14/14，正式过线0（2288_任务）。
+
+### BG节（自续写 2026-12-14 06:29，2284-2288全交、正式过线0；按2284追溯根/2285别名/2286归一版本，只派开盘前能改变执行的实证，不扫阈值救活、不换分半方式）
+2289. 2284追溯根节点变更判据：根节点认定后变更/替换处置，变更作废维持未落地NO_GO+STOP，只判据不改代码。交付 research/helper/2289_任务/（report.md+run.py+output.txt，按P2固定表）
+2290. 2285别名登记生效判据：别名登记时点晚于冻结时点处置，晚登记不追认维持NO_GO+STOP，只判据不下单。交付 research/helper/2290_任务/（report.md+run.py+output.txt，按P2固定表）
+2291. 2286归一版本升级判据：归一清单升级后旧基准作废/迁移处置，未迁移维持fail-closed，只判据不下单。交付 research/helper/2291_任务/（report.md+run.py+output.txt，按P2固定表）
+2292. 2287复核接替交接判据：接替交接清单缺项处置，缺项重跑作废维持fail-closed，只判据不下单。交付 research/helper/2292_任务/（report.md+run.py+output.txt，按P2固定表）
+2293. 2288快照时点容差判据：双人快照时点容差未冻结处置，未冻结容差0维持NO_GO+STOP，只判据不下单。交付 research/helper/2293_任务/（report.md+run.py+output.txt，按P2固定表）
