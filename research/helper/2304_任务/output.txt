@@ -1,0 +1,12 @@
+CHECK1 all_true decision=ENABLE_GATE_PASS reasons=tz_clock_frozen_refreeze_by_0830_full_chain_complete expected=ENABLE_GATE_PASS PASS
+CHECK2 tz_unfrozen decision=NO_GO+STOP reasons=timezone_basis_not_frozen expected=NO_GO+STOP PASS
+CHECK3 clock_unfrozen decision=NO_GO+STOP reasons=clock_basis_not_frozen expected=NO_GO+STOP PASS
+CHECK4 both_unfrozen decision=NO_GO+STOP reasons=timezone_basis_not_frozen expected=NO_GO+STOP PASS
+CHECK5 refreeze_late decision=NO_GO+STOP reasons=refreeze_after_0830_cutoff expected=NO_GO+STOP PASS
+CHECK6 rerun_incomplete decision=NO_GO+STOP reasons=full_chain_rerun_incomplete expected=NO_GO+STOP PASS
+CHECK7 none_true decision=NO_GO+STOP reasons=timezone_basis_not_frozen expected=NO_GO+STOP PASS
+CHECK8 only_tz_frozen decision=NO_GO+STOP reasons=clock_basis_not_frozen expected=NO_GO+STOP PASS
+CHECK9 only_clock_frozen decision=NO_GO+STOP reasons=timezone_basis_not_frozen expected=NO_GO+STOP PASS
+CHECK10 late_and_incomplete decision=NO_GO+STOP reasons=refreeze_after_0830_cutoff expected=NO_GO+STOP PASS
+CHECKS 10/10 PASS
+FORMAL_PASS_CANDIDATES 0
