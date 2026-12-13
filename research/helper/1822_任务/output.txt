@@ -1,0 +1,15 @@
+1822 bucket [1500,3500) wan: A_med=25.8*p*/1%, A_p10=11.7*p*/1%, B=[1500,3500)*p*
+coverage 73/3446=2.12% insufficient unverified (1812/1817)
+p*_pct scenario A_p10 A_med B_lo B_hi Amt*_p10 Amt*_med med_pos_in_bucket Amed_in_B Ap10_vs_Blo Blo/Amed Bhi/Amed
+0.115 [30000,inf)桶p*情景 1.35 2.97 1.73 4.03 1170 2580 0.540 yes -0.38 0.581 1.357
+0.233 [10000,30000)桶p*情景 2.73 6.01 3.50 8.15 1170 2580 0.540 yes -0.77 0.581 1.357
+0.399 [3500,10000)桶p*情景 4.67 10.29 5.99 13.96 1170 2580 0.540 yes -1.32 0.581 1.357
+0.648 本桶p*(1812) 7.58 16.72 9.72 22.68 1170 2580 0.540 yes -2.14 0.581 1.357
+0.883 [0,1500)桶p*情景 10.33 22.78 13.24 30.91 1170 2580 0.540 yes -2.91 0.581 1.357
+1.000 1774的1%档参照(非p*) 11.70 25.80 15.00 35.00 1170 2580 0.540 yes -3.30 0.581 1.357
+
+intersection amt invariant: med 2580 wan (1812 binding med 2579, diff 1 wan rounding), pos 0.540 of bucket width; p10 1170 wan, 330 wan below LO (22.0% below)
+ratios invariant in p*: B_lo/A_med=0.581 B_hi/A_med=1.357 B_lo/A_p10=1.282 B_hi/A_p10=2.991
+slope per +0.1pp p*: dA_med=2.58 dA_p10=1.17 dB_lo=1.50 dB_hi=3.50 wan; elasticity=1.0 all
+check p*=0.648: A 7.58/16.72 vs transcribed 7.6/16.7; B 9.72/22.68 vs 9.7/22.7 (0.1 wan rounding)
+conclusion: p* scales A and B proportionally, intersection amount/ratios invariant; A_med always inside B, A_p10 always below B_lo; observation only, no pass claim
