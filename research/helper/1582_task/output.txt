@@ -1,0 +1,22 @@
+PANEL T=727 N=3282 2023-12-12..2026-12-11 rows=2313238
+FUNNEL pre=6416 signals=137 signal_days=100 f0=2 marked_union2=4 (1577 target 6416/137/100/2/4)
+EXEC trades_fin_med=1.2270 (1577 target 1.2270)
+
+DOSSIER marked 4 (event# sym signal entry exit age sigR prev2R rp60 sig_close entry_open open_ratio shares f exit_close hold gross net cap_contrib=f*net same_day_signals exec_seeds exec_pos_range panel_first panel_rows reason):
+  #33 sh603072 sig=2025-03-26 entry=2025-03-27 exit=2025-03-28 age=53 sigR=0.10000 prev2R=0.02095 rp60=0.3274 sig_close=50.38 entry_open=48.50 open_ratio=0.96268 shares=200 f=0.9700 exit_close=46.51 hold=1 gross=-0.04103 net=-0.04603 cap_contrib=-0.04465 same_day=2 exec_seeds=16/30 exec_pos=25-25 panel_first=2025-01-03 panel_rows=470 reason=H
+  #38 sz001382 sig=2025-04-15 entry=2025-04-16 exit=2025-04-17 age=17 sigR=0.10005 prev2R=0.03450 rp60=0.2114 sig_close=23.42 entry_open=22.69 open_ratio=0.96883 shares=400 f=0.9076 exit_close=22.76 hold=1 gross=0.00309 net=-0.00191 cap_contrib=-0.00174 same_day=2 exec_seeds=12/30 exec_pos=28-28 panel_first=2025-03-21 panel_rows=421 reason=H
+  #88 sz001399 sig=2026-07-21 entry=2026-07-22 exit=2026-07-23 age=18 sigR=0.09984 prev2R=0.07784 rp60=0.1150 sig_close=27.87 entry_open=26.81 open_ratio=0.96197 shares=300 f=0.8043 exit_close=25.79 hold=1 gross=-0.03805 net=-0.04305 cap_contrib=-0.03462 same_day=1 exec_seeds=0/30 exec_pos=--- panel_first=2026-06-26 panel_rows=115 reason=H
+  #99 sz001232 sig=2026-08-07 entry=2026-08-10 exit=2026-08-11 age=4 sigR=0.12149 prev2R=-0.11555 rp60=0.4206 sig_close=198.29 entry_open=191.00 open_ratio=0.96324 shares=0 f=0.0000 exit_close=169.09 hold=1 gross=-0.11471 net=-0.11971 cap_contrib=-0.00000 same_day=1 exec_seeds=30/30 exec_pos=64-64 panel_first=2026-08-04 panel_rows=88 reason=HSP
+MARKED_SUMMARY n=4 net_mean=-0.05268 net_med=-0.04454 net_sum=-0.2107 win=0.000 cap_contrib_sum=-0.08101 filled=3 f0=1
+ALL137 net_mean=-0.00180 roll50=-0.00533 excl_marked_mean=-0.00027 excl_roll50=-0.00296
+
+FIELD_SPEC_VALIDATION on 137 signals:
+  history_days: nonnull=137 range=4-724 mark_hist_lt60=4
+  sig_R: nonnull=137 range=0.09566..0.12149 mark_sigR_abs_gt105=1
+  prev2_R: nonnull=137 range=-0.11555..0.08858 mark_prev2R_abs_gt105=1
+  mark_union=4 mark_union_ext=4 reason_codes={'-': 133, 'H': 3, 'HSP': 1}
+  fill_status: FILLED=135 F0_UNFILLABLE=2 (entry_open*100>10000 check: True)
+  timing check: history_days/sig_R/prev2_R all computable at signal-day close (en-1), before entry open (en); fill fields at entry open; net only at exit (never feeds mark).
+
+TRIALS: 0 new strategy params; dossier+field spec only. Audit only, no adjudication, no rule change, mark disposition left PENDING_PREREG.
+UNVERIFIED: listing/resumption cause, exact limit price source, adjustment caliber, auction fill/slippage, 2021-23, benchmark diff-t (cited 1557/1567/1577).
