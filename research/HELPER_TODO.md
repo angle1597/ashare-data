@@ -3010,8 +3010,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 2293. 2288快照时点容差判据：双人快照时点容差未冻结处置，未冻结容差0维持NO_GO+STOP，只判据不下单。交付 research/helper/2293_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 06:37 快照时点容差未冻结按0、差>0维持NO_GO+STOP，checks12/12，正式过线0（2293_任务）。
 
 ### BH节（自续写 2026-12-14 06:37，2289-2293全交、正式过线0；按2289根变更/2290别名生效/2291归一升级，只派开盘前能改变执行的实证，不扫阈值救活、不换分半方式）
-2294. 2289根变更重冻结判据：变更后重新冻结时点/全链重跑完整性处置，不完整维持未落地NO_GO+STOP，只判据不改代码。交付 research/helper/2294_任务/（report.md+run.py+output.txt，按P2固定表）
-2295. 2290别名重新冻结判据：晚登记别名在新冻结后身份再核验处置，未再核验维持NO_GO+STOP，只判据不下单。交付 research/helper/2295_任务/（report.md+run.py+output.txt，按P2固定表）
-2296. 2291归一迁移重跑判据：迁移重跑覆盖范围/旧结果引用处置，引用旧基准维持fail-closed，只判据不下单。交付 research/helper/2296_任务/（report.md+run.py+output.txt，按P2固定表）
-2297. 2292交接清单版本判据：交接清单模板版本不一致处置，不一致维持fail-closed，只判据不下单。交付 research/helper/2297_任务/（report.md+run.py+output.txt，按P2固定表）
-2298. 2293容差冻结程序判据：容差冻结须事前记录数值与理由处置，事后补冻结不追认维持NO_GO+STOP，只判据不下单。交付 research/helper/2298_任务/（report.md+run.py+output.txt，按P2固定表）
+2294. 2289根变更重冻结判据：变更后重新冻结时点/全链重跑完整性处置，不完整维持未落地NO_GO+STOP，只判据不改代码。交付 research/helper/2294_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 06:49 根变更后重新冻结+全链重跑完整+旧链弃用才启用，不完整维持未落地NO_GO+STOP，checks9/9，正式过线0（2294_任务）。
+2295. 2290别名重新冻结判据：晚登记别名在新冻结后身份再核验处置，未再核验维持NO_GO+STOP，只判据不下单。交付 research/helper/2295_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 06:49 晚登记别名新冻结后身份再核验+唯一标识相符才启用，未再核验维持NO_GO+STOP，checks8/8，正式过线0（2295_任务）。
+2296. 2291归一迁移重跑判据：迁移重跑覆盖范围/旧结果引用处置，引用旧基准维持fail-closed，只判据不下单。交付 research/helper/2296_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 06:49 归一迁移重跑覆盖全部字段且不引用旧基准/旧结果才启用，引用旧基准维持fail-closed，checks9/9，正式过线0（2296_任务）。
+2297. 2292交接清单版本判据：交接清单模板版本不一致处置，不一致维持fail-closed，只判据不下单。交付 research/helper/2297_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 06:49 交接清单模板版本与冻结精确一致+条目齐备才启用，不一致维持fail-closed，checks8/8，正式过线0（2297_任务）。
+2298. 2293容差冻结程序判据：容差冻结须事前记录数值与理由处置，事后补冻结不追认维持NO_GO+STOP，只判据不下单。交付 research/helper/2298_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 06:49 容差事前记录数值与理由+判定前冻结才启用，事后补冻结不追认维持NO_GO+STOP，checks8/8，正式过线0（2298_任务）。
+
+### BI节（自续写 2026-12-14 06:49，2294-2298全交、正式过线0；按2294重冻结完整/2296旧基准引用/2298事后不追认，只派开盘前能改变执行的实证，不扫阈值救活、不换分半方式）
+2299. 2294重冻结时点截止判据：重冻结晚于08:30截止处置，逾期本轮不启用维持未落地NO_GO+STOP，只判据不改代码。交付 research/helper/2299_任务/（report.md+run.py+output.txt，按P2固定表）
+2300. 2295再核验人独立性判据：再核验人=别名登记人/冻结人冲突处置，冲突再核验作废维持NO_GO+STOP，只判据不下单。交付 research/helper/2300_任务/（report.md+run.py+output.txt，按P2固定表）
+2301. 2296迁移覆盖清单冻结判据：迁移覆盖字段清单未冻结处置，未冻结覆盖不可判维持fail-closed，只判据不下单。交付 research/helper/2301_任务/（report.md+run.py+output.txt，按P2固定表）
+2302. 2297模板版本升级迁移判据：模板升级后旧清单作废/迁移处置，未迁移维持fail-closed，只判据不下单。交付 research/helper/2302_任务/（report.md+run.py+output.txt，按P2固定表）
+2303. 2298容差理由复核判据：容差理由未经独立复核处置，未复核冻结不启用维持NO_GO+STOP，只判据不下单。交付 research/helper/2303_任务/（report.md+run.py+output.txt，按P2固定表）
