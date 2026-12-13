@@ -1,0 +1,14 @@
+2308 reviewer-independence criterion SYNTHETIC
+case=valid_distinct_all freezer=A_freezer recorder=B_recorder reviewer=C_reviewer reason=True pre_frozen=True review_done=True -> enabled=True verdict=ENABLED_INDEPENDENT_REVIEW expect_enabled=True PASS
+case=freezer_eq_recorder_reviewer_distinct freezer=A recorder=A reviewer=C reason=True pre_frozen=True review_done=True -> enabled=True verdict=ENABLED_INDEPENDENT_REVIEW expect_enabled=True PASS
+case=conflict_reviewer_eq_freezer freezer=A recorder=B reviewer=A reason=True pre_frozen=True review_done=True -> enabled=False verdict=CONFLICT_VOID_NO_GO_STOP expect_enabled=False PASS
+case=conflict_reviewer_eq_recorder freezer=A recorder=B reviewer=B reason=True pre_frozen=True review_done=True -> enabled=False verdict=CONFLICT_VOID_NO_GO_STOP expect_enabled=False PASS
+case=conflict_all_same freezer=A recorder=A reviewer=A reason=True pre_frozen=True review_done=True -> enabled=False verdict=CONFLICT_VOID_NO_GO_STOP expect_enabled=False PASS
+case=conflict_and_reason_missing freezer=A recorder=B reviewer=A reason=False pre_frozen=True review_done=True -> enabled=False verdict=CONFLICT_VOID_NO_GO_STOP expect_enabled=False PASS
+case=distinct_reason_missing freezer=A recorder=B reviewer=C reason=False pre_frozen=True review_done=True -> enabled=False verdict=REASON_MISSING_NO_GO_STOP expect_enabled=False PASS
+case=distinct_not_pre_frozen freezer=A recorder=B reviewer=C reason=True pre_frozen=False review_done=True -> enabled=False verdict=NOT_PRE_FROZEN_NO_GO_STOP expect_enabled=False PASS
+case=distinct_review_incomplete freezer=A recorder=B reviewer=C reason=True pre_frozen=True review_done=False -> enabled=False verdict=REVIEW_INCOMPLETE_NO_GO_STOP expect_enabled=False PASS
+case=distinct_nothing_done freezer=A recorder=B reviewer=C reason=False pre_frozen=False review_done=False -> enabled=False verdict=REASON_MISSING_NO_GO_STOP expect_enabled=False PASS
+case=reviewer_missing freezer=A recorder=B reviewer=(empty) reason=True pre_frozen=True review_done=True -> enabled=False verdict=IDENTITY_MISSING_NO_GO_STOP expect_enabled=False PASS
+CHECKS 11/11 PASS
+FORMAL_PASS_CANDIDATES 0
