@@ -1,0 +1,113 @@
+DATA rows=2313238 days=727 2023-12-12..2026-12-11 codes=3282
+prefix counts: {'000': 303823, '001': 75947, '002': 671981, '003': 30511, '600': 551760, '601': 163080, '603': 434231, '605': 81905}
+isST missing rows=9575 dates=['2026-12-09', '2026-12-10', '2026-12-11']
+amount missing rows=11703
+MATRIX T=727 N=3282 main_codes=3282
+
+FUNNEL signal-year: days eligible_med cand_total cand_days>0 zero_days
+FUNNEL 2023: days=14 elig_med=0 cand_total=0 cand_med/day=0 zero_days=14
+FUNNEL 2024: days=242 elig_med=2705 cand_total=991 cand_med/day=1 zero_days=110
+FUNNEL 2025: days=243 elig_med=2903 cand_total=1319 cand_med/day=4 zero_days=10
+FUNNEL 2026: days=228 elig_med=2889 cand_total=920 cand_med/day=3 zero_days=47
+
+EVENTS candidate-events=3230 signal_days=546 entry_range=2024-06-14..2026-12-09
+entry not traded=1 entry isST unknown=3 entry isST=1=0 gate_pass=2179
+
+TABLE all candidates (by entry year; denom=entry-traded candidates)
+year denom sealed_one rate% wilson95% sealed_strict sealed_62 rate62% not_traded
+2024 990 3 0.303 [0.103,0.887] 2 20 2.020 0
+2025 1315 3 0.228 [0.078,0.669] 0 32 2.433 0
+2026 924 1 0.108 [0.019,0.610] 1 14 1.515 1
+ALL 3229 7 0.217 [0.105,0.447] 3 66 2.044 1
+
+TABLE gate-pass candidates (62 executable batches) (by entry year; denom=entry-traded candidates)
+year denom sealed_one rate% wilson95% sealed_strict sealed_62 rate62% not_traded
+2024 374 2 0.535 [0.147,1.929] 2 12 3.209 0
+2025 1141 3 0.263 [0.089,0.770] 0 28 2.454 0
+2026 663 0 0.000 [-0.000,0.576] 0 5 0.754 1
+ALL 2178 5 0.230 [0.098,0.536] 2 45 2.066 1
+
+TABLE gate-blocked candidates (by entry year; denom=entry-traded candidates)
+year denom sealed_one rate% wilson95% sealed_strict sealed_62 rate62% not_traded
+2024 616 1 0.162 [0.029,0.914] 0 8 1.299 0
+2025 174 0 0.000 [0.000,2.160] 0 4 2.299 0
+2026 261 1 0.383 [0.068,2.138] 1 9 3.448 0
+ALL 1051 2 0.190 [0.052,0.691] 1 21 1.998 0
+
+BASELINE eligible pool sealed_one rate by year (stock-days)
+BASE 2023 denom=0 sealed_one=0 rate%=nan
+BASE 2024 denom=383534 sealed_one=782 rate%=0.2039
+BASE 2025 denom=704487 sealed_one=1052 rate%=0.1493
+BASE 2026 denom=651166 sealed_one=767 rate%=0.1178
+
+SEALED_EVENTS one=7 62def=66
+SEALED sig=2024-07-09 ent=2024-07-10 code=002789 gate=False one=False s62=True O=9.04 H=9.27 L=8.4 C=9.27 prev=8.43 isST=0.0
+SEALED sig=2024-07-29 ent=2024-07-30 code=002513 gate=False one=False s62=True O=3.6 H=3.92 L=3.53 C=3.92 prev=3.56 isST=0.0
+SEALED sig=2024-07-29 ent=2024-07-30 code=600463 gate=False one=False s62=True O=8.35 H=8.69 L=8.23 C=8.69 prev=7.9 isST=0.0
+SEALED sig=2024-08-02 ent=2024-08-05 code=002693 gate=False one=False s62=True O=4.95 H=5.28 L=4.92 C=5.28 prev=4.81 isST=0.0
+SEALED sig=2024-08-05 ent=2024-08-06 code=600107 gate=True one=False s62=True O=3.22 H=3.47 L=3.22 C=3.47 prev=3.15 isST=0.0
+SEALED sig=2024-08-06 ent=2024-08-07 code=002529 gate=True one=True s62=True O=5.81 H=5.81 L=5.8 C=5.81 prev=5.28 isST=0.0
+SEALED sig=2024-08-07 ent=2024-08-08 code=600768 gate=True one=True s62=True O=7.48 H=7.48 L=7.48 C=7.48 prev=6.8 isST=0.0
+SEALED sig=2024-08-12 ent=2024-08-13 code=600768 gate=True one=False s62=True O=6.8 H=7.35 L=6.76 C=7.35 prev=6.68 isST=0.0
+SEALED sig=2024-08-12 ent=2024-08-13 code=603916 gate=True one=False s62=True O=6.62 H=7.29 L=6.5 C=7.29 prev=6.63 isST=0.0
+SEALED sig=2024-08-13 ent=2024-08-14 code=603839 gate=False one=True s62=True O=4.99 H=4.99 L=4.99 C=4.99 prev=4.54 isST=0.0
+SEALED sig=2024-08-14 ent=2024-08-15 code=603839 gate=True one=False s62=True O=5.23 H=5.49 L=5.15 C=5.49 prev=4.99 isST=0.0
+SEALED sig=2024-08-21 ent=2024-08-22 code=002986 gate=False one=False s62=True O=10.3 H=11.31 L=10.22 C=11.31 prev=10.28 isST=0.0
+SEALED sig=2024-08-26 ent=2024-08-27 code=000633 gate=False one=False s62=True O=3.74 H=4.17 L=3.66 C=4.17 prev=3.79 isST=0.0
+SEALED sig=2024-09-23 ent=2024-09-24 code=603519 gate=True one=False s62=True O=9.4 H=10.34 L=9.33 C=10.34 prev=9.4 isST=0.0
+SEALED sig=2024-09-27 ent=2024-09-30 code=000626 gate=True one=False s62=True O=5.09 H=5.34 L=4.96 C=5.34 prev=4.85 isST=0.0
+SEALED sig=2024-10-15 ent=2024-10-16 code=002968 gate=True one=False s62=True O=9.95 H=11.02 L=9.95 C=11.02 prev=10.02 isST=0.0
+SEALED sig=2024-10-18 ent=2024-10-21 code=000553 gate=True one=False s62=True O=5.02 H=5.54 L=5.01 C=5.54 prev=5.04 isST=0.0
+SEALED sig=2024-10-18 ent=2024-10-21 code=002868 gate=True one=False s62=True O=14.52 H=15.64 L=14.24 C=15.64 prev=14.22 isST=0.0
+SEALED sig=2024-11-08 ent=2024-11-11 code=603790 gate=True one=False s62=True O=11.08 H=12.09 L=11.08 C=12.09 prev=10.99 isST=0.0
+SEALED sig=2024-12-18 ent=2024-12-19 code=603682 gate=False one=False s62=True O=5.1 H=5.69 L=5.07 C=5.69 prev=5.17 isST=0.0
+SEALED sig=2025-01-24 ent=2025-01-27 code=605069 gate=True one=False s62=True O=8.25 H=8.48 L=7.93 C=8.48 prev=7.71 isST=0.0
+SEALED sig=2025-02-07 ent=2025-02-10 code=605186 gate=True one=False s62=True O=21.04 H=23.08 L=21.0 C=23.08 prev=20.98 isST=0.0
+SEALED sig=2025-02-10 ent=2025-02-11 code=000890 gate=True one=False s62=True O=3.4 H=3.74 L=3.29 C=3.74 prev=3.4 isST=0.0
+SEALED sig=2025-02-10 ent=2025-02-11 code=002016 gate=True one=True s62=True O=7.5 H=7.5 L=7.5 C=7.5 prev=6.82 isST=0.0
+SEALED sig=2025-02-14 ent=2025-02-17 code=001324 gate=True one=False s62=True O=17.49 H=19.26 L=17.45 C=19.26 prev=17.51 isST=0.0
+SEALED sig=2025-02-14 ent=2025-02-17 code=600107 gate=True one=False s62=True O=4.6 H=5.07 L=4.57 C=5.07 prev=4.61 isST=0.0
+SEALED sig=2025-02-18 ent=2025-02-19 code=002058 gate=True one=False s62=True O=11.28 H=12.41 L=11.06 C=12.41 prev=11.28 isST=0.0
+SEALED sig=2025-02-18 ent=2025-02-19 code=603316 gate=True one=False s62=True O=4.9 H=5.31 L=4.83 C=5.31 prev=4.83 isST=0.0
+SEALED sig=2025-02-19 ent=2025-02-20 code=000590 gate=True one=False s62=True O=7.29 H=8.03 L=7.29 C=8.03 prev=7.3 isST=0.0
+SEALED sig=2025-03-03 ent=2025-03-04 code=002105 gate=True one=False s62=True O=5.31 H=5.8 L=5.26 C=5.8 prev=5.27 isST=0.0
+SEALED sig=2025-03-10 ent=2025-03-11 code=600610 gate=True one=False s62=True O=4.65 H=4.87 L=4.53 C=4.87 prev=4.43 isST=0.0
+SEALED sig=2025-03-13 ent=2025-03-14 code=605388 gate=True one=False s62=True O=6.37 H=7.0 L=6.33 C=7.0 prev=6.36 isST=0.0
+SEALED sig=2025-03-14 ent=2025-03-17 code=603001 gate=True one=True s62=True O=6.07 H=6.07 L=6.07 C=6.07 prev=5.52 isST=0.0
+SEALED sig=2025-03-18 ent=2025-03-19 code=002789 gate=True one=False s62=True O=8.76 H=9.83 L=8.76 C=9.83 prev=8.94 isST=0.0
+SEALED sig=2025-04-03 ent=2025-04-07 code=003030 gate=False one=False s62=True O=19.86 H=19.86 L=18.5 C=19.86 prev=18.05 isST=0.0
+SEALED sig=2025-04-03 ent=2025-04-07 code=601086 gate=False one=False s62=True O=5.76 H=5.76 L=5.35 C=5.76 prev=5.24 isST=0.0
+SEALED sig=2025-04-10 ent=2025-04-11 code=603101 gate=False one=False s62=True O=7.44 H=7.8 L=7.44 C=7.8 prev=7.09 isST=0.0
+SEALED sig=2025-04-11 ent=2025-04-14 code=605158 gate=False one=False s62=True O=8.38 H=9.1 L=8.3 C=9.1 prev=8.27 isST=0.0
+SEALED sig=2025-04-28 ent=2025-04-29 code=002633 gate=True one=False s62=True O=12.0 H=12.27 L=11.41 C=12.27 prev=11.15 isST=0.0
+SEALED sig=2025-05-16 ent=2025-05-19 code=603016 gate=True one=False s62=True O=30.4 H=31.66 L=29.31 C=31.66 prev=28.78 isST=0.0
+SEALED sig=2025-05-27 ent=2025-05-28 code=605303 gate=True one=False s62=True O=9.99 H=11.02 L=9.99 C=11.02 prev=10.02 isST=0.0
+SEALED sig=2025-06-04 ent=2025-06-05 code=001379 gate=True one=False s62=True O=20.85 H=22.65 L=20.58 C=22.65 prev=20.59 isST=0.0
+SEALED sig=2025-06-17 ent=2025-06-18 code=603255 gate=True one=False s62=True O=26.0 H=28.64 L=25.9 C=28.64 prev=26.04 isST=0.0
+SEALED sig=2025-07-16 ent=2025-07-17 code=600774 gate=True one=False s62=True O=9.0 H=9.93 L=9.0 C=9.93 prev=9.03 isST=0.0
+SEALED sig=2025-07-29 ent=2025-07-30 code=605138 gate=True one=True s62=True O=7.84 H=7.84 L=7.84 C=7.84 prev=7.13 isST=0.0
+SEALED sig=2025-07-30 ent=2025-07-31 code=600828 gate=True one=False s62=True O=4.24 H=4.66 L=4.12 C=4.66 prev=4.24 isST=0.0
+SEALED sig=2025-08-04 ent=2025-08-05 code=605169 gate=True one=False s62=True O=11.55 H=12.69 L=11.45 C=12.69 prev=11.54 isST=0.0
+SEALED sig=2025-09-08 ent=2025-09-09 code=605268 gate=True one=False s62=True O=10.48 H=11.54 L=10.38 C=11.54 prev=10.49 isST=0.0
+SEALED sig=2025-10-13 ent=2025-10-14 code=002775 gate=True one=False s62=True O=4.58 H=4.92 L=4.58 C=4.92 prev=4.47 isST=0.0
+SEALED sig=2025-10-30 ent=2025-10-31 code=603697 gate=True one=False s62=True O=12.62 H=12.98 L=12.5 C=12.98 prev=11.8 isST=0.0
+SEALED sig=2025-11-11 ent=2025-11-12 code=001277 gate=True one=False s62=True O=40.29 H=44.4 L=40.0 C=44.4 prev=40.36 isST=0.0
+SEALED sig=2025-11-12 ent=2025-11-13 code=001277 gate=True one=False s62=True O=46.46 H=48.84 L=46.25 C=48.84 prev=44.4 isST=0.0
+SEALED sig=2026-01-09 ent=2026-01-12 code=603059 gate=True one=False s62=True O=33.13 H=34.88 L=33.13 C=34.88 prev=31.71 isST=0.0
+SEALED sig=2026-03-26 ent=2026-03-27 code=600748 gate=False one=False s62=True O=4.86 H=5.37 L=4.82 C=5.37 prev=4.88 isST=0.0
+SEALED sig=2026-04-15 ent=2026-04-16 code=605336 gate=True one=False s62=True O=14.19 H=15.65 L=13.94 C=15.65 prev=14.23 isST=0.0
+SEALED sig=2026-05-06 ent=2026-05-07 code=603895 gate=True one=False s62=True O=28.75 H=31.71 L=28.75 C=31.71 prev=28.83 isST=0.0
+SEALED sig=2026-05-21 ent=2026-05-22 code=001225 gate=False one=False s62=True O=39.28417124901807 H=42.24119795758052 L=39.28417124901807 C=42.24119795758052 prev=38.39849175176747 isST=0.0
+SEALED sig=2026-05-26 ent=2026-05-27 code=001360 gate=False one=False s62=True O=20.97 H=23.22 L=20.86 C=23.22 prev=21.11 isST=0.0
+SEALED sig=2026-05-26 ent=2026-05-27 code=603968 gate=False one=False s62=True O=12.4 H=12.85 L=11.99 C=12.85 prev=11.68 isST=0.0
+SEALED sig=2026-06-10 ent=2026-06-11 code=002469 gate=False one=False s62=True O=6.49 H=6.93 L=6.46 C=6.93 prev=6.3 isST=0.0
+SEALED sig=2026-06-30 ent=2026-07-01 code=603325 gate=False one=False s62=True O=50.5 H=55.68 L=50.46 C=55.68 prev=50.62 isST=0.0
+SEALED sig=2026-08-17 ent=2026-08-18 code=001366 gate=True one=False s62=True O=12.21 H=13.49 L=12.21 C=13.49 prev=12.26 isST=0.0
+SEALED sig=2026-09-02 ent=2026-09-03 code=600234 gate=True one=False s62=True O=20.76 H=22.86 L=20.76 C=22.86 prev=20.78 isST=0.0
+SEALED sig=2026-09-11 ent=2026-09-14 code=605069 gate=False one=True s62=True O=12.65 H=12.65 L=12.65 C=12.65 prev=11.5 isST=0.0
+SEALED sig=2026-09-23 ent=2026-09-24 code=603949 gate=False one=False s62=True O=16.9 H=16.9 L=16.57 C=16.9 prev=15.36 isST=0.0
+SEALED sig=2026-09-29 ent=2026-09-30 code=001206 gate=False one=False s62=True O=18.31 H=18.62 L=18.31 C=18.62 prev=16.93 isST=0.0
+
+WEEKS all_entry_weeks=128 gate_entry_weeks=90
+
+DONE no parameter scan; descriptive sealed-rate only
