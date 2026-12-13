@@ -1,0 +1,33 @@
+R1 [READY] 1665预注册20字段表固定 | 证据:1665_task checks67/67
+R2 [READY] 主判滑点公式买=(first_min-auction)/auction*100卖反号,有利记负 | 证据:1665/1672
+R3 [READY] 判死线中位>0.15%严格大于才降级,=0.15%不降级 | 证据:1665
+R4 [READY] 判定门槛有效腿>=30且买>=10且卖>=10且缺失率<=30%,此前只记录 | 证据:1665/1672
+R5 [READY] 1672记录器骨架模板/append校验/汇总,MOCK2腿dry-run后删 | 证据:1672 checks24/24
+R6 [READY] 1681四错位映射修复4->0(close完全消除,余3残余明标) | 证据:1681 checks23/23
+P1 [PENDING] 1681修复稿12-14开盘前冻结+1668执行单v3/附注同步 | 证据:1681待冻结,执行人未核实
+P2 [PENDING] 冻结链九项A/B待裁定全待勾选(signal_price一系分歧) | 证据:1733/1743/1748/1753-1768
+P3 [PENDING] 1681填表纪律(price_source二选一/first_min_source时间戳/notes标签)强制校验 | 证据:1672报告所列校验未含,未核实是否另有
+U1 [UNVERIFIED] 竞价价09:25源可达性(仅12-11非09:25测试快照) | 证据:1663/1665/1668
+U2 [UNVERIFIED] 首分钟价源与抽取脚本(无数据无脚本) | 证据:1663/1665/1681
+U3 [UNVERIFIED] 官方preclose字段与除权日差异 | 证据:1663/1681
+U4 [UNVERIFIED] 真实记录文件路径与每日填写人 | 证据:1672/1681
+U5 [UNVERIFIED] 62收盘窗口真实滑点/全仓冲击(晨间代理不测,单向证伪门) | 证据:1665/1681
+COUNTS ready=6 pending=3 unverified=5 total=14
+KILL_LINE median>0.15% (midpoint of 0.1% pass / 0.2% fail evidence band, 1665)
+1773_62_1wan slip0.1/0.3/0.5 terminal=2.426/1.6144/1.1532 p10p90=(1.1156, 4.3814) dd=-39.22% seg=(1.4068, 1.8167)
+FLAT_COST 0.25/0.5/1% = (2.9899, 2.3442, 1.438) (1773引用)
+CHECK fields_20_unique PASS
+CHECK kill_line_is_midpoint_0.1_0.2 PASS
+CHECK thresholds_30_10_10 PASS
+CHECK checklist_total_14 PASS
+CHECK ready6_pending3_unverified5 PASS
+CHECK checklist_ids_unique PASS
+CHECK 1773_slip_monotonic_down PASS
+CHECK 1773_0.3pct_below2 PASS
+CHECK 1773_0.5pct_above1_1wan PASS
+CHECK p10_lt_median_lt_p90 PASS
+CHECK flat_cost_monotonic_down PASS
+CHECK yearly_6_values PASS
+CHECK mock_median_0.15_no_verdict PASS
+SUMMARY checks=13 pass=13 fail=0
+VERDICT readiness=PARTIAL record_with_missing_discipline_only not_ready_to_claim not_judged sample_legs=0
