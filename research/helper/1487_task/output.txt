@@ -1,0 +1,21 @@
+BASELINE1487 entries=7 violations=[] ok=1
+LEGAL1487 L01_late_append_new_seq_ref_old entries=9 violations=- false_positive=0 note=pick4 ref pick1
+LEGAL1487 L02_empty_one_ledger entries=5 violations=- false_positive=0 note=audit=0 entries
+LEGAL1487 L03_empty_all_ledgers entries=0 violations=- false_positive=0 note=all 0 entries
+LEGAL1487 L04_readonly_replay entries=7 violations=- false_positive=0 note=replayed=7+7 unchanged=1
+LEGAL1487 L05_idempotent_retry_blocked entries=7 violations=- false_positive=0 note=retry_blocked=1 appended=0
+LEGAL1487 L06_late_seq_continuous_cross_ref entries=9 violations=- false_positive=0 note=audit3->pick1 paper3->audit1
+LEGAL1487 L07_late_marker_payload entries=8 violations=- false_positive=0 note=payload late marker
+LEGAL1487 L08_first_entry_after_empty entries=6 violations=- false_positive=0 note=audit empty->seq1 ref paper2
+LEGAL1487 L09_dup_payload_distinct_event entries=8 violations=- false_positive=0 note=payload dup, event distinct
+LEGAL1487 L10_correction_entry entries=9 violations=- false_positive=0 note=correction entry ref pick2
+LEGAL1487 L11_replay_marker_new_event entries=8 violations=- false_positive=0 note=replay marker new event
+LEGAL1487 L12_standalone_ref_none entries=8 violations=- false_positive=0 note=ref=None
+LEGAL1487 L13_missing_ledger_key entries=5 violations=- false_positive=0 note=audit key absent
+LEGAL1487 L14_multi_retry_blocked entries=7 violations=- false_positive=0 note=retries_blocked=3 appended=0
+BOUNDARY1487 B01_reserved_seq_late_write entries=7 violations=seq_out_of_order flagged=1 note=reserved-seq late write, physical 1,3,2 semantics=unverified
+BOUNDARY1487 B02_rotated_segment_seq101 entries=7 violations=seq_gap,seq_start_not_1 flagged=1 note=rotation segment seq101-102 semantics=unverified
+BOUNDARY1487 B03_retry_attempt_logged_same_idem entries=8 violations=duplicate_append_idem flagged=1 note=attempt logged same idem semantics=unverified
+BOUNDARY1487 B04_genesis_sentinel_seq0 entries=6 violations=seq_gap,seq_start_not_1 flagged=1 note=sentinel seq0 semantics=unverified
+SUMMARY1487 baseline_ok=1 legal_scenarios=14 legal_false_positive_scenarios=0 legal_false_positive_codes=0 boundary_probes=4 boundary_flagged=4 real_fetch=0 pick_n=0 orders=0
+NOTE1487 dry-run synthetic only; audit rules reused unchanged from 1482; boundary probes legal only under unverified alternative semantics, registered not fixed; no real 12-14 logs fetched, real-log integrity unverified, no pass candidate.
