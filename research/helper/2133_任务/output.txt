@@ -1,0 +1,70 @@
+== 2133 milestone denominator/arrival recomputation: 2128 canonical vs old A(2123)/B(literal) ==
+real a/b/c/d and real exec/fill rates: UNVERIFIED; scenarios below are anchored hypotheticals only
+denominators: exec=issued (both readings); fill_new=issued*(1-a); fill_oldA=issued*(1-a-b); fill_oldB=fill_new
+
+[STOP/OK failure budgets at each milestone, thr=0.90 Wilson95, 2117/2128]
+M=30 stop_if_failures>=7 (success<=23) ok_if_failures<=None (success>=None); which failures count: new_exec=pre only, oldA_exec=pre+sealed-type, new_fill=sealed-type+unverifiable, oldA_fill=unverifiable only
+M=43 stop_if_failures>=9 (success<=34) ok_if_failures<=0 (success>=43); which failures count: new_exec=pre only, oldA_exec=pre+sealed-type, new_fill=sealed-type+unverifiable, oldA_fill=unverifiable only
+M=97 stop_if_failures>=16 (success<=81) ok_if_failures<=3 (success>=94); which failures count: new_exec=pre only, oldA_exec=pre+sealed-type, new_fill=sealed-type+unverifiable, oldA_fill=unverifiable only
+CHECK stop_failure_budgets_7_9_16 PASS 
+CHECK ok_failure_budgets_none_0_3 PASS 
+
+[REQUIRED ISSUED to reach each milestone, by scenario x reading]
+exec milestone: issued=M under BOTH readings (denominator=issued) -- arrival unchanged
+S0_none a=0.0000 b=0.0000 (baseline a=b=0) M=30: exec_issued=30 fill_issued_new=30 fill_issued_oldA=30 delta_new_minus_oldA=0 sealed_stop_earliest_new=30 vs oldA_via_exec=30 delta=0
+S0_none a=0.0000 b=0.0000 (baseline a=b=0) M=43: exec_issued=43 fill_issued_new=43 fill_issued_oldA=43 delta_new_minus_oldA=0 sealed_stop_earliest_new=43 vs oldA_via_exec=43 delta=0
+S0_none a=0.0000 b=0.0000 (baseline a=b=0) M=97: exec_issued=97 fill_issued_new=97 fill_issued_oldA=97 delta_new_minus_oldA=0 sealed_stop_earliest_new=97 vs oldA_via_exec=97 delta=0
+S1_sealed16 a=0.0000 b=0.1649 (2128 divergence scen1: sealed16/issued97) M=30: exec_issued=30 fill_issued_new=30 fill_issued_oldA=36 delta_new_minus_oldA=-6 sealed_stop_earliest_new=30 vs oldA_via_exec=30 delta=0
+S1_sealed16 a=0.0000 b=0.1649 (2128 divergence scen1: sealed16/issued97) M=43: exec_issued=43 fill_issued_new=43 fill_issued_oldA=52 delta_new_minus_oldA=-9 sealed_stop_earliest_new=43 vs oldA_via_exec=43 delta=0
+S1_sealed16 a=0.0000 b=0.1649 (2128 divergence scen1: sealed16/issued97) M=97: exec_issued=97 fill_issued_new=97 fill_issued_oldA=117 delta_new_minus_oldA=-20 sealed_stop_earliest_new=97 vs oldA_via_exec=97 delta=0
+S2_pre8sealed8 a=0.0825 b=0.0825 (2128 divergence scen3: pre8+sealed8/issued97) M=30: exec_issued=30 fill_issued_new=33 fill_issued_oldA=36 delta_new_minus_oldA=-3 sealed_stop_earliest_new=33 vs oldA_via_exec=30 delta=3
+S2_pre8sealed8 a=0.0825 b=0.0825 (2128 divergence scen3: pre8+sealed8/issued97) M=43: exec_issued=43 fill_issued_new=47 fill_issued_oldA=52 delta_new_minus_oldA=-5 sealed_stop_earliest_new=47 vs oldA_via_exec=43 delta=4
+S2_pre8sealed8 a=0.0825 b=0.0825 (2128 divergence scen3: pre8+sealed8/issued97) M=97: exec_issued=97 fill_issued_new=106 fill_issued_oldA=117 delta_new_minus_oldA=-11 sealed_stop_earliest_new=106 vs oldA_via_exec=97 delta=9
+S3_construct12 a=0.1667 b=0.1667 (2123/2128 constructed 12: pre2+sealed/susp2 of 12, illustrative extreme) M=30: exec_issued=30 fill_issued_new=36 fill_issued_oldA=45 delta_new_minus_oldA=-9 sealed_stop_earliest_new=36 vs oldA_via_exec=30 delta=6
+S3_construct12 a=0.1667 b=0.1667 (2123/2128 constructed 12: pre2+sealed/susp2 of 12, illustrative extreme) M=43: exec_issued=43 fill_issued_new=52 fill_issued_oldA=65 delta_new_minus_oldA=-13 sealed_stop_earliest_new=52 vs oldA_via_exec=43 delta=9
+S3_construct12 a=0.1667 b=0.1667 (2123/2128 constructed 12: pre2+sealed/susp2 of 12, illustrative extreme) M=97: exec_issued=97 fill_issued_new=117 fill_issued_oldA=146 delta_new_minus_oldA=-29 sealed_stop_earliest_new=117 vs oldA_via_exec=97 delta=20
+CHECK S0_no_difference PASS 
+CHECK S1_new_fill_30_43_97_oldA_36_52_117 PASS [(30, 36), (43, 52), (97, 117)]
+CHECK S2_new_fill_33_47_106_oldA_36_52_117 PASS [(33, 36), (47, 52), (106, 117)]
+CHECK S3_new_fill_36_52_117_oldA_45_65_146 PASS [(36, 45), (52, 65), (117, 146)]
+CHECK new_fill_never_later_than_oldA_fill PASS 
+CHECK sealed_stop_new_never_earlier_than_oldA_exec PASS a=0: same issued; a>0: later (oldA already stops via exec at issued=M)
+CHECK exec_arrival_unchanged_all_scenarios PASS exec denominator=issued in both readings by definition
+
+[DENOMINATOR COMPOSITION at M=97 fill milestone, expected counts at required issued]
+S0_none new: issued=97 expected pre=0.0 sealed-type=0.0 fill_denom_share=1.0000 fill_denom>=97 exec_denom=97 (exec milestone 97 already passed at issued=97)
+S0_none oldA: issued=97 expected pre=0.0 sealed-type=0.0 fill_denom_share=1.0000 fill_denom>=97 exec_denom=97 (exec milestone 97 already passed at issued=97)
+S1_sealed16 new: issued=97 expected pre=0.0 sealed-type=16.0 fill_denom_share=1.0000 fill_denom>=97 exec_denom=97 (exec milestone 97 already passed at issued=97)
+S1_sealed16 oldA: issued=117 expected pre=0.0 sealed-type=19.3 fill_denom_share=0.8351 fill_denom>=97 exec_denom=117 (exec milestone 97 already passed at issued=97)
+S2_pre8sealed8 new: issued=106 expected pre=8.7 sealed-type=8.7 fill_denom_share=0.9175 fill_denom>=97 exec_denom=106 (exec milestone 97 already passed at issued=97)
+S2_pre8sealed8 oldA: issued=117 expected pre=9.6 sealed-type=9.6 fill_denom_share=0.8351 fill_denom>=97 exec_denom=117 (exec milestone 97 already passed at issued=97)
+S3_construct12 new: issued=117 expected pre=19.5 sealed-type=19.5 fill_denom_share=0.8333 fill_denom>=97 exec_denom=117 (exec milestone 97 already passed at issued=97)
+S3_construct12 oldA: issued=146 expected pre=24.3 sealed-type=24.3 fill_denom_share=0.6667 fill_denom>=97 exec_denom=146 (exec milestone 97 already passed at issued=97)
+
+[ARRIVAL DAYS = required_issued / freq; delta days new-oldA for fill milestone]
+62_entry freq=0.068484/d (2117/2113:98/1431d) M=30 exec_days=438.1 | S1_sealed16:new=438.1d oldA=525.7d delta=-87.6d sealed_stop_delta_vs_oldAexec=0.0d | S2_pre8sealed8:new=481.9d oldA=525.7d delta=-43.8d sealed_stop_delta_vs_oldAexec=43.8d | S3_construct12:new=525.7d oldA=657.1d delta=-131.4d sealed_stop_delta_vs_oldAexec=87.6d
+62_entry freq=0.068484/d (2117/2113:98/1431d) M=43 exec_days=627.9 | S1_sealed16:new=627.9d oldA=759.3d delta=-131.4d sealed_stop_delta_vs_oldAexec=0.0d | S2_pre8sealed8:new=686.3d oldA=759.3d delta=-73.0d sealed_stop_delta_vs_oldAexec=58.4d | S3_construct12:new=759.3d oldA=949.1d delta=-189.8d sealed_stop_delta_vs_oldAexec=131.4d
+62_entry freq=0.068484/d (2117/2113:98/1431d) M=97 exec_days=1416.4 | S1_sealed16:new=1416.4d oldA=1708.4d delta=-292.0d sealed_stop_delta_vs_oldAexec=0.0d | S2_pre8sealed8:new=1547.8d oldA=1708.4d delta=-160.6d sealed_stop_delta_vs_oldAexec=131.4d | S3_construct12:new=1708.4d oldA=2131.9d delta=-423.5d sealed_stop_delta_vs_oldAexec=292.0d
+W4_sequential freq=0.104822/d (2117/2113:150/1431d) M=30 exec_days=286.2 | S1_sealed16:new=286.2d oldA=343.4d delta=-57.2d sealed_stop_delta_vs_oldAexec=0.0d | S2_pre8sealed8:new=314.8d oldA=343.4d delta=-28.6d sealed_stop_delta_vs_oldAexec=28.6d | S3_construct12:new=343.4d oldA=429.3d delta=-85.9d sealed_stop_delta_vs_oldAexec=57.2d
+W4_sequential freq=0.104822/d (2117/2113:150/1431d) M=43 exec_days=410.2 | S1_sealed16:new=410.2d oldA=496.1d delta=-85.9d sealed_stop_delta_vs_oldAexec=0.0d | S2_pre8sealed8:new=448.4d oldA=496.1d delta=-47.7d sealed_stop_delta_vs_oldAexec=38.2d | S3_construct12:new=496.1d oldA=620.1d delta=-124.0d sealed_stop_delta_vs_oldAexec=85.9d
+W4_sequential freq=0.104822/d (2117/2113:150/1431d) M=97 exec_days=925.4 | S1_sealed16:new=925.4d oldA=1116.2d delta=-190.8d sealed_stop_delta_vs_oldAexec=0.0d | S2_pre8sealed8:new=1011.2d oldA=1116.2d delta=-104.9d sealed_stop_delta_vs_oldAexec=85.9d | S3_construct12:new=1116.2d oldA=1392.8d delta=-276.7d sealed_stop_delta_vs_oldAexec=190.8d
+W4_band_all freq=0.172607/d (2117/2113:247/1431d same-day multiples, days=lower bound) M=30 exec_days=173.8 | S1_sealed16:new=173.8d oldA=208.6d delta=-34.8d sealed_stop_delta_vs_oldAexec=0.0d | S2_pre8sealed8:new=191.2d oldA=208.6d delta=-17.4d sealed_stop_delta_vs_oldAexec=17.4d | S3_construct12:new=208.6d oldA=260.7d delta=-52.1d sealed_stop_delta_vs_oldAexec=34.8d
+W4_band_all freq=0.172607/d (2117/2113:247/1431d same-day multiples, days=lower bound) M=43 exec_days=249.1 | S1_sealed16:new=249.1d oldA=301.3d delta=-52.1d sealed_stop_delta_vs_oldAexec=0.0d | S2_pre8sealed8:new=272.3d oldA=301.3d delta=-29.0d sealed_stop_delta_vs_oldAexec=23.2d | S3_construct12:new=301.3d oldA=376.6d delta=-75.3d sealed_stop_delta_vs_oldAexec=52.1d
+W4_band_all freq=0.172607/d (2117/2113:247/1431d same-day multiples, days=lower bound) M=97 exec_days=562.0 | S1_sealed16:new=562.0d oldA=677.8d delta=-115.9d sealed_stop_delta_vs_oldAexec=0.0d | S2_pre8sealed8:new=614.1d oldA=677.8d delta=-63.7d sealed_stop_delta_vs_oldAexec=52.1d | S3_construct12:new=677.8d oldA=845.9d delta=-168.0d sealed_stop_delta_vs_oldAexec=115.9d
+PANIC_entry freq=0.083857/d (2117/2113:120/1431d same-day multiples, days=lower bound) M=30 exec_days=357.8 | S1_sealed16:new=357.8d oldA=429.3d delta=-71.5d sealed_stop_delta_vs_oldAexec=0.0d | S2_pre8sealed8:new=393.5d oldA=429.3d delta=-35.8d sealed_stop_delta_vs_oldAexec=35.8d | S3_construct12:new=429.3d oldA=536.6d delta=-107.3d sealed_stop_delta_vs_oldAexec=71.5d
+PANIC_entry freq=0.083857/d (2117/2113:120/1431d same-day multiples, days=lower bound) M=43 exec_days=512.8 | S1_sealed16:new=512.8d oldA=620.1d delta=-107.3d sealed_stop_delta_vs_oldAexec=0.0d | S2_pre8sealed8:new=560.5d oldA=620.1d delta=-59.6d sealed_stop_delta_vs_oldAexec=47.7d | S3_construct12:new=620.1d oldA=775.1d delta=-155.0d sealed_stop_delta_vs_oldAexec=107.3d
+PANIC_entry freq=0.083857/d (2117/2113:120/1431d same-day multiples, days=lower bound) M=97 exec_days=1156.7 | S1_sealed16:new=1156.7d oldA=1395.2d delta=-238.5d sealed_stop_delta_vs_oldAexec=0.0d | S2_pre8sealed8:new=1264.0d oldA=1395.2d delta=-131.2d sealed_stop_delta_vs_oldAexec=107.3d | S3_construct12:new=1395.2d oldA=1741.0d delta=-345.8d sealed_stop_delta_vs_oldAexec=238.5d
+formal0932 freq=1.000000/d (2117:1/day rule assumption, unverified) M=30 exec_days=30.0 | S1_sealed16:new=30.0d oldA=36.0d delta=-6.0d sealed_stop_delta_vs_oldAexec=0.0d | S2_pre8sealed8:new=33.0d oldA=36.0d delta=-3.0d sealed_stop_delta_vs_oldAexec=3.0d | S3_construct12:new=36.0d oldA=45.0d delta=-9.0d sealed_stop_delta_vs_oldAexec=6.0d
+formal0932 freq=1.000000/d (2117:1/day rule assumption, unverified) M=43 exec_days=43.0 | S1_sealed16:new=43.0d oldA=52.0d delta=-9.0d sealed_stop_delta_vs_oldAexec=0.0d | S2_pre8sealed8:new=47.0d oldA=52.0d delta=-5.0d sealed_stop_delta_vs_oldAexec=4.0d | S3_construct12:new=52.0d oldA=65.0d delta=-13.0d sealed_stop_delta_vs_oldAexec=9.0d
+formal0932 freq=1.000000/d (2117:1/day rule assumption, unverified) M=97 exec_days=97.0 | S1_sealed16:new=97.0d oldA=117.0d delta=-20.0d sealed_stop_delta_vs_oldAexec=0.0d | S2_pre8sealed8:new=106.0d oldA=117.0d delta=-11.0d sealed_stop_delta_vs_oldAexec=9.0d | S3_construct12:new=117.0d oldA=146.0d delta=-29.0d sealed_stop_delta_vs_oldAexec=20.0d
+CHECK anchor_2117_days_62_M97_1416 PASS 1416.4
+CHECK anchor_2117_days_W4band_M97_562 PASS 562.0
+CHECK anchor_2117_days_panic_M97_1157 PASS 1156.7
+CHECK anchor_2117_days_62_M43_628 PASS 627.9
+CHECK S1_M97_fill_delta_issued_minus20_62days_minus292 PASS -292.0d
+CHECK S2_M97_sealed_stop_delay_9issued_62days_plus131 PASS 131.4d
+CHECK S3_M97_fill_delta_issued_minus29 PASS 
+CHECK no_network_imports PASS imports=['ast', 'math', 'os']
+
+SUMMARY checks=17 pass=17 fail=0
+VERDICT exec_milestone_arrival_unchanged(issued=M both) fill_milestone_earlier_vs_oldA_fill(denom incl sealed-type) but sealed-driven earliest STOP not earlier: a=0 same issued, a>0 delayed to attempted=M (oldA stops via exec at issued=M); pre-fail STOP timing unchanged; real_a_b_rates=unverified no_pass_claim
