@@ -1,0 +1,29 @@
+== 执行单(有序,每步责任时点唯一) ==
+S1 [09:25前] 备2156检查单G1-G3触发判定+notes三键枚举模板(branch/reason/rate_hit) | 触发:模板双branch -> 直接拒防双计 | 源:2163#1#4
+S2 [09:25] G1 isST判定:信号日12-09~11且isST空记ISST_BLANK_1209_1211事前失败 | 触发:G1触发 -> 不入填充分母,不事后回改 | 源:2156G1/2163#1
+S3 [09:25] G2记录器实抓验收 | 触发:无响应/403/429 -> 立停该源当日采集,不绕过不换源冒充,缺字段记missing | 源:2156G2
+S4 [09:25] G3 capture_ts_auction落盘检查 | 触发:20字段无该列 -> 先落notes/采集日志,迟抓标明不冒充实时快照 | 源:2156G3
+S5 [09:31] G4首分钟bar源核验(HF-end verified?) | 触发:非verified HF/标记未知 -> 不默认HF已更新,非HF start未verified拒绝,未知源end警告留痕 | 源:2156G4
+S6 [盘后] 入账:notes三键枚举过校验;非62填充行不塞48表(行型A2/B待裁定不选案);枚举4不一致只登记不作准入判据 | 触发:双branch/无合法row_kind/校验器误报 -> 拒双计/不强入待裁定5问/不以误报为准入 | 源:2163#2#3#4
+S7 [盘后] G5/G6/G7/G8:primary_ledger/未填充计分子递补周t/C1补账/校验器语义盲区逐项判定 | 触发:任一触发 -> 双账只记录不计主判/默认不计分子+None不递补/只记missing_days不回改/按row_kind过滤禁跨行型聚合 | 源:2156G5-G8
+S8 [盘后] 守恒验:issued=precheck+attempts,filled<=attempts,分区无双计无漏 | 触发:守恒破 -> 停入账查双计漏计,不宣称完成 | 源:2163#5/2158
+S9 [判停检查位] 查四腿cum分母里程碑30/43/97/385 | 触发:未达里程碑 -> 不判停不偷看;达里程碑才进判停(本单不新判) | 源:2163#5
+
+== 干跑三情形 ==
+全就绪(假设) triggered=[] -> READY_全就绪路径(假设干跑;现实GAP8仍在不可宣称)
+组合B降级 triggered=['G1', 'G2', 'G4', 'G5'] -> DOWNGRADE_B_组合B:三时点各降级,filled全降级,分母0,只记录不计主判(2162)
+isST事前失败 triggered=['G1'] -> PRECHECK_FAIL_isST事前失败:记ISST_BLANK,不入填充分母,其余步照常
+PASS 动作序列有序1..9
+PASS 每步责任时点唯一非空
+PASS 时点顺序09:25前<09:25<09:31<盘后<判停
+PASS 降级触发覆盖G1-G8
+PASS 三情形落三条不同唯一路径
+PASS 组合B分母0只记录
+PASS isST不入分母
+PASS 全就绪标注假设不可宣称
+PASS 判停位里程碑30/43/97/385未达不偷看
+PASS 守恒issued=precheck+attempts
+PASS 确定性:同输入同路径
+PASS 只汇总不新判正式过线0
+
+SUMMARY checks=12 pass=12 fail=0
