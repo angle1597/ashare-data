@@ -1,0 +1,62 @@
+CASE branch=F0a notes=branch=F0a;reason=ZERO_DAY_EVIDENCED;rate_hit=none day_kind=A issued=0 pre=0 att=0 filled=0
+CASE branch=F2 notes=branch=F2;reason=PRECHECK_PROVEN;rate_hit=executable day_kind=B issued=1 pre=1 att=0 filled=0
+CASE branch=F2 notes=branch=F2;reason=PRECHECK_PROVEN;rate_hit=executable day_kind=B issued=1 pre=1 att=0 filled=0
+CASE branch=F2 notes=branch=F2;reason=PRECHECK_PROVEN;rate_hit=executable day_kind=B issued=1 pre=1 att=0 filled=0
+CASE branch=F2 notes=branch=F2;reason=PRECHECK_PROVEN;rate_hit=executable day_kind=B issued=1 pre=1 att=0 filled=0
+CASE branch=F2 notes=branch=F2;reason=PRECHECK_PROVEN;rate_hit=executable day_kind=B issued=1 pre=1 att=0 filled=0
+CASE branch=F0b notes=branch=F0b;reason=NO_SIGNAL_NO_EVIDENCE;rate_hit=none day_kind=C1 issued=None pre=0 att=0 filled=0
+CASE branch=F1 notes=branch=F1;reason=ISSUED_UNKNOWN;rate_hit=none day_kind=C1 issued=None pre=0 att=0 filled=0
+CASE branch=F1 notes=branch=F1;reason=ISSUED_UNKNOWN;rate_hit=none day_kind=C1 issued=None pre=0 att=0 filled=0
+CASE branch=F6 notes=branch=F6;reason=RECORDER_C2A;rate_hit=executable day_kind=C2a issued=1 pre=1 att=0 filled=0
+CASE branch=F6 notes=branch=F6;reason=RECORDER_C2A;rate_hit=executable day_kind=C2a issued=1 pre=1 att=0 filled=0
+CASE branch=F6 notes=branch=F6;reason=RECORDER_C2A;rate_hit=executable day_kind=C2a issued=1 pre=1 att=0 filled=0
+CASE branch=F6 notes=branch=F6;reason=RECORDER_C2A;rate_hit=executable day_kind=C2a issued=1 pre=1 att=0 filled=0
+CASE branch=F6 notes=branch=F6;reason=RECORDER_C2A;rate_hit=executable day_kind=C2a issued=1 pre=1 att=0 filled=0
+CASE branch=F5 notes=branch=F5;reason=RECORDER_C2B;rate_hit=fill day_kind=C2b issued=1 pre=0 att=1 filled=0
+CASE branch=F5 notes=branch=F5;reason=RECORDER_C2B;rate_hit=fill day_kind=C2b issued=1 pre=0 att=1 filled=0
+CASE branch=F5 notes=branch=F5;reason=RECORDER_C2B;rate_hit=fill day_kind=C2b issued=1 pre=0 att=1 filled=0
+CASE branch=F5 notes=branch=F5;reason=RECORDER_C2B;rate_hit=fill day_kind=C2b issued=1 pre=0 att=1 filled=0
+CASE branch=F5 notes=branch=F5;reason=RECORDER_C2B;rate_hit=fill day_kind=C2b issued=1 pre=0 att=1 filled=0
+CASE branch=F3a notes=branch=F3a;reason=SLIP_SAMPLE_MISSING;rate_hit=slip_only day_kind=NORMAL issued=1 pre=0 att=1 filled=1
+CASE branch=F3a notes=branch=F3a;reason=SLIP_SAMPLE_MISSING;rate_hit=slip_only day_kind=NORMAL issued=1 pre=0 att=1 filled=1
+CASE branch=F3a notes=branch=F3a;reason=SLIP_SAMPLE_MISSING;rate_hit=slip_only day_kind=NORMAL issued=1 pre=0 att=1 filled=1
+CASE branch=F3a notes=branch=F3a;reason=SLIP_SAMPLE_MISSING;rate_hit=slip_only day_kind=NORMAL issued=1 pre=0 att=1 filled=1
+CASE branch=F4 notes=branch=F4;reason=MARKET_UNFILLED;rate_hit=fill day_kind=NORMAL issued=1 pre=0 att=1 filled=0
+CASE branch=F3c notes=branch=F3c;reason=FILLED_CLEAN;rate_hit=none day_kind=NORMAL issued=1 pre=0 att=1 filled=1
+CASE branch=F3b notes=branch=F3b;reason=WARN_ONLY;rate_hit=none day_kind=NORMAL issued=1 pre=0 att=1 filled=1
+ENUM G0 ('GATE_CLOSED', None, 'NOT_ISSUED', 'none', 'NORMAL')
+ENUM F0a ('ZERO_DAY_EVIDENCED', 'A', 'A(day)', 'none', 'A')
+ENUM F0b ('NO_SIGNAL_NO_EVIDENCE', 'C1', 'C1(day)', 'none', 'C1')
+ENUM F1 ('ISSUED_UNKNOWN', 'C1', 'C1(day)', 'none', 'C1')
+ENUM F2 ('PRECHECK_PROVEN', 'B', 'PRECHECK_FAIL', 'executable', 'B')
+ENUM F3a ('SLIP_SAMPLE_MISSING', 'C2b_slip_only', 'FILLED', 'slip_only', 'NORMAL')
+ENUM F3b ('WARN_ONLY', 'VALID_WARN', 'FILLED', 'none', 'NORMAL')
+ENUM F3c ('FILLED_CLEAN', 'VALID', 'FILLED', 'none', 'NORMAL')
+ENUM F4 ('MARKET_UNFILLED', 'GENUINE_UNFILLED', 'ATTEMPT_UNFILLED', 'fill', 'NORMAL')
+ENUM F5 ('RECORDER_C2B', 'C2b', 'ATTEMPT_UNFILLED', 'fill', 'C2b')
+ENUM F6 ('RECORDER_C2A', 'C2a', 'PRECHECK_FAIL', 'executable', 'C2a')
+CHECK fields_21_unchanged PASS
+CHECK enum_11_branches PASS
+CHECK reason_codes_unique PASS
+CHECK cases_26 PASS
+CHECK all_26_validate PASS
+DIST2147 {'A': 1, 'B': 5, 'C1': 3, 'C2a': 5, 'C2b': 5, 'C2b_slip_only': 4, 'GENUINE_UNFILLED': 1, 'VALID': 1, 'VALID_WARN': 1}
+DIST2144 {'A(day)': 1, 'PRECHECK_FAIL': 10, 'C1(day)': 3, 'ATTEMPT_UNFILLED': 6, 'FILLED': 6}
+CHECK dist2147_matches_2151 PASS
+CHECK dist2144_matches_2151 PASS
+CHECK partition_no_double_no_漏 PASS
+LEDGER_AGG {'issued': 22, 'precheck': 10, 'attempts': 12, 'filled': 6, 'missing_days': 3, 'zero_days': 1, 'slip_missing': 4}
+CHECK ledger_matches_2151 PASS
+CHECK issued_eq_precheck_plus_attempts PASS
+CHECK branches_covered_except_G0 PASS
+CHECK G0_probe_validates_not_counted PASS
+CHECK neg_unknown_branch PASS
+CHECK neg_reason_mismatch PASS
+CHECK neg_rate_hit_mismatch PASS
+CHECK neg_double_branch PASS
+CHECK neg_missing_notes_keys PASS
+CHECK neg_day_kind_mismatch PASS
+CHECK neg_slip_only_with_p95 PASS
+CHECK neg_C1_invented_denominator PASS
+SUMMARY checks=20 pass=20 fail=0
+VERDICT 2151_11branch_codes_in_2153_notes_enum 26cases_filled_template no_double_no_漏 dry_run_only no_fetch no_pass_claim
