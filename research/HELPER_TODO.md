@@ -2989,8 +2989,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 2278. 2273新版本哈希启用判据：新版哈希启用须双人复算一致处置，复算不一致维持NO_GO+STOP，只判据不下单。交付 research/helper/2278_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 06:07 新版哈希须双人复算一致且已冻结才启用，不一致维持NO_GO+STOP，checks6/6，正式过线0（2278_任务）。
 
 ### BE节（自续写 2026-12-14 06:07，2274-2278全交、正式过线0；按2274同源认定/2275三方冻结/2276容差0，只派开盘前能改变执行的实证，不扫阈值救活、不换分半方式）
-2279. 2274共同上游追溯深度判据：上游追溯层数/任一层重合处置，重合视为同源维持未落地，只判据不改代码。交付 research/helper/2279_任务/（report.md+run.py+output.txt，按P2固定表）
-2280. 2275冻结名单身份核验判据：名单身份未核实/同名异人处置，未核实维持NO_GO+STOP，只判据不下单。交付 research/helper/2280_任务/（report.md+run.py+output.txt，按P2固定表）
-2281. 2276字段格式差归一判据：格式差归一规则未冻结处置，未冻结维持fail-closed，只判据不下单。交付 research/helper/2281_任务/（report.md+run.py+output.txt，按P2固定表）
-2282. 2277新证据独立性复核人判据：复核人=淘汰判定人冲突处置，冲突入队作废维持fail-closed，只判据不下单。交付 research/helper/2282_任务/（report.md+run.py+output.txt，按P2固定表）
-2283. 2278双人复算环境一致性判据：复算环境/版本不一致处置，不一致维持NO_GO+STOP，只判据不下单。交付 research/helper/2283_任务/（report.md+run.py+output.txt，按P2固定表）
+2279. 2274共同上游追溯深度判据：上游追溯层数/任一层重合处置，重合视为同源维持未落地，只判据不改代码。交付 research/helper/2279_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 06:19 追溯至根无上限、任一层重合即同源维持未落地、不完整为未核实，checks9/9，正式过线0（2279_任务）。
+2280. 2275冻结名单身份核验判据：名单身份未核实/同名异人处置，未核实维持NO_GO+STOP，只判据不下单。交付 research/helper/2280_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 06:19 名单身份须唯一标识核验，同名异人/未核实维持NO_GO+STOP，checks8/8，正式过线0（2280_任务）。
+2281. 2276字段格式差归一判据：格式差归一规则未冻结处置，未冻结维持fail-closed，只判据不下单。交付 research/helper/2281_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 06:19 归一规则未冻结时任一格式差维持fail-closed，冻结后仅按清单归一，checks11/11，正式过线0（2281_任务）。
+2282. 2277新证据独立性复核人判据：复核人=淘汰判定人冲突处置，冲突入队作废维持fail-closed，只判据不下单。交付 research/helper/2282_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 06:19 复核人须异于淘汰判定人与提交人，冲突入队作废维持fail-closed，checks12/12，正式过线0（2282_任务）。
+2283. 2278双人复算环境一致性判据：复算环境/版本不一致处置，不一致维持NO_GO+STOP，只判据不下单。交付 research/helper/2283_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 06:19 双人复算环境/版本/输入与结果哈希全一致才启用，不一致维持NO_GO+STOP，checks11/11，正式过线0（2283_任务）。
+
+### BF节（自续写 2026-12-14 06:19，2279-2283全交、正式过线0；按2279追溯完整性/2280身份核验/2281归一冻结，只派开盘前能改变执行的实证，不扫阈值救活、不换分半方式）
+2284. 2279追溯完整性证明判据：追溯链断点/根节点认定未核实处置，未核实维持未落地，只判据不改代码。交付 research/helper/2284_任务/（report.md+run.py+output.txt，按P2固定表）
+2285. 2280身份标识变更判据：冻结后标识变更/别名处置，变更作废维持NO_GO+STOP，只判据不下单。交付 research/helper/2285_任务/（report.md+run.py+output.txt，按P2固定表）
+2286. 2281归一清单版本判据：归一清单版本与基准版本不一致处置，不一致维持fail-closed，只判据不下单。交付 research/helper/2286_任务/（report.md+run.py+output.txt，按P2固定表）
+2287. 2282复核人轮换判据：复核人中途更换/接替处置，更换后须重新复核否则作废维持fail-closed，只判据不下单。交付 research/helper/2287_任务/（report.md+run.py+output.txt，按P2固定表）
+2288. 2283复算输入快照判据：双人复算输入快照时点不一致处置，不一致维持NO_GO+STOP，只判据不下单。交付 research/helper/2288_任务/（report.md+run.py+output.txt，按P2固定表）
