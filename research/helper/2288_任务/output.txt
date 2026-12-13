@@ -1,0 +1,17 @@
+2288 snapshot criterion SYNTHETIC
+CHECK1 all_consistent decision=ENABLE_GATE_PASS reasons=all_consistent PASS
+CHECK2 snapshot_time_mismatch decision=NO_GO+STOP reasons=mismatch:snapshot_time PASS
+CHECK3 snapshot_hash_mismatch decision=NO_GO+STOP reasons=mismatch:snapshot_hash PASS
+CHECK4 both_mismatch decision=NO_GO+STOP reasons=mismatch:snapshot_time,mismatch:snapshot_hash PASS
+CHECK5 snapshot_time_missing_one_side decision=NO_GO+STOP reasons=missing:snapshot_time PASS
+CHECK6 snapshot_hash_missing_one_side decision=NO_GO+STOP reasons=missing:snapshot_hash PASS
+CHECK7 snapshot_time_empty decision=NO_GO+STOP reasons=missing:snapshot_time PASS
+CHECK8 snapshot_hash_blank decision=NO_GO+STOP reasons=missing:snapshot_hash PASS
+CHECK9 snapshot_time_none decision=NO_GO+STOP reasons=missing:snapshot_time PASS
+CHECK10 both_missing_snapshot_time decision=NO_GO+STOP reasons=missing:snapshot_time PASS
+CHECK11 both_missing_snapshot_hash decision=NO_GO+STOP reasons=missing:snapshot_hash PASS
+CHECK12 both_missing_both_fields decision=NO_GO+STOP reasons=missing:snapshot_time,missing:snapshot_hash PASS
+CHECK13 time_format_diff_not_normalised decision=NO_GO+STOP reasons=mismatch:snapshot_time PASS
+CHECK14 surrounding_whitespace_trimmed_consistent decision=ENABLE_GATE_PASS reasons=all_consistent PASS
+CHECKS 14/14 PASS
+FORMAL_PASS_CANDIDATES 0
