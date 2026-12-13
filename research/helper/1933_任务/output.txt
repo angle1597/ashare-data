@@ -1,0 +1,44 @@
+===1933 DUAL_COLUMN_APPENDIX_TEMPLATE_FINAL (13 fields + dual declaration, citable template; design only)===
+TEMPLATE1933_BEGIN
+【双列附表模板 v1933（13字段＋双列声明，可直接引用；<…>为回填占位）】
+双列声明（原文，沿1928）：绑定端主账 (预声明; 禁止事后换约定救结论); 双列并列: 主账对称=2*L_binding, 自有min对称=2min(L,U), 份额只按主账列计。两列必须并列出现，缺自有min列即报错；禁止只报一列而不声明口径。
+字段1 主张与端点 claim_endpoints：<拆分主张一句>；起点<构造名> -> 终点<构造名>，对称部<值>pp（注明精确/公布锚点及舍入差）。
+字段2 中间构造 intermediate：<中间构造名或「无中间构造，端点恒等式逐端拆」>；预设/事后挑选须明示，事后挑选禁止作主账。
+字段3 逐步双列 steps_dual：每步一行列 L／U／主账对称（2×L_binding，份额只按此列计）／自有min对称（2min(L,U)）／双列差（主账−自有min）／宽L+U／非对称U−L／份额%，单位pp/笔（份额除外）。
+字段4 总计恒等 total_identity：恒等分三账——L和=总L、U和=总U、主账和=总主账，且自有min和＋交叉配对残差=总主账（容差0.0002pp，沿1918/1928）。
+字段5 绑定端 binding_end：<下端/上端>（总计L与U大小关系）；逐步自身min所在端与总计绑定端不一致时须逐歩明示，双列重合须注明是同侧绑定数值巧合还是结构保证。
+字段6 约定集 conventions：五约定＋prorata共六行——own_min／seq_step1_first／seq_step2_first／shapley／binding_primary／prorata，每行列各步主账值，缺任一约定即报错。
+字段7 约定全距 convention_range：每步列约定集内主账最小..最大pp及宽；主账值必须落在全距内（容差0.0002pp）。
+字段8 主约定预声明 primary_predeclared：绑定端主账（预声明；禁止事后换约定救结论）；双列并列口径同顶部双列声明原文。
+字段9 交叉配对残差 cross_pairing_residual：残差=总主账−自有min和；任一步双列差≠0或端点为零/异号时强制单列一行、不许摊入任一来源；双列重合时仍列残差值（0.0000或舍入量级并明示容差）。
+字段10 备选中间步 alt_intermediate：<换中间步后各步主账值与差pp>；未计算的备选写「未计算=未核实」，不许省略。
+字段11 标签纯度 label_purity：每步捆绑成分逐项列明（如代理移动/段间漂移/已弃权重），非纯成分禁止因果措辞。
+字段12 外推标记 extrapolation：标定样本与套用样本的笔数/年份构成明示；纯算术外推须写明；行业口径未核实（无真行业核实前此标记不得删除）。
+字段13 判定防火墙 judgment_firewall：附表只描述分配不唯一性；不改变任何过线/不过线判定，不扫阈值，不挑构造，不换分半，不宣称过线。
+回填校验规则：字段数=13且编号1..13顺序齐全；主账列验「=2×L_binding」、自有min列验「=2min(L,U)」，各验其定义（1918的symmetric_not_2min单列规则已删除，不得复活）；字段4三账恒等与字段9残差公式容差0.0002pp；份额和=100（容差0.02）；字段6六约定齐全；字段7全距包含主账；字段12含「未核实」、字段8含「预声明」；删自有min列/两列互换/残差清零/删prorata/改主账数值任一篡改必须被拦。
+强制引用句格式：「经<中间构造或端点恒等式逐端拆>、绑定端主账(双列: 主账对称/自有min对称): <步名><主账>/<自有min>pp(<份额>%)、…; 约定全距步1 <下限>..<上限>pp; 交叉配对残差<值>pp<单列/舍入注明>; 换中间步敏感性见附表; 行业口径未核实」
+适用边界：三步以上顺序约定、双列差逐歩归属与残差定义未核实；上端绑定（binding=upper）无实例验证，未核实；模板只定报告口径，不验拆分本身对不对。
+TEMPLATE1933_END
+VALIDATE1933[template] fields=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] errors=[]
+VALIDATE1933[report] template_verbatim_embedded=True
+BACKFILL1933[1908] dual_gaps_pp=[0.0326, 0.0] residual_pp=0.0326 errors=[]
+BACKFILL1933[1903] dual_gaps_pp=[0.0, 0.0] residual_pp=0.0000 errors=[]
+BACKFILL1933[1913] dual_gaps_pp=[0.0, 0.0] residual_pp=0.0001 errors=[]
+CHECK1933 template_field_count_13_in_order ok
+CHECK1933 template_dual_declaration_complete ok
+CHECK1933 template_identity_and_residual_rules_present ok
+CHECK1933 template_validation_rules_present ok
+CHECK1933 template_cite_format_and_industry_unverified ok
+CHECK1933 template_judgment_firewall_present ok
+CHECK1933 report_embeds_template_verbatim ok
+CHECK1933 layer1908_backfill_valid_under_template ok
+CHECK1933 layer1903_backfill_valid_under_template ok
+CHECK1933 layer1913_backfill_valid_under_template ok
+CHECK1933 1908_dual_gap_eq_residual_0.0326 ok
+CHECK1933 tamper_template_field9_removed_detected ok
+CHECK1933 tamper_dual_declaration_removed_detected ok
+CHECK1933 tamper_missing_ownmin_rejected ok
+CHECK1933 tamper_swapped_columns_rejected ok
+CHECK1933 tamper_missing_prorata_rejected ok
+CHECK1933 all 16/16 checks passed
+TRIALS1933 design_only=1 template_fields=13 dual_columns=2 layers_backfilled=3 (1908/1903/1913, numbers transcribed from 1928 output.txt); no new data, no upstream code executed; new_param_search=0; does not change any pass/fail judgment, no threshold scan, no split-half change; industry口径未核实; descriptive only, no pass claim
