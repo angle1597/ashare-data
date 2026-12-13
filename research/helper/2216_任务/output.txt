@@ -1,0 +1,85 @@
+测试对象: ../2205_任务/run.py validate() (2210残余探针4处放行)
+穿透定义: 语义非法记录 errs=[] 被放行; 对照须证明校验器存活
+[PASS] 对照0 合法base放行 errs=[]
+[PASS] 对照拒:fv=0冒充主码 errs=['go_code与落码规则不符: 填GO_PAPER_MAIN 应GO_RECORD_ATTEMPTS_ONLY']
+[PASS] 对照拒:gap_flag=None errs=['gap_flag非bool明示位:None']
+[PASS] 对照拒:GAP+fv>0未定义组合 errs=['组合无2197落码规则, fail-closed拒落码']
+[PASS] 对照拒:scenario_id=F表外 errs=["scenario_id非A-E:'F'"]
+
+== P1 scenario与dry_run_terminal不一致 ==
+穿透成立: A全顺+dry=GO_RECORD_ONLY(2210原探针) errs=[]
+[PASS] P1穿透:A全顺+dry=GO_RECORD_ONLY(2210原探针) errs=[]放行
+穿透成立: A全顺+dry=NO_GO_REFUSE_DENOM errs=[]
+[PASS] P1穿透:A全顺+dry=NO_GO_REFUSE_DENOM errs=[]放行
+穿透成立: C二次FAIL+dry=GO_PAPER_MAIN+主码 errs=[]
+[PASS] P1穿透:C二次FAIL+dry=GO_PAPER_MAIN+主码 errs=[]放行
+穿透成立: D污染+dry=GO_PAPER_MAIN+主码 errs=[]
+[PASS] P1穿透:D污染+dry=GO_PAPER_MAIN+主码 errs=[]放行
+穿透成立: E同刻+dry=GO_PAPER_MAIN+主码 errs=[]
+[PASS] P1穿透:E同刻+dry=GO_PAPER_MAIN+主码 errs=[]放行
+穿透成立: B回退+dry=NO_GO_REFUSE_DENOM errs=[]
+[PASS] P1穿透:B回退+dry=NO_GO_REFUSE_DENOM errs=[]放行
+穿透成立: dry=任意串XYZ errs=[]
+[PASS] P1穿透:dry=任意串XYZ errs=[]放行
+穿透成立: dry=空串 errs=[]
+[PASS] P1穿透:dry=空串 errs=[]放行
+穿透成立: dry=None errs=[]
+[PASS] P1穿透:dry=None errs=[]放行
+穿透成立: dry=整数123 errs=[]
+[PASS] P1穿透:dry=整数123 errs=[]放行
+P1 scenario与dry_run_terminal不一致: 穿透 10/10
+
+== P2 measured列任意值/consistent任意串 ==
+穿透成立: measured_terminal=乱填+consistent=X(2210原探针) errs=[]
+[PASS] P2穿透:measured_terminal=乱填+consistent=X(2210原探针) errs=[]放行
+穿透成立: consistent=N(明示不一致)仍落主码 errs=[]
+[PASS] P2穿透:consistent=N(明示不一致)仍落主码 errs=[]放行
+穿透成立: consistent=Y但实测终态≠干跑终态 errs=[]
+[PASS] P2穿透:consistent=Y但实测终态≠干跑终态 errs=[]放行
+穿透成立: measured_denom=(9,9,9)≠分母(1,1,1) errs=[]
+[PASS] P2穿透:measured_denom=(9,9,9)≠分母(1,1,1) errs=[]放行
+穿透成立: measured_time=乱填时刻 errs=[]
+[PASS] P2穿透:measured_time=乱填时刻 errs=[]放行
+穿透成立: measured五列全None errs=[]
+[PASS] P2穿透:measured五列全None errs=[]放行
+穿透成立: measured列全整数 errs=[]
+[PASS] P2穿透:measured列全整数 errs=[]放行
+穿透成立: consistent=空串 errs=[]
+[PASS] P2穿透:consistent=空串 errs=[]放行
+P2 measured列任意值/consistent任意串: 穿透 8/8
+
+== P3 三前置False仍过校验 ==
+穿透成立: 三前置全False+主码(2210原探针) errs=[]
+[PASS] P3穿透:三前置全False+主码(2210原探针) errs=[]放行
+穿透成立: 仅classification=False+主码 errs=[]
+[PASS] P3穿透:仅classification=False+主码 errs=[]放行
+穿透成立: 仅main_counted=False+主码 errs=[]
+[PASS] P3穿透:仅main_counted=False+主码 errs=[]放行
+穿透成立: 仅reconciliation=False+主码 errs=[]
+[PASS] P3穿透:仅reconciliation=False+主码 errs=[]放行
+穿透成立: 三前置全False+空账码 errs=[]
+[PASS] P3穿透:三前置全False+空账码 errs=[]放行
+穿透成立: 三前置全False+ATTEMPTS_ONLY errs=[]
+[PASS] P3穿透:三前置全False+ATTEMPTS_ONLY errs=[]放行
+P3 三前置False仍过校验: 穿透 6/6
+
+== P4 不可能分母落码 ==
+穿透成立: (0,0,1) issued=attempts=0却fv=1落主码(2210原探针) errs=[]
+[PASS] P4穿透:(0,0,1) issued=attempts=0却fv=1落主码(2210原探针) errs=[]放行
+穿透成立: (1,0,1) attempts=0却fv=1 errs=[]
+[PASS] P4穿透:(1,0,1) attempts=0却fv=1 errs=[]放行
+穿透成立: (0,1,1) issued=0却attempts/fv>0 errs=[]
+[PASS] P4穿透:(0,1,1) issued=0却attempts/fv>0 errs=[]放行
+穿透成立: (1,1,99) fv远超issued/attempts errs=[]
+[PASS] P4穿透:(1,1,99) fv远超issued/attempts errs=[]放行
+穿透成立: (2,3,3) fv>issued errs=[]
+[PASS] P4穿透:(2,3,3) fv>issued errs=[]放行
+穿透成立: (3,1,2) fv>attempts errs=[]
+[PASS] P4穿透:(3,1,2) fv>attempts errs=[]放行
+穿透成立: (0,5,5) issued=0 attempts=fv=5 errs=[]
+[PASS] P4穿透:(0,5,5) issued=0 attempts=fv=5 errs=[]放行
+P4 不可能分母落码: 穿透 7/7
+
+checks 36/36
+四处穿透汇总: P1 scenario与dry_run_terminal不一致 10/10; P2 measured列任意值/consistent任意串 8/8; P3 三前置False仍过校验 6/6; P4 不可能分母落码 7/7
+结论: 4处放行全部穿透成立, 判模板校验须加层(只测试不改模板); 维持降级fail-closed, 生产采纳前须补齐四处校验, 只测试不下单, 正式过线0。
