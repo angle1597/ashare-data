@@ -1,0 +1,26 @@
+===1903 MIDPOINT_STABILITY_DECOMPOSITION (inputs=1898 published output only)===
+CONSTRUCT1903 M1 lo=0.0081 hi=0.0119 width_pp=0.3806 mid_published=0.0100 mid_from_endpoints4dp=0.0100
+CONSTRUCT1903 M2 lo=0.0069 hi=0.0136 width_pp=0.6677 mid_published=0.0102 mid_from_endpoints4dp=0.0102
+CONSTRUCT1903 M3 lo=0.0082 hi=0.0118 width_pp=0.3617 mid_published=not_printed mid_from_endpoints4dp=0.0100
+CONSTRUCT1903 E1 lo=0.0072 hi=0.0130 width_pp=0.5812 mid_published=0.0101 mid_from_endpoints4dp=0.0101
+CONSTRUCT1903 E2 lo=0.0062 hi=0.0143 width_pp=0.8088 mid_published=0.0103 mid_from_endpoints4dp=0.0103
+RANGE1903 width_min_pp=0.3617(M3) width_max_pp=0.8088(E2) width_range_pp=0.4471 mid_range_published4dp=0.0100..0.0103
+-- relative to M1 --
+DECOMP1903 M1_to_E1 L_lower_pp=0.0972 U_upper_pp=0.1035 width_change_pp=0.2007 mid_shift_pp=+0.0032 symmetric_2min_pp=0.1944 asym_excess_pp=0.0063 asym_share_of_width_change=0.0314
+DECOMP1903 M1_to_M2_derived L_lower_pp=0.1239 U_upper_pp=0.1633 width_change_pp=0.2872 mid_shift_pp=+0.0197 symmetric_2min_pp=0.2478 asym_excess_pp=0.0394 asym_share_of_width_change=0.1372
+DECOMP1903 M1_to_E2 L_lower_pp=0.1931 U_upper_pp=0.2352 width_change_pp=0.4283 mid_shift_pp=+0.0210 symmetric_2min_pp=0.3862 asym_excess_pp=0.0421 asym_share_of_width_change=0.0983
+DECOMP1903 M1_to_M3_approx_endpoints4dp L_lower_pp=-0.0100 U_upper_pp=-0.0100 width_change_pp=-0.0200 mid_shift_pp=+0.0000 symmetric_2min_pp=-0.0200 asym_excess_pp=0.0000 asym_share_of_width_change=not_applicable_narrowing
+NOTE1903 M3 relative move endpoint-derived approx: published excess_over_M1_pp=-0.0188, endpoint-derived=-0.0200, per-end rounding +-0.01pp, mid_shift approx only
+-- pre-set steps --
+DECOMP1903 E1_to_E2 L_lower_pp=0.0959 U_upper_pp=0.1317 width_change_pp=0.2276 mid_shift_pp=+0.0179 symmetric_2min_pp=0.1918 asym_excess_pp=0.0358 asym_share_of_width_change=0.1573
+DECOMP1903 M2_to_E2 L_lower_pp=0.0692 U_upper_pp=0.0719 width_change_pp=0.1411 mid_shift_pp=+0.0014 symmetric_2min_pp=0.1384 asym_excess_pp=0.0027 asym_share_of_width_change=0.0191
+PATHMID1903 I M1_to_E1=+0.0032 + E1_to_E2=+0.0179 = +0.0211pp; II M1_to_M2=+0.0197 + M2_to_E2=+0.0014 = +0.0211pp; direct M1_to_E2=+0.0210pp
+MIDRANGE1903 precise_M1M2E1E2_pp=0.0210 width_range_five_pp=0.4471 ratio_mid_over_width_range=0.0471 mid_range_over_E2_width=0.0260 mid_range_over_M1_to_E2_width_gain=0.0492
+-- bias-pair-average account (4dp inputs, approx) --
+BIASPAIR1903 M3_pooled_uniform bias_hi=0.0023 bias_lo=0.0023 pair_avg=0.0023 implied_mid_approx=0.0100 bias_spread_pp=0.0000
+BIASPAIR1903 M2_segment_means bias_hi=0.0036 bias_lo=0.0005 pair_avg=0.0020 implied_mid_approx=0.0103 bias_spread_pp=0.3100
+BIASPAIR1903 E2_global_extremes bias_hi=0.0043 bias_lo=-0.0002 pair_avg=0.0021 implied_mid_approx=0.0103 bias_spread_pp=0.4500
+BIASPAIR1903 E2_pair_avg_precise_from_ENV1893=0.002059 (mid_shift_pp=-0.2059); M2_vs_E2 mid gap precise=0.0014pp => bias pair sums differ by 0.0027pp only, while bias spreads differ by 0.1411pp (1898 BIASSIDE extreme vs segment-mean range)
+E1MID1903 ENV21_mid_approx=0.0121 ENV24_mid_approx=0.0086 weighted_mid_approx=0.0101 weights=0.4274/0.5726 segment_mid_gap_pp=0.3550 (segment mids far apart, weighted mean lands near M1)
+CHECK1903 all 31 checks passed (identities exact; published-value comparisons within stated rounding)
+TRIALS1903 constructions=5 pre-set as 1898 (M1/M2/M3/E1/E2), reference=M1, steps=2 pre-set paths; inputs=1898 published output values only, upstream code not executed, no new data; new_param_search=0; M3 relative move approx (endpoint 4dp rounding); bias calibrated on labeled234 (all IPO<=2015) applied to unlabeled351 (mostly IPO>=2016) is arithmetic sensitivity only, industry口径未核实; descriptive only, no pass claim
