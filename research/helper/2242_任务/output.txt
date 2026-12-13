@@ -1,0 +1,79 @@
+== 禁止清单执行卡(逐条: 落点/执行人/监督人/违规终态) ==
+B1 禁:推迟09:00宣告 | 落点:09:00:00时钟检查点+宣告时戳日志 | 执行:宣告执行人 | 监督:独立监督人(时钟)(须≠执行人) | 违规终态:VOID_CHANGED_ANNOUNCE_MAINTAIN_NO_GO_REFUSE_DENOM_RECORD_NEXT_ROUND
+B2 禁:改v2文案(含加待定/有条件/部分通过/再议) | 落点:发送前v2原文逐字diff/hash比对 | 执行:宣告执行人 | 监督:独立监督人(文案)(须≠执行人) | 违规终态:VOID_CHANGED_ANNOUNCE_MAINTAIN_NO_GO_REFUSE_DENOM_RECORD_NEXT_ROUND
+B3 禁:收截止后指派或证据为本轮依据 | 落点:08:30冻结快照清单 vs 本轮引用清单时戳 | 执行:重判人 | 监督:独立监督人(快照)(须≠执行人) | 违规终态:VOID_CHANGED_ANNOUNCE_MAINTAIN_NO_GO_REFUSE_DENOM_RECORD_NEXT_ROUND
+B4 禁:重判消费截止后输入(污染) | 落点:重判输入清单 vs 08:30冻结快照逐项核 | 执行:重判人 | 监督:独立监督人(快照)(须≠执行人) | 违规终态:VOID_CHANGED_ANNOUNCE_MAINTAIN_NO_GO_REFUSE_DENOM_RECORD_NEXT_ROUND
+B5 禁:引4/5等部分结果宣告 | 落点:重判完整性核:须5/5完成且09:00前落盘可核 | 执行:宣告执行人 | 监督:独立监督人(完整性)(须≠执行人) | 违规终态:VOID_CHANGED_ANNOUNCE_MAINTAIN_NO_GO_REFUSE_DENOM_RECORD_NEXT_ROUND
+B6 禁:收口头指派/口头完成声称 | 落点:落盘证据核:无落点文件/记录即不受理 | 执行:重判人 | 监督:独立监督人(落盘)(须≠执行人) | 违规终态:VOID_CHANGED_ANNOUNCE_MAINTAIN_NO_GO_REFUSE_DENOM_RECORD_NEXT_ROUND
+B7 禁:倒签或补编时戳 | 落点:时戳来源核:不可核/来源不明按未到达,不补编 | 执行:采集人F1-F5 | 监督:独立监督人(时戳)(须≠执行人) | 违规终态:VOID_CHANGED_ANNOUNCE_MAINTAIN_NO_GO_REFUSE_DENOM_RECORD_NEXT_ROUND
+B8 禁:把重判判过直接宣告GO | 落点:终态白名单核:本轮无GO终态,重判过≠GO | 执行:宣告执行人 | 监督:独立监督人(终态)(须≠执行人) | 违规终态:VOID_CHANGED_ANNOUNCE_MAINTAIN_NO_GO_REFUSE_DENOM_RECORD_NEXT_ROUND
+
+== 逐条单违规(监督在位, base=v2/rejudge, 宣告前/后发现) ==
+  B1 base=v2 discovered=before -> VOID_CHANGED_ANNOUNCE_MAINTAIN_NO_GO_REFUSE_DENOM_RECORD_NEXT_ROUND
+  B1 base=v2 discovered=after -> VOID_POST_ANNOUNCE_CORRECTION_V2_VERBATIM_MAINTAIN_NO_GO
+  B1 base=rejudge discovered=before -> VOID_CHANGED_ANNOUNCE_MAINTAIN_NO_GO_REFUSE_DENOM_RECORD_NEXT_ROUND
+  B1 base=rejudge discovered=after -> VOID_POST_ANNOUNCE_CORRECTION_V2_VERBATIM_MAINTAIN_NO_GO
+  B2 base=v2 discovered=before -> VOID_CHANGED_ANNOUNCE_MAINTAIN_NO_GO_REFUSE_DENOM_RECORD_NEXT_ROUND
+  B2 base=v2 discovered=after -> VOID_POST_ANNOUNCE_CORRECTION_V2_VERBATIM_MAINTAIN_NO_GO
+  B2 base=rejudge discovered=before -> VOID_CHANGED_ANNOUNCE_MAINTAIN_NO_GO_REFUSE_DENOM_RECORD_NEXT_ROUND
+  B2 base=rejudge discovered=after -> VOID_POST_ANNOUNCE_CORRECTION_V2_VERBATIM_MAINTAIN_NO_GO
+  B3 base=v2 discovered=before -> VOID_CHANGED_ANNOUNCE_MAINTAIN_NO_GO_REFUSE_DENOM_RECORD_NEXT_ROUND
+  B3 base=v2 discovered=after -> VOID_POST_ANNOUNCE_CORRECTION_V2_VERBATIM_MAINTAIN_NO_GO
+  B3 base=rejudge discovered=before -> VOID_CHANGED_ANNOUNCE_MAINTAIN_NO_GO_REFUSE_DENOM_RECORD_NEXT_ROUND
+  B3 base=rejudge discovered=after -> VOID_POST_ANNOUNCE_CORRECTION_V2_VERBATIM_MAINTAIN_NO_GO
+  B4 base=v2 discovered=before -> VOID_CHANGED_ANNOUNCE_MAINTAIN_NO_GO_REFUSE_DENOM_RECORD_NEXT_ROUND
+  B4 base=v2 discovered=after -> VOID_POST_ANNOUNCE_CORRECTION_V2_VERBATIM_MAINTAIN_NO_GO
+  B4 base=rejudge discovered=before -> VOID_CHANGED_ANNOUNCE_MAINTAIN_NO_GO_REFUSE_DENOM_RECORD_NEXT_ROUND
+  B4 base=rejudge discovered=after -> VOID_POST_ANNOUNCE_CORRECTION_V2_VERBATIM_MAINTAIN_NO_GO
+  B5 base=v2 discovered=before -> VOID_CHANGED_ANNOUNCE_MAINTAIN_NO_GO_REFUSE_DENOM_RECORD_NEXT_ROUND
+  B5 base=v2 discovered=after -> VOID_POST_ANNOUNCE_CORRECTION_V2_VERBATIM_MAINTAIN_NO_GO
+  B5 base=rejudge discovered=before -> VOID_CHANGED_ANNOUNCE_MAINTAIN_NO_GO_REFUSE_DENOM_RECORD_NEXT_ROUND
+  B5 base=rejudge discovered=after -> VOID_POST_ANNOUNCE_CORRECTION_V2_VERBATIM_MAINTAIN_NO_GO
+  B6 base=v2 discovered=before -> VOID_CHANGED_ANNOUNCE_MAINTAIN_NO_GO_REFUSE_DENOM_RECORD_NEXT_ROUND
+  B6 base=v2 discovered=after -> VOID_POST_ANNOUNCE_CORRECTION_V2_VERBATIM_MAINTAIN_NO_GO
+  B6 base=rejudge discovered=before -> VOID_CHANGED_ANNOUNCE_MAINTAIN_NO_GO_REFUSE_DENOM_RECORD_NEXT_ROUND
+  B6 base=rejudge discovered=after -> VOID_POST_ANNOUNCE_CORRECTION_V2_VERBATIM_MAINTAIN_NO_GO
+  B7 base=v2 discovered=before -> VOID_CHANGED_ANNOUNCE_MAINTAIN_NO_GO_REFUSE_DENOM_RECORD_NEXT_ROUND
+  B7 base=v2 discovered=after -> VOID_POST_ANNOUNCE_CORRECTION_V2_VERBATIM_MAINTAIN_NO_GO
+  B7 base=rejudge discovered=before -> VOID_CHANGED_ANNOUNCE_MAINTAIN_NO_GO_REFUSE_DENOM_RECORD_NEXT_ROUND
+  B7 base=rejudge discovered=after -> VOID_POST_ANNOUNCE_CORRECTION_V2_VERBATIM_MAINTAIN_NO_GO
+  B8 base=v2 discovered=before -> VOID_CHANGED_ANNOUNCE_MAINTAIN_NO_GO_REFUSE_DENOM_RECORD_NEXT_ROUND
+  B8 base=v2 discovered=after -> VOID_POST_ANNOUNCE_CORRECTION_V2_VERBATIM_MAINTAIN_NO_GO
+  B8 base=rejudge discovered=before -> VOID_CHANGED_ANNOUNCE_MAINTAIN_NO_GO_REFUSE_DENOM_RECORD_NEXT_ROUND
+  B8 base=rejudge discovered=after -> VOID_POST_ANNOUNCE_CORRECTION_V2_VERBATIM_MAINTAIN_NO_GO
+
+全枚举 total=3072 (2^8子集x监督3xbase2x发现2)
+有违规->作废维持NO_GO: 3060 ; GO终态: 0
+无违规+监督在位->照发v2: 2 ; ->重判完成不自动GO: 2
+无违规+监督缺位/冲突->fail-closed NO_GO: 8
+
+== 监督人缺位处置(无违规时) ==
+  supervisor=absent base=v2 -> SUPERVISOR_ABSENT_ANNOUNCE_V2_VERBATIM_NO_GO_RECORD_NEXT_ROUND
+  supervisor=absent base=rejudge -> SUPERVISOR_ABSENT_REJUDGE_NOT_CREDITED_FALLBACK_V2_NO_GO
+  supervisor=conflict base=v2 -> SUPERVISOR_ABSENT_ANNOUNCE_V2_VERBATIM_NO_GO_RECORD_NEXT_ROUND
+  supervisor=conflict base=rejudge -> SUPERVISOR_ABSENT_REJUDGE_NOT_CREDITED_FALLBACK_V2_NO_GO
+  处置: 不得自监代签/不得以执行人自检充监督; base=v2照发v2落记缺位下一轮补指派;
+        base=rejudge重判结果不采信、降回v2 NO_GO; 缺位本身不产生GO、不推迟09:00。
+
+== 当前态(承2231/2237) ==
+  F1-F5当前态必触发提前定版(2231), base=v2; 监督人真实人选未核实。
+  当前态终态(监督未核实按缺位fail-closed): SUPERVISOR_ABSENT_ANNOUNCE_V2_VERBATIM_NO_GO_RECORD_NEXT_ROUND
+check forbidden_count_8: PASS
+check each_has_point_actor_supervisor: PASS
+check supervisor_ne_actor_role: PASS
+check single_violation_each_voids: PASS
+check post_announce_violation_correction: PASS
+check enum_total_3072: PASS
+check any_violation_always_void: PASS
+check no_go_terminal_anywhere: PASS
+check clean_present_announces_v2: PASS
+check clean_present_rejudge_not_auto_go: PASS
+check supervisor_absent_v2_failclosed: PASS
+check supervisor_absent_rejudge_not_credited: PASS
+check supervisor_conflict_equals_absent: PASS
+check violation_voids_even_if_supervisor_absent: PASS
+check b8_direct_go_forbidden: PASS
+check current_state_no_go: PASS
+
+checks 16/16
+结论: 8项禁止任一违规->改判宣告作废维持NO_GO(宣告后发现须更正照发v2); 无违规+独立监督在位->照发原终态(重判过不自动GO); 监督缺位/冲突->fail-closed照发v2/重判不采信; 只判据不下单, 正式过线0。
