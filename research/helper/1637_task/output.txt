@@ -1,0 +1,55 @@
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446 main_odd=1761 main_even=1685 full=2021-01-04..2026-11-30 ndays=1431
+ANCHOR W4limit_frozen FULL cost=0.005 med=1.7667 must=1.7667 p10=1.1552 p90=3.6609 trades_med=202 limit_fills=434 match=True
+ANCHOR W4limit_strict FULL cost=0.005 med=1.4642 must=1.4642 p10=0.9252 p90=2.1077 trades_med=197 limit_fills=419 match=True
+FUNNEL frozen_odd cand=6657 limit_fills=216 limit_days=168 leak_lt096=92 leak_frac=0.4259
+EQW odd terminal=1.3569 mdd=-0.3073
+RESULT frozen_odd cost=0.0025 med=2.9405 p10=2.3533 p90=3.9419 mdd_med=-0.3847 mdd_worst=-0.5049 trades_med=136 ge2_seeds=28/30
+RESULT frozen_odd cost=0.005 med=2.1504 p10=1.7260 p90=2.8750 mdd_med=-0.4184 mdd_worst=-0.5299 trades_med=136 ge2_seeds=20/30
+RESULT frozen_odd cost=0.01 med=1.1477 p10=0.9265 p90=1.5259 mdd_med=-0.4835 mdd_worst=-0.6164 trades_med=136 ge2_seeds=0/30
+SEG frozen_odd 2021-23=2.1804 2024-26=0.9990 2021=1.1344 2022=1.6241 2023=1.2430 2024=1.0207 2025=1.2782 2026=0.7460
+WKT frozen_odd nweeks=302 wk_t_vs0_med=1.595 wk_t_vsEQW_med=0.597 p10=0.170 p90=1.018
+RANDOM frozen_odd cost=0.0025 med=0.9402 p10=0.6372 p90=1.4616 mdd_med=-0.3962 trades_med=137 ge2_seeds=2/30
+RANDOM frozen_odd cost=0.005 med=0.6811 p10=0.4628 p90=1.0540 mdd_med=-0.5051 trades_med=137 ge2_seeds=0/30
+RANDOM frozen_odd cost=0.01 med=0.3566 p10=0.2434 p90=0.5469 mdd_med=-0.6980 trades_med=137 ge2_seeds=0/30
+BOOT frozen_odd n=15000 p10=0.8264 med=2.1513 frac_lt1=0.1516 method=500draws_per_seed_x30seeds_with_replacement_factors_1+f*(r-0.005)_rng20261211
+FIVELINES frozen_odd L1_med_gt1.44=2.1504:PASS L2_segs_gt1=2.1804/0.9990:FAIL L3_p10_gt1=1.7260:PASS L4_rand_incr_gt0.2=1.4693(rand_med=0.6811):PASS L5_boot_p10_gt1=0.8264:FAIL score=3/5 ge2_seeds_0.5pct=20/30
+FUNNEL frozen_even cand=6325 limit_fills=218 limit_days=158 leak_lt096=95 leak_frac=0.4358
+EQW even terminal=1.3691 mdd=-0.3088
+RESULT frozen_even cost=0.0025 med=1.1990 p10=0.8880 p90=1.5086 mdd_med=-0.5251 mdd_worst=-0.6345 trades_med=123 ge2_seeds=0/30
+RESULT frozen_even cost=0.005 med=0.9009 p10=0.6666 p90=1.1332 mdd_med=-0.5588 mdd_worst=-0.6607 trades_med=123 ge2_seeds=0/30
+RESULT frozen_even cost=0.01 med=0.5084 p10=0.3750 p90=0.6381 mdd_med=-0.6569 mdd_worst=-0.7441 trades_med=123 ge2_seeds=0/30
+SEG frozen_even 2021-23=1.6389 2024-26=0.5417 2021=1.0249 2022=1.4554 2023=1.1004 2024=0.6072 2025=1.0355 2026=0.8577
+WKT frozen_even nweeks=302 wk_t_vs0_med=-0.177 wk_t_vsEQW_med=-1.068 p10=-1.428 p90=-0.766
+RANDOM frozen_even cost=0.0025 med=0.8092 p10=0.5394 p90=1.1586 mdd_med=-0.4009 trades_med=128 ge2_seeds=0/30
+RANDOM frozen_even cost=0.005 med=0.6011 p10=0.3996 p90=0.8579 mdd_med=-0.5195 trades_med=128 ge2_seeds=0/30
+RANDOM frozen_even cost=0.01 med=0.3298 p10=0.2214 p90=0.4694 mdd_med=-0.7194 trades_med=128 ge2_seeds=0/30
+BOOT frozen_even n=15000 p10=0.3638 med=0.8981 frac_lt1=0.5614 method=500draws_per_seed_x30seeds_with_replacement_factors_1+f*(r-0.005)_rng20261211
+FIVELINES frozen_even L1_med_gt1.44=0.9009:FAIL L2_segs_gt1=1.6389/0.5417:FAIL L3_p10_gt1=0.6666:FAIL L4_rand_incr_gt0.2=0.2998(rand_med=0.6011):PASS L5_boot_p10_gt1=0.3638:FAIL score=1/5 ge2_seeds_0.5pct=0/30
+FUNNEL strict_odd cand=6530 limit_fills=208 limit_days=165 leak_lt096=87 leak_frac=0.4183
+EQW odd terminal=1.3569 mdd=-0.3073
+RESULT strict_odd cost=0.0025 med=2.5486 p10=1.9988 p90=3.2325 mdd_med=-0.3875 mdd_worst=-0.5223 trades_med=133 ge2_seeds=27/30
+RESULT strict_odd cost=0.005 med=1.8761 p10=1.4696 p90=2.3732 mdd_med=-0.4187 mdd_worst=-0.5467 trades_med=133 ge2_seeds=12/30
+RESULT strict_odd cost=0.01 med=1.0143 p10=0.7927 p90=1.2765 mdd_med=-0.4943 mdd_worst=-0.6148 trades_med=133 ge2_seeds=0/30
+SEG strict_odd 2021-23=2.1023 2024-26=0.8861 2021=1.1036 2022=1.6069 2023=1.2430 2024=0.9384 2025=1.1773 2026=0.7688
+WKT strict_odd nweeks=302 wk_t_vs0_med=1.336 wk_t_vsEQW_med=0.334 p10=-0.037 p90=0.789
+RANDOM strict_odd cost=0.0025 med=0.9833 p10=0.4241 p90=1.4636 mdd_med=-0.4452 trades_med=134 ge2_seeds=0/30
+RANDOM strict_odd cost=0.005 med=0.7202 p10=0.3130 p90=1.0716 mdd_med=-0.5216 trades_med=134 ge2_seeds=0/30
+RANDOM strict_odd cost=0.01 med=0.3855 p10=0.1701 p90=0.5732 mdd_med=-0.6903 trades_med=134 ge2_seeds=0/30
+BOOT strict_odd n=15000 p10=0.7425 med=1.8956 frac_lt1=0.1937 method=500draws_per_seed_x30seeds_with_replacement_factors_1+f*(r-0.005)_rng20261211
+FIVELINES strict_odd L1_med_gt1.44=1.8761:PASS L2_segs_gt1=2.1023/0.8861:FAIL L3_p10_gt1=1.4696:PASS L4_rand_incr_gt0.2=1.1558(rand_med=0.7202):PASS L5_boot_p10_gt1=0.7425:FAIL score=3/5 ge2_seeds_0.5pct=12/30
+FUNNEL strict_even cand=6219 limit_fills=211 limit_days=154 leak_lt096=92 leak_frac=0.4360
+EQW even terminal=1.3691 mdd=-0.3088
+RESULT strict_even cost=0.0025 med=1.1094 p10=0.8772 p90=1.3611 mdd_med=-0.5304 mdd_worst=-0.6265 trades_med=120 ge2_seeds=0/30
+RESULT strict_even cost=0.005 med=0.8380 p10=0.6645 p90=1.0286 mdd_med=-0.5626 mdd_worst=-0.6524 trades_med=120 ge2_seeds=0/30
+RESULT strict_even cost=0.01 med=0.4771 p10=0.3806 p90=0.5862 mdd_med=-0.6528 mdd_worst=-0.7205 trades_med=120 ge2_seeds=0/30
+SEG strict_even 2021-23=1.4302 2024-26=0.5738 2021=1.0249 2022=1.2701 2023=1.1004 2024=0.6221 2025=1.0056 2026=0.8956
+WKT strict_even nweeks=302 wk_t_vs0_med=-0.330 wk_t_vsEQW_med=-1.184 p10=-1.482 p90=-0.876
+RANDOM strict_even cost=0.0025 med=0.6881 p10=0.3762 p90=1.0205 mdd_med=-0.4874 trades_med=124 ge2_seeds=0/30
+RANDOM strict_even cost=0.005 med=0.5155 p10=0.2817 p90=0.7629 mdd_med=-0.5944 trades_med=124 ge2_seeds=0/30
+RANDOM strict_even cost=0.01 med=0.2887 p10=0.1576 p90=0.4254 mdd_med=-0.7553 trades_med=124 ge2_seeds=0/30
+BOOT strict_even n=15000 p10=0.3445 med=0.8391 frac_lt1=0.5993 method=500draws_per_seed_x30seeds_with_replacement_factors_1+f*(r-0.005)_rng20261211
+FIVELINES strict_even L1_med_gt1.44=0.8380:FAIL L2_segs_gt1=1.4302/0.5738:FAIL L3_p10_gt1=0.6645:FAIL L4_rand_incr_gt0.2=0.3225(rand_med=0.5155):PASS L5_boot_p10_gt1=0.3445:FAIL score=1/5 ge2_seeds_0.5pct=0/30
+VERDICT frozen odd=3/5 even=1/5 both_pass=False -> DOWNGRADE_OBSERVATION
+VERDICT strict odd=3/5 even=1/5 both_pass=False -> DOWNGRADE_OBSERVATION
+NOTE split=code last digit odd/even fixed, no re-split no threshold scan; limit version = orders on all candidates in half (upper bound, 1627/1632)
+DONE
