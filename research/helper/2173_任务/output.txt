@@ -1,0 +1,30 @@
+== 判据矩阵(有序,首命中唯一) ==
+1 S8守恒破 -> NO_GO_STOP_BOOKING
+2 对账器FAIL/无PASS/分母None -> NO_GO_REFUSE_DENOM
+3 GAP触发且主判分母>0 -> NO_GO_INCONSISTENT(降级误计)
+4 GAP触发且分母=0 -> GO_RECORD_ONLY
+5 无GAP且分母>0 -> GO_PAPER_MAIN(cum未达30/43/97/385不判停不偷看)
+6 无GAP且分母=0 -> GO_PAPER_EMPTY_RECORD
+GAP8={'G1': 'isST留空事前失败(09:25)', 'G2': '记录器可达性未核实(09:25)', 'G3': 'capture_ts_auction未落盘(09:25)', 'G4': '首分钟bar源未verified(09:31)', 'G5': 'primary_ledger未定(盘后)', 'G6': '未填充计分子/递补未裁定(盘后)', 'G7': 'C1补账/冲减未实现(盘后)', 'G8': '校验器语义盲区/枚举占位(盘后)'}
+执行单步=['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9'] (S2-S5对应G1-G4,S7对应G5-G8,S8守恒,S9判停位)
+
+== 全组合枚举唯一性 ==
+enumerated=132 verdict_counts={'NO_GO_REFUSE_DENOM': 44, 'NO_GO_STOP_BOOKING': 66, 'GO_PAPER_EMPTY_RECORD': 1, 'GO_PAPER_MAIN': 1, 'GO_RECORD_ONLY': 10, 'NO_GO_INCONSISTENT': 10}
+PASS enum_all_single_verdict 
+PASS fail_always_no_go 
+PASS gap_never_full_go 
+PASS gap_positive_denom_no_go 
+
+== 三情形干跑(构造,非真实发生) ==
+A全就绪假设: gaps=[] reconciler_pass=True denom_main=3 -> GO_PAPER_MAIN | 2166型分母单计issued6/attempts3,cum<30;现实GAP8仍在不可宣称全就绪(2168)
+PASS scenario_A全就绪假设 
+B组合B降级: gaps=['G1', 'G2', 'G4', 'G5'] reconciler_pass=True denom_main=0 -> GO_RECORD_ONLY | 2167:filled2全降级分母0只记录,对账PASS也只记录不计主判
+PASS scenario_B组合B降级 
+C对账器FAIL: gaps=[] reconciler_pass=False denom_main=None -> NO_GO_REFUSE_DENOM | 2164:无PASS拒绝给分母,即使无GAP也不得官方汇总/判停
+PASS scenario_C对账器FAIL 
+PASS three_unique 
+PASS conservation_priority 
+PASS g1_only_record 
+PASS empty_day 
+
+SUMMARY checks=11 pass=11 fail=0
