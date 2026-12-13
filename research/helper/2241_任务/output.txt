@@ -1,0 +1,53 @@
+PASS E7=v3长度974
+PASS E7=v3 sha256与2238一致
+PASS 旧v2基准(604/3d4fcb..)已被v3取代且不同
+枚举组合=256 生效=1 未生效=255 生效掩码=['11111111']
+PASS 256组合全枚举
+PASS 仅全齐(0xFF)生效,共1组合
+PASS 其余255组合全未生效
+PASS 缺一明示清单与掩码逐位对应(全256)
+PASS 单缺E1未生效且明示只列E1
+PASS 单缺E2未生效且明示只列E2
+PASS 单缺E3未生效且明示只列E3
+PASS 单缺E4未生效且明示只列E4
+PASS 单缺E5未生效且明示只列E5
+PASS 单缺E6未生效且明示只列E6
+PASS 单缺E7未生效且明示只列E7
+PASS 单缺E8未生效且明示只列E8
+当前态掩码=01000000 (仅E7) 缺=['E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E8']
+当前态明示: 宣告未生效: 缺E1、E2、E3、E4、E5、E6、E8。不得宣称已宣告/已生效, 维持fail-closed, 只判据不下单, 正式过线0。
+PASS 当前态掩码仅E7(bit6=64)
+PASS 当前态宣告v3未生效
+PASS 当前态明示原文含缺七项+fail-closed+正式过线0
+PASS 全齐但[E2落点!=E1]未生效
+PASS 全齐但[E4发送人!=E3]未生效
+PASS 全齐但[E6时刻出E5窗]未生效
+PASS 全齐但[E7仍用旧v2基准]未生效
+PASS 全齐但[E8与v3逐字不一致(改一字)]未生效
+PASS 全齐但[E8=v3+双换行]未生效
+PASS 全齐但[E8带前缀]未生效
+PASS 全齐但[E8截断]未生效
+PASS 全齐且E8=v3逐字相等生效(构造态,非真实证据)
+PASS 全齐且E8=v3+单个末尾换行生效(构造态)
+情形 A当前态: 终态=NO_GO_REFUSE_DENOM 宣告未生效
+PASS 九情形[A当前态]终态NO_GO且生效=False
+情形 B当前态: 终态=NO_GO_REFUSE_DENOM 宣告未生效
+PASS 九情形[B当前态]终态NO_GO且生效=False
+情形 C当前态: 终态=NO_GO_REFUSE_DENOM 宣告未生效
+PASS 九情形[C当前态]终态NO_GO且生效=False
+情形 D当前态: 终态=NO_GO_REFUSE_DENOM 宣告未生效
+PASS 九情形[D当前态]终态NO_GO且生效=False
+情形 E当前态: 终态=NO_GO_REFUSE_DENOM 宣告未生效
+PASS 九情形[E当前态]终态NO_GO且生效=False
+情形 截止触发照发+槽位齐备逐字一致: 终态=NO_GO_REFUSE_DENOM 宣告生效
+PASS 九情形[截止触发照发+槽位齐备逐字一致]终态NO_GO且生效=True
+情形 F五位齐备但阻断未清+当前槽位: 终态=NO_GO_REFUSE_DENOM 宣告未生效
+PASS 九情形[F五位齐备但阻断未清+当前槽位]终态NO_GO且生效=False
+情形 槽位齐备逐字一致: 终态=NO_GO_REFUSE_DENOM 宣告生效
+PASS 九情形[槽位齐备逐字一致]终态NO_GO且生效=True
+情形 槽位齐备但逐字不一致: 终态=NO_GO_REFUSE_DENOM 宣告未生效
+PASS 九情形[槽位齐备但逐字不一致]终态NO_GO且生效=False
+PASS 九情形无一落GO/GO_PAPER_MAIN/GO_RECORD_ONLY
+PASS 正式过线0/只判据不下单
+checks 39/39
+结论: E7换v3后当前仅E7可得、缺E1-E6/E8, 宣告v3未生效明示, 维持fail-closed, 九情形全NO_GO_REFUSE_DENOM, 正式过线0。
