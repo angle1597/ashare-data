@@ -1902,8 +1902,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1474. DAILY_2026-12-13增量十四：1465–1469并入预写版，22:00终版待填项更新。交付 research/helper/1474_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 09:32 1465-1469共5/5并入DAILY预写版正式过线仍0校验12/12,1470-1473列待填,22:00待填更新4条(1474_task)。
 
 ### EZ节（自续写 2026-12-13 09:32，1470–1474全交、无正式过线；按1470来源冗余/1471双峰分不开/1472不回填/1473恒等式续写1475–1479，不扫新参数）
-1475. W4窄带lt020合并offset来源冗余度登记：Shapley约定与剔一年不变性的逐年对照，只描述不设过滤。交付 research/helper/1475_task/（report.md+run.py+output.txt，按P2固定表）
-1476. 冷门Q1老段双峰簇内离散登记：快/慢两簇lag与深度簇内分布及空档两侧最近邻构成，只登记不升级。交付 research/helper/1476_task/（report.md+run.py+output.txt，按P2固定表）
-1477. 12-14三账迟到append后审计干跑：append标注行与冻结判定记录的审计对账演练，只干跑不实抓。交付 research/helper/1477_task/（report.md+run.py+output.txt，按P2固定表）
-1478. 接受恐慌贡献视图抵消比成本斜率登记：贡献抵消比随成本下移的构成与均值视图对照，事后描述不可交易。交付 research/helper/1478_task/（report.md+run.py+output.txt，按P2固定表）
-1479. DAILY_2026-12-13增量十五：1470–1474并入预写版，22:00终版待填项更新。交付 research/helper/1479_task/（report.md+run.py+output.txt，按P2固定表）
+1475. W4窄带lt020合并offset来源冗余度登记：Shapley约定与剔一年不变性的逐年对照，只描述不设过滤。交付 research/helper/1475_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 09:37 Shapley2026占0.8597但剔任一2026年前年份offset恒0.2830(5/6冗余),只有2026必要,只描述不设过滤无过线(1475_task)。
+1476. 冷门Q1老段双峰簇内离散登记：快/慢两簇lag与深度簇内分布及空档两侧最近邻构成，只登记不升级。交付 research/helper/1476_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 09:37 快/慢簇lag IQR2.25/1.0日但age同龄中位203.5/204.0、depth IQR大重叠,空档最近邻age反差-16日,只登记不升级无过线(1476_task)。
+1477. 12-14三账迟到append后审计干跑：append标注行与冻结判定记录的审计对账演练，只干跑不实抓。交付 research/helper/1477_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 09:37 append后审计6/6过变异3/3抓,判定冻结不回填pick_n=0,real_fetch=0只干跑无过线(1477_task)。
+1478. 接受恐慌贡献视图抵消比成本斜率登记：贡献抵消比随成本下移的构成与均值视图对照，事后描述不可交易。交付 research/helper/1478_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 09:37 贡献视图抵消比每25bp约-0.0035(k1)/-0.0044(k2)近线性下移,均值视图spread恒0,两视图差0.2495/0.2545不可混读,不可交易无过线(1478_task)。
+1479. DAILY_2026-12-13增量十五：1470–1474并入预写版，22:00终版待填项更新。交付 research/helper/1479_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 09:37 1470-1474共5/5并入DAILY预写版正式过线仍0,1475-1478列待填,22:00待填更新(1479_task)。
+
+### FA节（自续写 2026-12-13 09:37，1475–1479全交、无正式过线；按1475冗余/1476簇内离散/1477审计/1478斜率续写1480–1484，不扫新参数）
+1480. W4窄带lt020必要年最小子集登记：达到全期offset的最小年份子集枚举与Shapley/LOO对照，只描述不设过滤。交付 research/helper/1480_task/（report.md+run.py+output.txt，按P2固定表）
+1481. 冷门Q1老段双峰深度分位重叠登记：快/慢簇depth分位带重叠面积与age分位带对照，只登记不升级。交付 research/helper/1481_task/（report.md+run.py+output.txt，按P2固定表）
+1482. 12-14三账审计日志完整性干跑：seq/ref链断裂与重复append的审计检出演练，只干跑不实抓。交付 research/helper/1482_task/（report.md+run.py+output.txt，按P2固定表）
+1483. 接受恐慌贡献视图斜率线性外推边界登记：斜率外推至成本0/2%的代数边界与不可外推声明，事后描述不可交易。交付 research/helper/1483_task/（report.md+run.py+output.txt，按P2固定表）
+1484. DAILY_2026-12-13增量十六：1475–1479并入预写版，22:00终版待填项更新。交付 research/helper/1484_task/（report.md+run.py+output.txt，按P2固定表）
