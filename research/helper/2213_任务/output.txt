@@ -1,0 +1,33 @@
+=== 2213 首窗fail-closed宣告与09:00唯一动作终版(2208+2206+2207) 只判据不下单 ===
+STATE precond_ok=False adopted=False filled_verified=None
+[宣告文案终版]
+[首窗fail-closed宣告 09:00唯一宣告] 首窗不可判: 三前置明示位P1逐行分类/P2 main_counted/P3对账PASS均无真实已核实数据源命令(2206, 未核实不编命令), filled_verified=None不填0, 落NO_GO_REFUSE_DENOM; 2200的R1-R4修订稿未通过采纳验收(2207: 2186/2183原文未替换, 逐字替换仍漏D04-D06), R1-R4未生效, 以原文为准, 120组合冲突96未清零, 不得宣称时序一致; 按2208动作表, 前置缺位fail-closed覆盖一切GO, A/B不得落GO_PAPER_MAIN、D不得落GO_RECORD_ONLY; 冻结入账/分母/汇总, 降级前不停/暂缓判定不得沿用; 只判据不下单, 正式过线0。解除条件(缺一不解除, 解除后须重判不自动落GO): P1/P2/P3逐位真实命令核实+2207的28项采纳验收全过, 或人工裁决落记。
+[09:00唯一动作序列]
+STEP A1 09:00 按2208一页表步1核前置清单(生成器sha/三锚310-314-315/UNVERIFIED=4/三前置P1P2P3)
+STEP A2 09:00 判三前置: P1/P2/P3均无已核实命令(2206)->首窗不可判, 不真抓取不编命令
+STEP A3 09:00 判采纳态: R1-R4未采纳未生效(2207), 以2186/2183原文为准, 不宣称时序一致
+STEP A4 09:00 只发一条宣告: 上文首窗fail-closed宣告原文照发, 不另发GO/不停宣告
+STEP A5 09:00 落终态NO_GO_REFUSE_DENOM: filled_verified=None不填0, 覆盖一切GO(2208)
+STEP A6 09:00 冻结入账/分母/汇总, 降级前不停/暂缓判定不沿用, 不临场分叉
+STEP A7 09:00 按2203五列回填(时刻/宣告/终态/分母/与干跑一致), 不一致=STOP_SUMMARY_REVIEW停汇总复核不入S9
+STEP A8 09:00 停在终态: 只判据不下单, 等解除条件齐备后重判, 不自动落GO
+[五情形干跑: 当前态唯一终态]
+SCENARIO A全顺 dry=GO_PAPER_MAIN final=NO_GO_REFUSE_DENOM
+SCENARIO B首FAIL回退成功 dry=GO_PAPER_MAIN final=NO_GO_REFUSE_DENOM
+SCENARIO C二次FAIL dry=NO_GO_REFUSE_DENOM final=NO_GO_REFUSE_DENOM
+SCENARIO D污染 dry=GO_RECORD_ONLY final=NO_GO_REFUSE_DENOM
+SCENARIO E同刻 dry=NO_GO_REFUSE_DENOM final=NO_GO_REFUSE_DENOM
+CHECK decl_has_2206_unjudgeable=PASS
+CHECK decl_has_2207_not_adopted=PASS
+CHECK decl_has_2208_override=PASS
+CHECK decl_none_not_zero_no_order=PASS
+CHECK decl_release_not_auto_go=PASS
+CHECK sequence_8_ordered_unique=PASS
+CHECK sequence_single_declaration=PASS
+CHECK scenarios_5_each_one_terminal=PASS
+CHECK all_final_no_go=PASS
+CHECK no_go_survives_current_state=PASS
+CHECK gates_both_needed_logic_only=PASS
+CHECK filled_verified_is_none=PASS
+VERDICT FIRST_WINDOW_FAIL_CLOSED_FINAL: 五情形当前态唯一终态全NO_GO_REFUSE_DENOM, 09:00只发一条宣告走A1-A8, 只判据不下单, 正式过线0
+SUMMARY checks=12 pass=12 fail=0
