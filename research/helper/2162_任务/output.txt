@@ -1,0 +1,26 @@
+PASS baseline_issued=pre+attempts 6=3+3
+PASS attempts=filled_verified+filled_downgraded+unfilled 3=0+2+1
+PASS filled_total<=attempts (0+2<=3)
+PASS events partition 8=6+1+0+1 no double/no leak
+PASS downgrade records total=12
+PASS per_gap G1=2 G2=4 G4=2 G5=4 sum=12
+PASS per_leg 4+3+2+3=12 cross-check
+PASS no duplicate (leg,gap) record
+PASS G1 records attach to existing pre-fails, issued unchanged
+PASS G4 downgraded filled =2158 filled2, verified0
+PASS G2 zero downgraded1 verified0, not silently C1/missing
+PASS G5 main_denom=0 record_only=8
+PASS stop labels all 未达里程碑-只记录不判停不偷看
+PASS cum_main(0)<min milestone30, no peek
+PASS neg duplicate record detectable
+PASS neg filled>attempts detectable
+PASS neg main_denom>0 while G5 open detectable
+PASS neg missing stop label detectable
+per_gap={'G1': 2, 'G2': 4, 'G4': 2, 'G5': 4} per_leg={'62冷门': 4, 'W4': 3, '恐慌': 2, '正式09:32': 3}
+issued=6 pre=3 attempts=3 filled_verified=0 filled_downgraded=2 unfilled=1
+events=8 not_issued=1 zero_verified=0 zero_downgraded=1 main_denom=0 record_only=8
+STOP 62冷门: cum_main=0 label=未达里程碑-只记录不判停不偷看 gaps=['G1', 'G2', 'G4', 'G5']
+STOP W4: cum_main=0 label=未达里程碑-只记录不判停不偷看 gaps=['G2', 'G4', 'G5']
+STOP 恐慌: cum_main=0 label=未达里程碑-只记录不判停不偷看 gaps=['G2', 'G5']
+STOP 正式09:32: cum_main=0 label=未达里程碑-只记录不判停不偷看 gaps=['G1', 'G2', 'G5']
+SUMMARY checks=18 pass=18 fail=0
