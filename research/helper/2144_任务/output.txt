@@ -1,0 +1,39 @@
+LEG 62 kind=NORMAL issued=3 precheck_fail=1 attempts=2 filled=1 zero_days=0 missing_days=0 可执行率=2/3=0.6667 填充率=1/2=0.5000
+LEG W4 kind=NORMAL issued=2 precheck_fail=1 attempts=1 filled=0 zero_days=0 missing_days=0 可执行率=1/2=0.5000 填充率=0/1=0.0000
+LEG 恐慌 kind=A issued=0 precheck_fail=0 attempts=0 filled=0 zero_days=1 missing_days=0 可执行率=NA 填充率=NA
+LEG 正式09:32 kind=NORMAL issued=2 precheck_fail=1 attempts=1 filled=1 zero_days=0 missing_days=0 可执行率=1/2=0.5000 填充率=1/1=1.0000
+PROBE 探针B全事前失败 kind=B issued=2 attempts=0 filled=0 zero_days=0 missing_days=0 可执行率=0/2=0.0000 填充率=NA
+PROBE 探针A无证据 kind=C1 issued=0 attempts=0 filled=0 zero_days=0 missing_days=1 可执行率=NA 填充率=NA
+PROBE 探针C1 kind=C1 issued=0 attempts=0 filled=0 zero_days=0 missing_days=1 可执行率=NA 填充率=NA
+TOTAL(四腿合并仅描述) issued=7 precheck_fail=3 attempts=4 filled=2 可执行率=4/7=0.5714 填充率=2/4=0.5000
+TERMINAL {'FILLED': 2, 'PRECHECK_FAIL': 5, 'ATTEMPT_UNFILLED': 2, 'NOT_ISSUED': 1} constructed_signals=10 classified=10
+PASS 每信号唯一终类: classified==constructed
+PASS id无重复
+PASS 62 分区 filled<=attempts=executable<=issued 且 issued=precheck+attempts
+PASS W4 分区 filled<=attempts=executable<=issued 且 issued=precheck+attempts
+PASS 恐慌 分区 filled<=attempts=executable<=issued 且 issued=precheck+attempts
+PASS 正式09:32 分区 filled<=attempts=executable<=issued 且 issued=precheck+attempts
+PASS 探针B全事前失败 分区 filled<=attempts=executable<=issued 且 issued=precheck+attempts
+PASS 探针A无证据 分区 filled<=attempts=executable<=issued 且 issued=precheck+attempts
+PASS 探针C1 分区 filled<=attempts=executable<=issued 且 issued=precheck+attempts
+PASS 62账 issued=3 precheck=1 attempts=2 filled=1
+PASS 2139双失败62-2只记PRECHECK_FAIL一次且原因并列
+PASS 2139事后非ST不回改62-2
+PASS W4账 issued=2(未发出不计) precheck=1 attempts=1 filled=0
+PASS C2b只打填充(W4 attempts含之, precheck不含)
+PASS 恐慌A零发出 zero_days=1 两率NA不推进
+PASS C2a只打可执行(0932 precheck=1不入填充分母)
+PASS B全事前失败 可执行0/2 填充NA非0%
+PASS A无证据改记C1 missing_days=1不编分母
+PASS C1 missing_days=1 issued=0两率NA
+PASS 四腿合并 issued=7 precheck=3 attempts=4 filled=2
+PASS 里程碑30 判停界23 Wilson上界<0.90且+1不判停
+PASS 里程碑43 判停界34 Wilson上界<0.90且+1不判停
+PASS 里程碑43 达标界43 Wilson下界>=0.90且-1不达标
+PASS 里程碑97 判停界81 Wilson上界<0.90且+1不判停
+PASS 里程碑97 达标界94 Wilson下界>=0.90且-1不达标
+PASS 里程碑385 判停界334 Wilson上界<0.90且+1不判停
+PASS 里程碑385 达标界359 Wilson下界>=0.90且-1不达标
+PASS 首日各腿n<30不判停(只审计线另查)
+PASS 0/0判NA不判停
+SUMMARY checks=29 pass=29 fail=0
