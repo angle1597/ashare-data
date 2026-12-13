@@ -1,0 +1,432 @@
+"""1882: after 1877 phase offset, gate idle-gap absorption waiting: timing of cash gaps inside divergence episodes vs resync time (descriptive only). Engine + episode definition verbatim from 1872/1877 (anchor reproduction); only gap-timing tail added. Definitions fixed before running: gap between consecutive trades in segment [prev matched anchor]+unmatched+[resync anchor], len=next.ent-prev.ex trading days, idle if len>0; position leading(anchor->first unmatched)/internal(unmatched->unmatched)/terminal(last unmatched->resync anchor)/spanning(no unmatched on that side, anchor->resync anchor); gap appearance=start=prev.ex, gap end=next.ent; timing vs episode first unmatched ent (first) and resync anchor ent (resync): start-first, resync-start, (start-first)/dur. Idle-day gate decomposition over t in [start,end): gate_off=not above[t-1], gate_on_no_cand=above[t-1] and arm cand list[t] is None, cand_present_no_entry otherwise (sealed/pend/skip not subdivided). Censored episodes counted only, excluded from sync-timing stats. No new params, no threshold scan, bins fixed descriptive, no pass claim."""
+
+import os, warnings
+warnings.filterwarnings("ignore")
+import numpy as np, pandas as pd
+from scipy import stats
+from numpy.lib.stride_tricks import sliding_window_view as sw
+
+W = os.path.expanduser("~/workspace/18w-work")
+d = np.load(f"{W}/data/cache_full5_v2.npz", allow_pickle=True)
+O, C, H, L, V = [d[k].astype(float) for k in "OCHLV"]
+days = [str(x)[:10] for x in d["days"]]; syms = [str(s) for s in d["syms"]]
+bs = np.load(f"{W}/bs_aligned_v2.npz", allow_pickle=True)
+assert list(bs["days"]) == days and list(bs["syms"]) == syms
+ISST = bs["isST"].astype(bool); RAW = bs["close_bs"].astype(float); AMTBS = bs["amt"].astype(float)
+T, N = C.shape
+main = np.array([s[-6:][:3] in ("600","601","603","605","000","001","002","003") for s in syms])
+traded = np.isfinite(C) & (np.nan_to_num(V) > 0)
+Cf = C.copy()
+for t in range(1, T): Cf[t] = np.where(np.isfinite(Cf[t]), Cf[t], Cf[t-1])
+R = np.zeros_like(C); R[1:] = Cf[1:]/Cf[:-1]-1; R[~np.isfinite(R)] = 0; R[0] = 0
+bad = np.abs(R) > 0.25; Rc = np.where(bad, 0.0, R)
+s0 = days.index("2021-01-04"); e0 = max(i for i, x in enumerate(days) if x <= "2026-11-30")
+dts = days[s0:e0+1]
+print(f"PANEL T={T} N={N} {days[0]}..{days[-1]} main={int(main.sum())} window={days[s0]}..{days[e0]} ndays={e0-s0+1}")
+print("DEF1847 62 frozen (1765/1844 verbatim): signal t-1 mask r20 pct>0.6 & amt20 pct<=0.2 & off60 pct<=0.2 within elig, EW gate above[t-1], shuffled-first (rng(k,t)) at t close, sealed luS -> pend substitute first non-sealed, Hd=10 close sell defer limit-down/suspension, flat cost at exit (1+r-cost). Arm price3: elig requires RAW>=3. Arm nofloor: elig requires RAW finite only (price floor dropped); percentile ranks recomputed within nofloor elig (universe expansion consequence). All other filters identical: main, ~ISST point-in-time, hist>=120, bad60==0, amt_raw>0.")
+
+wk = pd.Series(dts).str[:4] + "-" + pd.Series(pd.to_datetime(dts)).dt.isocalendar().week.astype(str).str.zfill(2)
+GROUPS = list(wk.groupby(wk).indices.values())
+def weekly(curves):
+    ext = np.hstack([np.ones((len(curves),1)), curves])
+    return np.array([[ext[k][idx[-1]+1]/ext[k][idx[0]]-1 for idx in GROUPS] for k in range(len(curves))])
+def curve_stats(name, curves, mret):
+    fin = curves[:,-1]; ext = np.hstack([np.ones((len(curves),1)), curves])
+    mdd = (ext/np.maximum.accumulate(ext,1)-1).min(1)
+    eqw = np.cumprod(1+mret[s0:e0+1]); we = weekly(eqw[None,:])[0]; w = weekly(curves)
+    t0 = [stats.ttest_1samp(w[k],0).statistic for k in range(len(curves))]
+    te = [stats.ttest_rel(w[k],we).statistic for k in range(len(curves))]
+    segs=[]; yrs=[]
+    for y0,y1 in [(2021,2023),(2024,2026)]:
+        idx=[i for i,x in enumerate(dts) if y0<=int(x[:4])<=y1]
+        base=curves[:,idx[0]-1] if idx[0]>0 else np.ones(len(curves))
+        segs.append(float(np.median(curves[:,idx[-1]]/base)))
+    for y in range(2021,2027):
+        idx=[i for i,x in enumerate(dts) if int(x[:4])==y]
+        base=curves[:,idx[0]-1] if idx[0]>0 else np.ones(len(curves))
+        yrs.append(float(np.median(curves[:,idx[-1]]/base)))
+    o=dict(med=float(np.median(fin)),p10=float(np.percentile(fin,10)),p90=float(np.percentile(fin,90)),
+           mn=float(fin.min()),mx=float(fin.max()),below1=float((fin<1).mean()),ge2=float((fin>=2).mean()),
+           mdd_med=float(np.median(mdd)),mdd_worst=float(mdd.min()),segs=segs,yrs=yrs,
+           eqw=float(eqw[-1]),t0=float(np.median(t0)),te=float(np.median(te)),te_p10=float(np.percentile(te,10)))
+    print(f"CELL {name} med={o['med']:.4f} p10={o['p10']:.4f} p90={o['p90']:.4f} min={o['mn']:.4f} max={o['mx']:.4f} "
+          f"below1={o['below1']:.4f} ge2={o['ge2']:.4f} mdd_med={o['mdd_med']:.4f} mdd_worst={o['mdd_worst']:.4f} "
+          f"seg21_23={segs[0]:.4f} seg24_26={segs[1]:.4f} yrs="+" ".join(f"{2021+i}={y:.4f}" for i,y in enumerate(yrs))+
+          f" wk_t0_med={o['t0']:.3f} wk_tEW_med={o['te']:.3f} wk_tEW_p10={o['te_p10']:.3f} eqw_term={o['eqw']:.4f} nweeks={len(GROUPS)}")
+    return o, fin, mdd
+
+Hf = np.where(np.isfinite(H), H, Cf); Lf = np.where(np.isfinite(L), L, Cf)
+luS = traded & (R >= 0.095) & (Cf >= Hf*0.999)
+dnS = traded & (R <= -0.095) & (Cf <= Lf*1.001)
+def rsum(x,w):
+    cs=np.cumsum(x,0,dtype=float); out=cs.copy(); out[w:]=cs[w:]-cs[:-w]; return out
+bad60 = rsum(bad,61)
+amt_raw = rsum(np.where(traded & np.isfinite(AMTBS) & (AMTBS>0), AMTBS/100.0, 0.0),20)/20
+r20 = np.full_like(C,np.nan); r20[20:] = Cf[20:]/Cf[:-20]-1
+hi60 = np.full_like(C,np.nan); hi60[59:] = np.nanmax(sw(Hf,60,axis=0),axis=2)
+off60 = Cf/hi60-1; nhist = np.cumsum(traded,0)
+base_elig = traded & (nhist>=120) & (bad60==0) & np.isfinite(r20) & np.isfinite(off60) & main & (~ISST)
+P = np.cumprod(1+Rc,axis=0)
+m = main & traded & ~bad & (np.arange(T)[:,None]>0)
+mret = np.array([Rc[t,m[t]].mean() if m[t].any() else 0 for t in range(T)])
+lvl=np.cumprod(1+mret); ma=pd.Series(lvl).rolling(20).mean().values; above=lvl>ma
+
+def pct_within(x,elig):
+    Pp=np.full_like(x,np.nan)
+    for t in range(T):
+        idx=np.where(elig[t])[0]
+        if len(idx)<300: continue
+        o=np.argsort(np.argsort(x[t,idx])); Pp[t,idx]=(o+0.5)/len(idx)
+    return Pp
+
+def build(elig):
+    mask = elig & (pct_within(r20,elig)>0.6) & (pct_within(amt_raw,elig)<=0.2) & (pct_within(off60,elig)<=0.2)
+    cands=[None]*T
+    for t in range(s0,e0):
+        if not above[t-1]: continue
+        idx=np.where(mask[t-1] & traded[t] & elig[t])[0]
+        if len(idx): cands[t]=idx
+    return mask,cands
+
+elig3 = base_elig & np.isfinite(RAW) & (RAW>=3) & (amt_raw>0)
+mask,cands = build(elig3)
+pool=[c for c in cands[s0:e0] if c is not None]
+print(f"FUNNEL price3 elig_days_med={np.median(elig3[s0:e0].sum(1)):.0f} mask_days_med={np.median(mask[s0:e0].sum(1)):.0f} "
+      f"gate_days={int(above[s0:e0].sum())}/{e0-s0} cand_days={len(pool)} cand_pool_total={sum(len(c) for c in pool)}")
+# ================= 1872 tail: resync duration under existing small perturbations =================
+print("DEF1872 existing perturbation arms only, no new params: force_any/force_low3/force_st/force_susp (1862 triggers), "
+      "stop8/stop12 (1854: close breach ent<t<plan_ex, sell t+1 defer dnS/not-traded), earn_filter (1846: mask & ~loss, loss=PIT pubDate netProfit<0), "
+      "pretend_sealed/skip_sealed (1844: buy shuffled-first even if luS / sealed-first no buy no pend). Baseline=62 price3. "
+      "Resync: trades matched in order by identical (sym,ent,ex); divergence episode=maximal stretch of unmatched trades between matched trades; "
+      "duration_trading_days = next matched ent - first unmatched ent (min of both arms); no later matched trade => censored, lower bound e0-first_unmatched_ent. "
+      "Permanent resync = matched trade after last unmatched (suffix identical thereafter). Paths cash-independent: same at all costs, main trace 0.5%.")
+EV = {"low3": traded & np.isfinite(RAW) & (RAW<3), "st": ISST.copy(), "susp": ~traded}
+EV["any"] = EV["low3"] | EV["st"] | EV["susp"]
+dnS_st = dnS | (ISST & traded & (R<=-0.045) & (Cf<=Lf*1.001))
+# earnings loss matrix (1846 verbatim construction)
+fin = pd.read_csv(f"{W}/data/fin_bs.csv.gz", dtype={"code": str, "pubDate": str, "statDate": str})
+fin["np"] = pd.to_numeric(fin["netProfit"], errors="coerce")
+codes = {s: i for i, s in enumerate(syms)}
+fin["si"] = fin["code"].str.replace(".", "", regex=False).map(codes)
+fin = fin[fin["si"].notna()].copy(); fin["si"] = fin["si"].astype(int)
+day_ord = np.array([pd.Timestamp(x).toordinal() for x in days])
+fin["pub_ord"] = np.array([pd.Timestamp(x).toordinal() for x in fin["pubDate"]])
+loss = np.zeros((T, N), bool)
+for si, g in fin.sort_values(["si", "pub_ord"]).groupby("si"):
+    pub = g["pub_ord"].to_numpy(); npv = g["np"].to_numpy(float)
+    k = np.searchsorted(pub, day_ord, side="right") - 1; ok = k >= 0
+    loss[ok, si] = np.isfinite(npv[k[ok]]) & (npv[k[ok]] < 0)
+mask_f = mask & ~loss
+cands_f = [None]*T
+for t in range(s0, e0):
+    if not above[t-1]: continue
+    idx = np.where(mask_f[t-1] & traded[t] & elig3[t])[0]
+    if len(idx): cands_f[t] = idx
+print(f"EARN cands_days_base={sum(c is not None for c in cands[s0:e0])} cands_days_filter={sum(c is not None for c in cands_f[s0:e0])} "
+      f"pool_base={sum(len(c) for c in cands[s0:e0] if c is not None)} pool_filter={sum(len(c) for c in cands_f[s0:e0] if c is not None)}")
+
+def run_arm(k, cost, arm, Hd=10):
+    trig = arm[6:] if arm.startswith("force_") else None
+    thr = {"stop8":0.08, "stop12":0.12}.get(arm)
+    cand = cands_f if arm == "earn_filter" else cands
+    cash=1.0; hold=-1; ent=0; exd=0; plan_exd=0; pend=-1; pend_sig=-1
+    eq=np.zeros(e0-s0+1); trades=[]; cur=None
+    force_due=False; stopped=False
+    for t in range(s0, e0+1):
+        if hold>=0 and trig and not force_due and t-1>ent and EV[trig][t-1,hold]:
+            force_due=True
+        sellable = (traded[t,hold] and not (dnS_st[t,hold] if trig else dnS[t,hold])) if hold>=0 else False
+        if hold>=0 and (t>=exd or force_due) and (sellable or t==e0):
+            r=P[t,hold]/P[ent,hold]-1; cash*=(1+r-cost)
+            cur.update(ex=t, ex_date=days[t], r=float(r)); trades.append(cur)
+            hold=-1; cur=None; force_due=False; stopped=False
+        if t<e0:
+            if pend>=0 and traded[t,pend] and not luS[t,pend]:
+                hold=pend; ent=t; exd=plan_exd=t+Hd; force_due=False; stopped=False
+                cur=dict(seed=k,i=int(hold),sym=syms[hold],ent=t,ent_date=days[t]); pend=-1
+            if cand[t] is not None and hold<0 and pend<0:
+                cl=[int(i) for i in cand[t]]
+                rng=np.random.default_rng((k,t)); rng.shuffle(cl); i=cl[0]
+                if luS[t,i] and arm=="pretend_sealed":
+                    hold=i; ent=t; exd=plan_exd=t+Hd; force_due=False; stopped=False
+                    cur=dict(seed=k,i=int(i),sym=syms[i],ent=t,ent_date=days[t])
+                elif luS[t,i]:
+                    if arm != "skip_sealed":
+                        rest=[x for x in cl[1:] if not luS[t,x]]
+                        if rest: pend=rest[0]; pend_sig=t-1
+                else:
+                    hold=i; ent=t; exd=plan_exd=t+Hd; force_due=False; stopped=False
+                    cur=dict(seed=k,i=int(i),sym=syms[i],ent=t,ent_date=days[t])
+        if thr is not None and hold>=0 and not stopped and ent<t<plan_exd and traded[t,hold]:
+            if P[t,hold]/P[ent,hold]-1 <= -thr:
+                stopped=True; exd=min(exd,t+1)
+        eq[t-s0]=cash*P[t,hold]/P[ent,hold] if hold>=0 else cash
+    return eq, trades
+
+ARMS=["baseline","force_any","force_low3","force_st","force_susp","stop8","stop12","earn_filter","pretend_sealed","skip_sealed"]
+res={}
+for arm in ARMS:
+    for cost in [0.0025,0.005,0.01]:
+        curves=[]; trs=[]
+        for k in range(30):
+            eq,tr=run_arm(k,cost,arm); curves.append(eq); trs.append(tr)
+        o,fin_,mdd=curve_stats(f"62_{arm}_flat{cost}",np.array(curves),mret)
+        print(f"FUNNELRUN {arm} cost={cost} trades_med={np.median([len(x) for x in trs]):.0f} trades_pooled={sum(len(x) for x in trs)}")
+        res[(arm,cost)]=(o,fin_,trs)
+ANCH={("baseline",0.0025):2.9899,("baseline",0.005):2.3442,("baseline",0.01):1.4380,
+      ("force_any",0.0025):2.6763,("force_any",0.005):2.0955,("force_any",0.01):1.2823,
+      ("stop8",0.005):1.8504,("stop12",0.005):2.1844,("earn_filter",0.005):2.8828,("pretend_sealed",0.005):1.7985}
+for (arm,cost),must in ANCH.items():
+    got=res[(arm,cost)][0]['med']
+    print(f"ANCHOR {arm} cost={cost} med={got:.4f} must={must} match={abs(got-must)<0.00005}")
+if abs(res[("baseline",0.005)][0]['med']-2.3442)>=0.00005: print("STOP baseline anchor"); raise SystemExit(1)
+# path cost-invariance spot assert all arms
+for arm in ARMS:
+    key=lambda c:[[(t['sym'],t['ent'],t['ex']) for t in tr] for tr in res[(arm,c)][2]]
+    assert key(0.0025)==key(0.005)==key(0.01), arm
+print("COSTINVARIANT trade paths identical across 0.25/0.5/1% all 10 arms: True")
+
+def episodes(base, pert):
+    # match identical (sym,ent,ex) in order; entries strictly increasing per arm
+    bk={(t['sym'],t['ent'],t['ex']):j for j,t in enumerate(base)}
+    matched_b=set(); matched_p=set()
+    for j,t in enumerate(pert):
+        key=(t['sym'],t['ent'],t['ex'])
+        if key in bk: matched_p.add(j); matched_b.add(bk[key])
+    eps=[]; i=j=0
+    # walk both sequences, grouping unmatched stretches between matched anchors
+    anchors=sorted((base[b]['ent'],b,p) for b,p in zip(sorted(matched_b),sorted(matched_p)))
+    # verify anchor pairing by ent order is consistent
+    prev_b=prev_p=-1
+    for ent_a,b,p in anchors+[(None,len(base),len(pert))]:
+        ub=base[prev_b+1:b]; up=pert[prev_p+1:p]
+        if ub or up:
+            first=min([t['ent'] for t in ub+up])
+            if ent_a is None:
+                eps.append(dict(first=first,first_date=days[first],resync_ent=None,resync_date=None,
+                                dur_lb=int(e0-first),censored=True,nb=len(ub),np_=len(up),ub=ub,up=up,prev_b=base[prev_b] if prev_b>=0 else None,prev_p=pert[prev_p] if prev_p>=0 else None,sync_b=None,sync_p=None))
+            else:
+                eps.append(dict(first=first,first_date=days[first],resync_ent=int(ent_a),resync_date=days[ent_a],
+                                dur=int(ent_a-first),cal=int((pd.Timestamp(days[ent_a])-pd.Timestamp(days[first])).days),
+                                censored=False,nb=len(ub),np_=len(up),ub=ub,up=up,prev_b=base[prev_b] if prev_b>=0 else None,prev_p=pert[prev_p] if prev_p>=0 else None,sync_b=base[b],sync_p=pert[p]))
+        prev_b,prev_p=b,p
+    return eps, len(matched_b)
+
+from collections import defaultdict
+all_eps=[]
+for arm in ARMS[1:]:
+    seed_rows=[]
+    for k in range(30):
+        base=res[("baseline",0.005)][2][k]; pert=res[(arm,0.005)][2][k]
+        eps,nmatch=episodes(base,pert)
+        for e in eps: e.update(arm=arm,seed=k); all_eps.append(e)
+        fin_b=res[("baseline",0.005)][1][k]; fin_p=res[(arm,0.005)][1][k]
+        seed_rows.append((k,eps,nmatch,len(base),len(pert),fin_b,fin_p))
+        e0d=eps[0] if eps else None
+        perm=[e for e in eps if not e['censored']]
+        print(f"SEED arm={arm} seed={k} nbase={len(base)} npert={len(pert)} matched={nmatch} n_episodes={len(eps)} "
+              f"first_div={e0d['first_date'] if e0d else 'none'} first_resync={e0d['resync_date'] if e0d and not e0d['censored'] else ('censored' if e0d else 'na')} "
+              f"first_dur_td={(e0d['dur'] if not e0d['censored'] else 'cens_lb'+str(e0d['dur_lb'])) if e0d else 'na'} "
+              f"perm_resync={eps[-1]['resync_date'] if eps and not eps[-1]['censored'] else ('never' if eps else 'na')} "
+              f"fin_base={fin_b:.4f} fin_pert={fin_p:.4f} ratio={fin_p/fin_b:.4f}")
+    div=[r for r in seed_rows if r[1]]
+    durs=np.array([e['dur'] for _,eps,_,_,_,_,_ in seed_rows for e in eps if not e['censored']],float)
+    cens=sum(1 for _,eps,_,_,_,_,_ in seed_rows for e in eps if e['censored'])
+    nep=sum(len(eps) for _,eps,_,_,_,_,_ in seed_rows)
+    first_durs=np.array([eps[0]['dur'] for _,eps,_,_,_,_,_ in seed_rows if eps and not eps[0]['censored']],float)
+    def q(a):
+        return "na" if len(a)==0 else f"n={len(a)} med={np.median(a):.1f} p10={np.percentile(a,10):.1f} p90={np.percentile(a,90):.1f} min={a.min():.0f} max={a.max():.0f} mean={a.mean():.1f}"
+    print(f"ARM arm={arm} seeds_diverged={len(div)}/30 episodes_pooled={nep} censored_episodes={cens} "
+          f"dur_td[{q(durs)}] first_ep_dur_td[{q(first_durs)}] "
+          f"share_dur_le10={np.mean(durs<=10) if len(durs) else float('nan'):.4f} le30={np.mean(durs<=30) if len(durs) else float('nan'):.4f} "
+          f"le60={np.mean(durs<=60) if len(durs) else float('nan'):.4f} le120={np.mean(durs<=120) if len(durs) else float('nan'):.4f} "
+          f"le250={np.mean(durs<=250) if len(durs) else float('nan'):.4f} "
+          f"med_ratio={np.median([r[6]/r[5] for r in seed_rows]):.4f} med_diff={res[(arm,0.005)][0]['med']-res[('baseline',0.005)][0]['med']:+.4f}")
+# pooled (episodes non-independent: same seed across arms, persistent arms recur)
+for label,sel in [("all9arms",all_eps),
+                  ("oneoff_force_stop",[e for e in all_eps if e['arm'].startswith(('force','stop'))]),
+                  ("persistent_filter_sealed",[e for e in all_eps if e['arm'] in ('earn_filter','pretend_sealed','skip_sealed')])]:
+    d=np.array([e['dur'] for e in sel if not e['censored']],float)
+    c=np.array([e['cal'] for e in sel if not e['censored']],float)
+    print(f"POOLED {label} episodes={len(sel)} censored={sum(e['censored'] for e in sel)} "
+          f"dur_td n={len(d)} med={np.median(d):.1f} p10={np.percentile(d,10):.1f} p25={np.percentile(d,25):.1f} p75={np.percentile(d,75):.1f} "
+          f"p90={np.percentile(d,90):.1f} min={d.min():.0f} max={d.max():.0f} mean={d.mean():.1f} "
+          f"cal_days med={np.median(c):.0f} p90={np.percentile(c,90):.0f} max={c.max():.0f} "
+          f"le10={np.mean(d<=10):.4f} le30={np.mean(d<=30):.4f} le60={np.mean(d<=60):.4f} le120={np.mean(d<=120):.4f} le250={np.mean(d<=250):.4f} gt250={np.mean(d>250):.4f}")
+    hist=[(0,10),(11,30),(31,60),(61,120),(121,250),(251,10**9)]
+    print(f"HIST {label} "+" ".join(f"{a}-{b if b<10**9 else 'inf'}:{int(((d>=a)&(d<=b)).sum())}" for a,b in hist))
+print("TRIALS arms=9 perturbations x30 seeds, costs 3 (paths identical), new_param_search=0, episodes pooled non-independent")
+print("NOTE resync requires identical (sym,ent,ex); same-day same-stock re-entry with different exit counts unmatched; "
+      "duration from first unmatched entry, not perturbation trigger day (force/stop trigger precedes first unmatched entry by construction in most cases); "
+      "earn_filter/pretend/skip are persistent rule changes so resync is temporary and re-divergence follows; force/stop are state-contingent one-off exits but can recur on later trades.")
+
+# ================= 1882 tail: gate idle-gap timing vs resync (descriptive only) =================
+print("DEF1882 gap between consecutive trades in segment [prev matched anchor]+unmatched+[resync anchor], len=next.ent-prev.ex, idle if len>0; "
+      "position leading/internal/terminal/spanning(no unmatched that side); appearance=start=prev.ex, end=next.ent; timing start-first, resync-start, (start-first)/dur; "
+      "idle-day gate decomposition t in [start,end): gate_off=not above[t-1], gate_on_no_cand=above[t-1] & arm cand[t] None, cand_present_no_entry otherwise (sealed/pend/skip not subdivided); "
+      "censored counted only; bins fixed descriptive; no threshold scan, no pass claim.")
+assert len(all_eps) == 1079 and sum(e['censored'] for e in all_eps) == 38
+_d = np.array([e['dur'] for e in all_eps if not e['censored']], float)
+assert len(_d) == 1041 and abs(np.median(_d) - 29.0) < 1e-9
+print(f"ANCHOR1882 episodes={len(all_eps)} censored={sum(e['censored'] for e in all_eps)} dur_n={len(_d)} dur_med={np.median(_d):.1f} (1872/1877: 1079/38/1041/29.0)")
+
+def cand_list(arm, side):
+    return cands_f if (side == 'pert' and arm == 'earn_filter') else cands
+
+def gate_class(arm, side, t):
+    if not above[t-1]: return 'gate_off'
+    if cand_list(arm, side)[t] is None: return 'gate_on_no_cand'
+    return 'cand_present_no_entry'
+
+gap_rows = []   # one per gap (uncensored episodes only)
+ep_rows = []    # one per uncensored episode
+for ei, e in enumerate(all_eps):
+    if e['censored']: continue
+    assert e['sync_b']['ent'] == e['sync_p']['ent'] == e['resync_ent']
+    assert e['sync_b']['sym'] == e['sync_p']['sym'] and e['sync_b']['ex'] == e['sync_p']['ex']
+    sides = {}
+    for side, unmatched, prev, sync in [('base', e['ub'], e['prev_b'], e['sync_b']),
+                                        ('pert', e['up'], e['prev_p'], e['sync_p'])]:
+        seq = ([prev] if prev else []) + unmatched + [sync]
+        gaps = []
+        for a, b in zip(seq[:-1], seq[1:]):
+            if prev is not None and a is prev and b is sync: pos = 'spanning'
+            elif prev is not None and a is prev: pos = 'leading'
+            elif b is sync: pos = 'terminal'
+            else: pos = 'internal'
+            if prev is None and a is unmatched[0] and b is sync: pos = 'terminal'
+            elif prev is None and b is not sync: pos = 'internal'
+            ln = int(b['ent'] - a['ex']); assert ln >= 0, (e['arm'], e['seed'], side, a, b)
+            g = dict(ep=ei, arm=e['arm'], seed=e['seed'], side=side, pos=pos, start=int(a['ex']), end=int(b['ent']),
+                     length=ln, idle=ln > 0, start_rel_first=int(a['ex'] - e['first']),
+                     wait_start_to_sync=int(e['resync_ent'] - a['ex']), end_to_sync=int(e['resync_ent'] - b['ent']),
+                     frac_start=(a['ex'] - e['first']) / e['dur'], frac_end=(b['ent'] - e['first']) / e['dur'],
+                     dur=e['dur'], first=e['first'], resync=e['resync_ent'],
+                     gate_off=0, gate_on_no_cand=0, cand_present_no_entry=0,
+                     clip_idle=int(max(0, min(b['ent'], e['resync_ent']) - max(a['ex'], e['first']))))
+            for t in range(a['ex'], b['ent']):
+                g[gate_class(e['arm'], side, t)] += 1
+            assert g['gate_off'] + g['gate_on_no_cand'] + g['cand_present_no_entry'] == ln
+            gaps.append(g); gap_rows.append(g)
+        sides[side] = gaps
+    tb = [g for g in sides['base'] if g['pos'] in ('terminal', 'spanning')]
+    tp = [g for g in sides['pert'] if g['pos'] in ('terminal', 'spanning')]
+    assert len(tb) == 1 and len(tp) == 1
+    tb, tp = tb[0], tp[0]
+    # accounting identity: same resync ent => terminal length diff = -(terminal start diff)
+    assert tp['length'] - tb['length'] == -(tp['start'] - tb['start'])
+    overlap = max(0, min(tb['end'], tp['end']) - max(tb['start'], tp['start']))
+    idle_all = [g for s in ('base', 'pert') for g in sides[s] if g['idle']]
+    idle_b = [g for g in sides['base'] if g['idle']]; idle_p = [g for g in sides['pert'] if g['idle']]
+    first_idle = min(idle_all, key=lambda g: (g['start'], g['side'])) if idle_all else None
+    last_idle = max(idle_all, key=lambda g: (g['start'], g['side'])) if idle_all else None
+    nan = float('nan')
+    ep_rows.append(dict(ep=ei, arm=e['arm'], seed=e['seed'], dur=e['dur'],
+        any_idle_base=bool(idle_b), any_idle_pert=bool(idle_p),
+        n_idle_base=len(idle_b), n_idle_pert=len(idle_p), n_idle=len(idle_all),
+        clip_idle_base=sum(g['clip_idle'] for g in sides['base']),
+        clip_idle_pert=sum(g['clip_idle'] for g in sides['pert']),
+        term_len_base=tb['length'], term_len_pert=tp['length'],
+        term_start_diff=tp['start'] - tb['start'], term_overlap=overlap,
+        term_cat=('both' if tb['idle'] and tp['idle'] else 'only_base' if tb['idle']
+                  else 'only_pert' if tp['idle'] else 'neither'),
+        first_idle_wait=first_idle['wait_start_to_sync'] if first_idle else nan,
+        first_idle_frac=first_idle['frac_start'] if first_idle else nan,
+        first_idle_pos=first_idle['pos'] if first_idle else 'none',
+        first_idle_side=first_idle['side'] if first_idle else 'none',
+        last_idle_wait=last_idle['wait_start_to_sync'] if last_idle else nan,
+        last_idle_frac=last_idle['frac_start'] if last_idle else nan,
+        last_idle_pos=last_idle['pos'] if last_idle else 'none',
+        max_gap_len=max([g['length'] for g in idle_all], default=0)))
+assert len(ep_rows) == 1041
+print(f"CHECKS gaps={len(gap_rows)} idle_gaps={sum(g['idle'] for g in gap_rows)} ep_rows={len(ep_rows)} "
+      f"term_cat_sum={sum(1 for r in ep_rows)} identity_terminal_len_diff=OK gate_decomp_sum=OK sync_anchor_same=OK")
+
+STRATA = [('all9', lambda a: True),
+          ('oneoff_force_stop', lambda a: a.startswith(('force', 'stop'))),
+          ('persistent', lambda a: a in ('earn_filter', 'pretend_sealed', 'skip_sealed')),
+          ('force3', lambda a: a.startswith('force')),
+          ('stop2', lambda a: a.startswith('stop')),
+          ('earn_filter', lambda a: a == 'earn_filter'),
+          ('pretend_skip', lambda a: a in ('pretend_sealed', 'skip_sealed'))]
+STRATA += [(a, (lambda a0: lambda a: a == a0)(a)) for a in ARMS[1:]]
+LEN_BINS = [(0,0,'0'),(1,1,'1'),(2,5,'2-5'),(6,10,'6-10'),(11,20,'11-20'),(21,10**9,'>20')]
+WAIT_BINS = [(1,10,'1-10'),(11,30,'11-30'),(31,60,'31-60'),(61,120,'61-120'),(121,10**9,'>120')]
+def qs(a):
+    a = np.array(a, float); a = a[np.isfinite(a)]
+    if len(a) == 0: return "n=0"
+    return (f"n={len(a)} med={np.median(a):.1f} p25={np.percentile(a,25):.1f} p75={np.percentile(a,75):.1f} "
+            f"p90={np.percentile(a,90):.1f} min={a.min():.0f} max={a.max():.0f} mean={a.mean():.1f}")
+def qsf(a):
+    a = np.array(a, float); a = a[np.isfinite(a)]
+    if len(a) == 0: return "n=0"
+    return f"n={len(a)} med={np.median(a):+.3f} p25={np.percentile(a,25):+.3f} p75={np.percentile(a,75):+.3f} min={a.min():+.3f} max={a.max():+.3f}"
+
+for label, sel in STRATA:
+    gs = [g for g in gap_rows if sel(g['arm'])]
+    eps = [r for r in ep_rows if sel(r['arm'])]
+    print(f"STRATUM1882 {label} episodes={len(eps)} gaps={len(gs)} idle_gaps={sum(g['idle'] for g in gs)}")
+    for side in ('base', 'pert'):
+        for pos in ('leading', 'internal', 'terminal', 'spanning', 'ALL'):
+            gg = [g for g in gs if g['side'] == side and (pos == 'ALL' or g['pos'] == pos)]
+            if not gg: continue
+            idle = [g for g in gg if g['idle']]
+            print(f"GAPDIST {label} side={side} pos={pos} gaps={len(gg)} idle={len(idle)} idle_share={len(idle)/len(gg):.4f} "
+                  f"len[{qs([g['length'] for g in gg])}] idle_len[{qs([g['length'] for g in idle])}] "
+                  + "lenbins " + " ".join(f"{lab}:{sum(lo<=g['length']<=hi for g in gg)}" for lo,hi,lab in LEN_BINS))
+            if idle:
+                print(f"GAPTIME {label} side={side} pos={pos} idle={len(idle)} start_rel_first[{qs([g['start_rel_first'] for g in idle])}] "
+                      f"wait_start_to_sync[{qs([g['wait_start_to_sync'] for g in idle])}] end_to_sync[{qs([g['end_to_sync'] for g in idle])}] "
+                      f"frac_start[{qsf([g['frac_start'] for g in idle])}] "
+                      + "waitbins " + " ".join(f"{lab}:{sum(lo<=g['wait_start_to_sync']<=hi for g in idle)}" for lo,hi,lab in WAIT_BINS))
+            tot = sum(g['length'] for g in idle)
+            if tot:
+                print(f"GATEDECOMP {label} side={side} pos={pos} idle_days={tot} "
+                      + " ".join(f"{c}={sum(g[c] for g in idle)}({sum(g[c] for g in idle)/tot:.4f})"
+                                 for c in ('gate_off','gate_on_no_cand','cand_present_no_entry')))
+    n = len(eps)
+    if n:
+        both = sum(r['any_idle_base'] and r['any_idle_pert'] for r in eps)
+        either = sum(r['any_idle_base'] or r['any_idle_pert'] for r in eps)
+        print(f"EPGAP {label} episodes={n} any_idle_base={sum(r['any_idle_base'] for r in eps)}({np.mean([r['any_idle_base'] for r in eps]):.4f}) "
+              f"any_idle_pert={sum(r['any_idle_pert'] for r in eps)}({np.mean([r['any_idle_pert'] for r in eps]):.4f}) both={both}({both/n:.4f}) "
+              f"either={either}({either/n:.4f}) neither={n-either}({(n-either)/n:.4f}) "
+              f"n_idle[{qs([r['n_idle'] for r in eps])}] clip_idle_base[{qs([r['clip_idle_base'] for r in eps])}] "
+              f"clip_idle_pert[{qs([r['clip_idle_pert'] for r in eps])}] clip_idle_diff_pert-base[{qs([r['clip_idle_pert']-r['clip_idle_base'] for r in eps])}] "
+              f"max_gap_len[{qs([r['max_gap_len'] for r in eps])}]")
+        fi = [r for r in eps if np.isfinite(r['first_idle_frac'])]
+        if fi:
+            fb = [('<=0', lambda x: x <= 0), ('(0,.25]', lambda x: 0 < x <= .25), ('(.25,.5]', lambda x: .25 < x <= .5),
+                  ('(.5,.75]', lambda x: .5 < x <= .75), ('(.75,1)', lambda x: .75 < x < 1)]
+            print(f"FIRSTIDLE {label} n={len(fi)} frac_start[{qsf([r['first_idle_frac'] for r in fi])}] "
+                  f"wait_to_sync[{qs([r['first_idle_wait'] for r in fi])}] "
+                  + "fracbins " + " ".join(f"{lab}:{sum(f(r['first_idle_frac']) for r in fi)}" for lab, f in fb)
+                  + " pos " + " ".join(f"{p}:{sum(r['first_idle_pos']==p for r in fi)}" for p in ('leading','internal','terminal','spanning'))
+                  + " side " + " ".join(f"{s}:{sum(r['first_idle_side']==s for r in fi)}" for s in ('base','pert')))
+            print(f"LASTIDLE {label} n={len(fi)} frac_start[{qsf([r['last_idle_frac'] for r in fi])}] "
+                  f"wait_to_sync[{qs([r['last_idle_wait'] for r in fi])}] "
+                  + "fracbins " + " ".join(f"{lab}:{sum(f(r['last_idle_frac']) for r in fi)}" for lab, f in fb)
+                  + " pos " + " ".join(f"{p}:{sum(r['last_idle_pos']==p for r in fi)}" for p in ('leading','internal','terminal','spanning')))
+        cats = {c: sum(r['term_cat'] == c for r in eps) for c in ('both','only_base','only_pert','neither')}
+        print(f"TERMINAL {label} episodes={n} " + " ".join(f"{c}={v}({v/n:.4f})" for c, v in cats.items())
+              + f" term_len_base[{qs([r['term_len_base'] for r in eps])}] term_len_pert[{qs([r['term_len_pert'] for r in eps])}] "
+              f"term_len_max[{qs([max(r['term_len_base'],r['term_len_pert']) for r in eps])}] "
+              f"term_overlap[{qs([r['term_overlap'] for r in eps])}] overlap_gt0={np.mean([r['term_overlap']>0 for r in eps]):.4f} "
+              f"term_start_diff_pert-base[{qs([r['term_start_diff'] for r in eps])}] "
+              f"pert_waits_longer={np.mean([r['term_len_pert']>r['term_len_base'] for r in eps]):.4f} "
+              f"base_waits_longer={np.mean([r['term_len_base']>r['term_len_pert'] for r in eps]):.4f} "
+              f"equal={np.mean([r['term_len_base']==r['term_len_pert'] for r in eps]):.4f}")
+        for v in ('term_len_base','term_len_pert','n_idle','clip_idle_base','clip_idle_pert','max_gap_len',
+                  'first_idle_wait','last_idle_wait','first_idle_frac','last_idle_frac'):
+            pairs = [(r[v], r['dur']) for r in eps if np.isfinite(r[v])]
+            x = np.array([p[0] for p in pairs], float); y = np.array([p[1] for p in pairs], float)
+            if len(x) >= 10 and len(np.unique(x)) >= 2:
+                print(f"CORR1882 {label} var={v} n={len(x)} rho_vs_dur={stats.spearmanr(x,y).statistic:+.3f}")
+            else:
+                print(f"CORR1882 {label} var={v} n={len(x)} rho_vs_dur=na")
+print("TRIALS1882 episodes=1079 (1041 uncensored) from 9 existing perturbation arms x30 seeds, new_param_search=0, bins fixed descriptive, "
+      "episodes non-independent (same seed across arms, persistent arms recur, force episodes repeat across seeds)")
+print("NOTE1882 terminal gap ends at resync by construction (end_to_sync=0) and terminal length diff is accounting identity vs last-exit phase diff; "
+      "leading gap may start before episode first (frac_start<0); spanning side had no unmatched trade so its single gap covers anchor->resync; "
+      "cand_present_no_entry mixes sealed-first pend wait, skip_sealed no-buy and pend-substitute timing, not subdivided (unverified split); "
+      "gate decomposition uses arm candidate list (earn_filter filtered list on pert side), gate itself common above[t-1].")
