@@ -1,0 +1,48 @@
+SOURCE 2157 F3c reason=FILLED_CLEAN placeholder_unverified; 2151 F3c reason=— VALID->FILLED rate_hit=none; 2144 terminals NOT_ISSUED/PRECHECK_FAIL/ATTEMPT_UNFILLED/FILLED+A/C1/B(day)
+BRANCH G0 reason2151=GATE_CLOSED reason2157=GATE_CLOSED t2147=None t2144=NOT_ISSUED rate_hit=none
+BRANCH F0a reason2151=ZERO_DAY_EVIDENCED reason2157=ZERO_DAY_EVIDENCED t2147=A t2144=A(day) rate_hit=none
+BRANCH F0b reason2151=NO_SIGNAL_NO_EVIDENCE reason2157=NO_SIGNAL_NO_EVIDENCE t2147=C1 t2144=C1(day) rate_hit=none
+BRANCH F1 reason2151=ISSUED_UNKNOWN reason2157=ISSUED_UNKNOWN t2147=C1 t2144=C1(day) rate_hit=none
+BRANCH F2 reason2151=PRECHECK_PROVEN reason2157=PRECHECK_PROVEN t2147=B t2144=PRECHECK_FAIL rate_hit=executable
+BRANCH F3a reason2151=SLIP_SAMPLE_MISSING reason2157=SLIP_SAMPLE_MISSING t2147=C2b_slip_only t2144=FILLED rate_hit=slip_only
+BRANCH F3b reason2151=WARN_ONLY reason2157=WARN_ONLY t2147=VALID_WARN t2144=FILLED rate_hit=none
+BRANCH F3c reason2151=— reason2157=FILLED_CLEAN t2147=VALID t2144=FILLED rate_hit=none
+BRANCH F4 reason2151=MARKET_UNFILLED reason2157=MARKET_UNFILLED t2147=GENUINE_UNFILLED t2144=ATTEMPT_UNFILLED rate_hit=fill
+BRANCH F5 reason2151=RECORDER_C2B reason2157=RECORDER_C2B t2147=C2b t2144=ATTEMPT_UNFILLED rate_hit=fill
+BRANCH F6 reason2151=RECORDER_C2A reason2157=RECORDER_C2A t2147=C2a t2144=PRECHECK_FAIL rate_hit=executable
+PLAN [('F0a', 1), ('F2', 5), ('F0b', 1), ('F1', 2), ('F6', 5), ('F5', 5), ('F3a', 4), ('F4', 1), ('F3c', 1), ('F3b', 1)] total 26 F3c_cases 1
+LEDGER_BASE {'issued': 22, 'precheck': 10, 'attempts': 12, 'filled': 6, 'missing_days': 3, 'zero_days': 1, 'slip_missing': 4}
+RATES_BASE {'exec_denom': 22, 'fill_denom': 12, 'exec_rate': 0.5455, 'fill_rate': 0.5, 'exec_success': 12, 'fill_success': 6, 'to_milestone30_exec': 8, 'to_milestone30_fill': 18, 'milestone30_reached': False}
+DIST2147 {'A': 1, 'B': 5, 'C1': 3, 'C2a': 5, 'C2b': 5, 'C2b_slip_only': 4, 'GENUINE_UNFILLED': 1, 'VALID': 1, 'VALID_WARN': 1}
+DIST2144 {'A(day)': 1, 'PRECHECK_FAIL': 10, 'C1(day)': 3, 'ATTEMPT_UNFILLED': 6, 'FILLED': 6}
+MODE A_ratify {'reason_counts': {'ZERO_DAY_EVIDENCED': 1, 'PRECHECK_PROVEN': 5, 'NO_SIGNAL_NO_EVIDENCE': 1, 'ISSUED_UNKNOWN': 2, 'RECORDER_C2A': 5, 'RECORDER_C2B': 5, 'SLIP_SAMPLE_MISSING': 4, 'MARKET_UNFILLED': 1, 'FILLED_CLEAN': 1, 'WARN_ONLY': 1}, 'distinct_reasons': 10, 'reason_complete': 26, 'invalid_under_2157_strict': 0, 'ledger': {'issued': 22, 'precheck': 10, 'attempts': 12, 'filled': 6, 'missing_days': 3, 'zero_days': 1, 'slip_missing': 4}, 'rates': {'exec_denom': 22, 'fill_denom': 12, 'exec_rate': 0.5455, 'fill_rate': 0.5, 'exec_success': 12, 'fill_success': 6, 'to_milestone30_exec': 8, 'to_milestone30_fill': 18, 'milestone30_reached': False}}
+MODE B_keep_dash {'reason_counts': {'ZERO_DAY_EVIDENCED': 1, 'PRECHECK_PROVEN': 5, 'NO_SIGNAL_NO_EVIDENCE': 1, 'ISSUED_UNKNOWN': 2, 'RECORDER_C2A': 5, 'RECORDER_C2B': 5, 'SLIP_SAMPLE_MISSING': 4, 'MARKET_UNFILLED': 1, '—': 1, 'WARN_ONLY': 1}, 'distinct_reasons': 10, 'reason_complete': 25, 'invalid_under_2157_strict': 1, 'ledger': {'issued': 22, 'precheck': 10, 'attempts': 12, 'filled': 6, 'missing_days': 3, 'zero_days': 1, 'slip_missing': 4}, 'rates': {'exec_denom': 22, 'fill_denom': 12, 'exec_rate': 0.5455, 'fill_rate': 0.5, 'exec_success': 12, 'fill_success': 6, 'to_milestone30_exec': 8, 'to_milestone30_fill': 18, 'milestone30_reached': False}}
+MODE C_keep_empty {'reason_counts': {'ZERO_DAY_EVIDENCED': 1, 'PRECHECK_PROVEN': 5, 'NO_SIGNAL_NO_EVIDENCE': 1, 'ISSUED_UNKNOWN': 2, 'RECORDER_C2A': 5, 'RECORDER_C2B': 5, 'SLIP_SAMPLE_MISSING': 4, 'MARKET_UNFILLED': 1, '': 1, 'WARN_ONLY': 1}, 'distinct_reasons': 10, 'reason_complete': 25, 'invalid_under_2157_strict': 1, 'ledger': {'issued': 22, 'precheck': 10, 'attempts': 12, 'filled': 6, 'missing_days': 3, 'zero_days': 1, 'slip_missing': 4}, 'rates': {'exec_denom': 22, 'fill_denom': 12, 'exec_rate': 0.5455, 'fill_rate': 0.5, 'exec_success': 12, 'fill_success': 6, 'to_milestone30_exec': 8, 'to_milestone30_fill': 18, 'milestone30_reached': False}}
+MODE C1_empty_invalid_excluded cases=25 ledger={'issued': 21, 'precheck': 10, 'attempts': 11, 'filled': 5, 'missing_days': 3, 'zero_days': 1, 'slip_missing': 4} rates={'exec_denom': 21, 'fill_denom': 11, 'exec_rate': 0.5238, 'fill_rate': 0.4545, 'exec_success': 11, 'fill_success': 5, 'to_milestone30_exec': 9, 'to_milestone30_fill': 19, 'milestone30_reached': False} dist2144={'A(day)': 1, 'PRECHECK_FAIL': 10, 'C1(day)': 3, 'ATTEMPT_UNFILLED': 6, 'FILLED': 5}
+MODE B2_dash_treated_NA_dropped cases=25 ledger={'issued': 21, 'precheck': 10, 'attempts': 11, 'filled': 5, 'missing_days': 3, 'zero_days': 1, 'slip_missing': 4} rates={'exec_denom': 21, 'fill_denom': 11, 'exec_rate': 0.5238, 'fill_rate': 0.4545, 'exec_success': 11, 'fill_success': 5, 'to_milestone30_exec': 9, 'to_milestone30_fill': 19, 'milestone30_reached': False} dist2144={'A(day)': 1, 'PRECHECK_FAIL': 10, 'C1(day)': 3, 'ATTEMPT_UNFILLED': 6, 'FILLED': 5}
+MODE C2_empty_kept_in_ledger cases=26 ledger= {'issued': 22, 'precheck': 10, 'attempts': 12, 'filled': 6, 'missing_days': 3, 'zero_days': 1, 'slip_missing': 4} rates= {'exec_denom': 22, 'fill_denom': 12, 'exec_rate': 0.5455, 'fill_rate': 0.5, 'exec_success': 12, 'fill_success': 6, 'to_milestone30_exec': 8, 'to_milestone30_fill': 18, 'milestone30_reached': False} reason_complete=25/26
+DELTA excluded_minus_base issued -1 attempts -1 filled -1 exec_rate -0.0217 fill_rate -0.0455
+FORMULA per_k_F3c_cases_excluded: issued-k attempts-k filled-k exec_denom-k fill_denom-k (k=1 in 26-case dry run; real F3c frequency unverified)
+CHECK cases_26_F3c_1 PASS
+CHECK dist2147_matches_2151 PASS
+CHECK dist2144_matches_2151 PASS
+CHECK ledger_matches_2151_2157 PASS
+CHECK F3c_terminal_FILLED_both_sources PASS
+CHECK F3c_only_reason_differs_2151_vs_2157 PASS
+CHECK FILLED6_eq_F3a4_F3b1_F3c1 PASS
+CHECK A_ratify_all_valid_2157 PASS
+CHECK A_ratify_ledger_unchanged PASS
+CHECK B_keep_dash_ledger_unchanged_if_branch_counted PASS
+CHECK B_keep_dash_invalid_under_current_2157_strict PASS
+CHECK B_keep_dash_reason_complete_25of26 PASS
+CHECK C_keep_empty_invalid_under_2157_strict PASS
+CHECK C1_excluded_cases25_FILLED5 PASS
+CHECK C1_excluded_denoms_21_11 PASS
+CHECK C1_excluded_rates_05238_04545 PASS
+CHECK base_rates_05455_05000 PASS
+CHECK milestone30_not_reached_either_way PASS
+CHECK milestone30_distance_plus1_if_excluded PASS
+CHECK partition_conserved_base PASS
+CHECK no_decision_material_only PASS
+SUMMARY checks=21 pass=21 fail=0
+VERDICT FILLED_CLEAN_ratification_material_only no_decision dry_run_only no_fetch no_pass_claim
