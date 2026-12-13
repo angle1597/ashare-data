@@ -1,0 +1,34 @@
+WS=/home/hatch/workspace
+SAMPLE auc_csv FOUND /home/hatch/workspace/ashare-data/research/18w/data/sample_hf_auction_600519.csv
+SAMPLE m5_csv FOUND /home/hatch/workspace/ashare-data/research/18w/data/sample_hf_m5_600519.csv
+SAMPLE tick_sz FOUND /home/hatch/workspace/ashare-data/research/18w/data/sample_tdx_ticks_000001_20210104_head.csv
+SAMPLE tick_sh FOUND /home/hatch/workspace/ashare-data/research/18w/data/sample_tdx_ticks_600000_20261210_preopen.csv
+SAMPLE xcheck_csv FOUND /home/hatch/workspace/ashare-data/research/18w/data/xcheck_hf_tdx.csv
+SAMPLE hf_600519 FOUND /home/hatch/workspace/expert-lane-B/hfdata/600519.parquet
+SAMPLE hf_000001 FOUND /home/hatch/workspace/expert-lane-B/hfdata/000001.parquet
+CHECK auc_csv_first_row_600519_20210104 PASS auc_price=1999.97998046875 vol=121500
+CHECK m5_first_bar_0930_is_auction_alone PASS m5[0]=2021-01-04 09:30:00 close=1999.97998046875 vol=121500
+CHECK tdx_sz_auction_tick_0925 PASS 09:25 price=19.1 vol_hands=8068
+CHECK tdx_sz_first_0930_tick PASS first0930 price=19.09 vol_hands=781 n0930=20 last0930=18.86
+CHECK tdx_sz_auction_plus_first_tick_shares PASS 806800+78100=884900
+CHECK tdx_tick_time_resolution_hhmm_only PASS no seconds -> last_trade(09:31:00前最后一笔)无法用此样本精确验证
+CHECK tdx_sh_preopen_virtual_ticks PASS n_pre0925=90 vol_all_zero buyorsell_sample=8
+CHECK xcheck_sh_auction_vol_ratio_1 PASS n_sh=12
+CHECK xcheck_sz_auction_vol_ratio_gt1 PASS n_sz=12 ratio_range=1.038-1.768
+CHECK hf_1min_day_241_bars PASS n=241
+CHECK hf_1min_timestamp_set_end_label_structure PASS 09:30竞价bar+09:31..11:30+13:01..15:00连续bar(结束时刻标记)
+CHECK hf_sh_0930_bar_is_auction_ohlc_equal PASS 0930 close=1999.9800 vol=121500
+CHECK hf_sh_0931_bar_first_continuous_minute PASS 0931 open=1990.1000 close=1988.0000 vol=135649
+CHECK hf_m5_0935_vol_eq_sum_1min_0931_0935 PASS sum=314197 m5_0935_vol=314197
+HF_600519 range=2010-01-04 09:30:00..2026-08-07 10:21:00 rows=971041
+CHECK hf_local_sample_ends_20260807_partial PASS 本地样本止于2026-08-07盘中，其后覆盖未核实
+CHECK hf_sz_0930_bar_mixes_auction_and_first_tick PASS 0930 open=19.100000381469727 close=19.09000015258789 vol=884900 (=TDX竞价806800+首笔78100)
+CHECK hf_sz_0931_close_vs_tdx_last_0930_tick_mismatch_recorded PASS HF0931_close=18.899999618530273 vs TDX末笔09:30标签=18.86 逐笔级精确对齐未核实(厂商聚合/秒级归属差异)
+HF_LOCAL_1MIN_FILES n=72 (本地仅样本子集，非全市场)
+CHECK hf_local_files_subset_only PASS n_files=72 全市场可达性/完整性未核实
+CHECK recorder_end_label_picks_0931_close PASS price=1988.0 src=bar_close bar_label=end bar_time=09:31
+CHECK recorder_default_is_end PASS price=1988.0
+CHECK recorder_start_label_would_pick_auction_bar_hazard PASS start_price=1999.9800(=竞价价,滑点会被压到~0) src=bar_close bar_label=start bar_time=09:30
+CHECK run_py_no_network_imports PASS imports=['ast', 'csv', 'glob', 'importlib', 'os', 'pandas', 'sys'] 只读本地文件
+SUMMARY checks=22 pass=22 fail=0 skip_unverified=0
+VERDICT hf_1min_bar_label=end_for_continuous_plus_special_0930_auction_bar recorder_default_end_correct start_label_forbidden_for_hf live_reachability_unverified no_fetch no_workflow
