@@ -2130,8 +2130,14 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1649. DAILY_2026-12-13增量1640-1644+22:00终版骨架校验。交付 research/helper/1649_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 14:47 DAILY增量1640-1644逐字校验5/5,新增过线0、1636候选降格标注,22:00终版骨架待填1645-1648(1649_task)。
 
 ### FY节（自续写 2026-12-13 14:47，1645/1646分半两半过后攻击单票真实成本/年份集中/试次账；不扫新参数）
-1650. 62单票1槽真实费+整手：1万/10万本金终值 vs假设版2.3442。交付 research/helper/1650_task/（report.md+run.py+output.txt，按P2固定表）
-1651. 62单票1槽年份集中：剔2025拼接+LOYO。交付 research/helper/1651_task/（report.md+run.py+output.txt，按P2固定表）
-1652. 62候选试次账本：HELPER_TODO中62相关试验计数与多重检验标注，只用已有记录。交付 research/helper/1652_task/（report.md+run.py+output.txt，按P2固定表）
-1653. 纸面首周预演：以2026-12-11数据mock填12-14执行单，标mock不判定。交付 research/helper/1653_task/（report.md+run.py+output.txt，按P2固定表）
-1654. DAILY_2026-12-13增量1645-1649校验。交付 research/helper/1654_task/（report.md+run.py+output.txt，按P2固定表）
+1650. 62单票1槽真实费+整手：1万/10万本金终值 vs假设版2.3442。交付 research/helper/1650_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 14:51 单票真实费+整手1万2.9601(p10 1.3339回撤-38.07%跳过0%)/10万3.3382,高于假设版因滑点缓冲被删,未分半不报过线(1650_task)。
+1651. 62单票1槽年份集中：剔2025拼接+LOYO。交付 research/helper/1651_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 14:51 单票剔2025拼接1.8058(p10 0.9166,2025对数占比39.08%低于8槽56.24%),中位不靠2025独撑但方差未消除,无新过线(1651_task)。
+1652. 62候选试次账本：HELPER_TODO中62相关试验计数与多重检验标注，只用已有记录。交付 research/helper/1652_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 14:51 试次账:编号1654条✅1638,62/冷门/W4并集889,过线宣称4项=62族3变体+1644定级,0/19口径不可混用(1652_task)。
+1653. 纸面首周预演：以2026-12-11数据mock填12-14执行单，标mock不判定。交付 research/helper/1653_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 14:51 MOCK预演59字段可填20/缺39(09:25/09:32全缺),不判定不生成名单(1653_task)。
+1654. DAILY_2026-12-13增量1645-1649校验。交付 research/helper/1654_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 14:51 DAILY增量1645-1649校验5/5,1645/1646达292门槛均带降格标注非两条独立策略(1654_task)。
+### FZ节（自续写 2026-12-13 14:51，候选真实成本/滑点叠加与纸面就绪收尾；不扫新参数）
+1655. 62单票真实费+滑点叠加：1650口径加单边滑点0.1/0.2%终值。交付 research/helper/1655_task/（report.md+run.py+output.txt，按P2固定表）
+1656. 62单票奇偶分半真实费版：1650口径每半五线。交付 research/helper/1656_task/（report.md+run.py+output.txt，按P2固定表）
+1657. 候选一页定级卡：1636/1645/1646三变体证据与降格标注汇总，只用已有数字。交付 research/helper/1657_task/（report.md+run.py+output.txt，按P2固定表）
+1658. 12-14数据补齐清单复核：isST/amount/preclose来源与时点，只记录。交付 research/helper/1658_task/（report.md+run.py+output.txt，按P2固定表）
+1659. DAILY_2026-12-13增量1650-1654校验。交付 research/helper/1659_task/（report.md+run.py+output.txt，按P2固定表）
