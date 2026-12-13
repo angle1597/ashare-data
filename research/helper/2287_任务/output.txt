@@ -1,0 +1,16 @@
+CHECK1 same_reviewer_full decision=ENABLE_GATE_PASS expect=ENABLE_GATE_PASS reasons=same_reviewer_full PASS SYNTHETIC
+CHECK2 same_reviewer_split_segments decision=ENABLE_GATE_PASS expect=ENABLE_GATE_PASS reasons=same_reviewer_full PASS SYNTHETIC
+CHECK3 change_successor_full_rerun decision=ENABLE_GATE_PASS expect=ENABLE_GATE_PASS reasons=successor_full_rerun PASS SYNTHETIC
+CHECK4 change_successor_partial_only_rest decision=NO_GO+STOP expect=NO_GO+STOP reasons=successor_not_full_rerun,missing_steps:code,data,scope PASS SYNTHETIC
+CHECK5 change_successor_no_rerun decision=NO_GO+STOP expect=NO_GO+STOP reasons=successor_not_full_rerun,missing_steps:code,data,result,scope,signoff PASS SYNTHETIC
+CHECK6 change_successor_missing_one_step decision=NO_GO+STOP expect=NO_GO+STOP reasons=successor_not_full_rerun,missing_steps:signoff PASS SYNTHETIC
+CHECK7 reviewer_missing_blank decision=NO_GO+STOP expect=NO_GO+STOP reasons=missing:reviewer PASS SYNTHETIC
+CHECK8 reviewer_missing_no_history decision=NO_GO+STOP expect=NO_GO+STOP reasons=missing:reviewer PASS SYNTHETIC
+CHECK9 both_reviewers_missing_same_gap decision=NO_GO+STOP expect=NO_GO+STOP reasons=missing:reviewer PASS SYNTHETIC
+CHECK10 same_reviewer_incomplete decision=NO_GO+STOP expect=NO_GO+STOP reasons=incomplete_steps:signoff PASS SYNTHETIC
+CHECK11 double_change_final_full_rerun decision=ENABLE_GATE_PASS expect=ENABLE_GATE_PASS reasons=successor_full_rerun PASS SYNTHETIC
+CHECK12 double_change_final_partial decision=NO_GO+STOP expect=NO_GO+STOP reasons=successor_not_full_rerun,missing_steps:code,data,result,scope PASS SYNTHETIC
+CHECK13 required_steps_missing decision=NO_GO+STOP expect=NO_GO+STOP reasons=missing:required_steps PASS SYNTHETIC
+CHECK14 successor_full_but_reviewer_missing decision=NO_GO+STOP expect=NO_GO+STOP reasons=missing:reviewer PASS SYNTHETIC
+CHECKS 14/14 PASS
+FORMAL_PASS_CANDIDATES 0
