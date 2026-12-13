@@ -2283,8 +2283,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1759. DAILY_2026-12-13增量1750-1754校验。交付 research/helper/1759_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 16:57 增量1750-1754校验5/5(checks21 fails0),新增过线宣称0,DAILY未并入记缺口,非22:00终版(1759_task)。
 
 ### GU节（自续写 2026-12-13 16:57，1755符号相反/1756第二紧恒低分位/1757三交集恒0/1758共同点0格，续写1760–1764；不扫阈值、不挑月份）
-1760. N2负8笔构成：1755负8笔全属N2的逐种子/逐股构成，只描述。交付 research/helper/1760_task/（report.md+run.py+output.txt，按P2固定表）
-1761. 第二紧项余量构成：1756第二紧项s2的逐日/分组构成，只描述。交付 research/helper/1761_task/（report.md+run.py+output.txt，按P2固定表）
-1762. ABC三交集恒0构成：1757两两交集与三交集落差的逐日构成，只描述。交付 research/helper/1762_task/（report.md+run.py+output.txt，按P2固定表）
-1763. 共同点零直接格构成：1758两共同点0直接格的非直接22格构成，只记录待12-14前冻结。交付 research/helper/1763_task/（report.md+run.py+output.txt，按P2固定表）
-1764. DAILY_2026-12-13增量1755-1759校验。交付 research/helper/1764_task/（report.md+run.py+output.txt，按P2固定表）
+1760. N2负8笔构成：1755负8笔全属N2的逐种子/逐股构成，只描述。交付 research/helper/1760_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 17:03 负8笔=1只个股(N2)×8种子[5,7,8,10,14,16,17,18]同入场2022-03-31同卖出04-18,个股当日+0.0044、slog全正,xlog合计-0.0145(10万-0.0076),gap_log+0.0014只盖住|resid|42.86%,离散全来自resid,只描述不报过线(1760_task)。
+1761. 第二紧项余量构成：1756第二紧项s2的逐日/分组构成，只描述。交付 research/helper/1761_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 17:03 13日第二紧项off60 8个(61.54%)/amt 5个(38.46%)/r20 0个,s2中位off60组+0.1343/amt组+0.1236,合计+1.8006中off60组占67.23%,只描述不报过线(1761_task)。
+1762. ABC三交集恒0构成：1757两两交集与三交集落差的逐日构成，只描述。交付 research/helper/1762_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 17:03 落差逐日gap恒等于两两交集本身(保留率0%损耗100%),pair_sum每日218~235恒等于恰2条件计数,七日BC 1049股·日(65.64%)>AB 379>AC 170,ABC恒0,只描述不报过线(1762_task)。
+1763. 共同点零直接格构成：1758两共同点0直接格的非直接22格构成，只记录待12-14前冻结。交付 research/helper/1763_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 17:03 C4/C5直接格均0、非直接各9格共18格,加C1通用4格构成非直接22格(通用4/待核实2/无直接16),逐共同点4/0/0/9/9双向合计22,只记录待12-14前冻结,checks49/49(1763_task)。
+1764. DAILY_2026-12-13增量1755-1759校验。交付 research/helper/1764_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 17:03 增量1755-1759校验5/5(checks21 fails0),新增过线宣称0,DAILY未并入记缺口,非22:00终版(1764_task)。
+
+### GV节（自续写 2026-12-13 17:03，1760 gap盖不住resid/1761第二紧off60占67%/1762恰2条件/1763非直接22格，续写1765–1769；不扫阈值、不挑月份）
+1765. N2 resid逐种子构成：1760负8笔resid逐种子/两格本金构成，只描述。交付 research/helper/1765_task/（report.md+run.py+output.txt，按P2固定表）
+1766. s2分组余量构成：1761 off60组与amt组s2逐日余量构成，只描述。交付 research/helper/1766_task/（report.md+run.py+output.txt，按P2固定表）
+1767. 恰2条件三组构成：1762 BC/AB/AC三组逐日/成员构成，只描述。交付 research/helper/1767_task/（report.md+run.py+output.txt，按P2固定表）
+1768. 非直接22格逐格构成：1763 N01–N22逐共同点/逐九项构成，只记录待12-14前冻结。交付 research/helper/1768_task/（report.md+run.py+output.txt，按P2固定表）
+1769. DAILY_2026-12-13增量1760-1764校验。交付 research/helper/1769_task/（report.md+run.py+output.txt，按P2固定表）
