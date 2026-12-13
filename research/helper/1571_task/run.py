@@ -1,0 +1,287 @@
+#!/usr/bin/env python3
+"""HELPER_TODO 1571: false-open/false-closed symmetry diagnosis (extends 1566 verbatim core).
+Definitions exactly as 1561: final gate = entry-day t main-board EW level
+lvl[t] > MA20[t] (entry-day close, unknowable before close); provisional
+gate = lvl[t-1] > MA20[t-1] (prior close, knowable before t open).
+Mismatch 76/665 = 11.43%, false-open 38 / false-closed 38 (1566).
+Diagnosis ONLY, gate NOT changed, no parameter search: (1) period and
+gate-distance composition of the 38/38 (year/half/quarter/month,
+alternation/spell lengths, |prov_dist| and |final_dist| fixed
+descriptive bins 0-0.5/0.5-1/>1% -- bins only describe, never select);
+(2) yearly decomposition of the provisional-gate shadow cost via two
+extra diagnostic counterfactual gates (concord-only = prov&final,
+union = prov|final) so BASE-CONCORD isolates false-closed inclusion,
+PROV-CONCORD false-open inclusion, UNION-BASE / UNION-PROV the same
+additions given the other, interaction = UNION-BASE-PROV+CONCORD.
+8-slot portfolio identical to 1556 BASE (item62 D+gate lag1), same
+seeds 0..29, costs 0.25/0.5/1%. Entry-candidate eligibility still uses entry-day close
+info as in 1556, so only gate timing is isolated (paper execution gap
+beyond gate timing is NOT measured here).
+Data: local 3y daily 2023-12-12..2026-12-11 unadjusted; isST missing
+2026-12-09..11 -> entry ineligible those days (as 1534/1551/1556/1561).
+Base rule from ~15,000 prior parameter sets (item62/1525)."""
+import os, datetime
+import numpy as np, pandas as pd
+
+F = os.path.expanduser("~/workspace/data-3y/ashare_mainboard_daily_20231212_20261211.csv.gz")
+df = pd.read_csv(F, usecols=["date","symbol","open","high","low","close","volume","isST","turnover"])
+days = sorted(df.date.unique()); syms = sorted(df.symbol.unique())
+T, N = len(days), len(syms)
+di = {d:i for i,d in enumerate(days)}; si = {s:i for i,s in enumerate(syms)}
+def mat(col):
+    m = np.full((T,N), np.nan)
+    m[df.date.map(di).values, df.symbol.map(si).values] = df[col].values
+    return m
+H,L,C,V,TURN,ISST = mat("high"),mat("low"),mat("close"),mat("volume"),mat("turnover"),mat("isST")
+print(f"PANEL T={T} N={N} days {days[0]}..{days[-1]} rows={len(df)}")
+main = np.array([s[2:5] in ("600","601","603","605","000","001","002","003") for s in syms])
+traded = np.isfinite(C) & (np.nan_to_num(V) > 0)
+Cf = C.copy()
+for t in range(1,T): Cf[t] = np.where(np.isfinite(Cf[t]), Cf[t], Cf[t-1])
+R = np.zeros_like(C); R[1:] = Cf[1:]/Cf[:-1]-1; R[~np.isfinite(R)] = 0; R[0] = 0
+bad = np.abs(R) > 0.25; Rc = np.where(bad, 0.0, R)
+Hf = np.where(np.isfinite(H), H, Cf); Lf = np.where(np.isfinite(L), L, Cf)
+luS = traded & (R >= 0.095) & (Cf >= Hf*0.999)
+dnS = traded & (R <= -0.095) & (Cf <= Lf*1.001)
+def rsum(x,w):
+    cs = np.cumsum(x,0,dtype=float); out = cs.copy(); out[w:] = cs[w:]-cs[:-w]; return out
+bad60 = rsum(bad,61)
+AMT = np.where(traded, Cf*np.nan_to_num(V), 0.0); amt20 = rsum(AMT,20)/20
+turn_ok = np.isfinite(TURN)
+turn20 = rsum(np.where(turn_ok,TURN,0.0),20)/np.maximum(rsum(turn_ok,20),1)
+turn20[rsum(turn_ok,20) < 15] = np.nan
+r20 = np.full_like(C,np.nan); r20[20:] = Cf[20:]/Cf[:-20]-1
+from numpy.lib.stride_tricks import sliding_window_view as sw
+hi60 = np.full_like(C,np.nan); hi60[59:] = np.nanmax(sw(Hf,60,axis=0),axis=2)
+off60 = Cf/hi60-1; nhist = np.cumsum(traded,0)
+elig = main & traded & (nhist>=60) & (Cf>=3) & (ISST==0) & (bad60==0) \
+       & np.isfinite(r20) & np.isfinite(off60) & (amt20>0) & np.isfinite(turn20)
+def pct(x):
+    P = np.full_like(x,np.nan)
+    for t in range(T):
+        idx = np.where(elig[t])[0]
+        if len(idx) < 300: continue
+        o = np.argsort(np.argsort(x[t,idx])); P[t,idx] = (o+0.5)/len(idx)
+    return P
+r20p, amtp, offp = pct(r20), pct(amt20), pct(off60)
+base_mask = elig & (r20p>0.6) & (amtp<=0.2) & (offp<=0.2)
+P = np.cumprod(1+Rc,axis=0)
+m = main & traded & ~bad & (np.arange(T)[:,None]>0) & (ISST==0)
+mret = np.array([Rc[t,m[t]].mean() if m[t].any() else 0.0 for t in range(T)])
+lvl = np.cumprod(1+mret); ma = pd.Series(lvl).rolling(20).mean().values
+above = lvl>ma                                   # final gate (entry-day close)
+prov = np.zeros(T,bool); prov[1:] = lvl[:-1] > ma[:-1]  # provisional (prior close)
+COSTS = np.array([0.0025,0.005,0.01]); Hd = 10; S, E = 61, T-1
+yr = np.array([int(d[:4]) for d in days])
+entry_cand = [np.where(base_mask[t-1] & traded[t] & ~luS[t] & elig[t])[0] if S<=t<E else np.array([],int)
+              for t in range(T)]
+print(f"ENTRY window {days[S]}..{days[E-1]} final_gate_open={int(above[S:E].sum())}/{E-S} prov_gate_open={int(prov[S:E].sum())}/{E-S}")
+print(f"FUNNEL elig/day median={np.median(elig[S-1:E].sum(1)):.0f} cand_stockdays_signal={int(base_mask[S-1:E-1].sum())} "
+      f"cand/day med={np.median(base_mask[S-1:E-1].sum(1)):.1f} zero_signal_days={int((base_mask[S-1:E-1].sum(1)==0).sum())}/{E-S}")
+
+def cls(t):
+    if prov[t] and above[t]: return "concord_open"
+    if prov[t] and not above[t]: return "false_open"
+    if not prov[t] and above[t]: return "false_closed"
+    return "concord_closed"
+CLASSES = ["concord_open","false_open","false_closed","concord_closed"]
+tt_all = list(range(S,E))
+for y in (2024,2025,2026,0):
+    tt = [t for t in tt_all if y==0 or yr[t]==y]
+    dis = [t for t in tt if prov[t]!=above[t]]
+    print(f"MISMATCH {y or 'ALL'}: disagree={len(dis)}/{len(tt)} ({len(dis)/len(tt):.4f}) " +
+          " ".join(f"{c}={sum(1 for t in tt if cls(t)==c)}" for c in CLASSES))
+print("RECON expect ALL disagree=76/665 (0.1143), by year 29/195 23/243 24/227 (1561)")
+
+def tstat(x):
+    x=np.asarray(x,float)
+    return float(x.mean()/(x.std(ddof=1)/np.sqrt(len(x)))) if len(x)>2 and x.std(ddof=1)>0 else float('nan')
+
+# ---- event layer: all entry candidates by gate class, 10d fwd ----
+def event_stats(tt,label):
+    ev, wk, ew10 = [], {}, []
+    for t in tt:
+        iso = datetime.date.fromisoformat(days[t]).isocalendar(); k=(iso[0],iso[1])
+        if len(entry_cand[t]): ew10.append(lvl[min(t+Hd,E)]/lvl[t]-1)
+        for i in entry_cand[t]:
+            x = min(t+Hd,E)
+            while x<E and not (traded[x,i] and not dnS[x,i]): x += 1
+            r = P[x,i]/P[t,i]-1; ev.append(r); wk.setdefault(k,[]).append(r-0.005)
+    ev=np.array(ev); wkm=np.array([np.mean(v) for v in wk.values()]) if wk else np.array([])
+    cand=np.array([len(entry_cand[t]) for t in tt])
+    if len(ev):
+        print(f"EVENT {label}: days={len(tt)} cand_stockdays={int(cand.sum())} cand/day_mean={cand.mean():.2f} zero_cand_days={int((cand==0).sum())} "
+              f"n={len(ev)} gross_mean={ev.mean():+.4f} med={np.median(ev):+.4f} win={(ev>0).mean():.4f} "
+              f"net_mean 0.25/0.5/1%={ev.mean()-0.0025:+.4f}/{ev.mean()-0.005:+.4f}/{ev.mean()-0.01:+.4f} "
+              f"p10={np.quantile(ev,.1):+.4f} p90={np.quantile(ev,.9):+.4f} | week_cluster_net05 weeks={len(wkm)} wkmean={wkm.mean():+.4f} wk_sd={wkm.std(ddof=1):.4f} t={tstat(wkm):.3f} "
+              f"| EW10d_on_cand_days n_days={len(ew10)} mean={np.mean(ew10):+.4f} med={np.median(ew10):+.4f}")
+    else:
+        print(f"EVENT {label}: days={len(tt)} cand_stockdays=0")
+    return ev
+for y in (0,2024,2025,2026):
+    for c in CLASSES:
+        event_stats([t for t in tt_all if cls(t)==c and (y==0 or yr[t]==y)], f"{y or 'ALL'} {c}")
+# mismatch context: distance to MA (final & provisional), entry-day EW return
+for c in CLASSES:
+    tt=np.array([t for t in tt_all if cls(t)==c])
+    fd=lvl[tt]/ma[tt]-1; pd_=lvl[tt-1]/ma[tt-1]-1
+    print(f"CONTEXT {c}: days={len(tt)} final_dist med={np.median(fd):+.4f} |final_dist|_med={np.median(np.abs(fd)):.4f} "
+          f"prov_dist med={np.median(pd_):+.4f} |prov_dist|_med={np.median(np.abs(pd_)):.4f} "
+          f"entryday_EWret mean={mret[tt].mean():+.4f} med={np.median(mret[tt]):+.4f}")
+# monthly mismatch counts
+bym={}
+for t in tt_all:
+    if prov[t]!=above[t]: bym.setdefault(days[t][:7],[]).append(cls(t))
+print("MISMATCH monthly: " + " ".join(f"{k}:FO{v.count('false_open')}/FC{v.count('false_closed')}" for k,v in sorted(bym.items())))
+
+# ---- portfolio shadow: BASE(final gate) vs PROV(provisional gate) ----
+def run(gate, nsim=30):
+    nc=len(COSTS); curves=np.zeros((nsim,E-S+1,nc)); occ=np.zeros((nsim,E-S+1)); trades=[]
+    for k in range(nsim):
+        rng=np.random.default_rng(k)
+        cap=np.full((8,nc),1.0/8); hold=[-1]*8; ent=[0]*8; exd=[0]*8
+        for t in range(S,E+1):
+            for j in range(8):
+                i=hold[j]
+                if i>=0 and t>=exd[j] and ((traded[t,i] and not dnS[t,i]) or t==E):
+                    r=P[t,i]/P[ent[j],i]-1; cap[j]*=(1+r-COSTS)
+                    trades.append((k,ent[j],t,r,cls(ent[j]))); hold[j]=-1
+            if t<E and gate[t] and len(entry_cand[t]):
+                free=[j for j in range(8) if hold[j]<0]
+                if free:
+                    held={h for h in hold if h>=0}
+                    cl=[i for i in entry_cand[t] if i not in held]
+                    pick=list(rng.choice(cl,len(free),replace=False)) if len(cl)>len(free) else cl
+                    for j,i in zip(free,pick):
+                        hold[j]=int(i); ent[j]=t; exd[j]=t+Hd
+            occ[k,t-S]=sum(1 for h in hold if h>=0)/8
+            eq=cap.sum(0).copy()
+            for j in range(8):
+                if hold[j]>=0: eq+=cap[j]*(P[t,hold[j]]/P[ent[j],hold[j]]-1)
+            curves[k,t-S]=eq
+    return curves,occ,pd.DataFrame(trades,columns=["seed","ent","ext","r","cls"])
+res={}
+for name,gate in [("BASE_final",above),("PROV",prov),("CONCORD_ONLY",above&prov),("UNION",above|prov)]:
+    curves,occ,tr=run(gate); tr["ent_yr"]=yr[tr.ent.values]; tr["hold_d"]=tr.ext-tr.ent
+    res[name]=dict(curves=curves,occ=occ,tr=tr)
+def idx_le(d): return max(i for i,x in enumerate(days) if x<=d)
+bounds={"2024":(S-1,idx_le("2024-12-31")),"2025":(idx_le("2024-12-31"),idx_le("2025-12-31")),
+        "2026":(idx_le("2025-12-31"),E),"2024-2025":(S-1,idx_le("2025-12-31")),"FULL":(S-1,E)}
+def seg_ratio(curves,ci,a,b):
+    base=np.ones(curves.shape[0]) if a<S else curves[:,a-S,ci]
+    return curves[:,b-S,ci]/base
+for name in res:
+    curves=res[name]["curves"]
+    for bname,(a,b) in bounds.items():
+        seg=[float(np.median(seg_ratio(curves,ci,a,b))) for ci in range(3)]
+        print(f"SEG {name} {bname} days={b-a} 0.25/0.5/1%={seg[0]:.4f}/{seg[1]:.4f}/{seg[2]:.4f} "
+              f"p10/p90_05={np.percentile(seg_ratio(curves,1,a,b),10):.4f}/{np.percentile(seg_ratio(curves,1,a,b),90):.4f} EW={lvl[b]/lvl[a]:.4f}")
+    mdd=[(curves[k,:,1]/np.maximum.accumulate(curves[k,:,1])-1).min() for k in range(30)]
+    print(f"FIN {name} med05={np.median(seg_ratio(curves,1,*bounds['FULL'])):.4f} "
+          f"p10_05={np.percentile(seg_ratio(curves,1,*bounds['FULL']),10):.4f} p90_05={np.percentile(seg_ratio(curves,1,*bounds['FULL']),90):.4f} "
+          f"MDD05_seedmed={np.median(mdd):.4f} occ_mean={res[name]['occ'].mean():.4f}")
+print("REPLICATION BASE_final FULL 0.25/0.5/1% expect 2.4993/2.2559/1.8370 (1556)")
+for bname,(a,b) in bounds.items():
+    for ci,c in enumerate(COSTS):
+        d=seg_ratio(res["PROV"]["curves"],ci,a,b)-seg_ratio(res["BASE_final"]["curves"],ci,a,b)
+        ratio=seg_ratio(res["PROV"]["curves"],ci,a,b)/seg_ratio(res["BASE_final"]["curves"],ci,a,b)
+        print(f"SHADOW_DIFF {bname} cost={c}: prov-base seg med={np.median(d):+.4f} p10={np.percentile(d,10):+.4f} p90={np.percentile(d,90):+.4f} "
+              f"ratio_med={np.median(ratio):.4f} seeds_prov_better={int((d>0).sum())}/30")
+# weekly t
+wk_key=[(lambda iso:(iso[0],iso[1]))(datetime.date.fromisoformat(days[t]).isocalendar()) for t in range(S,E+1)]
+wk_ends=[i for i in range(len(wk_key)) if i==len(wk_key)-1 or wk_key[i+1]!=wk_key[i]]
+wk_t_idx=[S+i for i in wk_ends]
+def weekly_log(curve): return np.diff(np.log(curve[wk_ends]))
+ew_wk=np.diff(np.log(lvl[wk_t_idx])); wk_yr=np.array([yr[t] for t in wk_t_idx[1:]])
+for label,mask in [("FULL",np.ones(len(wk_yr),bool)),("2026",wk_yr==2026)]:
+    for name in ("BASE_final","PROV"):
+        ts=[tstat(weekly_log(res[name]["curves"][k,:,1])[mask]-ew_wk[mask]) for k in range(30)]
+        print(f"WEEKLY_T {label} {name} vsEW @0.5%: weeks={int(mask.sum())} t_seedmed={np.median(ts):.3f}")
+    dts=[tstat(weekly_log(res["PROV"]["curves"][k,:,1])[mask]-weekly_log(res["BASE_final"]["curves"][k,:,1])[mask]) for k in range(30)]
+    dwk=[float((weekly_log(res["PROV"]["curves"][k,:,1])[mask]-weekly_log(res["BASE_final"]["curves"][k,:,1])[mask]).mean()) for k in range(30)]
+    print(f"WEEKLY_T {label} PROV-BASE_final paired @0.5%: weeks={int(mask.sum())} t_seedmed={np.median(dts):.3f} mean_wk_logdiff_med={np.median(dwk):+.5f}")
+# trades by entry class (shadow composition at slot level)
+for name in res:
+    tr=res[name]["tr"]
+    for c in CLASSES:
+        s2=tr[tr.cls==c]
+        if len(s2):
+            ps=s2.groupby("seed").size().reindex(range(30),fill_value=0)
+            print(f"TRADES {name} {c}: n/seed_med={np.median(ps):.0f} pooled={len(s2)} gross mean={s2.r.mean():+.4f} med={s2.r.median():+.4f} "
+                  f"win_gross={(s2.r>0).mean():.4f} net05mean={s2.r.mean()-0.005:+.4f} hold_d_mean={s2.hold_d.mean():.2f}")
+    for y in (2024,2025,2026):
+        s2=tr[tr.ent_yr==y]; ps=s2.groupby("seed").size().reindex(range(30),fill_value=0)
+        mm=s2[s2.cls.isin(["false_open","false_closed"])]
+        print(f"TRADES_YR {name} {y}: n/seed_med={np.median(ps):.0f} mismatch_entry_pooled={len(mm)}")
+
+# ---- 1571 symmetry: period / gate-distance composition + yearly shadow decomposition ----
+print("SYM_NOTE mismatch <=> final gate flipped vs prior day (prov=above[t-1]); FO=flip-down, FC=flip-up must alternate, counts differ <=1 mechanically")
+mm=[t for t in tt_all if prov[t]!=above[t]]
+print(f"SYM_SEQ first={days[mm[0]]}:{cls(mm[0])} last={days[mm[-1]]}:{cls(mm[-1])} alternations={sum(1 for a,b in zip(mm,mm[1:]) if cls(a)!=cls(b))}/{len(mm)-1} start_above={bool(above[S-1])} end_above={bool(above[E-1])}")
+for c in ("false_open","false_closed"):
+    tt=[t for t in mm if cls(t)==c]
+    gaps=[b-a for a,b in zip(mm,mm[1:]) if cls(a)==c]  # spell length until next flip
+    print(f"SYM_SPELL {c}: n={len(tt)} spell_to_next_flip_d mean={np.mean(gaps):.2f} med={np.median(gaps):.1f} p10={np.percentile(gaps,10):.1f} p90={np.percentile(gaps,90):.1f} max={max(gaps)} consec_next_day={sum(1 for g in gaps if g==1)}")
+    print(f"SYM_WEEKDAY {c}: " + " ".join(f"{d}={sum(1 for t in tt if datetime.date.fromisoformat(days[t]).weekday()==i)}" for i,d in enumerate(["Mon","Tue","Wed","Thu","Fri"])))
+for lab,key in [("half",lambda t:f"{yr[t]}H{1 if int(days[t][5:7])<=6 else 2}"),("quarter",lambda t:f"{yr[t]}Q{(int(days[t][5:7])-1)//3+1}")]:
+    ks=sorted({key(t) for t in tt_all})
+    print(f"SYM_PERIOD {lab}: " + " ".join(f"{k}:FO{sum(1 for t in mm if key(t)==k and cls(t)=='false_open')}/FC{sum(1 for t in mm if key(t)==k and cls(t)=='false_closed')}/{sum(1 for t in tt_all if key(t)==k)}d" for k in ks))
+# day-level event means (equal day weight) vs candidate-weighted, by class and year
+def day_means(tt):
+    out=[]
+    for t in tt:
+        if len(entry_cand[t]):
+            rs=[]
+            for i in entry_cand[t]:
+                x=min(t+Hd,E)
+                while x<E and not (traded[x,i] and not dnS[x,i]): x+=1
+                rs.append(P[x,i]/P[t,i]-1)
+            out.append((t,float(np.mean(rs)),len(rs)))
+    return out
+for y in (0,2024,2025,2026):
+    dm={c:day_means([t for t in tt_all if cls(t)==c and (y==0 or yr[t]==y)]) for c in ("false_open","false_closed")}
+    a=np.array([v for _,v,_ in dm["false_open"]]); b=np.array([v for _,v,_ in dm["false_closed"]])
+    if len(a)>2 and len(b)>2:
+        se=np.sqrt(a.var(ddof=1)/len(a)+b.var(ddof=1)/len(b))
+        print(f"SYM_DAYLEVEL {y or 'ALL'}: FO days_with_cand={len(a)} daymean_gross={a.mean():+.4f} med={np.median(a):+.4f} cand={sum(n for _,_,n in dm['false_open'])} | FC days_with_cand={len(b)} daymean_gross={b.mean():+.4f} med={np.median(b):+.4f} cand={sum(n for _,_,n in dm['false_closed'])} | diff_FO-FC={a.mean()-b.mean():+.4f} welch_t={(a.mean()-b.mean())/se:+.3f}")
+# gate-distance composition: fixed descriptive bins on |prov_dist| and |final_dist|
+def dist_bin(x): return "0-0.5%" if x<=0.005 else ("0.5-1%" if x<=0.01 else ">1%")
+for which in ("prov","final"):
+    for c in ("false_open","false_closed"):
+        tt=[t for t in mm if cls(t)==c]
+        dv=np.array([abs(lvl[t-1]/ma[t-1]-1) if which=="prov" else abs(lvl[t]/ma[t]-1) for t in tt])
+        print(f"SYM_DIST {which} {c}: |dist| mean={dv.mean():.4f} med={np.median(dv):.4f} p10={np.percentile(dv,10):.4f} p90={np.percentile(dv,90):.4f} max={dv.max():.4f} bins=" +
+              " ".join(f"{b}:{int(sum(1 for x in dv if dist_bin(x)==b))}" for b in ("0-0.5%","0.5-1%",">1%")))
+for which in ("prov","final"):
+    for b in ("0-0.5%","0.5-1%",">1%"):
+        for c in ("false_open","false_closed"):
+            tt=[t for t in mm if cls(t)==c and dist_bin(abs(lvl[t-1]/ma[t-1]-1) if which=="prov" else abs(lvl[t]/ma[t]-1))==b]
+            dm=day_means(tt); cand=sum(n for _,_,n in dm)
+            cw=np.average([v for _,v,_ in dm],weights=[n for _,_,n in dm]) if dm else float('nan')
+            print(f"SYM_DIST_EVENT {which}_bin={b} {c}: days={len(tt)} cand={cand} cand/day={(cand/len(tt) if tt else 0):.2f} gross_candwtd={cw:+.4f} net05={cw-0.005:+.4f}")
+# entry-day EW move magnitude bins (descriptive)
+for b,lo,hi in [("<1%",0,0.01),("1-2%",0.01,0.02),(">2%",0.02,9)]:
+    for c in ("false_open","false_closed"):
+        tt=[t for t in mm if cls(t)==c and lo<=abs(mret[t])<hi]; dm=day_means(tt); cand=sum(n for _,_,n in dm)
+        cw=np.average([v for _,v,_ in dm],weights=[n for _,_,n in dm]) if dm else float('nan')
+        print(f"SYM_EWMOVE bin={b} {c}: days={len(tt)} cand={cand} gross_candwtd={cw:+.4f} net05={cw-0.005:+.4f} entryEW_mean={(np.mean([mret[t] for t in tt]) if tt else float('nan')):+.4f}")
+# yearly shadow decomposition via counterfactual gates (paired seeds, 0.5% + ratio all costs)
+for bname,(a,bb) in bounds.items():
+    if bname=="2024-2025": continue
+    g={n:seg_ratio(res[n]["curves"],1,a,bb) for n in res}
+    parts={"FC_incl_BASE-CONCORD":g["BASE_final"]-g["CONCORD_ONLY"],"FO_incl_PROV-CONCORD":g["PROV"]-g["CONCORD_ONLY"],
+           "FO_given_FC_UNION-BASE":g["UNION"]-g["BASE_final"],"FC_given_FO_UNION-PROV":g["UNION"]-g["PROV"],
+           "interaction":g["UNION"]-g["BASE_final"]-g["PROV"]+g["CONCORD_ONLY"],"shadow_PROV-BASE":g["PROV"]-g["BASE_final"]}
+    print(f"SYM_DECOMP {bname} @0.5% segmed BASE={np.median(g['BASE_final']):.4f} PROV={np.median(g['PROV']):.4f} CONCORD={np.median(g['CONCORD_ONLY']):.4f} UNION={np.median(g['UNION']):.4f} | " +
+          " ".join(f"{k}_med={np.median(v):+.4f}(pos{int((v>0).sum())}/30)" for k,v in parts.items()) +
+          f" | logratio_PROV/BASE_med={np.median(np.log(g['PROV']/g['BASE_final'])):+.4f}")
+for name in ("BASE_final","PROV","CONCORD_ONLY","UNION"):
+    tr=res[name]["tr"]
+    for y in (2024,2025,2026):
+        for c in CLASSES:
+            s2=tr[(tr.ent_yr==y)&(tr.cls==c)]
+            if len(s2):
+                ps=s2.groupby("seed").size().reindex(range(30),fill_value=0)
+                print(f"TRADES_YR_CLASS {name} {y} {c}: n/seed_med={np.median(ps):.0f} pooled={len(s2)} gross_mean={s2.r.mean():+.4f} net05={s2.r.mean()-0.005:+.4f} win={(s2.r>0).mean():.4f}")
+print("TRIALS configs=4 diagnostic (BASE+PROV+CONCORD_ONLY+UNION counterfactual gates, no new params searched, bins descriptive only) "
+      "x 3 costs x 30 seeds; base rule from ~15,000 prior sets (item62/1525); gate NOT changed; diagnosis only")
