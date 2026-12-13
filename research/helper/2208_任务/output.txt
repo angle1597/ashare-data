@@ -1,0 +1,26 @@
+=== 09:00首窗一页动作表(2198卡+2203回填+2202清单) 只判据不下单 ===
+[步1 09:00前置清单2202]
+CHECK 生成器sha与09:01基线逐字相等 judgeable=True fail_closed=拉不到=DEGRADED_UNKNOWN,不落GO
+CHECK 三锚310/314/315行GREEN judgeable=True fail_closed=AMBER重定位/REVIEW禁落码/RED规格失效
+CHECK UNVERIFIED计数=4 judgeable=True fail_closed=不等禁落码待复核
+CHECK 三前置明示位P1/P2/P3(classification/main_counted/reconciliation) judgeable=False fail_closed=FAIL_CLOSED:首窗不可判,filled_verified=None(不填0),落NO_GO_REFUSE_DENOM
+[步2 执行卡2198]
+CARD 停汇总=暂停待回退≠终态停记;二次FAIL才NO_GO_REFUSE_DENOM adopted_verified=True downgrade=-
+CARD 值域层:归一化/折叠/嵌入拒入分母,id逐字命中 adopted_verified=False downgrade=FAIL_CLOSED:未采纳降级,污染情形停记处置,不得宣称生产生效
+CARD 排序R1-R4:降级连带停记/同刻降级>停>不停/无时点fail-closed adopted_verified=False downgrade=FAIL_CLOSED:未采纳降级,同刻情形停记处置
+CARD 明示0:0入判停分母,fv=0不落GO_PAPER_MAIN adopted_verified=True downgrade=-
+[步3 五情形动作+回填2203] 回填列=时刻/宣告/终态/分母(issued/attempts/filled_verified)/与干跑一致(Y/N) 不一致=STOP_SUMMARY_REVIEW(停汇总暂停待回退,不入S9)
+SCENARIO A全顺 dry=GO_PAPER_MAIN merged_if_precond_missing=NO_GO_REFUSE_DENOM(2202前置不可判fail-closed覆盖) merged_if_precond_ok=GO_PAPER_MAIN
+SCENARIO B首FAIL回退成功 dry=GO_PAPER_MAIN merged_if_precond_missing=NO_GO_REFUSE_DENOM(2202前置不可判fail-closed覆盖) merged_if_precond_ok=GO_PAPER_MAIN
+SCENARIO C二次FAIL dry=NO_GO_REFUSE_DENOM merged_if_precond_missing=NO_GO_REFUSE_DENOM merged_if_precond_ok=NO_GO_REFUSE_DENOM
+SCENARIO D污染 dry=GO_RECORD_ONLY merged_if_precond_missing=NO_GO_REFUSE_DENOM(2202前置不可判fail-closed覆盖) merged_if_precond_ok=GO_RECORD_ONLY
+SCENARIO E同刻 dry=NO_GO_REFUSE_DENOM merged_if_precond_missing=NO_GO_REFUSE_DENOM merged_if_precond_ok=NO_GO_REFUSE_DENOM
+CHECK checklist_4_items=PASS
+CHECK not_judgeable_all_fail_closed=PASS
+CHECK unadopted_all_downgrade_fail_closed=PASS
+CHECK missing_precond_blocks_all_GO=PASS
+CHECK scenarios_5_unique=PASS
+CHECK fill_fields_5=PASS
+CHECK none_not_zero_for_missing=PASS
+VERDICT FIRST_WINDOW_NOT_JUDGEABLE_UNTIL_P1P2P3_SOURCE: 三前置无已核实命令前A/B不得落GO_PAPER_MAIN,正式过线0
+SUMMARY checks=7 pass=7 fail=0
