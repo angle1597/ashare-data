@@ -1,0 +1,47 @@
+TEST_JSON date=2026-12-11
+TEST_JSON test_mode=True
+TEST_JSON snapshot_time=13:29:15
+TEST_JSON rows_main_board=3191
+TEST_JSON rows_before_filter=3194
+TEST_JSON gap_pct_median=-1.2975
+TEST_JSON gap_pct_mean=-1.3675
+TEST_JSON n_gap_gt_5pct=18
+TEST_JSON n_gap_lt_minus_5pct=41
+TEST_JSON n_open_eq_limit_up=5
+TEST_JSON n_open_eq_limit_down=5
+CHECK exists[prereg_1665_report] PASS /home/hatch/workspace/1665_task/report.md
+CHECK exists[helper02_collect] PASS /home/hatch/workspace/helper-02-auction/collect_auction_0930.py
+CHECK exists[helper02_workflow_copy] PASS /home/hatch/workspace/helper-02-auction/auction-0930.yml
+CHECK exists[helper02_test_json] PASS /home/hatch/workspace/helper-02-auction/results/auction_2026-12-11_test.json
+CHECK exists[tdx_auction] PASS /home/hatch/workspace/ashare-data/crawl/auction.py
+CHECK exists[tdx_workflow] PASS /home/hatch/workspace/ashare-data/.github/workflows/crawl-auction.yml
+CHECK exists[hf_backfill] PASS /home/hatch/workspace/ashare-data/crawl/hf_backfill.py
+CHECK py_parse[helper02_collect] PASS
+CHECK py_parse[tdx_auction] PASS
+CHECK py_parse[hf_backfill] PASS
+CHECK 1665_kill_line PASS 中位>0.15%候选降级
+CHECK 1665_w4_separate_stratum PASS W4腿同字段单独分层记录、不并入主判中位
+CHECK 1665_min_legs_30 PASS 有效腿满 30 腿
+CHECK 1665_buy_sell_10 PASS 买腿≥10
+CHECK 1665_missing_gt30 PASS >30%
+CHECK 1665_403_429 PASS 403/429
+CHECK 1665_buy_formula PASS slippage_pct = (first_min_price - auction_price) / auction_price * 100
+CHECK 1665_sell_formula PASS slippage_pct = (auction_price - first_min_price) / auction_price * 100
+CHECK helper02_sina_spot PASS stock_zh_a_spot_sina
+CHECK helper02_open_preclose PASS open=df["今开"]
+CHECK helper02_no_turnover_note PASS turnover proxy is NOT available
+CHECK helper02_workflow_cron_0930 PASS cron: "30 1 * * 1-5"
+CHECK tdx_opening_match PASS opening_match_history
+CHECK tdx_auc_price PASS auc_price=t.price
+CHECK tdx_workflow_cron_1630bj PASS cron: "30 8 * * 1-5"
+CHECK hf_0930_bar_only PASS hm == "09:30"
+CHECK hf_end_2026_08 PASS 2026-08-06/07
+CHECK gap_installed_0930_workflow_absent PASS /home/hatch/workspace/ashare-data/.github/workflows/auction-0930.yml
+CHECK gap_no_first_min_extractor_in_collect_scripts PASS
+CHECK gap_no_slippage_leg_recorder_in_collect_scripts PASS
+CHECK gap_helper02_no_403_handling_token PASS
+CHECK test_json_is_test_mode PASS
+CHECK test_json_rows_3191 PASS
+SUMMARY checks=33 pass=33 fail=0
+READINESS auction_price_routes=code_present(helper02_sina+tdx_postclose) live_0925_workflow_installed=NO first_min_extractor=NO w4_leg_recorder=NO w4_own_kill_line_in_1665=NO
+VERDICT not_ready_for_complete_W4_slippage_record sample=0 no_verdict no_pass_claim
