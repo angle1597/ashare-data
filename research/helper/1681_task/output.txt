@@ -1,0 +1,29 @@
+1678错位字段=4 修复后映射错位=0 映射完全消除=1(close_price) 残余明标=3(signal_price,first_min_price,slippage_pct)
+signal_price: 旧[1668 prev_close服务W4限价，62入场为t收盘；官方preclose本地无字段] -> 时点[盘前（信号日收盘后可填）] 残余[残余：官方preclose本地无字段（1663/1668），除权日prev_cl...]
+first_min_price: 旧[1668归09:32时点、1672/1665定义09:31，标签差1分钟] -> 时点[09:31（09:32汇总截止）] 残余[残余：首分钟无数据无抽取脚本（1663），12-14可得性未核实；无源记miss...]
+close_price: 旧[单字段兼当日入场(62 t收盘)与次日离场(W4 exit_close)] -> 时点[收盘后（leg_date当日）] 残余[无映射残余（逐腿拆行后角色唯一）；前复权入场价与原始close_price差异沿...]
+slippage_pct: 旧[1668 print_slippage_pct近似，定义不同；晨间代理vs62收盘入场] -> 时点[09:31后可算（竞价+首分钟齐）] 残余[残余（不可由改名消除）：62回测假设t收盘成交、收盘真实滑点/冲击未实测未核实（...]
+PASS 错位字段恰为1678四项
+PASS signal_price有冻结定义
+PASS signal_price有1668同步改法
+PASS signal_price时点标签明确
+PASS signal_price残余明标
+PASS first_min_price有冻结定义
+PASS first_min_price有1668同步改法
+PASS first_min_price时点标签明确
+PASS first_min_price残余明标
+PASS close_price有冻结定义
+PASS close_price有1668同步改法
+PASS close_price时点标签明确
+PASS close_price残余明标
+PASS slippage_pct有冻结定义
+PASS slippage_pct有1668同步改法
+PASS slippage_pct时点标签明确
+PASS slippage_pct残余明标
+PASS slippage公式沿1665不改
+PASS first_min定义沿1665不改
+PASS signal禁用t收盘冒充
+PASS close逐腿拆行禁兼填
+PASS print_slippage禁填62腿
+PASS 逐腿close角色唯一
+checks 23/23 PASS
