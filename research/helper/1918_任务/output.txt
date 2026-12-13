@@ -1,0 +1,35 @@
+===1918 ALLOCATION_NONUNIQUENESS_REPORT_TEMPLATE (design only, example=1913 numbers)===
+APPENDIX1918 claim=1913示例: 1908偏差侧经M2中间步再拆
+APPENDIX1918 endpoints=起点M1(代理自身加权偏差eff_bias) -> 终点E2(全局极值格包络) 的偏差侧部分
+APPENDIX1918 intermediate=M2段均值包络 (预设, 沿1898/1908; 非事后挑选)
+APPENDIX1918 step 段间漂移修正步(M1->M2偏差部分) L_pp=0.1075 U_pp=0.1633 symmetric_pp=0.2150 share_pct=60.84 width_pp=0.2708 asym_pp=+0.0558
+APPENDIX1918 step 弃段均值取极值步(M2->E2) L_pp=0.0692 U_pp=0.0719 symmetric_pp=0.1384 share_pct=39.16 width_pp=0.1411 asym_pp=+0.0027
+APPENDIX1918 total 合计=1908偏差侧 L_pp=0.1767 U_pp=0.2352 symmetric_pp=0.3535
+APPENDIX1918 binding_end=下端 (两步与总计均L<U; min族合流为数值巧合非结构保证)
+APPENDIX1918 convention 自有min 2min(L,U) step1_sym_pp=0.2150 step2_sym_pp=0.1384
+APPENDIX1918 convention 顺序(漂移步先) step1_sym_pp=0.2150 step2_sym_pp=0.1384
+APPENDIX1918 convention 顺序(极值步先) step1_sym_pp=0.2150 step2_sym_pp=0.1384
+APPENDIX1918 convention Shapley(两序均值) step1_sym_pp=0.2150 step2_sym_pp=0.1384
+APPENDIX1918 convention 绑定端主账(预声明主约定) step1_sym_pp=0.2150 step2_sym_pp=0.1384
+APPENDIX1918 convention 按端移动比例 prorata step1_sym_pp=0.2324 step2_sym_pp=0.1211
+APPENDIX1918 convention_range step1 0.2150..0.2324pp width_pp=0.0174
+APPENDIX1918 convention_range step2 0.1211..0.1384pp width_pp=0.0173
+APPENDIX1918 primary_convention=绑定端主账 (事前预声明; 禁止事后换约定救结论)
+APPENDIX1918 cross_pairing_residual_pp=0.0000
+APPENDIX1918 alt_intermediate=总端点改经E1段加权包络: 第一步对称0.1944 vs 经M2的0.2478, 差0.0534pp; 两路总和同为0.3862pp (含代理移动; 偏差侧单独备选中间步未计算=未核实)
+APPENDIX1918 label_purity=两步标签非纯来源: 漂移步捆绑段间漂移+代理相对段均值偏离+已弃w21/w24权重; 极值步=段内跨代理离散. 禁因果措辞(导致/源于), 只许步序措辞(经..步记为..)
+APPENDIX1918 extrapolation=偏差标定于有标签234笔(全2015年前IPO), 套用于无标签351笔(95.16%为>=2016年IPO)纯属算术外推; 行业口径未核实
+APPENDIX1918 judgment_firewall=附表只描述分配不唯一性; 不改变任何过线/不过线判定, 不扫阈值, 不挑构造, 不换分半
+CITE1918 「经M2段均值包络中间步、绑定端主账: 段间漂移修正步(M1->M2偏差部分)对称0.2150pp(60.84%)、弃段均值取极值步(M2->E2)对称0.1384pp(39.16%); 约定全距步1 0.2150..0.2324pp; 换中间步敏感性见附表; 行业口径未核实」
+CONTRAST1918 1908_layer proxy_symmetric_by_convention own_min=0.0000 sequential_proxy_first=0.0000 prorata=0.0147 shapley=0.0163 binding_lower_primary=0.0326 sequential_bias_first=0.0326 bias_range_pp=0.3535..0.3861 cross_pairing_residual_pp=0.0326 (残差非零时附表必须单列该行, 不许摊入任一来源)
+CHECK1918 example_valid ok
+CHECK1918 missing_alt_intermediate_rejected ok
+CHECK1918 open_identity_rejected ok
+CHECK1918 missing_prorata_rejected ok
+CHECK1918 anchor_bias_sym_0.3535 ok
+CHECK1918 anchor_drift_share_60.84 ok
+CHECK1918 anchor_prorata_gap_0.0174 ok
+CHECK1918 anchor_path_gap_0.0534 ok
+CHECK1918 convention_range_step1 ok
+CHECK1918 all 9/9 checks passed
+TRIALS1918 design_only=1 template_fields=13 conventions_required=5 (own-min/sequential x2/Shapley/binding-end primary/prorata); example numbers transcribed from 1913 output.txt only, no new data, no upstream code executed; new_param_search=0; does not change any pass/fail judgment, no threshold scan, no convention rescue; industry口径未核实; descriptive only, no pass claim
