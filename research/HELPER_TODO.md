@@ -2295,3 +2295,26 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1767. 恰2条件三组构成：1762 BC/AB/AC三组逐日/成员构成，只描述。交付 research/helper/1767_task/（report.md+run.py+output.txt，按P2固定表）
 1768. 非直接22格逐格构成：1763 N01–N22逐共同点/逐九项构成，只记录待12-14前冻结。交付 research/helper/1768_task/（report.md+run.py+output.txt，按P2固定表）
 1769. DAILY_2026-12-13增量1760-1764校验。交付 research/helper/1769_task/（report.md+run.py+output.txt，按P2固定表）
+
+
+## Hark 追加 W6（2026-12-13 17:10）
+1770. 冷门池 v2 近30日纸面跟踪：逐日信号、成交可行性（涨停买不进剔除）、T+1 净值，对照主板等权。交付 research/helper/1770_任务/ (report.md+run.py+output.txt，按 P2 固定表)
+1771. 冷门池规则参数邻域：价格下限 2/3/4 元、财报门槛、市值分档，终值热力表。交付 research/helper/1771_任务/ (report.md+run.py+output.txt，按 P2 固定表)
+1772. 全部已完成项汇总：按扣0.5%终值中位排名，列两段都赚且滚动样本外成立者。交付 research/helper/1772_任务/ (report.md+run.py+output.txt，按 P2 固定表)
+1773. 对排名前5项做滑点 0.1/0.3/0.5% 额外压力测试。交付 research/helper/1773_任务/ (report.md+run.py+output.txt，按 P2 固定表)
+1774. 前5项资金容量：单票成交额占比 1/3/5% 下的可投资金上限。交付 research/helper/1774_任务/ (report.md+run.py+output.txt，按 P2 固定表)
+1775. 前5项逐年+逐月收益分布与最大连续亏损月数。交付 research/helper/1775_任务/ (report.md+run.py+output.txt，按 P2 固定表)
+1776. 前5项与主板等权的相关性及剔除大盘月后的 alpha t 值。交付 research/helper/1776_任务/ (report.md+run.py+output.txt，按 P2 固定表)
+1777. 随机对照：同持仓数、同换手的随机选股 1000 次，给出分位数。交付 research/helper/1777_任务/ (report.md+run.py+output.txt，按 P2 固定表)
+1778. 信号延迟 1/2/3 日敏感性（T+1 之外再延迟）。交付 research/helper/1778_任务/ (report.md+run.py+output.txt，按 P2 固定表)
+1779. 涨停封死/一字板买不进的比例统计，按年份和板块。交付 research/helper/1779_任务/ (report.md+run.py+output.txt，按 P2 固定表)
+1780. 退市前 60 日样本占比及对终值的影响（含退市 vs 剔退市）。交付 research/helper/1780_任务/ (report.md+run.py+output.txt，按 P2 固定表)
+1781. ST 摘帽/戴帽边界日处理核对，抽 20 只人工对账。交付 research/helper/1781_任务/ (report.md+run.py+output.txt，按 P2 固定表)
+1782. 数据质量巡检：停牌复牌价格跳变、除权复权错位清单。交付 research/helper/1782_任务/ (report.md+run.py+output.txt，按 P2 固定表)
+1783. 每日 09:32 信号流程核对：近 10 个交易日信号 vs 回测复现是否一致。交付 research/helper/1783_任务/ (report.md+run.py+output.txt，按 P2 固定表)
+1784. K1/K2 考题用最新数据复跑，确认答案仍在 0.22% 与 1.41–1.44 倍内。交付 research/helper/1784_任务/ (report.md+run.py+output.txt，按 P2 固定表)
+1785. 00_index.md 更新：按主题列出 1700 项以上结论，标注已证伪方向。交付 research/helper/1785_任务/ (report.md+run.py+output.txt，按 P2 固定表)
+1786. 证伪清单：哪些方向扣0.5%后终值<1.2 倍，一页汇总。交付 research/helper/1786_任务/ (report.md+run.py+output.txt，按 P2 固定表)
+1787. 样本外冻结测试：用 2025-01 前参数，2025-01～2026-11 不改参数跑一遍。交付 research/helper/1787_任务/ (report.md+run.py+output.txt，按 P2 固定表)
+1788. 熊市段（2022、2024Q1）单独表现与回撤对比。交付 research/helper/1788_任务/ (report.md+run.py+output.txt，按 P2 固定表)
+1789. 把 1750–1769 的组合类微项合并成 1 份结论，说明对主线决策有无改变。交付 research/helper/1789_任务/ (report.md+run.py+output.txt，按 P2 固定表)
