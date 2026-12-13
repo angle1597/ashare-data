@@ -1,0 +1,43 @@
+1823 记录器缺口5项补字段方案草案 (全pending,不替裁定,不报过线)
+S4 | limit_price派生+涨停封死状态 | 步=收盘后(1818映射步,草案☐) | fields=4 | pending
+  limit_price [verified] | 来源:派生公式未核实(1813 S4/1808未核实清单);公式明示前只记原始状态不复算(1813) | 判定草案:值+派生公式明示齐才算字段齐;公式未明示=未核实,不复算☐
+  limit_sealed_status [proposal] | 来源:状态源未核实(1813:超时/空/403-429停记);与停牌/正常三态区分沿1813 S5口径草案 | 判定草案:应记标的100%有状态=到源;<100%逐标的标状态未核实(1813提案☐);不通记未核实不猜测☐
+  limit_status_ts [proposal] | 来源:状态时间戳,源未核实 | 判定草案:须为当日盘中/收盘时点并注明;不得用次日状态回填当日(1813 S4)☐
+  limit_status_source [proposal] | 来源:来源名未核实,到源时记实际来源 | 判定草案:来源名+时间戳齐才算到源三件套之二(1813读法)☐
+  missing/记录:封死腿计入缺失率分母(1808收盘后/1813 S4);不新增missing码,missing_reason豁免留痕为P3默认非裁定☐
+S5 | 停牌状态 | 步=收盘后(1818映射步,草案☐) | fields=3 | pending
+  suspension_status [proposal] | 来源:状态源未核实(1813 S5:超时/空/403-429停记);封死/停牌/正常交易三态可区分(1813) | 判定草案:应记标的100%有状态=到源;<100%逐标的标未核实(1813提案☐);不通记未核实不默认正常交易☐
+  suspension_effective_date [proposal] | 来源:生效日期,源未核实(1813:状态字段+生效日期齐) | 判定草案:状态日期须=记录日(point-in-time);未来复牌信息回填当日=违规(1813 S5)☐
+  suspension_source [proposal] | 来源:来源名未核实,到源时记实际来源 | 判定草案:来源名+生效日期齐才算字段齐(1813 S5)☐
+  missing/记录:停牌腿计入缺失率分母(1808/1813 S5);不新增missing码,豁免口径☐待裁定(同S4)
+S6 | 逐日isST(point-in-time,止12-08) | 步=盘前新增步草案☐(1818:1808五步无此步) | fields=4 | pending
+  is_st [verified] | 来源:逐日isST表,现止12-08沿1790转引(1813 S6/1808 P2);更新时点未核实 | 判定草案:isST布尔+数据日期齐;按当日判定,禁以当前ST名删历史(1813 S6)☐
+  isst_data_date [proposal] | 来源:数据日期,随isST表到源记录 | 判定草案:数据日期>=信号日-1交易日(1813提案☐);止12-08表用于12-14=过期,标isST未核实不静默沿用☐
+  isst_source [proposal] | 来源:来源名未核实,到源时记实际来源 | 判定草案:100%有当日/前一交易日isST=到源;过期或缺标的=未到源(1813提案☐)☐
+  isst_stale_flag [proposal] | 来源:由isst_data_date与信号日机械派生,非外部源 | 判定草案:过期置1并标未核实;不以名称含ST替代逐日isST(1813 S6)☐
+  missing/记录:不新增missing码;isST未核实腿是否计入有效腿☐待裁定,冻结前只标未核实不判定(1813 S6)
+R1 | [反向]signal系9字段逐字段名 | 步=盘前(1818映射步,草案☐) | fields=3 | pending
+  signal_field_name(逐行枚举) [unverified] | 来源:9字段名两报告均未逐列、未核实(1818 R1);1808只称9字段、1813只提signal_price/preclose | 判定草案:枚举表行数须=9且逐行有名才算补齐;未拉取到全表前整项未核实,不编字段名☐
+  signal_ab_fill_rule(逐字段) [proposal] | 来源:A填prev_close_raw+标记/B空为组级口径(1808盘前/1813 S3),逐字段适用未核实 | 判定草案:逐字段标A填法/B填法;组级口径不得默认套到每一字段☐
+  signal_field_source(逐字段) [proposal] | 来源:逐字段来源未核实;官方preclose到源时点U3未核实(1813 S3) | 判定草案:逐字段记source+到源时刻;未到源不静默用raw冒充官方(1813 S3)☐
+  missing/记录:不新增missing码(1813 S3);A/B九项☐待裁定(1808转引1798),本草案不替裁定
+R2 | [反向]冻结勾选留痕+收盘后跑summary | 步=盘前/收盘后(1818映射步,草案☐) | fields=5 | pending
+  freeze_check_trace [proposal] | 来源:盘前冻结勾选状态留痕(1808盘前);留痕格式未核实(1818 R2) | 判定草案:勾选状态+时点+填写人齐才算留痕;未勾选即开记按missing纪律(1808)☐
+  summary_valid_legs [proposal] | 来源:收盘后summary(1808:只看门槛状态);输出字段标准未核实(1818 R2) | 判定草案:与门槛有效腿>=30对照(1813不变项);首日未满只记录不判定☐
+  summary_buy_sell_legs [proposal] | 来源:同summary,标准未核实 | 判定草案:买/卖各>=10对照(1813不变项)☐
+  summary_missing_rate [proposal] | 来源:同summary;分子口径是否含signal缺失未核实(1808判定步/1813 N1) | 判定草案:缺失率<=30%对照(1813不变项);分子分母原始计数都留痕(1813 N1)☐
+  summary_threshold_status [proposal] | 来源:同summary,标准未核实 | 判定草案:只报门槛满/未满;判死线中位严格>0.15%不变、首日不触发判定(1808/1813)☐
+  missing/记录:summary只看门槛状态(1808收盘后);不新增missing码,字段标准☐待裁定
+items=5 ids=S4,S5,S6,R1,R2 fields=19 verified=2 proposal=16 unverified=1
+CHECK items5_S4S5S6R1R2: PASS
+CHECK 每项字段>=3: PASS
+CHECK 字段总数19: PASS
+CHECK verified2_proposal16_unverified1: PASS
+CHECK 每字段有来源与判定草案: PASS
+CHECK 每判定草案带pending标记: PASS
+CHECK 每项missing动作明示不新增码: PASS
+CHECK R1不编9字段名: PASS
+CHECK S6过期判定含12-08与12-14: PASS
+CHECK 门槛30/10/30与判死线0.15未改: PASS
+CHECK 403-429停记不绕在S4/S5来源中: PASS
+checks 11/11
