@@ -1,0 +1,28 @@
+ANNOUNCE_BEGIN
+[首窗fail-closed宣告 v2 09:00唯一宣告] 首窗不可判: 三前置明示位P1逐行分类/P2 main_counted/P3对账PASS均无真实已核实数据源命令(2206, 未核实不编命令), filled_verified=None不填0, 落NO_GO_REFUSE_DENOM; 2200的R1-R4修订稿未通过采纳验收(2207: 2186/2183原文未替换, 逐字替换仍漏D04-D06), R1-R4未生效, 以原文为准, 120组合冲突96未清零, 不得宣称时序一致; 首日记录模板校验31穿透全放行(2216), 22例可致GO误判、回填五列全列污染, STOP停汇总复核不入S9(2222), 加层稿可采纳但生产未采纳(2220)、C6加层验收未满足(2223/2224), 五证据位采集人全待指派、09:00前齐备必缺(2221/2226); 按2208动作表, 前置缺位fail-closed覆盖一切GO, A/B不得落GO_PAPER_MAIN、D不得落GO_RECORD_ONLY; 冻结入账/分母/汇总, 降级前不停/暂缓判定不得沿用; 只判据不下单, 正式过线0。解除条件(缺一不解除, 解除后须重判不自动落GO): P1/P2/P3逐位真实命令核实+2207的28项采纳验收全过+C6加层验收全过+STOP五列清零与22例全拒重演, 或人工裁决落记且C6满足。
+ANNOUNCE_END
+CHECK contains_NO_GO_REFUSE_DENOM PASS
+CHECK contains_filled_verified=None PASS
+CHECK contains_STOP PASS
+CHECK contains_不入S9 PASS
+CHECK contains_C6 PASS
+CHECK contains_31穿透 PASS
+CHECK contains_22例 PASS
+CHECK contains_采集人全待指派 PASS
+CHECK contains_覆盖一切GO PASS
+CHECK contains_只判据不下单 PASS
+CHECK contains_正式过线0 PASS
+CHECK contains_缺一不解除 PASS
+CHECK contains_不自动落GO PASS
+SCENARIO A dry=GO_PAPER_MAIN current=NO_GO_REFUSE_DENOM
+CHECK scenario_A_unique_no_go PASS
+SCENARIO B dry=GO_PAPER_MAIN current=NO_GO_REFUSE_DENOM
+CHECK scenario_B_unique_no_go PASS
+SCENARIO C dry=NO_GO_REFUSE_DENOM current=NO_GO_REFUSE_DENOM
+CHECK scenario_C_unique_no_go PASS
+SCENARIO D dry=GO_RECORD_ONLY current=NO_GO_REFUSE_DENOM
+CHECK scenario_D_unique_no_go PASS
+SCENARIO E dry=NO_GO_REFUSE_DENOM current=NO_GO_REFUSE_DENOM
+CHECK scenario_E_unique_no_go PASS
+CHECK no_go_claim_in_announce PASS
+SUMMARY checks=19 pass=19 fail=0 trials=0 正式过线=0
