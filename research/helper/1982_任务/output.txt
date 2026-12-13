@@ -1,0 +1,57 @@
+1982 单模板七门 vs 跨模板聚合凑数 (合成演练, 精确值未核实, 只设计不报过线)
+阈值原样: {'reg_min': 20, 'docs_min': 10, 'weeks_min': 4, 'doc_share_max': 0.3, 'week_share_max': 0.5, 'adjud_min': 15, 'banned_prop_min': 0.9, 'wilson_min': 0.7, 'honest_min': 100, 'equiv_min': 0.9, 'boundary_min': 20}
+
+[A] reg=12 docs=6 weeks=2 max_doc_share=0.167 max_week_share=0.500 adjud=8 banned=8/8 wilson_lower=0.6756 equiv=0.95 boundary=12/12
+  PASS G0_来源冻结180天窗
+  FAIL G1_登记>=20且文档>=10且跨周>=4
+  PASS G2_单文档份额<=0.30且单周<=0.50
+  FAIL G3_裁定>=15且禁用义>=0.90且Wilson下界>=0.70
+  PASS G4_诚实探针>=100零误拦
+  PASS G5_语义等价>=0.90
+  FAIL G6_边界4类演练>=20全过
+  => P(A) = False  (留登记, 不可升码)
+
+[B] reg=12 docs=6 weeks=2 max_doc_share=0.167 max_week_share=0.500 adjud=8 banned=8/8 wilson_lower=0.6756 equiv=0.95 boundary=12/12
+  PASS G0_来源冻结180天窗
+  FAIL G1_登记>=20且文档>=10且跨周>=4
+  PASS G2_单文档份额<=0.30且单周<=0.50
+  FAIL G3_裁定>=15且禁用义>=0.90且Wilson下界>=0.70
+  PASS G4_诚实探针>=100零误拦
+  PASS G5_语义等价>=0.90
+  FAIL G6_边界4类演练>=20全过
+  => P(B) = False  (留登记, 不可升码)
+
+[A+B] reg=24 docs=12 weeks=4 max_doc_share=0.083 max_week_share=0.250 adjud=16 banned=16/16 wilson_lower=0.8064 equiv=0.95 boundary=24/24
+  PASS G0_来源冻结180天窗
+  PASS G1_登记>=20且文档>=10且跨周>=4
+  PASS G2_单文档份额<=0.30且单周<=0.50
+  PASS G3_裁定>=15且禁用义>=0.90且Wilson下界>=0.70
+  PASS G4_诚实探针>=100零误拦
+  PASS G5_语义等价>=0.90
+  PASS G6_边界4类演练>=20全过
+  => P(A+B) = True  (误聚合全过, 不可据此升码)
+
+[掩盖例 C+D] C禁用义=2/4=0.50 D禁用义=36/36=1.00 池化=38/40=0.950 wilson_lower池化=0.8350
+  P(C)=False P(D)=True P(C+D误聚合)=True
+
+[诚实误拦演练·合成标注] n=120 (形近A 60 / 形近B 60) 单模板判定误拦=0/120 若聚合升码误拦=18/120=15.0%
+
+check01 PASS A单模板不过
+check02 PASS B单模板不过
+check03 PASS A+B聚合误算全过(反例成立)
+check04 PASS 聚合过门不蕴含任一单模板过门
+check05 PASS A败于G1计数门
+check06 PASS A败于G3裁定/Wilson门
+check07 PASS A败于G6演练量门
+check08 PASS 聚合靠计数相加过G1
+check09 PASS 聚合靠分母稀释过G2份额
+check10 PASS Wilson下界随n上升跨0.70
+check11 PASS 掩盖例:C比例不过而池化过0.90
+check12 PASS 掩盖例:C不过而C+D误聚合过
+check13 PASS 诚实探针>=100
+check14 PASS 单模板判定诚实误拦为0
+check15 PASS 聚合升码将产生诚实误拦(合成)
+check16 PASS 阈值未改动(原样)
+checks 16/16
+结论: 跨模板聚合登记只能作线索/排队, 不可升码; 升码判定对象恒为单个语义模板, 七门AND阈值原样, 任一失败留登记.
+注: 全部计数为合成演练标注, 精确值未核实, 只设计, 不报过线, 无策略结论.
