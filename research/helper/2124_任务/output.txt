@@ -1,0 +1,46 @@
+PREREG2124 half_stop_shadow stop_w=0.5 vs full_stop_control stop_w=0.0; discriminant_unchanged; current_rule_unchanged; paper_shadow_only; trials=1 thresholds_scanned=0 formal_pass=0
+RULE2124 STOP_if sel126<0.94 or sel252<0.96; HALVE_if sel126<0.98 or sel252<1.0 or f_act126<0.85 w=0.5; CONTINUE w=1; recovery_from_STOP sel126>=0.98 then RECOVER w=0.5_one_month; ONLY_DIFF=STOP_month_weight full=0.0 half=0.5
+START first monthly check AFTER 2026-12-14 registration (2027-01 check); 2026-12 landing all-STOP recorded_not_counted (retroactive counting forbidden)
+LANDING2124 62 sel126=0.9678 sel252=0.8752 f_act126=0.9371 tier=STOP
+LANDING2124 W4 sel126=0.7738 sel252=0.9483 f_act126=0.7494 tier=STOP
+LANDING2124 PANIC sel126=0.8818 sel252=0.8780 f_act126=0.8050 tier=STOP
+TRADEOFF2124 combo_term w0/w05/w1=2.2409/2.6265/2.9536 mdd=-0.1352/-0.1528/-0.1859 mdd_diff_half_minus_full_pp=-1.76 worst_seed_diff_pp=-3.54 recovery_share_recomputed=0.5750 (2119=0.5749) retained_share_recomputed=0.6529 (2119=0.654)
+COST2124 flat=0.0025 combo_term w0/w05/w1=2.6519/3.2045/3.8483 recovery_share=0.5083 ordering_w1>w05>w0=True
+COST2124 flat=0.005 combo_term w0/w05/w1=2.2409/2.6265/2.9536 recovery_share=0.5750 ordering_w1>w05>w0=True
+COST2124 flat=0.01 combo_term w0/w05/w1=1.4721/1.6596/1.7996 recovery_share=0.5968 ordering_w1>w05>w0=True
+FREQ2124 hist_checks=58 stop_leg_months_total=33/174 episodes_total=13 missed=8 avoided=5
+FREQ2124 62 months_CONT/HALVE/STOP/RECOVER=(26, 3, 22, 7) stop_month_rate=0.3793/check episodes=7 ep_rate=0.1207/check stop_days=443 forgone_w0/w05=1.2832/1.0992
+FREQ2124 W4 months_CONT/HALVE/STOP/RECOVER=(43, 11, 3, 1) stop_month_rate=0.0517/check episodes=2 ep_rate=0.0345/check stop_days=59 forgone_w0/w05=1.0439/1.0142
+FREQ2124 PANIC months_CONT/HALVE/STOP/RECOVER=(34, 13, 8, 3) stop_month_rate=0.1379/check episodes=4 ep_rate=0.0690/check stop_days=159 forgone_w0/w05=1.3398/1.1360
+SAMPLE2124 binomial_worst_p0.5 E=+-0.15 n_episodes=43 expected_calendar_months_pooled3legs=191.8 years=15.99 (rate=0.2241 ep/month pooled, descriptive only)
+SAMPLE2124 binomial_worst_p0.5 E=+-0.10 n_episodes=97 expected_calendar_months_pooled3legs=432.8 years=36.06 (rate=0.2241 ep/month pooled, descriptive only)
+SAMPLE2124 binomial_worst_p0.5 E=+-0.05 n_episodes=385 expected_calendar_months_pooled3legs=1717.7 years=143.14 (rate=0.2241 ep/month pooled, descriptive only)
+MILESTONE2124 pooled_stop_leg_months=12 expected_calendar_months=21.1 years=1.76 (rate=0.5690/month)
+MILESTONE2124 pooled_stop_leg_months=24 expected_calendar_months=42.2 years=3.52 (rate=0.5690/month)
+MILESTONE2124 pooled_stop_leg_months=36 expected_calendar_months=63.3 years=5.27 (rate=0.5690/month)
+MILESTONE2124 62 stop_leg_months=12 expected_calendar_months=31.6 episodes=6 expected_calendar_months=49.7
+MILESTONE2124 W4 stop_leg_months=12 expected_calendar_months=232.0 episodes=6 expected_calendar_months=174.0
+MILESTONE2124 PANIC stop_leg_months=12 expected_calendar_months=87.0 episodes=6 expected_calendar_months=87.0
+PAIRED2124 hist_episodes n=13 logdiff_half_minus_full mean=0.0212 median=0.0217 sd=0.0532 min=-0.0745 max=0.1146 pos_share=0.6154
+PAIRED2124 naive_power80_alpha05_n_episodes_to_detect_hist_mean=50 expected_calendar_months_pooled=223.1 years=18.59 CAVEAT hist mean is in-sample/missed-dominated, not a planning effect size; NOT a judgment gate
+EPISODE2124 shadow_med_geomean=1.0348 missed_share=0.6154 censored=2
+GATE2124 integrity_immediate_stop: state_path_half!=full OR weights_differ_outside_STOP OR log_identity_err>1e-9 OR missing_month_check => pause,fix_ledger,no_judgment
+GATE2124 execution_2117: half_weight_layer separate stratum; audit_if fill_or_executable_point<0.95; stop_if Wilson95_upper<0.90 at n=30/43/97/385 only; slippage_median>0.15% at >=30 valid legs(buy>=10,sell>=10) downgrade; missing>10% audit >30% no_judgment; 403/429 stop_collect_record
+GATE2124 risk_gross_review: month_end half_combo_mdd_minus_full_combo_mdd < -0.05 (5pp, hist median diff -1.76pp worst-seed -3.54pp) OR half_combo_mdd < -0.25 => suspend_half_shadow_pending_new_prereg; operational_tolerance_not_statistical unverified
+GATE2124 descriptive_milestones: report_at pooled_stop_leg_months=12/24/36 AND episodes=6/12 (whichever reported, no_early_adoption); adoption_requires new_prereg + split_half_gate + user_decision; return_significance_not_judged
+COMPARE2124 same discriminant/state_path/legs/costs(flat0.5 primary,0.25/1 sensitivity)/daily_EW_combo/30seed_median_state; paired per-leg logdiff, forgone, missed(def shadow_factor>1 unchanged), mdd_diff, term_ratio; per-leg descriptive, pooled descriptive, no merged judgment
+CHECK months_sum_58_each_leg PASS
+CHECK stop_leg_months_33 PASS
+CHECK episodes_13_missed_8 PASS
+CHECK missed_def_shadow_gt1 PASS
+CHECK recovery_share_matches_2119 PASS
+CHECK retained_share_matches_2119_rounded_inputs PASS
+CHECK term_ordering_all_costs PASS
+CHECK mdd_ordering_half_between PASS
+CHECK forgone_half_lt_full_all_legs PASS
+CHECK landing_all_stop PASS
+CHECK binomial_n_43_97_385 PASS
+CHECK paired_diff_sign_matches_verdict PASS
+CHECK half_term_between_full_and_nostop PASS
+CHECKS 13/13 all_pass=True thresholds_scanned=0 formal_pass=0
+SUM2124 prereg_only current_rule_unchanged half_shadow_vs_full_stop descriptive_milestones_12_24_36_stop_leg_months no_return_judgment no_pass
