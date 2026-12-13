@@ -1,0 +1,22 @@
+LEDGER acct62_shadow48 leg=62冷门 version=48-v2150 rows=3 issued=2 attempts=1 filled=1 terminals={'precheck_fail': 1, 'not_issued': 1, 'attempt_filled': 1}
+LEDGER acctW4_2145 leg=W4 version=2145-v1 rows=2 issued=2 attempts=2 filled=1 terminals={'attempt_filled': 1, 'attempt_unfilled': 1}
+LEDGER acctFormal_probe leg=正式09:32 version=probe-v0 rows=2 issued=2 attempts=0 filled=0 terminals={'precheck_fail': 2}
+LEDGER acctPanic_probe leg=恐慌 version=probe-v0 rows=1 issued=0 attempts=0 filled=0 terminals={'zero_day': 1}
+TOTAL rows=8 issued=6=3pre+3attempts filled=2
+DENOM primary-only issued=6 attempts=3 (x4-wrong would be 24/12)
+MILESTONES [30, 43, 97, 385] cum_issued_per_leg=[2, 2, 2, 0] all<min30 -> 未达里程碑不偷看
+PASS baseline_R1R4_zero_errors []
+PASS total_rows_8 
+PASS issued_partition_6eq3plus3 
+PASS filled_2_le_attempts_3 
+PASS partition_8_no_double_no_leak 
+PASS each_signal_exactly_one_account ['62-F2', '62-G0', '62-F3c', 'W4-F3a', 'W4-F5', 'FORMAL-F2', 'FORMAL-F6', 'PANIC-F0a']
+PASS denom_primary_only_not_x4 
+PASS milestone_not_reached 
+PASS versions_R1 
+PASS neg_duplicate_entry_caught ['R2 duplicate W4-F3a in acct62_shadow48+acctW4_2145', "R3 leg conservation acct62_shadow48 got={'precheck_fail': 1, 'not_issued': 1, 'attempt_filled': 2} exp={'precheck_fail': 1, 'not_issued': 1, 'attempt_filled': 1}", 'R4 total rows 9!=8', 'R4 issued partition 7!=3+4 (exp 6=3+3)', 'R4 filled total 3!=2']
+PASS neg_missing_entry_caught ["R3 leg conservation acctPanic_probe got={} exp={'zero_day': 1}", 'R4 total rows 7!=8']
+PASS neg_denom_x4_caught ['R4 denom issued reported=24 primary-only=6', 'R4 denom attempts reported=12 primary-only=3']
+PASS neg_filled_mismatch_caught ["R3 leg conservation acctW4_2145 got={'attempt_filled': 2} exp={'attempt_filled': 1, 'attempt_unfilled': 1}", 'R4 filled total 3!=2']
+PASS neg_version_mismatch_caught ['R1 version mismatch acctW4_2145 2145-vX!=2145-v1']
+SUMMARY checks=14 pass=14 fail=0
