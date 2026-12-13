@@ -1,0 +1,65 @@
+1835 w落盘开关裁定表（1830的12项逐项三选项，全☐待裁定，不改引擎）
+开关为组级：--dump-w-base(1-6) / --dump-w-calendar(7-9) / --dump-w-shift(10-12)，全部默认关（1830草案）
+默认关影响口径：组开关关=该组文件不生成；单项否决而组开关开=仅缺该项列。开关关不改变引擎原路径与随机数消耗为1830草案要求，未实测验证。
+ 1 seed                         内存11 w_base_teeth.csv.gz | int16（0–29） | --dump-w-base（默认关）
+   裁定选项: ☐采纳（按1830草案） ☐改名（改名后落盘，口径不变） ☐否决（不落盘）
+   默认关影响: 无seed列，逐seed齿不可区分，与attempt_idx组成的行键草案失效
+   改名约束: 改名须同步行键定义
+ 2 attempt_idx/date             内存11 w_base_teeth.csv.gz | int32 / date(YYYY-MM-DD) | --dump-w-base（默认关）
+   裁定选项: ☐采纳（按1830草案） ☐改名（改名后落盘，口径不变） ☐否决（不落盘）
+   默认关影响: 无尝试齿记录，attempt与entry的对齐不可逐笔核
+   改名约束: 改名须保持idx/date成对
+ 3 entry_idx/date               内存11 w_base_teeth.csv.gz | int32可空 / date可空 | --dump-w-base（默认关）
+   裁定选项: ☐采纳（按1830草案） ☐改名（改名后落盘，口径不变） ☐否决（不落盘）
+   默认关影响: 无入场齿，hold起点与w构成不可逐笔核；nosub空值口径仍悬置
+   改名约束: 改名须保留可空语义
+ 4 sched_exit_idx               内存11 w_base_teeth.csv.gz | int32可空 | --dump-w-base（默认关）
+   裁定选项: ☐采纳（按1830草案） ☐改名（改名后落盘，口径不变） ☐否决（不落盘）
+   默认关影响: 无计划退出齿，entry+10不可逐笔核（仅剩1825定义层已核实）
+   改名约束: 改名不得与actual_exit混淆
+ 5 actual_exit_idx/date         内存11 w_base_teeth.csv.gz | int32可空 / date可空 | --dump-w-base（默认关）
+   裁定选项: ☐采纳（按1830草案） ☐改名（改名后落盘，口径不变） ☐否决（不落盘）
+   默认关影响: 无实际退出齿，顺延与期末未平仓不可逐笔核
+   改名约束: 改名须保留可空语义
+ 6 code                         内存11 w_base_teeth.csv.gz | string(6位保留前导零，禁转int) | --dump-w-base（默认关）
+   裁定选项: ☐采纳（按1830草案） ☐改名（改名后落盘，口径不变） ☐否决（不落盘）
+   默认关影响: 无股票代码，逐票复核与同票去重不可核
+   改名约束: 改名后仍须6位string禁转int
+ 7 trade_idx/date               内存11 w_calendar.csv.gz | int32 / date(YYYY-MM-DD) | --dump-w-calendar（默认关）
+   裁定选项: ☐采纳（按1830草案） ☐改名（改名后落盘，口径不变） ☐否决（不落盘）
+   默认关影响: 无日历映射表，idx与date换算不可独立核（1431行草案不落盘）
+   改名约束: 改名须保持idx/date成对
+ 8 is_candidate_day             内存11 w_calendar.csv.gz | bool | --dump-w-calendar（默认关）
+   裁定选项: ☐采纳（按1830草案） ☐改名（改名后落盘，口径不变） ☐否决（不落盘）
+   默认关影响: 候选日标记缺失，候选日总数736不可复现核对
+   改名约束: 改名须注明含above[t-1]口径
+ 9 pool_size+gate_pass          内存11 w_calendar.csv.gz | int16 / bool | --dump-w-calendar（默认关）
+   裁定选项: ☐采纳（按1830草案） ☐改名（改名后落盘，口径不变） ☐否决（不落盘）
+   默认关影响: 池大小与gate结果缺失，空池顺延原因不可核；pool_size口径仍待定
+   改名约束: 改名须先定pool_size口径
+10 shifted_idx                  内存11 w_shift.csv.gz | int32 | --dump-w-shift（默认关）
+   裁定选项: ☐采纳（按1830草案） ☐改名（改名后落盘，口径不变） ☐否决（不落盘）
+   默认关影响: 平移前落点缺失，roll_dist构成（含越界齿）不可逐齿核
+   改名约束: 改名不得与snapped_idx混淆
+11 snapped_idx                  内存11 w_shift.csv.gz | int32可空 | --dump-w-shift（默认关）
+   裁定选项: ☐采纳（按1830草案） ☐改名（改名后落盘，口径不变） ☐否决（不落盘）
+   默认关影响: 顺延后落点缺失，平移后齿位置不可逐齿核
+   改名约束: 改名须保留可空语义
+12 dedup/skipped_flag+reason    新增1 w_shift.csv.gz（备选独立w_skipped.csv.gz） | bool / enum string（dedup_seen|busy|empty_pool|out_of_range|other） | --dump-w-shift（默认关）
+   裁定选项: ☐采纳（按1830草案） ☐改名（改名后落盘，口径不变） ☐否决（不落盘）
+   默认关影响: 跳过仍静默，dedup_seen/busy/empty_pool/out_of_range不可区分（现状延续）
+   改名约束: 改名须同步枚举与二选一文件裁定
+CHECK PASS: 裁定项数==12
+CHECK PASS: 内存字段==11
+CHECK PASS: 新增记录==1
+CHECK PASS: 组开关==3且全默认关草案
+CHECK PASS: 每项三选项齐全(采纳/改名/否决)
+CHECK PASS: 每项默认关影响非空
+CHECK PASS: 每项改名约束非空
+CHECK PASS: 选项全☐未勾选(每项3个☐)
+CHECK PASS: report含36个☐(12项x3选项)
+CHECK PASS: report无已裁定标记
+CHECK PASS: report明示不改引擎/待裁定
+CHECK PASS: report无实测数值宣称
+checks 12 fails 0
+结论: 12项逐项给采纳/改名/否决三选项与默认关影响，全☐待裁定，不改引擎、未实测。
