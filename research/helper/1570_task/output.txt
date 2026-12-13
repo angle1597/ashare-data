@@ -1,0 +1,118 @@
+COLUMNS ['date', 'symbol', 'open', 'high', 'low', 'close', 'volume', 'isST', 'turnover'] industry_column_present=False
+PANEL T=727 N=3282 days 2023-12-12..2026-12-11 rows=2313238
+INPUT industry_csv sha256[:16]=fb8187c7913d1d83
+SIGNAL window 2024-03-14..2026-12-09 (665 days)
+CHECK cand_sd=4928 mapped_sd=1827 unmapped_sd=3101 cand_distinct=630 mapped_distinct=255 unmapped_distinct=375 [1550/1560: 4928/1827/3101/630/255/375]
+TARGETS mapped_to_fetch=255 prefix={'000': 55, '002': 85, '600': 87, '601': 4, '603': 24}
+ROWS_LOAD 1560_unmapped375 path_exists=True rows=450
+ROWS_LOAD 1565_mapped255 path_exists=True rows=281
+COVER_MAPPED targets=255 http200=255 err=0 not_fetched=0 with_sw_row=225 no_sw_row=30
+NO_SW_ROW_MAPPED codes=000510,000590,000632,000635,000638,000692,000789,000798,000850,000877,000952,002054,002069,002107,002209,002319,002731,600051,600236,600302,600333,600421,600493,600540,600696,600748,600768,600791,600802,600876
+ERR_MAPPED codes=NONE
+NOT_FETCHED_MAPPED codes=NONE
+COVER_ALL630 with_sw_row=600/630 sw_rows_total=731 multi_row=123
+PIT_ALL_SD strict=4665/4928=0.9466 no_pit_sd=263 industries_present=29 ['交通运输', '传媒', '公用事业', '农林牧渔', '医药生物', '商贸零售', '国防军工', '基础化工', '家用电器', '建筑材料', '建筑装饰', '房地产', '有色金属', '机械设备', '汽车', '环保', '电力设备', '电子', '石油石化', '社会服务', '纺织服饰', '综合', '美容护理', '计算机', '轻工制造', '通信', '钢铁', '非银金融', '食品饮料']
+COMP 轻工制造 cand_sd=567 share=0.1151
+COMP 基础化工 cand_sd=558 share=0.1132
+COMP 机械设备 cand_sd=521 share=0.1057
+COMP 汽车 cand_sd=406 share=0.0824
+COMP 建筑装饰 cand_sd=331 share=0.0672
+COMP 纺织服饰 cand_sd=301 share=0.0611
+COMP UNMAPPED_SW cand_sd=263 share=0.0534
+COMP 医药生物 cand_sd=205 share=0.0416
+COMP 商贸零售 cand_sd=186 share=0.0377
+COMP 环保 cand_sd=162 share=0.0329
+COMP 建筑材料 cand_sd=161 share=0.0327
+COMP 交通运输 cand_sd=157 share=0.0319
+COMP 公用事业 cand_sd=149 share=0.0302
+COMP 电子 cand_sd=145 share=0.0294
+COMP 电力设备 cand_sd=135 share=0.0274
+COMP 食品饮料 cand_sd=132 share=0.0268
+COMP 农林牧渔 cand_sd=111 share=0.0225
+COMP 家用电器 cand_sd=87 share=0.0177
+COMP 房地产 cand_sd=77 share=0.0156
+COMP 有色金属 cand_sd=76 share=0.0154
+COMP 社会服务 cand_sd=46 share=0.0093
+COMP 传媒 cand_sd=31 share=0.0063
+COMP 石油石化 cand_sd=29 share=0.0059
+COMP 计算机 cand_sd=29 share=0.0059
+COMP 美容护理 cand_sd=20 share=0.0041
+COMP 钢铁 cand_sd=16 share=0.0032
+COMP 综合 cand_sd=15 share=0.0030
+COMP 非银金融 cand_sd=5 share=0.0010
+COMP 国防军工 cand_sd=4 share=0.0008
+COMP 通信 cand_sd=3 share=0.0006
+DECOMP no_pit_sd=263 A_no_sw_row_sd=257 (0.9772 of noPIT, 0.0522 of cand) A_stocks=30 B_pre_first_row_sd=6 (0.0228 of noPIT, 0.0012 of cand) B_stocks=1 PIT_sd=4665 noPIT_distinct_stocks=31 A_in_30=30 check_A_plus_B=263
+DECOMP mapped_split A_sd_mapped=257 B_sd_mapped=6 B_sd_unmapped=0 A_sd_unmapped=0
+B_STOCK 600889 mapped=True noPIT_sd=6 2024-03-14..2024-03-21 PIT_sd=0 first_varydate=2026-07-01 first_row_F004V=机械设备(future_row_not_used_for_those_days) sw_rows=1
+B_GAP days_signal_to_first_varydate median=834 min=832 max=839
+A_FETCH records0=4 records_gt0_no_sw=26 records_dist={'0': 4, '4': 17, '5': 5, '6': 1, '7': 3}
+A_STOCK 600421 cand_sd=55 share_noPIT=0.2091 signals 2024-03-14..2025-04-15 sina=机械行业 cninfo_records=0
+A_STOCK 600302 cand_sd=26 share_noPIT=0.0989 signals 2024-05-20..2025-06-05 sina=纺织机械 cninfo_records=4
+A_STOCK 000590 cand_sd=22 share_noPIT=0.0837 signals 2024-07-05..2025-02-19 sina=生物制药 cninfo_records=4
+A_STOCK 600768 cand_sd=22 share_noPIT=0.0837 signals 2024-03-14..2024-08-12 sina=有色金属 cninfo_records=7
+A_STOCK 000510 cand_sd=16 share_noPIT=0.0608 signals 2024-03-14..2025-03-04 sina=化工行业 cninfo_records=5
+A_STOCK 000692 cand_sd=15 share_noPIT=0.0570 signals 2025-01-23..2026-02-13 sina=供水供气 cninfo_records=4
+A_STOCK 000952 cand_sd=10 share_noPIT=0.0380 signals 2024-03-27..2024-04-12 sina=生物制药 cninfo_records=4
+A_STOCK 002069 cand_sd=10 share_noPIT=0.0380 signals 2026-02-05..2026-02-26 sina=农林牧渔 cninfo_records=4
+A_STOCK 002731 cand_sd=9 share_noPIT=0.0342 signals 2024-03-29..2025-09-02 sina=服装鞋类 cninfo_records=0
+A_STOCK 600540 cand_sd=8 share_noPIT=0.0304 signals 2025-01-23..2025-02-13 sina=农林牧渔 cninfo_records=4
+A_STOCK 600876 cand_sd=8 share_noPIT=0.0304 signals 2026-08-10..2026-08-25 sina=玻璃行业 cninfo_records=7
+A_STOCK 000635 cand_sd=7 share_noPIT=0.0266 signals 2024-05-17..2025-02-10 sina=化工行业 cninfo_records=4
+A_STOCK 002107 cand_sd=6 share_noPIT=0.0228 signals 2024-03-15..2024-04-08 sina=生物制药 cninfo_records=4
+A_STOCK 002209 cand_sd=6 share_noPIT=0.0228 signals 2024-05-21..2026-07-16 sina=机械行业 cninfo_records=4
+A_STOCK 000798 cand_sd=5 share_noPIT=0.0190 signals 2024-07-03..2024-07-09 sina=农林牧渔 cninfo_records=4
+A_STOCK 002319 cand_sd=5 share_noPIT=0.0190 signals 2024-07-23..2025-10-24 sina=化工行业 cninfo_records=5
+A_STOCK 000877 cand_sd=4 share_noPIT=0.0152 signals 2025-07-02..2025-07-07 sina=水泥行业 cninfo_records=4
+A_STOCK 000632 cand_sd=3 share_noPIT=0.0114 signals 2024-04-11..2025-03-21 sina=综合行业 cninfo_records=5
+A_STOCK 000789 cand_sd=3 share_noPIT=0.0114 signals 2024-10-08..2024-10-11 sina=水泥行业 cninfo_records=4
+A_STOCK 600696 cand_sd=3 share_noPIT=0.0114 signals 2024-08-01..2024-08-05 sina=房地产 cninfo_records=0
+A_STOCK 000638 cand_sd=2 share_noPIT=0.0076 signals 2025-01-23..2025-01-24 sina=商业百货 cninfo_records=0
+A_STOCK 000850 cand_sd=2 share_noPIT=0.0076 signals 2026-11-25..2026-11-27 sina=纺织行业 cninfo_records=4
+A_STOCK 600051 cand_sd=2 share_noPIT=0.0076 signals 2025-06-23..2025-07-24 sina=综合行业 cninfo_records=6
+A_STOCK 600748 cand_sd=2 share_noPIT=0.0076 signals 2025-02-17..2026-03-26 sina=房地产 cninfo_records=4
+A_STOCK 002054 cand_sd=1 share_noPIT=0.0038 signals 2025-02-13..2025-02-13 sina=化工行业 cninfo_records=5
+A_STOCK 600236 cand_sd=1 share_noPIT=0.0038 signals 2025-09-22..2025-09-22 sina=电力行业 cninfo_records=5
+A_STOCK 600333 cand_sd=1 share_noPIT=0.0038 signals 2025-04-03..2025-04-03 sina=供水供气 cninfo_records=7
+A_STOCK 600493 cand_sd=1 share_noPIT=0.0038 signals 2024-07-09..2024-07-09 sina=纺织行业 cninfo_records=4
+A_STOCK 600791 cand_sd=1 share_noPIT=0.0038 signals 2024-04-30..2024-04-30 sina=房地产 cninfo_records=4
+A_STOCK 600802 cand_sd=1 share_noPIT=0.0038 signals 2026-03-04..2026-03-04 sina=水泥行业 cninfo_records=4
+COMP_prefix A {'000': 89, '002': 37, '600': 131}
+COMP_prefix B {'600': 6}
+COMP_prefix noPIT {'000': 89, '002': 37, '600': 137}
+COMP_year A {'2024': 138, '2025': 85, '2026': 34}
+COMP_year B {'2024': 6}
+COMP_year noPIT {'2024': 144, '2025': 85, '2026': 34}
+COMP_half A {'2024H1': 89, '2024H2': 49, '2025H1': 72, '2025H2': 13, '2026H1': 23, '2026H2': 11}
+COMP_half B {'2024H1': 6}
+COMP_half noPIT {'2024H1': 95, '2024H2': 49, '2025H1': 72, '2025H2': 13, '2026H1': 23, '2026H2': 11}
+COMP_month A {'2024-03': 38, '2024-04': 26, '2024-05': 23, '2024-06': 2, '2024-07': 17, '2024-08': 18, '2024-10': 5, '2024-11': 9, '2025-01': 7, '2025-02': 31, '2025-03': 15, '2025-04': 3, '2025-05': 12, '2025-06': 4, '2025-07': 5, '2025-08': 5, '2025-09': 2, '2025-10': 1, '2026-01': 1, '2026-02': 20, '2026-03': 2, '2026-07': 1, '2026-08': 8, '2026-11': 2}
+COMP_month B {'2024-03': 6}
+COMP_month noPIT {'2024-03': 44, '2024-04': 26, '2024-05': 23, '2024-06': 2, '2024-07': 17, '2024-08': 18, '2024-10': 5, '2024-11': 9, '2025-01': 7, '2025-02': 31, '2025-03': 15, '2025-04': 3, '2025-05': 12, '2025-06': 4, '2025-07': 5, '2025-08': 5, '2025-09': 2, '2025-10': 1, '2026-01': 1, '2026-02': 20, '2026-03': 2, '2026-07': 1, '2026-08': 8, '2026-11': 2}
+COMP_sina A_sd_by_sector {'机械行业': 61, '生物制药': 38, '化工行业': 29, '纺织机械': 26, '农林牧渔': 23, '有色金属': 22, '供水供气': 16, '服装鞋类': 9, '水泥行业': 8, '玻璃行业': 8, '房地产': 6, '综合行业': 5, '纺织行业': 3, '商业百货': 2, '电力行业': 1}
+COMP_sina A_stocks_by_sector {'化工行业': 4, '生物制药': 3, '水泥行业': 3, '农林牧渔': 3, '房地产': 3, '综合行业': 2, '供水供气': 2, '纺织行业': 2, '机械行业': 2, '商业百货': 1, '服装鞋类': 1, '电力行业': 1, '纺织机械': 1, '有色金属': 1, '玻璃行业': 1} sectors=15
+CONC noPIT top1=55(0.2091) top3=103(0.3916) top5=141(0.5361) top10=193(0.7338) HHI=0.0843 sd_per_stock_median=5.0 max=55
+CONC top10 600421:55;600302:26;600768:22;000590:22;000510:16;000692:15;000952:10;002069:10;002731:9;600540:8
+ENTRY A sd=257 gate_open_next=182(0.7082) entry_eligible=172(0.6693)
+ENTRY B sd=6 gate_open_next=6(1.0000) entry_eligible=5(0.8333)
+ENTRY PIT sd=4665 gate_open_next=3145(0.6742) entry_eligible=3059(0.6557)
+FEAT A n=257 close_med=4.8262 amt20_med=3.605e+07 turn20_med=2.2641 r20_med=0.0858 off60_med=-0.2751
+FEAT B n=6 close_med=4.3700 amt20_med=3.423e+07 turn20_med=2.2844 r20_med=0.2260 off60_med=-0.3351
+FEAT PIT n=4665 close_med=9.4800 amt20_med=3.595e+07 turn20_med=1.8012 r20_med=0.0730 off60_med=-0.2734
+PANEL A stocks=30 traded_last5d=26 any_isST_panel=8 isST_last_day=0
+PANEL B stocks=1 traded_last5d=1 any_isST_panel=1 isST_last_day=0
+ENTRY window 2024-03-15..2026-12-11 (666 days) gate_open_days=378/665
+FUNNEL elig/day median=2890 mean=2865.0
+FUNNEL baseline cand_stockdays=4928 cand/day median=4.0 mean=7.41 zero_days=62/665
+CONTROL equal_weight fin=1.2354 mdd=-0.2913 window 2024-03-15..2026-12-11 (gross)
+
+BASELINE ntr_med=337 (334-340) fin_med 0.25/0.5/1% = 2.4993/2.2559/1.837 p10_05=1.8993 p90_05=2.6789 p10_025=2.105 p90_025=2.9642 p10_1=1.5453 p90_1=2.1869 mdd05=-0.2618 seg24-25=1.9409 seg26=1.1574 y2024p=1.2271 y2025=1.6146 y2026=1.1574 wk_t=1.916 weeks=142 wk_excess=0.00434 (1535 baseline replication: 2.4993/2.2559/1.837)
+SENS excl_all263_noPIT: excl_sd=263 (0.0534) ntr_med=334 fin_med 2.3694/2.1431/1.7521 p10_05=1.8317 p90_05=2.6512 delta05=-0.1128 paired_diff=-0.1186 ratio=0.9480 above=0.367 mdd05=-0.2612 seg24-25=2.0094 seg26=1.0632 y2024p=1.1968 y2025=1.6357 y2026=1.0632 wk_t=1.741
+SENS excl_A_no_sw_row_only: excl_sd=257 (0.0522) ntr_med=334 fin_med 2.359/2.1307/1.7371 p10_05=1.7555 p90_05=2.755 delta05=-0.1252 paired_diff=-0.1524 ratio=0.9237 above=0.367 mdd05=-0.2623 seg24-25=2.0093 seg26=1.069 y2024p=1.2172 y2025=1.6151 y2026=1.069 wk_t=1.732
+SENS excl_B_pre_first_row_only: excl_sd=6 (0.0012) ntr_med=337 fin_med 2.5118/2.2653/1.8414 p10_05=1.9306 p90_05=2.6496 delta05=+0.0094 paired_diff=-0.0033 ratio=0.9982 above=0.500 mdd05=-0.2631 seg24-25=1.9292 seg26=1.1573 y2024p=1.2246 y2025=1.6158 y2026=1.1573 wk_t=1.93
+CONTROL random_elig_H10_gate ntr_med=384 fin_med 0.9785/0.8675/0.6813 p10_05=0.6527 p90_05=1.2946 mdd05=-0.3075 wk_t=-1.608
+
+SUMMARY decomp A=257sd/30stocks B=6sd/1stocks total_noPIT=263 baseline05=2.2559 excl263_05=2.1431 (1565: 2.1431) exclA_05=2.1307 exclB_05=2.2653 EW=1.2354
+
+JSON {"no_row_codes": ["000510", "000590", "000632", "000635", "000638", "000692", "000789", "000798", "000850", "000877", "000952", "002054", "002069", "002107", "002209", "002319", "002731", "600051", "600236", "600302", "600333", "600421", "600493", "600540", "600696", "600748", "600768", "600791", "600802", "600876"], "A_sd": 257, "B_sd": 6, "PIT_sd": 4665, "tot_sd": 4928, "A_stocks": 30, "B_stocks": 1, "b_codes": ["600889"], "ew_fin": 1.2354, "ew_mdd": -0.2913, "baseline": {"0.0025": {"med": 2.4993, "p10": 2.105, "p90": 2.9642}, "0.005": {"med": 2.2559, "p10": 1.8993, "p90": 2.6789}, "0.01": {"med": 1.837, "p10": 1.5453, "p90": 2.1869}, "mdd_seedmed_05": -0.2618, "seg_2024_2025_05": 1.9409, "seg_2026_05": 1.1574, "year_2024_partial_05": 1.2271, "year_05": {"2025": 1.6146, "2026": 1.1574}, "weekly_t_vs_ew": 1.916, "weeks": 142, "wk_excess_mean": 0.00434}, "baseline_ntr_med": 337.0, "random_H10": {"0.0025": {"med": 0.9785, "p10": 0.7366, "p90": 1.4582}, "0.005": {"med": 0.8675, "p10": 0.6527, "p90": 1.2946}, "0.01": {"med": 0.6813, "p10": 0.5121, "p90": 1.0194}, "mdd_seedmed_05": -0.3075, "seg_2024_2025_05": 1.0084, "seg_2026_05": 0.8828, "year_2024_partial_05": 0.977, "year_05": {"2025": 1.1023, "2026": 0.8828}, "weekly_t_vs_ew": -1.608, "weeks": 142, "wk_excess_mean": -0.0025}, "sens": {"excl_all263_noPIT": {"0.0025": {"med": 2.3694, "p10": 2.0307, "p90": 2.9344}, "0.005": {"med": 2.1431, "p10": 1.8317, "p90": 2.6512}, "0.01": {"med": 1.7521, "p10": 1.4894, "p90": 2.163}, "mdd_seedmed_05": -0.2612, "seg_2024_2025_05": 2.0094, "seg_2026_05": 1.0632, "year_2024_partial_05": 1.1968, "year_05": {"2025": 1.6357, "2026": 1.0632}, "weekly_t_vs_ew": 1.741, "weeks": 142, "wk_excess_mean": 0.00399, "excl_sd": 263, "excl_share": 0.0534, "ntr_med": 334.0, "delta_med_05": -0.1128, "paired_diff_med_05": -0.1186, "paired_ratio_med_05": 0.948, "pct_seeds_above_base": 0.3667}, "excl_A_no_sw_row_only": {"0.0025": {"med": 2.359, "p10": 1.9472, "p90": 3.0483}, "0.005": {"med": 2.1307, "p10": 1.7555, "p90": 2.755}, "0.01": {"med": 1.7371, "p10": 1.426, "p90": 2.2491}, "mdd_seedmed_05": -0.2623, "seg_2024_2025_05": 2.0093, "seg_2026_05": 1.069, "year_2024_partial_05": 1.2172, "year_05": {"2025": 1.6151, "2026": 1.069}, "weekly_t_vs_ew": 1.732, "weeks": 142, "wk_excess_mean": 0.00396, "excl_sd": 257, "excl_share": 0.0522, "ntr_med": 334.0, "delta_med_05": -0.1252, "paired_diff_med_05": -0.1524, "paired_ratio_med_05": 0.9237, "pct_seeds_above_base": 0.3667}, "excl_B_pre_first_row_only": {"0.0025": {"med": 2.5118, "p10": 2.1381, "p90": 2.9314}, "0.005": {"med": 2.2653, "p10": 1.9306, "p90": 2.6496}, "0.01": {"med": 1.8414, "p10": 1.5731, "p90": 2.1635}, "mdd_seedmed_05": -0.2631, "seg_2024_2025_05": 1.9292, "seg_2026_05": 1.1573, "year_2024_partial_05": 1.2246, "year_05": {"2025": 1.6158, "2026": 1.1573}, "weekly_t_vs_ew": 1.93, "weeks": 142, "wk_excess_mean": 0.00439, "excl_sd": 6, "excl_share": 0.0012, "ntr_med": 337.0, "delta_med_05": 0.0094, "paired_diff_med_05": -0.0033, "paired_ratio_med_05": 0.9982, "pct_seeds_above_base": 0.5}}}
+TRIALS configs=4 (baseline+excl263+exclA+exclB) x 3 costs x 30 seeds; all reported, diagnostic only, no filling/filter adopted; VARYDATE semantics UNVERIFIED; base rule from ~15,000 prior sets
