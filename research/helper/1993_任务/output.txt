@@ -1,0 +1,41 @@
+[PASS] H1 贴门槛规范序 P2>七门>附表>双声明>结论 放行 -- ok=True code=OK
+[PASS] H2 非贴门槛无附表 P2>七门>双声明>结论 放行 -- ok=True code=OK
+[PASS] H3 非贴门槛自愿附表同槽位 放行 -- ok=True code=OK
+[PASS] H4 双声明块内字段乱序(块不拆) 放行 -- ok=True code=OK
+[PASS] H5 双声明同值重复去重 放行 -- ok=True code=OK
+[PASS] H6 双声明空白变体 放行 -- ok=True code=OK
+[PASS] H7 七门有不过且结论为不过 放行(判定不被附表/声明改) -- ok=True code=OK
+[PASS] M1 附表在七门表前 拦截 -- ok=False code=E_APPENDIX_MISPLACED
+[PASS] M2 附表在结论后 拦截 -- ok=False code=E_APPENDIX_MISPLACED
+[PASS] M3 附表挪到双声明后(破七门-附表相邻) 拦截 -- ok=False code=E_APPENDIX_MISPLACED
+[PASS] M4 双声明在七门表前 拦截 -- ok=False code=E_DECL_MISPLACED
+[PASS] M5 双声明抢到P2之前 拦截 -- ok=False code=E_DECL_MISPLACED
+[PASS] M6 双声明在结论后 拦截 -- ok=False code=E_CONCLUSION_EARLY
+[PASS] M7 结论抢在附表/双声明前 拦截 -- ok=False code=E_CONCLUSION_EARLY
+[PASS] M8 P2不在首位 拦截 -- ok=False code=E_P2_NOT_FIRST
+[PASS] M9 双声明拆成两块(be/等价集分置) 拦截 -- ok=False code=E_DECL_SPLIT
+[PASS] M10 附表重复出现 拦截 -- ok=False code=E_DUPLICATE_SECTION
+[PASS] M11 双声明重复整块 拦截 -- ok=False code=E_DUPLICATE_SECTION
+[PASS] M12 结论重复 拦截 -- ok=False code=E_DUPLICATE_SECTION
+[PASS] M13 未知段落夹带 拦截 -- ok=False code=E_UNKNOWN_SECTION
+[PASS] X1 贴门槛缺附表 拦截 -- ok=False code=E_MISSING_APPENDIX_NEAR
+[PASS] X2 缺双声明整块 拦截 -- ok=False code=E_MISSING_DECLARATIONS
+[PASS] X3 缺P2 拦截 -- ok=False code=E_MISSING_P2
+[PASS] X4 缺结论 拦截 -- ok=False code=E_MISSING_CONCLUSION
+[PASS] T1 附表缺字段 拦截 -- ok=False code=E_APPENDIX_FIELD_MISSING
+[PASS] T2 附表半填 拦截 -- ok=False code=E_APPENDIX_HALF_FILLED
+[PASS] T3 附表空槽位半填 拦截 -- ok=False code=E_APPENDIX_HALF_FILLED
+[PASS] T4 翻转率篡改(21/24称0.5000) 拦截 -- ok=False code=E_APPENDIX_RATE_MISMATCH
+[PASS] T5 附表边距与七门表不一致 拦截 -- ok=False code=E_APPENDIX_MARGIN_MISMATCH
+[PASS] T6 贴门槛门附表缺行 拦截 -- ok=False code=E_APPENDIX_NEAR_GATE_ROW_MISSING
+[PASS] T7 双声明同字段异值硬冲突 拦截 -- ok=False code=E_FIELD_CONFLICT
+[PASS] T8 双声明缺1972等价集侧 拦截 -- ok=False code=E_MISSING_EQUIV_DECL
+[PASS] T9 双声明缺1981双标侧 拦截 -- ok=False code=E_MISSING_CITATION_DECL
+[PASS] T10 双标值篡改 拦截 -- ok=False code=E_DECL_VALUE_ALTERED
+[PASS] T11 借附表/双声明把不过改称过 拦截 -- ok=False code=E_CONCLUSION_VERDICT_MISMATCH
+[PASS] T12 七门全过却结论称不过 拦截 -- ok=False code=E_CONCLUSION_VERDICT_MISMATCH
+[PASS] P1 贴门槛五段120种排列仅规范序放行 -- accepted=1/120
+[PASS] P2 非贴门槛无附表四段24种排列仅规范序放行 -- accepted=1/24
+[PASS] J1 附表有无/翻转率高低/双声明均不改七门AND判定
+checks: 39/39 passed
+结论: 固定顺序 P2>七门判定表>翻转率附表(贴门槛必填/非贴可无)>双声明(1986九字段单块)>结论句;错位/拆分/重复/缺块/篡改均具名码拦截;只设计不改判定,不报过线。
