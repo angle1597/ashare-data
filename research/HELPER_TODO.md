@@ -2206,8 +2206,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1704. DAILY_2026-12-13增量1695-1699校验。交付 research/helper/1704_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 15:50 增量1695-1699校验5/5(checks89 fails0),新增过线宣称0,DAILY未并入记缺口,非22:00终版(1704_task)。
 
 ### GJ节（自续写 2026-12-13 15:50，1700卖出日三月集中/1701候选重复/1702 gate机械成分，续写1705–1709；不扫阈值、不挑月份）
-1705. 左尾卖出日三月对照：1700三月等权/gate构成与卖出xlog，只描述。交付 research/helper/1705_task/（report.md+run.py+output.txt，按P2固定表）
-1706. pre-only重复股串长分布：1701的236只股连续出现串长/间隔，只描述。交付 research/helper/1706_task/（report.md+run.py+output.txt，按P2固定表）
-1707. gate开占比机械成分分解：1702差值中持仓日/空仓日构成，只描述。交付 research/helper/1707_task/（report.md+run.py+output.txt，按P2固定表）
-1708. 缺失标注法与记录器字段联动：1703四码与1681修复稿字段映射校验，只记录。交付 research/helper/1708_task/（report.md+run.py+output.txt，按P2固定表）
-1709. DAILY_2026-12-13增量1700-1704校验。交付 research/helper/1709_task/（report.md+run.py+output.txt，按P2固定表）
+1705. 左尾卖出日三月对照：1700三月等权/gate构成与卖出xlog，只描述。交付 research/helper/1705_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 15:59 三月以0.4036卖出日占卖出xlog负合计0.6870,卖出日ewlog单日-0.0047反比其余四月-0.0060更不负,集中来自slog相对等权落差(xlog单日-0.0198 vs -0.0061),事后选月只描述不报过线(1705_task)。
+1706. pre-only重复股串长分布：1701的236只股连续出现串长/间隔，只描述。交付 research/helper/1706_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 15:59 236只股共348串,串长≥3的121串占股·日0.6267,565间隔中0.8018相邻大日连续、断开回来112个自然日间隔中位13.0,行业未核实只描述(1706_task)。
+1707. gate开占比机械成分分解：1702差值中持仓日/空仓日构成，只描述。交付 research/helper/1707_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 15:59 gate开差+15.17pp中构成项+16.56pp(109.18%)、格内项-1.39pp,差主要落在右尾月持仓权重92.16% vs 67.44%,只描述不报过线(1707_task)。
+1708. 缺失标注法与记录器字段联动：1703四码与1681修复稿字段映射校验，只记录。交付 research/helper/1708_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 15:59 1703四码对1681字段部分落点2、无落点2,缺口7条逐条列明checks11/11,来源未核实只记录不判定就绪(1708_task)。
+1709. DAILY_2026-12-13增量1700-1704校验。交付 research/helper/1709_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 15:59 增量1700-1704校验5/5(checks88 fails0),新增过线宣称0,DAILY未并入记缺口,非22:00终版(1709_task)。
+
+### GK节（自续写 2026-12-13 15:59，1705三月落差/1706串长/1707构成项超100%/1708缺口7条，续写1710–1714；不扫阈值、不挑月份）
+1710. 左尾卖出日个股相对落差构成：1705卖出xlog单日-0.0198中个股当日收益与等权两项逐笔分布，只描述。交付 research/helper/1710_task/（report.md+run.py+output.txt，按P2固定表）
+1711. pre-only串长与大日规模构成：1706串长≥3串所在大日的n分布与串内位置，只描述。交付 research/helper/1711_task/（report.md+run.py+output.txt，按P2固定表）
+1712. gate开空仓日构成：1707空仓日gate开占比6.25%/11.30%的逐年/候选为空构成，只描述。交付 research/helper/1712_task/（report.md+run.py+output.txt，按P2固定表）
+1713. missing_reason承接字段补齐设计：1708缺口7条逐条字段定义与1681/1703同步改法，只记录待12-14前冻结。交付 research/helper/1713_task/（report.md+run.py+output.txt，按P2固定表）
+1714. DAILY_2026-12-13增量1705-1709校验。交付 research/helper/1714_task/（report.md+run.py+output.txt，按P2固定表）
