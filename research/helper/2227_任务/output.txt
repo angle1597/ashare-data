@@ -1,0 +1,78 @@
+CASE L59 pct denom=c[-2] input=zero RAISE ZeroDivisionError LOUD
+CASE L59 pct denom=c[-2] input=negative result=-200.0 SILENT
+CASE L59 pct denom=c[-2] input=nan result=nan SILENT
+CASE L59 pct denom=c[-2] input=inf result=-100.0 SILENT
+CASE L59 pct denom=c[-2] input=tiny result=999999999900.0 SILENT
+CASE L59 pct denom=c[-2] input=missing_None RAISE TypeError LOUD
+CASE L59 pct denom=c[-2] input=normal result=0.0 OK
+CASE L64 ret20 denom=c[-21] input=zero RAISE ZeroDivisionError LOUD
+CASE L64 ret20 denom=c[-21] input=negative result=-200.0 SILENT
+CASE L64 ret20 denom=c[-21] input=nan result=nan SILENT
+CASE L64 ret20 denom=c[-21] input=inf result=-100.0 SILENT
+CASE L64 ret20 denom=c[-21] input=tiny result=999999999900.0 SILENT
+CASE L64 ret20 denom=c[-21] input=missing_None RAISE TypeError LOUD
+CASE L64 ret20 denom=c[-21] input=normal result=0.0 OK
+CASE L65 upper denom=x.c input=zero RAISE ZeroDivisionError LOUD
+CASE L65 upper denom=x.c input=negative result=-204.99999999999997 SILENT
+CASE L65 upper denom=x.c input=nan result=nan SILENT
+CASE L65 upper denom=x.c input=inf result=nan SILENT
+CASE L65 upper denom=x.c input=tiny result=1049999999900.0 SILENT
+CASE L65 upper denom=x.c input=missing_None RAISE TypeError LOUD
+CASE L65 upper denom=x.c input=normal result=5.0 OK
+CASE L68 night denom=k[j-1].c input=zero RAISE ZeroDivisionError LOUD
+CASE L68 night denom=k[j-1].c input=negative result=-2.0 SILENT
+CASE L68 night denom=k[j-1].c input=nan result=nan SILENT
+CASE L68 night denom=k[j-1].c input=inf result=-1.0 SILENT
+CASE L68 night denom=k[j-1].c input=tiny result=9999999999.0 SILENT
+CASE L68 night denom=k[j-1].c input=missing_None RAISE TypeError LOUD
+CASE L68 night denom=k[j-1].c input=normal result=0.0 OK
+CASE L69 intra denom=k[j].o input=zero RAISE ZeroDivisionError LOUD
+CASE L69 intra denom=k[j].o input=negative result=-2.0 SILENT
+CASE L69 intra denom=k[j].o input=nan result=nan SILENT
+CASE L69 intra denom=k[j].o input=inf result=-1.0 SILENT
+CASE L69 intra denom=k[j].o input=tiny result=9999999999.0 SILENT
+CASE L69 intra denom=k[j].o input=missing_None RAISE TypeError LOUD
+CASE L69 intra denom=k[j].o input=normal result=0.0 OK
+CASE L80 mom5 denom=c[-6] input=zero RAISE ZeroDivisionError LOUD
+CASE L80 mom5 denom=c[-6] input=negative result=-200.0 SILENT
+CASE L80 mom5 denom=c[-6] input=nan result=nan SILENT
+CASE L80 mom5 denom=c[-6] input=inf result=-100.0 SILENT
+CASE L80 mom5 denom=c[-6] input=tiny result=999999999900.0 SILENT
+CASE L80 mom5 denom=c[-6] input=missing_None RAISE TypeError LOUD
+CASE L80 mom5 denom=c[-6] input=normal result=0.0 OK
+CASE L82 atrp denom=c[-1] input=zero RAISE ZeroDivisionError LOUD
+CASE L82 atrp denom=c[-1] input=negative result=-2.0 SILENT
+CASE L82 atrp denom=c[-1] input=nan result=nan SILENT
+CASE L82 atrp denom=c[-1] input=inf result=0.0 SILENT
+CASE L82 atrp denom=c[-1] input=tiny result=20000000000.0 SILENT
+CASE L82 atrp denom=c[-1] input=missing_None RAISE TypeError LOUD
+CASE L82 atrp denom=c[-1] input=normal result=2.0 OK
+CASE L83 vol10 denom=c[j-1] input=zero RAISE ZeroDivisionError LOUD
+CASE L83 vol10 denom=c[j-1] input=negative result=-2.0 SILENT
+CASE L83 vol10 denom=c[j-1] input=nan result=nan SILENT
+CASE L83 vol10 denom=c[j-1] input=inf result=-1.0 SILENT
+CASE L83 vol10 denom=c[j-1] input=tiny result=9999999999.0 SILENT
+CASE L83 vol10 denom=c[j-1] input=missing_None RAISE TypeError LOUD
+CASE L83 vol10 denom=c[j-1] input=normal result=0.0 OK
+CASE L93-99 outcome denom=b=T+1 open input=zero RAISE ZeroDivisionError LOUD
+CASE L93-99 outcome denom=b=T+1 open input=negative result=-2.0 SILENT
+CASE L93-99 outcome denom=b=T+1 open input=nan result=nan SILENT
+CASE L93-99 outcome denom=b=T+1 open input=inf result=-1.0 SILENT
+CASE L93-99 outcome denom=b=T+1 open input=tiny result=9999999999.0 SILENT
+CASE L93-99 outcome denom=b=T+1 open input=missing_None RAISE TypeError LOUD
+CASE L93-99 outcome denom=b=T+1 open input=normal result=0.0 OK
+CASE L120 rotation denom=peak input=zero RAISE ZeroDivisionError LOUD
+CASE L120 rotation denom=peak input=negative result=-1.1 SILENT
+CASE L120 rotation denom=peak input=nan result=nan SILENT
+CASE L120 rotation denom=peak input=inf result=-1.0 SILENT
+CASE L120 rotation denom=peak input=tiny result=999999998.9999999 SILENT
+CASE L120 rotation denom=peak input=missing_None RAISE TypeError LOUD
+CASE L120 rotation denom=peak input=normal result=-0.9 OK
+TOTAL cases=70 silent_wrong=40 loud_raise=20
+CHECK sites_10 PASS
+CHECK silent_40 PASS
+CHECK loud_20 PASS
+CHECK nan_propagates_silent PASS
+CHECK negative_flips_sign_silent PASS
+CHECK tiny_explodes_silent PASS
+SUMMARY checks=6 pass=6 fail=0 trials=0 正式过线=0
