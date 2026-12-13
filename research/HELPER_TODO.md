@@ -2849,8 +2849,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 2178. 首日记录最小集执行卡：2169可记集+2171限定名+2173判据合成一页开盘前执行卡（记什么/不记什么/何时停），三情形干跑落唯一动作，只判据不下单。交付 research/helper/2178_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 03:24 执行卡只记身份5字段+三限定分母、矩阵首命中定唯一动作，三情形GO_PAPER_MAIN/GO_RECORD_ONLY/NO_GO_REFUSE_DENOM，checks17/17（2178_任务）。
 
 ### AK节（自续写 2026-12-14 03:24，2174-2178全交、正式过线0；按2174值域未定版/2175 filled_verified未核实/2178执行卡，只派开盘前能改变执行的实证，不扫阈值救活、不换分半方式）
-2179. filled_verified来源溯源：2175被拒的A源版filled_verified=None逐源查2166/2167/2171原始计数出处，定首日该限定名可记/不可记与缺失时判据落点干跑。交付 research/helper/2179_任务/（report.md+run.py+output.txt，按P2固定表）
-2180. UNVERIFIED原样值隔离审计：2174选B后原样terminal/leg值与三限定分母的隔离规则（不归一化/不进分母/不进判定）负测试干跑，污染路径逐条封堵验收。交付 research/helper/2180_任务/（report.md+run.py+output.txt，按P2固定表）
-2181. 执行卡与单状态机一致性：2178执行卡三情形动作对2176单状态机终态逐情形对表+198枚举抽样重演，任一不一致判执行卡失效。交付 research/helper/2181_任务/（report.md+run.py+output.txt，按P2固定表）
-2182. 锚点GREEN有效期判据：2177三锚全GREEN后定复核触发条件（生成器任一提交/首日前最后一次）与过期未复核时补丁规格自动降级规则干跑，只规格不改生成器。交付 research/helper/2182_任务/（report.md+run.py+output.txt，按P2固定表）
-2183. 首日停记触发表：2178何时停+2176二次FAIL+2174值域盲区合成停记触发矩阵，三情形+盲区情形干跑落唯一停/不停，只判据不下单。交付 research/helper/2183_任务/（report.md+run.py+output.txt，按P2固定表）
+2179. filled_verified来源溯源：2175被拒的A源版filled_verified=None逐源查2166/2167/2171原始计数出处，定首日该限定名可记/不可记与缺失时判据落点干跑。交付 research/helper/2179_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 03:32 A源版filled_verified=None不可记（非0非2：2166仅filled=2无verified单列、2167的0为降级分区明示），首日须逐行分类+main_counted明示+对账PASS才可记，缺失落NO_GO_REFUSE_DENOM，checks22/22（2179_任务）。
+2180. UNVERIFIED原样值隔离审计：2174选B后原样terminal/leg值与三限定分母的隔离规则（不归一化/不进分母/不进判定）负测试干跑，污染路径逐条封堵验收。交付 research/helper/2180_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 03:32 UNVERIFIED原样值隔离37/37，归一化/同义映射/进分母/进判定/裸分母代入/走私折叠污染路径逐条封堵，原样值不归一化不进分母不进判定（2180_任务）。
+2181. 执行卡与单状态机一致性：2178执行卡三情形动作对2176单状态机终态逐情形对表+198枚举抽样重演，任一不一致判执行卡失效。交付 research/helper/2181_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 03:32 标签层全一致（198/198）但C情形时序不一致（卡首FAIL即终态码 vs 机首FAIL非终态回退、二次FAIL才终态），判2178执行卡未加注版失效、加注后须复验，checks14/14（2181_任务）。
+2182. 锚点GREEN有效期判据：2177三锚全GREEN后定复核触发条件（生成器任一提交/首日前最后一次）与过期未复核时补丁规格自动降级规则干跑，只规格不改生成器。交付 research/helper/2182_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 03:32 GREEN双触发有效期定版：生成器sha任一变化立即STALE、首日[09:00,09:25)未以现行sha复核则09:25起自动降级禁自动落码、未知fail-closed，96组合唯一，checks6/6（2182_任务）。
+2183. 首日停记触发表：2178何时停+2176二次FAIL+2174值域盲区合成停记触发矩阵，三情形+盲区情形干跑落唯一停/不停，只判据不下单。交付 research/helper/2183_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 03:32 停记触发矩阵384枚举唯一停/不停：A/B/盲区不停、C首FAIL不停回退重跑、二次FAIL停分母/汇总/判停，checks20/20（2183_任务）。
+
+### AL节（自续写 2026-12-14 03:32，2179-2183全交、正式过线0；按2181执行卡未加注版失效/2179 filled_verified不可记/2182复核窗，只派开盘前能改变执行的实证，不扫阈值救活、不换分半方式）
+2184. 执行卡加注版复验：2178卡加注「首FAIL停汇总+回退≤1次、二次FAIL才终态」后对2176单状态机重演三情形+198枚举时序层，任一不一致维持失效。交付 research/helper/2184_任务/（report.md+run.py+output.txt，按P2固定表）
+2185. filled_verified首日可记前置清单干跑：2179三前置（逐行分类/main_counted明示/对账PASS）逐项缺失落点与三者齐备可记值构造验收，缺任一恒None不填0。交付 research/helper/2185_任务/（report.md+run.py+output.txt，按P2固定表）
+2186. 锚点复核窗首日演练表：2182的[09:00,09:25)复核窗写成开盘前逐分钟动作表（查sha/三锚核对/降级宣告时点），三情形干跑落唯一动作，只规格不改生成器。交付 research/helper/2186_任务/（report.md+run.py+output.txt，按P2固定表）
+2187. 停记矩阵入执行卡一致性：2183停/不停矩阵并入2184加注版执行卡后与2176终态逐组合对表，冲突组合枚举清零才有效。交付 research/helper/2187_任务/（report.md+run.py+output.txt，按P2固定表）
+2188. UNVERIFIED隔离入对账门验收：2180隔离规则并入2170对账PASS门负测试，原样值任一污染路径穿门即判门失效，只演练不真抓取。交付 research/helper/2188_任务/（report.md+run.py+output.txt，按P2固定表）
