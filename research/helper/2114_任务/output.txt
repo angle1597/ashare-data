@@ -1,0 +1,47 @@
+SRC407 407. 全项目已报告策略做Benjamini-Hochberg/Bonferroni多重检验校正汇总。交付路径 research/helper/407_multitest_bh/（report.md＋run.py＋output.txt，按P2固定表）。 ✅ 2026-12-12 06:25 主族482个p Bonfe
+SRC2097 /2097_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 01:24 单次p=0.000999,Bonferroni下限m=482校正p=0.4815、上限m=2086 p=1.0000均不显著,1000次随机分辨率不足,checks9/9(2097_任务)。
+SRC2109 py+output.txt，按P2固定表） ✅ 2026-12-14 01:43 20000次同换手随机:W4 0/20000校正p=0.0241(m=482反推未核实,CI上界0.0889),组合3/20000校正p=0.0964仍不显著,62/恐慌未校正即不显著,checks10/10,不报过线(2109_任务)。
+M407 family_p_count=482 (TODO407行原文解析)
+TODO_NOW numbered=2123 done=2107
+M2097 low407=482 residual=767 upper_done=2086 upper_plus_pk=2093 scenario_prehelper=15000(未核实) src=2097_output.txt解析
+M2097_NOTE m=482仅下限(407项2026-12-12主族, 此后只增, 成员清单未复核未核实); 2097原文为双口径482/2086并列, 2109只取下限482且当时标反推未核实
+SRC2109 W4 n=20000 k=0 p_plus1=4.99975e-05 ci95=[0,0.000184427] src=2109_output.txt解析
+SRC2109 COMBO n=20000 k=3 p_plus1=0.00019999 ci95=[3.09347e-05,0.0004383]
+W4_CI cp95_hi_analytic=0.000184427 vs2109=0.000184427 onesided95_hi=0.000149775
+MSENS leg=W4 alpha=0.05  (m=271/272为CI上界临界, 1000/1001为点估计临界, 均为算术边界非策略扫参)
+MSENS m=100 bonf_p=0.005000 bonf_ci95_hi=0.018443 bonf_onesided95_hi=0.014978 point_sig=True ci_hi_sig=True
+MSENS m=271 bonf_p=0.013549 bonf_ci95_hi=0.049980 bonf_onesided95_hi=0.040589 point_sig=True ci_hi_sig=True
+MSENS m=272 bonf_p=0.013599 bonf_ci95_hi=0.050164 bonf_onesided95_hi=0.040739 point_sig=True ci_hi_sig=False
+MSENS m=482 bonf_p=0.024099 bonf_ci95_hi=0.088894 bonf_onesided95_hi=0.072192 point_sig=True ci_hi_sig=False
+MSENS m=767 bonf_p=0.038348 bonf_ci95_hi=0.141456 bonf_onesided95_hi=0.114878 point_sig=True ci_hi_sig=False
+MSENS m=1000 bonf_p=0.049998 bonf_ci95_hi=0.184427 bonf_onesided95_hi=0.149775 point_sig=True ci_hi_sig=False
+MSENS m=1001 bonf_p=0.050047 bonf_ci95_hi=0.184611 bonf_onesided95_hi=0.149925 point_sig=False ci_hi_sig=False
+MSENS m=2086 bonf_p=0.104295 bonf_ci95_hi=0.384715 bonf_onesided95_hi=0.312431 point_sig=False ci_hi_sig=False
+MSENS m=2093 bonf_p=0.104645 bonf_ci95_hi=0.386006 bonf_onesided95_hi=0.313480 point_sig=False ci_hi_sig=False
+MSENS m=2107 bonf_p=0.105345 bonf_ci95_hi=0.388588 bonf_onesided95_hi=0.315577 point_sig=False ci_hi_sig=False
+MSENS m=15000 bonf_p=0.749962 bonf_ci95_hi=1.000000 bonf_onesided95_hi=1.000000 point_sig=False ci_hi_sig=False
+THRESH2114 alpha/p=1000.0500 max_m_point_sig=1000 alpha/ci_hi=271.1100 max_m_ci_hi_sig=271
+COMBO_MSENS m=482 bonf_p=0.096395 bonf_ci95_hi=0.211261
+COMBO_MSENS m=767 bonf_p=0.153392 bonf_ci95_hi=0.336176
+COMBO_MSENS m=2086 bonf_p=0.417179 bonf_ci95_hi=0.914294
+NEEDED m=482 n_for_point_sig_k0=9640 n_for_ci95_hi_sig_k0=35559 (现n=20000, 均须事前预注册总n; 序贯看结果停会使p失效)
+NEEDED m=767 n_for_point_sig_k0=15340 n_for_ci95_hi_sig_k0=56586 (现n=20000, 均须事前预注册总n; 序贯看结果停会使p失效)
+NEEDED m=2086 n_for_point_sig_k0=41720 n_for_ci95_hi_sig_k0=153899 (现n=20000, 均须事前预注册总n; 序贯看结果停会使p失效)
+NEEDED m=2107 n_for_point_sig_k0=42140 n_for_ci95_hi_sig_k0=155448 (现n=20000, 均须事前预注册总n; 序贯看结果停会使p失效)
+VERDICT2114 m482_point=0.024099<0.05但ci95_hi=0.088894>0.05; m2086_point=0.104295>0.05; m现值2107_point=0.105345>0.05; 无代码末位奇偶分半五线 -> W4观察等级不上调, 维持观察/纸面, 不报过线
+MANIFEST2114 HELPER_TODO.md sha256=ae4cda72aa773f9c846cdb49b7a9a167567ab44c1ccdb3bfdc4ceca751820351 bytes=895167 path=/home/hatch/workspace/goals/goal-4/hidden_files/helper-0147-1214/HELPER_TODO.md
+MANIFEST2114 output.txt sha256=69e631ae2cd74b223e4aa48a4fc1a8e7436b0706c21c9a9103da65b377c36e7c bytes=3406 path=/home/hatch/workspace/goals/goal-4/hidden_files/helper-0117-1214/2097_任务/output.txt
+MANIFEST2114 output.txt sha256=4154f16e9333d2dbfb26bc7a0e6685856b00d159a5725857173603018d96d2a8 bytes=15261 path=/home/hatch/workspace/2109_task/output.txt
+CHECK m407_eq_482 PASS
+CHECK m2097_dual_482_2086 PASS
+CHECK w4_k0_n20000 PASS
+CHECK cp_hi_matches_2109 PASS
+CHECK bonf482_point_0.0241 PASS
+CHECK bonf482_ci_hi_gt_alpha PASS
+CHECK bonf2086_point_gt_alpha PASS
+CHECK bonf767_point_lt_alpha_ci_gt PASS
+CHECK m_point_max_1000 PASS
+CHECK m_ci_max_271 PASS
+CHECK done_now_ge_2086 PASS
+CHECK combo_bonf482_nonsig PASS
+CHECKS all_pass=True n=12 trials_param=0
