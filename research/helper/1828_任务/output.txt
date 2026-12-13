@@ -1,0 +1,20 @@
+PASS items_eq_9
+PASS numbering_1_9
+PASS direct5_trans3_public1
+PASS names_match_1728_set
+PASS distinct_field_names_11
+PASS item9_composite_3names
+PASS each_has_AB_fill
+PASS draft_rows_3
+PASS limit_price_cross_ref_S4
+1 signal_price 直接 | A填prev_close_raw(三界限定) | B空/缺失(只认official_preclose) | ☐待裁定
+2 price_source 直接 | A标记替代源 | B枚举单一,留空填法未定 | ☐待裁定
+3 substitute_used 直接 | A true | B恒false | ☐待裁定
+4 substitute_kind 直接 | A填kind | B删字段/空(schema变更) | ☐待裁定
+5 dev_auction_signal_pct 直接传导 | A可算+继承substitute标记 | B缺失 | ☐待裁定
+6 prev_close（W4分列） 待明示传导 | A随A纳入prev_close_raw | B同禁则空(待明示) | ☐待裁定
+7 limit_price（W4分列） 待明示传导 | A随prev_close派生(公式未核实) | B同禁则空(公式未核实) | ☐待裁定
+8 recorder_signal_price 待明示传导 | A随signal同口径+一致性校验 | B同禁则空 | ☐待裁定
+9 status/missing_reason/upstream_ref 公共承接 | A缺失码语义干净 | B not_captured语义拉伸 | ☐待裁定
+distinct_names= signal_price,price_source,substitute_used,substitute_kind,dev_auction_signal_pct,prev_close,limit_price,recorder_signal_price,status,missing_reason,upstream_ref
+checks 9/9
