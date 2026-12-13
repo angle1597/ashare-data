@@ -1,0 +1,44 @@
+PASS  merge: canonical merged doc accepted  [no codes]
+PASS  merge: 10 declarations deduplicate to 9 fields  [fields=9 dedup=1]
+PASS  merge: shared verbatim_required provenance keeps both sources  [1981,1972]
+PASS  merge: 1981-only field provenance is 1981
+PASS  merge: 1972-only field provenance is 1972
+PASS  honest H1 canonical: accepted, not false-blocked  [no codes]
+PASS  honest H2 declarations reordered: accepted, not false-blocked  [no codes]
+PASS  honest H3 every declaration duplicated exactly: accepted, not false-blocked  [no codes]
+PASS  honest H4 whitespace variant of clamp interval: accepted, not false-blocked  [no codes]
+PASS  honest H5 line breaks inside merged text: accepted, not false-blocked  [no codes]
+PASS  honest H6 subset duplicated across templates, same values: accepted, not false-blocked  [no codes]
+PASS  honest H3: dedup count equals duplicated declarations  [dedup=11 (20 decls -> 9 fields)]
+PASS  tamper T1 dual standard digit altered: intercepted as E_DUAL_STANDARDS_ALTERED  [E_DUAL_STANDARDS_ALTERED,E_VERBATIM_FRAGMENT_MISSING]
+PASS  tamper T2 dual standards order swapped: intercepted as E_DUAL_STANDARDS_ALTERED  [E_DUAL_STANDARDS_ALTERED,E_VERBATIM_FRAGMENT_MISSING]
+PASS  tamper T3 clamp lower bound altered: intercepted as E_CLAMP_INTERVAL_ALTERED  [E_CLAMP_INTERVAL_ALTERED,E_VERBATIM_FRAGMENT_MISSING]
+PASS  tamper T4 clamp left end closed: intercepted as E_CLAMP_INTERVAL_ALTERED  [E_CLAMP_INTERVAL_ALTERED,E_VERBATIM_FRAGMENT_MISSING]
+PASS  tamper T5 clamp right end opened: intercepted as E_CLAMP_INTERVAL_ALTERED  [E_CLAMP_INTERVAL_ALTERED,E_VERBATIM_FRAGMENT_MISSING]
+PASS  tamper T6 averaging rule dropped: intercepted as E_MISSING_CITATION_DECL  [E_MISSING_CITATION_DECL,E_VERBATIM_FRAGMENT_MISSING]
+PASS  tamper T7 forbidden average inserted in prose: intercepted as E_AVERAGING_FORBIDDEN  [E_AVERAGING_FORBIDDEN]
+PASS  tamper T8 per-trade |r| claimed verified: intercepted as E_ABS_R_STATUS_OVERCLAIM  [E_ABS_R_STATUS_OVERCLAIM,E_VERBATIM_FRAGMENT_MISSING]
+PASS  tamper T9 per-trade |r| status declaration removed: intercepted as E_MISSING_CITATION_DECL  [E_MISSING_CITATION_DECL,E_VERBATIM_FRAGMENT_MISSING]
+PASS  tamper T10 equivalence set sign flipped b-t -> b+t: intercepted as E_EQUIV_SET_ALTERED  [E_EQUIV_SET_ALTERED,E_VERBATIM_FRAGMENT_MISSING]
+PASS  tamper T11 equivalence set sign flipped c-t -> c+t: intercepted as E_EQUIV_SET_ALTERED  [E_EQUIV_SET_ALTERED,E_VERBATIM_FRAGMENT_MISSING]
+PASS  tamper T12 rank altered 3 -> 4: intercepted as E_RANK_ALTERED  [E_RANK_ALTERED,E_VERBATIM_FRAGMENT_MISSING]
+PASS  tamper T13 nullspace dim altered 1 -> 0: intercepted as E_NULLSPACE_DIM_ALTERED  [E_NULLSPACE_DIM_ALTERED,E_VERBATIM_FRAGMENT_MISSING]
+PASS  tamper T14 exact p_sync claimed verified: intercepted as E_P_SYNC_OVERCLAIM  [E_P_SYNC_OVERCLAIM,E_VERBATIM_FRAGMENT_MISSING]
+PASS  tamper T15 equivalence declaration removed (1972 side missing): intercepted as E_MISSING_EQUIV_DECL  [E_MISSING_EQUIV_DECL,E_VERBATIM_FRAGMENT_MISSING]
+PASS  tamper T16 citation side removed (1981 side missing): intercepted as E_MISSING_CITATION_DECL  [E_MISSING_CITATION_DECL,E_VERBATIM_FRAGMENT_MISSING]
+PASS  tamper T17 field conflict: rank declared 3 and 4: intercepted as E_FIELD_CONFLICT  [E_FIELD_CONFLICT]
+PASS  tamper T18 field conflict: two clamp intervals: intercepted as E_FIELD_CONFLICT  [E_FIELD_CONFLICT]
+PASS  tamper T19 divergent duplicate: |r| unverified + verified: intercepted as E_FIELD_CONFLICT  [E_FIELD_CONFLICT]
+PASS  tamper T20 verbatim requirement conflict true vs false: intercepted as E_FIELD_CONFLICT  [E_FIELD_CONFLICT]
+PASS  tamper T21 unknown field smuggled in (conclusion): intercepted as E_UNKNOWN_FIELD  [E_UNKNOWN_FIELD]
+PASS  tamper T22 fields correct but prose fragment doctored: intercepted as E_VERBATIM_FRAGMENT_MISSING  [E_VERBATIM_FRAGMENT_MISSING]
+PASS  tamper T23 verbatim requirement dropped entirely: intercepted as E_MISSING_VERBATIM_DECL  [E_MISSING_VERBATIM_DECL]
+PASS  tamper T24 conflict order reversed still conflicts (no last-wins): intercepted as E_FIELD_CONFLICT  [E_FIELD_CONFLICT]
+PASS  gap: no-token synonym paraphrase passes token rules (known gap)  [GAP_SYNONYM_NO_TOKEN registered, not intercepted, not honest]
+
+merged_text: 双标5.8393/5.8074，夹逼(5.7952,5.8410]，不取平均，逐笔|r|未核实；三变量归因等价集(a+t,b-t,c-t)，秩3零空间1维，精确p_sync未核实。
+honest: 6/6 accepted (no false block)
+tamper: 24/24 intercepted with named codes
+known_gap: 1 GAP_SYNONYM_NO_TOKEN (carried from 1972, unresolved by design)
+abs_r_status: 逐笔|r|未核实; p_sync_status: 精确p_sync未核实
+CHECKS: 37/37 passed
