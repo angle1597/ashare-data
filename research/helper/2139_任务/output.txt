@@ -1,0 +1,38 @@
+CHECK manifest_isST_blank_9575 PASS 
+CHECK manifest_gap_1209_1211 PASS 
+CHECK manifest_no_old_value PASS 
+CHECK manifest_latest_1211_3191 PASS 
+CHECK summary_gap_rows PASS {'2026-12-09': 3192, '2026-12-10': 3192, '2026-12-11': 3191}
+FACT gap_rows=9575 gap_by_day={'2026-12-09': 3192, '2026-12-10': 3192, '2026-12-11': 3191} total_rows=2313238
+OPTION alt_source_verify criteria_pass=1/5 {'decision_time': False, 'denominator': True, 'no_lookahead': False, 'source_preregistered': False, 'stop_alignment': False}
+OPTION precheck_fail criteria_pass=5/5 {'decision_time': True, 'denominator': True, 'no_lookahead': True, 'source_preregistered': True, 'stop_alignment': True}
+OPTION defer_judgement criteria_pass=1/5 {'decision_time': False, 'denominator': False, 'no_lookahead': False, 'source_preregistered': True, 'stop_alignment': False}
+CHECK unique_choice_precheck_fail PASS 
+CHECK alt_source_rejected_no_preregistered_source PASS 
+CHECK defer_rejected_lookahead PASS 
+CASE C01 leg=62 qual_date=2026-12-11 isST=None late_info=None -> NON_EXECUTABLE reason=ISST_BLANK_1209_1211
+CASE C02 leg=W4 qual_date=2026-12-11 isST=None late_info=None -> NON_EXECUTABLE reason=ISST_BLANK_1209_1211
+CASE C03 leg=formal0932 qual_date=2026-12-11 isST=None late_info=None -> NON_EXECUTABLE reason=ISST_BLANK_1209_1211+PRICE_LT3
+CASE C04 leg=PANIC qual_date=2026-12-10 isST=None late_info=None -> NON_EXECUTABLE reason=ISST_BLANK_1209_1211+LEG_PRECONDITION_FAIL
+CASE C05 leg=62 qual_date=2026-12-11 isST=None late_info=nonST -> NON_EXECUTABLE reason=ISST_BLANK_1209_1211
+CASE C06 leg=62 qual_date=2026-12-08 isST=False late_info=None -> FILLED reason=ok
+CASE C07 leg=W4 qual_date=2026-12-08 isST=True late_info=None -> NON_EXECUTABLE reason=IS_ST
+CASE C08 leg=62 qual_date=2026-12-11 isST=None late_info=None -> NOT_ISSUED reason=gate_closed_no_signal
+CASE C09 leg=formal0932 qual_date=2026-12-11 isST=None late_info=ST -> NON_EXECUTABLE reason=ISST_BLANK_1209_1211
+CASE C10 leg=PANIC qual_date=2026-12-09 isST=None late_info=None -> NON_EXECUTABLE reason=ISST_BLANK_1209_1211
+PARTITION issued=9 non_executable=8 attempt=1 attempt_unfilled=0 filled=1 not_issued=1
+RATES executable=1/9=0.1111 fill=1/1=1.0000 filled_over_issued=1/9=0.1111
+CHECK partition_sums_to_issued PASS 
+CHECK invariant_filled_le_attempt_le_issued PASS 
+CHECK blank_cases_all_non_executable PASS 
+CHECK double_fail_single_count_precheck_priority PASS 
+CHECK late_info_no_reclassify PASS 
+CHECK known_nonST_1208_unaffected_filled PASS 
+CHECK not_issued_not_in_denominator PASS 
+CHECK blank_not_into_fill_denominator PASS 
+SINGLE_DAY issued=1 non_executable=1 executable=0/1=0.0000 fill=undefined(denominator=0, not 0%) milestone_not_reached_no_stop_judgement_yet
+CHECK single_day_fill_undefined_not_zero PASS 
+CHECK no_carryforward_1208_isST PASS 
+RULE chosen=precheck_fail reason_code=ISST_BLANK_1209_1211 scope=qual_date_in_2026-12-09..11_and_isST_blank retroactive_reclassify=forbidden delete_signal=forbidden carryforward_old_isST=forbidden new_version_new_count_if_changed
+VERDICT preregister_unique_disposition=记事前失败 alt_source=rejected(no preregistered verified source, would need new version) defer=rejected(lookahead, breaks 2128 decision-time precheck) dry_run_only real_1214_signals=unverified no_pass_claim
+SUMMARY checks=18 pass=18 fail=0
