@@ -1,0 +1,103 @@
+== 2240 C5人工裁决落记格式规格：真实枚举校验 ==
+必填字段(12): ['record_id', 'applies_to', 'state_snapshot', 'per_item_exemption', 'adjudicator', 'adjudicator_role', 'adjudicated_at', 'snapshot_at', 'c6_relation', 'stop_relation', 'reason', 'conclusion_cap']
+[PASS] complete_record_deepest_bypass_only_rejudge valid=True outcome=REJUDGE_ONLY errs=[]
+[PASS] missing_field_invalid:record_id errors=['missing_field:record_id']
+[PASS] missing_field_invalid:applies_to errors=['missing_field:applies_to']
+[PASS] missing_field_invalid:state_snapshot errors=['missing_field:state_snapshot']
+[PASS] missing_field_invalid:per_item_exemption errors=['missing_field:per_item_exemption']
+[PASS] missing_field_invalid:adjudicator errors=['missing_field:adjudicator']
+[PASS] missing_field_invalid:adjudicator_role errors=['missing_field:adjudicator_role']
+[PASS] missing_field_invalid:adjudicated_at errors=['missing_field:adjudicated_at']
+[PASS] missing_field_invalid:snapshot_at errors=['missing_field:snapshot_at']
+[PASS] missing_field_invalid:c6_relation errors=['missing_field:c6_relation']
+[PASS] missing_field_invalid:stop_relation errors=['missing_field:stop_relation']
+[PASS] missing_field_invalid:reason errors=['missing_field:reason']
+[PASS] missing_field_invalid:conclusion_cap errors=['missing_field:conclusion_cap']
+[PASS] blank_or_none_any_required_field_invalid cases=36
+[PASS] per_item_missing_key_invalid:C1 
+[PASS] per_item_missing_key_invalid:C2 
+[PASS] per_item_missing_key_invalid:C3 
+[PASS] per_item_missing_key_invalid:C4 
+[PASS] per_item_extra_key_invalid:C5 
+[PASS] per_item_extra_key_invalid:C6 
+[PASS] per_item_extra_key_invalid:STOP 
+[PASS] per_item_ambiguous_value_invalid:'豁免' 
+[PASS] per_item_ambiguous_value_invalid:'yes' 
+[PASS] per_item_ambiguous_value_invalid:'ALL' 
+[PASS] per_item_ambiguous_value_invalid:'' 
+[PASS] per_item_ambiguous_value_invalid:None 
+[PASS] per_item_ambiguous_value_invalid:True 
+[PASS] missing_item_not_exempt_not_covered:C1 valid=True outcome=NO_GO+STOP
+[PASS] missing_item_not_exempt_not_covered:C2 valid=True outcome=NO_GO+STOP
+[PASS] missing_item_not_exempt_not_covered:C3 valid=True outcome=NO_GO+STOP
+[PASS] missing_item_not_exempt_not_covered:C4 valid=True outcome=NO_GO+STOP
+[PASS] 2235_17_rejudge_groups_replayed rejudge=17
+[PASS] 2235_15_missing_groups_covered_only_by_explicit_exemption missing15=15 flip_blocked=15
+[PASS] adjudicator_placeholder_invalid:'' 
+[PASS] adjudicator_placeholder_invalid:'待定' 
+[PASS] adjudicator_placeholder_invalid:'未核实' 
+[PASS] adjudicator_placeholder_invalid:'unknown' 
+[PASS] adjudicator_placeholder_invalid:'TBD' 
+[PASS] adjudicator_placeholder_invalid:None 
+[PASS] timestamp_invalid:naive_no_tz errors=['bad:adjudicated_at_not_iso8601_with_tz']
+[PASS] timestamp_invalid:naive_iso_no_tz errors=['bad:adjudicated_at_not_iso8601_with_tz']
+[PASS] timestamp_invalid:garbage errors=['bad:adjudicated_at_not_iso8601_with_tz']
+[PASS] timestamp_invalid:future_vs_replay errors=['bad:adjudicated_at_in_future']
+[PASS] timestamp_invalid:before_snapshot errors=['bad:adjudicated_before_snapshot']
+[PASS] timestamp_z_form_valid 
+[PASS] relation_field_invalid:c6_relation=EXEMPT_C6 
+[PASS] relation_field_invalid:c6_relation=视情况 
+[PASS] relation_field_invalid:c6_relation= 
+[PASS] relation_field_invalid:stop_relation=EXEMPT_STOP 
+[PASS] relation_field_invalid:stop_relation=部分豁免 
+[PASS] valid_record_does_not_exempt_c6 outcome=NO_GO+STOP
+[PASS] valid_record_does_not_exempt_any_stop_bit blocked=7/7
+[PASS] conclusion_cap_overreach_invalid:GO 
+[PASS] conclusion_cap_overreach_invalid:ENTER_S9 
+[PASS] conclusion_cap_overreach_invalid:PLACE_ORDER 
+[PASS] conclusion_cap_overreach_invalid:REJUDGE_OR_GO 
+[PASS] applies_to_mismatch_invalid 
+[PASS] stale_snapshot_any_bit_invalid_replay_required stale=6/6
+[PASS] invalid_record_main_path_still_rejudge_but_record_invalid valid=False outcome=REJUDGE_ONLY
+funnel: total_states=8192 rejudge_only=17 (with_valid_C5_record=16 main_path_no_C5=1) no_go_stop=8175
+[PASS] full_enumeration_8192_17_rejudge_8175_no_go rejudge=17 c5=16 main_only=1
+[PASS] outcome_never_go_s9_or_order outcomes=['NO_GO+STOP', 'REJUDGE_ONLY']
+[PASS] current_state_no_record_maintains_no_go_stop outcome=NO_GO+STOP（当前态据2235转引，未独立核实生产证据位）
+{
+  "example_valid_record": {
+    "record_id": "C5-EXAMPLE-0001",
+    "applies_to": "2233_two_gate_C5",
+    "state_snapshot": {
+      "C1": 0,
+      "C2": 0,
+      "C3": 0,
+      "C4": 0,
+      "C6": 1,
+      "STOP": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "per_item_exemption": {
+      "C1": "EXEMPT",
+      "C2": "EXEMPT",
+      "C3": "EXEMPT",
+      "C4": "EXEMPT"
+    },
+    "adjudicator": "示例裁决人甲",
+    "adjudicator_role": "示例角色（构造）",
+    "adjudicated_at": "2026-12-14T04:30:00+08:00",
+    "snapshot_at": "2026-12-14T04:00:00+08:00",
+    "c6_relation": "NOT_EXEMPT_C6_STILL_REQUIRED",
+    "stop_relation": "NOT_EXEMPT_STOP_STILL_REQUIRED",
+    "reason": "构造示例理由：逐项明示豁免C1-C4缺项，仅进重判。",
+    "conclusion_cap": "REJUDGE_ONLY_NOT_GO_NOT_S9"
+  }
+}
+checks: 62/62 passed
+conclusion: 缺任一必填字段落记无效须重演；齐全落记也只进REJUDGE_ONLY，不豁免C6/STOP、不自动GO/不入S9/不下单；当前无真实落记维持NO_GO+STOP，正式过线0。
