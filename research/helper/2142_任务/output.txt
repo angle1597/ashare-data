@@ -1,0 +1,41 @@
+== schema ==
+F2129=31 F2135=16 MERGED=48 (31+16+row_kind)
+MERGED_FIELDS=row_kind,check_month,check_date,ind_through,leg,sel126,sel252,f_act126,prev_state,state,w_full,w_half,w_nostop,counted,shadow_month_factor,nav_leg_full,nav_leg_half,nav_leg_nostop,nav_combo_full,nav_combo_half,nav_combo_nostop,episode_id,episode_shadow_factor,verdict,forgone_full,forgone_half,exec_executable,exec_filled,exec_slippage,half_lot_feasible,data_status,notes,trade_seq,exit_date,net_ret,nav,peak_nav,consec_loss,dd_from_peak,trigger_k3,trigger_k4,trigger_k5,trigger_k6,trigger_dd10,trigger_dd15,trigger_dd20,first_trigger_any,action
+MONTH_ONLY=28 TRADE_ONLY=16 SHARED=['row_kind', 'leg', 'data_status', 'notes']
+CHECK field_counts_31_16_48: PASS 
+CHECK no_duplicate_field_names: PASS exact-name overlap 2129∩2135=[]
+CHECK nav_semantic_disambiguation: PASS nav=62逐笔熔断净值;nav_leg/combo_*=月检三影子净值,互斥填充
+
+== dry-run rows ==
+MONTH 2026-12 leg=62 RECOVER->STOP w=(0.0,0.5,1.0) counted=0
+MONTH 2026-12 leg=W4 STOP->STOP w=(0.0,0.5,1.0) counted=0
+MONTH 2026-12 leg=PANIC STOP->STOP w=(0.0,0.5,1.0) counted=0
+MONTH 2027-01 leg=62 STOP->PENDING w=(None,None,None) counted=1
+MONTH 2027-01 leg=W4 STOP->PENDING w=(None,None,None) counted=1
+MONTH 2027-01 leg=PANIC STOP->PENDING w=(None,None,None) counted=1
+TRADE seq=1 exit=2027-01-15 net_ret=-5.00% nav=0.9500 peak=1.0000 consec=1 dd=-5.00% trig=[] first=None action=RECORD_ONLY
+TRADE seq=2 exit=2027-01-22 net_ret=-4.00% nav=0.9120 peak=1.0000 consec=2 dd=-8.80% trig=[] first=None action=RECORD_ONLY
+TRADE seq=3 exit=2027-01-29 net_ret=-6.00% nav=0.8573 peak=1.0000 consec=3 dd=-14.27% trig=['trigger_k3', 'trigger_dd10'] first=3 action=RECORD_ONLY
+TRADE seq=4 exit=2027-02-05 net_ret=-3.00% nav=0.8316 peak=1.0000 consec=4 dd=-16.84% trig=['trigger_k3', 'trigger_k4', 'trigger_dd10', 'trigger_dd15'] first=3 action=RECORD_ONLY
+TRADE seq=5 exit=2027-02-12 net_ret=+8.00% nav=0.8981 peak=1.0000 consec=0 dd=-10.19% trig=['trigger_dd10'] first=3 action=RECORD_ONLY
+TRADE seq=6 exit=2027-02-19 net_ret=-12.00% nav=0.7903 peak=1.0000 consec=1 dd=-20.97% trig=['trigger_dd10', 'trigger_dd15', 'trigger_dd20'] first=3 action=RECORD_ONLY
+TRADE seq=7 exit=2027-02-26 net_ret=+2.00% nav=0.8061 peak=1.0000 consec=0 dd=-19.39% trig=['trigger_dd10', 'trigger_dd15'] first=3 action=RECORD_ONLY
+CHECK merged_table_validate_clean: PASS rows=13 (month6+trade7) errs=[]
+CHECK month_rows_breaker_all_null: PASS 
+CHECK trade_rows_month_only_all_null: PASS 含counted/exec_*/episode_*/forgone_*全None,不污染月检计数与2117执行层
+CHECK dec2026_counted0_jan2027_pending_counted1: PASS 
+CHECK stop_weights_0_half_1: PASS 
+CHECK breaker_first_trigger_seq3: PASS 与2135干跑一致:首触发第3笔k3+dd10同触发
+CHECK breaker_k4_at_seq4_action_record_only: PASS 
+CHECK nav_identity: PASS final_nav=0.806122
+CHECK neg_breaker_field_on_month_row: PASS errs=["('M', '2026-12', '62') month row has breaker fields ['trigger_k3']"]
+CHECK neg_weight_on_trade_row: PASS errs=["('T', 1) trade row has month fields ['w_half']"]
+CHECK neg_counted_on_trade_row: PASS errs=["('T', 1) trade row has month fields ['counted']"]
+CHECK neg_dec2026_counted1: PASS errs=["('M', '2026-12', '62') 2026-12 counted must be 0"]
+CHECK neg_pending_with_weight: PASS errs=["('M', '2027-01', '62') PENDING row carries numeric"]
+CHECK neg_action_not_record_only: PASS errs=["('T', 1) action must be RECORD_ONLY"]
+CHECK neg_duplicate_month_key: PASS errs=["duplicate key ('M', '2026-12', '62')"]
+CHECK neg_breaker_wrong_leg: PASS errs=["('T', 1) breaker leg must be 62"]
+
+CHECKS 19/19 PASS
+CONCLUSION merged=48 fields (2129:31 + 2135:16 + row_kind:1), month6+trade7 constructed dry-run clean, conflicts captured by validator; rules unchanged, RECORD_ONLY, no pass claim.
