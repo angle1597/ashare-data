@@ -1,0 +1,43 @@
+SRC2120 odd_med=2.1283 score=4/5 boot_p10=0.9873 even_med=1.6787 score=3/5 seg24_26=0.9316 boot_p10=0.8774 full_med=3.7996 full_2026=0.9424
+SRC2114 bonf_m482=0.024099 ci_hi=0.088894 bonf_m2086=0.104295 ci_hi=0.384715
+SRC92 n=50 retire_mean_lt=0.005 keep_mean_ge=0.010_and_wkt_gt=2 band=[0.96,0.97] rp60<=0.5 hold1d cost0.5% from=2026-12-14
+SRC2117 slip_median_gt=0.0015 downgrade min_legs=30 buy_sell_each>=10 exec_wilson_hi_lt=0.90 stop audit_point_lt=0.95 milestones=30/43/97/385
+SRC2110 readiness live_0925_workflow=NO first_min_extractor=NO w4_leg_recorder=NO w4_own_kill_line_in_1665=NO checks33/33 (2115已补记录器脚本干跑,未装工作流未真抓取,见2115行)
+DAYS n=30 band=173.8 seq=286.2
+DAYS n=43 band=249.1 seq=410.2
+DAYS n=50 band=289.7 seq=477.0
+DAYS n=97 band=562.0 seq=925.4
+DAYS n=385 band=2230.5 seq=3672.9
+ZONE92 mean=0.004 wk_t=3.0 n=50 -> 退役
+ZONE92 mean=0.005 wk_t=3.0 n=50 -> 中间区:92原文未规定(未核实,不扩写)
+ZONE92 mean=0.009 wk_t=3.0 n=50 -> 中间区:92原文未规定(未核实,不扩写)
+ZONE92 mean=0.010 wk_t=2.0 n=50 -> 中间区:92原文未规定(未核实,不扩写)
+ZONE92 mean=0.010 wk_t=2.1 n=50 -> 维持观察
+ZONE92 mean=0.020 wk_t=1.0 n=50 -> 中间区:92原文未规定(未核实,不扩写)
+ZONE92 n=49 mean=0.020 wk_t=3.0 -> 未满50只记录不判定
+WILSON2117 n=30 stop_if_success<=23 ok_if_success>=None
+WILSON2117 n=43 stop_if_success<=34 ok_if_success>=43
+WILSON2117 n=97 stop_if_success<=81 ok_if_success>=94
+WILSON2117 n=385 stop_if_success<=334 ok_if_success>=359
+GAP1 92中间区[0.005,0.01)及>=0.01但周t<=2动作未规定
+GAP2 92净均值分子口径(全band信号vs顺序单票成交)未核实,127/152曾标须二选一
+GAP3 92周t周数/聚合口径未核实(50笔跨周数随频率变)
+GAP4 W4滑点线2110(1665未给不许借)vs2117(补0.15%借用线)冲突未裁定
+GAP5 滑点真实水平/冲击/排队未核实,纸面样本0笔,记录器未装工作流未真抓取
+GAP6 填充/可执行90%/95%为操作容忍线无收益实证(2117自标未核实)
+GAP7 退市覆盖/isST戳义/宇宙构建时点沿2120未核实
+GAP8 维持观察的升级路径:2120后无新预注册证据不得升级,新证据标准未核实
+CHECK odd_4of5_L5_fail PASS
+CHECK even_3of5_L2L5_fail PASS
+CHECK both_not_5of5_no_pass PASS
+CHECK bonf2086_nonsig PASS
+CHECK bonf482_ci_hi_nonsig PASS
+CHECK zone92_retire PASS
+CHECK zone92_keep PASS
+CHECK zone92_mid_undefined PASS
+CHECK zone92_under50_no_judge PASS
+CHECK days50_band_lt_seq PASS
+CHECK wilson97_stop81_ok94 PASS
+CHECK gaps_ge6 PASS
+CHECKS2125 12/12 PASS
+VERDICT2125 W4=观察/纸面(不上调不报过线);退役触发=92满50净均值<0.005 或 2117执行判停(滑点线冲突未裁定前只记录);维持=92满50净均值>=0.01且周t>2且执行未判停;中间区未规定不扩写;trials=0
