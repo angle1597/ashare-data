@@ -1,0 +1,27 @@
+ACTION E1 落点预期登记 phase=预登记 采集人=登记人(具体人未核实/待指派) 命令=预登记宣告落点唯一标识(渠道/群/邮箱)并落盘,事后补登不算(实际落点未核实) 落点=research/helper/2236_任务/evidence/e1_landing_expected/ 时刻=发送前完成预登记;落盘记ISO时刻,具体时刻未核实 executed=False
+ACTION E2 实际落点证据 phase=实收采集 采集人=独立采集人(具体人未核实/待指派,非发送人自证) 命令=采集实际落点标识+消息ID/回执/链接等可回查指针,口头声称不算(实际渠道工具未核实) 落点=research/helper/2236_任务/evidence/e2_landing_actual/ 时刻=发送后、2232核对判定前采集;落盘记ISO时刻,具体时刻未核实 executed=False
+ACTION E3 发送人预期授权 phase=预登记 采集人=登记人(具体人未核实/待指派) 命令=预登记授权发送人唯一标识并落盘,事后补登不算(授权发送人未核实) 落点=research/helper/2236_任务/evidence/e3_sender_expected/ 时刻=发送前完成预登记;落盘记ISO时刻,具体时刻未核实 executed=False
+ACTION E4 实际发送人证据 phase=实收采集 采集人=独立采集人(具体人未核实/待指派,非发送人自证) 命令=采集实际发送人唯一标识+来源指针(消息元数据/回执)(实际渠道工具未核实) 落点=research/helper/2236_任务/evidence/e4_sender_actual/ 时刻=发送后、2232核对判定前采集;落盘记ISO时刻,具体时刻未核实 executed=False
+ACTION E5 时刻预期窗登记 phase=预登记 采集人=登记人(具体人未核实/待指派) 命令=预登记宣告时刻窗(含日期与时区)并落盘,事后划窗不算(时刻窗未核实) 落点=research/helper/2236_任务/evidence/e5_window_expected/ 时刻=发送前完成预登记;落盘记ISO时刻,具体时刻未核实 executed=False
+ACTION E6 实际时刻证据 phase=实收采集 采集人=独立采集人(具体人未核实/待指派,非发送人自证) 命令=采集实际发送时刻(日期+时分秒+时区)+来源指针,无时区/格式不全判缺(实际渠道工具未核实) 落点=research/helper/2236_任务/evidence/e6_time_actual/ 时刻=发送后、2232核对判定前采集(采集时刻≠发送时刻);落盘记ISO时刻,具体时刻未核实 executed=False
+ACTION E8 实收原文证据 phase=实收采集 采集人=独立采集人(具体人未核实/待指派,非发送人自证) 命令=采集落点处实收全文+来源指针,摘要/转述不替代,供与E7逐字比对(实际渠道工具未核实) 落点=research/helper/2236_任务/evidence/e8_received_text/ 时刻=发送后、2232核对判定前采集;落盘记ISO时刻,具体时刻未核实 executed=False
+E7原文基准 available= True (不计入七位动作)
+CURRENT 宣告未生效
+CHECK slots_7_E1_E6_E8 PASS
+CHECK phase_split_pre3_post4 PASS
+CHECK pairs_E1E2_E3E4_E5E6 PASS
+CHECK each_slot_4_fields PASS
+CHECK landings_unique_under_helper PASS
+CHECK unverified_marked PASS
+CHECK pre_before_send_post_before_check PASS
+CHECK post_collectors_not_sender_selfcert PASS
+CHECK current_no_action_not_effective PASS
+CHECK missing_only_E1_not_effective PASS
+CHECK missing_only_E2_not_effective PASS
+CHECK missing_only_E3_not_effective PASS
+CHECK missing_only_E4_not_effective PASS
+CHECK missing_only_E5_not_effective PASS
+CHECK missing_only_E6_not_effective PASS
+CHECK missing_only_E8_not_effective PASS
+CHECK all_executed_check_only_not_auto_effective PASS
+SUMMARY checks=17 pass=17 fail=0 trials=0 正式过线=0
