@@ -1,0 +1,45 @@
+验收对象: ../2205_任务/run.py (2205改版稿校验器, 独立判据重演)
+[PASS] A1 go_code枚举恰四全名 ('GO_PAPER_MAIN', 'GO_RECORD_ONLY', 'GO_RECORD_ATTEMPTS_ONLY', 'GO_PAPER_EMPTY_RECORD')
+[PASS] A落点:GO_PAPER_MAIN errs=[]
+[PASS] A落点:GO_RECORD_ONLY errs=[]
+[PASS] A落点:GO_RECORD_ATTEMPTS_ONLY errs=[]
+[PASS] A落点:GO_PAPER_EMPTY_RECORD errs=[]
+[PASS] A6 fv=0永不落GO_PAPER_MAIN 
+[PASS] A简称/表外拒:ATTEMPTS_ONLY 
+[PASS] A简称/表外拒:EMPTY_RECORD 
+[PASS] A简称/表外拒:GO 
+[PASS] B1 gap_flag字段必填bool明示位 
+[PASS] B gap_flag拒:缺位 ['缺字段:gap_flag']
+[PASS] B gap_flag拒:None ['gap_flag非bool明示位:None']
+[PASS] B gap_flag拒:字符串'true' ["gap_flag非bool明示位:'true'"]
+[PASS] B gap_flag拒:整数1 ['gap_flag非bool明示位:1']
+[PASS] C七列:scenario_id 
+[PASS] C七列:dry_run_terminal 
+[PASS] C七列:measured_time 
+[PASS] C七列:measured_announcement 
+[PASS] C七列:measured_terminal 
+[PASS] C七列:measured_denom 
+[PASS] C七列:consistent_with_dry_run 
+[PASS] D五情形:A全顺 预置=GO_PAPER_MAIN 期望=GO_PAPER_MAIN
+[PASS] D五情形:B首FAIL回退成功 预置=GO_PAPER_MAIN 期望=GO_PAPER_MAIN
+[PASS] D五情形:C二次FAIL 预置=NO_GO_REFUSE_DENOM 期望=NO_GO_REFUSE_DENOM
+[PASS] D五情形:D污染 预置=GO_RECORD_ONLY 期望=GO_RECORD_ONLY
+[PASS] D五情形:E同刻 预置=NO_GO_REFUSE_DENOM 期望=NO_GO_REFUSE_DENOM
+[PASS] E未定义组(False, 1, 0, 0) derive=None且四码全拒
+[PASS] E未定义组(True, 0, 0, 1) derive=None且四码全拒
+[PASS] E未定义组(True, 0, 1, 1) derive=None且四码全拒
+[PASS] E未定义组(True, 0, 2, 1) derive=None且四码全拒
+[PASS] E未定义组(True, 1, 0, 1) derive=None且四码全拒
+[PASS] E未定义组(True, 1, 1, 1) derive=None且四码全拒
+[PASS] E未定义组(True, 1, 2, 1) derive=None且四码全拒
+[PASS] F1 全组合24组未定义集恰7组 实际7组=[(False, 1, 0, 0), (True, 0, 0, 1), (True, 0, 1, 1), (True, 0, 2, 1), (True, 1, 0, 1), (True, 1, 1, 1), (True, 1, 2, 1)]
+[PASS] F2 已定义17组四码全可达 
+
+== 残余探针(不计入2210判据, 仅记录) ==
+探针 scenario与dry_run_terminal不一致(A+GO_RECORD_ONLY): errs=[]
+探针 measured列任意值/consistent任意串: errs=[]
+探针 三前置全False仍过校验: errs=[]
+探针 不可能分母issued=0,attempts=0,fv=1落主码: errs=[]
+
+checks 35/35
+结论: 2210判据35/35, 采纳验收通过(文本层); 原模板未核实未替换、生产采纳未核实, 维持降级fail-closed, 只判据不下单, 正式过线0。
