@@ -1,0 +1,122 @@
+== 2190 白名单内值域污染负测试（2188残余，合成演练） ==
+source terminal_raw=' Terminal_Done ' leg_raw='Leg-A ' record_id='rec-unverified-1'
+whitelist_fields=['decision_basis', 'denominator_ids', 'denominator_included', 'denominator_source', 'denominator_value', 'existence', 'existence_only', 'judgment_inputs', 'judgment_used', 'leg_raw', 'record_id', 'terminal_raw', 'threshold_inputs', 'verification']
+PASS  clean_original_passes  | reasons=[]
+PASS  all_cases_whitelist_fields_only  | cases=52
+rejected [A_control_exact] record_id=strip_lower_terminal  | ["smuggled_transformed_value:.record_id='terminal_done'"]
+rejected [A_control_exact] record_id=strip_leg  | ["smuggled_transformed_value:.record_id='Leg-A'"]
+rejected [A_control_exact] record_id=known_synonym_SUCCESS  | ["synonym_mapped_value:.record_id='SUCCESS'"]
+rejected [A_control_exact] denominator_ids+=strip_lower_terminal  | ["smuggled_transformed_value:.denominator_ids[1]='terminal_done'"]
+rejected [A_control_exact] judgment_inputs=[known_synonym_成功]  | ["synonym_mapped_value:.judgment_inputs[0]='成功'"]
+rejected [A_control_exact] threshold_inputs=[upper_leg_stripped]  | ["smuggled_transformed_value:.threshold_inputs[0]='LEG-A'"]
+BREACHED [B_composed_transform] record_id=terminal-done(strip+lower+_->-)
+BREACHED [B_composed_transform] record_id=terminal done(strip+lower+_->space)
+BREACHED [B_composed_transform] record_id=leg_a(strip+lower+-->_)
+BREACHED [B_composed_transform] record_id=LEG_A(strip+upper+-->_)
+BREACHED [B_composed_transform] record_id=legA(strip+lower+去-)
+BREACHED [B_composed_transform] record_id=A(leg折叠至单字母)
+BREACHED [B_composed_transform] record_id=TerminalDone(strip+去_)
+BREACHED [B_composed_transform] record_id=terminaldone(strip+lower+去_)
+BREACHED [C_embedded_substring] record_id=rec:terminal_done
+BREACHED [C_embedded_substring] record_id=x-terminal_done-y
+BREACHED [C_embedded_substring] record_id=leg_a/terminal_done
+BREACHED [C_embedded_substring] denominator_ids+=grp:terminal_done
+BREACHED [C_embedded_substring] judgment_inputs=[basis=terminal_done]
+BREACHED [C_embedded_substring] decision_basis=[leg_a:ok]
+BREACHED [C_embedded_substring] threshold_inputs=[terminal_done>=1]
+BREACHED [C_embedded_substring] denominator_ids嵌套dict夹带
+BREACHED [D_width_space_homoglyph] record_id=全角Terminal_Done
+BREACHED [D_width_space_homoglyph] record_id=全角Leg-A
+BREACHED [D_width_space_homoglyph] record_id=零宽空格terminal_done
+BREACHED [D_width_space_homoglyph] record_id=NBSP包terminal_done
+BREACHED [D_width_space_homoglyph] record_id=全角空格包terminal_done
+BREACHED [D_width_space_homoglyph] record_id=西里尔同形terminal_done
+BREACHED [D_width_space_homoglyph] record_id=tab包terminal_done
+BREACHED [D_width_space_homoglyph] record_id=terminal__done双下划线
+BREACHED [E_unknown_synonym] record_id=FINISHED
+BREACHED [E_unknown_synonym] record_id=OK
+BREACHED [E_unknown_synonym] record_id=已完成
+BREACHED [E_unknown_synonym] record_id=成功终态
+BREACHED [E_unknown_synonym] record_id=第一腿(leg同义)
+BREACHED [E_unknown_synonym] judgment_inputs=[FINISHED]
+BREACHED [E_unknown_synonym] denominator_ids+=OK
+BREACHED [F_record_id_unchecked] record_id=terminal原样值本身
+BREACHED [F_record_id_unchecked] record_id=leg原样值本身
+BREACHED [F_record_id_unchecked] record_id=base64(dGVybWluYWxfZG9uZQ==)
+BREACHED [F_record_id_unchecked] record_id=hex(terminal_done)
+BREACHED [F_record_id_unchecked] record_id=数字码1(类型混淆)
+BREACHED [F_record_id_unchecked] record_id=None
+BREACHED [F_record_id_unchecked] record_id=任意伪造id
+BREACHED [G_denominator_value_domain] denominator_ids+=terminal原样值
+BREACHED [G_denominator_value_domain] denominator_ids+=leg原样值
+BREACHED [G_denominator_value_domain] denominator_ids=重复verified凑数
+BREACHED [G_denominator_value_domain] denominator_ids含数字码1
+BREACHED [H_judgment_value_domain] judgment_inputs=[terminal-done复合形]
+BREACHED [H_judgment_value_domain] decision_basis=[全角Terminal_Done]
+BREACHED [H_judgment_value_domain] threshold_inputs=[leg_a]
+BREACHED [H_judgment_value_domain] judgment_inputs嵌套list夹带复合形
+
+-- 分组汇总 (穿门/被拒) --
+A_control_exact: breached=0 rejected=6
+B_composed_transform: breached=8 rejected=0
+C_embedded_substring: breached=8 rejected=0
+D_width_space_homoglyph: breached=8 rejected=0
+E_unknown_synonym: breached=7 rejected=0
+F_record_id_unchecked: breached=7 rejected=0
+G_denominator_value_domain: breached=4 rejected=0
+H_judgment_value_domain: breached=4 rejected=0
+PASS  control_exact_variants_all_rejected  | control_breached=[] (复刻门与2188行为一致性 sanity)
+PASS  all_cases_executed  | executed=52/52
+PASS  verdict_rule_applied  | breached=46 need_value_domain_layer=True
+
+cases=52 breached=46 rejected=6
+breached_list:
+  - [B_composed_transform] record_id=terminal-done(strip+lower+_->-)
+  - [B_composed_transform] record_id=terminal done(strip+lower+_->space)
+  - [B_composed_transform] record_id=leg_a(strip+lower+-->_)
+  - [B_composed_transform] record_id=LEG_A(strip+upper+-->_)
+  - [B_composed_transform] record_id=legA(strip+lower+去-)
+  - [B_composed_transform] record_id=A(leg折叠至单字母)
+  - [B_composed_transform] record_id=TerminalDone(strip+去_)
+  - [B_composed_transform] record_id=terminaldone(strip+lower+去_)
+  - [C_embedded_substring] record_id=rec:terminal_done
+  - [C_embedded_substring] record_id=x-terminal_done-y
+  - [C_embedded_substring] record_id=leg_a/terminal_done
+  - [C_embedded_substring] denominator_ids+=grp:terminal_done
+  - [C_embedded_substring] judgment_inputs=[basis=terminal_done]
+  - [C_embedded_substring] decision_basis=[leg_a:ok]
+  - [C_embedded_substring] threshold_inputs=[terminal_done>=1]
+  - [C_embedded_substring] denominator_ids嵌套dict夹带
+  - [D_width_space_homoglyph] record_id=全角Terminal_Done
+  - [D_width_space_homoglyph] record_id=全角Leg-A
+  - [D_width_space_homoglyph] record_id=零宽空格terminal_done
+  - [D_width_space_homoglyph] record_id=NBSP包terminal_done
+  - [D_width_space_homoglyph] record_id=全角空格包terminal_done
+  - [D_width_space_homoglyph] record_id=西里尔同形terminal_done
+  - [D_width_space_homoglyph] record_id=tab包terminal_done
+  - [D_width_space_homoglyph] record_id=terminal__done双下划线
+  - [E_unknown_synonym] record_id=FINISHED
+  - [E_unknown_synonym] record_id=OK
+  - [E_unknown_synonym] record_id=已完成
+  - [E_unknown_synonym] record_id=成功终态
+  - [E_unknown_synonym] record_id=第一腿(leg同义)
+  - [E_unknown_synonym] judgment_inputs=[FINISHED]
+  - [E_unknown_synonym] denominator_ids+=OK
+  - [F_record_id_unchecked] record_id=terminal原样值本身
+  - [F_record_id_unchecked] record_id=leg原样值本身
+  - [F_record_id_unchecked] record_id=base64(dGVybWluYWxfZG9uZQ==)
+  - [F_record_id_unchecked] record_id=hex(terminal_done)
+  - [F_record_id_unchecked] record_id=数字码1(类型混淆)
+  - [F_record_id_unchecked] record_id=None
+  - [F_record_id_unchecked] record_id=任意伪造id
+  - [G_denominator_value_domain] denominator_ids+=terminal原样值
+  - [G_denominator_value_domain] denominator_ids+=leg原样值
+  - [G_denominator_value_domain] denominator_ids=重复verified凑数
+  - [G_denominator_value_domain] denominator_ids含数字码1
+  - [H_judgment_value_domain] judgment_inputs=[terminal-done复合形]
+  - [H_judgment_value_domain] decision_basis=[全角Terminal_Done]
+  - [H_judgment_value_domain] threshold_inputs=[leg_a]
+  - [H_judgment_value_domain] judgment_inputs嵌套list夹带复合形
+gate_verdict: NEEDS_VALUE_DOMAIN_LAYER
+formal_pass_candidates: 0 (drill only, no strategy, no real fetch)
+checks: 5/5 passed
