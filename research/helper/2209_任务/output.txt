@@ -1,0 +1,50 @@
+DRAFT D04 落点:2186逐分钟表09:10行(汇总判定行)末尾追加 || 稿文:09:10汇总判定为REVIEW或RED时, 当分钟即降级宣告(不等09:12宣告行), 宣告同分钟连带临时停记(R1): 冻结入账/分母/汇总, 至对现行sha重跑2177式核对恢复VALID且停记矩阵重判为止; GREEN/AMBER不触发本行降级与停记; 判定不出仍DUE禁落码不新触发, 由09:25出窗判定覆盖; 09:12宣告行只复述09:10已宣告状态, 不得改判、不得沿用降级前不停/暂缓判定。
+DRAFT D05 落点:2186降级宣告时点汇总段首总则行(紧接段首句之后、原①之前插入)为R2唯一落点行; 09:01/09:02/09:10/09:25四降级行各加交叉引用句: 同刻合并见汇总段首R2总则行 || 稿文:R2同刻合并宣告(总则, 适用于09:01/09:02/09:10/09:25任一降级分钟): 降级触发与停记判定落记时钟时点同分钟时, 只发一条合并宣告, 优先序降级>停>不停, 宣告须写明两触发源(降级触发源+停记矩阵行号/判定)与判定落记时钟时点; 不得双发, 不得先发不停/暂缓再补降级。
+DRAFT D06 落点:2186降级宣告时点汇总段首R3总则行(紧接R2总则行之后插入)为R3触发定义落点; 09:01/09:02/09:10/09:25四降级行各加交叉引用句: 自动作废见汇总段首R3总则行; 09:12行原R3句保留但降为复述, 不再是唯一触发落点 || 稿文:R3触发时点=任一降级宣告分钟(09:01/09:02/09:10/09:25, 含09:25 EXPIRED_DEGRADED, 不以09:12宣告行为限): 降级宣告分钟之前已落记的不停/暂缓判定(2183行7-10)自动作废, 恢复后重判、不得沿用; 停判定(2183行1-6)不作废、只严不松; 09:25才降级时即使09:12行已过, 本条仍在09:25当分钟生效, 作废此前全部不停/暂缓判定。
+DRAFT X01附 落点:2186降级宣告时点汇总段首句改字一处(唯一非新增改动, 逐条说明) || 稿文:段首句降级宣告时点汇总(三个, 互不等待)改(四个, 互不等待), 并列①09:01 ②09:02 ③09:10 REVIEW/RED ④09:25; 理由: 原文同段已明示REVIEW/RED在09:10判定出即宣告, 2193的120组合按四时点计, 三个为计数笔误; 不改任一原判定/时点/状态码, 改后重验120组合(C01-C04)。
+REPLAY D01 [2186逐行diff] PASS 2200稿09:01行R1
+REPLAY D02 [2186逐行diff] PASS 2200稿09:02行R1
+REPLAY D03 [2186逐行diff] PASS 2200稿09:25行R1
+REPLAY D04 [2186逐行diff] PASS 2209补稿D04: 09:10行REVIEW/RED当分钟降级+R1, GREEN/AMBER不触发
+REPLAY D05 [2186逐行diff] PASS 2209补稿D05: 落点=汇总段首R2总则行+四行交叉引用
+REPLAY D06 [2186逐行diff] PASS 2209补稿D06: 触发=任一降级分钟含09:25, 09:12降为复述
+REPLAY E01 [2183逐行diff] PASS 2200稿2183表头R4列
+REPLAY E02 [2183逐行diff] PASS 2200稿无时点fail-closed
+REPLAY E03 [2183逐行diff] PASS 2200稿行7-10逐行注作废
+REPLAY E04 [2183逐行diff] PASS 2200稿行1-6逐行注不作废
+REPLAY X01 [diff完整性] PASS 新增=D01-D06/E01-E04落点句; 唯一改字三个->四个已逐条说明并重验120
+REPLAY X02 [diff完整性] PASS 条款写全; 执行证据未核实(见EXEC_PENDING)
+REPLAY X03 [diff完整性] PASS 条款写全; 同批替换未发生
+REPLAY X04 [diff完整性] PASS 条款写全
+REPLAY C01 [120组合] PASS 降级4时点x停记10行x相对序3=120, 口径未改小
+REPLAY C02 [120组合] PASS 旧口径复现冲突96 by={'downgrade_first': 40, 'same': 40, 'stop_first': 16} 干净24
+REPLAY C03 [120组合] PASS 补稿后冲突0/120, 每组合恰一处置
+REPLAY C04 [120组合] PASS 三时点子集90旧冲突72补稿后0
+REPLAY S01 [三情形] PASS 2200三情形终态不变
+REPLAY S02 [三情形] PASS 2186 S1 VALID/S2 STALE/S3 DUE->EXPIRED: 补稿不改三情形判定/时点, 仅加停记连带
+REPLAY S03 [三情形] PASS 2183 A/B/C/盲区/二次FAIL终态不变: 补稿只加时点列与作废注
+REPLAY U01 [未采纳降级明示] PASS 明示条款写全; 执行卡落点未核实
+REPLAY U02 [未采纳降级明示] PASS 明示冲突现状
+REPLAY U03 [未采纳降级明示] PASS 明示fail-closed处置
+REPLAY U04 [未采纳降级明示] PASS 明示部分采纳按未采纳
+REPLAY V01 [验收裁决] PASS 裁决规则写全
+REPLAY V02 [验收裁决] PASS 条款写全; 验收人未定
+REPLAY V03 [验收裁决] PASS 只到文本层, 正式过线0
+COMBOS total=120 old_conflicts=96 by_order={'downgrade_first': 40, 'same': 40, 'stop_first': 16} clean=24 verbatim2200_conflicts=24 by={'downgrade_first': 10, 'same': 10, 'stop_first': 4} supplemented_conflicts=0 subset90_old=72
+SCENARIOS {'A': 'GO_PAPER_MAIN', 'B': 'GO_PAPER_MAIN', 'C': 'NO_GO_REFUSE_DENOM'} unchanged=True
+DOWNGRADE_TEXT 【未采纳降级明示】2200的R1-R4修订稿(含2209补D04-D06)尚未通过采纳验收(2186/2183原文未替换或必过项未全过), R1-R4未生效; 以2186/2183原文为准。现规格降级宣告与停记宣告120组合冲突96未清零, 不得宣称时序一致; 降级宣告后冻结入账/分母/汇总, 降级前不停/暂缓判定不得沿用, 直至采纳验收通过或人工裁决落记。正式过线0。
+VERDICT text_layer=ACCEPT_TEXT_ONLY replay_pass=28/28 failed=[]
+VERDICT execution_layer=NOT_ADOPTED_DOWNGRADE pending=['原文未替换(2186/2183 sha与2207记录一致)', 'X02替换后sha未产生', 'X03同批替换未发生', 'U01执行卡明示落点未核实', 'V02验收人未定']
+PASS check1
+PASS check2
+PASS check3
+PASS check4
+PASS check5
+PASS check6
+PASS check7
+PASS check8
+PASS check9
+PASS check10
+PASS check11
+PASS check12
+SUMMARY checks=12 pass=12 fail=0
