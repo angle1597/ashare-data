@@ -1,0 +1,34 @@
+TIMELINE 09:25竞价核查(2152五项降级:isST留空记事前失败/竞价字段缺记missing_auction不用open冒充) -> 09:31首分钟(end取09:31bar/HF硬拒不静默改) -> 盘后入账(2151分支归属+2153模板逐腿一行) -> 判停检查位(2137里程碑,未达不偷看)
+EVENT leg=62冷门 branch=F2 terminal=PRECHECK_FAIL rate_hit=executable stage=09:25 isST留空ISST_BLANK_1209_1211事前失败(2152 GAP降级)
+EVENT leg=62冷门 branch=F3c terminal=FILLED rate_hit=none stage=09:31 填充已证滑点样本在
+EVENT leg=62冷门 branch=G0 terminal=NOT_ISSUED rate_hit=none stage=09:25 gate关已知未发出不计分母
+EVENT leg=W4 branch=F3a terminal=FILLED rate_hit=slip_only stage=09:31 填充已证capture_ts坏滑点样本缺失两率不打
+EVENT leg=W4 branch=F5 terminal=ATTEMPT_UNFILLED rate_hit=fill stage=09:31 已证可执行填充未证记录器C2b
+EVENT leg=恐慌 branch=F0a terminal=A(day) rate_hit=none stage=盘后 无信号+心跳评估证据zero_day
+EVENT leg=正式09:32 branch=F2 terminal=PRECHECK_FAIL rate_hit=executable stage=09:25 资格源缺口事前失败已证
+EVENT leg=正式09:32 branch=F6 terminal=PRECHECK_FAIL rate_hit=executable stage=盘后 issued已知事前核查未证C2a
+ROW date=2026-12-14(构造) leg=62冷门 day_kind=NORMAL heartbeat_evidence=NA-有信号腿 issued=2 precheck_fail=1 attempts=1 filled=1 not_issued=1 executable_rate=0.5 fill_rate=1.0 cum_issued=2 cum_attempts=1 cum_executable_success=1 cum_fill_success=1 stop_check_executable=未达里程碑 stop_check_fill=未达里程碑 zero_days=0 missing_days=0 slippage_p95=构造样本n=1不算p95 notes=F2:isST留空ISST_BLANK_1209_1211事前失败(2152 GAP降级);F3c:填充已证滑点样本在;G0:gate关已知未发出不计分母
+ROW date=2026-12-14(构造) leg=W4 day_kind=NORMAL heartbeat_evidence=NA-有信号腿 issued=2 precheck_fail=0 attempts=2 filled=1 not_issued=0 executable_rate=1.0 fill_rate=0.5 cum_issued=2 cum_attempts=2 cum_executable_success=2 cum_fill_success=1 stop_check_executable=未达里程碑 stop_check_fill=未达里程碑 zero_days=0 missing_days=0 slippage_p95=NA(n=0) notes=F3a:填充已证capture_ts坏滑点样本缺失两率不打;F5:已证可执行填充未证记录器C2b
+ROW date=2026-12-14(构造) leg=恐慌 day_kind=A heartbeat_evidence=有(构造) issued=0 precheck_fail=0 attempts=0 filled=0 not_issued=0 executable_rate=NA fill_rate=NA cum_issued=0 cum_attempts=0 cum_executable_success=0 cum_fill_success=0 stop_check_executable=未达里程碑 stop_check_fill=未达里程碑 zero_days=1 missing_days=0 slippage_p95=NA(n=0) notes=F0a:无信号+心跳评估证据zero_day
+ROW date=2026-12-14(构造) leg=正式09:32 day_kind=B heartbeat_evidence=NA-有信号腿 issued=2 precheck_fail=2 attempts=0 filled=0 not_issued=0 executable_rate=0.0 fill_rate=NA cum_issued=2 cum_attempts=0 cum_executable_success=0 cum_fill_success=0 stop_check_executable=未达里程碑 stop_check_fill=未达里程碑 zero_days=0 missing_days=0 slippage_p95=NA(n=0) notes=F2:资格源缺口事前失败已证;F6:issued已知事前核查未证C2a
+TOTAL {'issued': 6, 'precheck_fail': 3, 'attempts': 3, 'filled': 2, 'not_issued': 1, 'zero_days': 1, 'missing_days': 0} executable_rate=0.5 fill_rate=0.6667
+CHECK fields21 PASS
+CHECK four_legs_one_row_each PASS
+CHECK conservation_per_leg_issued=pre+att PASS
+CHECK conservation_total PASS
+CHECK filled_le_attempts PASS
+CHECK partition_events_no_double_no_漏 PASS
+CHECK branch_coverage_G0_F0a_F2_F3a_F3c_F5_F6 PASS
+CHECK A_leg_zero_day_issued0_rateNA PASS
+CHECK B_leg_all_precheck_fillNA_not0pct PASS
+CHECK not_issued_excluded_from_denominator PASS
+CHECK slip_only_filled_not_hit_rates PASS
+CHECK cum_equals_day1 PASS
+CHECK stop_checks_not_reached_no_peek PASS
+CHECK stop_boundary_2137_repro PASS
+CHECK missing_days0_no_C1 PASS
+CHECK timeline_stages_covered PASS
+CHECK neg_filled_gt_attempts_detected PASS
+CHECK neg_A_without_heartbeat_would_be_C1 PASS
+SUMMARY checks=18 pass=18 fail=0
+VERDICT 2158_first_day_drill_four_leg_mixed conservation_ok dry_run_only no_fetch no_order no_pass_claim
