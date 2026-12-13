@@ -1,0 +1,29 @@
+PASS 174行修订稿全过 rows=174 errs=0
+PASS 174行原2150误报复现 误报行=174 错误实例=201(data_status174+HALVE27)
+PASS HALVE分布复现 {'62': 3, 'W4': 11, 'PANIC': 13}
+PASS 落点3行counted=0日期None过 
+PASS 模板3行PENDING日期None过 
+PASS REDUCE被拒(state) ['BAD_ENUM:state']
+PASS REDUCE被拒(prev) ['BAD_ENUM:prev_state']
+PASS FALSE_STOP被拒 ['BAD_ENUM:verdict']
+PASS CENSORED作verdict被拒 ['BAD_ENUM:verdict']
+PASS 简写MISSED被拒 ['BAD_ENUM:verdict']
+PASS censored=2被拒 ['BAD_RANGE:censored']
+PASS censored=True被拒 ['BAD_RANGE:censored']
+PASS data_status=OK被拒 ['BAD_ENUM:data_status']
+PASS check_date=UNVERIFIED被拒 ['BAD_FORMAT:check_date']
+PASS ind_through=UNVERIFIED被拒 ['BAD_FORMAT:ind_through']
+PASS counted=1非PENDING日期None被拒 ['MISSING:check_date']
+PASS 2026-12 counted=1被拒 ['BAD_RANGE:2026-12须counted=0']
+PASS 小写panic被拒 ['BAD_ENUM:leg']
+PASS state=HOLD被拒 ['BAD_ENUM:state']
+PASS HALVE state+prev过 []
+PASS MISSED_GAIN+censored=1正交过 []
+PASS AVOIDED_LOSS+censored=1共现过(2155实证2段) []
+PASS verdict=None+censored=1过 []
+PASS data_status月检None过 []
+PASS data_status月末填VERIFIED过 []
+PASS 逐笔data_status=None仍拒(维持R未核实) ['MISSING:data_status']
+PASS 逐笔data_status填值过 
+checks 27/27 PASS
+边界:174行为按2155计数合成的结构复现(HALVE分布/data_status恒None),非真实账本逐行数据,其余档位分布未核实;不改2129生成器,生成器占位UNVERIFIED->None仍待后续执行;不报过线
