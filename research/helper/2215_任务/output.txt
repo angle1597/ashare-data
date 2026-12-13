@@ -1,0 +1,35 @@
+ITEM F1 原文已替换(2209未核实1) slots=5 evidence=['2186替换后blob_sha', '2183替换后blob_sha', '两文件含R1-R4落点句的diff', '替换时点落记', 'PAT get-file status200复核记录']
+  pass_if: 两文件sha均!=替换前sha且diff含D01-D06/E01-E04落点句
+  if_fail: 任一未换=未采纳降级
+ITEM F2 X02替换后sha已产生且验收绑定(2209未核实2) slots=5 evidence=['2186替换前/后sha对', '2183替换前/后sha对', '验收记录所对sha', '验收时点', '复拉sha与记录一致的核对结果']
+  pass_if: 验收所对sha==复拉的替换后sha(两文件)且!=替换前sha;对草稿sha/旧sha验收无效
+  if_fail: sha未产生/不一致/对旧sha=未采纳降级,须对现行sha重验
+ITEM F3 X03同批替换(2209未核实3) slots=3 evidence=['同批commit_sha或batch_id', '该批文件清单含2186与2183两文件', '两文件替换时点落记']
+  pass_if: 同一commit/batch同时含两文件;只换一份或分批无关联记录=不过
+  if_fail: 未同批=未采纳降级,补齐另一份后整批重验28项
+ITEM F4 U01执行卡明示落点(2209未核实4) slots=4 evidence=['执行卡路径/编号', '明示所在行/段落定位', '明示文本摘录或其hash', '落记时点']
+  pass_if: 未采纳期卡上四要素齐(未生效以原文为准/冲突96未清零不得宣称一致/fail-closed冻结且不停暂缓不沿用/部分采纳按未采纳);采纳后卡更新为已采纳态并引替换后sha,不得提前宣称一致
+  if_fail: 落点找不到/要素缺一=按U01未满足,未采纳降级,不得默认已明示
+ITEM F5 V02验收人已定且独立(2209未核实5) slots=4 evidence=['验收人姓名/标识', '验收人!=修订稿作者的声明', '验收时点', '验收结论落记(28项逐项+所对替换后sha)']
+  pass_if: 验收人已定、!=作者、结论对替换后sha且28/28全过;作者自验无效
+  if_fail: 未定/自验/结论未绑sha=未采纳降级
+CURRENT verdict=NOT_ADOPTED_DOWNGRADE failed=['F1', 'F2', 'F3', 'F4', 'F5', 'TEXT28_ON_REPLACED_SHA']
+CHECK C01_current_downgrade PASS failed=['F1', 'F2', 'F3', 'F4', 'F5', 'TEXT28_ON_REPLACED_SHA']
+CHECK C02_before_sha_recorded PASS {'2186': '0338bb5f6cbf5d7627a04589c6ff98e9c7c89e0d', '2183': '7b25807ce84fad38aa8af4ebeff9252eec8f8c71'}
+CHECK C03_five_items PASS 
+CHECK C04_each_has_slots_cond_disp PASS 
+HYPOTHETICAL_ALL_PASS verdict=ADOPT_EXECUTION failed=[]
+CHECK C05_all_pass_adopts PASS 
+CHECK C06_single_flip_all_downgrade PASS flips=[True, True, True, True, True]
+CHECK C07_text28_must_be_on_replaced_sha PASS 
+SCENARIO only_2186 verdict=NOT_ADOPTED_DOWNGRADE failed=['F1', 'F3']
+SCENARIO author_self_accept verdict=NOT_ADOPTED_DOWNGRADE failed=['F5']
+SCENARIO card_no_location verdict=NOT_ADOPTED_DOWNGRADE failed=['F4']
+SCENARIO accept_on_old_sha verdict=NOT_ADOPTED_DOWNGRADE failed=['F2']
+CHECK C08_partial_scenarios_all_downgrade PASS 
+CHECK C09_no_substitute_evidence PASS 
+CHECK C10_no_threshold_rescue PASS 判据:不扫阈值/不换口径/不换证据位救活,缺位只补证据后整批重验
+CHECK C11_downgrade_consequence PASS 未齐维持:以2186/2183原文为准,R1-R4未生效,冲突96未清零,冻结入账/分母/汇总,不停暂缓不沿用,正式过线0
+CHECK C12_formal_pass_zero PASS 本项只判据不改原文不下单;即使全过也只到执行层采纳,非策略过线,292分半门槛不变
+SUMMARY checks=12 pass=12 fail=0
+VERDICT current=NOT_ADOPTED_DOWNGRADE adopt_rule=all5_evidence+text28_on_replaced_sha formal_pass=0
