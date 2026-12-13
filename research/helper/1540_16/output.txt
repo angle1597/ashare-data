@@ -1,0 +1,93 @@
+panel dates 2023-12-12..2026-12-11 D=727 codes_with_rows=3282 rows=2313238
+funnel0 stock-days with row: 2313238
+funnel1 T eligible (close>=3, isST==0 that day, prev_close>0): 2086720
+funnel2 T close at limit-up (close>=rhu(prev_close*1.10) & gain>=9.5%): 39840
+  diag: of signals close==high: 39822 (99.95%); T one-word (O=H=L=C): 2973
+funnel3 signals with a next panel day: 39840 (dropped at panel end 0)
+funnel4 T+1 row exists (not suspended/no row): 39764 (99.81% of signals)
+funnel5 T+1 isST==0 known: 39668; isST missing/other: 172 (missing=172, ST=1=0)
+funnel6 base for fill classification (row + non-ST T+1): 39668
+class A_fillable_open_below_limit: 35035 (88.32% of base, 87.94% of all signals)
+class B_open_at_limit_intraday_opened: 2512 (6.33% of base, 6.31% of all signals)
+class C_oneword_sealed: 2103 (5.30% of base, 5.28% of all signals)
+class D_open_above_limit_data_anomaly: 18 (0.05% of base, 0.05% of all signals)
+FILL RATE A/base=88.3206%  A/all_signals=87.9393%
+T+1 open gap vs close_T (base): mean 2.3196% median 1.4898% p10 -2.2375% p90 9.9723% share gap<0 27.46% share gap>=9.5% 13.01%
+
+-- fill rate by T year --
+2023: signals=473 base=473 A=417 B=27 C=29 fill/base=88.16% fill/all=88.16%
+2024: signals=12962 base=12948 A=10796 B=1284 C=861 fill/base=83.38% fill/all=83.29%
+2025: signals=12686 base=12657 A=11216 B=692 C=740 fill/base=88.61% fill/all=88.41%
+2026: signals=13719 base=13590 A=12606 B=509 C=473 fill/base=92.76% fill/all=91.89%
+
+-- fill rate by T one-word vs not --
+T_oneword: signals=2973 base=2963 A=1300 B=718 C=939 fill/base=43.87%
+T_not_oneword: signals=36867 base=36705 A=33735 B=1794 C=1164 fill/base=91.91%
+
+exit_T+1close_DIAG_not_executable: usable 35035/35035 censored 0 deferred>0 0
+
+exit_T+2close_EXEC_hold1: usable 35034/35035 censored 1 deferred>0 2033
+
+exit_T+5close_EXEC: usable 34983/35035 censored 52 deferred>0 1470
+
+exit_T+6close_EXEC_hold5: usable 34962/35035 censored 73 deferred>0 1320
+
+[exit_T+1close_DIAG_not_executable] gross: n=35035 mean=-0.1902% median=-0.3777% win=47.19% p10=-6.5002% p90=6.5127% sd=5.1748%
+  cost 0.25%: n=35035 mean=-0.4398% median=-0.6268% win=45.51% p10=-6.7340% p90=6.2464% sd=5.1618%
+  cost 0.50%: n=35035 mean=-0.6893% median=-0.8758% win=43.59% p10=-6.9677% p90=5.9801% sd=5.1489%
+  cost 1.00%: n=35035 mean=-1.1883% median=-1.3739% win=39.83% p10=-7.4352% p90=5.4476% sd=5.1230%
+
+[exit_T+2close_EXEC_hold1] gross: n=35034 mean=-0.6308% median=-0.9940% win=44.21% p10=-10.1887% p90=10.2345% sd=8.3832%
+  cost 0.25%: n=35034 mean=-0.8792% median=-1.2416% win=43.11% p10=-10.4132% p90=9.9589% sd=8.3623%
+  cost 0.50%: n=35034 mean=-1.1276% median=-1.4891% win=41.75% p10=-10.6377% p90=9.6833% sd=8.3413%
+  cost 1.00%: n=35034 mean=-1.6244% median=-1.9841% win=38.97% p10=-11.0868% p90=9.1321% sd=8.2994%
+
+[exit_T+5close_EXEC] gross: n=34983 mean=-1.3098% median=-2.4419% win=39.80% p10=-15.5854% p90=13.9132% sd=12.9003%
+  cost 0.25%: n=34983 mean=-1.5565% median=-2.6858% win=39.10% p10=-15.7964% p90=13.6284% sd=12.8680%
+  cost 0.50%: n=34983 mean=-1.8033% median=-2.9297% win=38.14% p10=-16.0074% p90=13.3436% sd=12.8358%
+  cost 1.00%: n=34983 mean=-2.2967% median=-3.4174% win=36.14% p10=-16.4295% p90=12.7741% sd=12.7713%
+
+[exit_T+6close_EXEC_hold5] gross: n=34962 mean=-1.4989% median=-2.8240% win=39.03% p10=-16.5681% p90=14.4299% sd=13.9152%
+  cost 0.25%: n=34962 mean=-1.7451% median=-3.0669% win=38.27% p10=-16.7767% p90=14.1438% sd=13.8804%
+  cost 0.50%: n=34962 mean=-1.9914% median=-3.3099% win=37.39% p10=-16.9852% p90=13.8578% sd=13.8456%
+  cost 1.00%: n=34962 mean=-2.4839% median=-3.7958% win=35.70% p10=-17.4024% p90=13.2856% sd=13.7760%
+
+EW benchmark matched [exit_T+1close_DIAG_not_executable]: n=35035 bench_mean=0.1055% trade_gross_mean=-0.1902% excess_mean=-0.2957% excess_median=-0.6319%
+
+EW benchmark matched [exit_T+2close_EXEC_hold1]: n=35034 bench_mean=0.1697% trade_gross_mean=-0.6308% excess_mean=-0.8005% excess_median=-1.3253%
+
+EW benchmark matched [exit_T+5close_EXEC]: n=34983 bench_mean=0.3221% trade_gross_mean=-1.3098% excess_mean=-1.6319% excess_median=-3.0145%
+
+EW benchmark matched [exit_T+6close_EXEC_hold5]: n=34962 bench_mean=0.3749% trade_gross_mean=-1.4989% excess_mean=-1.8738% excess_median=-3.4405%
+EW daily index (close-close, gross): terminal=1.1000 mdd=-29.59% days=723
+
+-- random control: same entry dates/count, random fillable pool stock, 30 seeds (gross mean per seed) --
+[exit_T+2close_EXEC_hold1] random mean-of-trades: seed median=0.1744% p10=0.1436% p90=0.1932% vs actual gross mean=-0.6308%
+[exit_T+6close_EXEC_hold5] random mean-of-trades: seed median=0.3760% p10=0.3275% p90=0.3988% vs actual gross mean=-1.4989%
+
+[exit_T+2close_EXEC_hold1] net0.5% by entry year:
+  2023: n=366 mean=-1.6284% median=-2.3902% win=39.34% p10=-14.4383% p90=12.7727% sd=10.0785%
+  2024: n=10806 mean=-1.4720% median=-1.8029% win=40.41% p10=-11.7134% p90=10.1025% sd=8.9416%
+  2025: n=11213 mean=-1.0604% median=-1.5855% win=40.51% p10=-10.1023% p90=9.7285% sd=8.1353%
+  2026: n=12649 mean=-0.8784% median=-1.1342% win=44.05% p10=-10.1039% p90=9.2660% sd=7.9147%
+  seg_2023-12-12..2025-12-31: n=22385 mean=-1.2684% median=-1.6940% win=40.44% p10=-10.9784% p90=9.9648% sd=8.5700%
+  seg_2026: n=12649 mean=-0.8784% median=-1.1342% win=44.05% p10=-10.1039% p90=9.2660% sd=7.9147%
+  note: 2021-23 segment unavailable in 3y data (only 2023-12-12..), unverified
+
+[exit_T+6close_EXEC_hold5] net0.5% by entry year:
+  2023: n=366 mean=-4.6706% median=-6.3296% win=30.05% p10=-23.6527% p90=12.4382% sd=16.1632%
+  2024: n=10806 mean=-2.2710% median=-3.7688% win=36.72% p10=-17.8948% p90=14.8205% sd=14.8864%
+  2025: n=11212 mean=-1.6003% median=-3.0778% win=36.96% p10=-15.6587% p90=13.1930% sd=13.2488%
+  2026: n=12578 mean=-2.0218% median=-3.0995% win=38.57% p10=-17.1670% p90=13.7485% sd=13.3431%
+  seg_2023-12-12..2025-12-31: n=22384 mean=-1.9743% median=-3.4187% win=36.73% p10=-16.8994% p90=13.9341% sd=14.1204%
+  seg_2026: n=12578 mean=-2.0218% median=-3.0995% win=38.57% p10=-17.1670% p90=13.7485% sd=13.3431%
+  note: 2021-23 segment unavailable in 3y data (only 2023-12-12..), unverified
+weekly [exit_T+2close_EXEC_hold1] net: weeks=155 weekly_mean=-1.3043% t=-6.741
+weekly [exit_T+2close_EXEC_hold1] exc: weeks=155 weekly_mean=-1.4257% t=-13.255
+weekly [exit_T+6close_EXEC_hold5] net: weeks=154 weekly_mean=-2.4307% t=-5.777
+weekly [exit_T+6close_EXEC_hold5] exc: weeks=154 weekly_mean=-2.5388% t=-10.735
+sequential 1-position [exit_T+2close_EXEC_hold1] net0.5% 30 seeds: trades median=347 terminal median=0.0019 p10=0.0007 p90=0.0126 mdd(trade-curve) median=-99.81%
+sequential 1-position [exit_T+6close_EXEC_hold5] net0.5% 30 seeds: trades median=120 terminal median=0.0169 p10=0.0059 p90=0.0806 mdd(trade-curve) median=-98.87%
+
+trial count: 1 rule x 4 exit offsets x 3 costs = 12 cells + EW + random(30 seeds x2) + sequential(30 seeds x2); no parameter scan.
+caveats: unadjusted prices; prev_close=prior close not official preclose (ex-div days may misclassify limit); open<limit assumed fillable at open print (queue/partial fill unverified); B class excluded from returns.
