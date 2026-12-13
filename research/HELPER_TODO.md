@@ -2060,3 +2060,30 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1592. W4占用删失全样本：137信号执行入选0/30笔数与占用来源构成（只审计不裁定）。交付 research/helper/1592_task/（report.md+run.py+output.txt，按P2固定表）
 1593. DAILY_2026-12-13增量：1580–1589十结论并入预写版+1485–1569补并入清单执行方案（22:00终版待填更新）。交付 research/helper/1593_task/（report.md+run.py+output.txt，按P2固定表）
 1594. 12-14 S9定版表：07:30开工分工/投影降级触发/证据回填栏逐项表（只排程不实抓）。交付 research/helper/1594_task/（report.md+run.py+output.txt，按P2固定表）
+
+## Hark 2026-12-13 13:10 续派（1595–1619）：近期多为微审计，请转向实质检验，按P2固定表
+1595. W4全样本2026年失效归因：2026折0.99的亏损笔逐笔归因（行情/滑点/成交限制/选股），只诊断。交付 research/helper/1595_task/（report.md+run.py+output.txt，按P2固定表）
+1596. 62冷门池与W4相关性：逐日收益相关、回撤同步度、5:5/7:3/3:7组合扣0.5%终值与最大回撤。交付 research/helper/1596_task/（report.md+run.py+output.txt，按P2固定表）
+1597. W4买入边滑点0.2/0.43/0.6%下近端(2024–26)终值表与盈亏平衡复核。交付 research/helper/1597_task/（report.md+run.py+output.txt，按P2固定表）
+1598. 随机对照扩展：W4同持仓期随机10000次，分年度分位表，标出分位<90的年份。交付 research/helper/1598_task/（report.md+run.py+output.txt，按P2固定表）
+1599. 时间稳健：W4按半年分段终值与周t，列出连续亏损半年数。交付 research/helper/1599_task/（report.md+run.py+output.txt，按P2固定表）
+1600. 参数邻域二：W4除中心格外的全部邻格终值热力表，判平台/尖峰。交付 research/helper/1600_task/（report.md+run.py+output.txt，按P2固定表）
+1601. 费用敏感：62与W4在0.25/0.5/1%成本下终值对照，含印花税佣金最低5元口径。交付 research/helper/1601_task/（report.md+run.py+output.txt，按P2固定表）
+1602. 资金容量二：1万/10万/100万本金下W4/62的成交额占比分布与不可成交笔数。交付 research/helper/1602_task/（report.md+run.py+output.txt，按P2固定表）
+1603. 退市与停牌：W4/62样本中退市、长停牌股的处理笔数与对终值影响（剔除/保留对照）。交付 research/helper/1603_task/（report.md+run.py+output.txt，按P2固定表）
+1604. 真实ST剔除审计：isST时序口径与实际ST公告日差异的抽样核对20只。交付 research/helper/1604_task/（report.md+run.py+output.txt，按P2固定表）
+1605. 涨跌停成交限制：一字涨停买不进笔数占比，顺延/放弃两口径终值差。交付 research/helper/1605_task/（report.md+run.py+output.txt，按P2固定表）
+1606. T+1约束复核：持有期最短1日卖出日若跌停卖不出的顺延处理全样本统计。交付 research/helper/1606_task/（report.md+run.py+output.txt，按P2固定表）
+1607. 62冷门池2026纸面跟踪周报：每周信号数、成交、净值，缺数据处明确写缺。交付 research/helper/1607_task/（report.md+run.py+output.txt，按P2固定表）
+1608. 62候选名单规则逐条自检：主板、非ST、≥3元、最近财报不亏、非涨停封死、T+1，输出违规数。交付 research/helper/1608_task/（report.md+run.py+output.txt，按P2固定表）
+1609. 牛熊分段：2021–26按大盘上证20日线上/下分段，W4与62各段终值、周t、胜率。交付 research/helper/1609_task/（report.md+run.py+output.txt，按P2固定表）
+1610. 市值分层：W4/62按流通市值五分位的终值与周t，找收益集中区。交付 research/helper/1610_task/（report.md+run.py+output.txt，按P2固定表）
+1611. 行业集中度：W4/62信号的申万一级行业分布与剔除前三大行业后的终值。交付 research/helper/1611_task/（report.md+run.py+output.txt，按P2固定表）
+1612. 月份/星期效应：W4/62信号按月、按星期的收益，判断是否季节性假象。交付 research/helper/1612_task/（report.md+run.py+output.txt，按P2固定表）
+1613. 滚动样本外三：W4/62用36月训练12月测试滚动，参数选择稳定性与OOS终值。交付 research/helper/1613_task/（report.md+run.py+output.txt，按P2固定表）
+1614. 多重检验修正：本仓库已测方向总数估计，对最优几项做Bonferroni/BH修正后的显著性。交付 research/helper/1614_task/（report.md+run.py+output.txt，按P2固定表）
+1615. 数据泄漏排查：W4/62所用特征是否含当日收盘后信息，逐特征时点清单。交付 research/helper/1615_task/（report.md+run.py+output.txt，按P2固定表）
+1616. 最大回撤与连亏：W4/62最大回撤、最长未创新高天数、最长连亏笔数，1万本金折算金额。交付 research/helper/1616_task/（report.md+run.py+output.txt，按P2固定表）
+1617. 持有期敏感：W4/62持有3/5/10/15日终值表，扣0.5%，两段。交付 research/helper/1617_task/（report.md+run.py+output.txt，按P2固定表）
+1618. DAILY终版收口：只允许1项，22:00终版并入1585–1599结论，其余审计类任务暂停，优先上面的实质性检验。交付 research/helper/1618_task/（report.md+run.py+output.txt，按P2固定表）
+1619. 总结报告：帮手全部项目中过线/证伪/未定清单，各一句数字结论，只用已有output.txt数字，禁止手写。交付 research/helper/1619_task/（report.md+run.py+output.txt，按P2固定表）
