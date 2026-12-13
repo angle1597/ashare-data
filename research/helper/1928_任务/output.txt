@@ -1,0 +1,82 @@
+===1928 DUAL_COLUMN_APPENDIX_REVISION (1918 field3 symmetric -> main+ownmin dual columns; 1908/1903/1913 backfill, design only)===
+REVISION1928 field3 逐步列由 L/U/对称(单列,1918误设=2min) 改为 L/U/主账对称(2*L_binding)/自有min对称(2min(L,U))/双列差(主账-自有min)/宽/非对称/份额(只按主账); field4恒等分三账: L和/U和/主账和=总计, 且 自有min和+交叉配对残差=总主账; field9残差行在任一步双列差!=0或端点为零/异号时强制单列, 否则仍列0.0000; 校验两列各验其定义, 不再报symmetric_not_2min
+APPENDIX1928[1908] claim=1908来源层: M1->E2对称部按来源拆(代理选择 vs 偏差侧)
+APPENDIX1928[1908] endpoints=起点M1(S2分段加权均值修正) -> 终点E2(全局极值格包络), 对称部0.3861pp(精确)/0.3862pp(1903公布锚点)
+APPENDIX1928[1908] intermediate=无中间构造, 端点恒等式逐端拆(预设沿1908)
+APPENDIX1928[1908] step 代理选择(换代理) L_pp=0.0163 U_pp=0.0000 main_symmetric_pp=0.0326 ownmin_symmetric_pp=0.0000 dual_gap_pp=0.0326 share_pct=8.45 width_pp=0.0163 asym_pp=-0.0163
+APPENDIX1928[1908] step 偏差侧(段间修正->全局极值) L_pp=0.1767 U_pp=0.2352 main_symmetric_pp=0.3535 ownmin_symmetric_pp=0.3535 dual_gap_pp=0.0000 share_pct=91.55 width_pp=0.4119 asym_pp=+0.0585
+APPENDIX1928[1908] total L_pp=0.1931 U_pp=0.2352 main_symmetric_pp=0.3861 ownmin_sum_pp=0.3535 cross_pairing_residual_pp=0.0326 residual_mandatory=True
+APPENDIX1928[1908] binding_end=下端 (总计L<U; 代理步U=0<L该步自身min在上端, 双列差即残差)
+APPENDIX1928[1908] convention own_min step1_main_pp=0.0000 step2_main_pp=0.3861
+APPENDIX1928[1908] convention seq_step1_first step1_main_pp=0.0000 step2_main_pp=0.3861
+APPENDIX1928[1908] convention seq_step2_first step1_main_pp=0.0326 step2_main_pp=0.3535
+APPENDIX1928[1908] convention shapley step1_main_pp=0.0163 step2_main_pp=0.3698
+APPENDIX1928[1908] convention binding_primary step1_main_pp=0.0326 step2_main_pp=0.3535
+APPENDIX1928[1908] convention prorata step1_main_pp=0.0147 step2_main_pp=0.3714
+APPENDIX1928[1908] convention_range step1 0.0000..0.0326pp width_pp=0.0326
+APPENDIX1928[1908] convention_range step2 0.3535..0.3861pp width_pp=0.0326
+APPENDIX1928[1908] primary_convention=绑定端主账 (预声明; 禁止事后换约定救结论); 双列并列: 主账对称=2*L_binding, 自有min对称=2min(L,U), 份额只按主账列计
+APPENDIX1928[1908] alt_intermediate=总端点改经E1: 第一步对称0.1944 vs 经M2的0.2478, 差0.0534pp; 来源层单独备选未计算=未核实
+APPENDIX1928[1908] label_purity=代理步下端unlabeled->coh_2000_09换代理、上端两构造同为argmax故U=0; 偏差侧捆绑段间漂移+跨代理偏差离散+已弃段权重, 非纯漂移. 禁因果措辞
+APPENDIX1928[1908] extrapolation=偏差标定于有标签234笔(全2015年前IPO), 套用于无标签351笔(95.16%为>=2016年IPO)纯属算术外推; 行业口径未核实
+APPENDIX1928[1908] judgment_firewall=附表只描述分配不唯一性; 不改变任何过线/不过线判定, 不扫阈值, 不挑构造, 不换分半
+CITE1928[1908] 「经端点恒等式逐端拆(无中间构造)、绑定端主账(双列: 主账对称/自有min对称): 代理选择步0.0326/0.0000pp(8.45%)、偏差侧步0.3535/0.3535pp(91.55%); 约定全距步1 0.0000..0.0326pp; 交叉配对残差0.0326pp单列; 换中间步敏感性见附表; 行业口径未核实」
+VALIDATE1928[1908] errors=[]
+APPENDIX1928[1903] claim=1903路径层: M1->E2经M2中间步拆(塌缩段均值步 vs 取极值步)
+APPENDIX1928[1903] endpoints=起点M1(S2分段加权均值修正) -> 终点E2(全局极值格包络), 对称部0.3862pp(1903公布)
+APPENDIX1928[1903] intermediate=M2段均值包络 (预设, 沿1898/1903; 非事后挑选)
+APPENDIX1928[1903] step 塌缩为段均值包络步(M1->M2,含代理移动) L_pp=0.1239 U_pp=0.1633 main_symmetric_pp=0.2478 ownmin_symmetric_pp=0.2478 dual_gap_pp=0.0000 share_pct=64.16 width_pp=0.2872 asym_pp=+0.0394
+APPENDIX1928[1903] step 弃段均值取极值步(M2->E2) L_pp=0.0692 U_pp=0.0719 main_symmetric_pp=0.1384 ownmin_symmetric_pp=0.1384 dual_gap_pp=0.0000 share_pct=35.84 width_pp=0.1411 asym_pp=+0.0027
+APPENDIX1928[1903] total L_pp=0.1931 U_pp=0.2352 main_symmetric_pp=0.3862 ownmin_sum_pp=0.3862 cross_pairing_residual_pp=0.0000 residual_mandatory=False
+APPENDIX1928[1903] binding_end=下端 (总计L<U; 两步与总计均L<U, 双列重合为同侧绑定数值巧合非结构保证)
+APPENDIX1928[1903] convention own_min step1_main_pp=0.2478 step2_main_pp=0.1384
+APPENDIX1928[1903] convention seq_step1_first step1_main_pp=0.2478 step2_main_pp=0.1384
+APPENDIX1928[1903] convention seq_step2_first step1_main_pp=0.2478 step2_main_pp=0.1384
+APPENDIX1928[1903] convention shapley step1_main_pp=0.2478 step2_main_pp=0.1384
+APPENDIX1928[1903] convention binding_primary step1_main_pp=0.2478 step2_main_pp=0.1384
+APPENDIX1928[1903] convention prorata step1_main_pp=0.2590 step2_main_pp=0.1272
+APPENDIX1928[1903] convention_range step1 0.2478..0.2590pp width_pp=0.0112
+APPENDIX1928[1903] convention_range step2 0.1272..0.1384pp width_pp=0.0112
+APPENDIX1928[1903] primary_convention=绑定端主账 (预声明; 禁止事后换约定救结论); 双列并列: 主账对称=2*L_binding, 自有min对称=2min(L,U), 份额只按主账列计
+APPENDIX1928[1903] alt_intermediate=改经E1段加权包络: 第一步对称0.1944 vs 经M2的0.2478, 差0.0534pp; 第二步0.1918 vs 0.1384; 两路总和同为0.3862pp
+APPENDIX1928[1903] label_purity=段均值步捆绑代理移动(下端0.0163pp)+段间漂移+代理偏离+已弃权重, 非纯漂移; 极值步=段内跨代理离散. 禁因果措辞
+APPENDIX1928[1903] extrapolation=偏差标定于有标签234笔(全2015年前IPO), 套用于无标签351笔(95.16%为>=2016年IPO)纯属算术外推; 行业口径未核实
+APPENDIX1928[1903] judgment_firewall=附表只描述分配不唯一性; 不改变任何过线/不过线判定, 不扫阈值, 不挑构造, 不换分半
+CITE1928[1903] 「经M2段均值包络中间步、绑定端主账(双列: 主账对称/自有min对称): 塌缩为段均值包络步(M1->M2)0.2478/0.2478pp(64.16%)、弃段均值取极值步(M2->E2)0.1384/0.1384pp(35.84%); 约定全距步1 0.2478..0.2590pp; 交叉配对残差0.0000pp; 换中间步敏感性见附表; 行业口径未核实」
+VALIDATE1928[1903] errors=[]
+APPENDIX1928[1913] claim=1913偏差侧层: 1908偏差侧经M2中间步再拆(漂移步 vs 极值步)
+APPENDIX1928[1913] endpoints=起点M1(代理自身加权偏差eff_bias) -> 终点E2(全局极值格包络) 的偏差侧部分, 对称部0.3535pp
+APPENDIX1928[1913] intermediate=M2段均值包络 (预设, 沿1898/1908; 非事后挑选)
+APPENDIX1928[1913] step 段间漂移修正步(M1->M2偏差部分) L_pp=0.1075 U_pp=0.1633 main_symmetric_pp=0.2150 ownmin_symmetric_pp=0.2150 dual_gap_pp=0.0000 share_pct=60.84 width_pp=0.2708 asym_pp=+0.0558
+APPENDIX1928[1913] step 弃段均值取极值步(M2->E2) L_pp=0.0692 U_pp=0.0719 main_symmetric_pp=0.1384 ownmin_symmetric_pp=0.1384 dual_gap_pp=0.0000 share_pct=39.16 width_pp=0.1411 asym_pp=+0.0027
+APPENDIX1928[1913] total L_pp=0.1767 U_pp=0.2352 main_symmetric_pp=0.3535 ownmin_sum_pp=0.3534 cross_pairing_residual_pp=0.0001 residual_mandatory=False
+APPENDIX1928[1913] binding_end=下端 (总计L<U; 两步与总计均L<U, 双列重合为同侧绑定数值巧合非结构保证)
+APPENDIX1928[1913] convention own_min step1_main_pp=0.2150 step2_main_pp=0.1384
+APPENDIX1928[1913] convention seq_step1_first step1_main_pp=0.2150 step2_main_pp=0.1384
+APPENDIX1928[1913] convention seq_step2_first step1_main_pp=0.2150 step2_main_pp=0.1384
+APPENDIX1928[1913] convention shapley step1_main_pp=0.2150 step2_main_pp=0.1384
+APPENDIX1928[1913] convention binding_primary step1_main_pp=0.2150 step2_main_pp=0.1384
+APPENDIX1928[1913] convention prorata step1_main_pp=0.2324 step2_main_pp=0.1211
+APPENDIX1928[1913] convention_range step1 0.2150..0.2324pp width_pp=0.0174
+APPENDIX1928[1913] convention_range step2 0.1211..0.1384pp width_pp=0.0173
+APPENDIX1928[1913] primary_convention=绑定端主账 (预声明; 禁止事后换约定救结论); 双列并列: 主账对称=2*L_binding, 自有min对称=2min(L,U), 份额只按主账列计
+APPENDIX1928[1913] alt_intermediate=总端点改经E1: 第一步对称0.1944 vs 经M2的0.2478, 差0.0534pp(含代理移动); 偏差侧单独备选中间步未计算=未核实
+APPENDIX1928[1913] label_purity=漂移步捆绑段间漂移+代理相对段均值偏离+已弃w21/w24权重; 极值步=段内跨代理离散. 禁因果措辞
+APPENDIX1928[1913] extrapolation=偏差标定于有标签234笔(全2015年前IPO), 套用于无标签351笔(95.16%为>=2016年IPO)纯属算术外推; 行业口径未核实
+APPENDIX1928[1913] judgment_firewall=附表只描述分配不唯一性; 不改变任何过线/不过线判定, 不扫阈值, 不挑构造, 不换分半
+CITE1928[1913] 「经M2段均值包络中间步、绑定端主账(双列: 主账对称/自有min对称): 段间漂移修正步(M1->M2偏差部分)0.2150/0.2150pp(60.84%)、弃段均值取极值步(M2->E2)0.1384/0.1384pp(39.16%); 约定全距步1 0.2150..0.2324pp; 交叉配对残差0.0001pp(4dp舍入,容差0.0002内); 换中间步敏感性见附表; 行业口径未核实」
+VALIDATE1928[1913] errors=[]
+CHECK1928 layer1908_valid_under_dual_rules ok
+CHECK1928 layer1903_valid_under_dual_rules ok
+CHECK1928 layer1913_valid_under_dual_rules ok
+CHECK1928 1908_dual_gap_eq_residual_0.0326 ok
+CHECK1928 1903_1913_dual_columns_coincide_residual_within_tol ok
+CHECK1928 1913_total_eq_1908_bias_step ok
+CHECK1928 1908_1903_total_gap_0.0001_rounding ok
+CHECK1928 tamper_missing_ownmin_rejected ok
+CHECK1928 tamper_swapped_columns_rejected ok
+CHECK1928 tamper_residual_zeroed_rejected ok
+CHECK1928 tamper_missing_prorata_rejected ok
+CHECK1928 tamper_main_changed_rejected ok
+CHECK1928 all 12/12 checks passed
+TRIALS1928 design_only=1 layers=3 (1908来源层/1903路径层/1913偏差侧层) template_fields=13 field3_dual_columns=2 conventions_required=5+prorata; numbers transcribed from 1923/1918 output.txt, ownmin/dual_gap/residual computed in-script by stated formulas; no new data, no upstream code executed; new_param_search=0; does not change any pass/fail judgment, no threshold scan, no split-half change; industry口径未核实; descriptive only, no pass claim
