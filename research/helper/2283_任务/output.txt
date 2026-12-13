@@ -1,0 +1,16 @@
+SYNTHETIC 2283 dual-recompute env/version/input/result consistency gate; not backtest; no order
+FIELDS env,version,input_hash,result_hash
+CHECK1 all_consistent decision=ENABLE_GATE_PASS expected=ENABLE_GATE_PASS reasons=all_consistent PASS
+CHECK2 env_mismatch decision=NO_GO+STOP expected=NO_GO+STOP reasons=mismatch:env PASS
+CHECK3 version_mismatch decision=NO_GO+STOP expected=NO_GO+STOP reasons=mismatch:version PASS
+CHECK4 input_hash_mismatch decision=NO_GO+STOP expected=NO_GO+STOP reasons=mismatch:input_hash PASS
+CHECK5 result_hash_mismatch decision=NO_GO+STOP expected=NO_GO+STOP reasons=mismatch:result_hash PASS
+CHECK6 env_missing_one_side decision=NO_GO+STOP expected=NO_GO+STOP reasons=missing:env PASS
+CHECK7 version_missing_empty decision=NO_GO+STOP expected=NO_GO+STOP reasons=missing:version PASS
+CHECK8 input_hash_missing_blank decision=NO_GO+STOP expected=NO_GO+STOP reasons=missing:input_hash PASS
+CHECK9 result_hash_missing_one_side decision=NO_GO+STOP expected=NO_GO+STOP reasons=missing:result_hash PASS
+CHECK10 both_missing_result_hash decision=NO_GO+STOP expected=NO_GO+STOP reasons=missing:result_hash PASS
+CHECK11 multi_mismatch_env_and_result decision=NO_GO+STOP expected=NO_GO+STOP reasons=mismatch:env,mismatch:result_hash PASS
+CHECKS 11/11 PASS
+FORMAL_PASS_CANDIDATES 0
+CONCLUSION enable_only_if_env_version_input_hash_and_result_hash_all_consistent_and_recorded; any_mismatch_or_missing=NO_GO+STOP; gate_only_no_order
