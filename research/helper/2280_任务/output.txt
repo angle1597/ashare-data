@@ -1,0 +1,13 @@
+2280 2275冻结名单身份核验判据
+数据性质: 合成判据用例; 真实名单身份未核实; 只判据不下单
+case1_三方均核验互异: verdict=EFFECTIVE expected=EFFECTIVE check=PASS reasons=三方均唯一标识核验且互异
+case2_一方未核实: verdict=NO_GO+STOP expected=NO_GO+STOP check=PASS reasons=B:unverified(未核实)
+case3_同名异人: verdict=NO_GO+STOP expected=NO_GO+STOP check=PASS reasons=same_name_conflict(同名异人未消歧)
+case4_标识缺失: verdict=NO_GO+STOP expected=NO_GO+STOP check=PASS reasons=unique_id_missing(标识缺失)
+case5_仅姓名核验: verdict=NO_GO+STOP expected=NO_GO+STOP check=PASS reasons=A:method=name_only(非唯一标识核验,仅姓名不足)
+case6_唯一标识重复非互异: verdict=NO_GO+STOP expected=NO_GO+STOP check=PASS reasons=unique_id_duplicate(三方非互异)
+case7_缺一方: verdict=NO_GO+STOP expected=NO_GO+STOP check=PASS reasons=party_count=2!=3
+case8_真实名单身份未核实(合成占位表示未核实状态): verdict=NO_GO+STOP expected=NO_GO+STOP check=PASS reasons=unique_id_missing(标识缺失);A:unverified(未核实);A:method=none(非唯一标识核验,仅姓名不足);B:unverified(未核实);B:method=none(非唯一标识核验,仅姓名不足);C:unverified(未核实);C:method=none(非唯一标识核验,仅姓名不足)
+checks: 8/8 PASS
+真实名单当前处置: 身份未核实 -> 维持 NO_GO+STOP
+正式过线: 0
