@@ -1,0 +1,41 @@
+== 九项字段差异(官方未到源时 A vs B) ==
+signal_price [直接] A=prev_close_raw填值 | B=空/缺失(只认official_preclose) | 异=True
+price_source [直接] A=标记替代源 | B=枚举单一/留空填法未定 | 异=True
+substitute_used [直接] A=true | B=恒false | 异=True
+substitute_kind [直接] A=填kind(可筛除权腿) | B=删字段/空(schema变更) | 异=True
+dev_auction_signal_pct [直接传导] A=可算+继承substitute标记 | B=缺失(官方到源前整段无值) | 异=True
+prev_close [W4分列传导] A=随A纳入prev_close_raw | B=同禁则空(待明示,误伤风险) | 异=True
+limit_price [W4分列传导] A=随prev_close派生(公式未核实) | B=同禁则空(公式未核实) | 异=True
+recorder_signal_price [传导] A=随signal同口径+一致性校验 | B=同禁则空(双空无互校) | 异=True
+status/missing_reason/upstream_ref [公共承接] A=缺失码语义干净,替代行靠标记识别 | B=not_captured语义拉伸 | 异=True
+字段差异数=9/9 直接5/传导3/公共1(1798口径);不变项列举=8项(1798称14项相同,全表未逐项拉取,未核实)
+不变: auction_price(09:25)
+不变: first_min_price(09:31)
+不变: slippage_pct主判公式
+不变: 判死线中位>0.15%严格大于
+不变: 门槛有效腿>=30且买/卖各>=10且缺失率<=30%
+不变: 四码不新增
+不变: route_unverified不表已用替代源
+不变: 改定义=新编号
+
+== 五场景预演(构造,非真实数据) ==
+S1 官方未到源,竞价/首分钟通: 字段异=9/9 ['signal_price', 'price_source', 'substitute_used', 'substitute_kind', 'dev_auction_signal_pct', 'prev_close', 'limit_price', 'recorder_signal_price', 'status/missing_reason/upstream_ref'] valid A/B=1/1 slippage A/B=可算(auction/first_min)/可算(auction/first_min) 主判判定异=False
+S2 官方到源,竞价/首分钟通: 字段异=0/9 [] valid A/B=1/1 slippage A/B=可算(auction/first_min)/可算(auction/first_min) 主判判定异=False
+S3 竞价源不通(missing_auction): 字段异=8/9 ['signal_price', 'price_source', 'substitute_used', 'substitute_kind', 'prev_close', 'limit_price', 'recorder_signal_price', 'status/missing_reason/upstream_ref'] valid A/B=0/0 slippage A/B=不可算(valid=0)/不可算(valid=0) 主判判定异=False
+S4 首分钟源不通(missing_first_min): 字段异=9/9 ['signal_price', 'price_source', 'substitute_used', 'substitute_kind', 'dev_auction_signal_pct', 'prev_close', 'limit_price', 'recorder_signal_price', 'status/missing_reason/upstream_ref'] valid A/B=0/0 slippage A/B=不可算(valid=0)/不可算(valid=0) 主判判定异=False
+S5 除权日且官方未到源(差异未核实): 字段异=9/9 ['signal_price', 'price_source', 'substitute_used', 'substitute_kind', 'dev_auction_signal_pct', 'prev_close', 'limit_price', 'recorder_signal_price', 'status/missing_reason/upstream_ref'] valid A/B=1/1 slippage A/B=可算(auction/first_min)/可算(auction/first_min) 主判判定异=False
+
+== 判死线判定差异 ==
+主判输入=auction/first_min(1790 R2),不含signal系字段;A/B同输入=>中位/判死(>0.15%严格)/门槛判定恒同
+差异面:dev_auction可比性、缺失语义与缺失率分子解释(B下not_captured拉伸,1798#9)、W4 limit可算性、来源审计
+未核实:官方preclose到源时点/除权差异、limit_price公式、6-8项B下是否同禁(待明示)、缺失率分子是否含signal缺失
+[PASS] 九项全列且官方未到源时9/9填法异 
+[PASS] 类别计数直接5传导3公共1 
+[PASS] 五场景主判判定异=0 judge_diff=0
+[PASS] S2官方到源后九项差异收敛为0 
+[PASS] S3/S4源不通两案valid同为0 
+[PASS] 判死线/门槛在不变项内 
+[PASS] slippage不受传导已编码 
+
+checks 7/7 PASS
+结论:差异全在记录字段/解释层(官方未到源9/9异、到源后收敛),判死线判定两案恒同;不替裁定
