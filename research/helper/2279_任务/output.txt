@@ -1,0 +1,22 @@
+ case1 同源维持未落地 任一层重合=['X'] depthA=2 depthB=2
+PASS direct_overlap_same_source: got=同源维持未落地 want=同源维持未落地
+ case2 同源维持未落地 任一层重合=['SHARED'] depthA=5 depthB=5
+PASS deep_overlap_same_source: got=同源维持未落地 want=同源维持未落地
+ case3 独立 无重合且两链追溯至根 depthA=2 depthB=2
+PASS no_overlap_complete_independent: got=独立 want=独立
+ case4 未核实维持未落地 追溯不完整/截断 truncA=False truncB=False compA=False compB=True depthA=2 depthB=2
+PASS incomplete_trace_unverified: got=未核实维持未落地 want=未核实维持未落地
+ case5 未核实维持未落地 追溯不完整/截断 truncA=True truncB=True compA=False compB=False depthA=2 depthB=2
+PASS depth_truncation_unverified: got=未核实维持未落地 want=未核实维持未落地
+ case6 独立 无重合且两链追溯至根 depthA=51 depthB=51
+PASS unbounded_depth_to_root_independent: got=独立 want=独立
+ case7 未核实维持未落地 追溯不完整/截断 truncA=False truncB=False compA=False compB=True depthA=0 depthB=2
+PASS empty_chain_unverified: got=未核实维持未落地 want=未核实维持未落地
+ case8 同源维持未落地 任一层重合=['ROOT'] depthA=2 depthB=2
+PASS shared_root_same_source: got=同源维持未落地 want=同源维持未落地
+ case9 同源维持未落地 任一层重合=['X'] depthA=1 depthB=1
+PASS overlap_before_truncation_same_source: got=同源维持未落地 want=同源维持未落地
+checks_passed=9/9
+synthetic_cases_only=true real_upstream_verified=false
+formal_pass_candidates=0
+conclusion=追溯至根无上限层数;任一层重合=同源维持未落地;无重合且完整才独立;不完整/截断=未核实维持未落地
