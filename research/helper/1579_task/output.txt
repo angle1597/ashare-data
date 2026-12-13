@@ -1,0 +1,53 @@
+1579 12-14执行单定版表 1574推荐档D 2人07:50 (只排程不实抓 real_fetch=0 orders=0 rules_changed=0 trials=0)
+source=1574情景D分工+1569耗时/截止/依赖+1564证据/降级(假设未核实); 执行人姓名/真实耗时/07:50可到场未核实
+funnel gaps=15 exec1=7项 load=71min exec2=8项 load=80min min_slack_pre0925=10.0min
+backfill_cols=实际开始|实际结束|证据路径/回执|核对计数|回填人|状态(关闭/未核实降级)|降级标签 (每项证据形式见下,回填栏全空待12-14当日填,不得预填)
+
+[执行人1 07:50开工 姓名未核实(GAP6)]
+GAP3 P0 plan=07:50:00-08:00:00 dur=10min deadline=08:30:00 slack=30.0min latest_start=08:10:00 float=20.0min deps=[] trigger=[队列延迟>10min@07:50:00检查;实际开始>08:10:00或证据>08:30:00未回填即降级] evidence=落盘文件+行数/三字段非空计数(对照0/3192)+渠道记录 degrade=三字段标未核实;依赖12-09的ST剔除/量额过滤信号作废不计数
+GAP5 P0 plan=08:00:00-08:10:00 dur=10min deadline=08:30:00 slack=20.0min latest_start=08:10:00 float=10.0min deps=[] trigger=[队列延迟>10min@08:00:00检查;实际开始>08:10:00或证据>08:30:00未回填即降级] evidence=落盘文件+行数/三字段非空计数(对照0/3191)+渠道记录 degrade=标未核实;依赖12-11过滤及cold_12-11信号作废不计数
+GAP8 P0 plan=08:10:00-08:20:00 dur=10min deadline=08:30:00 slack=10.0min latest_start=08:20:00 float=10.0min deps=[3, 4, 5] trigger=[队列延迟>10min@08:10:00检查;实际开始>08:20:00或证据>08:30:00未回填即降级] evidence=42格核对表(格值+来源)+嫌疑2格(sh600818/sh603825)结论行 degrade=42格标未核实+影子18/20;ST嫌疑候选作废不计数
+GAP1 P1 plan=08:20:00-08:35:00 dur=15min deadline=09:20:00 slack=45.0min latest_start=09:00:00 float=40.0min deps=[4, 8] trigger=[队列延迟>20min@08:20:00检查;实际开始>09:00:00或证据>09:20:00未回填即降级] evidence=仓库200回执+字节数+输入日期行 degrade=标未核实(1559为404);cold_12-10整批作废,不手工替代
+GAP12 P2 plan=08:35:00-08:50:00 dur=15min deadline=09:20:00 slack=30.0min latest_start=09:05:00 float=30.0min deps=[] trigger=[队列延迟>20min@08:35:00检查;实际开始>09:05:00或证据>09:20:00未回填即降级] evidence=frozen_rules新版回执+version+2处不一致消除对照行 degrade=标未核实;双记不合并,受影响信号不计数
+GAP13 P2 plan=08:50:00-09:00:00 dur=10min deadline=09:20:00 slack=20.0min latest_start=09:10:00 float=20.0min deps=[] trigger=[队列延迟>20min@08:50:00检查;实际开始>09:10:00或证据>09:20:00未回填即降级] evidence=formal_nav_1pct 21列核对表+name留空/code唯一键行 degrade=formal_nav标未核实只记影子值;name留空不按记忆补名
+GAP7 P0 plan=09:25:10-09:26:10 dur=1min deadline=09:29:30 slack=3.3min latest_start=09:25:10 float=0.0min deps=[6, 15] trigger=[固定时点;实际开始>09:25:10或证据>09:29:30未回填即降级] evidence=原始快照+fetch_ts+状态行;403/429停源记录 degrade=停源不重试,缺失记no_open_price标未核实;无开盘价W4作废
+
+[执行人2 07:50开工 姓名未核实(GAP6)]
+GAP4 P0 plan=07:50:00-08:00:00 dur=10min deadline=08:30:00 slack=30.0min latest_start=08:10:00 float=20.0min deps=[] trigger=[队列延迟>15min@07:50:00检查;实际开始>08:10:00或证据>08:30:00未回填即降级] evidence=落盘文件+行数/三字段非空计数(对照0/3192)+渠道记录 degrade=标未核实;依赖12-10过滤及cold_12-10信号作废不计数
+GAP15 P0 plan=08:00:00-08:10:00 dur=10min deadline=09:20:00 slack=70.0min latest_start=09:10:00 float=70.0min deps=[] trigger=[队列延迟>15min@08:00:00检查;实际开始>09:10:00或证据>09:20:00未回填即降级] evidence=交易日历来源行+W4主判定层定版行 degrade=标未核实,exit_due_date留空;W4 record-only不判定
+GAP6 P0 plan=08:10:00-08:15:00 dur=5min deadline=09:20:00 slack=65.0min latest_start=09:15:00 float=65.0min deps=[] trigger=[队列延迟>15min@08:10:00检查;实际开始>09:15:00或证据>09:20:00未回填即降级] evidence=执行人栏填实文本+备份行 degrade=标未核实;首抓只记record-only,当日全部信号不计数
+GAP10 P2 plan=08:15:00-08:35:00 dur=20min deadline=09:20:00 slack=45.0min latest_start=09:00:00 float=45.0min deps=[] trigger=[队列延迟>15min@08:15:00检查;实际开始>09:00:00或证据>09:20:00未回填即降级] evidence=实施记录+批复+复测输出(干跑20/20非证据) degrade=标未核实/未实施;人工复核pending信号不计数
+GAP2 P1 plan=08:35:00-08:50:00 dur=15min deadline=09:20:00 slack=30.0min latest_start=09:00:00 float=25.0min deps=[5, 8] trigger=[队列延迟>15min@08:35:00检查;实际开始>09:00:00或证据>09:20:00未回填即降级] evidence=仓库200回执+字节数+输入日期行 degrade=标未核实(1559为404);cold_12-11整批作废,不手工替代
+GAP9 P2 plan=08:50:00-09:00:00 dur=10min deadline=09:20:00 slack=20.0min latest_start=09:10:00 float=20.0min deps=[] trigger=[队列延迟>15min@08:50:00检查;实际开始>09:10:00或证据>09:20:00未回填即降级] evidence=prev_close_source枚举表+产出脚本路径/输出行 degrade=来源列标未核实;开盘比信号record-only不计数
+GAP11 P2 plan=09:00:00-09:05:00 dur=5min deadline=09:20:00 slack=15.0min latest_start=09:15:00 float=15.0min deps=[1, 2] trigger=[队列延迟>15min@09:00:00检查;实际开始>09:15:00或证据>09:20:00未回填即降级] evidence=cold双200回执+12-14记录责任方书面行 degrade=标未核实;12-14只作影子账不进正式累计,不得事后转正
+GAP14 P1 plan=09:26:10-09:31:10 dur=5min deadline=09:35:00 slack=3.8min latest_start=09:30:00 float=3.8min deps=[7] trigger=[固定时点;实际开始>09:30:00或证据>09:35:00未回填即降级] evidence=fetch_ts标签行+src_ts/src_lag未核实标注+滑点回填表(成交后) degrade=src_ts/src_lag/滑点标未核实;时滞滑点敏感结论不计数
+
+[降级触发规则]
+P2按序降级10->12->9->13->11: 在其计划开始时刻查本执行人累计延迟,超过队列缓冲即降该项(标未核实不计数,非静默跳过),降后重算缓冲; P0/P1永不主动降级,只在硬触发(实际开始>最晚开始或截止未回填证据)时按1564处置标未核实
+queue_buffer exec1: GAP8完成前=10min 完成后=20min; exec2全程=15min (pre-09:25)
+08:30窗无降级可救: exec1在GAP8完成前延迟>10min即破08:30,后续P2降级救不回补数窗,只能标未核实
+GAP7硬触发: 09:25:10首抓,重试09:25:40/09:26:10,09:29:30截止;403/429立即停源不重试(1564)
+GAP14截止09:35为1569假设未核实;滑点回填在纸面成交后,不阻塞09:20定版
+
+[延迟模拟校验]
+SIM exec1开工延迟11min: violations=[8] expected=[8] PASS
+SIM exec1开工延迟10min: violations=[] expected=[] PASS
+SIM exec2 GAP10处延迟16min: violations=[11] expected=[11] PASS
+SIM exec2延迟16min+降GAP10: violations=[] expected=[] PASS
+SIM exec1 GAP1处延迟21min: violations=[13] expected=[13] PASS
+SIM exec1延迟21min+降GAP12: violations=[] expected=[] PASS
+CHECK D分工复现1574 exec1序列: PASS
+CHECK D分工复现1574 exec2序列: PASS
+CHECK 负载71/80min: PASS
+CHECK 无执行人内重叠且依赖先行: PASS
+CHECK 全15项计划完成<=截止 min_slack=10: PASS
+CHECK 最晚开始 GAP3/4/5=08:10 GAP8=08:20 GAP11=09:15: PASS
+CHECK 队列缓冲 exec1 10->20 exec2 15: PASS
+CHECK P2降级序=10/12/9/13/11且零下游: PASS
+CHECK 证据/降级逐项非空15/15: PASS
+CHECK 定版全完成09:05(GAP11)早于09:20截止15min: PASS
+CHECK 延迟模拟6/6: PASS
+CHECK neg: 降P0 GAP3被检出(不在降级序且波及5): PASS
+CHECK neg: 证据栏删一项被检出: PASS
+checks 13/13 PASS
+conclusion: no passing candidate; final sheet is schedule-only, executor identity/real durations/07:50 availability unverified, evidence columns blank until 12-14
