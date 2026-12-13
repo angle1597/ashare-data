@@ -1,0 +1,38 @@
+合并条目总数=24 来源分布 1663=6 1668=11 1681=7
+S1-isST [1663] isST | 缺口/未核实: 止于2026-12-08,12-09~11全空白;可达性未核实
+S2-amount [1663] amount | 缺口/未核实: 止于2026-12-08,12-09~11全空白;可达性未核实
+S3-preclose [1663] 官方preclose | 缺口/未核实: 本地无字段无序列;除权差异未核实;可达性未核实
+S4-name [1663] name | 缺口/未核实: 本地无字段无全宇宙表;可达性未核实
+S5-auction [1663] 竞价 | 缺口/未核实: 仅12-11测试快照(非09:25);三路线未验证可达;未核实
+S6-first_min [1663] 首分钟 | 缺口/未核实: 无数据无显式抽取脚本;可达性未核实
+E1-pre-62 [1668] 盘前62 gate/漏斗/候选/8槽 | 缺口/未核实: 面板止12-08;gate近似待复核;责任未核实;不冻结名单
+E2-pre-W4 [1668] 盘前W4候选/prev_close/limit_price | 缺口/未核实: isST/amount止12-08;preclose/name无字段;责任未核实;PROVISIONAL
+E3-pre-isSTamt [1668] 盘前isST/amount/turnover逐日值 | 缺口/未核实: 12-09~11及12-14本地缺;fetch_bs无产物可达性未核实
+E4-pre-namepre [1668] 盘前name/官方preclose | 缺口/未核实: 无字段无表;昨收官方性未核实;责任未核实
+E5-0925 [1668] 09:25竞价auction_open/open_ratio/open_class/轨A轨B | 缺口/未核实: 仅12-11测试快照;路线/责任未核实;snapshot记missing不插补
+E6-0932 [1668] 09:32(含09:31首分钟)first_min/print字段 | 缺口/未核实: 首分钟无数据无脚本;责任未核实;记missing_first_min
+E7-intraday [1668] 盘中只记录检查点 | 缺口/未核实: 六源缺口未自动补齐;责任未核实;不新增判定
+E8-close-daily [1668] 收盘后daily_open/snapshot_dev/daily_summary | 缺口/未核实: 无09:25快照则计数无源;责任未核实;记missing不编计数
+E9-close-62 [1668] 收盘后62 elig/入场价/离场日/净值 | 缺口/未核实: elig入场日才可知;候选不可冻结;责任未核实;不生成名单
+E10-close-W4 [1668] 收盘后W4 exit/gross/net/cum | 缺口/未核实: 竞价/首分钟缺失则成交无源;责任未核实;只记缺失因
+E11-close-recheck [1668] 收盘后六源补齐复跑比对 | 缺口/未核实: 六源均有缺口可达性未核实;责任未核实;逐源记missing
+R1-signal_price [1681] signal_price冻结定义+1668同步改法 | 缺口/未核实: 残余:官方preclose无字段,除权差异未核实
+R2-first_min_price [1681] first_min_price冻结定义(09:31,09:32汇总截止) | 缺口/未核实: 残余:无数据无脚本,12-14可得性未核实,记missing_first_min
+R3-close_price [1681] close_price逐腿拆行冻结定义 | 缺口/未核实: 无映射残余;前复权与原始价差异未核实不混填
+R4-slippage_pct [1681] slippage_pct晨间代理冻结定义(1665公式不改) | 缺口/未核实: 残余:62收盘真实滑点/冲击未实测未核实
+F1-freeze-v3 [1681] 冻结1:1668出v3或附注页留痕 | 缺口/未核实: 执行人未核实
+F2-freeze-recorder [1681] 冻结2:1672记录器20字段不变+填表纪律 | 缺口/未核实: 真实记录路径/填写人未核实
+F3-freeze-change [1681] 冻结3:改定义=新编号;未就绪腿记missing不判定 | 缺口/未核实: 数据源未就绪状态原样保留,不宣称就绪
+PASS 总数24=6+11+7
+PASS 三来源全覆盖
+PASS id唯一
+PASS 每条有来源编号
+PASS 每条缺口/未核实非空
+PASS 含未核实标记条目>=20
+PASS 1663六源齐
+PASS 1681四错位齐
+PASS report含全部条目id
+PASS report含P2固定表
+PASS report不宣称就绪/过线
+PASS report保留未核实
+checks 12/12 PASS
