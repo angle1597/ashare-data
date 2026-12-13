@@ -1,0 +1,25 @@
+CARD record=probe5(signal_id/date/code/leg/terminal)+version账级+GAP触发+对账PASS/FAIL+三限定分母+逐腿cum分层
+CARD no_record=net_ret/nav/counted/data_status/任一额外字段/收益/判定/裸分母/x4/terminal合法性判定
+CARD stop=S8守恒破停入账;对账FAIL停分母/汇总/判停;GAP+主判分母>0停纠正重对账;cum未达30/43/97/385不判停不偷看
+PASS identity_only terminal任意值仅存在性,枚举未核实
+PASS extra_return_reject
+PASS extra_counted_reject
+PASS extra_data_status_reject
+PASS missing_terminal_reject
+PASS leg_mismatch_reject leg码FORMAL/PANIC未核实仅干跑标签
+PASS premature_v1_reject
+PASS qualified_triple_ok 2166式6/3与2167式0并列不合并
+PASS bare_denom_reject
+PASS attempts_substitute_reject attempts不得冒充主判分母
+SCEN A全就绪假设 {'s8_broken': False, 'reconciler_pass': True, 'gaps': [], 'denom_main_filled_verified': 2} -> GO_PAPER_MAIN | 唯一动作:记身份5+三限定分母;纸面主判计数资格,非下单;现实GAP8仍在不可宣称全就绪
+PASS scen_A全就绪假设
+SCEN B组合B降级 {'s8_broken': False, 'reconciler_pass': True, 'gaps': ['G1', 'G2', 'G4', 'G5'], 'denom_main_filled_verified': 0} -> GO_RECORD_ONLY | 唯一动作:只记身份5与限定分母原值,不计主判不判停
+PASS scen_B组合B降级
+SCEN C对账器FAIL {'s8_broken': False, 'reconciler_pass': False, 'gaps': [], 'denom_main_filled_verified': None} -> NO_GO_REFUSE_DENOM | 唯一动作:停官方汇总/分母/判停,待重对账;不下单
+PASS scen_C对账器FAIL
+PASS three_unique
+PASS s8_priority_stop
+PASS gap_positive_inconsistent
+PASS empty_record
+SUMMARY checks=17 pass=17 fail=0
+CONCLUSION 执行卡唯一动作由2173有序矩阵首命中决定;2169身份5外一律不记,2171三限定分母分开报裸称禁用;GO仅纸面记录/计数资格,不下单不报过线。
