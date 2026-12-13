@@ -1,0 +1,60 @@
+1569 12-14执行单时序干跑 (只干跑不实抓 real_fetch=0 orders=0 rules_changed=0 trials=0)
+source=1564三时点(08:30x4/09:20x9/09:25x2)+1559十五缺口关闭0/15+1554硬缺口; durations=干跑假设未核实,真实耗时/关闭状态未核实
+funnel gaps=15 windows 08:30=4 09:20=9 09:25=2 dep_edges=12
+
+[minute_schedule parallel-as-1564, start08:00 assumed]
+GAP3 08:30 08:00:00-08:10:00 dur=10min deadline=08:30:00 slack=20.0min deps=- ok=1
+GAP4 08:30 08:00:00-08:10:00 dur=10min deadline=08:30:00 slack=20.0min deps=- ok=1
+GAP5 08:30 08:00:00-08:10:00 dur=10min deadline=08:30:00 slack=20.0min deps=- ok=1
+GAP8 08:30 08:10:00-08:20:00 dur=10min deadline=08:30:00 slack=10.0min deps=[3, 4, 5] ok=1
+GAP1 09:20 08:20:00-08:35:00 dur=15min deadline=09:20:00 slack=45.0min deps=[4, 8] ok=1
+GAP2 09:20 08:20:00-08:35:00 dur=15min deadline=09:20:00 slack=45.0min deps=[5, 8] ok=1
+GAP6 09:20 08:20:00-08:25:00 dur=5min deadline=09:20:00 slack=55.0min deps=- ok=1
+GAP9 09:20 08:20:00-08:30:00 dur=10min deadline=09:20:00 slack=50.0min deps=- ok=1
+GAP10 09:20 08:20:00-08:40:00 dur=20min deadline=09:20:00 slack=40.0min deps=- ok=1
+GAP12 09:20 08:20:00-08:35:00 dur=15min deadline=09:20:00 slack=45.0min deps=- ok=1
+GAP13 09:20 08:20:00-08:30:00 dur=10min deadline=09:20:00 slack=50.0min deps=- ok=1
+GAP15 09:20 08:20:00-08:30:00 dur=10min deadline=09:20:00 slack=50.0min deps=- ok=1
+GAP11 09:20 08:35:00-08:40:00 dur=5min deadline=09:20:00 slack=40.0min deps=[1, 2] ok=1
+GAP7 09:25 09:25:10-09:26:10 dur=1min deadline=09:29:30 slack=3.3min deps=[6, 15] ok=1
+GAP14 09:25 09:26:10-09:31:10 dur=5min deadline=09:35:00 slack=3.8min deps=[7] ok=1
+serial_sum 08:30 tasks=4 sum_dur=40min
+serial_sum 09:20 tasks=9 sum_dur=105min
+serial_sum 09:25 tasks=2 sum_dur=6min
+serial_note: 08:30 sum40min>08:00-08:30 window30min; 09:20 sum105min>08:20-09:20 window60min -> single-executor serial misses deadlines, parallelism/executor-count unverified (GAP6)
+critical_path=GAP3->GAP8->GAP1->GAP11 work=40min (excl fixed wait to 09:25:10; durations assumed unverified)
+schedule_violations=0 topo_acyclic=1
+
+[single_point_failure: fail one GAP, propagate downstream; disposition from 1564]
+FAIL GAP1 (09:20) direct_down=[11] transitive_down=[11] blast=2/15 disposition=cold_12-10整批作废不计数
+FAIL GAP2 (09:20) direct_down=[11] transitive_down=[11] blast=2/15 disposition=cold_12-11整批作废不计数
+FAIL GAP3 (08:30) direct_down=[8] transitive_down=[1, 2, 8, 11] blast=5/15 disposition=12-09 ST/量额过滤信号作废不计数
+FAIL GAP4 (08:30) direct_down=[8, 1] transitive_down=[1, 2, 8, 11] blast=5/15 disposition=12-10过滤及cold_12-10信号作废不计数
+FAIL GAP5 (08:30) direct_down=[8, 2] transitive_down=[1, 2, 8, 11] blast=5/15 disposition=12-11过滤及cold_12-11信号作废不计数
+FAIL GAP6 (09:20) direct_down=[7] transitive_down=[7, 14] blast=3/15 disposition=首抓record-only;当日全部信号不计数
+FAIL GAP7 (09:25) direct_down=[14] transitive_down=[14] blast=2/15 disposition=停源不重试;no_open_price未核实;无开盘价W4作废
+FAIL GAP8 (08:30) direct_down=[1, 2] transitive_down=[1, 2, 11] blast=4/15 disposition=42格未核实+影子18/20;ST嫌疑候选作废不计数
+FAIL GAP9 (09:20) direct_down=[] transitive_down=[] blast=1/15 disposition=来源列未核实;开盘比信号record-only不计数
+FAIL GAP10 (09:20) direct_down=[] transitive_down=[] blast=1/15 disposition=人工复核漏检面;pending信号不计数
+FAIL GAP11 (09:20) direct_down=[] transitive_down=[] blast=1/15 disposition=12-14影子账不进正式累计
+FAIL GAP12 (09:20) direct_down=[] transitive_down=[] blast=1/15 disposition=双记不合并;受影响信号不计数
+FAIL GAP13 (09:20) direct_down=[] transitive_down=[] blast=1/15 disposition=formal_nav未核实只记影子值;name留空
+FAIL GAP14 (09:25) direct_down=[] transitive_down=[] blast=1/15 disposition=src_ts/src_lag/滑点未核实;时滞滑点敏感结论不计数
+FAIL GAP15 (09:20) direct_down=[7] transitive_down=[7, 14] blast=3/15 disposition=exit_due_date留空;W4 record-only不判定
+blast_rank=GAP3:5 GAP4:5 GAP5:5 GAP8:4 GAP6:3 GAP15:3 GAP1:2 GAP2:2 GAP7:2 GAP9:1 GAP10:1 GAP11:1 GAP12:1 GAP13:1 GAP14:1
+max_blast=GAP3 5/15 zero_downstream=[9, 10, 11, 12, 13, 14]
+slack_lt10min=[7, 14] (GAP7 fixed-start: retries 09:25:40/09:26:10, cutoff09:29:30 per1564; 403/429 stop no retry)
+delay_all_10min deadline_broken=[7, 14] count=2/15
+delay_all_30min deadline_broken=[3, 4, 5, 8, 7, 14] count=6/15
+delay_all_50min deadline_broken=[3, 4, 5, 8, 1, 2, 10, 11, 12, 7, 14] count=11/15
+CHECK 15 gaps 4+9+2: PASS
+CHECK deps acyclic: PASS
+CHECK schedule no violation: PASS
+CHECK every fail has disposition: PASS
+CHECK GAP6 blast is disposition-wide not dep-wide (note): PASS
+CHECK neg cycle detected: PASS
+CHECK neg deadline violation detected: PASS
+CHECK neg missing gap detected: PASS
+checks 8/8 PASS
+baseline_all_close=hypothetical only, real closure unverified (1559: 0/15 closed at 12-13)
+conclusion: no passing candidate; any single failure -> mark unverified + disposition above, related signals void/record-only/shadow not counted
