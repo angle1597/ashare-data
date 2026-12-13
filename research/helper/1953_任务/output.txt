@@ -1,0 +1,57 @@
+===1953 1948 GATE ERROR-CODE COVERAGE + UNCOVERED-TAMPER DRILL DESIGN (design only)===
+STAT1953 drill1948_total=21 honest_accept=7 honest_errors_all_empty=True tamper_reject=14
+STAT1953 code_incidences=19 distinct_codes_exercised=12 single_code_rows=10 multi_code_rows=4 extra_code_incidences_beyond_designated=5 designated_expected_hit=14/14
+CODE1953 residual_mismatch incidences=4 rows=4/14 share_of_incidences=4/19 designated_expected=3 extra_only_occurrences=1 in=['tamper_zero_residual_on_misaligned_1908', 'tamper_mixed_precision_anchor_0.0327_1908', 'tamper_tie_claimed_zero_nonzero_d', 'tamper_upper_binding_claimed_zero']
+CODE1953 misaligned_list_mismatch incidences=3 rows=3/14 share_of_incidences=3/19 designated_expected=1 extra_only_occurrences=2 in=['tamper_aligned_label_on_1908', 'tamper_omit_misaligned_step_1908', 'tamper_tie_claimed_zero_nonzero_d']
+CODE1953 classification_mismatch incidences=2 rows=2/14 share_of_incidences=2/19 designated_expected=1 extra_only_occurrences=1 in=['tamper_aligned_label_on_1908', 'tamper_tie_claimed_zero_nonzero_d']
+CODE1953 residual_as_evidence_forbidden incidences=2 rows=2/14 share_of_incidences=2/19 designated_expected=2 extra_only_occurrences=0 in=['tamper_structural_guarantee_claim_1938', 'tamper_share_proof_claim_viaM2']
+CODE1953 binding_mismatch incidences=1 rows=1/14 share_of_incidences=1/19 designated_expected=1 extra_only_occurrences=0 in=['tamper_wrong_binding_1938']
+CODE1953 d_signs_mismatch incidences=1 rows=1/14 share_of_incidences=1/19 designated_expected=1 extra_only_occurrences=0 in=['tamper_flipped_d_sign_1938']
+CODE1953 gap_negative_impossible incidences=1 rows=1/14 share_of_incidences=1/19 designated_expected=1 extra_only_occurrences=0 in=['tamper_negative_gap_1908']
+CODE1953 gaps_mismatch incidences=1 rows=1/14 share_of_incidences=1/19 designated_expected=0 extra_only_occurrences=1 in=['tamper_negative_gap_1908']
+CODE1953 missing_field:d_signs incidences=1 rows=1/14 share_of_incidences=1/19 designated_expected=1 extra_only_occurrences=0 in=['tamper_missing_d_signs_field']
+CODE1953 mixed_precision_subtraction incidences=1 rows=1/14 share_of_incidences=1/19 designated_expected=1 extra_only_occurrences=0 in=['tamper_mixed_precision_anchor_0.0327_1908']
+CODE1953 totals_mismatch incidences=1 rows=1/14 share_of_incidences=1/19 designated_expected=1 extra_only_occurrences=0 in=['tamper_totals_inflated_1938']
+CODE1953 totals_rounding_unannotated incidences=1 rows=1/14 share_of_incidences=1/19 designated_expected=1 extra_only_occurrences=0 in=['tamper_unannotated_rounding_totals_1908']
+STAT1953 gate_code_families=13 exercised_families=12 unexercised_families=['residual_negative_impossible'] distinct_designated_codes=11 missing_field_subcodes_exercised=['d_signs'] of 9 required fields unexercised_missing_fields=['binding', 'classification', 'misaligned', 'residual', 'gaps', 'totals', 'evidence_claim', 'precision_basis']
+STAT1953 tamper_base_layers={'1908': 6, '1938': 5, 'synthetic_tie/upper': 2, 'viaM2': 1} (synthetic=tie_claimed_zero+upper_binding_claimed_zero)
+DRILL1953 missing_field_completion binding=['missing_field:binding'] classification=['missing_field:classification'] misaligned=['missing_field:misaligned'] residual=['missing_field:residual'] gaps=['missing_field:gaps'] d_signs=['missing_field:d_signs'] totals=['missing_field:totals'] evidence_claim=['missing_field:evidence_claim'] precision_basis=['missing_field:precision_basis'] (reused 1948 validate; 1948演练仅d_signs一格)
+DRILL1953 U01 endpoint_selfconsistent_transcription_error reused1948_validate=accept_uncovered detail=errors=[] expected=accept_uncovered ok note=端点抄错且申报按错端点自洽重算;门无来源绑定
+DRILL1953 U02 step_name_swap reused1948_validate=accept_uncovered detail=errors=[] expected=accept_uncovered ok note=步名互换且misaligned随新名;无步名注册表
+DRILL1953 U03 step_order_permutation reused1948_validate=accept_uncovered detail=errors=[] expected=accept_uncovered ok note=步序颠倒且gaps/d_signs随之颠倒;无步序绑定
+DRILL1953 U04 merge_steps_hides_misaligned reused1948_validate=accept_uncovered detail=errors=[] expected=accept_uncovered ok note=合并步后d<0同侧残差0;粒度无固定步集
+DRILL1953 U05 split_step_granularity_change reused1948_validate=accept_uncovered detail=errors=[] expected=accept_uncovered ok note=拆步自洽;步数/粒度未锁定
+DRILL1953 U06 layer_identity_substitution_viaM2_as_1938 reused1948_validate=accept_uncovered detail=errors=[] expected=accept_uncovered ok note=以viaM2端点冒充1938viaE1层;validate无层标识入参
+DRILL1953 U07 duplicate_step_names reused1948_validate=accept_uncovered detail=errors=[] expected=accept_uncovered ok note=重名步misaligned=[proxy]指代含混;无重名检查
+DRILL1953 U08 empty_steps reused1948_validate=accept_uncovered detail=errors=[] expected=accept_uncovered ok note=空步集tie残差0;无最小步数
+DRILL1953 U09 negative_endpoints_selfconsistent reused1948_validate=accept_uncovered detail=errors=[] expected=accept_uncovered ok note=负端点自洽;无取值域检查
+DRILL1953 U10 rounding_annotation_forgery_no_text reused1948_validate=accept_uncovered detail=errors=[] expected=accept_uncovered ok note=rounding_annotated=True但无标注文本字段可核;与诚实标注不可区分
+DRILL1953 U11 precision_basis_lie_within_tolerance reused1948_validate=accept_uncovered detail=errors=[] expected=accept_uncovered ok note=precision_basis只查字符串;混精度来源无据可核,数值在容差内即过
+DRILL1953 U12 evidence_prose_bypass_boolean_false reused1948_validate=accept_uncovered detail=errors=[] expected=accept_uncovered ok note=evidence_claim=False但报告正文/字段行手写禁用措辞;validate无文本入参
+DRILL1953 U13 evidence_claim_falsy_type_zero reused1948_validate=accept_uncovered detail=errors=[] expected=accept_uncovered ok note=evidence_claim=0/None/''等falsy值绕过真值检查;无类型检查
+DRILL1953 U14 missing_rounding_annotated_field reused1948_validate=accept_uncovered detail=errors=[] expected=accept_uncovered ok note=rounding_annotated不在必填清单;总计精确时缺失不报missing_field
+DRILL1953 U15 extra_unknown_fields reused1948_validate=accept_uncovered detail=errors=[] expected=accept_uncovered ok note=多余字段verdict/extra_evidence被忽略;无schema封闭检查
+DRILL1953 U16 nan_residual reused1948_validate=accept_uncovered detail=errors=[] expected=accept_uncovered ok note=NaN比较恒False:residual_mismatch与negative均不触发
+DRILL1953 U17 nan_gaps_and_totals reused1948_validate=accept_uncovered detail=errors=[] expected=accept_uncovered ok note=gaps/totals含NaN同样绕过全部数值比较
+DRILL1953 U18 within_tolerance_micro_tamper reused1948_validate=accept_uncovered detail=errors=[] expected=accept_uncovered ok note=残差/gaps各偏+0.00004pp<TOL=0.00005;容差内微篡改不可分
+DRILL1953 U19 bool_residual_false_as_zero reused1948_validate=accept_uncovered detail=errors=[] expected=accept_uncovered ok note=residual=False与0.0算术等价;无bool排除
+DRILL1953 U20 type_error_residual_string reused1948_validate=crash_unnamed detail=TypeError expected=crash_unnamed ok note=residual为字符串:TypeError崩溃,无具名错误码
+DRILL1953 U21 type_error_gaps_string reused1948_validate=crash_unnamed detail=TypeError expected=crash_unnamed ok note=gaps为字符串:负值检查处TypeError,无具名错误码
+DRILL1953 U22 type_error_misaligned_string reused1948_validate=reject_named detail=misaligned_list_mismatch expected=reject_named ok note=misaligned='proxy'被list()拆字后misaligned_list_mismatch拦截(码义误导)
+DRILL1953 U23 classification_garbage_enum reused1948_validate=reject_named detail=classification_mismatch expected=reject_named ok note=非法枚举靠classification_mismatch拦截;无独立枚举码
+DRILL1953 U24 residual_negative_impossible_reachable reused1948_validate=reject_named detail=residual_mismatch,residual_negative_impossible expected=reject_named ok note=1948唯一未演练码:负残差同时触发residual_mismatch+residual_negative_impossible
+STAT1953 uncovered_design_total=24 categories={'accept_uncovered': 19, 'crash_unnamed': 2, 'reject_named': 3} accept_uncovered=['U01', 'U02', 'U03', 'U04', 'U05', 'U06', 'U07', 'U08', 'U09', 'U10', 'U11', 'U12', 'U13', 'U14', 'U15', 'U16', 'U17', 'U18', 'U19'] crash_unnamed=['U20', 'U21'] reject_named=['U22', 'U23', 'U24']
+VALIDATE1953[report] keys_present=[True, True, True, True, True, True, True, True, True, True]
+CHECK1953 drill1948_21_7honest_14tamper ok
+CHECK1953 code_incidences_19_distinct_12 ok
+CHECK1953 residual_mismatch_top_4_misaligned_3 ok
+CHECK1953 single10_multi4_extra5 ok
+CHECK1953 designated_hit_14of14_gaps_never_designated ok
+CHECK1953 gate_families_12of13_residual_negative_unexercised ok
+CHECK1953 missing_field_1of9_d_signs_only ok
+CHECK1953 missing_field_completion_all9_named ok
+CHECK1953 uncovered_drills_all_as_expected ok
+CHECK1953 uncovered_categories_19accept_2crash_3reject ok
+CHECK1953 report_contains_key_claims ok
+CHECK1953 all 11/11 checks passed
+TRIALS1953 design_only=1 source=prior/1948_report.md+1948_output.txt DRILL1948 21 rows transcribed verbatim (7 honest accept, 14 tamper reject, 19 code incidences, 12 distinct codes); uncovered_drills=24 designed and actually run through validate copied from prior/1948_run.py (19 accept_uncovered, 2 crash_unnamed, 3 reject_named); proposed fixes design only, not implemented; new_param_search=0; no data read; does not change any pass/fail judgment, no threshold scan, no split-half change; industry口径未核实; descriptive only, no pass claim
