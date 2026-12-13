@@ -1,0 +1,77 @@
+spec_version=2145-v1 line92={'n_full': 50, 'cost': 0.005, 'retire_below': 0.005, 'maintain_at_least': 0.01, 'maintain_weekly_t_gt': 2, 'middle_zone_action': 'UNSPECIFIED_UNVERIFIED'}
+field_spec_fields=20
+FIELD signal_id: str, unique, f'{date}_{code}'
+FIELD date: str YYYY-MM-DD, entry (buy) date
+FIELD day_index: int, trading-day index (slot arithmetic; calendar mapping unverified)
+FIELD code: str, 6-digit main-board code
+FIELD open_ratio: float, open/prev_close, must be in [0.96,0.97] for W4 band
+FIELD rp60: float, 60d relative position, must be <=0.5
+FIELD sort_key: tuple (date, code) ascending -- deterministic, known pre-open; 2141 said sort key was unspecified, this spec fixes code-asc; changing it = new version, new count (2117 discipline via 2141)
+FIELD fill_status: filled|unfilled|sealed|missing (missing = not ready/403/429, record only)
+FIELD entry_price: float|None
+FIELD exit_price: float|None (next-day close)
+FIELD net_return: float|None, after 0.5% cost; None if unfilled/missing -- whether unfilled counts in 92 numerator / as 0 / excluded: UNVERIFIED (2141)
+FIELD band_recorded: bool, True for every emitted in-band signal
+FIELD band_counted: bool, counts toward band-ledger 50 (filled only in this spec; unfilled treatment UNVERIFIED, default False + flag)
+FIELD seq_candidate: bool, first by sort_key on a day when slot is free
+FIELD seq_recorded: bool, == seq_candidate (attempt recorded even if unfilled)
+FIELD seq_counted: bool, counts toward seq-ledger 50 (filled candidate only)
+FIELD seq_skip_reason: None|same_day_not_first|slot_busy|unfilled_no_promotion
+FIELD primary_ledger: config-level single value: 'band'|'seq'|None; exactly one or unset
+FIELD is_primary_counted: bool, derived: counted flag of the primary ledger only; all False while primary_ledger is None (2141: record, do not count, until fixed before first counted entry)
+FIELD spec_version: str, bump on any rule/sort-key/source change = new count
+
+-- dry run primary_ledger=seq --
+ROW 2026-12-14_000001 day=0 fill=filled band_rec=1 band_cnt=1 seq_cand=1 seq_cnt=1 skip=None primary_cnt=1 net=0.005
+ROW 2026-12-14_600002 day=0 fill=filled band_rec=1 band_cnt=1 seq_cand=0 seq_cnt=0 skip=same_day_not_first primary_cnt=0 net=-0.015
+ROW 2026-12-14_600003 day=0 fill=filled band_rec=1 band_cnt=1 seq_cand=0 seq_cnt=0 skip=same_day_not_first primary_cnt=0 net=0.015
+ROW 2026-12-15_000004 day=1 fill=filled band_rec=1 band_cnt=1 seq_cand=0 seq_cnt=0 skip=slot_busy primary_cnt=0 net=0.025
+ROW 2026-12-16_000005 day=2 fill=filled band_rec=1 band_cnt=1 seq_cand=1 seq_cnt=1 skip=None primary_cnt=1 net=0.01
+ROW 2026-12-16_600006 day=2 fill=filled band_rec=1 band_cnt=1 seq_cand=0 seq_cnt=0 skip=same_day_not_first primary_cnt=0 net=0.0
+ROW 2026-12-18_000007 day=4 fill=unfilled band_rec=1 band_cnt=0 seq_cand=1 seq_cnt=0 skip=unfilled_no_promotion primary_cnt=0 net=None
+ROW 2026-12-18_600008 day=4 fill=filled band_rec=1 band_cnt=1 seq_cand=0 seq_cnt=0 skip=same_day_not_first primary_cnt=0 net=0.035
+ROW 2026-12-21_600009 day=5 fill=filled band_rec=0 band_cnt=0 seq_cand=0 seq_cnt=0 skip=out_of_band primary_cnt=0 net=0.005
+SUMMARY primary=seq band_recorded=8 band_counted=7 seq_candidate=3 seq_counted=2 primary_counted=2
+
+-- dry run primary_ledger=band --
+ROW 2026-12-14_000001 day=0 fill=filled band_rec=1 band_cnt=1 seq_cand=1 seq_cnt=1 skip=None primary_cnt=1 net=0.005
+ROW 2026-12-14_600002 day=0 fill=filled band_rec=1 band_cnt=1 seq_cand=0 seq_cnt=0 skip=same_day_not_first primary_cnt=1 net=-0.015
+ROW 2026-12-14_600003 day=0 fill=filled band_rec=1 band_cnt=1 seq_cand=0 seq_cnt=0 skip=same_day_not_first primary_cnt=1 net=0.015
+ROW 2026-12-15_000004 day=1 fill=filled band_rec=1 band_cnt=1 seq_cand=0 seq_cnt=0 skip=slot_busy primary_cnt=1 net=0.025
+ROW 2026-12-16_000005 day=2 fill=filled band_rec=1 band_cnt=1 seq_cand=1 seq_cnt=1 skip=None primary_cnt=1 net=0.01
+ROW 2026-12-16_600006 day=2 fill=filled band_rec=1 band_cnt=1 seq_cand=0 seq_cnt=0 skip=same_day_not_first primary_cnt=1 net=0.0
+ROW 2026-12-18_000007 day=4 fill=unfilled band_rec=1 band_cnt=0 seq_cand=1 seq_cnt=0 skip=unfilled_no_promotion primary_cnt=0 net=None
+ROW 2026-12-18_600008 day=4 fill=filled band_rec=1 band_cnt=1 seq_cand=0 seq_cnt=0 skip=same_day_not_first primary_cnt=1 net=0.035
+ROW 2026-12-21_600009 day=5 fill=filled band_rec=0 band_cnt=0 seq_cand=0 seq_cnt=0 skip=out_of_band primary_cnt=0 net=0.005
+SUMMARY primary=band band_recorded=8 band_counted=7 seq_candidate=3 seq_counted=2 primary_counted=7
+
+-- dry run primary_ledger=None --
+ROW 2026-12-14_000001 day=0 fill=filled band_rec=1 band_cnt=1 seq_cand=1 seq_cnt=1 skip=None primary_cnt=0 net=0.005
+ROW 2026-12-14_600002 day=0 fill=filled band_rec=1 band_cnt=1 seq_cand=0 seq_cnt=0 skip=same_day_not_first primary_cnt=0 net=-0.015
+ROW 2026-12-14_600003 day=0 fill=filled band_rec=1 band_cnt=1 seq_cand=0 seq_cnt=0 skip=same_day_not_first primary_cnt=0 net=0.015
+ROW 2026-12-15_000004 day=1 fill=filled band_rec=1 band_cnt=1 seq_cand=0 seq_cnt=0 skip=slot_busy primary_cnt=0 net=0.025
+ROW 2026-12-16_000005 day=2 fill=filled band_rec=1 band_cnt=1 seq_cand=1 seq_cnt=1 skip=None primary_cnt=0 net=0.01
+ROW 2026-12-16_600006 day=2 fill=filled band_rec=1 band_cnt=1 seq_cand=0 seq_cnt=0 skip=same_day_not_first primary_cnt=0 net=0.0
+ROW 2026-12-18_000007 day=4 fill=unfilled band_rec=1 band_cnt=0 seq_cand=1 seq_cnt=0 skip=unfilled_no_promotion primary_cnt=0 net=None
+ROW 2026-12-18_600008 day=4 fill=filled band_rec=1 band_cnt=1 seq_cand=0 seq_cnt=0 skip=same_day_not_first primary_cnt=0 net=0.035
+ROW 2026-12-21_600009 day=5 fill=filled band_rec=0 band_cnt=0 seq_cand=0 seq_cnt=0 skip=out_of_band primary_cnt=0 net=0.005
+SUMMARY primary=None band_recorded=8 band_counted=7 seq_candidate=3 seq_counted=2 primary_counted=0
+
+CHECK PASS band records all 8 in-band signals
+CHECK PASS out-of-band 600009 in neither ledger
+CHECK PASS day0 seq takes first by code-asc 000001 only
+CHECK PASS day0 non-first marked same_day_not_first
+CHECK PASS day1 slot_busy (sell at day1 close)
+CHECK PASS day2 slot free, seq takes 000005 only
+CHECK PASS unfilled first recorded, not counted, no promotion to 600008
+CHECK PASS seq_counted total == 2
+CHECK PASS band_counted total == 7 (8 in-band minus 1 unfilled)
+CHECK PASS primary=seq: primary_counted == seq_counted set
+CHECK PASS primary=band: primary_counted == band_counted set
+CHECK PASS primary unset: nothing primary-counted (2141 record-only)
+CHECK PASS primary mark unique: one config value, derived flag only
+CHECK PASS primary='both' rejected
+CHECK PASS 92 lines unchanged (50/0.005/0.01/t>2)
+CHECK PASS net_return deducts 0.5% (000001: +1% gross -> +0.5% net)
+CHECK PASS unfilled net_return is None, not 0
+checks 17/17
