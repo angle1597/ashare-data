@@ -1,0 +1,95 @@
+SPEC G0 rule=2144保留 cond=gate_closed已知未发出 2147=- -> 2144=NOT_ISSUED reason=GATE_CLOSED rate_hit=none
+SPEC F0a rule=R6 cond=claim_no_signal且有心跳+评估证据 2147=A -> 2144=A(day) reason=ZERO_DAY_EVIDENCED rate_hit=none
+SPEC F0b rule=R6 cond=claim_no_signal且无证据 2147=C1 -> 2144=C1(day) reason=NO_SIGNAL_NO_EVIDENCE rate_hit=none
+SPEC F1 rule=R1/R3 cond=issued未知(含HF硬拒且清单亦失) 2147=C1 -> 2144=C1(day) reason=ISSUED_UNKNOWN rate_hit=none
+SPEC F2 rule=R2/R4 cond=事前失败已证(资格源缺口/尝试前封板停牌), 压过并发记录器缺失 2147=B -> 2144=PRECHECK_FAIL reason=PRECHECK_PROVEN rate_hit=executable
+SPEC F3a rule=R1/R5 cond=填充已证且记录器价格/口径/capture_ts坏 -> 只缺滑点样本 2147=C2b_slip_only -> 2144=FILLED reason=SLIP_SAMPLE_MISSING rate_hit=slip_only
+SPEC F3b rule=R5 cond=填充已证且仅未知源end警告留痕 2147=VALID_WARN -> 2144=FILLED reason=WARN_ONLY rate_hit=none
+SPEC F3c rule=R5 cond=填充已证(signal/close缺失不失效) 2147=VALID -> 2144=FILLED reason=- rate_hit=none
+SPEC F4 rule=R2 cond=已证可执行+市场证据真未填(封板/未执行) 2147=GENUINE_UNFILLED -> 2144=ATTEMPT_UNFILLED reason=MARKET_UNFILLED rate_hit=fill
+SPEC F5 rule=R1/R3/R5 cond=已证可执行+填充未证(任一F/无原因not_executed/HF硬拒清单在) 2147=C2b -> 2144=ATTEMPT_UNFILLED reason=RECORDER_C2B rate_hit=fill
+SPEC F6 rule=R1/R3/R5 cond=issued已知+事前核查未证(记录缺失/价格源先挂/HF硬拒清单在) 2147=C2a -> 2144=PRECHECK_FAIL reason=RECORDER_C2A rate_hit=executable
+CASE F1_403_issued未知 2140=F1 branch=F1(R1/R3) 2147=C1 -> 2144=C1(day) reason=ISSUED_UNKNOWN rate_hit=none audit=recorder expect=C1/none/C1(day)
+PASS case:F1_403_issued未知 
+CASE F1_403_事前未证 2140=F1 branch=F6(R1/R3/R5) 2147=C2a -> 2144=PRECHECK_FAIL reason=RECORDER_C2A rate_hit=executable audit=recorder expect=C2a/executable/PRECHECK_FAIL
+PASS case:F1_403_事前未证 
+CASE F1_缺竞价价_已证可执行填充未证 2140=F1 branch=F5(R1/R3/R5) 2147=C2b -> 2144=ATTEMPT_UNFILLED reason=RECORDER_C2B rate_hit=fill audit=recorder expect=C2b/fill/ATTEMPT_UNFILLED
+PASS case:F1_缺竞价价_已证可执行填充未证 
+CASE F1_缺竞价价_已证填充 2140=F1 branch=F3a(R1/R5) 2147=C2b_slip_only -> 2144=FILLED reason=SLIP_SAMPLE_MISSING rate_hit=slip_only audit=recorder expect=C2b_slip_only/slip_only/FILLED
+PASS case:F1_缺竞价价_已证填充 
+CASE F2_缺首分钟_事前未证 2140=F2 branch=F6(R1/R3/R5) 2147=C2a -> 2144=PRECHECK_FAIL reason=RECORDER_C2A rate_hit=executable audit=recorder expect=C2a/executable/PRECHECK_FAIL
+PASS case:F2_缺首分钟_事前未证 
+CASE F2_缺首分钟_已证可执行 2140=F2 branch=F5(R1/R3/R5) 2147=C2b -> 2144=ATTEMPT_UNFILLED reason=RECORDER_C2B rate_hit=fill audit=recorder expect=C2b/fill/ATTEMPT_UNFILLED
+PASS case:F2_缺首分钟_已证可执行 
+CASE F2_缺首分钟_已证填充 2140=F2 branch=F3a(R1/R5) 2147=C2b_slip_only -> 2144=FILLED reason=SLIP_SAMPLE_MISSING rate_hit=slip_only audit=recorder expect=C2b_slip_only/slip_only/FILLED
+PASS case:F2_缺首分钟_已证填充 
+CASE F2_HFstart硬拒_清单在_事前未证 2140=F2 branch=F6(R1/R3/R5) 2147=C2a -> 2144=PRECHECK_FAIL reason=RECORDER_C2A rate_hit=executable audit=recorder+config_error expect=C2a/executable/PRECHECK_FAIL
+PASS case:F2_HFstart硬拒_清单在_事前未证 
+CASE F2_HFstart硬拒_清单在_已证可执行 2140=F2 branch=F5(R1/R3/R5) 2147=C2b -> 2144=ATTEMPT_UNFILLED reason=RECORDER_C2B rate_hit=fill audit=recorder+config_error expect=C2b/fill/ATTEMPT_UNFILLED
+PASS case:F2_HFstart硬拒_清单在_已证可执行 
+CASE F2_HFstart硬拒_清单亦失 2140=F2 branch=F1(R1/R3) 2147=C1 -> 2144=C1(day) reason=ISSUED_UNKNOWN rate_hit=none audit=recorder expect=C1/none/C1(day)
+PASS case:F2_HFstart硬拒_清单亦失 
+CASE F2_未知源end警告_已证填充 2140=F2 branch=F3b(R5) 2147=VALID_WARN -> 2144=FILLED reason=WARN_ONLY rate_hit=none audit=none expect=VALID_WARN/none/FILLED
+PASS case:F2_未知源end警告_已证填充 
+CASE F3_封板尝试前已证 2140=F3 branch=F2(R2/R4) 2147=B -> 2144=PRECHECK_FAIL reason=PRECHECK_PROVEN rate_hit=executable audit=none expect=B/executable/PRECHECK_FAIL
+PASS case:F3_封板尝试前已证 
+CASE F3_停牌尝试前已证 2140=F3 branch=F2(R2/R4) 2147=B -> 2144=PRECHECK_FAIL reason=PRECHECK_PROVEN rate_hit=executable audit=none expect=B/executable/PRECHECK_FAIL
+PASS case:F3_停牌尝试前已证 
+CASE F3_封板并发F1缺竞价价 2140=F3+F1 branch=F2(R2/R4) 2147=B -> 2144=PRECHECK_FAIL reason=PRECHECK_PROVEN rate_hit=executable audit=none expect=B/executable/PRECHECK_FAIL
+PASS case:F3_封板并发F1缺竞价价 
+CASE F3_已证可执行后封板市场证据 2140=F3 branch=F4(R2) 2147=GENUINE_UNFILLED -> 2144=ATTEMPT_UNFILLED reason=MARKET_UNFILLED rate_hit=fill audit=none expect=GENUINE_UNFILLED/fill/ATTEMPT_UNFILLED
+PASS case:F3_已证可执行后封板市场证据 
+CASE F3_未执行无原因_已证可执行 2140=F3 branch=F5(R1/R3/R5) 2147=C2b -> 2144=ATTEMPT_UNFILLED reason=RECORDER_C2B rate_hit=fill audit=recorder expect=C2b/fill/ATTEMPT_UNFILLED
+PASS case:F3_未执行无原因_已证可执行 
+CASE F3_未执行无原因_事前未证 2140=F3 branch=F6(R1/R3/R5) 2147=C2a -> 2144=PRECHECK_FAIL reason=RECORDER_C2A rate_hit=executable audit=recorder expect=C2a/executable/PRECHECK_FAIL
+PASS case:F3_未执行无原因_事前未证 
+CASE F3_异常价_已证填充 2140=F3 branch=F3a(R1/R5) 2147=C2b_slip_only -> 2144=FILLED reason=SLIP_SAMPLE_MISSING rate_hit=slip_only audit=recorder expect=C2b_slip_only/slip_only/FILLED
+PASS case:F3_异常价_已证填充 
+CASE F3_异常价_已证可执行填充未证 2140=F3 branch=F5(R1/R3/R5) 2147=C2b -> 2144=ATTEMPT_UNFILLED reason=RECORDER_C2B rate_hit=fill audit=recorder expect=C2b/fill/ATTEMPT_UNFILLED
+PASS case:F3_异常价_已证可执行填充未证 
+CASE F3_异常价_事前未证 2140=F3 branch=F6(R1/R3/R5) 2147=C2a -> 2144=PRECHECK_FAIL reason=RECORDER_C2A rate_hit=executable audit=recorder expect=C2a/executable/PRECHECK_FAIL
+PASS case:F3_异常价_事前未证 
+CASE 资格源isST缺口 2140=- branch=F2(R2/R4) 2147=B -> 2144=PRECHECK_FAIL reason=PRECHECK_PROVEN rate_hit=executable audit=pipeline expect=B/executable/PRECHECK_FAIL
+PASS case:资格源isST缺口 
+CASE 同故障资格未证兼竞价源挂 2140=F1 branch=F2(R2/R4) 2147=B -> 2144=PRECHECK_FAIL reason=PRECHECK_PROVEN rate_hit=executable audit=pipeline expect=B/executable/PRECHECK_FAIL
+PASS case:同故障资格未证兼竞价源挂 
+CASE signal或close缺失_已证填充 2140=- branch=F3c(R5) 2147=VALID -> 2144=FILLED reason=- rate_hit=none audit=none expect=VALID/none/FILLED
+PASS case:signal或close缺失_已证填充 
+CASE capture_ts缺失_已证填充 2140=- branch=F3a(R1/R5) 2147=C2b_slip_only -> 2144=FILLED reason=SLIP_SAMPLE_MISSING rate_hit=slip_only audit=recorder expect=C2b_slip_only/slip_only/FILLED
+PASS case:capture_ts缺失_已证填充 
+CASE A_有心跳评估证据 2140=- branch=F0a(R6) 2147=A -> 2144=A(day) reason=ZERO_DAY_EVIDENCED rate_hit=none audit=none expect=A/none/A(day)
+PASS case:A_有心跳评估证据 
+CASE A_无证据改C1 2140=- branch=F0b(R6) 2147=C1 -> 2144=C1(day) reason=NO_SIGNAL_NO_EVIDENCE rate_hit=none audit=recorder expect=C1/none/C1(day)
+PASS case:A_无证据改C1 
+TERMINAL_2147 {'A': 1, 'B': 5, 'C1': 3, 'C2a': 5, 'C2b': 5, 'C2b_slip_only': 4, 'GENUINE_UNFILLED': 1, 'VALID': 1, 'VALID_WARN': 1} total 26 cases 26
+TERMINAL_2144 {'A(day)': 1, 'ATTEMPT_UNFILLED': 6, 'C1(day)': 3, 'FILLED': 6, 'PRECHECK_FAIL': 10} total 26
+PASS partition_2147_no_double_no_漏 
+PASS partition_2144_no_double_no_漏 {'C1(day)': 3, 'PRECHECK_FAIL': 10, 'ATTEMPT_UNFILLED': 6, 'FILLED': 6, 'A(day)': 1}
+PASS case_names_unique 
+LEDGER_AGG {'attempts': 12, 'filled': 6, 'issued': 22, 'missing_days': 3, 'precheck': 10, 'slip_missing': 4, 'zero_days': 1} exec=12/22 fill=6/12 (构造混合仅描述)
+PASS ledger_issued_eq_precheck_plus_attempts 
+PASS ledger_filled_le_attempts 
+PASS ledger_day_counts 
+PASS per_case_delta_invariant 
+LEDGER missing_day_legs=3 C2_legs=14 disjoint_total=17
+PASS missing_day_disjoint_C2 
+PASS spec_branch_ids_unique 
+PASS spec_R1_R6_all_cited 2144保留 R6 R6 R1/R3 R2/R4 R1/R5 R5 R5 R2 R1/R3/R5 R1/R3/R5
+PASS spec_all_2147_terminals_mapped 
+PASS spec_all_2144_terminals_covered 
+PASS spec_every_branch_exercised_except_G0 ['F0a', 'F0b', 'F1', 'F2', 'F3a', 'F3b', 'F3c', 'F4', 'F5', 'F6']
+PROBE G0 gate_closed -> NOT_ISSUED reason=GATE_CLOSED delta={'issued': 0, 'precheck': 0, 'attempts': 0, 'filled': 0, 'zero_days': 0, 'missing_days': 0, 'slip_missing': 0}
+PASS probe_G0_not_issued_not_C1 
+PASS order_F3_before_F5_slip_only_filled 
+PASS B_vs_C2a_same_terminal_distinct_reason 
+PASS C2b_vs_genuine_same_terminal_distinct_reason_audit 
+PASS R3_hf_config_audit 
+PASS rate_hit_partition {'C1': {'none'}, 'C2a': {'executable'}, 'C2b': {'fill'}, 'C2b_slip_only': {'slip_only'}, 'VALID_WARN': {'none'}, 'B': {'executable'}, 'GENUINE_UNFILLED': {'fill'}, 'VALID': {'none'}, 'A': {'none'}}
+MAP F1 -> ['B', 'C1', 'C2a', 'C2b', 'C2b_slip_only']
+PASS map_multi:F1 ['B', 'C1', 'C2a', 'C2b', 'C2b_slip_only']
+MAP F2 -> ['C1', 'C2a', 'C2b', 'C2b_slip_only', 'VALID_WARN']
+PASS map_multi:F2 ['C1', 'C2a', 'C2b', 'C2b_slip_only', 'VALID_WARN']
+MAP F3 -> ['B', 'C2a', 'C2b', 'C2b_slip_only', 'GENUINE_UNFILLED']
+PASS map_multi:F3 ['B', 'C2a', 'C2b', 'C2b_slip_only', 'GENUINE_UNFILLED']
+SUMMARY checks=48 pass=48 fail=0
+VERDICT R1_R6_merged_into_2144_generator_failure_branches 26cases_reproduced no_double_no_漏 dry_run_only no_fetch no_pass_claim
