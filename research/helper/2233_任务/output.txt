@@ -1,0 +1,26 @@
+枚举总数=8192 门一齐备组合=17/64 门二齐备组合=1/128
+门一齐备组合(C1..C6)=['000011', '000111', '001011', '001111', '010011', '010111', '011011', '011111', '100011', '100111', '101011', '101111', '110011', '110111', '111011', '111101', '111111']
+串联结果计数={'REJUDGE_ONLY': 17, 'NO_GO+STOP': 8175}
+当前态 C=(0, 0, 0, 0, 0, 0) STOP=(0, 0, 0, 0, 0, 0, 0) -> NO_GO+STOP
+假设全齐 C=(1, 1, 1, 1, 1, 1) STOP=(1, 1, 1, 1, 1, 1, 1) -> REJUDGE_ONLY (只重判,不自动GO,不自动入S9)
+仅门一齐(C全1,STOP全0) -> NO_GO+STOP
+仅门二齐(C全0,STOP全1) -> NO_GO+STOP
+C5路径(C5=C6=1其余0,STOP全1) -> REJUDGE_ONLY
+C5无C6(C5=1,C6=0,STOP全1) -> NO_GO+STOP
+旧条件齐无C6(C1-C4=1,C6=0,STOP全1) -> NO_GO+STOP
+全齐缺一重演=[('C1', 'REJUDGE_ONLY'), ('C2', 'REJUDGE_ONLY'), ('C3', 'REJUDGE_ONLY'), ('C4', 'REJUDGE_ONLY'), ('C5', 'REJUDGE_ONLY'), ('C6', 'NO_GO+STOP'), ('STOP位1', 'NO_GO+STOP'), ('STOP位2', 'NO_GO+STOP'), ('STOP位3', 'NO_GO+STOP'), ('STOP位4', 'NO_GO+STOP'), ('STOP位5', 'NO_GO+STOP'), ('STOP位6', 'NO_GO+STOP'), ('STOP位7', 'NO_GO+STOP')]
+check 枚举总数8192: PASS
+check 门一齐备组合数=17(C5&C6路径16组C1-C4任意+主路径无C5的111101一组): PASS
+check 门二齐备组合数=1(七位全齐唯一): PASS
+check 串联REJUDGE_ONLY=17组,余8175组NO_GO+STOP: PASS
+check 当前态全缺失->NO_GO+STOP: PASS
+check 假设全齐->REJUDGE_ONLY(不自动GO不自动入S9): PASS
+check 任一单门齐备另一门未齐->NO_GO+STOP: PASS
+check C5+C6+STOP齐->REJUDGE_ONLY: PASS
+check C5无C6不豁免->NO_GO+STOP: PASS
+check 旧条件齐无C6->NO_GO+STOP: PASS
+check 缺一:C6或STOP七位任一缺->NO_GO+STOP(全路径必需位): PASS
+check 缺一:C1-C5任一缺(另一路径仍齐)->仍REJUDGE_ONLY: PASS
+check 无任何组合自动落GO或自动入S9(结果域仅两值): PASS
+checks 13/13 PASS
+正式过线0; 只判据不下单; trials=0
