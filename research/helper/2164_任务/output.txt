@@ -1,0 +1,26 @@
+SPEC reconciler-2164-v1 matrix={'shadow48': '48-v2150', 'w4': '2145-v1', 'formal': 'probe-v0', 'panic': 'probe-v0'}
+EXPECTED terminal={'62': 1, 'w4': 3, 'formal': 1, 'panic': 1} total=12
+FUNNEL rows_by_ledger={'shadow48': 7, 'w4': 3, 'formal': 1, 'panic': 1} total=12
+BASELINE pass=True token=PASS errors=[] denominators={'month_counted': 3, 'breaker62_base': 1, 'w4_primary_counted': 2}
+PASS baseline_12rows_pass
+PASS baseline_denominators_3_1_2 {'month_counted': 3, 'breaker62_base': 1, 'w4_primary_counted': 2}
+PASS official_summary_via_pass
+NEG R1 errors=[('R1_VERSION_MISMATCH', 'w4: got=2145-v2 want=2145-v1')]
+PASS neg_R1_version_mismatch_caught
+PASS neg_R1_probe_premature_v1_caught [('R1_VERSION_MISMATCH', 'formal: got=formal-v1 want=probe-v0')]
+NEG R2 errors=[('R2_DUPLICATE_SIGNAL', 'signal_id=sig-w4-1 in w4 and formal')]
+PASS neg_R2_duplicate_signal_caught
+PASS neg_R2_within_ledger_duplicate_caught
+NEG R3 errors=[('R3_LEG_COUNT_MISMATCH', 'leg=panic ledger=panic got=0 want=1'), ('R4_TOTAL_MISMATCH', 'total got=11 want=12')]
+PASS neg_R3_panic_missing_caught
+PASS neg_R3_formal_extra_caught [('R3_LEG_COUNT_MISMATCH', 'leg=formal ledger=formal got=2 want=1'), ('R4_TOTAL_MISMATCH', 'total got=13 want=12')]
+PASS neg_R3_62_missing_not_masked_by_month_row [('R3_LEG_COUNT_MISMATCH', 'leg=62 ledger=shadow48 got=0 want=1')]
+NEG R4 errors=[('R4_TOTAL_MISMATCH', 'total got=13 want=12')]
+PASS neg_R4_total_mismatch_isolated_caught
+PASS neg_R0_missing_ledger_caught
+PASS neg_R0_missing_expected_caught
+PASS neg_summary_refused_without_pass
+PASS failed_result_has_no_denominators
+PASS month_rows_none_signal_exempt_from_R2
+SUMMARY checks=16 pass=16 fail=0
+NOTE 规格定版干跑：不改现行账本，正式/恐慌probe-v0完整规格未核实，正式过线0，不报过线
