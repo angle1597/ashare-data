@@ -2093,11 +2093,18 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 1621. 62前复权水平修正：价≥3与amt20改不复权/点时口径重跑终值差。交付 research/helper/1621_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 14:09 双修正(原始价≥3+真实amt)终值2.5018 vs原版2.5349(-1.3%噪声内),前复权泄漏非2.53来源;与1620叠加未测,无过线(1621_task)。
 1622. W4开盘带竞价可执行：09:25竞价价与开盘价偏差分布代理检验，带内信号竞价时点可判定率。交付 research/helper/1622_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 14:09 竞价价即开盘价偏差恒0非证据;0.97限价单43%成交漏入<0.96稀释单笔均值1/4~1/3,等09:25打印首分钟滑点中位绝对值0.31%带内召回61%,两执行法均复现不了带内开盘成交,无过线(1622_task)。
 1623. 62封板替补同日信息修正：剔封死后不替补/次日替补两口径终值差。交付 research/helper/1623_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 14:09 同日替补A2.6128 vs次日替补C2.3760 vs不替补B2.3453(0.5%),A-C差中位+0.0421周t0.211,同日信息贡献小,无过线(1623_task)。
-1624. 双腿定级复核：汇总1605-1623证据，62/W4维持观察/降级判定表，只用已有output数字。交付 research/helper/1624_task/（report.md+run.py+output.txt，按P2固定表）
+1624. 双腿定级复核：汇总1605-1623证据，62/W4维持观察/降级判定表，只用已有output数字。交付 research/helper/1624_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 14:16 62降级(定稿2.5349撤销,lag版1.9272<2维持观察跟踪)、W4维持观察不升级(带内3.7996竞价不可复现),六线判定无过线(1624_task)。
 
 ### FT节（自续写 2026-12-13 14:09，1620下修62至1.9272后叠加修正与可执行版；不扫新参数）
-1625. 62三修正叠加：gate lag+原始价/真实amt+次日替补全修正版终值/两段/周t。交付 research/helper/1625_task/（report.md+run.py+output.txt，按P2固定表）
-1626. 62 lag版2026回放周报：修正版2026逐周信号/成交/净值 vs原版1607。交付 research/helper/1626_task/（report.md+run.py+output.txt，按P2固定表）
-1627. W4限价执行版回测：0.97限价含漏入<0.96成交的终值 vs带内版。交付 research/helper/1627_task/（report.md+run.py+output.txt，按P2固定表）
-1628. 双腿修正版组合：62 lag版与W4限价版5:5/7:3/3:7终值回撤相关。交付 research/helper/1628_task/（report.md+run.py+output.txt，按P2固定表）
+1625. 62三修正叠加：gate lag+原始价/真实amt+次日替补全修正版终值/两段/周t。交付 research/helper/1625_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 14:16 三修正叠加终值中位2.1868(p10 1.7852回撤-26.56%两段1.2014/1.7967周t1.391),只有gate lag是量级确定下修,后两修回升噪声内,无过线(1625_task)。
+1626. 62 lag版2026回放周报：修正版2026逐周信号/成交/净值 vs原版1607。交付 research/helper/1626_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 14:16 lag版2026回放终值1.0191(p10 0.9407)较原版1.0915低0.0724,缺周W01/W08/W51-53,无过线(1626_task)。
+1627. W4限价执行版回测：0.97限价含漏入<0.96成交的终值 vs带内版。交付 research/helper/1627_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 14:16 W4限价版终值冻结1.7667/严格1.4642(回撤-54%/-59%后段0.77/0.69)vs带内3.7996/3.2193打掉一半以上,预选一单版1.2098跑输等权,无过线(1627_task)。
+1628. 双腿修正版组合：62 lag版与W4限价版5:5/7:3/3:7终值回撤相关。交付 research/helper/1628_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 14:16 修正版组合5:5终值1.9020回撤-33.55%仅原组合57%,W4限价腿为主杀手,事后组合不升级无过线(1628_task)。
 1629. 修正版达标线复核：62/W4修正后对2倍/两段/滚动OOS三线逐项判定表。交付 research/helper/1629_task/（report.md+run.py+output.txt，按P2固定表）
+
+### FU节（自续写 2026-12-13 14:16，修正版双腿均未过线后转向纸面可执行口径冻结；不扫新参数）
+1630. 62全修正版纸面规则冻结：1625口径写frozen修正版json+12-14起逐日记录表模板。交付 research/helper/1630_task/（report.md+run.py+output.txt，按P2固定表）
+1631. W4双轨纸面判定执行表：限价轨与09:25打印轨12-14起记录字段与退役线。交付 research/helper/1631_task/（report.md+run.py+output.txt，按P2固定表）
+1632. 修正版两腿2024-26近端复核：近三年终值/周t/回撤与全期对照。交付 research/helper/1632_task/（report.md+run.py+output.txt，按P2固定表）
+1633. DAILY_2026-12-13终版准备二：并入1615-1629结论增量稿，22:00终版待填。交付 research/helper/1633_task/（report.md+run.py+output.txt，按P2固定表）
+1634. 过线路径缺口清单：距达标线各维度差多少，只用已有数字。交付 research/helper/1634_task/（report.md+run.py+output.txt，按P2固定表）
