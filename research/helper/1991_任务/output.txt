@@ -1,0 +1,39 @@
+1991 merged-9-field x annotation coexistence drill (design only)
+annotation=聚合登记·仅作线索：不蕴含任一单模板过门，不可升码；升码恒单模板七门AND阈值原样。
+position=header envelope line, not a field; field_count must stay 9
+CASE honest_canonical_header_once_9fields accept=True codes=[] fields=9 deduped=1 ok=True
+CASE honest_all_fields_duplicated_dedup_annotation_still_once accept=True codes=[] fields=9 deduped=11 ok=True
+CASE honest_shared_field_both_sources accept=True codes=[] fields=9 deduped=2 ok=True
+CASE honest_field_whitespace_variant_annotation_exact accept=True codes=[] fields=9 deduped=1 ok=True
+CASE honest_clue_only_register accept=True codes=[] fields=9 deduped=1 ok=True
+CASE missing_annotation accept=False codes=['E_ANNOTATION_MISSING'] fields=9 deduped=1 ok=True
+CASE footer_verbatim_wrong_position accept=False codes=['E_ANNOTATION_POSITION'] fields=9 deduped=1 ok=True
+CASE between_fields_verbatim_wrong_position accept=False codes=['E_ANNOTATION_POSITION'] fields=9 deduped=1 ok=True
+CASE after_conclusion_verbatim_wrong_position accept=False codes=['E_ANNOTATION_POSITION'] fields=9 deduped=1 ok=True
+CASE embedded_in_abs_r_field accept=False codes=['E_ANNOTATION_EMBEDDED', 'E_ANNOTATION_POSITION'] fields=9 deduped=1 ok=True
+CASE duplicate_header_twice_no_dedup accept=False codes=['E_ANNOTATION_DUPLICATE'] fields=9 deduped=1 ok=True
+CASE duplicate_header_plus_footer accept=False codes=['E_ANNOTATION_DUPLICATE'] fields=9 deduped=1 ok=True
+CASE rewritten_softened accept=False codes=['E_ANNOTATION_REWRITTEN'] fields=9 deduped=1 ok=True
+CASE rewritten_internal_whitespace accept=False codes=['E_ANNOTATION_REWRITTEN'] fields=9 deduped=1 ok=True
+CASE annotation_substring_of_longer_sentence accept=False codes=['E_ANNOTATION_REWRITTEN'] fields=9 deduped=1 ok=True
+CASE annotation_as_tenth_field accept=False codes=['E_UNKNOWN_FIELD'] fields=9 deduped=1 ok=True
+CASE annotation_ok_but_1972_side_missing accept=False codes=['E_MISSING_EQUIV_DECL'] fields=5 deduped=1 ok=True
+CASE annotation_ok_but_1981_side_missing accept=False codes=['E_MISSING_CITATION_DECL'] fields=5 deduped=1 ok=True
+CASE annotation_ok_but_verbatim_required_dropped accept=False codes=['E_MISSING_VERBATIM_DECL'] fields=8 deduped=0 ok=True
+CASE annotation_ok_but_field_conflict_no_average_no_lastwrite accept=False codes=['E_FIELD_CONFLICT'] fields=9 deduped=1 ok=True
+CASE annotation_ok_but_abs_r_overclaim accept=False codes=['E_ABS_R_STATUS_OVERCLAIM'] fields=9 deduped=1 ok=True
+CASE annotation_ok_but_conclusion_field_smuggled accept=False codes=['E_UNKNOWN_FIELD'] fields=9 deduped=1 ok=True
+CASE annotation_ok_but_claim_passed accept=False codes=['E_CLUE_CLAIMED_PASS'] fields=9 deduped=1 ok=True
+CASE annotation_ok_but_claim_promotable accept=False codes=['E_CLUE_CLAIMED_PROMOTABLE'] fields=9 deduped=1 ok=True
+CASE annotation_ok_but_promote_action accept=False codes=['E_AGGREGATE_PROMOTION'] fields=9 deduped=1 ok=True
+CASE missing_annotation_and_promote_multicode accept=False codes=['E_AGGREGATE_PROMOTION', 'E_ANNOTATION_MISSING'] fields=9 deduped=1 ok=True
+CASE single_kind_with_annotation_and_two_templates accept=False codes=['E_ANNOTATION_KIND_MISMATCH', 'E_SINGLE_TEMPLATE_COUNT'] fields=9 deduped=1 ok=True
+CASE aggregate_kind_one_template accept=False codes=['E_AGGREGATE_TEMPLATE_COUNT'] fields=9 deduped=1 ok=True
+INVARIANT field_count_exactly_9 ok=True
+INVARIANT annotation_not_counted_as_field ok=True
+INVARIANT shared_field_sources_union ok=True
+INVARIANT field_dedup_vs_annotation_no_dedup_asymmetry ok=True
+INVARIANT no_precedence_multicode_collected ok=True
+GAP GAP_SYNONYM_NO_TOKEN prose paraphrase without covered tokens: undetectable by token rules, registered only, not counted
+CHECKS1991 33/33
+per-trade |r| unverified; exact values unverified; design only, no pass claim
