@@ -1,0 +1,18 @@
+2285 identity-change criterion SYNTHETIC
+CHECK1 exact_match decision=ENABLE_GATE_PASS reasons=exact_match PASS
+CHECK2 id_changed decision=NO_GO+STOP reasons=identifier_changed PASS
+CHECK3 alias_unregistered decision=NO_GO+STOP reasons=identifier_changed,alias_unregistered PASS
+CHECK4 alias_registered_not_exact decision=NO_GO+STOP reasons=identifier_changed,alias_not_exact PASS
+CHECK5 alias_registration_unknown decision=NO_GO+STOP reasons=identifier_changed,alias_unregistered PASS
+CHECK6 frozen_missing decision=NO_GO+STOP reasons=missing:frozen_id PASS
+CHECK7 current_missing decision=NO_GO+STOP reasons=missing:current_id PASS
+CHECK8 both_missing decision=NO_GO+STOP reasons=both_missing PASS
+CHECK9 frozen_blank decision=NO_GO+STOP reasons=missing:frozen_id PASS
+CHECK10 current_blank_whitespace decision=NO_GO+STOP reasons=missing:current_id PASS
+CHECK11 both_blank decision=NO_GO+STOP reasons=both_missing PASS
+CHECK12 case_difference decision=NO_GO+STOP reasons=identifier_changed PASS
+CHECK13 suffix_change decision=NO_GO+STOP reasons=identifier_changed PASS
+CHECK14 padded_not_exact decision=NO_GO+STOP reasons=identifier_changed PASS
+CHECKS 14/14 PASS
+FORMAL_PASS_CANDIDATES 0
+CONCLUSION exact frozen/current identity only ENABLE_GATE_PASS; any change/alias/missing/blank voids freeze, maintain NO_GO+STOP
