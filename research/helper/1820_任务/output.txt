@@ -1,0 +1,56 @@
+1820 w分布形状取证准备（只准备不实测）
+锚点: w均值=4.00日 候选日=736/1431 p=0.5143 a=0.4857 a^4=0.0556
+基线成交中位=98笔 δ=10成交中位=96笔 J=0.9797 δ=1-9 J均值=0.0822
+
+字段清单 n=20（存在性/字段名全部未核实，须查1805/1810逐笔明细）
+[A基线逐齿] seed | 30种子标识；w按seed分组与pooled两口径都需 | 未核实
+[A基线逐齿] tooth_idx | 齿序；相邻齿配对算w，末齿右删失标记 | 未核实
+[A基线逐齿] attempt_idx/date | 基线attempt交易日序号(0..1430)与日期；w主定义锚点 | 未核实
+[A基线逐齿] entry_idx/date | 实际入场日；封死涨停替补/顺延使entry!=attempt时区分 | 未核实
+[A基线逐齿] entry_defer_days+reason | 入场顺延天数与原因(封死涨停替补等)；吸附例外分解 | 未核实
+[A基线逐齿] sched_exit_idx | 计划离场=entry_idx+10(或attempt+10，须核实引擎定义)；w_sched分母 | 未核实
+[A基线逐齿] actual_exit_idx/date | 实际离场日；w_actual=next_attempt-actual_exit | 未核实
+[A基线逐齿] exit_defer_days+reason | 离场顺延(跌停/停牌)天数与原因；间隔分解10+顺延+w_actual | 未核实
+[A基线逐齿] next_attempt_idx | 下一齿attempt序号；w_sched=next-(attempt+10)主口径候选 | 未核实
+[A基线逐齿] is_last_tooth/censored | 末齿无下一齿/离场越窗右删失，剔除且计数 | 未核实
+[A基线逐齿] code | 成交代码；仅核对齿身份/去重，不用于挑票 | 未核实
+[B日历候选] trade_idx/date全1431日 | 交易日序号↔日期映射；所有间隔以交易日计 | 未核实
+[B日历候选] is_candidate_day | 逐日候选标志(736/1431)；核w区间内确无候选日 | 未核实
+[B日历候选] pool_size+gate_pass | 逐日池大小与gate(817/1430)；候选定义复核 | 未核实
+[B日历候选] is_occupied(seed,idx) | 逐seed占用标志；区分空池间隙与占用期候选日 | 未核实
+[C平移校验] seed+delta+src_tooth_idx | 平移attempt来源齿；与基线齿配对 | 未核实
+[C平移校验] shifted_idx | 平移落点=attempt+10；吸附起点 | 未核实
+[C平移校验] snapped_idx | 顺延后落点；snap_delay=snapped-shifted，应≈w_sched | 未核实
+[C平移校验] dedup/skipped_flag+reason | 去重/占用跳过标志；Jaccard0.9797与96笔对账 | 未核实
+[C平移校验] matched_base_tooth_idx | 吸附命中的基线齿序；例外齿定位 | 未核实
+
+派生口径 n=9（预登记）
+w_sched = next_attempt_idx-(attempt_idx+10) | 主口径候选：与δ=10 snap_delay同定义，均值须对账4.00
+w_actual = next_attempt_idx-actual_exit_idx | 辅口径：剔离场顺延后的纯等候选天数，与w_sched并报
+P(w=0) = mean(w_sched==0) | 1815核心缺口；w=0时δ=20落点恰在保证起点
+w分位 = q10/q25/q50/q75/q90/q95/max | 预登记线性插值(numpy默认linear)并报n；另报直方图0,1,2,3,4,5-7,8-10,>10
+w尾部 = P(w<=1),P(w<=2),P(w>=8),P(w>=10),sd | 形状判读：零集中vs均匀；sd与均值4.00并报
+s_emp = mean(a**w_sched), a=695/1431 | 经验吸附式(独立性+全窗密度假设下)；非真实s，条件密度未核实
+s_direct = mean([t+20,t+20+w1)内无候选日) | 需B组逐日标志；与s_emp对照，差=条件密度/聚集效应
+(w1,w2)联合 = 相邻w对相关与P(w2=0|w1) | δ=20吸附只用w1，联合仅查梳齿记忆性，描述用
+分组 = pooled全seed + 逐seed中位(IQR) | seed共享同一日历/候选日(是否共享未核实)，齿非独立样本，分位只描述不作独立推断
+
+实测前置门（任一不过先停、写明原因，不换口径）:
+G1. 明细可得且一行一齿(seed,tooth_idx)唯一，行数与98笔中位/30种子量级对账（精确总行数未核实）
+G2. w_sched均值对账1810的4.00（容差±0.05，四舍五入级）；对不上先查sched_exit定义(attempt+10 vs entry+10)
+G3. δ=10 snap_delay逐齿≈w_sched、成交96笔/J0.9797复现；例外齿逐项归因(入场替补/离场顺延/末齿越界)
+G4. 末齿/越窗删失计数单列，不进w分母；首齿前导跨度不进w
+G5. 候选日总数复现736/1431；w区间内无候选日逐齿校验通过率报数
+
+checks 11 fails 0
+PASS 候选密度p=736/1431≈0.5143 (p=0.514326)
+PASS a=695/1431≈0.4857 (a=0.485674)
+PASS Jensen下界a^4≈0.0556 (a^4=0.055639)
+PASS 平均间隔10+4=14.00 (14.00)
+PASS 窗口/笔数1431/98≈14.6020 (14.602041)
+PASS δ=20纯边界J=(98-2)/98≈0.9796 (0.979592)
+PASS δ=10纯边界J=97/98≈0.9898 (0.989796)
+PASS δ=10留存96/98≈0.9796 (0.979592)
+PASS 字段清单非空且状态全未核实 (n_fields=20)
+PASS 三组字段齐全 (['A基线逐齿', 'B日历候选', 'C平移校验'])
+PASS 派生口径含P(w=0)与分位 (n_derived=9)
