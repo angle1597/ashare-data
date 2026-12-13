@@ -1,0 +1,28 @@
+SYNTHETIC 2307 迁移条目映射判据 (非回测, 只判据不下单)
+old_entries=['old_signal', 'old_entry', 'old_exit', 'old_cost', 'old_risk']
+new_template=['signal', 'entry_rule', 'exit_rule', 'cost_model', 'risk_gate', 'audit_tag']
+new_added={'audit_tag': 'NEW_TEMPLATE_ADDED'}
+complete_mapping={'old_signal': 'signal', 'old_entry': 'entry_rule', 'old_exit': 'exit_rule', 'old_cost': 'cost_model', 'old_risk': 'risk_gate'}
+case_complete enabled=True reasons=['旧条目逐项有映射+新模板齐备->已迁移,可启用(仅判据)']
+PASS complete_mapping_enabled
+PASS complete_no_unmapped_old
+PASS complete_new_template_covered
+case_missing_one enabled=False unmapped_old=['old_risk'] uncovered_new=['risk_gate']
+PASS missing_mapping_fail_closed
+PASS missing_mapping_identified
+case_extra_key enabled=False extra=['old_ghost'] dup=['signal']
+PASS extra_unmapped_key_fail_closed
+case_new_uncovered enabled=False uncovered_new=['audit_tag']
+PASS new_template_uncovered_fail_closed
+case_invalid_target enabled=False reasons=["映射目标不在新模板:['risk_gate_v9']", "新模板未齐备:['risk_gate']", 'fail-closed:维持不启用,不部分放行,不下单']
+PASS invalid_target_fail_closed
+case_duplicate_target enabled=False dup=['entry_rule'] uncovered=['exit_rule']
+PASS duplicate_target_fail_closed
+case_empty_mapping enabled=False unmapped_old=['old_cost', 'old_entry', 'old_exit', 'old_risk', 'old_signal']
+PASS empty_mapping_not_enabled
+case_partial_4of5 enabled=False unmapped_old=['old_risk']
+PASS partial_migration_no_partial_enable
+PASS judge_only_no_order
+CHECKS 12/12 PASS
+FORMAL_PASS_CANDIDATES 0
+结论: 旧条目逐项映射+新模板齐备才启用;缺映射/多余未映射/未齐备/冲突一律fail-closed维持不启用,只判据不下单。
