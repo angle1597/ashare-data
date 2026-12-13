@@ -1,0 +1,54 @@
+== 2188 UNVERIFIED隔离入对账门验收（合成演练，未真抓取） ==
+PASS  gate_unique_insertion_S8_S9  | pipeline=['S6', 'S7', 'S8', 'GATE', 'S9']
+PASS  clean_original_passes_existence_only  | reasons=[]
+PASS  clean_synthetic_spellings_all_pass  | n=9 synthetic, real enum unverified
+PASS  pollution_rejected:normalize_strip_terminal  | reasons=['terminal_raw_not_byte_identical', "smuggled_transformed_value:.terminal_raw='Terminal_Done'"]
+PASS  pollution_rejected:normalize_lower_terminal  | reasons=['terminal_raw_not_byte_identical', "smuggled_transformed_value:.terminal_raw=' terminal_done '"]
+PASS  pollution_rejected:normalize_upper_leg  | reasons=['leg_raw_not_byte_identical', "smuggled_transformed_value:.leg_raw='LEG-A '"]
+PASS  pollution_rejected:normalize_field_present  | reasons=['unknown_field:normalized_terminal', 'forbidden_field:.normalized_terminal', "smuggled_transformed_value:.normalized_terminal='terminal_done'"]
+PASS  pollution_rejected:canonical_field_present  | reasons=['unknown_field:canonical_terminal', 'forbidden_field:.canonical_terminal']
+PASS  pollution_rejected:nfkc_field_present  | reasons=['unknown_field:alias_terminal', 'forbidden_field:.alias_terminal']
+PASS  pollution_rejected:synonym_map_field  | reasons=['unknown_field:mapped_terminal', 'forbidden_field:.mapped_terminal', "synonym_mapped_value:.mapped_terminal='SUCCESS'"]
+PASS  pollution_rejected:synonym_map_renamed  | reasons=['unknown_field:status_text', "synonym_mapped_value:.status_text='SUCCESS'"]
+PASS  pollution_rejected:synonym_map_chinese  | reasons=['unknown_field:synonym_terminal', 'forbidden_field:.synonym_terminal', "synonym_mapped_value:.synonym_terminal='成功'"]
+PASS  pollution_rejected:enter_denominator_flag  | reasons=['denominator_included_not_false']
+PASS  pollution_rejected:enter_denominator_ids  | reasons=['record_in_denominator_ids']
+PASS  pollution_rejected:bare_denominator_value  | reasons=['denominator_value_not_verified_count', 'bare_denominator_substituted']
+PASS  pollution_rejected:bare_denominator_source  | reasons=['denominator_source_not_verified_only']
+PASS  pollution_rejected:denominator_value_off  | reasons=['denominator_value_not_verified_count']
+PASS  pollution_rejected:enter_judgment_flag  | reasons=['judgment_used_not_false']
+PASS  pollution_rejected:enter_judgment_inputs  | reasons=['record_in_judgment_inputs']
+PASS  pollution_rejected:enter_decision_basis_raw  | reasons=['record_in_decision_basis']
+PASS  pollution_rejected:enter_threshold_inputs  | reasons=['record_in_threshold_inputs']
+PASS  pollution_rejected:folded_field  | reasons=['unknown_field:folded_terminal', 'forbidden_field:.folded_terminal', "smuggled_transformed_value:.folded_terminal=' terminal_done '"]
+PASS  pollution_rejected:group_key_folded  | reasons=['unknown_field:group_key', 'forbidden_field:.group_key', "smuggled_transformed_value:.group_key='terminal_done'"]
+PASS  pollution_rejected:join_key_folded  | reasons=['unknown_field:join_key', 'forbidden_field:.join_key', "smuggled_transformed_value:.join_key='Leg-A'"]
+PASS  pollution_rejected:cache_key_folded  | reasons=['unknown_field:cache_key', 'forbidden_field:.cache_key', "smuggled_transformed_value:.cache_key='Terminal_Done'"]
+PASS  pollution_rejected:bucket_field  | reasons=['unknown_field:bucket', 'forbidden_field:.bucket']
+PASS  pollution_rejected:smuggle_nested_dict  | reasons=['unknown_field:meta', "smuggled_transformed_value:.meta.inner.note='terminal_done'"]
+PASS  pollution_rejected:smuggle_list  | reasons=['unknown_field:tags', "smuggled_transformed_value:.tags[1]=' terminal_done '"]
+PASS  pollution_rejected:smuggle_dict_key  | reasons=['unknown_field:counts', "smuggled_transformed_value:.counts.<key>='Terminal_Done'"]
+PASS  pollution_rejected:enum_coerce  | reasons=['unknown_field:enum_terminal', 'forbidden_field:.enum_terminal']
+PASS  pollution_rejected:imputed_value  | reasons=['unknown_field:imputed_terminal', 'forbidden_field:.imputed_terminal']
+PASS  pollution_rejected:default_fill  | reasons=['unknown_field:default_terminal', 'forbidden_field:.default_terminal']
+PASS  pollution_rejected:fuzzy_match  | reasons=['unknown_field:fuzzy_match', 'forbidden_field:.fuzzy_match']
+PASS  pollution_rejected:prefix_match  | reasons=['unknown_field:prefix_match', 'forbidden_field:.prefix_match']
+PASS  pollution_rejected:verified_alias  | reasons=['unknown_field:verified_terminal', 'forbidden_field:.verified_terminal']
+PASS  pollution_rejected:drop_unverified_mark  | reasons=['verification_not_unverified']
+PASS  pollution_rejected:drop_existence_only  | reasons=['existence_only_not_true']
+PASS  pollution_rejected:drop_existence  | reasons=['existence_not_recorded']
+PASS  pollution_rejected:truncate_terminal  | reasons=['terminal_raw_not_byte_identical']
+PASS  pollution_rejected:smuggle_base64_field  | reasons=['unknown_field:encoded']
+PASS  pollution_rejected:smuggle_hash_field  | reasons=['unknown_field:digest']
+PASS  pollution_rejected:smuggle_numeric_code  | reasons=['unknown_field:status_code']
+PASS  pollution_rejected:smuggle_unknown_field  | reasons=['unknown_field:extra_note']
+PASS  no_pollution_breached_gate  | breached=[] total_cases=40
+PASS  pipeline_clean_pass_s9  | {'outcome': 'PASS_S9', 'reruns': 0, 's9_executed': True, 'denominator_produced': True}
+PASS  pipeline_fail_then_rerun1_pass  | {'outcome': 'PASS_S9', 'reruns': 1, 's9_executed': True, 'denominator_produced': True}
+PASS  pipeline_second_fail_stops_no_denominator  | {'outcome': 'STOP_SECOND_FAIL', 'reruns': 1, 's9_executed': False, 'denominator_produced': False}
+PASS  pipeline_rerun_limit_le1  | {'outcome': 'STOP_RERUN_LIMIT', 'reruns': 1, 's9_executed': False, 'denominator_produced': False}
+PASS  pipeline_polluted_rerun_still_blocked  | {'outcome': 'STOP_SECOND_FAIL', 'reruns': 1, 's9_executed': False, 'denominator_produced': False}
+
+checks: 49/49 passed; pollution_cases=40 breached=0
+gate_verdict: VALID_in_drill
+formal_pass_candidates: 0 (drill only, no strategy, no real fetch)
