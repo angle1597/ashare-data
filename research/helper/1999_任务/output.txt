@@ -1,0 +1,35 @@
+CHECK sha_cache: PASS
+CHECK sha_bs: PASS
+CHECK align: PASS
+FUNNEL panel 1500x3446 days 2020-09-28..2026-12-08 window 2021-01-04..2026-11-30 trading_days=1431
+FUNNEL mainboard_prefix 3446/3446
+FUNNEL window stock_days valid=4518832 bad_|R|>0.25=25 nonfiniteC=412369
+FUNNEL delisted_proxy(last_fin<2026-11-30)=252 survivors=3194
+FILT_nonST_price>=3: stock_days=4094740 n_mean=2861 n_min=2571 n_max=2997 terminal=1.5202 maxDD=-0.2963 seg21-23=1.2701 seg24-26=1.1969 by_year=2021:1.2586 2022:0.9591 2023:1.0522 2024:1.0509 2025:1.3271 2026:0.8582 weekly_t=1.08 n_weeks=283
+ALL_valid_only: stock_days=4518832 n_mean=3158 n_min=3016 n_max=3202 terminal=1.3631 maxDD=-0.3079 seg21-23=1.2165 seg24-26=1.1205 by_year=2021:1.2536 2022:0.9443 2023:1.0276 2024:1.0172 2025:1.3055 2026:0.8438 weekly_t=0.87 n_weeks=283
+NOST_only: stock_days=4334638 n_mean=3029 n_min=2820 n_max=3109 terminal=1.3809 maxDD=-0.3033 seg21-23=1.2117 seg24-26=1.1396 by_year=2021:1.2323 2022:0.9465 2023:1.0388 2024:1.0309 2025:1.3021 2026:0.8490 weekly_t=0.89 n_weeks=283
+PRICE_only: stock_days=4188597 n_mean=2927 n_min=2646 n_max=3081 terminal=1.5639 maxDD=-0.2946 seg21-23=1.2937 seg24-26=1.2089 by_year=2021:1.2732 2022:0.9647 2023:1.0532 2024:1.0512 2025:1.3388 2026:0.8591 weekly_t=1.14 n_weeks=283
+FILT_survivors_only_excl_delisted: stock_days=4053622 n_mean=2833 n_min=2525 n_max=2979 terminal=1.5233 maxDD=-0.2952 seg21-23=1.2712 seg24-26=1.1983 by_year=2021:1.2598 2022:0.9581 2023:1.0531 2024:1.0509 2025:1.3286 2026:0.8583 weekly_t=1.08 n_weeks=283
+ALL_survivors_only_excl_delisted: stock_days=4399907 n_mean=3075 n_min=2855 n_max=3194 terminal=1.4497 maxDD=-0.2972 seg21-23=1.2546 seg24-26=1.1555 by_year=2021:1.2614 2022:0.9514 2023:1.0454 2024:1.0363 2025:1.3158 2026:0.8475 weekly_t=0.99 n_weeks=283
+COST FILT rate=0.25% terminal=1.4661
+COST FILT rate=0.50% terminal=1.4140
+COST FILT rate=1.00% terminal=1.3150
+TURNOVER FILT total=14.7230 months=71 mean_monthly=0.2074
+REBAL weekly: periods=303 terminal=1.4111
+REBAL monthly: periods=71 terminal=1.3449
+REBAL buyhold_whole_window: periods=1 terminal=1.1172
+FILT_from_2023-12-12: stock_days=2070276 n_mean=2883 n_min=2696 n_max=2997 terminal=1.1864 maxDD=-0.2862 seg21-23=0.9913 seg24-26=1.1969 by_year=2023:0.9913 2024:1.0509 2025:1.3271 2026:0.8582 weekly_t=0.56 n_weeks=139
+ALL_from_2023-12-12: stock_days=2284489 n_mean=3182 n_min=3156 n_max=3202 terminal=1.1088 maxDD=-0.2939 seg21-23=0.9895 seg24-26=1.1205 by_year=2023:0.9895 2024:1.0172 2025:1.3055 2026:0.8438 weekly_t=0.40 n_weeks=139
+FUNNEL csv rows=2284507 days=718 stocks=3282 isST_nan=0
+CSV_ALL: stock_days=2283711 days=718 n_mean=3181 terminal=1.1056
+CSV_FILT: stock_days=2069738 days=718 n_mean=2883 terminal=1.1818
+PAIRED FILT-ALL mean=+0.0078%/day t=4.54 ratio=1.1153
+CHECK replicate_priorK2_FILT_1.5202: PASS
+CHECK replicate_priorK2_ALL_1.3631: PASS
+CHECK seg_product_FILT: PASS
+CHECK year_product_FILT: PASS
+CHECK funnel_FILT_lt_ALL: PASS
+CHECK cost_monotone: PASS
+CHECK csv_overlap_computed: PASS
+CHECKS 10/10
+1999 DONE
