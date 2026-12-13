@@ -1,0 +1,103 @@
+panel rows=2313238 trading_days=727 2023-12-12..2026-12-11 symbols_with_rows=3282
+isST missing rows=9575 (2026-12-09..11 Sina segment)
+benchmark EW: days=727 total=1.1073x mean_daily=0.00025 avg_names_per_day=3181
+
+left_censored_ST_at_panel_start=98 symbols
+transitions total=436 on(戴帽)=250 off(摘帽)=186 stocks_with_transition=319 trans_per_stock_dist={1: 208, 2: 105, 3: 6}
+events where prev known isST row not prior trading day (gap>1): 239 (max gap 37 trading days)
+  on by event year: {'2024': 71, '2025': 88, '2026': 91}
+  off by event year: {'2024': 56, '2025': 57, '2026': 73}
+
+funnel:
+  on: events=250 tradable_ok=238 excluded={'no_exit_ever_to_panel_end': 7, 'exit_beyond_panel_end_censored': 5} pre_window_ok=249
+  off: events=186 tradable_ok=125 excluded={'no_entry_ever_to_panel_end': 23, 'no_exit_ever_to_panel_end': 30, 'exit_beyond_panel_end_censored': 8} pre_window_ok=180
+  all: events=436 tradable_ok=363 excluded={'no_entry_ever_to_panel_end': 23, 'no_exit_ever_to_panel_end': 37, 'exit_beyond_panel_end_censored': 13} pre_window_ok=429
+defer_in>0: 22  defer_out>0: 4  max_defer_in=4 max_defer_out=33
+gap_diag off: gap==1:34 gap2-5:121 gap6-20:6 gap>20:25 event_close<1:0.253 <3:0.409 median_px=3.91
+  off gap=1: events=34 ok=11 post_excess_mean=+0.0693 median=+0.0542 event_ret_mean=+0.0103 pre_excess_mean=-0.3163
+  off gap2-5: events=121 ok=114 post_excess_mean=-0.0141 median=-0.0844 event_ret_mean=+0.0121 pre_excess_mean=+0.2127
+  off gap>5: events=31 ok=0 post_excess_mean=+nan median=+nan event_ret_mean=-0.2112 pre_excess_mean=-0.4833
+gap_diag on: gap==1:163 gap2-5:87 gap6-20:0 gap>20:0 event_close<1:0.028 <3:0.380 median_px=3.85
+  on gap=1: events=163 ok=151 post_excess_mean=-0.1409 median=-0.1191 event_ret_mean=-0.0437 pre_excess_mean=-0.1659
+  on gap2-5: events=87 ok=87 post_excess_mean=+0.0213 median=+0.0128 event_ret_mean=-0.0345 pre_excess_mean=-0.1792
+no_exit_ever sensitivity (exit at last close, n=37): off sh600190 2025-06-30->2025-07-18 raw=+0.465; off sh600193 2026-06-08->2026-06-29 raw=-0.059; off sh600200 2025-12-09->2025-12-29 raw=-0.341; on sh600220 2024-05-06->2024-07-10 raw=-0.732; off sh600225 2025-02-07->2025-02-27 raw=+0.074; on sh600277 2024-05-06->2024-07-18 raw=-0.795; off sh600306 2024-05-29->2024-06-19 raw=-0.121; off sh600387 2025-06-16->2025-07-04 raw=-0.051; off sh600421 2026-06-01->2026-06-22 raw=-0.314; off sh600462 2025-06-24->2025-07-14 raw=+0.235; off sh600599 2026-06-01->2026-06-22 raw=-0.157; off sh600608 2026-06-08->2026-06-29 raw=-0.056; off sh600636 2026-06-01->2026-06-22 raw=-0.240; off sh600647 2024-06-05->2024-06-26 raw=+0.041; off sh600696 2026-06-01->2026-06-22 raw=+0.213; off sh600766 2024-06-05->2024-06-26 raw=+0.105; off sh600804 2025-06-10->2025-06-30 raw=-0.391; on sh600811 2025-03-18->2025-04-30 raw=-0.566; on sh600836 2024-05-06->2024-07-11 raw=-0.681; off sh603003 2025-06-10->2025-06-30 raw=-0.109; off sh603133 2024-06-05->2024-06-26 raw=-0.121; off sh603603 2024-03-27->2024-04-18 raw=-0.152; off sh605081 2026-06-08->2026-06-29 raw=-0.091; off sz000004 2026-06-23->2026-07-13 raw=+0.821; off sz000584 2025-06-20->2025-07-10 raw=+0.208; off sz000622 2025-06-25->2025-07-15 raw=-0.118; on sz000627 2025-07-08->2025-09-29 raw=-0.360; on sz000961 2024-04-24->2024-07-11 raw=-0.263; off sz000996 2024-06-06->2024-06-27 raw=+0.086; off sz002087 2024-06-06->2024-06-27 raw=-0.111; off sz002089 2024-03-26->2024-04-17 raw=+0.091; on sz002308 2024-07-09->2024-09-27 raw=-0.792; off sz002336 2025-06-13->2025-07-03 raw=-0.280; off sz002433 2024-06-14->2024-07-04 raw=+0.174; off sz002750 2025-06-06->2025-06-26 raw=-0.145; off sz002808 2026-06-23->2026-07-13 raw=+0.222; off sz002898 2026-06-26->2026-07-16 raw=+0.156
+excluded events: off sh600070 2025-04-30 gap=1 no_entry_ever_to_panel_end; off sh600083 2025-03-05 gap=1 no_entry_ever_to_panel_end; off sh600112 2024-08-15 gap=1 no_entry_ever_to_panel_end; off sh600190 2025-06-30 gap=21 no_exit_ever_to_panel_end; off sh600193 2026-06-08 gap=27 no_exit_ever_to_panel_end; off sh600200 2025-12-09 gap=10 no_exit_ever_to_panel_end; off sh600213 2024-10-17 gap=1 no_entry_ever_to_panel_end; on sh600220 2024-05-06 gap=1 no_exit_ever_to_panel_end; off sh600225 2025-02-07 gap=25 no_exit_ever_to_panel_end; on sh600277 2024-05-06 gap=1 no_exit_ever_to_panel_end; off sh600290 2024-01-16 gap=1 no_entry_ever_to_panel_end; off sh600306 2024-05-29 gap=19 no_exit_ever_to_panel_end; on sh600363 2026-09-30 gap=1 exit_beyond_panel_end_censored; off sh600381 2026-11-30 gap=2 exit_beyond_panel_end_censored; off sh600387 2025-06-16 gap=30 no_exit_ever_to_panel_end; off sh600421 2026-06-01 gap=20 no_exit_ever_to_panel_end; off sh600462 2025-06-24 gap=36 no_exit_ever_to_panel_end; off sh600599 2026-06-01 gap=20 no_exit_ever_to_panel_end; off sh600608 2026-06-08 gap=25 no_exit_ever_to_panel_end; off sh600636 2026-06-01 gap=20 no_exit_ever_to_panel_end; off sh600647 2024-06-05 gap=24 no_exit_ever_to_panel_end; off sh600696 2026-06-01 gap=20 no_exit_ever_to_panel_end; off sh600766 2024-06-05 gap=24 no_exit_ever_to_panel_end; off sh600804 2025-06-10 gap=26 no_exit_ever_to_panel_end; on sh600811 2025-03-18 gap=1 no_exit_ever_to_panel_end; off sh600811 2025-04-30 gap=1 no_entry_ever_to_panel_end; off sh600823 2024-06-14 gap=1 no_entry_ever_to_panel_end; on sh600836 2024-05-06 gap=1 no_exit_ever_to_panel_end; off sh600836 2024-07-11 gap=1 no_entry_ever_to_panel_end; off sh600898 2025-02-10 gap=1 no_entry_ever_to_panel_end; off sh603003 2025-06-10 gap=25 no_exit_ever_to_panel_end; off sh603133 2024-06-05 gap=24 no_exit_ever_to_panel_end; off sh603517 2026-10-20 gap=2 exit_beyond_panel_end_censored; off sh603595 2026-11-26 gap=2 exit_beyond_panel_end_censored; off sh603603 2024-03-27 gap=32 no_exit_ever_to_panel_end; off sh603838 2026-10-20 gap=2 exit_beyond_panel_end_censored; off sh603963 2025-03-21 gap=1 no_entry_ever_to_panel_end; off sh605081 2026-06-08 gap=25 no_exit_ever_to_panel_end; off sz000004 2026-06-23 gap=37 no_exit_ever_to_panel_end; off sz000023 2024-09-02 gap=1 no_entry_ever_to_panel_end; off sz000040 2025-04-30 gap=1 no_entry_ever_to_panel_end; off sz000046 2024-02-07 gap=1 no_entry_ever_to_panel_end; off sz000416 2024-06-05 gap=1 no_entry_ever_to_panel_end; off sz000584 2025-06-20 gap=36 no_exit_ever_to_panel_end; off sz000622 2025-06-25 gap=36 no_exit_ever_to_panel_end; on sz000627 2025-07-08 gap=1 no_exit_ever_to_panel_end; off sz000698 2026-12-03 gap=2 exit_beyond_panel_end_censored; on sz000820 2026-11-26 gap=1 exit_beyond_panel_end_censored; on sz000877 2026-12-04 gap=1 exit_beyond_panel_end_censored; on sz000892 2026-11-24 gap=1 exit_beyond_panel_end_censored; on sz000961 2024-04-24 gap=1 no_exit_ever_to_panel_end; off sz000971 2024-07-24 gap=1 no_entry_ever_to_panel_end; on sz000972 2026-11-04 gap=1 exit_beyond_panel_end_censored; off sz000976 2024-08-27 gap=1 no_entry_ever_to_panel_end; off sz000996 2024-06-06 gap=25 no_exit_ever_to_panel_end; off sz002087 2024-06-06 gap=25 no_exit_ever_to_panel_end; off sz002089 2024-03-26 gap=30 no_exit_ever_to_panel_end; off sz002122 2026-11-23 gap=2 exit_beyond_panel_end_censored; off sz002288 2024-08-19 gap=1 no_entry_ever_to_panel_end; on sz002308 2024-07-09 gap=1 no_exit_ever_to_panel_end; off sz002308 2024-09-27 gap=1 no_entry_ever_to_panel_end; off sz002325 2024-08-15 gap=1 no_entry_ever_to_panel_end; off sz002336 2025-06-13 gap=29 no_exit_ever_to_panel_end; off sz002433 2024-06-14 gap=30 no_exit_ever_to_panel_end; off sz002621 2024-08-05 gap=1 no_entry_ever_to_panel_end; off sz002699 2024-06-05 gap=1 no_entry_ever_to_panel_end; off sz002731 2026-10-23 gap=33 exit_beyond_panel_end_censored; off sz002740 2024-03-04 gap=1 no_entry_ever_to_panel_end; off sz002750 2025-06-06 gap=27 no_exit_ever_to_panel_end; off sz002776 2024-01-25 gap=1 no_entry_ever_to_panel_end; off sz002808 2026-06-23 gap=34 no_exit_ever_to_panel_end; off sz002872 2026-11-24 gap=2 exit_beyond_panel_end_censored; off sz002898 2026-06-26 gap=37 no_exit_ever_to_panel_end
+entry_px off: <1:0.000 <3:0.168 median=5.50
+entry_px on: <1:0.021 <3:0.370 median=4.06
+
+event-level (overlapping allowed, descriptive):
+[摘帽 1->0] pre60_excess n=180 mean=+0.0124 median=+0.0887 p10=-0.5706 p90=+0.3727 win=0.628
+[摘帽 1->0] event_day_ret n=186 mean=-0.0255 median=+0.0000 p10=-0.0988 p90=+0.1002 win=0.435
+[摘帽 1->0] post60_raw n=125 mean=+0.0132 median=-0.0698 p10=-0.2868 p90=+0.4105 win=0.376
+[摘帽 1->0] post60_bench n=125 mean=+0.0148 median=-0.0014 p10=-0.1291 p90=+0.1459 win=0.472
+[摘帽 1->0] post60_excess n=125 mean=-0.0067 median=-0.0842 p10=-0.2442 p90=+0.2649 win=0.336 week_cluster_t=-1.13 (weeks=52)
+[摘帽 1->0] cost=0.0025 net_raw mean=+0.0107 median=-0.0722 net_excess mean=-0.0092 median=-0.0865
+[摘帽 1->0] cost=0.0050 net_raw mean=+0.0081 median=-0.0745 net_excess mean=-0.0117 median=-0.0888
+[摘帽 1->0] cost=0.0100 net_raw mean=+0.0031 median=-0.0791 net_excess mean=-0.0167 median=-0.0934
+[戴帽 0->1] pre60_excess n=249 mean=-0.1706 median=-0.1772 p10=-0.3964 p90=+0.0605 win=0.145
+[戴帽 0->1] event_day_ret n=250 mean=-0.0405 median=-0.0499 p10=-0.0512 p90=-0.0016 win=0.096
+[戴帽 0->1] post60_raw n=238 mean=-0.1002 median=-0.1447 p10=-0.5159 p90=+0.3056 win=0.324
+[戴帽 0->1] post60_bench n=238 mean=-0.0334 median=-0.1323 p10=-0.1723 p90=+0.1473 win=0.408
+[戴帽 0->1] post60_excess n=238 mean=-0.0816 median=-0.0867 p10=-0.4420 p90=+0.2275 win=0.353 week_cluster_t=-2.67 (weeks=52)
+[戴帽 0->1] cost=0.0025 net_raw mean=-0.1025 median=-0.1468 net_excess mean=-0.0839 median=-0.0890
+[戴帽 0->1] cost=0.0050 net_raw mean=-0.1047 median=-0.1489 net_excess mean=-0.0862 median=-0.0913
+[戴帽 0->1] cost=0.0100 net_raw mean=-0.1092 median=-0.1532 net_excess mean=-0.0908 median=-0.0958
+[all] pre60_excess n=429 mean=-0.0938 median=-0.1114 p10=-0.4412 p90=+0.2739 win=0.347
+[all] event_day_ret n=436 mean=-0.0341 median=-0.0491 p10=-0.0541 p90=+0.0559 win=0.241
+[all] post60_raw n=363 mean=-0.0612 median=-0.1189 p10=-0.4495 p90=+0.3551 win=0.342
+[all] post60_bench n=363 mean=-0.0168 median=-0.0344 p10=-0.1659 p90=+0.1461 win=0.430
+[all] post60_excess n=363 mean=-0.0558 median=-0.0843 p10=-0.3649 p90=+0.2546 win=0.347 week_cluster_t=-2.30 (weeks=82)
+[all] cost=0.0025 net_raw mean=-0.0635 median=-0.1211 net_excess mean=-0.0582 median=-0.0866
+[all] cost=0.0050 net_raw mean=-0.0658 median=-0.1233 net_excess mean=-0.0605 median=-0.0889
+[all] cost=0.0100 net_raw mean=-0.0705 median=-0.1277 net_excess mean=-0.0653 median=-0.0934
+
+yearly event-level post60 (by event year):
+  摘帽 2024: events=56 ok=30 raw_mean=-0.0439 excess_mean=-0.0659 excess_median=-0.0844 pre_excess_mean=-0.1146
+  摘帽 2025: events=57 ok=40 raw_mean=+0.0954 excess_mean=-0.0170 excess_median=-0.1047 pre_excess_mean=+0.0481
+  摘帽 2026: events=73 ok=55 raw_mean=-0.0154 excess_mean=+0.0330 excess_median=-0.0622 pre_excess_mean=+0.0715
+  戴帽 2024: events=71 ok=66 raw_mean=-0.2893 excess_mean=-0.2377 excess_median=-0.2612 pre_excess_mean=-0.1799
+  戴帽 2025: events=88 ok=86 raw_mean=+0.1882 excess_mean=+0.0670 excess_median=+0.0297 pre_excess_mean=-0.1914
+  戴帽 2026: events=91 ok=86 raw_mean=-0.2435 excess_mean=-0.1104 excess_median=-0.1092 pre_excess_mean=-0.1432
+
+control A same-stock random date (200 replicates, mean post60 excess per replicate):
+  摘帽: observed_mean_excess=-0.0067 random_mean=+0.0497 random_p5=+0.0043 p95=+0.1016 frac_random>=obs=0.985
+  戴帽: observed_mean_excess=-0.0816 random_mean=+0.0040 random_p5=-0.0223 p95=+0.0320 frac_random>=obs=1.000
+
+sequential single-stock (30 seeds; segments entry<=2025-06-30 vs after):
+  摘帽 cost=0.0025: terminal median=1.3356x p10=1.3356 p90=1.3356 trades_median=7 seg1_median=1.4305 seg2_median=0.9337
+  摘帽 cost=0.0050: terminal median=1.3124x p10=1.3124 p90=1.3124 trades_median=7 seg1_median=1.4162 seg2_median=0.9267
+  摘帽 cost=0.0100: terminal median=1.2669x p10=1.2669 p90=1.2669 trades_median=7 seg1_median=1.3880 seg2_median=0.9128
+  摘帽 yearly entry 2024 cost=0.005: median=1.1915x trades_median=2
+  摘帽 yearly entry 2025 cost=0.005: median=1.0202x trades_median=3
+  摘帽 yearly entry 2026 cost=0.005: median=1.0797x trades_median=2
+  摘帽 control B random-stock same timing cost=0.005: terminal median=1.1368x p10=0.6221 p90=2.3583
+  戴帽 cost=0.0025: terminal median=0.4791x p10=0.4791 p90=0.5254 trades_median=9 seg1_median=0.7346 seg2_median=0.6522
+  戴帽 cost=0.0050: terminal median=0.4684x p10=0.4684 p90=0.5137 trades_median=9 seg1_median=0.7254 seg2_median=0.6457
+  戴帽 cost=0.0100: terminal median=0.4477x p10=0.4477 p90=0.4909 trades_median=9 seg1_median=0.7074 seg2_median=0.6328
+  戴帽 yearly entry 2024 cost=0.005: median=0.8496x trades_median=3
+  戴帽 yearly entry 2025 cost=0.005: median=0.6976x trades_median=4
+  戴帽 yearly entry 2026 cost=0.005: median=0.7903x trades_median=2
+  戴帽 control B random-stock same timing cost=0.005: terminal median=1.1792x p10=0.7643 p90=2.2523
+  all cost=0.0025: terminal median=0.2978x p10=0.2716 p90=0.3854 trades_median=9 seg1_median=0.9702 seg2_median=0.3070
+  all cost=0.0050: terminal median=0.2912x p10=0.2655 p90=0.3768 trades_median=9 seg1_median=0.9581 seg2_median=0.3039
+  all cost=0.0100: terminal median=0.2783x p10=0.2538 p90=0.3601 trades_median=9 seg1_median=0.9343 seg2_median=0.2978
+  all yearly entry 2024 cost=0.005: median=1.0233x trades_median=3
+  all yearly entry 2025 cost=0.005: median=0.7437x trades_median=4
+  all yearly entry 2026 cost=0.005: median=0.3826x trades_median=2
+  all control B random-stock same timing cost=0.005: terminal median=0.8561x p10=0.5164 p90=1.6210
+
+median-seed daily MTM (cost 0.5% deducted at exit), weekly log excess t vs EW bench:
+  摘帽: median_seed=15 terminal=1.3124x trades=7 maxDD=-0.4412 weekly_excess_log_mean=+0.00104 weekly_t=0.25 weeks=154
+    trades: sz000697 off event=2024-05-16 entry=2024-05-17 exit=2024-08-12 raw=-0.301; sh600666 off event=2024-08-20 entry=2024-08-21 exit=2024-11-22 raw=+0.723; sz002700 off event=2025-03-24 entry=2025-03-25 exit=2025-06-24 raw=-0.173; sz002217 off event=2025-06-24 entry=2025-06-25 exit=2025-09-17 raw=+0.452; sh600603 off event=2025-10-29 entry=2025-10-30 exit=2026-01-26 raw=-0.137; sz002647 off event=2026-04-14 entry=2026-04-15 exit=2026-07-14 raw=+0.081; sz002005 off event=2026-07-14 entry=2026-07-15 exit=2026-10-15 raw=+0.008
+  戴帽: median_seed=16 terminal=0.4684x trades=9 maxDD=-0.6585 weekly_excess_log_mean=-0.00565 weekly_t=-1.04 weeks=154
+    trades: sz002822 on event=2024-02-27 entry=2024-02-28 exit=2024-05-29 raw=-0.397; sh600190 on event=2024-06-04 entry=2024-06-05 exit=2024-08-29 raw=-0.296; sh600603 on event=2024-09-03 entry=2024-09-04 exit=2024-12-06 raw=+1.032; sz002647 on event=2025-01-03 entry=2025-01-06 exit=2025-04-09 raw=-0.052; sz002306 on event=2025-04-16 entry=2025-04-17 exit=2025-07-16 raw=-0.090; sh603825 on event=2025-08-26 entry=2025-08-27 exit=2025-11-27 raw=-0.124; sz002689 on event=2025-12-02 entry=2025-12-03 exit=2026-03-09 raw=-0.058; sh603429 on event=2026-03-24 entry=2026-03-25 exit=2026-06-25 raw=+0.098; sz002759 on event=2026-07-15 entry=2026-07-16 exit=2026-10-16 raw=-0.273
+  all: median_seed=13 terminal=0.2912x trades=9 maxDD=-0.7771 weekly_excess_log_mean=-0.00873 weekly_t=-1.57 weeks=154
+    trades: sz002822 on event=2024-02-27 entry=2024-02-28 exit=2024-05-29 raw=-0.397; sz000692 off event=2024-05-29 entry=2024-05-30 exit=2024-08-23 raw=-0.152; sh600603 on event=2024-09-03 entry=2024-09-04 exit=2024-12-06 raw=+1.032; sz002647 on event=2025-01-03 entry=2025-01-06 exit=2025-04-09 raw=-0.052; sz000736 on event=2025-04-16 entry=2025-04-17 exit=2025-07-16 raw=-0.002; sh600287 off event=2025-07-16 entry=2025-07-17 exit=2025-10-17 raw=-0.070; sh600603 off event=2025-10-29 entry=2025-10-30 exit=2026-01-26 raw=-0.137; sz002731 on event=2026-02-10 entry=2026-02-11 exit=2026-07-07 raw=-0.617; sz002005 off event=2026-07-14 entry=2026-07-15 exit=2026-10-15 raw=+0.008
+
+gate check (candidate iff terminal median>=2 at 0.5% AND both segments>1 AND weekly t>2):
+  摘帽: median=1.3124 seg1_med=1.4162 seg2_med=0.9267 -> see weekly t above; verdict in report
+  戴帽: median=0.4684 seg1_med=0.7254 seg2_med=0.6457 -> see weekly t above; verdict in report
+  all: median=0.2912 seg1_med=0.9581 seg2_med=0.3039 -> see weekly t above; verdict in report
+
+notes: unadjusted prices; ex-div/prev_close difference unverified; ST names not in cold universe;
+event description only unless gate passes. isST missing 2026-12-09..11: no events detected there.
