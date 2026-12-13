@@ -1,0 +1,88 @@
+1793 容量-滑点联合约束 只描述不报过线
+SRC cap=1774 output.txt CAP行/report容量表; slip=1773 report压力表/output.txt R1773行; 本脚本不重跑回测
+ASSUME 占比->滑点映射未核实,不假设;联合=二维条件表(本金<=cap 且 滑点档->终值);交叉点=相邻点对数线性插值,不外推;2倍=1773既有参照
+
+== 输入打印: 1774绑定成交额(万元)与口径 ==
+CAPIN 62single slots=1 bind_p10=1169 bind_med=2579 note=复跑成交2940笔(30种子合并)
+CAPIN W4 slots=1 bind_p10=7518 bind_med=25778 note=信号重构225,竞价容量未核实,全天额上限
+CAPIN 62_8slot slots=8 bind_p10=1292 bind_med=2619 note=候选池代理5766,实际成交未核实
+CAPIN panic slots=3 bind_p10=2357 bind_med=8754 note=合格池代理,触发63日,选股未核实;冷门候选变体1%上限p10档60.3/中位档118.4万(1774)
+CAPIN combo 50/50袖套 total=2*min(62_8slot,panic) note=袖套权重近似未核实
+== 输入打印: 1773滑点终值中位 ==
+SLIPIN 62single_1wan anchor0=None term01=2.426 term03=1.6144 term05=1.1532 note=1773精确复跑,1万,真实费+整手,p10=1.1156/0.6768/0.4742
+SLIPIN 62single_10wan anchor0=None term01=2.7549 term03=1.8607 term05=1.2569 note=1773精确复跑,10万,p10=1.3184/0.9036/0.5903
+SLIPIN W4 anchor0=3.7996 term01=2.868 term03=1.634 term05=0.931 note=1773估算未核实(K~281,761校准;0.5%点0.9315为761实测)
+SLIPIN 62_8slot anchor0=2.1868 term01=1.85 term03=1.325 term05=0.948 note=1773估算未核实(K~167,294校准套全修正基)
+SLIPIN panic anchor0=2.0441 term01=1.887 term03=1.608 term05=1.37 note=1773估算未核实(K=80,笔数近似)
+SLIPIN combo anchor0=1.8793 term01=1.661 term03=1.297 term05=1.013 note=1773估算未核实(K=123.5,袖套权重近似)
+
+== 容量上限复算核对 (slots*share*bind, 万元; 对1774圆整值) ==
+CAP 62single q=p10 share=1% cap_wan=11.7 upstream1774=11.7 match=True
+CAP 62single q=p10 share=3% cap_wan=35.1 upstream1774=35.1 match=True
+CAP 62single q=p10 share=5% cap_wan=58.5 upstream1774=58.4 match=False
+CAP 62single q=med share=1% cap_wan=25.8 upstream1774=25.8 match=True
+CAP 62single q=med share=3% cap_wan=77.4 upstream1774=77.4 match=True
+CAP 62single q=med share=5% cap_wan=129.0 upstream1774=128.9 match=False
+CAP W4 q=p10 share=1% cap_wan=75.2 upstream1774=75.2 match=True
+CAP W4 q=p10 share=3% cap_wan=225.5 upstream1774=225.5 match=True
+CAP W4 q=p10 share=5% cap_wan=375.9 upstream1774=375.9 match=True
+CAP W4 q=med share=1% cap_wan=257.8 upstream1774=257.8 match=True
+CAP W4 q=med share=3% cap_wan=773.3 upstream1774=773.3 match=True
+CAP W4 q=med share=5% cap_wan=1288.9 upstream1774=1288.9 match=True
+CAP 62_8slot q=p10 share=1% cap_wan=103.4 upstream1774=103.4 match=True
+CAP 62_8slot q=p10 share=3% cap_wan=310.1 upstream1774=310.1 match=True
+CAP 62_8slot q=p10 share=5% cap_wan=516.8 upstream1774=516.8 match=True
+CAP 62_8slot q=med share=1% cap_wan=209.5 upstream1774=209.5 match=True
+CAP 62_8slot q=med share=3% cap_wan=628.6 upstream1774=628.5 match=False
+CAP 62_8slot q=med share=5% cap_wan=1047.6 upstream1774=1047.5 match=False
+CAP panic q=p10 share=1% cap_wan=70.7 upstream1774=70.7 match=True
+CAP panic q=p10 share=3% cap_wan=212.1 upstream1774=212.1 match=True
+CAP panic q=p10 share=5% cap_wan=353.6 upstream1774=353.5 match=False
+CAP panic q=med share=1% cap_wan=262.6 upstream1774=262.6 match=True
+CAP panic q=med share=3% cap_wan=787.9 upstream1774=787.8 match=False
+CAP panic q=med share=5% cap_wan=1313.1 upstream1774=1313.1 match=True
+CAP combo q=p10 share=1% cap_wan=141.4 upstream1774=141.4 match=True binding_sleeve=panic
+CAP combo q=p10 share=3% cap_wan=424.3 upstream1774=424.2 match=False binding_sleeve=panic
+CAP combo q=p10 share=5% cap_wan=707.1 upstream1774=707.0 match=False binding_sleeve=panic
+CAP combo q=med share=1% cap_wan=419.0 upstream1774=419.0 match=True binding_sleeve=cold8slot
+CAP combo q=med share=3% cap_wan=1257.1 upstream1774=1257.0 match=False binding_sleeve=cold8slot
+CAP combo q=med share=5% cap_wan=2095.2 upstream1774=2095.1 match=False binding_sleeve=cold8slot
+CAP_CHECK max_abs_diff_vs_1774_rounded_wan=0.10
+
+== 滑点交叉点 (对数线性插值, 只描述) ==
+CROSS 62single_1wan term=2 at slip 0.195% (插值0.1-0.3%段) ; term=1 at slip >0.5%未核实(0.5%点仍1.1532)
+CROSS 62single_10wan term=2 at slip 0.263% (插值0.1-0.3%段) ; term=1 at slip >0.5%未核实(0.5%点仍1.2569)
+CROSS W4 term=2 at slip 0.228% (插值0.1-0.3%段) ; term=1 at slip 0.475% (插值0.3-0.5%段)
+CROSS 62_8slot term=2 at slip 0.053% (插值0.0-0.1%段) ; term=1 at slip 0.468% (插值0.3-0.5%段)
+CROSS panic term=2 at slip 0.027% (插值0.0-0.1%段) ; term=1 at slip >0.5%未核实(0.5%点仍1.37)
+CROSS combo term=2 at slip 首点0.0%已<2.0(1.8793) ; term=1 at slip >0.5%未核实(0.5%点仍1.013)
+INTERP_CHECK 62single_1wan pred_term_at_0.2pct=1.9790 actual1773=1.9305 diff_pct=+2.51%
+INTERP_CHECK 62single_10wan pred_term_at_0.2pct=2.2641 actual1773=2.2613 diff_pct=+0.12%
+
+== 联合表: 每线 容量上限(万元, p10档/中位档 x 占比1/3/5%) x 滑点终值(0.1/0.3/0.5%) ==
+读法: 本金(当期仓位)<=对应cap 且 实际额外滑点=该档 时, 终值中位=该档数字; 占比与滑点无已核实映射, 不可跨格推因果
+JOINT 62single_1wan cap_p10_wan[1/3/5%]=[11.7, 35.1, 58.4] cap_med_wan=[25.8, 77.4, 128.9] term[slip0.1/0.3/0.5%]=[2.426, 1.6144, 1.1532] slip档终值>=2:[0.1]
+JOINT 62single_10wan cap_p10_wan[1/3/5%]=[11.7, 35.1, 58.4] cap_med_wan=[25.8, 77.4, 128.9] term[slip0.1/0.3/0.5%]=[2.7549, 1.8607, 1.2569] slip档终值>=2:[0.1]
+JOINT W4 cap_p10_wan[1/3/5%]=[75.2, 225.5, 375.9] cap_med_wan=[257.8, 773.3, 1288.9] term[slip0.1/0.3/0.5%]=[2.868, 1.634, 0.931] slip档终值>=2:[0.1]
+JOINT 62_8slot cap_p10_wan[1/3/5%]=[103.4, 310.1, 516.8] cap_med_wan=[209.5, 628.5, 1047.5] term[slip0.1/0.3/0.5%]=[1.85, 1.325, 0.948] slip档终值>=2:无
+JOINT panic cap_p10_wan[1/3/5%]=[70.7, 212.1, 353.5] cap_med_wan=[262.6, 787.8, 1313.1] term[slip0.1/0.3/0.5%]=[1.887, 1.608, 1.37] slip档终值>=2:无
+JOINT combo cap_p10_wan[1/3/5%]=[141.4, 424.2, 707.0] cap_med_wan=[419.0, 1257.0, 2095.1] term[slip0.1/0.3/0.5%]=[1.661, 1.297, 1.013] slip档终值>=2:无
+
+== 条件式可执行本金区间 (只描述; 下限除62单票实测本金外未核实) ==
+区间形式: (下限, cap] ; cap取占比1%保守档与3%档并列, p10档=90%交易可承接/中位档=典型交易(1774定义)
+RANGE 62single_1wan lower=1万/10万两档实测(1773) upper_share1%_p10/med_wan=11.7/25.8 upper_share3%_p10/med_wan=35.1/77.4 upper_share5%_p10/med_wan=58.4/128.9 term_slip01/03/05=2.426/1.6144/1.1532
+RANGE 62single_10wan lower=1万/10万两档实测(1773) upper_share1%_p10/med_wan=11.7/25.8 upper_share3%_p10/med_wan=35.1/77.4 upper_share5%_p10/med_wan=58.4/128.9 term_slip01/03/05=2.7549/1.8607/1.2569
+RANGE W4 lower=未核实(原回测flat成本无本金口径) upper_share1%_p10/med_wan=75.2/257.8 upper_share3%_p10/med_wan=225.5/773.3 upper_share5%_p10/med_wan=375.9/1288.9 term_slip01/03/05=2.868/1.634/0.931
+RANGE 62_8slot lower=未核实(原回测flat成本无本金口径) upper_share1%_p10/med_wan=103.4/209.5 upper_share3%_p10/med_wan=310.1/628.5 upper_share5%_p10/med_wan=516.8/1047.5 term_slip01/03/05=1.85/1.325/0.948
+RANGE panic lower=未核实(原回测flat成本无本金口径) upper_share1%_p10/med_wan=70.7/262.6 upper_share3%_p10/med_wan=212.1/787.8 upper_share5%_p10/med_wan=353.5/1313.1 term_slip01/03/05=1.887/1.608/1.37
+RANGE combo lower=未核实(原回测flat成本无本金口径) upper_share1%_p10/med_wan=141.4/419.0 upper_share3%_p10/med_wan=424.2/1257.0 upper_share5%_p10/med_wan=707.0/2095.1 term_slip01/03/05=1.661/1.297/1.013
+
+== 62单票实测本金在容量表中的位置 ==
+POS62 prin=1wan q=p10 implied_share_of_bind_amt=0.086% cap1pct_wan=11.7 within1pct=True
+POS62 prin=1wan q=med implied_share_of_bind_amt=0.039% cap1pct_wan=25.8 within1pct=True
+POS62 prin=10wan q=p10 implied_share_of_bind_amt=0.855% cap1pct_wan=11.7 within1pct=True
+POS62 prin=10wan q=med implied_share_of_bind_amt=0.388% cap1pct_wan=25.8 within1pct=True
+
+SUMMARY slip0.3%起六行终值全<2(1773); slip0.1%仅W4估算2.868与62单票复跑2.4260/2.7549>=2, 但W4竞价容量/带内口径未核实、62单票偶半<2(1773), 全部降级观察不报过线
+SUMMARY 容量最紧62单票(1%上限p10档11.7万/中位档25.8万), 最宽combo(141.4/419.0万,袖套近似未核实); 放大本金靠多槽多线而非单票加仓, 且占比放大是否推高滑点未核实
+DONE
