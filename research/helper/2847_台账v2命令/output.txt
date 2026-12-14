@@ -1,0 +1,28 @@
+fields19=19 new7=['strong_evidence_n', 'strong_evidence_net_mean', 'strong_evidence_net_mean_line', 'strong_evidence_wins', 'strong_evidence_wins_line', 'strong_evidence_sd_assumption', 'strong_evidence_flag'] fields26=26 prefix19_ok=True
+CMD_V2_DRYRUN_BEGIN
+LEDGER=<临时副本csv路径>  # DRYRUN干跑: 只写临时副本, 不入正式台账; 表头须先为26字段v2
+python3 - "$LEDGER" <<'PY'
+import csv,sys; F=['row_type', 'track', 'date', 'signal_date', 'entry_date', 'exit_date', 'code', 'settled_n', 'nav_025', 'nav_05', 'nav_10', 'net_mean_05', 'win_rate', 'max_dd', 'verdict', 'blocked_reason', 'acceptance_items_pass', 'criteria_version', 'note', 'strong_evidence_n', 'strong_evidence_net_mean', 'strong_evidence_net_mean_line', 'strong_evidence_wins', 'strong_evidence_wins_line', 'strong_evidence_sd_assumption', 'strong_evidence_flag']
+rows=[dict(zip(F,r.split(','))) for r in ['BLOCKED,COLD62,2026-12-15,,,,,0,,,,,,,BLOCKED,isST_missing_acceptance_0of6_fail_closed,0/6,2821-v1,DRYRUN_2847_not_in_formal_ledger_no_signal,,,,,,,', 'BLOCKED,W4_MID,2026-12-15,,,,,0,,,,,,,BLOCKED,isST_missing_acceptance_0of6_fail_closed,0/6,2743-v1.1,DRYRUN_2847_not_in_formal_ledger_no_signal,,,,,,,']]
+assert all(len(r)==26 and r['code']=='' and r['verdict']=='BLOCKED' and 'DRYRUN' in r['note'] for r in rows)
+with open(sys.argv[1],'a',newline='',encoding='utf-8') as f: csv.DictWriter(f,fieldnames=F).writerows(rows)
+PY
+CMD_V2_DRYRUN_END
+dryrun_cmd_exit=0 stderr=''
+dryrun_header_cols=26 header_eq_F26=True
+dryrun_rows=2 cols_per_row=[26, 26] tracks=['COLD62', 'W4_MID']
+DRYRUN_ROW BLOCKED,COLD62,2026-12-15,,,,,0,,,,,,,BLOCKED,isST_missing_acceptance_0of6_fail_closed,0/6,2821-v1,DRYRUN_2847_not_in_formal_ledger_no_signal,,,,,,,
+DRYRUN_ROW BLOCKED,W4_MID,2026-12-15,,,,,0,,,,,,,BLOCKED,isST_missing_acceptance_0of6_fail_closed,0/6,2743-v1.1,DRYRUN_2847_not_in_formal_ledger_no_signal,,,,,,,
+dryrun_new7_all_empty=True dryrun_labelled=True validate_v2_dryrun=[]
+old19_under_v2header: physical_cols=19 new7_values=[None, None, None, None, None, None, None]
+old19_padded_to26: cols=26 first19_unchanged=True new7_all_empty=True validate_v2=[]
+old19_dict_new_keys_absent_validate_v2=[]
+g2_check flag_only_STRONG: errors_v2=['row0 flag=STRONG requires strong_evidence_n in 30/50 (G2)']
+g2_check flag_n30_no_values_STRONG: errors_v2=['row0 flag=STRONG without hitting net_mean/wins value (G2)']
+g2_check complete_STRONG: errors_v2=[]
+g2_check complete_NOT_STRONG: errors_v2=[]
+g2_check inconsistent_STRONG: errors_v2=['row0 flag=STRONG without hitting net_mean/wins value (G2)']
+g2_check blocked_strong_filled: errors_v2=['row0 strong fields only on MILESTONE']
+g2_check milestone30_all_new_empty: errors_v2=[]
+g2_old2838_flag_only_STRONG_errors=[] (旧校验放行=G2漏洞)
+ALL_CHECKS_PASS formal_pass=0 paper=0/30 dryrun_only_not_in_formal_ledger signals_emitted=0 executed_formal_append=0
