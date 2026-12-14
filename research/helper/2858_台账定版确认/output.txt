@@ -1,0 +1,19 @@
+C01 [PASS] 建议路径research/helper/paper_ledger.csv本地无同名正式文件 :: 本地workspace查paper_ledger.csv hits=[]
+C02 [BLOCKED] 建议路径仓库侧是否已存在+路径定版确认 :: 2853原文'建议未定版'; 本轮只写本地未核实仓库侧 :: 谁确认=主线确认路径并核仓库侧无冲突文件
+C03 [PASS] 表头v2 26字段=前19同序+尾追加strong_evidence新7无重名 :: len19=19 len7=7 len26=26 prefix_ok=True uniq=26 (2826/2838原目录本地未在,以2853代码+report为准)
+C04 [BLOCKED] 表头v2正式定版确认 :: 2853/2854均声明表头仍建议未定版; 2841 G3未解 :: 谁确认=主线确认v2为正式表头(或改v1)
+C05 [PASS] 合并writer核心干跑(建26表头+双轨BLOCKED+新7空+code空) :: exit=0 out='WROTE rows=2 header_created=1 legacy19_upgraded=0 date=2026-12-15' rows=2
+C06 [PASS] 去重守卫同日重跑拒绝且字节不变 :: exit=3 out='REJECT_DUPLICATE date=2026-12-15 双轨已存在' unchanged=True
+C07 [PASS] 表头守卫(不符exit2不变)+旧19列补空升v2前19不变 :: bad_exit=2 legacy_exit=0 out='WROTE rows=2 header_created=0 legacy19_upgraded=1 date=2026-12-15'
+C08 [PASS] flag-only STRONG校验拒绝(G2 exit5不变) :: exit=5 out="REJECT_VALIDATION errors=['row0 flag=STRONG requires n in 30/50 (G2)']"
+C09 [PASS] 验收门仅0/6可写BLOCKED(6/6与3/6均停且不建文件) :: exit6of6=1 exit3of6=1 files_created=[False, False] (2854串联门同口径)
+C10 [PASS] criteria_version两轨COLD62=2821-v1/W4_MID=2743-v1.1 :: [('COLD62', '2821-v1'), ('W4_MID', '2743-v1.1')]
+C11 [BLOCKED] DRYRUN note替换正式note(formal_blocked_<日期>_no_signal)启用步骤 :: 步骤2853已写明但未执行; 干跑note=['DRYRUN_2853_not_in_formal_ledger_no_signal', 'DRYRUN_2853_not_in_formal_ledger_no_signal']仍含DRYRUN, 且须同步去DRYRUN断言 :: 谁确认=主线确认定版后由首行执行者改note+去断言并复跑干跑
+C12 [BLOCKED] 备份/回滚机制 :: writer含备份/原子替换=False; legacy19升级原地'w'整表重写无.bak, 中断可损表; 建议启用前定cp备份+git历史回滚 :: 谁确认=主线定备份/回滚规矩(或接受git回滚)
+C13 [BLOCKED] 首行日期(2026-12-15)+当日验收实跑前置 :: writer仅校验日期格式strptime, 不校验=当日/交易日; 当日验收未跑未核实, 0/6才写/6/6停/部分停人工核(2854) :: 谁确认=2026-12-15开盘前执行者当日实跑验收器
+C14 [BLOCKED] 验收器版本定版(2824原版vs2856移植版) :: 2854: 移植版定版前用2824原版+人工核重复/乱序/turnover; 定版未确认 :: 谁确认=主线确认验收器版本
+C15 [PASS] 本轮不启用/未写正式台账/未推仓库 :: formal_ledger_hits=[] 干跑全在临时目录已删
+SUMMARY total=15 PASS=9 BLOCKED=6
+BLOCKED_IDS=C02,C04,C11,C12,C13,C14
+VERDICT 启用条件不齐备: 路径/表头定版未确认(C02/C04)为首要BLOCKED, 不启用不写正式台账
+formal_pass=0 paper=0/30 signals_emitted=0 formal_ledger_written=0 dryrun_only=1
