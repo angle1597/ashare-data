@@ -1,0 +1,138 @@
+data 2020-09-28~2026-12-08 shape=(1500, 3446) syms=3446
+W4 def (reuse 3057/3052): t limit ret>=9.8%, no limit t-1/t-2, rp60<=0.5, PIT non-ST, C>=3, gap t+1 open/C[t] in [-4%,-3%], sell C[t+2], cost 0.5% unless stated
+3062: left tail = net(0.5%) < -5%; attribution only, NO new filter / no tuning / no threshold scan
+
+== baseline replication check ==
+total 2021-26 n=198 (2021-25 n=121 + 2026 n=77); task brief said 199, replicated 198 diff=-1
+2021-25 n=121 net_mean%=1.780 median%=1.419 left<-5 n=12 share%=9.9 win%=60.3
+2026 n=77 net_mean%=-0.440 median%=-0.500 left<-5 n=21 share%=27.3 win%=45.5
+expected per brief/3057: 2026 n=77 net_mean=-0.440 left share 27.3%; 2021-25 left 9.9%
+
+== feature table: mean/median by group (n in header) ==
+2021-25左尾 n=12 | 2021-25非左尾 n=109 | 2026左尾 n=21 | 2026非左尾 n=56
+feature | 2021-25左尾 mean/med | 2021-25非左尾 mean/med | 2026左尾 mean/med | 2026非左尾 mean/med | 2026左-非 mean差(med差) t | 2021-25左-非 mean差 t | 2026左-历史左 mean差 t
+limret% 涨停日涨幅 | 10.001/9.998 | 9.998/10.000 | 9.987/10.000 | 10.008/10.006 | -0.021(-0.006) t=-1.62 | +0.003 t=+0.25 | -0.014 t=-0.87
+seal_gap% (H-C)/C封板缺口 | 0.000/0.000 | 0.002/0.000 | 0.013/0.000 | 0.000/0.000 | +0.013(+0.000) t=+1.45 | -0.002 t=-1.30 | +0.013 t=+1.45
+close_at_high% 收盘=最高 | 100.000/100.000 | 98.165/100.000 | 90.476/100.000 | 100.000/100.000 | -9.524(+0.000) t=-1.45 | +1.835 t=+1.42 | -9.524 t=-1.45
+amp_t% 涨停日振幅H/L-1 | 9.818/10.769 | 9.974/10.140 | 10.159/10.483 | 9.463/9.877 | +0.696(+0.606) t=+0.85 | -0.156 t=-0.21 | +0.341 t=+0.36
+amt_亿 涨停日成交额 | 10.968/2.917 | 3.795/2.159 | 8.351/3.192 | 10.304/5.180 | -1.953(-1.988) t=-0.65 | +7.174 t=+1.23 | -2.617 t=-0.42
+log10_amt | 8.469/8.463 | 8.343/8.334 | 8.634/8.504 | 8.713/8.714 | -0.079(-0.210) t=-0.60 | +0.126 t=+0.56 | +0.165 t=+0.67
+vol_ratio 量比代理V/med20 | 2.832/2.055 | 2.649/2.449 | 2.401/1.726 | 2.184/1.717 | +0.217(+0.009) t=+0.51 | +0.183 t=+0.29 | -0.431 t=-0.59
+amt_ratio 额比代理amt/med20 | 2.950/2.158 | 2.713/2.425 | 2.498/1.776 | 2.245/1.796 | +0.252(-0.020) t=+0.53 | +0.236 t=+0.34 | -0.452 t=-0.56
+rp60 | 0.398/0.406 | 0.345/0.362 | 0.293/0.309 | 0.323/0.329 | -0.030(-0.020) t=-0.99 | +0.053 t=+2.52 | -0.105 t=-3.24
+gap% 入场低开 | -3.475/-3.544 | -3.438/-3.428 | -3.366/-3.391 | -3.467/-3.450 | +0.101(+0.059) t=+1.48 | -0.037 t=-0.65 | +0.109 t=+1.45
+price 涨停日收盘价 | 10.754/9.880 | 14.261/7.960 | 24.070/14.920 | 20.514/14.095 | +3.556(+0.825) t=+0.65 | -3.506 t=-1.32 | +13.316 t=+2.77
+mkt_entry% 入场日等权均涨幅 | -0.844/-1.046 | 0.182/0.487 | -1.013/-0.221 | 0.179/0.183 | -1.192(-0.404) t=-2.72 | -1.026 t=-2.09 | -0.170 t=-0.28
+mktmed_entry% 入场日中位涨幅 | -0.957/-1.073 | -0.048/0.242 | -1.085/-0.405 | -0.058/-0.095 | -1.026(-0.310) t=-2.37 | -0.909 t=-1.85 | -0.127 t=-0.21
+lim_entry 入场日涨停家数 | 38.250/32.000 | 60.083/63.000 | 58.190/57.000 | 70.768/65.000 | -12.577(-8.000) t=-1.81 | -21.833 t=-3.25 | +19.940 t=+2.44
+lim_t 涨停日涨停家数 | 52.333/49.000 | 65.037/56.000 | 81.619/86.000 | 67.429/59.500 | +14.190(+26.500) t=+1.70 | -12.703 t=-1.87 | +29.286 t=+3.54
+up_entry% 入场日上涨占比 | 30.330/21.387 | 47.222/50.058 | 35.403/34.156 | 45.476/42.963 | -10.072(-8.807) t=-1.84 | -16.892 t=-2.29 | +5.074 t=+0.60
+mkt_t% 涨停日等权均涨幅 | 0.115/-0.005 | 0.318/0.583 | 0.555/0.727 | -0.219/-0.180 | +0.774(+0.907) t=+1.94 | -0.203 t=-0.70 | +0.440 t=+1.07
+pre5% 涨停前5日涨幅(t-6->t-1) | -1.776/-3.711 | -2.504/-1.891 | -6.231/-5.388 | -3.643/-3.492 | -2.588(-1.896) t=-0.99 | +0.729 t=+0.28 | -4.455 t=-1.29
+pre20% 涨停前20日涨幅 | -12.586/-15.134 | -12.215/-11.111 | -13.056/-14.155 | -10.253/-12.772 | -2.803(-1.383) t=-0.57 | -0.371 t=-0.14 | -0.470 t=-0.09
+odd% 代码末位奇数占比 | 58.333/100.000 | 51.376/100.000 | 47.619/0.000 | 48.214/0.000 | -0.595(+0.000) t=-0.05 | +6.957 t=+0.45 | -10.714 t=-0.58
+
+== price bands share% and odd/even counts ==
+2021-25左尾 n=12 price<5/5-10/10-20/>=20 %=[0.0, 50.0, 41.7, 8.3] odd=7 even=5 odd%=58.3
+2021-25非左尾 n=109 price<5/5-10/10-20/>=20 %=[19.3, 42.2, 24.8, 13.8] odd=56 even=53 odd%=51.4
+2026左尾 n=21 price<5/5-10/10-20/>=20 %=[4.8, 28.6, 28.6, 38.1] odd=10 even=11 odd%=47.6
+2026非左尾 n=56 price<5/5-10/10-20/>=20 %=[5.4, 23.2, 50.0, 21.4] odd=27 even=29 odd%=48.2
+2021-25全部 n=121 odd=63 even=58 odd%=52.1 left_odd_n=7 left_n=12
+2026全部 n=77 odd=37 even=40 odd%=48.1 left_odd_n=10 left_n=21
+
+== left-tail severity & contribution (net 0.5%) ==
+2021-25 n=121 mean=1.780 left_n=12 left_mean=-7.333 left_med=-6.885 left_min=-11.962 nonleft_mean=2.783 nonleft_med=2.050 left_sum_pp=-87.99 total_sum_pp=215.33 mean_ex_left=2.783
+2026 n=77 mean=-0.440 left_n=21 left_mean=-8.775 left_med=-7.855 left_min=-14.014 nonleft_mean=2.685 nonleft_med=0.881 left_sum_pp=-184.27 total_sum_pp=-33.88 mean_ex_left=2.685
+mean diff 2026-base=-2.220pp; left share 9.9%->27.3%, left mean -7.333->-8.775, nonleft mean 2.783->2.685
+counterfactual: 2026 left-share x base group means = 0.024% ; base share x 2026 group means = 1.549%
+
+== holding decomposition left vs non (gross legs %) ==
+2021-25左尾 n=12 gross_mean=-6.833 buyopen->t+1close mean/med=-1.932/-2.134 t+1close->t+2close mean/med=-4.946/-4.512 entry_day_close_ret mean=-5.338 sell_day_ret mean=-4.946
+2021-25非左尾 n=109 gross_mean=3.283 buyopen->t+1close mean/med=2.427/1.793 t+1close->t+2close mean/med=0.874/0.796 entry_day_close_ret mean=-1.095 sell_day_ret mean=0.874
+2026左尾 n=21 gross_mean=-8.275 buyopen->t+1close mean/med=-4.270/-5.252 t+1close->t+2close mean/med=-4.166/-5.096 entry_day_close_ret mean=-7.493 sell_day_ret mean=-4.166
+2026非左尾 n=56 gross_mean=3.185 buyopen->t+1close mean/med=3.151/2.222 t+1close->t+2close mean/med=0.075/-0.058 entry_day_close_ret mean=-0.425 sell_day_ret mean=0.075
+
+== 2026 left-tail list (signal date sym net% gap% rp price amt亿 vol_ratio mkt_entry% lim_entry) ==
+2026-12-03 sz002915 net=-14.01 gap=-3.28 rp=0.425 price=14.92 amt=3.51 volr=3.99 mktE=-3.44 limE=34 odd=1
+2026-07-27 sz002080 net=-13.26 gap=-3.74 rp=0.094 price=51.94 amt=22.66 volr=0.92 mktE=-0.18 limE=61 odd=0
+2026-12-03 sz002809 net=-12.95 gap=-3.76 rp=0.428 price=7.18 amt=1.86 volr=3.63 mktE=-3.44 limE=34 odd=1
+2026-10-08 sh603823 net=-12.68 gap=-3.39 rp=0.095 price=46.59 amt=17.96 volr=1.95 mktE=0.74 limE=65 odd=1
+2026-07-10 sz002865 net=-12.24 gap=-3.47 rp=0.099 price=55.94 amt=7.52 volr=1.10 mktE=-3.15 limE=30 odd=1
+2026-07-27 sz002636 net=-12.17 gap=-3.01 rp=0.272 price=63.69 amt=24.01 volr=0.87 mktE=-0.18 limE=61 odd=0
+2026-07-01 sh603353 net=-11.98 gap=-3.50 rp=0.286 price=42.26 amt=2.79 volr=1.13 mktE=-0.16 limE=81 odd=1
+2026-06-12 sh603180 net=-11.20 gap=-3.26 rp=0.398 price=17.48 amt=0.79 volr=3.87 mktE=1.43 limE=130 odd=0
+2026-08-18 sz001366 net=-8.81 gap=-3.63 rp=0.400 price=13.49 amt=0.60 volr=1.51 mktE=-3.24 limE=33 odd=0
+2026-07-10 sh600376 net=-8.11 gap=-3.01 rp=0.253 price=3.66 amt=4.91 volr=2.25 mktE=-3.15 limE=30 odd=0
+2026-08-13 sh600578 net=-7.86 gap=-3.03 rp=0.309 price=6.59 amt=23.72 volr=2.56 mktE=-0.22 limE=52 odd=0
+2026-06-10 sh603636 net=-6.93 gap=-3.42 rp=0.263 price=9.66 amt=2.15 volr=0.77 mktE=-1.02 limE=57 odd=0
+2026-08-28 sh603045 net=-6.58 gap=-3.51 rp=0.349 price=62.18 amt=3.80 volr=0.78 mktE=0.38 limE=80 odd=1
+2026-07-10 sz002623 net=-6.58 gap=-3.76 rp=0.154 price=16.23 amt=0.89 volr=1.15 mktE=-3.15 limE=30 odd=1
+2026-07-01 sz001269 net=-6.38 gap=-3.32 rp=0.286 price=22.86 amt=1.95 volr=0.83 mktE=-0.16 limE=81 odd=1
+2026-11-24 sh603725 net=-6.03 gap=-3.27 rp=0.333 price=10.09 amt=3.19 volr=1.73 mktE=-2.70 limE=50 odd=1
+2026-08-19 sz001338 net=-5.64 gap=-3.01 rp=0.435 price=9.63 amt=2.89 volr=6.97 mktE=1.09 limE=63 odd=0
+2026-11-04 sz002436 net=-5.50 gap=-3.50 rp=0.124 price=27.98 amt=36.79 volr=1.33 mktE=1.92 limE=73 odd=0
+2026-05-28 sz002688 net=-5.18 gap=-3.03 rp=0.474 price=5.95 amt=2.87 volr=5.98 mktE=-1.27 limE=47 odd=0
+2026-06-24 sz002550 net=-5.13 gap=-3.69 rp=0.319 price=6.51 amt=2.55 volr=3.71 mktE=-1.31 limE=80 odd=0
+2026-08-20 sh600683 net=-5.05 gap=-3.10 rp=0.368 price=10.65 amt=7.96 volr=3.39 mktE=-0.06 limE=50 odd=1
+
+== 2021-25 left-tail list ==
+2022-04-06 sh600661 net=-11.96 gap=-3.25 rp=0.471 price=10.46 amt=3.15 volr=1.95 mktE=-2.12 limE=30 odd=1
+2021-01-28 sz002830 net=-9.22 gap=-3.59 rp=0.300 price=6.93 amt=0.17 volr=1.03 mktE=-1.39 limE=33 odd=0
+2025-03-26 sz002856 net=-8.50 gap=-3.55 rp=0.360 price=9.59 amt=0.81 volr=2.06 mktE=-0.55 limE=44 odd=0
+2024-06-04 sh600119 net=-8.25 gap=-3.58 rp=0.287 price=6.42 amt=0.56 volr=1.40 mktE=-1.92 limE=15 odd=1
+2022-10-26 sz001896 net=-7.64 gap=-3.61 rp=0.413 price=5.81 amt=2.46 volr=4.88 mktE=-0.07 limE=43 odd=0
+2021-07-15 sh601528 net=-6.96 gap=-3.42 rp=0.348 price=10.17 amt=10.39 volr=2.05 mktE=0.03 limE=37 odd=0
+2022-09-22 sz000629 net=-6.81 gap=-3.58 rp=0.486 price=5.59 amt=34.06 volr=3.43 mktE=-1.75 limE=21 odd=1
+2022-04-20 sh600602 net=-6.63 gap=-3.72 rp=0.471 price=7.79 amt=5.18 volr=1.61 mktE=-3.74 limE=31 odd=0
+2022-04-01 sh601919 net=-6.14 gap=-3.34 rp=0.452 price=12.86 amt=67.46 volr=2.76 mktE=1.20 limE=78 odd=1
+2024-08-08 sh600265 net=-5.47 gap=-3.54 rp=0.379 price=15.24 amt=0.49 volr=8.78 mktE=-0.70 limE=26 odd=1
+2023-08-24 sz001309 net=-5.34 gap=-3.34 rp=0.417 price=27.57 amt=2.68 volr=1.89 mktE=-1.52 limE=19 odd=1
+2024-02-26 sz003025 net=-5.06 gap=-3.18 rp=0.398 price=10.63 amt=4.20 volr=2.15 mktE=2.40 limE=82 odd=1
+
+== P2 event-level quantities ==
+cost=0.25% 2021-25 n=121 mean%=2.030 median%=1.669 p10%=-4.699 p90%=8.214 win%=62.0 left<-5%=9.1
+cost=0.25% 2026 n=77 mean%=-0.190 median%=-0.250 p10%=-9.516 p90%=7.459 win%=46.8 left<-5%=23.4
+cost=0.25% 2021-26 n=198 mean%=1.166 median%=0.790 p10%=-6.348 p90%=7.889 win%=56.1 left<-5%=14.6
+cost=0.50% 2021-25 n=121 mean%=1.780 median%=1.419 p10%=-4.949 p90%=7.964 win%=60.3 left<-5%=9.9
+cost=0.50% 2026 n=77 mean%=-0.440 median%=-0.500 p10%=-9.766 p90%=7.209 win%=45.5 left<-5%=27.3
+cost=0.50% 2021-26 n=198 mean%=0.916 median%=0.540 p10%=-6.598 p90%=7.639 win%=54.5 left<-5%=16.7
+cost=1.00% 2021-25 n=121 mean%=1.280 median%=0.919 p10%=-5.449 p90%=7.464 win%=57.0 left<-5%=12.4
+cost=1.00% 2026 n=77 mean%=-0.940 median%=-1.000 p10%=-10.266 p90%=6.709 win%=40.3 left<-5%=27.3
+cost=1.00% 2021-26 n=198 mean%=0.416 median%=0.040 p10%=-7.098 p90%=7.139 win%=50.5 left<-5%=18.2
+seq-compound net0.5 2021-25 n=121 terminal_x=7.0019 maxDD%=-20.85 (sequential event compounding, overlaps ignored, not a portfolio)
+seq-compound net0.5 2026 n=77 terminal_x=0.5862 maxDD%=-63.19 (sequential event compounding, overlaps ignored, not a portfolio)
+seq-compound net0.5 2021-26 n=198 terminal_x=4.1049 maxDD%=-63.19 (sequential event compounding, overlaps ignored, not a portfolio)
+-- yearly net0.5 --
+2021 n=23 mean%=0.840 median%=-0.554 left_n=2 left%=8.7 win%=47.8
+2022 n=45 mean%=2.165 median%=2.050 left_n=5 left%=11.1 win%=66.7
+2023 n=10 mean%=3.301 median%=3.982 left_n=1 left%=10.0 win%=80.0
+2024 n=23 mean%=1.352 median%=0.833 left_n=3 left%=13.0 win%=56.5
+2025 n=20 mean%=1.725 median%=0.553 left_n=1 left%=5.0 win%=55.0
+2026 n=77 mean%=-0.440 median%=-0.500 left_n=21 left%=27.3 win%=45.5
+-- two halves by signal date (2021-23 vs 2024-26) and code odd/even (descriptive, no pass claim) --
+2021-23 n=78 mean%=1.920 median%=1.863 left%=10.3
+2024-26 n=120 mean%=0.264 median%=-0.177 left%=20.8
+odd n=100 mean%=1.220 median%=0.322 left%=17.0
+even n=98 mean%=0.607 median%=0.768 left%=16.3
+2026 odd n=37 mean%=-0.504 median%=-0.641 left%=27.0
+2026 even n=40 mean%=-0.380 median%=0.442 left%=27.5
+control diff t (Welch, net%): 2026 vs 2021-25 t=-2.29; 2026 left vs nonleft is definitional (no t); odd vs even all t=+0.67
+weekly 2021-25 weeks=74 weekly_mean%=1.406 weekly_std%=5.486 t=+2.20
+weekly 2026 weeks=33 weekly_mean%=-0.157 weekly_std%=5.776 t=-0.16
+weekly 2021-26 weeks=107 weekly_mean%=0.924 weekly_std%=5.597 t=+1.71
+-- rolling/expanding OOS (descriptive) --
+prior<2022 n=23 mean%=0.840 -> 2022 n=45 mean%=2.165 left%=11.1
+prior<2023 n=68 mean%=1.717 -> 2023 n=10 mean%=3.301 left%=10.0
+prior<2024 n=78 mean%=1.920 -> 2024 n=23 mean%=1.352 left%=13.0
+prior<2025 n=101 mean%=1.790 -> 2025 n=20 mean%=1.725 left%=5.0
+prior<2026 n=121 mean%=1.780 -> 2026 n=77 mean%=-0.440 left%=27.3
+last30 trades mean%=-0.873 left%=26.7; prior168 mean%=1.236
+last50 trades mean%=-0.909 left%=30.0; prior148 mean%=1.533
+
+== clustering ==
+2021-25 left_n=12 distinct_signal_dates=12 distinct_entry_dates=12 max_same_signal_date=1 multi_dates={} by_month={'2021-01': 1, '2021-07': 1, '2022-04': 3, '2022-09': 1, '2022-10': 1, '2023-08': 1, '2024-02': 1, '2024-06': 1, '2024-08': 1, '2025-03': 1}
+ 2021-25 all_n=121 distinct_signal_dates=99 max_same_date=4
+2026 left_n=21 distinct_signal_dates=16 distinct_entry_dates=16 max_same_signal_date=3 multi_dates={'2026-07-01': 2, '2026-07-10': 3, '2026-07-27': 2, '2026-12-03': 2} by_month={'2026-05': 1, '2026-06': 3, '2026-07': 7, '2026-08': 5, '2026-10': 1, '2026-11': 2, '2026-12': 2}
+ 2026 all_n=77 distinct_signal_dates=55 max_same_date=4
+
+formal_pass=0 (W4 observation, 2026 decay; attribution only, no new filter, no pass claim, split-half not triggered as pass gate)
