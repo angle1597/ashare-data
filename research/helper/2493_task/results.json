@@ -1,0 +1,64 @@
+{
+ "task": "2493 增量索引2484-2488与DAILY预备片",
+ "stats": {
+  "todo_bytes": 1070226,
+  "index_rows": 5,
+  "range": "2484-2488",
+  "local_results_json_files": 4,
+  "gap_2488_results_json": "missing locally, verified via helper2488/output.txt stats",
+  "number_checks_passed": 17,
+  "formal_passing": 0,
+  "daily_prep": {
+   "date": "2026-12-14",
+   "checked_count": 444,
+   "min_num": 2045,
+   "max_num": 2488,
+   "intervals": [
+    [
+     2045,
+     2488
+    ]
+   ],
+   "contiguous": true,
+   "time_first": "00:01",
+   "time_last": "12:25"
+  }
+ },
+ "rows": [
+  {
+   "num": 2484,
+   "theme": "W4单袖回撤盲区诊断：2483单袖越-0.30达26/30，W4袖自身回撤/水下分布奇偶与合并层对照，只诊断不改判停",
+   "conclusion": "合并mdd恒为W4袖约0.52-0.54倍，W4越-0.30天数全/偶100%被合并层漏检，只诊断不改判停正式过线0（2484_task）。",
+   "key_numbers": "full by_cost.0.005.blind.ratio_prim.med=0.5359 w4_days_le30.med=20.5 blind_days_prim.med=20.5；odd by_cost.0.005.blind.ratio_prim.med=0.5320 w4_days_le30.med=0.0 blind_days_prim.med=0.0；even by_cost.0.005.blind.ratio_prim.med=0.5192 w4_days_le30.med=73.0 blind_days_prim.med=73.0",
+   "pass": "否（只诊断盲区不改判停；正式过线0）"
+  },
+  {
+   "num": 2485,
+   "theme": "只amt+W4合并剔2025拼接与留一年奇偶：2480版2423拼接法两半五线+逐年剔除，判年代依赖，任一半不过降级注记",
+   "conclusion": "只amt+W4合并剔2025拼接奇5/5偶3/5，2480候选加2025年代依赖降级注记，LOYO未触发单年撑起不抵消，正式过线0（2485_task）。",
+   "key_numbers": "odd five_pass_spliced=5/5 five_pass_baseline=5/5；even five_pass_spliced=3/5 five_pass_baseline=5/5；verdict_loyo.single_year_supported_label=False",
+   "pass": "否（剔2025拼接偶3/5，2480候选加年代依赖降级注记；正式过线0）"
+  },
+  {
+   "num": 2486,
+   "theme": "确定性合并实际换手估算：由两袖持仓变化估日再平衡换手率分布奇偶，与2479平衡摩擦0.0285%/日对照，执行口径未核实如实标",
+   "conclusion": "日再平衡转移τ均值奇0.2642%/偶0.2298%/日，折摩擦仅平衡点4.65%/9.30%，但袖内换手约10%/日成本余量约0.61pp，执行未核实不升级（2486_task）。",
+   "key_numbers": "odd tau.0.005.mean=0.2642%/日 holdings.internal_scaled_mean=10.3573%/日 internal_delta_max_roundtrip_pct=0.6141pp；even tau.0.005.mean=0.2298%/日 holdings.internal_scaled_mean=9.3542%/日 internal_delta_max_roundtrip_pct=0.6094pp；max f_est.0.005.roundtrip.f_eq_med_pct/fbe_common_pct.0.005(0.0285)=4.65%；max f_est.0.005.oneside.f_eq_med_pct/fbe_common_pct.0.005(0.0285)=9.30%；执行未核实（TODO结论）",
+   "pass": "否（换手估算，执行未核实不升级；正式过线0）"
+  },
+  {
+   "num": 2487,
+   "theme": "门关日低amt边际终值奇偶：2481门关低amt优势只取门关信号八槽终值与门开对照，只诊断不立门过滤",
+   "conclusion": "门关低amt终值全1.1255/奇1.0389/偶0.9009仍低于等权，门关优势撑不起交易，只诊断不立过滤正式过线0（2487_task）。",
+   "key_numbers": "full closed_low.costs.0.005.med=1.1255<eqw.terminal=1.3631；odd closed_low.costs.0.005.med=1.0389<eqw.terminal=1.3569；even closed_low.costs.0.005.med=0.9009<eqw.terminal=1.3691",
+   "pass": "否（只诊断不立门过滤；正式过线0）"
+  },
+  {
+   "num": 2488,
+   "theme": "增量索引2474-2483：续2478格式列编号/主题/一句结论/是否过线，数字取各results.json与TODO结论",
+   "conclusion": "增量索引2474-2483共10行、31项数字核对全过，正式过线0（2488_task）。",
+   "key_numbers": "helper2488/results.json缺失（本地仅report/run/output），以output.txt核对：index_rows=10 number_checks_passed=31 formal_passing=0 range=2474-2483",
+   "pass": "否（索引项；正式过线0）"
+  }
+ ]
+}
