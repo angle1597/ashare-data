@@ -1,0 +1,39 @@
+SHA 2 files OK
+PANEL 2020-09-28..2026-12-08 T=1500 N=3446 anchor_window 2021-01-04..2026-11-30
+ANCHOR62 med05=2.3442 expect=2.3442 match=True
+
+== PAPER SOURCES ==
+cold_json /home/hatch/workspace/goals/goal-4/hidden_files/helper-63/paper/cold_2026-12-09.json exists=True signal=2026-12-09 pool=0 eligible=2814 gate_signal=True rule=D+gate lag1 (62定稿): 8槽等权/持10日/T+1收盘买/门=入场日主板等权>20日线/无止盈止损
+ paper_pos code=001234 signal=2026-12-08 entry=2026-12-09 price=19.72 sell=2026-12-23 status=open
+ paper_pos code=002999 signal=2026-12-08 entry=2026-12-09 price=5.11 sell=2026-12-23 status=open
+ paper_candidates_signal1209=[] closed=0 open=2
+2738_report exists=True bytes=7437
+ 2738_tracks=W4_MID/W4_ALL cold_rows=0 first_week=2026-12-15..21 empty=True
+506_template exists=True bytes=372
+ 506_rows=1 example_only=True
+daily_pick_log exists=True bytes=5449
+ daily_pick_dates=2026-12-11,2026-12-12,2026-12-13,2026-12-14
+ daily_pick_mentions_cold62=False forced_002197=True empty_1214=True
+gap_sina.csv rows=9575 dates=['2026-12-09', '2026-12-10', '2026-12-11'] cols=['date', 'symbol', 'open', 'high', 'low', 'close', 'volume_shares', 'prev_close']
+gap_20261214.csv rows=3191 dates=['2026-12-14'] cols=['date', 'symbol', 'open', 'high', 'low', 'close', 'volume_shares', 'prev_close']
+
+== RECONCILE signal_date | recomputed(1641) | paper | verdict ==
+2026-12-01 | elig=2828 mask=5['600234', '001223', '002742', '002868', '002871'] gate_above[s]=False entry=2026-12-02 entry_cands=GATE_CLOSED | paper=MISSING_NO_COLD_PAPER_RECORD
+2026-12-02 | elig=2831 mask=2['001234', '002942'] gate_above[s]=False entry=2026-12-03 entry_cands=GATE_CLOSED | paper=MISSING_NO_COLD_PAPER_RECORD
+2026-12-03 | elig=2833 mask=3['001223', '001234', '002999'] gate_above[s]=True entry=2026-12-04 entry_cands=['001223', '001234', '002999'] | paper=MISSING_NO_COLD_PAPER_RECORD
+2026-12-04 | elig=2807 mask=0[] gate_above[s]=False entry=2026-12-07 entry_cands=GATE_CLOSED | paper=MISSING_NO_COLD_PAPER_RECORD
+2026-12-07 | elig=2804 mask=1['001234'] gate_above[s]=False entry=2026-12-08 entry_cands=GATE_CLOSED | paper=MISSING_NO_COLD_PAPER_RECORD
+2026-12-08 | elig=2822 mask=3['603900', '001234', '002999'] gate_above[s]=True entry=OUT_OF_PANEL entry_elig=UNVERIFIABLE | paper=['001234', '002999']
+2026-12-09 | BLOCKED_ISST_AMT_CF_MISSING(panel止12-08,gap无isST/amt/Cf) fail-closed正式信号=0 | paper=[]
+2026-12-10 | BLOCKED_ISST_AMT_CF_MISSING(panel止12-08,gap无isST/amt/Cf) fail-closed正式信号=0 | paper=MISSING_NO_COLD_PAPER_RECORD
+2026-12-11 | BLOCKED_ISST_AMT_CF_MISSING(panel止12-08,gap无isST/amt/Cf) fail-closed正式信号=0 | paper=MISSING_NO_COLD_PAPER_RECORD
+2026-12-14 | BLOCKED_ISST_AMT_CF_MISSING(panel止12-08,gap无isST/amt/Cf) fail-closed正式信号=0 | paper=MISSING_NO_COLD_PAPER_RECORD
+
+== FIRST BATCH CHECK signal=2026-12-08 ==
+001234 elig=True mask=True r20pct=0.6568 amt_pct=0.1667 off60pct=0.0519 RAW=19.96 isST=False gate_above[s]=True
+002999 elig=True mask=True r20pct=0.6285 amt_pct=0.1267 off60pct=0.1504 RAW=5.24 isST=False gate_above[s]=True
+603900 elig=True mask=True r20pct=0.6044 amt_pct=0.1618 off60pct=0.1001 RAW=5.05 isST=False gate_above[s]=True
+gate_above 12-04=False 12-07=False 12-08=True
+
+DIFFS: (1)旧纸面规则gate=入场日above(lookahead,已作废2.535x) vs 冻结gate=信号日above; (2)旧纸面8槽 vs 冻结单槽; (3)信号12-09纸面pool=0/eligible=2814为旧口径且面板外不可重算; (4)12-10/11/14无冷门纸面记录(仅daily-pick强制票/空仓,非冷门轨); (5)2738仅W4双轨无冷门行,506仅模板示例行
+formal_pass=0 trials=0_new(仅对账+锚复现) paper_only=1
