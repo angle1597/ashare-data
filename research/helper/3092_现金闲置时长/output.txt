@@ -1,0 +1,58 @@
+DATA T=1500 N=3446 2020-09-28..2026-12-08
+FULL window 2021-01-04..2026-11-30 days=1431
+FUNNEL cand/day median=4.0 mean=5.89 zero_days=203/1430 elig/day median=2856 cand_total=8425 cand_max=108 cand_p90=12.0 cand_p99=59.1
+REPLICA_CHECK cand_median_target=4.0 cand_mean_target=5.89 zero_target=203/1430
+BURST_DAYS n=42/1430 cand_on_burst=2035 entry_days=2022-10-21..2026-08-20
+REPLICA baseline_med=2.3811 target=2.3811 variant_med=2.7307 target=2.7307
+TERMS baseline med=2.3811 p10=1.8037 p90=3.2193 mean=2.4929 dd_med=-0.3746 trades_med=922
+TERMS variant  med=2.7307 p10=2.1614 p90=3.7849 mean=2.8434 dd_med=-0.2797 trades_med=911
+COST 0.0025 baseline_med=3.1607 variant_med=3.5975 medians_diff=+0.4368
+COST 0.0050 baseline_med=2.3811 variant_med=2.7307 medians_diff=+0.3496
+COST 0.0100 baseline_med=1.3336 variant_med=1.5725 medians_diff=+0.2388
+RECORD_CHECK instrumented terminals == engine terminals for all 30 seeds, both arms (exact)
+COST_INVARIANCE idle signature identical at cost 0.25%/0.5%/1% for all 30 seeds (decisions do not depend on cap)
+IDLE_TOTAL variant idle_slotdays=69187 total_slotdays=343440 idle_share=0.2015 per_seed_idle_share median=0.2016 p10=0.1990 p90=0.2038 cat={'burst_blocked': 2593, 'burst_unfillable': 0, 'no_cand': 51333, 'cand_short': 15261} cat_share_of_idle={'burst_blocked': 0.0375, 'burst_unfillable': 0.0, 'no_cand': 0.7419, 'cand_short': 0.2206}
+SPELLS variant n_spells=9133 completed=8983 censored_at_end=150 initial_spells=240 spells_per_seed_median=305.0
+SPELL_LEN_COMPLETED variant n=8983 mean=7.2723 median=4.0000 p75=8.0000 p90=18.0000 p99=57.0000 max=58 min=1
+SPELL_LEN_COMPLETED variant share_len1=0.2854 share_le2=0.4045 share_le5=0.6638 share_gt10=0.1937 share_gt20=0.0759
+CASH_SHARE variant daily_idle_cap_over_equity mean=0.2009 median=0.0000 p90=0.7334 max=1.0000 share_days_any_idle=0.4125 share_days_all_cash=0.0545
+IDLE_TOTAL baseline idle_slotdays=65954 total_slotdays=343440 idle_share=0.1920 per_seed_idle_share median=0.1917 p10=0.1907 p90=0.1939 cat={'burst_blocked': 0, 'burst_unfillable': 0, 'no_cand': 51134, 'cand_short': 14820} cat_share_of_idle={'burst_blocked': 0.0, 'burst_unfillable': 0.0, 'no_cand': 0.7753, 'cand_short': 0.2247}
+SPELLS baseline n_spells=8043 completed=7893 censored_at_end=150 initial_spells=240 spells_per_seed_median=269.0
+SPELL_LEN_COMPLETED baseline n=7893 mean=7.8661 median=4.0000 p75=9.0000 p90=19.0000 p99=57.0000 max=63 min=1
+SPELL_LEN_COMPLETED baseline share_len1=0.2805 share_le2=0.4033 share_le5=0.6307 share_gt10=0.2156 share_gt20=0.0868
+CASH_SHARE baseline daily_idle_cap_over_equity mean=0.1904 median=0.0000 p90=0.7214 max=1.0000 share_days_any_idle=0.3877 share_days_all_cash=0.0524
+BLOCKED_EVENTS total=2593 per_seed median=87.5 min=83 max=89 burst_entry_days=42 blocked_slotdays=2593 share_of_total_slotdays=0.0076 share_of_idle_slotdays=0.0375
+BURST_DAY_STATE seed_days=1260 free_slots median=1.0 mean=2.0579 share_zero_free=0.3722 blocked_slots median=1.0 mean=2.0579 share_day_any_blocked=0.6278
+REENTRY_WAIT completed_events n=2593 mean=2.3452 median=2.0000 p75=3.0000 p90=4.0000 p99=6.0000 max=6 min=1
+REENTRY_WAIT share_wait1=0.3394 share_le2=0.6001 share_le5=0.9884 share_gt10=0.0000 share_gt20=0.0000 censored_events=0 censored_lower_bound_waits=[]
+REENTRY_WAIT_HIST 1-1:880(0.3394) 2-2:676(0.2607) 3-3:555(0.2140) 4-4:256(0.0987) 5-5:196(0.0756) 6-10:30(0.0116) 11-20:0(0.0000) 21-+:0(0.0000)
+ALREADY_IDLE_DAYS before_each_blocked_event_incl_earlier_blocked_days n=2593 mean=1.3105 median=1.0000 p75=2.0000 p90=3.0000 p99=5.0000 max=5 min=0
+FIRST_BLOCKED_OFFSET days_idle_before_first_blocked_day_of_spell n=910 mean=0.0000 median=0.0000 p75=0.0000 p90=0.0000 p99=0.0000 max=0 min=0
+SPELLS_WITH_BLOCKED n=910 completed=910 censored=0 blocked_days_per_such_spell median=3.0 max=6 share_of_variant_spells=0.0996
+SPELL_LEN with_blocked_completed n=910 mean=2.8824 median=3.0000 p75=4.0000 p90=5.0000 p99=6.0000 max=6 min=1
+SPELL_LEN without_blocked_completed_variant n=8073 mean=7.7671 median=4.0000 p75=9.0000 p90=19.0000 p99=57.0000 max=58 min=1
+BLOCKED_CASH_SHARE on_burst_days_with_blocked seed_days=791 blocked_cap_over_equity mean=0.4142 median=0.3689 p90=1.0000 max=1.0000 share_eq1=0.1138 share_ge0.5=0.2503
+BLOCKED_SPELL_NONBLOCKED_DAYS total=30 (含阻断区间内非阻断闲置日, 对比阻断日2593量级)
+BLOCKED_SPELL_IDLE_DAYS total_obs=2623 share_of_variant_idle=0.0379 note=includes_pre_block_idle_and_censored_lower_bounds; event_waits_overlap_within_spell_not_additive
+YEAR_IDLE 2021 burst_sig_days=0 variant_idle=21381/58320 share=0.3666 baseline_idle=21381/58320 share=0.3666 blocked_slotdays=0 blocked_share_of_variant_idle=0.0000 events=0 wait_median=na wait_p90=na wait_max=na censored=0
+YEAR_IDLE 2022 burst_sig_days=1 variant_idle=7605/58080 share=0.1309 baseline_idle=7567/58080 share=0.1303 blocked_slotdays=20 blocked_share_of_variant_idle=0.0026 events=20 wait_median=1.0 wait_p90=1.0 wait_max=1 censored=0
+YEAR_IDLE 2023 burst_sig_days=1 variant_idle=9670/58080 share=0.1665 baseline_idle=9517/58080 share=0.1639 blocked_slotdays=22 blocked_share_of_variant_idle=0.0023 events=22 wait_median=1.0 wait_p90=1.0 wait_max=1 censored=0
+YEAR_IDLE 2024 burst_sig_days=36 variant_idle=13867/58080 share=0.2388 baseline_idle=10872/58080 share=0.1872 blocked_slotdays=2491 blocked_share_of_variant_idle=0.1796 events=2491 wait_median=2.0 wait_p90=4.0 wait_max=6 censored=0
+YEAR_IDLE 2025 burst_sig_days=2 variant_idle=4059/58320 share=0.0696 baseline_idle=4070/58320 share=0.0698 blocked_slotdays=0 blocked_share_of_variant_idle=0.0000 events=0 wait_median=na wait_p90=na wait_max=na censored=0
+YEAR_IDLE 2026 burst_sig_days=2 variant_idle=12605/52560 share=0.2398 baseline_idle=12547/52560 share=0.2387 blocked_slotdays=60 blocked_share_of_variant_idle=0.0048 events=60 wait_median=1.5 wait_p90=2.0 wait_max=2 censored=0
+SEG 2021-23 baseline_med=1.5159 variant_med=1.5217 variant_p10=1.4058 variant_p90=1.8486 variant_dd=-0.1953
+SEG 2024-26 baseline_med=1.5691 variant_med=1.7074 variant_p10=1.4972 variant_p90=2.0095 variant_dd=-0.2635
+YEAR 2021 2021-01-04..2021-12-31 burst_sig_days=0 baseline_med=1.1985 variant_med=1.1985 variant_p10=1.1541 variant_p90=1.2409 variant_dd=-0.1310 ew_elig_coarse=1.2413
+YEAR 2022 2022-01-04..2022-12-30 burst_sig_days=1 baseline_med=1.1393 variant_med=1.1476 variant_p10=1.0635 variant_p90=1.2307 variant_dd=-0.1608 ew_elig_coarse=0.9566
+YEAR 2023 2023-01-03..2023-12-29 burst_sig_days=1 baseline_med=1.0415 variant_med=1.0513 variant_p10=1.0055 variant_p90=1.1116 variant_dd=-0.1728 ew_elig_coarse=1.0546
+YEAR 2024 2024-01-02..2024-12-31 burst_sig_days=36 baseline_med=1.0633 variant_med=1.1425 variant_p10=1.0734 variant_p90=1.2740 variant_dd=-0.2315 ew_elig_coarse=1.0556
+YEAR 2025 2025-01-02..2025-12-31 burst_sig_days=2 baseline_med=1.5663 variant_med=1.5663 variant_p10=1.4398 variant_p90=1.8817 variant_dd=-0.1489 ew_elig_coarse=1.3323
+YEAR 2026 2026-01-05..2026-11-30 burst_sig_days=2 baseline_med=0.8712 variant_med=0.8494 variant_p10=0.7923 variant_p90=0.8895 variant_dd=-0.2773 ew_elig_coarse=0.8614
+EW_ELIG_COARSE terminal=1.5171 variant_excess_ratio=+0.8000 baseline_excess_ratio=+0.5695
+ROLL variant fixed-param cum2023-26=1.5981 years=['1.0513', '1.1425', '1.5663', '0.8494'] (逐年独立重跑连乘, 非真OOS)
+RANDOM_CONTROL variant_random_skip_med=0.6881 p10=0.4710 variant_incr_vs_random=2.0426
+WEEKLY baseline vs elig_coarseEW n=302 excess=0.00149 t=1.0104 p~0.3123
+WEEKLY variant vs elig_coarseEW n=302 excess=0.00195 t=1.3381 p~0.1809
+TRIALS configs=1 (3071冻结规则的闲置归因); no threshold scan, no parameter tuning, all reported
+formal_pass=0
+ELAPSED_SEC 30.7
