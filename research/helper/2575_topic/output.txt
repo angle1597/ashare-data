@@ -1,0 +1,23 @@
+AKSHARE version=1.20.76 file=/home/hatch/workspace/.venv-realtime/lib/python3.12/site-packages/akshare/index/index_stock_zh_csindex.py
+CSINDEX_URL https://www.csindex.com.cn/csindex-home/perf/index-perf params=indexCode/startDate/endDate(symbol原样透传)
+FIELD_MAP [('tradeDate', '日期'), ('indexCode', '指数代码'), ('indexNameCnAll', '指数中文全称'), ('indexNameCn', '指数中文简称'), ('indexNameEnAll', '指数英文全称'), ('indexNameEn', '指数英文简称'), ('open', '开盘'), ('high', '最高'), ('low', '最低'), ('close', '收盘'), ('change', '涨跌'), ('changePct', '涨跌幅'), ('tradingVol', '成交量'), ('tradingValue', '成交金额'), ('consNumber', '样本数量'), ('peg', '滚动市盈率')]
+DOCSTRING_HEAD ['P.S. 只有收盘价，正常情况下不应使用该接口，除非指数只有中证网站有', 'https://www.csindex.com.cn/zh-CN/indices/index-detail/H30374#/indices/family/detail?indexCode=H30374', ':param symbol: 指数代码；e.g., H30374']
+LOCAL_GREP '全收益' n=0 []
+LOCAL_GREP 'total return' n=0 []
+LOCAL_GREP 'H00852' n=0 []
+LOCAL_GREP '000852' n=2 ['stock/valuation/stock_a_pe_and_pb.py:417:"中证1000": "000852.SH",', 'stock/valuation/stock_a_pe_and_pb.py:540:"中证1000": "000852.SH",']
+CSINDEX_FUNCS ['index_all_csindex', 'index_hist_csindex', 'index_stock_cons_csindex', 'index_stock_cons_weight_csindex', 'index_value_csindex']
+RAW2566 /home/hatch/workspace/goals/goal-4/hidden_files/helper-1337/2575_topic/../../helper-1327/2566_topic/index_000852_raw.csv sha256=d293b1ddfcb9b02b9850b83766218b92d5fbf83208a73683b62682f964f1ad5b
+PRICE2566 rows=1522 2020-09-01..2026-12-11 cols=date,close,open,high,low,volume(名称列未落盘)
+PRICE_TERMINAL 2026-11-30/2020-12-31 = 6265.01/6646.47 = 0.9426 expect=0.9426
+CACHE_REUSE probe_meta fetched_at=2026-12-14 05:41:23 +0000 (不重拉)
+OVERLAP_000852 n=9 all_close_match_2566=True {'2026-12-01': (6195.44, 6195.44), '2026-12-02': (6281.69, 6281.69), '2026-12-03': (6315.79, 6315.79), '2026-12-04': (6070.0, 6070.0), '2026-12-07': (5980.25, 5980.25), '2026-12-08': (6175.06, 6175.06), '2026-12-09': (6115.92, 6115.92), '2026-12-10': (6188.1, 6188.1), '2026-12-11': (6135.91, 6135.91)}
+TR_H00852 rows=1522 2020-09-01..2026-12-11 base2020-12-31=7217.76 end2026-11-30=7270.59
+TR_TERMINAL=1.0073 PRICE_TERMINAL=0.9426 RATIO_TR_OVER_PRICE=1.0687 DIFF_PP=+0.0647 IMPLIED_ANNUALIZED_EXCESS=+0.0113 (years~5.92)
+MDD price=-0.4671 tr=-0.4558
+YEARLY price 2021:1.2052,2022:0.7842,2023:0.9372,2024:1.0120,2025:1.2749,2026:0.8249
+YEARLY tr    2021:1.2161,2022:0.7923,2023:0.9472,2024:1.0279,2025:1.2902,2026:0.8323
+YEARLY tr-price pp 2021:+0.0109,2022:+0.0081,2023:+0.0099,2024:+0.0159,2025:+0.0153,2026:+0.0075
+VERDICT {'price_code_name': '中证1000指数', 'total_return_code': 'H00852', 'total_return_name': '中证1000全收益指数', 'series_2566_caliber': '价格指数(000852中证1000指数,非全收益;全收益为独立代码H00852)'}
+NOTE 只核实口径不升级任何结论; 与策略净值(含分红)对比须用全收益版或注明价格版低估; 正式过线=0
+DONE
