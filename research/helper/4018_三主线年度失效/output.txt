@@ -1,0 +1,40 @@
+CRITERION failure_year := yearly_restart_terminal_median<1 OR event_net_mean(cost0.5%)<0
+SRC 1393: 1393. R1池内分流：三档成本下逐年终值与回撤。交付 research/helper/1393_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 07:25 三档成本六年逐年终值全<1(0.5%逐年0.8558/0.1497/0.3645/0.2430/0.7897/0.5021、年内回撤-30%至-89%),R1维持证伪无过线(1393_task)。
+SRC 476: 476. R2公告窄口样本外滚动：按年滚动：前N年定参、下一年检验，输出每年样本外收益与t值。交付 research/helper/476_r2_rolling_oos/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 07:52 R2滚动OOS正年仅2025（2024净均值-0.49%/2025+2.56%/2026-2.31%），样本外不成立维持证伪（476_r2_rolling_oos）。
+SRC 477: 477. R2公告类型拆分：按公告类型分层，各类样本数、均值、按周等权t，样本<30标未核实。交付 research/helper/477_r2_by_type/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-12 08:00 R2分类型无正格维持证伪（控股权持5净均值-1.35%周t=-5.790、预增-0.97%/-2.312，唯一正格不显著）（477_r2_by_type）。
+SRC 1326: 1326. R2公告窄口：事件数、随机对照命中率、含退市，扣0.5%后终值；交付 research/helper/1326_*/（report.md+run.py+output.txt，按P2固定表）。 ✅ 2026-12-13 05:35 R2合并5227笔持5扣0.5%终值中位0.0136/随机命中率1.0/周t=-5.42两段皆负,维持证伪无过线(1326_r2-ann-narrow)。
+SRC 1402: 1402. R3(W4)两段对照与逐年表。交付 research/helper/1402_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-13 07:35 W4两段@0.5% 2.6825/1.2574皆>1但2026年0.8550转负、1%后段0.8299、周t1.51<2,维持观察不升级无正式过线(1402_task)。
+SRC 766: 766. W4 按年份逐年+最差年份回撤 ✅ 2026-12-12 15:32 逐年1.5208/1.2967/1.3429/1.1454/1.3436/0.9424，最差2026（部分年、事件均值+0.09%、年内回撤中位-32.47%），边际最近一年消失，无过线（766_w4_yearly）。
+SRC 3047: 3047. 逐年收益与最大回撤汇总。交付 research/helper/3047_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制） ✅ 2026-12-15 03:40 等权逐年与回撤-30.53%汇总，W4 2026年77笔-0.440%为唯一负年，formal_pass=0（3047_逐年收益回撤）。
+SRC 327: 327. W4 开盘带按年份拆分，逐年收益与候选数，看衰减是否持续。交付 research/helper/327_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 04:21 W4衰减2024起台阶下移（2021-23净均值+0.0179 vs2024-26+0.0002，t=-2.20），2026首负-0.0041/85笔，维持观察（327_w4_yearly）。
+R1 yearly_restart_terminal@0.5% (src1393, 未复跑未核实): {2021: 0.8558, 2022: 0.1497, 2023: 0.3645, 2024: 0.243, 2025: 0.7897, 2026: 0.5021}
+R1 failure_years: [2021, 2022, 2023, 2024, 2025, 2026]
+R2 rolling_OOS event_net_mean (src476, 未复跑未核实): {2024: -0.0049, 2025: 0.0256, 2026: -0.0231}  2021-2023 yearly: 未核实(无逐年数字)
+R2 failure_years(known): [2024, 2026]  overall src1326 merged5227 hold5 net-1.16% weekly_t=-5.42 terminal_median0.0136
+R3 prior yearly (src766, 未复跑): {2021: 1.5208, 2022: 1.2967, 2023: 1.3429, 2024: 1.1454, 2025: 1.3436, 2026: 0.9424}
+R3 prior src1402 seg21-23=2.6825 seg24-26=1.2574 year2026=0.8550 weekly_t=1.51
+R3 prior src3047 year2026 n=77 net_mean=-0.440% unique negative year
+R3 prior src327 net_mean 2021-23=+0.0179 vs 2024-26=+0.0002, 2026=-0.0041/85trades
+DATA T=1500 N=3446 2020-09-28..2026-12-08 main_all=True
+WINDOW 2021-01-04..2026-11-30
+rp60 ready, brute-check t=500 OK
+SIGNALS total=247 days=186 (44锚 247/186)
+R3 cost=0.0025 terminal_median=5.3617 p10=4.0772 p90=6.6792 n_trades_median=150
+R3 cost=0.005 terminal_median=3.7996 p10=2.8857 p90=4.7325 n_trades_median=150
+R3 cost=0.01 terminal_median=1.9034 p10=1.4421 p90=2.3701 n_trades_median=150
+R3 segment 21-23 @0.5% median=2.6825
+R3 segment 24-26 @0.5% median=1.3892
+R3 maxDD_median_seed=-0.3111 median_seed_trades=150
+R3 random_control terminal_median=0.6756 increment=3.1240
+R3 YEARLY restart (capital=1 each Jan, entry-year attribution):
+  2021 signals=27 sig_days=25 trades_median=21 restart@0.25%=1.5951 @0.5%=1.5208 @1%=1.3820 event_n=27 event_net_mean@0.5%=+0.0181 event_win_net=0.556 failure=False
+  2022 signals=64 sig_days=45 trades_median=32 restart@0.25%=1.4243 @0.5%=1.3216 @1%=1.1373 event_n=64 event_net_mean@0.5%=+0.0152 event_win_net=0.594 failure=False
+  2023 signals=12 sig_days=11 trades_median=11 restart@0.25%=1.3748 @0.5%=1.3429 @1%=1.2812 event_n=12 event_net_mean@0.5%=+0.0319 event_win_net=0.750 failure=False
+  2024 signals=33 sig_days=27 trades_median=25 restart@0.25%=1.2149 @0.5%=1.1454 @1%=1.0177 event_n=33 event_net_mean@0.5%=+0.0049 event_win_net=0.455 failure=False
+  2025 signals=26 sig_days=22 trades_median=17 restart@0.25%=1.3967 @0.5%=1.3436 @1%=1.2431 event_n=26 event_net_mean@0.5%=+0.0083 event_win_net=0.500 failure=False
+  2026 signals=85 sig_days=56 trades_median=44 restart@0.25%=1.0957 @0.5%=0.9913 @1%=0.8109 event_n=85 event_net_mean@0.5%=-0.0041 event_win_net=0.412 failure=True
+R3 failure_years: [2026]
+R3 event weeks=121 weekly_mean=+0.0089 weekly_t=1.914
+R3 event_all n=247 net_mean@0.5%=+0.0076 gross_mean=+0.0126 win_gross=0.547
+formal_pass=0
+CONCLUSION R1失效年=2021-2026全部六年(1393未复跑); R2已知失效年=2024,2026(476未复跑,2021-23未核实,全期证伪); R3失效年见上复跑结果
