@@ -1,0 +1,33 @@
+INPUT /home/hatch/workspace/18w-work/data/cache_full5_v2.npz sha256=d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605 bytes=83061558
+INPUT /home/hatch/workspace/18w-work/bs_aligned_v2.npz sha256=9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf bytes=28960007
+INPUT /home/hatch/workspace/18w-work/data/daily_bs.parquet sha256=4d6797284bb9cd15b0b4044c6f996a88a2e5af87bc4ee23774bc174cb2cc2fbc bytes=194997967
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446 nav=2021-01-04..2026-11-30 ndays=1431
+NOTE 2652只诊断: 62冷门det袖(8槽,2641引擎原样)与W4均观察/纸面非过线; 单边滑点0/0.1/0.2/0.3/0.5%+佣金万2.5双边(假设,最低5元忽略未核实)+印花税卖出0.1%(2023-08-28前)/0.05%(其后)按离场日; 往返成本离场一次性扣; 不判五线不报过线 formal_pass=0
+COST slip_oneway=0.0000 roundtrip_pre20230828=0.0015 roundtrip_post=0.0010
+COST slip_oneway=0.0010 roundtrip_pre20230828=0.0035 roundtrip_post=0.0030
+COST slip_oneway=0.0020 roundtrip_pre20230828=0.0055 roundtrip_post=0.0050
+COST slip_oneway=0.0030 roundtrip_pre20230828=0.0075 roundtrip_post=0.0070
+COST slip_oneway=0.0050 roundtrip_pre20230828=0.0115 roundtrip_post=0.0110
+DIV_ALIGN parquet_rows=6648798 matched=4737721
+FUNNEL odd cold_cand_stockdays=4369 w4_signals=124 w4_entry_days=106
+REPRO odd cold_det@rt0.5%=1.9249 expect=1.9249 w4_med@rt0.5%=2.1283 expect=2.1283 cold_ntr=512 cold_nent=512 w4_ntr_med=97
+SLIP odd slip=0.0000 cold_term=2.4696 cold_mdd=-0.1885 cold_ntr=512 w4_med=2.9846 w4_p10=2.5072 w4_p90=3.4737 w4_ntr_med=97
+SLIP odd slip=0.0010 cold_term=2.1649 cold_mdd=-0.1954 cold_ntr=512 w4_med=2.4974 w4_p10=2.0974 w4_p90=2.9091 w4_ntr_med=97
+SLIP odd slip=0.0020 cold_term=1.8990 cold_mdd=-0.2127 cold_ntr=512 w4_med=2.0891 w4_p10=1.7541 w4_p90=2.4355 w4_ntr_med=97
+SLIP odd slip=0.0030 cold_term=1.6667 cold_mdd=-0.2360 cold_ntr=512 w4_med=1.7469 w4_p10=1.4664 w4_p90=2.0382 w4_ntr_med=97
+SLIP odd slip=0.0050 cold_term=1.2861 cold_mdd=-0.2803 cold_ntr=512 w4_med=1.2203 w4_p10=1.0239 w4_p90=1.4262 w4_ntr_med=97
+BREAKEVEN odd cold term@slip0=2.4696 term@slip5%=0.0061 breakeven_oneway=0.006959
+BREAKEVEN odd w4 term@slip0=2.9846 term@slip5%=0.0003 breakeven_oneway=0.006107
+MONOTONE odd cold=['2.4696', '2.1649', '1.8990', '1.6667', '1.2861'] w4=['2.9846', '2.4974', '2.0891', '1.7469', '1.2203'] monotone=True
+FUNNEL even cold_cand_stockdays=3954 w4_signals=123 w4_entry_days=103
+REPRO even cold_det@rt0.5%=2.3037 expect=2.3037 w4_med@rt0.5%=1.7028 expect=1.7028 cold_ntr=495 cold_nent=495 w4_ntr_med=85
+SLIP even slip=0.0000 cold_term=2.8458 cold_mdd=-0.2513 cold_ntr=495 w4_med=2.2935 w4_p10=2.0160 w4_p90=2.5556 w4_ntr_med=85
+SLIP even slip=0.0010 cold_term=2.5443 cold_mdd=-0.2715 cold_ntr=495 w4_med=1.9627 w4_p10=1.7252 w4_p90=2.1860 w4_ntr_med=85
+SLIP even slip=0.0020 cold_term=2.2755 cold_mdd=-0.2912 cold_ntr=495 w4_med=1.6791 w4_p10=1.4759 w4_p90=1.8703 w4_ntr_med=85
+SLIP even slip=0.0030 cold_term=2.0358 cold_mdd=-0.3103 cold_ntr=495 w4_med=1.4361 w4_p10=1.2622 w4_p90=1.6008 w4_ntr_med=85
+SLIP even slip=0.0050 cold_term=1.6309 cold_mdd=-0.3467 cold_ntr=495 w4_med=1.0496 w4_p10=0.9224 w4_p90=1.1715 w4_ntr_med=85
+BREAKEVEN even cold term@slip0=2.8458 term@slip5%=0.0134 breakeven_oneway=0.00945
+BREAKEVEN even w4 term@slip0=2.2935 term@slip5%=0.0007 breakeven_oneway=0.005308
+MONOTONE even cold=['2.8458', '2.5443', '2.2755', '2.0358', '1.6309'] w4=['2.2935', '1.9627', '1.6791', '1.4361', '1.0496'] monotone=True
+CHECKS 10/10 formal_pass=0
+CONCLUSION 单边滑点0→0.5%(另加佣金印花税)下冷门det终值奇2.4696→1.2861/偶2.8458→1.6309, W4中位奇2.9846→1.2203/偶2.2935→1.0496; 盈亏平衡单边滑点冷门奇0.696%/偶0.945%, W4奇0.611%/偶0.531%; 两条均观察/纸面非过线, 只诊断, formal_pass=0, 正式过线=0。
