@@ -1,0 +1,25 @@
+DRYRUN A_no_ledger exit=0 stdout='WROTE rows=2 header_created=1 date=2026-12-15' header_fields=19 data_rows=2 tracks=[('COLD62', '2821-v1'), ('W4_MID', '2743-v1.1')]
+DRYRUN_ROW BLOCKED,COLD62,2026-12-15,,,,,0,,,,,,,BLOCKED,isST_missing_acceptance_0of6_fail_closed,0/6,2821-v1,formal_blocked_20261215_no_signal
+DRYRUN_ROW BLOCKED,W4_MID,2026-12-15,,,,,0,,,,,,,BLOCKED,isST_missing_acceptance_0of6_fail_closed,0/6,2743-v1.1,formal_blocked_20261215_no_signal
+DRYRUN check A_exit0_header_created=True
+DRYRUN check A_header_19fields_match=True
+DRYRUN check A_dual_blocked_rows=True
+DRYRUN B_same_day_rerun exit=3 stdout='REJECT_DUPLICATE date=2026-12-15 双轨BLOCKED行已存在, 不重复追加' data_rows=2 bytes_unchanged=True
+DRYRUN check B_rejected_exit3=True
+DRYRUN check B_rows_still_2_unchanged=True
+DRYRUN C_next_day exit=0 stdout='WROTE rows=2 header_created=0 date=2026-12-16' data_rows=4 dates=['2026-12-15', '2026-12-15', '2026-12-16', '2026-12-16']
+DRYRUN check C_exit0_appended=True
+DRYRUN check C_rows_4_dates=True
+DRYRUN D_partial_one_track exit=0 stdout='FILL_MISSING_ONLY present=COLD62 date=2026-12-15\nWROTE rows=1 header_created=0 date=2026-12-15' data_rows=2 tracks=['COLD62', 'W4_MID']
+DRYRUN check D_fill_missing_only=True
+DRYRUN check D_rows_2_dual_order=True
+DRYRUN D2_partial_mismatch exit=4 stdout='REJECT_PARTIAL_MISMATCH track=COLD62 date=2026-12-15 已存行与拟写行不一致, 先人工核' bytes_unchanged=True
+DRYRUN check D2_rejected_exit4_unchanged=True
+DRYRUN E_bad_header exit=2 stdout="REJECT_HEADER_MISMATCH fieldnames=['a', 'b', 'c']" bytes_unchanged=True
+DRYRUN check E_rejected_exit2_unchanged=True
+DRYRUN F_empty_file exit=0 stdout='WROTE rows=2 header_created=1 date=2026-12-15' header_match=True data_rows=2
+DRYRUN check F_header_created_rows2=True
+DRYRUN errors=[]
+DRYRUN verdict_guard_ok=True (A建表头+双轨/B同日拒绝不变/C次日可追加/D一致补缺轨/D2不一致拒绝/E表头拒绝/F空文件建表头)
+signals_emitted=0 formal_pass=0 paper=0/30 formal_ledger_written=0 dryrun_temp_deleted=1
+note=DRYRUN临时副本演练; 正式台账路径/当日验收状态未核实, 明日须先跑CMD1当日验收(0/6才写)再用守卫版命令
