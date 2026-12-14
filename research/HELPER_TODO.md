@@ -3878,8 +3878,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 2945. DAILY_2026-12-15九更与当日交接：汇总2941-2944打勾/正式过线0/当日第一优先，更新DAILY_2026-12-15并留2945_topic三件。交付 research/helper/2945_topic/（report.md、run.py、output.txt） ✅ 2026-12-15 01:09 DAILY_2026-12-15九更今日打勾45正式过线0纸面0/30，当日isST补数+验收实跑第一，formal_pass=0（2945_topic）。
 
 ### FH节（自续写 2026-12-15 01:09，2941-2945全交正式过线0；TO五源桌面+纸面P0补跑复核+归档演练台账，不扫阈值不换分半不包装）
-2946. TO五源桌面核对执行稿：2921清单按梯队对S5逐门填桌面核对表（证据缺失标未核实），只桌面不抓取不启动纸面。交付 research/helper/2946_TO五源桌面核/（report.md含P2固定表、run.py、output.txt）
-2947. 纸面P0补跑命令包复核：2942命令包与2937判定线逐项对照复核，只核对不补跑不改历史行不宣称通过。交付 research/helper/2947_纸面P0补跑复核/（report.md含P2固定表、run.py、output.txt）
-2948. 门关归档演练入台账：2943演练结论入判据台账字段（演练日期/场景/判定），只台账不回测。交付 research/helper/2948_门关演练台账/（report.md含P2固定表、run.py、output.txt）
-2949. MID台账演练字段复核：2944台账演练字段完整性与2939结论一致性复核，只核对不救活。交付 research/helper/2949_MID台账演练复核/（report.md含P2固定表、run.py、output.txt）
-2950. DAILY_2026-12-15十更与当日交接：汇总2946-2949打勾/正式过线0/当日第一优先，更新DAILY_2026-12-15并留2950_topic三件。交付 research/helper/2950_topic/（report.md、run.py、output.txt）
+2946. TO五源桌面核对执行稿：2921清单按梯队对S5逐门填桌面核对表（证据缺失标未核实），只桌面不抓取不启动纸面。交付 research/helper/2946_TO五源桌面核/（report.md含P2固定表、run.py、output.txt） ✅ 2026-12-15 01:11 TO五源S5六门桌面核对unverified 6/6（pass 0/证据缺失6），fail-closed不得进影子、MID纸面维持BLOCKED，formal_pass=0（2946_TO五源桌面核）。
+2947. 纸面P0补跑命令包复核：2942命令包与2937判定线逐项对照复核，只核对不补跑不改历史行不宣称通过。交付 research/helper/2947_纸面P0补跑复核/（report.md含P2固定表、run.py、output.txt） ✅ 2026-12-15 01:11 纸面P0补跑命令包与2937判定线逐项对照齐全覆盖，3项仍未核实不宣称通过，只核对不补跑，formal_pass=0（2947_纸面P0补跑复核）。
+2948. 门关归档演练入台账：2943演练结论入判据台账字段（演练日期/场景/判定），只台账不回测。交付 research/helper/2948_门关演练台账/（report.md含P2固定表、run.py、output.txt） ✅ 2026-12-15 01:11 门关演练结论入判据台账（合成5组16项），只台账不回测，formal_pass=0（2948_门关演练台账）。
+2949. MID台账演练字段复核：2944台账演练字段完整性与2939结论一致性复核，只核对不救活。交付 research/helper/2949_MID台账演练复核/（report.md含P2固定表、run.py、output.txt） ✅ 2026-12-15 01:11 MID台账演练字段13项完整且与2939一致，只核对不救活复活BLOCKED，formal_pass=0（2949_MID台账演练复核）。
+2950. DAILY_2026-12-15十更与当日交接：汇总2946-2949打勾/正式过线0/当日第一优先，更新DAILY_2026-12-15并留2950_topic三件。交付 research/helper/2950_topic/（report.md、run.py、output.txt） ✅ 2026-12-15 01:11 DAILY_2026-12-15十更今日打勾50正式过线0纸面0/30，当日isST补数+验收实跑第一，formal_pass=0（2950_topic）。
+
+### FI节（自续写 2026-12-15 01:11，2946-2950全交正式过线0；TO六源桌面+纸面P0补跑值班+台账复核，不扫阈值不换分半不包装）
+2951. TO六源桌面核对执行稿：2921清单按梯队对S6逐门填桌面核对表（证据缺失标未核实），只桌面不抓取不启动纸面。交付 research/helper/2951_TO六源桌面核/（report.md含P2固定表、run.py、output.txt）
+2952. 纸面P0补跑值班清单：2947复核结论转补跑值班动作与FAIL即停清单，只清单不补跑不改历史行。交付 research/helper/2952_纸面P0补跑值班/（report.md含P2固定表、run.py、output.txt）
+2953. 门关演练台账复核：2948台账字段完整性与2943结论一致性复核，只核对不回测。交付 research/helper/2953_门关台账演练复核/（report.md含P2固定表、run.py、output.txt）
+2954. MID台账值班接入演练字段：2949复核结论接入MID值班清单的台账核对步骤，只清单不救活。交付 research/helper/2954_MID值班台账接入/（report.md含P2固定表、run.py、output.txt）
+2955. DAILY_2026-12-15十一更与当日交接：汇总2951-2954打勾/正式过线0/当日第一优先，更新DAILY_2026-12-15并留2955_topic三件。交付 research/helper/2955_topic/（report.md、run.py、output.txt）
