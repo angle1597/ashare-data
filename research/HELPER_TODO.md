@@ -3243,8 +3243,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 2468. W4/冷门合并权重敏感性诊断：30/70与70/30两格奇偶终值回撤（不选权重只报全表）。交付 research/helper/2468_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 12:14 合并权重30/70奇2.1068/偶1.8801、70/30奇1.9441/偶2.0745两格两半5/5，不选权重不升级正式过线0（2468_task）。
 
 ### CJ节（自续写 2026-12-14 12:14，2464-2468全交、2466 run.py 403缺口待补；候选均带年代/成本注记正式过线0，只派证伪实证，不扫阈值、不换分半、不选权重/档位）
-2469. 2466 run.py补推核查：核403原因（捕获payload、区分限流/内容拦截），限流则停记不重试风暴，能推则推后四文件逐字节核对。交付 research/helper/2469_task/（report.md+run.py+output.txt，按P2固定表）
-2470. 确定性合并留一年法奇偶：2462版逐年剔除拼接终值两半与2456随机版对照，量化单年贡献集中度。交付 research/helper/2470_task/（report.md+run.py+output.txt，按P2固定表）
-2471. 只amt留一年法奇偶：2455版逐年剔除拼接终值两半，判单年撑起与否。交付 research/helper/2471_task/（report.md+run.py+output.txt，按P2固定表）
-2472. 确定性合并整手资金压力：2466资金档（总10万两袖各5万）与总20万两档整手奇偶终值与买不进占比。交付 research/helper/2472_task/（report.md+run.py+output.txt，按P2固定表）
-2473. W4单票容量参与率：W4事件入场日成交额下5万/20万单票参与率分布与>1%/>5%占比两段对照，只诊断容量。交付 research/helper/2473_task/（report.md+run.py+output.txt，按P2固定表）
+2469. 2466 run.py补推核查：核403原因（捕获payload、区分限流/内容拦截），限流则停记不重试风暴，能推则推后四文件逐字节核对。交付 research/helper/2469_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 12:17 2466 run.py补推再遇403 policy_denied/destination_unavailable（本地policy层非GitHub限流、内容触发未核实）停记仍未入仓，2469四文件已推回读一致，待policy放行（2469_task）。
+2470. 确定性合并留一年法奇偶：2462版逐年剔除拼接终值两半与2456随机版对照，量化单年贡献集中度。交付 research/helper/2470_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 12:17 确定性合并LOYO两半剔任一年均>1且>等权未触发单年撑起（奇最低1.8386剔2025、偶1.4545剔2025、偶超额92.64%靠2022余量薄），不升级正式过线0（2470_task）。
+2471. 只amt留一年法奇偶：2455版逐年剔除拼接终值两半，判单年撑起与否。交付 research/helper/2471_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 12:17 只amt LOYO两半未触发单年撑起（奇最低1.5737剔2024、偶1.5734剔2025），1%档两半低于等权，不升级（2471_task）。
+2472. 确定性合并整手资金压力：2466资金档（总10万两袖各5万）与总20万两档整手奇偶终值与买不进占比。交付 research/helper/2472_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 12:17 确定性合并整手总10万奇2.0496/偶1.9354损耗-4.14%/-5.97%、20万损耗仍约-4至-6%买不进近0，只标注不升级（2472_task）。
+2473. W4单票容量参与率：W4事件入场日成交额下5万/20万单票参与率分布与>1%/>5%占比两段对照，只诊断容量。交付 research/helper/2473_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 12:17 W4单票5万/20万参与率中位0.0135%/0.0539%、>1%仅1/247，容量不约束但竞价量未核实，降级观察（2473_task）。
+
+### CK节（自续写 2026-12-14 12:17，2469-2473全交；2466 run.py policy 403待放行、候选均带注记正式过线0，只派证伪实证，不扫阈值、不换分半）
+2474. 确定性合并滚动样本外奇偶：2462版2404口径前3年定参测下一年拼接终值与周t vs等权。交付 research/helper/2474_task/（report.md+run.py+output.txt，按P2固定表）
+2475. 只amt与确定性冷门袖重叠：候选同日重叠率/收益相关奇偶，判两袖是否同一赌注。交付 research/helper/2475_task/（report.md+run.py+output.txt，按P2固定表）
+2476. 冷门单槽容量参与率：2466档单槽6250元/12500元对候选入场日成交额参与率分布与>1%占比奇偶。交付 research/helper/2476_task/（report.md+run.py+output.txt，按P2固定表）
+2477. 合并候选周收益尾部：确定性合并奇偶周收益分位/最差10周/周VaR与等权对照，只描述尾部。交付 research/helper/2477_task/（report.md+run.py+output.txt，按P2固定表）
+2478. 增量索引2464-2473：续2442索引格式列编号/主题/一句结论/是否过线，数字取各results.json与TODO结论。交付 research/helper/2478_task/（report.md+run.py+output.txt，按P2固定表）
