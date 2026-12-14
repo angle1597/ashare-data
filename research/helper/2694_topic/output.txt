@@ -1,0 +1,63 @@
+== 2694 Sina Market_Center current-day snapshot small-sample probe ==
+probe_local_time=2026-12-14 10:05:11 UTC
+count node=hs_a http=200 elapsed_s=1.96 bytes=6
+  count[hs_a]='5581'
+count node=sh_a http=200 elapsed_s=1.02 bytes=6
+  count[sh_a]='2317'
+count node=sz_a http=200 elapsed_s=0.82 bytes=6
+  count[sz_a]='2905'
+hs_a num=100 page=1 http=200 elapsed_s=1.31 bytes=36917
+  page1 rows=100 first=bj920000 last=bj920145 sorted=True
+hs_a num=100 page=2 http=200 elapsed_s=1.04 bytes=36936
+  page2 rows=100 first=bj920146 last=bj920368 sorted=True
+hs_a num=100 page=3 http=200 elapsed_s=1.71 bytes=36861
+  page3 rows=100 first=bj920370 last=bj920765 sorted=True
+overlap page1&page2=0
+overlap page2&page3=0
+overlap page1&page3=0
+hs_a num=1000 page=1 http=200 elapsed_s=1.78 bytes=36917
+  num=1000 rows_returned=100 first=bj920000 last=bj920145
+  num1000_first100_eq_num100_page1=True
+sh_a num=100 page=1 http=200 elapsed_s=1.17 bytes=37317
+  sh_a num=100 page=1 rows=100 first=sh600000 last=sh600133
+sz_a num=100 page=1 http=200 elapsed_s=1.47 bytes=37293
+  sz_a num=100 page=1 rows=100 first=sz000001 last=sz000518
+hs_a num=100 page=56(tail) http=200 elapsed_s=2.19 bytes=30351
+  hs_a num=100 page=56(tail) rows=81 first=sz301557 last=sz302132
+hs_a num=200 page=1 http=200 elapsed_s=2.27 bytes=36917
+  hs_a num=200 page=1 rows=100 first=bj920000 last=bj920145
+
+== field completeness sampled_unique=581 ==
+fields=['amount', 'buy', 'changepercent', 'code', 'high', 'low', 'mktcap', 'name', 'nmc', 'open', 'pb', 'per', 'pricechange', 'sell', 'settlement', 'symbol', 'ticktime', 'trade', 'turnoverratio', 'volume']
+  symbol nonnull_nonzero=581/581
+  code nonnull_nonzero=581/581
+  name nonnull_nonzero=581/581
+  trade nonnull_nonzero=580/581
+  settlement nonnull_nonzero=581/581
+  open nonnull_nonzero=580/581
+  high nonnull_nonzero=580/581
+  low nonnull_nonzero=580/581
+  volume nonnull_nonzero=580/581
+  amount nonnull_nonzero=580/581
+  turnoverratio nonnull_nonzero=580/581
+  ticktime nonnull_nonzero=581/581
+  mktcap nonnull_nonzero=581/581
+  nmc nonnull_nonzero=581/581
+ticktime_dist=[('15:30:00', 300), ('15:34:58', 86), ('15:35:15', 46), ('15:35:30', 45), ('15:35:45', 45)]
+prefix2_dist=Counter({'bj': 300, 'sz': 181, 'sh': 100})
+code3_dist_top=[('920', 300), ('600', 100), ('000', 100), ('301', 80), ('302', 1)]
+ST_name_in_sample=14 examples=['bj920023:*ST田野', 'bj920090:*ST同辉', 'bj920575:*ST康乐', 'sh600053:*ST九鼎', 'sh600079:ST人福']
+amount/(volume*trade) n=580 min=0.9534 median=1.0009 max=1.0566
+turnoverratio n=580 min=0.10944 median=1.4095 max=59.00619 (unit=% presumed, unverified vs baostock turn)
+
+== cross-check vs local panel (latest date in file) ==
+panel_latest=2026-12-14 panel_rows=3191
+matched=200 close_eq=200 close_maxdiff=0.0000 volume_eq=200 vol_mismatch_examples=[]
+
+== daily snapshot coverage estimate (arithmetic) ==
+  hs_a_total=5581 effective_num=100(capped) pages_needed=56 serial_1.2s_min_minutes=1.12
+  sh_a_total=2317 pages_needed=24
+  sz_a_total=2905 pages_needed=30
+mainboard_filter: symbol sh60*/sz00* approx; exact universe mapping vs 3446 panel unverified in this small sample
+
+network_calls=11 stopped_403_429=False formal_pass=0
