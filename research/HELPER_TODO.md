@@ -3539,8 +3539,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 2690. DAILY_2026-12-14晚间更新：汇总今日至2685打勾数/正式过线0/补数优先（isST延段第一），更新 research/helper/DAILY_2026-12-14.md 并留2690_topic三件。交付 research/helper/2690_topic/（report.md含固定表头、run.py、output.txt） ✅ 2026-12-14 18:01 DAILY晚间版更新今日打勾641项（本轮后646）正式过线0，补数优先isST延段第一（2690_topic）。
 
 ### DT节（自续写 2026-12-14 18:01，2686-2690全交正式过线0；只派补缺口/对账/冻结执行，不扫阈值、不换分半、不包装诊断为策略）
-2691. 2689预注册C格正式执行：按2689冻结定义跑涨停+rp60≤0.5含连板去首板五线判定，试验数=1；五线全过也须先续跑代码末位奇偶分半每半五线，两半都过才报过线候选，任一半不过降级观察只写文件。交付 research/helper/2691_topic/（report.md含固定表头、run.py、output.txt）
-2692. 申万仍断连30只三轮补拉收官判定：2686后仍断连30只串行限速重试一轮（403/429停）落盘更新canonical，按2686收官条件（≤10只/期望救回<5/救回率<0.2任一）判停拉。交付 research/helper/2692_topic/（report.md含固定表头、run.py、output.txt）
-2693. isST公告路线小闭环验证：2687两例（603778实施其他风险警示/002305撤销退市警示）读公告定生效日并核名称集差集样本，判公告重构逐日isST可行性与全量成本，不改面板。交付 research/helper/2693_topic/（report.md含固定表头、run.py、output.txt）
-2694. amount/turnover当前日快照防再缺验证：2687通道E新浪Market_Center小样本验分页/字段/覆盖与限速（403/429停），判能否每日落盘防延段再缺，不补历史不改面板。交付 research/helper/2694_topic/（report.md含固定表头、run.py、output.txt）
-2695. DAILY_2026-12-14定版与明日补数清单：22:00前汇总今日至2694打勾数/正式过线0/明日补数优先（isST第一），更新 research/helper/DAILY_2026-12-14.md 并留2695_topic三件。交付 research/helper/2695_topic/（report.md含固定表头、run.py、output.txt）
+2691. 2689预注册C格正式执行：按2689冻结定义跑涨停+rp60≤0.5含连板去首板五线判定，试验数=1；五线全过也须先续跑代码末位奇偶分半每半五线，两半都过才报过线候选，任一半不过降级观察只写文件。交付 research/helper/2691_topic/（report.md含固定表头、run.py、output.txt） ✅ 2026-12-14 18:10 C格冻结执行全五线3/5、奇2/5、偶2/5（终值中位全1.4858/奇1.3686/偶1.4373、2024-26段0.6067衰减），降级观察正式过线0（2691_topic）。
+2692. 申万仍断连30只三轮补拉收官判定：2686后仍断连30只串行限速重试一轮（403/429停）落盘更新canonical，按2686收官条件（≤10只/期望救回<5/救回率<0.2任一）判停拉。交付 research/helper/2692_topic/（report.md含固定表头、run.py、output.txt） ✅ 2026-12-14 18:10 断连30只三轮全救回（救回率1.0），canonical全板2951/3446=0.8564、未映射495，断连补拉收官停拉，正式过线0（2692_topic）。
+2693. isST公告路线小闭环验证：2687两例（603778实施其他风险警示/002305撤销退市警示）读公告定生效日并核名称集差集样本，判公告重构逐日isST可行性与全量成本，不改面板。交付 research/helper/2693_topic/（report.md含固定表头、run.py、output.txt） ✅ 2026-12-14 18:10 公告重构逐日isST小闭环可行（603778自12-09 ST、002305 12-15起仍ST、名称差集未解释0/0），amount/turnover仍缺，正式过线0（2693_topic）。
+2694. amount/turnover当前日快照防再缺验证：2687通道E新浪Market_Center小样本验分页/字段/覆盖与限速（403/429停），判能否每日落盘防延段再缺，不补历史不改面板。交付 research/helper/2694_topic/（report.md含固定表头、run.py、output.txt） ✅ 2026-12-14 18:10 新浪Market_Center快照可每日落盘防amount/turnover/name再缺（56页、无日期字段须盖戳），补不了历史、fail-closed不解除，正式过线0（2694_topic）。
+2695. DAILY_2026-12-14定版与明日补数清单：22:00前汇总今日至2694打勾数/正式过线0/明日补数优先（isST第一），更新 research/helper/DAILY_2026-12-14.md 并留2695_topic三件。交付 research/helper/2695_topic/（report.md含固定表头、run.py、output.txt） ✅ 2026-12-14 18:10 DAILY_2026-12-14定版今日打勾651项正式过线0，明日补数优先isST延段第一（2695_topic）。
+
+### DU节（自续写 2026-12-14 18:10，2691-2695全交正式过线0；只派补缺口/对账/冻结执行，不扫阈值、不换分半、不包装诊断为策略）
+2696. isST公告重构延段试算：按2693方法以12-08基线ST集+公告事件重构12-09..12-14逐日isST集并与名称集逐日对账，只观察不改面板，列fail-closed解除还差的核对项。交付 research/helper/2696_topic/（report.md含固定表头、run.py、output.txt）
+2697. 新浪快照落盘小闭环：按2694口径串行拉当前日全量快照（403/429停）落盘本地并核主板3446映射覆盖/amount/turnover非零率/ticktime串日校验，给每日落盘脚本与格式，不接cron不改面板。交付 research/helper/2697_topic/（report.md含固定表头、run.py、output.txt）
+2698. 申万未映射495口径冻结：2692收官后empty253+other242构成与活跃未映射243清单冻结，判行业判定可用边界与不再补拉判据。交付 research/helper/2698_topic/（report.md含固定表头、run.py、output.txt）
+2699. 冷门纸面到期与退出预登记：2685账本13只逐笔到期日/退出规则/可成交性核对时点预登记，不看未来收益、不改账本口径。交付 research/helper/2699_topic/（report.md含固定表头、run.py、output.txt）
+2700. 明日09:32选池fail-closed预检：核数据止日/isST覆盖门/正式信号出具条件与观察名单分离清单，只预检不出信号。交付 research/helper/2700_topic/（report.md含固定表头、run.py、output.txt）
