@@ -1,0 +1,31 @@
+SHA 3 files OK (照抄2768)
+THRESH 2743早退役原文(>=10累计<=0.80 / >=15近15笔<=0.85) OK; 2773连续查v1.1 OK; 冷门自身阈值=未核实(借线诊断)
+PANEL 2020-09-28..2026-12-08 window 2021-01-04..2026-11-30 ndays=1431
+FUNNEL62 gate_days=817/1430 cand_entry_days=736 cand_stockdays=5766
+TRACK62 med05=2.3442 entries_med=98 ntr_min=98 ntr_max=98
+EMP62 pooled_single_slot n=2940 mean=0.0111 med=0.0014 sd=0.0862 win=0.5136 min=-0.2280 max=0.7988 (30seed路径重叠池化, 近似分布)
+FUNNELW4 cand_all=247 entrydays_all=186 mid=83 mid_entrydays=70
+TRACKW4 med05=2.5830 ntr_med=61 ntr_min=61 ntr_max=61
+EMPW4 event n=83 mean=0.0191 med=0.0104 sd=0.0585 win=0.5783 min=-0.0977 max=0.2336 (2769应为0.0191/0.0104/0.0585/0.5783)
+CLOCK window_years=5.9028 ndays=1431 td_per_year=242.4 start=2026-12-15(2743入场起点, 数据挡板未计)
+FREQ W4_MID cand=83 cand_days=70 settled_med=61 cand_per_yr=14.06 canddays_per_yr=11.86 settled_per_yr=10.33 rate_per_td=0.04263 (2742修正CAP单槽中位61; 2743旧CAP基线62)
+CLOCK W4_MID K=30 plugin_td p10=546 med=697 p90=874 med_years=2.88 p10_years=2.25 p90_years=3.61 med_date~2029-10-30 | predictive_td p10=520 med=694 p90=920 med_years=2.86 p10_years=2.14 p90_years=3.80
+CLOCK W4_MID K=50 plugin_td p10=967 med=1166 p90=1392 med_years=4.81 p10_years=3.99 p90_years=5.74 med_date~2031-10-06 | predictive_td p10=910 med=1163 p90=1485 med_years=4.80 p10_years=3.75 p90_years=6.12
+FREQ COLD62 cand=5766 cand_days=736 settled_med=98 cand_per_yr=976.82 canddays_per_yr=124.69 settled_per_yr=16.60 rate_per_td=0.06848 (候选股日5766/候选入场日736; 单槽中位98持10日)
+CLOCK COLD62 K=30 plugin_td p10=349 med=444 p90=553 med_years=1.83 p10_years=1.44 p90_years=2.28 med_date~2028-10-13 | predictive_td p10=339 med=443 p90=571 med_years=1.83 p10_years=1.40 p90_years=2.36
+CLOCK COLD62 K=50 plugin_td p10=611 med=735 p90=876 med_years=3.03 p10_years=2.52 p90_years=3.61 med_date~2029-12-26 | predictive_td p10=587 med=733 p90=912 med_years=3.02 p10_years=2.42 p90_years=3.76
+CLOCK BOTH30 max_td p10=553 med=698 p90=874 med_years=2.88 p10_years=2.28 p90_years=3.61 P(cold_first)=0.9607 gap_med_years=1.04
+CLOCK P(done_by_2y) W4=0.0304 COLD=0.6930 BOTH=0.0207
+CLOCK P(done_by_3y) W4=0.5905 COLD=0.9987 BOTH=0.5897
+CLOCK P(done_by_4y) W4=0.9716 COLD=1.0000 BOTH=0.9716
+CLOCK W4_MID K=30 settled62_sens med_years=2.86 (2743规划约2.9年)
+REF2769 CONT early_incl={('mu0', 30): 0.6654, ('mu0', 50): 0.8761, ('mu_half', 30): 0.3407, ('mu_half', 50): 0.5556, ('mu_hist', 30): 0.1077, ('mu_hist', 50): 0.2047}
+EARLY W4_MID mu0 mu=0.0000 P_trig_by20=0.4678 P_trig_by30=0.6695 P_trig_by50=0.8777 med_trig_k_cond50=19 ref2769_30=0.6654 ref2769_50=0.8761 diff30=+0.0041
+EARLY W4_MID mu_half mu=0.0096 P_trig_by20=0.2105 P_trig_by30=0.3495 P_trig_by50=0.5585 med_trig_k_cond50=25 ref2769_30=0.3407 ref2769_50=0.5556 diff30=+0.0088
+EARLY W4_MID mu_hist mu=0.0191 P_trig_by20=0.0599 P_trig_by30=0.1113 P_trig_by50=0.2060 med_trig_k_cond50=29 ref2769_30=0.1077 ref2769_50=0.2047 diff30=+0.0035
+EARLY COLD62_borrowed_line mu0 mu=0.0000 P_trig_by20=0.6019 P_trig_by30=0.7887 P_trig_by50=0.9413 med_trig_k_cond50=16
+EARLY COLD62_borrowed_line mu_half mu=0.0055 P_trig_by20=0.4717 P_trig_by30=0.6649 P_trig_by50=0.8695 med_trig_k_cond50=19
+EARLY COLD62_borrowed_line mu_hist mu=0.0111 P_trig_by20=0.3448 P_trig_by30=0.5248 P_trig_by50=0.7526 med_trig_k_cond50=22
+NOTE 冷门借线: 2743数值线非冷门预注册判据(自身阈值未核实); iid重抽忽略聚集/占用时序; 分布可迁移性未核实
+formal_pass=0 paper=0/30 (诊断不改阈值; 维持!=过线; 纸面only不动真钱)
+DONE
