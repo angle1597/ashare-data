@@ -3759,8 +3759,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 2855. DAILY_2026-12-14夜间十八更与明日交接：汇总打勾/正式过线0/明日第一优先，更新DAILY并留2855_topic三件。交付 research/helper/2855_topic/（report.md、run.py、output.txt） ✅ 2026-12-14 22:44 DAILY夜间十八更今日打勾实测806+本批5=811投影正式过线0、fail-closed纸面0/30，明日isST补数+BLOCKED台账首行第一（2855_topic）。
 
 ### ET节（自续写 2026-12-14 22:44，2851-2855全交正式过线0；验收器移植版+单位守卫+首行定版确认，不扫阈值不换分半不包装）
-2856. 验收器移植版草案：以2824为骨架移植2846三守卫（重复键/日期乱序/turnover≤100百分数），负例全集（2836+2843）+对照6/6复测，草案不替换正式版。交付 research/helper/2856_验收器移植版/（report.md、run.py、output.txt）
-2857. turnover单位守卫方案：provenance单位声明+批次中位量级sanity（2851小数填法静默风险）草案+合成两口径夹具判别，不改六项数值。交付 research/helper/2857_turnover单位守卫/（report.md、run.py、output.txt）
-2858. 台账定版确认清单：2853建议路径/表头v2/合并writer启用前确认项逐项PASS/BLOCKED，只清单不启用不写正式台账。交付 research/helper/2858_台账定版确认/（report.md、run.py、output.txt）
-2859. 明日首行演练二版：2854命令包+2856移植版验收门串联干跑（临时副本），任一步FAIL即停。交付 research/helper/2859_首行演练二版/（report.md、run.py、output.txt）
-2860. DAILY_2026-12-14夜间十九更与明日交接：汇总打勾/正式过线0/明日第一优先，更新DAILY并留2860_topic三件。交付 research/helper/2860_topic/（report.md、run.py、output.txt）
+2856. 验收器移植版草案：以2824为骨架移植2846三守卫（重复键/日期乱序/turnover≤100百分数），负例全集（2836+2843）+对照6/6复测，草案不替换正式版。交付 research/helper/2856_验收器移植版/（report.md、run.py、output.txt） ✅ 2026-12-14 22:52 移植版草案负例12/12全拦截（2836四类+2843五例+P4扩围三例）、对照6/6、真实0/6，合并csv乱序按每symbol判（全局3191回退为追加块布局），草案不替换正式版，formal_pass=0（2856_验收器移植版）。
+2857. turnover单位守卫方案：provenance单位声明+批次中位量级sanity（2851小数填法静默风险）草案+合成两口径夹具判别，不改六项数值。交付 research/helper/2857_turnover单位守卫/（report.md、run.py、output.txt） ✅ 2026-12-14 22:52 turnover单位守卫草案（provenance turnover_unit必填+批次中位sanity lo=0.16773/hi=16.773，面板中位1.6773推导）合成夹具15/15判别，混合5%漏报/低换手窄批次误报为明示边界，不改六项数值，formal_pass=0（2857_turnover单位守卫）。
+2858. 台账定版确认清单：2853建议路径/表头v2/合并writer启用前确认项逐项PASS/BLOCKED，只清单不启用不写正式台账。交付 research/helper/2858_台账定版确认/（report.md、run.py、output.txt） ✅ 2026-12-14 22:52 台账定版确认15项PASS9/BLOCKED6（C02路径/C04表头v2/C11正式note/C12备份回滚/C13当日验收/C14验收器版本），启用条件不齐备不启用不写正式台账，formal_pass=0（2858_台账定版确认）。
+2859. 明日首行演练二版：2854命令包+2856移植版验收门串联干跑（临时副本），任一步FAIL即停。交付 research/helper/2859_首行演练二版/（report.md、run.py、output.txt） ✅ 2026-12-14 22:52 首行演练二版四情景全过（0/6写双轨26列+重跑拒绝、6/6停、5/6与1/6停人工核），2856草案不替换、定版BLOCKED未清，明日当日验收未核实，formal_pass=0（2859_首行演练二版）。
+2860. DAILY_2026-12-14夜间十九更与明日交接：汇总打勾/正式过线0/明日第一优先，更新DAILY并留2860_topic三件。交付 research/helper/2860_topic/（report.md、run.py、output.txt） ✅ 2026-12-14 22:52 DAILY夜间十九更今日打勾实测811+本批5=816投影正式过线0、fail-closed纸面0/30，明日isST补数+当日验收实跑第一，formal_pass=0（2860_topic）。
+
+### EU节（自续写 2026-12-14 22:52，2856-2860全交正式过线0；单位守卫联调+定版BLOCKED处置+明日值班时序，不扫阈值不换分半不包装）
+2861. 单位守卫联调草案：2857 turnover_unit声明+批次中位sanity并入2856移植版验收门（provenance第七键草案），合成负例（单位缺失/小数误填/声明不符）应FAIL、对照6/6，不改六项数值不替换正式版。交付 research/helper/2861_单位守卫联调/（report.md、run.py、output.txt）
+2862. 台账定版BLOCKED六项处置方案：2858 C02/C04/C11/C12/C13/C14逐项默认建议/确认方/不确认后果/启用顺序，只方案不启用不写正式台账。交付 research/helper/2862_定版BLOCKED处置/（report.md、run.py、output.txt）
+2863. 明日首行值班时序表：2026-12-15开盘前验收→定版确认→writer→尾行核对时间线与每步FAIL分支（停/人工核/不出信号），只时序表不执行。交付 research/helper/2863_首行值班时序/（report.md、run.py、output.txt）
+2864. 2856乱序判据存档核：合并csv全局日期回退3191处布局证据与每symbol乱序0复核、ext_fields全局判据适用边界，防移植版误杀/漏检，只核不改判据。交付 research/helper/2864_乱序判据核/（report.md、run.py、output.txt）
+2865. DAILY_2026-12-14夜间二十更与明日交接：汇总打勾/正式过线0/明日第一优先，更新DAILY并留2865_topic三件。交付 research/helper/2865_topic/（report.md、run.py、output.txt）
