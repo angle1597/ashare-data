@@ -1,0 +1,66 @@
+== 2703 snapshot amount/turnover caliber comparison ==
+snapshot=/home/hatch/workspace/2697_task/snapshot/snapshot_20261214.csv.gz
+panel=/home/hatch/workspace/data-3y/ashare_mainboard_daily_20231212_20261211.csv.gz panel_known_amount_turnover_end=2026-12-08
+funnel snapshot_rows=5222 mainboard_rows=3193
+funnel mainboard_active(volume>0,amount>0,trade>0)=3191 zero_or_missing=2 examples=['sh603213', 'sz002305']
+panel_calib_dates=['2026-11-24', '2026-11-25', '2026-11-26', '2026-11-27', '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-07', '2026-12-08'] rows_per_day=[3192, 3191, 3194, 3193, 3194, 3193, 3192, 3193, 3193, 3193, 3192]
+
+== A snapshot amount vs low/high x volume bounds ==
+snapshot amount_bounds strict_inside=3186/3191 strict_viol=5 tol0.1pct_viol=0
+  strict_viol sh600126 杭钢股份 vwap=6.510000 low=6.51 high=6.51 rel_beyond=1.471e-09
+  strict_viol sh600180 *ST瑞茂 vwap=0.560000 low=0.56 high=0.56 rel_beyond=-1.110e-16
+  strict_viol sh600797 浙大网新 vwap=8.940000 low=8.94 high=8.94 rel_beyond=8.863e-10
+  strict_viol sz000818 航锦科技 vwap=11.350000 low=11.35 high=11.35 rel_beyond=1.194e-09
+  strict_viol sz002432 九安医疗 vwap=60.510000 low=60.51 high=60.51 rel_beyond=-2.210e-10
+snapshot amount/(volume*trade) n=3191 min=0.930905 p1=0.973333 p5=0.989621 median=1.001376 p95=1.014226 p99=1.025903 max=1.059317
+snapshot amount_median_yuan=110205608
+
+== A2 panel known-segment amount bounds calibration ==
+panel 2026-11-24 amount_bounds strict_viol=10/3191 (0.313%) vwap/close n=3191 min=0.853220 p1=0.970490 p5=0.993103 median=1.014596 p95=1.031520 p99=1.045300 max=1.096302
+panel 2026-11-25 amount_bounds strict_viol=3/3189 (0.094%) vwap/close n=3189 min=0.947392 p1=0.976085 p5=0.996399 median=1.021920 p95=1.044517 p99=1.054183 max=1.075407
+panel 2026-11-26 amount_bounds strict_viol=6/3193 (0.188%) vwap/close n=3193 min=0.895931 p1=0.962312 p5=0.987624 median=1.003525 p95=1.014831 p99=1.022546 max=1.087306
+panel 2026-11-27 amount_bounds strict_viol=5/3191 (0.157%) vwap/close n=3191 min=0.925032 p1=0.950929 p5=0.959114 median=0.976912 p95=0.993796 p99=1.004536 max=1.065041
+panel 2026-11-30 amount_bounds strict_viol=14/3193 (0.438%) vwap/close n=3193 min=0.931111 p1=0.958209 p5=0.970954 median=0.989815 p95=1.001778 p99=1.007022 max=1.031663
+panel 2026-12-01 amount_bounds strict_viol=8/3191 (0.251%) vwap/close n=3191 min=0.940126 p1=0.967866 p5=0.989831 median=1.002178 p95=1.019563 p99=1.034969 max=1.060812
+panel 2026-12-02 amount_bounds strict_viol=3/3190 (0.094%) vwap/close n=3190 min=0.913481 p1=0.964453 p5=0.985215 median=0.998561 p95=1.006153 p99=1.013677 max=1.052858
+panel 2026-12-03 amount_bounds strict_viol=6/3190 (0.188%) vwap/close n=3190 min=0.929173 p1=0.968349 p5=0.988491 median=1.000391 p95=1.013086 p99=1.029570 max=1.116678
+panel 2026-12-04 amount_bounds strict_viol=3/3192 (0.094%) vwap/close n=3192 min=0.931105 p1=0.978250 p5=0.993904 median=1.019585 p95=1.044875 p99=1.057587 max=1.093478
+panel 2026-12-07 amount_bounds strict_viol=5/3192 (0.157%) vwap/close n=3192 min=0.930195 p1=0.971158 p5=0.987525 median=1.003907 p95=1.023299 p99=1.033534 max=1.059945
+panel 2026-12-08 amount_bounds strict_viol=3/3191 (0.094%) vwap/close n=3191 min=0.922909 p1=0.957983 p5=0.972550 median=0.988297 p95=1.001535 p99=1.006989 max=1.039584
+panel_daily_vwap_close_median_range=[0.976912,1.021920] panel_daily_strict_viol_rate_range_pct=[0.094,0.438]
+
+== B1 turnoverratio implied float shares vs snapshot nmc (same payload) ==
+implied_float_mktcap/(nmc*1e4) n=3191 min=0.999971 p1=0.999989 p5=0.999995 median=1.000000 p95=1.000005 p99=1.000011 max=1.000050
+abs(calc_turn_from_nmc - turnoverratio)_pp max=4.999e-06 median=2.551e-06
+note: nmc unit inferred as 1e4 yuan (ratio~1 only at that scale); same-payload identity, turnoverratio appears derived from nmc, so this proves unit/definition consistency only, NOT independent equivalence
+nmc_zero=0 nmc_gt_mktcap=0 nmc_eq_mktcap=1320/3193
+
+== B2 turnoverratio implied float shares vs panel known segment ==
+panel_median_window=['2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-07', '2026-12-08']
+snap_implied_shares/panel_median6 absdev>0.1pct: 38/3191 (1.19%)
+snap_implied_shares/panel_median6 absdev>1pct: 16/3191 (0.50%)
+snap_implied_shares/panel_median6 absdev>5pct: 8/3191 (0.25%)
+snap_implied_shares/panel_median6 n=3191 min=0.947735 p1=0.999899 p5=0.999969 median=1.000000 p95=1.000032 p99=1.000254 max=1.272350
+worst_outliers (cause unverified: float-share change vs definition diff):
+  sz000972 *ST中基 ratio=1.272350 absdev=27.23%
+  sz000410 沈阳机床 ratio=1.193160 absdev=19.32%
+  sz000958 电投产融 ratio=1.175283 absdev=17.53%
+  sz002742 冀衡医药 ratio=1.076351 absdev=7.64%
+  sh603330 天洋新材 ratio=1.063831 absdev=6.38%
+  sz000697 炼石航空 ratio=1.057792 absdev=5.78%
+  sz002708 光洋股份 ratio=0.947735 absdev=5.23%
+  sz002282 博深股份 ratio=0.948545 absdev=5.15%
+  sh603382 海阳科技 ratio=1.039232 absdev=3.92%
+  sh601615 明阳智能 ratio=0.969033 absdev=3.10%
+known_float_mktcap form: panel_median6_float_shares*snapshot_trade vs snapshot nmc*1e4 gives the same ratio distribution inverted (nmc implied shares = turnover implied shares, see B1)
+panel_baseline 2026-12-08/prior5_median absdev>0.1pct: 13/3188 (0.41%)
+panel_baseline 2026-12-08/prior5_median absdev>1pct: 2/3188 (0.06%)
+panel_baseline_ratio n=3188 min=0.991366 p1=0.999834 p5=0.999932 median=1.000000 p95=1.000063 p99=1.000159 max=1.122604
+snapshot turnoverratio_pct n=3191 min=0.042520 p1=0.225590 p5=0.420420 median=1.535900 p95=9.235040 p99=20.477170 max=47.809800
+panel 2026-12-08 turnover_pct n=3191 min=0.060600 p1=0.200500 p5=0.376300 median=1.552600 p95=8.820300 p99=19.358101 max=41.772400
+
+== decision: observation layer only ==
+amount_gate tol_viol_rate=0.000pct (<=0.5pct) vwap_close_median_in_panel_range=True -> amount_observation_ok=True
+turnover_gate within0.1pct_share=98.81pct (>=98pct) median_ratio=1.000000 -> turnover_observation_ok=True (flag/exclude absdev>1pct names in observation use)
+equivalence_unverified: no same-day baostock amount/turn overlap (panel stops 2026-12-08, snapshot 2026-12-14); single snapshot day; outlier causes unverified; NOT for formal rules / fail-closed unlock
+formal_pass=0
