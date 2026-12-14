@@ -1,0 +1,41 @@
+INPUT cache_full5_v2.npz bytes=83061558 sha256[:16]=d302e4b91669f91b
+INPUT bs_aligned_v2.npz bytes=28960007 sha256[:16]=9da1f1817e67ccd2
+DATA T=1500 N=3446 2020-09-28..2026-12-08 keys_cache=['C', 'H', 'L', 'O', 'V', 'days', 'syms'] keys_bs=['amt', 'close_bs', 'days', 'isST', 'syms']
+WINDOW 2021-01-04..2026-11-30 signal_days=1430
+BURST n=42 match_3071=True
+CAND_DIST median=4.0 mean=5.89 p90=12.0 p99=59.1 max=108 zero_days=203 total=8425
+CAND_BIN 0-0 days=203
+CAND_BIN 1-5 days=736
+CAND_BIN 6-10 days=301
+CAND_BIN 11-15 days=110
+CAND_BIN 16-18 days=30
+CAND_BIN 19-20 days=8
+CAND_BIN 21-25 days=10
+CAND_BIN 26-40 days=15
+CAND_BIN 41-200 days=17
+NEAR_THRESHOLD_18_23 n=21 2022-06-02:20 2022-06-06:18 2022-10-20:21 2022-11-07:19 2023-02-17:19 2023-11-13:18 2023-11-14:18 2023-11-15:22 2024-07-08:23 2024-07-09:21 2024-07-11:19 2024-08-06:22 2024-08-08:18 2024-08-15:23 2025-02-10:22 2025-02-13:19 2025-02-18:20 2025-03-03:18 2025-03-04:19 2025-05-12:18 2026-08-17:20
+ELIG_DIST median=2856 min=0 max=2985
+TRUNC 2022-10-20 cand_full=21 cand_trunc=21 mask_identical=True elig_identical=True burst=True
+TRUNC 2024-03-14 cand_full=108 cand_trunc=108 mask_identical=True elig_identical=True burst=True
+TRUNC 2024-04-12 cand_full=30 cand_trunc=30 mask_identical=True elig_identical=True burst=True
+TRUNC 2024-08-15 cand_full=23 cand_trunc=23 mask_identical=True elig_identical=True burst=True
+TRUNC 2025-02-17 cand_full=25 cand_trunc=25 mask_identical=True elig_identical=True burst=True
+TRUNC 2026-08-19 cand_full=28 cand_trunc=28 mask_identical=True elig_identical=True burst=True
+TRUNC 2021-06-30 cand_full=7 cand_trunc=7 mask_identical=True elig_identical=True burst=False
+TRUNC 2023-06-30 cand_full=2 cand_trunc=2 mask_identical=True elig_identical=True burst=False
+TRUNC 2025-06-30 cand_full=5 cand_trunc=5 mask_identical=True elig_identical=True burst=False
+TRUNC 2026-11-27 cand_full=2 cand_trunc=2 mask_identical=True elig_identical=True burst=False
+PERTURB_FUTURE 2024-03-14 mask_elig_identical=True cand=108
+PERTURB_FUTURE 2025-06-30 mask_elig_identical=True cand=5
+ISST values={0.0: 4966103, 1.0: 202897} nan_cells=0/5169000
+ISST nonnull_per_day min=3446 median=3446 max=3446 first=2020-09-28:3446 last=2026-12-08:3446
+ISST last5 2026-12-02:3446 2026-12-03:3446 2026-12-04:3446 2026-12-07:3446 2026-12-08:3446
+ISST nan_lt_0.5=False (缺失在 elig 中自动不合格, fail-closed)
+ISST_PRELISTING cells=305759 finite=305759 isST1=2402 (上市前亦全填充 => 矩阵为事后对齐重构, 逐日发布时间未核实)
+ISST_FLIPS cells=874 days_with_flips=385/1499 max_per_day=35 (若发布时间晚于信号时点, 受影响的仅为翻转日邻域, 量级如左)
+ISST_BINDING extra_elig_if_dropped median=56 max=143 (>0 说明 isST 过滤在样本内确实剔除股票, 不是空转)
+ENTRY_RECHECK cand_total=8425 pass_T1_recheck=8225 (0.9763) fail_elig_T1=13 fail_traded_T1=1 fail_luS_T1=187 (三者可重叠; 全部用 T+1 收盘定版量)
+ENTRY_RECHECK_BURST cand_on_burst=2035 would_pass=1965 (爆发日整批不进槽, 与复核结果无关, 判定在 T 收盘后已知)
+EXIT seed0 trades=913 defer0=906 defer1=6 defer2plus=1 defer_max=9 forced_window_end=0 same_day_sell_then_buy_days=469
+NOTE 顺延判定 traded/dnS 用到期日收盘定版量, 卖价取该日收盘 (粗复权); 窗口末 t==e 强制卖出为账本终值口径, 非可执行价
+formal_pass=0
