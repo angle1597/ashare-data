@@ -1,0 +1,42 @@
+4027 isST补数验收实跑 (paper only, 不下单)
+DATA total_rows=2316429 window_rows=22344 window_days=['2026-12-04', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-14'] src=ashare_mainboard_daily_20231212_20261211.csv.gz
+DUP window_date_symbol_dup=0
+DAILY date=2026-12-08 rows=3192 isST_nonnull=3192 isST_rate=1.0000 isST1=140 amount_nonnull=3191 turnover_nonnull=3191 sources=['local_v2_cache']
+DAILY date=2026-12-09 rows=3192 isST_nonnull=0 isST_rate=0.0000 isST1=0 amount_nonnull=0 turnover_nonnull=0 sources=['sina_kline']
+DAILY date=2026-12-10 rows=3192 isST_nonnull=0 isST_rate=0.0000 isST1=0 amount_nonnull=0 turnover_nonnull=0 sources=['sina_kline']
+DAILY date=2026-12-11 rows=3191 isST_nonnull=0 isST_rate=0.0000 isST1=0 amount_nonnull=0 turnover_nonnull=0 sources=['sina_kline']
+DAILY date=2026-12-14 rows=3191 isST_nonnull=0 isST_rate=0.0000 isST1=0 amount_nonnull=0 turnover_nonnull=0 sources=['sina_kline']
+DAILY date=2026-12-12 weekday=Sat rows=0 note=weekend
+DAILY date=2026-12-13 weekday=Sun rows=0 note=weekend
+DAILY date=2026-12-15 weekday=Tue rows=0 note=no_rows_yet_preopen_unverified
+GAP file=gap_sina.csv rows=9575 cols=['date', 'symbol', 'open', 'high', 'low', 'close', 'volume_shares', 'prev_close'] dates=['2026-12-09', '2026-12-10', '2026-12-11'] has_isST_col=False
+GAP file=gap_20261214.csv rows=3191 cols=['date', 'symbol', 'open', 'high', 'low', 'close', 'volume_shares', 'prev_close'] dates=['2026-12-14'] has_isST_col=False
+SUPPLEMENT dir=/home/hatch/workspace/data-3y/supplement exists=False files=[]
+NPZ bs_aligned_v2 exists=True keys_shapes={'isST': [1500, 3446], 'amt': [1500, 3446], 'close_bs': [1500, 3446], 'days': [1500], 'syms': [3446]} days=2020-09-28..2026-12-08 T=1500 isST_shape=[1500, 3446] isST_lastrow_finite=3446 isST_lastrow_true=140
+NPZ cache_full5_v2 exists=True keys_shapes={'O': [1500, 3446], 'C': [1500, 3446], 'H': [1500, 3446], 'L': [1500, 3446], 'V': [1500, 3446], 'days': [1500], 'syms': [3446]} days=2020-09-28..2026-12-08 T=1500
+LIB baostock installed=False
+LIB akshare installed=False
+LIB pyarrow installed=False
+LIB fastparquet installed=False
+ANCHOR date=2026-12-08 rows=3192 isST_values=[0.0, 1.0] isST0=3052 isST1=140
+SAMPLE anchor_isST1_first5=['sh600053', 'sh600079', 'sh600080', 'sh600082', 'sh600084'] anchor_isST0_first5=['sh600000', 'sh600004', 'sh600006', 'sh600007', 'sh600008']
+WINDOW_ISST_VALUES values=[] nonnull_total=0
+PROBE_ROW sh600053 name=*ST九鼎 name_has_ST=1 anchor_isST=1 match=1
+PROBE_ROW sh600079 name=ST人福 name_has_ST=1 anchor_isST=1 match=1
+PROBE_ROW sh600080 name=ST金花 name_has_ST=1 anchor_isST=1 match=1
+PROBE_ROW sh600082 name=ST海泰 name_has_ST=1 anchor_isST=1 match=1
+PROBE_ROW sh600084 name=*ST尼雅 name_has_ST=1 anchor_isST=1 match=1
+PROBE_ROW sh600000 name=浦发银行 name_has_ST=0 anchor_isST=0 match=1
+PROBE_ROW sh600004 name=白云机场 name_has_ST=0 anchor_isST=0 match=1
+PROBE_ROW sh600006 name=东风股份 name_has_ST=0 anchor_isST=0 match=1
+PROBE_ROW sh600007 name=中国国贸 name_has_ST=0 anchor_isST=0 match=1
+PROBE_ROW sh600008 name=首创环保 name_has_ST=0 anchor_isST=0 match=1
+PROBE source=sina_hq_name_snapshot status=200 requested=10 parsed=10 match_anchor=10 mismatch=0 scope=snapshot_on_probe_day_only_not_PIT_2026-12-09..14
+ACCEPT date=2026-12-09 isST_nonnull=0/3192 pass=0
+ACCEPT date=2026-12-10 isST_nonnull=0/3192 pass=0
+ACCEPT date=2026-12-11 isST_nonnull=0/3191 pass=0
+ACCEPT date=2026-12-14 isST_nonnull=0/3191 pass=0
+VERDICT isST_filled=0 rerun_4021_first_row=0 fail_closed_maintained=1 formal_candidates=0 nav=1.000000 paper_legs=0/30 formal_pass=0
+NOTE 未补齐不造数: 名称快照/沿用12-08值均非PIT历史isST, 不回填; 4021首行维持isST缺失fail-closed(正式0/影子2不进槽); 不下单
+SUMMARY window=2026-12-09..15 trading_days_checked=4 isST_nonnull_window=0/12766 anchor=2026-12-08 anchor_isST1=140 filled=0 formal_pass=0
+formal_pass=0
