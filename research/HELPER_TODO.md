@@ -3864,8 +3864,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 2935. DAILY_2026-12-15七更与当日交接：汇总2931-2934打勾/正式过线0/当日第一优先，更新DAILY_2026-12-15并留2935_topic三件。交付 research/helper/2935_topic/（report.md、run.py、output.txt） ✅ 2026-12-15 01:00 DAILY_2026-12-15七更今日打勾35正式过线0纸面0/30，当日isST补数+验收实跑第一，formal_pass=0（2935_topic）。
 
 ### FF节（自续写 2026-12-15 01:00，2931-2935全交正式过线0；TO三源桌面+纸面P0未核实处置+值班演练，不扫阈值不换分半不包装）
-2936. TO三源桌面核对执行稿：2921清单按梯队对S3逐门填桌面核对表（证据缺失标未核实），只桌面不抓取不启动纸面。交付 research/helper/2936_TO三源桌面核/（report.md含P2固定表、run.py、output.txt）
-2937. 纸面P0干跑未核实处置：2932的3项未核实（B1/V1/V2）逐项处置清单与补跑前置，只清单不改历史行不宣称通过。交付 research/helper/2937_纸面P0未核实处置/（report.md含P2固定表、run.py、output.txt）
-2938. 门关归档模板值班接入：2933模板与哈希规则接入2928值班动作的归档步骤与FAIL分支，只清单不回测。交付 research/helper/2938_门关归档接入/（report.md含P2固定表、run.py、output.txt）
-2939. MID值班桌面演练：2934值班清单做合成场景桌面演练（标注合成、违反即停触发判定），只演练不救活。交付 research/helper/2939_MID值班演练/（report.md含P2固定表、run.py、output.txt）
-2940. DAILY_2026-12-15八更与当日交接：汇总2936-2939打勾/正式过线0/当日第一优先，更新DAILY_2026-12-15并留2940_topic三件。交付 research/helper/2940_topic/（report.md、run.py、output.txt）
+2936. TO三源桌面核对执行稿：2921清单按梯队对S3逐门填桌面核对表（证据缺失标未核实），只桌面不抓取不启动纸面。交付 research/helper/2936_TO三源桌面核/（report.md含P2固定表、run.py、output.txt） ✅ 2026-12-15 01:02 TO三源S3六门桌面核对unverified 6/6（pass 0/证据缺失6），fail-closed不得进影子、MID纸面维持BLOCKED，formal_pass=0（2936_TO三源桌面核）。
+2937. 纸面P0干跑未核实处置：2932的3项未核实（B1/V1/V2）逐项处置清单与补跑前置，只清单不改历史行不宣称通过。交付 research/helper/2937_纸面P0未核实处置/（report.md含P2固定表、run.py、output.txt） ✅ 2026-12-15 01:02 纸面P0干跑3项未核实逐项处置与补跑前置列明，仍未核实不宣称通过，只清单不改历史行，formal_pass=0（2937_纸面P0未核实处置）。
+2938. 门关归档模板值班接入：2933模板与哈希规则接入2928值班动作的归档步骤与FAIL分支，只清单不回测。交付 research/helper/2938_门关归档接入/（report.md含P2固定表、run.py、output.txt） ✅ 2026-12-15 01:02 门关归档12字段模板与哈希接入2928值班归档8步与4项FAIL分支，空模板判未判定，只清单不回测，formal_pass=0（2938_门关归档接入）。
+2939. MID值班桌面演练：2934值班清单做合成场景桌面演练（标注合成、违反即停触发判定），只演练不救活。交付 research/helper/2939_MID值班演练/（report.md含P2固定表、run.py、output.txt） ✅ 2026-12-15 01:02 MID值班合成演练12场景6违反全触发即停、6合规全不触发，只演练不救活复活BLOCKED，formal_pass=0（2939_MID值班演练）。
+2940. DAILY_2026-12-15八更与当日交接：汇总2936-2939打勾/正式过线0/当日第一优先，更新DAILY_2026-12-15并留2940_topic三件。交付 research/helper/2940_topic/（report.md、run.py、output.txt） ✅ 2026-12-15 01:02 DAILY_2026-12-15八更今日打勾40正式过线0纸面0/30，当日isST补数+验收实跑第一，formal_pass=0（2940_topic）。
+
+### FG节（自续写 2026-12-15 01:02，2936-2940全交正式过线0；TO四源桌面+纸面P0补跑准备+归档演练，不扫阈值不换分半不包装）
+2941. TO四源桌面核对执行稿：2921清单按梯队对S4逐门填桌面核对表（证据缺失标未核实），只桌面不抓取不启动纸面。交付 research/helper/2941_TO四源桌面核/（report.md含P2固定表、run.py、output.txt）
+2942. 纸面P0补跑命令包准备：2937补跑前置转DRYRUN补跑命令包与断言清单，只准备不改历史行不宣称通过。交付 research/helper/2942_纸面P0补跑准备/（report.md含P2固定表、run.py、output.txt）
+2943. 门关归档接入桌面演练：2938接入步骤做合成归档演练（空模板未判定/合成填满待判定/FAIL分支触发），只演练不回测。交付 research/helper/2943_门关归档演练/（report.md含P2固定表、run.py、output.txt）
+2944. MID演练结果入台账：2939演练结论入MID观察台账字段（演练日期/场景数/触发判定），只台账不救活。交付 research/helper/2944_MID演练台账/（report.md含P2固定表、run.py、output.txt）
+2945. DAILY_2026-12-15九更与当日交接：汇总2941-2944打勾/正式过线0/当日第一优先，更新DAILY_2026-12-15并留2945_topic三件。交付 research/helper/2945_topic/（report.md、run.py、output.txt）
