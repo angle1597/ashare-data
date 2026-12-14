@@ -1,0 +1,382 @@
+{
+  "task": "2496 袖内往返成本构成估算(佣金/印花税/过户费公开费率+滑点情景 vs 2489跨点0.40-0.61pp)",
+  "rates_pct": {
+    "stamp_sell_post20230828": 0.05,
+    "stamp_sell_pre": 0.1,
+    "commission_side_lo": 0.025,
+    "commission_side_hi": 0.05,
+    "transfer_side": 0.001,
+    "slip_scenarios": [
+      0.0,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "slip_main_definition": "往返合计(买+卖两腿合计); 副读为单边解释(往返=2x)",
+    "base2489": 0.5,
+    "cross2489_total": [
+      0.9,
+      1.11
+    ],
+    "cross2489_delta_pp": [
+      0.4,
+      0.61
+    ]
+  },
+  "source_type": "印花税政策公开口径/佣金券商公开区间常识口径/过户费公开常识口径/滑点情景假设",
+  "unverified": "费率原文未逐条核; 具体账户佣金与最低佣金未核实; 实际成交滑点/冲击未核实; 经手费/证管费是否含在佣金内未核实(未重复计)",
+  "anchor2489": {
+    "base_pct": 0.5,
+    "delta040": {
+      "total_pct": 0.9,
+      "odd_ratio_vs_eqw": 1.157,
+      "even_ratio_vs_eqw": 1.1512,
+      "both_above_eqw": true
+    },
+    "delta061": {
+      "total_pct": 1.11,
+      "odd_ratio_vs_eqw": 0.9841,
+      "even_ratio_vs_eqw": 1.0008,
+      "both_above_eqw": false
+    },
+    "odd_bracket_pp": "(0.40,0.61]",
+    "even_bracket_pp": "(0.61,0.80]"
+  },
+  "explicit": {
+    "comm_lo_wan2.5_post20230828": {
+      "commission_roundtrip_pct": 0.05,
+      "stamp_sell_pct": 0.05,
+      "transfer_roundtrip_pct": 0.002,
+      "explicit_total_pct": 0.10200000000000001,
+      "delta_vs_base_pp": -0.398,
+      "headroom_to_cross_lo_pp": 0.798,
+      "headroom_to_cross_hi_pp": 1.008,
+      "multiple_of_explicit_in_base": 4.901960784313725
+    },
+    "comm_lo_wan2.5_pre20230828": {
+      "commission_roundtrip_pct": 0.05,
+      "stamp_sell_pct": 0.1,
+      "transfer_roundtrip_pct": 0.002,
+      "explicit_total_pct": 0.15200000000000002,
+      "delta_vs_base_pp": -0.348,
+      "headroom_to_cross_lo_pp": 0.748,
+      "headroom_to_cross_hi_pp": 0.9580000000000001,
+      "multiple_of_explicit_in_base": 3.2894736842105257
+    },
+    "comm_hi_wan5_post20230828": {
+      "commission_roundtrip_pct": 0.1,
+      "stamp_sell_pct": 0.05,
+      "transfer_roundtrip_pct": 0.002,
+      "explicit_total_pct": 0.15200000000000002,
+      "delta_vs_base_pp": -0.348,
+      "headroom_to_cross_lo_pp": 0.748,
+      "headroom_to_cross_hi_pp": 0.9580000000000001,
+      "multiple_of_explicit_in_base": 3.2894736842105257
+    },
+    "comm_hi_wan5_pre20230828": {
+      "commission_roundtrip_pct": 0.1,
+      "stamp_sell_pct": 0.1,
+      "transfer_roundtrip_pct": 0.002,
+      "explicit_total_pct": 0.202,
+      "delta_vs_base_pp": -0.298,
+      "headroom_to_cross_lo_pp": 0.698,
+      "headroom_to_cross_hi_pp": 0.9080000000000001,
+      "multiple_of_explicit_in_base": 2.4752475247524752
+    }
+  },
+  "scenarios": [
+    {
+      "commission": "comm_lo_wan2.5",
+      "explicit_pct": 0.10200000000000001,
+      "slip_roundtrip_pct": 0.0,
+      "total_pct": 0.10200000000000001,
+      "delta_vs_base_pp": -0.398,
+      "headroom_to_cross_lo_pp": 0.798,
+      "headroom_to_cross_hi_pp": 1.008,
+      "reaches_cross_lo": false
+    },
+    {
+      "commission": "comm_lo_wan2.5",
+      "explicit_pct": 0.10200000000000001,
+      "slip_roundtrip_pct": 0.05,
+      "total_pct": 0.15200000000000002,
+      "delta_vs_base_pp": -0.348,
+      "headroom_to_cross_lo_pp": 0.748,
+      "headroom_to_cross_hi_pp": 0.9580000000000001,
+      "reaches_cross_lo": false
+    },
+    {
+      "commission": "comm_lo_wan2.5",
+      "explicit_pct": 0.10200000000000001,
+      "slip_roundtrip_pct": 0.1,
+      "total_pct": 0.202,
+      "delta_vs_base_pp": -0.298,
+      "headroom_to_cross_lo_pp": 0.698,
+      "headroom_to_cross_hi_pp": 0.9080000000000001,
+      "reaches_cross_lo": false
+    },
+    {
+      "commission": "comm_lo_wan2.5",
+      "explicit_pct": 0.10200000000000001,
+      "slip_roundtrip_pct": 0.2,
+      "total_pct": 0.30200000000000005,
+      "delta_vs_base_pp": -0.19799999999999995,
+      "headroom_to_cross_lo_pp": 0.598,
+      "headroom_to_cross_hi_pp": 0.808,
+      "reaches_cross_lo": false
+    },
+    {
+      "commission": "comm_hi_wan5",
+      "explicit_pct": 0.15200000000000002,
+      "slip_roundtrip_pct": 0.0,
+      "total_pct": 0.15200000000000002,
+      "delta_vs_base_pp": -0.348,
+      "headroom_to_cross_lo_pp": 0.748,
+      "headroom_to_cross_hi_pp": 0.9580000000000001,
+      "reaches_cross_lo": false
+    },
+    {
+      "commission": "comm_hi_wan5",
+      "explicit_pct": 0.15200000000000002,
+      "slip_roundtrip_pct": 0.05,
+      "total_pct": 0.202,
+      "delta_vs_base_pp": -0.298,
+      "headroom_to_cross_lo_pp": 0.698,
+      "headroom_to_cross_hi_pp": 0.9080000000000001,
+      "reaches_cross_lo": false
+    },
+    {
+      "commission": "comm_hi_wan5",
+      "explicit_pct": 0.15200000000000002,
+      "slip_roundtrip_pct": 0.1,
+      "total_pct": 0.252,
+      "delta_vs_base_pp": -0.248,
+      "headroom_to_cross_lo_pp": 0.648,
+      "headroom_to_cross_hi_pp": 0.8580000000000001,
+      "reaches_cross_lo": false
+    },
+    {
+      "commission": "comm_hi_wan5",
+      "explicit_pct": 0.15200000000000002,
+      "slip_roundtrip_pct": 0.2,
+      "total_pct": 0.35200000000000004,
+      "delta_vs_base_pp": -0.14799999999999996,
+      "headroom_to_cross_lo_pp": 0.548,
+      "headroom_to_cross_hi_pp": 0.758,
+      "reaches_cross_lo": false
+    }
+  ],
+  "scenarios_perside_slip": [
+    {
+      "commission": "comm_lo_wan2.5",
+      "period": "post20230828",
+      "explicit_pct": 0.10200000000000001,
+      "slip_per_side_pct": 0.0,
+      "slip_roundtrip_pct": 0.0,
+      "total_pct": 0.10200000000000001,
+      "delta_vs_base_pp": -0.398,
+      "headroom_to_cross_lo_pp": 0.798,
+      "reaches_cross_lo": false
+    },
+    {
+      "commission": "comm_lo_wan2.5",
+      "period": "post20230828",
+      "explicit_pct": 0.10200000000000001,
+      "slip_per_side_pct": 0.05,
+      "slip_roundtrip_pct": 0.1,
+      "total_pct": 0.202,
+      "delta_vs_base_pp": -0.298,
+      "headroom_to_cross_lo_pp": 0.698,
+      "reaches_cross_lo": false
+    },
+    {
+      "commission": "comm_lo_wan2.5",
+      "period": "post20230828",
+      "explicit_pct": 0.10200000000000001,
+      "slip_per_side_pct": 0.1,
+      "slip_roundtrip_pct": 0.2,
+      "total_pct": 0.30200000000000005,
+      "delta_vs_base_pp": -0.19799999999999995,
+      "headroom_to_cross_lo_pp": 0.598,
+      "reaches_cross_lo": false
+    },
+    {
+      "commission": "comm_lo_wan2.5",
+      "period": "post20230828",
+      "explicit_pct": 0.10200000000000001,
+      "slip_per_side_pct": 0.2,
+      "slip_roundtrip_pct": 0.4,
+      "total_pct": 0.502,
+      "delta_vs_base_pp": 0.0020000000000000018,
+      "headroom_to_cross_lo_pp": 0.398,
+      "reaches_cross_lo": false
+    },
+    {
+      "commission": "comm_lo_wan2.5",
+      "period": "pre20230828",
+      "explicit_pct": 0.15200000000000002,
+      "slip_per_side_pct": 0.0,
+      "slip_roundtrip_pct": 0.0,
+      "total_pct": 0.15200000000000002,
+      "delta_vs_base_pp": -0.348,
+      "headroom_to_cross_lo_pp": 0.748,
+      "reaches_cross_lo": false
+    },
+    {
+      "commission": "comm_lo_wan2.5",
+      "period": "pre20230828",
+      "explicit_pct": 0.15200000000000002,
+      "slip_per_side_pct": 0.05,
+      "slip_roundtrip_pct": 0.1,
+      "total_pct": 0.252,
+      "delta_vs_base_pp": -0.248,
+      "headroom_to_cross_lo_pp": 0.648,
+      "reaches_cross_lo": false
+    },
+    {
+      "commission": "comm_lo_wan2.5",
+      "period": "pre20230828",
+      "explicit_pct": 0.15200000000000002,
+      "slip_per_side_pct": 0.1,
+      "slip_roundtrip_pct": 0.2,
+      "total_pct": 0.35200000000000004,
+      "delta_vs_base_pp": -0.14799999999999996,
+      "headroom_to_cross_lo_pp": 0.548,
+      "reaches_cross_lo": false
+    },
+    {
+      "commission": "comm_lo_wan2.5",
+      "period": "pre20230828",
+      "explicit_pct": 0.15200000000000002,
+      "slip_per_side_pct": 0.2,
+      "slip_roundtrip_pct": 0.4,
+      "total_pct": 0.552,
+      "delta_vs_base_pp": 0.052000000000000046,
+      "headroom_to_cross_lo_pp": 0.348,
+      "reaches_cross_lo": false
+    },
+    {
+      "commission": "comm_hi_wan5",
+      "period": "post20230828",
+      "explicit_pct": 0.15200000000000002,
+      "slip_per_side_pct": 0.0,
+      "slip_roundtrip_pct": 0.0,
+      "total_pct": 0.15200000000000002,
+      "delta_vs_base_pp": -0.348,
+      "headroom_to_cross_lo_pp": 0.748,
+      "reaches_cross_lo": false
+    },
+    {
+      "commission": "comm_hi_wan5",
+      "period": "post20230828",
+      "explicit_pct": 0.15200000000000002,
+      "slip_per_side_pct": 0.05,
+      "slip_roundtrip_pct": 0.1,
+      "total_pct": 0.252,
+      "delta_vs_base_pp": -0.248,
+      "headroom_to_cross_lo_pp": 0.648,
+      "reaches_cross_lo": false
+    },
+    {
+      "commission": "comm_hi_wan5",
+      "period": "post20230828",
+      "explicit_pct": 0.15200000000000002,
+      "slip_per_side_pct": 0.1,
+      "slip_roundtrip_pct": 0.2,
+      "total_pct": 0.35200000000000004,
+      "delta_vs_base_pp": -0.14799999999999996,
+      "headroom_to_cross_lo_pp": 0.548,
+      "reaches_cross_lo": false
+    },
+    {
+      "commission": "comm_hi_wan5",
+      "period": "post20230828",
+      "explicit_pct": 0.15200000000000002,
+      "slip_per_side_pct": 0.2,
+      "slip_roundtrip_pct": 0.4,
+      "total_pct": 0.552,
+      "delta_vs_base_pp": 0.052000000000000046,
+      "headroom_to_cross_lo_pp": 0.348,
+      "reaches_cross_lo": false
+    },
+    {
+      "commission": "comm_hi_wan5",
+      "period": "pre20230828",
+      "explicit_pct": 0.202,
+      "slip_per_side_pct": 0.0,
+      "slip_roundtrip_pct": 0.0,
+      "total_pct": 0.202,
+      "delta_vs_base_pp": -0.298,
+      "headroom_to_cross_lo_pp": 0.698,
+      "reaches_cross_lo": false
+    },
+    {
+      "commission": "comm_hi_wan5",
+      "period": "pre20230828",
+      "explicit_pct": 0.202,
+      "slip_per_side_pct": 0.05,
+      "slip_roundtrip_pct": 0.1,
+      "total_pct": 0.30200000000000005,
+      "delta_vs_base_pp": -0.19799999999999995,
+      "headroom_to_cross_lo_pp": 0.598,
+      "reaches_cross_lo": false
+    },
+    {
+      "commission": "comm_hi_wan5",
+      "period": "pre20230828",
+      "explicit_pct": 0.202,
+      "slip_per_side_pct": 0.1,
+      "slip_roundtrip_pct": 0.2,
+      "total_pct": 0.402,
+      "delta_vs_base_pp": -0.09799999999999998,
+      "headroom_to_cross_lo_pp": 0.498,
+      "reaches_cross_lo": false
+    },
+    {
+      "commission": "comm_hi_wan5",
+      "period": "pre20230828",
+      "explicit_pct": 0.202,
+      "slip_per_side_pct": 0.2,
+      "slip_roundtrip_pct": 0.4,
+      "total_pct": 0.6020000000000001,
+      "delta_vs_base_pp": 0.10200000000000009,
+      "headroom_to_cross_lo_pp": 0.29799999999999993,
+      "reaches_cross_lo": false
+    }
+  ],
+  "breakeven_slip": {
+    "comm_lo_wan2.5_post20230828": {
+      "explicit_pct": 0.10200000000000001,
+      "slip_rt_to_base_pct": 0.398,
+      "slip_rt_to_cross_lo_pct": 0.798,
+      "slip_rt_to_cross_hi_pct": 1.008,
+      "slip_perside_to_cross_lo_pct": 0.399,
+      "slip_perside_to_cross_hi_pct": 0.504
+    },
+    "comm_lo_wan2.5_pre20230828": {
+      "explicit_pct": 0.15200000000000002,
+      "slip_rt_to_base_pct": 0.348,
+      "slip_rt_to_cross_lo_pct": 0.748,
+      "slip_rt_to_cross_hi_pct": 0.9580000000000001,
+      "slip_perside_to_cross_lo_pct": 0.374,
+      "slip_perside_to_cross_hi_pct": 0.47900000000000004
+    },
+    "comm_hi_wan5_post20230828": {
+      "explicit_pct": 0.15200000000000002,
+      "slip_rt_to_base_pct": 0.348,
+      "slip_rt_to_cross_lo_pct": 0.748,
+      "slip_rt_to_cross_hi_pct": 0.9580000000000001,
+      "slip_perside_to_cross_lo_pct": 0.374,
+      "slip_perside_to_cross_hi_pct": 0.47900000000000004
+    },
+    "comm_hi_wan5_pre20230828": {
+      "explicit_pct": 0.202,
+      "slip_rt_to_base_pct": 0.298,
+      "slip_rt_to_cross_lo_pct": 0.698,
+      "slip_rt_to_cross_hi_pct": 0.9080000000000001,
+      "slip_perside_to_cross_lo_pct": 0.349,
+      "slip_perside_to_cross_hi_pct": 0.45400000000000007
+    }
+  },
+  "rolling_oos": "未核实（本项未做滚动样本外）"
+}
