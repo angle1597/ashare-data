@@ -1,0 +1,59 @@
+INPUT /home/hatch/workspace/18w-work/data/cache_full5_v2.npz sha256=d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605 bytes=83061558
+INPUT /home/hatch/workspace/18w-work/bs_aligned_v2.npz sha256=9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf bytes=28960007
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446 main_odd=1761 main_even=1685 nav=2021-01-04..2026-11-30 ndays=1431
+PARAMS_DET_COLD Hd=10d K=8 price_RAW>=3 amt_pct<=0.2 r20_pct>0.6 off60_pct<=0.2 amt_raw=20d均 gate=MA20above nhist>=120; 随机只换选票为同池均匀抽样
+RANDOM nrep=1000/半 seeds odd=25460000+rep even=25462000+rep 同池同槽同Hd同成本三档同路径; split=code_last_digit_only
+NOTE 分位高不等于过线(选择偏差/周t); 正式过线=0; 执行口径/真实滑点/滚动样本外未核实
+EQW odd terminal=1.3569 mdd=-0.3073
+EQW even terminal=1.3691 mdd=-0.3088
+GATE gate_open_days=817/1430 nweeks=303 nrep=1000
+FUNNEL COLD odd univ_main=1761 elig_stockdays=1999421 cand_stockdays=4368 gate_open_days=817/1430 tradable_stockdays=2940 entry_days_with_pool=665 pool_size_mean=4.42 pool_size_med=3 pool_size_max=68
+FUNNEL W4 odd signals=124 signal_entry_days=106 band=[0.96,0.97] rp60<=0.5 price>=3
+BASELINE odd cost=0.0025 merge_med=2.5947 p10=2.3820 p90=2.8091 mdd_seed_med=-0.1385 mdd_worst=-0.1654 seg21-23=1.6957 seg24-26=1.5125 yrs=2021:1.1588,2022:1.2308,2023:1.2266,2024:1.1049,2025:1.2639,2026:1.0982 det_cold=2.2212 w4_med=2.6602 eqw=1.3569 cold_trades=512 cold_entries=512 w4_trades_med=97 wk_n=303 wk_t_vs0_medcurve=2.729 wk_t_diff_vs_eqw=1.212
+BASELINE odd cost=0.005 merge_med=2.1381 p10=1.9627 p90=2.3154 mdd_seed_med=-0.1464 mdd_worst=-0.1719 seg21-23=1.5536 seg24-26=1.3604 yrs=2021:1.1315,2022:1.1783,2023:1.2027,2024:1.0711,2025:1.2216,2026:1.0542 det_cold=1.8854 w4_med=2.1283 eqw=1.3569 cold_trades=512 cold_entries=512 w4_trades_med=97 wk_n=303 wk_t_vs0_medcurve=2.222 wk_t_diff_vs_eqw=0.816
+BASELINE odd cost=0.01 merge_med=1.4534 p10=1.3338 p90=1.5746 mdd_seed_med=-0.1660 mdd_worst=-0.2003 seg21-23=1.3042 seg24-26=1.1018 yrs=2021:1.0788,2022:1.0798,2023:1.1563,2024:1.0070,2025:1.1415,2026:0.9716 det_cold=1.3622 w4_med=1.3602 eqw=1.3569 cold_trades=512 cold_entries=512 w4_trades_med=97 wk_n=303 wk_t_vs0_medcurve=1.192 wk_t_diff_vs_eqw=0.023
+REPRO_ASSERT odd merge_med05=2.1381 expect=2.1381 det05=1.8854 expect=1.8854 eqw=1.3569 OK -> run random nrep=1000
+TIMING odd first20=0.5s est_total_1000=23s
+RANDOM_DONE odd nrep=1000 elapsed=34.9s trades_med=513 entries_med=513 contested_days_med=82 draw_days_med=322 det_trades=512 det_entries=512
+RAND_COLD odd cost=0.0025 det=2.2212 rand_mean=2.3044 sd=0.3703 min=1.6076 p5=1.8504 p10=1.9224 p25=2.0446 median=2.2321 p75=2.4772 p90=2.7657 p95=2.9790 p99=3.4276 max=5.6915 frac_gt1=1.0000 frac_gt_eqw=1.0000 det_pctile=48.30 se_pp=1.58 n_ge=517/1000 p_ge=0.5175
+RAND_COLD odd cost=0.005 det=1.8854 rand_mean=1.9508 sd=0.3061 min=1.3615 p5=1.5747 p10=1.6354 p25=1.7332 median=1.8933 p75=2.0940 p90=2.3302 p95=2.5103 p99=2.8648 max=4.6983 frac_gt1=1.0000 frac_gt_eqw=1.0000 det_pctile=48.50 se_pp=1.58 n_ge=515/1000 p_ge=0.5155
+RAND_COLD odd cost=0.01 det=1.3622 rand_mean=1.4014 sd=0.2100 min=0.9785 p5=1.1369 p10=1.1844 p25=1.2530 median=1.3669 p75=1.5030 p90=1.6675 p95=1.7942 p99=2.0105 max=3.2047 frac_gt1=0.9990 frac_gt_eqw=0.5230 det_pctile=48.80 se_pp=1.58 n_ge=512/1000 p_ge=0.5125
+RAND_SEG odd seg=2021-23 det_mult=1.2501 rand_median=1.2329 p10=1.1725 p90=1.2991 det_pctile=63.40 se_pp=1.52 n_ge=366/1000
+RAND_SEG odd seg=2024-26 det_mult=1.5083 rand_median=1.5342 p10=1.3337 p90=1.8775 det_pctile=45.00 se_pp=1.57 n_ge=550/1000
+RAND_YEAR odd year=2021 det_mult=1.0185 rand_median=1.0254 det_pctile=0.00 n_ge=1000/1000
+RAND_YEAR odd year=2022 det_mult=1.1398 rand_median=1.1630 det_pctile=26.70 n_ge=733/1000
+RAND_YEAR odd year=2023 det_mult=1.0769 rand_median=1.0371 det_pctile=93.50 n_ge=65/1000
+RAND_YEAR odd year=2024 det_mult=1.0909 rand_median=1.0920 det_pctile=49.40 n_ge=506/1000
+RAND_YEAR odd year=2025 det_mult=1.4106 rand_median=1.4219 det_pctile=45.40 n_ge=546/1000
+RAND_YEAR odd year=2026 det_mult=0.9801 rand_median=0.9726 det_pctile=57.50 n_ge=425/1000
+RAND_MDD odd det_mdd=-0.2140 rand_mdd_median=-0.2318 rand_mdd_p10=-0.2769 rand_mdd_p90=-0.1754
+WK_T odd n=303 det_cold_t_vs0=1.669 det_diff_vs_eqw_t=0.652 det_diff_vs_randmed_t=-0.045 rand_med_curve_terminal=1.8933
+RAND_MERGED_SEG odd seg=2021-23 det_mult=1.5526 rand_median=1.5418 det_pctile=63.30 n_ge=367/1000
+RAND_MERGED_SEG odd seg=2024-26 det_mult=1.3778 rand_median=1.3911 det_pctile=44.20 n_ge=558/1000
+RAND_MERGED odd cost=0.005 det_merged_medw4=2.1391 (基线逐种子合并中位=2.1381口径不同) w4_med_curve_term=2.1283 rand_mean=2.1729 sd=0.1660 p10=1.9924 median=2.1458 p90=2.3854 p95=2.4749 max=3.4108 frac_gt_eqw=1.0000 det_pctile=47.60 se_pp=1.58 n_ge=524/1000 p_ge=0.5245
+FUNNEL COLD even univ_main=1685 elig_stockdays=1913930 cand_stockdays=3954 gate_open_days=817/1430 tradable_stockdays=2822 entry_days_with_pool=655 pool_size_mean=4.31 pool_size_med=3 pool_size_max=51
+FUNNEL W4 even signals=123 signal_entry_days=103 band=[0.96,0.97] rp60<=0.5 price>=3
+BASELINE even cost=0.0025 merge_med=2.4325 p10=2.2757 p90=2.5682 mdd_seed_med=-0.1869 mdd_worst=-0.2083 seg21-23=1.6715 seg24-26=1.4583 yrs=2021:1.1822,2022:1.3540,2023:1.0649,2024:1.0316,2025:1.4249,2026:0.9863 det_cold=2.6086 w4_med=2.0402 eqw=1.3691 cold_trades=495 cold_entries=495 w4_trades_med=85 wk_n=303 wk_t_vs0_medcurve=2.941 wk_t_diff_vs_eqw=1.018
+BASELINE even cost=0.005 merge_med=2.0583 p10=1.9256 p90=2.1725 mdd_seed_med=-0.1987 mdd_worst=-0.2196 seg21-23=1.5509 seg24-26=1.3292 yrs=2021:1.1571,2022:1.3038,2023:1.0484,2024:1.0035,2025:1.3905,2026:0.9478 det_cold=2.2684 w4_med=1.6787 eqw=1.3691 cold_trades=495 cold_entries=495 w4_trades_med=85 wk_n=303 wk_t_vs0_medcurve=2.427 wk_t_diff_vs_eqw=0.677
+BASELINE even cost=0.01 merge_med=1.4745 p10=1.3793 p90=1.5557 mdd_seed_med=-0.2218 mdd_worst=-0.2491 seg21-23=1.3351 seg24-26=1.1050 yrs=2021:1.1084,2022:1.2089,2023:1.0163,2024:0.9496,2025:1.3244,2026:0.8765 det_cold=1.7179 w4_med=1.1350 eqw=1.3691 cold_trades=495 cold_entries=495 w4_trades_med=85 wk_n=303 wk_t_vs0_medcurve=1.384 wk_t_diff_vs_eqw=-0.005
+REPRO_ASSERT even merge_med05=2.0583 expect=2.0583 det05=2.2684 expect=2.2684 eqw=1.3691 OK -> run random nrep=1000
+TIMING even first20=0.5s est_total_1000=25s
+RANDOM_DONE even nrep=1000 elapsed=22.2s trades_med=495 entries_med=495 contested_days_med=64 draw_days_med=305 det_trades=495 det_entries=495
+RAND_COLD even cost=0.0025 det=2.6086 rand_mean=2.5437 sd=0.3260 min=1.9123 p5=2.1198 p10=2.1864 p25=2.3036 median=2.4860 p75=2.7209 p90=2.9966 p95=3.1355 p99=3.5470 max=4.1793 frac_gt1=1.0000 frac_gt_eqw=1.0000 det_pctile=65.20 se_pp=1.51 n_ge=348/1000 p_ge=0.3487
+RAND_COLD even cost=0.005 det=2.2684 rand_mean=2.1981 sd=0.2872 min=1.6436 p5=1.8289 p10=1.8844 p25=1.9894 median=2.1432 p75=2.3511 p90=2.6034 p95=2.7222 p99=3.0669 max=3.6635 frac_gt1=1.0000 frac_gt_eqw=1.0000 det_pctile=66.70 se_pp=1.49 n_ge=333/1000 p_ge=0.3337
+RAND_COLD even cost=0.01 det=1.7179 rand_mean=1.6435 sd=0.2233 min=1.2154 p5=1.3605 p10=1.4017 p25=1.4809 median=1.5988 p75=1.7602 p90=1.9557 p95=2.0509 p99=2.2970 max=2.8179 frac_gt1=1.0000 frac_gt_eqw=0.9420 det_pctile=69.40 se_pp=1.46 n_ge=306/1000 p_ge=0.3067
+RAND_SEG even seg=2021-23 det_mult=1.2820 rand_median=1.3416 p10=1.2833 p90=1.4050 det_pctile=9.50 se_pp=0.93 n_ge=905/1000
+RAND_SEG even seg=2024-26 det_mult=1.7694 rand_median=1.5909 p10=1.4200 p90=1.9323 det_pctile=77.50 se_pp=1.32 n_ge=225/1000
+RAND_YEAR even year=2021 det_mult=1.0619 rand_median=1.0275 det_pctile=100.00 n_ge=0/1000
+RAND_YEAR even year=2022 det_mult=1.2123 rand_median=1.3070 det_pctile=0.40 n_ge=996/1000
+RAND_YEAR even year=2023 det_mult=0.9958 rand_median=0.9994 det_pctile=41.90 n_ge=581/1000
+RAND_YEAR even year=2024 det_mult=0.9826 rand_median=0.9836 det_pctile=49.50 n_ge=505/1000
+RAND_YEAR even year=2025 det_mult=1.4837 rand_median=1.2668 det_pctile=87.10 n_ge=129/1000
+RAND_YEAR even year=2026 det_mult=1.2138 rand_median=1.2576 det_pctile=15.90 n_ge=841/1000
+RAND_MDD even det_mdd=-0.2903 rand_mdd_median=-0.2811 rand_mdd_p10=-0.3149 rand_mdd_p90=-0.2370
+WK_T even n=303 det_cold_t_vs0=2.244 det_diff_vs_eqw_t=0.960 det_diff_vs_randmed_t=0.450 rand_med_curve_terminal=2.1432
+RAND_MERGED_SEG even seg=2021-23 det_mult=1.5500 rand_median=1.5853 det_pctile=10.00 n_ge=900/1000
+RAND_MERGED_SEG even seg=2024-26 det_mult=1.3270 rand_median=1.2576 det_pctile=78.10 n_ge=219/1000
+RAND_MERGED even cost=0.005 det_merged_medw4=2.0568 (基线逐种子合并中位=2.0583口径不同) w4_med_curve_term=1.6787 rand_mean=2.0186 sd=0.1292 p10=1.8716 median=1.9977 p90=2.2009 p95=2.2529 max=2.6157 frac_gt_eqw=1.0000 det_pctile=67.30 se_pp=1.48 n_ge=327/1000 p_ge=0.3277
+NOTE percentile high != pass (selection bias/weekly t); no five-line judgement here; formal_pass=0; execution/real slippage/rolling OOS 未核实
+DONE
