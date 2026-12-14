@@ -1,0 +1,909 @@
+{
+  "meta": {
+    "task": "2740 cold-pool v2 (item62) x R1 cross",
+    "formal_pass": 0,
+    "data": "cache_full5_v2 1500x3446 2020-09-28..2026-12-08 sha d302e4b9..1f1f605; bs_aligned_v2 sha 9da1f181..863acf",
+    "funnel": {
+      "fridays": 284,
+      "cold_pool_fridays": 1614,
+      "elig_fridays": 775241,
+      "pool": 9445,
+      "pool_cold": 3,
+      "sig": 869,
+      "sig_cold": 0,
+      "trades": 783,
+      "trades_cold": 0,
+      "trades_noncold": 783,
+      "pool_elig": 8785,
+      "pool_leg_r20": 8194,
+      "pool_leg_amt": 14,
+      "pool_leg_off": 3195,
+      "pool_leg_amt_off": 3
+    },
+    "signal_weeks": 235,
+    "first": "2021-01-08",
+    "last": "2026-11-27",
+    "cold_def": "item62 mask on R1 Friday: elig(main,traded,nhist>=120,Cf>=3,~isST,bad60==0,finite r20/off60,amt20>0) & r20p>0.6 & amtp<=0.2 & offp<=0.2; gate/eps not in mask (eps 未核实/未纳入)",
+    "trials": "1 frozen cross (cold vs noncold) + 3 costs + bootstrap4000 + odd/even split; no threshold scan, no re-split"
+  },
+  "groups": {
+    "cold": {
+      "costs": {
+        "0.0025": {
+          "weeks": 0,
+          "trades": 0,
+          "terminal": null,
+          "lines_pass": 0,
+          "lines": {
+            "L1": false,
+            "L2": false,
+            "L3": false,
+            "L4": false,
+            "L5": false
+          }
+        },
+        "0.005": {
+          "weeks": 0,
+          "trades": 0,
+          "terminal": null,
+          "lines_pass": 0,
+          "lines": {
+            "L1": false,
+            "L2": false,
+            "L3": false,
+            "L4": false,
+            "L5": false
+          }
+        },
+        "0.01": {
+          "weeks": 0,
+          "trades": 0,
+          "terminal": null,
+          "lines_pass": 0,
+          "lines": {
+            "L1": false,
+            "L2": false,
+            "L3": false,
+            "L4": false,
+            "L5": false
+          }
+        }
+      },
+      "trades_net_0p5": {
+        "n": 0
+      },
+      "split": {
+        "odd": {
+          "weeks": 0,
+          "trades": 0,
+          "terminal": null,
+          "lines_pass": 0,
+          "lines": {
+            "L1": false,
+            "L2": false,
+            "L3": false,
+            "L4": false,
+            "L5": false
+          }
+        },
+        "even": {
+          "weeks": 0,
+          "trades": 0,
+          "terminal": null,
+          "lines_pass": 0,
+          "lines": {
+            "L1": false,
+            "L2": false,
+            "L3": false,
+            "L4": false,
+            "L5": false
+          }
+        }
+      }
+    },
+    "noncold": {
+      "costs": {
+        "0.0025": {
+          "weeks": 235,
+          "trades": 783,
+          "weekly_net_mean": -0.019995,
+          "weekly_t": -2.446919,
+          "excess_mean": -0.021857,
+          "excess_t": -2.861366,
+          "terminal": 0.001317,
+          "bench_terminal": 1.299902,
+          "term_minus_bench": -1.298585,
+          "max_dd": -0.998955,
+          "segments": {
+            "2021-23": {
+              "weeks": 117,
+              "terminal": 0.051958
+            },
+            "2024-26": {
+              "weeks": 118,
+              "terminal": 0.02534
+            }
+          },
+          "yearly": {
+            "2021": {
+              "weeks": 45,
+              "terminal": 0.763603
+            },
+            "2022": {
+              "weeks": 45,
+              "terminal": 0.326068
+            },
+            "2023": {
+              "weeks": 27,
+              "terminal": 0.208679
+            },
+            "2024": {
+              "weeks": 33,
+              "terminal": 0.132231
+            },
+            "2025": {
+              "weeks": 46,
+              "terminal": 0.942824
+            },
+            "2026": {
+              "weeks": 39,
+              "terminal": 0.203259
+            }
+          },
+          "boot": {
+            "p10": 0.000104,
+            "median": 0.001321,
+            "p90": 0.016422
+          },
+          "lines": {
+            "L1": false,
+            "L2": false,
+            "L3": false,
+            "L4": false,
+            "L5": false
+          },
+          "lines_pass": 0,
+          "rolling52": {
+            "n_windows": 184,
+            "term_min": 0.026617,
+            "term_p10": 0.051349,
+            "term_median": 0.295637,
+            "term_p90": 0.609954,
+            "term_max": 1.95456,
+            "share_gt1": 0.048913,
+            "last52_term": 0.261342
+          },
+          "forward_2025_07": {
+            "weeks": 64,
+            "terminal": 0.280544,
+            "bench_terminal": 0.90006
+          }
+        },
+        "0.005": {
+          "weeks": 235,
+          "trades": 783,
+          "weekly_net_mean": -0.022495,
+          "weekly_t": -2.752854,
+          "excess_mean": -0.024357,
+          "excess_t": -3.188644,
+          "terminal": 0.000715,
+          "bench_terminal": 1.299902,
+          "term_minus_bench": -1.299186,
+          "max_dd": -0.999424,
+          "segments": {
+            "2021-23": {
+              "weeks": 117,
+              "terminal": 0.038402
+            },
+            "2024-26": {
+              "weeks": 118,
+              "terminal": 0.018629
+            }
+          },
+          "yearly": {
+            "2021": {
+              "weeks": 45,
+              "terminal": 0.681247
+            },
+            "2022": {
+              "weeks": 45,
+              "terminal": 0.290323
+            },
+            "2023": {
+              "weeks": 27,
+              "terminal": 0.194164
+            },
+            "2024": {
+              "weeks": 33,
+              "terminal": 0.121008
+            },
+            "2025": {
+              "weeks": 46,
+              "terminal": 0.839468
+            },
+            "2026": {
+              "weeks": 39,
+              "terminal": 0.183391
+            }
+          },
+          "boot": {
+            "p10": 5.8e-05,
+            "median": 0.000721,
+            "p90": 0.008735
+          },
+          "lines": {
+            "L1": false,
+            "L2": false,
+            "L3": false,
+            "L4": false,
+            "L5": false
+          },
+          "lines_pass": 0,
+          "rolling52": {
+            "n_windows": 184,
+            "term_min": 0.023123,
+            "term_p10": 0.044689,
+            "term_median": 0.258525,
+            "term_p90": 0.534371,
+            "term_max": 1.717226,
+            "share_gt1": 0.038043,
+            "last52_term": 0.22833
+          },
+          "forward_2025_07": {
+            "weeks": 64,
+            "terminal": 0.237845,
+            "bench_terminal": 0.90006
+          }
+        },
+        "0.01": {
+          "weeks": 235,
+          "trades": 783,
+          "weekly_net_mean": -0.027495,
+          "weekly_t": -3.364725,
+          "excess_mean": -0.029357,
+          "excess_t": -3.843201,
+          "terminal": 0.00021,
+          "bench_terminal": 1.299902,
+          "term_minus_bench": -1.299692,
+          "max_dd": -0.999826,
+          "segments": {
+            "2021-23": {
+              "weeks": 117,
+              "terminal": 0.020928
+            },
+            "2024-26": {
+              "weeks": 118,
+              "terminal": 0.010044
+            }
+          },
+          "yearly": {
+            "2021": {
+              "weeks": 45,
+              "terminal": 0.541745
+            },
+            "2022": {
+              "weeks": 45,
+              "terminal": 0.229949
+            },
+            "2023": {
+              "weeks": 27,
+              "terminal": 0.167994
+            },
+            "2024": {
+              "weeks": 33,
+              "terminal": 0.101266
+            },
+            "2025": {
+              "weeks": 46,
+              "terminal": 0.664908
+            },
+            "2026": {
+              "weeks": 39,
+              "terminal": 0.149166
+            }
+          },
+          "boot": {
+            "p10": 1.6e-05,
+            "median": 0.000211,
+            "p90": 0.002393
+          },
+          "lines": {
+            "L1": false,
+            "L2": false,
+            "L3": false,
+            "L4": false,
+            "L5": false
+          },
+          "lines_pass": 0,
+          "rolling52": {
+            "n_windows": 184,
+            "term_min": 0.017431,
+            "term_p10": 0.033811,
+            "term_median": 0.197484,
+            "term_p90": 0.409722,
+            "term_max": 1.324208,
+            "share_gt1": 0.027174,
+            "last52_term": 0.174099
+          },
+          "forward_2025_07": {
+            "weeks": 64,
+            "terminal": 0.17073,
+            "bench_terminal": 0.90006
+          }
+        }
+      },
+      "trades_net_0p5": {
+        "n": 783,
+        "mean_net": -0.024394,
+        "median_net": -0.050057,
+        "win_rate": 0.363985,
+        "p10": -0.204456,
+        "p90": 0.191621,
+        "min": -0.399175,
+        "max": 0.804524
+      },
+      "split": {
+        "odd": {
+          "weeks": 179,
+          "trades": 345,
+          "weekly_net_mean": -0.035627,
+          "weekly_t": -3.285739,
+          "excess_mean": -0.038159,
+          "excess_t": -3.761859,
+          "terminal": 0.000216,
+          "bench_terminal": 1.370039,
+          "term_minus_bench": -1.369823,
+          "max_dd": -0.999847,
+          "segments": {
+            "2021-23": {
+              "weeks": 87,
+              "terminal": 0.012194
+            },
+            "2024-26": {
+              "weeks": 92,
+              "terminal": 0.01772
+            }
+          },
+          "yearly": {
+            "2021": {
+              "weeks": 34,
+              "terminal": 0.571322
+            },
+            "2022": {
+              "weeks": 39,
+              "terminal": 0.065613
+            },
+            "2023": {
+              "weeks": 14,
+              "terminal": 0.325282
+            },
+            "2024": {
+              "weeks": 25,
+              "terminal": 0.17343
+            },
+            "2025": {
+              "weeks": 37,
+              "terminal": 0.869111
+            },
+            "2026": {
+              "weeks": 30,
+              "terminal": 0.117562
+            }
+          },
+          "boot": {
+            "p10": 1.8e-05,
+            "median": 0.000206,
+            "p90": 0.002735
+          },
+          "lines": {
+            "L1": false,
+            "L2": false,
+            "L3": false,
+            "L4": false,
+            "L5": false
+          },
+          "lines_pass": 0,
+          "rolling52": {
+            "n_windows": 128,
+            "term_min": 0.010951,
+            "term_p10": 0.020538,
+            "term_median": 0.059267,
+            "term_p90": 0.320199,
+            "term_max": 0.659928,
+            "share_gt1": 0.0,
+            "last52_term": 0.105169
+          },
+          "forward_2025_07": {
+            "weeks": 51,
+            "terminal": 0.125271,
+            "bench_terminal": 0.973214
+          }
+        },
+        "even": {
+          "weeks": 204,
+          "trades": 438,
+          "weekly_net_mean": -0.013616,
+          "weekly_t": -1.328673,
+          "excess_mean": -0.016454,
+          "excess_t": -1.671096,
+          "terminal": 0.007806,
+          "bench_terminal": 1.567088,
+          "term_minus_bench": -1.559282,
+          "max_dd": -0.993304,
+          "segments": {
+            "2021-23": {
+              "weeks": 100,
+              "terminal": 0.040409
+            },
+            "2024-26": {
+              "weeks": 104,
+              "terminal": 0.193166
+            }
+          },
+          "yearly": {
+            "2021": {
+              "weeks": 43,
+              "terminal": 0.262296
+            },
+            "2022": {
+              "weeks": 36,
+              "terminal": 0.553294
+            },
+            "2023": {
+              "weeks": 21,
+              "terminal": 0.278442
+            },
+            "2024": {
+              "weeks": 26,
+              "terminal": 0.332935
+            },
+            "2025": {
+              "weeks": 43,
+              "terminal": 0.987673
+            },
+            "2026": {
+              "weeks": 35,
+              "terminal": 0.587434
+            }
+          },
+          "boot": {
+            "p10": 0.00064,
+            "median": 0.007892,
+            "p90": 0.099501
+          },
+          "lines": {
+            "L1": false,
+            "L2": false,
+            "L3": false,
+            "L4": false,
+            "L5": false
+          },
+          "lines_pass": 0,
+          "rolling52": {
+            "n_windows": 153,
+            "term_min": 0.05695,
+            "term_p10": 0.088488,
+            "term_median": 0.28886,
+            "term_p90": 1.343166,
+            "term_max": 1.914273,
+            "share_gt1": 0.143791,
+            "last52_term": 0.716496
+          },
+          "forward_2025_07": {
+            "weeks": 59,
+            "terminal": 0.938886,
+            "bench_terminal": 0.921336
+          }
+        }
+      }
+    },
+    "all": {
+      "costs": {
+        "0.0025": {
+          "weeks": 235,
+          "trades": 783,
+          "weekly_net_mean": -0.019995,
+          "weekly_t": -2.446919,
+          "excess_mean": -0.021857,
+          "excess_t": -2.861366,
+          "terminal": 0.001317,
+          "bench_terminal": 1.299902,
+          "term_minus_bench": -1.298585,
+          "max_dd": -0.998955,
+          "segments": {
+            "2021-23": {
+              "weeks": 117,
+              "terminal": 0.051958
+            },
+            "2024-26": {
+              "weeks": 118,
+              "terminal": 0.02534
+            }
+          },
+          "yearly": {
+            "2021": {
+              "weeks": 45,
+              "terminal": 0.763603
+            },
+            "2022": {
+              "weeks": 45,
+              "terminal": 0.326068
+            },
+            "2023": {
+              "weeks": 27,
+              "terminal": 0.208679
+            },
+            "2024": {
+              "weeks": 33,
+              "terminal": 0.132231
+            },
+            "2025": {
+              "weeks": 46,
+              "terminal": 0.942824
+            },
+            "2026": {
+              "weeks": 39,
+              "terminal": 0.203259
+            }
+          },
+          "boot": {
+            "p10": 0.00012,
+            "median": 0.001382,
+            "p90": 0.017151
+          },
+          "lines": {
+            "L1": false,
+            "L2": false,
+            "L3": false,
+            "L4": false,
+            "L5": false
+          },
+          "lines_pass": 0,
+          "rolling52": {
+            "n_windows": 184,
+            "term_min": 0.026617,
+            "term_p10": 0.051349,
+            "term_median": 0.295637,
+            "term_p90": 0.609954,
+            "term_max": 1.95456,
+            "share_gt1": 0.048913,
+            "last52_term": 0.261342
+          },
+          "forward_2025_07": {
+            "weeks": 64,
+            "terminal": 0.280544,
+            "bench_terminal": 0.90006
+          }
+        },
+        "0.005": {
+          "weeks": 235,
+          "trades": 783,
+          "weekly_net_mean": -0.022495,
+          "weekly_t": -2.752854,
+          "excess_mean": -0.024357,
+          "excess_t": -3.188644,
+          "terminal": 0.000715,
+          "bench_terminal": 1.299902,
+          "term_minus_bench": -1.299186,
+          "max_dd": -0.999424,
+          "segments": {
+            "2021-23": {
+              "weeks": 117,
+              "terminal": 0.038402
+            },
+            "2024-26": {
+              "weeks": 118,
+              "terminal": 0.018629
+            }
+          },
+          "yearly": {
+            "2021": {
+              "weeks": 45,
+              "terminal": 0.681247
+            },
+            "2022": {
+              "weeks": 45,
+              "terminal": 0.290323
+            },
+            "2023": {
+              "weeks": 27,
+              "terminal": 0.194164
+            },
+            "2024": {
+              "weeks": 33,
+              "terminal": 0.121008
+            },
+            "2025": {
+              "weeks": 46,
+              "terminal": 0.839468
+            },
+            "2026": {
+              "weeks": 39,
+              "terminal": 0.183391
+            }
+          },
+          "boot": {
+            "p10": 5.6e-05,
+            "median": 0.000689,
+            "p90": 0.008169
+          },
+          "lines": {
+            "L1": false,
+            "L2": false,
+            "L3": false,
+            "L4": false,
+            "L5": false
+          },
+          "lines_pass": 0,
+          "rolling52": {
+            "n_windows": 184,
+            "term_min": 0.023123,
+            "term_p10": 0.044689,
+            "term_median": 0.258525,
+            "term_p90": 0.534371,
+            "term_max": 1.717226,
+            "share_gt1": 0.038043,
+            "last52_term": 0.22833
+          },
+          "forward_2025_07": {
+            "weeks": 64,
+            "terminal": 0.237845,
+            "bench_terminal": 0.90006
+          }
+        },
+        "0.01": {
+          "weeks": 235,
+          "trades": 783,
+          "weekly_net_mean": -0.027495,
+          "weekly_t": -3.364725,
+          "excess_mean": -0.029357,
+          "excess_t": -3.843201,
+          "terminal": 0.00021,
+          "bench_terminal": 1.299902,
+          "term_minus_bench": -1.299692,
+          "max_dd": -0.999826,
+          "segments": {
+            "2021-23": {
+              "weeks": 117,
+              "terminal": 0.020928
+            },
+            "2024-26": {
+              "weeks": 118,
+              "terminal": 0.010044
+            }
+          },
+          "yearly": {
+            "2021": {
+              "weeks": 45,
+              "terminal": 0.541745
+            },
+            "2022": {
+              "weeks": 45,
+              "terminal": 0.229949
+            },
+            "2023": {
+              "weeks": 27,
+              "terminal": 0.167994
+            },
+            "2024": {
+              "weeks": 33,
+              "terminal": 0.101266
+            },
+            "2025": {
+              "weeks": 46,
+              "terminal": 0.664908
+            },
+            "2026": {
+              "weeks": 39,
+              "terminal": 0.149166
+            }
+          },
+          "boot": {
+            "p10": 1.7e-05,
+            "median": 0.00021,
+            "p90": 0.002662
+          },
+          "lines": {
+            "L1": false,
+            "L2": false,
+            "L3": false,
+            "L4": false,
+            "L5": false
+          },
+          "lines_pass": 0,
+          "rolling52": {
+            "n_windows": 184,
+            "term_min": 0.017431,
+            "term_p10": 0.033811,
+            "term_median": 0.197484,
+            "term_p90": 0.409722,
+            "term_max": 1.324208,
+            "share_gt1": 0.027174,
+            "last52_term": 0.174099
+          },
+          "forward_2025_07": {
+            "weeks": 64,
+            "terminal": 0.17073,
+            "bench_terminal": 0.90006
+          }
+        }
+      },
+      "trades_net_0p5": {
+        "n": 783,
+        "mean_net": -0.024394,
+        "median_net": -0.050057,
+        "win_rate": 0.363985,
+        "p10": -0.204456,
+        "p90": 0.191621,
+        "min": -0.399175,
+        "max": 0.804524
+      },
+      "split": {
+        "odd": {
+          "weeks": 179,
+          "trades": 345,
+          "weekly_net_mean": -0.035627,
+          "weekly_t": -3.285739,
+          "excess_mean": -0.038159,
+          "excess_t": -3.761859,
+          "terminal": 0.000216,
+          "bench_terminal": 1.370039,
+          "term_minus_bench": -1.369823,
+          "max_dd": -0.999847,
+          "segments": {
+            "2021-23": {
+              "weeks": 87,
+              "terminal": 0.012194
+            },
+            "2024-26": {
+              "weeks": 92,
+              "terminal": 0.01772
+            }
+          },
+          "yearly": {
+            "2021": {
+              "weeks": 34,
+              "terminal": 0.571322
+            },
+            "2022": {
+              "weeks": 39,
+              "terminal": 0.065613
+            },
+            "2023": {
+              "weeks": 14,
+              "terminal": 0.325282
+            },
+            "2024": {
+              "weeks": 25,
+              "terminal": 0.17343
+            },
+            "2025": {
+              "weeks": 37,
+              "terminal": 0.869111
+            },
+            "2026": {
+              "weeks": 30,
+              "terminal": 0.117562
+            }
+          },
+          "boot": {
+            "p10": 1.7e-05,
+            "median": 0.000213,
+            "p90": 0.002579
+          },
+          "lines": {
+            "L1": false,
+            "L2": false,
+            "L3": false,
+            "L4": false,
+            "L5": false
+          },
+          "lines_pass": 0,
+          "rolling52": {
+            "n_windows": 128,
+            "term_min": 0.010951,
+            "term_p10": 0.020538,
+            "term_median": 0.059267,
+            "term_p90": 0.320199,
+            "term_max": 0.659928,
+            "share_gt1": 0.0,
+            "last52_term": 0.105169
+          },
+          "forward_2025_07": {
+            "weeks": 51,
+            "terminal": 0.125271,
+            "bench_terminal": 0.973214
+          }
+        },
+        "even": {
+          "weeks": 204,
+          "trades": 438,
+          "weekly_net_mean": -0.013616,
+          "weekly_t": -1.328673,
+          "excess_mean": -0.016454,
+          "excess_t": -1.671096,
+          "terminal": 0.007806,
+          "bench_terminal": 1.567088,
+          "term_minus_bench": -1.559282,
+          "max_dd": -0.993304,
+          "segments": {
+            "2021-23": {
+              "weeks": 100,
+              "terminal": 0.040409
+            },
+            "2024-26": {
+              "weeks": 104,
+              "terminal": 0.193166
+            }
+          },
+          "yearly": {
+            "2021": {
+              "weeks": 43,
+              "terminal": 0.262296
+            },
+            "2022": {
+              "weeks": 36,
+              "terminal": 0.553294
+            },
+            "2023": {
+              "weeks": 21,
+              "terminal": 0.278442
+            },
+            "2024": {
+              "weeks": 26,
+              "terminal": 0.332935
+            },
+            "2025": {
+              "weeks": 43,
+              "terminal": 0.987673
+            },
+            "2026": {
+              "weeks": 35,
+              "terminal": 0.587434
+            }
+          },
+          "boot": {
+            "p10": 0.000606,
+            "median": 0.007514,
+            "p90": 0.100735
+          },
+          "lines": {
+            "L1": false,
+            "L2": false,
+            "L3": false,
+            "L4": false,
+            "L5": false
+          },
+          "lines_pass": 0,
+          "rolling52": {
+            "n_windows": 153,
+            "term_min": 0.05695,
+            "term_p10": 0.088488,
+            "term_median": 0.28886,
+            "term_p90": 1.343166,
+            "term_max": 1.914273,
+            "share_gt1": 0.143791,
+            "last52_term": 0.716496
+          },
+          "forward_2025_07": {
+            "weeks": 59,
+            "terminal": 0.938886,
+            "bench_terminal": 0.921336
+          }
+        }
+      }
+    }
+  },
+  "paired_cold_vs_noncold": {
+    "weeks": 0,
+    "cold_trades": 0,
+    "noncold_trades": 0,
+    "weekly_diff_mean": null,
+    "weekly_diff_t": null,
+    "cold_weekly_mean": null,
+    "noncold_weekly_mean": null,
+    "cold_term_paired": null,
+    "noncold_term_paired": null
+  },
+  "formal_pass": 0
+}
