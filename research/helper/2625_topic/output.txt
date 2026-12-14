@@ -1,0 +1,63 @@
+INPUT /home/hatch/workspace/18w-work/data/cache_full5_v2.npz sha256=d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605 bytes=83061558
+INPUT /home/hatch/workspace/18w-work/bs_aligned_v2.npz sha256=9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf bytes=28960007
+INPUT /home/hatch/workspace/18w-work/data/daily_bs.parquet sha256=4d6797284bb9cd15b0b4044c6f996a88a2e5af87bc4ee23774bc174cb2cc2fbc bytes=194997967
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446 main_odd=1761 main_even=1685 nav=2021-01-04..2026-11-30 ndays=1431
+NOTE 2625只诊断: W4奇2026Q1事件时序奇偶对照(2620判偶后段聚集后拆奇同口径事件与driver顺序)事前判据2620原样见docstring; formal_pass=0不报过线; 执行/真实滑点/滚动样本外未核实
+NOTE 引擎原样复用2600/2602(源2594/2597/2584): 四臂固定W4入场日(涨停池/涨停+低开带/涨停+其余过滤无带/W4); 不判五线不报过线候选, 正式过线=0
+EQW odd terminal=1.3569
+EQW even terminal=1.3691
+DIV_FUNNEL window_main_stockdays=4528548 events_y_gt_0.0005=14725 cash_only=14153 payer_stocks=2798 of main=3446
+DIV_VALIDATE cash_exdiv_close_ret mean=-0.0170 mean_y=0.0167 ret_plus_y_mean=-0.0003
+FUNNEL odd univ_main=1761 w4_signals=124 w4_signal_days=106
+MEDCELL odd 2026 cost=0.0025 days=31 signals=40 A=+0.3485 B=+0.4009 shap=+0.3747 diff=-0.0524 med_limitup_pool=0.7989 med_lu_band=1.1320 med_lu_other_noband=0.8450 med_w4=1.2616
+MEDCELL odd 2026 cost=0.005 days=31 signals=40 A=+0.3521 B=+0.4030 shap=+0.3775 diff=-0.0509 med_limitup_pool=0.7497 med_lu_band=1.0661 med_lu_other_noband=0.7944 med_w4=1.1886
+MEDCELL odd 2026 cost=0.01 days=31 signals=40 A=+0.3589 B=+0.4066 shap=+0.3828 diff=-0.0477 med_limitup_pool=0.6602 med_lu_band=0.9452 med_lu_other_noband=0.7018 med_w4=1.0539
+REPRO_MED05 odd 2026 A=+0.3521 B=+0.4030 shap=+0.3775 OK
+MEDCELL odd 2026Q1 cost=0.0025 days=4 signals=4 A=+0.0790 B=+0.0527 shap=+0.0659 diff=+0.0263 med_limitup_pool=0.9832 med_lu_band=1.0640 med_lu_other_noband=1.1239 med_w4=1.1847
+MEDCELL odd 2026Q1 cost=0.005 days=4 signals=4 A=+0.0784 B=+0.0529 shap=+0.0656 diff=+0.0255 med_limitup_pool=0.9744 med_lu_band=1.0538 med_lu_other_noband=1.1135 med_w4=1.1739
+MEDCELL odd 2026Q1 cost=0.01 days=4 signals=4 A=+0.0770 B=+0.0531 shap=+0.0651 diff=+0.0238 med_limitup_pool=0.9571 med_lu_band=1.0337 med_lu_other_noband=1.0929 med_w4=1.1526
+REPRO_MED05 odd 2026Q1 A=+0.0784 B=+0.0529 shap=+0.0656 OK
+ADDQ odd 2026Q1 cost=0.005 n_ev=4 sum_A=+0.1281 sum_B=+0.1383 sum_shap=+0.1332 sum_diff=-0.0103 sum_X=-0.0582 sum_Y=-0.0479 gross_abs_diff=0.0779 gross_abs_X=0.1572 gross_abs_Y=0.1217 concord={'both_neg': 0, 'both_pos': 2, 'discordant': 2} driver={'band_extra_side': 3, 'pool_extra_side': 1, 'offsetting': 0, 'zero_diff': 0} id_err=3.47e-18 subset_viol_w4_band=0 subset_viol_other_pool=0
+CHECK odd_2026Q1_identity=OK
+REPRO_ADD05 odd 2026Q1 sum_A=+0.1281 sum_B=+0.1383 sum_shap=+0.1332 sum_diff=-0.0103 OK
+CHECK repro_odd_event_seq=OK
+EVENT odd 1/4 2026-01-14 offset=7 pos_ratio=0.1273 driver=band_extra_side diff=+0.0284 X=+0.0333 Y=+0.0049 gap_trading=None gap_calendar=None cum_diff=+0.0284 cum_band_diff=+0.0284 band_extra_n=1 concord=discordant
+EVENT odd 2/4 2026-02-05 offset=23 pos_ratio=0.4182 driver=pool_extra_side diff=-0.0254 X=-0.0042 Y=+0.0212 gap_trading=16 gap_calendar=22 cum_diff=+0.0030 cum_band_diff=+0.0284 band_extra_n=1 concord=discordant
+EVENT odd 3/4 2026-03-09 offset=39 pos_ratio=0.7091 driver=band_extra_side diff=+0.0054 X=+0.0162 Y=+0.0108 gap_trading=16 gap_calendar=32 cum_diff=+0.0084 cum_band_diff=+0.0338 band_extra_n=1 concord=both_pos
+EVENT odd 4/4 2026-03-27 offset=53 pos_ratio=0.9636 driver=band_extra_side diff=-0.0186 X=-0.1035 Y=-0.0848 gap_trading=14 gap_calendar=18 cum_diff=-0.0103 cum_band_diff=+0.0152 band_extra_n=1 concord=both_pos
+SEQ odd sequence=BPBB transitions=2/3 runs=band1,pool1,band2 max_band_run=2 band_orders=[1, 3, 4]
+SPAN odd quarter 2026-01-05..2026-03-31 trading_days=56 first=2026-01-14 offset=7 pos_ratio=0.1273 last=2026-03-27 offset=53 pos_ratio=0.9636 lead_in_trading=7 tail_trading=2 span_trading=46 span_calendar=72 span_ratio=0.8364
+GAPS odd all trading=[16, 16, 14] mean=15.3333 median=16.0000 min=14 max=16 cv=0.0615 calendar=[22, 32, 18] mean=24.0000 median=22.0000 uniform_gap_ref=14.0000
+BANDSPAN odd dates=2026-01-14,2026-03-09,2026-03-27 offsets=[7, 39, 53] span_trading=46 span_calendar=72 span_ratio_quarter=0.8364 span_share_all_span=1.0000 gaps_trading=[32, 14] mean=23.0000 median=23.0000 cv=0.3913 gaps_calendar=[54, 18] band_sum_diff=+0.0152 all_consecutive=False
+POSITION odd months=2026-01:ev1/band1/qdays20 2026-02:ev1/band0/qdays14 2026-03:ev2/band2/qdays22 thirds_events=[1, 1, 2] thirds_band=[1, 0, 2] halves_events=[2, 2]
+VERDICT odd judgement=全季散布+band窗口内散布(等距) quarter_position=全季散布 band_within_window=窗口内散布(等距) first_pos_ratio=0.1273 span_ratio=0.8364 band_gap_cv=0.3913
+FUNNEL even univ_main=1685 w4_signals=123 w4_signal_days=103
+MEDCELL even 2026 cost=0.0025 days=34 signals=45 A=-0.1581 B=+0.0349 shap=-0.0616 diff=-0.1930 med_limitup_pool=0.8231 med_lu_band=0.7027 med_lu_other_noband=0.7577 med_w4=0.7846
+MEDCELL even 2026 cost=0.005 days=34 signals=45 A=-0.1645 B=+0.0388 shap=-0.0628 diff=-0.2033 med_limitup_pool=0.7732 med_lu_band=0.6559 med_lu_other_noband=0.7087 med_w4=0.7367
+MEDCELL even 2026 cost=0.01 days=34 signals=45 A=-0.1773 B=+0.0484 shap=-0.0645 diff=-0.2257 med_limitup_pool=0.6819 med_lu_band=0.5711 med_lu_other_noband=0.6197 med_w4=0.6504
+REPRO_MED05 even 2026 A=-0.1645 B=+0.0388 shap=-0.0628 OK
+MEDCELL even 2026Q1 cost=0.0025 days=5 signals=5 A=-0.0537 B=+0.1399 shap=+0.0431 diff=-0.1936 med_limitup_pool=1.0513 med_lu_band=0.9964 med_lu_other_noband=0.9705 med_w4=1.1162
+MEDCELL even 2026Q1 cost=0.005 days=5 signals=5 A=-0.0539 B=+0.1407 shap=+0.0434 diff=-0.1946 med_limitup_pool=1.0391 med_lu_band=0.9846 med_lu_other_noband=0.9587 med_w4=1.1035
+MEDCELL even 2026Q1 cost=0.01 days=5 signals=5 A=-0.0543 B=+0.1423 shap=+0.0440 diff=-0.1966 med_limitup_pool=1.0151 med_lu_band=0.9614 med_lu_other_noband=0.9355 med_w4=1.0785
+REPRO_MED05 even 2026Q1 A=-0.0539 B=+0.1407 shap=+0.0434 OK
+ADDQ even 2026Q1 cost=0.005 n_ev=5 sum_A=-0.0662 sum_B=+0.0969 sum_shap=+0.0153 sum_diff=-0.1630 sum_X=-0.1234 sum_Y=+0.0397 gross_abs_diff=0.1630 gross_abs_X=0.1802 gross_abs_Y=0.0764 concord={'both_neg': 1, 'both_pos': 1, 'discordant': 3} driver={'band_extra_side': 3, 'pool_extra_side': 2, 'offsetting': 0, 'zero_diff': 0} id_err=1.39e-17 subset_viol_w4_band=0 subset_viol_other_pool=0
+CHECK even_2026Q1_identity=OK
+REPRO_ADD05 even 2026Q1 sum_A=-0.0662 sum_B=+0.0969 sum_shap=+0.0153 sum_diff=-0.1630 OK
+CHECK repro_even_event_seq=OK
+EVENT even 1/5 2026-02-24 offset=30 pos_ratio=0.5455 driver=pool_extra_side diff=-0.0268 X=+0.0000 Y=+0.0268 gap_trading=None gap_calendar=None cum_diff=-0.0268 cum_band_diff=+0.0000 band_extra_n=0 concord=discordant
+EVENT even 2/5 2026-03-04 offset=36 pos_ratio=0.6545 driver=band_extra_side diff=-0.0446 X=-0.0418 Y=+0.0028 gap_trading=6 gap_calendar=8 cum_diff=-0.0714 cum_band_diff=-0.0446 band_extra_n=3 concord=both_pos
+EVENT even 3/5 2026-03-16 offset=44 pos_ratio=0.8000 driver=band_extra_side diff=-0.0491 X=-0.0635 Y=-0.0144 gap_trading=8 gap_calendar=12 cum_diff=-0.1204 cum_band_diff=-0.0937 band_extra_n=3 concord=discordant
+EVENT even 4/5 2026-03-23 offset=49 pos_ratio=0.8909 driver=pool_extra_side diff=-0.0000 X=+0.0284 Y=+0.0285 gap_trading=5 gap_calendar=7 cum_diff=-0.1205 cum_band_diff=-0.0937 band_extra_n=1 concord=both_neg
+EVENT even 5/5 2026-03-27 offset=53 pos_ratio=0.9636 driver=band_extra_side diff=-0.0426 X=-0.0465 Y=-0.0040 gap_trading=4 gap_calendar=4 cum_diff=-0.1630 cum_band_diff=-0.1362 band_extra_n=2 concord=discordant
+SEQ even sequence=PBBPB transitions=3/4 runs=pool1,band2,pool1,band1 max_band_run=2 band_orders=[2, 3, 5]
+SPAN even quarter 2026-01-05..2026-03-31 trading_days=56 first=2026-02-24 offset=30 pos_ratio=0.5455 last=2026-03-27 offset=53 pos_ratio=0.9636 lead_in_trading=30 tail_trading=2 span_trading=23 span_calendar=31 span_ratio=0.4182
+GAPS even all trading=[6, 8, 5, 4] mean=5.7500 median=5.5000 min=4 max=8 cv=0.2572 calendar=[8, 12, 7, 4] mean=7.7500 median=7.5000 uniform_gap_ref=11.2000
+BANDSPAN even dates=2026-03-04,2026-03-16,2026-03-27 offsets=[36, 44, 53] span_trading=17 span_calendar=23 span_ratio_quarter=0.3091 span_share_all_span=0.7391 gaps_trading=[8, 9] mean=8.5000 median=8.5000 cv=0.0588 gaps_calendar=[12, 11] band_sum_diff=-0.1362 all_consecutive=False
+POSITION even months=2026-01:ev0/band0/qdays20 2026-02:ev1/band0/qdays14 2026-03:ev4/band3/qdays22 thirds_events=[0, 2, 3] thirds_band=[0, 1, 2] halves_events=[0, 5]
+VERDICT even judgement=后段聚集+band窗口内散布(等距) quarter_position=后段聚集 band_within_window=窗口内散布(等距) first_pos_ratio=0.5455 span_ratio=0.4182 band_gap_cv=0.0588
+CHECK repro_2620_even_judgement=OK
+CHECK repro_2615_odd_band_sum=OK
+CONTRAST odd_judgement=全季散布+band窗口内散布(等距) even_judgement=后段聚集+band窗口内散布(等距) parity_verdict=后段聚集偶独有(奇偶对照内) d_first_pos_ratio_odd_minus_even=-0.4182 d_span_ratio_odd_minus_even=+0.4182 d_lead_in_odd_minus_even=-23 odd_halves=[2, 2] even_halves=[0, 5] odd_seq=BPBB even_seq=PBBPB odd_band_gap_cv=0.3913 even_band_gap_cv=0.0588 odd_band_sum=+0.0152 even_band_sum=-0.1362 shared_last_date=True
+CHECK formal_pass_zero=OK
+CHECKS 7/7 OK
+NOTE 2625只诊断: 不立规则、不扫阈值、不换分半、不改判停、不包装策略、不报过线候选; 执行/真实滑点/滚动样本外未核实
