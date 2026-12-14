@@ -3518,8 +3518,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 2675. 日汇总DAILY_2026-12-14：汇总今日helper完成编号/一句结论/正式过线数/补数优先，推 research/helper/DAILY_2026-12-14.md 并留2675_topic三件。交付 research/helper/2675_topic/（report.md含固定表头、run.py、output.txt） ✅ 2026-12-14 17:28 今日打勾626项正式过线0，DAILY_2026-12-14已推research/helper/，正式过线0（2675_topic）。
 
 ### DQ节（自续写 2026-12-14 17:33，2671-2675全交正式过线0；只派补缺口/对账/冻结执行，不扫阈值、不换分半、不包装诊断为策略）
-2676. 2674预注册格正式执行：按2674冻结定义跑B首板无rp60五线判定，试验数=1；五线全过也须先续跑代码末位奇偶分半每半五线，两半都过才报过线候选，任一半不过降级观察只写文件。交付 research/helper/2676_topic/（report.md含固定表头、run.py、output.txt）
-2677. isST延段fail-closed修复验证：按2673判据在本地副本实现未知isST不出正式信号+覆盖率漏斗，3只漏检股作回归用例，不改已有research文件。交付 research/helper/2677_topic/（report.md含固定表头、run.py、output.txt）
-2678. 申万未映射686只构成拆解：按2672 canonical口径拆未映射的退市/断连/empty/other构成，判补拉边际价值，串行限速403/429停。交付 research/helper/2678_topic/（report.md含固定表头、run.py、output.txt）
-2679. 主面板OHLCV追加试合并：按2671结论本地副本追加12-09..12-14 OHLCV生成新面板并核SHA/行数/prev_close链，原面板不动，amount/isST/turnover缺口明示。交付 research/helper/2679_topic/（report.md含固定表头、run.py、output.txt）
-2680. 早期未打勾编号核查：2675解析未打勾3/5/17/39/41/51/92/94/96/99/100逐条核性质（条目/标题/已做未标），给出处置建议不擅自打勾。交付 research/helper/2680_topic/（report.md含固定表头、run.py、output.txt）
+2676. 2674预注册格正式执行：按2674冻结定义跑B首板无rp60五线判定，试验数=1；五线全过也须先续跑代码末位奇偶分半每半五线，两半都过才报过线候选，任一半不过降级观察只写文件。交付 research/helper/2676_topic/（report.md含固定表头、run.py、output.txt） ✅ 2026-12-14 17:38 B首板无rp60冻结执行五线全0/5、奇0/5偶0/5（全中位0.0065、奇0.3639、偶0.0171），降级观察正式过线0（2676_topic）。
+2677. isST延段fail-closed修复验证：按2673判据在本地副本实现未知isST不出正式信号+覆盖率漏斗，3只漏检股作回归用例，不改已有research文件。交付 research/helper/2677_topic/（report.md含固定表头、run.py、output.txt） ✅ 2026-12-14 17:38 fail-closed本地实现11/11断言过，12-09~11覆盖0整日门拦正式池空、漏检3只全拦，正式过线0（2677_topic）。
+2678. 申万未映射686只构成拆解：按2672 canonical口径拆未映射的退市/断连/empty/other构成，判补拉边际价值，串行限速403/429停。交付 research/helper/2678_topic/（report.md含固定表头、run.py、output.txt） ✅ 2026-12-14 17:38 未映射686=断连203+empty246+other237，仅断连203补拉有边际价值、483只结构性缺口，正式过线0（2678_topic）。
+2679. 主面板OHLCV追加试合并：按2671结论本地副本追加12-09..12-14 OHLCV生成新面板并核SHA/行数/prev_close链，原面板不动，amount/isST/turnover缺口明示。交付 research/helper/2679_topic/（report.md含固定表头、run.py、output.txt） ✅ 2026-12-14 17:38 OHLCV试合并1504×3446追加12766行、prev_close链mismatch=0、原面板不动，amt/isST/turn仍缺正式过线0（2679_topic）。
+2680. 早期未打勾编号核查：2675解析未打勾3/5/17/39/41/51/92/94/96/99/100逐条核性质（条目/标题/已做未标），给出处置建议不擅自打勾。交付 research/helper/2680_topic/（report.md含固定表头、run.py、output.txt） ✅ 2026-12-14 17:38 早期未打勾11项全真实条目（部分2/卡点4/前向未到期3/半判定1/排期1），全部保留不打勾，正式过线0（2680_topic）。
+
+### DR节（自续写 2026-12-14 17:38，2676-2680全交正式过线0；只派补缺口/对账/冻结执行，不扫阈值、不换分半、不包装诊断为策略）
+2681. 申万断连203只补拉：按2678清单串行限速补拉断连203只（活跃195优先，403/429停）落盘并更新canonical覆盖，判救回率与剩余缺口。交付 research/helper/2681_topic/（report.md含固定表头、run.py、output.txt）
+2682. fail-closed选池dry-run：2677实现接09:32选池本地副本对12-09..12-14逐日跑覆盖漏斗与正式/观察名单分离，不出正式信号、不改已有文件。交付 research/helper/2682_topic/（report.md含固定表头、run.py、output.txt）
+2683. 新面板信号延伸漏斗：2679面板（1504日）上冷门/W4信号定义只跑12-09..12-14漏斗计数（isST缺口明示、只观察名单不看收益不调参）。交付 research/helper/2683_topic/（report.md含固定表头、run.py、output.txt）
+2684. 早期卡点97截止处置预注册：3/5/17/39/41/51逐项写2026-12-31截止判据（补数来源/放弃条件/重测只跑首版），不提前打勾。交付 research/helper/2684_topic/（report.md含固定表头、run.py、output.txt）
+2685. 冷门纸面12-14对账更新：2650账本续12-14收盘（2679面板价）逐笔浮动/可成交性更新，扣0.5%口径不变，无新信号明说。交付 research/helper/2685_topic/（report.md含固定表头、run.py、output.txt）
