@@ -1,0 +1,39 @@
+item=2916_TO影子验证设计
+facts panel_rows=2316429 to_finite=2301535 rate=99.3570% last_finite=2026-12-08
+facts sina_rows=12766 sina_finite=0 zero_days=4 dates=2026-12-09,2026-12-10,2026-12-11,2026-12-14
+facts p50=1.6773 p99=20.5054 max=91.6783 q33=1.5241 q67=2.564
+facts jump_median=0.0016% gt1=0.1585% gt20=0.0424%
+source S1 local_v2_cache原渠道续供 role=TO priority_tier=1 status=未核实
+source S2 Tushare daily_basic turnover_rate role=TO priority_tier=2 status=未核实
+source S3 BaoStock turn role=TO priority_tier=2 status=未核实
+source S4 东财push2系换手字段 role=TO priority_tier=5 status=未核实
+source S5 交易所/行情商日线接口换手字段 role=TO priority_tier=3 status=未核实
+source S6 自算 volume/流通股本x100 role=TO priority_tier=4 status=未核实
+source S7 伴随字段 isST/amount 逐日源 role=伴随必备 priority_tier=0 status=未核实
+sources_unverified=7 excluded=1 verified_available=0
+select_gate G1可得性证据(接通/权限/限速实测留痕)
+select_gate G2口径可对齐(分母/百分数单位/除权日处理可查)
+select_gate G3重叠段可回补(优先2026-12-01..08逐股比对)
+select_gate G4时点可留痕(到货时刻可记录)
+select_gate G5合规纪律(403/429停并记录不绕过)
+select_gate G6伴随S7同步(isST/amount同通)
+align_check 单位=百分数(p50量级对照1.6773,防小数口径差100倍)
+align_check 分母=流通股本定义与历史一致
+align_check 零/负/>100计数(历史均为0,新源出现须逐条解释)
+align_check 停牌行语义(历史为空,新源给0须转缺失并计数)
+align_check 重叠段逐股相对差>1%占比
+align_check 隐含流通股本相邻日跳变>20%占比
+align_check 除权/股本变动日分母时点处理
+align_check 分布分位p50/p99对照(仅代理证据,弱于重叠段)
+shadow_days=5 coverage_min=99.0% arrival_deadline=t日14:30(Asia/Shanghai) internal_target=s日21:00
+pass_median_range=[0.5,5.0] jump_gt20_max=0.1% overlap_reldiff_gt1_max=1.0%
+fail_closed 任一日任一线不过=整轮不过,修源/换源后5日重新计数
+fail_closed 缺证据=未核实=不过,不以推测补齐
+fail_closed 403/429立即停并记录,不绕过不重试风暴
+fail_closed 影子期不生成名单不记纸面成交
+fail_closed 不挑日/不删异常股救活,不事后改阈值
+fail_closed S7未通则TO全过也不启动(2906 F4)
+fail_closed 全过前纸面维持BLOCKED,formal_pass=0
+fetching=none paper_started=0 design_only=1
+VERDICT design only; no fetching; paper BLOCKED; formal_pass=0
+DONE
