@@ -1,0 +1,33 @@
+TASK 4042 baostock same-day crosscheck small-loop feasibility (channel only, signal not enabled)
+PYTHON 3.12.3 executable=/usr/bin/python3
+SNAPSHOT rows=3191 name_has_ST1=139 name_has_ST0=3052 date=2026-12-15
+SAMPLE symbol=sh600053 name=*ST九鼎 name_has_ST=1
+SAMPLE symbol=sh600079 name=ST人福 name_has_ST=1
+SAMPLE symbol=sh600080 name=ST金花 name_has_ST=1
+SAMPLE symbol=sh600000 name=浦发银行 name_has_ST=0
+SAMPLE symbol=sh600004 name=白云机场 name_has_ST=0
+SAMPLE symbol=sh600006 name=东风股份 name_has_ST=0
+IMPORT_FAIL ModuleNotFoundError: No module named 'baostock'
+PIP_CMD /usr/bin/python3 -m pip install --target /tmp/4042_vendor --no-input --disable-pip-version-check baostock timeout_s=180
+PIP_RESULT returncode=0 elapsed_s=13.6
+PIP_OUT   Using cached numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+PIP_OUT Collecting python-dateutil>=2.9.0 (from pandas>=0.18.0->baostock)
+PIP_OUT   Using cached python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+PIP_OUT Collecting tzdata (from python-dateutil>=2.9.0->pandas>=0.18.0->baostock)
+PIP_OUT   Using cached tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+PIP_OUT Using cached baostock-0.9.4-py3-none-any.whl (52 kB)
+PIP_OUT Using cached pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.0 MB)
+PIP_OUT Using cached numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+PIP_OUT Using cached python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+PIP_OUT Using cached tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+PIP_OUT Installing collected packages: tzdata, numpy, python-dateutil, pandas, baostock
+PIP_OUT Successfully installed baostock-0.9.4 numpy-2.5.5 pandas-3.1.2 python-dateutil-4.0.0 tzdata-2026.6
+PIP_OUT ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+PIP_OUT scipy 1.11.4 requires numpy<1.28.0,>=1.21.6, but you have numpy 2.5.5 which is incompatible.
+PIP_OUT WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+PIP_STATUS pip_ok
+IMPORT ok version=00.9.40 path=/tmp/4042_vendor/baostock/__init__.py
+BAOSTOCK_AVAILABLE 1 pip_status=pip_ok
+LOGIN error_code=10002007 error_msg=网络接收错误。
+COMPARE compared=0 match=0 mismatch=0 same_day_compared=0 same_day_match=0 same_day_mismatch=0 login_ok=0 queried=0/6 latest_dates=none query_range=2026-12-01..2026-12-15
+VERDICT channel_verified=0 signal_enabled=0 consecutive_pass_days=0 formal_pass=0
