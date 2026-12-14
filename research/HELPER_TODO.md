@@ -3745,8 +3745,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 2845. DAILY_2026-12-14夜间十六更与明日交接：汇总打勾/正式过线0/明日第一优先，更新DAILY并留2845_topic三件。交付 research/helper/2845_topic/（report.md、run.py、output.txt） ✅ 2026-12-14 22:35 DAILY夜间十六更今日打勾796+本批5=801正式过线0、fail-closed纸面0/30，明日isST补数+BLOCKED台账首行第一（2845_topic）。
 
 ### ER节（自续写 2026-12-14 22:35，2841-2845全交正式过线0；2841/2843/2844缺口修复+首行前终检，不扫阈值不换分半不包装）
-2846. 验收器漏洞修复版：2843三漏洞（重复行静默覆盖/turnover无上限/日期乱序不敏感）出修复版验收器草案+负例复测应全FAIL、对照6/6，不改六项判据数值、合成临时测后删。交付 research/helper/2846_验收器修复/（report.md、run.py、output.txt）
-2847. 台账v2生成命令升级：2841 G1/G2修复——2839 CMD2升26字段writer+flag-only STRONG收紧校验，临时副本干跑旧行兼容/新行26列，标注DRYRUN不入正式台账。交付 research/helper/2847_台账v2命令/（report.md、run.py、output.txt）
-2848. BLOCKED行去重与表头守卫：2844两隐患（CMD2重跑重复/无表头建文件）加守卫版命令干跑演练（已有当日双轨行应拒绝、LEDGER不存在应先建表头），临时副本标注DRYRUN。交付 research/helper/2848_BLOCKED守卫/（report.md、run.py、output.txt）
-2849. 明日首行终检清单二版：合并2841三缺口/2843漏洞/2844隐患处置状态，2026-12-15开盘前逐项PASS/BLOCKED，只出清单不出信号不填造。交付 research/helper/2849_首行终检二版/（report.md、run.py、output.txt）
-2850. DAILY_2026-12-14夜间十七更与明日交接：汇总打勾/正式过线0/明日第一优先，更新DAILY并留2850_topic三件。交付 research/helper/2850_topic/（report.md、run.py、output.txt）
+2846. 验收器漏洞修复版：2843三漏洞（重复行静默覆盖/turnover无上限/日期乱序不敏感）出修复版验收器草案+负例复测应全FAIL、对照6/6，不改六项判据数值、合成临时测后删。交付 research/helper/2846_验收器修复/（report.md、run.py、output.txt） ✅ 2026-12-14 22:41 修复版对照6/6、负例4/4拦截（重复/乱序ITEM6 FAIL、turnover>100 ITEM2 FAIL，上限100草案全量最大值未核实），formal_pass=0（2846_验收器修复）。
+2847. 台账v2生成命令升级：2841 G1/G2修复——2839 CMD2升26字段writer+flag-only STRONG收紧校验，临时副本干跑旧行兼容/新行26列，标注DRYRUN不入正式台账。交付 research/helper/2847_台账v2命令/（report.md、run.py、output.txt） ✅ 2026-12-14 22:41 G1升26字段writer双轨DRYRUN各26列、G2 flag-only STRONG拒绝完整行通过，G3台账定版未核实，formal_pass=0（2847_台账v2命令）。
+2848. BLOCKED行去重与表头守卫：2844两隐患（CMD2重跑重复/无表头建文件）加守卫版命令干跑演练（已有当日双轨行应拒绝、LEDGER不存在应先建表头），临时副本标注DRYRUN。交付 research/helper/2848_BLOCKED守卫/（report.md、run.py、output.txt） ✅ 2026-12-14 22:41 守卫版干跑六场景全过（同日重跑拒绝不变、无表头先建表头、次日可追加），DRYRUN不入正式台账，formal_pass=0（2848_BLOCKED守卫）。
+2849. 明日首行终检清单二版：合并2841三缺口/2843漏洞/2844隐患处置状态，2026-12-15开盘前逐项PASS/BLOCKED，只出清单不出信号不填造。交付 research/helper/2849_首行终检二版/（report.md、run.py、output.txt） ✅ 2026-12-14 22:41 首行终检二版PASS 9/9、BLOCKED 6（isST验收0/6、G3定版未核实），明日先当日实跑验收不出信号，formal_pass=0（2849_首行终检二版）。
+2850. DAILY_2026-12-14夜间十七更与明日交接：汇总打勾/正式过线0/明日第一优先，更新DAILY并留2850_topic三件。交付 research/helper/2850_topic/（report.md、run.py、output.txt） ✅ 2026-12-14 22:41 DAILY夜间十七更今日打勾实测801+本批5=806投影正式过线0、fail-closed纸面0/30，明日isST补数+BLOCKED台账首行第一（2850_topic）。
+
+### ES节（自续写 2026-12-14 22:41，2846-2850全交正式过线0；修复件定版+首行实操准备，不扫阈值不换分半不包装）
+2851. turnover上限全量核：面板历史turnover最大值/分位核2846上限100草案是否误杀真实行，只核分布不改判据数值。交付 research/helper/2851_turnover上限核/（report.md、run.py、output.txt）
+2852. 2846修复版与2824原版对照定版建议：六项判据逐项diff+负例全集（2836+2843）复测，判可否替换正式验收器，只建议不擅自替换。交付 research/helper/2852_验收器定版/（report.md、run.py、output.txt）
+2853. G3台账定版方案：正式台账路径/表头v2/2847+2848合并writer（26字段+去重+表头守卫）一版命令干跑，标注DRYRUN不入正式台账。交付 research/helper/2853_台账定版方案/（report.md、run.py、output.txt）
+2854. 明日首行命令包终版：验收→定版writer→尾行核对三命令串联干跑（临时副本），任一步FAIL即停不出信号。交付 research/helper/2854_首行命令包/（report.md、run.py、output.txt）
+2855. DAILY_2026-12-14夜间十八更与明日交接：汇总打勾/正式过线0/明日第一优先，更新DAILY并留2855_topic三件。交付 research/helper/2855_topic/（report.md、run.py、output.txt）
