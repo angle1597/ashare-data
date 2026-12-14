@@ -1,0 +1,17 @@
+anchor 2696 path=/home/hatch/workspace/2696_task/report.md keys=10 missing=[]
+anchor 2700 path=/home/hatch/workspace/2700_task/2700_topic/report.md keys=3 missing=[]
+anchor 2697 path=/home/hatch/workspace/2697_task/report.md keys=3 missing=[]
+
+items_total=8 cleared=0 partial=1 uncleared=8
+[1] amount/turnover延段全空 | 状态=未清(部分进展) | 证据=2696:12-09/10/11/14 amount_nonnull=0、turnover_nonnull=0;2697:12-14新浪快照主板amount/turnoverratio非零3191/3193但明示不补历史、等价性未核实;2700:C4 FAIL、止日2026-12-08 | 还差=12-09/10/11历史三日补源;新浪amount/turnoverratio与baostock amount/turn逐值等价核对;落盘入面板 | 责任=历史段:baostock原通道(或等价历史源,未核实);今后:新浪快照每日落盘
+[2] 历史逐日名称集不可得/公告枚举覆盖完整性未核实 | 状态=未清 | 证据=2696:逐日对账只有当前名称锚141只,窗内成对入出集对差集不可见;巨潮column参数失效,宽词标题变体历史漏检率未核实 | 还差=历史逐日名称集来源或公告枚举全史覆盖完整性核实(漏检率量化) | 责任=巨潮hisAnnouncement枚举+PDF;交易所历史简称(可得性未核实)
+[3] 名称ST前缀=isST语义仅本窗验证 | 状态=未清 | 证据=2696:退市整理期「退市XX」简称不含ST、其baostock isST取值未核实;重组上市等非风险警示路径枚举未核实 | 还差=退市整理期样本isST取值核对;非风险警示状态变更路径枚举 | 责任=baostock isST定义/样本;巨潮公告
+[4] 历史已知段重构对账未做(全量前必过门) | 状态=未清 | 证据=2696:只做延段4日试算,已知段(如2026年内)逐日逐只对账未做;2700:重构集141未落盘、known掩码未更新 | 还差=已知段逐日重构 vs 面板已知isST(止12-08)逐只对账,差集逐只PDF解释 | 责任=本地面板已知isST + 巨潮公告全史枚举
+[5] PDF字段抽取失败率未统计 | 状态=未清 | 证据=2696:本窗主板4例PDF均可读(4/4),历史格式一致性与人工兜底量未核实;进展/叠加不toggle分类只本窗4例验证 | 还差=历史公告抽样抽取失败率统计;抽不出者人工兜底量与分类规则扩样验证 | 责任=巨潮static PDF样本
+[6] 窗前公告生效残留只核候选2只 | 状态=未清 | 证据=2696:窗前周其余14条进展/叠加主板条目未逐只读PDF;12-01前公告延段内生效可能性未核实(生效滞后数日为假设) | 还差=14条逐只PDF定生效日;更早公告生效滞后上界核实 | 责任=巨潮公告+PDF
+[7] baostock原通道恢复后交叉核对未做 | 状态=未清 | 证据=2696:重构集141与原通道延段isST逐只核对为解除前最后一道,通道未恢复;2700:路线1补拉验收门未过 | 还差=原通道恢复后延段isST逐只交叉核对(覆盖100%+重叠日逐值一致等验收门) | 责任=baostock原通道(可达环境)
+[8] 停牌无行股isST格处理口径未定 | 状态=未清 | 证据=2696:sz002717延段4日全无行等,无行日无格可填,「无行不填」与规则层缺行处理未定口径(未核实) | 还差=口径裁定并写入正式管线规则层(缺行处理与漏斗打印) | 责任=主控裁定+正式管线(非数据源问题)
+
+cross_check_2700: formal_signal_conditions=2/6 PASS, formal_signal_issued=0, 明日09:32 HALT
+verdict: 解除还差8/8项(其中第1项部分进展), fail-closed维持, 本项只汇总不解除, formal_pass=0
+checks=3/3 anchors PASS
