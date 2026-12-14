@@ -1,0 +1,136 @@
+{
+  "item": 2572,
+  "dry_run_only": true,
+  "cron_changed": false,
+  "formal_pass": 0,
+  "sample": {
+    "signal_id": "20261211-1-002197",
+    "code": "002197",
+    "record_price": 11.36,
+    "record_price_date": "2026-12-08",
+    "entry_open_actual": 10.6,
+    "dev_pct": -6.69,
+    "staleness_trading_days": 2,
+    "status": "unverified",
+    "unverified_fields": [
+      "fill_price",
+      "fill_shares",
+      "fill_amount",
+      "slippage_bps",
+      "planned_exit_date",
+      "exit_date_actual",
+      "exit_price_actual",
+      "cost_assumed_pct",
+      "ret_gross_pct",
+      "ret_net_pct"
+    ]
+  },
+  "tests": [
+    {
+      "test": "sample_1_real_entry_valid",
+      "expect_ok": true,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "test": "empty_guard_day_valid",
+      "expect_ok": true,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "test": "missing_signal_id_rejected",
+      "expect_ok": false,
+      "passed": true,
+      "errors": [
+        "signals[0]: missing key signal_id"
+      ]
+    },
+    {
+      "test": "null_record_price_rejected",
+      "expect_ok": false,
+      "passed": true,
+      "errors": [
+        "signals[0]: record_price null but not in unverified_fields",
+        "signals[0]: entry field record_price required non-null"
+      ]
+    },
+    {
+      "test": "missing_funnel_key_rejected",
+      "expect_ok": false,
+      "passed": true,
+      "errors": [
+        "funnel: missing key pool_n"
+      ]
+    },
+    {
+      "test": "bad_status_enum_rejected",
+      "expect_ok": false,
+      "passed": true,
+      "errors": [
+        "signals[0]: bad status 'bought'"
+      ]
+    },
+    {
+      "test": "duplicate_signal_id_rejected",
+      "expect_ok": false,
+      "passed": true,
+      "errors": [
+        "signals[1]: duplicate signal_id 20261211-1-002197"
+      ]
+    },
+    {
+      "test": "date_order_rejected",
+      "expect_ok": false,
+      "passed": true,
+      "errors": [
+        "signals[0]: date order entry_plan_date>exit_date_actual"
+      ]
+    },
+    {
+      "test": "fill_shares_not_100_rejected",
+      "expect_ok": false,
+      "passed": true,
+      "errors": [
+        "signals[0]: fill_shares must be multiple of 100"
+      ]
+    },
+    {
+      "test": "null_unverified_mismatch_rejected",
+      "expect_ok": false,
+      "passed": true,
+      "errors": [
+        "signals[0]: fill_price listed unverified but non-null"
+      ]
+    },
+    {
+      "test": "sensitive_email_rejected",
+      "expect_ok": false,
+      "passed": true,
+      "errors": [
+        "sensitive: email pattern present"
+      ]
+    },
+    {
+      "test": "trading_day_no_rows_rejected",
+      "expect_ok": false,
+      "passed": true,
+      "errors": [
+        "signals: trading day must have >=1 row (empty/no_signal row for denominator)"
+      ]
+    }
+  ],
+  "tests_passed": 12,
+  "tests_total": 12,
+  "ledger_rows": 2,
+  "ledger_cols": 31,
+  "files": [
+    "report.md",
+    "run.py",
+    "output.txt",
+    "results.json",
+    "sample_2026-12-11.json",
+    "sample_empty_2026-12-14.json",
+    "ledger.csv"
+  ]
+}
