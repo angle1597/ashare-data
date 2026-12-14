@@ -1,0 +1,103 @@
+{
+  "task": "2585 H00852 dividend tax-basis verification (2579 unverified item), diagnostic, formal_pass=0",
+  "formal_pass": 0,
+  "status": "unverified",
+  "index": {
+    "code": "H00852",
+    "name": "中证1000全收益指数",
+    "name_en": "CSI 1000 Total Return Index",
+    "price_code": "000852",
+    "price_name": "中证1000指数",
+    "verified_by": "2575 (csindex interface name fields)"
+  },
+  "tax_basis": "未核实 (pre-tax vs post-tax dividend reinvestment not confirmed from official methodology text)",
+  "searched_at": "2026-12-14",
+  "sources": [
+    {
+      "query": "中证指数 H00852 中证1000全收益指数 编制方案 分红 税",
+      "result": "no csindex.com.cn methodology document returned; fund prospectuses only, pointing to csindex site"
+    },
+    {
+      "query": "site:csindex.com.cn 全收益指数 分红 税后 税前 编制方案",
+      "result": "no results"
+    },
+    {
+      "query": "中证全收益指数计算 分红再投资 税前 税后",
+      "result": "no official tax-treatment statement; fund prospectuses only"
+    },
+    {
+      "query": "CSI 1000 Total Return Index H00852 methodology dividend tax",
+      "result": "no official methodology document returned"
+    },
+    {
+      "query": "\"H00852\" 全收益",
+      "result": "no relevant result"
+    },
+    {
+      "query": "中证指数 计算与维护细则 全收益指数 现金分红 除数修正",
+      "result": "prospectuses cite 计算与维护细则 on csindex site; text itself not returned"
+    },
+    {
+      "query": "\"中证1000指数编制方案\" 全收益",
+      "result": "no methodology text with tax treatment returned"
+    },
+    {
+      "query": "\"全收益指数\" \"中证指数有限公司\" 分红 再投资 除息",
+      "result": "no official tax-treatment statement returned"
+    },
+    {
+      "query": "\"CSI 1000 Total Return\" index factsheet",
+      "result": "no official factsheet returned"
+    },
+    {
+      "query": "\"计算与维护细则\" 中证指数 pdf 现金分红",
+      "result": "细则 text not returned"
+    },
+    {
+      "query": "沪深300全收益 H00300 分红 税前",
+      "result": "no analogous official statement returned"
+    },
+    {
+      "url": "https://www.csindex.com.cn/",
+      "result": "browser.open timed out (no HTTP status, no 403/429); not retried"
+    }
+  ],
+  "official_urls_attempted": [
+    "https://www.csindex.com.cn/"
+  ],
+  "prior_reports": [
+    "https://raw.githubusercontent.com/angle1597/ashare-data/main/research/helper/2575_topic/report.md",
+    "https://raw.githubusercontent.com/angle1597/ashare-data/main/research/helper/2579_topic/report.md"
+  ],
+  "http_403_429": "none encountered (csindex homepage fetch timed out, no HTTP status)",
+  "csv_check": {
+    "found": true,
+    "path": "/home/hatch/workspace/goals/goal-4/hidden_files/helper-1337/2575_topic/index_H00852_raw.csv",
+    "sha256": "2ed802a3602dd7ba56f56458c844e0a41c74378ee713360c3f81e82bbecdf8b7",
+    "sha_match": true,
+    "rows": 1522,
+    "first": "2020-09-01",
+    "last": "2026-12-11",
+    "base_close": 7217.76,
+    "end_close": 7270.59,
+    "terminal": 1.007319445368092
+  },
+  "terminals_2020-12-31_to_2026-11-30": {
+    "price_000852": 0.9426071282951702,
+    "total_return_H00852": 1.007319445368092,
+    "ratio": 1.0686524800528112,
+    "diff_pp": 0.0647123170729218
+  },
+  "hypothetical_withholding_scenarios": {
+    "0.1": {
+      "approx_net_terminal_if_gross": 1.0008482136608,
+      "delta_vs_reported_tr": -0.0064712317072921355
+    },
+    "0.2": {
+      "approx_net_terminal_if_gross": 0.9943769819535078,
+      "delta_vs_reported_tr": -0.012942463414584271
+    }
+  },
+  "scenario_note": "arithmetic materiality bound only; withholding fractions hypothetical, not asserted rates, compounding path ignored",
+  "implication": "2579 excess vs H00852 stands as computed; if H00852 is gross, true net benchmark is lower and excess understated by at most scenario delta; direction does not upgrade any conclusion"
+}
