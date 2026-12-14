@@ -1,0 +1,41 @@
+PANEL shape=1500x3446 cells=5169000 days=2020-09-28..2026-12-08 syms=3446
+DUP days_dup=0 syms_dup=0 days_monotonic=True
+MISS O nonfinite=442347 rate=0.0856 zero=0 neg=0
+MISS H nonfinite=442347 rate=0.0856 zero=0 neg=0
+MISS L nonfinite=442347 rate=0.0856 zero=0 neg=0
+MISS C nonfinite=442347 rate=0.0856 zero=0 neg=0
+MISS V nonfinite=445455 rate=0.0862 zero=538 neg=0
+TRADED cells=4726653 rate=0.9144 per_day_min=2966 per_day_max=3202 per_day_last=3192
+NEVER_TRADED stocks=75/3446
+OHLC checked=4726653 H<max(O,C)=0 L>min(O,C)=0 H<L=0
+VOL traded_V0=538 traded_Vnan=3108
+CFFILL filled_cells=139588 rate_of_cells=0.0270 still_nan_leading=302759
+CFFILL max_consecutive_missing_after_first_trade_days=1448
+BADRET |R|>0.25 count=25 rate_traded=0.000005 pos=10 neg=15
+BADRET R_bad mean=-0.0928 median=-0.2857 min=-0.8257 max=1.7774 sum=-2.32
+BADRET by_year {'2022': 3, '2023': 4, '2024': 7, '2025': 5, '2026': 6}
+RC_IMPACT cum_meanR=1.3448 cum_meanRc=1.3457 mean_daily_diff=-0.000000
+BS days_match=True syms_match=True
+ISST dtype=bool true_cells=202897 true_rate_traded=0.0418 last_day_true=140 (bool无NaN, 缺失不可见)
+AMT nonfinite=442122 zero_traded=524
+CLOSE_BS both=4726653 max_absdiff=366.837519 diff>0.01=505320 cbs_nonfinite=431279
+D3Y rows=2316429 cols=['date', 'code', 'symbol', 'open', 'high', 'low', 'close', 'volume', 'amount', 'prev_close', 'isST', 'turnover', 'source'] dup_date_symbol=0 ndays=728 range=2023-12-12..2026-12-14
+D3Y source {'local_v2_cache': 2303663, 'sina_kline': 12766}
+D3Y_MISS date empty=0 rate=0.0000
+D3Y_MISS code empty=0 rate=0.0000
+D3Y_MISS symbol empty=0 rate=0.0000
+D3Y_MISS open empty=0 rate=0.0000
+D3Y_MISS high empty=0 rate=0.0000
+D3Y_MISS low empty=0 rate=0.0000
+D3Y_MISS close empty=0 rate=0.0000
+D3Y_MISS volume empty=2114 rate=0.0009
+D3Y_MISS amount empty=14894 rate=0.0064
+D3Y_MISS prev_close empty=793 rate=0.0003
+D3Y_MISS isST empty=12766 rate=0.0055
+D3Y_MISS turnover empty=14894 rate=0.0064
+D3Y_MISS source empty=0 rate=0.0000
+D3Y_ISST fully_empty_days=['2026-12-09', '2026-12-10', '2026-12-11', '2026-12-14'] rows_in_them=12766
+UNRESOLVED 复权口径未核实(面板价疑不复权, manifest称不复权, 除权日跳空混入R靠|R|>25%抹零兜底, 官方preclose缺失)
+UNRESOLVED 北向日频全缺+2024-08-19后结构性终止(4017); 回购金额/价上限字段全缺(4017)
+UNRESOLVED isST 2026-12-09/10/11/14非空0/12766(4027), 面板isST止2026-12-08, 延段fail-closed
+formal_pass=0 trials=0 (数据盘点, 无回测)
