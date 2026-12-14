@@ -1,0 +1,64 @@
+== 本地data-3y缺口复核 ==
+2026-12-07 rows=3193 isST_nonnull=3193 isST1=140 amount_nonnull=3192 turnover_nonnull=3192
+2026-12-08 rows=3192 isST_nonnull=3192 isST1=140 amount_nonnull=3191 turnover_nonnull=3191
+2026-12-09 rows=3192 isST_nonnull=0 isST1=0 amount_nonnull=0 turnover_nonnull=0
+2026-12-10 rows=3192 isST_nonnull=0 isST1=0 amount_nonnull=0 turnover_nonnull=0
+2026-12-11 rows=3191 isST_nonnull=0 isST1=0 amount_nonnull=0 turnover_nonnull=0
+2026-12-14 rows=3191 isST_nonnull=0 isST1=0 amount_nonnull=0 turnover_nonnull=0
+
+== 通道A baostock query_history_k_data_plus ==
+baostock version=00.9.40
+login attempt1 error_code=10002007 error_msg=网络接收错误。
+login attempt2 error_code=10002007 error_msg=网络接收错误。
+通道A elapsed_s=5.0
+已知日isST一致 0/0 mismatch=[]
+延段样本格 ext_cells=0 isST_nonnull=0 amount_nonnull=0 turn_nonnull=0 preclose_nonnull=0
+延段逐日行数(样本13只) {} isST1 {}
+延段close对新浪段一致 0/0 maxdiff=0.0
+
+== 通道B 新浪hq.sinajs.cn名称ST前缀（当前状态） ==
+http=200 names={'sh603378': '*ST亚士', 'sz002743': 'ST富煌', 'sz002816': '*ST和科', 'sh600053': '*ST九鼎', 'sh600079': 'ST人福', 'sh600238': 'ST椰岛', 'sh600000': '浦发银行', 'sz000001': '平安银行', 'sz001234': '泰慕士', 'sh603900': '莱绅通灵', 'sz002999': '天禾股份', 'sz000972': '*ST中基', 'sh603778': 'ST国晟'}
+B核对 sh603378 name=*ST亚士 nameST=True baostock延段末isST=None 面板12-08isST=1
+B核对 sz002743 name=ST富煌 nameST=True baostock延段末isST=None 面板12-08isST=1
+B核对 sz002816 name=*ST和科 nameST=True baostock延段末isST=None 面板12-08isST=1
+B核对 sh600053 name=*ST九鼎 nameST=True baostock延段末isST=None 面板12-08isST=1
+B核对 sh600079 name=ST人福 nameST=True baostock延段末isST=None 面板12-08isST=1
+B核对 sh600238 name=ST椰岛 nameST=True baostock延段末isST=None 面板12-08isST=1
+B核对 sh600000 name=浦发银行 nameST=False baostock延段末isST=None 面板12-08isST=0
+B核对 sz000001 name=平安银行 nameST=False baostock延段末isST=None 面板12-08isST=0
+B核对 sz001234 name=泰慕士 nameST=False baostock延段末isST=None 面板12-08isST=0
+B核对 sh603900 name=莱绅通灵 nameST=False baostock延段末isST=None 面板12-08isST=0
+B核对 sz002999 name=天禾股份 nameST=False baostock延段末isST=None 面板12-08isST=0
+B核对 sz000972 name=*ST中基 nameST=True baostock延段末isST=None 面板12-08isST=1
+B核对 sh603778 name=ST国晟 nameST=True baostock延段末isST=None 面板12-08isST=None
+
+== 通道C 东财push2单探针（历史已知沙箱阻断，403/429即停） ==
+http=502（停，不绕过、不重试）
+
+== 通道D 腾讯qt.gtimg.cn名称（当前状态） ==
+通道D失败 error:TimeoutError:The read operation timed out
+
+== 通道E 新浪Market_Center.getHQNodeData（当前日快照） ==
+http=200 fields=['amount', 'buy', 'changepercent', 'code', 'high', 'low', 'mktcap', 'name', 'nmc', 'open', 'pb', 'per', 'pricechange', 'sell', 'settlement', 'symbol', 'ticktime', 'trade', 'turnoverratio', 'volume']
+sample0={'symbol': 'bj920000', 'code': '920000', 'name': '安徽凤凰', 'trade': '9.910', 'pricechange': 0.38, 'changepercent': 3.987, 'buy': '9.900', 'sell': '9.910', 'settlement': '9.530', 'open': '9.640', 'high': '10.180', 'low': '9.630', 'volume': 939109, 'amount': 9298415, 'ticktime': '15:30:00', 'per': 13.764, 'pb': 1.313, 'mktcap': 90854.88, 'nmc': 57075.579675, 'turnoverratio': 1.63057}
+
+== 通道F 巨潮hisAnnouncement风险警示事件 2026-12-08~14 ==
+实施退市风险警示 col=szse http=200 total=2 items=[['688130', '晶华微', '晶华微关于实施退市风险警示暨停牌的公告', 'finalpage/2026-12-12/1225722923.PDF'], ['002305', '*ST南置', '关于公司股票交易撤销退市风险警示及继续实施其他风险警示暨股票停复牌的公告', 'finalpage/2026-12-12/1225722908.PDF']]
+实施退市风险警示 col=sse http=200 total=2 items=[['688130', '晶华微', '晶华微关于实施退市风险警示暨停牌的公告', 'finalpage/2026-12-12/1225722923.PDF'], ['002305', '*ST南置', '关于公司股票交易撤销退市风险警示及继续实施其他风险警示暨股票停复牌的公告', 'finalpage/2026-12-12/1225722908.PDF']]
+撤销退市风险警示 col=szse http=200 total=1 items=[['002305', '*ST南置', '关于公司股票交易撤销退市风险警示及继续实施其他风险警示暨股票停复牌的公告', 'finalpage/2026-12-12/1225722908.PDF']]
+撤销退市风险警示 col=sse http=200 total=1 items=[['002305', '*ST南置', '关于公司股票交易撤销退市风险警示及继续实施其他风险警示暨股票停复牌的公告', 'finalpage/2026-12-12/1225722908.PDF']]
+实施其他风险警示 col=szse http=200 total=5 items=[['600735', 'ST新华锦', '新华锦关于公司股票被实施其他风险警示事项的进展公告', 'finalpage/2026-12-12/1225722940.PDF'], ['002305', '*ST南置', '关于公司股票交易撤销退市风险警示及继续实施其他风险警示暨股票停复牌的公告', 'finalpage/2026-12-12/1225722908.PDF'], ['300167', 'ST迪威迅', '关于公司及子公司银行账户被冻结暨股票交易叠加实施其他风险警示的公告', 'finalpage/2026-12-09/1225716869.PDF'], ['603778', '国晟科技', '关于实施其他风险警示暨停牌的公告', 'finalpage/2026-12-08/1225712843.PDF'], ['600818', 'ST中路', '关于公司股票被叠加实施其他风险警示的公告', 'finalpage/2026-12-08/1225712599.PDF']]
+实施其他风险警示 col=sse http=200 total=5 items=[['600735', 'ST新华锦', '新华锦关于公司股票被实施其他风险警示事项的进展公告', 'finalpage/2026-12-12/1225722940.PDF'], ['002305', '*ST南置', '关于公司股票交易撤销退市风险警示及继续实施其他风险警示暨股票停复牌的公告', 'finalpage/2026-12-12/1225722908.PDF'], ['300167', 'ST迪威迅', '关于公司及子公司银行账户被冻结暨股票交易叠加实施其他风险警示的公告', 'finalpage/2026-12-09/1225716869.PDF'], ['603778', '国晟科技', '关于实施其他风险警示暨停牌的公告', 'finalpage/2026-12-08/1225712843.PDF'], ['600818', 'ST中路', '关于公司股票被叠加实施其他风险警示的公告', 'finalpage/2026-12-08/1225712599.PDF']]
+撤销其他风险警示 col=szse http=200 total=1 items=[['002305', '*ST南置', '关于公司股票交易撤销退市风险警示及继续实施其他风险警示暨股票停复牌的公告', 'finalpage/2026-12-12/1225722908.PDF']]
+撤销其他风险警示 col=sse http=200 total=1 items=[['002305', '*ST南置', '关于公司股票交易撤销退市风险警示及继续实施其他风险警示暨股票停复牌的公告', 'finalpage/2026-12-12/1225722908.PDF']]
+
+事件股面板行(12-07..14)与当前名称:
+sh603778 panel_rows=[['2026-12-07', '5.03', '0'], ['2026-12-09', '4.530', ''], ['2026-12-10', '4.080', ''], ['2026-12-11', '3.670', ''], ['2026-12-14', '3.300', '']]
+sz002305 panel_rows=[['2026-12-07', '1.85', '1'], ['2026-12-08', '1.87', '1'], ['2026-12-09', '1.820', ''], ['2026-12-10', '1.840', ''], ['2026-12-11', '1.860', '']]
+sh600735 panel_rows=[['2026-12-07', '4.52', '1'], ['2026-12-08', '4.97', '1'], ['2026-12-09', '5.050', ''], ['2026-12-10', '5.070', ''], ['2026-12-11', '4.880', ''], ['2026-12-14', '4.940', '']]
+sh600818 panel_rows=[['2026-12-07', '6.73', '1'], ['2026-12-08', '6.61', '1'], ['2026-12-09', '6.230', ''], ['2026-12-10', '6.260', ''], ['2026-12-11', '6.890', ''], ['2026-12-14', '7.580', '']]
+sh688130 panel_rows=[]
+sz300167 panel_rows=[]
+事件股当前名称 http=200 {'sh603778': 'ST国晟', 'sz002305': '*ST南置', 'sh600735': 'ST新华锦', 'sh600818': 'ST中路', 'sh688130': '晶华微', 'sz300167': 'ST迪威迅'}
+
+network_calls=15 formal_pass=0
