@@ -1,0 +1,53 @@
+2488 incremental index 2474-2483 (continuing 2478 format)
+todo_bytes=1068044
+index_rows=10
+range=2474-2483
+local_results_json_files=10
+number_checks_passed=31
+formal_passing=0
+candidate_note=2480 both halves five_pass=5/5 candidate-with-notes only, not formal pass
+check 2474 odd_splice: 1.4728 in TODO conclusion = True
+check 2474 odd_t: 0.617 in TODO conclusion = True
+check 2474 even_splice: 1.2318 in TODO conclusion = True
+check 2474 even_t: 0.084 in TODO conclusion = True
+check 2475 overlap_approx: 2.3% in TODO conclusion = True
+check 2475 odd_excess_corr: 0.57 in TODO conclusion = True
+check 2475 even_excess_corr: 0.55 in TODO conclusion = True
+check 2476 med6250: 0.0199% in TODO conclusion = True
+check 2476 med12500: 0.0398% in TODO conclusion = True
+check 2476 gt1_zero: >1%为0 in TODO conclusion = True
+check 2477 odd_var95: 0.0298 in TODO conclusion = True
+check 2477 odd_min: -0.0618 in TODO conclusion = True
+check 2477 even_var95: 0.0258 in TODO conclusion = True
+check 2477 even_min: -0.0578 in TODO conclusion = True
+check 2477 neg_share: 0.4257 in TODO conclusion = True
+check 2478 rows10: 10行 in TODO conclusion = True
+check 2478 checks27: 27项 in TODO conclusion = True
+check 2478 gap403: 403 in TODO conclusion = True
+check 2479 be_0.0025: 0.0402 in TODO conclusion = True
+check 2479 be_0.005: 0.0285 in TODO conclusion = True
+check 2479 be_0.01: 0.0048 in TODO conclusion = True
+check 2479 f005: 0.05%/日 in TODO conclusion = True
+check 2480 odd_med05: 1.9995 in TODO conclusion = True
+check 2480 even_med05: 1.9144 in TODO conclusion = True
+check 2480 five5: 5/5 in TODO conclusion = True
+check 2481 did_max: +0.0017 in TODO conclusion = True
+check 2482 odd_uw: 奇211 in TODO conclusion = True
+check 2482 even_uw: 偶254 in TODO conclusion = True
+check 2483 trigger0: 触发0次 in TODO conclusion = True
+check 2483 w4_26: 26/30 in TODO conclusion = True
+check 2483 slip_unverified: 未核实 in TODO conclusion = True
+
+INDEX_TABLE
+| 编号 | 主题 | 一句结论（✅原文） | 关键数字核对（results.json） | 是否过线 |
+|---|---|---|---|---|
+| 2474 | 确定性合并滚动样本外奇偶：2462版2404口径前3年定参测下一年拼接终值与周t vs等权 | 确定性合并滚动拼接奇1.4728/偶1.2318均>等权但周t不显著（0.617/0.084），与随机版几乎无差，不升级正式过线0（2474_task）。 | odd rolling.splice.0.005.det.med_prod=1.4728 eqw_prod=1.1152 weekly.det.t_vsEQW=0.617；even rolling.splice.0.005.det.med_prod=1.2318 eqw_prod=1.1252 weekly.det.t_vsEQW=0.084 | 否（滚动周t不显著不升级；正式过线0） |
+| 2475 | 只amt与确定性冷门袖重叠：候选同日重叠率/收益相关奇偶，判两袖是否同一赌注 | 只amt与确定性袖持仓重叠仅约2.3%但超额相关0.57/0.55，大体同一因子赌注不可互作独立确认（2475_task）。 | odd overlap_det_vs_onlyamt.ov_det_pooled.med=2.29% corr.0.005.daily_excess_corr_det_amt.med=0.5717；even overlap_det_vs_onlyamt.ov_det_pooled.med=2.32% corr.0.005.daily_excess_corr_det_amt.med=0.5507 | 否（同一因子赌注不可互作独立确认；正式过线0） |
+| 2476 | 冷门单槽容量参与率：2466档单槽6250元/12500元对候选入场日成交额参与率分布与>1%占比奇偶 | 冷门单槽6250/12500参与率中位0.0199%/0.0398%、>1%为0，竞价量未核实只诊断（2476_task）。 | full capacity.6250.dist_pct.med=0.0199% 12500.med=0.0398%；gt.1.0.k全/奇/偶×两档=[0, 0, 0, 0, 0, 0]（均为0）；竞价量未核实（TODO结论） | 否（只诊断容量，竞价量未核实；正式过线0） |
+| 2477 | 合并候选周收益尾部：确定性合并奇偶周收益分位/最差10周/周VaR与等权对照，只描述尾部 | 合并周VaR95奇0.0298/偶0.0258浅于等权约0.046，最差周-0.0618/-0.0578，负周占比0.4257，只描述不升级（2477_task）。 | odd merged.0.005.tail.var95.med=0.0298（eqw var95=0.0451）min.med=-0.0618 neg_share.med=0.4257；even merged.0.005.tail.var95.med=0.0258（eqw var95=0.0468）min.med=-0.0578 neg_share.med=0.4257 | 否（只描述尾部不升级；正式过线0） |
+| 2478 | 增量索引2464-2473：续2442索引格式列编号/主题/一句结论/是否过线，数字取各results.json与TODO结论 | 增量索引2464-2473共10行生成、27项数字核对一致、2466 run.py 403缺口如实标，正式过线0（2478_task）。 | stats.index_rows=10 number_checks_passed=27 formal_passing=0 gap_2466_run_py=push 403 policy_denied, still not in repo (2469 audit GET404/PUT403) | 否（索引项，2466 run.py 403缺口如实标；正式过线0） |
+| 2479 | 确定性合并成本滑点压力奇偶：三档成本+日再平衡摩擦0.025/0.05/0.1%/日两半终值vs等权找共同平衡，与2450随机版对照 | 确定性合并共同平衡摩擦0.25/0.5/1%成本为0.0402/0.0285/0.0048%/日略宽于2450随机版，0.05%/日起两半全低于等权，实际换手未核实不升级正式过线0（2479_task）。 | common_breakeven.0.0025.det.f_common_pct_per_day=0.0402%/日（grid_both_above_eqw f=0.0005:False）；common_breakeven.0.005.det.f_common_pct_per_day=0.0285%/日（grid_both_above_eqw f=0.0005:False）；common_breakeven.0.01.det.f_common_pct_per_day=0.0048%/日（grid_both_above_eqw f=0.0005:False）；实际换手未核实（TODO结论） | 否（成本压力只量化余量，实际换手未核实不升级；正式过线0） |
+| 2480 | 只amt与W4合并50/50奇偶五线：只amt袖替代冷门袖与W4合并两半逐线，任一半不过只写文件降级观察 | 只amt+W4合并50/50奇偶两半五线5/5（1.9995/1.9144@0.5%）只称候选带注记：非独立确认、低于冷门合并、1%档低于等权，正式过线0（2480_task）。 | odd five_pass=5/5 merged.0.005.med=1.9995 merged.0.01.med=1.2781<eqw.terminal=1.3569；even five_pass=5/5 merged.0.005.med=1.9144 merged.0.01.med=1.2622<eqw.terminal=1.3691 | 否（两半五线5/5只称候选带注记：非独立确认、日再平衡成本未核实、1%档低于等权；正式过线0） |
+| 2481 | 冷门候选门开日成交额环境：门开日候选amt水平与门关日对照奇偶，判amt边际是否门环境代理 | amt边际非门纯环境代理：相对量门开/关近似不变、低amt优势门关仍在（DiD≤+0.0017），只诊断正式过线0（2481_task）。 | full marginal.B_r20off60.did=+0.0017 closed.low_minus_high_net05=+0.0044 gate_ratios.cand_rel_med_diff=+0.0040；odd marginal.B_r20off60.did=+0.0003 closed.low_minus_high_net05=+0.0050 gate_ratios.cand_rel_med_diff=+0.0164；even marginal.B_r20off60.did=+0.0010 closed.low_minus_high_net05=+0.0057 gate_ratios.cand_rel_med_diff=-0.0038（DiD为B池r20/off60口径；A池elig did约+0.0048未入TODO结论） | 否（只诊断不改规则；正式过线0） |
+| 2482 | 合并候选回撤持续期奇偶：确定性合并水下时长/恢复时长分布与等权对照，只描述 | 确定性合并最长水下奇211/偶254日约为等权一半，但段数更多且两半期末未恢复删失，只描述正式过线0（2482_task）。 | odd merged.0.005.dd.uw_max_all.med=211日（eqw uw_max_all=426）n_ep.med=56 censored.med=1；even merged.0.005.dd.uw_max_all.med=254日（eqw uw_max_all=429）n_ep.med=61 censored.med=1 | 否（只描述回撤持续期不升级；正式过线0） |
+| 2483 | 纸面判停规则历史回放：2466判停三条在2021-2026确定性合并曲线上回放触发次数/时点，判判停是否过松过紧，只诊断不改规则 | 2466判停三条历史回放触发0次合并层偏松，W4单袖越-0.30达26/30为盲区、滑点停未核实，只诊断不改规则（2483_task）。 | mdd_trigger_curves合计全/奇/偶=0/0/0（三档成本×主/物理NAV）；data_gap_panel.gap_days=0；full by_cost.0.005.sleeve_dd.w4_curves_beyond_030=26/30；full slippage.evaluable_legs=0 trigger=未核实 | 否（只诊断判停不改规则，滑点停未核实；正式过线0） |
