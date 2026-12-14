@@ -3236,8 +3236,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 2463. amt最低尾拖累归因：2458 band1候选特征（价格/ST邻近/停牌/退市邻近）与band5对照，只画像不删档。交付 research/helper/2463_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 12:10 band1拖累不能用低价/ST/停牌/退市解释，差异在成交额水平与集中聚集，机制未核实只画像（2463_task）。
 
 ### CI节（自续写 2026-12-14 12:10，2459-2463全交；候选均带注记正式过线0，只派证伪实证，不扫阈值、不换分半）
-2464. 确定性合并剔2025拼接奇偶五线：2462版2423法两半逐线，判年代依赖。交付 research/helper/2464_task/（report.md+run.py+output.txt，按P2固定表）
-2465. 只amt整手资金压力：5万/20万八槽整手奇偶终值与买不进占比。交付 research/helper/2465_task/（report.md+run.py+output.txt，按P2固定表）
-2466. 合并候选前向纸面预注册表：冻结确定性合并规则/资金档/再平衡口径/判停规则一页清单，缺口写未核实。交付 research/helper/2466_task/（report.md+run.py+output.txt，按P2固定表）
-2467. 冷门候选amt水平绝对分档：amt_raw绝对金额五档（非分位）单笔与终值全/奇/偶，只诊断容量含义。交付 research/helper/2467_task/（report.md+run.py+output.txt，按P2固定表）
-2468. W4/冷门合并权重敏感性诊断：30/70与70/30两格奇偶终值回撤（不选权重只报全表）。交付 research/helper/2468_task/（report.md+run.py+output.txt，按P2固定表）
+2464. 确定性合并剔2025拼接奇偶五线：2462版2423法两半逐线，判年代依赖。交付 research/helper/2464_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 12:14 确定性合并剔2025拼接奇5/5偶3/5（偶seg2′0.9510、boot_p10 0.9888不过），加2025依赖降级注记正式过线0（2464_task）。
+2465. 只amt整手资金压力：5万/20万八槽整手奇偶终值与买不进占比。交付 research/helper/2465_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 12:14 只amt整手5万奇1.7273/偶1.8354损耗约-2%、买不进≤0.14%，20万损耗约-1%，只标注不升级（2465_task）。
+2466. 合并候选前向纸面预注册表：冻结确定性合并规则/资金档/再平衡口径/判停规则一页清单，缺口写未核实。交付 research/helper/2466_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 12:14 合并纸面预注册冻结（总10万=冷门5万8槽+W4 5万、判停三条、试填12-08候选3只/W4带前55只未核实），report/output/results已推、run.py推遇403停记未推缺口待补，正式过线0（2466_task）。
+2467. 冷门候选amt水平绝对分档：amt_raw绝对金额五档（非分位）单笔与终值全/奇/偶，只诊断容量含义。交付 research/helper/2467_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 12:14 amt绝对五档单笔U形非单调（abs1+0.0338仅n=66容量347万不可扩、abs5+0.0182），只诊断不选档正式过线0（2467_task）。
+2468. W4/冷门合并权重敏感性诊断：30/70与70/30两格奇偶终值回撤（不选权重只报全表）。交付 research/helper/2468_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 12:14 合并权重30/70奇2.1068/偶1.8801、70/30奇1.9441/偶2.0745两格两半5/5，不选权重不升级正式过线0（2468_task）。
+
+### CJ节（自续写 2026-12-14 12:14，2464-2468全交、2466 run.py 403缺口待补；候选均带年代/成本注记正式过线0，只派证伪实证，不扫阈值、不换分半、不选权重/档位）
+2469. 2466 run.py补推核查：核403原因（捕获payload、区分限流/内容拦截），限流则停记不重试风暴，能推则推后四文件逐字节核对。交付 research/helper/2469_task/（report.md+run.py+output.txt，按P2固定表）
+2470. 确定性合并留一年法奇偶：2462版逐年剔除拼接终值两半与2456随机版对照，量化单年贡献集中度。交付 research/helper/2470_task/（report.md+run.py+output.txt，按P2固定表）
+2471. 只amt留一年法奇偶：2455版逐年剔除拼接终值两半，判单年撑起与否。交付 research/helper/2471_task/（report.md+run.py+output.txt，按P2固定表）
+2472. 确定性合并整手资金压力：2466资金档（总10万两袖各5万）与总20万两档整手奇偶终值与买不进占比。交付 research/helper/2472_task/（report.md+run.py+output.txt，按P2固定表）
+2473. W4单票容量参与率：W4事件入场日成交额下5万/20万单票参与率分布与>1%/>5%占比两段对照，只诊断容量。交付 research/helper/2473_task/（report.md+run.py+output.txt，按P2固定表）
