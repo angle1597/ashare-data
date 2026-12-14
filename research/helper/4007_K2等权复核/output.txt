@@ -1,0 +1,31 @@
+DATA T=1500 N=3446 2020-09-28..2026-12-08
+WINDOW 2021-01-04..2026-11-30 days=1431 years=5.9132
+FUNNEL universe per_day mean=3446.0 median=3446 min=3446 max=3446 stock_days=4931226
+FUNNEL main_prefix per_day mean=3446.0 median=3446 min=3446 max=3446 stock_days=4931226
+FUNNEL +traded per_day mean=3155.4 median=3170 min=3013 max=3201 stock_days=4515378
+FUNNEL +nonST_PIT per_day mean=3028.6 median=3051 min=2819 max=3109 stock_days=4333895
+FUNNEL +Cf>=3 (=mask) per_day mean=2861.2 median=2883 min=2570 max=2996 stock_days=4094383
+GROSS a_PIT_lag1 terminal=1.3397 ann=+5.0694% maxDD=-0.3056 seg2021-23=1.2008 seg2024-26=1.1157 n_per_day mean=2861.1 min=2570 max=2996 target=1.3397 diff=-0.0000
+GROSS b_sameday_traded terminal=1.5206 ann=+7.3443% maxDD=-0.2962 seg2021-23=1.2702 seg2024-26=1.1971 n_per_day mean=2861.2 min=2570 max=2996
+GROSS b2_sameday_valid_K2 terminal=1.5202 ann=+7.3401% maxDD=-0.2963 seg2021-23=1.2701 seg2024-26=1.1969 n_per_day mean=2861.5 min=2571 max=2997 target=1.5202 diff=+0.0000
+GROSS diag_ALL_sameday_valid terminal=1.3631 ann=+5.3775% maxDD=-0.3079 seg2021-23=1.2165 seg2024-26=1.1205 n_per_day mean=3157.8 min=3016 max=3202
+GROSS diag_ALL_PIT_lag1 terminal=1.3572 ann=+5.3006% maxDD=-0.3086 seg2021-23=1.2148 seg2024-26=1.1172 n_per_day mean=3157.7 min=3015 max=3202
+RATIO b/a=1.1350 b2/a=1.1348
+TURNOVER a_PIT_lag1 total_oneway=14.6718 months=71 mean_monthly=0.2066 max_monthly=0.3179 ann_oneway=2.4812
+NET a_PIT_lag1 monthly_0.5pct_oneway terminal=1.2449 maxDD=-0.3120 drag=0.9292 in_1.41_1.44=False
+NET a_PIT_lag1 monthly_0.25pct_halfroundtrip terminal=1.2914 maxDD=-0.3088 drag=0.9640 in_1.41_1.44=False
+NET a_PIT_lag1 once_x0.995 terminal=1.3330 in_1.41_1.44=False
+NET a_PIT_lag1 annual_0.5pct terminal=1.3005 in_1.41_1.44=False
+TURNOVER b_sameday_traded total_oneway=14.7344 months=71 mean_monthly=0.2075 max_monthly=0.3142 ann_oneway=2.4918
+NET b_sameday_traded monthly_0.5pct_oneway terminal=1.4125 maxDD=-0.3029 drag=0.9289 in_1.41_1.44=True
+NET b_sameday_traded monthly_0.25pct_halfroundtrip terminal=1.4655 maxDD=-0.2996 drag=0.9638 in_1.41_1.44=False
+NET b_sameday_traded once_x0.995 terminal=1.5130 in_1.41_1.44=False
+NET b_sameday_traded annual_0.5pct terminal=1.4761 in_1.41_1.44=False
+TURNOVER b2_sameday_valid_K2 total_oneway=14.7230 months=71 mean_monthly=0.2074 max_monthly=0.3140 ann_oneway=2.4898
+NET b2_sameday_valid_K2 monthly_0.5pct_oneway terminal=1.4123 maxDD=-0.3029 drag=0.9290 in_1.41_1.44=True
+NET b2_sameday_valid_K2 monthly_0.25pct_halfroundtrip terminal=1.4653 maxDD=-0.2996 drag=0.9639 in_1.41_1.44=False
+NET b2_sameday_valid_K2 once_x0.995 terminal=1.5126 in_1.41_1.44=False
+NET b2_sameday_valid_K2 annual_0.5pct terminal=1.4758 in_1.41_1.44=False
+TRIALS calibers=3 (a PIT / b same-day / c cost x4 conversions) + 2 ALL diagnostics; descriptive benchmark audit, no threshold change
+formal_pass=0
+ELAPSED_SEC 7.3
