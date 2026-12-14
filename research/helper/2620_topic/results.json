@@ -1,0 +1,874 @@
+{
+ "task": "2620 W4 even 2026Q1 band event timing (diagnostic only, formal_pass=0): 2615 judged even 2026Q1 band_extra_side pattern Q1-unique; decompose the 5 even-Q1 events' date gaps and band_extra_side order, judge clustered vs dispersed, code-last-digit parity (even half only), 2615/2610 engine reused",
+ "panel": {
+  "T": 1500,
+  "N": 3446,
+  "first": "2020-09-28",
+  "last": "2026-12-08",
+  "main": 3446,
+  "main_odd": 1761,
+  "main_even": 1685,
+  "nav_start": "2021-01-04",
+  "nav_end": "2026-11-30"
+ },
+ "definition": {
+  "bandA": "log med(lu_band/limitup_pool), median segment, 30 seeds",
+  "bandB": "log med(w4/lu_other_noband)",
+  "additive": "per-event arm mean_log over pool candidates (invalid lot/no-exit = log0), A_day/B_day as 2615/2610",
+  "identity": "diff=A-B=X-Y, X=mean_log(lu_band)-mean_log(w4), Y=mean_log(limitup_pool)-mean_log(lu_other_noband); band_extra=lu_band minus w4",
+  "driver": "|X|>=|Y| and sign(X)=sign(diff) -> band_extra_side; elif sign(-Y)=sign(diff) -> pool_extra_side; else offsetting (2610 verbatim)",
+  "timing": "events sorted by entry date; offset = en - quarter segment start index (trading days); gaps in trading-day index and calendar days"
+ },
+ "criteria": "two descriptive dimensions, pre-stated coarse cutoffs, no scan: (1) quarter position: first-event position ratio>=0.5 and first-last span ratio<=0.5 -> late-quarter clustered; span ratio>=2/3 -> dispersed over quarter; else intermediate. (2) band within window: band not all consecutive and band span>=half of all-event span and band gap CV<=0.5 -> dispersed/evenly spaced within window; band all consecutive and max band gap<=2 trading days -> burst clustered; else intermediate",
+ "trials": "median cells even half x (2026 year + 2026Q1) x4 arms x30 seeds x3 costs; additive even 2026Q1 @0.5% deterministic 5 events; thresholds fixed, no scan, split=code_last_digit_only",
+ "execution": "未核实",
+ "rolling_oos": "未核实（本项未做滚动样本外）",
+ "formal_pass": 0,
+ "universes": {
+  "even": {
+   "median_cells": {
+    "2026": {
+     "seg_start": "2026-01-05",
+     "seg_end": "2026-11-30",
+     "w4_days": 34,
+     "w4_signals": 45,
+     "by_cost": {
+      "0.0025": {
+       "med": {
+        "limitup_pool": 0.8231017188097409,
+        "lu_band": 0.702742901851696,
+        "lu_other_noband": 0.7576528618873155,
+        "w4": 0.7845769097214382
+       },
+       "bandA_log": -0.1580886789869609,
+       "bandB_log": 0.034919289082835224,
+       "shap_log": -0.06158469495206284,
+       "diff_AminusB": -0.19300796806979614
+      },
+      "0.005": {
+       "med": {
+        "limitup_pool": 0.7731790013505309,
+        "lu_band": 0.6559143175798869,
+        "lu_other_noband": 0.7086840508390058,
+        "w4": 0.736716780926485
+       },
+       "bandA_log": -0.16448042188880171,
+       "bandB_log": 0.03879373118691142,
+       "shap_log": -0.06284334535094514,
+       "diff_AminusB": -0.20327415307571314
+      },
+      "0.01": {
+       "med": {
+        "limitup_pool": 0.6819447844125752,
+        "lu_band": 0.5711269226738631,
+        "lu_other_noband": 0.6197408091682483,
+        "w4": 0.6504460716062856
+       },
+       "bandA_log": -0.17733722694857212,
+       "bandB_log": 0.04835705062452974,
+       "shap_log": -0.06449008816202119,
+       "diff_AminusB": -0.22569427757310187
+      }
+     }
+    },
+    "2026Q1": {
+     "seg_start": "2026-01-05",
+     "seg_end": "2026-03-31",
+     "w4_days": 5,
+     "w4_signals": 5,
+     "by_cost": {
+      "0.0025": {
+       "med": {
+        "limitup_pool": 1.051297339027934,
+        "lu_band": 0.9963795172499743,
+        "lu_other_noband": 0.970462699790416,
+        "w4": 1.1162003557783047
+       },
+       "bandA_log": -0.05365201503085468,
+       "bandB_log": 0.13991268923743155,
+       "shap_log": 0.04313033710328844,
+       "diff_AminusB": -0.19356470426828623
+      },
+      "0.005": {
+       "med": {
+        "limitup_pool": 1.0391093607573536,
+        "lu_band": 0.9846069151319817,
+        "lu_other_noband": 0.958681758686342,
+        "w4": 1.1035146164880798
+       },
+       "bandA_log": -0.05387675075199245,
+       "bandB_log": 0.14069629841287765,
+       "shap_log": 0.0434097738304426,
+       "diff_AminusB": -0.1945730491648701
+      },
+      "0.01": {
+       "med": {
+        "limitup_pool": 1.0150716583050698,
+        "lu_band": 0.9613950522815039,
+        "lu_other_noband": 0.9354623884873265,
+        "w4": 1.0784886545723722
+       },
+       "bandA_log": -0.05432907922090837,
+       "bandB_log": 0.1422750059486936,
+       "shap_log": 0.043972963363892614,
+       "diff_AminusB": -0.19660408516960198
+      }
+     }
+    }
+   },
+   "additive": {
+    "2026Q1": {
+     "0.005": {
+      "summary": {
+       "year": 2026,
+       "q": 1,
+       "cost": 0.005,
+       "n_events": 5,
+       "sum_A": -0.06617456717843864,
+       "sum_B": 0.0968507313985198,
+       "sum_shap": 0.015338082110040582,
+       "sum_diff": -0.16302529857695844,
+       "sum_X": -0.12335465310458303,
+       "sum_Y": 0.03967064547237539,
+       "gross_abs_diff": 0.16302529857695844,
+       "gross_abs_X": 0.18019914575214696,
+       "gross_abs_Y": 0.07636940119745225,
+       "top1_absdiff_date": "2026-03-16",
+       "top1_absdiff": 0.04905650504978855,
+       "top1_share_gross_diff": 0.3009134501086696,
+       "concord_counts": {
+        "both_neg": 1,
+        "both_pos": 1,
+        "discordant": 3
+       },
+       "driver_counts": {
+        "band_extra_side": 3,
+        "pool_extra_side": 2,
+        "offsetting": 0,
+        "zero_diff": 0
+       },
+       "sum_shap_both_neg": -0.02597980617104144,
+       "sum_diff_both_neg": -2.8083904438650636e-05,
+       "sum_diff_discordant": -0.1184004817459906,
+       "max_identity_err": 1.3877787807814457e-17,
+       "max_Xextra_err": 1.3877787807814457e-17,
+       "max_Yextra_err": 1.6046192152785466e-17,
+       "subset_viol_w4_band": 0,
+       "subset_viol_other_pool": 0
+      },
+      "events": [
+       {
+        "date": "2026-02-24",
+        "en": 1305,
+        "arms": {
+         "limitup_pool": {
+          "n_pool": 9,
+          "n_valid": 9,
+          "mean_log": 0.03708372886318044,
+          "mean_r": 0.04347292220232827
+         },
+         "lu_band": {
+          "n_pool": 1,
+          "n_valid": 1,
+          "mean_log": 0.010314620927124532,
+          "mean_r": 0.01572847682119205
+         },
+         "lu_other_noband": {
+          "n_pool": 1,
+          "n_valid": 1,
+          "mean_log": 0.010314620927124532,
+          "mean_r": 0.01572847682119205
+         },
+         "w4": {
+          "n_pool": 1,
+          "n_valid": 1,
+          "mean_log": 0.010314620927124532,
+          "mean_r": 0.01572847682119205
+         }
+        },
+        "band_extra": {
+         "n_pool": 0,
+         "n_valid": 0,
+         "mean_log": 0.0,
+         "mean_r": null
+        },
+        "pool_extra": {
+         "n_pool": 8,
+         "n_valid": 8,
+         "mean_log": 0.04042986735518743,
+         "mean_r": 0.0469409778749703
+        },
+        "band_extra_codes": [],
+        "pool_extra_codes": [
+         "sh600410",
+         "sh600984",
+         "sh601890",
+         "sh603466",
+         "sh603960",
+         "sz000890",
+         "sz002498",
+         "sz002510"
+        ],
+        "w4_codes": [
+         "sz000798"
+        ],
+        "subset": {
+         "w4_in_band": 1,
+         "w4_n": 1,
+         "other_in_pool": 1,
+         "other_n": 1,
+         "w4_in_other": 1
+        },
+        "A_day": -0.026769107936055907,
+        "B_day": 0.0,
+        "shap_day": -0.013384553968027953,
+        "diff_day": -0.026769107936055907,
+        "X_day": 0.0,
+        "Y_day": 0.026769107936055907,
+        "X_extra_form": 0.0,
+        "Y_extra_form": 0.026769107936055907,
+        "concord": "discordant",
+        "driver": "pool_extra_side"
+       },
+       {
+        "date": "2026-03-04",
+        "en": 1311,
+        "arms": {
+         "limitup_pool": {
+          "n_pool": 33,
+          "n_valid": 33,
+          "mean_log": -0.05343875334077445,
+          "mean_r": -0.047078534783724375
+         },
+         "lu_band": {
+          "n_pool": 4,
+          "n_valid": 4,
+          "mean_log": -0.01076755240322579,
+          "mean_r": -0.0011862711405045412
+         },
+         "lu_other_noband": {
+          "n_pool": 2,
+          "n_valid": 2,
+          "mean_log": -0.05623933851141176,
+          "mean_r": -0.04447026812538962
+         },
+         "w4": {
+          "n_pool": 1,
+          "n_valid": 1,
+          "mean_log": 0.031028595352666083,
+          "mean_r": 0.04013377926421424
+         }
+        },
+        "band_extra": {
+         "n_pool": 3,
+         "n_valid": 3,
+         "mean_log": -0.024699601655189748,
+         "mean_r": -0.014959621275410803
+        },
+        "pool_extra": {
+         "n_pool": 31,
+         "n_valid": 31,
+         "mean_log": -0.0532580704265398,
+         "mean_r": -0.04724681005200403
+        },
+        "band_extra_codes": [
+         "sh600714",
+         "sh601866",
+         "sh603080"
+        ],
+        "pool_extra_codes": [
+         "sh600026",
+         "sh600028",
+         "sh600108",
+         "sh600256",
+         "sh600428",
+         "sh600688",
+         "sh600714",
+         "sh600722",
+         "sh600792",
+         "sh600798",
+         "sh600938",
+         "sh600956",
+         "sh600968",
+         "sh601022",
+         "sh601808",
+         "sh601866",
+         "sh601872",
+         "sh603080",
+         "sh603616",
+         "sh603706",
+         "sh605368",
+         "sz000096",
+         "sz000968",
+         "sz002040",
+         "sz002350",
+         "sz002506",
+         "sz002554",
+         "sz002700",
+         "sz002828",
+         "sz002952",
+         "sz002980"
+        ],
+        "w4_codes": [
+         "sh603778"
+        ],
+        "subset": {
+         "w4_in_band": 1,
+         "w4_n": 1,
+         "other_in_pool": 2,
+         "other_n": 2,
+         "w4_in_other": 1
+        },
+        "A_day": 0.042671200937548656,
+        "B_day": 0.08726793386407784,
+        "shap_day": 0.06496956740081325,
+        "diff_day": -0.04459673292652919,
+        "X_day": -0.04179614775589187,
+        "Y_day": 0.002800585170637311,
+        "X_extra_form": -0.041796147755891876,
+        "Y_extra_form": 0.002800585170637295,
+        "concord": "both_pos",
+        "driver": "band_extra_side"
+       },
+       {
+        "date": "2026-03-16",
+        "en": 1319,
+        "arms": {
+         "limitup_pool": {
+          "n_pool": 25,
+          "n_valid": 25,
+          "mean_log": 0.003362250158767146,
+          "mean_r": 0.01101197854865886
+         },
+         "lu_band": {
+          "n_pool": 4,
+          "n_valid": 4,
+          "mean_log": -0.010145693137757324,
+          "mean_r": -0.0029535541605510696
+         },
+         "lu_other_noband": {
+          "n_pool": 4,
+          "n_valid": 4,
+          "mean_log": 0.01775995071763569,
+          "mean_r": 0.025608383856930678
+         },
+         "w4": {
+          "n_pool": 1,
+          "n_valid": 1,
+          "mean_log": 0.053308512470899766,
+          "mean_r": 0.06949352179034163
+         }
+        },
+        "band_extra": {
+         "n_pool": 3,
+         "n_valid": 3,
+         "mean_log": -0.031297095007309685,
+         "mean_r": -0.027102579477515303
+        },
+        "pool_extra": {
+         "n_pool": 21,
+         "n_valid": 21,
+         "mean_log": 0.0006198310046969461,
+         "mean_r": 0.0082317108708928
+        },
+        "band_extra_codes": [
+         "sh600232",
+         "sh600746",
+         "sz002084"
+        ],
+        "pool_extra_codes": [
+         "sh600226",
+         "sh600232",
+         "sh600234",
+         "sh600722",
+         "sh600726",
+         "sh600746",
+         "sh601218",
+         "sh603062",
+         "sh603248",
+         "sh603280",
+         "sh603366",
+         "sh603538",
+         "sh603558",
+         "sh605222",
+         "sz000890",
+         "sz002056",
+         "sz002084",
+         "sz002382",
+         "sz002438",
+         "sz002470",
+         "sz000010"
+        ],
+        "w4_codes": [
+         "sh600756"
+        ],
+        "subset": {
+         "w4_in_band": 1,
+         "w4_n": 1,
+         "other_in_pool": 4,
+         "other_n": 4,
+         "w4_in_other": 1
+        },
+        "A_day": -0.01350794329652447,
+        "B_day": 0.035548561753264075,
+        "shap_day": 0.011020309228369803,
+        "diff_day": -0.04905650504978855,
+        "X_day": -0.06345420560865708,
+        "Y_day": -0.014397700558868545,
+        "X_extra_form": -0.06345420560865708,
+        "Y_extra_form": -0.014397700558868545,
+        "concord": "discordant",
+        "driver": "band_extra_side"
+       },
+       {
+        "date": "2026-03-23",
+        "en": 1324,
+        "arms": {
+         "limitup_pool": {
+          "n_pool": 14,
+          "n_valid": 14,
+          "mean_log": 0.04218256908787351,
+          "mean_r": 0.05101064362317869
+         },
+         "lu_band": {
+          "n_pool": 2,
+          "n_valid": 2,
+          "mean_log": 0.016188720964612744,
+          "mean_r": 0.022735584333910985
+         },
+         "lu_other_noband": {
+          "n_pool": 2,
+          "n_valid": 2,
+          "mean_log": 0.013732238859652902,
+          "mean_r": 0.020862470104317743
+         },
+         "w4": {
+          "n_pool": 1,
+          "n_valid": 1,
+          "mean_log": -0.012233525359169212,
+          "mean_r": -0.007259528130671544
+         }
+        },
+        "band_extra": {
+         "n_pool": 1,
+         "n_valid": 1,
+         "mean_log": 0.0446109672883947,
+         "mean_r": 0.052730696798493515
+        },
+        "pool_extra": {
+         "n_pool": 12,
+         "n_valid": 12,
+         "mean_log": 0.046924290792576935,
+         "mean_r": 0.05603533920965551
+        },
+        "band_extra_codes": [
+         "sh600726"
+        ],
+        "pool_extra_codes": [
+         "sh600310",
+         "sh600396",
+         "sh600726",
+         "sh603026",
+         "sh603538",
+         "sh603778",
+         "sh605050",
+         "sz000862",
+         "sz002150",
+         "sz002256",
+         "sz002310",
+         "sz002428"
+        ],
+        "w4_codes": [
+         "sh600604"
+        ],
+        "subset": {
+         "w4_in_band": 1,
+         "w4_n": 1,
+         "other_in_pool": 2,
+         "other_n": 2,
+         "w4_in_other": 1
+        },
+        "A_day": -0.025993848123260766,
+        "B_day": -0.025965764218822115,
+        "shap_day": -0.02597980617104144,
+        "diff_day": -2.8083904438650636e-05,
+        "X_day": 0.028422246323781958,
+        "Y_day": 0.02845033022822061,
+        "X_extra_form": 0.028422246323781954,
+        "Y_extra_form": 0.028450330228220598,
+        "concord": "both_neg",
+        "driver": "pool_extra_side"
+       },
+       {
+        "date": "2026-03-27",
+        "en": 1328,
+        "arms": {
+         "limitup_pool": {
+          "n_pool": 19,
+          "n_valid": 19,
+          "mean_log": 0.012130311503177319,
+          "mean_r": 0.025346404773854993
+         },
+         "lu_band": {
+          "n_pool": 3,
+          "n_valid": 3,
+          "mean_log": -0.030444557256968836,
+          "mean_r": -0.03264928375985835
+         },
+         "lu_other_noband": {
+          "n_pool": 1,
+          "n_valid": 1,
+          "mean_log": 0.016081988806847206,
+          "mean_r": 0.021929824561403466
+         },
+         "w4": {
+          "n_pool": 1,
+          "n_valid": 1,
+          "mean_log": 0.016081988806847206,
+          "mean_r": 0.021929824561403466
+         }
+        },
+        "band_extra": {
+         "n_pool": 2,
+         "n_valid": 2,
+         "mean_log": -0.053707830288876865,
+         "mean_r": -0.05993883792048926
+        },
+        "pool_extra": {
+         "n_pool": 18,
+         "n_valid": 18,
+         "mean_log": 0.011910773875195658,
+         "mean_r": 0.025536214785657856
+        },
+        "band_extra_codes": [
+         "sh600726",
+         "sz002782"
+        ],
+        "pool_extra_codes": [
+         "sh600726",
+         "sh600780",
+         "sh600800",
+         "sh600844",
+         "sh601908",
+         "sh603026",
+         "sh603520",
+         "sh603538",
+         "sz000720",
+         "sz000722",
+         "sz000968",
+         "sz002192",
+         "sz002692",
+         "sz002782",
+         "sz002902",
+         "sz003018",
+         "sh603272",
+         "sz002082"
+        ],
+        "w4_codes": [
+         "sh600682"
+        ],
+        "subset": {
+         "w4_in_band": 1,
+         "w4_n": 1,
+         "other_in_pool": 1,
+         "other_n": 1,
+         "w4_in_other": 1
+        },
+        "A_day": -0.042574868760146156,
+        "B_day": 0.0,
+        "shap_day": -0.021287434380073078,
+        "diff_day": -0.042574868760146156,
+        "X_day": -0.04652654606381604,
+        "Y_day": -0.003951677303669887,
+        "X_extra_form": -0.04652654606381605,
+        "Y_extra_form": -0.003951677303669887,
+        "concord": "discordant",
+        "driver": "band_extra_side"
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ "timing2620": {
+  "quarter": {
+   "seg_start": "2026-01-05",
+   "seg_end": "2026-03-31",
+   "trading_days": 56,
+   "span_trading": 55,
+   "note": "segment-end day signals excluded (en<b), as 2615"
+  },
+  "events": [
+   {
+    "order": 1,
+    "date": "2026-02-24",
+    "en": 1305,
+    "offset": 30,
+    "pos_ratio": 0.5454545454545454,
+    "driver": "pool_extra_side",
+    "concord": "discordant",
+    "diff": -0.026769107936055907,
+    "X": 0.0,
+    "Y": 0.026769107936055907,
+    "A": -0.026769107936055907,
+    "B": 0.0,
+    "gap_trading": null,
+    "gap_calendar": null,
+    "cum_diff": -0.026769107936055907,
+    "cum_band_diff": 0.0,
+    "band_extra_n": 0,
+    "band_extra_mean_r": null,
+    "w4_mean_r": 0.01572847682119205,
+    "w4_codes": [
+     "sz000798"
+    ]
+   },
+   {
+    "order": 2,
+    "date": "2026-03-04",
+    "en": 1311,
+    "offset": 36,
+    "pos_ratio": 0.6545454545454545,
+    "driver": "band_extra_side",
+    "concord": "both_pos",
+    "diff": -0.04459673292652919,
+    "X": -0.04179614775589187,
+    "Y": 0.002800585170637311,
+    "A": 0.042671200937548656,
+    "B": 0.08726793386407784,
+    "gap_trading": 6,
+    "gap_calendar": 8,
+    "cum_diff": -0.0713658408625851,
+    "cum_band_diff": -0.04459673292652919,
+    "band_extra_n": 3,
+    "band_extra_mean_r": -0.014959621275410803,
+    "w4_mean_r": 0.04013377926421424,
+    "w4_codes": [
+     "sh603778"
+    ]
+   },
+   {
+    "order": 3,
+    "date": "2026-03-16",
+    "en": 1319,
+    "offset": 44,
+    "pos_ratio": 0.8,
+    "driver": "band_extra_side",
+    "concord": "discordant",
+    "diff": -0.04905650504978855,
+    "X": -0.06345420560865708,
+    "Y": -0.014397700558868545,
+    "A": -0.01350794329652447,
+    "B": 0.035548561753264075,
+    "gap_trading": 8,
+    "gap_calendar": 12,
+    "cum_diff": -0.12042234591237365,
+    "cum_band_diff": -0.09365323797631774,
+    "band_extra_n": 3,
+    "band_extra_mean_r": -0.027102579477515303,
+    "w4_mean_r": 0.06949352179034163,
+    "w4_codes": [
+     "sh600756"
+    ]
+   },
+   {
+    "order": 4,
+    "date": "2026-03-23",
+    "en": 1324,
+    "offset": 49,
+    "pos_ratio": 0.8909090909090909,
+    "driver": "pool_extra_side",
+    "concord": "both_neg",
+    "diff": -2.8083904438650636e-05,
+    "X": 0.028422246323781958,
+    "Y": 0.02845033022822061,
+    "A": -0.025993848123260766,
+    "B": -0.025965764218822115,
+    "gap_trading": 5,
+    "gap_calendar": 7,
+    "cum_diff": -0.1204504298168123,
+    "cum_band_diff": -0.09365323797631774,
+    "band_extra_n": 1,
+    "band_extra_mean_r": 0.052730696798493515,
+    "w4_mean_r": -0.007259528130671544,
+    "w4_codes": [
+     "sh600604"
+    ]
+   },
+   {
+    "order": 5,
+    "date": "2026-03-27",
+    "en": 1328,
+    "offset": 53,
+    "pos_ratio": 0.9636363636363636,
+    "driver": "band_extra_side",
+    "concord": "discordant",
+    "diff": -0.042574868760146156,
+    "X": -0.04652654606381604,
+    "Y": -0.003951677303669887,
+    "A": -0.042574868760146156,
+    "B": 0.0,
+    "gap_trading": 4,
+    "gap_calendar": 4,
+    "cum_diff": -0.16302529857695847,
+    "cum_band_diff": -0.1362281067364639,
+    "band_extra_n": 2,
+    "band_extra_mean_r": -0.05993883792048926,
+    "w4_mean_r": 0.021929824561403466,
+    "w4_codes": [
+     "sh600682"
+    ]
+   }
+  ],
+  "sequence": "PBBPB",
+  "sequence_legend": "B=band_extra_side P=pool_extra_side",
+  "transitions": 3,
+  "runs": [
+   {
+    "driver": "pool_extra_side",
+    "length": 1
+   },
+   {
+    "driver": "band_extra_side",
+    "length": 2
+   },
+   {
+    "driver": "pool_extra_side",
+    "length": 1
+   },
+   {
+    "driver": "band_extra_side",
+    "length": 1
+   }
+  ],
+  "max_band_run": 2,
+  "first_date": "2026-02-24",
+  "last_date": "2026-03-27",
+  "first_offset": 30,
+  "first_pos_ratio": 0.5454545454545454,
+  "last_offset": 53,
+  "last_pos_ratio": 0.9636363636363636,
+  "lead_in_trading": 30,
+  "tail_trading": 2,
+  "span_trading": 23,
+  "span_calendar": 31,
+  "span_ratio": 0.41818181818181815,
+  "gaps_trading": {
+   "n": 4,
+   "values": [
+    6,
+    8,
+    5,
+    4
+   ],
+   "mean": 5.75,
+   "median": 5.5,
+   "min": 4,
+   "max": 8,
+   "std": 1.479019945774904,
+   "cv": 0.2572208601347659
+  },
+  "gaps_calendar": {
+   "n": 4,
+   "values": [
+    8,
+    12,
+    7,
+    4
+   ],
+   "mean": 7.75,
+   "median": 7.5,
+   "min": 4,
+   "max": 12,
+   "std": 2.8613807855648994,
+   "cv": 0.369210423943858
+  },
+  "band": {
+   "dates": [
+    "2026-03-04",
+    "2026-03-16",
+    "2026-03-27"
+   ],
+   "orders": [
+    2,
+    3,
+    5
+   ],
+   "offsets": [
+    36,
+    44,
+    53
+   ],
+   "span_trading": 17,
+   "span_calendar": 23,
+   "span_ratio_quarter": 0.3090909090909091,
+   "span_share_all_span": 0.7391304347826086,
+   "gaps_trading": {
+    "n": 2,
+    "values": [
+     8,
+     9
+    ],
+    "mean": 8.5,
+    "median": 8.5,
+    "min": 8,
+    "max": 9,
+    "std": 0.5,
+    "cv": 0.058823529411764705
+   },
+   "gaps_calendar": {
+    "n": 2,
+    "values": [
+     12,
+     11
+    ],
+    "mean": 11.5,
+    "median": 11.5,
+    "min": 11,
+    "max": 12,
+    "std": 0.5,
+    "cv": 0.043478260869565216
+   },
+   "sum_diff": -0.1362281067364639,
+   "all_consecutive": false
+  },
+  "months": {
+   "01": {
+    "n_events": 0,
+    "n_band": 0,
+    "q_trading_days": 20
+   },
+   "02": {
+    "n_events": 1,
+    "n_band": 0,
+    "q_trading_days": 14
+   },
+   "03": {
+    "n_events": 4,
+    "n_band": 3,
+    "q_trading_days": 22
+   }
+  },
+  "thirds_events": [
+   0,
+   2,
+   3
+  ],
+  "thirds_band": [
+   0,
+   1,
+   2
+  ],
+  "halves_events": [
+   0,
+   5
+  ],
+  "uniform_gap_trading_ref": 11.2,
+  "judgement": {
+   "quarter_position": "后段聚集",
+   "band_within_window": "窗口内散布(等距)",
+   "combined": "后段聚集+band窗口内散布(等距)"
+  }
+ }
+}
