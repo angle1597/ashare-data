@@ -1,0 +1,63 @@
+/home/hatch/workspace/helper3086_3090/3087_阈值邻域审计/run.py:45: RuntimeWarning: All-NaN slice encountered
+  hi60 = np.full_like(C, np.nan); hi60[59:] = np.nanmax(sw(Hf, 60, axis=0), axis=2)
+INPUT 18w-work/data/cache_full5_v2.npz sha256=d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605
+INPUT 18w-work/bs_aligned_v2.npz sha256=9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf
+DATA T=1500 N=3446 2020-09-28..2026-12-08
+FULL window 2021-01-04..2026-11-30 days=1431
+FUNNEL cand/day median=4.0 mean=5.89 zero_days=203/1430 elig/day median=2856 cand_total=8425 cand_max=108 cand_p90=12.0 cand_p99=59.1
+BURST_DAYS thr>20 n=42/1430 share=0.0294 cand_on_burst=2035 skipped_entry_days_in_window=42
+REPLICA_OK sig_days=1430 burst_gt20=42
+EXACT_COUNT_TABLE cand_count days share_of_sig cand_sum_on_days
+EXACT k=18 days=6 share=0.0042 cand_sum=108
+EXACT k=19 days=5 share=0.0035 cand_sum=95
+EXACT k=20 days=3 share=0.0021 cand_sum=60
+EXACT k=21 days=2 share=0.0014 cand_sum=42
+EXACT k=22 days=3 share=0.0021 cand_sum=66
+EXACT k=23 days=2 share=0.0014 cand_sum=46
+EXACT_YEAR k=18 2021=0 2022=1 2023=2 2024=1 2025=2 2026=0
+EXACT_YEAR k=19 2021=0 2022=1 2023=1 2024=1 2025=2 2026=0
+EXACT_YEAR k=20 2021=0 2022=1 2023=0 2024=0 2025=1 2026=1
+EXACT_YEAR k=21 2021=0 2022=1 2023=0 2024=1 2025=0 2026=0
+EXACT_YEAR k=22 2021=0 2022=0 2023=1 2024=1 2025=1 2026=0
+EXACT_YEAR k=23 2021=0 2022=0 2023=0 2024=2 2025=0 2026=0
+DATE_LIST_21_23 (现行>20爆发日中的邻域下沿三档, 分档列)
+DATES k=21 n=2: 2022-10-20,2024-07-09
+DATES k=22 n=3: 2023-11-15,2024-08-06,2025-02-10
+DATES k=23 n=2: 2024-07-08,2024-08-15
+DATE_LIST_18_20 (现行>20不跳过、阈值下调才会翻转跳过的三档, 分档列)
+DATES k=18 n=6: 2022-06-06,2023-11-13,2023-11-14,2024-08-08,2025-03-03,2025-05-12
+DATES k=19 n=5: 2022-11-07,2023-02-17,2024-07-11,2025-02-13,2025-03-04
+DATES k=20 n=3: 2022-06-02,2025-02-18,2026-08-17
+OUTSIDE_NEIGHBORHOOD gt23_days=35 le17_days=1374 check_sum=1430 sig_days=1430
+GT23_YEAR 2021=0 2022=0 2023=0 2024=32 2025=1 2026=2
+GT23_CAND cand_sum=1881 cand_max=108
+THRESHOLD_FLIP_TABLE thr skip_sig_days skip_share skip_entry_days_in_window delta_vs_gt20 flip_in_days flip_out_days
+THR gt18 skip_sig_days=50 share=0.0350 skip_entry_days=50 delta_vs_gt20=+8 flip_in_vs_gt20=8 flip_out_vs_gt20=0
+THR gt19 skip_sig_days=45 share=0.0315 skip_entry_days=45 delta_vs_gt20=+3 flip_in_vs_gt20=3 flip_out_vs_gt20=0
+THR gt20 skip_sig_days=42 share=0.0294 skip_entry_days=42 delta_vs_gt20=+0 flip_in_vs_gt20=0 flip_out_vs_gt20=0
+THR gt21 skip_sig_days=40 share=0.0280 skip_entry_days=40 delta_vs_gt20=-2 flip_in_vs_gt20=0 flip_out_vs_gt20=2
+THR gt22 skip_sig_days=37 share=0.0259 skip_entry_days=37 delta_vs_gt20=-5 flip_in_vs_gt20=0 flip_out_vs_gt20=5
+THR gt23 skip_sig_days=35 share=0.0245 skip_entry_days=35 delta_vs_gt20=-7 flip_in_vs_gt20=0 flip_out_vs_gt20=7
+THR_YEAR gt18 2021=0 2022=3 2023=2 2024=37 2025=5 2026=3
+THR_YEAR gt19 2021=0 2022=2 2023=1 2024=36 2025=3 2026=3
+THR_YEAR gt20 2021=0 2022=1 2023=1 2024=36 2025=2 2026=2
+THR_YEAR gt21 2021=0 2022=0 2023=1 2024=35 2025=2 2026=2
+THR_YEAR gt22 2021=0 2022=0 2023=0 2024=34 2025=1 2026=2
+THR_YEAR gt23 2021=0 2022=0 2023=0 2024=32 2025=1 2026=2
+STEP_FLIP gt18->gt19 days_released=5 exact_k19_days=5
+STEP_FLIP gt19->gt20 days_released=3 exact_k20_days=3
+STEP_FLIP gt20->gt21 days_released=2 exact_k21_days=2
+STEP_FLIP gt21->gt22 days_released=3 exact_k22_days=3
+STEP_FLIP gt22->gt23 days_released=2 exact_k23_days=2
+SENSITIVITY_TABLE thr skip_sig_days term_med term_p10 term_p90 dd_med trades_med (30 seeds, cost=0.005, audit only, no selection)
+SENS thr=gt18 skip=50 med=2.5931 p10=2.1716 p90=3.3988 dd_med=-0.2812 trades_med=912 med_minus_gt20=-0.1376
+SENS thr=gt19 skip=45 med=2.7307 p10=2.1614 p90=3.7849 dd_med=-0.2797 trades_med=911 med_minus_gt20=+0.0000
+SENS thr=gt20 skip=42 med=2.7307 p10=2.1614 p90=3.7849 dd_med=-0.2797 trades_med=911 med_minus_gt20=+0.0000
+SENS thr=gt21 skip=40 med=2.7206 p10=2.1977 p90=3.1746 dd_med=-0.2819 trades_med=912 med_minus_gt20=-0.0101
+SENS thr=gt22 skip=37 med=2.9877 p10=2.2560 p90=3.4717 dd_med=-0.2754 trades_med=914 med_minus_gt20=+0.2570
+SENS thr=gt23 skip=35 med=2.7649 p10=2.2193 p90=3.4513 dd_med=-0.2781 trades_med=913 med_minus_gt20=+0.0342
+REPLICA_OK thr_gt20 med=2.7307
+SENS_RANGE med_min=2.5931 med_max=2.9877 med_spread=0.3946 gt20_med=2.7307 gt20_rank_desc=3/6 (rank仅描述, 不选优)
+TRIALS thresholds_audited=6 (gt18..gt23, all reported, none selected); multiple-comparison warning: same sample, highly correlated configs, best-of-6 is upward-biased and must not justify changing the threshold
+formal_pass=0
+ELAPSED_SEC 9.2
