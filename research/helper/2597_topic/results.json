@@ -1,0 +1,1124 @@
+{
+  "task": "2597 W4 band-term breakeven cost by year x parity (stress only, formal_pass=0): incremental round-trip cost delta on band arms only (lu_band+w4) on top of base 0.5% round-trip, solving yearly band Shapley log=0, 2589 engine/pools/year-reset reused; cost deducted once per round trip (not one-way), one-way equiv = round-trip/2",
+  "panel": {
+    "T": 1500,
+    "N": 3446,
+    "first": "2020-09-28",
+    "last": "2026-12-08",
+    "main": 3446,
+    "main_odd": 1761,
+    "main_even": 1685,
+    "nav_start": "2021-01-04",
+    "nav_end": "2026-11-30",
+    "ndays": 1431
+  },
+  "base_cost_roundtrip": 0.005,
+  "div_factor": 0.8,
+  "definition": {
+    "delta": "extra round-trip cost per trade on band arms only; noband arms stay at base 0.5%",
+    "breakeven_total_roundtrip": "0.5%+delta",
+    "oneway_equiv": "round-trip/2 arithmetic only, engine does not split buy/sell",
+    "uniform_cost_note": "band Shapley log near-invariant to common cost (asserted vs 2589 3 costs), so common-cost breakeven is ill-posed",
+    "unrealized_note": "segment-end unrealized marked at close with no cost deduction (2589 as-is); cushion slightly optimistic where unre_med>0"
+  },
+  "trials": "yearly 2 halves x6 years + segments 2x3 cells, each 4 arms x30 seeds baseline segment-run (72 segment-runs); 18 delta root solves by 70-step bisection on [-2%,+8%] round-trip (stress root-finding, counted in output evals); uniform-cost 3-level band log analytic repro 2x6x3; band/rp60/price thresholds fixed from 2589, no threshold scan, split=code_last_digit_only",
+  "execution": "未核实",
+  "rolling_oos": "未核实（本项未做滚动样本外）",
+  "formal_pass": 0,
+  "universes": {
+    "odd": {
+      "univ_main": 1761,
+      "w4_signals": 124,
+      "w4_signal_days": 106,
+      "yearly": {
+        "2021": {
+          "label": "year=2021",
+          "seg_start": "2021-01-04",
+          "seg_end": "2021-12-31",
+          "w4_days": 14,
+          "w4_signals": 14,
+          "arms": {
+            "limitup_pool": {
+              "med05": 1.0620839878108912,
+              "p10": 0.6591489595156075,
+              "p90": 1.3595933586237634,
+              "trades_med": 13.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.1062611382212324,
+              "analytic_max_err": 0.0
+            },
+            "lu_band": {
+              "med05": 1.051785129172087,
+              "p10": 0.9165088694206456,
+              "p90": 1.280620136305808,
+              "trades_med": 13.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.0856397038523603,
+              "analytic_max_err": 0.0
+            },
+            "lu_other_noband": {
+              "med05": 0.9780366558729399,
+              "p10": 0.7277907797869688,
+              "p90": 1.1850387219402698,
+              "trades_med": 13.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.10080273557989317,
+              "analytic_max_err": 0.0
+            },
+            "w4": {
+              "med05": 1.243367212728543,
+              "p10": 1.243367212728543,
+              "p90": 1.243367212728543,
+              "trades_med": 13.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.07846793121409834,
+              "analytic_max_err": 0.0
+            }
+          },
+          "band_log_base05": 0.11514358101177863,
+          "bandA_log_base05": -0.009744160643161387,
+          "bandB_log_base05": 0.24003132266671864,
+          "delta_cushion_roundtrip": 0.009270185120373375,
+          "delta_cushion_oneway_equiv": 0.004635092560186687,
+          "breakeven_total_roundtrip": 0.014270185120373376,
+          "breakeven_oneway_equiv": 0.007135092560186688,
+          "total_x_base05": 2.854037024074675,
+          "root_resid_log": -4.3021142204224816e-16,
+          "band_log_uniform_costs": {
+            "0.0025": 0.1173902559699497,
+            "0.005": 0.11514358101177863,
+            "0.01": 0.11095492565546909
+          }
+        },
+        "2022": {
+          "label": "year=2022",
+          "seg_start": "2022-01-04",
+          "seg_end": "2022-12-30",
+          "w4_days": 27,
+          "w4_signals": 32,
+          "arms": {
+            "limitup_pool": {
+              "med05": 0.7087204374453948,
+              "p10": 0.5292318236182999,
+              "p90": 1.1557895606931872,
+              "trades_med": 24.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.32861807754349703,
+              "analytic_max_err": 0.0
+            },
+            "lu_band": {
+              "med05": 1.1509793477802792,
+              "p10": 0.9464439747824047,
+              "p90": 1.6627167716694626,
+              "trades_med": 24.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.26712399514548435,
+              "analytic_max_err": 0.0
+            },
+            "lu_other_noband": {
+              "med05": 0.8422740120682244,
+              "p10": 0.6344913100250861,
+              "p90": 1.1627811506261796,
+              "trades_med": 24.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.25647577962885915,
+              "analytic_max_err": 0.0
+            },
+            "w4": {
+              "med05": 1.1847062777910886,
+              "p10": 1.0721517811017771,
+              "p90": 1.2738135374384585,
+              "trades_med": 24.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.2510376863511148,
+              "analytic_max_err": 0.0
+            }
+          },
+          "band_log_base05": 0.4130260435329034,
+          "bandA_log_base05": 0.4849073223748355,
+          "bandB_log_base05": 0.3411447646909712,
+          "delta_cushion_roundtrip": 0.018385158767477462,
+          "delta_cushion_oneway_equiv": 0.009192579383738731,
+          "breakeven_total_roundtrip": 0.023385158767477463,
+          "breakeven_oneway_equiv": 0.011692579383738732,
+          "total_x_base05": 4.677031753495492,
+          "root_resid_log": 6.938893903907228e-18,
+          "band_log_uniform_costs": {
+            "0.0025": 0.413165873527386,
+            "0.005": 0.4130260435329034,
+            "0.01": 0.41275760168455244
+          }
+        },
+        "2023": {
+          "label": "year=2023",
+          "seg_start": "2023-01-03",
+          "seg_end": "2023-12-29",
+          "w4_days": 6,
+          "w4_signals": 7,
+          "arms": {
+            "limitup_pool": {
+              "med05": 0.9230116256443432,
+              "p10": 0.7772812691720858,
+              "p90": 1.1592770214122163,
+              "trades_med": 6.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.0876726523461887,
+              "analytic_max_err": 0.0
+            },
+            "lu_band": {
+              "med05": 1.288186968193855,
+              "p10": 1.2203633026707184,
+              "p90": 1.406809129365055,
+              "trades_med": 6.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.04265657143230528,
+              "analytic_max_err": 0.0
+            },
+            "lu_other_noband": {
+              "med05": 1.000308883317089,
+              "p10": 0.8863282779498047,
+              "p90": 1.1342838181611887,
+              "trades_med": 6.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.030316719811999904,
+              "analytic_max_err": 0.0
+            },
+            "w4": {
+              "med05": 1.2203633026707184,
+              "p10": 1.2203633026707184,
+              "p90": 1.3327399498120822,
+              "trades_med": 6.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.04265657143230528,
+              "analytic_max_err": 0.0
+            }
+          },
+          "band_log_base05": 0.26609449785803324,
+          "bandA_log_base05": 0.3333492278493662,
+          "bandB_log_base05": 0.19883976786670024,
+          "delta_cushion_roundtrip": 0.04835429596533522,
+          "delta_cushion_oneway_equiv": 0.02417714798266761,
+          "breakeven_total_roundtrip": 0.05335429596533522,
+          "breakeven_oneway_equiv": 0.02667714798266761,
+          "total_x_base05": 10.670859193067043,
+          "root_resid_log": 0.0,
+          "band_log_uniform_costs": {
+            "0.0025": 0.2652621689052971,
+            "0.005": 0.26609449785803324,
+            "0.01": 0.26777065844106646
+          }
+        },
+        "2024": {
+          "label": "year=2024",
+          "seg_start": "2024-01-02",
+          "seg_end": "2024-12-31",
+          "w4_days": 15,
+          "w4_signals": 18,
+          "arms": {
+            "limitup_pool": {
+              "med05": 0.7388811824898485,
+              "p10": 0.5217196481604125,
+              "p90": 1.1445041625775125,
+              "trades_med": 15.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.26705201525782374,
+              "analytic_max_err": 0.0
+            },
+            "lu_band": {
+              "med05": 1.0192658470823623,
+              "p10": 0.9112022511145278,
+              "p90": 1.0983918564600696,
+              "trades_med": 15.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.16595331891561738,
+              "analytic_max_err": 0.0
+            },
+            "lu_other_noband": {
+              "med05": 0.7370789477252607,
+              "p10": 0.6047568621256039,
+              "p90": 0.9753912440219653,
+              "trades_med": 15.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.31701357697807575,
+              "analytic_max_err": 0.0
+            },
+            "w4": {
+              "med05": 1.0144929760265826,
+              "p10": 0.8865465982223101,
+              "p90": 1.075214023302715,
+              "trades_med": 15.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.17285699402898913,
+              "analytic_max_err": 0.0
+            }
+          },
+          "band_log_base05": 0.32057499582032434,
+          "bandA_log_base05": 0.32170076281964743,
+          "bandB_log_base05": 0.3194492288210012,
+          "delta_cushion_roundtrip": 0.022588424685405138,
+          "delta_cushion_oneway_equiv": 0.011294212342702569,
+          "breakeven_total_roundtrip": 0.02758842468540514,
+          "breakeven_oneway_equiv": 0.01379421234270257,
+          "total_x_base05": 5.517684937081028,
+          "root_resid_log": 9.172350379227368e-17,
+          "band_log_uniform_costs": {
+            "0.0025": 0.3210580805936988,
+            "0.005": 0.32057499582032434,
+            "0.01": 0.31961126797229955
+          }
+        },
+        "2025": {
+          "label": "year=2025",
+          "seg_start": "2025-01-02",
+          "seg_end": "2025-12-31",
+          "w4_days": 13,
+          "w4_signals": 13,
+          "arms": {
+            "limitup_pool": {
+              "med05": 0.9578475920906457,
+              "p10": 0.6933506128356884,
+              "p90": 1.3687228837830065,
+              "trades_med": 12.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.06469444120864642,
+              "analytic_max_err": 0.0
+            },
+            "lu_band": {
+              "med05": 1.0931843469737488,
+              "p10": 0.9282396393347725,
+              "p90": 1.3568756014906032,
+              "trades_med": 12.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.11864748997406771,
+              "analytic_max_err": 0.0
+            },
+            "lu_other_noband": {
+              "med05": 1.0152201647296624,
+              "p10": 0.8286550182071772,
+              "p90": 1.225630509784458,
+              "trades_med": 12.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.09175331116903762,
+              "analytic_max_err": 0.0
+            },
+            "w4": {
+              "med05": 1.0407871889080895,
+              "p10": 1.0407871889080895,
+              "p90": 1.0407871889080895,
+              "trades_med": 12.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.15292496628440555,
+              "analytic_max_err": 0.0
+            }
+          },
+          "band_log_base05": 0.07851664949471723,
+          "bandA_log_base05": 0.13216145977391483,
+          "bandB_log_base05": 0.02487183921551964,
+          "delta_cushion_roundtrip": 0.007103073520085847,
+          "delta_cushion_oneway_equiv": 0.0035515367600429237,
+          "breakeven_total_roundtrip": 0.012103073520085848,
+          "breakeven_oneway_equiv": 0.006051536760042924,
+          "total_x_base05": 2.4206147040171695,
+          "root_resid_log": -9.367506770274758e-17,
+          "band_log_uniform_costs": {
+            "0.0025": 0.07794574659383903,
+            "0.005": 0.07851664949471723,
+            "0.01": 0.07966585565891382
+          }
+        },
+        "2026": {
+          "label": "year=2026",
+          "seg_start": "2026-01-05",
+          "seg_end": "2026-11-30",
+          "w4_days": 31,
+          "w4_signals": 40,
+          "arms": {
+            "limitup_pool": {
+              "med05": 0.7496946524471058,
+              "p10": 0.48391096166900566,
+              "p90": 1.15345923289303,
+              "trades_med": 26.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.2620503105866,
+              "analytic_max_err": 0.0
+            },
+            "lu_band": {
+              "med05": 1.0660876226366747,
+              "p10": 0.8553192453879265,
+              "p90": 1.4254816612011125,
+              "trades_med": 27.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.2159140744723047,
+              "analytic_max_err": 0.0
+            },
+            "lu_other_noband": {
+              "med05": 0.7943797609227177,
+              "p10": 0.5209979199971776,
+              "p90": 1.2355077370509615,
+              "trades_med": 26.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.28731311523946335,
+              "analytic_max_err": 0.0
+            },
+            "w4": {
+              "med05": 1.188588909633855,
+              "p10": 1.0291930022597309,
+              "p90": 1.2622417388157918,
+              "trades_med": 27.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.248579430953482,
+              "analytic_max_err": 0.0
+            }
+          },
+          "band_log_base05": 0.3775226312200852,
+          "bandA_log_base05": 0.3520848053832503,
+          "bandB_log_base05": 0.4029604570569201,
+          "delta_cushion_roundtrip": 0.015619636913409982,
+          "delta_cushion_oneway_equiv": 0.007809818456704991,
+          "breakeven_total_roundtrip": 0.020619636913409983,
+          "breakeven_oneway_equiv": 0.010309818456704992,
+          "total_x_base05": 4.123927382681996,
+          "root_resid_log": -2.3592239273284576e-16,
+          "band_log_uniform_costs": {
+            "0.0025": 0.3746652136799654,
+            "0.005": 0.3775226312200852,
+            "0.01": 0.38278201793120115
+          }
+        }
+      },
+      "segments": {
+        "2021-2023": {
+          "label": "seg=2021-2023",
+          "seg_start": "2021-01-04",
+          "seg_end": "2023-12-29",
+          "w4_days": 47,
+          "w4_signals": 53,
+          "arms": {
+            "limitup_pool": {
+              "med05": 0.6905259863884463,
+              "p10": 0.39572048173948465,
+              "p90": 1.0666446865269914,
+              "trades_med": 42.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.3550169745848887,
+              "analytic_max_err": 0.0
+            },
+            "lu_band": {
+              "med05": 1.6841212203028262,
+              "p10": 1.3373916972194564,
+              "p90": 2.3530751178454747,
+              "trades_med": 43.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.2245644695727569,
+              "analytic_max_err": 0.0
+            },
+            "lu_other_noband": {
+              "med05": 0.8082803940651905,
+              "p10": 0.45431626051359075,
+              "p90": 1.1719645809071613,
+              "trades_med": 42.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.25125573900396236,
+              "analytic_max_err": 0.0
+            },
+            "w4": {
+              "med05": 1.8439805371657831,
+              "p10": 1.6776177575348132,
+              "p90": 2.0942062434254147,
+              "trades_med": 43.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.25103768635111456,
+              "analytic_max_err": 0.0
+            }
+          },
+          "band_log_base05": 0.8581591990797821,
+          "bandA_log_base05": 0.8915455694617286,
+          "bandB_log_base05": 0.8247728286978356,
+          "delta_cushion_roundtrip": 0.021220162429074062,
+          "delta_cushion_oneway_equiv": 0.010610081214537031,
+          "breakeven_total_roundtrip": 0.026220162429074063,
+          "breakeven_oneway_equiv": 0.013110081214537031,
+          "total_x_base05": 5.244032485814812,
+          "root_resid_log": -2.6020852139652106e-16
+        },
+        "2024-2026": {
+          "label": "seg=2024-2026",
+          "seg_start": "2024-01-02",
+          "seg_end": "2026-11-30",
+          "w4_days": 59,
+          "w4_signals": 71,
+          "arms": {
+            "limitup_pool": {
+              "med05": 0.49594838720820994,
+              "p10": 0.2344622269928572,
+              "p90": 0.9856391032357322,
+              "trades_med": 53.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.50405161279179,
+              "analytic_max_err": 0.0
+            },
+            "lu_band": {
+              "med05": 1.275102524483907,
+              "p10": 1.0268586885946176,
+              "p90": 1.86438998593991,
+              "trades_med": 54.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.20521896189701272,
+              "analytic_max_err": 0.0
+            },
+            "lu_other_noband": {
+              "med05": 0.6236142613491873,
+              "p10": 0.3087963015878024,
+              "p90": 1.0218075983947663,
+              "trades_med": 53.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.44351469302286084,
+              "analytic_max_err": 0.0
+            },
+            "w4": {
+              "med05": 1.1955709451201852,
+              "p10": 0.994071771156008,
+              "p90": 1.3683786215206142,
+              "trades_med": 54.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.2395849557872065,
+              "analytic_max_err": 0.0
+            }
+          },
+          "band_log_base05": 0.7975785623789848,
+          "bandA_log_base05": 0.9443100024570841,
+          "bandB_log_base05": 0.6508471223008855,
+          "delta_cushion_roundtrip": 0.016133475234049684,
+          "delta_cushion_oneway_equiv": 0.008066737617024842,
+          "breakeven_total_roundtrip": 0.021133475234049685,
+          "breakeven_oneway_equiv": 0.010566737617024842,
+          "total_x_base05": 4.226695046809937,
+          "root_resid_log": 2.220446049250313e-16
+        },
+        "2021-2026full": {
+          "label": "seg=2021-2026full",
+          "seg_start": "2021-01-04",
+          "seg_end": "2026-11-30",
+          "w4_days": 106,
+          "w4_signals": 124,
+          "arms": {
+            "limitup_pool": {
+              "med05": 0.30399271089116675,
+              "p10": 0.13477894898204257,
+              "p90": 0.6428051859574814,
+              "trades_med": 95.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.7277032734859685,
+              "analytic_max_err": 0.0
+            },
+            "lu_band": {
+              "med05": 2.2635453973992536,
+              "p10": 1.7296397057428354,
+              "p90": 3.6460754544697696,
+              "trades_med": 97.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.2245644695727569,
+              "analytic_max_err": 0.0
+            },
+            "lu_other_noband": {
+              "med05": 0.5391738938272997,
+              "p10": 0.32070603560830135,
+              "p90": 0.9154573869407704,
+              "trades_med": 96.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.48622094878872024,
+              "analytic_max_err": 0.0
+            },
+            "w4": {
+              "med05": 2.128341097874543,
+              "p10": 1.787034814210029,
+              "p90": 2.481187244976641,
+              "trades_med": 97.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.2679396808421671,
+              "analytic_max_err": 0.0
+            }
+          },
+          "band_log_base05": 1.6903719426047021,
+          "bandA_log_base05": 2.0076838991720014,
+          "bandB_log_base05": 1.3730599860374026,
+          "delta_cushion_roundtrip": 0.018725605907515236,
+          "delta_cushion_oneway_equiv": 0.009362802953757618,
+          "breakeven_total_roundtrip": 0.023725605907515237,
+          "breakeven_oneway_equiv": 0.011862802953757618,
+          "total_x_base05": 4.745121181503047,
+          "root_resid_log": 1.942890293094024e-16
+        }
+      },
+      "uniform_yearly_band_log_sum": {
+        "0.0025": 1.569487339270136,
+        "0.005": 1.570878398937842,
+        "0.01": 1.5735423273435025
+      },
+      "summary": {
+        "delta_by_year": {
+          "2021": 0.009270185120373375,
+          "2022": 0.018385158767477462,
+          "2023": 0.04835429596533522,
+          "2024": 0.022588424685405138,
+          "2025": 0.007103073520085847,
+          "2026": 0.015619636913409982
+        },
+        "yearly_median_delta_2021_23": 0.018385158767477462,
+        "yearly_median_delta_2024_26": 0.015619636913409982,
+        "pooled_delta_2021_23": 0.021220162429074062,
+        "pooled_delta_2024_26": 0.016133475234049684,
+        "pos_cushion_years": 6
+      },
+      "verdict2597": "cushion_thinner_recent"
+    },
+    "even": {
+      "univ_main": 1685,
+      "w4_signals": 123,
+      "w4_signal_days": 103,
+      "yearly": {
+        "2021": {
+          "label": "year=2021",
+          "seg_start": "2021-01-04",
+          "seg_end": "2021-12-31",
+          "w4_days": 12,
+          "w4_signals": 13,
+          "arms": {
+            "limitup_pool": {
+              "med05": 0.8801454305284324,
+              "p10": 0.6653696952576137,
+              "p90": 1.08452174803853,
+              "trades_med": 11.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.19221879189793445,
+              "analytic_max_err": 0.0
+            },
+            "lu_band": {
+              "med05": 1.2170927198890342,
+              "p10": 1.0937119151963812,
+              "p90": 1.2973004952759115,
+              "trades_med": 10.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.1557098184289889,
+              "analytic_max_err": 0.0
+            },
+            "lu_other_noband": {
+              "med05": 0.8943103828251191,
+              "p10": 0.7628915935506827,
+              "p90": 1.059303608647113,
+              "trades_med": 11.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.1441871788514426,
+              "analytic_max_err": 0.0
+            },
+            "w4": {
+              "med05": 1.2479421538439663,
+              "p10": 1.0943474286684587,
+              "p90": 1.2479421538439663,
+              "trades_med": 10.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.1557098184289889,
+              "analytic_max_err": 0.0
+            }
+          },
+          "band_log_base05": 0.328665709519753,
+          "bandA_log_base05": 0.3241331215580527,
+          "bandB_log_base05": 0.3331982974814533,
+          "delta_cushion_roundtrip": 0.03629721929471924,
+          "delta_cushion_oneway_equiv": 0.01814860964735962,
+          "breakeven_total_roundtrip": 0.04129721929471924,
+          "breakeven_oneway_equiv": 0.02064860964735962,
+          "total_x_base05": 8.259443858943847,
+          "root_resid_log": -4.683753385137379e-17,
+          "band_log_uniform_costs": {
+            "0.0025": 0.3251434690433355,
+            "0.005": 0.328665709519753,
+            "0.01": 0.3357415670258589
+          }
+        },
+        "2022": {
+          "label": "year=2022",
+          "seg_start": "2022-01-04",
+          "seg_end": "2022-12-30",
+          "w4_days": 26,
+          "w4_signals": 32,
+          "arms": {
+            "limitup_pool": {
+              "med05": 0.7973578509968255,
+              "p10": 0.5419600657246771,
+              "p90": 1.0988505252998428,
+              "trades_med": 20.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.24635332886657046,
+              "analytic_max_err": 0.0
+            },
+            "lu_band": {
+              "med05": 1.113365252318789,
+              "p10": 0.9097802285826735,
+              "p90": 1.394407095394242,
+              "trades_med": 19.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.26172001428241,
+              "analytic_max_err": 0.0
+            },
+            "lu_other_noband": {
+              "med05": 0.9990858286028277,
+              "p10": 0.7396919718103316,
+              "p90": 1.3116086743782827,
+              "trades_med": 20.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.12416779115346077,
+              "analytic_max_err": 0.0
+            },
+            "w4": {
+              "med05": 1.3695224135557074,
+              "p10": 1.2787813856583186,
+              "p90": 1.4819354515285497,
+              "trades_med": 19.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.09108753566322447,
+              "analytic_max_err": 0.0
+            }
+          },
+          "band_log_base05": 0.3246077782289687,
+          "bandA_log_base05": 0.33383889113146964,
+          "bandB_log_base05": 0.3153766653264677,
+          "delta_cushion_roundtrip": 0.017777865977954763,
+          "delta_cushion_oneway_equiv": 0.008888932988977381,
+          "breakeven_total_roundtrip": 0.022777865977954764,
+          "breakeven_oneway_equiv": 0.011388932988977382,
+          "total_x_base05": 4.555573195590952,
+          "root_resid_log": -1.3942839938163587e-16,
+          "band_log_uniform_costs": {
+            "0.0025": 0.32136802841030354,
+            "0.005": 0.3246077782289687,
+            "0.01": 0.3329838741942104
+          }
+        },
+        "2023": {
+          "label": "year=2023",
+          "seg_start": "2023-01-03",
+          "seg_end": "2023-12-29",
+          "w4_days": 5,
+          "w4_signals": 5,
+          "arms": {
+            "limitup_pool": {
+              "med05": 0.876540962895252,
+              "p10": 0.6855753116045348,
+              "p90": 1.1123871015271591,
+              "trades_med": 5.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.13011625738696575,
+              "analytic_max_err": 0.0
+            },
+            "lu_band": {
+              "med05": 1.1004100078269763,
+              "p10": 1.091398460902097,
+              "p90": 1.1004100078269763,
+              "trades_med": 5.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.015395311879221607,
+              "analytic_max_err": 0.0
+            },
+            "lu_other_noband": {
+              "med05": 1.0697733203207815,
+              "p10": 1.0496533115028313,
+              "p90": 1.1006349511817872,
+              "trades_med": 5.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.01860000000000006,
+              "analytic_max_err": 0.0
+            },
+            "w4": {
+              "med05": 1.1004100078269763,
+              "p10": 1.1004100078269763,
+              "p90": 1.1004100078269763,
+              "trades_med": 5.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.015395311879221607,
+              "analytic_max_err": 0.0
+            }
+          },
+          "band_log_base05": 0.12784537735879672,
+          "bandA_log_base05": 0.22745468583621808,
+          "bandB_log_base05": 0.028236068881375344,
+          "delta_cushion_roundtrip": 0.03193113909682041,
+          "delta_cushion_oneway_equiv": 0.015965569548410205,
+          "breakeven_total_roundtrip": 0.03693113909682041,
+          "breakeven_oneway_equiv": 0.018465569548410204,
+          "total_x_base05": 7.386227819364081,
+          "root_resid_log": -2.7755575615628914e-17,
+          "band_log_uniform_costs": {
+            "0.0025": 0.126704793158104,
+            "0.005": 0.12784537735879672,
+            "0.01": 0.12972848013430138
+          }
+        },
+        "2024": {
+          "label": "year=2024",
+          "seg_start": "2024-01-02",
+          "seg_end": "2024-12-31",
+          "w4_days": 14,
+          "w4_signals": 15,
+          "arms": {
+            "limitup_pool": {
+              "med05": 0.8238220291537772,
+              "p10": 0.6532717455046372,
+              "p90": 1.1947419715916079,
+              "trades_med": 13.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.2753047461353001,
+              "analytic_max_err": 0.0
+            },
+            "lu_band": {
+              "med05": 0.9802613679828469,
+              "p10": 0.8460093613532846,
+              "p90": 1.1664283258415757,
+              "trades_med": 13.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.18220325003492532,
+              "analytic_max_err": 0.0
+            },
+            "lu_other_noband": {
+              "med05": 0.9880106655204968,
+              "p10": 0.7442048805169987,
+              "p90": 1.3827612273148033,
+              "trades_med": 13.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.20766206683595734,
+              "analytic_max_err": 0.0
+            },
+            "w4": {
+              "med05": 0.9985946658990121,
+              "p10": 0.9985946658990121,
+              "p90": 0.9985946658990121,
+              "trades_med": 13.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.17033478410244052,
+              "analytic_max_err": 0.0
+            }
+          },
+          "band_log_base05": 0.09226008965329834,
+          "bandA_log_base05": 0.17386471558438585,
+          "bandB_log_base05": 0.010655463722210814,
+          "delta_cushion_roundtrip": 0.007323282539240706,
+          "delta_cushion_oneway_equiv": 0.003661641269620353,
+          "breakeven_total_roundtrip": 0.012323282539240706,
+          "breakeven_oneway_equiv": 0.006161641269620353,
+          "total_x_base05": 2.464656507848141,
+          "root_resid_log": 1.1102230246251565e-16,
+          "band_log_uniform_costs": {
+            "0.0025": 0.09239670106255177,
+            "0.005": 0.09226008965329834,
+            "0.01": 0.09198582899925392
+          }
+        },
+        "2025": {
+          "label": "year=2025",
+          "seg_start": "2025-01-02",
+          "seg_end": "2025-12-31",
+          "w4_days": 12,
+          "w4_signals": 13,
+          "arms": {
+            "limitup_pool": {
+              "med05": 0.9240086283741216,
+              "p10": 0.6589748362467073,
+              "p90": 1.1887332188017008,
+              "trades_med": 10.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.11191195946414201,
+              "analytic_max_err": 0.0
+            },
+            "lu_band": {
+              "med05": 1.2540377571739347,
+              "p10": 1.1215897853089727,
+              "p90": 1.4024339848338616,
+              "trades_med": 10.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.11321279721301913,
+              "analytic_max_err": 0.0
+            },
+            "lu_other_noband": {
+              "med05": 1.14051010130559,
+              "p10": 0.9774958215908467,
+              "p90": 1.311577676465223,
+              "trades_med": 10.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.13186971403441927,
+              "analytic_max_err": 0.0
+            },
+            "w4": {
+              "med05": 1.2581423445167588,
+              "p10": 1.2581423445167588,
+              "p90": 1.304535383349977,
+              "trades_med": 10.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.1305384661310388,
+              "analytic_max_err": 0.0
+            }
+          },
+          "band_log_base05": 0.2017815520858972,
+          "bandA_log_base05": 0.30540242046337424,
+          "bandB_log_base05": 0.0981606837084202,
+          "delta_cushion_roundtrip": 0.021887906846825497,
+          "delta_cushion_oneway_equiv": 0.010943953423412749,
+          "breakeven_total_roundtrip": 0.026887906846825498,
+          "breakeven_oneway_equiv": 0.013443953423412749,
+          "total_x_base05": 5.3775813693651,
+          "root_resid_log": -4.371503159461554e-16,
+          "band_log_uniform_costs": {
+            "0.0025": 0.20147177947372857,
+            "0.005": 0.2017815520858972,
+            "0.01": 0.2024052707250681
+          }
+        },
+        "2026": {
+          "label": "year=2026",
+          "seg_start": "2026-01-05",
+          "seg_end": "2026-11-30",
+          "w4_days": 34,
+          "w4_signals": 45,
+          "arms": {
+            "limitup_pool": {
+              "med05": 0.7731790013505309,
+              "p10": 0.5657352413070738,
+              "p90": 1.0892856284894086,
+              "trades_med": 28.5,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.28941110039926543,
+              "analytic_max_err": 0.0
+            },
+            "lu_band": {
+              "med05": 0.6559143175798869,
+              "p10": 0.5561195410982197,
+              "p90": 0.830961100760187,
+              "trades_med": 28.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.4280697267912973,
+              "analytic_max_err": 0.0
+            },
+            "lu_other_noband": {
+              "med05": 0.7086840508390058,
+              "p10": 0.5508958299234903,
+              "p90": 0.9689651456913515,
+              "trades_med": 29.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.3182462201551861,
+              "analytic_max_err": 0.0
+            },
+            "w4": {
+              "med05": 0.736716780926485,
+              "p10": 0.6941152855013142,
+              "p90": 0.7885256195794507,
+              "trades_med": 28.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.3652384408383209,
+              "analytic_max_err": 0.0
+            }
+          },
+          "band_log_base05": -0.06284334535094514,
+          "bandA_log_base05": -0.16448042188880171,
+          "bandB_log_base05": 0.03879373118691142,
+          "delta_cushion_roundtrip": -0.0023828500528295894,
+          "delta_cushion_oneway_equiv": -0.0011914250264147947,
+          "breakeven_total_roundtrip": 0.0026171499471704107,
+          "breakeven_oneway_equiv": 0.0013085749735852054,
+          "total_x_base05": 0.5234299894340821,
+          "root_resid_log": -2.7755575615628914e-17,
+          "band_log_uniform_costs": {
+            "0.0025": -0.06158469495206284,
+            "0.005": -0.06284334535094514,
+            "0.01": -0.06449008816202119
+          }
+        }
+      },
+      "segments": {
+        "2021-2023": {
+          "label": "seg=2021-2023",
+          "seg_start": "2021-01-04",
+          "seg_end": "2023-12-29",
+          "w4_days": 43,
+          "w4_signals": 50,
+          "arms": {
+            "limitup_pool": {
+              "med05": 0.6456518048053692,
+              "p10": 0.3053617207352917,
+              "p90": 0.905921437371789,
+              "trades_med": 35.5,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.4017463484057844,
+              "analytic_max_err": 0.0
+            },
+            "lu_band": {
+              "med05": 1.4516920592617297,
+              "p10": 1.1841144241932327,
+              "p90": 1.7796536978907895,
+              "trades_med": 34.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.2199517134995711,
+              "analytic_max_err": 0.0
+            },
+            "lu_other_noband": {
+              "med05": 0.7677677574335884,
+              "p10": 0.5923969896831438,
+              "p90": 1.1819593712285346,
+              "trades_med": 36.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.3190608401985585,
+              "analytic_max_err": 0.0
+            },
+            "w4": {
+              "med05": 1.808609490200463,
+              "p10": 1.5421971568275192,
+              "p90": 2.014681125036955,
+              "trades_med": 34.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.1557098184289889,
+              "analytic_max_err": 0.0
+            }
+          },
+          "band_log_base05": 0.8335255195948907,
+          "bandA_log_base05": 0.8102247358746428,
+          "bandB_log_base05": 0.8568263033151385,
+          "delta_cushion_roundtrip": 0.02685578961163943,
+          "delta_cushion_oneway_equiv": 0.013427894805819716,
+          "breakeven_total_roundtrip": 0.03185578961163943,
+          "breakeven_oneway_equiv": 0.015927894805819715,
+          "total_x_base05": 6.371157922327885,
+          "root_resid_log": 7.806255641895632e-17
+        },
+        "2024-2026": {
+          "label": "seg=2024-2026",
+          "seg_start": "2024-01-02",
+          "seg_end": "2026-11-30",
+          "w4_days": 60,
+          "w4_signals": 73,
+          "arms": {
+            "limitup_pool": {
+              "med05": 0.6123921650306811,
+              "p10": 0.26208706252027697,
+              "p90": 1.1240572727506195,
+              "trades_med": 51.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.5049362675191271,
+              "analytic_max_err": 0.0
+            },
+            "lu_band": {
+              "med05": 0.845070687728724,
+              "p10": 0.6527631046810615,
+              "p90": 1.2292000159317713,
+              "trades_med": 51.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.37665694849160025,
+              "analytic_max_err": 0.0
+            },
+            "lu_other_noband": {
+              "med05": 0.856877870856983,
+              "p10": 0.46765625632501157,
+              "p90": 1.5216467457462284,
+              "trades_med": 51.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.3809199469471257,
+              "analytic_max_err": 0.0
+            },
+            "w4": {
+              "med05": 0.9478361923453515,
+              "p10": 0.8882030183552585,
+              "p90": 1.023873380283098,
+              "trades_med": 51.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.36641583880088835,
+              "analytic_max_err": 0.0
+            }
+          },
+          "band_log_base05": 0.21146685094890164,
+          "bandA_log_base05": 0.32204740814894917,
+          "bandB_log_base05": 0.10088629374885409,
+          "delta_cushion_roundtrip": 0.004385625045647757,
+          "delta_cushion_oneway_equiv": 0.0021928125228238785,
+          "breakeven_total_roundtrip": 0.009385625045647758,
+          "breakeven_oneway_equiv": 0.004692812522823879,
+          "total_x_base05": 1.8771250091295515,
+          "root_resid_log": -2.5673907444456745e-16
+        },
+        "2021-2026full": {
+          "label": "seg=2021-2026full",
+          "seg_start": "2021-01-04",
+          "seg_end": "2026-11-30",
+          "w4_days": 103,
+          "w4_signals": 123,
+          "arms": {
+            "limitup_pool": {
+              "med05": 0.38122094491311537,
+              "p10": 0.09901549634928139,
+              "p90": 0.7258917843297356,
+              "trades_med": 86.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.6563363817519543,
+              "analytic_max_err": 0.0
+            },
+            "lu_band": {
+              "med05": 1.117407908101701,
+              "p10": 0.8052411117953688,
+              "p90": 1.7381922406684798,
+              "trades_med": 85.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.398191390184205,
+              "analytic_max_err": 0.0
+            },
+            "lu_other_noband": {
+              "med05": 0.6699570763338614,
+              "p10": 0.40945710918323064,
+              "p90": 1.1783242325694876,
+              "trades_med": 87.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.4018515926728531,
+              "analytic_max_err": 0.0
+            },
+            "w4": {
+              "med05": 1.7027795598809468,
+              "p10": 1.4967171171573275,
+              "p90": 1.8965931565258352,
+              "trades_med": 85.0,
+              "unre_med": 0.0,
+              "mdd_medcurve": -0.37527963523828367,
+              "analytic_max_err": 0.0
+            }
+          },
+          "band_log_base05": 1.004095692087486,
+          "bandA_log_base05": 1.075387799280862,
+          "bandB_log_base05": 0.9328035848941096,
+          "delta_cushion_roundtrip": 0.01272208444062601,
+          "delta_cushion_oneway_equiv": 0.006361042220313005,
+          "breakeven_total_roundtrip": 0.01772208444062601,
+          "breakeven_oneway_equiv": 0.008861042220313005,
+          "total_x_base05": 3.544416888125202,
+          "root_resid_log": -1.5959455978986625e-16
+        }
+      },
+      "uniform_yearly_band_log_sum": {
+        "0.0025": 1.0055000761959605,
+        "0.005": 1.012317161495769,
+        "0.01": 1.0283549329166715
+      },
+      "summary": {
+        "delta_by_year": {
+          "2021": 0.03629721929471924,
+          "2022": 0.017777865977954763,
+          "2023": 0.03193113909682041,
+          "2024": 0.007323282539240706,
+          "2025": 0.021887906846825497,
+          "2026": -0.0023828500528295894
+        },
+        "yearly_median_delta_2021_23": 0.03193113909682041,
+        "yearly_median_delta_2024_26": 0.007323282539240706,
+        "pooled_delta_2021_23": 0.02685578961163943,
+        "pooled_delta_2024_26": 0.004385625045647757,
+        "pos_cushion_years": 5
+      },
+      "verdict2597": "cushion_thinner_recent"
+    }
+  },
+  "checks": "176/176",
+  "band_log_evals": 1332
+}
