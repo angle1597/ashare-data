@@ -1,0 +1,91 @@
+INPUT /home/hatch/workspace/18w-work/data/cache_full5_v2.npz sha256=d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605 bytes=83061558
+INPUT /home/hatch/workspace/18w-work/bs_aligned_v2.npz sha256=9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf bytes=28960007
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446 main_odd=1761 main_even=1685 nav=2021-01-04..2026-11-30 ndays=1431
+TRIALS 1variant(open_low_2492)x2halvesxfull30seeds + rand_elig 2halvesx30 + boot2x500 3costs_parallel param_search=0 threshold_scan=0 selection=0 split=code_last_digit_only tail_descriptive_only=1
+NOTE tail description only; open_low formed after seeing full period (2492 selection-bias note); no new rule/threshold/split; no upgrade; formal_pass=0
+TAIL_DEF primary=median-curve(30seeds daily median) ISO year-week returns nweeks=303; VaR95=-p5 VaR99=-p1 historical percentile linear interp; ES=neg mean of weeks <=quantile; eqw same half same weeks; sensitivity=pooled seed-weeks 30x303 correlated
+SEGMENT 2021 2021-01-04..2021-12-31 ndays=243
+SEGMENT 2022 2022-01-04..2022-12-30 ndays=242
+SEGMENT 2023 2023-01-03..2023-12-29 ndays=242
+SEGMENT 2024 2024-01-02..2024-12-31 ndays=242
+SEGMENT 2025 2025-01-02..2025-12-31 ndays=243
+SEGMENT 2026 2026-01-05..2026-11-30 ndays=219
+FUNNEL gate_above_s_days=817/1430 signal_window=2020-12-31..2026-11-26
+===== HALF odd parity=1 main_n=1761 =====
+FUNNEL odd elig_stockdays=1999421 cand_stockdays=4368 cand_per_signalday=3.05 gate_open_days=817/1430 tradable_stockdays=2940 rand_tradable_stockdays=1141936
+EQW odd terminal=1.3569 mdd=-0.3073 years=2021=1.2479 2022=0.9475 2023=1.0290 2024=1.0208 2025=1.3047 2026=0.8374 expect2492=1.3569
+FULL odd cost=0.0025 med=2.1297 p10=1.8825 p90=2.5655 mdd_seed_med=-0.2201 seg21-23=1.3032 seg24-26=1.5834 yrs=2021:1.0360,2022:1.1737,2023:1.0805,2024:1.0641,2025:1.4971,2026:1.0109 eqw=1.3569 diff_vs_eqw=+0.7728 ratio_vs_eqw=1.5695 rand_med=1.0965 rand_p10=0.8147 rand_p90=1.5728 rand_inc=+1.0332 trades_med=513 trades_range=511..515 rand_trades_med=720
+FULL odd cost=0.005 med=1.8033 p10=1.6012 p90=2.1615 mdd_seed_med=-0.2370 seg21-23=1.2101 seg24-26=1.4462 yrs=2021:1.0185,2022:1.1379,2023:1.0520,2024:1.0382,2025:1.4357,2026:0.9875 eqw=1.3569 diff_vs_eqw=+0.4464 ratio_vs_eqw=1.3290 rand_med=0.8757 rand_p10=0.6496 rand_p90=1.2567 rand_inc=+0.9276 trades_med=513 trades_range=511..515 rand_trades_med=720
+FULL odd cost=0.01 med=1.2971 p10=1.1570 p90=1.5587 mdd_seed_med=-0.2813 seg21-23=1.0411 seg24-26=1.2166 yrs=2021:0.9843,2022:1.0694,2023:0.9973,2024:0.9890,2025:1.3213,2026:0.9425 eqw=1.3569 diff_vs_eqw=-0.0599 ratio_vs_eqw=0.9559 rand_med=0.5577 rand_p10=0.4125 rand_p90=0.8009 rand_inc=+0.7393 trades_med=513 trades_range=511..515 rand_trades_med=720
+FULL_WEEKLY odd nweeks=303 wk_t_vs0_seed_med=1.562 wk_t_vsEQW_seed_med=0.554 wk_t_vsEQW_seed_p10=0.275 wk_t_vsEQW_seed_p90=0.935 wk_t_vsRAND_seed_med=1.539 (ISO year-week; ISO year-week grouping)
+REPRO_ASSERT odd full_med05=1.8033 expect2492=1.8033 mdd_worst=-0.2929
+FIVE odd med=1.8033 seg=1.2101/1.4462 p10=1.6012 rand_inc=+0.9276 boot_p10=1.4346 expect2492=1.4346 pass=5/5 boot_median_seed=5 boot_open_slots=0
+TAIL_EQW odd nweeks=303 mean=0.00142 std=0.02867 p1=-0.0624 p5=-0.0451 p10=-0.0347 p50=0.0031 p90=0.0334 p95=0.0418 min=-0.1455 max=0.1323 neg_share=0.4455 zero_share=0.0000 VaR95=0.0451 VaR99=0.0624 ES95=0.0629(n=16) ES99=0.0955(n=4) worst10_mean=-0.0713
+TAIL_MEDCURVE odd cost=0.0025 nweeks=303 mean=0.00279 std=0.02453 p1=-0.0590 p5=-0.0345 p10=-0.0234 p50=0.0000 p90=0.0293 p95=0.0475 min=-0.0738 max=0.1353 neg_share=0.3531 zero_share=0.2211 VaR95=0.0345 VaR99=0.0590 ES95=0.0472(n=16) ES99=0.0691(n=4) worst10_mean=-0.0538 vsEQW p5diff=+0.0106 p1diff=+0.0034 VaR95diff=-0.0106 VaR99diff=-0.0034
+TAIL_MEDCURVE odd cost=0.005 nweeks=303 mean=0.00224 std=0.02437 p1=-0.0610 p5=-0.0339 p10=-0.0237 p50=0.0000 p90=0.0274 p95=0.0472 min=-0.0735 max=0.1315 neg_share=0.3564 zero_share=0.2211 VaR95=0.0339 VaR99=0.0610 ES95=0.0489(n=16) ES99=0.0697(n=4) worst10_mean=-0.0557 vsEQW p5diff=+0.0112 p1diff=+0.0014 VaR95diff=-0.0112 VaR99diff=-0.0014
+WORST10 odd rank=1 week=2024-41 ret=-0.0735 eqw_same_week=-0.0594 diff=-0.0141
+WORST10 odd rank=2 week=2025-47 ret=-0.0727 eqw_same_week=-0.0624 diff=-0.0103
+WORST10 odd rank=3 week=2022-27 ret=-0.0716 eqw_same_week=-0.0027 diff=-0.0689
+WORST10 odd rank=4 week=2024-16 ret=-0.0611 eqw_same_week=-0.0424 diff=-0.0187
+WORST10 odd rank=5 week=2026-42 ret=-0.0528 eqw_same_week=-0.0441 diff=-0.0087
+WORST10 odd rank=6 week=2025-13 ret=-0.0491 eqw_same_week=-0.0224 diff=-0.0267
+WORST10 odd rank=7 week=2022-28 ret=-0.0482 eqw_same_week=-0.0248 diff=-0.0234
+WORST10 odd rank=8 week=2022-43 ret=-0.0470 eqw_same_week=-0.0387 diff=-0.0083
+WORST10 odd rank=9 week=2024-23 ret=-0.0408 eqw_same_week=-0.0561 diff=+0.0153
+WORST10 odd rank=10 week=2026-10 ret=-0.0401 eqw_same_week=-0.0216 diff=-0.0185
+TAIL_MEDCURVE odd cost=0.01 nweeks=303 mean=0.00114 std=0.02403 p1=-0.0648 p5=-0.0350 p10=-0.0248 p50=0.0000 p90=0.0269 p95=0.0455 min=-0.0738 max=0.1236 neg_share=0.3861 zero_share=0.2211 VaR95=0.0350 VaR99=0.0648 ES95=0.0508(n=16) ES99=0.0696(n=4) worst10_mean=-0.0582 vsEQW p5diff=+0.0102 p1diff=-0.0025 VaR95diff=-0.0102 VaR99diff=+0.0025
+WORST10_EQW odd rank=1 week=2024-05 eqw_ret=-0.1455 open_low_same_week=0.0000 diff=+0.1455
+WORST10_EQW odd rank=2 week=2026-47 eqw_ret=-0.0987 open_low_same_week=0.0000 diff=+0.0987
+WORST10_EQW odd rank=3 week=2025-01 eqw_ret=-0.0752 open_low_same_week=-0.0287 diff=+0.0465
+WORST10_EQW odd rank=4 week=2025-47 eqw_ret=-0.0624 open_low_same_week=-0.0727 diff=-0.0103
+WORST10_EQW odd rank=5 week=2024-41 eqw_ret=-0.0594 open_low_same_week=-0.0735 diff=-0.0141
+WORST10_EQW odd rank=6 week=2024-23 eqw_ret=-0.0561 open_low_same_week=-0.0408 diff=+0.0153
+WORST10_EQW odd rank=7 week=2025-15 eqw_ret=-0.0559 open_low_same_week=-0.0126 diff=+0.0433
+WORST10_EQW odd rank=8 week=2026-44 eqw_ret=-0.0551 open_low_same_week=0.0000 diff=+0.0551
+WORST10_EQW odd rank=9 week=2022-17 eqw_ret=-0.0525 open_low_same_week=0.0000 diff=+0.0525
+WORST10_EQW odd rank=10 week=2026-12 eqw_ret=-0.0524 open_low_same_week=-0.0314 diff=+0.0210
+TAIL_DIFF odd open_low_minus_eqw_weekly mean=0.00082 std=0.02587 p1=-0.0517 p5=-0.0407 p10=-0.0273 p50=-0.0004 p90=0.0316 p95=0.0394 min=-0.1006 neg_share=0.5116 worst10_overlap_weeks=3/10
+TAIL_SEG odd 2021-2023 nweeks=152 open_low p5=-0.0319 p1=-0.0476 VaR95=0.0319 VaR99=0.0476 min=-0.0716 neg_share=0.3684 | eqw p5=-0.0369 p1=-0.0518 VaR95=0.0369 VaR99=0.0518 min=-0.0525 neg_share=0.4079
+TAIL_SEG odd 2024-2026 nweeks=151 open_low p5=-0.0387 p1=-0.0669 VaR95=0.0387 VaR99=0.0669 min=-0.0735 neg_share=0.3444 | eqw p5=-0.0537 p1=-0.0869 VaR95=0.0537 VaR99=0.0869 min=-0.1455 neg_share=0.4834
+TAIL_POOLED_SEEDWEEK odd cost=0.005 n=9090 mean=0.00233 std=0.02539 p1=-0.0654 p5=-0.0354 p10=-0.0244 p50=0.0000 p90=0.0295 p95=0.0483 min=-0.1032 neg_share=0.3738 VaR95=0.0354 VaR99=0.0654 ES95=0.0510 ES99=0.0759 (correlated seed-weeks, sensitivity only)
+TAIL_PERSEED odd VaR95 med=0.0350 p10=0.0328 p90=0.0369 | VaR99 med=0.0630 p10=0.0547 p90=0.0697 | worst_week med=-0.0813 p10=-0.0930 p90=-0.0760
+===== HALF even parity=0 main_n=1685 =====
+FUNNEL even elig_stockdays=1913930 cand_stockdays=3954 cand_per_signalday=2.77 gate_open_days=817/1430 tradable_stockdays=2822 rand_tradable_stockdays=1092524
+EQW even terminal=1.3691 mdd=-0.3088 years=2021=1.2597 2022=0.9411 2023=1.0264 2024=1.0123 2025=1.3070 2026=0.8505 expect2492=1.3691
+FULL even cost=0.0025 med=2.5594 p10=2.1605 p90=3.0298 mdd_seed_med=-0.2408 seg21-23=1.4032 seg24-26=1.8151 yrs=2021:1.0634,2022:1.3012,2023:1.0153,2024:1.0328,2025:1.3498,2026:1.2412 eqw=1.3691 diff_vs_eqw=+1.1903 ratio_vs_eqw=1.8694 rand_med=1.2041 rand_p10=0.7642 rand_p90=1.7380 rand_inc=+1.3553 trades_med=495 trades_range=494..498 rand_trades_med=720
+FULL even cost=0.005 med=2.2007 p10=1.8536 p90=2.5945 mdd_seed_med=-0.2647 seg21-23=1.3007 seg24-26=1.6838 yrs=2021:1.0408,2022:1.2599,2023:0.9937,2024:1.0076,2025:1.3080,2026:1.2139 eqw=1.3691 diff_vs_eqw=+0.8316 ratio_vs_eqw=1.6074 rand_med=0.9612 rand_p10=0.6093 rand_p90=1.3892 rand_inc=+1.2396 trades_med=495 trades_range=494..498 rand_trades_med=720
+FULL even cost=0.01 med=1.6375 p10=1.3666 p90=1.9460 mdd_seed_med=-0.3034 seg21-23=1.1178 seg24-26=1.4517 yrs=2021:0.9970,2022:1.1808,2023:0.9531,2024:0.9598,2025:1.2314,2026:1.1619 eqw=1.3691 diff_vs_eqw=+0.2684 ratio_vs_eqw=1.1960 rand_med=0.6114 rand_p10=0.3867 rand_p90=0.8860 rand_inc=+1.0261 trades_med=495 trades_range=494..498 rand_trades_med=720
+FULL_WEEKLY even nweeks=303 wk_t_vs0_seed_med=2.196 wk_t_vsEQW_seed_med=0.886 wk_t_vsEQW_seed_p10=0.536 wk_t_vsEQW_seed_p90=1.214 wk_t_vsRAND_seed_med=1.568 (ISO year-week; ISO year-week grouping)
+REPRO_ASSERT even full_med05=2.2007 expect2492=2.2007 mdd_worst=-0.3196
+FIVE even med=2.2007 seg=1.3007/1.6838 p10=1.8536 rand_inc=+1.2396 boot_p10=1.6897 expect2492=1.6897 pass=5/5 boot_median_seed=5 boot_open_slots=0
+TAIL_EQW even nweeks=303 mean=0.00145 std=0.02883 p1=-0.0638 p5=-0.0468 p10=-0.0342 p50=0.0028 p90=0.0320 p95=0.0408 min=-0.1436 max=0.1287 neg_share=0.4488 zero_share=0.0000 VaR95=0.0468 VaR99=0.0638 ES95=0.0635(n=16) ES99=0.0957(n=4) worst10_mean=-0.0718
+TAIL_MEDCURVE even cost=0.0025 nweeks=303 mean=0.00335 std=0.02218 p1=-0.0456 p5=-0.0304 p10=-0.0193 p50=0.0000 p90=0.0320 p95=0.0501 min=-0.0699 max=0.0854 neg_share=0.3729 zero_share=0.2343 VaR95=0.0304 VaR99=0.0456 ES95=0.0409(n=16) ES99=0.0580(n=4) worst10_mean=-0.0462 vsEQW p5diff=+0.0164 p1diff=+0.0182 VaR95diff=-0.0164 VaR99diff=-0.0182
+TAIL_MEDCURVE even cost=0.005 nweeks=303 mean=0.00285 std=0.02211 p1=-0.0458 p5=-0.0311 p10=-0.0197 p50=0.0000 p90=0.0296 p95=0.0509 min=-0.0712 max=0.0855 neg_share=0.3762 zero_share=0.2343 VaR95=0.0311 VaR99=0.0458 ES95=0.0419(n=16) ES99=0.0587(n=4) worst10_mean=-0.0470 vsEQW p5diff=+0.0157 p1diff=+0.0180 VaR95diff=-0.0157 VaR99diff=-0.0180
+WORST10 even rank=1 week=2024-41 ret=-0.0712 eqw_same_week=-0.0586 diff=-0.0126
+WORST10 even rank=2 week=2024-16 ret=-0.0620 eqw_same_week=-0.0453 diff=-0.0167
+WORST10 even rank=3 week=2024-15 ret=-0.0557 eqw_same_week=-0.0287 diff=-0.0270
+WORST10 even rank=4 week=2022-28 ret=-0.0459 eqw_same_week=-0.0248 diff=-0.0211
+WORST10 even rank=5 week=2025-15 ret=-0.0423 eqw_same_week=-0.0541 diff=+0.0118
+WORST10 even rank=6 week=2026-42 ret=-0.0407 eqw_same_week=-0.0477 diff=+0.0069
+WORST10 even rank=7 week=2025-47 ret=-0.0390 eqw_same_week=-0.0640 diff=+0.0249
+WORST10 even rank=8 week=2024-13 ret=-0.0378 eqw_same_week=-0.0152 diff=-0.0226
+WORST10 even rank=9 week=2022-10 ret=-0.0377 eqw_same_week=-0.0354 diff=-0.0024
+WORST10 even rank=10 week=2021-20 ret=-0.0374 eqw_same_week=-0.0089 diff=-0.0285
+TAIL_MEDCURVE even cost=0.01 nweeks=303 mean=0.00187 std=0.02196 p1=-0.0462 p5=-0.0311 p10=-0.0221 p50=0.0000 p90=0.0292 p95=0.0486 min=-0.0737 max=0.0856 neg_share=0.3927 zero_share=0.2343 VaR95=0.0311 VaR99=0.0462 ES95=0.0430(n=16) ES99=0.0600(n=4) worst10_mean=-0.0481 vsEQW p5diff=+0.0157 p1diff=+0.0176 VaR95diff=-0.0157 VaR99diff=-0.0176
+WORST10_EQW even rank=1 week=2024-05 eqw_ret=-0.1436 open_low_same_week=0.0000 diff=+0.1436
+WORST10_EQW even rank=2 week=2026-47 eqw_ret=-0.0977 open_low_same_week=0.0000 diff=+0.0977
+WORST10_EQW even rank=3 week=2025-01 eqw_ret=-0.0775 open_low_same_week=0.0134 diff=+0.0910
+WORST10_EQW even rank=4 week=2025-47 eqw_ret=-0.0640 open_low_same_week=-0.0390 diff=+0.0249
+WORST10_EQW even rank=5 week=2024-41 eqw_ret=-0.0586 open_low_same_week=-0.0712 diff=-0.0126
+WORST10_EQW even rank=6 week=2026-44 eqw_ret=-0.0577 open_low_same_week=0.0000 diff=+0.0577
+WORST10_EQW even rank=7 week=2022-17 eqw_ret=-0.0562 open_low_same_week=0.0000 diff=+0.0562
+WORST10_EQW even rank=8 week=2024-23 eqw_ret=-0.0550 open_low_same_week=-0.0215 diff=+0.0335
+WORST10_EQW even rank=9 week=2025-15 eqw_ret=-0.0541 open_low_same_week=-0.0423 diff=+0.0118
+WORST10_EQW even rank=10 week=2022-04 eqw_ret=-0.0538 open_low_same_week=-0.0311 diff=+0.0227
+TAIL_DIFF even open_low_minus_eqw_weekly mean=0.00139 std=0.02709 p1=-0.0527 p5=-0.0380 p10=-0.0273 p50=-0.0015 p90=0.0364 p95=0.0467 min=-0.1048 neg_share=0.5380 worst10_overlap_weeks=3/10
+TAIL_SEG even 2021-2023 nweeks=152 open_low p5=-0.0267 p1=-0.0376 VaR95=0.0267 VaR99=0.0376 min=-0.0459 neg_share=0.3882 | eqw p5=-0.0381 p1=-0.0529 VaR95=0.0381 VaR99=0.0529 min=-0.0562 neg_share=0.4079
+TAIL_SEG even 2024-2026 nweeks=151 open_low p5=-0.0348 p1=-0.0588 VaR95=0.0348 VaR99=0.0588 min=-0.0712 neg_share=0.3642 | eqw p5=-0.0535 p1=-0.0876 VaR95=0.0535 VaR99=0.0876 min=-0.1436 neg_share=0.4901
+TAIL_POOLED_SEEDWEEK even cost=0.005 n=9090 mean=0.00285 std=0.02295 p1=-0.0517 p5=-0.0303 p10=-0.0213 p50=0.0000 p90=0.0313 p95=0.0482 min=-0.1360 neg_share=0.3723 VaR95=0.0303 VaR99=0.0517 ES95=0.0445 ES99=0.0723 (correlated seed-weeks, sensitivity only)
+TAIL_PERSEED even VaR95 med=0.0301 p10=0.0283 p90=0.0323 | VaR99 med=0.0491 p10=0.0434 p90=0.0558 | worst_week med=-0.0929 p10=-0.1150 p90=-0.0673
+NOTE descriptive tail only; no new rule/threshold/split; open_low only with selection-bias note (2492/2499); formal_pass=0
+DONE
