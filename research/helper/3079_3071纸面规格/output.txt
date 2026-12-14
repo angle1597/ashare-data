@@ -1,0 +1,13 @@
+DATA rows=2316429 days=728 2023-12-12..2026-12-14 syms=3282
+SPEC paper_start=2026-12-15 slots=8 hold=10d cost_rt=0.005 burst_gt=20 select=symbol_asc_deterministic
+LATEST signal_day=2026-12-14 isST_nonnull=0/3282 isST_last_nonnull_day=2026-12-08
+FUNNEL[strict_fail_closed] signal_day=2026-12-14 universe_main=3282 traded_today=3191 nhist>=120=3182 price>=3=2919 isST_ok=0 bad61==0=0 elig_final=0
+CANDIDATES[strict_fail_closed] n=0 burst=False list=[]
+FUNNEL[proxy_unverified] signal_day=2026-12-14 universe_main=3282 traded_today=3191 nhist>=120=3182 price>=3=2919 isST_ok=2836 bad61==0=2836 elig_final=2836
+CANDIDATES[proxy_unverified] n=2 burst=False list=['sh603380', 'sz001234']
+  CAND sh603380 close=24.240 r20=+0.0202 amt20=4.621e+07 off60=-0.3261 isST_raw=nan isST_proxy=0.0
+  CAND sz001234 close=20.500 r20=+0.0103 amt20=4.154e+07 off60=-0.4209 isST_raw=nan isST_proxy=0.0
+FORMAL_SIGNAL day=2026-12-14 ok=False reason=isST_missing_fail_closed entry_day_next=2026-12-15 formal_entries=0 shadow_proxy_entries=2
+LEDGER_INIT date=2026-12-15 nav=1.0000 cash_slots=8/8 holdings=0 closed_trades=0 status=NO_SIGNAL_isST_unverified
+NOTE proxy候选仅影子清单, 不进正式账本; 与3055对照见report.md
+formal_pass=0
