@@ -1,0 +1,29 @@
+panel=/home/hatch/workspace/data-3y/ashare_mainboard_daily_20231212_20261211.csv.gz
+rows_nonempty=2301535 days=724 date_min=2023-12-12 date_max=2026-12-08
+panel_turnover_percentiles p1=0.182 p5=0.36097 p10=0.5078 p25=0.8892 p50=1.6773 p75=3.3296 p90=6.5637 p99=20.5054 max=91.6783
+panel_median_M=1.6773 fraction_median_equiv=0.016773
+derived_thresholds lo=M/10=0.16773 hi=M*10=16.773 frac_lo=M/1000=0.0016773
+daily_batch_median min=0.6956@2024-08-21 p5=0.8866 median=1.7105 p95=2.61828 max=5.4213@2024-10-08
+daily_batch_n min=3145 max=3201
+fraction_filled_daily_median_range=[0.006956,0.054213] separation_gap_ratio=12.83x lo_margin_below_percent_min=4.147x lo_margin_above_fraction_max=3.094x hi_margin_above_percent_max=3.094x
+share_below_lo overall=0.8179% daily_max=4.0720%@2024-08-21 draft_cap=10%
+coldest_day_subsample n=50 median_p5=0.560705 median_min=0.43395 all_above_lo=1
+coldest_day_subsample n=500 median_p5=0.65156 median_min=0.60625 all_above_lo=1
+fixtures SYNTHETIC base=coldest_day_real_distribution:
+  A_percent_declared_percent_values_coldest_day declared=percent n=3168 median=0.6956 share_below_lo=4.07% verdict=PASS action=NO_CONVERSION expected=PASS/NO_CONVERSION match=1
+  B_percent_declared_fraction_misfill_silent_risk declared=percent n=3168 median=0.006956 share_below_lo=99.27% verdict=FAIL action=SUSPECT_FRACTION_MISFILL expected=FAIL/SUSPECT_FRACTION_MISFILL match=1
+  C_fraction_declared_fraction_values_convert declared=fraction n=3168 median=0.006956 share_below_lo=99.27% verdict=PASS action=CONVERT_FRACTION_X100_LOGGED expected=PASS/CONVERT_FRACTION_X100_LOGGED match=1
+  D_fraction_declared_percent_values_no_convert declared=fraction n=3168 median=0.6956 share_below_lo=4.07% verdict=FAIL action=DECLARATION_MISMATCH_NO_CONVERSION expected=FAIL/DECLARATION_MISMATCH_NO_CONVERSION match=1
+  E_missing_declaration_percent_values declared=None n=3168 median=0.6956 share_below_lo=4.07% verdict=FAIL action=MISSING_OR_INVALID_DECLARATION expected=FAIL/MISSING_OR_INVALID_DECLARATION match=1
+  F_invalid_declaration_pct declared=pct n=3168 median=0.6956 share_below_lo=4.07% verdict=FAIL action=MISSING_OR_INVALID_DECLARATION expected=FAIL/MISSING_OR_INVALID_DECLARATION match=1
+  G_percent_declared_x100_overfill declared=percent n=3168 median=69.56 share_below_lo=0.00% verdict=FAIL action=SUSPECT_X100_OVERSCALE expected=FAIL/SUSPECT_X100_OVERSCALE match=1
+  H_low_turnover_narrow_percent_batch_median0p08 declared=percent n=600 median=0.08 share_below_lo=100.00% verdict=FAIL action=SUSPECT_FRACTION_MISFILL expected=FAIL/SUSPECT_FRACTION_MISFILL match=1
+  I_hot_percent_batch_median8 declared=percent n=3168 median=8 share_below_lo=0.00% verdict=PASS action=NO_CONVERSION expected=PASS/NO_CONVERSION match=1
+  J_extreme_hot_percent_batch_median20 declared=percent n=3168 median=20 share_below_lo=0.00% verdict=FAIL action=SUSPECT_X100_OVERSCALE expected=FAIL/SUSPECT_X100_OVERSCALE match=1
+  K_small_batch_n50_percent declared=percent n=50 median=0.3683 share_below_lo=16.00% verdict=FAIL action=INDETERMINATE_SMALL_OR_NARROW_BATCH expected=FAIL/INDETERMINATE_SMALL_OR_NARROW_BATCH match=1
+  L_fraction_declared_double_divided declared=fraction n=3168 median=6.956e-05 share_below_lo=100.00% verdict=FAIL action=TOO_LOW_EVEN_FOR_FRACTION expected=FAIL/TOO_LOW_EVEN_FOR_FRACTION match=1
+  M_fraction_declared_converted_max135pct declared=fraction n=3169 median=0.006957 share_below_lo=99.24% verdict=FAIL action=CONVERTED_EXCEEDS_CAP100 expected=FAIL/CONVERTED_EXCEEDS_CAP100 match=1
+  N_mixed30pct_rows_fraction_median_passes declared=percent n=3168 median=0.4452 share_below_lo=32.42% verdict=FAIL action=SUSPECT_MIXED_UNIT_ROWS expected=FAIL/SUSPECT_MIXED_UNIT_ROWS match=1
+  O_mixed5pct_rows_fraction_leak declared=percent n=3168 median=0.65825 share_below_lo=8.74% verdict=PASS action=NO_CONVERSION expected=PASS/NO_CONVERSION match=1
+fixtures_match=15/15
+OVERALL item=2857 panel_median=1.6773 lo=0.16773 hi=16.773 daily_median_range=[0.6956,5.4213] fixtures=15/15 draft_only=1 six_items_unchanged=1 formal_pass=0 trials=0_new paper_only=1 no_network=1
