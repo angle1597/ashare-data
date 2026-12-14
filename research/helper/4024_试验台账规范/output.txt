@@ -1,0 +1,82 @@
+=== 4024 多重检验试验台账规范 ===
+4019下限口径: 已勾3124(4019时点)仅下限代理, 真实试验>=15000
+台账计数规则: N = max(15000, 存量回填可核展开数) + 启用后新试验展开数之和
+  存量回填只做结构化, 不得把N降到下限以下; 回填与下限重叠部分不重复加。
+
+--- 登记模板 schema: 19字段 ---
+trial_id [必填] HELPER编号-序号, 全局唯一, 如 4026-01
+registered_at [必填] 预注册时间(跑前); 存量回填写 retrospective+回填日期
+mechanism [必填] 一句话机制: 谁买/催化/强制流; 写不出不开跑
+target_window [必填] 预期方向与窗口, 如 10日+50% 的可达路径
+parent_trial_id [必填] 变体血缘: 父试验id; 首创写 none(防换名重测)
+in_sample_flag [必填] 是否样本内启发: 0/1
+universe_pit [必填] 宇宙+ST/退市 point-in-time 口径
+data_snapshot [必填] 数据文件+区间+hash或等价不可变标识
+entry_exit [必填] 入场/离场时点, T+1 可执行口径
+cost_slippage [必填] 成本/滑点档列表, 如 [0.25,0.5,1.0]%
+param_grid [必填] 参数轴与取值: {轴名:[取值...]}; 无参数写 {}
+param_cells [必填] 参数格数=各轴取值数之积(脚本验算); 无参数=1
+seeds [条件必填] 随机试验种子列表; 确定性写 deterministic
+trial_count_expanded [必填] 计入多重检验展开数=cells x 种子数 x 成本档数
+selection_rule [必填] 事前选优规则/主指标(防事后挑最优格)
+split_half_plan [必填] 代码末位奇偶分半预注册; 不适用写原因
+status [必填] 预注册/已跑/已杀/观察/纸面
+result_pointer [条件必填] 已跑必填: report路径+主结果+formal_pass
+unverified_notes [选填] 未核实项清单
+必填=16 条件必填=2 选填=1
+
+--- 示例行校验 ---
+示例A_确定性单格(应通过): PASS
+示例B_网格多种子(应通过): PASS
+示例C_缺机制且格数错(应拦截): FAIL 缺必填:mechanism; param_cells=5 != 网格积2; 缺seeds(确定性须写deterministic)
+示例A_确定性单格(应通过) 字段键覆盖 19/19 缺=[]
+示例B_网格多种子(应通过) 字段键覆盖 19/19 缺=[]
+示例累计: N=max(15000,回填可核未核实)+136=15136 (示例行非真实试验, 仅验公式)
+template_validation=PASS
+
+--- 存量回填可行性抽样 (seed=4024, n=30) ---
+todo_source=/tmp/4024/HELPER_TODO.md
+numbered=3145 checked=3129 checked_with_folder=3009
+item 244 244_cost_curve: chars=5021 hits=7/10 ['mechanism(机制/假设)', 'seeds(种子)', 'universe_pit(宇宙/ST)', 'entry_exit(入场离场)', 'cost_slippage(成本滑点)', 'data_interval(数据区间)', 'terminal(终值)']
+item 545 545_batch_summary_2: chars=654 hits=5/10 ['universe_pit(宇宙/ST)', 'entry_exit(入场离场)', 'cost_slippage(成本滑点)', 'data_interval(数据区间)', 'terminal(终值)']
+item 692 692_w4_glass_mag: chars=5555 hits=8/10 ['param_cells(参数格数)', 'seeds(种子)', 'universe_pit(宇宙/ST)', 'entry_exit(入场离场)', 'cost_slippage(成本滑点)', 'data_interval(数据区间)', 'split_half(奇偶分半)', 'terminal(终值)']
+item 721 721_posnet_bench_conc: chars=8073 hits=6/10 ['param_cells(参数格数)', 'universe_pit(宇宙/ST)', 'entry_exit(入场离场)', 'cost_slippage(成本滑点)', 'data_interval(数据区间)', 'terminal(终值)']
+item 747 747_w4_neighborhood_area: chars=1172 hits=5/10 ['param_cells(参数格数)', 'universe_pit(宇宙/ST)', 'entry_exit(入场离场)', 'cost_slippage(成本滑点)', 'terminal(终值)']
+item 1162 1162_eps-exbest5-narrowpeak-loo: chars=7969 hits=7/10 ['param_cells(参数格数)', 'seeds(种子)', 'universe_pit(宇宙/ST)', 'entry_exit(入场离场)', 'cost_slippage(成本滑点)', 'data_interval(数据区间)', 'terminal(终值)']
+item 1330 1330_delist-audit: chars=4676 hits=7/10 ['param_cells(参数格数)', 'seeds(种子)', 'universe_pit(宇宙/ST)', 'entry_exit(入场离场)', 'cost_slippage(成本滑点)', 'data_interval(数据区间)', 'terminal(终值)']
+item 1439 1439_task: chars=1112 hits=6/10 ['universe_pit(宇宙/ST)', 'entry_exit(入场离场)', 'cost_slippage(成本滑点)', 'data_interval(数据区间)', 'formal_pass', 'terminal(终值)']
+item 1484 1484_task: chars=1248 hits=5/10 ['universe_pit(宇宙/ST)', 'entry_exit(入场离场)', 'cost_slippage(成本滑点)', 'data_interval(数据区间)', 'terminal(终值)']
+item 1542 1542_18: chars=4672 hits=8/10 ['mechanism(机制/假设)', 'param_cells(参数格数)', 'seeds(种子)', 'universe_pit(宇宙/ST)', 'entry_exit(入场离场)', 'cost_slippage(成本滑点)', 'data_interval(数据区间)', 'terminal(终值)']
+item 1635 1635_task: chars=5679 hits=8/10 ['mechanism(机制/假设)', 'seeds(种子)', 'universe_pit(宇宙/ST)', 'entry_exit(入场离场)', 'cost_slippage(成本滑点)', 'data_interval(数据区间)', 'split_half(奇偶分半)', 'terminal(终值)']
+item 1640 1640_task: chars=4390 hits=7/10 ['seeds(种子)', 'universe_pit(宇宙/ST)', 'entry_exit(入场离场)', 'cost_slippage(成本滑点)', 'data_interval(数据区间)', 'split_half(奇偶分半)', 'terminal(终值)']
+item 1713 1713_task: chars=5573 hits=5/10 ['universe_pit(宇宙/ST)', 'entry_exit(入场离场)', 'cost_slippage(成本滑点)', 'data_interval(数据区间)', 'terminal(终值)']
+item 1829 1829_任务: chars=2085 hits=5/10 ['universe_pit(宇宙/ST)', 'entry_exit(入场离场)', 'cost_slippage(成本滑点)', 'data_interval(数据区间)', 'terminal(终值)']
+item 1835 1835_任务: chars=4086 hits=7/10 ['seeds(种子)', 'universe_pit(宇宙/ST)', 'entry_exit(入场离场)', 'cost_slippage(成本滑点)', 'data_interval(数据区间)', 'split_half(奇偶分半)', 'terminal(终值)']
+item 1866 1866_任务: chars=6805 hits=7/10 ['seeds(种子)', 'universe_pit(宇宙/ST)', 'entry_exit(入场离场)', 'cost_slippage(成本滑点)', 'data_interval(数据区间)', 'split_half(奇偶分半)', 'terminal(终值)']
+item 1900 1900_任务: chars=5649 hits=7/10 ['seeds(种子)', 'universe_pit(宇宙/ST)', 'entry_exit(入场离场)', 'cost_slippage(成本滑点)', 'data_interval(数据区间)', 'split_half(奇偶分半)', 'terminal(终值)']
+item 2068 2068_任务: chars=5165 hits=7/10 ['mechanism(机制/假设)', 'param_cells(参数格数)', 'universe_pit(宇宙/ST)', 'entry_exit(入场离场)', 'cost_slippage(成本滑点)', 'data_interval(数据区间)', 'terminal(终值)']
+item 2070 2070_任务: chars=7636 hits=6/10 ['param_cells(参数格数)', 'universe_pit(宇宙/ST)', 'entry_exit(入场离场)', 'cost_slippage(成本滑点)', 'data_interval(数据区间)', 'terminal(终值)']
+item 2119 2119_任务: chars=5061 hits=7/10 ['param_cells(参数格数)', 'seeds(种子)', 'universe_pit(宇宙/ST)', 'entry_exit(入场离场)', 'cost_slippage(成本滑点)', 'data_interval(数据区间)', 'terminal(终值)']
+item 2247 2247_任务: chars=1195 hits=7/10 ['param_cells(参数格数)', 'universe_pit(宇宙/ST)', 'entry_exit(入场离场)', 'cost_slippage(成本滑点)', 'data_interval(数据区间)', 'split_half(奇偶分半)', 'terminal(终值)']
+item 2394 2394_任务: chars=9996 hits=9/10 ['mechanism(机制/假设)', 'param_cells(参数格数)', 'seeds(种子)', 'universe_pit(宇宙/ST)', 'entry_exit(入场离场)', 'cost_slippage(成本滑点)', 'data_interval(数据区间)', 'split_half(奇偶分半)', 'terminal(终值)']
+item 2403 2403_任务: chars=9002 hits=9/10 ['mechanism(机制/假设)', 'param_cells(参数格数)', 'seeds(种子)', 'universe_pit(宇宙/ST)', 'entry_exit(入场离场)', 'cost_slippage(成本滑点)', 'data_interval(数据区间)', 'split_half(奇偶分半)', 'terminal(终值)']
+item 2420 2420_任务: chars=12471 hits=9/10 ['mechanism(机制/假设)', 'param_cells(参数格数)', 'seeds(种子)', 'universe_pit(宇宙/ST)', 'entry_exit(入场离场)', 'cost_slippage(成本滑点)', 'data_interval(数据区间)', 'split_half(奇偶分半)', 'terminal(终值)']
+item 2661 2661_topic: chars=4326 hits=8/10 ['param_cells(参数格数)', 'universe_pit(宇宙/ST)', 'entry_exit(入场离场)', 'cost_slippage(成本滑点)', 'data_interval(数据区间)', 'split_half(奇偶分半)', 'formal_pass', 'terminal(终值)']
+item 2785 2785_topic: chars=745 hits=4/10 ['universe_pit(宇宙/ST)', 'entry_exit(入场离场)', 'data_interval(数据区间)', 'formal_pass']
+item 3017 3017_纸面P0复核复核入台账: chars=875 hits=8/10 ['param_cells(参数格数)', 'universe_pit(宇宙/ST)', 'entry_exit(入场离场)', 'cost_slippage(成本滑点)', 'data_interval(数据区间)', 'split_half(奇偶分半)', 'formal_pass', 'terminal(终值)']
+item 3044 3044_涨跌停封死约束: chars=479 hits=7/10 ['universe_pit(宇宙/ST)', 'entry_exit(入场离场)', 'cost_slippage(成本滑点)', 'data_interval(数据区间)', 'split_half(奇偶分半)', 'formal_pass', 'terminal(终值)']
+item 3064 3064_出场侧容量: chars=6269 hits=9/10 ['mechanism(机制/假设)', 'seeds(种子)', 'universe_pit(宇宙/ST)', 'entry_exit(入场离场)', 'cost_slippage(成本滑点)', 'data_interval(数据区间)', 'split_half(奇偶分半)', 'formal_pass', 'terminal(终值)']
+item 3069 3069_出场顺延真封板: chars=5886 hits=8/10 ['seeds(种子)', 'universe_pit(宇宙/ST)', 'entry_exit(入场离场)', 'cost_slippage(成本滑点)', 'data_interval(数据区间)', 'split_half(奇偶分半)', 'formal_pass', 'terminal(终值)']
+sampled=30 fetched=30 failed=[]
+extractable mechanism(机制/假设): 8/30 = 26.7%
+extractable param_cells(参数格数): 15/30 = 50.0%
+extractable seeds(种子): 16/30 = 53.3%
+extractable universe_pit(宇宙/ST): 30/30 = 100.0%
+extractable entry_exit(入场离场): 30/30 = 100.0%
+extractable cost_slippage(成本滑点): 29/30 = 96.7%
+extractable data_interval(数据区间): 29/30 = 96.7%
+extractable split_half(奇偶分半): 15/30 = 50.0%
+extractable formal_pass: 7/30 = 23.3%
+extractable terminal(终值): 29/30 = 96.7%
+核心三字段(机制/格数/种子)显式命中率见上; 命中=有显式文字, 值是否可机读未核实
+formal_pass=0
