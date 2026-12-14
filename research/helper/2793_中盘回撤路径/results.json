@@ -1,0 +1,707 @@
+{
+  "meta": {
+    "task": "2793 W4中盘最大回撤路径",
+    "formal_pass": 0,
+    "definition": "single-slot equity eq daily mark (hold: cap*(1+f*(Cf/px-1)), exit day cost deducted, same as group.run); maxDD=min(eq/cummax(eq)-1); yearlyDD within calendar-year eq segment vs segment cummax; underwater=consecutive trading days eq<global cummax(eq) (strict); event worst consecutive-5 sorted by (entry day, code), net=ev_ret cost0.005, product prod(1+net)",
+    "trials": "1 frozen W4 x mid83 x (full+odd/even) x 3 costs + 30-seed path; no threshold scan, no split change; cumulative trials 未核实"
+  },
+  "mid_all": {
+    "cand": 83,
+    "entrydays": 70,
+    "costs": {
+      "0.0025": {
+        "med": 2.9688,
+        "p10": 2.5903,
+        "p90": 3.3827,
+        "dd": -0.2622,
+        "ntr_med": 61.0
+      },
+      "0.005": {
+        "med": 2.583,
+        "p10": 2.2528,
+        "p90": 2.9436,
+        "dd": -0.2801,
+        "ntr_med": 61.0
+      },
+      "0.01": {
+        "med": 1.9534,
+        "p10": 1.7023,
+        "p90": 2.2268,
+        "dd": -0.3166,
+        "ntr_med": 61.0
+      }
+    },
+    "seg": {
+      "seg21_23": 1.8615,
+      "seg24_26": 1.5144
+    },
+    "yearly": {
+      "2021": 1.3267,
+      "2022": 1.1382,
+      "2023": 1.2327,
+      "2024": 1.091,
+      "2025": 1.3794,
+      "2026": 1.0063
+    },
+    "weeks": 303,
+    "weekly_t_vsEW": 0.955,
+    "weekly_t_vs0": 2.004,
+    "EW": 1.3631,
+    "rand_ctrl": 0.9108,
+    "rand_incr": 1.6722,
+    "boot_p10": 1.4466,
+    "ev_n": 83,
+    "ev_mean": 0.0191,
+    "ev_med": 0.0104,
+    "ev_win": 0.5783,
+    "lines": {
+      "L1": true,
+      "L2": true,
+      "L3": true,
+      "L4": true,
+      "L5": true
+    },
+    "lines_pass": 5,
+    "odd": {
+      "cand": 35,
+      "entrydays": 33,
+      "costs": {
+        "0.0025": {
+          "med": 1.7858,
+          "p10": 1.6043,
+          "p90": 1.7858,
+          "dd": -0.2207,
+          "ntr_med": 30.0
+        },
+        "0.005": {
+          "med": 1.6708,
+          "p10": 1.5006,
+          "p90": 1.6708,
+          "dd": -0.2318,
+          "ntr_med": 30.0
+        },
+        "0.01": {
+          "med": 1.4619,
+          "p10": 1.3122,
+          "p90": 1.4619,
+          "dd": -0.2536,
+          "ntr_med": 30.0
+        }
+      },
+      "seg": {
+        "seg21_23": 1.4202,
+        "seg24_26": 1.1764
+      },
+      "yearly": {
+        "2021": 1.1117,
+        "2022": 1.0936,
+        "2023": 1.1681,
+        "2024": 0.9858,
+        "2025": 1.0967,
+        "2026": 1.0881
+      },
+      "weeks": 303,
+      "weekly_t_vsEW": 0.337,
+      "weekly_t_vs0": 1.513,
+      "EW": 1.3631,
+      "rand_ctrl": 1.1009,
+      "rand_incr": 0.5699,
+      "boot_p10": 1.0508,
+      "ev_n": 35,
+      "ev_mean": 0.0181,
+      "ev_med": 0.0036,
+      "ev_win": 0.5429,
+      "lines": {
+        "L1": true,
+        "L2": true,
+        "L3": true,
+        "L4": true,
+        "L5": true
+      },
+      "lines_pass": 5
+    },
+    "even": {
+      "cand": 48,
+      "entrydays": 43,
+      "costs": {
+        "0.0025": {
+          "med": 2.0344,
+          "p10": 1.9357,
+          "p90": 2.1774,
+          "dd": -0.1221,
+          "ntr_med": 37.0
+        },
+        "0.005": {
+          "med": 1.8675,
+          "p10": 1.7772,
+          "p90": 1.9984,
+          "dd": -0.1368,
+          "ntr_med": 37.0
+        },
+        "0.01": {
+          "med": 1.5727,
+          "p10": 1.4972,
+          "p90": 1.6824,
+          "dd": -0.1682,
+          "ntr_med": 37.0
+        }
+      },
+      "seg": {
+        "seg21_23": 1.4133,
+        "seg24_26": 1.3523
+      },
+      "yearly": {
+        "2021": 1.1934,
+        "2022": 1.1222,
+        "2023": 1.0553,
+        "2024": 1.1067,
+        "2025": 1.2578,
+        "2026": 0.9715
+      },
+      "weeks": 303,
+      "weekly_t_vsEW": 0.535,
+      "weekly_t_vs0": 1.706,
+      "EW": 1.3631,
+      "rand_ctrl": 0.9732,
+      "rand_incr": 0.8943,
+      "boot_p10": 1.1985,
+      "ev_n": 48,
+      "ev_mean": 0.0199,
+      "ev_med": 0.0152,
+      "ev_win": 0.6042,
+      "lines": {
+        "L1": true,
+        "L2": true,
+        "L3": true,
+        "L4": true,
+        "L5": true
+      },
+      "lines_pass": 5
+    }
+  },
+  "path": {
+    "maxdd_dist": {
+      "median": -0.2801,
+      "p10": -0.2927,
+      "p90": -0.2436,
+      "min_worst": -0.2927,
+      "max_best": -0.216,
+      "mean": -0.2698
+    },
+    "worst_seed": {
+      "seed": 6,
+      "terminal": 2.5234,
+      "maxdd": -0.2927,
+      "peak_date": "2026-06-09",
+      "trough_date": "2026-11-26",
+      "ntr": 61,
+      "longest_underwater_days": 148,
+      "uw_start": "2022-10-27",
+      "uw_end": "2023-06-05",
+      "uw_peak_date": "2022-10-26"
+    },
+    "best_seed": {
+      "seed": 24,
+      "terminal": 2.9412,
+      "maxdd": -0.216,
+      "peak_date": "2026-06-09",
+      "trough_date": "2026-08-28",
+      "ntr": 61,
+      "longest_underwater_days": 148,
+      "uw_start": "2022-10-27",
+      "uw_end": "2023-06-05",
+      "uw_peak_date": "2022-10-26"
+    },
+    "per_seed": [
+      {
+        "seed": 0,
+        "terminal": 2.2744,
+        "maxdd": -0.2589,
+        "peak_date": "2026-06-09",
+        "trough_date": "2026-11-26",
+        "ntr": 61,
+        "longest_underwater_days": 217,
+        "uw_start": "2021-11-09",
+        "uw_end": "2022-09-26",
+        "uw_peak_date": "2021-11-08"
+      },
+      {
+        "seed": 1,
+        "terminal": 2.9648,
+        "maxdd": -0.2571,
+        "peak_date": "2026-06-09",
+        "trough_date": "2026-09-01",
+        "ntr": 61,
+        "longest_underwater_days": 148,
+        "uw_start": "2022-10-27",
+        "uw_end": "2023-06-05",
+        "uw_peak_date": "2022-10-26"
+      },
+      {
+        "seed": 2,
+        "terminal": 2.0948,
+        "maxdd": -0.2816,
+        "peak_date": "2026-06-09",
+        "trough_date": "2026-11-26",
+        "ntr": 61,
+        "longest_underwater_days": 237,
+        "uw_start": "2022-10-13",
+        "uw_end": "2023-09-26",
+        "uw_peak_date": "2022-10-12"
+      },
+      {
+        "seed": 3,
+        "terminal": 2.2575,
+        "maxdd": -0.2454,
+        "peak_date": "2026-06-09",
+        "trough_date": "2026-09-01",
+        "ntr": 61,
+        "longest_underwater_days": 237,
+        "uw_start": "2022-10-13",
+        "uw_end": "2023-09-26",
+        "uw_peak_date": "2022-10-12"
+      },
+      {
+        "seed": 4,
+        "terminal": 2.9863,
+        "maxdd": -0.2801,
+        "peak_date": "2026-06-09",
+        "trough_date": "2026-11-26",
+        "ntr": 61,
+        "longest_underwater_days": 217,
+        "uw_start": "2021-11-09",
+        "uw_end": "2022-09-26",
+        "uw_peak_date": "2021-11-08"
+      },
+      {
+        "seed": 5,
+        "terminal": 2.5784,
+        "maxdd": -0.2811,
+        "peak_date": "2026-06-09",
+        "trough_date": "2026-11-20",
+        "ntr": 61,
+        "longest_underwater_days": 237,
+        "uw_start": "2022-10-13",
+        "uw_end": "2023-09-26",
+        "uw_peak_date": "2022-10-12"
+      },
+      {
+        "seed": 6,
+        "terminal": 2.5234,
+        "maxdd": -0.2927,
+        "peak_date": "2026-06-09",
+        "trough_date": "2026-11-26",
+        "ntr": 61,
+        "longest_underwater_days": 148,
+        "uw_start": "2022-10-27",
+        "uw_end": "2023-06-05",
+        "uw_peak_date": "2022-10-26"
+      },
+      {
+        "seed": 7,
+        "terminal": 2.9863,
+        "maxdd": -0.2801,
+        "peak_date": "2026-06-09",
+        "trough_date": "2026-11-26",
+        "ntr": 61,
+        "longest_underwater_days": 217,
+        "uw_start": "2021-11-09",
+        "uw_end": "2022-09-26",
+        "uw_peak_date": "2021-11-08"
+      },
+      {
+        "seed": 8,
+        "terminal": 2.7801,
+        "maxdd": -0.2586,
+        "peak_date": "2026-06-09",
+        "trough_date": "2026-09-01",
+        "ntr": 61,
+        "longest_underwater_days": 237,
+        "uw_start": "2022-10-13",
+        "uw_end": "2023-09-26",
+        "uw_peak_date": "2022-10-12"
+      },
+      {
+        "seed": 9,
+        "terminal": 2.5616,
+        "maxdd": -0.2454,
+        "peak_date": "2026-06-09",
+        "trough_date": "2026-09-01",
+        "ntr": 61,
+        "longest_underwater_days": 148,
+        "uw_start": "2022-10-27",
+        "uw_end": "2023-06-05",
+        "uw_peak_date": "2022-10-26"
+      },
+      {
+        "seed": 10,
+        "terminal": 2.365,
+        "maxdd": -0.2811,
+        "peak_date": "2026-06-09",
+        "trough_date": "2026-11-20",
+        "ntr": 61,
+        "longest_underwater_days": 237,
+        "uw_start": "2022-10-13",
+        "uw_end": "2023-09-26",
+        "uw_peak_date": "2022-10-12"
+      },
+      {
+        "seed": 11,
+        "terminal": 2.6156,
+        "maxdd": -0.2801,
+        "peak_date": "2026-06-09",
+        "trough_date": "2026-11-26",
+        "ntr": 61,
+        "longest_underwater_days": 148,
+        "uw_start": "2022-10-27",
+        "uw_end": "2023-06-05",
+        "uw_peak_date": "2022-10-26"
+      },
+      {
+        "seed": 12,
+        "terminal": 2.9031,
+        "maxdd": -0.2585,
+        "peak_date": "2026-06-09",
+        "trough_date": "2026-11-20",
+        "ntr": 61,
+        "longest_underwater_days": 217,
+        "uw_start": "2021-11-09",
+        "uw_end": "2022-09-26",
+        "uw_peak_date": "2021-11-08"
+      },
+      {
+        "seed": 13,
+        "terminal": 2.682,
+        "maxdd": -0.2801,
+        "peak_date": "2026-06-09",
+        "trough_date": "2026-11-26",
+        "ntr": 61,
+        "longest_underwater_days": 217,
+        "uw_start": "2021-11-09",
+        "uw_end": "2022-09-26",
+        "uw_peak_date": "2021-11-08"
+      },
+      {
+        "seed": 14,
+        "terminal": 2.4756,
+        "maxdd": -0.2469,
+        "peak_date": "2026-06-09",
+        "trough_date": "2026-09-01",
+        "ntr": 61,
+        "longest_underwater_days": 148,
+        "uw_start": "2022-10-27",
+        "uw_end": "2023-06-05",
+        "uw_peak_date": "2022-10-26"
+      },
+      {
+        "seed": 15,
+        "terminal": 2.7609,
+        "maxdd": -0.2589,
+        "peak_date": "2026-06-09",
+        "trough_date": "2026-11-26",
+        "ntr": 61,
+        "longest_underwater_days": 217,
+        "uw_start": "2021-11-09",
+        "uw_end": "2022-09-26",
+        "uw_peak_date": "2021-11-08"
+      },
+      {
+        "seed": 16,
+        "terminal": 2.417,
+        "maxdd": -0.2927,
+        "peak_date": "2026-06-09",
+        "trough_date": "2026-11-26",
+        "ntr": 61,
+        "longest_underwater_days": 217,
+        "uw_start": "2021-11-09",
+        "uw_end": "2022-09-26",
+        "uw_peak_date": "2021-11-08"
+      },
+      {
+        "seed": 17,
+        "terminal": 2.0613,
+        "maxdd": -0.2801,
+        "peak_date": "2026-06-09",
+        "trough_date": "2026-11-26",
+        "ntr": 61,
+        "longest_underwater_days": 237,
+        "uw_start": "2022-10-13",
+        "uw_end": "2023-09-26",
+        "uw_peak_date": "2022-10-12"
+      },
+      {
+        "seed": 18,
+        "terminal": 2.8783,
+        "maxdd": -0.2923,
+        "peak_date": "2026-06-09",
+        "trough_date": "2026-11-20",
+        "ntr": 61,
+        "longest_underwater_days": 237,
+        "uw_start": "2022-10-13",
+        "uw_end": "2023-09-26",
+        "uw_peak_date": "2022-10-12"
+      },
+      {
+        "seed": 19,
+        "terminal": 2.5086,
+        "maxdd": -0.2913,
+        "peak_date": "2026-06-09",
+        "trough_date": "2026-11-26",
+        "ntr": 61,
+        "longest_underwater_days": 237,
+        "uw_start": "2022-10-13",
+        "uw_end": "2023-09-26",
+        "uw_peak_date": "2022-10-12"
+      },
+      {
+        "seed": 20,
+        "terminal": 2.5875,
+        "maxdd": -0.2281,
+        "peak_date": "2026-06-09",
+        "trough_date": "2026-08-28",
+        "ntr": 61,
+        "longest_underwater_days": 237,
+        "uw_start": "2022-10-13",
+        "uw_end": "2023-09-26",
+        "uw_peak_date": "2022-10-12"
+      },
+      {
+        "seed": 21,
+        "terminal": 2.607,
+        "maxdd": -0.2816,
+        "peak_date": "2026-06-09",
+        "trough_date": "2026-11-26",
+        "ntr": 61,
+        "longest_underwater_days": 237,
+        "uw_start": "2022-10-13",
+        "uw_end": "2023-09-26",
+        "uw_peak_date": "2022-10-12"
+      },
+      {
+        "seed": 22,
+        "terminal": 2.7735,
+        "maxdd": -0.2281,
+        "peak_date": "2026-06-09",
+        "trough_date": "2026-08-28",
+        "ntr": 61,
+        "longest_underwater_days": 217,
+        "uw_start": "2021-11-09",
+        "uw_end": "2022-09-26",
+        "uw_peak_date": "2021-11-08"
+      },
+      {
+        "seed": 23,
+        "terminal": 2.5666,
+        "maxdd": -0.2927,
+        "peak_date": "2026-06-09",
+        "trough_date": "2026-11-26",
+        "ntr": 61,
+        "longest_underwater_days": 237,
+        "uw_start": "2022-10-13",
+        "uw_end": "2023-09-26",
+        "uw_peak_date": "2022-10-12"
+      },
+      {
+        "seed": 24,
+        "terminal": 2.9412,
+        "maxdd": -0.216,
+        "peak_date": "2026-06-09",
+        "trough_date": "2026-08-28",
+        "ntr": 61,
+        "longest_underwater_days": 148,
+        "uw_start": "2022-10-27",
+        "uw_end": "2023-06-05",
+        "uw_peak_date": "2022-10-26"
+      },
+      {
+        "seed": 25,
+        "terminal": 2.2105,
+        "maxdd": -0.2927,
+        "peak_date": "2026-06-09",
+        "trough_date": "2026-11-26",
+        "ntr": 61,
+        "longest_underwater_days": 217,
+        "uw_start": "2021-11-09",
+        "uw_end": "2022-09-26",
+        "uw_peak_date": "2021-11-08"
+      },
+      {
+        "seed": 26,
+        "terminal": 2.4548,
+        "maxdd": -0.2586,
+        "peak_date": "2026-06-09",
+        "trough_date": "2026-09-01",
+        "ntr": 61,
+        "longest_underwater_days": 217,
+        "uw_start": "2021-11-09",
+        "uw_end": "2022-09-26",
+        "uw_peak_date": "2021-11-08"
+      },
+      {
+        "seed": 27,
+        "terminal": 2.3543,
+        "maxdd": -0.2927,
+        "peak_date": "2026-06-09",
+        "trough_date": "2026-11-26",
+        "ntr": 61,
+        "longest_underwater_days": 237,
+        "uw_start": "2022-10-13",
+        "uw_end": "2023-09-26",
+        "uw_peak_date": "2022-10-12"
+      },
+      {
+        "seed": 28,
+        "terminal": 2.7861,
+        "maxdd": -0.2801,
+        "peak_date": "2026-06-09",
+        "trough_date": "2026-11-26",
+        "ntr": 61,
+        "longest_underwater_days": 237,
+        "uw_start": "2022-10-13",
+        "uw_end": "2023-09-26",
+        "uw_peak_date": "2022-10-12"
+      },
+      {
+        "seed": 29,
+        "terminal": 2.8144,
+        "maxdd": -0.2811,
+        "peak_date": "2026-06-09",
+        "trough_date": "2026-11-20",
+        "ntr": 61,
+        "longest_underwater_days": 217,
+        "uw_start": "2021-11-09",
+        "uw_end": "2022-09-26",
+        "uw_peak_date": "2021-11-08"
+      }
+    ],
+    "yearly_dd": {
+      "2021": {
+        "median": -0.0728,
+        "p10": -0.0728,
+        "worst": -0.0728,
+        "worst_seed": 0,
+        "worst_peak": "2021-04-16",
+        "worst_trough": "2021-10-15",
+        "seg_start": "2021-01-04",
+        "seg_end": "2021-12-31",
+        "ndays": 243
+      },
+      "2022": {
+        "median": -0.0972,
+        "p10": -0.0972,
+        "worst": -0.0972,
+        "worst_seed": 0,
+        "worst_peak": "2022-01-04",
+        "worst_trough": "2022-04-28",
+        "seg_start": "2022-01-04",
+        "seg_end": "2022-12-30",
+        "ndays": 242
+      },
+      "2023": {
+        "median": -0.0029,
+        "p10": -0.0029,
+        "worst": -0.0029,
+        "worst_seed": 5,
+        "worst_peak": "2023-11-30",
+        "worst_trough": "2023-12-01",
+        "seg_start": "2023-01-03",
+        "seg_end": "2023-12-29",
+        "ndays": 242
+      },
+      "2024": {
+        "median": -0.0347,
+        "p10": -0.0347,
+        "worst": -0.0347,
+        "worst_seed": 21,
+        "worst_peak": "2024-08-13",
+        "worst_trough": "2024-09-09",
+        "seg_start": "2024-01-02",
+        "seg_end": "2024-12-31",
+        "ndays": 242
+      },
+      "2025": {
+        "median": -0.0622,
+        "p10": -0.0622,
+        "worst": -0.0622,
+        "worst_seed": 0,
+        "worst_peak": "2025-01-21",
+        "worst_trough": "2025-03-18",
+        "seg_start": "2025-01-02",
+        "seg_end": "2025-12-31",
+        "ndays": 243
+      },
+      "2026": {
+        "median": -0.2801,
+        "p10": -0.2927,
+        "worst": -0.2927,
+        "worst_seed": 6,
+        "worst_peak": "2026-06-09",
+        "worst_trough": "2026-11-26",
+        "seg_start": "2026-01-05",
+        "seg_end": "2026-11-30",
+        "ndays": 219
+      }
+    },
+    "underwater_dist": {
+      "median": 217.0,
+      "p90": 237.0,
+      "max": 237,
+      "min": 148,
+      "mean": 211.87
+    },
+    "underwater_max": {
+      "seed": 2,
+      "terminal": 2.0948,
+      "maxdd": -0.2816,
+      "peak_date": "2026-06-09",
+      "trough_date": "2026-11-26",
+      "ntr": 61,
+      "longest_underwater_days": 237,
+      "uw_start": "2022-10-13",
+      "uw_end": "2023-09-26",
+      "uw_peak_date": "2022-10-12"
+    },
+    "event_worst5": {
+      "product": 0.812047,
+      "cum_ret": -0.187953,
+      "start_idx": 63,
+      "trades": [
+        {
+          "code": "sz002550",
+          "entry": "2026-06-25",
+          "exit": "2026-06-26",
+          "net": -0.048202
+        },
+        {
+          "code": "sh603353",
+          "entry": "2026-07-02",
+          "exit": "2026-07-03",
+          "net": -0.097678
+        },
+        {
+          "code": "sh603118",
+          "entry": "2026-07-07",
+          "exit": "2026-07-08",
+          "net": 0.101174
+        },
+        {
+          "code": "sh600376",
+          "entry": "2026-07-13",
+          "exit": "2026-07-14",
+          "net": -0.08057
+        },
+        {
+          "code": "sz002865",
+          "entry": "2026-07-13",
+          "exit": "2026-07-14",
+          "net": -0.0661
+        }
+      ]
+    },
+    "event_best5": {
+      "product": 1.339828,
+      "cum_ret": 0.339828,
+      "start_idx": 48
+    }
+  }
+}
