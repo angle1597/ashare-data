@@ -1,0 +1,33 @@
+PANEL 2020-09-28..2026-12-08 T=1500 N=3446 keys=['C', 'H', 'L', 'O', 'V', 'days', 'syms']
+BS keys=['amt', 'close_bs', 'days', 'isST', 'syms'] isST_shape=(1500, 3446) isST_true_lastday=140
+002305 sym=sz002305 isST_last10=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1] C_last=1.87
+elig_2026-12-08 finiteC&~isST&C>=3 count=2831 002305_in_elig=False delta_if_wrongly_nonST=0 (C<3价滤双挡)
+gap_20261214 rows=3191 dates=['2026-12-14'] cols=['date', 'symbol', 'open', 'high', 'low', 'close', 'volume_shares', 'prev_close']
+gap has_isST=False has_amount=False has_Cf=False has_valid=False row002305=[]
+csv 2026-12-01 rows=3193 isST_nonnull=3193 isST1=140 amount_nonnull=3191
+csv 2026-12-02 rows=3192 isST_nonnull=3192 isST1=139 amount_nonnull=3190
+csv 2026-12-03 rows=3193 isST_nonnull=3193 isST1=139 amount_nonnull=3190
+csv 2026-12-04 rows=3193 isST_nonnull=3193 isST1=140 amount_nonnull=3192
+csv 2026-12-07 rows=3193 isST_nonnull=3193 isST1=140 amount_nonnull=3192
+csv 2026-12-08 rows=3192 isST_nonnull=3192 isST1=140 amount_nonnull=3191
+csv 2026-12-09 rows=3192 isST_nonnull=0 isST1=0 amount_nonnull=0
+csv 2026-12-10 rows=3192 isST_nonnull=0 isST1=0 amount_nonnull=0
+csv 2026-12-11 rows=3191 isST_nonnull=0 isST1=0 amount_nonnull=0
+csv 2026-12-14 rows=3191 isST_nonnull=0 isST1=0 amount_nonnull=0
+2802 exists=True cold_missing_1210_11_14=True formal_pass0=True closed0=True
+2743 exists=True settled_0of30=True queue_en_from_20261215=True formal_pass0=True
+2738 W4_dual=True cold_track=False
+506 rows=1 example_only=True
+cold_json signal=2026-12-09 keys=['cumulative', 'data_gaps', 'data_latest_trading_day', 'disclaimer', 'earnings_excluded_rows', 'entry_date_est', 'equity_curve', 'funnel'] (旧轨8槽/gate入场日,2802已判漂移)
+FAIL W4-1 信号日s=12-14 isST/isST_source齐全(2743 BLOCKED_ISST_UNKNOWN门) :: 面板isST止12-08,gap无isST字段,覆盖0/3191
+FAIL W4-2 Cf/valid可判(首板R/rp60/CAP分档冻结口径) :: gap仅不复权OHLCV+prev_close,无Cf/valid
+FAIL W4-3 en=12-15开盘带[0.96,0.97]记录窗09:25-09:35可执行 :: 未开盘且上游字段缺,落带亦永不转正式(无补填)
+FAIL W4-4 CAP三分位合格宇宙可构建(valid&非ST&Cf>=3) :: 同W4-1/2,宇宙不可构建
+FAIL COLD-1 冷门mask日12-14 isST/amt/Cf齐全(1641冻结) :: isST/amount延段覆盖0,面板止12-08
+FAIL COLD-2 冷门台账实记行在位(506) :: 506仅模板示例行,12-10/11/14缺失(2802)
+FAIL COLD-3 旧纸面2只持仓可记冻结轨成绩 :: 旧轨8槽/gate lookahead,卖出12-23未到closed=0
+FAIL BOTH-1 002305单例构成放行理由 :: isST仍1(2693/2700,未独立核实)+C=1.87<3双挡,delta=0
+PASS BOTH-2 观察/正式分离标注 :: OBSERVATION_ONLY沿2682/2700
+conditions_pass=1/9 formal_list_2026-12-15=[] formal_signal_issued=0 formal_pass=0 paper_settled=0/30
+LEDGER_补齐(明日只记BLOCKED行不补填): W4_MID/W4_ALL各1行 BLOCKED_ISST_UNKNOWN(s=2026-12-14,en=2026-12-15); 冷门506首实记行 BLOCKED_ISST_AMT_CF_MISSING(mask=2026-12-14); 12-10/11/14历史缺失标注MISSING不回填; 旧轨2只open单列观察卖12-23
+ASSERT OK trials=0_new paper_only=1
