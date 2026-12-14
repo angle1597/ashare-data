@@ -1,0 +1,9 @@
+TASK 2469 backfill-push audit for 2466 run.py; network_retry=0 param_search=0
+LOCAL2466 path=~/workspace/helper2466/run.py bytes=7933 sha256=bdee607510ad607a8cbacdcbe4da33f53708e1849e9d2678f9e8255361b9ca46
+LOCAL2466 sensitive_keyword_hits=0
+GET2466 {"payload": {"documentation_url": "https://docs.github.com/rest/repos/contents#get-repository-content", "message": "Not Found", "status": "404"}, "status": 404}
+PUT2466_ATTEMPTS=1 {"payload": {"detail": "destination_unavailable", "error": "policy_denied", "policy": "hitl_domain_allow_github_com_5795964f", "rule": "PUT /repos/angle1597/ashare-data/contents/research/helper/2466_task/run.py"}, "status": 403}
+CLASSIFY github_api_error_shape=False error=policy_denied detail=destination_unavailable policy=hitl_domain_allow_github_com_5795964f rule_names_exact_put_path=1
+CLASSIFY verdict=not_github_rate_limit; local_policy_hitl_layer_block; whether_file_content_triggered_policy=未核实
+ACTION stop_on_403=1 retry=0 bypass=0 remote_2466_run_py=absent_404_before_attempt
+DONE
