@@ -1,0 +1,92 @@
+INPUT /home/hatch/workspace/18w-work/data/cache_full5_v2.npz sha256=d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605 bytes=83061558
+INPUT /home/hatch/workspace/18w-work/bs_aligned_v2.npz sha256=9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf bytes=28960007
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446 main_odd=1761 main_even=1685 nav=2021-01-04..2026-11-30 ndays=1431
+PARAMS_DET_COLD Hd=10 K=8 price_RAW>=3 amt_pct<=0.2 r20_pct>0.6 off60_pct<=0.2 amt_raw=20d均 gate=MA20above nhist>=120; W4 band[0.96,0.97] rp60<=0.5 hold1d; merged50/50
+BASELINE none-variant only: cold det1 + W4 30seeds + merged50/50 x 2halves x costs0.25/0.5/1%(主0.5); split=code_last_digit_only
+NOTE 复现包: 基线引擎实跑assert + 2539-2556 results.json vs report.md逐项核对; 其余topic未全量复跑; 正式过线=0
+EQW odd terminal=1.3569 mdd=-0.3073
+EQW even terminal=1.3691 mdd=-0.3088
+BASELINE odd det rerun=1.8854 expect=1.8854 OK
+BASELINE odd merge rerun=2.1381 expect=2.1381 OK
+BASELINE odd eqw rerun=1.3569 expect=1.3569 OK
+BASELINE odd det_trades=512 w4_trades_med=97
+BASELINE even det rerun=2.2684 expect=2.2684 OK
+BASELINE even merge rerun=2.0583 expect=2.0583 OK
+BASELINE even eqw rerun=1.3691 expect=1.3691 OK
+BASELINE even det_trades=495 w4_trades_med=85
+ROOT /home/hatch/workspace/goals/goal-4/hidden_files/helper-1307
+CHECK 2539 邻域最小合并奇 report=1.6819 results=1.6819 in_report=True OK
+CHECK 2539 邻域最小合并偶 report=1.4241 results=1.4241 in_report=True OK
+CHECK 2539 邻域中位奇 report=1.9604 results=1.9604 in_report=True OK
+CHECK 2539 邻域中位偶 report=1.8102 results=1.8102 in_report=True OK
+CHECK 2540 滑点0.5%合并奇 report=1.4497 results=1.4497 in_report=True OK
+CHECK 2540 滑点0.5%合并偶 report=1.5002 results=1.5002 in_report=True OK
+CHECK 2540 平衡滑点vs等权奇% report=0.5873 results=0.5873 in_report=True OK
+CHECK 2540 平衡滑点vs等权偶% report=0.6368 results=0.6368 in_report=True OK
+CHECK 2541 200万1%合并成交比奇 report=0.9378 results=0.9378 in_report=True OK
+CHECK 2541 200万1%合并成交比偶 report=0.9517 results=0.9517 in_report=True OK
+CHECK 2541 200万1%det成交比奇 report=0.8180 results=0.8180 in_report=True OK
+CHECK 2541 200万1%det成交比偶 report=0.8069 results=0.8069 in_report=True OK
+CHECK 2542 滚动OOS重选拼接奇 report=1.3229 results=1.3229 in_report=True OK
+CHECK 2542 滚动OOS重选拼接偶 report=1.5992 results=1.5992 in_report=True OK
+CHECK 2542 固定参拼接奇 report=1.4199 results=1.4199 in_report=True OK
+CHECK 2542 固定参拼接偶 report=1.2308 results=1.2308 in_report=True OK
+CHECK 2543 A唯一入场偏差% report=-6.69 results=-6.69 in_report=True OK
+CHECK 2543 B对账偏差中位% report=-2.10 results=-2.10 in_report=True OK
+CHECK 2543 C次日开盘偏差中位% report=1.54 results=1.54 in_report=True OK
+CHECK 2543 C开盘涨停数 report=60 results=60 in_report=True OK
+CHECK 2544 any反事实合并贡献奇 report=0.0323 results=0.0323 in_report=True OK
+CHECK 2544 any反事实合并贡献偶 report=0.0841 results=0.0841 in_report=True OK
+CHECK 2544 冷门交易奇 report=512 results=512 in_report=True OK
+CHECK 2544 冷门交易偶 report=495 results=495 in_report=True OK
+CHECK 2545 4月信号剔除合并奇 report=2.1795 results=2.1795 in_report=True OK
+CHECK 2545 4月信号剔除合并偶 report=2.0677 results=2.0677 in_report=True OK
+CHECK 2545 剔春节收益合并奇 report=2.0370 results=2.0370 in_report=True OK
+CHECK 2545 剔春节收益合并偶 report=1.8640 results=1.8640 in_report=True OK
+CHECK 2546 det随机分位奇 report=48.5 results=48.5 in_report=True OK
+CHECK 2546 det随机分位偶 report=66.7 results=66.7 in_report=True OK
+CHECK 2546 随机冷门中位奇 report=1.8933 results=1.8933 in_report=True OK
+CHECK 2546 随机冷门中位偶 report=2.1432 results=2.1432 in_report=True OK
+CHECK 2547 冷门行业HHI奇 report=0.0460 results=0.0460 in_report=True OK
+CHECK 2547 冷门行业HHI偶 report=0.0446 results=0.0446 in_report=True OK
+CHECK 2547 W4行业HHI奇 report=0.0610 results=0.0610 in_report=True OK
+CHECK 2547 W4行业HHI偶 report=0.0693 results=0.0693 in_report=True OK
+CHECK 2548 年线线上合并拼接奇 report=1.6166 results=1.6166 in_report=True OK
+CHECK 2548 年线线上合并拼接偶 report=1.9237 results=1.9237 in_report=True OK
+CHECK 2548 年线线下合并拼接奇 report=1.1663 results=1.1663 in_report=True OK
+CHECK 2548 年线线下合并拼接偶 report=1.1408 results=1.1408 in_report=True OK
+CHECK 2549 市值FM Spearman奇 report=0.018 results=0.018 in_report=True OK
+CHECK 2549 市值FM Spearman偶 report=-0.010 results=-0.010 in_report=True OK
+CHECK 2549 det基线奇 report=1.8854 results=1.8854 in_report=True OK
+CHECK 2549 det基线偶 report=2.2684 results=2.2684 in_report=True OK
+CHECK 2550 年化单向换手合并奇 report=25.8933 results=25.8933 in_report=True OK
+CHECK 2550 年化单向换手合并偶 report=23.3854 results=23.3854 in_report=True OK
+CHECK 2550 合并终值@1%奇 report=1.4534 results=1.4534 in_report=True OK
+CHECK 2550 合并终值@1%偶 report=1.4745 results=1.4745 in_report=True OK
+CHECK 2551 已完成项数m下限 report=2539 results=2539 in_report=True OK
+CHECK 2551 可解析统计量 report=186 results=186 in_report=True OK
+CHECK 2551 BH存活x1总数 report=17 results=17 in_report=True OK
+CHECK 2551 Bonf正向存活x1(除复现) report=0 results=0 in_report=True OK
+CHECK 2552 审计通过格 report=40 results=40 in_report=True OK
+CHECK 2552 审计标注格 report=11 results=11 in_report=True OK
+CHECK 2552 审计风险格 report=14 results=14 in_report=True OK
+CHECK 2552 被查脚本数 report=13 results=13 in_report=True OK
+CHECK 2553 最差10周合并周收益中位奇 report=-0.0410 results=-0.0410 in_report=True OK
+CHECK 2553 最差10周合并周收益中位偶 report=-0.0400 results=-0.0400 in_report=True OK
+CHECK 2553 最大单股负贡献占比中位奇 report=0.6111 results=0.6111 in_report=True OK
+CHECK 2553 最大单股负贡献占比中位偶 report=0.6929 results=0.6929 in_report=True OK
+CHECK 2554 门开日候选均值奇 report=3.5985 results=3.5985 in_report=True OK
+CHECK 2554 门开日候选均值偶 report=3.4541 results=3.4541 in_report=True OK
+CHECK 2554 门开占比2023 report=0.4669 results=0.4669 in_report=True OK
+CHECK 2554 门开占比2025 report=0.7325 results=0.7325 in_report=True OK
+CHECK 2555 小市值代理终值奇 report=1.8803 results=1.8803 in_report=True OK
+CHECK 2555 小市值代理终值偶 report=1.9216 results=1.9216 in_report=True OK
+CHECK 2555 周超额t对等权奇 report=0.816 results=0.816 in_report=True OK
+CHECK 2555 周超额t对等权偶 report=0.677 results=0.677 in_report=True OK
+CHECK 2556 -8%止损合并奇 report=2.0366 results=2.0366 in_report=True OK
+CHECK 2556 -8%止损合并偶 report=2.1041 results=2.1041 in_report=True OK
+CHECK 2556 -12%止损合并奇 report=2.0748 results=2.0748 in_report=True OK
+CHECK 2556 -12%止损合并偶 report=1.9841 results=1.9841 in_report=True OK
+SUMMARY checks=168 pass=168 fail=0 topics=18 core_numbers=72 baseline_rerun=6 formal_pass=0
+NOTE 2539-2556其余结论未全量复跑, 以results.json对照report.md为准; 基线6数字为引擎实跑assert
+DONE
