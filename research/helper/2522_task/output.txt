@@ -1,0 +1,63 @@
+INPUT /home/hatch/workspace/18w-work/data/cache_full5_v2.npz sha256=d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605 bytes=83061558
+INPUT /home/hatch/workspace/18w-work/bs_aligned_v2.npz sha256=9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf bytes=28960007
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446 main_odd=1761 main_even=1685 nav=2021-01-04..2026-11-30 ndays=1431
+TRIALS odd/even cold_det_1path + W4_30seeds + merged_30seeds @costs 0.25/0.5/1pct; co-up attribution per seed; param_search=0 weight_search=0 threshold_scan=0 split_method=code_last_digit_only
+NOTE 只诊断不立规则不升级; 正式过线=0; 执行口径/真实滑点未核实; 滚动样本外未核实
+EQW odd terminal=1.3569 mdd=-0.3073
+EQW even terminal=1.3691 mdd=-0.3088
+GATE gate_open_days=817/1430 nweeks=303 wk_first=2021-01 wk_last=2026-49
+FUNNEL COLD odd univ_main=1761 signal_days=1430 elig_stockdays=1999421 cand_stockdays=4368 gate_open_days=817/1430 tradable_stockdays=2940
+FUNNEL W4 odd univ_main=1761 signals=124 signal_entry_days=106 band=[0.96,0.97] rp60<=0.5
+SELECTED odd cold_det_trades=512 cold_det_entries=512 w4_trades_med=97
+BASELINE odd cost=0.0025 merge_med=2.5947 p10=2.3820 p90=2.8091 mdd_med=-0.1385 det_cold=2.2212 w4_term_med=2.6602 eqw=1.3569
+COUP odd cost=0.0025 coup_frac_med=0.0297 p10=0.0264 p90=0.0330 coup_n_med=9/303 p_cold_up=0.4224 p_w4_up_med=0.1601 indep_coup_med=0.0676 coup_over_indep_med=0.4348 p10=0.4100 p90=0.4734 coup_excess_med=-0.0377 pearson_med=0.0141
+MAG odd cost=0.0025 coup_cold_mean_med=0.0187 coup_cold_med_med=0.0135 coup_w4_mean_med=0.0715 coup_w4_med_med=0.0706 coup_merged_mean_med=0.0446 coup_merged_med_med=0.0428 coup_merged_max_med=0.0903 uncond_cold_mean=0.0029 uncond_cold_med=0.0000 uncond_w4_mean_med=0.0038 uncond_w4_med_med=0.0000 uncond_merged_mean_med=0.0034 noncoup_merged_mean_med=0.0021 coup_merged_sum_share_med=0.3870 coup_merged_pos_share_med=0.1614 coup_cold_sum_share_med=0.1946 coup_w4_sum_share_med=0.5581
+CELLS odd cost=0.0025 pp=0.0297 mm=0.0495 pm_coldup_w4down=0.0495 mp_colddown_w4up=0.0528 anyzero=0.8185 discord=0.1023 cold_zero=0.2244 w4_zero_med=0.6766 p_w4up|coldup_med=0.0703 vs_p_w4up=0.1601 p_coldup|w4up_med=0.1837 vs_p_cold_up=0.4224 indep_codown_med=0.0577 codown_over_indep_med=0.8582 codown_merged_mean_med=-0.0233 coup_frac_active_med=0.0918 n_active_med=98
+EQWCTRL odd cost=0.0025 eqw_up_frac=0.5545 eqw_wk_mean=0.0014 eqw_wk_med=0.0031 coup_eqw_mean_med=0.0018 coup_eqw_med_med=0.0048 p_eqw_up|coup_med=0.7500 noncoup_eqw_mean_med=0.0014 corr_cold_eqw=0.5294 corr_w4_eqw_med=0.1100 merged_best_wk_med=0.1234 merged_worst_wk_med=-0.0601
+BASELINE odd cost=0.0050 merge_med=2.1381 p10=1.9627 p90=2.3154 mdd_med=-0.1464 det_cold=1.8854 w4_term_med=2.1283 eqw=1.3569
+COUP odd cost=0.0050 coup_frac_med=0.0264 p10=0.0231 p90=0.0297 coup_n_med=8/303 p_cold_up=0.4125 p_w4_up_med=0.1584 indep_coup_med=0.0654 coup_over_indep_med=0.4040 p10=0.3681 p90=0.4452 coup_excess_med=-0.0387 pearson_med=0.0199
+MAG odd cost=0.0050 coup_cold_mean_med=0.0201 coup_cold_med_med=0.0124 coup_w4_mean_med=0.0707 coup_w4_med_med=0.0731 coup_merged_mean_med=0.0448 coup_merged_med_med=0.0448 coup_merged_max_med=0.0899 uncond_cold_mean=0.0024 uncond_cold_med=0.0000 uncond_w4_mean_med=0.0031 uncond_w4_med_med=0.0000 uncond_merged_mean_med=0.0027 noncoup_merged_mean_med=0.0016 coup_merged_sum_share_med=0.4281 coup_merged_pos_share_med=0.1518 coup_cold_sum_share_med=0.2322 coup_w4_sum_share_med=0.6093
+CELLS odd cost=0.0050 pp=0.0264 mm=0.0528 pm_coldup_w4down=0.0462 mp_colddown_w4up=0.0561 anyzero=0.8185 discord=0.1023 cold_zero=0.2244 w4_zero_med=0.6766 p_w4up|coldup_med=0.0640 vs_p_w4up=0.1584 p_coldup|w4up_med=0.1667 vs_p_cold_up=0.4125 indep_codown_med=0.0599 codown_over_indep_med=0.8994 codown_merged_mean_med=-0.0236 coup_frac_active_med=0.0816 n_active_med=98
+EQWCTRL odd cost=0.0050 eqw_up_frac=0.5545 eqw_wk_mean=0.0014 eqw_wk_med=0.0031 coup_eqw_mean_med=0.0073 coup_eqw_med_med=0.0051 p_eqw_up|coup_med=0.8571 noncoup_eqw_mean_med=0.0012 corr_cold_eqw=0.5296 corr_w4_eqw_med=0.1119 merged_best_wk_med=0.1210 merged_worst_wk_med=-0.0618
+SEG odd 2021-2023 nweeks=152 coup_frac_med=0.0395 indep_med=0.0711 ratio_med=0.5448 coup_n_med=6 coup_merged_mean_med=0.0426
+SEG odd 2024-2026 nweeks=151 coup_frac_med=0.0132 indep_med=0.0608 ratio_med=0.2179 coup_n_med=2 coup_merged_mean_med=0.0522
+SEG odd 2021 nweeks=52 coup_frac_med=0.0577 indep_med=0.0566 ratio_med=1.0196 coup_n_med=3 coup_merged_mean_med=0.0503
+SEG odd 2022 nweeks=50 coup_frac_med=0.0600 indep_med=0.1056 ratio_med=0.5682 coup_n_med=3 coup_merged_mean_med=0.0369
+SEG odd 2023 nweeks=50 coup_frac_med=0.0000 indep_med=0.0588 ratio_med=0.0000 coup_n_med=0 coup_merged_mean_med=nan
+SEG odd 2024 nweeks=51 coup_frac_med=0.0000 indep_med=0.0727 ratio_med=0.0000 coup_n_med=0 coup_merged_mean_med=nan
+SEG odd 2025 nweeks=52 coup_frac_med=0.0192 indep_med=0.0370 ratio_med=0.5200 coup_n_med=1 coup_merged_mean_med=0.0448
+SEG odd 2026 nweeks=48 coup_frac_med=0.0208 indep_med=0.0664 ratio_med=0.3137 coup_n_med=1 coup_merged_mean_med=0.0597
+BASELINE odd cost=0.0100 merge_med=1.4534 p10=1.3338 p90=1.5746 mdd_med=-0.1660 det_cold=1.3622 w4_term_med=1.3602 eqw=1.3569
+COUP odd cost=0.0100 coup_frac_med=0.0231 p10=0.0198 p90=0.0264 coup_n_med=7/303 p_cold_up=0.3927 p_w4_up_med=0.1469 indep_coup_med=0.0577 coup_over_indep_med=0.4006 p10=0.3553 p90=0.4527 coup_excess_med=-0.0346 pearson_med=0.0311
+MAG odd cost=0.0100 coup_cold_mean_med=0.0212 coup_cold_med_med=0.0156 coup_w4_mean_med=0.0732 coup_w4_med_med=0.0754 coup_merged_mean_med=0.0456 coup_merged_med_med=0.0436 coup_merged_max_med=0.0889 uncond_cold_mean=0.0013 uncond_cold_med=0.0000 uncond_w4_mean_med=0.0016 uncond_w4_med_med=0.0000 uncond_merged_mean_med=0.0015 noncoup_merged_mean_med=0.0004 coup_merged_sum_share_med=0.7335 coup_merged_pos_share_med=0.1503 coup_cold_sum_share_med=0.3994 coup_w4_sum_share_med=1.0354
+CELLS odd cost=0.0100 pp=0.0231 mm=0.0627 pm_coldup_w4down=0.0429 mp_colddown_w4up=0.0528 anyzero=0.8185 discord=0.0957 cold_zero=0.2244 w4_zero_med=0.6766 p_w4up|coldup_med=0.0588 vs_p_w4up=0.1469 p_coldup|w4up_med=0.1573 vs_p_cold_up=0.3927 indep_codown_med=0.0676 codown_over_indep_med=0.9431 codown_merged_mean_med=-0.0244 coup_frac_active_med=0.0714 n_active_med=98
+EQWCTRL odd cost=0.0100 eqw_up_frac=0.5545 eqw_wk_mean=0.0014 eqw_wk_med=0.0031 coup_eqw_mean_med=0.0057 coup_eqw_med_med=0.0048 p_eqw_up|coup_med=0.8333 noncoup_eqw_mean_med=0.0013 corr_cold_eqw=0.5282 corr_w4_eqw_med=0.1155 merged_best_wk_med=0.1161 merged_worst_wk_med=-0.0652
+FUNNEL COLD even univ_main=1685 signal_days=1430 elig_stockdays=1913930 cand_stockdays=3954 gate_open_days=817/1430 tradable_stockdays=2822
+FUNNEL W4 even univ_main=1685 signals=123 signal_entry_days=103 band=[0.96,0.97] rp60<=0.5
+SELECTED even cold_det_trades=495 cold_det_entries=495 w4_trades_med=85
+BASELINE even cost=0.0025 merge_med=2.4325 p10=2.2757 p90=2.5682 mdd_med=-0.1869 det_cold=2.6086 w4_term_med=2.0402 eqw=1.3691
+COUP even cost=0.0025 coup_frac_med=0.0396 p10=0.0396 p90=0.0429 coup_n_med=12/303 p_cold_up=0.4026 p_w4_up_med=0.1650 indep_coup_med=0.0664 coup_over_indep_med=0.6082 p10=0.6082 p90=0.6457 coup_excess_med=-0.0255 pearson_med=-0.0496
+MAG even cost=0.0025 coup_cold_mean_med=0.0231 coup_cold_med_med=0.0151 coup_w4_mean_med=0.0230 coup_w4_med_med=0.0116 coup_merged_mean_med=0.0231 coup_merged_med_med=0.0186 coup_merged_max_med=0.0606 uncond_cold_mean=0.0034 uncond_cold_med=0.0000 uncond_w4_mean_med=0.0028 uncond_w4_med_med=0.0000 uncond_merged_mean_med=0.0031 noncoup_merged_mean_med=0.0022 coup_merged_sum_share_med=0.3231 coup_merged_pos_share_med=0.1294 coup_cold_sum_share_med=0.2669 coup_w4_sum_share_med=0.3669
+CELLS even cost=0.0025 pp=0.0396 mm=0.0330 pm_coldup_w4down=0.0462 mp_colddown_w4up=0.0528 anyzero=0.8284 discord=0.0990 cold_zero=0.2343 w4_zero_med=0.7063 p_w4up|coldup_med=0.0984 vs_p_w4up=0.1650 p_coldup|w4up_med=0.2449 vs_p_cold_up=0.4026 indep_codown_med=0.0467 codown_over_indep_med=0.7063 codown_merged_mean_med=-0.0267 coup_frac_active_med=0.1348 n_active_med=89
+EQWCTRL even cost=0.0025 eqw_up_frac=0.5512 eqw_wk_mean=0.0015 eqw_wk_med=0.0028 coup_eqw_mean_med=0.0201 coup_eqw_med_med=0.0257 p_eqw_up|coup_med=0.8333 noncoup_eqw_mean_med=0.0007 corr_cold_eqw=0.4581 corr_w4_eqw_med=0.0819 merged_best_wk_med=0.1066 merged_worst_wk_med=-0.0556
+BASELINE even cost=0.0050 merge_med=2.0583 p10=1.9256 p90=2.1725 mdd_med=-0.1987 det_cold=2.2684 w4_term_med=1.6787 eqw=1.3691
+COUP even cost=0.0050 coup_frac_med=0.0396 p10=0.0396 p90=0.0429 coup_n_med=12/303 p_cold_up=0.3927 p_w4_up_med=0.1584 indep_coup_med=0.0622 coup_over_indep_med=0.6501 p10=0.6501 p90=0.6896 coup_excess_med=-0.0213 pearson_med=-0.0511
+MAG even cost=0.0050 coup_cold_mean_med=0.0222 coup_cold_med_med=0.0150 coup_w4_mean_med=0.0206 coup_w4_med_med=0.0092 coup_merged_mean_med=0.0214 coup_merged_med_med=0.0170 coup_merged_max_med=0.0580 uncond_cold_mean=0.0030 uncond_cold_med=0.0000 uncond_w4_mean_med=0.0022 uncond_w4_med_med=0.0000 uncond_merged_mean_med=0.0026 noncoup_merged_mean_med=0.0017 coup_merged_sum_share_med=0.3679 coup_merged_pos_share_med=0.1253 coup_cold_sum_share_med=0.2960 coup_w4_sum_share_med=0.4411
+CELLS even cost=0.0050 pp=0.0396 mm=0.0429 pm_coldup_w4down=0.0396 mp_colddown_w4up=0.0495 anyzero=0.8284 discord=0.0891 cold_zero=0.2343 w4_zero_med=0.7063 p_w4up|coldup_med=0.1008 vs_p_w4up=0.1584 p_coldup|w4up_med=0.2553 vs_p_cold_up=0.3927 indep_codown_med=0.0505 codown_over_indep_med=0.8502 codown_merged_mean_med=-0.0225 coup_frac_active_med=0.1348 n_active_med=89
+EQWCTRL even cost=0.0050 eqw_up_frac=0.5512 eqw_wk_mean=0.0015 eqw_wk_med=0.0028 coup_eqw_mean_med=0.0201 coup_eqw_med_med=0.0257 p_eqw_up|coup_med=0.8333 noncoup_eqw_mean_med=0.0007 corr_cold_eqw=0.4566 corr_w4_eqw_med=0.0816 merged_best_wk_med=0.1042 merged_worst_wk_med=-0.0578
+SEG even 2021-2023 nweeks=152 coup_frac_med=0.0461 indep_med=0.0467 ratio_med=0.9852 coup_n_med=7 coup_merged_mean_med=0.0159
+SEG even 2024-2026 nweeks=151 coup_frac_med=0.0331 indep_med=0.0798 ratio_med=0.4302 coup_n_med=5 coup_merged_mean_med=0.0270
+SEG even 2021 nweeks=52 coup_frac_med=0.0192 indep_med=0.0277 ratio_med=0.6933 coup_n_med=1 coup_merged_mean_med=0.0183
+SEG even 2022 nweeks=50 coup_frac_med=0.1000 indep_med=0.1056 ratio_med=0.9470 coup_n_med=5 coup_merged_mean_med=0.0181
+SEG even 2023 nweeks=50 coup_frac_med=0.0200 indep_med=0.0240 ratio_med=0.8333 coup_n_med=1 coup_merged_mean_med=0.0022
+SEG even 2024 nweeks=51 coup_frac_med=0.0000 indep_med=0.0438 ratio_med=0.0000 coup_n_med=0 coup_merged_mean_med=nan
+SEG even 2025 nweeks=52 coup_frac_med=0.0385 indep_med=0.0858 ratio_med=0.4483 coup_n_med=2 coup_merged_mean_med=0.0296
+SEG even 2026 nweeks=48 coup_frac_med=0.0625 indep_med=0.1033 ratio_med=0.6516 coup_n_med=3 coup_merged_mean_med=0.0252
+BASELINE even cost=0.0100 merge_med=1.4745 p10=1.3793 p90=1.5557 mdd_med=-0.2218 det_cold=1.7179 w4_term_med=1.1350 eqw=1.3691
+COUP even cost=0.0100 coup_frac_med=0.0330 p10=0.0297 p90=0.0363 coup_n_med=10/303 p_cold_up=0.3894 p_w4_up_med=0.1419 indep_coup_med=0.0553 coup_over_indep_med=0.5972 p10=0.5502 p90=0.6291 coup_excess_med=-0.0223 pearson_med=-0.0548
+MAG even cost=0.0100 coup_cold_mean_med=0.0246 coup_cold_med_med=0.0187 coup_w4_mean_med=0.0225 coup_w4_med_med=0.0072 coup_merged_mean_med=0.0236 coup_merged_med_med=0.0147 coup_merged_max_med=0.0528 uncond_cold_mean=0.0020 uncond_cold_med=0.0000 uncond_w4_mean_med=0.0009 uncond_w4_med_med=0.0000 uncond_merged_mean_med=0.0014 noncoup_merged_mean_med=0.0007 coup_merged_sum_share_med=0.5564 coup_merged_pos_share_med=0.1130 coup_cold_sum_share_med=0.3754 coup_w4_sum_share_med=0.9488
+CELLS even cost=0.0100 pp=0.0330 mm=0.0495 pm_coldup_w4down=0.0462 mp_colddown_w4up=0.0429 anyzero=0.8284 discord=0.0891 cold_zero=0.2343 w4_zero_med=0.7063 p_w4up|coldup_med=0.0847 vs_p_w4up=0.1419 p_coldup|w4up_med=0.2326 vs_p_cold_up=0.3894 indep_codown_med=0.0571 codown_over_indep_med=0.8667 codown_merged_mean_med=-0.0226 coup_frac_active_med=0.1124 n_active_med=89
+EQWCTRL even cost=0.0100 eqw_up_frac=0.5512 eqw_wk_mean=0.0015 eqw_wk_med=0.0028 coup_eqw_mean_med=0.0294 coup_eqw_med_med=0.0286 p_eqw_up|coup_med=1.0000 noncoup_eqw_mean_med=0.0006 corr_cold_eqw=0.4525 corr_w4_eqw_med=0.0808 merged_best_wk_med=0.0992 merged_worst_wk_med=-0.0622
+VERDICT 见COUP/MAG/CELLS/EQWCTRL两半三档; 只诊断不立规则不改判停不扫阈值不换分半 执行口径/真实滑点未核实 正式过线=0不称过线
+ROLLING_OOS 未核实（本项未做滚动样本外）
+DONE
