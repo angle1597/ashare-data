@@ -4096,3 +4096,26 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 3113. 极端池友事前特征审计：3108的spread≥0.3000笔入场前可知特征（候选数/池规模/三因子分位）vs同年非极端笔，只归因不改选股。交付 research/helper/3113_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制）
 3114. 暂定顺序后段收益分解：3109第5日暂定两组第5日后剩余路径收益 vs 前5日收益分解，只诊断不新增出场规则。交付 research/helper/3114_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制）
 3115. DAILY_2026-12-15汇总更新：3111-3114打勾/过线候选状态/当日第一优先。交付 research/helper/3115_topic/（report.md、run.py、output.txt）
+
+
+## Hark 追加（2026-12-15 05:10，4000系列）
+4001. 62冷门池v2当日候选名单落盘：按冻结规则输出今日候选（主板、非ST、≥3元、最近财报不亏、非涨停封死），附每只入选原因与被剔原因计数。交付 research/helper/4001_主题/（report.md含固定表头、run.py、output.txt，数字从脚本输出复制）
+4002. 62规则逐月样本外净值：扣0.25/0.5/1%三档，2021–2026逐月净值、回撤、按周t值，与全主板等权对照。交付 research/helper/4002_主题/（report.md含固定表头、run.py、output.txt，数字从脚本输出复制）
+4003. 冷门池容量与冲击：按5万/20万/50万单笔，用当日成交额占比估滑点，给出资金容量上限。交付 research/helper/4003_主题/（report.md含固定表头、run.py、output.txt，数字从脚本输出复制）
+4004. 冷门池参数邻域：价格下限、市值带、财报阈值各±一档，列终值热力表，只看是否平台化。交付 research/helper/4004_主题/（report.md含固定表头、run.py、output.txt，数字从脚本输出复制）
+4005. 冷门池换手持有期曲线：持1/3/5/10/20日，T+1，扣0.5%，两段对照。交付 research/helper/4005_主题/（report.md含固定表头、run.py、output.txt，数字从脚本输出复制）
+4006. W4信号失效早预警：滚动60笔胜率与净收益，找出历史上衰减前可观测的信号，只诊断。交付 research/helper/4006_主题/（report.md含固定表头、run.py、output.txt，数字从脚本输出复制）
+4007. 主板等权基准复核K2：重算2021-01至2026-11终值，核对1.41–1.44倍，输出可复跑命令。交付 research/helper/4007_主题/（report.md含固定表头、run.py、output.txt，数字从脚本输出复制）
+4008. 涨停买不进成交率估计：按开盘即涨停/一字板统计候选中买不进比例，逐年。交付 research/helper/4008_主题/（report.md含固定表头、run.py、output.txt，数字从脚本输出复制）
+4009. 退市与ST摘帽样本审计：核查回测样本是否含退市股、ST判定是否用当时状态，列出差异数。交付 research/helper/4009_主题/（report.md含固定表头、run.py、output.txt，数字从脚本输出复制）
+4010. 冷门池行业集中度：逐期行业分布，剔除单一行业最大占比后重算终值。交付 research/helper/4010_主题/（report.md含固定表头、run.py、output.txt，数字从脚本输出复制）
+4011. 冷门池与大盘择时对照：指数跌破20日线时空仓 vs 不空仓，只看回撤与终值差。交付 research/helper/4011_主题/（report.md含固定表头、run.py、output.txt，数字从脚本输出复制）
+4012. 冷门池随机对照1000次：同池规模随机抽选1000次，给出实际终值的分位与t值。交付 research/helper/4012_主题/（report.md含固定表头、run.py、output.txt，数字从脚本输出复制）
+4013. 冷门池交易日历效应：周一至周五、月初月末入场分组净收益，扣0.5%。交付 research/helper/4013_主题/（report.md含固定表头、run.py、output.txt，数字从脚本输出复制）
+4014. 冷门池失败笔归因：最差5%笔的共同特征（市值、位置、行业、财报），只归因。交付 research/helper/4014_主题/（report.md含固定表头、run.py、output.txt，数字从脚本输出复制）
+4015. 冷门池止损规则对照：无止损/-8%/-10%/-15%，T+1与跌停卖不出约束下的终值与回撤。交付 research/helper/4015_主题/（report.md含固定表头、run.py、output.txt，数字从脚本输出复制）
+4016. 纸面跟踪日报模板：每日候选数、买入价、次日结果、累计净值，固定表头写进00_index。交付 research/helper/4016_主题/（report.md含固定表头、run.py、output.txt，数字从脚本输出复制）
+4017. 数据源缺口清单：北向/融资/龙虎榜/回购各缺哪些区间，替代源与可行性，给出结论。交付 research/helper/4017_主题/（report.md含固定表头、run.py、output.txt，数字从脚本输出复制）
+4018. 三条主线年度失效检验：R1/R2/R3各自逐年净值，标出失效年与原因假设。交付 research/helper/4018_主题/（report.md含固定表头、run.py、output.txt，数字从脚本输出复制）
+4019. 多重检验折扣：汇总已测试验总数，对最优结果做Bonferroni/Deflated估计，说明剩余显著性。交付 research/helper/4019_主题/（report.md含固定表头、run.py、output.txt，数字从脚本输出复制）
+4020. 帮手自检：近20项数字抽查：随机抽20份report.md，把关键数字与output.txt逐一核对，列不一致项。交付 research/helper/4020_主题/（report.md含固定表头、run.py、output.txt，数字从脚本输出复制）
