@@ -1,0 +1,4579 @@
+{
+  "task": "2529 merged quarterly win-rate source decomposition odd/even: 2525 merged win quarters split by two-sleeve contribution sign, diagnostic only, formal_pass=0",
+  "panel": {
+    "T": 1500,
+    "N": 3446,
+    "first": "2020-09-28",
+    "last": "2026-12-08",
+    "main": 3446,
+    "main_odd": 1761,
+    "main_even": 1685,
+    "nav_start": "2021-01-04",
+    "nav_end": "2026-11-30",
+    "ndays": 1431,
+    "init_peak_date": "2020-12-31"
+  },
+  "costs": [
+    0.0025,
+    0.005,
+    0.01
+  ],
+  "definition": "primary: merged median-curve calendar-quarter 24 win (mr_m>0) split by cold_det quarter sign x W4 median-curve quarter sign (>0/=0/<0 exact), cats both_pos/cold_only_pos/w4_only_pos/neither_pos; merged=cold det x W4 seed0..29 50/50 daily rebalance same cost tier (2525); sensitivity pooled per-seed 30x24 seed-quarters correlated; resid=mr_m-0.5(mr_c+mr_w) non-additive (median curve + daily compounding)",
+  "trials": "2halves x cold_det1 + W4 30seeds x3costs + merged 30x3costs; param/weight/threshold search=0; split=code_last_digit_only",
+  "execution": "未核实(同2520)",
+  "rolling_oos": "未核实（本项未做滚动样本外）",
+  "formal_pass": 0,
+  "universes": {
+    "odd": {
+      "univ_main": 1761,
+      "elig_stockdays": 1999421,
+      "cand_stockdays": 4368,
+      "tradable_stockdays": 2940,
+      "cold_det_trades": 512,
+      "cold_det_entries": 512,
+      "w4_signals": 124,
+      "w4_signal_days": 106,
+      "eqw_terminal": 1.356923004127725,
+      "eqw_mdd": -0.3073145071078266,
+      "quarter_eqw": {
+        "n": 24,
+        "mean": 0.015641652824435092,
+        "std": 0.0771987062408582,
+        "min": -0.12777002106105306,
+        "max": 0.17171284442366552,
+        "win_share": 0.6666666666666666,
+        "neg_share": 0.3333333333333333,
+        "zero_share": 0.0,
+        "p5": -0.10850420266477069,
+        "p10": -0.0811552195605251,
+        "p25": -0.03403625464518703,
+        "p50": 0.02140553505123277,
+        "p75": 0.07220111708580357,
+        "p90": 0.10037159319219903,
+        "p95": 0.12211830882795394,
+        "worst4_mean": -0.09973800707357403,
+        "best4_mean": 0.12068426770808355
+      },
+      "by_cost": {
+        "0.0025": {
+          "cost": 0.0025,
+          "merged": {
+            "med": 2.5946667264998853,
+            "p10": 2.3820400107162443,
+            "p90": 2.809059328567402,
+            "mdd_seed_med": -0.1385207623552171,
+            "mdd_worst": -0.16535474368368974,
+            "segs": [
+              1.6956617391090747,
+              1.5124827020906575
+            ],
+            "yearly": [
+              1.158831089664172,
+              1.2307747488269132,
+              1.226649778477204,
+              1.1048537815899326,
+              1.2639482177475203,
+              1.0981651928043323
+            ],
+            "medcurve_terminal": 2.5946667264998853
+          },
+          "cold_det": {
+            "terminal": 2.221229319986781,
+            "segs": [
+              1.3468264762639262,
+              1.6492319976872103
+            ],
+            "yearly": [
+              1.035851705524073,
+              1.176928237755372,
+              1.1047501696617363,
+              1.1207241113946569,
+              1.4685050847860723,
+              1.0020919700788997
+            ]
+          },
+          "w4": {
+            "med": 2.6602228044198886,
+            "p10": 2.2343281579808054,
+            "p90": 3.0980891694243438,
+            "segs": [
+              2.0386450102433002,
+              1.2681106732526173
+            ],
+            "yearly": [
+              1.2822703545830803,
+              1.2518216916737752,
+              1.3510607124101952,
+              1.0508175906571937,
+              1.0700123050860106,
+              1.1615310293308387
+            ],
+            "medcurve_terminal": 2.6602228044198886,
+            "trades_med": 97.0
+          },
+          "quarter_merged": {
+            "n": 24,
+            "mean": 0.042060554958454816,
+            "std": 0.05711067387850228,
+            "min": -0.10320543979314678,
+            "max": 0.16761232921593328,
+            "win_share": 0.8333333333333334,
+            "neg_share": 0.16666666666666666,
+            "zero_share": 0.0,
+            "p5": -0.060227196831185735,
+            "p10": -0.01724664543901111,
+            "p25": 0.023683530441267753,
+            "p50": 0.04379694917160737,
+            "p75": 0.07732422707488845,
+            "p90": 0.09729368064911023,
+            "p95": 0.10571603600005064,
+            "worst4_mean": -0.05094084484941602,
+            "best4_mean": 0.11659471141365207
+          },
+          "quarter_cold": {
+            "n": 24,
+            "mean": 0.03681146846219821,
+            "std": 0.08153984728898991,
+            "min": -0.12298430328450005,
+            "max": 0.240365078197057,
+            "win_share": 0.6666666666666666,
+            "neg_share": 0.3333333333333333,
+            "zero_share": 0.0,
+            "p5": -0.04859953042953505,
+            "p10": -0.03998115038431275,
+            "p25": -0.029318206410387487,
+            "p50": 0.03402776341636382,
+            "p75": 0.06144867387040348,
+            "p90": 0.13173543927198403,
+            "p95": 0.18620834974307768,
+            "worst4_mean": -0.0631440327187682,
+            "best4_mean": 0.17164777760544309
+          },
+          "quarter_w4": {
+            "n": 24,
+            "mean": 0.04894825648097967,
+            "std": 0.12904587473775175,
+            "min": -0.16654740159561776,
+            "max": 0.39080586487441793,
+            "win_share": 0.5833333333333334,
+            "neg_share": 0.3333333333333333,
+            "zero_share": 0.08333333333333333,
+            "p5": -0.12079965424719605,
+            "p10": -0.09658761630646319,
+            "p25": -0.03878525000000008,
+            "p50": 0.010417203423689014,
+            "p75": 0.14763421145828148,
+            "p90": 0.17632385914892904,
+            "p95": 0.24219528292499465,
+            "worst4_mean": -0.11684947182489475,
+            "best4_mean": 0.24615539771614853
+          },
+          "decomp_medcurve": {
+            "n": 24,
+            "n_win": 20,
+            "n_loss": 4,
+            "n_zero": 0,
+            "win_share": 0.8333333333333334,
+            "sum_win_ret": 1.2132166984005797,
+            "sum_loss_ret": -0.2037633793976641,
+            "resid_mean": -0.0008193075131341215,
+            "resid_med": 0.00033606086958121173,
+            "resid_abs_med": 0.0011939413162177226,
+            "resid_abs_max": 0.013219710126698925,
+            "by_cat": {
+              "both_pos": {
+                "n": 8,
+                "share_all": 0.3333333333333333,
+                "n_win": 8,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate_in_cat": 1.0,
+                "share_of_wins": 0.4,
+                "share_of_losses": 0.0,
+                "mean_merged": 0.0714465064777097,
+                "med_merged": 0.08055782766309816,
+                "mean_merged_win": 0.0714465064777097,
+                "med_merged_win": 0.08055782766309816,
+                "sum_win_ret": 0.5715720518216776,
+                "share_sum_win_ret": 0.4711211546751692,
+                "mean_cold": 0.041257363130460356,
+                "mean_w4": 0.09759943386709616,
+                "mean_cold_win": 0.041257363130460356,
+                "mean_w4_win": 0.09759943386709616,
+                "win_quarters": [
+                  "2021-Q2",
+                  "2022-Q4",
+                  "2023-Q3",
+                  "2023-Q4",
+                  "2025-Q1",
+                  "2025-Q2",
+                  "2026-Q2",
+                  "2026-Q3"
+                ],
+                "loss_quarters": []
+              },
+              "cold_only_pos": {
+                "n": 8,
+                "share_all": 0.3333333333333333,
+                "n_win": 7,
+                "n_loss": 1,
+                "n_zero": 0,
+                "win_rate_in_cat": 0.875,
+                "share_of_wins": 0.35,
+                "share_of_losses": 0.25,
+                "mean_merged": 0.033602416328973164,
+                "med_merged": 0.030429272648364813,
+                "mean_merged_win": 0.041031901805788716,
+                "med_merged_win": 0.03244783480409219,
+                "sum_win_ret": 0.28722331264052103,
+                "share_sum_win_ret": 0.236745268194195,
+                "mean_cold": 0.11314272468529737,
+                "mean_w4": -0.043127292576319934,
+                "mean_cold_win": 0.1281460275981923,
+                "mean_w4_win": -0.04171405746507706,
+                "win_other_zero": 2,
+                "win_other_neg": 5,
+                "win_pos_over_absneg_med": 2.651120166882115,
+                "win_pos_over_absneg_mean": 3.0125519524593125,
+                "win_quarters": [
+                  "2021-Q4",
+                  "2022-Q2",
+                  "2023-Q1",
+                  "2024-Q3",
+                  "2024-Q4",
+                  "2025-Q3",
+                  "2025-Q4"
+                ],
+                "loss_quarters": [
+                  "2024-Q1"
+                ]
+              },
+              "w4_only_pos": {
+                "n": 6,
+                "share_all": 0.25,
+                "n_win": 5,
+                "n_loss": 1,
+                "n_zero": 0,
+                "win_rate_in_cat": 0.8333333333333334,
+                "share_of_wins": 0.25,
+                "share_of_losses": 0.25,
+                "mean_merged": 0.05664585674923234,
+                "med_merged": 0.05755525750030166,
+                "mean_merged_win": 0.0708842667876762,
+                "med_merged_win": 0.059972358600979714,
+                "sum_win_ret": 0.35442133393838104,
+                "share_sum_win_ret": 0.2921335771306358,
+                "mean_cold": -0.047109249442251346,
+                "mean_w4": 0.1689398011268903,
+                "mean_cold_win": -0.04884436331078279,
+                "mean_w4_win": 0.20096310871917003,
+                "win_other_zero": 0,
+                "win_other_neg": 5,
+                "win_pos_over_absneg_med": 3.6894184931507708,
+                "win_pos_over_absneg_mean": 18.425592511403956,
+                "win_quarters": [
+                  "2021-Q1",
+                  "2022-Q1",
+                  "2023-Q2",
+                  "2024-Q2",
+                  "2026-Q1"
+                ],
+                "loss_quarters": [
+                  "2021-Q3"
+                ]
+              },
+              "neither_pos": {
+                "n": 2,
+                "share_all": 0.08333333333333333,
+                "n_win": 0,
+                "n_loss": 2,
+                "n_zero": 0,
+                "win_rate_in_cat": 0.0,
+                "share_of_wins": 0.0,
+                "share_of_losses": 0.5,
+                "mean_merged": -0.08540660197297067,
+                "med_merged": -0.08540660197297067,
+                "mean_merged_win": null,
+                "med_merged_win": null,
+                "sum_win_ret": 0.0,
+                "share_sum_win_ret": 0.0,
+                "mean_cold": -0.034534981389898356,
+                "mean_w4": -0.13732889077201982,
+                "mean_cold_win": null,
+                "mean_w4_win": null,
+                "win_quarters": [],
+                "loss_quarters": [
+                  "2022-Q3",
+                  "2026-Q4"
+                ]
+              }
+            },
+            "grid3x3": {
+              "cold_pos_w4_pos": {
+                "n": 8,
+                "n_win": 8,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": 1.0,
+                "mean_merged": 0.0714465064777097
+              },
+              "cold_pos_w4_zero": {
+                "n": 2,
+                "n_win": 2,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": 1.0,
+                "mean_merged": 0.039287092987080996
+              },
+              "cold_pos_w4_neg": {
+                "n": 6,
+                "n_win": 5,
+                "n_loss": 1,
+                "n_zero": 0,
+                "win_rate": 0.8333333333333334,
+                "mean_merged": 0.03170752410960389
+              },
+              "cold_zero_w4_pos": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_zero_w4_zero": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_zero_w4_neg": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_neg_w4_pos": {
+                "n": 6,
+                "n_win": 5,
+                "n_loss": 1,
+                "n_zero": 0,
+                "win_rate": 0.8333333333333334,
+                "mean_merged": 0.05664585674923234
+              },
+              "cold_neg_w4_zero": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_neg_w4_neg": {
+                "n": 2,
+                "n_win": 0,
+                "n_loss": 2,
+                "n_zero": 0,
+                "win_rate": 0.0,
+                "mean_merged": -0.08540660197297067
+              }
+            },
+            "single_pos_win": 12,
+            "single_pos_share_of_wins": 0.6,
+            "both_pos_share_of_wins": 0.4
+          },
+          "decomp_segments": null,
+          "decomp_perseed_pooled": {
+            "n": 720,
+            "n_win": 587,
+            "n_loss": 133,
+            "n_zero": 0,
+            "win_share": 0.8152777777777778,
+            "sum_win_ret": 36.65716612158741,
+            "sum_loss_ret": -6.336080923703641,
+            "resid_mean": -0.0008348196246595391,
+            "resid_med": 0.00025901502406422416,
+            "resid_abs_med": 0.0010167232739743959,
+            "resid_abs_max": 0.016298539230780784,
+            "by_cat": {
+              "both_pos": {
+                "n": 224,
+                "share_all": 0.3111111111111111,
+                "n_win": 224,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate_in_cat": 1.0,
+                "share_of_wins": 0.38160136286201024,
+                "share_of_losses": 0.0,
+                "mean_merged": 0.07808841569874538,
+                "med_merged": 0.08702502883951724,
+                "mean_merged_win": 0.07808841569874538,
+                "med_merged_win": 0.08702502883951724,
+                "sum_win_ret": 17.491805116518965,
+                "share_sum_win_ret": 0.47717286869641673,
+                "mean_cold": 0.04049843133740826,
+                "mean_w4": 0.11137859126348408,
+                "mean_cold_win": 0.04049843133740826,
+                "mean_w4_win": 0.11137859126348408
+              },
+              "cold_only_pos": {
+                "n": 256,
+                "share_all": 0.35555555555555557,
+                "n_win": 213,
+                "n_loss": 43,
+                "n_zero": 0,
+                "win_rate_in_cat": 0.83203125,
+                "share_of_wins": 0.3628620102214651,
+                "share_of_losses": 0.3233082706766917,
+                "mean_merged": 0.030350497668057887,
+                "med_merged": 0.03244783480409197,
+                "mean_merged_win": 0.04116840528975907,
+                "med_merged_win": 0.03759153895114231,
+                "sum_win_ret": 8.768870326718682,
+                "share_sum_win_ret": 0.23921299037774482,
+                "mean_cold": 0.10931395490704064,
+                "mean_w4": -0.04550207638048542,
+                "mean_cold_win": 0.11838010395823671,
+                "mean_w4_win": -0.03318728338626351,
+                "win_other_zero": 60,
+                "win_other_neg": 153,
+                "win_pos_over_absneg_med": 2.651120166882115,
+                "win_pos_over_absneg_mean": 3.0725595902705876
+              },
+              "w4_only_pos": {
+                "n": 180,
+                "share_all": 0.25,
+                "n_win": 150,
+                "n_loss": 30,
+                "n_zero": 0,
+                "win_rate_in_cat": 0.8333333333333334,
+                "share_of_wins": 0.2555366269165247,
+                "share_of_losses": 0.22556390977443608,
+                "mean_merged": 0.05533391597255639,
+                "med_merged": 0.059972358600979714,
+                "mean_merged_win": 0.06930993785566508,
+                "med_merged_win": 0.06543667458236335,
+                "sum_win_ret": 10.396490678349762,
+                "share_sum_win_ret": 0.2836141409258384,
+                "mean_cold": -0.04710924944225135,
+                "mean_w4": 0.16586350757411011,
+                "mean_cold_win": -0.04884436331078278,
+                "mean_w4_win": 0.19727155645583377,
+                "win_other_zero": 0,
+                "win_other_neg": 150,
+                "win_pos_over_absneg_med": 3.6894184931507708,
+                "win_pos_over_absneg_mean": 18.319784576265718
+              },
+              "neither_pos": {
+                "n": 60,
+                "share_all": 0.08333333333333333,
+                "n_win": 0,
+                "n_loss": 60,
+                "n_zero": 0,
+                "win_rate_in_cat": 0.0,
+                "share_of_wins": 0.0,
+                "share_of_losses": 0.45112781954887216,
+                "mean_merged": -0.08167586994530279,
+                "med_merged": -0.08540660197297084,
+                "mean_merged_win": null,
+                "med_merged_win": null,
+                "sum_win_ret": 0.0,
+                "share_sum_win_ret": 0.0,
+                "mean_cold": -0.03453498138989835,
+                "mean_w4": -0.13026084817435699,
+                "mean_cold_win": null,
+                "mean_w4_win": null
+              }
+            },
+            "grid3x3": {
+              "cold_pos_w4_pos": {
+                "n": 224,
+                "n_win": 224,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": 1.0,
+                "mean_merged": 0.07808841569874538
+              },
+              "cold_pos_w4_zero": {
+                "n": 60,
+                "n_win": 60,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": 1.0,
+                "mean_merged": 0.03928709298708091
+              },
+              "cold_pos_w4_neg": {
+                "n": 196,
+                "n_win": 153,
+                "n_loss": 43,
+                "n_zero": 0,
+                "win_rate": 0.7806122448979592,
+                "mean_merged": 0.027614805223459
+              },
+              "cold_zero_w4_pos": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_zero_w4_zero": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_zero_w4_neg": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_neg_w4_pos": {
+                "n": 180,
+                "n_win": 150,
+                "n_loss": 30,
+                "n_zero": 0,
+                "win_rate": 0.8333333333333334,
+                "mean_merged": 0.05533391597255639
+              },
+              "cold_neg_w4_zero": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_neg_w4_neg": {
+                "n": 60,
+                "n_win": 0,
+                "n_loss": 60,
+                "n_zero": 0,
+                "win_rate": 0.0,
+                "mean_merged": -0.08167586994530279
+              }
+            },
+            "single_pos_win": 363,
+            "single_pos_share_of_wins": 0.6183986371379898,
+            "both_pos_share_of_wins": 0.38160136286201024
+          },
+          "perseed_agg": {
+            "both_share": {
+              "med": 0.3684210526315789,
+              "p10": 0.35,
+              "p90": 0.42105263157894735
+            },
+            "single_share": {
+              "med": 0.631578947368421,
+              "p10": 0.5789473684210527,
+              "p90": 0.65
+            },
+            "cold_only_share": {
+              "med": 0.3684210526315789,
+              "p10": 0.3157894736842105,
+              "p90": 0.4
+            },
+            "w4_only_share": {
+              "med": 0.25,
+              "p10": 0.25,
+              "p90": 0.2631578947368421
+            },
+            "neither_share": {
+              "med": 0.0,
+              "p10": 0.0,
+              "p90": 0.0
+            },
+            "win_share": {
+              "med": 0.8333333333333334,
+              "p10": 0.7916666666666666,
+              "p90": 0.8333333333333334
+            }
+          },
+          "quarters_detail": null
+        },
+        "0.005": {
+          "cost": 0.005,
+          "merged": {
+            "med": 2.1381126472698195,
+            "p10": 1.9626608740704226,
+            "p90": 2.315386681835547,
+            "mdd_seed_med": -0.14635551273457265,
+            "mdd_worst": -0.17186336106685962,
+            "segs": [
+              1.553622127271503,
+              1.360402072149553
+            ],
+            "yearly": [
+              1.1315215516479924,
+              1.1782869235385791,
+              1.2027043879867274,
+              1.0710684813954985,
+              1.2215640277021342,
+              1.0541663624866051
+            ],
+            "medcurve_terminal": 2.1381126472698195
+          },
+          "cold_det": {
+            "terminal": 1.8854126090820995,
+            "segs": [
+              1.2500535864839675,
+              1.5082654291526891
+            ],
+            "yearly": [
+              1.0184704312378574,
+              1.1397894036987186,
+              1.076850937445137,
+              1.0909470340197653,
+              1.4106001791571081,
+              0.9800995192236948
+            ]
+          },
+          "w4": {
+            "med": 2.128341097874543,
+            "p10": 1.787034814210029,
+            "p90": 2.481187244976641,
+            "segs": [
+              1.8439805371657831,
+              1.121567174795001
+            ],
+            "yearly": [
+              1.243367212728543,
+              1.1847062777910888,
+              1.3327399498120818,
+              1.0144929760265828,
+              1.0407871889080895,
+              1.0941105218897773
+            ],
+            "medcurve_terminal": 2.128341097874543,
+            "trades_med": 97.0
+          },
+          "quarter_merged": {
+            "n": 24,
+            "mean": 0.03364267815612233,
+            "std": 0.05567619248163501,
+            "min": -0.1094873022244407,
+            "max": 0.15568486701502438,
+            "win_share": 0.8333333333333334,
+            "neg_share": 0.16666666666666666,
+            "zero_share": 0.0,
+            "p5": -0.06936498178386753,
+            "p10": -0.023351569407614157,
+            "p25": 0.014616988507269113,
+            "p50": 0.03464262419448805,
+            "p75": 0.0663503130453949,
+            "p90": 0.08615993756810493,
+            "p95": 0.08823451468684279,
+            "worst4_mean": -0.05803597602805263,
+            "best4_mean": 0.10383638075881041
+          },
+          "quarter_cold": {
+            "n": 24,
+            "mean": 0.029664168859864715,
+            "std": 0.07967649378888199,
+            "min": -0.12862026453825948,
+            "max": 0.224462465752145,
+            "win_share": 0.6666666666666666,
+            "neg_share": 0.3333333333333333,
+            "zero_share": 0.0,
+            "p5": -0.05595485122638178,
+            "p10": -0.04401700042873421,
+            "p25": -0.0351298500911347,
+            "p50": 0.025295963012206713,
+            "p75": 0.05545961528465848,
+            "p90": 0.1233205054601888,
+            "p95": 0.17965974542866878,
+            "worst4_mean": -0.06861901836786438,
+            "best4_mean": 0.1612088578668659
+          },
+          "quarter_w4": {
+            "n": 24,
+            "mean": 0.039041182820011275,
+            "std": 0.12563185102475288,
+            "min": -0.1762104842039368,
+            "max": 0.3685315765110775,
+            "win_share": 0.5416666666666666,
+            "neg_share": 0.375,
+            "zero_share": 0.08333333333333333,
+            "p5": -0.13718165685376404,
+            "p10": -0.10444235004608526,
+            "p25": -0.04119549999999994,
+            "p50": 0.0011139044708893264,
+            "p75": 0.1290076903938201,
+            "p90": 0.16654694687212213,
+            "p95": 0.22339878318797785,
+            "worst4_mean": -0.1274525689975588,
+            "best4_mean": 0.23097918502320325
+          },
+          "decomp_medcurve": {
+            "n": 24,
+            "n_win": 20,
+            "n_loss": 4,
+            "n_zero": 0,
+            "win_share": 0.8333333333333334,
+            "sum_win_ret": 1.0395681798591465,
+            "sum_loss_ret": -0.23214390411221053,
+            "resid_mean": -0.000709997683815663,
+            "resid_med": 0.00034967710448907674,
+            "resid_abs_med": 0.0013078766905136041,
+            "resid_abs_max": 0.01199648608382925,
+            "by_cat": {
+              "both_pos": {
+                "n": 7,
+                "share_all": 0.2916666666666667,
+                "n_win": 7,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate_in_cat": 1.0,
+                "share_of_wins": 0.35,
+                "share_of_losses": 0.0,
+                "mean_merged": 0.06676106048885967,
+                "med_merged": 0.08048143571161903,
+                "mean_merged_win": 0.06676106048885967,
+                "med_merged_win": 0.08048143571161903,
+                "sum_win_ret": 0.4673274234220177,
+                "share_sum_win_ret": 0.44953994598539654,
+                "mean_cold": 0.03104226601402958,
+                "mean_w4": 0.09861872111283132,
+                "mean_cold_win": 0.03104226601402958,
+                "mean_w4_win": 0.09861872111283132,
+                "win_quarters": [
+                  "2021-Q2",
+                  "2022-Q4",
+                  "2023-Q3",
+                  "2023-Q4",
+                  "2025-Q1",
+                  "2025-Q2",
+                  "2026-Q3"
+                ],
+                "loss_quarters": []
+              },
+              "cold_only_pos": {
+                "n": 9,
+                "share_all": 0.375,
+                "n_win": 8,
+                "n_loss": 1,
+                "n_zero": 0,
+                "win_rate_in_cat": 0.8888888888888888,
+                "share_of_wins": 0.4,
+                "share_of_losses": 0.25,
+                "mean_merged": 0.02646878744816868,
+                "med_merged": 0.02432183935750687,
+                "mean_merged_win": 0.03282313102537515,
+                "med_merged_win": 0.025109827888563863,
+                "sum_win_ret": 0.2625850482030012,
+                "share_sum_win_ret": 0.2525905017971784,
+                "mean_cold": 0.09851189331478907,
+                "mean_w4": -0.04366934946773324,
+                "mean_cold_win": 0.11021095127119587,
+                "mean_w4_win": -0.04142915001048435,
+                "win_other_zero": 2,
+                "win_other_neg": 6,
+                "win_pos_over_absneg_med": 2.201074151783483,
+                "win_pos_over_absneg_mean": 3.603279266662721,
+                "win_quarters": [
+                  "2021-Q4",
+                  "2022-Q2",
+                  "2023-Q1",
+                  "2024-Q3",
+                  "2024-Q4",
+                  "2025-Q3",
+                  "2025-Q4",
+                  "2026-Q2"
+                ],
+                "loss_quarters": [
+                  "2024-Q1"
+                ]
+              },
+              "w4_only_pos": {
+                "n": 6,
+                "share_all": 0.25,
+                "n_win": 5,
+                "n_loss": 1,
+                "n_zero": 0,
+                "win_rate_in_cat": 0.8333333333333334,
+                "share_of_wins": 0.25,
+                "share_of_losses": 0.25,
+                "mean_merged": 0.04811184215625682,
+                "med_merged": 0.0478504620094482,
+                "mean_merged_win": 0.06193114164682552,
+                "med_merged_win": 0.0524285046659374,
+                "sum_win_ret": 0.3096557082341276,
+                "share_sum_win_ret": 0.29786955221742506,
+                "mean_cold": -0.05156188983003712,
+                "mean_w4": 0.15540301119992672,
+                "mean_cold_win": -0.05303911223533124,
+                "mean_w4_win": 0.18614704998771714,
+                "win_other_zero": 0,
+                "win_other_neg": 5,
+                "win_pos_over_absneg_med": 2.9969841696985995,
+                "win_pos_over_absneg_mean": 15.898088324549018,
+                "win_quarters": [
+                  "2021-Q1",
+                  "2022-Q1",
+                  "2023-Q2",
+                  "2024-Q2",
+                  "2026-Q1"
+                ],
+                "loss_quarters": [
+                  "2021-Q3"
+                ]
+              },
+              "neither_pos": {
+                "n": 2,
+                "share_all": 0.08333333333333333,
+                "n_win": 0,
+                "n_loss": 2,
+                "n_zero": 0,
+                "win_rate_in_cat": 0.0,
+                "share_of_wins": 0.0,
+                "share_of_losses": 0.5,
+                "mean_merged": -0.09339664382307039,
+                "med_merged": -0.09339664382307039,
+                "mean_merged_win": null,
+                "med_merged_win": null,
+                "sum_win_ret": 0.0,
+                "share_sum_win_ret": 0.0,
+                "mean_cold": -0.04129575515716638,
+                "mean_w4": -0.1463682910497549,
+                "mean_cold_win": null,
+                "mean_w4_win": null,
+                "win_quarters": [],
+                "loss_quarters": [
+                  "2022-Q3",
+                  "2026-Q4"
+                ]
+              }
+            },
+            "grid3x3": {
+              "cold_pos_w4_pos": {
+                "n": 7,
+                "n_win": 7,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": 1.0,
+                "mean_merged": 0.06676106048885967
+              },
+              "cold_pos_w4_zero": {
+                "n": 2,
+                "n_win": 2,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": 1.0,
+                "mean_merged": 0.03488253334103264
+              },
+              "cold_pos_w4_neg": {
+                "n": 7,
+                "n_win": 6,
+                "n_loss": 1,
+                "n_zero": 0,
+                "win_rate": 0.8571428571428571,
+                "mean_merged": 0.02406486005020755
+              },
+              "cold_zero_w4_pos": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_zero_w4_zero": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_zero_w4_neg": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_neg_w4_pos": {
+                "n": 6,
+                "n_win": 5,
+                "n_loss": 1,
+                "n_zero": 0,
+                "win_rate": 0.8333333333333334,
+                "mean_merged": 0.04811184215625682
+              },
+              "cold_neg_w4_zero": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_neg_w4_neg": {
+                "n": 2,
+                "n_win": 0,
+                "n_loss": 2,
+                "n_zero": 0,
+                "win_rate": 0.0,
+                "mean_merged": -0.09339664382307039
+              }
+            },
+            "single_pos_win": 13,
+            "single_pos_share_of_wins": 0.65,
+            "both_pos_share_of_wins": 0.35
+          },
+          "decomp_segments": {
+            "2021-2023": {
+              "n": 12,
+              "n_win": 10,
+              "n_loss": 2,
+              "n_zero": 0,
+              "win_share": 0.8333333333333334,
+              "sum_win_ret": 0.5663794244681022,
+              "sum_loss_ret": -0.09829064071828675,
+              "resid_mean": -0.001415997286314974,
+              "resid_med": 3.561659387732452e-05,
+              "resid_abs_med": 0.0006793694025356567,
+              "resid_abs_max": 0.01199648608382925,
+              "by_cat": {
+                "both_pos": {
+                  "n": 4,
+                  "share_all": 0.3333333333333333,
+                  "n_win": 4,
+                  "n_loss": 0,
+                  "n_zero": 0,
+                  "win_rate_in_cat": 1.0,
+                  "share_of_wins": 0.4,
+                  "share_of_losses": 0.0,
+                  "mean_merged": 0.06992305519877468,
+                  "med_merged": 0.08233563088132545,
+                  "mean_merged_win": 0.06992305519877468,
+                  "med_merged_win": 0.08233563088132545,
+                  "sum_win_ret": 0.2796922207950987,
+                  "share_sum_win_ret": 0.4938248261009182,
+                  "mean_cold": 0.019569080732210642,
+                  "mean_w4": 0.11935483023131183,
+                  "mean_cold_win": 0.019569080732210642,
+                  "mean_w4_win": 0.11935483023131183,
+                  "win_quarters": [
+                    "2021-Q2",
+                    "2022-Q4",
+                    "2023-Q3",
+                    "2023-Q4"
+                  ],
+                  "loss_quarters": []
+                },
+                "cold_only_pos": {
+                  "n": 3,
+                  "share_all": 0.25,
+                  "n_win": 3,
+                  "n_loss": 0,
+                  "n_zero": 0,
+                  "win_rate_in_cat": 1.0,
+                  "share_of_wins": 0.3,
+                  "share_of_losses": 0.0,
+                  "mean_merged": 0.025479465240908567,
+                  "med_merged": 0.015182452938377944,
+                  "mean_merged_win": 0.025479465240908567,
+                  "med_merged_win": 0.015182452938377944,
+                  "sum_win_ret": 0.0764383957227257,
+                  "share_sum_win_ret": 0.13495969736985144,
+                  "mean_cold": 0.1114411832833373,
+                  "mean_w4": -0.05532147783114827,
+                  "mean_cold_win": 0.1114411832833373,
+                  "mean_w4_win": -0.05532147783114827,
+                  "win_other_zero": 1,
+                  "win_other_neg": 2,
+                  "win_pos_over_absneg_med": 1.6488849974106956,
+                  "win_pos_over_absneg_mean": 1.6488849974106956,
+                  "win_quarters": [
+                    "2021-Q4",
+                    "2022-Q2",
+                    "2023-Q1"
+                  ],
+                  "loss_quarters": []
+                },
+                "w4_only_pos": {
+                  "n": 4,
+                  "share_all": 0.3333333333333333,
+                  "n_win": 3,
+                  "n_loss": 1,
+                  "n_zero": 0,
+                  "win_rate_in_cat": 0.75,
+                  "share_of_wins": 0.3,
+                  "share_of_losses": 0.5,
+                  "mean_merged": 0.04731603816342278,
+                  "med_merged": 0.027281970467626704,
+                  "mean_merged_win": 0.07008293598342592,
+                  "med_merged_win": 0.0524285046659374,
+                  "sum_win_ret": 0.21024880795027778,
+                  "share_sum_win_ret": 0.37121547652923037,
+                  "mean_cold": -0.030679390799947637,
+                  "mean_w4": 0.13159079817008124,
+                  "mean_cold_win": -0.026180595132074675,
+                  "mean_w4_win": 0.17489345847311677,
+                  "win_other_zero": 0,
+                  "win_other_neg": 3,
+                  "win_pos_over_absneg_med": 11.110766602217499,
+                  "win_pos_over_absneg_mean": 24.89623079621062,
+                  "win_quarters": [
+                    "2021-Q1",
+                    "2022-Q1",
+                    "2023-Q2"
+                  ],
+                  "loss_quarters": [
+                    "2021-Q3"
+                  ]
+                },
+                "neither_pos": {
+                  "n": 1,
+                  "share_all": 0.08333333333333333,
+                  "n_win": 0,
+                  "n_loss": 1,
+                  "n_zero": 0,
+                  "win_rate_in_cat": 0.0,
+                  "share_of_wins": 0.0,
+                  "share_of_losses": 0.5,
+                  "mean_merged": -0.07730598542170009,
+                  "med_merged": -0.07730598542170009,
+                  "mean_merged_win": null,
+                  "med_merged_win": null,
+                  "sum_win_ret": 0.0,
+                  "share_sum_win_ret": 0.0,
+                  "mean_cold": -0.0410127894244281,
+                  "mean_w4": -0.116526097895573,
+                  "mean_cold_win": null,
+                  "mean_w4_win": null,
+                  "win_quarters": [],
+                  "loss_quarters": [
+                    "2022-Q3"
+                  ]
+                }
+              },
+              "grid3x3": {
+                "cold_pos_w4_pos": {
+                  "n": 4,
+                  "n_win": 4,
+                  "n_loss": 0,
+                  "n_zero": 0,
+                  "win_rate": 1.0,
+                  "mean_merged": 0.06992305519877468
+                },
+                "cold_pos_w4_zero": {
+                  "n": 1,
+                  "n_win": 1,
+                  "n_loss": 0,
+                  "n_zero": 0,
+                  "win_rate": 1.0,
+                  "mean_merged": 0.04833534757040514
+                },
+                "cold_pos_w4_neg": {
+                  "n": 2,
+                  "n_win": 2,
+                  "n_loss": 0,
+                  "n_zero": 0,
+                  "win_rate": 1.0,
+                  "mean_merged": 0.014051524076160282
+                },
+                "cold_zero_w4_pos": {
+                  "n": 0,
+                  "n_win": 0,
+                  "n_loss": 0,
+                  "n_zero": 0,
+                  "win_rate": null,
+                  "mean_merged": null
+                },
+                "cold_zero_w4_zero": {
+                  "n": 0,
+                  "n_win": 0,
+                  "n_loss": 0,
+                  "n_zero": 0,
+                  "win_rate": null,
+                  "mean_merged": null
+                },
+                "cold_zero_w4_neg": {
+                  "n": 0,
+                  "n_win": 0,
+                  "n_loss": 0,
+                  "n_zero": 0,
+                  "win_rate": null,
+                  "mean_merged": null
+                },
+                "cold_neg_w4_pos": {
+                  "n": 4,
+                  "n_win": 3,
+                  "n_loss": 1,
+                  "n_zero": 0,
+                  "win_rate": 0.75,
+                  "mean_merged": 0.04731603816342278
+                },
+                "cold_neg_w4_zero": {
+                  "n": 0,
+                  "n_win": 0,
+                  "n_loss": 0,
+                  "n_zero": 0,
+                  "win_rate": null,
+                  "mean_merged": null
+                },
+                "cold_neg_w4_neg": {
+                  "n": 1,
+                  "n_win": 0,
+                  "n_loss": 1,
+                  "n_zero": 0,
+                  "win_rate": 0.0,
+                  "mean_merged": -0.07730598542170009
+                }
+              },
+              "single_pos_win": 6,
+              "single_pos_share_of_wins": 0.6,
+              "both_pos_share_of_wins": 0.4
+            },
+            "2024-2026": {
+              "n": 12,
+              "n_win": 10,
+              "n_loss": 2,
+              "n_zero": 0,
+              "win_share": 0.8333333333333334,
+              "sum_win_ret": 0.4731887553910443,
+              "sum_loss_ret": -0.13385326339392378,
+              "resid_mean": -3.998081316352227e-06,
+              "resid_med": 0.0010035605297256667,
+              "resid_abs_med": 0.002642301147526893,
+              "resid_abs_max": 0.008482128385120302,
+              "by_cat": {
+                "both_pos": {
+                  "n": 3,
+                  "share_all": 0.25,
+                  "n_win": 3,
+                  "n_loss": 0,
+                  "n_zero": 0,
+                  "win_rate_in_cat": 1.0,
+                  "share_of_wins": 0.3,
+                  "share_of_losses": 0.0,
+                  "mean_merged": 0.06254506754230633,
+                  "med_merged": 0.061639938823320195,
+                  "mean_merged_win": 0.06254506754230633,
+                  "med_merged_win": 0.061639938823320195,
+                  "sum_win_ret": 0.18763520262691902,
+                  "share_sum_win_ret": 0.3965335196350066,
+                  "mean_cold": 0.046339846389788164,
+                  "mean_w4": 0.07097057562152398,
+                  "mean_cold_win": 0.046339846389788164,
+                  "mean_w4_win": 0.07097057562152398,
+                  "win_quarters": [
+                    "2025-Q1",
+                    "2025-Q2",
+                    "2026-Q3"
+                  ],
+                  "loss_quarters": []
+                },
+                "cold_only_pos": {
+                  "n": 6,
+                  "share_all": 0.5,
+                  "n_win": 5,
+                  "n_loss": 1,
+                  "n_zero": 0,
+                  "win_rate_in_cat": 0.8333333333333334,
+                  "share_of_wins": 0.5,
+                  "share_of_losses": 0.5,
+                  "mean_merged": 0.026963448551798736,
+                  "med_merged": 0.025109827888563863,
+                  "mean_merged_win": 0.037229330496055105,
+                  "med_merged_win": 0.025897816419620856,
+                  "sum_win_ret": 0.1861466524802755,
+                  "share_sum_win_ret": 0.39338773451292913,
+                  "mean_cold": 0.09204724833051496,
+                  "mean_w4": -0.03784328528602573,
+                  "mean_cold_win": 0.10947281206391102,
+                  "mean_w4_win": -0.03309375331808599,
+                  "win_other_zero": 1,
+                  "win_other_neg": 4,
+                  "win_pos_over_absneg_med": 3.817204180100691,
+                  "win_pos_over_absneg_mean": 4.580476401288733,
+                  "win_quarters": [
+                    "2024-Q3",
+                    "2024-Q4",
+                    "2025-Q3",
+                    "2025-Q4",
+                    "2026-Q2"
+                  ],
+                  "loss_quarters": [
+                    "2024-Q1"
+                  ]
+                },
+                "w4_only_pos": {
+                  "n": 2,
+                  "share_all": 0.16666666666666666,
+                  "n_win": 2,
+                  "n_loss": 0,
+                  "n_zero": 0,
+                  "win_rate_in_cat": 1.0,
+                  "share_of_wins": 0.2,
+                  "share_of_losses": 0.0,
+                  "mean_merged": 0.0497034501419249,
+                  "med_merged": 0.0497034501419249,
+                  "mean_merged_win": 0.0497034501419249,
+                  "med_merged_win": 0.0497034501419249,
+                  "sum_win_ret": 0.0994069002838498,
+                  "share_sum_win_ret": 0.21007874585206424,
+                  "mean_cold": -0.09332688789021609,
+                  "mean_w4": 0.2030274372596177,
+                  "mean_cold_win": -0.09332688789021609,
+                  "mean_w4_win": 0.2030274372596177,
+                  "win_other_zero": 0,
+                  "win_other_neg": 2,
+                  "win_pos_over_absneg_med": 2.400874617056613,
+                  "win_pos_over_absneg_mean": 2.400874617056613,
+                  "win_quarters": [
+                    "2024-Q2",
+                    "2026-Q1"
+                  ],
+                  "loss_quarters": []
+                },
+                "neither_pos": {
+                  "n": 1,
+                  "share_all": 0.08333333333333333,
+                  "n_win": 0,
+                  "n_loss": 1,
+                  "n_zero": 0,
+                  "win_rate_in_cat": 0.0,
+                  "share_of_wins": 0.0,
+                  "share_of_losses": 0.5,
+                  "mean_merged": -0.1094873022244407,
+                  "med_merged": -0.1094873022244407,
+                  "mean_merged_win": null,
+                  "med_merged_win": null,
+                  "sum_win_ret": 0.0,
+                  "share_sum_win_ret": 0.0,
+                  "mean_cold": -0.04157872088990466,
+                  "mean_w4": -0.1762104842039368,
+                  "mean_cold_win": null,
+                  "mean_w4_win": null,
+                  "win_quarters": [],
+                  "loss_quarters": [
+                    "2026-Q4"
+                  ]
+                }
+              },
+              "grid3x3": {
+                "cold_pos_w4_pos": {
+                  "n": 3,
+                  "n_win": 3,
+                  "n_loss": 0,
+                  "n_zero": 0,
+                  "win_rate": 1.0,
+                  "mean_merged": 0.06254506754230633
+                },
+                "cold_pos_w4_zero": {
+                  "n": 1,
+                  "n_win": 1,
+                  "n_loss": 0,
+                  "n_zero": 0,
+                  "win_rate": 1.0,
+                  "mean_merged": 0.02142971911166014
+                },
+                "cold_pos_w4_neg": {
+                  "n": 5,
+                  "n_win": 4,
+                  "n_loss": 1,
+                  "n_zero": 0,
+                  "win_rate": 0.8,
+                  "mean_merged": 0.028070194439826456
+                },
+                "cold_zero_w4_pos": {
+                  "n": 0,
+                  "n_win": 0,
+                  "n_loss": 0,
+                  "n_zero": 0,
+                  "win_rate": null,
+                  "mean_merged": null
+                },
+                "cold_zero_w4_zero": {
+                  "n": 0,
+                  "n_win": 0,
+                  "n_loss": 0,
+                  "n_zero": 0,
+                  "win_rate": null,
+                  "mean_merged": null
+                },
+                "cold_zero_w4_neg": {
+                  "n": 0,
+                  "n_win": 0,
+                  "n_loss": 0,
+                  "n_zero": 0,
+                  "win_rate": null,
+                  "mean_merged": null
+                },
+                "cold_neg_w4_pos": {
+                  "n": 2,
+                  "n_win": 2,
+                  "n_loss": 0,
+                  "n_zero": 0,
+                  "win_rate": 1.0,
+                  "mean_merged": 0.0497034501419249
+                },
+                "cold_neg_w4_zero": {
+                  "n": 0,
+                  "n_win": 0,
+                  "n_loss": 0,
+                  "n_zero": 0,
+                  "win_rate": null,
+                  "mean_merged": null
+                },
+                "cold_neg_w4_neg": {
+                  "n": 1,
+                  "n_win": 0,
+                  "n_loss": 1,
+                  "n_zero": 0,
+                  "win_rate": 0.0,
+                  "mean_merged": -0.1094873022244407
+                }
+              },
+              "single_pos_win": 7,
+              "single_pos_share_of_wins": 0.7,
+              "both_pos_share_of_wins": 0.3
+            }
+          },
+          "decomp_perseed_pooled": {
+            "n": 720,
+            "n_win": 576,
+            "n_loss": 144,
+            "n_zero": 0,
+            "win_share": 0.8,
+            "sum_win_ret": 31.670388978884393,
+            "sum_loss_ret": -7.400799689208521,
+            "resid_mean": -0.0007339546573713277,
+            "resid_med": 0.00026182497470927935,
+            "resid_abs_med": 0.0011522951427269668,
+            "resid_abs_max": 0.017548567554923067,
+            "by_cat": {
+              "both_pos": {
+                "n": 221,
+                "share_all": 0.30694444444444446,
+                "n_win": 221,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate_in_cat": 1.0,
+                "share_of_wins": 0.3836805555555556,
+                "share_of_losses": 0.0,
+                "mean_merged": 0.06866754046476305,
+                "med_merged": 0.07591549698218714,
+                "mean_merged_win": 0.06866754046476305,
+                "med_merged_win": 0.07591549698218714,
+                "sum_win_ret": 15.175526442712634,
+                "share_sum_win_ret": 0.47917082587241405,
+                "mean_cold": 0.03213700943129492,
+                "mean_w4": 0.10106420189251619,
+                "mean_cold_win": 0.03213700943129492,
+                "mean_w4_win": 0.10106420189251619
+              },
+              "cold_only_pos": {
+                "n": 259,
+                "share_all": 0.3597222222222222,
+                "n_win": 216,
+                "n_loss": 43,
+                "n_zero": 0,
+                "win_rate_in_cat": 0.833976833976834,
+                "share_of_wins": 0.375,
+                "share_of_losses": 0.2986111111111111,
+                "mean_merged": 0.023380343279315492,
+                "med_merged": 0.025897816419620412,
+                "mean_merged_win": 0.034257250846073,
+                "med_merged_win": 0.025897816419621078,
+                "sum_win_ret": 7.3995661827517685,
+                "share_sum_win_ret": 0.23364304706472924,
+                "mean_cold": 0.10044327402943276,
+                "mean_w4": -0.05080043079595359,
+                "mean_cold_win": 0.10845608203109537,
+                "mean_w4_win": -0.03753250347410503,
+                "win_other_zero": 60,
+                "win_other_neg": 156,
+                "win_pos_over_absneg_med": 1.9645927344413736,
+                "win_pos_over_absneg_mean": 2.541343985665968
+              },
+              "w4_only_pos": {
+                "n": 180,
+                "share_all": 0.25,
+                "n_win": 139,
+                "n_loss": 41,
+                "n_zero": 0,
+                "win_rate_in_cat": 0.7722222222222223,
+                "share_of_wins": 0.24131944444444445,
+                "share_of_losses": 0.2847222222222222,
+                "mean_merged": 0.04678854251852247,
+                "med_merged": 0.0524285046659374,
+                "mean_merged_win": 0.06543378671525174,
+                "med_merged_win": 0.05613448093089057,
+                "sum_win_ret": 9.095296353419991,
+                "share_sum_win_ret": 0.28718612706285673,
+                "mean_cold": -0.05156188983003713,
+                "mean_w4": 0.15235578406621278,
+                "mean_cold_win": -0.047057869966754186,
+                "mean_w4_win": 0.1870202050507637,
+                "win_other_zero": 0,
+                "win_other_neg": 139,
+                "win_pos_over_absneg_med": 2.9969841696985995,
+                "win_pos_over_absneg_mean": 16.979633308600175
+              },
+              "neither_pos": {
+                "n": 60,
+                "share_all": 0.08333333333333333,
+                "n_win": 0,
+                "n_loss": 60,
+                "n_zero": 0,
+                "win_rate_in_cat": 0.0,
+                "share_of_wins": 0.0,
+                "share_of_losses": 0.4166666666666667,
+                "mean_merged": -0.08972306192855865,
+                "med_merged": -0.09339664382307061,
+                "mean_merged_win": null,
+                "med_merged_win": null,
+                "sum_win_ret": 0.0,
+                "share_sum_win_ret": 0.0,
+                "mean_cold": -0.041295755157166374,
+                "mean_w4": -0.13940077445247562,
+                "mean_cold_win": null,
+                "mean_w4_win": null
+              }
+            },
+            "grid3x3": {
+              "cold_pos_w4_pos": {
+                "n": 221,
+                "n_win": 221,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": 1.0,
+                "mean_merged": 0.06866754046476305
+              },
+              "cold_pos_w4_zero": {
+                "n": 60,
+                "n_win": 60,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": 1.0,
+                "mean_merged": 0.03488253334103274
+              },
+              "cold_pos_w4_neg": {
+                "n": 199,
+                "n_win": 156,
+                "n_loss": 43,
+                "n_zero": 0,
+                "win_rate": 0.7839195979899497,
+                "mean_merged": 0.01991234627578266
+              },
+              "cold_zero_w4_pos": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_zero_w4_zero": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_zero_w4_neg": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_neg_w4_pos": {
+                "n": 180,
+                "n_win": 139,
+                "n_loss": 41,
+                "n_zero": 0,
+                "win_rate": 0.7722222222222223,
+                "mean_merged": 0.04678854251852247
+              },
+              "cold_neg_w4_zero": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_neg_w4_neg": {
+                "n": 60,
+                "n_win": 0,
+                "n_loss": 60,
+                "n_zero": 0,
+                "win_rate": 0.0,
+                "mean_merged": -0.08972306192855865
+              }
+            },
+            "single_pos_win": 355,
+            "single_pos_share_of_wins": 0.6163194444444444,
+            "both_pos_share_of_wins": 0.3836805555555556
+          },
+          "perseed_agg": {
+            "both_share": {
+              "med": 0.3684210526315789,
+              "p10": 0.35,
+              "p90": 0.42105263157894735
+            },
+            "single_share": {
+              "med": 0.631578947368421,
+              "p10": 0.5789473684210527,
+              "p90": 0.65
+            },
+            "cold_only_share": {
+              "med": 0.3684210526315789,
+              "p10": 0.3333333333333333,
+              "p90": 0.4021052631578948
+            },
+            "w4_only_share": {
+              "med": 0.25,
+              "p10": 0.21052631578947367,
+              "p90": 0.2631578947368421
+            },
+            "neither_share": {
+              "med": 0.0,
+              "p10": 0.0,
+              "p90": 0.0
+            },
+            "win_share": {
+              "med": 0.7916666666666666,
+              "p10": 0.75,
+              "p90": 0.8333333333333334
+            }
+          },
+          "quarters_detail": [
+            {
+              "quarter": "2021-Q1",
+              "merged": 0.0524285046659374,
+              "cold": -0.0017263951953949697,
+              "w4": 0.10785022290827273,
+              "eqw": 0.001720958945754969,
+              "cat": "w4_only_pos"
+            },
+            {
+              "quarter": "2021-Q2",
+              "merged": 0.08418982605103187,
+              "cold": 0.01715193257476133,
+              "w4": 0.14933028906250012,
+              "eqw": 0.0724467316253321,
+              "cat": "both_pos"
+            },
+            {
+              "quarter": "2021-Q3",
+              "merged": -0.020984655296586663,
+              "cold": -0.04417577780356652,
+              "w4": 0.001682817260974634,
+              "eqw": 0.045812311731203925,
+              "cat": "w4_only_pos"
+            },
+            {
+              "quarter": "2021-Q4",
+              "merged": 0.01292059521394262,
+              "cold": 0.04938529955952675,
+              "w4": -0.025137677999999997,
+              "eqw": 0.11075368604557112,
+              "cat": "cold_only_pos"
+            },
+            {
+              "quarter": "2022-Q1",
+              "merged": 0.15568486701502438,
+              "cold": -0.033168870313370236,
+              "w4": 0.3685315765110775,
+              "eqw": -0.07426415258720143,
+              "cat": "w4_only_pos"
+            },
+            {
+              "quarter": "2022-Q2",
+              "merged": 0.015182452938377944,
+              "cold": 0.1877470280769573,
+              "w4": -0.1408267554934448,
+              "eqw": 0.025770271475471285,
+              "cat": "cold_only_pos"
+            },
+            {
+              "quarter": "2022-Q3",
+              "merged": -0.07730598542170009,
+              "cold": -0.0410127894244281,
+              "w4": -0.116526097895573,
+              "eqw": -0.07280564137412482,
+              "cat": "neither_pos"
+            },
+            {
+              "quarter": "2022-Q4",
+              "merged": 0.08845336301410689,
+              "cold": 0.034992546447952355,
+              "w4": 0.14046352035112175,
+              "eqw": 0.07614670986766425,
+              "cat": "both_pos"
+            },
+            {
+              "quarter": "2023-Q1",
+              "merged": 0.04833534757040514,
+              "cold": 0.09719122221352783,
+              "w4": 0.0,
+              "eqw": 0.07211924557262739,
+              "cat": "cold_only_pos"
+            },
+            {
+              "quarter": "2023-Q2",
+              "merged": 0.0021354362693160045,
+              "cold": -0.04364651988745882,
+              "w4": 0.04829857600000009,
+              "eqw": -0.018577417266281704,
+              "cat": "w4_only_pos"
+            },
+            {
+              "quarter": "2023-Q3",
+              "merged": 0.02656759601834091,
+              "cold": 0.00609057253151879,
+              "w4": 0.046169561036625284,
+              "eqw": -0.02239484077089071,
+              "cat": "both_pos"
+            },
+            {
+              "quarter": "2023-Q4",
+              "merged": 0.08048143571161903,
+              "cold": 0.020041271374610092,
+              "w4": 0.14145595047500015,
+              "eqw": 0.00037008159945961516,
+              "cat": "both_pos"
+            },
+            {
+              "quarter": "2024-Q1",
+              "merged": -0.024365961169483086,
+              "cold": 0.004919429663534647,
+              "w4": -0.06159094512572438,
+              "eqw": -0.06896049626807599,
+              "cat": "cold_only_pos"
+            },
+            {
+              "quarter": "2024-Q2",
+              "merged": 0.043272419352959,
+              "cold": -0.12862026453825948,
+              "w4": 0.23212936001441808,
+              "eqw": -0.12777002106105306,
+              "cat": "w4_only_pos"
+            },
+            {
+              "quarter": "2024-Q3",
+              "merged": 0.025897816419620856,
+              "cold": 0.13383181042170111,
+              "w4": -0.07624693839728058,
+              "eqw": 0.17171284442366552,
+              "cat": "cold_only_pos"
+            },
+            {
+              "quarter": "2024-Q4",
+              "merged": 0.03028435875105684,
+              "cold": 0.09879412721666014,
+              "w4": -0.040529999999999955,
+              "eqw": 0.07276156022105851,
+              "cat": "cold_only_pos"
+            },
+            {
+              "quarter": "2025-Q1",
+              "merged": 0.061639938823320195,
+              "cold": 0.030550654649803333,
+              "w4": 0.08717765477571504,
+              "eqw": 0.0390541597678169,
+              "cat": "both_pos"
+            },
+            {
+              "quarter": "2025-Q2",
+              "merged": 0.039000889637919256,
+              "cold": 0.07368256246005367,
+              "w4": 0.0005449916808040189,
+              "eqw": 0.07192533933594003,
+              "cat": "both_pos"
+            },
+            {
+              "quarter": "2025-Q3",
+              "merged": 0.0842129188404308,
+              "cold": 0.224462465752145,
+              "w4": -0.0431919999999999,
+              "eqw": 0.1241238304954333,
+              "cat": "cold_only_pos"
+            },
+            {
+              "quarter": "2025-Q4",
+              "merged": 0.02142971911166014,
+              "cold": 0.0411497863898711,
+              "w4": 0.0,
+              "eqw": 0.04205126670148185,
+              "cat": "cold_only_pos"
+            },
+            {
+              "quarter": "2026-Q1",
+              "merged": 0.056134480930890795,
+              "cold": -0.05803351124217271,
+              "w4": 0.1739255145048173,
+              "eqw": 0.013280295324636482,
+              "cat": "w4_only_pos"
+            },
+            {
+              "quarter": "2026-Q2",
+              "merged": 0.02432183935750687,
+              "cold": 0.04912587053917772,
+              "w4": -0.005499828193149536,
+              "eqw": -0.08410853397766382,
+              "cat": "cold_only_pos"
+            },
+            {
+              "quarter": "2026-Q3",
+              "merged": 0.08699437416567957,
+              "cold": 0.03478632205950749,
+              "w4": 0.12518908040805288,
+              "eqw": 0.017040798626994258,
+              "cat": "both_pos"
+            },
+            {
+              "quarter": "2026-Q4",
+              "merged": -0.1094873022244407,
+              "cold": -0.04157872088990466,
+              "w4": -0.1762104842039368,
+              "eqw": -0.11280932066837779,
+              "cat": "neither_pos"
+            }
+          ]
+        },
+        "0.01": {
+          "cost": 0.01,
+          "merged": {
+            "med": 1.4534271031235093,
+            "p10": 1.3338345968711798,
+            "p90": 1.5746482878795844,
+            "mdd_seed_med": -0.16602107095090302,
+            "mdd_worst": -0.20032479776097634,
+            "segs": [
+              1.3042107718091858,
+              1.1017826158713007
+            ],
+            "yearly": [
+              1.0788075584274182,
+              1.0798393864533615,
+              1.1562921284622345,
+              1.0069969430962207,
+              1.14151165808455,
+              0.9716064456176688
+            ],
+            "medcurve_terminal": 1.4534271031235093
+          },
+          "cold_det": {
+            "terminal": 1.3621522183226502,
+            "segs": [
+              1.0771415709238872,
+              1.2645990602278059
+            ],
+            "yearly": [
+              0.9846569455795885,
+              1.0689934188175474,
+              1.023323168992818,
+              1.0347206083853737,
+              1.3027581383340285,
+              0.9381363434838412
+            ]
+          },
+          "w4": {
+            "med": 1.3602269491376466,
+            "p10": 1.1413711990323356,
+            "p90": 1.5889870600282487,
+            "segs": [
+              1.5075718536930982,
+              0.8769150685458065
+            ],
+            "yearly": [
+              1.1688084866348836,
+              1.0606697814631112,
+              1.2967187172497856,
+              0.9453303336363109,
+              0.98451951315733,
+              0.9703896049450567
+            ],
+            "medcurve_terminal": 1.3602269491376466,
+            "trades_med": 97.0
+          },
+          "quarter_merged": {
+            "n": 24,
+            "mean": 0.017089266588838883,
+            "std": 0.05350608669606996,
+            "min": -0.1219694236641079,
+            "max": 0.1321702428339453,
+            "win_share": 0.75,
+            "neg_share": 0.25,
+            "zero_share": 0.0,
+            "p5": -0.08738273288317884,
+            "p10": -0.03544103597409526,
+            "p25": 0.0012621452690367296,
+            "p50": 0.01676775729244606,
+            "p75": 0.041616884365230755,
+            "p90": 0.06772557745514689,
+            "p95": 0.07151921885467005,
+            "worst4_mean": -0.07207165514359598,
+            "best4_mean": 0.08491297518533941
+          },
+          "quarter_cold": {
+            "n": 24,
+            "mean": 0.015670096739723555,
+            "std": 0.07649410433993824,
+            "min": -0.13972032640890863,
+            "max": 0.1937900214076811,
+            "win_share": 0.5833333333333334,
+            "neg_share": 0.4166666666666667,
+            "zero_share": 0.0,
+            "p5": -0.07193007785533731,
+            "p10": -0.060735615737546975,
+            "p25": -0.04245126573902977,
+            "p50": 0.008091054297397426,
+            "p75": 0.04625506538441815,
+            "p90": 0.10825198958348979,
+            "p95": 0.1667710672850323,
+            "worst4_mean": -0.08292827068692674,
+            "best4_mean": 0.14203295823773687
+          },
+          "quarter_w4": {
+            "n": 24,
+            "mean": 0.019569288123027485,
+            "std": 0.12004852418453196,
+            "min": -0.1952687369022258,
+            "max": 0.3248979456876899,
+            "win_share": 0.4583333333333333,
+            "neg_share": 0.4583333333333333,
+            "zero_share": 0.08333333333333333,
+            "p5": -0.1691049818554348,
+            "p10": -0.11999917463909483,
+            "p25": -0.046016000000000085,
+            "p50": 0.0,
+            "p75": 0.08754481353625154,
+            "p90": 0.148447159999263,
+            "p95": 0.18654961386843855,
+            "worst4_mean": -0.1482847191277338,
+            "best4_mean": 0.20220285033521712
+          },
+          "decomp_medcurve": {
+            "n": 24,
+            "n_win": 18,
+            "n_loss": 6,
+            "n_zero": 0,
+            "win_share": 0.75,
+            "sum_win_ret": 0.7152121952957349,
+            "sum_loss_ret": -0.3050697971636017,
+            "resid_mean": -0.0005304258425366387,
+            "resid_med": 0.0003909017338751819,
+            "resid_abs_med": 0.0016288063830957877,
+            "resid_abs_max": 0.010463206607239317,
+            "by_cat": {
+              "both_pos": {
+                "n": 5,
+                "share_all": 0.20833333333333334,
+                "n_win": 5,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate_in_cat": 1.0,
+                "share_of_wins": 0.2777777777777778,
+                "share_of_losses": 0.0,
+                "mean_merged": 0.05846500677009363,
+                "med_merged": 0.0670371188293557,
+                "mean_merged_win": 0.05846500677009363,
+                "med_merged_win": 0.0670371188293557,
+                "sum_win_ret": 0.29232503385046815,
+                "share_sum_win_ret": 0.40872490118767335,
+                "mean_cold": 0.00997825574440978,
+                "mean_w4": 0.10239193942335287,
+                "mean_cold_win": 0.00997825574440978,
+                "mean_w4_win": 0.10239193942335287,
+                "win_quarters": [
+                  "2021-Q2",
+                  "2022-Q4",
+                  "2023-Q4",
+                  "2025-Q1",
+                  "2026-Q3"
+                ],
+                "loss_quarters": []
+              },
+              "cold_only_pos": {
+                "n": 9,
+                "share_all": 0.375,
+                "n_win": 8,
+                "n_loss": 1,
+                "n_zero": 0,
+                "win_rate_in_cat": 0.8888888888888888,
+                "share_of_wins": 0.4444444444444444,
+                "share_of_losses": 0.16666666666666666,
+                "mean_merged": 0.018826447433766307,
+                "med_merged": 0.013057518482330277,
+                "mean_merged_win": 0.02252503451888635,
+                "med_merged_win": 0.014613016902501275,
+                "sum_win_ret": 0.1802002761510908,
+                "share_sum_win_ret": 0.2519535843157419,
+                "mean_cold": 0.0893998815387614,
+                "mean_w4": -0.04924111232688522,
+                "mean_cold_win": 0.0787190193298285,
+                "mean_w4_win": -0.03346564330647911,
+                "win_other_zero": 2,
+                "win_other_neg": 6,
+                "win_pos_over_absneg_med": 1.5932872572258727,
+                "win_pos_over_absneg_mean": 2.0281442788839255,
+                "win_quarters": [
+                  "2021-Q4",
+                  "2023-Q1",
+                  "2024-Q3",
+                  "2024-Q4",
+                  "2025-Q2",
+                  "2025-Q3",
+                  "2025-Q4",
+                  "2026-Q2"
+                ],
+                "loss_quarters": [
+                  "2022-Q2"
+                ]
+              },
+              "w4_only_pos": {
+                "n": 6,
+                "share_all": 0.25,
+                "n_win": 5,
+                "n_loss": 1,
+                "n_zero": 0,
+                "win_rate_in_cat": 0.8333333333333334,
+                "share_of_wins": 0.2777777777777778,
+                "share_of_losses": 0.16666666666666666,
+                "mean_merged": 0.03944432632535869,
+                "med_merged": 0.02871401389396344,
+                "mean_merged_win": 0.048537377058835186,
+                "med_merged_win": 0.037474925579880525,
+                "sum_win_ret": 0.24268688529417592,
+                "share_sum_win_ret": 0.33932151449658476,
+                "mean_cold": -0.05202611727888936,
+                "mean_w4": 0.13672945627684238,
+                "mean_cold_win": -0.05239371568033324,
+                "mean_w4_win": 0.1563934595322108,
+                "win_other_zero": 0,
+                "win_other_neg": 5,
+                "win_pos_over_absneg_med": 6.012972436425687,
+                "win_pos_over_absneg_mean": 12.357965185100158,
+                "win_quarters": [
+                  "2021-Q1",
+                  "2022-Q1",
+                  "2023-Q3",
+                  "2024-Q2",
+                  "2026-Q1"
+                ],
+                "loss_quarters": [
+                  "2023-Q2"
+                ]
+              },
+              "neither_pos": {
+                "n": 4,
+                "share_all": 0.16666666666666666,
+                "n_win": 0,
+                "n_loss": 4,
+                "n_zero": 0,
+                "win_rate_in_cat": 0.0,
+                "share_of_wins": 0.0,
+                "share_of_losses": 0.6666666666666666,
+                "mean_merged": -0.07207165514359598,
+                "med_merged": -0.06629873616744664,
+                "mean_merged_win": null,
+                "med_merged_win": null,
+                "sum_win_ret": 0.0,
+                "share_sum_win_ret": 0.0,
+                "mean_cold": -0.041562796786050016,
+                "mean_w4": -0.104875877220798,
+                "mean_cold_win": null,
+                "mean_w4_win": null,
+                "win_quarters": [],
+                "loss_quarters": [
+                  "2021-Q3",
+                  "2022-Q3",
+                  "2024-Q1",
+                  "2026-Q4"
+                ]
+              }
+            },
+            "grid3x3": {
+              "cold_pos_w4_pos": {
+                "n": 5,
+                "n_win": 5,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": 1.0,
+                "mean_merged": 0.05846500677009363
+              },
+              "cold_pos_w4_zero": {
+                "n": 2,
+                "n_win": 2,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": 1.0,
+                "mean_merged": 0.026202107406283814
+              },
+              "cold_pos_w4_neg": {
+                "n": 7,
+                "n_win": 6,
+                "n_loss": 1,
+                "n_zero": 0,
+                "win_rate": 0.8571428571428571,
+                "mean_merged": 0.016719116013047017
+              },
+              "cold_zero_w4_pos": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_zero_w4_zero": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_zero_w4_neg": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_neg_w4_pos": {
+                "n": 6,
+                "n_win": 5,
+                "n_loss": 1,
+                "n_zero": 0,
+                "win_rate": 0.8333333333333334,
+                "mean_merged": 0.03944432632535869
+              },
+              "cold_neg_w4_zero": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_neg_w4_neg": {
+                "n": 4,
+                "n_win": 0,
+                "n_loss": 4,
+                "n_zero": 0,
+                "win_rate": 0.0,
+                "mean_merged": -0.07207165514359598
+              }
+            },
+            "single_pos_win": 13,
+            "single_pos_share_of_wins": 0.7222222222222222,
+            "both_pos_share_of_wins": 0.2777777777777778
+          },
+          "decomp_segments": null,
+          "decomp_perseed_pooled": {
+            "n": 720,
+            "n_win": 525,
+            "n_loss": 195,
+            "n_zero": 0,
+            "win_share": 0.7291666666666666,
+            "sum_win_ret": 22.42031580279005,
+            "sum_loss_ret": -10.050867097951482,
+            "resid_mean": -0.0005707515295144019,
+            "resid_med": 0.000281563704574328,
+            "resid_abs_med": 0.0011600141080574111,
+            "resid_abs_max": 0.02010269790439756,
+            "by_cat": {
+              "both_pos": {
+                "n": 156,
+                "share_all": 0.21666666666666667,
+                "n_win": 156,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate_in_cat": 1.0,
+                "share_of_wins": 0.29714285714285715,
+                "share_of_losses": 0.0,
+                "mean_merged": 0.06006086225046581,
+                "med_merged": 0.06703711882935615,
+                "mean_merged_win": 0.06006086225046581,
+                "med_merged_win": 0.06703711882935615,
+                "sum_win_ret": 9.369494511072666,
+                "share_sum_win_ret": 0.41790198646116744,
+                "mean_cold": 0.012647330838222129,
+                "mean_w4": 0.10289184778739145,
+                "mean_cold_win": 0.012647330838222129,
+                "mean_w4_win": 0.10289184778739145
+              },
+              "cold_only_pos": {
+                "n": 264,
+                "share_all": 0.36666666666666664,
+                "n_win": 230,
+                "n_loss": 34,
+                "n_zero": 0,
+                "win_rate_in_cat": 0.8712121212121212,
+                "share_of_wins": 0.4380952380952381,
+                "share_of_losses": 0.17435897435897435,
+                "mean_merged": 0.016301720887920392,
+                "med_merged": 0.013057518482330277,
+                "mean_merged_win": 0.022876134194155524,
+                "med_merged_win": 0.01616851532267205,
+                "sum_win_ret": 5.2615108646557704,
+                "share_sum_win_ret": 0.2346760371680854,
+                "mean_cold": 0.08962773775138028,
+                "mean_w4": -0.05403076861414421,
+                "mean_cold_win": 0.08957094211738793,
+                "mean_w4_win": -0.04212596531144786,
+                "win_other_zero": 60,
+                "win_other_neg": 170,
+                "win_pos_over_absneg_med": 1.6415690144983053,
+                "win_pos_over_absneg_mean": 2.063647152521257
+              },
+              "w4_only_pos": {
+                "n": 180,
+                "share_all": 0.25,
+                "n_win": 139,
+                "n_loss": 41,
+                "n_zero": 0,
+                "win_rate_in_cat": 0.7722222222222223,
+                "share_of_wins": 0.26476190476190475,
+                "share_of_losses": 0.21025641025641026,
+                "mean_merged": 0.04064703036270468,
+                "med_merged": 0.037899956465575535,
+                "mean_merged_win": 0.05603820451123464,
+                "med_merged_win": 0.0378999564655762,
+                "sum_win_ret": 7.789310427061615,
+                "share_sum_win_ret": 0.34742197637074723,
+                "mean_cold": -0.05202611727888935,
+                "mean_w4": 0.13898776182096254,
+                "mean_cold_win": -0.04548297670181289,
+                "mean_w4_win": 0.16467743531112505,
+                "win_other_zero": 0,
+                "win_other_neg": 139,
+                "win_pos_over_absneg_med": 6.775174064280568,
+                "win_pos_over_absneg_mean": 14.366478115263277
+              },
+              "neither_pos": {
+                "n": 120,
+                "share_all": 0.16666666666666666,
+                "n_win": 0,
+                "n_loss": 120,
+                "n_zero": 0,
+                "win_rate_in_cat": 0.0,
+                "share_of_wins": 0.0,
+                "share_of_losses": 0.6153846153846154,
+                "mean_merged": -0.07183471321609934,
+                "med_merged": -0.07173960918684036,
+                "mean_merged_win": null,
+                "med_merged_win": null,
+                "sum_win_ret": 0.0,
+                "share_sum_win_ret": 0.0,
+                "mean_cold": -0.041562796786050016,
+                "mean_w4": -0.10438743757412781,
+                "mean_cold_win": null,
+                "mean_w4_win": null
+              }
+            },
+            "grid3x3": {
+              "cold_pos_w4_pos": {
+                "n": 156,
+                "n_win": 156,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": 1.0,
+                "mean_merged": 0.06006086225046581
+              },
+              "cold_pos_w4_zero": {
+                "n": 60,
+                "n_win": 60,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": 1.0,
+                "mean_merged": 0.02620210740628377
+              },
+              "cold_pos_w4_neg": {
+                "n": 204,
+                "n_win": 170,
+                "n_loss": 34,
+                "n_zero": 0,
+                "win_rate": 0.8333333333333334,
+                "mean_merged": 0.013389842500166456
+              },
+              "cold_zero_w4_pos": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_zero_w4_zero": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_zero_w4_neg": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_neg_w4_pos": {
+                "n": 180,
+                "n_win": 139,
+                "n_loss": 41,
+                "n_zero": 0,
+                "win_rate": 0.7722222222222223,
+                "mean_merged": 0.04064703036270468
+              },
+              "cold_neg_w4_zero": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_neg_w4_neg": {
+                "n": 120,
+                "n_win": 0,
+                "n_loss": 120,
+                "n_zero": 0,
+                "win_rate": 0.0,
+                "mean_merged": -0.07183471321609934
+              }
+            },
+            "single_pos_win": 369,
+            "single_pos_share_of_wins": 0.7028571428571428,
+            "both_pos_share_of_wins": 0.29714285714285715
+          },
+          "perseed_agg": {
+            "both_share": {
+              "med": 0.29411764705882354,
+              "p10": 0.2485294117647059,
+              "p90": 0.3333333333333333
+            },
+            "single_share": {
+              "med": 0.7058823529411765,
+              "p10": 0.6666666666666666,
+              "p90": 0.7514705882352941
+            },
+            "cold_only_share": {
+              "med": 0.4409722222222222,
+              "p10": 0.4117647058823529,
+              "p90": 0.47058823529411764
+            },
+            "w4_only_share": {
+              "med": 0.2777777777777778,
+              "p10": 0.2222222222222222,
+              "p90": 0.29411764705882354
+            },
+            "neither_share": {
+              "med": 0.0,
+              "p10": 0.0,
+              "p90": 0.0
+            },
+            "win_share": {
+              "med": 0.7291666666666667,
+              "p10": 0.7041666666666667,
+              "p90": 0.7541666666666668
+            }
+          },
+          "quarters_detail": null
+        }
+      }
+    },
+    "even": {
+      "univ_main": 1685,
+      "elig_stockdays": 1913930,
+      "cand_stockdays": 3954,
+      "tradable_stockdays": 2822,
+      "cold_det_trades": 495,
+      "cold_det_entries": 495,
+      "w4_signals": 123,
+      "w4_signal_days": 103,
+      "eqw_terminal": 1.3690991797629442,
+      "eqw_mdd": -0.3087740132979018,
+      "quarter_eqw": {
+        "n": 24,
+        "mean": 0.01611449845068418,
+        "std": 0.07844042313995138,
+        "min": -0.13108034628864607,
+        "max": 0.1784107618502886,
+        "win_share": 0.6666666666666666,
+        "neg_share": 0.3333333333333333,
+        "zero_share": 0.0,
+        "p5": -0.11218685052470954,
+        "p10": -0.08234850044831206,
+        "p25": -0.03648495758351192,
+        "p50": 0.025567457771437208,
+        "p75": 0.07189219015131659,
+        "p90": 0.09822264819922263,
+        "p95": 0.12324040057962854,
+        "worst4_mean": -0.10264184864954906,
+        "best4_mean": 0.12232369091217388
+      },
+      "by_cost": {
+        "0.0025": {
+          "cost": 0.0025,
+          "merged": {
+            "med": 2.432528132877777,
+            "p10": 2.2756528448774542,
+            "p90": 2.5681783332427757,
+            "mdd_seed_med": -0.18690777466980152,
+            "mdd_worst": -0.20829971517842827,
+            "segs": [
+              1.6714856470566453,
+              1.45829786636362
+            ],
+            "yearly": [
+              1.1821766333463408,
+              1.3539992163607066,
+              1.0649204427050278,
+              1.0316276203597639,
+              1.4248939552055402,
+              0.9862864297757566
+            ],
+            "medcurve_terminal": 2.432528132877777
+          },
+          "cold_det": {
+            "terminal": 2.6086113640124036,
+            "segs": [
+              1.3802122176458256,
+              1.8900074428132587
+            ],
+            "yearly": [
+              1.0847400957895816,
+              1.2508215085221652,
+              1.01724328905778,
+              1.006470382540891,
+              1.5228639779311048,
+              1.2331088113882474
+            ]
+          },
+          "w4": {
+            "med": 2.040210149754519,
+            "p10": 1.793387155735792,
+            "p90": 2.272460825086934,
+            "segs": [
+              1.9515586675984036,
+              1.0503936639826899
+            ],
+            "yearly": [
+              1.275215077724251,
+              1.4316765253924721,
+              1.1113195715605546,
+              1.03034743695047,
+              1.3108775841223737,
+              0.7687365505841858
+            ],
+            "medcurve_terminal": 2.040210149754519,
+            "trades_med": 85.0
+          },
+          "quarter_merged": {
+            "n": 24,
+            "mean": 0.039857697043359834,
+            "std": 0.06893421239662847,
+            "min": -0.0681576725901406,
+            "max": 0.24471095805652254,
+            "win_share": 0.75,
+            "neg_share": 0.25,
+            "zero_share": 0.0,
+            "p5": -0.05751341295045527,
+            "p10": -0.039286019673002964,
+            "p25": 0.00186211831466368,
+            "p50": 0.03417885386725106,
+            "p75": 0.07439837447393621,
+            "p90": 0.10885799046171982,
+            "p95": 0.11382037975923177,
+            "worst4_mean": -0.05099115100439364,
+            "best4_mean": 0.14427792223548103
+          },
+          "quarter_cold": {
+            "n": 24,
+            "mean": 0.04382758727551426,
+            "std": 0.08184843142282164,
+            "min": -0.13909650957119568,
+            "max": 0.21448030695180775,
+            "win_share": 0.6666666666666666,
+            "neg_share": 0.3333333333333333,
+            "zero_share": 0.0,
+            "p5": -0.052260165471207154,
+            "p10": -0.0330749031720601,
+            "p25": -0.007963320286488301,
+            "p50": 0.025102439164262025,
+            "p75": 0.08679926011292327,
+            "p90": 0.14717209023362382,
+            "p95": 0.18922005611806836,
+            "worst4_mean": -0.06438241885812365,
+            "best4_mean": 0.17252968310788314
+          },
+          "quarter_w4": {
+            "n": 24,
+            "mean": 0.035545071054133855,
+            "std": 0.10836482753717065,
+            "min": -0.18828276695672963,
+            "max": 0.3324408755407082,
+            "win_share": 0.5833333333333334,
+            "neg_share": 0.375,
+            "zero_share": 0.041666666666666664,
+            "p5": -0.13805220892320777,
+            "p10": -0.07734841669181082,
+            "p25": -0.012428298973787805,
+            "p50": 0.01751875000000014,
+            "p75": 0.10624914627563442,
+            "p90": 0.1387612526595527,
+            "p95": 0.15532494241546974,
+            "worst4_mean": -0.1192651573803846,
+            "best4_mean": 0.18942388676288363
+          },
+          "decomp_medcurve": {
+            "n": 24,
+            "n_win": 18,
+            "n_loss": 6,
+            "n_zero": 0,
+            "win_share": 0.75,
+            "sum_win_ret": 1.1968603262065496,
+            "sum_loss_ret": -0.2402755971659135,
+            "resid_mean": 0.0001713678785357798,
+            "resid_med": 0.00023495985170379763,
+            "resid_abs_med": 0.0008974333173294435,
+            "resid_abs_max": 0.006590289080539491,
+            "by_cat": {
+              "both_pos": {
+                "n": 8,
+                "share_all": 0.3333333333333333,
+                "n_win": 8,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate_in_cat": 1.0,
+                "share_of_wins": 0.4444444444444444,
+                "share_of_losses": 0.0,
+                "mean_merged": 0.10679729275570257,
+                "med_merged": 0.10293961919430539,
+                "mean_merged_win": 0.10679729275570257,
+                "med_merged_win": 0.10293961919430539,
+                "sum_win_ret": 0.8543783420456206,
+                "share_sum_win_ret": 0.7138496642741713,
+                "mean_cold": 0.09199255619798585,
+                "mean_w4": 0.11880720774934814,
+                "mean_cold_win": 0.09199255619798585,
+                "mean_w4_win": 0.11880720774934814,
+                "win_quarters": [
+                  "2021-Q4",
+                  "2022-Q1",
+                  "2022-Q2",
+                  "2022-Q3",
+                  "2022-Q4",
+                  "2025-Q2",
+                  "2025-Q4",
+                  "2026-Q1"
+                ],
+                "loss_quarters": []
+              },
+              "cold_only_pos": {
+                "n": 8,
+                "share_all": 0.3333333333333333,
+                "n_win": 5,
+                "n_loss": 3,
+                "n_zero": 0,
+                "win_rate_in_cat": 0.625,
+                "share_of_wins": 0.2777777777777778,
+                "share_of_losses": 0.5,
+                "mean_merged": 0.003713928757843793,
+                "med_merged": 0.011493850397205518,
+                "mean_merged_win": 0.03261439474411252,
+                "med_merged_win": 0.016672963512761596,
+                "sum_win_ret": 0.1630719737205626,
+                "share_sum_win_ret": 0.1362497946919332,
+                "mean_cold": 0.07705945193660119,
+                "mean_w4": -0.0675838995877887,
+                "mean_cold_win": 0.08934352793922247,
+                "mean_w4_win": -0.023653225277997448,
+                "win_other_zero": 1,
+                "win_other_neg": 4,
+                "win_pos_over_absneg_med": 3.3230887848212944,
+                "win_pos_over_absneg_mean": 6.0574807753174245,
+                "win_quarters": [
+                  "2023-Q1",
+                  "2023-Q4",
+                  "2024-Q3",
+                  "2024-Q4",
+                  "2025-Q1"
+                ],
+                "loss_quarters": [
+                  "2021-Q1",
+                  "2026-Q2",
+                  "2026-Q3"
+                ]
+              },
+              "w4_only_pos": {
+                "n": 6,
+                "share_all": 0.25,
+                "n_win": 5,
+                "n_loss": 1,
+                "n_zero": 0,
+                "win_rate_in_cat": 0.8333333333333334,
+                "share_of_wins": 0.2777777777777778,
+                "share_of_losses": 0.16666666666666666,
+                "mean_merged": 0.01984808652643934,
+                "med_merged": 0.029831455833689513,
+                "mean_merged_win": 0.03588200208807328,
+                "med_merged_win": 0.03392022500215952,
+                "sum_win_ret": 0.17941001044036642,
+                "share_sum_win_ret": 0.1499005410338955,
+                "mean_cold": -0.03737645884740363,
+                "mean_w4": 0.07728714006356652,
+                "mean_cold_win": -0.01703244870264522,
+                "mean_w4_win": 0.08906456807627978,
+                "win_other_zero": 0,
+                "win_other_neg": 5,
+                "win_pos_over_absneg_med": 4.473783618084097,
+                "win_pos_over_absneg_mean": 7.666268274763889,
+                "win_quarters": [
+                  "2021-Q3",
+                  "2023-Q2",
+                  "2023-Q3",
+                  "2024-Q1",
+                  "2025-Q3"
+                ],
+                "loss_quarters": [
+                  "2024-Q2"
+                ]
+              },
+              "neither_pos": {
+                "n": 2,
+                "share_all": 0.08333333333333333,
+                "n_win": 0,
+                "n_loss": 2,
+                "n_zero": 0,
+                "win_rate_in_cat": 0.0,
+                "share_of_wins": 0.0,
+                "share_of_losses": 0.3333333333333333,
+                "mean_merged": -0.02329678111318545,
+                "med_merged": -0.02329678111318545,
+                "mean_merged_win": null,
+                "med_merged_win": null,
+                "sum_win_ret": 0.0,
+                "share_sum_win_ret": 0.0,
+                "mean_cold": -0.03814760868996614,
+                "mean_w4": -0.01021380018733109,
+                "mean_cold_win": null,
+                "mean_w4_win": null,
+                "win_quarters": [],
+                "loss_quarters": [
+                  "2021-Q2",
+                  "2026-Q4"
+                ]
+              }
+            },
+            "grid3x3": {
+              "cold_pos_w4_pos": {
+                "n": 8,
+                "n_win": 8,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": 1.0,
+                "mean_merged": 0.10679729275570257
+              },
+              "cold_pos_w4_zero": {
+                "n": 1,
+                "n_win": 1,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": 1.0,
+                "mean_merged": 0.01482370533375188
+              },
+              "cold_pos_w4_neg": {
+                "n": 7,
+                "n_win": 4,
+                "n_loss": 3,
+                "n_zero": 0,
+                "win_rate": 0.5714285714285714,
+                "mean_merged": 0.002126817818428352
+              },
+              "cold_zero_w4_pos": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_zero_w4_zero": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_zero_w4_neg": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_neg_w4_pos": {
+                "n": 6,
+                "n_win": 5,
+                "n_loss": 1,
+                "n_zero": 0,
+                "win_rate": 0.8333333333333334,
+                "mean_merged": 0.01984808652643934
+              },
+              "cold_neg_w4_zero": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_neg_w4_neg": {
+                "n": 2,
+                "n_win": 0,
+                "n_loss": 2,
+                "n_zero": 0,
+                "win_rate": 0.0,
+                "mean_merged": -0.02329678111318545
+              }
+            },
+            "single_pos_win": 10,
+            "single_pos_share_of_wins": 0.5555555555555556,
+            "both_pos_share_of_wins": 0.4444444444444444
+          },
+          "decomp_segments": null,
+          "decomp_perseed_pooled": {
+            "n": 720,
+            "n_win": 546,
+            "n_loss": 174,
+            "n_zero": 0,
+            "win_share": 0.7583333333333333,
+            "sum_win_ret": 35.72681301163297,
+            "sum_loss_ret": -7.097975963067098,
+            "resid_mean": 0.0001711583879140722,
+            "resid_med": 0.0002598821138357632,
+            "resid_abs_med": 0.0006883875670217754,
+            "resid_abs_max": 0.007494449995287256,
+            "by_cat": {
+              "both_pos": {
+                "n": 240,
+                "share_all": 0.3333333333333333,
+                "n_win": 240,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate_in_cat": 1.0,
+                "share_of_wins": 0.43956043956043955,
+                "share_of_losses": 0.0,
+                "mean_merged": 0.1062580233773767,
+                "med_merged": 0.0970387819674482,
+                "mean_merged_win": 0.1062580233773767,
+                "med_merged_win": 0.0970387819674482,
+                "sum_win_ret": 25.50192561057041,
+                "share_sum_win_ret": 0.7138035402784669,
+                "mean_cold": 0.09199255619798587,
+                "mean_w4": 0.11767199401461002,
+                "mean_cold_win": 0.09199255619798587,
+                "mean_w4_win": 0.11767199401461002
+              },
+              "cold_only_pos": {
+                "n": 240,
+                "share_all": 0.3333333333333333,
+                "n_win": 156,
+                "n_loss": 84,
+                "n_zero": 0,
+                "win_rate_in_cat": 0.65,
+                "share_of_wins": 0.2857142857142857,
+                "share_of_losses": 0.4827586206896552,
+                "mean_merged": 0.003947904625339714,
+                "med_merged": 0.014823705333751436,
+                "mean_merged_win": 0.031042224922125456,
+                "med_merged_win": 0.016672963512761596,
+                "sum_win_ret": 4.842587087851571,
+                "share_sum_win_ret": 0.1355448941464435,
+                "mean_cold": 0.07705945193660119,
+                "mean_w4": -0.06714561081862805,
+                "mean_cold_win": 0.09000280677399387,
+                "mean_w4_win": -0.027336978929144228,
+                "win_other_zero": 30,
+                "win_other_neg": 126,
+                "win_pos_over_absneg_med": 2.2587909475430448,
+                "win_pos_over_absneg_mean": 9.376364075142378
+              },
+              "w4_only_pos": {
+                "n": 197,
+                "share_all": 0.27361111111111114,
+                "n_win": 150,
+                "n_loss": 47,
+                "n_zero": 0,
+                "win_rate_in_cat": 0.7614213197969543,
+                "share_of_wins": 0.27472527472527475,
+                "share_of_losses": 0.27011494252873564,
+                "mean_merged": 0.017609561238526583,
+                "med_merged": 0.025742686665219505,
+                "mean_merged_win": 0.0358820020880733,
+                "med_merged_win": 0.03392022500215908,
+                "sum_win_ret": 5.382300313210996,
+                "share_sum_win_ret": 0.1506515655750898,
+                "mean_cold": -0.03596692335522947,
+                "mean_w4": 0.07120781305669584,
+                "mean_cold_win": -0.01703244870264522,
+                "mean_w4_win": 0.08906456807627976,
+                "win_other_zero": 0,
+                "win_other_neg": 150,
+                "win_pos_over_absneg_med": 4.473783618084097,
+                "win_pos_over_absneg_mean": 7.666268274763882
+              },
+              "neither_pos": {
+                "n": 43,
+                "share_all": 0.059722222222222225,
+                "n_win": 0,
+                "n_loss": 43,
+                "n_zero": 0,
+                "win_rate_in_cat": 0.0,
+                "share_of_wins": 0.0,
+                "share_of_losses": 0.2471264367816092,
+                "mean_merged": -0.029992307815716268,
+                "med_merged": -0.03388447107247383,
+                "mean_merged_win": null,
+                "med_merged_win": null,
+                "sum_win_ret": 0.0,
+                "share_sum_win_ret": 0.0,
+                "mean_cold": -0.044910121231405024,
+                "mean_w4": -0.01625413858231475,
+                "mean_cold_win": null,
+                "mean_w4_win": null
+              }
+            },
+            "grid3x3": {
+              "cold_pos_w4_pos": {
+                "n": 240,
+                "n_win": 240,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": 1.0,
+                "mean_merged": 0.1062580233773767
+              },
+              "cold_pos_w4_zero": {
+                "n": 30,
+                "n_win": 30,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": 1.0,
+                "mean_merged": 0.014823705333751621
+              },
+              "cold_pos_w4_neg": {
+                "n": 210,
+                "n_win": 126,
+                "n_loss": 84,
+                "n_zero": 0,
+                "win_rate": 0.6,
+                "mean_merged": 0.0023942188098522977
+              },
+              "cold_zero_w4_pos": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_zero_w4_zero": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_zero_w4_neg": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_neg_w4_pos": {
+                "n": 197,
+                "n_win": 150,
+                "n_loss": 47,
+                "n_zero": 0,
+                "win_rate": 0.7614213197969543,
+                "mean_merged": 0.017609561238526583
+              },
+              "cold_neg_w4_zero": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_neg_w4_neg": {
+                "n": 43,
+                "n_win": 0,
+                "n_loss": 43,
+                "n_zero": 0,
+                "win_rate": 0.0,
+                "mean_merged": -0.029992307815716268
+              }
+            },
+            "single_pos_win": 306,
+            "single_pos_share_of_wins": 0.5604395604395604,
+            "both_pos_share_of_wins": 0.43956043956043955
+          },
+          "perseed_agg": {
+            "both_share": {
+              "med": 0.4444444444444444,
+              "p10": 0.42105263157894735,
+              "p90": 0.4444444444444444
+            },
+            "single_share": {
+              "med": 0.5555555555555556,
+              "p10": 0.5555555555555556,
+              "p90": 0.5789473684210527
+            },
+            "cold_only_share": {
+              "med": 0.2777777777777778,
+              "p10": 0.2777777777777778,
+              "p90": 0.3157894736842105
+            },
+            "w4_only_share": {
+              "med": 0.2777777777777778,
+              "p10": 0.2631578947368421,
+              "p90": 0.2777777777777778
+            },
+            "neither_share": {
+              "med": 0.0,
+              "p10": 0.0,
+              "p90": 0.0
+            },
+            "win_share": {
+              "med": 0.75,
+              "p10": 0.75,
+              "p90": 0.7916666666666666
+            }
+          },
+          "quarters_detail": null
+        },
+        "0.005": {
+          "cost": 0.005,
+          "merged": {
+            "med": 2.0583135310596212,
+            "p10": 1.9255535032048035,
+            "p90": 2.1724751550777928,
+            "mdd_seed_med": -0.19870638486701186,
+            "mdd_worst": -0.21962997804183726,
+            "segs": [
+              1.5509020374854303,
+              1.3292394488633086
+            ],
+            "yearly": [
+              1.1570831769819088,
+              1.3038214835897164,
+              1.0484394106236286,
+              1.0034595764194598,
+              1.3904842289897248,
+              0.9477670003062146
+            ],
+            "medcurve_terminal": 2.0583135310596212
+          },
+          "cold_det": {
+            "terminal": 2.268378750751283,
+            "segs": [
+              1.281969185461572,
+              1.7694487328371744
+            ],
+            "yearly": [
+              1.0619167341900617,
+              1.2123327789343397,
+              0.9957842979672646,
+              0.9825819554497086,
+              1.4836546840757723,
+              1.2137699124384578
+            ]
+          },
+          "w4": {
+            "med": 1.6787268858810158,
+            "p10": 1.4755751856135764,
+            "p90": 1.869802761586161,
+            "segs": [
+              1.808609490200463,
+              0.931633430326237
+            ],
+            "yearly": [
+              1.2479421538439663,
+              1.3695224135557074,
+              1.1004100078269763,
+              0.9985946658990121,
+              1.2813388639333678,
+              0.7214771470925967
+            ],
+            "medcurve_terminal": 1.6787268858810158,
+            "trades_med": 85.0
+          },
+          "quarter_merged": {
+            "n": 24,
+            "mean": 0.03262402197971572,
+            "std": 0.06811195045805819,
+            "min": -0.07823048634639496,
+            "max": 0.23647273851054718,
+            "win_share": 0.75,
+            "neg_share": 0.25,
+            "zero_share": 0.0,
+            "p5": -0.06061378252725271,
+            "p10": -0.042947045012259474,
+            "p25": -0.0019523567996580504,
+            "p50": 0.026393445110154623,
+            "p75": 0.06658916831705602,
+            "p90": 0.10089871030890254,
+            "p95": 0.10501378049100155,
+            "worst4_mean": -0.0563597111796377,
+            "best4_mean": 0.13588357838526027
+          },
+          "quarter_cold": {
+            "n": 24,
+            "mean": 0.037781871425987955,
+            "std": 0.08161561061171622,
+            "min": -0.14475049816521113,
+            "max": 0.21019823774793744,
+            "win_share": 0.6666666666666666,
+            "neg_share": 0.3333333333333333,
+            "zero_share": 0.0,
+            "p5": -0.060063892384771896,
+            "p10": -0.035433340797617716,
+            "p25": -0.01825939766929749,
+            "p50": 0.018953500482100982,
+            "p75": 0.07718969367334333,
+            "p90": 0.14159715891400373,
+            "p95": 0.18418784443914066,
+            "worst4_mean": -0.06926450754063923,
+            "best4_mean": 0.16714027774757717
+          },
+          "quarter_w4": {
+            "n": 24,
+            "mean": 0.027368036116653158,
+            "std": 0.10901005322010207,
+            "min": -0.20386360291544514,
+            "max": 0.3205271798558651,
+            "win_share": 0.5833333333333334,
+            "neg_share": 0.375,
+            "zero_share": 0.041666666666666664,
+            "p5": -0.15698369668075512,
+            "p10": -0.08614729745010444,
+            "p25": -0.018133093765635516,
+            "p50": 0.016337500000000005,
+            "p75": 0.09663808732690432,
+            "p90": 0.13325439899867092,
+            "p95": 0.14834031580291165,
+            "worst4_mean": -0.1338948953760105,
+            "best4_mean": 0.18066034534606812
+          },
+          "decomp_medcurve": {
+            "n": 24,
+            "n_win": 18,
+            "n_loss": 6,
+            "n_zero": 0,
+            "win_share": 0.75,
+            "sum_win_ret": 1.0644237916132022,
+            "sum_loss_ret": -0.28144726410002496,
+            "resid_mean": 4.906820839516388e-05,
+            "resid_med": 0.00018878954218340405,
+            "resid_abs_med": 0.0009820057251972436,
+            "resid_abs_max": 0.006547909090529491,
+            "by_cat": {
+              "both_pos": {
+                "n": 8,
+                "share_all": 0.3333333333333333,
+                "n_win": 8,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate_in_cat": 1.0,
+                "share_of_wins": 0.4444444444444444,
+                "share_of_losses": 0.0,
+                "mean_merged": 0.09811360415391598,
+                "med_merged": 0.09372814077178271,
+                "mean_merged_win": 0.09811360415391598,
+                "med_merged_win": 0.09372814077178271,
+                "sum_win_ret": 0.7849088332313279,
+                "share_sum_win_ret": 0.7374025641063024,
+                "mean_cold": 0.08496690242165375,
+                "mean_w4": 0.10845624678812626,
+                "mean_cold_win": 0.08496690242165375,
+                "mean_w4_win": 0.10845624678812626,
+                "win_quarters": [
+                  "2021-Q4",
+                  "2022-Q1",
+                  "2022-Q2",
+                  "2022-Q3",
+                  "2022-Q4",
+                  "2025-Q2",
+                  "2025-Q4",
+                  "2026-Q1"
+                ],
+                "loss_quarters": []
+              },
+              "cold_only_pos": {
+                "n": 8,
+                "share_all": 0.3333333333333333,
+                "n_win": 5,
+                "n_loss": 3,
+                "n_zero": 0,
+                "win_rate_in_cat": 0.625,
+                "share_of_wins": 0.2777777777777778,
+                "share_of_losses": 0.5,
+                "mean_merged": -0.004197557834189597,
+                "med_merged": 0.007115887794990616,
+                "mean_merged_win": 0.025580017693922884,
+                "med_merged_win": 0.010990571754407208,
+                "sum_win_ret": 0.12790008846961443,
+                "share_sum_win_ret": 0.12015899069277067,
+                "mean_cold": 0.07139473200809832,
+                "mean_w4": -0.07713294099982114,
+                "mean_cold_win": 0.0822308607395077,
+                "mean_w4_win": -0.030415912087795503,
+                "win_other_zero": 1,
+                "win_other_neg": 4,
+                "win_pos_over_absneg_med": 1.6873534087884083,
+                "win_pos_over_absneg_mean": 3.189428027683163,
+                "win_quarters": [
+                  "2023-Q1",
+                  "2023-Q4",
+                  "2024-Q3",
+                  "2024-Q4",
+                  "2025-Q1"
+                ],
+                "loss_quarters": [
+                  "2021-Q1",
+                  "2026-Q2",
+                  "2026-Q3"
+                ]
+              },
+              "w4_only_pos": {
+                "n": 6,
+                "share_all": 0.25,
+                "n_win": 5,
+                "n_loss": 1,
+                "n_zero": 0,
+                "win_rate_in_cat": 0.8333333333333334,
+                "share_of_wins": 0.2777777777777778,
+                "share_of_losses": 0.16666666666666666,
+                "mean_merged": 0.014694325770740646,
+                "med_merged": 0.024908272887950167,
+                "mean_merged_win": 0.030322973982451984,
+                "med_merged_win": 0.03041957650101823,
+                "sum_win_ret": 0.15161486991225992,
+                "share_sum_win_ret": 0.14243844520092688,
+                "mean_cold": -0.0430871263320591,
+                "mean_w4": 0.07284899755590261,
+                "mean_cold_win": -0.02275445196542869,
+                "mean_w4_win": 0.08373879706708313,
+                "win_other_zero": 0,
+                "win_other_neg": 5,
+                "win_pos_over_absneg_med": 2.992822787423902,
+                "win_pos_over_absneg_mean": 3.7293183050642957,
+                "win_quarters": [
+                  "2021-Q3",
+                  "2023-Q2",
+                  "2023-Q3",
+                  "2024-Q1",
+                  "2025-Q3"
+                ],
+                "loss_quarters": [
+                  "2024-Q2"
+                ]
+              },
+              "neither_pos": {
+                "n": 2,
+                "share_all": 0.08333333333333333,
+                "n_win": 0,
+                "n_loss": 2,
+                "n_zero": 0,
+                "win_rate_in_cat": 0.0,
+                "share_of_wins": 0.0,
+                "share_of_losses": 0.3333333333333333,
+                "mean_merged": -0.02825889883453886,
+                "med_merged": -0.02825889883453886,
+                "mean_merged_win": null,
+                "med_merged_win": null,
+                "sum_win_ret": 0.0,
+                "share_sum_win_ret": 0.0,
+                "mean_cold": -0.042802701610975546,
+                "mean_w4": -0.015423782421090437,
+                "mean_cold_win": null,
+                "mean_w4_win": null,
+                "win_quarters": [],
+                "loss_quarters": [
+                  "2021-Q2",
+                  "2026-Q4"
+                ]
+              }
+            },
+            "grid3x3": {
+              "cold_pos_w4_pos": {
+                "n": 8,
+                "n_win": 8,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": 1.0,
+                "mean_merged": 0.09811360415391598
+              },
+              "cold_pos_w4_zero": {
+                "n": 1,
+                "n_win": 1,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": 1.0,
+                "mean_merged": 0.010990571754407208
+              },
+              "cold_pos_w4_neg": {
+                "n": 7,
+                "n_win": 4,
+                "n_loss": 3,
+                "n_zero": 0,
+                "win_rate": 0.5714285714285714,
+                "mean_merged": -0.006367290632560569
+              },
+              "cold_zero_w4_pos": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_zero_w4_zero": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_zero_w4_neg": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_neg_w4_pos": {
+                "n": 6,
+                "n_win": 5,
+                "n_loss": 1,
+                "n_zero": 0,
+                "win_rate": 0.8333333333333334,
+                "mean_merged": 0.014694325770740646
+              },
+              "cold_neg_w4_zero": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_neg_w4_neg": {
+                "n": 2,
+                "n_win": 0,
+                "n_loss": 2,
+                "n_zero": 0,
+                "win_rate": 0.0,
+                "mean_merged": -0.02825889883453886
+              }
+            },
+            "single_pos_win": 10,
+            "single_pos_share_of_wins": 0.5555555555555556,
+            "both_pos_share_of_wins": 0.4444444444444444
+          },
+          "decomp_segments": {
+            "2021-2023": {
+              "n": 12,
+              "n_win": 10,
+              "n_loss": 2,
+              "n_zero": 0,
+              "win_share": 0.8333333333333334,
+              "sum_win_ret": 0.5579411798918381,
+              "sum_loss_ret": -0.0837594430843398,
+              "resid_mean": 0.0009129314832254515,
+              "resid_med": 0.00030931570015096943,
+              "resid_abs_med": 0.0004249815793922196,
+              "resid_abs_max": 0.006547909090529491,
+              "by_cat": {
+                "both_pos": {
+                  "n": 5,
+                  "share_all": 0.4166666666666667,
+                  "n_win": 5,
+                  "n_loss": 0,
+                  "n_zero": 0,
+                  "win_rate_in_cat": 1.0,
+                  "share_of_wins": 0.5,
+                  "share_of_losses": 0.0,
+                  "mean_merged": 0.09814353931401061,
+                  "med_merged": 0.059427895492955685,
+                  "mean_merged_win": 0.09814353931401061,
+                  "med_merged_win": 0.059427895492955685,
+                  "sum_win_ret": 0.49071769657005304,
+                  "share_sum_win_ret": 0.8795151070677075,
+                  "mean_cold": 0.0705521563236546,
+                  "mean_w4": 0.12137649725681862,
+                  "mean_cold_win": 0.0705521563236546,
+                  "mean_w4_win": 0.12137649725681862,
+                  "win_quarters": [
+                    "2021-Q4",
+                    "2022-Q1",
+                    "2022-Q2",
+                    "2022-Q3",
+                    "2022-Q4"
+                  ],
+                  "loss_quarters": []
+                },
+                "cold_only_pos": {
+                  "n": 3,
+                  "share_all": 0.25,
+                  "n_win": 2,
+                  "n_loss": 1,
+                  "n_zero": 0,
+                  "win_rate_in_cat": 0.6666666666666666,
+                  "share_of_wins": 0.2,
+                  "share_of_losses": 0.5,
+                  "mean_merged": -0.010102248402002986,
+                  "med_merged": 0.0032507132569776775,
+                  "mean_merged_win": 0.007120642505692443,
+                  "med_merged_win": 0.007120642505692443,
+                  "sum_win_ret": 0.014241285011384885,
+                  "share_sum_win_ret": 0.025524706769530232,
+                  "mean_cold": 0.013171837908071785,
+                  "mean_w4": -0.03380769588893787,
+                  "mean_cold_win": 0.017958891224450046,
+                  "mean_w4_win": -0.004305391500000144,
+                  "win_other_zero": 1,
+                  "win_other_neg": 1,
+                  "win_pos_over_absneg_med": 1.7309415791535225,
+                  "win_pos_over_absneg_mean": 1.7309415791535225,
+                  "win_quarters": [
+                    "2023-Q1",
+                    "2023-Q4"
+                  ],
+                  "loss_quarters": [
+                    "2021-Q1"
+                  ]
+                },
+                "w4_only_pos": {
+                  "n": 3,
+                  "share_all": 0.25,
+                  "n_win": 3,
+                  "n_loss": 0,
+                  "n_zero": 0,
+                  "win_rate_in_cat": 1.0,
+                  "share_of_wins": 0.3,
+                  "share_of_losses": 0.0,
+                  "mean_merged": 0.017660732770133396,
+                  "med_merged": 0.019396969274882103,
+                  "mean_merged_win": 0.017660732770133396,
+                  "med_merged_win": 0.019396969274882103,
+                  "sum_win_ret": 0.052982198310400186,
+                  "share_sum_win_ret": 0.09496018616276228,
+                  "mean_cold": -0.019464235748706742,
+                  "mean_w4": 0.055260885113281866,
+                  "mean_cold_win": -0.019464235748706742,
+                  "mean_w4_win": 0.055260885113281866,
+                  "win_other_zero": 0,
+                  "win_other_neg": 3,
+                  "win_pos_over_absneg_med": 2.992822787423902,
+                  "win_pos_over_absneg_mean": 2.5803852260457973,
+                  "win_quarters": [
+                    "2021-Q3",
+                    "2023-Q2",
+                    "2023-Q3"
+                  ],
+                  "loss_quarters": []
+                },
+                "neither_pos": {
+                  "n": 1,
+                  "share_all": 0.08333333333333333,
+                  "n_win": 0,
+                  "n_loss": 1,
+                  "n_zero": 0,
+                  "win_rate_in_cat": 0.0,
+                  "share_of_wins": 0.0,
+                  "share_of_losses": 0.5,
+                  "mean_merged": -0.03921141286694596,
+                  "med_merged": -0.03921141286694596,
+                  "mean_merged_win": null,
+                  "med_merged_win": null,
+                  "sum_win_ret": 0.0,
+                  "share_sum_win_ret": 0.0,
+                  "mean_cold": -0.06406336304973159,
+                  "mean_w4": -0.014609160986175818,
+                  "mean_cold_win": null,
+                  "mean_w4_win": null,
+                  "win_quarters": [],
+                  "loss_quarters": [
+                    "2021-Q2"
+                  ]
+                }
+              },
+              "grid3x3": {
+                "cold_pos_w4_pos": {
+                  "n": 5,
+                  "n_win": 5,
+                  "n_loss": 0,
+                  "n_zero": 0,
+                  "win_rate": 1.0,
+                  "mean_merged": 0.09814353931401061
+                },
+                "cold_pos_w4_zero": {
+                  "n": 1,
+                  "n_win": 1,
+                  "n_loss": 0,
+                  "n_zero": 0,
+                  "win_rate": 1.0,
+                  "mean_merged": 0.010990571754407208
+                },
+                "cold_pos_w4_neg": {
+                  "n": 2,
+                  "n_win": 1,
+                  "n_loss": 1,
+                  "n_zero": 0,
+                  "win_rate": 0.5,
+                  "mean_merged": -0.020648658480208082
+                },
+                "cold_zero_w4_pos": {
+                  "n": 0,
+                  "n_win": 0,
+                  "n_loss": 0,
+                  "n_zero": 0,
+                  "win_rate": null,
+                  "mean_merged": null
+                },
+                "cold_zero_w4_zero": {
+                  "n": 0,
+                  "n_win": 0,
+                  "n_loss": 0,
+                  "n_zero": 0,
+                  "win_rate": null,
+                  "mean_merged": null
+                },
+                "cold_zero_w4_neg": {
+                  "n": 0,
+                  "n_win": 0,
+                  "n_loss": 0,
+                  "n_zero": 0,
+                  "win_rate": null,
+                  "mean_merged": null
+                },
+                "cold_neg_w4_pos": {
+                  "n": 3,
+                  "n_win": 3,
+                  "n_loss": 0,
+                  "n_zero": 0,
+                  "win_rate": 1.0,
+                  "mean_merged": 0.017660732770133396
+                },
+                "cold_neg_w4_zero": {
+                  "n": 0,
+                  "n_win": 0,
+                  "n_loss": 0,
+                  "n_zero": 0,
+                  "win_rate": null,
+                  "mean_merged": null
+                },
+                "cold_neg_w4_neg": {
+                  "n": 1,
+                  "n_win": 0,
+                  "n_loss": 1,
+                  "n_zero": 0,
+                  "win_rate": 0.0,
+                  "mean_merged": -0.03921141286694596
+                }
+              },
+              "single_pos_win": 5,
+              "single_pos_share_of_wins": 0.5,
+              "both_pos_share_of_wins": 0.5
+            },
+            "2024-2026": {
+              "n": 12,
+              "n_win": 8,
+              "n_loss": 4,
+              "n_zero": 0,
+              "win_share": 0.6666666666666666,
+              "sum_win_ret": 0.5064826117213641,
+              "sum_loss_ret": -0.19768782101568516,
+              "resid_mean": -0.0008147950664351237,
+              "resid_med": -0.0003149268036067021,
+              "resid_abs_med": 0.0016861925027623625,
+              "resid_abs_max": 0.004663309584917841,
+              "by_cat": {
+                "both_pos": {
+                  "n": 3,
+                  "share_all": 0.25,
+                  "n_win": 3,
+                  "n_loss": 0,
+                  "n_zero": 0,
+                  "win_rate_in_cat": 1.0,
+                  "share_of_wins": 0.375,
+                  "share_of_losses": 0.0,
+                  "mean_merged": 0.09806371222042494,
+                  "med_merged": 0.10121386045997838,
+                  "mean_merged_win": 0.09806371222042494,
+                  "med_merged_win": 0.10121386045997838,
+                  "sum_win_ret": 0.29419113666127483,
+                  "share_sum_win_ret": 0.58085140506881,
+                  "mean_cold": 0.10899147925165235,
+                  "mean_w4": 0.08692249600697233,
+                  "mean_cold_win": 0.10899147925165235,
+                  "mean_w4_win": 0.08692249600697233,
+                  "win_quarters": [
+                    "2025-Q2",
+                    "2025-Q4",
+                    "2026-Q1"
+                  ],
+                  "loss_quarters": []
+                },
+                "cold_only_pos": {
+                  "n": 5,
+                  "share_all": 0.4166666666666667,
+                  "n_win": 3,
+                  "n_loss": 2,
+                  "n_zero": 0,
+                  "win_rate_in_cat": 0.6,
+                  "share_of_wins": 0.375,
+                  "share_of_losses": 0.5,
+                  "mean_merged": -0.0006547434935015639,
+                  "med_merged": 0.010981062333003555,
+                  "mean_merged_win": 0.03788626781940985,
+                  "med_merged_win": 0.022367313719291015,
+                  "sum_win_ret": 0.11365880345822954,
+                  "share_sum_win_ret": 0.22440810568390784,
+                  "mean_cold": 0.10632846846811424,
+                  "mean_w4": -0.1031280880663511,
+                  "mean_cold_win": 0.12507884041621278,
+                  "mean_w4_win": -0.04782292581299241,
+                  "win_other_zero": 0,
+                  "win_other_neg": 3,
+                  "win_pos_over_absneg_med": 1.6437652384232941,
+                  "win_pos_over_absneg_mean": 3.6755901771930426,
+                  "win_quarters": [
+                    "2024-Q3",
+                    "2024-Q4",
+                    "2025-Q1"
+                  ],
+                  "loss_quarters": [
+                    "2026-Q2",
+                    "2026-Q3"
+                  ]
+                },
+                "w4_only_pos": {
+                  "n": 3,
+                  "share_all": 0.25,
+                  "n_win": 2,
+                  "n_loss": 1,
+                  "n_zero": 0,
+                  "win_rate_in_cat": 0.6666666666666666,
+                  "share_of_wins": 0.25,
+                  "share_of_losses": 0.25,
+                  "mean_merged": 0.011727918771347897,
+                  "med_merged": 0.036617256314430024,
+                  "mean_merged_win": 0.04931633580092987,
+                  "med_merged_win": 0.04931633580092987,
+                  "sum_win_ret": 0.09863267160185973,
+                  "share_sum_win_ret": 0.19474048924728224,
+                  "mean_cold": -0.06671001691541145,
+                  "mean_w4": 0.09043710999852335,
+                  "mean_cold_win": -0.027689776290511614,
+                  "mean_w4_win": 0.12645566499778504,
+                  "win_other_zero": 0,
+                  "win_other_neg": 2,
+                  "win_pos_over_absneg_med": 5.4527179235920435,
+                  "win_pos_over_absneg_mean": 5.4527179235920435,
+                  "win_quarters": [
+                    "2024-Q1",
+                    "2025-Q3"
+                  ],
+                  "loss_quarters": [
+                    "2024-Q2"
+                  ]
+                },
+                "neither_pos": {
+                  "n": 1,
+                  "share_all": 0.08333333333333333,
+                  "n_win": 0,
+                  "n_loss": 1,
+                  "n_zero": 0,
+                  "win_rate_in_cat": 0.0,
+                  "share_of_wins": 0.0,
+                  "share_of_losses": 0.25,
+                  "mean_merged": -0.017306384802131758,
+                  "med_merged": -0.017306384802131758,
+                  "mean_merged_win": null,
+                  "med_merged_win": null,
+                  "sum_win_ret": 0.0,
+                  "share_sum_win_ret": 0.0,
+                  "mean_cold": -0.0215420401722195,
+                  "mean_w4": -0.016238403856005057,
+                  "mean_cold_win": null,
+                  "mean_w4_win": null,
+                  "win_quarters": [],
+                  "loss_quarters": [
+                    "2026-Q4"
+                  ]
+                }
+              },
+              "grid3x3": {
+                "cold_pos_w4_pos": {
+                  "n": 3,
+                  "n_win": 3,
+                  "n_loss": 0,
+                  "n_zero": 0,
+                  "win_rate": 1.0,
+                  "mean_merged": 0.09806371222042494
+                },
+                "cold_pos_w4_zero": {
+                  "n": 0,
+                  "n_win": 0,
+                  "n_loss": 0,
+                  "n_zero": 0,
+                  "win_rate": null,
+                  "mean_merged": null
+                },
+                "cold_pos_w4_neg": {
+                  "n": 5,
+                  "n_win": 3,
+                  "n_loss": 2,
+                  "n_zero": 0,
+                  "win_rate": 0.6,
+                  "mean_merged": -0.0006547434935015639
+                },
+                "cold_zero_w4_pos": {
+                  "n": 0,
+                  "n_win": 0,
+                  "n_loss": 0,
+                  "n_zero": 0,
+                  "win_rate": null,
+                  "mean_merged": null
+                },
+                "cold_zero_w4_zero": {
+                  "n": 0,
+                  "n_win": 0,
+                  "n_loss": 0,
+                  "n_zero": 0,
+                  "win_rate": null,
+                  "mean_merged": null
+                },
+                "cold_zero_w4_neg": {
+                  "n": 0,
+                  "n_win": 0,
+                  "n_loss": 0,
+                  "n_zero": 0,
+                  "win_rate": null,
+                  "mean_merged": null
+                },
+                "cold_neg_w4_pos": {
+                  "n": 3,
+                  "n_win": 2,
+                  "n_loss": 1,
+                  "n_zero": 0,
+                  "win_rate": 0.6666666666666666,
+                  "mean_merged": 0.011727918771347897
+                },
+                "cold_neg_w4_zero": {
+                  "n": 0,
+                  "n_win": 0,
+                  "n_loss": 0,
+                  "n_zero": 0,
+                  "win_rate": null,
+                  "mean_merged": null
+                },
+                "cold_neg_w4_neg": {
+                  "n": 1,
+                  "n_win": 0,
+                  "n_loss": 1,
+                  "n_zero": 0,
+                  "win_rate": 0.0,
+                  "mean_merged": -0.017306384802131758
+                }
+              },
+              "single_pos_win": 5,
+              "single_pos_share_of_wins": 0.625,
+              "both_pos_share_of_wins": 0.375
+            }
+          },
+          "decomp_perseed_pooled": {
+            "n": 720,
+            "n_win": 544,
+            "n_loss": 176,
+            "n_zero": 0,
+            "win_share": 0.7555555555555555,
+            "sum_win_ret": 31.6874692152005,
+            "sum_loss_ret": -8.265986147225092,
+            "resid_mean": 5.1713541103769265e-05,
+            "resid_med": 0.00025272993335884175,
+            "resid_abs_med": 0.0009245208828504992,
+            "resid_abs_max": 0.008745149377191563,
+            "by_cat": {
+              "both_pos": {
+                "n": 240,
+                "share_all": 0.3333333333333333,
+                "n_win": 240,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate_in_cat": 1.0,
+                "share_of_wins": 0.4411764705882353,
+                "share_of_losses": 0.0,
+                "mean_merged": 0.09757274428787202,
+                "med_merged": 0.08729292158717339,
+                "mean_merged_win": 0.09757274428787202,
+                "med_merged_win": 0.08729292158717339,
+                "sum_win_ret": 23.417458629089285,
+                "share_sum_win_ret": 0.7390132190757573,
+                "mean_cold": 0.08496690242165376,
+                "mean_w4": 0.1073067094361141,
+                "mean_cold_win": 0.08496690242165376,
+                "mean_w4_win": 0.1073067094361141
+              },
+              "cold_only_pos": {
+                "n": 240,
+                "share_all": 0.3333333333333333,
+                "n_win": 154,
+                "n_loss": 86,
+                "n_zero": 0,
+                "win_rate_in_cat": 0.6416666666666667,
+                "share_of_wins": 0.28308823529411764,
+                "share_of_losses": 0.48863636363636365,
+                "mean_merged": -0.003998411244953545,
+                "med_merged": 0.009824166525419842,
+                "mean_merged_win": 0.02416600317365857,
+                "med_merged_win": 0.010990571754407541,
+                "sum_win_ret": 3.7215644887434194,
+                "share_sum_win_ret": 0.11744593623015442,
+                "mean_cold": 0.07139473200809832,
+                "mean_w4": -0.07676787783151862,
+                "mean_cold_win": 0.08268399608911636,
+                "mean_w4_win": -0.03354052952789912,
+                "win_other_zero": 30,
+                "win_other_neg": 124,
+                "win_pos_over_absneg_med": 1.6437652384232968,
+                "win_pos_over_absneg_mean": 3.1670816558556725
+              },
+              "w4_only_pos": {
+                "n": 186,
+                "share_all": 0.25833333333333336,
+                "n_win": 150,
+                "n_loss": 36,
+                "n_zero": 0,
+                "win_rate_in_cat": 0.8064516129032258,
+                "share_of_wins": 0.2757352941176471,
+                "share_of_losses": 0.20454545454545456,
+                "mean_merged": 0.014014680946638445,
+                "med_merged": 0.019396969274882103,
+                "mean_merged_win": 0.03032297398245196,
+                "med_merged_win": 0.03041957650101801,
+                "sum_win_ret": 4.548446097367794,
+                "share_sum_win_ret": 0.14354084469408815,
+                "mean_cold": -0.04239212355270944,
+                "mean_w4": 0.070730122935345,
+                "mean_cold_win": -0.02275445196542869,
+                "mean_w4_win": 0.08373879706708318,
+                "win_other_zero": 0,
+                "win_other_neg": 150,
+                "win_pos_over_absneg_med": 2.992822787423902,
+                "win_pos_over_absneg_mean": 3.7293183050642966
+              },
+              "neither_pos": {
+                "n": 54,
+                "share_all": 0.075,
+                "n_win": 0,
+                "n_loss": 54,
+                "n_zero": 0,
+                "win_rate_in_cat": 0.0,
+                "share_of_wins": 0.0,
+                "share_of_losses": 0.3068181818181818,
+                "mean_merged": -0.03042754663703297,
+                "med_merged": -0.03921141286694596,
+                "mean_merged_win": null,
+                "med_merged_win": null,
+                "sum_win_ret": 0.0,
+                "share_sum_win_ret": 0.0,
+                "mean_cold": -0.04516499732639288,
+                "mean_w4": -0.017029097056056146,
+                "mean_cold_win": null,
+                "mean_w4_win": null
+              }
+            },
+            "grid3x3": {
+              "cold_pos_w4_pos": {
+                "n": 240,
+                "n_win": 240,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": 1.0,
+                "mean_merged": 0.09757274428787202
+              },
+              "cold_pos_w4_zero": {
+                "n": 30,
+                "n_win": 30,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": 1.0,
+                "mean_merged": 0.010990571754407511
+              },
+              "cold_pos_w4_neg": {
+                "n": 210,
+                "n_win": 124,
+                "n_loss": 86,
+                "n_zero": 0,
+                "win_rate": 0.5904761904761905,
+                "mean_merged": -0.0061396945305765525
+              },
+              "cold_zero_w4_pos": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_zero_w4_zero": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_zero_w4_neg": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_neg_w4_pos": {
+                "n": 186,
+                "n_win": 150,
+                "n_loss": 36,
+                "n_zero": 0,
+                "win_rate": 0.8064516129032258,
+                "mean_merged": 0.014014680946638445
+              },
+              "cold_neg_w4_zero": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_neg_w4_neg": {
+                "n": 54,
+                "n_win": 0,
+                "n_loss": 54,
+                "n_zero": 0,
+                "win_rate": 0.0,
+                "mean_merged": -0.03042754663703297
+              }
+            },
+            "single_pos_win": 304,
+            "single_pos_share_of_wins": 0.5588235294117647,
+            "both_pos_share_of_wins": 0.4411764705882353
+          },
+          "perseed_agg": {
+            "both_share": {
+              "med": 0.4444444444444444,
+              "p10": 0.42105263157894735,
+              "p90": 0.4444444444444444
+            },
+            "single_share": {
+              "med": 0.5555555555555556,
+              "p10": 0.5555555555555556,
+              "p90": 0.5789473684210527
+            },
+            "cold_only_share": {
+              "med": 0.2777777777777778,
+              "p10": 0.2777777777777778,
+              "p90": 0.3157894736842105
+            },
+            "w4_only_share": {
+              "med": 0.2777777777777778,
+              "p10": 0.2631578947368421,
+              "p90": 0.2777777777777778
+            },
+            "neither_share": {
+              "med": 0.0,
+              "p10": 0.0,
+              "p90": 0.0
+            },
+            "win_share": {
+              "med": 0.75,
+              "p10": 0.75,
+              "p90": 0.7916666666666666
+            }
+          },
+          "quarters_detail": [
+            {
+              "quarter": "2021-Q1",
+              "merged": -0.04454803021739384,
+              "cold": 0.0035977312753152635,
+              "w4": -0.09281230466681334,
+              "eqw": 0.01798082614543528,
+              "cat": "cold_only_pos"
+            },
+            {
+              "quarter": "2021-Q2",
+              "merged": -0.03921141286694596,
+              "cold": -0.06406336304973159,
+              "w4": -0.014609160986175818,
+              "eqw": 0.07149305528389771,
+              "cat": "neither_pos"
+            },
+            {
+              "quarter": "2021-Q3",
+              "merged": 0.019396969274882103,
+              "cold": -0.019099608784121203,
+              "w4": 0.05716174439999966,
+              "eqw": 0.043248677618284326,
+              "cat": "w4_only_pos"
+            },
+            {
+              "quarter": "2021-Q4",
+              "merged": 0.23647273851054718,
+              "cold": 0.152549105796989,
+              "w4": 0.3205271798558651,
+              "eqw": 0.10697649528476383,
+              "cat": "both_pos"
+            },
+            {
+              "quarter": "2022-Q1",
+              "merged": 0.04085034676605437,
+              "cold": 0.016893980839070677,
+              "w4": 0.06247406065500005,
+              "eqw": -0.06995849389059927,
+              "cat": "both_pos"
+            },
+            {
+              "quarter": "2022-Q2",
+              "merged": 0.10016335995639225,
+              "cold": 0.10512848548402087,
+              "w4": 0.08210241624770465,
+              "eqw": 0.018512660562470806,
+              "cat": "both_pos"
+            },
+            {
+              "quarter": "2022-Q3",
+              "merged": 0.059427895492955685,
+              "cold": 0.008495141833548603,
+              "w4": 0.10648648579505937,
+              "eqw": -0.0782338910729019,
+              "cat": "both_pos"
+            },
+            {
+              "quarter": "2022-Q4",
+              "merged": 0.05380335584410356,
+              "cold": 0.06969406766464381,
+              "w4": 0.03529234373046397,
+              "eqw": 0.0777970049996266,
+              "cat": "both_pos"
+            },
+            {
+              "quarter": "2023-Q1",
+              "merged": 0.010990571754407208,
+              "cold": 0.021013020125131288,
+              "w4": 0.0,
+              "eqw": 0.07308959475357324,
+              "cat": "cold_only_pos"
+            },
+            {
+              "quarter": "2023-Q2",
+              "merged": 0.03041957650101823,
+              "cold": -0.03084394366428056,
+              "w4": 0.0943459109398459,
+              "eqw": -0.025327112147816133,
+              "cat": "w4_only_pos"
+            },
+            {
+              "quarter": "2023-Q3",
+              "merged": 0.003165652534499852,
+              "cold": -0.008449154797718461,
+              "w4": 0.014275000000000038,
+              "eqw": -0.02106148777655692,
+              "cat": "w4_only_pos"
+            },
+            {
+              "quarter": "2023-Q4",
+              "merged": 0.0032507132569776775,
+              "cold": 0.014904762323768805,
+              "w4": -0.008610783000000288,
+              "eqw": 0.0024426721627548442,
+              "cat": "cold_only_pos"
+            },
+            {
+              "quarter": "2024-Q1",
+              "merged": 0.036617256314430024,
+              "cold": -0.037400225283333643,
+              "w4": 0.10945882999557033,
+              "eqw": -0.0723680600769564,
+              "cat": "w4_only_pos"
+            },
+            {
+              "quarter": "2024-Q2",
+              "merged": -0.06344891528781604,
+              "cold": -0.14475049816521113,
+              "w4": 0.018399999999999972,
+              "eqw": -0.13108034628864607,
+              "cat": "w4_only_pos"
+            },
+            {
+              "quarter": "2024-Q3",
+              "merged": 0.022367313719291015,
+              "cold": 0.11604261618703826,
+              "w4": -0.07059561394445035,
+              "eqw": 0.1784107618502886,
+              "cat": "cold_only_pos"
+            },
+            {
+              "quarter": "2024-Q4",
+              "merged": 0.010981062333003555,
+              "cold": 0.06942275380325613,
+              "w4": -0.04905599999999999,
+              "eqw": 0.06576154224294584,
+              "cat": "cold_only_pos"
+            },
+            {
+              "quarter": "2025-Q1",
+              "merged": 0.08031042740593497,
+              "cold": 0.18977115125834398,
+              "w4": -0.023817163494526894,
+              "eqw": 0.04014870500731327,
+              "cat": "cold_only_pos"
+            },
+            {
+              "quarter": "2025-Q2",
+              "merged": 0.10121386045997838,
+              "cold": 0.04928206890784126,
+              "w4": 0.1492028715328373,
+              "eqw": 0.07313796277919127,
+              "cat": "both_pos"
+            },
+            {
+              "quarter": "2025-Q3",
+              "merged": 0.06201541528742971,
+              "cold": -0.017979327297689585,
+              "w4": 0.14345249999999976,
+              "eqw": 0.12611050151401648,
+              "cat": "w4_only_pos"
+            },
+            {
+              "quarter": "2025-Q4",
+              "merged": 0.10568435461412329,
+              "cold": 0.21019823774793744,
+              "w4": 0.008050000000000113,
+              "eqw": 0.039785135559108786,
+              "cat": "both_pos"
+            },
+            {
+              "quarter": "2026-Q1",
+              "merged": 0.08729292158717317,
+              "cold": 0.06749413109917834,
+              "w4": 0.10351461648807958,
+              "eqw": 0.021643875346750274,
+              "cat": "both_pos"
+            },
+            {
+              "quarter": "2026-Q2",
+              "merged": -0.07823048634639496,
+              "cold": 0.05672924939249091,
+              "w4": -0.20386360291544514,
+              "eqw": -0.08411190446634498,
+              "cat": "cold_only_pos"
+            },
+            {
+              "quarter": "2026-Q3",
+              "merged": -0.038702034579342404,
+              "cold": 0.09967657169944188,
+              "w4": -0.1683080599773331,
+              "eqw": 0.02949104019612414,
+              "cat": "cold_only_pos"
+            },
+            {
+              "quarter": "2026-Q4",
+              "merged": -0.017306384802131758,
+              "cold": -0.0215420401722195,
+              "w4": -0.016238403856005057,
+              "eqw": -0.1171412527703033,
+              "cat": "neither_pos"
+            }
+          ]
+        },
+        "0.01": {
+          "cost": 0.01,
+          "merged": {
+            "med": 1.4744679736219604,
+            "p10": 1.3793403263515216,
+            "p90": 1.5557351301150433,
+            "mdd_seed_med": -0.2217516144616295,
+            "mdd_worst": -0.24905461368967374,
+            "segs": [
+              1.3351154010745907,
+              1.1049977674497695
+            ],
+            "yearly": [
+              1.1084393578142582,
+              1.2088727533263381,
+              1.0162976048689658,
+              0.9496419386897275,
+              1.324445132154508,
+              0.876518567448362
+            ],
+            "medcurve_terminal": 1.4744679736219604
+          },
+          "cold_det": {
+            "terminal": 1.7178785336878692,
+            "segs": [
+              1.106039165791201,
+              1.553180562515606
+            ],
+            "yearly": [
+              1.0176714237238582,
+              1.1388358634259959,
+              0.954337064176316,
+              0.9370262192818585,
+              1.4089829306120503,
+              1.1764256143868699
+            ]
+          },
+          "w4": {
+            "med": 1.1350033709366867,
+            "p10": 0.9975703005275405,
+            "p90": 1.2663734709657166,
+            "segs": [
+              1.552544027631804,
+              0.7322504701101671
+            ],
+            "yearly": [
+              1.1949609756303423,
+              1.252856154467131,
+              1.0788444106249728,
+              0.9377811561694755,
+              1.2240509144602716,
+              0.6347346204171926
+            ],
+            "medcurve_terminal": 1.1350033709366867,
+            "trades_med": 85.0
+          },
+          "quarter_merged": {
+            "n": 24,
+            "mean": 0.0183630457863875,
+            "std": 0.06701677701821993,
+            "min": -0.0981023807799768,
+            "max": 0.22015984313142667,
+            "win_share": 0.5833333333333334,
+            "neg_share": 0.4166666666666667,
+            "zero_share": 0.0,
+            "p5": -0.06940687713966472,
+            "p10": -0.06283537488185018,
+            "p25": -0.011460095964541978,
+            "p50": 0.014507282618704376,
+            "p75": 0.05185248811395743,
+            "p90": 0.08182397030638079,
+            "p95": 0.0974251585100725,
+            "worst4_mean": -0.07157729592267276,
+            "best4_mean": 0.11935362330336985
+          },
+          "quarter_cold": {
+            "n": 24,
+            "mean": 0.02588604106429511,
+            "std": 0.0814717419161192,
+            "min": -0.15587235751680517,
+            "max": 0.20181893274984408,
+            "win_share": 0.625,
+            "neg_share": 0.375,
+            "zero_share": 0.0,
+            "p5": -0.07549320459589544,
+            "p10": -0.041002905513000065,
+            "p25": -0.025358367027845663,
+            "p50": 0.0067855342826323994,
+            "p75": 0.06221352718504186,
+            "p90": 0.13058474007292878,
+            "p95": 0.17419116069437973,
+            "worst4_mean": -0.07965269900169769,
+            "best4_mean": 0.15650687307733296
+          },
+          "quarter_w4": {
+            "n": 24,
+            "mean": 0.011276100852137821,
+            "std": 0.11121259962642467,
+            "min": -0.23418155645814953,
+            "max": 0.29693956690769974,
+            "win_share": 0.5833333333333334,
+            "neg_share": 0.375,
+            "zero_share": 0.041666666666666664,
+            "p5": -0.19391847093431575,
+            "p10": -0.1034893020025479,
+            "p25": -0.03651429349569382,
+            "p50": 0.01036747629732504,
+            "p75": 0.07979683788308084,
+            "p90": 0.11946583335437741,
+            "p95": 0.13812074956806442,
+            "worst4_mean": -0.16248363937963772,
+            "best4_mean": 0.16395711492654086
+          },
+          "decomp_medcurve": {
+            "n": 24,
+            "n_win": 14,
+            "n_loss": 10,
+            "n_zero": 0,
+            "win_share": 0.5833333333333334,
+            "sum_win_ret": 0.8150553391282132,
+            "sum_loss_ret": -0.37434224025491314,
+            "resid_mean": -0.00021802517182896441,
+            "resid_med": 0.0001923439967769225,
+            "resid_abs_med": 0.0012352910402584905,
+            "resid_abs_max": 0.006470836667850366,
+            "by_cat": {
+              "both_pos": {
+                "n": 7,
+                "share_all": 0.2916666666666667,
+                "n_win": 7,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate_in_cat": 1.0,
+                "share_of_wins": 0.5,
+                "share_of_losses": 0.0,
+                "mean_merged": 0.08692543575074065,
+                "med_merged": 0.07166786136962089,
+                "mean_merged_win": 0.08692543575074065,
+                "med_merged_win": 0.07166786136962089,
+                "sum_win_ret": 0.6084780502551845,
+                "share_sum_win_ret": 0.7465481434745467,
+                "mean_cold": 0.08282172766948677,
+                "mean_w4": 0.08835223866289928,
+                "mean_cold_win": 0.08282172766948677,
+                "mean_w4_win": 0.08835223866289928,
+                "win_quarters": [
+                  "2021-Q4",
+                  "2022-Q1",
+                  "2022-Q2",
+                  "2022-Q4",
+                  "2025-Q2",
+                  "2025-Q4",
+                  "2026-Q1"
+                ],
+                "loss_quarters": []
+              },
+              "cold_only_pos": {
+                "n": 8,
+                "share_all": 0.3333333333333333,
+                "n_win": 2,
+                "n_loss": 6,
+                "n_zero": 0,
+                "win_rate_in_cat": 0.25,
+                "share_of_wins": 0.14285714285714285,
+                "share_of_losses": 0.6,
+                "mean_merged": -0.019762121101332533,
+                "med_merged": -0.003910218157292977,
+                "mean_merged_win": 0.03326252763542781,
+                "med_merged_win": 0.03326252763542781,
+                "sum_win_ret": 0.06652505527085562,
+                "share_sum_win_ret": 0.08162029260738432,
+                "mean_cold": 0.0602565825396304,
+                "mean_w4": -0.09586200223797006,
+                "mean_cold_win": 0.09266249132703552,
+                "mean_w4_win": -0.0233424451926047,
+                "win_other_zero": 1,
+                "win_other_neg": 1,
+                "win_pos_over_absneg_med": 3.848857199900679,
+                "win_pos_over_absneg_mean": 3.848857199900679,
+                "win_quarters": [
+                  "2023-Q1",
+                  "2025-Q1"
+                ],
+                "loss_quarters": [
+                  "2021-Q1",
+                  "2023-Q4",
+                  "2024-Q3",
+                  "2024-Q4",
+                  "2026-Q2",
+                  "2026-Q3"
+                ]
+              },
+              "w4_only_pos": {
+                "n": 7,
+                "share_all": 0.2916666666666667,
+                "n_win": 5,
+                "n_loss": 2,
+                "n_zero": 0,
+                "win_rate_in_cat": 0.7142857142857143,
+                "share_of_wins": 0.35714285714285715,
+                "share_of_losses": 0.2,
+                "mean_merged": 0.009502296505991452,
+                "med_merged": 0.022200571055014162,
+                "mean_merged_win": 0.028010446720434602,
+                "med_merged_win": 0.02350513431165968,
+                "sum_win_ret": 0.140052233602173,
+                "share_sum_win_ret": 0.17183156391806906,
+                "mean_cold": -0.04809251975747321,
+                "mean_w4": 0.06716226935716373,
+                "mean_cold_win": -0.03258510421414005,
+                "mean_w4_win": 0.08843717710002919,
+                "win_other_zero": 0,
+                "win_other_neg": 5,
+                "win_pos_over_absneg_med": 2.3554043729613903,
+                "win_pos_over_absneg_mean": 3.4373602546096143,
+                "win_quarters": [
+                  "2021-Q3",
+                  "2022-Q3",
+                  "2023-Q2",
+                  "2024-Q1",
+                  "2025-Q3"
+                ],
+                "loss_quarters": [
+                  "2023-Q3",
+                  "2024-Q2"
+                ]
+              },
+              "neither_pos": {
+                "n": 2,
+                "share_all": 0.08333333333333333,
+                "n_win": 0,
+                "n_loss": 2,
+                "n_zero": 0,
+                "win_rate_in_cat": 0.0,
+                "share_of_wins": 0.0,
+                "share_of_losses": 0.2,
+                "mean_merged": -0.03809202905658221,
+                "med_merged": -0.03809202905658221,
+                "mean_merged_win": null,
+                "med_merged_win": null,
+                "sum_win_ret": 0.0,
+                "share_sum_win_ret": 0.0,
+                "mean_cold": -0.051946065079027715,
+                "mean_w4": -0.025539558892686387,
+                "mean_cold_win": null,
+                "mean_w4_win": null,
+                "win_quarters": [],
+                "loss_quarters": [
+                  "2021-Q2",
+                  "2026-Q4"
+                ]
+              }
+            },
+            "grid3x3": {
+              "cold_pos_w4_pos": {
+                "n": 7,
+                "n_win": 7,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": 1.0,
+                "mean_merged": 0.08692543575074065
+              },
+              "cold_pos_w4_zero": {
+                "n": 1,
+                "n_win": 1,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": 1.0,
+                "mean_merged": 0.003360078363989105
+              },
+              "cold_pos_w4_neg": {
+                "n": 7,
+                "n_win": 1,
+                "n_loss": 6,
+                "n_zero": 0,
+                "win_rate": 0.14285714285714285,
+                "mean_merged": -0.02306529245352134
+              },
+              "cold_zero_w4_pos": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_zero_w4_zero": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_zero_w4_neg": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_neg_w4_pos": {
+                "n": 7,
+                "n_win": 5,
+                "n_loss": 2,
+                "n_zero": 0,
+                "win_rate": 0.7142857142857143,
+                "mean_merged": 0.009502296505991452
+              },
+              "cold_neg_w4_zero": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_neg_w4_neg": {
+                "n": 2,
+                "n_win": 0,
+                "n_loss": 2,
+                "n_zero": 0,
+                "win_rate": 0.0,
+                "mean_merged": -0.03809202905658221
+              }
+            },
+            "single_pos_win": 7,
+            "single_pos_share_of_wins": 0.5,
+            "both_pos_share_of_wins": 0.5
+          },
+          "decomp_segments": null,
+          "decomp_perseed_pooled": {
+            "n": 720,
+            "n_win": 420,
+            "n_loss": 300,
+            "n_zero": 0,
+            "win_share": 0.5833333333333334,
+            "sum_win_ret": 24.17298803316129,
+            "sum_loss_ret": -11.017125136700495,
+            "resid_mean": -0.00020869625761041637,
+            "resid_med": 0.00022767202616197357,
+            "resid_abs_med": 0.001171620843784249,
+            "resid_abs_max": 0.011367280018593606,
+            "by_cat": {
+              "both_pos": {
+                "n": 207,
+                "share_all": 0.2875,
+                "n_win": 207,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate_in_cat": 1.0,
+                "share_of_wins": 0.4928571428571429,
+                "share_of_losses": 0.0,
+                "mean_merged": 0.08697414765031278,
+                "med_merged": 0.08617658842213483,
+                "mean_merged_win": 0.08697414765031278,
+                "med_merged_win": 0.08617658842213483,
+                "sum_win_ret": 18.003648563614746,
+                "share_sum_win_ret": 0.7447837453490134,
+                "mean_cold": 0.0827310349072934,
+                "mean_w4": 0.08852164018665641,
+                "mean_cold_win": 0.0827310349072934,
+                "mean_w4_win": 0.08852164018665641
+              },
+              "cold_only_pos": {
+                "n": 243,
+                "share_all": 0.3375,
+                "n_win": 63,
+                "n_loss": 180,
+                "n_zero": 0,
+                "win_rate_in_cat": 0.25925925925925924,
+                "share_of_wins": 0.15,
+                "share_of_losses": 0.6,
+                "mean_merged": -0.01889309377195514,
+                "med_merged": -0.0013360782130765747,
+                "mean_merged_win": 0.031234483515576523,
+                "med_merged_win": 0.04005793246227052,
+                "sum_win_ret": 1.967772461481321,
+                "share_sum_win_ret": 0.0814037742782095,
+                "mean_cold": 0.06061242137569458,
+                "mean_w4": -0.09462458632041208,
+                "mean_cold_win": 0.09249187403816853,
+                "mean_w4_win": -0.02719925530298595,
+                "win_other_zero": 30,
+                "win_other_neg": 33,
+                "win_pos_over_absneg_med": 4.692059517306565,
+                "win_pos_over_absneg_mean": 3.72312202521722
+              },
+              "w4_only_pos": {
+                "n": 210,
+                "share_all": 0.2916666666666667,
+                "n_win": 150,
+                "n_loss": 60,
+                "n_zero": 0,
+                "win_rate_in_cat": 0.7142857142857143,
+                "share_of_wins": 0.35714285714285715,
+                "share_of_losses": 0.2,
+                "mean_merged": 0.009502296505991643,
+                "med_merged": 0.022200571055014384,
+                "mean_merged_win": 0.028010446720434824,
+                "med_merged_win": 0.023505134311659903,
+                "sum_win_ret": 4.201567008065224,
+                "share_sum_win_ret": 0.17381248037277716,
+                "mean_cold": -0.04809251975747321,
+                "mean_w4": 0.06716226935716371,
+                "mean_cold_win": -0.03258510421414005,
+                "mean_w4_win": 0.08843717710002913,
+                "win_other_zero": 0,
+                "win_other_neg": 150,
+                "win_pos_over_absneg_med": 2.3554043729613903,
+                "win_pos_over_absneg_mean": 3.4373602546096134
+              },
+              "neither_pos": {
+                "n": 60,
+                "share_all": 0.08333333333333333,
+                "n_win": 0,
+                "n_loss": 60,
+                "n_zero": 0,
+                "win_rate_in_cat": 0.0,
+                "share_of_wins": 0.0,
+                "share_of_losses": 0.2,
+                "mean_merged": -0.03753743578045159,
+                "med_merged": -0.0458547403254983,
+                "mean_merged_win": null,
+                "med_merged_win": null,
+                "sum_win_ret": 0.0,
+                "share_sum_win_ret": 0.0,
+                "mean_cold": -0.0519460650790277,
+                "mean_w4": -0.024333046169900206,
+                "mean_cold_win": null,
+                "mean_w4_win": null
+              }
+            },
+            "grid3x3": {
+              "cold_pos_w4_pos": {
+                "n": 207,
+                "n_win": 207,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": 1.0,
+                "mean_merged": 0.08697414765031278
+              },
+              "cold_pos_w4_zero": {
+                "n": 30,
+                "n_win": 30,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": 1.0,
+                "mean_merged": 0.0033600783639888016
+              },
+              "cold_pos_w4_neg": {
+                "n": 213,
+                "n_win": 33,
+                "n_loss": 180,
+                "n_zero": 0,
+                "win_rate": 0.15492957746478872,
+                "mean_merged": -0.02202734336856696
+              },
+              "cold_zero_w4_pos": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_zero_w4_zero": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_zero_w4_neg": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_neg_w4_pos": {
+                "n": 210,
+                "n_win": 150,
+                "n_loss": 60,
+                "n_zero": 0,
+                "win_rate": 0.7142857142857143,
+                "mean_merged": 0.009502296505991643
+              },
+              "cold_neg_w4_zero": {
+                "n": 0,
+                "n_win": 0,
+                "n_loss": 0,
+                "n_zero": 0,
+                "win_rate": null,
+                "mean_merged": null
+              },
+              "cold_neg_w4_neg": {
+                "n": 60,
+                "n_win": 0,
+                "n_loss": 60,
+                "n_zero": 0,
+                "win_rate": 0.0,
+                "mean_merged": -0.03753743578045159
+              }
+            },
+            "single_pos_win": 213,
+            "single_pos_share_of_wins": 0.5071428571428571,
+            "both_pos_share_of_wins": 0.4928571428571429
+          },
+          "perseed_agg": {
+            "both_share": {
+              "med": 0.5,
+              "p10": 0.4928571428571429,
+              "p90": 0.5
+            },
+            "single_share": {
+              "med": 0.5,
+              "p10": 0.5,
+              "p90": 0.5071428571428572
+            },
+            "cold_only_share": {
+              "med": 0.14285714285714285,
+              "p10": 0.14285714285714285,
+              "p90": 0.1500000000000001
+            },
+            "w4_only_share": {
+              "med": 0.35714285714285715,
+              "p10": 0.35714285714285715,
+              "p90": 0.35714285714285715
+            },
+            "neither_share": {
+              "med": 0.0,
+              "p10": 0.0,
+              "p90": 0.0
+            },
+            "win_share": {
+              "med": 0.5833333333333334,
+              "p10": 0.5833333333333334,
+              "p90": 0.5833333333333334
+            }
+          },
+          "quarters_detail": null
+        }
+      }
+    }
+  }
+}
