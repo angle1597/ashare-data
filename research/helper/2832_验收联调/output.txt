@@ -1,0 +1,46 @@
+STATIC cols_match=True template_data_rows=0 prov_keys_match=True prov_funnel={} commitments_false=True static_ok=1
+NOTE template filenames carry _template suffix; landing must rename to ext_fields.csv / provenance.json (2824 supp-dir convention)
+--- A_empty_template_dir_as_is supp_dir=/home/hatch/workspace/goals/goal-4/hidden_files/helper-2157-1214/work/out/2827_补数落盘规范 exit=1 items_pass=0/6
+    INPUT merged=OK panel=OK bs=OK turn=OK supp_ext_fields=MISSING supp_rows=0 supp_dir=/home/hatch/workspace/goals/goal-4/hidden_files/helper-2157-1214/work/out/2827_补数落盘规范
+    PANEL_END panel=2026-12-08 bs=2026-12-08 turn=2026-12-08 anchor=2026-12-08
+    EXT dates=['2026-12-09', '2026-12-10', '2026-12-11', '2026-12-14'] rows_per_date={'2026-12-09': 3192, '2026-12-10': 3192, '2026-12-11': 3191, '2026-12-14': 3191} total_rows=12766
+    GAP gap_sina.csv rows=9575 cols=['date', 'symbol', 'open', 'high', 'low', 'close', 'volume_shares', 'prev_close'] has_isST=False has_amount=False has_turnover=False
+    GAP gap_20261214.csv rows=3191 cols=['date', 'symbol', 'open', 'high', 'low', 'close', 'volume_shares', 'prev_close'] has_isST=False has_amount=False has_turnover=False
+    ITEM1 isST FAIL evidence: ext_rows=12766 isST_valid=0 isST_with_source=0 isST1=0 changed_vs_anchor=0 changed_with_source=0 anchor_isST1=140
+    ITEM2 amount_turnover FAIL evidence: ext_rows=12766 amount_valid=0 amount_with_source=0 amount_missing=12766 turnover_valid=0 turnover_with_source=0 turnover_missing=12766
+    ITEM3 Cf FAIL evidence: ext_rows=12766 cf_valid=0 cf_with_source=0 anchor_C_over_close_bs_n=3192 anchor_share_|r-1|<0.001=1.0
+    ITEM4 valid FAIL evidence: ext_rows=12766 cf_chain_computable=0 no_prev_cf=0 bad_|R|>0.25=0 valid=0 (cf不齐则不可判, fail-closed)
+    ITEM5 close_bs_universe FAIL evidence: ext_rows=12766 close_bs_valid=0 close_bs_with_source=0 eligible_universe_per_date=不可构建(前置项未全过或close_bs不齐)
+    ITEM6 process FAIL evidence: provenance_json=MISSING path=/home/hatch/workspace/goals/goal-4/hidden_files/helper-2157-1214/work/out/2827_补数落盘规范/provenance.json detail=MISSING
+    OVERALL FAIL items_pass=0/6 fail_closed=1 acceptance=FAIL formal_pass=0 trials=0_new paper_only=1 no_network=1
+    VERDICT BLOCKED维持: 任一FAIL不解除, 已BLOCKED行永不转正式; 补数后按report.md约定放文件再跑本脚本一键判定
+--- B_empty_template_renamed supp_dir=/tmp/2832_empty_tpl_zl140u_w exit=1 items_pass=0/6
+    INPUT merged=OK panel=OK bs=OK turn=OK supp_ext_fields=OK supp_rows=0 supp_dir=/tmp/2832_empty_tpl_zl140u_w
+    PANEL_END panel=2026-12-08 bs=2026-12-08 turn=2026-12-08 anchor=2026-12-08
+    EXT dates=['2026-12-09', '2026-12-10', '2026-12-11', '2026-12-14'] rows_per_date={'2026-12-09': 3192, '2026-12-10': 3192, '2026-12-11': 3191, '2026-12-14': 3191} total_rows=12766
+    GAP gap_sina.csv rows=9575 cols=['date', 'symbol', 'open', 'high', 'low', 'close', 'volume_shares', 'prev_close'] has_isST=False has_amount=False has_turnover=False
+    GAP gap_20261214.csv rows=3191 cols=['date', 'symbol', 'open', 'high', 'low', 'close', 'volume_shares', 'prev_close'] has_isST=False has_amount=False has_turnover=False
+    ITEM1 isST FAIL evidence: ext_rows=12766 isST_valid=0 isST_with_source=0 isST1=0 changed_vs_anchor=0 changed_with_source=0 anchor_isST1=140
+    ITEM2 amount_turnover FAIL evidence: ext_rows=12766 amount_valid=0 amount_with_source=0 amount_missing=12766 turnover_valid=0 turnover_with_source=0 turnover_missing=12766
+    ITEM3 Cf FAIL evidence: ext_rows=12766 cf_valid=0 cf_with_source=0 anchor_C_over_close_bs_n=3192 anchor_share_|r-1|<0.001=1.0
+    ITEM4 valid FAIL evidence: ext_rows=12766 cf_chain_computable=0 no_prev_cf=0 bad_|R|>0.25=0 valid=0 (cf不齐则不可判, fail-closed)
+    ITEM5 close_bs_universe FAIL evidence: ext_rows=12766 close_bs_valid=0 close_bs_with_source=0 eligible_universe_per_date=不可构建(前置项未全过或close_bs不齐)
+    ITEM6 process FAIL evidence: provenance_json=OK path=/tmp/2832_empty_tpl_zl140u_w/provenance.json detail={'funnel_nonempty_dict': False, 'sources': False, 'fetched_at': False, 'http_403_429_record': False, 'no_new_data_no_commit': False, 'blocked_rows_not_formal': False}
+    OVERALL FAIL items_pass=0/6 fail_closed=1 acceptance=FAIL formal_pass=0 trials=0_new paper_only=1 no_network=1
+    VERDICT BLOCKED维持: 任一FAIL不解除, 已BLOCKED行永不转正式; 补数后按report.md约定放文件再跑本脚本一键判定
+--- C_synthetic_full_coverage supp_dir=/tmp/2832_synthetic_s1subi2z exit=0 items_pass=6/6
+    INPUT merged=OK panel=OK bs=OK turn=OK supp_ext_fields=OK supp_rows=12766 supp_dir=/tmp/2832_synthetic_s1subi2z
+    PANEL_END panel=2026-12-08 bs=2026-12-08 turn=2026-12-08 anchor=2026-12-08
+    EXT dates=['2026-12-09', '2026-12-10', '2026-12-11', '2026-12-14'] rows_per_date={'2026-12-09': 3192, '2026-12-10': 3192, '2026-12-11': 3191, '2026-12-14': 3191} total_rows=12766
+    GAP gap_sina.csv rows=9575 cols=['date', 'symbol', 'open', 'high', 'low', 'close', 'volume_shares', 'prev_close'] has_isST=False has_amount=False has_turnover=False
+    GAP gap_20261214.csv rows=3191 cols=['date', 'symbol', 'open', 'high', 'low', 'close', 'volume_shares', 'prev_close'] has_isST=False has_amount=False has_turnover=False
+    ITEM1 isST PASS evidence: ext_rows=12766 isST_valid=12766 isST_with_source=12766 isST1=554 changed_vs_anchor=0 changed_with_source=0 anchor_isST1=140
+    ITEM2 amount_turnover PASS evidence: ext_rows=12766 amount_valid=12766 amount_with_source=12766 amount_missing=0 turnover_valid=12766 turnover_with_source=12766 turnover_missing=0
+    ITEM3 Cf PASS evidence: ext_rows=12766 cf_valid=12766 cf_with_source=12766 anchor_C_over_close_bs_n=3192 anchor_share_|r-1|<0.001=1.0
+    ITEM4 valid PASS evidence: ext_rows=12766 cf_chain_computable=12765 no_prev_cf=1 bad_|R|>0.25=0 valid=12766 (cf不齐则不可判, fail-closed)
+    ITEM5 close_bs_universe PASS evidence: ext_rows=12766 close_bs_valid=12766 close_bs_with_source=12766 eligible_universe_per_date={'2026-12-09': 2823, '2026-12-10': 2834, '2026-12-11': 2834, '2026-12-14': 2844}
+    ITEM6 process PASS evidence: provenance_json=OK path=/tmp/2832_synthetic_s1subi2z/provenance.json detail={'funnel_nonempty_dict': True, 'sources': True, 'fetched_at': True, 'http_403_429_record': True, 'no_new_data_no_commit': True, 'blocked_rows_not_formal': True}
+    OVERALL PASS items_pass=6/6 fail_closed=0 acceptance=PASS formal_pass=0 trials=0_new paper_only=1 no_network=1
+CLEANUP temp_dirs_deleted=1 no_fixture_in_delivery_dir=1
+FUNNEL {"static_template_cols_keys_match": 1, "A_items_pass": 0, "B_items_pass": 0, "synthetic_ext_rows": 12766, "synthetic_dates": ["2026-12-09", "2026-12-10", "2026-12-11", "2026-12-14"], "C_items_pass": 6}
+OVERALL integration=PASS A_empty_as_is=0/6(exit1) B_empty_renamed=0/6(exit1) C_synthetic=6/6(exit0) expected=0/6,0/6,6/6 synthetic_not_real_supplement=1 blocked_maintained=1 formal_pass=0 fail_closed=0 trials=0_new paper_only=1 no_network=1
