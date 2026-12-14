@@ -1,0 +1,27 @@
+== 2708 snapshot observation-layer fields wired into watchlist judgement (local copy) ==
+snapshot=/home/hatch/workspace/2697_task/snapshot/snapshot_20261214.csv.gz
+panel=/home/hatch/workspace/data-3y/ashare_mainboard_daily_20231212_20261211.csv.gz panel_known_amount_turnover_end=2026-12-08
+label=OBSERVATION_ONLY_UNVERIFIED_NOT_A_SIGNAL formal_signal_issued=0 formal_pass=0
+funnel snapshot_rows=5222 mainboard_rows=3193 snapshot_dates=['2026-12-14']
+panel_median6_baseline_symbols=3193 window=2026-12-01..2026-12-08
+
+== day-level gates (mainboard active=3191) ==
+amount strict_viol=5 tol0.1pct_viol=0 tol_viol_rate_pct=0.000 (<=0.5 required) amount_day_usable=True
+turnover ratio_n=3191 within0.1pct=3153 (98.81%) flag_gt1pct=16 median_ratio=1.000000
+crosscheck_vs_2703: tol_viol 0, strict_viol 5, flag_gt1pct 16, within0.1pct 98.81% expected
+
+-- funnel watchlist_placeholder_20261214 (OBSERVATION_ONLY_UNVERIFIED_NOT_A_SIGNAL) --
+funnel watchlist_placeholder_20261214: watchlist=4 -> in_snapshot=4 -> active=4 -> amount_tol_ok=4 -> turnover_flagged_gt1pct=0 -> retained_observation_only=4
+  sh603378 *ST亚士 trade=3.340 volume=5271800 amount=17895883 vwap=3.394644 vwap/trade=1.016360 amount_strict_inside=True amount_tol_ok=True turnoverratio=1.23001 turn_ratio_vs_panel_median6=1.000008 turn_absdev_pct=0.0008 turnover_flag=False verdict=RETAINED_OBSERVATION_ONLY
+  sz001234 泰慕士 trade=20.500 volume=1913533 amount=39285965 vwap=20.530592 vwap/trade=1.001492 amount_strict_inside=True amount_tol_ok=True turnoverratio=2.09034 turn_ratio_vs_panel_median6=1.000001 turn_absdev_pct=0.0001 turnover_flag=False verdict=RETAINED_OBSERVATION_ONLY
+  sz002743 ST富煌 trade=3.890 volume=13769147 amount=52457072 vwap=3.809755 vwap/trade=0.979371 amount_strict_inside=True amount_tol_ok=True turnoverratio=3.16845 turn_ratio_vs_panel_median6=1.000007 turn_absdev_pct=0.0007 turnover_flag=False verdict=RETAINED_OBSERVATION_ONLY
+  sz002816 *ST和科 trade=15.260 volume=1478400 amount=22389431 vwap=15.144366 vwap/trade=0.992422 amount_strict_inside=True amount_tol_ok=True turnoverratio=1.47840 turn_ratio_vs_panel_median6=1.0 turn_absdev_pct=0.0000 turnover_flag=False verdict=RETAINED_OBSERVATION_ONLY
+
+-- funnel watchlist_carryover_20261214 (OBSERVATION_ONLY_UNVERIFIED_NOT_A_SIGNAL) --
+funnel watchlist_carryover_20261214: watchlist=1 -> in_snapshot=1 -> active=1 -> amount_tol_ok=1 -> turnover_flagged_gt1pct=0 -> retained_observation_only=1
+  sz001234 泰慕士 trade=20.500 volume=1913533 amount=39285965 vwap=20.530592 vwap/trade=1.001492 amount_strict_inside=True amount_tol_ok=True turnoverratio=2.09034 turn_ratio_vs_panel_median6=1.000001 turn_absdev_pct=0.0001 turnover_flag=False verdict=RETAINED_OBSERVATION_ONLY
+
+== verdict ==
+observation_layer_wiring=OK_LOCAL_COPY_ONLY (amount bound check + turnover outlier flag)
+equivalence_unverified: no same-day baostock amount/turn overlap (panel stops 2026-12-08, snapshot 2026-12-14); single snapshot day; outlier causes unverified; NOT for formal rules / fail-closed unlock
+OBSERVATION_ONLY_UNVERIFIED_NOT_A_SIGNAL formal_signal_issued=0 formal_pass=0
