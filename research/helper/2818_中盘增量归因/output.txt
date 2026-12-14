@@ -1,0 +1,28 @@
+SRC 2772 /home/hatch/workspace/helper2771_2775/2772_合并剔中盘/results.json sha256=4579c9175fd2af0cf429922e02b6c7e4396bed6b73a6dbb57e3977ebc0ff958a
+SRC 2796 /home/hatch/workspace/helper2796_2800/2796_中盘随机对照1000/results.json sha256=b186721bfcb0c8f1e50f3bb4731fae9d0a0a5f201f516bf9d576877abab06a86
+SRC 2811 /home/hatch/workspace/helper2811_2815/2811_深主板多重校正/results.json sha256=9587cffc3b5c99f44863515e9f29b1a3f691ac457d3bea4303908c093758e0ad
+SRC 2741report /home/hatch/workspace/helper2746_2750/base/2741_中盘多重校正__report.md sha256=11c2b4d34043b5d8e5946b1c9b7c6c151c75d7f70396752deb7329ed77bbe9ab
+ASSERT all given numbers OK; 2741 selection-permutation p = 0.0751
+2811 keys: ['bonferroni', 'ev_stats', 'meta', 'obs', 'perm', 'welch']
+
+== groups (cost 0.5%) ==
+merged247: cand=247 ntr_med=154.0 term_med=3.7996 ln=1.3349 ln_per_trade=0.00867 ev_mean=0.0084
+mid83: cand=83 ntr_med=61.0 term_med=2.5830 ln=0.9490 ln_per_trade=0.01556 ev_mean=0.0191
+rem164: cand=164 ntr_med=114.0 term_med=1.1328 ln=0.1247 ln_per_trade=0.00109 ev_mean=0.0029
+rand1000: cand=None ntr_med=61 term_med=0.9791 ln=-0.0211 ln_per_trade=-0.00035 ev_mean=None
+
+== increment decomposition (log terminal diff / ratio / ev_mean diff / ln-per-trade diff) ==
+merged247 - rem164: log_diff=1.2102 ratio=3.3542 ev_mean_diff=0.0055 ln_per_trade_diff=0.00757
+mid83 - rand1000: log_diff=0.9701 ratio=2.6381 ev_mean_diff=None ln_per_trade_diff=0.01590
+mid83 - rem164: log_diff=0.8243 ratio=2.2802 ev_mean_diff=0.0162 ln_per_trade_diff=0.01446
+merged247 - mid83: log_diff=0.3859 ratio=1.4710 ev_mean_diff=-0.0107 ln_per_trade_diff=-0.00689
+
+rem ln / merged ln = 0.1247/1.3349 = 0.0934  (剔中盘后保留对数份额, 诊断量)
+merged-rem log share of merged ln = 0.9066
+event sum approx: mid83 1.5853 + rem164 0.4756 = 2.0609; weighted mean 0.0083 vs merged ev_mean 0.0084
+mid share of event sum = 0.7692 from cand share 0.3360
+ev_mean ratio mid/rem = 6.59x
+ntr_med merged/mid/rem/rand = 154/61/114/61 (frequency channel)
+rand1000: q95=1.5394 q99=1.8416 max=2.3587 p=0.000999 incr_vs_med=1.6039
+rand event-layer mean: 未核实 (2796只留路径终值分布, 无事件层)
+formal_pass=0  # 选层未校正: 2741 p=0.0751>0.05; 随机p未校正选层; 不报过线
