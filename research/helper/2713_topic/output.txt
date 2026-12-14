@@ -1,0 +1,29 @@
+== 2713 watchlist ST-name filter trial (local observation copy) ==
+snapshot=/home/hatch/workspace/2697_task/snapshot/snapshot_20261214.csv.gz panel=/home/hatch/workspace/data-3y/ashare_mainboard_daily_20231212_20261211.csv.gz
+label=OBSERVATION_ONLY_UNVERIFIED_NOT_A_SIGNAL formal_signal_issued=0 formal_pass=0 trials=1
+funnel snapshot_rows=5222 mainboard_rows=3193 snapshot_dates=['2026-12-14']
+union_syms_1207_1214=3193 panel_last_known_symbols=3282 baseline_ST_le20261208=140 panel_median6_baseline_symbols=3193
+
+== reconciliation: snapshot name-ST set vs 2696 announcement-reconstructed set ==
+name_ST_in_snapshot_mainboard=140 recon_ST_20261214=141 intersection=140
+name_only=[] recon_only=['sz002717']
+  recon_only sz002717 in_snapshot=False (2696: 12-14 no panel row, suspended/absent)
+unexplained_diff_after_absent=0/0
+
+funnel mainboard: rows=3193 -> name_ST_filtered_out=140 -> retained_after_name_ST=3053 -> active_retained=3052 (active_total=3191)
+
+-- funnel watchlist_placeholder_20261214 --
+funnel watchlist_placeholder: watchlist=4 -> in_snapshot=4 -> after_name_ST_filter=1 -> active=1 -> retained_observation_only=1 name_ST_dropped=['sh603378', 'sz002743', 'sz002816']
+  sh603378 name=*ST亚士 name_ST=True in_recon_ST=True verdict=DROP_NAME_ST
+  sz001234 name=泰慕士 name_ST=False in_recon_ST=False verdict=RETAINED_OBSERVATION_ONLY
+  sz002743 name=ST富煌 name_ST=True in_recon_ST=True verdict=DROP_NAME_ST
+  sz002816 name=*ST和科 name_ST=True in_recon_ST=True verdict=DROP_NAME_ST
+
+-- funnel watchlist_carryover_20261214 --
+funnel watchlist_carryover: watchlist=1 -> in_snapshot=1 -> after_name_ST_filter=1 -> active=1 -> retained_observation_only=1 name_ST_dropped=[]
+  sz001234 name=泰慕士 name_ST=False in_recon_ST=False verdict=RETAINED_OBSERVATION_ONLY
+
+== verdict ==
+name_ST_filter=OK_LOCAL_COPY_ONLY placeholder 4->1 (3 ST leaks dropped, matches 2708 leak count), carryover 1->1
+reconciliation: name set vs recon set diff fully explained by absent suspended name(s) above; name<->isST equivalence beyond this window UNVERIFIED (2696 items 2/3/7 open, fail-closed not lifted)
+OBSERVATION_ONLY_UNVERIFIED_NOT_A_SIGNAL formal_signal_issued=0 formal_pass=0
