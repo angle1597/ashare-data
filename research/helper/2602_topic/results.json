@@ -1,0 +1,2395 @@
+{
+  "task": "2602 W4 even-2026 no-cushion fill review (stress/diagnostic only, formal_pass=0): fill/skip decomposition + quarterly band-term sign + gross band log at 0% cost, 2597/2594 engine/definitions reused, code-last-digit parity",
+  "panel": {
+    "T": 1500,
+    "N": 3446,
+    "first": "2020-09-28",
+    "last": "2026-12-08",
+    "main": 3446,
+    "main_odd": 1761,
+    "main_even": 1685,
+    "nav_start": "2021-01-04",
+    "nav_end": "2026-11-30"
+  },
+  "definition": {
+    "fill_day": "taken trades per seed / W4 entry days in segment (median/mean over 30 seeds); skip_day=1-fill_day",
+    "fill_signal": "taken trades / W4 signals (stock-days); same-day multi-signal mechanically caps at 1 pick/day, secondary only",
+    "skips": "overlap=sequential holding not yet exited; pool_empty=arm pool empty/no finite open; no_exit=no executable exit; lot_zero=10000 lot rounds to 0; overlap2=second-pass sequential recheck",
+    "history_note": "prior items reported signals/entry-days/trades_med only, no fill-rate; numerator/denominators identical so history recomputable",
+    "band_log": "Shapley log two-ordering average, uniform cost on all arms; 0% = gross band term"
+  },
+  "criteria": "cost_driven iff even2026 band_log@0%>0 and @0.5%<=0; signal_quality_single_quarter iff gross<=0 and 2026 quarters pos>=3/4@0.5% and sum ex worst quarter>0; signal_quality_broad iff gross<=0 and pos<=2/4; else mixed. fill_collapse iff even2026 w4 fill_day_med < min(even2021-25 yearly fill_day_med)-0.10. differential_fill_gap iff band arms trades_med mean >=2 below noband arms.",
+  "trials": "11 cells (even yearly 6 + odd2026 1 + even2026 quarters 4) x4 arms x30 seeds segment runs; 4 uniform costs analytic; 1 delta root solve (70-step bisection, stress root-finding); thresholds fixed, no scan, split=code_last_digit_only",
+  "execution": "未核实",
+  "rolling_oos": "未核实（本项未做滚动样本外）",
+  "formal_pass": 0,
+  "cells": {
+    "even_yearly": {
+      "2021": {
+        "label": "year=2021",
+        "seg_start": "2021-01-04",
+        "seg_end": "2021-12-31",
+        "w4_days": 12,
+        "w4_signals": 13,
+        "arms": {
+          "limitup_pool": {
+            "med05": 0.8801454305284324,
+            "p10": 0.6653696952576137,
+            "p90": 1.08452174803853,
+            "trades_med": 11.0,
+            "trades_mean": 10.5,
+            "trades_min": 9.0,
+            "trades_max": 11.0,
+            "fill_day_med": 0.9166666666666666,
+            "fill_day_mean": 0.8749999999999999,
+            "skip_day_med": 0.08333333333333337,
+            "fill_signal_med": 0.8461538461538461,
+            "skips_med": {
+              "overlap": 1.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "skips_mean": {
+              "overlap": 1.1333333333333333,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.36666666666666664,
+              "overlap2": 0.0
+            },
+            "signals_on_taken_days_med": 12.0,
+            "signals_not_picked_same_day_med": 1.0,
+            "signals_on_skipped_days_med": 1.0,
+            "gross_r_mean": -0.006895612212413747,
+            "gross_r_med": -0.006960556844547439,
+            "gross_win": 0.4603174603174603,
+            "gross_seed_mean_r_med": -0.003498565622033896,
+            "pooled_trades": 315,
+            "hold_gt1_frac": 0.04126984126984127,
+            "unre_med": 0.0,
+            "mdd_medcurve": -0.19221879189793445,
+            "analytic_max_err": 0.0
+          },
+          "lu_band": {
+            "med05": 1.2170927198890342,
+            "p10": 1.0937119151963812,
+            "p90": 1.2973004952759115,
+            "trades_med": 10.0,
+            "trades_mean": 10.0,
+            "trades_min": 10.0,
+            "trades_max": 10.0,
+            "fill_day_med": 0.8333333333333334,
+            "fill_day_mean": 0.8333333333333331,
+            "skip_day_med": 0.16666666666666663,
+            "fill_signal_med": 0.7692307692307693,
+            "skips_med": {
+              "overlap": 1.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 1.0,
+              "overlap2": 0.0
+            },
+            "skips_mean": {
+              "overlap": 1.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 1.0,
+              "overlap2": 0.0
+            },
+            "signals_on_taken_days_med": 11.0,
+            "signals_not_picked_same_day_med": 1.0,
+            "signals_on_skipped_days_med": 2.0,
+            "gross_r_mean": 0.02228502568091684,
+            "gross_r_med": 0.02797833935018046,
+            "gross_win": 0.6133333333333333,
+            "gross_seed_mean_r_med": 0.025720985615792134,
+            "pooled_trades": 300,
+            "hold_gt1_frac": 0.0,
+            "unre_med": 0.0,
+            "mdd_medcurve": -0.1557098184289889,
+            "analytic_max_err": 0.0
+          },
+          "lu_other_noband": {
+            "med05": 0.8943103828251191,
+            "p10": 0.7628915935506827,
+            "p90": 1.059303608647113,
+            "trades_med": 11.0,
+            "trades_mean": 10.6,
+            "trades_min": 9.0,
+            "trades_max": 11.0,
+            "fill_day_med": 0.9166666666666666,
+            "fill_day_mean": 0.8833333333333333,
+            "skip_day_med": 0.08333333333333337,
+            "fill_signal_med": 0.8461538461538461,
+            "skips_med": {
+              "overlap": 1.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "skips_mean": {
+              "overlap": 1.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.4,
+              "overlap2": 0.0
+            },
+            "signals_on_taken_days_med": 12.0,
+            "signals_not_picked_same_day_med": 1.0,
+            "signals_on_skipped_days_med": 1.0,
+            "gross_r_mean": -0.0029248905188001633,
+            "gross_r_med": -0.0015698587127158659,
+            "gross_win": 0.44025157232704404,
+            "gross_seed_mean_r_med": -0.004596006775816192,
+            "pooled_trades": 318,
+            "hold_gt1_frac": 0.0,
+            "unre_med": 0.0,
+            "mdd_medcurve": -0.1441871788514426,
+            "analytic_max_err": 0.0
+          },
+          "w4": {
+            "med05": 1.2479421538439663,
+            "p10": 1.0943474286684587,
+            "p90": 1.2479421538439663,
+            "trades_med": 10.0,
+            "trades_mean": 10.0,
+            "trades_min": 10.0,
+            "trades_max": 10.0,
+            "fill_day_med": 0.8333333333333334,
+            "fill_day_mean": 0.8333333333333331,
+            "skip_day_med": 0.16666666666666663,
+            "fill_signal_med": 0.7692307692307693,
+            "skips_med": {
+              "overlap": 1.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 1.0,
+              "overlap2": 0.0
+            },
+            "skips_mean": {
+              "overlap": 1.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 1.0,
+              "overlap2": 0.0
+            },
+            "signals_on_taken_days_med": 11.0,
+            "signals_not_picked_same_day_med": 1.0,
+            "signals_on_skipped_days_med": 2.0,
+            "gross_r_mean": 0.022625927617788553,
+            "gross_r_med": 0.019189765458422103,
+            "gross_win": 0.57,
+            "gross_seed_mean_r_med": 0.026963446171014826,
+            "pooled_trades": 300,
+            "hold_gt1_frac": 0.0,
+            "unre_med": 0.0,
+            "mdd_medcurve": -0.1557098184289889,
+            "analytic_max_err": 0.0
+          }
+        },
+        "band_uniform": {
+          "0.0": {
+            "shap_log": 0.3216316099134472,
+            "bandA_log": 0.3199233337314817,
+            "bandB_log": 0.32333988609541275,
+            "med": {
+              "limitup_pool": 0.9251478211080872,
+              "lu_band": 1.273949077896726,
+              "lu_other_noband": 0.9430330197412669,
+              "w4": 1.3030216386098323
+            }
+          },
+          "0.0025": {
+            "shap_log": 0.3251434690433355,
+            "bandA_log": 0.32202617407858536,
+            "bandB_log": 0.3282607640080857,
+            "med": {
+              "limitup_pool": 0.9023917521080297,
+              "lu_band": 1.245229232984518,
+              "lu_other_noband": 0.9183782729371857,
+              "w4": 1.275215077724251
+            }
+          },
+          "0.005": {
+            "shap_log": 0.328665709519753,
+            "bandA_log": 0.3241331215580527,
+            "bandB_log": 0.3331982974814533,
+            "med": {
+              "limitup_pool": 0.8801454305284324,
+              "lu_band": 1.2170927198890342,
+              "lu_other_noband": 0.8943103828251191,
+              "w4": 1.2479421538439663
+            }
+          },
+          "0.01": {
+            "shap_log": 0.3357415670258589,
+            "bandA_log": 0.32835939934589353,
+            "bandB_log": 0.34312373470582425,
+            "med": {
+              "limitup_pool": 0.8371410326629528,
+              "lu_band": 1.1625276864121314,
+              "lu_other_noband": 0.8478850503323372,
+              "w4": 1.1949609756303423
+            }
+          }
+        }
+      },
+      "2022": {
+        "label": "year=2022",
+        "seg_start": "2022-01-04",
+        "seg_end": "2022-12-30",
+        "w4_days": 26,
+        "w4_signals": 32,
+        "arms": {
+          "limitup_pool": {
+            "med05": 0.7973578509968255,
+            "p10": 0.5419600657246771,
+            "p90": 1.0988505252998428,
+            "trades_med": 20.0,
+            "trades_mean": 20.133333333333333,
+            "trades_min": 18.0,
+            "trades_max": 21.0,
+            "fill_day_med": 0.7692307692307693,
+            "fill_day_mean": 0.7743589743589745,
+            "skip_day_med": 0.23076923076923073,
+            "fill_signal_med": 0.625,
+            "skips_med": {
+              "overlap": 6.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "skips_mean": {
+              "overlap": 5.633333333333334,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.23333333333333334,
+              "overlap2": 0.0
+            },
+            "signals_on_taken_days_med": 26.0,
+            "signals_not_picked_same_day_med": 6.0,
+            "signals_on_skipped_days_med": 6.0,
+            "gross_r_mean": -0.004173697579042506,
+            "gross_r_med": 0.0,
+            "gross_win": 0.49337748344370863,
+            "gross_seed_mean_r_med": -0.004372167061335061,
+            "pooled_trades": 604,
+            "hold_gt1_frac": 0.08112582781456953,
+            "unre_med": 0.0,
+            "mdd_medcurve": -0.24635332886657046,
+            "analytic_max_err": 0.0
+          },
+          "lu_band": {
+            "med05": 1.113365252318789,
+            "p10": 0.9097802285826735,
+            "p90": 1.394407095394242,
+            "trades_med": 19.0,
+            "trades_mean": 18.966666666666665,
+            "trades_min": 18.0,
+            "trades_max": 20.0,
+            "fill_day_med": 0.7307692307692307,
+            "fill_day_mean": 0.7294871794871796,
+            "skip_day_med": 0.2692307692307693,
+            "fill_signal_med": 0.59375,
+            "skips_med": {
+              "overlap": 5.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 2.0,
+              "overlap2": 0.0
+            },
+            "skips_mean": {
+              "overlap": 5.466666666666667,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 1.5666666666666667,
+              "overlap2": 0.0
+            },
+            "signals_on_taken_days_med": 25.0,
+            "signals_not_picked_same_day_med": 6.0,
+            "signals_on_skipped_days_med": 7.0,
+            "gross_r_mean": 0.016088029330425024,
+            "gross_r_med": 0.013157894736842035,
+            "gross_win": 0.6256590509666081,
+            "gross_seed_mean_r_med": 0.016188443948879336,
+            "pooled_trades": 569,
+            "hold_gt1_frac": 0.02460456942003515,
+            "unre_med": 0.0,
+            "mdd_medcurve": -0.26172001428241,
+            "analytic_max_err": 0.0
+          },
+          "lu_other_noband": {
+            "med05": 0.9990858286028277,
+            "p10": 0.7396919718103316,
+            "p90": 1.3116086743782827,
+            "trades_med": 20.0,
+            "trades_mean": 20.1,
+            "trades_min": 18.0,
+            "trades_max": 21.0,
+            "fill_day_med": 0.7692307692307693,
+            "fill_day_mean": 0.7730769230769231,
+            "skip_day_med": 0.23076923076923073,
+            "fill_signal_med": 0.625,
+            "skips_med": {
+              "overlap": 5.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 1.0,
+              "overlap2": 0.0
+            },
+            "skips_mean": {
+              "overlap": 5.133333333333334,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.7666666666666667,
+              "overlap2": 0.0
+            },
+            "signals_on_taken_days_med": 26.0,
+            "signals_not_picked_same_day_med": 6.0,
+            "signals_on_skipped_days_med": 6.0,
+            "gross_r_mean": 0.007802568082307258,
+            "gross_r_med": 0.0038363171355497716,
+            "gross_win": 0.5771144278606966,
+            "gross_seed_mean_r_med": 0.007483190547559352,
+            "pooled_trades": 603,
+            "hold_gt1_frac": 0.028192371475953566,
+            "unre_med": 0.0,
+            "mdd_medcurve": -0.12416779115346077,
+            "analytic_max_err": 0.0
+          },
+          "w4": {
+            "med05": 1.3695224135557074,
+            "p10": 1.2787813856583186,
+            "p90": 1.4819354515285497,
+            "trades_med": 19.0,
+            "trades_mean": 19.0,
+            "trades_min": 19.0,
+            "trades_max": 19.0,
+            "fill_day_med": 0.7307692307692307,
+            "fill_day_mean": 0.7307692307692305,
+            "skip_day_med": 0.2692307692307693,
+            "fill_signal_med": 0.59375,
+            "skips_med": {
+              "overlap": 5.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 2.0,
+              "overlap2": 0.0
+            },
+            "skips_mean": {
+              "overlap": 5.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 2.0,
+              "overlap2": 0.0
+            },
+            "signals_on_taken_days_med": 25.0,
+            "signals_not_picked_same_day_med": 6.0,
+            "signals_on_skipped_days_med": 7.0,
+            "gross_r_mean": 0.024666301430290635,
+            "gross_r_med": 0.013157894736842035,
+            "gross_win": 0.7070175438596491,
+            "gross_seed_mean_r_med": 0.024868755329051737,
+            "pooled_trades": 570,
+            "hold_gt1_frac": 0.0,
+            "unre_med": 0.0,
+            "mdd_medcurve": -0.09108753566322447,
+            "analytic_max_err": 0.0
+          }
+        },
+        "band_uniform": {
+          "0.0": {
+            "shap_log": 0.3183334657065595,
+            "bandA_log": 0.3270557232294986,
+            "bandB_log": 0.3096112081836204,
+            "med": {
+              "limitup_pool": 0.8802715210171681,
+              "lu_band": 1.220829872354165,
+              "lu_other_noband": 1.0979415094564993,
+              "w4": 1.4963791347690814
+            }
+          },
+          "0.0025": {
+            "shap_log": 0.32136802841030354,
+            "bandA_log": 0.33044208678854453,
+            "bandB_log": 0.3122939700320625,
+            "med": {
+              "limitup_pool": 0.8378392940868249,
+              "lu_band": 1.1659230801219063,
+              "lu_other_noband": 1.0476118999923982,
+              "w4": 1.4316207053796972
+            }
+          },
+          "0.005": {
+            "shap_log": 0.3246077782289687,
+            "bandA_log": 0.33383889113146964,
+            "bandB_log": 0.3153766653264677,
+            "med": {
+              "limitup_pool": 0.7973578509968255,
+              "lu_band": 1.113365252318789,
+              "lu_other_noband": 0.9990858286028277,
+              "w4": 1.3695224135557074
+            }
+          },
+          "0.01": {
+            "shap_log": 0.3329838741942104,
+            "bandA_log": 0.34066406937138083,
+            "bandB_log": 0.3253036790170399,
+            "med": {
+              "limitup_pool": 0.7219095691093059,
+              "lu_band": 1.0149188625219012,
+              "lu_other_noband": 0.9049479863345538,
+              "w4": 1.2528561544671315
+            }
+          }
+        }
+      },
+      "2023": {
+        "label": "year=2023",
+        "seg_start": "2023-01-03",
+        "seg_end": "2023-12-29",
+        "w4_days": 5,
+        "w4_signals": 5,
+        "arms": {
+          "limitup_pool": {
+            "med05": 0.876540962895252,
+            "p10": 0.6855753116045348,
+            "p90": 1.1123871015271591,
+            "trades_med": 5.0,
+            "trades_mean": 5.0,
+            "trades_min": 5.0,
+            "trades_max": 5.0,
+            "fill_day_med": 1.0,
+            "fill_day_mean": 1.0,
+            "skip_day_med": 0.0,
+            "fill_signal_med": 1.0,
+            "skips_med": {
+              "overlap": 0.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "skips_mean": {
+              "overlap": 0.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "signals_on_taken_days_med": 5.0,
+            "signals_not_picked_same_day_med": 0.0,
+            "signals_on_skipped_days_med": 0.0,
+            "gross_r_mean": -0.018075199322652436,
+            "gross_r_med": -0.017644464049404562,
+            "gross_win": 0.38,
+            "gross_seed_mean_r_med": -0.022344693063215505,
+            "pooled_trades": 150,
+            "hold_gt1_frac": 0.10666666666666667,
+            "unre_med": 0.0,
+            "mdd_medcurve": -0.13011625738696575,
+            "analytic_max_err": 0.0
+          },
+          "lu_band": {
+            "med05": 1.1004100078269763,
+            "p10": 1.091398460902097,
+            "p90": 1.1004100078269763,
+            "trades_med": 5.0,
+            "trades_mean": 5.0,
+            "trades_min": 5.0,
+            "trades_max": 5.0,
+            "fill_day_med": 1.0,
+            "fill_day_mean": 1.0,
+            "skip_day_med": 0.0,
+            "fill_signal_med": 1.0,
+            "skips_med": {
+              "overlap": 0.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "skips_mean": {
+              "overlap": 0.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "signals_on_taken_days_med": 5.0,
+            "signals_not_picked_same_day_med": 0.0,
+            "signals_on_skipped_days_med": 0.0,
+            "gross_r_mean": 0.029044203114589533,
+            "gross_r_med": 0.020105820105820182,
+            "gross_win": 0.74,
+            "gross_seed_mean_r_med": 0.029545620463606516,
+            "pooled_trades": 150,
+            "hold_gt1_frac": 0.0,
+            "unre_med": 0.0,
+            "mdd_medcurve": -0.015395311879221607,
+            "analytic_max_err": 0.0
+          },
+          "lu_other_noband": {
+            "med05": 1.0697733203207815,
+            "p10": 1.0496533115028313,
+            "p90": 1.1006349511817872,
+            "trades_med": 5.0,
+            "trades_mean": 5.0,
+            "trades_min": 5.0,
+            "trades_max": 5.0,
+            "fill_day_med": 1.0,
+            "fill_day_mean": 1.0,
+            "skip_day_med": 0.0,
+            "fill_signal_med": 1.0,
+            "skips_med": {
+              "overlap": 0.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "skips_mean": {
+              "overlap": 0.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "signals_on_taken_days_med": 5.0,
+            "signals_not_picked_same_day_med": 0.0,
+            "signals_on_skipped_days_med": 0.0,
+            "gross_r_mean": 0.025865080596457705,
+            "gross_r_med": 0.020256991685563164,
+            "gross_win": 0.8133333333333334,
+            "gross_seed_mean_r_med": 0.026237651813225415,
+            "pooled_trades": 150,
+            "hold_gt1_frac": 0.0,
+            "unre_med": 0.0,
+            "mdd_medcurve": -0.01860000000000006,
+            "analytic_max_err": 0.0
+          },
+          "w4": {
+            "med05": 1.1004100078269763,
+            "p10": 1.1004100078269763,
+            "p90": 1.1004100078269763,
+            "trades_med": 5.0,
+            "trades_mean": 5.0,
+            "trades_min": 5.0,
+            "trades_max": 5.0,
+            "fill_day_med": 1.0,
+            "fill_day_mean": 1.0,
+            "skip_day_med": 0.0,
+            "fill_signal_med": 1.0,
+            "skips_med": {
+              "overlap": 0.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "skips_mean": {
+              "overlap": 0.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "signals_on_taken_days_med": 5.0,
+            "signals_not_picked_same_day_med": 0.0,
+            "signals_on_skipped_days_med": 0.0,
+            "gross_r_mean": 0.02954562046360652,
+            "gross_r_med": 0.020105820105820182,
+            "gross_win": 0.8,
+            "gross_seed_mean_r_med": 0.029545620463606516,
+            "pooled_trades": 150,
+            "hold_gt1_frac": 0.0,
+            "unre_med": 0.0,
+            "mdd_medcurve": -0.015395311879221607,
+            "analytic_max_err": 0.0
+          }
+        },
+        "band_uniform": {
+          "0.0": {
+            "shap_log": 0.12575167849071325,
+            "bandA_log": 0.22416221315584578,
+            "bandB_log": 0.027341143825580717,
+            "med": {
+              "limitup_pool": 0.896937295264139,
+              "lu_band": 1.122314295728195,
+              "lu_other_noband": 1.0920446284354408,
+              "w4": 1.122314295728195
+            }
+          },
+          "0.0025": {
+            "shap_log": 0.126704793158104,
+            "bandA_log": 0.22580530098314883,
+            "bandB_log": 0.02760428533305921,
+            "med": {
+              "limitup_pool": 0.8866923602948484,
+              "lu_band": 1.1113195715605546,
+              "lu_other_noband": 1.0810619306152118,
+              "w4": 1.1113195715605546
+            }
+          },
+          "0.005": {
+            "shap_log": 0.12784537735879672,
+            "bandA_log": 0.22745468583621808,
+            "bandB_log": 0.028236068881375344,
+            "med": {
+              "limitup_pool": 0.876540962895252,
+              "lu_band": 1.1004100078269763,
+              "lu_other_noband": 1.0697733203207815,
+              "w4": 1.1004100078269763
+            }
+          },
+          "0.01": {
+            "shap_log": 0.12972848013430138,
+            "bandA_log": 0.23077249763495233,
+            "bandB_log": 0.028684462633650442,
+            "med": {
+              "limitup_pool": 0.8565162237273578,
+              "lu_band": 1.0788444106249728,
+              "lu_other_noband": 1.0483379606952488,
+              "w4": 1.0788444106249728
+            }
+          }
+        }
+      },
+      "2024": {
+        "label": "year=2024",
+        "seg_start": "2024-01-02",
+        "seg_end": "2024-12-31",
+        "w4_days": 14,
+        "w4_signals": 15,
+        "arms": {
+          "limitup_pool": {
+            "med05": 0.8238220291537772,
+            "p10": 0.6532717455046372,
+            "p90": 1.1947419715916079,
+            "trades_med": 13.0,
+            "trades_mean": 12.9,
+            "trades_min": 12.0,
+            "trades_max": 13.0,
+            "fill_day_med": 0.9285714285714286,
+            "fill_day_mean": 0.9214285714285712,
+            "skip_day_med": 0.0714285714285714,
+            "fill_signal_med": 0.8666666666666667,
+            "skips_med": {
+              "overlap": 1.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "skips_mean": {
+              "overlap": 1.1,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "signals_on_taken_days_med": 13.0,
+            "signals_not_picked_same_day_med": 0.0,
+            "signals_on_skipped_days_med": 2.0,
+            "gross_r_mean": -0.0018742786349430901,
+            "gross_r_med": -0.007616146230007725,
+            "gross_win": 0.45478036175710596,
+            "gross_seed_mean_r_med": -0.00824343546801795,
+            "pooled_trades": 387,
+            "hold_gt1_frac": 0.14987080103359174,
+            "unre_med": 0.0,
+            "mdd_medcurve": -0.2753047461353001,
+            "analytic_max_err": 0.0
+          },
+          "lu_band": {
+            "med05": 0.9802613679828469,
+            "p10": 0.8460093613532846,
+            "p90": 1.1664283258415757,
+            "trades_med": 13.0,
+            "trades_mean": 13.0,
+            "trades_min": 13.0,
+            "trades_max": 13.0,
+            "fill_day_med": 0.9285714285714286,
+            "fill_day_mean": 0.9285714285714283,
+            "skip_day_med": 0.0714285714285714,
+            "fill_signal_med": 0.8666666666666667,
+            "skips_med": {
+              "overlap": 1.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "skips_mean": {
+              "overlap": 1.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "signals_on_taken_days_med": 13.0,
+            "signals_not_picked_same_day_med": 0.0,
+            "signals_on_skipped_days_med": 2.0,
+            "gross_r_mean": 0.004995942794416014,
+            "gross_r_med": -0.01036269430051806,
+            "gross_win": 0.441025641025641,
+            "gross_seed_mean_r_med": 0.0038353153395789263,
+            "pooled_trades": 390,
+            "hold_gt1_frac": 0.10256410256410256,
+            "unre_med": 0.0,
+            "mdd_medcurve": -0.18220325003492532,
+            "analytic_max_err": 0.0
+          },
+          "lu_other_noband": {
+            "med05": 0.9880106655204968,
+            "p10": 0.7442048805169987,
+            "p90": 1.3827612273148033,
+            "trades_med": 13.0,
+            "trades_mean": 13.0,
+            "trades_min": 13.0,
+            "trades_max": 13.0,
+            "fill_day_med": 0.9285714285714286,
+            "fill_day_mean": 0.9285714285714283,
+            "skip_day_med": 0.0714285714285714,
+            "fill_signal_med": 0.8666666666666667,
+            "skips_med": {
+              "overlap": 1.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "skips_mean": {
+              "overlap": 1.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "signals_on_taken_days_med": 13.0,
+            "signals_not_picked_same_day_med": 0.0,
+            "signals_on_skipped_days_med": 2.0,
+            "gross_r_mean": 0.004926822500670273,
+            "gross_r_med": -0.0073800738007380184,
+            "gross_win": 0.441025641025641,
+            "gross_seed_mean_r_med": 0.006101489459002096,
+            "pooled_trades": 390,
+            "hold_gt1_frac": 0.12307692307692308,
+            "unre_med": 0.0,
+            "mdd_medcurve": -0.20766206683595734,
+            "analytic_max_err": 0.0
+          },
+          "w4": {
+            "med05": 0.9985946658990121,
+            "p10": 0.9985946658990121,
+            "p90": 0.9985946658990121,
+            "trades_med": 13.0,
+            "trades_mean": 13.0,
+            "trades_min": 13.0,
+            "trades_max": 13.0,
+            "fill_day_med": 0.9285714285714286,
+            "fill_day_mean": 0.9285714285714283,
+            "skip_day_med": 0.0714285714285714,
+            "fill_signal_med": 0.8666666666666667,
+            "skips_med": {
+              "overlap": 1.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "skips_mean": {
+              "overlap": 1.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "signals_on_taken_days_med": 13.0,
+            "signals_not_picked_same_day_med": 0.0,
+            "signals_on_skipped_days_med": 2.0,
+            "gross_r_mean": 0.005302333854383809,
+            "gross_r_med": -0.0039447731755425375,
+            "gross_win": 0.46153846153846156,
+            "gross_seed_mean_r_med": 0.005302333854383808,
+            "pooled_trades": 390,
+            "hold_gt1_frac": 0.07692307692307693,
+            "unre_med": 0.0,
+            "mdd_medcurve": -0.17033478410244052,
+            "analytic_max_err": 0.0
+          }
+        },
+        "band_uniform": {
+          "0.0": {
+            "shap_log": 0.0925329668697652,
+            "bandA_log": 0.17454533026280997,
+            "bandB_log": 0.010520603476720436,
+            "med": {
+              "limitup_pool": 0.8765349636581756,
+              "lu_band": 1.0436943150713316,
+              "lu_other_noband": 1.0519046520434685,
+              "w4": 1.0630297425025166
+            }
+          },
+          "0.0025": {
+            "shap_log": 0.09239670106255177,
+            "bandA_log": 0.17420565679463337,
+            "bandB_log": 0.010587745330470149,
+            "med": {
+              "limitup_pool": 0.8498015159520166,
+              "lu_band": 1.011519028272855,
+              "lu_other_noband": 1.0194959285610774,
+              "w4": 1.0303474369504702
+            }
+          },
+          "0.005": {
+            "shap_log": 0.09226008965329834,
+            "bandA_log": 0.17386471558438585,
+            "bandB_log": 0.010655463722210814,
+            "med": {
+              "limitup_pool": 0.8238220291537772,
+              "lu_band": 0.9802613679828469,
+              "lu_other_noband": 0.9880106655204968,
+              "w4": 0.9985946658990121
+            }
+          },
+          "0.01": {
+            "shap_log": 0.09198582899925392,
+            "bandA_log": 0.1731790036778522,
+            "bandB_log": 0.010792654320655654,
+            "med": {
+              "limitup_pool": 0.7740472926979354,
+              "lu_band": 0.9204033308569174,
+              "lu_other_noband": 0.9277144293889903,
+              "w4": 0.9377811561694758
+            }
+          }
+        }
+      },
+      "2025": {
+        "label": "year=2025",
+        "seg_start": "2025-01-02",
+        "seg_end": "2025-12-31",
+        "w4_days": 12,
+        "w4_signals": 13,
+        "arms": {
+          "limitup_pool": {
+            "med05": 0.9240086283741216,
+            "p10": 0.6589748362467073,
+            "p90": 1.1887332188017008,
+            "trades_med": 10.0,
+            "trades_mean": 9.9,
+            "trades_min": 9.0,
+            "trades_max": 10.0,
+            "fill_day_med": 0.8333333333333334,
+            "fill_day_mean": 0.8249999999999998,
+            "skip_day_med": 0.16666666666666663,
+            "fill_signal_med": 0.7692307692307693,
+            "skips_med": {
+              "overlap": 2.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "skips_mean": {
+              "overlap": 2.066666666666667,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.03333333333333333,
+              "overlap2": 0.0
+            },
+            "signals_on_taken_days_med": 11.0,
+            "signals_not_picked_same_day_med": 1.0,
+            "signals_on_skipped_days_med": 2.0,
+            "gross_r_mean": -0.002251316777610616,
+            "gross_r_med": -0.01176470588235301,
+            "gross_win": 0.4377104377104377,
+            "gross_seed_mean_r_med": -0.0016581159701900105,
+            "pooled_trades": 297,
+            "hold_gt1_frac": 0.08754208754208755,
+            "unre_med": 0.0,
+            "mdd_medcurve": -0.11191195946414201,
+            "analytic_max_err": 0.0
+          },
+          "lu_band": {
+            "med05": 1.2540377571739347,
+            "p10": 1.1215897853089727,
+            "p90": 1.4024339848338616,
+            "trades_med": 10.0,
+            "trades_mean": 10.0,
+            "trades_min": 10.0,
+            "trades_max": 10.0,
+            "fill_day_med": 0.8333333333333334,
+            "fill_day_mean": 0.8333333333333331,
+            "skip_day_med": 0.16666666666666663,
+            "fill_signal_med": 0.7692307692307693,
+            "skips_med": {
+              "overlap": 2.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "skips_mean": {
+              "overlap": 2.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "signals_on_taken_days_med": 11.0,
+            "signals_not_picked_same_day_med": 1.0,
+            "signals_on_skipped_days_med": 2.0,
+            "gross_r_mean": 0.03282248259959582,
+            "gross_r_med": 0.014044943820224809,
+            "gross_win": 0.6766666666666666,
+            "gross_seed_mean_r_med": 0.030748442747352122,
+            "pooled_trades": 300,
+            "hold_gt1_frac": 0.0,
+            "unre_med": 0.0,
+            "mdd_medcurve": -0.11321279721301913,
+            "analytic_max_err": 0.0
+          },
+          "lu_other_noband": {
+            "med05": 1.14051010130559,
+            "p10": 0.9774958215908467,
+            "p90": 1.311577676465223,
+            "trades_med": 10.0,
+            "trades_mean": 10.0,
+            "trades_min": 10.0,
+            "trades_max": 10.0,
+            "fill_day_med": 0.8333333333333334,
+            "fill_day_mean": 0.8333333333333331,
+            "skip_day_med": 0.16666666666666663,
+            "fill_signal_med": 0.7692307692307693,
+            "skips_med": {
+              "overlap": 2.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "skips_mean": {
+              "overlap": 2.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "signals_on_taken_days_med": 11.0,
+            "signals_not_picked_same_day_med": 1.0,
+            "signals_on_skipped_days_med": 2.0,
+            "gross_r_mean": 0.019966298657676844,
+            "gross_r_med": 0.014044943820224809,
+            "gross_win": 0.66,
+            "gross_seed_mean_r_med": 0.020390774069394692,
+            "pooled_trades": 300,
+            "hold_gt1_frac": 0.03333333333333333,
+            "unre_med": 0.0,
+            "mdd_medcurve": -0.13186971403441927,
+            "analytic_max_err": 0.0
+          },
+          "w4": {
+            "med05": 1.2581423445167588,
+            "p10": 1.2581423445167588,
+            "p90": 1.304535383349977,
+            "trades_med": 10.0,
+            "trades_mean": 10.0,
+            "trades_min": 10.0,
+            "trades_max": 10.0,
+            "fill_day_med": 0.8333333333333334,
+            "fill_day_mean": 0.8333333333333331,
+            "skip_day_med": 0.16666666666666663,
+            "fill_signal_med": 0.7692307692307693,
+            "skips_med": {
+              "overlap": 2.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "skips_mean": {
+              "overlap": 2.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "signals_on_taken_days_med": 11.0,
+            "signals_not_picked_same_day_med": 1.0,
+            "signals_on_skipped_days_med": 2.0,
+            "gross_r_mean": 0.032449185721792964,
+            "gross_r_med": 0.013474084813338227,
+            "gross_win": 0.8,
+            "gross_seed_mean_r_med": 0.03128011355684451,
+            "pooled_trades": 300,
+            "hold_gt1_frac": 0.0,
+            "unre_med": 0.0,
+            "mdd_medcurve": -0.1305384661310388,
+            "analytic_max_err": 0.0
+          }
+        },
+        "band_uniform": {
+          "0.0": {
+            "shap_log": 0.20116338532681333,
+            "bandA_log": 0.30370078424718217,
+            "bandB_log": 0.09862598640644449,
+            "med": {
+              "limitup_pool": 0.9687183145288121,
+              "lu_band": 1.312481181944202,
+              "lu_other_noband": 1.1930487451817142,
+              "w4": 1.3167123528609648
+            }
+          },
+          "0.0025": {
+            "shap_log": 0.20147177947372857,
+            "bandA_log": 0.3045496614375313,
+            "bandB_log": 0.09839389750992583,
+            "med": {
+              "limitup_pool": 0.9461258717140308,
+              "lu_band": 1.2829601170287266,
+              "lu_other_noband": 1.1665133297685606,
+              "w4": 1.2871276876196418
+            }
+          },
+          "0.005": {
+            "shap_log": 0.2017815520858972,
+            "bandA_log": 0.30540242046337424,
+            "bandB_log": 0.0981606837084202,
+            "med": {
+              "limitup_pool": 0.9240086283741216,
+              "lu_band": 1.2540377571739347,
+              "lu_other_noband": 1.14051010130559,
+              "w4": 1.2581423445167588
+            }
+          },
+          "0.01": {
+            "shap_log": 0.2024052707250681,
+            "bandA_log": 0.3071196929977894,
+            "bandB_log": 0.09769084845234677,
+            "med": {
+              "limitup_pool": 0.8811642725131634,
+              "lu_band": 1.1979460724042892,
+              "lu_other_noband": 1.0900623318920868,
+              "w4": 1.2019265506294863
+            }
+          }
+        }
+      },
+      "2026": {
+        "label": "year=2026",
+        "seg_start": "2026-01-05",
+        "seg_end": "2026-11-30",
+        "w4_days": 34,
+        "w4_signals": 45,
+        "arms": {
+          "limitup_pool": {
+            "med05": 0.7731790013505309,
+            "p10": 0.5657352413070738,
+            "p90": 1.0892856284894086,
+            "trades_med": 28.5,
+            "trades_mean": 28.233333333333334,
+            "trades_min": 26.0,
+            "trades_max": 29.0,
+            "fill_day_med": 0.838235294117647,
+            "fill_day_mean": 0.830392156862745,
+            "skip_day_med": 0.16176470588235303,
+            "fill_signal_med": 0.6333333333333333,
+            "skips_med": {
+              "overlap": 5.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "skips_mean": {
+              "overlap": 5.066666666666666,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.7,
+              "overlap2": 0.0
+            },
+            "signals_on_taken_days_med": 35.5,
+            "signals_not_picked_same_day_med": 7.0,
+            "signals_on_skipped_days_med": 9.5,
+            "gross_r_mean": -0.0016020613067668007,
+            "gross_r_med": -0.003780718336483968,
+            "gross_win": 0.4899645808736718,
+            "gross_seed_mean_r_med": -0.0017195404056584668,
+            "pooled_trades": 847,
+            "hold_gt1_frac": 0.031877213695395513,
+            "unre_med": 0.0,
+            "mdd_medcurve": -0.28941110039926543,
+            "analytic_max_err": 0.0
+          },
+          "lu_band": {
+            "med05": 0.6559143175798869,
+            "p10": 0.5561195410982197,
+            "p90": 0.830961100760187,
+            "trades_med": 28.0,
+            "trades_mean": 28.133333333333333,
+            "trades_min": 27.0,
+            "trades_max": 29.0,
+            "fill_day_med": 0.8235294117647058,
+            "fill_day_mean": 0.8274509803921569,
+            "skip_day_med": 0.17647058823529416,
+            "fill_signal_med": 0.6222222222222222,
+            "skips_med": {
+              "overlap": 5.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 1.0,
+              "overlap2": 0.0
+            },
+            "skips_mean": {
+              "overlap": 5.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.8666666666666667,
+              "overlap2": 0.0
+            },
+            "signals_on_taken_days_med": 35.0,
+            "signals_not_picked_same_day_med": 7.0,
+            "signals_on_skipped_days_med": 10.0,
+            "gross_r_mean": -0.010482537859610138,
+            "gross_r_med": -0.01842610364683306,
+            "gross_win": 0.39454976303317535,
+            "gross_seed_mean_r_med": -0.010449390510530537,
+            "pooled_trades": 844,
+            "hold_gt1_frac": 0.011848341232227487,
+            "unre_med": 0.0,
+            "mdd_medcurve": -0.4280697267912973,
+            "analytic_max_err": 0.0
+          },
+          "lu_other_noband": {
+            "med05": 0.7086840508390058,
+            "p10": 0.5508958299234903,
+            "p90": 0.9689651456913515,
+            "trades_med": 29.0,
+            "trades_mean": 28.7,
+            "trades_min": 28.0,
+            "trades_max": 29.0,
+            "fill_day_med": 0.8529411764705882,
+            "fill_day_mean": 0.8441176470588233,
+            "skip_day_med": 0.1470588235294118,
+            "fill_signal_med": 0.6444444444444445,
+            "skips_med": {
+              "overlap": 5.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "skips_mean": {
+              "overlap": 5.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.3,
+              "overlap2": 0.0
+            },
+            "signals_on_taken_days_med": 36.0,
+            "signals_not_picked_same_day_med": 7.0,
+            "signals_on_skipped_days_med": 9.0,
+            "gross_r_mean": -0.005984856672193455,
+            "gross_r_med": -0.003780718336483968,
+            "gross_win": 0.4924506387921022,
+            "gross_seed_mean_r_med": -0.0065765757075501256,
+            "pooled_trades": 861,
+            "hold_gt1_frac": 0.009291521486643438,
+            "unre_med": 0.0,
+            "mdd_medcurve": -0.3182462201551861,
+            "analytic_max_err": 0.0
+          },
+          "w4": {
+            "med05": 0.736716780926485,
+            "p10": 0.6941152855013142,
+            "p90": 0.7885256195794507,
+            "trades_med": 28.0,
+            "trades_mean": 27.6,
+            "trades_min": 27.0,
+            "trades_max": 28.0,
+            "fill_day_med": 0.8235294117647058,
+            "fill_day_mean": 0.8117647058823529,
+            "skip_day_med": 0.17647058823529416,
+            "fill_signal_med": 0.6222222222222222,
+            "skips_med": {
+              "overlap": 5.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 1.0,
+              "overlap2": 0.0
+            },
+            "skips_mean": {
+              "overlap": 5.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 1.4,
+              "overlap2": 0.0
+            },
+            "signals_on_taken_days_med": 35.0,
+            "signals_not_picked_same_day_med": 7.0,
+            "signals_on_skipped_days_med": 10.0,
+            "gross_r_mean": -0.006644815421746012,
+            "gross_r_med": -0.007259528130671544,
+            "gross_win": 0.4359903381642512,
+            "gross_seed_mean_r_med": -0.006741871542708377,
+            "pooled_trades": 828,
+            "hold_gt1_frac": 0.0,
+            "unre_med": 0.0,
+            "mdd_medcurve": -0.3652384408383209,
+            "analytic_max_err": 0.0
+          }
+        },
+        "band_uniform": {
+          "0.0": {
+            "shap_log": -0.06091537250815594,
+            "bandA_log": -0.15377006144259409,
+            "bandB_log": 0.03193931642628219,
+            "med": {
+              "limitup_pool": 0.8761249089847395,
+              "lu_band": 0.7512500928880088,
+              "lu_other_noband": 0.8098772593226438,
+              "w4": 0.8361617045791105
+            }
+          },
+          "0.0025": {
+            "shap_log": -0.06158469495206284,
+            "bandA_log": -0.1580886789869609,
+            "bandB_log": 0.034919289082835224,
+            "med": {
+              "limitup_pool": 0.8231017188097409,
+              "lu_band": 0.702742901851696,
+              "lu_other_noband": 0.7576528618873155,
+              "w4": 0.7845769097214382
+            }
+          },
+          "0.005": {
+            "shap_log": -0.06284334535094514,
+            "bandA_log": -0.16448042188880171,
+            "bandB_log": 0.03879373118691142,
+            "med": {
+              "limitup_pool": 0.7731790013505309,
+              "lu_band": 0.6559143175798869,
+              "lu_other_noband": 0.7086840508390058,
+              "w4": 0.736716780926485
+            }
+          },
+          "0.01": {
+            "shap_log": -0.06449008816202119,
+            "bandA_log": -0.17733722694857212,
+            "bandB_log": 0.04835705062452974,
+            "med": {
+              "limitup_pool": 0.6819447844125752,
+              "lu_band": 0.5711269226738631,
+              "lu_other_noband": 0.6197408091682483,
+              "w4": 0.6504460716062856
+            }
+          }
+        }
+      }
+    },
+    "odd_2026": {
+      "label": "year=2026",
+      "seg_start": "2026-01-05",
+      "seg_end": "2026-11-30",
+      "w4_days": 31,
+      "w4_signals": 40,
+      "arms": {
+        "limitup_pool": {
+          "med05": 0.7496946524471058,
+          "p10": 0.48391096166900566,
+          "p90": 1.15345923289303,
+          "trades_med": 26.0,
+          "trades_mean": 26.266666666666666,
+          "trades_min": 25.0,
+          "trades_max": 27.0,
+          "fill_day_med": 0.8387096774193549,
+          "fill_day_mean": 0.8473118279569893,
+          "skip_day_med": 0.16129032258064513,
+          "fill_signal_med": 0.65,
+          "skips_med": {
+            "overlap": 4.0,
+            "pool_empty": 0.0,
+            "no_exit": 0.0,
+            "lot_zero": 0.0,
+            "overlap2": 0.0
+          },
+          "skips_mean": {
+            "overlap": 4.3,
+            "pool_empty": 0.0,
+            "no_exit": 0.0,
+            "lot_zero": 0.43333333333333335,
+            "overlap2": 0.0
+          },
+          "signals_on_taken_days_med": 34.0,
+          "signals_not_picked_same_day_med": 8.0,
+          "signals_on_skipped_days_med": 6.0,
+          "gross_r_mean": -0.0034742585647718925,
+          "gross_r_med": -0.0026954177897574594,
+          "gross_win": 0.4860406091370558,
+          "gross_seed_mean_r_med": -0.002659960090113804,
+          "pooled_trades": 788,
+          "hold_gt1_frac": 0.04568527918781726,
+          "unre_med": 0.0,
+          "mdd_medcurve": -0.2620503105866,
+          "analytic_max_err": 0.0
+        },
+        "lu_band": {
+          "med05": 1.0660876226366747,
+          "p10": 0.8553192453879265,
+          "p90": 1.4254816612011125,
+          "trades_med": 27.0,
+          "trades_mean": 26.733333333333334,
+          "trades_min": 26.0,
+          "trades_max": 27.0,
+          "fill_day_med": 0.8709677419354839,
+          "fill_day_mean": 0.8623655913978496,
+          "skip_day_med": 0.12903225806451613,
+          "fill_signal_med": 0.675,
+          "skips_med": {
+            "overlap": 4.0,
+            "pool_empty": 0.0,
+            "no_exit": 0.0,
+            "lot_zero": 0.0,
+            "overlap2": 0.0
+          },
+          "skips_mean": {
+            "overlap": 4.0,
+            "pool_empty": 0.0,
+            "no_exit": 0.0,
+            "lot_zero": 0.26666666666666666,
+            "overlap2": 0.0
+          },
+          "signals_on_taken_days_med": 35.0,
+          "signals_not_picked_same_day_med": 8.0,
+          "signals_on_skipped_days_med": 5.0,
+          "gross_r_mean": 0.009253656814682432,
+          "gross_r_med": 0.0023148148148146586,
+          "gross_win": 0.5211970074812967,
+          "gross_seed_mean_r_med": 0.007578160697541402,
+          "pooled_trades": 802,
+          "hold_gt1_frac": 0.0199501246882793,
+          "unre_med": 0.0,
+          "mdd_medcurve": -0.2159140744723047,
+          "analytic_max_err": 0.0
+        },
+        "lu_other_noband": {
+          "med05": 0.7943797609227177,
+          "p10": 0.5209979199971776,
+          "p90": 1.2355077370509615,
+          "trades_med": 26.0,
+          "trades_mean": 26.3,
+          "trades_min": 25.0,
+          "trades_max": 27.0,
+          "fill_day_med": 0.8387096774193549,
+          "fill_day_mean": 0.8483870967741937,
+          "skip_day_med": 0.16129032258064513,
+          "fill_signal_med": 0.65,
+          "skips_med": {
+            "overlap": 4.0,
+            "pool_empty": 0.0,
+            "no_exit": 0.0,
+            "lot_zero": 1.0,
+            "overlap2": 0.0
+          },
+          "skips_mean": {
+            "overlap": 4.1,
+            "pool_empty": 0.0,
+            "no_exit": 0.0,
+            "lot_zero": 0.6,
+            "overlap2": 0.0
+          },
+          "signals_on_taken_days_med": 34.0,
+          "signals_not_picked_same_day_med": 8.0,
+          "signals_on_skipped_days_med": 6.0,
+          "gross_r_mean": -0.0022155621533301827,
+          "gross_r_med": -0.006430868167202619,
+          "gross_win": 0.43219264892268694,
+          "gross_seed_mean_r_med": -0.002070149340590725,
+          "pooled_trades": 789,
+          "hold_gt1_frac": 0.022813688212927757,
+          "unre_med": 0.0,
+          "mdd_medcurve": -0.28731311523946335,
+          "analytic_max_err": 0.0
+        },
+        "w4": {
+          "med05": 1.188588909633855,
+          "p10": 1.0291930022597309,
+          "p90": 1.2622417388157918,
+          "trades_med": 27.0,
+          "trades_mean": 27.0,
+          "trades_min": 27.0,
+          "trades_max": 27.0,
+          "fill_day_med": 0.8709677419354839,
+          "fill_day_mean": 0.8709677419354839,
+          "skip_day_med": 0.12903225806451613,
+          "fill_signal_med": 0.675,
+          "skips_med": {
+            "overlap": 4.0,
+            "pool_empty": 0.0,
+            "no_exit": 0.0,
+            "lot_zero": 0.0,
+            "overlap2": 0.0
+          },
+          "skips_mean": {
+            "overlap": 4.0,
+            "pool_empty": 0.0,
+            "no_exit": 0.0,
+            "lot_zero": 0.0,
+            "overlap2": 0.0
+          },
+          "signals_on_taken_days_med": 35.0,
+          "signals_not_picked_same_day_med": 8.0,
+          "signals_on_skipped_days_med": 5.0,
+          "gross_r_mean": 0.012208533791364433,
+          "gross_r_med": -0.0007220216606498298,
+          "gross_win": 0.4444444444444444,
+          "gross_seed_mean_r_med": 0.012998429862685321,
+          "pooled_trades": 810,
+          "hold_gt1_frac": 0.05308641975308642,
+          "unre_med": 0.0,
+          "mdd_medcurve": -0.248579430953482,
+          "analytic_max_err": 0.0
+        }
+      },
+      "band_uniform": {
+        "0.0": {
+          "shap_log": 0.37181620178491737,
+          "bandA_log": 0.3448536662722547,
+          "bandB_log": 0.39877873729757995,
+          "med": {
+            "limitup_pool": 0.8512083025687434,
+            "lu_band": 1.2017216774845085,
+            "lu_other_noband": 0.8986333296302097,
+            "w4": 1.3389671656770317
+          }
+        },
+        "0.0025": {
+          "shap_log": 0.3746652136799654,
+          "bandA_log": 0.34846163517418444,
+          "bandB_log": 0.40086879218574634,
+          "med": {
+            "limitup_pool": 0.7989009811322136,
+            "lu_band": 1.1319517619823145,
+            "lu_other_noband": 0.8449603569826359,
+            "w4": 1.2616283459221418
+          }
+        },
+        "0.005": {
+          "shap_log": 0.3775226312200852,
+          "bandA_log": 0.3520848053832503,
+          "bandB_log": 0.4029604570569201,
+          "med": {
+            "limitup_pool": 0.7496946524471058,
+            "lu_band": 1.0660876226366747,
+            "lu_other_noband": 0.7943797609227177,
+            "w4": 1.188588909633855
+          }
+        },
+        "0.01": {
+          "shap_log": 0.38278201793120115,
+          "bandA_log": 0.35893967299657964,
+          "bandB_log": 0.4066243628658227,
+          "med": {
+            "limitup_pool": 0.6601750722009911,
+            "lu_band": 0.9452455488104088,
+            "lu_other_noband": 0.7018184085065979,
+            "w4": 1.0539486998922922
+          }
+        }
+      }
+    },
+    "even_2026_quarters": {
+      "2026Q1": {
+        "label": "2026Q1",
+        "seg_start": "2026-01-05",
+        "seg_end": "2026-03-31",
+        "w4_days": 5,
+        "w4_signals": 5,
+        "arms": {
+          "limitup_pool": {
+            "med05": 1.0391093607573536,
+            "p10": 0.8584746688498612,
+            "p90": 1.2135450403083263,
+            "trades_med": 5.0,
+            "trades_mean": 5.0,
+            "trades_min": 5.0,
+            "trades_max": 5.0,
+            "fill_day_med": 1.0,
+            "fill_day_mean": 1.0,
+            "skip_day_med": 0.0,
+            "fill_signal_med": 1.0,
+            "skips_med": {
+              "overlap": 0.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "skips_mean": {
+              "overlap": 0.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "signals_on_taken_days_med": 5.0,
+            "signals_not_picked_same_day_med": 0.0,
+            "signals_on_skipped_days_med": 0.0,
+            "gross_r_mean": 0.017574793538057392,
+            "gross_r_med": 0.022098515519568096,
+            "gross_win": 0.56,
+            "gross_seed_mean_r_med": 0.019214225678790144,
+            "pooled_trades": 150,
+            "hold_gt1_frac": 0.02,
+            "unre_med": 0.0,
+            "mdd_medcurve": -0.06401981940960677,
+            "analytic_max_err": 0.0
+          },
+          "lu_band": {
+            "med05": 0.9846069151319817,
+            "p10": 0.8486333593351916,
+            "p90": 1.130912397298465,
+            "trades_med": 5.0,
+            "trades_mean": 5.0,
+            "trades_min": 5.0,
+            "trades_max": 5.0,
+            "fill_day_med": 1.0,
+            "fill_day_mean": 1.0,
+            "skip_day_med": 0.0,
+            "fill_signal_med": 1.0,
+            "skips_med": {
+              "overlap": 0.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "skips_mean": {
+              "overlap": 0.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "signals_on_taken_days_med": 5.0,
+            "signals_not_picked_same_day_med": 0.0,
+            "signals_on_skipped_days_med": 0.0,
+            "gross_r_mean": 0.0012006721737835642,
+            "gross_r_med": 0.01572847682119205,
+            "gross_win": 0.54,
+            "gross_seed_mean_r_med": 0.0023430239127848586,
+            "pooled_trades": 150,
+            "hold_gt1_frac": 0.06666666666666667,
+            "unre_med": 0.0,
+            "mdd_medcurve": -0.1032267641220257,
+            "analytic_max_err": 0.0
+          },
+          "lu_other_noband": {
+            "med05": 0.958681758686342,
+            "p10": 0.8760671030292816,
+            "p90": 1.107312763822077,
+            "trades_med": 5.0,
+            "trades_mean": 5.0,
+            "trades_min": 5.0,
+            "trades_max": 5.0,
+            "fill_day_med": 1.0,
+            "fill_day_mean": 1.0,
+            "skip_day_med": 0.0,
+            "fill_signal_med": 1.0,
+            "skips_med": {
+              "overlap": 0.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "skips_mean": {
+              "overlap": 0.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "signals_on_taken_days_med": 5.0,
+            "signals_not_picked_same_day_med": 0.0,
+            "signals_on_skipped_days_med": 0.0,
+            "gross_r_mean": 0.0028069208926018705,
+            "gross_r_med": 0.01572847682119205,
+            "gross_win": 0.7466666666666667,
+            "gross_seed_mean_r_med": -0.00025386363803707733,
+            "pooled_trades": 150,
+            "hold_gt1_frac": 0.0,
+            "unre_med": 0.0,
+            "mdd_medcurve": -0.14896040054591098,
+            "analytic_max_err": 0.0
+          },
+          "w4": {
+            "med05": 1.1035146164880798,
+            "p10": 1.1035146164880798,
+            "p90": 1.1035146164880798,
+            "trades_med": 5.0,
+            "trades_mean": 5.0,
+            "trades_min": 5.0,
+            "trades_max": 5.0,
+            "fill_day_med": 1.0,
+            "fill_day_mean": 1.0,
+            "skip_day_med": 0.0,
+            "fill_signal_med": 1.0,
+            "skips_med": {
+              "overlap": 0.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "skips_mean": {
+              "overlap": 0.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "signals_on_taken_days_med": 5.0,
+            "signals_not_picked_same_day_med": 0.0,
+            "signals_on_skipped_days_med": 0.0,
+            "gross_r_mean": 0.02800521486129597,
+            "gross_r_med": 0.021929824561403466,
+            "gross_win": 0.8,
+            "gross_seed_mean_r_med": 0.02800521486129597,
+            "pooled_trades": 150,
+            "hold_gt1_frac": 0.0,
+            "unre_med": 0.0,
+            "mdd_medcurve": -0.05579999999999985,
+            "analytic_max_err": 0.0
+          }
+        },
+        "band_uniform": {
+          "0.0": {
+            "shap_log": 0.042852324294041594,
+            "bandA_log": -0.053428223687154795,
+            "bandB_log": 0.139132872275238,
+            "med": {
+              "limitup_pool": 1.0635991199369195,
+              "lu_band": 1.0082642915306965,
+              "lu_other_noband": 0.9823589279714846,
+              "w4": 1.1290023221271785
+            }
+          },
+          "0.0025": {
+            "shap_log": 0.04313033710328844,
+            "bandA_log": -0.05365201503085468,
+            "bandB_log": 0.13991268923743155,
+            "med": {
+              "limitup_pool": 1.051297339027934,
+              "lu_band": 0.9963795172499743,
+              "lu_other_noband": 0.970462699790416,
+              "w4": 1.1162003557783047
+            }
+          },
+          "0.005": {
+            "shap_log": 0.0434097738304426,
+            "bandA_log": -0.05387675075199245,
+            "bandB_log": 0.14069629841287765,
+            "med": {
+              "limitup_pool": 1.0391093607573536,
+              "lu_band": 0.9846069151319817,
+              "lu_other_noband": 0.958681758686342,
+              "w4": 1.1035146164880798
+            }
+          },
+          "0.01": {
+            "shap_log": 0.043972963363892614,
+            "bandA_log": -0.05432907922090837,
+            "bandB_log": 0.1422750059486936,
+            "med": {
+              "limitup_pool": 1.0150716583050698,
+              "lu_band": 0.9613950522815039,
+              "lu_other_noband": 0.9354623884873265,
+              "w4": 1.0784886545723722
+            }
+          }
+        }
+      },
+      "2026Q2": {
+        "label": "2026Q2",
+        "seg_start": "2026-04-01",
+        "seg_end": "2026-06-30",
+        "w4_days": 9,
+        "w4_signals": 11,
+        "arms": {
+          "limitup_pool": {
+            "med05": 0.9146891709555798,
+            "p10": 0.7038825428324137,
+            "p90": 1.0868729070639667,
+            "trades_med": 8.0,
+            "trades_mean": 7.666666666666667,
+            "trades_min": 6.0,
+            "trades_max": 8.0,
+            "fill_day_med": 0.8888888888888888,
+            "fill_day_mean": 0.8518518518518519,
+            "skip_day_med": 0.11111111111111116,
+            "fill_signal_med": 0.7272727272727273,
+            "skips_med": {
+              "overlap": 1.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "skips_mean": {
+              "overlap": 1.0333333333333334,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.3,
+              "overlap2": 0.0
+            },
+            "signals_on_taken_days_med": 9.0,
+            "signals_not_picked_same_day_med": 1.0,
+            "signals_on_skipped_days_med": 2.0,
+            "gross_r_mean": -0.008766046431336895,
+            "gross_r_med": -0.007215874924834442,
+            "gross_win": 0.47391304347826085,
+            "gross_seed_mean_r_med": -0.009618293194365595,
+            "pooled_trades": 230,
+            "hold_gt1_frac": 0.034782608695652174,
+            "unre_med": 0.0,
+            "mdd_medcurve": -0.09448044994999283,
+            "analytic_max_err": 0.0
+          },
+          "lu_band": {
+            "med05": 0.7816286639228438,
+            "p10": 0.7293167481152365,
+            "p90": 0.8410355553814153,
+            "trades_med": 8.0,
+            "trades_mean": 8.0,
+            "trades_min": 8.0,
+            "trades_max": 8.0,
+            "fill_day_med": 0.8888888888888888,
+            "fill_day_mean": 0.888888888888889,
+            "skip_day_med": 0.11111111111111116,
+            "fill_signal_med": 0.7272727272727273,
+            "skips_med": {
+              "overlap": 1.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "skips_mean": {
+              "overlap": 1.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "signals_on_taken_days_med": 9.0,
+            "signals_not_picked_same_day_med": 1.0,
+            "signals_on_skipped_days_med": 2.0,
+            "gross_r_mean": -0.028439648619201955,
+            "gross_r_med": -0.046251993620414544,
+            "gross_win": 0.25,
+            "gross_seed_mean_r_med": -0.029231603203626666,
+            "pooled_trades": 240,
+            "hold_gt1_frac": 0.0,
+            "unre_med": 0.0,
+            "mdd_medcurve": -0.23427907459575104,
+            "analytic_max_err": 0.0
+          },
+          "lu_other_noband": {
+            "med05": 0.916514577943111,
+            "p10": 0.7416518032549831,
+            "p90": 1.0666350022314766,
+            "trades_med": 8.0,
+            "trades_mean": 7.7,
+            "trades_min": 7.0,
+            "trades_max": 8.0,
+            "fill_day_med": 0.8888888888888888,
+            "fill_day_mean": 0.8555555555555556,
+            "skip_day_med": 0.11111111111111116,
+            "fill_signal_med": 0.7272727272727273,
+            "skips_med": {
+              "overlap": 1.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "skips_mean": {
+              "overlap": 1.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.3,
+              "overlap2": 0.0
+            },
+            "signals_on_taken_days_med": 9.0,
+            "signals_not_picked_same_day_med": 1.0,
+            "signals_on_skipped_days_med": 2.0,
+            "gross_r_mean": -0.009904679557739134,
+            "gross_r_med": -0.011098779134295134,
+            "gross_win": 0.42424242424242425,
+            "gross_seed_mean_r_med": -0.006043384894564824,
+            "pooled_trades": 231,
+            "hold_gt1_frac": 0.0,
+            "unre_med": 0.0,
+            "mdd_medcurve": -0.09987517767062348,
+            "analytic_max_err": 0.0
+          },
+          "w4": {
+            "med05": 0.7837519393354103,
+            "p10": 0.7837519393354103,
+            "p90": 0.8010636443868786,
+            "trades_med": 8.0,
+            "trades_mean": 8.0,
+            "trades_min": 8.0,
+            "trades_max": 8.0,
+            "fill_day_med": 0.8888888888888888,
+            "fill_day_mean": 0.888888888888889,
+            "skip_day_med": 0.11111111111111116,
+            "fill_signal_med": 0.7272727272727273,
+            "skips_med": {
+              "overlap": 1.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "skips_mean": {
+              "overlap": 1.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "signals_on_taken_days_med": 9.0,
+            "signals_not_picked_same_day_med": 1.0,
+            "signals_on_skipped_days_med": 2.0,
+            "gross_r_mean": -0.028385557636476398,
+            "gross_r_med": -0.03525537686411562,
+            "gross_win": 0.25,
+            "gross_seed_mean_r_med": -0.029231603203626666,
+            "pooled_trades": 240,
+            "hold_gt1_frac": 0.0,
+            "unre_med": 0.0,
+            "mdd_medcurve": -0.2393873108986263,
+            "analytic_max_err": 0.0
+          }
+        },
+        "band_uniform": {
+          "0.0": {
+            "shap_log": -0.15353164279448084,
+            "bandA_log": -0.15141921275930992,
+            "bandB_log": -0.1556440728296518,
+            "med": {
+              "limitup_pool": 0.945253380659471,
+              "lu_band": 0.812433290210315,
+              "lu_other_noband": 0.9519147312366452,
+              "w4": 0.8147093223435706
+            }
+          },
+          "0.0025": {
+            "shap_log": -0.15518469443239025,
+            "bandA_log": -0.1543055493496691,
+            "bandB_log": -0.15606383951511135,
+            "med": {
+              "limitup_pool": 0.929861630358249,
+              "lu_band": 0.7969008293847745,
+              "lu_other_noband": 0.9340680454601014,
+              "w4": 0.7990994849732445
+            }
+          },
+          "0.005": {
+            "shap_log": -0.1568449685612275,
+            "bandA_log": -0.15720453024172543,
+            "bandB_log": -0.1564854068807296,
+            "med": {
+              "limitup_pool": 0.9146891709555798,
+              "lu_band": 0.7816286639228438,
+              "lu_other_noband": 0.916514577943111,
+              "w4": 0.7837519393354103
+            }
+          },
+          "0.01": {
+            "shap_log": -0.16018737568671,
+            "bandA_log": -0.1630407612025227,
+            "bandB_log": -0.15733399017089725,
+            "med": {
+              "limitup_pool": 0.8849914397660308,
+              "lu_band": 0.751850282101347,
+              "lu_other_noband": 0.8822708042058374,
+              "w4": 0.7538286239308789
+            }
+          }
+        }
+      },
+      "2026Q3": {
+        "label": "2026Q3",
+        "seg_start": "2026-07-01",
+        "seg_end": "2026-09-30",
+        "w4_days": 13,
+        "w4_signals": 16,
+        "arms": {
+          "limitup_pool": {
+            "med05": 0.8589779005371265,
+            "p10": 0.6188007861823716,
+            "p90": 1.0857827767894723,
+            "trades_med": 11.0,
+            "trades_mean": 10.766666666666667,
+            "trades_min": 9.0,
+            "trades_max": 11.0,
+            "fill_day_med": 0.8461538461538461,
+            "fill_day_mean": 0.8282051282051284,
+            "skip_day_med": 0.15384615384615385,
+            "fill_signal_med": 0.6875,
+            "skips_med": {
+              "overlap": 2.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "skips_mean": {
+              "overlap": 2.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.23333333333333334,
+              "overlap2": 0.0
+            },
+            "signals_on_taken_days_med": 14.0,
+            "signals_not_picked_same_day_med": 3.0,
+            "signals_on_skipped_days_med": 2.0,
+            "gross_r_mean": -0.010305128837895484,
+            "gross_r_med": -0.007383100902379036,
+            "gross_win": 0.44272445820433437,
+            "gross_seed_mean_r_med": -0.00795034233799656,
+            "pooled_trades": 323,
+            "hold_gt1_frac": 0.02476780185758514,
+            "unre_med": 0.0,
+            "mdd_medcurve": -0.1493793612972384,
+            "analytic_max_err": 0.0
+          },
+          "lu_band": {
+            "med05": 0.8983373567437021,
+            "p10": 0.7203729705565554,
+            "p90": 1.0892424568251877,
+            "trades_med": 11.0,
+            "trades_mean": 10.6,
+            "trades_min": 10.0,
+            "trades_max": 11.0,
+            "fill_day_med": 0.8461538461538461,
+            "fill_day_mean": 0.8153846153846156,
+            "skip_day_med": 0.15384615384615385,
+            "fill_signal_med": 0.6875,
+            "skips_med": {
+              "overlap": 2.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "skips_mean": {
+              "overlap": 2.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.4,
+              "overlap2": 0.0
+            },
+            "signals_on_taken_days_med": 14.0,
+            "signals_not_picked_same_day_med": 3.0,
+            "signals_on_skipped_days_med": 2.0,
+            "gross_r_mean": -0.0060796427754902,
+            "gross_r_med": -0.019710906701708275,
+            "gross_win": 0.44339622641509435,
+            "gross_seed_mean_r_med": -0.005050558860091285,
+            "pooled_trades": 318,
+            "hold_gt1_frac": 0.0,
+            "unre_med": 0.0,
+            "mdd_medcurve": -0.20743880181924657,
+            "analytic_max_err": 0.0
+          },
+          "lu_other_noband": {
+            "med05": 0.8543714878664999,
+            "p10": 0.6946058908316514,
+            "p90": 0.9680266576401322,
+            "trades_med": 11.0,
+            "trades_mean": 10.6,
+            "trades_min": 10.0,
+            "trades_max": 11.0,
+            "fill_day_med": 0.8461538461538461,
+            "fill_day_mean": 0.8153846153846156,
+            "skip_day_med": 0.15384615384615385,
+            "fill_signal_med": 0.6875,
+            "skips_med": {
+              "overlap": 2.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "skips_mean": {
+              "overlap": 2.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.4,
+              "overlap2": 0.0
+            },
+            "signals_on_taken_days_med": 14.0,
+            "signals_not_picked_same_day_med": 3.0,
+            "signals_on_skipped_days_med": 2.0,
+            "gross_r_mean": -0.012811339425846929,
+            "gross_r_med": -0.019710906701708275,
+            "gross_win": 0.3867924528301887,
+            "gross_seed_mean_r_med": -0.009329505498526663,
+            "pooled_trades": 318,
+            "hold_gt1_frac": 0.025157232704402517,
+            "unre_med": 0.0,
+            "mdd_medcurve": -0.2105634182005054,
+            "analytic_max_err": 0.0
+          },
+          "w4": {
+            "med05": 0.8230171873449947,
+            "p10": 0.7547159683569638,
+            "p90": 0.8851746041340226,
+            "trades_med": 10.0,
+            "trades_mean": 10.0,
+            "trades_min": 10.0,
+            "trades_max": 10.0,
+            "fill_day_med": 0.7692307692307693,
+            "fill_day_mean": 0.7692307692307695,
+            "skip_day_med": 0.23076923076923073,
+            "fill_signal_med": 0.625,
+            "skips_med": {
+              "overlap": 2.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 1.0,
+              "overlap2": 0.0
+            },
+            "skips_mean": {
+              "overlap": 2.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 1.0,
+              "overlap2": 0.0
+            },
+            "signals_on_taken_days_med": 13.0,
+            "signals_not_picked_same_day_med": 3.0,
+            "signals_on_skipped_days_med": 3.0,
+            "gross_r_mean": -0.015912421853594563,
+            "gross_r_med": -0.019710906701708275,
+            "gross_win": 0.3433333333333333,
+            "gross_seed_mean_r_med": -0.01548003617250689,
+            "pooled_trades": 300,
+            "hold_gt1_frac": 0.0,
+            "unre_med": 0.0,
+            "mdd_medcurve": -0.2638552375773767,
+            "analytic_max_err": 0.0
+          }
+        },
+        "band_uniform": {
+          "0.0": {
+            "shap_log": -0.00014099134356792067,
+            "bandA_log": 0.042965841934711264,
+            "bandB_log": -0.043247824621847106,
+            "med": {
+              "limitup_pool": 0.9027181141930334,
+              "lu_band": 0.9423494583901053,
+              "lu_other_noband": 0.8984126023049983,
+              "w4": 0.8603864133668068
+            }
+          },
+          "0.0025": {
+            "shap_log": 0.0017802490352728899,
+            "bandA_log": 0.04388317114869611,
+            "bandB_log": -0.04032267307815033,
+            "med": {
+              "limitup_pool": 0.8806011612171801,
+              "lu_band": 0.9201051740561699,
+              "lu_other_noband": 0.876141058691841,
+              "w4": 0.8415154981896126
+            }
+          },
+          "0.005": {
+            "shap_log": 0.003706733125981996,
+            "bandA_log": 0.04480247872652206,
+            "bandB_log": -0.037389012474558066,
+            "med": {
+              "limitup_pool": 0.8589779005371265,
+              "lu_band": 0.8983373567437021,
+              "lu_other_noband": 0.8543714878664999,
+              "w4": 0.8230171873449947
+            }
+          },
+          "0.01": {
+            "shap_log": 0.007575012481111143,
+            "bandA_log": 0.04664705332876366,
+            "bandB_log": -0.03149702836654138,
+            "med": {
+              "limitup_pool": 0.8171728673531129,
+              "lu_band": 0.8561946231184316,
+              "lu_other_noband": 0.8122985784001197,
+              "w4": 0.7871123154157619
+            }
+          }
+        }
+      },
+      "2026Q4": {
+        "label": "2026Q4",
+        "seg_start": "2026-10-08",
+        "seg_end": "2026-11-30",
+        "w4_days": 6,
+        "w4_signals": 12,
+        "arms": {
+          "limitup_pool": {
+            "med05": 1.0135609864276525,
+            "p10": 0.7982382868870379,
+            "p90": 1.2041998036238706,
+            "trades_med": 4.0,
+            "trades_mean": 3.966666666666667,
+            "trades_min": 3.0,
+            "trades_max": 4.0,
+            "fill_day_med": 0.6666666666666666,
+            "fill_day_mean": 0.6611111111111113,
+            "skip_day_med": 0.33333333333333337,
+            "fill_signal_med": 0.3333333333333333,
+            "skips_med": {
+              "overlap": 2.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "skips_mean": {
+              "overlap": 2.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.03333333333333333,
+              "overlap2": 0.0
+            },
+            "signals_on_taken_days_med": 7.0,
+            "signals_not_picked_same_day_med": 3.0,
+            "signals_on_skipped_days_med": 5.0,
+            "gross_r_mean": 0.00848615129281026,
+            "gross_r_med": 0.0027548209366392573,
+            "gross_win": 0.5042016806722689,
+            "gross_seed_mean_r_med": 0.002350322457725665,
+            "pooled_trades": 119,
+            "hold_gt1_frac": 0.01680672268907563,
+            "unre_med": 0.0,
+            "mdd_medcurve": -0.07180437206283397,
+            "analytic_max_err": 0.0
+          },
+          "lu_band": {
+            "med05": 0.9970996603755858,
+            "p10": 0.9526788705058535,
+            "p90": 1.0438252481301158,
+            "trades_med": 4.0,
+            "trades_mean": 3.7,
+            "trades_min": 3.0,
+            "trades_max": 4.0,
+            "fill_day_med": 0.6666666666666666,
+            "fill_day_mean": 0.6166666666666667,
+            "skip_day_med": 0.33333333333333337,
+            "fill_signal_med": 0.3333333333333333,
+            "skips_med": {
+              "overlap": 2.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "skips_mean": {
+              "overlap": 2.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.3,
+              "overlap2": 0.0
+            },
+            "signals_on_taken_days_med": 7.0,
+            "signals_not_picked_same_day_med": 3.0,
+            "signals_on_skipped_days_med": 5.0,
+            "gross_r_mean": 0.0018058019802262167,
+            "gross_r_med": 0.0,
+            "gross_win": 0.42342342342342343,
+            "gross_seed_mean_r_med": 0.0025671785028790473,
+            "pooled_trades": 111,
+            "hold_gt1_frac": 0.0,
+            "unre_med": 0.0,
+            "mdd_medcurve": -0.0756743728429583,
+            "analytic_max_err": 0.0
+          },
+          "lu_other_noband": {
+            "med05": 0.9316880043876865,
+            "p10": 0.8462428261153518,
+            "p90": 1.036770424073728,
+            "trades_med": 4.0,
+            "trades_mean": 3.933333333333333,
+            "trades_min": 3.0,
+            "trades_max": 4.0,
+            "fill_day_med": 0.6666666666666666,
+            "fill_day_mean": 0.6555555555555557,
+            "skip_day_med": 0.33333333333333337,
+            "fill_signal_med": 0.3333333333333333,
+            "skips_med": {
+              "overlap": 2.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "skips_mean": {
+              "overlap": 2.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.06666666666666667,
+              "overlap2": 0.0
+            },
+            "signals_on_taken_days_med": 7.0,
+            "signals_not_picked_same_day_med": 3.0,
+            "signals_on_skipped_days_med": 5.0,
+            "gross_r_mean": -0.014077992200303134,
+            "gross_r_med": -0.01842610364683306,
+            "gross_win": 0.3474576271186441,
+            "gross_seed_mean_r_med": -0.01923375959710659,
+            "pooled_trades": 118,
+            "hold_gt1_frac": 0.0,
+            "unre_med": 0.0,
+            "mdd_medcurve": -0.09886257042639857,
+            "analytic_max_err": 0.0
+          },
+          "w4": {
+            "med05": 0.9622947332722205,
+            "p10": 0.9526788705058535,
+            "p90": 1.0071638843186148,
+            "trades_med": 4.0,
+            "trades_mean": 3.8333333333333335,
+            "trades_min": 3.0,
+            "trades_max": 4.0,
+            "fill_day_med": 0.6666666666666666,
+            "fill_day_mean": 0.638888888888889,
+            "skip_day_med": 0.33333333333333337,
+            "fill_signal_med": 0.3333333333333333,
+            "skips_med": {
+              "overlap": 2.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.0,
+              "overlap2": 0.0
+            },
+            "skips_mean": {
+              "overlap": 2.0,
+              "pool_empty": 0.0,
+              "no_exit": 0.0,
+              "lot_zero": 0.16666666666666666,
+              "overlap2": 0.0
+            },
+            "signals_on_taken_days_med": 7.0,
+            "signals_not_picked_same_day_med": 3.0,
+            "signals_on_skipped_days_med": 5.0,
+            "gross_r_mean": -0.004076059470608986,
+            "gross_r_med": 0.0,
+            "gross_win": 0.40869565217391307,
+            "gross_seed_mean_r_med": -0.00789388445080294,
+            "pooled_trades": 115,
+            "hold_gt1_frac": 0.0,
+            "unre_med": 0.0,
+            "mdd_medcurve": -0.11627731017569487,
+            "analytic_max_err": 0.0
+          }
+        },
+        "band_uniform": {
+          "0.0": {
+            "shap_log": 0.006718485653479161,
+            "bandA_log": -0.019714147873090077,
+            "bandB_log": 0.0331511191800484,
+            "med": {
+              "limitup_pool": 1.0314819721383164,
+              "lu_band": 1.0113463148095998,
+              "lu_other_noband": 0.9475570435779601,
+              "w4": 0.979496102816
+            }
+          },
+          "0.0025": {
+            "shap_log": 0.0071940028777491265,
+            "bandA_log": -0.0183497412404702,
+            "bandB_log": 0.03273774699596845,
+            "med": {
+              "limitup_pool": 1.0224922357110513,
+              "lu_band": 1.0039008628660244,
+              "lu_other_noband": 0.9395975456834273,
+              "w4": 0.970866903859462
+            }
+          },
+          "0.005": {
+            "shap_log": 0.007974183473925523,
+            "bandA_log": -0.016374412936772595,
+            "bandB_log": 0.03232277988462364,
+            "med": {
+              "limitup_pool": 1.0135609864276525,
+              "lu_band": 0.9970996603755858,
+              "lu_other_noband": 0.9316880043876865,
+              "w4": 0.9622947332722205
+            }
+          },
+          "0.01": {
+            "shap_log": 0.009538328714452104,
+            "bandA_log": -0.01241136619631967,
+            "bandB_log": 0.03148802362522388,
+            "med": {
+              "limitup_pool": 0.9958729403476085,
+              "lu_band": 0.9835891833870479,
+              "lu_other_noband": 0.9160179593689719,
+              "w4": 0.9453204725590371
+            }
+          }
+        }
+      }
+    }
+  },
+  "repro2597_even2026": {
+    "delta_cushion_roundtrip": -0.0023828500528295894,
+    "breakeven_total_roundtrip": 0.0026171499471704107,
+    "breakeven_oneway_equiv": 0.0013085749735852054
+  },
+  "verdict2602": {
+    "verdict": "signal_quality_single_quarter",
+    "gross_band_log": -0.06091537250815594,
+    "net05_band_log": -0.06284334535094514,
+    "cost_drag_0_to_05": -0.0019279728427891996,
+    "quarter_logs05": [
+      0.0434097738304426,
+      -0.1568449685612275,
+      0.003706733125981996,
+      0.007974183473925523
+    ],
+    "quarter_logs0": [
+      0.042852324294041594,
+      -0.15353164279448084,
+      -0.00014099134356792067,
+      0.006718485653479161
+    ],
+    "pos_q": 3,
+    "pos_q_gross": 2,
+    "worst_quarter": "2026Q2",
+    "sum_q05": -0.1017542781308774,
+    "sum_ex_worst": 0.055090690430350114,
+    "worst_share_neg": 1.0,
+    "fill_day_med_2026": 0.8235294117647058,
+    "fill_hist2021_25": [
+      0.8333333333333334,
+      0.7307692307692307,
+      1.0,
+      0.9285714285714286,
+      0.8333333333333334
+    ],
+    "fill_collapse": false,
+    "differential_fill_gap": false,
+    "band_arms_trades_med_mean": 28.0,
+    "noband_arms_trades_med_mean": 28.75
+  },
+  "checks": "1388/1388"
+}
