@@ -1,0 +1,2951 @@
+{
+  "task": "2541 资金容量: 日成交额参与上限1/2/5% x 资金10/50/200万, det/W4/合并逐奇偶可成交比例与收益衰减",
+  "panel": {
+    "T": 1500,
+    "N": 3446,
+    "first": "2020-09-28",
+    "last": "2026-12-08",
+    "main": 3446,
+    "main_odd": 1761,
+    "main_even": 1685,
+    "nav_start": "2021-01-04",
+    "nav_end": "2026-11-30",
+    "ndays": 1431,
+    "amt_median_yuan": 91367980.0
+  },
+  "cost": 0.005,
+  "capitals": [
+    100000,
+    500000,
+    2000000
+  ],
+  "parts": [
+    0.01,
+    0.02,
+    0.05
+  ],
+  "definition": "买入目标元<=成交额*参与率; partial=部分成交余现金闲置, strict=整笔跳过不换票/不回补; day=成交日当日amt(事后量,容量上界), prev=前日amt(开盘已知); 卖出不约束; 独立袖资金=C, 合并每袖=C/2; 冷门无整手, W4整手f冻结1万元口径",
+  "vs_395": "本项全日成交额参与上限, 非首分钟量; W4真实约束在首分钟(395: >=50万<=2%首分钟参与终值塌0.85-1.56), 本项W4数字偏乐观上界",
+  "trials": "capital3 x part3 x mode2 x timing2 x sleeve3 x odd/even @0.5%; grid外搜索=0; split=code_last_digit_only",
+  "execution": "未核实(真实滑点/冲击/首分钟量/卖出约束未含; 当日amt事后量)",
+  "rolling_oos": "未核实（本项未做滚动样本外）",
+  "formal_pass": 0,
+  "universes": {
+    "odd": {
+      "univ_main": 1761,
+      "base": {
+        "det": 1.8854126090820995,
+        "w4_med": 2.128341097874543,
+        "merge_med": 2.1381126472698133,
+        "eqw": 1.356923004127725,
+        "det_nent": 512,
+        "det_ntr": 512,
+        "w4_trades_med": 97.0
+      },
+      "elig_stockdays": 1999421,
+      "cand_stockdays": 4368,
+      "w4_signals": 124,
+      "w4_signal_days": 106,
+      "grid": {
+        "partial_day_C10w_p1pct": {
+          "capital": 100000,
+          "part": 0.01,
+          "mode": "partial",
+          "timing": "day",
+          "det": {
+            "terminal": 1.8854126090820995,
+            "decay": 0.0,
+            "fill_ratio": 1.0,
+            "nent": 512,
+            "n_partial": 0,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.0004497812504185391,
+            "sell_part_p90": 0.00114856961965849
+          },
+          "w4": {
+            "terminal_med": 2.079006899849695,
+            "terminal_p10": 1.7456119757892643,
+            "terminal_p90": 2.4236741973722675,
+            "decay": -0.023179648259442742,
+            "fill_ratio_med": 0.9970765897686393,
+            "n_partial_med": 1.0,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.0007350771984928786,
+            "sell_part_p90_med": 0.002513007741084222
+          },
+          "merged": {
+            "terminal_med": 2.1381126472698133,
+            "terminal_p10": 1.9626608740704117,
+            "terminal_p90": 2.3153866818355318,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "det_half_terminal": 1.8854126090820995,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 2.128341097874543,
+            "w4_half_fill_med": 1.0
+          }
+        },
+        "partial_day_C10w_p2pct": {
+          "capital": 100000,
+          "part": 0.02,
+          "mode": "partial",
+          "timing": "day",
+          "det": {
+            "terminal": 1.8854126090820995,
+            "decay": 0.0,
+            "fill_ratio": 1.0,
+            "nent": 512,
+            "n_partial": 0,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.0004497812504185391,
+            "sell_part_p90": 0.00114856961965849
+          },
+          "w4": {
+            "terminal_med": 2.128341097874543,
+            "terminal_p10": 1.787034814210029,
+            "terminal_p90": 2.481187244976641,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "n_partial_med": 0.0,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.0007525203556447955,
+            "sell_part_p90_med": 0.0025726406463649045
+          },
+          "merged": {
+            "terminal_med": 2.1381126472698133,
+            "terminal_p10": 1.9626608740704117,
+            "terminal_p90": 2.3153866818355318,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "det_half_terminal": 1.8854126090820995,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 2.128341097874543,
+            "w4_half_fill_med": 1.0
+          }
+        },
+        "partial_day_C10w_p5pct": {
+          "capital": 100000,
+          "part": 0.05,
+          "mode": "partial",
+          "timing": "day",
+          "det": {
+            "terminal": 1.8854126090820995,
+            "decay": 0.0,
+            "fill_ratio": 1.0,
+            "nent": 512,
+            "n_partial": 0,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.0004497812504185391,
+            "sell_part_p90": 0.00114856961965849
+          },
+          "w4": {
+            "terminal_med": 2.128341097874543,
+            "terminal_p10": 1.787034814210029,
+            "terminal_p90": 2.481187244976641,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "n_partial_med": 0.0,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.0007525203556447955,
+            "sell_part_p90_med": 0.0025726406463649045
+          },
+          "merged": {
+            "terminal_med": 2.1381126472698133,
+            "terminal_p10": 1.9626608740704117,
+            "terminal_p90": 2.3153866818355318,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "det_half_terminal": 1.8854126090820995,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 2.128341097874543,
+            "w4_half_fill_med": 1.0
+          }
+        },
+        "partial_day_C50w_p1pct": {
+          "capital": 500000,
+          "part": 0.01,
+          "mode": "partial",
+          "timing": "day",
+          "det": {
+            "terminal": 1.8794022227853766,
+            "decay": -0.0031878360565590347,
+            "fill_ratio": 0.9970185690662894,
+            "nent": 512,
+            "n_partial": 7,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.002246290249466053,
+            "sell_part_p90": 0.005643610112209399
+          },
+          "w4": {
+            "terminal_med": 2.0283663146364055,
+            "terminal_p10": 1.7258238892852886,
+            "terminal_p90": 2.38207378333472,
+            "decay": -0.046973101885772306,
+            "fill_ratio_med": 0.9851510996995063,
+            "n_partial_med": 4.0,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.003570556964550024,
+            "sell_part_p90_med": 0.01183629888630024
+          },
+          "merged": {
+            "terminal_med": 2.09863991890865,
+            "terminal_p10": 1.923341397152667,
+            "terminal_p90": 2.272057637270034,
+            "decay": -0.01846148209803944,
+            "fill_ratio_med": 0.996397703214925,
+            "det_half_terminal": 1.8854126090820995,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 2.0512426281413885,
+            "w4_half_fill_med": 0.9941919562183219
+          }
+        },
+        "partial_day_C50w_p2pct": {
+          "capital": 500000,
+          "part": 0.02,
+          "mode": "partial",
+          "timing": "day",
+          "det": {
+            "terminal": 1.8854126090820995,
+            "decay": 0.0,
+            "fill_ratio": 1.0,
+            "nent": 512,
+            "n_partial": 0,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.002248906252092696,
+            "sell_part_p90": 0.00574284809829245
+          },
+          "w4": {
+            "terminal_med": 2.0512426281413885,
+            "terminal_p10": 1.7167307940218528,
+            "terminal_p90": 2.399871311828078,
+            "decay": -0.03622467743076918,
+            "fill_ratio_med": 0.9941919562183219,
+            "n_partial_med": 2.0,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.0036140155090422788,
+            "sell_part_p90_med": 0.012367648543837245
+          },
+          "merged": {
+            "terminal_med": 2.1067785334614118,
+            "terminal_p10": 1.9338980119855051,
+            "terminal_p90": 2.2814546110011342,
+            "decay": -0.014655034124798072,
+            "fill_ratio_med": 0.997682174041026,
+            "det_half_terminal": 1.8854126090820995,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 2.066992904850487,
+            "w4_half_fill_med": 0.9963442231581694
+          }
+        },
+        "partial_day_C50w_p5pct": {
+          "capital": 500000,
+          "part": 0.05,
+          "mode": "partial",
+          "timing": "day",
+          "det": {
+            "terminal": 1.8854126090820995,
+            "decay": 0.0,
+            "fill_ratio": 1.0,
+            "nent": 512,
+            "n_partial": 0,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.002248906252092696,
+            "sell_part_p90": 0.00574284809829245
+          },
+          "w4": {
+            "terminal_med": 2.079006899849695,
+            "terminal_p10": 1.7456119757892643,
+            "terminal_p90": 2.4236741973722675,
+            "decay": -0.023179648259442742,
+            "fill_ratio_med": 0.9970765897686393,
+            "n_partial_med": 1.0,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.0036753859924643925,
+            "sell_part_p90_med": 0.01256503870542111
+          },
+          "merged": {
+            "terminal_med": 2.1381126472698133,
+            "terminal_p10": 1.9626608740704117,
+            "terminal_p90": 2.3153866818355318,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "det_half_terminal": 1.8854126090820995,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 2.128341097874543,
+            "w4_half_fill_med": 1.0
+          }
+        },
+        "partial_day_C200w_p1pct": {
+          "capital": 2000000,
+          "part": 0.01,
+          "mode": "partial",
+          "timing": "day",
+          "det": {
+            "terminal": 1.7893202524822593,
+            "decay": -0.05096622147160779,
+            "fill_ratio": 0.8180410898538153,
+            "nent": 512,
+            "n_partial": 233,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.007218012027882635,
+            "sell_part_p90": 0.0157530661659047
+          },
+          "w4": {
+            "terminal_med": 2.109428059181739,
+            "terminal_p10": 1.8599063395442346,
+            "terminal_p90": 2.5146489421633182,
+            "decay": -0.008886281767378046,
+            "fill_ratio_med": 0.7702160501144559,
+            "n_partial_med": 49.0,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.011159064923377877,
+            "sell_part_p90_med": 0.0184528149986465
+          },
+          "merged": {
+            "terminal_med": 2.1707818343806213,
+            "terminal_p10": 2.0091947763569515,
+            "terminal_p90": 2.3680391312854825,
+            "decay": 0.015279450852378584,
+            "fill_ratio_med": 0.9378274628918025,
+            "det_half_terminal": 1.9038749916225581,
+            "det_half_fill": 0.9548724072957269,
+            "w4_half_terminal_med": 2.18765243597816,
+            "w4_half_fill_med": 0.9282998358242487
+          }
+        },
+        "partial_day_C200w_p2pct": {
+          "capital": 2000000,
+          "part": 0.02,
+          "mode": "partial",
+          "timing": "day",
+          "det": {
+            "terminal": 1.9038749916225581,
+            "decay": 0.009792223968124958,
+            "fill_ratio": 0.9548724072957269,
+            "nent": 512,
+            "n_partial": 68,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.008777274354302415,
+            "sell_part_p90": 0.020455073489371547
+          },
+          "w4": {
+            "terminal_med": 2.18765243597816,
+            "terminal_p10": 1.8688965071368009,
+            "terminal_p90": 2.6040090469617985,
+            "decay": 0.0278674025337613,
+            "fill_ratio_med": 0.9282998358242487,
+            "n_partial_med": 21.5,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.014789579319789824,
+            "sell_part_p90_med": 0.03352647241698223
+          },
+          "merged": {
+            "terminal_med": 2.0829992331070555,
+            "terminal_p10": 1.924921411245259,
+            "terminal_p90": 2.259152708895405,
+            "decay": -0.02577666533759715,
+            "fill_ratio_med": 0.9895232314995703,
+            "det_half_terminal": 1.8794022227853766,
+            "det_half_fill": 0.9970185690662894,
+            "w4_half_terminal_med": 2.0283663146364055,
+            "w4_half_fill_med": 0.9851510996995063
+          }
+        },
+        "partial_day_C200w_p5pct": {
+          "capital": 2000000,
+          "part": 0.05,
+          "mode": "partial",
+          "timing": "day",
+          "det": {
+            "terminal": 1.8845006002812867,
+            "decay": -0.00048371841602179444,
+            "fill_ratio": 0.999408723020177,
+            "nent": 512,
+            "n_partial": 2,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.008995625008370783,
+            "sell_part_p90": 0.02273515517783871
+          },
+          "w4": {
+            "terminal_med": 2.0429455473662967,
+            "terminal_p10": 1.7267777584906714,
+            "terminal_p90": 2.395975134967081,
+            "decay": -0.04012305668181004,
+            "fill_ratio_med": 0.9879967384232842,
+            "n_partial_med": 3.0,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.014334482274915013,
+            "sell_part_p90_med": 0.047562443034483676
+          },
+          "merged": {
+            "terminal_med": 2.097530540377091,
+            "terminal_p10": 1.9254089016416436,
+            "terminal_p90": 2.271439853336943,
+            "decay": -0.01898034088360223,
+            "fill_ratio_med": 0.9969851853253855,
+            "det_half_terminal": 1.8854126090820995,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 2.0489719123516736,
+            "w4_half_fill_med": 0.9952300924545724
+          }
+        },
+        "partial_prev_C10w_p1pct": {
+          "capital": 100000,
+          "part": 0.01,
+          "mode": "partial",
+          "timing": "prev",
+          "det": {
+            "terminal": 1.8854126090820995,
+            "decay": 0.0,
+            "fill_ratio": 1.0,
+            "nent": 512,
+            "n_partial": 0,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.0004497812504185391,
+            "sell_part_p90": 0.00114856961965849
+          },
+          "w4": {
+            "terminal_med": 2.128341097874543,
+            "terminal_p10": 1.787034814210029,
+            "terminal_p90": 2.481187244976641,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "n_partial_med": 0.0,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.0007525203556447955,
+            "sell_part_p90_med": 0.0025726406463649045
+          },
+          "merged": {
+            "terminal_med": 2.1381126472698133,
+            "terminal_p10": 1.9626608740704117,
+            "terminal_p90": 2.3153866818355318,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "det_half_terminal": 1.8854126090820995,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 2.128341097874543,
+            "w4_half_fill_med": 1.0
+          }
+        },
+        "partial_prev_C10w_p2pct": {
+          "capital": 100000,
+          "part": 0.02,
+          "mode": "partial",
+          "timing": "prev",
+          "det": {
+            "terminal": 1.8854126090820995,
+            "decay": 0.0,
+            "fill_ratio": 1.0,
+            "nent": 512,
+            "n_partial": 0,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.0004497812504185391,
+            "sell_part_p90": 0.00114856961965849
+          },
+          "w4": {
+            "terminal_med": 2.128341097874543,
+            "terminal_p10": 1.787034814210029,
+            "terminal_p90": 2.481187244976641,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "n_partial_med": 0.0,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.0007525203556447955,
+            "sell_part_p90_med": 0.0025726406463649045
+          },
+          "merged": {
+            "terminal_med": 2.1381126472698133,
+            "terminal_p10": 1.9626608740704117,
+            "terminal_p90": 2.3153866818355318,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "det_half_terminal": 1.8854126090820995,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 2.128341097874543,
+            "w4_half_fill_med": 1.0
+          }
+        },
+        "partial_prev_C10w_p5pct": {
+          "capital": 100000,
+          "part": 0.05,
+          "mode": "partial",
+          "timing": "prev",
+          "det": {
+            "terminal": 1.8854126090820995,
+            "decay": 0.0,
+            "fill_ratio": 1.0,
+            "nent": 512,
+            "n_partial": 0,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.0004497812504185391,
+            "sell_part_p90": 0.00114856961965849
+          },
+          "w4": {
+            "terminal_med": 2.128341097874543,
+            "terminal_p10": 1.787034814210029,
+            "terminal_p90": 2.481187244976641,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "n_partial_med": 0.0,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.0007525203556447955,
+            "sell_part_p90_med": 0.0025726406463649045
+          },
+          "merged": {
+            "terminal_med": 2.1381126472698133,
+            "terminal_p10": 1.9626608740704117,
+            "terminal_p90": 2.3153866818355318,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "det_half_terminal": 1.8854126090820995,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 2.128341097874543,
+            "w4_half_fill_med": 1.0
+          }
+        },
+        "partial_prev_C50w_p1pct": {
+          "capital": 500000,
+          "part": 0.01,
+          "mode": "partial",
+          "timing": "prev",
+          "det": {
+            "terminal": 1.8741558765115904,
+            "decay": -0.005970434543762448,
+            "fill_ratio": 0.9985433636402852,
+            "nent": 512,
+            "n_partial": 4,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.002216852914969504,
+            "sell_part_p90": 0.005673589525946537
+          },
+          "w4": {
+            "terminal_med": 2.151585608569207,
+            "terminal_p10": 1.7955024880301602,
+            "terminal_p90": 2.533673305514754,
+            "decay": 0.010921421720361035,
+            "fill_ratio_med": 0.9539503186608772,
+            "n_partial_med": 12.0,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.003600430850368516,
+            "sell_part_p90_med": 0.011136569944229527
+          },
+          "merged": {
+            "terminal_med": 2.1036558169644053,
+            "terminal_p10": 1.940473210829336,
+            "terminal_p90": 2.287928396051878,
+            "decay": -0.016115535516525004,
+            "fill_ratio_med": 0.9961029674222261,
+            "det_half_terminal": 1.8854126090820995,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 2.0614963731228935,
+            "w4_half_fill_med": 0.9937918720497054
+          }
+        },
+        "partial_prev_C50w_p2pct": {
+          "capital": 500000,
+          "part": 0.02,
+          "mode": "partial",
+          "timing": "prev",
+          "det": {
+            "terminal": 1.8854126090820995,
+            "decay": 0.0,
+            "fill_ratio": 1.0,
+            "nent": 512,
+            "n_partial": 0,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.002248906252092696,
+            "sell_part_p90": 0.00574284809829245
+          },
+          "w4": {
+            "terminal_med": 2.0614963731228935,
+            "terminal_p10": 1.7473010244741032,
+            "terminal_p90": 2.4335847720675687,
+            "decay": -0.031406960481289214,
+            "fill_ratio_med": 0.9937918720497054,
+            "n_partial_med": 2.0,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.0036771427670134567,
+            "sell_part_p90_med": 0.01245890764807301
+          },
+          "merged": {
+            "terminal_med": 2.1381126472698133,
+            "terminal_p10": 1.9626608740704117,
+            "terminal_p90": 2.3153866818355318,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "det_half_terminal": 1.8854126090820995,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 2.128341097874543,
+            "w4_half_fill_med": 1.0
+          }
+        },
+        "partial_prev_C50w_p5pct": {
+          "capital": 500000,
+          "part": 0.05,
+          "mode": "partial",
+          "timing": "prev",
+          "det": {
+            "terminal": 1.8854126090820995,
+            "decay": 0.0,
+            "fill_ratio": 1.0,
+            "nent": 512,
+            "n_partial": 0,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.002248906252092696,
+            "sell_part_p90": 0.00574284809829245
+          },
+          "w4": {
+            "terminal_med": 2.128341097874543,
+            "terminal_p10": 1.787034814210029,
+            "terminal_p90": 2.481187244976641,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "n_partial_med": 0.0,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.0037626017782239783,
+            "sell_part_p90_med": 0.012863203231824522
+          },
+          "merged": {
+            "terminal_med": 2.1381126472698133,
+            "terminal_p10": 1.9626608740704117,
+            "terminal_p90": 2.3153866818355318,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "det_half_terminal": 1.8854126090820995,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 2.128341097874543,
+            "w4_half_fill_med": 1.0
+          }
+        },
+        "partial_prev_C200w_p1pct": {
+          "capital": 2000000,
+          "part": 0.01,
+          "mode": "partial",
+          "timing": "prev",
+          "det": {
+            "terminal": 1.6664562239494476,
+            "decay": -0.11613181331127798,
+            "fill_ratio": 0.8560738004082293,
+            "nent": 512,
+            "n_partial": 208,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.007227674049839841,
+            "sell_part_p90": 0.01544714337081126
+          },
+          "w4": {
+            "terminal_med": 1.676683024205014,
+            "terminal_p10": 1.4847733882432648,
+            "terminal_p90": 2.0072943649603165,
+            "decay": -0.2122113199433,
+            "fill_ratio_med": 0.7544306012641957,
+            "n_partial_med": 51.0,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.007937816859174758,
+            "sell_part_p90_med": 0.01899597580481407
+          },
+          "merged": {
+            "terminal_med": 2.026838785554372,
+            "terminal_p10": 1.8702953481886817,
+            "terminal_p90": 2.2026712793056786,
+            "decay": -0.05204303050053449,
+            "fill_ratio_med": 0.9149619896066722,
+            "det_half_terminal": 1.8563547187625444,
+            "det_half_fill": 0.965937188829212,
+            "w4_half_terminal_med": 1.9745727272256557,
+            "w4_half_fill_med": 0.883803883525531
+          }
+        },
+        "partial_prev_C200w_p2pct": {
+          "capital": 2000000,
+          "part": 0.02,
+          "mode": "partial",
+          "timing": "prev",
+          "det": {
+            "terminal": 1.8563547187625444,
+            "decay": -0.015411952895393877,
+            "fill_ratio": 0.965937188829212,
+            "nent": 512,
+            "n_partial": 62,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.008460145598583015,
+            "sell_part_p90": 0.02019658078963179
+          },
+          "w4": {
+            "terminal_med": 1.9745727272256557,
+            "terminal_p10": 1.6730889539270597,
+            "terminal_p90": 2.3180916454613802,
+            "decay": -0.07224799201709131,
+            "fill_ratio_med": 0.883803883525531,
+            "n_partial_med": 23.5,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.012644196028573102,
+            "sell_part_p90_med": 0.035172228509488604
+          },
+          "merged": {
+            "terminal_med": 2.137799486501131,
+            "terminal_p10": 1.9574188340712704,
+            "terminal_p90": 2.32055433611492,
+            "decay": -0.00014646598208101214,
+            "fill_ratio_med": 0.9700676799190076,
+            "det_half_terminal": 1.8741558765115904,
+            "det_half_fill": 0.9985433636402852,
+            "w4_half_terminal_med": 2.151585608569207,
+            "w4_half_fill_med": 0.9539503186608772
+          }
+        },
+        "partial_prev_C200w_p5pct": {
+          "capital": 2000000,
+          "part": 0.05,
+          "mode": "partial",
+          "timing": "prev",
+          "det": {
+            "terminal": 1.87789215724609,
+            "decay": -0.003988756519280323,
+            "fill_ratio": 0.9994283603140239,
+            "nent": 512,
+            "n_partial": 2,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.008905273878523997,
+            "sell_part_p90": 0.02273515517783871
+          },
+          "w4": {
+            "terminal_med": 2.1248616341016593,
+            "terminal_p10": 1.7759415251471995,
+            "terminal_p90": 2.504876054096611,
+            "decay": -0.0016348243128689877,
+            "fill_ratio_med": 0.9697759129623236,
+            "n_partial_med": 8.0,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.014508953699055378,
+            "sell_part_p90_med": 0.046558888788581734
+          },
+          "merged": {
+            "terminal_med": 2.1105414352611422,
+            "terminal_p10": 1.947179887700965,
+            "terminal_p90": 2.294111137744068,
+            "decay": -0.01289511665527876,
+            "fill_ratio_med": 0.9981986751881856,
+            "det_half_terminal": 1.8854126090820995,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 2.0743737826328843,
+            "w4_half_fill_med": 0.9971790706788097
+          }
+        },
+        "strict_day_C10w_p1pct": {
+          "capital": 100000,
+          "part": 0.01,
+          "mode": "strict",
+          "timing": "day",
+          "det": {
+            "terminal": 1.8854126090820995,
+            "decay": 0.0,
+            "fill_ratio": 1.0,
+            "nent": 512,
+            "n_partial": 0,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.0004497812504185391,
+            "sell_part_p90": 0.00114856961965849
+          },
+          "w4": {
+            "terminal_med": 2.018936924853649,
+            "terminal_p10": 1.6951749773617726,
+            "terminal_p90": 2.353645546459545,
+            "decay": -0.05140349595755589,
+            "fill_ratio_med": 0.9933304636481006,
+            "n_partial_med": 0.0,
+            "n_skip_med": 1.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.0007126602097580124,
+            "sell_part_p90_med": 0.0023855620318112263
+          },
+          "merged": {
+            "terminal_med": 2.1381126472698133,
+            "terminal_p10": 1.9626608740704117,
+            "terminal_p90": 2.3153866818355318,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "det_half_terminal": 1.8854126090820995,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 2.128341097874543,
+            "w4_half_fill_med": 1.0
+          }
+        },
+        "strict_day_C10w_p2pct": {
+          "capital": 100000,
+          "part": 0.02,
+          "mode": "strict",
+          "timing": "day",
+          "det": {
+            "terminal": 1.8854126090820995,
+            "decay": 0.0,
+            "fill_ratio": 1.0,
+            "nent": 512,
+            "n_partial": 0,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.0004497812504185391,
+            "sell_part_p90": 0.00114856961965849
+          },
+          "w4": {
+            "terminal_med": 2.128341097874543,
+            "terminal_p10": 1.787034814210029,
+            "terminal_p90": 2.481187244976641,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "n_partial_med": 0.0,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.0007525203556447955,
+            "sell_part_p90_med": 0.0025726406463649045
+          },
+          "merged": {
+            "terminal_med": 2.1381126472698133,
+            "terminal_p10": 1.9626608740704117,
+            "terminal_p90": 2.3153866818355318,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "det_half_terminal": 1.8854126090820995,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 2.128341097874543,
+            "w4_half_fill_med": 1.0
+          }
+        },
+        "strict_day_C10w_p5pct": {
+          "capital": 100000,
+          "part": 0.05,
+          "mode": "strict",
+          "timing": "day",
+          "det": {
+            "terminal": 1.8854126090820995,
+            "decay": 0.0,
+            "fill_ratio": 1.0,
+            "nent": 512,
+            "n_partial": 0,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.0004497812504185391,
+            "sell_part_p90": 0.00114856961965849
+          },
+          "w4": {
+            "terminal_med": 2.128341097874543,
+            "terminal_p10": 1.787034814210029,
+            "terminal_p90": 2.481187244976641,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "n_partial_med": 0.0,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.0007525203556447955,
+            "sell_part_p90_med": 0.0025726406463649045
+          },
+          "merged": {
+            "terminal_med": 2.1381126472698133,
+            "terminal_p10": 1.9626608740704117,
+            "terminal_p90": 2.3153866818355318,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "det_half_terminal": 1.8854126090820995,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 2.128341097874543,
+            "w4_half_fill_med": 1.0
+          }
+        },
+        "strict_day_C50w_p1pct": {
+          "capital": 500000,
+          "part": 0.01,
+          "mode": "strict",
+          "timing": "day",
+          "det": {
+            "terminal": 1.933948300072123,
+            "decay": 0.025742742334609048,
+            "fill_ratio": 0.9756051028679912,
+            "nent": 510,
+            "n_partial": 0,
+            "n_skip": 8,
+            "n_amt0": 0,
+            "sell_part_med": 0.002290185745770396,
+            "sell_part_p90": 0.005729501064419309
+          },
+          "w4": {
+            "terminal_med": 1.9844201391582663,
+            "terminal_p10": 1.6828777282025764,
+            "terminal_p90": 2.534323140818157,
+            "decay": -0.06762119044734072,
+            "fill_ratio_med": 0.9707847525484887,
+            "n_partial_med": 0.0,
+            "n_skip_med": 3.5,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.003444491318520021,
+            "sell_part_p90_med": 0.010399874460868208
+          },
+          "merged": {
+            "terminal_med": 2.123632358353178,
+            "terminal_p10": 1.9310868248171176,
+            "terminal_p90": 2.3109875105659183,
+            "decay": -0.006772463057606148,
+            "fill_ratio_med": 0.9888063369131129,
+            "det_half_terminal": 1.8854126090820995,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 2.0960455888882463,
+            "w4_half_fill_med": 0.9825303719466802
+          }
+        },
+        "strict_day_C50w_p2pct": {
+          "capital": 500000,
+          "part": 0.02,
+          "mode": "strict",
+          "timing": "day",
+          "det": {
+            "terminal": 1.8854126090820995,
+            "decay": 0.0,
+            "fill_ratio": 1.0,
+            "nent": 512,
+            "n_partial": 0,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.002248906252092696,
+            "sell_part_p90": 0.00574284809829245
+          },
+          "w4": {
+            "terminal_med": 2.0960455888882463,
+            "terminal_p10": 1.7330285645714367,
+            "terminal_p90": 2.472862234799214,
+            "decay": -0.015174028739354029,
+            "fill_ratio_med": 0.9825303719466802,
+            "n_partial_med": 0.0,
+            "n_skip_med": 2.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.0035677257571847965,
+            "sell_part_p90_med": 0.011857927231890705
+          },
+          "merged": {
+            "terminal_med": 2.0820720150503567,
+            "terminal_p10": 1.9112188902461524,
+            "terminal_p90": 2.254699639154101,
+            "decay": -0.0262103272673756,
+            "fill_ratio_med": 0.995806725224111,
+            "det_half_terminal": 1.8854126090820995,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 2.018936924853649,
+            "w4_half_fill_med": 0.9933304636481005
+          }
+        },
+        "strict_day_C50w_p5pct": {
+          "capital": 500000,
+          "part": 0.05,
+          "mode": "strict",
+          "timing": "day",
+          "det": {
+            "terminal": 1.8854126090820995,
+            "decay": 0.0,
+            "fill_ratio": 1.0,
+            "nent": 512,
+            "n_partial": 0,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.002248906252092696,
+            "sell_part_p90": 0.00574284809829245
+          },
+          "w4": {
+            "terminal_med": 2.018936924853649,
+            "terminal_p10": 1.6951749773617726,
+            "terminal_p90": 2.353645546459545,
+            "decay": -0.05140349595755589,
+            "fill_ratio_med": 0.9933304636481005,
+            "n_partial_med": 0.0,
+            "n_skip_med": 1.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.0035633010487900628,
+            "sell_part_p90_med": 0.01192781015905613
+          },
+          "merged": {
+            "terminal_med": 2.1381126472698133,
+            "terminal_p10": 1.9626608740704117,
+            "terminal_p90": 2.3153866818355318,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "det_half_terminal": 1.8854126090820995,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 2.128341097874543,
+            "w4_half_fill_med": 1.0
+          }
+        },
+        "strict_day_C200w_p1pct": {
+          "capital": 2000000,
+          "part": 0.01,
+          "mode": "strict",
+          "timing": "day",
+          "det": {
+            "terminal": 1.7889045921436586,
+            "decay": -0.05118668267813542,
+            "fill_ratio": 0.29593546011508554,
+            "nent": 371,
+            "n_partial": 0,
+            "n_skip": 687,
+            "n_amt0": 0,
+            "sell_part_med": 0.007485806390855524,
+            "sell_part_p90": 0.016084155168877984
+          },
+          "w4": {
+            "terminal_med": 1.7698379777592779,
+            "terminal_p10": 1.532099606967789,
+            "terminal_p90": 2.0676353845064783,
+            "decay": -0.1684425116224474,
+            "fill_ratio_med": 0.5706461058369847,
+            "n_partial_med": 0.0,
+            "n_skip_med": 40.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.006135844229961009,
+            "sell_part_p90_med": 0.013443880401690847
+          },
+          "merged": {
+            "terminal_med": 2.2329693867305096,
+            "terminal_p10": 2.0595496307579135,
+            "terminal_p90": 2.531451756319316,
+            "decay": 0.04436470621967481,
+            "fill_ratio_med": 0.6815109209184702,
+            "det_half_terminal": 1.9071243500385433,
+            "det_half_fill": 0.5977793687939251,
+            "w4_half_terminal_med": 2.3149689676939387,
+            "w4_half_fill_med": 0.7538785474279464
+          }
+        },
+        "strict_day_C200w_p2pct": {
+          "capital": 2000000,
+          "part": 0.02,
+          "mode": "strict",
+          "timing": "day",
+          "det": {
+            "terminal": 1.9071243500385433,
+            "decay": 0.011515644295502003,
+            "fill_ratio": 0.5977793687939251,
+            "nent": 482,
+            "n_partial": 0,
+            "n_skip": 191,
+            "n_amt0": 0,
+            "sell_part_med": 0.008602689137301708,
+            "sell_part_p90": 0.019432169352831426
+          },
+          "w4": {
+            "terminal_med": 2.3149689676939387,
+            "terminal_p10": 1.977674767830464,
+            "terminal_p90": 3.002332368538867,
+            "decay": 0.08768701126232581,
+            "fill_ratio_med": 0.7538785474279464,
+            "n_partial_med": 0.0,
+            "n_skip_med": 23.5,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.010989266201706194,
+            "sell_part_p90_med": 0.024620736773447692
+          },
+          "merged": {
+            "terminal_med": 2.0949952127817753,
+            "terminal_p10": 1.9292949200618643,
+            "terminal_p90": 2.3693051203464757,
+            "decay": -0.020166119190724308,
+            "fill_ratio_med": 0.9726076933001953,
+            "det_half_terminal": 1.933948300072123,
+            "det_half_fill": 0.9756051028679912,
+            "w4_half_terminal_med": 1.9844201391582663,
+            "w4_half_fill_med": 0.9707847525484887
+          }
+        },
+        "strict_day_C200w_p5pct": {
+          "capital": 2000000,
+          "part": 0.05,
+          "mode": "strict",
+          "timing": "day",
+          "det": {
+            "terminal": 1.8759075018866649,
+            "decay": -0.0050413936714160945,
+            "fill_ratio": 0.9826083990943635,
+            "nent": 512,
+            "n_partial": 0,
+            "n_skip": 4,
+            "n_amt0": 0,
+            "sell_part_med": 0.008947765318315152,
+            "sell_part_p90": 0.02268252239874905
+          },
+          "w4": {
+            "terminal_med": 1.9844201391582663,
+            "terminal_p10": 1.7220084124637587,
+            "terminal_p90": 2.339306371654216,
+            "decay": -0.06762119044734072,
+            "fill_ratio_med": 0.9751762158457644,
+            "n_partial_med": 0.0,
+            "n_skip_med": 3.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.013777965274080085,
+            "sell_part_p90_med": 0.042423413714469047
+          },
+          "merged": {
+            "terminal_med": 2.0820720150503567,
+            "terminal_p10": 1.9112188902461524,
+            "terminal_p90": 2.254699639154101,
+            "decay": -0.0262103272673756,
+            "fill_ratio_med": 0.995806725224111,
+            "det_half_terminal": 1.8854126090820995,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 2.018936924853649,
+            "w4_half_fill_med": 0.9933304636481005
+          }
+        },
+        "strict_prev_C10w_p1pct": {
+          "capital": 100000,
+          "part": 0.01,
+          "mode": "strict",
+          "timing": "prev",
+          "det": {
+            "terminal": 1.8854126090820995,
+            "decay": 0.0,
+            "fill_ratio": 1.0,
+            "nent": 512,
+            "n_partial": 0,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.0004497812504185391,
+            "sell_part_p90": 0.00114856961965849
+          },
+          "w4": {
+            "terminal_med": 2.128341097874543,
+            "terminal_p10": 1.787034814210029,
+            "terminal_p90": 2.481187244976641,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "n_partial_med": 0.0,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.0007525203556447955,
+            "sell_part_p90_med": 0.0025726406463649045
+          },
+          "merged": {
+            "terminal_med": 2.1381126472698133,
+            "terminal_p10": 1.9626608740704117,
+            "terminal_p90": 2.3153866818355318,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "det_half_terminal": 1.8854126090820995,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 2.128341097874543,
+            "w4_half_fill_med": 1.0
+          }
+        },
+        "strict_prev_C10w_p2pct": {
+          "capital": 100000,
+          "part": 0.02,
+          "mode": "strict",
+          "timing": "prev",
+          "det": {
+            "terminal": 1.8854126090820995,
+            "decay": 0.0,
+            "fill_ratio": 1.0,
+            "nent": 512,
+            "n_partial": 0,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.0004497812504185391,
+            "sell_part_p90": 0.00114856961965849
+          },
+          "w4": {
+            "terminal_med": 2.128341097874543,
+            "terminal_p10": 1.787034814210029,
+            "terminal_p90": 2.481187244976641,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "n_partial_med": 0.0,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.0007525203556447955,
+            "sell_part_p90_med": 0.0025726406463649045
+          },
+          "merged": {
+            "terminal_med": 2.1381126472698133,
+            "terminal_p10": 1.9626608740704117,
+            "terminal_p90": 2.3153866818355318,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "det_half_terminal": 1.8854126090820995,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 2.128341097874543,
+            "w4_half_fill_med": 1.0
+          }
+        },
+        "strict_prev_C10w_p5pct": {
+          "capital": 100000,
+          "part": 0.05,
+          "mode": "strict",
+          "timing": "prev",
+          "det": {
+            "terminal": 1.8854126090820995,
+            "decay": 0.0,
+            "fill_ratio": 1.0,
+            "nent": 512,
+            "n_partial": 0,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.0004497812504185391,
+            "sell_part_p90": 0.00114856961965849
+          },
+          "w4": {
+            "terminal_med": 2.128341097874543,
+            "terminal_p10": 1.787034814210029,
+            "terminal_p90": 2.481187244976641,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "n_partial_med": 0.0,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.0007525203556447955,
+            "sell_part_p90_med": 0.0025726406463649045
+          },
+          "merged": {
+            "terminal_med": 2.1381126472698133,
+            "terminal_p10": 1.9626608740704117,
+            "terminal_p90": 2.3153866818355318,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "det_half_terminal": 1.8854126090820995,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 2.128341097874543,
+            "w4_half_fill_med": 1.0
+          }
+        },
+        "strict_prev_C50w_p1pct": {
+          "capital": 500000,
+          "part": 0.01,
+          "mode": "strict",
+          "timing": "prev",
+          "det": {
+            "terminal": 1.9309749993240763,
+            "decay": 0.02416573964897717,
+            "fill_ratio": 0.9819292860296249,
+            "nent": 510,
+            "n_partial": 0,
+            "n_skip": 8,
+            "n_amt0": 0,
+            "sell_part_med": 0.002219606859715405,
+            "sell_part_p90": 0.005486182559312933
+          },
+          "w4": {
+            "terminal_med": 2.2258062327009207,
+            "terminal_p10": 1.86306369713668,
+            "terminal_p90": 2.416140827006903,
+            "decay": 0.04579394483511634,
+            "fill_ratio_med": 0.8703340251496561,
+            "n_partial_med": 0.0,
+            "n_skip_med": 12.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.003147599822111462,
+            "sell_part_p90_med": 0.008003473884422452
+          },
+          "merged": {
+            "terminal_med": 2.0951557407197656,
+            "terminal_p10": 1.8885059826239259,
+            "terminal_p90": 2.3095048249225485,
+            "decay": -0.020091039920137055,
+            "fill_ratio_med": 0.9865212509459242,
+            "det_half_terminal": 1.8854126090820995,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 2.040528205390424,
+            "w4_half_fill_med": 0.9787051910806048
+          }
+        },
+        "strict_prev_C50w_p2pct": {
+          "capital": 500000,
+          "part": 0.02,
+          "mode": "strict",
+          "timing": "prev",
+          "det": {
+            "terminal": 1.8854126090820995,
+            "decay": 0.0,
+            "fill_ratio": 1.0,
+            "nent": 512,
+            "n_partial": 0,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.002248906252092696,
+            "sell_part_p90": 0.00574284809829245
+          },
+          "w4": {
+            "terminal_med": 2.040528205390424,
+            "terminal_p10": 1.6566540524194313,
+            "terminal_p90": 2.470145886826971,
+            "decay": -0.04125884359974674,
+            "fill_ratio_med": 0.9787051910806048,
+            "n_partial_med": 0.0,
+            "n_skip_med": 2.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.0035495301640277813,
+            "sell_part_p90_med": 0.01160564047945555
+          },
+          "merged": {
+            "terminal_med": 2.1381126472698133,
+            "terminal_p10": 1.9626608740704117,
+            "terminal_p90": 2.3153866818355318,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "det_half_terminal": 1.8854126090820995,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 2.128341097874543,
+            "w4_half_fill_med": 1.0
+          }
+        },
+        "strict_prev_C50w_p5pct": {
+          "capital": 500000,
+          "part": 0.05,
+          "mode": "strict",
+          "timing": "prev",
+          "det": {
+            "terminal": 1.8854126090820995,
+            "decay": 0.0,
+            "fill_ratio": 1.0,
+            "nent": 512,
+            "n_partial": 0,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.002248906252092696,
+            "sell_part_p90": 0.00574284809829245
+          },
+          "w4": {
+            "terminal_med": 2.128341097874543,
+            "terminal_p10": 1.787034814210029,
+            "terminal_p90": 2.481187244976641,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "n_partial_med": 0.0,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.0037626017782239783,
+            "sell_part_p90_med": 0.012863203231824522
+          },
+          "merged": {
+            "terminal_med": 2.1381126472698133,
+            "terminal_p10": 1.9626608740704117,
+            "terminal_p90": 2.3153866818355318,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "det_half_terminal": 1.8854126090820995,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 2.128341097874543,
+            "w4_half_fill_med": 1.0
+          }
+        },
+        "strict_prev_C200w_p1pct": {
+          "capital": 2000000,
+          "part": 0.01,
+          "mode": "strict",
+          "timing": "prev",
+          "det": {
+            "terminal": 1.3553771855409495,
+            "decay": -0.2811243655568816,
+            "fill_ratio": 0.37519066742857066,
+            "nent": 403,
+            "n_partial": 0,
+            "n_skip": 549,
+            "n_amt0": 0,
+            "sell_part_med": 0.006946695652079937,
+            "sell_part_p90": 0.015936353506598867
+          },
+          "w4": {
+            "terminal_med": 1.2748888066485642,
+            "terminal_p10": 1.1223424609425459,
+            "terminal_p90": 1.4296732153965446,
+            "decay": -0.4009941320393966,
+            "fill_ratio_med": 0.5804079320249478,
+            "n_partial_med": 0.0,
+            "n_skip_med": 40.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.00540114775504327,
+            "sell_part_p90_med": 0.014281298767024546
+          },
+          "merged": {
+            "terminal_med": 1.9368241509982305,
+            "terminal_p10": 1.7697871443344553,
+            "terminal_p90": 2.118136638108756,
+            "decay": -0.09414307357875229,
+            "fill_ratio_med": 0.7425761111583495,
+            "det_half_terminal": 1.8024595250276545,
+            "det_half_fill": 0.7292788893474303,
+            "w4_half_terminal_med": 1.8560556046836139,
+            "w4_half_fill_med": 0.7533903329028075
+          }
+        },
+        "strict_prev_C200w_p2pct": {
+          "capital": 2000000,
+          "part": 0.02,
+          "mode": "strict",
+          "timing": "prev",
+          "det": {
+            "terminal": 1.8024595250276545,
+            "decay": -0.043997310538211654,
+            "fill_ratio": 0.7292788893474303,
+            "nent": 493,
+            "n_partial": 0,
+            "n_skip": 119,
+            "n_amt0": 0,
+            "sell_part_med": 0.00837219619424297,
+            "sell_part_p90": 0.019254598048125435
+          },
+          "w4": {
+            "terminal_med": 1.8560556046836139,
+            "terminal_p10": 1.5513833864995106,
+            "terminal_p90": 2.2360727907973392,
+            "decay": -0.12793320274783282,
+            "fill_ratio_med": 0.7533903329028075,
+            "n_partial_med": 0.0,
+            "n_skip_med": 22.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.008877247023301265,
+            "sell_part_p90_med": 0.021027771235445178
+          },
+          "merged": {
+            "terminal_med": 2.2080519227993576,
+            "terminal_p10": 2.0156061673673733,
+            "terminal_p90": 2.3012906783740448,
+            "decay": 0.032710753392180214,
+            "fill_ratio_med": 0.9126411590203949,
+            "det_half_terminal": 1.9309749993240763,
+            "det_half_fill": 0.9819292860296249,
+            "w4_half_terminal_med": 2.2258062327009207,
+            "w4_half_fill_med": 0.8703340251496561
+          }
+        },
+        "strict_prev_C200w_p5pct": {
+          "capital": 2000000,
+          "part": 0.05,
+          "mode": "strict",
+          "timing": "prev",
+          "det": {
+            "terminal": 1.875067944010122,
+            "decay": -0.005486684995182012,
+            "fill_ratio": 0.9962346462537336,
+            "nent": 512,
+            "n_partial": 0,
+            "n_skip": 2,
+            "n_amt0": 0,
+            "sell_part_med": 0.008867411659878015,
+            "sell_part_p90": 0.023214760636850792
+          },
+          "w4": {
+            "terminal_med": 2.2774964397714577,
+            "terminal_p10": 1.9374177150288183,
+            "terminal_p90": 2.7883680873947685,
+            "decay": 0.07008056276593444,
+            "fill_ratio_med": 0.9021239209376575,
+            "n_partial_med": 0.0,
+            "n_skip_med": 9.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.013897868914089168,
+            "sell_part_p90_med": 0.038990309182290614
+          },
+          "merged": {
+            "terminal_med": 2.050690919842907,
+            "terminal_p10": 1.8885059826239259,
+            "terminal_p90": 2.272972213493468,
+            "decay": -0.040887334696109834,
+            "fill_ratio_med": 0.989591110721638,
+            "det_half_terminal": 1.8854126090820995,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 1.9534976369023165,
+            "w4_half_fill_med": 0.982903408652974
+          }
+        }
+      }
+    },
+    "even": {
+      "univ_main": 1685,
+      "base": {
+        "det": 2.2683787507512827,
+        "w4_med": 1.6787268858810158,
+        "merge_med": 2.0583135310596155,
+        "eqw": 1.3690991797629442,
+        "det_nent": 495,
+        "det_ntr": 495,
+        "w4_trades_med": 85.0
+      },
+      "elig_stockdays": 1913930,
+      "cand_stockdays": 3954,
+      "w4_signals": 123,
+      "w4_signal_days": 103,
+      "grid": {
+        "partial_day_C10w_p1pct": {
+          "capital": 100000,
+          "part": 0.01,
+          "mode": "partial",
+          "timing": "day",
+          "det": {
+            "terminal": 2.2683787507512827,
+            "decay": 0.0,
+            "fill_ratio": 1.0,
+            "nent": 495,
+            "n_partial": 0,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.00042133458552150193,
+            "sell_part_p90": 0.0011917177230853218
+          },
+          "w4": {
+            "terminal_med": 1.6787268858810158,
+            "terminal_p10": 1.4755751856135764,
+            "terminal_p90": 1.869802761586161,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "n_partial_med": 0.0,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.0005460467574636629,
+            "sell_part_p90_med": 0.0017927434393439454
+          },
+          "merged": {
+            "terminal_med": 2.0583135310596155,
+            "terminal_p10": 1.9255535032048001,
+            "terminal_p90": 2.172475155077785,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "det_half_terminal": 2.2683787507512827,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 1.6787268858810158,
+            "w4_half_fill_med": 1.0
+          }
+        },
+        "partial_day_C10w_p2pct": {
+          "capital": 100000,
+          "part": 0.02,
+          "mode": "partial",
+          "timing": "day",
+          "det": {
+            "terminal": 2.2683787507512827,
+            "decay": 0.0,
+            "fill_ratio": 1.0,
+            "nent": 495,
+            "n_partial": 0,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.00042133458552150193,
+            "sell_part_p90": 0.0011917177230853218
+          },
+          "w4": {
+            "terminal_med": 1.6787268858810158,
+            "terminal_p10": 1.4755751856135764,
+            "terminal_p90": 1.869802761586161,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "n_partial_med": 0.0,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.0005460467574636629,
+            "sell_part_p90_med": 0.0017927434393439454
+          },
+          "merged": {
+            "terminal_med": 2.0583135310596155,
+            "terminal_p10": 1.9255535032048001,
+            "terminal_p90": 2.172475155077785,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "det_half_terminal": 2.2683787507512827,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 1.6787268858810158,
+            "w4_half_fill_med": 1.0
+          }
+        },
+        "partial_day_C10w_p5pct": {
+          "capital": 100000,
+          "part": 0.05,
+          "mode": "partial",
+          "timing": "day",
+          "det": {
+            "terminal": 2.2683787507512827,
+            "decay": 0.0,
+            "fill_ratio": 1.0,
+            "nent": 495,
+            "n_partial": 0,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.00042133458552150193,
+            "sell_part_p90": 0.0011917177230853218
+          },
+          "w4": {
+            "terminal_med": 1.6787268858810158,
+            "terminal_p10": 1.4755751856135764,
+            "terminal_p90": 1.869802761586161,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "n_partial_med": 0.0,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.0005460467574636629,
+            "sell_part_p90_med": 0.0017927434393439454
+          },
+          "merged": {
+            "terminal_med": 2.0583135310596155,
+            "terminal_p10": 1.9255535032048001,
+            "terminal_p90": 2.172475155077785,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "det_half_terminal": 2.2683787507512827,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 1.6787268858810158,
+            "w4_half_fill_med": 1.0
+          }
+        },
+        "partial_day_C50w_p1pct": {
+          "capital": 500000,
+          "part": 0.01,
+          "mode": "partial",
+          "timing": "day",
+          "det": {
+            "terminal": 2.260742185841167,
+            "decay": -0.0033665299093401657,
+            "fill_ratio": 0.9940518366843293,
+            "nent": 495,
+            "n_partial": 7,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.0021042323723280774,
+            "sell_part_p90": 0.005762028872830517
+          },
+          "w4": {
+            "terminal_med": 1.7871262805914507,
+            "terminal_p10": 1.546632008415944,
+            "terminal_p90": 2.00111405832832,
+            "decay": 0.06457238257284814,
+            "fill_ratio_med": 0.993138841888898,
+            "n_partial_med": 3.0,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.002857157254375382,
+            "sell_part_p90_med": 0.00892312684541562
+          },
+          "merged": {
+            "terminal_med": 2.0584597196660135,
+            "terminal_p10": 1.9255535032048001,
+            "terminal_p90": 2.172475155077785,
+            "decay": 7.102348801191205e-05,
+            "fill_ratio_med": 1.0,
+            "det_half_terminal": 2.2683787507512827,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 1.679043881803095,
+            "w4_half_fill_med": 1.0
+          }
+        },
+        "partial_day_C50w_p2pct": {
+          "capital": 500000,
+          "part": 0.02,
+          "mode": "partial",
+          "timing": "day",
+          "det": {
+            "terminal": 2.2683787507512827,
+            "decay": 0.0,
+            "fill_ratio": 1.0,
+            "nent": 495,
+            "n_partial": 0,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.0021066729276075094,
+            "sell_part_p90": 0.005958588615426609
+          },
+          "w4": {
+            "terminal_med": 1.679043881803095,
+            "terminal_p10": 1.4755751856135764,
+            "terminal_p90": 1.869802761586161,
+            "decay": 0.00018883114623657882,
+            "fill_ratio_med": 1.0,
+            "n_partial_med": 0.0,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.002730233787318315,
+            "sell_part_p90_med": 0.008965016794139078
+          },
+          "merged": {
+            "terminal_med": 2.0583135310596155,
+            "terminal_p10": 1.9255535032048001,
+            "terminal_p90": 2.172475155077785,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "det_half_terminal": 2.2683787507512827,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 1.6787268858810158,
+            "w4_half_fill_med": 1.0
+          }
+        },
+        "partial_day_C50w_p5pct": {
+          "capital": 500000,
+          "part": 0.05,
+          "mode": "partial",
+          "timing": "day",
+          "det": {
+            "terminal": 2.2683787507512827,
+            "decay": 0.0,
+            "fill_ratio": 1.0,
+            "nent": 495,
+            "n_partial": 0,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.0021066729276075094,
+            "sell_part_p90": 0.005958588615426609
+          },
+          "w4": {
+            "terminal_med": 1.6787268858810158,
+            "terminal_p10": 1.4755751856135764,
+            "terminal_p90": 1.869802761586161,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "n_partial_med": 0.0,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.002730233787318315,
+            "sell_part_p90_med": 0.008963717196719727
+          },
+          "merged": {
+            "terminal_med": 2.0583135310596155,
+            "terminal_p10": 1.9255535032048001,
+            "terminal_p90": 2.172475155077785,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "det_half_terminal": 2.2683787507512827,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 1.6787268858810158,
+            "w4_half_fill_med": 1.0
+          }
+        },
+        "partial_day_C200w_p1pct": {
+          "capital": 2000000,
+          "part": 0.01,
+          "mode": "partial",
+          "timing": "day",
+          "det": {
+            "terminal": 2.2165603858470266,
+            "decay": -0.02284378871345627,
+            "fill_ratio": 0.8068659393673411,
+            "nent": 495,
+            "n_partial": 230,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.007246247527570324,
+            "sell_part_p90": 0.015242913678934888
+          },
+          "w4": {
+            "terminal_med": 2.221248484205962,
+            "terminal_p10": 1.8210947241814255,
+            "terminal_p90": 2.488967501312983,
+            "decay": 0.3231744263392937,
+            "fill_ratio_med": 0.8133842999205758,
+            "n_partial_med": 35.5,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.009699694709829405,
+            "sell_part_p90_med": 0.017978137946651814
+          },
+          "merged": {
+            "terminal_med": 2.1827401596962295,
+            "terminal_p10": 2.0449650614269728,
+            "terminal_p90": 2.3107105779381496,
+            "decay": 0.060450765521887995,
+            "fill_ratio_med": 0.9517396674604621,
+            "det_half_terminal": 2.295941189468836,
+            "det_half_fill": 0.9535248659206449,
+            "w4_half_terminal_med": 1.882252055587327,
+            "w4_half_fill_med": 0.9507452951981967
+          }
+        },
+        "partial_day_C200w_p2pct": {
+          "capital": 2000000,
+          "part": 0.02,
+          "mode": "partial",
+          "timing": "day",
+          "det": {
+            "terminal": 2.295941189468836,
+            "decay": 0.012150721614908822,
+            "fill_ratio": 0.9535248659206449,
+            "nent": 495,
+            "n_partial": 53,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.008331664219346476,
+            "sell_part_p90": 0.020434609152371896
+          },
+          "w4": {
+            "terminal_med": 1.882252055587327,
+            "terminal_p10": 1.6556905218705633,
+            "terminal_p90": 2.1132347981530626,
+            "decay": 0.12123780909096404,
+            "fill_ratio_med": 0.9507452951981967,
+            "n_partial_med": 13.5,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.011636834765080269,
+            "sell_part_p90_med": 0.029279976169034893
+          },
+          "merged": {
+            "terminal_med": 2.1178993171284644,
+            "terminal_p10": 1.966409438834778,
+            "terminal_p90": 2.23989294758441,
+            "decay": 0.02894883853684549,
+            "fill_ratio_med": 0.9934516622109096,
+            "det_half_terminal": 2.260742185841167,
+            "det_half_fill": 0.9940518366843293,
+            "w4_half_terminal_med": 1.7871262805914507,
+            "w4_half_fill_med": 0.993138841888898
+          }
+        },
+        "partial_day_C200w_p5pct": {
+          "capital": 2000000,
+          "part": 0.05,
+          "mode": "partial",
+          "timing": "day",
+          "det": {
+            "terminal": 2.267135039285002,
+            "decay": -0.0005482821005393657,
+            "fill_ratio": 0.9983687026251771,
+            "nent": 495,
+            "n_partial": 2,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.008426691710430038,
+            "sell_part_p90": 0.023834354461706436
+          },
+          "w4": {
+            "terminal_med": 1.7260521249118423,
+            "terminal_p10": 1.5001696216784384,
+            "terminal_p90": 1.9362207837062746,
+            "decay": 0.028191148559576273,
+            "fill_ratio_med": 0.9967403399576522,
+            "n_partial_med": 2.0,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.0111407939169293,
+            "sell_part_p90_med": 0.036472126439858935
+          },
+          "merged": {
+            "terminal_med": 2.0583135310596155,
+            "terminal_p10": 1.9255535032048001,
+            "terminal_p90": 2.172475155077785,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "det_half_terminal": 2.2683787507512827,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 1.6787268858810158,
+            "w4_half_fill_med": 1.0
+          }
+        },
+        "partial_prev_C10w_p1pct": {
+          "capital": 100000,
+          "part": 0.01,
+          "mode": "partial",
+          "timing": "prev",
+          "det": {
+            "terminal": 2.2683787507512827,
+            "decay": 0.0,
+            "fill_ratio": 1.0,
+            "nent": 495,
+            "n_partial": 0,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.00042133458552150193,
+            "sell_part_p90": 0.0011917177230853218
+          },
+          "w4": {
+            "terminal_med": 1.678853578192549,
+            "terminal_p10": 1.4755751856135764,
+            "terminal_p90": 1.869802761586161,
+            "decay": 7.546928127433183e-05,
+            "fill_ratio_med": 1.0,
+            "n_partial_med": 0.0,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.0005460467574636629,
+            "sell_part_p90_med": 0.0017927434393439454
+          },
+          "merged": {
+            "terminal_med": 2.0583135310596155,
+            "terminal_p10": 1.9255535032048001,
+            "terminal_p90": 2.172475155077785,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "det_half_terminal": 2.2683787507512827,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 1.6787268858810158,
+            "w4_half_fill_med": 1.0
+          }
+        },
+        "partial_prev_C10w_p2pct": {
+          "capital": 100000,
+          "part": 0.02,
+          "mode": "partial",
+          "timing": "prev",
+          "det": {
+            "terminal": 2.2683787507512827,
+            "decay": 0.0,
+            "fill_ratio": 1.0,
+            "nent": 495,
+            "n_partial": 0,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.00042133458552150193,
+            "sell_part_p90": 0.0011917177230853218
+          },
+          "w4": {
+            "terminal_med": 1.6787268858810158,
+            "terminal_p10": 1.4755751856135764,
+            "terminal_p90": 1.869802761586161,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "n_partial_med": 0.0,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.0005460467574636629,
+            "sell_part_p90_med": 0.0017927434393439454
+          },
+          "merged": {
+            "terminal_med": 2.0583135310596155,
+            "terminal_p10": 1.9255535032048001,
+            "terminal_p90": 2.172475155077785,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "det_half_terminal": 2.2683787507512827,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 1.6787268858810158,
+            "w4_half_fill_med": 1.0
+          }
+        },
+        "partial_prev_C10w_p5pct": {
+          "capital": 100000,
+          "part": 0.05,
+          "mode": "partial",
+          "timing": "prev",
+          "det": {
+            "terminal": 2.2683787507512827,
+            "decay": 0.0,
+            "fill_ratio": 1.0,
+            "nent": 495,
+            "n_partial": 0,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.00042133458552150193,
+            "sell_part_p90": 0.0011917177230853218
+          },
+          "w4": {
+            "terminal_med": 1.6787268858810158,
+            "terminal_p10": 1.4755751856135764,
+            "terminal_p90": 1.869802761586161,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "n_partial_med": 0.0,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.0005460467574636629,
+            "sell_part_p90_med": 0.0017927434393439454
+          },
+          "merged": {
+            "terminal_med": 2.0583135310596155,
+            "terminal_p10": 1.9255535032048001,
+            "terminal_p90": 2.172475155077785,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "det_half_terminal": 2.2683787507512827,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 1.6787268858810158,
+            "w4_half_fill_med": 1.0
+          }
+        },
+        "partial_prev_C50w_p1pct": {
+          "capital": 500000,
+          "part": 0.01,
+          "mode": "partial",
+          "timing": "prev",
+          "det": {
+            "terminal": 2.2521682978339563,
+            "decay": -0.007146272601944226,
+            "fill_ratio": 0.9969853391472084,
+            "nent": 495,
+            "n_partial": 3,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.00211496318092475,
+            "sell_part_p90": 0.005958588615426609
+          },
+          "w4": {
+            "terminal_med": 1.9177815166447618,
+            "terminal_p10": 1.621751461505123,
+            "terminal_p90": 2.1447635896052377,
+            "decay": 0.14240233642191735,
+            "fill_ratio_med": 0.9761472831667499,
+            "n_partial_med": 7.0,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.002848713626018267,
+            "sell_part_p90_med": 0.008471184242326835
+          },
+          "merged": {
+            "terminal_med": 2.0836652670491507,
+            "terminal_p10": 1.9487866496443844,
+            "terminal_p90": 2.1986875835199293,
+            "decay": 0.012316751363182332,
+            "fill_ratio_med": 0.9988513046606944,
+            "det_half_terminal": 2.2683787507512827,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 1.7216138803568901,
+            "w4_half_fill_med": 0.9981678174415829
+          }
+        },
+        "partial_prev_C50w_p2pct": {
+          "capital": 500000,
+          "part": 0.02,
+          "mode": "partial",
+          "timing": "prev",
+          "det": {
+            "terminal": 2.2683787507512827,
+            "decay": 0.0,
+            "fill_ratio": 1.0,
+            "nent": 495,
+            "n_partial": 0,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.0021066729276075094,
+            "sell_part_p90": 0.005958588615426609
+          },
+          "w4": {
+            "terminal_med": 1.7216138803568901,
+            "terminal_p10": 1.5123490429426594,
+            "terminal_p90": 1.9164014443632136,
+            "decay": 0.02554733282499777,
+            "fill_ratio_med": 0.9981678174415829,
+            "n_partial_med": 1.0,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.0027982758828677427,
+            "sell_part_p90_med": 0.009193622371077084
+          },
+          "merged": {
+            "terminal_med": 2.058510085138467,
+            "terminal_p10": 1.9255535032048001,
+            "terminal_p90": 2.172475155077785,
+            "decay": 9.54927788627824e-05,
+            "fill_ratio_med": 1.0,
+            "det_half_terminal": 2.2683787507512827,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 1.6791481429696047,
+            "w4_half_fill_med": 1.0
+          }
+        },
+        "partial_prev_C50w_p5pct": {
+          "capital": 500000,
+          "part": 0.05,
+          "mode": "partial",
+          "timing": "prev",
+          "det": {
+            "terminal": 2.2683787507512827,
+            "decay": 0.0,
+            "fill_ratio": 1.0,
+            "nent": 495,
+            "n_partial": 0,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.0021066729276075094,
+            "sell_part_p90": 0.005958588615426609
+          },
+          "w4": {
+            "terminal_med": 1.678853578192549,
+            "terminal_p10": 1.4755751856135764,
+            "terminal_p90": 1.869802761586161,
+            "decay": 7.546928127433183e-05,
+            "fill_ratio_med": 1.0,
+            "n_partial_med": 0.0,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.002730233787318315,
+            "sell_part_p90_med": 0.008963717196719727
+          },
+          "merged": {
+            "terminal_med": 2.0583135310596155,
+            "terminal_p10": 1.9255535032048001,
+            "terminal_p90": 2.172475155077785,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "det_half_terminal": 2.2683787507512827,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 1.6787268858810158,
+            "w4_half_fill_med": 1.0
+          }
+        },
+        "partial_prev_C200w_p1pct": {
+          "capital": 2000000,
+          "part": 0.01,
+          "mode": "partial",
+          "timing": "prev",
+          "det": {
+            "terminal": 2.040958580554288,
+            "decay": -0.10025670101241846,
+            "fill_ratio": 0.8280948370449522,
+            "nent": 495,
+            "n_partial": 220,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.007164062759911157,
+            "sell_part_p90": 0.015088222548205184
+          },
+          "w4": {
+            "terminal_med": 1.7904400269872438,
+            "terminal_p10": 1.5467376117943648,
+            "terminal_p90": 2.007926731418977,
+            "decay": 0.06654634654737168,
+            "fill_ratio_med": 0.779054219911335,
+            "n_partial_med": 43.0,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.0074258105810940745,
+            "sell_part_p90_med": 0.0169505339410798
+          },
+          "merged": {
+            "terminal_med": 2.195506286764359,
+            "terminal_p10": 2.0361927098131045,
+            "terminal_p90": 2.294921522902432,
+            "decay": 0.06665299218730625,
+            "fill_ratio_med": 0.9296368536089366,
+            "det_half_terminal": 2.2005323813508504,
+            "det_half_fill": 0.9520527108285696,
+            "w4_half_terminal_med": 1.990730220083448,
+            "w4_half_fill_med": 0.9172592048858887
+          }
+        },
+        "partial_prev_C200w_p2pct": {
+          "capital": 2000000,
+          "part": 0.02,
+          "mode": "partial",
+          "timing": "prev",
+          "det": {
+            "terminal": 2.2005323813508504,
+            "decay": -0.029909630117087693,
+            "fill_ratio": 0.9520527108285696,
+            "nent": 495,
+            "n_partial": 49,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.008498180208249512,
+            "sell_part_p90": 0.020141200097018225
+          },
+          "w4": {
+            "terminal_med": 1.990730220083448,
+            "terminal_p10": 1.7174657645372513,
+            "terminal_p90": 2.1750069008696715,
+            "decay": 0.1858571139990346,
+            "fill_ratio_med": 0.9172592048858887,
+            "n_partial_med": 18.0,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.010253737753114896,
+            "sell_part_p90_med": 0.025745264850695677
+          },
+          "merged": {
+            "terminal_med": 2.187629603262497,
+            "terminal_p10": 2.0094256316553887,
+            "terminal_p90": 2.312162648274256,
+            "decay": 0.0628262265449473,
+            "fill_ratio_med": 0.9834306355826108,
+            "det_half_terminal": 2.2521682978339563,
+            "det_half_fill": 0.9969853391472084,
+            "w4_half_terminal_med": 1.9177815166447618,
+            "w4_half_fill_med": 0.9761472831667499
+          }
+        },
+        "partial_prev_C200w_p5pct": {
+          "capital": 2000000,
+          "part": 0.05,
+          "mode": "partial",
+          "timing": "prev",
+          "det": {
+            "terminal": 2.2649693057540468,
+            "decay": -0.001503031623844464,
+            "fill_ratio": 0.9994944009915199,
+            "nent": 495,
+            "n_partial": 1,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.008426691710430038,
+            "sell_part_p90": 0.023834354461706436
+          },
+          "w4": {
+            "terminal_med": 1.8084053763574062,
+            "terminal_p10": 1.5552914244958194,
+            "terminal_p90": 2.0505070322495773,
+            "decay": 0.0772481167526744,
+            "fill_ratio_med": 0.9884835394362088,
+            "n_partial_med": 5.0,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.010981856794549699,
+            "sell_part_p90_med": 0.03435939156262705
+          },
+          "merged": {
+            "terminal_med": 2.066271378813032,
+            "terminal_p10": 1.9325984246707117,
+            "terminal_p90": 2.1804234758222827,
+            "decay": 0.003866198046766911,
+            "fill_ratio_med": 0.9996485110719382,
+            "det_half_terminal": 2.2683787507512827,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 1.6922695278869617,
+            "w4_half_fill_med": 0.999435816276171
+          }
+        },
+        "strict_day_C10w_p1pct": {
+          "capital": 100000,
+          "part": 0.01,
+          "mode": "strict",
+          "timing": "day",
+          "det": {
+            "terminal": 2.2683787507512827,
+            "decay": 0.0,
+            "fill_ratio": 1.0,
+            "nent": 495,
+            "n_partial": 0,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.00042133458552150193,
+            "sell_part_p90": 0.0011917177230853218
+          },
+          "w4": {
+            "terminal_med": 1.6787268858810158,
+            "terminal_p10": 1.4755751856135764,
+            "terminal_p90": 1.869802761586161,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "n_partial_med": 0.0,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.0005460467574636629,
+            "sell_part_p90_med": 0.0017927434393439454
+          },
+          "merged": {
+            "terminal_med": 2.0583135310596155,
+            "terminal_p10": 1.9255535032048001,
+            "terminal_p90": 2.172475155077785,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "det_half_terminal": 2.2683787507512827,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 1.6787268858810158,
+            "w4_half_fill_med": 1.0
+          }
+        },
+        "strict_day_C10w_p2pct": {
+          "capital": 100000,
+          "part": 0.02,
+          "mode": "strict",
+          "timing": "day",
+          "det": {
+            "terminal": 2.2683787507512827,
+            "decay": 0.0,
+            "fill_ratio": 1.0,
+            "nent": 495,
+            "n_partial": 0,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.00042133458552150193,
+            "sell_part_p90": 0.0011917177230853218
+          },
+          "w4": {
+            "terminal_med": 1.6787268858810158,
+            "terminal_p10": 1.4755751856135764,
+            "terminal_p90": 1.869802761586161,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "n_partial_med": 0.0,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.0005460467574636629,
+            "sell_part_p90_med": 0.0017927434393439454
+          },
+          "merged": {
+            "terminal_med": 2.0583135310596155,
+            "terminal_p10": 1.9255535032048001,
+            "terminal_p90": 2.172475155077785,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "det_half_terminal": 2.2683787507512827,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 1.6787268858810158,
+            "w4_half_fill_med": 1.0
+          }
+        },
+        "strict_day_C10w_p5pct": {
+          "capital": 100000,
+          "part": 0.05,
+          "mode": "strict",
+          "timing": "day",
+          "det": {
+            "terminal": 2.2683787507512827,
+            "decay": 0.0,
+            "fill_ratio": 1.0,
+            "nent": 495,
+            "n_partial": 0,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.00042133458552150193,
+            "sell_part_p90": 0.0011917177230853218
+          },
+          "w4": {
+            "terminal_med": 1.6787268858810158,
+            "terminal_p10": 1.4755751856135764,
+            "terminal_p90": 1.869802761586161,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "n_partial_med": 0.0,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.0005460467574636629,
+            "sell_part_p90_med": 0.0017927434393439454
+          },
+          "merged": {
+            "terminal_med": 2.0583135310596155,
+            "terminal_p10": 1.9255535032048001,
+            "terminal_p90": 2.172475155077785,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "det_half_terminal": 2.2683787507512827,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 1.6787268858810158,
+            "w4_half_fill_med": 1.0
+          }
+        },
+        "strict_day_C50w_p1pct": {
+          "capital": 500000,
+          "part": 0.01,
+          "mode": "strict",
+          "timing": "day",
+          "det": {
+            "terminal": 2.5952023692798383,
+            "decay": 0.14407806386844002,
+            "fill_ratio": 0.6756573101451809,
+            "nent": 484,
+            "n_partial": 0,
+            "n_skip": 72,
+            "n_amt0": 0,
+            "sell_part_med": 0.002027146212889971,
+            "sell_part_p90": 0.006409120660410919
+          },
+          "w4": {
+            "terminal_med": 2.042236848053847,
+            "terminal_p10": 1.7838898584849578,
+            "terminal_p90": 2.2801362740236275,
+            "decay": 0.21653907209692247,
+            "fill_ratio_med": 0.9699337426332508,
+            "n_partial_med": 0.0,
+            "n_skip_med": 3.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.002952424728093498,
+            "sell_part_p90_med": 0.008631389760202335
+          },
+          "merged": {
+            "terminal_med": 2.0591596005440316,
+            "terminal_p10": 1.9255535032048001,
+            "terminal_p90": 2.172475155077785,
+            "decay": 0.0004110498578808741,
+            "fill_ratio_med": 1.0,
+            "det_half_terminal": 2.2683787507512827,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 1.6803264020778304,
+            "w4_half_fill_med": 1.0
+          }
+        },
+        "strict_day_C50w_p2pct": {
+          "capital": 500000,
+          "part": 0.02,
+          "mode": "strict",
+          "timing": "day",
+          "det": {
+            "terminal": 2.2683787507512827,
+            "decay": 0.0,
+            "fill_ratio": 1.0,
+            "nent": 495,
+            "n_partial": 0,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.0021066729276075094,
+            "sell_part_p90": 0.005958588615426609
+          },
+          "w4": {
+            "terminal_med": 1.6803264020778304,
+            "terminal_p10": 1.4755751856135764,
+            "terminal_p90": 1.869802761586161,
+            "decay": 0.0009528150232580579,
+            "fill_ratio_med": 1.0,
+            "n_partial_med": 0.0,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.002730233787318315,
+            "sell_part_p90_med": 0.008960592860638621
+          },
+          "merged": {
+            "terminal_med": 2.0583135310596155,
+            "terminal_p10": 1.9255535032048001,
+            "terminal_p90": 2.172475155077785,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "det_half_terminal": 2.2683787507512827,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 1.6787268858810158,
+            "w4_half_fill_med": 1.0
+          }
+        },
+        "strict_day_C50w_p5pct": {
+          "capital": 500000,
+          "part": 0.05,
+          "mode": "strict",
+          "timing": "day",
+          "det": {
+            "terminal": 2.2683787507512827,
+            "decay": 0.0,
+            "fill_ratio": 1.0,
+            "nent": 495,
+            "n_partial": 0,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.0021066729276075094,
+            "sell_part_p90": 0.005958588615426609
+          },
+          "w4": {
+            "terminal_med": 1.6787268858810158,
+            "terminal_p10": 1.4755751856135764,
+            "terminal_p90": 1.869802761586161,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "n_partial_med": 0.0,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.002730233787318315,
+            "sell_part_p90_med": 0.008963717196719727
+          },
+          "merged": {
+            "terminal_med": 2.0583135310596155,
+            "terminal_p10": 1.9255535032048001,
+            "terminal_p90": 2.172475155077785,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "det_half_terminal": 2.2683787507512827,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 1.6787268858810158,
+            "w4_half_fill_med": 1.0
+          }
+        },
+        "strict_day_C200w_p1pct": {
+          "capital": 2000000,
+          "part": 0.01,
+          "mode": "strict",
+          "timing": "day",
+          "det": {
+            "terminal": 1.9356793811749782,
+            "decay": -0.14666835045343074,
+            "fill_ratio": 0.2754324849376248,
+            "nent": 366,
+            "n_partial": 0,
+            "n_skip": 767,
+            "n_amt0": 0,
+            "sell_part_med": 0.00704737709633749,
+            "sell_part_p90": 0.015038070893763394
+          },
+          "w4": {
+            "terminal_med": 2.4539462849692306,
+            "terminal_p10": 2.251745892132634,
+            "terminal_p90": 3.1479016934734823,
+            "decay": 0.4617900657982079,
+            "fill_ratio_med": 0.5592702050999097,
+            "n_partial_med": 0.0,
+            "n_skip_med": 35.5,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.006151353081578489,
+            "sell_part_p90_med": 0.01266260758012484
+          },
+          "merged": {
+            "terminal_med": 2.0313744974347996,
+            "terminal_p10": 1.7931415680531186,
+            "terminal_p90": 2.2785028106483285,
+            "decay": -0.01308791552808175,
+            "fill_ratio_med": 0.7890432450423059,
+            "det_half_terminal": 1.8030182541247353,
+            "det_half_fill": 0.710353584471616,
+            "w4_half_terminal_med": 2.0819902628940485,
+            "w4_half_fill_med": 0.8418392085424069
+          }
+        },
+        "strict_day_C200w_p2pct": {
+          "capital": 2000000,
+          "part": 0.02,
+          "mode": "strict",
+          "timing": "day",
+          "det": {
+            "terminal": 1.8030182541247353,
+            "decay": -0.20515114438998383,
+            "fill_ratio": 0.710353584471616,
+            "nent": 471,
+            "n_partial": 0,
+            "n_skip": 125,
+            "n_amt0": 0,
+            "sell_part_med": 0.008030639355194097,
+            "sell_part_p90": 0.01888972408218717
+          },
+          "w4": {
+            "terminal_med": 2.0819902628940485,
+            "terminal_p10": 1.6160750693147417,
+            "terminal_p90": 2.6165528942460594,
+            "decay": 0.2402197643968722,
+            "fill_ratio_med": 0.8418392085424069,
+            "n_partial_med": 0.0,
+            "n_skip_med": 14.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.008481972935089527,
+            "sell_part_p90_med": 0.024079638699680654
+          },
+          "merged": {
+            "terminal_med": 2.4261306833767735,
+            "terminal_p10": 2.26419187212613,
+            "terminal_p90": 2.5656288386394235,
+            "decay": 0.17869831139272874,
+            "fill_ratio_med": 0.8336019097512117,
+            "det_half_terminal": 2.5952023692798383,
+            "det_half_fill": 0.6756573101451809,
+            "w4_half_terminal_med": 2.042236848053847,
+            "w4_half_fill_med": 0.9699337426332508
+          }
+        },
+        "strict_day_C200w_p5pct": {
+          "capital": 2000000,
+          "part": 0.05,
+          "mode": "strict",
+          "timing": "day",
+          "det": {
+            "terminal": 2.119192765048683,
+            "decay": -0.06576767025929398,
+            "fill_ratio": 0.9968225258355661,
+            "nent": 495,
+            "n_partial": 0,
+            "n_skip": 1,
+            "n_amt0": 0,
+            "sell_part_med": 0.00862647223073544,
+            "sell_part_p90": 0.02327501563368344
+          },
+          "w4": {
+            "terminal_med": 2.0314229033098883,
+            "terminal_p10": 1.7217980967442923,
+            "terminal_p90": 2.260489479818501,
+            "decay": 0.21009731862593806,
+            "fill_ratio_med": 0.9800391558277506,
+            "n_partial_med": 0.0,
+            "n_skip_med": 2.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.01197244596714444,
+            "sell_part_p90_med": 0.03480495805010471
+          },
+          "merged": {
+            "terminal_med": 2.0583135310596155,
+            "terminal_p10": 1.9255535032048001,
+            "terminal_p90": 2.172475155077785,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "det_half_terminal": 2.2683787507512827,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 1.6787268858810158,
+            "w4_half_fill_med": 1.0
+          }
+        },
+        "strict_prev_C10w_p1pct": {
+          "capital": 100000,
+          "part": 0.01,
+          "mode": "strict",
+          "timing": "prev",
+          "det": {
+            "terminal": 2.2683787507512827,
+            "decay": 0.0,
+            "fill_ratio": 1.0,
+            "nent": 495,
+            "n_partial": 0,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.00042133458552150193,
+            "sell_part_p90": 0.0011917177230853218
+          },
+          "w4": {
+            "terminal_med": 1.6803264020778304,
+            "terminal_p10": 1.4755751856135764,
+            "terminal_p90": 1.869802761586161,
+            "decay": 0.0009528150232580579,
+            "fill_ratio_med": 1.0,
+            "n_partial_med": 0.0,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.0005460467574636629,
+            "sell_part_p90_med": 0.001792434765661648
+          },
+          "merged": {
+            "terminal_med": 2.0583135310596155,
+            "terminal_p10": 1.9255535032048001,
+            "terminal_p90": 2.172475155077785,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "det_half_terminal": 2.2683787507512827,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 1.6787268858810158,
+            "w4_half_fill_med": 1.0
+          }
+        },
+        "strict_prev_C10w_p2pct": {
+          "capital": 100000,
+          "part": 0.02,
+          "mode": "strict",
+          "timing": "prev",
+          "det": {
+            "terminal": 2.2683787507512827,
+            "decay": 0.0,
+            "fill_ratio": 1.0,
+            "nent": 495,
+            "n_partial": 0,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.00042133458552150193,
+            "sell_part_p90": 0.0011917177230853218
+          },
+          "w4": {
+            "terminal_med": 1.6787268858810158,
+            "terminal_p10": 1.4755751856135764,
+            "terminal_p90": 1.869802761586161,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "n_partial_med": 0.0,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.0005460467574636629,
+            "sell_part_p90_med": 0.0017927434393439454
+          },
+          "merged": {
+            "terminal_med": 2.0583135310596155,
+            "terminal_p10": 1.9255535032048001,
+            "terminal_p90": 2.172475155077785,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "det_half_terminal": 2.2683787507512827,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 1.6787268858810158,
+            "w4_half_fill_med": 1.0
+          }
+        },
+        "strict_prev_C10w_p5pct": {
+          "capital": 100000,
+          "part": 0.05,
+          "mode": "strict",
+          "timing": "prev",
+          "det": {
+            "terminal": 2.2683787507512827,
+            "decay": 0.0,
+            "fill_ratio": 1.0,
+            "nent": 495,
+            "n_partial": 0,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.00042133458552150193,
+            "sell_part_p90": 0.0011917177230853218
+          },
+          "w4": {
+            "terminal_med": 1.6787268858810158,
+            "terminal_p10": 1.4755751856135764,
+            "terminal_p90": 1.869802761586161,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "n_partial_med": 0.0,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.0005460467574636629,
+            "sell_part_p90_med": 0.0017927434393439454
+          },
+          "merged": {
+            "terminal_med": 2.0583135310596155,
+            "terminal_p10": 1.9255535032048001,
+            "terminal_p90": 2.172475155077785,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "det_half_terminal": 2.2683787507512827,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 1.6787268858810158,
+            "w4_half_fill_med": 1.0
+          }
+        },
+        "strict_prev_C50w_p1pct": {
+          "capital": 500000,
+          "part": 0.01,
+          "mode": "strict",
+          "timing": "prev",
+          "det": {
+            "terminal": 2.151851751212968,
+            "decay": -0.05137016889252788,
+            "fill_ratio": 0.9569284153465641,
+            "nent": 494,
+            "n_partial": 0,
+            "n_skip": 5,
+            "n_amt0": 0,
+            "sell_part_med": 0.002129770546558732,
+            "sell_part_p90": 0.005960576968190976
+          },
+          "w4": {
+            "terminal_med": 2.2830044233338946,
+            "terminal_p10": 2.0900960086780693,
+            "terminal_p90": 2.544775661866738,
+            "decay": 0.35996179160241826,
+            "fill_ratio_med": 0.9094183374874747,
+            "n_partial_med": 0.0,
+            "n_skip_med": 8.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.0026955823853968258,
+            "sell_part_p90_med": 0.007414556728309054
+          },
+          "merged": {
+            "terminal_med": 2.1527528508481373,
+            "terminal_p10": 2.0130740678816648,
+            "terminal_p90": 2.271218842024113,
+            "decay": 0.04588189231788453,
+            "fill_ratio_med": 0.9958228318355264,
+            "det_half_terminal": 2.2683787507512827,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 1.838991290236601,
+            "w4_half_fill_med": 0.9934931133499201
+          }
+        },
+        "strict_prev_C50w_p2pct": {
+          "capital": 500000,
+          "part": 0.02,
+          "mode": "strict",
+          "timing": "prev",
+          "det": {
+            "terminal": 2.2683787507512827,
+            "decay": 0.0,
+            "fill_ratio": 1.0,
+            "nent": 495,
+            "n_partial": 0,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.0021066729276075094,
+            "sell_part_p90": 0.005958588615426609
+          },
+          "w4": {
+            "terminal_med": 1.838991290236601,
+            "terminal_p10": 1.6149064319153241,
+            "terminal_p90": 2.0463589626189944,
+            "decay": 0.09546782487579963,
+            "fill_ratio_med": 0.9934931133499201,
+            "n_partial_med": 0.0,
+            "n_skip_med": 1.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.002913177324996203,
+            "sell_part_p90_med": 0.009034802914354776
+          },
+          "merged": {
+            "terminal_med": 2.0591596005440316,
+            "terminal_p10": 1.9255535032048001,
+            "terminal_p90": 2.172475155077785,
+            "decay": 0.0004110498578808741,
+            "fill_ratio_med": 1.0,
+            "det_half_terminal": 2.2683787507512827,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 1.6803264020778304,
+            "w4_half_fill_med": 1.0
+          }
+        },
+        "strict_prev_C50w_p5pct": {
+          "capital": 500000,
+          "part": 0.05,
+          "mode": "strict",
+          "timing": "prev",
+          "det": {
+            "terminal": 2.2683787507512827,
+            "decay": 0.0,
+            "fill_ratio": 1.0,
+            "nent": 495,
+            "n_partial": 0,
+            "n_skip": 0,
+            "n_amt0": 0,
+            "sell_part_med": 0.0021066729276075094,
+            "sell_part_p90": 0.005958588615426609
+          },
+          "w4": {
+            "terminal_med": 1.6803264020778304,
+            "terminal_p10": 1.4755751856135764,
+            "terminal_p90": 1.869802761586161,
+            "decay": 0.0009528150232580579,
+            "fill_ratio_med": 1.0,
+            "n_partial_med": 0.0,
+            "n_skip_med": 0.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.002730233787318315,
+            "sell_part_p90_med": 0.00896217382830824
+          },
+          "merged": {
+            "terminal_med": 2.0583135310596155,
+            "terminal_p10": 1.9255535032048001,
+            "terminal_p90": 2.172475155077785,
+            "decay": 0.0,
+            "fill_ratio_med": 1.0,
+            "det_half_terminal": 2.2683787507512827,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 1.6787268858810158,
+            "w4_half_fill_med": 1.0
+          }
+        },
+        "strict_prev_C200w_p1pct": {
+          "capital": 2000000,
+          "part": 0.01,
+          "mode": "strict",
+          "timing": "prev",
+          "det": {
+            "terminal": 1.660825869587292,
+            "decay": -0.267835731119757,
+            "fill_ratio": 0.4066469624841771,
+            "nent": 392,
+            "n_partial": 0,
+            "n_skip": 515,
+            "n_amt0": 0,
+            "sell_part_med": 0.006178118242512553,
+            "sell_part_p90": 0.014757723383266206
+          },
+          "w4": {
+            "terminal_med": 1.4843582997116513,
+            "terminal_p10": 1.370207641937413,
+            "terminal_p90": 1.695586238964336,
+            "decay": -0.1157833283091535,
+            "fill_ratio_med": 0.5341081082009399,
+            "n_partial_med": 0.0,
+            "n_skip_med": 39.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.004574053114318497,
+            "sell_part_p90_med": 0.012297528763482668
+          },
+          "merged": {
+            "terminal_med": 1.8842619653302888,
+            "terminal_p10": 1.7709118279205112,
+            "terminal_p90": 1.9899396727800047,
+            "decay": -0.0845602786470171,
+            "fill_ratio_med": 0.8226025955091774,
+            "det_half_terminal": 1.8544997654400992,
+            "det_half_fill": 0.8052196247301224,
+            "w4_half_terminal_med": 1.7457841129412752,
+            "w4_half_fill_med": 0.8354904124348175
+          }
+        },
+        "strict_prev_C200w_p2pct": {
+          "capital": 2000000,
+          "part": 0.02,
+          "mode": "strict",
+          "timing": "prev",
+          "det": {
+            "terminal": 1.8544997654400992,
+            "decay": -0.18245585538751308,
+            "fill_ratio": 0.8052196247301224,
+            "nent": 478,
+            "n_partial": 0,
+            "n_skip": 90,
+            "n_amt0": 0,
+            "sell_part_med": 0.007484440834418637,
+            "sell_part_p90": 0.019584301338824033
+          },
+          "w4": {
+            "terminal_med": 1.7457841129412752,
+            "terminal_p10": 1.5428123949261054,
+            "terminal_p90": 1.9433424341491135,
+            "decay": 0.03994528688629839,
+            "fill_ratio_med": 0.8354904124348175,
+            "n_partial_med": 0.0,
+            "n_skip_med": 15.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.007262885453494346,
+            "sell_part_p90_med": 0.02115175839522323
+          },
+          "merged": {
+            "terminal_med": 2.3302801591084985,
+            "terminal_p10": 2.2310762306219805,
+            "terminal_p90": 2.4590481342536474,
+            "decay": 0.13213080706362312,
+            "fill_ratio_med": 0.9263115347830848,
+            "det_half_terminal": 2.151851751212968,
+            "det_half_fill": 0.9569284153465641,
+            "w4_half_terminal_med": 2.2830044233338946,
+            "w4_half_fill_med": 0.9094183374874747
+          }
+        },
+        "strict_prev_C200w_p5pct": {
+          "capital": 2000000,
+          "part": 0.05,
+          "mode": "strict",
+          "timing": "prev",
+          "det": {
+            "terminal": 2.171333109724073,
+            "decay": -0.04278193886054882,
+            "fill_ratio": 0.9788210815626424,
+            "nent": 495,
+            "n_partial": 0,
+            "n_skip": 2,
+            "n_amt0": 0,
+            "sell_part_med": 0.008426691710430038,
+            "sell_part_p90": 0.023936986516680844
+          },
+          "w4": {
+            "terminal_med": 2.388760106372377,
+            "terminal_p10": 1.7556193204493389,
+            "terminal_p90": 2.7080425531201273,
+            "decay": 0.42295934285863734,
+            "fill_ratio_med": 0.9396468504976423,
+            "n_partial_med": 0.0,
+            "n_skip_med": 5.0,
+            "n_amt0_med": 0.0,
+            "sell_part_med": 0.011425332571901895,
+            "sell_part_p90_med": 0.03346165607737482
+          },
+          "merged": {
+            "terminal_med": 2.1527528508481373,
+            "terminal_p10": 2.0130740678816648,
+            "terminal_p90": 2.271218842024113,
+            "decay": 0.04588189231788453,
+            "fill_ratio_med": 0.9958228318355264,
+            "det_half_terminal": 2.2683787507512827,
+            "det_half_fill": 1.0,
+            "w4_half_terminal_med": 1.838991290236601,
+            "w4_half_fill_med": 0.9934931133499201
+          }
+        }
+      }
+    }
+  }
+}
