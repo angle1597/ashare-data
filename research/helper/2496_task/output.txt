@@ -1,0 +1,40 @@
+INPUT rates_pct stamp_sell_post20230828=0.0500 stamp_sell_pre=0.1000(副读) commission_side=0.0250-0.0500(万2.5-万5) transfer_side=0.0010(万0.1) slip_scenarios_roundtrip=0/0.05/0.10/0.20 base2489=0.5000 cross2489_total=0.9000-1.1100
+SOURCE_TYPE 印花税=政策公开口径(2023-08-28后) 佣金=券商公开费率区间常识口径 过户费=公开费率常识口径 滑点=情景假设非测量; 费率原文/具体账户费率/最低佣金/实际成交滑点冲击 全部未核实
+TRIALS arithmetic_only: explicit(2commission x 2stamp-period) + slip_grid(2commission x 4slip x 2slip-definition) + breakeven_slip; backtest_rerun=0 param_search=0 rule_change=0
+NOTE 只估成本构成不改规则不升级; 正式过线=0; 滚动样本外未核实（本项未做）
+EXPLICIT comm_lo_wan2.5 post20230828 commission_rt=0.0500% stamp_sell=0.0500% transfer_rt=0.0020% explicit_total=0.1020% delta_vs_base0.5=-0.3980pp headroom_to_0.90=0.7980pp headroom_to_1.11=1.0080pp base/explicit=4.9020x
+EXPLICIT comm_lo_wan2.5 pre20230828 commission_rt=0.0500% stamp_sell=0.1000% transfer_rt=0.0020% explicit_total=0.1520% delta_vs_base0.5=-0.3480pp headroom_to_0.90=0.7480pp headroom_to_1.11=0.9580pp base/explicit=3.2895x
+EXPLICIT comm_hi_wan5 post20230828 commission_rt=0.1000% stamp_sell=0.0500% transfer_rt=0.0020% explicit_total=0.1520% delta_vs_base0.5=-0.3480pp headroom_to_0.90=0.7480pp headroom_to_1.11=0.9580pp base/explicit=3.2895x
+EXPLICIT comm_hi_wan5 pre20230828 commission_rt=0.1000% stamp_sell=0.1000% transfer_rt=0.0020% explicit_total=0.2020% delta_vs_base0.5=-0.2980pp headroom_to_0.90=0.6980pp headroom_to_1.11=0.9080pp base/explicit=2.4752x
+SCENARIO comm_lo_wan2.5 slip_rt=0.00% explicit=0.1020% total=0.1020% delta_vs_base0.5=-0.3980pp headroom_to_0.90=0.7980pp headroom_to_1.11=1.0080pp reaches_cross_lo=False
+SCENARIO comm_lo_wan2.5 slip_rt=0.05% explicit=0.1020% total=0.1520% delta_vs_base0.5=-0.3480pp headroom_to_0.90=0.7480pp headroom_to_1.11=0.9580pp reaches_cross_lo=False
+SCENARIO comm_lo_wan2.5 slip_rt=0.10% explicit=0.1020% total=0.2020% delta_vs_base0.5=-0.2980pp headroom_to_0.90=0.6980pp headroom_to_1.11=0.9080pp reaches_cross_lo=False
+SCENARIO comm_lo_wan2.5 slip_rt=0.20% explicit=0.1020% total=0.3020% delta_vs_base0.5=-0.1980pp headroom_to_0.90=0.5980pp headroom_to_1.11=0.8080pp reaches_cross_lo=False
+SCENARIO comm_hi_wan5 slip_rt=0.00% explicit=0.1520% total=0.1520% delta_vs_base0.5=-0.3480pp headroom_to_0.90=0.7480pp headroom_to_1.11=0.9580pp reaches_cross_lo=False
+SCENARIO comm_hi_wan5 slip_rt=0.05% explicit=0.1520% total=0.2020% delta_vs_base0.5=-0.2980pp headroom_to_0.90=0.6980pp headroom_to_1.11=0.9080pp reaches_cross_lo=False
+SCENARIO comm_hi_wan5 slip_rt=0.10% explicit=0.1520% total=0.2520% delta_vs_base0.5=-0.2480pp headroom_to_0.90=0.6480pp headroom_to_1.11=0.8580pp reaches_cross_lo=False
+SCENARIO comm_hi_wan5 slip_rt=0.20% explicit=0.1520% total=0.3520% delta_vs_base0.5=-0.1480pp headroom_to_0.90=0.5480pp headroom_to_1.11=0.7580pp reaches_cross_lo=False
+SCENARIO_PERSIDE comm_lo_wan2.5 post20230828 slip_side=0.00% slip_rt=0.00% explicit=0.1020% total=0.1020% delta_vs_base0.5=-0.3980pp headroom_to_0.90=0.7980pp reaches_cross_lo=False
+SCENARIO_PERSIDE comm_lo_wan2.5 post20230828 slip_side=0.05% slip_rt=0.10% explicit=0.1020% total=0.2020% delta_vs_base0.5=-0.2980pp headroom_to_0.90=0.6980pp reaches_cross_lo=False
+SCENARIO_PERSIDE comm_lo_wan2.5 post20230828 slip_side=0.10% slip_rt=0.20% explicit=0.1020% total=0.3020% delta_vs_base0.5=-0.1980pp headroom_to_0.90=0.5980pp reaches_cross_lo=False
+SCENARIO_PERSIDE comm_lo_wan2.5 post20230828 slip_side=0.20% slip_rt=0.40% explicit=0.1020% total=0.5020% delta_vs_base0.5=+0.0020pp headroom_to_0.90=0.3980pp reaches_cross_lo=False
+SCENARIO_PERSIDE comm_lo_wan2.5 pre20230828 slip_side=0.00% slip_rt=0.00% explicit=0.1520% total=0.1520% delta_vs_base0.5=-0.3480pp headroom_to_0.90=0.7480pp reaches_cross_lo=False
+SCENARIO_PERSIDE comm_lo_wan2.5 pre20230828 slip_side=0.05% slip_rt=0.10% explicit=0.1520% total=0.2520% delta_vs_base0.5=-0.2480pp headroom_to_0.90=0.6480pp reaches_cross_lo=False
+SCENARIO_PERSIDE comm_lo_wan2.5 pre20230828 slip_side=0.10% slip_rt=0.20% explicit=0.1520% total=0.3520% delta_vs_base0.5=-0.1480pp headroom_to_0.90=0.5480pp reaches_cross_lo=False
+SCENARIO_PERSIDE comm_lo_wan2.5 pre20230828 slip_side=0.20% slip_rt=0.40% explicit=0.1520% total=0.5520% delta_vs_base0.5=+0.0520pp headroom_to_0.90=0.3480pp reaches_cross_lo=False
+SCENARIO_PERSIDE comm_hi_wan5 post20230828 slip_side=0.00% slip_rt=0.00% explicit=0.1520% total=0.1520% delta_vs_base0.5=-0.3480pp headroom_to_0.90=0.7480pp reaches_cross_lo=False
+SCENARIO_PERSIDE comm_hi_wan5 post20230828 slip_side=0.05% slip_rt=0.10% explicit=0.1520% total=0.2520% delta_vs_base0.5=-0.2480pp headroom_to_0.90=0.6480pp reaches_cross_lo=False
+SCENARIO_PERSIDE comm_hi_wan5 post20230828 slip_side=0.10% slip_rt=0.20% explicit=0.1520% total=0.3520% delta_vs_base0.5=-0.1480pp headroom_to_0.90=0.5480pp reaches_cross_lo=False
+SCENARIO_PERSIDE comm_hi_wan5 post20230828 slip_side=0.20% slip_rt=0.40% explicit=0.1520% total=0.5520% delta_vs_base0.5=+0.0520pp headroom_to_0.90=0.3480pp reaches_cross_lo=False
+SCENARIO_PERSIDE comm_hi_wan5 pre20230828 slip_side=0.00% slip_rt=0.00% explicit=0.2020% total=0.2020% delta_vs_base0.5=-0.2980pp headroom_to_0.90=0.6980pp reaches_cross_lo=False
+SCENARIO_PERSIDE comm_hi_wan5 pre20230828 slip_side=0.05% slip_rt=0.10% explicit=0.2020% total=0.3020% delta_vs_base0.5=-0.1980pp headroom_to_0.90=0.5980pp reaches_cross_lo=False
+SCENARIO_PERSIDE comm_hi_wan5 pre20230828 slip_side=0.10% slip_rt=0.20% explicit=0.2020% total=0.4020% delta_vs_base0.5=-0.0980pp headroom_to_0.90=0.4980pp reaches_cross_lo=False
+SCENARIO_PERSIDE comm_hi_wan5 pre20230828 slip_side=0.20% slip_rt=0.40% explicit=0.2020% total=0.6020% delta_vs_base0.5=+0.1020pp headroom_to_0.90=0.2980pp reaches_cross_lo=False
+BREAKEVEN_SLIP comm_lo_wan2.5 post20230828 explicit=0.1020% slip_rt_to_base0.5=0.3980% slip_rt_to_0.90=0.7980% slip_rt_to_1.11=1.0080% slip_perside_to_0.90=0.3990% slip_perside_to_1.11=0.5040%
+BREAKEVEN_SLIP comm_lo_wan2.5 pre20230828 explicit=0.1520% slip_rt_to_base0.5=0.3480% slip_rt_to_0.90=0.7480% slip_rt_to_1.11=0.9580% slip_perside_to_0.90=0.3740% slip_perside_to_1.11=0.4790%
+BREAKEVEN_SLIP comm_hi_wan5 post20230828 explicit=0.1520% slip_rt_to_base0.5=0.3480% slip_rt_to_0.90=0.7480% slip_rt_to_1.11=0.9580% slip_perside_to_0.90=0.3740% slip_perside_to_1.11=0.4790%
+BREAKEVEN_SLIP comm_hi_wan5 pre20230828 explicit=0.2020% slip_rt_to_base0.5=0.2980% slip_rt_to_0.90=0.6980% slip_rt_to_1.11=0.9080% slip_perside_to_0.90=0.3490% slip_perside_to_1.11=0.4540%
+WORST_CASE 单边滑点0.20%+佣金万5+2023-08-28前印花税0.10%: total=0.6020% delta_vs_base0.5=+0.1020pp headroom_to_0.90=0.2980pp
+VERDICT 显性往返成本0.102-0.152%(2023-08-28后口径), 加往返滑点情景0-0.20%后总成本0.102-0.352%, 均低于2489基线假设0.5%(Delta为负), 距跨点下沿总0.90%尚有0.548-0.798pp; 即使滑点按单边0.20%(往返0.40%)且用2023-08-28前印花税, 总成本最高0.602%仍低于0.90%; 要吃到跨点需往返滑点约0.70-1.01%量级(视佣金/印花税口径), 真实滑点未核实, 本估算不能证明真实Delta落点; 正式过线=0
+ROLLING_OOS 未核实（本项未做滚动样本外）
+DONE
