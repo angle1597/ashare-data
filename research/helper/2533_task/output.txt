@@ -1,0 +1,46 @@
+2533 incremental index 2524-2528
+index_rows=5
+range=2524-2528
+checks_passed=29
+checks_total=29
+formal_passing=0
+gap_2525_run_py=run.py推送403 policy_denied停推本地留存待补（TODO原文，未核实已补推）
+source=local 2524-2528_task/results.json + HELPER_TODO 2524-2528 conclusions
+check 2524: odd win 0.5417 = True (0.5417)
+check 2524: even win 0.5833 = True (0.5833)
+check 2524: eqw win 0.6667 both = True (0.6667)
+check 2524: odd worst4 -0.1275 = True (-0.1275)
+check 2524: even worst4 -0.1339 = True (-0.1339)
+check 2524: worst4 deeper than eqw both = True (-0.0997/-0.1026)
+check 2524: formal_pass=0 = True (0)
+check 2525: odd win 0.8333 = True (0.8333)
+check 2525: even win 0.7500 = True (0.7500)
+check 2525: odd worst4 -0.0580 = True (-0.0580)
+check 2525: even worst4 -0.0564 = True (-0.0564)
+check 2525: odd worst4 shallower than cold/w4/eqw = True (merged-0.0580 cold-0.0686 w4-0.1275 eqw-0.0997)
+check 2525: even worst4 shallower than cold/w4/eqw = True (merged-0.0564 cold-0.0693 w4-0.1339 eqw-0.1026)
+check 2525: run.py 403 gap marked in TODO = True (缺口如实标，未核实已补推)
+check 2525: formal_pass=0 = True (0)
+check 2526: odd discord 0.1023 = True (0.1023)
+check 2526: even discord 0.0891 = True (0.0891)
+check 2526: odd indep 0.1256 = True (0.1256)
+check 2526: even indep 0.1122 = True (0.1122)
+check 2526: discord below indep both = True (ratio0.8125/0.7936)
+check 2526: formal_pass=0 = True (0)
+check 2527: both-pos ~23% both = True (0.2326/0.2273)
+check 2527: single odd ~74% = True (0.7442)
+check 2527: single even ~77% = True (0.7727)
+check 2527: formal_pass=0 = True (0)
+check 2528: index_rows=5 = True (5)
+check 2528: checks 33/33 = True (33/33)
+check 2528: range 2519-2523 = True (2519-2523)
+check 2528: formal_passing=0 = True (0)
+
+INDEX_TABLE
+| 编号 | 主题 | 一句结论（✅原文） | 关键数字核对（results.json） | 是否过线 |
+|---|---|---|---|---|
+| 2524 | W4袖季度收益分布奇偶：2521口径W4单袖季分位/最差4季/季胜率与等权对照，只描述 | W4季胜率奇0.5417/偶0.5833低于等权0.6667、季均靠右尾但最差4季均值奇-0.1275/偶-0.1339深于等权，只描述正式过线0（2524_task）。 | results.json(0.5%) 季胜率奇0.5417/偶0.5833 等权0.6667 最差4季-0.1275/-0.1339 等权-0.0997/-0.1026 formal_pass=0 | 否（只描述；正式过线0） |
+| 2525 | 确定性合并季度收益分布奇偶：合并袖季分位/最差4季/季胜率与单袖及等权对照，只描述 | 合并季胜率奇0.8333/偶0.7500、最差4季均值奇-0.0580/偶-0.0564浅于单袖与等权，只描述正式过线0（2525_task，run.py推送403 policy_denied停推本地留存待补）。 | results.json(0.5%) 季胜率奇0.8333/偶0.7500 最差4季-0.0580/-0.0564 formal_pass=0；run.py推送403缺口待补 | 否（只描述；正式过线0；run.py推送403缺口待补） |
+| 2526 | 两袖异号周归因奇偶：2522四格中异号周占比/幅度与独立基准对照，只诊断 | 异号周占比奇0.1023/偶0.0891低于独立基准0.1256/0.1122、幅度不对称方向由W4定，只诊断正式过线0（2526_task）。 | results.json(0.5% med) 异号周奇0.1023/偶0.0891 独立基准0.1256/0.1122 比值0.8125/0.7936 formal_pass=0 | 否（只诊断；正式过线0） |
+| 2527 | 合并月胜率来源拆解奇偶：2520合并胜月按两袖贡献符号拆分，判胜月靠单袖还是双袖，只诊断 | 合并胜月双袖同正仅约23%、单袖正约74-77%胜月计数靠单袖，只诊断正式过线0（2527_task）。 | results.json(0.5%) 双袖同正占胜月奇0.2326/偶0.2273 单袖正0.7442/0.7727 formal_pass=0 | 否（只诊断；正式过线0） |
+| 2528 | 增量索引2519-2523：续2523格式列编号/主题/一句结论/是否过线，数字取各results.json与TODO结论 | 增量索引2519-2523共5行、33项核对全过，正式过线0（2528_task）。 | results.json stats index_rows=5 range=2519-2523 checks=33/33 formal_passing=0 | 否（索引项；正式过线0） |
