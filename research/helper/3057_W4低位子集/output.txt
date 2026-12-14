@@ -1,0 +1,77 @@
+data 2020-09-28~2026-12-08 shape=(1500, 3446) syms=3446
+W4 def (reuse 3052/3034): t limit ret>=9.8%, no limit t-1/t-2, rp60<=0.5, PIT non-ST, C>=3, gap t+1 open/C[t] in [-4%,-3%], sell C[t+2], cost 0.5%
+3057: filled trades split by rp60 band [0,.1) [.1,.2) [.2,.3) [.3,.4) [.4,.5]; 2026 vs 2021-25; attribution only, NO new filter
+
+== overall filled (net, cost0.5%) ==
+2021 n=23 mean%=0.840 median%=-0.554 win%=47.8 p10%=-3.752 p25%=-2.129 p75%=5.874 p90%=6.965 std%=4.699 min%=-9.223 max%=7.986 sum_pp=19.32
+2022 n=45 mean%=2.165 median%=2.050 win%=66.7 p10%=-5.392 p25%=-2.080 p75%=4.900 p90%=8.015 std%=6.408 min%=-11.962 max%=25.500 sum_pp=97.42
+2023 n=10 mean%=3.301 median%=3.982 win%=80.0 p10%=-0.927 p25%=0.385 p75%=5.432 p90%=7.191 std%=4.691 min%=-5.336 max%=11.771 sum_pp=33.01
+2024 n=23 mean%=1.352 median%=0.833 win%=56.5 p10%=-5.038 p25%=-3.818 p75%=4.701 p90%=6.511 std%=6.320 min%=-8.254 max%=20.263 sum_pp=31.09
+2025 n=20 mean%=1.725 median%=0.553 win%=55.0 p10%=-3.663 p25%=-1.241 p75%=4.464 p90%=8.770 std%=5.442 min%=-8.500 max%=14.045 sum_pp=34.49
+2026 n=77 mean%=-0.440 median%=-0.500 win%=45.5 p10%=-9.766 p25%=-5.125 p75%=3.505 p90%=7.209 std%=7.177 min%=-14.014 max%=24.292 sum_pp=-33.88
+2021-25 n=121 mean%=1.780 median%=1.419 win%=60.3 p10%=-4.949 p25%=-2.080 p75%=5.116 p90%=7.964 std%=5.764 min%=-11.962 max%=25.500 sum_pp=215.33
+2026    n=77 mean%=-0.440 median%=-0.500 win%=45.5 p10%=-9.766 p25%=-5.125 p75%=3.505 p90%=7.209 std%=7.177 min%=-14.014 max%=24.292 sum_pp=-33.88
+rp filled 2021-25: mean=0.351 median=0.364 p25=0.294 p75=0.420
+rp filled 2026: mean=0.315 median=0.322 p25=0.243 p75=0.400
+
+== by rp60 band: filled trades ==
+band | period n share% mean% median% win% p10% p90% std% sum_pp contrib_to_period_mean_pp
+[0.0,0.1) 2021-25 n=1 share=0.8 mean=3.957 med=3.957 win=100.0 p10=3.957 p90=3.957 std=0.000 sum=3.96 contrib=0.033
+[0.0,0.1) 2026 n=4 share=5.2 mean=-5.602 med=-12.458 win=25.0 p10=-13.085 p90=7.365 std=14.253 sum=-22.41 contrib=-0.291
+[0.1,0.2) 2021-25 n=6 share=5.0 mean=4.846 med=5.577 win=83.3 p10=-0.314 p90=9.275 std=4.625 sum=29.08 contrib=0.240
+[0.1,0.2) 2026 n=8 share=10.4 mean=-0.699 med=-0.654 win=37.5 p10=-5.825 p90=4.935 std=4.916 sum=-5.59 contrib=-0.073
+[0.2,0.3) 2021-25 n=27 share=22.3 mean=2.290 med=2.908 win=74.1 p10=-3.381 p90=7.377 std=4.803 sum=61.82 contrib=0.511
+[0.2,0.3) 2026 n=20 share=26.0 mean=-0.793 med=0.116 win=50.0 p10=-8.493 p90=4.172 std=6.345 sum=-15.86 contrib=-0.206
+[0.3,0.4) 2021-25 n=41 share=33.9 mean=0.942 med=-0.191 win=48.8 p10=-4.583 p90=6.682 std=5.506 sum=38.62 contrib=0.319
+[0.3,0.4) 2026 n=26 share=33.8 mean=0.072 med=-0.500 win=46.2 p10=-7.219 p90=6.244 std=7.113 sum=1.87 contrib=0.024
+[0.4,0.5] 2021-25 n=46 share=38.0 mean=1.780 med=0.843 win=58.7 p10=-5.740 p90=8.303 std=6.617 sum=81.86 contrib=0.677
+[0.4,0.5] 2026 n=19 share=24.7 mean=0.427 med=-0.269 win=47.4 p10=-7.100 p90=8.109 std=7.361 sum=8.11 contrib=0.105
+
+== Oaxaca-Blinder decomposition of mean diff (2026 - 2021-25), pp ==
+mean_base%=1.780 mean_2026%=-0.440 diff_pp=-2.220 n_base=121 n_2026=77
+ band0 [0.0,0.1) share 0.8%->5.2% mean 3.957->-5.602 comp=0.173 within=-0.079 inter=-0.418 total_band=-0.324
+ band1 [0.1,0.2) share 5.0%->10.4% mean 4.846->-0.699 comp=0.263 within=-0.275 inter=-0.301 total_band=-0.313
+ band2 [0.2,0.3) share 22.3%->26.0% mean 2.290->-0.793 comp=0.084 within=-0.688 inter=-0.113 total_band=-0.717
+ band3 [0.3,0.4) share 33.9%->33.8% mean 0.942->0.072 comp=-0.001 within=-0.295 inter=0.001 total_band=-0.295
+ band4 [0.4,0.5) share 38.0%->24.7% mean 1.780->0.427 comp=-0.237 within=-0.514 inter=0.180 total_band=-0.571
+TOTAL comp=0.281 within=-1.851 inter=-0.650 sum=-2.220 (diff -2.220)
+shares of diff: comp=-12.7% within=83.4% inter=29.3%
+counterfactual 2026 shares x base band means = 2.061% ; base shares x 2026 band means = -0.071%
+
+== upstream: rp-pass&filter-pass candidates (pre-gap) band shares ==
+2021-25 denom=8499 bands_n=[183, 1290, 1914, 2430, 2682] shares%=[2.2, 15.2, 22.5, 28.6, 31.6]
+2026 denom=3351 bands_n=[155, 692, 869, 890, 745] shares%=[4.6, 20.7, 25.9, 26.6, 22.2]
+ 2021 denom=1730 shares%=[1.1, 13.7, 25.0, 29.6, 30.6]
+ 2022 denom=2374 shares%=[0.9, 13.9, 24.8, 28.3, 32.1]
+ 2023 denom=759 shares%=[0.0, 8.7, 20.4, 33.9, 37.0]
+ 2024 denom=2429 shares%=[5.7, 23.5, 21.2, 24.9, 24.7]
+ 2025 denom=1207 shares%=[0.3, 7.0, 18.5, 32.0, 42.3]
+ 2026 denom=3351 shares%=[4.6, 20.7, 25.9, 26.6, 22.2]
+
+== filled hit rate by band (filled / pre-gap candidates) ==
+2021-25 hit%=[0.55, 0.47, 1.41, 1.69, 1.72] filled_n=[1, 6, 27, 41, 46]
+2026 hit%=[2.58, 1.16, 2.3, 2.92, 2.55] filled_n=[4, 8, 20, 26, 19]
+
+== yearly by band mean% (n) ==
+2021 -(0) 1.82(2) 0.57(5) 0.63(10) 1.08(6)
+2022 3.96(1) 5.36(2) 3.36(11) 0.73(10) 1.83(21)
+2023 -(0) -(0) 5.40(3) 3.90(3) 1.28(4)
+2024 -(0) 7.36(2) 1.09(5) 0.54(11) 1.01(5)
+2025 -(0) -(0) 0.10(3) 1.06(7) 2.68(10)
+2026 -5.60(4) -0.70(8) -0.79(20) 0.07(26) 0.43(19)
+
+== tail shares filled net ==
+2021-25 n=121 <-5%:9.9 -5~0:29.8 0~5:33.1 >5%:27.3 >9%:6.6
+  band0 n=1 <-5:0% >5:0%
+  band1 n=6 <-5:0% >5:50%
+  band2 n=27 <-5:7% >5:30%
+  band3 n=41 <-5:10% >5:20%
+  band4 n=46 <-5:13% >5:30%
+2026 n=77 <-5%:27.3 -5~0:27.3 0~5:26.0 >5%:19.5 >9%:7.8
+  band0 n=4 <-5:75% >5:25%
+  band1 n=8 <-5:25% >5:12%
+  band2 n=20 <-5:25% >5:10%
+  band3 n=26 <-5:27% >5:19%
+  band4 n=19 <-5:21% >5:32%
+
+formal_pass=0 (attribution only; no new filter proposed/tested, no pass claim, no split-half triggered)
