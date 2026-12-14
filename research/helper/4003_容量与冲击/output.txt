@@ -1,0 +1,45 @@
+DATA T=1500 N=3446 2020-09-28..2026-12-08
+WINDOW signal 2021-01-04..2026-11-27 entry 2021-01-05..2026-11-30 sig_days=1430
+UNIT_CHECK bs_amt/(Cf*V) all n=4723006 median=100.1249 p10=98.9843 p90=119.8329
+UNIT_DAY 2021-01-04 n=3015 sum_CfV_x100_yi=8375.2 sum_bs_amt_yi=8954.4 median_stock_CfV_x100_wan=6824.4 median_stock_bs_amt_wan=7650.8
+UNIT_DAY 2024-06-03 n=3181 sum_CfV_x100_yi=5374.7 sum_bs_amt_yi=5537.0 median_stock_CfV_x100_wan=7356.5 median_stock_bs_amt_wan=7583.9
+UNIT_DAY 2026-11-30 n=3193 sum_CfV_x100_yi=12648.4 sum_bs_amt_yi=12432.7 median_stock_CfV_x100_wan=13447.2 median_stock_bs_amt_wan=13293.4
+UNIT_EXAMPLE 2021-01-04 sh600519 Cf=1997.00 V=43514 CfV_x100_yi=86.90 bs_amt_yi=86.87
+UNIT_CONCLUSION V=手(100股)推断成立: bs_amt/(Cf*V)中位约100; 成交额元=Cf*V*100. Cf为粗复权价, 故逐笔与bs_amt有偏差(p10/p90见上), 量级换算已验证, 逐笔精确值未核实.
+FUNNEL cand_signal_total=8425 entry_executable_n=8225 entry_on_burst_signal_n=1965 entry_nonburst_n=6260 bs_amt_available_n=8225
+UNIT_ENTRY bs_amt/(Cf*V) median=100.2169 p10=99.0924 p90=142.1602
+ENTRY_AMT_YUAN n=8225 p1=5930616 p10=12139920 p25=17717728 median=26889440 p75=41961042 p90=68906961 p99=191602125 mean=36890308 median_wan=2688.9 p10_wan=1214.0 p25_wan=1771.8
+ENTRY_AMT_YUAN_NONBURST n=6260 p1=5619754 p10=11828217 p25=17495402 median=27841117 p75=45113093 p90=73766948 p99=200855330 mean=38786516 median_wan=2784.1 p10_wan=1182.8 p25_wan=1749.5
+ENTRY_AMT_BS_YUAN n=8225 p1=7362223 p10=13481211 p25=19317288 median=29301764 p75=45551920 p90=75985730 p99=216033492 mean=40609072 median_wan=2930.2 p10_wan=1348.1 p25_wan=1931.7
+SHARE size_yuan=10000 median_pct=0.0372 p90_pct=0.0824 p99_pct=0.1686 gt1pct_share=0.0000 gt5pct_share=0.0000 gt10pct_share=0.0000 gt1pct_n=0 gt5pct_n=0 gt10pct_n=0
+SHARE size_yuan=50000 median_pct=0.1859 p90_pct=0.4119 p99_pct=0.8431 gt1pct_share=0.0057 gt5pct_share=0.0000 gt10pct_share=0.0000 gt1pct_n=47 gt5pct_n=0 gt10pct_n=0
+SHARE size_yuan=200000 median_pct=0.7438 p90_pct=1.6475 p99_pct=3.3724 gt1pct_share=0.3201 gt5pct_share=0.0022 gt10pct_share=0.0000 gt1pct_n=2633 gt5pct_n=18 gt10pct_n=0
+SHARE size_yuan=500000 median_pct=1.8595 p90_pct=4.1186 p99_pct=8.4309 gt1pct_share=0.8193 gt5pct_share=0.0570 gt10pct_share=0.0057 gt1pct_n=6739 gt5pct_n=469 gt10pct_n=47
+SLIP_MODEL slip_one_side=a*sqrt(share) a_neutral=0.01 a_conservative=0.03 ASSUMPTION_UNVERIFIED
+SLIP_AT_SHARE share_pct=0.1 neutral_bp=3.2 conservative_bp=9.5
+SLIP_AT_SHARE share_pct=0.5 neutral_bp=7.1 conservative_bp=21.2
+SLIP_AT_SHARE share_pct=1.0 neutral_bp=10.0 conservative_bp=30.0
+SLIP_AT_SHARE share_pct=5.0 neutral_bp=22.4 conservative_bp=67.1
+SLIP_AT_SHARE share_pct=10.0 neutral_bp=31.6 conservative_bp=94.9
+SLIP size_yuan=10000 model=neutral median_bp=1.93 p90_bp=2.87 p99_bp=4.11 gt15bp_share=0.0000
+SLIP size_yuan=10000 model=conservative median_bp=5.79 p90_bp=8.61 p99_bp=12.32 gt15bp_share=0.0022
+SLIP size_yuan=50000 model=neutral median_bp=4.31 p90_bp=6.42 p99_bp=9.18 gt15bp_share=0.0000
+SLIP size_yuan=50000 model=conservative median_bp=12.94 p90_bp=19.25 p99_bp=27.55 gt15bp_share=0.3201
+SLIP size_yuan=200000 model=neutral median_bp=8.62 p90_bp=12.84 p99_bp=18.36 gt15bp_share=0.0391
+SLIP size_yuan=200000 model=conservative median_bp=25.87 p90_bp=38.51 p99_bp=55.09 gt15bp_share=0.9258
+SLIP size_yuan=500000 model=neutral median_bp=13.64 p90_bp=20.29 p99_bp=29.04 gt15bp_share=0.3803
+SLIP size_yuan=500000 model=conservative median_bp=40.91 p90_bp=60.88 p99_bp=87.11 gt15bp_share=0.9911
+SHARE_BINS size_yuan=50000 0-0.1%:0.1807 0.1-0.5%:0.7623 0.5-1.0%:0.0513 1-5.0%:0.0057 5-10.0%:0.0000 10-inf%:0.0000
+SHARE_BINS size_yuan=200000 0-0.1%:0.0089 0.1-0.5%:0.2638 0.5-1.0%:0.4072 1-5.0%:0.3179 5-10.0%:0.0022 10-inf%:0.0000
+SHARE_BINS size_yuan=500000 0-0.1%:0.0004 0.1-0.5%:0.0455 0.5-1.0%:0.1348 1-5.0%:0.7623 5-10.0%:0.0513 10-inf%:0.0057
+CAPACITY_CRITERIA self_set A_p90share<=1pct cap_yuan=121399 B_medianshare<=0.5pct cap_yuan=134447 C_p99share<=5pct cap_yuan=296531
+CAPACITY single_cap_yuan=121399 single_cap_wan=12.14 binding=A eight_slot_total_cap_yuan=971194 eight_slot_total_cap_wan=97.12
+CAP_CHECK size_yuan=10000 p90share_pct=0.0824 passA=1 medianshare_pct=0.0372 passB=1 p99share_pct=0.1686 passC=1 eight_slot_total_wan=8
+CAP_CHECK size_yuan=50000 p90share_pct=0.4119 passA=1 medianshare_pct=0.1859 passB=1 p99share_pct=0.8431 passC=1 eight_slot_total_wan=40
+CAP_CHECK size_yuan=200000 p90share_pct=1.6475 passA=0 medianshare_pct=0.7438 passB=0 p99share_pct=3.3724 passC=1 eight_slot_total_wan=160
+CAP_CHECK size_yuan=500000 p90share_pct=4.1186 passA=0 medianshare_pct=1.8595 passB=0 p99share_pct=8.4309 passC=0 eight_slot_total_wan=400
+CAPACITY_SENSITIVITY bs_amt口径 capA_yuan=134812 capB_yuan=146509 capC_yuan=368111 min_yuan=134812 | nonburst_CfV口径 capA_yuan=118282 capB_yuan=139206 capC_yuan=280988 min_yuan=118282
+NOTE capacity assumes 8 slots in 8 distinct stocks, single-stock cap applies per name; same-day multi-entry into same name not modelled; entry at T+1 close vs intraday participation not modelled.
+PAPER_LINK paper_1wan_per_name vs 62_slippage_kill_line_median_one_side_gt0.15pct: see SLIP size_yuan=10000
+formal_pass=0
+ELAPSED_SEC 4.1
