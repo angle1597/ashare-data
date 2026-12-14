@@ -3667,8 +3667,30 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 2785. DAILY_2026-12-14夜间八更：汇总今日打勾/正式过线0/明日纸面优先，更新 research/helper/DAILY_2026-12-14.md 并留2785_topic三件。交付 research/helper/2785_topic/（report.md、run.py、output.txt） ✅ 2026-12-14 21:02 DAILY夜间八更正式过线0、fail-closed维持纸面0/30、打勾实测741/链式757差16未核实，明日isST延段补数第一（2785_topic）。
 
 ### EI节（自续写 2026-12-14 21:07，2781-2785全交正式过线0；中盘冻结稳健性诊断，不扫阈值不换分半不包装）
-2786. W4中盘内CAP位置：中盘83按CAP_new在中盘档内三分位事件层+终值+五线+奇偶分半，判强度是否靠档界附近，诊断不改分档。交付 research/helper/2786_中盘内CAP位置/（report.md含P2固定表、run.py、output.txt） ✅ 2026-12-14 21:14 中盘内CAP U形低1.4893/5/5中1.3556/2/5高1.6449/5/5，无层奇偶两半同过，强度不靠单侧档界，formal_pass=0（2786_中盘内CAP位置）。
-2787. W4中盘信号前波动率：中盘83按信号前20日日收益标准差（不含信号日）三分位事件层+终值+五线+奇偶分半，诊断不加波动过滤。交付 research/helper/2787_中盘前波动率/（report.md含P2固定表、run.py、output.txt） ✅ 2026-12-14 21:14 低波动层1.9028/5/5但奇偶各4/5卡L1、中1.2806/3/5高1.4703/4/5，无层两半同过，formal_pass=0（2787_中盘前波动率）。
-2788. W4中盘信号额比：中盘83按信号日成交额/前20日均额三分位事件层+终值+五线+奇偶分半，与2781量比对照，诊断不改规则。交付 research/helper/2788_中盘信号额比/（report.md含P2固定表、run.py、output.txt） ✅ 2026-12-14 21:14 额比中层1.8129/5/5但奇半1/5、低1.4472/4/5高1.4391/4/5，区分度弱于2781量比，无层两半同过，formal_pass=0（2788_中盘信号额比）。
-2789. W4中盘沪深主板拆分：中盘83按沪主板（600/601/603/605）与深主板（000/001/002/003）事件层+终值+五线+奇偶分半，诊断不改宇宙。交付 research/helper/2789_中盘沪深拆分/（report.md含P2固定表、run.py、output.txt） ✅ 2026-12-14 21:14 深主板42笔3.2279/5/5奇偶两半同过、沪主板41笔0.9908/0/5，仅事后拆分未校正，formal_pass=0不报过线（2789_中盘沪深拆分）。
-2790. DAILY_2026-12-14夜间九更：汇总今日打勾/正式过线0/明日纸面优先，更新 research/helper/DAILY_2026-12-14.md 并留2790_topic三件。交付 research/helper/2790_topic/（report.md、run.py、output.txt） ✅ 2026-12-14 21:14 DAILY夜间九更正式过线0、fail-closed维持纸面0/30、打勾实测746/链式762差16未核实，明日isST延段补数第一（2790_topic）。
+2786. W4中盘内CAP位置：中盘83按CAP_new在中盘档内三分位事件层+终值+五线+奇偶分半，判强度是否靠档界附近，诊断不改分档。交付 research/helper/2786_中盘内CAP位置/（report.md含P2固定表、run.py、output.txt）
+2787. W4中盘信号前波动率：中盘83按信号前20日日收益标准差（不含信号日）三分位事件层+终值+五线+奇偶分半，诊断不加波动过滤。交付 research/helper/2787_中盘前波动率/（report.md含P2固定表、run.py、output.txt）
+2788. W4中盘信号额比：中盘83按信号日成交额/前20日均额三分位事件层+终值+五线+奇偶分半，与2781量比对照，诊断不改规则。交付 research/helper/2788_中盘信号额比/（report.md含P2固定表、run.py、output.txt）
+2789. W4中盘沪深主板拆分：中盘83按沪主板（600/601/603/605）与深主板（000/001/002/003）事件层+终值+五线+奇偶分半，诊断不改宇宙。交付 research/helper/2789_中盘沪深拆分/（report.md含P2固定表、run.py、output.txt）
+2790. DAILY_2026-12-14夜间九更：汇总今日打勾/正式过线0/明日纸面优先，更新 research/helper/DAILY_2026-12-14.md 并留2790_topic三件。交付 research/helper/2790_topic/（report.md、run.py、output.txt）
+
+### EJ节（Hark 续写 2026-12-14 21:15，向稳健性/审计/组合转向，别只在中盘分层里打转；每项含P2固定表、可复跑命令、output.txt）
+2791. W4中盘事件日历：中盘83按信号月份/季度分层（含财报窗口月 4/8/10 月 vs 其他）事件层+终值+五线+奇偶分半，诊断。交付 research/helper/2791_中盘信号月份/（report.md含P2固定表＋run.py＋output.txt）
+2792. W4中盘持有期敏感：冻结入场规则，仅看持有5/10/15/20日终值与t值（不选最优，只报分布）。交付 research/helper/2792_中盘持有期/（report.md含P2固定表＋run.py＋output.txt）
+2793. W4中盘最大回撤路径：逐年回撤、最长水下天数、最差连续5笔。交付 research/helper/2793_中盘回撤路径/（report.md含P2固定表＋run.py＋output.txt）
+2794. W4中盘并发持仓：同日信号数分层（1/2-3/4+）事件层，判断拥挤度是否影响收益。交付 research/helper/2794_中盘同日信号数/（report.md含P2固定表＋run.py＋output.txt）
+2795. W4中盘行业集中度：按申万一级（有则用，无则用代码段近似并声明）分层，诊断不加行业过滤。交付 research/helper/2795_中盘行业分层/（report.md含P2固定表＋run.py＋output.txt）
+2796. W4中盘随机对照加强：1000次同日期随机选同档股票，报告真实终值分位与p值。交付 research/helper/2796_中盘随机对照1000/（report.md含P2固定表＋run.py＋output.txt）
+2797. W4中盘涨停次日买不进：逐笔标记入场日一字/涨停开盘买不进比例并重算终值。交付 research/helper/2797_中盘买不进比例/（report.md含P2固定表＋run.py＋output.txt）
+2798. W4中盘退市与停牌：含退市股样本占比、停牌跳空对终值影响，逐笔列最差10笔。交付 research/helper/2798_中盘退市停牌/（report.md含P2固定表＋run.py＋output.txt）
+2799. W4中盘T+1卖出受限：卖出日跌停/停牌无法卖出的顺延处理重算终值。交付 research/helper/2799_中盘卖出受限/（report.md含P2固定表＋run.py＋output.txt）
+2800. W4中盘2026单年深拆：2026逐月逐笔明细，判断近端失效是否集中于少数月份。交付 research/helper/2800_中盘2026深拆/（report.md含P2固定表＋run.py＋output.txt）
+2801. 冷门池R1：2024–25集中度检验，剔除收益最高10%交易日后终值与周t。交付 research/helper/2801_冷门去极值/（report.md含P2固定表＋run.py＋output.txt）
+2802. 冷门池纸面日志核对：对照每日纸面记录与重算信号是否一致，列出差异。交付 research/helper/2802_纸面对账/（report.md含P2固定表＋run.py＋output.txt）
+2803. 全市场主板等权基准重算（含退市、0.5%成本）各年收益表，作为所有对照组统一口径存档。交付 research/helper/2803_基准年度表/（report.md含P2固定表＋run.py＋output.txt）
+2804. K1/K2考题复算存档：用当前数据版本复跑并写入固定文件，附数据版本哈希。交付 research/helper/2804_考题复算/（report.md含P2固定表＋run.py＋output.txt）
+2805. 跨策略相关性：W4中盘、冷门池R1、R2公告窄口的日收益相关矩阵与组合等权终值。交付 research/helper/2805_策略相关性/（report.md含P2固定表＋run.py＋output.txt）
+2806. 组合层面：三线等权组合 0.5% 成本终值、回撤、两段、周t。交付 research/helper/2806_三线组合/（report.md含P2固定表＋run.py＋output.txt）
+2807. 数据完整性审计：价格复权跳变、重复日期、缺失交易日，列出异常股清单与影响。交付 research/helper/2807_数据审计/（report.md含P2固定表＋run.py＋output.txt）
+2808. 前视偏差审计：随机抽20笔W4中盘信号，逐笔核对所用字段在信号日收盘前是否已知。交付 research/helper/2808_前视审计/（report.md含P2固定表＋run.py＋output.txt）
+2809. 成本敏感曲线：0/0.25/0.5/1/1.5% 成本下W4中盘终值中位与盈亏平衡成本。交付 research/helper/2809_成本曲线/（report.md含P2固定表＋run.py＋output.txt）
+2810. 伪造对照：把信号日期整体平移±5/10/20个交易日，看收益是否消失（真信号应消失）。交付 research/helper/2810_日期平移/（report.md含P2固定表＋run.py＋output.txt）
