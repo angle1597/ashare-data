@@ -3066,8 +3066,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 2333. 2328复核覆盖完整性判据：独立复核未覆盖全部差异项处置，未全覆盖维持NO_GO+STOP，只判据不下单。交付 research/helper/2333_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 07:47 差异清单事前冻结+独立复核全覆盖+复核人独立+判定前留痕+无未复核项才启用，未全覆盖维持NO_GO+STOP，checks13/13，正式过线0（2333_任务）。
 
 ### BP节（自续写 2026-12-14 07:47，2329-2333全交、正式过线0；按2329哈希核验/2330全门重判/2331枚举完整，只派开盘前能改变执行的实证，不扫阈值救活、不换分半方式）
-2334. 2329哈希复算独立性判据：哈希复算与冻结人同源处置，同源维持未落地NO_GO+STOP，只判据不改代码。交付 research/helper/2334_任务/（report.md+run.py+output.txt，按P2固定表）
-2335. 2330重判新证据判据：下一轮重判沿用旧证据处置，沿用维持NO_GO+STOP，只判据不下单。交付 research/helper/2335_任务/（report.md+run.py+output.txt，按P2固定表）
-2336. 2331枚举变更留痕判据：引用点枚举事后增删未留痕处置，未留痕维持fail-closed，只判据不下单。交付 research/helper/2336_任务/（report.md+run.py+output.txt，按P2固定表）
-2337. 2332裁定理由复核判据：裁定理由未经独立复核处置，未复核维持fail-closed，只判据不下单。交付 research/helper/2337_任务/（report.md+run.py+output.txt，按P2固定表）
-2338. 2333差异清单冻结判据：差异项清单未事前冻结处置，未冻结维持NO_GO+STOP，只判据不下单。交付 research/helper/2338_任务/（report.md+run.py+output.txt，按P2固定表）
+2334. 2329哈希复算独立性判据：哈希复算与冻结人同源处置，同源维持未落地NO_GO+STOP，只判据不改代码。交付 research/helper/2334_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 08:07 复算人异于冻结人+路径独立+算法事前冻结+哈希一致+判定前留痕才启用，同源维持未落地NO_GO+STOP，checks13/13，正式过线0（2334_任务）。
+2335. 2330重判新证据判据：下一轮重判沿用旧证据处置，沿用维持NO_GO+STOP，只判据不下单。交付 research/helper/2335_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 08:07 新证据判定前新取证+逐门重判+不沿用旧证据/旧批准+全门覆盖才启用，沿用维持NO_GO+STOP，checks13/13，正式过线0（2335_任务）。
+2336. 2331枚举变更留痕判据：引用点枚举事后增删未留痕处置，未留痕维持fail-closed，只判据不下单。交付 research/helper/2336_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 08:07 枚举变更逐项留痕+变更后重冻结+全覆盖重扫+零旧版零未解析才启用，未留痕fail-closed，checks13/13，正式过线0（2336_任务）。
+2337. 2332裁定理由复核判据：裁定理由未经独立复核处置，未复核维持fail-closed，只判据不下单。交付 research/helper/2337_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 08:07 裁定理由逐项留痕+独立复核判定前通过+无未消解分歧才启用，未复核fail-closed，checks13/13，正式过线0（2337_任务）。
+2338. 2333差异清单冻结判据：差异项清单未事前冻结处置，未冻结维持NO_GO+STOP，只判据不下单。交付 research/helper/2338_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 08:07 差异清单复核前事前冻结+完整含哈希+无未留痕变更+复核全覆盖才启用，未冻结维持NO_GO+STOP，checks13/13，正式过线0（2338_任务）。
+
+### BQ节（自续写 2026-12-14 08:07，2334-2338全交、正式过线0；按2334复算独立/2335新证据/2336变更留痕，只派开盘前能改变执行的实证，不扫阈值救活、不换分半方式）
+2339. 2334复算路径工具独立判据：复算与冻结共用工具/库处置，共用维持未落地NO_GO+STOP，只判据不改代码。交付 research/helper/2339_任务/（report.md+run.py+output.txt，按P2固定表）
+2340. 2335新证据取证时点判据：新证据判定后补取处置，补取本轮作废维持NO_GO+STOP，只判据不下单。交付 research/helper/2340_任务/（report.md+run.py+output.txt，按P2固定表）
+2341. 2336变更理由复核判据：枚举变更理由未经独立复核处置，未复核维持fail-closed，只判据不下单。交付 research/helper/2341_任务/（report.md+run.py+output.txt，按P2固定表）
+2342. 2337复核意见分歧裁定判据：理由复核分歧未裁定处置，未裁定维持fail-closed，只判据不下单。交付 research/helper/2342_任务/（report.md+run.py+output.txt，按P2固定表）
+2343. 2338冻结后清单变更判据：差异清单冻结后增删处置，未重冻结重跑维持NO_GO+STOP，只判据不下单。交付 research/helper/2343_任务/（report.md+run.py+output.txt，按P2固定表）
