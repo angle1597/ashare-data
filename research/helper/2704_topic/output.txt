@@ -1,0 +1,57 @@
+== 2704 isST前瞻监测方案验证 asof=2026-12-14 scan_window=2026-12-01~2026-12-14 ==
+funnel_stage0 scheme_only=1 cron_attached=0 panel_modified=0
+cninfo wide page=1 http=200 totalRecordNum=35 page_items=30
+cninfo wide page=2 http=200 totalRecordNum=35 page_items=5
+funnel_stage1 wide_items=35 totalRecordNum=35
+funnel_stage2 dedup=35 mainboard=20 candidates_title_impl_or_revoke=4 marked_progress_overlay_hint=16
+  MARKED 2026-12-12 600735 ST新华锦 新华锦关于公司股票被实施其他风险警示事项的进展公告
+  MARKED 2026-12-08 600818 ST中路 关于公司股票被叠加实施其他风险警示的公告
+  MARKED 2026-12-04 002109 ST兴化 关于公司股票交易被实施其他风险警示暨可能被实施退市风险警示相关事项的进展公告
+  MARKED 2026-12-03 000877 天山股份 中信证券股份有限公司关于天山材料股份有限公司股票将被实施其他风险警示暨停复牌的临时受托管理事务报告
+  MARKED 2026-12-03 002082 ST万邦 关于公司股票交易被实施其他风险警示相关事项的进展及风险提示公告
+  MARKED 2026-12-02 600476 *ST湘邮 湖南湘邮科技股份有限公司关于公司股票被叠加实施其他风险警示的公告
+  MARKED 2026-12-02 600187 *ST国中 关于公司股票被实施退市风险警示及其他风险警示相关事项的进展公告
+  MARKED 2026-12-01 600370 *ST三房 江苏三房巷聚材股份有限公司关于公司股票被实施退市风险警示及其他风险警示相关事项的进展公告
+  MARKED 2026-12-01 002592 ST八菱 关于公司股票被实施其他风险警示相关事项的进展公告
+  MARKED 2026-12-01 600289 ST信通 亿阳信通关于公司股票继续被实施其他风险警示相关事项的进展公告
+  MARKED 2026-12-01 600745 *ST闻泰 关于公司股票被实施其他风险警示的进展公告
+  MARKED 2026-12-01 603359 *ST东珠 东珠生态环保股份有限公司关于公司股票被实施退市风险警示及其他风险警示相关事项的进展公告
+  MARKED 2026-12-01 603922 ST金鸿顺 金鸿顺关于公司股票被实施其他风险警示相关事项的进展公告
+  MARKED 2026-12-01 000078 ST海王 关于股票交易被实施其他风险警示相关事项的进展公告
+  MARKED 2026-12-01 601010 ST文峰 关于公司股票被实施其他风险警示的进展公告
+  MARKED 2026-12-01 000698 ST沈化 沈阳化工股份有限公司关于申请撤销其他风险警示的公告
+
+== 候选PDF字段抽取（生效日/变更后简称；抽不出=未核实） ==
+  2026-12-12 002305 *ST南置 | 关于公司股票交易撤销退市风险警示及继续实施其他风险警示暨股票停复牌的公告
+    pdf_http=200 bytes=140679 effective=2026-12-15 name_after=ST南置 isST_after=1 class=pending evidence=['自2026年12月15日开市起撤销退市风险警示，继续实施其他风险警示，股票简称由“*ST南置”变更为“ST南置”']
+  2026-12-08 603778 国晟科技 | 关于实施其他风险警示暨停牌的公告
+    pdf_http=200 bytes=125806 effective=2026-12-09 name_after=ST国晟 isST_after=1 class=effective evidence=['实施起始日：2026年12月9日', '实施后A股简称：ST国晟']
+  2026-12-03 000877 天山股份 | 关于公司股票将被实施其他风险警示暨停复牌的公告
+    pdf_http=200 bytes=131624 effective=None name_after=None isST_after=None class=unknown_unverified evidence=[]
+  2026-12-02 000698 ST沈化 | 关于公司股票交易撤销其他风险警示暨停复牌的公告
+    pdf_http=200 bytes=190183 effective=None name_after=沈阳化工 isST_after=0 class=unknown_unverified evidence=['简称由“ST沈化”变更为“沈阳化工”']
+
+funnel_stage3 candidates=4 pending=1 effective=1 unknown_unverified=2
+== 已公告待生效清单（effective>asof；本窗扫描口径） ==
+  PENDING 002305 *ST南置 ann=2026-12-12 effective=2026-12-15 name_after=ST南置 isST_after=1 title=关于公司股票交易撤销退市风险警示及继续实施其他风险警示暨股票停复牌的公告
+  UNKNOWN 000877 天山股份 ann=2026-12-03 title=关于公司股票将被实施其他风险警示暨停复牌的公告 effective=未核实 name_after=None
+  UNKNOWN 000698 ST沈化 ann=2026-12-02 title=关于公司股票交易撤销其他风险警示暨停复牌的公告 effective=未核实 name_after=沈阳化工
+
+== 当前名称对照（新浪hq，候选单批；待生效简称不应已出现在当前名） ==
+sina_hq http=200 requested=4
+  sz002305 name_now=*ST南置 class=pending name_after=ST南置 effective=2026-12-15
+  sh603778 name_now=ST国晟 class=effective name_after=ST国晟 effective=2026-12-09
+  sz000877 name_now=ST天山 class=unknown_unverified name_after=None effective=None
+  sz000698 name_now=沈阳化工 class=unknown_unverified name_after=沈阳化工 effective=None
+
+== 离线断言 ==
+  PASS 002305句式 effective=2026-12-15 name_after=ST南置 isST_after=1(撤销退市≠摘帽)
+  PASS 002305 asof=12-14 分类=pending（不进当前名称集差集）
+  PASS 002305 生效日后分类=effective
+  PASS 603778句式 effective=2026-12-09 name_after=ST国晟
+  PASS 603778 asof=12-14 分类=effective（已进名称集，2693差集added）
+  PASS 提示性公告抽不出 -> unknown_unverified不猜
+  PASS 公告日不作生效日：classify只吃effective字段
+assertions 7/7 PASS
+
+network_calls=7 stopped=[] trials=1 formal_pass=0 cron_attached=0 panel_modified=0
