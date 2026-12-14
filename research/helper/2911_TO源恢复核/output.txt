@@ -1,0 +1,24 @@
+PRIOR report=/home/hatch/workspace/goals/goal-4/hidden_files/helper-20261215-0017/prior/2906_MID纸面前置_report.md
+PRIOR output=/home/hatch/workspace/goals/goal-4/hidden_files/helper-20261215-0017/prior/2906_MID纸面前置_output.txt
+
+断供段 rows=2316429 finite=2301535 rate=99.3570% last_finite=2026-12-08
+断供段 sina_rows=12766 finite=0 zero_days=4 dates=2026-12-09,2026-12-10,2026-12-11,2026-12-14
+历史口径 cache_rate=99.9076% p50=1.6773 p99=20.5054 max=91.6783 q33=1.5241 q67=2.564
+自洽代理 jump_median=0.0016% gt1=0.1585% gt20=0.0424%
+
+替代源逐项核(只清单不抓取;无证据=未核实)
+源                                     可得性                               口径                            14:30前时点                  状态
+S0 现行新浪K线补数                           已证无turnover字段(12766行有限0)          无字段                           不适用                       BLOCKED(已排除)
+S1 local_v2_cache原渠道续供                未核实(止于2026-12-08,续供渠道未明)          历史口径本身(基准)                    未核实                       未核实
+S2 Tushare daily_basic turnover_rate  未核实(未接通/权限/积分未核)                  未核实(分母/百分数待对齐)                未核实(更新时刻待实测)              未核实
+S3 BaoStock turn                      未核实(未接通)                          未核实(分母/单位待对齐)                 未核实                       未核实
+S4 东财push2系换手字段                       未核实(沙箱曾阻断,本项未重试)                  未核实                           未核实                       未核实
+S5 交易所/行情商日线接口换手字段                    未核实(具体接口未定)                       未核实                           未核实                       未核实
+S6 自算 volume/流通股本                     未核实(逐日流通股本源未接通)                   未核实(股本变动日处理待定)                未核实(依赖股本源时点)              未核实
+S7 伴随字段 isST/amount 逐日源               未核实(新浪段同为空)                       未核实                           未核实                       未核实(B4)
+
+sources_total=8 blocked_excluded=1 unverified=7 verified_available=0
+
+验收门(沿2906影子方案,数值待冻结): 连续5交易日影子;覆盖>=99%(volume>0股);到货<=t日14:30(内部目标s日21:00);中位∈[0.5,5];跳变>20%<=0.1%;重叠段相对差>1%占比<=1%;403/429停并记录
+VERDICT checklist only; no fetching; paper NOT started; formal_pass=0
+DONE
