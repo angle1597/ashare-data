@@ -3285,8 +3285,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 2498. 增量索引2489-2493：续2493格式列编号/主题/一句结论/是否过线，数字取各results.json与TODO结论。交付 research/helper/2498_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 12:35 增量索引2489-2493共5行、21项数字核对全过，正式过线0（2498_task）。
 
 ### CP节（自续写 2026-12-14 12:35，2494-2498全交；候选均带年代/成本/选择偏差注记正式过线0，只派证伪实证，不扫阈值、不换分半、不改判停）
-2499. 门开低amt滚动样本外奇偶：2492版2404口径拼接终值与周t vs等权，判年代依赖下滚动是否成立。交付 research/helper/2499_task/（report.md+run.py+output.txt，按P2固定表）
-2500. 门开低amt整手资金压力：5万/20万八槽整手奇偶终值与买不进占比，只标注可执行性不升级。交付 research/helper/2500_task/（report.md+run.py+output.txt，按P2固定表）
-2501. 确定性合并真实成本档重估：以2496显性成本中值档替代0.5%假设重跑两半终值vs等权，只标注假设敏感性不升级、实际成交未核实。交付 research/helper/2501_task/（report.md+run.py+output.txt，按P2固定表）
-2502. W4 roll50触发后收益回放：2490 roll50≤0触发后20/50笔净均与未触发对照，判滞后读数误报代价，只诊断不立规则。交付 research/helper/2502_task/（report.md+run.py+output.txt，按P2固定表）
-2503. 增量索引2494-2498：续2498格式列编号/主题/一句结论/是否过线，数字取各results.json与TODO结论。交付 research/helper/2503_task/（report.md+run.py+output.txt，按P2固定表）
+2499. 门开低amt滚动样本外奇偶：2492版2404口径拼接终值与周t vs等权，判年代依赖下滚动是否成立。交付 research/helper/2499_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 12:38 门开低amt滚动拼接奇1.4982/偶1.5288高于等权但周t不显著、年代依赖明显（奇靠2025偶靠2026），不升级正式过线0（2499_task）。
+2500. 门开低amt整手资金压力：5万/20万八槽整手奇偶终值与买不进占比，只标注可执行性不升级。交付 research/helper/2500_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 12:38 门开低amt整手5万损耗奇-3.30%/偶-5.78%买不进近0、20万损耗约1%以内，只标注不升级正式过线0（2500_task）。
+2501. 确定性合并真实成本档重估：以2496显性成本中值档替代0.5%假设重跑两半终值vs等权，只标注假设敏感性不升级、实际成交未核实。交付 research/helper/2501_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 12:38 显性成本中值0.1270%替代0.5%后确定性合并奇2.8542/偶2.6411纯假设敏感性，真实滑点未核实不升级正式过线0（2501_task）。
+2502. W4 roll50触发后收益回放：2490 roll50≤0触发后20/50笔净均与未触发对照，判滞后读数误报代价，只诊断不立规则。交付 research/helper/2502_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 12:38 W4 roll50触发为滞后确认非误报型，触发时回撤已深、其后NAV比约0.97-0.99误报代价与保护价值都小，只诊断正式过线0（2502_task）。
+2503. 增量索引2494-2498：续2498格式列编号/主题/一句结论/是否过线，数字取各results.json与TODO结论。交付 research/helper/2503_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 12:38 增量索引2494-2498共5行、19项数字核对全过，正式过线0（2503_task）。
+
+### CQ节（自续写 2026-12-14 12:38，2499-2503全交；候选均带年代/成本/选择偏差注记正式过线0，只派证伪实证，不扫阈值、不换分半、不改判停）
+2504. 门开低amt与确定性冷门袖重叠：候选同日重叠率/收益相关奇偶，判是否同一赌注不可互作独立确认。交付 research/helper/2504_task/（report.md+run.py+output.txt，按P2固定表）
+2505. 门开低amt周收益尾部：奇偶周收益分位/最差10周/周VaR与等权对照，只描述尾部。交付 research/helper/2505_task/（report.md+run.py+output.txt，按P2固定表）
+2506. 门开低amt回撤持续期奇偶：水下时长/恢复时长分布与等权对照，只描述。交付 research/helper/2506_task/（report.md+run.py+output.txt，按P2固定表）
+2507. 确定性合并滑点情景终值奇偶：2496滑点情景档（往返0/0.05/0.1/0.2%）叠显性中值重跑两半vs等权，真实滑点未核实只情景。交付 research/helper/2507_task/（report.md+run.py+output.txt，按P2固定表）
+2508. 增量索引2499-2503：续2503格式列编号/主题/一句结论/是否过线，数字取各results.json与TODO结论。交付 research/helper/2508_task/（report.md+run.py+output.txt，按P2固定表）
