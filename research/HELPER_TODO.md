@@ -3696,8 +3696,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 2810. 伪造对照：把信号日期整体平移±5/10/20个交易日，看收益是否消失（真信号应消失）。交付 research/helper/2810_日期平移/（report.md含P2固定表＋run.py＋output.txt） ✅ 2026-12-14 21:34 平移±5/10/20终值0.27-1.10五线近全0，收益随时点消失，formal_pass=0（2810_日期平移）。
 
 ### EK节（自续写 2026-12-14 21:34，2791-2810全交正式过线0；事后层校正+伪影审计+门槛重标定，不扫阈值不换分半不包装）
-2811. W4中盘深主板事后层多重校正：2789深主板42笔两半同过，置换max/Bonferroni校正本项试验族（沪深×中盘选层），判证据强度。交付 research/helper/2811_深主板多重校正/（report.md含P2固定表、run.py、output.txt）
-2812. W4中盘h15持有跳升伪影审计：2792 h=15中位5.9759逐笔贡献/截断/槽位占用归因，判跳升来源。交付 research/helper/2812_h15伪影审计/（report.md含P2固定表、run.py、output.txt）
-2813. 基准门槛重标定影响：2804示1.44源旧宇宙，按v2等权1.3631/扣成本1.2791重算五线L1门槛候选值对中盘/62/组合判定影响，只报不改门槛。交付 research/helper/2813_门槛重标定/（report.md含P2固定表、run.py、output.txt）
-2814. 纸面双轨明日预检与台账补齐：62冷门+W4中盘2026-12-15出具条件/isST延段缺口，2802纸面缺失补记方案，fail-closed不出信号。交付 research/helper/2814_纸面预检补齐/（report.md、run.py、output.txt）
-2815. DAILY_2026-12-14夜间十更：汇总今日打勾/正式过线0/明日纸面优先，更新 research/helper/DAILY_2026-12-14.md 并留2815_topic三件。交付 research/helper/2815_topic/（report.md、run.py、output.txt）
+2811. W4中盘深主板事后层多重校正：2789深主板42笔两半同过，置换max/Bonferroni校正本项试验族（沪深×中盘选层），判证据强度。交付 research/helper/2811_深主板多重校正/（report.md含P2固定表、run.py、output.txt） ✅ 2026-12-14 21:40 深主板置换max p=0.0140窄族显著但选池层p=0.0751嵌套选择未洗清，formal_pass=0不报过线（2811_深主板多重校正）。
+2812. W4中盘h15持有跳升伪影审计：2792 h=15中位5.9759逐笔贡献/截断/槽位占用归因，判跳升来源。交付 research/helper/2812_h15伪影审计/（report.md含P2固定表、run.py、output.txt） ✅ 2026-12-14 21:40 h15跳升右尾集中伪影（Top3占对数终值74.5%），不选最优不改h=1，formal_pass=0（2812_h15伪影审计）。
+2813. 基准门槛重标定影响：2804示1.44源旧宇宙，按v2等权1.3631/扣成本1.2791重算五线L1门槛候选值对中盘/62/组合判定影响，只报不改门槛。交付 research/helper/2813_门槛重标定/（report.md含P2固定表、run.py、output.txt） ✅ 2026-12-14 21:40 门槛四档36格全集零变化、仅三线两半@1.2791翻L1仍不过分半，只报不改，formal_pass=0（2813_门槛重标定）。
+2814. 纸面双轨明日预检与台账补齐：62冷门+W4中盘2026-12-15出具条件/isST延段缺口，2802纸面缺失补记方案，fail-closed不出信号。交付 research/helper/2814_纸面预检补齐/（report.md、run.py、output.txt） ✅ 2026-12-14 21:40 明日预检出具条件1/9双轨不出信号、只记BLOCKED不补填，formal_pass=0（2814_纸面预检补齐）。
+2815. DAILY_2026-12-14夜间十更：汇总今日打勾/正式过线0/明日纸面优先，更新 research/helper/DAILY_2026-12-14.md 并留2815_topic三件。交付 research/helper/2815_topic/（report.md、run.py、output.txt） ✅ 2026-12-14 21:40 DAILY夜间十更正式过线0、fail-closed维持纸面0/30、今日打勾实测771项（2815_topic）。
+
+### EL节（自续写 2026-12-14 21:40，2811-2815全交正式过线0；冻结纸面/isST补数/审计，不扫阈值不换分半不包装）
+2816. isST延段补数通道复核：12-09..14 isST/amt/Cf缺口逐字段可得源与fail-closed解除条件清单，只核通道不伪造数据。交付 research/helper/2816_isST延段通道/（report.md、run.py、output.txt）
+2817. W4中盘与62冷门纸面判据合并时钟：两轨30笔主判预计日历时长（历史信号频率）与早退役触发概率复核，诊断不改阈值。交付 research/helper/2817_纸面时钟/（report.md含P2固定表、run.py、output.txt）
+2818. 中盘83与合并247增量归因终版：剔中盘剩余164（2772）与随机同档对照合并判增量来源，formal_pass=0。交付 research/helper/2818_中盘增量归因/（report.md含P2固定表、run.py、output.txt）
+2819. 证伪/观察清单二更：2739后2791-2815新证据并入，列关闭/观察/口径陷阱增量。交付 research/helper/2819_证伪清单二更/（report.md、run.py、output.txt）
+2820. DAILY_2026-12-14夜间十一更与明日交接：汇总打勾/正式过线0/明日第一优先，更新DAILY并留2820_topic三件。交付 research/helper/2820_topic/（report.md、run.py、output.txt）
