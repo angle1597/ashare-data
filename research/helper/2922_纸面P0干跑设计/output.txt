@@ -1,0 +1,40 @@
+task=2922_纸面P0干跑设计
+mode=DRYRUN_design_only_no_formal_ledger_touched
+dryrun_order_rows=5
+step1=P0-01 2026-12-09 sh603900 -> disputed整日排除(默认) denom_delta=-1
+step2=P0-01 2026-12-09 sz001234 -> disputed整日排除(默认) denom_delta=-1
+step3=P0-01 2026-12-09 sz002999 -> disputed整日排除(默认) denom_delta=-1
+step4=P0-02 2026-12-03 sz002942 -> void排除(默认) denom_delta=-1
+step5=P0-03 2026-12-08 sz001234 -> 定版19.72收盘(entry_price=19.72,type=close) denom_delta=0
+denominator_before=15
+denominator_after_default=11
+closed_trades=0
+realized_impact=0
+p0_03_entry_close=19.72 ref_open=20.0 diff_pct=-1.40 coef=0.000710 price_source=未核实
+acceptance_rerun_items=5
+acceptance1=python research/helper/2917_纸面P0执行准备/run.py | 干跑前基线:CHECKS全True、formal_pass=0
+acceptance2=python research/helper/2912_纸面P0裁定/run.py | 干跑前基线:复核P0=3/P1=13/P2=32/total=48
+acceptance3=python research/helper/2902_纸面校验全量/run.py | 干跑前基线:48错(实质16+字段缺口32);干跑后与最新视图对照
+acceptance4=python <2896校验器:路径未核实> --view latest | 干跑后对副本最新视图:P0三类错误=0或disputed/void已排除并留证据
+acceptance5=python <修正视图校验脚本:待建未核实> | 干跑后对副本:未建成前不得宣称修复完成
+rollback_rules=4
+isolation_rules=4
+check_order_5_rows=True
+check_denom_math=True
+check_acceptance_5=True
+check_rollback_listed=True
+check_isolation_listed=True
+check_diff_-1.40pct=True
+check_coef_0.000710=True
+check_append_only_new_rows=True
+check_old_rows_except_status_unchanged=True
+check_disputed_void_not_in_denominator=True
+check_denominator_15_to_11=True
+check_p0_01_whole_day_same_direction=True
+check_p0_03_entry_19.72_close=True
+check_dryrun_marked=True
+check_copy_isolated_in_tempdir=True
+check_copy_deleted_after=True
+check_rollback_deletes_copy=True
+CHECKS_all_true=True
+formal_pass=0
