@@ -1,0 +1,23 @@
+source=/home/hatch/workspace/goals/goal-4/hidden_files/helper-0547-1215/HELPER_TODO.md
+total_lines=4121
+keyword=北向 hit_lines=10 checked_lines=5 unchecked_lines=5
+keyword=融资 hit_lines=6 checked_lines=3 unchecked_lines=3
+keyword=龙虎榜 hit_lines=7 checked_lines=4 unchecked_lines=3
+keyword=回购 hit_lines=5 checked_lines=3 unchecked_lines=2
+--- key items (verbatim) ---
+item=4 line=46 checked=True :: 4. 历史公告分类表：2021–2026 主板「控股权变更／实控人变更」「业绩预增／扭亏」「回购方案」「增持计划」「重大合同」「资产重组」，含公告日和公告时间（盘前／盘中／盘后）。 ✅ 2026-12-11 17:25 六类45598行、2021-01-01~2026-11-30覆盖2160/2160天；业绩预增标题口径低估（2734行）未核实，8/103须补方向。
+item=5 line=47 checked=False :: 5. 龙虎榜、北向持股、融资余额、股东户数四个爬虫全量回填 2021 至今，推仓库并写字段说明。 【2026-12-11 16:26 三源已推 research/helper/05_crawlers_backfill/：龙虎榜明细79126行+席位758357行、融资2531602行（缺2021-06-30源站空）、股东户数162675行，均2021至今0重复；北向源站繁忙0行未回填（2024-08-19后仅季度披露），待Actions季度快照重试，故未打勾。】
+item=15 line=59 checked=True :: 15. 龙虎榜：机构专用席位净买入、知名游资席位首次上榜，次日开盘买持 5／10 日。 ✅ 2026-12-11 17:57 机构净买证伪（12088笔H5超额-1.2772%周t-6.414、组合0.5%终值0.0047，两段皆亏）；游资无来源名单未测未核实。
+item=17 line=61 checked=False :: 17. 北向持股连续 5 日增加且股价未涨（5 日涨幅<3%），持 10／20 日。 【卡点 2026-12-11 17:52 未打勾：北向0行，源站三探针code9701服务器繁忙、Release north 404；2024-08-19后无日频、信号不可构造，证据+可复跑脚本已推 research/helper/17_north/，数据到位重测。】
+item=18 line=62 checked=True :: 18. 融资余额 5 日激增与暴跌的反向信号。 ✅ 2026-12-11 17:56 证伪（暴跌组63410笔持5净-0.43% t=-2.493篮子0.1891、激增组亦负，两端异动皆负信号，仅排雷价值；仅两融2134只）。
+item=39 line=89 checked=False :: 39. 回购专项：回购金额占市值比例、回购价上限相对现价溢价，分档测 20/60 日。 【卡点 2026-12-11 18:29 未打勾：04表无回购金额/价上限/市值字段，核心两分档n=0未核实；plan基线持20超额+1.4133%周t=0.491、篮子1.1977未过线，证据推 research/helper/39_buyback/，补正文爬取后重测。】
+item=51 line=101 checked=False :: 51. 北向持股 + 冷门池交叉。 【卡点 2026-12-11 18:54 未打勾：北向仍0行code9701，季度版每季冷门候选中位仅3只结构性过薄，证据推 research/helper/51_north_cold/。】
+item=52 line=102 checked=True :: 52. 龙虎榜机构买入 + 冷门池交叉。 ✅ 2026-12-11 19:04 龙虎榜机构×冷门证伪结构性不可用（六年交叉仅6候选日/3只，主测2.581 vs基线2.535 t=0.35）。
+item=97 line=152 checked=True :: 97. 数据卡点清仓：北向季度快照/回购三字段/激励两字段/公告方向四线各给截止日（建议2026-12-31），数据到位只测预注册首版1格、到期拿不到即关闭进DEAD_ENDS注记，83/85无全期面板直接关闭。 ✅ 2026-12-11 22:52 83/85直接关闭；北向/回购/激励/HF全量截止2026-12-31，到期关闭进DEAD_ENDS，到位只测预注册首版1格（97_data_deadline）。
+item=332 line=450 checked=True :: 332. 39 回购：按回购占市值比分档，20/60日，两段，滚动样本外。交付 research/helper/332_<主题>/（report.md 含 P2 固定表＋run.py＋output.txt）。 ✅ 2026-12-12 04:29 回购市值分母可PIT构造覆盖100%但回购金额分子全缺（0/2139），分档未核实，基线复刻39（332_buyback_size）。
+item=1337 line=1716 checked=True :: 1337. 数据完整性：2026-08-07之后数据源缺口，补源方案或标明截止，列受影响项目；交付 research/helper/1337_*/（report.md+run.py+output.txt，按P2固定表）。 ✅ 2026-12-13 05:52 真缺口=分钟线2026-08-08后84交易日+北向日频结构性终止+公告正文字段,日线已补至12-11仅3日占位,549已可复跑(1337_data-completeness)。
+item=1347 line=1730 checked=True :: 1347. 北向季度快照版信号可行性：2024-08后季度披露下北向+冷门交叉的样本量与时滞核算，只判可行性不回测选参；交付 research/helper/1347_*/（report.md+run.py+output.txt，按P2固定表）。 ✅ 2026-12-13 06:14 北向季度版策略验证不可行:快照交叉每季中位1-3只/独立季8/0季填满8槽,信息年龄中位35日与10日持有错配,本地0行覆盖未核实(1347_north-quarterly-feasibility)。
+item=1352 line=1737 checked=True :: 1352. 北向方向关闭入账：合并17/51/1347证据写关闭判据与重开条件（日频恢复或独立季达标），不回测；交付 research/helper/1352_*/（report.md+run.py+output.txt，按P2固定表）。 ✅ 2026-12-13 06:20 北向关闭入账:日频不可构造/季度交叉过薄/整季标记时滞错配,重开仅日频恢复/独立季≥20约2029Q3/升月频三条件之一(1352_north-closeout)。
+item=4017 line=4118 checked=False :: 4017. 数据源缺口清单：北向/融资/龙虎榜/回购各缺哪些区间，替代源与可行性，给出结论。交付 research/helper/4017_主题/（report.md含固定表头、run.py、output.txt，数字从脚本输出复制）
+formal_pass=0
+note=区间/行数均引自上方原文行；原文未给出的区间一律未核实，不推断。
