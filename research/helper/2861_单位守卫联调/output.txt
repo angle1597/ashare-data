@@ -1,0 +1,76 @@
+2861 单位守卫联调草案 (2857 turnover_unit+批次中位sanity 并入 2856移植版验收门)
+thresholds_cited_2857 panel_median_M=1.6773 lo=0.16773 hi=16.773 frac_lo=0.0016773 min_symbols=500 share_below_lo_max=0.1 turnover_max_pct=100.0 fixture=600sym x 4d synthetic_not_real_supplement=1
+--- CASE 0_control_percent_declared items_pass=6/6 fail_items=[] unit_guard=OK_PERCENT_NO_TRANSFORM legacy_2856_items_pass=6/6 temp_deleted=1
+    ITEM1 isST PASS valid=2400/2400 with_source=2400
+    ITEM2 amount_turnover PASS amount_valid=2400/2400 turnover_valid=2400/2400 over_cap=0 declared_unit=percent batch_median=1.35 n_symbols=600 unit_guard=OK_PERCENT_NO_TRANSFORM
+    ITEM3 Cf PASS valid=2400/2400 anchor_share_|r-1|<0.001=1.0
+    ITEM4 valid PASS bad_|R|>0.25=0 valid=2400
+    ITEM5 close_bs_universe PASS valid=2400/2400 eligible_per_date_min=598
+    ITEM6 process PASS provenance_keys=7 checks={'funnel_nonempty_dict': True, 'sources': True, 'fetched_at': True, 'http_403_429_record': True, 'no_new_data_no_commit': True, 'blocked_rows_not_formal': True, 'turnover_unit_declared': True} dup_ext=0 dup_merged=0 viol_ext=0 viol_merged_per_symbol=0
+    expect items_pass=6/6 fail_items=[] unit_guard=OK_PERCENT_NO_TRANSFORM match=1
+--- CASE 1_unit_missing items_pass=4/6 fail_items=[2, 6] unit_guard=MISSING_OR_INVALID_DECLARATION legacy_2856_items_pass=6/6 temp_deleted=1
+    ITEM1 isST PASS valid=2400/2400 with_source=2400
+    ITEM2 amount_turnover FAIL amount_valid=2400/2400 turnover_valid=2400/2400 over_cap=0 declared_unit=None batch_median=1.35 n_symbols=600 unit_guard=MISSING_OR_INVALID_DECLARATION
+    ITEM3 Cf PASS valid=2400/2400 anchor_share_|r-1|<0.001=1.0
+    ITEM4 valid PASS bad_|R|>0.25=0 valid=2400
+    ITEM5 close_bs_universe PASS valid=2400/2400 eligible_per_date_min=598
+    ITEM6 process FAIL provenance_keys=7 checks={'funnel_nonempty_dict': True, 'sources': True, 'fetched_at': True, 'http_403_429_record': True, 'no_new_data_no_commit': True, 'blocked_rows_not_formal': True, 'turnover_unit_declared': False} dup_ext=0 dup_merged=0 viol_ext=0 viol_merged_per_symbol=0
+    expect items_pass=4/6 fail_items=[2, 6] unit_guard=MISSING_OR_INVALID_DECLARATION match=1
+--- CASE 2_unit_invalid_variant_pct items_pass=4/6 fail_items=[2, 6] unit_guard=MISSING_OR_INVALID_DECLARATION legacy_2856_items_pass=6/6 temp_deleted=1
+    ITEM1 isST PASS valid=2400/2400 with_source=2400
+    ITEM2 amount_turnover FAIL amount_valid=2400/2400 turnover_valid=2400/2400 over_cap=0 declared_unit=pct batch_median=1.35 n_symbols=600 unit_guard=MISSING_OR_INVALID_DECLARATION
+    ITEM3 Cf PASS valid=2400/2400 anchor_share_|r-1|<0.001=1.0
+    ITEM4 valid PASS bad_|R|>0.25=0 valid=2400
+    ITEM5 close_bs_universe PASS valid=2400/2400 eligible_per_date_min=598
+    ITEM6 process FAIL provenance_keys=7 checks={'funnel_nonempty_dict': True, 'sources': True, 'fetched_at': True, 'http_403_429_record': True, 'no_new_data_no_commit': True, 'blocked_rows_not_formal': True, 'turnover_unit_declared': False} dup_ext=0 dup_merged=0 viol_ext=0 viol_merged_per_symbol=0
+    expect items_pass=4/6 fail_items=[2, 6] unit_guard=MISSING_OR_INVALID_DECLARATION match=1
+--- CASE 3_fraction_misfill_declared_percent items_pass=5/6 fail_items=[2] unit_guard=SUSPECT_FRACTION_MISFILL legacy_2856_items_pass=6/6 temp_deleted=1
+    ITEM1 isST PASS valid=2400/2400 with_source=2400
+    ITEM2 amount_turnover FAIL amount_valid=2400/2400 turnover_valid=2400/2400 over_cap=0 declared_unit=percent batch_median=0.0135 n_symbols=600 unit_guard=SUSPECT_FRACTION_MISFILL
+    ITEM3 Cf PASS valid=2400/2400 anchor_share_|r-1|<0.001=1.0
+    ITEM4 valid PASS bad_|R|>0.25=0 valid=2400
+    ITEM5 close_bs_universe PASS valid=2400/2400 eligible_per_date_min=598
+    ITEM6 process PASS provenance_keys=7 checks={'funnel_nonempty_dict': True, 'sources': True, 'fetched_at': True, 'http_403_429_record': True, 'no_new_data_no_commit': True, 'blocked_rows_not_formal': True, 'turnover_unit_declared': True} dup_ext=0 dup_merged=0 viol_ext=0 viol_merged_per_symbol=0
+    expect items_pass=5/6 fail_items=[2] unit_guard=SUSPECT_FRACTION_MISFILL match=1
+--- CASE 4_declaration_mismatch_percent_values_as_fraction items_pass=5/6 fail_items=[2] unit_guard=DECLARATION_MISMATCH_NO_CONVERSION legacy_2856_items_pass=6/6 temp_deleted=1
+    ITEM1 isST PASS valid=2400/2400 with_source=2400
+    ITEM2 amount_turnover FAIL amount_valid=2400/2400 turnover_valid=2400/2400 over_cap=0 declared_unit=fraction batch_median=1.35 n_symbols=600 unit_guard=DECLARATION_MISMATCH_NO_CONVERSION
+    ITEM3 Cf PASS valid=2400/2400 anchor_share_|r-1|<0.001=1.0
+    ITEM4 valid PASS bad_|R|>0.25=0 valid=2400
+    ITEM5 close_bs_universe PASS valid=2400/2400 eligible_per_date_min=598
+    ITEM6 process PASS provenance_keys=7 checks={'funnel_nonempty_dict': True, 'sources': True, 'fetched_at': True, 'http_403_429_record': True, 'no_new_data_no_commit': True, 'blocked_rows_not_formal': True, 'turnover_unit_declared': True} dup_ext=0 dup_merged=0 viol_ext=0 viol_merged_per_symbol=0
+    expect items_pass=5/6 fail_items=[2] unit_guard=DECLARATION_MISMATCH_NO_CONVERSION match=1
+--- CASE 5_honest_fraction_converted items_pass=6/6 fail_items=[] unit_guard=OK_FRACTION_CONVERTED_X100 legacy_2856_items_pass=6/6 temp_deleted=1
+    ITEM1 isST PASS valid=2400/2400 with_source=2400
+    ITEM2 amount_turnover PASS amount_valid=2400/2400 turnover_valid=2400/2400 over_cap=0 declared_unit=fraction batch_median=0.0135 n_symbols=600 unit_guard=OK_FRACTION_CONVERTED_X100 turnover_transform=fraction_x100 median_before=0.0135 median_after=1.35 max_after=3
+    ITEM3 Cf PASS valid=2400/2400 anchor_share_|r-1|<0.001=1.0
+    ITEM4 valid PASS bad_|R|>0.25=0 valid=2400
+    ITEM5 close_bs_universe PASS valid=2400/2400 eligible_per_date_min=598
+    ITEM6 process PASS provenance_keys=7 checks={'funnel_nonempty_dict': True, 'sources': True, 'fetched_at': True, 'http_403_429_record': True, 'no_new_data_no_commit': True, 'blocked_rows_not_formal': True, 'turnover_unit_declared': True} dup_ext=0 dup_merged=0 viol_ext=0 viol_merged_per_symbol=0
+    expect items_pass=6/6 fail_items=[] unit_guard=OK_FRACTION_CONVERTED_X100 match=1
+--- CASE 6_mixed_30pct_fraction_rows items_pass=5/6 fail_items=[2] unit_guard=SUSPECT_MIXED_UNIT_ROWS legacy_2856_items_pass=6/6 temp_deleted=1
+    ITEM1 isST PASS valid=2400/2400 with_source=2400
+    ITEM2 amount_turnover FAIL amount_valid=2400/2400 turnover_valid=2400/2400 over_cap=0 declared_unit=percent batch_median=1.175 n_symbols=600 unit_guard=SUSPECT_MIXED_UNIT_ROWS
+    ITEM3 Cf PASS valid=2400/2400 anchor_share_|r-1|<0.001=1.0
+    ITEM4 valid PASS bad_|R|>0.25=0 valid=2400
+    ITEM5 close_bs_universe PASS valid=2400/2400 eligible_per_date_min=598
+    ITEM6 process PASS provenance_keys=7 checks={'funnel_nonempty_dict': True, 'sources': True, 'fetched_at': True, 'http_403_429_record': True, 'no_new_data_no_commit': True, 'blocked_rows_not_formal': True, 'turnover_unit_declared': True} dup_ext=0 dup_merged=0 viol_ext=0 viol_merged_per_symbol=0
+    expect items_pass=5/6 fail_items=[2] unit_guard=SUSPECT_MIXED_UNIT_ROWS match=1
+--- CASE 7_overscale_x100_declared_percent items_pass=5/6 fail_items=[2] unit_guard=SUSPECT_X100_OVERSCALE legacy_2856_items_pass=5/6 temp_deleted=1
+    ITEM1 isST PASS valid=2400/2400 with_source=2400
+    ITEM2 amount_turnover FAIL amount_valid=2400/2400 turnover_valid=960/2400 over_cap=1440 declared_unit=percent batch_median=135 n_symbols=600 unit_guard=SUSPECT_X100_OVERSCALE
+    ITEM3 Cf PASS valid=2400/2400 anchor_share_|r-1|<0.001=1.0
+    ITEM4 valid PASS bad_|R|>0.25=0 valid=2400
+    ITEM5 close_bs_universe PASS valid=2400/2400 eligible_per_date_min=598
+    ITEM6 process PASS provenance_keys=7 checks={'funnel_nonempty_dict': True, 'sources': True, 'fetched_at': True, 'http_403_429_record': True, 'no_new_data_no_commit': True, 'blocked_rows_not_formal': True, 'turnover_unit_declared': True} dup_ext=0 dup_merged=0 viol_ext=0 viol_merged_per_symbol=0
+    expect items_pass=5/6 fail_items=[2] unit_guard=SUSPECT_X100_OVERSCALE match=1
+--- CASE 8_narrow_batch_40sym_2856_scale items_pass=5/6 fail_items=[2] unit_guard=INDETERMINATE_SMALL_OR_NARROW_BATCH legacy_2856_items_pass=6/6 temp_deleted=1
+    ITEM1 isST PASS valid=160/160 with_source=160
+    ITEM2 amount_turnover FAIL amount_valid=160/160 turnover_valid=160/160 over_cap=0 declared_unit=percent batch_median=1.35 n_symbols=40 unit_guard=INDETERMINATE_SMALL_OR_NARROW_BATCH
+    ITEM3 Cf PASS valid=160/160 anchor_share_|r-1|<0.001=1.0
+    ITEM4 valid PASS bad_|R|>0.25=0 valid=160
+    ITEM5 close_bs_universe PASS valid=160/160 eligible_per_date_min=38
+    ITEM6 process PASS provenance_keys=7 checks={'funnel_nonempty_dict': True, 'sources': True, 'fetched_at': True, 'http_403_429_record': True, 'no_new_data_no_commit': True, 'blocked_rows_not_formal': True, 'turnover_unit_declared': True} dup_ext=0 dup_merged=0 viol_ext=0 viol_merged_per_symbol=0
+    expect items_pass=5/6 fail_items=[2] unit_guard=INDETERMINATE_SMALL_OR_NARROW_BATCH match=1
+SUMMARY control_6of6=1 honest_fraction_6of6=1 negative_intercepted=7/7 fraction_misfill_legacy_2856_pass=6/6 merged_pass=5/6 temp_dirs_deleted=1 no_fixture_in_delivery_dir=1
+OVERALL item=2861 cases=9 matched=9/9 control=6/6 negative_intercepted=7/7 six_item_numerics_unchanged=1 draft_not_replacing_formal=1 formal_pass=0
