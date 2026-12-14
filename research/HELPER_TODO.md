@@ -3899,8 +3899,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 2960. DAILY_2026-12-15十二更与当日交接：汇总2956-2959打勾/正式过线0/当日第一优先，更新DAILY_2026-12-15并留2960_topic三件。交付 research/helper/2960_topic/（report.md、run.py、output.txt） ✅ 2026-12-15 01:22 DAILY_2026-12-15十二更今日打勾60正式过线0纸面0/30，当日isST补数+验收实跑第一，formal_pass=0（2960_topic）。
 
 ### FK节（自续写 2026-12-15 01:22，2956-2960全交正式过线0；TO源桌面核汇总+值班演练入台账，不扫阈值不换分半不包装）
-2961. TO源桌面核汇总台账：S1-S7逐源桌面核结论汇总入台账（各源unverified计数/证据缺失/下一步），只台账不抓取不启动纸面。交付 research/helper/2961_TO源桌面核汇总/（report.md含P2固定表、run.py、output.txt）
-2962. 纸面P0值班演练入台账：2957演练结论入纸面P0台账字段（场景数/STOP判定/未核实项），只台账不补跑不改历史行。交付 research/helper/2962_纸面P0演练台账/（report.md含P2固定表、run.py、output.txt）
-2963. 门关值班台账接入演练：2958接入步骤做合成场景演练（标注合成、FAIL分支触发判定），只演练不回测。交付 research/helper/2963_门关台账接入演练/（report.md含P2固定表、run.py、output.txt）
-2964. MID台账接入演练入台账：2959演练结论入MID观察台账字段（场景数/触发判定），只台账不救活。交付 research/helper/2964_MID接入演练台账/（report.md含P2固定表、run.py、output.txt）
-2965. DAILY_2026-12-15十三更与当日交接：汇总2961-2964打勾/正式过线0/当日第一优先，更新DAILY_2026-12-15并留2965_topic三件。交付 research/helper/2965_topic/（report.md、run.py、output.txt）
+2961. TO源桌面核汇总台账：S1-S7逐源桌面核结论汇总入台账（各源unverified计数/证据缺失/下一步），只台账不抓取不启动纸面。交付 research/helper/2961_TO源桌面核汇总/（report.md含P2固定表、run.py、output.txt） ✅ 2026-12-15 01:30 TO源S1-S7桌面核汇总42格unverified42/pass0，0源已核实可用不得进影子、MID纸面维持BLOCKED，formal_pass=0（2961_TO源桌面核汇总）。
+2962. 纸面P0值班演练入台账：2957演练结论入纸面P0台账字段（场景数/STOP判定/未核实项），只台账不补跑不改历史行。交付 research/helper/2962_纸面P0演练台账/（report.md含P2固定表、run.py、output.txt） ✅ 2026-12-15 01:30 纸面P0演练入台账31合成场景STOP28/28、正常3不触发不升级，B1/V1/V2仍未核实，formal_pass=0（2962_纸面P0演练台账）。
+2963. 门关值班台账接入演练：2958接入步骤做合成场景演练（标注合成、FAIL分支触发判定），只演练不回测。交付 research/helper/2963_门关台账接入演练/（report.md含P2固定表、run.py、output.txt） ✅ 2026-12-15 01:30 门关台账接入合成演练6组空模板未判定/填满待判定/FAIL4/4停人工核不出信号，只演练不回测，formal_pass=0（2963_门关台账接入演练）。
+2964. MID台账接入演练入台账：2959演练结论入MID观察台账字段（场景数/触发判定），只台账不救活。交付 research/helper/2964_MID接入演练台账/（report.md含P2固定表、run.py、output.txt） ✅ 2026-12-15 01:30 MID接入演练入台账违反即停8/8、合规不触发1/1，复活BLOCKED只台账不救活，formal_pass=0（2964_MID接入演练台账）。
+2965. DAILY_2026-12-15十三更与当日交接：汇总2961-2964打勾/正式过线0/当日第一优先，更新DAILY_2026-12-15并留2965_topic三件。交付 research/helper/2965_topic/（report.md、run.py、output.txt） ✅ 2026-12-15 01:30 DAILY_2026-12-15十三更今日打勾65正式过线0纸面0/30，当日isST补数+验收实跑第一，formal_pass=0（2965_topic）。
+
+### FL节（自续写 2026-12-15 01:30，2961-2965全交正式过线0；TO证据补齐排序+纸面P0前置核对+演练台账复核，不扫阈值不换分半不包装）
+2966. TO证据补齐优先级排序：2961汇总42格按梯队/门类排补证顺序与每格证据类型，只排序不抓取不启动纸面。交付 research/helper/2966_TO补证排序/（report.md含P2固定表、run.py、output.txt）
+2967. 纸面P0补跑前置核对表：B1/V1/V2逐项前置条件/证据/判定线核对表，只核对不补跑不改历史行不宣称通过。交付 research/helper/2967_纸面P0前置核对/（report.md含P2固定表、run.py、output.txt）
+2968. 门关演练结果入判据台账：2963演练结论入台账字段（场景/判定/FAIL触发），只台账不回测。交付 research/helper/2968_门关演练入台账/（report.md含P2固定表、run.py、output.txt）
+2969. MID台账全字段一致性复核：2964入账后MID台账字段与2939/2959结论一致性复核，只核对不救活。交付 research/helper/2969_MID台账一致性/（report.md含P2固定表、run.py、output.txt）
+2970. DAILY_2026-12-15十四更与当日交接：汇总2966-2969打勾/正式过线0/当日第一优先，更新DAILY_2026-12-15并留2970_topic三件。交付 research/helper/2970_topic/（report.md、run.py、output.txt）
