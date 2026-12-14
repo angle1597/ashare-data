@@ -1,0 +1,17 @@
+=== 4029 试验台账首批登记 (4024模板19字段, 只登记不重算) ===
+台账计数规则(4024): N = max(15000, 存量回填可核展开数未核实) + 启用后新试验展开数之和
+登记行数=8 trial_id唯一=True ids=['4021-01', '4022-01', '4023-01', '4024-01', '4025-01', '4026-01', '4027-01', '4028-01']
+4021-01 status=已跑 字段键覆盖19/19 mechanism已填=True param_cells=1 seeds=deterministic expanded=0 pending=[] -> PASS
+4022-01 status=已跑 字段键覆盖19/19 mechanism已填=True param_cells=1 seeds=deterministic expanded=0 pending=[] -> PASS
+4023-01 status=已跑 字段键覆盖19/19 mechanism已填=True param_cells=1 seeds=deterministic expanded=0 pending=[] -> PASS
+4024-01 status=已跑 字段键覆盖19/19 mechanism已填=True param_cells=1 seeds=[4024] expanded=0 pending=[] -> PASS
+4025-01 status=已跑 字段键覆盖19/19 mechanism已填=True param_cells=1 seeds=deterministic expanded=0 pending=[] -> PASS
+4026-01 status=预注册 字段键覆盖19/19 pending_fields=['cost_slippage', 'param_grid', 'param_cells', 'seeds', 'trial_count_expanded'] param_cells=未核实待回填 seeds=未核实待回填 expanded=未核实待回填 -> PRE_REGISTERED_PENDING
+4027-01 status=预注册 字段键覆盖19/19 pending_fields=['entry_exit', 'cost_slippage', 'param_grid', 'param_cells', 'seeds', 'trial_count_expanded'] param_cells=未核实待回填 seeds=未核实待回填 expanded=未核实待回填 -> PRE_REGISTERED_PENDING
+4028-01 status=预注册 字段键覆盖19/19 pending_fields=['cost_slippage', 'param_grid', 'param_cells', 'seeds', 'trial_count_expanded'] param_cells=未核实待回填 seeds=未核实待回填 expanded=未核实待回填 -> PRE_REGISTERED_PENDING
+已完成登记(4021-4025)=5 预登记待回填(4026-4028)=3
+已核展开数之和=0 (五项均为非收益试验: 记账/字段/台账/规范/汇总)
+N下限维持: max(15000,未核实)+0=15000 (4026-4028展开数未核实未计入, 待回填确认)
+ledger_csv=ledger.csv rows=8 cols=19
+ledger_validation=PASS (已完成5行完整校验通过; 预登记3行pending字段如上, 待report回填后复验)
+formal_pass=0
