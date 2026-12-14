@@ -4005,7 +4005,7 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 3035. 冷门池v2 近30日纸面跟踪逐笔盈亏。交付 research/helper/3035_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制）
 3036. 冷门池v2 涨停买不进比例与替补规则。交付 research/helper/3036_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制）
 3037. 冷门池v2 vs 主板等权对照组 逐年。交付 research/helper/3037_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制）
-3038. K1 随机命中率 0.22% 复算并解释 0.221% vs 0.217%。交付 research/helper/3038_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制）
+3038. K1 随机命中率 0.22% 复算并解释 0.221% vs 0.217%。交付 research/helper/3038_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制） ✅ 2026-12-15 03:32 v2复现1519/687993=0.2208%≈0.221%，0.217%为旧宇宙长面板0.2166%四舍五入，1661笔未复现标未核实，formal_pass=0（3038_K1随机命中率）。
 3039. K2 主板等权2021-01~2026-11终值 1.41–1.44 复算。交付 research/helper/3039_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制） ✅ 2026-12-15 03:27 PIT等权终值1.3397复现434/472规范值，当日过滤1.5130≈K2毛1.5202，1.41-1.44为旧宇宙/扣成本口径不再作锚，formal_pass=0（3039_K2等权终值复算）。
 3040. 含退市股票对结果影响：剔除 vs 保留。交付 research/helper/3040_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制）
 3041. 最近财报不亏过滤的增量贡献。交付 research/helper/3041_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制）
