@@ -1,0 +1,23 @@
+PANEL cache_full5_v2 shape=(1500, 3446) days 2020-09-28..2026-12-08 syms=3446
+PANEL last_day=2026-12-08 C_finite=3192 close_bs_finite=3194 isST_true=140
+PANEL has_2026-12-09..14=[False, False, False, False]
+GAP cols=['date', 'symbol', 'open', 'high', 'low', 'close', 'volume_shares', 'prev_close'] rows=12766 dup=0 nulls=0
+GAP 2026-12-09 rows=3192/3446 missing_syms=254 main_prefix_ok=True
+GAP 2026-12-10 rows=3192/3446 missing_syms=254 main_prefix_ok=True
+GAP 2026-12-11 rows=3191/3446 missing_syms=255 main_prefix_ok=True
+GAP 2026-12-14 rows=3191/3446 missing_syms=255 main_prefix_ok=True
+GAP done_lines=3446 failures=['sz002797', 'sz002798', 'sz002799'] failures_recovered_in_gap14=[True, True, True]
+GAP prev_close_check 2026-12-10 vs close 2026-12-09: n=3192 mismatch=0
+GAP prev_close_check 2026-12-11 vs close 2026-12-10: n=3191 mismatch=0
+GAP prev_close_check 2026-12-14 vs close 2026-12-11: n=3190 mismatch=0
+GAP ohlc_sanity_bad=0 fields_absent=isST,amount,turnover,liqaShare,CAP,valid,Cf(qfq),isST_source
+FIN rows=108278 pubDate 2018-04-04..2026-10-31 statDate_max=2026-09-30
+FIN liqaShare PIT pub<2026-12-11: coverage=3396/3446 stale>400d=173 age_median=43d
+FIN liqaShare PIT pub<2026-12-14: coverage=3396/3446 stale>400d=173 age_median=46d
+DIAG note: unadjusted proxy, isST/valid/Cf omitted, NOT formal signal
+DIAG s=2026-12-11 rows=3191 R>=9.5%=56 first_board&close>=3=40 rp60_diag<=0.5=20 CAP_diag_elig=2916 q1=37.77yi q2=100.95yi mid=5
+DIAG s=2026-12-11 en=2026-12-14 open_band[0.96,0.97]_diag=0 (mid候选开盘比=[1.0178, 1.0152, 0.9974, 1.0363, 1.0259])
+DIAG s=2026-12-14 rows=3191 R>=9.5%=49 first_board&close>=3=33 rp60_diag<=0.5=13 CAP_diag_elig=2926 q1=38.08yi q2=101.14yi mid=7
+FORMAL queue: s>=2026-12-14 en>=2026-12-15; s=2026-12-11/en=2026-12-14 OUT_OF_QUEUE + BLOCKED_LATE(19:52核对,09:25-35窗已过,无台账行)
+FORMAL s=2026-12-14 blockers: BLOCKED_ISST_UNKNOWN(isST/isST_source缺,12-09起新浪段全空) Cf_qfq缺(价>=3/R/rp60/CAP_old/开盘带分母) valid字段缺 CAP合格宇宙不可按冻结口径构建 en=2026-12-15开盘未发生
+FORMAL formal_candidates=0 settled=0/30 unchanged formal_pass=0 trials_new_backtest=0 paper_only=1
