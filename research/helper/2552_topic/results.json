@@ -1,0 +1,904 @@
+{
+ "task": "2552 data-leakage static audit of core engine + recent helper scripts, formal_pass=0",
+ "audit_not_backtest": true,
+ "scripts": {
+  "2517": {
+   "path": "~/workspace/helper2517/run.py",
+   "lines": 426,
+   "sha256": "2f766001d3ad325c811d3f78dbc88c1b3f525cb520831dadeb68380fd7a36b8c",
+   "evidence_lines": {
+    "signal_lag": [
+     108,
+     165
+    ],
+    "mask_s": [
+     109,
+     110,
+     126,
+     290
+    ],
+    "amt_raw20": [
+     87
+    ],
+    "pct_within": [
+     93
+    ],
+    "isST_RAW": [
+     39
+    ],
+    "cold_RAW_gate": [
+     92
+    ],
+    "w4_Cf_gate": [
+     166
+    ],
+    "entry_open": [
+     129,
+     169
+    ],
+    "fin_fields": [],
+    "adj_annot": [],
+    "neg_shift": [],
+    "rolling": [
+     71
+    ],
+    "d_evidence": []
+   },
+   "checks": {
+    "A": {
+     "verdict": "通过",
+     "note": "信号s=t-1: mask[s]/above[s]/amt_raw[t-1]排序, amt_raw=20日尾随均(rsum窗口含s及以前), r20/off60/hi60尾随, pct_within逐日横截面, elig含ISST[s]/RAW[s]>=3; 无财报/亏损字段(公告日口径不适用, 但纪律的亏损过滤亦未实现, 非泄露是缺口); isST逐日字段409可信, 修订口径未核实(P4遗留)"
+    },
+    "B": {
+     "verdict": "风险",
+     "note": "面板OCHLV复权口径脚本与report全无标注(qfq/hfq/分红字样0命中), 未核实; 冷门价门用RAW=close_bs, W4价门用面板Cf>=3, RAW/面板混用且两袖不一致; 收益/信号多为同面板比值(r20/off60/rp60/ent_adj=P[t-1]*O[t]/Cf[t-1]/C[x]/O[en]), 乘性复权因子大体抵消, 但现金分红前复权为减性调整不完全抵消, 未来分红对历史信号水平的扭曲量未核实"
+    },
+    "C": {
+     "verdict": "通过",
+     "note": "入场价=次日开盘O[t](冷门)/O[en](W4), 信号日收盘后决策; tradable_entry[t]开盘跳空<9.5%与W4低开带O[en]/Cf[t] in [0.96,0.97]均为入场日竞价已知量, 非未来信息, 但执行窗口窄(09:25决策)属可执行性非泄露"
+    },
+    "E": {
+     "verdict": "通过",
+     "note": "无shift(-)/roll/bfill/center=True; rolling(20/250)默认尾随含当日, above[s]在s收盘已知、t开盘入场(62号above[t]同日前视已修正口径); Cf缺失前向填充只用过去; rsum尾随窗口"
+    },
+    "D": {
+     "verdict": "通过",
+     "note": "周相关/同跌诊断, 统计量事后计算但不立规则不选参"
+    }
+   },
+   "flags": []
+  },
+  "2539": {
+   "path": "~/workspace/goals/goal-4/hidden_files/helper-1307/2539_topic/run.py",
+   "lines": 405,
+   "sha256": "b1901b8455abe36876dc2b05ceb354be1e98c3e57b1bc66bcd5705960f65baf5",
+   "evidence_lines": {
+    "signal_lag": [
+     110,
+     160
+    ],
+    "mask_s": [
+     111,
+     112,
+     127
+    ],
+    "amt_raw20": [
+     88
+    ],
+    "pct_within": [
+     95
+    ],
+    "isST_RAW": [
+     43
+    ],
+    "cold_RAW_gate": [
+     5,
+     61,
+     94
+    ],
+    "w4_Cf_gate": [
+     161
+    ],
+    "entry_open": [
+     130,
+     164
+    ],
+    "fin_fields": [],
+    "adj_annot": [],
+    "neg_shift": [],
+    "rolling": [
+     73
+    ],
+    "d_evidence": [
+     14,
+     15,
+     63
+    ]
+   },
+   "checks": {
+    "A": {
+     "verdict": "通过",
+     "note": "信号s=t-1: mask[s]/above[s]/amt_raw[t-1]排序, amt_raw=20日尾随均(rsum窗口含s及以前), r20/off60/hi60尾随, pct_within逐日横截面, elig含ISST[s]/RAW[s]>=3; 无财报/亏损字段(公告日口径不适用, 但纪律的亏损过滤亦未实现, 非泄露是缺口); isST逐日字段409可信, 修订口径未核实(P4遗留)"
+    },
+    "B": {
+     "verdict": "风险",
+     "note": "面板OCHLV复权口径脚本与report全无标注(qfq/hfq/分红字样0命中), 未核实; 冷门价门用RAW=close_bs, W4价门用面板Cf>=3, RAW/面板混用且两袖不一致; 收益/信号多为同面板比值(r20/off60/rp60/ent_adj=P[t-1]*O[t]/Cf[t-1]/C[x]/O[en]), 乘性复权因子大体抵消, 但现金分红前复权为减性调整不完全抵消, 未来分红对历史信号水平的扭曲量未核实"
+    },
+    "C": {
+     "verdict": "通过",
+     "note": "入场价=次日开盘O[t](冷门)/O[en](W4), 信号日收盘后决策; tradable_entry[t]开盘跳空<9.5%与W4低开带O[en]/Cf[t] in [0.96,0.97]均为入场日竞价已知量, 非未来信息, 但执行窗口窄(09:25决策)属可执行性非泄露"
+    },
+    "E": {
+     "verdict": "通过",
+     "note": "无shift(-)/roll/bfill/center=True; rolling(20/250)默认尾随含当日, above[s]在s收盘已知、t开盘入场(62号above[t]同日前视已修正口径); Cf缺失前向填充只用过去; rsum尾随窗口"
+    },
+    "D": {
+     "verdict": "标注",
+     "note": "参数+-20%网格为全样本事后邻域诊断, 头注写明不挑最优格/即使五线全过不报过线; 价格<3格标注违反纪律不作候选"
+    }
+   },
+   "flags": []
+  },
+  "2540": {
+   "path": "~/workspace/goals/goal-4/hidden_files/helper-1307/2540_topic/run.py",
+   "lines": 399,
+   "sha256": "de5b47903952b226562e698c24d5bbd3b4ceac33ed75a2fa3e8852ea4b74941d",
+   "evidence_lines": {
+    "signal_lag": [
+     109,
+     162
+    ],
+    "mask_s": [
+     110,
+     111,
+     128,
+     285
+    ],
+    "amt_raw20": [
+     87
+    ],
+    "pct_within": [
+     93
+    ],
+    "isST_RAW": [
+     39
+    ],
+    "cold_RAW_gate": [
+     92
+    ],
+    "w4_Cf_gate": [
+     163
+    ],
+    "entry_open": [
+     131,
+     171,
+     190,
+     309
+    ],
+    "fin_fields": [],
+    "adj_annot": [],
+    "neg_shift": [],
+    "rolling": [
+     71
+    ],
+    "d_evidence": [
+     11,
+     61
+    ]
+   },
+   "checks": {
+    "A": {
+     "verdict": "通过",
+     "note": "信号s=t-1: mask[s]/above[s]/amt_raw[t-1]排序, amt_raw=20日尾随均(rsum窗口含s及以前), r20/off60/hi60尾随, pct_within逐日横截面, elig含ISST[s]/RAW[s]>=3; 无财报/亏损字段(公告日口径不适用, 但纪律的亏损过滤亦未实现, 非泄露是缺口); isST逐日字段409可信, 修订口径未核实(P4遗留)"
+    },
+    "B": {
+     "verdict": "风险",
+     "note": "面板OCHLV复权口径脚本与report全无标注(qfq/hfq/分红字样0命中), 未核实; 冷门价门用RAW=close_bs, W4价门用面板Cf>=3, RAW/面板混用且两袖不一致; 收益/信号多为同面板比值(r20/off60/rp60/ent_adj=P[t-1]*O[t]/Cf[t-1]/C[x]/O[en]), 乘性复权因子大体抵消, 但现金分红前复权为减性调整不完全抵消, 未来分红对历史信号水平的扭曲量未核实"
+    },
+    "C": {
+     "verdict": "通过",
+     "note": "入场价=次日开盘O[t](冷门)/O[en](W4), 信号日收盘后决策; tradable_entry[t]开盘跳空<9.5%与W4低开带O[en]/Cf[t] in [0.96,0.97]均为入场日竞价已知量, 非未来信息, 但执行窗口窄(09:25决策)属可执行性非泄露"
+    },
+    "E": {
+     "verdict": "通过",
+     "note": "无shift(-)/roll/bfill/center=True; rolling(20/250)默认尾随含当日, above[s]在s收盘已知、t开盘入场(62号above[t]同日前视已修正口径); Cf缺失前向填充只用过去; rsum尾随窗口"
+    },
+    "D": {
+     "verdict": "标注",
+     "note": "滑点档位压力测试, 平衡滑点插值只标注不选档; 选股/日历与档位无关"
+    }
+   },
+   "flags": []
+  },
+  "2541": {
+   "path": "~/workspace/goals/goal-4/hidden_files/helper-1307/2541_topic/run.py",
+   "lines": 495,
+   "sha256": "4f941623cd46fd694284be0529692225246cad55ff97fa261156518dc863bedb",
+   "evidence_lines": {
+    "signal_lag": [
+     106,
+     183
+    ],
+    "mask_s": [
+     107,
+     108,
+     129,
+     291
+    ],
+    "amt_raw20": [
+     86
+    ],
+    "pct_within": [
+     92
+    ],
+    "isST_RAW": [
+     39
+    ],
+    "cold_RAW_gate": [
+     91
+    ],
+    "w4_Cf_gate": [
+     184
+    ],
+    "entry_open": [
+     143,
+     187
+    ],
+    "fin_fields": [],
+    "adj_annot": [],
+    "neg_shift": [],
+    "rolling": [
+     72
+    ],
+    "d_evidence": [
+     9,
+     64,
+     282,
+     286
+    ]
+   },
+   "checks": {
+    "A": {
+     "verdict": "通过",
+     "note": "信号s=t-1: mask[s]/above[s]/amt_raw[t-1]排序, amt_raw=20日尾随均(rsum窗口含s及以前), r20/off60/hi60尾随, pct_within逐日横截面, elig含ISST[s]/RAW[s]>=3; 无财报/亏损字段(公告日口径不适用, 但纪律的亏损过滤亦未实现, 非泄露是缺口); isST逐日字段409可信, 修订口径未核实(P4遗留)"
+    },
+    "B": {
+     "verdict": "风险",
+     "note": "面板OCHLV复权口径脚本与report全无标注(qfq/hfq/分红字样0命中), 未核实; 冷门价门用RAW=close_bs, W4价门用面板Cf>=3, RAW/面板混用且两袖不一致; 收益/信号多为同面板比值(r20/off60/rp60/ent_adj=P[t-1]*O[t]/Cf[t-1]/C[x]/O[en]), 乘性复权因子大体抵消, 但现金分红前复权为减性调整不完全抵消, 未来分红对历史信号水平的扭曲量未核实"
+    },
+    "C": {
+     "verdict": "通过",
+     "note": "入场价=次日开盘O[t](冷门)/O[en](W4), 信号日收盘后决策; tradable_entry[t]开盘跳空<9.5%与W4低开带O[en]/Cf[t] in [0.96,0.97]均为入场日竞价已知量, 非未来信息, 但执行窗口窄(09:25决策)属可执行性非泄露"
+    },
+    "E": {
+     "verdict": "通过",
+     "note": "无shift(-)/roll/bfill/center=True; rolling(20/250)默认尾随含当日, above[s]在s收盘已知、t开盘入场(62号above[t]同日前视已修正口径); Cf缺失前向填充只用过去; rsum尾随窗口"
+    },
+    "D": {
+     "verdict": "标注",
+     "note": "当日amt=开盘未知事后量, 头注+log+results三处标注容量上界, 并列前日amt(开盘已知)对照, 标注齐全; 卖出未约束亦标注"
+    }
+   },
+   "flags": []
+  },
+  "2542": {
+   "path": "~/workspace/goals/goal-4/hidden_files/helper-1307/2542_topic/run.py",
+   "lines": 351,
+   "sha256": "4dba315cf26402a25e7ccc1cc461bc641482cc48c91736430209f704dd60c07e",
+   "evidence_lines": {
+    "signal_lag": [
+     115,
+     159
+    ],
+    "mask_s": [
+     116,
+     117,
+     130
+    ],
+    "amt_raw20": [
+     95
+    ],
+    "pct_within": [
+     101
+    ],
+    "isST_RAW": [
+     37
+    ],
+    "cold_RAW_gate": [
+     100
+    ],
+    "w4_Cf_gate": [
+     160
+    ],
+    "entry_open": [
+     133,
+     163
+    ],
+    "fin_fields": [],
+    "adj_annot": [],
+    "neg_shift": [],
+    "rolling": [
+     87
+    ],
+    "d_evidence": [
+     8,
+     79,
+     224
+    ]
+   },
+   "checks": {
+    "A": {
+     "verdict": "通过",
+     "note": "信号s=t-1: mask[s]/above[s]/amt_raw[t-1]排序, amt_raw=20日尾随均(rsum窗口含s及以前), r20/off60/hi60尾随, pct_within逐日横截面, elig含ISST[s]/RAW[s]>=3; 无财报/亏损字段(公告日口径不适用, 但纪律的亏损过滤亦未实现, 非泄露是缺口); isST逐日字段409可信, 修订口径未核实(P4遗留)"
+    },
+    "B": {
+     "verdict": "风险",
+     "note": "面板OCHLV复权口径脚本与report全无标注(qfq/hfq/分红字样0命中), 未核实; 冷门价门用RAW=close_bs, W4价门用面板Cf>=3, RAW/面板混用且两袖不一致; 收益/信号多为同面板比值(r20/off60/rp60/ent_adj=P[t-1]*O[t]/Cf[t-1]/C[x]/O[en]), 乘性复权因子大体抵消, 但现金分红前复权为减性调整不完全抵消, 未来分红对历史信号水平的扭曲量未核实"
+    },
+    "C": {
+     "verdict": "通过",
+     "note": "入场价=次日开盘O[t](冷门)/O[en](W4), 信号日收盘后决策; tradable_entry[t]开盘跳空<9.5%与W4低开带O[en]/Cf[t] in [0.96,0.97]均为入场日竞价已知量, 非未来信息, 但执行窗口窄(09:25决策)属可执行性非泄露"
+    },
+    "E": {
+     "verdict": "通过",
+     "note": "无shift(-)/roll/bfill/center=True; rolling(20/250)默认尾随含当日, above[s]在s收盘已知、t开盘入场(62号above[t]同日前视已修正口径); Cf缺失前向填充只用过去; rsum尾随窗口"
+    },
+    "D": {
+     "verdict": "标注",
+     "note": "选参代码只用训练期scores argmax(检验年终值虽同批算出但不入选参), 头注标注参数族/候选集看过全期=选择层前视, 非纯样本外"
+    }
+   },
+   "flags": []
+  },
+  "2543": {
+   "path": "~/workspace/goals/goal-4/hidden_files/helper-1307/2543_topic/run.py",
+   "lines": 165,
+   "sha256": "9297edd0da04167a06f270ce413b002f7b44e0507cecce2c8eb35c8eec2da7ff",
+   "evidence_lines": {
+    "signal_lag": [],
+    "mask_s": [],
+    "amt_raw20": [],
+    "pct_within": [],
+    "isST_RAW": [],
+    "cold_RAW_gate": [],
+    "w4_Cf_gate": [],
+    "entry_open": [
+     47,
+     50,
+     52,
+     53
+    ],
+    "fin_fields": [],
+    "adj_annot": [],
+    "neg_shift": [],
+    "rolling": [],
+    "d_evidence": []
+   },
+   "checks": {
+    "A": {
+     "verdict": "标注",
+     "note": "无信号生成, 只读纸面日志与日线对账; 记录价/信号日/计划入场日时点如实呈现"
+    },
+    "B": {
+     "verdict": "风险",
+     "note": "data-3y日线open/close复权口径脚本内未标注, 未核实; 对账偏差含复权口径差的可能未排除"
+    },
+    "C": {
+     "verdict": "标注",
+     "note": "入场日开盘为对账对象本身(事后核对), 非入场决策"
+    },
+    "E": {
+     "verdict": "通过",
+     "note": "无shift/rolling; prev_close取日线字段"
+    },
+    "D": {
+     "verdict": "标注",
+     "note": "纸面跟踪对账本身为事后核对, 不产生信号; A例计划入场日=信号日且记录价为更早收盘, 属纸面日志时点问题脚本已如实呈现, 非脚本泄露"
+    }
+   },
+   "flags": []
+  },
+  "2544": {
+   "path": "~/workspace/goals/goal-4/hidden_files/helper-1307/2544_topic/run.py",
+   "lines": 496,
+   "sha256": "51a9bb228c9b11b0813d45eae5df4f8368bbea83f39f1d00ce83242eb16cb3b2",
+   "evidence_lines": {
+    "signal_lag": [
+     123,
+     208
+    ],
+    "mask_s": [
+     124,
+     125,
+     159
+    ],
+    "amt_raw20": [
+     102
+    ],
+    "pct_within": [
+     108
+    ],
+    "isST_RAW": [
+     51
+    ],
+    "cold_RAW_gate": [
+     107
+    ],
+    "w4_Cf_gate": [
+     209
+    ],
+    "entry_open": [
+     163,
+     212
+    ],
+    "fin_fields": [],
+    "adj_annot": [],
+    "neg_shift": [],
+    "rolling": [
+     87
+    ],
+    "d_evidence": [
+     17,
+     76
+    ]
+   },
+   "checks": {
+    "A": {
+     "verdict": "通过",
+     "note": "信号s=t-1: mask[s]/above[s]/amt_raw[t-1]排序, amt_raw=20日尾随均(rsum窗口含s及以前), r20/off60/hi60尾随, pct_within逐日横截面, elig含ISST[s]/RAW[s]>=3; 无财报/亏损字段(公告日口径不适用, 但纪律的亏损过滤亦未实现, 非泄露是缺口); isST逐日字段409可信, 修订口径未核实(P4遗留)"
+    },
+    "B": {
+     "verdict": "风险",
+     "note": "面板OCHLV复权口径脚本与report全无标注(qfq/hfq/分红字样0命中), 未核实; 冷门价门用RAW=close_bs, W4价门用面板Cf>=3, RAW/面板混用且两袖不一致; 收益/信号多为同面板比值(r20/off60/rp60/ent_adj=P[t-1]*O[t]/Cf[t-1]/C[x]/O[en]), 乘性复权因子大体抵消, 但现金分红前复权为减性调整不完全抵消, 未来分红对历史信号水平的扭曲量未核实"
+    },
+    "C": {
+     "verdict": "通过",
+     "note": "入场价=次日开盘O[t](冷门)/O[en](W4), 信号日收盘后决策; tradable_entry[t]开盘跳空<9.5%与W4低开带O[en]/Cf[t] in [0.96,0.97]均为入场日竞价已知量, 非未来信息, 但执行窗口窄(09:25决策)属可执行性非泄露"
+    },
+    "E": {
+     "verdict": "通过",
+     "note": "无shift(-)/roll/bfill/center=True; rolling(20/250)默认尾随含当日, above[s]在s收盘已知、t开盘入场(62号above[t]同日前视已修正口径); Cf缺失前向填充只用过去; rsum尾随窗口"
+    },
+    "D": {
+     "verdict": "标注",
+     "note": "退市代理last_trade用全面板最后成交日(未来消失信息)+持仓窗内变ST/长停牌+反事实置0, 头注/log标注事后诊断非可交易规则"
+    }
+   },
+   "flags": []
+  },
+  "2545": {
+   "path": "~/workspace/goals/goal-4/hidden_files/helper-1307/2545_topic/run.py",
+   "lines": 421,
+   "sha256": "155173e80160a3d1e7302f719b570e6a065b2a4ddefc453bdf6cbf05e3b2886b",
+   "evidence_lines": {
+    "signal_lag": [
+     116,
+     166
+    ],
+    "mask_s": [
+     117,
+     118,
+     133
+    ],
+    "amt_raw20": [
+     94
+    ],
+    "pct_within": [
+     101
+    ],
+    "isST_RAW": [
+     49
+    ],
+    "cold_RAW_gate": [
+     67,
+     100
+    ],
+    "w4_Cf_gate": [
+     167
+    ],
+    "entry_open": [
+     136,
+     170
+    ],
+    "fin_fields": [],
+    "adj_annot": [],
+    "neg_shift": [],
+    "rolling": [
+     79
+    ],
+    "d_evidence": [
+     2,
+     19,
+     69,
+     287
+    ]
+   },
+   "checks": {
+    "A": {
+     "verdict": "通过",
+     "note": "信号s=t-1: mask[s]/above[s]/amt_raw[t-1]排序, amt_raw=20日尾随均(rsum窗口含s及以前), r20/off60/hi60尾随, pct_within逐日横截面, elig含ISST[s]/RAW[s]>=3; 无财报/亏损字段(公告日口径不适用, 但纪律的亏损过滤亦未实现, 非泄露是缺口); isST逐日字段409可信, 修订口径未核实(P4遗留)"
+    },
+    "B": {
+     "verdict": "风险",
+     "note": "面板OCHLV复权口径脚本与report全无标注(qfq/hfq/分红字样0命中), 未核实; 冷门价门用RAW=close_bs, W4价门用面板Cf>=3, RAW/面板混用且两袖不一致; 收益/信号多为同面板比值(r20/off60/rp60/ent_adj=P[t-1]*O[t]/Cf[t-1]/C[x]/O[en]), 乘性复权因子大体抵消, 但现金分红前复权为减性调整不完全抵消, 未来分红对历史信号水平的扭曲量未核实"
+    },
+    "C": {
+     "verdict": "通过",
+     "note": "入场价=次日开盘O[t](冷门)/O[en](W4), 信号日收盘后决策; tradable_entry[t]开盘跳空<9.5%与W4低开带O[en]/Cf[t] in [0.96,0.97]均为入场日竞价已知量, 非未来信息, 但执行窗口窄(09:25决策)属可执行性非泄露"
+    },
+    "E": {
+     "verdict": "通过",
+     "note": "无shift(-)/roll/bfill/center=True; rolling(20/250)默认尾随含当日, above[s]在s收盘已知、t开盘入场(62号above[t]同日前视已修正口径); Cf缺失前向填充只用过去; rsum尾随窗口"
+    },
+    "D": {
+     "verdict": "标注",
+     "note": "春节窗由年内日历缺口定位(假期日历事前已知, 前5日剔除非未来收益信息), 4月年报季为日历窗; 收益剔除为事后贡献诊断已标注, 窗宽不扫"
+    }
+   },
+   "flags": []
+  },
+  "2546": {
+   "path": "~/workspace/goals/goal-4/hidden_files/helper-1307/2546_topic/run.py",
+   "lines": 477,
+   "sha256": "db12843407cd950f037d2a6e203cf267e583d57329564d0bcef86dbfb4a888e2",
+   "evidence_lines": {
+    "signal_lag": [
+     112,
+     162
+    ],
+    "mask_s": [
+     113,
+     114,
+     129
+    ],
+    "amt_raw20": [
+     90
+    ],
+    "pct_within": [
+     97
+    ],
+    "isST_RAW": [
+     43
+    ],
+    "cold_RAW_gate": [
+     5,
+     63,
+     96
+    ],
+    "w4_Cf_gate": [
+     163
+    ],
+    "entry_open": [
+     132,
+     166
+    ],
+    "fin_fields": [],
+    "adj_annot": [],
+    "neg_shift": [],
+    "rolling": [
+     75
+    ],
+    "d_evidence": [
+     2
+    ]
+   },
+   "checks": {
+    "A": {
+     "verdict": "通过",
+     "note": "信号s=t-1: mask[s]/above[s]/amt_raw[t-1]排序, amt_raw=20日尾随均(rsum窗口含s及以前), r20/off60/hi60尾随, pct_within逐日横截面, elig含ISST[s]/RAW[s]>=3; 无财报/亏损字段(公告日口径不适用, 但纪律的亏损过滤亦未实现, 非泄露是缺口); isST逐日字段409可信, 修订口径未核实(P4遗留)"
+    },
+    "B": {
+     "verdict": "风险",
+     "note": "面板OCHLV复权口径脚本与report全无标注(qfq/hfq/分红字样0命中), 未核实; 冷门价门用RAW=close_bs, W4价门用面板Cf>=3, RAW/面板混用且两袖不一致; 收益/信号多为同面板比值(r20/off60/rp60/ent_adj=P[t-1]*O[t]/Cf[t-1]/C[x]/O[en]), 乘性复权因子大体抵消, 但现金分红前复权为减性调整不完全抵消, 未来分红对历史信号水平的扭曲量未核实"
+    },
+    "C": {
+     "verdict": "通过",
+     "note": "入场价=次日开盘O[t](冷门)/O[en](W4), 信号日收盘后决策; tradable_entry[t]开盘跳空<9.5%与W4低开带O[en]/Cf[t] in [0.96,0.97]均为入场日竞价已知量, 非未来信息, 但执行窗口窄(09:25决策)属可执行性非泄露"
+    },
+    "E": {
+     "verdict": "通过",
+     "note": "无shift(-)/roll/bfill/center=True; rolling(20/250)默认尾随含当日, above[s]在s收盘已知、t开盘入场(62号above[t]同日前视已修正口径); Cf缺失前向填充只用过去; rsum尾随窗口"
+    },
+    "D": {
+     "verdict": "风险",
+     "note": "随机对照本身同池同槽无泄露, 但文件头docstring误抄2539参数邻域标题与口径(正文为2546随机对照), 标注错误需更正防误读; 种子写死"
+    }
+   },
+   "flags": []
+  },
+  "2547": {
+   "path": "~/workspace/goals/goal-4/hidden_files/helper-1307/2547_topic/run.py",
+   "lines": 642,
+   "sha256": "f5447289a41e614611aa6f8375a1895747c9ad6b23df07269796be5bbf7ac028",
+   "evidence_lines": {
+    "signal_lag": [
+     147,
+     202
+    ],
+    "mask_s": [
+     148,
+     149,
+     166
+    ],
+    "amt_raw20": [
+     123
+    ],
+    "pct_within": [
+     131
+    ],
+    "isST_RAW": [
+     53
+    ],
+    "cold_RAW_gate": [
+     130
+    ],
+    "w4_Cf_gate": [
+     203
+    ],
+    "entry_open": [
+     169,
+     206
+    ],
+    "fin_fields": [],
+    "adj_annot": [],
+    "neg_shift": [],
+    "rolling": [
+     107
+    ],
+    "d_evidence": [
+     8,
+     73,
+     95,
+     370
+    ]
+   },
+   "checks": {
+    "A": {
+     "verdict": "通过",
+     "note": "信号s=t-1: mask[s]/above[s]/amt_raw[t-1]排序, amt_raw=20日尾随均(rsum窗口含s及以前), r20/off60/hi60尾随, pct_within逐日横截面, elig含ISST[s]/RAW[s]>=3; 无财报/亏损字段(公告日口径不适用, 但纪律的亏损过滤亦未实现, 非泄露是缺口); isST逐日字段409可信, 修订口径未核实(P4遗留)"
+    },
+    "B": {
+     "verdict": "风险",
+     "note": "面板OCHLV复权口径脚本与report全无标注(qfq/hfq/分红字样0命中), 未核实; 冷门价门用RAW=close_bs, W4价门用面板Cf>=3, RAW/面板混用且两袖不一致; 收益/信号多为同面板比值(r20/off60/rp60/ent_adj=P[t-1]*O[t]/Cf[t-1]/C[x]/O[en]), 乘性复权因子大体抵消, 但现金分红前复权为减性调整不完全抵消, 未来分红对历史信号水平的扭曲量未核实"
+    },
+    "C": {
+     "verdict": "通过",
+     "note": "入场价=次日开盘O[t](冷门)/O[en](W4), 信号日收盘后决策; tradable_entry[t]开盘跳空<9.5%与W4低开带O[en]/Cf[t] in [0.96,0.97]均为入场日竞价已知量, 非未来信息, 但执行窗口窄(09:25决策)属可执行性非泄露"
+    },
+    "E": {
+     "verdict": "通过",
+     "note": "无shift(-)/roll/bfill/center=True; rolling(20/250)默认尾随含当日, above[s]在s收盘已知、t开盘入场(62号above[t]同日前视已修正口径); Cf缺失前向填充只用过去; rsum尾随窗口"
+    },
+    "D": {
+     "verdict": "标注",
+     "note": "现行业快照回填历史=非PIT, 头注/log/results标注幸存者偏差/未核实/UNMAPPED覆盖; 最大行业由全样本持仓选出再剔除重跑, 标注事后诊断非过滤规则, 标注齐全"
+    }
+   },
+   "flags": []
+  },
+  "2548": {
+   "path": "~/workspace/goals/goal-4/hidden_files/helper-1307/2548_topic/run.py",
+   "lines": 438,
+   "sha256": "796942761dafccde901a9825b3a486d7e6750b6c267de4adf18ac74193a461cb",
+   "evidence_lines": {
+    "signal_lag": [
+     153,
+     203
+    ],
+    "mask_s": [
+     154,
+     155,
+     170
+    ],
+    "amt_raw20": [
+     131
+    ],
+    "pct_within": [
+     138
+    ],
+    "isST_RAW": [
+     47
+    ],
+    "cold_RAW_gate": [
+     137
+    ],
+    "w4_Cf_gate": [
+     204
+    ],
+    "entry_open": [
+     173,
+     207
+    ],
+    "fin_fields": [],
+    "adj_annot": [],
+    "neg_shift": [],
+    "rolling": [
+     79,
+     81
+    ],
+    "d_evidence": []
+   },
+   "checks": {
+    "A": {
+     "verdict": "通过",
+     "note": "信号s=t-1: mask[s]/above[s]/amt_raw[t-1]排序, amt_raw=20日尾随均(rsum窗口含s及以前), r20/off60/hi60尾随, pct_within逐日横截面, elig含ISST[s]/RAW[s]>=3; 无财报/亏损字段(公告日口径不适用, 但纪律的亏损过滤亦未实现, 非泄露是缺口); isST逐日字段409可信, 修订口径未核实(P4遗留)"
+    },
+    "B": {
+     "verdict": "风险",
+     "note": "面板OCHLV复权口径脚本与report全无标注(qfq/hfq/分红字样0命中), 未核实; 冷门价门用RAW=close_bs, W4价门用面板Cf>=3, RAW/面板混用且两袖不一致; 收益/信号多为同面板比值(r20/off60/rp60/ent_adj=P[t-1]*O[t]/Cf[t-1]/C[x]/O[en]), 乘性复权因子大体抵消, 但现金分红前复权为减性调整不完全抵消, 未来分红对历史信号水平的扭曲量未核实"
+    },
+    "C": {
+     "verdict": "通过",
+     "note": "入场价=次日开盘O[t](冷门)/O[en](W4), 信号日收盘后决策; tradable_entry[t]开盘跳空<9.5%与W4低开带O[en]/Cf[t] in [0.96,0.97]均为入场日竞价已知量, 非未来信息, 但执行窗口窄(09:25决策)属可执行性非泄露"
+    },
+    "E": {
+     "verdict": "通过",
+     "note": "无shift(-)/roll/bfill/center=True; rolling(20/250)默认尾随含当日, above[s]在s收盘已知、t开盘入场(62号above[t]同日前视已修正口径); Cf缺失前向填充只用过去; rsum尾随窗口"
+    },
+    "D": {
+     "verdict": "通过",
+     "note": "年线分类用t-1收盘lvl/MA250判t日收益, lag方向正确无前视; 沪深300缺失用等权代理已标注非原值未核实"
+    }
+   },
+   "flags": []
+  },
+  "2549": {
+   "path": "~/workspace/goals/goal-4/hidden_files/helper-1307/2549_topic/run.py",
+   "lines": 488,
+   "sha256": "396fedbcfa4c57cc5019348f3c3291d99e24958bdb5b3f62d16e1be5af751377",
+   "evidence_lines": {
+    "signal_lag": [
+     137,
+     190
+    ],
+    "mask_s": [
+     138,
+     139,
+     154
+    ],
+    "amt_raw20": [
+     115
+    ],
+    "pct_within": [
+     122
+    ],
+    "isST_RAW": [
+     48
+    ],
+    "cold_RAW_gate": [
+     89,
+     121
+    ],
+    "w4_Cf_gate": [
+     191
+    ],
+    "entry_open": [
+     157,
+     194
+    ],
+    "fin_fields": [],
+    "adj_annot": [],
+    "neg_shift": [],
+    "rolling": [
+     100
+    ],
+    "d_evidence": [
+     11
+    ]
+   },
+   "checks": {
+    "A": {
+     "verdict": "通过",
+     "note": "信号s=t-1: mask[s]/above[s]/amt_raw[t-1]排序, amt_raw=20日尾随均(rsum窗口含s及以前), r20/off60/hi60尾随, pct_within逐日横截面, elig含ISST[s]/RAW[s]>=3; 无财报/亏损字段(公告日口径不适用, 但纪律的亏损过滤亦未实现, 非泄露是缺口); isST逐日字段409可信, 修订口径未核实(P4遗留)"
+    },
+    "B": {
+     "verdict": "风险",
+     "note": "面板OCHLV复权口径脚本与report全无标注(qfq/hfq/分红字样0命中), 未核实; 冷门价门用RAW=close_bs, W4价门用面板Cf>=3, RAW/面板混用且两袖不一致; 收益/信号多为同面板比值(r20/off60/rp60/ent_adj=P[t-1]*O[t]/Cf[t-1]/C[x]/O[en]), 乘性复权因子大体抵消, 但现金分红前复权为减性调整不完全抵消, 未来分红对历史信号水平的扭曲量未核实"
+    },
+    "C": {
+     "verdict": "通过",
+     "note": "入场价=次日开盘O[t](冷门)/O[en](W4), 信号日收盘后决策; tradable_entry[t]开盘跳空<9.5%与W4低开带O[en]/Cf[t] in [0.96,0.97]均为入场日竞价已知量, 非未来信息, 但执行窗口窄(09:25决策)属可执行性非泄露"
+    },
+    "E": {
+     "verdict": "通过",
+     "note": "无shift(-)/roll/bfill/center=True; rolling(20/250)默认尾随含当日, above[s]在s收盘已知、t开盘入场(62号above[t]同日前视已修正口径); Cf缺失前向填充只用过去; rsum尾随窗口"
+    },
+    "D": {
+     "verdict": "标注",
+     "note": "FM信号日收盘已知(PIT), 但五分位切点=全样本候选池分位且候选池含次日可交易条件, 头注/log标注事后分层非可交易过滤/不挑档, 标注齐全"
+    }
+   },
+   "flags": []
+  },
+  "2550": {
+   "path": "~/workspace/goals/goal-4/hidden_files/helper-1307/2550_topic/run.py",
+   "lines": 609,
+   "sha256": "18f2c225336dd0de4488a3cf9e92cde55cb0d2b855465113ee93d385d6b3c0f7",
+   "evidence_lines": {
+    "signal_lag": [
+     129,
+     208
+    ],
+    "mask_s": [
+     130,
+     131,
+     154,
+     355
+    ],
+    "amt_raw20": [
+     108
+    ],
+    "pct_within": [
+     114
+    ],
+    "isST_RAW": [
+     54
+    ],
+    "cold_RAW_gate": [
+     113
+    ],
+    "w4_Cf_gate": [
+     209
+    ],
+    "entry_open": [
+     157,
+     212
+    ],
+    "fin_fields": [],
+    "adj_annot": [],
+    "neg_shift": [],
+    "rolling": [
+     92
+    ],
+    "d_evidence": []
+   },
+   "checks": {
+    "A": {
+     "verdict": "通过",
+     "note": "信号s=t-1: mask[s]/above[s]/amt_raw[t-1]排序, amt_raw=20日尾随均(rsum窗口含s及以前), r20/off60/hi60尾随, pct_within逐日横截面, elig含ISST[s]/RAW[s]>=3; 无财报/亏损字段(公告日口径不适用, 但纪律的亏损过滤亦未实现, 非泄露是缺口); isST逐日字段409可信, 修订口径未核实(P4遗留)"
+    },
+    "B": {
+     "verdict": "风险",
+     "note": "面板OCHLV复权口径脚本与report全无标注(qfq/hfq/分红字样0命中), 未核实; 冷门价门用RAW=close_bs, W4价门用面板Cf>=3, RAW/面板混用且两袖不一致; 收益/信号多为同面板比值(r20/off60/rp60/ent_adj=P[t-1]*O[t]/Cf[t-1]/C[x]/O[en]), 乘性复权因子大体抵消, 但现金分红前复权为减性调整不完全抵消, 未来分红对历史信号水平的扭曲量未核实"
+    },
+    "C": {
+     "verdict": "通过",
+     "note": "入场价=次日开盘O[t](冷门)/O[en](W4), 信号日收盘后决策; tradable_entry[t]开盘跳空<9.5%与W4低开带O[en]/Cf[t] in [0.96,0.97]均为入场日竞价已知量, 非未来信息, 但执行窗口窄(09:25决策)属可执行性非泄露"
+    },
+    "E": {
+     "verdict": "通过",
+     "note": "无shift(-)/roll/bfill/center=True; rolling(20/250)默认尾随含当日, above[s]在s收盘已知、t开盘入场(62号above[t]同日前视已修正口径); Cf缺失前向填充只用过去; rsum尾随窗口"
+    },
+    "D": {
+     "verdict": "通过",
+     "note": "换手为持仓路径事后统计(昨收漂移权重), 成本档不影响选股/日历; 不立规则"
+    }
+   },
+   "flags": []
+  }
+ },
+ "tally": {
+  "通过": 40,
+  "风险": 14,
+  "标注": 11
+ },
+ "common": {
+  "A": {
+   "verdict": "通过",
+   "note": "信号s=t-1: mask[s]/above[s]/amt_raw[t-1]排序, amt_raw=20日尾随均(rsum窗口含s及以前), r20/off60/hi60尾随, pct_within逐日横截面, elig含ISST[s]/RAW[s]>=3; 无财报/亏损字段(公告日口径不适用, 但纪律的亏损过滤亦未实现, 非泄露是缺口); isST逐日字段409可信, 修订口径未核实(P4遗留)"
+  },
+  "B": {
+   "verdict": "风险",
+   "note": "面板OCHLV复权口径脚本与report全无标注(qfq/hfq/分红字样0命中), 未核实; 冷门价门用RAW=close_bs, W4价门用面板Cf>=3, RAW/面板混用且两袖不一致; 收益/信号多为同面板比值(r20/off60/rp60/ent_adj=P[t-1]*O[t]/Cf[t-1]/C[x]/O[en]), 乘性复权因子大体抵消, 但现金分红前复权为减性调整不完全抵消, 未来分红对历史信号水平的扭曲量未核实"
+  },
+  "C": {
+   "verdict": "通过",
+   "note": "入场价=次日开盘O[t](冷门)/O[en](W4), 信号日收盘后决策; tradable_entry[t]开盘跳空<9.5%与W4低开带O[en]/Cf[t] in [0.96,0.97]均为入场日竞价已知量, 非未来信息, 但执行窗口窄(09:25决策)属可执行性非泄露"
+  },
+  "E": {
+   "verdict": "通过",
+   "note": "无shift(-)/roll/bfill/center=True; rolling(20/250)默认尾随含当日, above[s]在s收盘已知、t开盘入场(62号above[t]同日前视已修正口径); Cf缺失前向填充只用过去; rsum尾随窗口"
+  }
+ },
+ "conclusion": "13脚本字段层无未来财报泄露、信号s=t-1次日开盘入场与shift方向正确、已知事后量(2541当日amt/2547现行业快照/2549全样本切点等)标注齐全; 风险=面板复权口径全无标注且冷门RAW/W4面板Cf价门混用、2546头注误抄2539, 正式过线=0"
+}
