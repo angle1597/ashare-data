@@ -1,0 +1,23 @@
+2943 门关归档接入桌面演练 (SYNTHETIC-DRYRUN 非真实数据, 只演练不回测, formal_pass=0)
+依据: 2938接入8步A1-A8 / 12字段 / F1-F4 / canonical哈希规则
+
+[PASS] S1 空模板判定: 判定=未判定 问题=12项 (不得判通过)
+[PASS] S1 空模板哈希: sha256=9ed30a0353ff240acaef6ac333ebc5644ad8ff4e6c202592299ce7f66a41f32f 与2938一致=True
+[PASS] S1 空模板哈希可复现: 缺字段/None补空串哈希相同
+[PASS] S2 合成填满判定: 判定=模板完整-待判定 (非通过/不出信号) sha256=5a9c2042a9d9947ea46d20771eae2e13233adfdba9156656b7a4253b0e6a138c
+[PASS] S3 任一字段未核实: 12字段逐一置未核实均判未判定, 异常=[]
+[PASS] S3 待填: judge_date=待填 -> 未判定
+[PASS] S3 多余字段: 多余字段 -> 未判定
+[PASS] S3 格式错: seed哈希格式错 -> 未判定
+[PASS] S4 F1合成触发: FULL=-0.01<=0 (合成) -> F1 符号线FAIL -> 停/人工核/不出信号 formal_pass=0
+[PASS] S4 F2合成触发: 最大单年占比62%>50% (合成) -> F2 集中度FAIL -> 停/人工核/不出信号 formal_pass=0
+[PASS] S4 F3合成触发: 空仓日中位年均12<30 (合成) -> F3 暴露不足 -> 停/人工核/不出信号 formal_pass=0 (顺延只一次)
+[PASS] S4 F4合成触发: 记录层哈希对不上 (合成) -> F4 证据/口径不一致 -> 停/人工核/不出信号 formal_pass=0
+[PASS] S4 F4字段不齐: 空模板/字段不齐 -> F4 未判定/停/人工核/不出信号
+[PASS] S5 改一字段哈希变: 原=5a9c2042a9d9947e... 改judge_date后=78ce7698d0fbb8a5... 不同=True
+[PASS] S5 字段顺序不影响哈希: sort_keys canonical, 顺序无关
+[PASS] S5 strip规范化: 首尾空白strip后哈希相同
+
+接入步骤演练覆盖: A1-A8 (开单空模板->冻结核对->填结果->落分支->完整性校验->算哈希->双签验算->台账登记), 本演练覆盖校验/哈希/FAIL三段
+CHECKS: 16/16 PASS
+结论: 合成演练通过, 空模板未判定/填满待判定/F1-F4停人工核不出信号, formal_pass=0 (SYNTHETIC-DRYRUN 非真实数据)
