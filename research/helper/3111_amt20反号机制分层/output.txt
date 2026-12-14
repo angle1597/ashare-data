@@ -1,0 +1,93 @@
+/home/hatch/workspace/helper3111_3115/3111_amt20反号机制分层/run.py:43: RuntimeWarning: All-NaN slice encountered
+  hi60 = np.full_like(C, np.nan); hi60[59:] = np.nanmax(sw(Hf, 60, axis=0), axis=2)
+DATA T=1500 N=3446 2020-09-28..2026-12-08
+FULL window 2021-01-04..2026-11-30 days=1431
+FUNNEL cand/day median=4.0 mean=5.89 zero_days=203/1430 cand_total=8425
+BURST_DAYS n=42/1430 cand_on_burst=2035
+DET_FULL term=2.3442 dd=-0.3350 trades=910 open_at_end=3 entries=913 entry_sh_share=0.7152 target_term=2.3442 target_sh=0.7152 target_n=913 target_closed=910
+REPLICA_OK term=2.3442 sh_share=0.7152 entries=913 closed=910
+CAND_POOL signal_candidates=8425 matured=8420 immature_excluded=5 burst_candidates=2035 nonburst=6385 executable_T1=8220 nonexecutable_T1=200
+REPLICA3101 n_all=8420 comp_spearman_all=-0.1080 target=-0.1080 comp_spearman_nonburst=-0.0430 target=-0.0430 burst_fwd_mean=-0.0403 target=-0.0403 n_burst=2035 n_nonburst=6385
+REPLICA3101_OK n=8420 comp=-0.1080 nonburst_comp=-0.0430 burst_fwd_mean=-0.0403
+REPLICA3106 amt20_pooled_nonburst=+0.0081 target=+0.0081 amt20_pooled_all=-0.0461 target=-0.0461 n_nonburst=6385 n_all=8420
+REPLICA3106_YEAR 2021 amt20_nonburst=-0.0081 target=-0.0081 amt20_all=-0.0081 target_all=-0.0081 n_nonburst=728 n_all=728
+REPLICA3106_YEAR 2022 amt20_nonburst=+0.0008 target=+0.0008 amt20_all=+0.0008 target_all=+0.0008 n_nonburst=1424 n_all=1445
+REPLICA3106_YEAR 2023 amt20_nonburst=-0.0306 target=-0.0306 amt20_all=-0.0337 target_all=-0.0337 n_nonburst=1178 n_all=1200
+REPLICA3106_YEAR 2024 amt20_nonburst=+0.0195 target=+0.0195 amt20_all=-0.0603 target_all=-0.0603 n_nonburst=893 n_all=2783
+REPLICA3106_YEAR 2025 amt20_nonburst=+0.0684 target=+0.0684 amt20_all=+0.0756 target_all=+0.0756 n_nonburst=1313 n_all=1360
+REPLICA3106_YEAR 2026 amt20_nonburst=-0.0149 target=-0.0149 amt20_all=-0.0403 target_all=-0.0403 n_nonburst=849 n_all=904
+REPLICA3106_OK amt20_pooled_nonburst=+0.0081 amt20_pooled_all=-0.0461 n_nonburst=6385 n_all=8420 yearly_ok=6/6
+SA_RANGE nonburst sa_min=0.8000 sa_max=0.9995 sa_median=0.8733 (sa=1-Pamt, 候选Pamt<=0.2故sa>=0.8)
+CUTS pooled_quintile_cuts c20=0.8260 c40=0.8555 c60=0.8912 c80=0.9316
+CUT_RULE Q1: sa<=c20; Q2: c20<sa<=c40; Q3: c40<sa<=c60; Q4: c60<sa<=c80; Q5: sa>c80 (Q5=amt20强度最高=成交额最冷)
+== POOLED_QUINTILE pooled切点 pooled五分位 (剔爆发) ==
+POOLED Q1 n=1277 mean=+0.0101 median=-0.0006 win=0.4973
+POOLED Q2 n=1277 mean=+0.0119 median=+0.0039 win=0.5255
+POOLED Q3 n=1277 mean=+0.0157 median=+0.0024 win=0.5176
+POOLED Q4 n=1277 mean=+0.0088 median=-0.0010 win=0.4957
+POOLED Q5 n=1277 mean=+0.0132 median=+0.0039 win=0.5301
+POOLED Q5minusQ1 mean_diff=+0.0031 steps=+0.0018,+0.0039,-0.0069,+0.0044 up_steps=3/4 down_steps=1/4 monotone_up=NO monotone_down=NO
+POOLED total_n=6385 overall_mean=+0.0119 overall_median=+0.0017 overall_win=0.5132
+== YEARLY_QUINTILE_POOLEDCUTS pooled切点逐年套用 ==
+-- 2021 n=728 amt20_spearman_nonburst=-0.0081 --
+YR2021 Q1 n=135 mean=+0.0201 median=-0.0015 win=0.4815
+YR2021 Q2 n=170 mean=+0.0134 median=+0.0063 win=0.5765
+YR2021 Q3 n=123 mean=+0.0330 median=+0.0049 win=0.5285
+YR2021 Q4 n=163 mean=+0.0028 median=-0.0135 win=0.4172
+YR2021 Q5 n=137 mean=+0.0140 median=+0.0083 win=0.5547
+YR2021 Q5minusQ1 mean_diff=-0.0061 steps=-0.0067,+0.0196,-0.0301,+0.0111 up_steps=2/4 down_steps=2/4 monotone_up=NO monotone_down=NO
+-- 2022 n=1424 amt20_spearman_nonburst=+0.0008 --
+YR2022 Q1 n=316 mean=+0.0173 median=+0.0130 win=0.5633
+YR2022 Q2 n=240 mean=+0.0180 median=+0.0067 win=0.5667
+YR2022 Q3 n=266 mean=+0.0192 median=+0.0108 win=0.5677
+YR2022 Q4 n=277 mean=+0.0043 median=+0.0030 win=0.5235
+YR2022 Q5 n=325 mean=+0.0215 median=+0.0173 win=0.6000
+YR2022 Q5minusQ1 mean_diff=+0.0041 steps=+0.0007,+0.0012,-0.0149,+0.0172 up_steps=3/4 down_steps=1/4 monotone_up=NO monotone_down=NO
+-- 2023 n=1178 amt20_spearman_nonburst=-0.0306 --
+YR2023 Q1 n=232 mean=-0.0012 median=-0.0046 win=0.4655
+YR2023 Q2 n=248 mean=+0.0095 median=+0.0042 win=0.5242
+YR2023 Q3 n=235 mean=+0.0082 median=-0.0047 win=0.4638
+YR2023 Q4 n=213 mean=+0.0101 median=-0.0050 win=0.4366
+YR2023 Q5 n=250 mean=+0.0016 median=-0.0081 win=0.4320
+YR2023 Q5minusQ1 mean_diff=+0.0028 steps=+0.0107,-0.0013,+0.0019,-0.0085 up_steps=2/4 down_steps=2/4 monotone_up=NO monotone_down=NO
+-- 2024 n=893 amt20_spearman_nonburst=+0.0195 --
+YR2024 Q1 n=162 mean=-0.0026 median=-0.0053 win=0.4815
+YR2024 Q2 n=187 mean=+0.0146 median=+0.0019 win=0.5027
+YR2024 Q3 n=151 mean=+0.0258 median=-0.0026 win=0.4901
+YR2024 Q4 n=207 mean=+0.0152 median=+0.0084 win=0.5507
+YR2024 Q5 n=186 mean=+0.0085 median=-0.0086 win=0.4570
+YR2024 Q5minusQ1 mean_diff=+0.0110 steps=+0.0172,+0.0112,-0.0106,-0.0068 up_steps=2/4 down_steps=2/4 monotone_up=NO monotone_down=NO
+-- 2025 n=1313 amt20_spearman_nonburst=+0.0684 --
+YR2025 Q1 n=254 mean=+0.0119 median=+0.0012 win=0.5118
+YR2025 Q2 n=273 mean=+0.0172 median=+0.0058 win=0.5311
+YR2025 Q3 n=335 mean=+0.0168 median=+0.0052 win=0.5582
+YR2025 Q4 n=227 mean=+0.0222 median=+0.0093 win=0.5727
+YR2025 Q5 n=224 mean=+0.0344 median=+0.0250 win=0.6339
+YR2025 Q5minusQ1 mean_diff=+0.0225 steps=+0.0052,-0.0004,+0.0055,+0.0122 up_steps=3/4 down_steps=1/4 monotone_up=NO monotone_down=NO
+-- 2026 n=849 amt20_spearman_nonburst=-0.0149 --
+YR2026 Q1 n=178 mean=+0.0133 median=-0.0077 win=0.4270
+YR2026 Q2 n=159 mean=-0.0078 median=-0.0122 win=0.4277
+YR2026 Q3 n=167 mean=-0.0031 median=-0.0065 win=0.4491
+YR2026 Q4 n=190 mean=-0.0041 median=-0.0102 win=0.4368
+YR2026 Q5 n=155 mean=-0.0108 median=-0.0050 win=0.4581
+YR2026 Q5minusQ1 mean_diff=-0.0241 steps=-0.0212,+0.0048,-0.0010,-0.0067 up_steps=1/4 down_steps=3/4 monotone_up=NO monotone_down=NO
+== WITHIN_YEAR_QUINTILE 对照: 逐年内按sa秩等分五组 (只报均值/Q5-Q1/单调步) ==
+WITHIN 2021 ns=[146, 146, 145, 146, 145] means=+0.0228,+0.0074,+0.0322,+0.0040,+0.0121 Q5minusQ1=-0.0108 up_steps=2/4
+WITHIN 2022 ns=[285, 285, 285, 285, 284] means=+0.0175,+0.0183,+0.0183,+0.0070,+0.0200 Q5minusQ1=+0.0025 up_steps=3/4
+WITHIN 2023 ns=[236, 236, 235, 236, 235] means=-0.0019,+0.0110,+0.0066,+0.0109,+0.0013 Q5minusQ1=+0.0032 up_steps=2/4
+WITHIN 2024 ns=[179, 179, 178, 179, 178] means=-0.0026,+0.0167,+0.0277,+0.0124,+0.0071 Q5minusQ1=+0.0098 up_steps=2/4
+WITHIN 2025 ns=[263, 263, 262, 263, 262] means=+0.0132,+0.0162,+0.0190,+0.0179,+0.0330 Q5minusQ1=+0.0199 up_steps=3/4
+WITHIN 2026 ns=[170, 170, 170, 170, 169] means=+0.0141,-0.0080,-0.0024,-0.0048,-0.0097 Q5minusQ1=-0.0237 up_steps=1/4
+== SPEARMAN_VS_QUINTILE 对照汇总: 3106 amt20 Spearman vs 五分位Q5-Q1 (pooled切点) ==
+CMP 2021 spearman=-0.0081 Q5minusQ1=-0.0061 Qmeans=+0.0201,+0.0134,+0.0330,+0.0028,+0.0140
+CMP 2022 spearman=+0.0008 Q5minusQ1=+0.0041 Qmeans=+0.0173,+0.0180,+0.0192,+0.0043,+0.0215
+CMP 2023 spearman=-0.0306 Q5minusQ1=+0.0028 Qmeans=-0.0012,+0.0095,+0.0082,+0.0101,+0.0016
+CMP 2024 spearman=+0.0195 Q5minusQ1=+0.0110 Qmeans=-0.0026,+0.0146,+0.0258,+0.0152,+0.0085
+CMP 2025 spearman=+0.0684 Q5minusQ1=+0.0225 Qmeans=+0.0119,+0.0172,+0.0168,+0.0222,+0.0344
+CMP 2026 spearman=-0.0149 Q5minusQ1=-0.0241 Qmeans=+0.0133,-0.0078,-0.0031,-0.0041,-0.0108
+CMP pooled spearman=+0.0081 (all_pool=-0.0461) Q5minusQ1=+0.0031 Qmeans=+0.0101,+0.0119,+0.0157,+0.0088,+0.0132
+NOTE candidates same-day correlated and 10d windows overlap; no significance claim
+NOTE 不调参不新增过滤不设计排序; 五分位为描述性机制分层
+TRIALS count=1 (本机制检验一项; 不调参/不新增过滤)
+formal_pass=0
+ELAPSED_SEC 6.2
