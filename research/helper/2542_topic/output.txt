@@ -1,0 +1,45 @@
+INPUT /home/hatch/workspace/18w-work/data/cache_full5_v2.npz sha256=d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605 bytes=83061558
+INPUT /home/hatch/workspace/18w-work/bs_aligned_v2.npz sha256=9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf bytes=28960007
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446 nav=2021-01-04..2026-11-30
+SEG train2021-2023 2021-01-04..2023-12-29 ndays=727
+SEG test2024 2024-01-02..2024-12-31 ndays=242
+SEG train2022-2024 2022-01-04..2024-12-31 ndays=726
+SEG test2025 2025-01-02..2025-12-31 ndays=243
+SEG train2023-2025 2023-01-03..2025-12-31 ndays=727
+SEG test2026 2026-01-05..2026-11-30 ndays=219
+SEG full 2021-01-04..2026-11-30 ndays=1431
+ARMS 0:base(amt0.2,Hd10,pg3.0,band(0.96, 0.97),rp0.5); 1:amt0.1(amt0.1,Hd10,pg3.0,band(0.96, 0.97),rp0.5); 2:amt0.3(amt0.3,Hd10,pg3.0,band(0.96, 0.97),rp0.5); 3:Hd5(amt0.2,Hd5,pg3.0,band(0.96, 0.97),rp0.5); 4:Hd15(amt0.2,Hd15,pg3.0,band(0.96, 0.97),rp0.5); 5:pg5(amt0.2,Hd10,pg5.0,band(0.96, 0.97),rp0.5); 6:band95-97(amt0.2,Hd10,pg3.0,band(0.95, 0.97),rp0.5); 7:band96-98(amt0.2,Hd10,pg3.0,band(0.96, 0.98),rp0.5); 8:rp0.3(amt0.2,Hd10,pg3.0,band(0.96, 0.97),rp0.3)
+TRIALS 9arms x2halves x(3train+3test) merged30seeds + full baseline; selections=6; criterion=train merged terminal median max, tie=arm order; split=code_last_digit_only
+NOTE 选择层前视: 参数族看过全期; 2026残年至2026-11-30; 更早折数据起点2021不可得; 正式过线=0不判五线
+BASELINE odd merge_med=2.1381 expect=2.1381 det_cold=1.8854 expect=1.8854 eqw=1.3569 expect=1.3569 cold_trades=512 w4_trades_med=97 OK
+ARM odd 0:base train2021-2023=1.5536 train2022-2024=1.4899 train2023-2025=1.4677 test2024=1.0787 test2025=1.2283 test2026=1.1047
+ARM odd 1:amt0.1 train2021-2023=1.4761 train2022-2024=1.3002 train2023-2025=1.4917 test2024=0.9991 test2025=1.3129 test2026=1.0772
+ARM odd 2:amt0.3 train2021-2023=1.4975 train2022-2024=1.4634 train2023-2025=1.3805 test2024=1.0937 test2025=1.1988 test2026=1.1683
+ARM odd 3:Hd5 train2021-2023=1.5847 train2022-2024=1.4670 train2023-2025=1.4494 test2024=1.0971 test2025=1.1702 test2026=1.0998
+ARM odd 4:Hd15 train2021-2023=1.6450 train2022-2024=1.5575 train2023-2025=1.5692 test2024=1.0468 test2025=1.2257 test2026=1.0480
+ARM odd 5:pg5 train2021-2023=1.5135 train2022-2024=1.3409 train2023-2025=1.5653 test2024=1.0356 test2025=1.2729 test2026=1.1298
+ARM odd 6:band95-97 train2021-2023=1.6394 train2022-2024=1.5647 train2023-2025=1.4113 test2024=1.0093 test2025=1.2424 test2026=0.9494
+ARM odd 7:band96-98 train2021-2023=1.3639 train2022-2024=1.1133 train2023-2025=1.1226 test2024=0.8432 test2025=1.0988 test2026=0.9727
+ARM odd 8:rp0.3 train2021-2023=1.3984 train2022-2024=1.4683 train2023-2025=1.3885 test2024=1.1058 test2025=1.1743 test2026=1.0424
+FOLD odd train2021-2023->test2024 chosen=4:Hd15 train_med=1.6450 base_train_med=1.5536 test_med_chosen=1.0468 test_med_base=1.0787 test_p10/p90_chosen=0.9774/1.0780 cold_term_chosen=1.0396 w4_med_chosen=1.0145 cold_trades=58 w4_trades_med=15 w4_signals=18
+FOLD odd train2022-2024->test2025 chosen=6:band95-97 train_med=1.5647 base_train_med=1.4899 test_med_chosen=1.2424 test_med_base=1.2283 test_p10/p90_chosen=1.2424/1.2424 cold_term_chosen=1.4276 w4_med_chosen=1.0631 cold_trades=118 w4_trades_med=17 w4_signals=18
+FOLD odd train2023-2025->test2026 chosen=4:Hd15 train_med=1.5692 base_train_med=1.4677 test_med_chosen=1.0480 test_med_base=1.1047 test_p10/p90_chosen=0.9725/1.0792 cold_term_chosen=0.8882 w4_med_chosen=1.1886 cold_trades=60 w4_trades_med=27 w4_signals=40
+SPLICE odd chosen=['Hd15', 'band95-97', 'Hd15'] oos_med=1.3229 p10=1.2444 p90=1.4411 mdd_med=-0.1503 fixed_med=1.4199 p10=1.3356 p90=1.5476 mdd_med=-0.1412 eqw_same=1.1152 ratio_oos/fixed=0.9317 ratio_oos/eqw=1.1863 ratio_fixed/eqw=1.2732
+WKT odd nweeks=151 ndays=704 oos_medcurve_t=1.096 oos_diff_eqw_t=0.343 fixed_medcurve_t=1.415 fixed_diff_eqw_t=0.521 oos_perseed_t_med=1.068 oos_diff_perseed_t_med=0.342 fixed_perseed_t_med=1.382 fixed_diff_perseed_t_med=0.514
+BASELINE even merge_med=2.0583 expect=2.0583 det_cold=2.2684 expect=2.2684 eqw=1.3691 expect=1.3691 cold_trades=495 w4_trades_med=85 OK
+ARM even 0:base train2021-2023=1.5509 train2022-2024=1.4036 train2023-2025=1.4121 test2024=1.0146 test2025=1.3372 test2026=0.9032
+ARM even 1:amt0.1 train2021-2023=1.3952 train2022-2024=1.1714 train2023-2025=1.1426 test2024=0.9330 test2025=1.1740 test2026=0.8925
+ARM even 2:amt0.3 train2021-2023=1.4419 train2022-2024=1.2934 train2023-2025=1.2755 test2024=0.9718 test2025=1.2279 test2026=0.9155
+ARM even 3:Hd5 train2021-2023=1.2958 train2022-2024=1.3595 train2023-2025=1.3810 test2024=1.0825 test2025=1.2124 test2026=0.9369
+ARM even 4:Hd15 train2021-2023=1.4837 train2022-2024=1.4612 train2023-2025=1.5111 test2024=1.1257 test2025=1.2915 test2026=0.9248
+ARM even 5:pg5 train2021-2023=1.5780 train2022-2024=1.4917 train2023-2025=1.2799 test2024=1.0453 test2025=1.2040 test2026=0.9171
+ARM even 6:band95-97 train2021-2023=1.5897 train2022-2024=1.3041 train2023-2025=1.2578 test2024=0.9377 test2025=1.2741 test2026=0.8583
+ARM even 7:band96-98 train2021-2023=2.3861 train2022-2024=2.3099 train2023-2025=2.0402 test2024=1.2137 test2025=1.3837 test2026=0.9675
+ARM even 8:rp0.3 train2021-2023=1.2679 train2022-2024=1.3589 train2023-2025=1.2137 test2024=1.0629 test2025=1.1431 test2026=0.9399
+FOLD even train2021-2023->test2024 chosen=7:band96-98 train_med=2.3861 base_train_med=1.5509 test_med_chosen=1.2137 test_med_base=1.0146 test_p10/p90_chosen=1.1632/1.2499 cold_term_chosen=1.0049 w4_med_chosen=1.4043 cold_trades=72 w4_trades_med=29 w4_signals=43
+FOLD even train2022-2024->test2025 chosen=7:band96-98 train_med=2.3099 base_train_med=1.4036 test_med_chosen=1.3837 test_med_base=1.3372 test_p10/p90_chosen=1.3022/1.5008 cold_term_chosen=1.3989 w4_med_chosen=1.3295 cold_trades=110 w4_trades_med=23 w4_signals=40
+FOLD even train2023-2025->test2026 chosen=7:band96-98 train_med=2.0402 base_train_med=1.4121 test_med_chosen=0.9675 test_med_base=0.9032 test_p10/p90_chosen=0.8982/1.0079 cold_term_chosen=1.0981 w4_med_chosen=0.8157 cold_trades=65 w4_trades_med=50 w4_signals=124
+SPLICE even chosen=['band96-98', 'band96-98', 'band96-98'] oos_med=1.5992 p10=1.4286 p90=1.8146 mdd_med=-0.2321 fixed_med=1.2308 p10=1.1904 p90=1.2918 mdd_med=-0.2034 eqw_same=1.1252 ratio_oos/fixed=1.2993 ratio_oos/eqw=1.4212 ratio_fixed/eqw=1.0939
+WKT even nweeks=151 ndays=704 oos_medcurve_t=1.555 oos_diff_eqw_t=0.697 fixed_medcurve_t=0.988 fixed_diff_eqw_t=0.078 oos_perseed_t_med=1.539 oos_diff_perseed_t_med=0.703 fixed_perseed_t_med=0.989 fixed_diff_perseed_t_med=0.078
+VERDICT 见FOLD/SPLICE/WKT两半; 重选增益以oos vs fixed同窗判; 不判五线不升级不扫阈值 正式过线=0
+DONE
