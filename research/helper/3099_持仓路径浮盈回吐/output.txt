@@ -1,0 +1,53 @@
+/home/hatch/workspace/helper3096_3100/3099_持仓路径浮盈回吐/run.py:49: RuntimeWarning: All-NaN slice encountered
+  hi60 = np.full_like(C, np.nan); hi60[59:] = np.nanmax(sw(Hf, 60, axis=0), axis=2)
+DATA T=1500 N=3446 2020-09-28..2026-12-08
+FULL window 2021-01-04..2026-11-30 days=1431
+FUNNEL cand/day median=4.0 mean=5.89 zero_days=203/1430 cand_total=8425
+BURST_DAYS n=42/1430 cand_on_burst=2035
+DET_FULL term=2.3442 dd=-0.3350 trades=910 open_at_end=3 entries=913 entry_sh_share=0.7152 target_term=2.3442 target_trades=910 target_sh=0.7152 target_n=913
+REPLICA_OK det term=2.3442 closed=910 entry_sh_share=0.7152 (n=913)
+== DISTRIBUTION 已平仓910笔 (路径=入场次日至出场日收盘粗复权比-1, 含顺延日) ==
+DIST mfe n=910 mean=+0.0559 p10=-0.0073 p25=+0.0093 med=+0.0348 p75=+0.0769 p90=+0.1390 min=-0.1001 max=+0.8542
+DIST mae n=910 mean=-0.0361 p10=-0.0962 p25=-0.0613 med=-0.0283 p75=-0.0046 p90=+0.0133 min=-0.2639 max=+0.1000
+DIST gross n=910 mean=+0.0135 p10=-0.0755 p25=-0.0355 med=+0.0025 p75=+0.0488 p90=+0.1109 min=-0.2334 max=+0.8542
+DIST net n=910 mean=+0.0085 p10=-0.0805 p25=-0.0405 med=-0.0025 p75=+0.0438 p90=+0.1059 min=-0.2384 max=+0.8492
+DIST giveback n=910 mean=+0.0424 p10=+0.0000 p25=+0.0088 med=+0.0314 p75=+0.0617 p90=+0.1011 min=+0.0000 max=+0.3690
+EXTRA mfe_gt0_n=763/910 share=0.8385 mae_lt0_n=727 share=0.7989
+EXTRA mfe_gt_0.03 n=487 share=0.5352 of_these_gross_le0_n=84 share=0.1725 net_mean=+0.0547 giveback_mean=+0.0407
+EXTRA mfe_gt_0.06 n=299 share=0.3286 of_these_gross_le0_n=29 share=0.0970 net_mean=+0.0858 giveback_mean=+0.0445
+EXTRA mfe_gt_0.10 n=151 share=0.1659 of_these_gross_le0_n=10 share=0.0662 net_mean=+0.1348 giveback_mean=+0.0515
+CORR mfe_vs_gross pearson=+0.8704 spearman=+0.8044
+CORR mfe_vs_giveback pearson=+0.1096 spearman=-0.1247
+CORR mae_vs_gross pearson=+0.6734 spearman=+0.7699
+CORR giveback_vs_gross pearson=-0.3941 spearman=-0.5961
+== DEFERRED 顺延 (hold_days>10, 封跌停/停牌顺延卖) ==
+HOLD_DAYS 10d:n=904 11d:n=5 19d:n=1
+DEFERRED deferred n=6 share=0.0066 mfe_med=+0.0784 mae_med=-0.0478 gross_mean=+0.0563 net_mean=+0.0513 giveback_mean=+0.0832 giveback_med=+0.0779
+DEFERRED normal10d n=904 share=0.9934 mfe_med=+0.0348 mae_med=-0.0283 gross_mean=+0.0132 net_mean=+0.0082 giveback_mean=+0.0421 giveback_med=+0.0314
+== MFE_DAY / MAE_DAY 出现日分布 (持仓第几日, 首次达到; >10为顺延日) ==
+MFE_DAY d1:n=147,share=0.1615 d2:n=94,share=0.1033 d3:n=70,share=0.0769 d4:n=70,share=0.0769 d5:n=80,share=0.0879 d6:n=60,share=0.0659 d7:n=73,share=0.0802 d8:n=76,share=0.0835 d9:n=93,share=0.1022 d10:n=146,share=0.1604 d11:n=0,share=0.0000 d12:n=0,share=0.0000 d13:n=0,share=0.0000 d14:n=0,share=0.0000 d15:n=0,share=0.0000 d16:n=0,share=0.0000 d17:n=0,share=0.0000 d18:n=0,share=0.0000 d19:n=1,share=0.0011
+MFE_DAY_SUMMARY mean=5.5165 med=5.0 share_day_le3=0.3418 share_day_ge8=0.3473 share_day10=0.1604 share_deferred_day_gt10=0.0011
+MAE_DAY d1:n=195,share=0.2143 d2:n=85,share=0.0934 d3:n=70,share=0.0769 d4:n=74,share=0.0813 d5:n=57,share=0.0626 d6:n=59,share=0.0648 d7:n=74,share=0.0813 d8:n=58,share=0.0637 d9:n=89,share=0.0978 d10:n=147,share=0.1615 d11:n=2,share=0.0022
+MAE_DAY_SUMMARY mean=5.2582 med=5.0 share_day_le3=0.3846 share_day_ge8=0.3253 share_day10=0.1615 share_deferred_day_gt10=0.0022
+== MFE_BIN 分档 (写死, 右闭): <=0 / (0,3%] / (3%,6%] / (6%,10%] / >10% ==
+MFE_BIN <=0 n=147 share=0.1615 net_mean=-0.0713 net_med=-0.0622 net_win=0.0000 gross_mean=-0.0663 giveback_mean=+0.0506 giveback_med=+0.0412 mfe_mean=-0.0157 mae_mean=-0.0919 mae_med=-0.0819 mfe_day_med=2.0
+MFE_BIN (0,3%] n=276 share=0.3033 net_mean=-0.0306 net_med=-0.0208 net_win=0.2029 gross_mean=-0.0256 giveback_mean=+0.0411 giveback_med=+0.0320 mfe_mean=+0.0155 mae_mean=-0.0476 mae_med=-0.0384 mfe_day_med=4.0
+MFE_BIN (3%,6%] n=188 share=0.2066 net_mean=+0.0054 net_med=+0.0158 net_win=0.6543 gross_mean=+0.0104 giveback_mean=+0.0346 giveback_med=+0.0235 mfe_mean=+0.0449 mae_mean=-0.0237 mae_med=-0.0149 mfe_day_med=6.5
+MFE_BIN (6%,10%] n=148 share=0.1626 net_mean=+0.0358 net_med=+0.0484 net_win=0.8581 gross_mean=+0.0408 giveback_mean=+0.0374 giveback_med=+0.0247 mfe_mean=+0.0782 mae_mean=-0.0126 mae_med=-0.0029 mfe_day_med=7.0
+MFE_BIN >10% n=151 share=0.1659 net_mean=+0.1348 net_med=+0.1151 net_win=0.9205 gross_mean=+0.1398 giveback_mean=+0.0515 giveback_med=+0.0351 mfe_mean=+0.1913 mae_mean=+0.0008 mae_med=+0.0013 mfe_day_med=8.0
+== OUTCOME_GROUP 到期收益>0 vs <=0 两组MFE/MAE对照 (主口径毛收益, 附净收益) ==
+GROUP gross_gt0 n=471 share=0.5176 mfe_mean=+0.0957 mfe_med=+0.0679 mae_mean=-0.0085 mae_med=-0.0061 gross_mean=+0.0708 gross_med=+0.0462 net_mean=+0.0658 giveback_mean=+0.0249 giveback_med=+0.0126 mfe_day_med=8.0 mae_day_med=2.0
+GROUP gross_le0 n=439 share=0.4824 mfe_mean=+0.0132 mfe_med=+0.0094 mae_mean=-0.0657 mae_med=-0.0568 gross_mean=-0.0480 gross_med=-0.0372 net_mean=-0.0530 giveback_mean=+0.0612 giveback_med=+0.0502 mfe_day_med=3.0 mae_day_med=8.0
+GROUP net_gt0 n=445 share=0.4890 mfe_mean=+0.0989 mfe_med=+0.0720 mae_mean=-0.0077 mae_med=-0.0056 gross_mean=+0.0748 gross_med=+0.0499 net_mean=+0.0698 giveback_mean=+0.0241 giveback_med=+0.0114 mfe_day_med=8.0 mae_day_med=2.0
+GROUP net_le0 n=465 share=0.5110 mfe_mean=+0.0147 mfe_med=+0.0114 mae_mean=-0.0633 mae_med=-0.0539 gross_mean=-0.0452 gross_med=-0.0345 net_mean=-0.0502 giveback_mean=+0.0599 giveback_med=+0.0493 mfe_day_med=3.0 mae_day_med=8.0
+== BY_YEAR 入场年 (中位MFE/回吐为主, 附均值与到期) ==
+YEAR 2021 n=125 mfe_med=+0.0354 mfe_mean=+0.0546 giveback_med=+0.0261 giveback_mean=+0.0356 mae_med=-0.0268 gross_mean=+0.0190 gross_med=+0.0053 net_mean=+0.0140 net_win=0.5040 deferred_n=1
+YEAR 2022 n=169 mfe_med=+0.0368 mfe_mean=+0.0547 giveback_med=+0.0340 giveback_mean=+0.0450 mae_med=-0.0260 gross_mean=+0.0097 gross_med=+0.0034 net_mean=+0.0047 net_win=0.4852 deferred_n=2
+YEAR 2023 n=159 mfe_med=+0.0223 mfe_mean=+0.0409 giveback_med=+0.0233 giveback_mean=+0.0326 mae_med=-0.0261 gross_mean=+0.0082 gross_med=+0.0007 net_mean=+0.0032 net_win=0.4780 deferred_n=0
+YEAR 2024 n=146 mfe_med=+0.0428 mfe_mean=+0.0689 giveback_med=+0.0421 giveback_mean=+0.0580 mae_med=-0.0398 gross_mean=+0.0109 gross_med=+0.0017 net_mean=+0.0059 net_win=0.4658 deferred_n=0
+YEAR 2025 n=184 mfe_med=+0.0432 mfe_mean=+0.0652 giveback_med=+0.0248 giveback_mean=+0.0340 mae_med=-0.0203 gross_mean=+0.0311 gross_med=+0.0204 net_mean=+0.0261 net_win=0.5652 deferred_n=2
+YEAR 2026 n=127 mfe_med=+0.0280 mfe_mean=+0.0492 giveback_med=+0.0385 giveback_mean=+0.0521 mae_med=-0.0325 gross_mean=-0.0029 gross_med=-0.0085 net_mean=-0.0079 net_win=0.4094 deferred_n=1
+NOTE MFE事后可知; 回吐=MFE-到期毛收益不等于可实现收益 (极值日收盘卖出需事前知道极值, 且未计额外成本/封板不可卖); 不据此设计出场规则, 任何止盈/止损规则是新试验须另登记计数并做分半验证.
+TRIALS count=1 (本持仓路径诊断一项; 不新增出场规则/不调参/不扫阈值)
+formal_pass=0
+ELAPSED_SEC 3.5
