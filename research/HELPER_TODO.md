@@ -3913,8 +3913,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 2970. DAILY_2026-12-15十四更与当日交接：汇总2966-2969打勾/正式过线0/当日第一优先，更新DAILY_2026-12-15并留2970_topic三件。交付 research/helper/2970_topic/（report.md、run.py、output.txt） ✅ 2026-12-15 01:34 DAILY_2026-12-15十四更今日打勾70正式过线0纸面0/30，当日isST补数+验收实跑第一，formal_pass=0（2970_topic）。
 
 ### FM节（自续写 2026-12-15 01:34，2966-2970全交正式过线0；TO补证首格证据规格+纸面P0前置证据规格+台账值班，不扫阈值不换分半不包装）
-2971. TO补证首格S1G1证据规格：2966排序首格所需证据类型/留痕字段/判定线规格，只规格不抓取。交付 research/helper/2971_S1G1证据规格/（report.md含P2固定表、run.py、output.txt）
-2972. 纸面P0前置证据规格：2967三项前置各自证据类型/留痕/判定线规格，只规格不补跑。交付 research/helper/2972_纸面P0证据规格/（report.md含P2固定表、run.py、output.txt）
-2973. 门关判据台账值班复核：2968入账后值班动作与台账字段对照复核，只核对不回测。交付 research/helper/2973_门关值班复核/（report.md含P2固定表、run.py、output.txt）
-2974. MID台账值班复核：2969复核后值班清单与台账字段对照，只核对不救活。交付 research/helper/2974_MID值班复核/（report.md含P2固定表、run.py、output.txt）
-2975. DAILY_2026-12-15十五更与当日交接：汇总2971-2974打勾/正式过线0/当日第一优先，更新DAILY_2026-12-15并留2975_topic三件。交付 research/helper/2975_topic/（report.md、run.py、output.txt）
+2971. TO补证首格S1G1证据规格：2966排序首格所需证据类型/留痕字段/判定线规格，只规格不抓取。交付 research/helper/2971_S1G1证据规格/（report.md含P2固定表、run.py、output.txt） ✅ 2026-12-15 01:39 TO补证首格S1G1证据规格定稿（证据类型/留痕/判定线），已补证0/42、MID纸面维持BLOCKED，formal_pass=0（2971_S1G1证据规格）。
+2972. 纸面P0前置证据规格：2967三项前置各自证据类型/留痕/判定线规格，只规格不补跑。交付 research/helper/2972_纸面P0证据规格/（report.md含P2固定表、run.py、output.txt） ✅ 2026-12-15 01:39 纸面P0前置B1/V1/V2证据规格定稿，3项仍全未核实不补跑，formal_pass=0（2972_纸面P0证据规格）。
+2973. 门关判据台账值班复核：2968入账后值班动作与台账字段对照复核，只核对不回测。交付 research/helper/2973_门关值班复核/（report.md含P2固定表、run.py、output.txt） ✅ 2026-12-15 01:39 门关值班复核台账6组与值班接入对照无冲突，真实判定未发生，formal_pass=0（2973_门关值班复核）。
+2974. MID台账值班复核：2969复核后值班清单与台账字段对照，只核对不救活。交付 research/helper/2974_MID值班复核/（report.md含P2固定表、run.py、output.txt） ✅ 2026-12-15 01:39 MID值班复核两批演练计数与值班步骤对照无冲突，复活BLOCKED，formal_pass=0（2974_MID值班复核）。
+2975. DAILY_2026-12-15十五更与当日交接：汇总2971-2974打勾/正式过线0/当日第一优先，更新DAILY_2026-12-15并留2975_topic三件。交付 research/helper/2975_topic/（report.md、run.py、output.txt） ✅ 2026-12-15 01:39 DAILY_2026-12-15十五更今日打勾75正式过线0纸面0/30，当日isST补数+验收实跑第一，formal_pass=0（2975_topic）。
+
+### FN节（自续写 2026-12-15 01:39，2971-2975全交正式过线0；TO补证次格规格+纸面P0证据台账+值班复核入账，不扫阈值不换分半不包装）
+2976. TO补证次格S1G2证据规格：2966排序次格所需证据类型/留痕字段/判定线规格，只规格不抓取。交付 research/helper/2976_S1G2证据规格/（report.md含P2固定表、run.py、output.txt）
+2977. 纸面P0证据规格入台账：2972规格入纸面P0台账字段（证据类型/留痕/判定线/未核实项），只台账不补跑不改历史行。交付 research/helper/2977_纸面P0规格台账/（report.md含P2固定表、run.py、output.txt）
+2978. 门关值班复核入台账：2973复核结论入判据台账字段（对照点/判定/真实判定状态），只台账不回测。交付 research/helper/2978_门关复核台账/（report.md含P2固定表、run.py、output.txt）
+2979. MID值班复核入台账：2974复核结论入MID观察台账字段（两批计数/值班对照/复活状态），只台账不救活。交付 research/helper/2979_MID复核台账/（report.md含P2固定表、run.py、output.txt）
+2980. DAILY_2026-12-15十六更与当日交接：汇总2976-2979打勾/正式过线0/当日第一优先，更新DAILY_2026-12-15并留2980_topic三件。交付 research/helper/2980_topic/（report.md、run.py、output.txt）
