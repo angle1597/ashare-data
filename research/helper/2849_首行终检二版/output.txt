@@ -1,0 +1,17 @@
+PASS 2843漏洞-重复行: 2846修复版两类重复均ITEM6 FAIL ok=True
+PASS 2843漏洞-日期乱序: 2846 date_order_violations=3 ITEM6 FAIL ok=True
+PASS 2843漏洞-turnover越界: 2846 turnover>100 ITEM2 FAIL(上限100为草案守卫,全量历史最大值未核实) ok=True
+PASS 2846对照不误杀: 合成对照6/6,负例4/4拦截 ok=True
+PASS 2841 G1-26字段writer: 2847 CMD2升26字段,双轨DRYRUN各26列新7全空 ok=True
+PASS 2841 G2-flag-only STRONG: 2847 flag-only/无数值STRONG被拒,完整STRONG/NOT_STRONG通过 ok=True
+PASS 2844隐患-重跑重复: 2848同日重跑exit=3拒绝行数不变 ok=True
+PASS 2844隐患-无表头建文件: 2848 LEDGER不存在/空文件先建表头再写双轨 ok=True
+PASS 2842判据哈希仓库对照: TODO原文:2837冻结16文件与仓库同字节16/16 ok=True
+BLOCKED isST六项验收: 2839实跑0/6,明日须当日重跑(建议用2846修复版,正式替换2824未定版未核实)
+BLOCKED isST有效数据止日: 2026-12-08(2839),12-09后延段缺口未补
+BLOCKED 2841 G3正式台账路径/表头v1或v2: 未定未核实,首行写入前须定版(2847/2848均DRYRUN未入正式台账)
+BLOCKED turnover上限100定稿: 草案值,全量历史最大值未核实,定稿前须核
+BLOCKED 正式BLOCKED首行: 未写,明日2026-12-15验收仍0/6才写双轨行
+BLOCKED 纸面进度: 0/30,fail-closed不出信号
+summary PASS=9/9 BLOCKED=6 signals_emitted=0 formal_pass=0 paper=0/30
+verdict=明日先当日实跑验收(0/6才写BLOCKED双轨行)+定G3台账路径/表头版本,缺口修复件2846-2848均DRYRUN/草案未入正式台账,不出信号不填造
