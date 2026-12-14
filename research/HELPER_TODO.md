@@ -3773,8 +3773,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 2865. DAILY_2026-12-14夜间二十更与明日交接：汇总打勾/正式过线0/明日第一优先，更新DAILY并留2865_topic三件。交付 research/helper/2865_topic/（report.md、run.py、output.txt） ✅ 2026-12-14 23:02 DAILY夜间二十更今日打勾实测816+本批5=821投影正式过线0、fail-closed纸面0/30，明日isST补数+当日验收实跑第一，formal_pass=0（2865_topic）。
 
 ### EV节（自续写 2026-12-14 23:02，2861-2865全交正式过线0；夹具放大重跑+定版确认稿+排序声明核，不扫阈值不换分半不包装）
-2866. 2856夹具放大重跑：2861暴露40股夹具与广度≥500冲突，放大至≥500股重跑2856负例12例全集+对照6/6，草案不替换正式版。交付 research/helper/2866_夹具放大重跑/（report.md、run.py、output.txt）
-2867. 单位守卫定版确认清单：2861第七键/中位sanity/广度闸启用前确认项逐项PASS/BLOCKED，只清单不启用。交付 research/helper/2867_单位守卫确认/（report.md、run.py、output.txt）
-2868. 定版第1批确认稿：2862顺序C02路径+C04表头v2确认稿（默认建议/回滚/不确认后果），只稿不启用不写正式台账。交付 research/helper/2868_定版首批确认稿/（report.md、run.py、output.txt）
-2869. 排序声明核：2864漏检面（不相交块全局逆序）与2827排序声明核对、ext_fields date-major声明草案，只核不改判据。交付 research/helper/2869_排序声明核/（report.md、run.py、output.txt）
-2870. DAILY_2026-12-14夜间二十一更与明日交接：汇总打勾/正式过线0/明日第一优先，更新DAILY并留2870_topic三件。交付 research/helper/2870_topic/（report.md、run.py、output.txt）
+2866. 2856夹具放大重跑：2861暴露40股夹具与广度≥500冲突，放大至≥500股重跑2856负例12例全集+对照6/6，草案不替换正式版。交付 research/helper/2866_夹具放大重跑/（report.md、run.py、output.txt） ✅ 2026-12-14 23:12 夹具放大600股对照6/6负例12/12全拦截FAIL项与40股版逐例相同、真实0/6，合并门合跑未核实，formal_pass=0（2866_夹具放大重跑）。
+2867. 单位守卫定版确认清单：2861第七键/中位sanity/广度闸启用前确认项逐项PASS/BLOCKED，只清单不启用。交付 research/helper/2867_单位守卫确认/（report.md、run.py、output.txt） ✅ 2026-12-14 23:12 单位守卫确认17项PASS6/BLOCKED11，只清单不启用不替换正式版，formal_pass=0（2867_单位守卫确认）。
+2868. 定版第1批确认稿：2862顺序C02路径+C04表头v2确认稿（默认建议/回滚/不确认后果），只稿不启用不写正式台账。交付 research/helper/2868_定版首批确认稿/（report.md、run.py、output.txt） ✅ 2026-12-14 23:12 定版首批C02+C04确认稿要素全（含回滚/不确认后果/未签栏），只稿不启用不写正式台账，formal_pass=0（2868_定版首批确认稿）。
+2869. 排序声明核：2864漏检面（不相交块全局逆序）与2827排序声明核对、ext_fields date-major声明草案，只核不改判据。交付 research/helper/2869_排序声明核/（report.md、run.py、output.txt） ✅ 2026-12-14 23:12 2827无排序声明、每symbol放行漏检占60.00%/87.14%、date-major+sort_declaration草案已出，只核不改判据，formal_pass=0（2869_排序声明核）。
+2870. DAILY_2026-12-14夜间二十一更与明日交接：汇总打勾/正式过线0/明日第一优先，更新DAILY并留2870_topic三件。交付 research/helper/2870_topic/（report.md、run.py、output.txt） ✅ 2026-12-14 23:12 DAILY夜间二十一更今日打勾实测821+本批5=826投影正式过线0、fail-closed纸面0/30，明日isST补数+当日验收实跑第一，formal_pass=0（2870_topic）。
+
+### EW节（自续写 2026-12-14 23:12，2866-2870全交正式过线0；合并门合跑+双键版本+定版确认推进，不扫阈值不换分半不包装）
+2871. 合并门合跑：2866放大600股夹具+2861单位守卫合并门同跑负例全集（2856十二例+2861七例），判两门叠加无互扰，草案不替换正式版。交付 research/helper/2871_合并门合跑/（report.md、run.py、output.txt）
+2872. provenance双新键版本核：2861 turnover_unit与2869 sort_declaration同为第七键候选，键集版本草案（v2八键/兼容旧六键判读）只草案不改判据。交付 research/helper/2872_provenance双键/（report.md、run.py、output.txt）
+2873. 定版第2批确认稿：2862顺序C12备份回滚+C14验收器版本确认稿（默认建议/回滚/不确认后果），只稿不启用。交付 research/helper/2873_定版二批确认稿/（report.md、run.py、output.txt）
+2874. 2867 BLOCKED十一项处置顺序：逐项确认方/默认建议/不确认后果/启用顺序，只方案不启用。交付 research/helper/2874_单位守卫BLOCKED处置/（report.md、run.py、output.txt）
+2875. DAILY_2026-12-14夜间二十二更与明日交接：汇总打勾/正式过线0/明日第一优先，更新DAILY并留2875_topic三件。交付 research/helper/2875_topic/（report.md、run.py、output.txt）
