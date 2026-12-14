@@ -1,0 +1,116 @@
+DATA T=1500 N=3446 2020-09-28..2026-12-08 main_board=3446/3446
+CENTER ret>=0.098 prev2_no_limit rp60<=0.5 gap[-0.04,-0.03] hold=1 cost=0.005
+NEIGHBORHOOD gap_lo[-.045,-.04,-.035] gap_hi[-.035,-.03,-.025] rp60[.4,.5,.6] hold[1,2,3]+hold0_diag
+POOL limit_cand=56953 after_ST_price_finite=53949
+CENTER gap[-4.0%,-3.0%] rp<=0.5 hold=1 n=198 mean%=+0.916 med%=+0.540 win%=54.5 baskets=134 term=2.7015 dd=-0.3871
+REPLICA_OK n=198
+OAT one-at-a-time, others at center
+OAT_gap_lo gap[-4.5%,-3.0%] rp<=0.5 hold=1 n=247 mean%=+0.776 med%=+0.551 win%=54.7 baskets=158 term=1.5585 dd=-0.5940
+OAT_gap_lo gap[-4.0%,-3.0%] rp<=0.5 hold=1 n=198 mean%=+0.916 med%=+0.540 win%=54.5 baskets=134 term=2.7015 dd=-0.3871
+OAT_gap_lo gap[-3.5%,-3.0%] rp<=0.5 hold=1 n=109 mean%=+0.806 med%=+0.720 win%=56.9 baskets=84 term=1.4573 dd=-0.5094
+OAT_gap_hi gap[-4.0%,-3.5%] rp<=0.5 hold=1 n=89 mean%=+1.052 med%=+0.204 win%=51.7 baskets=75 term=1.6527 dd=-0.2362
+OAT_gap_hi gap[-4.0%,-3.0%] rp<=0.5 hold=1 n=198 mean%=+0.916 med%=+0.540 win%=54.5 baskets=134 term=2.7015 dd=-0.3871
+OAT_gap_hi gap[-4.0%,-2.5%] rp<=0.5 hold=1 n=400 mean%=+0.721 med%=+0.402 win%=53.5 baskets=206 term=2.0190 dd=-0.3611
+OAT_rp60 gap[-4.0%,-3.0%] rp<=0.4 hold=1 n=133 mean%=+0.688 med%=+0.395 win%=54.1 baskets=99 term=2.3978 dd=-0.3784
+OAT_rp60 gap[-4.0%,-3.0%] rp<=0.5 hold=1 n=198 mean%=+0.916 med%=+0.540 win%=54.5 baskets=134 term=2.7015 dd=-0.3871
+OAT_rp60 gap[-4.0%,-3.0%] rp<=0.6 hold=1 n=287 mean%=+0.139 med%=-0.191 win%=47.7 baskets=176 term=0.7279 dd=-0.5805
+OAT_hold gap[-4.0%,-3.0%] rp<=0.5 hold=1 n=198 mean%=+0.916 med%=+0.540 win%=54.5 baskets=134 term=2.7015 dd=-0.3871
+OAT_hold gap[-4.0%,-3.0%] rp<=0.5 hold=2 n=198 mean%=+1.312 med%=+1.211 win%=54.0 baskets=109 term=3.7165 dd=-0.2835
+OAT_hold gap[-4.0%,-3.0%] rp<=0.5 hold=3 n=196 mean%=+1.105 med%=+0.612 win%=53.6 baskets=96 term=1.8887 dd=-0.4846
+HOLD0_DIAG_NONEXECUTABLE gap[-4.0%,-3.0%] rp<=0.5 hold=0 n=198 mean%=+1.157 med%=+0.822 win%=57.6 baskets=154 term=3.9062 dd=-0.1767
+HEAT_GAP term (rp=0.5 hold=1) rows=gap_lo cols=gap_hi
+HEAT_GAP_HDR gap_lo\gap_hi -3.5% -3.0% -2.5%
+HEAT_GAP -4.5% 1.2107(n=138) 1.5585(n=247) 1.4766(n=449)
+HEAT_GAP -4.0% 1.6527(n=89) 2.7015(n=198) 2.0190(n=400)
+HEAT_GAP -3.5% 1.0000(n=0) 1.4573(n=109) 1.2955(n=311)
+HEAT_RP_HOLD term (gap[-4%,-3%]) rows=rp60 cols=hold
+HEAT_RP_HOLD_HDR rp60\hold 1 2 3
+HEAT_RP_HOLD rp<=0.4 2.3978(n=133) 4.9409(n=133) 1.6385(n=133)
+HEAT_RP_HOLD rp<=0.5 2.7015(n=198) 3.7165(n=198) 1.8887(n=196)
+HEAT_RP_HOLD rp<=0.6 0.7279(n=287) 2.0097(n=287) 0.9029(n=285)
+FULL_FACTORIAL 81 cells
+CELL gap[-4.5%,-3.5%] rp<=0.4 hold=1 n=98 mean%=+0.598 med%=+0.207 win%=51.0 baskets=78 term=1.1156 dd=-0.2724
+CELL gap[-4.5%,-3.5%] rp<=0.4 hold=2 n=98 mean%=+0.367 med%=+0.849 win%=52.0 baskets=68 term=1.0103 dd=-0.4025
+CELL gap[-4.5%,-3.5%] rp<=0.4 hold=3 n=98 mean%=+0.540 med%=+0.581 win%=54.1 baskets=62 term=0.7966 dd=-0.4177
+CELL gap[-4.5%,-3.5%] rp<=0.5 hold=1 n=138 mean%=+0.752 med%=+0.290 win%=52.9 baskets=105 term=1.2107 dd=-0.3697
+CELL gap[-4.5%,-3.5%] rp<=0.5 hold=2 n=138 mean%=+0.738 med%=+1.071 win%=53.6 baskets=93 term=0.8600 dd=-0.5396
+CELL gap[-4.5%,-3.5%] rp<=0.5 hold=3 n=137 mean%=+0.688 med%=+0.720 win%=56.2 baskets=81 term=0.9300 dd=-0.5359
+CELL gap[-4.5%,-3.5%] rp<=0.6 hold=1 n=194 mean%=+0.158 med%=-0.232 win%=47.9 baskets=133 term=0.4981 dd=-0.6274
+CELL gap[-4.5%,-3.5%] rp<=0.6 hold=2 n=194 mean%=+0.185 med%=+0.174 win%=51.0 baskets=118 term=0.4614 dd=-0.7178
+CELL gap[-4.5%,-3.5%] rp<=0.6 hold=3 n=192 mean%=+0.177 med%=+0.097 win%=51.0 baskets=102 term=0.5349 dd=-0.7351
+CELL gap[-4.5%,-3.0%] rp<=0.4 hold=1 n=169 mean%=+0.600 med%=+0.395 win%=53.8 baskets=118 term=1.6144 dd=-0.5556
+CELL gap[-4.5%,-3.0%] rp<=0.4 hold=2 n=169 mean%=+0.866 med%=+1.021 win%=53.8 baskets=100 term=2.5563 dd=-0.3648
+CELL gap[-4.5%,-3.0%] rp<=0.4 hold=3 n=169 mean%=+0.869 med%=+0.603 win%=53.8 baskets=85 term=1.0637 dd=-0.5032
+CELL gap[-4.5%,-3.0%] rp<=0.5 hold=1 n=247 mean%=+0.776 med%=+0.551 win%=54.7 baskets=158 term=1.5585 dd=-0.5940
+CELL gap[-4.5%,-3.0%] rp<=0.5 hold=2 n=247 mean%=+0.982 med%=+1.021 win%=53.8 baskets=130 term=2.1032 dd=-0.3876
+CELL gap[-4.5%,-3.0%] rp<=0.5 hold=3 n=245 mean%=+0.972 med%=+0.913 win%=55.1 baskets=113 term=1.3748 dd=-0.5271
+CELL gap[-4.5%,-3.0%] rp<=0.6 hold=1 n=359 mean%=+0.180 med%=-0.162 win%=48.7 baskets=206 term=0.4965 dd=-0.7070
+CELL gap[-4.5%,-3.0%] rp<=0.6 hold=2 n=359 mean%=+0.338 med%=-0.155 win%=49.3 baskets=168 term=1.0689 dd=-0.4834
+CELL gap[-4.5%,-3.0%] rp<=0.6 hold=3 n=356 mean%=+0.281 med%=-0.026 win%=49.4 baskets=145 term=0.6354 dd=-0.6856
+CELL gap[-4.5%,-2.5%] rp<=0.4 hold=1 n=310 mean%=+0.600 med%=+0.390 win%=53.9 baskets=169 term=1.9534 dd=-0.4883
+CELL gap[-4.5%,-2.5%] rp<=0.4 hold=2 n=310 mean%=+1.080 med%=+0.703 win%=52.6 baskets=141 term=4.7056 dd=-0.4880
+CELL gap[-4.5%,-2.5%] rp<=0.4 hold=3 n=310 mean%=+1.033 med%=+0.581 win%=52.6 baskets=124 term=1.4070 dd=-0.6010
+CELL gap[-4.5%,-2.5%] rp<=0.5 hold=1 n=449 mean%=+0.665 med%=+0.409 win%=53.7 baskets=222 term=1.4766 dd=-0.4900
+CELL gap[-4.5%,-2.5%] rp<=0.5 hold=2 n=449 mean%=+0.916 med%=+0.464 win%=52.1 baskets=177 term=1.7565 dd=-0.5138
+CELL gap[-4.5%,-2.5%] rp<=0.5 hold=3 n=447 mean%=+0.850 med%=+0.621 win%=52.6 baskets=148 term=1.2057 dd=-0.5890
+CELL gap[-4.5%,-2.5%] rp<=0.6 hold=1 n=622 mean%=+0.285 med%=-0.117 win%=49.2 baskets=275 term=0.8616 dd=-0.5669
+CELL gap[-4.5%,-2.5%] rp<=0.6 hold=2 n=622 mean%=+0.426 med%=-0.178 win%=48.7 baskets=217 term=0.9825 dd=-0.6212
+CELL gap[-4.5%,-2.5%] rp<=0.6 hold=3 n=619 mean%=+0.315 med%=-0.241 win%=48.6 baskets=181 term=0.6105 dd=-0.7293
+CELL gap[-4.0%,-3.5%] rp<=0.4 hold=1 n=62 mean%=+0.787 med%=-0.014 win%=50.0 baskets=56 term=1.3495 dd=-0.2133
+CELL gap[-4.0%,-3.5%] rp<=0.4 hold=2 n=62 mean%=+0.906 med%=+1.223 win%=51.6 baskets=50 term=1.5356 dd=-0.3146
+CELL gap[-4.0%,-3.5%] rp<=0.4 hold=3 n=62 mean%=+0.511 med%=-0.088 win%=50.0 baskets=45 term=0.9772 dd=-0.2872
+CELL gap[-4.0%,-3.5%] rp<=0.5 hold=1 n=89 mean%=+1.052 med%=+0.204 win%=51.7 baskets=75 term=1.6527 dd=-0.2362
+CELL gap[-4.0%,-3.5%] rp<=0.5 hold=2 n=89 mean%=+1.341 med%=+1.355 win%=53.9 baskets=67 term=1.8446 dd=-0.3289
+CELL gap[-4.0%,-3.5%] rp<=0.5 hold=3 n=88 mean%=+0.825 med%=+0.581 win%=53.4 baskets=58 term=1.0323 dd=-0.3674
+CELL gap[-4.0%,-3.5%] rp<=0.6 hold=1 n=122 mean%=+0.049 med%=-0.527 win%=45.1 baskets=95 term=0.6313 dd=-0.4781
+CELL gap[-4.0%,-3.5%] rp<=0.6 hold=2 n=122 mean%=+0.472 med%=+0.174 win%=51.6 baskets=86 term=0.9937 dd=-0.4228
+CELL gap[-4.0%,-3.5%] rp<=0.6 hold=3 n=121 mean%=+0.056 med%=-0.500 win%=47.9 baskets=74 term=0.5789 dd=-0.5496
+CELL gap[-4.0%,-3.0%] rp<=0.4 hold=1 n=133 mean%=+0.688 med%=+0.395 win%=54.1 baskets=99 term=2.3978 dd=-0.3784
+CELL gap[-4.0%,-3.0%] rp<=0.4 hold=2 n=133 mean%=+1.253 med%=+1.229 win%=54.1 baskets=80 term=4.9409 dd=-0.3189
+CELL gap[-4.0%,-3.0%] rp<=0.4 hold=3 n=133 mean%=+0.945 med%=+0.415 win%=51.9 baskets=72 term=1.6385 dd=-0.5037
+CELL gap[-4.0%,-3.0%] rp<=0.5 hold=1 n=198 mean%=+0.916 med%=+0.540 win%=54.5 baskets=134 term=2.7015 dd=-0.3871
+CELL gap[-4.0%,-3.0%] rp<=0.5 hold=2 n=198 mean%=+1.312 med%=+1.211 win%=54.0 baskets=109 term=3.7165 dd=-0.2835
+CELL gap[-4.0%,-3.0%] rp<=0.5 hold=3 n=196 mean%=+1.105 med%=+0.612 win%=53.6 baskets=96 term=1.8887 dd=-0.4846
+CELL gap[-4.0%,-3.0%] rp<=0.6 hold=1 n=287 mean%=+0.139 med%=-0.191 win%=47.7 baskets=176 term=0.7279 dd=-0.5805
+CELL gap[-4.0%,-3.0%] rp<=0.6 hold=2 n=287 mean%=+0.498 med%=-0.155 win%=49.1 baskets=145 term=2.0097 dd=-0.3802
+CELL gap[-4.0%,-3.0%] rp<=0.6 hold=3 n=285 mean%=+0.256 med%=-0.334 win%=47.7 baskets=127 term=0.9029 dd=-0.6359
+CELL gap[-4.0%,-2.5%] rp<=0.4 hold=1 n=274 mean%=+0.643 med%=+0.390 win%=54.0 baskets=155 term=2.5300 dd=-0.4470
+CELL gap[-4.0%,-2.5%] rp<=0.4 hold=2 n=274 mean%=+1.296 med%=+0.703 win%=52.6 baskets=125 term=9.1732 dd=-0.4784
+CELL gap[-4.0%,-2.5%] rp<=0.4 hold=3 n=274 mean%=+1.091 med%=+0.365 win%=51.5 baskets=113 term=2.0743 dd=-0.5655
+CELL gap[-4.0%,-2.5%] rp<=0.5 hold=1 n=400 mean%=+0.721 med%=+0.402 win%=53.5 baskets=206 term=2.0190 dd=-0.3611
+CELL gap[-4.0%,-2.5%] rp<=0.5 hold=2 n=400 mean%=+1.072 med%=+0.413 win%=52.0 baskets=161 term=3.1377 dd=-0.4855
+CELL gap[-4.0%,-2.5%] rp<=0.5 hold=3 n=398 mean%=+0.901 med%=+0.475 win%=51.5 baskets=137 term=1.3079 dd=-0.6173
+CELL gap[-4.0%,-2.5%] rp<=0.6 hold=1 n=550 mean%=+0.278 med%=-0.169 win%=48.7 baskets=258 term=1.0226 dd=-0.5274
+CELL gap[-4.0%,-2.5%] rp<=0.6 hold=2 n=550 mean%=+0.521 med%=-0.178 win%=48.5 baskets=205 term=1.6775 dd=-0.5175
+CELL gap[-4.0%,-2.5%] rp<=0.6 hold=3 n=548 mean%=+0.306 med%=-0.365 win%=47.6 baskets=172 term=0.8363 dd=-0.6851
+CELL gap[-3.5%,-3.5%] rp<=0.4 hold=1 n=0 mean%=+nan med%=+nan win%=nan baskets=0 term=1.0000 dd=0.0000
+CELL gap[-3.5%,-3.5%] rp<=0.4 hold=2 n=0 mean%=+nan med%=+nan win%=nan baskets=0 term=1.0000 dd=0.0000
+CELL gap[-3.5%,-3.5%] rp<=0.4 hold=3 n=0 mean%=+nan med%=+nan win%=nan baskets=0 term=1.0000 dd=0.0000
+CELL gap[-3.5%,-3.5%] rp<=0.5 hold=1 n=0 mean%=+nan med%=+nan win%=nan baskets=0 term=1.0000 dd=0.0000
+CELL gap[-3.5%,-3.5%] rp<=0.5 hold=2 n=0 mean%=+nan med%=+nan win%=nan baskets=0 term=1.0000 dd=0.0000
+CELL gap[-3.5%,-3.5%] rp<=0.5 hold=3 n=0 mean%=+nan med%=+nan win%=nan baskets=0 term=1.0000 dd=0.0000
+CELL gap[-3.5%,-3.5%] rp<=0.6 hold=1 n=0 mean%=+nan med%=+nan win%=nan baskets=0 term=1.0000 dd=0.0000
+CELL gap[-3.5%,-3.5%] rp<=0.6 hold=2 n=0 mean%=+nan med%=+nan win%=nan baskets=0 term=1.0000 dd=0.0000
+CELL gap[-3.5%,-3.5%] rp<=0.6 hold=3 n=0 mean%=+nan med%=+nan win%=nan baskets=0 term=1.0000 dd=0.0000
+CELL gap[-3.5%,-3.0%] rp<=0.4 hold=1 n=71 mean%=+0.601 med%=+0.689 win%=57.7 baskets=60 term=1.3848 dd=-0.4809
+CELL gap[-3.5%,-3.0%] rp<=0.4 hold=2 n=71 mean%=+1.555 med%=+1.229 win%=56.3 baskets=50 term=2.2645 dd=-0.3659
+CELL gap[-3.5%,-3.0%] rp<=0.4 hold=3 n=71 mean%=+1.324 med%=+1.087 win%=53.5 baskets=50 term=1.7039 dd=-0.4229
+CELL gap[-3.5%,-3.0%] rp<=0.5 hold=1 n=109 mean%=+0.806 med%=+0.720 win%=56.9 baskets=84 term=1.4573 dd=-0.5094
+CELL gap[-3.5%,-3.0%] rp<=0.5 hold=2 n=109 mean%=+1.289 med%=+0.816 win%=54.1 baskets=73 term=1.8673 dd=-0.4426
+CELL gap[-3.5%,-3.0%] rp<=0.5 hold=3 n=108 mean%=+1.332 med%=+1.399 win%=53.7 baskets=69 term=1.8767 dd=-0.4807
+CELL gap[-3.5%,-3.0%] rp<=0.6 hold=1 n=165 mean%=+0.205 med%=-0.072 win%=49.7 baskets=116 term=0.8592 dd=-0.6223
+CELL gap[-3.5%,-3.0%] rp<=0.6 hold=2 n=165 mean%=+0.518 med%=-0.181 win%=47.3 baskets=102 term=1.0804 dd=-0.6004
+CELL gap[-3.5%,-3.0%] rp<=0.6 hold=3 n=164 mean%=+0.403 med%=-0.316 win%=47.6 baskets=97 term=0.7880 dd=-0.7027
+CELL gap[-3.5%,-2.5%] rp<=0.4 hold=1 n=212 mean%=+0.601 med%=+0.505 win%=55.2 baskets=127 term=1.7779 dd=-0.4206
+CELL gap[-3.5%,-2.5%] rp<=0.4 hold=2 n=212 mean%=+1.409 med%=+0.602 win%=52.8 baskets=107 term=5.6313 dd=-0.2932
+CELL gap[-3.5%,-2.5%] rp<=0.4 hold=3 n=212 mean%=+1.261 med%=+0.638 win%=51.9 baskets=97 term=1.8805 dd=-0.4155
+CELL gap[-3.5%,-2.5%] rp<=0.5 hold=1 n=311 mean%=+0.626 med%=+0.458 win%=54.0 baskets=174 term=1.2955 dd=-0.3836
+CELL gap[-3.5%,-2.5%] rp<=0.5 hold=2 n=311 mean%=+0.995 med%=+0.142 win%=51.4 baskets=143 term=2.0042 dd=-0.4187
+CELL gap[-3.5%,-2.5%] rp<=0.5 hold=3 n=310 mean%=+0.922 med%=+0.304 win%=51.0 baskets=124 term=1.4962 dd=-0.4387
+CELL gap[-3.5%,-2.5%] rp<=0.6 hold=1 n=428 mean%=+0.343 med%=-0.042 win%=49.8 baskets=219 term=0.8265 dd=-0.5390
+CELL gap[-3.5%,-2.5%] rp<=0.6 hold=2 n=428 mean%=+0.535 med%=-0.204 win%=47.7 baskets=176 term=1.1288 dd=-0.5838
+CELL gap[-3.5%,-2.5%] rp<=0.6 hold=3 n=427 mean%=+0.376 med%=-0.343 win%=47.5 baskets=157 term=0.5263 dd=-0.7971
+GRID_SUMMARY cells=81 term>1=50 term<1=22 min=0.4614 p25=0.9825 median=1.2107 p75=1.8673 max=9.1732 center=2.7015 center_rank_desc=7/81
+TRIALS 81 factorial cells + 1 hold0 diagnostic; post-hoc neighborhood, no selection, no upgrade
+formal_pass=0
+ELAPSED_SEC 3.3
