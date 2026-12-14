@@ -1,0 +1,18 @@
+GAP2688 days=2026-12-09,2026-12-10,2026-12-11,2026-12-14 rows_total=12766 2026-12-09:rows=3192,blank_amount/isST/turnover=3192,finiteC=3192 2026-12-10:rows=3192,blank_amount/isST/turnover=3192,finiteC=3192 2026-12-11:rows=3191,blank_amount/isST/turnover=3191,finiteC=3191 2026-12-14:rows=3191,blank_amount/isST/turnover=3191,finiteC=3191
+ANCHOR2688 cold_pool_formal_4d=0 cold_pool_exclKnownST_4d=5 w4_pre_excl_4d=107 w4_signal_excl_4d=4 b_signal_excl_4d=7 isST_known_through=2026-12-08 isST_true_last=140
+STRAT2688 冷门62/947引擎选池 | amount=proxy(amt20=20日均Cf*V,非amount字段) | isST=hard(elig含~isST) | turnover=none | verdict=OBS | mask日12-08正式3只;elig[D]四日isST全缺→pool formal四日全0,exclKnownST观察5只次;amount/turnover缺口不阻塞本策略,阻塞者只有isST | src=2683定义来源;2673/2677/2682 fail-closed
+STRAT2688 W4首板低开带 | amount=none | isST=hard(S2非ST) | turnover=none | verdict=OBS | 信号t=12-08(en12-09)正式可计数2只;en12-10..14三日formal不生成,excl观察信号合计4只次;OHLCV漏斗本身可算 | src=2683/2674冻结参照格
+STRAT2688 B首板无rp60(2674预注册/2676已执行0/5) | amount=none | isST=hard | turnover=none | verdict=OBS | 同W4:延段观察信号excl 7只次,正式锁t<=12-08;2676全期结论数据止12-08不受延段影响 | src=2674/2676/2683对照漏斗
+STRAT2688 R1 S9周五池(2654邻域/2656-2663诊断) | amount=none | isST=hard(非ST;涨停判定ST 4.8% vs非ST 9.5%) | turnover=none | verdict=OBS | 延段新周五池只能观察;既有R1关闭结论(数据至12-08)不因延段缺口改变,也不得用延段观察池续判 | src=2654定义:前40日涨停>=6&20日收益>=0,非ST,价>=3
+STRAT2688 R2公告窄口(2666前向复核) | amount=none(未核实其余字段) | isST=hard(入场日非ST) | turnover=none(未核实) | verdict=LOCK | 延段事件入场日isST未知→正式样本锁12-08;公告源本身新鲜度未核实 | src=2666:入场前收>=3,入场日非ST,point-in-time isST
+STRAT2688 每日强制pick/top20十日涨幅(09:32/top20流程) | amount=none | isST=hard(非ST资格) | turnover=none | verdict=OBS | 十日涨幅排名OHLCV可算至12-14,但非ST资格未核实→正式名单锁12-08,延段仅观察排名,不得升级为正式pick | src=用户规则:主板非ST价>=3未封涨停;2682 dry-run
+STRAT2688 2651涨停封死比例+成交额分档 | amount=hard(分档) | isST=hard(板幅;延段曾用信号日兜底) | turnover=none | verdict=LOCK | amount分档结论锁12-08;封死判定OHLC近似可观察,但prev_close非官方preclose、除权日差异未核实 | src=2651:板幅按isST 5%/10%,分档用信号日amount
+STRAT2688 2653资金容量(信号日成交额1/2/5%上限) | amount=hard | isST=hard(两策略选池) | turnover=none | verdict=LOCK | 延段新信号容量不可算;C*V代理与amount等价性未核实,不得静默替代;既有容量结论止12-08 | src=2653:成交额=bs_aligned amt(元)
+STRAT2688 2655 ST/退市前置信号(LOWAMT/laterST组) | amount=hard(LOWAMT组) | isST=hard(选股+结局) | turnover=none | verdict=LOCK | 延段既不能分LOWAMT也不能判laterST结局,全锁12-08;BASE/S9组另见R1行 | src=2655:LOWAMT=amt<0.5亿,laterST=窗内isST=1
+STRAT2688 2659流通市值分档R1 | amount=none | isST=hard(BASE非ST) | turnover=none | verdict=OBS | 市值本身OHLC+财报股本可延,但BASE资格含isST→正式分档锁12-08;liqaShare延段更新未核实 | src=2659:市值=C[t-1]*liqaShare(pubDate),非amount/turnover代理
+STRAT2688 2667候选G放量大涨(V/amt/turn异动+rp60) | amount=hard(amt异动) | isST=hard | turnover=hard(turn异动;单位未核实) | verdict=LOCK | 三字段全缺→延段不可算;全期亦只是候选未预注册,不得借延段立规则 | src=2667候选盘点(未立规则)
+STRAT2688 2667候选A/C/D/E/F/H/I(OHLC/isST/财务类) | amount=none | isST=hard | turnover=none | verdict=OBS | 延段漏斗可观察计数,正式信号锁信号日<=12-08;H财务pubDate对齐实现未核实,D触板精确口径未核实 | src=2667:字段O,C(,H),isST(,fin)
+STRAT2688 冷门纸面账本估值/对账(2650/2685) | amount=none | isST=none(存量估值;新信号另锁) | turnover=none | verdict=OHLCV_OK | 存量持仓/对账浮动估值OHLCV可用至12-14(finite C 3191);新正式信号仍受冷门行约束 | src=2685:2679面板价估值至12-14
+STRAT2688 纯OHLCV诊断(等权基准/涨跌幅/V量比/价格形态) | amount=none | isST=none(若不做ST过滤;做了即转OBS) | turnover=none | verdict=OHLCV_OK | 可用至12-14;但宇宙含ST票未剔除须明示,不得冒充非ST宇宙结论 | src=2679:价格/量能类规则可用到12-14
+STRAT2688 R3恐慌日/冷反弹等其余历史方向 | amount=unverified | isST=unverified | turnover=unverified | verdict=UNVERIFIED | 未核实:不判可用/不可用;续跑前须先查其定义字段依赖,凡含isST/amount/turnover者默认锁12-08 | src=本项未逐一复核其冻结定义
+SUM2688 strategies=15 LOCK=5 OBS=7 OHLCV_OK=2 UNVERIFIED=1 hard_dep amount=4 isST=12 turnover=1 backtests=0 param_search=0 formal_pass=0
