@@ -22,7 +22,7 @@
 
 ## 名单口径与拉取结果（output.txt/results.json）
 
-- 名单复算：helper2614 sample_calc.json的rem5=1146只减第5批b5=500只得remaining646只；减第6批500只（2624 run.py内嵌SAMPLE，系统抽样step=646/500复算逐只一致）得算术未触及146只，与done600＋试点200＋第2–6批2700只重叠=0只。146只内嵌于run.py SAMPLE，first5=['000025', '000045', '000099', '000404', '000501']、last5=['603887', '603933', '603992', '605133', '605599']（output.txt原样）。
+- 名单复算：helper2614 sample_calc.json的rem5=1146只减第5批b5=500只得remaining646只；减第6批500只（2624 run.py内嵌SAMPLE，系统抽样step=646/500复算逐只一致）得算术未触及146只，与done600＋试点200＋第2–6批2700只重叠=0只。146只内嵌于run.py SAMPLE，first5=['000025', '000045', '000099', '000404', '000501']、last5=['603933', '603992', '605133', '605305', '605599']（output.txt原样）。
 - 接口与2624/2629一致：webapi.cninfo.com.cn/api/stock/p_stock2110，申万行=F002V为申银万国行业分类标准；串行间隔1.0s，每只只试1次，无重试风暴，未重拉已尝试股票。
 - attempted=146/146，http200=107，fail=39，not_fetched=0，stopped_http=None（无403/429，未触发停机）；success_rate=0.7329，success_wilson95=[0.6558, 0.798]；失败fail_kinds全为RemoteDisconnected（Remote end closed connection without response）39只，名单与明细见results.json fetch.fail_codes/fail_detail。elapsed_this_run_s=364.01。
 - 成功延迟latency_s：mean=1.489，median=1.378，p90=2.114，max=4.458，min=0.844。
