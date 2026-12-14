@@ -1,0 +1,64 @@
+task=2927_纸面P0干跑准备
+mode=DRYRUN_command_package_only_no_formal_ledger_touched
+command_package_total=25
+phase_0_baseline=3
+phase_1_copy_create=4
+phase_2_row_actions=5
+phase_3_assertions=6
+phase_4_acceptance_copy=2
+phase_5_cleanup_rollback=5
+cmd_B1=[0_baseline] DRYRUN python research/helper/2917_纸面P0执行准备/run.py | assert: CHECKS全True、formal_pass=0 | on_fail: 停，不建副本
+cmd_B2=[0_baseline] DRYRUN python research/helper/2912_纸面P0裁定/run.py | assert: P0=3/P1=13/P2=32/total=48（路径执行时核对） | on_fail: 停，不建副本
+cmd_B3=[0_baseline] DRYRUN python research/helper/2902_纸面校验全量/run.py | assert: 48错=实质16+字段缺口32 | on_fail: 停，不建副本
+cmd_C1=[1_copy_create] DRYRUN_DIR=$(mktemp -d /tmp/DRYRUN_2927_XXXXXX) | assert: 临时目录存在且不在正式目录内 | on_fail: 停，无副本可删
+cmd_C2=[1_copy_create] DRYRUN cp --no-clobber <正式台账只读快照:路径/快照方式未核实> $DRYRUN_DIR/DRYRUN_ledger_copy.json | assert: 副本文件名带DRYRUN_前缀；源只读、未打开正式路径写 | on_fail: 删$DRYRUN_DIR后停
+cmd_C3=[1_copy_create] DRYRUN sha256sum $DRYRUN_DIR/DRYRUN_ledger_copy.json >> $DRYRUN_DIR/DRYRUN_log.txt | assert: 快照时刻+校验和已记入DRYRUN日志（算法执行轮定，未核实） | on_fail: 删$DRYRUN_DIR后停
+cmd_C4=[1_copy_create] DRYRUN test -f $DRYRUN_DIR/DRYRUN_ledger_copy.json && echo DRYRUN_isolated >> $DRYRUN_DIR/DRYRUN_log.txt | assert: 后续所有写操作只指向$DRYRUN_COPY，正式路径不出现在写命令中 | on_fail: 删$DRYRUN_DIR后停
+cmd_S1=[2_row_actions] DRYRUN append $DRYRUN_COPY P0-01 2026-12-09 sh603900 status->disputed +裁定行(supersedes_id/reason/corrected_at/caliber_version=v2-2896,dry_run=true) denom_delta=-1 | assert: append-only；旧行除status逐字未变；disputed不在分母 | on_fail: 停→阶段5回滚删副本
+cmd_S2=[2_row_actions] DRYRUN append $DRYRUN_COPY P0-01 2026-12-09 sz001234 status->disputed +裁定行(同S1字段集) denom_delta=-1 | assert: 同S1；整日同裁同走向不单独挑行 | on_fail: 停→阶段5回滚删副本
+cmd_S3=[2_row_actions] DRYRUN append $DRYRUN_COPY P0-01 2026-12-09 sz002999 status->disputed +裁定行(同S1字段集) denom_delta=-1 | assert: 同S1；12-09三行全disputed(默认)或全保留，无混合走向 | on_fail: 停→阶段5回滚删副本
+cmd_S4=[2_row_actions] DRYRUN append $DRYRUN_COPY P0-02 2026-12-03 sz002942 status->void +裁定行(同S1字段集) denom_delta=-1 | assert: append-only；旧行除status逐字未变；void不在分母；无证据禁止回拨2026-12-02 | on_fail: 停→阶段5回滚删副本
+cmd_S5=[2_row_actions] DRYRUN append $DRYRUN_COPY P0-03 2026-12-08 sz001234 entry_price=19.72,type=close,20.00降ref_open(与该行P1合并只追加一行) denom_delta=0 | assert: 只追加一行；最新视图该组合只剩close口径；price_source未核实前不入浮动统计 | on_fail: 停→阶段5回滚删副本
+cmd_A1=[3_assertions] DRYRUN assert_append_only $DRYRUN_COPY | assert: 副本行数=原行数+5；无删行、无原地改值 | on_fail: 停→阶段5回滚删副本
+cmd_A2=[3_assertions] DRYRUN assert_old_rows_except_status_unchanged $DRYRUN_COPY | assert: 旧行剥离status后与快照逐字一致（正式核对方式执行轮定，未核实） | on_fail: 停→阶段5回滚删副本
+cmd_A3=[3_assertions] DRYRUN assert_disputed_void_not_in_denominator $DRYRUN_COPY | assert: 排除4组合，分母/浮动/命中率均不含之 | on_fail: 停→阶段5回滚删副本
+cmd_A4=[3_assertions] DRYRUN assert_denominator $DRYRUN_COPY 15 11 | assert: 全默认分母15→11；分支走向按Δ复算 | on_fail: 停→阶段5回滚删副本
+cmd_A5=[3_assertions] DRYRUN assert_supersedes_chain $DRYRUN_COPY | assert: 每条追加行supersedes_id指向存在旧行，字段集齐 | on_fail: 停→阶段5回滚删副本
+cmd_A6=[3_assertions] DRYRUN assert_dryrun_marked $DRYRUN_COPY | assert: 副本文件与追加行均带DRYRUN标记，无标记行=失败 | on_fail: 停→阶段5回滚删副本
+cmd_V1=[4_acceptance_copy] DRYRUN python <2896校验器:路径未核实> --view latest --input $DRYRUN_COPY | assert: P0三类错误=0或disputed/void已排除统计并留证据；路径未核实前记未执行 | on_fail: 停→阶段5回滚删副本，不宣称通过
+cmd_V2=[4_acceptance_copy] DRYRUN python <修正视图校验脚本:待建未核实> --input $DRYRUN_COPY | assert: 未建成前不得宣称修复完成，结论上限为准备/骨架通过 | on_fail: 停→阶段5回滚删副本，不宣称通过
+cmd_R1=[5_cleanup_rollback] DRYRUN rm -rf $DRYRUN_DIR  # 成功路径清理 | assert: 副本目录已删除，不留可误用的修正行文件 | on_fail: 人工核查残留并记录
+cmd_R2=[5_cleanup_rollback] DRYRUN test ! -e $DRYRUN_DIR && echo DRYRUN_clean_verified | assert: 无残留；正式台账零写入、零status变更 | on_fail: 记录残留路径，禁止拷回正式台账
+cmd_R3=[5_cleanup_rollback] DRYRUN stop_on_first_failure  # 任一步/断言失败立即停 | assert: 不继续后续行，不把副本任何行拷回正式台账 | on_fail: —
+cmd_R4=[5_cleanup_rollback] DRYRUN rm -rf $DRYRUN_DIR  # 失败回滚本体 | assert: 整个临时副本目录删除（含DRYRUN产物） | on_fail: 人工核查残留并记录
+cmd_R5=[5_cleanup_rollback] DRYRUN log_failure_step_assertion >> DRYRUN_log.txt; rebuild_copy_and_rerun_all  # 不在失败副本上续跑 | assert: 失败原因+步号+断言名留痕；证据缺失走默认disputed/void不算失败 | on_fail: —
+denominator_before=15
+denominator_after_default=11
+closed_trades=0
+realized_impact=0
+p0_03_entry_close=19.72 ref_open=20.0 diff_pct=-1.40 coef=0.000710 price_source=未核实
+check_package_total_25=True
+check_package_phases_6=True
+check_copy_create_4=True
+check_row_actions_5=True
+check_assertions_6=True
+check_cleanup_rollback_5=True
+check_acceptance_total_5=True
+check_all_commands_dryrun_marked=True
+check_all_have_assertion_and_on_fail=True
+check_writes_only_to_dryrun_copy=True
+check_unverified_placeholders_marked=True
+check_denom_math_15_to_11=True
+check_diff_-1.40pct=True
+check_coef_0.000710=True
+check_skeleton_copy_created_dryrun_named=True
+check_skeleton_append_only_5=True
+check_skeleton_old_except_status_unchanged=True
+check_skeleton_excluded_4_not_in_denominator=True
+check_skeleton_denominator_15_to_11=True
+check_skeleton_p0_03_19.72_close=True
+check_skeleton_dryrun_marked_all=True
+check_skeleton_cleanup_deleted=True
+check_skeleton_rollback_deleted=True
+CHECKS_all_true=True
+formal_pass=0
