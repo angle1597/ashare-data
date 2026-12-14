@@ -1,0 +1,50 @@
+INPUT /home/hatch/workspace/18w-work/data/cache_full5_v2.npz sha256=d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605 bytes=83061558
+INPUT /home/hatch/workspace/18w-work/bs_aligned_v2.npz sha256=9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf bytes=28960007
+INPUT /home/hatch/workspace/data-3y/ashare_mainboard_daily_20231212_20261211.csv.gz sha256=a248d3793764ea10b564ad09bda83da7833f4885aed96b09c1dbb7b95c000a69 bytes=87988796
+TRIALS trials=1(只记录2026-12-14起新信号+基线复现,零调参零扫描零选带) formal_pass=0
+RULE92 start=2026-12-14 retire_if n>=50 and net_mean<0.005; keep_observation_if net_mean>=0.01 and weekly_t>2; middle_band=未定(TODO92未给处置,本项不自定); net=扣0.5%往返
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446 nav=2021-01-04..2026-11-30 ndays=1431
+EQW terminal=1.3631 mdd=-0.3080 years=2021=1.2537 2022=0.9444 2023=1.0278 2024=1.0167 2025=1.3058 2026=0.8438
+FUNNEL_BASE preband_candidates=12993 preband_days=1296 signals=247 signal_days=186 band=[0.96,0.97]
+EVENT_BASE n=247 gross_mean=+0.0126 gross_med=+0.0067 win=0.5466 net_mean_0.5pct=+0.0076 by_year_n=2021:27,2022:64,2023:12,2024:33,2025:26,2026:85
+FUNNEL_BASE actual_trades_med=150 seeds=30
+BASE cost=0.0025 actual_med=5.3617 p10=4.0772 p90=6.6792 mdd_med=-0.3152 mdd_worst=-0.4358 seg21-23=3.1037 seg24-26=1.6952 yrs=2021:1.5951,2022:1.3975,2023:1.3748,2024:1.2149,2025:1.3967,2026:1.0418 wk_t_vs0_med=3.024 wk_t_vsEQW_med=2.046 diff_vs_eqw=+3.9986 ratio_vs_eqw=3.9336 nweeks=302
+BASE cost=0.005 actual_med=3.7996 p10=2.8857 p90=4.7325 mdd_med=-0.3338 mdd_worst=-0.4716 seg21-23=2.6825 seg24-26=1.3892 yrs=2021:1.5208,2022:1.2967,2023:1.3429,2024:1.1454,2025:1.3436,2026:0.9424 wk_t_vs0_med=2.589 wk_t_vsEQW_med=1.516 diff_vs_eqw=+2.4366 ratio_vs_eqw=2.7876 nweeks=302
+BASE cost=0.01 actual_med=1.9034 p10=1.4421 p90=2.3701 mdd_med=-0.4049 mdd_worst=-0.5414 seg21-23=2.0017 seg24-26=0.9317 yrs=2021:1.3820,2022:1.1158,2023:1.2812,2024:1.0177,2025:1.2431,2026:0.7705 wk_t_vs0_med=1.595 wk_t_vsEQW_med=0.396 diff_vs_eqw=+0.5403 ratio_vs_eqw=1.3964 nweeks=302
+CHECK_BASE orig_med_0.5pct=3.7996 assert=PASS (2397同值)
+CITED_RAND2397 cost=0.005 rand_p5=0.3114 p50=0.6051 p95=1.2093 max=2.1417 wk_t_vsRAND_med=2.748 (本项未重跑随机1000,引helper2397/output.txt)
+PAPER_DATA csv_rows=2313238 dates=2023-12-12..2026-12-11 entry_day=2026-12-14 entry_day_rows=0 panel_last=2026-12-08 blocker=本地无2026-12-14及以后OHLC(面板止2026-12-08,日线止2026-12-11),不联网爬取
+FIELD_CHECK date=2026-12-08 rows=3192 isST_missing=0 amount_missing=1 turnover_missing=1
+FIELD_CHECK date=2026-12-09 rows=3192 isST_missing=3192 amount_missing=3192 turnover_missing=3192
+FIELD_CHECK date=2026-12-10 rows=3192 isST_missing=3192 amount_missing=3192 turnover_missing=3192
+FIELD_CHECK date=2026-12-11 rows=3191 isST_missing=3191 amount_missing=3191 turnover_missing=3191
+FUNNEL_PAPER step=rows_1211 count=3191
+FUNNEL_PAPER step=main_prefix count=3191
+FUNNEL_PAPER step=limit_up_t_ret>=0.095 count=56
+FUNNEL_PAPER step=prev_not_limit_up count=41
+FUNNEL_PAPER step=close>=3 count=40
+FUNNEL_PAPER step=rp60<=0.5 count=20
+FUNNEL_PAPER step=isST_1208_known_nonST(当日isST缺,最近已知) count=18
+FUNNEL_PAPER pool_codes=000759,001219,001230,002162,002432,002623,003039,600127,600149,600396,600682,600706,600719,601086,603696,603755,603991,605011 pool_n=18 logged_candidates=18 pool_eq_logged=True in_pool_not_logged=无 logged_not_in_pool=无
+LEDGER2424 code=600396 ret_t=+0.1004 ret_t-1=+0.0133 close_t=9.21 rp60=0.1740 isST_t=未核实 isST_1208=0 open_band=[8.84,8.93] entry_open=未核实 confirmed=未核实 tradable=未核实 exit_close=未核实 net_05=未核实 status=候选待确认
+LEDGER2424 code=600127 ret_t=+0.1000 ret_t-1=+0.0164 close_t=9.57 rp60=0.2034 isST_t=未核实 isST_1208=0 open_band=[9.19,9.28] entry_open=未核实 confirmed=未核实 tradable=未核实 exit_close=未核实 net_05=未核实 status=候选待确认
+LEDGER2424 code=601086 ret_t=+0.0998 ret_t-1=+0.0341 close_t=11.35 rp60=0.2483 isST_t=未核实 isST_1208=0 open_band=[10.90,11.01] entry_open=未核实 confirmed=未核实 tradable=未核实 exit_close=未核实 net_05=未核实 status=候选待确认
+LEDGER2424 code=603991 ret_t=+0.1000 ret_t-1=+0.0247 close_t=125.09 rp60=0.2570 isST_t=未核实 isST_1208=0 open_band=[120.09,121.34] entry_open=未核实 confirmed=未核实 tradable=未核实 exit_close=未核实 net_05=未核实 status=候选待确认
+LEDGER2424 code=001230 ret_t=+0.1000 ret_t-1=+0.0175 close_t=14.74 rp60=0.2692 isST_t=未核实 isST_1208=0 open_band=[14.15,14.30] entry_open=未核实 confirmed=未核实 tradable=未核实 exit_close=未核实 net_05=未核实 status=候选待确认
+LEDGER2424 code=600719 ret_t=+0.1000 ret_t-1=+0.0200 close_t=6.16 rp60=0.2718 isST_t=未核实 isST_1208=0 open_band=[5.91,5.98] entry_open=未核实 confirmed=未核实 tradable=未核实 exit_close=未核实 net_05=未核实 status=候选待确认
+LEDGER2424 code=000759 ret_t=+0.0996 ret_t-1=+0.0493 close_t=5.85 rp60=0.2725 isST_t=未核实 isST_1208=0 open_band=[5.62,5.67] entry_open=未核实 confirmed=未核实 tradable=未核实 exit_close=未核实 net_05=未核实 status=候选待确认
+LEDGER2424 code=605011 ret_t=+0.0999 ret_t-1=+0.0140 close_t=15.96 rp60=0.3284 isST_t=未核实 isST_1208=0 open_band=[15.32,15.48] entry_open=未核实 confirmed=未核实 tradable=未核实 exit_close=未核实 net_05=未核实 status=候选待确认
+LEDGER2424 code=603755 ret_t=+0.0999 ret_t-1=+0.0332 close_t=25.32 rp60=0.3580 isST_t=未核实 isST_1208=0 open_band=[24.31,24.56] entry_open=未核实 confirmed=未核实 tradable=未核实 exit_close=未核实 net_05=未核实 status=候选待确认
+LEDGER2424 code=001219 ret_t=+0.1003 ret_t-1=+0.0415 close_t=17.11 rp60=0.3605 isST_t=未核实 isST_1208=0 open_band=[16.43,16.60] entry_open=未核实 confirmed=未核实 tradable=未核实 exit_close=未核实 net_05=未核实 status=候选待确认
+LEDGER2424 code=002623 ret_t=+0.1001 ret_t-1=+0.0560 close_t=20.34 rp60=0.4131 isST_t=未核实 isST_1208=0 open_band=[19.53,19.73] entry_open=未核实 confirmed=未核实 tradable=未核实 exit_close=未核实 net_05=未核实 status=候选待确认
+LEDGER2424 code=003039 ret_t=+0.1000 ret_t-1=+0.0055 close_t=11.99 rp60=0.4163 isST_t=未核实 isST_1208=0 open_band=[11.51,11.63] entry_open=未核实 confirmed=未核实 tradable=未核实 exit_close=未核实 net_05=未核实 status=候选待确认
+LEDGER2424 code=600682 ret_t=+0.1006 ret_t-1=+0.0192 close_t=5.25 rp60=0.4409 isST_t=未核实 isST_1208=0 open_band=[5.04,5.09] entry_open=未核实 confirmed=未核实 tradable=未核实 exit_close=未核实 net_05=未核实 status=候选待确认
+LEDGER2424 code=603696 ret_t=+0.1003 ret_t-1=+0.0570 close_t=13.06 rp60=0.4439 isST_t=未核实 isST_1208=0 open_band=[12.54,12.67] entry_open=未核实 confirmed=未核实 tradable=未核实 exit_close=未核实 net_05=未核实 status=候选待确认
+LEDGER2424 code=600706 ret_t=+0.1004 ret_t-1=+0.0537 close_t=7.56 rp60=0.4440 isST_t=未核实 isST_1208=0 open_band=[7.26,7.33] entry_open=未核实 confirmed=未核实 tradable=未核实 exit_close=未核实 net_05=未核实 status=候选待确认
+LEDGER2424 code=002162 ret_t=+0.1012 ret_t-1=+0.0267 close_t=3.81 rp60=0.4558 isST_t=未核实 isST_1208=0 open_band=[3.66,3.70] entry_open=未核实 confirmed=未核实 tradable=未核实 exit_close=未核实 net_05=未核实 status=候选待确认
+LEDGER2424 code=600149 ret_t=+0.0995 ret_t-1=+0.0316 close_t=4.31 rp60=0.4573 isST_t=未核实 isST_1208=0 open_band=[4.14,4.18] entry_open=未核实 confirmed=未核实 tradable=未核实 exit_close=未核实 net_05=未核实 status=候选待确认
+LEDGER2424 code=002432 ret_t=+0.1000 ret_t-1=+0.0126 close_t=55.01 rp60=0.4864 isST_t=未核实 isST_1208=0 open_band=[52.81,53.36] entry_open=未核实 confirmed=未核实 tradable=未核实 exit_close=未核实 net_05=未核实 status=候选待确认
+LEDGER_SCHEMA seq,signal_day,entry_day,code,ret_t,ret_t-1,close_t,rp60,isST_t,open_band,entry_open,open_ratio,confirmed,tradable,exit_day,exit_close,gross,net_025,net_05,net_1,status (确认后seq按入场日序编号;net=(exit/entry)*(1-cost)-1;可成交=开盘非一字/量>0/整手f>0)
+GAUGE92 confirmed_known=0 completed=0 pending_candidates=18 net_mean=NA(完成0笔) weekly_t=NA distance_to_50=50 verdict=未到判停点(满50笔才判;当前只记录) formal_pass=0
+ROLLING_OOS NA(纸面记录本身即真样本外,无拟合) SPLIT_HALF NA(无新过线宣称)
+SUM2424 candidates=18 confirmed=未核实 completed=0 net_mean=NA distance_to_50=50 base_med_0.5pct=3.7996 formal_pass=0
