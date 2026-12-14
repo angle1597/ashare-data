@@ -1,0 +1,38 @@
+2834 双轨判据冲突裁定自检（合成夹具，非纸面记录）
+priority=RETIRE>EXTEND>RETAIN>CONTINUE terminal=RETIRE/RETAIN
+tracks=COLD62:2821-v1里程碑查 W4_MID:2743-v1.1连续查 W4_ALL:对照不触发
+PASS A1 RETIRE>RETAIN got=RETIRE want=RETIRE
+PASS A2 RETIRE>EXTEND got=RETIRE want=RETIRE
+PASS A3 EXTEND>RETAIN got=EXTEND want=EXTEND
+PASS A4 RETAIN>CONTINUE got=RETAIN want=RETAIN
+PASS A5 EXTEND>CONTINUE got=EXTEND want=EXTEND
+PASS A6 四候选唯一 got=RETIRE want=RETIRE
+PASS A7 空候选无verdict got=None want=None
+PASS A8 BLOCKED非轨verdict got=None want=None
+PASS B1 冷门@9跌穿不查 got=('NO_CHECK_NON_MILESTONE', None) want=('NO_CHECK_NON_MILESTONE', None)
+PASS B2 冷门@10=0.70等号退役 got=('VERDICT', 'RETIRE') want=('VERDICT', 'RETIRE')
+PASS B3 退役后行排除不复活 got=('POST_CLOSE_EXCLUDED', None) want=('POST_CLOSE_EXCLUDED', None)
+PASS B4 冷门@30中间延长 got=('VERDICT', 'EXTEND') want=('VERDICT', 'EXTEND')
+PASS B5 冷门@40延长段0.60退役 got=('VERDICT', 'RETIRE') want=('VERDICT', 'RETIRE')
+PASS B6 冷门@30=1.30维持 got=('VERDICT', 'RETAIN') want=('VERDICT', 'RETAIN')
+PASS B7 维持吸收后行排除 got=('POST_CLOSE_EXCLUDED', None) want=('POST_CLOSE_EXCLUDED', None)
+PASS B8 冷门@50<1.35退役无二延 got=('VERDICT', 'RETIRE') want=('VERDICT', 'RETIRE')
+PASS C1 W4 k<10不查 got=(9, False) want=(9, False)
+PASS C2 W4@10累计0.80等号退役 got=('VERDICT', 'RETIRE') want=('VERDICT', 'RETIRE')
+PASS C3 W4@15近15=0.85里程碑外退役 got=('EARLY_RETIRE_TRIGGERED', 'RETIRE') want=('EARLY_RETIRE_TRIGGERED', 'RETIRE')
+PASS C4 W4@30维持线全过但近15触发->RETIRE优先 got=('VERDICT', 'RETIRE') want=('VERDICT', 'RETIRE')
+PASS C5 W4@30维持 got=('VERDICT', 'RETAIN') want=('VERDICT', 'RETAIN')
+PASS C6 W4@30中间延长 got=('VERDICT', 'EXTEND') want=('VERDICT', 'EXTEND')
+PASS C7 W4延长段@31连续查仍退役 got=('EARLY_RETIRE_TRIGGERED', 'RETIRE') want=('EARLY_RETIRE_TRIGGERED', 'RETIRE')
+PASS D1 BLOCKED不计笔 got=(('BLOCKED', None), 9) want=(('BLOCKED', None), 9)
+PASS D2 PENDING不计笔 got=(('PENDING', None), 9) want=(('PENDING', None), 9)
+PASS D3 UNRESOLVED不计笔 got=(('UNRESOLVED', None), 9) want=(('UNRESOLVED', None), 9)
+PASS D4 串版不出verdict不计笔 got=(('LEDGER_ERROR_VERSION', None), 9) want=(('LEDGER_ERROR_VERSION', None), 9)
+PASS D5 BLOCKED后第10笔照常判 got=('VERDICT', 'CONTINUE') want=('VERDICT', 'CONTINUE')
+PASS E1 同日冷门RETIRE且W4独立RETAIN got=([('VERDICT', 'RETIRE')], [('VERDICT', 'RETAIN')]) want=([('VERDICT', 'RETIRE')], [('VERDICT', 'RETAIN')])
+PASS E2 各轨笔数不转移 got=(10, 30) want=(10, 30)
+PASS E3 同日W4退役冷门CONTINUE不受影响 got=([('VERDICT', 'CONTINUE')], [('EARLY_RETIRE_TRIGGERED', 'RETIRE')]) want=([('VERDICT', 'CONTINUE')], [('EARLY_RETIRE_TRIGGERED', 'RETIRE')])
+PASS E4 W4_ALL不触发早退役只对照 got=('VERDICT', 'CONTINUE') want=('VERDICT', 'CONTINUE')
+PASS F1 同日先触发退役后行排除 got=(('EARLY_RETIRE_TRIGGERED', 'RETIRE'), ('POST_CLOSE_EXCLUDED', None), 15) want=(('EARLY_RETIRE_TRIGGERED', 'RETIRE'), ('POST_CLOSE_EXCLUDED', None), 15)
+PASS F2 verdict每k唯一 got={10: 'CONTINUE', 15: 'RETIRE'} want={10: 'CONTINUE', 15: 'RETIRE'}
+checks=34/34 formal_pass=0 paper=COLD62 0笔/W4 0/30 thresholds_changed=0
