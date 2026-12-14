@@ -1,0 +1,41 @@
+2938 门关归档模板值班接入自检（只清单不回测）
+formal_pass=0
+字段数=12 唯一数=12
+  1. node_id
+  2. judge_date
+  3. window_start_end
+  4. data_cutoff_and_source
+  5. input_files_and_sha256
+  6. script_and_version_sha256
+  7. seed_list_sha256
+  8. frozen_params
+  9. results_full_odd_even
+  10. exposure_and_concentration
+  11. verdict_and_branch
+  12. operator_time_and_next_node
+接入步骤数=8 编号=['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8']
+  A1 [D27-1/D28-1/D29-1 开单核窗口] 何时:开单即建空模板（12字段全空串）并先填node_id/judge_date/window_start_end/data_cutoff_and_source；空模板在此阶段判未判定 | 谁:值班人填，复核人核窗口 | 落点:node_id,judge_date,window_start_end,data_cutoff_and_source
+  A2 [D27-2/D28-2/D29-2 冻结口径核对] 何时:核对通过后填frozen_params/seed_list_sha256/input_files_and_sha256/script_and_version_sha256；任一不一致走F4，不继续填结果 | 谁:值班人填，复核人核哈希与冻结口径 | 落点:frozen_params,seed_list_sha256,input_files_and_sha256,script_and_version_sha256
+  A3 [D27-3/4,D28-3/4,D29-3/4/5 算符号线/暴露/集中度] 何时:计算完成后填results_full_odd_even/exposure_and_concentration实值；缺项写未核实则整表判未判定 | 谁:值班人填，复核人复算核对 | 落点:results_full_odd_even,exposure_and_concentration
+  A4 [D27-5/D28-5/D29-6 落判定分支] 何时:落分支时填verdict_and_branch（F1/F2/F3/F4或全过维持+结论一句+formal_pass=0） | 谁:值班人填，复核人核分支编号 | 落点:verdict_and_branch
+  A5 [D27-6/D28-6/D29-7 归档前完整性校验] 何时:归档落盘前跑2933 validate：任一字段空/缺失/未核实/待填或多余字段或格式错，一律判未判定、走F4，不得判通过、不得落判定分支 | 谁:值班人跑校验，复核人看校验输出 | 落点:全部12字段
+  A6 [D27-6/D28-6/D29-7 哈希计算] 何时:校验为模板完整-待判定后算哈希：记录层canonical JSON覆盖全部12字段存入results.json同目录记录；文件层hashes.txt登记evidence.md/results.json及输入清单 | 谁:值班人算，复核人独立重算 | 落点:记录层sha256存results.json旁；hashes.txt存evidence目录内
+  A7 [D27-6/D28-6/D29-7 复核验算与双签] 何时:复核人在evidence目录跑sha256sum -c hashes.txt全OK且记录层重算一致才填operator_time_and_next_node双签；任一对不上走F4 | 谁:复核人验算，值班人+复核人双签 | 落点:operator_time_and_next_node
+  A8 [D27-6/D28-6/D29-7 台账更新] 何时:归档完成后hashes.txt自身sha256只记入台账更新行（不写回自身）；登记下一节点，2029终判记无下一判定节点、只观察 | 谁:值班人登记，复核人核台账行 | 落点:hashes.txt自身sha256存台账更新行
+接入步骤覆盖字段数=12/12 未覆盖=[]
+FAIL分支数=4 编号=['F1', 'F2', 'F3', 'F4']
+  F1 触发:符号线FAIL：累计FULL/奇/偶任一组<=0 | 停:停用门关躲跌作62支撑证据，后续只记录不复活 | 人工核:只核数据/计算错误，不得改门规则/窗口/种子救活 | 信号:不出信号、不进选股理由，formal_pass=0
+  F2 触发:集中度FAIL：2029最大单年占比>50%或剔最大年残差<=0 | 停:停用支撑证据 | 人工核:只核逐年分解与残差，不得换分母/剔年份/扫50%阈值 | 信号:不出信号、不进选股理由，formal_pass=0
+  F3 触发:暴露不足：门关空仓日中位年均<30日 | 停:停本次判定，顺延一年只一次 | 人工核:核空仓日计数口径，不得换口径凑暴露 | 信号:不出判定信号，顺延后仍不足记未核实/无结论，formal_pass=0
+  F4 触发:证据/口径不一致：空模板或12字段不齐/未核实、哈希对不上、seeds/门规则/会计分解不一致、数据未齐 | 停:停判定，结论暂记未核实，空模板判未判定不得判通过 | 人工核:逐项人工核来源与差异；确属计算错误只许按原冻结口径纠错重跑一次、新旧两版都归档、禁挑种子 | 信号:不出信号，核清前不落判定不升级，formal_pass=0
+哈希规则数=6
+  - 统一sha256，64位小写十六进制
+  - 文件层hashes.txt每行<sha256>加两空格加相对文件名，sha256sum -c全OK才算归档完成
+  - hashes.txt自身sha256只记台账更新行，不写回自身
+  - 记录层canonical JSON覆盖全部12字段：sort_keys、ensure_ascii=False、分隔符(',',':')、UTF-8后sha256
+  - 空值处理：None/缺字段补空串、字符串strip后参与哈希；空模板哈希可复现不等于可判定
+  - 改任一字段哈希必变；重算不一致走F4停/人工核/不出信号
+空模板判定=未判定 问题数=12 sha256=9ed30a0353ff240acaef6ac333ebc5644ad8ff4e6c202592299ce7f66a41f32f 复现一致=True
+合成填满判定=模板完整-待判定（非通过） 一字段未核实判定=未判定
+结论: 12字段齐、接入步骤8项覆盖全部字段、FAIL分支4项均含停/人工核/不出信号、空模板判未判定且哈希与2933一致，formal_pass=0
+PASS
