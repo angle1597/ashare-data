@@ -1,0 +1,65 @@
+FIELDS cache_full5_v2 ['O', 'C', 'H', 'L', 'V', 'days', 'syms'] (1500, 3446) 2020-09-28 2026-12-08
+FIELDS bs_aligned_v2 ['isST', 'amt', 'close_bs', 'days', 'syms'] [(1500, 3446), (1500, 3446), (1500, 3446), (1500,), (3446,)]
+preclose in cache: False | preclose in bs_aligned: False
+window 2021-01-04~2026-11-30 days=1431 universe=3446
+REPLICA3039 PIT cache(crude-adj) gross: terminal=1.3397 mdd=-0.3053 mean_daily%=0.0294 cells=4093682
+  2021 1.2278 ndays=243
+  2022 0.9409 ndays=242
+  2023 1.0400 ndays=242
+  2024 1.0150 ndays=242
+  2025 1.3019 ndays=243
+  2026 0.8438 ndays=219
+  half 2021-23 1.2015 ndays=727
+  half 2024-26.11 1.1151 ndays=704
+FIELDS daily_bs ['date', 'code', 'open', 'high', 'low', 'close', 'preclose', 'volume', 'amount', 'turn', 'tradestatus', 'isST', 'pctChg', '__index_level_0__'] rows 6648798
+parquet grid rows=4723002 codes=3369 dup_cells=0
+PCTCHG_CHECK max|pctChg-100*(close/preclose-1)| pp=5.000e-05
+COVERAGE mask3039_cells=4093682 common_cells=4093156 dropped=526 (0.0128%)
+COMMON cache粗复权(=3039口径同格子): terminal=1.3422 mdd=-0.3052 mean_daily%=0.0295 cells=4093156
+  2021 1.2277 ndays=243
+  2022 0.9410 ndays=242
+  2023 1.0402 ndays=242
+  2024 1.0152 ndays=242
+  2025 1.3024 ndays=243
+  2026 0.8448 ndays=219
+  half 2021-23 1.2017 ndays=727
+  half 2024-26.11 1.1170 ndays=704
+COMMON 原始不复权: terminal=1.2170 mdd=-0.3179 mean_daily%=0.0227 cells=4093156
+  2021 1.1996 ndays=243
+  2022 0.9201 ndays=242
+  2023 1.0211 ndays=242
+  2024 1.0017 ndays=242
+  2025 1.2907 ndays=243
+  2026 0.8352 ndays=219
+  half 2021-23 1.1271 ndays=727
+  half 2024-26.11 1.0798 ndays=704
+COMMON preclose精确复权: terminal=1.4518 mdd=-0.2970 mean_daily%=0.0350 cells=4093156
+  2021 1.2420 ndays=243
+  2022 0.9528 ndays=242
+  2023 1.0524 ndays=242
+  2024 1.0323 ndays=242
+  2025 1.3203 ndays=243
+  2026 0.8554 ndays=219
+  half 2021-23 1.2454 ndays=727
+  half 2024-26.11 1.1658 ndays=704
+DIFF true-cache=+0.1096 rel=+8.1633% | true-unadj=+0.2348 rel=+19.2947% | cache-unadj=+0.1252
+ANNUALIZED drag cache vs true=-1.3237% over 5.8889y(243d/y)
+WEEKLY true-cache logdiff weeks=286 mean=+0.0274% t=11.30
+COST one-roundtrip-haircut 0.25% cache=1.3389 true=1.4482
+COST one-roundtrip-haircut 0.50% cache=1.3355 true=1.4446
+COST one-roundtrip-haircut 1.00% cache=1.3288 true=1.4373
+  CF replace missed_ex 漏调除权(多为现金分红): terminal=1.4536 mdd=-0.2969 mean_daily%=0.0351 cells=4093156
+CAT missed_ex 漏调除权(多为现金分红): n=13016 share_cells=0.3180% cache-true err_pp mean=-1.7397 median=-1.3138 | CF terminal=1.4536 dlog=+0.079702 share_of_logdiff=+101.57%
+  CF replace trig_ex 粗调除权(大送转): terminal=1.3427 mdd=-0.3051 mean_daily%=0.0295 cells=4093156
+CAT trig_ex 粗调除权(大送转): n=1035 share_cells=0.0253% cache-true err_pp mean=-0.0861 median=-0.1059 | CF terminal=1.3427 dlog=+0.000312 share_of_logdiff=+0.40%
+  CF replace false_trig 误触发(无除权暴跌被抹): terminal=1.3397 mdd=-0.3053 mean_daily%=0.0294 cells=4093156
+CAT false_trig 误触发(无除权暴跌被抹): n=30 share_cells=0.0007% cache-true err_pp mean=+18.6335 median=+14.1708 | CF terminal=1.3397 dlog=-0.001918 share_of_logdiff=-2.44%
+  CF replace rest 其余: terminal=1.3427 mdd=-0.3051 mean_daily%=0.0295 cells=4093156
+CAT rest 其余: n=4079075 share_cells=99.6560% cache-true err_pp mean=-0.0000 median=+0.0000 | CF terminal=1.3427 dlog=+0.000377 share_of_logdiff=+0.48%
+ATTRIBUTION total_logdiff=+0.078472 sum_cat_dlog=+0.078472 interaction_resid=-0.000000
+DROPPED cells=526 mean_cache_ret%=-0.7711 median%=+0.0000 min%=-10.0559
+SENS true复权+原始前收>=3过滤: terminal=1.4519 mdd=-0.2973 mean_daily%=0.0350 cells=4107718
+SENS cache收益+原始前收>=3过滤(同掩码近似): terminal=1.3426 mdd=-0.3054 mean_daily%=0.0295 cells=4107718
+SENS true复权 PIT仅非ST: terminal=1.4799 mdd=-0.2959 mean_daily%=0.0364 cells=4332321
+note: 1.3397是cache粗复权终值, 非原始不复权; 分红税/配股缴款未计, true为毛复权上限
+formal_pass=0 benchmark only
