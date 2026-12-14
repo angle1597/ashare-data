@@ -1,0 +1,49 @@
+2478 incremental index 2464-2473 (continuing 2442 format)
+todo_bytes=1063706
+index_rows=10
+range=2464-2473
+local_results_json_files=10
+number_checks_passed=27
+formal_passing=0
+gap_2466_run_py=push 403 policy_denied, still not in repo (2469 audit GET404/PUT403)
+check 2464 seg2: 0.9510 in TODO conclusion = True
+check 2464 boot_p10: 0.9888 in TODO conclusion = True
+check 2465 odd5w_med: 1.7273 in TODO conclusion = True
+check 2465 even5w_med: 1.8354 in TODO conclusion = True
+check 2466 cand3: 候选3只 in TODO conclusion = True
+check 2466 w4pre55: 55只 in TODO conclusion = True
+check 2466 403: 403 in TODO conclusion = True
+check 2467 abs1: +0.0338 in TODO conclusion = True
+check 2467 abs5: +0.0182 in TODO conclusion = True
+check 2467 n66: n=66 in TODO conclusion = True
+check 2468 30/70odd: 2.1068 in TODO conclusion = True
+check 2468 30/70even: 1.8801 in TODO conclusion = True
+check 2468 70/30odd: 1.9441 in TODO conclusion = True
+check 2468 70/30even: 2.0745 in TODO conclusion = True
+check 2469 403: 403 in TODO conclusion = True
+check 2469 policy: policy_denied in TODO conclusion = True
+check 2470 oddmin: 1.8386 in TODO conclusion = True
+check 2470 evenmin: 1.4545 in TODO conclusion = True
+check 2471 oddmin: 1.5737 in TODO conclusion = True
+check 2471 evenmin: 1.5734 in TODO conclusion = True
+check 2472 odd10w_med: 2.0496 in TODO conclusion = True
+check 2472 oddloss: -4.14% in TODO conclusion = True
+check 2472 even10w_med: 1.9354 in TODO conclusion = True
+check 2472 evenloss: -5.97% in TODO conclusion = True
+check 2473 part5: 0.0135% in TODO conclusion = True
+check 2473 part20: 0.0539% in TODO conclusion = True
+check 2473 gt1: 1/247 in TODO conclusion = True
+
+INDEX_TABLE
+| 编号 | 主题 | 一句结论（✅原文） | 关键数字核对（results.json） | 是否过线 |
+|---|---|---|---|---|
+| 2464 | 确定性合并剔2025拼接奇偶五线：2462版2423法两半逐线，判年代依赖 | 确定性合并剔2025拼接奇5/5偶3/5（偶seg2′0.9510、boot_p10 0.9888不过），加2025依赖降级注记正式过线0（2464_task）。 | 奇five_pass_det_spliced=5/5、偶=3/5；偶merged_det_spliced.0.005.segs[1]=0.9510、bootstrap_det_spliced.boot_p10=0.9888；拼接终值中位奇1.7503/偶1.4815 | 否（偶拼接3/5，2025依赖降级注记；正式过线0） |
+| 2465 | 只amt整手资金压力：5万/20万八槽整手奇偶终值与买不进占比 | 只amt整手5万奇1.7273/偶1.8354损耗约-2%、买不进≤0.14%，20万损耗约-1%，只标注不升级（2465_task）。 | odd 5万lot.50000_0.005.med=1.7273 loss_vs_frac=-2.02% zero_frac_med=0.0014；20万med=1.7464 loss=-0.94%；even 5万lot.50000_0.005.med=1.8354 loss_vs_frac=-1.68% zero_frac_med=0.0000；20万med=1.8456 loss=-1.13% | 否（整手压力只标注不升级；正式过线0） |
+| 2466 | 合并候选前向纸面预注册表：冻结确定性合并规则/资金档/再平衡口径/判停规则一页清单，缺口写未核实 | 合并纸面预注册冻结（总10万=冷门5万8槽+W4 5万、判停三条、试填12-08候选3只/W4带前55只未核实），report/output/results已推、run.py推遇403停记未推缺口待补，正式过线0（2466_task）。 | freeze.total=100000 cold_sub=50000 w4_sub=50000；trial_signal_day=2026-12-08 elig=2822 冷门候选3只 W4带前55只；缺口：本项results.json无403字段，run.py推遇403未推（TODO结论原文）；2469复核 get_2466.status=404 put_2466.status=403 error=policy_denied，run.py仍未入仓 | 否（纸面预注册，run.py 403未入仓缺口；正式过线0） |
+| 2467 | 冷门候选amt水平绝对分档：amt_raw绝对金额五档（非分位）单笔与终值全/奇/偶，只诊断容量含义 | amt绝对五档单笔U形非单调（abs1+0.0338仅n=66容量347万不可扩、abs5+0.0182），只诊断不选档正式过线0（2467_task）。 | gradient.full.single_mean_net_005 abs1=+0.0338 abs5=+0.0182（五档['+0.0338', '-0.0061', '-0.0010', '+0.0018', '+0.0182']）；abs1 single.n_events=66 implied_total_cap_5pct_med=3471788元（约347万） | 否（只诊断容量不选档；正式过线0） |
+| 2468 | W4/冷门合并权重敏感性诊断：30/70与70/30两格奇偶终值回撤（不选权重只报全表） | 合并权重30/70奇2.1068/偶1.8801、70/30奇1.9441/偶2.0745两格两半5/5，不选权重不升级正式过线0（2468_task）。 | 30/70 merged.0.005.med奇2.1068/偶1.8801 five_pass奇5/偶5；70/30 merged.0.005.med奇1.9441/偶2.0745 five_pass奇5/偶5 | 否（两格两半5/5只称合并候选、日再平衡成本未核实，不选权重不升级；正式过线0） |
+| 2469 | 2466 run.py补推核查：核403原因（捕获payload、区分限流/内容拦截），限流则停记不重试风暴，能推则推后四文件逐字节核对 | 2466 run.py补推再遇403 policy_denied/destination_unavailable（本地policy层非GitHub限流、内容触发未核实）停记仍未入仓，2469四文件已推回读一致，待policy放行（2469_task）。 | get_2466.status=404 put_2466_attempts=1 put_2466.status=403 error=policy_denied detail=destination_unavailable；retry=0 bypass=0；local_2466_run_py.bytes=7933 | 否（非策略核查项，2466 run.py仍未入仓；正式过线0） |
+| 2470 | 确定性合并留一年法奇偶：2462版逐年剔除拼接终值两半与2456随机版对照，量化单年贡献集中度 | 确定性合并LOYO两半剔任一年均>1且>等权未触发单年撑起（奇最低1.8386剔2025、偶1.4545剔2025、偶超额92.64%靠2022余量薄），不升级正式过线0（2470_task）。 | odd loyo_det.loyo.0.005.min_loyo=1.8386（剔2025）max_excess_contrib=0.5438（2026）；even loyo_det.loyo.0.005.min_loyo=1.4545（剔2025）max_excess_contrib=0.9264（2022）；verdict_loyo_det.single_year_supported_label=False | 否（LOYO未触发单年撑起只标注不升级；正式过线0） |
+| 2471 | 只amt留一年法奇偶：2455版逐年剔除拼接终值两半，判单年撑起与否 | 只amt LOYO两半未触发单年撑起（奇最低1.5737剔2024、偶1.5734剔2025），1%档两半低于等权，不升级（2471_task）。 | odd loyo.0.005.min_loyo=1.5737（剔2024）；only_amt 1% med=1.1252<eqw1.3569；even loyo.0.005.min_loyo=1.5734（剔2025）；only_amt 1% med=1.1919<eqw1.3691；verdict_loyo.single_year_supported_label=False | 否（候选带注记背景复算，1%档两半低于等权，不升级；正式过线0） |
+| 2472 | 确定性合并整手资金压力：2466资金档（总10万两袖各5万）与总20万两档整手奇偶终值与买不进占比 | 确定性合并整手总10万奇2.0496/偶1.9354损耗-4.14%/-5.97%、20万损耗仍约-4至-6%买不进近0，只标注不升级（2472_task）。 | odd pressure.100000_0.005.merged.med=2.0496 loss_vs_base2462=-4.14% pooled_zero_frac_med=0.0000；20万med=2.0462 loss=-4.30%；even pressure.100000_0.005.merged.med=1.9354 loss_vs_base2462=-5.97% pooled_zero_frac_med=0.0034；20万med=1.9442 loss=-5.54% | 否（整手压力只标注不升级；正式过线0） |
+| 2473 | W4单票容量参与率：W4事件入场日成交额下5万/20万单票参与率分布与>1%/>5%占比两段对照，只诊断容量 | W4单票5万/20万参与率中位0.0135%/0.0539%、>1%仅1/247，容量不约束但竞价量未核实，降级观察（2473_task）。 | events=247 amt_missing=0；capacity.full.tickets.50000.participation.med=0.0135% gt1_n=0；200000 med=0.0539% gt1_n=1/247 gt5_n=0；竞价量未核实（TODO结论） | 否（只诊断容量，竞价量未核实，降级观察；正式过线0） |
