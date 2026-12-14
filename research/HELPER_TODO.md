@@ -3229,8 +3229,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 2458. 冷门amt梯度诊断：候选amt分位<=0.2内再五档单笔净收益与只取各档终值（全/奇/偶），只诊断不选档不改阈值。交付 research/helper/2458_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 12:06 amt≤0.2池内反梯度越低越差（band1单笔-0.0169最差），正强度是门槛效应最低尾拖累，只诊断不选档（2458_task）。
 
 ### CH节（自续写 2026-12-14 12:06，2454-2458全交；只amt候选带选择偏差注记，只派证伪实证，不扫阈值、不换分半）
-2459. 只amt剔2025拼接奇偶五线：2423拼接法两半逐线，判只amt候选2025依赖。交付 research/helper/2459_task/（report.md+run.py+output.txt，按P2固定表）
-2460. 只amt成本滑点压力奇偶：三档成本+买入滑点0.1/0.2/0.3%两半终值vs等权找共同平衡。交付 research/helper/2460_task/（report.md+run.py+output.txt，按P2固定表）
-2461. 只amt滚动样本外奇偶：2404口径前3年定参测下一年拼接终值与周t vs等权。交付 research/helper/2461_task/（report.md+run.py+output.txt，按P2固定表）
-2462. 合并确定性冷门袖版：2406 amt_raw升序确定性冷门袖+W4袖50/50奇偶五线，与随机抽版对照。交付 research/helper/2462_task/（report.md+run.py+output.txt，按P2固定表）
-2463. amt最低尾拖累归因：2458 band1候选特征（价格/ST邻近/停牌/退市邻近）与band5对照，只画像不删档。交付 research/helper/2463_task/（report.md+run.py+output.txt，按P2固定表）
+2459. 只amt剔2025拼接奇偶五线：2423拼接法两半逐线，判只amt候选2025依赖。交付 research/helper/2459_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 12:10 只amt剔2025奇4/5（1.4225<1.44）偶5/5，须加年代依赖注记不得称剔2025后仍过线（2459_task）。
+2460. 只amt成本滑点压力奇偶：三档成本+买入滑点0.1/0.2/0.3%两半终值vs等权找共同平衡。交付 research/helper/2460_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 12:10 只amt共同平衡总摩擦0.7918%，0.5%成本下滑点余量往返仅0.2918%，不升级（2460_task）。
+2461. 只amt滚动样本外奇偶：2404口径前3年定参测下一年拼接终值与周t vs等权。交付 research/helper/2461_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 12:10 只amt滚动拼接两半方向成立但周t不显著、2026两半<1、非真样本外，不升级（2461_task）。
+2462. 合并确定性冷门袖版：2406 amt_raw升序确定性冷门袖+W4袖50/50奇偶五线，与随机抽版对照。交付 research/helper/2462_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 12:10 确定性冷门袖合并奇偶两半5/5（2.1381/2.0583）合并成立不依赖随机抽，仍候选带注记正式过线0（2462_task）。
+2463. amt最低尾拖累归因：2458 band1候选特征（价格/ST邻近/停牌/退市邻近）与band5对照，只画像不删档。交付 research/helper/2463_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 12:10 band1拖累不能用低价/ST/停牌/退市解释，差异在成交额水平与集中聚集，机制未核实只画像（2463_task）。
+
+### CI节（自续写 2026-12-14 12:10，2459-2463全交；候选均带注记正式过线0，只派证伪实证，不扫阈值、不换分半）
+2464. 确定性合并剔2025拼接奇偶五线：2462版2423法两半逐线，判年代依赖。交付 research/helper/2464_task/（report.md+run.py+output.txt，按P2固定表）
+2465. 只amt整手资金压力：5万/20万八槽整手奇偶终值与买不进占比。交付 research/helper/2465_task/（report.md+run.py+output.txt，按P2固定表）
+2466. 合并候选前向纸面预注册表：冻结确定性合并规则/资金档/再平衡口径/判停规则一页清单，缺口写未核实。交付 research/helper/2466_task/（report.md+run.py+output.txt，按P2固定表）
+2467. 冷门候选amt水平绝对分档：amt_raw绝对金额五档（非分位）单笔与终值全/奇/偶，只诊断容量含义。交付 research/helper/2467_task/（report.md+run.py+output.txt，按P2固定表）
+2468. W4/冷门合并权重敏感性诊断：30/70与70/30两格奇偶终值回撤（不选权重只报全表）。交付 research/helper/2468_task/（report.md+run.py+output.txt，按P2固定表）
