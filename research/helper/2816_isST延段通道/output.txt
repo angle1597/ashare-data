@@ -1,0 +1,46 @@
+PANEL 2020-09-28..2026-12-08 T=1500 N=3446 keys=['C', 'H', 'L', 'O', 'V', 'days', 'syms']
+BS keys=['amt', 'close_bs', 'days', 'isST', 'syms'] days_end=2026-12-08 TURN keys=['days', 'syms', 'turn'] days_end=2026-12-08
+LASTDAY 2026-12-08 C_finite=3192 isST_true=140 amt_finite=3191 close_bs_finite=3194 turn_finite=3191 /3446
+RATIO_LASTDAY C/close_bs n=3192 median=1.000000 share_|r-1|<0.001=1.0000 min=1.0000 max=1.0000
+CSV 2026-12-01 rows=3193 open_nn=3193 close_nn=3193 volume_nn=3191 amount_nn=3191 prev_close_nn=3193 isST_nn=3193 turnover_nn=3191 isST1=140 src={'local_v2_cache': 3193}
+CSV 2026-12-02 rows=3192 open_nn=3192 close_nn=3192 volume_nn=3190 amount_nn=3190 prev_close_nn=3192 isST_nn=3192 turnover_nn=3190 isST1=139 src={'local_v2_cache': 3192}
+CSV 2026-12-03 rows=3193 open_nn=3193 close_nn=3193 volume_nn=3190 amount_nn=3190 prev_close_nn=3192 isST_nn=3193 turnover_nn=3190 isST1=139 src={'local_v2_cache': 3193}
+CSV 2026-12-04 rows=3193 open_nn=3193 close_nn=3193 volume_nn=3192 amount_nn=3192 prev_close_nn=3192 isST_nn=3193 turnover_nn=3192 isST1=140 src={'local_v2_cache': 3193}
+CSV 2026-12-07 rows=3193 open_nn=3193 close_nn=3193 volume_nn=3192 amount_nn=3192 prev_close_nn=3193 isST_nn=3193 turnover_nn=3192 isST1=140 src={'local_v2_cache': 3193}
+CSV 2026-12-08 rows=3192 open_nn=3192 close_nn=3192 volume_nn=3191 amount_nn=3191 prev_close_nn=3192 isST_nn=3192 turnover_nn=3191 isST1=140 src={'local_v2_cache': 3192}
+CSV 2026-12-09 rows=3192 open_nn=3192 close_nn=3192 volume_nn=3192 amount_nn=0 prev_close_nn=3192 isST_nn=0 turnover_nn=0 isST1=0 src={'sina_kline': 3192}
+CSV 2026-12-10 rows=3192 open_nn=3192 close_nn=3192 volume_nn=3192 amount_nn=0 prev_close_nn=3192 isST_nn=0 turnover_nn=0 isST1=0 src={'sina_kline': 3192}
+CSV 2026-12-11 rows=3191 open_nn=3191 close_nn=3191 volume_nn=3191 amount_nn=0 prev_close_nn=3191 isST_nn=0 turnover_nn=0 isST1=0 src={'sina_kline': 3191}
+CSV 2026-12-14 rows=3191 open_nn=3191 close_nn=3191 volume_nn=3191 amount_nn=0 prev_close_nn=3191 isST_nn=0 turnover_nn=0 isST1=0 src={'sina_kline': 3191}
+GAP gap_sina.csv rows=9575 dates=['2026-12-09', '2026-12-10', '2026-12-11'] cols=['date', 'symbol', 'open', 'high', 'low', 'close', 'volume_shares', 'prev_close'] has_isST=False has_amount=False has_turnover=False
+GAP gap_20261214.csv rows=3191 dates=['2026-12-14'] cols=['date', 'symbol', 'open', 'high', 'low', 'close', 'volume_shares', 'prev_close'] has_isST=False has_amount=False has_turnover=False
+COLLECT sina_kline=True gap_cols_8=True merge_blanks_amt_isST_turn=True stop403_429=True
+INCREMENT exists=True blanks_amt_isST_turn=True
+ALIGN_BS baostock=True src=daily_bs.parquet cols=date,code,close,amount,isST no_network=True
+PARQUET 18w-work/data/daily_bs.parquet exists=True bytes=194997967 UNREADABLE(ModuleNotFoundError: no pyarrow/fastparquet)
+PARQUET .crawl-tmp/run/zt/data/zt_2026.parquet exists=True bytes=34737 UNREADABLE(ModuleNotFoundError: no pyarrow/fastparquet)
+PARQUET .crawl-tmp/run/fflow_hist/data/s0_fflow_sina_2026.parquet exists=True bytes=42392 UNREADABLE(ModuleNotFoundError: no pyarrow/fastparquet)
+CF_DEF Cf=C.copy+ffill=True valid=finiteC&~bad|R|>0.25=True CAP_new=close_bs[s-1]*liqaShare=True
+FIN_BS liqaShare max_pubDate=2026-11-02 (PIT前填, 延段CAP只差close_bs[s-1]延段值)
+CRAWL_DRAFT field_hits={'board.py': ['amount', 'turnover'], 'fflow.py': ['amount'], 'hf_backfill.py': ['turnover'], 'zt.py': ['amount', 'turnover']}
+CRAWL_DATA ann files=[('ann_202612.parquet', 365928)]
+CRAWL_DATA auction files=[]
+CRAWL_DATA bigorder files=[]
+CRAWL_DATA board files=[]
+CRAWL_DATA fflow files=[('meta.csv', 36)]
+CRAWL_DATA fflow_hist files=[('meta.csv', 36), ('s0_fflow_sina_2010.parquet', 32371), ('s0_fflow_sina_2011.parquet', 39900), ('s0_fflow_sina_2012.parquet', 39451), ('s0_fflow_sina_2013.parquet', 39479), ('s0_fflow_sina_2014.parquet', 39842), ('s0_fflow_sina_2015.parquet', 39635), ('s0_fflow_sina_2016.parquet', 39167), ('s0_fflow_sina_2017.parquet', 40000), ('s0_fflow_sina_2018.parquet', 40347), ('s0_fflow_sina_2019.parquet', 40139), ('s0_fflow_sina_2020.parquet', 42663), ('s0_fflow_sina_2021.parquet', 44389), ('s0_fflow_sina_2022.parquet', 44239), ('s0_fflow_sina_2023.parquet', 44194), ('s0_fflow_sina_2024.parquet', 44092), ('s0_fflow_sina_2025.parquet', 44109), ('s0_fflow_sina_2026.parquet', 42392)]
+CRAWL_DATA hf_backfill files=[('hf_auc_s00.parquet', 25264), ('hf_err_s00.csv', 2), ('hf_m5_s00.parquet', 1643858)]
+CRAWL_DATA holders files=[('holdernum.parquet', 12419)]
+CRAWL_DATA hot files=[('hot_2026.parquet', 24311)]
+CRAWL_DATA lhb files=[]
+CRAWL_DATA margin files=[('margin_2026.parquet', 2278906)]
+CRAWL_DATA north files=[]
+CRAWL_DATA zt files=[('zt_2026.parquet', 34737)]
+FIELD isST coverage=延段0/12766行 source=本地无延段源; 历史源=baostock daily_bs.parquet(止12-08对齐,本机parquet不可读); 新浪K线无此字段; 爬虫draft无isST verdict=FAIL_CLOSED维持
+FIELD amount/amt coverage=延段0/12766行 source=历史源=bs amt(baostock); 新浪K线无amount; zt/fflow/board draft含amount但为涨停池/资金流/板块口径且落盘parquet不可读/空, 非全市场日线amt verdict=FAIL_CLOSED维持
+FIELD Cf(前复权C前填) coverage=延段无qfq C; 仅新浪不复权close source=末日C/close_bs中位见上; 延段除权除息未知, 不复权close冒充Cf未核实; 历史源=cache C(qfq) verdict=FAIL_CLOSED维持
+FIELD valid(finiteC&|R|<=0.25) coverage=延段不可判(依赖Cf链) source=由Cf派生, 无独立源; 用不复权close算R会在除权日误判, 未核实 verdict=FAIL_CLOSED维持
+FIELD turnover coverage=延段0/12766行 source=历史源=turn_aligned_v2(止12-08); 新浪K线无; zt hs/board f8含turnover但口径/覆盖非全市场日线且落盘不可读/空 verdict=FAIL_CLOSED维持
+ACCEPTANCE 解除fail-closed须同时: (1)延段每交易日isST+isST_source全覆盖有行股(未知不填False) (2)amt/turnover同口径(元/turn原单位)全覆盖 (3)qfq C或复权因子链可复算Cf且与12-08锚点连续性抽检通过 (4)valid按冻结定义由Cf重算并打印剔除数 (5)close_bs延段齐备供CAP_new (6)漏斗/来源/时点入账, 403/429停手记录; 任一缺失维持BLOCKED, 已BLOCKED行永不转正式
+formal_pass=0 trials=0_new paper_only=1 no_network=1
+ASSERT OK
