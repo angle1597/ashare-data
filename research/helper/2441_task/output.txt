@@ -1,0 +1,52 @@
+INPUT /home/hatch/workspace/18w-work/data/cache_full5_v2.npz sha256=d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605 bytes=83061558 match_baseline_sha=True
+INPUT /home/hatch/workspace/18w-work/bs_aligned_v2.npz sha256=9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf bytes=28960007 match_baseline_sha=True
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446 fields=OCHLV+isST/amt/close_bs
+TRIALS definitions=K1x2(main/t+10ext)+K2x4(FILT/ALL/NOST/PRICE)x2(base/ext) param_search=0 seeds=0
+K1 BASE_main_t250_h20 W=243 entries=2021-10-15..2026-11-06 exits=2021-10-29..2026-11-20 n=687993 hit=1519 pooled=0.2208% weekly_mean=0.2220% median=0.1725% std=0.3003% t_vs0=11.53 weeks_ge1=231/243 per_week=6.25 unique=1015
+K1 BASE_main_t250_h20 seg2021-23 n=308974 hit=498 0.161% seg2024-26 n=379019 hit=1021 0.269% deov n=345343 hit=740 0.214% blocks=122
+K1 BASE_main_t250_h20 by_year 2021:n=33117,hit=95,0.287% 2022:n=137474,hit=255,0.185% 2023:n=138383,hit=148,0.107% 2024:n=130302,hit=376,0.289% 2025:n=137310,hit=374,0.272% 2026:n=111407,hit=271,0.243%
+K1 BASE_main_t250_h20 cost 0.005:hit=1465(0.2129%) 0.007:hit=1448(0.2105%) 0.01:hit=1411(0.2051%) t1open n=687847 hit=1486(0.2160%) sealed=826 missing=146
+K1 BASE_main_t250_h20 FUNNEL stockweeks=837378 finiteC[t]=770523 finiteC[t+10]=770673 C[t]>=3&finite=716106 nonST=807275 R[t]<9.5%=824857 buyable=687993 hit=1519
+K1 EXT_t250_h10_to2026-12-08 W=245 entries=2021-10-15..2026-11-20 exits=2021-10-29..2026-12-04 n=693617 hit=1534 pooled=0.2212% weekly_mean=0.2224% median=0.1731% std=0.2992% t_vs0=11.63 weeks_ge1=233/245 per_week=6.26 unique=1020
+K1 EXT_t250_h10_to2026-12-08 seg2021-23 n=308974 hit=498 0.161% seg2024-26 n=384643 hit=1036 0.269% deov n=348133 hit=750 0.215% blocks=123
+K1 EXT_t250_h10_to2026-12-08 by_year 2021:n=33117,hit=95,0.287% 2022:n=137474,hit=255,0.185% 2023:n=138383,hit=148,0.107% 2024:n=130302,hit=376,0.289% 2025:n=137310,hit=374,0.272% 2026:n=117031,hit=286,0.244%
+K1 EXT_t250_h10_to2026-12-08 cost 0.005:hit=1480(0.2134%) 0.007:hit=1463(0.2109%) 0.01:hit=1426(0.2056%) t1open n=693470 hit=1503(0.2167%) sealed=829 missing=147
+K1 EXT_t250_h10_to2026-12-08 FUNNEL stockweeks=844270 finiteC[t]=776903 finiteC[t+10]=777059 C[t]>=3&finite=721960 nonST=813883 R[t]<9.5%=831686 buyable=693617 hit=1534
+K1 DIFF ext-base dW=+2 dn=+5624 dhit=+15 dpooled=+0.0004pp dweekly_mean=+0.0004pp added_entries=2026-11-13,2026-11-20(exits 2026-11-27,2026-12-04)
+ASSERT K1 baseline reproduction PASS (n=687993 hit=1519 pooled=0.2208% weekly_mean=0.2220%); EXT equals baseline D2 counts
+K2 FILT_BASE_to2026-11-30 2021-01-04..2026-11-30 ndays=1431 stockdays=4094740 cnt_mean=2861.5 cnt_range=2571..2997 terminal=1.5202 ann=+7.3535% mdd=-0.2963 peak=2023-03-01 trough=2024-02-05 daily_mean=+0.000382 daily_sd=0.01332
+K2 FILT_BASE_to2026-11-30 seg2021-23=1.2701 seg2024-26=1.1969 by_year 2021:1.2586 2022:0.9591 2023:1.0522 2024:1.0509 2025:1.3271 2026:0.8582 weekly mean=0.186% std=2.910% t=1.08 n_weeks=283
+K2 FILT_BASE_to2026-11-30 turnover total=14.7230 months=71 mean_monthly=0.2074 max_monthly=0.3140 dec2026_partial_turnover=0.0000 cost 0.005:term=1.4140,mdd=-0.3029,drag=0.9301 0.007:term=1.3735,mdd=-0.3055,drag=0.9035 0.01:term=1.3150,mdd=-0.3094,drag=0.8650
+K2 ALL_BASE_to2026-11-30 2021-01-04..2026-11-30 ndays=1431 stockdays=4518832 cnt_mean=3157.8 cnt_range=3016..3202 terminal=1.3631 ann=+5.3873% mdd=-0.3079 peak=2023-03-01 trough=2024-02-05 daily_mean=+0.000304 daily_sd=0.01317
+K2 ALL_BASE_to2026-11-30 seg2021-23=1.2165 seg2024-26=1.1205 by_year 2021:1.2536 2022:0.9443 2023:1.0276 2024:1.0172 2025:1.3055 2026:0.8438 weekly mean=0.149% std=2.903% t=0.87 n_weeks=283
+K2 ALL_BASE_to2026-11-30 turnover total=12.5794 months=71 mean_monthly=0.1772 max_monthly=0.2627 dec2026_partial_turnover=0.0000 cost 0.005:term=1.2812,mdd=-0.3135,drag=0.9399 0.007:term=1.2498,mdd=-0.3157,drag=0.9169 0.01:term=1.2042,mdd=-0.3191,drag=0.8834
+K2 NOST_BASE_to2026-11-30 2021-01-04..2026-11-30 ndays=1431 stockdays=4334638 cnt_mean=3029.1 cnt_range=2820..3109 terminal=1.3809 ann=+5.6195% mdd=-0.3033 peak=2023-03-01 trough=2024-02-05 daily_mean=+0.000315 daily_sd=0.01336
+K2 NOST_BASE_to2026-11-30 seg2021-23=1.2117 seg2024-26=1.1396 by_year 2021:1.2323 2022:0.9465 2023:1.0388 2024:1.0309 2025:1.3021 2026:0.8490 weekly mean=0.154% std=2.917% t=0.89 n_weeks=283
+K2 NOST_BASE_to2026-11-30 turnover total=12.3630 months=71 mean_monthly=0.1741 max_monthly=0.2608 dec2026_partial_turnover=0.0000 cost 0.005:term=1.2993,mdd=-0.3088,drag=0.9409 0.007:term=1.2681,mdd=-0.3110,drag=0.9183 0.01:term=1.2225,mdd=-0.3143,drag=0.8853
+K2 PRICE_BASE_to2026-11-30 2021-01-04..2026-11-30 ndays=1431 stockdays=4188597 cnt_mean=2927.0 cnt_range=2646..3081 terminal=1.5639 ann=+7.8707% mdd=-0.2946 peak=2023-03-01 trough=2024-02-05 daily_mean=+0.000401 daily_sd=0.01323
+K2 PRICE_BASE_to2026-11-30 seg2021-23=1.2937 seg2024-26=1.2089 by_year 2021:1.2732 2022:0.9647 2023:1.0532 2024:1.0512 2025:1.3388 2026:0.8591 weekly mean=0.196% std=2.902% t=1.14 n_weeks=283
+K2 PRICE_BASE_to2026-11-30 turnover total=15.1301 months=71 mean_monthly=0.2131 max_monthly=0.3176 dec2026_partial_turnover=0.0000 cost 0.005:term=1.4517,mdd=-0.3014,drag=0.9282 0.007:term=1.4091,mdd=-0.3041,drag=0.9010 0.01:term=1.3474,mdd=-0.3082,drag=0.8616
+K2 BASE_to2026-11-30 PAIRED FILT-ALL daily_diff_mean=+0.0078%/day t=4.54 n=1431 terminal_ratio=1.1153
+K2 BASE_to2026-11-30 FUNNEL main_stockdays=4931226 valid_ALL=4518832 FILT=4094740 NOST=4334638 PRICE=4188597 bad_stockdays=25 st_stockdays=188615
+K2 FILT_EXT_to2026-12-08 2021-01-04..2026-12-08 ndays=1437 stockdays=4111719 cnt_mean=2861.3 cnt_range=2571..2997 terminal=1.5219 ann=+7.3459% mdd=-0.2963 peak=2023-03-01 trough=2024-02-05 daily_mean=+0.000382 daily_sd=0.01336
+K2 FILT_EXT_to2026-12-08 seg2021-23=1.2701 seg2024-26=1.1982 by_year 2021:1.2586 2022:0.9591 2023:1.0522 2024:1.0509 2025:1.3271 2026:0.8592 weekly mean=0.187% std=2.905% t=1.09 n_weeks=284
+K2 FILT_EXT_to2026-12-08 turnover total=14.8015 months=72 mean_monthly=0.2056 max_monthly=0.3140 dec2026_partial_turnover=0.0652 cost 0.005:term=1.4138,mdd=-0.3029,drag=0.9289 0.007:term=1.3727,mdd=-0.3055,drag=0.9019 0.01:term=1.3132,mdd=-0.3094,drag=0.8628
+K2 ALL_EXT_to2026-12-08 2021-01-04..2026-12-08 ndays=1437 stockdays=4537988 cnt_mean=3158.0 cnt_range=3016..3202 terminal=1.3626 ann=+5.3612% mdd=-0.3079 peak=2023-03-01 trough=2024-02-05 daily_mean=+0.000303 daily_sd=0.01320
+K2 ALL_EXT_to2026-12-08 seg2021-23=1.2165 seg2024-26=1.1201 by_year 2021:1.2536 2022:0.9443 2023:1.0276 2024:1.0172 2025:1.3055 2026:0.8435 weekly mean=0.149% std=2.898% t=0.87 n_weeks=284
+K2 ALL_EXT_to2026-12-08 turnover total=12.6409 months=72 mean_monthly=0.1756 max_monthly=0.2627 dec2026_partial_turnover=0.0499 cost 0.005:term=1.2794,mdd=-0.3135,drag=0.9390 0.007:term=1.2476,mdd=-0.3157,drag=0.9156 0.01:term=1.2013,mdd=-0.3191,drag=0.8816
+K2 NOST_EXT_to2026-12-08 2021-01-04..2026-12-08 ndays=1437 stockdays=4352956 cnt_mean=3029.2 cnt_range=2820..3109 terminal=1.3800 ann=+5.5873% mdd=-0.3033 peak=2023-03-01 trough=2024-02-05 daily_mean=+0.000314 daily_sd=0.01339
+K2 NOST_EXT_to2026-12-08 seg2021-23=1.2117 seg2024-26=1.1389 by_year 2021:1.2323 2022:0.9465 2023:1.0388 2024:1.0309 2025:1.3021 2026:0.8485 weekly mean=0.154% std=2.912% t=0.89 n_weeks=284
+K2 NOST_EXT_to2026-12-08 turnover total=12.4240 months=72 mean_monthly=0.1726 max_monthly=0.2608 dec2026_partial_turnover=0.0495 cost 0.005:term=1.2972,mdd=-0.3088,drag=0.9400 0.007:term=1.2655,mdd=-0.3110,drag=0.9170 0.01:term=1.2193,mdd=-0.3143,drag=0.8835
+K2 PRICE_EXT_to2026-12-08 2021-01-04..2026-12-08 ndays=1437 stockdays=4206071 cnt_mean=2927.0 cnt_range=2646..3081 terminal=1.5664 ann=+7.8690% mdd=-0.2946 peak=2023-03-01 trough=2024-02-05 daily_mean=+0.000401 daily_sd=0.01326
+K2 PRICE_EXT_to2026-12-08 seg2021-23=1.2937 seg2024-26=1.2108 by_year 2021:1.2732 2022:0.9647 2023:1.0532 2024:1.0512 2025:1.3388 2026:0.8604 weekly mean=0.197% std=2.897% t=1.15 n_weeks=284
+K2 PRICE_EXT_to2026-12-08 turnover total=15.2105 months=72 mean_monthly=0.2113 max_monthly=0.3176 dec2026_partial_turnover=0.0668 cost 0.005:term=1.4521,mdd=-0.3014,drag=0.9270 0.007:term=1.4087,mdd=-0.3041,drag=0.8993 0.01:term=1.3461,mdd=-0.3082,drag=0.8593
+K2 EXT_to2026-12-08 PAIRED FILT-ALL daily_diff_mean=+0.0079%/day t=4.59 n=1437 terminal_ratio=1.1169
+K2 EXT_to2026-12-08 FUNNEL main_stockdays=4951902 valid_ALL=4537988 FILT=4111719 NOST=4352956 PRICE=4206071 bad_stockdays=25 st_stockdays=189454
+K2 DIFF FILT ext-base dndays=+6 dstockdays=+16979 terminal 1.5202->1.5219 (d=+0.0017, ext6d_factor=1.0011) mdd -0.2963->-0.2963 seg2024-26 1.1969->1.1982 year2026 0.8582->0.8592 weekly_t 1.08->1.09 cost0.5 1.4140->1.4138
+K2 DIFF ALL ext-base dndays=+6 dstockdays=+19156 terminal 1.3631->1.3626 (d=-0.0004, ext6d_factor=0.9997) mdd -0.3079->-0.3079 seg2024-26 1.1205->1.1201 year2026 0.8438->0.8435 weekly_t 0.87->0.87 cost0.5 1.2812->1.2794
+K2 DIFF NOST ext-base dndays=+6 dstockdays=+18318 terminal 1.3809->1.3800 (d=-0.0008, ext6d_factor=0.9994) mdd -0.3033->-0.3033 seg2024-26 1.1396->1.1389 year2026 0.8490->0.8485 weekly_t 0.89->0.89 cost0.5 1.2993->1.2972
+K2 DIFF PRICE ext-base dndays=+6 dstockdays=+17474 terminal 1.5639->1.5664 (d=+0.0025, ext6d_factor=1.0016) mdd -0.2946->-0.2946 seg2024-26 1.2089->1.2108 year2026 0.8591->0.8604 weekly_t 1.14->1.15 cost0.5 1.4517->1.4521
+K2 EXT6D FILT 2026-12-01:-0.6129% 2026-12-02:+0.9687% 2026-12-03:+0.7174% 2026-12-04:-3.4114% 2026-12-07:-0.5984% 2026-12-08:+3.1696% factor=1.0011
+K2 EXT6D ALL 2026-12-01:-0.5516% 2026-12-02:+0.8689% 2026-12-03:+0.7262% 2026-12-04:-3.4402% 2026-12-07:-0.5834% 2026-12-08:+3.0646% factor=0.9997
+ASSERT K2 baseline reproduction PASS (FILT 1.5202/-0.2963, ALL 1.3631/-0.3079, stockdays 4094740/4518832; 与2430/2379一致)
+NOTE 同一面板文件(SHA与基线相同), 差异仅来自窗口延伸6个交易日(K2)/2个周五入场(K1 t+10版); K1主面板t+20<T在同一面板下无新增入场; 12月为未满月, 其换手按原逻辑未在窗内扣费; 不称过线候选
