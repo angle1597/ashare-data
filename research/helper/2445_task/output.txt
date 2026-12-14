@@ -1,0 +1,58 @@
+INPUT /home/hatch/workspace/18w-work/data/cache_full5_v2.npz sha256=d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605 bytes=83061558
+INPUT /home/hatch/workspace/18w-work/bs_aligned_v2.npz sha256=9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf bytes=28960007
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446 nav=2021-01-04..2026-11-30 ndays=1431
+DEF vr=amt[t]/amt20 t=en-1涨停日; amt20=mean(amt[t-20:t])同2435口径(有效日=finite&amt>0&traded,分母=有效天数,有效<10缺失); amt[t]须finite&>0&traded否则vr缺失; 五档=事件池vr的20/40/60/80分位边; PIT en开盘前已知
+TRIALS (1baseline+5tiers)x30seeds + baseline_random1000(seed2392) costs=3_same_trades param_search=0 tier_selection=0
+NOTE W4降级观察/纸面, 正式过线=0; 只诊断量能放大分档, 不选档不改规则; 未分半不称过线
+EQW terminal=1.3631 mdd=-0.3080 years=2021=1.2537 2022=0.9444 2023=1.0278 2024=1.0167 2025=1.3058 2026=0.8438
+FUNNEL preband_candidates=12993 preband_days=1296 signals=247 signal_days=186
+FUNNEL events=247 vr_ok=245 vr_missing=2 amt20_missing=2 amt_sig_bad=0 nvalid_min=3 nvalid_med=20
+EDGES vr p20=1.0622 p40=1.5624 p60=2.3141 p80=3.3905
+FUNNEL baseline signals=247 signal_days=186 actual_trades_med=150 events=247
+EVENT baseline n=247 gross_mean=+0.0126 gross_med=+0.0067 win_gross=0.5466 net_mean_0.25pct=+0.0101 net_mean_0.5pct=+0.0076 net_med_05pct=+0.0017 win_net_05pct=0.5061 net_mean_1pct=+0.0026 seg_n=103/144 seg_net_mean_05pct=+0.0179/+0.0002 by_year_n=2021:27,2022:64,2023:12,2024:33,2025:26,2026:85
+SEG baseline 2021-23 n=103 net_mean_0.5pct=+0.0179 net_med_0.5pct=+0.0151 win_net_0.5pct=0.6019 | 2024-26 n=144 net_mean_0.5pct=+0.0002 net_med_0.5pct=-0.0061 win_net_0.5pct=0.4375
+RANDPOOL baseline pool_med=2867 rand1000_trades_med=152
+baseline cost=0.0025 actual_med=5.3617 p10=4.0772 p90=6.6792 mdd_med=-0.3152 mdd_worst=-0.4358 seg21-23=3.1037 seg24-26=1.6952 yrs=2021:1.5951,2022:1.3975,2023:1.3748,2024:1.2149,2025:1.3967,2026:1.0418 wk_t_vs0_med=3.024 wk_t_vsEQW_med=2.046 diff_vs_eqw=+3.9986 ratio_vs_eqw=3.9336
+baseline_RAND1000 cost=0.0025 p5=0.4456 p50=0.8659 p95=1.7184 max=3.0429 mdd_med=-0.4231 seg21-23=0.8755 seg24-26=0.9908 percentile=100.00 rand_ge_pct=0.00 wk_t_vsRAND_med=2.740 p10=1.999 p90=3.360
+baseline cost=0.005 actual_med=3.7996 p10=2.8857 p90=4.7325 mdd_med=-0.3338 mdd_worst=-0.4716 seg21-23=2.6825 seg24-26=1.3892 yrs=2021:1.5208,2022:1.2967,2023:1.3429,2024:1.1454,2025:1.3436,2026:0.9424 wk_t_vs0_med=2.589 wk_t_vsEQW_med=1.516 diff_vs_eqw=+2.4366 ratio_vs_eqw=2.7876
+baseline_RAND1000 cost=0.005 p5=0.3114 p50=0.6051 p95=1.2093 max=2.1417 mdd_med=-0.5399 seg21-23=0.7505 seg24-26=0.8115 percentile=100.00 rand_ge_pct=0.00 wk_t_vsRAND_med=2.748 p10=2.002 p90=3.378
+baseline cost=0.01 actual_med=1.9034 p10=1.4421 p90=2.3701 mdd_med=-0.4049 mdd_worst=-0.5414 seg21-23=2.0017 seg24-26=0.9317 yrs=2021:1.3820,2022:1.1158,2023:1.2812,2024:1.0177,2025:1.2431,2026:0.7705 wk_t_vs0_med=1.595 wk_t_vsEQW_med=0.396 diff_vs_eqw=+0.5403 ratio_vs_eqw=1.3964
+baseline_RAND1000 cost=0.01 p5=0.1521 p50=0.2985 p95=0.5933 max=1.0584 mdd_med=-0.7432 seg21-23=0.5508 seg24-26=0.5431 percentile=100.00 rand_ge_pct=0.00 wk_t_vsRAND_med=2.761 p10=2.003 p90=3.411
+CHECK baseline_med_0.5pct=3.7996 (2397:3.7996)
+FUNNEL tier1 signals=49 signal_days=41 actual_trades_med=38 events=49
+EVENT tier1 n=49 gross_mean=+0.0120 gross_med=+0.0163 win_gross=0.5918 net_mean_0.25pct=+0.0095 net_mean_0.5pct=+0.0070 net_med_05pct=+0.0113 win_net_05pct=0.5510 net_mean_1pct=+0.0020 seg_n=18/31 seg_net_mean_05pct=+0.0197/-0.0003 by_year_n=2021:6,2022:10,2023:2,2024:4,2025:4,2026:23
+SEG tier1 2021-23 n=18 net_mean_0.5pct=+0.0197 net_med_0.5pct=+0.0197 win_net_0.5pct=0.6667 | 2024-26 n=31 net_mean_0.5pct=-0.0003 net_med_0.5pct=-0.0019 win_net_0.5pct=0.4839
+tier1 cost=0.0025 actual_med=1.5702 p10=1.4473 p90=1.6173 mdd_med=-0.3008 mdd_worst=-0.3064 seg21-23=1.3623 seg24-26=1.1538 yrs=2021:1.0710,2022:1.2427,2023:1.0236,2024:0.9773,2025:1.1539,2026:1.0231 wk_t_vs0_med=1.733 wk_t_vsEQW_med=-0.291 diff_vs_eqw=+0.2071 ratio_vs_eqw=1.1520
+tier1 cost=0.005 actual_med=1.4428 p10=1.3295 p90=1.4864 mdd_med=-0.3111 mdd_worst=-0.3175 seg21-23=1.3144 seg24-26=1.0988 yrs=2021:1.0569,2022:1.2196,2023:1.0197,2024:0.9680,2025:1.1437,2026:0.9925 wk_t_vs0_med=1.503 wk_t_vsEQW_med=-0.468 diff_vs_eqw=+0.0797 ratio_vs_eqw=1.0585
+tier1 cost=0.01 actual_med=1.2166 p10=1.1211 p90=1.2548 mdd_med=-0.3312 mdd_worst=-0.3392 seg21-23=1.2234 seg24-26=0.9959 yrs=2021:1.0293,2022:1.1745,2023:1.0120,2024:0.9495,2025:1.1235,2026:0.9336 wk_t_vs0_med=1.004 wk_t_vsEQW_med=-0.814 diff_vs_eqw=-0.1464 ratio_vs_eqw=0.8926
+VR tier1 vr_med=0.7857 vr_p10=0.5822 vr_p90=1.0049 vr_range=0.4129-1.0492 amt_sig_med_wan=28775.1 amt20_med_wan=35613.6 nvalid_med=20
+FUNNEL tier2 signals=49 signal_days=46 actual_trades_med=42 events=49
+EVENT tier2 n=49 gross_mean=+0.0137 gross_med=+0.0088 win_gross=0.5306 net_mean_0.25pct=+0.0112 net_mean_0.5pct=+0.0087 net_med_05pct=+0.0038 win_net_05pct=0.5102 net_mean_1pct=+0.0037 seg_n=18/31 seg_net_mean_05pct=+0.0168/+0.0041 by_year_n=2021:5,2022:12,2023:1,2024:5,2025:5,2026:21
+SEG tier2 2021-23 n=18 net_mean_0.5pct=+0.0168 net_med_0.5pct=+0.0202 win_net_0.5pct=0.6667 | 2024-26 n=31 net_mean_0.5pct=+0.0041 net_med_0.5pct=-0.0069 win_net_0.5pct=0.4194
+tier2 cost=0.0025 actual_med=1.4798 p10=1.3303 p90=1.4808 mdd_med=-0.3111 mdd_worst=-0.3111 seg21-23=1.2910 seg24-26=1.1462 yrs=2021:1.1719,2022:1.0515,2023:1.0477,2024:0.9443,2025:0.8244,2026:1.4722 wk_t_vs0_med=0.632 wk_t_vsEQW_med=-0.688 diff_vs_eqw=+0.1167 ratio_vs_eqw=1.0856
+tier2 cost=0.005 actual_med=1.3438 p10=1.2076 p90=1.3446 mdd_med=-0.3274 mdd_worst=-0.3274 seg21-23=1.2470 seg24-26=1.0776 yrs=2021:1.1614,2022:1.0269,2023:1.0455,2024:0.9334,2025:0.8145,2026:1.4174 wk_t_vs0_med=0.386 wk_t_vsEQW_med=-0.827 diff_vs_eqw=-0.0193 ratio_vs_eqw=0.9858
+tier2 cost=0.01 actual_med=1.1074 p10=0.9944 p90=1.1078 mdd_med=-0.3588 mdd_worst=-0.3588 seg21-23=1.1630 seg24-26=0.9522 yrs=2021:1.1406,2022:0.9795,2023:1.0410,2024:0.9118,2025:0.7951,2026:1.3134 wk_t_vs0_med=-0.098 wk_t_vsEQW_med=-1.098 diff_vs_eqw=-0.2557 ratio_vs_eqw=0.8124
+VR tier2 vr_med=1.3043 vr_p10=1.1264 vr_p90=1.5086 vr_range=1.0654-1.5602 amt_sig_med_wan=27855.1 amt20_med_wan=21167.9 nvalid_med=20
+FUNNEL tier3 signals=49 signal_days=46 actual_trades_med=43 events=49
+EVENT tier3 n=49 gross_mean=+0.0124 gross_med=+0.0140 win_gross=0.6327 net_mean_0.25pct=+0.0099 net_mean_0.5pct=+0.0074 net_med_05pct=+0.0090 win_net_05pct=0.5510 net_mean_1pct=+0.0024 seg_n=21/28 seg_net_mean_05pct=+0.0123/+0.0038 by_year_n=2021:4,2022:13,2023:4,2024:7,2025:5,2026:16
+SEG tier3 2021-23 n=21 net_mean_0.5pct=+0.0123 net_med_0.5pct=+0.0151 win_net_0.5pct=0.6190 | 2024-26 n=28 net_mean_0.5pct=+0.0038 net_med_0.5pct=+0.0018 win_net_0.5pct=0.5000
+tier3 cost=0.0025 actual_med=1.4561 p10=1.3417 p90=1.5114 mdd_med=-0.1683 mdd_worst=-0.2066 seg21-23=1.1733 seg24-26=1.2411 yrs=2021:1.0895,2022:0.9926,2023:1.0850,2024:1.1563,2025:1.0725,2026:1.0008 wk_t_vs0_med=1.677 wk_t_vsEQW_med=-0.280 diff_vs_eqw=+0.0930 ratio_vs_eqw=1.0683
+tier3 cost=0.005 actual_med=1.3176 p10=1.2146 p90=1.3690 mdd_med=-0.1744 mdd_worst=-0.2207 seg21-23=1.1252 seg24-26=1.1710 yrs=2021:1.0802,2022:0.9687,2023:1.0753,2024:1.1377,2025:1.0601,2026:0.9709 wk_t_vs0_med=1.383 wk_t_vsEQW_med=-0.479 diff_vs_eqw=-0.0455 ratio_vs_eqw=0.9666
+tier3 cost=0.01 actual_med=1.0781 p10=0.9948 p90=1.1224 mdd_med=-0.1866 mdd_worst=-0.2495 seg21-23=1.0346 seg24-26=1.0420 yrs=2021:1.0619,2022:0.9226,2023:1.0561,2024:1.1013,2025:1.0358,2026:0.9135 wk_t_vs0_med=0.738 wk_t_vsEQW_med=-0.873 diff_vs_eqw=-0.2850 ratio_vs_eqw=0.7909
+VR tier3 vr_med=1.9032 vr_p10=1.5848 vr_p90=2.2171 vr_range=1.5639-2.3123 amt_sig_med_wan=38216.0 amt20_med_wan=19306.8 nvalid_med=20
+FUNNEL tier4 signals=49 signal_days=47 actual_trades_med=42 events=49
+EVENT tier4 n=49 gross_mean=+0.0217 gross_med=+0.0067 win_gross=0.5714 net_mean_0.25pct=+0.0192 net_mean_0.5pct=+0.0167 net_med_05pct=+0.0017 win_net_05pct=0.5306 net_mean_1pct=+0.0117 seg_n=24/25 seg_net_mean_05pct=+0.0373/-0.0030 by_year_n=2021:5,2022:16,2023:3,2024:8,2025:6,2026:11
+SEG tier4 2021-23 n=24 net_mean_0.5pct=+0.0373 net_med_0.5pct=+0.0380 win_net_0.5pct=0.6250 | 2024-26 n=25 net_mean_0.5pct=-0.0030 net_med_0.5pct=-0.0056 win_net_0.5pct=0.4400
+tier4 cost=0.0025 actual_med=1.6048 p10=1.6044 p90=1.6048 mdd_med=-0.2005 mdd_worst=-0.2005 seg21-23=1.6897 seg24-26=0.9498 yrs=2021:1.2084,2022:1.3412,2023:1.0426,2024:1.0204,2025:1.0773,2026:0.8640 wk_t_vs0_med=1.584 wk_t_vsEQW_med=-0.314 diff_vs_eqw=+0.2417 ratio_vs_eqw=1.1773
+tier4 cost=0.005 actual_med=1.4566 p10=1.4561 p90=1.4566 mdd_med=-0.2227 mdd_worst=-0.2227 seg21-23=1.6140 seg24-26=0.9025 yrs=2021:1.1942,2022:1.3045,2023:1.0360,2024:1.0062,2025:1.0649,2026:0.8423 wk_t_vs0_med=1.291 wk_t_vsEQW_med=-0.500 diff_vs_eqw=+0.0936 ratio_vs_eqw=1.0686
+tier4 cost=0.01 actual_med=1.1993 p10=1.1987 p90=1.1993 mdd_med=-0.2862 mdd_worst=-0.2865 seg21-23=1.4723 seg24-26=0.8146 yrs=2021:1.1662,2022:1.2339,2023:1.0231,2024:0.9782,2025:1.0404,2026:0.8004 wk_t_vs0_med=0.686 wk_t_vsEQW_med=-0.862 diff_vs_eqw=-0.1638 ratio_vs_eqw=0.8798
+VR tier4 vr_med=2.7037 vr_p10=2.3559 vr_p90=2.9699 vr_range=2.3168-3.3897 amt_sig_med_wan=33552.7 amt20_med_wan=11780.4 nvalid_med=20
+FUNNEL tier5 signals=49 signal_days=48 actual_trades_med=44 events=49
+EVENT tier5 n=49 gross_mean=+0.0065 gross_med=-0.0066 win_gross=0.4286 net_mean_0.25pct=+0.0040 net_mean_0.5pct=+0.0015 net_med_05pct=-0.0116 win_net_05pct=0.4082 net_mean_1pct=-0.0035 seg_n=21/28 seg_net_mean_05pct=+0.0034/+0.0001 by_year_n=2021:7,2022:12,2023:2,2024:9,2025:6,2026:13
+SEG tier5 2021-23 n=21 net_mean_0.5pct=+0.0034 net_med_0.5pct=-0.0055 win_net_0.5pct=0.4762 | 2024-26 n=28 net_mean_0.5pct=+0.0001 net_med_0.5pct=-0.0119 win_net_0.5pct=0.3571
+tier5 cost=0.0025 actual_med=1.1949 p10=1.1949 p90=1.1949 mdd_med=-0.3076 mdd_worst=-0.3076 seg21-23=1.1676 seg24-26=1.0234 yrs=2021:1.0374,2022:0.9479,2023:1.1873,2024:1.1800,2025:1.1697,2026:0.7415 wk_t_vs0_med=1.280 wk_t_vsEQW_med=-0.374 diff_vs_eqw=-0.1682 ratio_vs_eqw=0.8766
+tier5 cost=0.005 actual_med=1.0790 p10=1.0790 p90=1.0790 mdd_med=-0.3210 mdd_worst=-0.3210 seg21-23=1.1153 seg24-26=0.9675 yrs=2021:1.0201,2022:0.9248,2023:1.1821,2024:1.1583,2025:1.1566,2026:0.7222 wk_t_vs0_med=1.018 wk_t_vsEQW_med=-0.585 diff_vs_eqw=-0.2841 ratio_vs_eqw=0.7916
+tier5 cost=0.01 actual_med=0.8792 p10=0.8792 p90=0.8792 mdd_med=-0.3471 mdd_worst=-0.3471 seg21-23=1.0172 seg24-26=0.8643 yrs=2021:0.9862,2022:0.8803,2023:1.1718,2024:1.1159,2025:1.1308,2026:0.6849 wk_t_vs0_med=0.449 wk_t_vsEQW_med=-1.003 diff_vs_eqw=-0.4839 ratio_vs_eqw=0.6450
+VR tier5 vr_med=4.4832 vr_p10=3.6058 vr_p90=7.0489 vr_range=3.3939-8.6620 amt_sig_med_wan=25010.2 amt20_med_wan=5167.0 nvalid_med=20
+ROLLING_OOS 未核实（本项未做滚动选参） SPLIT_HALF 未做
+CONCLUSION_INPUT baseline_med_0.5pct=3.7996 tier_med_0.5pct=1.4428,1.3438,1.3176,1.4566,1.0790 tier_event_net_mean_0.5pct=+0.0070,+0.0087,+0.0074,+0.0167,+0.0015
