@@ -1,0 +1,162 @@
+/home/hatch/workspace/helper3111_3115/3113_极端池友事前特征审计/run.py:43: RuntimeWarning: All-NaN slice encountered
+  hi60 = np.full_like(C, np.nan); hi60[59:] = np.nanmax(sw(Hf, 60, axis=0), axis=2)
+DATA T=1500 N=3446 2020-09-28..2026-12-08
+FULL window 2021-01-04..2026-11-30 days=1431
+FUNNEL cand/day median=4.0 mean=5.89 zero_days=203/1430 cand_total=8425
+DET_FULL term=2.3442 dd=-0.3350 trades=910 open_at_end=3 target_term=2.3442
+REPLICA n2026=127 sum2026=-1.3375 target=-1.3375 neg_n=44 sum_neg=-2.4865 target=-2.4865 pos_n=32 sum_pos=+1.1490 target=+1.1490 zero_n=51 sum_zero=+0.0000 check_neg_pos_zero=-1.3375
+REPLICA_OK 2026 sum / neg44 / pos32 / zero51
+REPLICA_WORST date=2026-09-08 sym=sh605399 lag=-0.4348 r=-0.0205 same_n=2 pos1_date=2026-09-08 pos1_sym=sh605058 pos1_lag=+0.4348 pos1_r=+0.8492
+REPLICA3108 mirror_pairs=82 mirror_trades=164 mirror_net=+0.0000 max_abs_pair_lag_sum=6.9389e-18
+REPLICA3108 extreme30_full_n=23 extreme30_2026_n=7 extreme30_2026_neg_n=6 extreme30_2026_neg_sum=-1.2739 share_of_2026_neg=0.5123 target=0.5123 extreme30_full_neg_n=17 extreme30_full_neg_sum=-2.2315
+REPLICA3108_OK mirror82_net0 / extreme30_23_7 / share2026_0.5123
+FEAT_DEF cand_sig=信号日mask候选总数 pool_n=入场日可选池规模 same_n=同日同交易所池规模 pr20/pamt20/poff60=信号日三因子原始分位(门:pr20>0.6,pamt20<=0.2,poff60<=0.2; 强度=pr20/1-pamt20/1-poff60) r20_raw/amt20_log10/off60_raw=信号日原始值(amt取log10) price_sig=信号日收盘 price_ent=入场日收盘
+== COMPARE scope=FULL ext_n=23 non_n=887 ext_share=0.0253 ext_pools=14 ext_lag_sum=-0.7837 non_lag_sum=-0.8385 ==
+FEAT scope=FULL feat=cand_sig ext_n=23 ext_mean=+8.1304 ext_med=+6.0000 non_n=887 non_mean=+6.0090 non_med=+5.0000 diff_mean=+2.1214 diff_med=+1.0000 std_diff=+0.5233 auc_ext_gt_non=0.6794
+FEAT scope=FULL feat=pool_n ext_n=23 ext_mean=+6.3913 ext_med=+6.0000 non_n=887 non_mean=+4.2717 non_med=+3.0000 diff_mean=+2.1196 diff_med=+3.0000 std_diff=+0.5814 auc_ext_gt_non=0.7012
+FEAT scope=FULL feat=same_n ext_n=23 ext_mean=+4.1739 ext_med=+4.0000 non_n=887 non_mean=+2.5829 non_med=+2.0000 diff_mean=+1.5910 diff_med=+2.0000 std_diff=+0.7793 auc_ext_gt_non=0.7179
+FEAT scope=FULL feat=pr20 ext_n=23 ext_mean=+0.7155 ext_med=+0.6979 non_n=887 non_mean=+0.6827 non_med=+0.6592 diff_mean=+0.0328 diff_med=+0.0387 std_diff=+0.4321 auc_ext_gt_non=0.6093
+FEAT scope=FULL feat=pamt20 ext_n=23 ext_mean=+0.1228 ext_med=+0.1273 non_n=887 non_mean=+0.1237 non_med=+0.1296 diff_mean=-0.0009 diff_med=-0.0023 std_diff=-0.0169 auc_ext_gt_non=0.4831
+FEAT scope=FULL feat=poff60 ext_n=23 ext_mean=+0.1377 ext_med=+0.1462 non_n=887 non_mean=+0.1314 non_med=+0.1441 diff_mean=+0.0063 diff_med=+0.0020 std_diff=+0.1201 auc_ext_gt_non=0.5580
+FEAT scope=FULL feat=r20_raw ext_n=23 ext_mean=+0.0961 ext_med=+0.0815 non_n=887 non_mean=+0.0358 non_med=+0.0340 diff_mean=+0.0603 diff_med=+0.0475 std_diff=+0.8704 auc_ext_gt_non=0.6762
+FEAT scope=FULL feat=amt20_log10 ext_n=23 ext_mean=+5.4972 ext_med=+5.5453 non_n=887 non_mean=+5.4746 non_med=+5.4766 diff_mean=+0.0226 diff_med=+0.0688 std_diff=+0.0964 auc_ext_gt_non=0.5417
+FEAT scope=FULL feat=off60_raw ext_n=23 ext_mean=-0.2388 ext_med=-0.2458 non_n=887 non_mean=-0.2560 non_med=-0.2500 diff_mean=+0.0172 diff_med=+0.0042 std_diff=+0.2790 auc_ext_gt_non=0.5301
+FEAT scope=FULL feat=price_sig ext_n=23 ext_mean=+16.2688 ext_med=+12.5400 non_n=887 non_mean=+11.8308 non_med=+9.8300 diff_mean=+4.4380 diff_med=+2.7100 std_diff=+0.5308 auc_ext_gt_non=0.6110
+FEAT scope=FULL feat=price_ent ext_n=23 ext_mean=+16.0687 ext_med=+12.0400 non_n=887 non_mean=+11.8200 non_med=+9.8600 diff_mean=+4.2487 diff_med=+2.1800 std_diff=+0.5086 auc_ext_gt_non=0.6037
+== COMPARE scope=FULL_NON_SAMEGE2 ext_n=23 non_n=546 ext_share=0.0253 ext_pools=14 ext_lag_sum=-0.7837 non_lag_sum=-0.8385 ==
+FEAT scope=FULL_NON_SAMEGE2 feat=cand_sig ext_n=23 ext_mean=+8.1304 ext_med=+6.0000 non_n=546 non_mean=+7.7381 non_med=+6.0000 diff_mean=+0.3923 diff_med=+0.0000 std_diff=+0.0954 auc_ext_gt_non=0.5380
+FEAT scope=FULL_NON_SAMEGE2 feat=pool_n ext_n=23 ext_mean=+6.3913 ext_med=+6.0000 non_n=546 non_mean=+5.8278 non_med=+5.0000 diff_mean=+0.5635 diff_med=+1.0000 std_diff=+0.1486 auc_ext_gt_non=0.5592
+FEAT scope=FULL_NON_SAMEGE2 feat=same_n ext_n=23 ext_mean=+4.1739 ext_med=+4.0000 non_n=546 non_mean=+3.5714 non_med=+3.0000 diff_mean=+0.6025 diff_med=+1.0000 std_diff=+0.2930 auc_ext_gt_non=0.5417
+FEAT scope=FULL_NON_SAMEGE2 feat=pr20 ext_n=23 ext_mean=+0.7155 ext_med=+0.6979 non_n=546 non_mean=+0.6872 non_med=+0.6630 diff_mean=+0.0283 diff_med=+0.0349 std_diff=+0.3636 auc_ext_gt_non=0.5938
+FEAT scope=FULL_NON_SAMEGE2 feat=pamt20 ext_n=23 ext_mean=+0.1228 ext_med=+0.1273 non_n=546 non_mean=+0.1224 non_med=+0.1274 diff_mean=+0.0004 diff_med=-0.0002 std_diff=+0.0083 auc_ext_gt_non=0.4929
+FEAT scope=FULL_NON_SAMEGE2 feat=poff60 ext_n=23 ext_mean=+0.1377 ext_med=+0.1462 non_n=546 non_mean=+0.1305 non_med=+0.1418 diff_mean=+0.0072 diff_med=+0.0043 std_diff=+0.1362 auc_ext_gt_non=0.5631
+FEAT scope=FULL_NON_SAMEGE2 feat=r20_raw ext_n=23 ext_mean=+0.0961 ext_med=+0.0815 non_n=546 non_mean=+0.0407 non_med=+0.0400 diff_mean=+0.0553 diff_med=+0.0415 std_diff=+0.8853 auc_ext_gt_non=0.6550
+FEAT scope=FULL_NON_SAMEGE2 feat=amt20_log10 ext_n=23 ext_mean=+5.4972 ext_med=+5.5453 non_n=546 non_mean=+5.4679 non_med=+5.4679 diff_mean=+0.0294 diff_med=+0.0774 std_diff=+0.1254 auc_ext_gt_non=0.5515
+FEAT scope=FULL_NON_SAMEGE2 feat=off60_raw ext_n=23 ext_mean=-0.2388 ext_med=-0.2458 non_n=546 non_mean=-0.2552 non_med=-0.2519 diff_mean=+0.0164 diff_med=+0.0061 std_diff=+0.2670 auc_ext_gt_non=0.5341
+FEAT scope=FULL_NON_SAMEGE2 feat=price_sig ext_n=23 ext_mean=+16.2688 ext_med=+12.5400 non_n=546 non_mean=+10.6860 non_med=+9.0436 diff_mean=+5.5828 diff_med=+3.4964 std_diff=+0.7767 auc_ext_gt_non=0.6427
+FEAT scope=FULL_NON_SAMEGE2 feat=price_ent ext_n=23 ext_mean=+16.0687 ext_med=+12.0400 non_n=546 non_mean=+10.6904 non_med=+8.9659 diff_mean=+5.3783 diff_med=+3.0741 std_diff=+0.7452 auc_ext_gt_non=0.6350
+== COMPARE scope=2021 ext_n=3 non_n=122 ext_share=0.0240 ext_pools=2 ext_lag_sum=-0.0463 non_lag_sum=-0.0598 ==
+FEAT scope=2021 feat=cand_sig ext_n=3 ext_mean=+7.3333 ext_med=+5.0000 non_n=122 non_mean=+4.3443 non_med=+4.0000 diff_mean=+2.9891 diff_med=+1.0000
+FEAT scope=2021 feat=pool_n ext_n=3 ext_mean=+4.3333 ext_med=+2.0000 non_n=122 non_mean=+2.7049 non_med=+2.0000 diff_mean=+1.6284 diff_med=+0.0000
+FEAT scope=2021 feat=same_n ext_n=3 ext_mean=+3.0000 ext_med=+2.0000 non_n=122 non_mean=+1.8852 non_med=+1.5000 diff_mean=+1.1148 diff_med=+0.5000
+FEAT scope=2021 feat=pr20 ext_n=3 ext_mean=+0.7052 ext_med=+0.6979 non_n=122 non_mean=+0.6712 non_med=+0.6459 diff_mean=+0.0340 diff_med=+0.0520
+FEAT scope=2021 feat=pamt20 ext_n=3 ext_mean=+0.1081 ext_med=+0.0947 non_n=122 non_mean=+0.1233 non_med=+0.1384 diff_mean=-0.0152 diff_med=-0.0437
+FEAT scope=2021 feat=poff60 ext_n=3 ext_mean=+0.1392 ext_med=+0.1861 non_n=122 non_mean=+0.1356 non_med=+0.1506 diff_mean=+0.0036 diff_med=+0.0355
+FEAT scope=2021 feat=r20_raw ext_n=3 ext_mean=+0.0076 ext_med=+0.0157 non_n=122 non_mean=+0.0439 non_med=+0.0400 diff_mean=-0.0363 diff_med=-0.0243
+FEAT scope=2021 feat=amt20_log10 ext_n=3 ext_mean=+5.1952 ext_med=+5.1589 non_n=122 non_mean=+5.2152 non_med=+5.2356 diff_mean=-0.0200 diff_med=-0.0767
+FEAT scope=2021 feat=off60_raw ext_n=3 ext_mean=-0.2612 ext_med=-0.2458 non_n=122 non_mean=-0.2510 non_med=-0.2480 diff_mean=-0.0102 diff_med=+0.0022
+FEAT scope=2021 feat=price_sig ext_n=3 ext_mean=+22.7449 ext_med=+25.0237 non_n=122 non_mean=+9.6010 non_med=+7.3785 diff_mean=+13.1439 diff_med=+17.6453
+FEAT scope=2021 feat=price_ent ext_n=3 ext_mean=+22.7740 ext_med=+25.0237 non_n=122 non_mean=+9.5829 non_med=+7.3316 diff_mean=+13.1911 diff_med=+17.6921
+== COMPARE scope=2022 ext_n=3 non_n=166 ext_share=0.0178 ext_pools=2 ext_lag_sum=-0.1055 non_lag_sum=+0.5328 ==
+FEAT scope=2022 feat=cand_sig ext_n=3 ext_mean=+9.6667 ext_med=+8.0000 non_n=166 non_mean=+6.7651 non_med=+5.0000 diff_mean=+2.9016 diff_med=+3.0000
+FEAT scope=2022 feat=pool_n ext_n=3 ext_mean=+7.3333 ext_med=+7.0000 non_n=166 non_mean=+5.0000 non_med=+4.0000 diff_mean=+2.3333 diff_med=+3.0000
+FEAT scope=2022 feat=same_n ext_n=3 ext_mean=+2.6667 ext_med=+2.0000 non_n=166 non_mean=+2.6506 non_med=+2.0000 diff_mean=+0.0161 diff_med=+0.0000
+FEAT scope=2022 feat=pr20 ext_n=3 ext_mean=+0.8008 ext_med=+0.8054 non_n=166 non_mean=+0.6726 non_med=+0.6565 diff_mean=+0.1282 diff_med=+0.1488
+FEAT scope=2022 feat=pamt20 ext_n=3 ext_mean=+0.1686 ext_med=+0.1746 non_n=166 non_mean=+0.1232 non_med=+0.1289 diff_mean=+0.0454 diff_med=+0.0457
+FEAT scope=2022 feat=poff60 ext_n=3 ext_mean=+0.1696 ext_med=+0.1791 non_n=166 non_mean=+0.1359 non_med=+0.1476 diff_mean=+0.0336 diff_med=+0.0315
+FEAT scope=2022 feat=r20_raw ext_n=3 ext_mean=+0.0762 ext_med=+0.1085 non_n=166 non_mean=+0.0241 non_med=+0.0279 diff_mean=+0.0521 diff_med=+0.0806
+FEAT scope=2022 feat=amt20_log10 ext_n=3 ext_mean=+5.5260 ext_med=+5.5307 non_n=166 non_mean=+5.3910 non_med=+5.4244 diff_mean=+0.1349 diff_med=+0.1063
+FEAT scope=2022 feat=off60_raw ext_n=3 ext_mean=-0.2339 ext_med=-0.2342 non_n=166 non_mean=-0.2785 non_med=-0.2667 diff_mean=+0.0447 diff_med=+0.0325
+FEAT scope=2022 feat=price_sig ext_n=3 ext_mean=+8.4208 ext_med=+8.9125 non_n=166 non_mean=+10.9475 non_med=+9.0217 diff_mean=-2.5267 diff_med=-0.1093
+FEAT scope=2022 feat=price_ent ext_n=3 ext_mean=+8.5309 ext_med=+9.0927 non_n=166 non_mean=+10.9430 non_med=+9.0137 diff_mean=-2.4121 diff_med=+0.0790
+== COMPARE scope=2023 ext_n=0 non_n=159 ext_share=0.0000 ext_pools=0 ext_lag_sum=+0.0000 non_lag_sum=-0.2595 ==
+FEAT scope=2023 feat=cand_sig ext_n=0 non_n=159 NA
+FEAT scope=2023 feat=pool_n ext_n=0 non_n=159 NA
+FEAT scope=2023 feat=same_n ext_n=0 non_n=159 NA
+FEAT scope=2023 feat=pr20 ext_n=0 non_n=159 NA
+FEAT scope=2023 feat=pamt20 ext_n=0 non_n=159 NA
+FEAT scope=2023 feat=poff60 ext_n=0 non_n=159 NA
+FEAT scope=2023 feat=r20_raw ext_n=0 non_n=159 NA
+FEAT scope=2023 feat=amt20_log10 ext_n=0 non_n=159 NA
+FEAT scope=2023 feat=off60_raw ext_n=0 non_n=159 NA
+FEAT scope=2023 feat=price_sig ext_n=0 non_n=159 NA
+FEAT scope=2023 feat=price_ent ext_n=0 non_n=159 NA
+== COMPARE scope=2024 ext_n=6 non_n=140 ext_share=0.0411 ext_pools=2 ext_lag_sum=-0.0841 non_lag_sum=-0.1453 ==
+FEAT scope=2024 feat=cand_sig ext_n=6 ext_mean=+8.6667 ext_med=+6.0000 non_n=140 non_mean=+7.1214 non_med=+5.5000 diff_mean=+1.5452 diff_med=+0.5000
+FEAT scope=2024 feat=pool_n ext_n=6 ext_mean=+8.3333 ext_med=+6.0000 non_n=140 non_mean=+5.9071 non_med=+4.0000 diff_mean=+2.4262 diff_med=+2.0000
+FEAT scope=2024 feat=same_n ext_n=6 ext_mean=+6.0000 ext_med=+4.0000 non_n=140 non_mean=+3.6643 non_med=+2.0000 diff_mean=+2.3357 diff_med=+2.0000
+FEAT scope=2024 feat=pr20 ext_n=6 ext_mean=+0.6715 ext_med=+0.6738 non_n=140 non_mean=+0.7095 non_med=+0.6909 diff_mean=-0.0380 diff_med=-0.0170
+FEAT scope=2024 feat=pamt20 ext_n=6 ext_mean=+0.0989 ext_med=+0.0871 non_n=140 non_mean=+0.1227 non_med=+0.1277 diff_mean=-0.0237 diff_med=-0.0405
+FEAT scope=2024 feat=poff60 ext_n=6 ext_mean=+0.1333 ext_med=+0.1567 non_n=140 non_mean=+0.1362 non_med=+0.1490 diff_mean=-0.0029 diff_med=+0.0077
+FEAT scope=2024 feat=r20_raw ext_n=6 ext_mean=+0.1801 ext_med=+0.2685 non_n=140 non_mean=+0.0490 non_med=+0.0268 diff_mean=+0.1311 diff_med=+0.2417
+FEAT scope=2024 feat=amt20_log10 ext_n=6 ext_mean=+5.3463 ext_med=+5.4059 non_n=140 non_mean=+5.4538 non_med=+5.4631 diff_mean=-0.1075 diff_med=-0.0573
+FEAT scope=2024 feat=off60_raw ext_n=6 ext_mean=-0.1622 ext_med=-0.0996 non_n=140 non_mean=-0.2691 non_med=-0.2809 diff_mean=+0.1070 diff_med=+0.1813
+FEAT scope=2024 feat=price_sig ext_n=6 ext_mean=+11.2939 ext_med=+9.0367 non_n=140 non_mean=+10.3785 non_med=+9.0436 diff_mean=+0.9154 diff_med=-0.0070
+FEAT scope=2024 feat=price_ent ext_n=6 ext_mean=+10.4122 ext_med=+8.5017 non_n=140 non_mean=+10.3624 non_med=+8.7259 diff_mean=+0.0498 diff_med=-0.2243
+== COMPARE scope=2025 ext_n=4 non_n=180 ext_share=0.0217 ext_pools=3 ext_lag_sum=+0.2913 non_lag_sum=-0.4083 ==
+FEAT scope=2025 feat=cand_sig ext_n=4 ext_mean=+10.0000 ext_med=+11.0000 non_n=180 non_mean=+5.8833 non_med=+5.0000 diff_mean=+4.1167 diff_med=+6.0000
+FEAT scope=2025 feat=pool_n ext_n=4 ext_mean=+7.7500 ext_med=+8.0000 non_n=180 non_mean=+3.9056 non_med=+3.0000 diff_mean=+3.8444 diff_med=+5.0000
+FEAT scope=2025 feat=same_n ext_n=4 ext_mean=+5.5000 ext_med=+5.5000 non_n=180 non_mean=+2.4000 non_med=+2.0000 diff_mean=+3.1000 diff_med=+3.5000
+FEAT scope=2025 feat=pr20 ext_n=4 ext_mean=+0.7329 ext_med=+0.7147 non_n=180 non_mean=+0.6883 non_med=+0.6634 diff_mean=+0.0446 diff_med=+0.0513
+FEAT scope=2025 feat=pamt20 ext_n=4 ext_mean=+0.1290 ext_med=+0.1293 non_n=180 non_mean=+0.1265 non_med=+0.1381 diff_mean=+0.0025 diff_med=-0.0087
+FEAT scope=2025 feat=poff60 ext_n=4 ext_mean=+0.1605 ext_med=+0.1611 non_n=180 non_mean=+0.1261 non_med=+0.1331 diff_mean=+0.0344 diff_med=+0.0280
+FEAT scope=2025 feat=r20_raw ext_n=4 ext_mean=+0.0972 ext_med=+0.0893 non_n=180 non_mean=+0.0463 non_med=+0.0435 diff_mean=+0.0508 diff_med=+0.0458
+FEAT scope=2025 feat=amt20_log10 ext_n=4 ext_mean=+5.6364 ext_med=+5.5980 non_n=180 non_mean=+5.6946 non_med=+5.7117 diff_mean=-0.0582 diff_med=-0.1137
+FEAT scope=2025 feat=off60_raw ext_n=4 ext_mean=-0.2252 ext_med=-0.2309 non_n=180 non_mean=-0.2317 non_med=-0.2290 diff_mean=+0.0064 diff_med=-0.0018
+FEAT scope=2025 feat=price_sig ext_n=4 ext_mean=+19.8477 ext_med=+14.6050 non_n=180 non_mean=+12.8630 non_med=+11.2550 diff_mean=+6.9846 diff_med=+3.3500
+FEAT scope=2025 feat=price_ent ext_n=4 ext_mean=+19.9317 ext_med=+14.9400 non_n=180 non_mean=+12.8381 non_med=+11.2700 diff_mean=+7.0937 diff_med=+3.6700
+== COMPARE scope=2026 ext_n=7 non_n=120 ext_share=0.0551 ext_pools=5 ext_lag_sum=-0.8390 non_lag_sum=-0.4985 ==
+FEAT scope=2026 feat=cand_sig ext_n=7 ext_mean=+6.2857 ext_med=+5.0000 non_n=120 non_mean=+5.7333 non_med=+5.0000 diff_mean=+0.5524 diff_med=+0.0000 std_diff=+0.1445 auc_ext_gt_non=0.6161
+FEAT scope=2026 feat=pool_n ext_n=7 ext_mean=+4.4286 ext_med=+4.0000 non_n=120 non_mean=+4.0167 non_med=+3.0000 diff_mean=+0.4119 diff_med=+1.0000 std_diff=+0.1260 auc_ext_gt_non=0.6476
+FEAT scope=2026 feat=same_n ext_n=7 ext_mean=+3.0000 ext_med=+2.0000 non_n=120 non_mean=+2.4667 non_med=+2.0000 diff_mean=+0.5333 diff_med=+0.0000 std_diff=+0.2678 auc_ext_gt_non=0.6786
+FEAT scope=2026 feat=pr20 ext_n=7 ext_mean=+0.7110 ext_med=+0.7054 non_n=120 non_mean=+0.6677 non_med=+0.6460 diff_mean=+0.0433 diff_med=+0.0594 std_diff=+0.6162 auc_ext_gt_non=0.6155
+FEAT scope=2026 feat=pamt20 ext_n=7 ext_mean=+0.1264 ext_med=+0.1104 non_n=120 non_mean=+0.1189 non_med=+0.1186 diff_mean=+0.0075 diff_med=-0.0082 std_diff=+0.1369 auc_ext_gt_non=0.5369
+FEAT scope=2026 feat=poff60 ext_n=7 ext_mean=+0.1142 ext_med=+0.1408 non_n=120 non_mean=+0.1315 non_med=+0.1381 diff_mean=-0.0172 diff_med=+0.0027 std_diff=-0.3283 auc_ext_gt_non=0.4345
+FEAT scope=2026 feat=r20_raw ext_n=7 ext_mean=+0.0698 ext_med=+0.0561 non_n=120 non_mean=+0.0231 non_med=+0.0342 diff_mean=+0.0468 diff_med=+0.0219 std_diff=+0.6407 auc_ext_gt_non=0.6786
+FEAT scope=2026 feat=amt20_log10 ext_n=7 ext_mean=+5.6641 ext_med=+5.6494 non_n=120 non_mean=+5.6818 non_med=+5.6949 diff_mean=-0.0177 diff_med=-0.0455 std_diff=-0.1401 auc_ext_gt_non=0.4488
+FEAT scope=2026 feat=off60_raw ext_n=7 ext_mean=-0.3048 ext_med=-0.2921 non_n=120 non_mean=-0.2916 non_med=-0.2956 diff_mean=-0.0132 diff_med=+0.0035 std_diff=-0.1886 auc_ext_gt_non=0.4869
+FEAT scope=2026 feat=price_sig ext_n=7 ext_mean=+19.0759 ext_med=+13.9470 non_n=120 non_mean=+15.2645 non_med=+11.5650 diff_mean=+3.8114 diff_med=+2.3820 std_diff=+0.3312 auc_ext_gt_non=0.6595
+FEAT scope=2026 feat=price_ent ext_n=7 ext_mean=+19.0663 ext_med=+13.7358 non_n=120 non_mean=+15.2745 non_med=+11.3400 diff_mean=+3.7919 diff_med=+2.3958 std_diff=+0.3287 auc_ext_gt_non=0.6655
+== COMPARE scope=2026_NON_SAMEGE2 ext_n=7 non_n=69 ext_share=0.0551 ext_pools=5 ext_lag_sum=-0.8390 non_lag_sum=-0.4985 ==
+FEAT scope=2026_NON_SAMEGE2 feat=cand_sig ext_n=7 ext_mean=+6.2857 ext_med=+5.0000 non_n=69 non_mean=+7.7246 non_med=+6.0000 diff_mean=-1.4389 diff_med=-1.0000 std_diff=-0.3840 auc_ext_gt_non=0.4048
+FEAT scope=2026_NON_SAMEGE2 feat=pool_n ext_n=7 ext_mean=+4.4286 ext_med=+4.0000 non_n=69 non_mean=+5.6812 non_med=+5.0000 diff_mean=-1.2526 diff_med=-1.0000 std_diff=-0.3707 auc_ext_gt_non=0.4275
+FEAT scope=2026_NON_SAMEGE2 feat=same_n ext_n=7 ext_mean=+3.0000 ext_med=+2.0000 non_n=69 non_mean=+3.5507 non_med=+3.0000 diff_mean=-0.5507 diff_med=-1.0000 std_diff=-0.2712 auc_ext_gt_non=0.4410
+FEAT scope=2026_NON_SAMEGE2 feat=pr20 ext_n=7 ext_mean=+0.7110 ext_med=+0.7054 non_n=69 non_mean=+0.6734 non_med=+0.6631 diff_mean=+0.0376 diff_med=+0.0423 std_diff=+0.5117 auc_ext_gt_non=0.5963
+FEAT scope=2026_NON_SAMEGE2 feat=pamt20 ext_n=7 ext_mean=+0.1264 ext_med=+0.1104 non_n=69 non_mean=+0.1187 non_med=+0.1184 diff_mean=+0.0077 diff_med=-0.0081 std_diff=+0.1344 auc_ext_gt_non=0.5466
+FEAT scope=2026_NON_SAMEGE2 feat=poff60 ext_n=7 ext_mean=+0.1142 ext_med=+0.1408 non_n=69 non_mean=+0.1297 non_med=+0.1328 diff_mean=-0.0155 diff_med=+0.0080 std_diff=-0.3008 auc_ext_gt_non=0.4576
+FEAT scope=2026_NON_SAMEGE2 feat=r20_raw ext_n=7 ext_mean=+0.0698 ext_med=+0.0561 non_n=69 non_mean=+0.0405 non_med=+0.0455 diff_mean=+0.0293 diff_med=+0.0106 std_diff=+0.4028 auc_ext_gt_non=0.6128
+FEAT scope=2026_NON_SAMEGE2 feat=amt20_log10 ext_n=7 ext_mean=+5.6641 ext_med=+5.6494 non_n=69 non_mean=+5.6915 non_med=+5.7179 diff_mean=-0.0274 diff_med=-0.0686 std_diff=-0.2100 auc_ext_gt_non=0.4224
+FEAT scope=2026_NON_SAMEGE2 feat=off60_raw ext_n=7 ext_mean=-0.3048 ext_med=-0.2921 non_n=69 non_mean=-0.2764 non_med=-0.2816 diff_mean=-0.0284 diff_med=-0.0106 std_diff=-0.4487 auc_ext_gt_non=0.4141
+FEAT scope=2026_NON_SAMEGE2 feat=price_sig ext_n=7 ext_mean=+19.0759 ext_med=+13.9470 non_n=69 non_mean=+13.7707 non_med=+11.0600 diff_mean=+5.3052 diff_med=+2.8870 std_diff=+0.5771 auc_ext_gt_non=0.6977
+FEAT scope=2026_NON_SAMEGE2 feat=price_ent ext_n=7 ext_mean=+19.0663 ext_med=+13.7358 non_n=69 non_mean=+13.8228 non_med=+11.2400 diff_mean=+5.2435 diff_med=+2.4958 std_diff=+0.5611 auc_ext_gt_non=0.6915
+== EXTREME30_TRADES ==
+EXT date=2021-06-21 sig=2021-06-18 sym=sh603200 spread=0.4478 lag=-0.0463 r=-0.0352 cand_sig=12 pool_n=9 same_n=5 entered_same_n=1 pr20=0.6147 pamt20=0.0947 poff60=0.0452 r20_raw=+0.0279 amt20_log10=5.1589 off60_raw=-0.2921 price_sig=13.0809 price_ent=13.0082
+EXT date=2021-10-21 sig=2021-10-20 sym=sz002870 spread=0.3264 lag=+0.1632 r=+0.3017 cand_sig=5 pool_n=2 same_n=2 entered_same_n=2 pr20=0.6979 pamt20=0.1719 poff60=0.1861 r20_raw=-0.0208 amt20_log10=5.3613 off60_raw=-0.2458 price_sig=30.1300 price_ent=30.2900
+EXT date=2021-10-21 sig=2021-10-20 sym=sz002968 spread=0.3264 lag=-0.1632 r=-0.0247 cand_sig=5 pool_n=2 same_n=2 entered_same_n=2 pr20=0.8030 pamt20=0.0577 poff60=0.1864 r20_raw=+0.0157 amt20_log10=5.0653 off60_raw=-0.2458 price_sig=25.0237 price_ent=25.0237
+EXT date=2022-07-06 sig=2022-07-05 sym=sh600647 spread=0.4428 lag=+0.2214 r=+0.2780 cand_sig=8 pool_n=7 same_n=2 entered_same_n=2 pr20=0.8505 pamt20=0.1460 poff60=0.1791 r20_raw=+0.1338 amt20_log10=5.5307 off60_raw=-0.2089 price_sig=8.9125 price_ent=9.0927
+EXT date=2022-07-06 sig=2022-07-05 sym=sh603030 spread=0.4428 lag=-0.2214 r=-0.1648 cand_sig=8 pool_n=7 same_n=2 entered_same_n=2 pr20=0.8054 pamt20=0.1851 poff60=0.1319 r20_raw=+0.1085 amt20_log10=5.6168 off60_raw=-0.2342 price_sig=3.2700 price_ent=3.3800
+EXT date=2022-10-19 sig=2022-10-18 sym=sh603516 spread=0.3186 lag=-0.1055 r=-0.0256 cand_sig=13 pool_n=8 same_n=4 entered_same_n=1 pr20=0.7466 pamt20=0.1746 poff60=0.1977 r20_raw=-0.0136 amt20_log10=5.4304 off60_raw=-0.2585 price_sig=13.0800 price_ent=13.1200
+EXT date=2024-07-15 sig=2024-07-12 sym=sh600615 spread=0.3497 lag=-0.0198 r=+0.0196 cand_sig=14 pool_n=13 same_n=10 entered_same_n=2 pr20=0.6960 pamt20=0.0550 poff60=0.1988 r20_raw=-0.0240 amt20_log10=5.1130 off60_raw=-0.2726 price_sig=7.3133 price_ent=7.3133
+EXT date=2024-07-15 sig=2024-07-12 sym=sh603139 spread=0.3497 lag=-0.0643 r=-0.0249 cand_sig=14 pool_n=13 same_n=10 entered_same_n=2 pr20=0.6957 pamt20=0.0524 poff60=0.0568 r20_raw=-0.0241 amt20_log10=5.1034 off60_raw=-0.3472 price_sig=12.5400 price_ent=12.0400
+EXT date=2024-10-09 sig=2024-10-08 sym=sh603076 spread=0.3167 lag=-0.1134 r=-0.0586 cand_sig=6 pool_n=6 same_n=4 entered_same_n=4 pr20=0.6198 pamt20=0.0627 poff60=0.1873 r20_raw=+0.2696 amt20_log10=5.3565 off60_raw=-0.0762 price_sig=25.7100 price_ent=23.1400
+EXT date=2024-10-09 sig=2024-10-08 sym=sh603777 spread=0.3167 lag=-0.0247 r=+0.0301 cand_sig=6 pool_n=6 same_n=4 entered_same_n=4 pr20=0.6090 pamt20=0.1310 poff60=0.1348 r20_raw=+0.2674 amt20_log10=5.4864 off60_raw=-0.0850 price_sig=10.7600 price_ent=9.6900
+EXT date=2024-10-09 sig=2024-10-08 sym=sh603838 spread=0.3167 lag=+0.2033 r=+0.2582 cand_sig=6 pool_n=6 same_n=4 entered_same_n=4 pr20=0.7565 pamt20=0.1116 poff60=0.0436 r20_raw=+0.3134 amt20_log10=5.4553 off60_raw=-0.1141 price_sig=5.2800 price_ent=4.7500
+EXT date=2024-10-09 sig=2024-10-08 sym=sh605388 spread=0.3167 lag=-0.0652 r=-0.0104 cand_sig=6 pool_n=6 same_n=4 entered_same_n=4 pr20=0.6520 pamt20=0.1810 poff60=0.1786 r20_raw=+0.2780 amt20_log10=5.5636 off60_raw=-0.0778 price_sig=6.1600 price_ent=5.5400
+EXT date=2025-02-13 sig=2025-02-12 sym=sh600620 spread=0.4612 lag=-0.1152 r=-0.0446 cand_sig=16 pool_n=13 same_n=9 entered_same_n=2 pr20=0.6860 pamt20=0.1273 poff60=0.1810 r20_raw=+0.0961 amt20_log10=5.5453 off60_raw=-0.2332 price_sig=5.5900 price_ent=5.5500
+EXT date=2025-02-13 sig=2025-02-12 sym=sh600960 spread=0.4612 lag=-0.0186 r=+0.0519 cand_sig=16 pool_n=13 same_n=9 entered_same_n=2 pr20=0.6319 pamt20=0.1314 poff60=0.1934 r20_raw=+0.0825 amt20_log10=5.5506 off60_raw=-0.2285 price_sig=3.4100 price_ent=3.3400
+EXT date=2025-10-13 sig=2025-10-10 sym=sh603192 spread=0.4320 lag=+0.2160 r=+0.4056 cand_sig=2 pool_n=2 same_n=2 entered_same_n=1 pr20=0.7434 pamt20=0.1582 poff60=0.1263 r20_raw=+0.0815 amt20_log10=5.8044 off60_raw=-0.2039 price_sig=23.6200 price_ent=24.3300
+EXT date=2025-12-22 sig=2025-12-19 sym=sz001400 spread=0.4181 lag=+0.2091 r=+0.4341 cand_sig=6 pool_n=3 same_n=2 entered_same_n=1 pr20=0.8704 pamt20=0.0992 poff60=0.1412 r20_raw=+0.1285 amt20_log10=5.6455 off60_raw=-0.2353 price_sig=46.7707 price_ent=46.5069
+EXT date=2026-01-23 sig=2026-01-22 sym=sh603709 spread=0.5746 lag=-0.1858 r=+0.0258 cand_sig=5 pool_n=3 same_n=3 entered_same_n=1 pr20=0.7114 pamt20=0.1410 poff60=0.0256 r20_raw=+0.1240 amt20_log10=5.8323 off60_raw=-0.2948 price_sig=13.9470 price_ent=13.7358
+EXT date=2026-04-24 sig=2026-04-23 sym=sz002088 spread=0.3503 lag=-0.1751 r=-0.0492 cand_sig=5 pool_n=3 same_n=2 entered_same_n=1 pr20=0.6027 pamt20=0.0492 poff60=0.1408 r20_raw=+0.0269 amt20_log10=5.5280 off60_raw=-0.2606 price_sig=10.3000 price_ent=10.1900
+EXT date=2026-04-27 sig=2026-04-24 sym=sz001225 spread=0.3232 lag=-0.1616 r=-0.0234 cand_sig=6 pool_n=3 same_n=2 entered_same_n=1 pr20=0.6160 pamt20=0.1072 poff60=0.0050 r20_raw=+0.0391 amt20_log10=5.6494 off60_raw=-0.4488 price_sig=34.8843 price_ent=35.3986
+EXT date=2026-09-04 sig=2026-09-03 sym=sh600234 spread=0.7903 lag=-0.1405 r=-0.0316 cand_sig=9 pool_n=7 same_n=5 entered_same_n=2 pr20=0.9131 pamt20=0.1992 poff60=0.1751 r20_raw=+0.1482 amt20_log10=5.7457 off60_raw=-0.2671 price_sig=22.8600 price_ent=22.1900
+EXT date=2026-09-04 sig=2026-09-03 sym=sh603898 spread=0.7903 lag=-0.1759 r=-0.0670 cand_sig=9 pool_n=7 same_n=5 entered_same_n=2 pr20=0.7054 pamt20=0.1104 poff60=0.1462 r20_raw=+0.0561 amt20_log10=5.5988 off60_raw=-0.2921 price_sig=11.6800 price_ent=11.6100
+EXT date=2026-09-08 sig=2026-09-07 sym=sh605058 spread=0.8697 lag=+0.4348 r=+0.8492 cand_sig=5 pool_n=4 same_n=2 entered_same_n=2 pr20=0.7834 pamt20=0.1839 poff60=0.1122 r20_raw=+0.0645 amt20_log10=5.7237 off60_raw=-0.3237 price_sig=28.5400 price_ent=28.7300
+EXT date=2026-09-08 sig=2026-09-07 sym=sh605399 spread=0.8697 lag=-0.4348 r=-0.0205 cand_sig=5 pool_n=4 same_n=2 entered_same_n=2 pr20=0.6455 pamt20=0.0939 poff60=0.1946 r20_raw=+0.0300 amt20_log10=5.5709 off60_raw=-0.2468 price_sig=11.3200 price_ent=11.6100
+== EXTREME_RATE_BY_SAME_N ==
+RATE same_n=1 n=341 ext_n=0 ext_rate=0.0000
+RATE same_n=2 n=242 ext_n=10 ext_rate=0.0413
+RATE same_n=3 n=110 ext_n=1 ext_rate=0.0091
+RATE same_n=4 n=81 ext_n=5 ext_rate=0.0617
+RATE same_n=5 n=57 ext_n=3 ext_rate=0.0526
+RATE same_n=6 n=18 ext_n=0 ext_rate=0.0000
+RATE same_n=7 n=20 ext_n=0 ext_rate=0.0000
+RATE same_n=8 n=10 ext_n=0 ext_rate=0.0000
+RATE same_n=9 n=15 ext_n=2 ext_rate=0.1333
+RATE same_n=10 n=16 ext_n=2 ext_rate=0.1250
+RATE cand_sig<=5 n=517 ext_n=7 ext_rate=0.0135
+RATE cand_sig_6_10 n=259 ext_n=10 ext_rate=0.0386
+RATE cand_sig_11_20 n=134 ext_n=6 ext_rate=0.0448
+TRIALS count=1 (本事前特征归因审计一项; 不改选股/不新增过滤/特征与分组写死全报)
+formal_pass=0
+ELAPSED_SEC 5.2
