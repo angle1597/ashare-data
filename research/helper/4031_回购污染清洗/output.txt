@@ -1,0 +1,78 @@
+INPUT /home/hatch/workspace/4026_task/parsed_fields.csv rows=300
+RANGE announce_date 2021-01-04~2026-11-28
+RAW_KEYWORD_HITS (before ordering, overlaps possible)
+  restricted_stock group=pollution keywords=['限制性股票'] hits=6
+  supplement group=pollution keywords=['补充公告'] hits=2
+  correction group=pollution keywords=['更正公告'] hits=1
+  first_buyback group=hetero keywords=['首次回购', '首次实施回购'] hits=5
+  dividend_subst group=hetero keywords=['替代分红'] hits=1
+  perf_comp group=hetero keywords=['业绩补偿'] hits=1
+FUNNEL ordered_first_match
+  restricted_stock group=pollution n=6
+  supplement group=pollution n=2
+  correction group=pollution n=1
+  first_buyback group=hetero n=5
+  dividend_subst group=hetero n=1
+  perf_comp group=hetero n=1
+  keep n=284
+EXCLUDED pollution=9 hetero=7 pollution_plus_hetero=16
+COVERAGE
+  uncleaned n=300 amt_high=284/300=0.9467 cap=282/300=0.9400 both=276/300=0.9200
+  main_clean_excl_pollution_only n=291 amt_high=284/291=0.9759 cap=282/291=0.9691 both=276/291=0.9485
+  strict_clean_excl_pollution_and_hetero n=284 amt_high=280/284=0.9859 cap=277/284=0.9754 both=274/284=0.9648
+  hetero_only_for_reference n=7 amt_high=4/7=0.5714 cap=5/7=0.7143 both=2/7=0.2857
+  pollution_only_for_reference n=9 amt_high=0/9=0.0000 cap=0/9=0.0000 both=0/9=0.0000
+YEARLY uncleaned / main_clean / strict_clean
+YEAR 2021 excl_pollution=1 excl_hetero=3 | uncleaned n=38 amt_high=34/38=0.8947 cap=35/38=0.9211 both=32/38=0.8421 | main n=37 amt_high=34/37=0.9189 cap=35/37=0.9459 both=32/37=0.8649 | strict n=34 amt_high=33/34=0.9706 cap=33/34=0.9706 both=32/34=0.9412
+YEAR 2022 excl_pollution=2 excl_hetero=0 | uncleaned n=36 amt_high=34/36=0.9444 cap=34/36=0.9444 both=34/36=0.9444 | main n=34 amt_high=34/34=1.0000 cap=34/34=1.0000 both=34/34=1.0000 | strict n=34 amt_high=34/34=1.0000 cap=34/34=1.0000 both=34/34=1.0000
+YEAR 2023 excl_pollution=3 excl_hetero=1 | uncleaned n=42 amt_high=37/42=0.8810 cap=39/42=0.9286 both=37/42=0.8810 | main n=39 amt_high=37/39=0.9487 cap=39/39=1.0000 both=37/39=0.9487 | strict n=38 amt_high=37/38=0.9737 cap=38/38=1.0000 both=37/38=0.9737
+YEAR 2024 excl_pollution=1 excl_hetero=1 | uncleaned n=94 amt_high=92/94=0.9787 cap=89/94=0.9468 both=88/94=0.9362 | main n=93 amt_high=92/93=0.9892 cap=89/93=0.9570 both=88/93=0.9462 | strict n=92 amt_high=91/92=0.9891 cap=89/92=0.9674 both=88/92=0.9565
+YEAR 2025 excl_pollution=1 excl_hetero=1 | uncleaned n=38 amt_high=36/38=0.9474 cap=34/38=0.8947 both=34/38=0.8947 | main n=37 amt_high=36/37=0.9730 cap=34/37=0.9189 both=34/37=0.9189 | strict n=36 amt_high=35/36=0.9722 cap=33/36=0.9167 both=33/36=0.9167
+YEAR 2026 excl_pollution=1 excl_hetero=1 | uncleaned n=52 amt_high=51/52=0.9808 cap=51/52=0.9808 both=51/52=0.9808 | main n=51 amt_high=51/51=1.0000 cap=51/51=1.0000 both=51/51=1.0000 | strict n=50 amt_high=50/50=1.0000 cap=50/50=1.0000 both=50/50=1.0000
+EXCLUDED_LIST pollution n=9
+  EXCL 2021-11-18 603918 cat=supplement kw=补充公告 amt_high=miss cap=miss title=603918:关于以集中竞价交易方式回购公司股份方案的补充公告
+  EXCL 2022-06-15 002215 cat=restricted_stock kw=限制性股票 amt_high=miss cap=miss title=诺普信:关于调整2022年限制性股票激励计划授予股份回购价格的公告
+  EXCL 2022-06-25 600803 cat=restricted_stock kw=限制性股票 amt_high=miss cap=miss title=600803:新奥股份关于调整2021年限制性股票激励计划首次授予股份回购价格的公告
+  EXCL 2023-06-17 002215 cat=restricted_stock kw=限制性股票 amt_high=miss cap=miss title=诺普信:关于调整2020年限制性股票激励计划授予股份回购价格的公告
+  EXCL 2023-08-15 600501 cat=restricted_stock kw=限制性股票 amt_high=miss cap=miss title=航天晨光:航天晨光股份有限公司关于调整2021年限制性股票激励计划首次授予股份回购价格的公告
+  EXCL 2023-12-29 600872 cat=correction kw=更正公告 amt_high=miss cap=miss title=中炬高新:中炬高新关于以集中竞价交易方式回购公司股份方案、报告书的更正公告
+  EXCL 2024-02-27 600580 cat=supplement kw=补充公告 amt_high=miss cap=miss title=卧龙电驱:卧龙电驱关于以集中竞价交易方式回购公司股份方案及回购报告书的补充公告
+  EXCL 2025-08-28 600803 cat=restricted_stock kw=限制性股票 amt_high=miss cap=miss title=新奥股份:新奥股份关于调整2021年限制性股票激励计划首次及预留授予股份回购价格的公告
+  EXCL 2026-05-30 002215 cat=restricted_stock kw=限制性股票 amt_high=miss cap=miss title=诺普信:关于调整2022年限制性股票激励计划授予股份回购价格的公告
+HETERO_LIST n=7 (main keeps, strict excludes)
+  HETERO 2021-01-30 002605 cat=first_buyback kw=首次回购 amt_high=miss cap=Y title=姚记科技:关于首次回购公司股份方案的公告
+  HETERO 2021-04-01 600579 cat=dividend_subst kw=替代分红 amt_high=miss cap=Y title=600579:克劳斯玛菲股份有限公司关于拟执行以股份回购方式替代分红承诺的公告暨回购预案
+  HETERO 2021-09-11 600579 cat=perf_comp kw=业绩补偿 amt_high=Y cap=miss title=600579:克劳斯玛菲股份有限公司关于中国化工装备环球控股(香港)有限公司拟执行业绩补偿承诺暨回购公司股份预案及致歉的公告
+  HETERO 2023-03-22 003000 cat=first_buyback kw=首次回购 amt_high=miss cap=Y title=劲仔食品:关于首次回购公司股份方案的公告
+  HETERO 2024-02-06 600363 cat=first_buyback kw=首次回购 amt_high=Y cap=miss title=联创光电:关于公司落实“提质增效重回报”行动方案及以集中竞价交易方式首次回购公司股份的公告
+  HETERO 2025-05-23 600267 cat=first_buyback kw=首次实施回购 amt_high=Y cap=Y title=海正药业:浙江海正药业股份有限公司关于第四次以集中竞价交易方式回购公司股份方案首次实施回购的公告
+  HETERO 2026-09-09 002739 cat=first_buyback kw=首次回购 amt_high=Y cap=Y title=儒意电影:关于2026年第二期回购股份方案首次回购股份的公告
+TRUE_PARSE_MISS main_clean n=15/291 amt_only_miss=6 cap_only_miss=8 both_miss=1
+  MISS 2021-01-19 600675 cat=keep amt_high=miss cap=Y amt_rule=miss cap_rule=price_buchao title=600675:中华企业股份有限公司关于以集中竞价交易方式回购股份方案的公告
+  MISS 2021-01-30 002605 cat=first_buyback amt_high=miss cap=Y amt_rule=miss cap_rule=price_buchao title=姚记科技:关于首次回购公司股份方案的公告
+  MISS 2021-04-01 600579 cat=dividend_subst amt_high=miss cap=Y amt_rule=miss cap_rule=price_buchao title=600579:克劳斯玛菲股份有限公司关于拟执行以股份回购方式替代分红承诺的公告暨回购预案
+  MISS 2021-08-02 002555 cat=keep amt_high=Y cap=miss amt_rule=only_high_capword cap_rule=miss title=三七互娱:关于以集中竞价交易方式回购公司股份方案的公告
+  MISS 2021-09-11 600579 cat=perf_comp amt_high=Y cap=miss amt_rule=only_high cap_rule=miss title=600579:克劳斯玛菲股份有限公司关于中国化工装备环球控股(香港)有限公司拟执行业绩补偿承诺暨回购公司股份预案及致歉的公告
+  MISS 2023-03-22 003000 cat=first_buyback amt_high=miss cap=Y amt_rule=only_low cap_rule=price_buchao title=劲仔食品:关于首次回购公司股份方案的公告
+  MISS 2023-10-28 603317 cat=keep amt_high=miss cap=Y amt_rule=miss cap_rule=price_buchao title=天味食品:关于以集中竞价交易方式回购股份方案的公告
+  MISS 2024-01-27 002250 cat=keep amt_high=Y cap=miss amt_rule=range_budi_buchao cap_rule=miss title=联化科技:关于回购股份方案的公告
+  MISS 2024-02-06 600363 cat=first_buyback amt_high=Y cap=miss amt_rule=range_budi_buchao cap_rule=miss title=联创光电:关于公司落实“提质增效重回报”行动方案及以集中竞价交易方式首次回购公司股份的公告
+  MISS 2024-03-29 601238 cat=keep amt_high=Y cap=miss amt_rule=range_budi_buchao cap_rule=miss title=广汽集团:广汽集团关于以集中竞价交易方式回购股份方案的公告
+  MISS 2024-06-15 603858 cat=keep amt_high=Y cap=miss amt_rule=range_budi_buchao cap_rule=miss title=步长制药:山东步长制药股份有限公司关于调整以集中竞价交易方式回购股份方案的公告
+  MISS 2024-09-20 600704 cat=keep amt_high=miss cap=Y amt_rule=miss cap_rule=price_buchao title=物产中大:物产中大关于以集中竞价交易方式回购股份方案的公告
+  MISS 2025-04-16 002419 cat=keep amt_high=Y cap=miss amt_rule=range_budi_buchao cap_rule=miss title=天虹股份:关于回购公司股份方案的公告
+  MISS 2025-04-29 601985 cat=keep amt_high=Y cap=miss amt_rule=range_budi_buchao cap_rule=miss title=中国核电:中国核能电力股份有限公司关于以集中竞价方式回购股份方案的公告
+  MISS 2025-10-31 600835 cat=keep amt_high=miss cap=miss amt_rule=miss cap_rule=miss title=上海机电:上海机电关于以集中竞价交易方式回购股份的方案
+TRUE_PARSE_MISS strict_clean n=10/284 amt_only_miss=3 cap_only_miss=6 both_miss=1
+  MISS 2021-01-19 600675 cat=keep amt_high=miss cap=Y amt_rule=miss cap_rule=price_buchao title=600675:中华企业股份有限公司关于以集中竞价交易方式回购股份方案的公告
+  MISS 2021-08-02 002555 cat=keep amt_high=Y cap=miss amt_rule=only_high_capword cap_rule=miss title=三七互娱:关于以集中竞价交易方式回购公司股份方案的公告
+  MISS 2023-10-28 603317 cat=keep amt_high=miss cap=Y amt_rule=miss cap_rule=price_buchao title=天味食品:关于以集中竞价交易方式回购股份方案的公告
+  MISS 2024-01-27 002250 cat=keep amt_high=Y cap=miss amt_rule=range_budi_buchao cap_rule=miss title=联化科技:关于回购股份方案的公告
+  MISS 2024-03-29 601238 cat=keep amt_high=Y cap=miss amt_rule=range_budi_buchao cap_rule=miss title=广汽集团:广汽集团关于以集中竞价交易方式回购股份方案的公告
+  MISS 2024-06-15 603858 cat=keep amt_high=Y cap=miss amt_rule=range_budi_buchao cap_rule=miss title=步长制药:山东步长制药股份有限公司关于调整以集中竞价交易方式回购股份方案的公告
+  MISS 2024-09-20 600704 cat=keep amt_high=miss cap=Y amt_rule=miss cap_rule=price_buchao title=物产中大:物产中大关于以集中竞价交易方式回购股份方案的公告
+  MISS 2025-04-16 002419 cat=keep amt_high=Y cap=miss amt_rule=range_budi_buchao cap_rule=miss title=天虹股份:关于回购公司股份方案的公告
+  MISS 2025-04-29 601985 cat=keep amt_high=Y cap=miss amt_rule=range_budi_buchao cap_rule=miss title=中国核电:中国核能电力股份有限公司关于以集中竞价方式回购股份方案的公告
+  MISS 2025-10-31 600835 cat=keep amt_high=miss cap=miss amt_rule=miss cap_rule=miss title=上海机电:上海机电关于以集中竞价交易方式回购股份的方案
+WROTE /home/hatch/workspace/4031_task/cleaned_fields.csv rows=300
+NOTE no returns tested, no buckets, formal_pass=0
