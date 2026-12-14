@@ -1,0 +1,28 @@
+2912 纸面P0三项裁定稿(只稿不改历史行, 基于2908 prior)
+SOURCE 2908_纸面修复清单_output.txt + 2908_纸面修复清单_report.md (只读解析)
+COUNTS P0=3 P1=13 P2=32 total=48
+
+== P0三项原文提取 ==
+01 [P0] POOL_CONFLICT | POOL_CONFLICT signal_date=2026-12-09 pools={'63': (), '2685': ('sh603900', 'sz001234', 'sz002999')}
+02 [P0] SIGNAL_DATE_MISMATCH | SIGNAL_DATE_MISMATCH 2685 2026-12-03 sz002942 not in pool['sz001223', 'sz001234', 'sz002999']; in earlier pool 2026-12-02 (suspected 1-day shift, unverified)
+03 [P0] ENTRY_PRICE_CONFLICT | ENTRY_PRICE_CONFLICT ('2026-12-08', 'sz001234', '2026-12-09') prices={'63/340': 19.72, '2685': 20.0} diff=-1.40%
+
+== 裁定表(建议稿, 未执行任何写入) ==
+P0-01 POOL_CONFLICT 2026-12-09
+  裁定建议: 暂不可裁孰对(重演证据未核实); interim冻结整日, 证据缺失到期默认disputed整日排除, 禁止因2685非空或63为空二选一
+  冻结影响: 冻结信号行3只(sh603900/sz001234/sz002999); 连带阻塞P1=3行(入场2026-12-10)+P2=6项; sh603900 eps连带未核实
+P0-02 SIGNAL_DATE_MISMATCH sz002942
+  裁定建议: 暂不可裁真信号日(生成日志未核实); interim冻结该行, 无日志证据默认void排除, 禁止猜测回拨至2026-12-02(回拨=事后选日, 引入选择偏差)
+  冻结影响: 冻结信号行1只(2026-12-03 sz002942); 连带P1=1行(entry 2026-12-04 open 14.15)+P2=2项; 若改信号日则entry/planned_exit连带移位, 移位后日期与收盘价未核实
+P0-03 ENTRY_PRICE_CONFLICT sz001234
+  裁定建议: 原则可裁: entry_price=19.72(close, v2次一交易日收盘口径), 20.00降ref_open, 与该行P1合并append-only一行; 数值真伪待price_source核对(未核实), 核对前不入浮动统计
+  冻结影响: 冻结信号行1只(2026-12-08 sz001234, 入场2026-12-09); 连带P1=1行合并处理; 价差复算-1.40%(报-1.40%); 分母效应系数1/19.72-1/20.00=0.000710/元出场价, 出场价未核实
+
+== 冻结统计影响汇总(prior内算术, 非新数据) ==
+P2行键唯一(信号日,代码)组合=15 (P2行16行含重复键, 见2908)
+P0冻结组合=5 [('2026-12-03', 'sz002942'), ('2026-12-08', 'sz001234'), ('2026-12-09', 'sh603900'), ('2026-12-09', 'sz001234'), ('2026-12-09', 'sz002999')]
+冻结占比(唯一组合口径)=5/15=33.3%
+已平仓0笔(沿2908): 已实现收益影响=0; 影响在样本分母/浮动收益/命中率口径, 含冻结行的任何统计均未核实
+裁定任一走向均不改变formal_pass: 纸面only, 无过线结论
+CHECKS {'elig2814_in_report': True, 'closed0_in_report': True, 'formal_pass0_in_output': True, 'p0_types_order': True, 'counts_3_13_32_48': True, 'frozen5_in_p2keys': True, 'diff_recalc_ok': True}
+formal_pass=0
