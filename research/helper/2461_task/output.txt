@@ -1,0 +1,58 @@
+INPUT /home/hatch/workspace/18w-work/data/cache_full5_v2.npz sha256=d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605 bytes=83061558
+INPUT /home/hatch/workspace/18w-work/bs_aligned_v2.npz sha256=9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf bytes=28960007
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446 main_odd=1761 main_even=1685 nav=2021-01-04..2026-11-30 ndays=1431
+TRIALS 1variant(only_amt)x2halvesx(full30seeds+yearly6x20seeds) + rand_elig 2halvesx(full30+yearly6x20) 3costs_parallel param_search=0 threshold_scan=0 selection=0 split=code_last_digit_only
+NOTE fixed rule no param selection in rolling (2447 precedent); only_amt chosen after seeing full period (2446/2452), splice is fixed-rule time-segment test not rule-discovery OOS; no upgrade
+VERDICT_DEF per half holds = splice_med_prod(0.5%)>eqw_prod AND weekly_t_vsEQW>0 (2404); p<0.05 reported as weakness
+SEGMENT 2021 2021-01-04..2021-12-31 ndays=243
+SEGMENT 2022 2022-01-04..2022-12-30 ndays=242
+SEGMENT 2023 2023-01-03..2023-12-29 ndays=242
+SEGMENT 2024 2024-01-02..2024-12-31 ndays=242
+SEGMENT 2025 2025-01-02..2025-12-31 ndays=243
+SEGMENT 2026 2026-01-05..2026-11-30 ndays=219
+FUNNEL gate_above_s_days=817/1430 signal_window=2020-12-31..2026-11-26
+===== HALF odd parity=1 main_n=1761 =====
+FUNNEL odd elig_stockdays=1999421 cand_stockdays=399864 cand_per_signalday=279.63 gate_open_days=817/1430 tradable_stockdays=228460 rand_tradable_stockdays=1141936
+EQW odd terminal=1.3569 mdd=-0.3073 years=2021=1.2479 2022=0.9475 2023=1.0290 2024=1.0208 2025=1.3047 2026=0.8374 expect2455=1.3569
+YEAR odd 2021 med=1.2317 p10=1.1028 p90=1.4132 med_costs=[1.275, 1.2317, 1.1492] mdd_seed_med=-0.1138 mdd_med_curve=-0.0913 trades_med=112 entries_med=120 eqw_half=1.2479 rand_med=1.1008 rand_p10=0.9711 rand_trades_med=112
+YEAR odd 2022 med=1.1305 p10=0.9704 p90=1.3215 med_costs=[1.1763, 1.1305, 1.044] mdd_seed_med=-0.1307 mdd_med_curve=-0.1182 trades_med=128 entries_med=128 eqw_half=0.9475 rand_med=0.9483 rand_p10=0.7626 rand_trades_med=128
+YEAR odd 2023 med=1.0159 p10=0.9519 p90=1.0933 med_costs=[1.052, 1.0159, 0.9471] mdd_seed_med=-0.1330 mdd_med_curve=-0.1282 trades_med=112 entries_med=112 eqw_half=1.0290 rand_med=0.9188 rand_p10=0.8298 rand_trades_med=112
+YEAR odd 2024 med=1.2209 p10=1.1402 p90=1.4447 med_costs=[1.2669, 1.2209, 1.1334] mdd_seed_med=-0.1678 mdd_med_curve=-0.1559 trades_med=120 entries_med=120 eqw_half=1.0208 rand_med=1.1192 rand_p10=0.9652 rand_trades_med=120
+YEAR odd 2025 med=1.2075 p10=1.1307 p90=1.4099 med_costs=[1.2625, 1.2075, 1.1042] mdd_seed_med=-0.1153 mdd_med_curve=-0.1023 trades_med=144 entries_med=152 eqw_half=1.3047 rand_med=1.1296 rand_p10=0.9689 rand_trades_med=144
+YEAR odd 2026 med=0.9192 p10=0.8370 p90=0.9964 med_costs=[0.9474, 0.9192, 0.865] mdd_seed_med=-0.2011 mdd_med_curve=-0.1901 trades_med=96 entries_med=96 eqw_half=0.8374 rand_med=0.8874 rand_p10=0.7602 rand_trades_med=96
+TRAIN odd test=2024 train=[2021, 2022, 2023] only_amt_train_compound=1.4146 eqw_train_compound=1.2167 (no selection)
+TRAIN odd test=2025 train=[2022, 2023, 2024] only_amt_train_compound=1.4022 eqw_train_compound=0.9952 (no selection)
+TRAIN odd test=2026 train=[2023, 2024, 2025] only_amt_train_compound=1.4976 eqw_train_compound=1.3704 (no selection)
+SPLICE odd only_amt med_prod=1.3550 med_prod_costs=[1.5153, 1.355, 1.0826] seed_prod_med=1.3996 seed_prod_p10=1.1693 seed_prod_p90=1.7594 rand_med_prod=1.1220 rand_seed_prod_med=1.1409 rand_seed_prod_p10=0.9143 eqw_prod=1.1152 diff_vs_eqw=+0.2398 ratio_vs_eqw=1.2150 diff_vs_rand=+0.2330
+WEEKLY_TEST odd nweeks=152 only_amt_mean=0.00230 eqw_mean=0.00128 rand_mean=0.00107
+WEEKLY_T odd vsEQW t=0.513 p=0.6090 mean_diff=0.00102 | vsRAND t=1.117 p=0.2657 mean_diff=0.00123 | vs0 t=1.150 p=0.2519
+VERDICT_HALF odd splice_gt_eqw=True (1.3550 vs 1.1152) wk_t_vsEQW_gt0=True (t=0.513 p=0.6090) holds=True splice_gt_rand=True splice_gt_1=True
+FULL odd cost=0.0025 med=2.2048 p10=1.6712 p90=2.9036 mdd_seed_med=-0.2549 seg21-23=1.4941 seg24-26=1.3872 yrs=2021:1.2592,2022:1.1248,2023:1.0415,2024:1.3108,2025:1.2772,2026:0.8306 eqw=1.3569 diff_vs_eqw=+0.8479 ratio_vs_eqw=1.6249 rand_med=1.0965 rand_p10=0.8147 rand_p90=1.5728 rand_inc=+1.1083 trades_med=720 trades_range=719..720 rand_trades_med=720
+FULL odd cost=0.005 med=1.7629 p10=1.3353 p90=2.3235 mdd_seed_med=-0.2736 seg21-23=1.3394 seg24-26=1.2373 yrs=2021:1.2165,2022:1.0812,2023:1.0058,2024:1.2638,2025:1.2216,2026:0.8035 eqw=1.3569 diff_vs_eqw=+0.4060 ratio_vs_eqw=1.2992 rand_med=0.8757 rand_p10=0.6496 rand_p90=1.2567 rand_inc=+0.8872 trades_med=720 trades_range=719..720 rand_trades_med=720
+FULL odd cost=0.01 med=1.1252 p10=0.8510 p90=1.4853 mdd_seed_med=-0.3373 seg21-23=1.0757 seg24-26=0.9835 yrs=2021:1.1353,2022:0.9987,2023:0.9377,2024:1.1745,2025:1.1172,2026:0.7519 eqw=1.3569 diff_vs_eqw=-0.2317 ratio_vs_eqw=0.8293 rand_med=0.5577 rand_p10=0.4125 rand_p90=0.8009 rand_inc=+0.5675 trades_med=720 trades_range=719..720 rand_trades_med=720
+FULL_WEEKLY odd nweeks=303 wk_t_vs0_seed_med=1.497 wk_t_vsEQW_seed_med=0.536 wk_t_vsEQW_seed_p10=-0.102 wk_t_vsEQW_seed_p90=1.158 wk_t_vsRAND_seed_med=1.518 (ISO year-week; differs from 2455 calendar+ISO grouping)
+REPRO_ASSERT odd full_med05=1.7629 expect2455=1.7629 mdd_worst=-0.4056
+===== HALF even parity=0 main_n=1685 =====
+FUNNEL even elig_stockdays=1913930 cand_stockdays=382768 cand_per_signalday=267.67 gate_open_days=817/1430 tradable_stockdays=218604 rand_tradable_stockdays=1092524
+EQW even terminal=1.3691 mdd=-0.3088 years=2021=1.2597 2022=0.9411 2023=1.0264 2024=1.0123 2025=1.3070 2026=0.8505 expect2455=1.3691
+YEAR even 2021 med=1.1663 p10=1.0226 p90=1.3640 med_costs=[1.2075, 1.1663, 1.0879] mdd_seed_med=-0.1061 mdd_med_curve=-0.0804 trades_med=112 entries_med=120 eqw_half=1.2597 rand_med=1.0736 rand_p10=0.9254 rand_trades_med=112
+YEAR even 2022 med=1.1127 p10=0.9966 p90=1.2474 med_costs=[1.1578, 1.1127, 1.0273] mdd_seed_med=-0.1308 mdd_med_curve=-0.1133 trades_med=128 entries_med=128 eqw_half=0.9411 rand_med=0.9565 rand_p10=0.7358 rand_trades_med=128
+YEAR even 2023 med=1.0321 p10=0.9429 p90=1.1386 med_costs=[1.0688, 1.0321, 0.9623] mdd_seed_med=-0.1344 mdd_med_curve=-0.1217 trades_med=112 entries_med=112 eqw_half=1.0264 rand_med=0.9426 rand_p10=0.8992 rand_trades_med=112
+YEAR even 2024 med=1.2930 p10=1.1382 p90=1.4930 med_costs=[1.3413, 1.293, 1.2012] mdd_seed_med=-0.1611 mdd_med_curve=-0.1466 trades_med=120 entries_med=120 eqw_half=1.0123 rand_med=1.1427 rand_p10=0.9826 rand_trades_med=120
+YEAR even 2025 med=1.2741 p10=1.1106 p90=1.6520 med_costs=[1.332, 1.2741, 1.1654] mdd_seed_med=-0.1189 mdd_med_curve=-0.1194 trades_med=144 entries_med=152 eqw_half=1.3070 rand_med=1.1610 rand_p10=1.0154 rand_trades_med=144
+YEAR even 2026 med=0.9040 p10=0.8420 p90=0.9898 med_costs=[0.9318, 0.904, 0.8507] mdd_seed_med=-0.2114 mdd_med_curve=-0.1907 trades_med=96 entries_med=96 eqw_half=0.8505 rand_med=0.8547 rand_p10=0.7650 rand_trades_med=96
+TRAIN even test=2024 train=[2021, 2022, 2023] only_amt_train_compound=1.3394 eqw_train_compound=1.2167 (no selection)
+TRAIN even test=2025 train=[2022, 2023, 2024] only_amt_train_compound=1.4849 eqw_train_compound=0.9778 (no selection)
+TRAIN even test=2026 train=[2023, 2024, 2025] only_amt_train_compound=1.7003 eqw_train_compound=1.3580 (no selection)
+SPLICE even only_amt med_prod=1.4893 med_prod_costs=[1.6647, 1.4893, 1.1909] seed_prod_med=1.4465 seed_prod_p10=1.3176 seed_prod_p90=1.8726 rand_med_prod=1.1339 rand_seed_prod_med=1.1144 rand_seed_prod_p10=0.9042 eqw_prod=1.1252 diff_vs_eqw=+0.3640 ratio_vs_eqw=1.3235 diff_vs_rand=+0.3554
+WEEKLY_TEST even nweeks=152 only_amt_mean=0.00297 eqw_mean=0.00134 rand_mean=0.00116
+WEEKLY_T even vsEQW t=0.806 p=0.4218 mean_diff=0.00163 | vsRAND t=1.762 p=0.0800 mean_diff=0.00181 | vs0 t=1.380 p=0.1698
+VERDICT_HALF even splice_gt_eqw=True (1.4893 vs 1.1252) wk_t_vsEQW_gt0=True (t=0.806 p=0.4218) holds=True splice_gt_rand=True splice_gt_1=True
+FULL even cost=0.0025 med=2.3340 p10=1.5416 p90=2.9293 mdd_seed_med=-0.2704 seg21-23=1.5563 seg24-26=1.4936 yrs=2021:1.2176,2022:1.1224,2023:1.1130,2024:1.3258,2025:1.3420,2026:0.8223 eqw=1.3691 diff_vs_eqw=+0.9649 ratio_vs_eqw=1.7048 rand_med=1.2041 rand_p10=0.7642 rand_p90=1.7380 rand_inc=+1.1299 trades_med=720 trades_range=719..720 rand_trades_med=720
+FULL even cost=0.005 med=1.8667 p10=1.2317 p90=2.3453 mdd_seed_med=-0.2893 seg21-23=1.3954 seg24-26=1.3322 yrs=2021:1.1762,2022:1.0787,2023:1.0749,2024:1.2780,2025:1.2835,2026:0.7955 eqw=1.3691 diff_vs_eqw=+0.4976 ratio_vs_eqw=1.3634 rand_med=0.9612 rand_p10=0.6093 rand_p90=1.3892 rand_inc=+0.9055 trades_med=720 trades_range=719..720 rand_trades_med=720
+FULL even cost=0.01 med=1.1919 p10=0.7849 p90=1.5010 mdd_seed_med=-0.3394 seg21-23=1.1208 seg24-26=1.0590 yrs=2021:1.0971,2022:0.9961,2023:1.0024,2024:1.1871,2025:1.1738,2026:0.7443 eqw=1.3691 diff_vs_eqw=-0.1772 ratio_vs_eqw=0.8706 rand_med=0.6114 rand_p10=0.3867 rand_p90=0.8860 rand_inc=+0.5805 trades_med=720 trades_range=719..720 rand_trades_med=720
+FULL_WEEKLY even nweeks=303 wk_t_vs0_seed_med=1.558 wk_t_vsEQW_seed_med=0.634 wk_t_vsEQW_seed_p10=-0.279 wk_t_vsEQW_seed_p90=1.134 wk_t_vsRAND_seed_med=1.689 (ISO year-week; differs from 2455 calendar+ISO grouping)
+REPRO_ASSERT even full_med05=1.8667 expect2455=1.8667 mdd_worst=-0.3766
+VERDICT_BOTH odd_holds=True even_holds=True both_hold=True
+NOTE no upgrade of 2455 candidate-with-notes; formal passing candidates unchanged by this item
+DONE
