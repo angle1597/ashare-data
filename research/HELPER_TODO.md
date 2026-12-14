@@ -4012,7 +4012,7 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 3042. ≥3元过滤的增量贡献。交付 research/helper/3042_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制） ✅ 2026-12-15 03:32 ≥3元过滤负增量（1.3397 vs 无过滤1.3693、<3池1.8751），属风控非收益过滤不改规则，formal_pass=0（3042_三元过滤增量）。
 3043. T+1 与 T+0 假设的差距量化。交付 research/helper/3043_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制） ✅ 2026-12-15 03:40 T+1约束成本0.231pp/笔（T0同日卖+1.155% vs T1实际+0.924%，199笔），报告须T+1口径，formal_pass=0（3043_T1与T0差距）。
 3044. 涨跌停封死买不进的成交约束敏感。交付 research/helper/3044_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制） ✅ 2026-12-15 03:40 W4出场跌停封死5/199笔延迟卖均值-6.968%，尾部放大须纸面记录，formal_pass=0（3044_涨跌停封死约束）。
-3045. 按周等权 t 值与按日 t 值对照。交付 research/helper/3045_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制）
+3045. 按周等权 t 值与按日 t 值对照。交付 research/helper/3045_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制） ✅ 2026-12-15 03:40 等权日t0.834≈周t0.837，W4事件t2.034按周缩至1.749判定以周t为准，formal_pass=0（3045_周t与日t对照）。
 3046. 两段（前后半）收益一致性汇总表。交付 research/helper/3046_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制）
 3047. 逐年收益与最大回撤汇总。交付 research/helper/3047_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制）
 3048. 空仓条件（大盘MA）对回撤的改善。交付 research/helper/3048_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制）
