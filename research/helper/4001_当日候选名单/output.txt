@@ -1,0 +1,28 @@
+DATA T=1500 N=3446 2020-09-28..2026-12-08
+LATEST_SIGNAL_DAY 2026-12-08 index=1499 cache_end=2026-12-08
+NOTE data_lag: today_run=2026-12-15 cache_end=2026-12-08 (信号日为缓存末日, 非2026-12-15当日行情; 入场日T+1不在缓存内, 冻结引擎T+1复核资格/有成交/非封涨停未核实)
+NOTE earnings: 冻结引擎无财报字段, 最近财报不亏=未核实, 未作剔除, 不得据此声称已过滤亏损股
+FUNNEL_BEGIN sequential, each row: remaining / removed_at_this_step
+FUNNEL universe_all_syms remain=3446 removed=0
+FUNNEL main_board_prefix remain=3446 removed=0
+FUNNEL traded_today remain=3191 removed=255
+FUNNEL listed_ge_120d_nhist remain=3182 removed=9
+FUNNEL price_ge_3 remain=2904 removed=278
+FUNNEL non_ST_PIT_isST_lt_0.5 remain=2822 removed=82
+FUNNEL no_abs_daily_gt25pct_in_60d_bad60_eq0 remain=2822 removed=0
+FUNNEL finite_r20_off60_amt20_gt0 remain=2822 removed=0
+FUNNEL elig_total remain=2822 (与引擎elig一致)
+FUNNEL r20_pct_gt_0.6 remain=1129 removed=1693
+FUNNEL amt20_pct_le_0.2 remain=126 removed=1003
+FUNNEL off60_pct_le_0.2 remain=3 removed=123
+CANDIDATES mask_count=3 burst_gt20=0
+BURST_RULE 3071: mask[T].sum()>20 则T+1不进槽; today_count=3 burst=False enter_slot_per_3071=True
+LIMITUP_SEALED_SIGNAL_DAY luS_count_among_candidates=0 codes=[] remain_after_removing_luS=3
+NOTE luS冻结口径为入场日T+1复核; 上行为信号日标记, T+1是否封涨停未核实
+RECENT_CAND_COUNTS 2026-11-25:2 2026-11-26:0 2026-11-27:2 2026-11-30:0 2026-12-01:5 2026-12-02:2 2026-12-03:3 2026-12-04:0 2026-12-07:1 2026-12-08:3
+CANDIDATE_TABLE_BEGIN code price r20 r20_pct amt20 amt20_pct off60 off60_pct luS_signal_day reason
+CAND sh603900 price=5.05 r20=-0.0525 r20_pct=0.6044 amt20=415847 amt20_pct=0.1618 off60=-0.3841 off60_pct=0.1001 luS=0 reason=主板+非ST+价>=3+上市>=120日+近60日无|单日|>25%+r20分位>0.6+amt20分位<=0.2+off60分位<=0.2;财报未核实
+CAND sz001234 price=19.96 r20=-0.0399 r20_pct=0.6568 amt20=422402 amt20_pct=0.1671 off60=-0.4362 off60_pct=0.0519 luS=0 reason=主板+非ST+价>=3+上市>=120日+近60日无|单日|>25%+r20分位>0.6+amt20分位<=0.2+off60分位<=0.2;财报未核实
+CAND sz002999 price=5.24 r20=-0.0473 r20_pct=0.6285 amt20=371462 amt20_pct=0.1288 off60=-0.3531 off60_pct=0.1504 luS=0 reason=主板+非ST+价>=3+上市>=120日+近60日无|单日|>25%+r20分位>0.6+amt20分位<=0.2+off60分位<=0.2;财报未核实
+CANDIDATE_TABLE_END
+SUMMARY signal_day=2026-12-08 candidates=3 elig=2822 burst_gt20=0 luS_among_candidates=0 earnings_verified=0 formal_pass=0
