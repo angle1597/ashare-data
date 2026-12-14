@@ -1,0 +1,95 @@
+data 2020-09-28~2026-12-08 shape=(1500, 3446) syms=3446 fields_cache=['O', 'C', 'H', 'L', 'V', 'days', 'syms'] fields_bs=['isST', 'amt', 'close_bs', 'days', 'syms']
+W4 def (reuse 3062/3057): t limit ret>=9.8%, no limit t-1/t-2, rp60<=0.5, PIT non-ST, C>=3, gap t+1 open/C[t] in [-4%,-3%], sell C[t+2], cost 0.5% unless stated
+3072: left tail = net(0.5%) < -5%; ex-ante features only (<=t); test only, NO new filter / no threshold scan / no bin picking
+features: amt_cs = pct rank of amt[t] among finite amt[t]>0 cross-section that day; amt_own60 = share of prior 60d amt[t-60:t] (finite>0) below amt[t]; pre5 = C[t-1]/C[t-6]-1 (3062 def, excl limit day)
+turnover: NO turnover / float-mktcap field in either npz -> turnover percentile NOT computed (missing field, amt only); no proxy invented
+
+== baseline replication check (must match 3062: 2021-25 left 9.9% 12/121, 2026 left 27.3% 21/77) ==
+2021-25 n=121 net_mean%=1.780 median%=1.419 left<-5 n=12 share%=9.9 win%=60.3
+2026 n=77 net_mean%=-0.440 median%=-0.500 left<-5 n=21 share%=27.3 win%=45.5
+2021-26 n=198 net_mean%=0.916 median%=0.540 left<-5 n=33 share%=16.7 win%=54.5
+feature missing: {'amt_cs': 0, 'amt_own60': 4, 'pre5': 1} amt<=0/nan: 0
+
+== left vs non-left feature means/medians + correlations (descriptive) ==
+amt_cs 涨停日成交额横截面分位 2021-25: left n=12 mean/med=0.730/0.828 non n=109 mean/med=0.734/0.769 diff=-0.004 welch_t=-0.06 spearman_vs_net=-0.079 pearson_vs_left=-0.006 (n=121)
+amt_cs 涨停日成交额横截面分位 2026: left n=21 mean/med=0.734/0.782 non n=56 mean/med=0.769/0.824 diff=-0.036 welch_t=-0.68 spearman_vs_net=+0.064 pearson_vs_left=-0.081 (n=77)
+amt_cs 涨停日成交额横截面分位 2021-26: left n=33 mean/med=0.732/0.788 non n=165 mean/med=0.746/0.790 diff=-0.014 welch_t=-0.32 spearman_vs_net=-0.025 pearson_vs_left=-0.025 (n=198)
+amt_own60 涨停日成交额自身前60日分位 2021-25: left n=11 mean/med=0.768/0.850 non n=107 mean/med=0.769/0.817 diff=-0.001 welch_t=-0.01 spearman_vs_net=-0.004 pearson_vs_left=-0.001 (n=118)
+amt_own60 涨停日成交额自身前60日分位 2026: left n=21 mean/med=0.668/0.767 non n=55 mean/med=0.712/0.733 diff=-0.044 welch_t=-0.57 spearman_vs_net=+0.033 pearson_vs_left=-0.076 (n=76)
+amt_own60 涨停日成交额自身前60日分位 2021-26: left n=32 mean/med=0.703/0.767 non n=162 mean/med=0.750/0.800 diff=-0.047 welch_t=-0.88 spearman_vs_net=+0.021 pearson_vs_left=-0.074 (n=194)
+pre5 涨停前5日涨幅C[t-1]/C[t-6]-1 2021-25: left n=12 mean/med=-1.776/-3.711 non n=109 mean/med=-2.504/-1.891 diff=+0.729 welch_t=+0.28 spearman_vs_net=-0.052 pearson_vs_left=+0.025 (n=121)
+pre5 涨停前5日涨幅C[t-1]/C[t-6]-1 2026: left n=21 mean/med=-6.231/-5.388 non n=55 mean/med=-3.643/-3.492 diff=-2.588 welch_t=-0.99 spearman_vs_net=+0.109 pearson_vs_left=-0.139 (n=76)
+pre5 涨停前5日涨幅C[t-1]/C[t-6]-1 2021-26: left n=33 mean/med=-4.611/-3.970 non n=164 mean/med=-2.886/-2.482 diff=-1.725 welch_t=-0.90 spearman_vs_net=+0.028 pearson_vs_left=-0.075 (n=197)
+
+== fixed-bin left-tail rate / net mean by period (bins pre-set; small cells flagged by n) ==
+-- amt_cs 涨停日成交额横截面分位 --
+bin | 2021-25 n left_n left% net_mean% net_med% | 2026 n left_n left% net_mean% net_med% | pooled n left% net_mean%
+<P25 | 4 1 25.0 0.264 2.201 | 2 0 0.0 -2.001 -2.001 | 6 16.7 -0.491
+P25-50 | 15 3 20.0 2.493 3.162 | 6 3 50.0 -4.081 -3.637 | 21 28.6 0.615
+P50-75 | 35 0 0.0 2.256 1.419 | 22 7 31.8 -0.433 -0.384 | 57 12.3 1.218
+P75-90 | 41 4 9.8 2.081 1.881 | 26 6 23.1 0.049 -0.571 | 67 14.9 1.293
+>=P90 | 26 4 15.4 0.484 0.107 | 21 5 23.8 0.136 0.355 | 47 19.1 0.329
+-- amt_own60 涨停日成交额自身前60日分位 --
+bin | 2021-25 n left_n left% net_mean% net_med% | 2026 n left_n left% net_mean% net_med% | pooled n left% net_mean%
+<P25 | 4 0 0.0 -0.391 0.005 | 6 3 50.0 -5.482 -4.689 | 10 30.0 -3.446
+P25-50 | 13 1 7.7 3.220 3.612 | 8 4 50.0 -0.628 -3.580 | 21 23.8 1.754
+P50-75 | 21 4 19.0 1.292 -0.437 | 23 2 8.7 1.100 -0.162 | 44 13.6 1.191
+P75-90 | 40 3 7.5 1.442 0.812 | 16 4 25.0 1.233 0.540 | 56 12.5 1.383
+>=P90 | 40 3 7.5 2.526 1.965 | 23 8 34.8 -1.595 -0.269 | 63 17.5 1.022
+-- pre5 涨停前5日涨幅C[t-1]/C[t-6]-1 --
+bin | 2021-25 n left_n left% net_mean% net_med% | 2026 n left_n left% net_mean% net_med% | pooled n left% net_mean%
+<-10% | 16 0 0.0 3.170 4.358 | 16 7 43.8 -2.514 -2.679 | 32 21.9 0.328
+-10~-5% | 27 4 14.8 0.718 1.691 | 18 4 22.2 0.368 -0.611 | 45 17.8 0.578
+-5~0% | 37 7 18.9 1.572 0.009 | 18 4 22.2 -0.290 0.402 | 55 20.0 0.963
+0~5% | 25 0 0.0 2.580 0.816 | 17 3 17.6 2.128 2.480 | 42 7.1 2.397
+>=5% | 16 1 6.2 1.410 1.378 | 7 3 42.9 -3.896 -2.808 | 23 17.4 -0.205
+
+== joint descriptive (amt_cs >=P75 vs <P75) x (pre5<0 vs >=0); NOT a filter candidate ==
+2021-25 amt_cs<P75 pre5<0 n=41 left%=9.8 net_mean%=2.204
+2021-25 amt_cs<P75 pre5>=0 n=13 left%=0.0 net_mean%=2.083
+2021-25 amt_cs>=P75 pre5<0 n=39 left%=17.9 net_mean%=0.972
+2021-25 amt_cs>=P75 pre5>=0 n=28 left%=3.6 net_mean%=2.143
+2026 amt_cs<P75 pre5<0 n=22 left%=31.8 net_mean%=-1.232
+2026 amt_cs<P75 pre5>=0 n=8 left%=37.5 net_mean%=-1.364
+2026 amt_cs>=P75 pre5<0 n=30 left%=26.7 net_mean%=-0.390
+2026 amt_cs>=P75 pre5>=0 n=16 left%=18.8 net_mean%=1.238
+
+== P2 event-level quantities ==
+cost=0.25% 2021-25 n=121 mean%=2.030 median%=1.669 p10%=-4.699 p90%=8.214 win%=62.0 left<-5%=9.1
+cost=0.25% 2026 n=77 mean%=-0.190 median%=-0.250 p10%=-9.516 p90%=7.459 win%=46.8 left<-5%=23.4
+cost=0.25% 2021-26 n=198 mean%=1.166 median%=0.790 p10%=-6.348 p90%=7.889 win%=56.1 left<-5%=14.6
+cost=0.50% 2021-25 n=121 mean%=1.780 median%=1.419 p10%=-4.949 p90%=7.964 win%=60.3 left<-5%=9.9
+cost=0.50% 2026 n=77 mean%=-0.440 median%=-0.500 p10%=-9.766 p90%=7.209 win%=45.5 left<-5%=27.3
+cost=0.50% 2021-26 n=198 mean%=0.916 median%=0.540 p10%=-6.598 p90%=7.639 win%=54.5 left<-5%=16.7
+cost=1.00% 2021-25 n=121 mean%=1.280 median%=0.919 p10%=-5.449 p90%=7.464 win%=57.0 left<-5%=12.4
+cost=1.00% 2026 n=77 mean%=-0.940 median%=-1.000 p10%=-10.266 p90%=6.709 win%=40.3 left<-5%=27.3
+cost=1.00% 2021-26 n=198 mean%=0.416 median%=0.040 p10%=-7.098 p90%=7.139 win%=50.5 left<-5%=18.2
+seq-compound net0.5 2021-25 n=121 terminal_x=7.0019 maxDD%=-20.85 (sequential event compounding, overlaps ignored, not a portfolio)
+seq-compound net0.5 2026 n=77 terminal_x=0.5862 maxDD%=-63.19 (sequential event compounding, overlaps ignored, not a portfolio)
+seq-compound net0.5 2021-26 n=198 terminal_x=4.1049 maxDD%=-63.19 (sequential event compounding, overlaps ignored, not a portfolio)
+-- yearly net0.5 --
+2021 n=23 mean%=0.840 median%=-0.554 left_n=2 left%=8.7 win%=47.8 amt_cs_med=0.720 own60_med=0.842 pre5_med%=-4.17
+2022 n=45 mean%=2.165 median%=2.050 left_n=5 left%=11.1 win%=66.7 amt_cs_med=0.799 own60_med=0.820 pre5_med%=-3.45
+2023 n=10 mean%=3.301 median%=3.982 left_n=1 left%=10.0 win%=80.0 amt_cs_med=0.840 own60_med=0.808 pre5_med%=-1.36
+2024 n=23 mean%=1.352 median%=0.833 left_n=3 left%=13.0 win%=56.5 amt_cs_med=0.684 own60_med=0.850 pre5_med%=-2.26
+2025 n=20 mean%=1.725 median%=0.553 left_n=1 left%=5.0 win%=55.0 amt_cs_med=0.770 own60_med=0.800 pre5_med%=-0.50
+2026 n=77 mean%=-0.440 median%=-0.500 left_n=21 left%=27.3 win%=45.5 amt_cs_med=0.809 own60_med=0.752 pre5_med%=-3.75
+-- halves descriptive --
+2021-23 n=78 mean%=1.920 median%=1.863 left%=10.3
+2024-26 n=120 mean%=0.264 median%=-0.177 left%=20.8
+odd n=100 mean%=1.220 median%=0.322 left%=17.0
+even n=98 mean%=0.607 median%=0.768 left%=16.3
+weekly 2021-25 weeks=74 weekly_mean%=1.406 weekly_std%=5.486 t=+2.20
+weekly 2026 weeks=33 weekly_mean%=-0.157 weekly_std%=5.776 t=-0.16
+weekly 2021-26 weeks=107 weekly_mean%=0.924 weekly_std%=5.597 t=+1.71
+-- rolling/expanding OOS descriptive --
+prior<2022 n=23 mean%=0.840 -> 2022 n=45 mean%=2.165 left%=11.1
+prior<2023 n=68 mean%=1.717 -> 2023 n=10 mean%=3.301 left%=10.0
+prior<2024 n=78 mean%=1.920 -> 2024 n=23 mean%=1.352 left%=13.0
+prior<2025 n=101 mean%=1.790 -> 2025 n=20 mean%=1.725 left%=5.0
+prior<2026 n=121 mean%=1.780 -> 2026 n=77 mean%=-0.440 left%=27.3
+last30 trades mean%=-0.873 left%=26.7; prior168 mean%=1.236
+last50 trades mean%=-0.909 left%=30.0; prior148 mean%=1.533
+
+trials: 3 ex-ante features x fixed bins (5 each), 1 joint 2x2 descriptive; no filter added, no threshold scan, no bin selected as rule
+formal_pass=0 (W4 observation, 2026 decay; test only, no pass claim)
