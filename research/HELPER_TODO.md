@@ -3567,8 +3567,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 2710. baostock通道复测与替代排序：2705卡3项的baostock login限速单次复测（403/429/reset停不重试风暴），仍不可用则给替代源排序与各自未核实项。交付 research/helper/2710_topic/（report.md含固定表头、run.py、output.txt） ✅ 2026-12-14 18:39 baostock单次login仍Connection reset停不重试，卡3项全卡，替代巨潮公告＞新浪快照＞名称双源＞东财502，无一补历史amount/turnover，fail-closed维持正式过线0（2710_topic）。
 
 ### DX节（自续写 2026-12-14 18:39，2706-2710全交正式过线0；只派补缺口/对账/冻结执行，不扫阈值、不换分半、不包装诊断为策略）
-2711. 002731长停牌复牌摘帽路径核实：2706唯一误差sz002731末行2026-08-31 isST=1、10-23复牌即0而公告窗无条目，查摘帽公告/生效日与重构漏检归因，只观察不改面板。交付 research/helper/2711_topic/（report.md含固定表头、run.py、output.txt）
-2712. skip修正判别段盲验预注册：2706无判别样本，事前选含提示性标题候选的已知段（不看结果选段）冻结后盲验修正规则，报判别样本数/命中/误报，只观察。交付 research/helper/2712_topic/（report.md含固定表头、run.py、output.txt）
-2713. 观察名单ST名称过滤试接：2708占位版含3只ST漏检，以名称集ST过滤接观察层本地副本重跑漏斗并与公告重构集对账，不出正式信号。交付 research/helper/2713_topic/（report.md含固定表头、run.py、output.txt）
-2714. 公告扫描层完备性核：2709候选层4/4后核marked16/标题变体/窗前公告三缺口样本，判待生效清单完备性可否升级，未核实明示。交付 research/helper/2714_topic/（report.md含固定表头、run.py、output.txt）
-2715. DAILY_2026-12-14晚间二更：汇总今日至2710打勾数/正式过线0/fail-closed维持与明日补数优先，更新 research/helper/DAILY_2026-12-14.md 并留2715_topic三件。交付 research/helper/2715_topic/（report.md含固定表头、run.py、output.txt）
+2711. 002731长停牌复牌摘帽路径核实：2706唯一误差sz002731末行2026-08-31 isST=1、10-23复牌即0而公告窗无条目，查摘帽公告/生效日与重构漏检归因，只观察不改面板。交付 research/helper/2711_topic/（report.md含固定表头、run.py、output.txt） ✅ 2026-12-14 18:59 sz002731复牌isST1→0非摘帽系终止上市进退市整理期（萃华退不含ST），风险警示词族结构性盲区、重构须单列退市整理排除态，只观察正式过线0（2711_topic）。
+2712. skip修正判别段盲验预注册：2706无判别样本，事前选含提示性标题候选的已知段（不看结果选段）冻结后盲验修正规则，报判别样本数/命中/误报，只观察。交付 research/helper/2712_topic/（report.md含固定表头、run.py、output.txt） ✅ 2026-12-14 18:59 skip修正2026-01~09整段冻结盲验判别样本15条真事件11全命中生效日全等误报0（132/152 vs原121/152、FN股日218→81），只观察正式过线0（2712_topic）。
+2713. 观察名单ST名称过滤试接：2708占位版含3只ST漏检，以名称集ST过滤接观察层本地副本重跑漏斗并与公告重构集对账，不出正式信号。交付 research/helper/2713_topic/（report.md含固定表头、run.py、output.txt） ✅ 2026-12-14 18:59 名称ST过滤接观察层占位4→1恰剔3只ST漏检、沿用1→1，名称集140与公告重构141差集仅缺席002717未解释0/0，不出信号正式过线0（2713_topic）。
+2714. 公告扫描层完备性核：2709候选层4/4后核marked16/标题变体/窗前公告三缺口样本，判待生效清单完备性可否升级，未核实明示。交付 research/helper/2714_topic/（report.md含固定表头、run.py、output.txt） ✅ 2026-12-14 18:59 公告扫描三缺口样本内无漏检pending、待生效仍仅002305，完备性升级为四层样本内核过、全局仍未核实，正式过线0（2714_topic）。
+2715. DAILY_2026-12-14晚间二更：汇总今日至2710打勾数/正式过线0/fail-closed维持与明日补数优先，更新 research/helper/DAILY_2026-12-14.md 并留2715_topic三件。交付 research/helper/2715_topic/（report.md含固定表头、run.py、output.txt） ✅ 2026-12-14 18:59 DAILY晚间二更至2710今日打勾666项（本批后671）正式过线0，fail-closed维持、明日补数isST延段第一（2715_topic）。
+
+### DY节（自续写 2026-12-14 18:59，2711-2715全交正式过线0；只派补缺口/对账/冻结执行，不扫阈值、不换分半、不包装诊断为策略）
+2716. 退市整理排除态重构试接：2711盲区以终止上市/退市整理公告词族单列排除态接isST重构本地副本，对002731及2026已知段退市整理样本验isST1→0不再误读摘帽，只观察不改面板。交付 research/helper/2716_topic/（report.md含固定表头、run.py、output.txt）
+2717. skip修正残余误差归因：2712残余漏检20/误报6逐条归因（标题词族/生效日门/停牌/退市整理），判修正规则剩余盲区构成，只观察。交付 research/helper/2717_topic/（report.md含固定表头、run.py、output.txt）
+2718. 名称过滤退市整理简称盲区核：2713名称集对退市整理期简称（X退）样本核漏检，判观察层名称过滤须加排除名单的判据，不出正式信号。交付 research/helper/2718_topic/（report.md含固定表头、run.py、output.txt）
+2719. 公告未测变体与11月marked补核：2714未测变体（戴帽/摘帽/退市整理等）扩搜+11月marked33逐条读，判待生效完备性再升级或维持未核实。交付 research/helper/2719_topic/（report.md含固定表头、run.py、output.txt）
+2720. fail-closed打分表二更与明日预检：2705八项以2711-2714证据逐项更新状态、明日09:32出具条件复核，只汇总不解除不出信号。交付 research/helper/2720_topic/（report.md含固定表头、run.py、output.txt）
