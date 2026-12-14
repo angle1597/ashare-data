@@ -1,0 +1,102 @@
+INPUT /home/hatch/workspace/18w-work/data/cache_full5_v2.npz sha256=d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605 bytes=83061558
+INPUT /home/hatch/workspace/18w-work/bs_aligned_v2.npz sha256=9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf bytes=28960007
+INPUT /home/hatch/workspace/18w-work/data/daily_bs.parquet sha256=4d6797284bb9cd15b0b4044c6f996a88a2e5af87bc4ee23774bc174cb2cc2fbc bytes=194997967
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446 main_odd=1761 main_even=1685 nav=2021-01-04..2026-11-30 ndays=1431
+NOTE 2610只诊断: W4偶2026Q1 bandA/bandB分歧归因(2605定位Q1为主源后逐事件A-B=X-Y恒等式拆+奇同季对照)事前判据见docstring; formal_pass=0不报过线; 执行/真实滑点/滚动样本外未核实
+NOTE 引擎原样复用2600/2602(源2594/2597/2584): 四臂固定W4入场日(涨停池/涨停+低开带/涨停+其余过滤无带/W4); 不判五线不报过线候选, 正式过线=0
+EQW odd terminal=1.3569
+EQW even terminal=1.3691
+DIV_FUNNEL window_main_stockdays=4528548 events_y_gt_0.0005=14725 cash_only=14153 payer_stocks=2798 of main=3446
+DIV_VALIDATE cash_exdiv_close_ret mean=-0.0170 mean_y=0.0167 ret_plus_y_mean=-0.0003
+FUNNEL odd univ_main=1761 w4_signals=124 w4_signal_days=106
+MEDCELL odd 2026 cost=0.0025 days=31 signals=40 A=+0.3485 B=+0.4009 shap=+0.3747 diff=-0.0524 med_limitup_pool=0.7989 med_lu_band=1.1320 med_lu_other_noband=0.8450 med_w4=1.2616
+MEDCELL odd 2026 cost=0.005 days=31 signals=40 A=+0.3521 B=+0.4030 shap=+0.3775 diff=-0.0509 med_limitup_pool=0.7497 med_lu_band=1.0661 med_lu_other_noband=0.7944 med_w4=1.1886
+MEDCELL odd 2026 cost=0.01 days=31 signals=40 A=+0.3589 B=+0.4066 shap=+0.3828 diff=-0.0477 med_limitup_pool=0.6602 med_lu_band=0.9452 med_lu_other_noband=0.7018 med_w4=1.0539
+REPRO_MED05 odd 2026 A=+0.3521 B=+0.4030 shap=+0.3775 expect=(+0.3521,+0.4030,+0.3775) OK
+MEDCELL odd 2026Q1 cost=0.0025 days=4 signals=4 A=+0.0790 B=+0.0527 shap=+0.0659 diff=+0.0263 med_limitup_pool=0.9832 med_lu_band=1.0640 med_lu_other_noband=1.1239 med_w4=1.1847
+MEDCELL odd 2026Q1 cost=0.005 days=4 signals=4 A=+0.0784 B=+0.0529 shap=+0.0656 diff=+0.0255 med_limitup_pool=0.9744 med_lu_band=1.0538 med_lu_other_noband=1.1135 med_w4=1.1739
+MEDCELL odd 2026Q1 cost=0.01 days=4 signals=4 A=+0.0770 B=+0.0531 shap=+0.0651 diff=+0.0238 med_limitup_pool=0.9571 med_lu_band=1.0337 med_lu_other_noband=1.0929 med_w4=1.1526
+REPRO_MED05 odd 2026Q1 A=+0.0784 B=+0.0529 shap=+0.0656 expect=(+0.0784,+0.0529,+0.0656) OK
+MEDCELL odd 2026Q2 cost=0.0025 days=6 signals=9 A=+0.0287 B=+0.1150 shap=+0.0718 diff=-0.0863 med_limitup_pool=1.0345 med_lu_band=1.0646 med_lu_other_noband=0.9640 med_w4=1.0815
+MEDCELL odd 2026Q2 cost=0.005 days=6 signals=9 A=+0.0282 B=+0.1151 shap=+0.0716 diff=-0.0868 med_limitup_pool=1.0229 med_lu_band=1.0522 med_lu_other_noband=0.9527 med_w4=1.0688
+MEDCELL odd 2026Q2 cost=0.01 days=6 signals=9 A=+0.0273 B=+0.1152 shap=+0.0712 diff=-0.0879 med_limitup_pool=1.0002 med_lu_band=1.0278 med_lu_other_noband=0.9303 med_w4=1.0439
+REPRO_MED05 odd 2026Q2 A=+0.0282 B=+0.1151 shap=+0.0716 expect=(+0.0282,+0.1151,+0.0716) OK
+MEDCELL odd 2026Q3 cost=0.0025 days=15 signals=21 A=+0.1995 B=+0.1966 shap=+0.1981 diff=+0.0029 med_limitup_pool=0.9723 med_lu_band=1.1869 med_lu_other_noband=0.9585 med_w4=1.1668
+MEDCELL odd 2026Q3 cost=0.005 days=15 signals=21 A=+0.1980 B=+0.1961 shap=+0.1970 diff=+0.0018 med_limitup_pool=0.9470 med_lu_band=1.1542 med_lu_other_noband=0.9332 med_w4=1.1355
+MEDCELL odd 2026Q3 cost=0.01 days=15 signals=21 A=+0.1949 B=+0.1955 shap=+0.1952 diff=-0.0006 med_limitup_pool=0.8981 med_lu_band=1.0914 med_lu_other_noband=0.8845 med_w4=1.0754
+MEDCELL odd 2026Q4 cost=0.0025 days=6 signals=6 A=+0.1136 B=-0.0944 shap=+0.0096 diff=+0.2080 med_limitup_pool=0.8070 med_lu_band=0.9041 med_lu_other_noband=0.9160 med_w4=0.8335
+MEDCELL odd 2026Q4 cost=0.005 days=6 signals=6 A=+0.1146 B=-0.0941 shap=+0.0103 diff=+0.2087 med_limitup_pool=0.7972 med_lu_band=0.8939 med_lu_other_noband=0.9050 med_w4=0.8238
+MEDCELL odd 2026Q4 cost=0.01 days=6 signals=6 A=+0.1166 B=-0.0933 shap=+0.0116 diff=+0.2099 med_limitup_pool=0.7778 med_lu_band=0.8739 med_lu_other_noband=0.8835 med_w4=0.8047
+ADDQ odd 2026Q1 cost=0.0025 n_ev=4 sum_A=+0.1282 sum_B=+0.1383 sum_shap=+0.1333 sum_diff=-0.0101 sum_X=-0.0579 sum_Y=-0.0478 gross_abs_diff=0.0781 gross_abs_X=0.1570 gross_abs_Y=0.1210 top1_absdiff=2026-01-14:0.0285 share=0.3649 concord={'both_neg': 0, 'both_pos': 2, 'discordant': 2} driver={'band_extra_side': 3, 'pool_extra_side': 1, 'offsetting': 0, 'zero_diff': 0} sum_shap_both_neg=+0.0000 sum_diff_both_neg=+0.0000 sum_diff_discordant=+0.0032 id_err=2.60e-18 Xextra_err=8.67e-19 Yextra_err=1.39e-17 subset_viol_w4_band=0 subset_viol_other_pool=0
+CHECK odd_2026Q1_0.0025_identity=OK
+ADDQ odd 2026Q1 cost=0.005 n_ev=4 sum_A=+0.1281 sum_B=+0.1383 sum_shap=+0.1332 sum_diff=-0.0103 sum_X=-0.0582 sum_Y=-0.0479 gross_abs_diff=0.0779 gross_abs_X=0.1572 gross_abs_Y=0.1217 top1_absdiff=2026-01-14:0.0284 share=0.3653 concord={'both_neg': 0, 'both_pos': 2, 'discordant': 2} driver={'band_extra_side': 3, 'pool_extra_side': 1, 'offsetting': 0, 'zero_diff': 0} sum_shap_both_neg=+0.0000 sum_diff_both_neg=+0.0000 sum_diff_discordant=+0.0030 id_err=3.47e-18 Xextra_err=8.67e-19 Yextra_err=1.39e-17 subset_viol_w4_band=0 subset_viol_other_pool=0
+CHECK odd_2026Q1_0.005_identity=OK
+ADDQ odd 2026Q1 cost=0.01 n_ev=4 sum_A=+0.1278 sum_B=+0.1384 sum_shap=+0.1331 sum_diff=-0.0106 sum_X=-0.0587 sum_Y=-0.0481 gross_abs_diff=0.0774 gross_abs_X=0.1576 gross_abs_Y=0.1232 top1_absdiff=2026-01-14:0.0283 share=0.3661 concord={'both_neg': 0, 'both_pos': 2, 'discordant': 2} driver={'band_extra_side': 3, 'pool_extra_side': 1, 'offsetting': 0, 'zero_diff': 0} sum_shap_both_neg=+0.0000 sum_diff_both_neg=+0.0000 sum_diff_discordant=+0.0026 id_err=0.00e+00 Xextra_err=0.00e+00 Yextra_err=4.34e-18 subset_viol_w4_band=0 subset_viol_other_pool=0
+CHECK odd_2026Q1_0.01_identity=OK
+REPRO_ADD05 odd 2026Q1 sum_A=+0.1281 sum_B=+0.1383 sum_shap=+0.1332 OK
+ADDQ odd 2026Q2 cost=0.005 n_ev=6 sum_A=-0.0204 sum_B=+0.0777 sum_shap=+0.0286 sum_diff=-0.0981 sum_X=-0.0170 sum_Y=+0.0810 gross_abs_diff=0.1619 gross_abs_X=0.1007 gross_abs_Y=0.0953 top1_absdiff=2026-06-08:0.0517 share=0.3196 concord={'both_neg': 2, 'both_pos': 1, 'discordant': 3} driver={'band_extra_side': 2, 'pool_extra_side': 4, 'offsetting': 0, 'zero_diff': 0} sum_shap_both_neg=-0.0268 sum_diff_both_neg=-0.0385 sum_diff_discordant=-0.0380 id_err=0.00e+00 Xextra_err=6.94e-18 Yextra_err=3.47e-18 subset_viol_w4_band=0 subset_viol_other_pool=0
+CHECK odd_2026Q2_0.005_identity=OK
+ADDQ odd 2026Q3 cost=0.005 n_ev=15 sum_A=+0.2172 sum_B=+0.1443 sum_shap=+0.1807 sum_diff=+0.0729 sum_X=+0.0992 sum_Y=+0.0262 gross_abs_diff=0.2711 gross_abs_X=0.3050 gross_abs_Y=0.2189 top1_absdiff=2026-07-02:0.0681 share=0.2511 concord={'both_neg': 6, 'both_pos': 6, 'discordant': 3} driver={'band_extra_side': 9, 'pool_extra_side': 6, 'offsetting': 0, 'zero_diff': 0} sum_shap_both_neg=-0.1631 sum_diff_both_neg=+0.0812 sum_diff_discordant=-0.0025 id_err=6.94e-18 Xextra_err=6.94e-18 Yextra_err=1.13e-17 subset_viol_w4_band=0 subset_viol_other_pool=0
+CHECK odd_2026Q3_0.005_identity=OK
+ADDQ odd 2026Q4 cost=0.005 n_ev=6 sum_A=+0.0871 sum_B=-0.0342 sum_shap=+0.0265 sum_diff=+0.1213 sum_X=+0.0409 sum_Y=-0.0805 gross_abs_diff=0.1350 gross_abs_X=0.0409 gross_abs_Y=0.0941 top1_absdiff=2026-11-25:0.0568 share=0.4211 concord={'both_neg': 3, 'both_pos': 1, 'discordant': 2} driver={'band_extra_side': 1, 'pool_extra_side': 5, 'offsetting': 0, 'zero_diff': 0} sum_shap_both_neg=-0.1132 sum_diff_both_neg=+0.0082 sum_diff_discordant=+0.0965 id_err=6.94e-18 Xextra_err=0.00e+00 Yextra_err=1.73e-17 subset_viol_w4_band=0 subset_viol_other_pool=0
+CHECK odd_2026Q4_0.005_identity=OK
+EVENT odd 2026-01-14 A=+0.0284 B=+0.0000 shap=+0.0142 diff=+0.0284 X=+0.0333 Y=+0.0049 concord=discordant driver=band_extra_side n pool/band/other/w4=21/2/1/1 band_extra_n=1 band_extra_mean_r=0.0368 pool_extra_n=20 pool_extra_mean_r=-0.0307 w4_mean_r=-0.0347 other_mean_r=-0.0347 band_extra_codes=sz002207 w4_codes=sh600721
+EVENT odd 2026-02-05 A=-0.0040 B=+0.0215 shap=+0.0087 diff=-0.0254 X=-0.0042 Y=+0.0212 concord=discordant driver=pool_extra_side n pool/band/other/w4=23/2/4/1 band_extra_n=1 band_extra_mean_r=-0.0099 pool_extra_n=19 pool_extra_mean_r=0.0029 w4_mean_r=-0.0014 other_mean_r=-0.0228 band_extra_codes=sz000983 w4_codes=sh600403
+EVENT odd 2026-03-09 A=+0.0061 B=+0.0007 shap=+0.0034 diff=+0.0054 X=+0.0162 Y=+0.0108 concord=both_pos driver=band_extra_side n pool/band/other/w4=32/2/4/1 band_extra_n=1 band_extra_mean_r=0.0312 pool_extra_n=28 pool_extra_mean_r=0.0119 w4_mean_r=-0.0019 other_mean_r=-0.0023 band_extra_codes=sz000509 w4_codes=sz002227
+EVENT odd 2026-03-27 A=+0.0975 B=+0.1161 shap=+0.1068 diff=-0.0186 X=-0.1035 Y=-0.0848 concord=both_pos driver=band_extra_side n pool/band/other/w4=18/2/2/1 band_extra_n=1 band_extra_mean_r=0.0081 pool_extra_n=16 pool_extra_mean_r=0.0093 w4_mean_r=0.2479 other_mean_r=0.112 band_extra_codes=sh603687 w4_codes=sz002361
+EVENT_DIFF_RANK odd 2026Q1 by |diff| desc: 2026-01-14:diff+0.0284/X+0.0333/Y+0.0049,2026-02-05:diff-0.0254/X-0.0042/Y+0.0212,2026-03-27:diff-0.0186/X-0.1035/Y-0.0848,2026-03-09:diff+0.0054/X+0.0162/Y+0.0108
+LOEO odd 2026Q1 ex=2026-01-14 A_ex=+0.1481 B_ex=+0.0529 shap_ex=+0.1005 diff_ex=+0.0952 contrib_diff=-0.0697 full_diff=+0.0255
+LOEO odd 2026Q1 ex=2026-02-05 A_ex=+0.1620 B_ex=+0.0274 shap_ex=+0.0947 diff_ex=+0.1346 contrib_diff=-0.1091 full_diff=+0.0255
+LOEO odd 2026Q1 ex=2026-03-09 A_ex=+0.1781 B_ex=+0.0429 shap_ex=+0.1105 diff_ex=+0.1352 contrib_diff=-0.1097 full_diff=+0.0255
+LOEO odd 2026Q1 ex=2026-03-27 A_ex=+0.0478 B_ex=+0.0239 shap_ex=+0.0358 diff_ex=+0.0239 contrib_diff=+0.0016 full_diff=+0.0255
+FUNNEL even univ_main=1685 w4_signals=123 w4_signal_days=103
+MEDCELL even 2026 cost=0.0025 days=34 signals=45 A=-0.1581 B=+0.0349 shap=-0.0616 diff=-0.1930 med_limitup_pool=0.8231 med_lu_band=0.7027 med_lu_other_noband=0.7577 med_w4=0.7846
+MEDCELL even 2026 cost=0.005 days=34 signals=45 A=-0.1645 B=+0.0388 shap=-0.0628 diff=-0.2033 med_limitup_pool=0.7732 med_lu_band=0.6559 med_lu_other_noband=0.7087 med_w4=0.7367
+MEDCELL even 2026 cost=0.01 days=34 signals=45 A=-0.1773 B=+0.0484 shap=-0.0645 diff=-0.2257 med_limitup_pool=0.6819 med_lu_band=0.5711 med_lu_other_noband=0.6197 med_w4=0.6504
+REPRO_MED05 even 2026 A=-0.1645 B=+0.0388 shap=-0.0628 expect=(-0.1645,+0.0388,-0.0628) OK
+MEDCELL even 2026Q1 cost=0.0025 days=5 signals=5 A=-0.0537 B=+0.1399 shap=+0.0431 diff=-0.1936 med_limitup_pool=1.0513 med_lu_band=0.9964 med_lu_other_noband=0.9705 med_w4=1.1162
+MEDCELL even 2026Q1 cost=0.005 days=5 signals=5 A=-0.0539 B=+0.1407 shap=+0.0434 diff=-0.1946 med_limitup_pool=1.0391 med_lu_band=0.9846 med_lu_other_noband=0.9587 med_w4=1.1035
+MEDCELL even 2026Q1 cost=0.01 days=5 signals=5 A=-0.0543 B=+0.1423 shap=+0.0440 diff=-0.1966 med_limitup_pool=1.0151 med_lu_band=0.9614 med_lu_other_noband=0.9355 med_w4=1.0785
+REPRO_MED05 even 2026Q1 A=-0.0539 B=+0.1407 shap=+0.0434 expect=(-0.0539,+0.1407,+0.0434) OK
+MEDCELL even 2026Q2 cost=0.0025 days=9 signals=11 A=-0.1543 B=-0.1561 shap=-0.1552 diff=+0.0018 med_limitup_pool=0.9299 med_lu_band=0.7969 med_lu_other_noband=0.9341 med_w4=0.7991
+MEDCELL even 2026Q2 cost=0.005 days=9 signals=11 A=-0.1572 B=-0.1565 shap=-0.1568 diff=-0.0007 med_limitup_pool=0.9147 med_lu_band=0.7816 med_lu_other_noband=0.9165 med_w4=0.7838
+MEDCELL even 2026Q2 cost=0.01 days=9 signals=11 A=-0.1630 B=-0.1573 shap=-0.1602 diff=-0.0057 med_limitup_pool=0.8850 med_lu_band=0.7519 med_lu_other_noband=0.8823 med_w4=0.7538
+REPRO_MED05 even 2026Q2 A=-0.1572 B=-0.1565 shap=-0.1568 expect=(-0.1572,-0.1565,-0.1568) OK
+MEDCELL even 2026Q3 cost=0.0025 days=13 signals=16 A=+0.0439 B=-0.0403 shap=+0.0018 diff=+0.0842 med_limitup_pool=0.8806 med_lu_band=0.9201 med_lu_other_noband=0.8761 med_w4=0.8415
+MEDCELL even 2026Q3 cost=0.005 days=13 signals=16 A=+0.0448 B=-0.0374 shap=+0.0037 diff=+0.0822 med_limitup_pool=0.8590 med_lu_band=0.8983 med_lu_other_noband=0.8544 med_w4=0.8230
+MEDCELL even 2026Q3 cost=0.01 days=13 signals=16 A=+0.0466 B=-0.0315 shap=+0.0076 diff=+0.0781 med_limitup_pool=0.8172 med_lu_band=0.8562 med_lu_other_noband=0.8123 med_w4=0.7871
+REPRO_MED05 even 2026Q3 A=+0.0448 B=-0.0374 shap=+0.0037 expect=(+0.0448,-0.0374,+0.0037) OK
+MEDCELL even 2026Q4 cost=0.0025 days=6 signals=12 A=-0.0183 B=+0.0327 shap=+0.0072 diff=-0.0511 med_limitup_pool=1.0225 med_lu_band=1.0039 med_lu_other_noband=0.9396 med_w4=0.9709
+MEDCELL even 2026Q4 cost=0.005 days=6 signals=12 A=-0.0164 B=+0.0323 shap=+0.0080 diff=-0.0487 med_limitup_pool=1.0136 med_lu_band=0.9971 med_lu_other_noband=0.9317 med_w4=0.9623
+MEDCELL even 2026Q4 cost=0.01 days=6 signals=12 A=-0.0124 B=+0.0315 shap=+0.0095 diff=-0.0439 med_limitup_pool=0.9959 med_lu_band=0.9836 med_lu_other_noband=0.9160 med_w4=0.9453
+REPRO_MED05 even 2026Q4 A=-0.0164 B=+0.0323 shap=+0.0080 expect=(-0.0164,+0.0323,+0.0080) OK
+ADDQ even 2026Q1 cost=0.0025 n_ev=5 sum_A=-0.0659 sum_B=+0.0964 sum_shap=+0.0152 sum_diff=-0.1623 sum_X=-0.1231 sum_Y=+0.0392 gross_abs_diff=0.1623 gross_abs_X=0.1797 gross_abs_Y=0.0762 top1_absdiff=2026-03-16:0.0487 share=0.2998 concord={'both_neg': 1, 'both_pos': 1, 'discordant': 3} driver={'band_extra_side': 3, 'pool_extra_side': 2, 'offsetting': 0, 'zero_diff': 0} sum_shap_both_neg=-0.0258 sum_diff_both_neg=-0.0000 sum_diff_discordant=-0.1178 id_err=6.94e-18 Xextra_err=1.39e-17 Yextra_err=6.94e-18 subset_viol_w4_band=0 subset_viol_other_pool=0
+CHECK even_2026Q1_0.0025_identity=OK
+ADDQ even 2026Q1 cost=0.005 n_ev=5 sum_A=-0.0662 sum_B=+0.0969 sum_shap=+0.0153 sum_diff=-0.1630 sum_X=-0.1234 sum_Y=+0.0397 gross_abs_diff=0.1630 gross_abs_X=0.1802 gross_abs_Y=0.0764 top1_absdiff=2026-03-16:0.0491 share=0.3009 concord={'both_neg': 1, 'both_pos': 1, 'discordant': 3} driver={'band_extra_side': 3, 'pool_extra_side': 2, 'offsetting': 0, 'zero_diff': 0} sum_shap_both_neg=-0.0260 sum_diff_both_neg=-0.0000 sum_diff_discordant=-0.1184 id_err=1.39e-17 Xextra_err=1.39e-17 Yextra_err=1.60e-17 subset_viol_w4_band=0 subset_viol_other_pool=0
+CHECK even_2026Q1_0.005_identity=OK
+ADDQ even 2026Q1 cost=0.01 n_ev=5 sum_A=-0.0666 sum_B=+0.0978 sum_shap=+0.0156 sum_diff=-0.1644 sum_X=-0.1239 sum_Y=+0.0406 gross_abs_diff=0.1644 gross_abs_X=0.1812 gross_abs_Y=0.0767 top1_absdiff=2026-03-16:0.0498 share=0.3031 concord={'both_neg': 1, 'both_pos': 1, 'discordant': 3} driver={'band_extra_side': 3, 'pool_extra_side': 2, 'offsetting': 0, 'zero_diff': 0} sum_shap_both_neg=-0.0263 sum_diff_both_neg=-0.0001 sum_diff_discordant=-0.1196 id_err=6.94e-18 Xextra_err=1.39e-17 Yextra_err=3.47e-18 subset_viol_w4_band=0 subset_viol_other_pool=0
+CHECK even_2026Q1_0.01_identity=OK
+REPRO_ADD05 even 2026Q1 sum_A=-0.0662 sum_B=+0.0969 sum_shap=+0.0153 OK
+ADDQ even 2026Q2 cost=0.005 n_ev=9 sum_A=-0.1409 sum_B=-0.1238 sum_shap=-0.1323 sum_diff=-0.0170 sum_X=-0.0289 sum_Y=-0.0119 gross_abs_diff=0.2870 gross_abs_X=0.0973 gross_abs_Y=0.2130 top1_absdiff=2026-04-10:0.0994 share=0.3464 concord={'both_neg': 6, 'both_pos': 2, 'discordant': 1} driver={'band_extra_side': 1, 'pool_extra_side': 8, 'offsetting': 0, 'zero_diff': 0} sum_shap_both_neg=-0.2039 sum_diff_both_neg=+0.0206 sum_diff_discordant=-0.0994 id_err=1.39e-17 Xextra_err=6.94e-18 Yextra_err=1.39e-17 subset_viol_w4_band=0 subset_viol_other_pool=0
+CHECK even_2026Q2_0.005_identity=OK
+REPRO_ADD05 even 2026Q2 sum_A=-0.1409 sum_B=-0.1238 sum_shap=-0.1323 OK
+ADDQ even 2026Q3 cost=0.005 n_ev=13 sum_A=-0.0434 sum_B=-0.1230 sum_shap=-0.0832 sum_diff=+0.0796 sum_X=+0.0476 sum_Y=-0.0320 gross_abs_diff=0.3528 gross_abs_X=0.1989 gross_abs_Y=0.2011 top1_absdiff=2026-07-07:0.0885 share=0.2507 concord={'both_neg': 6, 'both_pos': 4, 'discordant': 3} driver={'band_extra_side': 7, 'pool_extra_side': 6, 'offsetting': 0, 'zero_diff': 0} sum_shap_both_neg=-0.2496 sum_diff_both_neg=+0.0380 sum_diff_discordant=+0.1433 id_err=6.94e-18 Xextra_err=3.47e-18 Yextra_err=1.39e-17 subset_viol_w4_band=0 subset_viol_other_pool=0
+CHECK even_2026Q3_0.005_identity=OK
+ADDQ even 2026Q4 cost=0.005 n_ev=6 sum_A=+0.0384 sum_B=+0.0479 sum_shap=+0.0431 sum_diff=-0.0095 sum_X=+0.0532 sum_Y=+0.0628 gross_abs_diff=0.1305 gross_abs_X=0.0532 gross_abs_Y=0.1339 top1_absdiff=2026-10-30:0.0472 share=0.3612 concord={'both_neg': 2, 'both_pos': 2, 'discordant': 2} driver={'band_extra_side': 1, 'pool_extra_side': 5, 'offsetting': 0, 'zero_diff': 0} sum_shap_both_neg=-0.0282 sum_diff_both_neg=+0.0133 sum_diff_discordant=-0.0655 id_err=3.47e-18 Xextra_err=1.04e-17 Yextra_err=6.94e-18 subset_viol_w4_band=0 subset_viol_other_pool=0
+CHECK even_2026Q4_0.005_identity=OK
+EVENT even 2026-02-24 A=-0.0268 B=+0.0000 shap=-0.0134 diff=-0.0268 X=+0.0000 Y=+0.0268 concord=discordant driver=pool_extra_side n pool/band/other/w4=9/1/1/1 band_extra_n=0 band_extra_mean_r=None pool_extra_n=8 pool_extra_mean_r=0.0469 w4_mean_r=0.0157 other_mean_r=0.0157 band_extra_codes=- w4_codes=sz000798
+EVENT even 2026-03-04 A=+0.0427 B=+0.0873 shap=+0.0650 diff=-0.0446 X=-0.0418 Y=+0.0028 concord=both_pos driver=band_extra_side n pool/band/other/w4=33/4/2/1 band_extra_n=3 band_extra_mean_r=-0.015 pool_extra_n=31 pool_extra_mean_r=-0.0472 w4_mean_r=0.0401 other_mean_r=-0.0445 band_extra_codes=sh600714,sh601866,sh603080 w4_codes=sh603778
+EVENT even 2026-03-16 A=-0.0135 B=+0.0355 shap=+0.0110 diff=-0.0491 X=-0.0635 Y=-0.0144 concord=discordant driver=band_extra_side n pool/band/other/w4=25/4/4/1 band_extra_n=3 band_extra_mean_r=-0.0271 pool_extra_n=21 pool_extra_mean_r=0.0082 w4_mean_r=0.0695 other_mean_r=0.0256 band_extra_codes=sh600232,sh600746,sz002084 w4_codes=sh600756
+EVENT even 2026-03-23 A=-0.0260 B=-0.0260 shap=-0.0260 diff=-0.0000 X=+0.0284 Y=+0.0285 concord=both_neg driver=pool_extra_side n pool/band/other/w4=14/2/2/1 band_extra_n=1 band_extra_mean_r=0.0527 pool_extra_n=12 pool_extra_mean_r=0.056 w4_mean_r=-0.0073 other_mean_r=0.0209 band_extra_codes=sh600726 w4_codes=sh600604
+EVENT even 2026-03-27 A=-0.0426 B=+0.0000 shap=-0.0213 diff=-0.0426 X=-0.0465 Y=-0.0040 concord=discordant driver=band_extra_side n pool/band/other/w4=19/3/1/1 band_extra_n=2 band_extra_mean_r=-0.0599 pool_extra_n=18 pool_extra_mean_r=0.0255 w4_mean_r=0.0219 other_mean_r=0.0219 band_extra_codes=sh600726,sz002782 w4_codes=sh600682
+EVENT_DIFF_RANK even 2026Q1 by |diff| desc: 2026-03-16:diff-0.0491/X-0.0635/Y-0.0144,2026-03-04:diff-0.0446/X-0.0418/Y+0.0028,2026-03-27:diff-0.0426/X-0.0465/Y-0.0040,2026-02-24:diff-0.0268/X+0.0000/Y+0.0268,2026-03-23:diff-0.0000/X+0.0284/Y+0.0285
+LOEO even 2026Q1 ex=2026-02-24 A_ex=-0.0295 B_ex=+0.1407 shap_ex=+0.0556 diff_ex=-0.1702 contrib_diff=-0.0244 full_diff=-0.1946
+LOEO even 2026Q1 ex=2026-03-04 A_ex=-0.1148 B_ex=+0.0043 shap_ex=-0.0552 diff_ex=-0.1191 contrib_diff=-0.0754 full_diff=-0.1946
+LOEO even 2026Q1 ex=2026-03-16 A_ex=-0.0045 B_ex=+0.1226 shap_ex=+0.0590 diff_ex=-0.1271 contrib_diff=-0.0674 full_diff=-0.1946
+LOEO even 2026Q1 ex=2026-03-23 A_ex=-0.0427 B_ex=+0.1926 shap_ex=+0.0750 diff_ex=-0.2353 contrib_diff=+0.0407 full_diff=-0.1946
+LOEO even 2026Q1 ex=2026-03-27 A_ex=-0.0150 B_ex=+0.1407 shap_ex=+0.0629 diff_ex=-0.1557 contrib_diff=-0.0389 full_diff=-0.1946
+QUARTER_DIFF even additive@0.5 2026Q1:diff-0.1630/shap+0.0153 2026Q2:diff-0.0170/shap-0.1323 2026Q3:diff+0.0796/shap-0.0832 2026Q4:diff-0.0095/shap+0.0431 sum_diff=-0.1100 q1_share_abs=0.6056
+VERDICT2610 premise_q1_divergence=True q1_main_source=True year_A=-0.1645 year_B=+0.0388 year_diff=-0.2033 q1_A=-0.0539 q1_B=+0.1407 q1_diff=-0.1946 q1_add_diff=-0.1630 q1_sum_X=-0.1234 q1_sum_Y=+0.0397 q1_share_abs_quarter_diff=0.6056 odd_q1_add_diff=-0.0103 (pre-stated criteria, diagnostic only, formal_pass=0)
+CHECK formal_pass_zero=OK
+CHECKS 13/13 OK
+NOTE 2610只诊断: 不立规则、不扫阈值、不换分半、不改判停、不包装策略、不报过线候选; 执行/真实滑点/滚动样本外未核实
