@@ -3553,8 +3553,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 2700. 明日09:32选池fail-closed预检：核数据止日/isST覆盖门/正式信号出具条件与观察名单分离清单，只预检不出信号。交付 research/helper/2700_topic/（report.md含固定表头、run.py、output.txt） ✅ 2026-12-14 18:19 明日09:32预检HALT（isST覆盖0/3191、amount/turnover止12-08、出具条件2/6），正式名单空、观察名单严格分离只对账，正式过线0（2700_topic）。
 
 ### DV节（自续写 2026-12-14 18:19，2696-2700全交正式过线0；只派补缺口/对账/冻结执行，不扫阈值、不换分半、不包装诊断为策略）
-2701. isST公告重构历史段验证：2696方法在面板已知段（2026-11）以月初基线+公告事件重构逐日isST集与面板isST逐日对账，判方法误差率与漏检构成，只观察不改面板。交付 research/helper/2701_topic/（report.md含固定表头、run.py、output.txt）
-2702. 新浪快照253只缺席归因：2697宇宙内253只不在快照逐只拆退市/停牌/未上市/其他，判快照覆盖边界与每日落盘校验阈值。交付 research/helper/2702_topic/（report.md含固定表头、run.py、output.txt）
-2703. 快照amount/turnover口径对照：2697快照amount与close×volume界、turnoverratio隐含流通股本与已知流通市值对照，判两字段能否进观察层判定，等价性未核实明示。交付 research/helper/2703_topic/（report.md含固定表头、run.py、output.txt）
-2704. isST变更事件前瞻监测方案：002305等已公告待生效变更清单+每日公告扫描字段/生效日判定/与名称集对账流程，只方案不接cron不改面板。交付 research/helper/2704_topic/（report.md含固定表头、run.py、output.txt）
-2705. fail-closed解除条件打分表：2696八项未清核对逐项状态/证据/还差什么/责任数据源汇总，判解除还差几项，只汇总不解除。交付 research/helper/2705_topic/（report.md含固定表头、run.py、output.txt）
+2701. isST公告重构历史段验证：2696方法在面板已知段（2026-11）以月初基线+公告事件重构逐日isST集与面板isST逐日对账，判方法误差率与漏检构成，只观察不改面板。交付 research/helper/2701_topic/（report.md含固定表头、run.py、output.txt） ✅ 2026-12-14 18:31 2026-11盲重构命中面板7次变更6/7误报0、股日误差0.0045%，唯一漏检000820系标题含提示性被skip误杀（修正须另段盲验），只观察正式过线0（2701_topic）。
+2702. 新浪快照253只缺席归因：2697宇宙内253只不在快照逐只拆退市/停牌/未上市/其他，判快照覆盖边界与每日落盘校验阈值。交付 research/helper/2702_topic/（report.md含固定表头、run.py、output.txt） ✅ 2026-12-14 18:31 快照缺席253=退市203+无记录49+其他1（002717疑似摘牌未核实）、停牌0，缺席为宇宙结构差非漏数，正式过线0（2702_topic）。
+2703. 快照amount/turnover口径对照：2697快照amount与close×volume界、turnoverratio隐含流通股本与已知流通市值对照，判两字段能否进观察层判定，等价性未核实明示。交付 research/helper/2703_topic/（report.md含固定表头、run.py、output.txt） ✅ 2026-12-14 18:31 快照amount界内3191/3191、turnover隐含股本98.81%在0.1%内，两字段可进观察层（离群标旗），同日逐值等价性未核实不进正式规则，正式过线0（2703_topic）。
+2704. isST变更事件前瞻监测方案：002305等已公告待生效变更清单+每日公告扫描字段/生效日判定/与名称集对账流程，只方案不接cron不改面板。交付 research/helper/2704_topic/（report.md含固定表头、run.py、output.txt） ✅ 2026-12-14 18:31 前瞻监测三段式方案，本窗待生效仅002305（12-15生效isST仍1）、unknown2未清完备性未核实，只方案不接cron，正式过线0（2704_topic）。
+2705. fail-closed解除条件打分表：2696八项未清核对逐项状态/证据/还差什么/责任数据源汇总，判解除还差几项，只汇总不解除。交付 research/helper/2705_topic/（report.md含固定表头、run.py、output.txt） ✅ 2026-12-14 18:31 fail-closed八项已清0/8还差8/8（baostock卡3项最大单点），维持不解除只汇总，正式过线0（2705_topic）。
+
+### DW节（自续写 2026-12-14 18:31，2701-2705全交正式过线0；只派补缺口/对账/冻结执行，不扫阈值、不换分半、不包装诊断为策略）
+2706. isST重构skip词修正盲验：2701漏检因提示性skip误杀，修正规则在2026-10已知段盲验（不回看11月调参），报命中/误报/股日误差，只观察不改面板。交付 research/helper/2706_topic/（report.md含固定表头、run.py、output.txt）
+2707. 002717摘牌核实与宇宙维护判据：2702其他1只核状态/摘牌日，判3446宇宙何时剔除/保留含退市口径，不改宇宙文件只给判据。交付 research/helper/2707_topic/（report.md含固定表头、run.py、output.txt）
+2708. 快照观察层字段试接：2703两字段接观察名单判定本地副本（amount界校验+turnover离群标旗），对12-14观察名单跑漏斗，不出正式信号。交付 research/helper/2708_topic/（report.md含固定表头、run.py、output.txt）
+2709. 2704 unknown2公告清零尝试：两例unknown逐例读PDF抽生效日/简称，抽不出写明卡点，更新待生效清单完备性判定。交付 research/helper/2709_topic/（report.md含固定表头、run.py、output.txt）
+2710. baostock通道复测与替代排序：2705卡3项的baostock login限速单次复测（403/429/reset停不重试风暴），仍不可用则给替代源排序与各自未核实项。交付 research/helper/2710_topic/（report.md含固定表头、run.py、output.txt）
