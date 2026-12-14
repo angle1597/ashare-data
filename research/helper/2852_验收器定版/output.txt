@@ -1,0 +1,45 @@
+INPUT 2824 path=/home/hatch/workspace/helper2846_2850/_inputs/research__helper__2824_isST验收器__run.py exists=1 chars=15312
+INPUT 2846 path=/home/hatch/workspace/helper2846_2850/2846_验收器修复/run.py exists=1 chars=15619
+--- GUARD_TEXT_CHECKS ---
+CHECK duplicate_key_guard met=1 note=G1: 2846新增重复键计数挂ITEM6; 2824 dict静默覆盖
+CHECK duplicate_silent_overwrite_2824 met=1 note=2824补数载入同键last-win无告警 (2843实测漏检)
+CHECK date_order_guard met=1 note=G3: 2846新增行序单调检查挂ITEM6; 2824行序不敏感
+CHECK turnover_cap met=1 note=G2: 2846新增turnover上限100草案挂ITEM2; 2824无上限
+CHECK turnover_cap_applied met=1 note=2846 ITEM2 turnover有效须在[0,100]
+CHECK amount_negative_guard met=1 note=两版amount均查有限且>=0 (2843 amount负值两版逻辑均拦截)
+CHECK source_annotation met=1 note=两版均逐行源标注计数 (2836源空拦截逻辑保留)
+CHECK isst_bounds met=1 note=两版isST均限{0,1}等枚举 (2836 isST=2拦截逻辑保留)
+CHECK provenance_six_keys met=1 note=两版provenance六键+两承诺true (2836承诺false拦截保留)
+CHECK coverage_denominator_2824 met=1 note=2824延段分母=合并csv延段行(期望宇宙), 缺日/缺行即覆盖不足FAIL
+CHECK coverage_denominator_2846 met=1 note=2846分母=补数自身唯一键, 缺日只缩分母=覆盖缺日回归风险(未实测,文本推断)
+CHECK panel_fallback_2824 met=1 note=2824支持面板延段/合并csv回填(路径A); 2846草案无此回退
+CHECK liqa_pit_2824 met=1 note=2824 liqaShare按pubDate PIT取; 2846为静态dict无PIT
+CHECK real_io_cli_2824 met=1 note=2824读真实面板/csv+--supp-dir一键判定; 2846仅合成validate()草案
+CHECK validate_draft_2846 met=1 note=2846是可移植校验函数草案, 非drop-in正式验收器
+--- ITEM_DIFF_1_TO_6 ---
+ITEM1 isST | 2824: isST∈{0,1}+逐行源+锚点变更有源; 取值补数>合并csv>bs面板 | 2846: 同阈值同计数; 仅补数行+传入anchor_isst | 判据同, 取值面收窄
+ITEM2 amount/turnover | 2824: 有限>=0+逐行源, 无上限 | 2846: amount同; turnover加<=100.0草案上限(G2) | 新增守卫, 阈值待2851核
+ITEM3 Cf | 2824: cf>0+源; 锚点|r-1|<0.001占比=1.0 (面板C/close_bs) | 2846: 同阈值; 锚点由传入dict | 判据同, 锚点来源不同
+ITEM4 valid | 2824: finite(Cf)且|R|<=0.25, 无前值bad=False | 2846: 逐字同逻辑 | 同
+ITEM5 close_bs/宇宙 | 2824: close_bs>0+源; 宇宙valid&非ST&Cf>=3&CAP>0, >=30/日; CAP用liqa PIT | 2846: 同阈值; liqa静态dict无PIT; 分母=补数键 | 判据同, PIT/分母退化
+ITEM6 process | 2824: provenance六键+两承诺true | 2846: 同 + G1重复键/G3日期乱序结构守卫 | 增强
+--- NEGATIVE_MATRIX_2836_2843_2846 ---
+NEG 2836 源标注空 | 2824=FAIL 4/6 拦截 | 2846=未实测; 文本推断拦截(src_ok计数保留)
+NEG 2836 isST=2越界 | 2824=FAIL 4/6 拦截 | 2846=未实测; 文本推断拦截(枚举保留)
+NEG 2836 provenance承诺false | 2824=FAIL 5/6 拦截 | 2846=未实测; 文本推断拦截(六键保留)
+NEG 2836 覆盖缺日 | 2824=FAIL 1/6 拦截 | 2846=未实测; 文本推断不拦截(ext_keys=sorted(uniq)缩分母) 回归风险
+NEG 2843 重复行精确 | 2824=6/6 漏检 | 2846=2846复测 FAIL 5/6 ITEM6 拦截
+NEG 2843 重复行冲突(amount x10) | 2824=6/6 漏检 | 2846=2846复测 FAIL 5/6 ITEM6 拦截
+NEG 2843 日期乱序(全表逆序) | 2824=6/6 漏检 | 2846=2846复测 FAIL 5/6 ITEM6 拦截
+NEG 2843 amount=-1 | 2824=FAIL 5/6 ITEM2 拦截 | 2846=2846未复测此例; 文本推断拦截(nv>=0保留)
+NEG 2843 turnover=10000 | 2824=6/6 漏检 | 2846=2846复测 FAIL 5/6 ITEM2 拦截(>100)
+NEG 对照 合成全覆盖无篡改 | 2824=6/6 (2832/2836/2843) | 2846=6/6 (2846自测, 40股x4日合成)
+NEG 真实 当前真实数据自检 | 2824=0/6 全FAIL (2824) | 2846=无真实数据运行 未核实 (仅合成)
+--- PRECONDITIONS ---
+P1 turnover单位/上限: 待2851核全量历史turnover最大值/分位, 确认100.0百分数上限不误杀真实行后才定稿; 温和口径混淆(分数误填)上限拦不住, 须靠源标注口径声明
+P2 以2824为骨架移植G1/G2/G3, 不以2846文件整体替换: 保留合并csv期望宇宙分母(覆盖缺日拦截)、面板/合并csv回填路径A、liqa PIT、--supp-dir CLI与exit语义(0=6/6)
+P3 移植后负例全集复跑: 2836四类+2843四类(重复拆2例共9例)+合成对照6/6+当前真实0/6, 全拦截才定版; 特别复测覆盖缺日不得回归
+P4 G1/G3守卫范围扩到合并csv载入行(2824 rows dict同样静默覆盖), 不只ext_fields; turnover上限对面板turn回退值同样适用
+P5 定版只改验收器不改六项判据数值; 替换动作另行确认, 本项只建议不擅自替换, BLOCKED不因此解除
+VERDICT recommend=conditional_adopt_guards_not_direct_replace direct_replace=0 adopt_G1_G2_G3_into_2824_skeleton=1 pending_2851_turnover_cap=1 coverage_regression_risk=1 blocked_maintained=1 formal_pass=0 trials=0_new paper_only=1 no_network=1
+OVERALL text_checks=15/15 mismatches=[] neg_categories=8 neg_cases=9 control_both_6/6=1 formal_pass=0
