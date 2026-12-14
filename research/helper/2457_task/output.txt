@@ -1,0 +1,67 @@
+INPUT /home/hatch/workspace/18w-work/data/cache_full5_v2.npz sha256=d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605 bytes=83061558
+INPUT /home/hatch/workspace/18w-work/bs_aligned_v2.npz sha256=9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf bytes=28960007
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446 main_odd=1761 main_even=1685 nav=2021-01-04..2026-11-30 ndays=1431
+TRIALS full/odd/even W4(sig+rand30)x30seedsx3costs + event_yearly + DiD + perm10000_within_year + OLS_slope; param_search=0 threshold_scan=0 split=code_last_digit_only
+VERDICT_RULE DiD=(even24-26-even21-23)-(odd24-26-odd21-23) net0.5%; faster_decay=DiD<0 & perm_p<0.05 & slope_diff<0; noise=perm_p>=0.10; else=weak
+NOTE W4降级观察/纸面跟踪; 不升级不称过线; 正式过线=0; 纸面回测不动真钱
+FUNNEL W4 full univ_main=3446 signals=247 signal_entry_days=186 events=247 band=[0.96,0.97] rp60<=0.5 eqw=1.3631 eqw_mdd=-0.3080
+EVENT_YEAR full 2021 n=27 entry_days=25 gross_mean=+0.0231 gross_med=+0.0192 win=0.5556 sd=0.0489 se=0.0094 net025=+0.0206 net05=+0.0181 net10=+0.0131 net05_t=1.924
+EVENT_YEAR full 2022 n=64 entry_days=45 gross_mean=+0.0202 gross_med=+0.0192 win=0.6562 sd=0.0624 se=0.0078 net025=+0.0177 net05=+0.0152 net10=+0.0102 net05_t=1.947
+EVENT_YEAR full 2023 n=12 entry_days=11 gross_mean=+0.0369 gross_med=+0.0448 win=0.8333 sd=0.0461 se=0.0133 net025=+0.0344 net05=+0.0319 net10=+0.0269 net05_t=2.398
+EVENT_YEAR full 2024 n=33 entry_days=27 gross_mean=+0.0099 gross_med=-0.0039 win=0.4848 sd=0.0598 se=0.0104 net025=+0.0074 net05=+0.0049 net10=-0.0001 net05_t=0.474
+EVENT_YEAR full 2025 n=26 entry_days=22 gross_mean=+0.0133 gross_med=+0.0050 win=0.5385 sd=0.0625 se=0.0123 net025=+0.0108 net05=+0.0083 net10=+0.0033 net05_t=0.677
+EVENT_YEAR full 2026 n=85 entry_days=56 gross_mean=+0.0009 gross_med=-0.0015 win=0.4471 sd=0.0741 se=0.0080 net025=-0.0016 net05=-0.0041 net10=-0.0091 net05_t=-0.510
+EVENT_SEG full 2021-23 n=103 entry_days=81 gross_mean=+0.0229 gross_med=+0.0201 win=0.6505 sd=0.0572 se=0.0056 net05=+0.0179 net05_t=3.176
+EVENT_SEG full 2024-26 n=144 entry_days=105 gross_mean=+0.0052 gross_med=-0.0011 win=0.4722 sd=0.0688 se=0.0057 net05=+0.0002 net05_t=0.037
+EVENT_SEG full 2021-25 n=162 entry_days=130 gross_mean=+0.0187 gross_med=+0.0137 win=0.5988 sd=0.0585 se=0.0046 net05=+0.0137 net05_t=2.985
+EVENT_SEG full 2026 n=85 entry_days=56 gross_mean=+0.0009 gross_med=-0.0015 win=0.4471 sd=0.0741 se=0.0080 net05=-0.0041 net05_t=-0.510
+EVENT_ALL full n=247 gross_mean=+0.0126 gross_med=+0.0067 win=0.5466 sd=0.0647 se=0.0041 net05=+0.0076 net05_t=1.843
+SLEEVE W4 cost=0.0025 full med=5.3617 p10=4.0772 p90=6.6792 mdd_med=-0.3152 mdd_worst=-0.4358 trades_med=150 rand_trades_med=151 seg21-23=3.1037 seg24-26=1.6952 yrs=2021:1.5951,2022:1.3975,2023:1.3748,2024:1.2149,2025:1.3967,2026:1.0418 wk_t_vs0_med=2.665 wk_t_vsEQW_med=1.834 wk_t_vsRAND_med=2.255 eqw=1.3631 diff_vs_eqw=+3.9986 ratio_vs_eqw=3.9336 rand_med=0.9643 rand_inc=+4.3974
+SLEEVE W4 cost=0.005 full med=3.7996 p10=2.8857 p90=4.7325 mdd_med=-0.3338 mdd_worst=-0.4716 trades_med=150 rand_trades_med=151 seg21-23=2.6825 seg24-26=1.3892 yrs=2021:1.5208,2022:1.2967,2023:1.3429,2024:1.1454,2025:1.3436,2026:0.9424 wk_t_vs0_med=2.198 wk_t_vsEQW_med=1.417 wk_t_vsRAND_med=2.263 eqw=1.3631 diff_vs_eqw=+2.4366 ratio_vs_eqw=2.7876 rand_med=0.6756 rand_inc=+3.1240
+SLEEVE W4 cost=0.01 full med=1.9034 p10=1.4421 p90=2.3701 mdd_med=-0.4049 mdd_worst=-0.5414 trades_med=150 rand_trades_med=151 seg21-23=2.0017 seg24-26=0.9317 yrs=2021:1.3820,2022:1.1158,2023:1.2812,2024:1.0177,2025:1.2431,2026:0.7705 wk_t_vs0_med=1.253 wk_t_vsEQW_med=0.558 wk_t_vsRAND_med=2.279 eqw=1.3631 diff_vs_eqw=+0.5403 ratio_vs_eqw=1.3964 rand_med=0.3303 rand_inc=+1.5731
+FUNNEL W4 odd univ_main=1761 signals=124 signal_entry_days=106 events=124 band=[0.96,0.97] rp60<=0.5 eqw=1.3569 eqw_mdd=-0.3073
+EVENT_YEAR odd 2021 n=14 entry_days=14 gross_mean=+0.0261 gross_med=+0.0287 win=0.6429 sd=0.0397 se=0.0106 net025=+0.0236 net05=+0.0211 net10=+0.0161 net05_t=1.992
+EVENT_YEAR odd 2022 n=32 entry_days=27 gross_mean=+0.0131 gross_med=+0.0162 win=0.5625 sd=0.0705 se=0.0125 net025=+0.0106 net05=+0.0081 net10=+0.0031 net05_t=0.652
+EVENT_YEAR odd 2023 n=7 entry_days=6 gross_mean=+0.0422 gross_med=+0.0556 win=0.8571 sd=0.0545 se=0.0206 net025=+0.0397 net05=+0.0372 net10=+0.0322 net05_t=1.807
+EVENT_YEAR odd 2024 n=18 entry_days=15 gross_mean=+0.0068 gross_med=-0.0127 win=0.4444 sd=0.0706 se=0.0166 net025=+0.0043 net05=+0.0018 net10=-0.0032 net05_t=0.110
+EVENT_YEAR odd 2025 n=13 entry_days=13 gross_mean=+0.0100 gross_med=-0.0006 win=0.4615 sd=0.0590 se=0.0164 net025=+0.0075 net05=+0.0050 net10=-0.0000 net05_t=0.305
+EVENT_YEAR odd 2026 n=40 entry_days=31 gross_mean=+0.0067 gross_med=-0.0015 win=0.4250 sd=0.0869 se=0.0137 net025=+0.0042 net05=+0.0017 net10=-0.0033 net05_t=0.125
+EVENT_SEG odd 2021-23 n=53 entry_days=47 gross_mean=+0.0204 gross_med=+0.0236 win=0.6226 sd=0.0617 se=0.0085 net05=+0.0154 net05_t=1.818
+EVENT_SEG odd 2024-26 n=71 entry_days=59 gross_mean=+0.0073 gross_med=-0.0015 win=0.4366 sd=0.0776 se=0.0092 net05=+0.0023 net05_t=0.255
+EVENT_SEG odd 2021-25 n=84 entry_days=75 gross_mean=+0.0159 gross_med=+0.0158 win=0.5595 sd=0.0628 se=0.0069 net05=+0.0109 net05_t=1.588
+EVENT_SEG odd 2026 n=40 entry_days=31 gross_mean=+0.0067 gross_med=-0.0015 win=0.4250 sd=0.0869 se=0.0137 net05=+0.0017 net05_t=0.125
+EVENT_ALL odd n=124 gross_mean=+0.0129 gross_med=+0.0023 win=0.5161 sd=0.0712 se=0.0064 net05=+0.0079 net05_t=1.239
+SLEEVE W4 cost=0.0025 odd med=2.6602 p10=2.2343 p90=3.0981 mdd_med=-0.2792 mdd_worst=-0.3087 trades_med=97 rand_trades_med=96 seg21-23=2.0386 seg24-26=1.2681 yrs=2021:1.2823,2022:1.2518,2023:1.3511,2024:1.0508,2025:1.0700,2026:1.1615 wk_t_vs0_med=1.863 wk_t_vsEQW_med=0.975 wk_t_vsRAND_med=1.712 eqw=1.3569 diff_vs_eqw=+1.3033 ratio_vs_eqw=1.9605 rand_med=0.8964 rand_inc=+1.7638
+SLEEVE W4 cost=0.005 odd med=2.1283 p10=1.7870 p90=2.4812 mdd_med=-0.2937 mdd_worst=-0.3222 trades_med=97 rand_trades_med=96 seg21-23=1.8440 seg24-26=1.1216 yrs=2021:1.2434,2022:1.1847,2023:1.3327,2024:1.0145,2025:1.0408,2026:1.0941 wk_t_vs0_med=1.529 wk_t_vsEQW_med=0.673 wk_t_vsRAND_med=1.709 eqw=1.3569 diff_vs_eqw=+0.7714 ratio_vs_eqw=1.5685 rand_med=0.7171 rand_inc=+1.4112
+SLEEVE W4 cost=0.01 odd med=1.3602 p10=1.1414 p90=1.5890 mdd_med=-0.3292 mdd_worst=-0.3572 trades_med=97 rand_trades_med=96 seg21-23=1.5076 seg24-26=0.8769 yrs=2021:1.1688,2022:1.0607,2023:1.2967,2024:0.9453,2025:0.9845,2026:0.9704 wk_t_vs0_med=0.805 wk_t_vsEQW_med=0.059 wk_t_vsRAND_med=1.704 eqw=1.3569 diff_vs_eqw=+0.0033 ratio_vs_eqw=1.0024 rand_med=0.4582 rand_inc=+0.9021
+FUNNEL W4 even univ_main=1685 signals=123 signal_entry_days=103 events=123 band=[0.96,0.97] rp60<=0.5 eqw=1.3691 eqw_mdd=-0.3088
+EVENT_YEAR even 2021 n=13 entry_days=12 gross_mean=+0.0198 gross_med=-0.0016 win=0.4615 sd=0.0587 se=0.0163 net025=+0.0173 net05=+0.0148 net10=+0.0098 net05_t=0.910
+EVENT_YEAR even 2022 n=32 entry_days=26 gross_mean=+0.0272 gross_med=+0.0238 win=0.7500 sd=0.0533 se=0.0094 net025=+0.0247 net05=+0.0222 net10=+0.0172 net05_t=2.361
+EVENT_YEAR even 2023 n=5 entry_days=5 gross_mean=+0.0295 gross_med=+0.0201 win=0.8000 sd=0.0358 se=0.0160 net025=+0.0270 net05=+0.0245 net10=+0.0195 net05_t=1.532
+EVENT_YEAR even 2024 n=15 entry_days=14 gross_mean=+0.0137 gross_med=+0.0046 win=0.5333 sd=0.0458 se=0.0118 net025=+0.0112 net05=+0.0087 net10=+0.0037 net05_t=0.733
+EVENT_YEAR even 2025 n=13 entry_days=12 gross_mean=+0.0166 gross_med=+0.0070 win=0.6154 sd=0.0680 se=0.0189 net025=+0.0141 net05=+0.0116 net10=+0.0066 net05_t=0.616
+EVENT_YEAR even 2026 n=45 entry_days=34 gross_mean=-0.0043 gross_med=-0.0033 win=0.4667 sd=0.0611 se=0.0091 net025=-0.0068 net05=-0.0093 net10=-0.0143 net05_t=-1.019
+EVENT_SEG even 2021-23 n=50 entry_days=43 gross_mean=+0.0255 gross_med=+0.0196 win=0.6800 sd=0.0525 se=0.0074 net05=+0.0205 net05_t=2.766
+EVENT_SEG even 2024-26 n=73 entry_days=60 gross_mean=+0.0031 gross_med=+0.0031 win=0.5068 sd=0.0596 se=0.0070 net05=-0.0019 net05_t=-0.268
+EVENT_SEG even 2021-25 n=78 entry_days=69 gross_mean=+0.0218 gross_med=+0.0133 win=0.6410 sd=0.0537 se=0.0061 net05=+0.0168 net05_t=2.758
+EVENT_SEG even 2026 n=45 entry_days=34 gross_mean=-0.0043 gross_med=-0.0033 win=0.4667 sd=0.0611 se=0.0091 net05=-0.0093 net05_t=-1.019
+EVENT_ALL even n=123 gross_mean=+0.0122 gross_med=+0.0103 win=0.5772 sd=0.0576 se=0.0052 net05=+0.0072 net05_t=1.393
+SLEEVE W4 cost=0.0025 even med=2.0402 p10=1.7934 p90=2.2725 mdd_med=-0.3553 mdd_worst=-0.4135 trades_med=85 rand_trades_med=88 seg21-23=1.9516 seg24-26=1.0504 yrs=2021:1.2752,2022:1.4317,2023:1.1113,2024:1.0303,2025:1.3109,2026:0.7687 wk_t_vs0_med=1.611 wk_t_vsEQW_med=0.583 wk_t_vsRAND_med=1.180 eqw=1.3691 diff_vs_eqw=+0.6711 ratio_vs_eqw=1.4902 rand_med=1.0817 rand_inc=+0.9585
+SLEEVE W4 cost=0.005 even med=1.6787 p10=1.4756 p90=1.8698 mdd_med=-0.3830 mdd_worst=-0.4392 trades_med=85 rand_trades_med=88 seg21-23=1.8086 seg24-26=0.9316 yrs=2021:1.2479,2022:1.3695,2023:1.1004,2024:0.9986,2025:1.2813,2026:0.7215 wk_t_vs0_med=1.242 wk_t_vsEQW_med=0.303 wk_t_vsRAND_med=1.195 eqw=1.3691 diff_vs_eqw=+0.3096 ratio_vs_eqw=1.2262 rand_med=0.8838 rand_inc=+0.7949
+SLEEVE W4 cost=0.01 even med=1.1350 p10=0.9976 p90=1.2664 mdd_med=-0.4369 mdd_worst=-0.4885 trades_med=85 rand_trades_med=88 seg21-23=1.5525 seg24-26=0.7323 yrs=2021:1.1950,2022:1.2529,2023:1.0788,2024:0.9378,2025:1.2241,2026:0.6347 wk_t_vs0_med=0.496 wk_t_vsEQW_med=-0.257 wk_t_vsRAND_med=1.221 eqw=1.3691 diff_vs_eqw=-0.2341 ratio_vs_eqw=0.8290 rand_med=0.5896 rand_inc=+0.5454
+BASELINE full w4_med_0.5%=3.7996 target2453=3.7996
+BASELINE odd w4_med_0.5%=2.1283 target2453=2.1283
+BASELINE even w4_med_0.5%=1.6787 target2453=1.6787
+YEAR_DIFF 2021 even-odd_net=-0.0063 se=0.0194 t=-0.326 n_odd=14 n_even=13
+YEAR_DIFF 2022 even-odd_net=+0.0141 se=0.0156 t=0.904 n_odd=32 n_even=32
+YEAR_DIFF 2023 even-odd_net=-0.0127 se=0.0261 t=-0.485 n_odd=7 n_even=5
+YEAR_DIFF 2024 even-odd_net=+0.0068 se=0.0204 t=0.335 n_odd=18 n_even=15
+YEAR_DIFF 2025 even-odd_net=+0.0066 se=0.0250 t=0.266 n_odd=13 n_even=13
+YEAR_DIFF 2026 even-odd_net=-0.0110 se=0.0165 t=-0.667 n_odd=40 n_even=45
+DECAY odd_early21-23_net05=+0.0154 n=53 se=0.0085 odd_late24-26_net05=+0.0023 n=71 se=0.0092 odd_change=-0.0131
+DECAY even_early21-23_net05=+0.0205 n=50 se=0.0074 even_late24-26_net05=-0.0019 n=73 se=0.0070 even_change=-0.0224
+DID did=-0.0094 did_se_welch=0.0161 did_t=-0.580 perm10000_within_year_p=0.5621 perm_sd=0.0160
+SLOPE odd_slope_per_year=-0.0030 se=0.0034 even_slope_per_year=-0.0063 se=0.0027 slope_diff_even-odd=-0.0032 se=0.0044 t=-0.739 p_norm=0.4601
+Y2026 odd_2026_net05=+0.0017 n=40 se=0.0137 odd_2021-25_net05=+0.0109 n=84 even_2026_net05=-0.0093 n=45 se=0.0091 even_2021-25_net05=+0.0168 n=78
+VERDICT 噪声不可区分(置换p>=0.10, 两半衰减差与同年随机分半无异) did=-0.0094 perm_p=0.5621 slope_diff=-0.0032
+DONE
