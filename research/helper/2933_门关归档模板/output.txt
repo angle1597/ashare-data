@@ -1,0 +1,29 @@
+2933 门关归档模板自检（只模板不回测，formal_pass=0）
+字段数=12 字段=['node_id', 'judge_date', 'window_start_end', 'data_cutoff_and_source', 'input_files_and_sha256', 'script_and_version_sha256', 'seed_list_sha256', 'frozen_params', 'results_full_odd_even', 'exposure_and_concentration', 'verdict_and_branch', 'operator_time_and_next_node']
+哈希规则: sha256, 覆盖全部12字段, canonical JSON(sort_keys,ensure_ascii=False,separators=(',',':')), UTF-8; 空值: None/缺字段->'', 字符串strip
+
+[自检1] 空模板判定=未判定 问题数=12
+  - 空/未核实: node_id
+  - 空/未核实: judge_date
+  - 空/未核实: window_start_end
+  - 空/未核实: data_cutoff_and_source
+  - 空/未核实: input_files_and_sha256
+  - 空/未核实: script_and_version_sha256
+  - 空/未核实: seed_list_sha256
+  - 空/未核实: frozen_params
+  - 空/未核实: results_full_odd_even
+  - 空/未核实: exposure_and_concentration
+  - 空/未核实: verdict_and_branch
+  - 空/未核实: operator_time_and_next_node
+[自检1] 空模板sha256=9ed30a0353ff240acaef6ac333ebc5644ad8ff4e6c202592299ce7f66a41f32f
+[自检2] 一字段未核实判定=未判定 问题=['空/未核实: results_full_odd_even']
+[自检2b] 缺node_id判定=未判定 问题=['缺字段: node_id']
+[自检3] 合成/DRYRUN填满判定=模板完整-待判定 问题=[]
+[自检3] 合成示例sha256(第1次)=c21f8bc70dceded5df4b6c7d22ac53de053bef2a08622375cb09e1edaa994e7c
+[自检3] 合成示例sha256(第2次)=c21f8bc70dceded5df4b6c7d22ac53de053bef2a08622375cb09e1edaa994e7c 可复现=True
+[自检4] 改judge_date后sha256=74f1b5c691233d0fc15f5d332e9f1f0c51598c0f32c7ce5f3ffa992d9d9240c4 与原不同=True
+[自检5] 逆序字段sha256相同=True 首尾空白sha256相同=True
+[自检6] hashes.txt行格式示例='c21f8bc70dceded5df4b6c7d22ac53de053bef2a08622375cb09e1edaa994e7c  results.json' 格式OK=True（合成示例，非真实归档）
+
+formal_pass=0（本项只模板不回测，不作过线判定；合成示例非真实数据）
+自检结果=PASS（空模板=未判定；合成填满=模板完整-待判定；哈希可复现且改字段即变）
