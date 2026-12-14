@@ -4015,6 +4015,6 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 3045. 按周等权 t 值与按日 t 值对照。交付 research/helper/3045_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制） ✅ 2026-12-15 03:40 等权日t0.834≈周t0.837，W4事件t2.034按周缩至1.749判定以周t为准，formal_pass=0（3045_周t与日t对照）。
 3046. 两段（前后半）收益一致性汇总表。交付 research/helper/3046_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制） ✅ 2026-12-15 03:40 W4两段不一致：2021-23均值+1.927% vs 2024-26 +0.264%中位转负，维持观察formal_pass=0（3046_两段一致性）。
 3047. 逐年收益与最大回撤汇总。交付 research/helper/3047_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制） ✅ 2026-12-15 03:40 等权逐年与回撤-30.53%汇总，W4 2026年77笔-0.440%为唯一负年，formal_pass=0（3047_逐年收益回撤）。
-3048. 空仓条件（大盘MA）对回撤的改善。交付 research/helper/3048_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制）
+3048. 空仓条件（大盘MA）对回撤的改善。交付 research/helper/3048_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制） ✅ 2026-12-15 03:52 MA60/120/200择时全报：回撤-15.87%/-28.07%/-20.52% vs 在场-30.53%，挑档即多重比较只记录不采用，formal_pass=0（3048_空仓MA条件）。
 3049. 持仓数 5/10/20 的收益回撤权衡。交付 research/helper/3049_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制）
 3050. 随机打乱信号的置换检验（1000次）。交付 research/helper/3050_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制）
