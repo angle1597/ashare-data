@@ -1,0 +1,2172 @@
+{
+  "task": "2514 open_low(2492/2505) best10-week holdings attribution odd/even (mirror 2510 worst10): per-stock positive-contribution concentration + same-week EQW diff, attribution only, formal_pass=0",
+  "panel": {
+    "T": 1500,
+    "N": 3446,
+    "first": "2020-09-28",
+    "last": "2026-12-08",
+    "main": 3446,
+    "nav_start": "2021-01-04",
+    "nav_end": "2026-11-30",
+    "ndays": 1431,
+    "odd": 1761,
+    "even": 1685
+  },
+  "costs": [
+    0.0025,
+    0.005,
+    0.01
+  ],
+  "trials": "1variant(open_low) x2halves xfull30 + rand 2halves x30 + boot2x500, 3costs parallel; param_search=0 threshold_scan=0 selection=0 split=code_last_digit; best10 attribution only",
+  "attr_def": "best10 = largest median-curve weekly returns @0.5% (mirror 2510 worst10; max asserted vs 2505 odd0.1315/even0.0855, labels asserted); per-seed daily slot NAV delta attributed to stock held that day (entry/exit incl cost), weekly sum/base=contribution pp, sum=seed weekly ret (assert); shares denom=gross POSITIVE contributions; per-seed median + pooled mean-contribution; eqw same half/week; no rule/threshold/split change; no upgrade",
+  "cited_2499_splice": {
+    "odd": {
+      "splice": 1.4982,
+      "eqw_prod": 1.1152,
+      "rand_splice": 1.122,
+      "wk_t_vs_eqw": 0.756,
+      "p": 0.4507
+    },
+    "even": {
+      "splice": 1.5288,
+      "eqw_prod": 1.1252,
+      "rand_splice": 1.1339,
+      "wk_t_vs_eqw": 0.72,
+      "p": 0.4726
+    },
+    "note": "cited from 2499, not rerun"
+  },
+  "halves": {
+    "odd": {
+      "parity": 1,
+      "main_n": 1761,
+      "funnel": {
+        "elig_stockdays": 1999421,
+        "cand_stockdays": 4368,
+        "cand_per_signalday": 3.0545454545454547,
+        "gate_open_days": 817,
+        "signal_days": 1430,
+        "tradable_stockdays": 2940,
+        "rand_tradable_stockdays": 1141936
+      },
+      "eqw_yearly": {
+        "2021": 1.2479408581183131,
+        "2022": 0.9475005101092774,
+        "2023": 1.0290188219152685,
+        "2024": 1.0207596911248458,
+        "2025": 1.3046858827859764,
+        "2026": 0.8373922847559213
+      },
+      "best10_attr": [
+        {
+          "week": "2024-43",
+          "week_start": "2024-10-21",
+          "week_end": "2024-10-25",
+          "ndays": 5,
+          "medcurve_ret": 0.13148337453326842,
+          "eqw_ret": 0.05448053893128035,
+          "diff_medcurve_minus_eqw": 0.07700283560198806,
+          "seed_ret_mean": 0.12461514527883143,
+          "seed_ret_med": 0.1171476521681516,
+          "diff_seedmean_minus_eqw": 0.07013460634755107,
+          "seed_neg_share": 0.0,
+          "seed_pos_share": 1.0,
+          "nhold_per_seed": {
+            "med": 4.0,
+            "min": 4.0,
+            "max": 5.0,
+            "p10": 4.0,
+            "p90": 5.0,
+            "mean": 4.466666666666667
+          },
+          "nhold_pooled_distinct": 7,
+          "occ_slots_per_seed": {
+            "med": 3.6,
+            "min": 3.6,
+            "max": 4.2,
+            "p10": 3.6,
+            "p90": 4.2,
+            "mean": 3.8799999999999994
+          },
+          "gross_loss_seedmean": 0.00201855495075608,
+          "gross_gain_seedmean": 0.12663370022958748,
+          "pooled_gross_loss": 0.00201855495075608,
+          "pooled_gross_gain": 0.12663370022958748,
+          "pooled_top1_share": 0.6969581479503291,
+          "pooled_top3_share": 0.9467780077215503,
+          "perseed_top1_share": {
+            "med": 0.773846907680912,
+            "min": 0.5195545971113688,
+            "max": 0.9674404502849456,
+            "p10": 0.5247605304851461,
+            "p90": 0.9381223937031129,
+            "mean": 0.7522155420525453
+          },
+          "perseed_top3_share": {
+            "med": 0.9900407908017251,
+            "min": 0.9430117117212119,
+            "max": 1.0,
+            "p10": 0.9648629973579437,
+            "p90": 1.0,
+            "mean": 0.9870221745085317
+          },
+          "n_seeds_with_gross_gain": 30,
+          "top_pos_pooled": [
+            {
+              "code": "sz000553",
+              "mean_contrib": 0.08825838918011045,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.6969581479503291
+            },
+            {
+              "code": "sh603021",
+              "mean_contrib": 0.027194999946677074,
+              "holder_seeds": 12,
+              "share_gross_gain": 0.2147532599724435
+            },
+            {
+              "code": "sh603515",
+              "mean_contrib": 0.0044406132869893354,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.03506659979877776
+            },
+            {
+              "code": "sh603777",
+              "mean_contrib": 0.0039894280629626765,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.03150368389875543
+            },
+            {
+              "code": "sh603365",
+              "mean_contrib": 0.0027502697528479494,
+              "holder_seeds": 5,
+              "share_gross_gain": 0.02171830837969433
+            }
+          ],
+          "rank": 1
+        },
+        {
+          "week": "2024-39",
+          "week_start": "2024-09-23",
+          "week_end": "2024-09-27",
+          "ndays": 5,
+          "medcurve_ret": 0.09390291788280014,
+          "eqw_ret": 0.13227872702667876,
+          "diff_medcurve_minus_eqw": -0.038375809143878614,
+          "seed_ret_mean": 0.09326448028998895,
+          "seed_ret_med": 0.09197582441074847,
+          "diff_seedmean_minus_eqw": -0.03901424673668981,
+          "seed_neg_share": 0.0,
+          "seed_pos_share": 1.0,
+          "nhold_per_seed": {
+            "med": 8.0,
+            "min": 8.0,
+            "max": 8.0,
+            "p10": 8.0,
+            "p90": 8.0,
+            "mean": 8.0
+          },
+          "nhold_pooled_distinct": 8,
+          "occ_slots_per_seed": {
+            "med": 5.6,
+            "min": 5.6,
+            "max": 5.6,
+            "p10": 5.6,
+            "p90": 5.6,
+            "mean": 5.599999999999998
+          },
+          "gross_loss_seedmean": 0.0,
+          "gross_gain_seedmean": 0.09326448028998903,
+          "pooled_gross_loss": 0.0,
+          "pooled_gross_gain": 0.09326448028998903,
+          "pooled_top1_share": 0.22308770119521396,
+          "pooled_top3_share": 0.546956719785968,
+          "perseed_top1_share": {
+            "med": 0.2385344499823369,
+            "min": 0.18255594801742883,
+            "max": 0.39669392062541964,
+            "p10": 0.19851648450488782,
+            "p90": 0.311337350412556,
+            "mean": 0.24865737532766763
+          },
+          "perseed_top3_share": {
+            "med": 0.5859588128297663,
+            "min": 0.4969888414931408,
+            "max": 0.6532259360500094,
+            "p10": 0.5205815032166503,
+            "p90": 0.6270392004724731,
+            "mean": 0.5829138211053922
+          },
+          "n_seeds_with_gross_gain": 30,
+          "top_pos_pooled": [
+            {
+              "code": "sh603519",
+              "mean_contrib": 0.020806158511059995,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.22308770119521396
+            },
+            {
+              "code": "sz002853",
+              "mean_contrib": 0.016277516207155576,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.17453071262010558
+            },
+            {
+              "code": "sh605077",
+              "mean_contrib": 0.013927959493739896,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.14933830597064848
+            },
+            {
+              "code": "sz003037",
+              "mean_contrib": 0.012671902163045635,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.13587061358884592
+            },
+            {
+              "code": "sh603839",
+              "mean_contrib": 0.011008195153231811,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.11803202161212736
+            }
+          ],
+          "rank": 2
+        },
+        {
+          "week": "2025-32",
+          "week_start": "2025-08-04",
+          "week_end": "2025-08-08",
+          "ndays": 5,
+          "medcurve_ret": 0.0864722829558291,
+          "eqw_ret": 0.025937661458915073,
+          "diff_medcurve_minus_eqw": 0.06053462149691402,
+          "seed_ret_mean": 0.08391722218637906,
+          "seed_ret_med": 0.07676259501322391,
+          "diff_seedmean_minus_eqw": 0.05797956072746399,
+          "seed_neg_share": 0.0,
+          "seed_pos_share": 1.0,
+          "nhold_per_seed": {
+            "med": 6.0,
+            "min": 5.0,
+            "max": 7.0,
+            "p10": 5.9,
+            "p90": 7.0,
+            "mean": 6.266666666666667
+          },
+          "nhold_pooled_distinct": 10,
+          "occ_slots_per_seed": {
+            "med": 3.6,
+            "min": 2.6,
+            "max": 4.6,
+            "p10": 2.78,
+            "p90": 4.6,
+            "mean": 3.7333333333333325
+          },
+          "gross_loss_seedmean": 0.0004905124656746465,
+          "gross_gain_seedmean": 0.08440773465205374,
+          "pooled_gross_loss": 0.0004905124656746467,
+          "pooled_gross_gain": 0.08440773465205373,
+          "pooled_top1_share": 0.823152308793544,
+          "pooled_top3_share": 0.9492227491161466,
+          "perseed_top1_share": {
+            "med": 0.8002748425171494,
+            "min": 0.5505392218211608,
+            "max": 0.949567456597881,
+            "p10": 0.7024882010058927,
+            "p90": 0.8903125119692273,
+            "mean": 0.7988210545838741
+          },
+          "perseed_top3_share": {
+            "med": 0.9649549748407196,
+            "min": 0.8264533464719311,
+            "max": 0.9984489787746899,
+            "p10": 0.9232180670841234,
+            "p90": 0.9934674449624747,
+            "mean": 0.9576844602003078
+          },
+          "n_seeds_with_gross_gain": 30,
+          "top_pos_pooled": [
+            {
+              "code": "sh605169",
+              "mean_contrib": 0.06948042165887085,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.823152308793544
+            },
+            {
+              "code": "sh600319",
+              "mean_contrib": 0.006815892320803811,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.08074961789817414
+            },
+            {
+              "code": "sh600051",
+              "mean_contrib": 0.003825427953414016,
+              "holder_seeds": 22,
+              "share_gross_gain": 0.0453208224244286
+            },
+            {
+              "code": "sh605369",
+              "mean_contrib": 0.001985880240906896,
+              "holder_seeds": 12,
+              "share_gross_gain": 0.02352723063938522
+            },
+            {
+              "code": "sh603949",
+              "mean_contrib": 0.0016562060894075568,
+              "holder_seeds": 24,
+              "share_gross_gain": 0.019621496729355235
+            }
+          ],
+          "rank": 3
+        },
+        {
+          "week": "2022-26",
+          "week_start": "2022-06-27",
+          "week_end": "2022-07-01",
+          "ndays": 5,
+          "medcurve_ret": 0.0864492300799613,
+          "eqw_ret": 0.010951567623668002,
+          "diff_medcurve_minus_eqw": 0.0754976624562933,
+          "seed_ret_mean": 0.08671017313560388,
+          "seed_ret_med": 0.08550473144264492,
+          "diff_seedmean_minus_eqw": 0.07575860551193588,
+          "seed_neg_share": 0.0,
+          "seed_pos_share": 1.0,
+          "nhold_per_seed": {
+            "med": 10.0,
+            "min": 10.0,
+            "max": 11.0,
+            "p10": 10.0,
+            "p90": 11.0,
+            "mean": 10.3
+          },
+          "nhold_pooled_distinct": 14,
+          "occ_slots_per_seed": {
+            "med": 7.8,
+            "min": 7.8,
+            "max": 8.0,
+            "p10": 7.8,
+            "p90": 8.0,
+            "mean": 7.873333333333335
+          },
+          "gross_loss_seedmean": 0.013099634504929642,
+          "gross_gain_seedmean": 0.09980980764053354,
+          "pooled_gross_loss": 0.01309963450492964,
+          "pooled_gross_gain": 0.09980980764053356,
+          "pooled_top1_share": 0.656994389276876,
+          "pooled_top3_share": 0.9288256950666834,
+          "perseed_top1_share": {
+            "med": 0.6416233573897208,
+            "min": 0.5421187576692567,
+            "max": 0.7646027300822351,
+            "p10": 0.5841157757024676,
+            "p90": 0.7468564117751937,
+            "mean": 0.6541798277920854
+          },
+          "perseed_top3_share": {
+            "med": 0.9344910408953528,
+            "min": 0.8641822331289876,
+            "max": 0.9985948407703424,
+            "p10": 0.8901767517183091,
+            "p90": 0.9979238717336363,
+            "mean": 0.9417484881418432
+          },
+          "n_seeds_with_gross_gain": 30,
+          "top_pos_pooled": [
+            {
+              "code": "sz002689",
+              "mean_contrib": 0.06557448361463482,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.656994389276876
+            },
+            {
+              "code": "sh603109",
+              "mean_contrib": 0.02114786533956044,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.21188163607853827
+            },
+            {
+              "code": "sh600829",
+              "mean_contrib": 0.005983565001995302,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.05994966971126922
+            },
+            {
+              "code": "sz002817",
+              "mean_contrib": 0.004366852987562193,
+              "holder_seeds": 17,
+              "share_gross_gain": 0.04375174234669879
+            },
+            {
+              "code": "sz002331",
+              "mean_contrib": 0.0025165294981407092,
+              "holder_seeds": 12,
+              "share_gross_gain": 0.025213248653920124
+            }
+          ],
+          "rank": 4
+        },
+        {
+          "week": "2024-40",
+          "week_start": "2024-09-30",
+          "week_end": "2024-09-30",
+          "ndays": 1,
+          "medcurve_ret": 0.06993904244567961,
+          "eqw_ret": 0.0837708715090304,
+          "diff_medcurve_minus_eqw": -0.013831829063350787,
+          "seed_ret_mean": 0.06944068275583117,
+          "seed_ret_med": 0.06992584913613287,
+          "diff_seedmean_minus_eqw": -0.014330188753199233,
+          "seed_neg_share": 0.0,
+          "seed_pos_share": 1.0,
+          "nhold_per_seed": {
+            "med": 7.0,
+            "min": 7.0,
+            "max": 7.0,
+            "p10": 7.0,
+            "p90": 7.0,
+            "mean": 7.0
+          },
+          "nhold_pooled_distinct": 7,
+          "occ_slots_per_seed": {
+            "med": 7.0,
+            "min": 7.0,
+            "max": 7.0,
+            "p10": 7.0,
+            "p90": 7.0,
+            "mean": 7.0
+          },
+          "gross_loss_seedmean": 0.0,
+          "gross_gain_seedmean": 0.06944068275583117,
+          "pooled_gross_loss": 0.0,
+          "pooled_gross_gain": 0.06944068275583115,
+          "pooled_top1_share": 0.1575796349806201,
+          "pooled_top3_share": 0.4626683413791698,
+          "perseed_top1_share": {
+            "med": 0.22107958807442096,
+            "min": 0.1681304867569276,
+            "max": 0.2909021858310709,
+            "p10": 0.18102635232632147,
+            "p90": 0.26750840531499454,
+            "mean": 0.22242328516714535
+          },
+          "perseed_top3_share": {
+            "med": 0.5482042296396814,
+            "min": 0.4938533516361104,
+            "max": 0.6560886718362475,
+            "p10": 0.5022001797923152,
+            "p90": 0.606659153794896,
+            "mean": 0.5573686437618848
+          },
+          "n_seeds_with_gross_gain": 30,
+          "top_pos_pooled": [
+            {
+              "code": "sh603519",
+              "mean_contrib": 0.010942437441468915,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.1575796349806201
+            },
+            {
+              "code": "sz002853",
+              "mean_contrib": 0.010783358563900735,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.1552887750516137
+            },
+            {
+              "code": "sh603201",
+              "mean_contrib": 0.010402209509507869,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.149799931346936
+            },
+            {
+              "code": "sh603065",
+              "mean_contrib": 0.010372379706078249,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.14937035890833386
+            },
+            {
+              "code": "sh605077",
+              "mean_contrib": 0.010318228568224024,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.1485905402817712
+            }
+          ],
+          "rank": 5
+        },
+        {
+          "week": "2023-05",
+          "week_start": "2023-01-30",
+          "week_end": "2023-02-03",
+          "ndays": 5,
+          "medcurve_ret": 0.0674022190306276,
+          "eqw_ret": 0.03293832851282574,
+          "diff_medcurve_minus_eqw": 0.034463890517801854,
+          "seed_ret_mean": 0.0631130468262412,
+          "seed_ret_med": 0.0666321179217283,
+          "diff_seedmean_minus_eqw": 0.030174718313415463,
+          "seed_neg_share": 0.0,
+          "seed_pos_share": 1.0,
+          "nhold_per_seed": {
+            "med": 11.0,
+            "min": 11.0,
+            "max": 11.0,
+            "p10": 11.0,
+            "p90": 11.0,
+            "mean": 11.0
+          },
+          "nhold_pooled_distinct": 12,
+          "occ_slots_per_seed": {
+            "med": 6.0,
+            "min": 6.0,
+            "max": 6.0,
+            "p10": 6.0,
+            "p90": 6.0,
+            "mean": 6.0
+          },
+          "gross_loss_seedmean": 0.0032532438130298776,
+          "gross_gain_seedmean": 0.06636629063927112,
+          "pooled_gross_loss": 0.0032532438130298776,
+          "pooled_gross_gain": 0.0663662906392711,
+          "pooled_top1_share": 0.3523754152898724,
+          "pooled_top3_share": 0.6120977231918245,
+          "perseed_top1_share": {
+            "med": 0.38075515138857685,
+            "min": 0.21101575983946855,
+            "max": 0.5086017403498678,
+            "p10": 0.27080755357124586,
+            "p90": 0.4788911975386104,
+            "mean": 0.3742325533108975
+          },
+          "perseed_top3_share": {
+            "med": 0.6660484643852367,
+            "min": 0.5580262403979539,
+            "max": 0.7443372795129056,
+            "p10": 0.6118405439862179,
+            "p90": 0.7285759875426927,
+            "mean": 0.6677831775008433
+          },
+          "n_seeds_with_gross_gain": 30,
+          "top_pos_pooled": [
+            {
+              "code": "sz002835",
+              "mean_contrib": 0.023385849225261525,
+              "holder_seeds": 25,
+              "share_gross_gain": 0.3523754152898724
+            },
+            {
+              "code": "sh603809",
+              "mean_contrib": 0.008949304796108337,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.13484714468602138
+            },
+            {
+              "code": "sh603109",
+              "mean_contrib": 0.008287501375614877,
+              "holder_seeds": 22,
+              "share_gross_gain": 0.12487516321593076
+            },
+            {
+              "code": "sz002931",
+              "mean_contrib": 0.008237539788593361,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.12412234749366781
+            },
+            {
+              "code": "sh603315",
+              "mean_contrib": 0.0059192012678822665,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.08918987653017452
+            }
+          ],
+          "rank": 6
+        },
+        {
+          "week": "2025-34",
+          "week_start": "2025-08-18",
+          "week_end": "2025-08-22",
+          "ndays": 5,
+          "medcurve_ret": 0.06632177692726948,
+          "eqw_ret": 0.028493236649422382,
+          "diff_medcurve_minus_eqw": 0.0378285402778471,
+          "seed_ret_mean": 0.06410979384874485,
+          "seed_ret_med": 0.06447420003546833,
+          "diff_seedmean_minus_eqw": 0.03561655719932247,
+          "seed_neg_share": 0.0,
+          "seed_pos_share": 1.0,
+          "nhold_per_seed": {
+            "med": 9.0,
+            "min": 9.0,
+            "max": 9.0,
+            "p10": 9.0,
+            "p90": 9.0,
+            "mean": 9.0
+          },
+          "nhold_pooled_distinct": 9,
+          "occ_slots_per_seed": {
+            "med": 8.0,
+            "min": 8.0,
+            "max": 8.0,
+            "p10": 8.0,
+            "p90": 8.0,
+            "mean": 8.0
+          },
+          "gross_loss_seedmean": 0.004268342702357551,
+          "gross_gain_seedmean": 0.06837813655110243,
+          "pooled_gross_loss": 0.004268342702357551,
+          "pooled_gross_gain": 0.06837813655110243,
+          "pooled_top1_share": 0.666345153756636,
+          "pooled_top3_share": 0.8517162589380016,
+          "perseed_top1_share": {
+            "med": 0.6826181324864586,
+            "min": 0.5115701617028318,
+            "max": 0.7728526787340773,
+            "p10": 0.5421387419356228,
+            "p90": 0.7499067389315962,
+            "mean": 0.657348840205492
+          },
+          "perseed_top3_share": {
+            "med": 0.8599182055814054,
+            "min": 0.7803946226120785,
+            "max": 0.9295852883414657,
+            "p10": 0.7980491553271428,
+            "p90": 0.898325005614578,
+            "mean": 0.8561526866838348
+          },
+          "n_seeds_with_gross_gain": 30,
+          "top_pos_pooled": [
+            {
+              "code": "sz002871",
+              "mean_contrib": 0.045563439913736604,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.666345153756636
+            },
+            {
+              "code": "sh605005",
+              "mean_contrib": 0.007214217791344083,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.10550474399009886
+            },
+            {
+              "code": "sh605055",
+              "mean_contrib": 0.005461112951376106,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.07986636119126675
+            },
+            {
+              "code": "sh603787",
+              "mean_contrib": 0.004565823203823534,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.06677314466461459
+            },
+            {
+              "code": "sz002813",
+              "mean_contrib": 0.0024835115257839315,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.03632025748358728
+            }
+          ],
+          "rank": 7
+        },
+        {
+          "week": "2025-11",
+          "week_start": "2025-03-10",
+          "week_end": "2025-03-14",
+          "ndays": 5,
+          "medcurve_ret": 0.06386953693528263,
+          "eqw_ret": 0.02442874953282126,
+          "diff_medcurve_minus_eqw": 0.039440787402461375,
+          "seed_ret_mean": 0.07125812100131247,
+          "seed_ret_med": 0.0528374873350943,
+          "diff_seedmean_minus_eqw": 0.04682937146849121,
+          "seed_neg_share": 0.0,
+          "seed_pos_share": 1.0,
+          "nhold_per_seed": {
+            "med": 9.0,
+            "min": 8.0,
+            "max": 10.0,
+            "p10": 8.0,
+            "p90": 10.0,
+            "mean": 9.033333333333333
+          },
+          "nhold_pooled_distinct": 22,
+          "occ_slots_per_seed": {
+            "med": 8.0,
+            "min": 7.8,
+            "max": 8.0,
+            "p10": 8.0,
+            "p90": 8.0,
+            "mean": 7.986666666666667
+          },
+          "gross_loss_seedmean": 0.00772306148002056,
+          "gross_gain_seedmean": 0.078981182481333,
+          "pooled_gross_loss": 0.0077230614800205604,
+          "pooled_gross_gain": 0.07898118248133301,
+          "pooled_top1_share": 0.34396492223989344,
+          "pooled_top3_share": 0.5897372632463251,
+          "perseed_top1_share": {
+            "med": 0.40129142289840786,
+            "min": 0.20203756753324306,
+            "max": 0.8483079365043833,
+            "p10": 0.253345922852608,
+            "p90": 0.6963129616009744,
+            "mean": 0.43723531929121084
+          },
+          "perseed_top3_share": {
+            "med": 0.7363966758897247,
+            "min": 0.5094998572817993,
+            "max": 0.9241258835739253,
+            "p10": 0.6136586300116442,
+            "p90": 0.8823688015795752,
+            "mean": 0.7361666957492758
+          },
+          "n_seeds_with_gross_gain": 30,
+          "top_pos_pooled": [
+            {
+              "code": "sz002105",
+              "mean_contrib": 0.027166756290606546,
+              "holder_seeds": 7,
+              "share_gross_gain": 0.34396492223989344
+            },
+            {
+              "code": "sh603057",
+              "mean_contrib": 0.011856360247340752,
+              "holder_seeds": 23,
+              "share_gross_gain": 0.15011626662012778
+            },
+            {
+              "code": "sh605081",
+              "mean_contrib": 0.0075550298665526296,
+              "holder_seeds": 25,
+              "share_gross_gain": 0.09565607438630386
+            },
+            {
+              "code": "sz000929",
+              "mean_contrib": 0.0062994194137932415,
+              "holder_seeds": 16,
+              "share_gross_gain": 0.07975848443750627
+            },
+            {
+              "code": "sh603177",
+              "mean_contrib": 0.004555449697085788,
+              "holder_seeds": 27,
+              "share_gross_gain": 0.05767765882920854
+            }
+          ],
+          "rank": 8
+        },
+        {
+          "week": "2022-20",
+          "week_start": "2022-05-16",
+          "week_end": "2022-05-20",
+          "ndays": 5,
+          "medcurve_ret": 0.05775796433867186,
+          "eqw_ret": 0.03207377616591556,
+          "diff_medcurve_minus_eqw": 0.025684188172756306,
+          "seed_ret_mean": 0.057736594746989035,
+          "seed_ret_med": 0.05805826565090677,
+          "diff_seedmean_minus_eqw": 0.025662818581073478,
+          "seed_neg_share": 0.0,
+          "seed_pos_share": 1.0,
+          "nhold_per_seed": {
+            "med": 7.0,
+            "min": 7.0,
+            "max": 7.0,
+            "p10": 7.0,
+            "p90": 7.0,
+            "mean": 7.0
+          },
+          "nhold_pooled_distinct": 7,
+          "occ_slots_per_seed": {
+            "med": 5.8,
+            "min": 5.8,
+            "max": 5.8,
+            "p10": 5.8,
+            "p90": 5.8,
+            "mean": 5.800000000000002
+          },
+          "gross_loss_seedmean": 0.0,
+          "gross_gain_seedmean": 0.05773659474698911,
+          "pooled_gross_loss": 0.0,
+          "pooled_gross_gain": 0.05773659474698912,
+          "pooled_top1_share": 0.41501879689181526,
+          "pooled_top3_share": 0.8182200907956461,
+          "perseed_top1_share": {
+            "med": 0.42101263824500856,
+            "min": 0.355840965398226,
+            "max": 0.48279045996564085,
+            "p10": 0.3748463605849316,
+            "p90": 0.4382518193786652,
+            "mean": 0.41415511661342014
+          },
+          "perseed_top3_share": {
+            "med": 0.820794715947917,
+            "min": 0.7852688570471686,
+            "max": 0.8470043073829129,
+            "p10": 0.7973234692323822,
+            "p90": 0.8356919688230199,
+            "mean": 0.8176521462757197
+          },
+          "n_seeds_with_gross_gain": 30,
+          "top_pos_pooled": [
+            {
+              "code": "sh603895",
+              "mean_contrib": 0.023961772088525724,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.41501879689181526
+            },
+            {
+              "code": "sz002703",
+              "mean_contrib": 0.012832630027046672,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.2222616363725863
+            },
+            {
+              "code": "sh603663",
+              "mean_contrib": 0.010446839680540465,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.18093965753124458
+            },
+            {
+              "code": "sh603917",
+              "mean_contrib": 0.003844477212924231,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.06658649041862164
+            },
+            {
+              "code": "sz002767",
+              "mean_contrib": 0.003551755202757363,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.06151653415518729
+            }
+          ],
+          "rank": 9
+        },
+        {
+          "week": "2025-19",
+          "week_start": "2025-05-06",
+          "week_end": "2025-05-09",
+          "ndays": 4,
+          "medcurve_ret": 0.057508199646544966,
+          "eqw_ret": 0.031317546831526766,
+          "diff_medcurve_minus_eqw": 0.0261906528150182,
+          "seed_ret_mean": 0.06291111571336071,
+          "seed_ret_med": 0.05940287946433365,
+          "diff_seedmean_minus_eqw": 0.03159356888183394,
+          "seed_neg_share": 0.0,
+          "seed_pos_share": 1.0,
+          "nhold_per_seed": {
+            "med": 8.0,
+            "min": 8.0,
+            "max": 8.0,
+            "p10": 8.0,
+            "p90": 8.0,
+            "mean": 8.0
+          },
+          "nhold_pooled_distinct": 8,
+          "occ_slots_per_seed": {
+            "med": 6.5,
+            "min": 6.5,
+            "max": 6.5,
+            "p10": 6.5,
+            "p90": 6.5,
+            "mean": 6.5
+          },
+          "gross_loss_seedmean": 0.00043591635738694475,
+          "gross_gain_seedmean": 0.06334703207074761,
+          "pooled_gross_loss": 0.00043591635738694475,
+          "pooled_gross_gain": 0.06334703207074761,
+          "pooled_top1_share": 0.43092006501290026,
+          "pooled_top3_share": 0.8416818589724575,
+          "perseed_top1_share": {
+            "med": 0.4303086023220357,
+            "min": 0.30502878779017406,
+            "max": 0.7336574088875638,
+            "p10": 0.3368603887632954,
+            "p90": 0.5175132557236211,
+            "mean": 0.43817245089129503
+          },
+          "perseed_top3_share": {
+            "med": 0.8438349706580477,
+            "min": 0.7278272948948203,
+            "max": 0.9124834653509892,
+            "p10": 0.7886932580663986,
+            "p90": 0.8863657447141668,
+            "mean": 0.8431698901458871
+          },
+          "n_seeds_with_gross_gain": 30,
+          "top_pos_pooled": [
+            {
+              "code": "sh600193",
+              "mean_contrib": 0.027297507178300838,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.43092006501290026
+            },
+            {
+              "code": "sh603669",
+              "mean_contrib": 0.016096157701201874,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.2540948987669267
+            },
+            {
+              "code": "sz002357",
+              "mean_contrib": 0.009924382834192025,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.15666689519263058
+            },
+            {
+              "code": "sz002633",
+              "mean_contrib": 0.005572120375142549,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.08796182225111131
+            },
+            {
+              "code": "sh603289",
+              "mean_contrib": 0.002418436981339436,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.03817758941947687
+            }
+          ],
+          "rank": 10
+        }
+      ],
+      "attr_summary": {
+        "n_best_weeks": 10,
+        "pooled_top1_share": {
+          "med": 0.42296943095235773,
+          "min": 0.1575796349806201,
+          "max": 0.823152308793544,
+          "mean": 0.4766396535387701
+        },
+        "pooled_top3_share": {
+          "med": 0.8299509748840518,
+          "min": 0.4626683413791698,
+          "max": 0.9492227491161466,
+          "mean": 0.7547904708213773
+        },
+        "perseed_top1_share_med_of_weekmed": {
+          "med": 0.42566062028352214,
+          "min": 0.22107958807442096,
+          "max": 0.8002748425171494,
+          "mean": 0.49913450929850284
+        },
+        "perseed_top3_share_med_of_weekmed": {
+          "med": 0.8323148433029823,
+          "min": 0.5482042296396814,
+          "max": 0.9900407908017251,
+          "mean": 0.7950642881469576
+        },
+        "nhold_perseed_med": {
+          "med": 8.0,
+          "min": 4.0,
+          "max": 11.0,
+          "mean": 7.9
+        },
+        "nhold_pooled_distinct": {
+          "med": 8.5,
+          "min": 7.0,
+          "max": 22.0,
+          "mean": 10.4
+        },
+        "diff_medcurve_minus_eqw": {
+          "med": 0.03614621539782448,
+          "min": -0.038375809143878614,
+          "max": 0.07700283560198806,
+          "mean": 0.03244355405338508
+        },
+        "n_weeks_diff_neg": 2,
+        "n_weeks_diff_pos": 8,
+        "gross_loss_seedmean": {
+          "med": 0.0012545337082153633,
+          "min": 0.0,
+          "max": 0.013099634504929642,
+          "mean": 0.0031289266274155307
+        },
+        "gross_gain_seedmean": {
+          "med": 0.07421093261858208,
+          "min": 0.05773659474698911,
+          "max": 0.12663370022958748,
+          "mean": 0.08083656420574382
+        },
+        "baseline_all303_pooled_top1_share": {
+          "med": 0.5826421383965869,
+          "min": 0.1157985636976231,
+          "max": 1.0,
+          "mean": 0.6256028470882211
+        },
+        "baseline_all303_pooled_top3_share": {
+          "med": 0.9721754258175151,
+          "min": 0.2840428907063138,
+          "max": 1.0,
+          "mean": 0.8956867448583539
+        },
+        "baseline_all303_nhold_perseed_med": {
+          "med": 8.0,
+          "min": 1.0,
+          "max": 15.0,
+          "mean": 7.119402985074627
+        },
+        "baseline_nweeks": 201
+      },
+      "boot_p10": 1.4346422119462805,
+      "five_lines": {
+        "med": true,
+        "seg": true,
+        "p10": true,
+        "rand": true,
+        "boot": true
+      },
+      "five_pass": 5,
+      "formal_pass": 0,
+      "full": {
+        "seeds": "0-29",
+        "by_cost": [
+          {
+            "cost": 0.0025,
+            "med": 2.1296737159887167,
+            "p10": 1.8825163065921366,
+            "p90": 2.5654984682224535,
+            "mdd_seed_med": -0.22009744223668476,
+            "segs": [
+              1.3031512059165848,
+              1.5834339109877198
+            ],
+            "yearly": [
+              1.0360418515285552,
+              1.17366832059768,
+              1.0804896579433134,
+              1.064106191674744,
+              1.4970757391584726,
+              1.0109389573462655
+            ],
+            "rand_med": 1.0964674130379253,
+            "rand_p10": 0.8147311801217563,
+            "rand_p90": 1.572788951048604,
+            "rand_inc": 1.0332063029507914,
+            "diff_vs_eqw": 0.7727507118609918,
+            "ratio_vs_eqw": 1.5694875166168631
+          },
+          {
+            "cost": 0.005,
+            "med": 1.8033109638568061,
+            "p10": 1.601229343425038,
+            "p90": 2.1615129513650455,
+            "mdd_seed_med": -0.23696714662248003,
+            "segs": [
+              1.2100983685156836,
+              1.446199798898725
+            ],
+            "yearly": [
+              1.0185137015246404,
+              1.1378518087993332,
+              1.0519853710974694,
+              1.0382118911877831,
+              1.4356506309477117,
+              0.9874545406605659
+            ],
+            "rand_med": 0.8757427856556484,
+            "rand_p10": 0.6496444572154388,
+            "rand_p90": 1.2566753826194366,
+            "rand_inc": 0.9275681782011577,
+            "diff_vs_eqw": 0.4463879597290812,
+            "ratio_vs_eqw": 1.3289707362696193
+          },
+          {
+            "cost": 0.01,
+            "med": 1.297051089626693,
+            "p10": 1.1570013228419753,
+            "p90": 1.5587090874159752,
+            "mdd_seed_med": -0.28126391723176025,
+            "segs": [
+              1.0410790958200011,
+              1.2166498363026998
+            ],
+            "yearly": [
+              0.9842637383168713,
+              1.0694274978436444,
+              0.9973437924972155,
+              0.9890363044796429,
+              1.3212801635730833,
+              0.9424574712502183
+            ],
+            "rand_med": 0.5577019402796254,
+            "rand_p10": 0.41245297008228504,
+            "rand_p90": 0.8009267579943238,
+            "rand_inc": 0.7393491493470675,
+            "diff_vs_eqw": -0.05987191450103202,
+            "ratio_vs_eqw": 0.9558767046332746
+          }
+        ],
+        "med": 1.8033109638568061,
+        "p10": 1.601229343425038,
+        "p90": 2.1615129513650455,
+        "mdd_seed_med": -0.23696714662248003,
+        "mdd_worst": -0.2928968448567888,
+        "trades_med": 513.0,
+        "trades_min": 511,
+        "trades_max": 515,
+        "entries_med": 513.0,
+        "rand_med": 0.8757427856556484,
+        "rand_p10": 0.6496444572154388,
+        "rand_p90": 1.2566753826194366,
+        "rand_trades_med": 720.0,
+        "weekly_nweeks": 303,
+        "wk_t_vs0_seed_med": 1.5617505491153238,
+        "wk_t_vsEQW_seed_med": 0.5536086984810848,
+        "wk_t_vsEQW_seed_p10": 0.2753929378650252,
+        "wk_t_vsEQW_seed_p90": 0.9345354768250447,
+        "wk_t_vsRAND_seed_med": 1.538779751220631,
+        "expect2492": 1.8033
+      },
+      "eqw_full": {
+        "terminal": 1.356923004127725,
+        "mdd": -0.3073145071078266,
+        "expect2492": 1.3569
+      }
+    },
+    "even": {
+      "parity": 0,
+      "main_n": 1685,
+      "funnel": {
+        "elig_stockdays": 1913930,
+        "cand_stockdays": 3954,
+        "cand_per_signalday": 2.765034965034965,
+        "gate_open_days": 817,
+        "signal_days": 1430,
+        "tradable_stockdays": 2822,
+        "rand_tradable_stockdays": 1092524
+      },
+      "eqw_yearly": {
+        "2021": 1.2596654015293338,
+        "2022": 0.9410798426628445,
+        "2023": 1.026383895683322,
+        "2024": 1.0123065781586944,
+        "2025": 1.3070000503993855,
+        "2026": 0.8504636295412146
+      },
+      "best10_attr": [
+        {
+          "week": "2024-40",
+          "week_start": "2024-09-30",
+          "week_end": "2024-09-30",
+          "ndays": 1,
+          "medcurve_ret": 0.08548674416141044,
+          "eqw_ret": 0.08419297291314898,
+          "diff_medcurve_minus_eqw": 0.001293771248261466,
+          "seed_ret_mean": 0.08527779016218621,
+          "seed_ret_med": 0.08533189179287837,
+          "diff_seedmean_minus_eqw": 0.001084817249037237,
+          "seed_neg_share": 0.0,
+          "seed_pos_share": 1.0,
+          "nhold_per_seed": {
+            "med": 8.0,
+            "min": 8.0,
+            "max": 8.0,
+            "p10": 8.0,
+            "p90": 8.0,
+            "mean": 8.0
+          },
+          "nhold_pooled_distinct": 10,
+          "occ_slots_per_seed": {
+            "med": 8.0,
+            "min": 8.0,
+            "max": 8.0,
+            "p10": 8.0,
+            "p90": 8.0,
+            "mean": 8.0
+          },
+          "gross_loss_seedmean": 0.0,
+          "gross_gain_seedmean": 0.08527779016218617,
+          "pooled_gross_loss": 0.0,
+          "pooled_gross_gain": 0.08527779016218617,
+          "pooled_top1_share": 0.16840610592204866,
+          "pooled_top3_share": 0.4426979495227981,
+          "perseed_top1_share": {
+            "med": 0.20679816506955126,
+            "min": 0.1536887973832583,
+            "max": 0.29980941550347673,
+            "p10": 0.1698493107885532,
+            "p90": 0.26631960441806063,
+            "mean": 0.2088191742300869
+          },
+          "perseed_top3_share": {
+            "med": 0.5162959624063373,
+            "min": 0.44484423550830693,
+            "max": 0.5792200474957012,
+            "p10": 0.4540629166497108,
+            "p90": 0.5557037231060643,
+            "mean": 0.512010866630255
+          },
+          "n_seeds_with_gross_gain": 30,
+          "top_pos_pooled": [
+            {
+              "code": "sz001258",
+              "mean_contrib": 0.014361300562851363,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.16840610592204866
+            },
+            {
+              "code": "sz002678",
+              "mean_contrib": 0.012108873258304828,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.14199328143090342
+            },
+            {
+              "code": "sh600538",
+              "mean_contrib": 0.011282129023479071,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.13229856216984603
+            },
+            {
+              "code": "sz002350",
+              "mean_contrib": 0.008649230256445954,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.1014241837176638
+            },
+            {
+              "code": "sz002890",
+              "mean_contrib": 0.008313865793607845,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.09749157169523343
+            }
+          ],
+          "rank": 1
+        },
+        {
+          "week": "2022-44",
+          "week_start": "2022-10-31",
+          "week_end": "2022-11-04",
+          "ndays": 5,
+          "medcurve_ret": 0.07925198852511772,
+          "eqw_ret": 0.06707808043116015,
+          "diff_medcurve_minus_eqw": 0.012173908093957575,
+          "seed_ret_mean": 0.07300263736095873,
+          "seed_ret_med": 0.07287900253590873,
+          "diff_seedmean_minus_eqw": 0.005924556929798583,
+          "seed_neg_share": 0.0,
+          "seed_pos_share": 1.0,
+          "nhold_per_seed": {
+            "med": 14.0,
+            "min": 14.0,
+            "max": 14.0,
+            "p10": 14.0,
+            "p90": 14.0,
+            "mean": 14.0
+          },
+          "nhold_pooled_distinct": 14,
+          "occ_slots_per_seed": {
+            "med": 7.6,
+            "min": 7.6,
+            "max": 7.6,
+            "p10": 7.6,
+            "p90": 7.6,
+            "mean": 7.599999999999998
+          },
+          "gross_loss_seedmean": 0.0007202716597747076,
+          "gross_gain_seedmean": 0.07372290902073346,
+          "pooled_gross_loss": 0.0007202716597747077,
+          "pooled_gross_gain": 0.07372290902073346,
+          "pooled_top1_share": 0.18819661895159726,
+          "pooled_top3_share": 0.41664862853321466,
+          "perseed_top1_share": {
+            "med": 0.17143119636633597,
+            "min": 0.13004272263536085,
+            "max": 0.3009784929685058,
+            "p10": 0.14552491265122808,
+            "p90": 0.2633697115873036,
+            "mean": 0.19522668037261043
+          },
+          "perseed_top3_share": {
+            "med": 0.43079735478975123,
+            "min": 0.3730862834151552,
+            "max": 0.5529598206737547,
+            "p10": 0.3990102936415355,
+            "p90": 0.5143825579209776,
+            "mean": 0.4474445681076684
+          },
+          "n_seeds_with_gross_gain": 30,
+          "top_pos_pooled": [
+            {
+              "code": "sz002990",
+              "mean_contrib": 0.013874402216978247,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.18819661895159726
+            },
+            {
+              "code": "sh600560",
+              "mean_contrib": 0.00953120587246703,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.1292841804409335
+            },
+            {
+              "code": "sh603528",
+              "mean_contrib": 0.007310940845522277,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.09916782914068387
+            },
+            {
+              "code": "sz002722",
+              "mean_contrib": 0.0066769692107351685,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.09056844472669101
+            },
+            {
+              "code": "sh605288",
+              "mean_contrib": 0.006315625683718894,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.08566707103137668
+            }
+          ],
+          "rank": 2
+        },
+        {
+          "week": "2024-39",
+          "week_start": "2024-09-23",
+          "week_end": "2024-09-27",
+          "ndays": 5,
+          "medcurve_ret": 0.07594740784450038,
+          "eqw_ret": 0.12867371037530972,
+          "diff_medcurve_minus_eqw": -0.052726302530809344,
+          "seed_ret_mean": 0.07683806652048636,
+          "seed_ret_med": 0.07786080429634579,
+          "diff_seedmean_minus_eqw": -0.051835643854823366,
+          "seed_neg_share": 0.0,
+          "seed_pos_share": 1.0,
+          "nhold_per_seed": {
+            "med": 9.0,
+            "min": 9.0,
+            "max": 9.0,
+            "p10": 9.0,
+            "p90": 9.0,
+            "mean": 9.0
+          },
+          "nhold_pooled_distinct": 11,
+          "occ_slots_per_seed": {
+            "med": 7.4,
+            "min": 7.4,
+            "max": 7.4,
+            "p10": 7.4,
+            "p90": 7.4,
+            "mean": 7.400000000000002
+          },
+          "gross_loss_seedmean": 0.010716365476292282,
+          "gross_gain_seedmean": 0.08755443199677862,
+          "pooled_gross_loss": 0.010716365476292282,
+          "pooled_gross_gain": 0.0875544319967786,
+          "pooled_top1_share": 0.19153405431558793,
+          "pooled_top3_share": 0.4938971229366299,
+          "perseed_top1_share": {
+            "med": 0.234797273531767,
+            "min": 0.1476989633001067,
+            "max": 0.31587160453219226,
+            "p10": 0.18136200793263396,
+            "p90": 0.27310824276627726,
+            "mean": 0.23083418426491312
+          },
+          "perseed_top3_share": {
+            "med": 0.5595800908152011,
+            "min": 0.42436613075365553,
+            "max": 0.6385547317262772,
+            "p10": 0.5082474064587503,
+            "p90": 0.598853671589214,
+            "mean": 0.5521219429382974
+          },
+          "n_seeds_with_gross_gain": 30,
+          "top_pos_pooled": [
+            {
+              "code": "sz002678",
+              "mean_contrib": 0.016769655333641442,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.19153405431558793
+            },
+            {
+              "code": "sz001258",
+              "mean_contrib": 0.016100909086118942,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.18389599154399566
+            },
+            {
+              "code": "sh603898",
+              "mean_contrib": 0.01037231764379938,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.1184670770770463
+            },
+            {
+              "code": "sh600538",
+              "mean_contrib": 0.010005321203551921,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.11427543957934702
+            },
+            {
+              "code": "sz002890",
+              "mean_contrib": 0.009959079281652579,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.11374728902380411
+            }
+          ],
+          "rank": 3
+        },
+        {
+          "week": "2025-43",
+          "week_start": "2025-10-20",
+          "week_end": "2025-10-24",
+          "ndays": 5,
+          "medcurve_ret": 0.06943257125415236,
+          "eqw_ret": 0.032008103773814245,
+          "diff_medcurve_minus_eqw": 0.03742446748033812,
+          "seed_ret_mean": 0.07142929780919201,
+          "seed_ret_med": 0.06678958743305152,
+          "diff_seedmean_minus_eqw": 0.03942119403537776,
+          "seed_neg_share": 0.0,
+          "seed_pos_share": 1.0,
+          "nhold_per_seed": {
+            "med": 10.0,
+            "min": 10.0,
+            "max": 10.0,
+            "p10": 10.0,
+            "p90": 10.0,
+            "mean": 10.0
+          },
+          "nhold_pooled_distinct": 10,
+          "occ_slots_per_seed": {
+            "med": 6.4,
+            "min": 6.4,
+            "max": 6.4,
+            "p10": 6.4,
+            "p90": 6.4,
+            "mean": 6.400000000000002
+          },
+          "gross_loss_seedmean": 0.011271847480596738,
+          "gross_gain_seedmean": 0.08270114528978878,
+          "pooled_gross_loss": 0.011271847480596738,
+          "pooled_gross_gain": 0.08270114528978878,
+          "pooled_top1_share": 0.576506845963472,
+          "pooled_top3_share": 0.9577461059005179,
+          "perseed_top1_share": {
+            "med": 0.5514234691859503,
+            "min": 0.3816863280985709,
+            "max": 0.768456024294967,
+            "p10": 0.4548221702375877,
+            "p90": 0.7229670478544487,
+            "mean": 0.5725483909212381
+          },
+          "perseed_top3_share": {
+            "med": 0.9625057327307954,
+            "min": 0.8720591467623202,
+            "max": 0.9818890791142998,
+            "p10": 0.9329507614157807,
+            "p90": 0.9748162774356103,
+            "mean": 0.9567900344625387
+          },
+          "n_seeds_with_gross_gain": 30,
+          "top_pos_pooled": [
+            {
+              "code": "sh603192",
+              "mean_contrib": 0.04767777642858298,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.576506845963472
+            },
+            {
+              "code": "sh603232",
+              "mean_contrib": 0.021678569976921636,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.2621314360394755
+            },
+            {
+              "code": "sz002968",
+              "mean_contrib": 0.009850353449303552,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.11910782389757048
+            },
+            {
+              "code": "sz002830",
+              "mean_contrib": 0.0033549996186583732,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.040567752803208394
+            },
+            {
+              "code": "sz002398",
+              "mean_contrib": 0.00013944581632223662,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.0016861412962736102
+            }
+          ],
+          "rank": 4
+        },
+        {
+          "week": "2021-50",
+          "week_start": "2021-12-13",
+          "week_end": "2021-12-17",
+          "ndays": 5,
+          "medcurve_ret": 0.06485904274431253,
+          "eqw_ret": 0.012589424799234195,
+          "diff_medcurve_minus_eqw": 0.05226961794507834,
+          "seed_ret_mean": 0.06409575499155708,
+          "seed_ret_med": 0.06490602818525115,
+          "diff_seedmean_minus_eqw": 0.05150633019232288,
+          "seed_neg_share": 0.0,
+          "seed_pos_share": 1.0,
+          "nhold_per_seed": {
+            "med": 7.0,
+            "min": 7.0,
+            "max": 7.0,
+            "p10": 7.0,
+            "p90": 7.0,
+            "mean": 7.0
+          },
+          "nhold_pooled_distinct": 7,
+          "occ_slots_per_seed": {
+            "med": 6.0,
+            "min": 6.0,
+            "max": 6.0,
+            "p10": 6.0,
+            "p90": 6.0,
+            "mean": 6.0
+          },
+          "gross_loss_seedmean": 0.0017514766978622522,
+          "gross_gain_seedmean": 0.06584723168941932,
+          "pooled_gross_loss": 0.001751476697862252,
+          "pooled_gross_gain": 0.06584723168941933,
+          "pooled_top1_share": 0.5291984330494268,
+          "pooled_top3_share": 0.9368203674402239,
+          "perseed_top1_share": {
+            "med": 0.5279038153122116,
+            "min": 0.45136469210390323,
+            "max": 0.5936781133339776,
+            "p10": 0.4830276566715826,
+            "p90": 0.5773831951387564,
+            "mean": 0.5281029698912497
+          },
+          "perseed_top3_share": {
+            "med": 0.9361479496400055,
+            "min": 0.9273598901045881,
+            "max": 0.9477323413992602,
+            "p10": 0.9306740959620828,
+            "p90": 0.9435689117276282,
+            "mean": 0.9366133296803801
+          },
+          "n_seeds_with_gross_gain": 30,
+          "top_pos_pooled": [
+            {
+              "code": "sh600234",
+              "mean_contrib": 0.034846251830683274,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.5291984330494268
+            },
+            {
+              "code": "sh600780",
+              "mean_contrib": 0.021629743276345283,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.328483714825947
+            },
+            {
+              "code": "sz002492",
+              "mean_contrib": 0.005211032679174813,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.07913821956484995
+            },
+            {
+              "code": "sz002574",
+              "mean_contrib": 0.0032224525113292097,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.04893831416525609
+            },
+            {
+              "code": "sh600080",
+              "mean_contrib": 0.0009377513918867545,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.014241318394520102
+            }
+          ],
+          "rank": 5
+        },
+        {
+          "week": "2026-04",
+          "week_start": "2026-01-19",
+          "week_end": "2026-01-23",
+          "ndays": 5,
+          "medcurve_ret": 0.05999538599186893,
+          "eqw_ret": 0.04094469289835967,
+          "diff_medcurve_minus_eqw": 0.019050693093509263,
+          "seed_ret_mean": 0.05930787522009169,
+          "seed_ret_med": 0.058889836989065136,
+          "diff_seedmean_minus_eqw": 0.01836318232173202,
+          "seed_neg_share": 0.0,
+          "seed_pos_share": 1.0,
+          "nhold_per_seed": {
+            "med": 10.0,
+            "min": 10.0,
+            "max": 11.0,
+            "p10": 10.0,
+            "p90": 11.0,
+            "mean": 10.433333333333334
+          },
+          "nhold_pooled_distinct": 12,
+          "occ_slots_per_seed": {
+            "med": 7.0,
+            "min": 7.0,
+            "max": 7.4,
+            "p10": 7.0,
+            "p90": 7.4,
+            "mean": 7.173333333333333
+          },
+          "gross_loss_seedmean": 0.0010932725326939223,
+          "gross_gain_seedmean": 0.060401147752785635,
+          "pooled_gross_loss": 0.0010932725326939221,
+          "pooled_gross_gain": 0.06040114775278564,
+          "pooled_top1_share": 0.285413576450752,
+          "pooled_top3_share": 0.6901357739009664,
+          "perseed_top1_share": {
+            "med": 0.3142736660910517,
+            "min": 0.214413046812694,
+            "max": 0.5179320550960559,
+            "p10": 0.2561513881584388,
+            "p90": 0.4346738162997479,
+            "mean": 0.3407827401585329
+          },
+          "perseed_top3_share": {
+            "med": 0.6981610945355752,
+            "min": 0.5637795183173767,
+            "max": 0.8051520285921945,
+            "p10": 0.6347910917989346,
+            "p90": 0.7975030608027118,
+            "mean": 0.7033273414393343
+          },
+          "n_seeds_with_gross_gain": 30,
+          "top_pos_pooled": [
+            {
+              "code": "sh605198",
+              "mean_contrib": 0.01723930760185285,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.285413576450752
+            },
+            {
+              "code": "sz003038",
+              "mean_contrib": 0.01275500553777301,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.21117157557961738
+            },
+            {
+              "code": "sh603616",
+              "mean_contrib": 0.01169067970924947,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.19355062187059696
+            },
+            {
+              "code": "sz002480",
+              "mean_contrib": 0.006139026842066861,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.10163758588153211
+            },
+            {
+              "code": "sh605368",
+              "mean_contrib": 0.0032669335756984478,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.05408727643834847
+            }
+          ],
+          "rank": 6
+        },
+        {
+          "week": "2024-48",
+          "week_start": "2024-11-25",
+          "week_end": "2024-11-29",
+          "ndays": 5,
+          "medcurve_ret": 0.05682231994544518,
+          "eqw_ret": 0.03760093335807735,
+          "diff_medcurve_minus_eqw": 0.019221386587367828,
+          "seed_ret_mean": 0.05223239697396406,
+          "seed_ret_med": 0.04781802835250404,
+          "diff_seedmean_minus_eqw": 0.014631463615886714,
+          "seed_neg_share": 0.0,
+          "seed_pos_share": 1.0,
+          "nhold_per_seed": {
+            "med": 4.0,
+            "min": 4.0,
+            "max": 4.0,
+            "p10": 4.0,
+            "p90": 4.0,
+            "mean": 4.0
+          },
+          "nhold_pooled_distinct": 4,
+          "occ_slots_per_seed": {
+            "med": 2.2,
+            "min": 2.2,
+            "max": 2.2,
+            "p10": 2.2,
+            "p90": 2.2,
+            "mean": 2.2000000000000006
+          },
+          "gross_loss_seedmean": 0.012897882490032394,
+          "gross_gain_seedmean": 0.06513027946399644,
+          "pooled_gross_loss": 0.012897882490032394,
+          "pooled_gross_gain": 0.06513027946399644,
+          "pooled_top1_share": 1.0,
+          "pooled_top3_share": 1.0,
+          "perseed_top1_share": {
+            "med": 1.0,
+            "min": 1.0,
+            "max": 1.0,
+            "p10": 1.0,
+            "p90": 1.0,
+            "mean": 1.0
+          },
+          "perseed_top3_share": {
+            "med": 1.0,
+            "min": 1.0,
+            "max": 1.0,
+            "p10": 1.0,
+            "p90": 1.0,
+            "mean": 1.0
+          },
+          "n_seeds_with_gross_gain": 30,
+          "top_pos_pooled": [
+            {
+              "code": "sh603822",
+              "mean_contrib": 0.06513027946399644,
+              "holder_seeds": 30,
+              "share_gross_gain": 1.0
+            }
+          ],
+          "rank": 7
+        },
+        {
+          "week": "2025-19",
+          "week_start": "2025-05-06",
+          "week_end": "2025-05-09",
+          "ndays": 4,
+          "medcurve_ret": 0.05647026820529577,
+          "eqw_ret": 0.035362132575271765,
+          "diff_medcurve_minus_eqw": 0.021108135630024005,
+          "seed_ret_mean": 0.056590215657111725,
+          "seed_ret_med": 0.05470210057381053,
+          "diff_seedmean_minus_eqw": 0.02122808308183996,
+          "seed_neg_share": 0.0,
+          "seed_pos_share": 1.0,
+          "nhold_per_seed": {
+            "med": 8.0,
+            "min": 8.0,
+            "max": 8.0,
+            "p10": 8.0,
+            "p90": 8.0,
+            "mean": 8.0
+          },
+          "nhold_pooled_distinct": 9,
+          "occ_slots_per_seed": {
+            "med": 7.75,
+            "min": 7.75,
+            "max": 7.75,
+            "p10": 7.75,
+            "p90": 7.75,
+            "mean": 7.75
+          },
+          "gross_loss_seedmean": 0.0011240404712132162,
+          "gross_gain_seedmean": 0.05771425612832491,
+          "pooled_gross_loss": 0.0011240404712132162,
+          "pooled_gross_gain": 0.05771425612832491,
+          "pooled_top1_share": 0.3096226284579261,
+          "pooled_top3_share": 0.6855549237601751,
+          "perseed_top1_share": {
+            "med": 0.31563280857232245,
+            "min": 0.21697290248732307,
+            "max": 0.6441037382356228,
+            "p10": 0.2537445037567718,
+            "p90": 0.4695421330537446,
+            "mean": 0.3513707961337472
+          },
+          "perseed_top3_share": {
+            "med": 0.6984684217893782,
+            "min": 0.5452619920000428,
+            "max": 0.8523303296050007,
+            "p10": 0.620906330416784,
+            "p90": 0.8044419347912259,
+            "mean": 0.7007807647229096
+          },
+          "n_seeds_with_gross_gain": 30,
+          "top_pos_pooled": [
+            {
+              "code": "sz000668",
+              "mean_contrib": 0.01786963968194593,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.3096226284579261
+            },
+            {
+              "code": "sz000890",
+              "mean_contrib": 0.011194373894168082,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.19396202333922355
+            },
+            {
+              "code": "sh603130",
+              "mean_contrib": 0.010502278883814994,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.18197027196302548
+            },
+            {
+              "code": "sz002718",
+              "mean_contrib": 0.007302684752042983,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.1265317313595069
+            },
+            {
+              "code": "sh603700",
+              "mean_contrib": 0.004111852639547849,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.07124500799950258
+            }
+          ],
+          "rank": 8
+        },
+        {
+          "week": "2022-48",
+          "week_start": "2022-11-28",
+          "week_end": "2022-12-02",
+          "ndays": 5,
+          "medcurve_ret": 0.05633736794963995,
+          "eqw_ret": 0.030653337984229756,
+          "diff_medcurve_minus_eqw": 0.025684029965410193,
+          "seed_ret_mean": 0.05975213453586558,
+          "seed_ret_med": 0.05984940784453674,
+          "diff_seedmean_minus_eqw": 0.029098796551635824,
+          "seed_neg_share": 0.0,
+          "seed_pos_share": 1.0,
+          "nhold_per_seed": {
+            "med": 13.5,
+            "min": 13.0,
+            "max": 14.0,
+            "p10": 13.0,
+            "p90": 14.0,
+            "mean": 13.5
+          },
+          "nhold_pooled_distinct": 18,
+          "occ_slots_per_seed": {
+            "med": 8.0,
+            "min": 8.0,
+            "max": 8.0,
+            "p10": 8.0,
+            "p90": 8.0,
+            "mean": 8.0
+          },
+          "gross_loss_seedmean": 0.002973136857427823,
+          "gross_gain_seedmean": 0.0627252713932934,
+          "pooled_gross_loss": 0.0029731368574278235,
+          "pooled_gross_gain": 0.0627252713932934,
+          "pooled_top1_share": 0.3177429569826636,
+          "pooled_top3_share": 0.6087773800843526,
+          "perseed_top1_share": {
+            "med": 0.3133079780786374,
+            "min": 0.2194217006410051,
+            "max": 0.43956458691110156,
+            "p10": 0.2668860873810672,
+            "p90": 0.41695621759325224,
+            "mean": 0.32391008849240954
+          },
+          "perseed_top3_share": {
+            "med": 0.6230651473142002,
+            "min": 0.5225775144949137,
+            "max": 0.7920339107168283,
+            "p10": 0.552056634862621,
+            "p90": 0.7339674400996067,
+            "mean": 0.6427569902946353
+          },
+          "n_seeds_with_gross_gain": 30,
+          "top_pos_pooled": [
+            {
+              "code": "sz002820",
+              "mean_contrib": 0.019930513210045124,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.3177429569826636
+            },
+            {
+              "code": "sz000058",
+              "mean_contrib": 0.012209712371108046,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.19465379901749635
+            },
+            {
+              "code": "sh600202",
+              "mean_contrib": 0.006045500802735969,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.09638062408419258
+            },
+            {
+              "code": "sh605198",
+              "mean_contrib": 0.005247893977623169,
+              "holder_seeds": 18,
+              "share_gross_gain": 0.08366474725503181
+            },
+            {
+              "code": "sh603096",
+              "mean_contrib": 0.004039917949071722,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.06440654395484482
+            }
+          ],
+          "rank": 9
+        },
+        {
+          "week": "2026-05",
+          "week_start": "2026-01-26",
+          "week_end": "2026-01-30",
+          "ndays": 5,
+          "medcurve_ret": 0.05571133990516297,
+          "eqw_ret": -0.02252214353470694,
+          "diff_medcurve_minus_eqw": 0.07823348343986991,
+          "seed_ret_mean": 0.03455694719632833,
+          "seed_ret_med": 0.03089994874430646,
+          "diff_seedmean_minus_eqw": 0.05707909073103527,
+          "seed_neg_share": 0.03333333333333333,
+          "seed_pos_share": 0.9666666666666667,
+          "nhold_per_seed": {
+            "med": 7.0,
+            "min": 7.0,
+            "max": 7.0,
+            "p10": 7.0,
+            "p90": 7.0,
+            "mean": 7.0
+          },
+          "nhold_pooled_distinct": 7,
+          "occ_slots_per_seed": {
+            "med": 6.2,
+            "min": 6.2,
+            "max": 6.2,
+            "p10": 6.2,
+            "p90": 6.2,
+            "mean": 6.199999999999998
+          },
+          "gross_loss_seedmean": 0.028177224367743857,
+          "gross_gain_seedmean": 0.0627341715640722,
+          "pooled_gross_loss": 0.02817722436774386,
+          "pooled_gross_gain": 0.06273417156407221,
+          "pooled_top1_share": 0.9662108042267814,
+          "pooled_top3_share": 1.0,
+          "perseed_top1_share": {
+            "med": 0.966483346478582,
+            "min": 0.8864881828404453,
+            "max": 0.9884099226553398,
+            "p10": 0.9354615254193669,
+            "p90": 0.9840097581676263,
+            "mean": 0.9615363772284055
+          },
+          "perseed_top3_share": {
+            "med": 1.0,
+            "min": 1.0,
+            "max": 1.0,
+            "p10": 1.0,
+            "p90": 1.0,
+            "mean": 1.0
+          },
+          "n_seeds_with_gross_gain": 30,
+          "top_pos_pooled": [
+            {
+              "code": "sh603958",
+              "mean_contrib": 0.06061443435942309,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.9662108042267814
+            },
+            {
+              "code": "sh603176",
+              "mean_contrib": 0.002119737204649123,
+              "holder_seeds": 30,
+              "share_gross_gain": 0.033789195773218664
+            }
+          ],
+          "rank": 10
+        }
+      ],
+      "attr_summary": {
+        "n_best_weeks": 10,
+        "pooled_top1_share": {
+          "med": 0.31368279272029487,
+          "min": 0.16840610592204866,
+          "max": 1.0,
+          "mean": 0.4532832024320256
+        },
+        "pooled_top3_share": {
+          "med": 0.6878453488305707,
+          "min": 0.41664862853321466,
+          "max": 1.0,
+          "mean": 0.7232278252078879
+        },
+        "perseed_top1_share_med_of_weekmed": {
+          "med": 0.31495323733168706,
+          "min": 0.17143119636633597,
+          "max": 1.0,
+          "mean": 0.46020517186864096
+        },
+        "perseed_top3_share_med_of_weekmed": {
+          "med": 0.6983147581624767,
+          "min": 0.43079735478975123,
+          "max": 1.0,
+          "mean": 0.7425021754021245
+        },
+        "nhold_perseed_med": {
+          "med": 8.5,
+          "min": 4.0,
+          "max": 14.0,
+          "mean": 9.05
+        },
+        "nhold_pooled_distinct": {
+          "med": 10.0,
+          "min": 4.0,
+          "max": 18.0,
+          "mean": 10.2
+        },
+        "diff_medcurve_minus_eqw": {
+          "med": 0.020164761108695917,
+          "min": -0.052726302530809344,
+          "max": 0.07823348343986991,
+          "mean": 0.021373319095300734
+        },
+        "n_weeks_diff_neg": 1,
+        "n_weeks_diff_pos": 9,
+        "gross_loss_seedmean": {
+          "med": 0.0023623067776450376,
+          "min": 0.0,
+          "max": 0.028177224367743857,
+          "mean": 0.007072551803363719
+        },
+        "gross_gain_seedmean": {
+          "med": 0.06548875557670789,
+          "min": 0.05771425612832491,
+          "max": 0.08755443199677862,
+          "mean": 0.07038086344613789
+        },
+        "baseline_all303_pooled_top1_share": {
+          "med": 0.584403041952441,
+          "min": 0.1612415908097516,
+          "max": 1.0,
+          "mean": 0.6255946570697393
+        },
+        "baseline_all303_pooled_top3_share": {
+          "med": 0.9771573671241833,
+          "min": 0.4104029241656593,
+          "max": 1.0,
+          "mean": 0.8899477017442265
+        },
+        "baseline_all303_nhold_perseed_med": {
+          "med": 8.0,
+          "min": 1.0,
+          "max": 14.0,
+          "mean": 7.092964824120603
+        },
+        "baseline_nweeks": 199
+      },
+      "boot_p10": 1.6896612214299,
+      "five_lines": {
+        "med": true,
+        "seg": true,
+        "p10": true,
+        "rand": true,
+        "boot": true
+      },
+      "five_pass": 5,
+      "formal_pass": 0,
+      "full": {
+        "seeds": "0-29",
+        "by_cost": [
+          {
+            "cost": 0.0025,
+            "med": 2.559415595075336,
+            "p10": 2.1605207919862695,
+            "p90": 3.02977590828186,
+            "mdd_seed_med": -0.24078831006942858,
+            "segs": [
+              1.403212378225422,
+              1.815148467207246
+            ],
+            "yearly": [
+              1.0633702208823244,
+              1.3011532700415294,
+              1.0152752881010443,
+              1.032840387322779,
+              1.3497587504489699,
+              1.2412000628832724
+            ],
+            "rand_med": 1.2040908386368903,
+            "rand_p10": 0.7642119870833786,
+            "rand_p90": 1.7379927142197158,
+            "rand_inc": 1.3553247564384459,
+            "diff_vs_eqw": 1.190316415312392,
+            "ratio_vs_eqw": 1.8694157683437456
+          },
+          {
+            "cost": 0.005,
+            "med": 2.2007250387286224,
+            "p10": 1.8536143563078615,
+            "p90": 2.5944556158826897,
+            "mdd_seed_med": -0.26469259563687,
+            "segs": [
+              1.3007372702280664,
+              1.6838301925954713
+            ],
+            "yearly": [
+              1.0407947521073546,
+              1.259861799364371,
+              0.9937168497064668,
+              1.0075580089576956,
+              1.3080375911386488,
+              1.2139385252861068
+            ],
+            "rand_med": 0.961152339904705,
+            "rand_p10": 0.6093210304314493,
+            "rand_p90": 1.3891691289838033,
+            "rand_inc": 1.2395726988239173,
+            "diff_vs_eqw": 0.8316258589656782,
+            "ratio_vs_eqw": 1.607425576801289
+          },
+          {
+            "cost": 0.01,
+            "med": 1.6374817628370637,
+            "p10": 1.366555193818788,
+            "p90": 1.945955830450935,
+            "mdd_seed_med": -0.3034311892710866,
+            "segs": [
+              1.1177965508485306,
+              1.4517099839642662
+            ],
+            "yearly": [
+              0.9970202055326918,
+              1.1807996939285457,
+              0.9530889090935919,
+              0.9597838027480148,
+              1.2313781069748893,
+              1.1618510558012614
+            ],
+            "rand_med": 0.6113862706051174,
+            "rand_p10": 0.38668827588106286,
+            "rand_p90": 0.8860044720529683,
+            "rand_inc": 1.0260954922319463,
+            "diff_vs_eqw": 0.26838258307411955,
+            "ratio_vs_eqw": 1.1960285909459016
+          }
+        ],
+        "med": 2.2007250387286224,
+        "p10": 1.8536143563078615,
+        "p90": 2.5944556158826897,
+        "mdd_seed_med": -0.26469259563687,
+        "mdd_worst": -0.31959177405354466,
+        "trades_med": 495.0,
+        "trades_min": 494,
+        "trades_max": 498,
+        "entries_med": 495.0,
+        "rand_med": 0.961152339904705,
+        "rand_p10": 0.6093210304314493,
+        "rand_p90": 1.3891691289838033,
+        "rand_trades_med": 720.0,
+        "weekly_nweeks": 303,
+        "wk_t_vs0_seed_med": 2.196074520729213,
+        "wk_t_vsEQW_seed_med": 0.8863062597307256,
+        "wk_t_vsEQW_seed_p10": 0.5356017449077676,
+        "wk_t_vsEQW_seed_p90": 1.2140487600065328,
+        "wk_t_vsRAND_seed_med": 1.5682095427025415,
+        "expect2492": 2.2007
+      },
+      "eqw_full": {
+        "terminal": 1.3690991797629442,
+        "mdd": -0.3087740132979018,
+        "expect2492": 1.3691
+      }
+    }
+  },
+  "formal_pass": 0
+}
