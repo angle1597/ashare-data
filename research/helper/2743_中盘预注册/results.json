@@ -1,0 +1,110 @@
+{
+  "task": "2743 W4中盘冻结预注册纸面判据",
+  "prereg": {
+    "version": "2743-v1",
+    "frozen_at": "2026-12-14",
+    "paper_only": true,
+    "cron_connected": false,
+    "orders": 0,
+    "formal_pass": 0,
+    "cohort": {
+      "signal_date_min": "2026-12-14",
+      "entry_date_min": "2026-12-15",
+      "log_window_entry_day": "09:25-09:35 Asia/Shanghai (2738名义09:32); 迟记=BLOCKED_LATE, 不补填",
+      "tracks": "W4_MID主判 + W4_ALL并行对照(2738双轨, 同信号各一行)"
+    },
+    "universe": "主板600/601/603/605/000/001/002/003; 信号日s价Cf[s]>=3; PIT非ST",
+    "signal": {
+      "lu_s": "R[s]>=0.095 且valid",
+      "prior_day": "R[s-1]<0.095 (冻结nolu=1, 只查s-1, 非前2日)",
+      "rp60": "(Cf[s]-minL60)/(maxH60-minL60)<=0.5, 窗[s-59,s]含s"
+    },
+    "cap": {
+      "def": "CAP=C[s-1]*liqaShare(pubDate<s最新, 同日多条取statDate最新) (2734原口径, 前复权水平失真沿2736未修)",
+      "eligible_universe": "信号日s: 主板&valid&非ST&Cf[s]>=3&CAP有限>0; 合格数<30当日不出信号(fail-closed)",
+      "cuts": "当日合格宇宙CAP的1/3、2/3分位(numpy默认linear插值), PIT逐日算; 历史切点中位35.12/95.83亿仅参考, 不是固定阈值",
+      "tier_mid": "q1<CAP<=q2",
+      "stale": "liqaShare pubDate距s>400天=BLOCKED_CAP_STALE(历史83候选0笔>400, 保护性新增, 单独计数)"
+    },
+    "entry": {
+      "when": "s次一交易日en开盘; 09:32记录",
+      "band": "0.96<=open/Cf[s]<=0.97 (闭区间), 带外BLOCKED_BAND",
+      "slot": "单槽10000元纸面, 100股整手 f=shares*open/10000, shares=0记BLOCKED_LOT",
+      "occupancy": "槽位占用entry_date..exit_date(含两端); 占用期新候选记BLOCKED_SLOT(只进事件层诊断, 不进主判净值)",
+      "same_day_pick": "同日多候选且槽空: 取sha256('2743|entry_date|code')字典序最小者(确定性伪随机, 冻结2738未定项); 其余BLOCKED_SLOT"
+    },
+    "exit": "en+1收盘卖; 跌停(R<=-0.095)/停牌/无收盘价顺延至可卖日收盘, exit_deferred_days记账; 顺延>60交易日记UNRESOLVED, 判读顺延至解决",
+    "costs": {
+      "roundtrip": [
+        0.0025,
+        0.005,
+        0.01
+      ],
+      "primary": 0.005,
+      "net_factor": "1+f*(exit_close/entry_open-1-cost)",
+      "note": "三档并列; 维持须1%档NAV亦>1(见判据)"
+    },
+    "fail_closed": [
+      "isST null/缺失/非0非1/无isST_source -> BLOCKED_ISST_UNKNOWN, 不出正式信号",
+      "isST=1 -> BLOCKED_ISST",
+      "CAP缺失/非正/合格宇宙<30/档位非mid(W4_MID轨) -> BLOCKED_CAP/NOT_MID",
+      "rp60缺失或>0.5、s-1涨停或未知、价<3、非主板 -> 不入候选(漏斗计数)",
+      "迟记/补填/事后改判 -> BLOCKED_LATE; 原始行不可变, 更正另行追加, 判读用原始正式状态",
+      "BLOCKED行永不进结算与净值, 只进漏斗; PENDING不计收益"
+    ],
+    "sample_size": {
+      "primary_N_settled_slot": 30,
+      "extension_N": 50,
+      "interim_looks": "已结算10/20笔只查退役安全线, 不许提前报成功(防可选停止)",
+      "rate_basis": "2734中盘候选83/单槽中位62笔, 入场2021-01-04..2026-11-30约5.9年 -> 候选约14.1/年、单槽约10.5/年; 30笔约2.9年、50笔约4.8年(规划估算, 未核实未来频率)",
+      "power_planning": "事件净均+0.0188(2734, 0.5%成本); 单笔sd未核实, 假设sd=0.04/0.05/0.06时单侧alpha0.05、80%功效需n=28/44/63 -> 30为最低判读、50为确认判读",
+      "frequency_alarm": "连续12个月正式候选<5: 查数据/可执行性, 不判策略退役"
+    },
+    "verdict": {
+      "early_retire": "已结算>=10且累计NAV@0.5%<=0.80, 或>=15且最近15笔NAV@0.5%<=0.85 -> 退役(降级关闭, 不改阈值救活)",
+      "maintain_at_30": "NAV@0.5%>=1.10 且 单笔净均>0.003 且 胜率>=0.50 且 最大回撤>-0.35 且 NAV@1%>1.00 -> 维持纸面(非过线, 不动真钱)",
+      "retire_at_30": "NAV@0.5%<=0.90 或 单笔净均<=-0.005 或 (NAV@0.5%<=1.00且胜率<0.45) -> 退役",
+      "inconclusive": "30笔时既不维持也不退役 -> 延长至50笔, 中途不改判据",
+      "maintain_at_50": "NAV@0.5%>=1.20 且 单笔净均>0.003 且 胜率>=0.50 且 最大回撤>-0.35 且 NAV@1%>1.05 -> 维持纸面",
+      "retire_at_50": "50笔未达维持线 -> 退役降级观察(无第二次延长)",
+      "data_pause": "候选行>=20且BLOCKED_ISST_UNKNOWN或CAP缺失占比>20% -> 数据故障暂停判读时钟, 不算策略失败, 修源后另行注记续记",
+      "friction_retire": "实测中位总摩擦>1% -> 可执行性退役(测量法未核实, 缺失记null不填造)",
+      "no_formal_pass": "本预注册维持!=过线候选; formal_pass恒0, 升级另须五线+奇偶分半每半五线全过(292门槛), 不换分半、不扫阈值"
+    },
+    "amendment": "任何改动=新版本新轨, 旧队列按原判据判完或关闭; 2742 CAP修正口径若成立另开轨, 不回溯重分本队列档位",
+    "no_peek": "里程碑(10/20/30/50已结算)外只报漏斗计数, 不看/不报累计收益"
+  },
+  "baseline_2734": {
+    "mid_cand": 83,
+    "mid_slot_med_trades": 62,
+    "mid_median_0.5pct": 2.7071,
+    "mid_costs": [
+      3.1146,
+      2.7071,
+      2.0432
+    ],
+    "mid_ev_mean_net": 0.0188,
+    "mid_ev_win": 0.5783,
+    "mid_odd_even_cand": [
+      33,
+      50
+    ],
+    "all_median_0.5pct": 3.7996,
+    "cut_median_yi": [
+      35.12,
+      95.83
+    ],
+    "note": "事后三档胜出+CAP前复权失真, 2736降级观察; 基线仅作样本量规划, 不作纸面预期承诺"
+  },
+  "power_planning_n_by_assumed_sd": {
+    "0.04": 28,
+    "0.05": 44,
+    "0.06": 63
+  },
+  "selftest_passed": 11,
+  "ledger_rows_in": 0,
+  "ledger_funnel": {},
+  "settled_mid_rows": 0,
+  "verdict_now": "NOT_DUE",
+  "note": "无台账输入时 settled=0, 判据未到期; 本项不看新收益、不接cron、不下单, formal_pass=0"
+}
