@@ -1,0 +1,116 @@
+{
+  "summary": {
+    "sample_frame_N": 181,
+    "sampled_lines": [
+      24,
+      59,
+      92,
+      119,
+      150,
+      176,
+      202,
+      224,
+      245,
+      271
+    ],
+    "consistent": 7,
+    "inconsistent": 1,
+    "partial_unverified": 2,
+    "todo_today_unique_total": 841,
+    "formal_pass1_lines": 0,
+    "formal_pass": 0,
+    "trials": "1次等距抽样10条,无规则/阈值扫描;累计试验精确数未核实"
+  },
+  "checks": [
+    {
+      "sample": 1,
+      "daily_line": 24,
+      "daily_text": "- 今日打勾**实测801项**（编号行含「✅ 2026-12-14」唯一编号计数，最大2845，`2850_topic/run.py`解析HELPER_TODO副本；本批2846-2850尚无✅不含本批）；**含本批后投影806项**（801+5，投影非实测）。未打勾16项[3,5,17,39,41,51,92,94,96,99,100,2846,2847,2848,2849,2850]，本批后投影11项。正式过线**0**，fail-closed维持纸面**0/30**，formal_pass=0。",
+      "claim": "实测801(最大2845)/投影806/未打勾16/正式0/纸面0/30",
+      "source": "TODO重数+2850 output",
+      "evidence": "today_unique(<=2845)=801; undone_any=[3, 5, 17, 39, 41, 51, 92, 94, 96, 99, 100]+本批5=16; formal_pass=1行=0; 2850output含801/paper=0/30=True",
+      "verdict": "一致"
+    },
+    {
+      "sample": 2,
+      "daily_line": 59,
+      "daily_text": "- 2821 62冷门判据2821-v1事前冻结：只在满10/20/30/40/50笔里程碑查（禁逐笔偷看），早退役NAV≤0.70/0.65/0.60、@30维持≥1.30/退役≤0.70、@50维持≥1.35，由62自身分布（净均+0.0111、sd 0.0862、检出历史强度需375.3笔）推导、未移植2743数值，维持≠过线。",
+      "claim": "2821里程碑10/20/30/40/50,早退0.70/0.65/0.60,@30维持1.30,@50维持1.35,净均0.0111/sd0.0862/需375.3笔",
+      "source": "2821本地output.txt",
+      "evidence": "FREEZE行全阈值=True; mean/sd=True; nreq=True",
+      "verdict": "一致"
+    },
+    {
+      "sample": 3,
+      "daily_line": 92,
+      "daily_text": "- 2791 财报窗口月弱于其他月，无层两半同过，formal_pass=0。",
+      "claim": "2791财报窗弱于其他月/无层两半同过/formal_pass=0",
+      "source": "仓库2791 output.txt(PAT)+TODO2791行",
+      "evidence": "fin31笔med05=1.4192 lines4/5=True; other52笔1.9406/5/5=True; 半:fin奇1/5偶3/5,other奇4/5偶5/5(无层两半同5/5); formal_pass=0=True",
+      "verdict": "一致"
+    },
+    {
+      "sample": 4,
+      "daily_line": 119,
+      "daily_text": "- 2780 ✅ 2026-12-14 20:51 DAILY夜间七更正式过线0、fail-closed维持纸面0/30、打勾实测736/链式752差16未核实，明日isST延段补数第一（2780_topic）。",
+      "claim": "2780实测736/链式752差16/正式0/纸面0/30",
+      "source": "TODO重数+TODO2780行",
+      "evidence": "today_unique(<=2780)=736; 752-736=16算术对; 链式752原始出处DAILY自标未核实,本地无源; TODO2780含纸面0/30=True",
+      "verdict": "部分未核实(736一致,链式752未核实)"
+    },
+    {
+      "sample": 5,
+      "daily_line": 150,
+      "daily_text": "- 明日优先：①补数isST延段第一——补齐前依赖isST正式结论锁12-08，amount/turnover每日快照落盘第二、历史缺口仍无源；②纸面/fail-closed——双轨台账按2743预注册累计至30笔再判维持/退役；③中盘只做冻结稳健性，不包装诊断为策略。",
+      "claim": "明日优先:isST锁12-08/双轨累计30笔",
+      "source": "TODO2749+2743行(计划条文)",
+      "evidence": "2749面板止12-08=True; 2743主判30笔=True; 明日执行与否本项未核实",
+      "verdict": "数字一致,执行未核实"
+    },
+    {
+      "sample": 6,
+      "daily_line": 176,
+      "daily_text": "- 今日打勾 **706 项**（口径：/tmp/HELPER_TODO.md 解析，含「✅ 2026-12-14」且编号≤2750，编号2045-2750；≤2740为696与2745定版一致，2741-2750十项全勾；唯一编号2745、重复编号行10、累计✅2734、≤2750未打勾[3, 5, 17, 39, 41, 51, 92, 94, 96, 99, 100]共11项），正式过线 **0**（2741-2750无一报过线候选）。",
+      "claim": "706@2750/唯一2745/重复10/累计2734/未打勾11/正式0",
+      "source": "TODO重数",
+      "evidence": "today_unique(<=2750)=706; unique=2745; duprows=10; 累计唯一已勾=2734(DAILY2734); 累计✅行=2744(口径差10=重复行); undone=[3, 5, 17, 39, 41, 51, 92, 94, 96, 99, 100]",
+      "verdict": "一致(2734为唯一编号口径)"
+    },
+    {
+      "sample": 7,
+      "daily_line": 202,
+      "daily_text": "- 2736 降级（定版口径）：索引级时点全过（20例160断言），但 CAP=前复权价×原始 liqaShare 水平失真（量级未核实）+事后选层，审计不背书，中盘候选**降级观察、formal_pass=0**；须原始价市值重算分档（2742）+多重校正（2741）+冻结预注册（2743）后才可再议，不换分半、不扫阈值救活。",
+      "claim": "2736索引全过20例160断言/CAP量级未核实/formal_pass=0",
+      "source": "仓库2736 output.txt(PAT)",
+      "evidence": "EXAMPLES行=True; VERDICT formal_pass=0=True; CAP量级DAILY自标未核实",
+      "verdict": "一致(量级未核实)"
+    },
+    {
+      "sample": 8,
+      "daily_line": 224,
+      "daily_text": "- 2679 2026-12-14 17:38 OHLCV试合并1504×3446追加12766行、prev_close链mismatch=0、原面板不动，amt/isST/turn仍缺正式过线0（2679_topic）。",
+      "claim": "2679试合并1504x3446/追加12766/mismatch=0/正式0",
+      "source": "仓库2679 output.txt(PAT)",
+      "evidence": "shape=True; splice12766=True; mismatch全0=True; formal_pass=0=True",
+      "verdict": "一致"
+    },
+    {
+      "sample": 9,
+      "daily_line": 245,
+      "daily_text": "- 2697 ✅ 2026-12-14 18:19 新浪全量快照小闭环成立（56页5222只无403/429、主板3193只全在宇宙内、amount/turnover非零3191/3193、与面板当日逐值全等无串日），每日落盘脚本交付不接cron，turnoverratio等价性未核实，正式过线0（2697_topic）。",
+      "claim": "2697 56页5222只/主板3193/非零3191/3193/正式0",
+      "source": "仓库2697 output.txt(PAT)",
+      "evidence": "counts5222=True; main3193=True; amount3191/3193=True; 数据页sh24+sz30=54,network_calls=56=True(含2次count调用)",
+      "verdict": "不一致(56为请求数非页数;其余一致)"
+    },
+    {
+      "sample": 10,
+      "daily_line": 271,
+      "daily_text": "- 正式过线0，fail-closed维持纸面0/30；今日打勾实测821+本批5=826投影。",
+      "claim": "2870实测821+本批5=826投影/正式0/纸面0/30",
+      "source": "TODO重数+2870本地output",
+      "evidence": "today_unique(<=2865)=821; today_unique(<=2870)=826(投影后兑现); 2870output821/826/paper0/30=True",
+      "verdict": "一致"
+    }
+  ]
+}
