@@ -1,0 +1,39 @@
+/home/hatch/workspace/goals/goal-4/hidden_files/helper-0527/4009_退市ST审计/run.py:70: RuntimeWarning: All-NaN slice encountered
+  hi60[59:] = np.nanmax(sw(Hf, 60, axis=0), axis=2)
+FIELDS cache_full5_v2.npz: O(1500, 3446)float64, C(1500, 3446)float64, H(1500, 3446)float64, L(1500, 3446)float64, V(1500, 3446)float64, days(1500,)<U10, syms(3446,)<U8
+FIELDS bs_aligned_v2.npz: isST(1500, 3446)bool, amt(1500, 3446)float32, close_bs(1500, 3446)float32, days(1500,)<U10, syms(3446,)<U8
+DATA T=1500 N=3446 2020-09-28..2026-12-08
+UNIVERSE main_board=3446/3446 traded_stockdays=4723007
+STOP never_traded=77 stopped_before_end=178 never_or_stopped=255 traded_on_last_day=3191
+STOP_BY_LAST_YEAR 2020=1 2021=18 2022=34 2023=37 2024=43 2025=24 2026=21
+STOP_GAP_DAYS 1-5 n=2
+STOP_GAP_DAYS 6-20 n=1
+STOP_GAP_DAYS 21-60 n=3
+STOP_GAP_DAYS 61-242 n=16
+STOP_GAP_DAYS >242 n=156
+STOP_PROFILE everST=160/178 ST_at_last_trade=70 never_everST=2/77
+LISTING first_trade_after_day0=405 2020=58 2021=130 2022=73 2023=59 2024=24 2025=38 2026=23
+STOP_NOTE 停牌未复牌vs退市: 数据无标记字段, 不可辨, 未核实
+WINDOW 2021-01-04..2026-11-30 days=1431
+ELIG_EVER pit=3257 ever_elig_and_stopped_by_e=88 ever_elig_and_never_or_stopped=90
+ST ever=546 current_lastday=140 ST_at_last_trade=209 start_day0=214 ever_and_not_current=406
+ST_FLIPS_PER_STOCK 0次=2907只 1次=267只 2次=222只 3次=37只 4次=13只 total_flips=874
+ST_EVENTS dai_mao_stocks=376 dai_mao_events=400 zhai_mao_stocks=435 zhai_mao_events=474 both=272
+ST_STOCKDAYS total_true=202897 true_and_not_traded=8061 share=0.0397
+WRONG_CALIBER currentST_stocks=140 hist_nonST_traded_stockdays_wrongly_deleted=146039 currentNonST_everST_stocks=406 hist_ST_traded_stockdays_wrongly_kept=128270
+ELIG_DIFF pit_total=3906323 wrong_total=3847516 diff_wrong_minus_pit=-58807 only_pit=116049 only_wrong=57242 pit_per_day_median=2856.0 wrong_per_day_median=2801.0 days_with_diff=1359/1431
+CAND_DIFF pit_total=8425 wrong_total=8797 diff_wrong_minus_pit=372 only_pit=808 only_wrong=1180 pit_per_day_median=4.0 wrong_per_day_median=4.0 days_with_diff=691/1431
+ANCHOR3040 target proxy=251 ew_terminal 1.3397->1.3543 delta=+0.0146
+PROXY never_or_stopped_before_2026-12-08 n=255 diff_vs_251=+4
+PROXY never_or_gap_gt5 n=253 diff_vs_251=+2
+PROXY no_trade_last20d n=252 diff_vs_251=+1
+PROXY no_trade_last60d n=249 diff_vs_251=-2
+PROXY no_trade_in_2026 n=234 diff_vs_251=-17
+PROXY stopped_before_2026-11-30 n=176 diff_vs_251=-75
+PROXY ever_elig_and_never_or_stopped n=90 diff_vs_251=-161
+EW elig_pit all=1.3518 excl_stopped_by_e=1.3638 excl_never_or_stopped=1.3639 delta_excl_stopped=+0.0120
+EW traded all=1.3427 excl_stopped_by_e=1.4266 excl_never_or_stopped=1.4260 delta_excl_stopped=+0.0838
+ANCHOR_NOTE 上列定义均未同时命中251只与1.3397->1.3543, 差异如上, 3040原始口径未核实
+TRIALS audit only, no rule change, no threshold scan to fit anchor
+formal_pass=0
+ELAPSED_SEC 13.9
