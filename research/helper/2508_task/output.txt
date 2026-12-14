@@ -1,0 +1,32 @@
+2508 incremental index 2499-2503
+todo_bytes=1076916
+index_rows=5
+range=2499-2503
+local_results_json_files=5
+number_checks_passed=16
+formal_passing=0
+check 2499: 奇1.4982/偶1.5288 in TODO conclusion = True
+check 2499: 周t不显著 in TODO conclusion = True
+check 2499: 正式过线0 in TODO conclusion = True
+check 2500: 5万损耗奇-3.30%/偶-5.78% in TODO conclusion = True
+check 2500: 买不进近0 in TODO conclusion = True
+check 2500: 正式过线0 in TODO conclusion = True
+check 2501: 0.1270% in TODO conclusion = True
+check 2501: 奇2.8542/偶2.6411 in TODO conclusion = True
+check 2501: 真实滑点未核实 in TODO conclusion = True
+check 2501: 正式过线0 in TODO conclusion = True
+check 2502: 滞后确认非误报型 in TODO conclusion = True
+check 2502: NAV比约0.97-0.99 in TODO conclusion = True
+check 2502: 正式过线0 in TODO conclusion = True
+check 2503: 共5行 in TODO conclusion = True
+check 2503: 19项数字核对全过 in TODO conclusion = True
+check 2503: 正式过线0 in TODO conclusion = True
+
+INDEX_TABLE
+| 编号 | 主题 | 一句结论（✅原文） | 关键数字核对（results.json） | 是否过线 |
+|---|---|---|---|---|
+| 2499 | 门开低amt滚动样本外奇偶：2492版2404口径拼接终值与周t vs等权，判年代依赖下滚动是否成立 | 门开低amt滚动拼接奇1.4982/偶1.5288高于等权但周t不显著、年代依赖明显（奇靠2025偶靠2026），不升级正式过线0（2499_task）。 | results.json formal_pass=0 task=2499 open_low(2492) rolling OOS odd/even 2404-caliber splice | 否（年代依赖、周t不显著；正式过线0） |
+| 2500 | 门开低amt整手资金压力：5万/20万八槽整手奇偶终值与买不进占比，只标注可执行性不升级 | 门开低amt整手5万损耗奇-3.30%/偶-5.78%买不进近0、20万损耗约1%以内，只标注不升级正式过线0（2500_task）。 | results.json formal_pass=0 task=2500 门开低amt整手资金压力 5万/20万八槽整手奇偶终值与买不进占比 只标注可执行性不升级 正式过线=0 | 否（只标注可执行性；正式过线0） |
+| 2501 | 确定性合并真实成本档重估：以2496显性成本中值档替代0.5%假设重跑两半终值vs等权，只标注假设敏感性不升级、实际成交未核实 | 显性成本中值0.1270%替代0.5%后确定性合并奇2.8542/偶2.6411纯假设敏感性，真实滑点未核实不升级正式过线0（2501_task）。 | results.json formal_pass=None task=2501 确定性合并真实成本档重估(2496显性中值0.127%替代0.5%假设, 两半终值vs等权, 只标注假设敏感性 | 否（假设敏感性、真实滑点未核实；正式过线0） |
+| 2502 | W4 roll50触发后收益回放：2490 roll50≤0触发后20/50笔净均与未触发对照，判滞后读数误报代价，只诊断不立规则 | W4 roll50触发为滞后确认非误报型，触发时回撤已深、其后NAV比约0.97-0.99误报代价与保护价值都小，只诊断正式过线0（2502_task）。 | results.json formal_pass=None task=2502 W4 roll50触发后收益回放(2490 roll50<=0触发后20/50笔净均与未触发对照, 判滞后读数 | 否（只诊断不立规则；正式过线0） |
+| 2503 | 增量索引2494-2498：续2498格式列编号/主题/一句结论/是否过线，数字取各results.json与TODO结论 | 增量索引2494-2498共5行、19项数字核对全过，正式过线0（2503_task）。 | results.json formal_pass=0 task=2503 增量索引2494-2498 | 否（索引项；正式过线0） |
