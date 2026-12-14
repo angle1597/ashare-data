@@ -1,0 +1,72 @@
+FRAME n=52 range=3034..4015 (3001<=编号<=4015, report+output配对, 同编号去重)
+FRAME_4xxx=[4001, 4002, 4003, 4004, 4005, 4006, 4007, 4008, 4009, 4010, 4011, 4012, 4013, 4014, 4015]
+SEED=4020 SAMPLE20=[3037, 3038, 3043, 3046, 3047, 3048, 3050, 3051, 3060, 3061, 3063, 3066, 3067, 3069, 4004, 4007, 4008, 4011, 4013, 4015]
+
+[3037] helper-0317-1215/3037_冷门池v2逐年对照 checked=94 hit=94 derived=0 unmatched=0
+
+[3038] helper-0317-1215/3038_K1随机命中率 checked=28 hit=27 derived=0 unmatched=1
+  UNMATCHED 0.095 | | 入场与离场时点 | 周五收盘入场、t+10收盘离场，命中=Cf[t+10]/Cf[t]-1>=50%（Cf为收盘前向填充），入场日涨停剔除 R[t]<0.095 |
+
+[3043] helper-0317-1215/3043_T1与T0差距 checked=8 hit=7 derived=1 unmatched=0
+  DERIVED 0.231 = 0.0 - -0.231
+
+[3046] helper-0317-1215/3046_两段一致性 checked=8 hit=8 derived=0 unmatched=0
+
+[3047] helper-0317-1215/3047_逐年收益回撤 checked=14 hit=14 derived=0 unmatched=0
+
+[3048] helper-0317-1215/3048_空仓MA条件 checked=11 hit=11 derived=0 unmatched=0
+
+[3050] helper-0317-1215/3050_置换检验 checked=6 hit=6 derived=0 unmatched=0
+
+[3051] helper-0327-1215/3051_奇半归因 checked=165 hit=164 derived=1 unmatched=0
+  DERIVED 0.006 = 0.0046 - -0.0014
+
+[3060] helper-0327-1215/3060_奇偶差显著性 checked=160 hit=159 derived=1 unmatched=0
+  DERIVED 0.59 = 0.1267 - -0.4602
+
+[3061] helper-0337-1215/3061_精确复权终值 checked=109 hit=106 derived=2 unmatched=1
+  DERIVED -0.0103 = 0.0311 - 0.0414
+  DERIVED 0.0081 = 2.0 - 1.9919
+  UNMATCHED 0.6401 | - 同口径化效果：3056的口径不对称（冷门粗复权 vs 等权精确复权）超额比+0.6401、胜4/6、周t=1.0488；本项同口径后超额比+0.7379、胜5/6（2023由-0.0103翻为+0.0009，2021仍-0.0306跑输）、周t升至1.1840仍不显著。试验计数：1个冻结定义＋收益口径替换，无阈值扫
+
+[3063] helper-0337-1215/3063_候选稀疏现金拖累 checked=188 hit=186 derived=2 unmatched=0
+  DERIVED 0.6401 = 1.5113 - 0.8712
+  DERIVED 0.91 = -0.0857 - -1.0
+
+[3066] helper-0357-1215/3066_精确复权滚动样本外 checked=115 hit=115 derived=0 unmatched=0
+
+[3067] helper-0357-1215/3067_W4开盘缺口左尾 checked=130 hit=130 derived=0 unmatched=0
+
+[3069] helper-0357-1215/3069_出场顺延真封板 checked=91 hit=90 derived=1 unmatched=0
+  DERIVED 1.001 = 0.001 - -1.0
+
+[4004] helper-0517-1215/4004_参数邻域 checked=53 hit=53 derived=0 unmatched=0
+
+[4007] helper-0527/4007_K2等权复核 checked=61 hit=57 derived=1 unmatched=3
+  DERIVED 0.0017 = 1.2165 - 1.2148
+  UNMATCHED 1.414 | - K2报告(b2)月度换手净值1.4140 vs 本项1.4123：总换手同为14.7230，差0.0017疑为月末扣费时点细节，未逐行核对K2脚本，未核实；不影响落入1.41–1.44的判读。
+  UNMATCHED 1.4387 | - 1.41–1.44是否可复现：可复现，但属「含前视当日过滤 + 0.5%单向月度换手成本」这一特定组合（1.4125），不是任何毛等权口径；PIT毛1.3397、ALL毛1.3631/1.3572、当日过滤毛1.5206/1.5202均不在区间内。旧宇宙ALL毛1.4387（1.44门槛出处）在v2上同定义只剩1.
+  UNMATCHED 1.4518 | - 规范锚取哪个：取PIT口径定义——资格在收益日前一日确定；本数据（粗复权）下锚值=(a)毛1.3397。与扣成本的策略终值比较时须同口径：或毛比毛（对1.3397），或净比净（对(a)月度换手净版1.2449），二选一并写清；严禁用1.41–1.44作v2毛基准或门槛出处。若改用精确复权（preclose因子），锚
+
+[4008] helper-0527/4008_涨停买不进成交率 checked=99 hit=90 derived=8 unmatched=1
+  DERIVED -2.22% = 0.0 - 0.0222
+  DERIVED -1.94% = 0.0 - 0.0194
+  DERIVED 0.24% = 0.003 - 0.0006
+  DERIVED 1.001 = 0.0006 - -1.0
+  DERIVED 37.5% = 1.0 - 0.625
+  DERIVED 89.3% = 1.0 - 0.107
+  DERIVED 97.78% = 0.9787 - 0.0009
+  DERIVED 98.06% = 0.9814 - 0.0008
+  UNMATCHED 9.83% | - 三类定义（T+1日，日线近似）：一字板=有成交且收盘封涨停且max(O,H,L,C)≤min(O,H,L,C)×1.001；开盘即涨停=有成交且开盘涨幅（开盘价/信号日收盘-1）≥9.8%（信号日价≥3，涨停价按分取整后真涨停开盘涨幅下限约9.83%，该阈值可捕获真涨停开盘并排除距涨停>0.2%的近涨停开盘；敏感性
+
+[4011] helper-0537-1215/4011_大盘择时对照 checked=100 hit=100 derived=0 unmatched=0
+
+[4013] helper-0537-1215/4013_交易日历效应 checked=138 hit=136 derived=2 unmatched=0
+  DERIVED 0.65 = 0.3123 - -0.3381
+  DERIVED 1.688 = 2.0 - 0.3123
+
+[4015] helper-0537-1215/4015_止损规则对照 checked=160 hit=160 derived=0 unmatched=0
+
+TOTAL reports=20 checked=1738 hit=1713 derived=19 unmatched=6
+hit_rate=1713/1738=0.9856 hit+derived_rate=0.9965
+formal_pass=0
