@@ -1,0 +1,69 @@
+/home/hatch/workspace/helper3106_3110/3106_残余负相关单因子逐年/run.py:46: RuntimeWarning: All-NaN slice encountered
+  hi60 = np.full_like(C, np.nan); hi60[59:] = np.nanmax(sw(Hf, 60, axis=0), axis=2)
+DATA T=1500 N=3446 2020-09-28..2026-12-08
+FULL window 2021-01-04..2026-11-30 days=1431
+FUNNEL cand/day median=4.0 mean=5.89 zero_days=203/1430 cand_total=8425
+BURST_DAYS n=42/1430 cand_on_burst=2035
+DET_FULL term=2.3442 dd=-0.3350 trades=910 open_at_end=3 entries=913 entry_sh_share=0.7152 target_term=2.3442 target_sh=0.7152 target_n=913 target_closed=910
+REPLICA_OK term=2.3442 sh_share=0.7152 entries=913 closed=910
+CAND_POOL signal_candidates=8425 matured=8420 immature_excluded=5 burst_candidates=2035 nonburst=6385 executable_T1=8220 nonexecutable_T1=200
+REPLICA3101 n_all=8420 comp_spearman_all=-0.1080 target=-0.1080 comp_spearman_nonburst=-0.0430 target=-0.0430 burst_fwd_mean=-0.0403 target=-0.0403 n_burst=2035 n_nonburst=6385
+REPLICA3101_OK n=8420 comp=-0.1080 nonburst_comp=-0.0430 burst_fwd_mean=-0.0403
+== YEARLY_NONBURST 剔爆发逐年三单因子+合成Spearman+n ==
+YEARNB 2021 n_nonburst=728 n_all=728 comp=-0.0412 r20=-0.0295 amt20=-0.0081 off60=-0.0428
+YEARNB 2022 n_nonburst=1424 n_all=1445 comp=-0.0173 r20=-0.0139 amt20=+0.0008 off60=-0.0179
+YEARNB 2023 n_nonburst=1178 n_all=1200 comp=-0.0045 r20=+0.0591 amt20=-0.0306 off60=-0.0587
+YEARNB 2024 n_nonburst=893 n_all=2783 comp=-0.0414 r20=-0.1112 amt20=+0.0195 off60=+0.0895
+YEARNB 2025 n_nonburst=1313 n_all=1360 comp=-0.0857 r20=-0.0805 amt20=+0.0684 off60=-0.1130
+YEARNB 2026 n_nonburst=849 n_all=904 comp=-0.0485 r20=-0.0320 amt20=-0.0149 off60=-0.0526
+== POOLED_NONBURST pooled剔爆发三单因子+合成 (附全池对照) ==
+POOLED composite nonburst=-0.0430 all=-0.1080 n_nonburst=6385 n_all=8420
+POOLED r20 nonburst=-0.0372 all=-0.0893 n_nonburst=6385 n_all=8420
+POOLED amt20 nonburst=+0.0081 all=-0.0461 n_nonburst=6385 n_all=8420
+POOLED off60 nonburst=-0.0362 all=-0.0451 n_nonburst=6385 n_all=8420
+== SIGN_CONSISTENCY 每因子逐年符号计数/一致性/值域/中位 (剔爆发) ==
+SIGN composite neg_years=6 pos_years=0 zero_years=0 neg_list=[2021, 2022, 2023, 2024, 2025, 2026] pos_list=[] min=-0.0857 max=-0.0045 range_width=0.0811 median=-0.0413 mean=-0.0398
+SIGN r20 neg_years=5 pos_years=1 zero_years=0 neg_list=[2021, 2022, 2024, 2025, 2026] pos_list=[2023] min=-0.1112 max=+0.0591 range_width=0.1703 median=-0.0307 mean=-0.0347
+SIGN amt20 neg_years=3 pos_years=3 zero_years=0 neg_list=[2021, 2023, 2026] pos_list=[2022, 2024, 2025] min=-0.0306 max=+0.0684 range_width=0.0990 median=-0.0037 mean=+0.0058
+SIGN off60 neg_years=5 pos_years=1 zero_years=0 neg_list=[2021, 2022, 2023, 2025, 2026] pos_list=[2024] min=-0.1130 max=+0.0895 range_width=0.2025 median=-0.0477 mean=-0.0326
+== AMT20_FLIP amt20反号年份: 剔爆发 vs 全池同年对照 ==
+AMT20_YEAR 2021 nonburst=-0.0081 all_pool=-0.0081 diff_nonburst_minus_all=+0.0000 sign_flip=NO n_nonburst=728 n_all=728
+AMT20_YEAR 2022 nonburst=+0.0008 all_pool=+0.0008 diff_nonburst_minus_all=-0.0000 sign_flip=NO n_nonburst=1424 n_all=1445
+AMT20_YEAR 2023 nonburst=-0.0306 all_pool=-0.0337 diff_nonburst_minus_all=+0.0031 sign_flip=NO n_nonburst=1178 n_all=1200
+AMT20_YEAR 2024 nonburst=+0.0195 all_pool=-0.0603 diff_nonburst_minus_all=+0.0799 sign_flip=YES n_nonburst=893 n_all=2783
+AMT20_YEAR 2025 nonburst=+0.0684 all_pool=+0.0756 diff_nonburst_minus_all=-0.0072 sign_flip=NO n_nonburst=1313 n_all=1360
+AMT20_YEAR 2026 nonburst=-0.0149 all_pool=-0.0403 diff_nonburst_minus_all=+0.0254 sign_flip=NO n_nonburst=849 n_all=904
+AMT20_POOLED nonburst=+0.0081 all_pool=-0.0461 diff=+0.0542 sign_flip=YES
+== R20_OFF60_EXTREMES r20/off60残余负相关最强/最弱年 (剔爆发逐年) ==
+EXTREME r20 strongest_neg_year=2024 value=-0.1112 weakest_year=2023 value=+0.0591 pooled_nonburst=-0.0372
+EXTREME off60 strongest_neg_year=2025 value=-0.1130 weakest_year=2024 value=+0.0895 pooled_nonburst=-0.0362
+== LEAVE_ONE_YEAR_OUT 留一年剔除后pooled剔爆发Spearman全报 (每因子6格) ==
+LOYO composite drop_2021 n=5657 spearman=-0.0430 diff_vs_pooled=+0.0000 pooled=-0.0430
+LOYO composite drop_2022 n=4961 spearman=-0.0480 diff_vs_pooled=-0.0050 pooled=-0.0430
+LOYO composite drop_2023 n=5207 spearman=-0.0487 diff_vs_pooled=-0.0057 pooled=-0.0430
+LOYO composite drop_2024 n=5492 spearman=-0.0427 diff_vs_pooled=+0.0003 pooled=-0.0430
+LOYO composite drop_2025 n=5072 spearman=-0.0315 diff_vs_pooled=+0.0115 pooled=-0.0430
+LOYO composite drop_2026 n=5536 spearman=-0.0430 diff_vs_pooled=+0.0000 pooled=-0.0430
+LOYO r20 drop_2021 n=5657 spearman=-0.0386 diff_vs_pooled=-0.0014 pooled=-0.0372
+LOYO r20 drop_2022 n=4961 spearman=-0.0409 diff_vs_pooled=-0.0037 pooled=-0.0372
+LOYO r20 drop_2023 n=5207 spearman=-0.0536 diff_vs_pooled=-0.0164 pooled=-0.0372
+LOYO r20 drop_2024 n=5492 spearman=-0.0218 diff_vs_pooled=+0.0154 pooled=-0.0372
+LOYO r20 drop_2025 n=5072 spearman=-0.0271 diff_vs_pooled=+0.0101 pooled=-0.0372
+LOYO r20 drop_2026 n=5536 spearman=-0.0401 diff_vs_pooled=-0.0029 pooled=-0.0372
+LOYO amt20 drop_2021 n=5657 spearman=+0.0099 diff_vs_pooled=+0.0018 pooled=+0.0081
+LOYO amt20 drop_2022 n=4961 spearman=+0.0085 diff_vs_pooled=+0.0004 pooled=+0.0081
+LOYO amt20 drop_2023 n=5207 spearman=+0.0143 diff_vs_pooled=+0.0063 pooled=+0.0081
+LOYO amt20 drop_2024 n=5492 spearman=+0.0058 diff_vs_pooled=-0.0023 pooled=+0.0081
+LOYO amt20 drop_2025 n=5072 spearman=-0.0043 diff_vs_pooled=-0.0123 pooled=+0.0081
+LOYO amt20 drop_2026 n=5536 spearman=+0.0134 diff_vs_pooled=+0.0054 pooled=+0.0081
+LOYO off60 drop_2021 n=5657 spearman=-0.0351 diff_vs_pooled=+0.0012 pooled=-0.0362
+LOYO off60 drop_2022 n=4961 spearman=-0.0384 diff_vs_pooled=-0.0022 pooled=-0.0362
+LOYO off60 drop_2023 n=5207 spearman=-0.0294 diff_vs_pooled=+0.0068 pooled=-0.0362
+LOYO off60 drop_2024 n=5492 spearman=-0.0606 diff_vs_pooled=-0.0244 pooled=-0.0362
+LOYO off60 drop_2025 n=5072 spearman=-0.0182 diff_vs_pooled=+0.0180 pooled=-0.0362
+LOYO off60 drop_2026 n=5536 spearman=-0.0342 diff_vs_pooled=+0.0021 pooled=-0.0362
+NOTE candidates same-day correlated and 10d windows overlap; no significance claim
+NOTE 不调参不新增过滤; 逐年/留一年均为描述性稳定性对照
+TRIALS count=1 (本机制检验一项; 不调参/不新增过滤)
+formal_pass=0
+ELAPSED_SEC 3.5
