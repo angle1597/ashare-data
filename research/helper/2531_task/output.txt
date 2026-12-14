@@ -1,0 +1,66 @@
+INPUT /home/hatch/workspace/18w-work/data/cache_full5_v2.npz sha256=d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605 bytes=83061558
+INPUT /home/hatch/workspace/18w-work/bs_aligned_v2.npz sha256=9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf bytes=28960007
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446 main_odd=1761 main_even=1685 nav=2021-01-04..2026-11-30 ndays=1431
+TRIALS W4_single_sleeve x2halves x3costs x30seeds; param_search=0 threshold_scan=0 split=code_last_digit_only yearly_descriptive_only=1
+NOTE yearly description only; W4 construction verbatim 2517; no rule/threshold/split change; no upgrade; formal_pass=0; no independent random control (unverified, as 2512); rolling_oos unverified
+YEAR_DEF primary=median-curve(30seeds daily median) calendar-year returns nyears=6 first=2021(partial from 01-04, base1) last=2026(partial Jan-Nov to 11-30); quantiles p5/p10/p25/p50/p75/p90/p95 linear interp (n=6 coarse); win_share=ret>0; worst_year/best_year; eqw same half/years; sensitivity=pooled seed-years 30x6 correlated
+===== HALF odd parity=1 main_n=1761 =====
+FUNNEL W4 odd univ_main=1761 signals=124 signal_entry_days=106 band=[0.96,0.97] rp60<=0.5
+EQW odd terminal=1.3569 mdd=-0.3073 years=2021=1.2479 2022=0.9475 2023=1.0290 2024=1.0208 2025=1.3047 2026=0.8374 expect2517=1.3569
+REPRO_ASSERT odd w4_med05=2.1283 expect2517=2.1283 trades_med=97 trades_range=97..97 open_end_med=0
+FULL odd cost=0.0025 med=2.6602 p10=2.2343 p90=3.0981 mdd_seed_med=-0.2792 mdd_worst=-0.3087 seg21-23=2.0386 seg24-26=1.2681 yrs=2021:1.2823,2022:1.2518,2023:1.3511,2024:1.0508,2025:1.0700,2026:1.1615 eqw=1.3569 diff_vs_eqw=+1.3033 ratio_vs_eqw=1.9605 trades_med=97 trades_range=97..97
+FULL odd cost=0.005 med=2.1283 p10=1.7870 p90=2.4812 mdd_seed_med=-0.2937 mdd_worst=-0.3222 seg21-23=1.8440 seg24-26=1.1216 yrs=2021:1.2434,2022:1.1847,2023:1.3327,2024:1.0145,2025:1.0408,2026:1.0941 eqw=1.3569 diff_vs_eqw=+0.7714 ratio_vs_eqw=1.5685 trades_med=97 trades_range=97..97
+FULL odd cost=0.01 med=1.3602 p10=1.1414 p90=1.5890 mdd_seed_med=-0.3292 mdd_worst=-0.3572 seg21-23=1.5076 seg24-26=0.8769 yrs=2021:1.1688,2022:1.0607,2023:1.2967,2024:0.9453,2025:0.9845,2026:0.9704 eqw=1.3569 diff_vs_eqw=+0.0033 ratio_vs_eqw=1.0024 trades_med=97 trades_range=97..97
+FULL_WEEKLY odd nweeks=303 wk_t_vs0_seed_med=1.529 wk_t_vsEQW_seed_med=0.673 wk_t_vsEQW_seed_p10=0.441 wk_t_vsEQW_seed_p90=0.882 (ISO year-week)
+YEAR_EQW odd nyears=6 mean=0.06455 std=0.17876 p5=-0.1351 p10=-0.1076 p25=-0.0342 p50=0.0249 p75=0.1932 p90=0.2763 p95=0.2905 min=-0.1626 max=0.3047 win_share=0.6667 neg_share=0.3333 zero_share=0.0000 worst2_mean=-0.1076 best2_mean=0.2763
+YEAR_MEDCURVE odd cost=0.0025 nyears=6 mean=0.18076 std=0.10087 p5=0.0634 p10=0.0656 p25=0.0898 p50=0.2005 p75=0.2655 p90=0.2762 p95=0.2792 min=0.0612 max=0.2823 win_share=1.0000 neg_share=0.0000 zero_share=0.0000 beat_eqw_share=0.8333 worst2_mean=0.0656 best2_mean=0.2762 worst_year=2024:0.0612 best_year=2021:0.2823 vsEQW p5diff=+0.1985 p50diff=+0.1756 windiff=+0.3333
+YEAR_MEDCURVE odd cost=0.005 nyears=6 mean=0.13794 std=0.10161 p5=0.0288 p10=0.0328 p25=0.0511 p50=0.1334 p75=0.2287 p90=0.2476 p95=0.2497 min=0.0248 max=0.2518 win_share=1.0000 neg_share=0.0000 zero_share=0.0000 beat_eqw_share=0.6667 worst2_mean=0.0328 best2_mean=0.2476 worst_year=2024:0.0248 best_year=2023:0.2518 vsEQW p5diff=+0.1639 p50diff=+0.1085 windiff=+0.3333
+YEAR_ROW odd year=2021 partial_from_01-04 w4_ret=0.2434 eqw_ret=0.2479 diff=-0.0046
+YEAR_ROW odd year=2022 full w4_ret=0.1847 eqw_ret=-0.0525 diff=+0.2372
+YEAR_ROW odd year=2023 full w4_ret=0.2518 eqw_ret=0.0290 diff=+0.2228
+YEAR_ROW odd year=2024 full w4_ret=0.0248 eqw_ret=0.0208 diff=+0.0040
+YEAR_ROW odd year=2025 full w4_ret=0.0408 eqw_ret=0.3047 diff=-0.2639
+YEAR_ROW odd year=2026 partial_Jan-Nov_to_11-30 w4_ret=0.0821 eqw_ret=-0.1626 diff=+0.2448
+WORST2 odd rank=1 year=2024 ret=0.0248 eqw_same_year=0.0208 diff=+0.0040
+WORST2 odd rank=2 year=2025 ret=0.0408 eqw_same_year=0.3047 diff=-0.2639
+BEST2 odd rank=1 year=2023 ret=0.2518 eqw_same_year=0.0290 diff=+0.2228
+BEST2 odd rank=2 year=2021 ret=0.2434 eqw_same_year=0.2479 diff=-0.0046
+YEAR_MEDCURVE odd cost=0.01 nyears=6 mean=0.05745 std=0.11220 p5=-0.0436 p10=-0.0427 p25=-0.0344 p50=0.0226 p75=0.1418 p90=0.1924 p95=0.2042 min=-0.0446 max=0.2161 win_share=0.5000 neg_share=0.5000 zero_share=0.0000 beat_eqw_share=0.5000 worst2_mean=-0.0427 best2_mean=0.1924 worst_year=2024:-0.0446 best_year=2023:0.2161 vsEQW p5diff=+0.0914 p50diff=-0.0023 windiff=-0.1667
+WORST2_EQW odd rank=1 year=2026 eqw_ret=-0.1626 w4_same_year=0.0821 diff=+0.2448
+WORST2_EQW odd rank=2 year=2022 eqw_ret=-0.0525 w4_same_year=0.1847 diff=+0.2372
+YEAR_DIFF odd w4_minus_eqw_yearly mean=0.07339 std=0.20158 p5=-0.1991 p10=-0.1342 p25=-0.0024 p50=0.1134 p75=0.2336 p90=0.2410 p95=0.2429 min=-0.2639 max=0.2448 beat_share=0.6667 neg_share=0.3333 worst2_overlap_years=0/2
+YEAR_SEG odd 2021-2023 nyears=3 w4 mean=0.22664 p5=0.1906 p50=0.2434 p95=0.2510 min=0.1847 win=1.0000 zero=0.0000 beat_eqw=0.6667 | eqw mean=0.07482 p5=-0.0443 p50=0.0290 p95=0.2260 min=-0.0525 win=0.6667
+YEAR_SEG odd 2024-2026 nyears=3 w4 mean=0.04924 p5=0.0264 p50=0.0408 p95=0.0780 min=0.0248 win=1.0000 zero=0.0000 beat_eqw=0.6667 | eqw mean=0.05428 p5=-0.1443 p50=0.0208 p95=0.2763 min=-0.1626 win=0.6667
+YEAR_POOLED_SEEDYEAR odd cost=0.005 n=180 mean=0.13983 std=0.12051 p5=-0.0604 p10=0.0033 p25=0.0408 p50=0.1172 p75=0.2434 p90=0.2966 p95=0.3327 min=-0.1135 max=0.3327 win_share=0.9000 neg_share=0.1000 zero_share=0.0000 (correlated seed-years, sensitivity only)
+YEAR_PERSEED odd win_share med=0.8333 p10=0.8333 p90=1.0000 | beat_eqw med=0.5000 p10=0.5000 p90=0.6667 | worst_year med=-0.0252 p10=-0.0668 p90=0.0408 | p50 med=0.1439 p5 med=-0.0120 zero_share med=0.0000
+===== HALF even parity=0 main_n=1685 =====
+FUNNEL W4 even univ_main=1685 signals=123 signal_entry_days=103 band=[0.96,0.97] rp60<=0.5
+EQW even terminal=1.3691 mdd=-0.3088 years=2021=1.2597 2022=0.9411 2023=1.0264 2024=1.0123 2025=1.3070 2026=0.8505 expect2517=1.3691
+REPRO_ASSERT even w4_med05=1.6787 expect2517=1.6787 trades_med=85 trades_range=84..85 open_end_med=0
+FULL even cost=0.0025 med=2.0402 p10=1.7934 p90=2.2725 mdd_seed_med=-0.3553 mdd_worst=-0.4135 seg21-23=1.9516 seg24-26=1.0504 yrs=2021:1.2752,2022:1.4317,2023:1.1113,2024:1.0303,2025:1.3109,2026:0.7687 eqw=1.3691 diff_vs_eqw=+0.6711 ratio_vs_eqw=1.4902 trades_med=85 trades_range=84..85
+FULL even cost=0.005 med=1.6787 p10=1.4756 p90=1.8698 mdd_seed_med=-0.3830 mdd_worst=-0.4392 seg21-23=1.8086 seg24-26=0.9316 yrs=2021:1.2479,2022:1.3695,2023:1.1004,2024:0.9986,2025:1.2813,2026:0.7215 eqw=1.3691 diff_vs_eqw=+0.3096 ratio_vs_eqw=1.2262 trades_med=85 trades_range=84..85
+FULL even cost=0.01 med=1.1350 p10=0.9976 p90=1.2664 mdd_seed_med=-0.4369 mdd_worst=-0.4885 seg21-23=1.5525 seg24-26=0.7323 yrs=2021:1.1950,2022:1.2529,2023:1.0788,2024:0.9378,2025:1.2241,2026:0.6347 eqw=1.3691 diff_vs_eqw=-0.2341 ratio_vs_eqw=0.8290 trades_med=85 trades_range=84..85
+FULL_WEEKLY even nweeks=303 wk_t_vs0_seed_med=1.242 wk_t_vsEQW_seed_med=0.303 wk_t_vsEQW_seed_p10=0.092 wk_t_vsEQW_seed_p90=0.461 (ISO year-week)
+YEAR_EQW even nyears=6 mean=0.06615 std=0.18006 p5=-0.1269 p10=-0.1042 p25=-0.0411 p50=0.0193 p75=0.2013 p90=0.2833 p95=0.2952 min=-0.1495 max=0.3070 win_share=0.6667 neg_share=0.3333 zero_share=0.0000 worst2_mean=-0.1042 best2_mean=0.2833
+YEAR_MEDCURVE even cost=0.0025 nyears=6 mean=0.14730 std=0.22784 p5=-0.1671 p10=-0.1013 p25=0.0506 p50=0.1933 p75=0.3109 p90=0.3500 p95=0.3635 min=-0.2330 max=0.3771 win_share=0.8333 neg_share=0.1667 zero_share=0.0000 beat_eqw_share=0.8333 worst2_mean=-0.1013 best2_mean=0.3500 worst_year=2026:-0.2330 best_year=2022:0.3771 vsEQW p5diff=-0.0403 p50diff=+0.1739 windiff=+0.1667
+YEAR_MEDCURVE even cost=0.005 nyears=6 mean=0.11265 std=0.22843 p5=-0.2112 p10=-0.1413 p25=0.0240 p50=0.1742 p75=0.2818 p90=0.3051 p95=0.3110 min=-0.2812 max=0.3170 win_share=0.6667 neg_share=0.3333 zero_share=0.0000 beat_eqw_share=0.3333 worst2_mean=-0.1413 best2_mean=0.3051 worst_year=2026:-0.2812 best_year=2022:0.3170 vsEQW p5diff=-0.0844 p50diff=+0.1548 windiff=+0.0000
+YEAR_ROW even year=2021 partial_from_01-04 w4_ret=0.2479 eqw_ret=0.2597 diff=-0.0117
+YEAR_ROW even year=2022 full w4_ret=0.3170 eqw_ret=-0.0589 diff=+0.3760
+YEAR_ROW even year=2023 full w4_ret=0.1004 eqw_ret=0.0264 diff=+0.0740
+YEAR_ROW even year=2024 full w4_ret=-0.0014 eqw_ret=0.0123 diff=-0.0137
+YEAR_ROW even year=2025 full w4_ret=0.2931 eqw_ret=0.3070 diff=-0.0139
+YEAR_ROW even year=2026 partial_Jan-Nov_to_11-30 w4_ret=-0.2812 eqw_ret=-0.1495 diff=-0.1316
+WORST2 even rank=1 year=2026 ret=-0.2812 eqw_same_year=-0.1495 diff=-0.1316
+WORST2 even rank=2 year=2024 ret=-0.0014 eqw_same_year=0.0123 diff=-0.0137
+BEST2 even rank=1 year=2022 ret=0.3170 eqw_same_year=-0.0589 diff=+0.3760
+BEST2 even rank=2 year=2025 ret=0.2931 eqw_same_year=0.3070 diff=-0.0139
+YEAR_MEDCURVE even cost=0.01 nyears=6 mean=0.04704 std=0.23153 p5=-0.2923 p10=-0.2156 p25=-0.0270 p50=0.1369 p75=0.2020 p90=0.2198 p95=0.2276 min=-0.3689 max=0.2353 win_share=0.6667 neg_share=0.3333 zero_share=0.0000 beat_eqw_share=0.3333 worst2_mean=-0.2156 best2_mean=0.2198 worst_year=2026:-0.3689 best_year=2025:0.2353 vsEQW p5diff=-0.1654 p50diff=+0.1176 windiff=+0.0000
+WORST2_EQW even rank=1 year=2026 eqw_ret=-0.1495 w4_same_year=-0.2812 diff=-0.1316
+WORST2_EQW even rank=2 year=2022 eqw_ret=-0.0589 w4_same_year=0.3170 diff=+0.3760
+YEAR_DIFF even w4_minus_eqw_yearly mean=0.04650 std=0.17418 p5=-0.1022 p10=-0.0728 p25=-0.0139 p50=-0.0127 p75=0.0526 p90=0.2250 p95=0.3005 min=-0.1316 max=0.3760 beat_share=0.3333 neg_share=0.6667 worst2_overlap_years=1/2
+YEAR_SEG even 2021-2023 nyears=3 w4 mean=0.22179 p5=0.1152 p50=0.2479 p95=0.3101 min=0.1004 win=1.0000 zero=0.0000 beat_eqw=0.6667 | eqw mean=0.07571 p5=-0.0504 p50=0.0264 p95=0.2363 min=-0.0589 win=0.6667
+YEAR_SEG even 2024-2026 nyears=3 w4 mean=0.00350 p5=-0.2532 p50=-0.0014 p95=0.2636 min=-0.2812 win=0.3333 zero=0.0000 beat_eqw=0.0000 | eqw mean=0.05659 p5=-0.1334 p50=0.0123 p95=0.2775 min=-0.1495 win=0.6667
+YEAR_POOLED_SEEDYEAR even cost=0.005 n=180 mean=0.11294 std=0.21418 p5=-0.2877 p10=-0.2658 p25=-0.0014 p50=0.1004 p75=0.2581 p90=0.3215 p95=0.4122 min=-0.3314 max=0.5472 win_share=0.6667 neg_share=0.3333 zero_share=0.0000 (correlated seed-years, sensitivity only)
+YEAR_PERSEED even win_share med=0.6667 p10=0.6667 p90=0.6667 | beat_eqw med=0.3333 p10=0.3333 p90=0.3333 | worst_year med=-0.2785 p10=-0.3055 p90=-0.2141 | p50 med=0.1742 p5 med=-0.2092 zero_share med=0.0000
+NOTE descriptive yearly only; no new rule/threshold/split; W4 single sleeve only; formal_pass=0; rolling_oos unverified
+DONE
