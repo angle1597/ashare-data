@@ -1,0 +1,33 @@
+/home/hatch/workspace/helper3081_3085/3081_确定性选股对照/run.py:46: RuntimeWarning: All-NaN slice encountered
+  hi60 = np.full_like(C, np.nan); hi60[59:] = np.nanmax(sw(Hf, 60, axis=0), axis=2)
+DATA T=1500 N=3446 2020-09-28..2026-12-08
+FULL window 2021-01-04..2026-11-30 days=1431
+FUNNEL cand/day median=4.0 mean=5.89 zero_days=203/1430 elig/day median=2856 cand_total=8425 cand_max=108 cand_p90=12.0 cand_p99=59.1
+REPLICA_CHECK cand_median_target=4.0 cand_mean_target=5.89 zero_target=203/1430
+BURST_DAYS n=42/1430 share=0.0294 cand_on_burst=2035 skipped_entry_days_in_window=42
+REPLICA_3071_VARIANT med=2.7307 p10=2.1614 p90=3.7849 dd_med=-0.2797 trades_med=911 target_med=2.7307 target_p10=2.1614 target_dd=-0.2797
+REPLICA_OK variant med=2.7307
+DET_FULL term=2.3442 dd=-0.3350 trades=910 open_at_end=3 burst_entry_trades=0
+DET_VS_RANDOM30 med=2.7307 p10=2.1614 p90=3.7849 min=1.6762 max=4.1124 det_minus_med=-0.3865 ratio=0.8585 det_percentile=26.7 seeds_below=8/30
+DET_DD_VS_RANDOM dd_med=-0.2797 det_dd=-0.3350 trades_med=911 det_trades=910
+ENTRY_SH_SHARE det=0.7152 (n=913) random30_median=0.5720 random30_min=0.5554 random30_max=0.5853
+SEG 2021-23 det_term=1.4698 det_dd=-0.2705 det_trades=448 | random_med=1.5217 p10=1.4058 p90=1.8486 det_minus_med=-0.0519 det_percentile=40.0 seeds_below=12/30
+SEG 2024-26 det_term=1.5700 det_dd=-0.2792 det_trades=458 | random_med=1.7074 p10=1.4972 p90=2.0095 det_minus_med=-0.1374 det_percentile=23.3 seeds_below=7/30
+YEAR 2021 2021-01-04..2021-12-31 burst_sig_days=0 det_term=1.1922 det_dd=-0.1240 det_trades=118 | random_med=1.1985 p10=1.1541 p90=1.2409 det_minus_med=-0.0063 det_percentile=43.3 seeds_below=13/30
+YEAR 2022 2022-01-04..2022-12-30 burst_sig_days=1 det_term=1.1101 det_dd=-0.1515 det_trades=164 | random_med=1.1476 p10=1.0635 p90=1.2307 det_minus_med=-0.0374 det_percentile=30.0 seeds_below=9/30
+YEAR 2023 2023-01-03..2023-12-29 burst_sig_days=1 det_term=1.0287 det_dd=-0.2234 det_trades=156 | random_med=1.0513 p10=1.0055 p90=1.1116 det_minus_med=-0.0227 det_percentile=23.3 seeds_below=7/30
+YEAR 2024 2024-01-02..2024-12-31 burst_sig_days=36 det_term=1.0666 det_dd=-0.2584 det_trades=142 | random_med=1.1425 p10=1.0734 p90=1.2740 det_minus_med=-0.0759 det_percentile=6.7 seeds_below=2/30
+YEAR 2025 2025-01-02..2025-12-31 burst_sig_days=2 det_term=1.6239 det_dd=-0.1507 det_trades=177 | random_med=1.5663 p10=1.4398 p90=1.8817 det_minus_med=+0.0576 det_percentile=70.0 seeds_below=21/30
+YEAR 2026 2026-01-05..2026-11-30 burst_sig_days=2 det_term=0.8938 det_dd=-0.2692 det_trades=130 | random_med=0.8494 p10=0.7923 p90=0.8895 det_minus_med=+0.0444 det_percentile=90.0 seeds_below=27/30
+RANDOM_CONTROL med=0.6881 p10=0.4710 det_incr=1.6561 (3071随机版增量=2.0426)
+BOOTSTRAP det_trades_p10=1.4968 det_trades=910 (3071 seed0随机版=1.8054)
+EW_ELIG_COARSE terminal=1.5171 det_excess_ratio=+0.5452 random_med_excess_ratio=+0.8000
+WEEKLY deterministic vs elig_coarseEW n=302 excess=0.00144 t=0.9289 p~0.3530
+WEEKLY random_median_curve vs elig_coarseEW n=302 excess=0.00195 t=1.3381 p~0.1809
+FIVE deterministic lines=[True, True, True, True, True] score=5/5 (det_term>1.44, det_seg_both>1, random30_p10>1, det_incr>0.2, boot_det_p10>1)
+HALF odd det_term=1.9616 det_dd=-0.2895 det_trades=752 det_seg=1.3240/1.4475 | random_med=2.0166 p10=1.8502 p90=2.4628 det_minus_med=-0.0550 det_percentile=26.7 seeds_below=8/30 random_control=0.6693 det_incr=1.2923 boot_det_p10=1.4144 lines=[True, True, True, True, True] score=5/5
+HALF even det_term=2.4260 det_dd=-0.2186 det_trades=689 det_seg=1.4769/1.8849 | random_med=2.3861 p10=2.2883 p90=2.6183 det_minus_med=+0.0399 det_percentile=60.0 seeds_below=18/30 random_control=0.6466 det_incr=1.7795 boot_det_p10=1.9805 lines=[True, True, True, True, True] score=5/5
+GATE det_full_five=True both_halves_five=True odd_det=1.9616 even_det=2.4260
+TRIALS configs=1 (lexicographic deterministic selection vs 3071 random); no threshold/sort-key scan, all reported
+formal_pass=1
+ELAPSED_SEC 47.2
