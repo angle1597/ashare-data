@@ -3087,8 +3087,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 2348. 2343重跑覆盖判据：清单变更后重跑未覆盖全部差异项处置，未全覆盖维持NO_GO+STOP，只判据不下单。交付 research/helper/2348_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 08:17 清单事前冻结+变更后重冻结+重跑覆盖全部差异项+复核全覆盖才启用，未全覆盖维持NO_GO+STOP，checks13/13，正式过线0（2348_任务）。
 
 ### BS节（自续写 2026-12-14 08:17，2344-2348全交、正式过线0；按2344版本变更/2345时点留痕/2346复核独立，只派开盘前能改变执行的实证，不扫阈值救活、不换分半方式）
-2349. 2344版本重跑一致性判据：版本变更重冻结后重跑哈希不一致处置，不一致维持未落地NO_GO+STOP，只判据不改代码。交付 research/helper/2349_任务/（report.md+run.py+output.txt，按P2固定表）
-2350. 2345留痕核验独立判据：取证时点留痕核验人与取证人同源处置，同源维持NO_GO+STOP，只判据不下单。交付 research/helper/2350_任务/（report.md+run.py+output.txt，按P2固定表）
-2351. 2346复核意见分歧裁定判据：变更理由复核分歧未裁定处置，未裁定维持fail-closed，只判据不下单。交付 research/helper/2351_任务/（report.md+run.py+output.txt，按P2固定表）
-2352. 2347复核人独立判据：裁定理由复核人与裁定人同人处置，同人维持fail-closed，只判据不下单。交付 research/helper/2352_任务/（report.md+run.py+output.txt，按P2固定表）
-2353. 2348覆盖清单冻结判据：重跑覆盖清单未事前冻结处置，未冻结维持NO_GO+STOP，只判据不下单。交付 research/helper/2353_任务/（report.md+run.py+output.txt，按P2固定表）
+2349. 2344版本重跑一致性判据：版本变更重冻结后重跑哈希不一致处置，不一致维持未落地NO_GO+STOP，只判据不改代码。交付 research/helper/2349_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 08:30 版本重冻结+重跑输入一致+哈希与基线一致+判定前留痕才启用，哈希不一致维持未落地NO_GO+STOP，checks13/13，正式过线0（2349_任务）。
+2350. 2345留痕核验独立判据：取证时点留痕核验人与取证人同源处置，同源维持NO_GO+STOP，只判据不下单。交付 research/helper/2350_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 08:30 取证/核验身份时点可核验+核验人非同源+判定前独立完成才启用，同源维持NO_GO+STOP，checks13/13，正式过线0（2350_任务）。
+2351. 2346复核意见分歧裁定判据：变更理由复核分歧未裁定处置，未裁定维持fail-closed，只判据不下单。交付 research/helper/2351_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 08:30 分歧清单冻结+裁定规则事前明确+全部已裁定+复核全覆盖才启用，未裁定fail-closed，checks13/13，正式过线0（2351_任务）。
+2352. 2347复核人独立判据：裁定理由复核人与裁定人同人处置，同人维持fail-closed，只判据不下单。交付 research/helper/2352_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 08:30 裁定/复核人身份冻结+复核人异于裁定人+理由独立出具才启用，同人fail-closed，checks13/13，正式过线0（2352_任务）。
+2353. 2348覆盖清单冻结判据：重跑覆盖清单未事前冻结处置，未冻结维持NO_GO+STOP，只判据不下单。交付 research/helper/2353_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 08:30 覆盖清单事前冻结+冻结早于重跑+按清单执行+复核未事后改动才启用，未冻结维持NO_GO+STOP，checks13/13，正式过线0（2353_任务）。
+
+### BT节（自续写 2026-12-14 08:30，2349-2353全交、正式过线0；按2349哈希一致/2350核验独立/2351分歧裁定，只派开盘前能改变执行的实证，不扫阈值救活、不换分半方式）
+2354. 2349哈希基线冻结判据：重跑哈希基线未事前冻结处置，未冻结维持未落地NO_GO+STOP，只判据不改代码。交付 research/helper/2354_任务/（report.md+run.py+output.txt，按P2固定表）
+2355. 2350同源判定标准判据：核验同源判定标准未事前冻结处置，未冻结维持NO_GO+STOP，只判据不下单。交付 research/helper/2355_任务/（report.md+run.py+output.txt，按P2固定表）
+2356. 2351裁定规则变更判据：分歧裁定规则事后变更处置，未重冻结重裁维持fail-closed，只判据不下单。交付 research/helper/2356_任务/（report.md+run.py+output.txt，按P2固定表）
+2357. 2352身份冻结变更判据：裁定/复核人身份冻结后变更处置，未重冻结重核维持fail-closed，只判据不下单。交付 research/helper/2357_任务/（report.md+run.py+output.txt，按P2固定表）
+2358. 2353清单改动复核判据：覆盖清单事后改动复核未覆盖处置，未全覆盖维持NO_GO+STOP，只判据不下单。交付 research/helper/2358_任务/（report.md+run.py+output.txt，按P2固定表）
