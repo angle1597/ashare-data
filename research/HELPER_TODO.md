@@ -3703,8 +3703,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 2815. DAILY_2026-12-14夜间十更：汇总今日打勾/正式过线0/明日纸面优先，更新 research/helper/DAILY_2026-12-14.md 并留2815_topic三件。交付 research/helper/2815_topic/（report.md、run.py、output.txt） ✅ 2026-12-14 21:40 DAILY夜间十更正式过线0、fail-closed维持纸面0/30、今日打勾实测771项（2815_topic）。
 
 ### EL节（自续写 2026-12-14 21:40，2811-2815全交正式过线0；冻结纸面/isST补数/审计，不扫阈值不换分半不包装）
-2816. isST延段补数通道复核：12-09..14 isST/amt/Cf缺口逐字段可得源与fail-closed解除条件清单，只核通道不伪造数据。交付 research/helper/2816_isST延段通道/（report.md、run.py、output.txt）
-2817. W4中盘与62冷门纸面判据合并时钟：两轨30笔主判预计日历时长（历史信号频率）与早退役触发概率复核，诊断不改阈值。交付 research/helper/2817_纸面时钟/（report.md含P2固定表、run.py、output.txt）
-2818. 中盘83与合并247增量归因终版：剔中盘剩余164（2772）与随机同档对照合并判增量来源，formal_pass=0。交付 research/helper/2818_中盘增量归因/（report.md含P2固定表、run.py、output.txt）
-2819. 证伪/观察清单二更：2739后2791-2815新证据并入，列关闭/观察/口径陷阱增量。交付 research/helper/2819_证伪清单二更/（report.md、run.py、output.txt）
-2820. DAILY_2026-12-14夜间十一更与明日交接：汇总打勾/正式过线0/明日第一优先，更新DAILY并留2820_topic三件。交付 research/helper/2820_topic/（report.md、run.py、output.txt）
+2816. isST延段补数通道复核：12-09..14 isST/amt/Cf缺口逐字段可得源与fail-closed解除条件清单，只核通道不伪造数据。交付 research/helper/2816_isST延段通道/（report.md、run.py、output.txt） ✅ 2026-12-14 21:47 延段12766行isST/amount/turnover全0、Cf/valid不可判、本地无可得源，fail-closed维持六项验收全过才解除，formal_pass=0（2816_isST延段通道）。
+2817. W4中盘与62冷门纸面判据合并时钟：两轨30笔主判预计日历时长（历史信号频率）与早退役触发概率复核，诊断不改阈值。交付 research/helper/2817_纸面时钟/（report.md含P2固定表、run.py、output.txt） ✅ 2026-12-14 21:47 两轨30笔中位冷门1.83年/W4中盘2.88年、都到2.88年（约2029-10-30），早退役复核差≤0.0088、冷门自身阈值未核实，formal_pass=0（2817_纸面时钟）。
+2818. 中盘83与合并247增量归因终版：剔中盘剩余164（2772）与随机同档对照合并判增量来源，formal_pass=0。交付 research/helper/2818_中盘增量归因/（report.md含P2固定表、run.py、output.txt） ✅ 2026-12-14 21:47 增量集中中盘（候选份额0.3360贡献净收益份额0.7692、剔中盘剩余对数仅留合并0.0934），选层p=0.0751未校正，formal_pass=0（2818_中盘增量归因）。
+2819. 证伪/观察清单二更：2739后2791-2815新证据并入，列关闭/观察/口径陷阱增量。交付 research/helper/2819_证伪清单二更/（report.md、run.py、output.txt） ✅ 2026-12-14 21:47 2791-2815归类新关闭3/维持观察9/口径陷阱7/无增量6，2739十七方向无一推翻，formal_pass=0（2819_证伪清单二更）。
+2820. DAILY_2026-12-14夜间十一更与明日交接：汇总打勾/正式过线0/明日第一优先，更新DAILY并留2820_topic三件。交付 research/helper/2820_topic/（report.md、run.py、output.txt） ✅ 2026-12-14 21:47 DAILY夜间十一更今日打勾776项正式过线0、fail-closed维持纸面0/30，明日isST补数+BLOCKED记录第一（2820_topic）。
+
+### EM节（自续写 2026-12-14 21:47，2816-2820全交正式过线0；纸面判据补遗+验收器+未核实项补算，不扫阈值不换分半不包装）
+2821. 62冷门纸面预注册补遗：2817示冷门自身早退役/维持阈值本地未找到，纸面0笔前事前写死判据（样本量/阈值/连续查口径），不借用2743数值线直接移植、不看新收益。交付 research/helper/2821_冷门预注册补遗/（report.md、run.py、output.txt）
+2822. 纸面时钟BLOCKED顺延敏感：2817时钟未计数据畅通假设，BLOCKED日数情景（0/30/90/180交易日）下两轨30笔到达日顺延，诊断不改阈值。交付 research/helper/2822_纸面时钟顺延/（report.md含P2固定表、run.py、output.txt）
+2823. 随机同档事件层净均补算：2818随机事件层净均未核实，复算2796随机1000逐笔净均分布与中盘事件净均差，事后选层未校正。交付 research/helper/2823_随机事件层/（report.md含P2固定表、run.py、output.txt）
+2824. isST六项验收器脚本化：2816六项解除条件做成fail-closed验收脚本+当前数据自检（应全FAIL），补数到位后一键判定，不伪造数据。交付 research/helper/2824_isST验收器/（report.md、run.py、output.txt）
+2825. DAILY_2026-12-14夜间十二更与明日交接：汇总打勾/正式过线0/明日第一优先，更新DAILY并留2825_topic三件。交付 research/helper/2825_topic/（report.md、run.py、output.txt）
