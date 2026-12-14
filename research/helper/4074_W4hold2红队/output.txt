@@ -1,0 +1,33 @@
+DATA T=1500 N=3446 2020-09-28..2026-12-08 sym_example=sh600000
+TARGET gap[-0.04,-0.03] rp60<=0.5 hold=2 cost=0.005 claimed_term=3.7165 (4057)
+POOL limit_cand=56953 after_ST_price_finite=53949
+REPLICA_CENTER_HOLD1 n=198 baskets=134 mean%=+0.916 win%=54.5 term=2.7015 dd=-0.3871 basket_mean%=+0.910 basket_t=+1.802 claimed=2.7015
+REPLICA_HOLD2 n=198 baskets=109 mean%=+1.312 win%=54.0 term=3.7165 dd=-0.2835 basket_mean%=+1.499 basket_t=+1.993 claimed=3.7165
+REPLICA_DIFF hold2_term_minus_claimed=+0.000008 center_term_minus_claimed=+0.000013
+BONFERRONI N=81 basket_t=+1.993 p_raw_1sided=0.0231509 p_bonf=1 t_thresh_alpha0.05=3.231
+BONFERRONI N=15000 basket_t=+1.993 p_raw_1sided=0.0231509 p_bonf=1 t_thresh_alpha0.05=4.504
+GRID81 obs_max=9.1732 obs_hold2=3.7165 hold2_rank_desc=5/81 cells_ge_hold2=5 median=1.2107
+PLACEBO_STRUCT memberships=11765 baskets_total=8918
+PLACEBO B=2000 seed=4074 sign_flip_gross_same_trade_all_cells cost=0.005
+PLACEBO_HOLD2_CELL frac_ge_obs=0.0025 p50=0.3890 p95=1.6291 p99=2.6713
+PLACEBO_GRID_MAX frac_ge_obs_hold2=0.0515 frac_ge_obs_gridmax=0.0000 max_p50=1.5624 max_p90=3.0472 max_p95=3.7720 max_p99=5.4293
+SPLIT_ODD n=100 baskets=76 mean%=+1.349 win%=49.0 term=4.1862 dd=-0.2279 basket_mean%=+2.256 basket_t=+2.203
+SPLIT_ODD_VERDICT term_gt1=True mean_gt0=True basket_t=+2.203 (红队判定, 不升级)
+SPLIT_EVEN n=98 baskets=66 mean%=+1.275 win%=59.2 term=1.0677 dd=-0.4365 basket_mean%=+0.334 basket_t=+0.396
+SPLIT_EVEN_VERDICT term_gt1=True mean_gt0=True basket_t=+0.396 (红队判定, 不升级)
+SEGMENT_2021-23 n=78 baskets=42 mean%=+2.180 win%=57.7 term=2.3485 dd=-0.2302 basket_mean%=+2.368 basket_t=+1.818
+SEGMENT_2024-26 n=120 baskets=67 mean%=+0.749 win%=51.7 term=1.5825 dd=-0.2835 basket_mean%=+0.955 basket_t=+1.045
+YEAR_2021 n=23 baskets=13 mean%=+1.748 win%=60.9 term=1.3105 dd=-0.0765 basket_mean%=+2.227 basket_t=+1.514
+YEAR_2022 n=45 baskets=20 mean%=+1.926 win%=53.3 term=1.2277 dd=-0.2302 basket_mean%=+1.493 basket_t=+0.638
+YEAR_2023 n=10 baskets=9 mean%=+4.315 win%=70.0 term=1.4597 dd=-0.0194 basket_mean%=+4.514 basket_t=+1.807
+YEAR_2024 n=23 baskets=15 mean%=+2.560 win%=52.2 term=1.1501 dd=-0.2060 basket_mean%=+1.249 basket_t=+0.573
+YEAR_2025 n=20 baskets=14 mean%=+1.214 win%=60.0 term=1.1259 dd=-0.1173 basket_mean%=+1.005 basket_t=+0.653
+YEAR_2026 n=77 baskets=38 mean%=+0.087 win%=49.4 term=1.2221 dd=-0.2835 basket_mean%=+0.821 basket_t=+0.647
+COST roundtrip=0.25% n=198 baskets=109 mean%=+1.562 term=4.8667 dd=-0.2647 basket_t=+2.325
+COST roundtrip=0.50% n=198 baskets=109 mean%=+1.312 term=3.7165 dd=-0.2835 basket_t=+1.993
+COST roundtrip=0.75% n=198 baskets=109 mean%=+1.062 term=2.8362 dd=-0.3050 basket_t=+1.660
+COST roundtrip=1.00% n=198 baskets=109 mean%=+0.812 term=2.1630 dd=-0.3263 basket_t=+1.328
+COST roundtrip=1.50% n=198 baskets=109 mean%=+0.312 term=1.2554 dd=-0.4042 basket_t=+0.664
+TRIALS this_item: 81-cell placebo x2000 + split2 + segments/years/costs (same cell, no selection); background N>=15000 per task (未逐项核实); post-hoc in-sample, no upgrade
+formal_pass=0
+ELAPSED_SEC 4.7
