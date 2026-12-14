@@ -1,0 +1,26 @@
+/home/hatch/workspace/helper3101_3105/3104_极值顺序诊断/run.py:47: RuntimeWarning: All-NaN slice encountered
+  hi60 = np.full_like(C, np.nan); hi60[59:] = np.nanmax(sw(Hf, 60, axis=0), axis=2)
+DATA T=1500 N=3446 2020-09-28..2026-12-08
+FULL window 2021-01-04..2026-11-30 days=1431
+FUNNEL cand/day median=4.0 mean=5.89 zero_days=203/1430 cand_total=8425
+BURST_DAYS n=42/1430 cand_on_burst=2035
+DET_FULL term=2.3442 dd=-0.3350 trades=910 open_at_end=3 entries=913 entry_sh_share=0.7152 target_term=2.3442 target_trades=910 target_sh=0.7152 target_n=913
+REPLICA_OK det term=2.3442 closed=910 entry_sh_share=0.7152 (n=913)
+REPLICA3099 n=910 mfe_med=+0.0348 mae_med=-0.0283 giveback_med=+0.0314 target_mfe_med=+0.0348 target_mae_med=-0.0283 target_giveback_med=+0.0314
+REPLICA3099_OK 910笔 中位MFE=+0.0348 MAE=-0.0283 回吐中位=+0.0314
+== ORDER_GROUP 极值顺序三组 (MFE日<MAE日=MFE先行 / >为MAE先行 / =同日; 极值日=首次达到) ==
+ORDER mfe_first n=434 share=0.4769 net_mean=-0.0471 net_med=-0.0407 net_win=0.1244 gross_mean=-0.0421 gross_med=-0.0357 mfe_mean=+0.0209 mfe_med=+0.0143 mae_mean=-0.0585 mae_med=-0.0522 giveback_mean=+0.0630 giveback_med=+0.0537 mfe_day_med=2.0 mae_day_med=9.0 gap_med=+5.0 gap_mean=+5.3134 exit_is_mfe_share=0.0000 exit_is_mae_share=0.3410 deferred_n=3
+ORDER mae_first n=476 share=0.5231 net_mean=+0.0592 net_med=+0.0393 net_win=0.8214 gross_mean=+0.0642 gross_med=+0.0443 mfe_mean=+0.0878 mfe_med=+0.0630 mae_mean=-0.0157 mae_med=-0.0120 giveback_mean=+0.0236 giveback_med=+0.0129 mfe_day_med=8.5 mae_day_med=2.0 gap_med=-5.0 gap_mean=-5.3382 exit_is_mfe_share=0.3088 exit_is_mae_share=0.0000 deferred_n=3
+ORDER same_day n=0 share=0.0000 (无样本, 统计量不定义)
+ORDER_ALL n=910 net_mean=+0.0085 net_med=-0.0025 net_win=0.4890 exit_is_mfe_n=147 exit_is_mae_n=148
+== BY_YEAR 入场年: MFE先行占比与净均值 (全组及分组) ==
+YEAR 2021 n=125 mfe_first_n=55 mfe_first_share=0.4400 mae_first_n=70 mae_first_share=0.5600 same_day_n=0 net_mean_all=+0.0140 net_mean_mfe_first=-0.0447 net_med_mfe_first=-0.0440 net_win_mfe_first=0.1273 net_mean_mae_first=+0.0602 net_med_mae_first=+0.0339 net_win_mae_first=0.8000
+YEAR 2022 n=169 mfe_first_n=84 mfe_first_share=0.4970 mae_first_n=85 mae_first_share=0.5030 same_day_n=0 net_mean_all=+0.0047 net_mean_mfe_first=-0.0422 net_med_mfe_first=-0.0325 net_win_mfe_first=0.1667 net_mean_mae_first=+0.0511 net_med_mae_first=+0.0350 net_win_mae_first=0.8000
+YEAR 2023 n=159 mfe_first_n=79 mfe_first_share=0.4969 mae_first_n=80 mae_first_share=0.5031 same_day_n=0 net_mean_all=+0.0032 net_mean_mfe_first=-0.0430 net_med_mfe_first=-0.0371 net_win_mfe_first=0.0886 net_mean_mae_first=+0.0489 net_med_mae_first=+0.0386 net_win_mae_first=0.8625
+YEAR 2024 n=146 mfe_first_n=71 mfe_first_share=0.4863 mae_first_n=75 mae_first_share=0.5137 same_day_n=0 net_mean_all=+0.0059 net_mean_mfe_first=-0.0630 net_med_mfe_first=-0.0705 net_win_mfe_first=0.1408 net_mean_mae_first=+0.0711 net_med_mae_first=+0.0631 net_win_mae_first=0.7733
+YEAR 2025 n=184 mfe_first_n=69 mfe_first_share=0.3750 mae_first_n=115 mae_first_share=0.6250 same_day_n=0 net_mean_all=+0.0261 net_mean_mfe_first=-0.0359 net_med_mfe_first=-0.0349 net_win_mfe_first=0.1014 net_mean_mae_first=+0.0634 net_med_mae_first=+0.0393 net_win_mae_first=0.8435
+YEAR 2026 n=127 mfe_first_n=76 mfe_first_share=0.5984 mae_first_n=51 mae_first_share=0.4016 same_day_n=0 net_mean_all=-0.0079 net_mean_mfe_first=-0.0538 net_med_mfe_first=-0.0439 net_win_mfe_first=0.1184 net_mean_mae_first=+0.0605 net_med_mae_first=+0.0445 net_win_mae_first=0.8431
+NOTE 极值顺序事后可知: MFE/MAE及其出现日须整段持仓走完才确定, 持仓中途无法知道当前高/低点是否即最终极值; 含定义性成分: 出场日收盘为全程最高(MFE日=出场日)则必MAE先行或同日且回吐=0, 出场日为全程最低(MAE日=出场日)则必MFE先行或同日, 分组与到期收益的关联部分由此机械产生. 不据此设计任何出场规则 (止盈/止损/顺序触发出场均为新试验, 须另登记计数并做分半验证).
+TRIALS count=1 (本极值顺序诊断一项; 不新增出场规则/不调参/不扫阈值)
+formal_pass=0
+ELAPSED_SEC 7.4
