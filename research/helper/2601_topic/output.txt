@@ -1,0 +1,217 @@
+INPUT /home/hatch/workspace/18w-work/data/cache_full5_v2.npz sha256=d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605 bytes=83061558
+INPUT /home/hatch/workspace/18w-work/bs_aligned_v2.npz sha256=9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf bytes=28960007
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446 main_odd=1761 main_even=1685 nav=2021-01-04..2026-11-30 ndays=1431
+PARAMS_DET_COLD Hd=10d K=8 price_RAW>=3 amt_pct<=0.2 r20_pct>0.6 off60_pct<=0.2 gate=MA20above nhist>=120 (基线原样不扰动)
+DIV daily_bs preclose=除息/除权参考价; div=prevclose_raw-preclose*J(J=面板ratio跳变,送转倍数); y=div/prevclose_raw; 事件y>0.0005; 现金闲置至离场; 主报税前附20%红利税敏感性
+NOTE 2601只诊断: 先assert复现2596全样本top5 share_net奇0.5819/偶0.4716, 再逐年(2021-2026残年标注)拆池top5占比奇偶; 主判据=段池化share_pos 2024-26减2021-23奇偶同向, share_net次判据, 2024-25附报; 逐年净对数<=0时share_net=NA; 不换分半不扫阈值不挑年, formal_pass=0
+NOTE 2596只诊断: 池本身=同池随机袖30种子期望贡献排序剔top1/top2/top5, 期望对数+逐种子两读法同报; 2592段保留作基线对照. 2592只诊断: 2587引擎原样+奇偶全样本个股归因剔top1/top2/top5复核, 基线assert后拆det对同池随机期望; 剔除=归因账面扣除excess非重跑反事实; 不换分半不扫阈值不挑剔除档, 不判五线不报过线候选, 正式过线=0; 执行/真实滑点/滚动样本外未核实
+NOTE 2581基线只诊断: 2574引擎原样, 基线assert(det/同池随机袖终值奇1.9249/1.9079 偶2.3037/2.0872)后逐年拆冷门det对同池随机增量奇偶; 不换分半不扫阈值, 不判五线不报过线候选, 正式过线=0; 执行/真实滑点/滚动样本外未核实
+EQW odd terminal=1.3569 mdd=-0.3073
+EQW even terminal=1.3691 mdd=-0.3088
+INPUT /home/hatch/workspace/18w-work/data/daily_bs.parquet sha256=4d6797284bb9cd15b0b4044c6f996a88a2e5af87bc4ee23774bc174cb2cc2fbc bytes=194997967
+DIV_ALIGN parquet_rows=6648798 matched_panel=4737721 PRE_finite=4737721 RAW_finite=4737721
+DIV_FUNNEL window_main_stockdays_with_preclose=4528548 events_y_gt_0.0005=14725 cash_only=14153 split_plus_cash=572 neg_y_lt_-0.0005=478 payer_stocks=2798 of main=3446
+DIV_THRESH_SENS y>0.0001 events=14787 (只报计数, 不挑阈值)
+DIV_THRESH_SENS y>0.001 events=14523 (只报计数, 不挑阈值)
+DIV_YIELD cash n=14153 mean=0.0167 quantiles=0:0.0005,0.1:0.0029,0.25:0.0060,0.5:0.0123,0.75:0.0227,0.9:0.0366,0.99:0.0685,1:0.3110
+DIV_YIELD split_cash n=572 mean=0.0101 quantiles=0:0.0005,0.1:0.0012,0.25:0.0027,0.5:0.0067,0.75:0.0120,0.9:0.0209,0.99:0.0487,1:0.0910
+DIV_YIELD all n=14725 mean=0.0164 quantiles=0:0.0005,0.1:0.0028,0.25:0.0058,0.5:0.0120,0.75:0.0224,0.9:0.0363,0.99:0.0681,1:0.3110
+DIV_AMOUNT cash_only div_per_share quantiles=0:0.0100,0.25:0.0700,0.5:0.1500,0.75:0.3000,0.99:2.0000,1:30.8800 frac_multiple_0.01=1.0000
+DIV_VALIDATE cash_exdiv_close_ret mean=-0.0170 median=-0.0161 mean_y=0.0167 ret_plus_y_mean=-0.0003 split_cash ret_mean=-0.0030 ret_plus_y_mean=0.0071 JunJul_nonevent_ret_mean=0.0002 n=798591
+DIV_YEAR 2021 events=2113 cash=1968 stocks=2057 mean_y=0.0164
+DIV_YEAR 2022 events=2098 cash=1943 stocks=2037 mean_y=0.0183
+DIV_YEAR 2023 events=2120 cash=2020 stocks=2027 mean_y=0.0172
+DIV_YEAR 2024 events=2720 cash=2662 stocks=2253 mean_y=0.0183
+DIV_YEAR 2025 events=2889 cash=2837 stocks=2186 mean_y=0.0150
+DIV_YEAR 2026 events=2785 cash=2723 stocks=2094 mean_y=0.0142
+DIV_MONTH events_by_month=01:199,02:62,03:45,04:384,05:2581,06:5470,07:3151,08:746,09:781,10:671,11:377,12:258
+GATE gate_open_days=817/1430 nweeks=303
+DIV_HALF odd events=7489 cash=7174 mean_y=0.0164 payer_stocks=1430
+FUNNEL COLD odd univ_main=1761 elig_stockdays=1999421 cand_stockdays=4368 gate_open_days=817/1430 tradable_stockdays=2940
+FUNNEL W4 odd signals=124 signal_entry_days=106 band=[0.96,0.97] rp60<=0.5 price>=3
+EQW_ADJ odd baseline=1.3569 gross_adj=1.4635 uplift_ratio=1.0786 ann_uplift=0.0134 mdd_adj=-0.2997 events_in_ew=7480 yearly_adj=2021:1.2617,2022:0.9587,2023:1.0403,2024:1.0369,2025:1.3230,2026:0.8478
+SLEEVE odd baseline cost=0.0025 merge_med=2.5947 p10=2.3820 p90=2.8091 mdd_seed_med=-0.1385 mdd_worst=-0.1654 seg21-23=1.6957 seg24-26=1.5125 yrs=2021:1.1588,2022:1.2308,2023:1.2266,2024:1.1049,2025:1.2639,2026:1.0982 det_cold=2.2212 w4_med=2.6602 wk_t_vs0=2.729 wk_t_diff_vs_eqw=1.212 wk_t_diff_vs_eqw_adj=1.057
+SLEEVE odd baseline cost=0.005 merge_med=2.1381 p10=1.9627 p90=2.3154 mdd_seed_med=-0.1464 mdd_worst=-0.1719 seg21-23=1.5536 seg24-26=1.3604 yrs=2021:1.1315,2022:1.1783,2023:1.2027,2024:1.0711,2025:1.2216,2026:1.0542 det_cold=1.8854 w4_med=2.1283 wk_t_vs0=2.222 wk_t_diff_vs_eqw=0.816 wk_t_diff_vs_eqw_adj=0.661
+SLEEVE odd baseline cost=0.01 merge_med=1.4534 p10=1.3338 p90=1.5746 mdd_seed_med=-0.1660 mdd_worst=-0.2003 seg21-23=1.3042 seg24-26=1.1018 yrs=2021:1.0788,2022:1.0798,2023:1.1563,2024:1.0070,2025:1.1415,2026:0.9716 det_cold=1.3622 w4_med=1.3602 wk_t_vs0=1.192 wk_t_diff_vs_eqw=0.023 wk_t_diff_vs_eqw_adj=-0.132
+DIV_CAPTURE odd baseline cold_trades=512 cold_with_div=16 cold_div_frac_sum@0.5=0.0000 w4_trades_med=97 w4_with_div_med=0 w4_div_frac_sum_med=0.0000
+SLEEVE odd tax20 cost=0.0025 merge_med=2.6219 p10=2.4070 p90=2.8386 mdd_seed_med=-0.1386 mdd_worst=-0.1654 seg21-23=1.7085 seg24-26=1.5168 yrs=2021:1.1617,2022:1.2349,2023:1.2287,2024:1.1063,2025:1.2659,2026:1.0981 det_cold=2.2680 w4_med=2.6602 wk_t_vs0=2.757 wk_t_diff_vs_eqw=1.234 wk_t_diff_vs_eqw_adj=1.080
+SLEEVE odd tax20 cost=0.005 merge_med=2.1604 p10=1.9831 p90=2.3396 mdd_seed_med=-0.1464 mdd_worst=-0.1719 seg21-23=1.5654 seg24-26=1.3642 yrs=2021:1.1344,2022:1.1823,2023:1.2047,2024:1.0725,2025:1.2234,2026:1.0541 det_cold=1.9249 w4_med=2.1283 wk_t_vs0=2.250 wk_t_diff_vs_eqw=0.838 wk_t_diff_vs_eqw_adj=0.683
+SLEEVE odd tax20 cost=0.01 merge_med=1.4684 p10=1.3476 p90=1.5909 mdd_seed_med=-0.1661 mdd_worst=-0.2004 seg21-23=1.3141 seg24-26=1.1048 yrs=2021:1.0816,2022:1.0835,2023:1.1582,2024:1.0084,2025:1.1432,2026:0.9715 det_cold=1.3904 w4_med=1.3602 wk_t_vs0=1.220 wk_t_diff_vs_eqw=0.044 wk_t_diff_vs_eqw_adj=-0.111
+DIV_CAPTURE odd tax20 cold_trades=512 cold_with_div=16 cold_div_frac_sum@0.5=0.1851 w4_trades_med=97 w4_with_div_med=0 w4_div_frac_sum_med=0.0000
+REPRO_ASSERT odd merge_med05=2.1381 expect=2.1381 det05=1.8854 expect=1.8854 eqw=1.3569 expect=1.3569 OK
+W4_SEED_UPLIFT odd tax20 @0.5 ratio med=1.0000 p10=1.0000 p90=1.0000 frac_gt1=0.0000 max=1.0000
+UPLIFT odd tax20 cost=0.0025 merge 2.5947->2.6219 ratio=1.0105 ann=0.0018 det 2.2212->2.2680 ratio=1.0211 ann=0.0037 w4 2.6602->2.6602 ratio=1.0000 ann=0.0000
+UPLIFT odd tax20 cost=0.005 merge 2.1381->2.1604 ratio=1.0104 ann=0.0018 det 1.8854->1.9249 ratio=1.0209 ann=0.0037 w4 2.1283->2.1283 ratio=1.0000 ann=0.0000
+UPLIFT odd tax20 cost=0.01 merge 1.4534->1.4684 ratio=1.0103 ann=0.0018 det 1.3622->1.3904 ratio=1.0207 ann=0.0036 w4 1.3602->1.3602 ratio=1.0000 ann=0.0000
+REPRO2570 odd tax20_merge_med05=2.1604 expect=2.1604 OK
+COLD_RAND odd samepool det_term=1.9249 rand_med=1.9079 p10=1.6296 p90=2.2492 mean=1.9531 det_inc_vs_med=+0.0170 det_pctile30=56.7 frac_rand_ge_det=0.4333 trades_med=513 merged_rand_med=2.1685 rand_inc_merged=-0.0081 wk_t_det_vs_randmed=0.124 seeds=30 tax20@0.5
+COLD_RAND odd elig det_term=1.9249 rand_med=0.9979 p10=0.7157 p90=1.5133 mean=1.0271 det_inc_vs_med=+0.9270 det_pctile30=100.0 frac_rand_ge_det=0.0000 trades_med=720 merged_rand_med=1.5578 rand_inc_merged=+0.6027 wk_t_det_vs_randmed=1.662 seeds=30 tax20@0.5
+REPRO2570_RAND odd samepool_merged_med=2.1685 expect=2.1685 elig_merged_med=1.5578 expect=1.5578 OK
+W4_RAND odd w4_med=2.1283 p10=1.7870 p90=2.4812 trades_med=97 lot_f_med=0.9520 randmain_med=0.7122 p10=0.4579 p90=0.9515 mean=0.7140 trades_med=96 lot_f_med=0.9555 pool_days=106 pool_sz_med=1458 w4_inc_vs_randmain_med=+1.4161 pair_frac_w4_gt_rand=1.0000 wk_t_w4med_vs_randmed=2.026 seeds=30 tax20@0.5
+COMBO odd M_det_w4_med=2.1604 M_randcold_w4_med=2.1685 M_det_randw4_med=1.2168 M_randcold_randw4_med=1.2328 (中位差非加性, 逐种子Shapley才精确加总)
+SHAPLEY odd total_inc_vs_double_random mean=+0.9500 med=+0.9604 cold mean=-0.0105 med=+0.0054 p10=-0.1343 p90=+0.1306 frac_pos=0.5667 share_of_mean_total=-0.0111 | w4 mean=+0.9605 med=+0.9543 p10=+0.6691 p90=+1.2533 frac_pos=1.0000 share_of_mean_total=1.0111
+LOGDECOMP odd samepool merged log_inc med=+0.0028 mean=-0.0040 = 0.5*log(det/randcold) med=+0.0044 mean=-0.0030 + rebal_bonus_log_ratio med=-0.0005 mean=-0.0010 (逐种子恒等式; 中位分量和与中位总和差=+0.0012 非加性残差)
+PAIRED_SAMEPOOL odd merged_inc_paired_seed med=+0.0065 mean=-0.0130 frac_pos=0.5667 vs median_diff_rand_inc=-0.0081 (2570口径)
+REPRO2574_SLEEVE odd det_term=1.9249 expect=1.9249 samepool_rand_med=1.9079 expect=1.9079 inc=+0.0170 expect=+0.0170 OK
+YEAR2581 odd 2021 ndays=243 det_mult=1.0236 rand_med=1.0250 p10=1.0195 p90=1.0318 inc_diff=-0.0014 log_inc=-0.0014 log_inc_seed_med=-0.0014 det_pctile30=36.7 frac_rand_ge_det=0.6333
+YEAR2581 odd 2022 ndays=242 det_mult=1.1476 rand_med=1.1640 p10=1.1204 p90=1.2017 inc_diff=-0.0164 log_inc=-0.0142 log_inc_seed_med=-0.0142 det_pctile30=33.3 frac_rand_ge_det=0.6667
+YEAR2581 odd 2023 ndays=242 det_mult=1.0804 rand_med=1.0556 p10=0.9938 p90=1.0832 inc_diff=+0.0249 log_inc=+0.0233 log_inc_seed_med=+0.0233 det_pctile30=86.7 frac_rand_ge_det=0.1333
+YEAR2581 odd 2024 ndays=242 det_mult=1.0939 rand_med=1.0650 p10=0.9748 p90=1.1592 inc_diff=+0.0288 log_inc=+0.0267 log_inc_seed_med=+0.0267 det_pctile30=70.0 frac_rand_ge_det=0.3000
+YEAR2581 odd 2025 ndays=243 det_mult=1.4148 rand_med=1.4592 p10=1.3290 p90=1.7643 inc_diff=-0.0443 log_inc=-0.0309 log_inc_seed_med=-0.0309 det_pctile30=40.0 frac_rand_ge_det=0.6000
+YEAR2581 odd 2026残年 ndays=219 det_mult=0.9800 rand_med=0.9737 p10=0.9249 p90=1.0581 inc_diff=+0.0062 log_inc=+0.0064 log_inc_seed_med=+0.0064 det_pctile30=53.3 frac_rand_ge_det=0.4667
+SEG2581 odd 2021-23 det_mult=1.2692 rand_med=1.2419 log_inc=+0.0217
+SEG2581 odd 2024-26 det_mult=1.5166 rand_med=1.5326 log_inc=-0.0105
+SEG2581 odd 2024-25 det_mult=1.5476 rand_med=1.5597 log_inc=-0.0078
+CONC2581 odd pos_years=[2023, 2024, 2026] neg_years=[2021, 2022, 2025] pos_sum=+0.0564 neg_sum=-0.0464 yearly_log_inc_sum=+0.0099 full_log_inc=+0.0089 resid=+0.0011 top1=2024:+0.0267 share_pos=0.4735 top2=[2024, 2023] share_pos=0.8865 n_pos=3/6
+ATTR2592 odd det_term=1.9249 rand_med=1.9079 headline_log_inc=+0.0089 det_log=+0.6549 rand_mean_log=+0.6609 rand_geomean_term=1.9365 net_excess_vs_meanlog=-0.0060 bridge_median_minus_meanlog=+0.0149 scale_to_headline=None addup_assert=OK
+CONC2592 odd union=365 pos_excess_n=198 neg_excess_n=166 pos_sum=+0.5527 neg_sum=-0.5587 det_held=304 det_held_pos_excess=156 frac=0.5132 median_excess_det_held=+0.0000 median_excess_union=+0.0001
+TOP2592 odd rank=1 code=sh603021 excess=+0.0590 excess_scaled_headline=None det_contrib=+0.0955 rand_exp=+0.0364 det_entries=1 rand_exp_entries=0.70 det_hold_days=11 rand_exp_hold_days=7.7
+TOP2592 odd rank=2 code=sh600281 excess=+0.0201 excess_scaled_headline=None det_contrib=+0.0354 rand_exp=+0.0153 det_entries=2 rand_exp_entries=1.33 det_hold_days=22 rand_exp_hold_days=14.7
+TOP2592 odd rank=3 code=sh603839 excess=+0.0178 excess_scaled_headline=None det_contrib=+0.0368 rand_exp=+0.0190 det_entries=4 rand_exp_entries=3.63 det_hold_days=44 rand_exp_hold_days=40.0
+TOP2592 odd rank=4 code=sz002835 excess=+0.0173 excess_scaled_headline=None det_contrib=+0.0477 rand_exp=+0.0303 det_entries=1 rand_exp_entries=0.93 det_hold_days=11 rand_exp_hold_days=10.3
+TOP2592 odd rank=5 code=sz000679 excess=+0.0131 excess_scaled_headline=None det_contrib=-0.0005 rand_exp=-0.0136 det_entries=3 rand_exp_entries=3.77 det_hold_days=33 rand_exp_hold_days=41.4
+TOP2592 odd rank=6 code=sh600319 excess=+0.0121 excess_scaled_headline=None det_contrib=+0.0199 rand_exp=+0.0078 det_entries=3 rand_exp_entries=2.50 det_hold_days=33 rand_exp_hold_days=27.5
+TOP2592 odd rank=7 code=sh605169 excess=+0.0121 excess_scaled_headline=None det_contrib=+0.1250 rand_exp=+0.1130 det_entries=1 rand_exp_entries=1.10 det_hold_days=11 rand_exp_hold_days=12.1
+TOP2592 odd rank=8 code=sh600193 excess=+0.0115 excess_scaled_headline=None det_contrib=+0.0258 rand_exp=+0.0144 det_entries=1 rand_exp_entries=1.40 det_hold_days=11 rand_exp_hold_days=15.4
+TOP2592 odd rank=9 code=sh603937 excess=+0.0112 excess_scaled_headline=None det_contrib=+0.0207 rand_exp=+0.0095 det_entries=2 rand_exp_entries=2.13 det_hold_days=22 rand_exp_hold_days=23.5
+TOP2592 odd rank=10 code=sh600539 excess=+0.0105 excess_scaled_headline=None det_contrib=+0.0228 rand_exp=+0.0123 det_entries=5 rand_exp_entries=4.40 det_hold_days=55 rand_exp_hold_days=48.4
+BOTTOM2592 odd rank=1 code=sz002871 excess=-0.0321 det_contrib=+0.0344 rand_exp=+0.0665 det_entries=3 det_hold_days=33
+BOTTOM2592 odd rank=2 code=sz002105 excess=-0.0264 det_contrib=-0.0347 rand_exp=-0.0082 det_entries=6 det_hold_days=66
+BOTTOM2592 odd rank=3 code=sh605303 excess=-0.0259 det_contrib=-0.0228 rand_exp=+0.0031 det_entries=5 det_hold_days=55
+BOTTOM2592 odd rank=4 code=sz002715 excess=-0.0249 det_contrib=-0.0185 rand_exp=+0.0065 det_entries=1 det_hold_days=11
+BOTTOM2592 odd rank=5 code=sh603385 excess=-0.0249 det_contrib=-0.0248 rand_exp=+0.0001 det_entries=1 det_hold_days=11
+REMOVE2592 odd ex_top1 codes=sh603021 topk_excess_sum=+0.0590 share_pos=0.1068 share_net=None net_excess=-0.0060 remaining=-0.0650 remaining_scaled_headline=None headline_log_inc=+0.0089
+REMOVE2592 odd ex_top2 codes=sh603021,sh600281 topk_excess_sum=+0.0791 share_pos=0.1432 share_net=None net_excess=-0.0060 remaining=-0.0851 remaining_scaled_headline=None headline_log_inc=+0.0089
+REMOVE2592 odd ex_top5 codes=sh603021,sh600281,sh603839,sz002835,sz000679 topk_excess_sum=+0.1274 share_pos=0.2305 share_net=None net_excess=-0.0060 remaining=-0.1334 remaining_scaled_headline=None headline_log_inc=+0.0089
+VERDICT2592 odd net_excess=-0.0060 ex_top1=-0.0650 ex_top2=-0.0851 ex_top5=-0.1334 formal_pass=0 diagnostic_only_no_tier_selection
+POOLREMOVE2596 odd ex_top1 codes=sh605169 topk_contrib_sum=+0.1130 share_net_log=0.1710 share_pos=0.0674 mean_log=+0.6609 remaining_log=+0.5479 remaining_geomean=1.7296 orig_geomean=1.9365 orig_med=1.9079 per_seed_rem_med=1.7771 p10=1.4486 p90=2.0303 mean=1.7417 frac_gt1=1.0000 med_ratio_orig=0.9314
+POOLREMOVE2596 odd ex_top2 codes=sh605169,sh603895 topk_contrib_sum=+0.2213 share_net_log=0.3349 share_pos=0.1320 mean_log=+0.6609 remaining_log=+0.4396 remaining_geomean=1.5520 orig_geomean=1.9365 orig_med=1.9079 per_seed_rem_med=1.5680 p10=1.2900 p90=1.7381 mean=1.5634 frac_gt1=1.0000 med_ratio_orig=0.8219
+POOLREMOVE2596 odd ex_top5 codes=sh605169,sh603895,sz002871,sh600463,sz000553 topk_contrib_sum=+0.3846 share_net_log=0.5819 share_pos=0.2294 mean_log=+0.6609 remaining_log=+0.2763 remaining_geomean=1.3182 orig_geomean=1.9365 orig_med=1.9079 per_seed_rem_med=1.3366 p10=1.1214 p90=1.5131 mean=1.3280 frac_gt1=1.0000 med_ratio_orig=0.7006
+POOLTOP2596 odd rank=1 code=sh605169 pool_contrib=+0.1130 share_net_log=0.1710 det_contrib=+0.1250 excess2592=+0.0121 rand_exp_entries=1.10 rand_exp_hold_days=12.1 det_entries=1
+POOLTOP2596 odd rank=2 code=sh603895 pool_contrib=+0.1083 share_net_log=0.1639 det_contrib=+0.1056 excess2592=-0.0027 rand_exp_entries=6.07 rand_exp_hold_days=66.7 det_entries=6
+POOLTOP2596 odd rank=3 code=sz002871 pool_contrib=+0.0665 share_net_log=0.1007 det_contrib=+0.0344 excess2592=-0.0321 rand_exp_entries=2.20 rand_exp_hold_days=24.2 det_entries=3
+POOLTOP2596 odd rank=4 code=sh600463 pool_contrib=+0.0547 share_net_log=0.0827 det_contrib=+0.0369 excess2592=-0.0177 rand_exp_entries=2.77 rand_exp_hold_days=30.4 det_entries=2
+POOLTOP2596 odd rank=5 code=sz000553 pool_contrib=+0.0421 share_net_log=0.0637 det_contrib=+0.0236 excess2592=-0.0185 rand_exp_entries=3.83 rand_exp_hold_days=42.2 det_entries=3
+POOLTOP2596 odd rank=6 code=sh603021 pool_contrib=+0.0364 share_net_log=0.0551 det_contrib=+0.0955 excess2592=+0.0590 rand_exp_entries=0.70 rand_exp_hold_days=7.7 det_entries=1
+POOLTOP2596 odd rank=7 code=sz000985 pool_contrib=+0.0346 share_net_log=0.0524 det_contrib=+0.0366 excess2592=+0.0020 rand_exp_entries=3.00 rand_exp_hold_days=34.0 det_entries=3
+POOLTOP2596 odd rank=8 code=sh600793 pool_contrib=+0.0313 share_net_log=0.0474 det_contrib=+0.0268 excess2592=-0.0045 rand_exp_entries=1.00 rand_exp_hold_days=11.0 det_entries=1
+POOLTOP2596 odd rank=9 code=sh603519 pool_contrib=+0.0310 share_net_log=0.0470 det_contrib=+0.0245 excess2592=-0.0065 rand_exp_entries=4.47 rand_exp_hold_days=49.1 det_entries=5
+POOLTOP2596 odd rank=10 code=sz002835 pool_contrib=+0.0303 share_net_log=0.0459 det_contrib=+0.0477 excess2592=+0.0173 rand_exp_entries=0.93 rand_exp_hold_days=10.3 det_entries=1
+POOLBOTTOM2596 odd rank=1 code=sz001259 pool_contrib=-0.0229 rand_exp_entries=2.53
+POOLBOTTOM2596 odd rank=2 code=sz002995 pool_contrib=-0.0195 rand_exp_entries=1.00
+POOLBOTTOM2596 odd rank=3 code=sz000691 pool_contrib=-0.0189 rand_exp_entries=2.07
+POOLBOTTOM2596 odd rank=4 code=sh603281 pool_contrib=-0.0181 rand_exp_entries=0.77
+POOLBOTTOM2596 odd rank=5 code=sz003011 pool_contrib=-0.0178 rand_exp_entries=2.03
+POOLRISK2596 odd mdd_seed_med=-0.2323 mdd_worst=-0.3048 mdd_best=-0.1503 wk_t_medcurve_vs0=1.736 wk_t_medcurve_vs_eqw_adj=0.511 nweeks=303
+POOL2596 odd mean_log=+0.6609 geomean=1.9365 med=1.9079 p10=1.6296 p90=2.2492 mean_term=1.9531 det_term=1.9249 union=365 pos_contrib_n=173 pos_sum=+1.6766 neg_sum=-1.0157 ex_top1_geo=1.7296 ex_top2_geo=1.5520 ex_top5_geo=1.3182 ex_top1_seedmed=1.7771 ex_top2_seedmed=1.5680 ex_top5_seedmed=1.3366
+CHECKS2596 odd 8/8 formal_pass=0 diagnostic_only_no_tier_selection
+REPRO2596_TOP5 odd share_net_log=0.5819 expect=0.5819 codes=sh605169,sh603895,sz002871,sh600463,sz000553 OK
+ATTR2601_ADDUP odd sum_year_net=+0.6609 mean_log=+0.6609 max_per_stock_yearsum_dev_vs_2596=5.55e-17 assert=OK
+YEAR2601 odd 2021 ndays=243 net_log=+0.0253 geomean_mult=1.0256 rand_med_mult=1.0250 pos_sum=+0.1564 neg_sum=-0.1311 union=49 pos_n=25 top5_sum=+0.0870 top5_share_net=3.4454 top5_share_pos=0.5564 top1_share_pos=0.1930 fixed_top5_sum=+0.0157 fixed_share_net=0.6235 fixed_share_pos=0.1007 top5=sz000919,sh600463,sz000679,sh603499,sh603929 top5_contribs=+0.0302,+0.0180,+0.0164,+0.0123,+0.0100
+YEAR2601 odd 2022 ndays=242 net_log=+0.1488 geomean_mult=1.1604 rand_med_mult=1.1640 pos_sum=+0.3506 neg_sum=-0.2018 union=93 pos_n=45 top5_sum=+0.1599 top5_share_net=1.0751 top5_share_pos=0.4562 top1_share_pos=0.1169 fixed_top5_sum=+0.0777 fixed_share_net=0.5221 fixed_share_pos=0.2215 top5=sh603895,sh600463,sz000985,sz001209,sz002689 top5_contribs=+0.0410,+0.0367,+0.0321,+0.0257,+0.0245
+YEAR2601 odd 2023 ndays=242 net_log=+0.0392 geomean_mult=1.0399 rand_med_mult=1.0556 pos_sum=+0.2486 neg_sum=-0.2095 union=88 pos_n=38 top5_sum=+0.1041 top5_share_net=2.6579 top5_share_pos=0.4186 top1_share_pos=0.1276 fixed_top5_sum=+0.0000 fixed_share_net=0.0000 fixed_share_pos=0.0000 top5=sz002835,sh605333,sh603809,sz002331,sz002565 top5_contribs=+0.0317,+0.0244,+0.0222,+0.0135,+0.0121
+YEAR2601 odd 2024 ndays=242 net_log=+0.0625 geomean_mult=1.0644 rand_med_mult=1.0650 pos_sum=+0.3920 neg_sum=-0.3295 union=130 pos_n=41 top5_sum=+0.1760 top5_share_net=2.8177 top5_share_pos=0.4489 top1_share_pos=0.1100 fixed_top5_sum=+0.0557 fixed_share_net=0.8913 fixed_share_pos=0.1420 top5=sz000553,sh603021,sh603519,sh603839,sh600793 top5_contribs=+0.0431,+0.0364,+0.0328,+0.0323,+0.0313
+YEAR2601 odd 2025 ndays=243 net_log=+0.4078 geomean_mult=1.5035 rand_med_mult=1.4592 pos_sum=+0.5830 neg_sum=-0.1752 union=105 pos_n=58 top5_sum=+0.2905 top5_share_net=0.7124 top5_share_pos=0.4983 top1_share_pos=0.1950 fixed_top5_sum=+0.1835 fixed_share_net=0.4499 fixed_share_pos=0.3147 top5=sh605169,sz002871,sz002105,sz002633,sz002357 top5_contribs=+0.1137,+0.0740,+0.0489,+0.0310,+0.0230
+YEAR2601 odd 2026残年 ndays=219 net_log=-0.0226 geomean_mult=0.9777 rand_med_mult=0.9737 pos_sum=+0.2597 neg_sum=-0.2823 union=73 pos_n=32 top5_sum=+0.1441 top5_share_net=NA(net<=0) top5_share_pos=0.5548 top1_share_pos=0.2003 fixed_top5_sum=+0.0520 fixed_share_net=NA(net<=0) fixed_share_pos=0.2003 top5=sh603895,sh603155,sh603801,sh603059,sh603095 top5_contribs=+0.0520,+0.0269,+0.0232,+0.0220,+0.0201
+SEG2601 odd 2021-23 net_log=+0.2132 pos_sum=+0.7233 neg_sum=-0.5101 union=196 pos_n=93 top5_sum=+0.1883 top5_share_net=0.8834 top5_share_pos=0.2603 top1_share_pos=0.0756 fixed_top5_sum=+0.0934 fixed_share_net=0.4382 fixed_share_pos=0.1291 top5=sh600463,sh603895,sz000985,sz002835,sz000919 top5_contribs=+0.0547,+0.0410,+0.0321,+0.0303,+0.0302
+SEG2601 odd 2024-26 net_log=+0.4477 pos_sum=+1.0706 neg_sum=-0.6229 union=238 pos_n=109 top5_sum=+0.3276 top5_share_net=0.7317 top5_share_pos=0.3060 top1_share_pos=0.1055 fixed_top5_sum=+0.2912 fixed_share_net=0.6504 fixed_share_pos=0.2720 top5=sh605169,sz002871,sh603895,sz000553,sh603021 top5_contribs=+0.1130,+0.0719,+0.0673,+0.0389,+0.0364
+SEG2601 odd 2024-25 net_log=+0.4703 pos_sum=+0.8938 neg_sum=-0.4236 union=194 pos_n=90 top5_sum=+0.2951 top5_share_net=0.6275 top5_share_pos=0.3301 top1_share_pos=0.1264 fixed_top5_sum=+0.2392 fixed_share_net=0.5085 fixed_share_pos=0.2676 top5=sh605169,sz002871,sz000553,sh603021,sh603519 top5_contribs=+0.1130,+0.0719,+0.0389,+0.0364,+0.0348
+CONTRAST2601 odd 2024-26_vs_2021-23 share_pos 0.2603->0.3060 diff=+0.0456 share_net 0.8834->0.7317 diff=-0.1517 fixed_share_pos_diff=+0.1428
+CONTRAST2601 odd 2024-25_vs_2021-23 share_pos 0.2603->0.3301 diff=+0.0698 share_net 0.8834->0.6275 diff=-0.2559 fixed_share_pos_diff=+0.1384
+CHECKS2601 odd 9/9 formal_pass=0 diagnostic_only
+DIV_HALF even events=7236 cash=6979 mean_y=0.0165 payer_stocks=1368
+FUNNEL COLD even univ_main=1685 elig_stockdays=1913930 cand_stockdays=3954 gate_open_days=817/1430 tradable_stockdays=2822
+FUNNEL W4 even signals=123 signal_entry_days=103 band=[0.96,0.97] rp60<=0.5 price>=3
+EQW_ADJ even baseline=1.3691 gross_adj=1.4796 uplift_ratio=1.0807 ann_uplift=0.0138 mdd_adj=-0.3003 events_in_ew=7231 yearly_adj=2021:1.2743,2022:0.9532,2023:1.0389,2024:1.0283,2025:1.3245,2026:0.8610
+SLEEVE even baseline cost=0.0025 merge_med=2.4325 p10=2.2757 p90=2.5682 mdd_seed_med=-0.1869 mdd_worst=-0.2083 seg21-23=1.6715 seg24-26=1.4583 yrs=2021:1.1822,2022:1.3540,2023:1.0649,2024:1.0316,2025:1.4249,2026:0.9863 det_cold=2.6086 w4_med=2.0402 wk_t_vs0=2.941 wk_t_diff_vs_eqw=1.018 wk_t_diff_vs_eqw_adj=0.860
+SLEEVE even baseline cost=0.005 merge_med=2.0583 p10=1.9256 p90=2.1725 mdd_seed_med=-0.1987 mdd_worst=-0.2196 seg21-23=1.5509 seg24-26=1.3292 yrs=2021:1.1571,2022:1.3038,2023:1.0484,2024:1.0035,2025:1.3905,2026:0.9478 det_cold=2.2684 w4_med=1.6787 wk_t_vs0=2.427 wk_t_diff_vs_eqw=0.677 wk_t_diff_vs_eqw_adj=0.519
+SLEEVE even baseline cost=0.01 merge_med=1.4745 p10=1.3793 p90=1.5557 mdd_seed_med=-0.2218 mdd_worst=-0.2491 seg21-23=1.3351 seg24-26=1.1050 yrs=2021:1.1084,2022:1.2089,2023:1.0163,2024:0.9496,2025:1.3244,2026:0.8765 det_cold=1.7179 w4_med=1.1350 wk_t_vs0=1.384 wk_t_diff_vs_eqw=-0.005 wk_t_diff_vs_eqw_adj=-0.163
+DIV_CAPTURE even baseline cold_trades=495 cold_with_div=5 cold_div_frac_sum@0.5=0.0000 w4_trades_med=85 w4_with_div_med=1 w4_div_frac_sum_med=0.0000
+SLEEVE even tax20 cost=0.0025 merge_med=2.4686 p10=2.3094 p90=2.6063 mdd_seed_med=-0.1812 mdd_worst=-0.2027 seg21-23=1.6827 seg24-26=1.4701 yrs=2021:1.1830,2022:1.3618,2023:1.0652,2024:1.0321,2025:1.4259,2026:0.9931 det_cold=2.6490 w4_med=2.0694 wk_t_vs0=2.987 wk_t_diff_vs_eqw=1.048 wk_t_diff_vs_eqw_adj=0.890
+SLEEVE even tax20 cost=0.005 merge_med=2.0890 p10=1.9543 p90=2.2049 mdd_seed_med=-0.1930 mdd_worst=-0.2141 seg21-23=1.5614 seg24-26=1.3400 yrs=2021:1.1579,2022:1.3114,2023:1.0487,2024:1.0039,2025:1.3915,2026:0.9543 det_cold=2.3037 w4_med=1.7028 wk_t_vs0=2.474 wk_t_diff_vs_eqw=0.707 wk_t_diff_vs_eqw_adj=0.549
+SLEEVE even tax20 cost=0.01 merge_med=1.4966 p10=1.4000 p90=1.5791 mdd_seed_med=-0.2162 mdd_worst=-0.2434 seg21-23=1.3442 seg24-26=1.1140 yrs=2021:1.1092,2022:1.2159,2023:1.0166,2024:0.9501,2025:1.3254,2026:0.8826 det_cold=1.7449 w4_med=1.1514 wk_t_vs0=1.432 wk_t_diff_vs_eqw=0.025 wk_t_diff_vs_eqw_adj=-0.133
+DIV_CAPTURE even tax20 cold_trades=495 cold_with_div=5 cold_div_frac_sum@0.5=0.0964 w4_trades_med=85 w4_with_div_med=1 w4_div_frac_sum_med=0.0136
+REPRO_ASSERT even merge_med05=2.0583 expect=2.0583 det05=2.2684 expect=2.2684 eqw=1.3691 expect=1.3691 OK
+W4_SEED_UPLIFT even tax20 @0.5 ratio med=1.0143 p10=1.0143 p90=1.0143 frac_gt1=1.0000 max=1.0143
+UPLIFT even tax20 cost=0.0025 merge 2.4325->2.4686 ratio=1.0148 ann=0.0026 det 2.6086->2.6490 ratio=1.0155 ann=0.0027 w4 2.0402->2.0694 ratio=1.0143 ann=0.0025
+UPLIFT even tax20 cost=0.005 merge 2.0583->2.0890 ratio=1.0149 ann=0.0026 det 2.2684->2.3037 ratio=1.0156 ann=0.0027 w4 1.6787->1.7028 ratio=1.0143 ann=0.0025
+UPLIFT even tax20 cost=0.01 merge 1.4745->1.4966 ratio=1.0150 ann=0.0026 det 1.7179->1.7449 ratio=1.0157 ann=0.0028 w4 1.1350->1.1514 ratio=1.0144 ann=0.0025
+REPRO2570 even tax20_merge_med05=2.0890 expect=2.089 OK
+COLD_RAND even samepool det_term=2.3037 rand_med=2.0872 p10=1.7577 p90=2.3836 mean=2.0865 det_inc_vs_med=+0.2164 det_pctile30=80.0 frac_rand_ge_det=0.2000 trades_med=496 merged_rand_med=1.9928 rand_inc_merged=+0.0961 wk_t_det_vs_randmed=0.728 seeds=30 tax20@0.5
+COLD_RAND even elig det_term=2.3037 rand_med=1.0596 p10=0.6564 p90=1.6453 mean=1.1022 det_inc_vs_med=+1.2441 det_pctile30=100.0 frac_rand_ge_det=0.0000 trades_med=720 merged_rand_med=1.4358 rand_inc_merged=+0.6532 wk_t_det_vs_randmed=1.912 seeds=30 tax20@0.5
+REPRO2570_RAND even samepool_merged_med=1.9928 expect=1.9928 elig_merged_med=1.4358 expect=1.4358 OK
+W4_RAND even w4_med=1.7028 p10=1.4967 p90=1.8966 trades_med=85 lot_f_med=0.9552 randmain_med=0.9920 p10=0.6999 p90=1.4569 mean=1.0176 trades_med=88 lot_f_med=0.9550 pool_days=103 pool_sz_med=1397 w4_inc_vs_randmain_med=+0.7108 pair_frac_w4_gt_rand=0.9722 wk_t_w4med_vs_randmed=1.252 seeds=30 tax20@0.5
+COMBO even M_det_w4_med=2.0890 M_randcold_w4_med=1.9928 M_det_randw4_med=1.5688 M_randcold_randw4_med=1.4996 (中位差非加性, 逐种子Shapley才精确加总)
+SHAPLEY even total_inc_vs_double_random mean=+0.5972 med=+0.5980 cold mean=+0.0934 med=+0.0971 p10=-0.0328 p90=+0.2263 frac_pos=0.8000 share_of_mean_total=0.1564 | w4 mean=+0.5038 med=+0.5401 p10=+0.1781 p90=+0.7863 frac_pos=1.0000 share_of_mean_total=0.8436
+LOGDECOMP even samepool merged log_inc med=+0.0504 mean=+0.0538 = 0.5*log(det/randcold) med=+0.0493 mean=+0.0530 + rebal_bonus_log_ratio med=+0.0009 mean=+0.0009 (逐种子恒等式; 中位分量和与中位总和差=-0.0001 非加性残差)
+PAIRED_SAMEPOOL even merged_inc_paired_seed med=+0.1040 mean=+0.1068 frac_pos=0.8000 vs median_diff_rand_inc=+0.0961 (2570口径)
+REPRO2574_SLEEVE even det_term=2.3037 expect=2.3037 samepool_rand_med=2.0872 expect=2.0872 inc=+0.2164 expect=+0.2164 OK
+YEAR2581 even 2021 ndays=243 det_mult=1.0633 rand_med=1.0439 p10=1.0223 p90=1.0566 inc_diff=+0.0195 log_inc=+0.0185 log_inc_seed_med=+0.0185 det_pctile30=96.7 frac_rand_ge_det=0.0333
+YEAR2581 even 2022 ndays=242 det_mult=1.2265 rand_med=1.2615 p10=1.1999 p90=1.3146 inc_diff=-0.0350 log_inc=-0.0281 log_inc_seed_med=-0.0281 det_pctile30=30.0 frac_rand_ge_det=0.7000
+YEAR2581 even 2023 ndays=242 det_mult=0.9963 rand_med=0.9932 p10=0.9678 p90=1.0217 inc_diff=+0.0031 log_inc=+0.0031 log_inc_seed_med=+0.0031 det_pctile30=56.7 frac_rand_ge_det=0.4333
+YEAR2581 even 2024 ndays=242 det_mult=0.9835 rand_med=1.0044 p10=0.9455 p90=1.0876 inc_diff=-0.0209 log_inc=-0.0210 log_inc_seed_med=-0.0210 det_pctile30=26.7 frac_rand_ge_det=0.7333
+YEAR2581 even 2025 ndays=243 det_mult=1.4857 rand_med=1.2388 p10=1.1839 p90=1.4433 inc_diff=+0.2468 log_inc=+0.1817 log_inc_seed_med=+0.1817 det_pctile30=96.7 frac_rand_ge_det=0.0333
+YEAR2581 even 2026残年 ndays=219 det_mult=1.2133 rand_med=1.2254 p10=1.1579 p90=1.3212 inc_diff=-0.0121 log_inc=-0.0099 log_inc_seed_med=-0.0099 det_pctile30=43.3 frac_rand_ge_det=0.5667
+SEG2581 even 2021-23 det_mult=1.2994 rand_med=1.2938 log_inc=+0.0043
+SEG2581 even 2024-26 det_mult=1.7729 rand_med=1.5687 log_inc=+0.1223
+SEG2581 even 2024-25 det_mult=1.4612 rand_med=1.2552 log_inc=+0.1520
+CONC2581 even pos_years=[2021, 2023, 2025] neg_years=[2022, 2024, 2026] pos_sum=+0.2033 neg_sum=-0.0591 yearly_log_inc_sum=+0.1442 full_log_inc=+0.0987 resid=+0.0455 top1=2025:+0.1817 share_pos=0.8938 top2=[2025, 2021] share_pos=0.9847 n_pos=3/6
+ATTR2592 even det_term=2.3037 rand_med=2.0872 headline_log_inc=+0.0987 det_log=+0.8345 rand_mean_log=+0.7285 rand_geomean_term=2.0721 net_excess_vs_meanlog=+0.1060 bridge_median_minus_meanlog=-0.0073 scale_to_headline=0.9312 addup_assert=OK
+CONC2592 even union=343 pos_excess_n=176 neg_excess_n=167 pos_sum=+0.7429 neg_sum=-0.6369 det_held=298 det_held_pos_excess=146 frac=0.4899 median_excess_det_held=-0.0000 median_excess_union=+0.0000
+TOP2592 even rank=1 code=sh600610 excess=+0.1415 excess_scaled_headline=0.13176470630950451 det_contrib=+0.1741 rand_exp=+0.0326 det_entries=1 rand_exp_entries=0.23 det_hold_days=11 rand_exp_hold_days=2.6
+TOP2592 even rank=2 code=sh603192 excess=+0.0547 excess_scaled_headline=0.05097238633291464 det_contrib=+0.1280 rand_exp=+0.0733 det_entries=1 rand_exp_entries=1.33 det_hold_days=11 rand_exp_hold_days=14.7
+TOP2592 even rank=3 code=sh605336 excess=+0.0275 excess_scaled_headline=0.025564605929276396 det_contrib=+0.0576 rand_exp=+0.0301 det_entries=2 rand_exp_entries=2.00 det_hold_days=22 rand_exp_hold_days=22.0
+TOP2592 even rank=4 code=sz002988 excess=+0.0229 excess_scaled_headline=0.021328602082780427 det_contrib=+0.0458 rand_exp=+0.0229 det_entries=1 rand_exp_entries=0.67 det_hold_days=11 rand_exp_hold_days=7.3
+TOP2592 even rank=5 code=sz002524 excess=+0.0182 excess_scaled_headline=0.01692954245229929 det_contrib=+0.0365 rand_exp=+0.0183 det_entries=1 rand_exp_entries=0.53 det_hold_days=11 rand_exp_hold_days=5.9
+TOP2592 even rank=6 code=sz002798 excess=+0.0162 excess_scaled_headline=0.015109234940076738 det_contrib=+0.0191 rand_exp=+0.0028 det_entries=5 rand_exp_entries=4.57 det_hold_days=55 rand_exp_hold_days=50.2
+TOP2592 even rank=7 code=sz001336 excess=+0.0157 excess_scaled_headline=0.014595888387756585 det_contrib=+0.0184 rand_exp=+0.0027 det_entries=1 rand_exp_entries=0.67 det_hold_days=11 rand_exp_hold_days=7.3
+TOP2592 even rank=8 code=sz002634 excess=+0.0120 excess_scaled_headline=0.011204015980356077 det_contrib=-0.0007 rand_exp=-0.0127 det_entries=3 rand_exp_entries=3.63 det_hold_days=33 rand_exp_hold_days=40.0
+TOP2592 even rank=9 code=sh603660 excess=+0.0114 excess_scaled_headline=0.010571684631152782 det_contrib=+0.0274 rand_exp=+0.0160 det_entries=2 rand_exp_entries=2.57 det_hold_days=22 rand_exp_hold_days=28.2
+TOP2592 even rank=10 code=sz002830 excess=+0.0113 excess_scaled_headline=0.010514180733331583 det_contrib=+0.0103 rand_exp=-0.0010 det_entries=6 rand_exp_entries=5.80 det_hold_days=66 rand_exp_hold_days=63.8
+BOTTOM2592 even rank=1 code=sh603958 excess=-0.0405 det_contrib=+0.0332 rand_exp=+0.0737 det_entries=2 det_hold_days=22
+BOTTOM2592 even rank=2 code=sh605288 excess=-0.0273 det_contrib=-0.0257 rand_exp=+0.0016 det_entries=2 det_hold_days=22
+BOTTOM2592 even rank=3 code=sh605058 excess=-0.0267 det_contrib=+0.0412 rand_exp=+0.0679 det_entries=1 det_hold_days=11
+BOTTOM2592 even rank=4 code=sh600202 excess=-0.0206 det_contrib=-0.0067 rand_exp=+0.0139 det_entries=4 det_hold_days=45
+BOTTOM2592 even rank=5 code=sz002836 excess=-0.0202 det_contrib=-0.0369 rand_exp=-0.0167 det_entries=4 det_hold_days=44
+REMOVE2592 even ex_top1 codes=sh600610 topk_excess_sum=+0.1415 share_pos=0.1905 share_net=1.335424318285653 net_excess=+0.1060 remaining=-0.0355 remaining_scaled_headline=-0.03309591279924623 headline_log_inc=+0.0987
+REMOVE2592 even ex_top2 codes=sh600610,sh603192 topk_excess_sum=+0.1962 share_pos=0.2642 share_net=1.8520252061602491 net_excess=+0.1060 remaining=-0.0903 remaining_scaled_headline=-0.08406829913216088 headline_log_inc=+0.0987
+REMOVE2592 even ex_top5 codes=sh600610,sh603192,sh605336,sz002988,sz002524 topk_excess_sum=+0.2648 share_pos=0.3564 share_net=2.4988634636658573 net_excess=+0.1060 remaining=-0.1588 remaining_scaled_headline=-0.147891049596517 headline_log_inc=+0.0987
+VERDICT2592 even net_excess=+0.1060 ex_top1=-0.0355 ex_top2=-0.0903 ex_top5=-0.1588 formal_pass=0 diagnostic_only_no_tier_selection
+POOLREMOVE2596 even ex_top1 codes=sh603958 topk_contrib_sum=+0.0737 share_net_log=0.1011 share_pos=0.0428 mean_log=+0.7285 remaining_log=+0.6549 remaining_geomean=1.9249 orig_geomean=2.0721 orig_med=2.0872 per_seed_rem_med=1.9208 p10=1.6557 p90=2.2145 mean=1.9391 frac_gt1=1.0000 med_ratio_orig=0.9203
+POOLREMOVE2596 even ex_top2 codes=sh603958,sh603192 topk_contrib_sum=+0.1470 share_net_log=0.2017 share_pos=0.0853 mean_log=+0.7285 remaining_log=+0.5816 remaining_geomean=1.7889 orig_geomean=2.0721 orig_med=2.0872 per_seed_rem_med=1.7994 p10=1.5440 p90=2.0613 mean=1.8008 frac_gt1=1.0000 med_ratio_orig=0.8621
+POOLREMOVE2596 even ex_top5 codes=sh603958,sh603192,sh605058,sh603822,sz002868 topk_contrib_sum=+0.3436 share_net_log=0.4716 share_pos=0.1995 mean_log=+0.7285 remaining_log=+0.3850 remaining_geomean=1.4696 orig_geomean=2.0721 orig_med=2.0872 per_seed_rem_med=1.5014 p10=1.2579 p90=1.6603 mean=1.4783 frac_gt1=1.0000 med_ratio_orig=0.7193
+POOLTOP2596 even rank=1 code=sh603958 pool_contrib=+0.0737 share_net_log=0.1011 det_contrib=+0.0332 excess2592=-0.0405 rand_exp_entries=2.00 rand_exp_hold_days=22.0 det_entries=2
+POOLTOP2596 even rank=2 code=sh603192 pool_contrib=+0.0733 share_net_log=0.1006 det_contrib=+0.1280 excess2592=+0.0547 rand_exp_entries=1.33 rand_exp_hold_days=14.7 det_entries=1
+POOLTOP2596 even rank=3 code=sh605058 pool_contrib=+0.0679 share_net_log=0.0932 det_contrib=+0.0412 excess2592=-0.0267 rand_exp_entries=1.00 rand_exp_hold_days=11.0 det_entries=1
+POOLTOP2596 even rank=4 code=sh603822 pool_contrib=+0.0651 share_net_log=0.0894 det_contrib=+0.0579 excess2592=-0.0072 rand_exp_entries=1.00 rand_exp_hold_days=11.0 det_entries=1
+POOLTOP2596 even rank=5 code=sz002868 pool_contrib=+0.0635 share_net_log=0.0872 det_contrib=+0.0606 excess2592=-0.0029 rand_exp_entries=3.30 rand_exp_hold_days=36.3 det_entries=2
+POOLTOP2596 even rank=6 code=sz000890 pool_contrib=+0.0385 share_net_log=0.0528 det_contrib=+0.0196 excess2592=-0.0188 rand_exp_entries=1.67 rand_exp_hold_days=18.3 det_entries=1
+POOLTOP2596 even rank=7 code=sh603232 pool_contrib=+0.0371 share_net_log=0.0509 det_contrib=+0.0410 excess2592=+0.0039 rand_exp_entries=1.87 rand_exp_hold_days=20.5 det_entries=2
+POOLTOP2596 even rank=8 code=sz002072 pool_contrib=+0.0359 share_net_log=0.0493 det_contrib=+0.0298 excess2592=-0.0061 rand_exp_entries=1.33 rand_exp_hold_days=14.7 det_entries=1
+POOLTOP2596 even rank=9 code=sh600234 pool_contrib=+0.0333 share_net_log=0.0457 det_contrib=+0.0322 excess2592=-0.0012 rand_exp_entries=2.57 rand_exp_hold_days=28.2 det_entries=2
+POOLTOP2596 even rank=10 code=sh600610 pool_contrib=+0.0326 share_net_log=0.0447 det_contrib=+0.1741 excess2592=+0.1415 rand_exp_entries=0.23 rand_exp_hold_days=2.6 det_entries=1
+POOLBOTTOM2596 even rank=1 code=sz001202 pool_contrib=-0.0365 rand_exp_entries=5.03
+POOLBOTTOM2596 even rank=2 code=sh603680 pool_contrib=-0.0334 rand_exp_entries=2.77
+POOLBOTTOM2596 even rank=3 code=sh603030 pool_contrib=-0.0251 rand_exp_entries=1.00
+POOLBOTTOM2596 even rank=4 code=sh601798 pool_contrib=-0.0238 rand_exp_entries=3.00
+POOLBOTTOM2596 even rank=5 code=sh603038 pool_contrib=-0.0221 rand_exp_entries=1.33
+POOLRISK2596 even mdd_seed_med=-0.2818 mdd_worst=-0.3308 mdd_best=-0.1979 wk_t_medcurve_vs0=2.104 wk_t_medcurve_vs_eqw_adj=0.626 nweeks=303
+POOL2596 even mean_log=+0.7285 geomean=2.0721 med=2.0872 p10=1.7577 p90=2.3836 mean_term=2.0865 det_term=2.3037 union=343 pos_contrib_n=179 pos_sum=+1.7221 neg_sum=-0.9936 ex_top1_geo=1.9249 ex_top2_geo=1.7889 ex_top5_geo=1.4696 ex_top1_seedmed=1.9208 ex_top2_seedmed=1.7994 ex_top5_seedmed=1.5014
+CHECKS2596 even 8/8 formal_pass=0 diagnostic_only_no_tier_selection
+REPRO2596_TOP5 even share_net_log=0.4716 expect=0.4716 codes=sh603958,sh603192,sh605058,sh603822,sz002868 OK
+ATTR2601_ADDUP even sum_year_net=+0.7285 mean_log=+0.7285 max_per_stock_yearsum_dev_vs_2596=4.16e-17 assert=OK
+YEAR2601 even 2021 ndays=243 net_log=+0.0411 geomean_mult=1.0419 rand_med_mult=1.0439 pos_sum=+0.2630 neg_sum=-0.2220 union=64 pos_n=29 top5_sum=+0.1357 top5_share_net=3.3052 top5_share_pos=0.5159 top1_share_pos=0.1638 fixed_top5_sum=+0.0000 fixed_share_net=0.0000 fixed_share_pos=0.0000 top5=sz002634,sh600234,sh603800,sh600780,sh603398 top5_contribs=+0.0431,+0.0327,+0.0242,+0.0183,+0.0174
+YEAR2601 even 2022 ndays=242 net_log=+0.2293 geomean_mult=1.2577 rand_med_mult=1.2615 pos_sum=+0.4327 neg_sum=-0.2035 union=101 pos_n=56 top5_sum=+0.1444 top5_share_net=0.6300 top5_share_pos=0.3338 top1_share_pos=0.1331 fixed_top5_sum=+0.0576 fixed_share_net=0.2512 fixed_share_pos=0.1331 top5=sz002868,sz002990,sz002988,sh603536,sh605218 top5_contribs=+0.0576,+0.0237,+0.0229,+0.0217,+0.0185
+YEAR2601 even 2023 ndays=242 net_log=-0.0094 geomean_mult=0.9907 rand_med_mult=0.9932 pos_sum=+0.1861 neg_sum=-0.1955 union=70 pos_n=31 top5_sum=+0.0774 top5_share_net=NA(net<=0) top5_share_pos=0.4156 top1_share_pos=0.1201 fixed_top5_sum=+0.0000 fixed_share_net=NA(net<=0) fixed_share_pos=0.0000 top5=sh603660,sh603768,sz002972,sh605068,sh603226 top5_contribs=+0.0224,+0.0157,+0.0139,+0.0133,+0.0121
+YEAR2601 even 2024 ndays=242 net_log=+0.0132 geomean_mult=1.0132 rand_med_mult=1.0044 pos_sum=+0.3628 neg_sum=-0.3497 union=107 pos_n=35 top5_sum=+0.1824 top5_share_net=13.8621 top5_share_pos=0.5026 top1_share_pos=0.1795 fixed_top5_sum=+0.0705 fixed_share_net=5.3570 fixed_share_pos=0.1942 top5=sh603822,sh603682,sz002072,sz002718,sh603838 top5_contribs=+0.0651,+0.0420,+0.0320,+0.0252,+0.0180
+YEAR2601 even 2025 ndays=243 net_log=+0.2442 geomean_mult=1.2766 rand_med_mult=1.2388 pos_sum=+0.4951 neg_sum=-0.2509 union=109 pos_n=58 top5_sum=+0.2074 top5_share_net=0.8495 top5_share_pos=0.4190 top1_share_pos=0.1590 fixed_top5_sum=+0.0653 fixed_share_net=0.2676 fixed_share_pos=0.1320 top5=sh603192,sz000890,sh600610,sh603232,sh605138 top5_contribs=+0.0787,+0.0385,+0.0326,+0.0324,+0.0253
+YEAR2601 even 2026残年 ndays=219 net_log=+0.2103 geomean_mult=1.2340 rand_med_mult=1.2254 pos_sum=+0.3786 neg_sum=-0.1684 union=63 pos_n=34 top5_sum=+0.2383 top5_share_net=1.1335 top5_share_pos=0.6294 top1_share_pos=0.2172 fixed_top5_sum=+0.1502 fixed_share_net=0.7142 fixed_share_pos=0.3966 top5=sh603958,sh605058,sh605336,sh603616,sh603578 top5_contribs=+0.0822,+0.0679,+0.0315,+0.0299,+0.0267
+SEG2601 even 2021-23 net_log=+0.2609 pos_sum=+0.8140 neg_sum=-0.5530 union=194 pos_n=102 top5_sum=+0.1815 top5_share_net=0.6957 top5_share_pos=0.2230 top1_share_pos=0.0708 fixed_top5_sum=+0.0576 fixed_share_net=0.2207 fixed_share_pos=0.0708 top5=sz002868,sz002634,sh600234,sz002990,sh603536 top5_contribs=+0.0576,+0.0431,+0.0336,+0.0237,+0.0236
+SEG2601 even 2024-26 net_log=+0.4676 pos_sum=+1.0776 neg_sum=-0.6100 union=217 pos_n=104 top5_sum=+0.3185 top5_share_net=0.6811 top5_share_pos=0.2956 top1_share_pos=0.0684 fixed_top5_sum=+0.2860 fixed_share_net=0.6116 fixed_share_pos=0.2654 top5=sh603958,sh603192,sh605058,sh603822,sz000890 top5_contribs=+0.0737,+0.0733,+0.0679,+0.0651,+0.0385
+SEG2601 even 2024-25 net_log=+0.2573 pos_sum=+0.7506 neg_sum=-0.4933 union=181 pos_n=83 top5_sum=+0.2419 top5_share_net=0.9398 top5_share_pos=0.3222 top1_share_pos=0.0976 fixed_top5_sum=+0.1358 fixed_share_net=0.5278 fixed_share_pos=0.1809 top5=sh603192,sh603822,sz000890,sh600610,sh603232 top5_contribs=+0.0733,+0.0651,+0.0385,+0.0326,+0.0324
+CONTRAST2601 even 2024-26_vs_2021-23 share_pos 0.2230->0.2956 diff=+0.0725 share_net 0.6957->0.6811 diff=-0.0146 fixed_share_pos_diff=+0.1946
+CONTRAST2601 even 2024-25_vs_2021-23 share_pos 0.2230->0.3222 diff=+0.0992 share_net 0.6957->0.9398 diff=+0.2441 fixed_share_pos_diff=+0.1102
+CHECKS2601 even 9/9 formal_pass=0 diagnostic_only
+VERDICT2601 primary_share_pos_diff odd=+0.0456 even=+0.0725 secondary_share_net_diff odd=-0.1517 even=-0.0146 robust2024-25_share_pos_diff odd=+0.0698 even=+0.0992 verdict=近段加重(主判据share_pos奇偶同升) formal_pass=0 diagnostic_only
+NOTE 2601 diagnostic only: yearly/segment pool top5 concentration above, primary=pooled share_pos 2024-26 vs 2021-23, formal_pass=0. NOTE 2596 diagnostic only: pool (samepool random sleeve) ex-top1/top2/top5 by expected contribution above, accounting removal not rerun counterfactual, no tier selection, formal_pass=0. NOTE 2592 diagnostic only: full-sample ex-top1/top2/top5 per-stock attribution both parities above; accounting removal not rerun counterfactual; no tier selection, no five-line verdict, no pass candidate, formal_pass=0; EW dividend-adjusted gross (EW tax 未核实); execution/real slippage/rolling OOS 未核实
+DONE
