@@ -1,0 +1,80 @@
+PASS source_2954_exists /home/hatch/workspace/goals/goal-4/hidden_files/helper-0117-1215/2954_MID值班台账接入/report.md
+PASS source_contains[S1]
+PASS source_contains[S2]
+PASS source_contains[S3]
+PASS source_contains[S4]
+PASS source_contains[S5]
+PASS source_contains[S6]
+PASS source_contains[S7]
+PASS source_contains[S8]
+PASS source_contains[13项]
+PASS source_contains[场景数12]
+PASS source_contains[违反场景数6]
+PASS source_contains[合规场景数6]
+PASS source_contains[违反触发6/6]
+PASS source_contains[合规不触发6/6]
+PASS source_contains[all_synthetic=1]
+PASS source_contains[P6->P5->P1->P2->P3->P4]
+PASS source_contains[revival=BLOCKED]
+PASS source_contains[revival_condition_newly_set=0]
+PASS source_contains[formal_pass=0]
+PASS source_contains[降级观察]
+PASS source_contains[2026-12-15]
+PASS source_field[台账项]
+PASS source_field[来源项]
+PASS source_field[演练日期]
+PASS source_field[场景数]
+PASS source_field[违反场景数]
+PASS source_field[合规场景数]
+PASS source_field[触发判定-违反]
+PASS source_field[触发判定-合规]
+PASS source_field[合成标注]
+PASS source_field[状态]
+PASS source_field[复活]
+PASS source_field[复活条件]
+PASS source_field[formal_pass]
+
+-- SYNTHETIC scenarios (DRYRUN, not real events, not evidence) --
+C-ALL 合规全程: executed=S1,S2,S3,S4,S5,S6,S7,S8 stop=None triggered_stop=0 passed_all=1 expect_stop=None
+PASS scenario[C-ALL]_stop_as_expected
+V-S1 缺一登记字段: executed=S1 stop=S1 triggered_stop=1 passed_all=0 expect_stop=S1
+PASS scenario[V-S1]_stop_as_expected
+PASS scenario[V-S1]_immediate_stop_no_skip
+V-S2 来源项不符: executed=S1,S2 stop=S2 triggered_stop=1 passed_all=0 expect_stop=S2
+PASS scenario[V-S2]_stop_as_expected
+PASS scenario[V-S2]_immediate_stop_no_skip
+V-S3 计数不自洽(违反+合规!=场景): executed=S1,S2,S3 stop=S3 triggered_stop=1 passed_all=0 expect_stop=S3
+PASS scenario[V-S3]_stop_as_expected
+PASS scenario[V-S3]_immediate_stop_no_skip
+V-S4 合成标注缺失: executed=S1,S2,S3,S4 stop=S4 triggered_stop=1 passed_all=0 expect_stop=S4
+PASS scenario[V-S4]_stop_as_expected
+PASS scenario[V-S4]_immediate_stop_no_skip
+V-S5 与2939对照不一致: executed=S1,S2,S3,S4,S5 stop=S5 triggered_stop=1 passed_all=0 expect_stop=S5
+PASS scenario[V-S5]_stop_as_expected
+PASS scenario[V-S5]_immediate_stop_no_skip
+V-S6 停序不符: executed=S1,S2,S3,S4,S5,S6 stop=S6 triggered_stop=1 passed_all=0 expect_stop=S6
+PASS scenario[V-S6]_stop_as_expected
+PASS scenario[V-S6]_immediate_stop_no_skip
+V-S7 试图解除BLOCKED/新设复活条件: executed=S1,S2,S3,S4,S5,S6,S7 stop=S7 triggered_stop=1 passed_all=0 expect_stop=S7
+PASS scenario[V-S7]_stop_as_expected
+PASS scenario[V-S7]_immediate_stop_no_skip
+V-S8 收尾声称过线候选: executed=S1,S2,S3,S4,S5,S6,S7,S8 stop=S8 triggered_stop=1 passed_all=0 expect_stop=S8
+PASS scenario[V-S8]_stop_as_expected
+PASS scenario[V-S8]_immediate_stop_no_skip
+PASS violation_stop_triggered_all 8/8
+PASS compliant_no_stop 1/1
+PASS formal_pass_stays_0
+PASS revival_stays_BLOCKED_no_new_condition
+PASS report_contains[P2固定表]
+PASS report_contains[合成]
+PASS report_contains[S1]
+PASS report_contains[S8]
+PASS report_contains[formal_pass=0]
+PASS report_contains[BLOCKED]
+PASS report_contains[C-ALL]
+PASS report_contains[V-S1]
+PASS report_contains[V-S8]
+PASS report_contains[不救活]
+PASS report_contains[未核实]
+
+CHECKS 67/67 passed; scenarios=9 (compliant=1, violation=8); violation_stop=8/8; compliant_no_stop=1/1; formal_pass=0; revival=BLOCKED; all_synthetic=1
