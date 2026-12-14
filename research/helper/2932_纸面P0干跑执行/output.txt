@@ -1,0 +1,99 @@
+task=2932_纸面P0干跑执行
+mode=DRYRUN_full_package_in_temp_copy_no_history_rows_changed
+command_package_total=25
+cmd_B1=[0_baseline] DRYRUN python research/helper/2917_纸面P0执行准备/run.py
+cmd_B2=[0_baseline] DRYRUN python research/helper/2912_纸面P0裁定/run.py
+cmd_B3=[0_baseline] DRYRUN python research/helper/2902_纸面校验全量/run.py
+cmd_C1=[1_copy_create] DRYRUN_DIR=$(mktemp -d /tmp/DRYRUN_2932_XXXXXX)
+cmd_C2=[1_copy_create] DRYRUN cp <正式台账只读快照:路径/快照方式未核实> $DRYRUN_DIR/DRYRUN_ledger_copy.json
+cmd_C3=[1_copy_create] DRYRUN sha256sum $DRYRUN_DIR/DRYRUN_ledger_copy.json >> $DRYRUN_DIR/DRYRUN_log.txt
+cmd_C4=[1_copy_create] DRYRUN test -f $DRYRUN_DIR/DRYRUN_ledger_copy.json && echo DRYRUN_isolated
+cmd_S1=[2_row_actions] DRYRUN append $DRYRUN_COPY P0-01 2026-12-09 sh603900 status->disputed denom_delta=-1
+cmd_S2=[2_row_actions] DRYRUN append $DRYRUN_COPY P0-01 2026-12-09 sz001234 status->disputed denom_delta=-1
+cmd_S3=[2_row_actions] DRYRUN append $DRYRUN_COPY P0-01 2026-12-09 sz002999 status->disputed denom_delta=-1
+cmd_S4=[2_row_actions] DRYRUN append $DRYRUN_COPY P0-02 2026-12-03 sz002942 status->void denom_delta=-1
+cmd_S5=[2_row_actions] DRYRUN append $DRYRUN_COPY P0-03 2026-12-08 sz001234 entry_price=19.72,type=close denom_delta=0
+cmd_A1=[3_assertions] DRYRUN assert_append_only $DRYRUN_COPY
+cmd_A2=[3_assertions] DRYRUN assert_old_rows_except_status_unchanged $DRYRUN_COPY
+cmd_A3=[3_assertions] DRYRUN assert_disputed_void_not_in_denominator $DRYRUN_COPY
+cmd_A4=[3_assertions] DRYRUN assert_denominator $DRYRUN_COPY 15 11
+cmd_A5=[3_assertions] DRYRUN assert_supersedes_chain $DRYRUN_COPY
+cmd_A6=[3_assertions] DRYRUN assert_dryrun_marked $DRYRUN_COPY
+cmd_V1=[4_acceptance_copy] DRYRUN python <2896校验器:路径未核实> --view latest --input $DRYRUN_COPY
+cmd_V2=[4_acceptance_copy] DRYRUN python <修正视图校验脚本:待建未核实> --input $DRYRUN_COPY
+cmd_R1=[5_cleanup_rollback] DRYRUN rm -rf $DRYRUN_DIR  # 成功路径清理
+cmd_R2=[5_cleanup_rollback] DRYRUN test ! -e $DRYRUN_DIR && echo DRYRUN_clean_verified
+cmd_R3=[5_cleanup_rollback] DRYRUN stop_on_first_failure
+cmd_R4=[5_cleanup_rollback] DRYRUN rm -rf $DRYRUN_DIR  # 失败回滚本体
+cmd_R5=[5_cleanup_rollback] DRYRUN log_failure; rebuild_copy_and_rerun_all
+step_B1=[0_baseline] DRYRUN result=UNVERIFIED 2917重跑未执行(本轮只拉2927);2927载formal_pass=0,分母15->11
+step_B2=[0_baseline] DRYRUN result=PASS 常数核对P0=3/P1=13/P2=32/total=48(沿2927,上游重跑未核实)
+step_B3=[0_baseline] DRYRUN result=PASS 常数核对48错=实质16+字段缺口32(沿2927,上游重跑未核实)
+step_C1=[1_copy_create] DRYRUN result=PASS DRYRUN_DIR=/tmp/DRYRUN_2932_18oq7znt
+step_C2=[1_copy_create] DRYRUN result=PASS 副本=5冻结行+10占位组合(非真实行);正式台账快照未核实,未读正式路径
+step_C3=[1_copy_create] DRYRUN result=PASS snapshot_sha256=c658b398e5f58b86...记入DRYRUN_log.txt
+step_C4=[1_copy_create] DRYRUN result=PASS 全部写路径均在$DRYRUN_DIR内,正式路径未出现在写操作中
+step_S1=[2_row_actions] DRYRUN result=PASS P0-01 2026-12-09 sh603900 status->disputed append1行 denom_delta=-1 旧行除status逐字未变=True
+step_S2=[2_row_actions] DRYRUN result=PASS P0-01 2026-12-09 sz001234 status->disputed append1行 denom_delta=-1 旧行除status逐字未变=True
+step_S3=[2_row_actions] DRYRUN result=PASS P0-01 2026-12-09 sz002999 status->disputed append1行 denom_delta=-1 旧行除status逐字未变=True
+step_S4=[2_row_actions] DRYRUN result=PASS P0-02 2026-12-03 sz002942 status->void append1行 denom_delta=-1 旧行除status逐字未变=True
+step_S5=[2_row_actions] DRYRUN result=PASS P0-03 2026-12-08 sz001234 status->unchanged append1行 denom_delta=0 旧行除status逐字未变=True
+step_A1=[3_assertions] DRYRUN result=PASS append-only行数15->20(+5),无删行
+step_A2=[3_assertions] DRYRUN result=PASS 旧行剥离status后与快照逐字一致(副本内比对)
+step_A3=[3_assertions] DRYRUN result=PASS disputed/void排除4组合,不在分母
+step_A4=[3_assertions] DRYRUN result=PASS 分母15->11(目标11)
+step_A5=[3_assertions] DRYRUN result=PASS 每条追加行supersedes_id指向存在旧行,字段集齐
+step_A6=[3_assertions] DRYRUN result=PASS 副本文件与全部行均带DRYRUN标记
+p0_03_entry_close=19.72 ref_open=20.0 diff_pct=-1.40 coef=0.000710 price_source=未核实
+step_V1=[4_acceptance_copy] DRYRUN result=UNVERIFIED 2896校验器路径未核实,未执行,不宣称通过
+step_V2=[4_acceptance_copy] DRYRUN result=UNVERIFIED 修正视图校验脚本待建未核实,未执行,不宣称修复完成
+step_R1=[5_cleanup_rollback] DRYRUN result=PASS 成功路径删副本 /tmp/DRYRUN_2932_18oq7znt
+step_R2=[5_cleanup_rollback] DRYRUN result=PASS DRYRUN_clean_verified 无残留,正式台账零写入
+step_R3=[5_cleanup_rollback] DRYRUN result=PASS 首失败即停(DRYRUN injected failure at S-step),不拷回任何行
+step_R4=[5_cleanup_rollback] DRYRUN result=PASS 失败回滚删副本 /tmp/DRYRUN_2932_FAIL_wb_w3foa
+step_R5=[5_cleanup_rollback] DRYRUN result=PASS 失败留痕+重建副本全量重跑分母15->11,重建副本已删 /tmp/DRYRUN_2932_REBUILD_9s9pz8po
+---- assertion_list ----
+assert_B1=UNVERIFIED [0_baseline] 2917重跑未执行(本轮只拉2927);2927载formal_pass=0,分母15->11
+assert_B2=PASS [0_baseline] 常数核对P0=3/P1=13/P2=32/total=48(沿2927,上游重跑未核实)
+assert_B3=PASS [0_baseline] 常数核对48错=实质16+字段缺口32(沿2927,上游重跑未核实)
+assert_C1=PASS [1_copy_create] DRYRUN_DIR=/tmp/DRYRUN_2932_18oq7znt
+assert_C2=PASS [1_copy_create] 副本=5冻结行+10占位组合(非真实行);正式台账快照未核实,未读正式路径
+assert_C3=PASS [1_copy_create] snapshot_sha256=c658b398e5f58b86...记入DRYRUN_log.txt
+assert_C4=PASS [1_copy_create] 全部写路径均在$DRYRUN_DIR内,正式路径未出现在写操作中
+assert_S1=PASS [2_row_actions] P0-01 2026-12-09 sh603900 status->disputed append1行 denom_delta=-1 旧行除status逐字未变=True
+assert_S2=PASS [2_row_actions] P0-01 2026-12-09 sz001234 status->disputed append1行 denom_delta=-1 旧行除status逐字未变=True
+assert_S3=PASS [2_row_actions] P0-01 2026-12-09 sz002999 status->disputed append1行 denom_delta=-1 旧行除status逐字未变=True
+assert_S4=PASS [2_row_actions] P0-02 2026-12-03 sz002942 status->void append1行 denom_delta=-1 旧行除status逐字未变=True
+assert_S5=PASS [2_row_actions] P0-03 2026-12-08 sz001234 status->unchanged append1行 denom_delta=0 旧行除status逐字未变=True
+assert_A1=PASS [3_assertions] append-only行数15->20(+5),无删行
+assert_A2=PASS [3_assertions] 旧行剥离status后与快照逐字一致(副本内比对)
+assert_A3=PASS [3_assertions] disputed/void排除4组合,不在分母
+assert_A4=PASS [3_assertions] 分母15->11(目标11)
+assert_A5=PASS [3_assertions] 每条追加行supersedes_id指向存在旧行,字段集齐
+assert_A6=PASS [3_assertions] 副本文件与全部行均带DRYRUN标记
+assert_V1=UNVERIFIED [4_acceptance_copy] 2896校验器路径未核实,未执行,不宣称通过
+assert_V2=UNVERIFIED [4_acceptance_copy] 修正视图校验脚本待建未核实,未执行,不宣称修复完成
+assert_R1=PASS [5_cleanup_rollback] 成功路径删副本 /tmp/DRYRUN_2932_18oq7znt
+assert_R2=PASS [5_cleanup_rollback] DRYRUN_clean_verified 无残留,正式台账零写入
+assert_R3=PASS [5_cleanup_rollback] 首失败即停(DRYRUN injected failure at S-step),不拷回任何行
+assert_R4=PASS [5_cleanup_rollback] 失败回滚删副本 /tmp/DRYRUN_2932_FAIL_wb_w3foa
+assert_R5=PASS [5_cleanup_rollback] 失败留痕+重建副本全量重跑分母15->11,重建副本已删 /tmp/DRYRUN_2932_REBUILD_9s9pz8po
+steps_total=25 pass=22 fail=0 unverified=3
+denominator_before=15
+denominator_after_default=11
+closed_trades=0 realized_impact=0
+temp_dir=/tmp/DRYRUN_2932_18oq7znt exists_after=False
+temp_dir=/tmp/DRYRUN_2932_FAIL_wb_w3foa exists_after=False
+temp_dir=/tmp/DRYRUN_2932_REBUILD_9s9pz8po exists_after=False
+check_p0_03_19.72_close=True
+check_diff_-1.40pct=True
+check_coef_0.000710=True
+check_cleanup_deleted=True
+check_rollback_deleted=True
+check_rebuild_rerun_and_deleted=True
+check_all_steps_recorded_25=True
+check_no_fail=True
+check_all_temp_deleted=True
+check_all_commands_dryrun_marked=True
+CHECKS_all_true=True
+formal_pass=0
