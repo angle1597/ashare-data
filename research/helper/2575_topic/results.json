@@ -1,0 +1,152 @@
+{
+  "task": "2575 CSI1000 price vs total-return caliber verification, diagnostic, formal_pass=0",
+  "formal_pass": 0,
+  "status": "ok",
+  "akshare": {
+    "version": "1.20.76",
+    "source_file": "index_stock_zh_csindex.py",
+    "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
+    "field_map": {
+      "tradeDate": "日期",
+      "indexCode": "指数代码",
+      "indexNameCnAll": "指数中文全称",
+      "indexNameCn": "指数中文简称",
+      "indexNameEnAll": "指数英文全称",
+      "indexNameEn": "指数英文简称",
+      "open": "开盘",
+      "high": "最高",
+      "low": "最低",
+      "close": "收盘",
+      "change": "涨跌",
+      "changePct": "涨跌幅",
+      "tradingVol": "成交量",
+      "tradingValue": "成交金额",
+      "consNumber": "样本数量",
+      "peg": "滚动市盈率"
+    },
+    "docstring_note": "只有收盘价(与2566实测16列不符,以实测为准)"
+  },
+  "local_grep_counts": {
+    "全收益": 0,
+    "total return": 0,
+    "H00852": 0,
+    "000852": 2
+  },
+  "local_grep_000852": [
+    "stock/valuation/stock_a_pe_and_pb.py:417:\"中证1000\": \"000852.SH\",",
+    "stock/valuation/stock_a_pe_and_pb.py:540:\"中证1000\": \"000852.SH\","
+  ],
+  "csindex_funcs": [
+    "index_all_csindex",
+    "index_hist_csindex",
+    "index_stock_cons_csindex",
+    "index_stock_cons_weight_csindex",
+    "index_value_csindex"
+  ],
+  "price_2566": {
+    "rows": 1522,
+    "first": "2020-09-01",
+    "last": "2026-12-11",
+    "sha256": "d293b1ddfcb9b02b9850b83766218b92d5fbf83208a73683b62682f964f1ad5b",
+    "base_close": 6646.47,
+    "end_close": 6265.01,
+    "terminal": 0.9426071282951702
+  },
+  "probes": [
+    {
+      "symbol": "000852",
+      "ok": true,
+      "secs": 1.59,
+      "rows": 9,
+      "cols": [
+        "日期",
+        "指数代码",
+        "指数中文全称",
+        "指数中文简称",
+        "指数英文全称",
+        "指数英文简称",
+        "开盘",
+        "最高",
+        "最低",
+        "收盘",
+        "涨跌",
+        "涨跌幅",
+        "成交量",
+        "成交金额",
+        "样本数量",
+        "滚动市盈率"
+      ],
+      "name_cn_all": "中证1000指数",
+      "name_cn": "中证1000",
+      "name_en_all": "CSI 1000 Index",
+      "cons_number": 1000.0
+    },
+    {
+      "symbol": "H00852",
+      "ok": true,
+      "secs": 1.71,
+      "rows": 1522,
+      "cols": [
+        "日期",
+        "指数代码",
+        "指数中文全称",
+        "指数中文简称",
+        "指数英文全称",
+        "指数英文简称",
+        "开盘",
+        "最高",
+        "最低",
+        "收盘",
+        "涨跌",
+        "涨跌幅",
+        "成交量",
+        "成交金额",
+        "样本数量",
+        "滚动市盈率"
+      ],
+      "name_cn_all": "中证1000全收益指数",
+      "name_cn": "中证1000全收益",
+      "name_en_all": "CSI 1000 Total Return Index",
+      "cons_number": 1000.0
+    }
+  ],
+  "overlap_000852": {
+    "n": 9,
+    "all_match": true
+  },
+  "total_return_H00852": {
+    "rows": 1522,
+    "first": "2020-09-01",
+    "last": "2026-12-11",
+    "base_close": 7217.76,
+    "end_close": 7270.59,
+    "terminal": 1.007319445368092,
+    "ratio_over_price": 1.0686524800528112,
+    "diff_pp": 0.0647123170729218,
+    "implied_annualized_excess": 0.011285486064878558,
+    "mdd": -0.45583425568335667,
+    "yearly": {
+      "2021": 1.2161072133182593,
+      "2022": 0.7922876149093656,
+      "2023": 0.947158329450877,
+      "2024": 1.0279191362223086,
+      "2025": 1.2901585932492268,
+      "2026": 0.832315251311334
+    }
+  },
+  "price_yearly": {
+    "2021": 1.2051991508274316,
+    "2022": 0.7841908937470663,
+    "2023": 0.9372168326005075,
+    "2024": 1.0119716539498984,
+    "2025": 1.2748635384005962,
+    "2026": 0.8248556998557
+  },
+  "price_mdd_recomputed": -0.4670846667378368,
+  "verdict": {
+    "price_code_name": "中证1000指数",
+    "total_return_code": "H00852",
+    "total_return_name": "中证1000全收益指数",
+    "series_2566_caliber": "价格指数(000852中证1000指数,非全收益;全收益为独立代码H00852)"
+  }
+}
