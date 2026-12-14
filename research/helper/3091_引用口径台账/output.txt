@@ -1,0 +1,28 @@
+ASSERT_OK marginal_median_diff_recomputed=0.3496
+ASSERT_OK mean_diff_recomputed=0.3505
+ASSERT_OK 3083_paired_median=-0.0182
+ASSERT_OK 3083_paired_mean=0.3505
+ASSERT_OK 3086_medians_diff_vs_3071=0.3496
+ASSERT_OK 3081_random_med_vs_3071=2.7307
+COST 0.0025 medians_diff=+0.4368 paired_median=-0.0202 paired_mean=+0.4557 wins=15/30
+COST 0.0050 medians_diff=+0.3496 paired_median=-0.0182 paired_mean=+0.3505 wins=15/30
+COST 0.0100 medians_diff=+0.2388 paired_median=-0.0012 paired_mean=+0.2070 wins=15/30
+LEDGER1 marginal_median variant=2.7307 baseline=2.3811 diff=+0.3496 ratio_of_medians=1.1468
+LEDGER2 mean variant=2.8434 baseline=2.4929 diff=+0.3505 top3_sum=+6.0224 net_sum=+10.5142 top3_share=0.5728
+LEDGER3 paired_median=-0.0182 median_ratio=0.9926 HL=+0.2986 wins=15/30 sign_p=1.0000 wilcoxon_p=0.2206 paired_t_p=0.0597
+LEDGER4 deterministic_lexicographic term=2.3442 percentile_vs_random30=26.7 dd=-0.3350 weekly_t=0.9289 det_minus_random_med=-0.3865
+HEADER variant_med/p10/p90=2.7307/2.1614/3.7849 dd_med variant=-0.2797 baseline=-0.3746
+HEADER seg2021-23 base/var/paired_med/paired_mean/wins/sign_p=('1.5159', '1.5217', '+0.0060', '+0.0146', '19', '0.2005') seg2024-26=('1.5691', '1.7074', '+0.1071', '+0.1306', '20', '0.0987')
+HEADER year 2021 baseline_med=1.1985 variant_med=1.1985 paired_med=+0.0000 paired_mean=+0.0000 wins=0/30
+HEADER year 2022 baseline_med=1.1393 variant_med=1.1476 paired_med=+0.0000 paired_mean=+0.0037 wins=11/30
+HEADER year 2023 baseline_med=1.0415 variant_med=1.0513 paired_med=+0.0003 paired_mean=+0.0042 wins=15/30
+HEADER year 2024 baseline_med=1.0633 variant_med=1.1425 paired_med=+0.0751 paired_mean=+0.0753 wins=22/30
+HEADER year 2025 baseline_med=1.5663 variant_med=1.5663 paired_med=+0.0000 paired_mean=+0.0000 wins=0/30
+HEADER year 2026 baseline_med=0.8712 variant_med=0.8494 paired_med=-0.0269 paired_mean=-0.0231 wins=14/30
+HEADER weekly_t=1.3381 p~0.1809 ew_elig=1.5171 random_skip_med=0.6881 roll2023-26=1.5981 (非真OOS)
+RESERVE burst2024=36/42 log_gain_all=+0.1370 log_gain_ex2024cluster=+0.0424 remaining_share=0.3095
+RESERVE slip0.2pct_side odd_score=4/5 even_score=5/5 both_halves_five=False formal_pass=0
+RESERVE exact_adjusted variant_med=2.9234 baseline_med=2.5232 diff=+0.4003 (精确复权口径, 不可与粗复权四口径混引)
+RESERVE paper=0/30 (3090_topic/report.md) formal_mainline=0
+TRIALS configs=0 (只归档既有数字, 不调参不扫阈值)
+formal_pass=0
