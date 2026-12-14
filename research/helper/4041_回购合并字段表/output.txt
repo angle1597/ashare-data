@@ -1,0 +1,96 @@
+INPUT 4026 /home/hatch/workspace/4026_task/parsed_fields.csv rows=300 cols=['announce_date', 'code', 'name', 'art_code', 'title', 'http_status', 'body_chars', 'amt_low_wan', 'amt_high_wan', 'amt_rule', 'cap_yuan', 'cap_rule']
+INPUT 4031 /home/hatch/workspace/4031_task/cleaned_fields.csv rows=300 cols=['announce_date', 'code', 'name', 'art_code', 'title', 'amt_high_wan', 'cap_yuan', 'amt_rule', 'cap_rule', 'title_cat', 'title_cat_zh', 'title_group', 'matched_keyword']
+INPUT 4036 /home/hatch/workspace/4036_task/parsed_fields2.csv rows=300 cols=['announce_date', 'code', 'name', 'art_code', 'title', 'class4031', 'group4031', 'http_status', 'body_chars', 'amt_low_wan', 'amt_high_wan', 'amt_rule', 'cap_yuan', 'cap_rule']
+NOTE 4036_has_class4031=True 4031_has_amt_low=False
+ALIGN_4031_4026 art_code_set_equal=True same_order=True
+ALIGN_4031_4026 col=announce_date mismatches=0
+ALIGN_4031_4026 col=code mismatches=0
+ALIGN_4031_4026 col=name mismatches=0
+ALIGN_4031_4026 col=title mismatches=0
+ALIGN_4031_4026 col=amt_high_wan mismatches=0
+ALIGN_4031_4026 col=cap_yuan mismatches=0
+ALIGN_4031_4026 col=amt_rule mismatches=0
+ALIGN_4031_4026 col=cap_rule mismatches=0
+MERGED rows=600 grid4026=300 grid4036=300 announce_date 2021-01-04~2026-11-28
+DEDUP 4026 rows=300 unique_art_code=300 duplicate_art_code=0 dup_list=[]
+DEDUP 4036 rows=300 unique_art_code=300 duplicate_art_code=0 dup_list=[]
+DEDUP merged600 rows=600 unique_art_code=600 duplicate_art_code=0 dup_list=[]
+DEDUP intersection_4026_4036=0 list=[]
+DEDUP empty_art_code=0 unique_stock_code=476
+CLASS_RECHECK rules_reclassify_mismatches=0/600 []
+CLASS 4026 by_cat={'correction': 1, 'dividend_subst': 1, 'first_buyback': 5, 'keep': 284, 'perf_comp': 1, 'restricted_stock': 6, 'supplement': 2} by_group={'hetero': 7, 'keep': 284, 'pollution': 9}
+CLASS 4036 by_cat={'correction': 2, 'first_buyback': 1, 'keep': 293, 'restricted_stock': 4} by_group={'hetero': 1, 'keep': 293, 'pollution': 6}
+CLASS merged600 by_cat={'correction': 3, 'dividend_subst': 1, 'first_buyback': 6, 'keep': 577, 'perf_comp': 1, 'restricted_stock': 10, 'supplement': 2} by_group={'hetero': 8, 'keep': 577, 'pollution': 15}
+COMPLETENESS 4026 amt_low_wan=263/300=0.8767 amt_high_wan=284/300=0.9467 cap_yuan=282/300=0.9400 amt_any=285/300=0.9500 amt_low_and_high=262/300=0.8733 both_fields=276/300=0.9200
+COMPLETENESS 4036 amt_low_wan=261/300=0.8700 amt_high_wan=288/300=0.9600 cap_yuan=288/300=0.9600 amt_any=289/300=0.9633 amt_low_and_high=260/300=0.8667 both_fields=284/300=0.9467
+COMPLETENESS merged600 amt_low_wan=524/600=0.8733 amt_high_wan=572/600=0.9533 cap_yuan=570/600=0.9500 amt_any=574/600=0.9567 amt_low_and_high=522/600=0.8700 both_fields=560/600=0.9333
+SANITY merged600 amount_high_sane=572/572 cap_sane=570/570
+RULES merged600 amt_rule={'fixed': 1, 'miss': 26, 'only_high': 9, 'only_high_capword': 41, 'only_low': 2, 'range_budi_buchao': 500, 'range_dash': 1, 'range_zhi': 20} cap_rule={'adj_cap': 3, 'any_buchao_per_share': 23, 'cap_is': 5, 'miss': 30, 'price_buchao': 539}
+BODY merged600 body_chars_gt200=599/600=0.9983 http_status={'200': 600}
+COVERAGE merged600 uncleaned n=600 amt_high=572/600=0.9533 cap=570/600=0.9500 both=560/600=0.9333
+COVERAGE merged600 main_excl_pollution n=585 amt_high=571/585=0.9761 cap=570/585=0.9744 both=560/585=0.9573
+COVERAGE merged600 strict_keep_only n=577 amt_high=566/577=0.9809 cap=564/577=0.9775 both=557/577=0.9653
+COVERAGE grid4026 uncleaned n=300 amt_high=284/300=0.9467 cap=282/300=0.9400 both=276/300=0.9200
+COVERAGE grid4026 main_excl_pollution n=291 amt_high=284/291=0.9759 cap=282/291=0.9691 both=276/291=0.9485
+COVERAGE grid4026 strict_keep_only n=284 amt_high=280/284=0.9859 cap=277/284=0.9754 both=274/284=0.9648
+COVERAGE grid4036 uncleaned n=300 amt_high=288/300=0.9600 cap=288/300=0.9600 both=284/300=0.9467
+COVERAGE grid4036 main_excl_pollution n=294 amt_high=287/294=0.9762 cap=288/294=0.9796 both=284/294=0.9660
+COVERAGE grid4036 strict_keep_only n=293 amt_high=286/293=0.9761 cap=287/293=0.9795 both=283/293=0.9659
+COVERAGE merged600 pollution_only_for_reference n=15 amt_high=1/15=0.0667 cap=0/15=0.0000 both=0/15=0.0000
+COVERAGE merged600 hetero_only_for_reference n=8 amt_high=5/8=0.6250 cap=6/8=0.7500 both=3/8=0.3750
+RECONCILE expected_from_reports uncleaned_both=560/600=0.9333 main_both=560/585=0.9573 strict_both=557/577=0.9653 (4026: 276/300,276/291,274/284; 4036: 284/300,284/294,283/293)
+YEAR 2021 excl_pollution=2 excl_hetero=3 | uncleaned n=76 both=65/76=0.8553 | main_excl_pollution n=74 both=65/74=0.8784 | strict_keep_only n=71 both=65/71=0.9155 | main amt_high=69/74=0.9324 cap=69/74=0.9324
+YEAR 2022 excl_pollution=3 excl_hetero=0 | uncleaned n=72 both=66/72=0.9167 | main_excl_pollution n=69 both=66/69=0.9565 | strict_keep_only n=69 both=66/69=0.9565 | main amt_high=67/69=0.9710 cap=67/69=0.9710
+YEAR 2023 excl_pollution=4 excl_hetero=1 | uncleaned n=84 both=77/84=0.9167 | main_excl_pollution n=80 both=77/80=0.9625 | strict_keep_only n=79 both=77/79=0.9747 | main amt_high=77/80=0.9625 cap=80/80=1.0000
+YEAR 2024 excl_pollution=2 excl_hetero=2 | uncleaned n=188 both=180/188=0.9574 | main_excl_pollution n=186 both=180/186=0.9677 | strict_keep_only n=184 both=179/184=0.9728 | main amt_high=184/186=0.9892 cap=181/186=0.9731
+YEAR 2025 excl_pollution=2 excl_hetero=1 | uncleaned n=76 both=71/76=0.9342 | main_excl_pollution n=74 both=71/74=0.9595 | strict_keep_only n=73 both=70/73=0.9589 | main amt_high=73/74=0.9865 cap=71/74=0.9595
+YEAR 2026 excl_pollution=2 excl_hetero=1 | uncleaned n=104 both=101/104=0.9712 | main_excl_pollution n=102 both=101/102=0.9902 | strict_keep_only n=101 both=100/101=0.9901 | main amt_high=101/102=0.9902 cap=102/102=1.0000
+MISS merged600 total=40/600 amt_only_miss=10 cap_only_miss=12 both_miss=18
+MISS by_grid={'4026': 24, '4036': 16} by_group={'hetero': 5, 'keep': 20, 'pollution': 15} by_cat={'correction': 3, 'dividend_subst': 1, 'first_buyback': 3, 'keep': 20, 'perf_comp': 1, 'restricted_stock': 10, 'supplement': 2}
+MISS uncleaned miss=40/600 amt_only=10 cap_only=12 both_miss=18
+MISS main_excl_pollution miss=25/585 amt_only=10 cap_only=11 both_miss=4
+MISS strict_keep_only miss=20/577 amt_only=7 cap_only=9 both_miss=4
+MISS_LIST (announce_date code name art_code grid cat amt_rule cap_rule)
+  2021-01-07 002937 兴瑞科技 AN202101061448112063 grid=4036 cat=keep amt_rule=only_high_capword cap_rule=miss
+  2021-01-19 600675 中华企业 AN202101181451896796 grid=4026 cat=keep amt_rule=miss cap_rule=price_buchao
+  2021-01-19 600988 赤峰黄金 AN202101181451891505 grid=4036 cat=keep amt_rule=range_zhi cap_rule=miss
+  2021-01-30 002605 姚记科技 AN202101291455768109 grid=4026 cat=first_buyback amt_rule=miss cap_rule=price_buchao
+  2021-04-01 600579 中化装备 AN202103311479774877 grid=4026 cat=dividend_subst amt_rule=miss cap_rule=price_buchao
+  2021-04-01 600795 国电电力 AN202103311479520276 grid=4036 cat=keep amt_rule=miss cap_rule=miss
+  2021-06-17 603041 美思德 AN202106161498296985 grid=4036 cat=restricted_stock amt_rule=miss cap_rule=miss
+  2021-08-02 002555 三七互娱 AN202108011507410096 grid=4026 cat=keep amt_rule=only_high_capword cap_rule=miss
+  2021-09-11 600579 中化装备 AN202109101515419891 grid=4026 cat=perf_comp amt_rule=only_high cap_rule=miss
+  2021-10-08 603896 寿仙谷 AN202109301519530549 grid=4036 cat=keep amt_rule=miss cap_rule=price_buchao
+  2021-11-18 603918 金桥信息 AN202111171529560329 grid=4026 cat=supplement amt_rule=miss cap_rule=miss
+  2022-03-05 003016 欣贺股份 AN202203041550535437 grid=4036 cat=keep amt_rule=miss cap_rule=price_buchao
+  2022-03-18 600155 华创云信 AN202203171553211295 grid=4036 cat=keep amt_rule=only_high cap_rule=miss
+  2022-05-18 603666 亿嘉和 AN202205171566170632 grid=4036 cat=correction amt_rule=range_budi_buchao cap_rule=miss
+  2022-06-15 002215 诺普信 AN202206141572108978 grid=4026 cat=restricted_stock amt_rule=miss cap_rule=miss
+  2022-06-25 600803 新奥股份 AN202206241574477554 grid=4026 cat=restricted_stock amt_rule=miss cap_rule=miss
+  2022-11-03 000785 居然智家 AN202211021579821033 grid=4036 cat=keep amt_rule=miss cap_rule=miss
+  2023-03-22 003000 劲仔食品 AN202303211584448939 grid=4026 cat=first_buyback amt_rule=only_low cap_rule=price_buchao
+  2023-06-17 002215 诺普信 AN202306161591033887 grid=4026 cat=restricted_stock amt_rule=miss cap_rule=miss
+  2023-08-15 600501 航天晨光 AN202308141594360544 grid=4026 cat=restricted_stock amt_rule=miss cap_rule=miss
+  2023-10-28 603317 天味食品 AN202310271605174328 grid=4026 cat=keep amt_rule=miss cap_rule=price_buchao
+  2023-12-06 002074 国轩高科 AN202312051613390315 grid=4036 cat=keep amt_rule=only_low cap_rule=price_buchao
+  2023-12-23 600803 新奥股份 AN202312221614822669 grid=4036 cat=restricted_stock amt_rule=miss cap_rule=miss
+  2023-12-29 600872 中炬高新 AN202312281615153618 grid=4026 cat=correction amt_rule=miss cap_rule=miss
+  2024-01-27 002250 联化科技 AN202401261618321123 grid=4026 cat=keep amt_rule=range_budi_buchao cap_rule=miss
+  2024-02-06 600363 ST联光 AN202402051620573149 grid=4026 cat=first_buyback amt_rule=range_budi_buchao cap_rule=miss
+  2024-02-27 600580 卧龙电驱 AN202402261623590564 grid=4026 cat=supplement amt_rule=miss cap_rule=miss
+  2024-03-29 601238 广汽集团 AN202403281628447319 grid=4026 cat=keep amt_rule=range_budi_buchao cap_rule=miss
+  2024-04-23 600568 ST中珠 AN202404221630998234 grid=4036 cat=correction amt_rule=miss cap_rule=miss
+  2024-06-15 603858 步长制药 AN202406141636242302 grid=4026 cat=keep amt_rule=range_budi_buchao cap_rule=miss
+  2024-09-20 600704 物产中大 AN202409191639938182 grid=4026 cat=keep amt_rule=miss cap_rule=price_buchao
+  2024-12-05 603306 华懋科技 AN202412041641183824 grid=4036 cat=keep amt_rule=miss cap_rule=miss
+  2025-04-16 002419 天虹股份 AN202504151656871770 grid=4026 cat=keep amt_rule=range_budi_buchao cap_rule=miss
+  2025-04-29 601985 中国核电 AN202504281663899808 grid=4026 cat=keep amt_rule=range_budi_buchao cap_rule=miss
+  2025-08-28 600803 新奥股份 AN202508271735408812 grid=4036 cat=restricted_stock amt_rule=miss cap_rule=miss
+  2025-08-28 600803 新奥股份 AN202508271735408813 grid=4026 cat=restricted_stock amt_rule=miss cap_rule=miss
+  2025-10-31 600835 上海机电 AN202510301771971366 grid=4026 cat=keep amt_rule=miss cap_rule=miss
+  2026-05-30 002215 诺普信 AN202605291823026638 grid=4036 cat=restricted_stock amt_rule=miss cap_rule=miss
+  2026-05-30 002215 诺普信 AN202605291823026641 grid=4026 cat=restricted_stock amt_rule=miss cap_rule=miss
+  2026-11-03 002960 青鸟智控 AN202611021831332506 grid=4036 cat=keep amt_rule=miss cap_rule=price_buchao
+WROTE /home/hatch/workspace/4041_task/merged_fields_600.csv rows=600 cols=['source_grid', 'announce_date', 'code', 'name', 'art_code', 'title', 'title_cat', 'title_group', 'http_status', 'body_chars', 'amt_low_wan', 'amt_high_wan', 'amt_rule', 'cap_yuan', 'cap_rule', 'both_fields']
+POOL standard_subset=2101 parsed=600 remaining=1501 (2101-600, per 4026/4036 reports)
+formal_pass=0 (field merge only, no return test)
