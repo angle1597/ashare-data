@@ -1,0 +1,150 @@
+INPUT /home/hatch/workspace/18w-work/data/cache_full5_v2.npz sha256=d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605 bytes=83061558
+INPUT /home/hatch/workspace/18w-work/bs_aligned_v2.npz sha256=9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf bytes=28960007
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446 main_odd=1761 main_even=1685 nav=2021-01-04..2026-11-30 ndays=1431 init_peak_date=2020-12-31
+TRIALS 1variant(open_low_2492)x2halvesx30seeds + rand_elig 2halvesx30seeds + boot2x500, 3costs_parallel; depth_grid=5predefined_binsx2horizons_descriptive_not_search; param_search=0 threshold_scan=0 bin_selection=0 split=code_last_digit_only; descriptive_only=1
+DEF strategy_curve=daily median across 30 seed NAVs (seed-median curve, 0.5% main); eqw=single same-half curve; ext=[1.0]+curve, init peak=1.0 at day before nav start
+DEF underwater episode: starts first day ext<running peak after peak day, ends at first day ext>=that peak (recovery day not underwater); unrecovered at end=censored; durations in trading days
+NOTE descriptive only, no rule/threshold/split change, no upgrade; open_low only with selection-bias note (2492); formal_pass=0
+FUNNEL gate_above_s_days=817/1430 signal_window=2020-12-31..2026-11-26
+===== HALF odd parity=1 main_n=1761 =====
+FUNNEL odd elig_stockdays=1999421 cand_stockdays=4368 gate_open_days=817/1430 tradable_stockdays=2940
+FULL odd cost=0.0025 med=2.1297 p10=1.8825 p90=2.5655 med_curve_terminal=2.1297 mdd_seed_med=-0.2201 mdd_worst=-0.2678 seg21-23=1.3032 seg24-26=1.5834 yrs=2021:1.0360,2022:1.1737,2023:1.0805,2024:1.0641,2025:1.4971,2026:1.0109 eqw=1.3569 diff_vs_eqw=+0.7728 ratio_vs_eqw=1.5695 rand_med=1.0965 rand_p10=0.8147 rand_p90=1.5728 rand_inc=+1.0332 trades_med=513 trades_range=511..515 rand_trades_med=720
+FULL odd cost=0.005 med=1.8033 p10=1.6012 p90=2.1615 med_curve_terminal=1.8033 mdd_seed_med=-0.2370 mdd_worst=-0.2929 seg21-23=1.2101 seg24-26=1.4462 yrs=2021:1.0185,2022:1.1379,2023:1.0520,2024:1.0382,2025:1.4357,2026:0.9875 eqw=1.3569 diff_vs_eqw=+0.4464 ratio_vs_eqw=1.3290 rand_med=0.8757 rand_p10=0.6496 rand_p90=1.2567 rand_inc=+0.9276 trades_med=513 trades_range=511..515 rand_trades_med=720
+FULL odd cost=0.01 med=1.2971 p10=1.1570 p90=1.5587 med_curve_terminal=1.2971 mdd_seed_med=-0.2813 mdd_worst=-0.3466 seg21-23=1.0411 seg24-26=1.2166 yrs=2021:0.9843,2022:1.0694,2023:0.9973,2024:0.9890,2025:1.3213,2026:0.9425 eqw=1.3569 diff_vs_eqw=-0.0599 ratio_vs_eqw=0.9559 rand_med=0.5577 rand_p10=0.4125 rand_p90=0.8009 rand_inc=+0.7393 trades_med=513 trades_range=511..515 rand_trades_med=720
+FULL_WEEKLY odd nweeks=303 wk_t_vs0_seed_med=1.562 wk_t_vsEQW_seed_med=0.554 wk_t_vsEQW_seed_p10=0.275 wk_t_vsEQW_seed_p90=0.935 wk_t_vsRAND_seed_med=1.539 (ISO year-week, 2499 caliber)
+REPRO_ASSERT odd full_med05=1.8033 expect2492=1.8033 OK
+FIVE_REPRO odd med=1.8033 seg=1.2101/1.4462 p10=1.6012 rand_inc=+0.9276 boot_p10=1.4346 expect2492=1.4346 pass=5/5 (note only, formal_pass=0)
+DEPTH_FWD odd_open_low_seedmed_cost0.0025 h=10 eligible=1421 excluded_tail=10 bin_days_full1431=[136, 501, 636, 79, 79] depth_max=0.2041 ALL n=1421 share=1.0000 runs=1 med=+0.0000 mean=+0.0059 win=0.4581 zero=0.1457 p10=-0.0309 p90=+0.0477 depth_med=0.0538
+DEPTH_FWD odd_open_low_seedmed_cost0.0025 h=10 bin=0 n=136 share=0.0957 runs=31 med=+0.0000 mean=+0.0035 win=0.3162 zero=0.3456 p10=-0.0457 p90=+0.0482 depth_med=0.0000
+DEPTH_FWD odd_open_low_seedmed_cost0.0025 h=10 bin=0-5 n=501 share=0.3526 runs=82 med=-0.0011 mean=+0.0020 win=0.4631 zero=0.0160 p10=-0.0403 p90=+0.0460 depth_med=0.0269
+DEPTH_FWD odd_open_low_seedmed_cost0.0025 h=10 bin=5-10 n=626 share=0.4405 runs=64 med=+0.0000 mean=+0.0076 win=0.4824 zero=0.1933 p10=-0.0155 p90=+0.0417 depth_med=0.0699
+DEPTH_FWD odd_open_low_seedmed_cost0.0025 h=10 bin=10-15 n=79 share=0.0556 runs=14 med=+0.0054 mean=+0.0180 win=0.6203 zero=0.0000 p10=-0.0405 p90=+0.0684 depth_med=0.1133
+DEPTH_FWD odd_open_low_seedmed_cost0.0025 h=10 bin=>15 n=79 share=0.0556 runs=1 med=+0.0000 mean=+0.0095 win=0.3165 zero=0.3924 p10=-0.0301 p90=+0.0724 depth_med=0.1590
+DEPTH_FWD odd_open_low_seedmed_cost0.0025 h=20 eligible=1411 excluded_tail=20 bin_days_full1431=[136, 501, 636, 79, 79] depth_max=0.2041 ALL n=1411 share=1.0000 runs=1 med=+0.0000 mean=+0.0120 win=0.4848 zero=0.0765 p10=-0.0408 p90=+0.0772 depth_med=0.0535
+DEPTH_FWD odd_open_low_seedmed_cost0.0025 h=20 bin=0 n=136 share=0.0964 runs=31 med=+0.0000 mean=+0.0144 win=0.4191 zero=0.2721 p10=-0.0502 p90=+0.0909 depth_med=0.0000
+DEPTH_FWD odd_open_low_seedmed_cost0.0025 h=20 bin=0-5 n=501 share=0.3551 runs=82 med=-0.0093 mean=+0.0009 win=0.3912 zero=0.0000 p10=-0.0506 p90=+0.0697 depth_med=0.0269
+DEPTH_FWD odd_open_low_seedmed_cost0.0025 h=20 bin=5-10 n=616 share=0.4366 runs=64 med=+0.0059 mean=+0.0165 win=0.5812 zero=0.0812 p10=-0.0202 p90=+0.0710 depth_med=0.0690
+DEPTH_FWD odd_open_low_seedmed_cost0.0025 h=20 bin=10-15 n=79 share=0.0560 runs=14 med=+0.0195 mean=+0.0256 win=0.5823 zero=0.0000 p10=-0.0509 p90=+0.1109 depth_med=0.1133
+DEPTH_FWD odd_open_low_seedmed_cost0.0025 h=20 bin=>15 n=79 share=0.0560 runs=1 med=+0.0000 mean=+0.0294 win=0.3418 zero=0.2658 p10=-0.0306 p90=+0.1606 depth_med=0.1590
+DEPTH_FWD odd_open_low_seedmed_cost0.005 h=10 eligible=1421 excluded_tail=10 bin_days_full1431=[119, 429, 698, 104, 81] depth_max=0.2219 ALL n=1421 share=1.0000 runs=1 med=+0.0000 mean=+0.0047 win=0.4391 zero=0.1457 p10=-0.0330 p90=+0.0453 depth_med=0.0633
+DEPTH_FWD odd_open_low_seedmed_cost0.005 h=10 bin=0 n=119 share=0.0837 runs=26 med=+0.0000 mean=+0.0042 win=0.3025 zero=0.3950 p10=-0.0432 p90=+0.0501 depth_med=0.0000
+DEPTH_FWD odd_open_low_seedmed_cost0.005 h=10 bin=0-5 n=429 share=0.3019 runs=65 med=-0.0004 mean=+0.0018 win=0.4709 zero=0.0186 p10=-0.0430 p90=+0.0467 depth_med=0.0315
+DEPTH_FWD odd_open_low_seedmed_cost0.005 h=10 bin=5-10 n=688 share=0.4842 runs=51 med=+0.0000 mean=+0.0041 win=0.4346 zero=0.1657 p10=-0.0207 p90=+0.0361 depth_med=0.0763
+DEPTH_FWD odd_open_low_seedmed_cost0.005 h=10 bin=10-15 n=104 share=0.0732 runs=13 med=+0.0096 mean=+0.0187 win=0.5865 zero=0.0673 p10=-0.0374 p90=+0.0771 depth_med=0.1179
+DEPTH_FWD odd_open_low_seedmed_cost0.005 h=10 bin=>15 n=81 share=0.0570 runs=1 med=+0.0000 mean=+0.0087 win=0.3210 zero=0.3827 p10=-0.0307 p90=+0.0689 depth_med=0.1734
+DEPTH_FWD odd_open_low_seedmed_cost0.005 h=20 eligible=1411 excluded_tail=20 bin_days_full1431=[119, 429, 698, 104, 81] depth_max=0.2219 ALL n=1411 share=1.0000 runs=1 med=+0.0000 mean=+0.0096 win=0.4642 zero=0.0765 p10=-0.0440 p90=+0.0737 depth_med=0.0626
+DEPTH_FWD odd_open_low_seedmed_cost0.005 h=20 bin=0 n=119 share=0.0843 runs=26 med=+0.0000 mean=+0.0152 win=0.4118 zero=0.3109 p10=-0.0457 p90=+0.0863 depth_med=0.0000
+DEPTH_FWD odd_open_low_seedmed_cost0.005 h=20 bin=0-5 n=429 share=0.3040 runs=65 med=-0.0097 mean=-0.0004 win=0.3986 zero=0.0000 p10=-0.0571 p90=+0.0734 depth_med=0.0315
+DEPTH_FWD odd_open_low_seedmed_cost0.005 h=20 bin=5-10 n=678 share=0.4805 runs=51 med=+0.0002 mean=+0.0091 win=0.5015 zero=0.0737 p10=-0.0258 p90=+0.0552 depth_med=0.0760
+DEPTH_FWD odd_open_low_seedmed_cost0.005 h=20 bin=10-15 n=104 share=0.0737 runs=13 med=+0.0368 mean=+0.0327 win=0.6442 zero=0.0000 p10=-0.0540 p90=+0.1201 depth_med=0.1179
+DEPTH_FWD odd_open_low_seedmed_cost0.005 h=20 bin=>15 n=81 share=0.0574 runs=1 med=+0.0000 mean=+0.0285 win=0.3457 zero=0.2593 p10=-0.0321 p90=+0.1641 depth_med=0.1734
+DEPTH_FWD odd_open_low_seedmed_cost0.01 h=10 eligible=1421 excluded_tail=10 bin_days_full1431=[94, 226, 546, 422, 143] depth_max=0.2808 ALL n=1421 share=1.0000 runs=1 med=+0.0000 mean=+0.0024 win=0.4096 zero=0.1457 p10=-0.0355 p90=+0.0412 depth_med=0.0871
+DEPTH_FWD odd_open_low_seedmed_cost0.01 h=10 bin=0 n=94 share=0.0662 runs=15 med=+0.0000 mean=+0.0084 win=0.3298 zero=0.5000 p10=-0.0378 p90=+0.0500 depth_med=0.0000
+DEPTH_FWD odd_open_low_seedmed_cost0.01 h=10 bin=0-5 n=226 share=0.1590 runs=39 med=-0.0078 mean=-0.0034 win=0.4159 zero=0.0000 p10=-0.0485 p90=+0.0415 depth_med=0.0319
+DEPTH_FWD odd_open_low_seedmed_cost0.01 h=10 bin=5-10 n=546 share=0.3842 runs=62 med=-0.0022 mean=-0.0021 win=0.4084 zero=0.0421 p10=-0.0370 p90=+0.0316 depth_med=0.0764
+DEPTH_FWD odd_open_low_seedmed_cost0.01 h=10 bin=10-15 n=412 share=0.2899 runs=43 med=+0.0000 mean=+0.0077 win=0.4345 zero=0.2573 p10=-0.0146 p90=+0.0459 depth_med=0.1171
+DEPTH_FWD odd_open_low_seedmed_cost0.01 h=10 bin=>15 n=143 share=0.1006 runs=5 med=+0.0000 mean=+0.0095 win=0.3846 zero=0.2168 p10=-0.0408 p90=+0.0797 depth_med=0.2298
+DEPTH_FWD odd_open_low_seedmed_cost0.01 h=20 eligible=1411 excluded_tail=20 bin_days_full1431=[94, 226, 546, 422, 143] depth_max=0.2808 ALL n=1411 share=1.0000 runs=1 med=+0.0000 mean=+0.0049 win=0.4266 zero=0.0765 p10=-0.0483 p90=+0.0681 depth_med=0.0869
+DEPTH_FWD odd_open_low_seedmed_cost0.01 h=20 bin=0 n=94 share=0.0666 runs=15 med=+0.0000 mean=+0.0189 win=0.3830 zero=0.3936 p10=-0.0306 p90=+0.0907 depth_med=0.0000
+DEPTH_FWD odd_open_low_seedmed_cost0.01 h=20 bin=0-5 n=226 share=0.1602 runs=39 med=-0.0153 mean=-0.0040 win=0.3717 zero=0.0000 p10=-0.0619 p90=+0.0575 depth_med=0.0319
+DEPTH_FWD odd_open_low_seedmed_cost0.01 h=20 bin=5-10 n=546 share=0.3870 runs=62 med=-0.0084 mean=-0.0072 win=0.3590 zero=0.0018 p10=-0.0537 p90=+0.0363 depth_med=0.0764
+DEPTH_FWD odd_open_low_seedmed_cost0.01 h=20 bin=10-15 n=402 share=0.2849 runs=43 med=+0.0108 mean=+0.0185 win=0.5721 zero=0.1219 p10=-0.0207 p90=+0.0727 depth_med=0.1171
+DEPTH_FWD odd_open_low_seedmed_cost0.01 h=20 bin=>15 n=143 share=0.1013 runs=5 med=+0.0000 mean=+0.0176 win=0.3916 zero=0.1469 p10=-0.0603 p90=+0.1116 depth_med=0.2298
+DEPTH_FWD odd_eqw h=10 eligible=1421 excluded_tail=10 bin_days_full1431=[110, 555, 371, 179, 216] depth_max=0.3073 ALL n=1421 share=1.0000 runs=1 med=+0.0055 mean=+0.0030 win=0.5630 zero=0.0000 p10=-0.0476 p90=+0.0481 depth_med=0.0546
+DEPTH_FWD odd_eqw h=10 bin=0 n=110 share=0.0774 runs=48 med=+0.0090 mean=+0.0039 win=0.6091 zero=0.0000 p10=-0.0314 p90=+0.0379 depth_med=0.0000
+DEPTH_FWD odd_eqw h=10 bin=0-5 n=555 share=0.3906 runs=89 med=+0.0032 mean=-0.0017 win=0.5495 zero=0.0000 p10=-0.0445 p90=+0.0366 depth_med=0.0232
+DEPTH_FWD odd_eqw h=10 bin=5-10 n=371 share=0.2611 runs=59 med=+0.0095 mean=+0.0062 win=0.6011 zero=0.0000 p10=-0.0406 p90=+0.0476 depth_med=0.0705
+DEPTH_FWD odd_eqw h=10 bin=10-15 n=179 share=0.1260 runs=33 med=+0.0039 mean=-0.0032 win=0.5363 zero=0.0000 p10=-0.0699 p90=+0.0521 depth_med=0.1253
+DEPTH_FWD odd_eqw h=10 bin=>15 n=206 share=0.1450 runs=16 med=+0.0082 mean=+0.0147 win=0.5291 zero=0.0000 p10=-0.0525 p90=+0.0887 depth_med=0.2063
+DEPTH_FWD odd_eqw h=20 eligible=1411 excluded_tail=20 bin_days_full1431=[110, 555, 371, 179, 216] depth_max=0.3073 ALL n=1411 share=1.0000 runs=1 med=+0.0084 mean=+0.0066 win=0.5578 zero=0.0000 p10=-0.0679 p90=+0.0732 depth_med=0.0544
+DEPTH_FWD odd_eqw h=20 bin=0 n=110 share=0.0780 runs=48 med=+0.0062 mean=+0.0039 win=0.5545 zero=0.0000 p10=-0.0514 p90=+0.0529 depth_med=0.0000
+DEPTH_FWD odd_eqw h=20 bin=0-5 n=555 share=0.3933 runs=89 med=+0.0059 mean=+0.0005 win=0.5423 zero=0.0000 p10=-0.0599 p90=+0.0584 depth_med=0.0232
+DEPTH_FWD odd_eqw h=20 bin=5-10 n=371 share=0.2629 runs=59 med=+0.0102 mean=+0.0030 win=0.6038 zero=0.0000 p10=-0.0683 p90=+0.0617 depth_med=0.0705
+DEPTH_FWD odd_eqw h=20 bin=10-15 n=179 share=0.1269 runs=33 med=-0.0027 mean=+0.0007 win=0.4804 zero=0.0000 p10=-0.0862 p90=+0.0824 depth_med=0.1253
+DEPTH_FWD odd_eqw h=20 bin=>15 n=196 share=0.1389 runs=16 med=+0.0237 mean=+0.0377 win=0.5867 zero=0.0000 p10=-0.0681 p90=+0.1729 depth_med=0.2086
+DEPTH_DIFF odd h=10 bin=0 med_minus_eqw=-0.0090 win_minus_eqw=-0.3066 med_minus_uncond=+0.0000 (descriptive, overlapping, no test)
+DEPTH_DIFF odd h=10 bin=0-5 med_minus_eqw=-0.0036 win_minus_eqw=-0.0787 med_minus_uncond=-0.0004 (descriptive, overlapping, no test)
+DEPTH_DIFF odd h=10 bin=5-10 med_minus_eqw=-0.0095 win_minus_eqw=-0.1665 med_minus_uncond=+0.0000 (descriptive, overlapping, no test)
+DEPTH_DIFF odd h=10 bin=10-15 med_minus_eqw=+0.0058 win_minus_eqw=+0.0502 med_minus_uncond=+0.0096 (descriptive, overlapping, no test)
+DEPTH_DIFF odd h=10 bin=>15 med_minus_eqw=-0.0082 win_minus_eqw=-0.2081 med_minus_uncond=+0.0000 (descriptive, overlapping, no test)
+DEPTH_DIFF odd h=20 bin=0 med_minus_eqw=-0.0062 win_minus_eqw=-0.1428 med_minus_uncond=+0.0000 (descriptive, overlapping, no test)
+DEPTH_DIFF odd h=20 bin=0-5 med_minus_eqw=-0.0156 win_minus_eqw=-0.1437 med_minus_uncond=-0.0097 (descriptive, overlapping, no test)
+DEPTH_DIFF odd h=20 bin=5-10 med_minus_eqw=-0.0101 win_minus_eqw=-0.1023 med_minus_uncond=+0.0002 (descriptive, overlapping, no test)
+DEPTH_DIFF odd h=20 bin=10-15 med_minus_eqw=+0.0395 win_minus_eqw=+0.1638 med_minus_uncond=+0.0368 (descriptive, overlapping, no test)
+DEPTH_DIFF odd h=20 bin=>15 med_minus_eqw=-0.0237 win_minus_eqw=-0.2411 med_minus_uncond=+0.0000 (descriptive, overlapping, no test)
+DEPTH_PERSEED odd 0.5pct h=10 bin=10-15 seeds_with_days=30 med_of_seed_meds=0.003383361306481203 med_of_seed_wins=0.533831706269516 med_n_days=161.0
+DEPTH_PERSEED odd 0.5pct h=10 bin=>15 seeds_with_days=29 med_of_seed_meds=0.0 med_of_seed_wins=0.358974358974359 med_n_days=110.0
+DEPTH_PERSEED odd 0.5pct h=20 bin=10-15 seeds_with_days=30 med_of_seed_meds=0.019311962576011088 med_of_seed_wins=0.6522808118853316 med_n_days=159.5
+DEPTH_PERSEED odd 0.5pct h=20 bin=>15 seeds_with_days=29 med_of_seed_meds=0.0 med_of_seed_wins=0.42990654205607476 med_n_days=107.0
+===== HALF even parity=0 main_n=1685 =====
+FUNNEL even elig_stockdays=1913930 cand_stockdays=3954 gate_open_days=817/1430 tradable_stockdays=2822
+FULL even cost=0.0025 med=2.5594 p10=2.1605 p90=3.0298 med_curve_terminal=2.5594 mdd_seed_med=-0.2408 mdd_worst=-0.2962 seg21-23=1.4032 seg24-26=1.8151 yrs=2021:1.0634,2022:1.3012,2023:1.0153,2024:1.0328,2025:1.3498,2026:1.2412 eqw=1.3691 diff_vs_eqw=+1.1903 ratio_vs_eqw=1.8694 rand_med=1.2041 rand_p10=0.7642 rand_p90=1.7380 rand_inc=+1.3553 trades_med=495 trades_range=494..498 rand_trades_med=720
+FULL even cost=0.005 med=2.2007 p10=1.8536 p90=2.5945 med_curve_terminal=2.2007 mdd_seed_med=-0.2647 mdd_worst=-0.3196 seg21-23=1.3007 seg24-26=1.6838 yrs=2021:1.0408,2022:1.2599,2023:0.9937,2024:1.0076,2025:1.3080,2026:1.2139 eqw=1.3691 diff_vs_eqw=+0.8316 ratio_vs_eqw=1.6074 rand_med=0.9612 rand_p10=0.6093 rand_p90=1.3892 rand_inc=+1.2396 trades_med=495 trades_range=494..498 rand_trades_med=720
+FULL even cost=0.01 med=1.6375 p10=1.3666 p90=1.9460 med_curve_terminal=1.6375 mdd_seed_med=-0.3034 mdd_worst=-0.3639 seg21-23=1.1178 seg24-26=1.4517 yrs=2021:0.9970,2022:1.1808,2023:0.9531,2024:0.9598,2025:1.2314,2026:1.1619 eqw=1.3691 diff_vs_eqw=+0.2684 ratio_vs_eqw=1.1960 rand_med=0.6114 rand_p10=0.3867 rand_p90=0.8860 rand_inc=+1.0261 trades_med=495 trades_range=494..498 rand_trades_med=720
+FULL_WEEKLY even nweeks=303 wk_t_vs0_seed_med=2.196 wk_t_vsEQW_seed_med=0.886 wk_t_vsEQW_seed_p10=0.536 wk_t_vsEQW_seed_p90=1.214 wk_t_vsRAND_seed_med=1.568 (ISO year-week, 2499 caliber)
+REPRO_ASSERT even full_med05=2.2007 expect2492=2.2007 OK
+FIVE_REPRO even med=2.2007 seg=1.3007/1.6838 p10=1.8536 rand_inc=+1.2396 boot_p10=1.6897 expect2492=1.6897 pass=5/5 (note only, formal_pass=0)
+DEPTH_FWD even_open_low_seedmed_cost0.0025 h=10 eligible=1421 excluded_tail=10 bin_days_full1431=[178, 588, 528, 36, 101] depth_max=0.2252 ALL n=1421 share=1.0000 runs=1 med=+0.0000 mean=+0.0071 win=0.4441 zero=0.1590 p10=-0.0261 p90=+0.0523 depth_med=0.0446
+DEPTH_FWD even_open_low_seedmed_cost0.0025 h=10 bin=0 n=178 share=0.1253 runs=51 med=+0.0000 mean=+0.0075 win=0.4270 zero=0.2640 p10=-0.0269 p90=+0.0487 depth_med=0.0000
+DEPTH_FWD even_open_low_seedmed_cost0.0025 h=10 bin=0-5 n=588 share=0.4138 runs=90 med=+0.0000 mean=+0.0065 win=0.4779 zero=0.0884 p10=-0.0289 p90=+0.0530 depth_med=0.0270
+DEPTH_FWD even_open_low_seedmed_cost0.0025 h=10 bin=5-10 n=518 share=0.3645 runs=48 med=+0.0000 mean=+0.0073 win=0.4247 zero=0.1853 p10=-0.0173 p90=+0.0507 depth_med=0.0696
+DEPTH_FWD even_open_low_seedmed_cost0.0025 h=10 bin=10-15 n=36 share=0.0253 runs=12 med=+0.0125 mean=+0.0070 win=0.5556 zero=0.0000 p10=-0.0499 p90=+0.0536 depth_med=0.1312
+DEPTH_FWD even_open_low_seedmed_cost0.0025 h=10 bin=>15 n=101 share=0.0711 runs=5 med=+0.0000 mean=+0.0097 win=0.3366 zero=0.3069 p10=-0.0224 p90=+0.0531 depth_med=0.1810
+DEPTH_FWD even_open_low_seedmed_cost0.0025 h=20 eligible=1411 excluded_tail=20 bin_days_full1431=[178, 588, 528, 36, 101] depth_max=0.2252 ALL n=1411 share=1.0000 runs=1 med=+0.0006 mean=+0.0145 win=0.5103 zero=0.0858 p10=-0.0332 p90=+0.0796 depth_med=0.0444
+DEPTH_FWD even_open_low_seedmed_cost0.0025 h=20 bin=0 n=178 share=0.1262 runs=51 med=+0.0000 mean=+0.0068 win=0.4157 zero=0.2079 p10=-0.0389 p90=+0.0602 depth_med=0.0000
+DEPTH_FWD even_open_low_seedmed_cost0.0025 h=20 bin=0-5 n=588 share=0.4167 runs=90 med=+0.0046 mean=+0.0147 win=0.5442 zero=0.0459 p10=-0.0362 p90=+0.0779 depth_med=0.0270
+DEPTH_FWD even_open_low_seedmed_cost0.0025 h=20 bin=5-10 n=508 share=0.3600 runs=48 med=+0.0013 mean=+0.0170 win=0.5157 zero=0.0709 p10=-0.0245 p90=+0.0882 depth_med=0.0696
+DEPTH_FWD even_open_low_seedmed_cost0.0025 h=20 bin=10-15 n=36 share=0.0255 runs=12 med=-0.0138 mean=+0.0019 win=0.5000 zero=0.0000 p10=-0.0573 p90=+0.0818 depth_med=0.1312
+DEPTH_FWD even_open_low_seedmed_cost0.0025 h=20 bin=>15 n=101 share=0.0716 runs=5 med=+0.0000 mean=+0.0182 win=0.4554 zero=0.2079 p10=-0.0348 p90=+0.0947 depth_med=0.1810
+DEPTH_FWD even_open_low_seedmed_cost0.005 h=10 eligible=1421 excluded_tail=10 bin_days_full1431=[159, 520, 516, 112, 124] depth_max=0.2516 ALL n=1421 share=1.0000 runs=1 med=+0.0000 mean=+0.0061 win=0.4300 zero=0.1590 p10=-0.0273 p90=+0.0510 depth_med=0.0528
+DEPTH_FWD even_open_low_seedmed_cost0.005 h=10 bin=0 n=159 share=0.1119 runs=45 med=+0.0000 mean=+0.0047 win=0.3648 zero=0.2956 p10=-0.0291 p90=+0.0429 depth_med=0.0000
+DEPTH_FWD even_open_low_seedmed_cost0.005 h=10 bin=0-5 n=520 share=0.3659 runs=77 med=+0.0000 mean=+0.0062 win=0.4846 zero=0.0962 p10=-0.0309 p90=+0.0516 depth_med=0.0273
+DEPTH_FWD even_open_low_seedmed_cost0.005 h=10 bin=5-10 n=506 share=0.3561 runs=49 med=+0.0000 mean=+0.0060 win=0.4130 zero=0.1225 p10=-0.0226 p90=+0.0510 depth_med=0.0730
+DEPTH_FWD even_open_low_seedmed_cost0.005 h=10 bin=10-15 n=112 share=0.0788 runs=18 med=+0.0000 mean=+0.0075 win=0.4375 zero=0.3214 p10=-0.0187 p90=+0.0420 depth_med=0.1070
+DEPTH_FWD even_open_low_seedmed_cost0.005 h=10 bin=>15 n=124 share=0.0873 runs=3 med=+0.0000 mean=+0.0064 win=0.3468 zero=0.2500 p10=-0.0368 p90=+0.0532 depth_med=0.2041
+DEPTH_FWD even_open_low_seedmed_cost0.005 h=20 eligible=1411 excluded_tail=20 bin_days_full1431=[159, 520, 516, 112, 124] depth_max=0.2516 ALL n=1411 share=1.0000 runs=1 med=+0.0000 mean=+0.0123 win=0.4911 zero=0.0858 p10=-0.0357 p90=+0.0758 depth_med=0.0523
+DEPTH_FWD even_open_low_seedmed_cost0.005 h=20 bin=0 n=159 share=0.1127 runs=45 med=+0.0000 mean=+0.0013 win=0.3711 zero=0.2327 p10=-0.0416 p90=+0.0452 depth_med=0.0000
+DEPTH_FWD even_open_low_seedmed_cost0.005 h=20 bin=0-5 n=520 share=0.3685 runs=77 med=+0.0043 mean=+0.0139 win=0.5385 zero=0.0519 p10=-0.0392 p90=+0.0747 depth_med=0.0273
+DEPTH_FWD even_open_low_seedmed_cost0.005 h=20 bin=5-10 n=496 share=0.3515 runs=49 med=+0.0000 mean=+0.0134 win=0.4798 zero=0.0403 p10=-0.0276 p90=+0.0865 depth_med=0.0733
+DEPTH_FWD even_open_low_seedmed_cost0.005 h=20 bin=10-15 n=112 share=0.0794 runs=18 med=+0.0096 mean=+0.0162 win=0.5893 zero=0.1429 p10=-0.0251 p90=+0.0716 depth_med=0.1070
+DEPTH_FWD even_open_low_seedmed_cost0.005 h=20 bin=>15 n=124 share=0.0879 runs=3 med=+0.0000 mean=+0.0116 win=0.4032 zero=0.1694 p10=-0.0534 p90=+0.0829 depth_med=0.2041
+DEPTH_FWD even_open_low_seedmed_cost0.01 h=10 eligible=1421 excluded_tail=10 bin_days_full1431=[132, 414, 395, 310, 180] depth_max=0.3014 ALL n=1421 share=1.0000 runs=1 med=+0.0000 mean=+0.0040 win=0.4082 zero=0.1590 p10=-0.0300 p90=+0.0465 depth_med=0.0673
+DEPTH_FWD even_open_low_seedmed_cost0.01 h=10 bin=0 n=132 share=0.0929 runs=33 med=+0.0000 mean=+0.0042 win=0.3485 zero=0.3561 p10=-0.0275 p90=+0.0398 depth_med=0.0000
+DEPTH_FWD even_open_low_seedmed_cost0.01 h=10 bin=0-5 n=414 share=0.2913 runs=62 med=-0.0007 mean=+0.0021 win=0.4541 zero=0.0314 p10=-0.0355 p90=+0.0475 depth_med=0.0288
+DEPTH_FWD even_open_low_seedmed_cost0.01 h=10 bin=5-10 n=385 share=0.2709 runs=47 med=+0.0000 mean=+0.0042 win=0.3506 zero=0.2208 p10=-0.0269 p90=+0.0445 depth_med=0.0691
+DEPTH_FWD even_open_low_seedmed_cost0.01 h=10 bin=10-15 n=310 share=0.2182 runs=24 med=+0.0000 mean=+0.0044 win=0.4258 zero=0.1613 p10=-0.0208 p90=+0.0409 depth_med=0.1209
+DEPTH_FWD even_open_low_seedmed_cost0.01 h=10 bin=>15 n=180 share=0.1267 runs=7 med=+0.0000 mean=+0.0068 win=0.4389 zero=0.1722 p10=-0.0439 p90=+0.0521 depth_med=0.2223
+DEPTH_FWD even_open_low_seedmed_cost0.01 h=20 eligible=1411 excluded_tail=20 bin_days_full1431=[132, 414, 395, 310, 180] depth_max=0.3014 ALL n=1411 share=1.0000 runs=1 med=+0.0000 mean=+0.0080 win=0.4635 zero=0.0858 p10=-0.0405 p90=+0.0685 depth_med=0.0673
+DEPTH_FWD even_open_low_seedmed_cost0.01 h=20 bin=0 n=132 share=0.0936 runs=33 med=+0.0000 mean=-0.0017 win=0.2955 zero=0.2803 p10=-0.0394 p90=+0.0300 depth_med=0.0000
+DEPTH_FWD even_open_low_seedmed_cost0.01 h=20 bin=0-5 n=414 share=0.2934 runs=62 med=+0.0030 mean=+0.0074 win=0.5242 zero=0.0000 p10=-0.0446 p90=+0.0664 depth_med=0.0288
+DEPTH_FWD even_open_low_seedmed_cost0.01 h=20 bin=5-10 n=375 share=0.2658 runs=47 med=+0.0000 mean=+0.0083 win=0.4027 zero=0.1200 p10=-0.0335 p90=+0.0764 depth_med=0.0694
+DEPTH_FWD even_open_low_seedmed_cost0.01 h=20 bin=10-15 n=310 share=0.2197 runs=24 med=+0.0010 mean=+0.0100 win=0.5097 zero=0.0581 p10=-0.0249 p90=+0.0667 depth_med=0.1209
+DEPTH_FWD even_open_low_seedmed_cost0.01 h=20 bin=>15 n=180 share=0.1276 runs=7 med=+0.0000 mean=+0.0127 win=0.4944 zero=0.1167 p10=-0.0601 p90=+0.0737 depth_med=0.2223
+DEPTH_FWD even_eqw h=10 eligible=1421 excluded_tail=10 bin_days_full1431=[114, 513, 399, 181, 224] depth_max=0.3088 ALL n=1421 share=1.0000 runs=1 med=+0.0056 mean=+0.0030 win=0.5672 zero=0.0000 p10=-0.0488 p90=+0.0487 depth_med=0.0581
+DEPTH_FWD even_eqw h=10 bin=0 n=114 share=0.0802 runs=46 med=+0.0084 mean=+0.0041 win=0.6404 zero=0.0000 p10=-0.0372 p90=+0.0422 depth_med=0.0000
+DEPTH_FWD even_eqw h=10 bin=0-5 n=513 share=0.3610 runs=82 med=+0.0046 mean=-0.0013 win=0.5692 zero=0.0000 p10=-0.0469 p90=+0.0378 depth_med=0.0215
+DEPTH_FWD even_eqw h=10 bin=5-10 n=399 share=0.2808 runs=56 med=+0.0069 mean=+0.0054 win=0.5714 zero=0.0000 p10=-0.0399 p90=+0.0479 depth_med=0.0715
+DEPTH_FWD even_eqw h=10 bin=10-15 n=181 share=0.1274 runs=37 med=+0.0041 mean=-0.0052 win=0.5304 zero=0.0000 p10=-0.0782 p90=+0.0539 depth_med=0.1238
+DEPTH_FWD even_eqw h=10 bin=>15 n=214 share=0.1506 runs=19 med=+0.0112 mean=+0.0155 win=0.5467 zero=0.0000 p10=-0.0534 p90=+0.0881 depth_med=0.2040
+DEPTH_FWD even_eqw h=20 eligible=1411 excluded_tail=20 bin_days_full1431=[114, 513, 399, 181, 224] depth_max=0.3088 ALL n=1411 share=1.0000 runs=1 med=+0.0085 mean=+0.0067 win=0.5627 zero=0.0000 p10=-0.0677 p90=+0.0734 depth_med=0.0574
+DEPTH_FWD even_eqw h=20 bin=0 n=114 share=0.0808 runs=46 med=+0.0075 mean=+0.0028 win=0.5789 zero=0.0000 p10=-0.0566 p90=+0.0529 depth_med=0.0000
+DEPTH_FWD even_eqw h=20 bin=0-5 n=513 share=0.3636 runs=82 med=+0.0066 mean=+0.0011 win=0.5497 zero=0.0000 p10=-0.0602 p90=+0.0583 depth_med=0.0215
+DEPTH_FWD even_eqw h=20 bin=5-10 n=399 share=0.2828 runs=56 med=+0.0092 mean=+0.0037 win=0.5865 zero=0.0000 p10=-0.0602 p90=+0.0615 depth_med=0.0715
+DEPTH_FWD even_eqw h=20 bin=10-15 n=181 share=0.1283 runs=37 med=-0.0069 mean=-0.0049 win=0.4696 zero=0.0000 p10=-0.0927 p90=+0.0794 depth_med=0.1238
+DEPTH_FWD even_eqw h=20 bin=>15 n=204 share=0.1446 runs=19 med=+0.0273 mean=+0.0392 win=0.6225 zero=0.0000 p10=-0.0676 p90=+0.1708 depth_med=0.2069
+DEPTH_DIFF even h=10 bin=0 med_minus_eqw=-0.0084 win_minus_eqw=-0.2756 med_minus_uncond=+0.0000 (descriptive, overlapping, no test)
+DEPTH_DIFF even h=10 bin=0-5 med_minus_eqw=-0.0046 win_minus_eqw=-0.0846 med_minus_uncond=+0.0000 (descriptive, overlapping, no test)
+DEPTH_DIFF even h=10 bin=5-10 med_minus_eqw=-0.0069 win_minus_eqw=-0.1584 med_minus_uncond=+0.0000 (descriptive, overlapping, no test)
+DEPTH_DIFF even h=10 bin=10-15 med_minus_eqw=-0.0041 win_minus_eqw=-0.0929 med_minus_uncond=+0.0000 (descriptive, overlapping, no test)
+DEPTH_DIFF even h=10 bin=>15 med_minus_eqw=-0.0112 win_minus_eqw=-0.2000 med_minus_uncond=+0.0000 (descriptive, overlapping, no test)
+DEPTH_DIFF even h=20 bin=0 med_minus_eqw=-0.0075 win_minus_eqw=-0.2079 med_minus_uncond=+0.0000 (descriptive, overlapping, no test)
+DEPTH_DIFF even h=20 bin=0-5 med_minus_eqw=-0.0022 win_minus_eqw=-0.0112 med_minus_uncond=+0.0043 (descriptive, overlapping, no test)
+DEPTH_DIFF even h=20 bin=5-10 med_minus_eqw=-0.0092 win_minus_eqw=-0.1066 med_minus_uncond=+0.0000 (descriptive, overlapping, no test)
+DEPTH_DIFF even h=20 bin=10-15 med_minus_eqw=+0.0165 win_minus_eqw=+0.1197 med_minus_uncond=+0.0096 (descriptive, overlapping, no test)
+DEPTH_DIFF even h=20 bin=>15 med_minus_eqw=-0.0273 win_minus_eqw=-0.2193 med_minus_uncond=+0.0000 (descriptive, overlapping, no test)
+DEPTH_PERSEED even 0.5pct h=10 bin=10-15 seeds_with_days=30 med_of_seed_meds=0.0008021848937445619 med_of_seed_wins=0.5050525671123813 med_n_days=103.0
+DEPTH_PERSEED even 0.5pct h=10 bin=>15 seeds_with_days=30 med_of_seed_meds=0.0 med_of_seed_wins=0.3856965174129353 med_n_days=124.0
+DEPTH_PERSEED even 0.5pct h=20 bin=10-15 seeds_with_days=30 med_of_seed_meds=0.00951256207218193 med_of_seed_wins=0.6205028403113824 med_n_days=103.0
+DEPTH_PERSEED even 0.5pct h=20 bin=>15 seeds_with_days=30 med_of_seed_meds=0.0 med_of_seed_wins=0.46259328358208956 med_n_days=124.0
+NOTE descriptive only; no timing rule/threshold scan/bin selection/split change; overlapping samples; formal_pass=0; rolling OOS cited from 2499 not rerun
+DONE
