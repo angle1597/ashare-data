@@ -3717,8 +3717,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 2825. DAILY_2026-12-14夜间十二更与明日交接：汇总打勾/正式过线0/明日第一优先，更新DAILY并留2825_topic三件。交付 research/helper/2825_topic/（report.md、run.py、output.txt） ✅ 2026-12-14 21:55 DAILY夜间十二更落仓库、今日打勾781正式过线0、fail-closed纸面0/30，明日isST补数+BLOCKED记录第一，formal_pass=0（2825_topic）。
 
 ### EN节（自续写 2026-12-14 21:55，2821-2825全交正式过线0；纸面台账接线+补数落盘规范+判据日历，不扫阈值不换分半不包装）
-2826. 纸面台账接线：2821-v1里程碑判据+2743判据+2824验收状态并入纸面台账模板字段（BLOCKED行/里程碑查判行格式），只做模板与空表自检、不填造记录。交付 research/helper/2826_纸面台账接线/（report.md、run.py、output.txt）
-2827. 补数落盘规范：按2824约定写ext_fields.csv+provenance.json字段规范与空模板，用2824验收器对空模板自检应全FAIL，补数方照此落盘。交付 research/helper/2827_补数落盘规范/（report.md、run.py、output.txt）
-2828. 判据查判日历：2821里程碑（10/20/30/40/50笔）×2822 BLOCKED情景（0/30/90/180）下冷门/W4两轨预计查判日期表，诊断不改阈值。交付 research/helper/2828_判据日历/（report.md含P2固定表、run.py、output.txt）
-2829. 事件层与终值层证据对照：2823事件净均p与2796终值p、2811选池层p=0.0751三层证据强度对照表，判哪层是瓶颈，不报过线。交付 research/helper/2829_三层证据对照/（report.md含P2固定表、run.py、output.txt）
-2830. DAILY_2026-12-14夜间十三更与明日交接：汇总打勾/正式过线0/明日第一优先，更新DAILY并留2830_topic三件。交付 research/helper/2830_topic/（report.md、run.py、output.txt）
+2826. 纸面台账接线：2821-v1里程碑判据+2743判据+2824验收状态并入纸面台账模板字段（BLOCKED行/里程碑查判行格式），只做模板与空表自检、不填造记录。交付 research/helper/2826_纸面台账接线/（report.md、run.py、output.txt） ✅ 2026-12-14 21:59 台账模板19字段接线2821-v1+2743-v1.1+2824(0/6)，空表0数据行偷看拦截自检过，formal_pass=0（2826_纸面台账接线）。
+2827. 补数落盘规范：按2824约定写ext_fields.csv+provenance.json字段规范与空模板，用2824验收器对空模板自检应全FAIL，补数方照此落盘。交付 research/helper/2827_补数落盘规范/（report.md、run.py、output.txt） ✅ 2026-12-14 21:59 补数落盘规范ext_fields12列+provenance6键，空模板0/6全FAIL预期，formal_pass=0（2827_补数落盘规范）。
+2828. 判据查判日历：2821里程碑（10/20/30/40/50笔）×2822 BLOCKED情景（0/30/90/180）下冷门/W4两轨预计查判日期表，诊断不改阈值。交付 research/helper/2828_判据日历/（report.md含P2固定表、run.py、output.txt） ✅ 2026-12-14 21:59 查判日历无挡板冷门@30约2028-10-05/W4@30约2029-11-10，挡180交易日推至2029-06-23/2030-07-29，formal_pass=0（2828_判据日历）。
+2829. 事件层与终值层证据对照：2823事件净均p与2796终值p、2811选池层p=0.0751三层证据强度对照表，判哪层是瓶颈，不报过线。交付 research/helper/2829_三层证据对照/（report.md含P2固定表、run.py、output.txt） ✅ 2026-12-14 21:59 三层证据瓶颈选层p=0.0751，事件/终值p=0.000999同源不可叠加，formal_pass=0不报过线（2829_三层证据对照）。
+2830. DAILY_2026-12-14夜间十三更与明日交接：汇总打勾/正式过线0/明日第一优先，更新DAILY并留2830_topic三件。交付 research/helper/2830_topic/（report.md、run.py、output.txt） ✅ 2026-12-14 21:59 DAILY夜间十三更今日打勾786正式过线0、fail-closed纸面0/30，明日isST补数+BLOCKED台账第一（2830_topic）。
+
+### EO节（自续写 2026-12-14 21:59，2826-2830全交正式过线0；台账/补数实操+证据瓶颈，不扫阈值不换分半不包装）
+2831. 明日BLOCKED台账首行预演：按2826模板生成2026-12-15双轨BLOCKED行格式样例（标注SAMPLE不入正式台账），验收状态字段填0/6，fail-closed不出信号。交付 research/helper/2831_BLOCKED首行预演/（report.md、run.py、output.txt）
+2832. 补数验收器与2827模板联调：2824验收器对2827空模板目录实跑应0/6，合成全覆盖夹具应6/6（测后删、不入交付数据），判联调一致性。交付 research/helper/2832_验收联调/（report.md、run.py、output.txt）
+2833. 选层p=0.0751功效复核：2829瓶颈层在纸面新数据下何种结果可绕开选层校正（预注册轨证据路径量化），诊断不改判据。交付 research/helper/2833_选层瓶颈路径/（report.md含P2固定表、run.py、output.txt）
+2834. 双轨判据冲突裁定表：2821里程碑查与2743连续查在同日触发/退役先后/台账verdict优先级写死，防事后解释。交付 research/helper/2834_判据冲突裁定/（report.md、run.py、output.txt）
+2835. DAILY_2026-12-14夜间十四更与明日交接：汇总打勾/正式过线0/明日第一优先，更新DAILY并留2835_topic三件。交付 research/helper/2835_topic/（report.md、run.py、output.txt）
