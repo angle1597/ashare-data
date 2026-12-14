@@ -1,0 +1,47 @@
+2538 incremental index 2529-2533
+index_rows=5
+range=2529-2533
+checks_passed=30
+checks_total=30
+formal_passing=0
+gap_2531_run_py=run.py推送403停推本地留存待补（TODO原文，未核实已补推）
+source=local 2529-2533_task/results.json + HELPER_TODO 2529-2533 conclusions
+check 2529: both-pos odd 35% = True (0.3500)
+check 2529: both-pos even 44% = True (0.4444)
+check 2529: single-pos majority both = True (0.6500/0.5556)
+check 2529: both-pos ret share >> count share both = True (0.4495/0.7374)
+check 2529: formal_pass=0 = True (0)
+check 2530: odd codown 0.0528 = True (0.0528)
+check 2530: even codown 0.0429 = True (0.0429)
+check 2530: odd ratio 0.90x = True (0.8994)
+check 2530: even ratio 0.85x = True (0.8502)
+check 2530: ratio<1 non-clustering both = True (0.8994/0.8502)
+check 2530: merged mean ~-0.023 both = True (-0.0236/-0.0225)
+check 2530: formal_pass=0 = True (0)
+check 2531: odd win 1.0000 = True (1.0000)
+check 2531: even win 0.6667 = True (0.6667)
+check 2531: even worst -0.2812 = True (-0.2812)
+check 2531: even worst year 2026 = True (2026)
+check 2531: even worst deeper than eqw = True (-0.2812 vs eqw -0.1495)
+check 2531: run.py 403 gap marked in TODO = True (缺口如实标，未核实已补推)
+check 2531: formal_pass=0 = True (0)
+check 2532: odd win 1.0000 = True (1.0000)
+check 2532: even win 0.8333 = True (0.8333)
+check 2532: odd worst +0.0472 = True (+0.0472)
+check 2532: even worst -0.0532 = True (-0.0532)
+check 2532: worst year 2026 both = True (2026/2026)
+check 2532: worst shallower than eqw both = True (eqw -0.1626/-0.1495)
+check 2532: formal_pass=0 = True (0)
+check 2533: index_rows=5 = True (5)
+check 2533: checks 29/29 = True (29/29)
+check 2533: range 2524-2528 = True (2524-2528)
+check 2533: formal_passing=0 = True (0)
+
+INDEX_TABLE
+| 编号 | 主题 | 一句结论（✅原文） | 关键数字核对（results.json） | 是否过线 |
+|---|---|---|---|---|
+| 2529 | 合并季胜率来源拆解奇偶：2525合并胜季按两袖贡献符号拆分，判胜季靠单袖还是双袖，只诊断 | 合并胜季双袖同正奇35%/偶44%、单袖正居多但双正季收益占比远高于季数占比，只诊断正式过线0（2529_task）。 | results.json(0.5%) 双袖同正占胜季奇0.3500/偶0.4444 单袖正0.6500/0.5556 双正收益占比0.4495/0.7374 formal_pass=0 | 否（只诊断；正式过线0） |
+| 2530 | 两袖同跌周归因奇偶：2522四格中同跌周占比/幅度与独立基准对照，只诊断 | 同跌周奇0.0528/偶0.0429为独立基准0.90/0.85倍非聚集、合并均值约-0.023左尾集中，只诊断正式过线0（2530_task）。 | results.json(0.5% med) 同跌周奇0.0528/偶0.0429 同跌/独立0.8994/0.8502 合并均值-0.0236/-0.0225 formal_pass=0 | 否（只诊断；正式过线0） |
+| 2531 | W4袖年度收益分布奇偶：W4单袖年收益/最差年/年胜率与等权对照，只描述 | W4年胜率奇1.0000/偶0.6667、最差年偶2026残年-0.2812深于等权，6年聚合抹平季尾部只描述正式过线0（2531_task，run.py推送403停推本地留存待补）。 | results.json(0.5%) 年胜率奇1.0000/偶0.6667 最差年奇2024 0.0248/偶2026 -0.2812 formal_pass=0；run.py推送403缺口待补 | 否（只描述；正式过线0；run.py推送403缺口待补） |
+| 2532 | 确定性合并年度收益分布奇偶：合并袖年收益/最差年/年胜率与单袖及等权对照，只描述 | 合并年胜率奇1.0000/偶0.8333、最差年2026残年奇+0.0472/偶-0.0532浅于等权，年数仅6只描述正式过线0（2532_task）。 | results.json(0.5%) 年胜率奇1.0000/偶0.8333 最差年2026奇+0.0472/偶-0.0532 等权最差-0.1626/-0.1495 formal_pass=0 | 否（只描述；正式过线0） |
+| 2533 | 增量索引2524-2528：续2528格式列编号/主题/一句结论/是否过线，数字取各results.json与TODO结论 | 增量索引2524-2528共5行、29项核对全过，正式过线0（2533_task）。 | results.json stats index_rows=5 range=2524-2528 checks=29/29 formal_passing=0 | 否（索引项；正式过线0） |
