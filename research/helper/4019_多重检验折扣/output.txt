@@ -1,0 +1,53 @@
+=== 4019 多重检验折扣 ===
+HELPER_TODO.md lines=4121
+numbered_items_total=3140 checked=3124 unchecked=16
+item_num_min=1 item_num_max=4020 unique_nums=3130
+formal_pass=1 items=3 nums=[3071, 3076, 3081]
+formal_pass=0 mentions_in_numbered_items=361
+NOTE: item count is a LOWER BOUND proxy only; one item often contains
+      many parameter variants/grids/seeds. True trial total = 未核实.
+
+--- trial-count clues (verbatim fragments, source item) ---
+item 31: ...53/5.226（0.5%），但1%成本p5=0.864<1、分布极宽、洗不掉~15000组选择偏差，维持观察。...
+item 98: ...4140）为锚，给观察清单全部条目补盈亏平衡成本与最高3月贡献占比并更新多重检验试验计数，平衡成本<1%者降级，不跑新回测。 ✅ 2026-12-11 22:52 冷门（早段0.89%/2026 0....
+item 115: ...SUMMARY.md。 ✅ 2026-12-11 16:34 无策略达标线全过；N≈15000 Bonferroni门槛|z|≥4.65，冷门t=1.11/W4 t=3.0校正后均不显著，冷门D+门条...
+item 252: ...pe 式折算，给「已试数」来源。 ✅ 2026-12-12 03:05 已试数约15000–17366（区间、重叠未核实），62置换p Bonferroni存活上限N≤50、DSR在N=124仅0.0...
+item 939: ....txt，按P2固定表） ✅ 2026-12-12 19:30 trials下限15000校正后全部候选无一显著(最强t=4.171校正p=0.4549),BH存活0,无过线（939_multites...
+item 1614: ...ut.txt，按P2固定表） ✅ 2026-12-13 13:49 已测方向估计15000~18723,所需|z|门槛4.65~4.69,最优19统计量Bonferroni/BH修正后存活0/19;无...
+item 1652: ...1652. 62候选试次账本：HELPER_TODO中62相关试验计数与多重检验标注，只用已有记录。交付 research/helper/1652_task/（report.md+r...
+item 2390: ...7 可解析m=230 Bonferroni存活25/BH存活38，按真实已试下限15000校正正t存活0、仅负t存活11，覆盖率未核实，正式过线0（2390_任务）。...
+clue_items=[31, 98, 115, 252, 939, 1614, 1652, 2390]
+
+--- best recorded results (source items, 样本内启发) ---
+3071 variant: terminal=2.7307 weekly_t=1.3381 (样本内启发,2026段0.8494,无真OOS)
+4012 random placebo x1000: terminal 99.70pct z=4.796 empirical_p=0.004 (未计多重试验)
+3071 weekly_t normal-approx p_two_sided=0.1809 p_one_sided=0.0904 (df未核实,正态近似偏乐观)
+4012 z=4.796 normal one-sided p=8.093e-07 << empirical p=0.004:
+     placebo terminal dist is heavy-tailed / 1000 reps; empirical p governs, z-based DSR flatters.
+
+--- Bonferroni (alpha=0.05) ---
+p_adj = min(1, N*p_raw); threshold = alpha/N; required |z| two-sided = Phi^-1(1-alpha/(2N))
+N=3124 [已勾编号项数(下限代理,非试验总数)] alpha/N=1.601e-05 required_|z|=4.3144 p_adj(4012 p=0.0040)=1.0000 p_adj(3071 t, two-sided)=1.0000 expected_false_pos_at_p0.004=12.50
+N=15000 [已记录校正下限 N>=15000 (98/115/939号)] alpha/N=3.333e-06 required_|z|=4.6491 p_adj(4012 p=0.0040)=1.0000 p_adj(3071 t, two-sided)=1.0000 expected_false_pos_at_p0.004=60.00
+N=18723 [已记录估计上沿 18723 (1614号 15000~18723,重叠未核实)] alpha/N=2.671e-06 required_|z|=4.6947 p_adj(4012 p=0.0040)=1.0000 p_adj(3071 t, two-sided)=1.0000 expected_false_pos_at_p0.004=74.89
+N=50000 [含参数变体敏感性情景(未核实,非估计值)] alpha/N=1.000e-06 required_|z|=4.8916 p_adj(4012 p=0.0040)=1.0000 p_adj(3071 t, two-sided)=1.0000 expected_false_pos_at_p0.004=200.00
+4012 p=0.0040 survives Bonferroni only if N <= 12 (0.05/0.0040=12.5)
+3071 weekly_t p_two=0.1809 > 0.05 already at N=1: uncorrected not significant
+
+--- Deflated Sharpe-style approximation (illustrative, assumptions flagged) ---
+DSR = Phi( (SR-SR0)*sqrt(T-1) / sqrt(1-g3*SR+(g4-1)/4*SR^2) )  [Bailey & Lopez de Prado]
+SR0 = sqrt(V[SR]) * [ (1-g)*Phi^-1(1-1/N) + g*Phi^-1(1-1/(N*e)) ], g=0.5772 Euler-Mascheroni
+未核实: SR itself, T (独立周数), skew g3, kurtosis g4, V[SR] across trials, trial correlation.
+Approx used: t ~= SR*sqrt(T) and sqrt(V[SR])*sqrt(T) ~= 1 (iid normal trials),
+so deflated_z ~= z_obs - E[max z | N null trials], DSR ~= Phi(deflated_z). Skew/kurt term set to 1.
+N=3124 E[max_z|null]=3.5661 3071: deflated_z=-2.2280 DSR~Phi=0.0129 | 4012z: deflated_z=1.2299 DSR~Phi=0.8906 (4012 z is vs placebo terminal dist, not a Sharpe t: mixing flagged)
+N=15000 E[max_z|null]=3.9587 3071: deflated_z=-2.6206 DSR~Phi=0.0044 | 4012z: deflated_z=0.8373 DSR~Phi=0.7988 (4012 z is vs placebo terminal dist, not a Sharpe t: mixing flagged)
+N=18723 E[max_z|null]=4.0114 3071: deflated_z=-2.6733 DSR~Phi=0.0038 | 4012z: deflated_z=0.7846 DSR~Phi=0.7837 (4012 z is vs placebo terminal dist, not a Sharpe t: mixing flagged)
+N=50000 E[max_z|null]=4.2376 3071: deflated_z=-2.8995 DSR~Phi=0.0019 | 4012z: deflated_z=0.5584 DSR~Phi=0.7117 (4012 z is vs placebo terminal dist, not a Sharpe t: mixing flagged)
+Caveat: trials are correlated (shared data/families) -> effective N < nominal N,
+Bonferroni/DSR above are conservative; effective N = 未核实. But 4012 needs
+effective N<=12 to survive, vs thousands of checked items: implausible, not proven.
+
+--- conclusion ---
+remaining_significance_after_correction=NONE at any recorded N scenario
+formal_pass=0
