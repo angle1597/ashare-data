@@ -3998,7 +3998,7 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 
 
 ## Hark 追加（2026-12-15 03:10）— 停止“复核的复核”空转，改做真实研究
-3031. W4 参数邻域（±20%）稳定性热力图。交付 research/helper/3031_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制）
+3031. W4 参数邻域（±20%）稳定性热力图。交付 research/helper/3031_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制） ✅ 2026-12-15 03:11 W4邻域24格事件层均值全正+0.145%~+1.943%，基线199笔+0.924%/笔扣0.5%，relpos0.6一致变差，维持观察formal_pass=0（3031_W4参数邻域）。
 3032. W4 滑点 0.5%/1%/1.5% 终值敏感。交付 research/helper/3032_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制）
 3033. W4 资金容量：单票占当日成交额 1%/3%/5% 的可成交率。交付 research/helper/3033_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制）
 3034. W4 滚动样本外（每12个月重训）。交付 research/helper/3034_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制）
