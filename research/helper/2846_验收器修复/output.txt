@@ -1,0 +1,44 @@
+BASE synthetic_rows=160 n_sym=40 ext_dates=['2026-12-09', '2026-12-10', '2026-12-11', '2026-12-14'] turnover_max_pct=100.0 synthetic_not_real_supplement=1 validator=2846_fixed_draft_based_on_2824
+--- CASE 0_control rows_written=160 raw_rows=160 unique_keys=160 duplicate_keys=0 date_order_violations=0 items_pass=6/6 fail_items=[] temp_deleted=1
+    ITEM1 isST PASS evidence: ext_rows=160 isST_valid=160 isST_with_source=160 isST1=8 changed_vs_anchor=0 changed_with_source=0
+    ITEM2 amount_turnover PASS evidence: ext_rows=160 amount_valid=160 amount_missing=0 turnover_valid=160 turnover_missing_or_over_cap=0 turnover_over_cap=0 turnover_max_pct=100.0
+    ITEM3 Cf PASS evidence: ext_rows=160 cf_valid=160 cf_with_source=160 anchor_C_over_close_bs_n=40 anchor_share_|r-1|<0.001=1.0
+    ITEM4 valid PASS evidence: ext_rows=160 cf_chain_computable=160 no_prev_cf=0 bad_|R|>0.25=0 valid=160
+    ITEM5 close_bs_universe PASS evidence: ext_rows=160 close_bs_valid=160 close_bs_with_source=160 eligible_universe_per_date={'2026-12-09': 38, '2026-12-10': 38, '2026-12-11': 38, '2026-12-14': 38}
+    ITEM6 process PASS evidence: provenance_checks={'funnel_nonempty_dict': True, 'sources': True, 'fetched_at': True, 'http_403_429_record': True, 'no_new_data_no_commit': True, 'blocked_rows_not_formal': True} raw_rows=160 unique_keys=160 duplicate_keys=0 date_order_violations=0
+    EXPECT 0_control: 6/6 primary_fail_item=None intercepted=None met=1
+--- CASE 1_duplicate_exact rows_written=161 raw_rows=161 unique_keys=160 duplicate_keys=1 date_order_violations=0 items_pass=5/6 fail_items=[6] temp_deleted=1
+    ITEM1 isST PASS evidence: ext_rows=160 isST_valid=160 isST_with_source=160 isST1=8 changed_vs_anchor=0 changed_with_source=0
+    ITEM2 amount_turnover PASS evidence: ext_rows=160 amount_valid=160 amount_missing=0 turnover_valid=160 turnover_missing_or_over_cap=0 turnover_over_cap=0 turnover_max_pct=100.0
+    ITEM3 Cf PASS evidence: ext_rows=160 cf_valid=160 cf_with_source=160 anchor_C_over_close_bs_n=40 anchor_share_|r-1|<0.001=1.0
+    ITEM4 valid PASS evidence: ext_rows=160 cf_chain_computable=160 no_prev_cf=0 bad_|R|>0.25=0 valid=160
+    ITEM5 close_bs_universe PASS evidence: ext_rows=160 close_bs_valid=160 close_bs_with_source=160 eligible_universe_per_date={'2026-12-09': 38, '2026-12-10': 38, '2026-12-11': 38, '2026-12-14': 38}
+    ITEM6 process FAIL evidence: provenance_checks={'funnel_nonempty_dict': True, 'sources': True, 'fetched_at': True, 'http_403_429_record': True, 'no_new_data_no_commit': True, 'blocked_rows_not_formal': True} raw_rows=161 unique_keys=160 duplicate_keys=1 date_order_violations=0
+    EXPECT 1_duplicate_exact: FAIL primary_fail_item=6 intercepted=1 met=1
+--- CASE 1b_duplicate_conflict rows_written=161 raw_rows=161 unique_keys=160 duplicate_keys=1 date_order_violations=0 items_pass=5/6 fail_items=[6] temp_deleted=1
+    ITEM1 isST PASS evidence: ext_rows=160 isST_valid=160 isST_with_source=160 isST1=8 changed_vs_anchor=0 changed_with_source=0
+    ITEM2 amount_turnover PASS evidence: ext_rows=160 amount_valid=160 amount_missing=0 turnover_valid=160 turnover_missing_or_over_cap=0 turnover_over_cap=0 turnover_max_pct=100.0
+    ITEM3 Cf PASS evidence: ext_rows=160 cf_valid=160 cf_with_source=160 anchor_C_over_close_bs_n=40 anchor_share_|r-1|<0.001=1.0
+    ITEM4 valid PASS evidence: ext_rows=160 cf_chain_computable=160 no_prev_cf=0 bad_|R|>0.25=0 valid=160
+    ITEM5 close_bs_universe PASS evidence: ext_rows=160 close_bs_valid=160 close_bs_with_source=160 eligible_universe_per_date={'2026-12-09': 38, '2026-12-10': 38, '2026-12-11': 38, '2026-12-14': 38}
+    ITEM6 process FAIL evidence: provenance_checks={'funnel_nonempty_dict': True, 'sources': True, 'fetched_at': True, 'http_403_429_record': True, 'no_new_data_no_commit': True, 'blocked_rows_not_formal': True} raw_rows=161 unique_keys=160 duplicate_keys=1 date_order_violations=0
+    EXPECT 1b_duplicate_conflict: FAIL primary_fail_item=6 intercepted=1 met=1
+--- CASE 2_date_disorder rows_written=160 raw_rows=160 unique_keys=160 duplicate_keys=0 date_order_violations=3 items_pass=5/6 fail_items=[6] temp_deleted=1
+    ITEM1 isST PASS evidence: ext_rows=160 isST_valid=160 isST_with_source=160 isST1=8 changed_vs_anchor=0 changed_with_source=0
+    ITEM2 amount_turnover PASS evidence: ext_rows=160 amount_valid=160 amount_missing=0 turnover_valid=160 turnover_missing_or_over_cap=0 turnover_over_cap=0 turnover_max_pct=100.0
+    ITEM3 Cf PASS evidence: ext_rows=160 cf_valid=160 cf_with_source=160 anchor_C_over_close_bs_n=40 anchor_share_|r-1|<0.001=1.0
+    ITEM4 valid PASS evidence: ext_rows=160 cf_chain_computable=160 no_prev_cf=0 bad_|R|>0.25=0 valid=160
+    ITEM5 close_bs_universe PASS evidence: ext_rows=160 close_bs_valid=160 close_bs_with_source=160 eligible_universe_per_date={'2026-12-09': 38, '2026-12-10': 38, '2026-12-11': 38, '2026-12-14': 38}
+    ITEM6 process FAIL evidence: provenance_checks={'funnel_nonempty_dict': True, 'sources': True, 'fetched_at': True, 'http_403_429_record': True, 'no_new_data_no_commit': True, 'blocked_rows_not_formal': True} raw_rows=160 unique_keys=160 duplicate_keys=0 date_order_violations=3
+    EXPECT 2_date_disorder: FAIL primary_fail_item=6 intercepted=1 met=1
+--- CASE 3_turnover_out_of_range rows_written=160 raw_rows=160 unique_keys=160 duplicate_keys=0 date_order_violations=0 items_pass=5/6 fail_items=[2] temp_deleted=1
+    ITEM1 isST PASS evidence: ext_rows=160 isST_valid=160 isST_with_source=160 isST1=8 changed_vs_anchor=0 changed_with_source=0
+    ITEM2 amount_turnover FAIL evidence: ext_rows=160 amount_valid=160 amount_missing=0 turnover_valid=159 turnover_missing_or_over_cap=1 turnover_over_cap=1 turnover_max_pct=100.0
+    ITEM3 Cf PASS evidence: ext_rows=160 cf_valid=160 cf_with_source=160 anchor_C_over_close_bs_n=40 anchor_share_|r-1|<0.001=1.0
+    ITEM4 valid PASS evidence: ext_rows=160 cf_chain_computable=160 no_prev_cf=0 bad_|R|>0.25=0 valid=160
+    ITEM5 close_bs_universe PASS evidence: ext_rows=160 close_bs_valid=160 close_bs_with_source=160 eligible_universe_per_date={'2026-12-09': 38, '2026-12-10': 38, '2026-12-11': 38, '2026-12-14': 38}
+    ITEM6 process PASS evidence: provenance_checks={'funnel_nonempty_dict': True, 'sources': True, 'fetched_at': True, 'http_403_429_record': True, 'no_new_data_no_commit': True, 'blocked_rows_not_formal': True} raw_rows=160 unique_keys=160 duplicate_keys=0 date_order_violations=0
+    EXPECT 3_turnover_out_of_range: FAIL primary_fail_item=2 intercepted=1 met=1
+CLEANUP temp_dirs_deleted=1 no_fixture_in_delivery_dir=1
+FUNNEL {"synthetic_rows": 160, "tamper_cases": 4, "vuln_categories": 3, "intercepted": ["1_duplicate_exact", "1b_duplicate_conflict", "2_date_disorder", "3_turnover_out_of_range"], "leaks": [], "cases": [{"label": "0_control", "items_pass": 6, "fail_items": [], "duplicate_keys": 0, "date_order_violations": 0, "expectation_met": 1}, {"label": "1_duplicate_exact", "items_pass": 5, "fail_items": [6], "duplicate_keys": 1, "date_order_violations": 0, "expectation_met": 1}, {"label": "1b_duplicate_conflict", "items_pass": 5, "fail_items": [6], "duplicate_keys": 1, "date_order_violations": 0, "expectation_met": 1}, {"label": "2_date_disorder", "items_pass": 5, "fail_items": [6], "duplicate_keys": 0, "date_order_violations": 3, "expectation_met": 1}, {"label": "3_turnover_out_of_range", "items_pass": 5, "fail_items": [2], "duplicate_keys": 0, "date_order_violations": 0, "expectation_met": 1}]}
+OVERALL negative_retest=PASS 0_control=6/6 1_duplicate_exact=5/6 1b_duplicate_conflict=5/6 2_date_disorder=5/6 3_turnover_out_of_range=5/6 intercepted=4/4 leaks=[] expected=control_6/6,all_tampered_FAIL synthetic_not_real_supplement=1 blocked_maintained=1 formal_pass=0 fail_closed=0 trials=0_new paper_only=1 no_network=1
