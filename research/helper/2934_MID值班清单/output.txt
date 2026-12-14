@@ -1,0 +1,41 @@
+duty 1:P6 只台账不重跑不救活 trigger=每轮值班开始/任一MID提议出现时 action=先冻结全场,只台账不重跑不救活 evidence=提议原文+冻结时间+revival=BLOCKED
+duty 2:P5 不以原窗中位1.5580作锚 trigger=原窗数字出现时 action=标注不作过线依据,不作锚/目标/恢复参照 evidence=出现位置+原文+回退确认
+duty 3:P1 不换分半方式重跑 trigger=换分半提议/结果出现时 action=不执行不上报不拼接比较 evidence=来源+拒绝处置+未上报确认
+duty 4:P2 不扫阈值救活 trigger=扫阈值提议/结果出现时 action=不执行,扫出参数作废 evidence=来源+作废处置+未进入后续确认
+duty 5:P3 不改规则 trigger=改规则提议出现时 action=不改,改后视为新对象不沿用台账 evidence=提议原文+拒绝处置
+duty 6:P4 不以剔年结果反推新规则 trigger=剔年反推/偶半5/5单独议论时 action=不反推不单独作立项或过线依据 evidence=引用数字+提议原文+降级观察确认
+stop 1:P6 只台账不重跑不救活 violation=未经裁决解除冻结即重跑/救活 stop=停全部后续,回退降级观察+只台账
+stop 2:P5 不以原窗中位1.5580作锚 violation=以原窗中位1.5580作锚 stop=停以锚议论及全部后续,回值班序1
+stop 3:P1 不换分半方式重跑 violation=换分半方式重跑/上报拼接 stop=停全部后续,结果不作证据
+stop 4:P2 不扫阈值救活 violation=扫阈值救活/参数带入后续 stop=停全部后续,参数作废
+stop 5:P3 不改规则 violation=改规则后仍沿用MID台账 stop=停全部后续,不沿用台账
+stop 6:P4 不以剔年结果反推新规则 violation=以剔年结果反推新规则 stop=停全部后续,维持降级观察
+duty_actions=6
+stop_rules=6
+prohibitions=6
+matched_one_to_one=6
+gaps=0
+duplicates=0
+state=降级观察
+revival=BLOCKED
+rerun=BLOCKED
+threshold_scan=BLOCKED
+resplit=BLOCKED
+revival_condition_newly_set=0
+formal_pass=0
+CHECKS:
+  duty_actions=6: PASS
+  stop_rules=6: PASS
+  prohibitions=6: PASS
+  duty_order=P6>P5>P1>P2>P3>P4: PASS
+  stop_order=P6>P5>P1>P2>P3>P4: PASS
+  matched_one_to_one=6: PASS
+  duty_covers_all_prohibitions: PASS
+  stop_covers_all_prohibitions: PASS
+  duplicates=0: PASS
+  gaps=0: PASS
+  formal_pass=0: PASS
+  revival=BLOCKED: PASS
+  revival_condition_newly_set=0: PASS
+  report_contains_6_prohibitions_and_formal_pass_0: PASS
+result=PASS
