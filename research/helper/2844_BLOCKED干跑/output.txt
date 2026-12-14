@@ -1,0 +1,27 @@
+DRYRUN template_fields=19 header_match=True template_data_rows=0
+DRYRUN sample2831_rows=2 sample_all_BLOCKED=True sample_code_empty=True (仅格式参照, 不入干跑副本)
+DRYRUN src2839_candidate_rows=2 cmd123_present=[True, True, True] candidate_field_counts=[19, 19]
+DRYRUN cmd1_accept_exit=1 overall=['OVERALL FAIL items_pass=0/6 fail_closed=1 acceptance=FAIL formal_pass=0 trials=0_new paper_only=1 no_network=1'] (1=FAIL fail-closed, 与2839一致才可走BLOCKED行; 0则停)
+DRYRUN cmd2_append_exit=0 stderr=''
+DRYRUN cmd3_tail_exit=0 tail_lines=2
+DRYRUN_TAIL BLOCKED,COLD62,2026-12-15,,,,,0,,,,,,,BLOCKED,isST_missing_acceptance_0of6_fail_closed,0/6,2821-v1,formal_blocked_20261215_no_signal
+DRYRUN_TAIL BLOCKED,W4_MID,2026-12-15,,,,,0,,,,,,,BLOCKED,isST_missing_acceptance_0of6_fail_closed,0/6,2743-v1.1,formal_blocked_20261215_no_signal
+DRYRUN check total_data_rows==2=True
+DRYRUN check tracks_order=True
+DRYRUN check row_type_verdict_BLOCKED=True
+DRYRUN check date_2026-12-15=True
+DRYRUN check code_signal_dates_empty=True
+DRYRUN check nav_stats_empty=True
+DRYRUN check settled_n_0=True
+DRYRUN check acceptance_0of6=True
+DRYRUN check blocked_reason_filled=True
+DRYRUN check note_formal_no_SAMPLE=True
+DRYRUN check tail_matches_rows=True
+DRYRUN check header_intact=True
+DRYRUN hazard_rerun_append_exit=0 rows_after_2nd_append=4 (无去重: 明日追加前须先tail查2026-12-15双轨行是否已存在, 只跑一次)
+DRYRUN hazard_noheader_exit=0 first_line_is_header=False (不存在的路径追加不报错但无表头: 明日必须先建表头再追加)
+DRYRUN guard_sample_rows_exit=1 blocked=True (SAMPLE标注行被CMD2 assert拦截, 如预期)
+DRYRUN errors=[]
+DRYRUN verdict_cmd_executable=True (CMD1 exit=1 fail-closed / CMD2 exit=0 追加2行 / CMD3 tail 2行全核对过; 前提: 明日当日验收仍0/6且台账先建表头且追加只跑一次)
+signals_emitted=0 formal_pass=0 paper=0/30 formal_ledger_written=0 dryrun_temp_deleted=1
+note=DRYRUN演练仅判命令可执行性; 2026-12-15当日验收/补数/正式台账路径未核实, 须当日复核
