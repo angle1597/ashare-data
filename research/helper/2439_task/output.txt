@@ -1,0 +1,63 @@
+INPUT /home/hatch/workspace/18w-work/data/cache_full5_v2.npz sha256=d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605 bytes=83061558
+INPUT /home/hatch/workspace/18w-work/bs_aligned_v2.npz sha256=9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf bytes=28960007
+/home/hatch/workspace/helper2439/run.py:146: RuntimeWarning: All-NaN slice encountered
+  hi60 = np.full_like(C, np.nan); hi60[59:] = np.nanmax(sw(Hf, 60, axis=0), axis=2)
+/home/hatch/workspace/helper2439/run.py:224: RuntimeWarning: All-NaN slice encountered
+  H60[t] = np.nanmax(H[t-59:t+1], axis=0); L60[t] = np.nanmin(L[t-59:t+1], axis=0)
+INDUSTRY_CHECK panel_keys=['O', 'C', 'H', 'L', 'V', 'days', 'syms'] bs_keys=['isST', 'amt', 'close_bs', 'days', 'syms'] meta_header=code,name,ipoDate,outDate,type,status
+INDUSTRY_CHECK sina_bk_pkl_exists=True bytes=32192 (2386已核:静态新浪板块快照非申万非PIT覆盖2077/3223=64.4%旧宇宙,本项不加载不采用)
+INDUSTRY_DATA PIT申万一级=未找到(未核实) 证监会行业=未找到(未核实) 代理=代码段前缀8组(非行业) 只描述不做行业过滤
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446 nav=2021-01-04..2026-11-30
+UNIVERSE prefix8 600:n=852 share=0.2472 601:n=232 share=0.0673 603:n=625 share=0.1814 605:n=113 share=0.0328 000:n=486 share=0.1410 001:n=123 share=0.0357 002:n=973 share=0.2824 003:n=42 share=0.0122
+TRIALS strategies=2 layers=2(candidate/signal+selected) groups=8 seeds=30 costs=3_parallel param_search=0 industry_filter=0
+FUNNEL COLD elig_stockdays=3913351 cand_stockdays=8289 gate_days=817/1430 cand_tradable=5744
+SELECTED COLD trades_med=623 range=620..626 pooled30=18696
+COLD cost=0.0025 med=3.5119 p10=2.3970 p90=4.8820 mdd_med=-0.2912 mdd_worst=-0.3398 seg21-23=1.3402 seg24-26=2.5468 yrs=2021:1.0102,2022:1.3502,2023:1.0041,2024:1.2972,2025:1.5096,2026:1.1374 wk_t_vs0_med=2.547 wk_t_vsEQW_med=1.943 eqw=1.3631 diff_vs_eqw=+2.1488 nweeks=302
+COLD cost=0.005 med=2.8759 p10=1.9722 p90=4.0037 mdd_med=-0.3227 mdd_worst=-0.3704 seg21-23=1.2181 seg24-26=2.2975 yrs=2021:0.9827,2022:1.3013,2023:0.9748,2024:1.2593,2025:1.4447,2026:1.1083 wk_t_vs0_med=2.339 wk_t_vsEQW_med=1.770 eqw=1.3631 diff_vs_eqw=+1.5128 nweeks=302
+COLD cost=0.01 med=1.9273 p10=1.3271 p90=2.6898 mdd_med=-0.3811 mdd_worst=-0.4275 seg21-23=1.0057 seg24-26=1.8689 yrs=2021:0.9298,2022:1.2085,2023:0.9178,2024:1.1888,2025:1.3228,2026:1.0517 wk_t_vs0_med=1.911 wk_t_vsEQW_med=0.883 eqw=1.3631 diff_vs_eqw=+0.5642 nweeks=302
+ASSERT COLD baseline med005=2.8759 cand_tradable=5744 trades_med=623 OK (2394)
+LAYER cold_candidate n=5744 net_mean005=+0.0028 net_med005=-0.0011 total_log005=-13.5830 hhi_share=0.2082 top2_share=0.5735 top2_log_share=nan flag20=603,002
+  GROUP cold_candidate 600 n=832 share=0.1448 univ_share=0.2472 repr=0.586 net_mean005=-0.0060 net_med005=-0.0028 win=0.468 log_sum=-8.0365 log_share=+0.5917 flag20=0
+  GROUP cold_candidate 601 n=28 share=0.0049 univ_share=0.0673 repr=0.072 net_mean005=-0.0101 net_med005=-0.0302 win=0.321 log_sum=-0.3341 log_share=+0.0246 flag20=0
+  GROUP cold_candidate 603 n=1665 share=0.2899 univ_share=0.1814 repr=1.598 net_mean005=+0.0025 net_med005=-0.0025 win=0.484 log_sum=-3.9155 log_share=+0.2883 flag20=1
+  GROUP cold_candidate 605 n=566 share=0.0985 univ_share=0.0328 repr=3.005 net_mean005=+0.0255 net_med005=+0.0044 win=0.528 log_sum=+9.4371 log_share=-0.6948 flag20=0
+  GROUP cold_candidate 000 n=537 share=0.0935 univ_share=0.1410 repr=0.663 net_mean005=-0.0117 net_med005=-0.0119 win=0.443 log_sum=-9.1334 log_share=+0.6724 flag20=0
+  GROUP cold_candidate 001 n=350 share=0.0609 univ_share=0.0357 repr=1.707 net_mean005=-0.0051 net_med005=+0.0011 win=0.506 log_sum=-3.0509 log_share=+0.2246 flag20=0
+  GROUP cold_candidate 002 n=1629 share=0.2836 univ_share=0.2824 repr=1.004 net_mean005=+0.0073 net_med005=+0.0035 win=0.520 log_sum=+3.0930 log_share=-0.2277 flag20=1
+  GROUP cold_candidate 003 n=137 share=0.0239 univ_share=0.0122 repr=1.957 net_mean005=-0.0099 net_med005=-0.0056 win=0.489 log_sum=-1.6426 log_share=+0.1209 flag20=0
+LAYER cold_selected_pooled30 n=18696 net_mean005=+0.0128 net_med005=+0.0001 total_log005=+152.3139 hhi_share=0.2047 top2_share=0.5678 top2_log_share=0.6941 flag20=603,605,002
+  GROUP cold_selected_pooled30 600 n=2465 share=0.1318 univ_share=0.2472 repr=0.533 net_mean005=+0.0037 net_med005=-0.0026 win=0.460 log_sum=+2.6284 log_share=+0.0173 flag20=0
+  GROUP cold_selected_pooled30 601 n=198 share=0.0106 univ_share=0.0673 repr=0.157 net_mean005=-0.0169 net_med005=-0.0301 win=0.318 log_sum=-3.5849 log_share=-0.0235 flag20=0
+  GROUP cold_selected_pooled30 603 n=5314 share=0.2842 univ_share=0.1814 repr=1.567 net_mean005=+0.0141 net_med005=-0.0026 win=0.484 log_sum=+47.2478 log_share=+0.3102 flag20=1
+  GROUP cold_selected_pooled30 605 n=2123 share=0.1136 univ_share=0.0328 repr=3.463 net_mean005=+0.0245 net_med005=-0.0050 win=0.486 log_sum=+33.3639 log_share=+0.2190 flag20=1
+  GROUP cold_selected_pooled30 000 n=1807 share=0.0967 univ_share=0.1410 repr=0.685 net_mean005=+0.0109 net_med005=-0.0019 win=0.489 log_sum=+13.3268 log_share=+0.0875 flag20=0
+  GROUP cold_selected_pooled30 001 n=1065 share=0.0570 univ_share=0.0357 repr=1.596 net_mean005=+0.0011 net_med005=+0.0123 win=0.603 log_sum=-0.7956 log_share=-0.0052 flag20=0
+  GROUP cold_selected_pooled30 002 n=5301 share=0.2835 univ_share=0.2824 repr=1.004 net_mean005=+0.0159 net_med005=+0.0051 win=0.533 log_sum=+58.4679 log_share=+0.3839 flag20=1
+  GROUP cold_selected_pooled30 003 n=423 share=0.0226 univ_share=0.0122 repr=1.856 net_mean005=+0.0051 net_med005=+0.0020 win=0.532 log_sum=+1.6596 log_share=+0.0109 flag20=0
+FUNNEL W4 preband_candidates=12993 signals=247 signal_days=186 band=[0.96,0.97] rp60<=0.5
+SELECTED W4 trades_med=150 range=150..150 pooled30=4500
+W4 cost=0.0025 med=5.3617 p10=4.0772 p90=6.6792 mdd_med=-0.3152 mdd_worst=-0.4358 seg21-23=3.1037 seg24-26=1.6952 yrs=2021:1.5951,2022:1.3975,2023:1.3748,2024:1.2149,2025:1.3967,2026:1.0418 wk_t_vs0_med=3.024 wk_t_vsEQW_med=2.046 eqw=1.3631 diff_vs_eqw=+3.9986 nweeks=302
+W4 cost=0.005 med=3.7996 p10=2.8857 p90=4.7325 mdd_med=-0.3338 mdd_worst=-0.4716 seg21-23=2.6825 seg24-26=1.3892 yrs=2021:1.5208,2022:1.2967,2023:1.3429,2024:1.1454,2025:1.3436,2026:0.9424 wk_t_vs0_med=2.589 wk_t_vsEQW_med=1.516 eqw=1.3631 diff_vs_eqw=+2.4366 nweeks=302
+W4 cost=0.01 med=1.9034 p10=1.4421 p90=2.3701 mdd_med=-0.4049 mdd_worst=-0.5414 seg21-23=2.0017 seg24-26=0.9317 yrs=2021:1.3820,2022:1.1158,2023:1.2812,2024:1.0177,2025:1.2431,2026:0.7705 wk_t_vs0_med=1.595 wk_t_vsEQW_med=0.396 eqw=1.3631 diff_vs_eqw=+0.5403 nweeks=302
+ASSERT W4 baseline med005=3.7996 signals=247 trades_med=150 OK (2397)
+LAYER w4_signal_event n=247 net_mean005=+0.0076 net_med005=+0.0017 total_log005=+1.6499 hhi_share=0.2213 top2_share=0.5628 top2_log_share=1.0568 flag20=600,603,002
+  GROUP w4_signal_event 600 n=54 share=0.2186 univ_share=0.2472 repr=0.884 net_mean005=-0.0011 net_med005=-0.0039 win=0.463 log_sum=-0.1029 log_share=-0.0624 flag20=1
+  GROUP w4_signal_event 601 n=6 share=0.0243 univ_share=0.0673 repr=0.361 net_mean005=+0.0055 net_med005=+0.0160 win=0.667 log_sum=+0.0280 log_share=+0.0170 flag20=0
+  GROUP w4_signal_event 603 n=49 share=0.1984 univ_share=0.1814 repr=1.094 net_mean005=+0.0093 net_med005=-0.0004 win=0.490 log_sum=+0.3792 log_share=+0.2298 flag20=1
+  GROUP w4_signal_event 605 n=8 share=0.0324 univ_share=0.0328 repr=0.988 net_mean005=-0.0009 net_med005=-0.0020 win=0.500 log_sum=-0.0251 log_share=-0.0152 flag20=0
+  GROUP w4_signal_event 000 n=25 share=0.1012 univ_share=0.1410 repr=0.718 net_mean005=+0.0143 net_med005=+0.0151 win=0.640 log_sum=+0.3252 log_share=+0.1971 flag20=0
+  GROUP w4_signal_event 001 n=14 share=0.0567 univ_share=0.0357 repr=1.588 net_mean005=-0.0168 net_med005=-0.0400 win=0.214 log_sum=-0.1266 log_share=-0.0767 flag20=0
+  GROUP w4_signal_event 002 n=85 share=0.3441 univ_share=0.2824 repr=1.219 net_mean005=+0.0184 net_med005=+0.0112 win=0.576 log_sum=+1.3645 log_share=+0.8270 flag20=1
+  GROUP w4_signal_event 003 n=6 share=0.0243 univ_share=0.0122 repr=1.993 net_mean005=-0.0388 net_med005=-0.0177 win=0.000 log_sum=-0.1923 log_share=-0.1166 flag20=0
+LAYER w4_selected_pooled30 n=4500 net_mean005=+0.0101 net_med005=+0.0026 total_log005=+39.1507 hhi_share=0.2046 top2_share=0.5227 top2_log_share=0.9272 flag20=603,000,002
+  GROUP w4_selected_pooled30 600 n=887 share=0.1971 univ_share=0.2472 repr=0.797 net_mean005=+0.0019 net_med005=-0.0066 win=0.425 log_sum=+0.8854 log_share=+0.0226 flag20=0
+  GROUP w4_selected_pooled30 601 n=180 share=0.0400 univ_share=0.0673 repr=0.594 net_mean005=+0.0055 net_med005=+0.0160 win=0.667 log_sum=+0.8406 log_share=+0.0215 flag20=0
+  GROUP w4_selected_pooled30 603 n=869 share=0.1931 univ_share=0.1814 repr=1.065 net_mean005=+0.0123 net_med005=-0.0004 win=0.486 log_sum=+8.6685 log_share=+0.2214 flag20=1
+  GROUP w4_selected_pooled30 605 n=147 share=0.0327 univ_share=0.0328 repr=0.996 net_mean005=+0.0073 net_med005=-0.0056 win=0.490 log_sum=+0.4528 log_share=+0.0116 flag20=0
+  GROUP w4_selected_pooled30 000 n=571 share=0.1269 univ_share=0.1410 repr=0.900 net_mean005=+0.0219 net_med005=+0.0187 win=0.750 log_sum=+11.6531 log_share=+0.2976 flag20=1
+  GROUP w4_selected_pooled30 001 n=221 share=0.0491 univ_share=0.0357 repr=1.376 net_mean005=-0.0113 net_med005=-0.0365 win=0.258 log_sum=-2.6196 log_share=-0.0669 flag20=0
+  GROUP w4_selected_pooled30 002 n=1465 share=0.3256 univ_share=0.2824 repr=1.153 net_mean005=+0.0187 net_med005=+0.0112 win=0.569 log_sum=+24.6471 log_share=+0.6295 flag20=1
+  GROUP w4_selected_pooled30 003 n=160 share=0.0356 univ_share=0.0122 repr=2.917 net_mean005=-0.0411 net_med005=-0.0145 win=0.000 log_sum=-5.3773 log_share=-0.1373 flag20=0
+EQW terminal=1.3631
+NOTE 代理组非行业; PIT申万一级/证监会行业未核实; 只描述集中度不做行业过滤; 不报新过线; 纸面回测不动真钱
+WROTE /home/hatch/workspace/helper2439/results.json
