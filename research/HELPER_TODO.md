@@ -3353,10 +3353,10 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 2548. 牛熊分段：按沪深300年线上/下分段报收益、胜率、回撤。交付 research/helper/2548_topic/（report.md含固定表头、run.py、output.txt） ✅ 2026-12-14 13:16 等权MA250代理（沪深300本地不可得未核实）合并线上拼接奇1.6166/偶1.9237强于线下1.1663/1.1408但差t不显著、线下仍正、det奇半线下反高，只诊断不立年线门控正式过线0（2548_topic）。
 2549. 市值分层：按流通市值五档分层收益与t值，主板含退市。交付 research/helper/2549_topic/（report.md含固定表头、run.py、output.txt） ✅ 2026-12-14 13:16 池内流通市值五档无单调梯度（Spearman奇+0.018/偶-0.010、Q1非最优405未复现、档内八槽终值0.89-1.36远低于det全池），市值不解释池内收益不立过滤，正式过线0（2549_topic）。
 2550. 换手与成本敏感：实际换手率下1%成本终值是否仍>1倍。交付 research/helper/2550_topic/（report.md含固定表头、run.py、output.txt） ✅ 2026-12-14 13:16 合并年化单向换手奇25.89/偶23.39倍净值，1%往返成本终值中位奇1.4534/偶1.4745仍>1且高于等权但垫薄（距平衡总成本仅0.089/0.111pp、差周t≈0），只压力正式过线0（2550_topic）。
-2551. 多重检验修正：汇总已做试验数，给出Bonferroni/FDR后仍显著的策略清单。交付 research/helper/2551_topic/（report.md含固定表头、run.py、output.txt）
-2552. 数据泄露自查：逐脚本核对是否用到未来财报/复权，列检查结果。交付 research/helper/2552_topic/（report.md含固定表头、run.py、output.txt）
-2553. 最差十周复盘：两袖合并最差10周的原因、涨跌停与个股贡献。交付 research/helper/2553_topic/（report.md含固定表头、run.py、output.txt）
-2554. 缩池一致性：冷门池定稿规则在不同年份入池数量与稳定性，是否存在空池周。交付 research/helper/2554_topic/（report.md含固定表头、run.py、output.txt）
+2551. 多重检验修正：汇总已做试验数，给出Bonferroni/FDR后仍显著的策略清单。交付 research/helper/2551_topic/（report.md含固定表头、run.py、output.txt） ✅ 2026-12-14 13:18 试验数下限m=2539下Bonferroni/BY存活6条全为负t证伪/回避信号+1复现基线，正向策略存活0；BH×1正向4条、×5仅剩382一格、×20三法正向全0，存活≠过线正式过线0（2551_topic）。
+2552. 数据泄露自查：逐脚本核对是否用到未来财报/复权，列检查结果。交付 research/helper/2552_topic/（report.md含固定表头、run.py、output.txt） ✅ 2026-12-14 13:18 13脚本字段层无未来财报泄露、s=t-1次日开盘与lag方向正确、已知事后量标注齐全；风险在面板复权口径13/13无标注未核实+冷门RAW/W4面板价门混用，正式过线0（2552_topic）。
+2553. 最差十周复盘：两袖合并最差10周的原因、涨跌停与个股贡献。交付 research/helper/2553_topic/（report.md含固定表头、run.py、output.txt） ✅ 2026-12-14 13:18 合并最差10周中位奇-0.0410/偶-0.0400，主因单股集中7/10（最大单股负贡献占比中位0.6111/0.6929多为W4单票）叠加普跌，非跌停锁仓，只复盘正式过线0（2553_topic）。
+2554. 缩池一致性：冷门池定稿规则在不同年份入池数量与稳定性，是否存在空池周。交付 research/helper/2554_topic/（report.md含固定表头、run.py、output.txt） ✅ 2026-12-14 13:18 冷门池不逐年萎缩但结构性薄+门控空转（候选中位2只、空池日占门开约19%、无开仓周131/137周、八槽填满率约44%），Jaccard无衰减，只诊断正式过线0（2554_topic）。
 2555. 基准对比：与中证1000等权、主板等权同期对比，超额收益逐年与t值。交付 research/helper/2555_topic/（report.md含固定表头、run.py、output.txt）
 2556. 止损规则对比：无止损/-8%/-12%止损下终值回撤（考虑跌停卖不出）。交付 research/helper/2556_topic/（report.md含固定表头、run.py、output.txt）
 2557. 复现包：一键复跑脚本汇总所有有效结论，输出核心数字表，对照report.md逐项核对。交付 research/helper/2557_topic/（report.md含固定表头、run.py、output.txt）
