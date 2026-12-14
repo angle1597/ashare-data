@@ -1,0 +1,27 @@
+INPUT /home/hatch/workspace/18w-work/data/cache_full5_v2.npz sha256=d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605 bytes=83061558
+INPUT /home/hatch/workspace/18w-work/bs_aligned_v2.npz sha256=9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf bytes=28960007
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446 window=2021-01-04..2026-11-30 ndays=1431
+TRIALS cold_masks=2x30seeds w4_pools=2x30seeds w4_switch_above_only=1x30seeds costs=3 states=ma20_2 param_search=0 ma_scan=0
+STATE_PROXY eqw_level_first=1.0000 ma20_first_date=2020-11-02 vol20_at_window_start=0.00994 vol20_expanding_median_thr_at_start=0.00905 vol20_expanding_median_thr_at_end=0.01058 vol20_at_end=0.02135
+STATE_DAYS nav_day_attributed_to_prior_close above_high=391 above_low=426 below_high=423 below_low=191 above=817 below=614 unknown=0 vol_high=814 vol_low=617
+COLD entries_total_allseeds=18696 per_seed_med=623 first_entry=2021-03-31
+COLD_DAILY_STATE above days=817 cost005 med=2.4009 p10=1.8439 p90=3.3691 mdd_med=-0.2623 mdd_worst=-0.3231 cost0025_med=2.7613 cost001_med=1.8134 eqw=1.8717 eqw_mdd=-0.1609
+COLD_DAILY_STATE below days=614 cost005 med=1.1166 p10=1.0225 p90=1.2546 mdd_med=-0.1395 mdd_worst=-0.2016 cost0025_med=1.1831 cost001_med=0.9946 eqw=0.7283 eqw_mdd=-0.3620
+COLD_DAILY_STATE unknown days=0 cost005 med=1.0000 p10=1.0000 p90=1.0000 mdd_med=nan mdd_worst=nan cost0025_med=1.0000 cost001_med=1.0000 eqw=1.0000 eqw_mdd=nan
+COLD_DAILY_CHECK product_of_bucket_medians=2.6808 (中位之积!=终值中位, 仅核对量级) terminal_med005=2.8759
+COLD_TRADE_STATE above n_allseeds=18696 n_per_seed_med=623 net005 mean=0.0128 med=0.0001 win=0.501 mean0025=0.0153 mean001=0.0078
+COLD_TRADE_STATE below n_allseeds=0 n_per_seed_med=0 net005 mean=nan med=nan win=nan mean0025=nan mean001=nan
+COLD_TRADE_STATE unknown n_allseeds=0 n_per_seed_med=0 net005 mean=nan med=nan win=nan mean0025=nan mean001=nan
+W4 signals=247 signal_days=186 trades_per_seed_med=150
+W4_TRADE_STATE above n_allseeds=1620 n_per_seed_med=54 net005 mean=0.0058 med=-0.0069 win=0.343 term_med=1.2931 p10=1.1190 p90=1.5419 mdd_med=-0.2269 mdd_worst=-0.3286 term0025=1.4624 term001=1.0101
+W4_TRADE_STATE below n_allseeds=2880 n_per_seed_med=96 net005 mean=0.0125 med=0.0146 win=0.609 term_med=2.7164 p10=2.2823 p90=3.5171 mdd_med=-0.3360 mdd_worst=-0.4186 term0025=3.3892 term001=1.7443
+W4_TRADE_STATE unknown n_allseeds=0 n_per_seed_med=0 net005 mean=nan med=nan win=nan term=NA
+SWITCH_COLD entries=18696 above=18696 below=0 unknown=0 switch_terminal_med005=2.8759 baseline_med005=2.8759 identical_by_construction=1
+FUNNEL_W4 signal_days=186 above_days=69 below_days=117 signals=247 above_signals=84 below_signals=163
+FUNNEL_STATE nav_days=1431 above=817 below=614 unknown=0 eqw_above=1.8717 eqw_below=0.7283
+SSE_CHECK local_panel_inputs=cache_full5_v2+bs_aligned_v2 (个股面板, 无上证指数序列); 本地未找到可核实的上证指数日线文件, 用主板等权水平20日线代理, 与上证对应关系未核实
+COLD_ALL med005=2.8759 rand_med005=1.0585 eqw=1.3631 eqw_mdd=-0.3080 weekly n=302 t_vs0=2.445 t_vsEQW=1.462
+SWITCH_W4 only_above med005=1.2416 p10=1.1155 p90=1.5072 mdd_med=-0.2694 trades_per_seed_med=56 med0025=1.4105 med001=0.9614 baseline_med005=3.7996
+W4_ALL med005=3.7996 rand_med005=0.6756 segs=2.6825/1.3892 weekly t_vs0=2.218 t_vsEQW=1.372
+NOTE 状态为等权20日线代理非上证原值(未核实对应); 与冷门门above20同源(循环性); 状态内回撤为拼接子曲线; 只判别不新增开关规则不扫均线; 不称过线
+WROTE /home/hatch/workspace/helper2433/report.md /home/hatch/workspace/helper2433/output.txt /home/hatch/workspace/helper2433/results.json
