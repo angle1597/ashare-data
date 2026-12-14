@@ -1,0 +1,90 @@
+INPUT /home/hatch/workspace/18w-work/data/cache_full5_v2.npz sha256=d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605 bytes=83061558
+INPUT /home/hatch/workspace/18w-work/bs_aligned_v2.npz sha256=9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf bytes=28960007
+BS_FIELDS ['isST', 'amt', 'close_bs', 'days', 'syms'] CACHE_FIELDS ['O', 'C', 'H', 'L', 'V', 'days', 'syms'] mktcap_field=NONE
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446 event_t=2021-01-04..2026-11-30 ndays=1431
+TRIALS main_def=1 sensitivity_subsets=2 param_search=0
+TASK 2381 close_lu>=9.5% sealed_close_tol=0.1% one_word_gap>=9.5% one_word_tol=0.1% horizons=5,10 costs_pct=0.25,0.5,1 prefixes=600/601/603/605/000/001/002/003 size_proxy=amt20_day_pctile_UNVERIFIED
+AMT_UNIT_CHECK amt/(V*100*close_bs) p5=0.9835 med=1.0001 p95=1.0173 n=4723006
+FUNNEL t_stockdays_main=4931226 s_traded_nonST=4333658 s_close_lu_ge9.5=80749 s_sealed_close_lu=79376 plus_t_nonST=79376
+EVENTS n=79376 distinct_stocks=3259 distinct_t_days=1431 t_range=2021-01-04..2026-11-30
+CLASS one_word n=4561 share=0.0575
+CLASS open_lu_not_one n=5431 share=0.0684
+CLASS buyable n=69212 share=0.8720
+CLASS not_traded n=172 share=0.0022
+ONEWORD_SHARE all_events=0.0575 of_traded_t=0.0576 open_lu_total_share=0.1259
+BACKGROUND main_nonST_stockdays=4333658 one_word_rate=0.0014 open_lu_rate=0.0035
+OPEN_GAP_MED buyable=0.0097 open_lu_not_one=0.1000 one_word=0.1000
+GROUP year_t (share within group; one_word/open_lu_not_one/buyable/not_traded)
+  year_t=2021 n=14278 one_word=0.0638 (911) open_lu_not_one=0.0486 buyable=0.8857 not_traded=0.0019
+  year_t=2022 n=14583 one_word=0.0577 (842) open_lu_not_one=0.0608 buyable=0.8792 not_traded=0.0023
+  year_t=2023 n=7771 one_word=0.0579 (450) open_lu_not_one=0.0583 buyable=0.8819 not_traded=0.0019
+  year_t=2024 n=15205 one_word=0.0672 (1022) open_lu_not_one=0.1206 buyable=0.8110 not_traded=0.0012
+  year_t=2025 n=13630 one_word=0.0606 (826) open_lu_not_one=0.0661 buyable=0.8702 not_traded=0.0031
+  year_t=2026 n=13909 one_word=0.0367 (510) open_lu_not_one=0.0477 buyable=0.9130 not_traded=0.0027
+GROUP amt20_pctile_UNVERIFIED_mktcap_proxy (share within group; one_word/open_lu_not_one/buyable/not_traded)
+  amt20_pctile_UNVERIFIED_mktcap_proxy=Q1_small n=9077 one_word=0.1637 (1486) open_lu_not_one=0.0975 buyable=0.7344 not_traded=0.0044
+  amt20_pctile_UNVERIFIED_mktcap_proxy=Q2 n=12795 one_word=0.0673 (861) open_lu_not_one=0.0839 buyable=0.8450 not_traded=0.0038
+  amt20_pctile_UNVERIFIED_mktcap_proxy=Q3 n=15629 one_word=0.0550 (859) open_lu_not_one=0.0731 buyable=0.8699 not_traded=0.0020
+  amt20_pctile_UNVERIFIED_mktcap_proxy=Q4 n=18985 one_word=0.0400 (760) open_lu_not_one=0.0632 buyable=0.8951 not_traded=0.0016
+  amt20_pctile_UNVERIFIED_mktcap_proxy=Q5_large n=22890 one_word=0.0260 (595) open_lu_not_one=0.0493 buyable=0.9237 not_traded=0.0010
+  amt20_pctile_UNVERIFIED_mktcap_proxy=NA n=0
+GROUP amt_per_price20_pctile_UNVERIFIED (share within group; one_word/open_lu_not_one/buyable/not_traded)
+  amt_per_price20_pctile_UNVERIFIED=Q1_small n=11035 one_word=0.1205 (1330) open_lu_not_one=0.0763 buyable=0.7999 not_traded=0.0033
+  amt_per_price20_pctile_UNVERIFIED=Q2 n=12726 one_word=0.0550 (700) open_lu_not_one=0.0701 buyable=0.8720 not_traded=0.0029
+  amt_per_price20_pctile_UNVERIFIED=Q3 n=14468 one_word=0.0507 (734) open_lu_not_one=0.0674 buyable=0.8795 not_traded=0.0024
+  amt_per_price20_pctile_UNVERIFIED=Q4 n=17171 one_word=0.0488 (838) open_lu_not_one=0.0709 buyable=0.8782 not_traded=0.0022
+  amt_per_price20_pctile_UNVERIFIED=Q5_large n=23976 one_word=0.0400 (959) open_lu_not_one=0.0628 buyable=0.8961 not_traded=0.0012
+  amt_per_price20_pctile_UNVERIFIED=NA n=0
+GROUP segment (share within group; one_word/open_lu_not_one/buyable/not_traded)
+  segment=2021-23 n=36632 one_word=0.0601 (2203) open_lu_not_one=0.0555 buyable=0.8823 not_traded=0.0020
+  segment=2024-26 n=42744 one_word=0.0552 (2358) open_lu_not_one=0.0795 buyable=0.8631 not_traded=0.0023
+FWD h=5 valid=78581 excluded_horizon_end=623 excluded_not_traded_t=172 exit_not_traded=241
+FWD5 buyable n=68647 mean=-0.0120 med=-0.0258 win=0.3977 p10=-0.1576 p90=+0.1413 net_mean_cost025=-0.0145 net_mean_cost05=-0.0170 net_mean_cost1=-0.0220
+FWD5 open_lu_not_one n=5405 mean=-0.0634 med=-0.1047 win=0.2609 p10=-0.2423 p90=+0.1712 net_mean_cost025=-0.0659 net_mean_cost05=-0.0684 net_mean_cost1=-0.0734
+FWD5 one_word n=4529 mean=+0.1013 med=+0.0348 win=0.5555 p10=-0.1796 p90=+0.6091 net_mean_cost025=+0.0988 net_mean_cost05=+0.0963 net_mean_cost1=+0.0913
+FWD5 pooled_all_traded_t_hypothetical n=78581 mean=-0.0090 med=-0.0278 win=0.3974 p10=-0.1675 p90=+0.1614 net_mean_cost025=-0.0115 net_mean_cost05=-0.0140 net_mean_cost1=-0.0190
+FWD5 pooled_excl_one_word_buyable_plus_openlu n=74052 mean=-0.0158 med=-0.0293 win=0.3878 p10=-0.1668 p90=+0.1426 net_mean_cost025=-0.0183 net_mean_cost05=-0.0208 net_mean_cost1=-0.0258
+FWD5 EXCL_ONEWORD_ONLY pooled_all_minus_excl_oneword_mean=+0.0067 excl_oneword_minus_buyable_mean=-0.0038
+FWD5 DIFF one_word_minus_buyable mean=+0.1133 med=+0.0606
+FWD5 EXCLUSION_LOSS pooled_mean_minus_buyable_mean=+0.0030 pooled_med_minus_buyable_med=-0.0020 one_word_share_of_valid=0.0576 contribution_share_x_diff=+0.0065
+FWD5 YEAR 2021 n_buy=12646 mean_buy=-0.0055 n_one=911 mean_one=+0.1729 diff=+0.1784 med_buy=-0.0212 med_one=+0.1070
+FWD5 YEAR 2022 n_buy=12822 mean_buy=-0.0172 n_one=842 mean_one=+0.1355 diff=+0.1527 med_buy=-0.0282 med_one=+0.0771
+FWD5 YEAR 2023 n_buy=6853 mean_buy=-0.0158 n_one=450 mean_one=+0.0724 diff=+0.0882 med_buy=-0.0275 med_one=+0.0014
+FWD5 YEAR 2024 n_buy=12331 mean_buy=-0.0120 n_one=1022 mean_one=+0.0777 diff=+0.0898 med_buy=-0.0280 med_one=+0.0135
+FWD5 YEAR 2025 n_buy=11861 mean_buy=-0.0091 n_one=826 mean_one=+0.0502 diff=+0.0593 med_buy=-0.0251 med_one=-0.0138
+FWD5 YEAR 2026 n_buy=12134 mean_buy=-0.0140 n_one=478 mean_one=+0.0706 diff=+0.0846 med_buy=-0.0258 med_one=+0.0301
+FWD5 YEAR 2021-23 n_buy=32321 mean_buy=-0.0123 n_one=2203 mean_one=+0.1381 diff=+0.1504 med_buy=-0.0252 med_one=+0.0774
+FWD5 YEAR 2024-26 n_buy=36326 mean_buy=-0.0117 n_one=2326 mean_one=+0.0665 diff=+0.0782 med_buy=-0.0262 med_one=+0.0089
+FWD5 AMTQ Q1_small n_buy=6640 mean_buy=-0.0092 n_one=1481 mean_one=+0.1622 diff=+0.1714
+FWD5 AMTQ Q2 n_buy=10760 mean_buy=-0.0132 n_one=854 mean_one=+0.0639 diff=+0.0771
+FWD5 AMTQ Q3 n_buy=13499 mean_buy=-0.0136 n_one=857 mean_one=+0.0711 diff=+0.0847
+FWD5 AMTQ Q4 n_buy=16863 mean_buy=-0.0120 n_one=752 mean_one=+0.0803 diff=+0.0924
+FWD5 AMTQ Q5_large n_buy=20885 mean_buy=-0.0112 n_one=585 mean_one=+0.0731 diff=+0.0843
+FWD5 WEEKLY_DIFF weeks=293 mean_weekly_diff=+0.1058 med_weekly_diff=+0.0930 t=16.765 share_weeks_positive=0.8294
+FWD h=10 valid=78436 excluded_horizon_end=768 excluded_not_traded_t=172 exit_not_traded=289
+FWD10 buyable n=68522 mean=-0.0181 med=-0.0376 win=0.3809 p10=-0.1943 p90=+0.1677 net_mean_cost025=-0.0206 net_mean_cost05=-0.0231 net_mean_cost1=-0.0281
+FWD10 open_lu_not_one n=5393 mean=-0.0690 med=-0.1134 win=0.2383 p10=-0.2689 p90=+0.1672 net_mean_cost025=-0.0715 net_mean_cost05=-0.0740 net_mean_cost1=-0.0790
+FWD10 one_word n=4521 mean=+0.0984 med=-0.0165 win=0.4711 p10=-0.2158 p90=+0.5653 net_mean_cost025=+0.0959 net_mean_cost05=+0.0934 net_mean_cost1=+0.0884
+FWD10 pooled_all_traded_t_hypothetical n=78436 mean=-0.0149 med=-0.0414 win=0.3763 p10=-0.2027 p90=+0.1833 net_mean_cost025=-0.0174 net_mean_cost05=-0.0199 net_mean_cost1=-0.0249
+FWD10 pooled_excl_one_word_buyable_plus_openlu n=73915 mean=-0.0218 med=-0.0424 win=0.3705 p10=-0.2017 p90=+0.1677 net_mean_cost025=-0.0243 net_mean_cost05=-0.0268 net_mean_cost1=-0.0318
+FWD10 EXCL_ONEWORD_ONLY pooled_all_minus_excl_oneword_mean=+0.0069 excl_oneword_minus_buyable_mean=-0.0037
+FWD10 DIFF one_word_minus_buyable mean=+0.1165 med=+0.0211
+FWD10 EXCLUSION_LOSS pooled_mean_minus_buyable_mean=+0.0032 pooled_med_minus_buyable_med=-0.0037 one_word_share_of_valid=0.0576 contribution_share_x_diff=+0.0067
+FWD10 YEAR 2021 n_buy=12646 mean_buy=-0.0063 n_one=911 mean_one=+0.2104 diff=+0.2167 med_buy=-0.0286 med_one=+0.0614
+FWD10 YEAR 2022 n_buy=12822 mean_buy=-0.0273 n_one=842 mean_one=+0.1374 diff=+0.1647 med_buy=-0.0443 med_one=-0.0054
+FWD10 YEAR 2023 n_buy=6853 mean_buy=-0.0254 n_one=450 mean_one=+0.0498 diff=+0.0753 med_buy=-0.0408 med_one=-0.0424
+FWD10 YEAR 2024 n_buy=12331 mean_buy=-0.0168 n_one=1022 mean_one=+0.0540 diff=+0.0708 med_buy=-0.0358 med_one=-0.0255
+FWD10 YEAR 2025 n_buy=11861 mean_buy=-0.0091 n_one=826 mean_one=+0.0468 diff=+0.0559 med_buy=-0.0322 med_one=-0.0481
+FWD10 YEAR 2026 n_buy=12009 mean_buy=-0.0268 n_one=470 mean_one=+0.0453 diff=+0.0721 med_buy=-0.0462 med_one=-0.0364
+FWD10 YEAR 2021-23 n_buy=32321 mean_buy=-0.0187 n_one=2203 mean_one=+0.1497 diff=+0.1684 med_buy=-0.0374 med_one=+0.0116
+FWD10 YEAR 2024-26 n_buy=36201 mean_buy=-0.0176 n_one=2318 mean_one=+0.0497 diff=+0.0673 med_buy=-0.0379 med_one=-0.0355
+FWD10 AMTQ Q1_small n_buy=6627 mean_buy=-0.0134 n_one=1481 mean_one=+0.2001 diff=+0.2135
+FWD10 AMTQ Q2 n_buy=10739 mean_buy=-0.0168 n_one=849 mean_one=+0.0437 diff=+0.0605
+FWD10 AMTQ Q3 n_buy=13476 mean_buy=-0.0192 n_one=856 mean_one=+0.0501 diff=+0.0693
+FWD10 AMTQ Q4 n_buy=16827 mean_buy=-0.0199 n_one=750 mean_one=+0.0610 diff=+0.0809
+FWD10 AMTQ Q5_large n_buy=20853 mean_buy=-0.0181 n_one=585 mean_one=+0.0392 diff=+0.0573
+FWD10 WEEKLY_DIFF weeks=292 mean_weekly_diff=+0.1128 med_weekly_diff=+0.0707 t=11.643 share_weeks_positive=0.7500
+SENS close_lu_no_sealed_req n=80749 one_word_share=0.0565 buyable_share=0.8722
+SENS close_lu_not_sealed_only n=1373 one_word_share=0.0000 buyable_share=0.8878
+SENS raw_close_ge3 n=76039 one_word_share=0.0570 buyable_share=0.8732
+NOTE one_word组收益为假设开盘可买的反事实、实际不可得; open_lu_not_one可买性未核实(排队成交未知); 市值字段缺失, 分组为成交额代理未核实; 未做奇偶分半, 不称过线候选; 事件重叠/同日聚集使逐笔t不可用, 只报周聚合差值t
