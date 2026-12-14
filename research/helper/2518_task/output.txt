@@ -1,0 +1,29 @@
+2518 incremental index 2509-2513
+todo_bytes=1081174
+index_rows=5
+range=2509-2513
+local_results_json_files=5
+number_checks_passed=13
+formal_passing=0
+check 2509: det周VaR95奇0.0307/偶0.0293 in TODO conclusion = True
+check 2509: 未系统性改变尾部 in TODO conclusion = True
+check 2509: 正式过线0 in TODO conclusion = True
+check 2510: 最大单股负贡献占比中位奇0.3159/偶0.3919 in TODO conclusion = True
+check 2510: 正式过线0 in TODO conclusion = True
+check 2511: 深度-后续收益不单调 in TODO conclusion = True
+check 2511: 正式过线0 in TODO conclusion = True
+check 2512: 滑点平衡总成本奇1.0892%/偶1.1113% in TODO conclusion = True
+check 2512: 真实滑点未核实 in TODO conclusion = True
+check 2512: 正式过线0 in TODO conclusion = True
+check 2513: 共5行 in TODO conclusion = True
+check 2513: 13项核对全过 in TODO conclusion = True
+check 2513: 正式过线0 in TODO conclusion = True
+
+INDEX_TABLE
+| 编号 | 主题 | 一句结论（✅原文） | 关键数字核对（results.json） | 是否过线 |
+|---|---|---|---|---|
+| 2509 | 确定性冷门袖周收益尾部奇偶：单袖周分位/最差10周/周VaR与open_low及等权对照，判选票方式是否改尾部 | det周VaR95奇0.0307/偶0.0293略薄但VaR99偶反厚、最差周深于open中位曲线，选票方式未系统性改变尾部，正式过线0（2509_task）。 | results.json formal_pass=0 task=2509 deterministic cold sleeve weekly-return tail odd/even v | 否（只描述尾部；正式过线0） |
+| 2510 | 门开低amt最差10周持仓归因奇偶：2505最差周持仓个股贡献集中度与同期等权差，只归因不立规则 | 最差10周最大单股负贡献占比中位奇0.3159/偶0.3919、毛正贡献近零，多股同跌无对冲为主非普遍单股爆雷，只归因正式过线0（2510_task）。 | results.json formal_pass=0 task=2510 open_low(2492/2505) worst10-week holdings attribution o | 否（只归因；正式过线0） |
+| 2511 | 门开低amt水下深度与后续收益奇偶：2506水下深度分档后10/20日收益分布，只描述不立择时规则 | 深度-后续收益不单调，10-15%档后20日相对最高、最深>15%档中位皆0且胜率最低，等权图案相反，只描述正式过线0（2511_task，results.json推送403停推本地留存）。 | results.json formal_pass=0 task=2511 open_low underwater-depth bins vs forward 10/20d return | 否（只描述；正式过线0） |
+| 2512 | 确定性合并滑点平衡点奇偶：2507情景外推滑点平衡（终值=等权）两半求解，真实滑点未核实只标注距离 | 滑点平衡总成本奇1.0892%/偶1.1113%，距显性中值约+0.96/+0.98pp，真实滑点未核实只标注，正式过线0（2512_task）。 | results.json formal_pass=None task=2512 确定性合并滑点平衡点奇偶(2507情景外推: 二分求总成本平衡点终值中位=同半等权, 两半, 真实滑点未核实只 | 否（只标注距离、真实滑点未核实；正式过线0） |
+| 2513 | 增量索引2504-2508：续2508格式列编号/主题/一句结论/是否过线，数字取各results.json与TODO结论 | 增量索引2504-2508共5行、13项核对全过，正式过线0（2513_task）。 | results.json formal_pass=0 task=2508 增量索引2504-2508 | 否（索引项；正式过线0） |
