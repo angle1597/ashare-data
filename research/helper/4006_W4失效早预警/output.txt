@@ -1,0 +1,78 @@
+DATA 2020-09-28..2026-12-08 shape=(1500, 3446) syms=3446
+FUNNEL limit&noprior=57085 +rp60<=0.5=12926 +nonST/price>=3/finite(pregap)=11897 +gap[-4%,-3%]=199 hit_rate=1.67%
+
+== 复现锚 (目标: 全期199笔毛均值+1.424%; 2026年77笔净-0.440%; 2021-25净+1.780%) ==
+ALL      n=199 gross_mean%=1.424 net_mean%=0.924 net_med%=0.551 win%=54.8 left<-5 n=33 left%=16.6 entry 2020-12-30..2026-12-04
+2021-25  n=121 gross_mean%=2.280 net_mean%=1.780 net_med%=1.419 win%=60.3 left<-5 n=12 left%=9.9
+2026     n=77 gross_mean%=0.060 net_mean%=-0.440 net_med%=-0.500 win%=45.5 left<-5 n=21 left%=27.3
+pre-2026 n=122 gross_mean%=2.285 net_mean%=1.785 net_med%=1.465 win%=60.7 left<-5 n=12 left%=9.8 (含2020-12-30入场1笔, 故与2021-25子集差1笔)
+2026H1   n=24 gross_mean%=1.844 net_mean%=1.344 net_med%=0.057 win%=50.0 left<-5 n=4 left%=16.7
+2026-07+ n=53 gross_mean%=-0.748 net_mean%=-1.248 net_med%=-0.658 win%=43.4 left<-5 n=17 left%=32.1
+
+first 2026 trade seq=123 entry=2026-01-14 sym=sh600721
+
+== ROLL60 readings=140 (seq 60..199) ==
+ROLL60 net_mean<0: first_ever[seq=159 entry=2026-07-28 know(exit)=2026-07-29 mean%=-0.016 win%=41.7 left%=18.3 lead_vs_2026-01-01=-209d]
+ROLL60 net_mean<0: first_know>=2025[seq=159 entry=2026-07-28 know(exit)=2026-07-29 mean%=-0.016 win%=41.7 left%=18.3 lead_vs_2026-01-01=-209d] pre2026_breach_readings=0/63 sustained_to_end_from[seq=178 entry=2026-09-11 know(exit)=2026-09-14 mean%=-0.106 win%=43.3 left%=26.7 lead_vs_2026-01-01=-256d]
+ROLL60 win<50%: first_ever[seq=149 entry=2026-07-06 know(exit)=2026-07-07 mean%=0.748 win%=48.3 left%=15.0 lead_vs_2026-01-01=-187d]
+ROLL60 win<50%: first_know>=2025[seq=149 entry=2026-07-06 know(exit)=2026-07-07 mean%=0.748 win%=48.3 left%=15.0 lead_vs_2026-01-01=-187d] pre2026_breach_readings=0/63 sustained_to_end_from[seq=149 entry=2026-07-06 know(exit)=2026-07-07 mean%=0.748 win%=48.3 left%=15.0 lead_vs_2026-01-01=-187d]
+ROLL60 left>20%: first_ever[seq=167 entry=2026-08-14 know(exit)=2026-08-17 mean%=0.324 win%=43.3 left%=21.7 lead_vs_2026-01-01=-228d]
+ROLL60 left>20%: first_know>=2025[seq=167 entry=2026-08-14 know(exit)=2026-08-17 mean%=0.324 win%=43.3 left%=21.7 lead_vs_2026-01-01=-228d] pre2026_breach_readings=0/63 sustained_to_end_from[seq=167 entry=2026-08-14 know(exit)=2026-08-17 mean%=0.324 win%=43.3 left%=21.7 lead_vs_2026-01-01=-228d]
+ROLL60 last_pre2026_reading seq=122 entry=2025-11-21 know=2025-11-24 mean%=1.884 win%=61.7 left%=10.0
+ROLL60 final seq=199 entry=2026-12-04 know=2026-12-07 mean%=-1.201 win%=41.7 left%=33.3 min_mean%=-1.201 max_mean%=2.706 min_win%=40.0 max_left%=33.3
+ROLL60 snapshots every20seq: seq60 2022-09-23 m+1.65 w58 l10 | seq80 2024-01-25 m+2.36 w68 l10 | seq100 2024-09-06 m+2.42 w70 l10 | seq120 2025-06-24 m+2.04 w63 l10 | seq140 2026-06-08 m+1.92 w57 l8 | seq160 2026-07-28 m-0.18 w42 l20 | seq180 2026-10-09 m-0.52 w40 l28 | seq199 2026-12-04 m-1.20 w42 l33
+
+== ROLL30 readings=170 (seq 30..199) ==
+ROLL30 net_mean<0: first_ever[seq=155 entry=2026-07-16 know(exit)=2026-07-17 mean%=-0.120 win%=40.0 left%=30.0 lead_vs_2026-01-01=-197d]
+ROLL30 net_mean<0: first_know>=2025[seq=155 entry=2026-07-16 know(exit)=2026-07-17 mean%=-0.120 win%=40.0 left%=30.0 lead_vs_2026-01-01=-197d] pre2026_breach_readings=0/93 sustained_to_end_from[seq=194 entry=2026-11-26 know(exit)=2026-11-27 mean%=-0.309 win%=46.7 left%=26.7 lead_vs_2026-01-01=-330d]
+ROLL30 win<50%: first_ever[seq=33 entry=2022-04-07 know(exit)=2022-04-08 mean%=0.960 win%=46.7 left%=13.3 lead_vs_2026-01-01=+1364d]
+ROLL30 win<50%: first_know>=2025[seq=114 entry=2025-03-27 know(exit)=2025-03-28 mean%=0.782 win%=46.7 left%=13.3 lead_vs_2026-01-01=+279d] pre2026_breach_readings=7/93 sustained_to_end_from[never]
+ROLL30 left>20%: first_ever[seq=152 entry=2026-07-13 know(exit)=2026-07-14 mean%=0.483 win%=43.3 left%=23.3 lead_vs_2026-01-01=-194d]
+ROLL30 left>20%: first_know>=2025[seq=152 entry=2026-07-13 know(exit)=2026-07-14 mean%=0.483 win%=43.3 left%=23.3 lead_vs_2026-01-01=-194d] pre2026_breach_readings=0/93 sustained_to_end_from[seq=152 entry=2026-07-13 know(exit)=2026-07-14 mean%=0.483 win%=43.3 left%=23.3 lead_vs_2026-01-01=-194d]
+ROLL30 last_pre2026_reading seq=122 entry=2025-11-21 know=2025-11-24 mean%=0.916 win%=50.0 left%=6.7
+ROLL30 final seq=199 entry=2026-12-04 know=2026-12-07 mean%=-0.873 win%=50.0 left%=26.7 min_mean%=-2.271 max_mean%=3.215 min_win%=30.0 max_left%=43.3
+ROLL30 snapshots every20seq: seq40 2022-04-28 m+1.22 w50 l13 | seq60 2022-09-23 m+1.55 w67 l13 | seq80 2024-01-25 m+2.89 w77 l10 | seq100 2024-09-06 m+2.26 w67 l13 | seq120 2025-06-24 m+1.09 w50 l10 | seq140 2026-06-08 m+2.04 w53 l7 | seq160 2026-07-28 m-2.27 w30 l37 | seq180 2026-10-09 m-1.67 w33 l37 | seq199 2026-12-04 m-0.87 w50 l27
+
+== yearly (entry year; pregap/hit by would-be entry year) ==
+2020 n=1 gross_mean%=2.946 net_mean%=2.446 net_med%=2.446 win%=100.0 left<-5 n=0 left%=0.0 pregap=39 hit%=2.56 gap_mean%=-3.188 rp_mean=0.327
+2021 n=23 gross_mean%=1.340 net_mean%=0.840 net_med%=-0.554 win%=47.8 left<-5 n=2 left%=8.7 pregap=1737 hit%=1.32 gap_mean%=-3.366 rp_mean=0.326
+2022 n=45 gross_mean%=2.665 net_mean%=2.165 net_med%=2.050 win%=66.7 left<-5 n=5 left%=11.1 pregap=2370 hit%=1.90 gap_mean%=-3.478 rp_mean=0.357
+2023 n=10 gross_mean%=3.801 net_mean%=3.301 net_med%=3.982 win%=80.0 left<-5 n=1 left%=10.0 pregap=761 hit%=1.31 gap_mean%=-3.491 rp_mean=0.349
+2024 n=23 gross_mean%=1.852 net_mean%=1.352 net_med%=0.833 win%=56.5 left<-5 n=3 left%=13.0 pregap=2426 hit%=0.95 gap_mean%=-3.438 rp_mean=0.333
+2025 n=20 gross_mean%=2.225 net_mean%=1.725 net_med%=0.553 win%=55.0 left<-5 n=1 left%=5.0 pregap=1208 hit%=1.66 gap_mean%=-3.427 rp_mean=0.385
+2026 n=77 gross_mean%=0.060 net_mean%=-0.440 net_med%=-0.500 win%=45.5 left<-5 n=21 left%=27.3 pregap=3356 hit%=2.29 gap_mean%=-3.440 rp_mean=0.315
+
+== monthly 2025-01..2026-12 (2026-12 partial, data to 2026-12-08) ==
+2025-01 trades=6 net_mean%=2.776 pregap=257 hit%=2.33 cum2026_n=- cum2026_net_mean%=nan
+2025-02 trades=2 net_mean%=3.741 pregap=202 hit%=0.99 cum2026_n=- cum2026_net_mean%=nan
+2025-03 trades=4 net_mean%=-2.821 pregap=86 hit%=4.65 cum2026_n=- cum2026_net_mean%=nan
+2025-04 trades=5 net_mean%=4.823 pregap=285 hit%=1.75 cum2026_n=- cum2026_net_mean%=nan
+2025-05 trades=0 net_mean%=nan pregap=77 hit%=0.00 cum2026_n=- cum2026_net_mean%=nan
+2025-06 trades=1 net_mean%=1.128 pregap=33 hit%=3.03 cum2026_n=- cum2026_net_mean%=nan
+2025-07 trades=0 net_mean%=nan pregap=20 hit%=0.00 cum2026_n=- cum2026_net_mean%=nan
+2025-08 trades=0 net_mean%=nan pregap=18 hit%=0.00 cum2026_n=- cum2026_net_mean%=nan
+2025-09 trades=1 net_mean%=-4.507 pregap=21 hit%=4.76 cum2026_n=- cum2026_net_mean%=nan
+2025-10 trades=0 net_mean%=nan pregap=44 hit%=0.00 cum2026_n=- cum2026_net_mean%=nan
+2025-11 trades=1 net_mean%=0.904 pregap=65 hit%=1.54 cum2026_n=- cum2026_net_mean%=nan
+2025-12 trades=0 net_mean%=nan pregap=100 hit%=0.00 cum2026_n=- cum2026_net_mean%=nan
+2026-01 trades=1 net_mean%=-3.965 pregap=59 hit%=1.69 cum2026_n=1 cum2026_net_mean%=-3.965
+2026-02 trades=2 net_mean%=0.216 pregap=28 hit%=7.14 cum2026_n=3 cum2026_net_mean%=-1.178
+2026-03 trades=5 net_mean%=7.051 pregap=114 hit%=4.39 cum2026_n=8 cum2026_net_mean%=3.965
+2026-04 trades=6 net_mean%=0.949 pregap=213 hit%=2.82 cum2026_n=14 cum2026_net_mean%=2.672
+2026-05 trades=2 net_mean%=0.180 pregap=174 hit%=1.15 cum2026_n=16 cum2026_net_mean%=2.361
+2026-06 trades=8 net_mean%=-0.688 pregap=418 hit%=1.91 cum2026_n=24 cum2026_net_mean%=1.344
+2026-07 trades=19 net_mean%=-1.871 pregap=779 hit%=2.44 cum2026_n=43 cum2026_net_mean%=-0.076
+2026-08 trades=12 net_mean%=-0.671 pregap=471 hit%=2.55 cum2026_n=55 cum2026_net_mean%=-0.206
+2026-09 trades=2 net_mean%=-1.651 pregap=169 hit%=1.18 cum2026_n=57 cum2026_net_mean%=-0.257
+2026-10 trades=4 net_mean%=-0.649 pregap=110 hit%=3.64 cum2026_n=61 cum2026_net_mean%=-0.283
+2026-11 trades=13 net_mean%=0.603 pregap=720 hit%=1.81 cum2026_n=74 cum2026_net_mean%=-0.127
+2026-12 trades=3 net_mean%=-8.160 pregap=101 hit%=2.97 cum2026_n=77 cum2026_net_mean%=-0.440
+PERIOD 2021-25 months=60 trades=121 trades/month=2.02 max_month=14 pregap=8502 pregap/month=141.7 hit%=1.42
+PERIOD 2025H2 months=6 trades=2 trades/month=0.33 max_month=1 pregap=268 pregap/month=44.7 hit%=0.75
+PERIOD 2026-01..11 months=11 trades=74 trades/month=6.73 max_month=19 pregap=3255 pregap/month=295.9 hit%=2.27
+EXANTE month_trades>=5: first=2021-01 first>=2025=2025-01 months_pre2026=8/60 months_2026=6/12
+EXANTE month_trades>=8: first=2022-04 first>=2025=2026-06 months_pre2026=3/60 months_2026=4/12
+EXANTE hit>=10%(pregap>=10): first=never first>=2025=never months_pre2026=0/60 months_2026=0/12
+
+TRIALS diagnostic configs: rolling windows {30,60} x preset lines {mean<0,win<50,left>20} =6 breach checks + ex-ante lines {month>=5,month>=8,hit>=10%} =3; all reported, none selected as rule
+formal_pass=0 (diagnosis only, no new filter, no tuning, no pass claim)
