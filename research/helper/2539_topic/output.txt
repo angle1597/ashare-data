@@ -1,0 +1,117 @@
+INPUT /home/hatch/workspace/18w-work/data/cache_full5_v2.npz sha256=d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605 bytes=83061558
+INPUT /home/hatch/workspace/18w-work/bs_aligned_v2.npz sha256=9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf bytes=28960007
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446 main_odd=1761 main_even=1685 nav=2021-01-04..2026-11-30 ndays=1431
+PARAMS_DET_COLD Hd=10d(约2周,无独立周数参数) K=8 price_RAW>=3 amt_pct<=0.2 r20_pct>0.6 off60_pct<=0.2 amt_raw=20d均 gate=MA20above nhist>=120; 本项只扰Hd/price/amt_pct
+GRID levels=-20/-10/0/+10/+20% Hd=8/9/10/11/12 price=2.4/2.7/3.0/3.3/3.6 amt_pct=0.16/0.18/0.20/0.22/0.24; OAT13/半 + full{-20,0,+20}^3=27/半 dedup33/半 total66格x(cold1+W4_30seed合并@0.5%); baseline三档0.25/0.5/1%; split=code_last_digit_only
+NOTE 只诊断邻域不立规则不升级不挑最优格; 正式过线=0; 执行口径/真实滑点/滚动样本外/随机对照未核实
+EQW odd terminal=1.3569 mdd=-0.3073
+EQW even terminal=1.3691 mdd=-0.3088
+GATE gate_open_days=817/1430 nweeks=303
+FUNNEL COLD odd univ_main=1761 elig_stockdays=1999421 cand_stockdays=4368 gate_open_days=817/1430 tradable_stockdays=2940
+FUNNEL W4 odd signals=124 signal_entry_days=106 band=[0.96,0.97] rp60<=0.5 price>=3(不动)
+BASELINE odd cost=0.0025 merge_med=2.5947 p10=2.3820 p90=2.8091 mdd_seed_med=-0.1385 mdd_worst=-0.1654 seg21-23=1.6957 seg24-26=1.5125 yrs=2021:1.1588,2022:1.2308,2023:1.2266,2024:1.1049,2025:1.2639,2026:1.0982 det_cold=2.2212 w4_med=2.6602 eqw=1.3569 cold_trades=512 cold_entries=512 w4_trades_med=97 wk_n=303 wk_t_vs0_medcurve=2.729 wk_t_diff_vs_eqw=1.212
+BASELINE odd cost=0.005 merge_med=2.1381 p10=1.9627 p90=2.3154 mdd_seed_med=-0.1464 mdd_worst=-0.1719 seg21-23=1.5536 seg24-26=1.3604 yrs=2021:1.1315,2022:1.1783,2023:1.2027,2024:1.0711,2025:1.2216,2026:1.0542 det_cold=1.8854 w4_med=2.1283 eqw=1.3569 cold_trades=512 cold_entries=512 w4_trades_med=97 wk_n=303 wk_t_vs0_medcurve=2.222 wk_t_diff_vs_eqw=0.816
+BASELINE odd cost=0.01 merge_med=1.4534 p10=1.3338 p90=1.5746 mdd_seed_med=-0.1660 mdd_worst=-0.2003 seg21-23=1.3042 seg24-26=1.1018 yrs=2021:1.0788,2022:1.0798,2023:1.1563,2024:1.0070,2025:1.1415,2026:0.9716 det_cold=1.3622 w4_med=1.3602 eqw=1.3569 cold_trades=512 cold_entries=512 w4_trades_med=97 wk_n=303 wk_t_vs0_medcurve=1.192 wk_t_diff_vs_eqw=0.023
+REPRO_ASSERT odd merge_med05=2.1381 expect=2.1381 det05=1.8854 expect=1.8854 eqw=1.3569 OK -> run grid
+GRID_CELLS odd dedup=33 oat_incl_base=13 full3=27 overlap=7
+CELL odd Hd=8 price=2.4 amt_pct=0.16 kinds=full3 merge_med=2.1040 p10=1.9314 p90=2.2785 mdd_med=-0.1403 det_cold=1.8365 cold_trades=472 cand_stockdays=3299
+CELL odd Hd=8 price=2.4 amt_pct=0.20 kinds=full3 merge_med=1.9575 p10=1.7969 p90=2.1199 mdd_med=-0.1697 det_cold=1.5790 cold_trades=585 cand_stockdays=4524
+CELL odd Hd=8 price=2.4 amt_pct=0.24 kinds=full3 merge_med=1.7223 p10=1.5810 p90=1.8651 mdd_med=-0.1523 det_cold=1.2204 cold_trades=667 cand_stockdays=5952
+CELL odd Hd=8 price=3.0 amt_pct=0.16 kinds=full3 merge_med=2.1197 p10=1.9457 p90=2.2955 mdd_med=-0.1423 det_cold=1.8671 cold_trades=465 cand_stockdays=3187
+CELL odd Hd=8 price=3.0 amt_pct=0.20 kinds=OAT_Hd+full3 merge_med=2.1128 p10=1.9394 p90=2.2880 mdd_med=-0.1587 det_cold=1.8364 cold_trades=588 cand_stockdays=4368
+CELL odd Hd=8 price=3.0 amt_pct=0.24 kinds=full3 merge_med=1.8210 p10=1.6716 p90=1.9720 mdd_med=-0.1490 det_cold=1.3616 cold_trades=671 cand_stockdays=5742
+CELL odd Hd=8 price=3.6 amt_pct=0.16 kinds=full3 merge_med=1.8116 p10=1.6629 p90=1.9618 mdd_med=-0.1495 det_cold=1.3690 cold_trades=465 cand_stockdays=3068
+CELL odd Hd=8 price=3.6 amt_pct=0.20 kinds=full3 merge_med=1.8943 p10=1.7387 p90=2.0513 mdd_med=-0.1591 det_cold=1.4803 cold_trades=579 cand_stockdays=4184
+CELL odd Hd=8 price=3.6 amt_pct=0.24 kinds=full3 merge_med=1.6819 p10=1.5440 p90=1.8214 mdd_med=-0.1602 det_cold=1.1638 cold_trades=666 cand_stockdays=5513
+CELL odd Hd=9 price=3.0 amt_pct=0.20 kinds=OAT_Hd merge_med=2.5227 p10=2.3157 p90=2.7319 mdd_med=-0.1540 det_cold=2.6302 cold_trades=549 cand_stockdays=4368
+CELL odd Hd=10 price=2.4 amt_pct=0.16 kinds=full3 merge_med=1.9127 p10=1.7557 p90=2.0712 mdd_med=-0.1517 det_cold=1.5262 cold_trades=418 cand_stockdays=3299
+CELL odd Hd=10 price=2.4 amt_pct=0.20 kinds=OAT_price+full3 merge_med=2.1728 p10=1.9945 p90=2.3530 mdd_med=-0.1588 det_cold=1.9500 cold_trades=509 cand_stockdays=4524
+CELL odd Hd=10 price=2.4 amt_pct=0.24 kinds=full3 merge_med=1.9609 p10=1.8000 p90=2.1235 mdd_med=-0.1589 det_cold=1.5716 cold_trades=575 cand_stockdays=5952
+CELL odd Hd=10 price=2.7 amt_pct=0.20 kinds=OAT_price merge_med=2.2690 p10=2.0828 p90=2.4571 mdd_med=-0.1487 det_cold=2.1173 cold_trades=519 cand_stockdays=4441
+CELL odd Hd=10 price=3.0 amt_pct=0.16 kinds=OAT_amt+full3 merge_med=1.8616 p10=1.7088 p90=2.0160 mdd_med=-0.1453 det_cold=1.4431 cold_trades=413 cand_stockdays=3187
+CELL odd Hd=10 price=3.0 amt_pct=0.18 kinds=OAT_amt merge_med=2.1334 p10=1.9583 p90=2.3103 mdd_med=-0.1468 det_cold=1.8821 cold_trades=459 cand_stockdays=3765
+CELL odd Hd=10 price=3.0 amt_pct=0.20 kinds=baseline+full3 merge_med=2.1381 p10=1.9627 p90=2.3154 mdd_med=-0.1464 det_cold=1.8854 cold_trades=512 cand_stockdays=4368
+CELL odd Hd=10 price=3.0 amt_pct=0.22 kinds=OAT_amt merge_med=1.9840 p10=1.8212 p90=2.1484 mdd_med=-0.1470 det_cold=1.6120 cold_trades=555 cand_stockdays=5065
+CELL odd Hd=10 price=3.0 amt_pct=0.24 kinds=OAT_amt+full3 merge_med=1.9604 p10=1.7995 p90=2.1229 mdd_med=-0.1439 det_cold=1.5727 cold_trades=578 cand_stockdays=5742
+CELL odd Hd=10 price=3.3 amt_pct=0.20 kinds=OAT_price merge_med=1.9297 p10=1.7714 p90=2.0897 mdd_med=-0.1456 det_cold=1.5400 cold_trades=506 cand_stockdays=4256
+CELL odd Hd=10 price=3.6 amt_pct=0.16 kinds=full3 merge_med=1.8250 p10=1.6753 p90=1.9764 mdd_med=-0.1484 det_cold=1.3866 cold_trades=409 cand_stockdays=3068
+CELL odd Hd=10 price=3.6 amt_pct=0.20 kinds=OAT_price+full3 merge_med=1.8702 p10=1.7167 p90=2.0252 mdd_med=-0.1466 det_cold=1.4464 cold_trades=501 cand_stockdays=4184
+CELL odd Hd=10 price=3.6 amt_pct=0.24 kinds=full3 merge_med=1.9493 p10=1.7894 p90=2.1109 mdd_med=-0.1407 det_cold=1.5626 cold_trades=567 cand_stockdays=5513
+CELL odd Hd=11 price=3.0 amt_pct=0.20 kinds=OAT_Hd merge_med=1.9403 p10=1.7810 p90=2.1012 mdd_med=-0.1661 det_cold=1.5469 cold_trades=487 cand_stockdays=4368
+CELL odd Hd=12 price=2.4 amt_pct=0.16 kinds=full3 merge_med=2.0485 p10=1.8804 p90=2.2183 mdd_med=-0.1474 det_cold=1.7401 cold_trades=382 cand_stockdays=3299
+CELL odd Hd=12 price=2.4 amt_pct=0.20 kinds=full3 merge_med=2.0833 p10=1.9122 p90=2.2560 mdd_med=-0.1667 det_cold=1.7779 cold_trades=458 cand_stockdays=4524
+CELL odd Hd=12 price=2.4 amt_pct=0.24 kinds=full3 merge_med=2.0481 p10=1.8800 p90=2.2179 mdd_med=-0.1691 det_cold=1.7068 cold_trades=508 cand_stockdays=5952
+CELL odd Hd=12 price=3.0 amt_pct=0.16 kinds=full3 merge_med=2.0625 p10=1.8932 p90=2.2335 mdd_med=-0.1638 det_cold=1.7632 cold_trades=377 cand_stockdays=3187
+CELL odd Hd=12 price=3.0 amt_pct=0.20 kinds=OAT_Hd+full3 merge_med=2.0190 p10=1.8533 p90=2.1864 mdd_med=-0.1661 det_cold=1.6704 cold_trades=464 cand_stockdays=4368
+CELL odd Hd=12 price=3.0 amt_pct=0.24 kinds=full3 merge_med=2.0143 p10=1.8490 p90=2.1812 mdd_med=-0.1661 det_cold=1.6613 cold_trades=512 cand_stockdays=5742
+CELL odd Hd=12 price=3.6 amt_pct=0.16 kinds=full3 merge_med=1.9549 p10=1.7945 p90=2.1170 mdd_med=-0.1676 det_cold=1.5847 cold_trades=376 cand_stockdays=3068
+CELL odd Hd=12 price=3.6 amt_pct=0.20 kinds=full3 merge_med=1.8103 p10=1.6617 p90=1.9604 mdd_med=-0.1735 det_cold=1.3538 cold_trades=454 cand_stockdays=4184
+CELL odd Hd=12 price=3.6 amt_pct=0.24 kinds=full3 merge_med=1.9515 p10=1.7914 p90=2.1133 mdd_med=-0.1535 det_cold=1.5647 cold_trades=507 cand_stockdays=5513
+NEIGH odd n=33 med_of_meds=1.9604 min=1.6819 p25=1.8943 p75=2.0833 max=2.5227 baseline=2.1381 baseline_pctile=0.8939 frac_above_eqw(1.3569)=1.0000 frac_above_1=1.0000 frac_within10pct_base=0.6667 frac_within20pct_base=0.9697 max/min=1.4999 worst={'Hd': 8, 'price': 3.6, 'amt_pct': 0.24} best={'Hd': 9, 'price': 3.0, 'amt_pct': 0.2}(只记录不挑格升级)
+OAT odd Hd levels=[8, 9, 10, 11, 12] merge_meds=2.1128,2.5227,2.1381,1.9403,2.0190 min=1.9403 med=2.1128 max=2.5227 det_colds=1.8364,2.6302,1.8854,1.5469,1.6704
+OAT odd price levels=[2.4, 2.7, 3.0, 3.3, 3.6] merge_meds=2.1728,2.2690,2.1381,1.9297,1.8702 min=1.8702 med=2.1381 max=2.2690 det_colds=1.9500,2.1173,1.8854,1.5400,1.4464
+OAT odd amt_pct levels=[0.16, 0.18, 0.2, 0.22, 0.24] merge_meds=1.8616,2.1334,2.1381,1.9840,1.9604 min=1.8616 med=1.9840 max=2.1381 det_colds=1.4431,1.8821,1.8854,1.6120,1.5727
+HEAT odd Hd_x_amt@price3.0 row=8 cols=[0.16, 0.2, 0.24] merge_meds=2.1197,2.1128,1.8210
+HEAT odd Hd_x_amt@price3.0 row=10 cols=[0.16, 0.2, 0.24] merge_meds=1.8616,2.1381,1.9604
+HEAT odd Hd_x_amt@price3.0 row=12 cols=[0.16, 0.2, 0.24] merge_meds=2.0625,2.0190,2.0143
+HEAT odd Hd_x_price@amt0.20 row=8 cols=[2.4, 3.0, 3.6] merge_meds=1.9575,2.1128,1.8943
+HEAT odd Hd_x_price@amt0.20 row=10 cols=[2.4, 3.0, 3.6] merge_meds=2.1728,2.1381,1.8702
+HEAT odd Hd_x_price@amt0.20 row=12 cols=[2.4, 3.0, 3.6] merge_meds=2.0833,2.0190,1.8103
+HEAT odd price_x_amt@Hd10 row=2.4 cols=[0.16, 0.2, 0.24] merge_meds=1.9127,2.1728,1.9609
+HEAT odd price_x_amt@Hd10 row=3.0 cols=[0.16, 0.2, 0.24] merge_meds=1.8616,2.1381,1.9604
+HEAT odd price_x_amt@Hd10 row=3.6 cols=[0.16, 0.2, 0.24] merge_meds=1.8250,1.8702,1.9493
+FUNNEL COLD even univ_main=1685 elig_stockdays=1913930 cand_stockdays=3954 gate_open_days=817/1430 tradable_stockdays=2822
+FUNNEL W4 even signals=123 signal_entry_days=103 band=[0.96,0.97] rp60<=0.5 price>=3(不动)
+BASELINE even cost=0.0025 merge_med=2.4325 p10=2.2757 p90=2.5682 mdd_seed_med=-0.1869 mdd_worst=-0.2083 seg21-23=1.6715 seg24-26=1.4583 yrs=2021:1.1822,2022:1.3540,2023:1.0649,2024:1.0316,2025:1.4249,2026:0.9863 det_cold=2.6086 w4_med=2.0402 eqw=1.3691 cold_trades=495 cold_entries=495 w4_trades_med=85 wk_n=303 wk_t_vs0_medcurve=2.941 wk_t_diff_vs_eqw=1.018
+BASELINE even cost=0.005 merge_med=2.0583 p10=1.9256 p90=2.1725 mdd_seed_med=-0.1987 mdd_worst=-0.2196 seg21-23=1.5509 seg24-26=1.3292 yrs=2021:1.1571,2022:1.3038,2023:1.0484,2024:1.0035,2025:1.3905,2026:0.9478 det_cold=2.2684 w4_med=1.6787 eqw=1.3691 cold_trades=495 cold_entries=495 w4_trades_med=85 wk_n=303 wk_t_vs0_medcurve=2.427 wk_t_diff_vs_eqw=0.677
+BASELINE even cost=0.01 merge_med=1.4745 p10=1.3793 p90=1.5557 mdd_seed_med=-0.2218 mdd_worst=-0.2491 seg21-23=1.3351 seg24-26=1.1050 yrs=2021:1.1084,2022:1.2089,2023:1.0163,2024:0.9496,2025:1.3244,2026:0.8765 det_cold=1.7179 w4_med=1.1350 eqw=1.3691 cold_trades=495 cold_entries=495 w4_trades_med=85 wk_n=303 wk_t_vs0_medcurve=1.384 wk_t_diff_vs_eqw=-0.005
+REPRO_ASSERT even merge_med05=2.0583 expect=2.0583 det05=2.2684 expect=2.2684 eqw=1.3691 OK -> run grid
+GRID_CELLS even dedup=33 oat_incl_base=13 full3=27 overlap=7
+CELL even Hd=8 price=2.4 amt_pct=0.16 kinds=full3 merge_med=1.5363 p10=1.4373 p90=1.6217 mdd_med=-0.2218 det_cold=1.2754 cold_trades=469 cand_stockdays=2987
+CELL even Hd=8 price=2.4 amt_pct=0.20 kinds=full3 merge_med=2.0232 p10=1.8928 p90=2.1355 mdd_med=-0.2100 det_cold=2.1900 cold_trades=582 cand_stockdays=4198
+CELL even Hd=8 price=2.4 amt_pct=0.24 kinds=full3 merge_med=2.0122 p10=1.8828 p90=2.1243 mdd_med=-0.1917 det_cold=2.1513 cold_trades=650 cand_stockdays=5383
+CELL even Hd=8 price=3.0 amt_pct=0.16 kinds=full3 merge_med=1.5713 p10=1.4701 p90=1.6586 mdd_med=-0.2150 det_cold=1.3364 cold_trades=459 cand_stockdays=2842
+CELL even Hd=8 price=3.0 amt_pct=0.20 kinds=OAT_Hd+full3 merge_med=1.8589 p10=1.7393 p90=1.9623 mdd_med=-0.1937 det_cold=1.8596 cold_trades=569 cand_stockdays=3954
+CELL even Hd=8 price=3.0 amt_pct=0.24 kinds=full3 merge_med=1.7970 p10=1.6813 p90=1.8969 mdd_med=-0.1911 det_cold=1.7255 cold_trades=647 cand_stockdays=5099
+CELL even Hd=8 price=3.6 amt_pct=0.16 kinds=full3 merge_med=1.4916 p10=1.3955 p90=1.5744 mdd_med=-0.2290 det_cold=1.2101 cold_trades=447 cand_stockdays=2645
+CELL even Hd=8 price=3.6 amt_pct=0.20 kinds=full3 merge_med=2.2659 p10=2.1200 p90=2.3919 mdd_med=-0.1894 det_cold=2.7589 cold_trades=552 cand_stockdays=3718
+CELL even Hd=8 price=3.6 amt_pct=0.24 kinds=full3 merge_med=2.0410 p10=1.9096 p90=2.1545 mdd_med=-0.1892 det_cold=2.2231 cold_trades=629 cand_stockdays=4814
+CELL even Hd=9 price=3.0 amt_pct=0.20 kinds=OAT_Hd merge_med=1.9049 p10=1.7823 p90=2.0108 mdd_med=-0.2127 det_cold=1.9549 cold_trades=531 cand_stockdays=3954
+CELL even Hd=10 price=2.4 amt_pct=0.16 kinds=full3 merge_med=1.4690 p10=1.3743 p90=1.5505 mdd_med=-0.2359 det_cold=1.1614 cold_trades=410 cand_stockdays=2987
+CELL even Hd=10 price=2.4 amt_pct=0.20 kinds=OAT_price+full3 merge_med=2.0075 p10=1.8783 p90=2.1192 mdd_med=-0.2112 det_cold=2.1503 cold_trades=504 cand_stockdays=4198
+CELL even Hd=10 price=2.4 amt_pct=0.24 kinds=full3 merge_med=1.7879 p10=1.6728 p90=1.8873 mdd_med=-0.2057 det_cold=1.7025 cold_trades=558 cand_stockdays=5383
+CELL even Hd=10 price=2.7 amt_pct=0.20 kinds=OAT_price merge_med=1.9625 p10=1.8362 p90=2.0716 mdd_med=-0.2040 det_cold=2.0620 cold_trades=497 cand_stockdays=4093
+CELL even Hd=10 price=3.0 amt_pct=0.16 kinds=OAT_amt+full3 merge_med=1.4501 p10=1.3567 p90=1.5306 mdd_med=-0.2352 det_cold=1.1349 cold_trades=402 cand_stockdays=2842
+CELL even Hd=10 price=3.0 amt_pct=0.18 kinds=OAT_amt merge_med=1.5299 p10=1.4313 p90=1.6148 mdd_med=-0.2016 det_cold=1.2624 cold_trades=453 cand_stockdays=3337
+CELL even Hd=10 price=3.0 amt_pct=0.20 kinds=baseline+full3 merge_med=2.0583 p10=1.9256 p90=2.1725 mdd_med=-0.1987 det_cold=2.2684 cold_trades=495 cand_stockdays=3954
+CELL even Hd=10 price=3.0 amt_pct=0.22 kinds=OAT_amt merge_med=1.8883 p10=1.7667 p90=1.9933 mdd_med=-0.2148 det_cold=1.9066 cold_trades=528 cand_stockdays=4567
+CELL even Hd=10 price=3.0 amt_pct=0.24 kinds=OAT_amt+full3 merge_med=1.8542 p10=1.7349 p90=1.9573 mdd_med=-0.2097 det_cold=1.8342 cold_trades=553 cand_stockdays=5099
+CELL even Hd=10 price=3.3 amt_pct=0.20 kinds=OAT_price merge_med=1.6906 p10=1.5816 p90=1.7844 mdd_med=-0.2058 det_cold=1.5350 cold_trades=485 cand_stockdays=3815
+CELL even Hd=10 price=3.6 amt_pct=0.16 kinds=full3 merge_med=1.4241 p10=1.3324 p90=1.5033 mdd_med=-0.2354 det_cold=1.0968 cold_trades=393 cand_stockdays=2645
+CELL even Hd=10 price=3.6 amt_pct=0.20 kinds=OAT_price+full3 merge_med=1.6269 p10=1.5221 p90=1.7173 mdd_med=-0.2053 det_cold=1.4218 cold_trades=482 cand_stockdays=3718
+CELL even Hd=10 price=3.6 amt_pct=0.24 kinds=full3 merge_med=1.8102 p10=1.6936 p90=1.9108 mdd_med=-0.1995 det_cold=1.7528 cold_trades=540 cand_stockdays=4814
+CELL even Hd=11 price=3.0 amt_pct=0.20 kinds=OAT_Hd merge_med=1.8810 p10=1.7598 p90=1.9855 mdd_med=-0.2040 det_cold=1.8969 cold_trades=473 cand_stockdays=3954
+CELL even Hd=12 price=2.4 amt_pct=0.16 kinds=full3 merge_med=1.5879 p10=1.4856 p90=1.6761 mdd_med=-0.2547 det_cold=1.3514 cold_trades=378 cand_stockdays=2987
+CELL even Hd=12 price=2.4 amt_pct=0.20 kinds=full3 merge_med=1.9285 p10=1.8043 p90=2.0356 mdd_med=-0.2148 det_cold=1.9778 cold_trades=463 cand_stockdays=4198
+CELL even Hd=12 price=2.4 amt_pct=0.24 kinds=full3 merge_med=2.0083 p10=1.8790 p90=2.1200 mdd_med=-0.2069 det_cold=2.1337 cold_trades=500 cand_stockdays=5383
+CELL even Hd=12 price=3.0 amt_pct=0.16 kinds=full3 merge_med=1.6201 p10=1.5157 p90=1.7100 mdd_med=-0.2504 det_cold=1.4066 cold_trades=369 cand_stockdays=2842
+CELL even Hd=12 price=3.0 amt_pct=0.20 kinds=OAT_Hd+full3 merge_med=1.8073 p10=1.6907 p90=1.9075 mdd_med=-0.2149 det_cold=1.7445 cold_trades=450 cand_stockdays=3954
+CELL even Hd=12 price=3.0 amt_pct=0.24 kinds=full3 merge_med=2.0499 p10=1.9179 p90=2.1638 mdd_med=-0.2094 det_cold=2.2277 cold_trades=492 cand_stockdays=5099
+CELL even Hd=12 price=3.6 amt_pct=0.16 kinds=full3 merge_med=1.6877 p10=1.5788 p90=1.7813 mdd_med=-0.2280 det_cold=1.5323 cold_trades=363 cand_stockdays=2645
+CELL even Hd=12 price=3.6 amt_pct=0.20 kinds=full3 merge_med=1.7735 p10=1.6591 p90=1.8719 mdd_med=-0.2099 det_cold=1.6777 cold_trades=441 cand_stockdays=3718
+CELL even Hd=12 price=3.6 amt_pct=0.24 kinds=full3 merge_med=1.9315 p10=1.8071 p90=2.0389 mdd_med=-0.2000 det_cold=1.9808 cold_trades=484 cand_stockdays=4814
+NEIGH even n=33 med_of_meds=1.8102 min=1.4241 p25=1.6201 p75=1.9625 max=2.2659 baseline=2.0583 baseline_pctile=0.9545 frac_above_eqw(1.3691)=1.0000 frac_above_1=1.0000 frac_within10pct_base=0.4545 frac_within20pct_base=0.6970 max/min=1.5911 worst={'Hd': 10, 'price': 3.6, 'amt_pct': 0.16} best={'Hd': 8, 'price': 3.6, 'amt_pct': 0.2}(只记录不挑格升级)
+OAT even Hd levels=[8, 9, 10, 11, 12] merge_meds=1.8589,1.9049,2.0583,1.8810,1.8073 min=1.8073 med=1.8810 max=2.0583 det_colds=1.8596,1.9549,2.2684,1.8969,1.7445
+OAT even price levels=[2.4, 2.7, 3.0, 3.3, 3.6] merge_meds=2.0075,1.9625,2.0583,1.6906,1.6269 min=1.6269 med=1.9625 max=2.0583 det_colds=2.1503,2.0620,2.2684,1.5350,1.4218
+OAT even amt_pct levels=[0.16, 0.18, 0.2, 0.22, 0.24] merge_meds=1.4501,1.5299,2.0583,1.8883,1.8542 min=1.4501 med=1.8542 max=2.0583 det_colds=1.1349,1.2624,2.2684,1.9066,1.8342
+HEAT even Hd_x_amt@price3.0 row=8 cols=[0.16, 0.2, 0.24] merge_meds=1.5713,1.8589,1.7970
+HEAT even Hd_x_amt@price3.0 row=10 cols=[0.16, 0.2, 0.24] merge_meds=1.4501,2.0583,1.8542
+HEAT even Hd_x_amt@price3.0 row=12 cols=[0.16, 0.2, 0.24] merge_meds=1.6201,1.8073,2.0499
+HEAT even Hd_x_price@amt0.20 row=8 cols=[2.4, 3.0, 3.6] merge_meds=2.0232,1.8589,2.2659
+HEAT even Hd_x_price@amt0.20 row=10 cols=[2.4, 3.0, 3.6] merge_meds=2.0075,2.0583,1.6269
+HEAT even Hd_x_price@amt0.20 row=12 cols=[2.4, 3.0, 3.6] merge_meds=1.9285,1.8073,1.7735
+HEAT even price_x_amt@Hd10 row=2.4 cols=[0.16, 0.2, 0.24] merge_meds=1.4690,2.0075,1.7879
+HEAT even price_x_amt@Hd10 row=3.0 cols=[0.16, 0.2, 0.24] merge_meds=1.4501,2.0583,1.8542
+HEAT even price_x_amt@Hd10 row=3.6 cols=[0.16, 0.2, 0.24] merge_meds=1.4241,1.6269,1.8102
+NOTE diagnostic only; no threshold rescue/no best-cell upgrade/no rule change; even if a cell passed five lines it would not be reported as pass (selection bias, five lines not judged here); formal_pass=0; execution/real slippage/rolling OOS/random control 未核实
+DONE
