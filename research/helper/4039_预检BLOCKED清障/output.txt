@@ -1,0 +1,57 @@
+4039 预检BLOCKED项清障 (paper only, 不下单, 不启用信号)
+SRC 4034=~/workspace/4034_task/report.md+output.txt 4023缺口9 4028滑点表(成本与滑点两回事)
+
+== P11 成本公式复算 ==
+FORMULA_4016 net=(1+r)*(1-0.005)-1  # 0.5%按卖出回收额乘性扣
+FORMULA_3079 net=r-0.005            # 0.5%按槽初始本金加性扣(3079 P1:往返成本0.5%卖出时扣)
+DIFF_3079_MINUS_4016 = 0.005*r  (代数恒等, 与r符号同号)
+COST_GRID gross_r=-0.50 net_4016=-0.502500 net_3079=-0.505000 diff_3079-4016=-0.002500 nav_diff_per_trade_1of8slot=-0.00031250
+COST_GRID gross_r=-0.10 net_4016=-0.104500 net_3079=-0.105000 diff_3079-4016=-0.000500 nav_diff_per_trade_1of8slot=-0.00006250
+COST_GRID gross_r=+0.00 net_4016=-0.005000 net_3079=-0.005000 diff_3079-4016=+0.000000 nav_diff_per_trade_1of8slot=+0.00000000
+COST_GRID gross_r=+0.10 net_4016=+0.094500 net_3079=+0.095000 diff_3079-4016=+0.000500 nav_diff_per_trade_1of8slot=+0.00006250
+COST_GRID gross_r=+0.50 net_4016=+0.492500 net_3079=+0.495000 diff_3079-4016=+0.002500 nav_diff_per_trade_1of8slot=+0.00031250
+COST_GRID gross_r=+1.00 net_4016=+0.990000 net_3079=+0.995000 diff_3079-4016=+0.005000 nav_diff_per_trade_1of8slot=+0.00062500
+CHECK_4023_EXAMPLE gross_r=+0.10 net_4016=0.094500 net_3079=0.095000 diff=0.000500 (4023登记0.094500/0.095000/0.000500)
+IMPACT_ESTIMATE 估算(非实测): NAV相对差近似=sum_i(0.005*r_i/8), 忽略复利二阶与槽再平衡细节
+IMPACT_SCENARIO trades=80 avg_gross_r=+0.00 nav_rel_diff_3079_vs_4016~+0.000000 (+0.0000%) 估算
+IMPACT_SCENARIO trades=80 avg_gross_r=+0.02 nav_rel_diff_3079_vs_4016~+0.001000 (+0.1000%) 估算
+IMPACT_SCENARIO trades=80 avg_gross_r=+0.05 nav_rel_diff_3079_vs_4016~+0.002500 (+0.2500%) 估算
+IMPACT_SCENARIO trades=80 avg_gross_r=+0.10 nav_rel_diff_3079_vs_4016~+0.005000 (+0.5000%) 估算
+IMPACT_SCENARIO trades=80 avg_gross_r=-0.02 nav_rel_diff_3079_vs_4016~-0.001000 (-0.1000%) 估算
+IMPACT_NOTE 单笔r=+10%时净值差仅0.00006250(0.625bp,1/8槽); 80笔avg_r=+5%估算累计约+0.25%净值, 远小于E2通过线1.10与净值1.0的10%间隔, 但足以在临界值附近翻转E2/E3笔均符号判定(r均值近0时差也近0, 故翻转风险自限)
+
+== P12 哈希基线 (2026-12-15 建立, 明日比对) ==
+BASELINE_FORMAT 每行: <sha256>  <绝对路径>  (sha256sum -c 兼容); 元数据行以#开头: # date|bytes|role|path
+BASELINE_BEGIN date=2026-12-15
+# 2026-12-15|88059587|面板主输入(预期每日16:30爬取后合法变化)|/home/hatch/workspace/data-3y/ashare_mainboard_daily_20231212_20261211.csv.gz
+c7dcdf6a61ce33ea998f2435191e2e9b93f2402f739273ee6be4e2ae5c65d8e2  /home/hatch/workspace/data-3y/ashare_mainboard_daily_20231212_20261211.csv.gz
+# 2026-12-15|6124|面板manifest(随面板合法变化)|/home/hatch/workspace/data-3y/manifest.md
+d8da5f4142ae894a9ee7d9aaa12f6d3a836eb3f4d6bf48aa0f4c693467a4bb2c  /home/hatch/workspace/data-3y/manifest.md
+# 2026-12-15|824|面板summary|/home/hatch/workspace/data-3y/summary.json
+28c1d748c127dc659962411993c3f161b0aca6bc6c1bdd98675c0f7cc92dd99c  /home/hatch/workspace/data-3y/summary.json
+# 2026-12-15|197839|2026-12-14增量gap|/home/hatch/workspace/data-3y/gap_20261214.csv
+57f4e6794b53a69486d1c798b21363cbe9a267dcd6345f9e608f39b818113fe5  /home/hatch/workspace/data-3y/gap_20261214.csv
+# 2026-12-15|2777|纸面首行/账本14列模板引用(应不变)|/home/hatch/workspace/4021_task/output.txt
+eed2e75d6cac83bef6ebaa3fee11224698fb0fde08bf5f33d5474eed3b0d3d6f  /home/hatch/workspace/4021_task/output.txt
+# 2026-12-15|3899|判据台账18条(应不变)|/home/hatch/workspace/4023_task/output.txt
+f854c7fc62ffd766e9b617e4f58259227de4ba04a806562b65525fe660db7895  /home/hatch/workspace/4023_task/output.txt
+# 2026-12-15|3942|isST补数验收(应不变)|/home/hatch/workspace/4027_task/output.txt
+5c4b1a282a25bd836534760ca45e2f93a9afbd9772260873f88f2ac33cdf4ca5  /home/hatch/workspace/4027_task/output.txt
+# 2026-12-15|2888|滑点记录表13字段(应不变)|/home/hatch/workspace/4028_task/output.txt
+79d1e56f78efe71f068cf7fc823c6bf63c766118f2be41b7162a2c1500733ef8  /home/hatch/workspace/4028_task/output.txt
+# 2026-12-15|4021|预检13项干跑(应不变)|/home/hatch/workspace/4034_task/output.txt
+7b985aa50a54e52e7d05037324cbc52042f05c95093c234102927e38b3787c22  /home/hatch/workspace/4034_task/output.txt
+# 2026-12-15|11209|预检清单报告(应不变)|/home/hatch/workspace/4034_task/report.md
+de0e85116c7dc3f0cbc0032011f5dbd318a62a3c0eeaa27c5a656785b3739999  /home/hatch/workspace/4034_task/report.md
+BASELINE_END files_hashed=10/10
+COMPARE_METHOD 明日: 提取BASELINE_BEGIN..END间非#行存为baseline_20261215.sha256后跑 sha256sum -c; 面板/manifest变化须同时核最新数据日与rows推进(16:30爬取)才算可解释, 最新日未推进而哈希变=F3冲突停记账; 其余文件任一FAILED且无书面原因=F3停记账; 全OK=P12 PASS
+
+== P07 影子判定口径(写死) ==
+SHADOW_DEF shadow_proxy=同三因子同漏斗但跳过isST剔除的代理复算; 字段名固定 shadow_proxy_elig/shadow_proxy_candidates/shadow_burst_gt20, 禁用formal前缀
+SHADOW_LEDGER 影子候选只写日报备注/影子清单列, 候选数列写'正式0(影子代理N,未核实)', 爆发门列写'爆发日门正式判定未核实; isST缺失fail-closed不进槽'
+SHADOW_PROHIBIT 不进槽/不计净值/不计paper腿/不计已平仓/不计E5爆发日计数/不作正式爆发判定(shadow<=20不证明formal<=20: 分位在elig内算, isST剔除改变分位阈值, 候选集非子集关系)
+SHADOW_NOBACKFILL isST补齐验收后自次一信号日起恢复正式判定; 已BLOCKED日影子行原样保留, 不回填不改判不补进槽(3079 P2)
+SHADOW_TODAY 2026-12-14信号日 shadow_proxy_elig=2836 shadow_proxy_candidates=2 [sh603380,sz001234] shadow_burst_gt20=0 formal判定=BLOCKED未核实 (4034 P07)
+
+SUMMARY P11_diff_source=0.005*r乘性vs加性 P11_recommend=3079加性式(待冻结方确认) P12_baseline_files=10 P07_shadow=只记影子账不进正式不回填 order_placed=0 signal_enabled=0 formal_pass=0
+formal_pass=0
