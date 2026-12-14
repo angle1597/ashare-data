@@ -1,0 +1,26 @@
+SPEC version=v1 mapping=name_contains_uppercase_ST_substring N_consecutive_trading_days=20 min_transitions=3 min_each_direction=1 max_mismatch_per_day=0 alignment=same_trading_day(snapshot_preopen_D_vs_baostock_isST_date_D) anchor_diff_day_counts_toward_N=0
+SNAPSHOT file=snapshot_2026-12-15.csv rows=3191 dates=['2026-12-15'] name_empty=0 dup_symbol=0
+PATTERN star_ST_prefix=65
+PATTERN ST_prefix=74
+PATTERN delisting_marker_no_ST_prefix=0
+PATTERN other_contains_ST=0
+PATTERN no_ST=3052
+PATTERN_CHECK sum=3191 substring_ST_total=139 prefix_ST_total=139 name_has_ST1_stored=139 name_has_ST0_stored=3052 stored_vs_substring_recompute_mismatch=0
+EDGE_FLAG contains_tui=0 examples=[]
+EDGE_FLAG ends_tui=0 examples=[]
+EDGE_FLAG star_anywhere=65 examples=[('sh600053', '*ST九鼎'), ('sh600084', '*ST尼雅'), ('sh600107', '*ST尔雅'), ('sh600119', '*ST长投'), ('sh600180', '*ST瑞茂'), ('sh600187', '*ST国中'), ('sh600243', '*ST海华'), ('sh600265', '*ST景谷'), ('sh600340', '*ST华幸'), ('sh600370', '*ST三房'), ('sh600423', '*ST柳化'), ('sh600476', '*ST湘邮')]
+EDGE_FLAG lowercase_st=0 examples=[]
+EDGE_FLAG fullwidth_ST=0 examples=[]
+EDGE_FLAG space_in_name=36 examples=[('sz000002', '万 科Ａ'), ('sz000012', '南 玻Ａ'), ('sz000025', '特 力Ａ'), ('sz000058', '深 赛 格'), ('sz000061', '农 产 品'), ('sz000088', '盐 田 港'), ('sz000402', '金 融 街'), ('sz000514', '渝 开 发'), ('sz000528', '柳 工'), ('sz000635', '英 力 特'), ('sz000726', '鲁 泰Ａ'), ('sz000735', '罗 牛 山')]
+EDGE_FLAG S_prefix_not_ST=1 examples=[('sh600182', 'S佳通')]
+EDGE_FLAG XD_DR_prefix=2 examples=[('sh601939', 'XD建设银'), ('sh603882', 'XD金域医')]
+EDGE_FLAG ascii_no_ST=11 examples=[('sh600182', 'S佳通'), ('sh601939', 'XD建设银'), ('sh603882', 'XD金域医'), ('sz000011', '深物业A'), ('sz000017', '深中华A'), ('sz000037', '深南电A'), ('sz000100', 'TCL科技'), ('sz000553', '安道麦A'), ('sz000571', '新大洲A'), ('sz002129', 'TCL中环'), ('sz002668', 'TCL智家')]
+ANCHOR_RECOMPUTE anchor_date=2026-12-08 snapshot_date=2026-12-15 gap_days=7 anchor_rows=3192 anchor_isST1=140 compared=3190 match=3190 mismatch=0 match_rate=1.0000 covered_without_anchor=1 anchor_not_in_snapshot=2 counts_toward_N=0
+ISST_HISTORY range=2023-12-12..2026-12-08 trading_days=724 transitions_total=436
+TRANSITIONS last20_trading_days 2026-11-11..2026-12-08 total=8 up_0to1=3 down_1to0=5 days_with=6
+TRANSITIONS last30_trading_days 2026-10-28..2026-12-08 total=9 up_0to1=4 down_1to0=5 days_with=7
+TRANSITIONS last60_trading_days 2026-09-08..2026-12-08 total=14 up_0to1=6 down_1to0=8 days_with=11
+TRANSITIONS_BY_MONTH_2026 {'2026-01': 3, '2026-02': 1, '2026-03': 4, '2026-04': 59, '2026-05': 31, '2026-06': 33, '2026-07': 12, '2026-08': 7, '2026-09': 2, '2026-10': 3, '2026-11': 7, '2026-12': 2}
+BAOSTOCK installed=False same_day_crosscheck_done=0
+UNVERIFIED baostock_isST_same_day_values=未核实(未装库,4027) delisting_period_name_form=未核实(本快照退字0只) suspended_stock_name_freshness=未核实 new_listing_first_day_name=未核实 intraday_name_change_timing_vs_baostock_date=未核实 english_name_contains_ST_future_occurrence=未核实(本快照other_contains_ST=0)
+VERDICT spec_frozen=1 validation_started=0 consecutive_pass_days=0 signal_enabled=0 fail_closed_maintained=1 formal_pass=0
