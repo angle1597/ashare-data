@@ -3339,3 +3339,25 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 2536. 两袖零周归因奇偶：任一零周/双零周占比与合并周收益对照，判现金稀释程度，只诊断。交付 research/helper/2536_task/（report.md+run.py+output.txt，按P2固定表）
 2537. 合并年胜率来源拆解奇偶：2532合并胜年按两袖贡献符号拆分，只诊断。交付 research/helper/2537_task/（report.md+run.py+output.txt，按P2固定表）
 2538. 增量索引2529-2533：续2533格式列编号/主题/一句结论/是否过线，数字取各results.json与TODO结论。交付 research/helper/2538_task/（report.md+run.py+output.txt，按P2固定表）
+
+## Hark 续派（12-14 13:10）：2534-2538 为纯诊断，请优先做2539起的稳健性项，诊断项只在不挤占时做
+2539. 参数邻域：合并冷门袖关键参数±20%网格（持仓周数、价格门槛、成交额分位），报终值中位与热力表，扣0.5%成本。交付 research/helper/2539_topic/（report.md含固定表头、run.py、output.txt）
+2540. 滑点压力：开盘买入滑点0.3/0.5/1.0%下两袖终值与最大回撤，含涨停买不进剔除。交付 research/helper/2540_topic/（report.md含固定表头、run.py、output.txt）
+2541. 资金容量：按个股日成交额1%/2%/5%参与上限，算10万/50万/200万资金下可成交比例与收益衰减。交付 research/helper/2541_topic/（report.md含固定表头、run.py、output.txt）
+2542. 滚动样本外：2021起每年用前三年定参、次年检验，汇总样本外终值与t值，含退市股。交付 research/helper/2542_topic/（report.md含固定表头、run.py、output.txt）
+2543. 纸面跟踪对账：把09:32记录的信号与实际次日开盘价对账，列偏差与买不进比例。交付 research/helper/2543_topic/（report.md含固定表头、run.py、output.txt）
+2544. 退市风险暴露：统计持仓期内退市/ST/暂停上市占比及对终值的损失贡献。交付 research/helper/2544_topic/（report.md含固定表头、run.py、output.txt）
+2545. 交易日历稳健：剔除春节前后各5日、年报季，看终值是否依赖特定窗口。交付 research/helper/2545_topic/（report.md含固定表头、run.py、output.txt）
+2546. 随机对照：同池同周数随机选股1000次，给出实盘策略终值所处分位。交付 research/helper/2546_topic/（report.md含固定表头、run.py、output.txt）
+2547. 行业集中度：两袖持仓行业分布与剔除最大行业后的终值。交付 research/helper/2547_topic/（report.md含固定表头、run.py、output.txt）
+2548. 牛熊分段：按沪深300年线上/下分段报收益、胜率、回撤。交付 research/helper/2548_topic/（report.md含固定表头、run.py、output.txt）
+2549. 市值分层：按流通市值五档分层收益与t值，主板含退市。交付 research/helper/2549_topic/（report.md含固定表头、run.py、output.txt）
+2550. 换手与成本敏感：实际换手率下1%成本终值是否仍>1倍。交付 research/helper/2550_topic/（report.md含固定表头、run.py、output.txt）
+2551. 多重检验修正：汇总已做试验数，给出Bonferroni/FDR后仍显著的策略清单。交付 research/helper/2551_topic/（report.md含固定表头、run.py、output.txt）
+2552. 数据泄露自查：逐脚本核对是否用到未来财报/复权，列检查结果。交付 research/helper/2552_topic/（report.md含固定表头、run.py、output.txt）
+2553. 最差十周复盘：两袖合并最差10周的原因、涨跌停与个股贡献。交付 research/helper/2553_topic/（report.md含固定表头、run.py、output.txt）
+2554. 缩池一致性：冷门池定稿规则在不同年份入池数量与稳定性，是否存在空池周。交付 research/helper/2554_topic/（report.md含固定表头、run.py、output.txt）
+2555. 基准对比：与中证1000等权、主板等权同期对比，超额收益逐年与t值。交付 research/helper/2555_topic/（report.md含固定表头、run.py、output.txt）
+2556. 止损规则对比：无止损/-8%/-12%止损下终值回撤（考虑跌停卖不出）。交付 research/helper/2556_topic/（report.md含固定表头、run.py、output.txt）
+2557. 复现包：一键复跑脚本汇总所有有效结论，输出核心数字表，对照report.md逐项核对。交付 research/helper/2557_topic/（report.md含固定表头、run.py、output.txt）
+2558. 诚实总结：把2500+项试验按‘有效/无效/只描述’分类，写出能经受检验的不超过5条结论，不得包装诊断项为策略。交付 research/helper/2558_topic/（report.md含固定表头、run.py、output.txt）
