@@ -3487,3 +3487,25 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 2646. 冷门源2024队列熄火量级拆解：2641量级集中源2024（权重奇0.7485/偶0.5829），拆该队列正槽构成与再下一年贡献集中度奇偶，判量级单槽还是普遍，只诊断不立规则。交付 research/helper/2646_topic/（report.md含固定表头、run.py、output.txt）
 2647. 申万全面板累计覆盖含2639更新：合并2642收官版与2639重试重算尝试/成功/活跃覆盖与缺口构成，判90%门与重试清单变化。交付 research/helper/2647_topic/（report.md含固定表头、run.py、output.txt）
 2648. 增量索引2639-2643：列编号/主题/一句结论/是否过线，数字取各results.json与TODO结论。交付 research/helper/2648_topic/（report.md含固定表头、run.py、output.txt）
+2649. R1池内分流样本外冻结前向检验：把已定稿的R1规则完全冻结（不再调参），只用2025-07之后数据做纯前向回测，扣0.25/0.5/1%三档成本，按周等权t值，对照组=主板等权，判规则是否仍成立。交付 research/helper/2649_topic/（report.md含固定表头、run.py、output.txt）
+2650. 冷门池纸面跟踪账本月度对账：把09:32记录的纸面信号逐笔对账：实际次日可成交性（涨停封死/停牌/T+1）、扣0.5%后累计收益，与同期主板等权对照，列命中与失败清单。交付 research/helper/2650_topic/（report.md含固定表头、run.py、output.txt）
+2651. 涨停封死买不进的比例逐年统计：主板含退市全样本，统计信号日次日开盘涨停封死比例，逐年与按市值分档，量化对所有回测的乐观偏差。交付 research/helper/2651_topic/（report.md含固定表头、run.py、output.txt）
+2652. 滑点敏感性扫描：对当前最佳两条规则，单边滑点0/0.1/0.2/0.3/0.5%加印花税佣金，给终值曲线与盈亏平衡滑点。交付 research/helper/2652_topic/（report.md含固定表头、run.py、output.txt）
+2653. 资金容量估算：按各候选票信号日成交额的1%/2%/5%为上限，估算规则可容纳的资金规模（10万/100万/1000万）下的终值衰减。交付 research/helper/2653_topic/（report.md含固定表头、run.py、output.txt）
+2654. 参数邻域稳定性热力表：对R1关键阈值各±20%/±40%网格，列终值中位热力表，判是否尖峰过拟合。交付 research/helper/2654_topic/（report.md含固定表头、run.py、output.txt）
+2655. 退市与ST前置信号复核：含退市全样本，复核规则选出票中后来被ST/退市的比例，与对照组比较，量化生存偏差。交付 research/helper/2655_topic/（report.md含固定表头、run.py、output.txt）
+2656. 月度季节性与年末效应：主板等权与R1规则按月份拆分平均周收益及t值，判12月/1月/春节前后是否显著。交付 research/helper/2656_topic/（report.md含固定表头、run.py、output.txt）
+2657. 大盘择时过滤的真实增益：用指数20/60日均线作开关，对R1规则做有/无开关对照，扣成本，两段都赚才算有效。交付 research/helper/2657_topic/（report.md含固定表头、run.py、output.txt）
+2658. 换手频率与成本拖累拆解：按持有周数1/2/4/8周对比扣0.25/0.5/1%后的终值，找成本拖累最小的持有期。交付 research/helper/2658_topic/（report.md含固定表头、run.py、output.txt）
+2659. 市值分档表现（小/中/大）：主板按流通市值三分位，规则与等权各自终值、回撤、t值，判收益是否只来自最小市值。交付 research/helper/2659_topic/（report.md含固定表头、run.py、output.txt）
+2660. 行业集中度风险：用已有申万覆盖，统计每期入选票行业分布，最大行业占比，剔除单一最大行业后终值变化。交付 research/helper/2660_topic/（report.md含固定表头、run.py、output.txt）
+2661. 最大回撤与连续亏损周分布：R1与对照：最大回撤、最长回撤恢复周数、连续亏损周的分布，给10万本金的真实体验模拟。交付 research/helper/2661_topic/（report.md含固定表头、run.py、output.txt）
+2662. 自助重采样置信区间：对按周收益做block bootstrap（块长4周）1000次，给终值和年化的5/50/95分位，判下限是否仍>1倍。交付 research/helper/2662_topic/（report.md含固定表头、run.py、output.txt）
+2663. 信号随机打乱对照：同样持仓数与持有期，随机选票1000次，给规则终值在随机分布中的分位（排列检验p值）。交付 research/helper/2663_topic/（report.md含固定表头、run.py、output.txt）
+2664. 考题K1/K2复算归档：用统一数据重跑K1（10日+50%随机命中率≈0.22%）与K2（主板等权2021-01~2026-11终值≈1.41–1.44倍），写入固定表头并核对偏差。交付 research/helper/2664_topic/（report.md含固定表头、run.py、output.txt）
+2665. 冷门池最新名单合规自检：按用户规则逐条自检最新冷门池：主板、非ST、≥3元、最近财报不亏、次日非涨停封死、T+1，列每只票逐条通过/不通过。交付 research/helper/2665_topic/（report.md含固定表头、run.py、output.txt）
+2666. 公告窄口R2最近半年前向复核：R2规则只看2026-01之后事件，样本数、扣0.5%后收益、t值、对照组，样本不足就明说不下结论。交付 research/helper/2666_topic/（report.md含固定表头、run.py、output.txt）
+2667. W4上游枯竭的替代源盘点：列出W4可用的替代候选来源及其覆盖，评估各来源按相同标准回测前的数据可得性，不跑大回测。交付 research/helper/2667_topic/（report.md含固定表头、run.py、output.txt）
+2668. 数据新鲜度与断更清单：列出仓库各数据源最新日期与断更天数（HF源止于2026-08-07等），给补数优先级。交付 research/helper/2668_topic/（report.md含固定表头、run.py、output.txt）
+2669. 阶段性总结：已证伪与未证伪方向：汇总至今全部结论，分成已证伪/待验证/可纸面跟踪三栏，每条附编号与关键数字，并指出哪些诊断项重复、应当停止。交付 research/helper/2669_topic/（report.md含固定表头、run.py、output.txt）
+2670. 增量索引2644-2648：列编号/主题/一句结论/是否过线，数字取各results.json。交付 research/helper/2670_topic/（report.md含固定表头、run.py、output.txt）
