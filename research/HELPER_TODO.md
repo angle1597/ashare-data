@@ -3306,8 +3306,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 2513. 增量索引2504-2508：续2508格式列编号/主题/一句结论/是否过线，数字取各results.json与TODO结论。交付 research/helper/2513_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 12:44 增量索引2504-2508共5行、13项核对全过，正式过线0（2513_task）。
 
 ### CS节（自续写 2026-12-14 12:44，2509-2513全交；正式过线0，只派证伪实证，不扫阈值、不换分半、不改判停；2511 results.json 403停推待后续轮次补推）
-2514. 门开低amt最好10周持仓归因奇偶：与2510镜像，最好周贡献集中度与同期等权差，只归因。交付 research/helper/2514_task/（report.md+run.py+output.txt，按P2固定表）
-2515. 确定性冷门袖水下持续期奇偶：2506口径det单袖水下/恢复时长与open_low及等权对照，只描述。交付 research/helper/2515_task/（report.md+run.py+output.txt，按P2固定表）
-2516. 门开低amt月收益分布奇偶：月分位/最差6月/月胜率与等权对照，只描述。交付 research/helper/2516_task/（report.md+run.py+output.txt，按P2固定表）
-2517. W4袖与冷门袖周相关奇偶：合并两袖周收益相关/同跌周占比，判合并分散是否来自低相关，只诊断。交付 research/helper/2517_task/（report.md+run.py+output.txt，按P2固定表）
-2518. 增量索引2509-2513：续2513格式列编号/主题/一句结论/是否过线，数字取各results.json与TODO结论。交付 research/helper/2518_task/（report.md+run.py+output.txt，按P2固定表）
+2514. 门开低amt最好10周持仓归因奇偶：与2510镜像，最好周贡献集中度与同期等权差，只归因。交付 research/helper/2514_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 12:47 最好10周最大单股正贡献占比中位奇0.4257/偶0.3150高于最差周，单股点火而非普涨，只归因正式过线0（2514_task）。
+2515. 确定性冷门袖水下持续期奇偶：2506口径det单袖水下/恢复时长与open_low及等权对照，只描述。交付 research/helper/2515_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 12:47 det水下占比奇91.26%/偶90.22%、最长411/507日，换选票方式没换来更短水下，只描述正式过线0（2515_task）。
+2516. 门开低amt月收益分布奇偶：月分位/最差6月/月胜率与等权对照，只描述。交付 research/helper/2516_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 12:47 月胜率两半0.4789<等权0.5634、月p50=0，低胜率右偏靠右尾与躲崩跌月，只描述正式过线0（2516_task）。
+2517. W4袖与冷门袖周相关奇偶：合并两袖周收益相关/同跌周占比，判合并分散是否来自低相关，只诊断。交付 research/helper/2517_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 12:47 两袖周相关奇0.0199/偶-0.0511近零、同跌周低于独立基准，分散与低相关一致但含现金稀释，只诊断正式过线0（2517_task）。
+2518. 增量索引2509-2513：续2513格式列编号/主题/一句结论/是否过线，数字取各results.json与TODO结论。交付 research/helper/2518_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 12:47 增量索引2509-2513共5行、13项核对全过，正式过线0（2518_task）。
+
+### CT节（自续写 2026-12-14 12:47，2514-2518全交；正式过线0，只派证伪实证，不扫阈值、不换分半、不改判停）
+2519. W4袖月收益分布奇偶：2516口径W4单袖月分位/最差6月/月胜率与等权对照，只描述。交付 research/helper/2519_task/（report.md+run.py+output.txt，按P2固定表）
+2520. 确定性合并月收益与水下奇偶：合并袖月分布+水下持续期与单袖对照，只描述。交付 research/helper/2520_task/（report.md+run.py+output.txt，按P2固定表）
+2521. 门开低amt季度收益分布奇偶：季分位/最差4季/季胜率与等权对照，只描述。交付 research/helper/2521_task/（report.md+run.py+output.txt，按P2固定表）
+2522. 两袖同涨周归因奇偶：2517同涨周占比/幅度与独立基准对照，只诊断。交付 research/helper/2522_task/（report.md+run.py+output.txt，按P2固定表）
+2523. 增量索引2514-2518：续2518格式列编号/主题/一句结论/是否过线，数字取各results.json与TODO结论。交付 research/helper/2523_task/（report.md+run.py+output.txt，按P2固定表）
