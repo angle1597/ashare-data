@@ -1,0 +1,46 @@
+INPUT /home/hatch/workspace/18w-work/data/cache_full5_v2.npz sha256=d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605 bytes=83061558
+INPUT /home/hatch/workspace/18w-work/bs_aligned_v2.npz sha256=9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf bytes=28960007
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446 main_odd=1761 main_even=1685 nav=2021-01-04..2026-11-30 entry_en=[2021-01-05,2026-11-30)
+PREREG2674 cell=B首板无rp60 signal=LU[t]&~LU[t-1]&main&valid[t]&~isST[t]&Cf[t]>=3 (no rp60) entry=en=t+1 open O[en]/Cf[t] in [0.96,0.97] buy_at_open T+1 exit=en+1 close defer_if_limitdown_or_no_close div_factor=0.8 lot=10000/100sh single_sequential seeds=0..29
+PREREG2674 cost_main=0.5% roundtrip_once_at_exit sensitivity=0.25%/1%_report_only
+PREREG2674 five_lines@0.5%: med>1.44 seg2021-23>1&seg2024-26>1 p10>1 rand_inc>0.2 boot_p10>1 (rand=same_signal_days main&valid&nonST&Cf>=3 same_half seeds1000..1029; boot=median_seed_trade_factors 500x rng20261211)
+PREREG2674 split=code_last_digit_odd/even each_half_five_lines both_5of5_required_else_observe_only no_resplit no_threshold_scan
+NOTE 2674只预注册+漏斗计数: 不算收益/终值/t值, 不调参, 不报过线; formal_pass=0; 成本/终值/回撤/两段/逐年收益/对照t/滚动样本外未核实(未算)
+FUNNEL2674 full2021-2026 odd entry_days=1429 S1_lu=40707 S2_valid_nonst=40589 S3_first=31035 S4_preband_B=29466 S5_signal_B=755 event_days_B=552 max_sig_per_day_B=7 band_hit_B=0.0256 refW4_preband=6660 refW4_signal=124 refW4_event_days=106 expand_preband_B_over_W4=4.4243 expand_signal_B_over_W4=6.0887
+CHECK monotone_full2021-2026_odd=OK
+FUNNEL2674 year2021 odd entry_days=242 S1_lu=7279 S2_valid_nonst=7279 S3_first=5613 S4_preband_B=5331 S5_signal_B=118 event_days_B=91 max_sig_per_day_B=5 band_hit_B=0.0221 refW4_preband=973 refW4_signal=14 refW4_event_days=14 expand_preband_B_over_W4=5.4789 expand_signal_B_over_W4=8.4286
+CHECK monotone_year2021_odd=OK
+FUNNEL2674 year2022 odd entry_days=242 S1_lu=7587 S2_valid_nonst=7587 S3_first=5691 S4_preband_B=5499 S5_signal_B=154 event_days_B=112 max_sig_per_day_B=5 band_hit_B=0.0280 refW4_preband=1463 refW4_signal=32 refW4_event_days=27 expand_preband_B_over_W4=3.7587 expand_signal_B_over_W4=4.8125
+CHECK monotone_year2022_odd=OK
+FUNNEL2674 year2023 odd entry_days=242 S1_lu=3926 S2_valid_nonst=3926 S3_first=3096 S4_preband_B=2967 S5_signal_B=88 event_days_B=74 max_sig_per_day_B=4 band_hit_B=0.0297 refW4_preband=478 refW4_signal=7 refW4_event_days=6 expand_preband_B_over_W4=6.2071 expand_signal_B_over_W4=12.5714
+CHECK monotone_year2023_odd=OK
+FUNNEL2674 year2024 odd entry_days=242 S1_lu=8166 S2_valid_nonst=8166 S3_first=5935 S4_preband_B=5309 S5_signal_B=108 event_days_B=80 max_sig_per_day_B=5 band_hit_B=0.0203 refW4_preband=1418 refW4_signal=18 refW4_event_days=15 expand_preband_B_over_W4=3.7440 expand_signal_B_over_W4=6.0000
+CHECK monotone_year2024_odd=OK
+FUNNEL2674 year2025 odd entry_days=243 S1_lu=6870 S2_valid_nonst=6870 S3_first=5235 S4_preband_B=5045 S5_signal_B=144 event_days_B=99 max_sig_per_day_B=7 band_hit_B=0.0285 refW4_preband=720 refW4_signal=13 refW4_event_days=13 expand_preband_B_over_W4=7.0069 expand_signal_B_over_W4=11.0769
+CHECK monotone_year2025_odd=OK
+FUNNEL2674 year2026 odd entry_days=218 S1_lu=6879 S2_valid_nonst=6761 S3_first=5465 S4_preband_B=5315 S5_signal_B=143 event_days_B=96 max_sig_per_day_B=5 band_hit_B=0.0269 refW4_preband=1608 refW4_signal=40 refW4_event_days=31 expand_preband_B_over_W4=3.3053 expand_signal_B_over_W4=3.5750
+CHECK monotone_year2026_odd=OK
+FUNNEL2674 2023Q1check odd entry_days=58 S1_lu=892 S2_valid_nonst=892 S3_first=695 S4_preband_B=675 S5_signal_B=16 event_days_B=13 max_sig_per_day_B=2 band_hit_B=0.0237 refW4_preband=59 refW4_signal=0 refW4_event_days=0 expand_preband_B_over_W4=11.4407 expand_signal_B_over_W4=nan
+CHECK monotone_2023Q1check_odd=OK
+CHECK eq2635_2023Q1_odd=OK
+FUNNEL2674 full2021-2026 even entry_days=1429 S1_lu=39829 S2_valid_nonst=39706 S3_first=30178 S4_preband_B=28763 S5_signal_B=700 event_days_B=515 max_sig_per_day_B=5 band_hit_B=0.0243 refW4_preband=6333 refW4_signal=123 refW4_event_days=103 expand_preband_B_over_W4=4.5418 expand_signal_B_over_W4=5.6911
+CHECK monotone_full2021-2026_even=OK
+FUNNEL2674 year2021 even entry_days=242 S1_lu=7203 S2_valid_nonst=7203 S3_first=5552 S4_preband_B=5323 S5_signal_B=94 event_days_B=72 max_sig_per_day_B=3 band_hit_B=0.0177 refW4_preband=1003 refW4_signal=13 refW4_event_days=12 expand_preband_B_over_W4=5.3071 expand_signal_B_over_W4=7.2308
+CHECK monotone_year2021_even=OK
+FUNNEL2674 year2022 even entry_days=242 S1_lu=7172 S2_valid_nonst=7172 S3_first=5357 S4_preband_B=5123 S5_signal_B=140 event_days_B=107 max_sig_per_day_B=5 band_hit_B=0.0273 refW4_preband=1263 refW4_signal=32 refW4_event_days=26 expand_preband_B_over_W4=4.0562 expand_signal_B_over_W4=4.3750
+CHECK monotone_year2022_even=OK
+FUNNEL2674 year2023 even entry_days=242 S1_lu=3934 S2_valid_nonst=3934 S3_first=2984 S4_preband_B=2856 S5_signal_B=70 event_days_B=58 max_sig_per_day_B=4 band_hit_B=0.0245 refW4_preband=431 refW4_signal=5 refW4_event_days=5 expand_preband_B_over_W4=6.6265 expand_signal_B_over_W4=14.0000
+CHECK monotone_year2023_even=OK
+FUNNEL2674 year2024 even entry_days=242 S1_lu=7573 S2_valid_nonst=7573 S3_first=5598 S4_preband_B=5084 S5_signal_B=95 event_days_B=74 max_sig_per_day_B=4 band_hit_B=0.0187 refW4_preband=1339 refW4_signal=15 refW4_event_days=14 expand_preband_B_over_W4=3.7969 expand_signal_B_over_W4=6.3333
+CHECK monotone_year2024_even=OK
+FUNNEL2674 year2025 even entry_days=243 S1_lu=6887 S2_valid_nonst=6887 S3_first=5162 S4_preband_B=4982 S5_signal_B=128 event_days_B=99 max_sig_per_day_B=5 band_hit_B=0.0257 refW4_preband=663 refW4_signal=13 refW4_event_days=12 expand_preband_B_over_W4=7.5143 expand_signal_B_over_W4=9.8462
+CHECK monotone_year2025_even=OK
+FUNNEL2674 year2026 even entry_days=218 S1_lu=7060 S2_valid_nonst=6937 S3_first=5525 S4_preband_B=5395 S5_signal_B=173 event_days_B=105 max_sig_per_day_B=5 band_hit_B=0.0321 refW4_preband=1634 refW4_signal=45 refW4_event_days=34 expand_preband_B_over_W4=3.3017 expand_signal_B_over_W4=3.8444
+CHECK monotone_year2026_even=OK
+FUNNEL2674 2023Q1check even entry_days=58 S1_lu=820 S2_valid_nonst=820 S3_first=653 S4_preband_B=635 S5_signal_B=15 event_days_B=14 max_sig_per_day_B=2 band_hit_B=0.0236 refW4_preband=55 refW4_signal=0 refW4_event_days=0 expand_preband_B_over_W4=11.5455 expand_signal_B_over_W4=nan
+CHECK monotone_2023Q1check_even=OK
+CHECK eq2635_2023Q1_even=OK
+SUMMARY2674 B首板无rp60 full odd S4=29466 S5=755 event_days=552 even S4=28763 S5=700 event_days=515 combined S4=58229 S5=1455 refW4 combined preband=12993 signal=247 formal_pass=0
+CHECK formal_pass_zero=OK
+CHECKS 19/19 OK
+NOTE 2674预注册冻结完成, 本项未跑回测; 后续按本冻结口径跑五线+奇偶分半, 任一半不过只写文件降级观察
