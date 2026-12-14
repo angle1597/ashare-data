@@ -1,0 +1,82 @@
+INPUT /home/hatch/workspace/18w-work/data/cache_full5_v2.npz sha256=d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605 bytes=83061558
+INPUT /home/hatch/workspace/18w-work/bs_aligned_v2.npz sha256=9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf bytes=28960007
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446 main_odd=1761 main_even=1685 nav=2021-01-04..2026-11-30 ndays=1431
+ENGINE det_cold Hd=10 K=8 price_RAW>=3 amt_pct<=0.2 r20_pct>0.6 off60_pct<=0.2 gate=MA20above; W4 band=[0.96,0.97] rp60<=0.5; merged 50/50 daily rebal
+WINDOWS cny=+-5 trading days around CNY calendar gap per year; april=all April days; both=union; methods=return_excl+signal_excl; sleeves=det/w4/merged(+eqw return_excl); main cost 0.5%, baseline 3 tiers; split=code_last_digit_only
+NOTE 只诊断不立日历择时规则不升级不扫窗口; 正式过线=0; 执行口径/真实滑点/滚动样本外/随机对照未核实
+EQW odd terminal=1.3569 mdd=-0.3073
+EQW even terminal=1.3691 mdd=-0.3088
+CNY 2021 gap=8d 2021-02-10->2021-02-18 pre5=2021-02-04..2021-02-10 post5=2021-02-18..2021-02-24
+CNY 2022 gap=10d 2022-01-28->2022-02-07 pre5=2022-01-24..2022-01-28 post5=2022-02-07..2022-02-11
+CNY 2023 gap=10d 2023-01-20->2023-01-30 pre5=2023-01-16..2023-01-20 post5=2023-01-30..2023-02-03
+CNY 2024 gap=11d 2024-02-08->2024-02-19 pre5=2024-02-02..2024-02-08 post5=2024-02-19..2024-02-23
+CNY 2025 gap=9d 2025-01-27->2025-02-05 pre5=2025-01-21..2025-01-27 post5=2025-02-05..2025-02-11
+CNY 2026 gap=11d 2026-02-13->2026-02-24 pre5=2026-02-09..2026-02-13 post5=2026-02-24..2026-03-02
+WINDOW cny ndays_in_nav=60/1431 share=0.0419 per_year=2021:10,2022:10,2023:10,2024:10,2025:10,2026:10
+WINDOW april ndays_in_nav=121/1431 share=0.0846 per_year=2021:21,2022:19,2023:19,2024:20,2025:21,2026:21
+WINDOW both ndays_in_nav=181/1431 share=0.1265 per_year=2021:31,2022:29,2023:29,2024:30,2025:31,2026:31
+WINDOW overlap_cny_april=0
+GATE gate_open_days=817/1430 nweeks=303
+FUNNEL COLD odd univ_main=1761 elig_stockdays=1999421 cand_stockdays=4368 gate_open_days=817/1430 tradable_stockdays=2940
+FUNNEL W4 odd signals=124 signal_entry_days=106 band=[0.96,0.97] rp60<=0.5 price>=3
+BASELINE odd cost=0.0025 merge_med=2.5947 p10=2.3820 p90=2.8091 mdd_seed_med=-0.1385 mdd_worst=-0.1654 seg21-23=1.6957 seg24-26=1.5125 yrs=2021:1.1588,2022:1.2308,2023:1.2266,2024:1.1049,2025:1.2639,2026:1.0982 det_cold=2.2212 w4_med=2.6602 eqw=1.3569 cold_trades=512 cold_entries=512 w4_trades_med=97 wk_n=303 wk_t_vs0_medcurve=2.729 wk_t_diff_vs_eqw=1.212
+BASELINE odd cost=0.005 merge_med=2.1381 p10=1.9627 p90=2.3154 mdd_seed_med=-0.1464 mdd_worst=-0.1719 seg21-23=1.5536 seg24-26=1.3604 yrs=2021:1.1315,2022:1.1783,2023:1.2027,2024:1.0711,2025:1.2216,2026:1.0542 det_cold=1.8854 w4_med=2.1283 eqw=1.3569 cold_trades=512 cold_entries=512 w4_trades_med=97 wk_n=303 wk_t_vs0_medcurve=2.222 wk_t_diff_vs_eqw=0.816
+BASELINE odd cost=0.01 merge_med=1.4534 p10=1.3338 p90=1.5746 mdd_seed_med=-0.1660 mdd_worst=-0.2003 seg21-23=1.3042 seg24-26=1.1018 yrs=2021:1.0788,2022:1.0798,2023:1.1563,2024:1.0070,2025:1.1415,2026:0.9716 det_cold=1.3622 w4_med=1.3602 eqw=1.3569 cold_trades=512 cold_entries=512 w4_trades_med=97 wk_n=303 wk_t_vs0_medcurve=1.192 wk_t_diff_vs_eqw=0.023
+REPRO_ASSERT odd merge_med05=2.1381 expect=2.1381 det05=1.8854 expect=1.8854 eqw=1.3569 OK -> run exclusions
+RET_EXCL odd cny det base_med=1.8854 excl_med=1.6544 excl_p10=1.6544 excl_p90=1.6544 ratio_med=0.8775 log_contrib_share_med=0.2061 day_share=0.0419 contrib/dayshare=4.916
+RET_EXCL odd cny w4 base_med=2.1283 excl_med=2.2126 excl_p10=1.8882 excl_p90=2.6012 ratio_med=1.0396 log_contrib_share_med=-0.0563 day_share=0.0419 contrib/dayshare=-1.344
+RET_EXCL odd cny merged base_med=2.1381 excl_med=2.0370 excl_p10=1.8845 excl_p90=2.2097 ratio_med=0.9527 log_contrib_share_med=0.0608 day_share=0.0419 contrib/dayshare=1.450
+RET_EXCL odd cny eqw base_med=1.3569 excl_med=1.1228 excl_p10=1.1228 excl_p90=1.1228 ratio_med=0.8275 log_contrib_share_med=0.6205 day_share=0.0419 contrib/dayshare=14.800
+SIG_EXCL odd cny det base_med=1.8854 excl_med=1.9663 excl_p10=1.9663 excl_p90=1.9663 ratio_med=1.0429 ratio_p10=1.0429 ratio_p90=1.0429
+SIG_EXCL odd cny w4 base_med=2.1283 excl_med=2.0281 excl_p10=1.7372 excl_p90=2.4334 ratio_med=0.9390 ratio_p10=0.7896 ratio_p90=1.1665
+SIG_EXCL odd cny merged base_med=2.1381 excl_med=2.1335 excl_p10=1.9737 excl_p90=2.3447 ratio_med=0.9903 ratio_p10=0.9029 ratio_p90=1.1031
+SIG_EXCL_COUNTS odd cny cold_trades 512->494 cold_entries 512->494 w4_trades_med 97->93 w4_signals 124->119 merged_mdd_med=-0.1532
+RET_EXCL odd april det base_med=1.8854 excl_med=2.1099 excl_p10=2.1099 excl_p90=2.1099 ratio_med=1.1191 log_contrib_share_med=-0.1774 day_share=0.0846 contrib/dayshare=-2.098
+RET_EXCL odd april w4 base_med=2.1283 excl_med=1.8121 excl_p10=1.5491 excl_p90=2.1492 ratio_med=0.8256 log_contrib_share_med=0.2217 day_share=0.0846 contrib/dayshare=2.622
+RET_EXCL odd april merged base_med=2.1381 excl_med=2.0722 excl_p10=1.9091 excl_p90=2.2551 ratio_med=0.9513 log_contrib_share_med=0.0623 day_share=0.0846 contrib/dayshare=0.737
+RET_EXCL odd april eqw base_med=1.3569 excl_med=1.5902 excl_p10=1.5902 excl_p90=1.5902 ratio_med=1.1719 log_contrib_share_med=-0.5197 day_share=0.0846 contrib/dayshare=-6.146
+SIG_EXCL odd april det base_med=1.8854 excl_med=2.2069 excl_p10=2.2069 excl_p90=2.2069 ratio_med=1.1705 ratio_p10=1.1705 ratio_p90=1.1705
+SIG_EXCL odd april w4 base_med=2.1283 excl_med=1.9093 excl_p10=1.6602 excl_p90=2.2534 ratio_med=0.9011 ratio_p10=0.7384 ratio_p90=1.0740
+SIG_EXCL odd april merged base_med=2.1381 excl_med=2.1795 excl_p10=2.0264 excl_p90=2.3645 ratio_med=1.0191 ratio_p10=0.9239 ratio_p90=1.1119
+SIG_EXCL_COUNTS odd april cold_trades 512->483 cold_entries 512->483 w4_trades_med 97->83 w4_signals 124->105 merged_mdd_med=-0.1428
+RET_EXCL odd both det base_med=1.8854 excl_med=1.8514 excl_p10=1.8514 excl_p90=1.8514 ratio_med=0.9820 log_contrib_share_med=0.0287 day_share=0.1265 contrib/dayshare=0.227
+RET_EXCL odd both w4 base_med=2.1283 excl_med=1.9470 excl_p10=1.6160 excl_p90=2.3146 ratio_med=0.8822 log_contrib_share_med=0.1631 day_share=0.1265 contrib/dayshare=1.290
+RET_EXCL odd both merged base_med=2.1381 excl_med=2.0051 excl_p10=1.8219 excl_p90=2.1855 ratio_med=0.9181 log_contrib_share_med=0.1132 day_share=0.1265 contrib/dayshare=0.895
+RET_EXCL odd both eqw base_med=1.3569 excl_med=1.3158 excl_p10=1.3158 excl_p90=1.3158 ratio_med=0.9697 log_contrib_share_med=0.1008 day_share=0.1265 contrib/dayshare=0.797
+SIG_EXCL odd both det base_med=1.8854 excl_med=2.3765 excl_p10=2.3765 excl_p90=2.3765 ratio_med=1.2605 ratio_p10=1.2605 ratio_p90=1.2605
+SIG_EXCL odd both w4 base_med=2.1283 excl_med=1.7528 excl_p10=1.5195 excl_p90=2.0956 ratio_med=0.8137 ratio_p10=0.6280 ratio_p90=1.0713
+SIG_EXCL odd both merged base_med=2.1381 excl_med=2.1584 excl_p10=2.0121 excl_p90=2.3614 ratio_med=1.0017 ratio_p10=0.8798 ratio_p90=1.1520
+SIG_EXCL_COUNTS odd both cold_trades 512->465 cold_entries 512->465 w4_trades_med 97->79 w4_signals 124->100 merged_mdd_med=-0.1413
+FUNNEL COLD even univ_main=1685 elig_stockdays=1913930 cand_stockdays=3954 gate_open_days=817/1430 tradable_stockdays=2822
+FUNNEL W4 even signals=123 signal_entry_days=103 band=[0.96,0.97] rp60<=0.5 price>=3
+BASELINE even cost=0.0025 merge_med=2.4325 p10=2.2757 p90=2.5682 mdd_seed_med=-0.1869 mdd_worst=-0.2083 seg21-23=1.6715 seg24-26=1.4583 yrs=2021:1.1822,2022:1.3540,2023:1.0649,2024:1.0316,2025:1.4249,2026:0.9863 det_cold=2.6086 w4_med=2.0402 eqw=1.3691 cold_trades=495 cold_entries=495 w4_trades_med=85 wk_n=303 wk_t_vs0_medcurve=2.941 wk_t_diff_vs_eqw=1.018
+BASELINE even cost=0.005 merge_med=2.0583 p10=1.9256 p90=2.1725 mdd_seed_med=-0.1987 mdd_worst=-0.2196 seg21-23=1.5509 seg24-26=1.3292 yrs=2021:1.1571,2022:1.3038,2023:1.0484,2024:1.0035,2025:1.3905,2026:0.9478 det_cold=2.2684 w4_med=1.6787 eqw=1.3691 cold_trades=495 cold_entries=495 w4_trades_med=85 wk_n=303 wk_t_vs0_medcurve=2.427 wk_t_diff_vs_eqw=0.677
+BASELINE even cost=0.01 merge_med=1.4745 p10=1.3793 p90=1.5557 mdd_seed_med=-0.2218 mdd_worst=-0.2491 seg21-23=1.3351 seg24-26=1.1050 yrs=2021:1.1084,2022:1.2089,2023:1.0163,2024:0.9496,2025:1.3244,2026:0.8765 det_cold=1.7179 w4_med=1.1350 eqw=1.3691 cold_trades=495 cold_entries=495 w4_trades_med=85 wk_n=303 wk_t_vs0_medcurve=1.384 wk_t_diff_vs_eqw=-0.005
+REPRO_ASSERT even merge_med05=2.0583 expect=2.0583 det05=2.2684 expect=2.2684 eqw=1.3691 OK -> run exclusions
+RET_EXCL even cny det base_med=2.2684 excl_med=2.0788 excl_p10=2.0788 excl_p90=2.0788 ratio_med=0.9164 log_contrib_share_med=0.1065 day_share=0.0419 contrib/dayshare=2.541
+RET_EXCL even cny w4 base_med=1.6787 excl_med=1.5053 excl_p10=1.3231 excl_p90=1.6766 ratio_med=0.8967 log_contrib_share_med=0.2106 day_share=0.0419 contrib/dayshare=5.023
+RET_EXCL even cny merged base_med=2.0583 excl_med=1.8640 excl_p10=1.7438 excl_p90=1.9674 ratio_med=0.9056 log_contrib_share_med=0.1374 day_share=0.0419 contrib/dayshare=3.276
+RET_EXCL even cny eqw base_med=1.3691 excl_med=1.1254 excl_p10=1.1254 excl_p90=1.1254 ratio_med=0.8220 log_contrib_share_med=0.6241 day_share=0.0419 contrib/dayshare=14.884
+SIG_EXCL even cny det base_med=2.2684 excl_med=1.6893 excl_p10=1.6893 excl_p90=1.6893 ratio_med=0.7447 ratio_p10=0.7447 ratio_p90=0.7447
+SIG_EXCL even cny w4 base_med=1.6787 excl_med=1.5048 excl_p10=1.3227 excl_p90=1.6761 ratio_med=0.8964 ratio_p10=0.8964 ratio_p90=0.8964
+SIG_EXCL even cny merged base_med=2.0583 excl_med=1.6794 excl_p10=1.5712 excl_p90=1.7727 ratio_med=0.8159 ratio_p10=0.8159 ratio_p90=0.8160
+SIG_EXCL_COUNTS even cny cold_trades 495->478 cold_entries 495->478 w4_trades_med 85->82 w4_signals 123->115 merged_mdd_med=-0.1996
+RET_EXCL even april det base_med=2.2684 excl_med=2.4997 excl_p10=2.4997 excl_p90=2.4997 ratio_med=1.1020 log_contrib_share_med=-0.1185 day_share=0.0846 contrib/dayshare=-1.402
+RET_EXCL even april w4 base_med=1.6787 excl_med=1.4688 excl_p10=1.3272 excl_p90=1.6221 ratio_med=0.8867 log_contrib_share_med=0.2409 day_share=0.0846 contrib/dayshare=2.849
+RET_EXCL even april merged base_med=2.0583 excl_med=1.9992 excl_p10=1.8977 excl_p90=2.1007 ratio_med=0.9781 log_contrib_share_med=0.0328 day_share=0.0846 contrib/dayshare=0.387
+RET_EXCL even april eqw base_med=1.3691 excl_med=1.6111 excl_p10=1.6111 excl_p90=1.6111 ratio_med=1.1767 log_contrib_share_med=-0.5180 day_share=0.0846 contrib/dayshare=-6.126
+SIG_EXCL even april det base_med=2.2684 excl_med=2.5056 excl_p10=2.5056 excl_p90=2.5056 ratio_med=1.1046 ratio_p10=1.1046 ratio_p90=1.1046
+SIG_EXCL even april w4 base_med=1.6787 excl_med=1.5684 excl_p10=1.3074 excl_p90=1.7016 ratio_med=0.9213 ratio_p10=0.7672 ratio_p90=1.0834
+SIG_EXCL even april merged base_med=2.0583 excl_med=2.0677 excl_p10=1.8861 excl_p90=2.1594 ratio_med=0.9976 ratio_p10=0.9096 ratio_p90=1.0825
+SIG_EXCL_COUNTS even april cold_trades 495->460 cold_entries 495->460 w4_trades_med 85->76 w4_signals 123->107 merged_mdd_med=-0.2074
+RET_EXCL even both det base_med=2.2684 excl_med=2.2908 excl_p10=2.2908 excl_p90=2.2908 ratio_med=1.0099 log_contrib_share_med=-0.0120 day_share=0.1265 contrib/dayshare=-0.095
+RET_EXCL even both w4 base_med=1.6787 excl_med=1.3171 excl_p10=1.1900 excl_p90=1.4545 ratio_med=0.7951 log_contrib_share_med=0.4594 day_share=0.1265 contrib/dayshare=3.632
+RET_EXCL even both merged base_med=2.0583 excl_med=1.8104 excl_p10=1.7185 excl_p90=1.9024 ratio_med=0.8858 log_contrib_share_med=0.1711 day_share=0.1265 contrib/dayshare=1.353
+RET_EXCL even both eqw base_med=1.3691 excl_med=1.3242 excl_p10=1.3242 excl_p90=1.3242 ratio_med=0.9672 log_contrib_share_med=0.1061 day_share=0.1265 contrib/dayshare=0.839
+SIG_EXCL even both det base_med=2.2684 excl_med=1.8800 excl_p10=1.8800 excl_p90=1.8800 ratio_med=0.8288 ratio_p10=0.8288 ratio_p90=0.8288
+SIG_EXCL even both w4 base_med=1.6787 excl_med=1.4059 excl_p10=1.1720 excl_p90=1.5254 ratio_med=0.8259 ratio_p10=0.6878 ratio_p90=0.9712
+SIG_EXCL even both merged base_med=2.0583 excl_med=1.6931 excl_p10=1.5444 excl_p90=1.7682 ratio_med=0.8168 ratio_p10=0.7448 ratio_p90=0.8864
+SIG_EXCL_COUNTS even both cold_trades 495->443 cold_entries 495->443 w4_trades_med 85->73 w4_signals 123->99 merged_mdd_med=-0.2038
+VERDICT 见RET_EXCL/SIG_EXCL两半三窗口; 只诊断不立日历择时规则不扫窗口不换分半不重判五线 执行口径/真实滑点未核实 正式过线=0不称过线
+ROLLING_OOS 未核实（本项未做滚动样本外）
+DONE
