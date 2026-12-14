@@ -1,0 +1,52 @@
+PKG baostock dist_info=['baostock-0.9.4.dist-info']
+PKG eltdx dist_info=['eltdx-3.3.8.dist-info']
+PKG pyarrow dist_info=['pyarrow-26.0.1.dist-info', 'pyarrow-17.0.0.dist-info']
+PKG akshare dist_info=NONE
+PKG tushare dist_info=NONE
+== GAP1/2/5 baostock ==
+FILE /home/hatch/workspace/ashare-data/fetch_bs.py bytes=3601 mtime=2026-12-10 19:57
+GREP fetch_bs.py /FIELDS =/ hits=1 e.g. FIELDS = "date,code,open,high,low,close,preclose,volume,amount,turn,tradestatus,isST,pctChg"
+GREP fetch_bs.py /adjustflag/ hits=1 e.g. rows, ec, em = q(bs.query_history_k_data_plus(c, FIELDS, start_date=START, end_date=END, frequency="d", adjustflag="3"))
+GREP fetch_bs.py /START =/ hits=1 e.g. START = os.environ.get("START", "2018-01-01")
+GREP fetch_bs.py /query_history_k_data_plus/ hits=1 e.g. rows, ec, em = q(bs.query_history_k_data_plus(c, FIELDS, start_date=START, end_date=END, frequency="d", adjustflag="3"))
+GREP fetch_bs.py /preclose.*自算|自算后复权/ hits=1 e.g. """baostock 沪深主板全部 A 股（含已退市）日线，不复权 + preclose（可自算后复权）+ 换手率（可推流通股本）+ isST。
+NOTE fetch_bs.py 是全历史分片脚本(START默认2018-01-01, 逐股query, shard_*.parquet+merge), 无增量日更入口; 最小接通=设START为缺口首日跑分片或写增量包装(未写, 本项只核查)
+FILE /home/hatch/workspace/18w-work/03_align_bs.py bytes=1959 mtime=2026-12-10 20:03
+GREP 03_align_bs.py /columns=\[.*\]/ hits=1 e.g. df = pd.read_parquet(f'{DATA}/daily_bs.parquet', columns=['date', 'code', 'close', 'amount', 'isST'])
+NOTE 03_align_bs.py 只取 date/code/close/amount/isST 对齐面板, preclose/turn 被丢弃 -> 面板无官方preclose的直接原因
+FILE /home/hatch/workspace/18w-work/data/daily_bs.parquet bytes=194997967 mtime=2026-12-10 20:01
+DAILY_BS cols=['date', 'code', 'open', 'high', 'low', 'close', 'preclose', 'volume', 'amount', 'turn', 'tradestatus', 'isST', 'pctChg', '__index_level_0__'] rows=6648798
+DAILY_BS range=2018-01-02..2026-12-09 rows=6648798 codes=3397
+DAILY_BS 2026-12-01 rows=3194 preclose_nonnull=3194 amount_nonnull=3191 isST_nonnull=3194 ST=140 turn_nonnull=3191
+DAILY_BS 2026-12-02 rows=3194 preclose_nonnull=3194 amount_nonnull=3190 isST_nonnull=3194 ST=140 turn_nonnull=3190
+DAILY_BS 2026-12-03 rows=3194 preclose_nonnull=3194 amount_nonnull=3190 isST_nonnull=3194 ST=139 turn_nonnull=3190
+DAILY_BS 2026-12-04 rows=3194 preclose_nonnull=3194 amount_nonnull=3192 isST_nonnull=3194 ST=140 turn_nonnull=3192
+DAILY_BS 2026-12-07 rows=3194 preclose_nonnull=3194 amount_nonnull=3192 isST_nonnull=3194 ST=140 turn_nonnull=3192
+DAILY_BS 2026-12-08 rows=3194 preclose_nonnull=3194 amount_nonnull=3191 isST_nonnull=3194 ST=140 turn_nonnull=3191
+DAILY_BS 2026-12-09 rows=3194 preclose_nonnull=3194 amount_nonnull=3192 isST_nonnull=3194 ST=141 turn_nonnull=3192
+PREClose_OFFICIAL_EVIDENCE 2026 n=721923 preclose_ne_priorclose_gt0.005=2895 max_abs_diff=103.8100 (官方preclose在除权日!=昨收, 非推导值)
+ADJ_FACTOR_DERIVABLE preclose链可自算后复权因子(fetch_bs.py docstring明示); 本地无现成因子文件, 因子=逐股cumprod(昨收/preclose)类推导未在本项实算验证 -> 接通验收须抽除权股对账, 未核实前不算已产
+== GAP1 备选源 ==
+FILE /home/hatch/workspace/data-3y/collect_3y.py bytes=8123 mtime=2026-12-12 01:40
+FILE /home/hatch/workspace/data-3y/gap_sina.csv bytes=592709 mtime=2026-12-12 01:53
+GREP collect_3y.py /getKLineData/ hits=1 e.g. "CN_MarketData.getKLineData?symbol={s}&scale=240&ma=no&datalen=8")
+GREP collect_3y.py /w\.writerow\(\["date"/ hits=2 e.g. w.writerow(["date", "symbol", "open", "high", "low", "close", "volume_shares", "prev_close"])
+NOTE 新浪getKLineData字段=open/high/low/close/volume, 无amount/isST/preclose/turnover(2415实测12-09~11非空=0); 16:30日更cron第7条已接此源, 只能补OHLCV
+GREP fflow.py /^F =/ hits=1 e.g. F = "f12,f14,f2,f3,f6,f62,f184,f66,f69,f72,f75,f78,f81,f84,f87"
+GREP fflow.py /f6="amount"/ hits=1 e.g. NM = dict(f12="code", f14="name", f2="close", f3="pct_chg", f6="amount", f62="main_net", f184="main_net_pct", f66="xl_net",
+GREP fflow.py /push2/ hits=5 e.g. 日常（收盘后）：东财 push2 clist 全市场当日资金流 → fflow_em_YYYY.parquet；push2 不通时逐只用 push2his fflow 日线(lmt=5)。
+GREP board.py /f6="amount"/ hits=1 e.g. NAMES = dict(f12="code", f14="name", f2="price", f3="pct_chg", f5="volume", f6="amount", f8="turnover", f20="mktcap",
+NOTE 东财push2 clist有f6=amount但字段表无isST/preclose; 且crawler-lane-A.md记录push2沙箱502/push2his断连, 本地run/fflow/data为空 -> 不作最小接通主源
+== GAP3 auction/盘口 ==
+FILE /home/hatch/workspace/ashare-data/crawl/auction.py bytes=4213 mtime=2026-12-10 19:57
+GREP auction.py /opening_match_history/ hits=1 e.g. t = c.trades.opening_match_history(code, day.strftime("%Y%m%d"))
+GREP auction.py /auctions\.series/ hits=1 e.g. s = c.auctions.series(code, day.strftime("%Y%m%d"))
+GREP auction.py /auc_price|matched_volume|unmatched/ hits=4 e.g. rec = dict(date=day.isoformat(), code=code, auc_price=t.price, auc_vol_lots=t.volume, auc_orders=t.order_count,
+GREP crawl+crawl_draft bid/ask/五档/盘口 total_hits=0 (无五档盘口脚本; 只有竞价撮合/过程快照)
+AUCTION_DATA_DIR /home/hatch/workspace/.crawl-tmp/run/auction/data files=[]
+AUCTION_LOG bytes=2280 connection_reset=True tdx7709=True
+NOTE auction.py可产09:25撮合价/量/笔数+竞价过程虚拟匹配/未匹配量(eltdx 3.3.8已装), 但TDX 7709沙箱内connection reset(crawler-lane-A.md+auction.log), 本地零产出; 沙箱外/Actions是否通=未核实
+== GAP4 fees ==
+FEE_MENTIONS {'helper2409': 6, 'helper2407': 2} (只有2409待填表+2407最低佣金未建模, 无本地费率表/脚本可产; 费率须用户券商口径填表, 爬虫产不出)
+VERDICT_MINIMAL_WIRING 主源=baostock(fetch_bs.py字段一源齐amount/isST/preclose/turn, 包已装, daily_bs已落盘到2026-12-09); 缺增量日更包装+对齐脚本保留preclose/turn; 竞价源脚本在但沙箱TDX阻断零产出; 费用无源须填表; 复权因子可由preclose链推导待对账验证
+TRIALS audit_only=1 param_search=0 threshold_scan=0 backtest=0 network=0 paper_only=1
