@@ -1,0 +1,303 @@
+INPUT /home/hatch/workspace/18w-work/data/cache_full5_v2.npz sha256=d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605 bytes=83061558
+INPUT /home/hatch/workspace/18w-work/bs_aligned_v2.npz sha256=9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf bytes=28960007
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446 main_odd=1761 main_even=1685 nav=2021-01-04..2026-11-30 ndays=1431
+TRIALS odd/even cold_det_1path + W4_30seeds + merged_30seeds x3costs(0.25/0.5/1%); yearly6 win-source sign decomposition descriptive; param_search=0 weight_search=0 threshold_scan=0 split_method=code_last_digit_only
+NOTE 只诊断不立规则不升级; 正式过线=0; 执行口径/真实滑点未核实; 滚动样本外未核实
+EQW odd terminal=1.3569 mdd=-0.3073
+EQW even terminal=1.3691 mdd=-0.3088
+GATE gate_open_days=817/1430
+DEF primary=median-curve year6 win mr_m>0 split by sign(mr_cold_det) x sign(mr_w4_medcurve) exact zero; cats both_pos/cold_only_pos/w4_only_pos/neither_pos; sensitivity per-seed 180 seed-years correlated; 2021/2026 residual years
+FUNNEL COLD odd univ_main=1761 elig_stockdays=1999421 cand_stockdays=4368 gate_open_days=817/1430 tradable_stockdays=2940
+FUNNEL W4 odd signals=124 signal_entry_days=106 band=[0.96,0.97] rp60<=0.5
+BASELINE odd cost=0.0025 merge_med=2.5947 p10=2.3820 p90=2.8091 mdd_seed_med=-0.1385 mdd_worst=-0.1654 seg21-23=1.6957 seg24-26=1.5125 yrs=2021:1.1588,2022:1.2308,2023:1.2266,2024:1.1049,2025:1.2639,2026:1.0982 det_cold=2.2212 cold_seg=1.3468/1.6492 w4_term_med=2.6602 w4_p10=2.2343 w4_p90=3.0981 w4_seg=2.0386/1.2681 eqw=1.3569 diff_vs_eqw=+1.2377 ratio_vs_eqw=1.9122 cold_trades=512 w4_trades_med=97
+YEAR odd cost=0.0025 merged win_share=1.0000 mean=0.17385 p50=0.1739 min=0.0911 max=0.2639 worst2=0.1003 best2=0.2474 | cold win=1.0000 zero=0.0000 | w4 win=1.0000 zero=0.0000 neg=0.0000 | eqw win=0.6667
+DECOMP odd_medcurve_cost0.0025 n=6 win=6 loss=0 zero=0 win_share=1.0000 sum_win_ret=1.0431 sum_loss_ret=0.0000 both_pos_share_wins=1.0000 single_pos_win=0 single_pos_share_wins=0.0000 resid_med=0.00850 resid_abs_med=0.01041 resid_abs_max=0.01855
+CAT odd_medcurve_cost0.0025 both_pos n=6 share_all=1.0000 win=6 loss=0 zero=0 win_rate_in_cat=1.0 share_of_wins=1.0 share_of_losses=None mean_merged=0.1738490931628028 med_merged=0.17385894491809673 mean_win=0.1738490931628028 med_win=0.17385894491809673 sum_win=1.0431 share_sum_win=1.0 mean_cold=0.15147521320013504 mean_w4=0.18075572937068685 mean_cold_win=0.15147521320013504 mean_w4_win=0.18075572937068685
+CAT odd_medcurve_cost0.0025 cold_only_pos n=0 share_all=0.0000 win=0 loss=0 zero=0 win_rate_in_cat=None share_of_wins=0.0 share_of_losses=None mean_merged=None med_merged=None mean_win=None med_win=None sum_win=0.0000 share_sum_win=0.0 mean_cold=None mean_w4=None mean_cold_win=None mean_w4_win=None win_other_zero=0 win_other_neg=0 win_pos_over_absneg_med=None
+CAT odd_medcurve_cost0.0025 w4_only_pos n=0 share_all=0.0000 win=0 loss=0 zero=0 win_rate_in_cat=None share_of_wins=0.0 share_of_losses=None mean_merged=None med_merged=None mean_win=None med_win=None sum_win=0.0000 share_sum_win=0.0 mean_cold=None mean_w4=None mean_cold_win=None mean_w4_win=None win_other_zero=0 win_other_neg=0 win_pos_over_absneg_med=None
+CAT odd_medcurve_cost0.0025 neither_pos n=0 share_all=0.0000 win=0 loss=0 zero=0 win_rate_in_cat=None share_of_wins=0.0 share_of_losses=None mean_merged=None med_merged=None mean_win=None med_win=None sum_win=0.0000 share_sum_win=0.0 mean_cold=None mean_w4=None mean_cold_win=None mean_w4_win=None
+GRID odd_medcurve_cost0.0025 cold_pos_w4_pos n=6 win=6 loss=0 zero=0 win_rate=1.0 mean_merged=0.1738490931628028
+GRID odd_medcurve_cost0.0025 cold_pos_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_medcurve_cost0.0025 cold_pos_w4_neg n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_medcurve_cost0.0025 cold_zero_w4_pos n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_medcurve_cost0.0025 cold_zero_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_medcurve_cost0.0025 cold_zero_w4_neg n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_medcurve_cost0.0025 cold_neg_w4_pos n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_medcurve_cost0.0025 cold_neg_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_medcurve_cost0.0025 cold_neg_w4_neg n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+DECOMP odd_perseed_pooled_cost0.0025 n=180 win=180 loss=0 zero=0 win_share=1.0000 sum_win_ret=31.3757 sum_loss_ret=0.0000 both_pos_share_wins=0.9278 single_pos_win=13 single_pos_share_wins=0.0722 resid_med=0.00585 resid_abs_med=0.00710 resid_abs_max=0.02055
+CAT odd_perseed_pooled_cost0.0025 both_pos n=167 share_all=0.9278 win=167 loss=0 zero=0 win_rate_in_cat=1.0 share_of_wins=0.9277777777777778 share_of_losses=None mean_merged=0.18409939134056935 med_merged=0.1736992958560204 mean_win=0.18409939134056935 med_win=0.1736992958560204 sum_win=30.7446 share_sum_win=0.9798853699988287 mean_cold=0.1552897557516484 mean_w4=0.19936127932370007 mean_cold_win=0.1552897557516484 mean_w4_win=0.19936127932370007
+CAT odd_perseed_pooled_cost0.0025 cold_only_pos n=13 share_all=0.0722 win=13 loss=0 zero=0 win_rate_in_cat=1.0 share_of_wins=0.07222222222222222 share_of_losses=None mean_merged=0.04854698309672626 med_merged=0.05896699741314637 mean_win=0.04854698309672626 med_win=0.05896699741314637 sum_win=0.6311 share_sum_win=0.020114630001171134 mean_cold=0.10247301273069424 mean_w4=-0.03442442051102661 mean_cold_win=0.10247301273069424 mean_w4_win=-0.03442442051102661 win_other_zero=0 win_other_neg=13 win_pos_over_absneg_med=3.8353460889912507
+CAT odd_perseed_pooled_cost0.0025 w4_only_pos n=0 share_all=0.0000 win=0 loss=0 zero=0 win_rate_in_cat=None share_of_wins=0.0 share_of_losses=None mean_merged=None med_merged=None mean_win=None med_win=None sum_win=0.0000 share_sum_win=0.0 mean_cold=None mean_w4=None mean_cold_win=None mean_w4_win=None win_other_zero=0 win_other_neg=0 win_pos_over_absneg_med=None
+CAT odd_perseed_pooled_cost0.0025 neither_pos n=0 share_all=0.0000 win=0 loss=0 zero=0 win_rate_in_cat=None share_of_wins=0.0 share_of_losses=None mean_merged=None med_merged=None mean_win=None med_win=None sum_win=0.0000 share_sum_win=0.0 mean_cold=None mean_w4=None mean_cold_win=None mean_w4_win=None
+GRID odd_perseed_pooled_cost0.0025 cold_pos_w4_pos n=167 win=167 loss=0 zero=0 win_rate=1.0 mean_merged=0.18409939134056935
+GRID odd_perseed_pooled_cost0.0025 cold_pos_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_perseed_pooled_cost0.0025 cold_pos_w4_neg n=13 win=13 loss=0 zero=0 win_rate=1.0 mean_merged=0.04854698309672626
+GRID odd_perseed_pooled_cost0.0025 cold_zero_w4_pos n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_perseed_pooled_cost0.0025 cold_zero_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_perseed_pooled_cost0.0025 cold_zero_w4_neg n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_perseed_pooled_cost0.0025 cold_neg_w4_pos n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_perseed_pooled_cost0.0025 cold_neg_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_perseed_pooled_cost0.0025 cold_neg_w4_neg n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+PERSEED odd cost=0.0025 win_share med=1.0000 both_share med=1.0000 p10=0.8333 p90=1.0000 single_share med=0.0000 cold_only med=0.0000 w4_only med=0.0000 neither med=0.0000
+BASELINE odd cost=0.005 merge_med=2.1381 p10=1.9627 p90=2.3154 mdd_seed_med=-0.1464 mdd_worst=-0.1719 seg21-23=1.5536 seg24-26=1.3604 yrs=2021:1.1315,2022:1.1783,2023:1.2027,2024:1.0711,2025:1.2216,2026:1.0542 det_cold=1.8854 cold_seg=1.2501/1.5083 w4_term_med=2.1283 w4_p10=1.7870 w4_p90=2.4812 w4_seg=1.8440/1.1216 eqw=1.3569 diff_vs_eqw=+0.7812 ratio_vs_eqw=1.5757 cold_trades=512 w4_trades_med=97
+YEAR odd cost=0.005 merged win_share=1.0000 mean=0.13661 p50=0.1484 min=0.0472 max=0.2216 worst2=0.0615 best2=0.1999 | cold win=0.8333 zero=0.0000 | w4 win=1.0000 zero=0.0000 neg=0.0000 | eqw win=0.6667
+REPRO_ASSERT odd merge_med05=2.1381 expect=2.1381 det05=1.8854 expect=1.8854 eqw=1.3569 win05=1.0000 expect=1.0 OK
+DECOMP odd_medcurve_cost0.005 n=6 win=6 loss=0 zero=0 win_share=1.0000 sum_win_ret=0.8197 sum_loss_ret=0.0000 both_pos_share_wins=0.8333 single_pos_win=1 single_pos_share_wins=0.1667 resid_med=0.00849 resid_abs_med=0.01008 resid_abs_max=0.01797
+CAT odd_medcurve_cost0.005 both_pos n=5 share_all=0.8333 win=5 loss=0 zero=0 win_rate_in_cat=1.0 share_of_wins=0.8333333333333334 share_of_losses=None mean_merged=0.15449825943246628 med_merged=0.16528326596261667 mean_win=0.15449825943246628 med_win=0.16528326596261667 sum_win=0.7725 share_sum_win=0.9424355512277963 mean_cold=0.14733159711171728 mean_w4=0.14909706997898597 mean_cold_win=0.14733159711171728 mean_w4_win=0.14909706997898597
+CAT odd_medcurve_cost0.005 cold_only_pos n=0 share_all=0.0000 win=0 loss=0 zero=0 win_rate_in_cat=None share_of_wins=0.0 share_of_losses=None mean_merged=None med_merged=None mean_win=None med_win=None sum_win=0.0000 share_sum_win=0.0 mean_cold=None mean_w4=None mean_cold_win=None mean_w4_win=None win_other_zero=0 win_other_neg=0 win_pos_over_absneg_med=None
+CAT odd_medcurve_cost0.005 w4_only_pos n=1 share_all=0.1667 win=1 loss=0 zero=0 win_rate_in_cat=1.0 share_of_wins=0.16666666666666666 share_of_losses=None mean_merged=0.047184166221808654 med_merged=0.047184166221808654 mean_win=0.047184166221808654 med_win=0.047184166221808654 sum_win=0.0472 share_sum_win=0.05756444877220369 mean_cold=-0.01990048077630524 mean_w4=0.0821492770001222 mean_cold_win=-0.01990048077630524 mean_w4_win=0.0821492770001222 win_other_zero=0 win_other_neg=1 win_pos_over_absneg_med=4.128004640869495
+CAT odd_medcurve_cost0.005 neither_pos n=0 share_all=0.0000 win=0 loss=0 zero=0 win_rate_in_cat=None share_of_wins=0.0 share_of_losses=None mean_merged=None med_merged=None mean_win=None med_win=None sum_win=0.0000 share_sum_win=0.0 mean_cold=None mean_w4=None mean_cold_win=None mean_w4_win=None
+GRID odd_medcurve_cost0.005 cold_pos_w4_pos n=5 win=5 loss=0 zero=0 win_rate=1.0 mean_merged=0.15449825943246628
+GRID odd_medcurve_cost0.005 cold_pos_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_medcurve_cost0.005 cold_pos_w4_neg n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_medcurve_cost0.005 cold_zero_w4_pos n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_medcurve_cost0.005 cold_zero_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_medcurve_cost0.005 cold_zero_w4_neg n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_medcurve_cost0.005 cold_neg_w4_pos n=1 win=1 loss=0 zero=0 win_rate=1.0 mean_merged=0.047184166221808654
+GRID odd_medcurve_cost0.005 cold_neg_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_medcurve_cost0.005 cold_neg_w4_neg n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+WINYEARS odd both_pos 2021,2022,2023,2024,2025
+LOSSYEARS odd both_pos none
+WINYEARS odd cold_only_pos none
+LOSSYEARS odd cold_only_pos none
+WINYEARS odd w4_only_pos 2026
+LOSSYEARS odd w4_only_pos none
+WINYEARS odd neither_pos none
+LOSSYEARS odd neither_pos none
+DECOMP odd_medcurve_cost0.005_2021-2023 n=3 win=3 loss=0 zero=0 win_share=1.0000 sum_win_ret=0.4751 sum_loss_ret=0.0000 both_pos_share_wins=1.0000 single_pos_win=0 single_pos_share_wins=0.0000 resid_med=0.00094 resid_abs_med=0.00094 resid_abs_max=0.01604
+CAT odd_medcurve_cost0.005_2021-2023 both_pos n=3 share_all=1.0000 win=3 loss=0 zero=0 win_rate_in_cat=1.0 share_of_wins=1.0 share_of_losses=None mean_merged=0.15836391371639605 med_merged=0.16528326596261667 mean_win=0.15836391371639605 med_win=0.16528326596261667 sum_win=0.4751 share_sum_win=1.0 mean_cold=0.07837025746057098 mean_w4=0.22663533940811317 mean_cold_win=0.07837025746057098 mean_w4_win=0.22663533940811317
+CAT odd_medcurve_cost0.005_2021-2023 cold_only_pos n=0 share_all=0.0000 win=0 loss=0 zero=0 win_rate_in_cat=None share_of_wins=0.0 share_of_losses=None mean_merged=None med_merged=None mean_win=None med_win=None sum_win=0.0000 share_sum_win=0.0 mean_cold=None mean_w4=None mean_cold_win=None mean_w4_win=None win_other_zero=0 win_other_neg=0 win_pos_over_absneg_med=None
+CAT odd_medcurve_cost0.005_2021-2023 w4_only_pos n=0 share_all=0.0000 win=0 loss=0 zero=0 win_rate_in_cat=None share_of_wins=0.0 share_of_losses=None mean_merged=None med_merged=None mean_win=None med_win=None sum_win=0.0000 share_sum_win=0.0 mean_cold=None mean_w4=None mean_cold_win=None mean_w4_win=None win_other_zero=0 win_other_neg=0 win_pos_over_absneg_med=None
+CAT odd_medcurve_cost0.005_2021-2023 neither_pos n=0 share_all=0.0000 win=0 loss=0 zero=0 win_rate_in_cat=None share_of_wins=0.0 share_of_losses=None mean_merged=None med_merged=None mean_win=None med_win=None sum_win=0.0000 share_sum_win=0.0 mean_cold=None mean_w4=None mean_cold_win=None mean_w4_win=None
+GRID odd_medcurve_cost0.005_2021-2023 cold_pos_w4_pos n=3 win=3 loss=0 zero=0 win_rate=1.0 mean_merged=0.15836391371639605
+GRID odd_medcurve_cost0.005_2021-2023 cold_pos_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_medcurve_cost0.005_2021-2023 cold_pos_w4_neg n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_medcurve_cost0.005_2021-2023 cold_zero_w4_pos n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_medcurve_cost0.005_2021-2023 cold_zero_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_medcurve_cost0.005_2021-2023 cold_zero_w4_neg n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_medcurve_cost0.005_2021-2023 cold_neg_w4_pos n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_medcurve_cost0.005_2021-2023 cold_neg_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_medcurve_cost0.005_2021-2023 cold_neg_w4_neg n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+DECOMP odd_medcurve_cost0.005_2024-2026 n=3 win=3 loss=0 zero=0 win_share=1.0000 sum_win_ret=0.3446 sum_loss_ret=0.0000 both_pos_share_wins=0.6667 single_pos_win=1 single_pos_share_wins=0.3333 resid_med=0.01606 resid_abs_med=0.01606 resid_abs_max=0.01797
+CAT odd_medcurve_cost0.005_2024-2026 both_pos n=2 share_all=0.6667 win=2 loss=0 zero=0 win_rate_in_cat=1.0 share_of_wins=0.6666666666666666 share_of_losses=None mean_merged=0.14869977800657164 med_merged=0.14869977800657164 mean_win=0.14869977800657164 med_win=0.14869977800657164 sum_win=0.2974 share_sum_win=0.863069079654214 mean_cold=0.2507736065884367 mean_w4=0.03278966583529519 mean_cold_win=0.2507736065884367 mean_w4_win=0.03278966583529519
+CAT odd_medcurve_cost0.005_2024-2026 cold_only_pos n=0 share_all=0.0000 win=0 loss=0 zero=0 win_rate_in_cat=None share_of_wins=0.0 share_of_losses=None mean_merged=None med_merged=None mean_win=None med_win=None sum_win=0.0000 share_sum_win=0.0 mean_cold=None mean_w4=None mean_cold_win=None mean_w4_win=None win_other_zero=0 win_other_neg=0 win_pos_over_absneg_med=None
+CAT odd_medcurve_cost0.005_2024-2026 w4_only_pos n=1 share_all=0.3333 win=1 loss=0 zero=0 win_rate_in_cat=1.0 share_of_wins=0.3333333333333333 share_of_losses=None mean_merged=0.047184166221808654 med_merged=0.047184166221808654 mean_win=0.047184166221808654 med_win=0.047184166221808654 sum_win=0.0472 share_sum_win=0.13693092034578602 mean_cold=-0.01990048077630524 mean_w4=0.0821492770001222 mean_cold_win=-0.01990048077630524 mean_w4_win=0.0821492770001222 win_other_zero=0 win_other_neg=1 win_pos_over_absneg_med=4.128004640869495
+CAT odd_medcurve_cost0.005_2024-2026 neither_pos n=0 share_all=0.0000 win=0 loss=0 zero=0 win_rate_in_cat=None share_of_wins=0.0 share_of_losses=None mean_merged=None med_merged=None mean_win=None med_win=None sum_win=0.0000 share_sum_win=0.0 mean_cold=None mean_w4=None mean_cold_win=None mean_w4_win=None
+GRID odd_medcurve_cost0.005_2024-2026 cold_pos_w4_pos n=2 win=2 loss=0 zero=0 win_rate=1.0 mean_merged=0.14869977800657164
+GRID odd_medcurve_cost0.005_2024-2026 cold_pos_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_medcurve_cost0.005_2024-2026 cold_pos_w4_neg n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_medcurve_cost0.005_2024-2026 cold_zero_w4_pos n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_medcurve_cost0.005_2024-2026 cold_zero_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_medcurve_cost0.005_2024-2026 cold_zero_w4_neg n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_medcurve_cost0.005_2024-2026 cold_neg_w4_pos n=1 win=1 loss=0 zero=0 win_rate=1.0 mean_merged=0.047184166221808654
+GRID odd_medcurve_cost0.005_2024-2026 cold_neg_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_medcurve_cost0.005_2024-2026 cold_neg_w4_neg n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+DECOMP odd_medcurve_cost0.005_2022-2025_full n=4 win=4 loss=0 zero=0 win_share=1.0000 sum_win_ret=0.6410 sum_loss_ret=0.0000 both_pos_share_wins=1.0000 single_pos_win=0 single_pos_share_wins=0.0000 resid_med=0.00849 resid_abs_med=0.01008 resid_abs_max=0.01797
+CAT odd_medcurve_cost0.005_2022-2025_full both_pos n=4 share_all=1.0000 win=4 loss=0 zero=0 win_rate_in_cat=1.0 share_of_wins=1.0 share_of_losses=None mean_merged=0.16024243637858476 med_merged=0.1717850947505979 mean_win=0.16024243637858476 med_win=0.1717850947505979 sum_win=0.6410 share_sum_win=1.0 mean_cold=0.17954688858018225 mean_w4=0.12552953429159674 mean_cold_win=0.17954688858018225 mean_w4_win=0.12552953429159674
+CAT odd_medcurve_cost0.005_2022-2025_full cold_only_pos n=0 share_all=0.0000 win=0 loss=0 zero=0 win_rate_in_cat=None share_of_wins=0.0 share_of_losses=None mean_merged=None med_merged=None mean_win=None med_win=None sum_win=0.0000 share_sum_win=0.0 mean_cold=None mean_w4=None mean_cold_win=None mean_w4_win=None win_other_zero=0 win_other_neg=0 win_pos_over_absneg_med=None
+CAT odd_medcurve_cost0.005_2022-2025_full w4_only_pos n=0 share_all=0.0000 win=0 loss=0 zero=0 win_rate_in_cat=None share_of_wins=0.0 share_of_losses=None mean_merged=None med_merged=None mean_win=None med_win=None sum_win=0.0000 share_sum_win=0.0 mean_cold=None mean_w4=None mean_cold_win=None mean_w4_win=None win_other_zero=0 win_other_neg=0 win_pos_over_absneg_med=None
+CAT odd_medcurve_cost0.005_2022-2025_full neither_pos n=0 share_all=0.0000 win=0 loss=0 zero=0 win_rate_in_cat=None share_of_wins=0.0 share_of_losses=None mean_merged=None med_merged=None mean_win=None med_win=None sum_win=0.0000 share_sum_win=0.0 mean_cold=None mean_w4=None mean_cold_win=None mean_w4_win=None
+GRID odd_medcurve_cost0.005_2022-2025_full cold_pos_w4_pos n=4 win=4 loss=0 zero=0 win_rate=1.0 mean_merged=0.16024243637858476
+GRID odd_medcurve_cost0.005_2022-2025_full cold_pos_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_medcurve_cost0.005_2022-2025_full cold_pos_w4_neg n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_medcurve_cost0.005_2022-2025_full cold_zero_w4_pos n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_medcurve_cost0.005_2022-2025_full cold_zero_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_medcurve_cost0.005_2022-2025_full cold_zero_w4_neg n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_medcurve_cost0.005_2022-2025_full cold_neg_w4_pos n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_medcurve_cost0.005_2022-2025_full cold_neg_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_medcurve_cost0.005_2022-2025_full cold_neg_w4_neg n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+DECOMP odd_perseed_pooled_cost0.005 n=180 win=173 loss=7 zero=0 win_share=0.9611 sum_win_ret=24.7761 sum_loss_ret=-0.0917 both_pos_share_wins=0.8035 single_pos_win=32 single_pos_share_wins=0.1850 resid_med=0.00648 resid_abs_med=0.00742 resid_abs_max=0.01990
+CAT odd_perseed_pooled_cost0.005 both_pos n=139 share_all=0.7722 win=139 loss=0 zero=0 win_rate_in_cat=1.0 share_of_wins=0.8034682080924855 share_of_losses=0.0 mean_merged=0.16457601647958878 med_merged=0.15085964258900297 mean_win=0.16457601647958878 med_win=0.15085964258900297 sum_win=22.8761 share_sum_win=0.9233102982569944 mean_cold=0.15179368483841849 mean_w4=0.16721101519088477 mean_cold_win=0.15179368483841849 mean_w4_win=0.16721101519088477
+CAT odd_perseed_pooled_cost0.005 cold_only_pos n=11 share_all=0.0611 win=9 loss=2 zero=0 win_rate_in_cat=0.8181818181818182 share_of_wins=0.05202312138728324 share_of_losses=0.2857142857142857 mean_merged=0.023127108021797273 med_merged=0.029229074134477173 mean_win=0.028388099079326625 med_win=0.029229074134477395 sum_win=0.2555 share_sum_win=0.010312053438454358 mean_cold=0.09094703401976534 mean_w4=-0.07124248995248565 mean_cold_win=0.09094703401976534 mean_w4_win=-0.06186228732466248 win_other_zero=0 win_other_neg=9 win_pos_over_absneg_med=1.5059848429842084
+CAT odd_perseed_pooled_cost0.005 w4_only_pos n=23 share_all=0.1278 win=23 loss=0 zero=0 win_rate_in_cat=1.0 share_of_wins=0.1329479768786127 share_of_losses=0.0 mean_merged=0.07119452608594878 med_merged=0.06817450692349003 mean_win=0.07119452608594878 med_win=0.06817450692349003 sum_win=1.6375 share_sum_win=0.06609076405128285 mean_cold=-0.01990048077630524 mean_w4=0.12941312030794674 mean_cold_win=-0.01990048077630524 mean_w4_win=0.12941312030794674 win_other_zero=0 win_other_neg=23 win_pos_over_absneg_med=6.315513908343416
+CAT odd_perseed_pooled_cost0.005 neither_pos n=7 share_all=0.0389 win=2 loss=5 zero=0 win_rate_in_cat=0.2857142857142857 share_of_wins=0.011560693641618497 share_of_losses=0.7142857142857143 mean_merged=-0.011929645720741575 med_merged=-0.00841873731476328 mean_win=0.0035539423787995794 med_win=0.0035539423787995794 sum_win=0.0071 share_sum_win=0.0002868842532683999 mean_cold=-0.01990048077630524 mean_w4=-0.03800635190968132 mean_cold_win=-0.01990048077630524 mean_w4_win=-0.009250298492831655
+GRID odd_perseed_pooled_cost0.005 cold_pos_w4_pos n=139 win=139 loss=0 zero=0 win_rate=1.0 mean_merged=0.16457601647958878
+GRID odd_perseed_pooled_cost0.005 cold_pos_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_perseed_pooled_cost0.005 cold_pos_w4_neg n=11 win=9 loss=2 zero=0 win_rate=0.8181818181818182 mean_merged=0.023127108021797273
+GRID odd_perseed_pooled_cost0.005 cold_zero_w4_pos n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_perseed_pooled_cost0.005 cold_zero_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_perseed_pooled_cost0.005 cold_zero_w4_neg n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_perseed_pooled_cost0.005 cold_neg_w4_pos n=23 win=23 loss=0 zero=0 win_rate=1.0 mean_merged=0.07119452608594878
+GRID odd_perseed_pooled_cost0.005 cold_neg_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_perseed_pooled_cost0.005 cold_neg_w4_neg n=7 win=2 loss=5 zero=0 win_rate=0.2857142857142857 mean_merged=-0.011929645720741575
+PERSEED odd cost=0.005 win_share med=1.0000 both_share med=0.8333 p10=0.6667 p90=1.0000 single_share med=0.1667 cold_only med=0.0000 w4_only med=0.1667 neither med=0.0000
+BASELINE odd cost=0.01 merge_med=1.4534 p10=1.3338 p90=1.5746 mdd_seed_med=-0.1660 mdd_worst=-0.2003 seg21-23=1.3042 seg24-26=1.1018 yrs=2021:1.0788,2022:1.0798,2023:1.1563,2024:1.0070,2025:1.1415,2026:0.9716 det_cold=1.3622 cold_seg=1.0771/1.2646 w4_term_med=1.3602 w4_p10=1.1414 w4_p90=1.5890 w4_seg=1.5076/0.8769 eqw=1.3569 diff_vs_eqw=+0.0965 ratio_vs_eqw=1.0711 cold_trades=512 w4_trades_med=97
+YEAR odd cost=0.01 merged win_share=0.8333 mean=0.06607 p50=0.0793 min=-0.0353 max=0.1415 worst2=-0.0117 best2=0.1305 | cold win=0.6667 zero=0.0000 | w4 win=0.5000 zero=0.0000 neg=0.5000 | eqw win=0.6667
+DECOMP odd_medcurve_cost0.01 n=6 win=5 loss=1 zero=0 win_share=0.8333 sum_win_ret=0.4316 sum_loss_ret=-0.0353 both_pos_share_wins=0.4000 single_pos_win=3 single_pos_share_wins=0.6000 resid_med=0.00854 resid_abs_med=0.00857 resid_abs_max=0.01687
+CAT odd_medcurve_cost0.01 both_pos n=2 share_all=0.3333 win=2 loss=0 zero=0 win_rate_in_cat=1.0 share_of_wins=0.4 share_of_losses=0.0 mean_merged=0.0996961676721958 med_merged=0.0996961676721958 mean_win=0.0996961676721958 med_win=0.0996961676721958 sum_win=0.1994 share_sum_win=0.4619380768325296 mean_cold=0.04615829390518267 mean_w4=0.1383641415782686 mean_cold_win=0.04615829390518267 mean_w4_win=0.1383641415782686
+CAT odd_medcurve_cost0.01 cold_only_pos n=2 share_all=0.3333 win=2 loss=0 zero=0 win_rate_in_cat=1.0 share_of_wins=0.4 share_of_losses=0.0 mean_merged=0.07672155099927491 med_merged=0.07672155099927491 mean_win=0.07672155099927491 med_win=0.07672155099927491 sum_win=0.1534 share_sum_win=0.3554861390133244 mean_cold=0.16873937335970113 mean_w4=-0.03004378871433344 mean_cold_win=0.16873937335970113 mean_w4_win=-0.03004378871433344 win_other_zero=0 win_other_neg=2 win_pos_over_absneg_med=10.167884713726885
+CAT odd_medcurve_cost0.01 w4_only_pos n=1 share_all=0.1667 win=1 loss=0 zero=0 win_rate_in_cat=1.0 share_of_wins=0.2 share_of_losses=0.0 mean_merged=0.07880755842741816 med_merged=0.07880755842741816 mean_win=0.07880755842741816 med_win=0.07880755842741816 sum_win=0.0788 share_sum_win=0.18257578415414608 mean_cold=-0.015343054420411506 mean_w4=0.16880848663488357 mean_cold_win=-0.015343054420411506 mean_w4_win=0.16880848663488357 win_other_zero=0 win_other_neg=1 win_pos_over_absneg_med=11.002273863430387
+CAT odd_medcurve_cost0.01 neither_pos n=1 share_all=0.1667 win=0 loss=1 zero=0 win_rate_in_cat=0.0 share_of_wins=0.0 share_of_losses=1.0 mean_merged=-0.035251683373715204 med_merged=-0.035251683373715204 mean_win=None med_win=None sum_win=0.0000 share_sum_win=0.0 mean_cold=-0.06186365651615877 mean_w4=-0.04076059218026118 mean_cold_win=None mean_w4_win=None
+GRID odd_medcurve_cost0.01 cold_pos_w4_pos n=2 win=2 loss=0 zero=0 win_rate=1.0 mean_merged=0.0996961676721958
+GRID odd_medcurve_cost0.01 cold_pos_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_medcurve_cost0.01 cold_pos_w4_neg n=2 win=2 loss=0 zero=0 win_rate=1.0 mean_merged=0.07672155099927491
+GRID odd_medcurve_cost0.01 cold_zero_w4_pos n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_medcurve_cost0.01 cold_zero_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_medcurve_cost0.01 cold_zero_w4_neg n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_medcurve_cost0.01 cold_neg_w4_pos n=1 win=1 loss=0 zero=0 win_rate=1.0 mean_merged=0.07880755842741816
+GRID odd_medcurve_cost0.01 cold_neg_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_medcurve_cost0.01 cold_neg_w4_neg n=1 win=0 loss=1 zero=0 win_rate=0.0 mean_merged=-0.035251683373715204
+DECOMP odd_perseed_pooled_cost0.01 n=180 win=147 loss=33 zero=0 win_share=0.8167 sum_win_ret=13.5854 sum_loss_ret=-1.5780 both_pos_share_wins=0.3673 single_pos_win=93 single_pos_share_wins=0.6327 resid_med=0.00569 resid_abs_med=0.00652 resid_abs_max=0.01904
+CAT odd_perseed_pooled_cost0.01 both_pos n=54 share_all=0.3000 win=54 loss=0 zero=0 win_rate_in_cat=1.0 share_of_wins=0.3673469387755102 share_of_losses=0.0 mean_merged=0.112086403774654 med_merged=0.10658714384428603 mean_win=0.112086403774654 med_win=0.10658714384428603 sum_win=6.0527 share_sum_win=0.44552836933443424 mean_cold=0.03917828608111963 mean_w4=0.17277112832010297 mean_cold_win=0.03917828608111963 mean_w4_win=0.17277112832010297
+CAT odd_perseed_pooled_cost0.01 cold_only_pos n=66 share_all=0.3667 win=55 loss=11 zero=0 win_rate_in_cat=0.8333333333333334 share_of_wins=0.3741496598639456 share_of_losses=0.3333333333333333 mean_merged=0.06841270308538429 med_merged=0.04334294363134816 mean_win=0.08968558991651976 med_win=0.14151165808454902 sum_win=4.9327 share_sum_win=0.3630897815580036 mean_cold=0.16330655435625105 mean_w4=-0.04008560986738072 mean_cold_win=0.1890237435504265 mean_w4_win=-0.021212503631807447 win_other_zero=0 win_other_neg=55 win_pos_over_absneg_med=19.55740419606907
+CAT odd_perseed_pooled_cost0.01 w4_only_pos n=41 share_all=0.2278 win=38 loss=3 zero=0 win_rate_in_cat=0.926829268292683 share_of_wins=0.2585034013605442 share_of_losses=0.09090909090909091 mean_merged=0.06279691588064895 med_merged=0.07880755842741816 mean_win=0.06842085259102532 med_win=0.07880755842741816 sum_win=2.6000 share_sum_win=0.19138184910756212 mean_cold=-0.027824191568051018 mean_w4=0.14100272970178923 mean_cold_win=-0.025136865387937246 mean_w4_win=0.15138380353503117 win_other_zero=0 win_other_neg=38 win_pos_over_absneg_med=11.002273863430387
+CAT odd_perseed_pooled_cost0.01 neither_pos n=19 share_all=0.1056 win=0 loss=19 zero=0 win_rate_in_cat=0.0 share_of_wins=0.0 share_of_losses=0.5757575757575758 mean_merged=-0.059749876457521243 med_merged=-0.06604899439982392 mean_win=None med_win=None sum_win=0.0000 share_sum_win=0.0 mean_cold=-0.06186365651615877 mean_w4=-0.09075298769800506 mean_cold_win=None mean_w4_win=None
+GRID odd_perseed_pooled_cost0.01 cold_pos_w4_pos n=54 win=54 loss=0 zero=0 win_rate=1.0 mean_merged=0.112086403774654
+GRID odd_perseed_pooled_cost0.01 cold_pos_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_perseed_pooled_cost0.01 cold_pos_w4_neg n=66 win=55 loss=11 zero=0 win_rate=0.8333333333333334 mean_merged=0.06841270308538429
+GRID odd_perseed_pooled_cost0.01 cold_zero_w4_pos n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_perseed_pooled_cost0.01 cold_zero_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_perseed_pooled_cost0.01 cold_zero_w4_neg n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_perseed_pooled_cost0.01 cold_neg_w4_pos n=41 win=38 loss=3 zero=0 win_rate=0.926829268292683 mean_merged=0.06279691588064895
+GRID odd_perseed_pooled_cost0.01 cold_neg_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID odd_perseed_pooled_cost0.01 cold_neg_w4_neg n=19 win=0 loss=19 zero=0 win_rate=0.0 mean_merged=-0.059749876457521243
+PERSEED odd cost=0.01 win_share med=0.8333 both_share med=0.4000 p10=0.2000 p90=0.5000 single_share med=0.6000 cold_only med=0.4000 w4_only med=0.2250 neither med=0.0000
+FUNNEL COLD even univ_main=1685 elig_stockdays=1913930 cand_stockdays=3954 gate_open_days=817/1430 tradable_stockdays=2822
+FUNNEL W4 even signals=123 signal_entry_days=103 band=[0.96,0.97] rp60<=0.5
+BASELINE even cost=0.0025 merge_med=2.4325 p10=2.2757 p90=2.5682 mdd_seed_med=-0.1869 mdd_worst=-0.2083 seg21-23=1.6715 seg24-26=1.4583 yrs=2021:1.1822,2022:1.3540,2023:1.0649,2024:1.0316,2025:1.4249,2026:0.9863 det_cold=2.6086 cold_seg=1.3802/1.8900 w4_term_med=2.0402 w4_p10=1.7934 w4_p90=2.2725 w4_seg=1.9516/1.0504 eqw=1.3691 diff_vs_eqw=+1.0634 ratio_vs_eqw=1.7767 cold_trades=495 w4_trades_med=85
+YEAR even cost=0.0025 merged win_share=0.8333 mean=0.17057 p50=0.1235 min=-0.0145 max=0.4315 worst2=0.0085 best2=0.3796 | cold win=1.0000 zero=0.0000 | w4 win=0.8333 zero=0.0000 neg=0.1667 | eqw win=0.6667
+DECOMP even_medcurve_cost0.0025 n=6 win=5 loss=1 zero=0 win_share=0.8333 sum_win_ret=1.0379 sum_loss_ret=-0.0145 both_pos_share_wins=1.0000 single_pos_win=0 single_pos_share_wins=0.0000 resid_med=0.00543 resid_abs_med=0.01094 resid_abs_max=0.01461
+CAT even_medcurve_cost0.0025 both_pos n=5 share_all=0.8333 win=5 loss=0 zero=0 win_rate_in_cat=1.0 share_of_wins=1.0 share_of_losses=0.0 mean_merged=0.20758979219429388 med_merged=0.18217663334634082 mean_win=0.20758979219429388 med_win=0.18217663334634082 sum_win=1.0379 share_sum_win=1.0 mean_cold=0.17642785076830453 mean_w4=0.223358409544145 mean_cold_win=0.17642785076830453 mean_w4_win=0.223358409544145
+CAT even_medcurve_cost0.0025 cold_only_pos n=1 share_all=0.1667 win=0 loss=1 zero=0 win_rate_in_cat=0.0 share_of_wins=0.0 share_of_losses=1.0 mean_merged=-0.0145457264689961 med_merged=-0.0145457264689961 mean_win=None med_win=None sum_win=0.0000 share_sum_win=0.0 mean_cold=0.23310881138824735 mean_w4=-0.2329818962276251 mean_cold_win=None mean_w4_win=None win_other_zero=0 win_other_neg=0 win_pos_over_absneg_med=None
+CAT even_medcurve_cost0.0025 w4_only_pos n=0 share_all=0.0000 win=0 loss=0 zero=0 win_rate_in_cat=None share_of_wins=0.0 share_of_losses=0.0 mean_merged=None med_merged=None mean_win=None med_win=None sum_win=0.0000 share_sum_win=0.0 mean_cold=None mean_w4=None mean_cold_win=None mean_w4_win=None win_other_zero=0 win_other_neg=0 win_pos_over_absneg_med=None
+CAT even_medcurve_cost0.0025 neither_pos n=0 share_all=0.0000 win=0 loss=0 zero=0 win_rate_in_cat=None share_of_wins=0.0 share_of_losses=0.0 mean_merged=None med_merged=None mean_win=None med_win=None sum_win=0.0000 share_sum_win=0.0 mean_cold=None mean_w4=None mean_cold_win=None mean_w4_win=None
+GRID even_medcurve_cost0.0025 cold_pos_w4_pos n=5 win=5 loss=0 zero=0 win_rate=1.0 mean_merged=0.20758979219429388
+GRID even_medcurve_cost0.0025 cold_pos_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_medcurve_cost0.0025 cold_pos_w4_neg n=1 win=0 loss=1 zero=0 win_rate=0.0 mean_merged=-0.0145457264689961
+GRID even_medcurve_cost0.0025 cold_zero_w4_pos n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_medcurve_cost0.0025 cold_zero_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_medcurve_cost0.0025 cold_zero_w4_neg n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_medcurve_cost0.0025 cold_neg_w4_pos n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_medcurve_cost0.0025 cold_neg_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_medcurve_cost0.0025 cold_neg_w4_neg n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+DECOMP even_perseed_pooled_cost0.0025 n=180 win=159 loss=21 zero=0 win_share=0.8833 sum_win_ret=31.1647 sum_loss_ret=-0.4282 both_pos_share_wins=0.9434 single_pos_win=9 single_pos_share_wins=0.0566 resid_med=0.00573 resid_abs_med=0.00906 resid_abs_max=0.02318
+CAT even_perseed_pooled_cost0.0025 both_pos n=150 share_all=0.8333 win=150 loss=0 zero=0 win_rate_in_cat=1.0 share_of_wins=0.9433962264150944 share_of_losses=0.0 mean_merged=0.20640032902322608 med_merged=0.18217663334634082 mean_win=0.20640032902322608 med_win=0.18217663334634082 sum_win=30.9600 share_sum_win=0.9934326928495348 mean_cold=0.17642785076830456 mean_w4=0.22156971974415696 mean_cold_win=0.17642785076830456 mean_w4_win=0.22156971974415696
+CAT even_perseed_pooled_cost0.0025 cold_only_pos n=30 share_all=0.1667 win=9 loss=21 zero=0 win_rate_in_cat=0.3 share_of_wins=0.05660377358490566 share_of_losses=1.0 mean_merged=-0.007450994456246093 med_merged=-0.013713570224243354 mean_win=0.02274091921222711 med_win=0.02226685813562157 sum_win=0.2047 share_sum_win=0.006567307150465138 mean_cold=0.23310881138824727 mean_w4=-0.2210087303132152 mean_cold_win=0.23310881138824735 mean_w4_win=-0.17280512441202414 win_other_zero=0 win_other_neg=9 win_pos_over_absneg_med=1.3381188790916028
+CAT even_perseed_pooled_cost0.0025 w4_only_pos n=0 share_all=0.0000 win=0 loss=0 zero=0 win_rate_in_cat=None share_of_wins=0.0 share_of_losses=0.0 mean_merged=None med_merged=None mean_win=None med_win=None sum_win=0.0000 share_sum_win=0.0 mean_cold=None mean_w4=None mean_cold_win=None mean_w4_win=None win_other_zero=0 win_other_neg=0 win_pos_over_absneg_med=None
+CAT even_perseed_pooled_cost0.0025 neither_pos n=0 share_all=0.0000 win=0 loss=0 zero=0 win_rate_in_cat=None share_of_wins=0.0 share_of_losses=0.0 mean_merged=None med_merged=None mean_win=None med_win=None sum_win=0.0000 share_sum_win=0.0 mean_cold=None mean_w4=None mean_cold_win=None mean_w4_win=None
+GRID even_perseed_pooled_cost0.0025 cold_pos_w4_pos n=150 win=150 loss=0 zero=0 win_rate=1.0 mean_merged=0.20640032902322608
+GRID even_perseed_pooled_cost0.0025 cold_pos_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_perseed_pooled_cost0.0025 cold_pos_w4_neg n=30 win=9 loss=21 zero=0 win_rate=0.3 mean_merged=-0.007450994456246093
+GRID even_perseed_pooled_cost0.0025 cold_zero_w4_pos n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_perseed_pooled_cost0.0025 cold_zero_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_perseed_pooled_cost0.0025 cold_zero_w4_neg n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_perseed_pooled_cost0.0025 cold_neg_w4_pos n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_perseed_pooled_cost0.0025 cold_neg_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_perseed_pooled_cost0.0025 cold_neg_w4_neg n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+PERSEED even cost=0.0025 win_share med=0.8333 both_share med=1.0000 p10=0.8333 p90=1.0000 single_share med=0.0000 cold_only med=0.0000 w4_only med=0.0000 neither med=0.0000
+BASELINE even cost=0.005 merge_med=2.0583 p10=1.9256 p90=2.1725 mdd_seed_med=-0.1987 mdd_worst=-0.2196 seg21-23=1.5509 seg24-26=1.3292 yrs=2021:1.1571,2022:1.3038,2023:1.0484,2024:1.0035,2025:1.3905,2026:0.9478 det_cold=2.2684 cold_seg=1.2820/1.7694 w4_term_med=1.6787 w4_p10=1.4756 w4_p90=1.8698 w4_seg=1.8086/0.9316 eqw=1.3691 diff_vs_eqw=+0.6892 ratio_vs_eqw=1.5034 cold_trades=495 w4_trades_med=85
+YEAR even cost=0.005 merged win_share=0.8333 mean=0.13852 p50=0.1028 min=-0.0532 max=0.3970 worst2=-0.0249 best2=0.3377 | cold win=0.6667 zero=0.0000 | w4 win=0.6667 zero=0.0000 neg=0.3333 | eqw win=0.6667
+REPRO_ASSERT even merge_med05=2.0583 expect=2.0583 det05=2.2684 expect=2.2684 eqw=1.3691 win05=0.8333 expect=0.8333 OK
+DECOMP even_medcurve_cost0.005 n=6 win=5 loss=1 zero=0 win_share=0.8333 sum_win_ret=0.8844 sum_loss_ret=-0.0532 both_pos_share_wins=0.6000 single_pos_win=1 single_pos_share_wins=0.2000 resid_med=0.00537 resid_abs_med=0.01073 resid_abs_max=0.01952
+CAT even_medcurve_cost0.005 both_pos n=3 share_all=0.5000 win=3 loss=0 zero=0 win_rate_in_cat=1.0 share_of_wins=0.6 share_of_losses=0.0 mean_merged=0.27748868954294315 med_merged=0.278428516923962 mean_win=0.27748868954294315 med_win=0.278428516923962 sum_win=0.8325 share_sum_win=0.9413149731434646 mean_cold=0.2526347324000579 mean_w4=0.2860201952411907 mean_cold_win=0.2526347324000579 mean_w4_win=0.2860201952411907
+CAT even_medcurve_cost0.005 cold_only_pos n=1 share_all=0.1667 win=0 loss=1 zero=0 win_rate_in_cat=0.0 share_of_wins=0.0 share_of_losses=1.0 mean_merged=-0.05322875657476023 med_merged=-0.05322875657476023 mean_win=None med_win=None sum_win=0.0000 share_sum_win=0.0 mean_cold=0.21376991243845778 mean_w4=-0.2811836838973608 mean_cold_win=None mean_w4_win=None win_other_zero=0 win_other_neg=0 win_pos_over_absneg_med=None
+CAT even_medcurve_cost0.005 w4_only_pos n=1 share_all=0.1667 win=1 loss=0 zero=0 win_rate_in_cat=1.0 share_of_wins=0.2 share_of_losses=0.0 mean_merged=0.04843941062362833 med_merged=0.04843941062362833 mean_win=0.04843941062362833 med_win=0.04843941062362833 sum_win=0.0484 share_sum_win=0.05477309433809021 mean_cold=-0.004215702032735358 mean_w4=0.10041000782697629 mean_cold_win=-0.004215702032735358 mean_w4_win=0.10041000782697629 win_other_zero=0 win_other_neg=1 win_pos_over_absneg_med=23.818098871144663
+CAT even_medcurve_cost0.005 neither_pos n=1 share_all=0.1667 win=1 loss=0 zero=0 win_rate_in_cat=1.0 share_of_wins=0.2 share_of_losses=0.0 mean_merged=0.003459576419459598 med_merged=0.003459576419459598 mean_win=0.003459576419459598 med_win=0.003459576419459598 sum_win=0.0035 share_sum_win=0.003911932518445228 mean_cold=-0.01741804455029139 mean_w4=-0.001405334100987865 mean_cold_win=-0.01741804455029139 mean_w4_win=-0.001405334100987865
+GRID even_medcurve_cost0.005 cold_pos_w4_pos n=3 win=3 loss=0 zero=0 win_rate=1.0 mean_merged=0.27748868954294315
+GRID even_medcurve_cost0.005 cold_pos_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_medcurve_cost0.005 cold_pos_w4_neg n=1 win=0 loss=1 zero=0 win_rate=0.0 mean_merged=-0.05322875657476023
+GRID even_medcurve_cost0.005 cold_zero_w4_pos n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_medcurve_cost0.005 cold_zero_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_medcurve_cost0.005 cold_zero_w4_neg n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_medcurve_cost0.005 cold_neg_w4_pos n=1 win=1 loss=0 zero=0 win_rate=1.0 mean_merged=0.04843941062362833
+GRID even_medcurve_cost0.005 cold_neg_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_medcurve_cost0.005 cold_neg_w4_neg n=1 win=1 loss=0 zero=0 win_rate=1.0 mean_merged=0.003459576419459598
+WINYEARS even both_pos 2021,2022,2025
+LOSSYEARS even both_pos none
+WINYEARS even cold_only_pos none
+LOSSYEARS even cold_only_pos 2026
+WINYEARS even w4_only_pos 2023
+LOSSYEARS even w4_only_pos none
+WINYEARS even neither_pos 2024
+LOSSYEARS even neither_pos none
+DECOMP even_medcurve_cost0.005_2021-2023 n=3 win=3 loss=0 zero=0 win_share=1.0000 sum_win_ret=0.4840 sum_loss_ret=0.0000 both_pos_share_wins=0.6667 single_pos_win=1 single_pos_share_wins=0.3333 resid_med=0.00215 resid_abs_med=0.00215 resid_abs_max=0.01375
+CAT even_medcurve_cost0.005_2021-2023 both_pos n=2 share_all=0.6667 win=2 loss=0 zero=0 win_rate_in_cat=1.0 share_of_wins=0.6666666666666666 share_of_losses=None mean_merged=0.21775584695293537 med_merged=0.21775584695293537 mean_win=0.21775584695293537 med_win=0.21775584695293537 sum_win=0.4355 share_sum_win=0.8999084614741782 mean_cold=0.1371247565622007 mean_w4=0.2824863064132608 mean_cold_win=0.1371247565622007 mean_w4_win=0.2824863064132608
+CAT even_medcurve_cost0.005_2021-2023 cold_only_pos n=0 share_all=0.0000 win=0 loss=0 zero=0 win_rate_in_cat=None share_of_wins=0.0 share_of_losses=None mean_merged=None med_merged=None mean_win=None med_win=None sum_win=0.0000 share_sum_win=0.0 mean_cold=None mean_w4=None mean_cold_win=None mean_w4_win=None win_other_zero=0 win_other_neg=0 win_pos_over_absneg_med=None
+CAT even_medcurve_cost0.005_2021-2023 w4_only_pos n=1 share_all=0.3333 win=1 loss=0 zero=0 win_rate_in_cat=1.0 share_of_wins=0.3333333333333333 share_of_losses=None mean_merged=0.04843941062362833 med_merged=0.04843941062362833 mean_win=0.04843941062362833 med_win=0.04843941062362833 sum_win=0.0484 share_sum_win=0.10009153852582173 mean_cold=-0.004215702032735358 mean_w4=0.10041000782697629 mean_cold_win=-0.004215702032735358 mean_w4_win=0.10041000782697629 win_other_zero=0 win_other_neg=1 win_pos_over_absneg_med=23.818098871144663
+CAT even_medcurve_cost0.005_2021-2023 neither_pos n=0 share_all=0.0000 win=0 loss=0 zero=0 win_rate_in_cat=None share_of_wins=0.0 share_of_losses=None mean_merged=None med_merged=None mean_win=None med_win=None sum_win=0.0000 share_sum_win=0.0 mean_cold=None mean_w4=None mean_cold_win=None mean_w4_win=None
+GRID even_medcurve_cost0.005_2021-2023 cold_pos_w4_pos n=2 win=2 loss=0 zero=0 win_rate=1.0 mean_merged=0.21775584695293537
+GRID even_medcurve_cost0.005_2021-2023 cold_pos_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_medcurve_cost0.005_2021-2023 cold_pos_w4_neg n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_medcurve_cost0.005_2021-2023 cold_zero_w4_pos n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_medcurve_cost0.005_2021-2023 cold_zero_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_medcurve_cost0.005_2021-2023 cold_zero_w4_neg n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_medcurve_cost0.005_2021-2023 cold_neg_w4_pos n=1 win=1 loss=0 zero=0 win_rate=1.0 mean_merged=0.04843941062362833
+GRID even_medcurve_cost0.005_2021-2023 cold_neg_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_medcurve_cost0.005_2021-2023 cold_neg_w4_neg n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+DECOMP even_medcurve_cost0.005_2024-2026 n=3 win=2 loss=1 zero=0 win_share=0.6667 sum_win_ret=0.4004 sum_loss_ret=-0.0532 both_pos_share_wins=0.5000 single_pos_win=0 single_pos_share_wins=0.0000 resid_med=0.00858 resid_abs_med=0.01287 resid_abs_max=0.01952
+CAT even_medcurve_cost0.005_2024-2026 both_pos n=1 share_all=0.3333 win=1 loss=0 zero=0 win_rate_in_cat=1.0 share_of_wins=0.5 share_of_losses=0.0 mean_merged=0.3969543747229587 med_merged=0.3969543747229587 mean_win=0.3969543747229587 med_win=0.3969543747229587 sum_win=0.3970 share_sum_win=0.9913600002957212 mean_cold=0.4836546840757723 mean_w4=0.2930879728970506 mean_cold_win=0.4836546840757723 mean_w4_win=0.2930879728970506
+CAT even_medcurve_cost0.005_2024-2026 cold_only_pos n=1 share_all=0.3333 win=0 loss=1 zero=0 win_rate_in_cat=0.0 share_of_wins=0.0 share_of_losses=1.0 mean_merged=-0.05322875657476023 med_merged=-0.05322875657476023 mean_win=None med_win=None sum_win=0.0000 share_sum_win=0.0 mean_cold=0.21376991243845778 mean_w4=-0.2811836838973608 mean_cold_win=None mean_w4_win=None win_other_zero=0 win_other_neg=0 win_pos_over_absneg_med=None
+CAT even_medcurve_cost0.005_2024-2026 w4_only_pos n=0 share_all=0.0000 win=0 loss=0 zero=0 win_rate_in_cat=None share_of_wins=0.0 share_of_losses=0.0 mean_merged=None med_merged=None mean_win=None med_win=None sum_win=0.0000 share_sum_win=0.0 mean_cold=None mean_w4=None mean_cold_win=None mean_w4_win=None win_other_zero=0 win_other_neg=0 win_pos_over_absneg_med=None
+CAT even_medcurve_cost0.005_2024-2026 neither_pos n=1 share_all=0.3333 win=1 loss=0 zero=0 win_rate_in_cat=1.0 share_of_wins=0.5 share_of_losses=0.0 mean_merged=0.003459576419459598 med_merged=0.003459576419459598 mean_win=0.003459576419459598 med_win=0.003459576419459598 sum_win=0.0035 share_sum_win=0.008639999704278796 mean_cold=-0.01741804455029139 mean_w4=-0.001405334100987865 mean_cold_win=-0.01741804455029139 mean_w4_win=-0.001405334100987865
+GRID even_medcurve_cost0.005_2024-2026 cold_pos_w4_pos n=1 win=1 loss=0 zero=0 win_rate=1.0 mean_merged=0.3969543747229587
+GRID even_medcurve_cost0.005_2024-2026 cold_pos_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_medcurve_cost0.005_2024-2026 cold_pos_w4_neg n=1 win=0 loss=1 zero=0 win_rate=0.0 mean_merged=-0.05322875657476023
+GRID even_medcurve_cost0.005_2024-2026 cold_zero_w4_pos n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_medcurve_cost0.005_2024-2026 cold_zero_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_medcurve_cost0.005_2024-2026 cold_zero_w4_neg n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_medcurve_cost0.005_2024-2026 cold_neg_w4_pos n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_medcurve_cost0.005_2024-2026 cold_neg_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_medcurve_cost0.005_2024-2026 cold_neg_w4_neg n=1 win=1 loss=0 zero=0 win_rate=1.0 mean_merged=0.003459576419459598
+DECOMP even_medcurve_cost0.005_2022-2025_full n=4 win=4 loss=0 zero=0 win_share=1.0000 sum_win_ret=0.7273 sum_loss_ret=0.0000 both_pos_share_wins=0.5000 single_pos_win=1 single_pos_share_wins=0.2500 resid_med=0.01073 resid_abs_med=0.01073 resid_abs_max=0.01375
+CAT even_medcurve_cost0.005_2022-2025_full both_pos n=2 share_all=0.5000 win=2 loss=0 zero=0 win_rate_in_cat=1.0 share_of_wins=0.5 share_of_losses=None mean_merged=0.33769144582346033 med_merged=0.33769144582346033 mean_win=0.33769144582346033 med_win=0.33769144582346033 sum_win=0.6754 share_sum_win=0.9286397907554507 mean_cold=0.34799373150505597 mean_w4=0.3050592159398029 mean_cold_win=0.34799373150505597 mean_w4_win=0.3050592159398029
+CAT even_medcurve_cost0.005_2022-2025_full cold_only_pos n=0 share_all=0.0000 win=0 loss=0 zero=0 win_rate_in_cat=None share_of_wins=0.0 share_of_losses=None mean_merged=None med_merged=None mean_win=None med_win=None sum_win=0.0000 share_sum_win=0.0 mean_cold=None mean_w4=None mean_cold_win=None mean_w4_win=None win_other_zero=0 win_other_neg=0 win_pos_over_absneg_med=None
+CAT even_medcurve_cost0.005_2022-2025_full w4_only_pos n=1 share_all=0.2500 win=1 loss=0 zero=0 win_rate_in_cat=1.0 share_of_wins=0.25 share_of_losses=None mean_merged=0.04843941062362833 med_merged=0.04843941062362833 mean_win=0.04843941062362833 med_win=0.04843941062362833 sum_win=0.0484 share_sum_win=0.06660335152427853 mean_cold=-0.004215702032735358 mean_w4=0.10041000782697629 mean_cold_win=-0.004215702032735358 mean_w4_win=0.10041000782697629 win_other_zero=0 win_other_neg=1 win_pos_over_absneg_med=23.818098871144663
+CAT even_medcurve_cost0.005_2022-2025_full neither_pos n=1 share_all=0.2500 win=1 loss=0 zero=0 win_rate_in_cat=1.0 share_of_wins=0.25 share_of_losses=None mean_merged=0.003459576419459598 med_merged=0.003459576419459598 mean_win=0.003459576419459598 med_win=0.003459576419459598 sum_win=0.0035 share_sum_win=0.004756857720270772 mean_cold=-0.01741804455029139 mean_w4=-0.001405334100987865 mean_cold_win=-0.01741804455029139 mean_w4_win=-0.001405334100987865
+GRID even_medcurve_cost0.005_2022-2025_full cold_pos_w4_pos n=2 win=2 loss=0 zero=0 win_rate=1.0 mean_merged=0.33769144582346033
+GRID even_medcurve_cost0.005_2022-2025_full cold_pos_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_medcurve_cost0.005_2022-2025_full cold_pos_w4_neg n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_medcurve_cost0.005_2022-2025_full cold_zero_w4_pos n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_medcurve_cost0.005_2022-2025_full cold_zero_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_medcurve_cost0.005_2022-2025_full cold_zero_w4_neg n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_medcurve_cost0.005_2022-2025_full cold_neg_w4_pos n=1 win=1 loss=0 zero=0 win_rate=1.0 mean_merged=0.04843941062362833
+GRID even_medcurve_cost0.005_2022-2025_full cold_neg_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_medcurve_cost0.005_2022-2025_full cold_neg_w4_neg n=1 win=1 loss=0 zero=0 win_rate=1.0 mean_merged=0.003459576419459598
+DECOMP even_perseed_pooled_cost0.005 n=180 win=151 loss=29 zero=0 win_share=0.8389 sum_win_ret=26.3587 sum_loss_ret=-1.3995 both_pos_share_wins=0.5960 single_pos_win=31 single_pos_share_wins=0.2053 resid_med=0.00569 resid_abs_med=0.00898 resid_abs_max=0.02842
+CAT even_perseed_pooled_cost0.005 both_pos n=90 share_all=0.5000 win=90 loss=0 zero=0 win_rate_in_cat=1.0 share_of_wins=0.5960264900662252 share_of_losses=0.0 mean_merged=0.2754584350826778 med_merged=0.3038214835897164 mean_win=0.2754584350826778 med_win=0.3038214835897164 sum_win=24.7913 share_sum_win=0.9405327521246952 mean_cold=0.2526347324000579 mean_w4=0.2827947870273047 mean_cold_win=0.2526347324000579 mean_w4_win=0.2827947870273047
+CAT even_perseed_pooled_cost0.005 cold_only_pos n=30 share_all=0.1667 win=1 loss=29 zero=0 win_rate_in_cat=0.03333333333333333 share_of_wins=0.006622516556291391 share_of_losses=1.0 mean_merged=-0.04629988760231848 med_merged=-0.05223299969378542 mean_win=0.01051216977881464 med_win=0.01051216977881464 sum_win=0.0105 share_sum_win=0.00039881152909907857 mean_cold=0.21376991243845786 mean_w4=-0.26977845116145366 mean_cold_win=0.21376991243845778 mean_w4_win=-0.17927532817798253 win_other_zero=0 win_other_neg=1 win_pos_over_absneg_med=1.1924112180468547
+CAT even_perseed_pooled_cost0.005 w4_only_pos n=30 share_all=0.1667 win=30 loss=0 zero=0 win_rate_in_cat=1.0 share_of_wins=0.1986754966887417 share_of_losses=0.0 mean_merged=0.04843941062362835 med_merged=0.048439410623628554 mean_win=0.04843941062362835 med_win=0.048439410623628554 sum_win=1.4532 share_sum_win=0.055130945825474606 mean_cold=-0.004215702032735358 mean_w4=0.10041000782697633 mean_cold_win=-0.004215702032735358 mean_w4_win=0.10041000782697633 win_other_zero=0 win_other_neg=30 win_pos_over_absneg_med=23.818098871144663
+CAT even_perseed_pooled_cost0.005 neither_pos n=30 share_all=0.1667 win=30 loss=0 zero=0 win_rate_in_cat=1.0 share_of_wins=0.1986754966887417 share_of_losses=0.0 mean_merged=0.003459576419459753 med_merged=0.00345957641945982 mean_win=0.003459576419459753 med_win=0.00345957641945982 sum_win=0.1038 share_sum_win=0.0039374905207308335 mean_cold=-0.01741804455029139 mean_w4=-0.001405334100987843 mean_cold_win=-0.01741804455029139 mean_w4_win=-0.001405334100987843
+GRID even_perseed_pooled_cost0.005 cold_pos_w4_pos n=90 win=90 loss=0 zero=0 win_rate=1.0 mean_merged=0.2754584350826778
+GRID even_perseed_pooled_cost0.005 cold_pos_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_perseed_pooled_cost0.005 cold_pos_w4_neg n=30 win=1 loss=29 zero=0 win_rate=0.03333333333333333 mean_merged=-0.04629988760231848
+GRID even_perseed_pooled_cost0.005 cold_zero_w4_pos n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_perseed_pooled_cost0.005 cold_zero_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_perseed_pooled_cost0.005 cold_zero_w4_neg n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_perseed_pooled_cost0.005 cold_neg_w4_pos n=30 win=30 loss=0 zero=0 win_rate=1.0 mean_merged=0.04843941062362835
+GRID even_perseed_pooled_cost0.005 cold_neg_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_perseed_pooled_cost0.005 cold_neg_w4_neg n=30 win=30 loss=0 zero=0 win_rate=1.0 mean_merged=0.003459576419459753
+PERSEED even cost=0.005 win_share med=0.8333 both_share med=0.6000 p10=0.6000 p90=0.6000 single_share med=0.2000 cold_only med=0.0000 w4_only med=0.2000 neither med=0.2000
+BASELINE even cost=0.01 merge_med=1.4745 p10=1.3793 p90=1.5557 mdd_seed_med=-0.2218 mdd_worst=-0.2491 seg21-23=1.3351 seg24-26=1.1050 yrs=2021:1.1084,2022:1.2089,2023:1.0163,2024:0.9496,2025:1.3244,2026:0.8765 det_cold=1.7179 cold_seg=1.1060/1.5532 w4_term_med=1.1350 w4_p10=0.9976 w4_p90=1.2664 w4_seg=1.5525/0.7323 eqw=1.3691 diff_vs_eqw=+0.1054 ratio_vs_eqw=1.0770 cold_trades=495 w4_trades_med=85
+YEAR even cost=0.01 merged win_share=0.6667 mean=0.07736 p50=0.0624 min=-0.1260 max=0.3306 worst2=-0.0882 best2=0.2579 | cold win=0.6667 zero=0.0000 | w4 win=0.6667 zero=0.0000 neg=0.3333 | eqw win=0.6667
+DECOMP even_medcurve_cost0.01 n=6 win=4 loss=2 zero=0 win_share=0.6667 sum_win_ret=0.6405 sum_loss_ret=-0.1764 both_pos_share_wins=0.7500 single_pos_win=1 single_pos_share_wins=0.2500 resid_med=0.00530 resid_abs_med=0.01036 resid_abs_max=0.02977
+CAT even_medcurve_cost0.01 both_pos n=3 share_all=0.5000 win=3 loss=0 zero=0 win_rate_in_cat=1.0 share_of_wins=0.75 share_of_losses=0.0 mean_merged=0.2080832646647829 med_merged=0.18518450676267229 mean_win=0.2080832646647829 med_win=0.18518450676267229 sum_win=0.6242 share_sum_win=0.9745567542731627 mean_cold=0.18849673925396812 mean_w4=0.21151859693470065 mean_cold_win=0.18849673925396812 mean_w4_win=0.21151859693470065
+CAT even_medcurve_cost0.01 cold_only_pos n=1 share_all=0.1667 win=0 loss=1 zero=0 win_rate_in_cat=0.0 share_of_wins=0.0 share_of_losses=0.5 mean_merged=-0.1260216589692369 med_merged=-0.1260216589692369 mean_win=None med_win=None sum_win=0.0000 share_sum_win=0.0 mean_cold=0.17642561438686988 mean_w4=-0.36892948557668837 mean_cold_win=None mean_w4_win=None win_other_zero=0 win_other_neg=0 win_pos_over_absneg_med=None
+CAT even_medcurve_cost0.01 w4_only_pos n=1 share_all=0.1667 win=1 loss=0 zero=0 win_rate_in_cat=1.0 share_of_wins=0.25 share_of_losses=0.0 mean_merged=0.01629760486896581 med_merged=0.01629760486896581 mean_win=0.01629760486896581 med_win=0.01629760486896581 sum_win=0.0163 share_sum_win=0.02544324572683735 mean_cold=-0.04566293582368397 mean_w4=0.07884441062497283 mean_cold_win=-0.04566293582368397 mean_w4_win=0.07884441062497283 win_other_zero=0 win_other_neg=1 win_pos_over_absneg_med=1.7266610042203778
+CAT even_medcurve_cost0.01 neither_pos n=1 share_all=0.1667 win=0 loss=1 zero=0 win_rate_in_cat=0.0 share_of_wins=0.0 share_of_losses=0.5 mean_merged=-0.05035806131027287 med_merged=-0.05035806131027287 mean_win=None med_win=None sum_win=0.0000 share_sum_win=0.0 mean_cold=-0.06297378071814153 mean_w4=-0.06221884383052456 mean_cold_win=None mean_w4_win=None
+GRID even_medcurve_cost0.01 cold_pos_w4_pos n=3 win=3 loss=0 zero=0 win_rate=1.0 mean_merged=0.2080832646647829
+GRID even_medcurve_cost0.01 cold_pos_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_medcurve_cost0.01 cold_pos_w4_neg n=1 win=0 loss=1 zero=0 win_rate=0.0 mean_merged=-0.1260216589692369
+GRID even_medcurve_cost0.01 cold_zero_w4_pos n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_medcurve_cost0.01 cold_zero_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_medcurve_cost0.01 cold_zero_w4_neg n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_medcurve_cost0.01 cold_neg_w4_pos n=1 win=1 loss=0 zero=0 win_rate=1.0 mean_merged=0.01629760486896581
+GRID even_medcurve_cost0.01 cold_neg_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_medcurve_cost0.01 cold_neg_w4_neg n=1 win=0 loss=1 zero=0 win_rate=0.0 mean_merged=-0.05035806131027287
+DECOMP even_perseed_pooled_cost0.01 n=180 win=120 loss=60 zero=0 win_share=0.6667 sum_win_ret=19.0261 sum_loss_ret=-5.0932 both_pos_share_wins=0.7500 single_pos_win=30 single_pos_share_wins=0.2500 resid_med=0.00566 resid_abs_med=0.00941 resid_abs_max=0.03917
+CAT even_perseed_pooled_cost0.01 both_pos n=90 share_all=0.5000 win=90 loss=0 zero=0 win_rate_in_cat=1.0 share_of_wins=0.75 share_of_losses=0.0 mean_merged=0.20596893620184026 med_merged=0.20887275332633826 mean_win=0.20596893620184026 med_win=0.20887275332633826 sum_win=18.5372 share_sum_win=0.9743022840543171 mean_cold=0.18849673925396815 mean_w4=0.2078858370652715 mean_cold_win=0.18849673925396815 mean_w4_win=0.2078858370652715
+CAT even_perseed_pooled_cost0.01 cold_only_pos n=30 share_all=0.1667 win=0 loss=30 zero=0 win_rate_in_cat=0.0 share_of_wins=0.0 share_of_losses=0.5 mean_merged=-0.1194166049258914 med_merged=-0.12348143255163802 mean_win=None med_win=None sum_win=0.0000 share_sum_win=0.0 mean_cold=0.17642561438686996 mean_w4=-0.3586402906698695 mean_cold_win=None mean_w4_win=None win_other_zero=0 win_other_neg=0 win_pos_over_absneg_med=None
+CAT even_perseed_pooled_cost0.01 w4_only_pos n=30 share_all=0.1667 win=30 loss=0 zero=0 win_rate_in_cat=1.0 share_of_wins=0.25 share_of_losses=0.0 mean_merged=0.01629760486896572 med_merged=0.01629760486896581 mean_win=0.01629760486896572 med_win=0.01629760486896581 sum_win=0.4889 share_sum_win=0.0256977159456828 mean_cold=-0.04566293582368397 mean_w4=0.07884441062497283 mean_cold_win=-0.04566293582368397 mean_w4_win=0.07884441062497283 win_other_zero=0 win_other_neg=30 win_pos_over_absneg_med=1.7266610042203778
+CAT even_perseed_pooled_cost0.01 neither_pos n=30 share_all=0.1667 win=0 loss=30 zero=0 win_rate_in_cat=0.0 share_of_wins=0.0 share_of_losses=0.5 mean_merged=-0.05035806131027254 med_merged=-0.050358061310272484 mean_win=None med_win=None sum_win=0.0000 share_sum_win=0.0 mean_cold=-0.06297378071814155 mean_w4=-0.062218843830524465 mean_cold_win=None mean_w4_win=None
+GRID even_perseed_pooled_cost0.01 cold_pos_w4_pos n=90 win=90 loss=0 zero=0 win_rate=1.0 mean_merged=0.20596893620184026
+GRID even_perseed_pooled_cost0.01 cold_pos_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_perseed_pooled_cost0.01 cold_pos_w4_neg n=30 win=0 loss=30 zero=0 win_rate=0.0 mean_merged=-0.1194166049258914
+GRID even_perseed_pooled_cost0.01 cold_zero_w4_pos n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_perseed_pooled_cost0.01 cold_zero_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_perseed_pooled_cost0.01 cold_zero_w4_neg n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_perseed_pooled_cost0.01 cold_neg_w4_pos n=30 win=30 loss=0 zero=0 win_rate=1.0 mean_merged=0.01629760486896572
+GRID even_perseed_pooled_cost0.01 cold_neg_w4_zero n=0 win=0 loss=0 zero=0 win_rate=None mean_merged=None
+GRID even_perseed_pooled_cost0.01 cold_neg_w4_neg n=30 win=0 loss=30 zero=0 win_rate=0.0 mean_merged=-0.05035806131027254
+PERSEED even cost=0.01 win_share med=0.6667 both_share med=0.7500 p10=0.7500 p90=0.7500 single_share med=0.2500 cold_only med=0.0000 w4_only med=0.2500 neither med=0.0000
+NOTE diagnostic only; no rule/threshold/split/weight change; formal_pass=0; execution/real slippage/rolling OOS 未核实
+DONE
