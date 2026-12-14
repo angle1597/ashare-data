@@ -1,0 +1,598 @@
+INPUT /home/hatch/workspace/18w-work/data/cache_full5_v2.npz sha256=d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605 bytes=83061558
+INPUT /home/hatch/workspace/18w-work/bs_aligned_v2.npz sha256=9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf bytes=28960007
+INPUT /home/hatch/workspace/18w-work/data/daily_bs.parquet sha256=4d6797284bb9cd15b0b4044c6f996a88a2e5af87bc4ee23774bc174cb2cc2fbc bytes=194997967
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446 main_odd=1761 main_even=1685 nav=2021-01-04..2026-11-30 ndays=1431
+NOTE 2600只诊断: W4偶2026Q2负季逐事件归因(可加期望log日贡献主判+LOEO中位交叉核对+信号构成, 奇同季对照)预注册见docstring; formal_pass=0不报过线; 执行/真实滑点/滚动样本外未核实
+NOTE 2584引擎原样: 五臂固定W4入场日拆解(随机主板/涨停池/涨停+低开带/涨停+其余过滤无带/W4) 事前写定见docstring; 不判五线不报过线候选, 正式过线=0; 执行/真实滑点/滚动样本外未核实
+EQW odd terminal=1.3569
+EQW even terminal=1.3691
+DIV_FUNNEL window_main_stockdays=4528548 events_y_gt_0.0005=14725 cash_only=14153 payer_stocks=2798 of main=3446
+DIV_VALIDATE cash_exdiv_close_ret mean=-0.0170 mean_y=0.0167 ret_plus_y_mean=-0.0003
+FUNNEL odd univ_main=1761 w4_signals=124 w4_signal_days=106 band=[0.96,0.97] rp60<=0.5 price>=3
+POOL odd randmain_2574 days=106/106 pool_sz med=1458 min=1316 max=1511 mean=1447.4
+POOL odd limitup_pool days=106/106 pool_sz med=24 min=5 max=73 mean=27.1
+POOL odd lu_band days=106/106 pool_sz med=2 min=1 max=5 mean=1.9
+POOL odd lu_other_noband days=106/106 pool_sz med=7 min=1 max=63 mean=10.2
+POOL odd w4 days=106/106 pool_sz med=1 min=1 max=3 mean=1.2
+POOL_OVERLAP odd w4_cands_inside_limitup_pool=124/124
+POOL_OVERLAP odd w4_cands_inside_lu_band=124/124
+POOL_OVERLAP odd w4_cands_inside_lu_other_noband=124/124
+ARM odd randmain_2574 cost=0.0025 med=0.8937 p10=0.5725 p90=1.1876 mean=0.8927 trades_med=96 lot_f_med=0.9555 div_trades_med=0 seeds=30 tax20
+ARM odd randmain_2574 cost=0.005 med=0.7122 p10=0.4579 p90=0.9515 mean=0.7140 trades_med=96 lot_f_med=0.9555 div_trades_med=0 seeds=30 tax20
+ARM odd randmain_2574 cost=0.01 med=0.4516 p10=0.2924 p90=0.6099 mean=0.4561 trades_med=96 lot_f_med=0.9555 div_trades_med=0 seeds=30 tax20
+ARM05 odd randmain_2574 mdd_medcurve=-0.3850 seg21-23=0.8545 seg24-26=0.8335 yrs=2021:1.0891,2022:0.7731,2023:1.0148,2024:0.8011,2025:1.1220,2026:0.9272 wk_t_vs0=-1.138 wk_t_diff_vs_eqw=-1.558 eqw_term=1.3569
+ARM odd limitup_pool cost=0.0025 med=0.3821 p10=0.1686 p90=0.8030 mean=0.4264 trades_med=95 lot_f_med=0.9536 div_trades_med=0 seeds=30 tax20
+ARM odd limitup_pool cost=0.005 med=0.3040 p10=0.1348 p90=0.6428 mean=0.3411 trades_med=95 lot_f_med=0.9536 div_trades_med=0 seeds=30 tax20
+ARM odd limitup_pool cost=0.01 med=0.1921 p10=0.0860 p90=0.4113 mean=0.2179 trades_med=95 lot_f_med=0.9536 div_trades_med=0 seeds=30 tax20
+ARM05 odd limitup_pool mdd_medcurve=-0.7277 seg21-23=0.6905 seg24-26=0.4402 yrs=2021:1.0621,2022:0.7104,2023:0.9152,2024:0.5391,2025:1.0912,2026:0.7483 wk_t_vs0=-2.729 wk_t_diff_vs_eqw=-2.843 eqw_term=1.3569
+ARM odd lu_band cost=0.0025 med=2.8314 p10=2.1576 p90=4.5429 mean=3.1676 trades_med=97 lot_f_med=0.9532 div_trades_med=0 seeds=30 tax20
+ARM odd lu_band cost=0.005 med=2.2635 p10=1.7296 p90=3.6461 mean=2.5382 trades_med=97 lot_f_med=0.9532 div_trades_med=0 seeds=30 tax20
+ARM odd lu_band cost=0.01 med=1.4444 p10=1.1098 p90=2.3451 mean=1.6272 trades_med=97 lot_f_med=0.9532 div_trades_med=0 seeds=30 tax20
+ARM05 odd lu_band mdd_medcurve=-0.2246 seg21-23=1.6841 seg24-26=1.3441 yrs=2021:1.0518,2022:1.2632,2023:1.2676,2024:1.0468,2025:1.1276,2026:1.1387 wk_t_vs0=1.872 wk_t_diff_vs_eqw=0.756 eqw_term=1.3569
+ARM odd lu_other_noband cost=0.0025 med=0.6750 p10=0.4008 p90=1.1412 mean=0.7132 trades_med=96 lot_f_med=0.9571 div_trades_med=0 seeds=30 tax20
+ARM odd lu_other_noband cost=0.005 med=0.5392 p10=0.3207 p90=0.9155 mean=0.5698 trades_med=96 lot_f_med=0.9571 div_trades_med=0 seeds=30 tax20
+ARM odd lu_other_noband cost=0.01 med=0.3431 p10=0.2035 p90=0.5882 mean=0.3630 trades_med=96 lot_f_med=0.9571 div_trades_med=0 seeds=30 tax20
+ARM05 odd lu_other_noband mdd_medcurve=-0.4862 seg21-23=0.8083 seg24-26=0.6671 yrs=2021:0.9780,2022:0.8717,2023:0.9481,2024:0.7668,2025:1.0409,2026:0.8357 wk_t_vs0=-1.383 wk_t_diff_vs_eqw=-1.834 eqw_term=1.3569
+ARM odd w4 cost=0.0025 med=2.6602 p10=2.2343 p90=3.0981 mean=2.6707 trades_med=97 lot_f_med=0.9520 div_trades_med=0 seeds=30 tax20
+ARM odd w4 cost=0.005 med=2.1283 p10=1.7870 p90=2.4812 mean=2.1375 trades_med=97 lot_f_med=0.9520 div_trades_med=0 seeds=30 tax20
+ARM odd w4 cost=0.01 med=1.3602 p10=1.1414 p90=1.5890 mean=1.3671 trades_med=97 lot_f_med=0.9520 div_trades_med=0 seeds=30 tax20
+ARM05 odd w4 mdd_medcurve=-0.2679 seg21-23=1.8440 seg24-26=1.1542 yrs=2021:1.2434,2022:1.1847,2023:1.2518,2024:1.0248,2025:1.0408,2026:1.0821 wk_t_vs0=1.537 wk_t_diff_vs_eqw=0.677 eqw_term=1.3569
+REPRO2580 odd limitup_med05=0.3040 expect=0.304 OK
+REPRO2574 odd w4_med05=2.1283 expect=2.1283 randmain_med05=0.7122 expect=0.7122 inc=+1.4161 expect=+1.4161 OK
+INC odd w4_vs_randmain_2574 cost=0.0025 inc_med_diff=+1.7665 (w4_med=2.6602 ctrl_med=0.8937 ctrl_p10=0.5725 ctrl_p90=1.1876) pair_frac30x30=1.0000 paired_seed_inc_med=+1.7987 mean=+1.7780 frac_pos=1.0000
+INC odd w4_vs_randmain_2574 cost=0.005 inc_med_diff=+1.4161 (w4_med=2.1283 ctrl_med=0.7122 ctrl_p10=0.4579 ctrl_p90=0.9515) pair_frac30x30=1.0000 paired_seed_inc_med=+1.4388 mean=+1.4235 frac_pos=1.0000
+INC odd w4_vs_randmain_2574 cost=0.01 inc_med_diff=+0.9087 (w4_med=1.3602 ctrl_med=0.4516 ctrl_p10=0.2924 ctrl_p90=0.6099) pair_frac30x30=1.0000 paired_seed_inc_med=+0.9193 mean=+0.9111 frac_pos=1.0000
+INC_WK odd w4_vs_randmain_2574 wk_t_medcurve_diff@0.5=2.026 nweeks=303
+INC odd w4_vs_limitup_pool cost=0.0025 inc_med_diff=+2.2781 (w4_med=2.6602 ctrl_med=0.3821 ctrl_p10=0.1686 ctrl_p90=0.8030) pair_frac30x30=1.0000 paired_seed_inc_med=+2.2649 mean=+2.2443 frac_pos=1.0000
+INC odd w4_vs_limitup_pool cost=0.005 inc_med_diff=+1.8243 (w4_med=2.1283 ctrl_med=0.3040 ctrl_p10=0.1348 ctrl_p90=0.6428) pair_frac30x30=1.0000 paired_seed_inc_med=+1.8139 mean=+1.7964 frac_pos=1.0000
+INC odd w4_vs_limitup_pool cost=0.01 inc_med_diff=+1.1681 (w4_med=1.3602 ctrl_med=0.1921 ctrl_p10=0.0860 ctrl_p90=0.4113) pair_frac30x30=1.0000 paired_seed_inc_med=+1.1617 mean=+1.1492 frac_pos=1.0000
+INC_WK odd w4_vs_limitup_pool wk_t_medcurve_diff@0.5=2.942 nweeks=303
+INC odd w4_vs_lu_band cost=0.0025 inc_med_diff=-0.1711 (w4_med=2.6602 ctrl_med=2.8314 ctrl_p10=2.1576 ctrl_p90=4.5429) pair_frac30x30=0.4222 paired_seed_inc_med=-0.3038 mean=-0.4969 frac_pos=0.3667
+INC odd w4_vs_lu_band cost=0.005 inc_med_diff=-0.1352 (w4_med=2.1283 ctrl_med=2.2635 ctrl_p10=1.7296 ctrl_p90=3.6461) pair_frac30x30=0.4222 paired_seed_inc_med=-0.2447 mean=-0.4007 frac_pos=0.3667
+INC odd w4_vs_lu_band cost=0.01 inc_med_diff=-0.0842 (w4_med=1.3602 ctrl_med=1.4444 ctrl_p10=1.1098 ctrl_p90=2.3451) pair_frac30x30=0.4167 paired_seed_inc_med=-0.1586 mean=-0.2601 frac_pos=0.3667
+INC_WK odd w4_vs_lu_band wk_t_medcurve_diff@0.5=-0.036 nweeks=303
+INC odd w4_vs_lu_other_noband cost=0.0025 inc_med_diff=+1.9852 (w4_med=2.6602 ctrl_med=0.6750 ctrl_p10=0.4008 ctrl_p90=1.1412) pair_frac30x30=1.0000 paired_seed_inc_med=+1.9776 mean=+1.9575 frac_pos=1.0000
+INC odd w4_vs_lu_other_noband cost=0.005 inc_med_diff=+1.5892 (w4_med=2.1283 ctrl_med=0.5392 ctrl_p10=0.3207 ctrl_p90=0.9155) pair_frac30x30=1.0000 paired_seed_inc_med=+1.5834 mean=+1.5678 frac_pos=1.0000
+INC odd w4_vs_lu_other_noband cost=0.01 inc_med_diff=+1.0171 (w4_med=1.3602 ctrl_med=0.3431 ctrl_p10=0.2035 ctrl_p90=0.5882) pair_frac30x30=1.0000 paired_seed_inc_med=+1.0134 mean=+1.0041 frac_pos=1.0000
+INC_WK odd w4_vs_lu_other_noband wk_t_medcurve_diff@0.5=2.540 nweeks=303
+DECOMP odd cost=0.0025 inc=+1.7665 = ctrl_weak+0.1063 + lu_after-0.6179 + band_shap+2.2172 + other_shap+0.0609 | orderA band+2.4492/other-0.1711 orderB other+0.2929/band+1.9852 | shares ctrl+0.060 lu-0.350 band+1.255 other+0.034
+DECOMP_LOG odd cost=0.0025 log_inc=+1.0908 = ctrl+0.1123 + lu-0.9620 + band_shap+1.6871 + other_shap+0.2533 | shares ctrl+0.103 lu-0.882 band+1.547 other+0.232
+DECOMP odd cost=0.005 inc=+1.4161 = ctrl_weak+0.2878 + lu_after-0.6960 + band_shap+1.7744 + other_shap+0.0500 | orderA band+1.9596/other-0.1352 orderB other+0.2352/band+1.5892 | shares ctrl+0.203 lu-0.491 band+1.253 other+0.035
+DECOMP_LOG odd cost=0.005 log_inc=+1.0947 = ctrl+0.3394 + lu-1.1908 + band_shap+1.6904 + other_shap+0.2557 | shares ctrl+0.310 lu-1.088 band+1.544 other+0.234
+DECOMP odd cost=0.01 inc=+0.9087 = ctrl_weak+0.5484 + lu_after-0.8079 + band_shap+1.1347 + other_shap+0.0334 | orderA band+1.2523/other-0.0842 orderB other+0.1510/band+1.0171 | shares ctrl+0.604 lu-0.889 band+1.249 other+0.037
+DECOMP_LOG odd cost=0.01 log_inc=+1.1027 = ctrl+0.7950 + lu-1.6499 + band_shap+1.6975 + other_shap+0.2600 | shares ctrl+0.721 lu-1.496 band+1.539 other+0.236
+CONTRAST_WK odd band_A_luband_vs_lu wk_t_medcurve_diff@0.5=3.375 nweeks=303
+CONTRAST_WK odd band_B_w4_vs_luother wk_t_medcurve_diff@0.5=2.540 nweeks=303
+CONTRAST_WK odd lu_vs_randmain wk_t_medcurve_diff@0.5=-2.191 nweeks=303
+CONTRAST_WK odd luother_vs_lu wk_t_medcurve_diff@0.5=1.294 nweeks=303
+REPRO2584_BAND odd band_shap05=+1.7744 expect=+1.7744 band_log05=+1.6904 expect=+1.6904 OK
+MEDCURVE_BAND odd year=2021 bandA_log=-0.0097 bandB_log=+0.2400 shap_log=+0.1151
+MEDCURVE_BAND odd year=2022 bandA_log=+0.5756 bandB_log=+0.3068 shap_log=+0.4412
+MEDCURVE_BAND odd year=2023 bandA_log=+0.3257 bandB_log=+0.2779 shap_log=+0.3018
+MEDCURVE_BAND odd year=2024 bandA_log=+0.6635 bandB_log=+0.2900 shap_log=+0.4767
+MEDCURVE_BAND odd year=2025 bandA_log=+0.0329 bandB_log=-0.0001 shap_log=+0.0164
+MEDCURVE_BAND odd year=2026 bandA_log=+0.4198 bandB_log=+0.2584 shap_log=+0.3391
+MEDCURVE_BAND_SUM odd sum6y_log=+1.6904 vs2584_log=+1.6904
+SIGNAL_Q odd 2021Q1 trading_days=58 w4_days_raw=7 w4_signals_raw=7 seg=2021-01-04..2021-03-31
+SIGNAL_Q odd 2021Q2 trading_days=60 w4_days_raw=2 w4_signals_raw=2 seg=2021-04-01..2021-06-30
+SIGNAL_Q odd 2021Q3 trading_days=64 w4_days_raw=3 w4_signals_raw=3 seg=2021-07-01..2021-09-30
+SIGNAL_Q odd 2021Q4 trading_days=61 w4_days_raw=2 w4_signals_raw=2 seg=2021-10-08..2021-12-31
+SIGNAL_Q odd 2022Q1 trading_days=58 w4_days_raw=7 w4_signals_raw=8 seg=2022-01-04..2022-03-31
+SIGNAL_Q odd 2022Q2 trading_days=59 w4_days_raw=11 w4_signals_raw=13 seg=2022-04-01..2022-06-30
+SIGNAL_Q odd 2022Q3 trading_days=65 w4_days_raw=4 w4_signals_raw=5 seg=2022-07-01..2022-09-30
+SIGNAL_Q odd 2022Q4 trading_days=60 w4_days_raw=5 w4_signals_raw=6 seg=2022-10-10..2022-12-30
+SIGNAL_Q odd 2023Q1 trading_days=59 w4_days_raw=0 w4_signals_raw=0 seg=2023-01-03..2023-03-31
+SIGNAL_Q odd 2023Q2 trading_days=59 w4_days_raw=2 w4_signals_raw=2 seg=2023-04-03..2023-06-30
+SIGNAL_Q odd 2023Q3 trading_days=64 w4_days_raw=2 w4_signals_raw=3 seg=2023-07-03..2023-09-28
+SIGNAL_Q odd 2023Q4 trading_days=60 w4_days_raw=2 w4_signals_raw=2 seg=2023-10-09..2023-12-29
+SIGNAL_Q odd 2024Q1 trading_days=58 w4_days_raw=4 w4_signals_raw=6 seg=2024-01-02..2024-03-29
+SIGNAL_Q odd 2024Q2 trading_days=59 w4_days_raw=7 w4_signals_raw=8 seg=2024-04-01..2024-06-28
+SIGNAL_Q odd 2024Q3 trading_days=64 w4_days_raw=3 w4_signals_raw=3 seg=2024-07-01..2024-09-30
+SIGNAL_Q odd 2024Q4 trading_days=61 w4_days_raw=1 w4_signals_raw=1 seg=2024-10-08..2024-12-31
+SIGNAL_Q odd 2025Q1 trading_days=57 w4_days_raw=7 w4_signals_raw=7 seg=2025-01-02..2025-03-31
+SIGNAL_Q odd 2025Q2 trading_days=60 w4_days_raw=5 w4_signals_raw=5 seg=2025-04-01..2025-06-30
+SIGNAL_Q odd 2025Q3 trading_days=66 w4_days_raw=1 w4_signals_raw=1 seg=2025-07-01..2025-09-30
+SIGNAL_Q odd 2025Q4 trading_days=60 w4_days_raw=0 w4_signals_raw=0 seg=2025-10-09..2025-12-31
+SIGNAL_Q odd 2026Q1 trading_days=56 w4_days_raw=4 w4_signals_raw=4 seg=2026-01-05..2026-03-31
+SIGNAL_Q odd 2026Q2 trading_days=60 w4_days_raw=6 w4_signals_raw=9 seg=2026-04-01..2026-06-30
+SIGNAL_Q odd 2026Q3 trading_days=65 w4_days_raw=15 w4_signals_raw=21 seg=2026-07-01..2026-09-30
+SIGNAL_Q odd 2026Q4 trading_days=38 w4_days_raw=6 w4_signals_raw=6 seg=2026-10-08..2026-11-30
+REPRO2589_W4DAYS odd yearly_inseg=[14, 27, 6, 15, 13, 31] OK
+FUNNEL_Q odd 2024Q1 trading_days=58 w4_days_inseg=4 excluded_seg_end=0 w4_signals_inseg=6 pool_cands randmain_2574=5765 limitup_pool=140 lu_band=8 lu_other_noband=79 w4=6 seg=2024-01-02..2024-03-29
+Q_ARM odd 2024Q1 randmain_2574 med05=0.9580 p10=0.8944 p90=1.0231 trades_med=4 w4days_inseg=4
+Q_ARM odd 2024Q1 limitup_pool med05=0.9047 p10=0.6332 p90=1.1828 trades_med=4 w4days_inseg=4
+Q_ARM odd 2024Q1 lu_band med05=0.9377 p10=0.8176 p90=1.0689 trades_med=4 w4days_inseg=4
+Q_ARM odd 2024Q1 lu_other_noband med05=0.9778 p10=0.8119 p90=1.1585 trades_med=4 w4days_inseg=4
+Q_ARM odd 2024Q1 w4 med05=0.9377 p10=0.8889 p90=0.9421 trades_med=4 w4days_inseg=4
+Q_BAND odd 2024Q1 cost=0.0025 bandA=+0.0329 bandB=-0.0407 shap=-0.0039 bandA_log=+0.0354 bandB_log=-0.0421 shap_log=-0.0033 med lu=0.9133 lu_band=0.9462 lu_other=0.9868 w4=0.9462
+Q_BAND odd 2024Q1 cost=0.005 bandA=+0.0330 bandB=-0.0401 shap=-0.0035 bandA_log=+0.0359 bandB_log=-0.0419 shap_log=-0.0030 med lu=0.9047 lu_band=0.9377 lu_other=0.9778 w4=0.9377
+Q_BAND odd 2024Q1 cost=0.01 bandA=+0.0333 bandB=-0.0389 shap=-0.0028 bandA_log=+0.0368 bandB_log=-0.0414 shap_log=-0.0023 med lu=0.8877 lu_band=0.9210 lu_other=0.9599 w4=0.9210
+FUNNEL_Q odd 2024Q2 trading_days=59 w4_days_inseg=7 excluded_seg_end=0 w4_signals_inseg=8 pool_cands randmain_2574=9924 limitup_pool=105 lu_band=11 lu_other_noband=40 w4=8 seg=2024-04-01..2024-06-28
+Q_ARM odd 2024Q2 randmain_2574 med05=0.9307 p10=0.8672 p90=0.9742 trades_med=7 w4days_inseg=7
+Q_ARM odd 2024Q2 limitup_pool med05=0.8284 p10=0.6469 p90=1.0153 trades_med=7 w4days_inseg=7
+Q_ARM odd 2024Q2 lu_band med05=1.1664 p10=1.0816 p90=1.3031 trades_med=7 w4days_inseg=7
+Q_ARM odd 2024Q2 lu_other_noband med05=0.8714 p10=0.7374 p90=1.0037 trades_med=7 w4days_inseg=7
+Q_ARM odd 2024Q2 w4 med05=1.2876 p10=1.1252 p90=1.2876 trades_med=7 w4days_inseg=7
+Q_BAND odd 2024Q2 cost=0.0025 bandA=+0.3443 bandB=+0.4230 shap=+0.3837 bandA_log=+0.3431 bandB_log=+0.3904 shap_log=+0.3668 med lu=0.8413 lu_band=1.1856 lu_other=0.8858 w4=1.3088
+Q_BAND odd 2024Q2 cost=0.005 bandA=+0.3380 bandB=+0.4162 shap=+0.3771 bandA_log=+0.3421 bandB_log=+0.3904 shap_log=+0.3663 med lu=0.8284 lu_band=1.1664 lu_other=0.8714 w4=1.2876
+Q_BAND odd 2024Q2 cost=0.01 bandA=+0.3256 bandB=+0.4028 shap=+0.3642 bandA_log=+0.3403 bandB_log=+0.3905 shap_log=+0.3654 med lu=0.8032 lu_band=1.1288 lu_other=0.8433 w4=1.2462
+FUNNEL_Q odd 2024Q3 trading_days=64 w4_days_inseg=3 excluded_seg_end=0 w4_signals_inseg=3 pool_cands randmain_2574=4203 limitup_pool=47 lu_band=3 lu_other_noband=20 w4=3 seg=2024-07-01..2024-09-30
+Q_ARM odd 2024Q3 randmain_2574 med05=0.9780 p10=0.9475 p90=1.0203 trades_med=3 w4days_inseg=3
+Q_ARM odd 2024Q3 limitup_pool med05=0.9138 p10=0.7811 p90=1.0624 trades_med=3 w4days_inseg=3
+Q_ARM odd 2024Q3 lu_band med05=0.9238 p10=0.9238 p90=0.9238 trades_med=3 w4days_inseg=3
+Q_ARM odd 2024Q3 lu_other_noband med05=0.9900 p10=0.8774 p90=1.0975 trades_med=3 w4days_inseg=3
+Q_ARM odd 2024Q3 w4 med05=0.9238 p10=0.9238 p90=0.9238 trades_med=3 w4days_inseg=3
+Q_BAND odd 2024Q3 cost=0.0025 bandA=+0.0098 bandB=-0.0669 shap=-0.0285 bandA_log=+0.0106 bandB_log=-0.0695 shap_log=-0.0294 med lu=0.9205 lu_band=0.9303 lu_other=0.9972 w4=0.9303
+Q_BAND odd 2024Q3 cost=0.005 bandA=+0.0100 bandB=-0.0663 shap=-0.0282 bandA_log=+0.0108 bandB_log=-0.0693 shap_log=-0.0292 med lu=0.9138 lu_band=0.9238 lu_other=0.9900 w4=0.9238
+Q_BAND odd 2024Q3 cost=0.01 bandA=+0.0102 bandB=-0.0650 shap=-0.0274 bandA_log=+0.0113 bandB_log=-0.0689 shap_log=-0.0288 med lu=0.9006 lu_band=0.9108 lu_other=0.9757 w4=0.9108
+FUNNEL_Q odd 2024Q4 trading_days=61 w4_days_inseg=1 excluded_seg_end=0 w4_signals_inseg=1 pool_cands randmain_2574=1485 limitup_pool=25 lu_band=2 lu_other_noband=7 w4=1 seg=2024-10-08..2024-12-31
+Q_ARM odd 2024Q4 randmain_2574 med05=0.9687 p10=0.9308 p90=0.9868 trades_med=1 w4days_inseg=1
+Q_ARM odd 2024Q4 limitup_pool med05=0.9595 p10=0.8595 p90=1.0506 trades_med=1 w4days_inseg=1
+Q_ARM odd 2024Q4 lu_band med05=1.0373 p10=0.9595 p90=1.0373 trades_med=1 w4days_inseg=1
+Q_ARM odd 2024Q4 lu_other_noband med05=0.9746 p10=0.9485 p90=0.9920 trades_med=1 w4days_inseg=1
+Q_ARM odd 2024Q4 w4 med05=0.9595 p10=0.9595 p90=0.9595 trades_med=1 w4days_inseg=1
+Q_BAND odd 2024Q4 cost=0.0025 bandA=+0.0778 bandB=-0.0152 shap=+0.0313 bandA_log=+0.0777 bandB_log=-0.0156 shap_log=+0.0310 med lu=0.9619 lu_band=1.0396 lu_other=0.9770 w4=0.9619
+Q_BAND odd 2024Q4 cost=0.005 bandA=+0.0778 bandB=-0.0152 shap=+0.0313 bandA_log=+0.0780 bandB_log=-0.0157 shap_log=+0.0311 med lu=0.9595 lu_band=1.0373 lu_other=0.9746 w4=0.9595
+Q_BAND odd 2024Q4 cost=0.01 bandA=+0.0779 bandB=-0.0152 shap=+0.0314 bandA_log=+0.0785 bandB_log=-0.0158 shap_log=+0.0313 med lu=0.9546 lu_band=1.0326 lu_other=0.9698 w4=0.9546
+FUNNEL_Q odd 2025Q1 trading_days=57 w4_days_inseg=7 excluded_seg_end=0 w4_signals_inseg=7 pool_cands randmain_2574=10353 limitup_pool=175 lu_band=11 lu_other_noband=43 w4=7 seg=2025-01-02..2025-03-31
+Q_ARM odd 2025Q1 randmain_2574 med05=1.0670 p10=1.0077 p90=1.1396 trades_med=6 w4days_inseg=7
+Q_ARM odd 2025Q1 limitup_pool med05=0.9667 p10=0.7797 p90=1.1308 trades_med=6 w4days_inseg=7
+Q_ARM odd 2025Q1 lu_band med05=1.0872 p10=0.9506 p90=1.1250 trades_med=6 w4days_inseg=7
+Q_ARM odd 2025Q1 lu_other_noband med05=1.0219 p10=0.9233 p90=1.1495 trades_med=6 w4days_inseg=7
+Q_ARM odd 2025Q1 w4 med05=1.0872 p10=1.0872 p90=1.0872 trades_med=6 w4days_inseg=7
+Q_BAND odd 2025Q1 cost=0.0025 bandA=+0.1221 bandB=+0.0654 shap=+0.0938 bandA_log=+0.1174 bandB_log=+0.0612 shap_log=+0.0893 med lu=0.9802 lu_band=1.1023 lu_other=1.0368 w4=1.1023
+Q_BAND odd 2025Q1 cost=0.005 bandA=+0.1205 bandB=+0.0653 shap=+0.0929 bandA_log=+0.1175 bandB_log=+0.0619 shap_log=+0.0897 med lu=0.9667 lu_band=1.0872 lu_other=1.0219 w4=1.0872
+Q_BAND odd 2025Q1 cost=0.01 bandA=+0.1173 bandB=+0.0650 shap=+0.0911 bandA_log=+0.1176 bandB_log=+0.0634 shap_log=+0.0905 med lu=0.9402 lu_band=1.0575 lu_other=0.9925 w4=1.0575
+FUNNEL_Q odd 2025Q2 trading_days=60 w4_days_inseg=5 excluded_seg_end=0 w4_signals_inseg=5 pool_cands randmain_2574=7377 limitup_pool=145 lu_band=9 lu_other_noband=56 w4=5 seg=2025-04-01..2025-06-30
+Q_ARM odd 2025Q2 randmain_2574 med05=0.9879 p10=0.8968 p90=1.1405 trades_med=5 w4days_inseg=5
+Q_ARM odd 2025Q2 limitup_pool med05=1.0056 p10=0.8405 p90=1.1746 trades_med=5 w4days_inseg=5
+Q_ARM odd 2025Q2 lu_band med05=1.0539 p10=0.9360 p90=1.3277 trades_med=5 w4days_inseg=5
+Q_ARM odd 2025Q2 lu_other_noband med05=0.9312 p10=0.8193 p90=1.1578 trades_med=5 w4days_inseg=5
+Q_ARM odd 2025Q2 w4 med05=1.0005 p10=1.0005 p90=1.0005 trades_med=5 w4days_inseg=5
+Q_BAND odd 2025Q2 cost=0.0025 bandA=+0.0479 bandB=+0.0708 shap=+0.0593 bandA_log=+0.0460 bandB_log=+0.0725 shap_log=+0.0592 med lu=1.0177 lu_band=1.0655 lu_other=0.9412 w4=1.0120
+Q_BAND odd 2025Q2 cost=0.005 bandA=+0.0483 bandB=+0.0694 shap=+0.0588 bandA_log=+0.0469 bandB_log=+0.0719 shap_log=+0.0594 med lu=1.0056 lu_band=1.0539 lu_other=0.9312 w4=1.0005
+Q_BAND odd 2025Q2 cost=0.01 bandA=+0.0491 bandB=+0.0666 shap=+0.0579 bandA_log=+0.0488 bandB_log=+0.0705 shap_log=+0.0597 med lu=0.9818 lu_band=1.0309 lu_other=0.9113 w4=0.9779
+FUNNEL_Q odd 2025Q3 trading_days=66 w4_days_inseg=1 excluded_seg_end=0 w4_signals_inseg=1 pool_cands randmain_2574=1493 limitup_pool=19 lu_band=1 lu_other_noband=1 w4=1 seg=2025-07-01..2025-09-30
+Q_ARM odd 2025Q3 randmain_2574 med05=1.0047 p10=0.9826 p90=1.0396 trades_med=1 w4days_inseg=1
+Q_ARM odd 2025Q3 limitup_pool med05=0.9590 p10=0.8923 p90=1.0375 trades_med=1 w4days_inseg=1
+Q_ARM odd 2025Q3 lu_band med05=0.9568 p10=0.9568 p90=0.9568 trades_med=1 w4days_inseg=1
+Q_ARM odd 2025Q3 lu_other_noband med05=0.9568 p10=0.9568 p90=0.9568 trades_med=1 w4days_inseg=1
+Q_ARM odd 2025Q3 w4 med05=0.9568 p10=0.9568 p90=0.9568 trades_med=1 w4days_inseg=1
+Q_BAND odd 2025Q3 cost=0.0025 bandA=-0.0020 bandB=+0.0000 shap=-0.0010 bandA_log=-0.0021 bandB_log=+0.0000 shap_log=-0.0010 med lu=0.9612 lu_band=0.9592 lu_other=0.9592 w4=0.9592
+Q_BAND odd 2025Q3 cost=0.005 bandA=-0.0022 bandB=+0.0000 shap=-0.0011 bandA_log=-0.0023 bandB_log=+0.0000 shap_log=-0.0012 med lu=0.9590 lu_band=0.9568 lu_other=0.9568 w4=0.9568
+Q_BAND odd 2025Q3 cost=0.01 bandA=-0.0026 bandB=+0.0000 shap=-0.0013 bandA_log=-0.0028 bandB_log=+0.0000 shap_log=-0.0014 med lu=0.9546 lu_band=0.9520 lu_other=0.9520 w4=0.9520
+FUNNEL_Q odd 2025Q4 trading_days=60 w4_days_inseg=0 excluded_seg_end=0 w4_signals_inseg=0 pool_cands randmain_2574=0 limitup_pool=0 lu_band=0 lu_other_noband=0 w4=0 seg=2025-10-09..2025-12-31
+Q_ARM odd 2025Q4 randmain_2574 med05=1.0000 p10=1.0000 p90=1.0000 trades_med=0 w4days_inseg=0
+Q_ARM odd 2025Q4 limitup_pool med05=1.0000 p10=1.0000 p90=1.0000 trades_med=0 w4days_inseg=0
+Q_ARM odd 2025Q4 lu_band med05=1.0000 p10=1.0000 p90=1.0000 trades_med=0 w4days_inseg=0
+Q_ARM odd 2025Q4 lu_other_noband med05=1.0000 p10=1.0000 p90=1.0000 trades_med=0 w4days_inseg=0
+Q_ARM odd 2025Q4 w4 med05=1.0000 p10=1.0000 p90=1.0000 trades_med=0 w4days_inseg=0
+Q_BAND odd 2025Q4 cost=0.0025 bandA=+0.0000 bandB=+0.0000 shap=+0.0000 bandA_log=+0.0000 bandB_log=+0.0000 shap_log=+0.0000 med lu=1.0000 lu_band=1.0000 lu_other=1.0000 w4=1.0000
+Q_BAND odd 2025Q4 cost=0.005 bandA=+0.0000 bandB=+0.0000 shap=+0.0000 bandA_log=+0.0000 bandB_log=+0.0000 shap_log=+0.0000 med lu=1.0000 lu_band=1.0000 lu_other=1.0000 w4=1.0000
+Q_BAND odd 2025Q4 cost=0.01 bandA=+0.0000 bandB=+0.0000 shap=+0.0000 bandA_log=+0.0000 bandB_log=+0.0000 shap_log=+0.0000 med lu=1.0000 lu_band=1.0000 lu_other=1.0000 w4=1.0000
+FUNNEL_Q odd 2026Q1 trading_days=56 w4_days_inseg=4 excluded_seg_end=0 w4_signals_inseg=4 pool_cands randmain_2574=6025 limitup_pool=94 lu_band=8 lu_other_noband=11 w4=4 seg=2026-01-05..2026-03-31
+Q_ARM odd 2026Q1 randmain_2574 med05=1.0093 p10=0.9548 p90=1.0802 trades_med=4 w4days_inseg=4
+Q_ARM odd 2026Q1 limitup_pool med05=0.9744 p10=0.8638 p90=1.1463 trades_med=4 w4days_inseg=4
+Q_ARM odd 2026Q1 lu_band med05=1.0538 p10=0.9537 p90=1.2863 trades_med=4 w4days_inseg=4
+Q_ARM odd 2026Q1 lu_other_noband med05=1.1135 p10=0.8915 p90=1.1746 trades_med=4 w4days_inseg=4
+Q_ARM odd 2026Q1 w4 med05=1.1739 p10=1.1739 p90=1.1739 trades_med=4 w4days_inseg=4
+Q_BAND odd 2026Q1 cost=0.0025 bandA=+0.0809 bandB=+0.0608 shap=+0.0709 bandA_log=+0.0790 bandB_log=+0.0527 shap_log=+0.0659 med lu=0.9832 lu_band=1.0640 lu_other=1.1239 w4=1.1847
+Q_BAND odd 2026Q1 cost=0.005 bandA=+0.0794 bandB=+0.0604 shap=+0.0699 bandA_log=+0.0784 bandB_log=+0.0529 shap_log=+0.0656 med lu=0.9744 lu_band=1.0538 lu_other=1.1135 w4=1.1739
+Q_BAND odd 2026Q1 cost=0.01 bandA=+0.0766 bandB=+0.0596 shap=+0.0681 bandA_log=+0.0770 bandB_log=+0.0531 shap_log=+0.0651 med lu=0.9571 lu_band=1.0337 lu_other=1.0929 w4=1.1526
+FUNNEL_Q odd 2026Q2 trading_days=60 w4_days_inseg=6 excluded_seg_end=0 w4_signals_inseg=9 pool_cands randmain_2574=8895 limitup_pool=233 lu_band=14 lu_other_noband=71 w4=9 seg=2026-04-01..2026-06-30
+Q_ARM odd 2026Q2 randmain_2574 med05=0.9952 p10=0.9340 p90=1.0705 trades_med=5 w4days_inseg=6
+Q_ARM odd 2026Q2 limitup_pool med05=1.0229 p10=0.9071 p90=1.1349 trades_med=5 w4days_inseg=6
+Q_ARM odd 2026Q2 lu_band med05=1.0522 p10=0.9457 p90=1.1477 trades_med=5 w4days_inseg=6
+Q_ARM odd 2026Q2 lu_other_noband med05=0.9527 p10=0.8693 p90=1.0702 trades_med=5 w4days_inseg=6
+Q_ARM odd 2026Q2 w4 med05=1.0688 p10=1.0289 p90=1.1457 trades_med=5 w4days_inseg=6
+Q_BAND odd 2026Q2 cost=0.0025 bandA=+0.0301 bandB=+0.1175 shap=+0.0738 bandA_log=+0.0287 bandB_log=+0.1150 shap_log=+0.0718 med lu=1.0345 lu_band=1.0646 lu_other=0.9640 w4=1.0815
+Q_BAND odd 2026Q2 cost=0.005 bandA=+0.0293 bandB=+0.1162 shap=+0.0727 bandA_log=+0.0282 bandB_log=+0.1151 shap_log=+0.0716 med lu=1.0229 lu_band=1.0522 lu_other=0.9527 w4=1.0688
+Q_BAND odd 2026Q2 cost=0.01 bandA=+0.0276 bandB=+0.1136 shap=+0.0706 bandA_log=+0.0273 bandB_log=+0.1152 shap_log=+0.0712 med lu=1.0002 lu_band=1.0278 lu_other=0.9303 w4=1.0439
+FUNNEL_Q odd 2026Q3 trading_days=65 w4_days_inseg=15 excluded_seg_end=0 w4_signals_inseg=21 pool_cands randmain_2574=21934 limitup_pool=489 lu_band=35 lu_other_noband=250 w4=21 seg=2026-07-01..2026-09-30
+Q_ARM odd 2026Q3 randmain_2574 med05=0.9915 p10=0.7753 p90=1.1505 trades_med=13 w4days_inseg=15
+Q_ARM odd 2026Q3 limitup_pool med05=0.9470 p10=0.7139 p90=1.2771 trades_med=13 w4days_inseg=15
+Q_ARM odd 2026Q3 lu_band med05=1.1542 p10=1.0095 p90=1.2631 trades_med=13 w4days_inseg=15
+Q_ARM odd 2026Q3 lu_other_noband med05=0.9332 p10=0.7058 p90=1.2195 trades_med=12 w4days_inseg=15
+Q_ARM odd 2026Q3 w4 med05=1.1355 p10=1.0218 p90=1.2148 trades_med=13 w4days_inseg=15
+Q_BAND odd 2026Q3 cost=0.0025 bandA=+0.2147 bandB=+0.2083 shap=+0.2115 bandA_log=+0.1995 bandB_log=+0.1966 shap_log=+0.1981 med lu=0.9723 lu_band=1.1869 lu_other=0.9585 w4=1.1668
+Q_BAND odd 2026Q3 cost=0.005 bandA=+0.2073 bandB=+0.2022 shap=+0.2048 bandA_log=+0.1980 bandB_log=+0.1961 shap_log=+0.1970 med lu=0.9470 lu_band=1.1542 lu_other=0.9332 w4=1.1355
+Q_BAND odd 2026Q3 cost=0.01 bandA=+0.1932 bandB=+0.1910 shap=+0.1921 bandA_log=+0.1949 bandB_log=+0.1955 shap_log=+0.1952 med lu=0.8981 lu_band=1.0914 lu_other=0.8845 w4=1.0754
+FUNNEL_Q odd 2026Q4 trading_days=38 w4_days_inseg=6 excluded_seg_end=0 w4_signals_inseg=6 pool_cands randmain_2574=8691 limitup_pool=101 lu_band=7 lu_other_noband=41 w4=6 seg=2026-10-08..2026-11-30
+Q_ARM odd 2026Q4 randmain_2574 med05=0.9341 p10=0.8450 p90=1.0423 trades_med=5 w4days_inseg=6
+Q_ARM odd 2026Q4 limitup_pool med05=0.7972 p10=0.6279 p90=1.0098 trades_med=5 w4days_inseg=6
+Q_ARM odd 2026Q4 lu_band med05=0.8939 p10=0.8238 p90=0.8939 trades_med=5 w4days_inseg=6
+Q_ARM odd 2026Q4 lu_other_noband med05=0.9050 p10=0.7644 p90=1.0336 trades_med=5 w4days_inseg=6
+Q_ARM odd 2026Q4 w4 med05=0.8238 p10=0.8238 p90=0.8238 trades_med=5 w4days_inseg=6
+Q_BAND odd 2026Q4 cost=0.0025 bandA=+0.0971 bandB=-0.0825 shap=+0.0073 bandA_log=+0.1136 bandB_log=-0.0944 shap_log=+0.0096 med lu=0.8070 lu_band=0.9041 lu_other=0.9160 w4=0.8335
+Q_BAND odd 2026Q4 cost=0.005 bandA=+0.0968 bandB=-0.0813 shap=+0.0078 bandA_log=+0.1146 bandB_log=-0.0941 shap_log=+0.0103 med lu=0.7972 lu_band=0.8939 lu_other=0.9050 w4=0.8238
+Q_BAND odd 2026Q4 cost=0.01 bandA=+0.0962 bandB=-0.0787 shap=+0.0087 bandA_log=+0.1166 bandB_log=-0.0933 shap_log=+0.0116 med lu=0.7778 lu_band=0.8739 lu_other=0.8835 w4=0.8047
+DECAY odd cost=0.0025 shap_log_by_q=2024Q1:-0.0033,2024Q2:+0.3668,2024Q3:-0.0294,2024Q4:+0.0310,2025Q1:+0.0893,2025Q2:+0.0592,2025Q3:-0.0010,2025Q4:+0.0000,2026Q1:+0.0659,2026Q2:+0.0718,2026Q3:+0.1981,2026Q4:+0.0096 sum2426=+0.8579 sum_diff=+0.8980 pos_q=8/12 median_q=+0.0451 worst=2024Q3:-0.0294 best=2024Q2:+0.3668 neg_sum=-0.0338 worst_share_neg=0.8700 sum_ex_worst=+0.8873 sum2024=+0.3650 sum2025=+0.1475 sum2026=+0.3454 pos_q_2026=4/4
+DECAY odd cost=0.005 shap_log_by_q=2024Q1:-0.0030,2024Q2:+0.3663,2024Q3:-0.0292,2024Q4:+0.0311,2025Q1:+0.0897,2025Q2:+0.0594,2025Q3:-0.0012,2025Q4:+0.0000,2026Q1:+0.0656,2026Q2:+0.0716,2026Q3:+0.1970,2026Q4:+0.0103 sum2426=+0.8577 sum_diff=+0.8825 pos_q=8/12 median_q=+0.0453 worst=2024Q3:-0.0292 best=2024Q2:+0.3663 neg_sum=-0.0334 worst_share_neg=0.8757 sum_ex_worst=+0.8869 sum2024=+0.3652 sum2025=+0.1479 sum2026=+0.3445 pos_q_2026=4/4
+DECAY odd cost=0.01 shap_log_by_q=2024Q1:-0.0023,2024Q2:+0.3654,2024Q3:-0.0288,2024Q4:+0.0313,2025Q1:+0.0905,2025Q2:+0.0597,2025Q3:-0.0014,2025Q4:+0.0000,2026Q1:+0.0651,2026Q2:+0.0712,2026Q3:+0.1952,2026Q4:+0.0116 sum2426=+0.8575 sum_diff=+0.8526 pos_q=8/12 median_q=+0.0455 worst=2024Q3:-0.0288 best=2024Q2:+0.3654 neg_sum=-0.0325 worst_share_neg=0.8876 sum_ex_worst=+0.8863 sum2024=+0.3656 sum2025=+0.1488 sum2026=+0.3431 pos_q_2026=4/4
+SIGNAL_SUM odd w4days_raw_by_q_2123=[7, 2, 3, 2, 7, 11, 4, 5, 0, 2, 2, 2] mean_q_2123=3.9167 w4days_raw_by_q_2426=[4, 7, 3, 1, 7, 5, 1, 0, 4, 6, 15, 6] mean_q_2426=4.9167 ratio_2426_vs_2123=1.2553 exhaustion_lt_half=False w4days_raw_2026_by_q=[4, 6, 15, 6] mean_q_2026=7.7500 signals_mean_q_2123=4.4167 signals_mean_q_2426=5.9167 inseg_w4days_2426=59 band_log_per_inseg_day@0.5=+0.0145
+VERDICT2594 odd verdict=single_quarter_noise_not_exhaustion pos_q=8/12 median_q=+0.0453 worst=2024Q3:-0.0292 worst_share_neg=0.8757 sum2426=+0.8577 sum_ex_worst=+0.8869 mean_w4days_q_2123=3.9167 mean_w4days_q_2426=4.9167 exhaustion=False (pre-registered criteria, diagnostic only, formal_pass=0)
+CHECK odd quarter_count_12=OK
+CHECK odd inseg_plus_excluded_eq_raw_2426=OK
+CHECK odd decay_sum_eq_qsum=OK
+CHECK odd pos_q_count=OK
+CHECK odd signal_q_24_quarters=OK
+CHECKS odd 5/5 OK
+REPRO2594_Q2 odd shap_log05=+0.0716 A05=+0.0282 B05=+0.1151 days_inseg=6 signals=9 excl=0 OK
+ADDQ odd 2026Q1 cost=0.0025 n_ev=4 sum_shap=+0.1333 sum_A=+0.1282 sum_B=+0.1383 median_shap2594=+0.0659 gap=+0.0674 neg_ev=0 pos_ev=4 neg_sum=+0.0000 top1=2026-03-09:+0.0035 top1_share_neg=0.0000 top2_share_neg=0.0000 ex_top1=+0.1298 ex_top2=+0.1210 mean_day=+0.0333 median_day=+0.0115
+ADDQ odd 2026Q1 cost=0.005 n_ev=4 sum_shap=+0.1332 sum_A=+0.1281 sum_B=+0.1383 median_shap2594=+0.0656 gap=+0.0676 neg_ev=0 pos_ev=4 neg_sum=+0.0000 top1=2026-03-09:+0.0034 top1_share_neg=0.0000 top2_share_neg=0.0000 ex_top1=+0.1298 ex_top2=+0.1210 mean_day=+0.0333 median_day=+0.0115
+ADDQ odd 2026Q1 cost=0.01 n_ev=4 sum_shap=+0.1331 sum_A=+0.1278 sum_B=+0.1384 median_shap2594=+0.0651 gap=+0.0681 neg_ev=0 pos_ev=4 neg_sum=+0.0000 top1=2026-03-09:+0.0033 top1_share_neg=0.0000 top2_share_neg=0.0000 ex_top1=+0.1298 ex_top2=+0.1212 mean_day=+0.0333 median_day=+0.0114
+ADDQ odd 2026Q2 cost=0.0025 n_ev=6 sum_shap=+0.0294 sum_A=-0.0193 sum_B=+0.0781 median_shap2594=+0.0718 gap=-0.0424 neg_ev=2 pos_ev=4 neg_sum=-0.0261 top1=2026-06-22:-0.0166 top1_share_neg=0.6359 top2_share_neg=1.0000 ex_top1=+0.0460 ex_top2=+0.0555 mean_day=+0.0049 median_day=+0.0044
+ADDQ odd 2026Q2 cost=0.005 n_ev=6 sum_shap=+0.0286 sum_A=-0.0204 sum_B=+0.0777 median_shap2594=+0.0716 gap=-0.0430 neg_ev=2 pos_ev=4 neg_sum=-0.0268 top1=2026-06-22:-0.0170 top1_share_neg=0.6345 top2_share_neg=1.0000 ex_top1=+0.0456 ex_top2=+0.0554 mean_day=+0.0048 median_day=+0.0044
+ADDQ odd 2026Q2 cost=0.01 n_ev=6 sum_shap=+0.0270 sum_A=-0.0227 sum_B=+0.0767 median_shap2594=+0.0712 gap=-0.0442 neg_ev=2 pos_ev=4 neg_sum=-0.0281 top1=2026-06-22:-0.0178 top1_share_neg=0.6320 top2_share_neg=1.0000 ex_top1=+0.0448 ex_top2=+0.0551 mean_day=+0.0045 median_day=+0.0043
+ADDQ odd 2026Q3 cost=0.0025 n_ev=15 sum_shap=+0.1801 sum_A=+0.2163 sum_B=+0.1438 median_shap2594=+0.1981 gap=-0.0180 neg_ev=8 pos_ev=7 neg_sum=-0.1655 top1=2026-07-09:-0.0411 top1_share_neg=0.2484 top2_share_neg=0.4853 ex_top1=+0.2212 ex_top2=+0.2604 mean_day=+0.0120 median_day=-0.0003
+ADDQ odd 2026Q3 cost=0.005 n_ev=15 sum_shap=+0.1807 sum_A=+0.2172 sum_B=+0.1443 median_shap2594=+0.1970 gap=-0.0163 neg_ev=8 pos_ev=7 neg_sum=-0.1652 top1=2026-07-09:-0.0410 top1_share_neg=0.2483 top2_share_neg=0.4885 ex_top1=+0.2217 ex_top2=+0.2614 mean_day=+0.0120 median_day=-0.0001
+ADDQ odd 2026Q3 cost=0.01 n_ev=15 sum_shap=+0.1820 sum_A=+0.2189 sum_B=+0.1451 median_shap2594=+0.1952 gap=-0.0131 neg_ev=7 pos_ev=8 neg_sum=-0.1648 top1=2026-07-09:-0.0408 top1_share_neg=0.2477 top2_share_neg=0.4944 ex_top1=+0.2228 ex_top2=+0.2635 mean_day=+0.0121 median_day=+0.0002
+EVENT odd 2026-04-08 shap_day=+0.0296 A_day=+0.0188 B_day=+0.0404 randmain_2574:n=1497 mean_r=+0.0074 med_r=+0.0011 pos=0.508 limitup_pool:n=36 mean_r=+0.0299 med_r=+0.0231 pos=0.778 lu_band:n=1 mean_r=+0.0479 med_r=+0.0479 pos=1.000 lu_other_noband:n=15 mean_r=+0.0043 med_r=+0.0119 pos=0.600 w4:n=1 mean_r=+0.0479 med_r=+0.0479 pos=1.000
+EVENT_W4CAND odd 2026-04-08 code=sh600623 open_ratio=0.9611 rp60=0.4597 prev_close=9.7800 r=+0.0479 exit=2026-04-09 defer=0 f=0.9400 div=+0.0000
+EVENT_BANDCAND odd 2026-04-08 code=sh600623 open_ratio=0.9611 rp60=0.4597 prev_close=9.7800 r=+0.0479 exit=2026-04-09 defer=0 f=0.9400
+EVENT odd 2026-04-09 shap_day=-0.0098 A_day=-0.0128 B_day=-0.0068 randmain_2574:n=1505 mean_r=+0.0032 med_r=-0.0014 pos=0.460 limitup_pool:n=55 mean_r=+0.0110 med_r=+0.0110 pos=0.596 lu_band:n=2 mean_r=-0.0054 med_r=-0.0054 pos=0.500 lu_other_noband:n=19 mean_r=+0.0008 med_r=-0.0014 pos=0.500 w4:n=2 mean_r=-0.0054 med_r=-0.0054 pos=0.500
+EVENT_W4CAND odd 2026-04-09 code=sh600531 open_ratio=0.9664 rp60=0.1415 prev_close=13.9900 r=+0.0022 exit=2026-04-10 defer=0 f=0.9464 div=+0.0000
+EVENT_W4CAND odd 2026-04-09 code=sz002155 open_ratio=0.9629 rp60=0.4694 prev_close=32.0700 r=-0.0130 exit=2026-04-10 defer=0 f=0.9264 div=+0.0000
+EVENT_BANDCAND odd 2026-04-09 code=sh600531 open_ratio=0.9664 rp60=0.1415 prev_close=13.9900 r=+0.0022 exit=2026-04-10 defer=0 f=0.9464
+EVENT_BANDCAND odd 2026-04-09 code=sz002155 open_ratio=0.9629 rp60=0.4694 prev_close=32.0700 r=-0.0130 exit=2026-04-10 defer=0 f=0.9264
+EVENT odd 2026-04-21 shap_day=+0.0006 A_day=-0.0085 B_day=+0.0097 randmain_2574:n=1503 mean_r=+0.0026 med_r=-0.0016 pos=0.453 limitup_pool:n=29 mean_r=+0.0136 med_r=+0.0150 pos=0.552 lu_band:n=1 mean_r=+0.0023 med_r=+0.0023 pos=1.000 lu_other_noband:n=5 mean_r=-0.0079 med_r=-0.0266 pos=0.400 w4:n=1 mean_r=+0.0023 med_r=+0.0023 pos=1.000
+EVENT_W4CAND odd 2026-04-21 code=sz002331 open_ratio=0.9621 rp60=0.4222 prev_close=8.9800 r=+0.0023 exit=2026-04-22 defer=0 f=0.9504 div=+0.0000
+EVENT_BANDCAND odd 2026-04-21 code=sz002331 open_ratio=0.9621 rp60=0.4222 prev_close=8.9800 r=+0.0023 exit=2026-04-22 defer=0 f=0.9504
+EVENT odd 2026-06-08 shap_day=+0.0171 A_day=-0.0088 B_day=+0.0429 randmain_2574:n=1474 mean_r=+0.0011 med_r=-0.0062 pos=0.404 limitup_pool:n=26 mean_r=+0.0161 med_r=+0.0078 pos=0.577 lu_band:n=5 mean_r=+0.0063 med_r=+0.0088 pos=0.600 lu_other_noband:n=7 mean_r=+0.0254 med_r=+0.0088 pos=0.714 w4:n=2 mean_r=+0.0697 med_r=+0.0697 pos=1.000
+EVENT_W4CAND odd 2026-06-08 code=sh600819 open_ratio=0.9659 rp60=0.4021 prev_close=7.0400 r=+0.0088 exit=2026-06-09 defer=0 f=0.9520 div=+0.0000
+EVENT_W4CAND odd 2026-06-08 code=sz002631 open_ratio=0.9664 rp60=0.4281 prev_close=7.4500 r=+0.1306 exit=2026-06-09 defer=0 f=0.9360 div=+0.0000
+EVENT_BANDCAND odd 2026-06-08 code=sh600207 open_ratio=0.9624 rp60=0.6469 prev_close=7.1900 r=-0.0448 exit=2026-06-09 defer=0 f=0.9688
+EVENT_BANDCAND odd 2026-06-08 code=sh600819 open_ratio=0.9659 rp60=0.4021 prev_close=7.0400 r=+0.0088 exit=2026-06-09 defer=0 f=0.9520
+EVENT_BANDCAND odd 2026-06-08 code=sz002183 open_ratio=0.9686 rp60=0.6817 prev_close=7.0100 r=-0.0766 exit=2026-06-09 defer=0 f=0.9506
+EVENT_BANDCAND odd 2026-06-08 code=sz002631 open_ratio=0.9664 rp60=0.4281 prev_close=7.4500 r=+0.1306 exit=2026-06-09 defer=0 f=0.9360
+EVENT_BANDCAND odd 2026-06-08 code=sz002983 open_ratio=0.9662 rp60=0.5492 prev_close=24.8400 r=+0.0133 exit=2026-06-09 defer=0 f=0.9600
+EVENT odd 2026-06-15 shap_day=+0.0082 A_day=+0.0242 B_day=-0.0078 randmain_2574:n=1464 mean_r=+0.0118 med_r=+0.0017 pos=0.510 limitup_pool:n=46 mean_r=+0.0183 med_r=+0.0157 pos=0.652 lu_band:n=3 mean_r=+0.0524 med_r=+0.0624 pos=0.667 lu_other_noband:n=17 mean_r=+0.0058 med_r=+0.0084 pos=0.588 w4:n=1 mean_r=-0.0015 med_r=-0.0015 pos=0.000
+EVENT_W4CAND odd 2026-06-15 code=sz000547 open_ratio=0.9680 rp60=0.1589 prev_close=20.6500 r=-0.0015 exit=2026-06-16 defer=0 f=0.9995 div=+0.0000
+EVENT_BANDCAND odd 2026-06-15 code=sh603065 open_ratio=0.9691 rp60=1.0000 prev_close=13.6000 r=+0.0964 exit=2026-06-16 defer=0 f=0.9226
+EVENT_BANDCAND odd 2026-06-15 code=sz000547 open_ratio=0.9680 rp60=0.1589 prev_close=20.6500 r=-0.0015 exit=2026-06-16 defer=0 f=0.9995
+EVENT_BANDCAND odd 2026-06-15 code=sz002971 open_ratio=0.9609 rp60=1.0000 prev_close=58.0300 r=+0.0624 exit=2026-06-16 defer=0 f=0.5576
+EVENT odd 2026-06-22 shap_day=-0.0170 A_day=-0.0333 B_day=-0.0007 randmain_2574:n=1452 mean_r=+0.0066 med_r=+0.0076 pos=0.584 limitup_pool:n=41 mean_r=-0.0016 med_r=-0.0007 pos=0.455 lu_band:n=2 mean_r=-0.0361 med_r=-0.0361 pos=0.000 lu_other_noband:n=8 mean_r=-0.0361 med_r=-0.0366 pos=0.000 w4:n=2 mean_r=-0.0361 med_r=-0.0361 pos=0.000
+EVENT_W4CAND odd 2026-06-22 code=sh603177 open_ratio=0.9651 rp60=0.4731 prev_close=10.8800 r=-0.0714 exit=2026-06-24 defer=1 f=0.9450 div=+0.0000
+EVENT_W4CAND odd 2026-06-22 code=sz002159 open_ratio=0.9638 rp60=0.2058 prev_close=14.3700 r=-0.0007 exit=2026-06-23 defer=0 f=0.9695 div=+0.0000
+EVENT_BANDCAND odd 2026-06-22 code=sh603177 open_ratio=0.9651 rp60=0.4731 prev_close=10.8800 r=-0.0714 exit=2026-06-24 defer=1 f=0.9450
+EVENT_BANDCAND odd 2026-06-22 code=sz002159 open_ratio=0.9638 rp60=0.2058 prev_close=14.3700 r=-0.0007 exit=2026-06-23 defer=0 f=0.9695
+EVENT_RANK odd 2026Q2 by shap_day asc: 2026-06-22:-0.0170,2026-04-09:-0.0098,2026-04-21:+0.0006,2026-06-15:+0.0082,2026-06-08:+0.0171,2026-04-08:+0.0296
+COMPOSITION odd 2026Q2 limitup_pool cands=222 mean_r=+0.0146 med_r=+0.0132 frac_pos=0.6081 min_r=-0.1598 max_r=+0.1885 defer_gt0=4 open_ratio_mean=1.0080
+COMPOSITION odd 2026Q2 lu_band cands=14 mean_r=+0.0111 med_r=+0.0023 frac_pos=0.5714 min_r=-0.0766 max_r=+0.1306 defer_gt0=1 open_ratio_mean=0.9649
+COMPOSITION odd 2026Q2 lu_other_noband cands=70 mean_r=+0.0004 med_r=+0.0011 frac_pos=0.5000 min_r=-0.0794 max_r=+0.1306 defer_gt0=1 open_ratio_mean=0.9985
+COMPOSITION odd 2026Q2 w4 cands=9 mean_r=+0.0117 med_r=+0.0022 frac_pos=0.5556 min_r=-0.0714 max_r=+0.1306 defer_gt0=1 open_ratio_mean=0.9647
+TAKEN odd 2026Q2 w4@0.5 trades_med=5 per_event_taken_of30=2026-04-08:30,2026-04-09:0,2026-04-21:30,2026-06-08:30,2026-06-15:30,2026-06-22:30
+TAKEN odd 2026Q2 lu_band@0.5 trades_med=5 per_event_taken_of30=2026-04-08:30,2026-04-09:0,2026-04-21:30,2026-06-08:30,2026-06-15:30,2026-06-22:30
+LOEO odd 2026Q2 cost=0.0025 ex=2026-04-08 shap_log_ex=+0.0310 A_ex=+0.0034 B_ex=+0.0585 contrib=+0.0409 contribA=+0.0253 contribB=+0.0565 full_shap=+0.0718
+LOEO odd 2026Q2 cost=0.0025 ex=2026-04-09 shap_log_ex=+0.0718 A_ex=+0.0287 B_ex=+0.1150 contrib=+0.0000 contribA=+0.0000 contribB=+0.0000 full_shap=+0.0718
+LOEO odd 2026Q2 cost=0.0025 ex=2026-04-21 shap_log_ex=+0.0719 A_ex=+0.0408 B_ex=+0.1030 contrib=-0.0001 contribA=-0.0122 contribB=+0.0120 full_shap=+0.0718
+LOEO odd 2026Q2 cost=0.0025 ex=2026-06-08 shap_log_ex=+0.0402 A_ex=+0.0041 B_ex=+0.0762 contrib=+0.0317 contribA=+0.0245 contribB=+0.0388 full_shap=+0.0718
+LOEO odd 2026Q2 cost=0.0025 ex=2026-06-15 shap_log_ex=+0.0496 A_ex=-0.0241 B_ex=+0.1232 contrib=+0.0222 contribA=+0.0527 contribB=-0.0083 full_shap=+0.0718
+LOEO odd 2026Q2 cost=0.0025 ex=2026-06-22 shap_log_ex=+0.1061 A_ex=+0.0628 B_ex=+0.1493 contrib=-0.0342 contribA=-0.0341 contribB=-0.0343 full_shap=+0.0718
+LOEO_EXTOP odd 2026Q2 cost=0.0025 ex_top1 drop=2026-06-22 shap_log=+0.1061 A=+0.0628 B=+0.1493
+LOEO_EXTOP odd 2026Q2 cost=0.0025 ex_top2 drop=2026-04-09,2026-06-22 shap_log=+0.1061 A=+0.0628 B=+0.1493
+LOEO odd 2026Q2 cost=0.005 ex=2026-04-08 shap_log_ex=+0.0304 A_ex=+0.0029 B_ex=+0.0579 contrib=+0.0412 contribA=+0.0253 contribB=+0.0572 full_shap=+0.0716
+LOEO odd 2026Q2 cost=0.005 ex=2026-04-09 shap_log_ex=+0.0716 A_ex=+0.0282 B_ex=+0.1151 contrib=+0.0000 contribA=+0.0000 contribB=+0.0000 full_shap=+0.0716
+LOEO odd 2026Q2 cost=0.005 ex=2026-04-21 shap_log_ex=+0.0711 A_ex=+0.0397 B_ex=+0.1024 contrib=+0.0006 contribA=-0.0115 contribB=+0.0127 full_shap=+0.0716
+LOEO odd 2026Q2 cost=0.005 ex=2026-06-08 shap_log_ex=+0.0399 A_ex=+0.0036 B_ex=+0.0762 contrib=+0.0317 contribA=+0.0246 contribB=+0.0389 full_shap=+0.0716
+LOEO odd 2026Q2 cost=0.005 ex=2026-06-15 shap_log_ex=+0.0495 A_ex=-0.0246 B_ex=+0.1236 contrib=+0.0221 contribA=+0.0528 contribB=-0.0086 full_shap=+0.0716
+LOEO odd 2026Q2 cost=0.005 ex=2026-06-22 shap_log_ex=+0.1069 A_ex=+0.0641 B_ex=+0.1496 contrib=-0.0352 contribA=-0.0359 contribB=-0.0345 full_shap=+0.0716
+LOEO_EXTOP odd 2026Q2 cost=0.005 ex_top1 drop=2026-06-22 shap_log=+0.1069 A=+0.0641 B=+0.1496
+LOEO_EXTOP odd 2026Q2 cost=0.005 ex_top2 drop=2026-04-09,2026-06-22 shap_log=+0.1069 A=+0.0641 B=+0.1496
+LOEO odd 2026Q2 cost=0.01 ex=2026-04-08 shap_log_ex=+0.0292 A_ex=+0.0018 B_ex=+0.0566 contrib=+0.0420 contribA=+0.0254 contribB=+0.0586 full_shap=+0.0712
+LOEO odd 2026Q2 cost=0.01 ex=2026-04-09 shap_log_ex=+0.0712 A_ex=+0.0273 B_ex=+0.1152 contrib=+0.0000 contribA=+0.0000 contribB=+0.0000 full_shap=+0.0712
+LOEO odd 2026Q2 cost=0.01 ex=2026-04-21 shap_log_ex=+0.0691 A_ex=+0.0370 B_ex=+0.1012 contrib=+0.0022 contribA=-0.0097 contribB=+0.0140 full_shap=+0.0712
+LOEO odd 2026Q2 cost=0.01 ex=2026-06-08 shap_log_ex=+0.0394 A_ex=+0.0026 B_ex=+0.0761 contrib=+0.0319 contribA=+0.0246 contribB=+0.0391 full_shap=+0.0712
+LOEO odd 2026Q2 cost=0.01 ex=2026-06-15 shap_log_ex=+0.0491 A_ex=-0.0261 B_ex=+0.1244 contrib=+0.0221 contribA=+0.0534 contribB=-0.0092 full_shap=+0.0712
+LOEO odd 2026Q2 cost=0.01 ex=2026-06-22 shap_log_ex=+0.1085 A_ex=+0.0668 B_ex=+0.1502 contrib=-0.0372 contribA=-0.0395 contribB=-0.0350 full_shap=+0.0712
+LOEO_EXTOP odd 2026Q2 cost=0.01 ex_top1 drop=2026-06-22 shap_log=+0.1085 A=+0.0668 B=+0.1502
+LOEO_EXTOP odd 2026Q2 cost=0.01 ex_top2 drop=2026-04-09,2026-06-22 shap_log=+0.1085 A=+0.0668 B=+0.1502
+VERDICT2600 odd verdict=single_event_dominant n_ev=6 sum_shap=+0.0286 median_shap2594=+0.0716 neg_ev=2 pos_ev=4 neg_sum=-0.0268 top1=2026-06-22:-0.0170 top1_share_neg=0.6345 top2_share_neg=1.0000 ex_top1=+0.0456 ex_top2=+0.0554 loeo_ex_top1_shap05=+0.1069 loeo_ex_top2_shap05=+0.1069 (pre-registered criteria, diagnostic only, formal_pass=0)
+CHECK odd event_count_q2=OK
+CHECK odd additive_sum_eq_events=OK
+CHECK odd top_shares_in_01=OK
+CHECK odd loeo_events_eq_n=OK
+CHECKS2600 odd OK
+FUNNEL even univ_main=1685 w4_signals=123 w4_signal_days=103 band=[0.96,0.97] rp60<=0.5 price>=3
+POOL even randmain_2574 days=103/103 pool_sz med=1397 min=1245 max=1456 mean=1388.6
+POOL even limitup_pool days=103/103 pool_sz med=23 min=8 max=96 mean=27.0
+POOL even lu_band days=103/103 pool_sz med=2 min=1 max=7 mean=2.0
+POOL even lu_other_noband days=103/103 pool_sz med=6 min=1 max=77 mean=10.1
+POOL even w4 days=103/103 pool_sz med=1 min=1 max=4 mean=1.2
+POOL_OVERLAP even w4_cands_inside_limitup_pool=123/123
+POOL_OVERLAP even w4_cands_inside_lu_band=123/123
+POOL_OVERLAP even w4_cands_inside_lu_other_noband=123/123
+ARM even randmain_2574 cost=0.0025 med=1.2196 p10=0.8603 p90=1.7841 mean=1.2486 trades_med=88 lot_f_med=0.9550 div_trades_med=0 seeds=30 tax20
+ARM even randmain_2574 cost=0.005 med=0.9920 p10=0.6999 p90=1.4569 mean=1.0176 trades_med=88 lot_f_med=0.9550 div_trades_med=0 seeds=30 tax20
+ARM even randmain_2574 cost=0.01 med=0.6536 p10=0.4625 p90=0.9701 mean=0.6749 trades_med=88 lot_f_med=0.9550 div_trades_med=0 seeds=30 tax20
+ARM05 even randmain_2574 mdd_medcurve=-0.1719 seg21-23=0.9807 seg24-26=1.0115 yrs=2021:0.9760,2022:0.9844,2023:1.0208,2024:1.0360,2025:0.9493,2026:1.0285 wk_t_vs0=0.056 wk_t_diff_vs_eqw=-0.888 eqw_term=1.3691
+ARM even limitup_pool cost=0.0025 med=0.4673 p10=0.1214 p90=0.8839 mean=0.5504 trades_med=86 lot_f_med=0.9537 div_trades_med=0 seeds=30 tax20
+ARM even limitup_pool cost=0.005 med=0.3812 p10=0.0990 p90=0.7259 mean=0.4502 trades_med=86 lot_f_med=0.9537 div_trades_med=0 seeds=30 tax20
+ARM even limitup_pool cost=0.01 med=0.2533 p10=0.0658 p90=0.4889 mean=0.3008 trades_med=86 lot_f_med=0.9537 div_trades_med=0 seeds=30 tax20
+ARM05 even limitup_pool mdd_medcurve=-0.6563 seg21-23=0.6457 seg24-26=0.5904 yrs=2021:0.8801,2022:0.8072,2023:0.9087,2024:0.7360,2025:1.1330,2026:0.7081 wk_t_vs0=-2.132 wk_t_diff_vs_eqw=-2.361 eqw_term=1.3691
+ARM even lu_band cost=0.0025 med=1.3598 p10=0.9840 p90=2.1223 mean=1.4931 trades_med=85 lot_f_med=0.9541 div_trades_med=1 seeds=30 tax20
+ARM even lu_band cost=0.005 med=1.1174 p10=0.8052 p90=1.7382 mean=1.2265 trades_med=85 lot_f_med=0.9541 div_trades_med=1 seeds=30 tax20
+ARM even lu_band cost=0.01 med=0.7535 p10=0.5385 p90=1.1644 mean=0.8264 trades_med=85 lot_f_med=0.9541 div_trades_med=1 seeds=30 tax20
+ARM05 even lu_band mdd_medcurve=-0.3982 seg21-23=1.4517 seg24-26=0.7697 yrs=2021:1.2171,2022:1.0897,2023:1.0945,2024:1.0040,2025:1.1824,2026:0.6484 wk_t_vs0=0.468 wk_t_diff_vs_eqw=-0.311 eqw_term=1.3691
+ARM even lu_other_noband cost=0.0025 med=0.8191 p10=0.5014 p90=1.4408 mean=0.8998 trades_med=87 lot_f_med=0.9540 div_trades_med=0 seeds=30 tax20
+ARM even lu_other_noband cost=0.005 med=0.6700 p10=0.4095 p90=1.1783 mean=0.7365 trades_med=87 lot_f_med=0.9540 div_trades_med=0 seeds=30 tax20
+ARM even lu_other_noband cost=0.01 med=0.4476 p10=0.2729 p90=0.7870 mean=0.4927 trades_med=87 lot_f_med=0.9540 div_trades_med=0 seeds=30 tax20
+ARM05 even lu_other_noband mdd_medcurve=-0.4019 seg21-23=0.7678 seg24-26=0.8726 yrs=2021:0.8943,2022:0.7936,2023:1.0818,2024:0.9696,2025:1.2166,2026:0.7397 wk_t_vs0=-0.789 wk_t_diff_vs_eqw=-1.280 eqw_term=1.3691
+ARM even w4 cost=0.0025 med=2.0694 p10=1.8190 p90=2.3049 mean=2.0814 trades_med=85 lot_f_med=0.9552 div_trades_med=1 seeds=30 tax20
+ARM even w4 cost=0.005 med=1.7028 p10=1.4967 p90=1.8966 mean=1.7134 trades_med=85 lot_f_med=0.9552 div_trades_med=1 seeds=30 tax20
+ARM even w4 cost=0.01 med=1.1514 p10=1.0119 p90=1.2846 mean=1.1595 trades_med=85 lot_f_med=0.9552 div_trades_med=1 seeds=30 tax20
+ARM05 even w4 mdd_medcurve=-0.3753 seg21-23=1.8086 seg24-26=0.9415 yrs=2021:1.2479,2022:1.3170,2023:1.1004,2024:0.9986,2025:1.2931,2026:0.7291 wk_t_vs0=1.272 wk_t_diff_vs_eqw=0.321 eqw_term=1.3691
+REPRO2580 even limitup_med05=0.3812 expect=0.3812 OK
+REPRO2574 even w4_med05=1.7028 expect=1.7028 randmain_med05=0.9920 expect=0.992 inc=+0.7108 expect=+0.7108 OK
+INC even w4_vs_randmain_2574 cost=0.0025 inc_med_diff=+0.8497 (w4_med=2.0694 ctrl_med=1.2196 ctrl_p10=0.8603 ctrl_p90=1.7841) pair_frac30x30=0.9700 paired_seed_inc_med=+0.8470 mean=+0.8329 frac_pos=1.0000
+INC even w4_vs_randmain_2574 cost=0.005 inc_med_diff=+0.7108 (w4_med=1.7028 ctrl_med=0.9920 ctrl_p10=0.6999 ctrl_p90=1.4569) pair_frac30x30=0.9722 paired_seed_inc_med=+0.7036 mean=+0.6958 frac_pos=1.0000
+INC even w4_vs_randmain_2574 cost=0.01 inc_med_diff=+0.4977 (w4_med=1.1514 ctrl_med=0.6536 ctrl_p10=0.4625 ctrl_p90=0.9701) pair_frac30x30=0.9756 paired_seed_inc_med=+0.4848 mean=+0.4846 frac_pos=1.0000
+INC_WK even w4_vs_randmain_2574 wk_t_medcurve_diff@0.5=1.252 nweeks=303
+INC even w4_vs_limitup_pool cost=0.0025 inc_med_diff=+1.6021 (w4_med=2.0694 ctrl_med=0.4673 ctrl_p10=0.1214 ctrl_p90=0.8839) pair_frac30x30=0.9778 paired_seed_inc_med=+1.5676 mean=+1.5310 frac_pos=0.9667
+INC even w4_vs_limitup_pool cost=0.005 inc_med_diff=+1.3216 (w4_med=1.7028 ctrl_med=0.3812 ctrl_p10=0.0990 ctrl_p90=0.7259) pair_frac30x30=0.9778 paired_seed_inc_med=+1.2901 mean=+1.2632 frac_pos=0.9667
+INC even w4_vs_limitup_pool cost=0.01 inc_med_diff=+0.8980 (w4_med=1.1514 ctrl_med=0.2533 ctrl_p10=0.0658 ctrl_p90=0.4889) pair_frac30x30=0.9800 paired_seed_inc_med=+0.8726 mean=+0.8587 frac_pos=0.9667
+INC_WK even w4_vs_limitup_pool wk_t_medcurve_diff@0.5=2.768 nweeks=303
+INC even w4_vs_lu_band cost=0.0025 inc_med_diff=+0.7095 (w4_med=2.0694 ctrl_med=1.3598 ctrl_p10=0.9840 ctrl_p90=2.1223) pair_frac30x30=0.8578 paired_seed_inc_med=+0.6359 mean=+0.5884 frac_pos=0.8333
+INC even w4_vs_lu_band cost=0.005 inc_med_diff=+0.5854 (w4_med=1.7028 ctrl_med=1.1174 ctrl_p10=0.8052 ctrl_p90=1.7382) pair_frac30x30=0.8567 paired_seed_inc_med=+0.5268 mean=+0.4869 frac_pos=0.8333
+INC even w4_vs_lu_band cost=0.01 inc_med_diff=+0.3979 (w4_med=1.1514 ctrl_med=0.7535 ctrl_p10=0.5385 ctrl_p90=1.1644) pair_frac30x30=0.8600 paired_seed_inc_med=+0.3609 mean=+0.3330 frac_pos=0.8333
+INC_WK even w4_vs_lu_band wk_t_medcurve_diff@0.5=1.641 nweeks=303
+INC even w4_vs_lu_other_noband cost=0.0025 inc_med_diff=+1.2503 (w4_med=2.0694 ctrl_med=0.8191 ctrl_p10=0.5014 ctrl_p90=1.4408) pair_frac30x30=0.9967 paired_seed_inc_med=+1.2272 mean=+1.1816 frac_pos=1.0000
+INC even w4_vs_lu_other_noband cost=0.005 inc_med_diff=+1.0328 (w4_med=1.7028 ctrl_med=0.6700 ctrl_p10=0.4095 ctrl_p90=1.1783) pair_frac30x30=0.9967 paired_seed_inc_med=+1.0127 mean=+0.9769 frac_pos=1.0000
+INC even w4_vs_lu_other_noband cost=0.01 inc_med_diff=+0.7038 (w4_med=1.1514 ctrl_med=0.4476 ctrl_p10=0.2729 ctrl_p90=0.7870) pair_frac30x30=0.9978 paired_seed_inc_med=+0.6885 mean=+0.6667 frac_pos=1.0000
+INC_WK even w4_vs_lu_other_noband wk_t_medcurve_diff@0.5=2.007 nweeks=303
+DECOMP even cost=0.0025 inc=+0.8497 = ctrl_weak-0.2196 + lu_after-0.5327 + band_shap+1.0714 + other_shap+0.5306 | orderA band+0.8925/other+0.7095 orderB other+0.3518/band+1.2503 | shares ctrl-0.258 lu-0.627 band+1.261 other+0.624
+DECOMP_LOG even cost=0.0025 log_inc=+0.5287 = ctrl-0.1985 + lu-0.7608 + band_shap+0.9975 + other_shap+0.4905 | shares ctrl-0.376 lu-1.439 band+1.887 other+0.928
+DECOMP even cost=0.005 inc=+0.7108 = ctrl_weak+0.0080 + lu_after-0.6188 + band_shap+0.8845 + other_shap+0.4371 | orderA band+0.7362/other+0.5854 orderB other+0.2887/band+1.0328 | shares ctrl+0.011 lu-0.871 band+1.244 other+0.615
+DECOMP_LOG even cost=0.005 log_inc=+0.5403 = ctrl+0.0080 + lu-0.9644 + band_shap+1.0041 + other_shap+0.4925 | shares ctrl+0.015 lu-1.785 band+1.858 other+0.912
+DECOMP even cost=0.01 inc=+0.4977 = ctrl_weak+0.3464 + lu_after-0.7467 + band_shap+0.6019 + other_shap+0.2961 | orderA band+0.5001/other+0.3979 orderB other+0.1942/band+0.7038 | shares ctrl+0.696 lu-1.500 band+1.209 other+0.595
+DECOMP_LOG even cost=0.01 log_inc=+0.5662 = ctrl+0.4252 + lu-1.3730 + band_shap+1.0174 + other_shap+0.4966 | shares ctrl+0.751 lu-2.425 band+1.797 other+0.877
+CONTRAST_WK even band_A_luband_vs_lu wk_t_medcurve_diff@0.5=2.060 nweeks=303
+CONTRAST_WK even band_B_w4_vs_luother wk_t_medcurve_diff@0.5=2.007 nweeks=303
+CONTRAST_WK even lu_vs_randmain wk_t_medcurve_diff@0.5=-2.271 nweeks=303
+CONTRAST_WK even luother_vs_lu wk_t_medcurve_diff@0.5=1.320 nweeks=303
+REPRO2584_BAND even band_shap05=+0.8845 expect=+0.8845 band_log05=+1.0041 expect=+1.0041 OK
+MEDCURVE_BAND even year=2021 bandA_log=+0.3241 bandB_log=+0.3332 shap_log=+0.3287
+MEDCURVE_BAND even year=2022 bandA_log=+0.3001 bandB_log=+0.5066 shap_log=+0.4033
+MEDCURVE_BAND even year=2023 bandA_log=+0.1860 bandB_log=+0.0171 shap_log=+0.1015
+MEDCURVE_BAND even year=2024 bandA_log=+0.3105 bandB_log=+0.0295 shap_log=+0.1700
+MEDCURVE_BAND even year=2025 bandA_log=+0.0427 bandB_log=+0.0609 shap_log=+0.0518
+MEDCURVE_BAND even year=2026 bandA_log=-0.0881 bandB_log=-0.0144 shap_log=-0.0513
+MEDCURVE_BAND_SUM even sum6y_log=+1.0041 vs2584_log=+1.0041
+SIGNAL_Q even 2021Q1 trading_days=58 w4_days_raw=5 w4_signals_raw=5 seg=2021-01-04..2021-03-31
+SIGNAL_Q even 2021Q2 trading_days=60 w4_days_raw=1 w4_signals_raw=1 seg=2021-04-01..2021-06-30
+SIGNAL_Q even 2021Q3 trading_days=64 w4_days_raw=2 w4_signals_raw=2 seg=2021-07-01..2021-09-30
+SIGNAL_Q even 2021Q4 trading_days=61 w4_days_raw=4 w4_signals_raw=5 seg=2021-10-08..2021-12-31
+SIGNAL_Q even 2022Q1 trading_days=58 w4_days_raw=4 w4_signals_raw=4 seg=2022-01-04..2022-03-31
+SIGNAL_Q even 2022Q2 trading_days=59 w4_days_raw=12 w4_signals_raw=18 seg=2022-04-01..2022-06-30
+SIGNAL_Q even 2022Q3 trading_days=65 w4_days_raw=4 w4_signals_raw=4 seg=2022-07-01..2022-09-30
+SIGNAL_Q even 2022Q4 trading_days=60 w4_days_raw=6 w4_signals_raw=6 seg=2022-10-10..2022-12-30
+SIGNAL_Q even 2023Q1 trading_days=59 w4_days_raw=0 w4_signals_raw=0 seg=2023-01-03..2023-03-31
+SIGNAL_Q even 2023Q2 trading_days=59 w4_days_raw=2 w4_signals_raw=2 seg=2023-04-03..2023-06-30
+SIGNAL_Q even 2023Q3 trading_days=64 w4_days_raw=1 w4_signals_raw=1 seg=2023-07-03..2023-09-28
+SIGNAL_Q even 2023Q4 trading_days=60 w4_days_raw=2 w4_signals_raw=2 seg=2023-10-09..2023-12-29
+SIGNAL_Q even 2024Q1 trading_days=58 w4_days_raw=6 w4_signals_raw=7 seg=2024-01-02..2024-03-29
+SIGNAL_Q even 2024Q2 trading_days=59 w4_days_raw=1 w4_signals_raw=1 seg=2024-04-01..2024-06-28
+SIGNAL_Q even 2024Q3 trading_days=64 w4_days_raw=6 w4_signals_raw=6 seg=2024-07-01..2024-09-30
+SIGNAL_Q even 2024Q4 trading_days=61 w4_days_raw=1 w4_signals_raw=1 seg=2024-10-08..2024-12-31
+SIGNAL_Q even 2025Q1 trading_days=57 w4_days_raw=6 w4_signals_raw=7 seg=2025-01-02..2025-03-31
+SIGNAL_Q even 2025Q2 trading_days=60 w4_days_raw=3 w4_signals_raw=3 seg=2025-04-01..2025-06-30
+SIGNAL_Q even 2025Q3 trading_days=66 w4_days_raw=2 w4_signals_raw=2 seg=2025-07-01..2025-09-30
+SIGNAL_Q even 2025Q4 trading_days=60 w4_days_raw=1 w4_signals_raw=1 seg=2025-10-09..2025-12-31
+SIGNAL_Q even 2026Q1 trading_days=56 w4_days_raw=5 w4_signals_raw=5 seg=2026-01-05..2026-03-31
+SIGNAL_Q even 2026Q2 trading_days=60 w4_days_raw=10 w4_signals_raw=12 seg=2026-04-01..2026-06-30
+SIGNAL_Q even 2026Q3 trading_days=65 w4_days_raw=13 w4_signals_raw=16 seg=2026-07-01..2026-09-30
+SIGNAL_Q even 2026Q4 trading_days=38 w4_days_raw=6 w4_signals_raw=12 seg=2026-10-08..2026-11-30
+REPRO2589_W4DAYS even yearly_inseg=[12, 26, 5, 14, 12, 34] OK
+FUNNEL_Q even 2024Q1 trading_days=58 w4_days_inseg=6 excluded_seg_end=0 w4_signals_inseg=7 pool_cands randmain_2574=8210 limitup_pool=278 lu_band=10 lu_other_noband=169 w4=7 seg=2024-01-02..2024-03-29
+Q_ARM even 2024Q1 randmain_2574 med05=1.0791 p10=0.9701 p90=1.1747 trades_med=5 w4days_inseg=6
+Q_ARM even 2024Q1 limitup_pool med05=1.0525 p10=0.7582 p90=1.2196 trades_med=5 w4days_inseg=6
+Q_ARM even 2024Q1 lu_band med05=1.0913 p10=1.0868 p90=1.1049 trades_med=5 w4days_inseg=6
+Q_ARM even 2024Q1 lu_other_noband med05=1.1457 p10=0.9929 p90=1.2849 trades_med=5 w4days_inseg=6
+Q_ARM even 2024Q1 w4 med05=1.1095 p10=1.1095 p90=1.1095 trades_med=5 w4days_inseg=6
+Q_BAND even 2024Q1 cost=0.0025 bandA=+0.0402 bandB=-0.0365 shap=+0.0019 bandA_log=+0.0371 bandB_log=-0.0320 shap_log=+0.0026 med lu=1.0641 lu_band=1.1043 lu_other=1.1590 w4=1.1225
+Q_BAND even 2024Q1 cost=0.005 bandA=+0.0389 bandB=-0.0362 shap=+0.0013 bandA_log=+0.0363 bandB_log=-0.0321 shap_log=+0.0021 med lu=1.0525 lu_band=1.0913 lu_other=1.1457 w4=1.1095
+Q_BAND even 2024Q1 cost=0.01 bandA=+0.0362 bandB=-0.0356 shap=+0.0003 bandA_log=+0.0345 bandB_log=-0.0323 shap_log=+0.0011 med lu=1.0296 lu_band=1.0658 lu_other=1.1193 w4=1.0837
+FUNNEL_Q even 2024Q2 trading_days=59 w4_days_inseg=0 excluded_seg_end=1 w4_signals_inseg=0 pool_cands randmain_2574=0 limitup_pool=0 lu_band=0 lu_other_noband=0 w4=0 seg=2024-04-01..2024-06-28
+Q_ARM even 2024Q2 randmain_2574 med05=1.0000 p10=1.0000 p90=1.0000 trades_med=0 w4days_inseg=0
+Q_ARM even 2024Q2 limitup_pool med05=1.0000 p10=1.0000 p90=1.0000 trades_med=0 w4days_inseg=0
+Q_ARM even 2024Q2 lu_band med05=1.0000 p10=1.0000 p90=1.0000 trades_med=0 w4days_inseg=0
+Q_ARM even 2024Q2 lu_other_noband med05=1.0000 p10=1.0000 p90=1.0000 trades_med=0 w4days_inseg=0
+Q_ARM even 2024Q2 w4 med05=1.0000 p10=1.0000 p90=1.0000 trades_med=0 w4days_inseg=0
+Q_BAND even 2024Q2 cost=0.0025 bandA=+0.0000 bandB=+0.0000 shap=+0.0000 bandA_log=+0.0000 bandB_log=+0.0000 shap_log=+0.0000 med lu=1.0000 lu_band=1.0000 lu_other=1.0000 w4=1.0000
+Q_BAND even 2024Q2 cost=0.005 bandA=+0.0000 bandB=+0.0000 shap=+0.0000 bandA_log=+0.0000 bandB_log=+0.0000 shap_log=+0.0000 med lu=1.0000 lu_band=1.0000 lu_other=1.0000 w4=1.0000
+Q_BAND even 2024Q2 cost=0.01 bandA=+0.0000 bandB=+0.0000 shap=+0.0000 bandA_log=+0.0000 bandB_log=+0.0000 shap_log=+0.0000 med lu=1.0000 lu_band=1.0000 lu_other=1.0000 w4=1.0000
+FUNNEL_Q even 2024Q3 trading_days=64 w4_days_inseg=6 excluded_seg_end=0 w4_signals_inseg=6 pool_cands randmain_2574=7923 limitup_pool=79 lu_band=8 lu_other_noband=29 w4=6 seg=2024-07-01..2024-09-30
+Q_ARM even 2024Q3 randmain_2574 med05=0.9674 p10=0.9021 p90=1.0544 trades_med=6 w4days_inseg=6
+Q_ARM even 2024Q3 limitup_pool med05=0.8456 p10=0.6721 p90=1.1496 trades_med=6 w4days_inseg=6
+Q_ARM even 2024Q3 lu_band med05=0.9072 p10=0.7845 p90=1.0640 trades_med=6 w4days_inseg=6
+Q_ARM even 2024Q3 lu_other_noband med05=0.8529 p10=0.6591 p90=1.0370 trades_med=6 w4days_inseg=6
+Q_ARM even 2024Q3 w4 med05=0.9072 p10=0.9072 p90=0.9072 trades_med=6 w4days_inseg=6
+Q_BAND even 2024Q3 cost=0.0025 bandA=+0.0625 bandB=+0.0554 shap=+0.0590 bandA_log=+0.0703 bandB_log=+0.0621 shap_log=+0.0662 med lu=0.8580 lu_band=0.9205 lu_other=0.8651 w4=0.9205
+Q_BAND even 2024Q3 cost=0.005 bandA=+0.0616 bandB=+0.0543 shap=+0.0580 bandA_log=+0.0703 bandB_log=+0.0617 shap_log=+0.0660 med lu=0.8456 lu_band=0.9072 lu_other=0.8529 w4=0.9072
+Q_BAND even 2024Q3 cost=0.01 bandA=+0.0598 bandB=+0.0521 shap=+0.0560 bandA_log=+0.0703 bandB_log=+0.0610 shap_log=+0.0657 med lu=0.8211 lu_band=0.8809 lu_other=0.8288 w4=0.8809
+FUNNEL_Q even 2024Q4 trading_days=61 w4_days_inseg=1 excluded_seg_end=0 w4_signals_inseg=1 pool_cands randmain_2574=1415 limitup_pool=30 lu_band=1 lu_other_noband=4 w4=1 seg=2024-10-08..2024-12-31
+Q_ARM even 2024Q4 randmain_2574 med05=0.9638 p10=0.9421 p90=1.0038 trades_med=1 w4days_inseg=1
+Q_ARM even 2024Q4 limitup_pool med05=0.9456 p10=0.9027 p90=1.0134 trades_med=1 w4days_inseg=1
+Q_ARM even 2024Q4 lu_band med05=0.9509 p10=0.9509 p90=0.9509 trades_med=1 w4days_inseg=1
+Q_ARM even 2024Q4 lu_other_noband med05=0.9509 p10=0.9324 p90=1.2008 trades_med=1 w4days_inseg=1
+Q_ARM even 2024Q4 w4 med05=0.9509 p10=0.9509 p90=0.9509 trades_med=1 w4days_inseg=1
+Q_BAND even 2024Q4 cost=0.0025 bandA=+0.0054 bandB=+0.0000 shap=+0.0027 bandA_log=+0.0057 bandB_log=+0.0000 shap_log=+0.0029 med lu=0.9480 lu_band=0.9534 lu_other=0.9534 w4=0.9534
+Q_BAND even 2024Q4 cost=0.005 bandA=+0.0053 bandB=+0.0000 shap=+0.0027 bandA_log=+0.0056 bandB_log=+0.0000 shap_log=+0.0028 med lu=0.9456 lu_band=0.9509 lu_other=0.9509 w4=0.9509
+Q_BAND even 2024Q4 cost=0.01 bandA=+0.0051 bandB=+0.0000 shap=+0.0025 bandA_log=+0.0054 bandB_log=+0.0000 shap_log=+0.0027 med lu=0.9409 lu_band=0.9460 lu_other=0.9460 w4=0.9460
+FUNNEL_Q even 2025Q1 trading_days=57 w4_days_inseg=6 excluded_seg_end=0 w4_signals_inseg=7 pool_cands randmain_2574=8445 limitup_pool=150 lu_band=15 lu_other_noband=33 w4=7 seg=2025-01-02..2025-03-31
+Q_ARM even 2025Q1 randmain_2574 med05=0.9644 p10=0.9167 p90=1.0263 trades_med=5 w4days_inseg=6
+Q_ARM even 2025Q1 limitup_pool med05=0.9397 p10=0.6781 p90=1.1253 trades_med=5 w4days_inseg=6
+Q_ARM even 2025Q1 lu_band med05=1.0091 p10=0.9137 p90=1.1303 trades_med=5 w4days_inseg=6
+Q_ARM even 2025Q1 lu_other_noband med05=0.9316 p10=0.8322 p90=1.0353 trades_med=5 w4days_inseg=6
+Q_ARM even 2025Q1 w4 med05=0.9498 p10=0.9498 p90=0.9848 trades_med=5 w4days_inseg=6
+Q_BAND even 2025Q1 cost=0.0025 bandA=+0.0704 bandB=+0.0187 shap=+0.0446 bandA_log=+0.0715 bandB_log=+0.0197 shap_log=+0.0456 med lu=0.9506 lu_band=1.0211 lu_other=0.9424 w4=0.9611
+Q_BAND even 2025Q1 cost=0.005 bandA=+0.0694 bandB=+0.0182 shap=+0.0438 bandA_log=+0.0712 bandB_log=+0.0194 shap_log=+0.0453 med lu=0.9397 lu_band=1.0091 lu_other=0.9316 w4=0.9498
+Q_BAND even 2025Q1 cost=0.01 bandA=+0.0673 bandB=+0.0173 shap=+0.0423 bandA_log=+0.0708 bandB_log=+0.0188 shap_log=+0.0448 med lu=0.9181 lu_band=0.9855 lu_other=0.9103 w4=0.9276
+FUNNEL_Q even 2025Q2 trading_days=60 w4_days_inseg=3 excluded_seg_end=0 w4_signals_inseg=3 pool_cands randmain_2574=4201 limitup_pool=82 lu_band=5 lu_other_noband=9 w4=3 seg=2025-04-01..2025-06-30
+Q_ARM even 2025Q2 randmain_2574 med05=1.0139 p10=0.9633 p90=1.0495 trades_med=3 w4days_inseg=3
+Q_ARM even 2025Q2 limitup_pool med05=0.9876 p10=0.8781 p90=1.1176 trades_med=3 w4days_inseg=3
+Q_ARM even 2025Q2 lu_band med05=1.0692 p10=1.0091 p90=1.1492 trades_med=3 w4days_inseg=3
+Q_ARM even 2025Q2 lu_other_noband med05=1.0614 p10=0.9791 p90=1.1503 trades_med=3 w4days_inseg=3
+Q_ARM even 2025Q2 w4 med05=1.1492 p10=1.1492 p90=1.1492 trades_med=3 w4days_inseg=3
+Q_BAND even 2025Q2 cost=0.0025 bandA=+0.0821 bandB=+0.0884 shap=+0.0852 bandA_log=+0.0793 bandB_log=+0.0795 shap_log=+0.0794 med lu=0.9945 lu_band=1.0766 lu_other=1.0686 w4=1.1570
+Q_BAND even 2025Q2 cost=0.005 bandA=+0.0816 bandB=+0.0878 shap=+0.0847 bandA_log=+0.0794 bandB_log=+0.0795 shap_log=+0.0794 med lu=0.9876 lu_band=1.0692 lu_other=1.0614 w4=1.1492
+Q_BAND even 2025Q2 cost=0.01 bandA=+0.0808 bandB=+0.0866 shap=+0.0837 bandA_log=+0.0797 bandB_log=+0.0795 shap_log=+0.0796 med lu=0.9738 lu_band=1.0546 lu_other=1.0471 w4=1.1337
+FUNNEL_Q even 2025Q3 trading_days=66 w4_days_inseg=2 excluded_seg_end=0 w4_signals_inseg=2 pool_cands randmain_2574=2864 limitup_pool=40 lu_band=2 lu_other_noband=2 w4=2 seg=2025-07-01..2025-09-30
+Q_ARM even 2025Q3 randmain_2574 med05=0.9998 p10=0.9753 p90=1.0317 trades_med=1 w4days_inseg=2
+Q_ARM even 2025Q3 limitup_pool med05=0.9877 p10=0.9493 p90=1.0543 trades_med=1 w4days_inseg=2
+Q_ARM even 2025Q3 lu_band med05=1.1435 p10=1.1435 p90=1.1435 trades_med=1 w4days_inseg=2
+Q_ARM even 2025Q3 lu_other_noband med05=1.1435 p10=1.1435 p90=1.1435 trades_med=1 w4days_inseg=2
+Q_ARM even 2025Q3 w4 med05=1.1435 p10=1.1435 p90=1.1435 trades_med=1 w4days_inseg=2
+Q_BAND even 2025Q3 cost=0.0025 bandA=+0.1559 bandB=+0.0000 shap=+0.0779 bandA_log=+0.1462 bandB_log=+0.0000 shap_log=+0.0731 med lu=0.9899 lu_band=1.1457 lu_other=1.1457 w4=1.1457
+Q_BAND even 2025Q3 cost=0.005 bandA=+0.1557 bandB=+0.0000 shap=+0.0779 bandA_log=+0.1464 bandB_log=+0.0000 shap_log=+0.0732 med lu=0.9877 lu_band=1.1435 lu_other=1.1435 w4=1.1435
+Q_BAND even 2025Q3 cost=0.01 bandA=+0.1555 bandB=+0.0000 shap=+0.0777 bandA_log=+0.1468 bandB_log=+0.0000 shap_log=+0.0734 med lu=0.9834 lu_band=1.1389 lu_other=1.1389 w4=1.1389
+FUNNEL_Q even 2025Q4 trading_days=60 w4_days_inseg=1 excluded_seg_end=0 w4_signals_inseg=1 pool_cands randmain_2574=1448 limitup_pool=16 lu_band=1 lu_other_noband=1 w4=1 seg=2025-10-09..2025-12-31
+Q_ARM even 2025Q4 randmain_2574 med05=0.9779 p10=0.9391 p90=1.0047 trades_med=1 w4days_inseg=1
+Q_ARM even 2025Q4 limitup_pool med05=1.0092 p10=0.9190 p90=1.1274 trades_med=1 w4days_inseg=1
+Q_ARM even 2025Q4 lu_band med05=1.0081 p10=1.0081 p90=1.0081 trades_med=1 w4days_inseg=1
+Q_ARM even 2025Q4 lu_other_noband med05=1.0081 p10=1.0081 p90=1.0081 trades_med=1 w4days_inseg=1
+Q_ARM even 2025Q4 w4 med05=1.0081 p10=1.0081 p90=1.0081 trades_med=1 w4days_inseg=1
+Q_BAND even 2025Q4 cost=0.0025 bandA=-0.0009 bandB=+0.0000 shap=-0.0005 bandA_log=-0.0009 bandB_log=+0.0000 shap_log=-0.0004 med lu=1.0112 lu_band=1.0103 lu_other=1.0103 w4=1.0103
+Q_BAND even 2025Q4 cost=0.005 bandA=-0.0011 bandB=+0.0000 shap=-0.0006 bandA_log=-0.0011 bandB_log=+0.0000 shap_log=-0.0006 med lu=1.0092 lu_band=1.0081 lu_other=1.0081 w4=1.0081
+Q_BAND even 2025Q4 cost=0.01 bandA=-0.0015 bandB=+0.0000 shap=-0.0008 bandA_log=-0.0015 bandB_log=+0.0000 shap_log=-0.0008 med lu=1.0051 lu_band=1.0036 lu_other=1.0036 w4=1.0036
+FUNNEL_Q even 2026Q1 trading_days=56 w4_days_inseg=5 excluded_seg_end=0 w4_signals_inseg=5 pool_cands randmain_2574=7251 limitup_pool=100 lu_band=14 lu_other_noband=10 w4=5 seg=2026-01-05..2026-03-31
+Q_ARM even 2026Q1 randmain_2574 med05=1.0228 p10=0.9229 p90=1.1418 trades_med=5 w4days_inseg=5
+Q_ARM even 2026Q1 limitup_pool med05=1.0391 p10=0.8585 p90=1.2135 trades_med=5 w4days_inseg=5
+Q_ARM even 2026Q1 lu_band med05=0.9846 p10=0.8486 p90=1.1309 trades_med=5 w4days_inseg=5
+Q_ARM even 2026Q1 lu_other_noband med05=0.9587 p10=0.8761 p90=1.1073 trades_med=5 w4days_inseg=5
+Q_ARM even 2026Q1 w4 med05=1.1035 p10=1.1035 p90=1.1035 trades_med=5 w4days_inseg=5
+Q_BAND even 2026Q1 cost=0.0025 bandA=-0.0549 bandB=+0.1457 shap=+0.0454 bandA_log=-0.0537 bandB_log=+0.1399 shap_log=+0.0431 med lu=1.0513 lu_band=0.9964 lu_other=0.9705 w4=1.1162
+Q_BAND even 2026Q1 cost=0.005 bandA=-0.0545 bandB=+0.1448 shap=+0.0452 bandA_log=-0.0539 bandB_log=+0.1407 shap_log=+0.0434 med lu=1.0391 lu_band=0.9846 lu_other=0.9587 w4=1.1035
+Q_BAND even 2026Q1 cost=0.01 bandA=-0.0537 bandB=+0.1430 shap=+0.0447 bandA_log=-0.0543 bandB_log=+0.1423 shap_log=+0.0440 med lu=1.0151 lu_band=0.9614 lu_other=0.9355 w4=1.0785
+FUNNEL_Q even 2026Q2 trading_days=60 w4_days_inseg=9 excluded_seg_end=1 w4_signals_inseg=11 pool_cands randmain_2574=12834 limitup_pool=311 lu_band=15 lu_other_noband=95 w4=11 seg=2026-04-01..2026-06-30
+Q_ARM even 2026Q2 randmain_2574 med05=0.9262 p10=0.8376 p90=1.0128 trades_med=8 w4days_inseg=9
+Q_ARM even 2026Q2 limitup_pool med05=0.9147 p10=0.7039 p90=1.0869 trades_med=8 w4days_inseg=9
+Q_ARM even 2026Q2 lu_band med05=0.7816 p10=0.7293 p90=0.8410 trades_med=8 w4days_inseg=9
+Q_ARM even 2026Q2 lu_other_noband med05=0.9165 p10=0.7417 p90=1.0666 trades_med=8 w4days_inseg=9
+Q_ARM even 2026Q2 w4 med05=0.7838 p10=0.7838 p90=0.8011 trades_med=8 w4days_inseg=9
+Q_BAND even 2026Q2 cost=0.0025 bandA=-0.1330 bandB=-0.1350 shap=-0.1340 bandA_log=-0.1543 bandB_log=-0.1561 shap_log=-0.1552 med lu=0.9299 lu_band=0.7969 lu_other=0.9341 w4=0.7991
+Q_BAND even 2026Q2 cost=0.005 bandA=-0.1331 bandB=-0.1328 shap=-0.1329 bandA_log=-0.1572 bandB_log=-0.1565 shap_log=-0.1568 med lu=0.9147 lu_band=0.7816 lu_other=0.9165 w4=0.7838
+Q_BAND even 2026Q2 cost=0.01 bandA=-0.1331 bandB=-0.1284 shap=-0.1308 bandA_log=-0.1630 bandB_log=-0.1573 shap_log=-0.1602 med lu=0.8850 lu_band=0.7519 lu_other=0.8823 w4=0.7538
+FUNNEL_Q even 2026Q3 trading_days=65 w4_days_inseg=13 excluded_seg_end=0 w4_signals_inseg=16 pool_cands randmain_2574=18413 limitup_pool=377 lu_band=34 lu_other_noband=152 w4=16 seg=2026-07-01..2026-09-30
+Q_ARM even 2026Q3 randmain_2574 med05=0.9580 p10=0.8624 p90=1.0533 trades_med=11 w4days_inseg=13
+Q_ARM even 2026Q3 limitup_pool med05=0.8590 p10=0.6188 p90=1.0858 trades_med=11 w4days_inseg=13
+Q_ARM even 2026Q3 lu_band med05=0.8983 p10=0.7204 p90=1.0892 trades_med=11 w4days_inseg=13
+Q_ARM even 2026Q3 lu_other_noband med05=0.8544 p10=0.6946 p90=0.9680 trades_med=11 w4days_inseg=13
+Q_ARM even 2026Q3 w4 med05=0.8230 p10=0.7547 p90=0.8852 trades_med=10 w4days_inseg=13
+Q_BAND even 2026Q3 cost=0.0025 bandA=+0.0395 bandB=-0.0346 shap=+0.0024 bandA_log=+0.0439 bandB_log=-0.0403 shap_log=+0.0018 med lu=0.8806 lu_band=0.9201 lu_other=0.8761 w4=0.8415
+Q_BAND even 2026Q3 cost=0.005 bandA=+0.0394 bandB=-0.0314 shap=+0.0040 bandA_log=+0.0448 bandB_log=-0.0374 shap_log=+0.0037 med lu=0.8590 lu_band=0.8983 lu_other=0.8544 w4=0.8230
+Q_BAND even 2026Q3 cost=0.01 bandA=+0.0390 bandB=-0.0252 shap=+0.0069 bandA_log=+0.0466 bandB_log=-0.0315 shap_log=+0.0076 med lu=0.8172 lu_band=0.8562 lu_other=0.8123 w4=0.7871
+FUNNEL_Q even 2026Q4 trading_days=38 w4_days_inseg=6 excluded_seg_end=0 w4_signals_inseg=12 pool_cands randmain_2574=8373 limitup_pool=128 lu_band=16 lu_other_noband=71 w4=12 seg=2026-10-08..2026-11-30
+Q_ARM even 2026Q4 randmain_2574 med05=1.0283 p10=0.9480 p90=1.0890 trades_med=4 w4days_inseg=6
+Q_ARM even 2026Q4 limitup_pool med05=1.0136 p10=0.7982 p90=1.2042 trades_med=4 w4days_inseg=6
+Q_ARM even 2026Q4 lu_band med05=0.9971 p10=0.9527 p90=1.0438 trades_med=4 w4days_inseg=6
+Q_ARM even 2026Q4 lu_other_noband med05=0.9317 p10=0.8462 p90=1.0368 trades_med=4 w4days_inseg=6
+Q_ARM even 2026Q4 w4 med05=0.9623 p10=0.9527 p90=1.0072 trades_med=4 w4days_inseg=6
+Q_BAND even 2026Q4 cost=0.0025 bandA=-0.0186 bandB=+0.0313 shap=+0.0063 bandA_log=-0.0183 bandB_log=+0.0327 shap_log=+0.0072 med lu=1.0225 lu_band=1.0039 lu_other=0.9396 w4=0.9709
+Q_BAND even 2026Q4 cost=0.005 bandA=-0.0165 bandB=+0.0306 shap=+0.0071 bandA_log=-0.0164 bandB_log=+0.0323 shap_log=+0.0080 med lu=1.0136 lu_band=0.9971 lu_other=0.9317 w4=0.9623
+Q_BAND even 2026Q4 cost=0.01 bandA=-0.0123 bandB=+0.0293 shap=+0.0085 bandA_log=-0.0124 bandB_log=+0.0315 shap_log=+0.0095 med lu=0.9959 lu_band=0.9836 lu_other=0.9160 w4=0.9453
+DECAY even cost=0.0025 shap_log_by_q=2024Q1:+0.0026,2024Q2:+0.0000,2024Q3:+0.0662,2024Q4:+0.0029,2025Q1:+0.0456,2025Q2:+0.0794,2025Q3:+0.0731,2025Q4:-0.0004,2026Q1:+0.0431,2026Q2:-0.1552,2026Q3:+0.0018,2026Q4:+0.0072 sum2426=+0.1662 sum_diff=+0.1911 pos_q=9/12 median_q=+0.0050 worst=2026Q2:-0.1552 best=2025Q2:+0.0794 neg_sum=-0.1556 worst_share_neg=0.9971 sum_ex_worst=+0.3214 sum2024=+0.0716 sum2025=+0.1976 sum2026=-0.1031 pos_q_2026=3/4
+DECAY even cost=0.005 shap_log_by_q=2024Q1:+0.0021,2024Q2:+0.0000,2024Q3:+0.0660,2024Q4:+0.0028,2025Q1:+0.0453,2025Q2:+0.0794,2025Q3:+0.0732,2025Q4:-0.0006,2026Q1:+0.0434,2026Q2:-0.1568,2026Q3:+0.0037,2026Q4:+0.0080 sum2426=+0.1666 sum_diff=+0.1911 pos_q=9/12 median_q=+0.0058 worst=2026Q2:-0.1568 best=2025Q2:+0.0794 neg_sum=-0.1574 worst_share_neg=0.9965 sum_ex_worst=+0.3234 sum2024=+0.0709 sum2025=+0.1974 sum2026=-0.1018 pos_q_2026=3/4
+DECAY even cost=0.01 shap_log_by_q=2024Q1:+0.0011,2024Q2:+0.0000,2024Q3:+0.0657,2024Q4:+0.0027,2025Q1:+0.0448,2025Q2:+0.0796,2025Q3:+0.0734,2025Q4:-0.0008,2026Q1:+0.0440,2026Q2:-0.1602,2026Q3:+0.0076,2026Q4:+0.0095 sum2426=+0.1673 sum_diff=+0.1910 pos_q=9/12 median_q=+0.0086 worst=2026Q2:-0.1602 best=2025Q2:+0.0796 neg_sum=-0.1610 worst_share_neg=0.9953 sum_ex_worst=+0.3275 sum2024=+0.0694 sum2025=+0.1970 sum2026=-0.0991 pos_q_2026=3/4
+SIGNAL_SUM even w4days_raw_by_q_2123=[5, 1, 2, 4, 4, 12, 4, 6, 0, 2, 1, 2] mean_q_2123=3.5833 w4days_raw_by_q_2426=[6, 1, 6, 1, 6, 3, 2, 1, 5, 10, 13, 6] mean_q_2426=5.0000 ratio_2426_vs_2123=1.3953 exhaustion_lt_half=False w4days_raw_2026_by_q=[5, 10, 13, 6] mean_q_2026=8.5000 signals_mean_q_2123=4.1667 signals_mean_q_2426=6.0833 inseg_w4days_2426=58 band_log_per_inseg_day@0.5=+0.0029
+VERDICT2594 even verdict=single_quarter_noise_not_exhaustion pos_q=9/12 median_q=+0.0058 worst=2026Q2:-0.1568 worst_share_neg=0.9965 sum2426=+0.1666 sum_ex_worst=+0.3234 mean_w4days_q_2123=3.5833 mean_w4days_q_2426=5.0000 exhaustion=False (pre-registered criteria, diagnostic only, formal_pass=0)
+CHECK even quarter_count_12=OK
+CHECK even inseg_plus_excluded_eq_raw_2426=OK
+CHECK even decay_sum_eq_qsum=OK
+CHECK even pos_q_count=OK
+CHECK even signal_q_24_quarters=OK
+CHECKS even 5/5 OK
+REPRO2594_Q2 even shap_log05=-0.1568 A05=-0.1572 B05=-0.1565 days_inseg=9 signals=11 excl=1 OK
+ADDQ even 2026Q1 cost=0.0025 n_ev=5 sum_shap=+0.0152 sum_A=-0.0659 sum_B=+0.0964 median_shap2594=+0.0431 gap=-0.0279 neg_ev=3 pos_ev=2 neg_sum=-0.0604 top1=2026-03-23:-0.0258 top1_share_neg=0.4275 top2_share_neg=0.7795 ex_top1=+0.0410 ex_top2=+0.0623 mean_day=+0.0030 median_day=-0.0133
+ADDQ even 2026Q1 cost=0.005 n_ev=5 sum_shap=+0.0153 sum_A=-0.0662 sum_B=+0.0969 median_shap2594=+0.0434 gap=-0.0281 neg_ev=3 pos_ev=2 neg_sum=-0.0607 top1=2026-03-23:-0.0260 top1_share_neg=0.4283 top2_share_neg=0.7793 ex_top1=+0.0413 ex_top2=+0.0626 mean_day=+0.0031 median_day=-0.0134
+ADDQ even 2026Q1 cost=0.01 n_ev=5 sum_shap=+0.0156 sum_A=-0.0666 sum_B=+0.0978 median_shap2594=+0.0440 gap=-0.0284 neg_ev=3 pos_ev=2 neg_sum=-0.0612 top1=2026-03-23:-0.0263 top1_share_neg=0.4300 top2_share_neg=0.7790 ex_top1=+0.0419 ex_top2=+0.0632 mean_day=+0.0031 median_day=-0.0135
+ADDQ even 2026Q2 cost=0.0025 n_ev=9 sum_shap=-0.1304 sum_A=-0.1387 sum_B=-0.1222 median_shap2594=-0.1552 gap=+0.0247 neg_ev=7 pos_ev=2 neg_sum=-0.2071 top1=2026-06-15:-0.0954 top1_share_neg=0.4606 top2_share_neg=0.6535 ex_top1=-0.0351 ex_top2=+0.0049 mean_day=-0.0145 median_day=-0.0142
+ADDQ even 2026Q2 cost=0.005 n_ev=9 sum_shap=-0.1323 sum_A=-0.1409 sum_B=-0.1238 median_shap2594=-0.1568 gap=+0.0245 neg_ev=7 pos_ev=2 neg_sum=-0.2087 top1=2026-06-15:-0.0955 top1_share_neg=0.4576 top2_share_neg=0.6499 ex_top1=-0.0369 ex_top2=+0.0033 mean_day=-0.0147 median_day=-0.0146
+ADDQ even 2026Q2 cost=0.01 n_ev=9 sum_shap=-0.1362 sum_A=-0.1452 sum_B=-0.1271 median_shap2594=-0.1602 gap=+0.0240 neg_ev=7 pos_ev=2 neg_sum=-0.2120 top1=2026-06-15:-0.0957 top1_share_neg=0.4515 top2_share_neg=0.6428 ex_top1=-0.0405 ex_top2=+0.0001 mean_day=-0.0151 median_day=-0.0155
+ADDQ even 2026Q3 cost=0.0025 n_ev=13 sum_shap=-0.0842 sum_A=-0.0443 sum_B=-0.1241 median_shap2594=+0.0018 gap=-0.0860 neg_ev=8 pos_ev=5 neg_sum=-0.2872 top1=2026-07-28:-0.0941 top1_share_neg=0.3275 top2_share_neg=0.4842 ex_top1=+0.0099 ex_top2=+0.0549 mean_day=-0.0065 median_day=-0.0189
+ADDQ even 2026Q3 cost=0.005 n_ev=13 sum_shap=-0.0832 sum_A=-0.0434 sum_B=-0.1230 median_shap2594=+0.0037 gap=-0.0869 neg_ev=8 pos_ev=5 neg_sum=-0.2878 top1=2026-07-28:-0.0941 top1_share_neg=0.3271 top2_share_neg=0.4840 ex_top1=+0.0109 ex_top2=+0.0561 mean_day=-0.0064 median_day=-0.0193
+ADDQ even 2026Q3 cost=0.01 n_ev=13 sum_shap=-0.0813 sum_A=-0.0416 sum_B=-0.1210 median_shap2594=+0.0076 gap=-0.0889 neg_ev=8 pos_ev=5 neg_sum=-0.2890 top1=2026-07-28:-0.0943 top1_share_neg=0.3262 top2_share_neg=0.4837 ex_top1=+0.0130 ex_top2=+0.0585 mean_day=-0.0063 median_day=-0.0199
+EVENT even 2026-04-08 shap_day=+0.0335 A_day=+0.0246 B_day=+0.0423 randmain_2574:n=1440 mean_r=+0.0075 med_r=+0.0019 pos=0.517 limitup_pool:n=42 mean_r=-0.0019 med_r=+0.0071 pos=0.548 lu_band:n=3 mean_r=+0.0217 med_r=+0.0175 pos=1.000 lu_other_noband:n=17 mean_r=-0.0141 med_r=-0.0096 pos=0.412 w4:n=2 mean_r=+0.0288 med_r=+0.0288 pos=1.000
+EVENT_W4CAND even 2026-04-08 code=sz000830 open_ratio=0.9621 rp60=0.2896 prev_close=16.8700 r=+0.0400 exit=2026-04-09 defer=0 f=0.9738 div=+0.0000
+EVENT_W4CAND even 2026-04-08 code=sz002274 open_ratio=0.9677 rp60=0.4047 prev_close=6.5000 r=+0.0175 exit=2026-04-09 defer=0 f=0.9435 div=+0.0000
+EVENT_BANDCAND even 2026-04-08 code=sz000830 open_ratio=0.9621 rp60=0.2896 prev_close=16.8700 r=+0.0400 exit=2026-04-09 defer=0 f=0.9738
+EVENT_BANDCAND even 2026-04-08 code=sz002092 open_ratio=0.9640 rp60=0.5012 prev_close=6.9500 r=+0.0075 exit=2026-04-09 defer=0 f=0.9380
+EVENT_BANDCAND even 2026-04-08 code=sz002274 open_ratio=0.9677 rp60=0.4047 prev_close=6.5000 r=+0.0175 exit=2026-04-09 defer=0 f=0.9435
+EVENT even 2026-04-09 shap_day=-0.0146 A_day=-0.0192 B_day=-0.0100 randmain_2574:n=1441 mean_r=+0.0037 med_r=+0.0000 pos=0.483 limitup_pool:n=50 mean_r=+0.0127 med_r=+0.0094 pos=0.596 lu_band:n=3 mean_r=-0.0106 med_r=-0.0116 pos=0.333 lu_other_noband:n=20 mean_r=+0.0263 med_r=+0.0192 pos=0.722 w4:n=2 mean_r=+0.0099 med_r=+0.0099 pos=0.500
+EVENT_W4CAND even 2026-04-09 code=sz002716 open_ratio=0.9656 rp60=0.3555 prev_close=12.4900 r=-0.0116 exit=2026-04-10 defer=0 f=0.9648 div=+0.0000
+EVENT_W4CAND even 2026-04-09 code=sz002928 open_ratio=0.9662 rp60=0.2422 prev_close=8.5800 r=+0.0314 exit=2026-04-10 defer=0 f=0.9948 div=+0.0000
+EVENT_BANDCAND even 2026-04-09 code=sz002188 open_ratio=0.9663 rp60=0.5890 prev_close=6.8300 r=-0.0515 exit=2026-04-10 defer=0 f=0.9900
+EVENT_BANDCAND even 2026-04-09 code=sz002716 open_ratio=0.9656 rp60=0.3555 prev_close=12.4900 r=-0.0116 exit=2026-04-10 defer=0 f=0.9648
+EVENT_BANDCAND even 2026-04-09 code=sz002928 open_ratio=0.9662 rp60=0.2422 prev_close=8.5800 r=+0.0314 exit=2026-04-10 defer=0 f=0.9948
+EVENT even 2026-04-10 shap_day=-0.0048 A_day=-0.0545 B_day=+0.0449 randmain_2574:n=1439 mean_r=+0.0030 med_r=+0.0000 pos=0.498 limitup_pool:n=23 mean_r=-0.0057 med_r=-0.0077 pos=0.500 lu_band:n=2 mean_r=-0.0583 med_r=-0.0583 pos=0.000 lu_other_noband:n=2 mean_r=-0.0861 med_r=-0.0861 pos=0.000 w4:n=1 mean_r=-0.0243 med_r=-0.0243 pos=0.000
+EVENT_W4CAND even 2026-04-10 code=sz000078 open_ratio=0.9661 rp60=0.4975 prev_close=3.8400 r=-0.0243 exit=2026-04-13 defer=0 f=0.9646 div=+0.0000
+EVENT_BANDCAND even 2026-04-10 code=sh600594 open_ratio=0.9625 rp60=0.8852 prev_close=5.0600 r=-0.0924 exit=2026-04-13 defer=0 f=0.9740
+EVENT_BANDCAND even 2026-04-10 code=sz000078 open_ratio=0.9661 rp60=0.4975 prev_close=3.8400 r=-0.0243 exit=2026-04-13 defer=0 f=0.9646
+EVENT even 2026-04-24 shap_day=-0.0223 A_day=-0.0118 B_day=-0.0328 randmain_2574:n=1434 mean_r=+0.0046 med_r=+0.0015 pos=0.517 limitup_pool:n=26 mean_r=-0.0103 med_r=-0.0154 pos=0.320 lu_band:n=1 mean_r=-0.0231 med_r=-0.0231 pos=0.000 lu_other_noband:n=3 mean_r=+0.0112 med_r=-0.0038 pos=0.333 w4:n=1 mean_r=-0.0231 med_r=-0.0231 pos=0.000
+EVENT_W4CAND even 2026-04-24 code=sh600986 open_ratio=0.9646 rp60=0.4122 prev_close=12.1300 r=-0.0231 exit=2026-04-27 defer=0 f=0.9360 div=+0.0000
+EVENT_BANDCAND even 2026-04-24 code=sh600986 open_ratio=0.9646 rp60=0.4122 prev_close=12.1300 r=-0.0231 exit=2026-04-27 defer=0 f=0.9360
+EVENT even 2026-05-22 shap_day=+0.0429 A_day=+0.0826 B_day=+0.0031 randmain_2574:n=1421 mean_r=+0.0061 med_r=-0.0019 pos=0.460 limitup_pool:n=19 mean_r=+0.0094 med_r=+0.0467 pos=0.667 lu_band:n=2 mean_r=+0.1009 med_r=+0.1009 pos=1.000 lu_other_noband:n=5 mean_r=+0.0718 med_r=+0.0572 pos=1.000 w4:n=1 mean_r=+0.0604 med_r=+0.0604 pos=1.000
+EVENT_W4CAND even 2026-05-22 code=sz000536 open_ratio=0.9650 rp60=0.3603 prev_close=4.2900 r=+0.0604 exit=2026-05-25 defer=0 f=0.9936 div=+0.0000
+EVENT_BANDCAND even 2026-05-22 code=sh600578 open_ratio=0.9682 rp60=0.9189 prev_close=8.1800 r=+0.1414 exit=2026-05-25 defer=0 f=0.9504
+EVENT_BANDCAND even 2026-05-22 code=sz000536 open_ratio=0.9650 rp60=0.3603 prev_close=4.2900 r=+0.0604 exit=2026-05-25 defer=0 f=0.9936
+EVENT even 2026-05-29 shap_day=-0.0190 A_day=-0.0017 B_day=-0.0362 randmain_2574:n=1415 mean_r=-0.0027 med_r=+0.0035 pos=0.526 limitup_pool:n=43 mean_r=-0.0399 med_r=-0.0468 pos=0.317 lu_band:n=1 mean_r=-0.0468 med_r=-0.0468 pos=0.000 lu_other_noband:n=9 mean_r=+0.0027 med_r=-0.0103 pos=0.444 w4:n=1 mean_r=-0.0468 med_r=-0.0468 pos=0.000
+EVENT_W4CAND even 2026-05-29 code=sz002688 open_ratio=0.9697 rp60=0.4074 prev_close=5.9500 r=-0.0468 exit=2026-06-01 defer=0 f=0.9809 div=+0.0139
+EVENT_BANDCAND even 2026-05-29 code=sz002688 open_ratio=0.9697 rp60=0.4074 prev_close=5.9500 r=-0.0468 exit=2026-06-01 defer=0 f=0.9809
+EVENT even 2026-06-11 shap_day=-0.0401 A_day=-0.0411 B_day=-0.0392 randmain_2574:n=1417 mean_r=+0.0104 med_r=+0.0088 pos=0.629 limitup_pool:n=30 mean_r=-0.0242 med_r=-0.0370 pos=0.379 lu_band:n=1 mean_r=-0.0643 med_r=-0.0643 pos=0.000 lu_other_noband:n=15 mean_r=-0.0247 med_r=-0.0481 pos=0.400 w4:n=1 mean_r=-0.0643 med_r=-0.0643 pos=0.000
+EVENT_W4CAND even 2026-06-11 code=sh603636 open_ratio=0.9658 rp60=0.2822 prev_close=9.6600 r=-0.0643 exit=2026-06-12 defer=0 f=0.9330 div=+0.0000
+EVENT_BANDCAND even 2026-06-11 code=sh603636 open_ratio=0.9658 rp60=0.2822 prev_close=9.6600 r=-0.0643 exit=2026-06-12 defer=0 f=0.9330
+EVENT even 2026-06-15 shap_day=-0.0955 A_day=-0.0985 B_day=-0.0925 randmain_2574:n=1417 mean_r=+0.0122 med_r=+0.0024 pos=0.523 limitup_pool:n=37 mean_r=+0.0052 med_r=-0.0108 pos=0.486 lu_band:n=1 mean_r=-0.1070 med_r=-0.1070 pos=0.000 lu_other_noband:n=18 mean_r=-0.0013 med_r=-0.0109 pos=0.444 w4:n=1 mean_r=-0.1070 med_r=-0.1070 pos=0.000
+EVENT_W4CAND even 2026-06-15 code=sh603180 open_ratio=0.9674 rp60=0.4057 prev_close=17.4800 r=-0.1070 exit=2026-06-16 defer=0 f=0.8455 div=+0.0000
+EVENT_BANDCAND even 2026-06-15 code=sh603180 open_ratio=0.9674 rp60=0.4057 prev_close=17.4800 r=-0.1070 exit=2026-06-16 defer=0 f=0.8455
+EVENT even 2026-06-25 shap_day=-0.0124 A_day=-0.0212 B_day=-0.0036 randmain_2574:n=1410 mean_r=-0.0376 med_r=-0.0413 pos=0.128 limitup_pool:n=41 mean_r=-0.0252 med_r=-0.0250 pos=0.462 lu_band:n=1 mean_r=-0.0463 med_r=-0.0463 pos=0.000 lu_other_noband:n=6 mean_r=-0.0391 med_r=-0.0336 pos=0.333 w4:n=1 mean_r=-0.0463 med_r=-0.0463 pos=0.000
+EVENT_W4CAND even 2026-06-25 code=sz002550 open_ratio=0.9631 rp60=0.3550 prev_close=6.5100 r=-0.0463 exit=2026-06-26 defer=0 f=0.9405 div=+0.0000
+EVENT_BANDCAND even 2026-06-25 code=sz002550 open_ratio=0.9631 rp60=0.3550 prev_close=6.5100 r=-0.0463 exit=2026-06-26 defer=0 f=0.9405
+EVENT_RANK even 2026Q2 by shap_day asc: 2026-06-15:-0.0955,2026-06-11:-0.0401,2026-04-24:-0.0223,2026-05-29:-0.0190,2026-04-09:-0.0146,2026-06-25:-0.0124,2026-04-10:-0.0048,2026-04-08:+0.0335,2026-05-22:+0.0429
+COMPOSITION even 2026Q2 limitup_pool cands=300 mean_r=-0.0094 med_r=-0.0102 frac_pos=0.4733 min_r=-0.2273 max_r=+0.2104 defer_gt0=13 open_ratio_mean=1.0092
+COMPOSITION even 2026Q2 lu_band cands=15 mean_r=-0.0113 med_r=-0.0231 frac_pos=0.4000 min_r=-0.1070 max_r=+0.1414 defer_gt0=0 open_ratio_mean=0.9656
+COMPOSITION even 2026Q2 lu_other_noband cands=92 mean_r=-0.0024 med_r=-0.0051 frac_pos=0.4891 min_r=-0.1479 max_r=+0.1500 defer_gt0=0 open_ratio_mean=1.0038
+COMPOSITION even 2026Q2 w4 cands=11 mean_r=-0.0158 med_r=-0.0231 frac_pos=0.3636 min_r=-0.1070 max_r=+0.0604 defer_gt0=0 open_ratio_mean=0.9658
+TAKEN even 2026Q2 w4@0.5 trades_med=8 per_event_taken_of30=2026-04-08:30,2026-04-09:0,2026-04-10:30,2026-04-24:30,2026-05-22:30,2026-05-29:30,2026-06-11:30,2026-06-15:30,2026-06-25:30
+TAKEN even 2026Q2 lu_band@0.5 trades_med=8 per_event_taken_of30=2026-04-08:30,2026-04-09:0,2026-04-10:30,2026-04-24:30,2026-05-22:30,2026-05-29:30,2026-06-11:30,2026-06-15:30,2026-06-25:30
+LOEO even 2026Q2 cost=0.0025 ex=2026-04-08 shap_log_ex=-0.1415 A_ex=-0.0784 B_ex=-0.2047 contrib=-0.0136 contribA=-0.0759 contribB=+0.0486 full_shap=-0.1552
+LOEO even 2026Q2 cost=0.0025 ex=2026-04-09 shap_log_ex=-0.1552 A_ex=-0.1543 B_ex=-0.1561 contrib=+0.0000 contribA=+0.0000 contribB=+0.0000 full_shap=-0.1552
+LOEO even 2026Q2 cost=0.0025 ex=2026-04-10 shap_log_ex=-0.1357 A_ex=-0.0923 B_ex=-0.1791 contrib=-0.0195 contribA=-0.0620 contribB=+0.0230 full_shap=-0.1552
+LOEO even 2026Q2 cost=0.0025 ex=2026-04-24 shap_log_ex=-0.1030 A_ex=-0.1088 B_ex=-0.0973 contrib=-0.0522 contribA=-0.0455 contribB=-0.0588 full_shap=-0.1552
+LOEO even 2026Q2 cost=0.0025 ex=2026-05-22 shap_log_ex=-0.1438 A_ex=-0.1603 B_ex=-0.1274 contrib=-0.0114 contribA=+0.0060 contribB=-0.0287 full_shap=-0.1552
+LOEO even 2026Q2 cost=0.0025 ex=2026-05-29 shap_log_ex=-0.1181 A_ex=-0.1392 B_ex=-0.0970 contrib=-0.0371 contribA=-0.0151 contribB=-0.0590 full_shap=-0.1552
+LOEO even 2026Q2 cost=0.0025 ex=2026-06-11 shap_log_ex=-0.1168 A_ex=-0.1234 B_ex=-0.1102 contrib=-0.0384 contribA=-0.0309 contribB=-0.0458 full_shap=-0.1552
+LOEO even 2026Q2 cost=0.0025 ex=2026-06-15 shap_log_ex=-0.0228 A_ex=-0.0310 B_ex=-0.0147 contrib=-0.1323 contribA=-0.1233 contribB=-0.1414 full_shap=-0.1552
+LOEO even 2026Q2 cost=0.0025 ex=2026-06-25 shap_log_ex=-0.1195 A_ex=-0.1314 B_ex=-0.1075 contrib=-0.0357 contribA=-0.0229 contribB=-0.0485 full_shap=-0.1552
+LOEO_EXTOP even 2026Q2 cost=0.0025 ex_top1 drop=2026-06-15 shap_log=-0.0228 A=-0.0310 B=-0.0147
+LOEO_EXTOP even 2026Q2 cost=0.0025 ex_top2 drop=2026-06-11,2026-06-15 shap_log=-0.0019 A=-0.0377 B=+0.0339
+LOEO even 2026Q2 cost=0.005 ex=2026-04-08 shap_log_ex=-0.1434 A_ex=-0.0803 B_ex=-0.2065 contrib=-0.0134 contribA=-0.0769 contribB=+0.0500 full_shap=-0.1568
+LOEO even 2026Q2 cost=0.005 ex=2026-04-09 shap_log_ex=-0.1568 A_ex=-0.1572 B_ex=-0.1565 contrib=+0.0000 contribA=+0.0000 contribB=+0.0000 full_shap=-0.1568
+LOEO even 2026Q2 cost=0.005 ex=2026-04-10 shap_log_ex=-0.1365 A_ex=-0.0938 B_ex=-0.1793 contrib=-0.0203 contribA=-0.0634 contribB=+0.0228 full_shap=-0.1568
+LOEO even 2026Q2 cost=0.005 ex=2026-04-24 shap_log_ex=-0.1045 A_ex=-0.1093 B_ex=-0.0997 contrib=-0.0523 contribA=-0.0479 contribB=-0.0568 full_shap=-0.1568
+LOEO even 2026Q2 cost=0.005 ex=2026-05-22 shap_log_ex=-0.1451 A_ex=-0.1621 B_ex=-0.1280 contrib=-0.0118 contribA=+0.0049 contribB=-0.0285 full_shap=-0.1568
+LOEO even 2026Q2 cost=0.005 ex=2026-05-29 shap_log_ex=-0.1188 A_ex=-0.1397 B_ex=-0.0979 contrib=-0.0381 contribA=-0.0175 contribB=-0.0586 full_shap=-0.1568
+LOEO even 2026Q2 cost=0.005 ex=2026-06-11 shap_log_ex=-0.1186 A_ex=-0.1267 B_ex=-0.1105 contrib=-0.0382 contribA=-0.0305 contribB=-0.0460 full_shap=-0.1568
+LOEO even 2026Q2 cost=0.005 ex=2026-06-15 shap_log_ex=-0.0232 A_ex=-0.0315 B_ex=-0.0148 contrib=-0.1337 contribA=-0.1257 contribB=-0.1417 full_shap=-0.1568
+LOEO even 2026Q2 cost=0.005 ex=2026-06-25 shap_log_ex=-0.1216 A_ex=-0.1345 B_ex=-0.1088 contrib=-0.0352 contribA=-0.0227 contribB=-0.0477 full_shap=-0.1568
+LOEO_EXTOP even 2026Q2 cost=0.005 ex_top1 drop=2026-06-15 shap_log=-0.0232 A=-0.0315 B=-0.0148
+LOEO_EXTOP even 2026Q2 cost=0.005 ex_top2 drop=2026-06-11,2026-06-15 shap_log=-0.0031 A=-0.0398 B=+0.0336
+LOEO even 2026Q2 cost=0.01 ex=2026-04-08 shap_log_ex=-0.1471 A_ex=-0.0842 B_ex=-0.2100 contrib=-0.0131 contribA=-0.0788 contribB=+0.0527 full_shap=-0.1602
+LOEO even 2026Q2 cost=0.01 ex=2026-04-09 shap_log_ex=-0.1602 A_ex=-0.1630 B_ex=-0.1573 contrib=+0.0000 contribA=+0.0000 contribB=+0.0000 full_shap=-0.1602
+LOEO even 2026Q2 cost=0.01 ex=2026-04-10 shap_log_ex=-0.1382 A_ex=-0.0966 B_ex=-0.1797 contrib=-0.0220 contribA=-0.0664 contribB=+0.0224 full_shap=-0.1602
+LOEO even 2026Q2 cost=0.01 ex=2026-04-24 shap_log_ex=-0.1068 A_ex=-0.1103 B_ex=-0.1032 contrib=-0.0534 contribA=-0.0527 contribB=-0.0541 full_shap=-0.1602
+LOEO even 2026Q2 cost=0.01 ex=2026-05-22 shap_log_ex=-0.1473 A_ex=-0.1652 B_ex=-0.1294 contrib=-0.0129 contribA=+0.0022 contribB=-0.0279 full_shap=-0.1602
+LOEO even 2026Q2 cost=0.01 ex=2026-05-29 shap_log_ex=-0.1201 A_ex=-0.1406 B_ex=-0.0996 contrib=-0.0401 contribA=-0.0224 contribB=-0.0578 full_shap=-0.1602
+LOEO even 2026Q2 cost=0.01 ex=2026-06-11 shap_log_ex=-0.1222 A_ex=-0.1333 B_ex=-0.1110 contrib=-0.0380 contribA=-0.0297 contribB=-0.0463 full_shap=-0.1602
+LOEO even 2026Q2 cost=0.01 ex=2026-06-15 shap_log_ex=-0.0246 A_ex=-0.0340 B_ex=-0.0152 contrib=-0.1356 contribA=-0.1290 contribB=-0.1422 full_shap=-0.1602
+LOEO even 2026Q2 cost=0.01 ex=2026-06-25 shap_log_ex=-0.1260 A_ex=-0.1405 B_ex=-0.1115 contrib=-0.0342 contribA=-0.0225 contribB=-0.0459 full_shap=-0.1602
+LOEO_EXTOP even 2026Q2 cost=0.01 ex_top1 drop=2026-06-15 shap_log=-0.0246 A=-0.0340 B=-0.0152
+LOEO_EXTOP even 2026Q2 cost=0.01 ex_top2 drop=2026-06-11,2026-06-15 shap_log=-0.0043 A=-0.0417 B=+0.0331
+VERDICT2600 even verdict=two_event_dominant n_ev=9 sum_shap=-0.1323 median_shap2594=-0.1568 neg_ev=7 pos_ev=2 neg_sum=-0.2087 top1=2026-06-15:-0.0955 top1_share_neg=0.4576 top2_share_neg=0.6499 ex_top1=-0.0369 ex_top2=+0.0033 loeo_ex_top1_shap05=-0.0232 loeo_ex_top2_shap05=-0.0031 (pre-registered criteria, diagnostic only, formal_pass=0)
+CHECK even event_count_q2=OK
+CHECK even additive_sum_eq_events=OK
+CHECK even top_shares_in_01=OK
+CHECK even loeo_events_eq_n=OK
+CHECKS2600 even OK
+NOTE 2600 diagnostic only: even 2026Q2 per-event attribution, pre-registered single-event vs broad-quarter criteria, no threshold scan, no split change, no event picking, formal_pass=0, no pass candidate; execution/real slippage/rolling OOS 未核实
+NOTE 2584-engine diagnostic only: five-arm fixed-entry-day decomposition, both orderings + Shapley, no threshold scan, no five-line verdict, no pass candidate, formal_pass=0; execution/real slippage/rolling OOS 未核实
+DONE
