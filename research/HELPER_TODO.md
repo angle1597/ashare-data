@@ -4178,8 +4178,14 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 4069. 62纸面开盘信号复核：按3079冻结规格复核今日信号门状态（isST/爆发日/候选数），fail-closed如实记账不下单。交付 research/helper/4069_62纸面信号复核/（report.md固定表头＋run.py＋output.txt，可复跑命令）。 ✅ 2026-12-15 07:46 今日正式信号0 NO_GO fail-closed、影子候选3只未核实纸面0/30，formal_pass=0（4069_62纸面信号复核）。
 4070. DAILY_2026-12-15汇总更新：4066-4069打勾/过线候选状态/当日第一优先。交付 research/helper/4070_topic/（report.md、run.py、output.txt）。 ✅ 2026-12-15 07:46 DAILY四十四更今日打勾285、过线候选1（3071带保留）正式主线0纸面0/30，formal_pass=0（4070_topic）。
 
-4071. 回购双门事件研究首跑：按4066预注册规格对已解析样本测持10日（五线+奇偶分半，未过只写文件降级观察）。交付 research/helper/4071_回购双门事件首跑/（report.md固定表头＋run.py＋output.txt，可复跑命令）。
-4072. isST快照今日落盘与连续计数：按4043值班规格跑今日名称快照并更新连续天数（403/429停，非PIT不回填）。交付 research/helper/4072_isST快照今日落盘/（report.md固定表头＋run.py＋output.txt，可复跑命令）。
-4073. 62候选小市值容量复核：4060小档笔数85.70%与4054容量曲线合并判单票金额上限。交付 research/helper/4073_小市值容量复核/（report.md固定表头＋run.py＋output.txt，可复跑命令）。
-4074. W4 hold=2事后邻域红队：4057的3.7165做多重校正与分半，只红队不升级。交付 research/helper/4074_W4hold2红队/（report.md固定表头＋run.py＋output.txt，可复跑命令）。
-4075. DAILY_2026-12-15汇总更新：4071-4074打勾/过线候选状态/当日第一优先。交付 research/helper/4075_topic/（report.md、run.py、output.txt）。
+4071. 回购双门事件研究首跑：按4066预注册规格对已解析样本测持10日（五线+奇偶分半，未过只写文件降级观察）。交付 research/helper/4071_回购双门事件首跑/（report.md固定表头＋run.py＋output.txt，可复跑命令）。 ✅ 2026-12-15 07:52 双门首跑终值中位1.2523五线2/5奇1/5偶3/5降级观察、全量2101前置未满足，formal_pass=0（4071_回购双门事件首跑）。
+4072. isST快照今日落盘与连续计数：按4043值班规格跑今日名称快照并更新连续天数（403/429停，非PIT不回填）。交付 research/helper/4072_isST快照今日落盘/（report.md固定表头＋run.py＋output.txt，可复跑命令）。 ✅ 2026-12-15 07:52 快照3191/3191 name_has_ST=139无403/429、连续0日未启用非PIT不回填，formal_pass=0（4072_isST快照今日落盘）。
+4073. 62候选小市值容量复核：4060小档笔数85.70%与4054容量曲线合并判单票金额上限。交付 research/helper/4073_小市值容量复核/（report.md固定表头＋run.py＋output.txt，可复跑命令）。 ✅ 2026-12-15 07:52 小档单票上限2.17万保守2万/8槽17.36万、5万冲击中位0.7590%超判据，formal_pass=0（4073_小市值容量复核）。
+4074. W4 hold=2事后邻域红队：4057的3.7165做多重校正与分半，只红队不升级。交付 research/helper/4074_W4hold2红队/（report.md固定表头＋run.py＋output.txt，可复跑命令）。 ✅ 2026-12-15 07:52 hold=2的3.7165复现但Bonferroni p=1安慰剂5.15%分半奇4.1862偶1.0677不升级，formal_pass=0（4074_W4hold2红队）。
+4075. DAILY_2026-12-15汇总更新：4071-4074打勾/过线候选状态/当日第一优先。交付 research/helper/4075_topic/（report.md、run.py、output.txt）。 ✅ 2026-12-15 07:52 DAILY四十五更今日打勾290、过线候选1（3071带保留）正式主线0纸面0/30，formal_pass=0（4075_topic）。
+
+4076. 回购剩余1501篇解析第三格：按4031清洗口径等距再抽300篇双字段解析（限速、403/429停），只落字段与覆盖率不测收益。交付 research/helper/4076_回购第三格解析/（report.md固定表头＋run.py＋output.txt，可复跑命令）。
+4077. 62纸面单票金额口径冻结建议：4073上限2万与1万纸面账户/8槽仓位合并成纸面下单金额规格，只规格不下单。交付 research/helper/4077_纸面金额规格/（report.md固定表头＋run.py＋output.txt，可复跑命令）。
+4078. W4中心格2026衰减与hold邻域对照台账：4055/4057/4074三结论并列与禁用表述，只归档不调参。交付 research/helper/4078_W4台账/（report.md固定表头＋run.py＋output.txt，可复跑命令）。
+4079. isST快照连续计数台账首版：4072起逐日快照计数表与4037解锁条件进度（连续20日+变更≥3），只记账不启用信号。交付 research/helper/4079_isST计数台账/（report.md固定表头＋run.py＋output.txt，可复跑命令）。
+4080. DAILY_2026-12-15汇总更新：4076-4079打勾/过线候选状态/当日第一优先。交付 research/helper/4080_topic/（report.md、run.py、output.txt）。
