@@ -3120,3 +3120,25 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 2371. 2366留痕核验独立判据：重裁留痕核验人与裁定人同人处置，同人维持fail-closed，只判据不下单。交付 research/helper/2371_任务/（report.md+run.py+output.txt，按P2固定表）
 2372. 2367重核结论留痕判据：身份重核结论无可核验留痕处置，无留痕维持fail-closed，只判据不下单。交付 research/helper/2372_任务/（report.md+run.py+output.txt，按P2固定表）
 2373. 2368核验覆盖判据：留痕核验未覆盖全部留痕项处置，未全覆盖维持NO_GO+STOP，只判据不下单。交付 research/helper/2373_任务/（report.md+run.py+output.txt，按P2固定表）
+
+### BX节（Hark 2026-12-14 09:10 派发：停止堆治理判据，只做实证；每项按P2固定表交付）
+2374. 冷门池纸面跟踪实盘化：把第62项冷门池每日收盘后的候选与次日开盘可成交性（非一字涨停、≥3元）落成 CSV，累计纸面净值，对比主板等权，含0.5%成本。交付 research/helper/2374_任务/（report.md+run.py+output.txt，按P2固定表）
+2375. 冷门池参数邻域：价格阈值3/4/5元、财报不亏口径、持有5/10/20日各组合，输出终值热力表与中位数，两段都赚才算稳。交付 research/helper/2375_任务/（report.md+run.py+output.txt，按P2固定表）
+2376. 冷门池滑点压力：次日开盘买入加0.3/0.6/1.0%滑点，终值与回撤变化，找出盈亏平衡滑点。交付 research/helper/2376_任务/（report.md+run.py+output.txt，按P2固定表）
+2377. 冷门池资金容量：按每票成交额2%上限，测10万/50万/200万资金的可成交比例与净值衰减。交付 research/helper/2377_任务/（report.md+run.py+output.txt，按P2固定表）
+2378. 冷门池滚动样本外：每年用前3年定参数、次年测试，逐年列表，含对照组与按周t值。交付 research/helper/2378_任务/（report.md+run.py+output.txt，按P2固定表）
+2379. 主板等权基准重核：用统一口径逐年收益与回撤表（含退市），作为所有结论的对照组，附与K2答案的差异说明。交付 research/helper/2379_任务/（report.md+run.py+output.txt，按P2固定表）
+2380. W4/117 滚动样本外补做：每年前推定参数，逐年结果与按周t值，判定是否正式过线。交付 research/helper/2380_任务/（report.md+run.py+output.txt，按P2固定表）
+2381. 涨停封死可买性统计：次日开盘一字涨停占比按年、按市值分组，量化回测里被剔除的收益损失。交付 research/helper/2381_任务/（report.md+run.py+output.txt，按P2固定表）
+2382. 退市股处理审计：抽20只退市股核对回测中退市前最后价格与清算处理是否一致，列出差异。交付 research/helper/2382_任务/（report.md+run.py+output.txt，按P2固定表）
+2383. 真实ST剔除审计：逐年核对ST名单口径（戴帽摘帽日期），抽样比对公告，报告误剔误留数量。交付 research/helper/2383_任务/（report.md+run.py+output.txt，按P2固定表）
+2384. 交易成本敏感度：对所有已过线策略做0.25/0.5/1%三档成本全表，找出在1%下仍赚的策略。交付 research/helper/2384_任务/（report.md+run.py+output.txt，按P2固定表）
+2385. 换手率与成本拆解：每个主线策略年换手、成本占毛收益比例。交付 research/helper/2385_任务/（report.md+run.py+output.txt，按P2固定表）
+2386. 行业中性检验：主线策略对申万一级行业做中性化后，终值与t值是否保留。交付 research/helper/2386_任务/（report.md+run.py+output.txt，按P2固定表）
+2387. 市值分组检验：按市值五分位拆分主线策略收益，看是否只靠微盘。交付 research/helper/2387_任务/（report.md+run.py+output.txt，按P2固定表）
+2388. 市场状态分段：按指数年线上下、波动率高低拆分主线策略，列各状态收益与回撤。交付 research/helper/2388_任务/（report.md+run.py+output.txt，按P2固定表）
+2389. R2公告窄口事件研究：公告日后1/3/5/10日超额收益，按公告类型分表，含可成交性限制。交付 research/helper/2389_任务/（report.md+run.py+output.txt，按P2固定表）
+2390. 多重检验校正：对近两周所有测试过的假设做Bonferroni/BH校正，列出仍显著的项，其余标为可能的偶然。交付 research/helper/2390_任务/（report.md+run.py+output.txt，按P2固定表）
+2391. 随机对照组：主线策略用同样持仓数、同样换手的随机选股重复1000次，给出实际收益的分位。交付 research/helper/2391_任务/（report.md+run.py+output.txt，按P2固定表）
+2392. 纸面信号每日记录核对：汇总09:32流程已记录的信号，对照次日实际成交可行性，列命中率与净值。交付 research/helper/2392_任务/（report.md+run.py+output.txt，按P2固定表）
+2393. 停止自续写治理类判据（2369–2373类）：这类只改流程不产出新证据的项合并为一页清单，其后只做实证项；报告说明已合并哪些。交付 research/helper/2393_任务/（report.md+run.py+output.txt，按P2固定表）
