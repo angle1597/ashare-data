@@ -3108,8 +3108,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 2363. 2358复核结论留痕判据：清单改动复核结论无可核验留痕处置，无留痕维持NO_GO+STOP，只判据不下单。交付 research/helper/2363_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 08:47 复核结论逐项留痕+含复核人时点+与改动一一对应+判定前出具+无无留痕结论全真才ENABLE，无留痕维持NO_GO+STOP，checks18/18（2363_任务）。
 
 ### BV节（自续写 2026-12-14 08:47，2359-2363全交、正式过线0；按2359来源核验/2360标准覆盖/2361重裁覆盖，只派开盘前能改变执行的实证，不扫阈值救活、不换分半方式）
-2364. 2359核验覆盖判据：基线来源核验未覆盖全部来源项处置，未全覆盖维持未落地NO_GO+STOP，只判据不改代码。交付 research/helper/2364_任务/（report.md+run.py+output.txt，按P2固定表）
-2365. 2360类型清单变更判据：同源类型清单冻结后增删处置，未重冻结重查维持NO_GO+STOP，只判据不下单。交付 research/helper/2365_任务/（report.md+run.py+output.txt，按P2固定表）
-2366. 2361重裁结论留痕判据：重裁结论无可核验留痕处置，无留痕维持fail-closed，只判据不下单。交付 research/helper/2366_任务/（report.md+run.py+output.txt，按P2固定表）
-2367. 2362重核覆盖判据：身份变更重核未覆盖全部变更项处置，未全覆盖维持fail-closed，只判据不下单。交付 research/helper/2367_任务/（report.md+run.py+output.txt，按P2固定表）
-2368. 2363留痕核验独立判据：复核留痕核验人与复核人同人处置，同人维持NO_GO+STOP，只判据不下单。交付 research/helper/2368_任务/（report.md+run.py+output.txt，按P2固定表）
+2364. 2359核验覆盖判据：基线来源核验未覆盖全部来源项处置，未全覆盖维持未落地NO_GO+STOP，只判据不改代码。交付 research/helper/2364_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 08:57 基线来源清单事前冻结+核验全覆盖+核验人独立+判定前留痕+无未核验来源全真才ENABLE，未全覆盖维持未落地NO_GO+STOP，checks18/18，正式过线0（2364_任务）。
+2365. 2360类型清单变更判据：同源类型清单冻结后增删处置，未重冻结重查维持NO_GO+STOP，只判据不下单。交付 research/helper/2365_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 08:57 类型清单事前冻结+变更留痕+重冻结+按新清单重查全覆盖+无沿用旧结论全真才ENABLE，未重冻结重查维持NO_GO+STOP，checks18/18，正式过线0（2365_任务）。
+2366. 2361重裁结论留痕判据：重裁结论无可核验留痕处置，无留痕维持fail-closed，只判据不下单。交付 research/helper/2366_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 08:57 重裁结论逐项留痕+含裁定人时点+与分歧一一对应+判定前出具+无无留痕结论全真才ENABLE，无留痕维持fail-closed，checks18/18，正式过线0（2366_任务）。
+2367. 2362重核覆盖判据：身份变更重核未覆盖全部变更项处置，未全覆盖维持fail-closed，只判据不下单。交付 research/helper/2367_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 08:57 变更项清单事前冻结+重核全覆盖+重核人异于变更人+判定前留痕+无未重核项全真才ENABLE，未全覆盖维持fail-closed，checks18/18，正式过线0（2367_任务）。
+2368. 2363留痕核验独立判据：复核留痕核验人与复核人同人处置，同人维持NO_GO+STOP，只判据不下单。交付 research/helper/2368_任务/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 08:57 留痕清单事前冻结+核验全覆盖+核验人异于复核人+判定前留痕+无未核验留痕全真才ENABLE，同人维持NO_GO+STOP，checks18/18，正式过线0（2368_任务）。
+
+### BW节（自续写 2026-12-14 08:57，2364-2368全交、正式过线0；按2364核验覆盖/2365清单变更/2366结论留痕，只派开盘前能改变执行的实证，不扫阈值救活、不换分半方式）
+2369. 2364来源清单变更判据：基线来源清单冻结后增删处置，未重冻结重核维持未落地NO_GO+STOP，只判据不改代码。交付 research/helper/2369_任务/（report.md+run.py+output.txt，按P2固定表）
+2370. 2365重查覆盖判据：类型清单变更后重查未覆盖全部类型处置，未全覆盖维持NO_GO+STOP，只判据不下单。交付 research/helper/2370_任务/（report.md+run.py+output.txt，按P2固定表）
+2371. 2366留痕核验独立判据：重裁留痕核验人与裁定人同人处置，同人维持fail-closed，只判据不下单。交付 research/helper/2371_任务/（report.md+run.py+output.txt，按P2固定表）
+2372. 2367重核结论留痕判据：身份重核结论无可核验留痕处置，无留痕维持fail-closed，只判据不下单。交付 research/helper/2372_任务/（report.md+run.py+output.txt，按P2固定表）
+2373. 2368核验覆盖判据：留痕核验未覆盖全部留痕项处置，未全覆盖维持NO_GO+STOP，只判据不下单。交付 research/helper/2373_任务/（report.md+run.py+output.txt，按P2固定表）
