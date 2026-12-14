@@ -1,0 +1,38 @@
+INPUT /home/hatch/workspace/18w-work/data/cache_full5_v2.npz sha256=d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605 bytes=83061558
+INPUT /home/hatch/workspace/18w-work/bs_aligned_v2.npz sha256=9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf bytes=28960007
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446
+FREEZE capital=50000 slots=8 slot0=6250 hold=10d select=amt_raw_asc(2406) lot=100 zero_share_occupied_to_exit(2407_main) param_search=0 paper_only=1
+FUNNEL_LAST10 signal_day gate_above elig cand_mask
+FUNNEL 2026-11-25 gate=0 elig=2791 cand=2
+FUNNEL 2026-11-26 gate=0 elig=2799 cand=0
+FUNNEL 2026-11-27 gate=0 elig=2824 cand=2
+FUNNEL 2026-11-30 gate=0 elig=2832 cand=0
+FUNNEL 2026-12-01 gate=0 elig=2828 cand=5
+FUNNEL 2026-12-02 gate=0 elig=2831 cand=2
+FUNNEL 2026-12-03 gate=1 elig=2833 cand=3
+FUNNEL 2026-12-04 gate=0 elig=2807 cand=0
+FUNNEL 2026-12-07 gate=0 elig=2804 cand=1
+FUNNEL 2026-12-08 gate=1 elig=2822 cand=3
+TRIAL signal_day=2026-12-08 gate_above=1 elig=2822 cand=3 entry_day=next_trading_day(not_in_frozen_panel)
+CSV3Y 2026-12-07 rows=3193 amount_missing=1 isST_missing=0 sources=['local_v2_cache']
+CSV3Y 2026-12-08 rows=3192 amount_missing=1 isST_missing=0 sources=['local_v2_cache']
+CSV3Y 2026-12-09 rows=3192 amount_missing=3192 isST_missing=3192 sources=['sina_kline']
+CSV3Y 2026-12-10 rows=3192 amount_missing=3192 isST_missing=3192 sources=['sina_kline']
+CSV3Y 2026-12-11 rows=3191 amount_missing=3191 isST_missing=3191 sources=['sina_kline']
+CSV3Y max_date=2026-12-11 has_2026-12-14=False
+TRIAL_FILL slot code raw_close_s amt_raw_s r20_pct amt_pct off60_pct entry_open_2026-12-09(csv3y_cross_source) gap_vs_raw_close_s shares@6250 util
+TRIAL_FILL slot=1 code=002999 raw_close_s=5.2400 amt_raw_s=371487.8 r20_pct=0.6285 amt_pct=0.1267 off60_pct=0.1504 entry_open=5.2300 gap=-0.1908% shares=1100 util=0.9205 tradable_gap_lt_9.5pct=1
+TRIAL_FILL slot=2 code=603900 raw_close_s=5.0500 amt_raw_s=416151.8 r20_pct=0.6044 amt_pct=0.1618 off60_pct=0.1001 entry_open=5.0100 gap=-0.7921% shares=1200 util=0.9619 tradable_gap_lt_9.5pct=1
+TRIAL_FILL slot=3 code=001234 raw_close_s=19.9600 amt_raw_s=423729.3 r20_pct=0.6568 amt_pct=0.1667 off60_pct=0.0519 entry_open=20.0000 gap=+0.2004% shares=300 util=0.9600 tradable_gap_lt_9.5pct=1
+NOTE trial assumes all 8 slots empty at start; entry price cross-source (csv3y unadjusted open vs frozen RAW close), official preclose 未核实; 2026-12-11 signal cannot be computed frozen: amount/isST missing 12-09..11; 2026-12-14 open 未核实 (no local row)
+HIST_2407_5W_LOT cost=0.0025 med=3.2747 p10=2.2202 p90=4.5592 mdd_med=-0.2688 mdd_worst=-0.3161 segs=1.3186/2.3903 yrs=1.0151/1.3033/1.0039/1.2801/1.4729/1.1291 wk_t_vs0=2.538 wk_t_vsEQW=1.877 eqw=1.3631 diff=+1.9117 loss_vs_frac=-6.75% zero_frac=0.1604% util_mean=0.9179 n_opp_med=623
+HIST_2407_5W_LOT cost=0.005 med=2.6798 p10=1.8675 p90=3.7110 mdd_med=-0.3005 mdd_worst=-0.3434 segs=1.2037/2.2097 yrs=0.9865/1.2574/0.9771/1.2414/1.4078/1.0970 wk_t_vs0=2.327 wk_t_vsEQW=1.672 eqw=1.3631 diff=+1.3167 loss_vs_frac=-6.82% zero_frac=0.3197% util_mean=0.9110 n_opp_med=623
+HIST_2407_5W_LOT cost=0.01 med=1.8465 p10=1.2527 p90=2.5957 mdd_med=-0.3521 mdd_worst=-0.3941 segs=1.0170/1.8141 yrs=0.9415/1.1776/0.9240/1.1860/1.2902/1.0415 wk_t_vs0=1.913 wk_t_vsEQW=0.696 eqw=1.3631 diff=+0.4835 loss_vs_frac=-4.19% zero_frac=0.6415% util_mean=0.8927 n_opp_med=623
+HIST_2406_DET cost=0.0025 terminal=4.3501 mdd=-0.1800 segs=1.3959/3.1164 wk_t_vs0=2.605 wk_t_vsEQW=2.356 randctrl_med=1.3254 rand_inc=+3.0246 wk_t_vsRANDCTRL_med=2.269
+HIST_2406_DET cost=0.005 terminal=3.5854 mdd=-0.2112 segs=1.2714/2.8200 wk_t_vs0=2.501 wk_t_vsEQW=2.173 randctrl_med=1.0585 rand_inc=+2.5269 wk_t_vsRANDCTRL_med=2.337
+HIST_2406_DET cost=0.01 terminal=2.4336 mdd=-0.2787 segs=1.0543/2.3084 wk_t_vs0=2.210 wk_t_vsEQW=1.655 randctrl_med=0.6739 rand_inc=+1.7597 wk_t_vsRANDCTRL_med=2.466
+HIST_2406 det_trades=622 boot_p10=2.4407 five_pass_full=5
+HIST_2405 funnel_full={'univ_main': 3446, 'signal_days': 1430, 'elig_stockdays': 3913351, 'cand_stockdays': 8289, 'gate_open_days': 817, 'tradable_stockdays': 5744} nweeks=302
+HIST_2404 rolling_oos_halves: odd splice=1.3238 eqw=1.1152 wk_t_vsEQW=0.413 p=0.6804; even splice=1.9874 eqw=1.1252 wk_t_vsEQW=1.774 p=0.0782 (from 2404 report; full-univ rolling 未核实)
+HIST_2394 halves five_lines: odd 5/5 med05=1.8033; even 5/5 med05=2.2007 (from 2394 report)
+TRIALS preregistration_only=1 param_search=0 threshold_scan=0 split_change=0
