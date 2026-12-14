@@ -3995,3 +3995,26 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 3028. 门关入账台账复核入台账：3023复核结论入判据台账字段（冲突/真实判定状态），只台账不回测。交付 research/helper/3028_门关入账复核入台账/（report.md含P2固定表、run.py、output.txt）
 3029. MID入账台账复核入台账：3024复核结论入MID观察台账字段（冲突/复活状态），只台账不救活。交付 research/helper/3029_MID入账复核入台账/（report.md含P2固定表、run.py、output.txt）
 3030. DAILY_2026-12-15二十六更与当日交接：汇总3026-3029打勾/正式过线0/当日第一优先，更新DAILY_2026-12-15并留3030_topic三件。交付 research/helper/3030_topic/（report.md、run.py、output.txt）
+
+
+## Hark 追加（2026-12-15 03:10）— 停止“复核的复核”空转，改做真实研究
+3031. W4 参数邻域（±20%）稳定性热力图。交付 research/helper/3031_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制）
+3032. W4 滑点 0.5%/1%/1.5% 终值敏感。交付 research/helper/3032_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制）
+3033. W4 资金容量：单票占当日成交额 1%/3%/5% 的可成交率。交付 research/helper/3033_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制）
+3034. W4 滚动样本外（每12个月重训）。交付 research/helper/3034_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制）
+3035. 冷门池v2 近30日纸面跟踪逐笔盈亏。交付 research/helper/3035_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制）
+3036. 冷门池v2 涨停买不进比例与替补规则。交付 research/helper/3036_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制）
+3037. 冷门池v2 vs 主板等权对照组 逐年。交付 research/helper/3037_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制）
+3038. K1 随机命中率 0.22% 复算并解释 0.221% vs 0.217%。交付 research/helper/3038_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制）
+3039. K2 主板等权2021-01~2026-11终值 1.41–1.44 复算。交付 research/helper/3039_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制）
+3040. 含退市股票对结果影响：剔除 vs 保留。交付 research/helper/3040_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制）
+3041. 最近财报不亏过滤的增量贡献。交付 research/helper/3041_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制）
+3042. ≥3元过滤的增量贡献。交付 research/helper/3042_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制）
+3043. T+1 与 T+0 假设的差距量化。交付 research/helper/3043_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制）
+3044. 涨跌停封死买不进的成交约束敏感。交付 research/helper/3044_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制）
+3045. 按周等权 t 值与按日 t 值对照。交付 research/helper/3045_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制）
+3046. 两段（前后半）收益一致性汇总表。交付 research/helper/3046_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制）
+3047. 逐年收益与最大回撤汇总。交付 research/helper/3047_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制）
+3048. 空仓条件（大盘MA）对回撤的改善。交付 research/helper/3048_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制）
+3049. 持仓数 5/10/20 的收益回撤权衡。交付 research/helper/3049_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制）
+3050. 随机打乱信号的置换检验（1000次）。交付 research/helper/3050_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制）
