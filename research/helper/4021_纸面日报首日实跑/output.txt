@@ -1,0 +1,20 @@
+4021 纸面日报首日实跑 (paper only, 不下单)
+DATA rows=2316429 days=728 2023-12-12..2026-12-14 syms=3282 src=ashare_mainboard_daily_20231212_20261211.csv.gz
+SPEC run_date=2026-12-15 slots=8 hold=10d cost_rt=0.005 burst_gt=20 select=symbol_asc_deterministic template=4016_14col
+GAP_CHECK file=gap_20261214.csv rows=3191 dates=['2026-12-14'] merged_latest_day_rows=3191 joined=3191 close_match=3191
+LATEST signal_day=2026-12-14 run_date=2026-12-15 signal_is_latest_available=True entry_day_Tplus1=2026-12-15(收盘价未到,未核实)
+ISST signal_day_nonnull=0/3282 last_nonnull_day=2026-12-08 missing_trading_days_since=4 missing_days=['2026-12-09', '2026-12-10', '2026-12-11', '2026-12-14']
+FUNNEL[strict_fail_closed] signal_day=2026-12-14 universe_main=3282 traded_today=3191 nhist>=120=3182 price>=3=2919 isST_ok=0 bad61==0=0 elig_final=0
+CANDIDATES[strict_fail_closed] n=0 burst=False list=[]
+FUNNEL[proxy_unverified] signal_day=2026-12-14 universe_main=3282 traded_today=3191 nhist>=120=3182 price>=3=2919 isST_ok=2836 bad61==0=2836 elig_final=2836
+CANDIDATES[proxy_unverified] n=2 burst=False list=['sh603380', 'sz001234']
+  CAND sh603380 close=24.240 r20=+0.0202 r20_pct=0.7124 amt20=4.621e+07 amt20_pct=0.1969 off60=-0.3261 off60_pct=0.1525 isST_raw=nan isST_proxy=0.0
+  CAND sz001234 close=20.500 r20=+0.0103 r20_pct=0.6648 amt20=4.154e+07 amt20_pct=0.1641 off60=-0.4209 off60_pct=0.0527 isST_raw=nan isST_proxy=0.0
+GATE burst_proxy_n=2 burst_gt20=0 formal_ok=False reason=isST_missing_fail_closed
+FORMAL_SIGNAL signal_day=2026-12-14 formal_candidates=0 formal_entries=0 shadow_proxy_candidates=2 shadow_proxy_list=['sh603380', 'sz001234']
+HEADER=日期|信号日|候选数|爆发日门(>20不进槽)|进槽名单(字典序)|买入价(T+1收盘)|次日结果|持仓|离场|扣0.5%净收益|累计净值|滑点实测|isST状态|未核实标注
+ROW1=2026-12-15|2026-12-14|正式0(影子代理2,未核实)|爆发日门未触发; isST缺失fail-closed不进槽|—|—(无进槽;T+1收盘未到)|待/不适用(无持仓)|空仓现金8/8槽|—|—(无平仓)|1.000000|未核实(0腿)|缺失fail-closed(0/3282,最近非空2026-12-08)|数据最新日=信号日,记账日行情未到;isST/财报未核实;影子候选不进槽
+LEDGER date=2026-12-15 nav=1.000000 nav_cost025=1.000000 nav_cost050=1.000000 nav_cost100=1.000000 cash_slots=8/8 holdings=0 closed_trades=0 paper_legs=0/30 status=NO_SIGNAL_isST_unverified
+NOTE 影子代理候选仅影子清单, 不进正式账本/不计净值, isST补齐后不得回填; 财报不亏冻结引擎无字段未核实; 不下单
+SUMMARY run_date=2026-12-15 signal_day=2026-12-14 formal_candidates=0 proxy_candidates=2 burst_gt20=0 isST_nonnull=0/3282 formal_entries=0 nav=1.000000 paper_legs=0/30 formal_pass=0
+formal_pass=0
