@@ -1,0 +1,39 @@
+== 数据止日(本地面板) ==
+panel_csv=ashare_mainboard_daily_20231212_20261211.csv.gz max_date=2026-12-14
+2026-12-01 rows=3193 close_nonnull=3193 isST_nonnull=3193 isST1=140 amount_nonnull=3191 turnover_nonnull=3191 isST_coverage=1.0000
+2026-12-02 rows=3192 close_nonnull=3192 isST_nonnull=3192 isST1=139 amount_nonnull=3190 turnover_nonnull=3190 isST_coverage=1.0000
+2026-12-03 rows=3193 close_nonnull=3193 isST_nonnull=3193 isST1=139 amount_nonnull=3190 turnover_nonnull=3190 isST_coverage=1.0000
+2026-12-04 rows=3193 close_nonnull=3193 isST_nonnull=3193 isST1=140 amount_nonnull=3192 turnover_nonnull=3192 isST_coverage=1.0000
+2026-12-07 rows=3193 close_nonnull=3193 isST_nonnull=3193 isST1=140 amount_nonnull=3192 turnover_nonnull=3192 isST_coverage=1.0000
+2026-12-08 rows=3192 close_nonnull=3192 isST_nonnull=3192 isST1=140 amount_nonnull=3191 turnover_nonnull=3191 isST_coverage=1.0000
+2026-12-09 rows=3192 close_nonnull=3192 isST_nonnull=0 isST1=0 amount_nonnull=0 turnover_nonnull=0 isST_coverage=0.0000
+2026-12-10 rows=3192 close_nonnull=3192 isST_nonnull=0 isST1=0 amount_nonnull=0 turnover_nonnull=0 isST_coverage=0.0000
+2026-12-11 rows=3191 close_nonnull=3191 isST_nonnull=0 isST1=0 amount_nonnull=0 turnover_nonnull=0 isST_coverage=0.0000
+2026-12-14 rows=3191 close_nonnull=3191 isST_nonnull=0 isST1=0 amount_nonnull=0 turnover_nonnull=0 isST_coverage=0.0000
+isST_full_coverage_last_day=2026-12-08 amount_nonzero_last_day=2026-12-08 (amount从未100%:12-08为3191/3192,个别行空)
+panel_npz=cache_full5_v2_plus_20261209_20261214.npz shape=(1504, 3446) days 2020-09-28..2026-12-14 last4=['2026-12-09', '2026-12-10', '2026-12-11', '2026-12-14'] close_nonnull_last=3191
+
+== 明日09:32覆盖门 ==
+tomorrow=2026-12-15 mask_day=2026-12-14 mask_isST_coverage=0/3191=0.0000
+elig_day=2026-12-15 盘前当日isST未得(结构性,承2682两层时点) coverage=未核实/0(盘前)
+premarket_layer=HALT (mask日覆盖<100%即HALT)
+
+== 正式信号出具条件 ==
+PASS C1 OHLCV止日>=mask日(12-14) :: csv止2026-12-14/npz止2026-12-14
+FAIL C2 mask日isST覆盖=100%(面板内known掩码) :: 0/3191=0.0000;2693公告重构集141只可重构但未落盘入面板、未经主控裁定解除(2687路线2)
+FAIL C3 elig日(12-15)isST盘前可核 :: 盘前未得;002305自12-15撤销退市警示但继续其他警示,isST仍1(2693 PDF明示),名称*ST->ST不改变集成员
+FAIL C4 amount/turnover止日>=mask日(依赖amt/turn的规则) :: amount有值止2026-12-08(且从未100%),12-09..14 amount/turnover_nonnull=0;公告路线补不了(2693)
+FAIL C5 整日门+漏斗打印已移植正式管线 :: 未核实:2682仅本地副本dry-run,正式管线移植状态本项未核(承2682边界)
+PASS C6 观察名单与正式名单分离标注在位 :: 2682已写死OBSERVATION_ONLY_UNVERIFIED_NOT_A_SIGNAL;明日沿用,观察不得升级
+formal_signal_conditions_all_pass=False
+formal_signal_issued=0 status=UNVERIFIED_NO_FORMAL_SIGNAL
+
+== 观察名单分离清单(OBSERVATION_ONLY_UNVERIFIED_NOT_A_SIGNAL) ==
+formal_list_tomorrow=[] (预检判定,非信号)
+obs_placeholder_2026-12-14=[sh603378,sz001234,sz002743,sz002816] (未知当非ST,含漏检3只)
+obs_carry_2026-12-14=[sz001234] (沿用12-08 isST)
+leak3_never_formal=[sh603378,sz002743,sz002816]
+rules: 观察名单不计纸面收益/命中、不作信号、不升级;明日09:32应输出HALT/未核实对账行而非名单;
+       解除须2687路线1(baostock补拉过验收门)或路线2(公告重构落盘+差集闭环+主控裁定),且amount/turnover另行补齐后依赖amt/turn规则才开。
+
+assertions=6/6 PASS trials=1 formal_pass=0
