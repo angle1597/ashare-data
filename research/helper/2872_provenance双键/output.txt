@@ -1,0 +1,31 @@
+2872 provenance双键版本草案判读矩阵 SYNTHETIC非真实补数 只草案不改判据
+v1_keys=['blocked_rows_not_formal', 'fetched_at', 'funnel', 'http_403_429_record', 'no_new_data_no_commit', 'sources']
+v2_new_keys=['sort_declaration', 'turnover_unit']
+seven_key_version=none_draft(两候选合并直达八键,七键=BLOCKED半成品)
+CASE 01_v1_six_only n_keys=6 draft=BLOCKED expect=BLOCKED match=1 current2856_item6_keypart=PASS reason=compat_v1_six_keys_readable_v2_undeclared
+CASE 02_six+turnover_percent n_keys=7 draft=BLOCKED expect=BLOCKED match=1 current2856_item6_keypart=PASS reason=partial_v2_seven_keys_missing=['sort_declaration']_no_seven_key_version
+CASE 03_six+turnover_fraction n_keys=7 draft=BLOCKED expect=BLOCKED match=1 current2856_item6_keypart=PASS reason=partial_v2_seven_keys_missing=['sort_declaration']_no_seven_key_version
+CASE 04_six+sort_declaration n_keys=7 draft=BLOCKED expect=BLOCKED match=1 current2856_item6_keypart=PASS reason=partial_v2_seven_keys_missing=['turnover_unit']_no_seven_key_version
+CASE 05_v2_eight_percent n_keys=8 draft=PASS expect=PASS match=1 current2856_item6_keypart=PASS reason=v2_eight_keys_declaration_layer_ok
+CASE 06_v2_eight_fraction n_keys=8 draft=PASS expect=PASS match=1 current2856_item6_keypart=PASS reason=v2_eight_keys_declaration_layer_ok
+CASE 07_v2_missing_funnel n_keys=7 draft=FAIL expect=FAIL match=1 current2856_item6_keypart=FAIL reason=missing_v1_keys=['funnel']
+CASE 08_v1_missing_sources n_keys=5 draft=FAIL expect=FAIL match=1 current2856_item6_keypart=FAIL reason=missing_v1_keys=['sources']
+CASE 09_no_new_data_false n_keys=6 draft=FAIL expect=FAIL match=1 current2856_item6_keypart=FAIL reason=v1_value_invalid=['no_new_data_no_commit']
+CASE 10_no_new_data_string_true n_keys=6 draft=FAIL expect=FAIL match=1 current2856_item6_keypart=FAIL reason=v1_value_invalid=['no_new_data_no_commit']
+CASE 11_funnel_empty_dict n_keys=6 draft=FAIL expect=FAIL match=1 current2856_item6_keypart=FAIL reason=v1_value_invalid=['funnel_nonempty_dict']
+CASE 12_v2+unknown_note_key n_keys=9 draft=FAIL expect=FAIL match=1 current2856_item6_keypart=PASS reason=unknown_extra_keys=['note']
+CASE 13_typo_turnover_units+sort n_keys=8 draft=FAIL expect=FAIL match=1 current2856_item6_keypart=PASS reason=unknown_extra_keys=['turnover_units']
+CASE 14_turnover_unit_pct n_keys=8 draft=FAIL expect=FAIL match=1 current2856_item6_keypart=PASS reason=turnover_unit_invalid='pct'
+CASE 15_turnover_unit_Percent_case n_keys=8 draft=FAIL expect=FAIL match=1 current2856_item6_keypart=PASS reason=turnover_unit_invalid='Percent'
+CASE 16_turnover_unit_none n_keys=8 draft=FAIL expect=FAIL match=1 current2856_item6_keypart=PASS reason=turnover_unit_invalid=None
+CASE 17_sort_as_string n_keys=8 draft=FAIL expect=FAIL match=1 current2856_item6_keypart=PASS reason=sort_declaration_not_dict
+CASE 18_sort_missing_declared_by n_keys=8 draft=FAIL expect=FAIL match=1 current2856_item6_keypart=PASS reason=sort_subkeys_missing=['declared_by']_extra=[]
+CASE 19_sort_keys_reversed n_keys=8 draft=FAIL expect=FAIL match=1 current2856_item6_keypart=PASS reason=ext_fields_keys_not_[date,symbol]
+CASE 20_sort_version_2_unsupported n_keys=8 draft=BLOCKED expect=BLOCKED match=1 current2856_item6_keypart=PASS reason=sort_declaration_version_unsupported=2
+CASE 21_sort_symbol_major_declared n_keys=8 draft=BLOCKED expect=BLOCKED match=1 current2856_item6_keypart=PASS reason=ext_fields_order_not_date_major='symbol_major'
+CASE 22_sort_date_major_flag_false n_keys=8 draft=FAIL expect=FAIL match=1 current2856_item6_keypart=PASS reason=date_major_but_flags_false_contradiction
+CASE 23_provenance_not_dict n_keys=n/a draft=FAIL expect=FAIL match=1 current2856_item6_keypart=FAIL reason=provenance_not_dict
+CASE 24_empty_dict n_keys=0 draft=FAIL expect=FAIL match=1 current2856_item6_keypart=FAIL reason=missing_v1_keys=['blocked_rows_not_formal', 'fetched_at', 'funnel', 'http_403_429_record', 'no_new_data_no_commit', 'sources']
+MATRIX total=24 match=24/24 PASS=2 BLOCKED=6 FAIL=16 draft_vs_current2856_delta_cases=15
+NOTE draft_PASS=声明层而已 turnover量级sanity(2857 ITEM2)/排序全局判(2856 G3)不在本核 未核实
+OVERALL item=2872 formal_pass=0 trials=0_new paper_only=1 draft_only=1 criteria_changed=0 formal_replaced=0
