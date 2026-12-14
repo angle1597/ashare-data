@@ -1,0 +1,67 @@
+== 2718 delisting-consolidation name blind-spot audit (local) ==
+snapshot=/home/hatch/workspace/2697_task/snapshot/snapshot_20261214.csv.gz panel=/home/hatch/workspace/data-3y/ashare_mainboard_daily_20231212_20261211.csv.gz
+label=OBSERVATION_ONLY_UNVERIFIED_NOT_A_SIGNAL formal_signal_issued=0 formal_pass=0 trials=1
+funnel snapshot_rows=5222 mainboard_rows=3193 snapshot_dates=['2026-12-14']
+
+== A. 2713 name set on 2026-12-14 snapshot: any X-tui present? ==
+name_ST_2713 mainboard_hits=140 [('sh600053', '*ST九鼎'), ('sh600079', 'ST人福'), ('sh600080', 'ST金花'), ('sh600082', 'ST海泰'), ('sh600084', '*ST尼雅'), ('sh600107', '*ST尔雅'), ('sh600119', '*ST长投'), ('sh600136', 'ST明诚'), ('sh600169', 'ST太重'), ('sh600180', '*ST瑞茂')]
+tui_suffix mainboard_hits=0 []
+tuishi_prefix mainboard_hits=0 []
+tui_anywhere mainboard_hits=0 []
+tui_anywhere all_snapshot_hits=0 []
+extended_filter(ST|tui_suffix|tuishi_prefix)=140 extra_vs_2713=0 retained=3053 (2713 retained=3053)
+
+== B. panel proxy samples 2023-12-12~2026-12-14 symbols=3282 trading_dates=728 ==
+isST_1to0_transitions=186
+proxy_consolidation_exact15_then_gone=31 (2711 pattern; sz002731 in set=True)
+exact15_but_alive_at_panel_end=1 ['sz002872'] (recent cap-removal lookalikes, excluded)
+one_row_after_1to0_then_gone=23 (shape differs; cause per stock unverified)
+exact15_by_start_year={'2024': 9, '2025': 11, '2026': 11}
+exact15_entry_close min=0.17 max=2.5 ge3=0/31
+exact15_tail15_max_close max=2.74 ge3=0/31 (price>=3 backstop coverage on proxy sample)
+  exact15 sz002089 prev_isST1=2024-02-05 tail_start=2024-03-26 tail_rows=15 last=2024-04-17 entry_close=0.24 last_close=0.24 tail_max_close=0.26
+  exact15 sh603603 prev_isST1=2024-02-02 tail_start=2024-03-27 tail_rows=15 last=2024-04-18 entry_close=0.42 last_close=0.39 tail_max_close=0.5
+  exact15 sh600306 prev_isST1=2024-04-29 tail_start=2024-05-29 tail_rows=15 last=2024-06-19 entry_close=0.35 last_close=0.29 tail_max_close=0.36
+  exact15 sh600766 prev_isST1=2024-04-29 tail_start=2024-06-05 tail_rows=15 last=2024-06-26 entry_close=0.35 last_close=0.42 tail_max_close=0.44
+  exact15 sh603133 prev_isST1=2024-04-29 tail_start=2024-06-05 tail_rows=15 last=2024-06-26 entry_close=0.33 last_close=0.29 tail_max_close=0.33
+  exact15 sh600647 prev_isST1=2024-04-29 tail_start=2024-06-05 tail_rows=15 last=2024-06-26 entry_close=1.38 last_close=1.52 tail_max_close=1.96
+  exact15 sz000996 prev_isST1=2024-04-29 tail_start=2024-06-06 tail_rows=15 last=2024-06-27 entry_close=0.37 last_close=0.38 tail_max_close=0.43
+  exact15 sz002087 prev_isST1=2024-04-29 tail_start=2024-06-06 tail_rows=15 last=2024-06-27 entry_close=0.18 last_close=0.16 tail_max_close=0.18
+  exact15 sz002433 prev_isST1=2024-04-29 tail_start=2024-06-14 tail_rows=15 last=2024-07-04 entry_close=0.21 last_close=0.27 tail_max_close=0.3
+  exact15 sh600225 prev_isST1=2024-12-25 tail_start=2025-02-07 tail_rows=15 last=2025-02-27 entry_close=0.3 last_close=0.29 tail_max_close=0.3
+  exact15 sz002750 prev_isST1=2025-04-24 tail_start=2025-06-06 tail_rows=15 last=2025-06-26 entry_close=0.72 last_close=0.59 tail_max_close=0.72
+  exact15 sh600804 prev_isST1=2025-04-29 tail_start=2025-06-10 tail_rows=15 last=2025-06-30 entry_close=0.23 last_close=0.14 tail_max_close=0.23
+  exact15 sh603003 prev_isST1=2025-04-30 tail_start=2025-06-10 tail_rows=15 last=2025-06-30 entry_close=2.49 last_close=2.44 tail_max_close=2.74
+  exact15 sz002336 prev_isST1=2025-04-29 tail_start=2025-06-13 tail_rows=15 last=2025-07-03 entry_close=0.55 last_close=0.36 tail_max_close=0.55
+  exact15 sh600387 prev_isST1=2025-04-29 tail_start=2025-06-16 tail_rows=15 last=2025-07-04 entry_close=1.01 last_close=0.94 tail_max_close=1.01
+  exact15 sz000584 prev_isST1=2025-04-25 tail_start=2025-06-20 tail_rows=15 last=2025-07-10 entry_close=0.22 last_close=0.29 tail_max_close=0.29
+  exact15 sh600462 prev_isST1=2025-04-29 tail_start=2025-06-24 tail_rows=15 last=2025-07-14 entry_close=0.17 last_close=0.21 tail_max_close=0.21
+  exact15 sz000622 prev_isST1=2025-04-30 tail_start=2025-06-25 tail_rows=15 last=2025-07-15 entry_close=0.17 last_close=0.15 tail_max_close=0.17
+  exact15 sh600190 prev_isST1=2025-05-29 tail_start=2025-06-30 tail_rows=15 last=2025-07-18 entry_close=0.39 last_close=0.63 tail_max_close=0.64
+  exact15 sh600200 prev_isST1=2025-11-25 tail_start=2025-12-09 tail_rows=15 last=2025-12-29 entry_close=0.4 last_close=0.29 tail_max_close=0.45
+  exact15 sh600421 prev_isST1=2026-04-29 tail_start=2026-06-01 tail_rows=15 last=2026-06-22 entry_close=0.39 last_close=0.24 tail_max_close=0.39
+  exact15 sh600599 prev_isST1=2026-04-29 tail_start=2026-06-01 tail_rows=15 last=2026-06-22 entry_close=0.57 last_close=0.43 tail_max_close=0.57
+  exact15 sh600636 prev_isST1=2026-04-29 tail_start=2026-06-01 tail_rows=15 last=2026-06-22 entry_close=2.5 last_close=1.71 tail_max_close=2.5
+  exact15 sh600696 prev_isST1=2026-04-29 tail_start=2026-06-01 tail_rows=15 last=2026-06-22 entry_close=0.55 last_close=0.74 tail_max_close=0.76
+  exact15 sh600193 prev_isST1=2026-04-27 tail_start=2026-06-08 tail_rows=15 last=2026-06-29 entry_close=0.19 last_close=0.16 tail_max_close=0.19
+  exact15 sh600608 prev_isST1=2026-04-29 tail_start=2026-06-08 tail_rows=15 last=2026-06-29 entry_close=0.2 last_close=0.17 tail_max_close=0.2
+  exact15 sh605081 prev_isST1=2026-04-29 tail_start=2026-06-08 tail_rows=15 last=2026-06-29 entry_close=0.4 last_close=0.4 tail_max_close=0.44
+  exact15 sz000004 prev_isST1=2026-04-27 tail_start=2026-06-23 tail_rows=15 last=2026-07-13 entry_close=0.31 last_close=0.51 tail_max_close=0.51
+  exact15 sz002808 prev_isST1=2026-04-30 tail_start=2026-06-23 tail_rows=15 last=2026-07-13 entry_close=0.2 last_close=0.22 tail_max_close=0.25
+  exact15 sz002898 prev_isST1=2026-04-30 tail_start=2026-06-26 tail_rows=15 last=2026-07-16 entry_close=0.35 last_close=0.37 tail_max_close=0.4
+  exact15 sz002731 prev_isST1=2026-08-31 tail_start=2026-10-23 tail_rows=15 last=2026-11-12 entry_close=0.31 last_close=0.21 tail_max_close=0.31
+
+gone_before_panel_end_last_isST1=23 (ST name would catch while listed; no consolidation tail in panel)
+gone_last_isST0_other_shape=13 ['sh600297', 'sh600321', 'sh600705', 'sh600837', 'sh601028', 'sh601059', 'sh601198', 'sh601989', 'sh603056', 'sh603213', 'sz000861', 'sz000982', 'sz002505'] (merger/absorption etc, per-stock cause unverified)
+
+== C. leak under 2713 filter (name contains ST) ==
+snapshot_20261214 X-tui present=0 -> that-day leak=0, but coverage of the class=0 samples (no evidence of safety)
+historical proxy tails=31 stocks x 15 rows = 465 stock-days with isST=0 and (per 2711 rule) non-ST X-tui name -> 2713 name-ST filter leaks 31/31 of proxy class (per-stock historical name unverified)
+one_row shape=23 stocks x 1 row also isST=0 tail (name that day unverified; not counted in leak numerator)
+
+== D. verdict / exclusion-list criteria ==
+must_add=YES: (1) name pattern ST|endswith-tui|startswith-tuishi (snapshot extra cost 0, retained unchanged);
+(2) announcement exclusion list (termination-listing decision / entering consolidation, 2711 word family) as fail-closed layer,
+because name pattern alone rests on snapshot naming convention + update lag (unverified) and cannot judge absent/suspended names;
+price>=3 caught all proxy tails here but is a discipline backstop, not a delisting-state guarantee (entry max above).
+OBSERVATION_ONLY_UNVERIFIED_NOT_A_SIGNAL formal_signal_issued=0 formal_pass=0
