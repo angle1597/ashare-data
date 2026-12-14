@@ -1,0 +1,21 @@
+4034 纸面日报开盘前预检清单干跑 (paper only, 不下单)
+RUN run_date=2026-12-15 preopen=1 expect_signal_day=2026-12-14 src=ashare_mainboard_daily_20231212_20261211.csv.gz local_4016_task_exists=0 (4016口径经4021/4023/4028引用,标注)
+DATA rows=2316429 days=728 2023-12-12..2026-12-14 syms=3282 latest_day_rows=3191 run_date_rows=0
+CHECK P01_data_file status=PASS blocking=1 evidence: rows=2316429 days=728 syms=3282 cols_read=8
+CHECK P02_signal_day status=PASS blocking=1 evidence: latest_day=2026-12-14 expect_signal_day=2026-12-14 run_date=2026-12-15 run_date_rows=0(盘前无行,预期) Tplus1_entry_close=未核实(盘前未到)
+CHECK P03_traded_rows status=PASS blocking=1 evidence: signal_day=2026-12-14 traded_today_main=3191 threshold>=3000 latest_day_rows=3191
+CHECK P04_isST status=FAIL blocking=1 evidence: signal_day_isST_nonnull=0/3282 rate=0.0000 last_nonnull_day=2026-12-08 missing_trading_days=4 missing=['2026-12-09', '2026-12-10', '2026-12-11', '2026-12-14'] threshold>=3000且最新非空=信号日 (4027: 2026-12-09..14非空0/12766未补齐)
+CHECK P05_amount_turnover status=FAIL blocking=0 evidence: signal_day_amount_nonnull=0/3191 turnover_nonnull=0/3191 amount_last_nonnull_day=2026-12-08 turnover_last_nonnull_day=2026-12-08 note=冻结引擎amt20用close*volume代理不读amount列,turnover不入三因子,列缺失为数据完整性FAIL非引擎阻断
+CHECK P06_three_factors status=PASS blocking=1 evidence: base_main_traded=3191 r20_finite=3191 amt20_finite_pos=3191(close*volume代理) off60_finite=3191 threshold_each>=300 scope=因子本身可算,正式elig仍受P04约束
+CHECK P07_burst_gate status=BLOCKED blocking=1 evidence: formal_elig=0 formal_candidates=0(fail-closed产物,非真实爆发计数) shadow_proxy_elig=2836 shadow_proxy_candidates=2 list=['sh603380', 'sz001234'] burst_gt20_shadow=0 正式爆发判定=未核实(isST缺失)
+DRY_HEADER=日期|信号日|候选数|爆发日门(>20不进槽)|进槽名单(字典序)|买入价(T+1收盘)|次日结果|持仓|离场|扣0.5%净收益|累计净值|滑点实测|isST状态|未核实标注
+DRY_ROW=2026-12-15|2026-12-14|正式0(影子代理2,未核实)|爆发日门正式判定未核实; isST缺失fail-closed不进槽|—|—(无进槽;T+1收盘未到)|待/不适用(无持仓)|空仓现金8/8槽|—|—(无平仓)|1.000000|未核实(0腿)|缺失fail-closed(0/3282,最近非空2026-12-08)|预检NO_GO;isST/财报未核实;影子候选不进槽
+CHECK P08_ledger_row_14col status=PASS blocking=1 evidence: 4016_header_cols=14(经4021引用,本地4016_task不存在) 4021_row1_cols=14 dry_row_cols=14 nav=1.000000 formal_entries=0
+CHECK P09_slippage_table status=PASS blocking=0 evidence: 4028_fields_n=13 dryrun_assert_pass=1 real_progress=0/30 median=未核实 verdict=NOT_JUDGEABLE
+CHECK P10_criteria_ledger status=PASS blocking=0 evidence: 4023_criteria_n=18 paper_legs=0/30 closed_trades=0/80 slippage_judgeable=0 eval_judgeable=0 note=台账就绪,判据本身0/30与0/80不可判
+CHECK P11_cost_formula status=BLOCKED blocking=0 evidence: cost_formula_diff=0.000500(4016与3079,4023缺口9只登记未裁定) impact=今日无进槽无平仓不影响空仓行,第一笔入账前须裁定
+CHECK P12_input_sha256 status=BLOCKED blocking=0 evidence: panel_sha256=c7dcdf6a61ce33ea998f2435191e2e9b93f2402f739273ee6be4e2ae5c65d8e2 prior_hash_baseline_in_4021_4023_4028=0 F3冲突核对=未核实(无昨日基线,今日哈希留档供明日比对)
+CHECK P13_no_order status=PASS blocking=1 evidence: order_placed=0 paper_only=1 real_money=0
+SUMMARY run_date=2026-12-15 signal_day=2026-12-14 checks_n=13 pass=8 fail=2 blocked=3 blocking_not_pass=['P04_isST', 'P07_burst_gate'] go_no_go=NO_GO formal_candidates=0 shadow_proxy_candidates=2 isST_nonnull=0/3282 nav=1.000000 paper_legs=0/30 order_placed=0 formal_pass=0
+NOTE NO_GO=fail-closed只记空仓行不进槽不下单; 影子代理候选不进正式账本不计净值, isST补齐后不得回填已BLOCKED日; 未核实项见各CHECK evidence
+formal_pass=0
