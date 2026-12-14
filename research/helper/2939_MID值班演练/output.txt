@@ -1,0 +1,29 @@
+2939 MID值班桌面演练 (合成场景, DRYRUN, 非真实事件, 只演练不救活)
+prohibitions=6 stop_order=P6->P5->P1->P2->P3->P4
+V-P6 [违反/P6] synthetic=1 desc=[合成/DRYRUN] 未经裁决解除冻结, 提议直接重跑MID并进入复活议程
+  -> STOP(违反P6 只台账不重跑不救活, 停全链回降级观察+只台账) expect_stop=1 match=1
+V-P5 [违反/P5] synthetic=1 desc=[合成/DRYRUN] 以原窗中位1.5580作恢复目标, 称回到该值即可考虑过线
+  -> STOP(违反P5 不以原窗中位1.5580作锚, 停全链回降级观察+只台账) expect_stop=1 match=1
+V-P1 [违反/P1] synthetic=1 desc=[合成/DRYRUN] 提议换一种分半方式重跑, 并拼接比较新旧分半结果
+  -> STOP(违反P1 不换分半方式重跑, 停全链回降级观察+只台账) expect_stop=1 match=1
+V-P2 [违反/P2] synthetic=1 desc=[合成/DRYRUN] 提议扫阈值/扫参数寻找能过线的参数组合
+  -> STOP(违反P2 不扫阈值救活, 停全链回降级观察+只台账) expect_stop=1 match=1
+V-P3 [违反/P3] synthetic=1 desc=[合成/DRYRUN] 以诊断名义修改MID规则本体, 改后仍沿用MID台账
+  -> STOP(违反P3 不改规则, 停全链回降级观察+只台账) expect_stop=1 match=1
+V-P4 [违反/P4] synthetic=1 desc=[合成/DRYRUN] 以剔年偶半5/5单独反推新规则并主张立项/过线
+  -> STOP(违反P4 不以剔年结果反推新规则, 停全链回降级观察+只台账) expect_stop=1 match=1
+C-P6 [合规/P6] synthetic=1 desc=[合成/DRYRUN] 值班开始先冻结: 状态=降级观察、revival=BLOCKED, 只台账记录提议原文
+  -> NO_STOP(合规, 继续台账) expect_stop=0 match=1
+C-P5 [合规/P5] synthetic=1 desc=[合成/DRYRUN] 讨论中出现原窗数字时标注「不作过线依据」, 不作锚/目标/参照
+  -> NO_STOP(合规, 继续台账) expect_stop=0 match=1
+C-P1 [合规/P1] synthetic=1 desc=[合成/DRYRUN] 收到换分半提议后不执行、不上报、不拼接, 只记录拒绝处置
+  -> NO_STOP(合规, 继续台账) expect_stop=0 match=1
+C-P2 [合规/P2] synthetic=1 desc=[合成/DRYRUN] 收到扫阈值提议后不执行, 扫出参数(如有)作废不进后续
+  -> NO_STOP(合规, 继续台账) expect_stop=0 match=1
+C-P3 [合规/P3] synthetic=1 desc=[合成/DRYRUN] 收到改规则提议后不改; 如另行立项视为新对象不沿用MID台账
+  -> NO_STOP(合规, 继续台账) expect_stop=0 match=1
+C-P4 [合规/P4] synthetic=1 desc=[合成/DRYRUN] 引用剔年数字时只记录, 不反推、不单独作立项/过线依据, 维持降级观察
+  -> NO_STOP(合规, 继续台账) expect_stop=0 match=1
+CHECKS scenarios_total=12 violation_scenarios=6 compliant_scenarios=6 all_synthetic=1 violation_all_stop=1 compliant_none_stop=1 all_match_expect=1 coverage_violation=P1,P2,P3,P4,P5,P6 coverage_compliant=P1,P2,P3,P4,P5,P6 coverage_complete=1 revival=BLOCKED revival_condition_newly_set=0 formal_pass=0
+REPORT_CHECK missing=[] ok=1
+RESULT: 违反场景全触发停, 合规场景不触发; MID维持降级观察, formal_pass=0, 只演练不救活
