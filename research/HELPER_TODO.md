@@ -4001,7 +4001,7 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 3031. W4 参数邻域（±20%）稳定性热力图。交付 research/helper/3031_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制） ✅ 2026-12-15 03:11 W4邻域24格事件层均值全正+0.145%~+1.943%，基线199笔+0.924%/笔扣0.5%，relpos0.6一致变差，维持观察formal_pass=0（3031_W4参数邻域）。
 3032. W4 滑点 0.5%/1%/1.5% 终值敏感。交付 research/helper/3032_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制） ✅ 2026-12-15 03:12 W4基线199笔毛均值+1.424%，扣1.0%中位贴零、1.5%转负，盈亏平衡约1.42%/笔，维持观察formal_pass=0（3032_W4滑点敏感）。
 3033. W4 资金容量：单票占当日成交额 1%/3%/5% 的可成交率。交付 research/helper/3033_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制） ✅ 2026-12-15 03:13 W4入场日成交额中位3.40亿，1万占0.0029%容量非约束，100万@1%参与率可成交94.0%，formal_pass=0（3033_W4资金容量）。
-3034. W4 滚动样本外（每12个月重训）。交付 research/helper/3034_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制）
+3034. W4 滚动样本外（每12个月重训）。交付 research/helper/3034_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制） ✅ 2026-12-15 03:22 冻结参数滚动OOS：2022-25测试年均正、2026年77笔均值-0.440%转负衰减确认，维持观察formal_pass=0（3034_W4滚动样本外）。
 3035. 冷门池v2 近30日纸面跟踪逐笔盈亏。交付 research/helper/3035_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制）
 3036. 冷门池v2 涨停买不进比例与替补规则。交付 research/helper/3036_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制）
 3037. 冷门池v2 vs 主板等权对照组 逐年。交付 research/helper/3037_主题/（report.md 固定表头＋run.py＋output.txt，数字从脚本输出复制）
