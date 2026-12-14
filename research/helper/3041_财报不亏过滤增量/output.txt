@@ -1,0 +1,86 @@
+/home/hatch/workspace/goals/goal-4/hidden_files/helper-0317-1215/3041_财报不亏过滤增量/run.py:107: RuntimeWarning: All-NaN slice encountered
+  hi60=np.full_like(C,np.nan); hi60[59:]=np.nanmax(sw(Hf,60,axis=0),axis=2)
+DATA T=1500 N=3446 2020-09-28..2026-12-08
+FIN rows=110761 cols=['code', 'pubDate', 'statDate', 'roeAvg', 'npMargin', 'gpMargin', 'netProfit', 'epsTTM', 'MBRevenue', 'totalShare', 'liqaShare']
+FIN codes=3397 pub 2018-04-04..2026-11-02 stat 2018-03-31..2026-09-30
+FIN lag pub-stat days min=3 p10=26 med=31 p90=116 max=529 lag<0=0
+FIN lag stat_month=3 n=28388 min=3 med=28 max=529
+FIN lag stat_month=6 n=28649 min=10 med=58 max=451
+FIN lag stat_month=9 n=28421 min=9 med=29 max=438
+FIN lag stat_month=12 n=25303 min=18 med=112 max=359
+FIN dup code+statDate=0 (no revision rows) epsTTM nan=187 epsTTM<0 frac=0.2008 netProfit nan=81 netProfit<0 frac=0.1882
+FIN sign mismatch epsTTM vs netProfit(YTD)=9805/110504 =0.0887
+FIN codes in price universe=3397/3397 universe without fin code=49
+FIN PIT note: pubDate present; first-published-vs-restated UNVERIFIED; intraday timing UNVERIFIED; parquet equivalence UNVERIFIED (no parquet engine locally, csv.gz used)
+FULL window 2021-01-04..2026-11-30 days=1431 seeds=30
+FUNNEL A_none cand_total=8425 cand/day med=4.0 mean=5.89 zero_days=203/1430 elig/day med=2856
+FUNNEL B_epsTTM_le cand_total=5277 cand/day med=2.0 mean=3.69 zero_days=294/1430 elig/day med=2856
+FUNNEL C_epsTTM_lt cand_total=5277 cand/day med=2.0 mean=3.69 zero_days=294/1430 elig/day med=2856
+FUNNEL D_netProfit_le cand_total=5462 cand/day med=2.0 mean=3.82 zero_days=300/1430 elig/day med=2856
+DIFF B_vs_C candidate cells differing=6 B_only=3 C_only=3
+CAND_BASE n=8425 epsTTM<0=3148 (0.3736) epsTTM_nan_or_norecord=0 (0.0000) netProfit<0=2963 (0.3517) netProfit_nan=0
+CAND_BASE fin_age_days med=70 p90=153 max=186 age>200=0
+EVENT all_base n=8220 gross_mean=+0.0051 gross_med=+0.0015 win=0.5084 p10=-0.0987 p90=+0.0990
+EVENT kept_epsTTM>=0 n=5162 gross_mean=+0.0096 gross_med=+0.0025 win=0.5157 p10=-0.0866 p90=+0.1008
+EVENT removed_epsTTM<0 n=3058 gross_mean=-0.0024 gross_med=-0.0006 win=0.4961 p10=-0.1242 p90=+0.0959
+EVENT kept_netProfit>=0 n=5334 gross_mean=+0.0105 gross_med=+0.0037 win=0.5240 p10=-0.0868 p90=+0.1011
+EVENT removed_netProfit<0 n=2886 gross_mean=-0.0047 gross_med=-0.0034 win=0.4796 p10=-0.1292 p90=+0.0949
+RESULT A_none cost=0.0025 med=3.1607 p10=2.4041 p90=4.2296 dd_med=-0.3420 trades_med=922
+RESULT A_none cost=0.0050 med=2.3811 p10=1.8037 p90=3.2193 dd_med=-0.3746 trades_med=922
+RESULT A_none cost=0.0100 med=1.3336 p10=1.0157 p90=1.8645 dd_med=-0.4602 trades_med=922
+SEG A_none 2021-23 med=1.5159 p10=1.3921 | 2024-26 med=1.5691 p10=1.3558
+YEAR A_none 2021 med=1.1985 p10=1.1541 dd=-0.1310
+YEAR A_none 2022 med=1.1393 p10=1.0672 dd=-0.1608
+YEAR A_none 2023 med=1.0415 p10=1.0151 dd=-0.1728
+YEAR A_none 2024 med=1.0633 p10=0.9899 dd=-0.2906
+YEAR A_none 2025 med=1.5663 p10=1.4398 dd=-0.1489
+YEAR A_none 2026 med=0.8712 p10=0.7880 dd=-0.2753
+ROLL A_none fixed-param cum2023-26=1.5113
+RESULT B_epsTTM_le cost=0.0025 med=3.1543 p10=2.5211 p90=3.8012 dd_med=-0.2394 trades_med=819
+RESULT B_epsTTM_le cost=0.0050 med=2.4475 p10=1.9680 p90=2.9491 dd_med=-0.2727 trades_med=819
+RESULT B_epsTTM_le cost=0.0100 med=1.4768 p10=1.1875 p90=1.7759 dd_med=-0.3589 trades_med=819
+SEG B_epsTTM_le 2021-23 med=1.5497 p10=1.3846 | 2024-26 med=1.4808 p10=1.3312
+YEAR B_epsTTM_le 2021 med=1.2592 p10=1.2131 dd=-0.1049
+YEAR B_epsTTM_le 2022 med=1.1121 p10=1.0373 dd=-0.1897
+YEAR B_epsTTM_le 2023 med=1.0634 p10=1.0061 dd=-0.1408
+YEAR B_epsTTM_le 2024 med=0.9123 p10=0.8805 dd=-0.2277
+YEAR B_epsTTM_le 2025 med=1.6352 p10=1.4939 dd=-0.1036
+YEAR B_epsTTM_le 2026 med=0.9335 p10=0.8989 dd=-0.1891
+ROLL B_epsTTM_le fixed-param cum2023-26=1.4809
+RESULT C_epsTTM_lt cost=0.0025 med=3.1555 p10=2.4539 p90=3.6130 dd_med=-0.2380 trades_med=820
+RESULT C_epsTTM_lt cost=0.0050 med=2.4449 p10=1.9033 p90=2.8239 dd_med=-0.2693 trades_med=820
+RESULT C_epsTTM_lt cost=0.0100 med=1.4704 p10=1.1378 p90=1.7097 dd_med=-0.3505 trades_med=820
+SEG C_epsTTM_lt 2021-23 med=1.5029 p10=1.3394 | 2024-26 med=1.4774 p10=1.2907
+YEAR C_epsTTM_lt 2021 med=1.2343 p10=1.1893 dd=-0.1024
+YEAR C_epsTTM_lt 2022 med=1.1121 p10=1.0373 dd=-0.1897
+YEAR C_epsTTM_lt 2023 med=1.0634 p10=1.0061 dd=-0.1408
+YEAR C_epsTTM_lt 2024 med=0.9125 p10=0.8794 dd=-0.2313
+YEAR C_epsTTM_lt 2025 med=1.6352 p10=1.4939 dd=-0.1036
+YEAR C_epsTTM_lt 2026 med=0.9335 p10=0.8989 dd=-0.1891
+ROLL C_epsTTM_lt fixed-param cum2023-26=1.4812
+RESULT D_netProfit_le cost=0.0025 med=2.9577 p10=2.7117 p90=3.7338 dd_med=-0.2306 trades_med=831
+RESULT D_netProfit_le cost=0.0050 med=2.3038 p10=2.1087 p90=2.9264 dd_med=-0.2647 trades_med=831
+RESULT D_netProfit_le cost=0.0100 med=1.4024 p10=1.2853 p90=1.7994 dd_med=-0.3433 trades_med=831
+SEG D_netProfit_le 2021-23 med=1.5324 p10=1.4500 | 2024-26 med=1.6267 p10=1.4063
+YEAR D_netProfit_le 2021 med=1.2153 p10=1.1819 dd=-0.1224
+YEAR D_netProfit_le 2022 med=1.1212 p10=1.0372 dd=-0.1897
+YEAR D_netProfit_le 2023 med=1.0689 p10=1.0246 dd=-0.1545
+YEAR D_netProfit_le 2024 med=0.9232 p10=0.8862 dd=-0.2344
+YEAR D_netProfit_le 2025 med=1.6180 p10=1.5241 dd=-0.1176
+YEAR D_netProfit_le 2026 med=0.9586 p10=0.9270 dd=-0.1724
+ROLL D_netProfit_le fixed-param cum2023-26=1.5306
+PAIRED B_epsTTM_le-A cost=0.005 med_diff=+0.0665 p10_diff=+0.1643 dd_diff=+0.1019 seed_diff_med=+0.0918 seed_diff_mean=-0.0556 seeds_better=16/30 ratio_med=1.0279
+PAIRED C_epsTTM_lt-A cost=0.005 med_diff=+0.0638 p10_diff=+0.0996 dd_diff=+0.1054 seed_diff_med=-0.0956 seed_diff_mean=-0.1265 seeds_better=15/30 ratio_med=1.0268
+PAIRED D_netProfit_le-A cost=0.005 med_diff=-0.0773 p10_diff=+0.3050 dd_diff=+0.1099 seed_diff_med=-0.0145 seed_diff_mean=-0.0373 seeds_better=15/30 ratio_med=0.9675
+BENCH main EW terminal=1.3812 (no cost)
+WEEKLY A_none n=302 excess_mean=0.00174 t=1.1599 p~0.2461
+WEEKLY B_epsTTM_le n=302 excess_mean=0.00183 t=1.2343 p~0.2171
+WEEKLY B-A n=302 mean=0.00009 t=0.1027 p~0.9182
+FIVE A_none random_med=0.6951 incr=1.6860 boot_p10=1.4194 lines=[True, True, True, True, True] score=5/5 seed0_trades=921
+HALF A_none odd med=1.8850 p10=1.5349 p90=2.4306 dd=-0.3122 seg=1.3058/1.4033 random=0.6197 incr=1.2653 boot_p10=1.3360 trades_med=760 lines=[True, True, True, True, True] score=5/5
+HALF A_none even med=2.1783 p10=1.8510 p90=2.4837 dd=-0.2920 seg=1.4711/1.4742 random=0.5716 incr=1.6067 boot_p10=2.1690 trades_med=696 lines=[True, True, True, True, True] score=5/5
+FIVE B_epsTTM_le random_med=0.6951 incr=1.7524 boot_p10=1.6205 lines=[True, True, True, True, True] score=5/5 seed0_trades=817
+HALF B_epsTTM_le odd med=1.6668 p10=1.5492 p90=1.8450 dd=-0.2523 seg=1.4300/1.2518 random=0.6197 incr=1.0471 boot_p10=1.3371 trades_med=598 lines=[True, True, True, True, True] score=5/5
+HALF B_epsTTM_le even med=1.7013 p10=1.5587 p90=2.0639 dd=-0.2860 seg=1.3792/1.2821 random=0.5716 incr=1.1297 boot_p10=1.4247 trades_med=569 lines=[True, True, True, True, True] score=5/5
+TRIALS configs=4 (A none, B epsTTM<=, C epsTTM<, D netProfit<=) frozen; no threshold scan; prior selection bias (~15000 groups, 3035) not washed out
+formal_pass=0
