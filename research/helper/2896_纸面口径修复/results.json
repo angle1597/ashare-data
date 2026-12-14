@@ -1,0 +1,66 @@
+{
+ "item": 2896,
+ "caliber": {
+  "signal_date": "pool_data_date_close",
+  "pool_timing": "after_close_on_signal_date",
+  "entry": "next_trading_day_close_raw",
+  "exit": "entry_plus_10_trading_days_close_raw",
+  "net_formula": "gross_r-0.005",
+  "trade_key": [
+   "strategy_id",
+   "signal_date",
+   "code"
+  ],
+  "candidate_key": [
+   "strategy_id",
+   "signal_date",
+   "code"
+  ],
+  "slots": "K=1_seed_recorded"
+ },
+ "fixture_errors": [
+  {
+   "code": "POOL_CONFLICT",
+   "detail": "signal_date=2026-12-09 pools={'63': (), '2685': ('sh603900', 'sz001234', 'sz002999')}"
+  },
+  {
+   "code": "ENTRY_PRICE_TYPE",
+   "detail": "2685 sz001234 entry 2026-12-04 type=open price=20.23 != required close"
+  },
+  {
+   "code": "SIGNAL_DATE_MISMATCH",
+   "detail": "2685 2026-12-03 sz002942 not in pool['sz001223', 'sz001234', 'sz002999']; in earlier pool 2026-12-02 (suspected 1-day shift, unverified)"
+  },
+  {
+   "code": "ENTRY_PRICE_TYPE",
+   "detail": "2685 sz002942 entry 2026-12-04 type=open price=14.15 != required close"
+  },
+  {
+   "code": "DUPLICATE_ROW",
+   "detail": "('cold62', '2026-12-08', 'sz001234')"
+  },
+  {
+   "code": "ENTRY_PRICE_TYPE",
+   "detail": "2685 sz001234 entry 2026-12-09 type=open price=20.0 != required close"
+  },
+  {
+   "code": "ENTRY_PRICE_CONFLICT",
+   "detail": "('2026-12-08', 'sz001234', '2026-12-09') prices={'63': 19.72, '2685': 20.0} diff=-1.40%"
+  }
+ ],
+ "compliant_errors": [],
+ "checks": {
+  "case1_signal_shift_detected": true,
+  "case2_pool_conflict_1209_detected": true,
+  "case3_entry_price_detected": true,
+  "compliant_passes": true
+ },
+ "trials": "1 scheme x (2886 3 cases + 1 compliant case); no rule/threshold scan",
+ "formal_pass": 0,
+ "unverified": [
+  "2886错位真因",
+  "面板外12-09..12-11 mask/elig/门",
+  "出场/实现收益(已平仓0笔)",
+  "真实滑点"
+ ]
+}
