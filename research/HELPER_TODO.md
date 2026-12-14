@@ -3710,8 +3710,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 2820. DAILY_2026-12-14夜间十一更与明日交接：汇总打勾/正式过线0/明日第一优先，更新DAILY并留2820_topic三件。交付 research/helper/2820_topic/（report.md、run.py、output.txt） ✅ 2026-12-14 21:47 DAILY夜间十一更今日打勾776项正式过线0、fail-closed维持纸面0/30，明日isST补数+BLOCKED记录第一（2820_topic）。
 
 ### EM节（自续写 2026-12-14 21:47，2816-2820全交正式过线0；纸面判据补遗+验收器+未核实项补算，不扫阈值不换分半不包装）
-2821. 62冷门纸面预注册补遗：2817示冷门自身早退役/维持阈值本地未找到，纸面0笔前事前写死判据（样本量/阈值/连续查口径），不借用2743数值线直接移植、不看新收益。交付 research/helper/2821_冷门预注册补遗/（report.md、run.py、output.txt）
-2822. 纸面时钟BLOCKED顺延敏感：2817时钟未计数据畅通假设，BLOCKED日数情景（0/30/90/180交易日）下两轨30笔到达日顺延，诊断不改阈值。交付 research/helper/2822_纸面时钟顺延/（report.md含P2固定表、run.py、output.txt）
-2823. 随机同档事件层净均补算：2818随机事件层净均未核实，复算2796随机1000逐笔净均分布与中盘事件净均差，事后选层未校正。交付 research/helper/2823_随机事件层/（report.md含P2固定表、run.py、output.txt）
-2824. isST六项验收器脚本化：2816六项解除条件做成fail-closed验收脚本+当前数据自检（应全FAIL），补数到位后一键判定，不伪造数据。交付 research/helper/2824_isST验收器/（report.md、run.py、output.txt）
-2825. DAILY_2026-12-14夜间十二更与明日交接：汇总打勾/正式过线0/明日第一优先，更新DAILY并留2825_topic三件。交付 research/helper/2825_topic/（report.md、run.py、output.txt）
+2821. 62冷门纸面预注册补遗：2817示冷门自身早退役/维持阈值本地未找到，纸面0笔前事前写死判据（样本量/阈值/连续查口径），不借用2743数值线直接移植、不看新收益。交付 research/helper/2821_冷门预注册补遗/（report.md、run.py、output.txt） ✅ 2026-12-14 21:55 62判据2821-v1冻结（里程碑10/20/30/40/50查、早退役NAV≤0.70/0.65/0.60、@30维持≥1.30、@50≥1.35，62自身分布推导未移植2743，维持≠过线），formal_pass=0（2821_冷门预注册补遗）。
+2822. 纸面时钟BLOCKED顺延敏感：2817时钟未计数据畅通假设，BLOCKED日数情景（0/30/90/180交易日）下两轨30笔到达日顺延，诊断不改阈值。交付 research/helper/2822_纸面时钟顺延/（report.md含P2固定表、run.py、output.txt） ✅ 2026-12-14 21:55 BLOCKED30/90/180交易日使两轨30笔到达顺延43/130/261自然日至2029-12-12/2030-03-09/2030-07-18，3年内都到概率0.5916→0.4992/0.3099/0.0907，formal_pass=0（2822_纸面时钟顺延）。
+2823. 随机同档事件层净均补算：2818随机事件层净均未核实，复算2796随机1000逐笔净均分布与中盘事件净均差，事后选层未校正。交付 research/helper/2823_随机事件层/（report.md含P2固定表、run.py、output.txt） ✅ 2026-12-14 21:55 随机1000事件净均中位0.000416、max0.015384，真实中盘0.019119高于全部1000条p=0.000999，事后选层未校正，formal_pass=0（2823_随机事件层）。
+2824. isST六项验收器脚本化：2816六项解除条件做成fail-closed验收脚本+当前数据自检（应全FAIL），补数到位后一键判定，不伪造数据。交付 research/helper/2824_isST验收器/（report.md、run.py、output.txt） ✅ 2026-12-14 21:55 isST六项验收器脚本化、当前自检0/6全FAIL fail-closed，补数后ext_fields.csv+provenance.json一键判定，formal_pass=0（2824_isST验收器）。
+2825. DAILY_2026-12-14夜间十二更与明日交接：汇总打勾/正式过线0/明日第一优先，更新DAILY并留2825_topic三件。交付 research/helper/2825_topic/（report.md、run.py、output.txt） ✅ 2026-12-14 21:55 DAILY夜间十二更落仓库、今日打勾781正式过线0、fail-closed纸面0/30，明日isST补数+BLOCKED记录第一，formal_pass=0（2825_topic）。
+
+### EN节（自续写 2026-12-14 21:55，2821-2825全交正式过线0；纸面台账接线+补数落盘规范+判据日历，不扫阈值不换分半不包装）
+2826. 纸面台账接线：2821-v1里程碑判据+2743判据+2824验收状态并入纸面台账模板字段（BLOCKED行/里程碑查判行格式），只做模板与空表自检、不填造记录。交付 research/helper/2826_纸面台账接线/（report.md、run.py、output.txt）
+2827. 补数落盘规范：按2824约定写ext_fields.csv+provenance.json字段规范与空模板，用2824验收器对空模板自检应全FAIL，补数方照此落盘。交付 research/helper/2827_补数落盘规范/（report.md、run.py、output.txt）
+2828. 判据查判日历：2821里程碑（10/20/30/40/50笔）×2822 BLOCKED情景（0/30/90/180）下冷门/W4两轨预计查判日期表，诊断不改阈值。交付 research/helper/2828_判据日历/（report.md含P2固定表、run.py、output.txt）
+2829. 事件层与终值层证据对照：2823事件净均p与2796终值p、2811选池层p=0.0751三层证据强度对照表，判哪层是瓶颈，不报过线。交付 research/helper/2829_三层证据对照/（report.md含P2固定表、run.py、output.txt）
+2830. DAILY_2026-12-14夜间十三更与明日交接：汇总打勾/正式过线0/明日第一优先，更新DAILY并留2830_topic三件。交付 research/helper/2830_topic/（report.md、run.py、output.txt）
