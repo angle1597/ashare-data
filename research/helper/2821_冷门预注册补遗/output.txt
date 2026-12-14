@@ -1,0 +1,29 @@
+SHA 3 files OK (照抄2817)
+PANEL 2020-09-28..2026-12-08 window 2021-01-04..2026-11-30 ndays=1431
+FUNNEL62 gate_days=817/1430 cand_entry_days=736 cand_stockdays=5766
+TRACK62 med05=2.3442 entries_med=98 ntr_min=98 ntr_max=98
+EMP62 pooled_single_slot n=2940 mean=0.0111 med=0.0014 sd=0.0862 win=0.5136 min=-0.2280 max=0.7988 (30seed路径重叠池化, 近似分布)
+DIST62 n_pool=2940 net_mean=0.0111 med=0.0014 sd=0.0862 win=0.5136 q05=-0.0920 q95=0.1460 min=-0.2280 max=0.7988 cost=0.5% (30seed重叠池化近似)
+FREQ62 settled_med=98 window_years=5.9035 settled_per_yr=16.60 (2817时钟: 30笔中位1.83年/50笔3.03年)
+SE n=10 se_mean=0.0273 hist_mean_one_sided95_LCB=-0.0338 z_hist_vs0=0.406 P(sample_mean>0|mu=hist,normal)=0.6576
+SE n=20 se_mean=0.0193 hist_mean_one_sided95_LCB=-0.0206 z_hist_vs0=0.574 P(sample_mean>0|mu=hist,normal)=0.7170
+SE n=30 se_mean=0.0157 hist_mean_one_sided95_LCB=-0.0148 z_hist_vs0=0.703 P(sample_mean>0|mu=hist,normal)=0.7590
+SE n=50 se_mean=0.0122 hist_mean_one_sided95_LCB=-0.0090 z_hist_vs0=0.908 P(sample_mean>0|mu=hist,normal)=0.8179
+POW1 n=10 P(mean>0|hist)=0.6576 P(mean>0|half)=0.5804
+POW1 n=20 P(mean>0|hist)=0.7170 P(mean>0|half)=0.6129
+POW1 n=30 P(mean>0|hist)=0.7590 P(mean>0|half)=0.6374
+POW1 n=50 P(mean>0|hist)=0.8179 P(mean>0|half)=0.6750
+NREQ detect hist_mean vs0 one-sided5% power80%: n=375.3笔; half_mean n=1501.3笔 (正态近似) -> 30/50笔只能作退役闸门, 不能证明强度
+CAL early@10 NAV_hist_q05=0.7398 -> line=floor05=0.70
+CAL early@20 NAV_hist_q05=0.6751 -> line=floor05=0.65
+CAL early@40 NAV_hist_q05=0.6180 -> line=floor05=0.60
+CAL retire@30 NAV_hist_q10=0.7350 -> line=floor05=0.70
+CAL maintain@30 NAV_mu0_q80=1.2898 -> line=ceil05=1.30
+CAL maintain@50 NAV_mu0_q80=1.3431 -> line=ceil05=1.35
+NOGATE hist@30 P(win>=15/30)=0.6284 win_count_q10=12.0 P(maxDD>-0.35)=0.7718 dd_med=-0.2555 -> 胜率/回撤只记录不设门(历史胜率0.5136贴线, 设门=抛硬币误杀)
+OC mu0 mu=0.0000 P_early_by20=0.1800 (e10=0.0856 e20=0.0944) maintain30=0.1947 middle30=0.4780 retire30=0.1473 early40_in_mid=0.0362 seq_maintain_by50=0.2623 seq_retire=0.7377 NAV30_med=0.8894 NAV50_med=0.8306
+OC mu_half mu=0.0055 P_early_by20=0.1059 (e10=0.0517 e20=0.0542) maintain30=0.3091 middle30=0.4944 retire30=0.0905 early40_in_mid=0.0203 seq_maintain_by50=0.4213 seq_retire=0.5787 NAV30_med=1.0505 NAV50_med=1.0963
+OC mu_hist mu=0.0111 P_early_by20=0.0563 (e10=0.0290 e20=0.0272) maintain30=0.4532 middle30=0.4430 retire30=0.0475 early40_in_mid=0.0085 seq_maintain_by50=0.6032 seq_retire=0.3968 NAV30_med=1.2398 NAV50_med=1.4449
+PEEK mu0 milestone_early_by20=0.1800 continuous_early_by30=0.3767 inflation=+0.1967
+PEEK mu_hist milestone_early_by20=0.0563 continuous_early_by30=0.1395 inflation=+0.0832
+FREEZE 2821-v1 自2026-12-14冻结 纸面0笔: 里程碑查10/20/30/40/50, 禁逐笔偷看; early10 NAV<=0.70, early20 NAV<=0.65, early40(延长段) NAV<=0.60; @30 maintain NAV>=1.30 / retire NAV<=0.70 / 中间延长至50; @50 maintain NAV>=1.35 否则退役; NAV=累计净值@0.5%成本, 胜率/回撤/净均只记录不设门; 维持!=过线 formal_pass=0 纸面only不动真钱
