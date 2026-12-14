@@ -1,0 +1,16 @@
+test sample_1_real_entry_valid: expect_ok=True errors=[] -> PASS
+test empty_guard_day_valid: expect_ok=True errors=[] -> PASS
+test missing_signal_id_rejected: expect_ok=False errors=['signals[0]: missing key signal_id'] -> PASS
+test null_record_price_rejected: expect_ok=False errors=['signals[0]: record_price null but not in unverified_fields', 'signals[0]: entry field record_price required non-null'] -> PASS
+test missing_funnel_key_rejected: expect_ok=False errors=['funnel: missing key pool_n'] -> PASS
+test bad_status_enum_rejected: expect_ok=False errors=["signals[0]: bad status 'bought'"] -> PASS
+test duplicate_signal_id_rejected: expect_ok=False errors=['signals[1]: duplicate signal_id 20261211-1-002197'] -> PASS
+test date_order_rejected: expect_ok=False errors=['signals[0]: date order entry_plan_date>exit_date_actual'] -> PASS
+test fill_shares_not_100_rejected: expect_ok=False errors=['signals[0]: fill_shares must be multiple of 100'] -> PASS
+test null_unverified_mismatch_rejected: expect_ok=False errors=['signals[0]: fill_price listed unverified but non-null'] -> PASS
+test sensitive_email_rejected: expect_ok=False errors=['sensitive: email pattern present'] -> PASS
+test trading_day_no_rows_rejected: expect_ok=False errors=['signals: trading day must have >=1 row (empty/no_signal row for denominator)'] -> PASS
+sample signal_id=20261211-1-002197 code=002197 record=11.36@2026-12-08 open=10.60 dev_pct=-6.69 staleness=2 status=unverified unverified_n=10
+ledger rows=2 cols=31 dates=['2026-12-11', '2026-12-14']
+tests passed=12/12
+dry_run_only=True cron_changed=False orders=0 formal_pass=0
