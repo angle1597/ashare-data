@@ -3836,8 +3836,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 2915. DAILY_2026-12-15三更与当日交接：汇总2911-2914打勾/正式过线0/当日第一优先，更新DAILY_2026-12-15并留2915_topic三件。交付 research/helper/2915_topic/（report.md、run.py、output.txt） ✅ 2026-12-15 00:18 DAILY_2026-12-15三更今日打勾15正式过线0纸面0/30，当日isST补数+验收实跑第一，formal_pass=0（2915_topic）。
 
 ### FB节（自续写 2026-12-15 00:18，2911-2915全交正式过线0；TO选源验证设计+纸面P0执行准备+躲跌门降级判据，不扫阈值不换分半不包装）
-2916. TO替代源影子验证设计：2911七项未核实源选源判据与5日影子验证方案（口径对齐/14:30时点/通过线），只设计不抓取不启动纸面。交付 research/helper/2916_TO影子验证设计/（report.md含P2固定表、run.py、output.txt）
-2917. 纸面P0裁定执行准备：2912裁定转逐行动作与验收重跑清单，只清单不改历史行。交付 research/helper/2917_纸面P0执行准备/（report.md含P2固定表、run.py、output.txt）
-2918. 门关躲跌降级判据预注册：2913单年集中结论转未来判据（新数据门关贡献符号/集中度线），只预注册不回测选优。交付 research/helper/2918_门关躲跌判据/（report.md含P2固定表、run.py、output.txt）
-2919. MID观察台账复核清单：2914台账字段完整性与复活禁则执行核，只核对不重跑不救活。交付 research/helper/2919_MID台账复核/（report.md含P2固定表、run.py、output.txt）
-2920. DAILY_2026-12-15四更与当日交接：汇总2916-2919打勾/正式过线0/当日第一优先，更新DAILY_2026-12-15并留2920_topic三件。交付 research/helper/2920_topic/（report.md、run.py、output.txt）
+2916. TO替代源影子验证设计：2911七项未核实源选源判据与5日影子验证方案（口径对齐/14:30时点/通过线），只设计不抓取不启动纸面。交付 research/helper/2916_TO影子验证设计/（report.md含P2固定表、run.py、output.txt） ✅ 2026-12-15 00:29 TO影子验证设计定稿（七源硬门G1-G6+口径对齐8项+14:30留痕+连续5日通过线），只设计不抓取0源已核实可用，MID纸面维持BLOCKED，formal_pass=0（2916_TO影子验证设计）。
+2917. 纸面P0裁定执行准备：2912裁定转逐行动作与验收重跑清单，只清单不改历史行。交付 research/helper/2917_纸面P0执行准备/（report.md含P2固定表、run.py、output.txt） ✅ 2026-12-15 00:29 纸面P0转冻结5组合逐行动作+5条验收重跑清单，全默认分母15→11、已实现影响0，只清单未改历史行，formal_pass=0（2917_纸面P0执行准备）。
+2918. 门关躲跌降级判据预注册：2913单年集中结论转未来判据（新数据门关贡献符号/集中度线），只预注册不回测选优。交付 research/helper/2918_门关躲跌判据/（report.md含P2固定表、run.py、output.txt） ✅ 2026-12-15 00:29 门关躲跌降级判据预注册（2027符号线+2029集中度终判），只预注册不回测，全过也只维持暂定观察，formal_pass=0（2918_门关躲跌判据）。
+2919. MID观察台账复核清单：2914台账字段完整性与复活禁则执行核，只核对不重跑不救活。交付 research/helper/2919_MID台账复核/（report.md含P2固定表、run.py、output.txt） ✅ 2026-12-15 00:29 MID台账11字段齐备、一致性10/10、复活禁则6/6且复活BLOCKED，只核对不重跑不救活，formal_pass=0（2919_MID台账复核）。
+2920. DAILY_2026-12-15四更与当日交接：汇总2916-2919打勾/正式过线0/当日第一优先，更新DAILY_2026-12-15并留2920_topic三件。交付 research/helper/2920_topic/（report.md、run.py、output.txt） ✅ 2026-12-15 00:29 DAILY_2026-12-15四更今日打勾20正式过线0纸面0/30，当日isST补数+验收实跑第一，formal_pass=0（2920_topic）。
+
+### FC节（自续写 2026-12-15 00:29，2916-2920全交正式过线0；TO选源执行准备+纸面P0干跑+判据台账，不扫阈值不换分半不包装）
+2921. TO选源硬门执行清单：2916 G1-G6转逐源桌面核对表与证据留痕格式，只清单不抓取不启动纸面。交付 research/helper/2921_TO选源执行清单/（report.md含P2固定表、run.py、output.txt）
+2922. 纸面P0验收干跑设计：2917逐行动作在临时副本干跑的顺序/断言/回滚清单，只设计不改历史行。交付 research/helper/2922_纸面P0干跑设计/（report.md含P2固定表、run.py、output.txt）
+2923. 门关躲跌判据台账：2918预注册转台账字段与2027-2029判定日历，只台账不回测。交付 research/helper/2923_门关判据台账/（report.md含P2固定表、run.py、output.txt）
+2924. MID台账BLOCKED处置顺序：2919复活BLOCKED逐项前置条件与禁则执行顺序，只清单不救活。交付 research/helper/2924_MID_BLOCKED处置/（report.md含P2固定表、run.py、output.txt）
+2925. DAILY_2026-12-15五更与当日交接：汇总2921-2924打勾/正式过线0/当日第一优先，更新DAILY_2026-12-15并留2925_topic三件。交付 research/helper/2925_topic/（report.md、run.py、output.txt）
