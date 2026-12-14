@@ -3780,11 +3780,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 2870. DAILY_2026-12-14夜间二十一更与明日交接：汇总打勾/正式过线0/明日第一优先，更新DAILY并留2870_topic三件。交付 research/helper/2870_topic/（report.md、run.py、output.txt） ✅ 2026-12-14 23:12 DAILY夜间二十一更今日打勾实测821+本批5=826投影正式过线0、fail-closed纸面0/30，明日isST补数+当日验收实跑第一，formal_pass=0（2870_topic）。
 
 ### EW节（自续写 2026-12-14 23:12，2866-2870全交正式过线0；合并门合跑+双键版本+定版确认推进，不扫阈值不换分半不包装）
-2871. 合并门合跑：2866放大600股夹具+2861单位守卫合并门同跑负例全集（2856十二例+2861七例），判两门叠加无互扰，草案不替换正式版。交付 research/helper/2871_合并门合跑/（report.md、run.py、output.txt）
-2872. provenance双新键版本核：2861 turnover_unit与2869 sort_declaration同为第七键候选，键集版本草案（v2八键/兼容旧六键判读）只草案不改判据。交付 research/helper/2872_provenance双键/（report.md、run.py、output.txt）
-2873. 定版第2批确认稿：2862顺序C12备份回滚+C14验收器版本确认稿（默认建议/回滚/不确认后果），只稿不启用。交付 research/helper/2873_定版二批确认稿/（report.md、run.py、output.txt）
-2874. 2867 BLOCKED十一项处置顺序：逐项确认方/默认建议/不确认后果/启用顺序，只方案不启用。交付 research/helper/2874_单位守卫BLOCKED处置/（report.md、run.py、output.txt）
-2875. DAILY_2026-12-14夜间二十二更与明日交接：汇总打勾/正式过线0/明日第一优先，更新DAILY并留2875_topic三件。交付 research/helper/2875_topic/（report.md、run.py、output.txt）
+2871. 合并门合跑：2866放大600股夹具+2861单位守卫合并门同跑负例全集（2856十二例+2861七例），判两门叠加无互扰，草案不替换正式版。交付 research/helper/2871_合并门合跑/（report.md、run.py、output.txt） ✅ 2026-12-14 23:20 合并门合跑对照2/2、负例19/19全拦截无互扰（leaks/control_kills/interference均空）、真实0/6，草案不替换正式版，formal_pass=0（2871_合并门合跑）。
+2872. provenance双新键版本核：2861 turnover_unit与2869 sort_declaration同为第七键候选，键集版本草案（v2八键/兼容旧六键判读）只草案不改判据。交付 research/helper/2872_provenance双键/（report.md、run.py、output.txt） ✅ 2026-12-14 23:20 双第七键合并直达v2八键不设七键版，判读矩阵24/24（PASS2/BLOCKED6/FAIL16）、与现行2856差15例，只草案不改判据，formal_pass=0（2872_provenance双键）。
+2873. 定版第2批确认稿：2862顺序C12备份回滚+C14验收器版本确认稿（默认建议/回滚/不确认后果），只稿不启用。交付 research/helper/2873_定版二批确认稿/（report.md、run.py、output.txt） ✅ 2026-12-14 23:20 定版二批C12+C14确认稿校验30/30、enabled=0/6，只稿不启用不写正式台账，formal_pass=0（2873_定版二批确认稿）。
+2874. 2867 BLOCKED十一项处置顺序：逐项确认方/默认建议/不确认后果/启用顺序，只方案不启用。交付 research/helper/2874_单位守卫BLOCKED处置/（report.md、run.py、output.txt） ✅ 2026-12-14 23:20 BLOCKED十一项处置六波顺序（W0并行四项起、C17收口）依赖无环，只方案不启用，formal_pass=0（2874_单位守卫BLOCKED处置）。
+2875. DAILY_2026-12-14夜间二十二更与明日交接：汇总打勾/正式过线0/明日第一优先，更新DAILY并留2875_topic三件。交付 research/helper/2875_topic/（report.md、run.py、output.txt） ✅ 2026-12-14 23:20 DAILY夜间二十二更今日打勾投影831正式过线0、fail-closed纸面0/30，明日isST补数+当日验收实跑第一，2876-2895已排队，formal_pass=0（2875_topic）。
 
 2876. 冷门池候选近20日滚动命中率与回撤逐日表（交付 research/helper/2876_冷门池候选近20/，须含P2固定表、可复跑命令、output.txt）
 2877. 冷门池成本三档(0.25/0.5/1%)终值敏感性重算（交付 research/helper/2877_冷门池成本三档(/，须含P2固定表、可复跑命令、output.txt）
