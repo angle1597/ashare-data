@@ -1,0 +1,176 @@
+2908 纸面48错修复执行清单(只清单不改历史行)
+SOURCE /home/hatch/workspace/helper2901_2905/2902_纸面校验全量/output.txt ADJUDICATED段解析 n=48 SUPPLEMENTARY n=75
+COUNTS P0=3 P1=13 P2=32 total=48 实质(P0+P1)=16 字段缺口(P2)=32
+BY_TYPE {'ENTRY_PRICE_CONFLICT': 1, 'ENTRY_PRICE_TYPE': 13, 'MISSING_FIELD': 32, 'POOL_CONFLICT': 1, 'SIGNAL_DATE_MISMATCH': 1}
+定义 P0=归属冲突冻结统计 P1=开盘入场口径偏离 P2=遗留字段缺口;修正一律append-only
+
+== 逐行修复动作表(48行,按P0->P1->P2执行序) ==
+01 [P0] POOL_CONFLICT | POOL_CONFLICT signal_date=2026-12-09 pools={'63': (), '2685': ('sh603900', 'sz001234', 'sz002999')}
+     动作: 冻结2026-12-09全部相关行统计;以信号引擎+冻结面板/data_asof重演当日池判定孰对(63空池elig2814 vs 2685三只),证据落盘后append-only追加裁定行(pool_snapshot_id+status=ok/disputed);判不了则status=disputed整日排除,禁止二选一猜测。须在该日3行P1/P2修正定稿前完成
+     验收: 最新视图(每键取supersedes链末行)重跑2896校验器:POOL_CONFLICT=SIGNAL_DATE_MISMATCH=ENTRY_PRICE_CONFLICT=0,或未决项status=disputed/void且已排除统计并留证据;二者之外不算修复
+02 [P0] SIGNAL_DATE_MISMATCH | SIGNAL_DATE_MISMATCH 2685 2026-12-03 sz002942 not in pool['sz001223', 'sz001234', 'sz002999']; in earlier pool 2026-12-02 (suspected 1-day shift, unverified)
+     动作: 核sz002942信号日:查生成日志判定真信号日是2026-12-02(在池)还是12-03(不在池),真因未核实前该行冻结;append-only追加修正行(改signal_date并连带entry_date/planned_exit_date,或status=void作废),旧行superseded;禁止原地改日期
+     验收: 最新视图(每键取supersedes链末行)重跑2896校验器:POOL_CONFLICT=SIGNAL_DATE_MISMATCH=ENTRY_PRICE_CONFLICT=0,或未决项status=disputed/void且已排除统计并留证据;二者之外不算修复
+03 [P0] ENTRY_PRICE_CONFLICT | ENTRY_PRICE_CONFLICT ('2026-12-08', 'sz001234', '2026-12-09') prices={'63/340': 19.72, '2685': 20.0} diff=-1.40%
+     动作: 定版:63的T+1收盘19.72为entry_price(type=close),2685开盘20.00降ref_open;append-only追加对账/修正行消除-1.40%双价,旧浮动收益标v2685-open不回改;与该行P1动作合并执行、只追加一行修正
+     验收: 最新视图(每键取supersedes链末行)重跑2896校验器:POOL_CONFLICT=SIGNAL_DATE_MISMATCH=ENTRY_PRICE_CONFLICT=0,或未决项status=disputed/void且已排除统计并留证据;二者之外不算修复
+04 [P1] ENTRY_PRICE_TYPE | ENTRY_PRICE_TYPE 2685 sz001234 entry 2026-12-04 type=open price=20.23 != required close
+     动作: append-only追加修正行:entry_price_type=close,entry_price=入场日raw收盘价(须注price_source+data_asof,本清单不给数值、未核实),原开盘价移ref_open,caliber_version=v2-2896,supersedes_id指旧行;收盘价取不到则status=pending不得以开盘价冒充;浮动收益只在新口径行重算
+     验收: 最新视图重跑:ENTRY_PRICE_TYPE=0;13行ref_open与原开盘价逐一相等、entry_price为入场日raw收盘且price_source/data_asof齐全
+05 [P1] ENTRY_PRICE_TYPE | ENTRY_PRICE_TYPE 2685 sz002942 entry 2026-12-04 type=open price=14.15 != required close
+     动作: append-only追加修正行:entry_price_type=close,entry_price=入场日raw收盘价(须注price_source+data_asof,本清单不给数值、未核实),原开盘价移ref_open,caliber_version=v2-2896,supersedes_id指旧行;收盘价取不到则status=pending不得以开盘价冒充;浮动收益只在新口径行重算
+     验收: 最新视图重跑:ENTRY_PRICE_TYPE=0;13行ref_open与原开盘价逐一相等、entry_price为入场日raw收盘且price_source/data_asof齐全
+06 [P1] ENTRY_PRICE_TYPE | ENTRY_PRICE_TYPE 2685 sz001234 entry 2026-12-09 type=open price=20.0 != required close
+     动作: append-only追加修正行:entry_price_type=close,entry_price=入场日raw收盘价(须注price_source+data_asof,本清单不给数值、未核实),原开盘价移ref_open,caliber_version=v2-2896,supersedes_id指旧行;收盘价取不到则status=pending不得以开盘价冒充;浮动收益只在新口径行重算
+     验收: 最新视图重跑:ENTRY_PRICE_TYPE=0;13行ref_open与原开盘价逐一相等、entry_price为入场日raw收盘且price_source/data_asof齐全
+07 [P1] ENTRY_PRICE_TYPE | ENTRY_PRICE_TYPE 2685 sh603900 entry 2026-12-10 type=open price=4.86 != required close
+     动作: append-only追加修正行:entry_price_type=close,entry_price=入场日raw收盘价(须注price_source+data_asof,本清单不给数值、未核实),原开盘价移ref_open,caliber_version=v2-2896,supersedes_id指旧行;收盘价取不到则status=pending不得以开盘价冒充;浮动收益只在新口径行重算
+     验收: 最新视图重跑:ENTRY_PRICE_TYPE=0;13行ref_open与原开盘价逐一相等、entry_price为入场日raw收盘且price_source/data_asof齐全
+08 [P1] ENTRY_PRICE_TYPE | ENTRY_PRICE_TYPE 2685 sz001234 entry 2026-12-10 type=open price=19.75 != required close
+     动作: append-only追加修正行:entry_price_type=close,entry_price=入场日raw收盘价(须注price_source+data_asof,本清单不给数值、未核实),原开盘价移ref_open,caliber_version=v2-2896,supersedes_id指旧行;收盘价取不到则status=pending不得以开盘价冒充;浮动收益只在新口径行重算
+     验收: 最新视图重跑:ENTRY_PRICE_TYPE=0;13行ref_open与原开盘价逐一相等、entry_price为入场日raw收盘且price_source/data_asof齐全
+09 [P1] ENTRY_PRICE_TYPE | ENTRY_PRICE_TYPE 2685 sz002999 entry 2026-12-10 type=open price=5.13 != required close
+     动作: append-only追加修正行:entry_price_type=close,entry_price=入场日raw收盘价(须注price_source+data_asof,本清单不给数值、未核实),原开盘价移ref_open,caliber_version=v2-2896,supersedes_id指旧行;收盘价取不到则status=pending不得以开盘价冒充;浮动收益只在新口径行重算
+     验收: 最新视图重跑:ENTRY_PRICE_TYPE=0;13行ref_open与原开盘价逐一相等、entry_price为入场日raw收盘且price_source/data_asof齐全
+10 [P1] ENTRY_PRICE_TYPE | ENTRY_PRICE_TYPE 2685 sh603378 entry 2026-12-11 type=open price=3.6 != required close
+     动作: append-only追加修正行:entry_price_type=close,entry_price=入场日raw收盘价(须注price_source+data_asof,本清单不给数值、未核实),原开盘价移ref_open,caliber_version=v2-2896,supersedes_id指旧行;收盘价取不到则status=pending不得以开盘价冒充;浮动收益只在新口径行重算
+     验收: 最新视图重跑:ENTRY_PRICE_TYPE=0;13行ref_open与原开盘价逐一相等、entry_price为入场日raw收盘且price_source/data_asof齐全
+11 [P1] ENTRY_PRICE_TYPE | ENTRY_PRICE_TYPE 2685 sz002743 entry 2026-12-11 type=open price=3.53 != required close
+     动作: append-only追加修正行:entry_price_type=close,entry_price=入场日raw收盘价(须注price_source+data_asof,本清单不给数值、未核实),原开盘价移ref_open,caliber_version=v2-2896,supersedes_id指旧行;收盘价取不到则status=pending不得以开盘价冒充;浮动收益只在新口径行重算
+     验收: 最新视图重跑:ENTRY_PRICE_TYPE=0;13行ref_open与原开盘价逐一相等、entry_price为入场日raw收盘且price_source/data_asof齐全
+12 [P1] ENTRY_PRICE_TYPE | ENTRY_PRICE_TYPE 2685 sz002816 entry 2026-12-11 type=open price=14.65 != required close
+     动作: append-only追加修正行:entry_price_type=close,entry_price=入场日raw收盘价(须注price_source+data_asof,本清单不给数值、未核实),原开盘价移ref_open,caliber_version=v2-2896,supersedes_id指旧行;收盘价取不到则status=pending不得以开盘价冒充;浮动收益只在新口径行重算
+     验收: 最新视图重跑:ENTRY_PRICE_TYPE=0;13行ref_open与原开盘价逐一相等、entry_price为入场日raw收盘且price_source/data_asof齐全
+13 [P1] ENTRY_PRICE_TYPE | ENTRY_PRICE_TYPE 2685 sh603378 entry 2026-12-14 type=open price=3.58 != required close
+     动作: append-only追加修正行:entry_price_type=close,entry_price=入场日raw收盘价(须注price_source+data_asof,本清单不给数值、未核实),原开盘价移ref_open,caliber_version=v2-2896,supersedes_id指旧行;收盘价取不到则status=pending不得以开盘价冒充;浮动收益只在新口径行重算
+     验收: 最新视图重跑:ENTRY_PRICE_TYPE=0;13行ref_open与原开盘价逐一相等、entry_price为入场日raw收盘且price_source/data_asof齐全
+14 [P1] ENTRY_PRICE_TYPE | ENTRY_PRICE_TYPE 2685 sz001234 entry 2026-12-14 type=open price=20.53 != required close
+     动作: append-only追加修正行:entry_price_type=close,entry_price=入场日raw收盘价(须注price_source+data_asof,本清单不给数值、未核实),原开盘价移ref_open,caliber_version=v2-2896,supersedes_id指旧行;收盘价取不到则status=pending不得以开盘价冒充;浮动收益只在新口径行重算
+     验收: 最新视图重跑:ENTRY_PRICE_TYPE=0;13行ref_open与原开盘价逐一相等、entry_price为入场日raw收盘且price_source/data_asof齐全
+15 [P1] ENTRY_PRICE_TYPE | ENTRY_PRICE_TYPE 2685 sz002743 entry 2026-12-14 type=open price=3.6 != required close
+     动作: append-only追加修正行:entry_price_type=close,entry_price=入场日raw收盘价(须注price_source+data_asof,本清单不给数值、未核实),原开盘价移ref_open,caliber_version=v2-2896,supersedes_id指旧行;收盘价取不到则status=pending不得以开盘价冒充;浮动收益只在新口径行重算
+     验收: 最新视图重跑:ENTRY_PRICE_TYPE=0;13行ref_open与原开盘价逐一相等、entry_price为入场日raw收盘且price_source/data_asof齐全
+16 [P1] ENTRY_PRICE_TYPE | ENTRY_PRICE_TYPE 2685 sz002816 entry 2026-12-14 type=open price=14.82 != required close
+     动作: append-only追加修正行:entry_price_type=close,entry_price=入场日raw收盘价(须注price_source+data_asof,本清单不给数值、未核实),原开盘价移ref_open,caliber_version=v2-2896,supersedes_id指旧行;收盘价取不到则status=pending不得以开盘价冒充;浮动收益只在新口径行重算
+     验收: 最新视图重跑:ENTRY_PRICE_TYPE=0;13行ref_open与原开盘价逐一相等、entry_price为入场日raw收盘且price_source/data_asof齐全
+17 [P2] MISSING_FIELD | MISSING_FIELD ('cold62', '2026-12-08', 'sz001234') pool_snapshot_id
+     动作: append-only追加补字段行:pool_snapshot_id=信号日池快照id、data_asof=数据截止时点,须能从生成日志/快照文件重建并注来源;不可重建则明示legacy_unrecoverable+caliber_version=legacy-pre-v2并排除出v2统计,禁止编造id/时间凑齐校验
+     验收: 最新视图重跑:MISSING_FIELD=0,或剩余每项均有legacy_unrecoverable明示且已排除v2统计;出现无来源id/时间即验收失败
+18 [P2] MISSING_FIELD | MISSING_FIELD ('cold62', '2026-12-08', 'sz001234') data_asof
+     动作: append-only追加补字段行:pool_snapshot_id=信号日池快照id、data_asof=数据截止时点,须能从生成日志/快照文件重建并注来源;不可重建则明示legacy_unrecoverable+caliber_version=legacy-pre-v2并排除出v2统计,禁止编造id/时间凑齐校验
+     验收: 最新视图重跑:MISSING_FIELD=0,或剩余每项均有legacy_unrecoverable明示且已排除v2统计;出现无来源id/时间即验收失败
+19 [P2] MISSING_FIELD | MISSING_FIELD ('cold62', '2026-12-08', 'sz002999') pool_snapshot_id
+     动作: append-only追加补字段行:pool_snapshot_id=信号日池快照id、data_asof=数据截止时点,须能从生成日志/快照文件重建并注来源;不可重建则明示legacy_unrecoverable+caliber_version=legacy-pre-v2并排除出v2统计,禁止编造id/时间凑齐校验
+     验收: 最新视图重跑:MISSING_FIELD=0,或剩余每项均有legacy_unrecoverable明示且已排除v2统计;出现无来源id/时间即验收失败
+20 [P2] MISSING_FIELD | MISSING_FIELD ('cold62', '2026-12-08', 'sz002999') data_asof
+     动作: append-only追加补字段行:pool_snapshot_id=信号日池快照id、data_asof=数据截止时点,须能从生成日志/快照文件重建并注来源;不可重建则明示legacy_unrecoverable+caliber_version=legacy-pre-v2并排除出v2统计,禁止编造id/时间凑齐校验
+     验收: 最新视图重跑:MISSING_FIELD=0,或剩余每项均有legacy_unrecoverable明示且已排除v2统计;出现无来源id/时间即验收失败
+21 [P2] MISSING_FIELD | MISSING_FIELD ('cold62', '2026-12-08', 'sh603900') pool_snapshot_id
+     动作: append-only追加补字段行:pool_snapshot_id=信号日池快照id、data_asof=数据截止时点,须能从生成日志/快照文件重建并注来源;不可重建则明示legacy_unrecoverable+caliber_version=legacy-pre-v2并排除出v2统计,禁止编造id/时间凑齐校验
+     验收: 最新视图重跑:MISSING_FIELD=0,或剩余每项均有legacy_unrecoverable明示且已排除v2统计;出现无来源id/时间即验收失败
+22 [P2] MISSING_FIELD | MISSING_FIELD ('cold62', '2026-12-08', 'sh603900') data_asof
+     动作: append-only追加补字段行:pool_snapshot_id=信号日池快照id、data_asof=数据截止时点,须能从生成日志/快照文件重建并注来源;不可重建则明示legacy_unrecoverable+caliber_version=legacy-pre-v2并排除出v2统计,禁止编造id/时间凑齐校验
+     验收: 最新视图重跑:MISSING_FIELD=0,或剩余每项均有legacy_unrecoverable明示且已排除v2统计;出现无来源id/时间即验收失败
+23 [P2] MISSING_FIELD | MISSING_FIELD ('cold62', '2026-12-03', 'sz001234') pool_snapshot_id
+     动作: append-only追加补字段行:pool_snapshot_id=信号日池快照id、data_asof=数据截止时点,须能从生成日志/快照文件重建并注来源;不可重建则明示legacy_unrecoverable+caliber_version=legacy-pre-v2并排除出v2统计,禁止编造id/时间凑齐校验
+     验收: 最新视图重跑:MISSING_FIELD=0,或剩余每项均有legacy_unrecoverable明示且已排除v2统计;出现无来源id/时间即验收失败
+24 [P2] MISSING_FIELD | MISSING_FIELD ('cold62', '2026-12-03', 'sz001234') data_asof
+     动作: append-only追加补字段行:pool_snapshot_id=信号日池快照id、data_asof=数据截止时点,须能从生成日志/快照文件重建并注来源;不可重建则明示legacy_unrecoverable+caliber_version=legacy-pre-v2并排除出v2统计,禁止编造id/时间凑齐校验
+     验收: 最新视图重跑:MISSING_FIELD=0,或剩余每项均有legacy_unrecoverable明示且已排除v2统计;出现无来源id/时间即验收失败
+25 [P2] MISSING_FIELD | MISSING_FIELD ('cold62', '2026-12-03', 'sz002942') pool_snapshot_id
+     动作: append-only追加补字段行:pool_snapshot_id=信号日池快照id、data_asof=数据截止时点,须能从生成日志/快照文件重建并注来源;不可重建则明示legacy_unrecoverable+caliber_version=legacy-pre-v2并排除出v2统计,禁止编造id/时间凑齐校验
+     验收: 最新视图重跑:MISSING_FIELD=0,或剩余每项均有legacy_unrecoverable明示且已排除v2统计;出现无来源id/时间即验收失败
+26 [P2] MISSING_FIELD | MISSING_FIELD ('cold62', '2026-12-03', 'sz002942') data_asof
+     动作: append-only追加补字段行:pool_snapshot_id=信号日池快照id、data_asof=数据截止时点,须能从生成日志/快照文件重建并注来源;不可重建则明示legacy_unrecoverable+caliber_version=legacy-pre-v2并排除出v2统计,禁止编造id/时间凑齐校验
+     验收: 最新视图重跑:MISSING_FIELD=0,或剩余每项均有legacy_unrecoverable明示且已排除v2统计;出现无来源id/时间即验收失败
+27 [P2] MISSING_FIELD | MISSING_FIELD ('cold62', '2026-12-08', 'sz001234') pool_snapshot_id
+     动作: append-only追加补字段行:pool_snapshot_id=信号日池快照id、data_asof=数据截止时点,须能从生成日志/快照文件重建并注来源;不可重建则明示legacy_unrecoverable+caliber_version=legacy-pre-v2并排除出v2统计,禁止编造id/时间凑齐校验
+     验收: 最新视图重跑:MISSING_FIELD=0,或剩余每项均有legacy_unrecoverable明示且已排除v2统计;出现无来源id/时间即验收失败
+28 [P2] MISSING_FIELD | MISSING_FIELD ('cold62', '2026-12-08', 'sz001234') data_asof
+     动作: append-only追加补字段行:pool_snapshot_id=信号日池快照id、data_asof=数据截止时点,须能从生成日志/快照文件重建并注来源;不可重建则明示legacy_unrecoverable+caliber_version=legacy-pre-v2并排除出v2统计,禁止编造id/时间凑齐校验
+     验收: 最新视图重跑:MISSING_FIELD=0,或剩余每项均有legacy_unrecoverable明示且已排除v2统计;出现无来源id/时间即验收失败
+29 [P2] MISSING_FIELD | MISSING_FIELD ('cold62', '2026-12-09', 'sh603900') pool_snapshot_id
+     动作: append-only追加补字段行:pool_snapshot_id=信号日池快照id、data_asof=数据截止时点,须能从生成日志/快照文件重建并注来源;不可重建则明示legacy_unrecoverable+caliber_version=legacy-pre-v2并排除出v2统计,禁止编造id/时间凑齐校验
+     验收: 最新视图重跑:MISSING_FIELD=0,或剩余每项均有legacy_unrecoverable明示且已排除v2统计;出现无来源id/时间即验收失败
+30 [P2] MISSING_FIELD | MISSING_FIELD ('cold62', '2026-12-09', 'sh603900') data_asof
+     动作: append-only追加补字段行:pool_snapshot_id=信号日池快照id、data_asof=数据截止时点,须能从生成日志/快照文件重建并注来源;不可重建则明示legacy_unrecoverable+caliber_version=legacy-pre-v2并排除出v2统计,禁止编造id/时间凑齐校验
+     验收: 最新视图重跑:MISSING_FIELD=0,或剩余每项均有legacy_unrecoverable明示且已排除v2统计;出现无来源id/时间即验收失败
+31 [P2] MISSING_FIELD | MISSING_FIELD ('cold62', '2026-12-09', 'sz001234') pool_snapshot_id
+     动作: append-only追加补字段行:pool_snapshot_id=信号日池快照id、data_asof=数据截止时点,须能从生成日志/快照文件重建并注来源;不可重建则明示legacy_unrecoverable+caliber_version=legacy-pre-v2并排除出v2统计,禁止编造id/时间凑齐校验
+     验收: 最新视图重跑:MISSING_FIELD=0,或剩余每项均有legacy_unrecoverable明示且已排除v2统计;出现无来源id/时间即验收失败
+32 [P2] MISSING_FIELD | MISSING_FIELD ('cold62', '2026-12-09', 'sz001234') data_asof
+     动作: append-only追加补字段行:pool_snapshot_id=信号日池快照id、data_asof=数据截止时点,须能从生成日志/快照文件重建并注来源;不可重建则明示legacy_unrecoverable+caliber_version=legacy-pre-v2并排除出v2统计,禁止编造id/时间凑齐校验
+     验收: 最新视图重跑:MISSING_FIELD=0,或剩余每项均有legacy_unrecoverable明示且已排除v2统计;出现无来源id/时间即验收失败
+33 [P2] MISSING_FIELD | MISSING_FIELD ('cold62', '2026-12-09', 'sz002999') pool_snapshot_id
+     动作: append-only追加补字段行:pool_snapshot_id=信号日池快照id、data_asof=数据截止时点,须能从生成日志/快照文件重建并注来源;不可重建则明示legacy_unrecoverable+caliber_version=legacy-pre-v2并排除出v2统计,禁止编造id/时间凑齐校验
+     验收: 最新视图重跑:MISSING_FIELD=0,或剩余每项均有legacy_unrecoverable明示且已排除v2统计;出现无来源id/时间即验收失败
+34 [P2] MISSING_FIELD | MISSING_FIELD ('cold62', '2026-12-09', 'sz002999') data_asof
+     动作: append-only追加补字段行:pool_snapshot_id=信号日池快照id、data_asof=数据截止时点,须能从生成日志/快照文件重建并注来源;不可重建则明示legacy_unrecoverable+caliber_version=legacy-pre-v2并排除出v2统计,禁止编造id/时间凑齐校验
+     验收: 最新视图重跑:MISSING_FIELD=0,或剩余每项均有legacy_unrecoverable明示且已排除v2统计;出现无来源id/时间即验收失败
+35 [P2] MISSING_FIELD | MISSING_FIELD ('cold62', '2026-12-10', 'sh603378') pool_snapshot_id
+     动作: append-only追加补字段行:pool_snapshot_id=信号日池快照id、data_asof=数据截止时点,须能从生成日志/快照文件重建并注来源;不可重建则明示legacy_unrecoverable+caliber_version=legacy-pre-v2并排除出v2统计,禁止编造id/时间凑齐校验
+     验收: 最新视图重跑:MISSING_FIELD=0,或剩余每项均有legacy_unrecoverable明示且已排除v2统计;出现无来源id/时间即验收失败
+36 [P2] MISSING_FIELD | MISSING_FIELD ('cold62', '2026-12-10', 'sh603378') data_asof
+     动作: append-only追加补字段行:pool_snapshot_id=信号日池快照id、data_asof=数据截止时点,须能从生成日志/快照文件重建并注来源;不可重建则明示legacy_unrecoverable+caliber_version=legacy-pre-v2并排除出v2统计,禁止编造id/时间凑齐校验
+     验收: 最新视图重跑:MISSING_FIELD=0,或剩余每项均有legacy_unrecoverable明示且已排除v2统计;出现无来源id/时间即验收失败
+37 [P2] MISSING_FIELD | MISSING_FIELD ('cold62', '2026-12-10', 'sz002743') pool_snapshot_id
+     动作: append-only追加补字段行:pool_snapshot_id=信号日池快照id、data_asof=数据截止时点,须能从生成日志/快照文件重建并注来源;不可重建则明示legacy_unrecoverable+caliber_version=legacy-pre-v2并排除出v2统计,禁止编造id/时间凑齐校验
+     验收: 最新视图重跑:MISSING_FIELD=0,或剩余每项均有legacy_unrecoverable明示且已排除v2统计;出现无来源id/时间即验收失败
+38 [P2] MISSING_FIELD | MISSING_FIELD ('cold62', '2026-12-10', 'sz002743') data_asof
+     动作: append-only追加补字段行:pool_snapshot_id=信号日池快照id、data_asof=数据截止时点,须能从生成日志/快照文件重建并注来源;不可重建则明示legacy_unrecoverable+caliber_version=legacy-pre-v2并排除出v2统计,禁止编造id/时间凑齐校验
+     验收: 最新视图重跑:MISSING_FIELD=0,或剩余每项均有legacy_unrecoverable明示且已排除v2统计;出现无来源id/时间即验收失败
+39 [P2] MISSING_FIELD | MISSING_FIELD ('cold62', '2026-12-10', 'sz002816') pool_snapshot_id
+     动作: append-only追加补字段行:pool_snapshot_id=信号日池快照id、data_asof=数据截止时点,须能从生成日志/快照文件重建并注来源;不可重建则明示legacy_unrecoverable+caliber_version=legacy-pre-v2并排除出v2统计,禁止编造id/时间凑齐校验
+     验收: 最新视图重跑:MISSING_FIELD=0,或剩余每项均有legacy_unrecoverable明示且已排除v2统计;出现无来源id/时间即验收失败
+40 [P2] MISSING_FIELD | MISSING_FIELD ('cold62', '2026-12-10', 'sz002816') data_asof
+     动作: append-only追加补字段行:pool_snapshot_id=信号日池快照id、data_asof=数据截止时点,须能从生成日志/快照文件重建并注来源;不可重建则明示legacy_unrecoverable+caliber_version=legacy-pre-v2并排除出v2统计,禁止编造id/时间凑齐校验
+     验收: 最新视图重跑:MISSING_FIELD=0,或剩余每项均有legacy_unrecoverable明示且已排除v2统计;出现无来源id/时间即验收失败
+41 [P2] MISSING_FIELD | MISSING_FIELD ('cold62', '2026-12-11', 'sh603378') pool_snapshot_id
+     动作: append-only追加补字段行:pool_snapshot_id=信号日池快照id、data_asof=数据截止时点,须能从生成日志/快照文件重建并注来源;不可重建则明示legacy_unrecoverable+caliber_version=legacy-pre-v2并排除出v2统计,禁止编造id/时间凑齐校验
+     验收: 最新视图重跑:MISSING_FIELD=0,或剩余每项均有legacy_unrecoverable明示且已排除v2统计;出现无来源id/时间即验收失败
+42 [P2] MISSING_FIELD | MISSING_FIELD ('cold62', '2026-12-11', 'sh603378') data_asof
+     动作: append-only追加补字段行:pool_snapshot_id=信号日池快照id、data_asof=数据截止时点,须能从生成日志/快照文件重建并注来源;不可重建则明示legacy_unrecoverable+caliber_version=legacy-pre-v2并排除出v2统计,禁止编造id/时间凑齐校验
+     验收: 最新视图重跑:MISSING_FIELD=0,或剩余每项均有legacy_unrecoverable明示且已排除v2统计;出现无来源id/时间即验收失败
+43 [P2] MISSING_FIELD | MISSING_FIELD ('cold62', '2026-12-11', 'sz001234') pool_snapshot_id
+     动作: append-only追加补字段行:pool_snapshot_id=信号日池快照id、data_asof=数据截止时点,须能从生成日志/快照文件重建并注来源;不可重建则明示legacy_unrecoverable+caliber_version=legacy-pre-v2并排除出v2统计,禁止编造id/时间凑齐校验
+     验收: 最新视图重跑:MISSING_FIELD=0,或剩余每项均有legacy_unrecoverable明示且已排除v2统计;出现无来源id/时间即验收失败
+44 [P2] MISSING_FIELD | MISSING_FIELD ('cold62', '2026-12-11', 'sz001234') data_asof
+     动作: append-only追加补字段行:pool_snapshot_id=信号日池快照id、data_asof=数据截止时点,须能从生成日志/快照文件重建并注来源;不可重建则明示legacy_unrecoverable+caliber_version=legacy-pre-v2并排除出v2统计,禁止编造id/时间凑齐校验
+     验收: 最新视图重跑:MISSING_FIELD=0,或剩余每项均有legacy_unrecoverable明示且已排除v2统计;出现无来源id/时间即验收失败
+45 [P2] MISSING_FIELD | MISSING_FIELD ('cold62', '2026-12-11', 'sz002743') pool_snapshot_id
+     动作: append-only追加补字段行:pool_snapshot_id=信号日池快照id、data_asof=数据截止时点,须能从生成日志/快照文件重建并注来源;不可重建则明示legacy_unrecoverable+caliber_version=legacy-pre-v2并排除出v2统计,禁止编造id/时间凑齐校验
+     验收: 最新视图重跑:MISSING_FIELD=0,或剩余每项均有legacy_unrecoverable明示且已排除v2统计;出现无来源id/时间即验收失败
+46 [P2] MISSING_FIELD | MISSING_FIELD ('cold62', '2026-12-11', 'sz002743') data_asof
+     动作: append-only追加补字段行:pool_snapshot_id=信号日池快照id、data_asof=数据截止时点,须能从生成日志/快照文件重建并注来源;不可重建则明示legacy_unrecoverable+caliber_version=legacy-pre-v2并排除出v2统计,禁止编造id/时间凑齐校验
+     验收: 最新视图重跑:MISSING_FIELD=0,或剩余每项均有legacy_unrecoverable明示且已排除v2统计;出现无来源id/时间即验收失败
+47 [P2] MISSING_FIELD | MISSING_FIELD ('cold62', '2026-12-11', 'sz002816') pool_snapshot_id
+     动作: append-only追加补字段行:pool_snapshot_id=信号日池快照id、data_asof=数据截止时点,须能从生成日志/快照文件重建并注来源;不可重建则明示legacy_unrecoverable+caliber_version=legacy-pre-v2并排除出v2统计,禁止编造id/时间凑齐校验
+     验收: 最新视图重跑:MISSING_FIELD=0,或剩余每项均有legacy_unrecoverable明示且已排除v2统计;出现无来源id/时间即验收失败
+48 [P2] MISSING_FIELD | MISSING_FIELD ('cold62', '2026-12-11', 'sz002816') data_asof
+     动作: append-only追加补字段行:pool_snapshot_id=信号日池快照id、data_asof=数据截止时点,须能从生成日志/快照文件重建并注来源;不可重建则明示legacy_unrecoverable+caliber_version=legacy-pre-v2并排除出v2统计,禁止编造id/时间凑齐校验
+     验收: 最新视图重跑:MISSING_FIELD=0,或剩余每项均有legacy_unrecoverable明示且已排除v2统计;出现无来源id/时间即验收失败
+
+== 附带:补充检查75项分组动作(不计入48,同属P2类) ==
+CALIBER_VERSION_MISSING n=16 | 动作: 追加标注行标旧口径版本(v63/v2685-open等,按来源),新旧分开统计
+ENTRY_PRICE_NULL_IN_JSON n=3 | 动作: 以报告给值/行情源核对后追加修正行统一两处,注price_source;核不实标未核实
+EPS_VERSION_MISSING n=16 | 动作: 追加标注:能查当时eps_value/asof则补并注来源,查不到标未核实;sh603900在12-09纳入与否待P0池裁定连带判定
+HEARTBEAT_MISSING n=4 | 动作: 补每日心跳行(status=missing/disputed如实标),缺页不得补写成空池;新流程空池显式一行
+PLANNED_EXIT_MISSING n=13 | 动作: 追加修正行planned_exit_date=入场+10交易日(交易日历须注来源,本清单不算日期)
+SLOT_SEED_MISSING n=16 | 动作: 旧行不可补seed(补造即造假):标legacy槽位不可对账、排除K=1单票统计;新行生成端seed必入账
+UNVERIFIED_POOL n=7 | 动作: 补信号日池快照证据或维持未核实排除V1判定;禁止用扩展面板冒充冻结面板
+
+== 执行序与依赖 ==
+1) P0先行:POOL_CONFLICT(12-09整日)->SIGNAL_DATE_MISMATCH(sz002942)->ENTRY_PRICE_CONFLICT(与sz001234@12-08的P1合并);P0未决行冻结不入统计
+2) P1次之:13行开盘->收盘修正行批量追加,ref_open保原值
+3) P2+补充最后:字段补齐/legacy标注/心跳补行;生成端按v2落盘防新增
+
+== 验收重跑命令 ==
+# A 本清单复跑(计数应P0=3 P1=13 P2=32 total=48):
+cd ~/workspace/helper2906_2910/2908_纸面修复清单 && python3 run.py > output.txt 2>&1; grep -E '^COUNTS|formal_pass' output.txt
+# B 修复前基线复跑(历史行未改,应仍ADJUDICATED errors=48 SUPPLEMENTARY n=75):
+cd ~/workspace/helper2901_2905/2902_纸面校验全量 && python3 run.py > /tmp/2902_rerun.txt 2>&1; grep -E 'ADJUDICATED|SUPPLEMENTARY|formal_pass' /tmp/2902_rerun.txt
+# C 修复后验收(修正视图校验脚本待建、未核实;建成后对supersedes链末行视图跑2896 validate(),期望P0三类=0、ENTRY_PRICE_TYPE=0、MISSING_FIELD=0或全legacy_unrecoverable明示排除):
+python3 <修正视图校验脚本:待建未核实> --view latest --validator 2896  # 期望见上,未建成前不得宣称修复完成
+
+CHECKS {'total48': True, 'P0_3_P1_13_P2_32': True, '实质16字段32': True, 'supp75': True, 'by_type': True}
+formal_pass=0
