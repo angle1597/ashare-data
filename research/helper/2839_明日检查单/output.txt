@@ -1,0 +1,45 @@
+panel_cols=['date', 'code', 'symbol', 'open', 'high', 'low', 'close', 'volume', 'amount', 'prev_close', 'isST', 'turnover', 'source']
+panel_end=2026-12-14 panel_days=728 total_rows=2316429
+DAY 2026-12-07 rows=3193 isST_valid=3193 isST1=140 amount_nonempty=3192 turnover_nonempty=3192
+DAY 2026-12-08 rows=3192 isST_valid=3192 isST1=140 amount_nonempty=3191 turnover_nonempty=3191
+DAY 2026-12-09 rows=3192 isST_valid=0 isST1=0 amount_nonempty=0 turnover_nonempty=0
+DAY 2026-12-10 rows=3192 isST_valid=0 isST1=0 amount_nonempty=0 turnover_nonempty=0
+DAY 2026-12-11 rows=3191 isST_valid=0 isST1=0 amount_nonempty=0 turnover_nonempty=0
+DAY 2026-12-14 rows=3191 isST_valid=0 isST1=0 amount_nonempty=0 turnover_nonempty=0
+isST_latest_valid_date=2026-12-08 ext_dates=['2026-12-09', '2026-12-10', '2026-12-11', '2026-12-14'] ext_rows=12766 ext_isST_valid=0 ext_amount_nonempty=0 ext_turnover_nonempty=0
+tomorrow=2026-12-15 tomorrow_in_panel=False (开盘前本应无当日行)
+supp_dir_exists=False supp_ext_fields=False supp_provenance=False
+ACCEPT2824 PANEL_END panel=2026-12-08 bs=2026-12-08 turn=2026-12-08 anchor=2026-12-08
+ACCEPT2824 EXT dates=['2026-12-09', '2026-12-10', '2026-12-11', '2026-12-14'] rows_per_date={'2026-12-09': 3192, '2026-12-10': 3192, '2026-12-11': 3191, '2026-12-14': 3191} total_rows=12766
+ACCEPT2824 ITEM1 isST FAIL evidence: ext_rows=12766 isST_valid=0 isST_with_source=0 isST1=0 changed_vs_anchor=0 changed_with_source=0 anchor_isST1=140
+ACCEPT2824 ITEM2 amount_turnover FAIL evidence: ext_rows=12766 amount_valid=0 amount_with_source=0 amount_missing=12766 turnover_valid=0 turnover_with_source=0 turnover_missing=12766
+ACCEPT2824 ITEM3 Cf FAIL evidence: ext_rows=12766 cf_valid=0 cf_with_source=0 anchor_C_over_close_bs_n=3192 anchor_share_|r-1|<0.001=1.0
+ACCEPT2824 ITEM4 valid FAIL evidence: ext_rows=12766 cf_chain_computable=0 no_prev_cf=0 bad_|R|>0.25=0 valid=0 (cf不齐则不可判, fail-closed)
+ACCEPT2824 ITEM5 close_bs_universe FAIL evidence: ext_rows=12766 close_bs_valid=0 close_bs_with_source=0 eligible_universe_per_date=不可构建(前置项未全过或close_bs不齐)
+ACCEPT2824 ITEM6 process FAIL evidence: provenance_json=MISSING path=/home/hatch/workspace/data-3y/supplement/provenance.json detail=MISSING
+ACCEPT2824 OVERALL FAIL items_pass=0/6 fail_closed=1 acceptance=FAIL formal_pass=0 trials=0_new paper_only=1 no_network=1
+accept2824_exit=1 (0=PASS 1=FAIL fail-closed)
+template_header_match=True template_data_rows=0
+sample2831_rows=2 sample_tracks=['COLD62', 'W4_MID'] sample_all_BLOCKED=True sample_code_empty=True sample_labelled=True
+CHECK PASS C1 面板止日>=2026-12-14且明日无预填行 | panel_end=2026-12-14 tomorrow_in_panel=False
+CHECK BLOCKED C2 isST延段覆盖(>2026-12-08) | isST_latest=2026-12-08 ext_isST_valid=0/12766
+CHECK BLOCKED C3 补数目录ext_fields+provenance | supp_dir_exists=False
+CHECK BLOCKED C4 2824六项验收 | exit=1 见ACCEPT2824行
+CHECK PASS C5 2826模板19字段/0数据行 | header_match=True data_rows=0
+CHECK PASS C6 2831 SAMPLE双轨行可作格式参照(不入正式) | rows=2
+CHECK BLOCKED C7 正式台账文件路径已确立 | 2826仅模板,正式台账路径未核实;明日先确认/以模板表头新建,不得把SAMPLE改名冒充
+CHECK BLOCKED C8 明日信号出具资格 | 验收未全过=>只记BLOCKED正式行,signal/code/NAV全空
+FORMAL_FIELDS=row_type,track,date,signal_date,entry_date,exit_date,code,settled_n,nav_025,nav_05,nav_10,net_mean_05,win_rate,max_dd,verdict,blocked_reason,acceptance_items_pass,criteria_version,note
+FORMAL_ROW_CANDIDATE BLOCKED,COLD62,2026-12-15,,,,,0,,,,,,,BLOCKED,isST_missing_acceptance_0of6_fail_closed,0/6,2821-v1,formal_blocked_20261215_no_signal
+FORMAL_ROW_CANDIDATE BLOCKED,W4_MID,2026-12-15,,,,,0,,,,,,,BLOCKED,isST_missing_acceptance_0of6_fail_closed,0/6,2743-v1.1,formal_blocked_20261215_no_signal
+CMD_TOMORROW_1_accept: cd ~/workspace/helper2821_2825/2824_isST验收器 && python3 run.py; echo exit=$?  # 须当日实测,0/6才用下面BLOCKED行;全PASS则停,不得照抄
+CMD_TOMORROW_2_append_only_if_0of6_and_ledger_confirmed:
+  LEDGER=<明日确认的正式台账csv路径>  # 未核实,先确认;不存在则先以2826模板表头新建
+  python3 - "$LEDGER" <<'PY'
+  import csv,sys; F=['row_type', 'track', 'date', 'signal_date', 'entry_date', 'exit_date', 'code', 'settled_n', 'nav_025', 'nav_05', 'nav_10', 'net_mean_05', 'win_rate', 'max_dd', 'verdict', 'blocked_reason', 'acceptance_items_pass', 'criteria_version', 'note']
+  rows=[dict(zip(F,r.split(','))) for r in ['BLOCKED,COLD62,2026-12-15,,,,,0,,,,,,,BLOCKED,isST_missing_acceptance_0of6_fail_closed,0/6,2821-v1,formal_blocked_20261215_no_signal', 'BLOCKED,W4_MID,2026-12-15,,,,,0,,,,,,,BLOCKED,isST_missing_acceptance_0of6_fail_closed,0/6,2743-v1.1,formal_blocked_20261215_no_signal']]
+  assert all(r['code']=='' and r['verdict']=='BLOCKED' and 'SAMPLE' not in r['note'] for r in rows)
+  with open(sys.argv[1],'a',newline='',encoding='utf-8') as f: csv.DictWriter(f,fieldnames=F).writerows(rows)
+  PY
+CMD_TOMORROW_3_verify: tail -n 2 "$LEDGER"  # 核对双轨各1行/date=2026-12-15/code空/acceptance=0/6; 已BLOCKED行永不转正式
+signals_emitted=0 formal_pass=0 paper=0/30 executed_append=0 note=只出检查单,明日状态未核实须当日复核
