@@ -1,0 +1,64 @@
+== 2709 2704 unknown2清零尝试 asof=2026-12-14 scan_window=2026-12-01~2026-12-14 ==
+cninfo wide page=1 http=200 totalRecordNum=35 page_items=30
+cninfo wide page=2 http=200 totalRecordNum=35 page_items=5
+funnel_stage1 wide_items=35 totalRecordNum=35
+funnel_stage2 dedup=35 mainboard=20 candidates=4 marked=16
+  CAND 2026-12-12 002305 *ST南置 control_2704known adjunct=finalpage/2026-12-12/1225722908.PDF title=关于公司股票交易撤销退市风险警示及继续实施其他风险警示暨股票停复牌的公告
+  CAND 2026-12-08 603778 国晟科技 control_2704known adjunct=finalpage/2026-12-08/1225712843.PDF title=关于实施其他风险警示暨停牌的公告
+  CAND 2026-12-03 000877 天山股份 TARGET_unknown adjunct=finalpage/2026-12-03/1225704616.PDF title=关于公司股票将被实施其他风险警示暨停复牌的公告
+  CAND 2026-12-02 000698 ST沈化 TARGET_unknown adjunct=finalpage/2026-12-02/1225701091.PDF title=关于公司股票交易撤销其他风险警示暨停复牌的公告
+
+== 候选PDF双字段抽取：2704旧正则 vs 扩句式新正则 ==
+  2026-12-12 002305 *ST南置 pdf_http=200 bytes=140679 chars=2768
+    old2704 effective=2026-12-15 name_after=ST南置
+    new     effective=2026-12-15 name_after=ST南置 isST_after=1 class=pending
+    evidence=['下简称“公司”）股票将于2026年12月14日停牌一天，并于2026年12月15日开市起复牌。2、公司股票交易自2026年12月15日开市起撤销退市风险警示，继续', '天，并于2026年12月15日开市起复牌。2、公司股票交易自2026年12月15日开市起撤销退市风险警示，继续实施其他风险警示，股票简称由“*ST南置”变更为“S', '3、股票代码：0023054、撤销退市风险警示的起始日期：自2026年12月15日开市起撤销。5、停复牌安排：公司股票将于2026年12月14日开市起停牌一天，于', '简称由“*ST南置”变更为“ST南置”']
+  2026-12-08 603778 国晟科技 pdf_http=200 bytes=125806 chars=2026
+    old2704 effective=2026-12-09 name_after=ST国晟
+    new     effective=2026-12-09 name_after=ST国晟 isST_after=1 class=effective
+    evidence=['6/12/9\uf06c停牌日期：2026年12月8日。\uf06c实施起始日：2026年12月9日。\uf06c实施后A股简称：ST国晟。第一节股票种类简称、证券代码以及实施风险警示的起始', '票代码：仍为“603778”（四）实施其他风险警示的起始日：2026年12月9日第二节实施其他风险警示的适用情形公司光伏业务板块受行业供需情况、订单亏损、国内装', '简称由“国晟科技”变更为“ST国晟”']
+  -- 000877 PDF原文关键行 --
+     | 年12月4日（星期五）开市起复牌。
+     | 一、股票种类、简称、证券代码以及实施其他风险警示的起始日
+     | 2、股票简称：由“天山股份”变更为“ST天山”；
+     | 4、实施其他风险警示的起始日：2026年12月4日（星期五）；
+     | 年12月4日（星期五）开市复牌之日起被实施其他风险警示；
+  2026-12-03 000877 天山股份 pdf_http=200 bytes=131624 chars=2491
+    old2704 effective=None name_after=None
+    new     effective=2026-12-04 name_after=ST天山 isST_after=1 class=effective
+    evidence=['实施其他风险警示的起始日：2026年12月4日', '股票简称：由“天山股份”变更为“ST天山”', '退市情形。公司股票自2026年12月3日开市起停牌1天，将于2026年12月4日开市起复牌。公司股票简称自2026年12月4日被实施其他风险警示起，由“天山股份', '简称：由“天山股份”变更为“ST天山”']
+  -- 000698 PDF原文关键行 --
+     | （星期四）开市起复牌并撤销其他风险警示。
+     | 始日及股票停复牌起始日
+     | 2.证券简称：由“ST 沈化”变更为“沈阳化工”；
+     | 5.撤销其他风险警示起始日：2026 年 12 月 3 日；
+     | 6.公司股票停复牌起始日：2026 年 12 月 2 日停牌 1 天，2026 年 12 月 3 日
+     | 开市起复牌。
+     | 年 12 月 3 日开市起复牌并撤销其他风险警示，证券简称由“ST 沈化”变更为
+  2026-12-02 000698 ST沈化 pdf_http=200 bytes=190183 chars=2211
+    old2704 effective=None name_after=沈阳化工
+    new     effective=2026-12-03 name_after=沈阳化工 isST_after=0 class=effective
+    evidence=['撤销其他风险警示起始日：2026年12月3日', '”）审核同意。2.公司股票将于2026年12月2日停牌1天，2026年12月3日开市起复牌并撤销其他风险警示。3.撤销其他风险警示后，公司证券简称由“ST沈化”', '股票交易的日涨跌幅限制为10%；5.撤销其他风险警示起始日：2026年12月3日；6.公司股票停复牌起始日：2026年12月2日停牌1天，2026年12月3日开', '简称由“ST沈化”变更为“沈阳化工”']
+
+funnel_stage3 candidates=4 pending=1 effective=3 unknown_unverified=0
+unknown_clearing targets=2 resolved_both_fields=2 unknown_before=2 unknown_after=0
+== 已公告待生效清单（effective>asof；本窗扫描口径） ==
+  PENDING 002305 *ST南置 ann=2026-12-12 effective=2026-12-15 name_after=ST南置 isST_after=1 title=关于公司股票交易撤销退市风险警示及继续实施其他风险警示暨股票停复牌的公告
+
+== 当前名称对照（新浪hq，候选单批） ==
+sina_hq http=200 requested=4
+  sz002305 name_now=*ST南置 class=pending name_after=ST南置 effective=2026-12-15 name_match=False
+  sh603778 name_now=ST国晟 class=effective name_after=ST国晟 effective=2026-12-09 name_match=True
+  sz000877 name_now=ST天山 class=effective name_after=ST天山 effective=2026-12-04 name_match=True
+  sz000698 name_now=沈阳化工 class=effective name_after=沈阳化工 effective=2026-12-03 name_match=True
+
+== 离线断言 ==
+  PASS 000877句式 effective=2026-12-04 name_after=ST天山 isST_after=1
+  PASS 000877旧正则双字段全漏（卡点复现）
+  PASS 000698句式(带空格) effective=2026-12-03 name_after=沈阳化工 isST_after=0
+  PASS 000698旧正则只中简称漏生效日（卡点复现）
+  PASS 两例 asof=12-14 分类均为 effective（非pending）
+  PASS 抽不出仍 unknown_unverified 不猜公告日
+assertions 6/6 PASS
+
+network_calls=7 stopped=[] trials=1 formal_pass=0
