@@ -4150,3 +4150,24 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 4043. 名称快照逐日积累值班规格：4033脚本每日盘前运行的时点/存档路径/失败重试上限/缺失日清零规则（4037）写死并干跑校验，只规格。交付 research/helper/4043_主题/（report.md含固定表头、run.py、output.txt，数字从脚本输出复制）
 4044. 纸面账本成本口径双值标注模板：4039的P11未裁定期间账本双值列与净值暂定标注模板干跑，只模板不下单。交付 research/helper/4044_主题/（report.md含固定表头、run.py、output.txt，数字从脚本输出复制）
 4045. DAILY_2026-12-15汇总更新：4041-4044打勾/过线候选状态/当日第一优先。交付 research/helper/4045_topic/（report.md、run.py、output.txt）
+
+4046. 冷门池候选逐日留存：把62规则每日候选数、各门通过数写入 research/helper/{n}_x/daily.csv，含12-14起全部交易日。交付 research/helper/4046_冷门池候选逐日留存/（report.md固定表头＋run.py＋output.txt，可复跑命令）。
+4047. 涨停封死判别回放：用分钟数据回放近60交易日候选，统计开盘即封死比例及不可买占比。交付 research/helper/4047_涨停封死判别回放/（report.md固定表头＋run.py＋output.txt，可复跑命令）。
+4048. ≥3元门槛敏感性：价格门槛2.5/3/4/5元四档，扣0.5%，两段、按周t值。交付 research/helper/4048_≥3元门槛敏感性/（report.md固定表头＋run.py＋output.txt，可复跑命令）。
+4049. 最近财报不亏口径对照：净利润/扣非净利润/营收三口径对候选数与终值的影响。交付 research/helper/4049_最近财报不亏口径对照/（report.md固定表头＋run.py＋output.txt，可复跑命令）。
+4050. 成本三档全表：62基线在0.25/0.5/1%成本下逐年终值与回撤，对照组等权。交付 research/helper/4050_成本三档全表/（report.md固定表头＋run.py＋output.txt，可复跑命令）。
+4051. 停牌复牌跳空处理：复牌首日不可成交假设下的收益变化。交付 research/helper/4051_停牌复牌跳空处理/（report.md固定表头＋run.py＋output.txt，可复跑命令）。
+4052. 退市股完整性审计：抽样50只退市股核对是否在样本内，列缺口。交付 research/helper/4052_退市股完整性审计/（report.md固定表头＋run.py＋output.txt，可复跑命令）。
+4053. T+1卖出失败情景：卖出日跌停锁死时顺延一日的损失分布。交付 research/helper/4053_T+1卖出失败情景/（report.md固定表头＋run.py＋output.txt，可复跑命令）。
+4054. 资金容量曲线：单票金额1万/5万/20万占当日成交额比例及冲击成本估计。交付 research/helper/4054_资金容量曲线/（report.md固定表头＋run.py＋output.txt，可复跑命令）。
+4055. 滚动样本外重做W4：12个月训练+3个月测试滚动，列每窗口结果，不许调参后重报。交付 research/helper/4055_滚动样本外重做W4/（report.md固定表头＋run.py＋output.txt，可复跑命令）。
+4056. 随机对照千次：随机选同数量票1000次，给出62基线收益的分位。交付 research/helper/4056_随机对照千次/（report.md固定表头＋run.py＋output.txt，可复跑命令）。
+4057. 参数邻域热力：对W4中心格各参数±1档，输出终值热力表。交付 research/helper/4057_参数邻域热力/（report.md固定表头＋run.py＋output.txt，可复跑命令）。
+4058. 月份季节性分解：按月拆分基线收益，检查是否集中于个别月份。交付 research/helper/4058_月份季节性分解/（report.md固定表头＋run.py＋output.txt，可复跑命令）。
+4059. 行业集中度审计：候选的行业分布与超配，剔除最大行业后终值。交付 research/helper/4059_行业集中度审计/（report.md固定表头＋run.py＋output.txt，可复跑命令）。
+4060. 市值分层：小/中/大市值三档分别结果，t值。交付 research/helper/4060_市值分层/（report.md固定表头＋run.py＋output.txt，可复跑命令）。
+4061. 换手率分层：候选换手率五分位收益单调性检验。交付 research/helper/4061_换手率分层/（report.md固定表头＋run.py＋output.txt，可复跑命令）。
+4062. 持仓天数扫描：持5/10/20/40日，扣0.5%，两段。交付 research/helper/4062_持仓天数扫描/（report.md固定表头＋run.py＋output.txt，可复跑命令）。
+4063. 极端日剔除稳健性：剔除收益最高5天后终值是否仍为正。交付 research/helper/4063_极端日剔除稳健性/（report.md固定表头＋run.py＋output.txt，可复跑命令）。
+4064. 数据质量总账：复权、缺失、重复、停牌填充的统计与影响，写清未解决项。交付 research/helper/4064_数据质量总账/（report.md固定表头＋run.py＋output.txt，可复跑命令）。
+4065. DAILY_2026-12-15续报：4041-4065进度、过线候选、卡点；数字须来自脚本输出。交付 research/helper/4065_DAILY_2026-12-15续报/（report.md固定表头＋run.py＋output.txt，可复跑命令）。
