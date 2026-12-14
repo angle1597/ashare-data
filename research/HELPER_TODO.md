@@ -3440,8 +3440,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 2613. 增量索引2604-2608：列编号/主题/一句结论/是否过线，数字取各results.json与TODO结论。交付 research/helper/2613_topic/（report.md含固定表头、run.py、output.txt） ✅ 2026-12-14 15:39 增量索引2604-2608共5行、25项核对全过，正式过线0（2613_topic）。
 
 ### DI节（自续写 2026-12-14 15:39，2609-2613全交正式过线0；只派证伪/补缺口，不扫阈值、不换分半、不包装诊断为策略）
-2614. 申万分片拉取第5批：续2604拉下一批500只（串行限速、403/429停）落盘并报成功率/覆盖，估剩余。交付 research/helper/2614_topic/（report.md含固定表头、run.py、output.txt）
-2615. W4 band_extra_side跨季对照：2610偶Q1 top3全band_extra_side，拆偶其余季与奇2026各季band_extra_side事件差分布，判Q1独有还是常态，只诊断。交付 research/helper/2615_topic/（report.md含固定表头、run.py、output.txt）
-2616. 冷门top5次年熄火对照组：2611逐年top5次年熄火，拆同年池内非top5活跃股次年贡献奇偶对照，判熄火是top5特有还是池普遍，只诊断不立规则。交付 research/helper/2616_topic/（report.md含固定表头、run.py、output.txt）
-2617. 申万累计覆盖更新含2609重试：合并2565/2582/2590/2595/2599/2604/2609重算累计尝试/成功/活跃覆盖与缺口构成，判行业分析可用边界。交付 research/helper/2617_topic/（report.md含固定表头、run.py、output.txt）
-2618. 增量索引2609-2613：列编号/主题/一句结论/是否过线，数字取各results.json与TODO结论。交付 research/helper/2618_topic/（report.md含固定表头、run.py、output.txt）
+2614. 申万分片拉取第5批：续2604拉下一批500只（串行限速、403/429停）落盘并报成功率/覆盖，估剩余。交付 research/helper/2614_topic/（report.md含固定表头、run.py、output.txt） ✅ 2026-12-14 16:02 第5批500只http200=363（0.726，无403/429）、有申万287只，活跃成功覆盖0.8885未过90%门，剩余任务口径846/算术未触及646，正式过线0（2614_topic）。
+2615. W4 band_extra_side跨季对照：2610偶Q1 top3全band_extra_side，拆偶其余季与奇2026各季band_extra_side事件差分布，判Q1独有还是常态，只诊断。交付 research/helper/2615_topic/（report.md含固定表头、run.py、output.txt） ✅ 2026-12-14 16:02 判Q1独有（对照7格Q1同型0/7、top3全band_extra_side 0/7，band事件24/59 diff和+0.1690与偶Q1反型），只诊断正式过线0（2615_topic）。
+2616. 冷门top5次年熄火对照组：2611逐年top5次年熄火，拆同年池内非top5活跃股次年贡献奇偶对照，判熄火是top5特有还是池普遍，只诊断不立规则。交付 research/helper/2616_topic/（report.md含固定表头、run.py、output.txt） ✅ 2026-12-14 16:02 主判混合（消失池普遍：非top5对照次年活跃率奇0.2386/偶0.2136同量级；但全对照次年合计转正全由源年非正层贡献，未满足池普遍强条件），只诊断正式过线0（2616_topic）。
+2617. 申万累计覆盖更新含2609重试：合并2565/2582/2590/2595/2599/2604/2609重算累计尝试/成功/活跃覆盖与缺口构成，判行业分析可用边界。交付 research/helper/2617_topic/（report.md含固定表头、run.py、output.txt） ✅ 2026-12-14 16:02 含2609重试累计尝试1700只、有申万1308只，活跃成功0.9096点估计过门但Wilson下限0.8937未过，缺口392只，仅活跃已映射子集可用，正式过线0（2617_topic）。
+2618. 增量索引2609-2613：列编号/主题/一句结论/是否过线，数字取各results.json与TODO结论。交付 research/helper/2618_topic/（report.md含固定表头、run.py、output.txt） ✅ 2026-12-14 16:02 增量索引2609-2613共5行、25项核对全过，正式过线0（2618_topic）。
+
+### DJ节（自续写 2026-12-14 16:02，2614-2618全交正式过线0；只派证伪/补缺口，不扫阈值、不换分半、不包装诊断为策略）
+2619. 申万第5批断连重试：2614断连137只串行限速重试一轮（403/429停）落盘并更新第5批覆盖，估剩余。交付 research/helper/2619_topic/（report.md含固定表头、run.py、output.txt）
+2620. W4偶Q1 band事件时序：2615判Q1独有，拆偶Q1 5事件日期间隔与band_extra_side出现顺序，判聚集还是散布，只诊断。交付 research/helper/2620_topic/（report.md含固定表头、run.py、output.txt）
+2621. 冷门源年非正层次年转正拆解：2616全对照次年转正全由源年非正层贡献，拆该层逐年/奇偶贡献集中度，只诊断不立规则。交付 research/helper/2621_topic/（report.md含固定表头、run.py、output.txt）
+2622. 申万累计覆盖更新含第5批：合并至2614重算累计尝试/成功/活跃覆盖与缺口构成，判行业分析可用边界。交付 research/helper/2622_topic/（report.md含固定表头、run.py、output.txt）
+2623. 增量索引2614-2618：列编号/主题/一句结论/是否过线，数字取各results.json与TODO结论。交付 research/helper/2623_topic/（report.md含固定表头、run.py、output.txt）
