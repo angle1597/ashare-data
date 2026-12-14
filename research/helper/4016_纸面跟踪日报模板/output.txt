@@ -1,0 +1,11 @@
+4016 纸面跟踪日报模板 校验/示例干跑 (paper only, 不下单)
+HEADER_COLS=14
+HEADER=日期|信号日|候选数|爆发日门(>20不进槽)|进槽名单(字典序)|买入价(T+1收盘)|次日结果|持仓|离场|扣0.5%净收益|累计净值|滑点实测|isST状态|未核实标注
+REQUIRED_FIELDS=14 MISSING=[]
+EXAMPLE1 gate=未触发 slot=['示例A'] buy=10.00 next=10.20 next_ret=+0.0200 sell_10d=11.00 gross=+0.1000 net_after_0.5pct=+0.0945 nav_1of8slots=1.011813 label=示例/未核实
+EXAMPLE2 candidates=25 gate=爆发日(25>20)不进槽 slot=[] nav_change=0.000000 label=示例/未核实
+EXAMPLE3 isST=缺失 gate=isST缺失fail-closed不进槽 slot=[] nav_change=0.000000 label=示例/未核实
+SLIPPAGE_RULE legs>=30 buys>=10 sells>=10 median_one_side>0.0015 -> 降级; paper_legs=0/30 未达判据
+PAPER_REAL_TRADES=0 PAPER_PROGRESS=0/30
+EXAMPLE_ROWS_ALL_LABELED=1 REAL_FILLS_FABRICATED=0
+formal_pass=0
