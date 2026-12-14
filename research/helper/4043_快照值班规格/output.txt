@@ -1,0 +1,76 @@
+4043 名称快照逐日积累值班规格干跑 (只规格不启用信号 不实际抓取 formal_pass=0)
+SPEC primary_run=08:45 retry_checkpoints=09:00,09:12 last_start=09:20 no_new_request_after=09:25 counted_fetch_ts=date==D and time<09:30 Asia/Shanghai max_attempts_per_day=3 min_retry_interval_min=5 batch_max=80 sleep_min_s=0.5 coverage_min=0.999 only_baostock_max_ratio=0.001 n_consecutive=20 change_quota_total=3 change_quota_each_dir=1 archive_dir=research/helper/name_snapshots/ snapshot_name=snapshot_YYYY-MM-DD.csv
+SNAPSHOT_GATE file=snapshot_2026-12-15.csv header_exact=1 rows=3191 covered_name_nonempty=3191 coverage=3191/3191=1.0000 name_empty=0 duplicate_symbol=0 name_has_ST1=139 name_has_ST0=3052 internal_recompute_mismatch=0 bad_symbol=0 date_ok=3191 source_ok=3191
+SNAPSHOT_TS fetch_ts_min=2026-12-15T06:37:15+08:00 fetch_ts_max=2026-12-15T06:38:30+08:00 counted_preopen_rows=3191/3191 min_covered_for_99.9pct=3188 max_missing_allowed=3
+ASSERT_OK header_exact_fields_order
+ASSERT_OK snapshot_3191_rows_ST139
+ASSERT_OK no_dup_internal_mismatch_bad_symbol
+ASSERT_OK all_rows_same_day_preopen_source_ok
+ASSERT_OK coverage_gate_3191_min3188_max_missing3
+RETRY_RULE 403_429_retry=0 network_or_http_other_max_attempts=3 min_interval_min=5 last_start=09:20 no_new_request_after=09:25 resume_only_missing_symbols=1
+ASSERT_OK retry_403_429_forbidden
+ASSERT_OK retry_network_attempt2_ok
+ASSERT_OK retry_network_attempt3_ok
+ASSERT_OK retry_attempt_cap3
+ASSERT_OK retry_after_last_start_forbidden
+SCENARIO_A normal_20pass_quota_met synthetic_trading_days=weekdays_only
+DAY 2026-12-16 verdict=pass consecutive=1 quota_up=0 quota_down=0 quota_met=0 unlocked=0
+DAY 2026-12-17 verdict=pass consecutive=2 quota_up=0 quota_down=0 quota_met=0 unlocked=0
+DAY 2026-12-18 verdict=pass consecutive=3 quota_up=1 quota_down=0 quota_met=0 unlocked=0
+DAY 2026-12-21 verdict=pass consecutive=4 quota_up=1 quota_down=0 quota_met=0 unlocked=0
+DAY 2026-12-22 verdict=pass consecutive=5 quota_up=1 quota_down=0 quota_met=0 unlocked=0
+DAY 2026-12-23 verdict=pass consecutive=6 quota_up=1 quota_down=0 quota_met=0 unlocked=0
+DAY 2026-12-24 verdict=pass consecutive=7 quota_up=1 quota_down=1 quota_met=0 unlocked=0
+DAY 2026-12-25 verdict=pass consecutive=8 quota_up=1 quota_down=1 quota_met=0 unlocked=0
+DAY 2026-12-28 verdict=pass consecutive=9 quota_up=1 quota_down=1 quota_met=0 unlocked=0
+DAY 2026-12-29 verdict=pass consecutive=10 quota_up=1 quota_down=1 quota_met=0 unlocked=0
+DAY 2026-12-30 verdict=pass consecutive=11 quota_up=1 quota_down=1 quota_met=0 unlocked=0
+DAY 2026-12-31 verdict=pass consecutive=12 quota_up=2 quota_down=1 quota_met=1 unlocked=0
+DAY 2027-01-01 verdict=pass consecutive=13 quota_up=2 quota_down=1 quota_met=1 unlocked=0
+DAY 2027-01-04 verdict=pass consecutive=14 quota_up=2 quota_down=1 quota_met=1 unlocked=0
+DAY 2027-01-05 verdict=pass consecutive=15 quota_up=2 quota_down=1 quota_met=1 unlocked=0
+DAY 2027-01-06 verdict=pass consecutive=16 quota_up=2 quota_down=1 quota_met=1 unlocked=0
+DAY 2027-01-07 verdict=pass consecutive=17 quota_up=2 quota_down=1 quota_met=1 unlocked=0
+DAY 2027-01-08 verdict=pass consecutive=18 quota_up=2 quota_down=1 quota_met=1 unlocked=0
+DAY 2027-01-11 verdict=pass consecutive=19 quota_up=2 quota_down=1 quota_met=1 unlocked=0
+ASSERT_OK A_day19_locked_consecutive19
+DAY 2027-01-12 verdict=pass consecutive=20 quota_up=2 quota_down=1 quota_met=1 unlocked=1 unlock_effective=2027-01-13
+ASSERT_OK A_day20_unlock_quota_up2_down1
+ASSERT_OK A_unlock_effective_next_trading_day
+SCENARIO_A_RESULT consecutive=20 quota_total=3 unlocked=1 unlock_effective=2027-01-13 clears=0
+SCENARIO_A2 quota_short day20 consecutive=20 quota_total=2 unlocked=0
+ASSERT_OK A2_day20_quota2_still_locked
+DAY 2027-01-13 verdict=pass consecutive=21 quota_up=2 quota_down=1 quota_met=1 unlocked=1 unlock_effective=2027-01-14
+ASSERT_OK A2_day21_quota_met_unlock_extend
+SCENARIO_B missing_day_clears synthetic_trading_days=weekdays_only
+DAY 2026-12-16 verdict=pass consecutive=1 quota_up=0 quota_down=0 quota_met=0 unlocked=0
+DAY 2026-12-17 verdict=pass consecutive=2 quota_up=1 quota_down=0 quota_met=0 unlocked=0
+DAY 2026-12-18 verdict=pass consecutive=3 quota_up=1 quota_down=0 quota_met=0 unlocked=0
+DAY 2026-12-19 verdict=non_trading_no_count_no_break consecutive=3 unlocked=0
+DAY 2026-12-21 verdict=pass consecutive=4 quota_up=1 quota_down=0 quota_met=0 unlocked=0
+DAY 2026-12-22 verdict=pass consecutive=5 quota_up=1 quota_down=0 quota_met=0 unlocked=0
+ASSERT_OK B_non_trading_no_break_consecutive5
+DAY 2026-12-23 verdict=fail_missing CLEAR reason=missing_day consecutive=0 unlocked=0
+ASSERT_OK B_missing_clears_counter_and_quota
+DAY 2026-12-24 verdict=pass consecutive=1 quota_up=0 quota_down=0 quota_met=0 unlocked=0
+ASSERT_OK B_after_missing_restart_from1_not6
+DAY 2026-12-30 verdict=fail_coverage_0.9715_lt_0.999 CLEAR reason=coverage_0.9715_lt_0.999 consecutive=0 unlocked=0
+ASSERT_OK B2_coverage_3100of3191_clears
+DAY 2027-01-01 verdict=pending_baostock_no_increment_no_unlock consecutive=1 unlocked=0
+ASSERT_OK B3_pending_compare_no_increment
+SCENARIO_B_RESULT clears=2 consecutive=1 unlocked=0
+SCENARIO_C mismatch_day_clears_and_revokes synthetic_trading_days=weekdays_only
+SCENARIO_C_PRE consecutive=19 quota_up=2 quota_down=1 unlocked=0
+DAY 2027-01-12 verdict=fail_mismatch_1 CLEAR reason=mismatch_1 consecutive=0 unlocked=0
+ASSERT_OK C_mismatch1_at_day20_clears_no_unlock
+ASSERT_OK C_pre_unlock_for_revoke_test
+DAY 2027-01-13 verdict=fail_mismatch_2 CLEAR reason=mismatch_2 consecutive=0 unlocked=0
+ASSERT_OK C_post_unlock_mismatch_revokes_and_clears
+DAY 2026-12-17 verdict=fail_unexplained_1 CLEAR reason=unexplained_1 consecutive=0 unlocked=0
+ASSERT_OK C2_unexplained1_clears
+DAY 2026-12-21 verdict=fail_only_baostock_4 CLEAR reason=only_baostock_4 consecutive=0 unlocked=0
+ASSERT_OK C2_only_baostock4_clears
+SCENARIO_C_RESULT clears_C=1 clears_revoke=1 clears_C2=2 unlocked=0
+NOTE 干跑合成交易日仅跳周末未建模节假日; 变更配额为模拟注入非实测; baostock未装同日对照未开始; 值班任务未实际启用/未调度; 不抓取不下单
+SUMMARY snapshot_rows=3191 name_has_ST1=139 scenarios=3 asserts_passed=25 fetch_performed=0 signal_enabled=0 duty_job_enabled=0 consecutive_pass_real=0 formal_pass=0
+formal_pass=0
