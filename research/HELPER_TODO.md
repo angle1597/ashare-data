@@ -3785,3 +3785,24 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 2873. 定版第2批确认稿：2862顺序C12备份回滚+C14验收器版本确认稿（默认建议/回滚/不确认后果），只稿不启用。交付 research/helper/2873_定版二批确认稿/（report.md、run.py、output.txt）
 2874. 2867 BLOCKED十一项处置顺序：逐项确认方/默认建议/不确认后果/启用顺序，只方案不启用。交付 research/helper/2874_单位守卫BLOCKED处置/（report.md、run.py、output.txt）
 2875. DAILY_2026-12-14夜间二十二更与明日交接：汇总打勾/正式过线0/明日第一优先，更新DAILY并留2875_topic三件。交付 research/helper/2875_topic/（report.md、run.py、output.txt）
+
+2876. 冷门池候选近20日滚动命中率与回撤逐日表（交付 research/helper/2876_冷门池候选近20/，须含P2固定表、可复跑命令、output.txt）
+2877. 冷门池成本三档(0.25/0.5/1%)终值敏感性重算（交付 research/helper/2877_冷门池成本三档(/，须含P2固定表、可复跑命令、output.txt）
+2878. 冷门池剔除涨停买不进样本后收益变化（交付 research/helper/2878_冷门池剔除涨停买/，须含P2固定表、可复跑命令、output.txt）
+2879. 冷门池按月份分段胜率与最差月份归因（交付 research/helper/2879_冷门池按月份分段/，须含P2固定表、可复跑命令、output.txt）
+2880. 冷门池与全主板等权对照组逐年超额及t值（交付 research/helper/2880_冷门池与全主板等/，须含P2固定表、可复跑命令、output.txt）
+2881. 冷门池规则参数邻域(价格门槛3/4/5元)稳健性（交付 research/helper/2881_冷门池规则参数邻/，须含P2固定表、可复跑命令、output.txt）
+2882. 冷门池最近财报不亏口径延迟1季度的影响（交付 research/helper/2882_冷门池最近财报不/，须含P2固定表、可复跑命令、output.txt）
+2883. 冷门池持仓天数(3/5/10/20)网格终值与回撤（交付 research/helper/2883_冷门池持仓天数(/，须含P2固定表、可复跑命令、output.txt）
+2884. 冷门池单票上限与资金容量(10万/50万/100万)冲击估算（交付 research/helper/2884_冷门池单票上限与/，须含P2固定表、可复跑命令、output.txt）
+2885. 冷门池退市股票前置剔除遗漏检查（交付 research/helper/2885_冷门池退市股票前/，须含P2固定表、可复跑命令、output.txt）
+2886. 纸面跟踪日志与回测信号逐笔一致性核对（交付 research/helper/2886_纸面跟踪日志与回/，须含P2固定表、可复跑命令、output.txt）
+2887. 冷门池滚动样本外(训练3年测1年)复核（交付 research/helper/2887_冷门池滚动样本外/，须含P2固定表、可复跑命令、output.txt）
+2888. 公告窄口信号滑点(开盘价vs均价)敏感性（交付 research/helper/2888_公告窄口信号滑点/，须含P2固定表、可复跑命令、output.txt）
+2889. K1/K2考题用最新数据复跑并说明与旧值差异（交付 research/helper/2889_K1/K2考题用/，须含P2固定表、可复跑命令、output.txt）
+2890. 夜间日报脚本输出与原始数据抽样10条交叉核对（交付 research/helper/2890_夜间日报脚本输出/，须含P2固定表、可复跑命令、output.txt）
+2891. 冷门池熊市段(2022、2024初)单独表现（交付 research/helper/2891_冷门池熊市段(2/，须含P2固定表、可复跑命令、output.txt）
+2892. 冷门池行业集中度与单行业剔除后结果（交付 research/helper/2892_冷门池行业集中度/，须含P2固定表、可复跑命令、output.txt）
+2893. 冷门池换手率分档对照（交付 research/helper/2893_冷门池换手率分档/，须含P2固定表、可复跑命令、output.txt）
+2894. 冷门池随机同规模抽样1000次的分位数（交付 research/helper/2894_冷门池随机同规模/，须含P2固定表、可复跑命令、output.txt）
+2895. 全部帮手报告固定表头合规自查清单（交付 research/helper/2895_全部帮手报告固定/，须含P2固定表、可复跑命令、output.txt）
