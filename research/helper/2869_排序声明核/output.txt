@@ -1,0 +1,22 @@
+SYNTHETIC synthetic_only=1 formal_pass=0
+
+[1] fixtures (file-order judgement)
+A_date_major_clean: rows=6 global_viol=0 per_symbol_viol=0 dup_keys=0 global_pass=1 per_symbol_pass=1
+B_symbol_major: rows=6 global_viol=1 per_symbol_viol=0 dup_keys=0 global_pass=0 per_symbol_pass=1
+C_disjoint_blocks_rev: rows=6 global_viol=1 per_symbol_viol=0 dup_keys=0 global_pass=0 per_symbol_pass=1
+C2_disjoint_sym_rev: rows=4 global_viol=1 per_symbol_viol=0 dup_keys=0 global_pass=0 per_symbol_pass=1
+D_overlap_block_rev: rows=6 global_viol=1 per_symbol_viol=2 dup_keys=0 global_pass=0 per_symbol_pass=0
+E_within_symbol_disorder: rows=6 global_viol=2 per_symbol_viol=1 dup_keys=0 global_pass=0 per_symbol_pass=0
+F_duplicate_key: rows=5 global_viol=0 per_symbol_viol=0 dup_keys=1 global_pass=1 per_symbol_pass=1
+
+[2] permutation leak surface (SYNTHETIC grid, exhaustive)
+grid 2sym x 3date: total_perms=720 per_symbol_pass=20 global_pass=8 leak_per_pass_global_fail=12 leak_share_of_per_pass=0.6000 global_pass_per_fail=0
+grid 3sym x 3date: total_perms=362880 per_symbol_pass=1680 global_pass=216 leak_per_pass_global_fail=1464 leak_share_of_per_pass=0.8714 global_pass_per_fail=0
+
+[3] downstream ordered-assumption harm (SYNTHETIC)
+A_date_major_clean: distinct_dates=3 consecutive_groups=3 scan_target=1 truth_rows=2 scan_got=2 missed=0
+B_symbol_major: distinct_dates=3 consecutive_groups=6 scan_target=1 truth_rows=2 scan_got=1 missed=1
+C_disjoint_blocks_rev: distinct_dates=3 consecutive_groups=3 scan_target=1 truth_rows=2 scan_got=0 missed=2
+
+conclusion: per_symbol_pass_does_not_imply_global_date_major=1 global_implies_per_symbol=1 formal_pass=0
+ALL_ASSERTS_PASS exit=0
