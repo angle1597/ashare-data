@@ -1,0 +1,21 @@
+BASE2817 start=2026-12-15(数据畅通假设,未计BLOCKED) td_per_year_hist=242.4
+BASE COLD K=30 med_td=444 p10_td=349 p90_td=553 med_years=1.83 med_date~2028-10-13 settled_per_yr=16.60 rate_per_td=0.06848 lag_td=10
+BASE W4 K=30 med_td=697 p10_td=546 p90_td=874 med_years=2.88 med_date~2029-10-30 settled_per_yr=10.33 rate_per_td=0.04263 lag_td=1
+BASE BOTH30 med_td=698 p10_td=553 p90_td=874 med_years=2.88 med_date~2029-10-30(约,同W4)
+CHECK P(done_by_2y,B=0) analytic W4=0.0308 COLD=0.6940 BOTH=0.0214 | 2817sim W4=0.0304 COLD=0.6930 BOTH=0.0207
+CHECK P(done_by_3y,B=0) analytic W4=0.5924 COLD=0.9986 BOTH=0.5916 | 2817sim W4=0.5905 COLD=0.9987 BOTH=0.5897
+CHECK P(done_by_4y,B=0) analytic W4=0.9718 COLD=1.0000 BOTH=0.9718 | 2817sim W4=0.9716 COLD=1.0000 BOTH=0.9716
+CALIBRE 顺延自然日=B*365.25/252(252交易日/年,任务指定); 对照242.4口径180td=271.2自然日; 概率期限td=年*242.4(2817历史口径); 一次性总量非持续占比
+SCEN B=0td cal_delay=0d delay_years252=0.0000 | COLD td=444 date~2028-10-13 share=0.0000 eff_per_yr=16.60 missed_settled_eq=0.00 | W4 td=697 date~2029-10-30 share=0.0000 eff_per_yr=10.33 missed_settled_eq=0.00 | BOTH td=698 date~2029-10-30 | P_by2y W4=0.0308 COLD=0.6940 BOTH=0.0214 | P_by3y W4=0.5924 COLD=0.9986 BOTH=0.5916
+SCEN B=30td cal_delay=43d delay_years252=0.1190 | COLD td=474 date~2028-11-25 share=0.0633 eff_per_yr=15.55 missed_settled_eq=2.05 | W4 td=727 date~2029-12-12 share=0.0413 eff_per_yr=9.90 missed_settled_eq=1.28 | BOTH td=728 date~2029-12-12 | P_by2y W4=0.0148 COLD=0.5574 BOTH=0.0082 | P_by3y W4=0.5009 COLD=0.9968 BOTH=0.4992
+SCEN B=90td cal_delay=130d delay_years252=0.3571 | COLD td=534 date~2029-02-20 share=0.1685 eff_per_yr=13.80 missed_settled_eq=6.16 | W4 td=787 date~2030-03-09 share=0.1144 eff_per_yr=9.15 missed_settled_eq=3.84 | BOTH td=788 date~2030-03-09 | P_by2y W4=0.0023 COLD=0.2631 BOTH=0.0006 | P_by3y W4=0.3149 COLD=0.9842 BOTH=0.3099
+SCEN B=180td cal_delay=261d delay_years252=0.7143 | COLD td=624 date~2029-07-01 share=0.2885 eff_per_yr=11.81 missed_settled_eq=12.33 | W4 td=877 date~2030-07-18 share=0.2052 eff_per_yr=8.21 missed_settled_eq=7.67 | BOTH td=878 date~2030-07-18 | P_by2y W4=0.0000 COLD=0.0243 BOTH=0.0000 | P_by3y W4=0.1021 COLD=0.8881 BOTH=0.0907
+BAND BOTH30 B=0td p10_td=553 med_td=698 p90_td=874 med_date~2029-10-30
+BAND BOTH30 B=30td p10_td=583 med_td=728 p90_td=904 med_date~2029-12-12
+BAND BOTH30 B=90td p10_td=643 med_td=788 p90_td=964 med_date~2030-03-09
+BAND BOTH30 B=180td p10_td=733 med_td=878 p90_td=1054 med_date~2030-07-18
+RECUR f=0.10 stretch=1.1111 COLD_med_td=493 W4_med_td=774 eff_rate_mult=0.90 (持续占比口径,勿与一次性B混用)
+RECUR f=0.25 stretch=1.3333 COLD_med_td=592 W4_med_td=929 eff_rate_mult=0.75 (持续占比口径,勿与一次性B混用)
+NOTE BLOCKED实际将发生多少/何时/信号是否真错过=未核实; 情景为假设诊断; 不改任何阈值/判据; 纸面only不动真钱
+formal_pass=0 paper=0/30
+DONE
