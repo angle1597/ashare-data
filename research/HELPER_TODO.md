@@ -3927,8 +3927,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 2980. DAILY_2026-12-15十六更与当日交接：汇总2976-2979打勾/正式过线0/当日第一优先，更新DAILY_2026-12-15并留2980_topic三件。交付 research/helper/2980_topic/（report.md、run.py、output.txt） ✅ 2026-12-15 01:41 DAILY_2026-12-15十六更今日打勾80正式过线0纸面0/30，当日isST补数+验收实跑第一，formal_pass=0（2980_topic）。
 
 ### FO节（自续写 2026-12-15 01:41，2976-2980全交正式过线0；TO补证三格规格+台账一致性复核，不扫阈值不换分半不包装）
-2981. TO补证三格S1G3证据规格：2966排序第三格所需证据类型/留痕字段/判定线规格，只规格不抓取。交付 research/helper/2981_S1G3证据规格/（report.md含P2固定表、run.py、output.txt）
-2982. 纸面P0规格台账一致性复核：2977台账字段与2972规格/2967状态一致性复核，只核对不补跑不改历史行。交付 research/helper/2982_纸面P0台账一致性/（report.md含P2固定表、run.py、output.txt）
-2983. 门关台账全字段一致性复核：2978入账后判据台账字段与2973/2968结论一致性复核，只核对不回测。交付 research/helper/2983_门关台账一致性/（report.md含P2固定表、run.py、output.txt）
-2984. MID台账全字段一致性复核二：2979入账后MID台账字段与2974/2969结论一致性复核，只核对不救活。交付 research/helper/2984_MID台账一致性二/（report.md含P2固定表、run.py、output.txt）
-2985. DAILY_2026-12-15十七更与当日交接：汇总2981-2984打勾/正式过线0/当日第一优先，更新DAILY_2026-12-15并留2985_topic三件。交付 research/helper/2985_topic/（report.md、run.py、output.txt）
+2981. TO补证三格S1G3证据规格：2966排序第三格所需证据类型/留痕字段/判定线规格，只规格不抓取。交付 research/helper/2981_S1G3证据规格/（report.md含P2固定表、run.py、output.txt） ✅ 2026-12-15 01:47 TO补证三格S1G3证据规格定稿，已补证0/42、MID纸面维持BLOCKED，formal_pass=0（2981_S1G3证据规格）。
+2982. 纸面P0规格台账一致性复核：2977台账字段与2972规格/2967状态一致性复核，只核对不补跑不改历史行。交付 research/helper/2982_纸面P0台账一致性/（report.md含P2固定表、run.py、output.txt） ✅ 2026-12-15 01:47 纸面P0规格台账一致性复核B1/V1/V2一致冲突0、仍全未核实不补跑，formal_pass=0（2982_纸面P0台账一致性）。
+2983. 门关台账全字段一致性复核：2978入账后判据台账字段与2973/2968结论一致性复核，只核对不回测。交付 research/helper/2983_门关台账一致性/（report.md含P2固定表、run.py、output.txt） ✅ 2026-12-15 01:47 门关台账一致性复核6组/FAIL4/4/真实判定未发生一致冲突0，formal_pass=0（2983_门关台账一致性）。
+2984. MID台账全字段一致性复核二：2979入账后MID台账字段与2974/2969结论一致性复核，只核对不救活。交付 research/helper/2984_MID台账一致性二/（report.md含P2固定表、run.py、output.txt） ✅ 2026-12-15 01:47 MID台账一致性复核二两批计数一致冲突0、复活BLOCKED，formal_pass=0（2984_MID台账一致性二）。
+2985. DAILY_2026-12-15十七更与当日交接：汇总2981-2984打勾/正式过线0/当日第一优先，更新DAILY_2026-12-15并留2985_topic三件。交付 research/helper/2985_topic/（report.md、run.py、output.txt） ✅ 2026-12-15 01:47 DAILY_2026-12-15十七更今日打勾85正式过线0纸面0/30，当日isST补数+验收实跑第一，formal_pass=0（2985_topic）。
+
+### FP节（自续写 2026-12-15 01:47，2981-2985全交正式过线0；TO补证四格规格+一致性复核入台账，不扫阈值不换分半不包装）
+2986. TO补证四格S1G4证据规格：2966排序第四格所需证据类型/留痕字段/判定线规格，只规格不抓取。交付 research/helper/2986_S1G4证据规格/（report.md含P2固定表、run.py、output.txt）
+2987. 纸面P0一致性复核入台账：2982复核结论入纸面P0台账字段（冲突/未核实项），只台账不补跑不改历史行。交付 research/helper/2987_纸面P0一致性台账/（report.md含P2固定表、run.py、output.txt）
+2988. 门关一致性复核入台账：2983复核结论入判据台账字段（冲突/真实判定状态），只台账不回测。交付 research/helper/2988_门关一致性台账/（report.md含P2固定表、run.py、output.txt）
+2989. MID一致性复核二入台账：2984复核结论入MID观察台账字段（冲突/复活状态），只台账不救活。交付 research/helper/2989_MID一致性台账二/（report.md含P2固定表、run.py、output.txt）
+2990. DAILY_2026-12-15十八更与当日交接：汇总2986-2989打勾/正式过线0/当日第一优先，更新DAILY_2026-12-15并留2990_topic三件。交付 research/helper/2990_topic/（report.md、run.py、output.txt）
