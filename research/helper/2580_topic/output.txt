@@ -1,0 +1,83 @@
+INPUT /home/hatch/workspace/18w-work/data/cache_full5_v2.npz sha256=d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605 bytes=83061558
+INPUT /home/hatch/workspace/18w-work/bs_aligned_v2.npz sha256=9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf bytes=28960007
+INPUT /home/hatch/workspace/18w-work/data/daily_bs.parquet sha256=4d6797284bb9cd15b0b4044c6f996a88a2e5af87bc4ee23774bc174cb2cc2fbc bytes=194997967
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 main=3446 main_odd=1761 main_even=1685 nav=2021-01-04..2026-11-30 ndays=1431
+NOTE 2580只诊断: 两新构造(a)同入场日涨停池随机 (b)同入场日elig池随机 事前写定见docstring, 并列重跑2574随机主板; 不判五线不报过线候选, 正式过线=0; 执行/真实滑点/滚动样本外未核实
+EQW odd terminal=1.3569
+EQW even terminal=1.3691
+DIV_FUNNEL window_main_stockdays=4528548 events_y_gt_0.0005=14725 cash_only=14153 payer_stocks=2798 of main=3446
+DIV_VALIDATE cash_exdiv_close_ret mean=-0.0170 mean_y=0.0167 ret_plus_y_mean=-0.0003
+FUNNEL odd univ_main=1761 w4_signals=124 w4_signal_days=106 band=[0.96,0.97] rp60<=0.5 price>=3
+POOL odd w4 days=106/106 pool_sz med=1 min=1 max=3 mean=1.2
+POOL odd limitup_pool days=106/106 pool_sz med=24 min=5 max=73 mean=27.1
+POOL odd elig_pool days=99/106 pool_sz med=1449 min=1288 max=1506 mean=1445.9
+POOL odd randmain_2574 days=106/106 pool_sz med=1458 min=1316 max=1511 mean=1447.4
+POOL_OVERLAP odd w4_cands_inside_limitup_pool=124/124
+POOL_OVERLAP odd w4_cands_inside_elig_pool=113/124
+ARM odd w4 cost=0.0025 med=2.6602 p10=2.2343 p90=3.0981 mean=2.6707 trades_med=97 lot_f_med=0.9520 div_trades_med=0 seeds=30 tax20
+ARM odd w4 cost=0.005 med=2.1283 p10=1.7870 p90=2.4812 mean=2.1375 trades_med=97 lot_f_med=0.9520 div_trades_med=0 seeds=30 tax20
+ARM odd w4 cost=0.01 med=1.3602 p10=1.1414 p90=1.5890 mean=1.3671 trades_med=97 lot_f_med=0.9520 div_trades_med=0 seeds=30 tax20
+ARM05 odd w4 mdd_medcurve=-0.2679 seg21-23=1.8440 seg24-26=1.1542 yrs=2021:1.2434,2022:1.1847,2023:1.2518,2024:1.0248,2025:1.0408,2026:1.0821 wk_t_vs0=1.537 wk_t_diff_vs_eqw=0.677 eqw_term=1.3569
+ARM odd limitup_pool cost=0.0025 med=0.3821 p10=0.1686 p90=0.8030 mean=0.4264 trades_med=95 lot_f_med=0.9536 div_trades_med=0 seeds=30 tax20
+ARM odd limitup_pool cost=0.005 med=0.3040 p10=0.1348 p90=0.6428 mean=0.3411 trades_med=95 lot_f_med=0.9536 div_trades_med=0 seeds=30 tax20
+ARM odd limitup_pool cost=0.01 med=0.1921 p10=0.0860 p90=0.4113 mean=0.2179 trades_med=95 lot_f_med=0.9536 div_trades_med=0 seeds=30 tax20
+ARM05 odd limitup_pool mdd_medcurve=-0.7277 seg21-23=0.6905 seg24-26=0.4402 yrs=2021:1.0621,2022:0.7104,2023:0.9152,2024:0.5391,2025:1.0912,2026:0.7483 wk_t_vs0=-2.729 wk_t_diff_vs_eqw=-2.843 eqw_term=1.3569
+ARM odd elig_pool cost=0.0025 med=0.7985 p10=0.6609 p90=1.4455 mean=0.9227 trades_med=90 lot_f_med=0.9576 div_trades_med=0 seeds=30 tax20
+ARM odd elig_pool cost=0.005 med=0.6512 p10=0.5374 p90=1.1708 mean=0.7482 trades_med=90 lot_f_med=0.9576 div_trades_med=0 seeds=30 tax20
+ARM odd elig_pool cost=0.01 med=0.4326 p10=0.3549 p90=0.7670 mean=0.4912 trades_med=90 lot_f_med=0.9576 div_trades_med=0 seeds=30 tax20
+ARM05 odd elig_pool mdd_medcurve=-0.3927 seg21-23=0.8153 seg24-26=0.7987 yrs=2021:1.0247,2022:0.8331,2023:0.9550,2024:0.8758,2025:0.9980,2026:0.9137 wk_t_vs0=-1.761 wk_t_diff_vs_eqw=-1.825 eqw_term=1.3569
+ARM odd randmain_2574 cost=0.0025 med=0.8937 p10=0.5725 p90=1.1876 mean=0.8927 trades_med=96 lot_f_med=0.9555 div_trades_med=0 seeds=30 tax20
+ARM odd randmain_2574 cost=0.005 med=0.7122 p10=0.4579 p90=0.9515 mean=0.7140 trades_med=96 lot_f_med=0.9555 div_trades_med=0 seeds=30 tax20
+ARM odd randmain_2574 cost=0.01 med=0.4516 p10=0.2924 p90=0.6099 mean=0.4561 trades_med=96 lot_f_med=0.9555 div_trades_med=0 seeds=30 tax20
+ARM05 odd randmain_2574 mdd_medcurve=-0.3850 seg21-23=0.8545 seg24-26=0.8335 yrs=2021:1.0891,2022:0.7731,2023:1.0148,2024:0.8011,2025:1.1220,2026:0.9272 wk_t_vs0=-1.138 wk_t_diff_vs_eqw=-1.558 eqw_term=1.3569
+REPRO2574 odd w4_med05=2.1283 expect=2.1283 randmain_med05=0.7122 expect=0.7122 inc=+1.4161 expect=+1.4161 OK
+INC odd w4_vs_limitup_pool cost=0.0025 inc_med_diff=+2.2781 (w4_med=2.6602 ctrl_med=0.3821 ctrl_p10=0.1686 ctrl_p90=0.8030) pair_frac30x30=1.0000 paired_seed_inc_med=+2.2649 mean=+2.2443 frac_pos=1.0000
+INC odd w4_vs_limitup_pool cost=0.005 inc_med_diff=+1.8243 (w4_med=2.1283 ctrl_med=0.3040 ctrl_p10=0.1348 ctrl_p90=0.6428) pair_frac30x30=1.0000 paired_seed_inc_med=+1.8139 mean=+1.7964 frac_pos=1.0000
+INC odd w4_vs_limitup_pool cost=0.01 inc_med_diff=+1.1681 (w4_med=1.3602 ctrl_med=0.1921 ctrl_p10=0.0860 ctrl_p90=0.4113) pair_frac30x30=1.0000 paired_seed_inc_med=+1.1617 mean=+1.1492 frac_pos=1.0000
+INC_WK odd w4_vs_limitup_pool wk_t_medcurve_diff@0.5=2.942 nweeks=303
+INC odd w4_vs_elig_pool cost=0.0025 inc_med_diff=+1.8617 (w4_med=2.6602 ctrl_med=0.7985 ctrl_p10=0.6609 ctrl_p90=1.4455) pair_frac30x30=1.0000 paired_seed_inc_med=+1.7720 mean=+1.7480 frac_pos=1.0000
+INC odd w4_vs_elig_pool cost=0.005 inc_med_diff=+1.4771 (w4_med=2.1283 ctrl_med=0.6512 ctrl_p10=0.5374 ctrl_p90=1.1708) pair_frac30x30=1.0000 paired_seed_inc_med=+1.4026 mean=+1.3893 frac_pos=1.0000
+INC odd w4_vs_elig_pool cost=0.01 inc_med_diff=+0.9276 (w4_med=1.3602 ctrl_med=0.4326 ctrl_p10=0.3549 ctrl_p90=0.7670) pair_frac30x30=1.0000 paired_seed_inc_med=+0.8765 mean=+0.8759 frac_pos=1.0000
+INC_WK odd w4_vs_elig_pool wk_t_medcurve_diff@0.5=2.272 nweeks=303
+INC odd w4_vs_randmain_2574 cost=0.0025 inc_med_diff=+1.7665 (w4_med=2.6602 ctrl_med=0.8937 ctrl_p10=0.5725 ctrl_p90=1.1876) pair_frac30x30=1.0000 paired_seed_inc_med=+1.7987 mean=+1.7780 frac_pos=1.0000
+INC odd w4_vs_randmain_2574 cost=0.005 inc_med_diff=+1.4161 (w4_med=2.1283 ctrl_med=0.7122 ctrl_p10=0.4579 ctrl_p90=0.9515) pair_frac30x30=1.0000 paired_seed_inc_med=+1.4388 mean=+1.4235 frac_pos=1.0000
+INC odd w4_vs_randmain_2574 cost=0.01 inc_med_diff=+0.9087 (w4_med=1.3602 ctrl_med=0.4516 ctrl_p10=0.2924 ctrl_p90=0.6099) pair_frac30x30=1.0000 paired_seed_inc_med=+0.9193 mean=+0.9111 frac_pos=1.0000
+INC_WK odd w4_vs_randmain_2574 wk_t_medcurve_diff@0.5=2.026 nweeks=303
+FUNNEL even univ_main=1685 w4_signals=123 w4_signal_days=103 band=[0.96,0.97] rp60<=0.5 price>=3
+POOL even w4 days=103/103 pool_sz med=1 min=1 max=4 mean=1.2
+POOL even limitup_pool days=103/103 pool_sz med=23 min=8 max=96 mean=27.0
+POOL even elig_pool days=98/103 pool_sz med=1394 min=1304 max=1442 mean=1387.4
+POOL even randmain_2574 days=103/103 pool_sz med=1397 min=1245 max=1456 mean=1388.6
+POOL_OVERLAP even w4_cands_inside_limitup_pool=123/123
+POOL_OVERLAP even w4_cands_inside_elig_pool=114/123
+ARM even w4 cost=0.0025 med=2.0694 p10=1.8190 p90=2.3049 mean=2.0814 trades_med=85 lot_f_med=0.9552 div_trades_med=1 seeds=30 tax20
+ARM even w4 cost=0.005 med=1.7028 p10=1.4967 p90=1.8966 mean=1.7134 trades_med=85 lot_f_med=0.9552 div_trades_med=1 seeds=30 tax20
+ARM even w4 cost=0.01 med=1.1514 p10=1.0119 p90=1.2846 mean=1.1595 trades_med=85 lot_f_med=0.9552 div_trades_med=1 seeds=30 tax20
+ARM05 even w4 mdd_medcurve=-0.3753 seg21-23=1.8086 seg24-26=0.9415 yrs=2021:1.2479,2022:1.3170,2023:1.1004,2024:0.9986,2025:1.2931,2026:0.7291 wk_t_vs0=1.272 wk_t_diff_vs_eqw=0.321 eqw_term=1.3691
+ARM even limitup_pool cost=0.0025 med=0.4673 p10=0.1214 p90=0.8839 mean=0.5504 trades_med=86 lot_f_med=0.9537 div_trades_med=0 seeds=30 tax20
+ARM even limitup_pool cost=0.005 med=0.3812 p10=0.0990 p90=0.7259 mean=0.4502 trades_med=86 lot_f_med=0.9537 div_trades_med=0 seeds=30 tax20
+ARM even limitup_pool cost=0.01 med=0.2533 p10=0.0658 p90=0.4889 mean=0.3008 trades_med=86 lot_f_med=0.9537 div_trades_med=0 seeds=30 tax20
+ARM05 even limitup_pool mdd_medcurve=-0.6563 seg21-23=0.6457 seg24-26=0.5904 yrs=2021:0.8801,2022:0.8072,2023:0.9087,2024:0.7360,2025:1.1330,2026:0.7081 wk_t_vs0=-2.132 wk_t_diff_vs_eqw=-2.361 eqw_term=1.3691
+ARM even elig_pool cost=0.0025 med=1.1119 p10=0.6857 p90=1.6574 mean=1.1138 trades_med=84 lot_f_med=0.9570 div_trades_med=0 seeds=30 tax20
+ARM even elig_pool cost=0.005 med=0.9137 p10=0.5631 p90=1.3635 mean=0.9151 trades_med=84 lot_f_med=0.9570 div_trades_med=0 seeds=30 tax20
+ARM even elig_pool cost=0.01 med=0.6147 p10=0.3792 p90=0.9216 mean=0.6168 trades_med=84 lot_f_med=0.9570 div_trades_med=0 seeds=30 tax20
+ARM05 even elig_pool mdd_medcurve=-0.2271 seg21-23=0.9517 seg24-26=0.9601 yrs=2021:0.9806,2022:0.9469,2023:1.0250,2024:1.0057,2025:0.9781,2026:0.9760 wk_t_vs0=-0.339 wk_t_diff_vs_eqw=-1.076 eqw_term=1.3691
+ARM even randmain_2574 cost=0.0025 med=1.2196 p10=0.8603 p90=1.7841 mean=1.2486 trades_med=88 lot_f_med=0.9550 div_trades_med=0 seeds=30 tax20
+ARM even randmain_2574 cost=0.005 med=0.9920 p10=0.6999 p90=1.4569 mean=1.0176 trades_med=88 lot_f_med=0.9550 div_trades_med=0 seeds=30 tax20
+ARM even randmain_2574 cost=0.01 med=0.6536 p10=0.4625 p90=0.9701 mean=0.6749 trades_med=88 lot_f_med=0.9550 div_trades_med=0 seeds=30 tax20
+ARM05 even randmain_2574 mdd_medcurve=-0.1719 seg21-23=0.9807 seg24-26=1.0115 yrs=2021:0.9760,2022:0.9844,2023:1.0208,2024:1.0360,2025:0.9493,2026:1.0285 wk_t_vs0=0.056 wk_t_diff_vs_eqw=-0.888 eqw_term=1.3691
+REPRO2574 even w4_med05=1.7028 expect=1.7028 randmain_med05=0.9920 expect=0.992 inc=+0.7108 expect=+0.7108 OK
+INC even w4_vs_limitup_pool cost=0.0025 inc_med_diff=+1.6021 (w4_med=2.0694 ctrl_med=0.4673 ctrl_p10=0.1214 ctrl_p90=0.8839) pair_frac30x30=0.9778 paired_seed_inc_med=+1.5676 mean=+1.5310 frac_pos=0.9667
+INC even w4_vs_limitup_pool cost=0.005 inc_med_diff=+1.3216 (w4_med=1.7028 ctrl_med=0.3812 ctrl_p10=0.0990 ctrl_p90=0.7259) pair_frac30x30=0.9778 paired_seed_inc_med=+1.2901 mean=+1.2632 frac_pos=0.9667
+INC even w4_vs_limitup_pool cost=0.01 inc_med_diff=+0.8980 (w4_med=1.1514 ctrl_med=0.2533 ctrl_p10=0.0658 ctrl_p90=0.4889) pair_frac30x30=0.9800 paired_seed_inc_med=+0.8726 mean=+0.8587 frac_pos=0.9667
+INC_WK even w4_vs_limitup_pool wk_t_medcurve_diff@0.5=2.768 nweeks=303
+INC even w4_vs_elig_pool cost=0.0025 inc_med_diff=+0.9575 (w4_med=2.0694 ctrl_med=1.1119 ctrl_p10=0.6857 ctrl_p90=1.6574) pair_frac30x30=0.9944 paired_seed_inc_med=+0.9584 mean=+0.9676 frac_pos=1.0000
+INC even w4_vs_elig_pool cost=0.005 inc_med_diff=+0.7891 (w4_med=1.7028 ctrl_med=0.9137 ctrl_p10=0.5631 ctrl_p90=1.3635) pair_frac30x30=0.9944 paired_seed_inc_med=+0.7922 mean=+0.7983 frac_pos=1.0000
+INC even w4_vs_elig_pool cost=0.01 inc_med_diff=+0.5366 (w4_med=1.1514 ctrl_med=0.6147 ctrl_p10=0.3792 ctrl_p90=0.9216) pair_frac30x30=0.9944 paired_seed_inc_med=+0.5404 mean=+0.5426 frac_pos=1.0000
+INC_WK even w4_vs_elig_pool wk_t_medcurve_diff@0.5=1.452 nweeks=303
+INC even w4_vs_randmain_2574 cost=0.0025 inc_med_diff=+0.8497 (w4_med=2.0694 ctrl_med=1.2196 ctrl_p10=0.8603 ctrl_p90=1.7841) pair_frac30x30=0.9700 paired_seed_inc_med=+0.8470 mean=+0.8329 frac_pos=1.0000
+INC even w4_vs_randmain_2574 cost=0.005 inc_med_diff=+0.7108 (w4_med=1.7028 ctrl_med=0.9920 ctrl_p10=0.6999 ctrl_p90=1.4569) pair_frac30x30=0.9722 paired_seed_inc_med=+0.7036 mean=+0.6958 frac_pos=1.0000
+INC even w4_vs_randmain_2574 cost=0.01 inc_med_diff=+0.4977 (w4_med=1.1514 ctrl_med=0.6536 ctrl_p10=0.4625 ctrl_p90=0.9701) pair_frac30x30=0.9756 paired_seed_inc_med=+0.4848 mean=+0.4846 frac_pos=1.0000
+INC_WK even w4_vs_randmain_2574 wk_t_medcurve_diff@0.5=1.252 nweeks=303
+NOTE 2580 diagnostic only: both pre-stated constructions reported side by side with 2574 random-mainboard, no construction shopping, no five-line verdict, no pass candidate, formal_pass=0; execution/real slippage/rolling OOS 未核实
+DONE
