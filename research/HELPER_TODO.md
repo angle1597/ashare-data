@@ -3327,8 +3327,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 2528. 增量索引2519-2523：续2523格式列编号/主题/一句结论/是否过线，数字取各results.json与TODO结论。交付 research/helper/2528_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 12:59 增量索引2519-2523共5行、33项核对全过，正式过线0（2528_task）。
 
 ### CV节（自续写 2026-12-14 12:59，2524-2528全交；正式过线0，只派证伪实证，不扫阈值、不换分半、不改判停；2525 run.py 403停推待后续轮次补推）
-2529. 合并季胜率来源拆解奇偶：2525合并胜季按两袖贡献符号拆分，判胜季靠单袖还是双袖，只诊断。交付 research/helper/2529_task/（report.md+run.py+output.txt，按P2固定表）
-2530. 两袖同跌周归因奇偶：2522四格中同跌周占比/幅度与独立基准对照，只诊断。交付 research/helper/2530_task/（report.md+run.py+output.txt，按P2固定表）
-2531. W4袖年度收益分布奇偶：W4单袖年收益/最差年/年胜率与等权对照，只描述。交付 research/helper/2531_task/（report.md+run.py+output.txt，按P2固定表）
-2532. 确定性合并年度收益分布奇偶：合并袖年收益/最差年/年胜率与单袖及等权对照，只描述。交付 research/helper/2532_task/（report.md+run.py+output.txt，按P2固定表）
-2533. 增量索引2524-2528：续2528格式列编号/主题/一句结论/是否过线，数字取各results.json与TODO结论。交付 research/helper/2533_task/（report.md+run.py+output.txt，按P2固定表）
+2529. 合并季胜率来源拆解奇偶：2525合并胜季按两袖贡献符号拆分，判胜季靠单袖还是双袖，只诊断。交付 research/helper/2529_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 13:01 合并胜季双袖同正奇35%/偶44%、单袖正居多但双正季收益占比远高于季数占比，只诊断正式过线0（2529_task）。
+2530. 两袖同跌周归因奇偶：2522四格中同跌周占比/幅度与独立基准对照，只诊断。交付 research/helper/2530_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 13:01 同跌周奇0.0528/偶0.0429为独立基准0.90/0.85倍非聚集、合并均值约-0.023左尾集中，只诊断正式过线0（2530_task）。
+2531. W4袖年度收益分布奇偶：W4单袖年收益/最差年/年胜率与等权对照，只描述。交付 research/helper/2531_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 13:01 W4年胜率奇1.0000/偶0.6667、最差年偶2026残年-0.2812深于等权，6年聚合抹平季尾部只描述正式过线0（2531_task，run.py推送403停推本地留存待补）。
+2532. 确定性合并年度收益分布奇偶：合并袖年收益/最差年/年胜率与单袖及等权对照，只描述。交付 research/helper/2532_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 13:01 合并年胜率奇1.0000/偶0.8333、最差年2026残年奇+0.0472/偶-0.0532浅于等权，年数仅6只描述正式过线0（2532_task）。
+2533. 增量索引2524-2528：续2528格式列编号/主题/一句结论/是否过线，数字取各results.json与TODO结论。交付 research/helper/2533_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-14 13:01 增量索引2524-2528共5行、29项核对全过，正式过线0（2533_task）。
+
+### CW节（自续写 2026-12-14 13:01，2529-2533全交；正式过线0，只派证伪实证，不扫阈值、不换分半、不改判停；2525/2531 run.py 403停推待后续轮次补推）
+2534. 门开低amt年度收益分布奇偶：2531口径open_low年收益/最差年/年胜率与等权对照，只描述。交付 research/helper/2534_task/（report.md+run.py+output.txt，按P2固定表）
+2535. 确定性冷门袖年度收益分布奇偶：det单袖年收益/最差年/年胜率与open_low及等权对照，只描述。交付 research/helper/2535_task/（report.md+run.py+output.txt，按P2固定表）
+2536. 两袖零周归因奇偶：任一零周/双零周占比与合并周收益对照，判现金稀释程度，只诊断。交付 research/helper/2536_task/（report.md+run.py+output.txt，按P2固定表）
+2537. 合并年胜率来源拆解奇偶：2532合并胜年按两袖贡献符号拆分，只诊断。交付 research/helper/2537_task/（report.md+run.py+output.txt，按P2固定表）
+2538. 增量索引2529-2533：续2533格式列编号/主题/一句结论/是否过线，数字取各results.json与TODO结论。交付 research/helper/2538_task/（report.md+run.py+output.txt，按P2固定表）
