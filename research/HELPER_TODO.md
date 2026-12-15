@@ -4407,8 +4407,14 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 4269. 小市值Q1组合2026子段相对等权对照判定：4264子段与4223等权同窗终值/回撤/周t对照，只判定不调参不改规格。 交付 research/helper/4269_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 14:40 Q1 2026同窗净0.8863少跌于等权PIT净0.8340（净比1.0627、回撤-0.2737 vs -0.3028），但两边绝对为负、配对周超额t=+0.7401不显著，相对韧性非溢价延续，formal_pass=0（4269_topic）。
 4270. DAILY_2026-12-15汇总更新：4266-4269打勾/过线候选状态/当日第一优先。 交付 research/helper/4270_topic/（report.md、run.py、output.txt）。 ✅ 2026-12-15 14:40 DAILY汇总4266-4269全formal_pass=0无新单票过线、62/548纸面0/30，第一优先16:30后重跑4266，formal_pass=0（4270_topic）。
 
-4271. 62纸面信号16:30增量落地后五门正式复核（续4266）：增量落地后重跑五门，满足才入账否则HOLD如实记账不造数。 交付 research/helper/4271_topic/（report.md固定表头＋run.py＋output.txt）。
-4272. premLT20台账12-16首日扫描入账（续4267）：按4168/4183规格扫描，面板未更新则HOLD标0行不造数。 交付 research/helper/4272_topic/（report.md固定表头＋run.py＋output.txt）。
-4273. 评分板<60台账12-16首采执行（续4268）：09:00-09:25只读采集全榜，过期版整日拒绝、无可核实数据fail-closed标0行。 交付 research/helper/4273_topic/（report.md固定表头＋run.py＋output.txt）。
-4274. 小市值Q1组合成本敏感性检验：4241口径单边成本0.5%/1.0%/1.5%下净终值/回撤/周t与盈亏平衡，只判定不调参不改规格，组合因子非单票不报过线。 交付 research/helper/4274_topic/（report.md固定表头＋run.py＋output.txt）。
-4275. DAILY_2026-12-15汇总更新：4271-4274打勾/过线候选状态/当日第一优先。 交付 research/helper/4275_topic/（report.md、run.py、output.txt）。
+4271. 62纸面信号16:30增量落地后五门正式复核（续4266）：增量落地后重跑五门，满足才入账否则HOLD如实记账不造数。 交付 research/helper/4271_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 14:52 PRE_1630未收盘未到16:30增量五门0/5继续HOLD（面板至12-14、isST缺4日12766行、影子3只未核实），纸面0/30，16:30后重跑，formal_pass=0（4271_topic）。
+4272. premLT20台账12-16首日扫描入账（续4267）：按4168/4183规格扫描，面板未更新则HOLD标0行不造数。 交付 research/helper/4272_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 14:52 premLT20首日未到HOLD（面板至12-08、日线至12-14均未达≥12-15门槛），入账0行台账0行不造数，formal_pass=0（4272_topic）。
+4273. 评分板<60台账12-16首采执行（续4268）：09:00-09:25只读采集全榜，过期版整日拒绝、无可核实数据fail-closed标0行。 交付 research/helper/4273_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 14:52 评分板12-16首采窗未到TARGET_WINDOW_NOT_YET_OPEN fail-closed 0行collect_days=0，不提前采不回填，formal_pass=0（4273_topic）。
+4274. 小市值Q1组合成本敏感性检验：4241口径单边成本0.5%/1.0%/1.5%下净终值/回撤/周t与盈亏平衡，只判定不调参不改规格，组合因子非单票不报过线。 交付 research/helper/4274_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 14:52 Q1单边成本0.5%/1.0%/1.5%净终值2.4461/2.2443/2.0589、周t+1.8096/+1.6744/+1.5389、平衡单边5.6636%（线性模型不含冲击），成本非瓶颈、组合非单票，formal_pass=0（4274_topic）。
+4275. DAILY_2026-12-15汇总更新：4271-4274打勾/过线候选状态/当日第一优先。 交付 research/helper/4275_topic/（report.md、run.py、output.txt）。 ✅ 2026-12-15 14:52 DAILY汇总4271-4274全formal_pass=0无新单票过线、62/548纸面0/30，第一优先16:30后重跑4271，formal_pass=0（4275_topic）。
+
+4276. 62纸面信号16:30增量落地后五门正式复核（续4271）：增量落地后重跑五门，满足才入账否则HOLD如实记账不造数。 交付 research/helper/4276_topic/（report.md固定表头＋run.py＋output.txt）。
+4277. premLT20台账12-16首日扫描入账（续4272）：按4168/4183规格扫描，面板未更新则HOLD标0行不造数。 交付 research/helper/4277_topic/（report.md固定表头＋run.py＋output.txt）。
+4278. 评分板<60台账12-16首采执行（续4273）：09:00-09:25只读采集全榜，过期版整日拒绝、无可核实数据fail-closed标0行。 交付 research/helper/4278_topic/（report.md固定表头＋run.py＋output.txt）。
+4279. 小市值Q1组合剔极小尾部预注册一格检验：4241口径Q1内剔除市值最小5%一格（固定不调参）净终值/回撤/周t与原Q1对照，组合因子非单票不报过线。 交付 research/helper/4279_topic/（report.md固定表头＋run.py＋output.txt）。
+4280. DAILY_2026-12-15汇总更新：4276-4279打勾/过线候选状态/当日第一优先。 交付 research/helper/4280_topic/（report.md、run.py、output.txt）。
