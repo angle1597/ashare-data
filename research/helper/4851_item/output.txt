@@ -1,0 +1,19 @@
+version=4851-62v2-20col fields=20 core10=10 appended=10
+header=date,code,direction,signal_price,p0927,p0932,fill_price,slippage_pct,sealed_deferred,downgrade_mark,candidate,point_in_time_isST,p0927_time,p0927_source,p0932_time,p0932_source,fill_time,fill_source,fill_is_proxy,ledger_header_version
+header_csv_sha256=a320bec129342091384a7f2abd9fb5978fb5d2dbe4e683ea474ff1167d6bf759
+candidate_allowed=62 contains_62=1
+case=A_legal_proxy_buy verdict=ACCEPT_SPEC_ONLY slippage_pct=0.1 downgrade_mark=0 reasons=-
+case=B_slip_gt_015_mark verdict=ACCEPT_SPEC_ONLY slippage_pct=0.2 downgrade_mark=1 reasons=-
+case=B2_exact_015_no_mark verdict=ACCEPT_SPEC_ONLY slippage_pct=0.15 downgrade_mark=0 reasons=-
+case=C_missing_isST verdict=REJECT_FAIL_CLOSED slippage_pct=NA downgrade_mark=0 reasons=missing_point_in_time_isST_fail_closed
+case=C2_isST_1_reject verdict=REJECT_FAIL_CLOSED slippage_pct=NA downgrade_mark=0 reasons=isST_1_universe_reject
+case=D_candidate_548_reject verdict=REJECT_FAIL_CLOSED slippage_pct=NA downgrade_mark=0 reasons=candidate_not_62
+case=E_missing_source verdict=REJECT_FAIL_CLOSED slippage_pct=NA downgrade_mark=0 reasons=missing_p0927_source
+case=E2_proxy_mismatch verdict=REJECT_FAIL_CLOSED slippage_pct=NA downgrade_mark=0 reasons=proxy_flag_source_mismatch
+case=F_sealed_NA verdict=DEFERRED_SEALED_NOT_BOOKED slippage_pct=NA downgrade_mark=0 reasons=-
+case=G_sealed_with_fill verdict=REJECT_CONFLICT slippage_pct=NA downgrade_mark=0 reasons=sealed_but_fill_present
+case=H_sell_adverse verdict=ACCEPT_SPEC_ONLY slippage_pct=0.2 downgrade_mark=1 reasons=-
+case=I_self_filled_mark verdict=REJECT_CONFLICT slippage_pct=NA downgrade_mark=0 reasons=downgrade_mark_not_derived_value
+cases=12 accept_spec_only=4 reject_fail_closed=5 reject_conflict=2 deferred_sealed=1
+booked_real=0 paper_62=0/30 spec_only=1 formal_pass=0
+ALL_ASSERTIONS=PASS
