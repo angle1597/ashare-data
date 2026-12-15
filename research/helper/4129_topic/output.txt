@@ -1,0 +1,26 @@
+DATA panel T=1500 N=3446 2020-09-28..2026-12-08 trials_new=2 (H20/H60 EX2024 descriptive; no threshold scan, no portfolio rerun)
+DATA merged_fields=/home/hatch/workspace/4117_task/merged_fields.csv
+FUNNEL merged2101=2101
+FUNNEL keep=2047
+FUNNEL both_fields=1969
+FUNNEL excl_hard_anomaly=1968 excluded=1
+FUNNEL dedup_same_code_day=1957
+FUNNEL entry_eligible=1705 nocode=0 noprevclose=0 no_entry_day=0 ineligible_at_entry=208 sealed_lu_at_entry=44 entry_days=731
+EVENTS announce 2021-03-30..2026-11-28 by_announce_year={'2021': 138, '2022': 223, '2023': 271, '2024': 530, '2025': 232, '2026': 311}
+H20 events_complete=1641 incomplete_beyond_panel=64 delayed_exit=6
+H20 split full=1641 ex2024=1111 only2024=530 share2024=0.3230
+SUBSET H20 FULL n=1641 weeks=274 net_mean=0.0328 net_med=0.0183 ctrl_mean=0.0288 excess_mean=0.0040 excess_med=-0.0081 excess_p10=-0.1088 excess_p90=0.1172 win_excess=0.4576 hit50_net=0.0079 weekly_t=-0.9230 weekly_mean=-0.0033 event_t=1.5100 excess025_mean=0.0065 excess100_mean=-0.0010 years={2021: (138, -0.0138), 2022: (223, -0.005), 2023: (271, -0.0149), 2024: (530, 0.0184), 2025: (232, 0.0065), 2026: (247, 0.0095)}
+SUBSET H20 EX2024 n=1111 weeks=224 net_mean=0.0089 net_med=0.0036 ctrl_mean=0.0118 excess_mean=-0.0029 excess_med=-0.0108 excess_p10=-0.1081 excess_p90=0.0993 win_excess=0.4365 hit50_net=0.0027 weekly_t=-1.1548 weekly_mean=-0.0046 event_t=-0.9963 excess025_mean=-0.0004 excess100_mean=-0.0079 years={2021: (138, -0.0138), 2022: (223, -0.005), 2023: (271, -0.0149), 2025: (232, 0.0065), 2026: (247, 0.0095)}
+SUBSET H20 ONLY2024 n=530 weeks=52 net_mean=0.0828 net_med=0.0626 ctrl_mean=0.0644 excess_mean=0.0184 excess_med=0.0002 excess_p10=-0.1091 excess_p90=0.1541 win_excess=0.5019 hit50_net=0.0189 weekly_t=0.5179 weekly_mean=0.0039 event_t=3.3431 excess025_mean=0.0209 excess100_mean=0.0134 years={2024: (530, 0.0184)}
+SUBSET H20 EX2024_seg2021-23 n=632 weeks=131 net_mean=-0.0008 net_med=-0.0092 ctrl_mean=0.0104 excess_mean=-0.0112 excess_med=-0.0169 excess_p10=-0.1191 excess_p90=0.0928 win_excess=0.4035 hit50_net=0.0016 weekly_t=-2.2291 weekly_mean=-0.0124 event_t=-2.9963 excess025_mean=-0.0087 excess100_mean=-0.0162 years={2021: (138, -0.0138), 2022: (223, -0.005), 2023: (271, -0.0149)}
+SUBSET H20 EX2024_seg2025-26 n=479 weeks=93 net_mean=0.0217 net_med=0.0185 ctrl_mean=0.0136 excess_mean=0.0081 excess_med=-0.0026 excess_p10=-0.0869 excess_p90=0.1077 win_excess=0.4802 hit50_net=0.0042 weekly_t=1.1609 weekly_mean=0.0063 event_t=1.7989 excess025_mean=0.0106 excess100_mean=0.0031 years={2025: (232, 0.0065), 2026: (247, 0.0095)}
+H20 excess_sum full=6.5735 ex2024=-3.1925 only2024=9.7659 check=-0.000000 share2024_of_sum=1.4857
+H60 events_complete=1583 incomplete_beyond_panel=122 delayed_exit=6
+H60 split full=1583 ex2024=1053 only2024=530 share2024=0.3348
+SUBSET H60 FULL n=1583 weeks=264 net_mean=0.0463 net_med=0.0144 ctrl_mean=0.0439 excess_mean=0.0024 excess_med=-0.0226 excess_p10=-0.1816 excess_p90=0.1955 win_excess=0.4321 hit50_net=0.0322 weekly_t=-0.2274 weekly_mean=-0.0015 event_t=0.5241 excess025_mean=0.0049 excess100_mean=-0.0026 years={2021: (138, -0.0092), 2022: (223, -0.009), 2023: (271, -0.0192), 2024: (530, 0.0126), 2025: (232, 0.0094), 2026: (189, 0.0177)}
+SUBSET H60 EX2024 n=1053 weeks=214 net_mean=0.0197 net_med=-0.0020 ctrl_mean=0.0225 excess_mean=-0.0028 excess_med=-0.0250 excess_p10=-0.1852 excess_p90=0.1757 win_excess=0.4255 hit50_net=0.0237 weekly_t=-0.0194 weekly_mean=-0.0002 event_t=-0.5140 excess025_mean=-0.0003 excess100_mean=-0.0078 years={2021: (138, -0.0092), 2022: (223, -0.009), 2023: (271, -0.0192), 2025: (232, 0.0094), 2026: (189, 0.0177)}
+SUBSET H60 ONLY2024 n=530 weeks=52 net_mean=0.0990 net_med=0.0729 ctrl_mean=0.0864 excess_mean=0.0126 excess_med=-0.0172 excess_p10=-0.1714 excess_p90=0.2285 win_excess=0.4453 hit50_net=0.0491 weekly_t=-0.2628 weekly_mean=-0.0027 event_t=1.5759 excess025_mean=0.0151 excess100_mean=0.0076 years={2024: (530, 0.0126)}
+SUBSET H60 EX2024_seg2021-23 n=632 weeks=131 net_mean=0.0040 net_med=-0.0192 ctrl_mean=0.0175 excess_mean=-0.0134 excess_med=-0.0286 excess_p10=-0.2047 excess_p90=0.1654 win_excess=0.4051 hit50_net=0.0206 weekly_t=-2.3836 weekly_mean=-0.0219 event_t=-1.9388 excess025_mean=-0.0109 excess100_mean=-0.0184 years={2021: (138, -0.0092), 2022: (223, -0.009), 2023: (271, -0.0192)}
+SUBSET H60 EX2024_seg2025-26 n=421 weeks=83 net_mean=0.0432 net_med=0.0178 ctrl_mean=0.0301 excess_mean=0.0132 excess_med=-0.0185 excess_p10=-0.1592 excess_p90=0.2001 win_excess=0.4561 hit50_net=0.0285 weekly_t=2.4552 weekly_mean=0.0341 event_t=1.5004 excess025_mean=0.0157 excess100_mean=0.0082 years={2025: (232, 0.0094), 2026: (189, 0.0177)}
+H60 excess_sum full=3.7469 ex2024=-2.9521 only2024=6.6990 check=0.000000 share2024_of_sum=1.7879
+formal_pass=0 (descriptive de-cluster only; 4121 full-sample/half five-line already failed, no portfolio rerun, no threshold scan, downgrade observation)
