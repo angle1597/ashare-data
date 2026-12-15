@@ -1,0 +1,38 @@
+DATA rows=2316429 days=728 2023-12-12..2026-12-14 codes=3282 src=data-3y csv.gz
+CENTER 同4204/4199/4194/4189 limit>=9.8% & t-1,t-2无涨停 & rp60<=0.5 & 非ST & C>=3 & gap[-4%,-3%] 买t+1开盘卖t+2收盘 cost=0.5% trial_count=1(只描述)
+PURE pure_gap=O[t+2]/C[t+1]-1 (毛段, 成本不分摊); WEEK 入场日ISO年-周分组, 周内等权平均m_i, k_i=周内笔数
+QUANTILE p5/p10/p25/中位/p75/p90/p95 numpy quantile线性插值(method=linear); 逐笔n=53与周均值W=20两序列同法对照
+TAIL 固定描述阈值 <=-5%/<=-3%/<=-2%/<=-1%/<0/>=0/>=+1%/>=+2%/>=+3% 逐笔计笔周口径计周, 非门非扫描
+NOTE 涨停>=9.8%近似; prev_close/除权口径未核实(4184样本pc_mismatch=0); 竞价以开盘代理滑点未核实
+FUNNEL limit_first=31280 nonST_price3=29403 rp60_le_0.5=5603 gap_finite_cand=5595 band=110 trades=110
+RECON n_all=110 vs4189_n=110 diff=0 n_2026H2=53 vs4194_53 diff=0 h2_entry_range=2026-07-02..2026-12-09
+H2_ALL n=53 weeks=20 pure_trade_mean%=-1.520 pure_median%=-1.480 week_mean%=-1.487 week_sd%=1.603 pure_week_t=-4.149 neg_weeks=16/20 neg_trades=39/53
+REF4204/4199 2026H2 pure_mean%=-1.520 pure_median%=-1.480 n=53 weeks=20 week_mean%=-1.487 week_sd%=1.603 pure_week_t=-4.149 neg_weeks=16/20 neg_trades=39/53
+QUANTILE_TABLE q trade_pure% week_mean% diff_pp(trade-week)
+Q p5 trade%=-5.250 week%=-3.950 diff_pp=-1.300
+Q p10 trade%=-3.746 week%=-3.039 diff_pp=-0.707
+Q p25 trade%=-2.599 week%=-2.439 diff_pp=-0.160
+Q p50 trade%=-1.480 week%=-1.543 diff_pp=+0.063
+Q p75 trade%=+0.000 week%=-0.324 diff_pp=+0.324
+Q p90 trade%=+1.076 week%=+0.338 diff_pp=+0.738
+Q p95 trade%=+1.963 week%=+0.452 diff_pp=+1.511
+DIST TRADE n=53 min%=-9.539 p5%=-5.250 p10%=-3.746 p25%=-2.599 median%=-1.480 mean%=-1.520 p75%=+0.000 p90%=+1.076 p95%=+1.963 max%=+3.040 sd_s%=2.394 IQR_pp=2.599 range_pp=12.579 p95-p5_pp=7.213 p90-p10_pp=4.822
+DIST WEEK n=20 min%=-5.485 p5%=-3.950 p10%=-3.039 p25%=-2.439 median%=-1.543 mean%=-1.487 p75%=-0.324 p90%=+0.338 p95%=+0.452 max%=+1.215 sd_s%=1.603 IQR_pp=2.115 range_pp=6.700 p95-p5_pp=4.402 p90-p10_pp=3.377
+MEAN_POS trade_mean_below_share%=45.3 (24/53) week_mean_below_share%=55.0 (11/20) trade_mean-median_pp=-0.040 week_mean-median_pp=+0.056
+TAIL_TABLE thr trade_count trade_share% trade_sum_pp week_count week_share% week_sum_pp
+TAIL <=-5% trade=4/53 share%=7.5 sum_pp=-29.313 | week=1/20 share%=5.0 sum_pp=-5.485
+TAIL <=-3% trade=10/53 share%=18.9 sum_pp=-50.213 | week=2/20 share%=10.0 sum_pp=-9.355
+TAIL <=-2% trade=19/53 share%=35.8 sum_pp=-72.363 | week=7/20 share%=35.0 sum_pp=-22.095
+TAIL <=-1% trade=30/53 share%=56.6 sum_pp=-89.718 | week=12/20 share%=60.0 sum_pp=-29.783
+TAIL <0% trade=39/53 share%=73.6 sum_pp=-94.171 mean%=-2.415 | week=16/20 share%=80.0 sum_pp=-31.757 mean%=-1.985
+TAIL >=0% trade=14/53 share%=26.4 sum_pp=+13.591 mean%=+0.971 | week=4/20 share%=20.0 sum_pp=+2.021 mean%=+0.505
+TAIL >=+1% trade=6/53 share%=11.3 sum_pp=+12.418 | week=1/20 share%=5.0 sum_pp=+1.215
+TAIL >=+2% trade=3/53 share%=5.7 sum_pp=+7.630 | week=0/20 share%=0.0 sum_pp=+0.000
+TAIL >=+3% trade=1/53 share%=1.9 sum_pp=+3.040 | week=0/20 share%=0.0 sum_pp=+0.000
+WORST5_TRADES 2026-11-05:603186:-9.539%:2026W45(k=5) 2026-11-05:002436:-9.196%:2026W45(k=5) 2026-10-09:603823:-5.485%:2026W41(k=1) 2026-11-26:002275:-5.093%:2026W48(k=6) 2026-12-04:002809:-4.180%:2026W49(k=4)
+BEST5_TRADES 2026-08-31:605006:+3.040%:2026W36(k=3) 2026-11-23:600360:+2.423%:2026W48(k=6) 2026-11-26:600088:+2.167%:2026W48(k=6) 2026-11-06:603068:+1.827%:2026W45(k=5) 2026-07-13:002623:+1.746%:2026W29(k=4)
+TRADES_SORTED_ASC% -9.539 -9.196 -5.485 -5.093 -4.180 -3.818 -3.460 -3.315 -3.127 -3.000 -2.970 -2.947 -2.701 -2.599 -2.487 -2.361 -2.051 -2.022 -2.011 -1.957 -1.843 -1.811 -1.765 -1.711 -1.500 -1.493 -1.480 -1.370 -1.359 -1.066 -0.997 -0.978 -0.765 -0.558 -0.482 -0.239 -0.220 -0.115 -0.100 +0.000 +0.000 +0.000 +0.000 +0.110 +0.130 +0.412 +0.521 +1.215 +1.746 +1.827 +2.167 +2.423 +3.040
+WEEKS_SORTED_ASC 2026W41:k=1,m%=-5.485 2026W45:k=5,m%=-3.869 2026W47:k=1,m%=-2.947 2026W32:k=1,m%=-2.599 2026W44:k=2,m%=-2.594 2026W49:k=4,m%=-2.387 2026W28:k=3,m%=-2.213 2026W30:k=1,m%=-1.765 2026W31:k=8,m%=-1.696 2026W35:k=3,m%=-1.594 2026W33:k=1,m%=-1.493 2026W34:k=4,m%=-1.141 2026W37:k=1,m%=-0.978 2026W29:k=4,m%=-0.488 2026W48:k=6,m%=-0.393 2026W50:k=1,m%=-0.115 2026W27:k=2,m%=+0.065 2026W36:k=3,m%=+0.330 2026W43:k=1,m%=+0.412 2026W38:k=1,m%=+1.215
+QPOS trade_n=53 idx=p5:2.60 p10:5.20 p25:13.00 p50:26.00 p75:39.00 p90:46.80 p95:49.40 | week_W=20 idx=p5:0.95 p10:1.90 p25:4.75 p50:9.50 p75:14.25 p90:17.10 p95:18.05
+NOTE 只描述: 未设门/未调参/未扫阈值/未跑五线与奇偶分半, 不报过线; 分位为样本描述(n=53/W=20小样本, 尾部分位由极少数笔决定), 不外推为分布参数
+formal_pass=0
