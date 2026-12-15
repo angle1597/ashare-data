@@ -4355,11 +4355,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 4223. 全主板等权基准重算2021-01~2026-11并与W4/冷门池逐年对照，复核K2口径一致。 交付 research/helper/4223_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 13:26 等权K2零漂移复现FILT毛1.5202/成本1.4123、W4逐年2026因子0.7642转负、冷门移植终值中位2.4943，formal_pass=0（4223_topic）。
 4224. 涨停封死买不进的成交可行性审计：统计信号日次日开盘一字涨停占比，对各主线终值的影响。 交付 research/helper/4224_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 13:26 62次日开盘封死0.4433%影响小、W4 band封死0/110四处理终值恒等无假装买进污染，formal_pass=0（4224_topic）。
 4225. 退市股与ST摘帽/戴帽处理审计：各主线样本中退市股占比与终值敏感性。 交付 research/helper/4225_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 13:26 疑似退市交易占比≤1.23%但等权事后剔除+3.1453%、everST剔除为未来函数且符号随主线翻转不可统一过滤，formal_pass=0（4225_topic）。
-4226. 公告类事件（回购/增持）事后N日超额收益：按年分段、扣成本、对照随机日，周t。 交付 research/helper/4226_topic/（report.md固定表头＋run.py＋output.txt）。
-4227. 回购公告premLT20入口历史样本重跑：样本数、命中率、扣成本后超额、两段。 交付 research/helper/4227_topic/（report.md固定表头＋run.py＋output.txt）。
-4228. 季节性与星期效应：全主板等权按月份/星期的收益，检验是否显著（周t，多重检验校正）。 交付 research/helper/4228_topic/（report.md固定表头＋run.py＋output.txt）。
-4229. 小市值因子在主板含退市口径下2021-2026逐年表现与回撤，对照等权。 交付 research/helper/4229_topic/（report.md固定表头＋run.py＋output.txt）。
-4230. 低价股（3-5元）与非低价股收益差异，含退市风险，扣成本。 交付 research/helper/4230_topic/（report.md固定表头＋run.py＋output.txt）。
+4226. 公告类事件（回购/增持）事后N日超额收益：按年分段、扣成本、对照随机日，周t。 交付 research/helper/4226_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 13:33 回购事后超额均值仅+0.12%~+0.61%中位全负周t全负、增持全负，公告为跌后择时非可交易超额，formal_pass=0（4226_topic）。
+4227. 回购公告premLT20入口历史样本重跑：样本数、命中率、扣成本后超额、两段。 交付 research/helper/4227_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 13:33 premLT20入口合格168/1705=9.85%、H20/H60扣成本超额-0.0101/-0.0254两段均负，只排除不作买入，formal_pass=0（4227_topic）。
+4228. 季节性与星期效应：全主板等权按月份/星期的收益，检验是否显著（周t，多重检验校正）。 交付 research/helper/4228_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 13:33 月份/星期主检验17个无一显著（53试验Bonferroni），2月聚类例外仅6年-月列观察不择时，formal_pass=0（4228_topic）。
+4229. 小市值因子在主板含退市口径下2021-2026逐年表现与回撤，对照等权。 交付 research/helper/4229_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 13:33 小市值Q1含退市毛2.6658/净2.4461回撤-0.4073远超等权净1.2452，组合因子审计非单票候选未跑五线，formal_pass=0（4229_topic）。
+4230. 低价股（3-5元）与非低价股收益差异，含退市风险，扣成本。 交付 research/helper/4230_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 13:33 低价3-5元净1.4013 vs 非低价1.1393但换手/疑似退市5.33%/everST25.16%暴露大、退市归零未计，未跑五线不报过线，formal_pass=0（4230_topic）。
 4231. 换手率分位与次日/5日收益关系：按年稳定性检验。 交付 research/helper/4231_topic/（report.md固定表头＋run.py＋output.txt）。
 4232. 连板股次日可买性与收益：T+1、涨停买不进限制后的真实可得收益。 交付 research/helper/4232_topic/（report.md固定表头＋run.py＋output.txt）。
 4233. 年报/季报业绩预告事件策略：预增公告后5/10日收益，扣成本，两段，对照。 交付 research/helper/4233_topic/（report.md固定表头＋run.py＋output.txt）。
