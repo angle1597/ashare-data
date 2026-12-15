@@ -1,0 +1,32 @@
+path=/home/hatch/workspace/data-3y/ashare_mainboard_daily_20231212_20261211.csv.gz
+raw_rows=2319620 raw_codes=3282 date_range=2023-12-12~2026-12-15
+isST_NaN_rows=15957 isST_NaN_date_range=2026-12-09~2026-12-15
+isST_eq1_rows=87416 isST_eq0_rows=2216247
+codes_last_lt_2026-12-01=88 codes_last_lt_2026-01-01=70
+tail_last_date_range=2024-01-16~2026-11-12
+NOTE tail proxy = delisted/long-suspended/data-truncation; true delisting list unverified
+NOTE excluding tail uses future information (last date known only ex post); NOT tradable
+universe_rows_isST0=2215644 universe_codes=3265 tail_codes_in_universe=84 date_range=2023-12-12~2026-12-08
+ret_outliers_abs_gt_30pct_rows=3 ret_min=-25.51% ret_max=177.74%
+
+== A) equal-weight daily return index (gross, daily rebalanced, no costs) ==
+A_all_incl_tail: days=724 2023-12-12~2026-12-08 avg_codes_per_day=3060.3 mean_daily_ret=0.0279% median_daily_ret=0.1043% terminal=1.1240x total_ret=12.40% max_drawdown=-29.17%
+A_all_incl_tail_yearly_terminal: 2023=0.9899x 2024=1.0295x 2025=1.3007x 2026=0.8479x
+A_excl_tail88_future_info: days=724 2023-12-12~2026-12-08 avg_codes_per_day=3043.1 mean_daily_ret=0.0288% median_daily_ret=0.1043% terminal=1.1316x total_ret=13.16% max_drawdown=-29.17%
+A_excl_tail88_future_info_yearly_terminal: 2023=0.9904x 2024=1.0333x 2025=1.3038x 2026=0.8480x
+A_tail88_only: days=683 2023-12-12~2026-11-12 avg_codes_per_day=18.2 mean_daily_ret=-0.1235% median_daily_ret=-0.0139% terminal=0.3620x total_ret=-63.80% max_drawdown=-64.28%
+A_tail88_only_yearly_terminal: 2023=0.9626x 2024=0.8561x 2025=0.7499x 2026=0.5858x
+A_diff_excl_minus_incl: terminal_diff=+0.0076x terminal_ratio_excl/incl=1.0068 mean_daily_diff=+0.0009pp/day
+A_tail88_pooled_code_day: n=12438 mean_ret=-0.1583% median_ret=0.0000%
+
+== B) 10-day +50% hit rate (entry isST==0; fwd = own 10th subsequent row close) ==
+B_all_incl_tail: n_obs=2183111 hits=7135 hit_rate=0.3268% mean_fwd10_ret=0.343% median_fwd10_ret=-0.332%
+B_excl_tail88_future_info: n_obs=2171396 hits=7045 hit_rate=0.3244% mean_fwd10_ret=0.355% median_fwd10_ret=-0.327%
+B_tail88_only: n_obs=11715 hits=90 hit_rate=0.7682% mean_fwd10_ret=-1.963% median_fwd10_ret=-1.457%
+B_diff_excl_minus_incl: hit_rate_diff=-0.0024pp hit_rate_ratio_excl/incl=0.9927
+-- sensitivity entry close>=3 --
+B_all_incl_tail_pxge3: n_obs=2054960 hits=6520 hit_rate=0.3173% mean_fwd10_ret=0.358% median_fwd10_ret=-0.300%
+B_excl_tail88_pxge3: n_obs=2047954 hits=6475 hit_rate=0.3162% mean_fwd10_ret=0.361% median_fwd10_ret=-0.299%
+B_tail88_only_pxge3: n_obs=7006 hits=45 hit_rate=0.6423% mean_fwd10_ret=-0.318% median_fwd10_ret=-0.711%
+
+formal_pass=0 (diagnostic of survivorship bias; exclusion arm uses future info, not a strategy)
