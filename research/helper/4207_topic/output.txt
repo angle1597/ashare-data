@@ -1,0 +1,26 @@
+RUN_DATE 2026-12-15 task=4207_62_paper_signal_gate_recheck trial_count=1 orders=0 real_money=0 enable=0
+ref4202 shadow_elig1214=2836 shadow_cand1214=3 shadow_cands=sh603380,sz001234,sz001368 burst_gt20=False burst_margin=17 isST=proxy_2026-12-08_UNVERIFIED UNVERIFIED
+shadow_composition n=3 codes=sh603380,sz001234,sz001368 signal_day=2026-12-14_UNVERIFIED isST_proxy=2026-12-08_UNVERIFIED engine_end=2026-12-08_UNVERIFIED
+data3y max_date=2026-12-14 rows=2316429 days=728 file=ashare_mainboard_daily_20231212_20261211.csv.gz
+panel 2026-12-07 rows=3193 isST_nonnull=3193/3193
+panel 2026-12-08 rows=3192 isST_nonnull=3192/3192
+panel 2026-12-09 rows=3192 isST_nonnull=0/3192
+panel 2026-12-10 rows=3192 isST_nonnull=0/3192
+panel 2026-12-11 rows=3191 isST_nonnull=0/3191
+panel 2026-12-14 rows=3191 isST_nonnull=0/3191
+isST last_full_day=2026-12-08 missing_days=2026-12-09,2026-12-10,2026-12-11,2026-12-14 n_missing=4
+today=2026-12-15 today_rows=0 prev_day=2026-12-14 prev_isST_nonnull=0/3191 gap_20261215.csv=MISSING_UNVERIFIED
+STOCK sh603380 present=1 nhist=728 close_2026-12-08=24.35 isST_2026-12-08=0 close_2026-12-14=24.240 isST_2026-12-14=MISSING
+STOCK sz001234 present=1 nhist=728 close_2026-12-08=19.96 isST_2026-12-08=0 close_2026-12-14=20.500 isST_2026-12-14=MISSING
+STOCK sz001368 present=1 nhist=728 close_2026-12-08=23.34 isST_2026-12-08=0 close_2026-12-14=23.790 isST_2026-12-14=MISSING
+GATE_candidate_count shadow_cand=3_UNVERIFIED shadow_elig=2836_UNVERIFIED formal_cand=未核实 formal_cand_booked=0 reason=isST门不过前正式候选数不可核
+GATE_burst shadow_cand=3 threshold=>20 burst_gt20=False margin=17 verdict=PASS_shadow_only_UNVERIFIED formal_burst=未核实
+GATE_isST signal_day=2026-12-14 isST_nonnull=0/3191 last_full_day=2026-12-08 n_missing=4 pass=False verdict=FAIL_CLOSED_isST_missing
+GATE_engine engine_end=2026-12-08_UNVERIFIED verdict=FAIL_CLOSED_not_extended_to_signal_day_2026-12-14
+GATE_today_bars today=2026-12-15 today_rows=0 verdict=FAIL_CLOSED_today_bars_missing_UNVERIFIED
+DELTA_vs_4202 unchanged=True max_date=2026-12-14 rows=2316429 days=728 isST_1214=0/3191 n_missing=4 burst_margin=17 shadow_cand=3 shadow_elig=2836 today_rows=0 (4202基准同值则无新数据解除fail-closed;12-15盘中无收盘日线)
+FUNNEL shadow_unverified=3 -> candidate_count_shadow=3 -> burst_pass_shadow=True -> isST_gate_pass=False -> formal_candidates=0 -> formal_entries=0 -> orders=0
+LEDGER fail_closed_days=2026-12-09,2026-12-10,2026-12-11,2026-12-14 booked_entries=0 booked_exits=0 no_backfill=1 paper=0/30
+PAPER 0/30 nav=1.000000 cash_slots=8/8 orders=0 real_money=0 paper_net_ret_cost0.5pct=0.000000
+NOTE fail-closed记账不下单;影子未核实不进槽;已fail-closed日不回填;解除=isST回填2026-12-09起PIT+引擎延伸至信号日+影子与3079对齐复核后次一信号日起恢复正式判定;杀线滑点中位单边>0.15%降级(纸面0/30无成交,滑点未核实)
+formal_pass=0
