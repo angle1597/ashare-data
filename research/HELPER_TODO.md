@@ -4184,8 +4184,14 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 4074. W4 hold=2事后邻域红队：4057的3.7165做多重校正与分半，只红队不升级。交付 research/helper/4074_W4hold2红队/（report.md固定表头＋run.py＋output.txt，可复跑命令）。 ✅ 2026-12-15 07:52 hold=2的3.7165复现但Bonferroni p=1安慰剂5.15%分半奇4.1862偶1.0677不升级，formal_pass=0（4074_W4hold2红队）。
 4075. DAILY_2026-12-15汇总更新：4071-4074打勾/过线候选状态/当日第一优先。交付 research/helper/4075_topic/（report.md、run.py、output.txt）。 ✅ 2026-12-15 07:52 DAILY四十五更今日打勾290、过线候选1（3071带保留）正式主线0纸面0/30，formal_pass=0（4075_topic）。
 
-4076. 回购剩余1501篇解析第三格：按4031清洗口径等距再抽300篇双字段解析（限速、403/429停），只落字段与覆盖率不测收益。交付 research/helper/4076_回购第三格解析/（report.md固定表头＋run.py＋output.txt，可复跑命令）。
-4077. 62纸面单票金额口径冻结建议：4073上限2万与1万纸面账户/8槽仓位合并成纸面下单金额规格，只规格不下单。交付 research/helper/4077_纸面金额规格/（report.md固定表头＋run.py＋output.txt，可复跑命令）。
-4078. W4中心格2026衰减与hold邻域对照台账：4055/4057/4074三结论并列与禁用表述，只归档不调参。交付 research/helper/4078_W4台账/（report.md固定表头＋run.py＋output.txt，可复跑命令）。
-4079. isST快照连续计数台账首版：4072起逐日快照计数表与4037解锁条件进度（连续20日+变更≥3），只记账不启用信号。交付 research/helper/4079_isST计数台账/（report.md固定表头＋run.py＋output.txt，可复跑命令）。
-4080. DAILY_2026-12-15汇总更新：4076-4079打勾/过线候选状态/当日第一优先。交付 research/helper/4080_topic/（report.md、run.py、output.txt）。
+4076. 回购剩余1501篇解析第三格：按4031清洗口径等距再抽300篇双字段解析（限速、403/429停），只落字段与覆盖率不测收益。交付 research/helper/4076_回购第三格解析/（report.md固定表头＋run.py＋output.txt，可复跑命令）。 ✅ 2026-12-15 08:29 第三格主口径双字段282/290=0.9724、三格合并842/875=0.9623余1201篇无403/429，formal_pass=0（4076_回购第三格解析）。
+4077. 62纸面单票金额口径冻结建议：4073上限2万与1万纸面账户/8槽仓位合并成纸面下单金额规格，只规格不下单。交付 research/helper/4077_纸面金额规格/（report.md固定表头＋run.py＋output.txt，可复跑命令）。 ✅ 2026-12-15 08:29 纸面冻结1万/8槽每槽1250元、2万仅硬天花板不足一手名义+影子账，formal_pass=0（4077_纸面金额规格）。
+4078. W4中心格2026衰减与hold邻域对照台账：4055/4057/4074三结论并列与禁用表述，只归档不调参。交付 research/helper/4078_W4台账/（report.md固定表头＋run.py＋output.txt，可复跑命令）。 ✅ 2026-12-15 08:29 W4三结论台账归档hold2不升级禁用表述7条，formal_pass=0（4078_W4台账）。
+4079. isST快照连续计数台账首版：4072起逐日快照计数表与4037解锁条件进度（连续20日+变更≥3），只记账不启用信号。交付 research/helper/4079_isST计数台账/（report.md固定表头＋run.py＋output.txt，可复跑命令）。 ✅ 2026-12-15 08:29 isST台账首版连续0/20变更0/3只记账不启用，formal_pass=0（4079_isST计数台账）。
+4080. DAILY_2026-12-15汇总更新：4076-4079打勾/过线候选状态/当日第一优先。交付 research/helper/4080_topic/（report.md、run.py、output.txt）。 ✅ 2026-12-15 08:29 DAILY四十六更今日打勾295、过线候选1（3071带保留）正式主线0纸面0/30，formal_pass=0（4080_topic）。
+
+4081. 回购剩余1201篇解析第四格：按4031清洗口径等距再抽300篇双字段解析（限速、403/429停），只落字段与覆盖率不测收益。交付 research/helper/4081_回购第四格解析/（report.md固定表头＋run.py＋output.txt，可复跑命令）。
+4082. 62纸面今日信号复核续：按4069口径复核信号门（isST/爆发日/候选数）fail-closed记账不下单。交付 research/helper/4082_62纸面信号复核续/（report.md固定表头＋run.py＋output.txt，可复跑命令）。
+4083. isST快照今日第二跑与台账更新：按4079台账追加今日行并核连续计数（403/429停，非PIT不回填）。交付 research/helper/4083_isST快照台账更新/（report.md固定表头＋run.py＋output.txt，可复跑命令）。
+4084. 回购三格900篇字段质量审计：4076合理性异常（金额下限>上限等）全量扫描与miss分类，只审计不改数不测收益。交付 research/helper/4084_回购字段质量审计/（report.md固定表头＋run.py＋output.txt，可复跑命令）。
+4085. DAILY_2026-12-15汇总更新：4081-4084打勾/过线候选状态/当日第一优先。交付 research/helper/4085_topic/（report.md、run.py、output.txt）。
