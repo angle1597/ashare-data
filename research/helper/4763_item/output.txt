@@ -1,0 +1,37 @@
+== A. frozen criteria ==
+  min_overlap_days=3
+  min_coverage=0.99
+  min_agreement=0.999
+  max_unexplained_fn=0
+  max_fp_per_day=2
+  max_unexplained_any=0
+  snapshot_fetch_deadline=09:25
+== B. drill inputs ==
+  snapshot_files=8
+  4033_task/snapshot_2026-12-15.csv rows=3191 dates=['2026-12-15'] name_has_ST=139
+  4072_task/snapshot_2026-12-15.csv rows=3191 dates=['2026-12-15'] name_has_ST=139
+  4083_task/snapshot_2026-12-15_run2.csv rows=3191 dates=['2026-12-15'] name_has_ST=139
+  4113_task/snapshot_2026-12-15_midday.csv rows=3191 dates=['2026-12-15'] name_has_ST=139
+  4119_task/snapshot_2026-12-15_afternoon.csv rows=3191 dates=['2026-12-15'] name_has_ST=139
+  4123_task/snapshot_2026-12-15_evening.csv rows=3191 dates=['2026-12-15'] name_has_ST=139
+  4133_task/snapshot_2026-12-15_late.csv rows=3191 dates=['2026-12-15'] name_has_ST=139
+  4138_task/snapshot_2026-12-15_4138.csv rows=3191 dates=['2026-12-15'] name_has_ST=139
+  drill_snapshot_date=2026-12-15 symbols=3191
+  baostock_ref_last_date=2026-12-08 panel_syms=3446 isST_true=140
+  same_day_overlap_days=0 (snap 2026-12-15 vs ref 2026-12-08: NOT overlap, drill only)
+  snapshot_dates_available=['2026-12-15'] gap_days_without_snapshot=2026-12-09,10,11,14 (per 4758)
+== C. drill confusion (intersection universe) ==
+  intersection=3191 panel_not_in_snap=255 snap_not_in_panel=0
+  both_ST=138 snap_only_FP=1 ref_only_FN=0 both_nonST=3052
+  agreement=0.999687 (99.969%) ST_recall=1.000000 ST_precision=0.992806
+  ref_ST_not_in_snap=2 ['sz002305', 'sz002717'] (missing from snapshot, fail-closed excluded; NOT labelled non-ST)
+  discrepancy FP_snap_only sh603778 name=ST国晟 name_has_ST=1 ref_isST=False cause=unverified
+  coverage_vs_same_day_daily_rows=3191/3191=1.000000 (denominator per 4758, unverified in this run)
+== D. drill verdict vs frozen criteria ==
+  overlap_days>=3: FAIL (0 true overlap days)
+  coverage>=0.99: PASS (1.0000)
+  agreement>=0.999: PASS (0.999687)
+  unexplained_FN==0: PASS (FN=0 causes unverified)
+  FP_per_day<=2: PASS (FP=1)
+  drill_overall=FAIL (non-same-day drill; criteria bite, equivalence NOT established)
+  formal_pass=0 paper=0/30 HOLD=1 backfill_allowed=0
