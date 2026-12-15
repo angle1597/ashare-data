@@ -1,0 +1,8 @@
+schema_fields= ['collect_time', 'board_date', 'code', 'score', 'is_lt60', 'stale_verdict', 'source']
+empty_ledger_rows=0 errors= [] -> fail-closed 0 rows is valid state, no picks from it
+synthetic_fresh_lt60 errors= []
+synthetic_stale errors= ['row0: stale board_date 2026-12-15 != 2026-12-16 -> reject whole day']
+synthetic_bad_is_lt60 errors= ['row0: is_lt60 inconsistent with score']
+synthetic_late_collect errors= ['row0: collect_time outside 09:00-09:25']
+rule=stale board_date rejects whole day; score<60 exclusion only, never buy signal; missing board -> 0 rows
+trial_count_this_run=0 formal_pass=0 real_rows_collected=0 (window not open at run time)
