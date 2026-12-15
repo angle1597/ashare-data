@@ -1,0 +1,23 @@
+synthetic_cases=3 real_board_opened=0 real_pick_made=0 real_ledger_rows=0
+recon_fields=['recon_date', 'ledger_rows', 'ledger_board_dates', 'ledger_verdict', 'gate_active', 'exclusion_list', 'exclusion_count', 'pick_0927', 'pick_0932', 'discrepancies', 'recon_verdict', 'disposition']
+pick_fields=['pick_code', 'gate_claim', 'gate_inactive', 'score_as_buy_signal', 'picks_from_board', 'override_reason']
+case1_consistent ledger_rows=3 board_dates=['2026-12-16'] ledger_verdict=ACCEPT gate_active=True exclusion_list=['000001'] exclusion_count=1
+case1_consistent pick_0927=600000 claim=PASS_GATE_NOT_BUY_SIGNAL gate_inactive=False pick_0932=600000 claim=PASS_GATE_NOT_BUY_SIGNAL gate_inactive=False
+case1_consistent discrepancies=[] recon_verdict=RECON_OK disposition=records_consistent
+case2_pick_in_excluded ledger_rows=3 board_dates=['2026-12-16'] ledger_verdict=ACCEPT gate_active=True exclusion_list=['000001'] exclusion_count=1
+case2_pick_in_excluded pick_0927=000001 claim=PASS_GATE_NOT_BUY_SIGNAL gate_inactive=False pick_0932=None claim=paper_empty gate_inactive=False
+case2_pick_in_excluded discrepancies=['R4_0927_pick_in_excluded:000001'] recon_verdict=FAIL_CLOSED disposition=affected_pick_void_paper_empty_no_rolling_substitute_no_ledger_retro_edit_file_only_correction_next_day_recollect
+case3_gate_inactive_not_explicit ledger_rows=0 board_dates=[] ledger_verdict=ZERO_ROW_FAIL_CLOSED gate_active=False exclusion_list=[] exclusion_count=0
+case3_gate_inactive_not_explicit pick_0927=600000 claim=passed_gate gate_inactive=False pick_0932=600000 claim=gate_inactive gate_inactive=True
+case3_gate_inactive_not_explicit discrepancies=['R5_0927_gate_inactive_not_explicit', 'R5_0927_claims_gate_passed_while_inactive'] recon_verdict=FAIL_CLOSED disposition=affected_pick_void_paper_empty_no_rolling_substitute_no_ledger_retro_edit_file_only_correction_next_day_recollect
+check case1_recon_ok_no_discrepancy=PASS
+check case1_exclusion_is_lt60_set=PASS
+check case2_pick_in_excluded_fail_closed=PASS
+check case3_inactive_not_explicit_fail_closed=PASS
+check case3_explicit_0932_record_itself_clean=PASS
+check fail_closed_disposition_void_no_substitute=PASS
+check score_never_buy_signal_picks_from_board_0=PASS
+checks_pass=7/7
+rule=any discrepancy FAIL_CLOSED: pick void paper-empty, no rolling substitute, no ledger retro-edit; score exclusion-only never buy
+real_ledger_rows=0 (2026-12-16 09:00-09:25 first collection not yet run at drill time; unverified) board_coverage=unverified
+trial_count_this_run=0 formal_pass=0
