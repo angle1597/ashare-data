@@ -1,0 +1,99 @@
+data=/home/hatch/workspace/data-3y/ashare_mainboard_daily_20231212_20261211.csv.gz sha256=64e1b1694c28490b6a6f72112ba4a1d6ea826df81d35f464fe195be243c8caa1
+rows=2319620 codes=3282 dates=2023-12-12..2026-12-15 ndays=729
+missing: {'date': 0, 'code': 0, 'open': 0, 'high': 0, 'low': 0, 'close': 0, 'amount': 18085, 'prev_close': 793, 'isST': 15957, 'turnover': 18085}
+calendar_days=729 dedup_rule=same_code_pool_tail entry_idx_diff_vs_last_kept<10 merge greedy_first
+cum_funnel all_rows: 2319620
+cum_funnel feature_complete_pos60_prior10_turnpct60: 2093978
+cum_funnel isST0_failclosed: 2026139
+cum_funnel close>=3: 1911452
+cum_funnel amount_turnover_present_pos: 1911452
+base qualified pool rows=1911452 dates=2024-03-13..2026-12-08
+gate stages within base=1911452: pos60<=0.3 704999, +prior10<=0 547391
+A_own60: raw=98483 no_entry_or_exit=1344 sealed_limitup_entry=34 entry_isST_or_amount_missing_failclosed=17 open_at_limit_not_sealed_kept=51 executable=97088
+B_xs_day: raw=141496 no_entry_or_exit=1412 sealed_limitup_entry=67 entry_isST_or_amount_missing_failclosed=23 open_at_limit_not_sealed_kept=81 executable=139994
+RECONCILE_4835 expect A97088 B139994 inter32027 Aonly65061 Bonly107967
+overlap_exec A=97088 B=139994 inter=32027 A_only=65061 B_only=107967 jaccard=0.1562
+RECONCILE_OK subpools 32027/65061/107967
+base_control: raw=1911452 no_entry_or_exit=17045 sealed_limitup_entry=2652 entry_isST_or_amount_missing_failclosed=121 open_at_limit_not_sealed_kept=5517 executable=1891634
+AB_inter cost=0.0025 n=32027 mean=0.008222 med=-0.001536 p10=-0.107848 p90=0.134374 hit50=0.002529 le-20=0.011959
+AB_inter cost=0.0050 n=32027 mean=0.005695 med=-0.004039 p10=-0.110084 p90=0.131531 hit50=0.002467 le-20=0.012583
+AB_inter cost=0.0100 n=32027 mean=0.000641 med=-0.009043 p10=-0.114556 p90=0.125845 hit50=0.002248 le-20=0.013676
+weekly AB_inter weeks=140 t=0.5570 compounded_overlapping_approx=1.1667 mdd=-0.5960 excess_t=0.0424
+AB_inter first_half cut=2025-07-22 n=12866 mean=0.018865 med=0.002459 hit50=0.001632 le-20=0.003498 weekly_t=1.2131 excess_t=0.3693
+AB_inter second_half cut=2025-07-22 n=19161 mean=-0.003148 med=-0.008431 hit50=0.003027 le-20=0.018684 weekly_t=-0.6648 excess_t=-0.4851
+A_only cost=0.0025 n=65061 mean=0.005877 med=-0.001332 p10=-0.085438 p90=0.103263 hit50=0.001014 le-20=0.004749
+A_only cost=0.0050 n=65061 mean=0.003356 med=-0.003835 p10=-0.087730 p90=0.100497 hit50=0.000984 le-20=0.004980
+A_only cost=0.0100 n=65061 mean=-0.001686 med=-0.008841 p10=-0.092315 p90=0.094967 hit50=0.000922 le-20=0.005503
+weekly A_only weeks=141 t=1.5146 compounded_overlapping_approx=1.8893 mdd=-0.3700 excess_t=1.6170
+A_only first_half cut=2025-07-22 n=23197 mean=0.017879 med=0.003741 hit50=0.001078 le-20=0.002026 weekly_t=2.1415 excess_t=1.4573
+A_only second_half cut=2025-07-22 n=41864 mean=-0.004691 med=-0.008181 hit50=0.000932 le-20=0.006617 weekly_t=-0.4121 excess_t=0.5914
+B_only cost=0.0025 n=107967 mean=0.006825 med=-0.002500 p10=-0.106654 p90=0.130932 hit50=0.002334 le-20=0.014727
+B_only cost=0.0050 n=107967 mean=0.004301 med=-0.005000 p10=-0.108893 p90=0.128097 hit50=0.002269 le-20=0.015477
+B_only cost=0.0100 n=107967 mean=-0.000745 med=-0.010000 p10=-0.113371 p90=0.122428 hit50=0.002177 le-20=0.016959
+weekly B_only weeks=141 t=1.1715 compounded_overlapping_approx=2.2875 mdd=-0.6467 excess_t=1.1228
+B_only first_half cut=2025-07-22 n=48775 mean=0.011933 med=-0.002272 hit50=0.001763 le-20=0.005720 weekly_t=1.6814 excess_t=1.2656
+B_only second_half cut=2025-07-22 n=59192 mean=-0.001987 med=-0.008708 hit50=0.002686 le-20=0.023517 weekly_t=-0.8419 excess_t=-0.5136
+base_control net0.005 n=1891634 mean=-0.000325 med=-0.007696 hit50=0.003116 le-20=0.014148
+TAIL AB_inter year=2024 n=8997 left_n=31 left_share=0.003446 left_codes=23 left_repeat_share=0.4516 left_top1=0.1290 left_top5=0.3871 left_hhi=0.055151 left_max_per_code=4 right_n=9 right_share=0.001000 right_codes=9 right_repeat_share=0.0000 right_top1=0.1111 right_top5=0.5556 right_hhi=0.111111 right_max_per_code=1
+TAIL AB_inter year=2025 n=6737 left_n=16 left_share=0.002375 left_codes=9 left_repeat_share=0.5625 left_top1=0.4375 left_top5=0.7500 left_hhi=0.234375 left_max_per_code=7 right_n=29 right_share=0.004305 right_codes=16 right_repeat_share=0.6897 right_top1=0.2069 right_top5=0.5517 right_hhi=0.096314 right_max_per_code=6
+TAIL AB_inter year=2026 n=16293 left_n=356 left_share=0.021850 left_codes=225 left_repeat_share=0.5899 left_top1=0.0197 left_top5=0.0787 left_hhi=0.006249 left_max_per_code=7 right_n=41 right_share=0.002516 right_codes=28 right_repeat_share=0.5366 right_top1=0.0976 right_top5=0.3415 right_hhi=0.045806 right_max_per_code=4
+TAIL AB_inter year=ALL n=32027 left_n=403 left_share=0.012583 left_codes=255 left_repeat_share=0.5881 left_top1=0.0174 left_top5=0.0769 left_hhi=0.005597 left_max_per_code=7 right_n=79 right_share=0.002467 right_codes=53 right_repeat_share=0.5316 right_top1=0.0759 right_top5=0.2532 right_hhi=0.026759 right_max_per_code=6
+POOLCONC AB_inter year=2024 n=8997 codes=1720 repeat_share=0.9597 top1=0.0039 top5=0.0169
+POOLCONC AB_inter year=2025 n=6737 codes=1759 repeat_share=0.9273 top1=0.0045 top5=0.0175
+POOLCONC AB_inter year=2026 n=16293 codes=2122 repeat_share=0.9832 top1=0.0023 top5=0.0112
+TAIL A_only year=2024 n=13426 left_n=34 left_share=0.002532 left_codes=24 left_repeat_share=0.5294 left_top1=0.0882 left_top5=0.3529 left_hhi=0.050173 left_max_per_code=3 right_n=16 right_share=0.001192 right_codes=14 right_repeat_share=0.2500 right_top1=0.1250 right_top5=0.4375 right_hhi=0.078125 right_max_per_code=2
+TAIL A_only year=2025 n=17026 left_n=15 left_share=0.000881 left_codes=9 left_repeat_share=0.6000 left_top1=0.3333 left_top5=0.7333 left_hhi=0.173333 left_max_per_code=5 right_n=15 right_share=0.000881 right_codes=12 right_repeat_share=0.4000 right_top1=0.1333 right_top5=0.5333 right_hhi=0.093333 right_max_per_code=2
+TAIL A_only year=2026 n=34609 left_n=275 left_share=0.007946 left_codes=180 left_repeat_share=0.5745 left_top1=0.0218 left_top5=0.0909 left_hhi=0.007498 left_max_per_code=6 right_n=33 right_share=0.000954 right_codes=26 right_repeat_share=0.3333 right_top1=0.1212 right_top5=0.3636 right_hhi=0.050505 right_max_per_code=4
+TAIL A_only year=ALL n=65061 left_n=324 left_share=0.004980 left_codes=212 left_repeat_share=0.5772 left_top1=0.0185 left_top5=0.0802 left_hhi=0.006344 left_max_per_code=6 right_n=64 right_share=0.000984 right_codes=52 right_repeat_share=0.3281 right_top1=0.0625 right_top5=0.2031 right_hhi=0.023438 right_max_per_code=4
+POOLCONC A_only year=2024 n=13426 codes=2248 repeat_share=0.9694 top1=0.0028 top5=0.0127
+POOLCONC A_only year=2025 n=17026 codes=2406 repeat_share=0.9749 top1=0.0033 top5=0.0132
+POOLCONC A_only year=2026 n=34609 codes=2823 repeat_share=0.9941 top1=0.0017 top5=0.0078
+TAIL B_only year=2024 n=33697 left_n=145 left_share=0.004303 left_codes=86 left_repeat_share=0.6069 left_top1=0.0414 left_top5=0.1862 left_hhi=0.017741 left_max_per_code=6 right_n=57 right_share=0.001692 right_codes=32 right_repeat_share=0.6667 right_top1=0.1053 right_top5=0.3684 right_hhi=0.046476 right_max_per_code=6
+TAIL B_only year=2025 n=27488 left_n=150 left_share=0.005457 left_codes=52 left_repeat_share=0.8600 left_top1=0.1000 left_top5=0.3133 left_hhi=0.036978 left_max_per_code=15 right_n=72 right_share=0.002619 right_codes=42 right_repeat_share=0.6250 right_top1=0.0694 right_top5=0.2778 right_hhi=0.033565 right_max_per_code=5
+TAIL B_only year=2026 n=46782 left_n=1376 left_share=0.029413 left_codes=497 left_repeat_share=0.8481 left_top1=0.0116 left_top5=0.0516 left_hhi=0.003584 left_max_per_code=16 right_n=116 right_share=0.002480 right_codes=60 right_repeat_share=0.6724 right_top1=0.0603 right_top5=0.2500 right_hhi=0.027051 right_max_per_code=7
+TAIL B_only year=ALL n=107967 left_n=1671 left_share=0.015477 left_codes=598 left_repeat_share=0.8498 left_top1=0.0096 left_top5=0.0443 left_hhi=0.002994 left_max_per_code=16 right_n=245 right_share=0.002269 right_codes=133 right_repeat_share=0.6612 right_top1=0.0286 right_top5=0.1224 right_hhi=0.011612 right_max_per_code=7
+POOLCONC B_only year=2024 n=33697 codes=2155 repeat_share=0.9908 top1=0.0021 top5=0.0104
+POOLCONC B_only year=2025 n=27488 codes=2142 repeat_share=0.9879 top1=0.0026 top5=0.0120
+POOLCONC B_only year=2026 n=46782 codes=2387 repeat_share=0.9934 top1=0.0024 top5=0.0102
+TAIL base_control year=2024 n=552398 left_n=6253 left_share=0.011320 left_codes=1324 left_repeat_share=0.9445 left_top1=0.0050 left_top5=0.0208 left_hhi=0.001397 left_max_per_code=31 right_n=1690 right_share=0.003059 right_codes=425 right_repeat_share=0.9183 right_top1=0.0136 right_top5=0.0533 right_hhi=0.004033 right_max_per_code=23
+TAIL base_control year=2025 n=704331 left_n=4129 left_share=0.005862 left_codes=1283 left_repeat_share=0.9077 left_top1=0.0082 left_top5=0.0257 left_hhi=0.001328 left_max_per_code=34 right_n=2425 right_share=0.003443 right_codes=511 right_repeat_share=0.9505 right_top1=0.0082 right_top5=0.0396 right_hhi=0.003174 right_max_per_code=20
+TAIL base_control year=2026 n=634905 left_n=16380 left_share=0.025799 left_codes=1913 left_repeat_share=0.9828 left_top1=0.0031 left_top5=0.0131 left_hhi=0.000959 left_max_per_code=50 right_n=1779 right_share=0.002802 right_codes=396 right_repeat_share=0.9427 right_top1=0.0124 right_top5=0.0534 right_hhi=0.004166 right_max_per_code=22
+TAIL base_control year=ALL n=1891634 left_n=26762 left_share=0.014148 left_codes=2440 left_repeat_share=0.9903 left_top1=0.0021 left_top5=0.0097 left_hhi=0.000702 left_max_per_code=57 right_n=5894 right_share=0.003116 right_codes=1080 right_repeat_share=0.9586 right_top1=0.0053 right_top5=0.0222 right_hhi=0.001575 right_max_per_code=31
+POOLCONC base_control year=2024 n=552398 codes=3061 repeat_share=1.0000 top1=0.0004 top5=0.0018
+POOLCONC base_control year=2025 n=704331 codes=3083 repeat_share=1.0000 top1=0.0003 top5=0.0017
+POOLCONC base_control year=2026 n=634905 codes=3085 repeat_share=1.0000 top1=0.0003 top5=0.0017
+DEDUP AB_inter tail=left year=2024 n_pool=8997 seats=31 seat_share=0.003446 independent=23 ind_share_of_pool=0.002556 compression_ind_per_seat=0.7419 seats_per_ind=1.3478 ind_codes=23
+DEDUP AB_inter tail=left year=2025 n_pool=6737 seats=16 seat_share=0.002375 independent=11 ind_share_of_pool=0.001633 compression_ind_per_seat=0.6875 seats_per_ind=1.4545 ind_codes=9
+DEDUP AB_inter tail=left year=2026 n_pool=16293 seats=356 seat_share=0.021850 independent=253 ind_share_of_pool=0.015528 compression_ind_per_seat=0.7107 seats_per_ind=1.4071 ind_codes=225
+DEDUP AB_inter tail=left year=ALL n_pool=32027 seats=403 seat_share=0.012583 independent=287 ind_share_of_pool=0.008961 compression_ind_per_seat=0.7122 seats_per_ind=1.4042 ind_codes=255
+DEDUP AB_inter tail=right year=2024 n_pool=8997 seats=9 seat_share=0.001000 independent=9 ind_share_of_pool=0.001000 compression_ind_per_seat=1.0000 seats_per_ind=1.0000 ind_codes=9
+DEDUP AB_inter tail=right year=2025 n_pool=6737 seats=29 seat_share=0.004305 independent=16 ind_share_of_pool=0.002375 compression_ind_per_seat=0.5517 seats_per_ind=1.8125 ind_codes=16
+DEDUP AB_inter tail=right year=2026 n_pool=16293 seats=41 seat_share=0.002516 independent=28 ind_share_of_pool=0.001719 compression_ind_per_seat=0.6829 seats_per_ind=1.4643 ind_codes=28
+DEDUP AB_inter tail=right year=ALL n_pool=32027 seats=79 seat_share=0.002467 independent=53 ind_share_of_pool=0.001655 compression_ind_per_seat=0.6709 seats_per_ind=1.4906 ind_codes=53
+DEDUP A_only tail=left year=2024 n_pool=13426 seats=34 seat_share=0.002532 independent=26 ind_share_of_pool=0.001937 compression_ind_per_seat=0.7647 seats_per_ind=1.3077 ind_codes=24
+DEDUP A_only tail=left year=2025 n_pool=17026 seats=15 seat_share=0.000881 independent=10 ind_share_of_pool=0.000587 compression_ind_per_seat=0.6667 seats_per_ind=1.5000 ind_codes=9
+DEDUP A_only tail=left year=2026 n_pool=34609 seats=275 seat_share=0.007946 independent=193 ind_share_of_pool=0.005577 compression_ind_per_seat=0.7018 seats_per_ind=1.4249 ind_codes=180
+DEDUP A_only tail=left year=ALL n_pool=65061 seats=324 seat_share=0.004980 independent=229 ind_share_of_pool=0.003520 compression_ind_per_seat=0.7068 seats_per_ind=1.4148 ind_codes=212
+DEDUP A_only tail=right year=2024 n_pool=13426 seats=16 seat_share=0.001192 independent=14 ind_share_of_pool=0.001043 compression_ind_per_seat=0.8750 seats_per_ind=1.1429 ind_codes=14
+DEDUP A_only tail=right year=2025 n_pool=17026 seats=15 seat_share=0.000881 independent=12 ind_share_of_pool=0.000705 compression_ind_per_seat=0.8000 seats_per_ind=1.2500 ind_codes=12
+DEDUP A_only tail=right year=2026 n_pool=34609 seats=33 seat_share=0.000954 independent=26 ind_share_of_pool=0.000751 compression_ind_per_seat=0.7879 seats_per_ind=1.2692 ind_codes=26
+DEDUP A_only tail=right year=ALL n_pool=65061 seats=64 seat_share=0.000984 independent=52 ind_share_of_pool=0.000799 compression_ind_per_seat=0.8125 seats_per_ind=1.2308 ind_codes=52
+DEDUP B_only tail=left year=2024 n_pool=33697 seats=145 seat_share=0.004303 independent=90 ind_share_of_pool=0.002671 compression_ind_per_seat=0.6207 seats_per_ind=1.6111 ind_codes=86
+DEDUP B_only tail=left year=2025 n_pool=27488 seats=150 seat_share=0.005457 independent=63 ind_share_of_pool=0.002292 compression_ind_per_seat=0.4200 seats_per_ind=2.3810 ind_codes=52
+DEDUP B_only tail=left year=2026 n_pool=46782 seats=1376 seat_share=0.029413 independent=638 ind_share_of_pool=0.013638 compression_ind_per_seat=0.4637 seats_per_ind=2.1567 ind_codes=497
+DEDUP B_only tail=left year=ALL n_pool=107967 seats=1671 seat_share=0.015477 independent=791 ind_share_of_pool=0.007326 compression_ind_per_seat=0.4734 seats_per_ind=2.1125 ind_codes=598
+DEDUP B_only tail=right year=2024 n_pool=33697 seats=57 seat_share=0.001692 independent=32 ind_share_of_pool=0.000950 compression_ind_per_seat=0.5614 seats_per_ind=1.7812 ind_codes=32
+DEDUP B_only tail=right year=2025 n_pool=27488 seats=72 seat_share=0.002619 independent=42 ind_share_of_pool=0.001528 compression_ind_per_seat=0.5833 seats_per_ind=1.7143 ind_codes=42
+DEDUP B_only tail=right year=2026 n_pool=46782 seats=116 seat_share=0.002480 independent=60 ind_share_of_pool=0.001283 compression_ind_per_seat=0.5172 seats_per_ind=1.9333 ind_codes=60
+DEDUP B_only tail=right year=ALL n_pool=107967 seats=245 seat_share=0.002269 independent=134 ind_share_of_pool=0.001241 compression_ind_per_seat=0.5469 seats_per_ind=1.8284 ind_codes=133
+DEDUP base_control tail=left year=2024 n_pool=552398 seats=6253 seat_share=0.011320 independent=2255 ind_share_of_pool=0.004082 compression_ind_per_seat=0.3606 seats_per_ind=2.7729 ind_codes=1324
+DEDUP base_control tail=left year=2025 n_pool=704331 seats=4129 seat_share=0.005862 independent=1720 ind_share_of_pool=0.002442 compression_ind_per_seat=0.4166 seats_per_ind=2.4006 ind_codes=1280
+DEDUP base_control tail=left year=2026 n_pool=634905 seats=16380 seat_share=0.025799 independent=4541 ind_share_of_pool=0.007152 compression_ind_per_seat=0.2772 seats_per_ind=3.6071 ind_codes=1913
+DEDUP base_control tail=left year=ALL n_pool=1891634 seats=26762 seat_share=0.014148 independent=8516 ind_share_of_pool=0.004502 compression_ind_per_seat=0.3182 seats_per_ind=3.1426 ind_codes=2440
+DEDUP base_control tail=right year=2024 n_pool=552398 seats=1690 seat_share=0.003059 independent=506 ind_share_of_pool=0.000916 compression_ind_per_seat=0.2994 seats_per_ind=3.3399 ind_codes=425
+DEDUP base_control tail=right year=2025 n_pool=704331 seats=2425 seat_share=0.003443 independent=634 ind_share_of_pool=0.000900 compression_ind_per_seat=0.2614 seats_per_ind=3.8249 ind_codes=507
+DEDUP base_control tail=right year=2026 n_pool=634905 seats=1779 seat_share=0.002802 independent=504 ind_share_of_pool=0.000794 compression_ind_per_seat=0.2833 seats_per_ind=3.5298 ind_codes=386
+DEDUP base_control tail=right year=ALL n_pool=1891634 seats=5894 seat_share=0.003116 independent=1644 ind_share_of_pool=0.000869 compression_ind_per_seat=0.2789 seats_per_ind=3.5852 ind_codes=1080
+RECONCILE_OK tail seats/rates vs 4839 (403/79,324/64,1671/245; 1.26/0.25,0.50/0.10,1.55/0.23 pct)
+CONCLUSION: 4839尾部重复码去重只记录:交集 A∩B左尾403席→287独立事件(压缩比0.712,占池0.90%) 右尾79席→53独立事件(压缩比0.671,占池0.17%)；A独有左尾324席→229独立事件(压缩比0.707,占池0.35%) 右尾64席→52独立事件(压缩比0.812,占池0.08%)；B独有左尾1671席→791独立事件(压缩比0.473,占池0.73%) 右尾245席→134独立事件(压缩比0.547,占池0.12%)@0.5%后续10日,同代码同池同尾别入场间隔<10交易日贪心合并;独立事件仍远左多右少、三池中位均为负(交集-0.40%/A独有-0.38%/B独有-0.50%),追涨证伪、不作买信号不选优,formal_pass=0。
+wrote report.md
