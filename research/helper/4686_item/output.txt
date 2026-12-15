@@ -1,0 +1,182 @@
+== gap文件核查 ==
+gap_20261214.csv: rows=3191 cols=['date', 'symbol', 'open', 'high', 'low', 'close', 'volume_shares', 'prev_close'] dates=['2026-12-14'] has_amount=False has_isST=False
+gap_20261215.csv: rows=3191 cols=['date', 'symbol', 'open', 'high', 'low', 'close', 'volume_shares', 'prev_close'] dates=['2026-12-15'] has_amount=False has_isST=False
+
+== 主文件 ==
+rows=2319620 date_min=2023-12-12 date_max=2026-12-15 codes=3282 trading_days=729
+main rows on 2026-12-14: 3191  (gap文件同日行数见上, 已在主文件内则不合并防重复)
+main rows on 2026-12-15: 3191  (gap文件同日行数见上, 已在主文件内则不合并防重复)
+cols=['date', 'code', 'symbol', 'open', 'high', 'low', 'close', 'volume', 'amount', 'prev_close', 'isST', 'turnover', 'source']
+prefix counts: {'000': 304645, '001': 76193, '002': 673814, '003': 30595, '600': 553253, '601': 163530, '603': 435461, '605': 82129}
+isST value counts (incl NaN): {0.0: 2216247, 1.0: 87416, nan: 15957}
+amount missing=18085 volume missing=2114 close missing=0
+
+== VWAP代理=amount/volume 量纲验证 ==
+vwap computable rows=2301535 / 2319620 (99.2203%)
+vwap/close percentiles: {'p0.1': 0.9404, 'p1': 0.9658, 'p5': 0.983, 'p25': 0.9951, 'p50': 1.0007, 'p75': 1.0073, 'p95': 1.1783, 'p99': 1.5273, 'p99.9': 10.1052}
+share vwap/close in [0.9,1.1]: 94.7762%
+share vwap/close in [0.5,2.0]: 99.4717%
+share vwap/close in [0.1,10.0]: 99.8939%
+close median=9.7000 vwap median=9.8843 -> 同量级(元/股), 非手/股错位100倍
+
+== 价>=3门槛两口径行级盘点 (close与vwap均可算) ==
+both computable=2301535
+close<3 & vwap>=3 (误剔候选): 6597
+close>=3 & vwap<3 (反向): 1976
+close<3 & vwap<3: 156442
+close>=3 & vwap>=3: 2136520
+close<3 total (incl vwap missing): 166148  of which vwap missing: 3109
+误剔候选 distinct codes=448 date_range=2023-12-12..2026-12-08
+误剔候选 by year: {2023: 282, 2024: 3175, 2025: 2312, 2026: 828}
+误剔候选 isST counts: {0.0: 3376, 1.0: 3221}
+误剔候选 close: min=0.1883 median=2.1585 max=2.9989
+误剔候选 vwap:  min=3.0001 median=4.0050 max=23.5404
+误剔候选 vwap/close median=2.0146 p90=24.4018 max=43.8009
+题面5315行对账: 原始定义close<3&vwap>=3=6597; 附加vwap/close>=1.1时=5309; isST==0子集=3376; 题面5315来源未核实, 本项以原始定义6597为准
+误剔候选 top10 codes (code:rows): {'002898': 575, '000004': 570, '605081': 564, '600193': 529, '600608': 435, '002808': 403, '002336': 252, '000615': 140, '603003': 131, '600165': 129}
+反向行 distinct codes=453 close median=3.0100 vwap median=2.9843 by year={2023: 29, 2024: 895, 2025: 549, 2026: 503}
+
+== (A) W4池代理漏斗 ==
+口径: s=信号日(买入日d上一行); ret_s=close_s/prev_close_s-1>=9.5%; ret_{s-1},ret_{s-2}<9.5%; rp60_s<=0.5(满60行); gap_d=open_d/close_s-1 in [-4%,-3%]; 主板; isST_s==0且isST_d==0(fail-closed)
+  全部行(候选买入日d): 2319620
+  主板前缀: 2319620
+  有信号日s: 2316338
+  ret_s>=9.5% (前日涨停代理): 44896
+  前2日无涨停(ret<9.5%,缺失剔): 31776
+  rp60_s<=0.5 (满60行,缺失剔): 6510
+  gap_d in [-4%,-3%]: 134
+  isST_s==0且isST_d==0 fail-closed = 无价门槛基池: 127
+基池 date_range=2024-04-19..2026-12-04 codes=124
+
+-- W4价门槛对比 [主口径:信号日s价门槛(买入前已知)] 基池=127 --
+  close>=3 入选=116 (91.3386% of基池)
+  vwap>=3  入选=116 (91.3386% of基池)  其中vwap缺失被剔=0
+  两口径都入选=116 仅close入选=0 仅vwap入选(被close误剔救回)=0 都不入选=11
+  救回占vwap池=0.0000%  救回占基池=0.0000%
+
+-- W4价门槛对比 [诊断口径:买入日d价门槛(close_d买入时未知,含未来信息,仅诊断)] 基池=127 --
+  close>=3 入选=115 (90.5512% of基池)
+  vwap>=3  入选=116 (91.3386% of基池)  其中vwap缺失被剔=0
+  两口径都入选=115 仅close入选=0 仅vwap入选(被close误剔救回)=1 都不入选=11
+  救回占vwap池=0.8621%  救回占基池=0.7874%
+  d日救回明细(买入日,code,close_s,vwap_s,close_d,vwap_d,gap_d):
+    2025-04-16 600421 close_s=3.2100 vwap_s=6.3755 close_d=2.9650 vwap_d=6.0701 gap_d=-3.58%
+
+-- W4双日(s且d)价门槛: close双日入选=115 vwap双日入选=116 仅vwap双日=1
+
+== (B) 每日10日涨幅top20漏斗 ==
+口径: gain10=close_t/close_{t-10行}-1(同股); 主板; isST==0 fail-closed; 价>=3门槛在t日 close vs vwap
+  全部行=2319620 主板+isST==0+gain10可算=2184407 dates=714 range=2023-12-26..2026-12-08
+  其中 close<3&vwap>=3 行=3251 close>=3&vwap<3 行=1757 vwap缺失=473
+  close>=3 可选池行=2057205  vwap>=3 可选池行=2058492
+
+-- top20 主口径(先价门槛后排名) days=714 --
+  close口径总席位=14280 vwap口径总席位=14280 交集=14217 仅close=63 仅vwap=63
+  有成员差异的天数=62 (8.6835%) 单日最大替换数=2 差异席位占close席位=0.4412%
+  差异日明细(日期: 仅vwap入选codes / 仅close入选codes):
+    2024-02-26: only_vwap=['600225'] only_close=['002611']
+    2024-02-27: only_vwap=['600225'] only_close=['600579']
+    2024-03-12: only_vwap=['000008'] only_close=['600133']
+    2024-03-19: only_vwap=['002645'] only_close=['600439']
+    2024-03-22: only_vwap=['600165'] only_close=['603023']
+    2024-03-25: only_vwap=['600165'] only_close=['603221']
+    2024-03-26: only_vwap=['600165'] only_close=['603721']
+    2024-03-27: only_vwap=['600165'] only_close=['603709']
+    2024-03-29: only_vwap=['600165'] only_close=['603050']
+    2024-04-01: only_vwap=['600165'] only_close=['002869']
+    2024-04-02: only_vwap=['600165'] only_close=['000903']
+    2024-05-15: only_vwap=['605081'] only_close=['603713']
+    2024-05-21: only_vwap=['000517'] only_close=['603099']
+    2024-05-22: only_vwap=['000517'] only_close=['603506']
+    2024-05-23: only_vwap=['000517'] only_close=['000628']
+    2024-06-28: only_vwap=['000004'] only_close=['600601']
+    2024-07-04: only_vwap=['600421'] only_close=['000679']
+    2024-07-05: only_vwap=['002713'] only_close=['003005']
+    2024-07-08: only_vwap=['605081'] only_close=['600185']
+    2024-07-09: only_vwap=['605081'] only_close=['002075']
+    2024-07-10: only_vwap=['605081'] only_close=['002075']
+    2024-07-11: only_vwap=['605081'] only_close=['600489']
+    2024-07-12: only_vwap=['605081'] only_close=['000049']
+    2024-07-17: only_vwap=['600626'] only_close=['605117']
+    2024-07-22: only_vwap=['000004'] only_close=['002410']
+    2024-07-24: only_vwap=['000004'] only_close=['600243']
+    2024-07-26: only_vwap=['000695'] only_close=['002685']
+    2024-07-31: only_vwap=['600187'] only_close=['600830']
+    2024-08-05: only_vwap=['000016'] only_close=['603373']
+    2024-08-16: only_vwap=['603215'] only_close=['002370']
+    2024-08-19: only_vwap=['001287'] only_close=['600187']
+    2024-08-22: only_vwap=['002547'] only_close=['002369']
+    2024-08-27: only_vwap=['002547'] only_close=['000020']
+    2024-08-29: only_vwap=['002866'] only_close=['002547']
+    2024-09-02: only_vwap=['002468'] only_close=['000068']
+    2024-09-05: only_vwap=['603189'] only_close=['601515']
+    2024-09-11: only_vwap=['002468'] only_close=['000536']
+    2024-09-12: only_vwap=['603196'] only_close=['000627']
+    2024-09-23: only_vwap=['000004'] only_close=['603316']
+    2024-09-24: only_vwap=['000004'] only_close=['605086']
+    2024-10-14: only_vwap=['600225'] only_close=['002134']
+    2024-10-15: only_vwap=['600225'] only_close=['002987']
+    2024-10-16: only_vwap=['600225'] only_close=['002628']
+    2024-10-17: only_vwap=['600225'] only_close=['002685']
+    2024-10-18: only_vwap=['600225'] only_close=['002272']
+    2024-11-04: only_vwap=['002717'] only_close=['603117']
+    2024-11-12: only_vwap=['600593'] only_close=['000564']
+    2024-12-04: only_vwap=['603278'] only_close=['002482']
+    2024-12-09: only_vwap=['002681'] only_close=['600545']
+    2024-12-10: only_vwap=['603717'] only_close=['000981']
+    2024-12-11: only_vwap=['002354'] only_close=['000981']
+    2024-12-16: only_vwap=['603389'] only_close=['000981']
+    2025-09-19: only_vwap=['600162'] only_close=['605289']
+    2025-11-04: only_vwap=['603686'] only_close=['000620']
+    2025-11-24: only_vwap=['000505'] only_close=['002285']
+    2026-03-02: only_vwap=['002470'] only_close=['600026']
+    2026-03-18: only_vwap=['605286'] only_close=['002323']
+    2026-03-20: only_vwap=['600370'] only_close=['603687']
+    2026-04-15: only_vwap=['600743'] only_close=['002947']
+    2026-07-17: only_vwap=['002379', '600428'] only_close=['600162', '600227']
+    2026-09-21: only_vwap=['601811'] only_close=['002285']
+    2026-09-30: only_vwap=['002242'] only_close=['002285']
+
+-- top20 敏感性(先无门槛排名后价门槛) days=714 总席位=14280 --
+  close<3 被剔席位=397 (涉及226天)  vwap<3或缺失 被剔席位=384 (涉及218天)
+  其中 close剔但vwap>=3 (误剔席位)=37
+    2024-02-26 600225 close=1.9900 vwap=3.9800 gain10=46.86%
+    2024-02-27 600225 close=2.0250 vwap=3.9382 gain10=65.98%
+    2024-03-12 000008 close=2.9000 vwap=3.0039 gain10=33.03%
+    2024-03-22 600165 close=2.2202 vwap=3.0100 gain10=52.79%
+    2024-03-25 600165 close=2.4415 vwap=3.1848 gain10=59.90%
+    2024-03-26 600165 close=2.6850 vwap=3.6226 gain10=70.09%
+    2024-03-27 600165 close=2.9505 vwap=4.0000 gain10=91.39%
+    2024-03-29 600165 close=2.9210 vwap=4.3420 gain10=81.65%
+    2024-04-01 600165 close=2.6259 vwap=3.5600 gain10=60.36%
+    2024-04-02 600165 close=2.3604 vwap=3.2000 gain10=41.59%
+    2024-05-15 605081 close=2.6766 vwap=13.2854 gain10=31.33%
+    2024-05-21 000517 close=2.8803 vwap=3.2426 gain10=32.66%
+    2024-05-22 000517 close=2.8103 vwap=3.2676 gain10=32.64%
+    2024-06-28 000004 close=1.1387 vwap=11.0751 gain10=23.96%
+    2024-07-05 002713 close=2.5261 vwap=3.2500 gain10=49.08%
+    2024-07-09 605081 close=2.7710 vwap=13.2746 gain10=22.34%
+    2024-07-10 605081 close=2.8553 vwap=14.0896 gain10=25.84%
+    2024-07-11 605081 close=2.7971 vwap=13.8095 gain10=25.95%
+    2024-07-17 600626 close=2.9800 vwap=3.2746 gain10=20.16%
+    2024-07-22 000004 close=1.2121 vwap=12.3368 gain10=27.73%
+    2024-07-24 000004 close=1.2140 vwap=12.1763 gain10=24.85%
+    2024-07-31 600187 close=2.7500 vwap=3.0586 gain10=78.57%
+    2024-08-05 000016 close=2.9500 vwap=3.1447 gain10=40.48%
+    2024-08-22 002547 close=2.9100 vwap=3.0177 gain10=18.29%
+    2024-08-27 002547 close=2.9500 vwap=3.0421 gain10=21.90%
+    2024-09-23 000004 close=1.5711 vwap=16.0600 gain10=34.39%
+    2024-09-24 000004 close=1.5907 vwap=16.9921 gain10=39.33%
+    2024-10-14 600225 close=1.6150 vwap=3.1451 gain10=63.96%
+    2024-10-15 600225 close=1.7500 vwap=3.4948 gain10=61.29%
+    2024-10-16 600225 close=1.6400 vwap=3.2989 gain10=53.27%
+    2024-10-17 600225 close=1.7400 vwap=3.3701 gain10=64.93%
+    2024-10-18 600225 close=1.7300 vwap=3.4325 gain10=59.45%
+    2024-11-04 002717 close=2.8125 vwap=3.1857 gain10=73.08%
+    2025-09-19 600162 close=2.9900 vwap=3.0686 gain10=74.85%
+    2026-03-02 002470 close=2.9100 vwap=3.0977 gain10=43.35%
+    2026-03-20 600370 close=2.9600 vwap=3.0853 gain10=28.14%
+    2026-04-15 600743 close=2.8900 vwap=3.1188 gain10=49.74%
+
+== 结论标记 ==
+formal_pass=0; 本项只量化价门槛污染, 无策略收益/五线/分半判定; 实际价口径未核实(VWAP为代理); 不改历史结论
