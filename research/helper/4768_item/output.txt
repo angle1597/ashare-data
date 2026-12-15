@@ -1,0 +1,37 @@
+== A. name snapshots *_task/snapshot_2026-*.csv ==
+  files=8
+  4033_task/snapshot_2026-12-15.csv rows=3191 dates=['2026-12-15'] fields=['date', 'symbol', 'name', 'name_has_ST', 'fetch_ts', 'source'] name_has_ST=139 empty_name=0 dup=0 fetch_ts=2026-12-15T06:37:15+08:00..2026-12-15T06:38:30+08:00 src=['sina_hq_name_snapshot'] pre0925_same_day=1
+  4072_task/snapshot_2026-12-15.csv rows=3191 dates=['2026-12-15'] fields=['date', 'symbol', 'name', 'name_has_ST', 'fetch_ts', 'source'] name_has_ST=139 empty_name=0 dup=0 fetch_ts=2026-12-15T07:49:04+08:00..2026-12-15T07:50:11+08:00 src=['sina_hq_name_snapshot'] pre0925_same_day=1
+  4083_task/snapshot_2026-12-15_run2.csv rows=3191 dates=['2026-12-15'] fields=['date', 'symbol', 'name', 'name_has_ST', 'fetch_ts', 'source'] name_has_ST=139 empty_name=0 dup=0 fetch_ts=2026-12-15T08:34:25+08:00..2026-12-15T08:35:46+08:00 src=['sina_hq_name_snapshot'] pre0925_same_day=1
+  4113_task/snapshot_2026-12-15_midday.csv rows=3191 dates=['2026-12-15'] fields=['date', 'symbol', 'name', 'name_has_ST', 'fetch_ts', 'source'] name_has_ST=139 empty_name=0 dup=0 fetch_ts=2026-12-15T09:52:20+08:00..2026-12-15T09:53:29+08:00 src=['sina_hq_name_snapshot'] pre0925_same_day=0
+  4119_task/snapshot_2026-12-15_afternoon.csv rows=3191 dates=['2026-12-15'] fields=['date', 'symbol', 'name', 'name_has_ST', 'fetch_ts', 'source'] name_has_ST=139 empty_name=0 dup=0 fetch_ts=2026-12-15T10:14:40+08:00..2026-12-15T10:15:46+08:00 src=['sina_hq_name_snapshot'] pre0925_same_day=0
+  4123_task/snapshot_2026-12-15_evening.csv rows=3191 dates=['2026-12-15'] fields=['date', 'symbol', 'name', 'name_has_ST', 'fetch_ts', 'source'] name_has_ST=139 empty_name=0 dup=0 fetch_ts=2026-12-15T10:42:02+08:00..2026-12-15T10:43:21+08:00 src=['sina_hq_name_snapshot'] pre0925_same_day=0
+  4133_task/snapshot_2026-12-15_late.csv rows=3191 dates=['2026-12-15'] fields=['date', 'symbol', 'name', 'name_has_ST', 'fetch_ts', 'source'] name_has_ST=139 empty_name=0 dup=0 fetch_ts=2026-12-15T10:59:42+08:00..2026-12-15T11:00:50+08:00 src=['sina_hq_name_snapshot'] pre0925_same_day=0
+  4138_task/snapshot_2026-12-15_4138.csv rows=3191 dates=['2026-12-15'] fields=['date', 'symbol', 'name', 'name_has_ST', 'fetch_ts', 'source'] name_has_ST=139 empty_name=0 dup=0 fetch_ts=2026-12-15T11:09:13+08:00..2026-12-15T11:10:20+08:00 src=['sina_hq_name_snapshot'] pre0925_same_day=0
+  distinct_snapshot_dates=['2026-12-15']
+  dates_with_pre0925_snapshot=['2026-12-15']
+  all_maps_identical=1
+== B. other-format snapshot 2697_task (Sina Market_Center dump) ==
+  exists=1 rows=5222 fields=['snapshot_date', 'fetch_time_cst', 'symbol', 'code', 'name', 'trade', 'settlement', 'open', 'high', 'low', 'volume', 'amount', 'turnoverratio', 'ticktime', 'changepercent', 'pricechange', 'mktcap', 'nmc', 'per', 'pb', 'buy', 'sell']
+  snapshot_date=['2026-12-14'] fetch_time_cst=['2026-12-14 18:14:09']..['2026-12-14 18:14:09'] has_fetch_ts_col=0 has_name_has_ST_col=0
+  mainboard_prefix_rows=3193 mainboard_name_ST_derived=140 pre0925_same_day=0 (fetch 18:14 post-close; per 4763 crit.1 next-day-signal only, must label)
+  manifest mainboard_prefix_rows=3193 mainboard_st_name_n=140 usable=True fetch=2026-12-14 18:14:09..2026-12-14 18:17:11
+== C. collection scripts (local files only) ==
+  4033_task/run.py exists=1 bytes=10108 markers=sina_hq_name_snapshot:1,fetch_ts:1,403/429:1
+  2697_task/run.py exists=1 bytes=14308 markers=No cron wiring:1,fetch_time_cst:1,sina-snapshot:1
+  sina_snapshot_canonical_dir_exists=0 (2697 default outdir; absent => that script not run daily into canonical dir)
+  snapshot_2026-12-16_files=0 (checked 2026-12-16 pre-open; 09:25 deadline today still ahead at check time, unverified later)
+== D. daily auto-landing cron evidence (local cron files only, cron not modified) ==
+  cron_files_scanned=25 files_mentioning_snapshot=0 []
+  note: local cron definition files only; live cron registry not checked (per task scope) -> unverified beyond files
+== E. baostock reference tail (overlap feasibility) ==
+  baostock_last_date=2026-12-08 panel_syms=3446 isST_true_last=140
+  snapshot_dates_all_formats=['2026-12-14', '2026-12-15'] same_day_overlap_with_baostock=[] overlap_days=0
+== F. gap vs 4763 criteria ==
+  crit1 overlap>=3 + fetch<09:25: FAIL (overlap_days=0; only 2026-12-15 has pre-09:25 name snapshots x3 of 8; 12-14 is 18:14 post-close, next-day only)
+  crit2 coverage>=99%: UNVERIFIED per-day (12-15 drill 3191/3191 per 4758/4763; 12-14 mainboard 3193 vs same-day daily rows not re-scanned here)
+  crit3 agreement>=99.9%: UNVERIFIED same-day (only non-same-day drill 99.969% in 4763)
+  crit4 unexplained_FN=0: UNVERIFIED same-day (drill FN=0 non-same-day; sh603778 FP cause unverified)
+  crit7 forward-only/no-backfill: BLOCKED days 2026-12-09,10,11,14 stay BLOCKED (12-14 post-close snapshot does not revive 12-14 paper)
+  auto_daily_landing: NO local cron evidence; snapshots are per-task manual runs scattered in *_task dirs, no canonical daily dir
+  formal_pass=0 paper=0/30 HOLD=1 backfill_allowed=0
