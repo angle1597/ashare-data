@@ -4201,3 +4201,24 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 4088. 评分板今日排除记录实跑：按4067模板记录今日首板评分<60排除（无当日板标未核实不造数，评分只作排除不作买入信号）。交付 research/helper/4088_评分板今日排除记录/（report.md固定表头＋run.py＋output.txt，可复跑命令）。
 4089. 62纸面盘中信号复核：按4082口径复核信号门（isST/爆发日/候选数）fail-closed记账不下单。交付 research/helper/4089_62纸面盘中复核/（report.md固定表头＋run.py＋output.txt，可复跑命令）。
 4090. DAILY_2026-12-15汇总更新：4086-4089打勾/过线候选状态/当日第一优先。交付 research/helper/4090_topic/（report.md、run.py、output.txt）。
+
+4091. 回购公告后20/60日超额收益分格（四格合并表，扣0.5%，两段、对照组、按周t值）。交付 research/helper/4091_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
+4092. 回购金额占市值分档×后续收益单调性检验。交付 research/helper/4092_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
+4093. 回购进度公告（实施/完成）与首次公告的收益差对照。交付 research/helper/4093_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
+4094. 62冷门池候选数逐日时序与门状态漂移记录（12-14起）。交付 research/helper/4094_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
+4095. 62规则剔涨停封死票后的可成交率统计（开盘一字占比）。交付 research/helper/4095_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
+4096. isST快照三次差异台账：摘帽/戴帽事件对62候选影响。交付 research/helper/4096_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
+4097. W4开盘带格邻域稳健性：[0.95,0.98]网格×rp60阈值，扣0.5%。交付 research/helper/4097_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
+4098. W4滑点敏感：0.25/0.5/1%三档＋竞价价偏移0.3%。交付 research/helper/4098_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
+4099. W4资金容量：5万/20万/100万按当日成交额5%上限的可成交比例。交付 research/helper/4099_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
+4100. W4逐年拆分与最差年份回撤，含退市股。交付 research/helper/4100_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
+4101. 冷门池×低换手分位交叉：主板、非ST、≥3元，持1日/3日/5日。交付 research/helper/4101_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
+4102. 最近财报不亏口径泄露检查：财报披露日对齐（公告日而非报告期）。交付 research/helper/4102_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
+4103. 随机对照重抽1000次：62规则 vs 同数量随机主板票的收益分布分位。交付 research/helper/4103_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
+4104. K1/K2考题复算复核：用当前数据重跑并写入偏差说明。交付 research/helper/4104_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
+4105. 滚动样本外：62规则12个月训练/3个月测试窗口逐窗结果。交付 research/helper/4105_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
+4106. T+1与涨跌停约束敏感：次日跌停卖不出的比例与损失估计。交付 research/helper/4106_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
+4107. 连板/首板评分板排除规则回测：评分<60排除对基线回撤的影响。交付 research/helper/4107_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
+4108. 北向持股季度版与冷门池交叉重做（若数据仍0行则标注未做）。交付 research/helper/4108_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
+4109. 纸面跟踪周报模板：候选数、门状态、扣0.5%净收益、累计、判别进度。交付 research/helper/4109_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
+4110. DAILY_2026-12-16汇总更新与4091-4109打勾、第一优先、阻塞项。交付 research/helper/4110_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
