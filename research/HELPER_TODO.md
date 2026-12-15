@@ -4333,8 +4333,14 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 4204. W4纯跳空逐笔与周口径差异描述：2026H2逐笔均值 vs 周均值权重差来源，只描述不设门不调参。交付 research/helper/4204_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 12:44 2026H2逐笔-1.5204% vs 周-1.4868%差-0.0336pp为权重对消残差r(k,m)=-0.029，只描述，formal_pass=0（4204_topic）。
 4205. DAILY_2026-12-15汇总更新：4201-4204打勾/过线候选状态/当日第一优先。交付 research/helper/4205_topic/（report.md、run.py、output.txt）。 ✅ 2026-12-15 12:44 DAILY六十一更今日打勾415（快照时4201-4205进行中，本行打勾时已全完成）、无新过线正式主线0、62/548纸面0/30，formal_pass=0（4205_topic）。
 
-4206. isST启用门槛G2证据产出规格：4196清单下G2关键词漏检率验收物格式/分母口径/判定命令预注册，只写规格不启用信号。交付 research/helper/4206_topic/（report.md固定表头＋run.py＋output.txt）。
-4207. 62纸面信号复核（续）：按4202口径复核信号门（isST/爆发日/候选数）fail-closed记账不下单。交付 research/helper/4207_topic/（report.md固定表头＋run.py＋output.txt）。
-4208. premLT20追加器前置字段缺口核查：4203的gap缺amount/isST/turnover三字段本地可得源与口径核查，只核查不写面板不造数。交付 research/helper/4208_topic/（report.md固定表头＋run.py＋output.txt）。
-4209. W4纯跳空2026H2逐笔分布分位描述：分位/尾部笔数与周口径对照，只描述不设门不调参。交付 research/helper/4209_topic/（report.md固定表头＋run.py＋output.txt）。
-4210. DAILY_2026-12-15汇总更新：4206-4209打勾/过线候选状态/当日第一优先。交付 research/helper/4210_topic/（report.md、run.py、output.txt）。
+4206. isST启用门槛G2证据产出规格：4196清单下G2关键词漏检率验收物格式/分母口径/判定命令预注册，只写规格不启用信号。交付 research/helper/4206_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 12:52 G2证据规格预注册（汇总10项+明细9字段、主分母=真阳性+漏检、漏检率阈值未核实不擅定、C1–C10），满足0/9不启用，formal_pass=0（4206_topic）。
+4207. 62纸面信号复核（续）：按4202口径复核信号门（isST/爆发日/候选数）fail-closed记账不下单。交付 research/helper/4207_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 12:52 与4202零变化信号日12-14 isST=0/3191缺4日、影子3只未核实余量17、正式候选0 NO_GO纸面0/30，formal_pass=0（4207_topic）。
+4208. premLT20追加器前置字段缺口核查：4203的gap缺amount/isST/turnover三字段本地可得源与口径核查，只核查不写面板不造数。交付 research/helper/4208_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 12:52 同口径amount/isST/turnover只可得12-09一日、12-10/11本地无源、12-14快照口径未核实，HOLD不变，formal_pass=0（4208_topic）。
+4209. W4纯跳空2026H2逐笔分布分位描述：分位/尾部笔数与周口径对照，只描述不设门不调参。交付 research/helper/4209_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 12:52 2026H2纯跳空n=53中位-1.480%、≤-3%占18.9%、≥+3%仅1笔、周口径两尾压窄，只描述，formal_pass=0（4209_topic）。
+4210. DAILY_2026-12-15汇总更新：4206-4209打勾/过线候选状态/当日第一优先。交付 research/helper/4210_topic/（report.md、run.py、output.txt）。 ✅ 2026-12-15 12:52 DAILY六十二更今日打勾420（快照时4206-4210进行中，本行打勾时已全完成）、无新过线正式主线0、62/548纸面0/30，formal_pass=0（4210_topic）。
+
+4211. isST启用门槛G3证据产出规格：4196清单下G3验收物格式/口径对齐/判定命令预注册，只写规格不启用信号。交付 research/helper/4211_topic/（report.md固定表头＋run.py＋output.txt）。
+4212. 62纸面信号复核（续）：按4207口径复核信号门（isST/爆发日/候选数）fail-closed记账不下单。交付 research/helper/4212_topic/（report.md固定表头＋run.py＋output.txt）。
+4213. premLT20字段12-10/11缺口源探查：4208无源两日amount/isST/turnover本地替代源与口径对齐核查，只核查不写面板不造数。交付 research/helper/4213_topic/（report.md固定表头＋run.py＋output.txt）。
+4214. W4纯跳空2026H2左尾笔构成描述：≤-3%笔的时段/供给档/周分布（4209口径），只描述不设门不调参。交付 research/helper/4214_topic/（report.md固定表头＋run.py＋output.txt）。
+4215. DAILY_2026-12-15汇总更新：4211-4214打勾/过线候选状态/当日第一优先。交付 research/helper/4215_topic/（report.md、run.py、output.txt）。
