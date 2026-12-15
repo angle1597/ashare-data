@@ -1,0 +1,73 @@
+DATA rows=2316429 days=728 2023-12-12..2026-12-14 codes=3282 src=data-3y csv.gz
+CENTER 同4209/4194/4189 limit>=9.8% & t-1,t-2无涨停 & rp60<=0.5 & 非ST & C>=3 & gap[-4%,-3%] 买t+1开盘卖t+2收盘 cost=0.5% trial_count=1(只描述)
+PURE pure_gap=O[t+2]/C[t+1]-1 (毛段,成本不分摊); LEFT pure<=-3% (4209固定描述阈值,非门非扫描)
+SUPPLY 供给档=4189/4194候选/日(cand=入场日带前候选数)预固定0-4/5-9/10-14/15-19/20+; k=同ISO周笔数(4209周分组)
+NOTE 涨停>=9.8%近似; prev_close/除权口径未核实(4184样本pc_mismatch=0); 竞价以开盘代理滑点未核实
+FUNNEL limit_first=31280 nonST_price3=29403 rp60_le_0.5=5603 gap_finite_cand=5595 band=110 trades=110
+RECON n_all=110 vs4189_n=110 diff=0 n_2026H2=53 vs4209_53 diff=0 left_le_-3%=10 vs4209_10 diff=0 h2_entry_range=2026-07-02..2026-12-09
+H2_ALL n=53 weeks=20 pure_mean%=-1.520 pure_median%=-1.480 neg_trades=39/53
+LEFT n=10 share_of_53%=18.9 pure_mean%=-5.021 pure_median%=-3.999 min%=-9.539 max%=-3.000 sum_pp=-50.213 share_of_all_sum_pp%=62.3 (all_sum_pp=-80.580)
+REF4209 2026H2 n=53 pure_mean%=-1.520 pure_median%=-1.480 <=-3% 10/53 share%=18.9 sum_pp=-50.213 neg_trades=39/53 weeks=20
+COMP MONTH key left_n left_share% all_n all_share% left_rate_in_group%
+MONTH 2026-07 left=2/10 share%=20.0 | all=18/53 share%=34.0 | rate%=11.1
+MONTH 2026-08 left=1/10 share%=10.0 | all=12/53 share%=22.6 | rate%=8.3
+MONTH 2026-09 left=0/10 share%=0.0 | all=2/53 share%=3.8 | rate%=0.0
+MONTH 2026-10 left=2/10 share%=20.0 | all=4/53 share%=7.5 | rate%=50.0
+MONTH 2026-11 left=3/10 share%=30.0 | all=13/53 share%=24.5 | rate%=23.1
+MONTH 2026-12 left=2/10 share%=20.0 | all=4/53 share%=7.5 | rate%=50.0
+COMP QUARTER key left_n left_share% all_n all_share% left_rate_in_group%
+QUARTER 2026Q3 left=3/10 share%=30.0 | all=32/53 share%=60.4 | rate%=9.4
+QUARTER 2026Q4 left=7/10 share%=70.0 | all=21/53 share%=39.6 | rate%=33.3
+COMP SUPPLY_BIN key left_n left_share% all_n all_share% left_rate_in_group%
+SUPPLY_BIN 0-4 left=0/10 share%=0.0 | all=2/53 share%=3.8 | rate%=0.0
+SUPPLY_BIN 5-9 left=1/10 share%=10.0 | all=3/53 share%=5.7 | rate%=33.3
+SUPPLY_BIN 10-14 left=3/10 share%=30.0 | all=15/53 share%=28.3 | rate%=20.0
+SUPPLY_BIN 15-19 left=0/10 share%=0.0 | all=3/53 share%=5.7 | rate%=0.0
+SUPPLY_BIN 20+ left=6/10 share%=60.0 | all=30/53 share%=56.6 | rate%=20.0
+CAND left_cand_values=[7, 11, 11, 12, 22, 30, 30, 47, 62, 62] left_cand_mean=29.40 left_cand_median=26.0 all_cand_mean=31.49 all_cand_median=21.0 nonleft_cand_mean=31.98
+COMP K_WEEK_SIZE key left_n left_share% all_n all_share% left_rate_in_group%
+K_WEEK_SIZE 1 left=1/10 share%=10.0 | all=9/53 share%=17.0 | rate%=11.1
+K_WEEK_SIZE 2 left=1/10 share%=10.0 | all=4/53 share%=7.5 | rate%=25.0
+K_WEEK_SIZE 3 left=1/10 share%=10.0 | all=9/53 share%=17.0 | rate%=11.1
+K_WEEK_SIZE 4 left=3/10 share%=30.0 | all=12/53 share%=22.6 | rate%=25.0
+K_WEEK_SIZE 5 left=2/10 share%=20.0 | all=5/53 share%=9.4 | rate%=40.0
+K_WEEK_SIZE 6 left=1/10 share%=10.0 | all=6/53 share%=11.3 | rate%=16.7
+K_WEEK_SIZE 8 left=1/10 share%=10.0 | all=8/53 share%=15.1 | rate%=12.5
+K left_k_values=[1, 2, 3, 4, 4, 4, 5, 5, 6, 8] left_k_mean=4.20 all_k_mean=4.09
+COMP ISO_WEEK key left_n left_share% all_n all_share% left_rate_in_group%
+ISO_WEEK 2026W27 left=0/10 share%=0.0 | all=2/53 share%=3.8 | rate%=0.0
+ISO_WEEK 2026W28 left=1/10 share%=10.0 | all=3/53 share%=5.7 | rate%=33.3
+ISO_WEEK 2026W29 left=0/10 share%=0.0 | all=4/53 share%=7.5 | rate%=0.0
+ISO_WEEK 2026W30 left=0/10 share%=0.0 | all=1/53 share%=1.9 | rate%=0.0
+ISO_WEEK 2026W31 left=1/10 share%=10.0 | all=8/53 share%=15.1 | rate%=12.5
+ISO_WEEK 2026W32 left=0/10 share%=0.0 | all=1/53 share%=1.9 | rate%=0.0
+ISO_WEEK 2026W33 left=0/10 share%=0.0 | all=1/53 share%=1.9 | rate%=0.0
+ISO_WEEK 2026W34 left=1/10 share%=10.0 | all=4/53 share%=7.5 | rate%=25.0
+ISO_WEEK 2026W35 left=0/10 share%=0.0 | all=3/53 share%=5.7 | rate%=0.0
+ISO_WEEK 2026W36 left=0/10 share%=0.0 | all=3/53 share%=5.7 | rate%=0.0
+ISO_WEEK 2026W37 left=0/10 share%=0.0 | all=1/53 share%=1.9 | rate%=0.0
+ISO_WEEK 2026W38 left=0/10 share%=0.0 | all=1/53 share%=1.9 | rate%=0.0
+ISO_WEEK 2026W41 left=1/10 share%=10.0 | all=1/53 share%=1.9 | rate%=100.0
+ISO_WEEK 2026W43 left=0/10 share%=0.0 | all=1/53 share%=1.9 | rate%=0.0
+ISO_WEEK 2026W44 left=1/10 share%=10.0 | all=2/53 share%=3.8 | rate%=50.0
+ISO_WEEK 2026W45 left=2/10 share%=20.0 | all=5/53 share%=9.4 | rate%=40.0
+ISO_WEEK 2026W47 left=0/10 share%=0.0 | all=1/53 share%=1.9 | rate%=0.0
+ISO_WEEK 2026W48 left=1/10 share%=10.0 | all=6/53 share%=11.3 | rate%=16.7
+ISO_WEEK 2026W49 left=2/10 share%=20.0 | all=4/53 share%=7.5 | rate%=50.0
+ISO_WEEK 2026W50 left=0/10 share%=0.0 | all=1/53 share%=1.9 | rate%=0.0
+WEEK_SUMMARY left_weeks=8/20 weeks_with_left_share%=40.0 max_left_in_week=2 left_week_list=2026W28:1 2026W31:1 2026W34:1 2026W41:1 2026W44:1 2026W45:2 2026W48:1 2026W49:2
+ENTRY_DATES left_entry_dates=8 all_entry_dates=36 left_dates=2026-07-06:1 2026-07-27:1 2026-08-19:1 2026-10-09:1 2026-10-30:1 2026-11-05:2 2026-11-26:1 2026-12-04:2
+LEFT_LIST entry code pure% week k cand supply_bin
+LEFT 2026-11-05 603186 pure%=-9.539 2026W45 k=5 cand=62 bin=20+
+LEFT 2026-11-05 002436 pure%=-9.196 2026W45 k=5 cand=62 bin=20+
+LEFT 2026-10-09 603823 pure%=-5.485 2026W41 k=1 cand=7 bin=5-9
+LEFT 2026-11-26 002275 pure%=-5.093 2026W48 k=6 cand=22 bin=20+
+LEFT 2026-12-04 002809 pure%=-4.180 2026W49 k=4 cand=30 bin=20+
+LEFT 2026-10-30 603382 pure%=-3.818 2026W44 k=2 cand=12 bin=10-14
+LEFT 2026-08-19 600367 pure%=-3.460 2026W34 k=4 cand=11 bin=10-14
+LEFT 2026-07-06 601069 pure%=-3.315 2026W28 k=3 cand=47 bin=20+
+LEFT 2026-12-04 002915 pure%=-3.127 2026W49 k=4 cand=30 bin=20+
+LEFT 2026-07-27 002189 pure%=-3.000 2026W31 k=8 cand=11 bin=10-14
+LEFT_LIST_BY_DATE 2026-07-06:601069:-3.315%:2026W28:k=3:cand=47:20+ 2026-07-27:002189:-3.000%:2026W31:k=8:cand=11:10-14 2026-08-19:600367:-3.460%:2026W34:k=4:cand=11:10-14 2026-10-09:603823:-5.485%:2026W41:k=1:cand=7:5-9 2026-10-30:603382:-3.818%:2026W44:k=2:cand=12:10-14 2026-11-05:002436:-9.196%:2026W45:k=5:cand=62:20+ 2026-11-05:603186:-9.539%:2026W45:k=5:cand=62:20+ 2026-11-26:002275:-5.093%:2026W48:k=6:cand=22:20+ 2026-12-04:002809:-4.180%:2026W49:k=4:cand=30:20+ 2026-12-04:002915:-3.127%:2026W49:k=4:cand=30:20+
+NOTE 只描述: 未设门/未调参/未扫阈值/未跑五线与奇偶分半, 不报过线; 左尾10笔小样本, 构成份额为样本描述不外推
+formal_pass=0
