@@ -1,0 +1,48 @@
+4198 premLT20 panel-writer locator as_of=2026-12-15 formal_pass=0 mode=read_only_search_no_panel_write_no_network
+FUNNEL py_files_scanned=4922 literal_panel_write_hits=13 variable_path_writes_manual=3
+WRITE_HIT file=18w-work/03_align_bs.py:37 np.savez_compressed(f'{WORK}/bs_aligned.npz', isST=isST, amt=amt, close_bs=close_bs,
+WRITE_HIT file=18w-work/10_build_panel.py:194 np.savez_compressed(f'{WORK}/top30_panel.npz',
+WRITE_HIT file=18w-work/27_c3_filters.py:42 np.savez_compressed(f'{WORK}/turn_aligned.npz', turn=turn, days=np.array(days), syms=np.array(syms))
+WRITE_HIT file=18w-work/27_rebuild_universe.py:146 shutil.copyfile(old_path, f'{DATA}/cache_full5_stfiltered.npz')
+WRITE_HIT file=18w-work/27_rebuild_universe.py:178 np.savez_compressed(f'{WORK}/bs_aligned.npz', isST=isST, amt=amt, close_bs=close_bs,
+WRITE_HIT file=18w-work/27_rebuild_universe.py:180 np.savez_compressed(f'{WORK}/turn_aligned.npz', turn=turn,
+WRITE_HIT file=18w-work/28a_rebuild.py:131 shutil.copyfile(f'{DATA}/cache_full5.npz', f'{DATA}/cache_full5_v2.npz')
+WRITE_HIT file=18w-work/28a_rebuild.py:132 np.savez_compressed(f'{WORK}/bs_aligned_v2.npz', isST=isST, amt=amt, close_bs=close_bs,
+WRITE_HIT file=18w-work/28a_rebuild.py:134 np.savez_compressed(f'{WORK}/turn_aligned_v2.npz', turn=turn,
+WRITE_HIT file=18w-work/28a_rebuild.py:141 shutil.copyfile(f'{WORK}/bs_aligned_v2.npz', f'{WORK}/bs_aligned.npz')
+WRITE_HIT file=18w-work/28a_rebuild.py:142 shutil.copyfile(f'{WORK}/turn_aligned_v2.npz', f'{WORK}/turn_aligned.npz')
+WRITE_HIT file=18w-work/29_ten_year.py:141 np.savez_compressed(f'{DATA}/cache_full5_9y.npz', O=O, C=C, H=H, L=L, V=V,
+WRITE_HIT file=18w-work/29_ten_year.py:143 np.savez_compressed(f'{WORK}/bs_aligned_9y.npz', isST=ISST9, amt=AMT9,
+WRITE_HIT_VAR file=18w-work/27_rebuild_universe.py:149 target=cache_full5.npz note=savez_compressed(old_path,...) old_path=data/cache_full5.npz
+WRITE_HIT_VAR file=18w-work/27_rebuild_universe.py:156 target=*_stfiltered.npz note=copyfile loop f.replace('.npz','_stfiltered.npz') bs/turn backups
+WRITE_HIT_VAR file=ashare-data/research/scripts/build5.py:21 target=cache/full5.npz note=upstream origin of cache_full5 (k5 JSONs, not local)
+FUNNEL panels_total=12 panels_with_writer_located=12 uncovered=[]
+PANEL file=cache_full5.npz exists=True bytes=83061558 mtime=2026-12-10
+PANEL file=cache_full5_9y.npz exists=True bytes=122883988 mtime=2026-12-11
+PANEL file=cache_full5_stfiltered.npz exists=True bytes=193544808 mtime=2026-12-10
+PANEL file=cache_full5_v2.npz exists=True bytes=83061558 mtime=2026-12-10
+PANEL file=bs_aligned.npz exists=True bytes=28960007 mtime=2026-12-10
+PANEL file=bs_aligned_9y.npz exists=True bytes=40545077 mtime=2026-12-11
+PANEL file=bs_aligned_stfiltered.npz exists=True bytes=27241751 mtime=2026-12-10
+PANEL file=bs_aligned_v2.npz exists=True bytes=28960007 mtime=2026-12-10
+PANEL file=top30_panel.npz exists=True bytes=38810016 mtime=2026-12-10
+PANEL file=turn_aligned.npz exists=True bytes=16213104 mtime=2026-12-11
+PANEL file=turn_aligned_stfiltered.npz exists=True bytes=15583239 mtime=2026-12-10
+PANEL file=turn_aligned_v2.npz exists=True bytes=16213104 mtime=2026-12-10
+INPUT file=18w-work/data/daily_bs.parquet exists=True bytes=194997967 mtime=2026-12-10
+INPUT file=18w-work/data/meta.csv exists=True bytes=132563 mtime=2026-12-10
+INPUT file=ashare-data/research/data/cache_full5.npz.part00 exists=True bytes=41943040 mtime=2026-12-10
+INPUT file=ashare-data/research/data/cache_full5.npz.part04 exists=True bytes=25772648 mtime=2026-12-10
+INPUT file=data-3y/ashare_mainboard_daily_20231212_20261211.csv.gz exists=True bytes=88059587 mtime=2026-12-14
+INPUT k5_json_dirs_local=[] (build5.py needs cache/k5/*.json)
+WRITER file=18w-work/03_align_bs.py append_tokens={'vstack': 0, 'concatenate': 0, 'append_day': 0, 'new_day': 0} reads_daily_bs=True reads_existing_panel=True network=False
+WRITER file=18w-work/10_build_panel.py append_tokens={'vstack': 0, 'concatenate': 0, 'append_day': 0, 'new_day': 0} reads_daily_bs=True reads_existing_panel=True network=False
+WRITER file=18w-work/27_c3_filters.py append_tokens={'vstack': 0, 'concatenate': 0, 'append_day': 0, 'new_day': 0} reads_daily_bs=True reads_existing_panel=True network=False
+WRITER file=18w-work/27_rebuild_universe.py append_tokens={'vstack': 0, 'concatenate': 5, 'append_day': 0, 'new_day': 0} reads_daily_bs=True reads_existing_panel=True network=False
+WRITER file=18w-work/28a_rebuild.py append_tokens={'vstack': 0, 'concatenate': 0, 'append_day': 0, 'new_day': 0} reads_daily_bs=True reads_existing_panel=True network=False
+WRITER file=18w-work/29_ten_year.py append_tokens={'vstack': 0, 'concatenate': 0, 'append_day': 0, 'new_day': 0} reads_daily_bs=True reads_existing_panel=True network=True
+WRITER file=ashare-data/research/scripts/build5.py append_tokens={'vstack': 0, 'concatenate': 0, 'append_day': 0, 'new_day': 0} reads_daily_bs=False reads_existing_panel=False network=False
+INCREMENT_SCRIPT file=goals/goal/hidden_files/daily_increment_20261214.py reads_panel_syms_only=True writes_npz=False writes_gap_csv=True
+VERDICT writers_located=all_12_panels kind=full_rebuild_or_align_or_copy incremental_appender=none_found rerun_extends_panel=False reason=grid_fixed_by_daily_bs_parquet_or_existing_panel_max_2026-12-08
+NOTE daily_bs.parquet internal max date unverified in this run (29_ten_year docstring: 2018-01-02..2026-12-09); parts-reassembly script not found locally=unverified; no panel written
+CHECKS {'all_panels_covered': True, 'no_uncovered': True, 'increment_writes_no_npz': True} all_pass=True
