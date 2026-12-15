@@ -1,0 +1,21 @@
+SOURCE output=/home/hatch/workspace/goals/goal-4/hidden_files/helper/4860_tail_stab/src4855/output.txt sha256=57a466beae59827e00a8b66478de509d8673aafadc89f896783bce01dbf0512e
+SOURCE report=/home/hatch/workspace/goals/goal-4/hidden_files/helper/4860_tail_stab/src4855/report.md sha256=a92f4ad8f7035f56f1f147bf640256c5f3174cd49267a415df28426275112144
+PARSED sign_cells=72 control_cells=24
+RECOMPUTED half_agree=10/12 year_same_as_ALL=22/36 all_periods_same_as_ALL=2/12 mean_diff_half_agree=10/12
+RECOMPUTED feat=pos60 half_agree=3/3 year_same_as_ALL=6/9
+RECOMPUTED feat=prior10 half_agree=3/3 year_same_as_ALL=6/9
+RECOMPUTED feat=turn_pct60 half_agree=2/3 year_same_as_ALL=5/9
+RECOMPUTED feat=turn_xs half_agree=2/3 year_same_as_ALL=5/9
+FULLY_STABLE_CELLS ['A_only/prior10(+)', 'A_only/turn_pct60(-)']
+CONTROL_RECORD base_control year_same_as_ALL=12/12 ALL_signs=['-', '-', '-', '-']
+RECONCILE_OK recomputed == SIGNCOUNT TOTAL == report.md tokens; cut=2025-07-22 half_zero_cells=0
+RATES year_same=22/36=0.6111 (random=0.5, binom_ref_p=0.1215) half=10/12=0.8333 (binom_ref_p=0.0193) all_periods=2/12=0.1667
+NOTE binom p is reference only: cells share events, not independent; halves/years/ALL overlap, so half agreement cannot rescue yearly instability
+RULE (a) year_rate>=2/3: FAIL (0.611 vs 0.667)
+RULE (b) half>=10/12: PASS (10/12)
+RULE (c) all_periods>=6/12: FAIL (2/12)
+VERDICT 证伪/不保留(不稳定,不作买信号)
+CONCLUSION: 4860定稿:4855右尾事前特征符号稳定性证伪/不保留——两段同号10/12虽过预定栏(b),但逐年与ALL同号仅22/36=61.1%(随机50%,未达2/3栏,二项参考p=0.121且格间不独立),两段+逐年全同号仅2/12(未达6/12栏,全稳定格=A_only/prior10(+),A_only/turn_pct60(-));逐特征pos60/prior10两段3/3逐年6/9、turn_pct60/turn_xs两段2/3逐年5/9只记录不事后选优;对照池逐年12/12全负号与子池不稳定形成对照(门内截断,右尾独立事件n小);追涨证伪标注、不作买信号、formal_pass=0。
+P2_INHERITED rows=['样本数', '区间', '宇宙/ST/退市', '入场离场', '成本0.25/0.5/1%', '终值中位p10p90', '最大回撤', '两段', '逐年', '按周t', '对照组差值t', '滚动样本外'] (verbatim from 4855, not independently re-run: 未核实)
+wrote report.md
+formal_pass=0
