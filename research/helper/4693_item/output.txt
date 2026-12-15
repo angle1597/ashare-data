@@ -1,0 +1,100 @@
+[funnel] total rows=2319620 codes=3282 date 2023-12-12..2026-12-15 cols=['date', 'code', 'symbol', 'open', 'high', 'low', 'close', 'volume', 'amount', 'prev_close', 'isST', 'turnover', 'source']
+[funnel] valid r (amount non-null, volume>0, close>0)=2301535 (99.2203%); amount NaN=18085 volume NaN/<=0=2128 isST NaN=15957
+[funnel] mis-filtered close<3 & vwap>=3: rows=6597 codes=448 r median=2.0146 q25=1.2598 q75=10.2580 max=43.8009  (4686 anchor: 6597 rows / 448 codes / median 2.0146)
+[funnel] 448 codes all rows=314347 valid-r rows=311628 amount NaN=2719 (0.8650%) source={'local_v2_cache': 312293, 'sina_kline': 2054}
+
+[class] by mis-row r median (borderline=intraday noise near 3 yuan, not scaling evidence):
+  borderline<1.05: codes=396 mis_rows=1256 (19.0390% of mis rows)
+  mild1.05-1.2: codes=16 mis_rows=267 (4.0473% of mis rows)
+  scaled>=1.2: codes=36 mis_rows=5074 (76.9137% of mis rows)
+  mis_r_med>=1.05: codes=52 mis_rows=5341
+  mis_r_med>=1.1: codes=42 mis_rows=5328
+  mis_r_med>=1.2: codes=36 mis_rows=5074
+  mis_r_med>=1.5: codes=24 mis_rows=4295
+  mis_r_med>=2: codes=17 mis_rows=3448
+  mis_r_med>=5: codes=8 mis_rows=2485
+  mis_r_med>=10: codes=5 mis_rows=2074
+  mis rows concentrated: top5 codes share=40.5184% top10=56.5105%; codes with mis_n=1: 119, mis_n<=5: 353
+
+[ladder] all mis rows: rows=6597 codes=448 r median=2.0146
+  rel tol 0.5%: int k=15.2190% half k/2=19.6453% tenth k/10=48.8707%
+  rel tol 1.0%: int k=32.8634% half k/2=41.0035% tenth k/10=66.8637%
+  rel tol 2.0%: int k=56.4499% half k/2=67.0608% tenth k/10=84.1746%
+  rel tol 5.0%: int k=79.9606% half k/2=83.4773% tenth k/10=100.0000%
+  r rounded to 0.1 top centers: 1.0:1244, 2.0:912, 1.4:433, 5.0:324, 10.3:307, 1.1:270, 10.2:229, 10.4:214, 4.9:142, 1.2:128, 10.1:126, 1.7:120
+  note: close/vwap vs 1/k is the same relative distance; tenth grid at 5% tol is near-trivial for large r (grid spacing 0.1 << r), not evidence.
+
+[ladder] mis rows r>=1.2 (scaled subset): rows=5059 codes=36 r median=5.0735
+  rel tol 0.5%: int k=17.7308% half k/2=23.5027% tenth k/10=61.4746%
+  rel tol 1.0%: int k=34.6511% half k/2=45.2659% tenth k/10=78.6717%
+  rel tol 2.0%: int k=55.6039% half k/2=69.4406% tenth k/10=90.1562%
+  rel tol 5.0%: int k=79.5809% half k/2=84.1668% tenth k/10=100.0000%
+  r rounded to 0.1 top centers: 2.0:912, 1.4:433, 5.0:324, 10.3:307, 10.2:229, 10.4:214, 4.9:142, 10.1:126, 1.7:120, 6.0:116, 1.3:115, 1.5:112
+  note: close/vwap vs 1/k is the same relative distance; tenth grid at 5% tol is near-trivial for large r (grid spacing 0.1 << r), not evidence.
+
+[ladder] 448 codes all rows r>=1.2: rows=13232 codes=37 r median=1.9986
+  rel tol 0.5%: int k=15.4323% half k/2=18.1152% tenth k/10=41.5054%
+  rel tol 1.0%: int k=28.5747% half k/2=33.6533% tenth k/10=60.3008%
+  rel tol 2.0%: int k=44.6720% half k/2=51.8062% tenth k/10=82.4743%
+  rel tol 5.0%: int k=62.1070% half k/2=67.2536% tenth k/10=100.0000%
+  r rounded to 0.1 top centers: 2.0:3826, 1.4:1959, 1.3:866, 2.3:468, 1.2:457, 1.9:373, 10.3:355, 5.0:324, 1.7:318, 1.5:273, 10.2:267, 10.4:251
+  note: close/vwap vs 1/k is the same relative distance; tenth grid at 5% tol is near-trivial for large r (grid spacing 0.1 << r), not evidence.
+
+[ladder] mis rows r>=2: rows=3526 codes=22 r median=10.2222
+  rel tol 0.5%: int k=20.3063% half k/2=28.5309% tenth k/10=79.6370%
+  rel tol 1.0%: int k=39.8185% half k/2=54.9064% tenth k/10=95.6324%
+  rel tol 2.0%: int k=65.5417% half k/2=84.7419% tenth k/10=99.2910%
+  rel tol 5.0%: int k=97.5326% half k/2=99.4611% tenth k/10=100.0000%
+  r rounded to 0.1 top centers: 2.0:376, 5.0:324, 10.3:307, 10.2:229, 10.4:214, 4.9:142, 10.1:126, 6.0:116, 25.2:110, 15.7:96, 25.1:87, 15.8:84
+  note: close/vwap vs 1/k is the same relative distance; tenth grid at 5% tol is near-trivial for large r (grid spacing 0.1 << r), not evidence.
+
+[noise floor] borderline codes=396 all valid rows=281973: |r-1| median=0.6026% p90=1.9008% p99=4.3581%  <- vwap/raw-close intraday noise scale (proxy, 未核实)
+[caveat] whole file codes with >=20 rows r>=1.2: 310 (in 448: 34); 448 is a close<3-selected subset, NOT the full scaled universe
+
+[codes448.csv] rows=448 segments total=490
+[feasibility] {'no-scaled-segment(r~1,无需重建)': 413, 'A-approx-rebuildable': 33, 'C-not-rebuildable/证据不足': 2}
+[scaled codes] codes with a scaled segment (seg r_med>=1.2)=35 scaled-seg rows=13138 splice-to-r~1 at end=35 codes
+  segments per scaled code: median=2.0 max=4; weighted within-seg IQR/r_med: median=1.4093% p90=1.7736%
+  amount coverage scaled codes: min=99.3056% codes <95%=0 codes <90%=0
+  top scaled codes (code mis_n mis_r_med segs max_seg_r w_iqr feas):
+    002898 mis_n=575 mis_r_med=25.1514 segs=2 max_seg_r=25.1475 w_iqr=1.4093% A-approx-rebuildable
+    000004 mis_n=570 mis_r_med=10.2222 segs=2 max_seg_r=10.2222 w_iqr=1.7129% A-approx-rebuildable
+    605081 mis_n=564 mis_r_med=4.9801 segs=2 max_seg_r=4.9779 w_iqr=1.5350% A-approx-rebuildable
+    600193 mis_n=529 mis_r_med=1.9908 segs=2 max_seg_r=1.9908 w_iqr=1.3353% A-approx-rebuildable
+    600608 mis_n=435 mis_r_med=10.3466 segs=2 max_seg_r=10.3422 w_iqr=1.2710% A-approx-rebuildable
+    002808 mis_n=403 mis_r_med=15.7222 segs=2 max_seg_r=15.7222 w_iqr=1.5735% A-approx-rebuildable
+    002336 mis_n=252 mis_r_med=6.0492 segs=2 max_seg_r=6.0492 w_iqr=1.7602% A-approx-rebuildable
+    603003 mis_n=131 mis_r_med=1.6698 segs=2 max_seg_r=1.6696 w_iqr=1.5395% A-approx-rebuildable
+    600165 mis_n=129 mis_r_med=1.3574 segs=2 max_seg_r=1.3557 w_iqr=1.7249% A-approx-rebuildable
+    000926 mis_n=127 mis_r_med=1.4065 segs=2 max_seg_r=1.4066 w_iqr=1.3530% A-approx-rebuildable
+    600617 mis_n=126 mis_r_med=1.4598 segs=2 max_seg_r=1.4599 w_iqr=0.9841% A-approx-rebuildable
+    000691 mis_n=115 mis_r_med=1.2302 segs=2 max_seg_r=1.2297 w_iqr=1.6239% A-approx-rebuildable
+
+[segment ladder] scaled segments n>=20: 38 from 35 codes, rows=13138
+  int tol 0.5%: segments 21.0526% row-weighted 25.6888%
+  int tol 1.0%: segments 42.1053% row-weighted 42.4874%
+  int tol 2.0%: segments 47.3684% row-weighted 51.1569%
+  half tol 0.5%: segments 23.6842% row-weighted 26.3434%
+  half tol 1.0%: segments 44.7368% row-weighted 43.1420%
+  half tol 2.0%: segments 52.6316% row-weighted 56.1425%
+  tenth tol 0.5%: segments 44.7368% row-weighted 48.0058%
+  tenth tol 1.0%: segments 65.7895% row-weighted 65.8243%
+  tenth tol 2.0%: segments 89.4737% row-weighted 89.1232%
+  segment r_med values (sorted): 1.230(n=497), 1.286(n=492), 1.305(n=20), 1.316(n=124), 1.356(n=479), 1.378(n=250), 1.391(n=533), 1.407(n=136), 1.412(n=260), 1.419(n=327), 1.449(n=324), 1.460(n=129), 1.670(n=327), 1.769(n=250), 1.961(n=569), 1.987(n=569), 1.990(n=65), 1.990(n=20), 1.991(n=567), 1.995(n=564), 2.000(n=562), 2.000(n=324), 2.000(n=241), 2.000(n=467), 2.000(n=86), 2.012(n=242), 2.265(n=610), 2.861(n=112), 4.520(n=86), 4.978(n=564), 5.840(n=325), 6.049(n=327), 9.947(n=328), 10.222(n=567), 10.342(n=569), 15.722(n=570), 25.147(n=570), 42.783(n=86)
+
+[splice] C-class codes:
+  600306 mis_n=22 mis_r_med=1.9912 segs=3 scaled_rows=85 w_iqr=10.0954% cov=100.0000%
+  002021 mis_n=9 mis_r_med=1.3062 segs=2 scaled_rows=20 w_iqr=24.5794% cov=99.3122%
+[splice] scaled segments (any n)=38 date span 2023-12-12..2026-08-24; seg_end year counts={'2024': 13, '2025': 12, '2026': 13}
+[splice] scaled codes' final segment: r_med median=1.0046 start 2024-01-11..2026-08-25 n median=20 -> every scaled code ends on an r~1 (raw-price) segment; switch dates are code-specific (未核实: splice vs corporate action cannot be distinguished in-file)
+
+[blockers] scaled rows r>=1.2 in 448: 13232; close<1: 3518 (26.5871%), close<0.5: 2355 -> 0.01 tick rounding alone >=1% / >=2% relative, exact factor unrecoverable at tick level
+  vwap/open median on scaled rows=2.0000 (whole OHLC+prev_close scaled together, not close-only)
+  vwap/high median on scaled rows=1.9556 (whole OHLC+prev_close scaled together, not close-only)
+  vwap/low median on scaled rows=2.0360 (whole OHLC+prev_close scaled together, not close-only)
+  vwap/prev_close median on scaled rows=1.9942 (whole OHLC+prev_close scaled together, not close-only)
+  amount-missing rows in 448=2719: r uncomputable there, factor only interpolable from neighbouring segments (未核实)
+  no corporate-action / cash-dividend / rights-issue table in file (cols=['date', 'code', 'symbol', 'open', 'high', 'low', 'close', 'volume', 'amount', 'prev_close', 'isST', 'turnover', 'source', 'vwap', 'r']): 送转 vs 现金分红 vs 配股 identity of each step 未核实; non-integer segment medians are consistent with cash-dividend-adjusted factors but cannot be attributed without event data
+  vwap != raw close: single-day r carries intraday noise (see noise floor); only segment-median factor is estimable, raw close reconstruction error ~ within-segment IQR scale, not exact
+
+[verdict] formal_pass=0; feasibility only, historical close/conclusions unchanged.
