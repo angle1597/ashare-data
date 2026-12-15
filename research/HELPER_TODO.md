@@ -4339,14 +4339,34 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 4209. W4纯跳空2026H2逐笔分布分位描述：分位/尾部笔数与周口径对照，只描述不设门不调参。交付 research/helper/4209_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 12:52 2026H2纯跳空n=53中位-1.480%、≤-3%占18.9%、≥+3%仅1笔、周口径两尾压窄，只描述，formal_pass=0（4209_topic）。
 4210. DAILY_2026-12-15汇总更新：4206-4209打勾/过线候选状态/当日第一优先。交付 research/helper/4210_topic/（report.md、run.py、output.txt）。 ✅ 2026-12-15 12:52 DAILY六十二更今日打勾420（快照时4206-4210进行中，本行打勾时已全完成）、无新过线正式主线0、62/548纸面0/30，formal_pass=0（4210_topic）。
 
-4211. isST启用门槛G3证据产出规格：4196清单下G3验收物格式/口径对齐/判定命令预注册，只写规格不启用信号。交付 research/helper/4211_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 13:07 G3证据规格预注册（口径对照表7字段+边界样本核对表10字段+汇总10项与维护方确认、C1–C10、样本数阈值未核实不擅定），满足0/9不启用，formal_pass=0（4211_topic）。
-4212. 62纸面信号复核（续）：按4207口径复核信号门（isST/爆发日/候选数）fail-closed记账不下单。交付 research/helper/4212_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 13:07 与4207零变化信号日12-14 isST=0/3191缺4日、影子3只未核实余量17、正式候选0 NO_GO纸面0/30，formal_pass=0（4212_topic）。
-4213. premLT20字段12-10/11缺口源探查：4208无源两日amount/isST/turnover本地替代源与口径对齐核查，只核查不写面板不造数。交付 research/helper/4213_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 13:07 扩大探查仍无12-10/11全宇宙三字段本地源、仅zt部分覆盖与12-11名称ST代理口径未核实，缺口未关闭HOLD不变，formal_pass=0（4213_topic）。
-4214. W4纯跳空2026H2左尾笔构成描述：≤-3%笔的时段/供给档/周分布（4209口径），只描述不设门不调参。交付 research/helper/4214_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 13:07 左尾10笔（18.9%、均值-5.021%）偏Q4（7/10）、供给档贴全体份额无单调、散布8/20周，只描述，formal_pass=0（4214_topic）。
-4215. DAILY_2026-12-15汇总更新：4211-4214打勾/过线候选状态/当日第一优先。交付 research/helper/4215_topic/（report.md、run.py、output.txt）。 ✅ 2026-12-15 13:07 DAILY六十三更今日打勾425（快照时4211-4215进行中，本行打勾时已全完成）、无新过线正式主线0、62/548纸面0/30，formal_pass=0（4215_topic）。
+4211. isST启用门槛G3证据产出规格：4196清单下G3验收物格式/口径对齐/判定命令预注册，只写规格不启用信号。交付 research/helper/4211_topic/（report.md固定表头＋run.py＋output.txt）。
+4212. 62纸面信号复核（续）：按4207口径复核信号门（isST/爆发日/候选数）fail-closed记账不下单。交付 research/helper/4212_topic/（report.md固定表头＋run.py＋output.txt）。
+4213. premLT20字段12-10/11缺口源探查：4208无源两日amount/isST/turnover本地替代源与口径对齐核查，只核查不写面板不造数。交付 research/helper/4213_topic/（report.md固定表头＋run.py＋output.txt）。
+4214. W4纯跳空2026H2左尾笔构成描述：≤-3%笔的时段/供给档/周分布（4209口径），只描述不设门不调参。交付 research/helper/4214_topic/（report.md固定表头＋run.py＋output.txt）。
+4215. DAILY_2026-12-15汇总更新：4211-4214打勾/过线候选状态/当日第一优先。交付 research/helper/4215_topic/（report.md、run.py、output.txt）。
 
-4216. isST启用门槛G4证据产出规格：4196清单下G4验收物格式/PIT源说明与逐只比对口径/判定命令预注册，只写规格不启用信号。交付 research/helper/4216_topic/（report.md固定表头＋run.py＋output.txt）。
-4217. 62纸面信号复核（续）：按4212口径复核信号门（isST/爆发日/候选数）fail-closed记账不下单。交付 research/helper/4217_topic/（report.md固定表头＋run.py＋output.txt）。
-4218. premLT20 zt部分覆盖字段口径核查：4213 zt渠道12-10/11部分覆盖amount/turnover与面板重叠日逐值对齐核查，只核查不写面板不造数。交付 research/helper/4218_topic/（report.md固定表头＋run.py＋output.txt）。
-4219. W4纯跳空2026H2左尾与非左尾对照描述：≤-3% vs >-3%两组时段/供给档/周分布对照（4214口径），只描述不设门不调参。交付 research/helper/4219_topic/（report.md固定表头＋run.py＋output.txt）。
-4220. DAILY_2026-12-15汇总更新：4216-4219打勾/过线候选状态/当日第一优先。交付 research/helper/4220_topic/（report.md、run.py、output.txt）。
+4216. 62纸面信号12-15收盘后实际入账：按当日收盘数据跑信号门，如实记录候选数/是否触发，面板过期则标HOLD，不造数。 交付 research/helper/4216_topic/（report.md固定表头＋run.py＋output.txt）。
+4217. W4中心格2026H2失效原因：对比2024/2025与2026H2的供给档、隔夜/日内收益、市场环境，给出可证伪的假设并用数据检验。 交付 research/helper/4217_topic/（report.md固定表头＋run.py＋output.txt）。
+4218. W4加市场状态过滤（大盘MA60上/下、波动分位）后的两段与2026折表现，扣0.5%、周t，预注册一个过滤不得调参。 交付 research/helper/4218_topic/（report.md固定表头＋run.py＋output.txt）。
+4219. W4参数邻域稳健性：中心格±1档共9格以上终值/周t热力表，判断是平台还是尖峰。 交付 research/helper/4219_topic/（report.md固定表头＋run.py＋output.txt）。
+4220. W4资金容量：按成交额5%/10%参与率估算每笔可买市值，给出1万/10万/100万本金下的冲击成本修正后终值。 交付 research/helper/4220_topic/（report.md固定表头＋run.py＋output.txt）。
+4221. W4滑点敏感性：单边0.25/0.5/1/1.5%下终值与周t，找盈亏平衡点。 交付 research/helper/4221_topic/（report.md固定表头＋run.py＋output.txt）。
+4222. 冷门池R1：以随机同口径选股做1000次对照，给出策略终值在随机分布中的分位。 交付 research/helper/4222_topic/（report.md固定表头＋run.py＋output.txt）。
+4223. 全主板等权基准重算2021-01~2026-11并与W4/冷门池逐年对照，复核K2口径一致。 交付 research/helper/4223_topic/（report.md固定表头＋run.py＋output.txt）。
+4224. 涨停封死买不进的成交可行性审计：统计信号日次日开盘一字涨停占比，对各主线终值的影响。 交付 research/helper/4224_topic/（report.md固定表头＋run.py＋output.txt）。
+4225. 退市股与ST摘帽/戴帽处理审计：各主线样本中退市股占比与终值敏感性。 交付 research/helper/4225_topic/（report.md固定表头＋run.py＋output.txt）。
+4226. 公告类事件（回购/增持）事后N日超额收益：按年分段、扣成本、对照随机日，周t。 交付 research/helper/4226_topic/（report.md固定表头＋run.py＋output.txt）。
+4227. 回购公告premLT20入口历史样本重跑：样本数、命中率、扣成本后超额、两段。 交付 research/helper/4227_topic/（report.md固定表头＋run.py＋output.txt）。
+4228. 季节性与星期效应：全主板等权按月份/星期的收益，检验是否显著（周t，多重检验校正）。 交付 research/helper/4228_topic/（report.md固定表头＋run.py＋output.txt）。
+4229. 小市值因子在主板含退市口径下2021-2026逐年表现与回撤，对照等权。 交付 research/helper/4229_topic/（report.md固定表头＋run.py＋output.txt）。
+4230. 低价股（3-5元）与非低价股收益差异，含退市风险，扣成本。 交付 research/helper/4230_topic/（report.md固定表头＋run.py＋output.txt）。
+4231. 换手率分位与次日/5日收益关系：按年稳定性检验。 交付 research/helper/4231_topic/（report.md固定表头＋run.py＋output.txt）。
+4232. 连板股次日可买性与收益：T+1、涨停买不进限制后的真实可得收益。 交付 research/helper/4232_topic/（report.md固定表头＋run.py＋output.txt）。
+4233. 年报/季报业绩预告事件策略：预增公告后5/10日收益，扣成本，两段，对照。 交付 research/helper/4233_topic/（report.md固定表头＋run.py＋output.txt）。
+4234. 财报不亏过滤对各主线的影响汇总表（终值/回撤/周t），统一口径一张表。 交付 research/helper/4234_topic/（report.md固定表头＋run.py＋output.txt）。
+4235. 各主线策略相关性矩阵：周收益相关系数，判断组合分散效果。 交付 research/helper/4235_topic/（report.md固定表头＋run.py＋output.txt）。
+4236. 等权组合各主线（W4/冷门池/公告）合成后终值、回撤、两段，不调权重，仅1/N。 交付 research/helper/4236_topic/（report.md固定表头＋run.py＋output.txt）。
+4237. 数据完整性审计：面板最大日期、缺失日、复权异常、停牌处理，列出影响各结论的问题。 交付 research/helper/4237_topic/（report.md固定表头＋run.py＋output.txt）。
+4238. 所有已交付结论的复跑一致性抽检：随机抽5项用run.py复跑，核对output.txt数字。 交付 research/helper/4238_topic/（report.md固定表头＋run.py＋output.txt）。
+4239. 已证伪方向清单：汇总被证伪的主线与证据数字，防止重复投入。 交付 research/helper/4239_topic/（report.md固定表头＋run.py＋output.txt）。
+4240. DAILY汇总更新：打勾/过线候选/当日第一优先，并停止新增纯描述类细分项，优先上述检验类任务。 交付 research/helper/4240_topic/（report.md固定表头＋run.py＋output.txt）。
