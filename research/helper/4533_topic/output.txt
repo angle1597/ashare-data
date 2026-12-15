@@ -1,0 +1,59 @@
+DATA panel T=1500 N=3446 2020-09-28..2026-12-08 K=8 frozen seeds=30 costs=0.25/0.5/1% (persistence cost-robustness audit, no new rule search)
+WINDOW 2021-01-04..2026-11-30 days=1431 entry_days=1430 seg_split=2023-12-29 universe=mainboard PIT_isST<0.5 incl_delisted_in_panel
+BENCH_FUNNEL elig_stockdays=4093668 per_day_mean=2860.7 min=2571 max=2996
+BENCH_TURNOVER total_oneway=14.6553 months=71 method=monthly_oneway_4473
+BENCH rate=0.0000 term=1.3380 dd=-0.3055 seg1=1.2009 seg2=1.1141
+BENCH rate=0.0025 term=1.2898 dd=-0.3088 seg1=1.1793 seg2=1.0938
+BENCH rate=0.0050 term=1.2434 dd=-0.3120 seg1=1.1580 seg2=1.0738
+BENCH rate=0.0100 term=1.1554 dd=-0.3185 seg1=1.1165 seg2=1.0348
+REPLICA_OK bench gross=1.3380 cost05=1.2434
+CAND62 total=6258 cand_days=1182 cand_per_day_mean=5.29
+WEEKS n_nav=303 n_ret=302 seg1_weeks=151 seg2_weeks=151 first_end=2021-01-08 last_end=2026-11-30
+WEEKT cost=0.0025 medcurve_week_t=2.327 excess_t_vs_bench=2.263 n_weeks=302 y2021=1.2443 y2022=1.2546 y2023=1.1531 y2024=1.1812 y2025=1.7703 y2026=0.9718
+CELL K=8 cost=0.0025 term_med=3.5975 p10=2.8639 p90=5.0041 dd_med=-0.2471 seg1_term_med=1.7476 seg2_term_med=2.0519 medcurve_alpha_ann=0.1874 medcurve_t_alpha=2.58 legs_med=911
+SEGMED cost=0.0025 metric=alpha_ann seg1_med=0.1450 seg1_p10p90=[0.1183,0.2112] seg2_med=0.2275 seg2_p10p90=[0.1479,0.3002]
+SEGMED cost=0.0025 metric=t_alpha seg1_med=1.5470 seg1_p10p90=[1.2224,2.0677] seg2_med=1.7942 seg2_p10p90=[1.3099,2.3402]
+SEGMED cost=0.0025 metric=seg_term seg1_med=1.7476 seg1_p10p90=[1.6144,2.1205] seg2_med=2.0519 seg2_p10p90=[1.6298,2.5514]
+WEEKT cost=0.0050 medcurve_week_t=1.819 excess_t_vs_bench=1.713 n_weeks=302 y2021=1.1985 y2022=1.1892 y2023=1.0966 y2024=1.1323 y2025=1.6752 y2026=0.9298
+CELL K=8 cost=0.0050 term_med=2.7307 p10=2.1614 p90=3.7849 dd_med=-0.2797 seg1_term_med=1.5217 seg2_term_med=1.7811 medcurve_alpha_ann=0.1444 medcurve_t_alpha=1.97 legs_med=911
+SEGMED cost=0.0050 metric=alpha_ann seg1_med=0.1022 seg1_p10p90=[0.0753,0.1676] seg2_med=0.1829 seg2_p10p90=[0.1024,0.2545]
+SEGMED cost=0.0050 metric=t_alpha seg1_med=1.0806 seg1_p10p90=[0.7798,1.6525] seg2_med=1.4341 seg2_p10p90=[0.9147,1.9851]
+SEGMED cost=0.0050 metric=seg_term seg1_med=1.5217 seg1_p10p90=[1.4058,1.8486] seg2_med=1.7811 seg2_p10p90=[1.4109,2.2048]
+WEEKT cost=0.0100 medcurve_week_t=0.818 excess_t_vs_bench=0.641 n_weeks=302 y2021=1.1121 y2022=1.0682 y2023=0.9917 y2024=1.0416 y2025=1.4998 y2026=0.8501
+CELL K=8 cost=0.0100 term_med=1.5725 p10=1.2294 p90=2.1569 dd_med=-0.3617 seg1_term_med=1.1533 seg2_term_med=1.3421 medcurve_alpha_ann=0.0585 medcurve_t_alpha=0.79 legs_med=911
+SEGMED cost=0.0100 metric=alpha_ann seg1_med=0.0164 seg1_p10p90=[-0.0108,0.0808] seg2_med=0.0937 seg2_p10p90=[0.0115,0.1629]
+SEGMED cost=0.0100 metric=t_alpha seg1_med=0.1706 seg1_p10p90=[-0.1115,0.8246] seg2_med=0.7229 seg2_p10p90=[0.1033,1.2722]
+SEGMED cost=0.0100 metric=seg_term seg1_med=1.1533 seg1_p10p90=[1.0656,1.3939] seg2_med=1.3421 seg2_p10p90=[1.0574,1.6461]
+REPLICA_OK K8 term_med 0.25%=3.5975 0.5%=2.7307 1%=1.5725 (4528) legs_identical_across_costs=1
+REPLICA_OK cost=0.0050 alpha_ann seg1-seg2 pearson=+0.0110 rounds_to=+0.011 (4528 SEG1SEG2)
+PERSIST cost=0.0025 metric=alpha_ann n=30 pearson=-0.0026 p_perm_two=0.9873 p_analytic_t_df28=0.9891 fisher95CI=[-0.363,+0.358] spearman=+0.0505 p_perm_two=0.7873 p_analytic_t_df28=0.7910
+PERSIST cost=0.0025 metric=t_alpha n=30 pearson=+0.0276 p_perm_two=0.8848 p_analytic_t_df28=0.8847 fisher95CI=[-0.336,+0.384] spearman=+0.0759 p_perm_two=0.6836 p_analytic_t_df28=0.6903
+PERSIST cost=0.0025 metric=seg_term n=30 pearson=-0.0468 p_perm_two=0.8111 p_analytic_t_df28=0.8061 fisher95CI=[-0.400,+0.319] spearman=+0.0194 p_perm_two=0.9173 p_analytic_t_df28=0.9191
+PERSIST cost=0.0050 metric=alpha_ann n=30 pearson=+0.0110 p_perm_two=0.9541 p_analytic_t_df28=0.9539 fisher95CI=[-0.351,+0.370] spearman=+0.0518 p_perm_two=0.7812 p_analytic_t_df28=0.7856
+PERSIST cost=0.0050 metric=t_alpha n=30 pearson=+0.0209 p_perm_two=0.9152 p_analytic_t_df28=0.9125 fisher95CI=[-0.342,+0.378] spearman=+0.0260 p_perm_two=0.8901 p_analytic_t_df28=0.8914
+PERSIST cost=0.0050 metric=seg_term n=30 pearson=-0.0326 p_perm_two=0.8689 p_analytic_t_df28=0.8641 fisher95CI=[-0.388,+0.332] spearman=+0.0340 p_perm_two=0.8553 p_analytic_t_df28=0.8583
+PERSIST cost=0.0100 metric=alpha_ann n=30 pearson=+0.0379 p_perm_two=0.8459 p_analytic_t_df28=0.8424 fisher95CI=[-0.327,+0.393] spearman=+0.0505 p_perm_two=0.7864 p_analytic_t_df28=0.7910
+PERSIST cost=0.0100 metric=t_alpha n=30 pearson=+0.0167 p_perm_two=0.9318 p_analytic_t_df28=0.9302 fisher95CI=[-0.346,+0.375] spearman=+0.0127 p_perm_two=0.9483 p_analytic_t_df28=0.9470
+PERSIST cost=0.0100 metric=seg_term n=30 pearson=-0.0042 p_perm_two=0.9828 p_analytic_t_df28=0.9824 fisher95CI=[-0.364,+0.357] spearman=+0.0443 p_perm_two=0.8142 p_analytic_t_df28=0.8163
+PERSIST_LOGTERM cost=0.0025 metric=log_seg_term n=30 pearson=-0.0102 p_analytic_t_df28=0.9574 spearman=+0.0194 [spearman identical to seg_term by monotonicity]
+PERSIST_LOGTERM cost=0.0050 metric=log_seg_term n=30 pearson=+0.0037 p_analytic_t_df28=0.9846 spearman=+0.0340 [spearman identical to seg_term by monotonicity]
+PERSIST_LOGTERM cost=0.0100 metric=log_seg_term n=30 pearson=+0.0314 p_analytic_t_df28=0.8693 spearman=+0.0443 [spearman identical to seg_term by monotonicity]
+FAMILY combos=9 (3costs x alpha/t/seg_term) nperm=20000 perm_seed=4533 joint_shuffle=1 max_abs_pearson=0.0468 at cost=0.0025/seg_term p_familywise=0.9647 perm_max_median=0.1750 perm_max_p90=0.3450
+FAMILY max_abs_spearman=0.0759 at cost=0.0025/t_alpha p_familywise=0.8811 perm_max_median=0.1755 perm_max_p90=0.3491
+CONSIST metric=alpha_ann pearson_by_cost025_05_10=-0.0026 +0.0110 +0.0379 range=0.0405 spearman_by_cost=+0.0505 +0.0518 +0.0505 range=0.0013
+CONSIST metric=t_alpha pearson_by_cost025_05_10=+0.0276 +0.0209 +0.0167 range=0.0109 spearman_by_cost=+0.0759 +0.0260 +0.0127 range=0.0632
+CONSIST metric=seg_term pearson_by_cost025_05_10=-0.0468 -0.0326 -0.0042 range=0.0426 spearman_by_cost=+0.0194 +0.0340 +0.0443 range=0.0249
+XCOST metric=alpha_ann seg1 corr_025_vs_05=+0.9998 corr_05_vs_10=+0.9991 corr_025_vs_10=+0.9980 spearman_025_vs_10=+0.9947
+XCOST metric=alpha_ann seg2 corr_025_vs_05=+0.9994 corr_05_vs_10=+0.9977 corr_025_vs_10=+0.9949 spearman_025_vs_10=+0.9853
+XCOST metric=t_alpha seg1 corr_025_vs_05=+0.9968 corr_05_vs_10=+0.9885 corr_025_vs_10=+0.9732 spearman_025_vs_10=+0.9657
+XCOST metric=t_alpha seg2 corr_025_vs_05=+0.9964 corr_05_vs_10=+0.9875 corr_025_vs_10=+0.9707 spearman_025_vs_10=+0.9742
+XCOST metric=seg_term seg1 corr_025_vs_05=+0.9997 corr_05_vs_10=+0.9989 corr_025_vs_10=+0.9976 spearman_025_vs_10=+0.9938
+XCOST metric=seg_term seg2 corr_025_vs_05=+0.9992 corr_05_vs_10=+0.9968 corr_025_vs_10=+0.9927 spearman_025_vs_10=+0.9849
+QUART cost=0.0025 alpha seg1_bottom8_seg2_alpha_med=0.2275 seg1_top8_seg2_alpha_med=0.2467 seg1_bottom8_seg2_term_med=2.0519 seg1_top8_seg2_term_med=2.1798 overlap_seg1top8_seg2top8=3/8 expected_under_indep=2.13
+QUART cost=0.0050 alpha seg1_bottom8_seg2_alpha_med=0.1829 seg1_top8_seg2_alpha_med=0.2032 seg1_bottom8_seg2_term_med=1.7811 seg1_top8_seg2_term_med=1.8965 overlap_seg1top8_seg2top8=3/8 expected_under_indep=2.13
+QUART cost=0.0100 alpha seg1_bottom8_seg2_alpha_med=0.0937 seg1_top8_seg2_alpha_med=0.1161 seg1_bottom8_seg2_term_med=1.3421 seg1_top8_seg2_term_med=1.4355 overlap_seg1top8_seg2top8=2/8 expected_under_indep=2.13
+NULLSCALE n=30 pearson_null_sd_approx=0.1857 two_sided_5pct_crit_abs_r=0.3610 power_note=moderate_true_rho_0.3_not_excludable_at_n30
+NOTE same 30 seeds/picks at all 3 costs (legs/occ identical, asserted): tiers differ only by per-leg cost drag + same-tier bench; cross-cost agreement is NOT 3 independent replications
+NOTE seg_term seg2=full/seg1 (segment-internal compounding); alpha/t from weekly OLS vs same-tier-cost bench, seg weeks 151/151; OLS t descriptive (autocorr/non-normal/in-sample rule)
+NOTE permutation null = seg2 seed labels exchangeable vs seg1 (no persistence); analytic p assumes bivariate normal (spearman analytic is t-approx); fisher CI likewise
+formal_pass=0 (segment-persistence cost-robustness audit only; in-sample sensitivity not adopted, frozen 8-slot unchanged, 62 remains paper-only)
