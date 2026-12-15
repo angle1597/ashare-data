@@ -1,0 +1,73 @@
+DATA panel T=1500 N=3446 2020-09-28..2026-12-08 main=3446 nonmain=0 audit_date=2026-12-15 trials_new=0
+KEYS cache [('O', (1500, 3446), 'float64'), ('C', (1500, 3446), 'float64'), ('H', (1500, 3446), 'float64'), ('L', (1500, 3446), 'float64'), ('V', (1500, 3446), 'float64'), ('days', (1500,), '<U10'), ('syms', (3446,), '<U8')]
+KEYS bs [('isST', (1500, 3446), 'bool'), ('amt', (1500, 3446), 'float32'), ('close_bs', (1500, 3446), 'float32'), ('days', (1500,), '<U10'), ('syms', (3446,), '<U8')]
+DATES dup=0 sorted=True span_calendar_days=2263
+DATES weekday_counts Mon..Sun [293, 303, 303, 304, 297, 0, 0]
+DATES gap_hist [(1, 1180), (2, 2), (3, 278), (4, 14), (5, 6), (6, 6), (8, 4), (9, 3), (10, 3), (11, 3)]
+DATES long_gaps>=5caldays n=25 list=[('2020-09-30', '2020-10-09', 9), ('2021-02-10', '2021-02-18', 8), ('2021-04-30', '2021-05-06', 6), ('2021-09-17', '2021-09-22', 5), ('2021-09-30', '2021-10-08', 8), ('2022-01-28', '2022-02-07', 10), ('2022-04-01', '2022-04-06', 5), ('2022-04-29', '2022-05-05', 6), ('2022-09-30', '2022-10-10', 10), ('2023-01-20', '2023-01-30', 10), ('2023-04-28', '2023-05-04', 6), ('2023-06-21', '2023-06-26', 5), ('2023-09-28', '2023-10-09', 11), ('2024-02-08', '2024-02-19', 11), ('2024-04-03', '2024-04-08', 5), ('2024-04-30', '2024-05-06', 6), ('2024-09-13', '2024-09-18', 5), ('2024-09-30', '2024-10-08', 8), ('2025-01-27', '2025-02-05', 9), ('2025-04-30', '2025-05-06', 6), ('2025-09-30', '2025-10-09', 9), ('2025-12-31', '2026-01-05', 5), ('2026-02-13', '2026-02-24', 11), ('2026-04-30', '2026-05-06', 6), ('2026-09-30', '2026-10-08', 8)]
+DATES monfri_in_span=1617 panel_days=1500 monfri_not_in_panel=117 (holidays+missing, inseparable without exchange calendar)
+DATES per_year panel/monfri {'2020': (63, 69), '2021': (243, 261), '2022': (242, 260), '2023': (242, 260), '2024': (242, 262), '2025': (243, 261), '2026': (225, 244)}
+DATES tail_gap panel_end=2026-12-08 audit=2026-12-15 weekdays_after_end=['2026-12-09', '2026-12-10', '2026-12-11', '2026-12-14', '2026-12-15']
+PERDAY all traded min=2964@2020-09-28 p5=3018 med=3169 p95=3194 max=3201@2024-04-09 first=2964 last=3191
+PERDAY main traded min=2964@2020-09-28 p5=3018 med=3169 p95=3194 max=3201@2024-04-09 first=2964 last=3191
+PERDAY main by_year_mean {'2020': 2991.8, '2021': 3077.7, '2022': 3140.8, '2023': 3180.5, '2024': 3177.7, '2025': 3171.7, '2026': 3187.3}
+COVER all n=3446 traded_days quantiles min=0 p5=397 p25=1490 med=1500 p75=1500 p95=1500 max=1500 mean=1370.6
+COVER all buckets never=77 1-59=12 60-119=14 120-749=157 750-1499=1235 full1500=1951
+COVER all within_first_last_span traded_frac med=1.0000 p5=0.9900 min=0.3455 frac<0.90=7 frac<0.50=1
+COVER main n=3446 traded_days quantiles min=0 p5=397 p25=1490 med=1500 p75=1500 p95=1500 max=1500 mean=1370.6
+COVER main buckets never=77 1-59=12 60-119=14 120-749=157 750-1499=1235 full1500=1951
+COVER main within_first_last_span traded_frac med=1.0000 p5=0.9900 min=0.3455 frac<0.90=7 frac<0.50=1
+SYMS prefix5 [('sh600', 852), ('sh601', 232), ('sh603', 625), ('sh605', 113), ('sz000', 486), ('sz001', 123), ('sz002', 973), ('sz003', 42)]
+SYMS dup=0 nonmain_prefixes=[]
+TAIL all last_traded_on_final_day=3191 tail1-20=3 21-60=3 61-250=16 >250=233 never=77
+TAIL all last_traded_year [('2020', 1), ('2021', 18), ('2022', 34), ('2023', 37), ('2024', 43), ('2025', 24), ('2026', 3212)]
+HEAD all first_traded_year [('2020', 3022), ('2021', 130), ('2022', 73), ('2023', 59), ('2024', 24), ('2025', 38), ('2026', 23)] (2020=panel_start_left_censor, later=new_listing_or_entry)
+TAIL main last_traded_on_final_day=3191 tail1-20=3 21-60=3 61-250=16 >250=233 never=77
+TAIL main last_traded_year [('2020', 1), ('2021', 18), ('2022', 34), ('2023', 37), ('2024', 43), ('2025', 24), ('2026', 3212)]
+HEAD main first_traded_year [('2020', 3022), ('2021', 130), ('2022', 73), ('2023', 59), ('2024', 24), ('2025', 38), ('2026', 23)] (2020=panel_start_left_censor, later=new_listing_or_entry)
+TAIL main tail>250&cnt>=120 n=139 examples=[('sh600068', '2021-09-01', 215), ('sh600090', '2022-06-30', 384), ('sh600091', '2022-06-15', 395), ('sh600093', '2022-06-16', 352), ('sh600145', '2022-04-21', 358), ('sh600146', '2022-06-23', 398), ('sh600190', '2025-07-18', 1104), ('sh600209', '2022-06-15', 386), ('sh600225', '2025-02-27', 1036), ('sh600242', '2023-06-20', 639), ('sh600275', '2022-06-15', 397), ('sh600291', '2022-06-07', 397), ('sh600297', '2024-07-17', 920), ('sh600306', '2024-06-19', 879), ('sh600321', '2024-05-30', 887)]
+SUSPEND all max_internal_gap_days med=0 p95=10 max=125 stocks_gap>60=1 >250=0
+SUSPEND main max_internal_gap_days med=0 p95=10 max=125 stocks_gap>60=1 >250=0
+ISST values=[(0.0, 4966103), (1.0, 202897)] nan=0
+ISST perday all first=214 med=127 last=140 min=92 max=218; main first=214 med=127 last=140
+ISST ever_ST all=546 main=546 ST_on_last_day_main=140 ST_and_traded_last_day_main=139
+ISST transitions_total=874 stocks_with_transition=539
+ISST coverage ends 2026-12-08 same as panel; 2026-12-09 onward absent (no rows), PIT filter cannot run past panel end
+MISS O finite=4726653/5169000 finite_frac=0.9144 nan_frac=0.0856 main_finite_frac=0.9144
+MISS C finite=4726653/5169000 finite_frac=0.9144 nan_frac=0.0856 main_finite_frac=0.9144
+MISS H finite=4726653/5169000 finite_frac=0.9144 nan_frac=0.0856 main_finite_frac=0.9144
+MISS L finite=4726653/5169000 finite_frac=0.9144 nan_frac=0.0856 main_finite_frac=0.9144
+MISS V finite=4723545/5169000 finite_frac=0.9138 nan_frac=0.0862 main_finite_frac=0.9138
+MISS cond_on_finiteC O_nan=0 H_nan=0 L_nan=0 V_nan=3108 V_zero=538 V_zero_frac_of_finiteC=0.0001
+MISS V_zero_overall=538 V_neg=0 V_finite_zero_frac=0.0001
+PRICE O le0_finite=0 min_finite=0.0736 max_finite=2587.98
+PRICE C le0_finite=0 min_finite=0.0734 max_finite=2601.00
+PRICE H le0_finite=0 min_finite=0.0755 max_finite=2627.88
+PRICE L le0_finite=0 min_finite=0.0722 max_finite=2485.00
+OHLC H<L=0 C>H*1.001=0 C<L*0.999=0 of_both=4726653
+BS amt finite_frac=0.9145 close_bs finite_frac=0.9166 close_bs_vs_C both_finite=4726653 rel_diff_gt1pct=505320 gt25pct=438310
+RET |R|>0.11 all_cells=229 on_traded_day=229 main_traded=229 stocks_affected_main=184
+RET |R|>0.21 all_cells=29 on_traded_day=29 main_traded=29 stocks_affected_main=26
+RET |R|>0.25 all_cells=25 on_traded_day=25 main_traded=25 stocks_affected_main=23
+RET |R|>0.5 all_cells=15 on_traded_day=15 main_traded=15 stocks_affected_main=14
+RET R>0.25_traded=10 R<-0.25_traded=15 main_R>0.25=10 main_R<-0.25=15
+RET |R|>25pct_traded_by_year [('2022', 3), ('2023', 4), ('2024', 7), ('2025', 5), ('2026', 6)]
+RET top_abs_main_examples [('2026-09-18', 'sh601091', 1.7774), ('2026-06-08', 'sh600193', -0.8257), ('2023-10-25', 'sh603273', 0.8137), ('2026-06-01', 'sh600421', -0.8088), ('2026-06-01', 'sh600599', -0.7121), ('2024-06-05', 'sh603133', -0.6667), ('2024-05-29', 'sh600306', -0.65), ('2024-06-05', 'sh600647', -0.6134), ('2023-05-30', 'sh600532', -0.6108), ('2025-06-24', 'sh600462', -0.6042)]
+RET raw_adjacent_bothfinite |R|>0.25=8 main=8
+RET bin[-0.55,-0.45) traded_main=1
+RET bin[-0.38,-0.28) traded_main=3
+RET bin[-0.25,-0.11) traded_main=157
+RET bin[0.11,0.25) traded_main=47
+RET bin[0.25,1.0) traded_main=9
+RET bin[1.0,99) traded_main=1
+ADJ note: cash-dividend ex-dates not identifiable inside panel; 4417 coarse-adjustment claim (splits only, no cash div) = 未核实 by this script, only jump distribution above is script evidence
+FIN rows=110761 cols=['code', 'pubDate', 'statDate', 'roeAvg', 'npMargin', 'gpMargin', 'netProfit', 'epsTTM', 'MBRevenue', 'totalShare', 'liqaShare'] codes=3397
+FIN pubDate min=2018-04-04 00:00:00 max=2026-11-02 00:00:00 nan=0
+FIN statDate min=2018-03-31 00:00:00 max=2026-09-30 00:00:00 nan=0
+FIN pubDate_max_by_pub_year {2018: '2018-12-29', 2019: '2019-12-26', 2020: '2020-12-30', 2021: '2021-12-30', 2022: '2022-12-29', 2023: '2023-12-29', 2024: '2024-12-31', 2025: '2025-12-31', 2026: '2026-11-02'}
+FIN epsTTM nan=187
+FIN code_overlap panel=3397/3397 main_panel_codes_in_fin=3397/3446
+NEVER n=77 examples=['sh600001', 'sh600002', 'sh600005', 'sh600069', 'sh600074', 'sh600087', 'sh600102', 'sh600175', 'sh600205', 'sh600240', 'sh600253', 'sh600263', 'sh600270', 'sh600296', 'sh600357', 'sh600401', 'sh600432', 'sh600472', 'sh600553', 'sh600607'] everST=2 finiteC_cells=273 close_bs_finite_cells=273 amt_finite_cells=271
+DATES gap2_list=[('2023-04-04', '2023-04-06'), ('2024-12-31', '2025-01-02')] gap4_n=14
+BS ratio close_bs/C quantiles p5=1.0000 med=1.0000 p95=1.4266 (systematic level diff = different adjustment basis, direction only)
+formal_pass=0 (data-gap audit only; no strategy tested, no optimum, gaps listed for credibility bounds)
