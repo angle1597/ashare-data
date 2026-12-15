@@ -1,0 +1,111 @@
+4254 评分板<60排除纸面台账规格核查 (formal_pass=0, 规格类)
+== 本地评分板文件核查(有界搜索) ==
+search_root=/home/hatch/workspace max_depth=1 exists=True
+search_root=/home/hatch/workspace/helper-work max_depth=2 exists=True
+search_root=/home/hatch/workspace/goals/goal-4/hidden_files max_depth=1 exists=True
+search_root=/home/hatch/workspace/18w-work max_depth=1 exists=True
+scoreboard_named_files=13
+OTHER(replication/prereg/doc, not ledger) workspace/18w-work/424_scoreboard_top1.json
+OTHER(replication/prereg/doc, not ledger) workspace/18w-work/424_scoreboard_top1.log
+OTHER(replication/prereg/doc, not ledger) workspace/18w-work/424_scoreboard_top1.py
+OTHER(replication/prereg/doc, not ledger) workspace/18w-work/424_scoreboard_top1_prereg.md
+SNAPSHOT(single-day, not ledger) workspace/goals/goal-4/hidden_files/score-board-20261214.md
+OTHER(replication/prereg/doc, not ledger) workspace/score-board-replication-backtest.md
+OTHER(replication/prereg/doc, not ledger) workspace/score-board-replication-prereg.md
+OTHER(replication/prereg/doc, not ledger) workspace/score-board-replication.json
+OTHER(replication/prereg/doc, not ledger) workspace/score-board-replication.log
+OTHER(replication/prereg/doc, not ledger) workspace/score_board_replication.py
+OTHER(replication/prereg/doc, not ledger) workspace/score_board_replication_orig.py.bak
+OTHER(replication/prereg/doc, not ledger) workspace/topic-scoreboard-replication.md
+OTHER(replication/prereg/doc, not ledger) workspace/topic-scoreboard-top1.md
+== 漏斗(fail-closed) ==
+named_files=13
+single_day_snapshots=1
+other_docs=12
+structured_ledger_files=0
+ledger_rows=0
+judgement_sample_excluded_lt60=0
+judgement_sample_control_ge60=0
+collect_days_accumulated=0
+verdict=FAIL_CLOSED_NO_LEDGER
+== 既有证据子串核对 ==
+needle[0.2499] in topic-scoreboard-replication.md: True
+needle[+1.34%] in topic-scoreboard-replication.md: True
+needle[2.38%] in topic-scoreboard-replication.md: True
+needle[58,902] in topic-scoreboard-replication.md: True
+needle[19,927] in topic-scoreboard-replication.md: True
+needle[21,728] in topic-scoreboard-replication.md: True
+needle[0/5] in topic-scoreboard-replication.md: True
+proxy_first_board_total=58902 proxy_lt60_D_plus_E=41655 proxy_lt60_share=0.7072
+== 写死规格 ==
+{
+ "daily_fields": {
+  "board_count": "连板数(1板/2板..., 页面未给记空)",
+  "break_board_count": "炸板次数(页面给才记, 未给记空)",
+  "catalyst_note": "催化/回避理由原文摘要(不改写成买入理由)",
+  "code": "6位代码(字符串, 保前导零)",
+  "collect_date": "采集日= T+1日",
+  "collect_ts": "采集时间戳(Asia/Shanghai, 须在当日09:00-09:25)",
+  "edition": "早场盘前版/晚场版(原文)",
+  "excluded_lt60": "纸面判定: is_first_board==1且score<60记1(排除组), is_first_board==1且score>=60记0(对照组), 其余记空不入样本",
+  "is_first_board": "是否首板: board_count==1记1, >1记0, 未给记空(空者不入判定样本)",
+  "is_main_board": "主板判定(600/601/603/605/000/001/002/003前缀; 科创688/创业300/301记0)",
+  "is_st_name": "名称含ST记1",
+  "name": "股票名称(原文, 含ST标记)",
+  "preopen_increment_asof": "盘前增量截至时间(原文)",
+  "rank": "名次(整数)",
+  "ruler_version": "尺子版本(原文, 如v3.11-live1; 版本变更须分段, 不混判)",
+  "score": "评分(数值, 原文精度; 缺失记空不填0)",
+  "seal_amount": "封单额/封单比(页面给才记, 未给记空)",
+  "seal_time_first": "首封时间(页面给才记, 未给记空, 禁止用日线推测回填)",
+  "sector": "题材/板块标签(原文)",
+  "t_date": "评分对应交易日T(页眉)",
+  "tier_label": "档位/标签原文(重点关注/观察/回避等, 不自行改档)"
+ },
+ "fail_closed": [
+  "无结构化逐日台账文件 -> 台账行数记0, 判定样本0, 不用421代理分冒充原榜真分",
+  "单日页面快照(如2026-12-14核查md)只证明采集入口存在, 不计入判定样本",
+  "字段缺失记空不填0/不推测; score为空行不入样本; is_first_board为空行不入样本",
+  "过期版/缺采日只计数不补数; 样本量未满门槛不判定、不报方向性结论"
+ ],
+ "judgement": {
+  "adopt_line": "采纳为正式排除纪律须同时: 差值>=+1.00个百分点 且 按日聚类t>=2.0 且 前后两半(按采集日中点分)差值均为正 且 排除组净均值<0",
+  "grey_zone": "介于采纳/否决之间 -> 延长观察至120个采集日再判一次, 仍灰区按否决处理, 不无限延长",
+  "min_observation": "判定门槛三者全满才许判定: 采集交易日>=60日 且 排除组可买事件>=200 且 对照组可买事件>=100; 未满只报积累进度, 不下结论",
+  "no_buy_guard": "任何判定结果都不产生买入信号; 即使排除成立, >=60组也不得转为买入池(421中位0.2499x/424榜首-0.88%已证伪)",
+  "primary_metric": "排除组与对照组hold5净均值之差(control - excluded), 按采集日聚类; 辅报两组净均值/净中位/不可买率",
+  "reject_line": "满门槛后差值<+0.30个百分点或聚类t<1.0或任一半差值<=0 -> 否决<60排除(保留台账, 不改阈值重试; 复活须新预注册)",
+  "version_break": "尺子版本或评分口径变更 -> 变更日前后分段计数, 判定样本只用同一大版本段, 不跨版拼接凑样本"
+ },
+ "purpose": "只排除不买入: 候选若为当日评分板首板且评分<60, 纸面剔除并记账; 评分>=60不构成任何买入理由, 榜首/高分同样不买(421/424已证伪买入用法)",
+ "sample_definition": {
+  "control_group": "同日同口径score>=60首板(只作对照, 不是买入池)",
+  "dedup": "(t_date, code)唯一键, 重复采集只留首次并记dup; 同股多日上榜各计一行但判定须报独立股票数",
+  "excluded_group": "score<60(D档50-59+E档<50合并, 阈值60写死, 不扫55/65救活)",
+  "outcome": "T+1开盘可买性(封死涨停/停牌记不可买并计数, 不顺延)与T+1开盘->T+5收盘净收益(扣0.5%往返, T+1可执行; 跌停/缺失顺延<=60日并计数)",
+  "universe": "当日榜单全部行先入台账(不预筛), 判定样本再过滤: 主板、非ST名称、is_first_board==1、score非空"
+ },
+ "source": {
+  "access": "只读打开页面, 不登录提交、不购买; 每交易日09:00后、09:25前采集一次",
+  "board": "Workbuddy个股评分排行榜(无名游资涨停复盘板)",
+  "sharecode": "MIJLZYVWFW",
+  "version_fields_required": [
+   "page_title_date",
+   "t_date",
+   "t_plus_1_date",
+   "edition",
+   "preopen_increment_asof",
+   "ruler_version"
+  ]
+ },
+ "spec_id": "4254_scoreboard_lt60_exclusion_paper_ledger_v1",
+ "stale_rejection": [
+  "页眉T日 != 最近一个已收盘交易日 -> 整日拒绝, 记stale_rejected=1, 不入台账不判定",
+  "T+1日 != 当日(采集日为交易日时) -> 整日拒绝; 非交易日不采集",
+  "edition/盘前增量asof缺失或asof日期 != 当日 -> 拒绝(无法证明非过期版)",
+  "与上一采集日排名逐行完全相同且T日未推进 -> 判过期版拒绝, 不得当新数据重复计样本",
+  "页面打不开/字段缺失 -> 当日记missing=1跳过, 不用昨日版顶替, 不事后回填"
+ ]
+}
+spec_sha256=daec4715d638a7573fd1d8749f137bb747ab00f1ccadc58c2ce8ced940295823
+formal_pass=0
