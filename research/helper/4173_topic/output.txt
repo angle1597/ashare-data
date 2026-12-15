@@ -1,0 +1,15 @@
+4173 premLT20 ledger first-day prep as_of=2026-12-15 start>=2026-12-16 formal_pass=0
+TEMPLATE fields=38 source=4168_ledger_template frozen=True
+FIELDS event_id,announce_date,code,art_code,title_group,cap_yuan,amt_high_wan,amt_low_wan,ref_close,ref_close_date,premium,prem_lt20_flag,hard_anomaly,dedup_status,entry_date,entry_eligible,entry_sealed_lu,entry_close,entry_week,entry_mktcap_yuan,exclude_reason,h20_due_date,h20_exit_date,h20_exit_close,h20_stock_ret,h20_ctrl_ret,h20_excess,h20_status,h60_due_date,h60_exit_date,h60_exit_close,h60_stock_ret,h60_ctrl_ret,h60_excess,h60_status,source_ref,recorded_at,notes
+SCAN_ENTRY input_cols=announce_date,code,art_code,title,cap_yuan,amt_high_wan,amt_low_wan,ref_close,ref_close_date,hard_anomaly,source_ref
+FUNNEL announce>=start -> title_group=keep -> dedup_same_code_day_first -> dual_field(cap_yuan+amt_high_wan) -> not_hard_anomaly -> prem_calculable(ref_close>0,ref_close_date<=announce_date) -> premLT20/premGE20/NA
+DRYRUN synthetic_only=True not_real_events=True not_written_to_ledger=True
+DRYRUN_FUNNEL input_total=6 before_start=1 in_window(>=2026-12-16)=5 title_not_keep=1 title_keep=4 dup_same_code_day=1 dedup_keep=3 dual_field_missing=1 dual_field_ok=2 hard_anomaly=0 prem_not_calculable=0 prem_calculable=2 premLT20=1 premGE20=1 premNA=1 ledger_rows=3 funnel_reconciled=True
+DRYRUN_ROW code=000001 premium=0.200000 prem_lt20_flag=0 exclude_reason=none h20_status=pending fields=38
+DRYRUN_ROW code=002001 premium=NA prem_lt20_flag=NA exclude_reason=dual_field_missing h20_status=excluded fields=38
+DRYRUN_ROW code=600000 premium=0.100000 prem_lt20_flag=1 exclude_reason=none h20_status=pending fields=38
+DRYRUN_CHECKS lt20_flagged=True eq20_boundary_not_flagged=True missing_cap_na_fail_closed=True title_pollution_excluded=True dup_deduped=True before_start_excluded=True ledger_fields_38_aligned=True all_pass=True
+REAL_FUNNEL input_total=0 before_start=0 in_window(>=2026-12-16)=0 title_not_keep=0 title_keep=0 dup_same_code_day=0 dedup_keep=0 dual_field_missing=0 dual_field_ok=0 hard_anomaly=0 prem_not_calculable=0 prem_calculable=0 premLT20=0 premGE20=0 premNA=0 ledger_rows=0 funnel_reconciled=True
+REAL_LEDGER rows=0 (as_of=2026-12-15 < start 2026-12-16; no new sample yet, zero rows recorded, nothing fabricated)
+CRITERIA_FROZEN min_n_each_horizon=60 min_entry_weeks_each_horizon=40 judge_once_after_last_h60=True no_threshold_scan=True formal_pass=0
+UNVERIFIED real_announcement_scan_completeness, trading_calendar, announce_timestamp_per_article, parse_vs_original_text, entry_eligibility_fields(entry_date/entry_close/entry_week/mktcap) pending first real scan day
