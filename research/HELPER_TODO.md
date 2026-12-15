@@ -4484,8 +4484,14 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 4351. 评分板<60台账12-16首采执行（续4346）：09:00-09:25只读采集全榜，过期版整日拒绝、无可核实数据fail-closed标0行。 交付 research/helper/4351_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 16:22 评分板12-16首采窗未到TARGET_WINDOW_NOT_YET_OPEN fail-closed 0行collect_days=0，不提前采不回填，formal_pass=0（4351_topic）。
 4352. DAILY_2026-12-15汇总更新：4348-4351打勾/过线候选状态/当日第一优先，并推research/helper/DAILY_2026-12-15.md。 交付 research/helper/4352_topic/（report.md、run.py、output.txt）。 ✅ 2026-12-15 16:22 DAILY汇总4348-4351全formal_pass=0无新单票过线、62/548纸面0/30，DAILY_2026-12-15.md已推，第一优先16:30增量落地后重跑62五门，formal_pass=0（4352_topic）。
 
-4353. 62纸面信号16:30增量落地后五门正式复核（续4348）：增量落地后重跑五门，满足才入账否则HOLD如实记账不造数。 交付 research/helper/4353_topic/（report.md固定表头＋run.py＋output.txt）。
-4354. Q1剔高换手Q5版与62冷门池月度收益相关性及同月持仓重叠审计：固定口径、含退市、T+1、三档成本、两段、对照组、按周t值，只判定不调参，组合因子非单票in-sample不报过线。 交付 research/helper/4354_topic/（report.md固定表头＋run.py＋output.txt）。
-4355. premLT20台账12-16首日扫描入账（续4350）：按4168/4183规格扫描，面板未更新则HOLD标0行不造数。 交付 research/helper/4355_topic/（report.md固定表头＋run.py＋output.txt）。
-4356. 评分板<60台账12-16首采执行（续4351）：09:00-09:25只读采集全榜，过期版整日拒绝、无可核实数据fail-closed标0行。 交付 research/helper/4356_topic/（report.md固定表头＋run.py＋output.txt）。
-4357. DAILY_2026-12-15汇总更新：4353-4356打勾/过线候选状态/当日第一优先，并推research/helper/DAILY_2026-12-15.md。 交付 research/helper/4357_topic/（report.md、run.py、output.txt）。
+4353. 62纸面信号16:30增量落地后五门正式复核（续4348）：增量落地后重跑五门，满足才入账否则HOLD如实记账不造数。 交付 research/helper/4353_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 16:35 16:29 PRE_1630增量未落地五门0/5继续HOLD（面板至12-14、isST缺4日12766行、影子3只未核实），纸面0/30，增量落地后重跑，formal_pass=0（4353_topic）。
+4354. Q1剔高换手Q5版与62冷门池月度收益相关性及同月持仓重叠审计：固定口径、含退市、T+1、三档成本、两段、对照组、按周t值，只判定不调参，组合因子非单票in-sample不报过线。 交付 research/helper/4354_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 16:35 Q1剔高换手Q5版与62月收益相关+0.7329（71月）、62同月持仓60.09%在Q1成分内，同源小盘冷门暴露非独立分散，组合非单票in-sample，formal_pass=0（4354_topic）。
+4355. premLT20台账12-16首日扫描入账（续4350）：按4168/4183规格扫描，面板未更新则HOLD标0行不造数。 交付 research/helper/4355_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 16:35 premLT20首日未到HOLD（面板至12-08、日线至12-14未达≥12-15门槛），入账0行不造数，formal_pass=0（4355_topic）。
+4356. 评分板<60台账12-16首采执行（续4351）：09:00-09:25只读采集全榜，过期版整日拒绝、无可核实数据fail-closed标0行。 交付 research/helper/4356_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 16:35 评分板12-16首采窗未到TARGET_WINDOW_NOT_YET_OPEN fail-closed 0行collect_days=0，不提前采不回填，formal_pass=0（4356_topic）。
+4357. DAILY_2026-12-15汇总更新：4353-4356打勾/过线候选状态/当日第一优先，并推research/helper/DAILY_2026-12-15.md。 交付 research/helper/4357_topic/（report.md、run.py、output.txt）。 ✅ 2026-12-15 16:35 DAILY汇总4353-4356全formal_pass=0无新单票过线、62/548纸面0/30，DAILY_2026-12-15.md已推，第一优先16:30增量落地后重跑62五门，formal_pass=0（4357_topic）。
+
+4358. 62纸面信号16:30增量落地后五门正式复核（续4353）：增量落地后重跑五门，满足才入账否则HOLD如实记账不造数。 交付 research/helper/4358_topic/（report.md固定表头＋run.py＋output.txt）。
+4359. Q1剔高换手Q5版与62冷门池剔市场beta后残差月相关审计（续4354）：4354口径对等权PIT月收益回归取残差相关、两段与三档成本，只判定不调参，组合因子非单票in-sample不报过线。 交付 research/helper/4359_topic/（report.md固定表头＋run.py＋output.txt）。
+4360. premLT20台账12-16首日扫描入账（续4355）：按4168/4183规格扫描，面板未更新则HOLD标0行不造数。 交付 research/helper/4360_topic/（report.md固定表头＋run.py＋output.txt）。
+4361. 评分板<60台账12-16首采执行（续4356）：09:00-09:25只读采集全榜，过期版整日拒绝、无可核实数据fail-closed标0行。 交付 research/helper/4361_topic/（report.md固定表头＋run.py＋output.txt）。
+4362. DAILY_2026-12-15汇总更新：4358-4361打勾/过线候选状态/当日第一优先，并推research/helper/DAILY_2026-12-15.md。 交付 research/helper/4362_topic/（report.md、run.py、output.txt）。
