@@ -1,0 +1,56 @@
+DATA panel T=1500 N=3446 2020-09-28..2026-12-08 K=8 seeds=30 costs=0.25/0.5/1% neighbourhood_points=9+base (audit only, no adoption)
+WINDOW 2021-01-04..2026-11-30 days=1431 seg_split=2023-12-29 universe=mainboard PIT_isST<0.5 incl_delisted_in_panel
+PREREGISTERED points: price_floor=[2.5,3.5,4.0] fin=[epsTTM>0,netProfit>0,roeAvg>0 PIT elig fail-closed] seal=[loose9.0,strict9.8,noseal] base=floor3.0/nofin/seal9.5HL trials=9_perturbation+1_base
+FIN_COVERAGE col=epsTTM mainboard_stockday_finite_share=0.9583 latest_pubDate=2026-11-02
+FIN_COVERAGE col=netProfit mainboard_stockday_finite_share=0.9593 latest_pubDate=2026-11-02
+FIN_COVERAGE col=roeAvg mainboard_stockday_finite_share=0.9365 latest_pubDate=2026-11-02
+BENCH rate=0.0000 term=1.3380 dd=-0.3055 seg1=1.2009 seg2=1.1141
+BENCH rate=0.0025 term=1.2898 dd=-0.3088 seg1=1.1793 seg2=1.0938
+BENCH rate=0.0050 term=1.2434 dd=-0.3120 seg1=1.1580 seg2=1.0738
+BENCH rate=0.0100 term=1.1554 dd=-0.3185 seg1=1.1165 seg2=1.0348
+REPLICA_OK bench gross=1.3380 cost05=1.2434
+WEEKS n_ret=302 seg1=151 seg2=151
+FUNNEL point=base elig_stockdays=3906323 raw_cand=8425 burst_days=42 cand_days=1182 cand_total=6258
+POINT point=base cost=0.0025 term_med=3.5975 p10=2.8639 p90=5.0041 dd_med=-0.2471 seg1_term=1.7476 seg2_term=2.0519 week_t=2.327 excess_t=2.263 seg1_alpha=0.1465 seg1_t=1.60 seg2_alpha=0.2271 seg2_t=2.00 legs_med=911 defer_med=12
+POINT point=base cost=0.0050 term_med=2.7307 p10=2.1614 p90=3.7849 dd_med=-0.2797 seg1_term=1.5217 seg2_term=1.7811 week_t=1.819 excess_t=1.713 seg1_alpha=0.1036 seg1_t=1.13 seg2_alpha=0.1843 seg2_t=1.61 legs_med=911 defer_med=12
+POINT point=base cost=0.0100 term_med=1.5725 p10=1.2294 p90=2.1569 dd_med=-0.3617 seg1_term=1.1533 seg2_term=1.3421 week_t=0.818 excess_t=0.641 seg1_alpha=0.0176 seg1_t=0.19 seg2_alpha=0.0986 seg2_t=0.85 legs_med=911 defer_med=12
+FUNNEL point=price2.5 elig_stockdays=4011032 raw_cand=8779 burst_days=46 cand_days=1185 cand_total=6426
+POINT point=price2.5 cost=0.0025 term_med=3.8527 p10=2.9619 p90=4.8794 dd_med=-0.2370 seg1_term=1.9362 seg2_term=1.9436 week_t=2.576 excess_t=2.501 seg1_alpha=0.1799 seg1_t=1.97 seg2_alpha=0.2172 seg2_t=2.10 legs_med=917 defer_med=9
+POINT point=price2.5 cost=0.0050 term_med=2.8979 p10=2.2131 p90=3.6780 dd_med=-0.2561 seg1_term=1.6808 seg2_term=1.6823 week_t=2.028 excess_t=1.910 seg1_alpha=0.1362 seg1_t=1.50 seg2_alpha=0.1720 seg2_t=1.64 legs_med=917 defer_med=9
+POINT point=price2.5 cost=0.0100 term_med=1.6368 p10=1.2343 p90=2.1393 dd_med=-0.3294 seg1_term=1.2666 seg2_term=1.2601 week_t=0.937 excess_t=0.756 seg1_alpha=0.0485 seg1_t=0.54 seg2_alpha=0.0808 seg2_t=0.76 legs_med=917 defer_med=9
+FUNNEL point=price3.5 elig_stockdays=3778880 raw_cand=8082 burst_days=39 cand_days=1176 cand_total=6020
+POINT point=price3.5 cost=0.0025 term_med=3.1015 p10=2.7698 p90=4.0588 dd_med=-0.2574 seg1_term=1.8849 seg2_term=1.7338 week_t=2.152 excess_t=2.000 seg1_alpha=0.1738 seg1_t=1.91 seg2_alpha=0.1508 seg2_t=1.45 legs_med=911 defer_med=17
+POINT point=price3.5 cost=0.0050 term_med=2.3297 p10=2.0829 p90=3.0614 dd_med=-0.2848 seg1_term=1.6336 seg2_term=1.4984 week_t=1.607 excess_t=1.419 seg1_alpha=0.1290 seg1_t=1.42 seg2_alpha=0.1058 seg2_t=1.01 legs_med=911 defer_med=17
+POINT point=price3.5 cost=0.0100 term_med=1.3197 p10=1.1769 p90=1.7379 dd_med=-0.3518 seg1_term=1.2261 seg2_term=1.1154 week_t=0.530 excess_t=0.269 seg1_alpha=0.0393 seg1_t=0.43 seg2_alpha=0.0175 seg2_t=0.17 legs_med=911 defer_med=17
+FUNNEL point=price4.0 elig_stockdays=3639513 raw_cand=7688 burst_days=36 cand_days=1170 cand_total=5783
+POINT point=price4.0 cost=0.0025 term_med=3.5068 p10=2.7939 p90=4.8467 dd_med=-0.2301 seg1_term=1.6859 seg2_term=2.0355 week_t=2.520 excess_t=2.289 seg1_alpha=0.1380 seg1_t=1.60 seg2_alpha=0.2334 seg2_t=2.28 legs_med=906 defer_med=16
+POINT point=price4.0 cost=0.0050 term_med=2.6566 p10=2.1070 p90=3.6858 dd_med=-0.2481 seg1_term=1.4715 seg2_term=1.7610 week_t=1.960 excess_t=1.725 seg1_alpha=0.0952 seg1_t=1.11 seg2_alpha=0.1886 seg2_t=1.83 legs_med=906 defer_med=16
+POINT point=price4.0 cost=0.0100 term_med=1.5231 p10=1.1974 p90=2.1308 dd_med=-0.2948 seg1_term=1.1206 seg2_term=1.3220 week_t=0.841 excess_t=0.598 seg1_alpha=0.0098 seg1_t=0.11 seg2_alpha=0.0985 seg2_t=0.95 legs_med=906 defer_med=16
+FUNNEL point=fin_epsTTM elig_stockdays=3188121 raw_cand=7049 burst_days=33 cand_days=1141 cand_total=5347
+POINT point=fin_epsTTM cost=0.0025 term_med=3.5528 p10=2.7992 p90=4.7465 dd_med=-0.1879 seg1_term=1.8434 seg2_term=1.8965 week_t=2.523 excess_t=2.367 seg1_alpha=0.1641 seg1_t=1.89 seg2_alpha=0.2071 seg2_t=2.08 legs_med=879 defer_med=8
+POINT point=fin_epsTTM cost=0.0050 term_med=2.6975 p10=2.1328 p90=3.5819 dd_med=-0.1995 seg1_term=1.6130 seg2_term=1.6488 week_t=1.970 excess_t=1.790 seg1_alpha=0.1229 seg1_t=1.41 seg2_alpha=0.1622 seg2_t=1.61 legs_med=879 defer_med=8
+POINT point=fin_epsTTM cost=0.0100 term_med=1.5541 p10=1.2378 p90=2.0389 dd_med=-0.2725 seg1_term=1.2332 seg2_term=1.2381 week_t=0.861 excess_t=0.649 seg1_alpha=0.0401 seg1_t=0.46 seg2_alpha=0.0723 seg2_t=0.69 legs_med=879 defer_med=8
+FUNNEL point=fin_netProfit elig_stockdays=3279806 raw_cand=7190 burst_days=31 cand_days=1134 cand_total=5498
+POINT point=fin_netProfit cost=0.0025 term_med=3.3283 p10=2.5832 p90=3.8255 dd_med=-0.2098 seg1_term=1.7764 seg2_term=1.8271 week_t=2.413 excess_t=2.221 seg1_alpha=0.1536 seg1_t=1.80 seg2_alpha=0.1972 seg2_t=1.98 legs_med=878 defer_med=3
+POINT point=fin_netProfit cost=0.0050 term_med=2.5235 p10=1.9613 p90=2.9346 dd_med=-0.2357 seg1_term=1.5554 seg2_term=1.5835 week_t=1.846 excess_t=1.640 seg1_alpha=0.1123 seg1_t=1.32 seg2_alpha=0.1514 seg2_t=1.50 legs_med=878 defer_med=3
+POINT point=fin_netProfit cost=0.0100 term_med=1.4556 p10=1.1302 p90=1.7091 dd_med=-0.3046 seg1_term=1.1931 seg2_term=1.1893 week_t=0.744 excess_t=0.503 seg1_alpha=0.0300 seg1_t=0.35 seg2_alpha=0.0612 seg2_t=0.59 legs_med=878 defer_med=3
+FUNNEL point=fin_roeAvg elig_stockdays=3286905 raw_cand=7244 burst_days=32 cand_days=1137 cand_total=5530
+POINT point=fin_roeAvg cost=0.0025 term_med=3.0055 p10=2.5064 p90=4.1211 dd_med=-0.2132 seg1_term=1.8252 seg2_term=1.6430 week_t=2.177 excess_t=1.959 seg1_alpha=0.1613 seg1_t=1.81 seg2_alpha=0.1527 seg2_t=1.54 legs_med=887 defer_med=4
+POINT point=fin_roeAvg cost=0.0050 term_med=2.2879 p10=1.8992 p90=3.1249 dd_med=-0.2311 seg1_term=1.5942 seg2_term=1.4373 week_t=1.631 excess_t=1.392 seg1_alpha=0.1192 seg1_t=1.33 seg2_alpha=0.1093 seg2_t=1.09 legs_med=887 defer_med=4
+POINT point=fin_roeAvg cost=0.0100 term_med=1.3112 p10=1.0900 p90=1.7951 dd_med=-0.2866 seg1_term=1.2139 seg2_term=1.0980 week_t=0.531 excess_t=0.255 seg1_alpha=0.0349 seg1_t=0.39 seg2_alpha=0.0193 seg2_t=0.19 legs_med=887 defer_med=4
+FUNNEL point=seal_loose elig_stockdays=3906323 raw_cand=8425 burst_days=42 cand_days=1182 cand_total=6257
+POINT point=seal_loose cost=0.0025 term_med=3.4575 p10=2.9899 p90=4.5395 dd_med=-0.2557 seg1_term=1.7476 seg2_term=1.9906 week_t=2.297 excess_t=2.192 seg1_alpha=0.1465 seg1_t=1.60 seg2_alpha=0.2141 seg2_t=1.94 legs_med=911 defer_med=13
+POINT point=seal_loose cost=0.0050 term_med=2.6051 p10=2.2595 p90=3.4109 dd_med=-0.2824 seg1_term=1.5217 seg2_term=1.7230 week_t=1.774 excess_t=1.626 seg1_alpha=0.1036 seg1_t=1.13 seg2_alpha=0.1687 seg2_t=1.52 legs_med=911 defer_med=13
+POINT point=seal_loose cost=0.0100 term_med=1.4796 p10=1.2898 p90=1.9259 dd_med=-0.3614 seg1_term=1.1533 seg2_term=1.2907 week_t=0.725 excess_t=0.513 seg1_alpha=0.0176 seg1_t=0.19 seg2_alpha=0.0780 seg2_t=0.70 legs_med=911 defer_med=13
+FUNNEL point=seal_strict elig_stockdays=3906323 raw_cand=8425 burst_days=42 cand_days=1182 cand_total=6259
+POINT point=seal_strict cost=0.0025 term_med=3.5975 p10=2.8639 p90=5.0041 dd_med=-0.2471 seg1_term=1.7476 seg2_term=2.0519 week_t=2.327 excess_t=2.263 seg1_alpha=0.1465 seg1_t=1.60 seg2_alpha=0.2271 seg2_t=2.00 legs_med=911 defer_med=12
+POINT point=seal_strict cost=0.0050 term_med=2.7307 p10=2.1614 p90=3.7849 dd_med=-0.2797 seg1_term=1.5217 seg2_term=1.7811 week_t=1.819 excess_t=1.713 seg1_alpha=0.1036 seg1_t=1.13 seg2_alpha=0.1843 seg2_t=1.61 legs_med=911 defer_med=12
+POINT point=seal_strict cost=0.0100 term_med=1.5725 p10=1.2294 p90=2.1569 dd_med=-0.3617 seg1_term=1.1533 seg2_term=1.3421 week_t=0.818 excess_t=0.641 seg1_alpha=0.0176 seg1_t=0.19 seg2_alpha=0.0986 seg2_t=0.85 legs_med=911 defer_med=12
+FUNNEL point=seal_noseal elig_stockdays=3906323 raw_cand=8425 burst_days=42 cand_days=1184 cand_total=6382
+POINT point=seal_noseal cost=0.0025 term_med=3.3786 p10=2.7576 p90=4.1493 dd_med=-0.2700 seg1_term=1.7918 seg2_term=1.9377 week_t=2.164 excess_t=2.102 seg1_alpha=0.1515 seg1_t=1.77 seg2_alpha=0.1968 seg2_t=1.62 legs_med=920 defer_med=1
+POINT point=seal_noseal cost=0.0050 term_med=2.5338 p10=2.0667 p90=3.1193 dd_med=-0.3000 seg1_term=1.5591 seg2_term=1.6821 week_t=1.652 excess_t=1.546 seg1_alpha=0.1088 seg1_t=1.27 seg2_alpha=0.1499 seg2_t=1.24 legs_med=920 defer_med=1
+POINT point=seal_noseal cost=0.0100 term_med=1.4239 p10=1.1599 p90=1.7611 dd_med=-0.3698 seg1_term=1.1765 seg2_term=1.2609 week_t=0.628 excess_t=0.428 seg1_alpha=0.0220 seg1_t=0.26 seg2_alpha=0.0573 seg2_t=0.47 legs_med=920 defer_med=1
+REPLICA_OK base term_med_cost05=2.7307 cand=6258/1182 (4533)
+TRIALS perturbation_points=9 (price3+fin3+seal3) + base_replica=1; each 30seeds x 3costs; no threshold scan, no adoption
+NOTE fin filter absent in frozen engine; fin points ADD PIT filter at elig level (ranks recomputed), missing fin fail-closed; price points recompute ranks; bench control fixed >=3
+formal_pass=0 (neighbourhood sensitivity audit only; no new parameter adopted, frozen 62 unchanged, paper 0/30)
