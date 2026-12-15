@@ -1,0 +1,70 @@
+DATA rows=2316429 days=728 2023-12-12..2026-12-14 codes=3282 src=data-3y csv.gz
+SEALED 主口径 O[en]/C[t]-1>=9.5%; 严格一字=主口径&(H-L)[en]/C[t]<=0.1%; 附>=9.8%
+HOLD 62: en=t+1开盘买 en+10收盘卖; W4: en=t+1开盘买 t+2收盘卖; net=gross-0.5%往返
+TREAT naive假装买入/excl_cash封死槽现金0/excl_renorm剔除再归一/defer顺延<=5日首个非封死开盘(持有同长,无则剔除)
+TERMINAL 信号日篮子等权net逐日连乘(重叠未建模,非组合模拟); trial_count=1 只审计
+FUNNEL62 elig_day_median=2858 cand_total=3199 cand_days=543 burst_days_gt20=17 burst_cand=2722
+FUNNEL_W4 cand_pool=5603 band=110 band_vs4221_diff=0
+AUDIT 62_all raw=3199 no_entry_open=0 no_exit=18 events=3181 sealed_open=16 sealed_share%=0.5030 oneword=5 oneword_share%=0.1572 sealed98=13 sealed98_share%=0.4087 signal_close_sealed_share%=2.1257
+RANGE 62_all signal 2024-06-13..2026-11-27 signal_days=538
+YEAR 62_all 2024:n=983,sealed=7(0.71%) 2025:n=1305,sealed=7(0.54%) 2026:n=893,sealed=2(0.22%)
+NET 62_all sealed n=16 mean%=-1.1786 median%=-9.6734 win%=18.75
+NET 62_all nonsealed n=3165 mean%=+1.2284 median%=-0.0400 win%=49.61
+DEFER 62_all sealed_delay_dist={1: 11, 2: 3, 3: 1, 5: 1} (delay=-1为5日内无可买/无出场)
+TERM 62_all naive terminal=458.377528 basket_days=538 events_used=3181
+TERM 62_all excl_cash terminal=439.460839 basket_days=538 events_used=3181
+TERM 62_all excl_renorm terminal=421.966335 basket_days=538 events_used=3165
+TERM 62_all defer terminal=456.526087 basket_days=538 events_used=3181
+TERM_NO 62_all naive terminal_nonoverlap=1.330571 basket_days=53
+TERM_NO 62_all excl_cash terminal_nonoverlap=1.354408 basket_days=53
+TERM_NO 62_all excl_renorm terminal_nonoverlap=1.342983 basket_days=53
+TERM_NO 62_all defer terminal_nonoverlap=1.308809 basket_days=53
+EVENT 62_all naive_mean%=+1.2163 naive_median%=-0.0745 term_excl_cash_vs_naive%=-4.1269 term_excl_renorm_vs_naive%=-7.9435 term_defer_vs_naive%=-0.4039
+AUDIT 62_burst_le20 raw=2722 no_entry_open=0 no_exit=15 events=2707 sealed_open=12 sealed_share%=0.4433 oneword=2 oneword_share%=0.0739 sealed98=9 sealed98_share%=0.3325 signal_close_sealed_share%=2.2043
+RANGE 62_burst_le20 signal 2024-06-13..2026-11-27 signal_days=521
+YEAR 62_burst_le20 2024:n=635,sealed=4(0.63%) 2025:n=1234,sealed=6(0.49%) 2026:n=838,sealed=2(0.24%)
+NET 62_burst_le20 sealed n=12 mean%=+3.1658 median%=-8.1392 win%=25.00
+NET 62_burst_le20 nonsealed n=2695 mean%=+1.7748 median%=+0.4434 win%=53.28
+DEFER 62_burst_le20 sealed_delay_dist={1: 9, 2: 1, 3: 1, 5: 1} (delay=-1为5日内无可买/无出场)
+TERM 62_burst_le20 naive terminal=635.734699 basket_days=521 events_used=2707
+TERM 62_burst_le20 excl_cash terminal=596.109804 basket_days=521 events_used=2707
+TERM 62_burst_le20 excl_renorm terminal=576.072787 basket_days=521 events_used=2695
+TERM 62_burst_le20 defer terminal=634.389422 basket_days=521 events_used=2707
+TERM_NO 62_burst_le20 naive terminal_nonoverlap=1.414182 basket_days=53
+TERM_NO 62_burst_le20 excl_cash terminal_nonoverlap=1.439517 basket_days=53
+TERM_NO 62_burst_le20 excl_renorm terminal_nonoverlap=1.427374 basket_days=53
+TERM_NO 62_burst_le20 defer terminal_nonoverlap=1.391052 basket_days=53
+EVENT 62_burst_le20 naive_mean%=+1.7810 naive_median%=+0.4288 term_excl_cash_vs_naive%=-6.2329 term_excl_renorm_vs_naive%=-9.3847 term_defer_vs_naive%=-0.2116
+AUDIT W4_candpool raw=5603 no_entry_open=8 no_exit=2 events=5593 sealed_open=260 sealed_share%=4.6487 oneword=122 oneword_share%=2.1813 sealed98=242 sealed98_share%=4.3268 signal_close_sealed_share%=100.0000
+RANGE W4_candpool signal 2024-03-13..2026-12-08 signal_days=549
+YEAR W4_candpool 2024:n=1109,sealed=68(6.13%) 2025:n=1179,sealed=77(6.53%) 2026:n=3305,sealed=115(3.48%)
+NET W4_candpool sealed n=260 mean%=+0.1719 median%=+0.2983 win%=50.38
+NET W4_candpool nonsealed n=5333 mean%=-0.5425 median%=-0.9727 win%=43.67
+DEFER W4_candpool sealed_delay_dist={-1: 3, 1: 186, 2: 47, 3: 14, 4: 8, 5: 2} (delay=-1为5日内无可买/无出场)
+TERM W4_candpool naive terminal=0.002482 basket_days=549 events_used=5593
+TERM W4_candpool excl_cash terminal=0.003309 basket_days=549 events_used=5593
+TERM W4_candpool excl_renorm terminal=0.002942 basket_days=538 events_used=5333
+TERM W4_candpool defer terminal=0.001107 basket_days=549 events_used=5590
+TERM_NO W4_candpool naive terminal_nonoverlap=0.038737 basket_days=291
+TERM_NO W4_candpool excl_cash terminal_nonoverlap=0.035931 basket_days=291
+TERM_NO W4_candpool excl_renorm terminal_nonoverlap=0.028408 basket_days=287
+TERM_NO W4_candpool defer terminal_nonoverlap=0.017965 basket_days=291
+EVENT W4_candpool naive_mean%=-0.5093 naive_median%=-0.9444 term_excl_cash_vs_naive%=+33.3413 term_excl_renorm_vs_naive%=+18.5380 term_defer_vs_naive%=-55.3911
+AUDIT W4_band raw=110 no_entry_open=0 no_exit=0 events=110 sealed_open=0 sealed_share%=0.0000 oneword=0 oneword_share%=0.0000 sealed98=0 sealed98_share%=0.0000 signal_close_sealed_share%=100.0000
+RANGE W4_band signal 2024-04-18..2026-12-08 signal_days=85
+YEAR W4_band 2024:n=16,sealed=0(0.00%) 2025:n=19,sealed=0(0.00%) 2026:n=75,sealed=0(0.00%)
+NET W4_band nonsealed n=110 mean%=+0.2521 median%=-0.2153 win%=49.09
+DEFER W4_band sealed_delay_dist={} (delay=-1为5日内无可买/无出场)
+TERM W4_band naive terminal=1.205814 basket_days=85 events_used=110
+TERM W4_band excl_cash terminal=1.205814 basket_days=85 events_used=110
+TERM W4_band excl_renorm terminal=1.205814 basket_days=85 events_used=110
+TERM W4_band defer terminal=1.205814 basket_days=85 events_used=110
+TERM_NO W4_band naive terminal_nonoverlap=1.171269 basket_days=75
+TERM_NO W4_band excl_cash terminal_nonoverlap=1.171269 basket_days=75
+TERM_NO W4_band excl_renorm terminal_nonoverlap=1.171269 basket_days=75
+TERM_NO W4_band defer terminal_nonoverlap=1.171269 basket_days=75
+EVENT W4_band naive_mean%=+0.2521 naive_median%=-0.2153 term_excl_cash_vs_naive%=+0.0000 term_excl_renorm_vs_naive%=+0.0000 term_defer_vs_naive%=+0.0000
+RECON W4_band sequential_prod=1.018906 vs4221=1.018906 diff=-0.000000
+NOTE 4095/4153的62候选封涨停2.22%本地无文件、口径未核实; 本地信号日收盘封板占比见AUDIT行signal_close_sealed_share
+NOTE 开盘封涨停为日线代理: 竞价排队/封单量/盘中开板后可买性未核实; 顺延5日为审计假设非规格
+formal_pass=0
