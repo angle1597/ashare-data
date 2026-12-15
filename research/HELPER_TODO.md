@@ -4365,8 +4365,14 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 4233. 年报/季报业绩预告事件策略：预增公告后5/10日收益，扣成本，两段，对照。 交付 research/helper/4233_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 13:39 预增公告后5/10日双对照超额全负周t-2.2183/-2.5586两段全负，利好兑现非可买漂移，formal_pass=0（4233_topic）。
 4234. 财报不亏过滤对各主线的影响汇总表（终值/回撤/周t），统一口径一张表。 交付 research/helper/4234_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 13:39 不亏过滤五线终值/周t全降、回撤四浅一深，是纪律降尾部非增收益过滤，formal_pass=0（4234_topic）。
 4235. 各主线策略相关性矩阵：周收益相关系数，判断组合分散效果。 交付 research/helper/4235_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 13:39 等权/Q1/低价相关0.9136-0.9331近同一暴露、62-W4仅0.0212近正交，W4口径驱动分散比不可读作组合效果，formal_pass=0（4235_topic）。
-4236. 等权组合各主线（W4/冷门池/公告）合成后终值、回撤、两段，不调权重，仅1/N。 交付 research/helper/4236_topic/（report.md固定表头＋run.py＋output.txt）。
-4237. 数据完整性审计：面板最大日期、缺失日、复权异常、停牌处理，列出影响各结论的问题。 交付 research/helper/4237_topic/（report.md固定表头＋run.py＋output.txt）。
-4238. 所有已交付结论的复跑一致性抽检：随机抽5项用run.py复跑，核对output.txt数字。 交付 research/helper/4238_topic/（report.md固定表头＋run.py＋output.txt）。
-4239. 已证伪方向清单：汇总被证伪的主线与证据数字，防止重复投入。 交付 research/helper/4239_topic/（report.md固定表头＋run.py＋output.txt）。
-4240. DAILY汇总更新：打勾/过线候选/当日第一优先，并停止新增纯描述类细分项，优先上述检验类任务。 交付 research/helper/4240_topic/（report.md固定表头＋run.py＋output.txt）。
+4236. 等权组合各主线（W4/冷门池/公告）合成后终值、回撤、两段，不调权重，仅1/N。 交付 research/helper/4236_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 13:55 三线1/3合成终值3.5409回撤-0.2453周t+2.9978，但含W4逐笔现金构造灌注、公告换构造跳至13.8136非可实现绩效，formal_pass=0（4236_topic）。
+4237. 数据完整性审计：面板最大日期、缺失日、复权异常、停牌处理，列出影响各结论的问题。 交付 research/helper/4237_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 13:55 面板结构干净但三硬伤：新浪段12766行isST/amount/turnover全缺、npz isST bool无缺失编码、C前复权式比值使价≥3误杀30654格，formal_pass=0（4237_topic）。
+4238. 所有已交付结论的复跑一致性抽检：随机抽5项用run.py复跑，核对output.txt数字。 交付 research/helper/4238_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 13:55 固定种子抽5项（4202/4203/4218/4229/4230）复跑5/5 rc=0与原output字节级一致，formal_pass=0（4238_topic）。
+4239. 已证伪方向清单：汇总被证伪的主线与证据数字，防止重复投入。 交付 research/helper/4239_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 13:55 已证伪清单31条（18族+新13条）96证据子串校验全过missing=0，含复活门槛，formal_pass=0（4239_topic）。
+4240. DAILY汇总更新：打勾/过线候选/当日第一优先，并停止新增纯描述类细分项，优先上述检验类任务。 交付 research/helper/4240_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 13:55 DAILY汇总4216-4235共20项全formal_pass=0无新过线、62/548纸面0/30，第一优先解除62纸面HOLD，停纯描述只做预注册检验，formal_pass=0（4240_topic）。
+
+4241. 小市值Q1组合五线+奇偶分半正式判定：4229口径月末Q1扣0.5%，五线与代码末位奇偶分半每半五线，未全过只写文件降级观察不报过线。 交付 research/helper/4241_topic/（report.md固定表头＋run.py＋output.txt）。
+4242. 低价3-5元篮子五线+奇偶分半正式判定：4230口径扣成本含退市暴露说明，未全过降级观察。 交付 research/helper/4242_topic/（report.md固定表头＋run.py＋output.txt）。
+4243. 高换手Q5排除过滤对62/W4的预注册检验：4231负信号只作排除，固定一格不调参，终值/回撤/周t对照。 交付 research/helper/4243_topic/（report.md固定表头＋run.py＋output.txt）。
+4244. 62纸面HOLD解除条件实测：isST PIT增量候选表与面板新鲜度复核，满足才入账否则继续HOLD不造数。 交付 research/helper/4244_topic/（report.md固定表头＋run.py＋output.txt）。
+4245. DAILY_2026-12-15汇总更新：4241-4244打勾/过线候选状态/当日第一优先，只做检验类不新增纯描述。 交付 research/helper/4245_topic/（report.md、run.py、output.txt）。
