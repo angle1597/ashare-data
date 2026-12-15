@@ -1,0 +1,29 @@
+order,column,layer,definition_format,source_548,source_632
+1,date,core,event leg date YYYY-MM-DD,548 buy=buy_date sell=exit_date_paper,632 leg date
+2,code,core,6-digit string,548 code,632 code
+3,direction,core,buy|sell,derived leg split,leg
+4,signal_price,core,price 2dp audit only,buy=prev_close sell=exit_close_paper,signal reference
+5,p0927,core,price 2dp slippage denominator,new collect,new collect
+6,p0932,core,price 2dp audit,new collect,new collect
+7,fill_price,core,price 2dp; empty if sealed,buy=open_paper sell=exit_close_paper,paper fill
+8,slippage_pct,core,percent-points 4dp half-up adverse+; NA if sealed,bps/100 if adverse+ vs p0927 else price formula,price formula; bps ext if used
+9,sealed_deferred,core,0|1 explicit,new,new
+10,downgrade_mark,core,0|1 derived >0.15 strict,derived,derived
+11,candidate,ext,548|632,548,632
+12,signal_pub_date,ext,"retain as extension; signal disclosure date, NOT core date",legacy signal_pub_date retained,empty (548-specific) unless reused
+13,stat_date,ext,retain as extension; report period end,legacy stat_date retained,empty (548-specific) unless reused
+14,eps_prev,ext,retain as extension; signal audit,legacy eps_prev retained,empty (548-specific) unless reused
+15,eps_ttm,ext,retain as extension; signal audit,legacy eps_ttm retained,empty (548-specific) unless reused
+16,buy_date,ext,buy leg core date=buy_date; also retained ext on both legs as round-trip key,legacy buy_date retained,empty (548-specific) unless reused
+17,pos60_prev,ext,retain as extension; gate audit (point-in-time prev day),legacy pos60_prev retained,empty (548-specific) unless reused
+18,ret20_prev,ext,retain as extension; gate audit,legacy ret20_prev retained,empty (548-specific) unless reused
+19,prev_close,ext,"retain ext; buy-leg signal_price=prev_close (audit only, never slippage denominator)",legacy prev_close retained,empty (548-specific) unless reused
+20,open_paper,ext,buy leg fill_price=open_paper; retained ext; does NOT substitute p0927/p0932,legacy open_paper retained,empty (548-specific) unless reused
+21,shares_paper,ext,retain as extension; paper lot size,legacy shares_paper retained,empty (548-specific) unless reused
+22,exit_date_paper,ext,sell leg core date=exit_date_paper; retained ext on both legs,legacy exit_date_paper retained,empty (548-specific) unless reused
+23,exit_close_paper,ext,sell leg fill_price=exit_close_paper; retained ext; sell signal_price=exit_close_paper audit only,legacy exit_close_paper retained,empty (548-specific) unless reused
+24,slippage_buy_bps,ext,"buy leg slippage_pct=slippage_buy_bps/100 IF bps adverse-positive vs p0927 (legacy def undocumented: unverified); bps retained ext, empty on sell leg",legacy slippage_buy_bps retained,empty (548-specific) unless reused
+25,slippage_sell_bps,ext,"sell leg slippage_pct=slippage_sell_bps/100 IF bps adverse-positive vs p0927 (legacy def undocumented: unverified); bps retained ext, empty on buy leg",legacy slippage_sell_bps retained,empty (548-specific) unless reused
+26,net_ret,ext,"retain ext, sell leg only (round-trip result; empty on buy leg, never double-count)",legacy net_ret retained,empty (548-specific) unless reused
+27,status,ext,retain as extension; e.g. open/closed/deferred,legacy status retained,empty (548-specific) unless reused
+28,note,ext,retain as extension; e.g. fill proxied by p0932 must be noted here,legacy note retained,empty (548-specific) unless reused
