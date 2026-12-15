@@ -1,0 +1,22 @@
+SHA cache_full5_v2 d302e4b91669f91b bs_aligned_v2 9da1f1817e67ccd2 fin_bs a53db26c2335563c
+PANEL T=1500 N=3446 mainboard=3446 2020-09-28..2026-12-08 window=2021-01-04..2026-11-30 trial_count=1 n_sim=1000 seed=4312 rng=default_rng draw=monthly_without_replacement_same_elig_pool_same_n_as_Q1 main_cost_oneway=0.5% cost_grid=0.25%/0.5%/1% segments=2021-2023/2024-2026
+FIN rows=110568 codes=3397 pubDate=2018-04-04..2026-11-02 syms_with_fin=3397/3446
+SEGMENTS seg1=2021-01-04..2023-12-29 seg2=2024-01-02..2026-11-30 seg1_hold_days=727 seg2_hold_days=704 def=seg1_netNAV_end/1,seg2_netNAV_final/netNAV_seg1end,product=full_net
+FUNNEL universe_mainboard=3446 elig_mean=2857.3 elig_min=2590 elig_max=2972 q1_n_mean=571.1 formations=71 hold_days=1431 daily_n_mean_q1=570.5 draw_n_per_month=q1_n_same
+Q1 gross_terminal=2.6658 net_terminal_0.5pct=2.4461 maxDD_net=-0.4080 weekly_t=+1.8096 n_weeks=302 turnover_total_oneway=17.1900
+ANCHOR q1_net=2.4461 vs4301=2.4461 diff=+0.0000 q1_weekly_t=+1.8096 vs4301=+1.8096 diff=+0.0000
+RAND daily_n_mean=570.6 hold_days=1431
+RAND_GROSS median=1.3169 p5=1.2444 p95=1.3928 p99=1.4279 min=1.1857 max=1.5239 q1_gross=2.6658 q1_percentile=100.00 n_ge_q1=0/1000
+RAND_TURNOVER median=67.8281 p5=67.6117 p95=68.0490 p99=68.1261 q1_turnover=17.1900 q1_percentile=0.00 n_ge_q1=1000/1000 monthly_median=0.9553 q1_monthly=0.2421
+TABLE_COST cost_oneway rand_net_median rand_net_p5 rand_net_p95 rand_net_p99 rand_net_min rand_net_max q1_net q1_percentile n_ge_q1
+COSTROW 0.25pct 1.1112 1.0505 1.1755 1.2043 1.0006 1.2856 2.5536 100.00 0/1000
+COSTROW 0.50pct 0.9373 0.8860 0.9916 1.0161 0.8440 1.0841 2.4461 100.00 0/1000
+COSTROW 1.00pct 0.6660 0.6298 0.7049 0.7223 0.5998 0.7699 2.2443 100.00 0/1000
+TABLE_SEGMENT segment rand_net_median rand_net_p5 rand_net_p95 rand_net_p99 q1_net q1_percentile n_ge_q1
+SEGROW seg1_2021-2023 0.9863 0.9501 1.0286 1.0443 1.8760 100.00 0/1000
+SEGROW seg2_2024-2026 0.9489 0.9118 0.9893 1.0117 1.3039 100.00 0/1000
+SEG_CHECK q1_seg_product=2.4461 q1_full_net=2.4461 rand_median_product_note=median_seg1_x_median_seg2=0.9358_ne_median_full(分位不可乘)
+NOTE 分位定义=100*随机终值<Q1终值占比, p95/p99=np.percentile线性插值; 随机每月全量重抽成员持续性远低于Q1, 换手与成本拖累含在净分位内, 毛分位单列以拆分; 首日建仓与末日清仓成本未扣(4241口径, 随机组合同样未扣首月建仓)
+NOTE 未核实: 官方退市日/退市末段归零损失(持仓消失不计入均值=隐含再分配, Q1与随机终值均偏高、退市暴露差未核实); totalShare季报陈旧与两期股本变动; 粗复权vs精确复权; 涨跌停无法成交/停牌无法调仓/真实冲击成本未核实, 线性成本不含冲击非线性; 随机分布仅对本种子/本规格成立, 换种子分位尾部计数会变(未核实幅度)
+NOTE 组合因子非单票候选, in-sample, 不报过线、不做奇偶分半救活; 只判定不调参
+formal_pass=0
