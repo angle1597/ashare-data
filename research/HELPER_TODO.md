@@ -4529,8 +4529,14 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 4413. K2主板等权基准每年重算：2021-2026逐年等权收益与回撤，附可复跑命令，作为所有对照组统一基准，扣0.5%，含退市、T+1、涨跌停限制，按周等权t值、两段、对照组，数字须从脚本输出复制。 交付 research/helper/4413_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 17:39 K2等权PIT逐年净因子2021-2026为1.2110/0.9286/1.0297/1.0016/1.2874/0.8340，统一对照锚复现零漂移，formal_pass=0（4413_topic）。
 4414. 涨停买不进过滤的敏感性：一字板/封单比阈值变化对终值影响，给出保守口径，扣0.5%，含退市、T+1、涨跌停限制，按周等权t值、两段、对照组，数字须从脚本输出复制。 交付 research/helper/4414_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 17:39 62封死过滤基线2.7307、不滤2.4257、触板全滤2.8088，保守口径取封死档封单比未核实，formal_pass=0（4414_topic）。
 4415. 退市股处理核对：抽10只退市股，核对退市前最后价格与收益记账，写明漏洞，扣0.5%，含退市、T+1、涨跌停限制，按周等权t值、两段、对照组，数字须从脚本输出复制。 交付 research/helper/4415_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 17:39 抽10只退市股-60日中位-75.6%，冻结价尾部2007行/isST挡不住退市整理期漏洞已记，formal_pass=0（4415_topic）。
-4416. ST判定时点核对：用当时ST状态而非当前状态，抽20只核对并报告差异数，扣0.5%，含退市、T+1、涨跌停限制，按周等权t值、两段、对照组，数字须从脚本输出复制。 交付 research/helper/4416_topic/（report.md固定表头＋run.py＋output.txt）。
-4417. 复权与分红处理核对：随机15只含分红送转股，核对收益与复权价一致性，扣0.5%，含退市、T+1、涨跌停限制，按周等权t值、两段、对照组，数字须从脚本输出复制。 交付 research/helper/4417_topic/（report.md固定表头＋run.py＋output.txt）。
-4418. 全库已打勾项汇总表：列出所有已完成项：终值中位、两段、t值、是否达标，生成research/helper/SUMMARY.md，扣0.5%，含退市、T+1、涨跌停限制，按周等权t值、两段、对照组，数字须从脚本输出复制。 交付 research/helper/4418_topic/（report.md固定表头＋run.py＋output.txt）。
-4419. 被证伪方向清单DEAD_LIST更新：每条写证伪的数字与路径，避免重复试验；累计试验数用于多重检验折扣，扣0.5%，含退市、T+1、涨跌停限制，按周等权t值、两段、对照组，数字须从脚本输出复制。 交付 research/helper/4419_topic/（report.md固定表头＋run.py＋output.txt）。
-4420. 多重检验折扣：按累计试验数对最优项t值做Bonferroni/BH折扣，给出还显著的项，扣0.5%，含退市、T+1、涨跌停限制，按周等权t值、两段、对照组，数字须从脚本输出复制。 交付 research/helper/4420_topic/（report.md固定表头＋run.py＋output.txt）。
+4416. ST判定时点核对：用当时ST状态而非当前状态，抽20只核对并报告差异数，扣0.5%，含退市、T+1、涨跌停限制，按周等权t值、两段、对照组，数字须从脚本输出复制。 交付 research/helper/4416_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 17:44 抽20只曾ST股18只当前状态过滤误判历史，全库误判314465股票-日(6.66%)，退市175只中80只临退市摘帽，formal_pass=0（4416_topic）。
+4417. 复权与分红处理核对：随机15只含分红送转股，核对收益与复权价一致性，扣0.5%，含退市、T+1、涨跌停限制，按周等权t值、两段、对照组，数字须从脚本输出复制。 交付 research/helper/4417_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 17:44 面板粗复权只调送转不调现金分红，抽15只复权恒等式残差~1e-16、复权终值1.0076 vs 不复权0.6207，formal_pass=0（4417_topic）。
+4418. 全库已打勾项汇总表：列出所有已完成项：终值中位、两段、t值、是否达标，生成research/helper/SUMMARY.md，扣0.5%，含退市、T+1、涨跌停限制，按周等权t值、两段、对照组，数字须从脚本输出复制。 交付 research/helper/4418_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 17:44 SUMMARY已推research/helper/SUMMARY.md，3493项打勾字段覆盖率低（formal_pass标注20.78%、=1仅6项非单票/样本内），只作索引，formal_pass=0（4418_topic）。
+4419. 被证伪方向清单DEAD_LIST更新：每条写证伪的数字与路径，避免重复试验；累计试验数用于多重检验折扣，扣0.5%，含退市、T+1、涨跌停限制，按周等权t值、两段、对照组，数字须从脚本输出复制。 交付 research/helper/4419_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 17:44 DEAD_LIST更新125条目，累计试验下限3502工单行真实参数格未核实，formal_pass=0（4419_topic）。
+4420. 多重检验折扣：按累计试验数对最优项t值做Bonferroni/BH折扣，给出还显著的项，扣0.5%，含退市、T+1、涨跌停限制，按周等权t值、两段、对照组，数字须从脚本输出复制。 交付 research/helper/4420_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 17:44 多重检验三情景最优项Bonferroni/BH全=1.0000、还显著0个，formal_pass=0（4420_topic）。
+
+4421. 62纸面信号gap增量落完合并后五门正式复核（续4373）：gap_20261215落完合并入面板后重跑五门，满足才入账否则HOLD不造数。 交付 research/helper/4421_topic/（report.md固定表头＋run.py＋output.txt）。
+4422. 公告催化窄门复核：548季报epsTTM负转正×低位冷票纸面台账状态与新披露扫描，无新披露HOLD 0行。 交付 research/helper/4422_topic/（report.md固定表头＋run.py＋output.txt）。
+4423. 评分板<60台账12-16首采执行：09:00-09:25只读采集，窗未到/过期fail-closed 0行。 交付 research/helper/4423_topic/（report.md固定表头＋run.py＋output.txt）。
+4424. premLT20台账12-16首日扫描入账：面板未更新HOLD 0行不造数。 交付 research/helper/4424_topic/（report.md固定表头＋run.py＋output.txt）。
+4425. DAILY_2026-12-15汇总更新：4401-4424打勾/过线候选状态/当日第一优先，并推research/helper/DAILY_2026-12-15.md。 交付 research/helper/4425_topic/（report.md、run.py、output.txt）。
