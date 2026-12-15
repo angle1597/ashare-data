@@ -1,0 +1,107 @@
+rows=2319620 codes=3282 dates=2023-12-12..2026-12-15 trading_days=729
+matrix 729 days x 3282 codes
+calendar_weeks_in_data=156
+usable_weeks=142 entry 2024-03-18..2026-12-07 signal 2024-03-15..2026-12-04
+dropped_weeks=13 [('2023-12-18', 'warmup<60d'), ('2023-12-25', 'warmup<60d'), ('2024-01-02', 'warmup<60d'), ('2024-01-08', 'warmup<60d'), ('2024-01-15', 'warmup<60d'), ('2024-01-22', 'warmup<60d'), ('2024-01-29', 'warmup<60d'), ('2024-02-05', 'warmup<60d'), ('2024-02-19', 'warmup<60d'), ('2024-02-26', 'warmup<60d'), ('2024-03-04', 'warmup<60d'), ('2024-03-11', 'warmup<60d'), ('2026-12-14', 'eligible=0<500')]
+avg_eligible=2855.0 avg_hold_days=4.68 min_eligible=617@2024-10-08
+pool S1_EW: avg_n=2855.0 min=617 max=2972 empty_weeks=0
+pool S2_COLD: avg_n=567.8 min=123 max=591 empty_weeks=0
+pool S3_REV5: avg_n=570.0 min=123 max=593 empty_weeks=0
+pool S4_MOM: avg_n=569.0 min=124 max=591 empty_weeks=0
+pool S5_BRK: avg_n=146.8 min=22 max=1700 empty_weeks=0
+pool S6_LU: avg_n=47.1 min=14 max=353 empty_weeks=0
+S1_EW 等权主板(合格池): term@0.5%=0.5827 mean_wk=-0.330% sd_wk=3.126% annvol=22.5% t=-1.26 maxDD=-0.4621 term025=0.8321 term10=0.2849
+S2_COLD 低换手冷门池(20日均换手分位≤20%): term@0.5%=0.5846 mean_wk=-0.350% sd_wk=2.322% annvol=16.7% t=-1.80 maxDD=-0.4413 term025=0.8348 term10=0.2859
+S3_REV5 5日跌幅最大五分位反转: term@0.5%=0.6553 mean_wk=-0.226% sd_wk=3.780% annvol=27.3% t=-0.71 maxDD=-0.4200 term025=0.9358 term10=0.3204
+S4_MOM 12-1周动量Q5近似(60-5日): term@0.5%=0.4610 mean_wk=-0.475% sd_wk=3.684% annvol=26.6% t=-1.53 maxDD=-0.5685 term025=0.6584 term10=0.2255
+S5_BRK 放量突破20日新高篮子(量≥1.5×20日均量): term@0.5%=0.1938 mean_wk=-1.088% sd_wk=3.457% annvol=24.9% t=-3.75 maxDD=-0.8043 term025=0.2767 term10=0.0948
+S6_LU 涨停次日篮子(信号日涨停→次交易日开盘买): term@0.5%=0.0699 mean_wk=-1.740% sd_wk=4.788% annvol=34.5% t=-4.33 maxDD=-0.9386 term025=0.0998 term10=0.0342
+segments: seg1 2024-03-18..2025-07-21 n=71; seg2 2025-07-28..2026-12-07 n=71
+
+PEARSON_FULL
+         S1_EW  S2_COLD  S3_REV5  S4_MOM  S5_BRK  S6_LU
+S1_EW    1.000    0.858    0.940   0.886   0.847  0.733
+S2_COLD  0.858    1.000    0.704   0.648   0.689  0.514
+S3_REV5  0.940    0.704    1.000   0.895   0.764  0.713
+S4_MOM   0.886    0.648    0.895   1.000   0.818  0.734
+S5_BRK   0.847    0.689    0.764   0.818   1.000  0.850
+S6_LU    0.733    0.514    0.713   0.734   0.850  1.000
+
+PEARSON_SEG1
+         S1_EW  S2_COLD  S3_REV5  S4_MOM  S5_BRK  S6_LU
+S1_EW    1.000    0.928    0.969   0.926   0.878  0.744
+S2_COLD  0.928    1.000    0.850   0.837   0.832  0.634
+S3_REV5  0.969    0.850    1.000   0.904   0.811  0.703
+S4_MOM   0.926    0.837    0.904   1.000   0.835  0.732
+S5_BRK   0.878    0.832    0.811   0.835   1.000  0.890
+S6_LU    0.744    0.634    0.703   0.732   0.890  1.000
+
+PEARSON_SEG2
+         S1_EW  S2_COLD  S3_REV5  S4_MOM  S5_BRK  S6_LU
+S1_EW    1.000    0.744    0.916   0.847   0.809  0.748
+S2_COLD  0.744    1.000    0.523   0.397   0.472  0.362
+S3_REV5  0.916    0.523    1.000   0.885   0.716  0.745
+S4_MOM   0.847    0.397    0.885   1.000   0.804  0.760
+S5_BRK   0.809    0.472    0.716   0.804   1.000  0.817
+S6_LU    0.748    0.362    0.745   0.760   0.817  1.000
+
+SPEARMAN_FULL
+         S1_EW  S2_COLD  S3_REV5  S4_MOM  S5_BRK  S6_LU
+S1_EW    1.000    0.809    0.955   0.861   0.773  0.709
+S2_COLD  0.809    1.000    0.705   0.636   0.638  0.511
+S3_REV5  0.955    0.705    1.000   0.862   0.706  0.672
+S4_MOM   0.861    0.636    0.862   1.000   0.762  0.701
+S5_BRK   0.773    0.638    0.706   0.762   1.000  0.852
+S6_LU    0.709    0.511    0.672   0.701   0.852  1.000
+
+beta_vs_EW: S2_COLD=0.637 S3_REV5=1.137 S4_MOM=1.045 S5_BRK=0.936 S6_LU=1.123
+
+RESIDUAL_CORR_vs_EW
+         S2_COLD  S3_REV5  S4_MOM  S5_BRK  S6_LU
+S2_COLD    1.000   -0.584  -0.470  -0.133 -0.327
+S3_REV5   -0.584    1.000   0.391  -0.176  0.104
+S4_MOM    -0.470    0.391   1.000   0.275  0.267
+S5_BRK    -0.133   -0.176   0.275   1.000  0.635
+S6_LU     -0.327    0.104   0.267   0.635  1.000
+
+PAIRS among S2-S6 ranked by mean|corr| full:
+  ('S2_COLD', 'S6_LU'): corr_full=0.514 seg1=0.634 seg2=0.362 resid=-0.327
+  ('S2_COLD', 'S4_MOM'): corr_full=0.648 seg1=0.837 seg2=0.397 resid=-0.470
+  ('S2_COLD', 'S5_BRK'): corr_full=0.689 seg1=0.832 seg2=0.472 resid=-0.133
+  ('S2_COLD', 'S3_REV5'): corr_full=0.704 seg1=0.850 seg2=0.523 resid=-0.584
+  ('S3_REV5', 'S6_LU'): corr_full=0.713 seg1=0.703 seg2=0.745 resid=0.104
+  ('S4_MOM', 'S6_LU'): corr_full=0.734 seg1=0.732 seg2=0.760 resid=0.267
+  ('S3_REV5', 'S5_BRK'): corr_full=0.764 seg1=0.811 seg2=0.716 resid=-0.176
+  ('S4_MOM', 'S5_BRK'): corr_full=0.818 seg1=0.835 seg2=0.804 resid=0.275
+  ('S5_BRK', 'S6_LU'): corr_full=0.850 seg1=0.890 seg2=0.817 resid=0.635
+  ('S3_REV5', 'S4_MOM'): corr_full=0.895 seg1=0.904 seg2=0.885 resid=0.391
+
+TRIPLES among S2-S6 ranked by mean|corr| full:
+  ('S2_COLD', 'S4_MOM', 'S6_LU'): mean|corr| full=0.632 max=0.734 seg1=0.734 seg2=0.506 resid=0.355 combo_sd_wk=3.168% avg_sd=3.598% vol_ratio=0.880 term=0.2747 maxDD=-0.7437
+  ('S2_COLD', 'S3_REV5', 'S6_LU'): mean|corr| full=0.644 max=0.713 seg1=0.729 seg2=0.543 resid=0.338 combo_sd_wk=3.201% avg_sd=3.630% vol_ratio=0.882 term=0.3090 maxDD=-0.7171
+  ('S2_COLD', 'S5_BRK', 'S6_LU'): mean|corr| full=0.685 max=0.850 seg1=0.785 seg2=0.551 resid=0.365 combo_sd_wk=3.178% avg_sd=3.522% vol_ratio=0.902 term=0.2047 maxDD=-0.8038
+  ('S2_COLD', 'S4_MOM', 'S5_BRK'): mean|corr| full=0.718 max=0.818 seg1=0.835 seg2=0.558 resid=0.293 combo_sd_wk=2.866% avg_sd=3.154% vol_ratio=0.908 term=0.3799 maxDD=-0.6276
+  ('S2_COLD', 'S3_REV5', 'S5_BRK'): mean|corr| full=0.719 max=0.764 seg1=0.831 seg2=0.570 resid=0.298 combo_sd_wk=2.888% avg_sd=3.186% vol_ratio=0.906 term=0.4274 maxDD=-0.5890
+  ('S2_COLD', 'S3_REV5', 'S4_MOM'): mean|corr| full=0.749 max=0.895 seg1=0.864 seg2=0.602 resid=0.482 combo_sd_wk=3.012% avg_sd=3.262% vol_ratio=0.923 term=0.5693 maxDD=-0.4669
+  ('S3_REV5', 'S5_BRK', 'S6_LU'): mean|corr| full=0.776 max=0.850 seg1=0.802 seg2=0.760 resid=0.305 combo_sd_wk=3.699% avg_sd=4.008% vol_ratio=0.923 term=0.2117 maxDD=-0.8046
+  ('S3_REV5', 'S4_MOM', 'S6_LU'): mean|corr| full=0.781 max=0.895 seg1=0.780 seg2=0.797 resid=0.254 combo_sd_wk=3.763% avg_sd=4.084% vol_ratio=0.921 term=0.2829 maxDD=-0.7457
+  ('S4_MOM', 'S5_BRK', 'S6_LU'): mean|corr| full=0.801 max=0.850 seg1=0.819 seg2=0.794 resid=0.392 combo_sd_wk=3.702% avg_sd=3.976% vol_ratio=0.931 term=0.1878 maxDD=-0.8234
+  ('S3_REV5', 'S4_MOM', 'S5_BRK'): mean|corr| full=0.826 max=0.895 seg1=0.850 seg2=0.802 resid=0.280 combo_sd_wk=3.425% avg_sd=3.640% vol_ratio=0.941 term=0.3929 maxDD=-0.6292
+rolling26 corr S2_COLD-S4_MOM: min=-0.096 max=0.974 last=0.140
+rolling26 corr S2_COLD-S6_LU: min=0.068 max=0.795 last=0.180
+rolling26 corr S4_MOM-S6_LU: min=0.452 max=0.873 last=0.807
+year 2024: S1_EW=0.7484 S2_COLD=0.7713 S3_REV5=0.7366 S4_MOM=0.7041 S5_BRK=0.5086 S6_LU=0.2754
+year 2025: S1_EW=1.0859 S2_COLD=0.9497 S3_REV5=1.2440 S4_MOM=1.0558 S5_BRK=0.7337 S6_LU=0.4816
+year 2026: S1_EW=0.7171 S2_COLD=0.7980 S3_REV5=0.7151 S4_MOM=0.6202 S5_BRK=0.5192 S6_LU=0.5268
+seg_term S1_EW: seg1=0.8333 seg2=0.6993
+seg_term S2_COLD: seg1=0.7789 seg2=0.7505
+seg_term S3_REV5: seg1=0.8966 seg2=0.7308
+seg_term S4_MOM: seg1=0.7681 seg2=0.6002
+seg_term S5_BRK: seg1=0.4355 seg2=0.4450
+seg_term S6_LU: seg1=0.1750 seg2=0.3992
+
+mean|offdiag corr| S2-S6 full=0.733; corr_vs_EW: S2_COLD=0.858 S3_REV5=0.940 S4_MOM=0.886 S5_BRK=0.847 S6_LU=0.733
+formal_pass=0
+
+wrote /home/hatch/workspace/helper_4813/report.md
+CONCLUSION: 最独立三条为S2_COLD+S4_MOM+S6_LU（全样本两两平均|相关|=0.632、段1=0.734、段2=0.506、对等权残差平均|相关|=0.355，等权组合周波动为单腿均值的0.880倍），但五条候选对等权主板相关0.733–0.940、独立性主要是相对的；formal_pass=0，不报过线。
