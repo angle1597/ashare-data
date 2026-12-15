@@ -1,0 +1,45 @@
+DATA T=1500 N=3446 2020-09-28..2026-12-08 isST_share=0.0393 amt_finite=0.9145 amt_med=9.137e+07(单位未核实)
+MAIN all=True n=3446
+SEALED_DOWN cells=1723
+SEALED_UP_ENTRY cells=6518
+CTRL entry_days_with_ctrl=1490 ctrl_n_med=2875
+FUNNEL 0_候选股日(T>=2021-01-01且入场日在面板内) n=4948456
+FUNNEL 1_主板 n=4948456
+FUNNEL 2_T日成交(C/V有限且V>0) n=4531333
+FUNNEL 3_前60收盘与前20量全有限 n=4416771
+FUNNEL 4_突破60日新高(C_T>前60最高) n=209025
+FUNNEL 5_放量(V_T>2x前20均量) n=80007
+FUNNEL 6_T日点时非ST n=77504
+FUNNEL 7_T日收盘>=3_信号 n=74498
+FUNNEL 8a_入场停牌缺失剔除 n=100
+FUNNEL 8b_入场一字封涨停剔除 n=785
+FUNNEL 8c_名义离场超出面板截断剔除 n=145
+FUNNEL 9a_离场顺延(封跌停/停牌)事件 n=208 顺延天数中位=2 最大=44
+FUNNEL 9b_顺延后仍无可卖日剔除 n=2
+FUNNEL 10_最终事件 n=73466 信号日范围 2021-01-04..2026-11-24 涉及股票 3225只
+DELISTED_PROXY 面板内末次成交早于窗末60日股票=249 其中事件涉及=79只(真退市名单未核实)
+EVENT net@0.00% n=73466 mean=-1.3819% med=-2.5803% p10=-15.1141% p90=+12.2769% win=0.3769 hit50=0.0091 min=-51.2397% max=+167.0034%
+EVENT net@0.25% n=73466 mean=-1.6284% med=-2.8239% p10=-15.3263% p90=+11.9962% win=0.3687 hit50=0.0089 min=-51.3616% max=+166.3359%
+EVENT net@0.50% n=73466 mean=-1.8750% med=-3.0674% p10=-15.5385% p90=+11.7155% win=0.3583 hit50=0.0087 min=-51.4835% max=+165.6684%
+EVENT net@1.00% n=73466 mean=-2.3681% med=-3.5545% p10=-15.9629% p90=+11.1542% win=0.3376 hit50=0.0084 min=-51.7273% max=+164.3333%
+CTRL gross(逐事件配对的同日对照均值) n=73466 mean=-0.1891% med=+0.2970% p10=-5.1257% p90=+4.4690% win=0.5292 hit50=0.0000 min=-15.9030% max=+30.8571%
+CTRL net@0.50% n=73466 mean=-0.6881% med=-0.2045% p10=-5.6001% p90=+3.9466% win=0.4731 hit50=0.0000 min=-16.3235% max=+30.2028%
+DIFF net@0.50%-ctrl_net@0.50% n=73466 mean=-1.1869% med=-2.5477% p10=-13.7034% p90=+11.6239% win=0.3702 hit50=0.0083 min=-49.5101% max=+161.3144%
+EXTREME gross>100% n=74 gross<-50% n=1 (复权未核实,未剔除)
+SEG 2021-23 n=36076 net05_mean=-1.4240% med=-2.5505% win=0.3709 hit50=0.0085 diff_mean=-0.9075% diff_med=-2.1394%
+SEG 2024-26 n=37390 net05_mean=-2.3101% med=-3.6310% win=0.3462 hit50=0.0089 diff_mean=-1.4565% diff_med=-2.9411%
+YEAR 2021 n=12916 net05_mean=+0.3271% med=-1.3700% win=0.4339 hit50=0.0094 diff_mean=-0.0161% diff_med=-1.7718%
+YEAR 2022 n=11086 net05_mean=-3.2165% med=-4.2860% win=0.3199 hit50=0.0106 diff_mean=-1.8794% diff_med=-3.0774%
+YEAR 2023 n=12074 net05_mean=-1.6515% med=-2.4644% win=0.3503 hit50=0.0057 diff_mean=-0.9685% diff_med=-1.8014%
+YEAR 2024 n=14739 net05_mean=-3.5482% med=-4.9336% win=0.2995 hit50=0.0092 diff_mean=-1.6090% diff_med=-2.8877%
+YEAR 2025 n=14512 net05_mean=-0.7773% med=-2.1947% win=0.3943 hit50=0.0103 diff_mean=-1.4366% diff_med=-3.1280%
+YEAR 2026 n=8139 net05_mean=-2.8010% med=-3.9825% win=0.3450 hit50=0.0059 diff_mean=-1.2157% diff_med=-2.6278%
+WEEKLY net@0.50% weeks=302 weekly_mean=-1.8476% t=-6.418 p=0.0000
+WEEKLY diff@0.50% weeks=302 weekly_mean=-1.5962% t=-8.477 p=0.0000
+STRATA amt代理缺失事件 n=0 (市值未核实,amt代理)
+STRATA Q1(最小amt) n=13424 share=0.1827 net05_mean=-1.5780% med=-2.6462% win=0.3495 hit50=0.0086 diff_mean=-0.6501% diff_med=-1.9774% amt20_med=2.879e+07
+STRATA Q2(amt) n=15751 share=0.2144 net05_mean=-1.9755% med=-2.9991% win=0.3526 hit50=0.0086 diff_mean=-1.1465% diff_med=-2.3827% amt20_med=6.058e+07
+STRATA Q3(amt) n=16083 share=0.2189 net05_mean=-1.9017% med=-3.1389% win=0.3623 hit50=0.0086 diff_mean=-1.2438% diff_med=-2.6482% amt20_med=1.115e+08
+STRATA Q4(amt) n=15837 share=0.2156 net05_mean=-2.0683% med=-3.3385% win=0.3596 hit50=0.0084 diff_mean=-1.5130% diff_med=-2.9962% amt20_med=2.216e+08
+STRATA Q5(最大amt) n=12371 share=0.1684 net05_mean=-1.7870% med=-3.3205% win=0.3683 hit50=0.0096 diff_mean=-1.3294% diff_med=-3.0026% amt20_med=5.868e+08
+SUMMARY formal_pass=0 observation_not_buy_signal prereg_one_cell_no_scan split_half=not_run rolling_oos=not_applicable
