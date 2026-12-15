@@ -1,0 +1,45 @@
+DATA rows=2316429 days=728 2023-12-12..2026-12-14 codes=3282 src=data-3y csv.gz
+CENTER 同4209/4214 limit>=9.8% & t-1,t-2无涨停 & rp60<=0.5 & 非ST & C>=3 & gap[-4%,-3%] 买t+1开盘卖t+2收盘 cost=0.5% trial_count=1(只描述+检验2条预固定假设)
+SEG intra1=C[t+1]/O[t+1]-1 pure=O[t+2]/C[t+1]-1 intra2=C[t+2]/O[t+2]-1 (毛段成本不分摊) gross=(1+intra1)(1+pure)(1+intra2)-1 net=gross-0.5%
+SUPPLY cand=入场日带前候选数(4214定义) 档0-4/5-9/10-14/15-19/20+; cand/交易日=期内cand合计/期内rp60预热后可入场交易日数(elig_tdays, 入场日序号>=60)
+MKT_PROXY 等权日收益=当日全宇宙close/prev_close-1截面均值; 涨停家数/日=当日ret>=9.8%家数; 按交易日日期同期分期
+H1 供给暴增稀释: 2026H2 cand/交易日与笔数/100交易日均比2024、2025各高>=25%才支持, 否则不支持
+H2 隔夜跳空走弱: 2026H2 pure均值比2024、2025各低>=1.00pp且相对2024-25合并pure落差占net落差>=50%才支持, 否则不支持
+NOTE 涨停>=9.8%近似; prev_close/除权口径未核实(4184样本pc_mismatch=0经4209转引); 竞价以开盘代理滑点未核实
+FUNNEL limit_first=31280 nonST_price3=29403 rp60_le_0.5=5603 gap_finite_cand=5595 band=110 trades=110
+RECON n_all=110 vs4209_band110 diff=0 n_2026H2=53 vs4209_53 diff=0 h2_pure_mean%=-1.520 vs4209_-1.520
+SEG_IDENTITY max_abs_err=2.22e-16
+PERIOD 2024 entry_range=2024-04-19..2024-12-30 tdays=242 elig_tdays(rp60预热后)=196 n=16 weeks=12
+SUPPLY 2024 cand_tot=1104 cand/day=5.633 cand_pos_days=138 cand_mean_on_pos_days=8.00 trades/100tdays=8.16 cand_mean_per_trade=7.88 bins=0-4:3(18.8%) 5-9:11(68.8%) 10-14:1(6.2%) 15-19:0(0.0%) 20+:1(6.2%)
+RET 2024 net_mean%=+1.266 net_median%=-0.316 week_mean%=+0.872 week_sd%=6.338 net_week_t=+0.477 neg_weeks=7/12
+SEG 2024 intra1_mean%=+1.169 pure_mean%=-0.066 pure_median%=-0.306 intra2_mean%=+0.689 seg_sum%=+1.792 (vs gross_mean%=+1.766, 差为复利交叉项)
+STAGE 2024 limit_first/day=41.28 nonST_price3/day=37.07 rp60_le0.5/day=5.64 rp60_pass_share_of_nonST%=15.2
+MKT 2024 eq_daily_mean%=+0.025 eq_daily_sd%=1.893 eq_neg_day_share%=46.7 limit_cnt/day_mean=62.5 limit_cnt/day_median=44
+PERIOD 2025 entry_range=2025-01-13..2025-11-21 tdays=243 elig_tdays(rp60预热后)=243 n=19 weeks=14
+SUPPLY 2025 cand_tot=1180 cand/day=4.856 cand_pos_days=195 cand_mean_on_pos_days=6.05 trades/100tdays=7.82 cand_mean_per_trade=12.05 bins=0-4:6(31.6%) 5-9:4(21.1%) 10-14:4(21.1%) 15-19:3(15.8%) 20+:2(10.5%)
+RET 2025 net_mean%=+1.825 net_median%=+0.904 week_mean%=+1.310 week_sd%=4.982 net_week_t=+0.984 neg_weeks=7/14
+SEG 2025 intra1_mean%=+1.854 pure_mean%=+0.333 pure_median%=+0.000 intra2_mean%=+0.169 seg_sum%=+2.357 (vs gross_mean%=+2.325, 差为复利交叉项)
+STAGE 2025 limit_first/day=39.30 nonST_price3/day=37.85 rp60_le0.5/day=4.86 rp60_pass_share_of_nonST%=12.9
+MKT 2025 eq_daily_mean%=+0.116 eq_daily_sd%=1.134 eq_neg_day_share%=38.7 limit_cnt/day_mean=55.9 limit_cnt/day_median=54
+PERIOD 2026H1 entry_range=2026-02-05..2026-06-30 tdays=116 elig_tdays(rp60预热后)=116 n=22 weeks=13
+SUPPLY 2026H1 cand_tot=961 cand/day=8.284 cand_pos_days=107 cand_mean_on_pos_days=8.98 trades/100tdays=18.97 cand_mean_per_trade=16.86 bins=0-4:4(18.2%) 5-9:4(18.2%) 10-14:2(9.1%) 15-19:4(18.2%) 20+:8(36.4%)
+RET 2026H1 net_mean%=+1.487 net_median%=+0.057 week_mean%=+1.497 week_sd%=5.258 net_week_t=+1.026 neg_weeks=6/13
+SEG 2026H1 intra1_mean%=+1.920 pure_mean%=-0.119 pure_median%=-0.247 intra2_mean%=+0.126 seg_sum%=+1.926 (vs gross_mean%=+1.987, 差为复利交叉项)
+STAGE 2026H1 limit_first/day=49.38 nonST_price3/day=48.22 rp60_le0.5/day=8.31 rp60_pass_share_of_nonST%=17.2
+MKT 2026H1 eq_daily_mean%=-0.054 eq_daily_sd%=1.258 eq_neg_day_share%=50.0 limit_cnt/day_mean=65.3 limit_cnt/day_median=60
+PERIOD 2026H2 entry_range=2026-07-02..2026-12-09 tdays=113 elig_tdays(rp60预热后)=111 n=53 weeks=20
+SUPPLY 2026H2 cand_tot=2350 cand/day=21.171 cand_pos_days=109 cand_mean_on_pos_days=21.56 trades/100tdays=47.75 cand_mean_per_trade=31.49 bins=0-4:2(3.8%) 5-9:3(5.7%) 10-14:15(28.3%) 15-19:3(5.7%) 20+:30(56.6%)
+RET 2026H2 net_mean%=-1.131 net_median%=-0.500 week_mean%=-0.974 week_sd%=6.334 net_week_t=-0.687 neg_weeks=11/20
+SEG 2026H2 intra1_mean%=+0.805 pure_mean%=-1.520 pure_median%=-1.480 intra2_mean%=+0.120 seg_sum%=-0.596 (vs gross_mean%=-0.631, 差为复利交叉项)
+STAGE 2026H2 limit_first/day=48.49 nonST_price3/day=45.11 rp60_le0.5/day=21.18 rp60_pass_share_of_nonST%=47.0
+MKT 2026H2 eq_daily_mean%=-0.060 eq_daily_sd%=1.566 eq_neg_day_share%=50.4 limit_cnt/day_mean=64.2 limit_cnt/day_median=54
+BASE2024-25 n=35 net_mean%=+1.570 intra1%=+1.541 pure%=+0.151 intra2%=+0.407
+DIFF 2026H2-2024/25合并 net_pp=-2.701 intra1_pp=-0.736 pure_pp=-1.671 intra2_pp=-0.287 pure_share_of_net_drop%=61.9 (dnet与dpure同号时读)
+DIFF 2026H2-2024 net_pp=-2.397 pure_pp=-1.454 cand/day_ratio=3.759 trades/100_ratio=5.849
+DIFF 2026H2-2025 net_pp=-2.956 pure_pp=-1.854 cand/day_ratio=4.360 trades/100_ratio=6.107
+DIFF 2026H2-2026H1 net_pp=-2.618 pure_pp=-1.401 cand/day_ratio=2.556 trades/100_ratio=2.518
+H1_VERDICT 支持 (cand/day 2026H2=21.171 vs2024=5.633 vs2025=4.856; trades/100 2026H2=47.75 vs2024=8.16 vs2025=7.82)
+H2_VERDICT 支持 (pure% 2026H2=-1.520 vs2024=-0.066 vs2025=+0.333; pure落差占net落差61.9%)
+CONTRAST 2026H1 cand/day=8.284 (vs2025 x1.71) trades/100=18.97 net_mean%=+1.487 pure%=-0.119 -- 供给已升而未失效, 供给暴增非充分条件(描述)
+NOTE 只描述+检验假设: 未设交易门/未调参/未扫阈值/未跑五线与奇偶分半, 不报过线; 分期样本量不等(2024为rp60预热后部分年), 机制因果未核实
+formal_pass=0
