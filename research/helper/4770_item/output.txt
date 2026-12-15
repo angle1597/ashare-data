@@ -1,0 +1,35 @@
+[files] classified_year_csv=['ann_classified_2021.csv', 'ann_classified_2022.csv', 'ann_classified_2023.csv', 'ann_classified_2024.csv', 'ann_classified_2025.csv', 'ann_classified_2026.csv']
+[funnel] classified_all=45598 buyback+increase=9050 buyback=4838 increase=4212
+[funnel] category_all={'buyback': 4838, 'contract': 7703, 'ctrl_change': 4029, 'earn_up': 2734, 'increase': 4212, 'restructure': 22082}
+[funnel] source_all={'em': 45598} time_quality_all={'ei_time': 45598}
+[fresh:all] n=45598 disclose_ts(ei_time)=2020-12-31 15:33:05..2026-11-30 22:00:01 announce_date=2021-01-04..2026-11-30 signal_date=2021-01-04..2026-12-01
+[fresh:all] rows_announce_after_2026-11-28=5 rows_disclose_after_2026-11-28=5 rows_signal_after_2026-11-30=1
+[fresh:buyback+increase] n=9050 disclose_ts(ei_time)=2020-12-31 16:11:18..2026-11-27 19:18:05 announce_date=2021-01-04..2026-11-28 signal_date=2021-01-04..2026-11-30
+[fresh:buyback+increase] rows_announce_after_2026-11-28=0 rows_disclose_after_2026-11-28=0 rows_signal_after_2026-11-30=0
+[monthly:announce_date] 2026-04:all=578,sub=100 2026-05:all=484,sub=86 2026-06:all=598,sub=152 2026-07:all=795,sub=265 2026-08:all=466,sub=116 2026-09:all=530,sub=98 2026-10:all=450,sub=153 2026-11:all=661,sub=320
+[monthly:disclose_ts] 2026-04:all=567,sub=101 2026-05:all=475,sub=85 2026-06:all=653,sub=163 2026-07:all=781,sub=268 2026-08:all=457,sub=108 2026-09:all=511,sub=96 2026-10:all=436,sub=149 2026-11:all=661,sub=320
+[daily_tail:announce_date] 2026-11-19=27 2026-11-20=19 2026-11-21=47 2026-11-23=4 2026-11-24=65 2026-11-25=25 2026-11-26=35 2026-11-27=40 2026-11-28=41 2026-11-30=5
+[calendar] source=data-3y/ashare_mainboard_daily_20231212_20261211.csv.gz header0=date trading_days=729 range=2023-12-12..2026-12-15
+[gap:announce_max_anchor] anchor=2026-11-28 natural_days_to_last_trading_day(2026-12-15)=17 natural_days_to_today(2026-12-16)=18 trading_days_in_(anchor,last_td]=12 list=['2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-14', '2026-12-15']
+[gap:signal_max_sub] anchor=2026-11-30 natural_days_to_last_trading_day(2026-12-15)=15 natural_days_to_today(2026-12-16)=16 trading_days_in_(anchor,last_td]=11 list=['2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-14', '2026-12-15']
+[gap:disclose_date_max_sub] anchor=2026-11-27 natural_days_to_last_trading_day(2026-12-15)=18 natural_days_to_today(2026-12-16)=19 trading_days_in_(anchor,last_td]=12 list=['2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-14', '2026-12-15']
+[gap] today=2026-12-16 weekday_mon0=2 today_in_calendar=False (calendar ends 2026-12-15; 2026-12-16 trading status not in local calendar)
+[shards] data_raw_2026_h2/ann_raw_*.parquet: ['ann_raw_202609.parquet', 'ann_raw_202610.parquet', 'ann_raw_202611.parquet']
+[shards] classified/ann_classified_2026??.parquet: ['ann_classified_202601.parquet', 'ann_classified_202602.parquet', 'ann_classified_202603.parquet', 'ann_classified_202604.parquet', 'ann_classified_202605.parquet', 'ann_classified_202606.parquet', 'ann_classified_202607.parquet', 'ann_classified_202608.parquet', 'ann_classified_202609.parquet', 'ann_classified_202610.parquet', 'ann_classified_202611.parquet']
+[script] workspace/goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/backfill.py md5_8=b11b1ec3 network_requests=1 mentions_403_429=4 explicit_stop_rule=1 purpose='Backfill EM announcements 2021-01-01..2026-11-30, main-board only, raw monthly shards.'
+[script] workspace/goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/backfill2.py md5_8=5629a5dd network_requests=1 mentions_403_429=4 explicit_stop_rule=1 purpose='Backfill EM announcements 2021-01-01..2026-11-30, main-board only, raw monthly shards.'
+[script] workspace/goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/fill_missing.py md5_8=39b74c91 network_requests=0 mentions_403_429=2 explicit_stop_rule=1 purpose='Fill calendar days 2021-01-01..2026-11-30 missing from all checkpoints (single pass, limited retries in em_day'
+[script] workspace/goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/merge.py md5_8=5a0d4454 network_requests=0 mentions_403_429=0 explicit_stop_rule=0 purpose='Merge per-year raw shards into data_raw/ann_raw_YYYYMM.parquet (dedupe art_code+code).'
+[script] workspace/goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/classify.py md5_8=cc3dc849 network_requests=0 mentions_403_429=0 explicit_stop_rule=0 purpose='Classify raw EM announcements into 6 categories (HELPER_TODO #4).'
+[script] workspace/goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/finalize.py md5_8=26e2660d network_requests=0 mentions_403_429=0 explicit_stop_rule=0 purpose='Yearly classified shards (parquet+csv) + gap list. Run after merge.py && classify.py.'
+[script] workspace/goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/stats.py md5_8=06351f7a network_requests=0 mentions_403_429=0 explicit_stop_rule=0 purpose='Coverage stats for the classified announcement table. Prints the fixed table rows'
+[script] workspace/goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/cninfo_spotcheck.py md5_8=d100be13 network_requests=1 mentions_403_429=0 explicit_stop_rule=0 purpose='Spot-check EM coverage vs cninfo on sample days (cninfo plate szmb;shmb = main board only).'
+[script] workspace/goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/run_years.sh md5_8=c822b6fb network_requests=0 mentions_403_429=0 explicit_stop_rule=0 purpose=''
+[script] workspace/goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/run2.sh md5_8=b5361621 network_requests=0 mentions_403_429=0 explicit_stop_rule=0 purpose=''
+[script] workspace/ashare-data/crawl/ann.py md5_8=795b8119 network_requests=1 mentions_403_429=0 explicit_stop_rule=0 purpose='每日公告（东方财富公告大全 + 巨潮 cninfo 两个源都抓）：沪深主板全部公告的标题、类型、时间。'
+[script] workspace/ashare-data/crawl/common.py md5_8=345f91b6 network_requests=0 mentions_403_429=0 explicit_stop_rule=0 purpose='爬虫公共工具：日期、交易日判断、主板过滤、Release 读写、按键去重累积。'
+[script] workspace/ashare-data/research/crawl_draft/ann.py md5_8=795b8119 network_requests=1 mentions_403_429=0 explicit_stop_rule=0 purpose='每日公告（东方财富公告大全 + 巨潮 cninfo 两个源都抓）：沪深主板全部公告的标题、类型、时间。'
+[script] workspace/.crawl-tmp/fixes/draft/ann.py md5_8=795b8119 network_requests=1 mentions_403_429=0 explicit_stop_rule=0 purpose='每日公告（东方财富公告大全 + 巨潮 cninfo 两个源都抓）：沪深主板全部公告的标题、类型、时间。'
+[script] 04-ann probe scripts (one-off API probes, not refresh pipeline): ['probe.py', 'probe2.py', 'probe3.py', 'probe4.py', 'probe5.py']
+
+returns_tested=0 parameter_scan=0 network_calls=0 crawl_executed=0 formal_pass=0
