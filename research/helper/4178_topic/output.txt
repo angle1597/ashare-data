@@ -1,0 +1,18 @@
+4178 premLT20 scan-entry historical funnel replay as_of=2026-12-15 literal_start>=2026-12-16 formal_pass=0
+INPUT merged=/home/hatch/workspace/4117_task/merged_fields.csv panel=/home/hatch/workspace/18w-work/data/cache_full5_v2.npz
+DATA merged_rows=2101 announce 2021-01-04..2026-11-28 panel T=1500 N=3446 2020-09-28..2026-12-08
+SPEC frozen_from=4173/4168 title_rules=4031_first_hit dedup=same_code_day_first_art dual_field=cap_yuan+amt_high_wan>0 hard_anomaly_excluded premium=cap_yuan/ref_close-1 ref_close=last_close_on_or_before_announce flag=premium<0.20_decimal
+REF_CLOSE_BACKFILL ok=2101 nocode_in_panel=0 no_prev_close=0 total=2101 reconciled=True
+TITLE_CHECK keep_recomputed=2047 keep_column=2047 keep_set_identical=True nonkeep_recomputed={'correction': 10, 'first_buyback': 11, 'dividend_subst': 3, 'restricted_stock': 24, 'supplement': 5, 'perf_comp': 1} nonkeep_column={'pollution': 39, 'hetero': 15}
+LITERAL_4173_FUNNEL start>=2026-12-16 input_total=2101 before_start=2101 in_window=0 title_not_keep=0 title_keep=0 dup_same_code_day=0 dedup_keep=0 dual_field_missing=0 dual_field_ok=0 hard_anomaly=0 prem_not_calculable=0 prem_calculable=0 premLT20=0 premGE20=0 premNA=0 prem_eq20_boundary=0 ledger_rows=0 funnel_reconciled=True
+LITERAL_4173_LEDGER rows=0 (historical samples all before_start; nothing enters 12-16 ledger)
+HIST_REPLAY_FUNNEL start>=2021-01-04 input_total=2101 before_start=0 in_window=2101 title_not_keep=54 title_keep=2047 dup_same_code_day=13 dedup_keep=2034 dual_field_missing=77 dual_field_ok=1957 hard_anomaly=1 prem_not_calculable=0 prem_calculable=1956 premLT20=186 premGE20=1770 premNA=78 prem_eq20_boundary=0 ledger_rows=2034 funnel_reconciled=True
+HIST_REPLAY_LEDGER_SHAPE rows=2034 fields=38 written_to_real_ledger=False (replay only)
+HIST_PREM lt20_share_of_calculable=0.0951 lt20_by_announce_year={'2021': 27, '2022': 18, '2023': 30, '2024': 52, '2025': 27, '2026': 32} na_reasons={'dual_field_missing': 77, 'hard_anomaly': 1}
+ORDER_4121_DIAG keep=2047 both_fields=1969 excl_hard=1968 dedup=1957 premLT20_in_dedup=186
+CROSSCHECK_4121 published keep=2047 both_fields=1969 excl_hard=1968 dedup=1957 entry_eligible=1705 match_keep=True match_both=True match_excl_hard=True match_dedup=True
+ORDER_DIFF_NOTE 4173 dedups before dual-field/hard checks, 4121 after; final prem_calculable/LT20 sets compared above, entry_eligible stage is downstream of 4173 funnel (not in spec here)
+ORDER_DIFF_LOST_CLEAN_DUP n=1 cases=['2022-11-19_600577_first_hard=1'] prem_calculable_4173=1956 prem_calculable_4121order=1957 diff=1 lt20_both=186
+CHECKS literal_all_before_start=True hist_funnel_reconciled=True title_keep_set_identical=True crosscheck_4121_counts=True ledger_fields_38=True all_pass=True
+NO_RETURNS_TESTED new_return_tests=0 premLT20=exclusion_only not_buy_signal formal_pass=0
+UNVERIFIED merged_table_completeness_beyond_4117_seven_grids, announce_timestamp_per_article, parse_vs_original_text, panel_close_adjustment_dividend, true_sealed_limit, entry_eligibility_downstream_of_funnel
