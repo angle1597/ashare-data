@@ -4247,8 +4247,14 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 4129. 回购全量2024事件簇去簇稳健性：4121事件剔2024年公告后H20/H60超额与周t，只描述不扫阈值不救活。交付 research/helper/4129_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。 ✅ 2026-12-15 10:51 剔2024簇后H20超额-0.0029周t=-1.1548、H60超额-0.0028周t=-0.0194，2024簇占超额和148.57%/178.79%降级观察，formal_pass=0（4129_topic）。
 4130. DAILY_2026-12-15汇总更新：4126-4129打勾/过线候选状态/当日第一优先。交付 research/helper/4130_topic/（report.md、run.py、output.txt）。 ✅ 2026-12-15 10:53 DAILY五十三更今日打勾345、过线候选1（3071带保留）正式主线0纸面0/30，formal_pass=0（4130_topic）。
 
-4131. 回购premLT20去2024簇后排雷证据复核：4129口径下premLT20剔2024公告H20/H60超额与周t，只描述不扫阈值不作买入信号。交付 research/helper/4131_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
-4132. 62纸面信号复核（续）：按4127口径复核信号门（isST/爆发日/候选数）fail-closed记账不下单。交付 research/helper/4132_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
-4133. isST快照落盘与台账更新（续）：按4128台账追加新行核连续计数（403/429停，非PIT不回填）。交付 research/helper/4133_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
-4134. 评分板排除记录实跑（续）：按4124预注册口径记录首板评分<60排除（无当日板标未核实不造数，只作排除）。交付 research/helper/4134_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
-4135. DAILY_2026-12-15汇总更新：4131-4134打勾/过线候选状态/当日第一优先。交付 research/helper/4135_topic/（report.md、run.py、output.txt）。
+4131. 回购premLT20去2024簇后排雷证据复核：4129口径下premLT20剔2024公告H20/H60超额与周t，只描述不扫阈值不作买入信号。交付 research/helper/4131_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。 ✅ 2026-12-15 11:02 premLT20剔2024后H20超额-0.0124周t=-1.7148/H60超额-0.0265周t=-2.9992，去簇负超额不消失、排雷证据非2024簇撑起，只排除不作买入，formal_pass=0（4131_topic）。
+4132. 62纸面信号复核（续）：按4127口径复核信号门（isST/爆发日/候选数）fail-closed记账不下单。交付 research/helper/4132_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。 ✅ 2026-12-15 11:00 正式信号0 NO_GO fail-closed、影子候选3只未核实与4127零变化纸面0/30，formal_pass=0（4132_topic）。
+4133. isST快照落盘与台账更新（续）：按4128台账追加新行核连续计数（403/429停，非PIT不回填）。交付 research/helper/4133_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。 ✅ 2026-12-15 11:01 快照3191/3191 name_has_ST=139 ST差异0、台账rows=6连续0/20变更0/3非PIT，formal_pass=0（4133_topic）。
+4134. 评分板排除记录实跑（续）：按4124预注册口径记录首板评分<60排除（无当日板标未核实不造数，只作排除）。交付 research/helper/4134_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。 ✅ 2026-12-15 11:00 今日评分板无可核实数据fail-closed标未核实、真实积累0日，formal_pass=0（4134_topic）。
+4135. DAILY_2026-12-15汇总更新：4131-4134打勾/过线候选状态/当日第一优先。交付 research/helper/4135_topic/（report.md、run.py、output.txt）。 ✅ 2026-12-15 11:03 DAILY五十四更今日打勾350、过线候选1（3071带保留）正式主线0纸面0/30，formal_pass=0（4135_topic）。
+
+4136. 回购premLT20排雷与62候选重叠/误杀审计：4131口径premLT20事件与62候选同股±20日窗重叠计数及被排除62交易的收益分布，只描述不扫阈值不作买入信号。交付 research/helper/4136_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
+4137. 62纸面信号复核（续）：按4132口径复核信号门（isST/爆发日/候选数）fail-closed记账不下单。交付 research/helper/4137_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
+4138. isST快照落盘与台账更新（续）：按4133台账追加新行核连续计数（403/429停，非PIT不回填）。交付 research/helper/4138_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
+4139. 评分板排除记录实跑（续）：按4134预注册口径记录首板评分<60排除（无当日板标未核实不造数，只作排除）。交付 research/helper/4139_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
+4140. DAILY_2026-12-15汇总更新：4136-4139打勾/过线候选状态/当日第一优先。交付 research/helper/4140_topic/（report.md、run.py、output.txt）。
