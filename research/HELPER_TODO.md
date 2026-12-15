@@ -4446,7 +4446,7 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 4319. 低价股3-5元段单独检验：净终值周t与退市占比：固定口径、含退市、T+1、三档成本、两段、对照组、按周t值，只判定不调参不报过线造数。 交付 research/helper/4319_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 15:34 月末3-5元篮子净1.6966周t+1.3178改善全来自换手下降、退市暴露不降，formal_pass=0（4319_topic）。
 4320. 成交额下分位剔除一格：Q1剔最低10%成交额后对照：固定口径、含退市、T+1、三档成本、两段、对照组、按周t值，只判定不调参不报过线造数。 交付 research/helper/4320_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 15:34 Q1剔成交额最低10%净2.3207对原2.4461、换手21.1293暴增，回撤未变浅，formal_pass=0（4320_topic）。
 4321. DAILY_2026-12-16汇总模板与当日第一优先清单：固定口径、含退市、T+1、三档成本、两段、对照组、按周t值，只判定不调参不报过线造数。 交付 research/helper/4321_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 15:36 DAILY_2026-12-16模板与四项第一优先生成，今日打勾520无新单票过线，formal_pass=0（4321_topic）。
-4322. 帮手全部在途项自检：未✅项逐一标注阻塞原因或预计完成：固定口径、含退市、T+1、三档成本、两段、对照组、按周t值，只判定不调参不报过线造数。 交付 research/helper/4322_topic/（report.md固定表头＋run.py＋output.txt）。
+4322. 帮手全部在途项自检：未✅项逐一标注阻塞原因或预计完成：固定口径、含退市、T+1、三档成本、两段、对照组、按周t值，只判定不调参不报过线造数。 交付 research/helper/4322_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 15:50 未✅13项分类旧阻塞6/待纸面期5/在途2、无漏做新题，formal_pass=0（4322_topic）。
 
 4323. 62纸面信号16:30增量后五门复核（续4281）：增量落地后重跑五门，满足才入账否则HOLD如实记账不造数。 交付 research/helper/4323_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 15:40 15:37 PRE_1630五门0/5继续HOLD（面板至12-14、isST缺4日12766行、影子3只未核实），纸面0/30，formal_pass=0（4323_topic）。
 4324. Q1周度版五线+奇偶分半正式判定：4310周度口径净2.5973，五线与代码末位奇偶分半每半五线，组合因子非单票未全过降级观察不报过线。 交付 research/helper/4324_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 15:40 Q1周度五线全样本与奇偶两半各5/5（净2.5973/奇2.4654/偶2.7797），571只组合因子非单票不报过线，周t+1.9050<2，formal_pass=1（4324_topic）。
@@ -4454,8 +4454,14 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 4326. 高换手Q5排除对Q1预注册一格检验：4231负信号只作排除，固定一格不调参，净终值/回撤/周t对照原Q1。 交付 research/helper/4326_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 15:40 剔Q1内高换手Q5净3.1386对原2.4461周t+2.2117排除判定成立，组合因子非样本外，formal_pass=0（4326_topic）。
 4327. DAILY_2026-12-15汇总更新：4301-4326打勾/过线候选状态/当日第一优先，并推research/helper/DAILY_2026-12-15.md。 交付 research/helper/4327_topic/（report.md、run.py、output.txt）。 ✅ 2026-12-15 15:42 DAILY汇总今日打勾525、本轮4301-4326共26项、无新单票过线62/548纸面0/30，DAILY_2026-12-15.md已推，第一优先16:30后重跑62五门，formal_pass=0（4327_topic）。
 
-4328. 62纸面信号16:30增量落地后五门正式复核（续4323）：增量落地后重跑五门，满足才入账否则HOLD如实记账不造数。 交付 research/helper/4328_topic/（report.md固定表头＋run.py＋output.txt）。
-4329. Q1剔高换手Q5版五线+奇偶分半判定：4326口径五线与奇偶分半，组合因子非单票、in-sample标注，未全过降级观察不报过线。 交付 research/helper/4329_topic/（report.md固定表头＋run.py＋output.txt）。
-4330. 评分板<60台账12-16首采执行（续4283）：09:00-09:25只读采集全榜，过期版整日拒绝、无可核实数据fail-closed标0行。 交付 research/helper/4330_topic/（report.md固定表头＋run.py＋output.txt）。
-4331. premLT20台账12-16首日扫描入账（续4282）：按4168/4183规格扫描，面板未更新则HOLD标0行不造数。 交付 research/helper/4331_topic/（report.md固定表头＋run.py＋output.txt）。
-4332. DAILY_2026-12-15汇总更新：4328-4331打勾/过线候选状态/当日第一优先。 交付 research/helper/4332_topic/（report.md、run.py、output.txt）。
+4328. 62纸面信号16:30增量落地后五门正式复核（续4323）：增量落地后重跑五门，满足才入账否则HOLD如实记账不造数。 交付 research/helper/4328_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 15:50 15:45 PRE_1630五门0/5继续HOLD（面板至12-14、isST缺4日12766行、影子3只未核实），纸面0/30，16:30后重跑，formal_pass=0（4328_topic）。
+4329. Q1剔高换手Q5版五线+奇偶分半判定：4326口径五线与奇偶分半，组合因子非单票、in-sample标注，未全过降级观察不报过线。 交付 research/helper/4329_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 15:50 Q1剔高换手Q5五线全样本与奇偶两半各5/5（净3.1386/奇2.9543/偶3.2875），456.9只组合因子非单票in-sample不报单票过线，formal_pass=1（4329_topic）。
+4330. 评分板<60台账12-16首采执行（续4283）：09:00-09:25只读采集全榜，过期版整日拒绝、无可核实数据fail-closed标0行。 交付 research/helper/4330_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 15:50 评分板12-16首采窗未到TARGET_WINDOW_NOT_YET_OPEN fail-closed 0行collect_days=0，不提前采不回填，formal_pass=0（4330_topic）。
+4331. premLT20台账12-16首日扫描入账（续4282）：按4168/4183规格扫描，面板未更新则HOLD标0行不造数。 交付 research/helper/4331_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 15:50 premLT20首日未到HOLD（面板至12-08、日线至12-14未达门槛），入账0行不造数，formal_pass=0（4331_topic）。
+4332. DAILY_2026-12-15汇总更新：4328-4331打勾/过线候选状态/当日第一优先。 交付 research/helper/4332_topic/（report.md、run.py、output.txt）。 ✅ 2026-12-15 15:50 DAILY汇总今日打勾531、本轮4322补勾+4328-4331共5项、无新单票过线62/548纸面0/30，DAILY_2026-12-15.md已推，第一优先16:30后重跑62五门，formal_pass=0（4332_topic）。
+
+4333. 62纸面信号16:30增量落地后五门正式复核（续4328）：增量落地后重跑五门，满足才入账否则HOLD如实记账不造数。 交付 research/helper/4333_topic/（report.md固定表头＋run.py＋output.txt）。
+4334. Q1剔高换手Q5版2026子段判定：4329口径2026年内净终值/回撤/周t与原Q1同窗对照，只判定不调参，组合因子非单票in-sample不报过线。 交付 research/helper/4334_topic/（report.md固定表头＋run.py＋output.txt）。
+4335. Q1剔高换手Q5版滑点敏感：4329口径单边额外0.15%/0.3%冲击两档净终值与周t对照，只判定不调参，冲击线性未核实。 交付 research/helper/4335_topic/（report.md固定表头＋run.py＋output.txt）。
+4336. 评分板<60台账12-16首采执行（续4330）：09:00-09:25只读采集全榜，过期版整日拒绝、无可核实数据fail-closed标0行。 交付 research/helper/4336_topic/（report.md固定表头＋run.py＋output.txt）。
+4337. DAILY_2026-12-15汇总更新：4333-4336打勾/过线候选状态/当日第一优先，并推research/helper/DAILY_2026-12-15.md。 交付 research/helper/4337_topic/（report.md、run.py、output.txt）。
