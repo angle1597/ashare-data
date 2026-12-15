@@ -1,0 +1,68 @@
+h62_fields=20 h28_cols=28 union=37
+shared_name=11 shared_same_position=11 shared_diff_position=0
+coverage_62=11/20=0.5500 coverage_28=11/28=0.3929
+only62=9 only28=17
+shared=date,code,direction,signal_price,p0927,p0932,fill_price,slippage_pct,sealed_deferred,downgrade_mark,candidate
+only62_list=point_in_time_isST,p0927_time,p0927_source,p0932_time,p0932_source,fill_time,fill_source,fill_is_proxy,ledger_header_version
+only28_list=signal_pub_date,stat_date,eps_prev,eps_ttm,buy_date,pos60_prev,ret20_prev,prev_close,open_paper,shares_paper,exit_date_paper,exit_close_paper,slippage_buy_bps,slippage_sell_bps,net_ret,status,note
+h62_sha256=4d2594b2cd31308b99121da6ed9b40f075c51ea52f6a662c8df3026c4c42d98a
+h28_sha256=08ed4232d99b69c0bc63b0ec3af64ceecc08a3f324cac20ef1e8de636a39e69d
+
+== 20字段逐项映射 (62v2 -> 28列) ==
+01 date -> 28列第1列 [EXACT] 同名同位第1列，语义一致（4825核心）
+02 code -> 28列第2列 [EXACT] 同名同位第2列，语义一致（4825核心）
+03 direction -> 28列第3列 [EXACT] 同名同位第3列，语义一致（4825核心）
+04 signal_price -> 28列第4列 [EXACT] 同名同位第4列，语义一致（4825核心）
+05 p0927 -> 28列第5列 [EXACT] 同名同位第5列，语义一致（4825核心）
+06 p0932 -> 28列第6列 [EXACT] 同名同位第6列，语义一致（4825核心）
+07 fill_price -> 28列第7列 [EXACT] 同名同位第7列，语义一致（4825核心）
+08 slippage_pct -> 28列第8列 [EXACT] 同名同位第8列，语义一致（4825核心）
+09 sealed_deferred -> 28列第9列 [EXACT] 同名同位第9列，语义一致（4825核心）
+10 downgrade_mark -> 28列第10列 [EXACT] 同名同位第10列，语义一致（4825核心）
+11 candidate -> 28列第11列 [CONFLICT] 同名同位(第11列)但枚举冲突：62只含62，548/632模板枚举548|632不含62，不得互套
+12 point_in_time_isST -> 无对应列 [NONE] 28列无点时isST位；548/632入账无法fail-closed留痕
+13 p0927_time -> 无对应列 [NONE] 28列无时点标签；09:27口径仅靠列名约定
+14 p0927_source -> 无对应列 [PARTIAL] 28列仅note自由文本可记来源，非结构化必填
+15 p0932_time -> 无对应列 [NONE] 28列无时点标签
+16 p0932_source -> 无对应列 [PARTIAL] 28列仅note自由文本
+17 fill_time -> 无对应列 [NONE] 28列无fill时点；buy_date/exit_date_paper仅日期粒度
+18 fill_source -> 无对应列 [PARTIAL] 4836要求note注明p0932代理，自由文本非枚举
+19 fill_is_proxy -> 无对应列 [PARTIAL] 28列靠note注明代理，无显式0/1位，事后不可机检区分
+20 ledger_header_version -> 无对应列 [NONE] 28列无表头版本位；4836的28列与4851的20列版本无法行内区分
+
+== 28列逐项映射 (28列 -> 62v2) ==
+01 date -> 62v2第1字段 [EXACT]
+02 code -> 62v2第2字段 [EXACT]
+03 direction -> 62v2第3字段 [EXACT]
+04 signal_price -> 62v2第4字段 [EXACT]
+05 p0927 -> 62v2第5字段 [EXACT]
+06 p0932 -> 62v2第6字段 [EXACT]
+07 fill_price -> 62v2第7字段 [EXACT]
+08 slippage_pct -> 62v2第8字段 [EXACT]
+09 sealed_deferred -> 62v2第9字段 [EXACT]
+10 downgrade_mark -> 62v2第10字段 [EXACT]
+11 candidate -> 62v2第11字段 [CONFLICT]
+12 signal_pub_date -> 无对应字段 [NONE] 62无披露日列；62信号日语义未核实，不可借用548披露口径
+13 stat_date -> 无对应字段 [NONE] 62无报告期列（548季报专属）
+14 eps_prev -> 无对应字段 [NONE] 548专属信号审计，62不适用
+15 eps_ttm -> 无对应字段 [NONE] 548专属信号审计，62不适用
+16 buy_date -> 无对应字段 [NONE] 62无往返键列；62一行一腿无candidate+code+buy_date配对键
+17 pos60_prev -> 无对应字段 [NONE] 548门审计，62无对应门字段（62门字段未核实）
+18 ret20_prev -> 无对应字段 [NONE] 548门审计，62无对应
+19 prev_close -> 无对应字段 [PARTIAL] 62 signal_price仅审计；548买腿signal_price=prev_close映射在62未声明
+20 open_paper -> 无对应字段 [PARTIAL] 548买腿fill_price=open_paper；62 fill_price来源由fill_source声明，无open_paper列
+21 shares_paper -> 无对应字段 [NONE] 62无纸面股数列；62腿数/仓位口径未核实
+22 exit_date_paper -> 无对应字段 [NONE] 62无往返配对列（同buy_date缺口）
+23 exit_close_paper -> 无对应字段 [PARTIAL] 548卖腿fill/signal同值；62无此列，fill_source声明
+24 slippage_buy_bps -> 无对应字段 [NONE] 62无bps列，只存slippage_pct百分点；旧bps语义未核实不得/100直入
+25 slippage_sell_bps -> 无对应字段 [NONE] 同上，卖腿bps语义未核实
+26 net_ret -> 无对应字段 [NONE] 62无往返收益列；62收益口径未核实/HOLD
+27 status -> 无对应字段 [PARTIAL] 62 sealed_deferred覆盖deferred一态，open/closed无对应位
+28 note -> 无对应字段 [PARTIAL] 62以结构化source/proxy列替代自由文本，无note列
+
+gap_62_not_in_28=9 (NONE=5 PARTIAL=4)
+gap_28_not_in_62=17 (NONE=12 PARTIAL=5)
+semantic_conflict=1 (candidate枚举) exact_shared=10
+total_gap_items=27 (含candidate枚举冲突1)
+booked_real=0 paper_62=0/30 paper_548=0/30 paper_632=0/30 formal_pass=0 check_only=1
+ALL_ASSERTIONS=PASS
