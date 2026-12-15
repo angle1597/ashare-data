@@ -1,0 +1,55 @@
+base_4856 shared=11 coverage_62=11/20=0.5500 coverage_28=11/28=0.3929 only62=9 only28=17 conflict=1 total_gap=27
+gap_groups_parsed=8 (G1,G2,G3,G4,G5,G6,G7,G8)
+items=27 by_dir 62only=9 28only=17 conflict=1
+items_by_category NONE=17 PARTIAL=9 CONFLICT=1
+items_by_group G1=1 G2=2 G3=3 G4=4 G5=7 G6=2 G7=6 G8=2
+note_G7: 4856原文称7列，逐项枚举signal_pub_date/stat_date/eps_prev/eps_ttm/pos60_prev/ret20_prev实为6项，本清单按6项计入27总数(9+17+1)，不凑数
+
+== 逐缺口修复清单 (G组/优先级/负责脚本拟建未创建) ==
+[G1] priority=P0-入账前必解 owner_script=fix_g1_28col_append_isst.py (拟建,本项不创建不运行) items=1
+    组原则: 28列尾部追加point_in_time_isST（不重排既有28列），新表头版本另项冻结；缺失/非0/1一律fail-closed拒入账
+    - point_in_time_isST [62only/NONE] 修复: 28列尾部追加该列(第29列起)，点时取值、入账时必填 | 负责: fix_g1_28col_append_isst.py | 验收: 表头含该列且既有28列序不变；样例行缺失或=1时校验器拒入账(fail-closed)
+[G2] priority=P0-入账前必解 owner_script=fix_g2_candidate_enum_version.py (拟建,本项不创建不运行) items=2
+    组原则: candidate枚举统一冻结为62|548|632且各候选模板互斥校验；28列尾部追加ledger_header_version，行内可区分20/28列版本
+    - candidate [conflict/CONFLICT] 修复: 枚举统一冻结62|548|632，模板按候选校验、不得互套 | 负责: fix_g2_candidate_enum_version.py | 验收: 三候选样例行各过校验；62行填548(或反之)被拒
+    - ledger_header_version [62only/NONE] 修复: 28列尾部追加版本列，值与冻结表头sha256绑定 | 负责: fix_g2_candidate_enum_version.py | 验收: 任一行可机检区分20列/28列版本；版本值与表头sha256不一致被拒
+[G3] priority=P1 owner_script=fix_g3_fill_structured.py (拟建,本项不创建不运行) items=3
+    组原则: 28列尾部追加fill_time/fill_source/fill_is_proxy结构化列，note只作补充；代理成交fill_is_proxy=1且fill_source必填枚举
+    - fill_time [62only/NONE] 修复: 28列尾部追加fill_time(时分秒粒度) | 负责: fix_g3_fill_structured.py | 验收: 样例行fill_time非空且格式校验通过；仅日期粒度被拒
+    - fill_source [62only/PARTIAL] 修复: 28列尾部追加fill_source枚举列，替代note自由文本 | 负责: fix_g3_fill_structured.py | 验收: fill_source只接受冻结枚举；note-only样例被拒
+    - fill_is_proxy [62only/PARTIAL] 修复: 28列尾部追加fill_is_proxy显式0/1位 | 负责: fix_g3_fill_structured.py | 验收: 代理成交样例=1、真实成交=0可机检区分；缺失被拒
+[G4] priority=P1 owner_script=fix_g4_quote_time_source.py (拟建,本项不创建不运行) items=4
+    组原则: 28列尾部追加p0927_time/p0927_source/p0932_time/p0932_source，时点与来源枚举冻结，源漂移可审计
+    - p0927_time [62only/NONE] 修复: 28列尾部追加p0927_time时点标签 | 负责: fix_g4_quote_time_source.py | 验收: 时点落在冻结09:27窗口内才过校验，窗外被标记
+    - p0927_source [62only/PARTIAL] 修复: 28列尾部追加p0927_source来源枚举列 | 负责: fix_g4_quote_time_source.py | 验收: 来源只接受冻结枚举；自由文本样例被拒
+    - p0932_time [62only/NONE] 修复: 28列尾部追加p0932_time时点标签 | 负责: fix_g4_quote_time_source.py | 验收: 时点落在冻结09:32窗口内才过校验，窗外被标记
+    - p0932_source [62only/PARTIAL] 修复: 28列尾部追加p0932_source来源枚举列 | 负责: fix_g4_quote_time_source.py | 验收: 来源只接受冻结枚举；自由文本样例被拒
+[G5] priority=P1 owner_script=fix_g5_roundtrip_key.py (拟建,本项不创建不运行) items=7
+    组原则: 62v2尾部追加往返配对与收益列（或冻结等价配对键candidate+code+buy_date）；shares/net_ret口径先冻结再入账，未冻结前HOLD
+    - buy_date [28only/NONE] 修复: 62v2尾部追加buy_date作往返配对键一环 | 负责: fix_g5_roundtrip_key.py | 验收: candidate+code+buy_date可唯一配对买卖腿；重复键被拒
+    - exit_date_paper [28only/NONE] 修复: 62v2尾部追加exit_date_paper与buy_date配对 | 负责: fix_g5_roundtrip_key.py | 验收: 已平仓往返buy/exit日期齐全且exit>=buy；未平仓为空且status=open
+    - shares_paper [28only/NONE] 修复: 先冻结62股数/仓位口径(未核实)，再尾部追加shares_paper | 负责: fix_g5_roundtrip_key.py | 验收: 口径冻结文件存在且样例股数按口径复算一致；未冻结前HOLD不入账
+    - net_ret [28only/NONE] 修复: 先冻结62往返收益口径(成本档/T+1/涨跌停,未核实)，再尾部追加net_ret | 负责: fix_g5_roundtrip_key.py | 验收: 样例往返net_ret按冻结公式复算误差为0；未冻结前HOLD不入账
+    - prev_close [28only/PARTIAL] 修复: 声明62 signal_price与prev_close映射关系或尾部追加prev_close | 负责: fix_g5_roundtrip_key.py | 验收: 映射声明入冻结规格；买腿signal_price=prev_close样例可机检
+    - open_paper [28only/PARTIAL] 修复: 声明62 fill_price+fill_source与open_paper等价映射或尾部追加 | 负责: fix_g5_roundtrip_key.py | 验收: 映射声明入冻结规格；代理/真实来源下取值规则可机检
+    - exit_close_paper [28only/PARTIAL] 修复: 声明62卖腿fill_price与exit_close_paper等价映射或尾部追加 | 负责: fix_g5_roundtrip_key.py | 验收: 映射声明入冻结规格；卖腿样例复算一致
+[G6] priority=P2 owner_script=fix_g6_slippage_pct_recompute.py (拟建,本项不创建不运行) items=2
+    组原则: 跨台账滑点只用slippage_pct百分点按冻结公式重算，禁止bps/100直入；旧bps分母/符号未核实前bps列只读保留、不参与判定
+    - slippage_buy_bps [28only/NONE] 修复: 不向62搬运bps；买腿滑点用slippage_pct百分点重算 | 负责: fix_g6_slippage_pct_recompute.py | 验收: 重算值与冻结公式一致；bps/100直入样例被校验器拒
+    - slippage_sell_bps [28only/NONE] 修复: 不向62搬运bps；卖腿滑点用slippage_pct百分点重算 | 负责: fix_g6_slippage_pct_recompute.py | 验收: 重算值与冻结公式一致；bps/100直入样例被校验器拒
+[G7] priority=P3-声明不适用 owner_script=fix_g7_candidate_specific_na.py (拟建,本项不创建不运行) items=6
+    组原则: 548专属审计列对62/632声明N/A不借名充数；62自身信号/门审计字段另项核实后尾部追加，未核实前写未核实/HOLD
+    - signal_pub_date [28only/NONE] 修复: 62声明N/A不借用548披露口径；62信号日语义另项核实 | 负责: fix_g7_candidate_specific_na.py | 验收: 62模板该列不存在或恒N/A；借名填值被拒
+    - stat_date [28only/NONE] 修复: 62声明N/A(548季报专属) | 负责: fix_g7_candidate_specific_na.py | 验收: 62模板该列不存在或恒N/A
+    - eps_prev [28only/NONE] 修复: 62声明N/A(548专属审计) | 负责: fix_g7_candidate_specific_na.py | 验收: 62模板该列不存在或恒N/A
+    - eps_ttm [28only/NONE] 修复: 62声明N/A(548专属审计) | 负责: fix_g7_candidate_specific_na.py | 验收: 62模板该列不存在或恒N/A
+    - pos60_prev [28only/NONE] 修复: 62声明N/A；62自身门字段另项核实后尾部追加 | 负责: fix_g7_candidate_specific_na.py | 验收: 62门字段未核实前写未核实/HOLD，不借pos60_prev充数
+    - ret20_prev [28only/NONE] 修复: 62声明N/A；62自身门字段另项核实后尾部追加 | 负责: fix_g7_candidate_specific_na.py | 验收: 62门字段未核实前写未核实/HOLD，不借ret20_prev充数
+[G8] priority=P2 owner_script=fix_g8_status_state_machine.py (拟建,本项不创建不运行) items=2
+    组原则: 跨候选统一status状态机另项冻结（open/closed/deferred等枚举），62尾部追加status/note或声明sealed_deferred等价映射
+    - status [28only/PARTIAL] 修复: 冻结跨候选status枚举，62尾部追加或声明sealed_deferred等价映射 | 负责: fix_g8_status_state_machine.py | 验收: open/closed/deferred样例各可机检；非法状态值被拒
+    - note [28only/PARTIAL] 修复: 62尾部追加note自由文本列(结构化列仍为必填，note不替代) | 负责: fix_g8_status_state_machine.py | 验收: note可空；以note替代结构化source/proxy的样例被拒
+
+p0_items=3 (G1+G2, 入账前必解) owner_scripts=8 all_status=NOT_CREATED_NOT_RUN
+booked_real=0 paper_62=0/30 paper_548=0/30 paper_632=0/30 formal_pass=0 list_only=1
+ALL_ASSERTIONS=PASS
