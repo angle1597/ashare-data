@@ -1,0 +1,28 @@
+SRC 4073 cap_wan=2.17 cap_conservative_wan=2.00 slots8_total_wan=17.36 rt_impact_med_pct 1wan=0.3394 2wan=0.4800 5wan=0.7590 (k=0.10 unverified)
+SPEC account_yuan=10000 slots=8 per_slot_yuan=1250 cap_yuan=20000 slots8_cap_conservative_yuan=160000
+REL per_slot/cap=0.0625 headroom_x=16.0 account/slots8_cap=0.0625 account/slots8_total_17.36wan=0.0576
+IMPACT_MODEL amt_wan=0.5 model_rt_med_pct=0.2400 given4073=0.2400
+IMPACT_MODEL amt_wan=1.0 model_rt_med_pct=0.3394 given4073=0.3394
+IMPACT_MODEL amt_wan=2.0 model_rt_med_pct=0.4800 given4073=0.4800
+IMPACT_MODEL amt_wan=5.0 model_rt_med_pct=0.7589 given4073=0.7590
+IMPACT_MODEL amt_wan=20.0 model_rt_med_pct=1.5178 given4073=1.5180
+IMPACT_MODEL per_slot_1250 rt_med_pct=0.1200 one_sided_approx_pct=0.0600 scale_to_cap_x=4.0
+LOT max_price_one_lot_yuan=12.50
+LOT_DRYRUN price=3.00 lots=4 spent_yuan=1200 residual_yuan=50 idle_pct=4.0 flag=OK
+LOT_DRYRUN price=10.00 lots=1 spent_yuan=1000 residual_yuan=250 idle_pct=20.0 flag=OK
+LOT_DRYRUN price=12.50 lots=1 spent_yuan=1250 residual_yuan=0 idle_pct=0.0 flag=OK
+LOT_DRYRUN price=12.51 lots=0 spent_yuan=0 residual_yuan=1250 idle_pct=100.0 flag=LOT_INFEASIBLE
+LOT_DRYRUN price=20.00 lots=0 spent_yuan=0 residual_yuan=1250 idle_pct=100.0 flag=LOT_INFEASIBLE
+LOT_DRYRUN price=100.00 lots=0 spent_yuan=0 residual_yuan=1250 idle_pct=100.0 flag=LOT_INFEASIBLE
+SCALE_DRYRUN account_yuan=5000 per_slot_yuan=625 deployed_max_yuan=5000 idle_yuan=0
+SCALE_DRYRUN account_yuan=10000 per_slot_yuan=1250 deployed_max_yuan=10000 idle_yuan=0
+SCALE_DRYRUN account_yuan=160000 per_slot_yuan=20000 deployed_max_yuan=160000 idle_yuan=0
+SCALE_DRYRUN account_yuan=1000000 per_slot_yuan=20000 deployed_max_yuan=160000 idle_yuan=840000
+FEE_SCENARIO min_commission_5yuan_on_1250 one_side_pct=0.4000 round_trip_pct=0.8000 broker_rate_unverified=1
+SLIP_DRYRUN legs=29 verdict=RECORD_ONLY
+SLIP_DRYRUN legs=30 med=0.20 verdict=DOWNGRADE
+SLIP_DRYRUN legs=30 med=0.10 verdict=PASS_SCALE_1WAN
+SLIP_DRYRUN legs=30 buy9 verdict=RECORD_ONLY
+NOTE modeled impact is not added to measured slippage (k unverified, avoid double count); 1250-scale pass does not certify 20000-scale slippage
+TRIALS configs=1 frozen spec arithmetic + dry-run asserts, no orders, no parameter search
+formal_pass=0
