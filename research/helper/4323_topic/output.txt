@@ -1,0 +1,35 @@
+RUN_DATE 2026-12-15 task=4323_62_paper_post1630_fivegate_recheck_of_4281_PRE_1630 trial_count=1 orders=0 real_money=0 enable=0
+TIMING now_local=2026-12-15T15:37:21+0800 market_close_1500_reached=True incremental_1630_reached=False verdict=PRE_1630_INCREMENTAL_NOT_DUE note=未到16:30增量不得以盘中数据造收盘信号
+ref4216_4237 shadow_cand=3_UNVERIFIED shadow_elig=2836_UNVERIFIED burst_margin=17 max_date=2026-12-14 isST_max=0/3191 npz_max=2026-12-08
+data3y max_date=2026-12-14 rows=2316429 days=728 bytes=88059587 mtime_utc=2026-12-14T09:31:54Z sha16=c7dcdf6a61ce33ea sha16_eq_4281=True file=ashare_mainboard_daily_20231212_20261211.csv.gz
+source_counts={'local_v2_cache': 2303663, 'sina_kline': 12766}
+panel 2026-12-07 rows=3193 isST_nonnull=3193/3193 amount_nonnull=3192/3193 turnover_nonnull=3192/3193
+panel 2026-12-08 rows=3192 isST_nonnull=3192/3192 amount_nonnull=3191/3192 turnover_nonnull=3191/3192
+panel 2026-12-09 rows=3192 isST_nonnull=0/3192 amount_nonnull=0/3192 turnover_nonnull=0/3192
+panel 2026-12-10 rows=3192 isST_nonnull=0/3192 amount_nonnull=0/3192 turnover_nonnull=0/3192
+panel 2026-12-11 rows=3191 isST_nonnull=0/3191 amount_nonnull=0/3191 turnover_nonnull=0/3191
+panel 2026-12-14 rows=3191 isST_nonnull=0/3191 amount_nonnull=0/3191 turnover_nonnull=0/3191
+isST last_full_day=2026-12-08 missing_days=2026-12-09,2026-12-10,2026-12-11,2026-12-14 n_missing=4 missing_isST_rows=12766 missing_by_source={'sina_kline': 12766}
+today=2026-12-15 today_rows=0 today_isST_nonnull=0/0 signal_day_measured=2026-12-14 signal_isST_nonnull=0/3191
+data3y_dir_files=ashare_mainboard_daily_20231212_20261211.csv.gz,ashare_mainboard_daily_20231212_20261211.csv.gz.bak-20261211,collect.log,collect_3y.py,gap_20261214.csv,gap_20261214_done.txt,gap_20261214_failures.txt,gap_done.txt,gap_failures.txt,gap_sina.csv,manifest.md,summary.json
+INCR gap_20261215.csv exists=False verdict=MISSING_UNVERIFIED
+INCR gap_20261214.csv exists=True rows=3191 date_range=2026-12-14..2026-12-14 cols=date,symbol,open,high,low,close,volume_shares,prev_close has_isST_col=False isST_nonnull=0/3191 mtime_utc=2026-12-14T09:31:27Z
+INCR gap_sina.csv exists=True rows=9575 date_range=2026-12-09..2026-12-11 cols=date,symbol,open,high,low,close,volume_shares,prev_close has_isST_col=False isST_nonnull=0/9575 mtime_utc=2026-12-12T01:53:25Z
+INCR candidate_or_isST_or_20261215_files_in_data3y=NONE
+npz days=2020-09-28..2026-12-08 n_days=1500 syms=3446 bs_days_eq=True isST_dtype=bool isST_true_last=140 mtime_utc=2026-12-10T23:36:21Z
+npz_isST_note=bool无缺失编码,False不能区分真非ST与缺失填False(4237 I2),增量段PIT剔ST不可由此补
+STOCK sh603380 present=1 nhist=728 close_2026-12-08=24.35 isST_2026-12-08=0 close_2026-12-14=24.240 isST_2026-12-14=MISSING
+STOCK sz001234 present=1 nhist=728 close_2026-12-08=19.96 isST_2026-12-08=0 close_2026-12-14=20.500 isST_2026-12-14=MISSING
+STOCK sz001368 present=1 nhist=728 close_2026-12-08=23.34 isST_2026-12-08=0 close_2026-12-14=23.790 isST_2026-12-14=MISSING
+GATE G1_panel_fresh max_date=2026-12-14 today=2026-12-15 today_rows=0 pass=False verdict=HOLD_panel_expired_no_today_close
+GATE G2_isST_PIT signal_day=2026-12-14 isST_nonnull=0/3191 last_full_day=2026-12-08 n_missing=4 pass=False verdict=FAIL_CLOSED_isST_missing
+GATE G3_incremental gap_20261215=MISSING_UNVERIFIED gap_20261214_has_isST=False gap_sina_has_isST=False pass=False verdict=FAIL_CLOSED_no_isST_incremental_table
+GATE G4_engine npz_max=2026-12-08 signal_day=2026-12-14 pass=False verdict=FAIL_CLOSED_engine_not_extended
+GATE G5_shadow shadow_cand=3_UNVERIFIED shadow_elig=2836_UNVERIFIED burst_gt20=False burst_margin=17 formal_cand=未核实 pass=False verdict=FAIL_CLOSED_shadow_unverified_not_aligned_3079
+RELEASE_CHECK gates_pass=0/5 failed=G1_panel_fresh_today_close_in_panel,G2_isST_PIT_complete_no_missing_days,G3_incremental_table_with_isST_PIT,G4_engine_npz_extended_to_signal_day,G5_shadow_aligned_with_3079_verified release=False HOLD=True booked_entries=0 trigger_booked=0
+DELTA_vs_4216_4237_4244_4248_4251_4256_4261_4271_4276_4281_4304 unchanged=True max_date=2026-12-14 rows=2316429 days=728 isST_max=0/3191 n_missing=4 missing_isST_rows=12766 npz_max=2026-12-08 sha16=c7dcdf6a61ce33ea today_rows=0 burst_margin=17 (同值=无新数据解除HOLD)
+FUNNEL shadow_unverified=3 -> burst_pass_shadow=True -> gates_pass=0/5 -> HOLD=True -> formal_candidates=0 -> formal_entries=0 -> orders=0
+LEDGER status=HOLD fail_closed_days=2026-12-09,2026-12-10,2026-12-11,2026-12-14 booked_entries=0 booked_exits=0 no_backfill=1 paper=0/30
+PAPER 0/30 nav=1.000000 cash_slots=8/8 orders=0 real_money=0 paper_net_ret_cost0.5pct=0.000000
+NOTE 继续HOLD不造数;解除须五门全过:今日收盘日线入面板+isST回填2026-12-09起PIT完整+带isST的增量表+引擎npz延伸至信号日+影子与3079对齐复核,满足后次一信号日起正式入账,已fail-closed日不回填;杀线滑点中位单边>0.15%降级(纸面0/30无成交,滑点未核实)
+formal_pass=0
