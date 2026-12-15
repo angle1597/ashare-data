@@ -1,0 +1,21 @@
+[frozen_4775] calA=1500
+[frozen_4775] calB=729
+[frozen_4775] overlap=724
+[frozen_4775] union=1505
+[frozen_4775] ext_days=5
+[frozen_4775] classified=45598
+[frozen_4775] buyback_increase=9050
+[frozen_4775] union_bucket_changed=0
+[frozen_4775] union_signal_changed=0
+[frozen_4775] pureB_bucket_changed=649
+[frozen_4775] pureB_signal_changed=24127
+[frozen_4775] seg_overlap_n=21451
+[frozen_4775] seg_overlap_changed=0
+[rule1] recompute_scope: only rows disclose_date>2026-12-08 (extension) + new rows after freeze; historical 45598 rows read-only compare
+[rule2] zero_rewrite_gate: union vs calA bucket_changed=0 and signal_changed=0 on all 45598; any >0 aborts, no partial write
+[rule3] pureB_forbidden: pure data-3y calendar forbidden: would change signal on 24127 rows (pre-2023-12-12 disclosures)
+[rule4] extension_entry: post-market disclose on ext day -> next union trading day signal; pre-market -> same day; last union day post -> signal None HOLD
+[rule5] new_row_rule: new classified rows appended only with disclose_ts,bucket,signal_date recomputed under union; duplicates by art_code rejected
+[rule6] rollback: write to new versioned file, sha256 manifest, old file untouched; mismatch restores old pointer
+[gate] recompute_allowed_only_if=zero_rewrite_gate_pass AND extension_rows_present; currently extension classified rows=0 (4775) => HOLD no recompute
+[verdict] preregistration only, files_modified=0 returns_tested=0 formal_pass=0 trial=0
