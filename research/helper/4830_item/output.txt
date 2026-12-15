@@ -1,0 +1,109 @@
+data=/home/hatch/workspace/data-3y/ashare_mainboard_daily_20231212_20261211.csv.gz sha256=64e1b1694c28490b6a6f72112ba4a1d6ea826df81d35f464fe195be243c8caa1
+rows=2319620 codes=3282 dates=2023-12-12..2026-12-15 ndays=729
+missing: {'date': 0, 'code': 0, 'open': 0, 'high': 0, 'low': 0, 'close': 0, 'amount': 18085, 'prev_close': 793, 'isST': 15957, 'turnover': 18085}
+missing_tail_2026-12-09+:
+             isST  amount  turnover
+date                              
+2026-12-09  3192    3192      3192
+2026-12-10  3192    3192      3192
+2026-12-11  3191    3191      3191
+2026-12-14  3191    3191      3191
+2026-12-15  3191    3191      3191
+cum_funnel all_rows: 2319620
+cum_funnel feature_complete_pos60_prior10_turnpct60: 2093978
+cum_funnel isST0_failclosed: 2026139
+cum_funnel close>=3: 1911452
+cum_funnel amount_turnover_present_pos: 1911452
+base qualified pool rows=1911452 dates=2024-03-13..2026-12-08 per_day mean=2874.4 med=2892
+turn20 missing in base=0 turn_xs missing=0
+gate stages within base=1911452: pos60<=0.3 704999, +prior10<=0 547391
+  A_own60: band[0.6,0.9] in base=553112 (28.94% of base), band within lowcold=98483 (17.99% of lowcold)
+  B_xs_day: band[0.6,0.9] in base=573541 (30.01% of base), band within lowcold=141496 (25.85% of lowcold)
+  C_xs_turn20: band[0.6,0.9] in base=573550 (30.01% of base), band within lowcold=148550 (27.14% of lowcold)
+spearman turn_pct60 vs turn_xs [base n=1911452] = 0.3863; vs turn20_xs = 0.0977; turn_xs vs turn20_xs = 0.8895
+spearman turn_pct60 vs turn_xs [lowcold n=547391] = 0.2073; vs turn20_xs = -0.0552; turn_xs vs turn20_xs = 0.9001
+overlap_raw A=98483 B=141496 inter=32417 union=207562 jaccard=0.1562 inter/A=0.3292 inter/B=0.2291 A_only=66066 B_only=109079
+overlap_raw A=98483 C=148550 inter=24485 union=222548 jaccard=0.1100 inter/A=0.2486 inter/C=0.1648 A_only=73998 C_only=124065
+overlap_raw B=141496 C=148550 inter=97315 union=192731 jaccard=0.5049 inter/B=0.6878 inter/C=0.6551 B_only=44181 C_only=51235
+A_own60: raw=98483 no_entry_or_exit=1344 sealed_limitup_entry=34 entry_isST_or_amount_missing_failclosed=17 open_at_limit_not_sealed_kept=51 executable=97088
+A_own60: entry_gap>7d=215 exit_gap>21d=3991 signal_dates=2024-03-13..2026-11-30
+B_xs_day: raw=141496 no_entry_or_exit=1412 sealed_limitup_entry=67 entry_isST_or_amount_missing_failclosed=23 open_at_limit_not_sealed_kept=81 executable=139994
+B_xs_day: entry_gap>7d=622 exit_gap>21d=7284 signal_dates=2024-03-13..2026-11-30
+C_xs_turn20: raw=148550 no_entry_or_exit=1429 sealed_limitup_entry=65 entry_isST_or_amount_missing_failclosed=27 open_at_limit_not_sealed_kept=79 executable=147029
+C_xs_turn20: entry_gap>7d=742 exit_gap>21d=8076 signal_dates=2024-03-13..2026-11-30
+overlap_exec A=97088 B=139994 inter=32027 union=205055 jaccard=0.1562 A_only=65061 B_only=107967
+base_control: raw=1911452 no_entry_or_exit=17045 sealed_limitup_entry=2652 entry_isST_or_amount_missing_failclosed=121 open_at_limit_not_sealed_kept=5517 executable=1891634
+base_control: entry_gap>7d=14675 exit_gap>21d=112029 signal_dates=2024-03-13..2026-11-30
+REPLICATION_4824 A raw=98483 (4824:98483) exec=97088 (4824:97088) med_net005=-0.003882 (4824:-0.0039) mean=0.004127 (4824:0.0041)
+A_own60: raw=98483 exec=97088 codes=3097 share_base_exec=5.1325% per_day_raw mean=149.0 med=85 p10=21 p90=342 max=1151 per_day_exec_mean=148.2
+A_own60 exec feature medians: turnover=1.7660 turn20=1.5512 close=10.14 pos60=0.1279 prior10=-0.0610 amount=128788612
+B_xs_day: raw=141496 exec=139994 codes=2869 share_base_exec=7.4007% per_day_raw mean=214.4 med=150 p10=15 p90=523 max=785 per_day_exec_mean=214.1
+B_xs_day exec feature medians: turnover=2.8914 turn20=3.4746 close=10.96 pos60=0.1250 prior10=-0.0734 amount=122578224
+C_xs_turn20: raw=148550 exec=147029 codes=2528 share_base_exec=7.7726% per_day_raw mean=225.4 med=173 p10=15 p90=530 max=762 per_day_exec_mean=225.2
+C_xs_turn20 exec feature medians: turnover=2.4111 turn20=3.3379 close=10.67 pos60=0.1250 prior10=-0.0707 amount=103503936
+base_exec turnover median=1.7408 turn20 median=1.9546 close median=10.81 n=1891634
+latest base date=2026-12-08 (2026-12-09+ isST/amount/turnover missing -> fail-closed, not a signal)
+A_own60 cost=0.0025 n=97088 mean=0.006650 med=-0.001379 p10=-0.092472 p25=-0.046963 p75=0.047129 p90=0.113994 pos=0.4909 hit50=0.001514 le-20=0.0071
+A_own60 cost=0.0050 n=97088 mean=0.004127 med=-0.003882 p10=-0.094747 p25=-0.049351 p75=0.044505 p90=0.111202 pos=0.4746 hit50=0.001473 le-20=0.0075
+A_own60 cost=0.0100 n=97088 mean=-0.000918 med=-0.008888 p10=-0.099296 p25=-0.054129 p75=0.039256 p90=0.105618 pos=0.4426 hit50=0.001360 le-20=0.0082
+A_own60 excess_vs_sameday_base net0.005 mean=0.002429 med=-0.007604 pos=0.4412 gross_eq0_share=0.0078 gross_lt0_share=0.4892
+B_xs_day cost=0.0025 n=139994 mean=0.007144 med=-0.002500 p10=-0.106879 p25=-0.055331 p75=0.057050 p90=0.131728 pos=0.4865 hit50=0.002379 le-20=0.0141
+B_xs_day cost=0.0050 n=139994 mean=0.004620 med=-0.005000 p10=-0.109117 p25=-0.057699 p75=0.054400 p90=0.128891 pos=0.4744 hit50=0.002314 le-20=0.0148
+B_xs_day cost=0.0100 n=139994 mean=-0.000428 med=-0.010000 p10=-0.113594 p25=-0.062434 p75=0.049102 p90=0.123218 pos=0.4489 hit50=0.002193 le-20=0.0162
+B_xs_day excess_vs_sameday_base net0.005 mean=0.003616 med=-0.006566 pos=0.4513 gross_eq0_share=0.0059 gross_lt0_share=0.4979
+C_xs_turn20 cost=0.0025 n=147029 mean=0.006859 med=-0.002500 p10=-0.104127 p25=-0.053448 p75=0.055108 p90=0.127562 pos=0.4865 hit50=0.002040 le-20=0.0128
+C_xs_turn20 cost=0.0050 n=147029 mean=0.004336 med=-0.005000 p10=-0.106373 p25=-0.055820 p75=0.052463 p90=0.124736 pos=0.4737 hit50=0.001972 le-20=0.0133
+C_xs_turn20 cost=0.0100 n=147029 mean=-0.000711 med=-0.010000 p10=-0.110863 p25=-0.060565 p75=0.047175 p90=0.119084 pos=0.4472 hit50=0.001843 le-20=0.0146
+C_xs_turn20 excess_vs_sameday_base net0.005 mean=0.003828 med=-0.006312 pos=0.4514 gross_eq0_share=0.0065 gross_lt0_share=0.4968
+AB_inter cost=0.0025 n=32027 mean=0.008222 med=-0.001536 p10=-0.107848 p25=-0.056481 p75=0.058580 p90=0.134374 pos=0.4928 hit50=0.002529 le-20=0.0120
+AB_inter cost=0.0050 n=32027 mean=0.005695 med=-0.004039 p10=-0.110084 p25=-0.058845 p75=0.055927 p90=0.131531 pos=0.4802 hit50=0.002467 le-20=0.0126
+AB_inter cost=0.0100 n=32027 mean=0.000641 med=-0.009043 p10=-0.114556 p25=-0.063575 p75=0.050621 p90=0.125845 pos=0.4539 hit50=0.002248 le-20=0.0137
+AB_inter excess_vs_sameday_base net0.005 mean=0.002607 med=-0.008455 pos=0.4378 gross_eq0_share=0.0070 gross_lt0_share=0.4913
+A_only cost=0.0025 n=65061 mean=0.005877 med=-0.001332 p10=-0.085438 p25=-0.043214 p75=0.042629 p90=0.103263 pos=0.4900 hit50=0.001014 le-20=0.0047
+A_only cost=0.0050 n=65061 mean=0.003356 med=-0.003835 p10=-0.087730 p25=-0.045612 p75=0.040016 p90=0.100497 pos=0.4718 hit50=0.000984 le-20=0.0050
+A_only cost=0.0100 n=65061 mean=-0.001686 med=-0.008841 p10=-0.092315 p25=-0.050408 p75=0.034789 p90=0.094967 pos=0.4371 hit50=0.000922 le-20=0.0055
+A_only excess_vs_sameday_base net0.005 mean=0.002341 med=-0.007240 pos=0.4429 gross_eq0_share=0.0081 gross_lt0_share=0.4881
+B_only cost=0.0025 n=107967 mean=0.006825 med=-0.002500 p10=-0.106654 p25=-0.055057 p75=0.056585 p90=0.130932 pos=0.4847 hit50=0.002334 le-20=0.0147
+B_only cost=0.0050 n=107967 mean=0.004301 med=-0.005000 p10=-0.108893 p25=-0.057425 p75=0.053937 p90=0.128097 pos=0.4727 hit50=0.002269 le-20=0.0155
+B_only cost=0.0100 n=107967 mean=-0.000745 med=-0.010000 p10=-0.113371 p25=-0.062162 p75=0.048641 p90=0.122428 pos=0.4474 hit50=0.002177 le-20=0.0170
+B_only excess_vs_sameday_base net0.005 mean=0.003915 med=-0.006032 pos=0.4552 gross_eq0_share=0.0056 gross_lt0_share=0.4999
+base_control net0.005 n=1891634 mean=-0.000325 med=-0.007696 pos=0.4537 hit50=0.003116
+weekly A_own60 net0.005 weeks=141 mean_week=0.005014 t=1.3023 compounded_overlapping_approx=1.7585 mdd_weekly=-0.4491 excess_weekly_t=1.5377
+weekly A_own60 cost=0.0025 t=1.9532 compounded_terminal=2.5050
+weekly A_own60 cost=0.0050 t=1.3023 compounded_terminal=1.7585
+weekly A_own60 cost=0.0100 t=-0.0094 compounded_terminal=0.8643
+weekly B_xs_day net0.005 weeks=141 mean_week=0.009398 t=1.1819 compounded_overlapping_approx=2.3128 mdd_weekly=-0.6302 excess_weekly_t=1.1215
+weekly B_xs_day cost=0.0025 t=1.4971 compounded_terminal=3.2946
+weekly B_xs_day cost=0.0050 t=1.1819 compounded_terminal=2.3128
+weekly B_xs_day cost=0.0100 t=0.5468 compounded_terminal=1.1367
+weekly C_xs_turn20 net0.005 weeks=140 mean_week=0.003023 t=0.6153 compounded_overlapping_approx=1.2101 mdd_weekly=-0.6274 excess_weekly_t=0.6453
+weekly C_xs_turn20 cost=0.0025 t=1.1253 compounded_terminal=1.7195
+weekly C_xs_turn20 cost=0.0050 t=0.6153 compounded_terminal=1.2101
+weekly C_xs_turn20 cost=0.0100 t=-0.4125 compounded_terminal=0.5977
+weekly AB_inter net0.005 weeks=140 mean_week=0.002655 t=0.5570 compounded_overlapping_approx=1.1667 mdd_weekly=-0.5960 excess_weekly_t=0.0424
+weekly AB_inter cost=0.0025 t=1.0827 compounded_terminal=1.6578
+weekly AB_inter cost=0.0050 t=0.5570 compounded_terminal=1.1667
+weekly AB_inter cost=0.0100 t=-0.5024 compounded_terminal=0.5763
+weekly A_only net0.005 weeks=141 mean_week=0.005369 t=1.5146 compounded_overlapping_approx=1.8893 mdd_weekly=-0.3700 excess_weekly_t=1.6170
+weekly A_only cost=0.0025 t=2.2215 compounded_terminal=2.6914
+weekly A_only cost=0.0050 t=1.5146 compounded_terminal=1.8893
+weekly A_only cost=0.0100 t=0.0900 compounded_terminal=0.9286
+weekly B_only net0.005 weeks=141 mean_week=0.009362 t=1.1715 compounded_overlapping_approx=2.2875 mdd_weekly=-0.6467 excess_weekly_t=1.1228
+weekly B_only cost=0.0025 t=1.4851 compounded_terminal=3.2585
+weekly B_only cost=0.0050 t=1.1715 compounded_terminal=2.2875
+weekly B_only cost=0.0100 t=0.5395 compounded_terminal=1.1242
+weekly base net0.005 weeks=142 t=-0.0549 compounded=0.8427 mdd=-0.5632
+A_own60 first_half cut=2025-07-22 n=36063 mean=0.018231 med=0.003344 p10=-0.076442 p90=0.135463 pos=0.5215 hit50=0.001276 weekly_t=1.9755 excess_weekly_t=1.4993 compounded=2.1417
+A_own60 second_half cut=2025-07-22 n=61025 mean=-0.004207 med=-0.008231 p10=-0.105145 p90=0.096489 pos=0.4468 hit50=0.001590 weekly_t=-0.4911 excess_weekly_t=0.3786 compounded=0.8113
+B_xs_day first_half cut=2025-07-22 n=61641 mean=0.013380 med=-0.001210 p10=-0.086137 p90=0.133469 pos=0.4937 hit50=0.001736 weekly_t=1.6381 excess_weekly_t=1.2269 compounded=3.6082
+B_xs_day second_half cut=2025-07-22 n=78353 mean=-0.002271 med=-0.008665 p10=-0.126354 p90=0.125147 pos=0.4592 hit50=0.002770 weekly_t=-0.7593 excess_weekly_t=-0.3985 compounded=0.6471
+C_xs_turn20 first_half cut=2025-07-22 n=62133 mean=0.013694 med=-0.000398 p10=-0.084433 p90=0.130261 pos=0.4980 hit50=0.001786 weekly_t=1.4282 excess_weekly_t=1.1541 compounded=1.8569
+C_xs_turn20 second_half cut=2025-07-22 n=84896 mean=-0.002513 med=-0.008842 p10=-0.121361 p90=0.120554 pos=0.4559 hit50=0.002108 weekly_t=-0.7386 excess_weekly_t=-0.2111 compounded=0.6609
+A_own60 year 2024 n=22423 mean=0.009553 med=-0.011180 pos=0.4370 hit50=0.001115
+A_own60 year 2025 n=23763 mean=0.023360 med=0.010777 pos=0.5973 hit50=0.001852
+A_own60 year 2026 n=50902 mean=-0.007241 med=-0.011971 pos=0.4339 hit50=0.001454
+B_xs_day year 2024 n=42694 mean=0.002123 med=-0.016746 pos=0.4058 hit50=0.001546
+B_xs_day year 2025 n=34225 mean=0.030705 med=0.020373 pos=0.6327 hit50=0.002951
+B_xs_day year 2026 n=63075 mean=-0.007844 med=-0.015807 pos=0.4349 hit50=0.002489
+CONCLUSION: 同门骨架下换参照系池子大变样:A个股60日rank可执行97088笔中位-0.39%@0.5%,B当日横截面分位可执行139994笔中位-0.50%、均值0.46%、+50%命中0.23%,两口径交集32027笔/Jaccard=0.156,并非同一池子的两种写法;只记录口径差异、追涨证伪、不作买信号不选优,formal_pass=0。
+wrote report.md
