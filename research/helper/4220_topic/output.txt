@@ -1,0 +1,24 @@
+DATA rows=2316429 days=728 2023-12-12..2026-12-14 codes=3282 cols_has_amount=True cols_has_volume=True src=data-3y csv.gz
+CENTER 同4209/4204 limit>=9.8% & t-1,t-2无涨停 & rp60<=0.5 & 非ST & C>=3 & gap[-4%,-3%] 买t+1开盘卖t+2收盘 cost=0.5% trial_count=1
+AMOUNT 入场日全天amount优先; 缺失用volume*开盘价代理(标注); 全天额非09:25竞价额, 容量为乐观上界, 竞价量未核实
+MODEL 上限=成交额*参与率(5%/10%); 本金1万/10万/100万单票全仓, 参与率按初始本金固定; 冲击s=0.10*max(0,p-上限)整单线性滑点仅买入侧(alpha为假设未核实); 终值=110笔入场序顺序复利prod(1+net-s), 硬上限版prod(1+f*net)
+FUNNEL limit_first=31280 nonST_price3=29403 rp60_le_0.5=5603 gap_finite_cand=5595 band=110 trades=110 vs4209_band110 diff=0
+AMT_SRC amount=109 proxy_volume_x_open=1 missing=0 entry_range=2024-04-19..2026-12-09
+AMT_PROXY entry=2026-12-09 code=603803 amt_proxy_wan=38448.0 src=proxy_volume_x_open
+AMT_DIST_WAN min=4132.4 p5=10098.8 p10=13203.6 p25=21391.3 median=40147.7 p75=85068.8 p90=196723.1 max=915719.9
+CAP part=5% cap_wan min=206.6 p5=504.9 p10=660.2 p25=1069.6 median=2007.4 p75=4253.4 p90=9836.2 max=45786.0
+CAP part=10% cap_wan min=413.2 p5=1009.9 p10=1320.4 p25=2139.1 median=4014.8 p75=8506.9 p90=19672.3 max=91572.0
+TERM_UNCORR sequential_prod=1.018906 net_mean%=+0.252 net_median%=-0.215 n=110
+RESULT capital_wan=1 part_cap=5% over=0/110 over_share%=0.0 exec_frac_mean=1.000000 exec_frac_min=1.000000 part_median%=0.0025 part_p90%=0.0076 part_max%=0.0242 slip_mean_bp=0.000 slip_max_bp=0.000 term_impact=1.018906 term_hardcap=1.018906 term_uncorr=1.018906 diff_impact=+0.000000
+RESULT capital_wan=1 part_cap=10% over=0/110 over_share%=0.0 exec_frac_mean=1.000000 exec_frac_min=1.000000 part_median%=0.0025 part_p90%=0.0076 part_max%=0.0242 slip_mean_bp=0.000 slip_max_bp=0.000 term_impact=1.018906 term_hardcap=1.018906 term_uncorr=1.018906 diff_impact=+0.000000
+RESULT capital_wan=10 part_cap=5% over=0/110 over_share%=0.0 exec_frac_mean=1.000000 exec_frac_min=1.000000 part_median%=0.0250 part_p90%=0.0757 part_max%=0.2420 slip_mean_bp=0.000 slip_max_bp=0.000 term_impact=1.018906 term_hardcap=1.018906 term_uncorr=1.018906 diff_impact=+0.000000
+RESULT capital_wan=10 part_cap=10% over=0/110 over_share%=0.0 exec_frac_mean=1.000000 exec_frac_min=1.000000 part_median%=0.0250 part_p90%=0.0757 part_max%=0.2420 slip_mean_bp=0.000 slip_max_bp=0.000 term_impact=1.018906 term_hardcap=1.018906 term_uncorr=1.018906 diff_impact=+0.000000
+RESULT capital_wan=100 part_cap=5% over=0/110 over_share%=0.0 exec_frac_mean=1.000000 exec_frac_min=1.000000 part_median%=0.2495 part_p90%=0.7574 part_max%=2.4199 slip_mean_bp=0.000 slip_max_bp=0.000 term_impact=1.018906 term_hardcap=1.018906 term_uncorr=1.018906 diff_impact=+0.000000
+RESULT capital_wan=100 part_cap=10% over=0/110 over_share%=0.0 exec_frac_mean=1.000000 exec_frac_min=1.000000 part_median%=0.2495 part_p90%=0.7574 part_max%=2.4199 slip_mean_bp=0.000 slip_max_bp=0.000 term_impact=1.018906 term_hardcap=1.018906 term_uncorr=1.018906 diff_impact=+0.000000
+BREACH part=5% first_breach_capital_wan=206.6 median_cap_wan=2007.4
+BREACH part=10% first_breach_capital_wan=413.2 median_cap_wan=4014.8
+AUCTION_ARITH capital_wan=100 part_cap=5% breakeven_auction_share_of_day% median=4.99 p90=15.15 max=48.40 (纯算术, 竞价份额本地无数据未核实)
+SMALLEST5 2024-08-09:600265:amt_wan=4132.4:cap5_wan=206.6:src=amount 2024-04-24:600137:amt_wan=5016.0:cap5_wan=250.8:src=amount 2026-11-30:600561:amt_wan=5039.1:cap5_wan=252.0:src=amount 2026-06-15:603180:amt_wan=7198.2:cap5_wan=359.9:src=amount 2024-04-19:603065:amt_wan=10035.8:cap5_wan=501.8:src=amount
+OVERLAP entry_days=85 max_same_day=4 days_multi=20
+NOTE 全天amount口径下容量上界; 09:25竞价成交额/真实滑点/卖出侧冲击/alpha均未核实; 顺序复利非组合模拟; 不调参不挑参数不报过线
+formal_pass=0
