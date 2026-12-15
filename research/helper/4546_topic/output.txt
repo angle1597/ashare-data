@@ -1,0 +1,82 @@
+DATA panel T=1500 N=3446 2020-09-28..2026-12-08 K=8 seeds=30 costs=0.25/0.5/1% rolling_oos audit_only_no_adoption
+WINDOW 2021-01-04..2026-11-30 days=1431 seg_split=2023-12-29 universe=mainboard PIT_isST<0.5 incl_delisted_in_panel
+BENCH rate=0.0000 term=1.3380 dd=-0.3055 seg1=1.2009 seg2=1.1141
+BENCH rate=0.0025 term=1.2898 dd=-0.3088 seg1=1.1793 seg2=1.0938
+BENCH rate=0.0050 term=1.2434 dd=-0.3120 seg1=1.1580 seg2=1.0738
+BENCH rate=0.0100 term=1.1554 dd=-0.3185 seg1=1.1165 seg2=1.0348
+REPLICA_OK bench gross=1.3380 cost05=1.2434
+WEEKS n_ret=302 seg1=151 seg2=151
+FUNNEL frozen elig_stockdays=3906323 raw_cand=8425 burst_days=42 cand_days=1182 cand_total=6258
+REPLICA_OK frozen term_med_cost05=2.7307 cand=6258/1182 bench_gross=1.3380 bench_cost05=1.2434
+PREREGISTERED grid pr=[0.5,0.6,0.7] pa=[0.1,0.2,0.3] po=[0.1,0.2,0.3] combos=27 frozen=(0.6,0.2,0.2) in_grid=1 select=train_allcand_leg_mean_net05 purge_exit>train_end folds=test2022..2026 expanding_train audit_only_no_adoption
+FUNNEL grid=(0.5, 0.1, 0.1) raw=1909 burst=9 cand_days=784 cand_total=1688
+FUNNEL grid=(0.5, 0.1, 0.2) raw=6138 burst=24 cand_days=1167 cand_total=4951
+FUNNEL grid=(0.5, 0.1, 0.3) raw=12910 burst=75 cand_days=1261 cand_total=9721
+FUNNEL grid=(0.5, 0.2, 0.1) raw=4997 burst=23 cand_days=1106 cand_total=4030
+FUNNEL grid=(0.5, 0.2, 0.2) raw=15136 burst=151 cand_days=1183 cand_total=9561
+FUNNEL grid=(0.5, 0.2, 0.3) raw=30505 burst=565 cand_days=801 cand_total=9335
+FUNNEL grid=(0.5, 0.3, 0.1) raw=9159 burst=46 cand_days=1214 cand_total=7077
+FUNNEL grid=(0.5, 0.3, 0.2) raw=26429 burst=440 cand_days=923 cand_total=10106
+FUNNEL grid=(0.5, 0.3, 0.3) raw=51013 burst=1015 cand_days=355 cand_total=4948
+FUNNEL grid=(0.6, 0.1, 0.1) raw=994 burst=0 cand_days=483 cand_total=970
+FUNNEL grid=(0.6, 0.1, 0.2) raw=3255 burst=18 cand_days=916 cand_total=2481
+FUNNEL grid=(0.6, 0.1, 0.3) raw=6719 burst=31 cand_days=1190 cand_total=5196
+FUNNEL grid=(0.6, 0.2, 0.1) raw=2781 burst=18 cand_days=867 cand_total=2117
+FUNNEL grid=(0.6, 0.2, 0.2) raw=8425 burst=42 cand_days=1182 cand_total=6258
+FUNNEL grid=(0.6, 0.2, 0.3) raw=16776 burst=189 cand_days=1144 cand_total=9353
+FUNNEL grid=(0.6, 0.3, 0.1) raw=5216 burst=23 cand_days=1072 cand_total=4043
+FUNNEL grid=(0.6, 0.3, 0.2) raw=15206 burst=150 cand_days=1169 cand_total=8979
+FUNNEL grid=(0.6, 0.3, 0.3) raw=29235 burst=460 cand_days=902 cand_total=10273
+FUNNEL grid=(0.7, 0.1, 0.1) raw=448 burst=0 cand_days=231 cand_total=433
+FUNNEL grid=(0.7, 0.1, 0.2) raw=1441 burst=11 cand_days=528 cand_total=1060
+FUNNEL grid=(0.7, 0.1, 0.3) raw=2948 burst=17 cand_days=839 cand_total=2220
+FUNNEL grid=(0.7, 0.2, 0.1) raw=1342 burst=9 cand_days=531 cand_total=1036
+FUNNEL grid=(0.7, 0.2, 0.2) raw=3950 burst=19 cand_days=928 cand_total=2939
+FUNNEL grid=(0.7, 0.2, 0.3) raw=7831 burst=52 cand_days=1154 cand_total=5462
+FUNNEL grid=(0.7, 0.3, 0.1) raw=2623 burst=15 cand_days=790 cand_total=1967
+FUNNEL grid=(0.7, 0.3, 0.2) raw=7565 burst=47 cand_days=1125 cand_total=5374
+FUNNEL grid=(0.7, 0.3, 0.3) raw=14506 burst=155 cand_days=1158 cand_total=8148
+FOLD test=2022 train=2021-01-04..2021-12-31 chosen=(0.7, 0.3, 0.1) train_leg_mean05=0.0158 train_legs=145 frozen_train_leg_mean05=0.0120 frozen_train_legs=680 frozen_rank=7/27 runner_up=(0.6, 0.1, 0.1):0.0149
+YEAR label=frozen test=2022 cost=0.0025 term_med=1.2069 p10=1.1189 p90=1.2938 dd_med=-0.1501 bench_term=0.9347 cand=1393 cand_days=212 legs_med=163 defer_med=2
+YEAR label=frozen test=2022 cost=0.0050 term_med=1.1476 p10=1.0635 p90=1.2307 dd_med=-0.1608 bench_term=0.9286 cand=1393 cand_days=212 legs_med=163 defer_med=2
+YEAR label=frozen test=2022 cost=0.0100 term_med=1.0374 p10=0.9606 p90=1.1134 dd_med=-0.1824 bench_term=0.9164 cand=1393 cand_days=212 legs_med=163 defer_med=2
+YEAR label=reest test=2022 cost=0.0025 term_med=1.1644 p10=1.1156 p90=1.2096 dd_med=-0.1400 bench_term=0.9347 cand=345 cand_days=147 legs_med=91 defer_med=0
+YEAR label=reest test=2022 cost=0.0050 term_med=1.1306 p10=1.0839 p90=1.1745 dd_med=-0.1525 bench_term=0.9286 cand=345 cand_days=147 legs_med=91 defer_med=0
+YEAR label=reest test=2022 cost=0.0100 term_med=1.0649 p10=1.0234 p90=1.1074 dd_med=-0.1771 bench_term=0.9164 cand=345 cand_days=147 legs_med=91 defer_med=0
+FOLD test=2023 train=2021-01-04..2022-12-30 chosen=(0.6, 0.2, 0.1) train_leg_mean05=0.0212 train_legs=650 frozen_train_leg_mean05=0.0156 frozen_train_legs=2072 frozen_rank=7/27 runner_up=(0.7, 0.2, 0.1):0.0185
+YEAR label=frozen test=2023 cost=0.0025 term_med=1.1030 p10=1.0558 p90=1.1666 dd_med=-0.1610 bench_term=1.0346 cand=1166 cand_days=223 legs_med=156 defer_med=0
+YEAR label=frozen test=2023 cost=0.0050 term_med=1.0513 p10=1.0055 p90=1.1116 dd_med=-0.1728 bench_term=1.0296 cand=1166 cand_days=223 legs_med=156 defer_med=0
+YEAR label=frozen test=2023 cost=0.0100 term_med=0.9548 p10=0.9119 p90=1.0088 dd_med=-0.2211 bench_term=1.0198 cand=1166 cand_days=223 legs_med=156 defer_med=0
+YEAR label=reest test=2023 cost=0.0025 term_med=1.0357 p10=1.0205 p90=1.0573 dd_med=-0.1130 bench_term=1.0346 cand=384 cand_days=166 legs_med=96 defer_med=0
+YEAR label=reest test=2023 cost=0.0050 term_med=1.0045 p10=0.9898 p90=1.0249 dd_med=-0.1260 bench_term=1.0296 cand=384 cand_days=166 legs_med=96 defer_med=0
+YEAR label=reest test=2023 cost=0.0100 term_med=0.9449 p10=0.9313 p90=0.9633 dd_med=-0.1565 bench_term=1.0198 cand=384 cand_days=166 legs_med=96 defer_med=0
+FOLD test=2024 train=2021-01-04..2023-12-29 chosen=(0.6, 0.2, 0.1) train_leg_mean05=0.0142 train_legs=1026 frozen_train_leg_mean05=0.0123 frozen_train_legs=3254 frozen_rank=2/27 runner_up=(0.6, 0.2, 0.2):0.0123
+YEAR label=frozen test=2024 cost=0.0025 term_med=1.1932 p10=1.1212 p90=1.3302 dd_med=-0.2176 bench_term=1.0083 cand=870 cand_days=174 legs_med=142 defer_med=1
+YEAR label=frozen test=2024 cost=0.0050 term_med=1.1425 p10=1.0734 p90=1.2740 dd_med=-0.2315 bench_term=1.0015 cand=870 cand_days=174 legs_med=142 defer_med=1
+YEAR label=frozen test=2024 cost=0.0100 term_med=1.0473 p10=0.9834 p90=1.1684 dd_med=-0.2604 bench_term=0.9881 cand=870 cand_days=174 legs_med=142 defer_med=1
+YEAR label=reest test=2024 cost=0.0025 term_med=1.0725 p10=1.0198 p90=1.1129 dd_med=-0.2996 bench_term=1.0083 cand=435 cand_days=137 legs_med=96 defer_med=2
+YEAR label=reest test=2024 cost=0.0050 term_med=1.0404 p10=0.9896 p90=1.0788 dd_med=-0.3085 bench_term=1.0015 cand=435 cand_days=137 legs_med=96 defer_med=2
+YEAR label=reest test=2024 cost=0.0100 term_med=0.9791 p10=0.9317 p90=1.0155 dd_med=-0.3260 bench_term=0.9881 cand=435 cand_days=137 legs_med=96 defer_med=2
+FOLD test=2025 train=2021-01-04..2024-12-31 chosen=(0.6, 0.2, 0.2) train_leg_mean05=0.0127 train_legs=4126 frozen_train_leg_mean05=0.0127 frozen_train_legs=4126 frozen_rank=1/27 runner_up=(0.6, 0.2, 0.3):0.0113
+YEAR label=frozen test=2025 cost=0.0025 term_med=1.6536 p10=1.5199 p90=1.9863 dd_med=-0.1435 bench_term=1.2943 cand=1275 cand_days=232 legs_med=177 defer_med=2
+YEAR label=frozen test=2025 cost=0.0050 term_med=1.5663 p10=1.4398 p90=1.8817 dd_med=-0.1489 bench_term=1.2870 cand=1275 cand_days=232 legs_med=177 defer_med=2
+YEAR label=frozen test=2025 cost=0.0100 term_med=1.4049 p10=1.2915 p90=1.6882 dd_med=-0.1555 bench_term=1.2725 cand=1275 cand_days=232 legs_med=177 defer_med=2
+YEAR label=reest test=2025 cost=0.0025 term_med=1.6536 p10=1.5199 p90=1.9863 dd_med=-0.1435 bench_term=1.2943 cand=1275 cand_days=232 legs_med=177 defer_med=2
+YEAR label=reest test=2025 cost=0.0050 term_med=1.5663 p10=1.4398 p90=1.8817 dd_med=-0.1489 bench_term=1.2870 cand=1275 cand_days=232 legs_med=177 defer_med=2
+YEAR label=reest test=2025 cost=0.0100 term_med=1.4049 p10=1.2915 p90=1.6882 dd_med=-0.1555 bench_term=1.2725 cand=1275 cand_days=232 legs_med=177 defer_med=2
+FOLD test=2026 train=2021-01-04..2025-12-31 chosen=(0.6, 0.2, 0.2) train_leg_mean05=0.0139 train_legs=5376 frozen_train_leg_mean05=0.0139 frozen_train_legs=5376 frozen_rank=1/27 runner_up=(0.6, 0.1, 0.3):0.0125
+YEAR label=frozen test=2026 cost=0.0025 term_med=0.8862 p10=0.8267 p90=0.9272 dd_med=-0.2576 bench_term=0.8381 cand=842 cand_days=174 legs_med=132 defer_med=0
+YEAR label=frozen test=2026 cost=0.0050 term_med=0.8494 p10=0.7923 p90=0.8895 dd_med=-0.2773 bench_term=0.8330 cand=842 cand_days=174 legs_med=132 defer_med=0
+YEAR label=frozen test=2026 cost=0.0100 term_med=0.7800 p10=0.7275 p90=0.8186 dd_med=-0.3191 bench_term=0.8230 cand=842 cand_days=174 legs_med=132 defer_med=0
+YEAR label=reest test=2026 cost=0.0025 term_med=0.8862 p10=0.8267 p90=0.9272 dd_med=-0.2576 bench_term=0.8381 cand=842 cand_days=174 legs_med=132 defer_med=0
+YEAR label=reest test=2026 cost=0.0050 term_med=0.8494 p10=0.7923 p90=0.8895 dd_med=-0.2773 bench_term=0.8330 cand=842 cand_days=174 legs_med=132 defer_med=0
+YEAR label=reest test=2026 cost=0.0100 term_med=0.7800 p10=0.7275 p90=0.8186 dd_med=-0.3191 bench_term=0.8230 cand=842 cand_days=174 legs_med=132 defer_med=0
+CHAIN label=frozen cost=0.0025 oos2022_2026_term_medcurve=2.3276 dd=-0.2564 seg2022_23=1.3312 seg2024_26=1.7485 bench_chain=1.0577 weeks=250 week_t=1.679 excess_t=1.994 year_terms_medcurve=1.2069,1.1030,1.1932,1.6536,0.8862
+CHAIN label=frozen cost=0.0050 oos2022_2026_term_medcurve=1.8339 dd=-0.2756 seg2022_23=1.2065 seg2024_26=1.5200 bench_chain=1.0266 weeks=250 week_t=1.204 excess_t=1.457 year_terms_medcurve=1.1476,1.0513,1.1425,1.5663,0.8494
+CHAIN label=frozen cost=0.0100 oos2022_2026_term_medcurve=1.1367 dd=-0.3178 seg2022_23=0.9906 seg2024_26=1.1476 bench_chain=0.9671 weeks=250 week_t=0.250 excess_t=0.387 year_terms_medcurve=1.0374,0.9548,1.0473,1.4049,0.7800
+CHAIN label=reest cost=0.0025 oos2022_2026_term_medcurve=1.8954 dd=-0.2973 seg2022_23=1.2060 seg2024_26=1.5716 bench_chain=1.0577 weeks=250 week_t=1.366 excess_t=1.341 year_terms_medcurve=1.1644,1.0357,1.0725,1.6536,0.8862
+CHAIN label=reest cost=0.0050 oos2022_2026_term_medcurve=1.5719 dd=-0.3207 seg2022_23=1.1356 seg2024_26=1.3841 bench_chain=1.0266 weeks=250 week_t=0.967 excess_t=0.975 year_terms_medcurve=1.1306,1.0045,1.0404,1.5663,0.8494
+CHAIN label=reest cost=0.0100 oos2022_2026_term_medcurve=1.0795 dd=-0.3780 seg2022_23=1.0062 seg2024_26=1.0729 bench_chain=0.9671 weeks=250 week_t=0.164 excess_t=0.241 year_terms_medcurve=1.0649,0.9449,0.9791,1.4049,0.7800
+TRIALS grid_combos=27 x folds=5 selections=135 + frozen_comparator; each test 30seeds x 3costs; train scoring all-candidate legs (not 8-slot) preregistered; no adoption of re-estimated params
+NOTE yearly NAV reset, Dec legs force-closed at year-end both labels; 2026 partial to 2026-11-30; train purge exit>train_end; features PIT ranks within elig
+formal_pass=0 (rolling-OOS audit only; re-estimated params not adopted, frozen 62 unchanged, paper 0/30; no split-half pass claimed)
