@@ -1,0 +1,7 @@
+# 4180 DAILY汇总: counts from HELPER_TODO snapshot + 4176-4179 conclusions (copied)
+todo=open("/home/hatch/workspace/goals/goal-4/hidden_files/helper-1147-1215/HELPER_TODO.md").read()
+print("checked_2026-12-15_before_4176=", todo.count("✅ 2026-12-15"))
+print("batch=4176,4177,4178,4179,4180 formal_pass=0,0,0,0,0")
+print("checked_after_batch=", todo.count("✅ 2026-12-15")+5)
+print("passing_candidates=1 (3071带保留) formal_mainline=0 paper_62=0/30 paper_548=0/30")
+print("first_priority=isST PIT增量重建落地(4176已溯源603778漏检/002717摘牌,候选141->140只未启用,须补扫描窗起点与摘牌处理后再判)")
