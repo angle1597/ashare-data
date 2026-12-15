@@ -1,0 +1,43 @@
+PREREG 唯一过滤: EW_index(t)>MA60(t)才入场; EW=全主板日等权收益累计指数, MA60=含t日60个EW水平均值
+PREREG 不测波动分位版/不扫MA窗口/不换过滤; 事后启发(in-sample inspired, 源于2026H2衰减观察); formal_pass=0; trial_count=1(本项, 累计背景未核实)
+MECHANISM 首板低开反弹依赖大盘风险偏好, MA60下行期隔夜跳空系统性走弱(4217/4184背景)
+DATA rows=2316429 days=728 2023-12-12..2026-12-14 codes=3282 src=data-3y csv.gz
+CENTER 同4209 limit>=9.8% & t-1,t-2无涨停 & rp60<=0.5 & 非ST & C>=3 & gap[-4%,-3%] 买t+1开盘卖t+2收盘 cost=0.5%
+SEGMENTS 两段: 入场日<2025-07-01前段 / >=2025-07-01后段; 年折2024/2025/2026H1(入场<2026-07-01)/2026H2(入场>=2026-07-01)
+WEEKT 入场日ISO年-周分组周内等权平均net m_i, t=mean(m)/(sd(m,ddof=1)/sqrt(W)); TERM 逐笔等权复利prod(1+net_i)每笔全仓顺序连乘(不建模重叠/资金占用)
+NOTE 涨停>=9.8%近似; prev_close/除权口径未核实(4184样本pc_mismatch=0经4209转引); 竞价以开盘代理滑点未核实; 等权指数为本地宇宙代理非官方指数
+EWIDX ew_n_min=3141 ew_n_max=3202 EW_first=1.0000 EW_last=1.1182 MA60_first_valid=2024-03-13 above_share_all_days%=59.3
+FUNNEL limit_first=31280 nonST_price3=29403 rp60_le_0.5=5603 gap_finite_cand=5595 band=110 trades=110
+RECON n_all=110 vs4209_band110 diff=0 entry_range=2024-04-19..2026-12-09 signal_ma60_nan=0
+TABLE seg group n keep_rate%(KEEP/ALL同段) net_mean% net_median% win% weeks week_t term_x
+ROW ALL ALL(过滤前) n=110 keep_rate%=- net_mean%=+0.252 net_median%=-0.215 win%=49.1 weeks=58 week_t=+0.646 term_x=1.0189
+ROW ALL KEEP(EW>MA60) n=28 keep_rate%=25.5 net_mean%=-1.518 net_median%=-0.785 win%=28.6 weeks=21 week_t=-1.358 term_x=0.6267
+ROW ALL DROP(EW<=MA60) n=82 keep_rate%=- net_mean%=+0.856 net_median%=+0.389 win%=56.1 weeks=39 week_t=+1.435 term_x=1.6259
+ROW PRE(<2025-07-01) ALL(过滤前) n=33 keep_rate%=- net_mean%=+1.774 net_median%=+0.262 win%=54.5 weeks=24 week_t=+1.172 term_x=1.6837
+ROW PRE(<2025-07-01) KEEP(EW>MA60) n=8 keep_rate%=24.2 net_mean%=-1.332 net_median%=-1.112 win%=25.0 weeks=7 week_t=-0.436 term_x=0.8902
+ROW PRE(<2025-07-01) DROP(EW<=MA60) n=25 keep_rate%=- net_mean%=+2.768 net_median%=+2.537 win%=64.0 weeks=17 week_t=+1.642 term_x=1.8914
+ROW POST(>=2025-07-01) ALL(过滤前) n=77 keep_rate%=- net_mean%=-0.400 net_median%=-0.500 win%=46.8 weeks=34 week_t=-0.139 term_x=0.6052
+ROW POST(>=2025-07-01) KEEP(EW>MA60) n=20 keep_rate%=26.0 net_mean%=-1.592 net_median%=-0.762 win%=30.0 weeks=14 week_t=-1.331 term_x=0.7040
+ROW POST(>=2025-07-01) DROP(EW<=MA60) n=57 keep_rate%=- net_mean%=+0.018 net_median%=+0.355 win%=52.6 weeks=22 week_t=+0.480 term_x=0.8596
+ROW 2024 ALL(过滤前) n=16 keep_rate%=- net_mean%=+1.266 net_median%=-0.316 win%=50.0 weeks=12 week_t=+0.477 term_x=1.1815
+ROW 2024 KEEP(EW>MA60) n=2 keep_rate%=12.5 net_mean%=-4.572 net_median%=-4.572 win%=0.0 weeks=1 week_t=+nan term_x=0.9106
+ROW 2024 DROP(EW<=MA60) n=14 keep_rate%=- net_mean%=+2.100 net_median%=+0.766 win%=57.1 weeks=11 week_t=+0.708 term_x=1.2975
+ROW 2025 ALL(过滤前) n=19 keep_rate%=- net_mean%=+1.825 net_median%=+0.904 win%=57.9 weeks=14 week_t=+0.984 term_x=1.3731
+ROW 2025 KEEP(EW>MA60) n=8 keep_rate%=42.1 net_mean%=-0.640 net_median%=-0.648 win%=37.5 weeks=8 week_t=-0.368 term_x=0.9419
+ROW 2025 DROP(EW<=MA60) n=11 keep_rate%=- net_mean%=+3.618 net_median%=+2.867 win%=72.7 weeks=6 week_t=+2.356 term_x=1.4577
+ROW 2026H1 ALL(过滤前) n=22 keep_rate%=- net_mean%=+1.487 net_median%=+0.057 win%=50.0 weeks=13 week_t=+1.026 term_x=1.3159
+ROW 2026H1 KEEP(EW>MA60) n=5 keep_rate%=22.7 net_mean%=+1.184 net_median%=-0.269 win%=40.0 weeks=5 week_t=+0.874 term_x=1.0588
+ROW 2026H1 DROP(EW<=MA60) n=17 keep_rate%=- net_mean%=+1.576 net_median%=+0.382 win%=52.9 weeks=9 week_t=+0.646 term_x=1.2428
+ROW 2026H2 ALL(过滤前) n=53 keep_rate%=- net_mean%=-1.131 net_median%=-0.500 win%=45.3 weeks=20 week_t=-0.687 term_x=0.4773
+ROW 2026H2 KEEP(EW>MA60) n=13 keep_rate%=24.5 net_mean%=-2.628 net_median%=-3.500 win%=23.1 weeks=7 week_t=-1.786 term_x=0.6901
+ROW 2026H2 DROP(EW<=MA60) n=40 keep_rate%=- net_mean%=-0.644 net_median%=+0.261 win%=52.5 weeks=14 week_t=+0.091 term_x=0.6917
+STATE ALL n=110 keep=28 keep_rate%=25.5 ew_dist_median%=-4.15 ew_dist_min%=-14.67 ew_dist_max%=+6.10
+STATE PRE(<2025-07-01) n=33 keep=8 keep_rate%=24.2 ew_dist_median%=-2.19 ew_dist_min%=-9.64 ew_dist_max%=+6.10
+STATE POST(>=2025-07-01) n=77 keep=20 keep_rate%=26.0 ew_dist_median%=-5.81 ew_dist_min%=-14.67 ew_dist_max%=+5.60
+STATE 2024 n=16 keep=2 keep_rate%=12.5 ew_dist_median%=-2.76 ew_dist_min%=-9.64 ew_dist_max%=+2.78
+STATE 2025 n=19 keep=8 keep_rate%=42.1 ew_dist_median%=-0.79 ew_dist_min%=-6.99 ew_dist_max%=+6.10
+STATE 2026H1 n=22 keep=5 keep_rate%=22.7 ew_dist_median%=-3.92 ew_dist_min%=-9.54 ew_dist_max%=+5.60
+STATE 2026H2 n=53 keep=13 keep_rate%=24.5 ew_dist_median%=-6.98 ew_dist_min%=-14.67 ew_dist_max%=+3.81
+NOTE 事后启发(in-sample inspired): 过滤源于2026H2衰减观察, 本样本内表现不构成样本外证据; 即使好看也不报过线候选, 不跑五线/奇偶分半救活, 不换过滤重跑
+NOTE 波动分位过滤未测, 留待另行预注册; MA窗口未扫(只测预注册MA60)
+formal_pass=0
