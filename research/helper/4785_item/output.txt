@@ -1,0 +1,8 @@
+[synthetic] union_fragment=2026-12-11,2026-12-14,2026-12-15,2026-12-16 weekend_skipped=2026-12-12,2026-12-13 fragment_last=2026-12-16
+[frozen_4780] union_days=1505 pre_market->same_day post_market->next_union_day last_day_post->None_HOLD
+[case1_pre_market] disclose=2026-12-14 08:00 -> signal_date=2026-12-14 | pre-market on union trading day -> same day
+[case2_post_market] disclose=2026-12-14 18:00 -> signal_date=2026-12-15 | post-market on union trading day -> next union trading day
+[case3_weekend] disclose=2026-12-12 10:00 -> signal_date=2026-12-14 | non-trading-day (weekend) disclose -> next union trading day
+[case4_last_day_post_boundary] disclose=2026-12-16 18:00 -> signal_date=None | post-market on last union day (no next day) -> signal=None HOLD
+[unverified] ei_time source semantics, pre/post cutoff (assumed 09:30 open), intraday disclose handling not drilled
+[verdict] synthetic drill only, files_modified=0 returns_tested=0 formal_pass=0 trial=0
