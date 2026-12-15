@@ -1,0 +1,52 @@
+DATA rows=2316429 days=728 2023-12-12..2026-12-14 codes=3282 src=data-3y csv.gz
+CENTER 同4199/4194/4189 limit>=9.8% & t-1,t-2无涨停 & rp60<=0.5 & 非ST & C>=3 & gap[-4%,-3%] 买t+1开盘卖t+2收盘 cost=0.5% trial_count=1(只描述)
+PURE pure_gap=O[t+2]/C[t+1]-1 (毛段, 成本不分摊); WEEK 入场日ISO年-周分组, 周内等权平均m_i, k_i=周内笔数
+WEIGHT 逐笔等权T=sum(k_i*m_i)/N(周权重k_i/N) vs 周等权U=sum(m_i)/W(周权重1/W); 差D=T-U=Cov_pop(k,m)/kbar, kbar=N/W
+NOTE 涨停>=9.8%近似; prev_close/除权口径未核实(4184样本pc_mismatch=0); 竞价以开盘代理滑点未核实
+FUNNEL limit_first=31280 nonST_price3=29403 rp60_le_0.5=5603 gap_finite_cand=5595 band=110 trades=110
+RECON n_all=110 vs4189_n=110 diff=0 n_2026H2=53 vs4194_53 diff=0 h2_entry_range=2026-07-02..2026-12-09
+H2_ALL n=53 weeks=20 pure_trade_mean%=-1.520 week_mean%=-1.487 week_sd%=1.603 pure_week_t=-4.149 neg_weeks=16/20
+REF4199 2026H2 pure_mean%=-1.520 n=53 weeks=20 week_mean%=-1.487 week_sd%=1.603 pure_week_t=-4.149 neg_weeks=16/20
+DIFF trade_mean_T%=-1.5204 week_mean_U%=-1.4868 D=T-U_pp=-0.0336 D_rel_to_|U|%=-2.26 kbar=2.6500 k_min=1 k_max=8 k_median=2.0 k_sd_s=2.007 k_sd_pop=1.956
+IDENTITY Cov_pop(k,m)_pp=-0.0890 Cov_pop/kbar_pp=-0.0336 resid_pp=-2.17e-16 | Cov_s(ddof1)_pp=-0.0937 ((W-1)/W)*Cov_s/kbar_pp=-0.0336 resid2_pp=-2.11e-16
+CORR pearson_r(k,m)=-0.029 spearman_rho=-0.049 m_sd_s%=1.603 m_sd_pop%=1.562 check_r*sd_pop_k*sd_pop_m/kbar_pp=-0.0336
+ATTRIB sum_c_i_pp=-0.0336 (=D) sum_pos_c_pp=+0.3424 sum_neg_c_pp=-0.3759 n_pos_c=10 n_neg_c=10
+WEEK_TABLE week k m% trade_wt% week_wt% wt_ratio(k/kbar) per_trade_wt_weekeq% c_i_pp
+WK 2026W27 k=2 m%=+0.065 trade_wt%=3.77 week_wt%=5.00 ratio=0.755 per_trade_weekeq%=2.500 c_pp=-0.0190
+WK 2026W28 k=3 m%=-2.213 trade_wt%=5.66 week_wt%=5.00 ratio=1.132 per_trade_weekeq%=1.667 c_pp=-0.0048
+WK 2026W29 k=4 m%=-0.488 trade_wt%=7.55 week_wt%=5.00 ratio=1.509 per_trade_weekeq%=1.250 c_pp=+0.0254
+WK 2026W30 k=1 m%=-1.765 trade_wt%=1.89 week_wt%=5.00 ratio=0.377 per_trade_weekeq%=5.000 c_pp=+0.0087
+WK 2026W31 k=8 m%=-1.696 trade_wt%=15.09 week_wt%=5.00 ratio=3.019 per_trade_weekeq%=0.625 c_pp=-0.0211
+WK 2026W32 k=1 m%=-2.599 trade_wt%=1.89 week_wt%=5.00 ratio=0.377 per_trade_weekeq%=5.000 c_pp=+0.0346
+WK 2026W33 k=1 m%=-1.493 trade_wt%=1.89 week_wt%=5.00 ratio=0.377 per_trade_weekeq%=5.000 c_pp=+0.0002
+WK 2026W34 k=4 m%=-1.141 trade_wt%=7.55 week_wt%=5.00 ratio=1.509 per_trade_weekeq%=1.250 c_pp=+0.0088
+WK 2026W35 k=3 m%=-1.594 trade_wt%=5.66 week_wt%=5.00 ratio=1.132 per_trade_weekeq%=1.667 c_pp=-0.0007
+WK 2026W36 k=3 m%=+0.330 trade_wt%=5.66 week_wt%=5.00 ratio=1.132 per_trade_weekeq%=1.667 c_pp=+0.0120
+WK 2026W37 k=1 m%=-0.978 trade_wt%=1.89 week_wt%=5.00 ratio=0.377 per_trade_weekeq%=5.000 c_pp=-0.0158
+WK 2026W38 k=1 m%=+1.215 trade_wt%=1.89 week_wt%=5.00 ratio=0.377 per_trade_weekeq%=5.000 c_pp=-0.0841
+WK 2026W41 k=1 m%=-5.485 trade_wt%=1.89 week_wt%=5.00 ratio=0.377 per_trade_weekeq%=5.000 c_pp=+0.1245
+WK 2026W43 k=1 m%=+0.412 trade_wt%=1.89 week_wt%=5.00 ratio=0.377 per_trade_weekeq%=5.000 c_pp=-0.0591
+WK 2026W44 k=2 m%=-2.594 trade_wt%=3.77 week_wt%=5.00 ratio=0.755 per_trade_weekeq%=2.500 c_pp=+0.0136
+WK 2026W45 k=5 m%=-3.869 trade_wt%=9.43 week_wt%=5.00 ratio=1.887 per_trade_weekeq%=1.000 c_pp=-0.1056
+WK 2026W47 k=1 m%=-2.947 trade_wt%=1.89 week_wt%=5.00 ratio=0.377 per_trade_weekeq%=5.000 c_pp=+0.0455
+WK 2026W48 k=6 m%=-0.393 trade_wt%=11.32 week_wt%=5.00 ratio=2.264 per_trade_weekeq%=0.833 c_pp=+0.0691
+WK 2026W49 k=4 m%=-2.387 trade_wt%=7.55 week_wt%=5.00 ratio=1.509 per_trade_weekeq%=1.250 c_pp=-0.0229
+WK 2026W50 k=1 m%=-0.115 trade_wt%=1.89 week_wt%=5.00 ratio=0.377 per_trade_weekeq%=5.000 c_pp=-0.0427
+ATTRIB_SORTED_ASC 2026W45:k=5,m%=-3.869,c_pp=-0.1056 2026W38:k=1,m%=+1.215,c_pp=-0.0841 2026W43:k=1,m%=+0.412,c_pp=-0.0591 2026W50:k=1,m%=-0.115,c_pp=-0.0427 2026W49:k=4,m%=-2.387,c_pp=-0.0229 2026W31:k=8,m%=-1.696,c_pp=-0.0211 2026W27:k=2,m%=+0.065,c_pp=-0.0190 2026W37:k=1,m%=-0.978,c_pp=-0.0158 2026W28:k=3,m%=-2.213,c_pp=-0.0048 2026W35:k=3,m%=-1.594,c_pp=-0.0007 2026W33:k=1,m%=-1.493,c_pp=+0.0002 2026W30:k=1,m%=-1.765,c_pp=+0.0087 2026W34:k=4,m%=-1.141,c_pp=+0.0088 2026W36:k=3,m%=+0.330,c_pp=+0.0120 2026W44:k=2,m%=-2.594,c_pp=+0.0136 2026W29:k=4,m%=-0.488,c_pp=+0.0254 2026W32:k=1,m%=-2.599,c_pp=+0.0346 2026W47:k=1,m%=-2.947,c_pp=+0.0455 2026W48:k=6,m%=-0.393,c_pp=+0.0691 2026W41:k=1,m%=-5.485,c_pp=+0.1245
+ATTRIB_SORTED_DESC 2026W41:k=1,m%=-5.485,c_pp=+0.1245 2026W48:k=6,m%=-0.393,c_pp=+0.0691 2026W47:k=1,m%=-2.947,c_pp=+0.0455 2026W32:k=1,m%=-2.599,c_pp=+0.0346 2026W29:k=4,m%=-0.488,c_pp=+0.0254 2026W44:k=2,m%=-2.594,c_pp=+0.0136 2026W36:k=3,m%=+0.330,c_pp=+0.0120 2026W34:k=4,m%=-1.141,c_pp=+0.0088 2026W30:k=1,m%=-1.765,c_pp=+0.0087 2026W33:k=1,m%=-1.493,c_pp=+0.0002 2026W35:k=3,m%=-1.594,c_pp=-0.0007 2026W28:k=3,m%=-2.213,c_pp=-0.0048 2026W37:k=1,m%=-0.978,c_pp=-0.0158 2026W27:k=2,m%=+0.065,c_pp=-0.0190 2026W31:k=8,m%=-1.696,c_pp=-0.0211 2026W49:k=4,m%=-2.387,c_pp=-0.0229 2026W50:k=1,m%=-0.115,c_pp=-0.0427 2026W43:k=1,m%=+0.412,c_pp=-0.0591 2026W38:k=1,m%=+1.215,c_pp=-0.0841 2026W45:k=5,m%=-3.869,c_pp=-0.1056
+BY_K k weeks trades trade_wt_share% week_wt_share% weekeq_mean_m% tradeeq_mean_m% c_sum_pp
+KVAL k=1 weeks=9 trades=9 trade_wt%=16.98 week_wt%=45.00 weekeq_m%=-1.528 tradeeq_m%=-1.528 c_pp=+0.0117
+KVAL k=2 weeks=2 trades=4 trade_wt%=7.55 week_wt%=10.00 weekeq_m%=-1.265 tradeeq_m%=-1.265 c_pp=-0.0055
+KVAL k=3 weeks=3 trades=9 trade_wt%=16.98 week_wt%=15.00 weekeq_m%=-1.159 tradeeq_m%=-1.159 c_pp=+0.0065
+KVAL k=4 weeks=3 trades=12 trade_wt%=22.64 week_wt%=15.00 weekeq_m%=-1.339 tradeeq_m%=-1.339 c_pp=+0.0113
+KVAL k=5 weeks=1 trades=5 trade_wt%=9.43 week_wt%=5.00 weekeq_m%=-3.869 tradeeq_m%=-3.869 c_pp=-0.1056
+KVAL k=6 weeks=1 trades=6 trade_wt%=11.32 week_wt%=5.00 weekeq_m%=-0.393 tradeeq_m%=-0.393 c_pp=+0.0691
+KVAL k=8 weeks=1 trades=8 trade_wt%=15.09 week_wt%=5.00 weekeq_m%=-1.696 tradeeq_m%=-1.696 c_pp=-0.0211
+BUCKET k=1 weeks=9/20 trades=9/53 trade_wt%=16.98 week_wt%=45.00 weekeq_m%=-1.528 tradeeq_m%=-1.528 c_pp=+0.0117 neg_weeks=7/9
+BUCKET k=2-3 weeks=5/20 trades=13/53 trade_wt%=24.53 week_wt%=25.00 weekeq_m%=-1.201 tradeeq_m%=-1.191 c_pp=+0.0010 neg_weeks=3/5
+BUCKET k>=4 weeks=6/20 trades=31/53 trade_wt%=58.49 week_wt%=30.00 weekeq_m%=-1.662 tradeeq_m%=-1.656 c_pp=-0.0463 neg_weeks=6/6
+BIGK 2026W31:k=8,m%=-1.696,trade_wt%=15.09->week_wt%=5.00,c_pp=-0.0211 2026W48:k=6,m%=-0.393,trade_wt%=11.32->week_wt%=5.00,c_pp=+0.0691 2026W45:k=5,m%=-3.869,trade_wt%=9.43->week_wt%=5.00,c_pp=-0.1056 2026W34:k=4,m%=-1.141,trade_wt%=7.55->week_wt%=5.00,c_pp=+0.0088 2026W49:k=4,m%=-2.387,trade_wt%=7.55->week_wt%=5.00,c_pp=-0.0229 2026W29:k=4,m%=-0.488,trade_wt%=7.55->week_wt%=5.00,c_pp=+0.0254
+SINGLE k=1 weeks=9 trades=9 trade_wt%=16.98 week_wt%=45.00 weekeq_m%=-1.528 c_pp=+0.0117 m_range%=-5.485..+1.215
+PER_TRADE tradeeq_each%=1.887 weekeq_each_k1%=5.000(x2.65) weekeq_each_k8%=0.625(x0.331) weekeq_each_k6%=0.833(x0.442) weekeq_each_k5%=1.000(x0.530)
+NOTE 只描述: 未设门/未调参/未扫阈值/未跑五线与奇偶分半, 不报过线; 权重差为算术恒等式分解, 不识别机制、不对应已核实的资金占用
+formal_pass=0
