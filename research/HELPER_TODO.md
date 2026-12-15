@@ -4291,8 +4291,14 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 4169. W4 2026H2衰减归因：低开带内成交额/换手/板块构成对比2024-25，只描述不调参。交付 research/helper/4169_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 11:38 W4衰减伴随供给暴增候选/日4.71→20.80、信号股变大变钝、塌陷集中隔夜段，只描述，formal_pass=0（4169_topic）。
 4170. DAILY_2026-12-15汇总更新：4161-4169打勾/过线候选状态/当日第一优先。交付 research/helper/4170_topic/（report.md、run.py、output.txt）。 ✅ 2026-12-15 11:38 DAILY汇总4166-4169全formal_pass=0无新过线正式主线0纸面0/30，第一优先isST PIT增量重建，formal_pass=0（4170_topic）。
 
-4171. isST PIT增量重建小闭环落地：巨潮orgId映射获取+12-09至12-15风险警示公告扫描，12-08基线140只增量判定（限速、403/429停），只落候选变更表不启用信号。交付 research/helper/4171_topic/（report.md固定表头＋run.py＋output.txt）。
-4172. 62纸面信号复核（续）：按4141台账口径复核信号门（isST/爆发日/候选数）fail-closed记账不下单。交付 research/helper/4172_topic/（report.md固定表头＋run.py＋output.txt）。
-4173. premLT20台账12-16首日入账准备：回购公告扫描入口与漏斗对账干跑（无新样本标0行不造数）。交付 research/helper/4173_topic/（report.md固定表头＋run.py＋output.txt）。
-4174. W4供给暴增与收益关系描述：候选/日分档下中心格净均值（只描述不设门不调参）。交付 research/helper/4174_topic/（report.md固定表头＋run.py＋output.txt）。
-4175. DAILY_2026-12-15汇总更新：4171-4174打勾/过线候选状态/当日第一优先。交付 research/helper/4175_topic/（report.md、run.py、output.txt）。
+4171. isST PIT增量重建小闭环落地：巨潮orgId映射获取+12-09至12-15风险警示公告扫描，12-08基线140只增量判定（限速、403/429停），只落候选变更表不启用信号。交付 research/helper/4171_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 11:45 巨潮orgId映射6273条覆盖基线ST140/140，12-09~15风险警示公告去重5条主板候选变更1条（002305撤销退市风险警示续其他风险警示isST保持1），候选ST集合仍140只但603778差异未核实fail-closed不启用，formal_pass=0（4171_topic）。
+4172. 62纸面信号复核（续）：按4141台账口径复核信号门（isST/爆发日/候选数）fail-closed记账不下单。交付 research/helper/4172_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 11:45 62三门复核正式候选0 NO_GO fail-closed（isST 12-09后4日全缺、影子3只未核实、爆发门余量17），纸面扣0.5%收益0净值1.0 0/30不下单，formal_pass=0（4172_topic）。
+4173. premLT20台账12-16首日入账准备：回购公告扫描入口与漏斗对账干跑（无新样本标0行不造数）。交付 research/helper/4173_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 11:45 premLT20扫描漏斗干跑通过（合成6行→premLT20=1，38字段对齐4168），真实台账0行待12-16首日入账不造数，formal_pass=0（4173_topic）。
+4174. W4供给暴增与收益关系描述：候选/日分档下中心格净均值（只描述不设门不调参）。交付 research/helper/4174_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 11:45 W4供给整数档净均值非单调（20+档-0.662%/n=41、15-19档+2.354%/n=10，各档周t绝对值≤0.621档与时段混杂），只描述不设门，formal_pass=0（4174_topic）。
+4175. DAILY_2026-12-15汇总更新：4171-4174打勾/过线候选状态/当日第一优先。交付 research/helper/4175_topic/（report.md、run.py、output.txt）。 ✅ 2026-12-15 11:45 DAILY汇总今日打勾385（快照时4171-4174进行中，本行打勾时已全完成）、无新过线正式主线0、62/548纸面0/30，第一优先isST PIT增量重建，formal_pass=0（4175_topic）。
+
+4176. isST候选变更生效日核实：读4171候选表公告PDF定002305/600735生效日，追603778/002717名称快照差异来源（限速、403/429停），不回填面板不启用信号。交付 research/helper/4176_topic/（report.md固定表头＋run.py＋output.txt）。
+4177. 62影子候选3只身份与门余量描述：影子口径构成、与正式门差哪道，只描述不启用不下单。交付 research/helper/4177_topic/（report.md固定表头＋run.py＋output.txt）。
+4178. premLT20扫描入口真实历史样本漏斗实跑：用已有回购公告数据跑4173入口对账各阶段计数，不改规格。交付 research/helper/4178_topic/（report.md固定表头＋run.py＋output.txt）。
+4179. W4中心格收益段分解：隔夜段与日内段按2024/2025/2026H1/2026H2描述（扣0.5%、周t），只描述不调参。交付 research/helper/4179_topic/（report.md固定表头＋run.py＋output.txt）。
+4180. DAILY_2026-12-15汇总更新：4176-4179打勾/过线候选状态/当日第一优先。交付 research/helper/4180_topic/（report.md、run.py、output.txt）。
