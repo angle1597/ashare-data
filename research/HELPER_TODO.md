@@ -4202,11 +4202,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 4089. 62纸面盘中信号复核：按4082口径复核信号门（isST/爆发日/候选数）fail-closed记账不下单。交付 research/helper/4089_62纸面盘中复核/（report.md固定表头＋run.py＋output.txt，可复跑命令）。 ✅ 2026-12-15 09:14 正式信号0 NO_GO fail-closed、影子候选3只未核实纸面0/30，formal_pass=0（4089_62纸面盘中复核）。
 4090. DAILY_2026-12-15汇总更新：4086-4089打勾/过线候选状态/当日第一优先。交付 research/helper/4090_topic/（report.md、run.py、output.txt）。 ✅ 2026-12-15 09:14 DAILY四十八更今日打勾305、过线候选1（3071带保留）正式主线0纸面0/30，formal_pass=0（4090_topic）。
 
-4091. 回购公告后20/60日超额收益分格（四格合并表，扣0.5%，两段、对照组、按周t值）。交付 research/helper/4091_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
-4092. 回购金额占市值分档×后续收益单调性检验。交付 research/helper/4092_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
-4093. 回购进度公告（实施/完成）与首次公告的收益差对照。交付 research/helper/4093_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
-4094. 62冷门池候选数逐日时序与门状态漂移记录（12-14起）。交付 research/helper/4094_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
-4095. 62规则剔涨停封死票后的可成交率统计（开盘一字占比）。交付 research/helper/4095_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
+4091. 回购公告后20/60日超额收益分格（四格合并表，扣0.5%，两段、对照组、按周t值）。交付 research/helper/4091_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。 ✅ 2026-12-15 09:27 H20超额+0.0078周t=0.4092/H60+0.0069周t=0.6021中位皆负靠右尾、2021-23为负，formal_pass=0（4091_topic）。
+4092. 回购金额占市值分档×后续收益单调性检验。交付 research/helper/4092_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。 ✅ 2026-12-15 09:27 无市值字段用成交额代理未核实，三分位持20净均值0.0418/0.0360/0.0368不单调Spearman=0.0423，formal_pass=0（4092_topic）。
+4093. 回购进度公告（实施/完成）与首次公告的收益差对照。交付 research/helper/4093_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。 ✅ 2026-12-15 09:27 进度/完成10日超额-0.0101低于首次+0.0015、周差t=1.1336不显著且B组捕获不全，formal_pass=0（4093_topic）。
+4094. 62冷门池候选数逐日时序与门状态漂移记录（12-14起）。交付 research/helper/4094_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。 ✅ 2026-12-15 09:27 12-14 elig=2836影子候选3只未核实爆发门未触发、isST缺失fail-closed正式信号0纸面0/30，formal_pass=0（4094_topic）。
+4095. 62规则剔涨停封死票后的可成交率统计（开盘一字占比）。交付 research/helper/4095_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。 ✅ 2026-12-15 09:27 候选8425开盘一字0.17%收盘封2.22%剔封可成交率97.78%、封死票不虚增终值，formal_pass=0（4095_topic）。
 4096. isST快照三次差异台账：摘帽/戴帽事件对62候选影响。交付 research/helper/4096_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
 4097. W4开盘带格邻域稳健性：[0.95,0.98]网格×rp60阈值，扣0.5%。交付 research/helper/4097_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
 4098. W4滑点敏感：0.25/0.5/1%三档＋竞价价偏移0.3%。交付 research/helper/4098_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
