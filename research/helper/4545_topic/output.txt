@@ -1,0 +1,161 @@
+DATA panel T=1500 N=3446 2020-09-28..2026-12-08 trials_new=0 capacity_audit_only
+AMT_UNIT n=4723006 amt_over_closeV p5=98.46 p25=99.58 med=100.12 p75=100.86 p95=143.09 => amt=yuan, V=lots(100sh); amt_med_yuan=9.149e+07
+WINDOW 2021-01-04..2026-11-30 days=1431 seg_split=2023-12-29 universe=mainboard PIT_isST incl_delisted_in_panel
+FUNNEL panel_stocks=3446 mainboard=3446 window_days=1431 cand_pre_burst_stockdays=8423 burst_days_skipped=42 CAND62 total=6258 cand_days=1182
+COST62 cost=0.0025 term=3.5975 p10=2.8639 p90=5.0041 dd_med=-0.2471 seg1=1.7476 seg2=2.0519 week_t=2.327 excess_t_vs_bench=2.263 legs_med=911 bench_term=1.2898 bench_week_t=0.543
+COST62 cost=0.0050 term=2.7307 p10=2.1614 p90=3.7849 dd_med=-0.2797 seg1=1.5217 seg2=1.7811 week_t=1.819 excess_t_vs_bench=1.713 legs_med=911 bench_term=1.2434 bench_week_t=0.469
+COST62 cost=0.0100 term=1.5725 p10=1.2294 p90=2.1569 dd_med=-0.3617 seg1=1.1533 seg2=1.3421 week_t=0.818 excess_t_vs_bench=0.641 legs_med=911 bench_term=1.1554 bench_week_t=0.322
+REPLICA_OK 4539/4504 cost05 term=2.7307 cand=6258 cand_days=1182
+LEGS pooled30=27432 per_seed=914.4 open_at_end=90
+CAP FULL legs_pooled=27432 legs_per_seed=914.4 w_entry_med=0.1158 w_p10=0.0618 w_p90=0.1958 amt_missing_entry=0
+CAP FULL entry_amt n=27432 min=327.82 p5=1131.01 p10=1384.32 p25=2020.68 med=3323.46 p75=5501.38 p90=9526.46 mean=4912.99 unit=wan_yuan
+CAP FULL signal_amt_tminus1 n=27432 min=367.61 p5=1131.80 p10=1426.34 p25=2137.94 med=3358.27 p75=5648.84 p90=9882.75 mean=4836.07 unit=wan_yuan
+CAP FULL amt20_signal n=27432 min=260.79 p5=1202.50 p10=1482.21 p25=2095.02 med=2990.07 p75=4466.78 p90=6083.48 mean=3408.78 unit=wan_yuan
+CAP FULL exit_amt_closed_only n=27342 min=436.19 p5=1071.36 p10=1395.91 p25=2102.96 med=3559.34 p75=6497.70 p90=12142.63 mean=6029.65 unit=wan_yuan
+CAP FULL single_stock_cap_p5pct_entry n=27432 min=16.39 p5=56.55 p10=69.22 p25=101.03 med=166.17 p75=275.07 p90=476.32 mean=245.65 unit=wan_yuan
+CAP FULL implied_NAV_cap_p5pct_entry_div_w n=27432 min=94.61 p5=396.93 p10=509.89 p25=823.70 med=1423.50 p75=2773.37 p90=5320.06 mean=2480.01 unit=wan_yuan
+CAP FULL implied_NAV_cap_p5pct_exit_div_w_approx n=27342 min=99.49 p5=390.53 p10=510.72 p25=838.52 med=1546.07 p75=3286.12 p90=6704.35 mean=3059.82 unit=wan_yuan
+CAP FULL single_stock_cap_p10pct_entry n=27432 min=32.78 p5=113.10 p10=138.43 p25=202.07 med=332.35 p75=550.14 p90=952.65 mean=491.30 unit=wan_yuan
+CAP FULL implied_NAV_cap_p10pct_entry_div_w n=27432 min=189.23 p5=793.87 p10=1019.78 p25=1647.40 med=2846.99 p75=5546.75 p90=10640.12 mean=4960.02 unit=wan_yuan
+CAP FULL implied_NAV_cap_p10pct_exit_div_w_approx n=27342 min=198.98 p5=781.06 p10=1021.45 p25=1677.05 med=3092.14 p75=6572.24 p90=13408.70 mean=6119.64 unit=wan_yuan
+CAP FULL NAV=10wan slot_med_wan=1.16 participation_med=0.035pct p75=0.061pct p90=0.098pct frac_gt5pct=0.0000 frac_gt10pct=0.0000
+CAP FULL NAV=100wan slot_med_wan=11.58 participation_med=0.351pct p75=0.607pct p90=0.981pct frac_gt5pct=0.0000 frac_gt10pct=0.0000
+CAP FULL NAV=1000wan slot_med_wan=115.76 participation_med=3.512pct p75=6.070pct p90=9.806pct frac_gt5pct=0.3403 frac_gt10pct=0.0944
+CAP FULL NAV=5000wan slot_med_wan=578.78 participation_med=17.562pct p75=30.351pct p90=49.030pct frac_gt5pct=0.8886 frac_gt10pct=0.7176
+CAP FULL NAV=10000wan slot_med_wan=1157.57 participation_med=35.125pct p75=60.702pct p90=98.060pct frac_gt5pct=0.9703 frac_gt10pct=0.8886
+CAP SEG1_2021_23 legs_pooled=13626 legs_per_seed=454.2 w_entry_med=0.1196 w_p10=0.0744 w_p90=0.1824 amt_missing_entry=0
+CAP SEG1_2021_23 entry_amt n=13626 min=327.82 p5=1009.98 p10=1186.44 p25=1670.59 med=2425.45 p75=3826.53 p90=6567.99 mean=3580.17 unit=wan_yuan
+CAP SEG1_2021_23 signal_amt_tminus1 n=13626 min=367.61 p5=1012.36 p10=1284.12 p25=1710.28 med=2479.54 p75=3820.22 p90=6611.15 mean=3436.26 unit=wan_yuan
+CAP SEG1_2021_23 amt20_signal n=13626 min=260.79 p5=985.03 p10=1253.85 p25=1704.04 med=2308.33 p75=2863.03 p90=3330.85 mean=2300.20 unit=wan_yuan
+CAP SEG1_2021_23 exit_amt_closed_only n=13626 min=436.19 p5=981.12 p10=1151.09 p25=1714.73 med=2592.29 p75=4436.87 p90=9989.66 mean=4682.00 unit=wan_yuan
+CAP SEG1_2021_23 single_stock_cap_p5pct_entry n=13626 min=16.39 p5=50.50 p10=59.32 p25=83.53 med=121.27 p75=191.33 p90=328.40 mean=179.01 unit=wan_yuan
+CAP SEG1_2021_23 implied_NAV_cap_p5pct_entry_div_w n=13626 min=122.68 p5=346.14 p10=438.72 p25=661.28 med=1017.02 p75=1746.08 p90=3211.82 mean=1602.69 unit=wan_yuan
+CAP SEG1_2021_23 implied_NAV_cap_p5pct_exit_div_w_approx n=13626 min=120.31 p5=338.18 p10=434.30 p25=664.63 med=1105.13 p75=2117.30 p90=4438.09 mean=2123.76 unit=wan_yuan
+CAP SEG1_2021_23 single_stock_cap_p10pct_entry n=13626 min=32.78 p5=101.00 p10=118.64 p25=167.06 med=242.55 p75=382.65 p90=656.80 mean=358.02 unit=wan_yuan
+CAP SEG1_2021_23 implied_NAV_cap_p10pct_entry_div_w n=13626 min=245.35 p5=692.29 p10=877.44 p25=1322.56 med=2034.05 p75=3492.15 p90=6423.64 mean=3205.38 unit=wan_yuan
+CAP SEG1_2021_23 implied_NAV_cap_p10pct_exit_div_w_approx n=13626 min=240.62 p5=676.36 p10=868.61 p25=1329.27 med=2210.26 p75=4234.60 p90=8876.18 mean=4247.52 unit=wan_yuan
+CAP SEG1_2021_23 NAV=10wan slot_med_wan=1.20 participation_med=0.049pct p75=0.076pct p90=0.114pct frac_gt5pct=0.0000 frac_gt10pct=0.0000
+CAP SEG1_2021_23 NAV=100wan slot_med_wan=11.96 participation_med=0.492pct p75=0.756pct p90=1.140pct frac_gt5pct=0.0000 frac_gt10pct=0.0000
+CAP SEG1_2021_23 NAV=1000wan slot_med_wan=119.58 participation_med=4.916pct p75=7.561pct p90=11.397pct frac_gt5pct=0.4877 frac_gt10pct=0.1419
+CAP SEG1_2021_23 NAV=5000wan slot_med_wan=597.88 participation_med=24.582pct p75=37.806pct p90=56.984pct frac_gt5pct=0.9552 frac_gt10pct=0.8556
+CAP SEG1_2021_23 NAV=10000wan slot_med_wan=1195.75 participation_med=49.163pct p75=75.611pct p90=113.968pct frac_gt5pct=0.9907 frac_gt10pct=0.9552
+CAP SEG2_2024_26 legs_pooled=13806 legs_per_seed=460.2 w_entry_med=0.1093 w_p10=0.0535 w_p90=0.2096 amt_missing_entry=0
+CAP SEG2_2024_26 entry_amt n=13806 min=474.59 p5=1481.79 p10=1929.37 p25=2964.33 med=4514.21 p75=6975.76 p90=11520.73 mean=6228.43 unit=wan_yuan
+CAP SEG2_2024_26 signal_amt_tminus1 n=13806 min=425.54 p5=1368.50 p10=1989.83 p25=3044.19 med=4479.09 p75=7448.00 p90=11690.47 mean=6217.63 unit=wan_yuan
+CAP SEG2_2024_26 amt20_signal n=13806 min=535.49 p5=1608.66 p10=2024.12 p25=3271.02 med=4460.47 p75=5716.04 p90=6888.91 mean=4502.92 unit=wan_yuan
+CAP SEG2_2024_26 exit_amt_closed_only n=13716 min=469.52 p5=1408.62 p10=1933.07 p25=3014.49 med=4613.83 p75=8059.68 p90=14313.31 mean=7368.46 unit=wan_yuan
+CAP SEG2_2024_26 single_stock_cap_p5pct_entry n=13806 min=23.73 p5=74.09 p10=96.47 p25=148.22 med=225.71 p75=348.79 p90=576.04 mean=311.42 unit=wan_yuan
+CAP SEG2_2024_26 implied_NAV_cap_p5pct_entry_div_w n=13806 min=94.61 p5=511.10 p10=697.02 p25=1169.90 med=2078.76 p75=3907.52 p90=7053.72 mean=3345.89 unit=wan_yuan
+CAP SEG2_2024_26 implied_NAV_cap_p5pct_exit_div_w_approx n=13716 min=99.49 p5=506.87 p10=685.34 p25=1170.60 med=2226.48 p75=4442.31 p90=8141.92 mean=3989.73 unit=wan_yuan
+CAP SEG2_2024_26 single_stock_cap_p10pct_entry n=13806 min=47.46 p5=148.18 p10=192.94 p25=296.43 med=451.42 p75=697.58 p90=1152.07 mean=622.84 unit=wan_yuan
+CAP SEG2_2024_26 implied_NAV_cap_p10pct_entry_div_w n=13806 min=189.23 p5=1022.21 p10=1394.05 p25=2339.80 med=4157.52 p75=7815.03 p90=14107.44 mean=6691.78 unit=wan_yuan
+CAP SEG2_2024_26 implied_NAV_cap_p10pct_exit_div_w_approx n=13716 min=198.98 p5=1013.75 p10=1370.68 p25=2341.19 med=4452.97 p75=8884.62 p90=16283.85 mean=7979.47 unit=wan_yuan
+CAP SEG2_2024_26 NAV=10wan slot_med_wan=1.09 participation_med=0.024pct p75=0.043pct p90=0.072pct frac_gt5pct=0.0000 frac_gt10pct=0.0000
+CAP SEG2_2024_26 NAV=100wan slot_med_wan=10.93 participation_med=0.241pct p75=0.427pct p90=0.717pct frac_gt5pct=0.0001 frac_gt10pct=0.0000
+CAP SEG2_2024_26 NAV=1000wan slot_med_wan=109.32 participation_med=2.405pct p75=4.274pct p90=7.173pct frac_gt5pct=0.1949 frac_gt10pct=0.0474
+CAP SEG2_2024_26 NAV=5000wan slot_med_wan=546.58 participation_med=12.026pct p75=21.369pct p90=35.867pct frac_gt5pct=0.8229 frac_gt10pct=0.5813
+CAP SEG2_2024_26 NAV=10000wan slot_med_wan=1093.16 participation_med=24.053pct p75=42.739pct p90=71.733pct frac_gt5pct=0.9502 frac_gt10pct=0.8229
+CAP Y2021 legs_pooled=3780 legs_per_seed=126.0 w_entry_med=0.1230 w_p10=0.0951 w_p90=0.1655 amt_missing_entry=0
+CAP Y2021 entry_amt n=3780 min=327.82 p5=815.93 p10=983.81 p25=1480.89 med=1973.67 p75=3187.92 p90=4747.99 mean=2956.30 unit=wan_yuan
+CAP Y2021 signal_amt_tminus1 n=3780 min=367.61 p5=805.36 p10=1040.15 p25=1506.50 med=2269.65 p75=3358.05 p90=5863.24 mean=3044.72 unit=wan_yuan
+CAP Y2021 amt20_signal n=3780 min=260.79 p5=741.15 p10=940.30 p25=1287.90 med=1730.37 p75=2262.69 p90=2699.00 mean=1790.12 unit=wan_yuan
+CAP Y2021 exit_amt_closed_only n=3780 min=436.19 p5=811.43 p10=996.72 p25=1467.29 med=2265.45 p75=4315.65 p90=9990.69 mean=4725.91 unit=wan_yuan
+CAP Y2021 single_stock_cap_p5pct_entry n=3780 min=16.39 p5=40.80 p10=49.19 p25=74.04 med=98.68 p75=159.40 p90=237.40 mean=147.82 unit=wan_yuan
+CAP Y2021 implied_NAV_cap_p5pct_entry_div_w n=3780 min=132.12 p5=286.05 p10=383.70 p25=553.21 med=869.32 p75=1241.07 p90=2092.63 mean=1184.13 unit=wan_yuan
+CAP Y2021 implied_NAV_cap_p5pct_exit_div_w_approx n=3780 min=140.41 p5=296.44 p10=364.32 p25=545.81 med=968.89 p75=1815.04 p90=4202.72 mean=1952.60 unit=wan_yuan
+CAP Y2021 single_stock_cap_p10pct_entry n=3780 min=32.78 p5=81.59 p10=98.38 p25=148.09 med=197.37 p75=318.79 p90=474.80 mean=295.63 unit=wan_yuan
+CAP Y2021 implied_NAV_cap_p10pct_entry_div_w n=3780 min=264.24 p5=572.10 p10=767.41 p25=1106.42 med=1738.63 p75=2482.15 p90=4185.26 mean=2368.27 unit=wan_yuan
+CAP Y2021 implied_NAV_cap_p10pct_exit_div_w_approx n=3780 min=280.83 p5=592.87 p10=728.64 p25=1091.63 med=1937.78 p75=3630.07 p90=8405.44 mean=3905.20 unit=wan_yuan
+CAP Y2021 NAV=10wan slot_med_wan=1.23 participation_med=0.058pct p75=0.090pct p90=0.130pct frac_gt5pct=0.0000 frac_gt10pct=0.0000
+CAP Y2021 NAV=100wan slot_med_wan=12.30 participation_med=0.575pct p75=0.904pct p90=1.303pct frac_gt5pct=0.0000 frac_gt10pct=0.0000
+CAP Y2021 NAV=1000wan slot_med_wan=122.96 participation_med=5.752pct p75=9.038pct p90=13.031pct frac_gt5pct=0.6315 frac_gt10pct=0.1955
+CAP Y2021 NAV=5000wan slot_med_wan=614.78 participation_med=28.758pct p75=45.191pct p90=65.155pct frac_gt5pct=0.9778 frac_gt10pct=0.9238
+CAP Y2021 NAV=10000wan slot_med_wan=1229.56 participation_med=57.516pct p75=90.381pct p90=130.309pct frac_gt5pct=1.0000 frac_gt10pct=0.9778
+CAP Y2022 legs_pooled=5047 legs_per_seed=168.2 w_entry_med=0.1197 w_p10=0.0726 w_p90=0.1873 amt_missing_entry=0
+CAP Y2022 entry_amt n=5047 min=589.92 p5=1049.20 p10=1259.55 p25=1833.25 med=2745.18 p75=4517.16 p90=8624.94 mean=4279.42 unit=wan_yuan
+CAP Y2022 signal_amt_tminus1 n=5047 min=544.20 p5=1232.21 p10=1423.79 p25=1892.81 med=2739.71 p75=4363.85 p90=7023.62 mean=3865.13 unit=wan_yuan
+CAP Y2022 amt20_signal n=5047 min=579.84 p5=1245.98 p10=1448.01 p25=1975.77 med=2631.63 p75=3184.96 p90=3606.06 mean=2568.30 unit=wan_yuan
+CAP Y2022 exit_amt_closed_only n=5047 min=612.40 p5=989.35 p10=1223.60 p25=1716.51 med=2731.44 p75=4747.29 p90=11434.10 mean=4896.38 unit=wan_yuan
+CAP Y2022 single_stock_cap_p5pct_entry n=5047 min=29.50 p5=52.46 p10=62.98 p25=91.66 med=137.26 p75=225.86 p90=431.25 mean=213.97 unit=wan_yuan
+CAP Y2022 implied_NAV_cap_p5pct_entry_div_w n=5047 min=122.68 p5=359.87 p10=443.41 p25=722.55 med=1216.12 p75=2149.05 p90=3986.10 mean=1949.77 unit=wan_yuan
+CAP Y2022 implied_NAV_cap_p5pct_exit_div_w_approx n=5047 min=120.31 p5=355.52 p10=445.19 p25=698.39 med=1156.08 p75=2391.98 p90=5050.28 mean=2205.56 unit=wan_yuan
+CAP Y2022 single_stock_cap_p10pct_entry n=5047 min=58.99 p5=104.92 p10=125.96 p25=183.33 med=274.52 p75=451.72 p90=862.49 mean=427.94 unit=wan_yuan
+CAP Y2022 implied_NAV_cap_p10pct_entry_div_w n=5047 min=245.35 p5=719.74 p10=886.81 p25=1445.09 med=2432.23 p75=4298.10 p90=7972.20 mean=3899.54 unit=wan_yuan
+CAP Y2022 implied_NAV_cap_p10pct_exit_div_w_approx n=5047 min=240.62 p5=711.04 p10=890.37 p25=1396.79 med=2312.17 p75=4783.95 p90=10100.57 mean=4411.13 unit=wan_yuan
+CAP Y2022 NAV=10wan slot_med_wan=1.20 participation_med=0.041pct p75=0.069pct p90=0.113pct frac_gt5pct=0.0000 frac_gt10pct=0.0000
+CAP Y2022 NAV=100wan slot_med_wan=11.97 participation_med=0.411pct p75=0.692pct p90=1.128pct frac_gt5pct=0.0000 frac_gt10pct=0.0000
+CAP Y2022 NAV=1000wan slot_med_wan=119.71 participation_med=4.111pct p75=6.920pct p90=11.276pct frac_gt5pct=0.3973 frac_gt10pct=0.1300
+CAP Y2022 NAV=5000wan slot_med_wan=598.56 participation_med=20.557pct p75=34.600pct p90=56.382pct frac_gt5pct=0.9303 frac_gt10pct=0.7961
+CAP Y2022 NAV=10000wan slot_med_wan=1197.12 participation_med=41.114pct p75=69.200pct p90=112.764pct frac_gt5pct=0.9822 frac_gt10pct=0.9303
+CAP Y2023 legs_pooled=4799 legs_per_seed=160.0 w_entry_med=0.1126 w_p10=0.0668 w_p90=0.2071 amt_missing_entry=0
+CAP Y2023 entry_amt n=4799 min=768.87 p5=1069.16 p10=1309.47 p25=1724.40 med=2408.20 p75=3746.34 p90=5722.38 mean=3336.17 unit=wan_yuan
+CAP Y2023 signal_amt_tminus1 n=4799 min=658.74 p5=1129.20 p10=1300.98 p25=1705.23 med=2380.40 p75=3814.45 p90=5849.87 mean=3293.62 unit=wan_yuan
+CAP Y2023 amt20_signal n=4799 min=623.07 p5=1297.39 p10=1631.72 p25=2003.78 med=2424.84 p75=2851.93 p90=3264.59 mean=2420.00 unit=wan_yuan
+CAP Y2023 exit_amt_closed_only n=4799 min=634.70 p5=1114.49 p10=1376.73 p25=1900.93 med=2673.25 p75=4277.45 p90=8595.34 mean=4421.96 unit=wan_yuan
+CAP Y2023 single_stock_cap_p5pct_entry n=4799 min=38.44 p5=53.46 p10=65.47 p25=86.22 med=120.41 p75=187.32 p90=286.12 mean=166.81 unit=wan_yuan
+CAP Y2023 implied_NAV_cap_p5pct_entry_div_w n=4799 min=137.17 p5=390.54 p10=478.89 p25=694.91 med=1048.24 p75=1737.98 p90=3047.98 mean=1567.36 unit=wan_yuan
+CAP Y2023 implied_NAV_cap_p5pct_exit_div_w_approx n=4799 min=142.82 p5=383.64 p10=480.84 p25=726.51 med=1200.30 p75=2123.44 p90=4078.67 mean=2172.55 unit=wan_yuan
+CAP Y2023 single_stock_cap_p10pct_entry n=4799 min=76.89 p5=106.92 p10=130.95 p25=172.44 med=240.82 p75=374.63 p90=572.24 mean=333.62 unit=wan_yuan
+CAP Y2023 implied_NAV_cap_p10pct_entry_div_w n=4799 min=274.34 p5=781.07 p10=957.78 p25=1389.81 med=2096.49 p75=3475.96 p90=6095.96 mean=3134.72 unit=wan_yuan
+CAP Y2023 implied_NAV_cap_p10pct_exit_div_w_approx n=4799 min=285.64 p5=767.27 p10=961.68 p25=1453.02 med=2400.61 p75=4246.88 p90=8157.35 mean=4345.11 unit=wan_yuan
+CAP Y2023 NAV=10wan slot_med_wan=1.13 participation_med=0.048pct p75=0.072pct p90=0.104pct frac_gt5pct=0.0000 frac_gt10pct=0.0000
+CAP Y2023 NAV=100wan slot_med_wan=11.26 participation_med=0.477pct p75=0.720pct p90=1.044pct frac_gt5pct=0.0000 frac_gt10pct=0.0000
+CAP Y2023 NAV=1000wan slot_med_wan=112.58 participation_med=4.770pct p75=7.195pct p90=10.441pct frac_gt5pct=0.4695 frac_gt10pct=0.1123
+CAP Y2023 NAV=5000wan slot_med_wan=562.91 participation_med=23.849pct p75=35.976pct p90=52.204pct frac_gt5pct=0.9635 frac_gt10pct=0.8646
+CAP Y2023 NAV=10000wan slot_med_wan=1125.81 participation_med=47.699pct p75=71.952pct p90=104.409pct frac_gt5pct=0.9923 frac_gt10pct=0.9635
+CAP Y2024 legs_pooled=4380 legs_per_seed=146.0 w_entry_med=0.1163 w_p10=0.0676 w_p90=0.1916 amt_missing_entry=0
+CAP Y2024 entry_amt n=4380 min=474.59 p5=1018.37 p10=1248.43 p25=1913.37 med=3081.51 p75=6060.01 p90=10584.44 mean=5348.98 unit=wan_yuan
+CAP Y2024 signal_amt_tminus1 n=4380 min=425.54 p5=901.73 p10=1110.61 p25=1812.29 med=3262.52 p75=6076.45 p90=12483.11 mean=5072.55 unit=wan_yuan
+CAP Y2024 amt20_signal n=4380 min=535.49 p5=1141.77 p10=1404.74 p25=1860.81 med=2841.77 p75=3972.33 p90=6022.66 mean=3198.97 unit=wan_yuan
+CAP Y2024 exit_amt_closed_only n=4380 min=469.52 p5=972.23 p10=1199.53 p25=1861.24 med=3180.74 p75=6554.24 p90=11871.92 mean=5384.49 unit=wan_yuan
+CAP Y2024 single_stock_cap_p5pct_entry n=4380 min=23.73 p5=50.92 p10=62.42 p25=95.67 med=154.08 p75=303.00 p90=529.22 mean=267.45 unit=wan_yuan
+CAP Y2024 implied_NAV_cap_p5pct_entry_div_w n=4380 min=94.61 p5=361.18 p10=466.46 p25=763.20 med=1361.51 p75=2669.91 p90=5702.47 mean=2552.42 unit=wan_yuan
+CAP Y2024 implied_NAV_cap_p5pct_exit_div_w_approx n=4380 min=99.49 p5=363.11 p10=466.29 p25=762.42 med=1381.46 p75=2942.62 p90=6402.35 mean=2557.51 unit=wan_yuan
+CAP Y2024 single_stock_cap_p10pct_entry n=4380 min=47.46 p5=101.84 p10=124.84 p25=191.34 med=308.15 p75=606.00 p90=1058.44 mean=534.90 unit=wan_yuan
+CAP Y2024 implied_NAV_cap_p10pct_entry_div_w n=4380 min=189.23 p5=722.37 p10=932.92 p25=1526.41 med=2723.03 p75=5339.82 p90=11404.93 mean=5104.84 unit=wan_yuan
+CAP Y2024 implied_NAV_cap_p10pct_exit_div_w_approx n=4380 min=198.98 p5=726.23 p10=932.58 p25=1524.83 med=2762.92 p75=5885.23 p90=12804.69 mean=5115.01 unit=wan_yuan
+CAP Y2024 NAV=10wan slot_med_wan=1.16 participation_med=0.037pct p75=0.066pct p90=0.107pct frac_gt5pct=0.0000 frac_gt10pct=0.0000
+CAP Y2024 NAV=100wan slot_med_wan=11.63 participation_med=0.367pct p75=0.655pct p90=1.072pct frac_gt5pct=0.0002 frac_gt10pct=0.0000
+CAP Y2024 NAV=1000wan slot_med_wan=116.26 participation_med=3.672pct p75=6.551pct p90=10.719pct frac_gt5pct=0.3564 frac_gt10pct=0.1174
+CAP Y2024 NAV=5000wan slot_med_wan=581.32 participation_med=18.362pct p75=32.757pct p90=53.595pct frac_gt5pct=0.8804 frac_gt10pct=0.7311
+CAP Y2024 NAV=10000wan slot_med_wan=1162.65 participation_med=36.724pct p75=65.513pct p90=107.190pct frac_gt5pct=0.9626 frac_gt10pct=0.8804
+CAP Y2025 legs_pooled=5503 legs_per_seed=183.4 w_entry_med=0.1038 w_p10=0.0529 w_p90=0.2225 amt_missing_entry=0
+CAP Y2025 entry_amt n=5503 min=1336.53 p5=2486.43 p10=2824.98 p25=3720.79 med=5165.39 p75=7838.68 p90=13758.58 mean=7190.94 unit=wan_yuan
+CAP Y2025 signal_amt_tminus1 n=5503 min=1674.18 p5=2506.00 p10=2833.23 p25=3610.79 med=5348.50 p75=8170.92 p90=13768.45 mean=7335.57 unit=wan_yuan
+CAP Y2025 amt20_signal n=5503 min=1998.07 p5=2746.31 p10=3147.19 p25=4031.34 med=5089.82 p75=6087.92 p90=7238.05 mean=5172.56 unit=wan_yuan
+CAP Y2025 exit_amt_closed_only n=5503 min=1405.16 p5=2662.14 p10=2952.43 p25=3920.23 med=5508.25 p75=9493.30 p90=16187.50 mean=9155.92 unit=wan_yuan
+CAP Y2025 single_stock_cap_p5pct_entry n=5503 min=66.83 p5=124.32 p10=141.25 p25=186.04 med=258.27 p75=391.93 p90=687.93 mean=359.55 unit=wan_yuan
+CAP Y2025 implied_NAV_cap_p5pct_entry_div_w n=5503 min=213.13 p5=772.76 p10=983.81 p25=1503.11 med=2540.25 p75=4505.10 p90=7968.83 mean=3944.45 unit=wan_yuan
+CAP Y2025 implied_NAV_cap_p5pct_exit_div_w_approx n=5503 min=175.45 p5=761.06 p10=1034.75 p25=1603.46 med=2872.27 p75=5330.05 p90=9781.12 mean=5030.74 unit=wan_yuan
+CAP Y2025 single_stock_cap_p10pct_entry n=5503 min=133.65 p5=248.64 p10=282.50 p25=372.08 med=516.54 p75=783.87 p90=1375.86 mean=719.09 unit=wan_yuan
+CAP Y2025 implied_NAV_cap_p10pct_entry_div_w n=5503 min=426.25 p5=1545.52 p10=1967.62 p25=3006.22 med=5080.50 p75=9010.21 p90=15937.67 mean=7888.90 unit=wan_yuan
+CAP Y2025 implied_NAV_cap_p10pct_exit_div_w_approx n=5503 min=350.90 p5=1522.12 p10=2069.50 p25=3206.92 med=5744.53 p75=10660.10 p90=19562.24 mean=10061.48 unit=wan_yuan
+CAP Y2025 NAV=10wan slot_med_wan=1.04 participation_med=0.020pct p75=0.033pct p90=0.051pct frac_gt5pct=0.0000 frac_gt10pct=0.0000
+CAP Y2025 NAV=100wan slot_med_wan=10.38 participation_med=0.197pct p75=0.333pct p90=0.508pct frac_gt5pct=0.0000 frac_gt10pct=0.0000
+CAP Y2025 NAV=1000wan slot_med_wan=103.76 participation_med=1.968pct p75=3.326pct p90=5.082pct frac_gt5pct=0.1043 frac_gt10pct=0.0122
+CAP Y2025 NAV=5000wan slot_med_wan=518.80 participation_med=9.842pct p75=16.632pct p90=25.411pct frac_gt5pct=0.7832 frac_gt10pct=0.4923
+CAP Y2025 NAV=10000wan slot_med_wan=1037.59 participation_med=19.683pct p75=33.264pct p90=50.823pct frac_gt5pct=0.9348 frac_gt10pct=0.7832
+CAP Y2026 legs_pooled=3923 legs_per_seed=130.8 w_entry_med=0.1063 w_p10=0.0464 w_p90=0.2218 amt_missing_entry=0
+CAP Y2026 entry_amt n=3923 min=1471.88 p5=2029.83 p10=2576.21 p25=3337.40 med=4760.47 p75=6711.00 p90=9448.53 mean=5860.15 unit=wan_yuan
+CAP Y2026 signal_amt_tminus1 n=3923 min=1225.31 p5=2378.36 p10=2646.91 p25=3525.12 med=4687.84 p75=7185.78 p90=10876.52 mean=5927.90 unit=wan_yuan
+CAP Y2026 amt20_signal n=3923 min=2078.69 p5=2997.17 p10=3409.04 p25=3917.83 med=4934.44 p75=6028.79 p90=6822.40 mean=5019.42 unit=wan_yuan
+CAP Y2026 exit_amt_closed_only n=3833 min=1188.67 p5=2006.99 p10=2369.43 p25=3209.06 med=4731.45 p75=7154.26 p90=13279.21 mean=7069.33 unit=wan_yuan
+CAP Y2026 single_stock_cap_p5pct_entry n=3923 min=73.59 p5=101.49 p10=128.81 p25=166.87 med=238.02 p75=335.55 p90=472.43 mean=293.01 unit=wan_yuan
+CAP Y2026 implied_NAV_cap_p5pct_entry_div_w n=3923 min=170.47 p5=660.82 p10=853.02 p25=1338.26 med=2292.22 p75=4128.82 p90=6852.85 mean=3392.15 unit=wan_yuan
+CAP Y2026 implied_NAV_cap_p5pct_exit_div_w_approx n=3833 min=196.33 p5=615.92 p10=803.29 p25=1289.05 med=2369.72 p75=4569.44 p90=8046.88 mean=4131.79 unit=wan_yuan
+CAP Y2026 single_stock_cap_p10pct_entry n=3923 min=147.19 p5=202.98 p10=257.62 p25=333.74 med=476.05 p75=671.10 p90=944.85 mean=586.02 unit=wan_yuan
+CAP Y2026 implied_NAV_cap_p10pct_entry_div_w n=3923 min=340.93 p5=1321.65 p10=1706.04 p25=2676.52 med=4584.45 p75=8257.65 p90=13705.70 mean=6784.31 unit=wan_yuan
+CAP Y2026 implied_NAV_cap_p10pct_exit_div_w_approx n=3833 min=392.66 p5=1231.85 p10=1606.57 p25=2578.11 med=4739.44 p75=9138.88 p90=16093.76 mean=8263.57 unit=wan_yuan
+CAP Y2026 NAV=10wan slot_med_wan=1.06 participation_med=0.022pct p75=0.037pct p90=0.059pct frac_gt5pct=0.0000 frac_gt10pct=0.0000
+CAP Y2026 NAV=100wan slot_med_wan=10.63 participation_med=0.218pct p75=0.374pct p90=0.586pct frac_gt5pct=0.0000 frac_gt10pct=0.0000
+CAP Y2026 NAV=1000wan slot_med_wan=106.32 participation_med=2.181pct p75=3.736pct p90=5.862pct frac_gt5pct=0.1417 frac_gt10pct=0.0189
+CAP Y2026 NAV=5000wan slot_med_wan=531.60 participation_med=10.906pct p75=18.681pct p90=29.308pct frac_gt5pct=0.8144 frac_gt10pct=0.5389
+CAP Y2026 NAV=10000wan slot_med_wan=1063.20 participation_med=21.813pct p75=37.362pct p90=58.615pct frac_gt5pct=0.9582 frac_gt10pct=0.8144
+CONTROL candidate_pool_entry_amt n=6258 min=327.82 p5=1067.64 p10=1329.61 p25=1930.62 med=3081.78 p75=4878.86 p90=8327.84 mean=4298.16 unit=wan_yuan
+CONTROL PIT_universe_amt_stockdays n=4093407 min=0.00 p5=1566.62 p10=2274.86 p25=4376.14 med=10105.85 p75=26126.24 p90=65142.76 mean=29502.23 unit=wan_yuan
+SIMUL entry_seed_days=18202 multi_entry_seed_days=6560 max_entries_one_day=8 entries_per_entry_day_med=1.0
+SIMUL implied_NAV_cap_p5pct_per_entry_day n=18202 min=94.61 p5=435.59 p10=560.00 p25=856.70 med=1462.11 p75=2738.16 p90=5045.38 mean=2405.99 unit=wan_yuan
+SIMUL implied_NAV_cap_p10pct_per_entry_day n=18202 min=189.23 p5=871.18 p10=1119.99 p25=1713.40 med=2924.22 p75=5476.32 p90=10090.76 mean=4811.98 unit=wan_yuan
+BINDING min_entry_exit_NAV_cap_p5pct n=27342 min=94.61 p5=338.18 p10=430.00 p25=670.44 med=1126.43 p75=2073.01 p90=3643.22 mean=1718.83 unit=wan_yuan
+BINDING min_entry_exit_NAV_cap_p10pct n=27342 min=189.23 p5=676.36 p10=860.00 p25=1340.87 med=2252.85 p75=4146.01 p90=7286.44 mean=3437.67 unit=wan_yuan
+NOTE capacity=ex_post_full_day_amt_participation_arithmetic; entry_at_close_so_full_day_amt_not_known_at_signal; no_market_impact_model; exit_approx_ignores_growth; formal_pass=0 paper_only_not_live_advice
