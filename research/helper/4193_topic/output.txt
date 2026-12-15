@@ -1,0 +1,51 @@
+4193 premLT20 panel update-channel audit as_of=2026-12-15 start=2026-12-16 gate_max>=2026-12-15 formal_pass=0 mode=read_only_local_no_crawl_no_network
+PANEL_FILE file=18w-work/data/cache_full5.npz T=1500 N=3446 range=2020-09-28..2026-12-08 max=2026-12-08 gate_pass=False
+PANEL_FILE file=18w-work/data/cache_full5_9y.npz T=2167 N=3446 range=2018-01-02..2026-12-08 max=2026-12-08 gate_pass=False
+PANEL_FILE file=18w-work/data/cache_full5_stfiltered.npz T=1500 N=3223 range=2020-09-28..2026-12-08 max=2026-12-08 gate_pass=False
+PANEL_FILE file=18w-work/data/cache_full5_v2.npz T=1500 N=3446 range=2020-09-28..2026-12-08 max=2026-12-08 gate_pass=False
+PANEL_FILE file=18w-work/bs_aligned.npz T=1500 N=3446 range=2020-09-28..2026-12-08 max=2026-12-08 gate_pass=False
+PANEL_FILE file=18w-work/bs_aligned_9y.npz T=2167 N=3446 range=2018-01-02..2026-12-08 max=2026-12-08 gate_pass=False
+PANEL_FILE file=18w-work/bs_aligned_stfiltered.npz T=1500 N=3223 range=2020-09-28..2026-12-08 max=2026-12-08 gate_pass=False
+PANEL_FILE file=18w-work/bs_aligned_v2.npz T=1500 N=3446 range=2020-09-28..2026-12-08 max=2026-12-08 gate_pass=False
+PANEL_FILE file=18w-work/top30_panel.npz T=1500 N=3223 range=2020-09-28..2026-12-08 max=2026-12-08 gate_pass=False
+PANEL_FILE file=18w-work/turn_aligned.npz T=1500 N=3446 range=2020-09-28..2026-12-08 max=2026-12-08 gate_pass=False
+PANEL_FILE file=18w-work/turn_aligned_stfiltered.npz T=1500 N=3223 range=2020-09-28..2026-12-08 max=2026-12-08 gate_pass=False
+PANEL_FILE file=18w-work/turn_aligned_v2.npz T=1500 N=3446 range=2020-09-28..2026-12-08 max=2026-12-08 gate_pass=False
+FUNNEL panel_npz_total=12 with_days_axis=12 frozen_panel=cache_full5_v2.npz panel_max=2026-12-08 valid_close_on_max=3192
+DAILY_FILE file=data-3y/ashare_mainboard_daily_20231212_20261211.csv.gz bytes=88059587 mtime=2026-12-14
+DAILY_FILE file=data-3y/ashare_mainboard_daily_20231212_20261211.csv.gz.bak-20261211 bytes=87988796 mtime=2026-12-12
+DAILY_FILE file=data-3y/collect.log bytes=2311 mtime=2026-12-12
+DAILY_FILE file=data-3y/collect_3y.py bytes=8123 mtime=2026-12-12
+DAILY_FILE file=data-3y/gap_20261214.csv bytes=197839 mtime=2026-12-14
+DAILY_FILE file=data-3y/gap_20261214_done.txt bytes=31014 mtime=2026-12-14
+DAILY_FILE file=data-3y/gap_20261214_failures.txt bytes=363 mtime=2026-12-14
+DAILY_FILE file=data-3y/gap_done.txt bytes=31014 mtime=2026-12-12
+DAILY_FILE file=data-3y/gap_failures.txt bytes=1936 mtime=2026-12-12
+DAILY_FILE file=data-3y/gap_sina.csv bytes=592709 mtime=2026-12-12
+DAILY_FILE file=data-3y/manifest.md bytes=6124 mtime=2026-12-14
+DAILY_FILE file=data-3y/summary.json bytes=824 mtime=2026-12-12
+FUNNEL daily file=ashare_mainboard_daily_20231212_20261211.csv.gz total_rows=2316429 max_date=2026-12-14
+DAILY_DAY date=2026-12-09 rows=3192 valid_close=3192 missing_or_bad_close=0
+DAILY_DAY date=2026-12-10 rows=3192 valid_close=3192 missing_or_bad_close=0
+DAILY_DAY date=2026-12-11 rows=3191 valid_close=3191 missing_or_bad_close=0
+DAILY_DAY date=2026-12-14 rows=3191 valid_close=3191 missing_or_bad_close=0
+RECONCILE recent_from=2026-12-09 rows=12766 dup_date_symbol=0 sum_by_day_eq_recent=True
+CRAWL_ARTIFACT file=data-3y/gap_20261214.csv exists=True lines=3192
+CRAWL_ARTIFACT file=data-3y/gap_20261214_done.txt exists=True lines=3446
+CRAWL_ARTIFACT file=data-3y/gap_20261214_failures.txt exists=True lines=3
+CRAWL_ARTIFACT file=data-3y/manifest.md exists=True lines=95
+CRAWL_ARTIFACT file=data-3y/collect_3y.py exists=True lines=179
+INCREMENT_SCRIPT exists=True path=goals/goal/hidden_files/daily_increment_20261214.py AFTER=2026-12-11 UPTO=2026-12-14 stop_on_403_429=True checkpoint_gap_csv=True
+UPDATE_PATH step1_1630_crawl=sina_kline_gap_checkpoint(gap_YYYYMMDD.csv+done+failures) step2_backup_csv_gz step3_append_new_day_rows step4_manifest_update step5_rerun_4188_and_4193_gate step6_freeze_source_decision(unverified) step7_book_12_16_only_if_release
+NOTE panel_npz has no on-disk incremental writer found in this audit (writer=unverified); daily csv.gz is the only demonstrated update channel
+FUNNEL merged rows=2101 announce_max=2026-11-28 ref_backfill_4188=2101/2101
+DRYRUN_REAL source=panel_frozen max=2026-12-08 valid_close_on_max=3192 criteria={'C1_max_ge_gate': False, 'C2_ref_close_obtainable': True, 'C3_no_dup_recent': True, 'C4_funnel_reconciled': True} release=False verdict=HOLD
+DRYRUN_REAL source=daily_candidate max=2026-12-14 valid_close_on_max=3191 criteria={'C1_max_ge_gate': False, 'C2_ref_close_obtainable': True, 'C3_no_dup_recent': True, 'C4_funnel_reconciled': True} release=False verdict=HOLD
+DRYRUN_SIM_LOGIC_ONLY case=sim_all_criteria_met criteria={'C1_max_ge_gate': True, 'C2_ref_close_obtainable': True, 'C3_no_dup_recent': True, 'C4_funnel_reconciled': True} release=True verdict=RELEASE
+DRYRUN_SIM_LOGIC_ONLY case=sim_stale_max criteria={'C1_max_ge_gate': False, 'C2_ref_close_obtainable': True, 'C3_no_dup_recent': True, 'C4_funnel_reconciled': True} release=False verdict=HOLD
+DRYRUN_SIM_LOGIC_ONLY case=sim_no_valid_close criteria={'C1_max_ge_gate': True, 'C2_ref_close_obtainable': False, 'C3_no_dup_recent': True, 'C4_funnel_reconciled': True} release=False verdict=HOLD
+DRYRUN_SIM_LOGIC_ONLY case=sim_dup_present criteria={'C1_max_ge_gate': True, 'C2_ref_close_obtainable': True, 'C3_no_dup_recent': False, 'C4_funnel_reconciled': True} release=False verdict=HOLD
+DRYRUN_SIM_LOGIC_ONLY case=sim_funnel_broken criteria={'C1_max_ge_gate': True, 'C2_ref_close_obtainable': True, 'C3_no_dup_recent': True, 'C4_funnel_reconciled': False} release=False verdict=HOLD
+VERDICT as_of=2026-12-15 panel_max=2026-12-08 daily_max=2026-12-14 gate>=2026-12-15 release_now=False action=HOLD_until_12_15_close_crawled_appended_and_gate_rerun_passes
+NOTE no stale close as ref_close; missing=NA/HOLD; trading_calendar=unverified source_switch_freeze=unverified panel_writer=unverified crawl_1630_today_outcome=unverified(not_run_in_this_audit)
+CHECKS {'panel_max_eq_4188_2026_12_08': True, 'daily_max_eq_4188_2026_12_14': True, 'daily_total_eq_4188_2316429': True, 'both_sources_below_gate': True, 'sim_only_all_met_releases': True} all_pass=True
