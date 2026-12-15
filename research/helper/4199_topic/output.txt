@@ -1,0 +1,21 @@
+DATA rows=2316429 days=728 2023-12-12..2026-12-14 codes=3282 src=data-3y csv.gz
+CENTER 同4194/4189 limit>=9.8% & t-1,t-2无涨停 & rp60<=0.5 & 非ST & C>=3 & gap[-4%,-3%] 买t+1开盘卖t+2收盘 cost=0.5% trial_count=1(只描述)
+PURE pure_gap=O[t+2]/C[t+1]-1 (毛段, 成本不分摊); WEEK 入场日ISO年-周分组, 周内等权平均; 周t=mean(w)/(sd(ddof=1)/sqrt(周数))
+CONTRIB (a)净口径=sum(负周w)/sum(全部w) 可>100% (b)毛口径=|sum(负周w)|/(|sum(负周w)|+sum(正周w))
+WORST3 周均值最小3周(预固定), 剔除后报剩余周均值/周t + 剩余逐笔均值; 只描述不设门不调参
+NOTE 涨停>=9.8%近似; prev_close/除权口径未核实(4184样本pc_mismatch=0); 竞价以开盘代理滑点未核实
+FUNNEL limit_first=31280 nonST_price3=29403 rp60_le_0.5=5603 gap_finite_cand=5595 band=110 trades=110
+RECON n_all=110 vs4189_n=110 diff=0 n_2026H2=53 vs4194_53 diff=0 h2_entry_range=2026-07-02..2026-12-09
+H2_ALL n=53 entry_days=36 weeks=20 pure_mean%=-1.520 pure_median%=-1.480 pure_win%=18.9 week_mean%=-1.487 week_sd%=1.603 week_se%=0.358 pure_week_t=-4.149 neg_weeks=16/20
+REF4194 2026H2整体 pure_mean%=-1.520 n=53 weeks=20 week_mean%=-1.487 week_sd%=1.603 pure_week_t=-4.149 neg_weeks=16/20
+WEEKS_SORTED_ASC 2026W41:k=1,m%=-5.485 2026W45:k=5,m%=-3.869 2026W47:k=1,m%=-2.947 2026W32:k=1,m%=-2.599 2026W44:k=2,m%=-2.594 2026W49:k=4,m%=-2.387 2026W28:k=3,m%=-2.213 2026W30:k=1,m%=-1.765 2026W31:k=8,m%=-1.696 2026W35:k=3,m%=-1.594 2026W33:k=1,m%=-1.493 2026W34:k=4,m%=-1.141 2026W37:k=1,m%=-0.978 2026W29:k=4,m%=-0.488 2026W48:k=6,m%=-0.393 2026W50:k=1,m%=-0.115 2026W27:k=2,m%=+0.065 2026W36:k=3,m%=+0.330 2026W43:k=1,m%=+0.412 2026W38:k=1,m%=+1.215
+NEG neg_weeks=16/20 neg_week_share%=80.0 pos_weeks=4 zero_weeks=0
+SUM sum_all_week_pp=-29.736 sum_neg_week_pp=-31.757 sum_pos_week_pp=+2.021 mean_neg_week%=-1.985 mean_pos_week%=+0.505
+CONTRIB net_share%=106.8 (sum_neg/sum_all, 正周抵消故>100%) gross_share%=94.0 (|sum_neg|/(|sum_neg|+sum_pos)) pos_offset_of_neg%=6.4
+TRADE_LEVEL neg_trades=39/53 sum_neg_trade_pp=-94.171 sum_pos_trade_pp=+13.591 net_share%=116.9 gross_share%=87.4
+EXCL_WORST1 worst=2026W41:k=1,m%=-5.485 worst_sum_pp=-5.485 worst_share_of_neg_gross%=17.3 worst_share_of_net%=18.4 worst_trades=1/53 | rest_weeks=19 rest_week_mean%=-1.276 rest_week_sd%=1.333 rest_week_se%=0.306 rest_week_t=-4.175 rest_neg_weeks=15/19 rest_n=52 rest_pure_mean%=-1.444 rest_pure_median%=-1.425
+EXCL_WORST3 worst=2026W41:k=1,m%=-5.485 2026W45:k=5,m%=-3.869 2026W47:k=1,m%=-2.947 worst_sum_pp=-12.301 worst_share_of_neg_gross%=38.7 worst_share_of_net%=41.4 worst_trades=7/53 | rest_weeks=17 rest_week_mean%=-1.026 rest_week_sd%=1.156 rest_week_se%=0.280 rest_week_t=-3.658 rest_neg_weeks=13/17 rest_n=46 rest_pure_mean%=-1.148 rest_pure_median%=-1.364
+EXCL_WORST5 worst=2026W41:k=1,m%=-5.485 2026W45:k=5,m%=-3.869 2026W47:k=1,m%=-2.947 2026W32:k=1,m%=-2.599 2026W44:k=2,m%=-2.594 worst_sum_pp=-17.495 worst_share_of_neg_gross%=55.1 worst_share_of_net%=58.8 worst_trades=10/53 | rest_weeks=15 rest_week_mean%=-0.816 rest_week_sd%=1.062 rest_week_se%=0.274 rest_week_t=-2.976 rest_neg_weeks=11/15 rest_n=43 rest_pure_mean%=-1.047 rest_pure_median%=-1.066
+EXCL_BEST3 best=2026W36:k=3,m%=+0.330 2026W43:k=1,m%=+0.412 2026W38:k=1,m%=+1.215 best_sum_pp=+1.956 | rest_weeks=17 rest_week_mean%=-1.864 rest_week_t=-5.421 rest_neg_weeks=16/17
+NOTE 只描述: 未设门/未调参/未扫阈值/未跑五线与奇偶分半, 不报过线; 剔最差3周为事后描述, 不可读作可执行过滤(入场前不可知哪周最差)
+formal_pass=0
