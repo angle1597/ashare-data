@@ -1,0 +1,9 @@
+HELPER 4825 synthetic 09:27/09:32 slippage reconciliation drill (续4819)
+fields=date,code,direction,signal_price,p0927,p0932,fill_price,slippage_pct,sealed_deferred,downgrade_mark
+threshold_one_side=0.1500% rule=slippage>threshold triggers downgrade_mark (drill only) real_ledger_before=0/30
+SYNTHETIC SYN001 buy signal=10.00 p0927=10.00 p0932=10.01 fill=10.01 slippage=0.1000% sealed_deferred=0 downgrade_mark=0 booked_synthetic=1 booked_real=0
+SYNTHETIC SYN002 buy signal=10.00 p0927=10.00 p0932=10.02 fill=10.02 slippage=0.2000% sealed_deferred=0 downgrade_mark=1 booked_synthetic=1 booked_real=0
+SYNTHETIC SYN003 buy signal=10.00 p0927=11.00 p0932=11.00 fill=None slippage=NA sealed_deferred=1 downgrade_mark=0 booked_synthetic=0 booked_real=0
+summary: synthetic_cases=3 booked_synthetic=2 deferred=1 downgrade_marks=1
+real_ledger_after_drill=0/30 assert_real_unchanged=PASS
+formal_pass=0 strategy_return_tested=0
