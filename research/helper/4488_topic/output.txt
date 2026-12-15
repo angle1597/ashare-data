@@ -1,0 +1,33 @@
+ASOF 2026-12-15 audit=paper_ledger_inventory trials_new=0 (no backtest, no signal generation)
+LEDGER548 file=goals/goal-4/hidden_files/paper-548/ledger.csv data_rows=0 cols=18
+LEDGER548 booked=0 closed=0 open=0 paper_progress=0/30
+KILL548 spec_has_median_oneway_gt_0.15pct=True spec_has_ge30legs=True legs=0 buys=0 sells=0 median_slippage=undefined(not_judgeable,not_triggered)
+LEDGER62_burst_variant top_level_ledger_files=[] booked=0 paper_progress=0/30 (no independent burst ledger file found)
+LEDGER62_old_rule file=goals/goal-4/hidden_files/helper-63/paper/cold_2026-12-09.json rule=D+gate lag1 (62定稿): 8槽等权/持10日/T+1收盘买/门=入场日主板等权>20日线/无止盈止损
+LEDGER62_old open=2 closed=0 equity_latest=1.0 cost_assumed=0.005 latest_date=2026-12-09 stale_days_vs_asof=6
+  OPEN62 code=001234 name=泰慕士 signal=2026-12-08 entry=2026-12-09 entry_price=19.72 sell_date=2026-12-23 ledger_latest_close=19.72 ledger_mtm_ret=0.0
+  OPEN62 code=002999 name=天禾股份 signal=2026-12-08 entry=2026-12-09 entry_price=5.11 sell_date=2026-12-23 ledger_latest_close=5.11 ledger_mtm_ret=0.0
+DATA3Y cols=['date', 'code', 'symbol', 'open', 'high', 'low', 'close', 'volume', 'amount', 'prev_close', 'isST', 'turnover', 'source']
+ISST date=2026-12-07 rows=3193 filled=3193 empty=0 true=140
+ISST date=2026-12-08 rows=3192 filled=3192 empty=0 true=140
+ISST date=2026-12-09 rows=3192 filled=0 empty=3192 true=0
+ISST date=2026-12-10 rows=3192 filled=0 empty=3192 true=0
+ISST date=2026-12-11 rows=3191 filled=0 empty=3191 true=0
+ISST date=2026-12-14 rows=3191 filled=0 empty=3191 true=0
+ISST date=2026-12-15 rows=3191 filled=0 empty=3191 true=0
+ISST_GAP days=['2026-12-09', '2026-12-10', '2026-12-11', '2026-12-14', '2026-12-15'] n_days=5 empty_rows=15957
+MTM62_recompute code=001234 close_2026-12-09=19.72 entry_match=True close_2026-12-15=20.16 gross_mtm=0.0223 net_mtm_cost0.5pct=0.0173 (recompute_only,ledger_not_updated,sell_date=2026-12-23_not_due)
+MTM62_recompute code=002999 close_2026-12-09=5.11 entry_match=True close_2026-12-15=5.3 gross_mtm=0.0372 net_mtm_cost0.5pct=0.0322 (recompute_only,ledger_not_updated,sell_date=2026-12-23_not_due)
+GAPFILE gap_20261214.csv rows=3191 cols=['date', 'symbol', 'open', 'high', 'low', 'close', 'volume_shares', 'prev_close'] has_isST=False has_amount=False has_turnover=False
+GAPFILE gap_20261215.csv rows=3191 cols=['date', 'symbol', 'open', 'high', 'low', 'close', 'volume_shares', 'prev_close'] has_isST=False has_amount=False has_turnover=False
+PANEL 18w-work/data/cache_full5_v2.npz T=1500 2020-09-28..2026-12-08 reaches_2026-12-15=False
+PANEL 18w-work/bs_aligned_v2.npz T=1500 2020-09-28..2026-12-08 isST_lastday_true=140 reaches_2026-12-15=False
+FINBS rows=110761 max_pubDate=2026-11-02 max_statDate=2026-09-30 rows_pub_after_2026-11-02=0
+SCOREBOARD top_level_files=['score-board-20261214.md'] ledger_csv=[] first_collect_window=2026-12-16_09:00-09:25 window_open_asof=False collect_days=0
+PREMLT20 template=goals/goal-4/hidden_files/helper-20261215-1127/4168_topic/ledger_template.csv cols=38 data_rows=0 panel_max=2026-12-08 reaches_2026-12-15=False
+SHADOW62 signal_2026-12-08 candidates=3 booked_old_rule=2 booked_burst=0 unbooked_shadow=1 reason_for_excluded=未核实
+  CAND sz002999 天禾股份 close=5.24 r20=-4.73% amt20=3.715e+05 off60=-35.31% pct_r20=0.628 pct_amt20=0.129 pct_off60=0.150
+  CAND sh603900 莱绅通灵 close=5.05 r20=-5.25% amt20=4.158e+05 off60=-38.41% pct_r20=0.604 pct_amt20=0.162 pct_off60=0.100
+  CAND sz001234 泰慕士 close=19.96 r20=-3.99% amt20=4.224e+05 off60=-43.62% pct_r20=0.657 pct_amt20=0.167 pct_off60=0.052
+SUMMARY booked_burst62=0/30 booked_548=0/30 closed_trades=0 per_trade_pnl=none_closed old62_open=2(stale_2026-12-09,mtm_recomputed_only) slippage_kill=not_judgeable_0legs
+formal_pass=0 (paper ledger inventory only; HOLD reasons verified from files, no signal fabricated)
