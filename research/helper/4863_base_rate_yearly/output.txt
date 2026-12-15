@@ -1,0 +1,64 @@
+file=/home/hatch/workspace/data-3y/ashare_mainboard_daily_20231212_20261211.csv.gz
+sha256=64e1b1694c28490b6a6f72112ba4a1d6ea826df81d35f464fe195be243c8caa1
+rows=2319620 codes=3282 date 2023-12-12~2026-12-15
+isST NaN rows=15957 from 2026-12-09 00:00:00
+isST value counts: {0.0: 2216247, 1.0: 87416, nan: 15957}
+NOTE: local data starts 2023-12-12; 2021-2022 base rates UNVERIFIED (no data), not claimed.
+
+funnel: rows=2319620 has_t+10&close>0=2286800 base_denom=2073037
+
+[BASE 4672 replication close[t]->close[t+10]] year | numerator | denominator | hit_rate%
+2023 | 62 | 40767 | 0.1521%
+2024 | 2096 | 683220 | 0.3068%
+2025 | 2324 | 708401 | 0.3281%
+2026 | 1704 | 640649 | 0.2660%
+ALL | 6186 | 2073037 | 0.2984%
+
+[4672 variants full period] variant | num | den | rate% | diff_vs_base_pp
+base isST==0,close>=3,close[t+10]/close[t] | 6186 | 2073037 | 0.2984% | +0.0000
+(a) incl ST isST in {0,1},close>=3 | 6357 | 2124236 | 0.2993% | +0.0009
+(b) no price floor isST==0 | 6780 | 2200518 | 0.3081% | +0.0097
+(c) max close[t+1..t+10]/close[t]>=1.5 | 9517 | 2073037 | 0.4591% | +0.1607
+(d) close[t+10]/open[t+1]>=1.5 | 6006 | 2073037 | 0.2897% | -0.0087
+(e) close[t+9]/close[t]>=1.5 | 5247 | 2073037 | 0.2531% | -0.0453
+
+exec funnel: pre_sealed_denom=2069987 sealed_limitup_entry_excluded=2940 limitup_open_entry_total=7461 entry_isST_NaN_excluded_from_base=0
+
+[EXEC primary open[t+1]->close[t+11] (entry+10 sessions), sealed-up entry excluded] year | numerator | denominator | hit_rate%
+2023 | 66 | 40731 | 0.1620%
+2024 | 2211 | 682026 | 0.3242%
+2025 | 2541 | 707283 | 0.3593%
+2026 | 1879 | 637007 | 0.2950%
+ALL | 6697 | 2067047 | 0.3240%
+
+[EXEC-A open[t+1]->close[t+10] (4672d timing, sealed excluded, t+11 required)] year | numerator | denominator | hit_rate%
+2023 | 59 | 40731 | 0.1449%
+2024 | 1977 | 682026 | 0.2899%
+2025 | 2143 | 707283 | 0.3030%
+2026 | 1584 | 637007 | 0.2487%
+ALL | 5763 | 2067047 | 0.2788%
+
+EXEC-A no-t+11-req full: 5767/2069886=0.2786%
+EXEC primary incl sealed entry (diagnostic): 6922/2069987=0.3344% diff_vs_exec_pp=+0.0104
+
+[EXEC primary cost-adjusted hit] cost | num | den | rate%
+0.25% | 6548 | 2067047 | 0.3168%
+0.50% | 6411 | 2067047 | 0.3102%
+1.00% | 6153 | 2067047 | 0.2977%
+
+exit sealed limit-down at t+11 among exec denom: 769
+EXEC exit-defer-1-if-sealed-down: 6684/2067046=0.3234%
+
+[segments local] label | base k/n rate% | exec k/n rate%
+2023-12(partial)+2024 | 2158/723987 0.2981% | 2277/722757 0.3150%
+2025-2026(partial) | 4028/1349050 0.2986% | 4420/1344290 0.3288%
+2024 only | 2096/683220 0.3068% | 2211/682026 0.3242%
+2025 only | 2324/708401 0.3281% | 2541/707283 0.3593%
+2021-23 segment: UNVERIFIED (local data starts 2023-12-12)
+
+weekly paired (common denom, weeks n>=100): weeks=154 mean weekly base%=0.2871 exec%=0.3276 mean diff pp=+0.0404 t=7.32
+weekly base only: weeks=154 mean weekly rate%=0.3045 sd pp=0.2760 min%=0.0000 max%=1.8122
+
+historical reference: 0.221% vs 0.217%, diff=0.004pp, rel~1.8% (source sample/period UNVERIFIED locally)
+trial/variant count: base+5 variants(4672)+exec primary+exec-A+3 costs+defer = 12 reported, no parameter search
+formal_pass=0 (calibration/audit item, not a strategy; no five-line/split-half claim)
