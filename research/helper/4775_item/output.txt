@@ -1,0 +1,32 @@
+[calA_v2] n=1500 range=2020-09-28..2026-12-08 dup=0
+[calB_data3y] n=729 range=2023-12-12..2026-12-15 dup=0 header_date_idx=0
+[overlap] 2023-12-12..2026-12-08 calA_days=724 calB_days=724 common=724 only_in_A=0 only_in_B=0
+[overlap] only_in_A_list=[]
+[overlap] only_in_B_list=[]
+[head] A_before_B_start=['2020-09-28', '2020-09-29', '2020-09-30']... count=776 (A 2020-09-28..2023-12-11)
+[extension] B_after_A_end(2026-12-08): n=5 list=['2026-12-09', '2026-12-10', '2026-12-11', '2026-12-14', '2026-12-15']
+[extension] natural_days 2026-12-08..2026-12-15 = 7
+[funnel] classified_all=45598 buyback+increase=9050 files=['ann_classified_2021.csv', 'ann_classified_2022.csv', 'ann_classified_2023.csv', 'ann_classified_2024.csv', 'ann_classified_2025.csv', 'ann_classified_2026.csv']
+[simulate:all] n=45598 replicate_calA_mismatch bucket=0 signal=0
+[simulate:all] switch_to_calB bucket_changed=649 signal_changed=24127 signal_none_calA=0 signal_none_calB=0 both_none=0 none_to_value=0
+[simulate:all] changed_examples=[('600301', '2020-12-31 15:33:05', 'post', '2021-01-04', 'post', '2023-12-12'), ('603159', '2020-12-31 15:46:12', 'post', '2021-01-04', 'post', '2023-12-12'), ('600796', '2020-12-31 15:47:25', 'post', '2021-01-04', 'post', '2023-12-12'), ('600629', '2020-12-31 15:54:26', 'post', '2021-01-04', 'post', '2023-12-12'), ('601998', '2020-12-31 16:11:18', 'post', '2021-01-04', 'post', '2023-12-12')]
+[simulate:all] disclose_before_calB_start(2023-12-12)=24147 disclose_after_calA_end(2026-12-08)=0 disclose_in_extension=0
+[simulate:buyback+increase] n=9050 replicate_calA_mismatch bucket=0 signal=0
+[simulate:buyback+increase] switch_to_calB bucket_changed=72 signal_changed=3225 signal_none_calA=0 signal_none_calB=0 both_none=0 none_to_value=0
+[simulate:buyback+increase] changed_examples=[('601998', '2020-12-31 16:11:18', 'post', '2021-01-04', 'post', '2023-12-12'), ('600690', '2020-12-31 17:44:54', 'post', '2021-01-04', 'post', '2023-12-12'), ('603628', '2020-12-31 17:49:22', 'post', '2021-01-04', 'post', '2023-12-12'), ('600739', '2020-12-31 18:05:44', 'post', '2021-01-04', 'post', '2023-12-12'), ('603637', '2020-12-31 18:05:44', 'post', '2021-01-04', 'post', '2023-12-12')]
+[simulate:buyback+increase] disclose_before_calB_start(2023-12-12)=3234 disclose_after_calA_end(2026-12-08)=0 disclose_in_extension=0
+[segment:all:disclose_in_overlap_2023-12-12..2026-12-08] n=21451 bucket_changed=0 signal_changed=0
+[segment:all:disclose_before_overlap] n=24147 bucket_changed=649 signal_changed=24127
+[union:all] calU_n=1505 range=2020-09-28..2026-12-15 bucket_changed_vs_A=0 signal_changed_vs_A=0
+[segment:buyback+increase:disclose_in_overlap_2023-12-12..2026-12-08] n=5816 bucket_changed=0 signal_changed=0
+[segment:buyback+increase:disclose_before_overlap] n=3234 bucket_changed=72 signal_changed=3225
+[union:buyback+increase] calU_n=1505 range=2020-09-28..2026-12-15 bucket_changed_vs_A=0 signal_changed_vs_A=0
+[forward] disclose_date -> signal calA / calB (post-market 15:00 assumed):
+  2026-12-08 post: A=None B=2026-12-09 | pre 08:00: A=('pre', '2026-12-08') B=('pre', '2026-12-08')
+  2026-12-09 post: A=None B=2026-12-10 | pre 08:00: A=('post', None) B=('pre', '2026-12-09')
+  2026-12-10 post: A=None B=2026-12-11 | pre 08:00: A=('post', None) B=('pre', '2026-12-10')
+  2026-12-11 post: A=None B=2026-12-14 | pre 08:00: A=('post', None) B=('pre', '2026-12-11')
+  2026-12-14 post: A=None B=2026-12-15 | pre 08:00: A=('post', None) B=('pre', '2026-12-14')
+  2026-12-15 post: A=None B=None | pre 08:00: A=('post', None) B=('pre', '2026-12-15')
+
+returns_tested=0 parameter_scan=0 network_calls=0 crawl_executed=0 formal_pass=0
