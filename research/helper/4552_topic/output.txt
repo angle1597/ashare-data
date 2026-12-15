@@ -1,0 +1,29 @@
+ITEM 4552 topic=62_random_permutation_baseline date=2026-12-15 trials_new=0 formal_pass=0 nperm=10000 perm_seed=45520001
+FUNNEL npz T=1500 N=3446 2020-09-28..2026-12-08 isST_true_last=140
+FUNNEL mainboard_syms=3446 nonmain_syms=0 (panel incl delisted, point-in-time isST)
+WINDOW hist 2021-01-04..2026-11-30 days=1431 seg_split=2023-12-29
+FUNNEL elig_stockdays_hist=3903491 cand_stockdays_hist=8425 burst_skip_days=42 cand_days=1182 cand_total=6258 cand_pre_seal=6382 sealed_lu_excluded=124
+FUNNEL random_pool_per_day mean=2680.5 min=0 max=2931 zero_pool_days=56
+BENCH gross_term=1.3380 seg1=1.2009 seg2=1.1141 dd=-0.3055 week_t=0.616 weeks=302
+FUNNEL pool_at_entry_days n=737 mean=2800.9 min=2466 max=2922
+FUNNEL ref62 legs_per_seed min=911 med=914.0 max=920 total=27432
+REF62 cost=0.0025 term_med=3.5949 term_p10=2.8620 term_p90=5.0008 term_min=2.2197 term_max=5.5459
+REF62 cost=0.0050 term_med=2.7268 term_p10=2.1586 term_p90=3.7800 term_min=1.6728 term_max=4.1099 dd_medcurve=-0.2610 seg1_medcurve=1.5217 seg2_medcurve=1.7945 week_t_medcurve=1.819
+REF62 cost=0.0100 term_med=1.5682 term_p10=1.2259 term_p90=2.1516 term_min=0.9495 term_max=2.3878
+FUNNEL rand legs_per_perm min=911 med=914.0 max=920 total_rand_legs=9144008 deferred_exit_frac=0.0076 overlap_frac=0.00377
+PERM cost=0.0025 nperm=10000 rand_term_med=1.2469 rand_p5=0.7413 rand_p10=0.8302 rand_p25=1.0013 rand_p75=1.5640 rand_p90=1.9492 rand_p95=2.2132 rand_p99=3.0159 rand_min=0.4043 rand_max=5.5349 rand_mean=1.3368 frac_rand_gt1=0.7520
+PERCENTILE cost=0.0025 ref62_med=3.5949 percentile_of_ref62_med=99.72 p_one_sided=0.00290 per_seed_percentile_med=99.72 per_seed_percentile_min=95.04 per_seed_percentile_max=100.00 bench_gross_percentile=58.70
+PERM cost=0.0050 nperm=10000 rand_term_med=0.9366 rand_p5=0.5572 rand_p10=0.6236 rand_p25=0.7529 rand_p75=1.1774 rand_p90=1.4668 rand_p95=1.6646 rand_p99=2.2608 rand_min=0.3035 rand_max=4.2838 rand_mean=1.0050 frac_rand_gt1=0.4193
+PERCENTILE cost=0.0050 ref62_med=2.7268 percentile_of_ref62_med=99.76 p_one_sided=0.00250 per_seed_percentile_med=99.76 per_seed_percentile_min=95.15 per_seed_percentile_max=99.99 bench_gross_percentile=84.67
+PERM cost=0.0100 nperm=10000 rand_term_med=0.5287 rand_p5=0.3141 rand_p10=0.3519 rand_p25=0.4243 rand_p75=0.6653 rand_p90=0.8301 rand_p95=0.9413 rand_p99=1.2833 rand_min=0.1709 rand_max=2.5646 rand_mean=0.5676 frac_rand_gt1=0.0372
+PERCENTILE cost=0.0100 ref62_med=1.5682 percentile_of_ref62_med=99.77 p_one_sided=0.00240 per_seed_percentile_med=99.78 per_seed_percentile_min=95.24 per_seed_percentile_max=99.99 bench_gross_percentile=99.21
+PERM_SEG cost=0.0050 seg1_rand_med=0.9977 seg1_rand_p10=0.7577 seg1_rand_p90=1.3265 seg2_rand_med=0.9363 seg2_rand_p10=0.6846 seg2_rand_p90=1.3248
+YEARLEG 2021 n_pooled=3780 ref62_net05_mean=+0.0153 rand_pool_net05_mean_expected=+0.0050
+YEARLEG 2022 n_pooled=5047 ref62_net05_mean=+0.0082 rand_pool_net05_mean_expected=-0.0002
+YEARLEG 2023 n_pooled=4799 ref62_net05_mean=+0.0050 rand_pool_net05_mean_expected=-0.0023
+YEARLEG 2024 n_pooled=4380 ref62_net05_mean=+0.0098 rand_pool_net05_mean_expected=+0.0017
+YEARLEG 2025 n_pooled=5503 ref62_net05_mean=+0.0271 rand_pool_net05_mean_expected=+0.0094
+YEARLEG 2026 n_pooled=3833 ref62_net05_mean=-0.0061 rand_pool_net05_mean_expected=-0.0132
+RUNTIME_SEC 27.5
+NOTE null retains 62 entry timing/burst conditioning and leg count; tests stock selection given timing, not timing rule. Draws with replacement from eligible pool (held/duplicate exclusion not replicated). Weekly t reported for ref62 median curve and bench; per-permutation weekly t not computed (terminal distribution is the deliverable). In-sample, no true OOS, slippage unverified.
+formal_pass=0
