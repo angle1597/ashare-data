@@ -1,0 +1,54 @@
+4183 premLT20 first-day booking rehearsal as_of=2026-12-15 start>=2026-12-16 formal_pass=0
+INPUT merged=/home/hatch/workspace/4117_task/merged_fields.csv panel=/home/hatch/workspace/18w-work/data/cache_full5_v2.npz
+DATA merged_rows=2101 announce 2021-01-04..2026-11-28 panel T=1500 N=3446 2020-09-28..2026-12-08
+REF_CLOSE_BACKFILL ok=2101 nocode_in_panel=0 no_prev_close=0 total=2101
+CHECKLIST items=14 stages_covered=16/16 missing_stages=[]
+CHECK C01 stage=input_total check=扫描源公告全量拉取并记 source_ref/拉取时点 fail_action=完整性未核实则整批 HOLD 不入账
+CHECK C02 stage=input_total check=输入 11 列齐全（announce_date..source_ref） fail_action=缺列整批停，不猜列
+CHECK C03 stage=before_start/in_window check=announce_date>=2026-12-16 才入窗，旧样本淘汰计数 fail_action=旧样本误入即整批作废重跑
+CHECK C04 stage=title_not_keep/title_keep check=4031 标题规则顺序首命中，只留 title_group=keep fail_action=非 keep 计数淘汰，不入台账
+CHECK C05 stage=dup_same_code_day/dedup_keep check=同 code 同日去重留 art_code 首篇（4178 顺序差：首篇 hard 则标 NA 留痕，不改规格） fail_action=重复篇计数淘汰
+CHECK C06 stage=dual_field_missing/dual_field_ok check=cap_yuan 与 amt_high_wan 均 >0 fail_action=缺失 fail-closed 标 NA+exclude_reason，不插补
+CHECK C07 stage=hard_anomaly check=hard_anomaly=1 剔除 fail_action=标 NA+exclude_reason 留痕
+CHECK C08 stage=prem_not_calculable/prem_calculable check=ref_close>0 且 ref_close_date<=announce_date，且面板已更新至首日前一交易日之后 fail_action=面板陈旧/不可算标 NA 或 HOLD，不用旧收盘冒充
+CHECK C09 stage=premLT20/premGE20/premNA check=premium=cap_yuan/ref_close-1，Decimal 精确比较 <0.20（恰=0.20 不标记） fail_action=边界行单独计数 prem_eq20_boundary
+CHECK C10 stage=ledger_rows check=台账行 38 字段键序对齐 4168、event_id 唯一 fail_action=键序/重复即停批修复
+CHECK C11 stage=ledger_rows check=对账表每步进=出+淘汰，ledger_rows=dedup_keep，LT20+GE20+NA=dedup_keep fail_action=任一等式不平不入账
+CHECK C12 stage=ledger_rows check=entry/H20/H60 下游字段首日留空 pending，严禁用工作日冒充交易日 fail_action=日历未核实则保持 pending
+CHECK C13 stage=ledger_rows check=recorded_at/notes/source_ref 留痕；合成与演练行不入真实台账 fail_action=演练行混入即作废
+CHECK C14 stage=premLT20 check=判定门槛冻结（n>=60/周>=40/H60 走完一次性判定），只排除非买入 fail_action=formal_pass=0，不提前报过线
+INPUT_COLS n=11 cols=announce_date,code,art_code,title,cap_yuan,amt_high_wan,amt_low_wan,ref_close,ref_close_date,hard_anomaly,source_ref
+FIELD_TIMING day1_fill=20 downstream_pending=18 total=38 day1=event_id,announce_date,code,art_code,title_group,cap_yuan,amt_high_wan,amt_low_wan,ref_close,ref_close_date,premium,prem_lt20_flag,hard_anomaly,dedup_status,exclude_reason,h20_status,h60_status,source_ref,recorded_at,notes
+FIELD_TIMING downstream=entry_date,entry_eligible,entry_sealed_lu,entry_close,entry_week,entry_mktcap_yuan,h20_due_date,h20_exit_date,h20_exit_close,h20_stock_ret,h20_ctrl_ret,h20_excess,h60_due_date,h60_exit_date,h60_exit_close,h60_stock_ret,h60_ctrl_ret,h60_excess
+READINESS merged_max_announce=2026-11-28 gap_days_to_start=18 has_start_day_samples=False (as_of=2026-12-15<start, expected False, real ledger stays 0)
+READINESS panel_max_day=2026-12-08 gap_days_to_start=8 panel_fresh_enough_for_ref_close=False (False=HOLD on 12-16 until panel updated; stale ref_close must not be booked)
+READINESS trading_calendar=unverified announce_source_12_16=unverified parse_vs_original_text=unverified
+REAL_FIRSTDAY input_total=2101 before_start=2101 in_window=0 ledger_rows=0
+RECON[REAL] stage=入窗 in=2101 out=0 excluded=2101 in_eq_out_plus_excluded=True
+RECON[REAL] stage=标题keep in=0 out=0 excluded=0 in_eq_out_plus_excluded=True
+RECON[REAL] stage=同日去重 in=0 out=0 excluded=0 in_eq_out_plus_excluded=True
+RECON[REAL] stage=双字段 in=0 out=0 excluded=0 in_eq_out_plus_excluded=True
+RECON[REAL] stage=hard+prem可算 in=0 out=0 excluded=0 in_eq_out_plus_excluded=True
+RECON[REAL] stage=prem三分 in=0 out=0 excluded=0 in_eq_out_plus_excluded=True
+RECON[REAL] stage=台账行 in=0 out=0 excluded=0 in_eq_out_plus_excluded=True
+RECON[REAL] premLT20=0 premGE20=0 premNA=0 prem_eq20_boundary=0 all_equations_balanced=True
+REAL_LEDGER rows=0 fabricated=0 (no announce_date>=2026-12-16 sample exists yet)
+REHEARSAL day=2026-11-28 (latest real announce day, NOT 2026-12-16) input_rows=6 written_to_real_ledger=False
+REHEARSAL_SCANLIST event_id=2026-11-28_001313_AN202611271832118530 code=001313 cap_yuan=9.9 ref_close=5.96 ref_close_date=2026-11-27 premium=0.661074 prem_lt20_flag=0 exclude_reason=none h20_status=pending fields=38
+REHEARSAL_SCANLIST event_id=2026-11-28_001326_AN202611271832117951 code=001326 cap_yuan=113.33 ref_close=56.55 ref_close_date=2026-11-27 premium=1.004067 prem_lt20_flag=0 exclude_reason=none h20_status=pending fields=38
+REHEARSAL_SCANLIST event_id=2026-11-28_002997_AN202611271832113138 code=002997 cap_yuan=35.38 ref_close=21.01 ref_close_date=2026-11-27 premium=0.683960 prem_lt20_flag=0 exclude_reason=none h20_status=pending fields=38
+REHEARSAL_SCANLIST event_id=2026-11-28_600170_AN202611271832111919 code=600170 cap_yuan=3.18 ref_close=2.06 ref_close_date=2026-11-27 premium=0.543689 prem_lt20_flag=0 exclude_reason=none h20_status=pending fields=38
+REHEARSAL_SCANLIST event_id=2026-11-28_601002_AN202611271832113882 code=601002 cap_yuan=5.0 ref_close=4.38 ref_close_date=2026-11-27 premium=0.141553 prem_lt20_flag=1 exclude_reason=none h20_status=pending fields=38
+REHEARSAL_SCANLIST event_id=2026-11-28_603499_AN202611271832112090 code=603499 cap_yuan=12.08 ref_close=9.09 ref_close_date=2026-11-27 premium=0.328933 prem_lt20_flag=0 exclude_reason=none h20_status=pending fields=38
+RECON[REHEARSAL] stage=入窗 in=6 out=6 excluded=0 in_eq_out_plus_excluded=True
+RECON[REHEARSAL] stage=标题keep in=6 out=6 excluded=0 in_eq_out_plus_excluded=True
+RECON[REHEARSAL] stage=同日去重 in=6 out=6 excluded=0 in_eq_out_plus_excluded=True
+RECON[REHEARSAL] stage=双字段 in=6 out=6 excluded=0 in_eq_out_plus_excluded=True
+RECON[REHEARSAL] stage=hard+prem可算 in=6 out=6 excluded=0 in_eq_out_plus_excluded=True
+RECON[REHEARSAL] stage=prem三分 in=6 out=6 excluded=0 in_eq_out_plus_excluded=True
+RECON[REHEARSAL] stage=台账行 in=6 out=6 excluded=0 in_eq_out_plus_excluded=True
+RECON[REHEARSAL] premLT20=1 premGE20=5 premNA=0 prem_eq20_boundary=0 all_equations_balanced=True
+REHEARSAL_LEDGER_SHAPE rows=6 fields=38 event_id_unique=True premLT20=1 premGE20=5 premNA=0
+CHECKS checklist_covers_all_stages=True field_timing_sums_38=True real_ledger_zero_no_fabrication=True real_recon_balanced=True rehearsal_recon_balanced=True rehearsal_fields_38_unique_id=True matches_4178_literal=True all_pass=True
+NO_RETURNS_TESTED new_return_tests=0 premLT20=exclusion_only not_buy_signal formal_pass=0
+UNVERIFIED announce_source_completeness_12_16, trading_calendar, announce_timestamp_per_article, parse_vs_original_text, panel_update_by_12_16, entry_eligibility_downstream
