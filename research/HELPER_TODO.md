@@ -4360,11 +4360,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 4228. 季节性与星期效应：全主板等权按月份/星期的收益，检验是否显著（周t，多重检验校正）。 交付 research/helper/4228_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 13:33 月份/星期主检验17个无一显著（53试验Bonferroni），2月聚类例外仅6年-月列观察不择时，formal_pass=0（4228_topic）。
 4229. 小市值因子在主板含退市口径下2021-2026逐年表现与回撤，对照等权。 交付 research/helper/4229_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 13:33 小市值Q1含退市毛2.6658/净2.4461回撤-0.4073远超等权净1.2452，组合因子审计非单票候选未跑五线，formal_pass=0（4229_topic）。
 4230. 低价股（3-5元）与非低价股收益差异，含退市风险，扣成本。 交付 research/helper/4230_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 13:33 低价3-5元净1.4013 vs 非低价1.1393但换手/疑似退市5.33%/everST25.16%暴露大、退市归零未计，未跑五线不报过线，formal_pass=0（4230_topic）。
-4231. 换手率分位与次日/5日收益关系：按年稳定性检验。 交付 research/helper/4231_topic/（report.md固定表头＋run.py＋output.txt）。
-4232. 连板股次日可买性与收益：T+1、涨停买不进限制后的真实可得收益。 交付 research/helper/4232_topic/（report.md固定表头＋run.py＋output.txt）。
-4233. 年报/季报业绩预告事件策略：预增公告后5/10日收益，扣成本，两段，对照。 交付 research/helper/4233_topic/（report.md固定表头＋run.py＋output.txt）。
-4234. 财报不亏过滤对各主线的影响汇总表（终值/回撤/周t），统一口径一张表。 交付 research/helper/4234_topic/（report.md固定表头＋run.py＋output.txt）。
-4235. 各主线策略相关性矩阵：周收益相关系数，判断组合分散效果。 交付 research/helper/4235_topic/（report.md固定表头＋run.py＋output.txt）。
+4231. 换手率分位与次日/5日收益关系：按年稳定性检验。 交付 research/helper/4231_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 13:39 高换手Q5为稳定负信号（5日Q5-Q1=-0.5098%周t=-3.3649、6/6年负），只作排除标记扣成本各分位全负，formal_pass=0（4231_topic）。
+4232. 连板股次日可买性与收益：T+1、涨停买不进限制后的真实可得收益。 交付 research/helper/4232_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 13:39 连板次日封死26.5666%买不进、可买子集hold1均值-1.4165%六年全负，接力逆向选择不可做，formal_pass=0（4232_topic）。
+4233. 年报/季报业绩预告事件策略：预增公告后5/10日收益，扣成本，两段，对照。 交付 research/helper/4233_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 13:39 预增公告后5/10日双对照超额全负周t-2.2183/-2.5586两段全负，利好兑现非可买漂移，formal_pass=0（4233_topic）。
+4234. 财报不亏过滤对各主线的影响汇总表（终值/回撤/周t），统一口径一张表。 交付 research/helper/4234_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 13:39 不亏过滤五线终值/周t全降、回撤四浅一深，是纪律降尾部非增收益过滤，formal_pass=0（4234_topic）。
+4235. 各主线策略相关性矩阵：周收益相关系数，判断组合分散效果。 交付 research/helper/4235_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 13:39 等权/Q1/低价相关0.9136-0.9331近同一暴露、62-W4仅0.0212近正交，W4口径驱动分散比不可读作组合效果，formal_pass=0（4235_topic）。
 4236. 等权组合各主线（W4/冷门池/公告）合成后终值、回撤、两段，不调权重，仅1/N。 交付 research/helper/4236_topic/（report.md固定表头＋run.py＋output.txt）。
 4237. 数据完整性审计：面板最大日期、缺失日、复权异常、停牌处理，列出影响各结论的问题。 交付 research/helper/4237_topic/（report.md固定表头＋run.py＋output.txt）。
 4238. 所有已交付结论的复跑一致性抽检：随机抽5项用run.py复跑，核对output.txt数字。 交付 research/helper/4238_topic/（report.md固定表头＋run.py＋output.txt）。
