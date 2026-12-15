@@ -4535,8 +4535,14 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 4419. 被证伪方向清单DEAD_LIST更新：每条写证伪的数字与路径，避免重复试验；累计试验数用于多重检验折扣，扣0.5%，含退市、T+1、涨跌停限制，按周等权t值、两段、对照组，数字须从脚本输出复制。 交付 research/helper/4419_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 17:44 DEAD_LIST更新125条目，累计试验下限3502工单行真实参数格未核实，formal_pass=0（4419_topic）。
 4420. 多重检验折扣：按累计试验数对最优项t值做Bonferroni/BH折扣，给出还显著的项，扣0.5%，含退市、T+1、涨跌停限制，按周等权t值、两段、对照组，数字须从脚本输出复制。 交付 research/helper/4420_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 17:44 多重检验三情景最优项Bonferroni/BH全=1.0000、还显著0个，formal_pass=0（4420_topic）。
 
-4421. 62纸面信号gap增量落完合并后五门正式复核（续4373）：gap_20261215落完合并入面板后重跑五门，满足才入账否则HOLD不造数。 交付 research/helper/4421_topic/（report.md固定表头＋run.py＋output.txt）。
-4422. 公告催化窄门复核：548季报epsTTM负转正×低位冷票纸面台账状态与新披露扫描，无新披露HOLD 0行。 交付 research/helper/4422_topic/（report.md固定表头＋run.py＋output.txt）。
-4423. 评分板<60台账12-16首采执行：09:00-09:25只读采集，窗未到/过期fail-closed 0行。 交付 research/helper/4423_topic/（report.md固定表头＋run.py＋output.txt）。
-4424. premLT20台账12-16首日扫描入账：面板未更新HOLD 0行不造数。 交付 research/helper/4424_topic/（report.md固定表头＋run.py＋output.txt）。
-4425. DAILY_2026-12-15汇总更新：4401-4424打勾/过线候选状态/当日第一优先，并推research/helper/DAILY_2026-12-15.md。 交付 research/helper/4425_topic/（report.md、run.py、output.txt）。
+4421. 62纸面信号gap增量落完合并后五门正式复核（续4373）：gap_20261215落完合并入面板后重跑五门，满足才入账否则HOLD不造数。 交付 research/helper/4421_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 17:50 gap_20261215已落完3191行并合并入面板（max_date=2026-12-15）G1转pass，五门1/5继续HOLD（isST缺12-09至12-15共5日15957行、增量无isST列、npz止12-08、影子3只未核实），booked=0纸面0/30，formal_pass=0（4421_topic）。
+4422. 公告催化窄门复核：548季报epsTTM负转正×低位冷票纸面台账状态与新披露扫描，无新披露HOLD 0行。 交付 research/helper/4422_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 17:50 fin_bs最新pubDate仍2026-11-02、其后新披露0行、新转正事件0，纸面台账HOLD 0/30不造数，formal_pass=0（4422_topic）。
+4423. 评分板<60台账12-16首采执行：09:00-09:25只读采集，窗未到/过期fail-closed 0行。 交付 research/helper/4423_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 17:50 评分板12-16首采窗未到TARGET_WINDOW_NOT_YET_OPEN fail-closed 0行collect_days=0，不提前采不回填，formal_pass=0（4423_topic）。
+4424. premLT20台账12-16首日扫描入账：面板未更新HOLD 0行不造数。 交付 research/helper/4424_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 17:50 premLT20首日未到、面板至2026-12-08未达≥2026-12-15门槛（gap已并入日线至12-15但isST全空不计），HOLD入账0行不造数，formal_pass=0（4424_topic）。
+4425. DAILY_2026-12-15汇总更新：4401-4424打勾/过线候选状态/当日第一优先，并推research/helper/DAILY_2026-12-15.md。 交付 research/helper/4425_topic/（report.md、run.py、output.txt）。 ✅ 2026-12-15 17:50 DAILY汇总今日打勾602、本轮4421-4424全HOLD/fail-closed、无新单票过线62/548纸面0/30，DAILY_2026-12-15.md已推，第一优先isST缺口关闭后重跑62五门，formal_pass=0（4425_topic）。
+
+4426. 62纸面信号isST缺口关闭后五门正式复核（续4421）：isST补齐2026-12-09至12-15并npz延至信号日后重跑五门，满足才入账否则HOLD不造数。 交付 research/helper/4426_topic/（report.md固定表头＋run.py＋output.txt）。
+4427. 公告催化窄门复核（续4422）：548季报epsTTM负转正×低位冷票新披露扫描，fin_bs pubDate推进才入账，无新披露HOLD 0行。 交付 research/helper/4427_topic/（report.md固定表头＋run.py＋output.txt）。
+4428. 评分板<60台账12-16首采执行（续4423）：09:00-09:25只读采集全榜，窗未到/过期fail-closed 0行。 交付 research/helper/4428_topic/（report.md固定表头＋run.py＋output.txt）。
+4429. premLT20台账12-16首日扫描入账（续4424）：面板≥2026-12-15才扫描，面板未更新HOLD 0行不造数。 交付 research/helper/4429_topic/（report.md固定表头＋run.py＋output.txt）。
+4430. DAILY_2026-12-15汇总更新：4426-4429打勾/过线候选状态/当日第一优先，并推research/helper/DAILY_2026-12-15.md。 交付 research/helper/4430_topic/（report.md、run.py、output.txt）。
