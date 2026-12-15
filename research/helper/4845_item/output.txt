@@ -1,0 +1,48 @@
+HELPER 4845 declaration-template(4840) vs 62-ledger(4825) field alignment, check-only no booking
+source_decl=/home/hatch/workspace/goals/goal-4/hidden_files/helper-0637-1216/4840_item/declaration_template.csv sha256=a3e74c0635e721aba0ce0530b8fcda46a6e7c320dc7a59f50bcb1bfa9c8d93d3
+source_ledger62=/home/hatch/workspace/goals/goal-4/hidden_files/helper-20261216-0607/4825_item/output.txt sha256=7421ec534da5405fd0dfc72c37b23bf26d56078fcce4d648f13ea9b09bda2563
+decl_fields=23 ledger62_fields=10 decl_required=23
+decl declaration_version category=decl_only counterpart=- note=治理版本;62十字段无版本位
+decl ledger_header_version category=decl_only counterpart=- note=值=4836-28col,与62十字段表头不一致,套用62须新版本声明(未核实)
+decl candidate category=decl_only counterpart=- note=枚举548|632不含62,62入账会被拒,须扩枚举/升版(缺口冲突)
+decl date category=exact counterpart=date note=同义;声明更严YYYY-MM-DD,62演练曾用SYNTHETIC
+decl code category=exact counterpart=code note=同义;声明更严6位主板,62演练曾用SYN001合成码
+decl direction category=exact counterpart=direction note=buy|sell同义
+decl point_in_time_isST category=decl_only counterpart=- note=62缺此字段:点时isST无处落,缺失须fail-closed(关键缺口)
+decl bps_denominator category=approx counterpart=slippage_pct note=复合派生slippage_pct之一;仅p0927允许bps/100,旧bps分母未核实
+decl bps_sign_semantics category=approx counterpart=slippage_pct note=复合派生之一;adverse_positive|raw_signed_return,旧bps符号未核实
+decl bps_value category=approx counterpart=slippage_pct note=复合派生之一;bps单位,非百分点,封板可空
+decl conversion category=approx counterpart=slippage_pct note=复合派生之一;符号变换后bps/100=百分点
+decl p0927 category=exact counterpart=p0927 note=滑点分母价同义;声明另加时点/来源字段
+decl p0927_time category=decl_only counterpart=- note=62缺时点字段,09:27口径无处声明(缺口)
+decl p0927_source category=decl_only counterpart=- note=62缺价格源字段(缺口)
+decl p0932 category=exact counterpart=p0932 note=审计/成交时点价同义;声明另加时点/来源
+decl p0932_time category=decl_only counterpart=- note=62缺时点字段(缺口)
+decl p0932_source category=decl_only counterpart=- note=62缺价格源字段(缺口)
+decl fill_price category=exact counterpart=fill_price note=同义;封板声明留空/62为None,均非0,slippage=NA
+decl fill_source category=decl_only counterpart=- note=62缺成交来源:4825以p0932代理fill,代理性质在十字段内丢失(缺口)
+decl fill_time category=decl_only counterpart=- note=62缺成交时点字段(缺口)
+decl sealed_deferred category=exact counterpart=sealed_deferred note=0|1同义;1则NA不入账不计腿
+decl declarer category=decl_only counterpart=- note=治理:声明人,62无此位
+decl declared_at category=decl_only counterpart=- note=治理:入账前声明时点,62无此位
+ledger62 date category=exact counterpart=date note=
+ledger62 code category=exact counterpart=code note=
+ledger62 direction category=exact counterpart=direction note=
+ledger62 signal_price category=ledger_only counterpart=- note=声明无此字段:信号价仅审计、非滑点分母;若需审计留痕为声明侧缺口
+ledger62 p0927 category=exact counterpart=p0927 note=
+ledger62 p0932 category=exact counterpart=p0932 note=
+ledger62 fill_price category=exact counterpart=fill_price note=
+ledger62 slippage_pct category=approx counterpart=bps_denominator+bps_sign_semantics+bps_value+conversion note=声明无同名字段,由4个bps字段复合派生;百分点单位(0.10=0.10%),非小数0.0010,勿与bps混(100倍风险)
+ledger62 sealed_deferred category=exact counterpart=sealed_deferred note=
+ledger62 downgrade_mark category=ledger_only counterpart=- note=声明无此字段:派生量,未舍入slippage_pct严格>0.15才记1,不得由声明人自填
+counts decl exact=7 approx=4 decl_only=12
+counts ledger62 exact=7 approx=1 ledger_only=2
+coverage decl_mapped=11/23=0.4783 ledger62_mapped=8/10=0.8000
+unmapped_decl_only=declaration_version,ledger_header_version,candidate,point_in_time_isST,p0927_time,p0927_source,p0932_time,p0932_source,fill_source,fill_time,declarer,declared_at
+unmapped_ledger62_only=signal_price,downgrade_mark
+conflict candidate_allowed=548|632 excludes_62=1 ledger_header_version=4836-28col vs ledger62_cols=10
+units slippage_pct=percent_points(0.10 means 0.10%) bps_value=bps adverse_bps/100=slippage_pct only if denominator=p0927 after sign transform; legacy_bps_denominator=unverified legacy_bps_sign=unverified
+gaps_62_missing=point_in_time_isST,p0927_time,p0927_source,p0932_time,p0932_source,fill_source,fill_time,declaration_version,ledger_header_version,candidate,declarer,declared_at,bps_declaration(4 fields)
+gaps_declaration_missing=signal_price(audit-only),downgrade_mark(derived,strict>0.15 unrounded),slippage_pct(derived via bps composite)
+paper_62=0/30 booked=0 check_only=1 formal_pass=0 strategy_return_tested=0
+ALL_ASSERTIONS=PASS
