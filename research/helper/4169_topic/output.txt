@@ -1,0 +1,51 @@
+DATA rows=2316429 days=728 2023-12-12..2026-12-14 codes=3282 src=data-3y csv.gz
+CENTER limit>=9.8% & t-1,t-2无涨停 & rp60<=0.5 & 非ST & C>=3 & gap[-4%,-3%] 买t+1开盘卖t+2收盘 cost=0.5% trial_count=1(只描述)
+NOTE 涨停判定为涨幅>=9.8%近似: ST股5%涨停/新股无涨跌幅未单独建模(ST在t日剔除); prev_close为上一交易日close非官方preclose, 除权日差异未核实; turnover单位未核实(量级似%); 2026-12-09后amount/isST/turnover缺失
+FUNNEL(all t with t+2 in data) limit_first=31280 nonST_price3=29403 rp60_le_0.5=5603 gap_finite_cand=5595 band=110 no_exit_close=0
+RECON n_all=110 entry_range=2024-04-19..2026-12-09 vs4142_n=198 diff=-88 (4142含2021-23共78笔, 本数据2023-12-12起+60日预热, 预期少约该段)
+RECON_BY_YEAR 2024=16 2025=19 2026=75
+SEG 2024-25 n=35 entry_days=32 codes=33 cand_pre_gap=2284 band_hit%=1.53 cand_per_day=4.71 trades_per_day=0.072 seg_trading_days=485
+SEG 2024-25 net_mean%=+1.570 net_median%=+0.262 win%=54.3 p10%=-4.772 p90%=+9.404 reset_term=1.4569 dd=-0.1103 baskets=30
+SEG 2024-25 decomp entry_day_close_vs_open_mean%=+1.541 overnight_exit_mean%=+0.534 (毛, 未扣成本; 两段复利近似总毛收益)
+SEG 2024-25 sig_amt_median_yi=1.933 sig_amt_p25_yi=0.780 sig_amt_p75_yi=2.996 sig_amt_missing=0 entry_amt_median_yi=2.318 entry_amt_missing=0 amt_ratio20_median=2.409
+SEG 2024-25 sig_turn_median=6.583 sig_turn_p25=3.439 sig_turn_p75=9.114 sig_turn_missing=0 entry_turn_median=8.647 entry_turn_missing=0 (turnover单位未核实)
+SEG 2024-25 gap_mean%=-3.434 gap_median%=-3.509 gap_p25%=-3.605 gap_p75%=-3.159 gap_lt_-3.5%_share=51.4% (带内描述, 非阈值扫描)
+SEG 2024-25 rp60_median=0.379 sig_close_median=8.57 sig_ret_median%=+10.011
+SEG 2024-25 board sh60=20(57.1%) sz00=15(42.9%) prefix 001=1(2.9%) 002=14(40.0%) 600=10(28.6%) 601=1(2.9%) 603=6(17.1%) 605=3(8.6%) (无行业映射, 行业构成未核实)
+SEG 2024-25 mkt_daily_amt_median_yi=8336.6 mkt_amt_missing_days=0/485
+SEG 2026H1 n=22 entry_days=17 codes=22 cand_pre_gap=961 band_hit%=2.29 cand_per_day=8.28 trades_per_day=0.190 seg_trading_days=116
+SEG 2026H1 net_mean%=+1.487 net_median%=+0.057 win%=50.0 p10%=-5.174 p90%=+6.408 reset_term=1.1272 dd=-0.1741 baskets=16
+SEG 2026H1 decomp entry_day_close_vs_open_mean%=+1.920 overnight_exit_mean%=-0.003 (毛, 未扣成本; 两段复利近似总毛收益)
+SEG 2026H1 sig_amt_median_yi=3.365 sig_amt_p25_yi=2.169 sig_amt_p75_yi=8.351 sig_amt_missing=0 entry_amt_median_yi=5.695 entry_amt_missing=0 amt_ratio20_median=1.796
+SEG 2026H1 sig_turn_median=5.734 sig_turn_p25=3.342 sig_turn_p75=9.022 sig_turn_missing=0 entry_turn_median=8.252 entry_turn_missing=0 (turnover单位未核实)
+SEG 2026H1 gap_mean%=-3.473 gap_median%=-3.470 gap_p25%=-3.687 gap_p75%=-3.285 gap_lt_-3.5%_share=45.5% (带内描述, 非阈值扫描)
+SEG 2026H1 rp60_median=0.338 sig_close_median=9.73 sig_ret_median%=+10.003
+SEG 2026H1 board sh60=9(40.9%) sz00=13(59.1%) prefix 000=4(18.2%) 002=9(40.9%) 600=6(27.3%) 603=3(13.6%) (无行业映射, 行业构成未核实)
+SEG 2026H1 mkt_daily_amt_median_yi=16564.1 mkt_amt_missing_days=0/116
+SEG 2026H2 n=53 entry_days=36 codes=53 cand_pre_gap=2350 band_hit%=2.26 cand_per_day=20.80 trades_per_day=0.469 seg_trading_days=113
+SEG 2026H2 net_mean%=-1.131 net_median%=-0.500 win%=45.3 p10%=-12.133 p90%=+7.316 reset_term=0.7132 dd=-0.3250 baskets=29
+SEG 2026H2 decomp entry_day_close_vs_open_mean%=+0.805 overnight_exit_mean%=-1.428 (毛, 未扣成本; 两段复利近似总毛收益)
+SEG 2026H2 sig_amt_median_yi=4.913 sig_amt_p25_yi=2.061 sig_amt_p75_yi=9.147 sig_amt_missing=0 entry_amt_median_yi=5.472 entry_amt_missing=1 amt_ratio20_median=1.776
+SEG 2026H2 sig_turn_median=5.886 sig_turn_p25=3.920 sig_turn_p75=9.435 sig_turn_missing=0 entry_turn_median=8.313 entry_turn_missing=1 (turnover单位未核实)
+SEG 2026H2 gap_mean%=-3.415 gap_median%=-3.391 gap_p25%=-3.651 gap_p75%=-3.181 gap_lt_-3.5%_share=41.5% (带内描述, 非阈值扫描)
+SEG 2026H2 rp60_median=0.322 sig_close_median=15.72 sig_ret_median%=+10.007
+SEG 2026H2 board sh60=33(62.3%) sz00=20(37.7%) prefix 000=1(1.9%) 001=5(9.4%) 002=14(26.4%) 600=15(28.3%) 601=1(1.9%) 603=15(28.3%) 605=2(3.8%) (无行业映射, 行业构成未核实)
+SEG 2026H2 mkt_daily_amt_median_yi=11294.5 mkt_amt_missing_days=4/113
+SEG ALL2024plus n=110 entry_days=85 codes=107 cand_pre_gap=5595 band_hit%=1.97 cand_per_day=7.84 trades_per_day=0.154 seg_trading_days=714
+SEG ALL2024plus net_mean%=+0.252 net_median%=-0.215 win%=49.1 p10%=-8.121 p90%=+8.262 reset_term=1.1713 dd=-0.3871 baskets=75
+SEG ALL2024plus decomp entry_day_close_vs_open_mean%=+1.262 overnight_exit_mean%=-0.519 (毛, 未扣成本; 两段复利近似总毛收益)
+SEG ALL2024plus sig_amt_median_yi=2.879 sig_amt_p25_yi=1.751 sig_amt_p75_yi=7.569 sig_amt_missing=0 entry_amt_median_yi=4.185 entry_amt_missing=1 amt_ratio20_median=1.865
+SEG ALL2024plus sig_turn_median=6.130 sig_turn_p25=3.564 sig_turn_p75=9.291 sig_turn_missing=0 entry_turn_median=8.259 entry_turn_missing=1 (turnover单位未核实)
+SEG ALL2024plus gap_mean%=-3.433 gap_median%=-3.433 gap_p25%=-3.668 gap_p75%=-3.185 gap_lt_-3.5%_share=45.5% (带内描述, 非阈值扫描)
+SEG ALL2024plus rp60_median=0.341 sig_close_median=12.27 sig_ret_median%=+10.007
+SEG ALL2024plus board sh60=62(56.4%) sz00=48(43.6%) prefix 000=5(4.5%) 001=6(5.5%) 002=37(33.6%) 600=31(28.2%) 601=2(1.8%) 603=24(21.8%) 605=5(4.5%) (无行业映射, 行业构成未核实)
+SEG ALL2024plus mkt_daily_amt_median_yi=10233.1 mkt_amt_missing_days=4/714
+MONTH 2026-07 n=18 net_mean%=-1.736 sig_amt_median_yi=4.924 sig_turn_median=4.142
+MONTH 2026-08 n=12 net_mean%=-0.671 sig_amt_median_yi=5.071 sig_turn_median=6.218
+MONTH 2026-09 n=2 net_mean%=-1.651 sig_amt_median_yi=2.496 sig_turn_median=7.723
+MONTH 2026-10 n=4 net_mean%=-0.649 sig_amt_median_yi=6.842 sig_turn_median=7.173
+MONTH 2026-11 n=13 net_mean%=+0.603 sig_amt_median_yi=5.364 sig_turn_median=9.269
+MONTH 2026-12 n=4 net_mean%=-5.642 sig_amt_median_yi=2.689 sig_turn_median=11.184
+REF4142(cache至2026-12-08,引4142报告) 全期n=198 mean%+0.916; 2024-25 n=43 mean%+1.525; 2026H1 n=24 mean%+1.344; 2026H2 n=53 mean%-1.248 term=0.6998
+NOTE 只描述归因: 未调参/未扫阈值/未跑五线与奇偶分半, 不报过线
+formal_pass=0
