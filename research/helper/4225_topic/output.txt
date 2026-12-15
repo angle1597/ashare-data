@@ -1,0 +1,43 @@
+DATA rows=2316429 days=728 2023-12-12..2026-12-14 codes_with_rows=3282 src=data-3y csv.gz universe3446_ref=4160/4161疑似退市171/3446(定义未核实,本项不复现该定义)
+DEF 疑似退市/长缺席=末60交易日无行(事后); 长停=相邻行序号差>=20; everST=PIT isST曾=1; 官方退市日未核实
+PIT isST缺失不回填: isST缺失日不合格(fail-closed); 剔除敏感性为事后剔除诊断,非可交易过滤
+ISST last_observed_day=2026-12-08 missing_days=2026-12-09,2026-12-10,2026-12-11,2026-12-14 n_missing=4 st_count_last=140
+UNIVERSE codes=3282 suspected_delisted_longabsent60=84(2.56%) absent_at_end=91(2.77%) everST=336(10.24%) longhalt20=37(1.13%) longhalt10=166 union=350(10.66%)
+OVERLAP suspected&everST=74 suspected&longhalt20=28 everST&longhalt20=33 suspected_notST=10
+ST_TRANSITION adjacent_days 戴帽0to1=163 codes=158 摘帽1to0=34 codes=34 total=197
+ST_TRANSITION across_gap(停牌/缺行跨越,时点未核实) total=239 戴帽=87 摘帽=152
+ST_SHARE daily_mean%=3.7941 last%=4.3860 max%=5.8472
+EW baseline_all terminal=1.118177 baseline_to_isST_last(2026-12-08)=1.098893
+EW pit_nonST_only terminal=1.116467 diff_vs_trunc%=+1.5992 avg_codes=3043 active_days=723 note=isST缺失日无成分收益记0
+EW excl_suspected codes_excl=84 terminal=1.153346 diff_vs_baseline%=+3.1453 avg_codes=3150
+EW excl_everST codes_excl=336 terminal=1.164024 diff_vs_baseline%=+4.1002 avg_codes=2893
+EW excl_longhalt20 codes_excl=37 terminal=1.129040 diff_vs_baseline%=+0.9716 avg_codes=3158
+EW excl_union codes_excl=350 terminal=1.165898 diff_vs_baseline%=+4.2678 avg_codes=2886
+W4 trades=110 unique_codes=107 entry_range=2024-04-19..2026-12-09 terminal_baseline=1.018906 net_mean%=+0.2521
+W4 suspected trades=1/110(0.91%) unique_codes=1/107(0.93%) terminal_excl=1.056621 diff_vs_baseline%=+3.7016 hit_net_mean%=-3.5695
+W4 everST trades=17/110(15.45%) unique_codes=17/107(15.89%) terminal_excl=0.833430 diff_vs_baseline%=-18.2034 hit_net_mean%=+1.4320
+W4 longhalt20 trades=1/110(0.91%) unique_codes=1/107(0.93%) terminal_excl=1.056621 diff_vs_baseline%=+3.7016 hit_net_mean%=-3.5695
+W4 union trades=17/110(15.45%) unique_codes=17/107(15.89%) terminal_excl=0.833430 diff_vs_baseline%=-18.2034 hit_net_mean%=+1.4320
+W4 st_during_holding=0/110 dai_after_entry_in_panel=11/110
+C62 cand_stock_days=3286 cand_days=550 burst_gt20_days=16 unique_cand_codes=536 first_cand_day=2024-06-13 elig_last_isST_day=2822 elig_after_isST_missing=0
+C62 cand suspected stock_days=40/3286(1.22%) unique_codes=3/536(0.56%)
+C62 cand everST stock_days=426/3286(12.96%) unique_codes=65/536(12.13%)
+C62 cand longhalt20 stock_days=49/3286(1.49%) unique_codes=4/536(0.75%)
+C62 cand union stock_days=431/3286(13.12%) unique_codes=66/536(12.31%)
+C62 baseline terminal_median30=1.912530 p10=1.677323 trades_seed0=408
+C62 seed0 unique_trade_codes=284 entry_range=2024-06-14..2026-12-14
+C62 seed0_trades suspected trades=5/408(1.23%) unique_codes=1/284(0.35%)
+C62 seed0_trades everST trades=42/408(10.29%) unique_codes=31/284(10.92%)
+C62 seed0_trades longhalt20 trades=8/408(1.96%) unique_codes=3/284(1.06%)
+C62 seed0_trades union trades=44/408(10.78%) unique_codes=32/284(11.27%)
+C62 excl_suspected terminal_median30=1.887191 p10=1.691856 trades_seed0=405
+C62 excl_suspected diff_vs_baseline_median%=-1.3249
+C62 excl_everST terminal_median30=2.038990 p10=1.706021 trades_seed0=398
+C62 excl_everST diff_vs_baseline_median%=+6.6121
+C62 excl_longhalt20 terminal_median30=1.944458 p10=1.624157 trades_seed0=405
+C62 excl_longhalt20 diff_vs_baseline_median%=+1.6694
+C62 excl_union terminal_median30=2.019080 p10=1.755855 trades_seed0=398
+C62 excl_union diff_vs_baseline_median%=+5.5711
+NOTE 退市最终损失(末收盘后归零/整理期)面板内未核实, EW/W4/62终值均未计该段; 疑似定义事后, 剔除版不可交易
+NOTE 62为短面板复刻(2024-06起候选), 非全期62终值复现; 与4160/4161的171/3446定义差异未核实
+formal_pass=0
