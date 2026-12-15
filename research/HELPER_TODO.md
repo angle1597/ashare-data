@@ -4212,11 +4212,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 4098. W4滑点敏感：0.25/0.5/1%三档＋竞价价偏移0.3%。交付 research/helper/4098_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。 ✅ 2026-12-15 09:31 成本0.25/0.5/1%终值3.7677/2.7015/1.3854、2026三档全<1、平衡成本2026段-0.026%，formal_pass=0（4098_topic）。
 4099. W4资金容量：5万/20万/100万按当日成交额5%上限的可成交比例。交付 research/helper/4099_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。 ✅ 2026-12-15 09:31 全天5%上限5万/20万从不绑定、100万仅1/198笔绑定，竞价容量冲击未核实，formal_pass=0（4099_topic）。
 4100. W4逐年拆分与最差年份回撤，含退市股。交付 research/helper/4100_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。 ✅ 2026-12-15 09:31 逐年因子2026=0.7842最差且回撤-0.3871为全期最大、退市股4笔真实执行，formal_pass=0（4100_topic）。
-4101. 冷门池×低换手分位交叉：主板、非ST、≥3元，持1日/3日/5日。交付 research/helper/4101_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
-4102. 最近财报不亏口径泄露检查：财报披露日对齐（公告日而非报告期）。交付 research/helper/4102_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
-4103. 随机对照重抽1000次：62规则 vs 同数量随机主板票的收益分布分位。交付 research/helper/4103_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
-4104. K1/K2考题复算复核：用当前数据重跑并写入偏差说明。交付 research/helper/4104_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
-4105. 滚动样本外：62规则12个月训练/3个月测试窗口逐窗结果。交付 research/helper/4105_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
+4101. 冷门池×低换手分位交叉：主板、非ST、≥3元，持1日/3日/5日。交付 research/helper/4101_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。 ✅ 2026-12-15 09:46 最低换手Q1持1/3/5终值0.8075/0.9138/1.0174最弱、Q2×H5五线5/5但奇4/5偶1/5降级，formal_pass=0（4101_topic）。
+4102. 最近财报不亏口径泄露检查：财报披露日对齐（公告日而非报告期）。交付 research/helper/4102_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。 ✅ 2026-12-15 09:46 报告期对齐357/6258股日结论相反、终值虚高+0.1894禁用报告期对齐，formal_pass=0（4102_topic）。
+4103. 随机对照重抽1000次：62规则 vs 同数量随机主板票的收益分布分位。交付 research/helper/4103_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。 ✅ 2026-12-15 09:46 新种子重抽1000次实际2.7307居99.70分位p=0.0040、Bonferroni校正后1.0000，formal_pass=0（4103_topic）。
+4104. K1/K2考题复算复核：用当前数据重跑并写入偏差说明。交付 research/helper/4104_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。 ✅ 2026-12-15 09:46 K1/K2原窗零漂移、延伸至12-14后K2扣成本1.4406越带上沿偏差归因数据延伸，formal_pass=0（4104_topic）。
+4105. 滚动样本外：62规则12个月训练/3个月测试窗口逐窗结果。交付 research/helper/4105_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。 ✅ 2026-12-15 09:46 滚动20窗测试拼接中位2.4010但2026四窗仅0.9174、训练系统性强于测试，formal_pass=0（4105_topic）。
 4106. T+1与涨跌停约束敏感：次日跌停卖不出的比例与损失估计。交付 research/helper/4106_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
 4107. 连板/首板评分板排除规则回测：评分<60排除对基线回撤的影响。交付 research/helper/4107_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
 4108. 北向持股季度版与冷门池交叉重做（若数据仍0行则标注未做）。交付 research/helper/4108_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
