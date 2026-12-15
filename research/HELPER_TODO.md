@@ -4513,3 +4513,24 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 4375. premLT20台账12-16首日扫描入账（续4370）：按4168/4183规格扫描，面板未更新则HOLD标0行不造数。 交付 research/helper/4375_topic/（report.md固定表头＋run.py＋output.txt）。
 4376. 评分板<60台账12-16首采执行（续4371）：09:00-09:25只读采集全榜，过期版整日拒绝、无可核实数据fail-closed标0行。 交付 research/helper/4376_topic/（report.md固定表头＋run.py＋output.txt）。
 4377. DAILY_2026-12-15汇总更新：4373-4376打勾/过线候选状态/当日第一优先，并推research/helper/DAILY_2026-12-15.md。 交付 research/helper/4377_topic/（report.md、run.py、output.txt）。
+
+4401. 62冷门池按市值五分位拆分：分五档看0.5%终值、周t值、两段，判定收益是否只来自小市值，扣0.5%，含退市、T+1、涨跌停限制，按周等权t值、两段、对照组，数字须从脚本输出复制。 交付 research/helper/4401_topic/（report.md固定表头＋run.py＋output.txt）。
+4402. 62冷门池按上市年限拆分：上市<3年/3-10年/>10年分档，同口径，扣0.5%，含退市、T+1、涨跌停限制，按周等权t值、两段、对照组，数字须从脚本输出复制。 交付 research/helper/4402_topic/（report.md固定表头＋run.py＋output.txt）。
+4403. 62冷门池按行业拆分：申万一级行业逐一看贡献，剔除最大贡献行业后终值，扣0.5%，含退市、T+1、涨跌停限制，按周等权t值、两段、对照组，数字须从脚本输出复制。 交付 research/helper/4403_topic/（report.md固定表头＋run.py＋output.txt）。
+4404. 62冷门池入选当日大盘状态条件：指数在/不在MA60上方分档，只判定不调参，扣0.5%，含退市、T+1、涨跌停限制，按周等权t值、两段、对照组，数字须从脚本输出复制。 交付 research/helper/4404_topic/（report.md固定表头＋run.py＋output.txt）。
+4405. 62冷门池持仓期1/3/5/10日全曲线：同一信号扣0.5%终值与回撤对比，找是否平台，扣0.5%，含退市、T+1、涨跌停限制，按周等权t值、两段、对照组，数字须从脚本输出复制。 交付 research/helper/4405_topic/（report.md固定表头＋run.py＋output.txt）。
+4406. 62冷门池逐月收益热力表：2021-2026每月净收益与入选数，标出贡献最集中的6个月，扣0.5%，含退市、T+1、涨跌停限制，按周等权t值、两段、对照组，数字须从脚本输出复制。 交付 research/helper/4406_topic/（report.md固定表头＋run.py＋output.txt）。
+4407. 62冷门池剔除前10大赢家后终值：逐步剔除1/5/10笔最大盈利后终值，检验是否靠少数极端票，扣0.5%，含退市、T+1、涨跌停限制，按周等权t值、两段、对照组，数字须从脚本输出复制。 交付 research/helper/4407_topic/（report.md固定表头＋run.py＋output.txt）。
+4408. 62冷门池随机同数量选股对照1000次：同日同数量随机主板票，给出实盘排名分位，扣0.5%，含退市、T+1、涨跌停限制，按周等权t值、两段、对照组，数字须从脚本输出复制。 交付 research/helper/4408_topic/（report.md固定表头＋run.py＋output.txt）。
+4409. W4中心格12-14起新信号逐日台账：只记真实新信号，不回补；累计笔数与净均值，扣0.5%，含退市、T+1、涨跌停限制，按周等权t值、两段、对照组，数字须从脚本输出复制。 交付 research/helper/4409_topic/（report.md固定表头＋run.py＋output.txt）。
+4410. W4成本压力：单边0.75%与1%：中心格在更高成本下终值与t值，扣0.5%，含退市、T+1、涨跌停限制，按周等权t值、两段、对照组，数字须从脚本输出复制。 交付 research/helper/4410_topic/（report.md固定表头＋run.py＋output.txt）。
+4411. W4容量估算：按成交额1%/2%参与率，5万/20万/50万资金可成交比例，扣0.5%，含退市、T+1、涨跌停限制，按周等权t值、两段、对照组，数字须从脚本输出复制。 交付 research/helper/4411_topic/（report.md固定表头＋run.py＋output.txt）。
+4412. W4与62信号重合度：同日同票重合比例与合并组合终值，扣0.5%，含退市、T+1、涨跌停限制，按周等权t值、两段、对照组，数字须从脚本输出复制。 交付 research/helper/4412_topic/（report.md固定表头＋run.py＋output.txt）。
+4413. K2主板等权基准每年重算：2021-2026逐年等权收益与回撤，附可复跑命令，作为所有对照组统一基准，扣0.5%，含退市、T+1、涨跌停限制，按周等权t值、两段、对照组，数字须从脚本输出复制。 交付 research/helper/4413_topic/（report.md固定表头＋run.py＋output.txt）。
+4414. 涨停买不进过滤的敏感性：一字板/封单比阈值变化对终值影响，给出保守口径，扣0.5%，含退市、T+1、涨跌停限制，按周等权t值、两段、对照组，数字须从脚本输出复制。 交付 research/helper/4414_topic/（report.md固定表头＋run.py＋output.txt）。
+4415. 退市股处理核对：抽10只退市股，核对退市前最后价格与收益记账，写明漏洞，扣0.5%，含退市、T+1、涨跌停限制，按周等权t值、两段、对照组，数字须从脚本输出复制。 交付 research/helper/4415_topic/（report.md固定表头＋run.py＋output.txt）。
+4416. ST判定时点核对：用当时ST状态而非当前状态，抽20只核对并报告差异数，扣0.5%，含退市、T+1、涨跌停限制，按周等权t值、两段、对照组，数字须从脚本输出复制。 交付 research/helper/4416_topic/（report.md固定表头＋run.py＋output.txt）。
+4417. 复权与分红处理核对：随机15只含分红送转股，核对收益与复权价一致性，扣0.5%，含退市、T+1、涨跌停限制，按周等权t值、两段、对照组，数字须从脚本输出复制。 交付 research/helper/4417_topic/（report.md固定表头＋run.py＋output.txt）。
+4418. 全库已打勾项汇总表：列出所有已完成项：终值中位、两段、t值、是否达标，生成research/helper/SUMMARY.md，扣0.5%，含退市、T+1、涨跌停限制，按周等权t值、两段、对照组，数字须从脚本输出复制。 交付 research/helper/4418_topic/（report.md固定表头＋run.py＋output.txt）。
+4419. 被证伪方向清单DEAD_LIST更新：每条写证伪的数字与路径，避免重复试验；累计试验数用于多重检验折扣，扣0.5%，含退市、T+1、涨跌停限制，按周等权t值、两段、对照组，数字须从脚本输出复制。 交付 research/helper/4419_topic/（report.md固定表头＋run.py＋output.txt）。
+4420. 多重检验折扣：按累计试验数对最优项t值做Bonferroni/BH折扣，给出还显著的项，扣0.5%，含退市、T+1、涨跌停限制，按周等权t值、两段、对照组，数字须从脚本输出复制。 交付 research/helper/4420_topic/（report.md固定表头＋run.py＋output.txt）。
