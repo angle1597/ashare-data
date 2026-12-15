@@ -4269,16 +4269,16 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 4148. 北向持股数据源可用性复查（code9701状态）并给出替代源清单。交付 research/helper/4148_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 11:23 北向单探针仍code9701服务器繁忙0行未重试，替代源6项可用性未核实，formal_pass=0（4148_topic）。
 4149. 股权激励草案公告 41项数据源核查：行权价溢价字段可得性。交付 research/helper/4149_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 11:23 激励草案本地无行权价/溢价字段核心分档n=0未核实，补数需按art_code解析正文，formal_pass=0（4149_topic）。
 4150. 龙虎榜回填进度核查：覆盖区间与缺口清单。交付 research/helper/4150_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 11:23 龙虎榜明细79126/席位758357行2021-01-04..2026-12-10无内部缺日，12-11后缺口未核实，formal_pass=0（4150_topic）。
-4151. 62候选 容量测算：按日成交额5%上限估算可承载资金。交付 research/helper/4151_topic/（report.md固定表头＋run.py＋output.txt）。
-4152. 62规则 参数邻域：价格门槛3元±0.5、财报门槛，各格扣0.5%终值中位。交付 research/helper/4152_topic/（report.md固定表头＋run.py＋output.txt）。
-4153. 62候选 涨停买不进比例逐年统计。交付 research/helper/4153_topic/（report.md固定表头＋run.py＋output.txt）。
-4154. 62候选 T+1后次日开盘滑点0.25/0.5/1%三档对比。交付 research/helper/4154_topic/（report.md固定表头＋run.py＋output.txt）。
-4155. 随机对照：62规则在同日同行业随机抽样1000次的终值分布及分位。交付 research/helper/4155_topic/（report.md固定表头＋run.py＋output.txt）。
-4156. 回购事件 滚动样本外（训练2021-23/测试2024-26）复核。交付 research/helper/4156_topic/（report.md固定表头＋run.py＋output.txt）。
-4157. 主板等权基准重算复核（K2口径1.41–1.44倍）并对比各策略超额。交付 research/helper/4157_topic/（report.md固定表头＋run.py＋output.txt）。
-4158. K1随机命中率复核：10日+50%事件随机率0.22%，对冷门池口径再算一次。交付 research/helper/4158_topic/（report.md固定表头＋run.py＋output.txt）。
-4159. 纸面期（12-14起）逐日收益与回测分布对比，判断是否落在95%区间。交付 research/helper/4159_topic/（report.md固定表头＋run.py＋output.txt）。
-4160. 退市股覆盖审计：样本中退市股数量与遇退市处理方式。交付 research/helper/4160_topic/（report.md固定表头＋run.py＋output.txt）。
+4151. 62候选 容量测算：按日成交额5%上限估算可承载资金。交付 research/helper/4151_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 11:28 62容量单槽≤成交额5%：可承载总资金中位口径1289万/p10口径575万，100万超限0、1000万超限34.61%，formal_pass=0（4151_topic）。
+4152. 62规则 参数邻域：价格门槛3元±0.5、财报门槛，各格扣0.5%终值中位。交付 research/helper/4152_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 11:28 62邻域3x3九格终值中位2.2271~3.4029基线2.7307复现，邻域不平坦最高格不挑优，formal_pass=0（4152_topic）。
+4153. 62候选 涨停买不进比例逐年统计。交付 research/helper/4153_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 11:28 62候选封涨停187/8423=2.22%、爆发门后124/6382=1.94%，逐年1.79/2.38/0.85/2.47/2.30/1.75%，formal_pass=0（4153_topic）。
+4154. 62候选 T+1后次日开盘滑点0.25/0.5/1%三档对比。交付 research/helper/4154_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 11:28 62次日开盘滑点0/0.25/0.5/1%终值中位2.6066/1.9663/1.4851/0.8501，对滑点极敏感真实滑点未核实，formal_pass=0（4154_topic）。
+4155. 随机对照：62规则在同日同行业随机抽样1000次的终值分布及分位。交付 research/helper/4155_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 11:28 同日随机1000次中位0.7958，62中位2.7307处99.90分位仅1/1000达到，行业中性未核实不解除样本外/滑点问题，formal_pass=0（4155_topic）。
+4156. 回购事件 滚动样本外（训练2021-23/测试2024-26）复核。交付 research/helper/4156_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 11:28 回购训练2021-23超额为负测试2024-26转正符号翻转非样本外成立，唯premLT20排雷两段同负，formal_pass=0（4156_topic）。
+4157. 主板等权基准重算复核（K2口径1.41–1.44倍）并对比各策略超额。交付 research/helper/4157_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 11:28 等权FILT毛1.5202成本版1.4140复现3039，1.41-1.44为旧口径，formal_pass=0（4157_topic）。
+4158. K1随机命中率复核：10日+50%事件随机率0.22%，对冷门池口径再算一次。交付 research/helper/4158_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 11:28 K1随机1519/687993=0.2208%复现，冷门池同窗0.1455%只观察，formal_pass=0（4158_topic）。
+4159. 纸面期（12-14起）逐日收益与回测分布对比，判断是否落在95%区间。交付 research/helper/4159_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 11:28 纸面12-14/15收益0落回测95%区间[-2.93%,+3.18%]但空仓恒0无信息量0/30，formal_pass=0（4159_topic）。
+4160. 退市股覆盖审计：样本中退市股数量与遇退市处理方式。交付 research/helper/4160_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 11:28 疑似退市/长停171/3446保留宇宙，交易2.00%涉及此类股0笔熬到退市，官方退市日未核实，formal_pass=0（4160_topic）。
 4161. 真实ST剔除审计：ST名单来源与时点（PIT）核对。交付 research/helper/4161_topic/（report.md固定表头＋run.py＋output.txt）。
 4162. 月度诚实复核模板：写出可复跑命令与数字来源。交付 research/helper/4162_topic/（report.md固定表头＋run.py＋output.txt）。
 4163. 失败方向清单汇总：已证伪方向、证伪证据路径。交付 research/helper/4163_topic/（report.md固定表头＋run.py＋output.txt）。
