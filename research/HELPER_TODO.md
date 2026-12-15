@@ -4258,3 +4258,29 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 4138. isST快照落盘与台账更新（续）：按4133台账追加新行核连续计数（403/429停，非PIT不回填）。交付 research/helper/4138_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
 4139. 评分板排除记录实跑（续）：按4134预注册口径记录首板评分<60排除（无当日板标未核实不造数，只作排除）。交付 research/helper/4139_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
 4140. DAILY_2026-12-15汇总更新：4136-4139打勾/过线候选状态/当日第一优先。交付 research/helper/4140_topic/（report.md、run.py、output.txt）。
+
+4141. 62冷门池候选数逐日台账（12-15起）：记候选数/门状态/扣0.5%纸面收益，不下单。交付 research/helper/4141_topic/（report.md固定表头＋run.py＋output.txt）。
+4142. W4晚段衰减判别续：固定中心格只记录，按月分段对比衰减。交付 research/helper/4142_topic/（report.md固定表头＋run.py＋output.txt）。
+4143. buyback 排除2024后按年度/行业分层稳健性（扣0.5%、对照组、t值）。交付 research/helper/4143_topic/（report.md固定表头＋run.py＋output.txt）。
+4144. premLT20 排雷：按市值三档分层看误杀率。交付 research/helper/4144_topic/（report.md固定表头＋run.py＋output.txt）。
+4145. isST快照台账续追加并核连续计数。交付 research/helper/4145_topic/（report.md固定表头＋run.py＋output.txt）。
+4146. 评分板排除记录续：评分<60排除后对照组收益差。交付 research/helper/4146_topic/（report.md固定表头＋run.py＋output.txt）。
+4147. 竞价快照成本实测续：9:25快照填充率与滑点分布。交付 research/helper/4147_topic/（report.md固定表头＋run.py＋output.txt）。
+4148. 北向持股数据源可用性复查（code9701状态）并给出替代源清单。交付 research/helper/4148_topic/（report.md固定表头＋run.py＋output.txt）。
+4149. 股权激励草案公告 41项数据源核查：行权价溢价字段可得性。交付 research/helper/4149_topic/（report.md固定表头＋run.py＋output.txt）。
+4150. 龙虎榜回填进度核查：覆盖区间与缺口清单。交付 research/helper/4150_topic/（report.md固定表头＋run.py＋output.txt）。
+4151. 62候选 容量测算：按日成交额5%上限估算可承载资金。交付 research/helper/4151_topic/（report.md固定表头＋run.py＋output.txt）。
+4152. 62规则 参数邻域：价格门槛3元±0.5、财报门槛，各格扣0.5%终值中位。交付 research/helper/4152_topic/（report.md固定表头＋run.py＋output.txt）。
+4153. 62候选 涨停买不进比例逐年统计。交付 research/helper/4153_topic/（report.md固定表头＋run.py＋output.txt）。
+4154. 62候选 T+1后次日开盘滑点0.25/0.5/1%三档对比。交付 research/helper/4154_topic/（report.md固定表头＋run.py＋output.txt）。
+4155. 随机对照：62规则在同日同行业随机抽样1000次的终值分布及分位。交付 research/helper/4155_topic/（report.md固定表头＋run.py＋output.txt）。
+4156. 回购事件 滚动样本外（训练2021-23/测试2024-26）复核。交付 research/helper/4156_topic/（report.md固定表头＋run.py＋output.txt）。
+4157. 主板等权基准重算复核（K2口径1.41–1.44倍）并对比各策略超额。交付 research/helper/4157_topic/（report.md固定表头＋run.py＋output.txt）。
+4158. K1随机命中率复核：10日+50%事件随机率0.22%，对冷门池口径再算一次。交付 research/helper/4158_topic/（report.md固定表头＋run.py＋output.txt）。
+4159. 纸面期（12-14起）逐日收益与回测分布对比，判断是否落在95%区间。交付 research/helper/4159_topic/（report.md固定表头＋run.py＋output.txt）。
+4160. 退市股覆盖审计：样本中退市股数量与遇退市处理方式。交付 research/helper/4160_topic/（report.md固定表头＋run.py＋output.txt）。
+4161. 真实ST剔除审计：ST名单来源与时点（PIT）核对。交付 research/helper/4161_topic/（report.md固定表头＋run.py＋output.txt）。
+4162. 月度诚实复核模板：写出可复跑命令与数字来源。交付 research/helper/4162_topic/（report.md固定表头＋run.py＋output.txt）。
+4163. 失败方向清单汇总：已证伪方向、证伪证据路径。交付 research/helper/4163_topic/（report.md固定表头＋run.py＋output.txt）。
+4164. 00_index.md 索引更新：列出research/下所有帮手文件及状态。交付 research/helper/4164_topic/（report.md固定表头＋run.py＋output.txt）。
+4165. DAILY_2026-12-15收盘汇总：打勾状态/第一优先/风险。交付 research/helper/4165_topic/（report.md固定表头＋run.py＋output.txt）。
