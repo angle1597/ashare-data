@@ -1,0 +1,57 @@
+panel (1500, 3446) 2020-09-28..2026-12-08 syms=3446 meta_rows=3397 meta_not_in_panel=0 panel_not_in_meta=49
+funnel: meta status0+outDate=203
+eligible=175 excl={'not_in_panel': 0, 'out_before_window': 26, 'out_after_window': 0, 'no_traded_day': 2}
+all-elig last_traded->outDate gap days: min=1 med=9 max=81 gap<0(last after out)=0 gap>60=9
+all-elig traded rows AFTER outDate total=0; finite-close rows after last traded day total=2007
+all-elig last close (panel, rough-adj?): med=0.430 <1yuan=148/175 <0.5=98 min=0.140 max=18.850
+
+seed=4415 sample10=['sh600260', 'sh600705', 'sh600804', 'sh600811', 'sh600890', 'sh605081', 'sz000413', 'sz000627', 'sz000662', 'sz002898']
+
+=== 抽样10只逐只核对 ===
+sh600260 *ST凯乐 outDate=2023-02-15 status=0 last_traded=2023-02-02 gap_out_minus_last=13d post_out_traded_rows=0 tail_finite_close_rows=9
+   panel_close: -60td 2022-11-02=2.360  -20td 2022-12-28=1.020  -5td 2023-01-19=0.610  last=0.470  last_vol=722241 isST_last=True close_bs_last=0.470
+   ret -60td->last=-80.1%  -20td->last=-53.9%  -5td->last=-23.0%  | 记账: ffill冻结=-80.1% 归零=-100% 剔除=不计
+   csv3y: 窗口内无行(最后成交早于2023-12-12或无数据,未核实)
+sh600705 中航产融 outDate=2025-05-27 status=0 last_traded=2025-04-02 gap_out_minus_last=55d post_out_traded_rows=0 tail_finite_close_rows=0
+   panel_close: -60td 2024-12-27=3.820  -20td 2025-03-04=3.400  -5td 2025-03-25=3.410  last=3.470  last_vol=8281877 isST_last=False close_bs_last=3.470
+   ret -60td->last=-9.2%  -20td->last=2.1%  -5td->last=1.8%  | 记账: ffill冻结=-9.2% 归零=-100% 剔除=不计
+   csv3y_last=2025-04-02 close=3.47 vol=828187721.0
+sh600804 退市鹏博 outDate=2025-07-03 status=0 last_traded=2025-06-30 gap_out_minus_last=3d post_out_traded_rows=0 tail_finite_close_rows=0
+   panel_close: -60td 2025-02-24=0.920  -20td 2025-04-22=0.400  -5td 2025-06-23=0.180  last=0.140  last_vol=1417032 isST_last=False close_bs_last=0.140
+   ret -60td->last=-84.8%  -20td->last=-65.0%  -5td->last=-22.2%  | 记账: ffill冻结=-84.8% 归零=-100% 剔除=不计
+   csv3y_last=2025-06-30 close=0.14 vol=141703244.0
+sh600811 *ST东方 outDate=2025-04-30 status=0 last_traded=2025-04-14 gap_out_minus_last=16d post_out_traded_rows=0 tail_finite_close_rows=12
+   panel_close: -60td 2025-01-08=2.120  -20td 2025-03-13=1.020  -5td 2025-04-07=0.450  last=0.360  last_vol=8242333 isST_last=True close_bs_last=0.360
+   ret -60td->last=-83.0%  -20td->last=-64.7%  -5td->last=-20.0%  | 记账: ffill冻结=-83.0% 归零=-100% 剔除=不计
+   csv3y_last=2025-04-30 close=0.36 vol=
+sh600890 退市中房 outDate=2022-06-21 status=0 last_traded=2022-06-15 gap_out_minus_last=6d post_out_traded_rows=0 tail_finite_close_rows=0
+   panel_close: -60td 2022-02-22=0.575  -20td 2022-04-21=0.387  -5td 2022-06-08=0.300  last=0.360  last_vol=170261 isST_last=False close_bs_last=0.360
+   ret -60td->last=-37.4%  -20td->last=-6.9%  -5td->last=20.0%  | 记账: ffill冻结=-37.4% 归零=-100% 剔除=不计
+   csv3y: 窗口内无行(最后成交早于2023-12-12或无数据,未核实)
+sh605081 退市太和 outDate=2026-07-03 status=0 last_traded=2026-06-29 gap_out_minus_last=4d post_out_traded_rows=0 tail_finite_close_rows=0
+   panel_close: -60td 2026-02-24=2.008  -20td 2026-04-22=1.303  -5td 2026-06-22=0.380  last=0.400  last_vol=52720 isST_last=False close_bs_last=0.400
+   ret -60td->last=-80.1%  -20td->last=-69.3%  -5td->last=5.3%  | 记账: ffill冻结=-80.1% 归零=-100% 剔除=不计
+   csv3y_last=2026-06-29 close=0.4 vol=5272000.0
+sz000413 ST旭电 outDate=2024-10-11 status=0 last_traded=2024-08-14 gap_out_minus_last=58d post_out_traded_rows=0 tail_finite_close_rows=35
+   panel_close: -60td 2024-03-12=1.800  -20td 2024-07-17=1.000  -5td 2024-08-07=0.470  last=0.370  last_vol=418630 isST_last=True close_bs_last=0.370
+   ret -60td->last=-79.4%  -20td->last=-63.0%  -5td->last=-21.3%  | 记账: ffill冻结=-79.4% 归零=-100% 剔除=不计
+   csv3y_last=2024-10-11 close=0.37 vol=
+sz000627 *ST天茂 outDate=2025-09-30 status=0 last_traded=2025-08-13 gap_out_minus_last=48d post_out_traded_rows=0 tail_finite_close_rows=33
+   panel_close: -60td 2025-03-11=3.840  -20td 2025-07-14=2.120  -5td 2025-08-04=1.390  last=1.580  last_vol=3645167 isST_last=True close_bs_last=1.580
+   ret -60td->last=-58.9%  -20td->last=-25.5%  -5td->last=13.7%  | 记账: ffill冻结=-58.9% 归零=-100% 剔除=不计
+   csv3y_last=2025-09-29 close=1.58 vol=
+sz000662 天夏退 outDate=2021-04-12 status=0 last_traded=2021-04-09 gap_out_minus_last=3d post_out_traded_rows=0 tail_finite_close_rows=0
+   panel_close: -60td 2020-12-01=0.888  -20td 2021-03-11=0.220  -5td 2021-04-01=0.210  last=0.250  last_vol=542640 isST_last=False close_bs_last=0.250
+   ret -60td->last=-71.8%  -20td->last=13.6%  -5td->last=19.0%  | 记账: ffill冻结=-71.8% 归零=-100% 剔除=不计
+   csv3y: 窗口内无行(最后成交早于2023-12-12或无数据,未核实)
+sz002898 赛隆退 outDate=2026-07-17 status=0 last_traded=2026-07-16 gap_out_minus_last=1d post_out_traded_rows=0 tail_finite_close_rows=0
+   panel_close: -60td 2026-02-25=0.476  -20td 2026-04-23=0.427  -5td 2026-07-09=0.340  last=0.370  last_vol=99122 isST_last=False close_bs_last=0.370
+   ret -60td->last=-22.3%  -20td->last=-13.3%  -5td->last=8.8%  | 记账: ffill冻结=-22.3% 归零=-100% 剔除=不计
+   csv3y_last=2026-07-16 close=0.37 vol=9912194.0
+
+抽样10只 -60td->last (ffill口径): median=-75.6% mean=-60.7% min=-84.8% max=-9.2% 亏>50%=7/10
+同10只若归零记账: 每笔-100%; 若剔除记账: 10笔全部从样本消失, 组合收益被系统性抬高(方向确定,幅度取决于权重,未核实)
+formal_pass=0
+tail finite rows: frozen_at_last_close=2007 moved=0
+panel_not_in_meta=49 of which traded_on_last_panel_day=0 example=['sh600001', 'sh600002', 'sh600005', 'sh600087', 'sh600102'] (退市身份未核实)
+panel_not_in_meta last_traded range=never..never never_traded=49
