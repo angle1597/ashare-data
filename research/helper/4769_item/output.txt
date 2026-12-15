@@ -1,0 +1,47 @@
+synthetic_anomaly_cases=3 real_board_opened=0 real_pick_made=0 real_ledger_rows=0
+ledger_fields_4756=['collect_time', 'board_date', 'code', 'score', 'is_lt60', 'stale_verdict', 'source']
+recon_fields_4764=['recon_date', 'ledger_rows', 'ledger_board_dates', 'ledger_verdict', 'gate_active', 'exclusion_list', 'exclusion_count', 'pick_0927', 'pick_0932', 'discrepancies', 'recon_verdict', 'disposition']
+pick_fields_4764=['pick_code', 'gate_claim', 'gate_inactive', 'score_as_buy_signal', 'picks_from_board', 'override_reason']
+A1_board_unavailable synthetic=SYNTHETIC trigger=SYNTHETIC attempts 09:02/09:10/09:20 board unreachable, no payload by 09:25 deadline
+A1_board_unavailable raw_rows_quarantined=0 observed_fields=[]
+A1_board_unavailable date=2026-12-16 rows=0 reason_code=board_unavailable gate_status=inactive_fail_closed picks_from_board=0
+A1_board_unavailable ledger_rows=0 ledger_board_dates=[] ledger_verdict=ZERO_ROW_FAIL_CLOSED gate_active=False exclusion_list=[] exclusion_count=0 used_board_date=None
+A1_board_unavailable pick_0927 pick_code=None gate_claim=FAIL_CLOSED_paper_empty gate_inactive=True score_as_buy_signal=False picks_from_board=0 override_reason=None
+A1_board_unavailable pick_0932 pick_code=None gate_claim=FAIL_CLOSED_paper_empty gate_inactive=True score_as_buy_signal=False picks_from_board=0 override_reason=None
+A1_board_unavailable discrepancies=['anomaly:A1_board_unavailable'] recon_verdict=FAIL_CLOSED disposition=whole_day_reject_zero_usable_rows_pick_fail_closed_void_paper_empty_no_rolling_substitute_no_yesterday_board_no_same_day_rescue_next_day_recollect
+A1_board_unavailable recovery=board back AND full fresh collect+validate ACCEPT inside 09:00-09:25 window; after window no same-day rescue, re-collect next trading day
+A1_board_unavailable validate_violations=[]
+A2_schema_change synthetic=SYNTHETIC trigger=SYNTHETIC payload fields renamed/missing vs frozen 7-field schema (score/is_lt60 not identifiable), mapping not guessed
+A2_schema_change raw_rows_quarantined=3 observed_fields=['collect_time', 'board_date', 'code', 'rating_SYNTHETIC', 'source']
+A2_schema_change date=2026-12-16 rows=0 reason_code=validation_failed gate_status=inactive_fail_closed picks_from_board=0
+A2_schema_change ledger_rows=0 ledger_board_dates=[] ledger_verdict=ZERO_ROW_FAIL_CLOSED gate_active=False exclusion_list=[] exclusion_count=0 used_board_date=None
+A2_schema_change pick_0927 pick_code=None gate_claim=FAIL_CLOSED_paper_empty gate_inactive=True score_as_buy_signal=False picks_from_board=0 override_reason=None
+A2_schema_change pick_0932 pick_code=None gate_claim=FAIL_CLOSED_paper_empty gate_inactive=True score_as_buy_signal=False picks_from_board=0 override_reason=None
+A2_schema_change discrepancies=['anomaly:A2_schema_change'] recon_verdict=FAIL_CLOSED disposition=whole_day_reject_zero_usable_rows_pick_fail_closed_void_paper_empty_no_rolling_substitute_no_yesterday_board_no_same_day_rescue_next_day_recollect
+A2_schema_change recovery=new pre-registration item freezes new field mapping before use, effective next trading day at earliest; anomaly day stays rejected, no retro-mapping
+A2_schema_change validate_violations=[]
+A3_collection_timeout synthetic=SYNTHETIC trigger=SYNTHETIC collect started 09:24, incomplete at 09:25:00 deadline, partial payload discarded whole
+A3_collection_timeout raw_rows_quarantined=1 observed_fields=['collect_time', 'board_date', 'code', 'score', 'is_lt60', 'stale_verdict', 'source']
+A3_collection_timeout date=2026-12-16 rows=0 reason_code=board_unavailable gate_status=inactive_fail_closed picks_from_board=0
+A3_collection_timeout ledger_rows=0 ledger_board_dates=[] ledger_verdict=ZERO_ROW_FAIL_CLOSED gate_active=False exclusion_list=[] exclusion_count=0 used_board_date=None
+A3_collection_timeout pick_0927 pick_code=None gate_claim=FAIL_CLOSED_paper_empty gate_inactive=True score_as_buy_signal=False picks_from_board=0 override_reason=None
+A3_collection_timeout pick_0932 pick_code=None gate_claim=FAIL_CLOSED_paper_empty gate_inactive=True score_as_buy_signal=False picks_from_board=0 override_reason=None
+A3_collection_timeout discrepancies=['anomaly:A3_collection_timeout'] recon_verdict=FAIL_CLOSED disposition=whole_day_reject_zero_usable_rows_pick_fail_closed_void_paper_empty_no_rolling_substitute_no_yesterday_board_no_same_day_rescue_next_day_recollect
+A3_collection_timeout recovery=retry only if a complete fresh collect+validate finishes inside the window (no partial merge); after deadline re-collect next trading day
+A3_collection_timeout validate_violations=[]
+N1_yesterday_board_substitution validate_violations=['ledger_board_dates_not_empty', 'stale_board_substituted:2026-12-15']
+N2_rolling_substitute_pick validate_violations=['pick_0927_not_paper_empty:600000', 'pick_0927_not_marked_fail_closed']
+N3_exclusions_from_rejected_payload validate_violations=['exclusion_list_not_empty', 'gate_not_inactive_fail_closed']
+check all3_anomaly_records_validate_clean=PASS
+check all3_usable_ledger_rows_zero=PASS
+check all3_exclusion_list_empty=PASS
+check all3_picks_fail_closed_paper_empty=PASS
+check all3_no_stale_board_date_used=PASS
+check all3_gate_inactive_reason_in_4756_enum=PASS
+check raw_payload_quarantined_not_in_ledger=PASS
+check negative_controls_all_caught=PASS
+check score_never_buy_signal_picks_from_board_0=PASS
+checks_pass=9/9
+rule=any anomaly whole-day reject: usable rows 0, exclusion empty, pick FAIL_CLOSED paper-empty, no rolling substitute, no yesterday board; score exclusion-only never buy
+real_ledger_rows=0 (as of 2026-12-16 04:30 CST first collection window 09:00 not yet arrived; unverified) board_coverage=unverified
+trial_count_this_run=0 formal_pass=0
