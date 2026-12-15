@@ -1,0 +1,26 @@
+PREREGISTERED point=fin_deductedNetProfit>0 PIT(pubDate<=signal_t-1) elig fail-closed; rest frozen as 4543 base; costs=0.25/0.5/1% weekly_t two_segments bench=PIT_mainboard_EW; audit only, no adoption; trials=1_attempted_point
+REFERENCE_4543 base_nofin term_med_cost05=2.7307 cand=6258/1182 week_t=1.819
+REFERENCE_4543 fin_epsTTM term_med_cost05=2.6975 cand=5347 week_t=1.970
+REFERENCE_4543 fin_netProfit term_med_cost05=2.5235 cand=5498 week_t=1.846
+REFERENCE_4543 fin_roeAvg term_med_cost05=2.2879 cand=5530 week_t=1.631
+FIN_BS path=18w-work/data/fin_bs.csv.gz rows=110761 codes=3397 pubDate_min=2018-04-04 pubDate_max=2026-11-02 statDate_max=2026-09-30
+FIN_BS columns=code,pubDate,statDate,roeAvg,npMargin,gpMargin,netProfit,epsTTM,MBRevenue,totalShare,liqaShare
+FIN_BS col=roeAvg finite_share=0.9802
+FIN_BS col=npMargin finite_share=0.9989
+FIN_BS col=gpMargin finite_share=0.9675
+FIN_BS col=netProfit finite_share=0.9993
+FIN_BS col=epsTTM finite_share=0.9983
+FIN_BS col=MBRevenue finite_share=0.4545
+FIN_BS col=totalShare finite_share=0.9983
+FIN_BS col=liqaShare finite_share=0.9801
+DEDUCTED_FIELD_IN_FIN_BS_CSV hits=NONE
+PARQUET fin_bs.parquet bytes=4296161 fin_like_columns=MBRevenue,epsTTM,gpMargin,liqaShare,netProfit,npMargin,roeAvg,totalShare deducted_hits=NONE
+PARQUET daily_bs.parquet bytes=194997967 fin_like_columns=roE deducted_hits=NONE
+FETCH_FIN path=ashare-data/fetch_fin.py fin_like_fields= deducted_hits=NONE
+SIGN_SHARE col=netProfit n=110680 pos_share=0.8117 neg_share=0.1883
+SIGN_SHARE col=epsTTM n=110574 pos_share=0.7988 neg_share=0.2012
+SIGN_SHARE col=roeAvg n=108565 pos_share=0.8212 neg_share=0.1788
+VERDICT deducted_field_found=False
+HOLD 扣非净利润字段在本地财报数据(fin_bs.csv.gz/fin_bs.parquet/daily_bs.parquet)与抓取脚本中均不存在; 按事前规则字段缺则HOLD、不造数、不用netProfit等代理; 本项回测未执行, 终值/周t/两段/对照差值均为未核实
+TRIALS attempted_points=1 (fin_deducted>0) executed_backtests=0 (field missing); reference anchors from 4543 not re-run; no threshold scan, no adoption
+formal_pass=0 (HOLD: deducted-profit field absent locally; frozen 62 unchanged, paper 0/30)
