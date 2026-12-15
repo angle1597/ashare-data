@@ -4235,8 +4235,14 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 4119. isST快照午后落盘与台账更新：按4113台账追加今日午后行核连续计数（403/429停，非PIT不回填）。交付 research/helper/4119_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。 ✅ 2026-12-15 10:16 午后快照3191/3191 name_has_ST=139 ST差异0、台账rows=3连续0/20，formal_pass=0（4119_topic）。
 4120. DAILY_2026-12-15汇总更新：4116-4119打勾/过线候选状态/当日第一优先。交付 research/helper/4120_topic/（report.md、run.py、output.txt）。 ✅ 2026-12-15 10:40 DAILY五十一更今日打勾335、过线候选1（3071带保留）正式主线0纸面0/30，formal_pass=0（4120_topic）。
 
-4121. 回购七格全量2101篇金额/溢价分档持20/60超额重测：按4091/4092口径扣0.5%、两段、对照组、周t，分半判定。交付 research/helper/4121_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
-4122. 62纸面傍晚信号复核：按4118口径复核信号门（isST/爆发日/候选数）fail-closed记账不下单。交付 research/helper/4122_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
-4123. isST快照傍晚落盘与台账更新：按4119台账追加今日傍晚行核连续计数（403/429停，非PIT不回填）。交付 research/helper/4123_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
-4124. 评分板傍晚排除记录实跑：按4114预注册口径记录今日首板评分<60排除（无当日板标未核实不造数，只作排除）。交付 research/helper/4124_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
-4125. DAILY_2026-12-15汇总更新：4121-4124打勾/过线候选状态/当日第一优先。交付 research/helper/4125_topic/（report.md、run.py、output.txt）。
+4121. 回购七格全量2101篇金额/溢价分档持20/60超额重测：按4091/4092口径扣0.5%、两段、对照组、周t，分半判定。交付 research/helper/4121_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。 ✅ 2026-12-15 10:43 全量2101篇H20超额+0.0040周t=-0.9230组合1.1851五线1/5奇5/5偶2/5、H60超额+0.0024五线0/5，4091子集5/5消失降级观察，formal_pass=0（4121_topic）。
+4122. 62纸面傍晚信号复核：按4118口径复核信号门（isST/爆发日/候选数）fail-closed记账不下单。交付 research/helper/4122_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。 ✅ 2026-12-15 10:42 正式信号0 NO_GO fail-closed、影子候选3只未核实与4118零变化纸面0/30，formal_pass=0（4122_topic）。
+4123. isST快照傍晚落盘与台账更新：按4119台账追加今日傍晚行核连续计数（403/429停，非PIT不回填）。交付 research/helper/4123_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。 ✅ 2026-12-15 10:44 傍晚快照3191/3191 name_has_ST=139 ST差异0、台账rows=4连续0/20变更0/3，formal_pass=0（4123_topic）。
+4124. 评分板傍晚排除记录实跑：按4114预注册口径记录今日首板评分<60排除（无当日板标未核实不造数，只作排除）。交付 research/helper/4124_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。 ✅ 2026-12-15 10:42 今日评分板无可核实数据fail-closed标未核实、真实积累0日，formal_pass=0（4124_topic）。
+4125. DAILY_2026-12-15汇总更新：4121-4124打勾/过线候选状态/当日第一优先。交付 research/helper/4125_topic/（report.md、run.py、output.txt）。 ✅ 2026-12-15 10:45 DAILY五十二更今日打勾340、过线候选1（3071带保留）正式主线0纸面0/30，formal_pass=0（4125_topic）。
+
+4126. 回购premLT20排雷过滤预注册规格：4121全量prem<20%两持有期全负，只写排除口径/适用宇宙/判据不测收益不作买入信号。交付 research/helper/4126_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
+4127. 62纸面夜间信号复核：按4122口径复核信号门（isST/爆发日/候选数）fail-closed记账不下单。交付 research/helper/4127_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
+4128. isST快照夜间落盘与台账更新：按4123台账追加今日夜间行核连续计数（403/429停，非PIT不回填）。交付 research/helper/4128_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
+4129. 回购全量2024事件簇去簇稳健性：4121事件剔2024年公告后H20/H60超额与周t，只描述不扫阈值不救活。交付 research/helper/4129_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
+4130. DAILY_2026-12-15汇总更新：4126-4129打勾/过线候选状态/当日第一优先。交付 research/helper/4130_topic/（report.md、run.py、output.txt）。
