@@ -1,0 +1,35 @@
+PANEL days=2020-09-28..2026-12-08 T=1500 N=3446
+NOTE isST面板轴末=2026-12-08，12-09后isST缺失fail-closed，纸面HOLD（沿4731/4721）
+LEDGER_CHECK patterns=5 found=30 template/example/dryrun/synth=19 other=11
+LEDGER_OTHER lines=5901 /home/hatch/workspace/goals/goal-4/hidden_files/helper-0557/400_pool_paper_log/paper_log.csv
+LEDGER_OTHER lines=14 /home/hatch/workspace/goals/goal-4/hidden_files/helper-loop/126_unchecked_ledger/ledger.csv
+LEDGER_OTHER lines=229 /home/hatch/workspace/goals/goal-4/hidden_files/helper-0507-1213/1319_cold-paper-ledger-2026/ledger.csv
+LEDGER_OTHER lines=229 /home/hatch/workspace/goals/goal-4/hidden_files/helper-0507-1213/1339_eps-twoleg-ledger-2026/ledger.csv
+LEDGER_OTHER lines=229 /home/hatch/workspace/goals/goal-4/hidden_files/helper-0507-1213/1340_w4-ledger-2026/ledger.csv
+LEDGER_OTHER lines=31 /home/hatch/workspace/goals/goal-4/hidden_files/helper-1917-1213/1836_task/ledger_holdings.csv
+LEDGER_OTHER lines=31 /home/hatch/workspace/goals/goal-4/hidden_files/helper-1917-1213/1836_task/ledger_recent_trades.csv
+LEDGER_OTHER lines=4 /home/hatch/workspace/goals/goal-4/hidden_files/helper-1917-1213/1836_task/ledger_candidates.csv
+LEDGER_OTHER lines=3 /home/hatch/workspace/goals/goal-4/hidden_files/helper-1327/2572_topic/ledger.csv
+LEDGER_OTHER lines=1 /home/hatch/workspace/goals/goal-4/hidden_files/paper-548/ledger.csv
+LEDGER_OTHER lines=6 /home/hatch/workspace/goals/goal-4/hidden_files/helper-20261215-1047/4128_task/ledger_4079_updated.csv
+NOTE other均为历史模拟/他题台账/空表（paper-548仅表头），无62真实滑点腿入账证据；核查范围外未核实
+PAPER_LEGS_REAL=0 PAPER_PROGRESS=0/30（沿4731/4752）
+VWAP_PROXY n=4723006 within_LH_frac=0.8930 vwap_over_close_median=1.001249 p10=0.989843 p90=1.198329
+NOTE VWAP代理约一成落在[L,H]外（V/amt单位不一致疑似，未核实），故预注册有效性门：界外腿不计判定
+DRILL sig_days=53 cand_total=117 burst_days=0 unbuyable_buy=2 legs=234 buy=117 sell=117
+FIELD[buy] n=117 signal_px=117 ref_px(next_open/exit_close)=117 proxy_raw=117 proxy_valid=117 executable=115 complete=115 complete_rate=0.9829
+FIELD[sell] n=117 signal_px=117 ref_px(next_open/exit_close)=117 proxy_raw=117 proxy_valid=117 executable=117 complete=117 complete_rate=1.0000
+FIELD[all] n=234 signal_px=234 ref_px(next_open/exit_close)=234 proxy_raw=234 proxy_valid=234 executable=232 complete=232 complete_rate=0.9915
+SLIP_DRILL[buy] n=115 one_sided_median_pct=0.1346 signed_median_pct=0.1346 one_sided_p90_pct=1.9635
+SLIP_DRILL[sell] n=117 one_sided_median_pct=0.0260 signed_median_pct=0.0260 one_sided_p90_pct=1.3692
+SLIP_DRILL[all] n=232 one_sided_median_pct=0.0378 signed_median_pct=0.0378 one_sided_p90_pct=1.7908
+JUDGE[A_real_paper_0legs] complete=0 buy=0 sell=0 verdict=HOLD_INSUFFICIENT_LEGS
+JUDGE[B_drill_29legs] complete=29 buy=15 sell=14 verdict=HOLD_INSUFFICIENT_LEGS
+JUDGE[C_drill_30legs_sell5] complete=30 buy=25 sell=5 verdict=HOLD_INSUFFICIENT_SIDE
+JUDGE[D_drill_balanced30] complete=30 buy=15 sell=15 median_one_sided_pct=0.4704 verdict=DOWNGRADE
+JUDGE[E_synthetic_median0.20pct] complete=30 buy=15 sell=15 median_one_sided_pct=0.2000 verdict=DOWNGRADE
+JUDGE[F_synthetic_median0.10pct] complete=30 buy=15 sell=15 median_one_sided_pct=0.1000 verdict=PASS_NO_DOWNGRADE
+JUDGE[G_synthetic_median0.15pct_boundary] complete=30 buy=15 sell=15 median_one_sided_pct=0.1500 verdict=PASS_NO_DOWNGRADE
+SCHEMA_FROZEN fields=leg_id,side,code,signal_date,signal_px,exec_date,ref_px(next_open|exit_close),proxy_px,proxy_valid,executable,isST_pit,slip_signed,slip_one_sided,complete
+RULE_FROZEN judge_only_if complete_legs>=30 and buy>=10 and sell>=10; downgrade_if median_one_sided>0.15%
+formal_pass=0 trial=0 paper=0/30 drill_only_no_entry
