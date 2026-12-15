@@ -1,0 +1,13 @@
+ITEM=4109 纸面跟踪周报模板+本周干跑一行
+SOURCES 4016日报/成本/滑点判据 4023台账18条 4028逐腿表0/30 4094候选数门状态(12-14 elig=2836影子3爆发余量17 isST 0/3191正式0;12-15无数据正式0)
+HEADER_N=13
+HEADER=周次|周区间|候选数(影子/正式)|门状态|正式信号数|本周进槽/平仓|本周毛收益|扣0.5%后本周净收益|累计净收益_NAV|纸面腿数进度|已平仓进度|判别进度(滑点/评估)|结论_缺口
+DRYRUN_ROW=2026-W51_PARTIAL|2026-12-14..2026-12-15(干跑,周未结束)|影子3(12-14:sh603380,sz001234,sz001368未核实;12-15无数据未核实)/正式0|isST缺失fail-closed(12-14 0/3191,12-15延续);爆发门未触发(3<=20,余量17)|0|0/0|0.000000(无交易全现金)|0.000000(0平仓,成本扣减0)|NAV=1.000000 累计0.000000 现金槽8/8|0/30(买0/10卖0/10)|0/80|滑点中位未核实 NOT_JUDGEABLE(S1未满);评估NOT_JUDGEABLE(E1未满80笔)|正式信号0 fail-closed,纸面0/30不下单;缺口=isST未补齐+成本公式未裁定
+WEEK=2026-W51_PARTIAL RANGE=2026-12-14..2026-12-15 FORMAL_SIGNALS=0 GATE=isST_fail_closed BURST=False margin=17
+CANDIDATES shadow_1214=3(sh603380,sz001234,sz001368未核实) shadow_1215=未核实 formal=0
+TRADES enter=0 close=0 gross=0.000000 net_after_0.5pct=0.000000 NAV=1.000000 cum_net=0.000000 cash_slots=8/8
+COST_FORMULA 4016=sell/buy*(1-0.005)-1 3079=hold_ret-0.005 diff=0.000500 UNRESOLVED(4023缺口9,本周0平仓不受影响)
+PROGRESS paper_legs=0/30 buy=0/10 sell=0/10 closed=0/80 slippage_median=未核实 slippage_verdict=NOT_JUDGEABLE eval_verdict=NOT_JUDGEABLE
+WROTE weekly_template.csv rows=1 weekly_template.md
+PARAM_CHANGES=0 NEW_TRIALS=0 orders=0 real_money=0
+formal_pass=0
