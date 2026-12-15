@@ -1,0 +1,85 @@
+4307 评分板<60台账近5日连续性与换手重叠度审计 (formal_pass=0, fail-closed)
+now_cst=2026-12-15 15:22:55 CST today_cst=2026-12-15 weekday=Tuesday
+trial_count=1 audit_only=1 backtest_run=0 browser_opened=0 backfill_attempted=0
+src_4254_output_exists=1 src_4254_report_exists=1
+src_4254_structured_ledger_files=0
+src_4254_ledger_rows=0
+src_4254_collect_days_accumulated=0
+src_4254_judgement_sample_excluded_lt60=0
+src_4254_judgement_sample_control_ge60=0
+src_4254_named_files=13
+src_4254_single_day_snapshots=1
+src_4254_other_docs=12
+src_4254_verdict=FAIL_CLOSED_NO_LEDGER
+src_4254_formal_pass_0=True
+src_4259_output_exists=1 src_4259_report_exists=1
+src_4259_structured_ledger_files=0
+src_4259_ledger_rows=0
+src_4259_collect_days=0
+src_4259_collect_days_accumulated=0
+src_4259_judgement_sample_excluded_lt60=0
+src_4259_judgement_sample_control_ge60=0
+src_4259_named_files=13
+src_4259_single_day_snapshots=1
+src_4259_other_docs=12
+src_4259_rows_collected_today=0
+src_4259_verdict=FAIL_CLOSED_WINDOW_MISSED_ZERO_ROWS
+src_4259_formal_pass_0=True
+src_4283_output_exists=1 src_4283_report_exists=1
+src_4283_structured_ledger_files=0
+src_4283_ledger_rows=0
+src_4283_collect_days=0
+src_4283_collect_days_accumulated=0
+src_4283_judgement_sample_excluded_lt60=0
+src_4283_judgement_sample_control_ge60=0
+src_4283_named_files=13
+src_4283_single_day_snapshots=1
+src_4283_other_docs=12
+src_4283_rows_collected_today=0
+src_4283_verdict=FAIL_CLOSED_TARGET_WINDOW_NOT_YET_OPEN_ZERO_ROWS
+src_4283_formal_pass_0=True
+search_root=/home/hatch/workspace max_depth=1 exists=True
+search_root=/home/hatch/workspace/helper-work max_depth=2 exists=True
+search_root=/home/hatch/workspace/goals/goal-4/hidden_files max_depth=1 exists=True
+search_root=/home/hatch/workspace/18w-work max_depth=1 exists=True
+scoreboard_named_files=13
+OTHER(replication/prereg/doc, not ledger) workspace/18w-work/424_scoreboard_top1.json
+OTHER(replication/prereg/doc, not ledger) workspace/18w-work/424_scoreboard_top1.log
+OTHER(replication/prereg/doc, not ledger) workspace/18w-work/424_scoreboard_top1.py
+OTHER(replication/prereg/doc, not ledger) workspace/18w-work/424_scoreboard_top1_prereg.md
+SNAPSHOT(single-day, not ledger) workspace/goals/goal-4/hidden_files/score-board-20261214.md
+OTHER(replication/prereg/doc, not ledger) workspace/score-board-replication-backtest.md
+OTHER(replication/prereg/doc, not ledger) workspace/score-board-replication-prereg.md
+OTHER(replication/prereg/doc, not ledger) workspace/score-board-replication.json
+OTHER(replication/prereg/doc, not ledger) workspace/score-board-replication.log
+OTHER(replication/prereg/doc, not ledger) workspace/score_board_replication.py
+OTHER(replication/prereg/doc, not ledger) workspace/score_board_replication_orig.py.bak
+OTHER(replication/prereg/doc, not ledger) workspace/topic-scoreboard-replication.md
+OTHER(replication/prereg/doc, not ledger) workspace/topic-scoreboard-top1.md
+== 漏斗(fail-closed) ==
+named_files=13
+single_day_snapshots=1
+other_docs=12
+structured_ledger_files=0
+ledger_present_unparsed=0
+ledger_rows=0
+collect_days=0
+judgement_sample_excluded_lt60=0
+judgement_sample_control_ge60=0
+== 近5日连续性(定义写死, 无数据不可算) ==
+continuity_def=近5个交易日中collect_date去重天数/5; 另报相邻采集日间隔与missing/stale_rejected计数; 交易日历须窗前核对
+recent5_collect_days=未核实(collect_days=0,无collect_date可数,分母近5交易日亦未核实)
+recent5_continuity_rate=未核实(无数据不可算,不记0冒充连续性=0的实测,亦不回填)
+adjacent_gap_days=未核实 missing_days_recent5=未核实 stale_rejected_recent5=未核实
+== 换手重叠度(定义写死, 无数据不可算) ==
+overlap_def=相邻两采集日<60排除组code集合Jaccard=|A∩B|/|A∪B|; 换手=1-Jaccard; 另报新进/退出/留存只数; 对照组>=60同口径
+lt60_jaccard_adjacent=未核实(无逐日code集合) lt60_turnover_adjacent=未核实
+lt60_new_exit_retained=未核实 control_ge60_jaccard=未核实 control_ge60_turnover=未核实
+note=单日快照score-board-20261214.md不构成逐日集合,不得与空集算重叠; 421代理分集合不得冒充原榜<60集合
+== 三档成本/两段/对照组 ==
+cost_tiers=未核实(无判定样本与收益,0.1%/0.5%/1.0%等任何三档成本净值均不可算,不造数)
+two_segments=未核实(无采集日序列,前后两半/奇偶分半均不可分,不跑五线)
+control_group=未核实(judgement_sample_control_ge60=0,无对照组收益差/t值可算)
+first_collect_window=2026-12-16 09:00-09:25 Asia/Shanghai(4259/4283口径,交易日历未核实,窗未到不提前采)
+verdict=FAIL_CLOSED_NO_LEDGER_CONTINUITY_OVERLAP_UNVERIFIED
+formal_pass=0
