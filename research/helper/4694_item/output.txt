@@ -1,0 +1,46 @@
+item=4694
+panel=/home/hatch/workspace/data-3y/ashare_mainboard_daily_20231212_20261211.csv.gz
+total_rows=2319620 date_min=2023-12-12 date_max=2026-12-15 trading_days=729
+duplicate_keys_panel=0
+isST_value_dist={'0': 2216247, '1': 87416, '': 15957}
+source_dist={'local_v2_cache': 2303663, 'sina_kline': 15957}
+isST_missing_total=15957 missing_dates=['2026-12-09', '2026-12-10', '2026-12-11', '2026-12-14', '2026-12-15']
+missing date=2026-12-09 rows=3192 isST_missing=3192
+missing date=2026-12-10 rows=3192 isST_missing=3192
+missing date=2026-12-11 rows=3191 isST_missing=3191
+missing date=2026-12-14 rows=3191 isST_missing=3191
+missing date=2026-12-15 rows=3191 isST_missing=3191
+isST_missing_by_source={'sina_kline': 15957}
+amount_missing_total=18085 amount_missing_isST_known=2128 amount_missing_overlap_isST_missing=15957 turnover_missing_overlap=15957
+missing_window_codes=3192 per_code_day_count_dist={4: 3, 5: 3189}
+partial_code=000972 present_dates=['2026-12-09', '2026-12-10', '2026-12-14', '2026-12-15']
+partial_code=002305 present_dates=['2026-12-09', '2026-12-10', '2026-12-11', '2026-12-15']
+partial_code=600180 present_dates=['2026-12-09', '2026-12-10', '2026-12-11', '2026-12-14']
+baseline_date=2026-12-08 baseline_rows=3192 baseline_codes=3192 baseline_st=140
+codes_in_missing_not_in_baseline=['603778']
+codes_in_baseline_not_in_missing_window=['002717'] baseline_st_among_them=['002717']
+panel_composition date=2026-12-09 codes=3192 not_in_baseline=1 baseline_absent=1
+panel_composition date=2026-12-10 codes=3192 not_in_baseline=1 baseline_absent=1
+panel_composition date=2026-12-11 codes=3191 not_in_baseline=1 baseline_absent=2
+panel_composition date=2026-12-14 codes=3191 not_in_baseline=1 baseline_absent=2
+panel_composition date=2026-12-15 codes=3191 not_in_baseline=1 baseline_absent=2
+calibration known_days=724 last_known_date=2026-12-08
+calibration st_count_last60 min=139 max=144
+calibration abs_dst_last60 max=2 mean=0.2333
+calibration flips_last60 max=2 mean=0.2333
+calibration abs_dst_all max=39 days_abs_dst_gt5=7 gt5_dates=[('2024-05-06', 39), ('2025-04-29', 12), ('2025-04-30', 9), ('2025-05-06', 13), ('2026-04-29', 8), ('2026-04-30', 18), ('2026-05-06', 17)]
+ret_check st_2026-07-01..2026-12-08 st_rows=15712 abs_ret_gt5.5pct=1484 rate=0.0945 gt10.5pct=4
+ret_check st_before_2026-07-01 st_rows=71514 abs_ret_gt5.5pct=66 rate=0.0009 gt10.5pct=0
+ret_check missing_window rows=15957 abs_ret_gt5.5pct=731 rate=0.0458 gt10.5pct=1
+selftest A_complete_small_change expect=PASS_GATE verdict=PASS_GATE ok=True reasons=[]
+selftest A2_identical_to_baseline expect=REVIEW verdict=REVIEW ok=True reasons=['REVIEW_st_set_identical_to_baseline_all_days_provenance_check']
+selftest B_missing_one_row expect=REJECT verdict=REJECT ok=True reasons=['G1_coverage_missing=1']
+selftest C_st_jump_plus100 expect=REJECT verdict=REJECT ok=True reasons=['G4_st_jump 2026-12-08->2026-12-09 140->239', 'G4_st_cum_drift 2026-12-09 st=239 baseline=140', 'G4_st_flips 2026-12-08->2026-12-09 flips=101', 'G4_st_cum_drift 2026-12-10 st=239 baseline=140', 'G4_st_cum_drift 2026-12-11 st=238 baseline=140', 'G4_st_cum_drift 2026-12-14 st=238 baseline=140', 'G4_st_cum_drift 2026-12-15 st=238 baseline=140']
+selftest D_duplicate_key expect=REJECT verdict=REJECT ok=True reasons=['G2_duplicate_keys=1']
+selftest E_forward_fill_declared expect=REJECT verdict=REJECT ok=True reasons=['G3_forward_fill_declared=15957']
+selftest F_ret_inconsistent_st_labels expect=REJECT verdict=REJECT ok=True reasons=['G4_st_flips 2026-12-08->2026-12-09 flips=254', 'G4_st_flips 2026-12-09->2026-12-10 flips=184', 'G4_st_flips 2026-12-10->2026-12-11 flips=198', 'G4_st_flips 2026-12-11->2026-12-14 flips=190', 'G4_st_flips 2026-12-14->2026-12-15 flips=182', 'G5_ret_gt5.5pct_rate=0.9786 gt55=685/700']
+selftest G_extra_key expect=REJECT verdict=REJECT ok=True reasons=['G1_coverage_extra=1']
+selftest H_no_provenance expect=REJECT verdict=REJECT ok=True reasons=['G3_missing_source_or_captured_at=15957']
+selftest_all_ok=True
+verdict=HOLD paper=0/30 booked=0 (isST未补齐前不入账)
+formal_pass=0 trials=1
