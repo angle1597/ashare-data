@@ -4259,16 +4259,16 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 4139. 评分板排除记录实跑（续）：按4134预注册口径记录首板评分<60排除（无当日板标未核实不造数，只作排除）。交付 research/helper/4139_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。 ✅ 2026-12-15 11:14 今日评分板无可核实数据fail-closed标未核实、真实积累0日，formal_pass=0（4139_topic）。
 4140. DAILY_2026-12-15汇总更新：4136-4139打勾/过线候选状态/当日第一优先。交付 research/helper/4140_topic/（report.md、run.py、output.txt）。 ✅ 2026-12-15 11:14 DAILY五十五更今日打勾355、过线候选1（3071带保留）正式主线0纸面0/30，formal_pass=0（4140_topic）。
 
-4141. 62冷门池候选数逐日台账（12-15起）：记候选数/门状态/扣0.5%纸面收益，不下单。交付 research/helper/4141_topic/（report.md固定表头＋run.py＋output.txt）。
-4142. W4晚段衰减判别续：固定中心格只记录，按月分段对比衰减。交付 research/helper/4142_topic/（report.md固定表头＋run.py＋output.txt）。
-4143. buyback 排除2024后按年度/行业分层稳健性（扣0.5%、对照组、t值）。交付 research/helper/4143_topic/（report.md固定表头＋run.py＋output.txt）。
-4144. premLT20 排雷：按市值三档分层看误杀率。交付 research/helper/4144_topic/（report.md固定表头＋run.py＋output.txt）。
-4145. isST快照台账续追加并核连续计数。交付 research/helper/4145_topic/（report.md固定表头＋run.py＋output.txt）。
-4146. 评分板排除记录续：评分<60排除后对照组收益差。交付 research/helper/4146_topic/（report.md固定表头＋run.py＋output.txt）。
-4147. 竞价快照成本实测续：9:25快照填充率与滑点分布。交付 research/helper/4147_topic/（report.md固定表头＋run.py＋output.txt）。
-4148. 北向持股数据源可用性复查（code9701状态）并给出替代源清单。交付 research/helper/4148_topic/（report.md固定表头＋run.py＋output.txt）。
-4149. 股权激励草案公告 41项数据源核查：行权价溢价字段可得性。交付 research/helper/4149_topic/（report.md固定表头＋run.py＋output.txt）。
-4150. 龙虎榜回填进度核查：覆盖区间与缺口清单。交付 research/helper/4150_topic/（report.md固定表头＋run.py＋output.txt）。
+4141. 62冷门池候选数逐日台账（12-15起）：记候选数/门状态/扣0.5%纸面收益，不下单。交付 research/helper/4141_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 11:23 12-15台账首行正式候选0 NO_GO fail-closed（isST 12-09后4日全缺、影子3只未核实），纸面扣0.5%收益0净值1.0 0/30，formal_pass=0（4141_topic）。
+4142. W4晚段衰减判别续：固定中心格只记录，按月分段对比衰减。交付 research/helper/4142_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 11:23 W4中心格n=198均值+0.916%周t=1.467，衰减集中2026H2均值-1.248%终值0.6998，只记录观察，formal_pass=0（4142_topic）。
+4143. buyback 排除2024后按年度/行业分层稳健性（扣0.5%、对照组、t值）。交付 research/helper/4143_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 11:23 buyback剔2024后H20超额-0.0029周t=-1.1548/H60-0.0028周t=-0.0194，行业分层无PIT映射未核实，formal_pass=0（4143_topic）。
+4144. premLT20 排雷：按市值三档分层看误杀率。交付 research/helper/4144_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 11:23 premLT20误杀率随市值升高而降（H60小/中/大0.5283/0.3654/0.2453），小市值误杀代价高不事后改规格，formal_pass=0（4144_topic）。
+4145. isST快照台账续追加并核连续计数。交付 research/helper/4145_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 11:23 无新快照不重复爬取，台账7行全pending连续0/20配额0/3未解锁零变化，formal_pass=0（4145_topic）。
+4146. 评分板排除记录续：评分<60排除后对照组收益差。交付 research/helper/4146_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 11:23 评分板无可核实数据fail-closed，<60排除对照差未核实不造数真实积累0日，formal_pass=0（4146_topic）。
+4147. 竞价快照成本实测续：9:25快照填充率与滑点分布。交付 research/helper/4147_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 11:23 本地无真实9:25快照fill_rate=0，12-14为15:36快照未冒用，滑点分布未核实，formal_pass=0（4147_topic）。
+4148. 北向持股数据源可用性复查（code9701状态）并给出替代源清单。交付 research/helper/4148_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 11:23 北向单探针仍code9701服务器繁忙0行未重试，替代源6项可用性未核实，formal_pass=0（4148_topic）。
+4149. 股权激励草案公告 41项数据源核查：行权价溢价字段可得性。交付 research/helper/4149_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 11:23 激励草案本地无行权价/溢价字段核心分档n=0未核实，补数需按art_code解析正文，formal_pass=0（4149_topic）。
+4150. 龙虎榜回填进度核查：覆盖区间与缺口清单。交付 research/helper/4150_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 11:23 龙虎榜明细79126/席位758357行2021-01-04..2026-12-10无内部缺日，12-11后缺口未核实，formal_pass=0（4150_topic）。
 4151. 62候选 容量测算：按日成交额5%上限估算可承载资金。交付 research/helper/4151_topic/（report.md固定表头＋run.py＋output.txt）。
 4152. 62规则 参数邻域：价格门槛3元±0.5、财报门槛，各格扣0.5%终值中位。交付 research/helper/4152_topic/（report.md固定表头＋run.py＋output.txt）。
 4153. 62候选 涨停买不进比例逐年统计。交付 research/helper/4153_topic/（report.md固定表头＋run.py＋output.txt）。
