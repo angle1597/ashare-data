@@ -1,0 +1,98 @@
+4213 premLT20 12-10/11 gap-source probe as_of=2026-12-15 formal_pass=0 mode=read_only_no_panel_write_no_network_no_returns
+BASELINE 4208 daily_bs_same口径_until=2026-12-09 panel_max=2026-12-08 4208_scope_2026-12-10_11_source=none_found
+SCAN root=helper-work files=84 ext_top={'.py': 28, '.txt': 28, '.md': 28}
+SCAN root=18w-work files=2676 ext_top={'.py': 635, '.json': 631, '.md': 599, '.log': 590, '.pyc': 181, '.csv': 15, '.npz': 12, '.npy': 3}
+SCAN root=data-3y files=12 ext_top={'.txt': 4, '.csv': 2, '.py': 1, '.log': 1, '.gz': 1, '.json': 1, '.md': 1, '.bak-20261211': 1}
+SCAN root=ashare-data/research/data files=29 ext_top={'.parquet': 10, '.pkl': 6, '.npz': 2, '.part00': 2, '.part01': 2, '.json': 2, '.md': 1, '.part02': 1}
+SCAN root=.crawl-tmp/run files=67 ext_top={'.log': 39, '.parquet': 24, '.csv': 3, '.py': 1}
+SCAN root=helper942 files=7 ext_top={'.npz': 3, '.txt': 1, '.json': 1, '.py': 1, '.md': 1}
+SCAN root=helper2679 files=5 ext_top={'.py': 1, '.npz': 1, '.json': 1, '.txt': 1, '.md': 1}
+SCAN root=helper-02-auction files=6 ext_top={'.py': 1, '.yml': 1, '.md': 1, '.parquet': 1, '.json': 1, '.csv': 1}
+SCAN task_dirs=295 task_snapshot_files=10 names=['2697_task/snapshot/snapshot_20261214.csv.gz', '2697_task/snapshot/snapshot_20261214.manifest.json', '4033_task/snapshot_2026-12-15.csv', '4072_task/snapshot_2026-12-15.csv', '4083_task/snapshot_2026-12-15_run2.csv', '4113_task/snapshot_2026-12-15_midday.csv', '4119_task/snapshot_2026-12-15_afternoon.csv', '4123_task/snapshot_2026-12-15_evening.csv', '4133_task/snapshot_2026-12-15_late.csv', '4138_task/snapshot_2026-12-15_4138.csv']
+SCAN task_snapshot_dates_in_name=['2026-12-15', '20261214']
+REF daily_bs rows=6648798 range=2018-01-02..2026-12-09 rows_2026-12-10_11=0
+REF daily_bs_2026-12-09 rows=3194 amount_nonnull=3192 isST_true=141 turn_nonnull=3192
+SRC 18w-work/data files=['cache_full5.npz', 'cache_full5_9y.npz', 'cache_full5_stfiltered.npz', 'cache_full5_v2.npz', 'daily_bs.parquet', 'fin_bs.csv.gz', 'fin_bs.parquet', 'meta.csv']
+SRC fin_bs.parquet rows=110761 cols=['code', 'pubDate', 'statDate', 'roeAvg', 'npMargin', 'gpMargin', 'netProfit', 'epsTTM', 'MBRevenue', 'totalShare', 'liqaShare', '__index_level_0__'] has_amount_isST_turn=False
+NPZ 18w-work/bs_aligned.npz keys=['amt', 'close_bs', 'days', 'isST', 'syms'] days=2020-09-28..2026-12-08 n=1500
+NPZ 18w-work/bs_aligned_9y.npz keys=['amt', 'close_bs', 'days', 'isST', 'syms'] days=2018-01-02..2026-12-08 n=2167
+NPZ 18w-work/bs_aligned_stfiltered.npz keys=['amt', 'close_bs', 'days', 'isST', 'syms'] days=2020-09-28..2026-12-08 n=1500
+NPZ 18w-work/bs_aligned_v2.npz keys=['amt', 'close_bs', 'days', 'isST', 'syms'] days=2020-09-28..2026-12-08 n=1500
+NPZ 18w-work/top30_panel.npz keys=['amt20', 'amt_chg', 'buy', 'cut30', 'days', 'dist60h', 'entry_date', 'entry_i', 'ew_ret', 'exit_date', 'exit_i', 'ld20', 'ld_day', 'ld_week_max', 'ld_week_sum', 'lu20', 'lu_day', 'med_ret', 'mon_gap', 'mon_ret', 'n_buy', 'n_ld_week', 'n_lu_week', 'panic_prev', 'panic_prev_any50', 'prev_ret', 'prev_top30', 'rank', 'ret1', 'ret20', 'ret5', 'ret60', 'syms', 'top1', 'top30', 'top30_ret_mean', 'top30_ret_med', 'vol20', 'wed_cum', 'wret'] days=2020-09-28..2026-12-08 n=1500
+NPZ 18w-work/turn_aligned.npz keys=['days', 'syms', 'turn'] days=2020-09-28..2026-12-08 n=1500
+NPZ 18w-work/turn_aligned_stfiltered.npz keys=['days', 'syms', 'turn'] days=2020-09-28..2026-12-08 n=1500
+NPZ 18w-work/turn_aligned_v2.npz keys=['days', 'syms', 'turn'] days=2020-09-28..2026-12-08 n=1500
+NPZ 18w-work/data/cache_full5.npz keys=['C', 'H', 'L', 'O', 'V', 'days', 'syms'] days=2020-09-28..2026-12-08 n=1500
+NPZ 18w-work/data/cache_full5_9y.npz keys=['C', 'H', 'L', 'O', 'V', 'days', 'syms'] days=2018-01-02..2026-12-08 n=2167
+NPZ 18w-work/data/cache_full5_stfiltered.npz keys=['C', 'H', 'L', 'O', 'V', 'days', 'syms'] days=2020-09-28..2026-12-08 n=1500
+NPZ 18w-work/data/cache_full5_v2.npz keys=['C', 'H', 'L', 'O', 'V', 'days', 'syms'] days=2020-09-28..2026-12-08 n=1500
+NPZ_EXT helper942/bs_aligned_v3_ext.npz keys=['amt', 'days', 'isST', 'syms'] days=2020-09-28..2026-12-11 2026-12-10[amt_finite=0,isST_true=0] 2026-12-11[amt_finite=0,isST_true=0] note=942_report:amt/turn_NaN_isST_placeholder_False
+NPZ_EXT helper942/turn_aligned_v3_ext.npz keys=['days', 'syms', 'turn'] days=2020-09-28..2026-12-11 2026-12-10[turn_finite=0] 2026-12-11[turn_finite=0] note=942_report:amt/turn_NaN_isST_placeholder_False
+NPZ_EXT helper2679/cache_full5_v2_plus_20261209_20261214.npz keys=['C', 'H', 'L', 'O', 'V', 'days', 'syms'] days=2020-09-28..2026-12-14 2026-12-10[C_finite=3192,H_finite=3192,L_finite=3192,O_finite=3192,V_finite=3192] 2026-12-11[C_finite=3191,H_finite=3191,L_finite=3191,O_finite=3191,V_finite=3191] note=OHLCV_only_no_amt_isST_turn_keys
+SRC data-3y/daily_csv_gz rows=2316429 range=2023-12-12..2026-12-14
+DAILY daily_csv_gz date=2026-12-09 rows=3192 amount_nonnull=0 isST_nonnull=0 turnover_nonnull=0
+DAILY daily_csv_gz date=2026-12-10 rows=3192 amount_nonnull=0 isST_nonnull=0 turnover_nonnull=0
+DAILY daily_csv_gz date=2026-12-11 rows=3191 amount_nonnull=0 isST_nonnull=0 turnover_nonnull=0
+SRC data-3y/daily_bak_20261211 rows=2313238 range=2023-12-12..2026-12-11
+DAILY daily_bak_20261211 date=2026-12-09 rows=3192 amount_nonnull=0 isST_nonnull=0 turnover_nonnull=0
+DAILY daily_bak_20261211 date=2026-12-10 rows=3192 amount_nonnull=0 isST_nonnull=0 turnover_nonnull=0
+DAILY daily_bak_20261211 date=2026-12-11 rows=3191 amount_nonnull=0 isST_nonnull=0 turnover_nonnull=0
+SRC data-3y/gap_sina.csv header=['date', 'symbol', 'open', 'high', 'low', 'close', 'volume_shares', 'prev_close'] rows_by_date={'2026-12-09': 3192, '2026-12-10': 3192, '2026-12-11': 3191} has_amount_isST_turnover=False
+SRC data-3y/gap_20261214.csv header=['date', 'symbol', 'open', 'high', 'low', 'close', 'volume_shares', 'prev_close'] rows_by_date={'2026-12-14': 3191} has_amount_isST_turnover=False
+SCAN ashare-data/research/data parquet_files=10
+PARQUET ashare-data/research/data/bond_china_yield_govt10y.parquet rows=1482 field_hits=[]
+PARQUET ashare-data/research/data/bond_china_yield_raw.parquet rows=4446 field_hits=[]
+PARQUET ashare-data/research/data/cache_fin_bs.parquet rows=110761 field_hits=[]
+PARQUET ashare-data/research/data/fund_new_found_em_raw.parquet rows=7361 field_hits=[]
+PARQUET ashare-data/research/data/fund_new_issue_weekly.parquet rows=199 field_hits=[]
+PARQUET ashare-data/research/data/margin_sse_daily.parquet rows=1438 field_hits=[]
+PARQUET ashare-data/research/data/zt_pool_20261209.parquet rows=53 field_hits=['成交额', '换手率']
+PARQUET ashare-data/research/data/zt_pool_20261210.parquet rows=59 field_hits=['成交额', '换手率']
+PARQUET ashare-data/research/data/zt_pool_dtgc_20261209.parquet rows=7 field_hits=['成交额', '换手率', '板上成交额']
+PARQUET ashare-data/research/data/zt_pool_dtgc_20261210.parquet rows=1 field_hits=['成交额', '换手率', '板上成交额']
+OVERLAP zt_pool_20261209_vs_daily_bs_2026-12-09 merged=49/53 amount_match_rel1e-6=49/49 turn_match_abs1e-4=49/49 name_ST=0 bs_isST_true=0
+OVERLAP zt_pool_dtgc_20261209_vs_daily_bs_2026-12-09 merged=7/7 amount_match_rel1e-6=7/7 turn_match_abs1e-4=7/7 name_ST=0 bs_isST_true=0
+CAND zt_pool_20261210 date=2026-12-10 rows=59 amount_nonnull=59 turn_nonnull=59 name_ST=0 coverage_vs_daily_rows=59/3192
+CAND zt_pool_dtgc_20261210 date=2026-12-10 rows=1 amount_nonnull=1 turn_nonnull=1 name_ST=0 coverage_vs_daily_rows=1/3192
+CAND zt_pool_2026-12-11 file=absent_in_ashare-data/research/data
+SCAN .crawl-tmp/run parquet_files=24
+PARQUET .crawl-tmp/run/fflow_hist/data/s0_fflow_sina_2010.parquet rows=406 field_hits=['turnover', 'netamount', 'ratioamount']
+PARQUET .crawl-tmp/run/fflow_hist/data/s0_fflow_sina_2011.parquet rows=488 field_hits=['turnover', 'netamount', 'ratioamount']
+PARQUET .crawl-tmp/run/fflow_hist/data/s0_fflow_sina_2012.parquet rows=486 field_hits=['turnover', 'netamount', 'ratioamount']
+PARQUET .crawl-tmp/run/fflow_hist/data/s0_fflow_sina_2013.parquet rows=476 field_hits=['turnover', 'netamount', 'ratioamount']
+PARQUET .crawl-tmp/run/fflow_hist/data/s0_fflow_sina_2014.parquet rows=490 field_hits=['turnover', 'netamount', 'ratioamount']
+PARQUET .crawl-tmp/run/fflow_hist/data/s0_fflow_sina_2015.parquet rows=488 field_hits=['turnover', 'netamount', 'ratioamount']
+PARQUET .crawl-tmp/run/fflow_hist/data/s0_fflow_sina_2016.parquet rows=488 field_hits=['turnover', 'netamount', 'ratioamount']
+PARQUET .crawl-tmp/run/fflow_hist/data/s0_fflow_sina_2017.parquet rows=488 field_hits=['turnover', 'netamount', 'ratioamount']
+PARQUET .crawl-tmp/run/fflow_hist/data/s0_fflow_sina_2018.parquet rows=484 field_hits=['turnover', 'netamount', 'ratioamount']
+PARQUET .crawl-tmp/run/fflow_hist/data/s0_fflow_sina_2019.parquet rows=484 field_hits=['turnover', 'netamount', 'ratioamount']
+PARQUET .crawl-tmp/run/fflow_hist/data/s0_fflow_sina_2020.parquet rows=486 field_hits=['turnover', 'netamount', 'ratioamount']
+PARQUET .crawl-tmp/run/fflow_hist/data/s0_fflow_sina_2021.parquet rows=486 field_hits=['turnover', 'netamount', 'ratioamount']
+PARQUET .crawl-tmp/run/fflow_hist/data/s0_fflow_sina_2022.parquet rows=482 field_hits=['turnover', 'netamount', 'ratioamount']
+PARQUET .crawl-tmp/run/fflow_hist/data/s0_fflow_sina_2023.parquet rows=484 field_hits=['turnover', 'netamount', 'ratioamount']
+PARQUET .crawl-tmp/run/fflow_hist/data/s0_fflow_sina_2024.parquet rows=482 field_hits=['turnover', 'netamount', 'ratioamount']
+PARQUET .crawl-tmp/run/fflow_hist/data/s0_fflow_sina_2025.parquet rows=486 field_hits=['turnover', 'netamount', 'ratioamount']
+PARQUET .crawl-tmp/run/fflow_hist/data/s0_fflow_sina_2026.parquet rows=458 field_hits=['turnover', 'netamount', 'ratioamount']
+PARQUET .crawl-tmp/run/hf_backfill/data/hf_m5_s00.parquet rows=66407 field_hits=['turnover']
+PARQUET .crawl-tmp/run/zt/data/zt_2026.parquet rows=243 field_hits=['amount', 'turnover']
+CAND zt_2026 date=2026-12-10 rows=79 pools={'dt': 1, 'zb': 23, 'zt': 55} unique_codes=79 amount_nonnull=79 turnover_nonnull=79 name_ST=0
+CAND zt_2026 date=2026-12-11 rows=74 pools={'dt': 6, 'zb': 15, 'zt': 53} unique_codes=74 amount_nonnull=74 turnover_nonnull=74 name_ST=0
+CAND zt_2026 date=2026-12-14 rows=90 pools={'dt': 6, 'zb': 38, 'zt': 46} unique_codes=90 amount_nonnull=90 turnover_nonnull=90 name_ST=0
+OVERLAP zt_2026_zt_2026-12-10_vs_zt_pool_20261210 both=55 crawl_only=0 pool_only=4 amount_match_rel1e-6=55/55 turn_match_abs1e-4=55/55
+OVERLAP zt_2026_2026-12-14_vs_snapshot_20261214 merged=90 amount_match_rel1e-6=90/90 turn_match_abs1e-4=90/90
+CAND margin_2026 date=2026-12-09 rows=1958 unique_codes=1958 name_ST=0 has_amount_turn_cols=False overlap_bs=1958 name_ST=0 bs_isST_true=0
+CAND margin_2026 date=2026-12-10 rows=1958 unique_codes=1958 name_ST=0 has_amount_turn_cols=False
+CAND margin_2026 date=2026-12-11 rows=1958 unique_codes=1958 name_ST=0 has_amount_turn_cols=False
+CAND hot_2026 rows_by_date={'2026-12-10': 316, '2026-12-11': 316, '2026-12-14': 316} cols=['date', 'source', 'list', 'rank', 'code', 'rank_chg', 'extra', 'name', 'heat', 'pct_chg', 'time', 'main_board'] has_amount_turn=False
+CAND ann_202612 rows_by_notice_date_12-10_11={'2026-12-10': 2074, '2026-12-11': 1756} has_amount_turn=False note=announcement_subset_name_only
+CAND fflow_sina_2026 date=2026-12-10 rows=2 codes=['000001', '600000'] turnover_nonnull=2 has_amount_col=False
+CAND fflow_sina_2026 date=2026-12-11 rows=2 codes=['000001', '600000'] turnover_nonnull=2 has_amount_col=False
+OVERLAP fflow_turnover_vs_daily_bs_turn merged=452 codes=['000001', '600000'] ratio_median=99.2653 note=only_2_sample_codes_not_universe
+CAND auction_2026-12-11 rows=3191 snapshot_time=13:28:00..13:29:27 amount_at_snapshot_nonnull=3191 name_ST=139 has_turnover_col=False
+OVERLAP auction_vs_daily_2026-12-11 merged=3191 volume_at_snapshot_over_fullday_volume_median=0.6649 p10=0.5437 p90=0.7760 note=intraday_partial_not_fullday_amount_no_overlap_day_for_amount口径
+CAND auction_name_ST_2026-12-11=139 vs_daily_bs_isST_2026-12-09=141 symdiff=['000972', '002717'] name_proxy口径_vs_baostock_isST=unverified
+FIELD amount full_universe_fullday_2026-12-10_11=none_found partial_zt_channel_口径_aligned_on_overlaps(12-09_vs_bs,12-14_vs_snapshot) coverage_2026-12-10_zt_crawl_unique=79_of_3192_2026-12-11=74_of_3191 auction_2026-12-11_amount=intraday_13:28_snapshot_not_fullday
+FIELD isST full_universe_2026-12-10=none_found 2026-12-11_name_proxy_only(auction_3191_rows_name_ST=139,口径_unverified) margin_name_subset_1958_name_ST=0_zt_name_subset_only v3_ext_isST=placeholder_False_not_source
+FIELD turnover full_universe_fullday_2026-12-10_11=none_found partial_zt_channel_口径_aligned_on_overlaps coverage_same_as_amount fflow_turnover=2_sample_codes_only auction_no_turnover_col v3_ext_turn=all_NaN
+VERDICT gap_closed=False expanded_local_probe_found_no_full_universe_fullday_amount_isST_turnover_source_for_2026-12-10_11 partial_candidates_only_zt_pool_channel(aligned_but_~2pct_coverage)_auction_name_proxy_12-11_margin_fflow_subsets bs_turn_append_beyond_2026-12-09_not_allowed_per_4203 HOLD_unchanged
+CHECKS {'daily_bs_max_2026_12_09': True, 'task_snapshot_no_1210_1211': True, 'daily_and_bak_1210_11_three_fields_blank': True, 'zt_coverage_lt_100_each_day': True, 'auction_intraday_vol_ratio_lt_1': True} all_pass=True
