@@ -1,0 +1,107 @@
+DATA panel=1500x3446 2020-09-28..2026-12-08 src=cache_full5_v2+bs_aligned_v2 signal_from=2021-01-01
+SEALED 主口径 O[en]/C[t]-1>=9.5%; 严格一字=主口径&(H-L)[en]/C[t]<=0.1%; 队列/封单未核实
+FUNNEL62 cand_total=8248 burst_days_gt20=41 burst_cand=6196
+FUNNEL W4_pool=11940 W4_band=198 LU_all=75923
+
+AUDIT 62_burst hold=10 events=6178 no_entry=0 no_exit=15 exit_deferred=0 sealed=20 sealed_share%=0.3237 oneword=5 oneword_share%=0.0809 signal 2021-03-30..2026-11-16
+NET05 62_burst sealed n=20 mean%=-0.1881 median%=-6.9756 win%=30.00
+NET05 62_burst nonsealed n=6158 mean%=+1.2830 median%=+0.3104 win%=52.24
+COST 62_burst cost=0.25% naive n=6178 mean%=+1.5282 median%=+0.5510 p10%=-7.0463 p90%=+10.0803 term_nonoverlap=2.346668 basket_days=121 maxDD%=-38.51 term_overlap=451874.404529 week_t=3.010 weeks=277
+COST 62_burst cost=0.25% excl_renorm n=6158 mean%=+1.5330 median%=+0.5604 p10%=-7.0140 p90%=+10.0803 term_nonoverlap=2.491689 basket_days=121 maxDD%=-38.51 term_overlap=395984.359567 week_t=2.865 weeks=277
+COST 62_burst cost=0.25% excl_cash n=6178 mean%=+1.5280 median%=+0.5340 p10%=-7.0004 p90%=+10.0572 term_nonoverlap=2.428080 basket_days=121 maxDD%=-38.51 term_overlap=450937.524619 week_t=3.005 weeks=277
+DIFF 62_burst cost=0.25% excl_renorm_vs_naive_nonoverlap%=+6.1799 overlap%=-12.3685 excl_cash_vs_naive_nonoverlap%=+3.4692
+COST 62_burst cost=0.50% naive n=6178 mean%=+1.2782 median%=+0.3010 p10%=-7.2963 p90%=+9.8303 term_nonoverlap=1.735596 basket_days=121 maxDD%=-40.41 term_overlap=24804.585708 week_t=2.269 weeks=277
+COST 62_burst cost=0.50% excl_renorm n=6158 mean%=+1.2830 median%=+0.3104 p10%=-7.2640 p90%=+9.8303 term_nonoverlap=1.843117 basket_days=121 maxDD%=-40.41 term_overlap=21729.036305 week_t=2.130 weeks=277
+COST 62_burst cost=0.50% excl_cash n=6178 mean%=+1.2788 median%=+0.2840 p10%=-7.2504 p90%=+9.8072 term_nonoverlap=1.797875 basket_days=121 maxDD%=-40.41 term_overlap=25036.113249 week_t=2.256 weeks=277
+DIFF 62_burst cost=0.50% excl_renorm_vs_naive_nonoverlap%=+6.1951 overlap%=-12.3991 excl_cash_vs_naive_nonoverlap%=+3.5884
+COST 62_burst cost=1.00% naive n=6178 mean%=+0.7782 median%=-0.1990 p10%=-7.7963 p90%=+9.3303 term_nonoverlap=0.947223 basket_days=121 maxDD%=-53.82 term_overlap=73.130875 week_t=0.788 weeks=277
+COST 62_burst cost=1.00% excl_renorm n=6158 mean%=+0.7830 median%=-0.1896 p10%=-7.7640 p90%=+9.3303 term_nonoverlap=1.006194 basket_days=121 maxDD%=-52.25 term_overlap=64.018140 week_t=0.660 weeks=277
+COST 62_burst cost=1.00% excl_cash n=6178 mean%=+0.7805 median%=-0.1741 p10%=-7.7504 p90%=+9.3072 term_nonoverlap=0.983488 basket_days=121 maxDD%=-53.89 term_overlap=75.521181 week_t=0.757 weeks=277
+DIFF 62_burst cost=1.00% excl_renorm_vs_naive_nonoverlap%=+6.2257 overlap%=-12.4609 excl_cash_vs_naive_nonoverlap%=+3.8286
+PAIRED 62_burst naive_minus_excl_renorm weekly_diff_mean_pp=+0.0416 t=0.785 weeks=277
+SEG 62_burst 2021-23 n=3220 sealed=5 sealed_share%=0.1553 mean_naive%=+1.1829 mean_excl%=+1.1914 term_no_naive=1.761595(61d) term_no_excl=1.856054(61d) diff%=+5.3621
+SEG 62_burst 2024-26 n=2958 sealed=15 sealed_share%=0.5071 mean_naive%=+1.3820 mean_excl%=+1.3831 term_no_naive=1.058260(60d) term_no_excl=0.945739(60d) diff%=-10.6326
+YEAR 62_burst 2021 n=638 sealed_share%=0.16 mean_naive%=+0.9111 mean_excl%=+0.9452
+YEAR 62_burst 2022 n=1424 sealed_share%=0.28 mean_naive%=+1.8509 mean_excl%=+1.8564
+YEAR 62_burst 2023 n=1158 sealed_share%=0.00 mean_naive%=+0.5113 mean_excl%=+0.5113
+YEAR 62_burst 2024 n=864 sealed_share%=0.69 mean_naive%=+1.0736 mean_excl%=+1.1267
+YEAR 62_burst 2025 n=1257 sealed_share%=0.56 mean_naive%=+2.4403 mean_excl%=+2.3939
+YEAR 62_burst 2026 n=837 sealed_share%=0.24 mean_naive%=+0.1110 mean_excl%=+0.1333
+
+AUDIT W4_pool hold=1 events=11851 no_entry=19 no_exit=17 exit_deferred=8 sealed=537 sealed_share%=4.5313 oneword=245 oneword_share%=2.0673 signal 2021-01-04..2026-12-04
+NET05 W4_pool sealed n=537 mean%=+0.2697 median%=-0.2955 win%=49.16
+NET05 W4_pool nonsealed n=11314 mean%=-0.0917 median%=-0.4487 win%=46.95
+COST W4_pool cost=0.25% naive n=11851 mean%=+0.1747 median%=-0.1896 p10%=-7.1878 p90%=+8.5469 term_nonoverlap=0.019200 basket_days=661 maxDD%=-98.41 term_overlap=0.000679 week_t=-4.635 weeks=298
+COST W4_pool cost=0.25% excl_renorm n=11314 mean%=+0.1583 median%=-0.1987 p10%=-7.0190 p90%=+7.8704 term_nonoverlap=0.012262 basket_days=658 maxDD%=-98.97 term_overlap=0.000754 week_t=-4.631 weeks=297
+COST W4_pool cost=0.25% excl_cash n=11851 mean%=+0.1511 median%=+0.0000 p10%=-6.8936 p90%=+7.6195 term_nonoverlap=0.017703 basket_days=661 maxDD%=-98.43 term_overlap=0.001004 week_t=-4.618 weeks=298
+DIFF W4_pool cost=0.25% excl_renorm_vs_naive_nonoverlap%=-36.1351 overlap%=+11.0879 excl_cash_vs_naive_nonoverlap%=-7.7970
+COST W4_pool cost=0.50% naive n=11851 mean%=-0.0753 median%=-0.4396 p10%=-7.4378 p90%=+8.2969 term_nonoverlap=0.003630 basket_days=661 maxDD%=-99.69 term_overlap=0.000028 week_t=-6.646 weeks=298
+COST W4_pool cost=0.50% excl_renorm n=11314 mean%=-0.0917 median%=-0.4487 p10%=-7.2690 p90%=+7.6204 term_nonoverlap=0.002333 basket_days=658 maxDD%=-99.80 term_overlap=0.000032 week_t=-6.658 weeks=297
+COST W4_pool cost=0.50% excl_cash n=11851 mean%=-0.0875 median%=-0.1000 p10%=-7.1436 p90%=+7.3695 term_nonoverlap=0.003585 basket_days=661 maxDD%=-99.67 term_overlap=0.000048 week_t=-6.675 weeks=298
+DIFF W4_pool cost=0.50% excl_renorm_vs_naive_nonoverlap%=-35.7247 overlap%=+15.1035 excl_cash_vs_naive_nonoverlap%=-1.2186
+COST W4_pool cost=1.00% naive n=11851 mean%=-0.5753 median%=-0.9396 p10%=-7.9378 p90%=+7.7969 term_nonoverlap=0.000128 basket_days=661 maxDD%=-99.99 term_overlap=0.000000 week_t=-10.669 weeks=298
+COST W4_pool cost=1.00% excl_renorm n=11314 mean%=-0.5917 median%=-0.9487 p10%=-7.7690 p90%=+7.1204 term_nonoverlap=0.000083 basket_days=658 maxDD%=-99.99 term_overlap=0.000000 week_t=-10.712 weeks=297
+COST W4_pool cost=1.00% excl_cash n=11851 mean%=-0.5649 median%=-0.6000 p10%=-7.6436 p90%=+6.8695 term_nonoverlap=0.000145 basket_days=661 maxDD%=-99.99 term_overlap=0.000000 week_t=-10.787 weeks=298
+DIFF W4_pool cost=1.00% excl_renorm_vs_naive_nonoverlap%=-34.8934 overlap%=+23.6095 excl_cash_vs_naive_nonoverlap%=+13.4770
+PAIRED W4_pool naive_minus_excl_renorm weekly_diff_mean_pp=+0.0247 t=0.642 weeks=297
+SEG W4_pool 2021-23 n=4864 sealed=186 sealed_share%=3.8240 mean_naive%=-0.1736 mean_excl%=-0.1982 term_no_naive=0.089221(344d) term_no_excl=0.071786(343d) diff%=-19.5412
+SEG W4_pool 2024-26 n=6987 sealed=351 sealed_share%=5.0236 mean_naive%=-0.0069 mean_excl%=-0.0166 term_no_naive=0.040681(317d) term_no_excl=0.032499(315d) diff%=-20.1140
+YEAR W4_pool 2021 n=1730 sealed_share%=3.35 mean_naive%=-0.5764 mean_excl%=-0.6296
+YEAR W4_pool 2022 n=2375 sealed_share%=4.34 mean_naive%=+0.2030 mean_excl%=+0.1909
+YEAR W4_pool 2023 n=759 sealed_share%=3.29 mean_naive%=-0.4336 mean_excl%=-0.4201
+YEAR W4_pool 2024 n=2429 sealed_share%=6.46 mean_naive%=+0.7122 mean_excl%=+0.7733
+YEAR W4_pool 2025 n=1207 sealed_share%=6.46 mean_naive%=-0.1464 mean_excl%=-0.2702
+YEAR W4_pool 2026 n=3351 sealed_share%=3.46 mean_naive%=-0.4780 mean_excl%=-0.4829
+
+AUDIT W4_band hold=1 events=198 no_entry=0 no_exit=0 exit_deferred=0 sealed=0 sealed_share%=0.0000 oneword=0 oneword_share%=0.0000 signal 2021-01-14..2026-12-03
+NET05 W4_band nonsealed n=198 mean%=+0.9164 median%=+0.5401 win%=54.55
+COST W4_band cost=0.25% naive n=198 mean%=+1.1664 median%=+0.7901 p10%=-6.3483 p90%=+7.8891 term_nonoverlap=3.767694 basket_days=134 maxDD%=-33.36 term_overlap=4.406437 week_t=2.179 weeks=105
+COST W4_band cost=0.25% excl_renorm n=198 mean%=+1.1664 median%=+0.7901 p10%=-6.3483 p90%=+7.8891 term_nonoverlap=3.767694 basket_days=134 maxDD%=-33.36 term_overlap=4.406437 week_t=2.179 weeks=105
+COST W4_band cost=0.25% excl_cash n=198 mean%=+1.1664 median%=+0.7901 p10%=-6.3483 p90%=+7.8891 term_nonoverlap=3.767694 basket_days=134 maxDD%=-33.36 term_overlap=4.406437 week_t=2.179 weeks=105
+DIFF W4_band cost=0.25% excl_renorm_vs_naive_nonoverlap%=+0.0000 overlap%=+0.0000 excl_cash_vs_naive_nonoverlap%=+0.0000
+COST W4_band cost=0.50% naive n=198 mean%=+0.9164 median%=+0.5401 p10%=-6.5983 p90%=+7.6391 term_nonoverlap=2.701513 basket_days=134 maxDD%=-38.71 term_overlap=3.006097 week_t=1.714 weeks=105
+COST W4_band cost=0.50% excl_renorm n=198 mean%=+0.9164 median%=+0.5401 p10%=-6.5983 p90%=+7.6391 term_nonoverlap=2.701513 basket_days=134 maxDD%=-38.71 term_overlap=3.006097 week_t=1.714 weeks=105
+COST W4_band cost=0.50% excl_cash n=198 mean%=+0.9164 median%=+0.5401 p10%=-6.5983 p90%=+7.6391 term_nonoverlap=2.701513 basket_days=134 maxDD%=-38.71 term_overlap=3.006097 week_t=1.714 weeks=105
+DIFF W4_band cost=0.50% excl_renorm_vs_naive_nonoverlap%=+0.0000 overlap%=+0.0000 excl_cash_vs_naive_nonoverlap%=+0.0000
+COST W4_band cost=1.00% naive n=198 mean%=+0.4164 median%=+0.0401 p10%=-7.0983 p90%=+7.1391 term_nonoverlap=1.385434 basket_days=134 maxDD%=-48.23 term_overlap=1.395042 week_t=0.783 weeks=105
+COST W4_band cost=1.00% excl_renorm n=198 mean%=+0.4164 median%=+0.0401 p10%=-7.0983 p90%=+7.1391 term_nonoverlap=1.385434 basket_days=134 maxDD%=-48.23 term_overlap=1.395042 week_t=0.783 weeks=105
+COST W4_band cost=1.00% excl_cash n=198 mean%=+0.4164 median%=+0.0401 p10%=-7.0983 p90%=+7.1391 term_nonoverlap=1.385434 basket_days=134 maxDD%=-48.23 term_overlap=1.395042 week_t=0.783 weeks=105
+DIFF W4_band cost=1.00% excl_renorm_vs_naive_nonoverlap%=+0.0000 overlap%=+0.0000 excl_cash_vs_naive_nonoverlap%=+0.0000
+PAIRED W4_band naive_minus_excl_renorm weekly_diff_mean_pp=+0.0000 t=nan weeks=105
+SEG W4_band 2021-23 n=78 sealed=0 sealed_share%=0.0000 mean_naive%=+1.9199 mean_excl%=+1.9199 term_no_naive=2.259923(54d) term_no_excl=2.259923(54d) diff%=+0.0000
+SEG W4_band 2024-26 n=120 sealed=0 sealed_share%=0.0000 mean_naive%=+0.2642 mean_excl%=+0.2642 term_no_naive=1.195400(80d) term_no_excl=1.195400(80d) diff%=+0.0000
+YEAR W4_band 2021 n=23 sealed_share%=0.00 mean_naive%=+0.8401 mean_excl%=+0.8401
+YEAR W4_band 2022 n=45 sealed_share%=0.00 mean_naive%=+2.1649 mean_excl%=+2.1649
+YEAR W4_band 2023 n=10 sealed_share%=0.00 mean_naive%=+3.3007 mean_excl%=+3.3007
+YEAR W4_band 2024 n=23 sealed_share%=0.00 mean_naive%=+1.3518 mean_excl%=+1.3518
+YEAR W4_band 2025 n=20 sealed_share%=0.00 mean_naive%=+1.7246 mean_excl%=+1.7246
+YEAR W4_band 2026 n=77 sealed_share%=0.00 mean_naive%=-0.4400 mean_excl%=-0.4400
+
+AUDIT LU_all hold=1 events=75599 no_entry=134 no_exit=93 exit_deferred=359 sealed=9205 sealed_share%=12.1761 oneword=4164 oneword_share%=5.5080 signal 2021-01-04..2026-12-04
+NET05 LU_all sealed n=9205 mean%=+0.0880 median%=+2.8333 win%=55.25
+NET05 LU_all nonsealed n=66394 mean%=-0.8517 median%=-1.4967 win%=41.45
+COST LU_all cost=0.25% naive n=75599 mean%=-0.4873 median%=-1.0793 p10%=-10.2268 p90%=+9.7813 term_nonoverlap=0.027064 basket_days=718 maxDD%=-97.72 term_overlap=0.000383 week_t=-5.257 weeks=303
+COST LU_all cost=0.25% excl_renorm n=66394 mean%=-0.6017 median%=-1.2467 p10%=-9.5822 p90%=+9.8202 term_nonoverlap=0.006640 basket_days=718 maxDD%=-99.40 term_overlap=0.000021 week_t=-6.885 weeks=303
+COST LU_all cost=0.25% excl_cash n=75599 mean%=-0.5284 median%=-0.0390 p10%=-8.9614 p90%=+8.7002 term_nonoverlap=0.013282 basket_days=718 maxDD%=-98.78 term_overlap=0.000107 week_t=-7.110 weeks=303
+DIFF LU_all cost=0.25% excl_renorm_vs_naive_nonoverlap%=-75.4659 overlap%=-94.6304 excl_cash_vs_naive_nonoverlap%=-50.9247
+COST LU_all cost=0.50% naive n=75599 mean%=-0.7373 median%=-1.3293 p10%=-10.4768 p90%=+9.5313 term_nonoverlap=0.004443 basket_days=718 maxDD%=-99.59 term_overlap=0.000010 week_t=-7.594 weeks=303
+COST LU_all cost=0.50% excl_renorm n=66394 mean%=-0.8517 median%=-1.4967 p10%=-9.8322 p90%=+9.5702 term_nonoverlap=0.001086 basket_days=718 maxDD%=-99.90 term_overlap=0.000001 week_t=-9.124 weeks=303
+COST LU_all cost=0.50% excl_cash n=75599 mean%=-0.7480 median%=-0.2890 p10%=-9.2114 p90%=+8.4502 term_nonoverlap=0.002680 basket_days=718 maxDD%=-99.75 term_overlap=0.000004 week_t=-9.584 weeks=303
+DIFF LU_all cost=0.50% excl_renorm_vs_naive_nonoverlap%=-75.5527 overlap%=-94.6701 excl_cash_vs_naive_nonoverlap%=-39.6735
+COST LU_all cost=1.00% naive n=75599 mean%=-1.2373 median%=-1.8293 p10%=-10.9768 p90%=+9.0313 term_nonoverlap=0.000118 basket_days=718 maxDD%=-99.99 term_overlap=0.000000 week_t=-12.267 weeks=303
+COST LU_all cost=1.00% excl_renorm n=66394 mean%=-1.3517 median%=-1.9967 p10%=-10.3322 p90%=+9.0702 term_nonoverlap=0.000029 basket_days=718 maxDD%=-100.00 term_overlap=0.000000 week_t=-13.602 weeks=303
+COST LU_all cost=1.00% excl_cash n=75599 mean%=-1.1871 median%=-0.7890 p10%=-9.7114 p90%=+7.9502 term_nonoverlap=0.000108 basket_days=718 maxDD%=-99.99 term_overlap=0.000000 week_t=-14.533 weeks=303
+DIFF LU_all cost=1.00% excl_renorm_vs_naive_nonoverlap%=-75.7267 overlap%=-94.7492 excl_cash_vs_naive_nonoverlap%=-8.5760
+PAIRED LU_all naive_minus_excl_renorm weekly_diff_mean_pp=+0.2063 t=8.468 weeks=303
+SEG LU_all 2021-23 n=34932 sealed=3902 sealed_share%=11.1703 mean_naive%=-0.6123 mean_excl%=-0.8636 term_no_naive=0.082310(364d) term_no_excl=0.036144(364d) diff%=-56.0880
+SEG LU_all 2024-26 n=40667 sealed=5303 sealed_share%=13.0401 mean_naive%=-0.8446 mean_excl%=-0.8412 term_no_naive=0.027425(354d) term_no_excl=0.018766(354d) diff%=-31.5758
+YEAR LU_all 2021 n=13557 sealed_share%=10.79 mean_naive%=-0.3410 mean_excl%=-0.6832
+YEAR LU_all 2022 n=13950 sealed_share%=11.48 mean_naive%=-0.7453 mean_excl%=-0.9567
+YEAR LU_all 2023 n=7425 sealed_share%=11.27 mean_naive%=-0.8580 mean_excl%=-1.0204
+YEAR LU_all 2024 n=13720 sealed_share%=18.54 mean_naive%=-1.2803 mean_excl%=-1.0629
+YEAR LU_all 2025 n=13114 sealed_share%=12.43 mean_naive%=-0.6224 mean_excl%=-0.7743
+YEAR LU_all 2026 n=13833 sealed_share%=8.16 mean_naive%=-0.6232 mean_excl%=-0.7067
+
+REF 4224(data-3y 2024-06起信号,开盘买口径): 62_burst sealed 12/2707=0.4433% W4_band 0/110; 2651(2023-12..2026-12,含ST,严格一字): LU次日一字 3275/51943=6.30% -- 本项全段/非ST/主口径, 不可直接对标, 只读量级
+NOTE 重叠篮子终值含杠杆伪影只读相对变化; 非重叠为子样本信号日; 2026段为伪样本外(规则全样本已知), 非真OOS
+formal_pass=0
