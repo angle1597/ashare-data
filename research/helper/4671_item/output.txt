@@ -1,0 +1,40 @@
+universe_codes=3282 dates=2023-12-12..2026-12-15 rows=2319620 isST_NaN_rows=15957 (fail-closed excluded)
+note=local_subset_2023-12-12_onward_only_no_2021-2023_full_sample_not_full_sample sealed_limitup_unverified
+
+fold train=2023-12-12..2024-12-31 test_year=2025 grid=3rp_x_3gap=9cells cost=0.5%
+  train rp60<=0.45 gap=[-0.044,-0.027] n=24 mean_net=0.4464% median_net=-0.7724% win=0.417 weeks=18 weekly_equal_t=0.588
+  train rp60<=0.45 gap=[-0.04,-0.03] n=15 mean_net=1.0440% median_net=-0.8945% win=0.467 weeks=12 weekly_equal_t=0.672
+  train rp60<=0.45 gap=[-0.036,-0.033] n=4 mean_net=0.0951% median_net=-0.6382% win=0.500 weeks=4 weekly_equal_t=0.023
+  train rp60<=0.5 gap=[-0.044,-0.027] n=27 mean_net=0.5336% median_net=-0.6504% win=0.444 weeks=18 weekly_equal_t=0.391
+  train rp60<=0.5 gap=[-0.04,-0.03] n=16 mean_net=1.2661% median_net=-0.3163% win=0.500 weeks=12 weekly_equal_t=0.477
+  train rp60<=0.5 gap=[-0.036,-0.033] n=4 mean_net=0.0951% median_net=-0.6382% win=0.500 weeks=4 weekly_equal_t=0.023
+  train rp60<=0.55 gap=[-0.044,-0.027] n=35 mean_net=0.3442% median_net=-0.8945% win=0.429 weeks=20 weekly_equal_t=0.152
+  train rp60<=0.55 gap=[-0.04,-0.03] n=23 mean_net=0.8558% median_net=-0.8945% win=0.478 weeks=15 weekly_equal_t=0.352
+  train rp60<=0.55 gap=[-0.036,-0.033] n=6 mean_net=-0.0216% median_net=-0.2550% win=0.500 weeks=5 weekly_equal_t=0.273
+  selected rp60<=0.5 gap=[-0.04,-0.03] by_train_net_mean
+  OOS_2025_selected n=19 mean_net=1.8255% median_net=0.9045% win=0.579 weeks=14 weekly_equal_t=0.984
+  OOS_2025_fixed_rp60<=0.5_gap=[-0.04,-0.03] n=19 mean_net=1.8255% median_net=0.9045% win=0.579 weeks=14 weekly_equal_t=0.984
+  train_fixed_ref n=16 mean_net=1.2661% median_net=-0.3163% win=0.500 weeks=12 weekly_equal_t=0.477
+
+fold train=2024-01-01..2025-12-31 test_year=2026 grid=3rp_x_3gap=9cells cost=0.5%
+  train rp60<=0.45 gap=[-0.044,-0.027] n=46 mean_net=1.2087% median_net=-0.0479% win=0.500 weeks=32 weekly_equal_t=1.079
+  train rp60<=0.45 gap=[-0.04,-0.03] n=31 mean_net=1.4805% median_net=0.2619% win=0.548 weeks=24 weekly_equal_t=0.977
+  train rp60<=0.45 gap=[-0.036,-0.033] n=11 mean_net=1.4390% median_net=2.5369% win=0.636 weeks=10 weekly_equal_t=0.528
+  train rp60<=0.5 gap=[-0.044,-0.027] n=56 mean_net=1.1886% median_net=-0.0479% win=0.500 weeks=35 weekly_equal_t=1.028
+  train rp60<=0.5 gap=[-0.04,-0.03] n=35 mean_net=1.5698% median_net=0.2619% win=0.543 weeks=26 weekly_equal_t=1.021
+  train rp60<=0.5 gap=[-0.036,-0.033] n=13 mean_net=1.7932% median_net=2.5369% win=0.615 weeks=12 weekly_equal_t=0.842
+  train rp60<=0.55 gap=[-0.044,-0.027] n=75 mean_net=0.9373% median_net=-0.4500% win=0.480 weeks=41 weekly_equal_t=1.009
+  train rp60<=0.55 gap=[-0.04,-0.03] n=49 mean_net=0.7352% median_net=-0.5592% win=0.490 weeks=31 weekly_equal_t=0.390
+  train rp60<=0.55 gap=[-0.036,-0.033] n=16 mean_net=1.3676% median_net=1.7207% win=0.562 weeks=14 weekly_equal_t=0.998
+  selected rp60<=0.5 gap=[-0.036,-0.033] by_train_net_mean
+  OOS_2026_selected n=25 mean_net=-0.9318% median_net=-0.5000% win=0.440 weeks=18 weekly_equal_t=-0.936
+  OOS_2026_fixed_rp60<=0.5_gap=[-0.04,-0.03] n=76 mean_net=-0.3891% median_net=-0.5000% win=0.461 weeks=33 weekly_equal_t=-0.101
+  train_fixed_ref n=35 mean_net=1.5698% median_net=0.2619% win=0.543 weeks=26 weekly_equal_t=1.021
+
+yearly_fixed_param_reference
+  fixed_2024 n=16 mean_net=1.2661% median_net=-0.3163% win=0.500 weeks=12 weekly_equal_t=0.477
+  fixed_2025 n=19 mean_net=1.8255% median_net=0.9045% win=0.579 weeks=14 weekly_equal_t=0.984
+  fixed_2026 n=76 mean_net=-0.3891% median_net=-0.5000% win=0.461 weeks=33 weekly_equal_t=-0.101
+
+trial_cells_selection=18 (9 grid x 2 folds) plus fixed-param comparisons; selection_on_train_mean_only
+formal_pass=0 observation_only_W4_previously_failed_split_half no_odd_even_split_half_run not_a_passing_candidate
