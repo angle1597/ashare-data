@@ -1,0 +1,49 @@
+DATA rows=2316429 days=728 2023-12-12..2026-12-14 codes=3282 src=data-3y csv.gz
+CENTER 同4184/4174 limit>=9.8% & t-1,t-2无涨停 & rp60<=0.5 & 非ST & C>=3 & gap[-4%,-3%] 买t+1开盘卖t+2收盘 cost=0.5% trial_count=1(只描述)
+PURE pure_gap=O[t+2]/C[t+1]-1 (4184口径, 毛段, 成本不分摊; 总净=毛-0.5%); CAND 入场日带前候选数(4174/4169口径) BINS预固定 0-4/5-9/10-14/15-19/20+
+NOTE 涨停>=9.8%近似; prev_close/除权口径未核实(4184样本pc_mismatch=0); 竞价以开盘代理滑点未核实
+FUNNEL limit_first=31280 nonST_price3=29403 rp60_le_0.5=5603 gap_finite_cand=5595 band=110 trades=110
+RECON n=110 entry_range=2024-04-19..2026-12-09 vs4184/4174_n=110 diff=0
+ALL n=110 entry_days=85 weeks=58 cand_med=14.0 pure_mean%=-0.708 pure_median%=-0.531 pure_win%=28.2 pure_week_mean%=-0.397 pure_week_t=-1.338 net_mean%=+0.252 net_week_t=+0.646
+SEG 2024 n=16 entry_days=14 weeks=12 cand_med=7.0 pure_mean%=-0.066 pure_median%=-0.306 pure_win%=18.8 pure_week_mean%=+0.342 pure_week_t=+0.370 net_mean%=+1.266 net_week_t=+0.477
+SEG 2025 n=19 entry_days=18 weeks=14 cand_med=9.0 pure_mean%=+0.333 pure_median%=+0.000 pure_win%=47.4 pure_week_mean%=+0.518 pure_week_t=+0.809 net_mean%=+1.825 net_week_t=+0.984
+SEG 2026H1 n=22 entry_days=17 weeks=13 cand_med=16.5 pure_mean%=-0.119 pure_median%=-0.247 pure_win%=40.9 pure_week_mean%=-0.296 pure_week_t=-0.973 net_mean%=+1.487 net_week_t=+1.026
+SEG 2026H2 n=53 entry_days=36 weeks=20 cand_med=21.0 pure_mean%=-1.520 pure_median%=-1.480 pure_win%=18.9 pure_week_mean%=-1.487 pure_week_t=-4.149 net_mean%=-1.131 net_week_t=-0.687
+BIN 0-4 n=15 entry_days=14 weeks=14 cand_med=3.0 pure_mean%=-0.634 pure_median%=-0.765 pure_win%=13.3 pure_week_mean%=-0.557 pure_week_t=-1.212 net_mean%=+0.051 net_week_t=-0.584
+BIN 5-9 n=22 entry_days=20 weeks=18 cand_med=7.5 pure_mean%=-0.931 pure_median%=-0.979 pure_win%=22.7 pure_week_mean%=-1.039 pure_week_t=-2.549 net_mean%=+1.485 net_week_t=+0.621
+BIN 10-14 n=22 entry_days=16 weeks=13 cand_med=12.0 pure_mean%=-0.591 pure_median%=-0.276 pure_win%=31.8 pure_week_mean%=-0.784 pure_week_t=-2.342 net_mean%=-0.095 net_week_t=+0.150
+BIN 15-19 n=10 entry_days=9 weeks=8 cand_med=17.0 pure_mean%=-0.639 pure_median%=-0.365 pure_win%=40.0 pure_week_mean%=-0.661 pure_week_t=-1.319 net_mean%=+2.354 net_week_t=+0.611
+BIN 20+ n=41 entry_days=26 weeks=17 cand_med=30.0 pure_mean%=-0.696 pure_median%=-0.558 pure_win%=31.7 pure_week_mean%=+0.345 pure_week_t=+0.411 net_mean%=-0.662 net_week_t=+0.484
+CROSS seg x bin: 纯跳空(只描述, 格子小)
+CROSS 2024 bin=0-4 n=3 entry_days=3 weeks=3 cand_med=3.0 pure_mean%=-0.187 pure_median%=+0.000 pure_win%=0.0 pure_week_mean%=-0.187 pure_week_t=-1.000 net_mean%=-1.383 net_week_t=-0.331
+CROSS 2024 bin=5-9 n=11 entry_days=9 weeks=8 cand_med=7.0 pure_mean%=-0.907 pure_median%=-0.395 pure_win%=18.2 pure_week_mean%=-0.838 pure_week_t=-1.441 net_mean%=+1.631 net_week_t=+0.449
+CROSS 2024 bin=10-14 n=1 entry_days=1 weeks=1 cand_med=10.0 pure_mean%=-0.503 pure_median%=-0.503 pure_win%=0.0 pure_week_mean%=-0.503 pure_week_t=+nan net_mean%=-3.441 net_week_t=+nan
+CROSS 2024 bin=15-19 n=0
+CROSS 2024 bin=20+ n=1 entry_days=1 weeks=1 cand_med=25.0 pure_mean%=+9.987 pure_median%=+9.987 pure_win%=100.0 pure_week_mean%=+9.987 pure_week_t=+nan net_mean%=+9.911 net_week_t=+nan
+CROSS 2025 bin=0-4 n=6 entry_days=6 weeks=6 cand_med=3.0 pure_mean%=-0.226 pure_median%=-0.688 pure_win%=33.3 pure_week_mean%=-0.226 pure_week_t=-0.220 net_mean%=-2.200 net_week_t=-1.457
+CROSS 2025 bin=5-9 n=4 entry_days=4 weeks=3 cand_med=8.0 pure_mean%=-0.012 pure_median%=-0.929 pure_win%=25.0 pure_week_mean%=-0.515 pure_week_t=-0.502 net_mean%=+6.770 net_week_t=+7.000
+CROSS 2025 bin=10-14 n=4 entry_days=3 weeks=2 cand_med=10.5 pure_mean%=-0.190 pure_median%=+0.117 pure_win%=50.0 pure_week_mean%=-0.190 pure_week_t=-0.620 net_mean%=+2.931 net_week_t=+1.876
+CROSS 2025 bin=15-19 n=3 entry_days=3 weeks=3 cand_med=16.0 pure_mean%=-0.170 pure_median%=+0.059 pure_win%=66.7 pure_week_mean%=-0.170 pure_week_t=-0.393 net_mean%=-1.584 net_week_t=-2.126
+CROSS 2025 bin=20+ n=2 entry_days=2 weeks=2 cand_med=43.5 pure_mean%=+4.504 pure_median%=+4.504 pure_win%=100.0 pure_week_mean%=+4.504 pure_week_t=+6.453 net_mean%=+6.914 net_week_t=+2.303
+CROSS 2026H1 bin=0-4 n=4 entry_days=3 weeks=3 cand_med=3.0 pure_mean%=-1.704 pure_median%=-1.705 pure_win%=0.0 pure_week_mean%=-1.704 pure_week_t=-4.015 net_mean%=+6.063 net_week_t=+0.789
+CROSS 2026H1 bin=5-9 n=4 entry_days=4 weeks=4 cand_med=5.5 pure_mean%=-0.624 pure_median%=-0.395 pure_win%=50.0 pure_week_mean%=-0.624 pure_week_t=-1.113 net_mean%=+2.663 net_week_t=+1.379
+CROSS 2026H1 bin=10-14 n=2 entry_days=2 weeks=2 cand_med=11.0 pure_mean%=-0.388 pure_median%=-0.388 pure_win%=0.0 pure_week_mean%=-0.388 pure_week_t=-5.260 net_mean%=-2.697 net_week_t=-1.111
+CROSS 2026H1 bin=15-19 n=4 entry_days=3 weeks=3 cand_med=18.0 pure_mean%=+0.463 pure_median%=+0.068 pure_win%=50.0 pure_week_mean%=+0.187 pure_week_t=+0.339 net_mean%=+1.797 net_week_t=+0.071
+CROSS 2026H1 bin=20+ n=8 entry_days=5 weeks=4 cand_med=30.0 pure_mean%=+0.701 pure_median%=+0.782 pure_win%=62.5 pure_week_mean%=+0.994 pure_week_t=+2.544 net_mean%=-0.497 net_week_t=-0.367
+CROSS 2026H2 bin=0-4 n=2 entry_days=2 weeks=2 cand_med=3.5 pure_mean%=-0.383 pure_median%=-0.383 pure_win%=0.0 pure_week_mean%=-0.383 pure_week_t=-1.000 net_mean%=-3.070 net_week_t=-1.195
+CROSS 2026H2 bin=5-9 n=3 entry_days=3 weeks=3 cand_med=8.0 pure_mean%=-2.652 pure_median%=-1.493 pure_win%=0.0 pure_week_mean%=-2.652 pure_week_t=-1.862 net_mean%=-7.667 net_week_t=-2.602
+CROSS 2026H2 bin=10-14 n=15 entry_days=10 weeks=8 cand_med=13.0 pure_mean%=-0.731 pure_median%=-0.239 pure_win%=33.3 pure_week_mean%=-1.067 pure_week_t=-2.025 net_mean%=-0.332 net_week_t=+0.358
+CROSS 2026H2 bin=15-19 n=3 entry_days=3 weeks=2 cand_med=17.0 pure_mean%=-2.576 pure_median%=-2.947 pure_win%=0.0 pure_week_mean%=-2.669 pure_week_t=-9.593 net_mean%=+7.037 net_week_t=+2.341
+CROSS 2026H2 bin=20+ n=30 entry_days=18 weeks=11 cand_med=30.5 pure_mean%=-1.772 pure_median%=-1.605 pure_win%=16.7 pure_week_mean%=-1.483 pure_week_t=-3.163 net_mean%=-1.564 net_week_t=-0.247
+SUPPLY 2024 cand_per_day=4.56 cand_median_day=1.5 seg_trading_days=242 cand_entry_days=242
+SUPPLY 2025 cand_per_day=4.86 cand_median_day=2.0 seg_trading_days=243 cand_entry_days=243
+SUPPLY 2026H1 cand_per_day=8.28 cand_median_day=5.5 seg_trading_days=116 cand_entry_days=116
+SUPPLY 2026H2 cand_per_day=20.80 cand_median_day=13.5 seg_trading_days=113 cand_entry_days=112
+CORR cand_vs_pure_all=-0.036 log1p_cand_vs_pure=-0.028
+CORR 2024 cand_vs_pure=+0.756 n=16
+CORR 2025 cand_vs_pure=+0.551 n=19
+CORR 2026H1 cand_vs_pure=+0.617 n=22
+CORR 2026H2 cand_vs_pure=-0.037 n=53
+REF4184 纯跳空 全部-0.708%/周t=-1.338 2026H2-1.520%/周t=-4.149; REF4174 净均值档 0-4+0.051/5-9+1.485/10-14-0.095/15-19+2.354/20+-0.662; REF4169 候选/日4.71->20.80(引报告)
+NOTE 只描述: 未设门/未调参/未扫阈值/未跑五线与奇偶分半, 不报过线; 档与时段高度相关, 交叉格差不可读作供给因果效应(未核实)
+formal_pass=0
