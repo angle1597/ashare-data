@@ -4315,8 +4315,14 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 4189. W4纯跳空走弱与供给关系描述：纯跳空分时段对候选/日档位（只描述不设门不调参）。交付 research/helper/4189_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 12:14 纯跳空供给档边际拉平非单调（五档-0.591%..-0.931%、相关-0.036），2026H2走弱-1.520%为各档普遍为负非随供给恶化，只描述不设门，formal_pass=0（4189_topic）。
 4190. DAILY_2026-12-15汇总更新：4186-4189打勾/过线候选状态/当日第一优先。交付 research/helper/4190_topic/（report.md、run.py、output.txt）。 ✅ 2026-12-15 12:14 DAILY五十八更今日打勾400（快照时4186-4189进行中，本行打勾时已全完成）、无新过线正式主线0、62/548纸面0/30，第一优先isST候选表复核与premLT20面板更新，formal_pass=0（4190_topic）。
 
-4191. isST候选表收尾对账：4186后候选集合与12-08基线140只逐只对账、启用前门槛清单（不启用信号）。交付 research/helper/4191_topic/（report.md固定表头＋run.py＋output.txt）。
-4192. 62纸面信号复核（续）：按4187口径复核信号门（isST/爆发日/候选数）fail-closed记账不下单。交付 research/helper/4192_topic/（report.md固定表头＋run.py＋output.txt）。
-4193. premLT20面板更新渠道核查：4188 HOLD下12-15收盘后更新路径与解除条件演练，不造数。交付 research/helper/4193_topic/（report.md固定表头＋run.py＋output.txt）。
-4194. W4纯跳空2026H2各供给档周t稳健性描述：4189交叉格小样本标注，只描述不设门不调参。交付 research/helper/4194_topic/（report.md固定表头＋run.py＋output.txt）。
-4195. DAILY_2026-12-15汇总更新：4191-4194打勾/过线候选状态/当日第一优先。交付 research/helper/4195_topic/（report.md、run.py、output.txt）。
+4191. isST候选表收尾对账：4186后候选集合与12-08基线140只逐只对账、启用前门槛清单（不启用信号）。交付 research/helper/4191_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 12:21 逐只对账142行候选12-14起140只、与基线交集139差集+603778-002717、启用门槛G1-G9满足0/9不启用fail-closed，formal_pass=0（4191_topic）。
+4192. 62纸面信号复核（续）：按4187口径复核信号门（isST/爆发日/候选数）fail-closed记账不下单。交付 research/helper/4192_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 12:21 与4187零变化信号日12-14 isST=0/3191缺4日、影子3只未核实余量17、正式候选0 NO_GO纸面0/30，formal_pass=0（4192_topic）。
+4193. premLT20面板更新渠道核查：4188 HOLD下12-15收盘后更新路径与解除条件演练，不造数。交付 research/helper/4193_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 12:21 面板npz最大日全12-08、日线最大日12-14，唯一实证渠道16:30新浪增量、四判据唯新鲜度未过HOLD维持，formal_pass=0（4193_topic）。
+4194. W4纯跳空2026H2各供给档周t稳健性描述：4189交叉格小样本标注，只描述不设门不调参。交付 research/helper/4194_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 12:21 2026H2纯跳空仅10-14/20+档可读（周t=-2.025/-3.163）、三小档SMALL不可推断、整体-1.520%周t=-4.149只描述，formal_pass=0（4194_topic）。
+4195. DAILY_2026-12-15汇总更新：4191-4194打勾/过线候选状态/当日第一优先。交付 research/helper/4195_topic/（report.md、run.py、output.txt）。 ✅ 2026-12-15 12:21 DAILY五十九更今日打勾405（快照时4191-4194进行中，本行打勾时已全完成）、无新过线正式主线0、62/548纸面0/30，formal_pass=0（4195_topic）。
+
+4196. isST启用门槛G1-G9逐项证据缺口清单：4191门槛下每项需何证据/谁产出/当前状态，只列清单不启用信号。交付 research/helper/4196_topic/（report.md固定表头＋run.py＋output.txt）。
+4197. 62纸面信号复核（续）：按4192口径复核信号门（isST/爆发日/候选数）fail-closed记账不下单。交付 research/helper/4197_topic/（report.md固定表头＋run.py＋output.txt）。
+4198. premLT20面板写入器定位：4193未核实项，本地搜面板npz写入脚本/入口与可复跑性，只核查不写面板不造数。交付 research/helper/4198_topic/（report.md固定表头＋run.py＋output.txt）。
+4199. W4纯跳空2026H2负周集中度描述：负周贡献占比/最差3周剔除后均值与周t，只描述不设门不调参。交付 research/helper/4199_topic/（report.md固定表头＋run.py＋output.txt）。
+4200. DAILY_2026-12-15汇总更新：4196-4199打勾/过线候选状态/当日第一优先。交付 research/helper/4200_topic/（report.md、run.py、output.txt）。
