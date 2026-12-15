@@ -1,0 +1,38 @@
+parsed_groups=[('001239', 'restructure'), ('001365', 'increase'), ('002146', 'increase')]
+signal_date=2026-12-07 entry_date=2026-12-08
+pass_n=3 hold_isST_fail_closed=113 hold_by_cat={'buyback': 41, 'contract': 20, 'ctrl_change': 13, 'increase': 20, 'restructure': 19} hold_cat_sum=113
+base_4851_fields=20 tail_fields=6 total_fields=26
+ledger_header_version=4881-ann3-v1-26col
+header=date,code,direction,signal_price,p0927,p0932,fill_price,slippage_pct,sealed_deferred,downgrade_mark,candidate,point_in_time_isST,p0927_time,p0927_source,p0932_time,p0932_source,fill_time,fill_source,fill_is_proxy,ledger_header_version,ann_category,signal_date,sample_group_id,planned_holding_trading_days,planned_exit_rule,sample_status
+spec.candidate_enum=ann_narrow3_only
+spec.universe=mainboard_incl_delisted
+spec.st_rule=point_in_time_isST_explicit_0_required_missing_fail_closed_1_reject
+spec.entry_rule=signal_next_verified_trading_day_decide_0927_fill_recorded
+spec.entry_price_fields=p0927_slippage_denominator_p0932_reconcile_only_fill_price_booked
+spec.holding_trading_days=10
+spec.exit_rule=D_plus_10_close_Tplus1_satisfied_sealed_or_suspended_defer_next_tradable_close_record
+spec.checkpoints_record_only=D_plus_1_D_plus_5_close_record_only_not_exit_decision
+spec.no_discretionary_exit=no_stop_no_takeprofit_no_early_exit_in_primary_spec
+spec.slippage_buy=(fill-p0927)/p0927*100_pct_points_adverse_positive
+spec.slippage_sell=(p0927-fill)/p0927*100_pct_points_adverse_positive
+spec.downgrade_mark=derived_strict_gt_0.15_not_self_filled_single_leg_mark_not_verdict
+spec.sealed=fill_blank_never_0_slippage_NA_deferred_not_booked_not_counted
+spec.fill_proxy=fill_is_proxy_explicit_consistent_with_fill_source_proxy_fill_eq_p0932_if_p0932_proxy
+spec.cost_tiers_future_eval=0.25/0.5/1pct_roundtrip_each_reported_not_tested_here
+spec.future_eval=weekly_equal_weight_t_two_segments_control_group_rolling_oos_when_n_suffices
+spec.hold_113=excluded_from_this_batch_even_if_isST_backfilled_later_new_batch_preregistration_required
+spec.retroactive_booking=forbidden_entry_2026-12-08_p0927_fill_unverified_no_backfill_no_proxy_substitution
+spec_row code=001239 ann_category=restructure signal_date=2026-12-07 entry_date=2026-12-08 planned_holding_trading_days=10 sample_status=PASS_precheck_isST0_spec_only booked=0
+spec_row code=001365 ann_category=increase signal_date=2026-12-07 entry_date=2026-12-08 planned_holding_trading_days=10 sample_status=PASS_precheck_isST0_spec_only booked=0
+spec_row code=002146 ann_category=increase signal_date=2026-12-07 entry_date=2026-12-08 planned_holding_trading_days=10 sample_status=PASS_precheck_isST0_spec_only booked=0
+spec_rows=3 booked_real=0 paper_legs=0 hold_113_in_sample=0
+case A_legal_buy: ACCEPT_SPEC_ONLY slip=0.1000 mark=0
+case B_candidate_62: REJECT_FAIL_CLOSED_candidate_enum
+case C_isST_missing: REJECT_FAIL_CLOSED_isST_missing
+case D_isST_1: REJECT_FAIL_CLOSED_real_ST
+case E_sealed_blank: DEFERRED_SEALED_NOT_BOOKED
+case F_sealed_with_fill: REJECT_CONFLICT_sealed_with_fill
+case G_hold113_row_attempt: REJECT_FAIL_CLOSED_isST_missing
+synthetic_cases=7 accept_spec_only=1 reject_or_deferred=6 booked_real=0
+returns_tested=0 formal_pass=0
+ALL_ASSERTIONS=PASS
