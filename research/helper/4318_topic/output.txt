@@ -1,0 +1,69 @@
+SHA cache_full5_v2 d302e4b91669f91b bs_aligned_v2 9da1f1817e67ccd2
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 signal_window=2021-01-04..2026-11-30 trial_count=1 main_cost_roundtrip=0.5% cost_grid=0.25%/0.5%/1.0%
+DEF limitup_close_ret>=9.8%; blast_day t: streak[t-1]>=2 & H[t]/C[t-1]-1>=9.8%(touch) & C[t]/C[t-1]-1<9.8%(not_sealed) & traded & nonST & C[t]>=3
+DEF sealed_next en=t+1 O[en]/C[t]-1>=9.5%(4224/4232); oneword +(H-L)[en]/C[t]<=0.1%; buyable=not sealed
+HOLD en open buy, sell en+1/en+5 close, net=gross-cost; weekly_t by ISO week of en, weekly event-mean
+ANCHOR lianban_ge2_raw_elig=18018 vs4232=18018 diff=+0
+FUNNEL after_lianban_candidates=18632 continue_sealed_close=7761(41.6541%) blast_raw=3162(16.9708%) no_touch_no_seal=7709(41.3751%) blast_elig_nonST_pricege3=3054 blast_excluded_by_elig=108
+FUNNEL prev_streak2_blast_elig=1796
+FUNNEL prev_streak3_blast_elig=612
+FUNNEL prev_streak4_blast_elig=338
+FUNNEL prev_streak_ge5_blast_elig=308
+EVENTS blast_elig_raw=3054 no_entry_nextday=9 events=3045 signal_days=1170 range=2021-01-04..2026-11-30
+BUYABLE sealed=25 sealed_share%=0.8210 oneword=7 oneword_share%=0.2299 sealed98=22 sealed98_share%=0.7225 buyable=3020 buyable_share%=99.1790
+BLASTDAY close_ret% n=3045 mean%=+0.8410 median%=+1.7857 win%=61.48 p10%=-6.8945 p90%=+7.0607 | hret% n=3045 mean%=+9.9952 median%=+10.0000 win%=100.00 p10%=+9.9293 p90%=+10.0457
+RET naive_all hold1 net0.5% n=3045 mean%=-0.3785 median%=-1.7714 win%=42.56 p10%=-10.6918 p90%=+12.6440
+RET naive_all hold5 net0.5% n=3036 mean%=-2.2812 median%=-5.0038 win%=35.51 p10%=-18.0153 p90%=+16.3843
+RET buyable hold1 net0.5% n=3020 mean%=-0.3469 median%=-1.7670 win%=42.58 p10%=-10.6466 p90%=+12.7326
+RET buyable hold5 net0.5% n=3012 mean%=-2.2484 median%=-4.9991 win%=35.49 p10%=-17.8859 p90%=+16.3399
+RET sealed_hypothetical hold1 net0.5% n=25 mean%=-4.1957 median%=-5.0226 win%=40.00 p10%=-20.4621 p90%=+9.4880
+RET sealed_hypothetical hold5 net0.5% n=24 mean%=-6.3941 median%=-13.6152 win%=37.50 p10%=-26.8014 p90%=+14.9740
+RET oneword_hypothetical hold1 net0.5% n=7 mean%=+3.6119 median%=+9.4825 win%=71.43 p10%=-10.5158 p90%=+9.5270
+RET oneword_hypothetical hold5 net0.5% n=7 mean%=-6.2207 median%=-0.4587 win%=42.86 p10%=-24.6357 p90%=+8.8417
+COST buyable hold1 gross n=3020 mean%=+0.1531 median%=-1.2670 win%=44.80 p10%=-10.1466 p90%=+13.2326
+COST buyable hold1 cost=0.25% n=3020 mean%=-0.0969 median%=-1.5170 win%=44.04 p10%=-10.3966 p90%=+12.9826
+COST buyable hold1 cost=0.50% n=3020 mean%=-0.3469 median%=-1.7670 win%=42.58 p10%=-10.6466 p90%=+12.7326
+COST buyable hold1 cost=1.00% n=3020 mean%=-0.8469 median%=-2.2670 win%=40.70 p10%=-11.1466 p90%=+12.2326
+COST buyable hold5 gross n=3012 mean%=-1.7484 median%=-4.4991 win%=36.42 p10%=-17.3859 p90%=+16.8399
+COST buyable hold5 cost=0.25% n=3012 mean%=-1.9984 median%=-4.7491 win%=35.92 p10%=-17.6359 p90%=+16.5899
+COST buyable hold5 cost=0.50% n=3012 mean%=-2.2484 median%=-4.9991 win%=35.49 p10%=-17.8859 p90%=+16.3399
+COST buyable hold5 cost=1.00% n=3012 mean%=-2.7484 median%=-5.4991 win%=34.50 p10%=-18.3859 p90%=+15.8399
+WEEKLY buyable hold1 net0.5% n_weeks=301 weekly_t=-0.2909 weekly_mean%=-0.0738 weekly_std%=4.4023
+WEEKLY buyable hold5 net0.5% n_weeks=301 weekly_t=-4.2817 weekly_mean%=-1.8778 weekly_std%=7.6087
+WEEKLY buyable hold1 cost=0.25% n_weeks=301 weekly_t=+0.6944
+WEEKLY buyable hold1 cost=0.50% n_weeks=301 weekly_t=-0.2909
+WEEKLY buyable hold1 cost=1.00% n_weeks=301 weekly_t=-2.2614
+SEG 2021-2023 n=1367 sealed=7(0.5121%) oneword=2(0.1463%) buyable=1360
+RET seg2021-2023_buyable hold1 net0.5% n=1360 mean%=-0.5875 median%=-2.1274 win%=40.59 p10%=-10.5319 p90%=+11.5390 weekly_t=-1.8841 n_weeks=152
+RET seg2021-2023_buyable hold5 net0.5% n=1354 mean%=-2.3248 median%=-5.1688 win%=34.86 p10%=-16.9877 p90%=+16.3131 weekly_t=-4.2829 n_weeks=152
+SEG 2024-2026 n=1678 sealed=18(1.0727%) oneword=5(0.2980%) buyable=1660
+RET seg2024-2026_buyable hold1 net0.5% n=1660 mean%=-0.1498 median%=-1.5324 win%=44.22 p10%=-10.9914 p90%=+13.8601 weekly_t=+1.4771 n_weeks=150
+RET seg2024-2026_buyable hold5 net0.5% n=1658 mean%=-2.1860 median%=-4.8229 win%=36.01 p10%=-18.7962 p90%=+16.3668 weekly_t=-2.1053 n_weeks=150
+STREAK prev_streak2 n=1792 sealed=10(0.5580%) buyable=1782
+RET prev_streak2_buyable hold1 net0.5% n=1782 mean%=-0.2743 median%=-1.2997 win%=43.88 p10%=-10.4678 p90%=+11.4997
+RET prev_streak2_buyable hold5 net0.5% n=1779 mean%=-1.5639 median%=-3.5556 win%=37.72 p10%=-16.2688 p90%=+15.2135
+STREAK prev_streak3 n=610 sealed=5(0.8197%) buyable=605
+RET prev_streak3_buyable hold1 net0.5% n=605 mean%=-0.5334 median%=-2.4716 win%=40.33 p10%=-11.2379 p90%=+14.3557
+RET prev_streak3_buyable hold5 net0.5% n=605 mean%=-2.0180 median%=-6.1774 win%=33.72 p10%=-17.6734 p90%=+18.8918
+STREAK prev_streak4 n=338 sealed=6(1.7751%) buyable=332
+RET prev_streak4_buyable hold1 net0.5% n=332 mean%=-0.8276 median%=-3.4864 win%=40.96 p10%=-12.3746 p90%=+14.6808
+RET prev_streak4_buyable hold5 net0.5% n=330 mean%=-4.7772 median%=-7.9855 win%=30.00 p10%=-20.3708 p90%=+13.1802
+STREAK prev_streak_ge5 n=305 sealed=4(1.3115%) buyable=301
+RET prev_streak_ge5_buyable hold1 net0.5% n=301 mean%=+0.1282 median%=-2.6113 win%=41.20 p10%=-11.3402 p90%=+18.2220
+RET prev_streak_ge5_buyable hold5 net0.5% n=298 mean%=-4.0028 median%=-8.8628 win%=31.88 p10%=-22.9507 p90%=+20.5375
+BLASTCLOSE blastclose_lt0 n=1152 share%=37.8325 sealed_share%=0.5208 buyable=1146 hold1 n=1146 mean%=-0.3288 median%=-2.2325 win%=40.92 p10%=-10.5102 p90%=+12.6472 | hold5 n=1146 mean%=-2.3888 median%=-4.9435 win%=34.12 p10%=-17.5427 p90%=+16.1153
+BLASTCLOSE blastclose_0_5 n=1157 share%=37.9967 sealed_share%=0.7779 buyable=1148 hold1 n=1148 mean%=-0.6715 median%=-1.9192 win%=41.20 p10%=-11.0374 p90%=+12.0736 | hold5 n=1145 mean%=-2.8547 median%=-5.9291 win%=33.19 p10%=-17.8478 p90%=+15.0563
+BLASTCLOSE blastclose_5_9.8 n=736 share%=24.1708 sealed_share%=1.3587 buyable=726 hold1 n=726 mean%=+0.1378 median%=-0.9547 win%=47.38 p10%=-11.0964 p90%=+13.6262 | hold5 n=721 mean%=-1.0625 median%=-3.0899 win%=41.33 p10%=-18.8217 p90%=+18.8510
+YEAR 2021 n=490 sealed_share%=1.2245 buyable=484 hold1 n=484 mean%=-0.7396 median%=-2.3164 win%=39.88 p10%=-10.5328 p90%=+11.2917 | hold5 n=482 mean%=-1.7132 median%=-4.4830 win%=37.97 p10%=-16.3888 p90%=+18.7404
+YEAR 2022 n=584 sealed_share%=0.1712 buyable=583 hold1 n=583 mean%=-0.2194 median%=-1.4917 win%=42.88 p10%=-10.5307 p90%=+12.0168 | hold5 n=579 mean%=-2.4789 median%=-5.2809 win%=34.54 p10%=-17.3378 p90%=+15.5080
+YEAR 2023 n=293 sealed_share%=0.0000 buyable=293 hold1 n=293 mean%=-1.0685 median%=-2.6379 win%=37.20 p10%=-10.5119 p90%=+10.1642 | hold5 n=293 mean%=-3.0266 median%=-5.8221 win%=30.38 p10%=-16.8278 p90%=+14.4479
+YEAR 2024 n=734 sealed_share%=1.6349 buyable=722 hold1 n=722 mean%=-0.5897 median%=-2.2603 win%=41.97 p10%=-11.0801 p90%=+13.5972 | hold5 n=722 mean%=-2.4604 median%=-5.5959 win%=34.76 p10%=-19.1632 p90%=+16.2670
+YEAR 2025 n=540 sealed_share%=0.5556 buyable=537 hold1 n=537 mean%=-0.1041 median%=-1.8359 win%=44.13 p10%=-11.1374 p90%=+14.2178 | hold5 n=536 mean%=-1.8901 median%=-4.6191 win%=34.89 p10%=-17.7725 p90%=+16.3067
+YEAR 2026 n=404 sealed_share%=0.7426 buyable=401 hold1 n=401 mean%=+0.5810 median%=-0.1416 win%=48.38 p10%=-10.5137 p90%=+13.4487 | hold5 n=400 mean%=-2.0873 median%=-3.1284 win%=39.75 p10%=-19.3030 p90%=+16.6039
+CONT buyable en_close_limitup=461/3020(15.2649%)
+CONT sealed en_close_limitup=20/25(80.0000%)
+CONT all en_close_limitup=481/3045(15.7964%)
+NOTE 对照4232: 连板>=2次日封死26.5666% 一字13.1054% 可买hold1均值-1.4165%中位-2.5821%胜率40.42% hold5均值-3.6791%(扣0.5%); 本项为连板后炸板日的次日, 样本与4232不同日定义, 只对照不合并
+NOTE 未核实: 涨停价9.8%近似vs真实昨收x1.10分取整/复权除权/新股无涨跌幅期; H触及不知炸板次数回封封单盘中顺序; 次日封死竞价排队/盘中开板可买性; 出场停牌顺延卖出; 滑点冲击
+NOTE 只统计不作买入信号, 不报过线、不跑五线/奇偶分半
+formal_pass=0
