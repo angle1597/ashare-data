@@ -1,0 +1,57 @@
+synthetic_scenarios=5 real_board_opened=0 real_pick_made=0
+real_ledger_inventory_scope=/home/hatch/workspace/goals/goal-4/hidden_files depth<=3 filename~ledger+(score|board)
+real_ledger_files_found=0 real_ledger_rows=0 files=[]
+timeline T1_collect_start at=09:00:00 evidence=collect attempt started, board_date==today expected | fail_closed=no start by window -> gate inactive_fail_closed, reason_code per 4756 enum
+timeline T2_collect_deadline at=09:25:00 evidence=complete payload + 4756 validation ACCEPT + ledger persisted | fail_closed=incomplete/late/stale/invalid -> whole-day reject, gate inactive, exclusion_list=[], no partial use, no yesterday board
+timeline T3_pick_0927 at=09:27:00 evidence=persisted ledger on disk before 09:27, gate state explicit in pick record | fail_closed=ledger not persisted -> cannot claim gate; FAIL_CLOSED paper-empty, no waiting, no in-memory-only claim
+timeline T4_review_0932 at=09:32:00 evidence=4764 R1-R9 reconcile ledger vs 09:27 vs 09:32 records | fail_closed=any inconsistency -> FAIL_CLOSED, void paper-empty, no rolling substitute, no retro-edit ledger
+S0_on_time_complete synthetic=SYNTHETIC trigger=SYNTHETIC collect 09:00-09:12 complete, ACCEPT, ledger persisted 09:13
+S0_on_time_complete collect_complete_at=09:12:00 board_date=2026-12-16 validation=ACCEPT ledger_persisted_at=09:13:00 reason_code=None
+S0_on_time_complete gate_active=True exclusion_list=['000001'] exclusion_count=1
+S0_on_time_complete pick_0927 pick_code=600000 gate_claim=PASS_GATE_NOT_BUY_SIGNAL gate_inactive=False score_as_buy_signal=False picks_from_board=0 override_reason=None
+S0_on_time_complete pick_0932 pick_code=600000 gate_claim=PASS_GATE_NOT_BUY_SIGNAL gate_inactive=False score_as_buy_signal=False picks_from_board=0 override_reason=None
+S0_on_time_complete discrepancies=[] recon_verdict=RECON_OK disposition=proceed_exclusion_only_not_buy_signal
+S0_on_time_complete validate_violations=[]
+S1_not_complete_by_0925 synthetic=SYNTHETIC trigger=SYNTHETIC collect still incomplete at 09:25:00 deadline, payload completes 09:26
+S1_not_complete_by_0925 collect_complete_at=09:26:00 board_date=2026-12-16 validation=ACCEPT ledger_persisted_at=09:26:30 reason_code=board_unavailable
+S1_not_complete_by_0925 gate_active=False exclusion_list=[] exclusion_count=0
+S1_not_complete_by_0925 pick_0927 pick_code=None gate_claim=FAIL_CLOSED_paper_empty gate_inactive=True score_as_buy_signal=False picks_from_board=0 override_reason=None
+S1_not_complete_by_0925 pick_0932 pick_code=None gate_claim=FAIL_CLOSED_paper_empty gate_inactive=True score_as_buy_signal=False picks_from_board=0 override_reason=None
+S1_not_complete_by_0925 discrepancies=['T2_not_complete_by_0925'] recon_verdict=FAIL_CLOSED disposition=fail_closed_void_paper_empty_no_rolling_substitute_no_yesterday_board_no_late_rescue_no_retro_edit_next_day_recollect
+S1_not_complete_by_0925 validate_violations=[]
+S2_board_date_stale synthetic=SYNTHETIC trigger=SYNTHETIC on-time payload but board_date is yesterday
+S2_board_date_stale collect_complete_at=09:10:00 board_date=2026-12-15 validation=REJECT_WHOLE_DAY ledger_persisted_at=09:11:00 reason_code=stale_rejected
+S2_board_date_stale gate_active=False exclusion_list=[] exclusion_count=0
+S2_board_date_stale pick_0927 pick_code=None gate_claim=FAIL_CLOSED_paper_empty gate_inactive=True score_as_buy_signal=False picks_from_board=0 override_reason=None
+S2_board_date_stale pick_0932 pick_code=None gate_claim=FAIL_CLOSED_paper_empty gate_inactive=True score_as_buy_signal=False picks_from_board=0 override_reason=None
+S2_board_date_stale discrepancies=['T2_stale_board_date:2026-12-15', 'T2_validation_not_accept:REJECT_WHOLE_DAY'] recon_verdict=FAIL_CLOSED disposition=fail_closed_void_paper_empty_no_rolling_substitute_no_yesterday_board_no_late_rescue_no_retro_edit_next_day_recollect
+S2_board_date_stale validate_violations=[]
+S3_ledger_not_persisted_before_0927 synthetic=SYNTHETIC trigger=SYNTHETIC ACCEPT in memory 09:12 but ledger persisted 09:28, after 09:27 pick node
+S3_ledger_not_persisted_before_0927 collect_complete_at=09:12:00 board_date=2026-12-16 validation=ACCEPT ledger_persisted_at=09:28:00 reason_code=validation_failed
+S3_ledger_not_persisted_before_0927 gate_active=False exclusion_list=[] exclusion_count=0
+S3_ledger_not_persisted_before_0927 pick_0927 pick_code=None gate_claim=FAIL_CLOSED_paper_empty gate_inactive=True score_as_buy_signal=False picks_from_board=0 override_reason=None
+S3_ledger_not_persisted_before_0927 pick_0932 pick_code=None gate_claim=FAIL_CLOSED_paper_empty gate_inactive=True score_as_buy_signal=False picks_from_board=0 override_reason=None
+S3_ledger_not_persisted_before_0927 discrepancies=['T3_ledger_not_persisted_before_0927'] recon_verdict=FAIL_CLOSED disposition=fail_closed_void_paper_empty_no_rolling_substitute_no_yesterday_board_no_late_rescue_no_retro_edit_next_day_recollect
+S3_ledger_not_persisted_before_0927 validate_violations=[]
+S4_0932_review_inconsistent synthetic=SYNTHETIC trigger=SYNTHETIC on-time ACCEPT+persisted, 09:27 pick 600000, 09:32 pick changed to 000002 without override_reason (4764 R8)
+S4_0932_review_inconsistent collect_complete_at=09:12:00 board_date=2026-12-16 validation=ACCEPT ledger_persisted_at=09:13:00 reason_code=None
+S4_0932_review_inconsistent gate_active=True exclusion_list=['000001'] exclusion_count=1
+S4_0932_review_inconsistent pick_0927 pick_code=None gate_claim=FAIL_CLOSED_paper_empty gate_inactive=True score_as_buy_signal=False picks_from_board=0 override_reason=None
+S4_0932_review_inconsistent pick_0932 pick_code=None gate_claim=FAIL_CLOSED_paper_empty gate_inactive=True score_as_buy_signal=False picks_from_board=0 override_reason=None
+S4_0932_review_inconsistent discrepancies=['R8_0932_pick_changed_without_override_reason'] recon_verdict=FAIL_CLOSED disposition=fail_closed_void_paper_empty_no_rolling_substitute_no_yesterday_board_no_late_rescue_no_retro_edit_next_day_recollect
+S4_0932_review_inconsistent validate_violations=[]
+N1_use_late_0926_payload_to_open_gate synthetic=SYNTHETIC validate_violations=['gate_active_on_late_payload']
+N2_claim_gate_passed_while_inactive synthetic=SYNTHETIC validate_violations=['pick_0927_not_paper_empty:600000', 'pick_0927_not_marked_fail_closed']
+N3_rolling_substitute_after_void synthetic=SYNTHETIC validate_violations=['pick_0932_not_paper_empty:600001', 'pick_0932_not_marked_fail_closed']
+check S0_on_time_RECON_OK_gate_active_exclusion_lt60_only=PASS
+check S1_late_by_0925_fail_closed_no_late_rescue=PASS
+check S2_stale_board_date_fail_closed_exclusion_empty=PASS
+check S3_ledger_not_persisted_before_0927_fail_closed=PASS
+check S4_0932_inconsistent_fail_closed_void_no_rolling=PASS
+check all_fail_closed_picks_paper_empty_marked=PASS
+check all_records_validate_clean=PASS
+check negative_controls_all_caught=PASS
+check score_never_buy_signal_picks_from_board_zero=PASS
+check real_ledger_rows_zero_local_inventory=PASS
+checks_passed=10/10
+trial_count_this_run=0 formal_pass=0
