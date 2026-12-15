@@ -1,0 +1,5 @@
+template_columns=20 ['date', 'discrimination_id', 'rule_version', 'candidate_count', 'gate_state', 'signal_code', 'fill_status', 'fill_price', 'open_ratio', 'rp60', 'pledge_ratio_total', 'notional_cny', 'auction_snapshot_0925', 'slippage_bps', 'cost_assumption', 'net_return_after_0p5pct', 'weekly_t', 'terminal_value', 'max_drawdown', 'notes']
+required=19 present=8 ['signal_date', 'candidate_count', 'gate_state', 'signal_code', 'entry_price(fill_price)', 'slippage_bps', 'cost_assumption', 'net_return']
+missing=11 ['burst_day_flag_candidates_gt20', 'isST_verified_point_in_time', 'entry_date_Tplus1', 'exit_date', 'exit_price', 'holding_days', 'slot_occupancy', 'kill_rule_leg_count_buys_sells', 'kill_rule_median_one_sided_slippage', 'candidate_list_snapshot', 'sealed_limitup_unfillable_flag']
+verdict=template covers signal/candidate/gate/entry/slippage basics but lacks burst-day, isST-verified, exit, slot and kill-rule aggregate fields; add columns before first 62 paper entry, do not backfill
+trial_count_this_run=0 formal_pass=0 paper_62=0/30
