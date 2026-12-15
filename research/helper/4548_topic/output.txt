@@ -1,0 +1,129 @@
+DATA panel T=1500 N=3446 2020-09-28..2026-12-08 isST_missing_marker=none_bool_panel(fail-closed_not_testable_unverified) trials_new=0
+WINDOW 2021-01-04..2026-11-30 days=1431 seg_split=2023-12-29 universe=mainboard PIT_isST incl_delisted_in_panel
+FUNNEL panel_stocks=3446 mainboard=3446 window_days=1431
+BENCH_FUNNEL elig_stockdays=4093668 per_day_mean=2860.7 min=2571 max=2996
+BENCH rate=0.0000 term=1.3380 dd=-0.3055 seg1=1.2009 seg2=1.1141
+BENCH rate=0.0025 term=1.2898 dd=-0.3088 seg1=1.1793 seg2=1.0938
+BENCH rate=0.0050 term=1.2434 dd=-0.3120 seg1=1.1580 seg2=1.0738
+BENCH rate=0.0100 term=1.1554 dd=-0.3185 seg1=1.1165 seg2=1.0348
+REPLICA_OK bench gross=1.3380 cost05=1.2434
+FUNNEL elig_stockdays_window=3903491 mask_stockdays_signal=8423 burst_days_skipped=42 cand_days=1182
+CAND62 total=6258 cand_days=1182
+REPLICA_OK cand62 total=6258 cand_days=1182
+WEEKS intervals=302 first_end=2021-01-08 last_end=2026-11-30 partial_first_days=5
+COST62 cost=0.0025 term_med=3.5975 p10=2.8639 p90=5.0041 dd_med=-0.2471 seg1_med=1.7476 seg2_med=2.0519 week_t=2.327 excess_week_t=2.263 bench_term=1.2898 weeks=302
+COST62 cost=0.0050 term_med=2.7307 p10=2.1614 p90=3.7849 dd_med=-0.2797 seg1_med=1.5217 seg2_med=1.7811 week_t=1.819 excess_week_t=1.713 bench_term=1.2434 weeks=302
+COST62 cost=0.0100 term_med=1.5725 p10=1.2294 p90=2.1569 dd_med=-0.3617 seg1_med=1.1533 seg2_med=1.3421 week_t=0.818 excess_week_t=0.641 bench_term=1.1554 weeks=302
+REPLICA_OK 4539 term_med 0.25pct=3.5975 0.5pct=2.7307 1pct=1.5725
+WEEKRET n=302 med_curve mean=0.0038 med=0.0020 sd=0.0320 neg_share=0.4404 worst=-0.0924 best=0.1312 bench_gross_mean=0.0014 corr_med_bench=0.6464 beta=0.7216
+ATTRIB_IDENTITY max_abs_diff=1.41e-16 mean_abs_diff=1.95e-17 (contrib sum vs mean-seed weekly simple return)
+SW sources=19 union_codes=2951 industries=31 panel_mapped=2951/3446 static_latest_VARYDATE_not_strict_PIT_unverified
+AGG WORST20 n_weeks=20 med_curve_ret_sum=-1.2086 mean_seed_ret_sum=-1.0812 bench_gross_sum=-0.6375 bench_cost05_sum=-0.6421 excess_meanseed_vs_benchgross_sum=-0.4437 cost_drag_sum=-0.0452 bench_neg_weeks=18/20 breadth_pos_mean=0.2193 breadth_med_mean=-0.0376 down_days_mean=3.15 vol_mean=0.0363 burst_mean=0.25 cand_mean=21.8 dn_share_mean=0.0127
+AGG WORST20 by_year=2022:4,2023:2,2024:6,2025:2,2026:6 seg1_2021_23=6 seg2_2024_26=14
+AGG BEST20 n_weeks=20 med_curve_ret_sum=1.4704 mean_seed_ret_sum=1.4279 bench_gross_sum=0.7643 bench_cost05_sum=0.7544 excess_meanseed_vs_benchgross_sum=0.6637 cost_drag_sum=-0.0398 bench_neg_weeks=1/20 breadth_pos_mean=0.7705 breadth_med_mean=0.0331 down_days_mean=1.05 vol_mean=0.0264 burst_mean=0.05 cand_mean=25.2 dn_share_mean=0.0055
+AGG BEST20 by_year=2021:2,2022:4,2023:4,2024:7,2025:1,2026:2 seg1_2021_23=10 seg2_2024_26=10
+AGG ALL n_weeks=302 med_curve_ret_sum=1.1590 mean_seed_ret_sum=1.1900 bench_gross_sum=0.4326 bench_cost05_sum=0.3594 excess_meanseed_vs_benchgross_sum=0.7574 cost_drag_sum=-0.5650 bench_neg_weeks=133/302 breadth_pos_mean=0.4787 breadth_med_mean=-0.0038 down_days_mean=2.15 vol_mean=0.0248 burst_mean=0.14 cand_mean=20.7 dn_share_mean=0.0057
+AGG ALL by_year=2021:51,2022:50,2023:50,2024:51,2025:53,2026:47 seg1_2021_23=151 seg2_2024_26=151
+STARTW WORST20 cash_mean=0.1357 nhold_mean=6.93 top_ind=轻工制造:0.0987,基础化工:0.0975,机械设备:0.0840,建筑装饰:0.0829,医药生物:0.0505,商贸零售:0.0475
+STARTW ALL cash_mean=0.1990 nhold_mean=6.41 top_ind=机械设备:0.0973,基础化工:0.0748,汽车:0.0730,轻工制造:0.0704,UNMAPPED:0.0440,建筑装饰:0.0420
+WORST20_TABLE rank week_start_excl week_end med_ret mean_seed_ret bench_gross bench_cost05 excess_vs_benchg cost_drag breadth_pos breadth_med down_days/ndays vol burst cand top_neg_industry:pp top_neg_stock:pp:industry n_stocks_contrib entries_per_seed exits_per_seed
+WORST rank=1 start=2025-11-14 end=2025-11-21 med_ret=-0.0924 mean_seed_ret=-0.0808 seed_ret_p10=-0.0914 seed_ret_p90=-0.0701 bench_gross=-0.0628 bench_cost05=-0.0628 excess=-0.0180 cost_drag=-0.0032 breadth_pos=0.0871 breadth_med=-0.0661 down=4/5 vol=0.0315 burst=0 cand=14 dn_share=0.0103 top_neg_ind=轻工制造:-0.0244 top_neg_stock=sh603709:-0.0146:轻工制造 n_stocks=24 entries_per_seed=5.03 exits_per_seed=5.60
+WORST rank=2 start=2024-05-31 end=2024-06-07 med_ret=-0.0843 mean_seed_ret=-0.0823 seed_ret_p10=-0.0998 seed_ret_p90=-0.0660 bench_gross=-0.0510 bench_cost05=-0.0510 excess=-0.0312 cost_drag=0.0000 breadth_pos=0.1237 breadth_med=-0.0534 down=4/5 vol=0.0406 burst=0 cand=4 dn_share=0.0056 top_neg_ind=纺织服饰:-0.0230 top_neg_stock=sz002193:-0.0230:纺织服饰 n_stocks=18 entries_per_seed=2.83 exits_per_seed=0.00
+WORST rank=3 start=2022-12-16 end=2022-12-23 med_ret=-0.0722 mean_seed_ret=-0.0742 seed_ret_p10=-0.0918 seed_ret_p90=-0.0577 bench_gross=-0.0477 bench_cost05=-0.0477 excess=-0.0266 cost_drag=-0.0030 breadth_pos=0.0789 breadth_med=-0.0494 down=5/5 vol=0.0168 burst=0 cand=15 dn_share=0.0054 top_neg_ind=纺织服饰:-0.0138 top_neg_stock=sz002319:-0.0119:UNMAPPED n_stocks=19 entries_per_seed=4.50 exits_per_seed=4.50
+WORST rank=4 start=2026-05-22 end=2026-05-29 med_ret=-0.0713 mean_seed_ret=-0.0472 seed_ret_p10=-0.0817 seed_ret_p90=-0.0124 bench_gross=-0.0390 bench_cost05=-0.0400 excess=-0.0082 cost_drag=-0.0032 breadth_pos=0.2348 breadth_med=-0.0463 down=4/5 vol=0.0191 burst=0 cand=6 dn_share=0.0085 top_neg_ind=机械设备:-0.0313 top_neg_stock=sz001225:-0.0313:机械设备 n_stocks=11 entries_per_seed=1.10 exits_per_seed=5.53
+WORST rank=5 start=2024-08-16 end=2024-08-23 med_ret=-0.0685 mean_seed_ret=-0.0597 seed_ret_p10=-0.0750 seed_ret_p90=-0.0478 bench_gross=-0.0373 bench_cost05=-0.0373 excess=-0.0224 cost_drag=-0.0026 breadth_pos=0.1218 breadth_med=-0.0414 down=5/5 vol=0.0161 burst=0 cand=76 dn_share=0.0028 top_neg_ind=轻工制造:-0.0147 top_neg_stock=sh603839:-0.0069:纺织服饰 n_stocks=30 entries_per_seed=7.57 exits_per_seed=4.03
+WORST rank=6 start=2024-09-30 end=2024-10-11 med_ret=-0.0682 mean_seed_ret=-0.0692 seed_ret_p10=-0.0794 seed_ret_p90=-0.0591 bench_gross=-0.0591 bench_cost05=-0.0591 excess=-0.0101 cost_drag=-0.0018 breadth_pos=0.0738 breadth_med=-0.0645 down=2/4 vol=0.1175 burst=0 cand=20 dn_share=0.0804 top_neg_ind=轻工制造:-0.0281 top_neg_stock=sh600538:-0.0097:医药生物 n_stocks=22 entries_per_seed=3.53 exits_per_seed=3.53
+WORST rank=7 start=2026-03-27 end=2026-04-03 med_ret=-0.0656 mean_seed_ret=-0.0641 seed_ret_p10=-0.0722 seed_ret_p90=-0.0572 bench_gross=-0.0324 bench_cost05=-0.0335 excess=-0.0317 cost_drag=-0.0000 breadth_pos=0.2104 breadth_med=-0.0326 down=3/5 vol=0.0323 burst=0 cand=38 dn_share=0.0038 top_neg_ind=食品饮料:-0.0155 top_neg_stock=sz002910:-0.0155:食品饮料 n_stocks=10 entries_per_seed=2.00 exits_per_seed=0.03
+WORST rank=8 start=2024-04-03 end=2024-04-12 med_ret=-0.0651 mean_seed_ret=-0.0591 seed_ret_p10=-0.0680 seed_ret_p90=-0.0513 bench_gross=-0.0261 bench_cost05=-0.0261 excess=-0.0330 cost_drag=-0.0048 breadth_pos=0.2487 breadth_med=-0.0332 down=3/5 vol=0.0290 burst=5 cand=0 dn_share=0.0054 top_neg_ind=轻工制造:-0.0123 top_neg_stock=sh600768:-0.0067:UNMAPPED n_stocks=17 entries_per_seed=0.00 exits_per_seed=8.00
+WORST rank=9 start=2022-07-01 end=2022-07-08 med_ret=-0.0636 mean_seed_ret=-0.0470 seed_ret_p10=-0.0768 seed_ret_p90=-0.0257 bench_gross=-0.0031 bench_cost05=-0.0031 excess=-0.0439 cost_drag=-0.0029 breadth_pos=0.3513 breadth_med=-0.0116 down=2/5 vol=0.0187 burst=0 cand=31 dn_share=0.0027 top_neg_ind=机械设备:-0.0211 top_neg_stock=sz002689:-0.0246:机械设备 n_stocks=27 entries_per_seed=5.93 exits_per_seed=5.00
+WORST rank=10 start=2026-06-12 end=2026-06-18 med_ret=-0.0619 mean_seed_ret=-0.0566 seed_ret_p10=-0.0673 seed_ret_p90=-0.0470 bench_gross=0.0014 bench_cost05=0.0014 excess=-0.0581 cost_drag=0.0000 breadth_pos=0.3769 breadth_med=-0.0190 down=2/4 vol=0.0247 burst=0 cand=11 dn_share=0.0022 top_neg_ind=建筑装饰:-0.0193 top_neg_stock=sz002469:-0.0162:建筑装饰 n_stocks=8 entries_per_seed=2.00 exits_per_seed=0.00
+WORST rank=11 start=2026-06-18 end=2026-06-26 med_ret=-0.0552 mean_seed_ret=-0.0471 seed_ret_p10=-0.0570 seed_ret_p90=-0.0354 bench_gross=-0.0438 bench_cost05=-0.0438 excess=-0.0033 cost_drag=-0.0021 breadth_pos=0.1836 breadth_med=-0.0579 down=4/5 vol=0.0286 burst=0 cand=18 dn_share=0.0080 top_neg_ind=医药生物:-0.0135 top_neg_stock=sh600628:-0.0081:商贸零售 n_stocks=16 entries_per_seed=4.00 exits_per_seed=4.00
+WORST rank=12 start=2026-03-13 end=2026-03-20 med_ret=-0.0547 mean_seed_ret=-0.0451 seed_ret_p10=-0.0591 seed_ret_p90=-0.0343 bench_gross=-0.0539 bench_cost05=-0.0539 excess=0.0088 cost_drag=-0.0023 breadth_pos=0.1042 breadth_med=-0.0553 down=4/5 vol=0.0286 burst=0 cand=2 dn_share=0.0030 top_neg_ind=建筑装饰:-0.0107 top_neg_stock=sz001202:-0.0080:交通运输 n_stocks=16 entries_per_seed=0.03 exits_per_seed=3.40
+WORST rank=13 start=2024-10-25 end=2024-11-01 med_ret=-0.0538 mean_seed_ret=-0.0539 seed_ret_p10=-0.0672 seed_ret_p90=-0.0404 bench_gross=0.0032 bench_cost05=0.0020 excess=-0.0571 cost_drag=-0.0023 breadth_pos=0.3868 breadth_med=-0.0122 down=2/5 vol=0.0449 burst=0 cand=16 dn_share=0.0102 top_neg_ind=基础化工:-0.0334 top_neg_stock=sz000553:-0.0334:基础化工 n_stocks=9 entries_per_seed=3.00 exits_per_seed=3.93
+WORST rank=14 start=2026-10-09 end=2026-10-16 med_ret=-0.0526 mean_seed_ret=-0.0446 seed_ret_p10=-0.0557 seed_ret_p90=-0.0361 bench_gross=-0.0457 bench_cost05=-0.0457 excess=0.0010 cost_drag=-0.0046 breadth_pos=0.1554 breadth_med=-0.0459 down=3/5 vol=0.0319 burst=0 cand=5 dn_share=0.0056 top_neg_ind=基础化工:-0.0145 top_neg_stock=sz001259:-0.0110:家用电器 n_stocks=9 entries_per_seed=1.53 exits_per_seed=7.03
+WORST rank=15 start=2024-12-20 end=2024-12-27 med_ret=-0.0518 mean_seed_ret=-0.0498 seed_ret_p10=-0.0571 seed_ret_p90=-0.0413 bench_gross=-0.0236 bench_cost05=-0.0236 excess=-0.0261 cost_drag=-0.0011 breadth_pos=0.3198 breadth_med=-0.0202 down=2/5 vol=0.0465 burst=0 cand=7 dn_share=0.0151 top_neg_ind=轻工制造:-0.0160 top_neg_stock=sz002634:-0.0145:纺织服饰 n_stocks=7 entries_per_seed=1.00 exits_per_seed=2.00
+WORST rank=16 start=2022-07-08 end=2022-07-15 med_ret=-0.0486 mean_seed_ret=-0.0448 seed_ret_p10=-0.0566 seed_ret_p90=-0.0327 bench_gross=-0.0247 bench_cost05=-0.0247 excess=-0.0200 cost_drag=-0.0014 breadth_pos=0.2204 breadth_med=-0.0352 down=3/5 vol=0.0274 burst=0 cand=62 dn_share=0.0059 top_neg_ind=建筑装饰:-0.0215 top_neg_stock=sz002713:-0.0080:建筑装饰 n_stocks=25 entries_per_seed=2.07 exits_per_seed=2.07
+WORST rank=17 start=2023-06-02 end=2023-06-09 med_ret=-0.0473 mean_seed_ret=-0.0324 seed_ret_p10=-0.0452 seed_ret_p90=-0.0198 bench_gross=-0.0096 bench_cost05=-0.0096 excess=-0.0228 cost_drag=-0.0030 breadth_pos=0.3223 breadth_med=-0.0154 down=2/5 vol=0.0204 burst=0 cand=61 dn_share=0.0020 top_neg_ind=基础化工:-0.0110 top_neg_stock=sh605399:-0.0078:基础化工 n_stocks=24 entries_per_seed=4.00 exits_per_seed=4.00
+WORST rank=18 start=2025-03-21 end=2025-03-28 med_ret=-0.0472 mean_seed_ret=-0.0368 seed_ret_p10=-0.0681 seed_ret_p90=-0.0050 bench_gross=-0.0233 bench_cost05=-0.0233 excess=-0.0135 cost_drag=-0.0022 breadth_pos=0.2694 breadth_med=-0.0208 down=4/5 vol=0.0193 burst=0 cand=29 dn_share=0.0083 top_neg_ind=建筑装饰:-0.0136 top_neg_stock=sz002963:-0.0075:建筑装饰 n_stocks=31 entries_per_seed=3.90 exits_per_seed=3.90
+WORST rank=19 start=2023-03-10 end=2023-03-17 med_ret=-0.0422 mean_seed_ret=-0.0436 seed_ret_p10=-0.0519 seed_ret_p90=-0.0342 bench_gross=-0.0073 bench_cost05=-0.0073 excess=-0.0364 cost_drag=-0.0034 breadth_pos=0.3317 breadth_med=-0.0130 down=2/5 vol=0.0265 burst=0 cand=18 dn_share=0.0008 top_neg_ind=商贸零售:-0.0156 top_neg_stock=sh600593:-0.0100:社会服务 n_stocks=27 entries_per_seed=5.50 exits_per_seed=5.90
+WORST rank=20 start=2022-04-22 end=2022-04-29 med_ret=-0.0420 mean_seed_ret=-0.0427 seed_ret_p10=-0.0485 seed_ret_p90=-0.0362 bench_gross=-0.0517 bench_cost05=-0.0530 excess=0.0090 cost_drag=-0.0012 breadth_pos=0.1844 breadth_med=-0.0584 down=3/5 vol=0.1046 burst=0 cand=3 dn_share=0.0678 top_neg_ind=家用电器:-0.0364 top_neg_stock=sh603657:-0.0364:家用电器 n_stocks=5 entries_per_seed=1.00 exits_per_seed=2.00
+CONC WORST20 total_contrib=-1.0812 neg_stock_contrib_sum=-1.1379 n_stocks=266
+CONC WORST20 top1_neg_stocks_sum=-0.0404 share_of_total_loss=0.0374 share_of_neg=0.0355
+CONC WORST20 top3_neg_stocks_sum=-0.1087 share_of_total_loss=0.1005 share_of_neg=0.0955
+CONC WORST20 top5_neg_stocks_sum=-0.1612 share_of_total_loss=0.1491 share_of_neg=0.1417
+CONC WORST20 top10_neg_stocks_sum=-0.2713 share_of_total_loss=0.2510 share_of_neg=0.2384
+CONC WORST20 top20_neg_stocks_sum=-0.4157 share_of_total_loss=0.3845 share_of_neg=0.3653
+CONC WORST20 top1_neg_industries_sum=-0.1464 share_of_total_loss=0.1354
+CONC WORST20 top3_neg_industries_sum=-0.3977 share_of_total_loss=0.3678
+CONC WORST20 top5_neg_industries_sum=-0.5745 share_of_total_loss=0.5313
+INDUSTRY_WORST20 industry contrib_worst20pp contrib_allpp share_of_worst20_loss
+INDW 轻工制造 worst20=-0.1464 all=0.1006 share_loss=0.1354
+INDW 建筑装饰 worst20=-0.1269 all=-0.0262 share_loss=0.1173
+INDW 机械设备 worst20=-0.1245 all=0.2538 share_loss=0.1151
+INDW 基础化工 worst20=-0.0983 all=0.1116 share_loss=0.0909
+INDW 家用电器 worst20=-0.0785 all=-0.0701 share_loss=0.0726
+INDW 纺织服饰 worst20=-0.0687 all=0.0556 share_loss=0.0636
+INDW 商贸零售 worst20=-0.0648 all=0.0269 share_loss=0.0599
+INDW 医药生物 worst20=-0.0578 all=0.0159 share_loss=0.0534
+INDW UNMAPPED worst20=-0.0463 all=0.0161 share_loss=0.0429
+INDW 社会服务 worst20=-0.0388 all=0.0206 share_loss=0.0359
+INDW 交通运输 worst20=-0.0338 all=0.0685 share_loss=0.0312
+INDW 食品饮料 worst20=-0.0318 all=0.0204 share_loss=0.0294
+INDW 汽车 worst20=-0.0255 all=0.2080 share_loss=0.0236
+INDW 电力设备 worst20=-0.0242 all=0.0434 share_loss=0.0224
+INDW 环保 worst20=-0.0183 all=0.0013 share_loss=0.0170
+INDW 房地产 worst20=-0.0161 all=0.0055 share_loss=0.0149
+INDW 电子 worst20=-0.0161 all=0.1257 share_loss=0.0149
+INDW 有色金属 worst20=-0.0141 all=-0.0049 share_loss=0.0131
+INDW 计算机 worst20=-0.0106 all=0.1705 share_loss=0.0098
+INDW 公用事业 worst20=-0.0097 all=0.0855 share_loss=0.0089
+INDW 建筑材料 worst20=-0.0090 all=0.0025 share_loss=0.0083
+INDW 美容护理 worst20=-0.0083 all=-0.0098 share_loss=0.0077
+INDW 农林牧渔 worst20=-0.0079 all=0.0070 share_loss=0.0073
+INDW 传媒 worst20=-0.0031 all=-0.0244 share_loss=0.0028
+INDW 综合 worst20=-0.0019 all=-0.0170 share_loss=0.0017
+INDW 石油石化 worst20=0.0001 all=0.0290 share_loss=-0.0001
+STOCK_WORST20_TOP25 sym industry contrib_pp weeks_present
+STKW sz000553 基础化工 contrib=-0.0404 weeks_present=2
+STKW sh603657 家用电器 contrib=-0.0370 weeks_present=2
+STKW sz001225 机械设备 contrib=-0.0313 weeks_present=1
+STKW sz002963 建筑装饰 contrib=-0.0280 weeks_present=2
+STKW sz002689 机械设备 contrib=-0.0246 weeks_present=1
+STKW sh603709 轻工制造 contrib=-0.0239 weeks_present=4
+STKW sz002193 纺织服饰 contrib=-0.0230 weeks_present=1
+STKW sz002469 建筑装饰 contrib=-0.0214 weeks_present=2
+STKW sh600983 家用电器 contrib=-0.0213 weeks_present=3
+STKW sz000679 商贸零售 contrib=-0.0205 weeks_present=4
+STKW sh605399 基础化工 contrib=-0.0180 weeks_present=2
+STKW sz002910 食品饮料 contrib=-0.0155 weeks_present=1
+STKW sz002634 纺织服饰 contrib=-0.0152 weeks_present=2
+STKW sz000610 社会服务 contrib=-0.0147 weeks_present=1
+STKW sz001202 交通运输 contrib=-0.0144 weeks_present=3
+STKW sh600628 商贸零售 contrib=-0.0143 weeks_present=2
+STKW sz002105 汽车 contrib=-0.0142 weeks_present=4
+STKW sh603839 纺织服饰 contrib=-0.0134 weeks_present=3
+STKW sh605116 医药生物 contrib=-0.0125 weeks_present=2
+STKW sz000731 基础化工 contrib=-0.0121 weeks_present=2
+STKW sz002319 UNMAPPED contrib=-0.0119 weeks_present=1
+STKW sz002873 医药生物 contrib=-0.0116 weeks_present=1
+STKW sz002227 电力设备 contrib=-0.0112 weeks_present=2
+STKW sz001259 家用电器 contrib=-0.0110 weeks_present=1
+STKW sz002830 建筑装饰 contrib=-0.0109 weeks_present=2
+STOCK_WORST20_TOP10_POS sym industry contrib_pp weeks_present
+STKP sh603968 基础化工 contrib=0.0134 weeks_present=1
+STKP sz001215 食品饮料 contrib=0.0110 weeks_present=1
+STKP sh605128 汽车 contrib=0.0105 weeks_present=1
+STKP sh605183 基础化工 contrib=0.0058 weeks_present=2
+STKP sz003026 电子 contrib=0.0037 weeks_present=2
+STKP sh603313 轻工制造 contrib=0.0026 weeks_present=1
+STKP sz002771 计算机 contrib=0.0019 weeks_present=1
+STKP sh600202 机械设备 contrib=0.0015 weeks_present=3
+STKP sz000691 基础化工 contrib=0.0011 weeks_present=1
+STKP sz002827 基础化工 contrib=0.0009 weeks_present=2
+COSTTIER cost=0.0025 worst20_sum=-1.1802 overlap_with_base05=19/20 base_worst20_ret_sum_at_this_cost=-1.1785
+COSTTIER cost=0.0050 worst20_sum=-1.2086 overlap_with_base05=20/20 base_worst20_ret_sum_at_this_cost=-1.2086
+COSTTIER cost=0.0100 worst20_sum=-1.2490 overlap_with_base05=19/20 base_worst20_ret_sum_at_this_cost=-1.2487
+SEG SEG1_2021_23 weeks=151 med_ret_mean=0.0032 neg_share=0.4305 bench_gross_mean=0.0016 worst_in_seg=-0.0722 worst20_members=6
+SEG SEG2_2024_26 weeks=151 med_ret_mean=0.0045 neg_share=0.4503 bench_gross_mean=0.0013 worst_in_seg=-0.0924 worst20_members=14
+NOTE industry static SW L1 not strict PIT (VARYDATE semantics unverified); UNMAPPED separate; contrib pp are arithmetic sums of weekly simple-return contributions, compounding ignored; worst-week selection is ex-post descriptive, no rule change/threshold scan
+formal_pass=0 (worst-week attribution audit only; frozen rule unchanged, 62 paper-only, no pass claim)
