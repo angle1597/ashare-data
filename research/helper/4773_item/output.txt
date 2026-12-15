@@ -1,0 +1,50 @@
+== A. frozen spec constants ==
+  canon_dir=/home/hatch/workspace/data-3y/name-snapshot exists=0
+  canon_name=snapshot_YYYY-MM-DD.csv manifest=snapshot_YYYY-MM-DD.manifest.json fields=['date', 'symbol', 'name', 'name_has_ST', 'fetch_ts', 'source']
+  deadline_fetch_ts<09:25:00 same_date tz=+08:00 max_span_s=1800
+  rows_band=[3000,3400] st_band=[50,300] coverage_min=0.99 source=sina_hq_name_snapshot
+  manifest_keys=['date', 'rows', 'st_count', 'fetch_min', 'fetch_max', 'sha256', 'source', 'validator', 'verdict'] validator=4773-v1
+== B. synthetic validator drill (expected vs got) ==
+  normal_pre0925: verdict=PASS_PRE0925 expect=PASS_PRE0925 match=1 reasons=[]
+  late_exactly_092500: verdict=FAIL_CLOSED expect=FAIL_CLOSED match=1 reasons=['late_fetch_max:2026-12-16T09:25:00+08:00>=09:25:00', 'fetch_span_too_long:3300s']
+  late_intraday_1000: verdict=FAIL_CLOSED expect=FAIL_CLOSED match=1 reasons=['late_fetch_max:2026-12-16T10:00:00+08:00>=09:25:00']
+  field_missing_source: verdict=FAIL_CLOSED expect=FAIL_CLOSED match=1 reasons=["fields_mismatch:['date', 'symbol', 'name', 'name_has_ST', 'fetch_ts']"]
+  field_order_swapped: verdict=FAIL_CLOSED expect=FAIL_CLOSED match=1 reasons=["fields_mismatch:['symbol', 'date', 'name', 'name_has_ST', 'fetch_ts', 'source']"]
+  rows_low_2500: verdict=FAIL_CLOSED expect=FAIL_CLOSED match=1 reasons=['rows_out_of_band:2500']
+  rows_high_3500: verdict=FAIL_CLOSED expect=FAIL_CLOSED match=1 reasons=['rows_out_of_band:3500']
+  dup_symbol: verdict=FAIL_CLOSED expect=FAIL_CLOSED match=1 reasons=['dup_symbol:1']
+  empty_name: verdict=FAIL_CLOSED expect=FAIL_CLOSED match=1 reasons=['empty_name:1']
+  st_flag_inconsistent: verdict=FAIL_CLOSED expect=FAIL_CLOSED match=1 reasons=['st_flag_inconsistent:1']
+  row_date_mismatch: verdict=FAIL_CLOSED expect=FAIL_CLOSED match=1 reasons=["row_date_mismatch:['2026-12-16']!=2026-12-17", 'fetch_date_mismatch']
+  fetch_prev_day: verdict=FAIL_CLOSED expect=FAIL_CLOSED match=1 reasons=['fetch_date_mismatch']
+  non_mainboard_chinext: verdict=FAIL_CLOSED expect=FAIL_CLOSED match=1 reasons=["non_mainboard_symbol:1:['sz300001']"]
+  st_count_zero: verdict=FAIL_CLOSED expect=FAIL_CLOSED match=1 reasons=['st_count_out_of_band:0']
+  coverage_low_denom3300: verdict=FAIL_CLOSED expect=FAIL_CLOSED match=1 reasons=['coverage_low:3191/3300=0.9670']
+  fetch_span_too_long: verdict=FAIL_CLOSED expect=FAIL_CLOSED match=1 reasons=['fetch_span_too_long:12000s']
+  source_wrong: verdict=FAIL_CLOSED expect=FAIL_CLOSED match=1 reasons=["source_mismatch:['unknown']"]
+  synthetic_cases=17 matched=17
+== C. naming + manifest drill ==
+  name=snapshot_2026-12-16.csv canonical=1
+  name=snapshot_2026-12-15_run2.csv canonical=0
+  name=snapshot_2026-12-15_midday.csv canonical=0
+  name=snapshot_20261214.csv.gz canonical=0
+  name=snapshot_2026-12-16.csv.tmp canonical=0
+  manifest_good: verdict=PASS_PRE0925 reasons=[]
+  manifest_missing: verdict=FAIL_CLOSED reasons=['manifest_missing']
+  manifest_sha_mismatch: verdict=FAIL_CLOSED reasons=['manifest_sha256_mismatch']
+== D. real local inventory (read-only, no network) ==
+  snapshot_2026_csv_files=10 canon_dir_exists=0 canon_files=0
+  4033_task/snapshot_2026-12-15.csv rows=3191 canonical_name=1 verdict=PASS_PRE0925 reasons=[]
+  4072_task/snapshot_2026-12-15.csv rows=3191 canonical_name=1 verdict=PASS_PRE0925 reasons=[]
+  4083_task/snapshot_2026-12-15_run2.csv rows=3191 canonical_name=0 verdict=PASS_PRE0925 reasons=[]
+  4113_task/snapshot_2026-12-15_midday.csv rows=3191 canonical_name=0 verdict=FAIL_CLOSED reasons=['late_fetch_max:2026-12-15T09:53:29+08:00>=09:25:00']
+  4119_task/snapshot_2026-12-15_afternoon.csv rows=3191 canonical_name=0 verdict=FAIL_CLOSED reasons=['late_fetch_max:2026-12-15T10:15:46+08:00>=09:25:00']
+  4123_task/snapshot_2026-12-15_evening.csv rows=3191 canonical_name=0 verdict=FAIL_CLOSED reasons=['late_fetch_max:2026-12-15T10:43:21+08:00>=09:25:00']
+  4133_task/snapshot_2026-12-15_late.csv rows=3191 canonical_name=0 verdict=FAIL_CLOSED reasons=['late_fetch_max:2026-12-15T11:00:50+08:00>=09:25:00']
+  4138_task/snapshot_2026-12-15_4138.csv rows=3191 canonical_name=0 verdict=FAIL_CLOSED reasons=['late_fetch_max:2026-12-15T11:10:20+08:00>=09:25:00']
+  goals/goal-4/hidden_files/helper-20261215-1047/4128_task/snapshot_2026-12-15_night.csv rows=3191 canonical_name=0 verdict=FAIL_CLOSED reasons=['late_fetch_max:2026-12-15T10:50:36+08:00>=09:25:00']
+  goals/goal-4/hidden_files/helper-84/84_popularity/snapshot_2026-12-11.csv rows=200 canonical_name=1 verdict=FAIL_CLOSED reasons=["fields_mismatch:['ts', 'source', 'rank', 'code', 'rank_chg', 'extra']", 'rows_out_of_band:200', 'dup_symbol:199', "non_mainboard_symbol:200:['', '', '']", 'empty_name:200', "row_date_mismatch:['']!=2026-12-11", "source_mismatch:['em', 'ths']", 'st_flag_inconsistent:200', 'st_count_out_of_band:0', 'fetch_ts_unparseable']
+  real_files_pass_pre0925=3 canonical_named=3 note=legacy *_task files judged by frozen 4773 spec; PASS here does not revive any BLOCKED day (4763 crit.7)
+== E. verdict ==
+  preregistration_only=1 backfill=0 paper=0/30 HOLD=1 formal_pass=0
+  next_trigger=first trading day with canonical PASS_PRE0925 landing + baostock overlap>=3 per 4763
