@@ -4424,3 +4424,26 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 4283. 评分板<60台账12-16首采执行（续4278）：09:00-09:25只读采集全榜，过期版整日拒绝、无可核实数据fail-closed标0行。 交付 research/helper/4283_topic/（report.md固定表头＋run.py＋output.txt）。
 4284. 小市值Q1剔极小尾部2026子段判定：4279口径2026年内净终值/回撤/周t与原Q1同窗对照，只判定不调参不改规格，组合因子非单票不报过线。 交付 research/helper/4284_topic/（report.md固定表头＋run.py＋output.txt）。
 4285. DAILY_2026-12-15汇总更新：4281-4284打勾/过线候选状态/当日第一优先。 交付 research/helper/4285_topic/（report.md、run.py、output.txt）。
+
+4301. Q1剔极小尾部5%档位邻域（剔3%/5%/8%）净终值与周t对照，仅描述不选优：固定口径、含退市、T+1、三档成本、两段、对照组、按周t值，只判定不调参不报过线造数。 交付 research/helper/4301_topic/（report.md固定表头＋run.py＋output.txt）。
+4302. 小市值Q1容量估算：按各票日成交额1%/2%参与率测可容纳资金量：固定口径、含退市、T+1、三档成本、两段、对照组、按周t值，只判定不调参不报过线造数。 交付 research/helper/4302_topic/（report.md固定表头＋run.py＋output.txt）。
+4303. 小市值Q1滑点敏感：成本0.25/0.5/1%外加单边0.3%冲击四档终值：固定口径、含退市、T+1、三档成本、两段、对照组、按周t值，只判定不调参不报过线造数。 交付 research/helper/4303_topic/（report.md固定表头＋run.py＋output.txt）。
+4304. 冷门池62纸面信号累计命中与回撤台账周度汇总：固定口径、含退市、T+1、三档成本、两段、对照组、按周t值，只判定不调参不报过线造数。 交付 research/helper/4304_topic/（report.md固定表头＋run.py＋output.txt）。
+4305. 冷门池62按市值分三档分层后各档净终值与周t：固定口径、含退市、T+1、三档成本、两段、对照组、按周t值，只判定不调参不报过线造数。 交付 research/helper/4305_topic/（report.md固定表头＋run.py＋output.txt）。
+4306. 冷门池62剔除涨停次日开盘买不进票后的收益衰减量化：固定口径、含退市、T+1、三档成本、两段、对照组、按周t值，只判定不调参不报过线造数。 交付 research/helper/4306_topic/（report.md固定表头＋run.py＋output.txt）。
+4307. 评分板<60台账近5日连续性与换手重叠度审计：固定口径、含退市、T+1、三档成本、两段、对照组、按周t值，只判定不调参不报过线造数。 交付 research/helper/4307_topic/（report.md固定表头＋run.py＋output.txt）。
+4308. premLT20信号与62冷门池重叠票数及重叠后表现对照：固定口径、含退市、T+1、三档成本、两段、对照组、按周t值，只判定不调参不报过线造数。 交付 research/helper/4308_topic/（report.md固定表头＋run.py＋output.txt）。
+4309. 全市场主板等权基准K2重算复核（含退市）并与各组合同窗对照：固定口径、含退市、T+1、三档成本、两段、对照组、按周t值，只判定不调参不报过线造数。 交付 research/helper/4309_topic/（report.md固定表头＋run.py＋output.txt）。
+4310. 月度换仓vs周度换仓：Q1与62各自净终值与t值对比：固定口径、含退市、T+1、三档成本、两段、对照组、按周t值，只判定不调参不报过线造数。 交付 research/helper/4310_topic/（report.md固定表头＋run.py＋output.txt）。
+4311. 2021-2023与2024-2026两段滚动样本外：Q1及62各做12个月滚动窗：固定口径、含退市、T+1、三档成本、两段、对照组、按周t值，只判定不调参不报过线造数。 交付 research/helper/4311_topic/（report.md固定表头＋run.py＋output.txt）。
+4312. 随机选股对照组1000次：Q1同持仓数同窗终值分位：固定口径、含退市、T+1、三档成本、两段、对照组、按周t值，只判定不调参不报过线造数。 交付 research/helper/4312_topic/（report.md固定表头＋run.py＋output.txt）。
+4313. 退市风险票剔除前后差异审计：被剔票名单与影响：固定口径、含退市、T+1、三档成本、两段、对照组、按周t值，只判定不调参不报过线造数。 交付 research/helper/4313_topic/（report.md固定表头＋run.py＋output.txt）。
+4314. T+1开盘买入vs T+1收盘买入执行价差异对终值影响：固定口径、含退市、T+1、三档成本、两段、对照组、按周t值，只判定不调参不报过线造数。 交付 research/helper/4314_topic/（report.md固定表头＋run.py＋output.txt）。
+4315. 极端行情月（跌幅最大5个月）下Q1与62的表现拆解：固定口径、含退市、T+1、三档成本、两段、对照组、按周t值，只判定不调参不报过线造数。 交付 research/helper/4315_topic/（report.md固定表头＋run.py＋output.txt）。
+4316. 行业集中度审计：Q1与62各自前三行业占比与剔除最大行业后终值：固定口径、含退市、T+1、三档成本、两段、对照组、按周t值，只判定不调参不报过线造数。 交付 research/helper/4316_topic/（report.md固定表头＋run.py＋output.txt）。
+4317. 财报季前后30天窗口收益差异（Q1/62）：固定口径、含退市、T+1、三档成本、两段、对照组、按周t值，只判定不调参不报过线造数。 交付 research/helper/4317_topic/（report.md固定表头＋run.py＋output.txt）。
+4318. 连续涨停炸板次日表现统计（主板非ST，含成本）：固定口径、含退市、T+1、三档成本、两段、对照组、按周t值，只判定不调参不报过线造数。 交付 research/helper/4318_topic/（report.md固定表头＋run.py＋output.txt）。
+4319. 低价股3-5元段单独检验：净终值周t与退市占比：固定口径、含退市、T+1、三档成本、两段、对照组、按周t值，只判定不调参不报过线造数。 交付 research/helper/4319_topic/（report.md固定表头＋run.py＋output.txt）。
+4320. 成交额下分位剔除一格：Q1剔最低10%成交额后对照：固定口径、含退市、T+1、三档成本、两段、对照组、按周t值，只判定不调参不报过线造数。 交付 research/helper/4320_topic/（report.md固定表头＋run.py＋output.txt）。
+4321. DAILY_2026-12-16汇总模板与当日第一优先清单：固定口径、含退市、T+1、三档成本、两段、对照组、按周t值，只判定不调参不报过线造数。 交付 research/helper/4321_topic/（report.md固定表头＋run.py＋output.txt）。
+4322. 帮手全部在途项自检：未✅项逐一标注阻塞原因或预计完成：固定口径、含退市、T+1、三档成本、两段、对照组、按周t值，只判定不调参不报过线造数。 交付 research/helper/4322_topic/（report.md固定表头＋run.py＋output.txt）。
