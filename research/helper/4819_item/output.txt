@@ -1,0 +1,9 @@
+HELPER 4819 synthetic slippage ledger drill
+threshold_one_side=0.1500% rule=>threshold triggers downgrade_mark (drill only)
+real_ledger=0/30 synthetic_cases_not_booked=1
+case1_normal_entry: side=buy sealed=False ref=10.00 fill=10.01 slippage=0.1000% booked_synthetic=1 downgrade_mark=0
+case2_sealed_deferred: side=buy sealed=True ref=10.0 fill=None slippage=NA booked=0 deferred=1 downgrade_mark=0
+case3_exit: side=sell sealed=False ref=10.00 fill=9.98 slippage=0.2000% booked_synthetic=1 downgrade_mark=1
+summary: synthetic_cases=3 booked_synthetic=2 deferred=1 downgrade_marks=1
+real_ledger_after_drill=0/30
+formal_pass=0 strategy_return_tested=0
