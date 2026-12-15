@@ -1,0 +1,72 @@
+4458 评分板<60台账12-16首采执行核查 (续4453, formal_pass=0, fail-closed)
+== 采集窗核对(4254规格: 每交易日09:00-09:25 Asia/Shanghai只读采集全榜; 目标首采日2026-12-16) ==
+now_cst=2026-12-15 18:50:19 CST
+today_cst=2026-12-15 weekday=Tuesday
+target_collect_date=2026-12-16 weekday=Wednesday
+collect_window=09:00-09:25 Asia/Shanghai
+target_window_open_cst=2026-12-16 09:00:00 CST
+in_collect_window=0
+browser_opened=0
+collection_attempted=0
+backfill_attempted=0
+stale_substitution_attempted=0
+stale_check_performed=0
+collection_status=TARGET_WINDOW_NOT_YET_OPEN_NO_EARLY_COLLECT
+spec_4254_output_exists=1
+spec_sha256_4254=daec4715d638a7573fd1d8749f137bb747ab00f1ccadc58c2ce8ced940295823
+spec_sha256_in_4254_output=1
+prev_4376_report_exists=1
+prev_4376_output_exists=1
+prev_4428_report_exists=1
+prev_4428_output_exists=1
+prev_4433_report_exists=1
+prev_4433_output_exists=1
+prev_4438_report_exists=1
+prev_4438_output_exists=1
+prev_4443_report_exists=1
+prev_4443_output_exists=1
+prev_4453_report_exists=1
+prev_4453_output_exists=1
+== 本地结构化台账/采集文件复核(4254/4263/4268/4273/4278/4283/4330/4336/4341/4346/4351/4356/4361/4366/4376/4428/4433/4443/4453有界搜索口径) ==
+search_root=/home/hatch/workspace max_depth=1 exists=True
+search_root=/home/hatch/workspace/helper-work max_depth=2 exists=True
+search_root=/home/hatch/workspace/goals/goal-4/hidden_files max_depth=1 exists=True
+search_root=/home/hatch/workspace/18w-work max_depth=1 exists=True
+scoreboard_named_files=13
+OTHER(replication/prereg/doc, not ledger) workspace/18w-work/424_scoreboard_top1.json
+OTHER(replication/prereg/doc, not ledger) workspace/18w-work/424_scoreboard_top1.log
+OTHER(replication/prereg/doc, not ledger) workspace/18w-work/424_scoreboard_top1.py
+OTHER(replication/prereg/doc, not ledger) workspace/18w-work/424_scoreboard_top1_prereg.md
+SNAPSHOT(single-day, not ledger) workspace/goals/goal-4/hidden_files/score-board-20261214.md
+OTHER(replication/prereg/doc, not ledger) workspace/score-board-replication-backtest.md
+OTHER(replication/prereg/doc, not ledger) workspace/score-board-replication-prereg.md
+OTHER(replication/prereg/doc, not ledger) workspace/score-board-replication.json
+OTHER(replication/prereg/doc, not ledger) workspace/score-board-replication.log
+OTHER(replication/prereg/doc, not ledger) workspace/score_board_replication.py
+OTHER(replication/prereg/doc, not ledger) workspace/score_board_replication_orig.py.bak
+OTHER(replication/prereg/doc, not ledger) workspace/topic-scoreboard-replication.md
+OTHER(replication/prereg/doc, not ledger) workspace/topic-scoreboard-top1.md
+== 漏斗(fail-closed, 0行不造数不回填) ==
+named_files=13
+single_day_snapshots=1
+other_docs=12
+structured_ledger_files=0
+ledger_rows=0
+rows_collected_today=0
+rows_collected_target_day=0
+collect_days=0
+collect_days_accumulated=0
+judgement_sample_excluded_lt60=0
+judgement_sample_control_ge60=0
+verdict=FAIL_CLOSED_TARGET_WINDOW_NOT_YET_OPEN_ZERO_ROWS
+== 2026-12-16首采窗执行条件(4254规格, 全部满足才入账) ==
+next_calendar_day=2026-12-16 weekday=Wednesday
+next_collect_window=09:00-09:25 Asia/Shanghai, 仅当次日为交易日才采集(交易日历未核实, 须窗前核对)
+cond_source=Workbuddy个股评分排行榜(无名游资涨停复盘板, sharecode=MIJLZYVWFW)只读打开, 不登录提交、不购买, 全榜先入账不预筛
+cond_version_fields=page_title_date/t_date/t_plus_1_date/edition/preopen_increment_asof/ruler_version必填齐全
+cond_stale_reject_any=页眉T日!=最近一个已收盘交易日 或 T+1日!=采集日 或 edition/盘前增量asof缺失或asof日期!=采集日 或 与上一采集日排名逐行完全相同且T日未推进 -> 整日拒绝记stale_rejected=1, 0行入账
+cond_missing=页面打不开/字段缺失当日记missing=1跳过, 不用昨日版顶替、不事后回填
+cond_fields=按4254 daily_fields逐行入账(collect_ts须在窗内, code保前导零, score缺失记空不填0, is_first_board未给记空, seal/break字段页面给才记禁止日线推测回填)
+cond_first_ledger=首采成功日才按4254表头建逐日追加csv台账; 窗未到不预建空台账冒充积累
+cond_judgement_gate=采集交易日>=60且排除组可买>=200且对照组可买>=100才许判定; 未满只报积累进度, <60只排除永不买入
+formal_pass=0
