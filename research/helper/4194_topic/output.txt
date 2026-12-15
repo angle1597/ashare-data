@@ -1,0 +1,27 @@
+DATA rows=2316429 days=728 2023-12-12..2026-12-14 codes=3282 src=data-3y csv.gz
+CENTER 同4189/4184/4174 limit>=9.8% & t-1,t-2无涨停 & rp60<=0.5 & 非ST & C>=3 & gap[-4%,-3%] 买t+1开盘卖t+2收盘 cost=0.5% trial_count=1(只描述)
+PURE pure_gap=O[t+2]/C[t+1]-1 (4184口径, 毛段, 成本不分摊; 总净=毛-0.5%); CAND 入场日带前候选数(4174口径) BINS预固定 0-4/5-9/10-14/15-19/20+
+SMALL_RULE 描述性标注(非门): n<10 或 独立周数<5 => SMALL不可推断; 其余 OK(仍只描述不设门)
+NOTE 涨停>=9.8%近似; prev_close/除权口径未核实(4184样本pc_mismatch=0); 竞价以开盘代理滑点未核实
+FUNNEL limit_first=31280 nonST_price3=29403 rp60_le_0.5=5603 gap_finite_cand=5595 band=110 trades=110
+RECON n_all=110 entry_range=2024-04-19..2026-12-09 vs4189_n=110 diff=0 n_2026H2=53 vs4189_53 diff=0 h2_entry_range=2026-07-02..2026-12-09
+H2_ALL 2026H2 n=53 entry_days=36 weeks=20 cand_med=21.0 pure_mean%=-1.520 pure_median%=-1.480 pure_win%=18.9 week_mean%=-1.487 week_sd%=1.603 week_se%=0.358 pure_week_t=-4.149 neg_weeks=16/20 max_trades_per_week=8 loo_week_t_range=[-4.698,-3.822] net_mean%=-1.131 flag=OK只描述
+  WEEKS 2026W27:k=2,m%=+0.065 2026W28:k=3,m%=-2.213 2026W29:k=4,m%=-0.488 2026W30:k=1,m%=-1.765 2026W31:k=8,m%=-1.696 2026W32:k=1,m%=-2.599 2026W33:k=1,m%=-1.493 2026W34:k=4,m%=-1.141 2026W35:k=3,m%=-1.594 2026W36:k=3,m%=+0.330 2026W37:k=1,m%=-0.978 2026W38:k=1,m%=+1.215 2026W41:k=1,m%=-5.485 2026W43:k=1,m%=+0.412 2026W44:k=2,m%=-2.594 2026W45:k=5,m%=-3.869 2026W47:k=1,m%=-2.947 2026W48:k=6,m%=-0.393 2026W49:k=4,m%=-2.387 2026W50:k=1,m%=-0.115
+H2_BIN 0-4 n=2 entry_days=2 weeks=2 cand_med=3.5 pure_mean%=-0.383 pure_median%=-0.383 pure_win%=0.0 week_mean%=-0.383 week_sd%=0.541 week_se%=0.383 pure_week_t=-1.000 neg_weeks=1/2 max_trades_per_week=1 loo_week_t_range=[+nan,+nan] net_mean%=-3.070 flag=SMALL不可推断
+  WEEKS 2026W34:k=1,m%=-0.765 2026W35:k=1,m%=+0.000
+H2_BIN 5-9 n=3 entry_days=3 weeks=3 cand_med=8.0 pure_mean%=-2.652 pure_median%=-1.493 pure_win%=0.0 week_mean%=-2.652 week_sd%=2.467 week_se%=1.424 pure_week_t=-1.862 neg_weeks=3/3 max_trades_per_week=1 loo_week_t_range=[-4.807,-1.434] net_mean%=-7.667 flag=SMALL不可推断
+  WEEKS 2026W33:k=1,m%=-1.493 2026W37:k=1,m%=-0.978 2026W41:k=1,m%=-5.485
+H2_BIN 10-14 n=15 entry_days=10 weeks=8 cand_med=13.0 pure_mean%=-0.731 pure_median%=-0.239 pure_win%=33.3 week_mean%=-1.067 week_sd%=1.491 week_se%=0.527 pure_week_t=-2.025 neg_weeks=5/8 max_trades_per_week=3 loo_week_t_range=[-2.719,-1.526] net_mean%=-0.332 flag=OK只描述
+  WEEKS 2026W28:k=1,m%=-1.480 2026W31:k=1,m%=-3.000 2026W34:k=3,m%=-1.266 2026W36:k=3,m%=+0.330 2026W43:k=1,m%=+0.412 2026W44:k=2,m%=-2.594 2026W45:k=1,m%=-1.957 2026W48:k=3,m%=+1.018
+H2_BIN 15-19 n=3 entry_days=3 weeks=2 cand_med=17.0 pure_mean%=-2.576 pure_median%=-2.947 pure_win%=0.0 week_mean%=-2.669 week_sd%=0.393 week_se%=0.278 pure_week_t=-9.593 neg_weeks=2/2 max_trades_per_week=2 loo_week_t_range=[+nan,+nan] net_mean%=+7.037 flag=SMALL不可推断
+  WEEKS 2026W35:k=2,m%=-2.391 2026W47:k=1,m%=-2.947
+H2_BIN 20+ n=30 entry_days=18 weeks=11 cand_med=30.5 pure_mean%=-1.772 pure_median%=-1.605 pure_win%=16.7 week_mean%=-1.483 week_sd%=1.555 week_se%=0.469 pure_week_t=-3.163 neg_weeks=9/11 max_trades_per_week=7 loo_week_t_range=[-4.134,-2.724] net_mean%=-1.564 flag=OK只描述
+  WEEKS 2026W27:k=2,m%=+0.065 2026W28:k=2,m%=-2.579 2026W29:k=4,m%=-0.488 2026W30:k=1,m%=-1.765 2026W31:k=7,m%=-1.509 2026W32:k=1,m%=-2.599 2026W38:k=1,m%=+1.215 2026W45:k=4,m%=-4.347 2026W48:k=3,m%=-1.804 2026W49:k=4,m%=-2.387 2026W50:k=1,m%=-0.115
+REF_ALL_BIN 0-4 n=15 weeks=14 pure_mean%=-0.634 pure_week_t=-1.212
+REF_ALL_BIN 5-9 n=22 weeks=18 pure_mean%=-0.931 pure_week_t=-2.549
+REF_ALL_BIN 10-14 n=22 weeks=13 pure_mean%=-0.591 pure_week_t=-2.342
+REF_ALL_BIN 15-19 n=10 weeks=8 pure_mean%=-0.639 pure_week_t=-1.319
+REF_ALL_BIN 20+ n=41 weeks=17 pure_mean%=-0.696 pure_week_t=+0.411
+REF4189 供给档边际纯跳空 0-4-0.634/5-9-0.931/10-14-0.591/15-19-0.639/20+-0.696 相关-0.036; 2026H2-1.520%/n=53/周t=-4.149; 2026H2交叉 0-4:-0.383%/2 5-9:-2.652%/3 10-14:-0.731%/15 15-19:-2.576%/3 20+:-1.772%/30/周t=-3.163
+NOTE 只描述: 未设门/未调参/未扫阈值/未跑五线与奇偶分半, 不报过线; SMALL格周t(含极端值)不可推断; 档与时段高度相关, 交叉差不可读作供给因果效应(未核实)
+formal_pass=0
