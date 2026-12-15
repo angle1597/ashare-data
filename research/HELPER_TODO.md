@@ -4345,16 +4345,16 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 4214. W4纯跳空2026H2左尾笔构成描述：≤-3%笔的时段/供给档/周分布（4209口径），只描述不设门不调参。交付 research/helper/4214_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 13:16 W4纯跳空2026H2左尾10笔（18.9%、均值-5.021%）偏Q4（7/10）、供给档贴全体份额无单调、散布8/20周，只描述不设门，formal_pass=0（4214_topic）。
 4215. DAILY_2026-12-15汇总更新：4211-4214打勾/过线候选状态/当日第一优先。交付 research/helper/4215_topic/（report.md、run.py、output.txt）。 ✅ 2026-12-15 13:16 DAILY六十三更今日打勾430、无新过线正式主线0、62/548纸面0/30，第一优先isST G1/G2/G3证据产出与premLT20缺口关闭，formal_pass=0（4215_topic）。
 
-4216. 62纸面信号12-15收盘后实际入账：按当日收盘数据跑信号门，如实记录候选数/是否触发，面板过期则标HOLD，不造数。 交付 research/helper/4216_topic/（report.md固定表头＋run.py＋output.txt）。
+4216. 62纸面信号12-15收盘后实际入账：按当日收盘数据跑信号门，如实记录候选数/是否触发，面板过期则标HOLD，不造数。 交付 research/helper/4216_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 13:26 12-15盘中未收盘面板最大日12-14、isST缺4日标HOLD不入账，影子3只未核实正式0纸面0/30，formal_pass=0（4216_topic）。
 4217. W4中心格2026H2失效原因：对比2024/2025与2026H2的供给档、隔夜/日内收益、市场环境，给出可证伪的假设并用数据检验。 交付 research/helper/4217_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 13:16 W4失效两预固定假设均支持但因果未核实：2026H2供给cand/日21.171约为2024/25的3.8–4.4倍（首板rp60≤0.5占比47.0%）、纯跳空-1.520%落差占net落差61.9%，2026H1供给已升而net仍+1.487%供给非充分条件，formal_pass=0（4217_topic）。
 4218. W4加市场状态过滤（大盘MA60上/下、波动分位）后的两段与2026折表现，扣0.5%、周t，预注册一个过滤不得调参。 交付 research/helper/4218_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 13:16 W4预注册唯一过滤EW>MA60方向反了：KEEP 28/110净均值-1.518%周t=-1.358终值0.6267差于ALL与DROP、2026H2同样反向，事后启发标注不翻转救活，formal_pass=0（4218_topic）。
 4219. W4参数邻域稳健性：中心格±1档共9格以上终值/周t热力表，判断是平台还是尖峰。 交付 research/helper/4219_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 13:16 W4邻域9格净均值为正仅2/9、2026H2为正仅1/9，中心格+0.252%/周t+0.646被四正交负邻格包围，是孤立尖峰非稳健平台，不挑最优格，formal_pass=0（4219_topic）。
 4220. W4资金容量：按成交额5%/10%参与率估算每笔可买市值，给出1万/10万/100万本金下的冲击成本修正后终值。 交付 research/helper/4220_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 13:16 W4容量全天成交额口径5%上限中位2007.4万，1万/10万/100万两参与档超限均0/110、冲击修正终值=1.018906，但09:25竞价成交额未核实全天额仅乐观上界，formal_pass=0（4220_topic）。
 4221. W4滑点敏感性：单边0.25/0.5/1/1.5%下终值与周t，找盈亏平衡点。 交付 research/helper/4221_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 13:16 W4滑点容忍近零：基准净均值+0.2521%/终值1.018906，额外单边0.25%即终值0.586345周t转负，平衡点均值口径单边+0.1261%/终值口径+0.0085%，2026H2平衡点为负，formal_pass=0（4221_topic）。
-4222. 冷门池R1：以随机同口径选股做1000次对照，给出策略终值在随机分布中的分位。 交付 research/helper/4222_topic/（report.md固定表头＋run.py＋output.txt）。
-4223. 全主板等权基准重算2021-01~2026-11并与W4/冷门池逐年对照，复核K2口径一致。 交付 research/helper/4223_topic/（report.md固定表头＋run.py＋output.txt）。
-4224. 涨停封死买不进的成交可行性审计：统计信号日次日开盘一字涨停占比，对各主线终值的影响。 交付 research/helper/4224_topic/（report.md固定表头＋run.py＋output.txt）。
-4225. 退市股与ST摘帽/戴帽处理审计：各主线样本中退市股占比与终值敏感性。 交付 research/helper/4225_topic/（report.md固定表头＋run.py＋output.txt）。
+4222. 冷门池R1：以随机同口径选股做1000次对照，给出策略终值在随机分布中的分位。 交付 research/helper/4222_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 13:26 62终值中位2.7307位于同日同候选数随机1000次99.90分位（随机中位0.8000），in-sample构造不消除不报过线，formal_pass=0（4222_topic）。
+4223. 全主板等权基准重算2021-01~2026-11并与W4/冷门池逐年对照，复核K2口径一致。 交付 research/helper/4223_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 13:26 等权K2零漂移复现FILT毛1.5202/成本1.4123、W4逐年2026因子0.7642转负、冷门移植终值中位2.4943，formal_pass=0（4223_topic）。
+4224. 涨停封死买不进的成交可行性审计：统计信号日次日开盘一字涨停占比，对各主线终值的影响。 交付 research/helper/4224_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 13:26 62次日开盘封死0.4433%影响小、W4 band封死0/110四处理终值恒等无假装买进污染，formal_pass=0（4224_topic）。
+4225. 退市股与ST摘帽/戴帽处理审计：各主线样本中退市股占比与终值敏感性。 交付 research/helper/4225_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 13:26 疑似退市交易占比≤1.23%但等权事后剔除+3.1453%、everST剔除为未来函数且符号随主线翻转不可统一过滤，formal_pass=0（4225_topic）。
 4226. 公告类事件（回购/增持）事后N日超额收益：按年分段、扣成本、对照随机日，周t。 交付 research/helper/4226_topic/（report.md固定表头＋run.py＋output.txt）。
 4227. 回购公告premLT20入口历史样本重跑：样本数、命中率、扣成本后超额、两段。 交付 research/helper/4227_topic/（report.md固定表头＋run.py＋output.txt）。
 4228. 季节性与星期效应：全主板等权按月份/星期的收益，检验是否显著（周t，多重检验校正）。 交付 research/helper/4228_topic/（report.md固定表头＋run.py＋output.txt）。
