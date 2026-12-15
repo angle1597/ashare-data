@@ -1,0 +1,23 @@
+4267 premLT20 ledger first-day scan/booking as_of=2026-12-15 start=2026-12-16 gate_source_max>=2026-12-15 formal_pass=0
+SPEC_DIR 4168_topic exists=False report_exists=False spec_text=unverified_relayed_via_4188_4193_4258_4262
+SPEC_DIR 4183_topic exists=False report_exists=False spec_text=unverified_relayed_via_4188_4193_4258_4262
+SPEC_DIR 4188_topic exists=True report_exists=True
+SPEC_DIR 4193_topic exists=True report_exists=True
+SPEC_DIR 4258_topic exists=True report_exists=True
+SPEC_DIR 4262_topic exists=True report_exists=True
+SOURCE_FILE panel file=cache_full5_v2.npz exists=True size=83061558 mtime_utc=2026-12-10T23:36:21Z
+SOURCE_FILE daily file=ashare_mainboard_daily_20231212_20261211.csv.gz exists=True size=88059587 mtime_utc=2026-12-14T09:31:54Z
+SOURCE_FILE merged file=merged_fields.csv exists=True size=443773 mtime_utc=2026-12-15T02:37:24Z
+FUNNEL panel file=cache_full5_v2.npz T=1500 N=3446 range=2020-09-28..2026-12-08
+PANEL_MAX date=2026-12-08 finite_close=3192/3446 coverage=92.6291% missing=254 gap_days_to_start=8 gate_pass=False
+FUNNEL daily file=ashare_mainboard_daily_20231212_20261211.csv.gz total_rows=2316429 max_date=2026-12-14
+DAILY_MAX date=2026-12-14 rows=3191 valid_close=3191 missing_or_bad_close=0 gap_days_to_start=2 gate_pass=False
+DAILY_RECENT days_ge_2026-12-01=10 rows_by_day={'2026-12-01': 3193, '2026-12-02': 3192, '2026-12-03': 3193, '2026-12-04': 3193, '2026-12-07': 3193, '2026-12-08': 3192, '2026-12-09': 3192, '2026-12-10': 3192, '2026-12-11': 3191, '2026-12-14': 3191}
+FUNNEL merged rows=2101 announce_max=2026-11-28 announce_ge_asof=0 announce_ge_start=0
+REF_CLOSE_BACKFILL ok=2101 nocode=0 no_prev_close=0 total=2101 coverage=100.0000%
+LEDGER_FILE dedicated_premLT20_ledger_files=0 []
+LEDGER_ROWS booked_this_run=0 ledger_real_rows=0 reason=first_day_not_reached_and_source_gate_unmet
+DELTA_VS_4262 panel_max 2026-12-08->2026-12-08 changed=False daily_max 2026-12-14->2026-12-14 changed=False announce_max 2026-11-28->2026-11-28 changed=False merged_rows 2101->2101 changed=False
+VERDICT as_of=2026-12-15 start=2026-12-16 panel_max=2026-12-08 daily_max=2026-12-14 gate>=2026-12-15 verdict=HOLD booked_rows=0 action=HOLD_0_rows_no_fabrication_until_release_conditions_met
+CHECKS {'as_of_before_start': True, 'both_sources_below_gate': True, 'scan_first_day_zero': True, 'ref_backfill_reconciles': True, 'booked_zero': True} all_pass=True
+RELEASE_CONDITIONS 1)date>=2026-12-16 2)chosen_source_max>=2026-12-15 3)source_switch_frozen(panel_or_daily) 4)announce_scan_source_complete_for_12_16 5)rerun_4188_4193_gate_all_pass; then scan per 4168/4183, ref_close=latest finite close on/before announce_date, premLT20 exclusion-only, missing=NA/HOLD
