@@ -1,0 +1,111 @@
+data rows=2319620 codes=3282 date 2023-12-12..2026-12-15
+isST last date with any non-null: 2026-12-08; rows after signal cutoff 2026-12-08: 15957, isST non-null among them: 0
+
+== funnel ==
+limit-up rows in window (all): 43824
+  excluded ST (isST==1): 252; excluded isST NaN: 0
+signal limit-ups (non-ST): 43572
+no next row: 4
+with next row: 43568
+  one-word next day (unbuyable): 2283 = 5.2401% of with-next
+  no volume/invalid open: 12
+  tradable but no exit row: 112
+final tradable events with exit: 41161 = 94.4753% of with-next, 94.4666% of signals
+exit deferrals (sealed limit-down): events>0: 140, total days 183
+entry dates 2023-12-13..2026-12-08, independent entry days 723, codes 3050
+control pool rows=2216004 (isST NaN rows among them: 0); events with control: 41161/41161
+
+-- event stats: all tradable n=41161 --
+cost 0.0025: mean -0.0188 median -0.0334 win 0.3785 p10 -0.1727 p90 0.1471
+cost 0.0050: mean -0.0212 median -0.0358 win 0.3700 p10 -0.1747 p90 0.1442
+cost 0.0100: mean -0.0262 median -0.0407 win 0.3540 p10 -0.1789 p90 0.1385
+gross mean -0.0163 median -0.0310; alt exit entry+4 net0.5% mean -0.0187 median -0.0310
++50% hit by exit close: 348/41161=0.0085; max-hold-close +50% hit: 417/41161=0.0101
+control same-day EW mean 0.0025 median 0.0056; excess net0.5%-ctrl mean -0.0238 median -0.0399 win 0.3391
+
+-- one-word rate by entry year --
+2023: with-next 445 one-word 30 rate 6.7416% tradable-final 415
+2024: with-next 15136 one-word 975 rate 6.4416% tradable-final 14155
+2025: with-next 13570 one-word 789 rate 5.8143% tradable-final 12768
+2026: with-next 14417 one-word 489 rate 3.3918% tradable-final 13823
+
+-- event net0.5% by entry year --
+2023: n=415 mean -0.0482 median -0.0663 win 0.3012 ctrl_mean -0.0062 excess_mean -0.0419
+2024: n=14155 mean -0.0259 median -0.0434 win 0.3578 ctrl_mean 0.0033 excess_mean -0.0292
+2025: n=12768 mean -0.0164 median -0.0321 win 0.3687 ctrl_mean 0.0087 excess_mean -0.0252
+2026: n=13823 mean -0.0201 median -0.0319 win 0.3858 ctrl_mean -0.0036 excess_mean -0.0165
+
+-- two segments (data starts 2023-12, so 2023-24 / 2025-26) --
+seg1 entry<2025-01-01: n=14570 net0.5% mean -0.0265 median -0.0440 win 0.3562 excess_mean -0.0295
+seg2 entry>=2025-01-01: n=26591 net0.5% mean -0.0183 median -0.0320 win 0.3776 excess_mean -0.0206
+
+entry_gap NaN events: 81 (excluded from gap buckets below)
+-- entry gap buckets (descriptive) --
+gap [-9,0): n=11924 share 28.9692% net0.5% mean -0.0206 median -0.0304 win 0.3770
+gap [0,0.03): n=15860 share 38.5316% net0.5% mean -0.0101 median -0.0247 win 0.4013
+gap [0.03,0.06): n=6801 share 16.5229% net0.5% mean -0.0179 median -0.0397 win 0.3666
+gap [0.06,0.098): n=3343 share 8.1218% net0.5% mean -0.0363 median -0.0661 win 0.3258
+gap [0.098,9): n=3152 share 7.6577% net0.5% mean -0.0721 median -0.1166 win 0.2405
+
+-- event stats: sensitivity sig_close>=3 n=39150 --
+cost 0.0025: mean -0.0194 median -0.0335 win 0.3776 p10 -0.1737 p90 0.1456
+cost 0.0050: mean -0.0219 median -0.0359 win 0.3693 p10 -0.1757 p90 0.1427
+cost 0.0100: mean -0.0268 median -0.0408 win 0.3532 p10 -0.1799 p90 0.1370
+gross mean -0.0169 median -0.0311; alt exit entry+4 net0.5% mean -0.0192 median -0.0311
++50% hit by exit close: 324/39150=0.0083; max-hold-close +50% hit: 388/39150=0.0099
+control same-day EW mean 0.0024 median 0.0056; excess net0.5%-ctrl mean -0.0242 median -0.0400 win 0.3392
+sig_close<3 events: 2011
+
+weekly: weeks=155 weekly net0.5% mean -0.0246 t_vs0 -5.801; weekly excess vs EW mean -0.0259 t -10.892
+
+-- portfolio single-stock non-overlap: all --
+trades/seed median 121 (min 119 max 121), seeds 200
+cost 0.0025: terminal median 0.0151 p10 0.0026 p90 0.1035
+cost 0.0050: terminal median 0.0112 p10 0.0019 p90 0.0764
+cost 0.0100: terminal median 0.0061 p10 0.0010 p90 0.0417
+maxDD per seed median -0.9906 p10 -0.9982
+segment terminals net0.5% median: seg1 0.1346 seg2 0.0747
+random same-date terminal median 0.5314; increment -0.5202
+bootstrap(2000, median-seed trades n=121) terminal p10 0.0022 median 0.0114
+five lines: {'median>1.44': False, 'both_segments>1': False, 'p10>1': False, 'random_increment>0.2': False, 'bootstrap_p10>1': False} -> 0/5
+
+-- event stats: split-half odd last digit n=20756 --
+cost 0.0025: mean -0.0186 median -0.0329 win 0.3799 p10 -0.1729 p90 0.1467
+cost 0.0050: mean -0.0210 median -0.0353 win 0.3714 p10 -0.1750 p90 0.1438
+cost 0.0100: mean -0.0259 median -0.0402 win 0.3556 p10 -0.1792 p90 0.1380
+gross mean -0.0161 median -0.0305; alt exit entry+4 net0.5% mean -0.0185 median -0.0307
++50% hit by exit close: 179/20756=0.0086; max-hold-close +50% hit: 218/20756=0.0105
+control same-day EW mean 0.0027 median 0.0056; excess net0.5%-ctrl mean -0.0237 median -0.0395 win 0.3399
+
+-- portfolio single-stock non-overlap: split-half odd last digit --
+trades/seed median 121 (min 119 max 121), seeds 200
+cost 0.0025: terminal median 0.0194 p10 0.0033 p90 0.1579
+cost 0.0050: terminal median 0.0143 p10 0.0025 p90 0.1169
+cost 0.0100: terminal median 0.0078 p10 0.0013 p90 0.0639
+maxDD per seed median -0.9877 p10 -0.9979
+segment terminals net0.5% median: seg1 0.1491 seg2 0.0995
+random same-date terminal median 0.5613; increment -0.5470
+bootstrap(2000, median-seed trades n=120) terminal p10 0.0026 median 0.0149
+five lines: {'median>1.44': False, 'both_segments>1': False, 'p10>1': False, 'random_increment>0.2': False, 'bootstrap_p10>1': False} -> 0/5
+
+-- event stats: split-half even last digit n=20405 --
+cost 0.0025: mean -0.0190 median -0.0337 win 0.3770 p10 -0.1725 p90 0.1477
+cost 0.0050: mean -0.0215 median -0.0361 win 0.3686 p10 -0.1746 p90 0.1448
+cost 0.0100: mean -0.0264 median -0.0410 win 0.3524 p10 -0.1787 p90 0.1390
+gross mean -0.0165 median -0.0313; alt exit entry+4 net0.5% mean -0.0189 median -0.0313
++50% hit by exit close: 169/20405=0.0083; max-hold-close +50% hit: 199/20405=0.0098
+control same-day EW mean 0.0024 median 0.0056; excess net0.5%-ctrl mean -0.0239 median -0.0402 win 0.3382
+
+-- portfolio single-stock non-overlap: split-half even last digit --
+trades/seed median 121 (min 119 max 121), seeds 200
+cost 0.0025: terminal median 0.0241 p10 0.0043 p90 0.1224
+cost 0.0050: terminal median 0.0178 p10 0.0032 p90 0.0903
+cost 0.0100: terminal median 0.0097 p10 0.0017 p90 0.0491
+maxDD per seed median -0.9872 p10 -0.9972
+segment terminals net0.5% median: seg1 0.1890 seg2 0.0962
+random same-date terminal median 0.5180; increment -0.5002
+bootstrap(2000, median-seed trades n=121) terminal p10 0.0022 median 0.0172
+five lines: {'median>1.44': False, 'both_segments>1': False, 'p10>1': False, 'random_increment>0.2': False, 'bootstrap_p10>1': False} -> 0/5
+
+formal_pass=0 (requires five lines all + both parity halves 5/5)
+trials: 1 primary rule; gap buckets + price>=3 are descriptive sensitivities, not searched rules
