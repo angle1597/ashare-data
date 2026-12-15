@@ -1,0 +1,68 @@
+SHA cache_full5_v2 d302e4b91669f91b bs_aligned_v2 9da1f1817e67ccd2
+PANEL T=1500 N=3446 2020-09-28..2026-12-08 signal_window=2021-01-04..2026-11-30 trial_count=1
+DEF limitup ret>=9.8%; lianban streak>=2; sealed_next O[en]/C[t]-1>=9.5%(4224); oneword + (H-L)[en]/C[t]<=0.1%
+HOLD en=t+1 open buy, sell en+1/en+5/en+10 close, net=gross-0.5%; en_close_diag not sellable(T+1)
+FUNNEL limitup_stockdays_window=75548 lianban_ge2_raw=18018
+FUNNEL streak2=10496
+FUNNEL streak3=3663
+FUNNEL streak4=1788
+FUNNEL streak_ge5=2071
+EVENTS raw=18018 no_entry_nextday=33 events=17985 signal_days=1431 range=2021-01-04..2026-11-30
+BUYABLE sealed=4778 sealed_share%=26.5666 oneword=2357 oneword_share%=13.1054 sealed98=4607 sealed98_share%=25.6158 buyable=13207 buyable_share%=73.4334
+RET naive_all hold1 n=17953 mean%=-0.7714 median%=-1.4091 win%=46.06 p10%=-13.8882 p90%=+11.5175
+RET naive_all hold5 n=17895 mean%=-2.2467 median%=-6.3583 win%=35.59 p10%=-23.0940 p90%=+24.5000
+RET naive_all hold10 n=17685 mean%=-3.8327 median%=-9.1207 win%=31.26 p10%=-26.3357 p90%=+23.0857
+RET naive_all en_close_diag n=17985 mean%=-1.2174 median%=-0.5000 win%=33.99 p10%=-9.5870 p90%=+6.7568
+RET buyable hold1 n=13188 mean%=-1.4165 median%=-2.5821 win%=40.42 p10%=-13.9263 p90%=+13.5679
+RET buyable hold5 n=13162 mean%=-3.6791 median%=-6.5892 win%=33.10 p10%=-22.0380 p90%=+17.6404
+RET buyable hold10 n=12977 mean%=-5.4330 median%=-9.0135 win%=29.57 p10%=-25.5331 p90%=+17.7789
+RET buyable en_close_diag n=13207 mean%=-0.7814 median%=-0.6781 win%=46.28 p10%=-9.5296 p90%=+8.0057
+RET sealed_hypothetical hold1 n=4765 mean%=+1.0143 median%=+9.4217 win%=61.66 p10%=-13.6710 p90%=+9.5338
+RET sealed_hypothetical hold5 n=4733 mean%=+1.7367 median%=-5.4049 win%=42.51 p10%=-25.5647 p90%=+42.3783
+RET sealed_hypothetical hold10 n=4708 mean%=+0.5782 median%=-9.6143 win%=35.92 p10%=-28.2544 p90%=+42.6028
+RET sealed_hypothetical en_close_diag n=4778 mean%=-2.4225 median%=-0.5000 win%=0.02 p10%=-9.8620 p90%=-0.5000
+RET oneword_hypothetical hold1 n=2350 mean%=+6.2829 median%=+9.4938 win%=83.40 p10%=-6.6910 p90%=+9.5379
+RET oneword_hypothetical hold5 n=2329 mean%=+10.7217 median%=+5.1433 win%=56.85 p10%=-20.5469 p90%=+60.5205
+RET oneword_hypothetical hold10 n=2307 mean%=+10.3554 median%=-2.0235 win%=47.59 p10%=-24.3367 p90%=+61.0695
+RET oneword_hypothetical en_close_diag n=2357 mean%=-0.5000 median%=-0.5000 win%=0.00 p10%=-0.5000 p90%=-0.5000
+RET defer_combined hold1 n=17747 mean%=-1.3599 median%=-2.6333 win%=40.45 p10%=-14.2708 p90%=+14.0432 dropped_no_defer=219
+DEFER sealed_delay_dist={-1: 219, 1: 2820, 2: 1013, 3: 423, 4: 197, 5: 106}
+STREAK streak2 n=10481 sealed=2220(21.1812%) oneword=1028(9.8082%) buyable=8261
+RET streak2_buyable hold1 n=8253 mean%=-1.4002 median%=-2.6472 win%=39.49 p10%=-12.5019 p90%=+12.3822 | hold5 n=8250 mean%=-2.9275 median%=-5.4068 win%=33.75 p10%=-18.9147 p90%=+15.7806
+RET streak2_naive hold1 n=10470 mean%=-0.9521 median%=-1.9040 win%=43.79 p10%=-12.7033 p90%=+10.4791 | hold5 n=10465 mean%=-2.1832 median%=-5.5815 win%=35.00 p10%=-19.9378 p90%=+19.5000
+STREAK streak3 n=3659 sealed=1148(31.3747%) oneword=568(15.5234%) buyable=2511
+RET streak3_buyable hold1 n=2505 mean%=-1.3947 median%=-2.4309 win%=42.04 p10%=-15.2764 p90%=+14.5470 | hold5 n=2507 mean%=-4.5782 median%=-8.4886 win%=31.83 p10%=-23.1141 p90%=+17.8709
+RET streak3_naive hold1 n=3652 mean%=-0.6860 median%=-0.8716 win%=47.67 p10%=-15.0330 p90%=+12.1477 | hold5 n=3652 mean%=-2.8214 median%=-8.1083 win%=35.13 p10%=-23.9800 p90%=+26.1924
+STREAK streak4 n=1784 sealed=614(34.4170%) oneword=305(17.0964%) buyable=1170
+RET streak4_buyable hold1 n=1169 mean%=-1.9142 median%=-2.7989 win%=41.32 p10%=-17.0028 p90%=+14.5376 | hold5 n=1165 mean%=-5.6200 median%=-10.2967 win%=30.39 p10%=-26.1565 p90%=+22.8046
+RET streak4_naive hold1 n=1782 mean%=-0.9783 median%=-0.7589 win%=48.48 p10%=-16.9029 p90%=+11.9040 | hold5 n=1774 mean%=-3.2515 median%=-9.2106 win%=34.95 p10%=-27.6978 p90%=+30.4155
+STREAK streak_ge5 n=2061 sealed=796(38.6220%) oneword=456(22.1252%) buyable=1265
+RET streak_ge5_buyable hold1 n=1261 mean%=-1.1058 median%=-2.3182 win%=42.51 p10%=-17.1604 p90%=+15.9557 | hold5 n=1240 mean%=-5.0385 median%=-10.6808 win%=33.95 p10%=-29.3680 p90%=+25.2679
+RET streak_ge5_naive hold1 n=2049 mean%=+0.1800 median%=+1.2597 win%=52.66 p10%=-16.3785 p90%=+13.1816 | hold5 n=2004 mean%=-0.6415 median%=-6.7460 win%=40.07 p10%=-28.9856 p90%=+40.2593
+YEAR 2021 n=3132 sealed=895(28.5760%) oneword=534(17.0498%) buyable=2237
+RET year2021_buyable hold1 n=2234 mean%=-1.1373 median%=-2.2022 win%=41.32 p10%=-13.3356 p90%=+13.5117 | hold5 n=2223 mean%=-2.3912 median%=-5.0961 win%=35.99 p10%=-20.2563 p90%=+17.4891 | hold10 n=2220 mean%=-3.6282 median%=-7.5321 win%=33.60 p10%=-24.0637 p90%=+19.1469
+RET year2021_naive hold1 n=3125 mean%=+0.0948 median%=-0.0166 win%=49.92 p10%=-12.8149 p90%=+10.8101
+YEAR 2022 n=3512 sealed=909(25.8827%) oneword=467(13.2973%) buyable=2603
+RET year2022_buyable hold1 n=2597 mean%=-1.6298 median%=-2.9691 win%=38.51 p10%=-14.7075 p90%=+14.2283 | hold5 n=2579 mean%=-4.5183 median%=-7.2138 win%=32.11 p10%=-23.3441 p90%=+16.4358 | hold10 n=2581 mean%=-7.5095 median%=-10.5000 win%=25.80 p10%=-27.7131 p90%=+14.7460
+RET year2022_naive hold1 n=3505 mean%=-0.8599 median%=-1.7572 win%=45.08 p10%=-14.6567 p90%=+12.3214
+YEAR 2023 n=1684 sealed=421(25.0000%) oneword=203(12.0546%) buyable=1263
+RET year2023_buyable hold1 n=1263 mean%=-1.5716 median%=-2.8684 win%=39.51 p10%=-15.3229 p90%=+14.2886 | hold5 n=1263 mean%=-3.9000 median%=-7.4884 win%=31.12 p10%=-21.4250 p90%=+17.2864 | hold10 n=1263 mean%=-5.5242 median%=-10.2272 win%=26.92 p10%=-23.8521 p90%=+17.4463
+RET year2023_naive hold1 n=1684 mean%=-1.0481 median%=-1.8709 win%=44.30 p10%=-15.1497 p90%=+12.5216
+YEAR 2024 n=3711 sealed=1178(31.7435%) oneword=536(14.4435%) buyable=2533
+RET year2024_buyable hold1 n=2532 mean%=-2.6056 median%=-4.5101 win%=34.95 p10%=-14.7016 p90%=+13.2464 | hold5 n=2533 mean%=-5.3306 median%=-8.8023 win%=28.66 p10%=-24.3175 p90%=+17.3246 | hold10 n=2533 mean%=-6.3793 median%=-9.5465 win%=28.35 p10%=-28.0497 p90%=+16.3253
+RET year2024_naive hold1 n=3710 mean%=-1.7923 median%=-3.1177 win%=41.94 p10%=-14.9344 p90%=+10.3325
+YEAR 2025 n=3227 sealed=840(26.0304%) oneword=386(11.9616%) buyable=2387
+RET year2025_buyable hold1 n=2383 mean%=-1.1999 median%=-2.5319 win%=41.00 p10%=-13.9507 p90%=+13.8684 | hold5 n=2386 mean%=-3.1818 median%=-6.5088 win%=33.57 p10%=-21.2030 p90%=+18.4701 | hold10 n=2384 mean%=-4.1821 median%=-8.2740 win%=30.29 p10%=-22.7691 p90%=+19.4774
+RET year2025_naive hold1 n=3220 mean%=-0.7998 median%=-1.4830 win%=45.59 p10%=-13.9522 p90%=+11.8433
+YEAR 2026 n=2719 sealed=535(19.6764%) oneword=231(8.4958%) buyable=2184
+RET year2026_buyable hold1 n=2179 mean%=-0.2139 median%=-0.5000 win%=48.05 p10%=-11.5579 p90%=+12.3416 | hold5 n=2178 mean%=-2.4959 median%=-3.9496 win%=37.14 p10%=-20.7192 p90%=+18.4555 | hold10 n=1996 mean%=-4.9906 median%=-8.0240 win%=32.31 p10%=-25.6408 p90%=+18.6698
+RET year2026_naive hold1 n=2709 mean%=-0.0520 median%=+0.0577 win%=50.17 p10%=-11.6042 p90%=+11.0041
+GAPBAND gap_lt0 n=4661 share_of_buyable%=35.2919 hold1 n=4654 mean%=-1.1442 median%=-2.5424 win%=39.79 p10%=-12.8530 p90%=+12.9858 | hold5 n=4649 mean%=-3.8812 median%=-6.4091 win%=31.90 p10%=-20.7928 p90%=+14.5399
+GAPBAND gap_0_3 n=4098 share_of_buyable%=31.0290 hold1 n=4095 mean%=-0.9801 median%=-1.9827 win%=41.68 p10%=-13.4055 p90%=+14.9391 | hold5 n=4085 mean%=-2.7035 median%=-5.0714 win%=35.64 p10%=-21.2026 p90%=+18.0575
+GAPBAND gap_3_6 n=2628 share_of_buyable%=19.8985 hold1 n=2622 mean%=-1.6197 median%=-3.2918 win%=40.27 p10%=-15.1730 p90%=+14.7160 | hold5 n=2617 mean%=-3.7484 median%=-7.4524 win%=32.86 p10%=-22.8658 p90%=+20.0217
+GAPBAND gap_6_9.5 n=1820 share_of_buyable%=13.7806 hold1 n=1817 mean%=-2.8044 median%=-3.8529 win%=39.41 p10%=-17.1167 p90%=+12.0421 | hold5 n=1811 mean%=-5.2607 median%=-9.5000 win%=30.81 p10%=-25.3663 p90%=+21.0917
+CONT buyable en_close_limitup=3575/13207(27.0690%)
+CONT sealed en_close_limitup=3855/4778(80.6823%)
+CONT all en_close_limitup=7430/17985(41.3122%)
+NOTE sealed=4224 open-gap>=9.5% proxy, conservative upper bound; intraday open-board buyability unverified
+formal_pass=0
