@@ -1,0 +1,47 @@
+[scope] read-only inventory; no writes except stdout; formal_pass=0 trial=0
+[adj_named] count_maxdepth4=15
+[file] /home/hatch/workspace/18w-work/295_highadjsharpe_firstmid.json size=8073 mtime=2026-12-13 02:40
+[file] /home/hatch/workspace/18w-work/295_highadjsharpe_firstmid.log size=1901 mtime=2026-12-13 02:40
+[file] /home/hatch/workspace/18w-work/295_highadjsharpe_firstmid.py size=21093 mtime=2026-12-13 02:38
+[file] /home/hatch/workspace/18w-work/295_highadjsharpe_firstmid_prereg.md size=2168 mtime=2026-12-13 02:38
+[file] /home/hatch/workspace/ashare-data/research/all/adjmom.py size=1921 mtime=2026-12-10 19:57
+[file] /home/hatch/workspace/ashare-data/research/all/fetch_qfq.py size=1041 mtime=2026-12-10 19:57
+[file] /home/hatch/workspace/ashare-data/research/scripts/fetch_qfq.py size=1041 mtime=2026-12-10 19:57
+[file] /home/hatch/workspace/custom-skills/video_factory_ops size=36 mtime=2026-12-10 05:25
+[file] /home/hatch/workspace/dynamic-adjust-20261211.md size=6065 mtime=2026-12-11 05:48
+[file] /home/hatch/workspace/goals/goal-4/hidden_files/helper-0357-1215/ref_3061_精确复权终值_report.md size=7416 mtime=2026-12-14 19:59
+[file] /home/hatch/workspace/goals/goal-4/hidden_files/helper-0357-1215/ref_3061_精确复权终值_run.py size=16102 mtime=2026-12-14 19:59
+[file] /home/hatch/workspace/helper-dynamic-adjust-20261211 size=82 mtime=2026-12-11 05:48
+[file] /home/hatch/workspace/helper3071_3075/3073_精确复权滑点档 size=50 mtime=2026-12-14 20:11
+[file] /home/hatch/workspace/helper3076_3080/3076_爆发日精确复权 size=72 mtime=2026-12-14 20:18
+[file] /home/hatch/workspace/topic-highadjsharpe-firstmid.md size=1952 mtime=2026-12-13 02:42
+[adj_named_note] 上列多为脚本/报告名; 是否含全市场复权价序列未核实(未逐个打开大文件), 不得当作复权价数据源
+[file] /home/hatch/workspace/18w-work/data/cache_full5_v2.npz size=83061558 mtime=2026-12-10 23:36
+[file] /home/hatch/workspace/18w-work/bs_aligned_v2.npz size=28960007 mtime=2026-12-10 23:36
+[file] /home/hatch/workspace/18w-work/data/daily_bs.parquet size=194997967 mtime=2026-12-10 20:01
+[file] /home/hatch/workspace/data-3y/ashare_mainboard_daily_20231212_20261211.csv.gz size=88038092 mtime=2026-12-15 09:29
+[file] /home/hatch/workspace/data-3y/manifest.md size=7405 mtime=2026-12-15 09:30
+[file] /home/hatch/workspace/goals/goal-4/hidden_files/helper-0517-1215/4001_当日候选名单/run.py size=6211 mtime=2026-12-14 21:20
+[npz] cache_full5_v2.npz keys=['O', 'C', 'H', 'L', 'V', 'days', 'syms'] T=1500 N=3446 days=2020-09-28..2026-12-08
+[npz] bs_aligned_v2.npz keys=['isST', 'amt', 'close_bs', 'days', 'syms'] T=1500 N=3446 days=2020-09-28..2026-12-08
+[data3y_header] date,code,symbol,open,high,low,close,volume,amount,prev_close,isST,turnover,source
+[manifest_grep] '价格为不复权价' found=True
+[manifest_grep] '官方 preclose 字段缺失' found=True
+[manifest_grep] '不是官方 preclose' found=True
+[manifest_grep] '2023-12-12 至 2026-12-15' found=True
+[3076_grep] 'daily_bs.parquet' found=True
+[3076_grep] "'date', 'code', 'close', 'preclose', 'tradestatus', 'pctChg'" found=True
+[3076_grep] '信号/资格/封板判定仍用cache粗复权不变' found=True
+[off60_check] day=2026-12-08 window=2026-09-08..2026-12-08 (60日含当日)
+[off60_check sh603900] C=5.05 off60_maxH=-0.3841 off60_maxC=-0.3221
+[off60_check sz001234] C=19.96 off60_maxH=-0.4362 off60_maxC=-0.4362
+[off60_check sz002999] C=5.24 off60_maxH=-0.3531 off60_maxC=-0.2957
+[off60_ref4001] sh603900=-0.3841 sz001234=-0.4362 sz002999=-0.3531 (4001 report); 4707 local maxC: 603900=-0.3221 001234=-0.4362 002999=-0.2957
+[field_gap] need=days/syms轴 | engine_src=cache+bs均有,2020-09-28..2026-12-08 | local_alt=data-3y date/code/symbol至2026-12-15(manifest) | gap=cache轴止2026-12-08, 其后无4001同轴输入
+[field_gap] need=O/C/H/L/V(信号off60/r20/amt20) | engine_src=cache OCHLV齐 | local_alt=data-3y open/high/low/close/volume齐但不复权(manifest) | gap=字段名可映射; 价格口径: manifest称cache亦不复权, 与3076'粗复权'表述冲突未核实
+[field_gap] need=isST(PIT) | engine_src=bs isST齐至2026-12-08 | local_alt=data-3y isST 12-09后缺(4707:其后5日各缺15957行) | gap=2026-12-08后fail-closed, 影子候选不可入账
+[field_gap] need=amt | engine_src=bs amt(4001未用, amt20=Cf*V自算) | local_alt=data-3y amount 12-09后缺 | gap=非4001必需, 不构成缺口
+[field_gap] need=preclose官方(精确复权收益) | engine_src=daily_bs.parquet存在(字段据3076引用, 表头/覆盖未核实) | local_alt=data-3y prev_close=上日close非官方preclose, 官方字段缺失(manifest) | gap=2026-12-08后精确复权收益缺口未核实/HOLD
+[field_gap] need=复权因子/qfq/hfq序列 | engine_src=adj命名清点无已核实全市场序列 | local_alt=data-3y无adj字段(表头核实) | gap=缺; 不造数
+[field_gap] need=财报不亏 | engine_src=4001无财报字段 | local_alt=- | gap=未核实(沿用4001)
+[verdict] HOLD影子候选不造数, 纸面0/30: 4001同轴输入止2026-12-08, 其后isST缺(fail-closed)+官方preclose/复权序列缺; off60本身在cache内可复刻(maxH口径, 见off60_check), 4707差异源于maxC口径而非已证复权缺失(价格口径表述冲突未核实). formal_pass=0 trial=0
