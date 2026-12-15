@@ -1,0 +1,24 @@
+order,field,required,allowed_or_format,meaning
+1,declaration_version,1,4840-v1,template version; other values rejected
+2,ledger_header_version,1,4836-28col,28-col unified header from 4836; mismatch rejected
+3,candidate,1,548|632,paper candidate
+4,date,1,YYYY-MM-DD,leg event date
+5,code,1,6-digit main-board (600/601/603/605/000/001/002/003*),synthetic in drill
+6,direction,1,buy|sell,one row per leg
+7,point_in_time_isST,1,0|1 explicit (missing=fail-closed; 1=reject universe),"point-in-time, never current-name"
+8,bps_denominator,1,p0927 (only value allowing direct bps/100),"prev_close/signal_price/open/etc = conflict, must recompute from prices"
+9,bps_sign_semantics,1,adverse_positive|raw_signed_return,"adverse+: buy (fill-p0927)/p0927, sell (p0927-fill)/p0927; raw: (fill-p0927)/p0927 both legs, sell negated before /100"
+10,bps_value,1,"number, <=2dp (empty only if sealed)",declared slippage bps under above denominator+sign
+11,conversion,1,bps_div_100_after_sign_transform,slippage_pct(percent-points)=adverse_bps/100
+12,p0927,1,"price>0, 2dp",slippage denominator price
+13,p0927_time,1,09:27 Asia/Shanghai,capture time of p0927
+14,p0927_source,1,"named source string (non-empty, not unverified)",price source declaration
+15,p0932,1,"price>0, 2dp",audit price; does not replace p0927/fill
+16,p0932_time,1,09:32 Asia/Shanghai,capture time of p0932
+17,p0932_source,1,"named source string (non-empty, not unverified)",price source declaration
+18,fill_price,1,price>0 2dp; empty iff sealed_deferred=1,paper fill; never 0 for sealed
+19,fill_source,1,named source string; proxy must say proxy (e.g. p0932_proxy),fill provenance
+20,fill_time,1,"HH:MM Asia/Shanghai, >=09:27",paper fill time
+21,sealed_deferred,1,0|1 explicit,"1 => slippage_pct=NA, not booked, not counted"
+22,declarer,1,non-empty string,who declares semantics at first entry
+23,declared_at,1,YYYY-MM-DD HH:MM Asia/Shanghai,"declaration timestamp, before booking"
