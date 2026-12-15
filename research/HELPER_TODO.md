@@ -4279,8 +4279,14 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 4158. K1随机命中率复核：10日+50%事件随机率0.22%，对冷门池口径再算一次。交付 research/helper/4158_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 11:28 K1随机1519/687993=0.2208%复现，冷门池同窗0.1455%只观察，formal_pass=0（4158_topic）。
 4159. 纸面期（12-14起）逐日收益与回测分布对比，判断是否落在95%区间。交付 research/helper/4159_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 11:28 纸面12-14/15收益0落回测95%区间[-2.93%,+3.18%]但空仓恒0无信息量0/30，formal_pass=0（4159_topic）。
 4160. 退市股覆盖审计：样本中退市股数量与遇退市处理方式。交付 research/helper/4160_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 11:28 疑似退市/长停171/3446保留宇宙，交易2.00%涉及此类股0笔熬到退市，官方退市日未核实，formal_pass=0（4160_topic）。
-4161. 真实ST剔除审计：ST名单来源与时点（PIT）核对。交付 research/helper/4161_topic/（report.md固定表头＋run.py＋output.txt）。
-4162. 月度诚实复核模板：写出可复跑命令与数字来源。交付 research/helper/4162_topic/（report.md固定表头＋run.py＋output.txt）。
-4163. 失败方向清单汇总：已证伪方向、证伪证据路径。交付 research/helper/4163_topic/（report.md固定表头＋run.py＋output.txt）。
-4164. 00_index.md 索引更新：列出research/下所有帮手文件及状态。交付 research/helper/4164_topic/（report.md固定表头＋run.py＋output.txt）。
-4165. DAILY_2026-12-15收盘汇总：打勾状态/第一优先/风险。交付 research/helper/4165_topic/（report.md固定表头＋run.py＋output.txt）。
+4161. 真实ST剔除审计：ST名单来源与时点（PIT）核对。交付 research/helper/4161_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 11:31 PIT isST只到2026-12-08，12-09后12766行全空白无PIT源须fail-closed，名称快照139只不可回填，formal_pass=0（4161_topic）。
+4162. 月度诚实复核模板：写出可复跑命令与数字来源。交付 research/helper/4162_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 11:31 月度诚实复核模板14字段绑定来源与可复跑命令，缺失标未核实，formal_pass=0（4162_topic）。
+4163. 失败方向清单汇总：已证伪方向、证伪证据路径。交付 research/helper/4163_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 11:31 策展18个已证伪/降级方向族证据18/18存在，只汇总不新测，formal_pass=0（4163_topic）。
+4164. 00_index.md 索引更新：列出research/下所有帮手文件及状态。交付 research/helper/4164_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 11:31 远端00_index停在编号2438距4164差1726，索引表本地生成，formal_pass=0（4164_topic）。
+4165. DAILY_2026-12-15收盘汇总：打勾状态/第一优先/风险。交付 research/helper/4165_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 11:31 DAILY汇总4141-4160共20项全formal_pass=0无新过线纸面0/30，第一优先isST PIT补数与62滑点腿，formal_pass=0（4165_topic）。
+
+4166. isST PIT补数渠道实测：baostock/交易所公告ST变更逐日重建可行性小闭环（403/429停）。交付 research/helper/4166_topic/（report.md固定表头＋run.py＋output.txt）。
+4167. 62纸面滑点腿台账规格：买入/卖出滑点逐笔记录字段与杀线（中位单边>0.15%降级）判定脚本。交付 research/helper/4167_topic/（report.md固定表头＋run.py＋output.txt）。
+4168. premLT20排雷纸面验证台账：12-16起新回购事件premLT20标记与H20/H60跟踪规格。交付 research/helper/4168_topic/（report.md固定表头＋run.py＋output.txt）。
+4169. W4 2026H2衰减归因：低开带内成交额/换手/板块构成对比2024-25，只描述不调参。交付 research/helper/4169_topic/（report.md固定表头＋run.py＋output.txt）。
+4170. DAILY_2026-12-15汇总更新：4161-4169打勾/过线候选状态/当日第一优先。交付 research/helper/4170_topic/（report.md、run.py、output.txt）。
