@@ -4389,8 +4389,14 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 4254. 评分板<60排除纸面台账规格：真实积累入口与判定判据写死，无可核实数据fail-closed不造数。 交付 research/helper/4254_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 14:21 本地无评分板结构化台账fail-closed只写死规格（09:00-09:25采集、过期整日拒绝、首板<60排除只排除永不买入、满60日才判定），formal_pass=0（4254_topic）。
 4255. DAILY_2026-12-15汇总更新：4251-4254打勾/过线候选状态/当日第一优先。 交付 research/helper/4255_topic/（report.md、run.py、output.txt）。 ✅ 2026-12-15 14:21 DAILY汇总4251-4254全formal_pass=0无新单票过线、62/548纸面0/30，第一优先16:30后重跑4251，formal_pass=0（4255_topic）。
 
-4256. 62纸面信号16:30增量落地后正式复核（续4251）：重跑五门，满足才入账否则HOLD如实记账不造数。 交付 research/helper/4256_topic/（report.md固定表头＋run.py＋output.txt）。
-4257. 小市值Q1纸面双账启动判定：按4252规格核月末调仓日/100万贪心整手清单可生成性，条件未满足标HOLD不下单。 交付 research/helper/4257_topic/（report.md固定表头＋run.py＋output.txt）。
-4258. premLT20台账12-16首日扫描执行（续4253）：按4168/4183规格扫描入账，面板未更新则HOLD标0行不造数。 交付 research/helper/4258_topic/（report.md固定表头＋run.py＋output.txt）。
-4259. 评分板<60台账首日采集执行：按4254规格09:00-09:25只读采集全榜，过期版整日拒绝、无可核实数据fail-closed标0行。 交付 research/helper/4259_topic/（report.md固定表头＋run.py＋output.txt）。
-4260. DAILY_2026-12-15汇总更新：4256-4259打勾/过线候选状态/当日第一优先。 交付 research/helper/4260_topic/（report.md、run.py、output.txt）。
+4256. 62纸面信号16:30增量落地后正式复核（续4251）：重跑五门，满足才入账否则HOLD如实记账不造数。 交付 research/helper/4256_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 14:28 PRE_1630未收盘未到16:30增量五门0/5继续HOLD（面板至12-14、isST缺4日12766行、影子3只未核实），纸面0/30，16:30后重跑，formal_pass=0（4256_topic）。
+4257. 小市值Q1纸面双账启动判定：按4252规格核月末调仓日/100万贪心整手清单可生成性，条件未满足标HOLD不下单。 交付 research/helper/4257_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 14:28 非12月末形成日双账启动HOLD，11-30名单100万贪心干跑覆盖567/568=99.82%现金0.02%不入账，formal_pass=0（4257_topic）。
+4258. premLT20台账12-16首日扫描执行（续4253）：按4168/4183规格扫描入账，面板未更新则HOLD标0行不造数。 交付 research/helper/4258_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 14:28 premLT20首日未到HOLD（面板至12-08、日线至12-14均未达≥12-15门槛），入账0行台账0行不造数，formal_pass=0（4258_topic）。
+4259. 评分板<60台账首日采集执行：按4254规格09:00-09:25只读采集全榜，过期版整日拒绝、无可核实数据fail-closed标0行。 交付 research/helper/4259_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 14:28 评分板首采窗已过WINDOW_MISSED_NO_BACKFILL fail-closed 0行collect_days=0，顺延12-16窗内，formal_pass=0（4259_topic）。
+4260. DAILY_2026-12-15汇总更新：4256-4259打勾/过线候选状态/当日第一优先。 交付 research/helper/4260_topic/（report.md、run.py、output.txt）。 ✅ 2026-12-15 14:28 DAILY汇总4256-4259全formal_pass=0无新单票过线、62/548纸面0/30，第一优先16:30后重跑4256，formal_pass=0（4260_topic）。
+
+4261. 62纸面信号16:30增量落地后五门正式复核（续4256）：增量落地后重跑五门，满足才入账否则HOLD如实记账不造数。 交付 research/helper/4261_topic/（report.md固定表头＋run.py＋output.txt）。
+4262. premLT20台账12-16首日扫描入账（续4258）：按4168/4183规格扫描，面板未更新则HOLD标0行不造数。 交付 research/helper/4262_topic/（report.md固定表头＋run.py＋output.txt）。
+4263. 评分板<60台账12-16首采（续4259）：09:00-09:25只读采集全榜，过期版整日拒绝、无可核实数据fail-closed标0行。 交付 research/helper/4263_topic/（report.md固定表头＋run.py＋output.txt）。
+4264. 小市值Q1组合2026子段表现检验：4241口径2026年内终值/回撤/周t与全期对照，只判定不调参不改规格。 交付 research/helper/4264_topic/（report.md固定表头＋run.py＋output.txt）。
+4265. DAILY_2026-12-15汇总更新：4261-4264打勾/过线候选状态/当日第一优先。 交付 research/helper/4265_topic/（report.md、run.py、output.txt）。
