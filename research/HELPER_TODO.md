@@ -4285,8 +4285,14 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 4164. 00_index.md 索引更新：列出research/下所有帮手文件及状态。交付 research/helper/4164_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 11:31 远端00_index停在编号2438距4164差1726，索引表本地生成，formal_pass=0（4164_topic）。
 4165. DAILY_2026-12-15收盘汇总：打勾状态/第一优先/风险。交付 research/helper/4165_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 11:31 DAILY汇总4141-4160共20项全formal_pass=0无新过线纸面0/30，第一优先isST PIT补数与62滑点腿，formal_pass=0（4165_topic）。
 
-4166. isST PIT补数渠道实测：baostock/交易所公告ST变更逐日重建可行性小闭环（403/429停）。交付 research/helper/4166_topic/（report.md固定表头＋run.py＋output.txt）。
-4167. 62纸面滑点腿台账规格：买入/卖出滑点逐笔记录字段与杀线（中位单边>0.15%降级）判定脚本。交付 research/helper/4167_topic/（report.md固定表头＋run.py＋output.txt）。
-4168. premLT20排雷纸面验证台账：12-16起新回购事件premLT20标记与H20/H60跟踪规格。交付 research/helper/4168_topic/（report.md固定表头＋run.py＋output.txt）。
-4169. W4 2026H2衰减归因：低开带内成交额/换手/板块构成对比2024-25，只描述不调参。交付 research/helper/4169_topic/（report.md固定表头＋run.py＋output.txt）。
-4170. DAILY_2026-12-15汇总更新：4161-4169打勾/过线候选状态/当日第一优先。交付 research/helper/4170_topic/（report.md、run.py、output.txt）。
+4166. isST PIT补数渠道实测：baostock/交易所公告ST变更逐日重建可行性小闭环（403/429停）。交付 research/helper/4166_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 11:38 baostock字段对但沙箱TCP重置不可达、akshare无PIT、巨潮公告可达增量重建可行（12-08基线140只）未全量，formal_pass=0（4166_topic）。
+4167. 62纸面滑点腿台账规格：买入/卖出滑点逐笔记录字段与杀线（中位单边>0.15%降级）判定脚本。交付 research/helper/4167_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 11:38 滑点腿台账规格+判定脚本干跑断言全过、真实0腿NOT_JUDGEABLE杀线中位单边>0.15%，formal_pass=0（4167_topic）。
+4168. premLT20排雷纸面验证台账：12-16起新回购事件premLT20标记与H20/H60跟踪规格。交付 research/helper/4168_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 11:38 premLT20纸面台账38字段模板冻结真实0行、12-16起入账n≥60/周≥40一次性判定，formal_pass=0（4168_topic）。
+4169. W4 2026H2衰减归因：低开带内成交额/换手/板块构成对比2024-25，只描述不调参。交付 research/helper/4169_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 11:38 W4衰减伴随供给暴增候选/日4.71→20.80、信号股变大变钝、塌陷集中隔夜段，只描述，formal_pass=0（4169_topic）。
+4170. DAILY_2026-12-15汇总更新：4161-4169打勾/过线候选状态/当日第一优先。交付 research/helper/4170_topic/（report.md、run.py、output.txt）。 ✅ 2026-12-15 11:38 DAILY汇总4166-4169全formal_pass=0无新过线正式主线0纸面0/30，第一优先isST PIT增量重建，formal_pass=0（4170_topic）。
+
+4171. isST PIT增量重建小闭环落地：巨潮orgId映射获取+12-09至12-15风险警示公告扫描，12-08基线140只增量判定（限速、403/429停），只落候选变更表不启用信号。交付 research/helper/4171_topic/（report.md固定表头＋run.py＋output.txt）。
+4172. 62纸面信号复核（续）：按4141台账口径复核信号门（isST/爆发日/候选数）fail-closed记账不下单。交付 research/helper/4172_topic/（report.md固定表头＋run.py＋output.txt）。
+4173. premLT20台账12-16首日入账准备：回购公告扫描入口与漏斗对账干跑（无新样本标0行不造数）。交付 research/helper/4173_topic/（report.md固定表头＋run.py＋output.txt）。
+4174. W4供给暴增与收益关系描述：候选/日分档下中心格净均值（只描述不设门不调参）。交付 research/helper/4174_topic/（report.md固定表头＋run.py＋output.txt）。
+4175. DAILY_2026-12-15汇总更新：4171-4174打勾/过线候选状态/当日第一优先。交付 research/helper/4175_topic/（report.md、run.py、output.txt）。
