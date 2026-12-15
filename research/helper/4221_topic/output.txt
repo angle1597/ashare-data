@@ -1,0 +1,50 @@
+DATA rows=2316429 days=728 2023-12-12..2026-12-14 codes=3282 src=data-3y csv.gz
+CENTER 同4209/4204/4199/4194/4189 limit>=9.8% & t-1,t-2无涨停 & rp60<=0.5 & 非ST & C>=3 & gap[-4%,-3%] 买t+1开盘卖t+2收盘 cost=0.5%往返 trial_count=1(只测算)
+SLIP s in {0,0.25,0.5,1,1.5}% 额外单边滑点(买+卖各s,往返2s); net_s=gross-0.005-2s=net0-2s; s=0为基准(已扣0.5%往返), 不双计
+PERIOD 按入场日 全期/2024/2025/2026H1(2026-01..06)/2026H2(2026-07起)
+METRIC 净均值=逐笔等权mean(net_s); 周t: 入场日ISO年-周分组周内等权m_i, t=mean(m)/(sd(m,ddof=1)/sqrt(W)); 终值=prod(1+net_s_i)逐笔等权复利(忽略重叠,非组合模拟)
+BREAKEVEN 净均值=0: s=mean(net0)/2解析解; 终值=1: prod(1+net0_i-2s)=1二分法[-0.5,0.5]容差1e-12; s<0表示基准已亏, 需负滑点(返点)才回本
+NOTE 涨停>=9.8%近似; prev_close/除权口径未核实(4184样本pc_mismatch=0,经4209转引); 竞价以开盘代理, 真实滑点未核实, 本项为假定滑点测算
+FUNNEL limit_first=31280 nonST_price3=29403 rp60_le_0.5=5603 gap_finite_cand=5595 band=110 trades=110
+RECON band=110 vs4209_band=110 diff=0 trades=110 entry_range=2024-04-19..2026-12-09
+PERIOD_N ALL:n=110 2024:n=16 2025:n=19 2026H1:n=22 2026H2:n=53 OTHER:n=0
+PERIOD_RANGE ALL 2024-04-19..2026-12-09 n=110
+PERIOD_RANGE 2024 2024-04-19..2024-12-30 n=16
+PERIOD_RANGE 2025 2025-01-13..2025-11-21 n=19
+PERIOD_RANGE 2026H1 2026-02-05..2026-06-30 n=22
+PERIOD_RANGE 2026H2 2026-07-02..2026-12-09 n=53
+TABLE period s_oneway% roundtrip_extra% n weeks net_mean% week_mean% week_sd% week_t terminal
+ROW ALL s%=0.00 extra_rt%=0.00 n=110 W=58 net_mean%=+0.2521 week_mean%=+0.4797 week_sd%=5.6548 week_t=+0.6460 terminal=1.018906
+ROW ALL s%=0.25 extra_rt%=0.50 n=110 W=58 net_mean%=-0.2479 week_mean%=-0.0203 week_sd%=5.6548 week_t=-0.0273 terminal=0.586345
+ROW ALL s%=0.50 extra_rt%=1.00 n=110 W=58 net_mean%=-0.7479 week_mean%=-0.5203 week_sd%=5.6548 week_t=-0.7007 terminal=0.336476
+ROW ALL s%=1.00 extra_rt%=2.00 n=110 W=58 net_mean%=-1.7479 week_mean%=-1.5203 week_sd%=5.6548 week_t=-2.0475 terminal=0.109864
+ROW ALL s%=1.50 extra_rt%=3.00 n=110 W=58 net_mean%=-2.7479 week_mean%=-2.5203 week_sd%=5.6548 week_t=-3.3943 terminal=0.035460
+ROW 2024 s%=0.00 extra_rt%=0.00 n=16 W=12 net_mean%=+1.2661 week_mean%=+0.8719 week_sd%=6.3379 week_t=+0.4765 terminal=1.181541
+ROW 2024 s%=0.25 extra_rt%=0.50 n=16 W=12 net_mean%=+0.7661 week_mean%=+0.3719 week_sd%=6.3379 week_t=+0.2033 terminal=1.091210
+ROW 2024 s%=0.50 extra_rt%=1.00 n=16 W=12 net_mean%=+0.2661 week_mean%=-0.1281 week_sd%=6.3379 week_t=-0.0700 terminal=1.007384
+ROW 2024 s%=1.00 extra_rt%=2.00 n=16 W=12 net_mean%=-0.7339 week_mean%=-1.1281 week_sd%=6.3379 week_t=-0.6166 terminal=0.857514
+ROW 2024 s%=1.50 extra_rt%=3.00 n=16 W=12 net_mean%=-1.7339 week_mean%=-2.1281 week_sd%=6.3379 week_t=-1.1632 terminal=0.728740
+ROW 2025 s%=0.00 extra_rt%=0.00 n=19 W=14 net_mean%=+1.8255 week_mean%=+1.3102 week_sd%=4.9825 week_t=+0.9839 terminal=1.373090
+ROW 2025 s%=0.25 extra_rt%=0.50 n=19 W=14 net_mean%=+1.3255 week_mean%=+0.8102 week_sd%=4.9825 week_t=+0.6084 terminal=1.250164
+ROW 2025 s%=0.50 extra_rt%=1.00 n=19 W=14 net_mean%=+0.8255 week_mean%=+0.3102 week_sd%=4.9825 week_t=+0.2329 terminal=1.137711
+ROW 2025 s%=1.00 extra_rt%=2.00 n=19 W=14 net_mean%=-0.1745 week_mean%=-0.6898 week_sd%=4.9825 week_t=-0.5180 terminal=0.940906
+ROW 2025 s%=1.50 extra_rt%=3.00 n=19 W=14 net_mean%=-1.1745 week_mean%=-1.6898 week_sd%=4.9825 week_t=-1.2690 terminal=0.776650
+ROW 2026H1 s%=0.00 extra_rt%=0.00 n=22 W=13 net_mean%=+1.4872 week_mean%=+1.4968 week_sd%=5.2575 week_t=+1.0265 terminal=1.315858
+ROW 2026H1 s%=0.25 extra_rt%=0.50 n=22 W=13 net_mean%=+0.9872 week_mean%=+0.9968 week_sd%=5.2575 week_t=+0.6836 terminal=1.179799
+ROW 2026H1 s%=0.50 extra_rt%=1.00 n=22 W=13 net_mean%=+0.4872 week_mean%=+0.4968 week_sd%=5.2575 week_t=+0.3407 terminal=1.057230
+ROW 2026H1 s%=1.00 extra_rt%=2.00 n=22 W=13 net_mean%=-0.5128 week_mean%=-0.5032 week_sd%=5.2575 week_t=-0.3451 terminal=0.847561
+ROW 2026H1 s%=1.50 extra_rt%=3.00 n=22 W=13 net_mean%=-1.5128 week_mean%=-1.5032 week_sd%=5.2575 week_t=-1.0309 terminal=0.677944
+ROW 2026H2 s%=0.00 extra_rt%=0.00 n=53 W=20 net_mean%=-1.1307 week_mean%=-0.9738 week_sd%=6.3344 week_t=-0.6875 terminal=0.477284
+ROW 2026H2 s%=0.25 extra_rt%=0.50 n=53 W=20 net_mean%=-1.6307 week_mean%=-1.4738 week_sd%=6.3344 week_t=-1.0405 terminal=0.364309
+ROW 2026H2 s%=0.50 extra_rt%=1.00 n=53 W=20 net_mean%=-2.1307 week_mean%=-1.9738 week_sd%=6.3344 week_t=-1.3935 terminal=0.277689
+ROW 2026H2 s%=1.00 extra_rt%=2.00 n=53 W=20 net_mean%=-3.1307 week_mean%=-2.9738 week_sd%=6.3344 week_t=-2.0995 terminal=0.160656
+ROW 2026H2 s%=1.50 extra_rt%=3.00 n=53 W=20 net_mean%=-4.1307 week_mean%=-3.9738 week_sd%=6.3344 week_t=-2.8055 terminal=0.092415
+BREAKEVEN_TABLE period n mean_net0% s_mean_be% terminal0 s_term_be% check_mean_at_be% check_term_at_be
+BE ALL n=110 mean_net0%=+0.2521 s_mean_be%=+0.1261 terminal0=1.018906 s_term_be%=+0.0085 check_mean%=+0.000000 check_term=1.000000
+BE 2024 n=16 mean_net0%=+1.2661 s_mean_be%=+0.6331 terminal0=1.181541 s_term_be%=+0.5229 check_mean%=+0.000000 check_term=1.000000
+BE 2025 n=19 mean_net0%=+1.8255 s_mean_be%=+0.9127 terminal0=1.373090 s_term_be%=+0.8402 check_mean%=+0.000000 check_term=1.000000
+BE 2026H1 n=22 mean_net0%=+1.4872 s_mean_be%=+0.7436 terminal0=1.315858 s_term_be%=+0.6264 check_mean%=+0.000000 check_term=1.000000
+BE 2026H2 n=53 mean_net0%=-1.1307 s_mean_be%=-0.5654 terminal0=0.477284 s_term_be%=-0.6912 check_mean%=+0.000000 check_term=1.000000
+CHECK net_mean每档差: s每+0.25pp净均值-0.50pp, +0.5pp档-1.00pp (解析恒等, 见ROW)
+NOTE 只测算: 未改规格/未设门/未跑五线与奇偶分半, 不报过线; 终值为逐笔复利忽略同周重叠与资金占用, 非真实组合终值
+formal_pass=0
