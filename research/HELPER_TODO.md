@@ -4207,11 +4207,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 4093. 回购进度公告（实施/完成）与首次公告的收益差对照。交付 research/helper/4093_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。 ✅ 2026-12-15 09:27 进度/完成10日超额-0.0101低于首次+0.0015、周差t=1.1336不显著且B组捕获不全，formal_pass=0（4093_topic）。
 4094. 62冷门池候选数逐日时序与门状态漂移记录（12-14起）。交付 research/helper/4094_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。 ✅ 2026-12-15 09:27 12-14 elig=2836影子候选3只未核实爆发门未触发、isST缺失fail-closed正式信号0纸面0/30，formal_pass=0（4094_topic）。
 4095. 62规则剔涨停封死票后的可成交率统计（开盘一字占比）。交付 research/helper/4095_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。 ✅ 2026-12-15 09:27 候选8425开盘一字0.17%收盘封2.22%剔封可成交率97.78%、封死票不虚增终值，formal_pass=0（4095_topic）。
-4096. isST快照三次差异台账：摘帽/戴帽事件对62候选影响。交付 research/helper/4096_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
-4097. W4开盘带格邻域稳健性：[0.95,0.98]网格×rp60阈值，扣0.5%。交付 research/helper/4097_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
-4098. W4滑点敏感：0.25/0.5/1%三档＋竞价价偏移0.3%。交付 research/helper/4098_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
-4099. W4资金容量：5万/20万/100万按当日成交额5%上限的可成交比例。交付 research/helper/4099_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
-4100. W4逐年拆分与最差年份回撤，含退市股。交付 research/helper/4100_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
+4096. isST快照三次差异台账：摘帽/戴帽事件对62候选影响。交付 research/helper/4096_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。 ✅ 2026-12-15 09:31 三次同日快照各3191只name_has_ST=139两两差异0、影子候选影响0正式信号0，formal_pass=0（4096_topic）。
+4097. W4开盘带格邻域稳健性：[0.95,0.98]网格×rp60阈值，扣0.5%。交付 research/helper/4097_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。 ✅ 2026-12-15 09:31 75格中心2.7015为最大值邻居中位1.6056、rp60≤0.6塌至0.7279、2026段0/75格>1，formal_pass=0（4097_topic）。
+4098. W4滑点敏感：0.25/0.5/1%三档＋竞价价偏移0.3%。交付 research/helper/4098_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。 ✅ 2026-12-15 09:31 成本0.25/0.5/1%终值3.7677/2.7015/1.3854、2026三档全<1、平衡成本2026段-0.026%，formal_pass=0（4098_topic）。
+4099. W4资金容量：5万/20万/100万按当日成交额5%上限的可成交比例。交付 research/helper/4099_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。 ✅ 2026-12-15 09:31 全天5%上限5万/20万从不绑定、100万仅1/198笔绑定，竞价容量冲击未核实，formal_pass=0（4099_topic）。
+4100. W4逐年拆分与最差年份回撤，含退市股。交付 research/helper/4100_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。 ✅ 2026-12-15 09:31 逐年因子2026=0.7842最差且回撤-0.3871为全期最大、退市股4笔真实执行，formal_pass=0（4100_topic）。
 4101. 冷门池×低换手分位交叉：主板、非ST、≥3元，持1日/3日/5日。交付 research/helper/4101_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
 4102. 最近财报不亏口径泄露检查：财报披露日对齐（公告日而非报告期）。交付 research/helper/4102_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
 4103. 随机对照重抽1000次：62规则 vs 同数量随机主板票的收益分布分位。交付 research/helper/4103_topic/（report.md固定表头＋run.py＋output.txt，可复跑命令；数字从脚本输出复制）。
