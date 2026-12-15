@@ -1,0 +1,41 @@
+ledger548_data_rows=0 sha256=57b6f6df7f4d33400f22983bf1983f5f03a2434e55554429e583c7269c1436da
+paper632_dir_exists=0 paper_548=0/30 paper_632=0/30 booked_real=0 drill_only=1
+template_fields=23 required=23 version=4840-v1 header=4836-28col tol_bps=1.0
+template declaration_version :: 4840-v1 :: template version; other values rejected
+template ledger_header_version :: 4836-28col :: 28-col unified header from 4836; mismatch rejected
+template candidate :: 548|632 :: paper candidate
+template date :: YYYY-MM-DD :: leg event date
+template code :: 6-digit main-board (600/601/603/605/000/001/002/003*) :: synthetic in drill
+template direction :: buy|sell :: one row per leg
+template point_in_time_isST :: 0|1 explicit (missing=fail-closed; 1=reject universe) :: point-in-time, never current-name
+template bps_denominator :: p0927 (only value allowing direct bps/100) :: prev_close/signal_price/open/etc = conflict, must recompute from prices
+template bps_sign_semantics :: adverse_positive|raw_signed_return :: adverse+: buy (fill-p0927)/p0927, sell (p0927-fill)/p0927; raw: (fill-p0927)/p0927 both legs, sell negated before /100
+template bps_value :: number, <=2dp (empty only if sealed) :: declared slippage bps under above denominator+sign
+template conversion :: bps_div_100_after_sign_transform :: slippage_pct(percent-points)=adverse_bps/100
+template p0927 :: price>0, 2dp :: slippage denominator price
+template p0927_time :: 09:27 Asia/Shanghai :: capture time of p0927
+template p0927_source :: named source string (non-empty, not unverified) :: price source declaration
+template p0932 :: price>0, 2dp :: audit price; does not replace p0927/fill
+template p0932_time :: 09:32 Asia/Shanghai :: capture time of p0932
+template p0932_source :: named source string (non-empty, not unverified) :: price source declaration
+template fill_price :: price>0 2dp; empty iff sealed_deferred=1 :: paper fill; never 0 for sealed
+template fill_source :: named source string; proxy must say proxy (e.g. p0932_proxy) :: fill provenance
+template fill_time :: HH:MM Asia/Shanghai, >=09:27 :: paper fill time
+template sealed_deferred :: 0|1 explicit :: 1 => slippage_pct=NA, not booked, not counted
+template declarer :: non-empty string :: who declares semantics at first entry
+template declared_at :: YYYY-MM-DD HH:MM Asia/Shanghai :: declaration timestamp, before booking
+case A_complete_buy_adverse candidate=548 direction=buy decision=ACCEPT_DRILL_ONLY slippage_pct=0.2000 downgrade_mark=1 booked_real=0 reasons=adverse_bps=20.00
+case B_complete_sell_raw_signed candidate=632 direction=sell decision=ACCEPT_DRILL_ONLY slippage_pct=0.2000 downgrade_mark=1 booked_real=0 reasons=adverse_bps=20.00
+case B2_boundary_15bp candidate=548 direction=buy decision=ACCEPT_DRILL_ONLY slippage_pct=0.1500 downgrade_mark=0 booked_real=0 reasons=adverse_bps=15.00
+case C_missing_declaration candidate=548 direction=buy decision=REJECT_FAIL_CLOSED slippage_pct=NA downgrade_mark=0 booked_real=0 reasons=missing_or_unverified:bps_denominator,bps_sign_semantics,p0927_source,declared_at
+case C2_missing_isST candidate=548 direction=buy decision=REJECT_FAIL_CLOSED slippage_pct=NA downgrade_mark=0 booked_real=0 reasons=missing_or_unverified:point_in_time_isST
+case D_sign_conflict_sell candidate=548 direction=sell decision=REJECT_CONFLICT slippage_pct=NA downgrade_mark=0 booked_real=0 reasons=bps_sign_conflict:declared=-20 expected_under_adverse_positive=20.00 diff_bps=40.00>tol1.0
+case E_denominator_conflict candidate=548 direction=buy decision=REJECT_CONFLICT slippage_pct=NA downgrade_mark=0 booked_real=0 reasons=bps_denominator=prev_close!=p0927:direct_bps_div_100_forbidden_recompute_from_prices
+case F_sealed_complete candidate=548 direction=buy decision=DEFERRED_SEALED_NOT_BOOKED slippage_pct=NA downgrade_mark=0 booked_real=0 reasons=sealed:slippage_pct=NA,booked=0,leg_not_counted
+case G_sealed_with_fill candidate=548 direction=buy decision=REJECT_CONFLICT slippage_pct=NA downgrade_mark=0 booked_real=0 reasons=sealed_but_fill_price_present
+drill_summary cases=9 accept_drill_only=3 reject=5 deferred_sealed=1 booked_real=0
+rules: missing/unverified declaration=fail-closed reject; denominator!=p0927=conflict reject (recompute from prices, no direct bps/100); raw_signed sell bps negated before /100; declared bps cross-checked vs price-derived within tol; >15bp strict downgrade_mark; sealed=NA not booked/not counted
+legacy_bps_semantics=still_unverified (drill freezes how first real entry must declare; no real declaration received, paper 0/30)
+template_csv=declaration_template.csv rows=23
+assert_548_ledger_unchanged=PASS paper_548=0/30 paper_632=0/30 formal_pass=0
+ALL_ASSERTIONS=PASS
