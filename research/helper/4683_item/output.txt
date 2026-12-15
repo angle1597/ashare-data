@@ -1,0 +1,201 @@
+file=/home/hatch/workspace/data-3y/ashare_mainboard_daily_20231212_20261211.csv.gz
+rows=2319620 codes=3282 date=2023-12-12~2026-12-15
+columns=['date', 'code', 'symbol', 'open', 'high', 'low', 'close', 'volume', 'amount', 'prev_close', 'isST', 'turnover', 'source']
+isST counts: 0=2216247 1=87416 NaN=15957 (NaN fail-closed)
+prev_close NaN=793 close NaN=0
+
+source segments:
+                   rows       dmin       dmax  codes  isST_nan
+source                                                        
+local_v2_cache  2303663 2023-12-12 2026-12-08   3282         0
+sina_kline        15957 2026-12-09 2026-12-15   3192     15957
+
+comparable rows (has lag_close & prev_close>0) n=2315639 (99.83% of all rows; excluded first-row-per-code & NaN)
+
+== 1) prev_close/lag_close ratio distribution ==
+0.0000    1.0
+0.0001    1.0
+0.0010    1.0
+0.0050    1.0
+0.0100    1.0
+0.0200    1.0
+0.0500    1.0
+0.2500    1.0
+0.5000    1.0
+0.7500    1.0
+0.9500    1.0
+0.9900    1.0
+0.9990    1.0
+0.9999    1.0
+1.0000    1.0
+mean=1.000000 std=0.000000
+exact prev_close==lag_close: 2315639 (100.00%)
+|dev|>0%: total=0 (0.000%)  dev<-0%=0  dev>+0%=0
+|dev|>0.05%: total=0 (0.000%)  dev<-0.05%=0  dev>+0.05%=0
+|dev|>0.1%: total=0 (0.000%)  dev<-0.1%=0  dev>+0.1%=0
+|dev|>0.5%: total=0 (0.000%)  dev<-0.5%=0  dev>+0.5%=0
+|dev|>1%: total=0 (0.000%)  dev<-1%=0  dev>+1%=0
+|dev|>2%: total=0 (0.000%)  dev<-2%=0  dev>+2%=0
+|dev|>5%: total=0 (0.000%)  dev<-5%=0  dev>+5%=0
+|dev|>10%: total=0 (0.000%)  dev<-10%=0  dev>+10%=0
+ratio bands [lo,hi) except exact-1 band:
+  [-inf,0.5): 0 (0.000%)
+  [0.5,0.8): 0 (0.000%)
+  [0.8,0.9): 0 (0.000%)
+  [0.9,0.95): 0 (0.000%)
+  [0.95,0.99): 0 (0.000%)
+  [0.99,0.999): 0 (0.000%)
+  [0.999,1.0): 0 (0.000%)
+  ratio==1 exactly: 2315639 (100.000%)
+  [1.001,1.01): 0 (0.000%)
+  [1.01,inf): 0 (0.000%)
+dev<-0.1% rows=0 distinct codes=0 (no ex-div adjustment in prev_close at all)
+cash-dividend-like 0.90<=ratio<0.999: n=0
+split/bonus-like ratio<0.90: n=0 codes=0
+dev>+0.1% rows=0 codes=0 (reverse-split/配股/数据修正候选, 逐例未核实)
+smallest ratio rows (all ratio==1, i.e. no downward adjustment exists):
+      date   code   lag_date  lag_close  prev_close  ratio  close  isST         source
+2023-12-13 000001 2023-12-12       9.42        9.42    1.0   9.16   0.0 local_v2_cache
+2023-12-14 000001 2023-12-13       9.16        9.16    1.0   9.15   0.0 local_v2_cache
+2023-12-15 000001 2023-12-14       9.15        9.15    1.0   9.21   0.0 local_v2_cache
+2023-12-18 000001 2023-12-15       9.21        9.21    1.0   9.13   0.0 local_v2_cache
+2023-12-19 000001 2023-12-18       9.13        9.13    1.0   9.10   0.0 local_v2_cache
+2023-12-20 000001 2023-12-19       9.10        9.10    1.0   9.03   0.0 local_v2_cache
+2023-12-21 000001 2023-12-20       9.03        9.03    1.0   9.17   0.0 local_v2_cache
+2023-12-22 000001 2023-12-21       9.17        9.17    1.0   9.20   0.0 local_v2_cache
+2023-12-25 000001 2023-12-22       9.20        9.20    1.0   9.19   0.0 local_v2_cache
+2023-12-26 000001 2023-12-25       9.19        9.19    1.0   9.10   0.0 local_v2_cache
+close not exact to cent: 118102 rows
+prev_close not exact to cent: 118420 rows
+
+dev<-0.1% rate by calendar gap to lag row:
+  gap 1d: n=1819538 dev<-0.1%=0 exact=100.000%
+  gap 2-3d: n=435698 dev<-0.1%=0 exact=100.000%
+  gap 4-7d: n=41316 dev<-0.1%=0 exact=100.000%
+  gap 8-30d: n=19087 dev<-0.1%=0 exact=100.000%
+
+== 2) date concentration of dev<-0.1% (ex-div proxy) ==
+no dev<-0.1% rows: date concentration is empty by construction; ex-div proxy must be sought in close series itself (section 6)
+monthly dev<-0.1% counts: all zero across 37 months (all_rows per month 35111~73338)
+May-Jul share of dev<-0.1%: 0/0 (undefined, 0 events)
+Jun-Jul share: 0/0 (undefined, 0 events)
+by year: {}
+top 15 dates by dev<-0.1% count:
+Series([], )
+dates with >=1 dev<-0.1%: 0 of 728 trading dates
+dev<-0.1% events per code-year: code-years=0
+dev<-0.1% immediately following another dev<-0.1% row same code: 0 (0.00% of events; isolated-event expectation)
+
+== 3) source-segment caliber consistency ==
+local_v2_cache: n=2299682 dates 2023-12-13~2026-12-08 exact=100.000% dev<-0.1%=0 (0.000%) dev>+0.1%=0 ratio_median=1.000000 ratio_min=1.0000
+sina_kline: n=15957 dates 2026-12-09~2026-12-15 exact=100.000% dev<-0.1%=0 (0.000%) dev>+0.1%=0 ratio_median=1.000000 ratio_min=1.0000
+source-switch rows (source!=lag_source): n=3192 exact=100.000% dev<-0.1%=0 dev>+0.1%=0
+                              n exact_rate  dev_min  dev_max
+lag_source     source                                       
+local_v2_cache sina_kline  3192    100.00%      0.0      0.0
+switch-date dev distribution quantiles:
+0.00    0.0
+0.01    0.0
+0.50    0.0
+0.99    0.0
+1.00    0.0
+same-source rows: n=2312447 exact=100.000%
+Dec local_v2_cache (season-matched control): n=203335 dev<-0.1% rate=0.000% exact=100.000%
+
+== 4) close/prev_close extremes vs price-limit width ==
+
+non-ST isST==0 (limit 10%): n=2212553
+  ret_pc=close/prev_close-1: min=-25.512% p0.01%=-10.152% p99.99%=10.214% max=177.740% >+10%+0.5pp=46 <-10%-0.5pp=105 >+10%+0.2pp=292 <-10%-0.2pp=180 in[9.8%,10.2%]=43240 in[-10.2%,-9.8%]=16529
+  ret_lag=close/lag_close-1: min=-25.512% p0.01%=-10.152% p99.99%=10.214% max=177.740% >+10%+0.5pp=46 <-10%-0.5pp=105 >+10%+0.2pp=292 <-10%-0.2pp=180 in[9.8%,10.2%]=43240 in[-10.2%,-9.8%]=16529
+
+ST isST==1 (limit 5%): n=87129
+  ret_pc=close/prev_close-1: min=-10.606% p0.01%=-10.219% p99.99%=10.381% max=10.909% >+5%+0.5pp=751 <-5%-0.5pp=799 >+5%+0.2pp=1296 <-5%-0.2pp=1349 in[4.8%,5.2%]=7389 in[-5.2%,-4.8%]=6493
+  ret_lag=close/lag_close-1: min=-10.606% p0.01%=-10.219% p99.99%=10.381% max=10.909% >+5%+0.5pp=751 <-5%-0.5pp=799 >+5%+0.2pp=1296 <-5%-0.2pp=1349 in[4.8%,5.2%]=7389 in[-5.2%,-4.8%]=6493
+
+isST NaN (fail-closed, limit 未核实): n=15957
+  ret_pc=close/prev_close-1: min=-10.465% p0.01%=-10.363% p99.99%=10.174% max=10.769% >+10%+0.5pp=1 <-10%-0.5pp=0 >+10%+0.2pp=1 <-10%-0.2pp=6 in[9.8%,10.2%]=253 in[-10.2%,-9.8%]=78
+  ret_lag=close/lag_close-1: min=-10.465% p0.01%=-10.363% p99.99%=10.174% max=10.769% >+10%+0.5pp=1 <-10%-0.5pp=0 >+10%+0.2pp=1 <-10%-0.2pp=6 in[9.8%,10.2%]=253 in[-10.2%,-9.8%]=78
+
+non-ST high>round(prev_close*1.10,2)+0.011: 46 / 2212553
+non-ST low <round(prev_close*0.90,2)-0.011: 220 / 2212553
+non-ST high>round(lag_close*1.10,2)+0.011: 46
+non-ST low <round(lag_close*0.90,2)-0.011: 220
+
+ex-div proxy dev<-1%: n=0 (prev_close carries no ex-div adjustment; see section 6)
+
+|ret_pc|>10.5% rows=156: isST dist={0.0: 151, 1.0: 4, nan: 1} gap_days>30: 0, gap_days median=1.0
+      date   code   lag_date  gap_days  lag_close  prev_close      open    close    ret_pc   ret_lag  isST         source
+2026-09-18 601091 2026-09-17       1.0  10.801454   10.801454  7.789510 30.00000  1.777404  1.777404   0.0 local_v2_cache
+2025-06-25 603400 2025-06-24       1.0  29.343945   29.343945 28.209681 46.31677  0.578410  0.578410   0.0 local_v2_cache
+2024-07-04 603350 2024-07-03       1.0  41.190000   41.190000 38.940000 54.50000  0.323137  0.323137   0.0 local_v2_cache
+2026-09-21 601091 2026-09-18       3.0  30.000000   30.000000 30.000000 37.72000  0.257333  0.257333   0.0 local_v2_cache
+2024-02-05 603082 2024-02-02       3.0  39.080000   39.080000 36.530000 29.11000 -0.255118 -0.255118   0.0 local_v2_cache
+2024-10-17 001279 2024-10-16       1.0  90.400000   90.400000 83.000000 68.96000 -0.237168 -0.237168   0.0 local_v2_cache
+2026-07-01 001399 2026-06-30       1.0  38.180000   38.180000 37.600000 46.28000  0.212153  0.212153   0.0 local_v2_cache
+2026-09-23 601091 2026-09-22       1.0  37.980000   37.980000 36.000000 30.00000 -0.210111 -0.210111   0.0 local_v2_cache
+2024-07-05 603350 2024-07-04       1.0  54.500000   54.500000 51.200000 43.55000 -0.200917 -0.200917   0.0 local_v2_cache
+2024-07-08 603285 2024-07-05       3.0  43.500000   43.500000 39.950000 34.95000 -0.196552 -0.196552   0.0 local_v2_cache
+2026-07-17 001388 2026-07-16       1.0  20.900000   20.900000 20.900000 24.74000  0.183732  0.183732   0.0 local_v2_cache
+2024-12-25 603194 2024-12-24       1.0  54.080000   54.080000 49.800000 44.18000 -0.183062 -0.183062   0.0 local_v2_cache
+2024-06-06 600162 2024-06-05       1.0   1.830000    1.830000  1.670000  1.50000 -0.180328 -0.180328   0.0 local_v2_cache
+2026-10-08 001246 2026-09-30       8.0  65.090000   65.090000 60.630000 53.55000 -0.177293 -0.177293   0.0 local_v2_cache
+2026-11-06 001381 2026-11-05       1.0  57.100000   57.100000 52.570000 47.33000 -0.171103 -0.171103   0.0 local_v2_cache
+
+== 5) misuse close/lag_close vs close/prev_close: equal-weight terminal ==
+daily-EW-rebalanced [all comparable days] days=728 2023-12-13~2026-12-15 term_pc=1.112454 term_lag=1.112454 ratio pc/lag=1.000000 diff_pp=0.0000 annualized drag of misuse=0.000%/yr over 3.01y
+daily-EW-rebalanced [days n>=500] days=728 2023-12-13~2026-12-15 term_pc=1.112454 term_lag=1.112454 ratio pc/lag=1.000000 diff_pp=0.0000 annualized drag of misuse=0.000%/yr over 3.01y
+per-stock-cum then EW [all codes] codes=3282 EW term_pc=1.013488 EW term_lag=1.013488 diff=0.000000 ratio=1.000000 median term_pc=0.866613 median term_lag=0.866613 median ratio=1.000000 p90 ratio=1.000000
+per-stock-cum then EW [codes days>=500] codes=3148 EW term_pc=1.037239 EW term_lag=1.037239 diff=0.000000 ratio=1.000000 median term_pc=0.882830 median term_lag=0.882830 median ratio=1.000000 p90 ratio=1.000000
+identity max|log_pc-log_lag+sum log(ratio)|=0.000e+00 (diff is exactly the cumulated prev_close adjustment)
+daily-EW non-ST only days=723 term_pc=1.116467 term_lag=1.116467 ratio=1.000000
+  year 2023: days=13 term_pc=0.982971 term_lag=0.982971 ratio=1.000000
+  year 2024: days=242 term_pc=1.016749 term_lag=1.016749 ratio=1.000000
+  year 2025: days=243 term_pc=1.304457 term_lag=1.304457 ratio=1.000000
+  year 2026: days=230 term_pc=0.853293 term_lag=0.853293 ratio=1.000000
+
+== 6) close-series caliber: non-cent prices & VWAP=amount/volume ==
+open non-cent rows=118741 (5.12%)
+high non-cent rows=118777 (5.12%)
+low non-cent rows=118761 (5.12%)
+close non-cent rows=118477 (5.11%)
+prev_close non-cent rows=118719 (5.12%)
+non-cent close rate by year:
+  2023: 4223/44676 = 9.45%
+  2024: 60247/770262 = 7.82%
+  2025: 40550/771209 = 5.26%
+  2026: 13457/733473 = 1.83%
+  source local_v2_cache: non-cent 118477/2303663 = 5.14%; amount NaN=2128 volume NaN=2114
+  source sina_kline: non-cent 0/15957 = 0.00%; amount NaN=15957 volume NaN=0
+codes ever non-cent=322 of 3282
+VWAP-checkable rows=2301535 (sina_kline amount all NaN -> VWAP unverifiable there)
+VWAP in [low,high] rate: all=94.788% cent rows=99.932% non-cent rows=0.0008%
+scaled rows (VWAP>high*1.01)=119963 (5.21% of VWAP rows) codes=327; scaled & non-cent=118470, scaled but cent-coincidence=1493
+scaled factor proxy VWAP/close: p5=1.1864 p25=1.3045 median=1.4054 p75=1.4725 p95=2.2797 max=43.8009
+scaled rate by year:
+  2023: 4278/44666 = 9.58%
+  2024: 61034/769001 = 7.94%
+  2025: 40992/770721 = 5.32%
+  2026: 13659/717147 = 1.90%
+last scaled date per code: Apr-Jul share=290/327 = 88.7% (bonus-issue ex-date season); by year={2023: 2, 2024: 102, 2025: 86, 2026: 137}
+per-code median VWAP/close ratio 2025/2024: n=210 median=0.9992 p25=0.9923 p75=1.0000
+per-code median VWAP/close ratio 2026/2025: n=132 median=0.9997 p25=0.9986 p75=1.0006
+scaled->unscaled transitions=327 ret median=-0.076% p25=-1.774% p75=1.643% (normal-sized: prev_close already on scaled/ex-adjusted basis that day)
+scaled rows close<3: 9914/119963; of which VWAP>=3 (actual price >=3 but scaled close<3): 5315 -> price>=3 filter distortion
+non-ST cent (unadjusted) rows by month: ret tail & mean gap
+  month 01: n=172521 ret<-10.2%=9 ret<-10.5%=5 ret>+10.5%=1 mean_ret=-0.180% mean_gap=-0.083%
+  month 02: n=135349 ret<-10.2%=14 ret<-10.5%=3 ret>+10.5%=1 mean_ret=0.317% mean_gap=-0.093%
+  month 03: n=184368 ret<-10.2%=6 ret<-10.5%=4 ret>+10.5%=1 mean_ret=-0.057% mean_gap=-0.118%
+  month 04: n=178466 ret<-10.2%=17 ret<-10.5%=8 ret>+10.5%=2 mean_ret=0.038% mean_gap=-0.195%
+  month 05: n=162166 ret<-10.2%=17 ret<-10.5%=11 ret>+10.5%=1 mean_ret=-0.031% mean_gap=0.017%
+  month 06: n=174323 ret<-10.2%=48 ret<-10.5%=29 ret>+10.5%=10 mean_ret=-0.227% mean_gap=-0.161%
+  month 07: n=202766 ret<-10.2%=20 ret<-10.5%=11 ret>+10.5%=21 mean_ret=0.031% mean_gap=-0.102%
+  month 08: n=188572 ret<-10.2%=6 ret<-10.5%=4 ret>+10.5%=1 mean_ret=0.173% mean_gap=-0.048%
+  month 09: n=182958 ret<-10.2%=7 ret<-10.5%=5 ret>+10.5%=2 mean_ret=0.290% mean_gap=0.059%
+  month 10: n=153370 ret<-10.2%=17 ret<-10.5%=13 ret>+10.5%=2 mean_ret=-0.067% mean_gap=0.002%
+  month 11: n=183115 ret<-10.2%=6 ret<-10.5%=4 ret>+10.5%=0 mean_ret=0.072% mean_gap=-0.094%
+  month 12: n=185633 ret<-10.2%=6 ret<-10.5%=5 ret>+10.5%=1 mean_ret=-0.050% mean_gap=-0.032%
+example 600519: rows=729 non-cent=0 first 2023-12-12 close=1709.99 last 2026-12-15 close=1525.0 scaled rows=0
+example 000034: rows=729 non-cent=584 first 2023-12-12 close=23.398027423622807 last 2026-12-15 close=24.86 scaled rows=585
+first row per code: n=3282 prev_close NaN=94 (rest carry pre-sample prev_close, lag unverifiable in-file)
+
+formal_pass=0 (caliber audit, not a strategy pass; no split-half run)
