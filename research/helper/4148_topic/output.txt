@@ -1,0 +1,29 @@
+4148 northbound holdings source check (local evidence; probe<=1)
+evidence=goals/goal-4/hidden_files/helper-todo-log.md exists=1 hits=2
+  - 续派15龙虎榜/16股东户数/17北向（数据卡点预判）/18融资，待回传核验打勾。DAILY 留22:00前轮次。
+  - 17:51-18:05 续批核验打勾：15龙虎榜证伪（机构净买H5超额-1.2772%）、16股东户数观察（H20净7.4127% t=3.71篮子1.5701<2）、17北向卡点注未打勾（0行code9701）、18融资证伪、19打分排雷证伪（回撤零改善）、20公开复测（聪明动量证伪、规模/小盘价值观察）、22持有网格119格无翻正、23状态121格校正存活全负。无过线候选。下一批24起；2
+evidence=crawler-lane-A.md exists=1 hits=7
+  | draft/north.py | **不通过（待修复）** | ❌ sort 参数错 + 服务端“服务器繁忙” | 见纠错 #2；另 2024-08-19 后仅季度数据，单日查询本就无数据 |
+  | lhb / north | — | 0 行 | lhb：东财返回“排序字段和顺序数量不一致”；north：同 bug + 服务端“服务器繁忙”5/5 重试失败 |
+  2. **东财 datacenter-web 服务端“服务器繁忙”**：north 的 `RPT_MUTUAL_STOCK_NORTHSTA` 在 120 天窗口与单日窗口均 5/5 重试失败。lhb 同接口其他报表正常，属该报表服务端问题或限流。
+  | 2 | north.py | 同 #1 的 sort bug；叠加服务端“服务器繁忙” | 单日与 120 天窗口均 5/5 失败 | 同 #1；服务端繁忙需择时重测；另注意 2024-08-19 后仅季度数据 | ⚠️ 代码已修：报错从排序字段错误变为“服务器繁忙”（单日与 120 天季度窗口均如此）；服务端未通，待 Actions 验证 |
+  1. **✅ 已完成（2026-12-11 04:38）：修 5 个 bug（#1–#5，含 board #6）后本地重测**：lhb、holders、fflow、crawl/common、board 均通过；north sort bug 已消除、服务端“服务器繁忙”未消除，待 Actions 验证。详情见 [crawler-lane-A-fixes.md](sandbox://workspace
+  5. **north 的口径提醒**：2024-08-19 后港交所只披露季度北向持股，日常增量无意义；修好后按季度快照跑，不必按日重测。
+evidence=ashare-data/research/crawl_draft/north.py exists=1 hits=5
+  """沪深股通（北向）个股持股（东方财富数据中心 RPT_MUTUAL_STOCK_NORTHSTA，INTERVAL_TYPE=1 当日）。
+  2024-08-19 起港交所不再每日披露北向持股，之后只有季度数据；本脚本每周取最新并可回填。Release `north`：north_YYYY.parquet。"""
+  f = f"(INTERVAL_TYPE=\"1\")(TRADE_DATE>='{os.environ['START']}')(TRADE_DATE<='{os.environ.get('END') or today_cn()}')"
+  f = f"(INTERVAL_TYPE=\"1\")(TRADE_DATE>='{target_date() - dt.timedelta(days=120)}')"
+  df = dc_all("RPT_MUTUAL_STOCK_NORTHSTA", f, "TRADE_DATE,SECURITY_CODE", sort_type="-1,-1")
+local_north_data_files=0 []
+probe_http=200
+probe_code=9701 probe_success=False probe_message=服务器繁忙 probe_pages=None probe_count=None probe_rows_page1=0
+alt_sources:
+  1 东财数据中心 RPT_MUTUAL_STOCK_NORTHSTA (north.py现用; code9701服务器繁忙见本地证据; 2024-08-19后仅季度)
+  2 港交所季度披露 (2024-08-19后北向持股官方口径; 本地未核实接口/文件格式)
+  3 Tushare hk_hold (需token/积分; 频率与2024-08-19后口径本地未核实)
+  4 AKShare 沪深股通持股接口 (封装东财等源; 本地未核实函数名与可用性)
+  5 上交所/深交所互联互通持股披露 (官方; 本地未核实批量接口)
+  6 Wind/Choice等付费终端 (需账号; 本地未核实)
+conclusion: 日频北向持股信号不可构造(2024-08-19后仅季度+code9701历史卡点)，替代源均未核实可用性，先季度快照口径再谈信号
+formal_pass=0
