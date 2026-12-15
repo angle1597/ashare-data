@@ -1,0 +1,331 @@
+#!/usr/bin/env python3
+"""4508 548 exposed-week market-timing decomposition (continuation of 4504).
+Question: exposed-week bench mean +0.858%/wk vs idle -0.055%/wk, market term
+beta*xmean = 47.0% of exposed ymean (beta=0.817). Is that a mechanical
+disclosure-calendar effect (Q1->Apr, H1->Jul/Aug, Q3->Oct pubDates) or
+signal timing within the calendar?
+Reuse 4504 exactly: 4494 PIT EW bench (gross 1.3380/0.5% 1.2434 assert),
+548 engine (pubDate+1 open -> t+4 close, sequential, idle cash, 30 seeds,
+costs 0.25/0.5/1%), exposed weeks >=15/30 seeds held (44wk), weekly log
+returns on ISO week-end NAV, median curve. Assert beta=0.8170/share=0.4704.
+New audit only (trials_new=0, no rule search):
+ (1) bench weekly distribution exposed vs idle vs all;
+ (2) event calendar: stat month (3/6/9) x pub month x entry month;
+     exposed weeks by week-end month vs all weeks in same month;
+     exposed weeks by overlapping buyable-event report type;
+ (3) month-matched counterfactual: expected bench mean if exposed weeks
+     only inherited month-of-year seasonality (weighted all-week month means);
+ (4) same year-month peer weeks (non-exposed) paired comparison;
+ (5) shift placebo (+/-1,2,4,8,26,52 wk) and permutation placebos
+     (unconstrained / month-stratified / year-stratified / year-month-stratified);
+ (6) generic disclosure-season weeks (week-end Apr/Aug/Oct) bench mean.
+Run: python3 run.py > output.txt (read-only local 18w-work panel + fin_bs)
+"""
+import pathlib, datetime, warnings, bisect
+import numpy as np, pandas as pd
+from numpy.lib.stride_tricks import sliding_window_view as sw
+W = pathlib.Path.home() / "workspace"
+d = np.load(W/"18w-work/data/cache_full5_v2.npz", allow_pickle=True)
+bs = np.load(W/"18w-work/bs_aligned_v2.npz", allow_pickle=True)
+days=[str(x)[:10] for x in d['days']]; syms=[str(s) for s in d['syms']]
+assert days==[str(x)[:10] for x in bs['days']] and syms==[str(s) for s in bs['syms']]
+O,C,H,L,V=(d[k].astype(float).copy() for k in 'OCHLV')
+ISST=bs['isST'].astype(float); T,N=C.shape
+print(f"DATA panel T={T} N={N} {days[0]}..{days[-1]} trials_new=0 (calendar/timing audit on frozen 548, no new rule search)")
+main=np.array([s[2:5] in ('600','601','603','605','000','001','002','003') for s in syms])
+traded=np.isfinite(C)&(np.nan_to_num(V)>0)
+Cf=C.copy()
+for t in range(1,T): Cf[t]=np.where(np.isfinite(Cf[t]),Cf[t],Cf[t-1])
+R=np.zeros_like(C); R[1:]=Cf[1:]/Cf[:-1]-1; R[~np.isfinite(R)]=0
+bad=np.abs(R)>0.25; Rc=np.where(bad,0.0,R)
+s=days.index(next(x for x in days if x>='2021-01-04')); e=max(i for i,x in enumerate(days) if x<='2026-11-30')
+t23=max(i for i,x in enumerate(days) if x<='2023-12-31'); L_=e-s+1
+print(f"WINDOW {days[s]}..{days[e]} days={L_} seg_split={days[t23]} universe=mainboard PIT_isST incl_delisted_in_panel")
+def tstat(x):
+    x=np.asarray(x,float); x=x[np.isfinite(x)]
+    return float(x.mean()/(x.std(ddof=1)/np.sqrt(len(x)))) if len(x)>2 and x.std(ddof=1)>0 else float('nan')
+yr_end={yr:max(i for i,x in enumerate(days) if x<=f'{yr}-12-31') for yr in range(2021,2026)}; yr_end[2026]=e
+def metrics(eqs):
+    dd=float(np.median([np.min(q/np.maximum.accumulate(q)-1) for q in eqs]))
+    seg1=float(np.median(eqs[:,t23-s])); seg2=float(np.median(eqs[:,-1]/eqs[:,t23-s]))
+    yrf={}; prev=np.ones(eqs.shape[0])
+    for yr in range(2021,2027):
+        cur=eqs[:,yr_end[yr]-s]; yrf[yr]=float(np.median(cur/prev)); prev=cur
+    return dict(term=float(np.median(eqs[:,-1])),p10=float(np.percentile(eqs[:,-1],10)),
+                p90=float(np.percentile(eqs[:,-1],90)),dd=dd,seg1=seg1,seg2=seg2,yrf=yrf)
+
+# ---------- PIT equal-weight benchmark (4473/4494 canonical, as 4504) ----------
+valid=np.isfinite(C)&(np.abs(R)<=0.25)
+elig_b=np.zeros_like(valid); elig_b[1:]=(main[None,:]&valid[:-1]&(ISST[:-1]<0.5)&(Cf[:-1]>=3)&valid[1:])
+cnt_b=elig_b.sum(1)
+r_b=np.where(cnt_b>0,np.where(elig_b,R,0).sum(1)/np.maximum(cnt_b,1),0.0)
+print(f"BENCH_FUNNEL elig_stockdays={int(elig_b[s:e+1].sum())} per_day_mean={cnt_b[s:e+1].mean():.1f} min={int(cnt_b[s:e+1].min())} max={int(cnt_b[s:e+1].max())}")
+months={}
+for t in range(s,e):
+    idx=np.where(elig_b[t])[0]; nxt=np.where(elig_b[t+1])[0]
+    w=np.zeros(N); w[idx]=(1/len(idx))*(1+R[t,idx])/(1+r_b[t]); tgt=np.zeros(N); tgt[nxt]=1/len(nxt)
+    months[days[t][:7]]=months.get(days[t][:7],0.0)+0.5*np.abs(w-tgt).sum()
+print(f"BENCH_TURNOVER total_oneway={sum(months.values()):.4f} months={len(months)} method=monthly_oneway_4473")
+def bench_nav(rate):
+    nav=np.zeros(L_); eq=1.0
+    for k,t in enumerate(range(s,e+1)):
+        eq*=(1+r_b[t])
+        if t==e or days[t+1][:7]!=days[t][:7]: eq*=(1-rate*months.get(days[t][:7],0.0))
+        nav[k]=eq
+    return nav
+bench={0.0:bench_nav(0.0),0.0025:bench_nav(0.0025),0.005:bench_nav(0.005),0.01:bench_nav(0.01)}
+for rate in (0.0,0.0025,0.005,0.01):
+    b=bench[rate]
+    print(f"BENCH rate={rate:.4f} term={b[-1]:.4f} dd={np.min(b/np.maximum.accumulate(b)-1):.4f} seg1={b[t23-s]:.4f} seg2={b[-1]/b[t23-s]:.4f}")
+assert abs(bench[0.0][-1]-1.3380)<0.00005 and abs(bench[0.005][-1]-1.2434)<0.00005
+print(f"REPLICA_OK bench gross={bench[0.0][-1]:.4f} cost05={bench[0.005][-1]:.4f}")
+
+# ---------- 548 baseline with report-type metadata (4504 engine) ----------
+fin=pd.read_csv(W/"18w-work/data/fin_bs.csv.gz",dtype={'code':str})
+fin=fin.dropna(subset=['epsTTM','pubDate','statDate'])
+fin['statDate']=pd.to_datetime(fin.statDate); fin['pubDate']=pd.to_datetime(fin.pubDate)
+fin=fin.sort_values(['code','statDate','pubDate']).drop_duplicates(subset=['code','statDate'],keep='first')
+fin['eps_prev']=fin.groupby('code').epsTTM.shift(1)
+m=fin[(fin.statDate.dt.month.isin([3,6,9]))&(fin.epsTTM>0)&(fin.eps_prev<0)].copy()
+m['code6']=m.code.str[-6:]; m['pub']=m.pubDate.dt.strftime('%Y-%m-%d')
+m['stat_m']=m.statDate.dt.month; m['pub_m']=m.pubDate.dt.month
+allr=m[['code6','pub','stat_m','pub_m']].sort_values(['code6','pub'])
+code_idx={}
+for i,sym in enumerate(syms): code_idx.setdefault(sym[-6:],i)
+pos60=np.full((T,N),np.nan)
+for j0 in range(0,N,512):
+    w=sw(C[:,j0:j0+512],60,axis=0)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore"); mn=np.nanmin(w,axis=2); mx=np.nanmax(w,axis=2)
+    pos60[59:,j0:j0+512]=np.where(mx>mn,(C[59:,j0:j0+512]-mn)/np.where(mx>mn,mx-mn,np.nan),np.nan)
+sell=np.isfinite(C)&(R>-0.095); jdx=np.arange(N)
+_next=np.full((T,N),T-1,dtype=np.int32); _nxt=np.full(N,T-1,dtype=np.int32)
+for _t in range(T-1,-1,-1):
+    _nxt=np.where(sell[_t],_t,_nxt); _next[_t]=_nxt
+CAP=10000.0
+keep=[]; last={}
+for c,sd,sm,pm in zip(allr.code6,allr.pub,allr.stat_m,allr.pub_m):
+    dd=datetime.date.fromisoformat(sd)
+    if c not in last or (dd-last[c]).days>180: keep.append((c,sd,int(sm),int(pm))); last[c]=dd
+sig=np.zeros((T,N),bool); meta={}   # (entry_t, stock_i) -> (stat_m, pub_m, pub)
+for code,sd,sm,pm in keep:
+    bi=bisect.bisect_right(days,sd)
+    if bi<T and code in code_idx:
+        sig[bi,code_idx[code]]=True; meta[(bi,code_idx[code])]=(sm,pm,sd)
+sig[:s]=False; sig[e+1:]=False
+low=np.zeros((T,N),bool); low[61:]=(pos60[60:-1]<=0.40)&(Cf[60:-1]/Cf[40:-21]-1<=0)
+sig=sig&low
+by={}
+for t in range(s,e+1):
+    if not sig[t].any(): continue
+    ex_tgt=t+5-1
+    if ex_tgt>=T: continue
+    ex_all=np.minimum(_next[min(ex_tgt,T-1),jdx],min(ex_tgt+60,T-1))
+    ok=(ex_all<T)&np.isfinite(C[ex_all,jdx])&(R[ex_all,jdx]>-0.095)
+    lst=[]
+    for i in np.where(sig[t])[0]:
+        o=O[t,i]
+        if not np.isfinite(o) or o<=0 or ISST[t,i]>=0.5 or Cf[t-1,i]<3.0 or o>=1.095*Cf[t-1,i] or not ok[i]: continue
+        sh=int(CAP//(o*100))*100
+        if sh<=0: continue
+        sm,pm,pub=meta.get((t,int(i)),(0,0,''))
+        lst.append(dict(en=t,ex=int(ex_all[i]),i=int(i),o=float(o),f=float(sh*o/CAP),
+                        r=float(C[ex_all[i],i]/o-1),stat_m=sm,pub_m=pm,pub=pub))
+    if lst: by[t]=lst
+events=[tr for t in sorted(by) for tr in by[t]]
+print(f"EVENTS548 total={len(events)} days={len(by)}")
+def run548(seed,cost):
+    rng=np.random.default_rng(seed); taken=[]; free=-1
+    for t in sorted(by):
+        if t<=free: continue
+        tr=by[t][int(rng.integers(len(by[t])))]
+        taken.append(tr); free=tr['ex']
+    eq=np.ones(L_); nav=1.0; prev_k=0
+    for tr in taken:
+        en_k=max(tr['en']-s,0); ex_k=tr['ex']-s
+        if en_k>prev_k: eq[prev_k:en_k]=nav
+        hi=min(ex_k,L_)
+        if hi>en_k:
+            tt=np.arange(tr['en'],tr['en']+(hi-en_k))
+            eq[en_k:hi]=nav*(1+tr['f']*(Cf[tt,tr['i']]/tr['o']-1))
+        nav_after=nav*(1+tr['f']*(tr['r']-cost))
+        if ex_k<L_:
+            eq[ex_k]=nav_after; prev_k=ex_k+1; nav=nav_after
+        else:
+            prev_k=L_; nav=nav_after
+    if prev_k<L_: eq[prev_k:]=nav
+    return eq,len(taken),[(tr['en'],tr['ex']) for tr in taken]
+
+# ---------- weekly structure / OLS (as 4504) ----------
+wk_keys=[]; wk_endk=[]; seen={}
+for k,t in enumerate(range(s,e+1)):
+    key=datetime.date.fromisoformat(days[t]).isocalendar()[:2]
+    if key not in seen: seen[key]=len(wk_keys); wk_keys.append(key); wk_endk.append(k)
+    else: wk_endk[seen[key]]=k
+wk_endk=np.array(wk_endk); wk_end_dates=[days[s+k] for k in wk_endk]
+wk_yr=np.array([int(x[:4]) for x in wk_end_dates[1:]])
+wk_mo=np.array([int(x[5:7]) for x in wk_end_dates[1:]])          # month of week-end date
+wk_ym=np.array([x[:7] for x in wk_end_dates[1:]])
+print(f"WEEKS n_nav={len(wk_endk)} n_ret={len(wk_endk)-1} first_end={wk_end_dates[0]} last_end={wk_end_dates[-1]} "
+      f"per_year="+" ".join(f"y{yr}:{int((wk_yr==yr).sum())}" for yr in range(2021,2027)))
+def weekly_log(nav): return np.diff(np.log(nav[wk_endk]))
+def ols(y,x):
+    y=np.asarray(y,float); x=np.asarray(x,float); n=len(y)
+    X=np.column_stack([np.ones(n),x]); coef,_,_,_=np.linalg.lstsq(X,y,rcond=None)
+    resid=y-X@coef; s2=float(resid@resid/(n-2)); se=np.sqrt(np.diag(s2*np.linalg.inv(X.T@X)))
+    corr=float(np.corrcoef(x,y)[0,1])
+    return dict(n=n,alpha=float(coef[0]),beta=float(coef[1]),corr=corr,r2=corr**2,
+                t_alpha=float(coef[0]/se[0]),t_beta=float(coef[1]/se[1]),
+                ymean=float(y.mean()),xmean=float(x.mean()),yvol=float(y.std(ddof=1)),xvol=float(x.std(ddof=1)))
+bench_wk={rate:weekly_log(b) for rate,b in bench.items()}
+store={}
+for cost in (0.0025,0.005,0.01):
+    rr=[run548(sd,cost) for sd in range(30)]
+    eqs=np.array([x[0] for x in rr]); mm=metrics(eqs); legs=[x[1] for x in rr]
+    yrf=" ".join(f"y{yr}={mm['yrf'][yr]:.4f}" for yr in range(2021,2027))
+    print(f"CAND548 cost={cost:.4f} term={mm['term']:.4f} p10={mm['p10']:.4f} p90={mm['p90']:.4f} dd_med={mm['dd']:.4f} "
+          f"seg1={mm['seg1']:.4f} seg2={mm['seg2']:.4f} legs_med={np.median(legs):.0f} {yrf}")
+    if cost==0.005:
+        assert abs(mm['term']-1.9259)<0.00005, f"548 replica failed {mm['term']}"
+        print(f"REPLICA_OK 548 baseline={mm['term']:.4f}")
+    store[cost]=(eqs,weekly_log(np.median(eqs,axis=0)),rr)
+eqs,y,rr=store[0.005]; x=bench_wk[0.005]
+exp_seed=np.zeros((30,len(y)),bool)
+for si,r_ in enumerate(rr):
+    for en,ex in r_[2]:
+        for i in range(len(y)):
+            if en<=s+wk_endk[i+1] and ex>s+wk_endk[i]: exp_seed[si,i]=True
+expo=exp_seed.sum(0)>=15; idle=~expo
+r_exp=ols(y[expo],x[expo]); mkt=r_exp['beta']*r_exp['xmean']; share=mkt/r_exp['ymean']
+print(f"EXPO548 exposed={int(expo.sum())} idle={int(idle.sum())} of {len(y)} per_seed_med={np.median(exp_seed.sum(1)):.0f}")
+print(f"REG548 EXPOSED_ONLY n={r_exp['n']} alpha_wk={r_exp['alpha']:.5f} t_alpha={r_exp['t_alpha']:.2f} beta={r_exp['beta']:.4f} "
+      f"t_beta={r_exp['t_beta']:.2f} corr={r_exp['corr']:.4f} R2={r_exp['r2']:.4f} ymean_wk={r_exp['ymean']:.5f} xmean_wk={r_exp['xmean']:.5f}")
+print(f"DECOMP548 EXPOSED_ONLY ymean_wk={r_exp['ymean']:.5f} alpha_wk={r_exp['alpha']:.5f} beta_xmean_wk={mkt:.5f} "
+      f"mkt_share_of_ymean={share:.4f} bench_mean_exposed_wk={x[expo].mean():.5f} bench_mean_idle_wk={x[idle].mean():.5f}")
+assert abs(r_exp['beta']-0.8170)<0.00005 and abs(share-0.4704)<0.00005, "4504 exposed replica failed"
+print("REPLICA_OK 4504 exposed beta=0.8170 mkt_share=0.4704")
+
+# ---------- (1) bench weekly distribution ----------
+def dist(tag,v):
+    print(f"DIST {tag} n={len(v)} mean={v.mean():.5f} median={np.median(v):.5f} p10={np.percentile(v,10):.5f} "
+          f"p25={np.percentile(v,25):.5f} p75={np.percentile(v,75):.5f} p90={np.percentile(v,90):.5f} "
+          f"frac_pos={(v>0).mean():.4f} vol={v.std(ddof=1):.4f} mean_t={tstat(v):.2f} sum={v.sum():.4f}")
+dist("bench_exposed",x[expo]); dist("bench_idle",x[idle]); dist("bench_all",x)
+dist("y_exposed",y[expo])
+# Welch diff exposed vs idle (descriptive; weeks not independent of calendar)
+a,b=x[expo],x[idle]
+welch=(a.mean()-b.mean())/np.sqrt(a.var(ddof=1)/len(a)+b.var(ddof=1)/len(b))
+print(f"DIST bench_exposed_minus_idle mean_diff={a.mean()-b.mean():.5f} welch_t={welch:.2f} (descriptive)")
+
+# ---------- (2) event calendar ----------
+TYP={3:'Q1_stat3',6:'H1_stat6',9:'Q3_stat9'}
+for sm in (3,6,9):
+    ev=[tr for tr in events if tr['stat_m']==sm]
+    pubc={}; enc={}
+    for tr in ev:
+        pubc[tr['pub_m']]=pubc.get(tr['pub_m'],0)+1
+        em=int(days[tr['en']][5:7]); enc[em]=enc.get(em,0)+1
+    print(f"EVENTCAL {TYP[sm]} n_events={len(ev)} share={len(ev)/len(events):.4f} entry_days={len(set(tr['en'] for tr in ev))} "
+          f"pub_months={dict(sorted(pubc.items()))} entry_months={dict(sorted(enc.items()))} "
+          f"entry_years={dict(sorted({int(days[tr['en']][:4]):sum(1 for u in ev if int(days[u['en']][:4])==int(days[tr['en']][:4])) for tr in ev}.items()))}")
+_enc={}
+for tr in events:
+    _em=int(days[tr['en']][5:7]); _enc[_em]=_enc.get(_em,0)+1
+print(f"EVENTCAL all n={len(events)} entry_months={dict(sorted(_enc.items()))}")
+# exposed weeks by week-end month vs all/idle weeks same month
+for mo in range(1,13):
+    sel_all=wk_mo==mo; sel_e=expo&sel_all; sel_i=idle&sel_all
+    print(f"WEEKCAL month={mo:02d} exposed_n={int(sel_e.sum())} exposed_bench_mean={x[sel_e].mean() if sel_e.any() else float('nan'):.5f} "
+          f"exposed_bench_median={np.median(x[sel_e]) if sel_e.any() else float('nan'):.5f} exposed_y_mean={y[sel_e].mean() if sel_e.any() else float('nan'):.5f} "
+          f"all_n={int(sel_all.sum())} all_bench_mean={x[sel_all].mean():.5f} all_bench_median={np.median(x[sel_all]):.5f} "
+          f"idle_n={int(sel_i.sum())} idle_bench_mean={x[sel_i].mean() if sel_i.any() else float('nan'):.5f}")
+for mo in range(1,13):
+    sel_e=expo&(wk_mo==mo)
+    if sel_e.any():
+        print(f"CONTRIB month={mo:02d} exposed_n={int(sel_e.sum())} bench_sum={x[sel_e].sum():.4f} share_of_exposed_bench_sum={x[sel_e].sum()/x[expo].sum():.4f} y_sum={y[sel_e].sum():.4f}")
+# exposed weeks by overlapping buyable-event report type (all 153, not seed-taken)
+wk_types=[]
+for i in range(len(y)):
+    lo,hi=s+wk_endk[i],s+wk_endk[i+1]
+    wk_types.append(set(tr['stat_m'] for tr in events if tr['en']<=hi and tr['ex']>lo))
+for lab,sel in [('Q1_only',np.array([t=={3} for t in wk_types])),
+                ('H1_only',np.array([t=={6} for t in wk_types])),
+                ('Q3_only',np.array([t=={9} for t in wk_types])),
+                ('mixed',np.array([len(t)>1 for t in wk_types])),
+                ('none',np.array([len(t)==0 for t in wk_types]))]:
+    se=expo&sel
+    print(f"WEEKTYPE {lab} exposed_n={int(se.sum())} bench_mean={x[se].mean() if se.any() else float('nan'):.5f} "
+          f"bench_median={np.median(x[se]) if se.any() else float('nan'):.5f} y_mean={y[se].mean() if se.any() else float('nan'):.5f} "
+          f"all_weeks_with_type_n={int(sel.sum())} all_bench_mean={x[sel].mean() if sel.any() else float('nan'):.5f}")
+# per-event holding-window bench log return (prior close -> exit close) by type
+bnav=bench[0.005]
+for sm in (3,6,9,0):
+    ev=events if sm==0 else [tr for tr in events if tr['stat_m']==sm]
+    hb=np.array([np.log(bnav[min(tr['ex']-s,L_-1)]/bnav[max(tr['en']-s-1,0)]) for tr in ev])
+    hs=np.array([tr['r'] for tr in ev])
+    print(f"EVENTHOLD {'all' if sm==0 else TYP[sm]} n={len(ev)} bench_hold_log_mean={hb.mean():.5f} median={np.median(hb):.5f} "
+          f"frac_pos={(hb>0).mean():.4f} stock_r_mean={hs.mean():.5f} stock_r_median={np.median(hs):.5f} (events overlap/cluster, descriptive)")
+
+# ---------- (3) month-matched counterfactual ----------
+mo_mean={mo:x[wk_mo==mo].mean() for mo in range(1,13)}
+exp_counts={mo:int((expo&(wk_mo==mo)).sum()) for mo in range(1,13)}
+expected=sum(exp_counts[mo]*mo_mean[mo] for mo in range(1,13))/expo.sum()
+print(f"MONTHMATCH exposed_month_counts={ {mo:c for mo,c in exp_counts.items() if c} }")
+print(f"MONTHMATCH bench_mean_exposed_actual={x[expo].mean():.5f} month_matched_expected={expected:.5f} "
+      f"residual={x[expo].mean()-expected:.5f} bench_mean_all={x.mean():.5f} bench_mean_idle={x[idle].mean():.5f}")
+print(f"MONTHMATCH decomp ymean={r_exp['ymean']:.5f} alpha={r_exp['alpha']:.5f} beta={r_exp['beta']:.4f} "
+      f"mkt_actual={mkt:.5f} share_actual={share:.4f} mkt_monthmatched={r_exp['beta']*expected:.5f} "
+      f"share_monthmatched={r_exp['beta']*expected/r_exp['ymean']:.4f} "
+      f"mkt_residual={r_exp['beta']*(x[expo].mean()-expected):.5f} share_residual={r_exp['beta']*(x[expo].mean()-expected)/r_exp['ymean']:.4f}")
+# year-matched analogue (exposed year mix only)
+yr_mean={yr:x[wk_yr==yr].mean() for yr in range(2021,2027)}
+exp_yr={yr:int((expo&(wk_yr==yr)).sum()) for yr in range(2021,2027)}
+expected_yr=sum(exp_yr[yr]*yr_mean[yr] for yr in yr_mean)/expo.sum()
+print(f"YEARMATCH exposed_year_counts={exp_yr} year_matched_expected={expected_yr:.5f} residual={x[expo].mean()-expected_yr:.5f}")
+
+# ---------- (4) same year-month peers ----------
+peer_means=[]; diffs=[]; n_ym=0; n_no_peer=0
+for i in np.where(expo)[0]:
+    peers=np.where(idle&(wk_ym==wk_ym[i]))[0]
+    if len(peers)==0: n_no_peer+=1; continue
+    peer_means.append(x[peers].mean()); diffs.append(x[i]-x[peers].mean())
+peer_means=np.array(peer_means); diffs=np.array(diffs)
+yms=sorted(set(wk_ym[expo]))
+print(f"YMPEER exposed_yearmonths={len(yms)} {yms}")
+print(f"YMPEER n_paired={len(diffs)} n_no_peer={n_no_peer} exposed_mean_paired={x[expo][:len(diffs)].mean() if n_no_peer==0 else float('nan'):.5f} "
+      f"peer_mean_avg={peer_means.mean():.5f} diff_mean={diffs.mean():.5f} diff_median={np.median(diffs):.5f} "
+      f"frac_diff_pos={(diffs>0).mean():.4f} paired_t={tstat(diffs):.2f} (descriptive, shared peers)")
+
+# ---------- (5) shift + permutation placebos ----------
+idx=np.where(expo)[0]
+for sh in (-52,-26,-8,-4,-2,-1,1,2,4,8,26,52):
+    j=idx+sh; ok=(j>=0)&(j<len(x)); j=j[ok]
+    print(f"SHIFT {sh:+d}wk n={len(j)} bench_mean={x[j].mean():.5f} bench_median={np.median(x[j]):.5f} frac_pos={(x[j]>0).mean():.4f}")
+rng=np.random.default_rng(4508); B=20000; actual=x[expo].mean()
+def perm_report(tag,draws):
+    draws=np.array(draws)
+    print(f"PERM {tag} B={len(draws)} mean={draws.mean():.5f} p50={np.percentile(draws,50):.5f} p90={np.percentile(draws,90):.5f} "
+          f"p95={np.percentile(draws,95):.5f} p99={np.percentile(draws,99):.5f} frac_ge_actual={(draws>=actual).mean():.4f} actual={actual:.5f}")
+perm_report("unconstrained_44of302",[x[rng.choice(len(x),int(expo.sum()),replace=False)].mean() for _ in range(B)])
+def stratified(keys):
+    groups={}
+    for k in sorted(set(keys)): groups[k]=np.where(keys==k)[0]
+    need={k:int((expo&(keys==k)).sum()) for k in groups}
+    out=[]
+    for _ in range(B):
+        sel=np.concatenate([rng.choice(groups[k],need[k],replace=False) for k in groups if need[k]>0])
+        out.append(x[sel].mean())
+    return out
+perm_report("month_stratified",stratified(wk_mo))
+perm_report("year_stratified",stratified(wk_yr))
+perm_report("yearmonth_stratified",stratified(wk_ym))
+
+# ---------- (6) generic disclosure season ----------
+for lab,mos in [('AprAugOct',(4,8,10)),('AprJulAugOct',(4,7,8,10)),('other_months',tuple(mo for mo in range(1,13) if mo not in (4,8,10)))]:
+    sel=np.isin(wk_mo,mos)
+    print(f"SEASON {lab} months={mos} n_weeks={int(sel.sum())} bench_mean={x[sel].mean():.5f} bench_median={np.median(x[sel]):.5f} "
+          f"frac_pos={(x[sel]>0).mean():.4f} exposed_n={int((expo&sel).sum())} exposed_share_of_44={(expo&sel).sum()/expo.sum():.4f} "
+          f"exposed_bench_mean={x[expo&sel].mean() if (expo&sel).any() else float('nan'):.5f} idle_bench_mean={x[idle&sel].mean() if (idle&sel).any() else float('nan'):.5f}")
+print("NOTE week month = month of week-end trading day; holding windows can cross months, WEEKTYPE uses overlapping buyable events")
+print("NOTE permutations/shifts are calendar placebos on bench only, not tradable rules; t/frac descriptive (clustering, in-sample)")
+print("formal_pass=0 (timing/calendar audit only; frozen paper-only 548 unchanged)")
