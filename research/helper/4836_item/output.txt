@@ -1,0 +1,53 @@
+ledger548_source=local paper-548/ledger.csv
+ledger548_header_fields=18 data_rows=0 sha256=57b6f6df7f4d33400f22983bf1983f5f03a2434e55554429e583c7269c1436da
+ledger548_header=signal_pub_date,stat_date,code,eps_prev,eps_ttm,buy_date,pos60_prev,ret20_prev,prev_close,open_paper,shares_paper,exit_date_paper,exit_close_paper,slippage_buy_bps,slippage_sell_bps,net_ret,status,note
+mapping_548_covered=18/18 layers={'core': 1, 'core+ext': 4, 'derived+ext': 2, 'ext': 11}
+map signal_pub_date -> ext leg=both :: retain as extension; signal disclosure date, NOT core date
+map stat_date -> ext leg=both :: retain as extension; report period end
+map code -> core leg=both :: -> core code (6-digit string, keep leading zeros)
+map eps_prev -> ext leg=both :: retain as extension; signal audit
+map eps_ttm -> ext leg=both :: retain as extension; signal audit
+map buy_date -> core+ext leg=buy :: buy leg core date=buy_date; also retained ext on both legs as round-trip key
+map pos60_prev -> ext leg=both :: retain as extension; gate audit (point-in-time prev day)
+map ret20_prev -> ext leg=both :: retain as extension; gate audit
+map prev_close -> ext leg=both :: retain ext; buy-leg signal_price=prev_close (audit only, never slippage denominator)
+map open_paper -> core+ext leg=buy :: buy leg fill_price=open_paper; retained ext; does NOT substitute p0927/p0932
+map shares_paper -> ext leg=both :: retain as extension; paper lot size
+map exit_date_paper -> core+ext leg=sell :: sell leg core date=exit_date_paper; retained ext on both legs
+map exit_close_paper -> core+ext leg=sell :: sell leg fill_price=exit_close_paper; retained ext; sell signal_price=exit_close_paper audit only
+map slippage_buy_bps -> derived+ext leg=buy :: buy leg slippage_pct=slippage_buy_bps/100 IF bps adverse-positive vs p0927 (legacy def undocumented: unverified); bps retained ext, empty on sell leg
+map slippage_sell_bps -> derived+ext leg=sell :: sell leg slippage_pct=slippage_sell_bps/100 IF bps adverse-positive vs p0927 (legacy def undocumented: unverified); bps retained ext, empty on buy leg
+map net_ret -> ext leg=sell :: retain ext, sell leg only (round-trip result; empty on buy leg, never double-count)
+map status -> ext leg=both :: retain as extension; e.g. open/closed/deferred
+map note -> ext leg=both :: retain as extension; e.g. fill proxied by p0932 must be noted here
+new_core direction :: derived by leg split: one row per leg, buy/sell (548 legacy was one row per round trip)
+new_core signal_price :: new: 548 buy=prev_close, sell=exit_close_paper (audit only); 632 = signal reference at decision, audit only
+new_core p0927 :: new, must collect at entry/exit day 09:27; cannot derive from open_paper/exit_close_paper; missing => slippage_pct=NA and leg not adjudicable
+new_core p0932 :: new, must collect 09:32; audit vs fill_price; fill may differ from p0932
+new_core sealed_deferred :: new, explicit 0/1 every row (no silent default); 1 => fill empty, slippage NA, not booked/counted
+new_core downgrade_mark :: derived: 1 iff unrounded slippage_pct > 0.15 (strict), else 0; sealed => 0 per 4825
+core10=date,code,direction,signal_price,p0927,p0932,fill_price,slippage_pct,sealed_deferred,downgrade_mark
+unified_fields=28 header=date,code,direction,signal_price,p0927,p0932,fill_price,slippage_pct,sealed_deferred,downgrade_mark,candidate,signal_pub_date,stat_date,eps_prev,eps_ttm,buy_date,pos60_prev,ret20_prev,prev_close,open_paper,shares_paper,exit_date_paper,exit_close_paper,slippage_buy_bps,slippage_sell_bps,net_ret,status,note
+header_548_aligned=core10+18ext header_632_identical=1 candidate_col=candidate(548|632)
+paper632_dir_exists=0 paper_548=0/30 paper_632=0/30 booked_this_run=0
+bps_case bps=-5 slippage_pct=-0.0500 downgrade_mark=0
+bps_case bps=0 slippage_pct=0.0000 downgrade_mark=0
+bps_case bps=10 slippage_pct=0.1000 downgrade_mark=0
+bps_case bps=15 slippage_pct=0.1500 downgrade_mark=0
+bps_case bps=15.0001 slippage_pct=0.1500 downgrade_mark=1
+bps_case bps=16 slippage_pct=0.1600 downgrade_mark=1
+bps_case bps=20 slippage_pct=0.2000 downgrade_mark=1
+threshold_rule: >0.15% i.e. >15bp strict; exactly 15bp/0.1500% mark=0; judgement on unrounded value
+rounding: slippage_pct percent-points (0.15 means 0.15%), 4dp ROUND_HALF_UP; bps 2dp max; prices 2dp as sourced
+price_case buy p0927=10.00 fill=10.02 slippage_pct=0.2000 bps=20.000 downgrade_mark=1
+price_case buy p0927=10.00 fill=9.99 slippage_pct=-0.1000 bps=-10.000 downgrade_mark=0
+price_case sell p0927=10.00 fill=9.98 slippage_pct=0.2000 bps=20.000 downgrade_mark=1
+price_case sell p0927=10.00 fill=10.02 slippage_pct=-0.2000 bps=-20.000 downgrade_mark=0
+sealed_case fill_price=None(empty in CSV) slippage_pct=NA sealed_deferred=1 downgrade_mark=0 booked=0 leg_count_excludes_sealed=1
+median_drill booked_legs=3 median_slippage_pct=0.1600 (drill only; real adjudication needs >=30 legs, buy>=10 and sell>=10, median>0.15 downgrades)
+empty_vs_na: only sealed slippage_pct=NA; other missing ext=empty; fill_price sealed=empty, never 0
+row_granularity: one row per leg (buy/sell separate); round-trip key=candidate+code+buy_date; net_ret sell leg only
+legacy_bps_semantics=unverified (old ledger 0 rows, denominator/sign undocumented; conversion arithmetic frozen, equivalence must be declared at first entry vs p0927)
+spec_csv=ledger_header_spec.csv rows=28
+assert_548_ledger_unchanged=PASS paper_548=0/30 paper_632=0/30 formal_pass=0
+ALL_ASSERTIONS=PASS
