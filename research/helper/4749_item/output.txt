@@ -1,0 +1,62 @@
+DATA T=1500 N=3446 2020-09-28..2026-12-08 isST_share=0.0393
+MAIN all=True n=3446
+BAD |R|>25% cells=25
+WINDOW signal 2021-01-04..2026-11-30 panel_end=2026-12-08
+FUNNEL limit_up_cells_allpanel=82231
+FUNNEL first_limit_up_cells_allpanel=34453 (t<20不可判首次,置False)
+FUNNEL signal_in_window=33510
+FUNNEL after_main=33510
+FUNNEL after_nonST_signalday=33383
+FUNNEL after_close>=3=31651
+FUNNEL after_not_bad_signalday=31651
+FUNNEL events_signal=31651 unique_stocks=3167 unique_signal_days=1431
+FUNNEL entry_missing_or_suspended=73 entry_oneword_sealed_up_excluded=1235
+FUNNEL events_buyable_entry=30343 entry_gap_mean=+0.0186 median=+0.0123
+CTRL entry_days=1431 ctrl_n_median_10d=2879
+
+H=5 FUNNEL trunc_panel_end=0 no_sellable_to_panel_end=3 bad_in_window=0 final_n=30340 deferred_events=581 defer_days_total=829 defer_max=12
+H=5 GROSS n=30340 mean=-0.0076 med=-0.0175 p10=-0.1207 p90=+0.1103 win=0.4078 hit50=0.0034 min=-0.3837 max=+0.6679
+H=5 CTRL_GROSS mean=+0.0025 med=+0.0038
+H=5 cost=0.0025 NET n=30340 mean=-0.0101 med=-0.0200 p10=-0.1229 p90=+0.1075 win=0.3980 hit50=0.0033 min=-0.3852 max=+0.6637
+H=5 cost=0.0025 PAIRED_DIFF mean=-0.0101 med=-0.0228 p10=-0.1089 p90=+0.0975 win=0.3751
+H=5 cost=0.0050 NET n=30340 mean=-0.0125 med=-0.0224 p10=-0.1251 p90=+0.1047 win=0.3851 hit50=0.0030 min=-0.3867 max=+0.6595
+H=5 cost=0.0050 PAIRED_DIFF mean=-0.0100 med=-0.0228 p10=-0.1087 p90=+0.0972 win=0.3751
+H=5 cost=0.0100 NET n=30340 mean=-0.0175 med=-0.0273 p10=-0.1295 p90=+0.0992 win=0.3608 hit50=0.0029 min=-0.3898 max=+0.6512
+H=5 cost=0.0100 PAIRED_DIFF mean=-0.0100 med=-0.0226 p10=-0.1081 p90=+0.0967 win=0.3751
+H=5 SEG 2021-23 NET n=14347 mean=-0.0124 med=-0.0218 p10=-0.1173 p90=+0.0972 win=0.3821 hit50=0.0031 min=-0.3557 max=+0.6364 diff_mean=-0.0104 diff_med=-0.0226
+H=5 SEG 2024-26 NET n=15993 mean=-0.0126 med=-0.0234 p10=-0.1318 p90=+0.1124 win=0.3878 hit50=0.0030 min=-0.3867 max=+0.6595 diff_mean=-0.0097 diff_med=-0.0228
+H=5 WEEKLY net weeks=303 weekly_mean=-0.0157 t=-8.131 p=0.0000 | diff weekly_mean=-0.0112 t=-11.659 p=0.0000 (重叠持有期,周聚合仅部分去相关)
+
+H=10 FUNNEL trunc_panel_end=254 no_sellable_to_panel_end=2 bad_in_window=0 final_n=30087 deferred_events=411 defer_days_total=648 defer_max=12
+H=10 GROSS n=30087 mean=-0.0086 med=-0.0245 p10=-0.1505 p90=+0.1433 win=0.4006 hit50=0.0081 min=-0.5369 max=+1.5798
+H=10 CTRL_GROSS mean=+0.0049 med=+0.0070
+H=10 cost=0.0025 NET n=30087 mean=-0.0111 med=-0.0269 p10=-0.1526 p90=+0.1404 win=0.3942 hit50=0.0081 min=-0.5380 max=+1.5734
+H=10 cost=0.0025 PAIRED_DIFF mean=-0.0135 med=-0.0339 p10=-0.1355 p90=+0.1223 win=0.3571
+H=10 cost=0.0050 NET n=30087 mean=-0.0136 med=-0.0294 p10=-0.1547 p90=+0.1376 win=0.3850 hit50=0.0079 min=-0.5392 max=+1.5669
+H=10 cost=0.0050 PAIRED_DIFF mean=-0.0135 med=-0.0338 p10=-0.1352 p90=+0.1220 win=0.3571
+H=10 cost=0.0100 NET n=30087 mean=-0.0186 med=-0.0342 p10=-0.1590 p90=+0.1318 win=0.3663 hit50=0.0078 min=-0.5415 max=+1.5540
+H=10 cost=0.0100 PAIRED_DIFF mean=-0.0134 med=-0.0337 p10=-0.1345 p90=+0.1214 win=0.3571
+H=10 SEG 2021-23 NET n=14347 mean=-0.0132 med=-0.0281 p10=-0.1462 p90=+0.1262 win=0.3836 hit50=0.0073 min=-0.4084 max=+1.4233 diff_mean=-0.0135 diff_med=-0.0331
+H=10 SEG 2024-26 NET n=15740 mean=-0.0140 med=-0.0307 p10=-0.1616 p90=+0.1465 win=0.3863 hit50=0.0085 min=-0.5392 max=+1.5669 diff_mean=-0.0135 diff_med=-0.0344
+H=10 WEEKLY net weeks=302 weekly_mean=-0.0175 t=-6.007 p=0.0000 | diff weekly_mean=-0.0148 t=-10.878 p=0.0000 (重叠持有期,周聚合仅部分去相关)
+H=10 YEAR 2021 NET n=5399 mean=-0.0052 med=-0.0246 p10=-0.1392 p90=+0.1395 win=0.4021 hit50=0.0081 min=-0.4084 max=+1.4233 diff_mean=-0.0097
+H=10 YEAR 2022 NET n=5488 mean=-0.0158 med=-0.0288 p10=-0.1577 p90=+0.1319 win=0.3863 hit50=0.0073 min=-0.3962 max=+1.4074 diff_mean=-0.0142
+H=10 YEAR 2023 NET n=3460 mean=-0.0214 med=-0.0327 p10=-0.1387 p90=+0.0933 win=0.3503 hit50=0.0061 min=-0.3339 max=+1.0780 diff_mean=-0.0183
+H=10 YEAR 2024 NET n=5459 mean=-0.0142 med=-0.0334 p10=-0.1721 p90=+0.1592 win=0.3966 hit50=0.0071 min=-0.4831 max=+1.5669 diff_mean=-0.0154
+H=10 YEAR 2025 NET n=5210 mean=-0.0052 med=-0.0254 p10=-0.1306 p90=+0.1328 win=0.3862 hit50=0.0109 min=-0.3971 max=+1.3086 diff_mean=-0.0156
+H=10 YEAR 2026 NET n=5071 mean=-0.0228 med=-0.0350 p10=-0.1764 p90=+0.1395 win=0.3753 hit50=0.0075 min=-0.5392 max=+1.1127 diff_mean=-0.0091
+
+H=20 FUNNEL trunc_panel_end=392 no_sellable_to_panel_end=5 bad_in_window=0 final_n=29946 deferred_events=339 defer_days_total=622 defer_max=37
+H=20 GROSS n=29946 mean=-0.0083 med=-0.0363 p10=-0.1861 p90=+0.1902 win=0.3946 hit50=0.0160 min=-0.5465 max=+2.8664
+H=20 CTRL_GROSS mean=+0.0103 med=+0.0111
+H=20 cost=0.0025 NET n=29946 mean=-0.0108 med=-0.0387 p10=-0.1881 p90=+0.1872 win=0.3897 hit50=0.0156 min=-0.5476 max=+2.8567
+H=20 cost=0.0025 PAIRED_DIFF mean=-0.0185 med=-0.0489 p10=-0.1688 p90=+0.1541 win=0.3413
+H=20 cost=0.0050 NET n=29946 mean=-0.0132 med=-0.0411 p10=-0.1902 p90=+0.1842 win=0.3828 hit50=0.0155 min=-0.5487 max=+2.8471
+H=20 cost=0.0050 PAIRED_DIFF mean=-0.0185 med=-0.0487 p10=-0.1683 p90=+0.1537 win=0.3413
+H=20 cost=0.0100 NET n=29946 mean=-0.0182 med=-0.0459 p10=-0.1942 p90=+0.1783 win=0.3693 hit50=0.0151 min=-0.5510 max=+2.8277
+H=20 cost=0.0100 PAIRED_DIFF mean=-0.0184 med=-0.0485 p10=-0.1675 p90=+0.1529 win=0.3413
+H=20 SEG 2021-23 NET n=14346 mean=-0.0153 med=-0.0414 p10=-0.1799 p90=+0.1637 win=0.3783 hit50=0.0142 min=-0.5487 max=+2.3616 diff_mean=-0.0187 diff_med=-0.0473
+H=20 SEG 2024-26 NET n=15600 mean=-0.0114 med=-0.0407 p10=-0.1995 p90=+0.2041 win=0.3869 hit50=0.0167 min=-0.5387 max=+2.8471 diff_mean=-0.0183 diff_med=-0.0499
+H=20 WEEKLY net weeks=300 weekly_mean=-0.0206 t=-4.866 p=0.0000 | diff weekly_mean=-0.0205 t=-11.251 p=0.0000 (重叠持有期,周聚合仅部分去相关)
+
+SUMMARY formal_pass=0 event_study_observation_not_buy_signal split_half=not_run H5:n=30340,net05_mean=-0.0125,net05_med=-0.0224,diff_mean=-0.0100,weekly_t_diff=-11.659,hit50=0.0030 H10:n=30087,net05_mean=-0.0136,net05_med=-0.0294,diff_mean=-0.0135,weekly_t_diff=-10.878,hit50=0.0079 H20:n=29946,net05_mean=-0.0132,net05_med=-0.0411,diff_mean=-0.0185,weekly_t_diff=-11.251,hit50=0.0155
