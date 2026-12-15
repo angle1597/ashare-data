@@ -1,0 +1,52 @@
+[files] ann_raw_parquet=71 range=ann_raw_202101.parquet..ann_raw_202611.parquet
+[files] ann_classified_month_parquet=71 ann_classified_year_csv=6
+[files] crawl_tmp_ann_parquet=['ann_202612.parquet']
+[env] pyarrow=unavailable parquet_schema_direct=unverified (columns inferred from writer scripts + csv)
+[coverage] months=71 202101..202611 raw_rows_sum=2235859 classified_sum=45598 buyback_sum=4838 increase_sum=4212
+[classified_csv] rows=45598 columns=['code', 'name', 'announce_date', 'disclose_ts', 'time_quality', 'bucket', 'signal_date', 'category', 'category_cn', 'stage', 'all_matches', 'matched_keyword', 'title', 'type_name', 'type_code', 'art_code', 'source']
+[classified_csv] buyback+increase rows=9050 buyback=4838 increase=4212
+[buyback] rows=4838 announce_range=2021-01-04..2026-11-28 disclose_range=2020-12-31 18:05:44..2026-11-27 19:18:05
+[buyback] time_quality={'ei_time': 4838} bucket={'post': 4779, 'intra': 38, 'pre': 21} stage={'other': 1941, 'plan': 2646, 'progress': 121, 'done': 130}
+[buyback] disclose_ts_non_midnight=4838/4838=100.0000% art_code_nonempty=4838/4838 signal_date_nonempty=4838/4838
+[buyback] by_announce_year={'2021': 583, '2022': 591, '2023': 698, '2024': 1488, '2025': 685, '2026': 793}
+[buyback] title_has_amount_yuan=0/4838=0.0000% title_has_percent=7/4838=0.1447% title_has_shares=0/4838=0.0000%
+[buyback] type_name_top8=[('回购报告书', 1755), ('回购预案', 1417), ('回购进展情况', 275), ('回购报告书|其它', 254), ('其他', 213), ('回购预案|其它', 185), ('回购预案|回购报告书', 139), ('专项说明/独立意见', 67)]
+[increase] rows=4212 announce_range=2021-01-04..2026-11-28 disclose_range=2020-12-31 16:11:18..2026-11-27 17:18:24
+[increase] time_quality={'ei_time': 4212} bucket={'post': 4134, 'intra': 51, 'pre': 27} stage={'progress': 1257, 'done': 1219, 'plan': 1736}
+[increase] disclose_ts_non_midnight=4212/4212=100.0000% art_code_nonempty=4212/4212 signal_date_nonempty=4212/4212
+[increase] by_announce_year={'2021': 432, '2022': 520, '2023': 549, '2024': 1173, '2025': 835, '2026': 703}
+[increase] title_has_amount_yuan=0/4212=0.0000% title_has_percent=423/4212=10.0427% title_has_shares=0/4212=0.0000%
+[increase] type_name_top8=[('股东/实际控制人股份增持', 3350), ('股东/实际控制人股份增持|其它', 426), ('高管人员持股变动|股东/实际控制人股份增持', 140), ('权益变动报告书|股东/实际控制人股份增持', 112), ('借贷|股东/实际控制人股份增持', 52), ('借贷|其他', 24), ('高管人员持股变动|股东/实际控制人股份增持|其它', 13), ('股东/实际控制人股份增持|其他', 13)]
+[classified_csv] buyback+increase announce 2023-01-03..2026-12-07 rows=6924 code_dates=6618 (4754 cache_events5 post merged code_dates=5370, different category definition)
+
+[scripts] scanned=42 roots=crawl,crawl_draft,04-ann,scripts/fetch*+today_ev+merge_ev
+[script_kw] em_ann_api files=9 ['ashare-data/crawl/ann.py', 'ashare-data/research/crawl_draft/ann.py', 'goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/backfill.py', 'goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/backfill2.py', 'goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/probe.py', 'goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/probe2.py', 'goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/probe3.py', 'goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/probe4.py', 'goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/probe5.py']
+[script_kw] cninfo_api files=7 ['ashare-data/crawl/ann.py', 'ashare-data/research/crawl_draft/ann.py', 'goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/cninfo_spotcheck.py', 'goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/probe2.py', 'goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/probe4.py', 'ashare-data/research/scripts/fetch_ev.py', 'ashare-data/research/scripts/today_ev.py']
+[script_kw] em_datacenter files=5 ['ashare-data/research/crawl_draft/emdc.py', 'ashare-data/research/crawl_draft/holders.py', 'ashare-data/research/crawl_draft/lhb.py', 'ashare-data/research/crawl_draft/margin.py', 'ashare-data/research/crawl_draft/north.py']
+[script_kw] akshare_notice files=2 ['ashare-data/research/scripts/fetch_events.py', 'ashare-data/research/scripts/fetch5y.py']
+[script_kw] display_time files=7 ['ashare-data/crawl/ann.py', 'ashare-data/research/crawl_draft/ann.py', 'goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/backfill.py', 'goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/backfill2.py', 'goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/classify.py', 'goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/probe.py', 'goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/probe5.py']
+[script_kw] ei_time files=8 ['ashare-data/crawl/ann.py', 'ashare-data/research/crawl_draft/ann.py', 'goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/backfill.py', 'goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/backfill2.py', 'goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/classify.py', 'goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/probe.py', 'goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/probe5.py', 'goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/stats.py']
+[script_kw] announcementTime files=5 ['ashare-data/crawl/ann.py', 'ashare-data/research/crawl_draft/ann.py', 'goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/probe2.py', 'ashare-data/research/scripts/fetch_ev.py', 'ashare-data/research/scripts/today_ev.py']
+[script_kw] art_code files=8 ['ashare-data/crawl/ann.py', 'ashare-data/research/crawl_draft/ann.py', 'goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/backfill.py', 'goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/backfill2.py', 'goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/classify.py', 'goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/fill_missing.py', 'goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/merge.py', 'goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/probe.py']
+[script_kw] adjunct_or_pdf_url files=0 []
+[script_kw] amount_field files=6 ['ashare-data/crawl/zt.py', 'ashare-data/research/crawl_draft/bigorder.py', 'ashare-data/research/crawl_draft/board.py', 'ashare-data/research/crawl_draft/fflow.py', 'ashare-data/research/crawl_draft/lhb.py', 'ashare-data/research/crawl_draft/zt.py']
+[script_kw] ratio_field files=1 ['ashare-data/research/crawl_draft/hot.py']
+[script_kw] progress_field files=2 ['goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/classify.py', 'ashare-data/research/scripts/today_ev.py']
+[script_kw] share_capital files=0 []
+[writer] ashare-data/crawl/ann.py row_fields=['art_code', 'code', 'display_time', 'ei_time', 'name', 'notice_date', 'source', 'title', 'type_code', 'type_name']
+[writer] goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/backfill.py row_fields=['art_code', 'code', 'display_time', 'ei_time', 'name', 'notice_date', 'source', 'title', 'type_code', 'type_name']
+[holders] datacenter_reports=['RPT_FCI_PERFORMANCEE', 'RPT_HOLDERNUM_DET', 'RPT_PUBLIC_OP_NEWPREDICT']
+[env] akshare=unavailable local_interface_list=unverified
+
+[data_dir] files=README.md,bond_china_yield_govt10y.parquet,bond_china_yield_raw.parquet,cache_bk_members.pkl,cache_bkflow_hist.pkl,cache_cyq5.npz,cache_events5.pkl,cache_fin_bs.parquet,cache_float.pkl,cache_full5.npz.part00,cache_full5.npz.part01,cache_full5.npz.part02,cache_full5.npz.part03,cache_full5.npz.part04,cache_gdhs_res.pkl,cache_inst_res.pkl,cache_pre_top.pkl.part00,cache_pre_top.pkl.part01,fund_new_found_em_raw.parquet,fund_new_issue_weekly.parquet,hist_002197_20261208_20261210_sina.json,margin_sse_daily.parquet,margin_szse_daily_progress.json,r18w_dragon_sentiment.npz,zt_pool_20261209.parquet,zt_pool_20261210.parquet,zt_pool_dtgc_20261209.parquet,zt_pool_dtgc_20261210.parquet,zt_pool_runs.log
+[pkl_strings] cache_float.pkl size=42428 col_like_strings=[]
+[pkl_strings] cache_gdhs_res.pkl size=8028292 col_like_strings=[]
+[pkl_strings] cache_inst_res.pkl size=9410252 col_like_strings=[]
+[pkl_strings] cache_events5.pkl size=5937629 col_like_strings=[' 2025年半年度业绩预增公告', ' 2025年第一季度业绩预增公告', ' 万里股份关于终止重大资产重组投资者说明会召开情况的公告', ' 上海建科集团股份有限公司关于筹划股权收购事项的提示性公告', ' 东珠生态环保股份有限公司关于收到中标通知书的公告', ' 东珠生态环保股份有限公司关于项目预中标公示的提示性公告', ' 中体产业2023年年度业绩预增公告', ' 中国电力建设股份有限公司关于签署重大合同的公告', ' 中铁铁龙集装箱物流股份有限公司2023年度业绩预增公告', ' 云南城投置业股份有限公司关于重大资产重组的进展公告', ' 亨通光电关于以集中竞价交易方式回购公司股份方案的公告', ' 公司关于以集中竞价交易方式回购股份方案的公告', ' 关于2023年度向特定对象发行股票预案披露的提示性公告', ' 关于2025年度向特定对象发行股票预案披露的提示性公告', ' 关于以集中竞价交易方式回购公司股份方案的公告', ' 关于国家电网项目中标的公告', ' 关于控股股东及其一致行动人增持公司股份计划实施完成的公告', ' 关于控股股东筹划重大事项停牌进展暨复牌公告', ' 关于重大资产重组相关申请获得受理的公告', ' 北辰实业关于控股股东增持公司股份计划进展的公告', ' 华嵘控股关于筹划重大资产重组的进展公告', ' 华嵘控股关于重大资产重组事项的进展公告', ' 华电科工：关于重大合同的公告', ' 同仁堂 2023年年度业绩预增公告', ' 四川路桥重大项目中标暨签署协议的公告', ' 巨化股份关于控股股东首次增持股份情况及增持计划的公告', ' 广西广电关于重大资产重组投资者说明会召开情况的公告', ' 江中药业关于控股股东增持公司股份计划的公告', ' 江河集团关于中标光伏建筑项目的公告', ' 浙江瀚叶股份有限公司2022年年度业绩预增公告', ' 甘肃省敦煌种业集团股份有限公司2023年年度业绩预增公告', ' 申华控股关于控股股东增持计划进展公告', ' 科林电气 关于项目中标的公告', ' 羚锐制药2024年限制性股票激励计划（草案）摘要公告', ' 腾达建设2024年半年度中标合同情况公告', ' 腾达建设关于工程中标的公告', ' 金牌家居关于控股股东增持公司股份计划的公告', ' 龙元建设关于孙公司签署重大合同的公告', '*ST中绒:关于以集中竞价交易方式回购公司股份方案的公告', '*ST北讯:关于公司控股股东股份发生变动的公告']
+[share_capital_ref] ashare-data/research/scripts/gdhs_bt2.py cols=['代码', '公告日期', '名称', '总股本', '股东户数-增减比例', '股东户数-本次']
+[share_capital_ref] ashare-data/research/scripts/gdhs_bt.py cols=['代码', '公告日期', '名称', '总市值', '股东户数-增减比例', '股东户数-本次']
+
+[title_pct] increase_pct_titles=423 contains_持股5%以上=232 contains_比例达到/变动达到=37
+[stage_other] buyback_other=1941 type_name_top3=[('回购报告书', 1694), ('回购报告书|其它', 243), ('回购方案修订|回购报告书', 1)]
+
+returns_tested=0 parameter_scan=0 network_calls=0 formal_pass=0
