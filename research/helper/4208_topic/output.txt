@@ -1,0 +1,31 @@
+4208 premLT20 appender field-gap audit as_of=2026-12-15 formal_pass=0 mode=read_only_no_panel_write_no_network_no_returns
+SCOPE sources=daily_bs.parquet,data-3y_daily_csv_gz,gap_sina,gap_20261214,bs_aligned_v2,turn_aligned_v2,snapshot_20261214,name_snapshots_2026-12-15,meta.csv
+PANEL bs_aligned_v2 days=2020-09-28..2026-12-08 N=3446 last_isST_true=140 last_amt_finite=3191
+PANEL turn_aligned_v2 days=2020-09-28..2026-12-08 last_turn_finite=3191 last_turn_median=1.5526
+SRC daily_bs.parquet exists=True bytes=194997967 mtime=2026-12-10
+FUNNEL daily_bs rows=6648798 codes=3397 range=2018-01-02..2026-12-09 rows_after_panel_max=3194
+DAILY_BS date=2026-12-08 rows=3194 amount_finite=3191 isST_nonnull=3194 isST_true=140 turn_finite=3191
+DAILY_BS date=2026-12-09 rows=3194 amount_finite=3192 isST_nonnull=3194 isST_true=141 turn_finite=3192
+OVERLAP date=2026-12-08 common=3194 isST_match=3194/3194 amt_match_rel1e-6=3191/3191 turn_match_abs1e-6=3191/3191
+SRC daily_csv_gz exists=True bytes=88059587 mtime=2026-12-14
+FUNNEL daily_csv_gz rows=2316429 range=2023-12-12..2026-12-14
+DAILY date=2026-12-07 rows=3193 amount_nonnull=3192 isST_nonnull=3193 turnover_nonnull=3192 source=['local_v2_cache']
+DAILY date=2026-12-08 rows=3192 amount_nonnull=3191 isST_nonnull=3192 turnover_nonnull=3191 source=['local_v2_cache']
+DAILY date=2026-12-09 rows=3192 amount_nonnull=0 isST_nonnull=0 turnover_nonnull=0 source=['sina_kline']
+DAILY date=2026-12-10 rows=3192 amount_nonnull=0 isST_nonnull=0 turnover_nonnull=0 source=['sina_kline']
+DAILY date=2026-12-11 rows=3191 amount_nonnull=0 isST_nonnull=0 turnover_nonnull=0 source=['sina_kline']
+DAILY date=2026-12-14 rows=3191 amount_nonnull=0 isST_nonnull=0 turnover_nonnull=0 source=['sina_kline']
+SRC gap_sina.csv exists=True bytes=592709 mtime=2026-12-12 header=['date', 'symbol', 'open', 'high', 'low', 'close', 'volume_shares', 'prev_close'] rows_by_date={'2026-12-09': 3192, '2026-12-10': 3192, '2026-12-11': 3191} has_amount_isST_turnover=False
+SRC gap_20261214.csv exists=True bytes=197839 mtime=2026-12-14 header=['date', 'symbol', 'open', 'high', 'low', 'close', 'volume_shares', 'prev_close'] rows_by_date={'2026-12-14': 3191} has_amount_isST_turnover=False
+SRC snapshot_20261214 exists=True bytes=372119 mtime=2026-12-14 header=['snapshot_date', 'fetch_time_cst', 'symbol', 'code', 'name', 'trade', 'settlement', 'open', 'high', 'low', 'volume', 'amount', 'turnoverratio', 'ticktime', 'changepercent', 'pricechange', 'mktcap', 'nmc', 'per', 'pb', 'buy', 'sell']
+SNAPSHOT date=2026-12-14 rows=5222 in_panel_universe=3193 panel_not_in_snapshot=253 dup_symbol=0
+SNAPSHOT amount_nonnull_panel=3193 amount_gt0_panel=3191 turnoverratio_nonnull_panel=3193 turnoverratio_gt0_panel=3191 turnoverratio_median_panel=1.5358 amt_over_vol_trade_median=1.0014
+SNAPSHOT name_ST_panel=140 vs_daily_bs_isST_2026-12-09=141 symdiff=['sz002717']
+SRC name_snapshots_2026-12-15 files=8 names=['4033_task/snapshot_2026-12-15.csv', '4072_task/snapshot_2026-12-15.csv', '4083_task/snapshot_2026-12-15_run2.csv', '4113_task/snapshot_2026-12-15_midday.csv', '4119_task/snapshot_2026-12-15_afternoon.csv', '4123_task/snapshot_2026-12-15_evening.csv', '4133_task/snapshot_2026-12-15_late.csv', '4138_task/snapshot_2026-12-15_4138.csv']
+NAME_SNAP latest=4138_task/snapshot_2026-12-15_4138.csv rows=3191 in_panel_universe=3191 name_has_ST=139 dup_symbol=0 vs_daily_bs_isST_2026-12-09_symdiff=['sz002305', 'sz002717'] in_bs09_not_name15=['sz002305', 'sz002717'] in_name15_not_bs09=[]
+SRC meta.csv header=['code', 'name', 'ipoDate', 'outDate', 'type', 'status'] rows=3397 name_contains_ST=213 has_isST_col=False
+FIELD amount same_source_daily_bs_until=2026-12-09(3192_finite) daily_csv_new_days_nonnull=0 gap_cols=absent snapshot_2026-12-14_candidate=3191_gt0_in_panel unit_and口径_vs_bs_amt=unverified_no_overlap_day 2026-12-10_11_local_source=none_found
+FIELD isST same_source_daily_bs_until=2026-12-09(141_true) daily_csv_new_days_nonnull=0 gap_cols=absent name_proxy_2026-12-14_panel_ST=140 name_proxy_2026-12-15_ST=139 name_proxy_vs_baostock_isST口径=unverified 2026-12-10_11_local_source=none_found
+FIELD turnover same_source_daily_bs_turn_until=2026-12-09(3192_finite) daily_csv_new_days_nonnull=0 gap_cols=absent snapshot_turnoverratio_2026-12-14_candidate=3191_gt0_in_panel denominator_and口径_vs_bs_turn=unverified_no_overlap_day 2026-12-10_11_local_source=none_found
+VERDICT gap_closed=False same口径_three_fields_available_only_for_2026-12-09 beyond_that_partial_snapshot_candidates_only_2026-12-14_amount_turnoverratio_and_name_ST 2026-12-10_11_no_local_source_found bs_turn_append_beyond_2026-12-09_not_allowed_per_4203 HOLD_unchanged
+CHECKS {'daily_bs_max_2026_12_09': True, 'overlap_isST_full_match': True, 'daily_new_days_three_fields_blank': True, 'snapshot_panel_rows_3193': True} all_pass=True
