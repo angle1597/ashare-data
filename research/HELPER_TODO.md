@@ -4383,8 +4383,14 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 4249. 高换手Q5排除对62的样本外预注册规格：纸面期验证判据写死，只规格不改冻结规格。 交付 research/helper/4249_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 14:12 高换手Q5排除双臂影子纸面预注册规格写死（500日主判定四项全过才采纳），不改62冻结规格，formal_pass=0（4249_topic）。
 4250. DAILY_2026-12-15汇总更新：4246-4249打勾/过线候选状态/当日第一优先。 交付 research/helper/4250_topic/（report.md、run.py、output.txt）。 ✅ 2026-12-15 14:12 DAILY汇总4246-4249全formal_pass=0无新单票过线、62/548纸面0/30，第一优先16:30后重跑4248，formal_pass=0（4250_topic）。
 
-4251. 62纸面信号16:30增量后正式复核：重跑4248信号门，面板/isST满足才入账否则HOLD如实记账不造数。 交付 research/helper/4251_topic/（report.md固定表头＋run.py＋output.txt）。
-4252. 小市值Q1组合纸面跟踪规格：570只月度轮换操作可行性（日再平衡成本/最小交易单位）与纸面判据写死，只规格不下单。 交付 research/helper/4252_topic/（report.md固定表头＋run.py＋output.txt）。
-4253. premLT20台账12-16首日入账执行：按4168/4183规格扫描入账，面板未更新则HOLD标0行不造数。 交付 research/helper/4253_topic/（report.md固定表头＋run.py＋output.txt）。
-4254. 评分板<60排除纸面台账规格：真实积累入口与判定判据写死，无可核实数据fail-closed不造数。 交付 research/helper/4254_topic/（report.md固定表头＋run.py＋output.txt）。
-4255. DAILY_2026-12-15汇总更新：4251-4254打勾/过线候选状态/当日第一优先。 交付 research/helper/4255_topic/（report.md、run.py、output.txt）。
+4251. 62纸面信号16:30增量后正式复核：重跑4248信号门，面板/isST满足才入账否则HOLD如实记账不造数。 交付 research/helper/4251_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 14:21 PRE_1630未收盘未到16:30增量五门0/5继续HOLD（面板至12-14、isST缺4日12766行、影子3只未核实），纸面0/30，16:30后重跑，formal_pass=0（4251_topic）。
+4252. 小市值Q1组合纸面跟踪规格：570只月度轮换操作可行性（日再平衡成本/最小交易单位）与纸面判据写死，只规格不下单。 交付 research/helper/4252_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 14:21 Q1纸面规格冻结：日再平衡占换手62.25%不可字面执行改月度漂移B账净2.4951，整手100万贪心覆盖98.19%为最低可行纸面本金，判据写死不下单，formal_pass=0（4252_topic）。
+4253. premLT20台账12-16首日入账执行：按4168/4183规格扫描入账，面板未更新则HOLD标0行不造数。 交付 research/helper/4253_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 14:21 premLT20首日未到HOLD（面板至12-08、日线至12-14均未达≥12-15门槛），入账0行台账0行不造数，formal_pass=0（4253_topic）。
+4254. 评分板<60排除纸面台账规格：真实积累入口与判定判据写死，无可核实数据fail-closed不造数。 交付 research/helper/4254_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 14:21 本地无评分板结构化台账fail-closed只写死规格（09:00-09:25采集、过期整日拒绝、首板<60排除只排除永不买入、满60日才判定），formal_pass=0（4254_topic）。
+4255. DAILY_2026-12-15汇总更新：4251-4254打勾/过线候选状态/当日第一优先。 交付 research/helper/4255_topic/（report.md、run.py、output.txt）。 ✅ 2026-12-15 14:21 DAILY汇总4251-4254全formal_pass=0无新单票过线、62/548纸面0/30，第一优先16:30后重跑4251，formal_pass=0（4255_topic）。
+
+4256. 62纸面信号16:30增量落地后正式复核（续4251）：重跑五门，满足才入账否则HOLD如实记账不造数。 交付 research/helper/4256_topic/（report.md固定表头＋run.py＋output.txt）。
+4257. 小市值Q1纸面双账启动判定：按4252规格核月末调仓日/100万贪心整手清单可生成性，条件未满足标HOLD不下单。 交付 research/helper/4257_topic/（report.md固定表头＋run.py＋output.txt）。
+4258. premLT20台账12-16首日扫描执行（续4253）：按4168/4183规格扫描入账，面板未更新则HOLD标0行不造数。 交付 research/helper/4258_topic/（report.md固定表头＋run.py＋output.txt）。
+4259. 评分板<60台账首日采集执行：按4254规格09:00-09:25只读采集全榜，过期版整日拒绝、无可核实数据fail-closed标0行。 交付 research/helper/4259_topic/（report.md固定表头＋run.py＋output.txt）。
+4260. DAILY_2026-12-15汇总更新：4256-4259打勾/过线候选状态/当日第一优先。 交付 research/helper/4260_topic/（report.md、run.py、output.txt）。
