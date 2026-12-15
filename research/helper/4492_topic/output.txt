@@ -1,0 +1,28 @@
+DATA panel T=1500 N=3446 2020-09-28..2026-12-08 trials_new=6 (4 prespecified lag bins + 2 within-statMonth median-split cells, baseline=control, no threshold scanning)
+WINDOW 2021-01-04..2026-11-30 days=1431 seg_split=2023-12-29 universe=mainboard(via 548 event construction as 4486) PIT_isST<0.5 incl_delisted_in_panel
+EVENTS548 total=153 days=69 events_per_day_max=13
+LAG_DIST n=153 mean=36.89 med=30.0 p10=26.0 p90=59.0 min=18 max=62
+LAG_BY_STATMONTH smon=3 n=23 lag_mean=27.61 lag_med=29.0 lag_min=18 lag_max=30 event_net_mean=0.0518 event_net_med=0.0260
+LAG_BY_STATMONTH smon=6 n=50 lag_mean=55.16 lag_med=57.5 lag_min=26 lag_max=62 event_net_mean=0.0138 event_net_med=0.0004
+LAG_BY_STATMONTH smon=9 n=80 lag_mean=28.14 lag_med=29.0 lag_min=19 lag_max=31 event_net_mean=0.0332 event_net_med=0.0185
+LAG_CORR pearson_lag_net=-0.1371 spearman_lag_net=0.0085 n=153
+BIN base_all n=153 days=69 share=1.000 lag_mean=36.89 lag_med=30.0 m3=23 m6=50 m9=80 event_net_mean=0.0297 event_net_med=0.0125 winrate=0.634
+CELL base_all term_c025=2.0577 term_c05=1.9259 term_c10=1.6865 p10=1.7610 p90=2.4331 dd_med=-0.0914 seg1_2021_23=1.3065 seg2_2024_26=1.4433 week_t=2.217 nweeks=302 legs_med=29 y2021=1.1823 y2022=1.0574 y2023=1.0107 y2024=1.1193 y2025=1.1096 y2026=1.1661
+REPLICA_OK 548 baseline=1.9259
+BIN lag_le30 n=93 days=37 share=0.608 lag_mean=27.59 lag_med=28.0 m3=23 m6=2 m9=68 event_net_mean=0.0304 event_net_med=0.0200 winrate=0.688 vs_complement_mean_diff=0.0020 welch_t=0.172
+CELL lag_le30 term_c025=1.6164 term_c05=1.5538 term_c10=1.4354 p10=1.4213 p90=2.0408 dd_med=-0.0733 seg1_2021_23=1.1761 seg2_2024_26=1.3014 week_t=2.174 nweeks=302 legs_med=17 y2021=0.9842 y2022=1.1141 y2023=1.0587 y2024=1.1122 y2025=1.1331 y2026=1.0327
+BIN lag_31_60 n=48 days=27 share=0.314 lag_mean=48.71 lag_med=55.5 m3=0 m6=36 m9=12 event_net_mean=0.0322 event_net_med=0.0035 winrate=0.521 vs_complement_mean_diff=0.0037 welch_t=0.286
+CELL lag_31_60 term_c025=1.6681 term_c05=1.6128 term_c10=1.5072 p10=1.4401 p90=1.7327 dd_med=-0.1285 seg1_2021_23=1.2771 seg2_2024_26=1.2344 week_t=1.763 nweeks=302 legs_med=15 y2021=1.2013 y2022=1.1174 y2023=0.9635 y2024=1.0064 y2025=0.9821 y2026=1.2674
+BIN lag_61_90 n=12 days=6 share=0.078 lag_mean=61.67 lag_med=62.0 m3=0 m6=12 m9=0 event_net_mean=0.0135 event_net_med=0.0037 winrate=0.667 vs_complement_mean_diff=-0.0175 welch_t=-1.759
+CELL lag_61_90 term_c025=1.0806 term_c05=1.0704 term_c10=1.0501 p10=1.0408 p90=1.0924 dd_med=-0.0261 seg1_2021_23=1.0860 seg2_2024_26=0.9844 week_t=1.012 nweeks=302 legs_med=4 y2021=1.0414 y2022=1.0549 y2023=1.0006 y2024=0.9844 y2025=1.0000 y2026=1.0000
+BIN lag_gt90 n=0 days=0 share=0.000 (empty bin, terminal=1 by construction)
+CELL lag_gt90 term_c025=1.0000 term_c05=1.0000 term_c10=1.0000 p10=1.0000 p90=1.0000 dd_med=0.0000 seg1_2021_23=1.0000 seg2_2024_26=1.0000 week_t=nan nweeks=302 legs_med=0 y2021=1.0000 y2022=1.0000 y2023=1.0000 y2024=1.0000 y2025=1.0000 y2026=1.0000
+WITHIN_STATMONTH_MEDIAN m3=29.0 m6=57.5 m9=29.0
+BIN within_early_le_med n=92 days=45 share=0.601 lag_mean=33.11 lag_med=28.0 m3=14 m6=25 m9=53 event_net_mean=0.0200 event_net_med=0.0103 winrate=0.587 vs_complement_mean_diff=-0.0243 welch_t=-1.945
+CELL within_early_le_med term_c025=1.4832 term_c05=1.4074 term_c10=1.2659 p10=1.3386 p90=1.4690 dd_med=-0.1396 seg1_2021_23=0.9835 seg2_2024_26=1.4227 week_t=1.385 nweeks=302 legs_med=23 y2021=1.0050 y2022=0.9725 y2023=1.0063 y2024=1.1069 y2025=1.1331 y2026=1.1344
+BIN within_late_gt_med n=61 days=25 share=0.399 lag_mean=42.59 lag_med=31.0 m3=9 m6=25 m9=27 event_net_mean=0.0443 event_net_med=0.0217 winrate=0.705 vs_complement_mean_diff=0.0243 welch_t=1.945
+CELL within_late_gt_med term_c025=1.9804 term_c05=1.9191 term_c10=1.8017 p10=1.6220 p90=2.5812 dd_med=-0.0535 seg1_2021_23=1.8006 seg2_2024_26=1.0461 week_t=2.799 nweeks=302 legs_med=14 y2021=1.2109 y2022=1.3677 y2023=1.0806 y2024=1.0112 y2025=1.0029 y2026=1.0672
+NOTE lag=pubDate-statDate calendar days; fin_bs has no reportDate column, statDate=period end (3/6/9 only in 548, no annual Dec); disclosure deadlines differ by report type so fixed bins proxy statMonth
+NOTE bin-only terminal reruns sequential single-stock on that bin subset: fewer events = more idle time and different leg count, terminal not directly comparable as per-event edge; event_net is primary, terminal secondary
+NOTE pubDate intraday time unverified; restatement write-back leakage unverified (4486 boundary); rolling OOS unverified
+formal_pass=0 (lag-bin audit only; frozen paper-only 548 unchanged, no bin adopted as filter)
