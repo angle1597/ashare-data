@@ -4419,11 +4419,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 4279. 小市值Q1组合剔极小尾部预注册一格检验：4241口径Q1内剔除市值最小5%一格（固定不调参）净终值/回撤/周t与原Q1对照，组合因子非单票不报过线。 交付 research/helper/4279_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 15:01 Q1剔市值最小5%净终值2.3508 vs原Q1 2.4461、回撤-0.4041、周t+1.7579，溢价非极小尾部独占但周t未到2，组合非单票，formal_pass=0（4279_topic）。
 4280. DAILY_2026-12-15汇总更新：4276-4279打勾/过线候选状态/当日第一优先。 交付 research/helper/4280_topic/（report.md、run.py、output.txt）。 ✅ 2026-12-15 15:01 DAILY汇总4276-4279全formal_pass=0无新单票过线、62/548纸面0/30，第一优先16:30后重跑4276，formal_pass=0（4280_topic）。
 
-4281. 62纸面信号16:30增量落地后五门正式复核（续4276）：增量落地后重跑五门，满足才入账否则HOLD如实记账不造数。 交付 research/helper/4281_topic/（report.md固定表头＋run.py＋output.txt）。
-4282. premLT20台账12-16首日扫描入账（续4277）：按4168/4183规格扫描，面板未更新则HOLD标0行不造数。 交付 research/helper/4282_topic/（report.md固定表头＋run.py＋output.txt）。
-4283. 评分板<60台账12-16首采执行（续4278）：09:00-09:25只读采集全榜，过期版整日拒绝、无可核实数据fail-closed标0行。 交付 research/helper/4283_topic/（report.md固定表头＋run.py＋output.txt）。
-4284. 小市值Q1剔极小尾部2026子段判定：4279口径2026年内净终值/回撤/周t与原Q1同窗对照，只判定不调参不改规格，组合因子非单票不报过线。 交付 research/helper/4284_topic/（report.md固定表头＋run.py＋output.txt）。
-4285. DAILY_2026-12-15汇总更新：4281-4284打勾/过线候选状态/当日第一优先。 交付 research/helper/4285_topic/（report.md、run.py、output.txt）。
+4281. 62纸面信号16:30增量落地后五门正式复核（续4276）：增量落地后重跑五门，满足才入账否则HOLD如实记账不造数。 交付 research/helper/4281_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 15:13 已收盘未到16:30增量PRE_1630五门0/5继续HOLD（面板至12-14、isST缺4日12766行、影子3只未核实），纸面0/30，16:30后重跑，formal_pass=0（4281_topic）。
+4282. premLT20台账12-16首日扫描入账（续4277）：按4168/4183规格扫描，面板未更新则HOLD标0行不造数。 交付 research/helper/4282_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 15:13 premLT20首日未到HOLD（面板至12-08、日线至12-14均未达≥12-15门槛），入账0行台账0行不造数，formal_pass=0（4282_topic）。
+4283. 评分板<60台账12-16首采执行（续4278）：09:00-09:25只读采集全榜，过期版整日拒绝、无可核实数据fail-closed标0行。 交付 research/helper/4283_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 15:13 评分板12-16首采窗未到TARGET_WINDOW_NOT_YET_OPEN fail-closed 0行collect_days=0，不提前采不回填，formal_pass=0（4283_topic）。
+4284. 小市值Q1剔极小尾部2026子段判定：4279口径2026年内净终值/回撤/周t与原Q1同窗对照，只判定不调参不改规格，组合因子非单票不报过线。 交付 research/helper/4284_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 15:13 Q1剔极小尾部2026净终值0.8860 vs原Q1 0.8863、回撤-0.2707 vs -0.2737、周t -0.3196 vs -0.3108，剔尾救不了2026子段失效在Q1整体，组合非单票，formal_pass=0（4284_topic）。
+4285. DAILY_2026-12-15汇总更新：4281-4284打勾/过线候选状态/当日第一优先。 交付 research/helper/4285_topic/（report.md、run.py、output.txt）。 ✅ 2026-12-15 15:13 DAILY汇总4281-4284全formal_pass=0无新单票过线、62/548纸面0/30，第一优先16:30后重跑4281，formal_pass=0（4285_topic）。
 
 4301. Q1剔极小尾部5%档位邻域（剔3%/5%/8%）净终值与周t对照，仅描述不选优：固定口径、含退市、T+1、三档成本、两段、对照组、按周t值，只判定不调参不报过线造数。 交付 research/helper/4301_topic/（report.md固定表头＋run.py＋output.txt）。
 4302. 小市值Q1容量估算：按各票日成交额1%/2%参与率测可容纳资金量：固定口径、含退市、T+1、三档成本、两段、对照组、按周t值，只判定不调参不报过线造数。 交付 research/helper/4302_topic/（report.md固定表头＋run.py＋output.txt）。
