@@ -1,0 +1,36 @@
+kill_gate one-sided slip > 0.150% (4819: strict >, =0.15% no mark; 4871: median>0.15% downgrade)
+
+== 62爆发日 T0@0.5%cost=2.7307 N=未核实/HOLD
+  s=0.150% Ncrit_buy(->1.5)=399.7 Ncrit_both=199.7
+  s=0.200% Ncrit_buy(->1.5)=299.8 Ncrit_both=149.8
+  s=0.300% Ncrit_buy(->1.5)=200.0 Ncrit_both=99.8
+  illustr N=100 crit_buy=0.601% crit_both=0.300% T@gate_buy=2.3506
+  illustr N=200 crit_buy=0.300% crit_both=0.150% T@gate_buy=2.0234
+  illustr N=300 crit_buy=0.200% crit_both=0.100% T@gate_buy=1.7418
+  illustr N=400 crit_buy=0.150% crit_both=0.075% T@gate_buy=1.4993
+  note: record 0.2% one-sided halves already fail (4871); whether 0.15% passes halves 未核实; N unknown so no single critical
+
+== 548 T0@0.5%cost=1.9259 N=29
+  critical buy-only s*(->1.5)=0.866%/roundtrip  ratio_to_gate=5.770
+  critical both-side s*(->1.5)=0.431%/leg      ratio_to_gate=2.873
+  critical buy-only s*(->1.0)=2.286%/roundtrip
+  s=0.070% buy_only_T=1.8872 both_T=1.8493 gate_trigger_median=0
+  s=0.100% buy_only_T=1.8709 both_T=1.8174 gate_trigger_median=0
+  s=0.150% buy_only_T=1.8440 both_T=1.7654 gate_trigger_median=0
+  s=0.200% buy_only_T=1.8175 both_T=1.7150 gate_trigger_median=1
+  s=0.300% buy_only_T=1.7657 both_T=1.6183 gate_trigger_median=1
+  verdict: critical>gate: kill gate triggers before 1.5 breaks
+
+== 632 T0@0.5%cost=1.5274 N=26
+  critical buy-only s*(->1.5)=0.070%/roundtrip  ratio_to_gate=0.464
+  critical both-side s*(->1.5)=0.035%/leg      ratio_to_gate=0.232
+  critical buy-only s*(->1.0)=1.642%/roundtrip
+  s=0.070% buy_only_T=1.4999 both_T=1.4728 gate_trigger_median=0
+  s=0.100% buy_only_T=1.4882 both_T=1.4500 gate_trigger_median=0
+  s=0.150% buy_only_T=1.4690 both_T=1.4128 gate_trigger_median=0
+  s=0.200% buy_only_T=1.4501 both_T=1.3765 gate_trigger_median=1
+  s=0.300% buy_only_T=1.4130 both_T=1.3068 gate_trigger_median=1
+  verdict: critical<gate: breaks 1.5 BEFORE kill gate triggers
+
+paper_ledger=0/30 booked=0 formal_pass=0
+ALL_ASSERTIONS=PASS
