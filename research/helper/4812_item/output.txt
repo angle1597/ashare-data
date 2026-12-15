@@ -1,0 +1,45 @@
+DATA rows=2319620 codes=3282 range=2023-12-12..2026-12-15
+PROXY last_row<2026-11-01 n=87 share=0.0265 (代理,未核实真实退市日)
+WEEKS formations=151 2024-01-12..2026-12-11 seg_split=2025-07-01
+
+S1_eq 周频主板等权(全池)
+  weeks=151 avg_n incl=3180.6 sur=3148.9 avg_proxy_in_incl=31.66 avg_traded incl=0.047 sur=0.046
+  TERM@0.5% incl=1.1482 survivor=1.1796 diff(sur-inc)=+0.0314 ratio=1.0274
+  SEG1(<2025-07-01,w=76) incl=1.1559 sur=1.1809 diff=+0.0250 ratio=1.0216
+  SEG2(>=2025-07-01,w=75) incl=0.9933 sur=0.9990 diff=+0.0056 ratio=1.0056
+  maxDD incl=-0.2841 sur=-0.2829 paired_logdiff_t=4.290
+  cost=0.0025 term incl=1.1688 sur=1.2005 diff=+0.0317
+  cost=0.0050 term incl=1.1482 sur=1.1796 diff=+0.0314
+  cost=0.0100 term incl=1.1081 sur=1.1390 diff=+0.0309
+  year 2024 incl=0.9876 sur=1.0042 diff=+0.0166
+  year 2025 incl=1.4279 sur=1.4386 diff=+0.0107
+  year 2026 incl=0.8143 sur=0.8165 diff=+0.0023
+
+S2_lowturn 低换手冷门池周频(isST=0,close>=3,20日均换手<=20%分位)
+  weeks=151 avg_n incl=572.2 sur=570.4 avg_proxy_in_incl=1.83 avg_traded incl=0.188 sur=0.188
+  TERM@0.5% incl=1.1425 survivor=1.1424 diff(sur-inc)=-0.0000 ratio=1.0000
+  SEG1(<2025-07-01,w=76) incl=1.1428 sur=1.1436 diff=+0.0007 ratio=1.0006
+  SEG2(>=2025-07-01,w=75) incl=0.9997 sur=0.9990 diff=-0.0007 ratio=0.9993
+  maxDD incl=-0.1778 sur=-0.1780 paired_logdiff_t=-0.031
+  cost=0.0025 term incl=1.2267 sur=1.2266 diff=-0.0001
+  cost=0.0050 term incl=1.1425 sur=1.1424 diff=-0.0000
+  cost=0.0100 term incl=0.9909 sur=0.9909 diff=-0.0000
+  year 2024 incl=1.0597 sur=1.0601 diff=+0.0004
+  year 2025 incl=1.2013 sur=1.2019 diff=+0.0006
+  year 2026 incl=0.8974 sur=0.8967 diff=-0.0008
+
+S3_rev5 5日跌幅最大五分位反转周频(ret5<=20%分位)
+  weeks=151 avg_n incl=637.0 sur=630.6 avg_proxy_in_incl=11.46 avg_traded incl=1.546 sur=1.549
+  TERM@0.5% incl=0.3134 survivor=0.3429 diff(sur-inc)=+0.0294 ratio=1.0939
+  SEG1(<2025-07-01,w=76) incl=0.5838 sur=0.6254 diff=+0.0416 ratio=1.0712
+  SEG2(>=2025-07-01,w=75) incl=0.5369 sur=0.5483 diff=+0.0114 ratio=1.0212
+  maxDD incl=-0.6905 sur=-0.6614 paired_logdiff_t=4.954
+  cost=0.0025 term incl=0.5638 sur=0.6175 diff=+0.0537
+  cost=0.0050 term incl=0.3134 sur=0.3429 diff=+0.0294
+  cost=0.0100 term incl=0.0962 sur=0.1050 diff=+0.0088
+  year 2024 incl=0.5835 sur=0.6152 diff=+0.0317
+  year 2025 incl=1.0187 sur=1.0470 diff=+0.0283
+  year 2026 incl=0.5273 sur=0.5323 diff=+0.0050
+
+FORMAL_PASS 0 (偏差量测, 非策略过线判定)
+WROTE report.md
