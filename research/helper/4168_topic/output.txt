@@ -1,0 +1,11 @@
+LEDGER_TEMPLATE fields=38 header_only=True real_rows=0 start>=2026-12-16 file=ledger_template.csv
+FIELDS event_id,announce_date,code,art_code,title_group,cap_yuan,amt_high_wan,amt_low_wan,ref_close,ref_close_date,premium,prem_lt20_flag,hard_anomaly,dedup_status,entry_date,entry_eligible,entry_sealed_lu,entry_close,entry_week,entry_mktcap_yuan,exclude_reason,h20_due_date,h20_exit_date,h20_exit_close,h20_stock_ret,h20_ctrl_ret,h20_excess,h20_status,h60_due_date,h60_exit_date,h60_exit_close,h60_stock_ret,h60_ctrl_ret,h60_excess,h60_status,source_ref,recorded_at,notes
+DRY_RUN synthetic_only=True not_real_events=True not_written_to_csv=True calendar=weekday_synthetic_not_trading_calendar
+DRYRUN tag=DRYRUN-1_LT20 announce_date=2026-12-16 code=600000 cap_yuan=11.0 ref_close=10.0 premium=0.1 prem_lt20_flag=1 entry_date_synthetic=2026-12-17 h20_due_synthetic=2027-01-14 h60_due_synthetic=2027-03-11 status=pending_tracking
+DRYRUN tag=DRYRUN-2_EQ20_boundary announce_date=2026-12-18 code=000001 cap_yuan=12.0 ref_close=10.0 premium=0.2 prem_lt20_flag=0 entry_date_synthetic=2026-12-21 h20_due_synthetic=2027-01-18 h60_due_synthetic=2027-03-15 status=pending_tracking
+DRYRUN tag=DRYRUN-3_missing_cap announce_date=2026-12-16 code=002001 cap_yuan=None ref_close=10.0 premium=None prem_lt20_flag=NA entry_date_synthetic=2026-12-17 h20_due_synthetic=2027-01-14 h60_due_synthetic=2027-03-11 status=excluded_missing_cap
+DRY_RUN checks: lt20_flag=1 eq20_flag=0 missing_cap=NA_fail_closed due_offset=H20/H60_after_entry all_pass=True
+CRITERIA min_n_each_horizon=60 min_entry_weeks_each_horizon=40 retain: excess_mean<0 both H, weekly_t<=-1.0 both H, announce_median_split 4cells<0, premGE20_excess>premLT20_excess both H
+CRITERIA judge_once_after_last_h60_complete=True no_midway_rule_change=True no_threshold_scan=True formal_pass=0
+REAL_LEDGER rows=0 (2026-12-16起新公告才入账; 本日2026-12-15尚无真实样本)
+formal_pass=0 (排雷纸面验证台账规格, 非买入信号, 未过线只写文件)
