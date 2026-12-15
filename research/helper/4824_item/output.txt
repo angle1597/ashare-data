@@ -1,0 +1,45 @@
+data=/home/hatch/workspace/data-3y/ashare_mainboard_daily_20231212_20261211.csv.gz sha256=64e1b1694c28490b6a6f72112ba4a1d6ea826df81d35f464fe195be243c8caa1
+rows=2319620 codes=3282 dates=2023-12-12..2026-12-15 ndays=729
+missing: {'date': 0, 'code': 0, 'open': 0, 'high': 0, 'low': 0, 'close': 0, 'amount': 18085, 'prev_close': 793, 'isST': 15957, 'turnover': 18085}
+missing_tail_2026-12-09+:
+             isST  amount  turnover
+date                              
+2026-12-09  3192    3192      3192
+2026-12-10  3192    3192      3192
+2026-12-11  3191    3191      3191
+2026-12-14  3191    3191      3191
+2026-12-15  3191    3191      3191
+funnel all_rows: 2319620
+funnel feature_complete_pos60_prior10_turnpct: 2093978
+cum_funnel all_rows: 2319620
+cum_funnel feature_complete: 2093978
+cum_funnel isST0_failclosed: 2026139
+cum_funnel close>=3: 1911452
+cum_funnel amount_turnover_present_pos: 1911452
+gate stages within base=1911452: pos60<=0.3 704999, +prior10<=0 547391, +turnpct[0.6,0.9] 98483
+pool: raw=98483 no_entry_or_exit=1344 sealed_limitup_entry=34 entry_isST_or_amount_missing_failclosed=17 open_at_limit_not_sealed_kept=51 executable=97088
+pool: entry_gap>7d=215 exit_gap>21d=3991 signal_dates=2024-03-13 00:00:00..2026-11-30 00:00:00
+base_control: raw=1911452 no_entry_or_exit=17045 sealed_limitup_entry=2652 entry_isST_or_amount_missing_failclosed=121 open_at_limit_not_sealed_kept=5517 executable=1891634
+base_control: entry_gap>7d=14675 exit_gap>21d=112029 signal_dates=2024-03-13 00:00:00..2026-11-30 00:00:00
+pool_raw signals=98483 unique_codes=3097 days_with_pool=661 per_day mean=148.99 med=85.0 p10=21.0 p90=342.0 max=1151
+pool_exec signals=97088 unique_codes=3097 days=655 per_day_exec mean=148.23 med=84.0 max=1150; share_of_base_exec=5.1325%
+latest base date=2026-12-08 gate_raw_on_latest_base_date=66 (2026-12-09+ isST/amount/turnover missing -> fail-closed 0, not a signal)
+gate feature medians: {'pos60': 0.1279069767441862, 'prior10': -0.061020951593977524, 'turn_pct60': 0.7333333333333333, 'close': 10.14}
+cost=0.0025 n=97088 mean=0.006650 med=-0.001379 p10=-0.092472 p25=-0.046963 p75=0.047129 p90=0.113994 pos=0.4909 hit50=0.001514 le-20=0.0071
+cost=0.0050 n=97088 mean=0.004127 med=-0.003882 p10=-0.094747 p25=-0.049351 p75=0.044505 p90=0.111202 pos=0.4746 hit50=0.001473 le-20=0.0075
+cost=0.0100 n=97088 mean=-0.000918 med=-0.008888 p10=-0.099296 p25=-0.054129 p75=0.039256 p90=0.105618 pos=0.4426 hit50=0.001360 le-20=0.0082
+base_control net0.005 n=1891634 mean=-0.000325 med=-0.007696 pos=0.4537 hit50=0.003116
+excess_vs_sameday_base net0.005 mean=0.002429 med=-0.007604 pos=0.4412
+weekly pool net0.005 weeks=141 mean_week=0.005014 med_week=0.006447 t=1.3023 compounded_terminal_overlapping_approx=1.7585 mdd_weekly=-0.4491
+weekly excess weeks=141 mean_week=0.002178 t=1.5377
+weekly base net0.005 weeks=142 mean_week=-0.000208 t=-0.0549 compounded=0.8427 mdd=-0.5632
+weekly cost=0.0025 t=1.9532 compounded_terminal=2.5050
+weekly cost=0.0050 t=1.3023 compounded_terminal=1.7585
+weekly cost=0.0100 t=-0.0094 compounded_terminal=0.8643
+first_half <=/>2025-07-22 n=36063 mean=0.018231 med=0.003344 p10=-0.076442 p90=0.135463 pos=0.5215 hit50=0.001276 weekly_t=1.9755 excess_weekly_t=1.4993 compounded=2.1417 dates=2024-03-13..2025-07-22
+second_half <=/>2025-07-22 n=61025 mean=-0.004207 med=-0.008231 p10=-0.105145 p90=0.096489 pos=0.4468 hit50=0.001590 weekly_t=-0.4911 excess_weekly_t=0.3786 compounded=0.8113 dates=2025-07-23..2026-11-30
+year 2024 n=22423 mean=0.009553 med=-0.011180 pos=0.4370 hit50=0.001115
+year 2025 n=23763 mean=0.023360 med=0.010777 pos=0.5973 hit50=0.001852
+year 2026 n=50902 mean=-0.007241 med=-0.011971 pos=0.4339 hit50=0.001454
+CONCLUSION: 冻结门池子可执行97088笔(日均148.2只, 占合格池5.13%), T+1开盘入场持有10日0.5%成本后中位-0.39%、均值0.41%、+50%命中0.15%、同日对照超额均值0.24%但中位-0.76%(按周t=1.54)、后半中位-0.82%; 只记录分布, 追涨证伪、不作买信号, formal_pass=0。
+wrote report.md
