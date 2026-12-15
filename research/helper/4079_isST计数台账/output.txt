@@ -1,0 +1,33 @@
+4079 isST快照连续计数台账首版 (只记账不启用信号 paper only formal_pass=0)
+SPEC source=4037_equivalence_v1+4043_duty_v1+4072_snapshot_2026-12-15 n_consecutive=20 quota_total_ge=3 quota_each_dir_ge=1 mismatch_max=0 coverage_min=0.999 pending_no_increment_no_unlock_no_clear=1 missing_mismatch_unexplained_clear=1 non_trading_no_count_no_break=1 calendar_unverified_no_count=1 one_row_per_date=1 no_backfill=1
+TABLE_COLUMNS date|calendar|universe|covered|coverage|name_has_ST|hard_gate|baostock_compare|mismatch|unexplained|only_baostock|transitions_up|transitions_down|verdict|consecutive_after|quota_up|quota_down|quota_total|quota_met|unlocked|evidence
+SOURCE_4072 snapshot_date=2026-12-15 covered=3191/3191 coverage=1.0000 name_has_ST1=139 name_has_ST0=3052 hard_gate_pass=1 requests=40 triggered_403_429=0 consecutive_pass_real=0 day_verdict=pending_baostock calendar_unverified=1 sha256=bed2977b3abb8e6f452e366a61f5df8b651af5670a0178eda0fef6fe56fb16ff
+SOURCE_4037 N=20 min_transitions=3 min_each_direction=1 max_mismatch=0 consecutive_pass_days=0 signal_enabled=0
+SOURCE_4043 primary_run=08:45 retry_max=3 retry_403_429=0 coverage_min=0.999 missing_mismatch_clear=1 consecutive_real=0
+LEDGER date=2026-12-15 calendar=unverified universe=3191 covered=3191 coverage=3191/3191=1.0000 name_has_ST=139 hard_gate=1 baostock_compare=pending mismatch=NA unexplained=NA only_baostock=NA transitions_up=NA transitions_down=NA verdict=pending_no_increment_no_unlock_no_clear consecutive_after=0 quota_up=0 quota_down=0 quota_total=0 quota_met=0 unlocked=0 evidence=4072_snapshot_sha256_bed2977b_same_day_4033_diff0
+REAL_LEDGER rows=1 pass_days=0 pending_days=1 fail_days=0 clears=0 consecutive=0 quota_up=0 quota_down=0 quota_total=0 unlocked=0
+UNLOCK_PROGRESS consecutive=0/20 remaining_pass_days=20 quota_total=0/3 quota_up=0/1 quota_down=0/1 progress_consecutive_pct=0.0 unlocked=0 signal_enabled=0
+ASSERT_OK seed_pending_consecutive0_quota0_locked
+ASSERT_OK seed_coverage_3191of3191_ST139
+DRY_A consecutive=20 quota_up=2 quota_down=1 unlocked=1
+ASSERT_OK dryA_20pass_quota3_unlocks
+DRY_A2_day20 consecutive=20 quota_total=2 unlocked=0
+ASSERT_OK dryA2_quota2_day20_locked
+DRY_A2_day21 consecutive=21 quota_total=3 unlocked=1
+ASSERT_OK dryA2_extend_day21_unlocks
+ASSERT_OK dry_quota_3up0down_locked
+DRY_B_missing consecutive=0 quota_total=0 clears=1
+ASSERT_OK dryB_missing_clears_streak_and_quota
+ASSERT_OK dryB_restart_from1
+ASSERT_OK dry_clear_coverage
+ASSERT_OK dry_clear_mismatch
+ASSERT_OK dry_clear_unexplained
+ASSERT_OK dry_clear_only_baostock
+ASSERT_OK dry_pending_no_increment_quota_not_counted
+ASSERT_OK dry_non_trading_no_break
+ASSERT_OK dry_calendar_unverified_no_count_no_clear
+ASSERT_OK dry_post_unlock_mismatch_revokes
+ASSERT_OK dry_reject_duplicate_date
+ASSERT_OK dry_reject_out_of_order
+DRYRUN asserts_passed=18 synthetic_rows_merged_into_real=0
+SUMMARY real_rows=1 consecutive=0/20 quota=0/3 quota_up=0/1 quota_down=0/1 pending=1 unlocked=0 signal_enabled=0 formal_pass=0
