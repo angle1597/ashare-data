@@ -1,0 +1,36 @@
+4161 真实ST剔除审计 (paper only, 不下单, formal_pass=0)
+A_SNAPSHOT file=4138_task/snapshot_2026-12-15_4138.csv rows=3191 sha256=ff59354cf7ef4d05e0f1daa5c75594f470b07f50d916e6cdd4ec27114b22160f
+A_SNAPSHOT dates=['2026-12-15'] sources=['sina_hq_name_snapshot'] fetch_ts_min=2026-12-15T11:09:13+08:00 fetch_ts_max=2026-12-15T11:10:20+08:00
+A_SNAPSHOT dup_symbol=0 name_empty=0 name_has_ST1=139 name_has_ST0=3052 recompute_mismatch=0
+A_SNAPSHOT starST_prefix=65 ST_prefix=74 ST_not_prefix=0[]
+A_COMPARE 4033_task/snapshot_2026-12-15.csv rows=3191 name_has_ST1=139 st_symdiff_vs_4138=0
+A_COMPARE 4072_task/snapshot_2026-12-15.csv rows=3191 name_has_ST1=139 st_symdiff_vs_4138=0
+A_COMPARE 4083_task/snapshot_2026-12-15_run2.csv rows=3191 name_has_ST1=139 st_symdiff_vs_4138=0
+A_COMPARE 4113_task/snapshot_2026-12-15_midday.csv rows=3191 name_has_ST1=139 st_symdiff_vs_4138=0
+A_COMPARE 4119_task/snapshot_2026-12-15_afternoon.csv rows=3191 name_has_ST1=139 st_symdiff_vs_4138=0
+A_COMPARE 4123_task/snapshot_2026-12-15_evening.csv rows=3191 name_has_ST1=139 st_symdiff_vs_4138=0
+A_COMPARE 4133_task/snapshot_2026-12-15_late.csv rows=3191 name_has_ST1=139 st_symdiff_vs_4138=0
+B_BS_ALIGNED file=18w-work/bs_aligned_v2.npz shape=(1500, 3446) days=2020-09-28..2026-12-08 syms=3446
+B_BS_DAY date=2026-12-01 isST1=140 isST0=3306
+B_BS_DAY date=2026-12-02 isST1=140 isST0=3306
+B_BS_DAY date=2026-12-03 isST1=139 isST0=3307
+B_BS_DAY date=2026-12-04 isST1=140 isST0=3306
+B_BS_DAY date=2026-12-07 isST1=140 isST0=3306
+B_BS_DAY date=2026-12-08 isST1=140 isST0=3306
+B_BS_TRANSITIONS dai_mao_0to1_events=400 zhai_mao_1to0_events=474 ever_ST_syms=546 note=逐日变化证明非现名回填(现名回填则transitions=0)
+B_VS_A last_bs_date=2026-12-08 bs_isST1=140 snap_name_ST1=139 both=138 bs_only=['sz002305', 'sz002717'] snap_only=['sh603778'] note=时点差2026-12-08vs2026-12-15,差异含真实戴摘帽与口径差,未逐只核实不归因
+C_PANEL file=data-3y/ashare_mainboard_daily_20231212_20261211.csv.gz days=2023-12-12..2026-12-14 ndays=728 syms_ever=3282
+C_PANEL_DAY date=2026-12-03 rows=3193 isST1=139 isST0=3054 isST_blank=0 sources={'local_v2_cache': 3193}
+C_PANEL_DAY date=2026-12-04 rows=3193 isST1=140 isST0=3053 isST_blank=0 sources={'local_v2_cache': 3193}
+C_PANEL_DAY date=2026-12-07 rows=3193 isST1=140 isST0=3053 isST_blank=0 sources={'local_v2_cache': 3193}
+C_PANEL_DAY date=2026-12-08 rows=3192 isST1=140 isST0=3052 isST_blank=0 sources={'local_v2_cache': 3192}
+C_PANEL_DAY date=2026-12-09 rows=3192 isST1=0 isST0=0 isST_blank=3192 sources={'sina_kline': 3192}
+C_PANEL_DAY date=2026-12-10 rows=3192 isST1=0 isST0=0 isST_blank=3192 sources={'sina_kline': 3192}
+C_PANEL_DAY date=2026-12-11 rows=3191 isST1=0 isST0=0 isST_blank=3191 sources={'sina_kline': 3191}
+C_PANEL_DAY date=2026-12-14 rows=3191 isST1=0 isST0=0 isST_blank=3191 sources={'sina_kline': 3191}
+C_PANEL_BLANK days_with_blank_isST=['2026-12-09', '2026-12-10', '2026-12-11', '2026-12-14'] blank_rows_total=12766 note=新浪补数段无isST字段留空未冒充(manifest)
+D_GAP file=data-3y/gap_20261214.csv header=date,symbol,open,high,low,close,volume_shares,prev_close rows=3191 has_isST_col=False
+PIT_VERDICT baostock_aligned_isST_PIT_until=2026-12-08 panel_isST_blank_from=2026-12-09 gap_2026-12-14_no_isST=1 name_snapshot_only_current_2026-12-15_not_backfillable=1
+EXCLUSION_RULE 真实剔除只能用当日PIT isST; 2026-12-09起无PIT isST时fail-closed(不进槽/标未核实), 禁现名删历史(幸存者偏差)
+SUMMARY snap_ST1=139 bs_last_ST1=140 both=138 bs_only=2 snap_only=1 transitions_up=400 down=474 ever_ST=546 formal_pass=0
+formal_pass=0
