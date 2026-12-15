@@ -1,0 +1,41 @@
+DATA panel T=1500 N=3446 2020-09-28..2026-12-08 trials=6 (2groups x 2horizons + 2 diffs; main horizon=10d fixed)
+FUNNEL ann_buyback=4838 stage={'done': 130, 'other': 1941, 'plan': 2646, 'progress': 121}
+FUNNEL_AUDIT stage=plan n=2646 codes=1241 title_kw={'进展': 0, '实施': 77, '完成': 0, '提议': 346, '调整': 98, '注销': 125, '意见': 113, '限制性': 101, '报告书': 229}
+FUNNEL_AUDIT stage=progress n=121 codes=26 title_kw={'进展': 121, '实施': 97, '完成': 0, '提议': 1, '调整': 1, '注销': 0, '意见': 0, '限制性': 0, '报告书': 1}
+FUNNEL_AUDIT stage=done n=130 codes=85 title_kw={'进展': 6, '实施': 108, '完成': 67, '提议': 0, '调整': 1, '注销': 22, '意见': 0, '限制性': 15, '报告书': 0}
+FUNNEL_AUDIT stage=other n=1941 codes=1154 title_kw={'进展': 0, '实施': 0, '完成': 0, '提议': 0, '调整': 0, '注销': 5, '意见': 0, '限制性': 0, '报告书': 1941}
+FUNNEL A_plan_first raw=2646
+FUNNEL A_plan_first after_title_excl=2076 excl=570
+FUNNEL A_plan_first dedup_same_code_day=2061
+FUNNEL A_plan_first entry_eligible=1759 drops={'ineligible_at_entry': 219, 'suppress_10td': 37, 'sealed_lu_at_entry': 46} codes=1056
+FUNNEL B_progress_done raw=251
+FUNNEL B_progress_done after_title_excl=236 excl=15
+FUNNEL B_progress_done dedup_same_code_day=236
+FUNNEL B_progress_done entry_eligible=213 drops={'ineligible_at_entry': 11, 'suppress_10td': 10, 'sealed_lu_at_entry': 2} codes=93
+FUNNEL B split progress=109 done=104
+== HOLD 10d MAIN ==
+MEASURE hold=10 A_n=1726 A_drops={'no_exit': 33} B_n=212 B_drops={'no_exit': 1}
+A_plan_hold10 n=1726 weeks=278 excess05_mean=0.0015 median=-0.0081 p10=-0.0768 p90=0.0884 win_excess=0.4351 net05_mean=0.0199 hit50_net=0.0012 excess025_mean=0.0040 excess10_mean=-0.0035
+A_plan_hold10 seg2021-23 n=639 mean=-0.0054 seg2024-26 n=1087 mean=0.0055 weekly_t=-1.3121 weekly_mean=-0.0032 event_t=0.7818
+A_plan_hold10 yearly 2021:n143,m-0.0058 2022:n227,m-0.0037 2023:n269,m-0.0067 2024:n548,m0.0091 2025:n246,m-0.0005 2026:n293,m0.0039
+B_progdone_hold10 n=212 weeks=115 excess05_mean=-0.0101 median=-0.0189 p10=-0.0789 p90=0.0721 win_excess=0.3821 net05_mean=-0.0041 hit50_net=0.0000 excess025_mean=-0.0076 excess10_mean=-0.0151
+B_progdone_hold10 seg2021-23 n=59 mean=-0.0037 seg2024-26 n=153 mean=-0.0125 weekly_t=-1.7790 weekly_mean=-0.0102 event_t=-2.2108
+B_progdone_hold10 yearly 2021:n13,m0.0236 2022:n23,m-0.0021 2023:n23,m-0.0208 2024:n64,m-0.0090 2025:n55,m-0.0151 2026:n34,m-0.0150
+B_progress_only_hold10 n=108 weeks=61 excess05_mean=-0.0121 median=-0.0154 p10=-0.0841 p90=0.0531 win_excess=0.3981 net05_mean=-0.0065 hit50_net=0.0000 excess025_mean=-0.0096 excess10_mean=-0.0171
+B_progress_only_hold10 seg2021-23 n=31 mean=-0.0166 seg2024-26 n=77 mean=-0.0102 weekly_t=-1.8480 weekly_mean=-0.0114 event_t=-2.1887
+B_progress_only_hold10 yearly 2021:n8,m-0.0057 2022:n9,m-0.0205 2023:n14,m-0.0203 2024:n36,m-0.0050 2025:n28,m-0.0161 2026:n13,m-0.0121
+B_done_only_hold10 n=104 weeks=79 excess05_mean=-0.0080 median=-0.0236 p10=-0.0715 p90=0.0867 win_excess=0.3654 net05_mean=-0.0016 hit50_net=0.0000 excess025_mean=-0.0055 excess10_mean=-0.0130
+B_done_only_hold10 seg2021-23 n=28 mean=0.0105 seg2024-26 n=76 mean=-0.0149 weekly_t=-1.0582 weekly_mean=-0.0082 event_t=-1.0923
+B_done_only_hold10 yearly 2021:n5,m0.0707 2022:n14,m0.0097 2023:n9,m-0.0217 2024:n28,m-0.0141 2025:n27,m-0.0140 2026:n21,m-0.0169
+DIFF hold=10 A_minus_B_excess05_mean=0.0116 welch_t=2.3415 weekly_means_diff=0.0071 weekly_welch_t=1.1336 (weeks A=278 B=115)
+== HOLD 20d descriptive ==
+MEASURE hold=20 A_n=1692 A_drops={'no_exit': 67} B_n=210 B_drops={'no_exit': 3}
+A_plan_hold20 n=1692 weeks=276 excess05_mean=0.0032 median=-0.0081 p10=-0.1093 p90=0.1152 win_excess=0.4580 net05_mean=0.0309 hit50_net=0.0071 excess025_mean=0.0057 excess10_mean=-0.0018
+A_plan_hold20 seg2021-23 n=639 mean=-0.0118 seg2024-26 n=1053 mean=0.0122 weekly_t=-1.2010 weekly_mean=-0.0043 event_t=1.2178
+A_plan_hold20 yearly 2021:n143,m-0.0167 2022:n227,m-0.0067 2023:n269,m-0.0136 2024:n548,m0.0147 2025:n246,m0.0116 2026:n259,m0.0078
+B_progdone_hold20 n=210 weeks=113 excess05_mean=-0.0083 median=-0.0138 p10=-0.1197 p90=0.0831 win_excess=0.4000 net05_mean=0.0081 hit50_net=0.0095 excess025_mean=-0.0058 excess10_mean=-0.0133
+B_progdone_hold20 seg2021-23 n=59 mean=-0.0152 seg2024-26 n=151 mean=-0.0056 weekly_t=-0.7347 weekly_mean=-0.0075 event_t=-1.0643
+B_progdone_hold20 yearly 2021:n13,m0.0207 2022:n23,m-0.0140 2023:n23,m-0.0366 2024:n64,m-0.0077 2025:n55,m-0.0139 2026:n32,m0.0129
+DIFF hold=20 A_minus_B_excess05_mean=0.0114 welch_t=1.3943 weekly_means_diff=0.0032 weekly_welch_t=0.2988 (weeks A=276 B=113)
+EVENTS_CSV rows=3840
+formal_pass=0 (event-study comparison, not a 5-line portfolio candidate; B stage coverage incomplete, see audit)
