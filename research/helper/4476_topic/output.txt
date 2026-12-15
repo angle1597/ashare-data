@@ -1,0 +1,17 @@
+DATA panel T=1500 N=3446 2020-09-28..2026-12-08 arms=4 trials_new=3 (prespecified: epsTTM>=0 primary, netProfit>=0 sensitivity, epsTTM<0 diagnostic; baseline is replica, all arms reported)
+WINDOW 2021-01-04..2026-11-30 days=1431 universe=mainboard PIT_isST<0.5 incl_delisted_in_panel entry=close_t(signal_t-1) exit=close_t+10_deferred_if_limitdown_or_halted T+1_by_construction
+FIN rows=110761 pubDate 2018-04-04..2026-11-02 statDate 2018-03-31..2026-09-30 epsTTM_nan=187 netProfit_nan=81
+FIN codes_in_panel=3397 pit_rule=pubDate<=signal_day(t-1), max statDate among disclosed, first-disclosure per statDate, missing=fail_closed_in_treatment
+FUNNEL has_fin candidates=6258/6258 share=1.0000 cand_days_nonempty=1182/1388
+FUNNEL epsTTM>=0 candidates=4055/6258 share=0.6480 cand_days_nonempty=1087/1388
+FUNNEL netProfit>=0 candidates=4158/6258 share=0.6644 cand_days_nonempty=1079/1388
+FUNNEL epsTTM<0 candidates=2203/6258 share=0.3520 cand_days_nonempty=869/1388
+FUNNEL baseline candidates=6258 cand_days_nonempty=1182/1388 burst_days_excluded=42
+REPLICA_OK 62 baseline=2.7307
+ARM A_baseline_nofin candidates=6258 cand_days=1182 entries_med=914 term_c025=3.5975 term_c05=2.7307 term_c10=1.5725 p10=2.1614 p90=3.7849 dd_med=-0.2797 seg21-23=1.5217 seg24-26=1.7811 yr=2021:1.1985,2022:1.1892,2023:1.0966,2024:1.1323,2025:1.6752,2026:0.9298 week_t=1.819 nweeks=302 diff_vs_A_med=nan diff_vs_A_paired_t=nan
+ARM B_epsTTM>=0 candidates=4055 cand_days=1087 entries_med=811 term_c025=3.5379 term_c05=2.7502 term_c10=1.6641 p10=2.2239 p90=3.9080 dd_med=-0.1991 seg21-23=1.6485 seg24-26=1.6212 yr=2021:1.2592,2022:1.1379,2023:1.1461,2024:1.0239,2025:1.5169,2026:1.0260 week_t=2.095 nweeks=302 diff_vs_A_med=-0.0031 diff_vs_A_paired_t=0.042
+ARM C_netProfit>=0 candidates=4158 cand_days=1079 entries_med=825 term_c025=3.3850 term_c05=2.6516 term_c10=1.6286 p10=2.2371 p90=3.3301 dd_med=-0.2198 seg21-23=1.5848 seg24-26=1.7103 yr=2021:1.2153,2022:1.1228,2023:1.1511,2024:0.9744,2025:1.6836,2026:1.0195 week_t=2.000 nweeks=302 diff_vs_A_med=0.0283 diff_vs_A_paired_t=-0.022
+ARM D_epsTTM<0_only candidates=2203 cand_days=869 entries_med=528 term_c025=2.3643 term_c05=1.9747 term_c10=1.4009 p10=1.8998 p90=2.2066 dd_med=-0.2181 seg21-23=1.2633 seg24-26=1.5869 yr=2021:0.9972,2022:1.2579,2023:1.0063,2024:1.1401,2025:1.3436,2026:1.0331 week_t=1.757 nweeks=302 diff_vs_A_med=-0.7125 diff_vs_A_paired_t=-6.510
+NOTE marginal-contribution audit only; burst count uses pre-filter candidate count (4471 rule unchanged); percentiles computed on unfiltered elig universe
+NOTE rolling-OOS: none true; 62 itself is in-sample-inspired (burst-day variant), segments/yearly are pseudo-OOS description only; fin filter is prespecified discipline, not fitted here, but that does not make arm B out-of-sample validated
+formal_pass=0 (marginal-contribution audit; no five-line/split-half pass claimed, paper-only unchanged)
