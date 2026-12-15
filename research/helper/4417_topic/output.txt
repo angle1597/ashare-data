@@ -1,0 +1,55 @@
+SHA panel d302e4b91669f91b bs 9da1f1817e67ccd2
+PANEL 1500x3446 2020-09-28..2026-12-08 fields=['O', 'C', 'H', 'L', 'V', 'days', 'syms'] bs_fields=['isST', 'amt', 'close_bs', 'days', 'syms']
+FIELDS readable: panel OHLCV only; bs isST/amt/close_bs; NO adj_factor/dividend/送转/preclose readable
+daily_bs.parquet footer schema has preclose/pctChg but no pyarrow/fastparquet/duckdb locally -> 未核实
+f=C/close_bs finite_cells=4726653 f==1(+-0.1%) frac=0.8931 f quantiles=[0.0234 0.3734 0.701  1.     1.     1.    ]
+STOCKS with>=10 traded days=3369 adjusted(fmin<0.99)=798 plain(f~1)=2571
+f_last==1 frac=1.0000 monotonic_violations=0
+STEPS total=1201 min=1.1175 median=1.3937 max=42.7826 small_steps_0.1-3%(cash-div-like)=0 steps>20%=1063 steps>50%=137
+STEP months [('01', 8), ('02', 6), ('03', 17), ('04', 71), ('05', 310), ('06', 544), ('07', 160), ('08', 20), ('09', 16), ('10', 17), ('11', 13), ('12', 19)]
+KNOWN_DIV_PAYER sh600000 fmin=1.000000 nstep=0 (cash div not adjusted if f==1)
+KNOWN_DIV_PAYER sh601398 fmin=1.000000 nstep=0 (cash div not adjusted if f==1)
+KNOWN_DIV_PAYER sh600519 fmin=1.000000 nstep=0 (cash div not adjusted if f==1)
+KNOWN_DIV_PAYER sz000858 fmin=1.000000 nstep=0 (cash div not adjusted if f==1)
+TICK 2020 nontick_frac=0.2082 cells=188640
+TICK 2021 nontick_frac=0.1931 cells=748280
+TICK 2022 nontick_frac=0.1511 cells=760305
+TICK 2023 nontick_frac=0.1112 cells=770441
+TICK 2024 nontick_frac=0.0782 cells=770262
+TICK 2025 nontick_frac=0.0526 cells=771209
+TICK 2026 nontick_frac=0.0188 cells=717516
+DATA3Y overlap 2023-12-12..2026-12-08 cells=2303663 ratio==1 frac=1.000000 (data-3y local segment = same series as panel, NOT independent raw)
+JUMP ALL cells=4717591 ret<-10.5%=183 ret>10.5%=78 open_gap<-10.5%=25 ret_in[-10.5,-9.5)%=29038 ret_in[9.5,10.5)%=83120
+JUMP ADJ cells=1042858 ret<-10.5%=69 ret>10.5%=57 open_gap<-10.5%=14 ret_in[-10.5,-9.5)%=6793 ret_in[9.5,10.5)%=18921
+JUMP PLAIN_f1 cells=3674733 ret<-10.5%=114 ret>10.5%=21 open_gap<-10.5%=11 ret_in[-10.5,-9.5)%=22245 ret_in[9.5,10.5)%=64199
+SEASON PLAIN month=05 n=279540 mean_ret%=0.1026 mean_open_gap%=-0.0647 gap_in[-4,-1)%_frac=0.0928
+SEASON PLAIN month=06 n=299187 mean_ret%=-0.0513 mean_open_gap%=-0.1242 gap_in[-4,-1)%_frac=0.0975
+SEASON PLAIN month=07 n=326654 mean_ret%=0.0536 mean_open_gap%=-0.0642 gap_in[-4,-1)%_frac=0.0858
+SEASON PLAIN month=11 n=364696 mean_ret%=0.2020 mean_open_gap%=-0.0406 gap_in[-4,-1)%_frac=0.0918
+POOL adjusted delisted=88/798 plain delisted=87/2571
+POOL n>=1000 traded: adj=669 plain=2410
+SAMPLE15 ['sh603697', 'sh603906', 'sz000538', 'sz002324', 'sh600462', 'sh605377', 'sh605128', 'sz001308', 'sh603187', 'sz002995', 'sz001201', 'sh603076', 'sh605090', 'sh605189', 'sz002802']
+CONTROL15 ['sz002945', 'sh600513', 'sh601616', 'sz000630', 'sz000547', 'sz002334', 'sz002646', 'sz002556', 'sz001217', 'sz002506', 'sz002301', 'sz000156', 'sz000692', 'sz002572', 'sh605300']
+sym delisted nstep fmin steps cum_adj% cum_raw% cum_adj_net0.5% ident_ratio f_e/f_s resid
+sh603697 0 1 0.6900 2023-05-12:1.449 -26.71 -49.43 -27.07 1.4493 1.4493 0.00e+00
+sh603906 0 1 0.7167 2021-05-10:1.395 -45.87 -61.20 -46.14 1.3953 1.3953 0.00e+00
+sz000538 0 1 0.7003 2022-05-05:1.428 -33.93 -53.73 -34.26 1.4279 1.4279 0.00e+00
+sz002324 0 1 0.8269 2021-05-28:1.209 -46.32 -55.61 -46.59 1.2093 1.2093 0.00e+00
+sh600462 1 2 0.4474 2025-06-24:2.000,2025-06-25:1.118 -78.76 -90.50 -78.87 2.2353 2.2353 8.88e-16
+sh605377 0 3 0.3763 2021-05-27:1.431,2024-06-14:1.484,2025-06-04:1.252 6.48 -59.93 5.95 2.6573 2.6573 -8.88e-16
+sh605128 0 3 0.3012 2024-05-20:1.479,2025-05-22:1.497,2026-06-02:1.500 117.94 -34.36 116.85 3.3201 3.3201 -4.44e-16
+sz001308 0 2 0.5738 2022-06-01:1.323,2023-04-28:1.317 -42.65 -67.09 -42.94 1.7427 1.7427 2.22e-16
+sh603187 0 2 0.5044 2021-06-07:1.397,2023-06-05:1.419 -65.13 -82.41 -65.30 1.9824 1.9824 4.44e-16
+sz002995 0 3 0.3571 2021-06-04:1.416,2022-06-07:1.395,2023-06-05:1.418 -15.31 -69.76 -15.74 2.8005 2.8005 -4.44e-16
+sz001201 0 2 0.5878 2021-06-25:1.422,2022-06-02:1.196 -64.68 -79.24 -64.85 1.7013 1.7013 -2.22e-16
+sh603076 0 1 0.7127 2021-06-17:1.403 -49.38 -63.93 -49.64 1.4032 1.4032 2.22e-16
+sh605090 0 1 0.7148 2022-05-18:1.399 -12.65 -37.56 -13.09 1.3990 1.3990 -2.22e-16
+sh605189 0 2 0.6372 2023-05-23:1.203,2025-06-26:1.305 -20.30 -49.22 -20.70 1.5694 1.5694 -2.22e-16
+sz002802 0 2 0.5520 2022-06-08:1.333,2023-05-12:1.359 -20.43 -56.07 -20.82 1.8115 1.8115 0.00e+00
+SAMPLE cum_adj median%=-33.93 cum_raw median%=-59.93
+CONTROL cum_adj median%=-34.26 cum_raw median%=-34.26 max|adj-raw|=6.02e-08
+IDENTITY sample nonstep max|ret_adj-ret_raw|=1.19e-07 step-day max|(1+ra_adj)/(1+ra_raw)-f_ratio|=4.44e-16 n_step_days=27
+SAMPLE limit-like days |ret|>=9.5% total=420 (close-to-close accounting, T+1 executability not tested)
+WEEKLY SAMPLE weeks=283 cum_adj=1.0076 cum_raw=0.6207 cum_adj_net0.5%=1.0025 mean_diff_bp/week=17.03 t_diff=4.033 t_half1=3.317 t_half2=2.434 nonzero_diff_weeks=19
+WEEKLY CONTROL weeks=283 cum_adj=0.9429 cum_raw=0.9429 cum_adj_net0.5%=0.9382 mean_diff_bp/week=-0.00 t_diff=-0.046 t_half1=-0.129 t_half2=0.076 nonzero_diff_weeks=0
+formal_pass=0
