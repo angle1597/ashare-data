@@ -1,0 +1,31 @@
+S0_SOURCE ledger62 path=/home/hatch/workspace/5611_task/paper_ledger.csv bytes=1201 sha256=119bcbc0d4b71a360325c88ff08421ca109b4a303b6a7d61b0d0ca1771082e4c
+S0_SOURCE slip path=/home/hatch/workspace/5630_task/slippage_template.csv bytes=2624 sha256=1a7b42bd00353d3612b68875486f15b016932c053684c0c22461ee56d9e8a453
+S0_SOURCE ledger548 path=/home/hatch/workspace/5631_task/paper_ledger_548.csv bytes=802 sha256=d6b98f2530f2c57100064a0eb4a68c4f8eab997586cae647e586b3e94175903a
+S0_SOURCE ledger632 path=/home/hatch/workspace/5631_task/paper_ledger_632.csv bytes=839 sha256=eb49544162335609c1787f7cbc6649497b68a4955f41bf7d2c2dcfa8aaf4c97c
+S0_SOURCE guard5633 path=/home/hatch/workspace/5633_task/run.py bytes=6995 sha256=0c3b81f8ce164556fa501330d040a87de48522b2e1b1f8ed83f40dbf1c950b3c
+S0_HEADERS ledger62_fields=9 slip_fields=37 ledger548_fields=20 ledger632_fields=20 548_632_same_header=True
+S0_ROWS ledger62=7 max_date=2026-12-16 slip=5 slip_example=5 slip_counted=0 ledger548=1 ledger632=1
+S0_PRECHECK ok=True guard5633_funcs=['append_with_guard', 'daily_append', 'guard']
+S1_0931_EARLY_WRITE ok=True sim_time=09:31 new_date=2026-12-17 verdict=REJECT expected=REJECT reason=today_before_0932_not_due appended=0 copy_rows=7->7 prefix_ok=True copy_sha_unchanged=True
+S2_0932_APPEND_TODAY_HOLD ok=True sim_time=09:32 new_date=2026-12-17 verdict=ACCEPT expected=ACCEPT reason=append_today_at_or_after_0932 appended=1 copy_rows=7->8 prefix_ok=True copy_sha_unchanged=False
+S3a_DUPLICATE_TODAY ok=True sim_time=09:32 new_date=2026-12-17 verdict=REJECT expected=REJECT reason=date_already_in_ledger_no_backfill_no_rewrite appended=0 copy_rows=8->8 prefix_ok=True copy_sha_unchanged=True
+S3b_BACKFILL_GAP_FILL_CODE ok=True sim_time=09:32 new_date=2026-12-09 verdict=REJECT expected=REJECT reason=date_already_in_ledger_no_backfill_no_rewrite appended=0 copy_rows=8->8 prefix_ok=True copy_sha_unchanged=True
+S3c_FUTURE_DATE ok=True sim_time=09:32 new_date=2026-12-18 verdict=REJECT expected=REJECT reason=future_date_early_write_forbidden appended=0 copy_rows=8->8 prefix_ok=True copy_sha_unchanged=True
+S3_62_FINAL ok=True copy_rows=8 last_date=2026-12-17 last_status=HOLD_isST_amount缺口 paper=0/30
+S4_SLIP_EXAMPLE_FILL ok=True copy_rows=5->6 leg_id=EXAMPLE-REHEARSAL-01 code=600000 side=buy slip_exec=0.000954 formula_ok=True count_in_30leg=0 counted_sum=0
+S5_SLIP_MISSING_FIELDS ok=True missing=snap_time,last_px,bid1,ask1,bench_mid,sim_fill verdict=INVALID_MISSING_FIELDS copy_rows=6->7 counted_sum=0
+S6_SLIP_EXAMPLE_COUNT_REJECT ok=True verdict=REJECT reason=example_row_must_not_count_in_30leg copy_rows=7->7 copy_sha_unchanged=True
+S7_548_HOLD_AND_MISSING_REJECT ok=True hold_row=1 status=HOLD counted=0 paper=0/30 signal_attempt verdict=REJECT reason=missing_fields_hold_fail_closed:code,signal_date,disclosure_time,entry_date,entry_price copy_rows=1->1 copy_sha_unchanged=True
+S8_632_HOLD_AND_MISSING_REJECT ok=True hold_row=1 status=HOLD counted=0 paper=0/30 signal_attempt verdict=REJECT reason=missing_fields_hold_fail_closed:code,signal_date,disclosure_time,entry_date,entry_price copy_rows=1->1 copy_sha_unchanged=True
+FUNNEL sources=4 copies=4 steps_checked=12 ledger62_copy_rows=8 slip_copy_rows=7 slip_counted=0 ledger548_copy_rows=1 ledger632_copy_rows=1
+S9_SOURCE_UNTOUCHED ledger62 sha_before=119bcbc0d4b71a360325c88ff08421ca109b4a303b6a7d61b0d0ca1771082e4c sha_after=119bcbc0d4b71a360325c88ff08421ca109b4a303b6a7d61b0d0ca1771082e4c equal=True
+S9_SOURCE_UNTOUCHED slip sha_before=1a7b42bd00353d3612b68875486f15b016932c053684c0c22461ee56d9e8a453 sha_after=1a7b42bd00353d3612b68875486f15b016932c053684c0c22461ee56d9e8a453 equal=True
+S9_SOURCE_UNTOUCHED ledger548 sha_before=d6b98f2530f2c57100064a0eb4a68c4f8eab997586cae647e586b3e94175903a sha_after=d6b98f2530f2c57100064a0eb4a68c4f8eab997586cae647e586b3e94175903a equal=True
+S9_SOURCE_UNTOUCHED ledger632 sha_before=eb49544162335609c1787f7cbc6649497b68a4955f41bf7d2c2dcfa8aaf4c97c sha_after=eb49544162335609c1787f7cbc6649497b68a4955f41bf7d2c2dcfa8aaf4c97c equal=True
+S9_SOURCE_UNTOUCHED guard5633 sha_before=0c3b81f8ce164556fa501330d040a87de48522b2e1b1f8ed83f40dbf1c950b3c sha_after=0c3b81f8ce164556fa501330d040a87de48522b2e1b1f8ed83f40dbf1c950b3c equal=True
+S9_ALL_SOURCES_UNTOUCHED ok=True sources=5 all_equal=True
+FAILURE_BRANCHES REJECT=7(S1提前写,S3a重复,S3b回填,S3c未来,S6示例计数,S7缺字段信号行,S8缺字段信号行) 缺字段=1类(S5滑点INVALID留痕不计;S7/S8同因REJECT) HOLD=3(62当日行,548,632) ACCEPT=1(S2) EXAMPLE填行=1(S4不计)
+SUMMARY checks=13 passed=13/13 paper62=0/30 paper548=0/30 paper632=0/30 slip_counted_legs=0
+COSTS_TERMINAL_DRAWDOWN_T_CONTROL_OOS n/a_rehearsal_no_backtest
+formal_pass=0
+DONE 5641
