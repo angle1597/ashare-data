@@ -1,0 +1,159 @@
+ENV numpy=1.26.4 面板1500x3446 窗口2021-01-04..2026-11-30 毒格3098/206股(断言过)
+PANIC base: 成交117笔 终值@0.25/0.5/1%=2.2499/2.0441/1.6859 最大回撤@0.5%=-0.3672
+  SEG base 2021-23(2021-01-04..2023-12-29): 净值1.0000->1.5798 段收益+57.9813%
+  SEG base 2024-26(2024-01-02..2026-11-30): 净值1.5798->2.0441 段收益+29.3870%
+  YEAR base 逐年(年末净值比): 2021:+33.01% 2022:+15.54% 2023:+2.80% 2024:+14.23% 2025:+31.79% 2026:-14.06%
+PANIC zero: 成交117笔 终值@0.25/0.5/1%=2.2929/2.0832/1.7185 最大回撤@0.5%=-0.3655
+  SEG zero 2021-23(2021-01-04..2023-12-29): 净值1.0000->1.5798 段收益+57.9813%
+  SEG zero 2024-26(2024-01-02..2026-11-30): 净值1.5798->2.0832 段收益+31.8664%
+  YEAR zero 逐年(年末净值比): 2021:+33.01% 2022:+15.54% 2023:+2.80% 2024:+14.51% 2025:+31.47% 2026:-12.41%
+PANIC mean: 成交117笔 终值@0.25/0.5/1%=2.3119/2.1006/1.7329 最大回撤@0.5%=-0.3655
+  SEG mean 2021-23(2021-01-04..2023-12-29): 净值1.0000->1.5798 段收益+57.9813%
+  SEG mean 2024-26(2024-01-02..2026-11-30): 净值1.5798->2.1006 段收益+32.9638%
+  YEAR mean 逐年(年末净值比): 2021:+33.01% 2022:+15.54% 2023:+2.80% 2024:+14.51% 2025:+33.30% 2026:-12.89%
+ANCHOR-OK 5443/5448锚点复现:base2.0441 zero2.0832 mean2.1006(@0.5%) 各117笔
+COST sz002718 入场2025-03-03 离场2025-03-17 槽1 入场槽资本0.528238 毛+3.8151% 净@0.25/0.5/1%=+3.5651%/+3.3151%/+2.8151%
+COST sz002730 入场2025-03-03 离场2025-03-17 槽0 入场槽资本1.010398 毛+10.8033% 净@0.25/0.5/1%=+10.5533%/+10.3033%/+9.8033%
+COST sz002131 入场2025-04-08 离场2025-04-22 槽2 入场槽资本0.384578 毛+20.1320% 净@0.25/0.5/1%=+19.8820%/+19.6320%/+19.1320%
+COST sz002369 入场2025-04-08 离场2025-04-22 槽1 入场槽资本0.545749 毛+5.0649% 净@0.25/0.5/1%=+4.8149%/+4.5649%/+4.0649%
+ASSERT-OK 5448同分score复现:3月三口径全同分(46/2883,47/2906,47/2906),4月zero同分47/2844、base差1秩(46vs45/2824)、mean差1秩反向(47vs48/2844);zero-mean他股score异值3月1066只/4月35只
+
+METHODS 共19种:算法['quicksort', 'stable', 'mergesort', 'heapsort', 'Usub_quicksort'] + 次键lexsort(score主键) ['code', 'index', 'r20', 'vr', 'Cf', 'V5', 'V60']x升/降;code=6位代码数值
+
+PAIR 恐慌日2025-02-28 入场2025-03-03 对sz002718(下标2934)/sz002730(下标2943)
+ base: |U|=2883 score sz002718=0.015955602 sz002730=0.015955602 精确同分 冻结quicksort名次2/1 前4=['sz002730', 'sz002718', 'sz002127', 'sz002640']
+   次键原值(sz002718/sz002730): code=2718/2730 index=2934/2943 r20=-0.208285/-0.350036 vr=0.458094/0.466838 Cf=13.57/17.9 V5=22713.3/222347 V60=49582.2/476282
+   逐方法对内顺序: quicksort:先sz002730名次2/1 | stable:先sz002718名次1/2翻 | mergesort:先sz002718名次1/2翻 | heapsort:先sz002730名次2/1 | Usub_quicksort:先sz002730名次2/1 | lex_code_asc:先sz002718名次1/2翻 | lex_code_desc:先sz002730名次2/1 | lex_index_asc:先sz002718名次1/2翻 | lex_index_desc:先sz002730名次2/1 | lex_r20_asc:先sz002730名次2/1 | lex_r20_desc:先sz002718名次1/2翻 | lex_vr_asc:先sz002718名次1/2翻 | lex_vr_desc:先sz002730名次2/1 | lex_Cf_asc:先sz002718名次1/2翻 | lex_Cf_desc:先sz002730名次2/1 | lex_V5_asc:先sz002718名次1/2翻 | lex_V5_desc:先sz002730名次2/1 | lex_V60_asc:先sz002718名次1/2翻 | lex_V60_desc:先sz002730名次2/1
+   FLIPCOUNT base: 9/19种相对冻结quicksort翻转 ['stable', 'mergesort', 'lex_code_asc', 'lex_index_asc', 'lex_r20_desc', 'lex_vr_asc', 'lex_Cf_asc', 'lex_V5_asc', 'lex_V60_asc']
+   LOCAL-TERM base: 仅2025-02-28换法终值@0.5%差(相对冻结2.0441) distinct=[-0.0236818681, 0.0] 翻转法差=['stable:-0.023682', 'mergesort:-0.023682', 'lex_code_asc:-0.023682', 'lex_index_asc:-0.023682', 'lex_r20_desc:-0.023682', 'lex_vr_asc:-0.023682', 'lex_Cf_asc:-0.023682', 'lex_V5_asc:-0.023682', 'lex_V60_asc:-0.023682']
+   SLOT base 入场日空槽/pool前6=([0, 1, 2], ['sz002730', 'sz002718', 'sz002127', 'sz002640', 'sh600601', 'sh603099'])
+   SLOT base 冻结对股(入场,离场,槽,入场槽资本,净)={'sz002718': [('2025-03-03', '2025-03-17', 1, 0.528238, '+3.3151%')], 'sz002730': [('2025-03-03', '2025-03-17', 0, 1.010398, '+10.3033%')]}
+   SLOT base 强制互换后={'sz002718': [('2025-03-03', '2025-03-17', 0, 1.010398, '+3.3151%')], 'sz002730': [('2025-03-03', '2025-03-17', 1, 0.528238, '+10.3033%')]} 终值差-0.023682 成交117笔
+   SWAPSET base: 成交(入场,离场,股)集合与冻结全同=True
+ zero: |U|=2906 score sz002718=0.016173434 sz002730=0.016173434 精确同分 冻结quicksort名次1/2 前4=['sz002718', 'sz002730', 'sz002127', 'sz002640']
+   次键原值(sz002718/sz002730): code=2718/2730 index=2934/2943 r20=-0.208285/-0.350036 vr=0.458094/0.466838 Cf=13.57/17.9 V5=22713.3/222347 V60=49582.2/476282
+   逐方法对内顺序: quicksort:先sz002718名次1/2 | stable:先sz002718名次1/2 | mergesort:先sz002718名次1/2 | heapsort:先sz002730名次2/1翻 | Usub_quicksort:先sz002718名次1/2 | lex_code_asc:先sz002718名次1/2 | lex_code_desc:先sz002730名次2/1翻 | lex_index_asc:先sz002718名次1/2 | lex_index_desc:先sz002730名次2/1翻 | lex_r20_asc:先sz002730名次2/1翻 | lex_r20_desc:先sz002718名次1/2 | lex_vr_asc:先sz002718名次1/2 | lex_vr_desc:先sz002730名次2/1翻 | lex_Cf_asc:先sz002718名次1/2 | lex_Cf_desc:先sz002730名次2/1翻 | lex_V5_asc:先sz002718名次1/2 | lex_V5_desc:先sz002730名次2/1翻 | lex_V60_asc:先sz002718名次1/2 | lex_V60_desc:先sz002730名次2/1翻
+   FLIPCOUNT zero: 8/19种相对冻结quicksort翻转 ['heapsort', 'lex_code_desc', 'lex_index_desc', 'lex_r20_asc', 'lex_vr_desc', 'lex_Cf_desc', 'lex_V5_desc', 'lex_V60_desc']
+   LOCAL-TERM zero: 仅2025-02-28换法终值@0.5%差(相对冻结2.0832) distinct=[0.0, 0.0173374085] 翻转法差=['heapsort:+0.017337', 'lex_code_desc:+0.017337', 'lex_index_desc:+0.017337', 'lex_r20_asc:+0.017337', 'lex_vr_desc:+0.017337', 'lex_Cf_desc:+0.017337', 'lex_V5_desc:+0.017337', 'lex_V60_desc:+0.017337']
+   SLOT zero 入场日空槽/pool前6=([0, 1, 2], ['sz002718', 'sz002730', 'sz002127', 'sz002640', 'sh600601', 'sh603099'])
+   SLOT zero 冻结对股(入场,离场,槽,入场槽资本,净)={'sz002718': [('2025-03-03', '2025-03-17', 0, 1.010398, '+3.3151%')], 'sz002730': [('2025-03-03', '2025-03-17', 1, 0.528238, '+10.3033%')]}
+   SLOT zero 强制互换后={'sz002718': [('2025-03-03', '2025-03-17', 1, 0.528238, '+3.3151%')], 'sz002730': [('2025-03-03', '2025-03-17', 0, 1.010398, '+10.3033%')]} 终值差+0.017337 成交117笔
+   SWAPSET zero: 成交(入场,离场,股)集合与冻结全同=True
+ mean: |U|=2906 score sz002718=0.016173434 sz002730=0.016173434 精确同分 冻结quicksort名次2/1 前4=['sz002730', 'sz002718', 'sz002127', 'sz002640']
+   次键原值(sz002718/sz002730): code=2718/2730 index=2934/2943 r20=-0.208285/-0.350036 vr=0.458094/0.466838 Cf=13.57/17.9 V5=22713.3/222347 V60=49582.2/476282
+   逐方法对内顺序: quicksort:先sz002730名次2/1 | stable:先sz002718名次1/2翻 | mergesort:先sz002718名次1/2翻 | heapsort:先sz002718名次1/2翻 | Usub_quicksort:先sz002730名次2/1 | lex_code_asc:先sz002718名次1/2翻 | lex_code_desc:先sz002730名次2/1 | lex_index_asc:先sz002718名次1/2翻 | lex_index_desc:先sz002730名次2/1 | lex_r20_asc:先sz002730名次2/1 | lex_r20_desc:先sz002718名次1/2翻 | lex_vr_asc:先sz002718名次1/2翻 | lex_vr_desc:先sz002730名次2/1 | lex_Cf_asc:先sz002718名次1/2翻 | lex_Cf_desc:先sz002730名次2/1 | lex_V5_asc:先sz002718名次1/2翻 | lex_V5_desc:先sz002730名次2/1 | lex_V60_asc:先sz002718名次1/2翻 | lex_V60_desc:先sz002730名次2/1
+   FLIPCOUNT mean: 10/19种相对冻结quicksort翻转 ['stable', 'mergesort', 'heapsort', 'lex_code_asc', 'lex_index_asc', 'lex_r20_desc', 'lex_vr_asc', 'lex_Cf_asc', 'lex_V5_asc', 'lex_V60_asc']
+   LOCAL-TERM mean: 仅2025-02-28换法终值@0.5%差(相对冻结2.1006) distinct=[-0.0173374085, 0.0] 翻转法差=['stable:-0.017337', 'mergesort:-0.017337', 'heapsort:-0.017337', 'lex_code_asc:-0.017337', 'lex_index_asc:-0.017337', 'lex_r20_desc:-0.017337', 'lex_vr_asc:-0.017337', 'lex_Cf_asc:-0.017337', 'lex_V5_asc:-0.017337', 'lex_V60_asc:-0.017337']
+   SLOT mean 入场日空槽/pool前6=([0, 1, 2], ['sz002730', 'sz002718', 'sz002127', 'sz002640', 'sh600601', 'sh603099'])
+   SLOT mean 冻结对股(入场,离场,槽,入场槽资本,净)={'sz002718': [('2025-03-03', '2025-03-17', 1, 0.528238, '+3.3151%')], 'sz002730': [('2025-03-03', '2025-03-17', 0, 1.010398, '+10.3033%')]}
+   SLOT mean 强制互换后={'sz002718': [('2025-03-03', '2025-03-17', 0, 1.010398, '+3.3151%')], 'sz002730': [('2025-03-03', '2025-03-17', 1, 0.528238, '+10.3033%')]} 终值差-0.017337 成交117笔
+   SWAPSET mean: 成交(入场,离场,股)集合与冻结全同=True
+
+PAIR 恐慌日2025-04-07 入场2025-04-08 对sz002131(下标2401)/sz002369(下标2620)
+ base: |U|=2824 score sz002131=0.016288952 sz002369=0.015934844 非同分差+3.541e-04 冻结quicksort名次3/2 前4=['sh603118', 'sz002369', 'sz002131', 'sz002123']
+   次键原值(sz002131/sz002369): code=2131/2369 index=2401/2620 r20=-0.30531/-0.390747 vr=0.243946/0.27334 Cf=3.14/8.56 V5=2.13574e+06/333490 V60=8.75493e+06/1.22005e+06
+   逐方法对内顺序: quicksort:先sz002369名次3/2 | stable:先sz002369名次3/2 | mergesort:先sz002369名次3/2 | heapsort:先sz002369名次3/2 | Usub_quicksort:先sz002369名次3/2 | lex_code_asc:先sz002369名次3/2 | lex_code_desc:先sz002369名次3/2 | lex_index_asc:先sz002369名次3/2 | lex_index_desc:先sz002369名次3/2 | lex_r20_asc:先sz002369名次3/2 | lex_r20_desc:先sz002369名次3/2 | lex_vr_asc:先sz002369名次3/2 | lex_vr_desc:先sz002369名次3/2 | lex_Cf_asc:先sz002369名次3/2 | lex_Cf_desc:先sz002369名次3/2 | lex_V5_asc:先sz002369名次3/2 | lex_V5_desc:先sz002369名次3/2 | lex_V60_asc:先sz002369名次3/2 | lex_V60_desc:先sz002369名次3/2
+   FLIPCOUNT base: 0/19种相对冻结quicksort翻转 []
+   LOCAL-TERM base: 仅2025-04-07换法终值@0.5%差(相对冻结2.0441) distinct=[0.0] 翻转法差=[]
+   SLOT base 入场日空槽/pool前6=([0, 1, 2], ['sh603118', 'sz002369', 'sz002131', 'sz002123', 'sz002599', 'sh603667'])
+   SLOT base 冻结对股(入场,离场,槽,入场槽资本,净)={'sz002131': [('2025-04-08', '2025-04-22', 2, 0.384578, '+19.6320%')], 'sz002369': [('2025-04-08', '2025-04-22', 1, 0.545749, '+4.5649%')]}
+   SLOT base 强制互换后={'sz002131': [('2025-04-08', '2025-04-22', 1, 0.545749, '+19.6320%')], 'sz002369': [('2025-04-08', '2025-04-22', 2, 0.384578, '+4.5649%')]} 终值差+0.052949 成交117笔
+   SWAPSET base: 成交(入场,离场,股)集合与冻结全同=True
+ zero: |U|=2844 score sz002131=0.016526020 sz002369=0.016526020 精确同分 冻结quicksort名次2/3 前4=['sh603118', 'sz002131', 'sz002369', 'sz002123']
+   次键原值(sz002131/sz002369): code=2131/2369 index=2401/2620 r20=-0.30531/-0.390747 vr=0.243946/0.27334 Cf=3.14/8.56 V5=2.13574e+06/333490 V60=8.75493e+06/1.22005e+06
+   逐方法对内顺序: quicksort:先sz002131名次2/3 | stable:先sz002131名次2/3 | mergesort:先sz002131名次2/3 | heapsort:先sz002369名次3/2翻 | Usub_quicksort:先sz002369名次3/2翻 | lex_code_asc:先sz002131名次2/3 | lex_code_desc:先sz002369名次3/2翻 | lex_index_asc:先sz002131名次2/3 | lex_index_desc:先sz002369名次3/2翻 | lex_r20_asc:先sz002369名次3/2翻 | lex_r20_desc:先sz002131名次2/3 | lex_vr_asc:先sz002131名次2/3 | lex_vr_desc:先sz002369名次3/2翻 | lex_Cf_asc:先sz002131名次2/3 | lex_Cf_desc:先sz002369名次3/2翻 | lex_V5_asc:先sz002369名次3/2翻 | lex_V5_desc:先sz002131名次2/3 | lex_V60_asc:先sz002369名次3/2翻 | lex_V60_desc:先sz002131名次2/3
+   FLIPCOUNT zero: 9/19种相对冻结quicksort翻转 ['heapsort', 'Usub_quicksort', 'lex_code_desc', 'lex_index_desc', 'lex_r20_asc', 'lex_vr_desc', 'lex_Cf_desc', 'lex_V5_asc', 'lex_V60_asc']
+   LOCAL-TERM zero: 仅2025-04-07换法终值@0.5%差(相对冻结2.0832) distinct=[-0.0587808316, 0.0] 翻转法差=['heapsort:-0.058781', 'Usub_quicksort:-0.058781', 'lex_code_desc:-0.058781', 'lex_index_desc:-0.058781', 'lex_r20_asc:-0.058781', 'lex_vr_desc:-0.058781', 'lex_Cf_desc:-0.058781', 'lex_V5_asc:-0.058781', 'lex_V60_asc:-0.058781']
+   SLOT zero 入场日空槽/pool前6=([0, 1, 2], ['sh603118', 'sz002131', 'sz002369', 'sz002123', 'sz002599', 'sh603667'])
+   SLOT zero 冻结对股(入场,离场,槽,入场槽资本,净)={'sz002131': [('2025-04-08', '2025-04-22', 1, 0.582664, '+19.6320%')], 'sz002369': [('2025-04-08', '2025-04-22', 2, 0.389404, '+4.5649%')]}
+   SLOT zero 强制互换后={'sz002131': [('2025-04-08', '2025-04-22', 2, 0.389404, '+19.6320%')], 'sz002369': [('2025-04-08', '2025-04-22', 1, 0.582664, '+4.5649%')]} 终值差-0.058781 成交117笔
+   SWAPSET zero: 成交(入场,离场,股)集合与冻结全同=True
+ mean: |U|=2844 score sz002131=0.016526020 sz002369=0.016877637 非同分差-3.516e-04 冻结quicksort名次2/3 前4=['sh603118', 'sz002131', 'sz002369', 'sz002123']
+   次键原值(sz002131/sz002369): code=2131/2369 index=2401/2620 r20=-0.30531/-0.390747 vr=0.243946/0.27334 Cf=3.14/8.56 V5=2.13574e+06/333490 V60=8.75493e+06/1.22005e+06
+   逐方法对内顺序: quicksort:先sz002131名次2/3 | stable:先sz002131名次2/3 | mergesort:先sz002131名次2/3 | heapsort:先sz002131名次2/3 | Usub_quicksort:先sz002131名次2/3 | lex_code_asc:先sz002131名次2/3 | lex_code_desc:先sz002131名次2/3 | lex_index_asc:先sz002131名次2/3 | lex_index_desc:先sz002131名次2/3 | lex_r20_asc:先sz002131名次2/3 | lex_r20_desc:先sz002131名次2/3 | lex_vr_asc:先sz002131名次2/3 | lex_vr_desc:先sz002131名次2/3 | lex_Cf_asc:先sz002131名次2/3 | lex_Cf_desc:先sz002131名次2/3 | lex_V5_asc:先sz002131名次2/3 | lex_V5_desc:先sz002131名次2/3 | lex_V60_asc:先sz002131名次2/3 | lex_V60_desc:先sz002131名次2/3
+   FLIPCOUNT mean: 0/19种相对冻结quicksort翻转 []
+   LOCAL-TERM mean: 仅2025-04-07换法终值@0.5%差(相对冻结2.1006) distinct=[0.0] 翻转法差=[]
+   SLOT mean 入场日空槽/pool前6=([0, 1, 2], ['sh603118', 'sz002131', 'sz002369', 'sz002123', 'sz002599', 'sh603667'])
+   SLOT mean 冻结对股(入场,离场,槽,入场槽资本,净)={'sz002131': [('2025-04-08', '2025-04-22', 1, 0.545749, '+19.6320%')], 'sz002369': [('2025-04-08', '2025-04-22', 2, 0.389404, '+4.5649%')]}
+   SLOT mean 强制互换后={'sz002131': [('2025-04-08', '2025-04-22', 2, 0.389404, '+19.6320%')], 'sz002369': [('2025-04-08', '2025-04-22', 1, 0.545749, '+4.5649%')]} 终值差-0.052436 成交117笔
+   SWAPSET mean: 成交(入场,离场,股)集合与冻结全同=True
+
+BOTHDAYS 仅两恐慌日同换一法,终值@0.5%差(相对各口径冻结):
+ base: quicksort:+0.000000 | stable:-0.023682 | mergesort:-0.023682 | heapsort:+0.000000 | Usub_quicksort:+0.000000 | lex_code_asc:-0.023682 | lex_code_desc:+0.000000 | lex_index_asc:-0.023682 | lex_index_desc:+0.000000 | lex_r20_asc:+0.000000 | lex_r20_desc:-0.023682 | lex_vr_asc:-0.023682 | lex_vr_desc:+0.000000 | lex_Cf_asc:-0.023682 | lex_Cf_desc:+0.000000 | lex_V5_asc:-0.023682 | lex_V5_desc:+0.000000 | lex_V60_asc:-0.023682 | lex_V60_desc:+0.000000
+ zero: quicksort:+0.000000 | stable:+0.000000 | mergesort:+0.000000 | heapsort:-0.035099 | Usub_quicksort:-0.058781 | lex_code_asc:+0.000000 | lex_code_desc:-0.035099 | lex_index_asc:+0.000000 | lex_index_desc:-0.035099 | lex_r20_asc:-0.035099 | lex_r20_desc:+0.000000 | lex_vr_asc:+0.000000 | lex_vr_desc:-0.035099 | lex_Cf_asc:+0.000000 | lex_Cf_desc:-0.035099 | lex_V5_asc:-0.058781 | lex_V5_desc:+0.017337 | lex_V60_asc:-0.058781 | lex_V60_desc:+0.017337
+ mean: quicksort:+0.000000 | stable:-0.017337 | mergesort:-0.017337 | heapsort:-0.017337 | Usub_quicksort:+0.000000 | lex_code_asc:-0.017337 | lex_code_desc:+0.000000 | lex_index_asc:-0.017337 | lex_index_desc:+0.000000 | lex_r20_asc:+0.000000 | lex_r20_desc:-0.017337 | lex_vr_asc:-0.017337 | lex_vr_desc:+0.000000 | lex_Cf_asc:-0.017337 | lex_Cf_desc:+0.000000 | lex_V5_asc:-0.017337 | lex_V5_desc:+0.000000 | lex_V60_asc:-0.017337 | lex_V60_desc:+0.000000
+
+GLOBAL 恐慌日共78天;全局换法终值@0.5%(混杂其它同分日,仅敏感性量级):
+ GLOBAL base stable: picks序异于quicksort 78/78天 前3序异2天 成交117笔 终值2.0204 差-0.023682
+ GLOBAL base mergesort: picks序异于quicksort 78/78天 前3序异2天 成交117笔 终值2.0204 差-0.023682
+ GLOBAL base heapsort: picks序异于quicksort 78/78天 前3序异0天 成交117笔 终值2.0441 差+0.000000
+ GLOBAL base Usub_quicksort: picks序异于quicksort 78/78天 前3序异1天 成交117笔 终值2.0441 差+0.000000
+ GLOBAL base lex_code_asc: picks序异于quicksort 78/78天 前3序异3天 成交117笔 终值2.0204 差-0.023682
+ GLOBAL base lex_code_desc: picks序异于quicksort 78/78天 前3序异0天 成交117笔 终值2.0441 差+0.000000
+ GLOBAL base lex_index_asc: picks序异于quicksort 78/78天 前3序异2天 成交117笔 终值2.0204 差-0.023682
+ GLOBAL base lex_index_desc: picks序异于quicksort 78/78天 前3序异1天 成交117笔 终值2.0441 差+0.000000
+ GLOBAL base lex_r20_asc: picks序异于quicksort 78/78天 前3序异0天 成交117笔 终值2.0441 差+0.000000
+ GLOBAL base lex_r20_desc: picks序异于quicksort 78/78天 前3序异3天 成交117笔 终值2.0204 差-0.023682
+ GLOBAL base lex_vr_asc: picks序异于quicksort 78/78天 前3序异3天 成交117笔 终值2.0204 差-0.023682
+ GLOBAL base lex_vr_desc: picks序异于quicksort 78/78天 前3序异0天 成交117笔 终值2.0441 差+0.000000
+ GLOBAL base lex_Cf_asc: picks序异于quicksort 78/78天 前3序异3天 成交117笔 终值2.0204 差-0.023682
+ GLOBAL base lex_Cf_desc: picks序异于quicksort 78/78天 前3序异0天 成交117笔 终值2.0441 差+0.000000
+ GLOBAL base lex_V5_asc: picks序异于quicksort 78/78天 前3序异1天 成交117笔 终值2.0204 差-0.023682
+ GLOBAL base lex_V5_desc: picks序异于quicksort 78/78天 前3序异2天 成交117笔 终值2.0441 差+0.000000
+ GLOBAL base lex_V60_asc: picks序异于quicksort 78/78天 前3序异1天 成交117笔 终值2.0204 差-0.023682
+ GLOBAL base lex_V60_desc: picks序异于quicksort 78/78天 前3序异2天 成交117笔 终值2.0441 差+0.000000
+ TIEPREV base: 前10名内有同分 22/78天 同分对合计23 前3名内有同分2天
+ GLOBAL zero stable: picks序异于quicksort 78/78天 前3序异1天 成交117笔 终值2.0832 差+0.000000
+ GLOBAL zero mergesort: picks序异于quicksort 78/78天 前3序异1天 成交117笔 终值2.0832 差+0.000000
+ GLOBAL zero heapsort: picks序异于quicksort 78/78天 前3序异3天 成交117笔 终值2.0208 差-0.062410
+ GLOBAL zero Usub_quicksort: picks序异于quicksort 78/78天 前3序异1天 成交117笔 终值2.0245 差-0.058781
+ GLOBAL zero lex_code_asc: picks序异于quicksort 78/78天 前3序异2天 成交117笔 终值2.0832 差+0.000000
+ GLOBAL zero lex_code_desc: picks序异于quicksort 78/78天 前3序异3天 成交117笔 终值2.0208 差-0.062410
+ GLOBAL zero lex_index_asc: picks序异于quicksort 78/78天 前3序异1天 成交117笔 终值2.0832 差+0.000000
+ GLOBAL zero lex_index_desc: picks序异于quicksort 78/78天 前3序异4天 成交117笔 终值2.0208 差-0.062410
+ GLOBAL zero lex_r20_asc: picks序异于quicksort 78/78天 前3序异3天 成交117笔 终值2.0208 差-0.062410
+ GLOBAL zero lex_r20_desc: picks序异于quicksort 78/78天 前3序异2天 成交117笔 终值2.0832 差+0.000000
+ GLOBAL zero lex_vr_asc: picks序异于quicksort 78/78天 前3序异2天 成交117笔 终值2.0832 差+0.000000
+ GLOBAL zero lex_vr_desc: picks序异于quicksort 78/78天 前3序异3天 成交117笔 终值2.0208 差-0.062410
+ GLOBAL zero lex_Cf_asc: picks序异于quicksort 78/78天 前3序异3天 成交117笔 终值2.0379 差-0.045305
+ GLOBAL zero lex_Cf_desc: picks序异于quicksort 78/78天 前3序异2天 成交117笔 终值2.0481 差-0.035099
+ GLOBAL zero lex_V5_asc: picks序异于quicksort 78/78天 前3序异1天 成交117笔 终值2.0245 差-0.058781
+ GLOBAL zero lex_V5_desc: picks序异于quicksort 78/78天 前3序异4天 成交117笔 终值2.0600 差-0.023193
+ GLOBAL zero lex_V60_asc: picks序异于quicksort 78/78天 前3序异1天 成交117笔 终值2.0245 差-0.058781
+ GLOBAL zero lex_V60_desc: picks序异于quicksort 78/78天 前3序异4天 成交117笔 终值2.0600 差-0.023193
+ TIEPREV zero: 前10名内有同分 21/78天 同分对合计23 前3名内有同分4天
+ GLOBAL mean stable: picks序异于quicksort 78/78天 前3序异3天 成交117笔 终值2.0832 差-0.017337
+ GLOBAL mean mergesort: picks序异于quicksort 78/78天 前3序异3天 成交117笔 终值2.0832 差-0.017337
+ GLOBAL mean heapsort: picks序异于quicksort 78/78天 前3序异3天 成交117笔 终值2.0379 差-0.062642
+ GLOBAL mean Usub_quicksort: picks序异于quicksort 78/78天 前3序异1天 成交117笔 终值2.1006 差+0.000000
+ GLOBAL mean lex_code_asc: picks序异于quicksort 78/78天 前3序异2天 成交117笔 终值2.0832 差-0.017337
+ GLOBAL mean lex_code_desc: picks序异于quicksort 78/78天 前3序异2天 成交117笔 终值2.0600 差-0.040531
+ GLOBAL mean lex_index_asc: picks序异于quicksort 78/78天 前3序异3天 成交117笔 终值2.0832 差-0.017337
+ GLOBAL mean lex_index_desc: picks序异于quicksort 78/78天 前3序异1天 成交117笔 终值2.0600 差-0.040531
+ GLOBAL mean lex_r20_asc: picks序异于quicksort 78/78天 前3序异2天 成交117笔 终值2.0600 差-0.040531
+ GLOBAL mean lex_r20_desc: picks序异于quicksort 78/78天 前3序异2天 成交117笔 终值2.0832 差-0.017337
+ GLOBAL mean lex_vr_asc: picks序异于quicksort 78/78天 前3序异2天 成交117笔 终值2.0832 差-0.017337
+ GLOBAL mean lex_vr_desc: picks序异于quicksort 78/78天 前3序异2天 成交117笔 终值2.0600 差-0.040531
+ GLOBAL mean lex_Cf_asc: picks序异于quicksort 78/78天 前3序异3天 成交117笔 终值2.0379 差-0.062642
+ GLOBAL mean lex_Cf_desc: picks序异于quicksort 78/78天 前3序异1天 成交117笔 终值2.1006 差+0.000000
+ GLOBAL mean lex_V5_asc: picks序异于quicksort 78/78天 前3序异2天 成交117笔 终值2.0832 差-0.017337
+ GLOBAL mean lex_V5_desc: picks序异于quicksort 78/78天 前3序异2天 成交117笔 终值2.0600 差-0.040531
+ GLOBAL mean lex_V60_asc: picks序异于quicksort 78/78天 前3序异2天 成交117笔 终值2.0832 差-0.017337
+ GLOBAL mean lex_V60_desc: picks序异于quicksort 78/78天 前3序异2天 成交117笔 终值2.0600 差-0.040531
+ TIEPREV mean: 前10名内有同分 21/78天 同分对合计23 前3名内有同分3天
+SUMMARY-GLOBAL base: 18种换法全局终值差区间[-0.023682,+0.000000] 最低法=['stable', 'mergesort', 'lex_code_asc', 'lex_index_asc', 'lex_r20_desc', 'lex_vr_asc', 'lex_Cf_asc', 'lex_V5_asc', 'lex_V60_asc'] 零差法数=9/18
+SUMMARY-GLOBAL zero: 18种换法全局终值差区间[-0.062410,+0.000000] 最低法=['heapsort', 'lex_code_desc', 'lex_index_desc', 'lex_r20_asc', 'lex_vr_desc'] 零差法数=6/18
+SUMMARY-GLOBAL mean: 18种换法全局终值差区间[-0.062642,+0.000000] 最低法=['heapsort', 'lex_Cf_asc'] 零差法数=2/18
+SUMMARY stable与mergesort在三口径x78恐慌日picks序全同=True(numpy中mergesort为stable别名,非独立证据)
+INTERACT zero heapsort: 两日同翻终值差-0.035099 单日差之和-0.041443 交互+0.006344
+INTERACT zero lex_code_desc: 两日同翻终值差-0.035099 单日差之和-0.041443 交互+0.006344
+INTERACT zero lex_index_desc: 两日同翻终值差-0.035099 单日差之和-0.041443 交互+0.006344
+INTERACT zero lex_r20_asc: 两日同翻终值差-0.035099 单日差之和-0.041443 交互+0.006344
+INTERACT zero lex_vr_desc: 两日同翻终值差-0.035099 单日差之和-0.041443 交互+0.006344
+INTERACT zero lex_Cf_desc: 两日同翻终值差-0.035099 单日差之和-0.041443 交互+0.006344
+NOTE-FORCED 4月base/mean非同分:19种算法/次键翻转0/19,其强制互换终值差(+0.052949/-0.052436)只是假设名次互换的量级,不是任一排序/次键选择可达的结果
+
+NOTE 同分时名次无策略含义:算法/次键任一选择都可翻转(见FLIPCOUNT),翻转只换槽位资本权重、不换成交集合(见SWAPSET,两股同入同出);非同分时次键/算法一律不翻(主键score决定)
+UNVERIFIED 修复真值(zero/mean孰真)/毒格与新入股vr真值/真实成交价与滑点/跨numpy版本同分顺序/下游19项精确修正数:未核实;本项所有换法均为诊断反事实,非新策略变体、不得选优、未立过滤未扫阈值
+formal_pass=0
+DONE 5453
