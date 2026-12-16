@@ -1,0 +1,95 @@
+src /home/hatch/workspace/data-3y/ashare_mainboard_daily_20231212_20261211.csv.gz
+sha256 64e1b1694c28490b6a6f72112ba4a1d6ea826df81d35f464fe195be243c8caa1
+rows 2319620 codes 3282 date 2023-12-12 2026-12-15
+isST missing rows 15957 isST=1 rows 87416
+isST missing date range 2026-12-09 2026-12-15 dates 5
+funnel entry_rows_total 2319620
+funnel t-1_limit_approx 44035
+funnel +t-2_t-3_no_limit 31315
+funnel +pos60_m1<=0.5 (NaN pos dropped) 6386
+funnel   pos60_m1 NaN among s2 2593
+funnel +open_gap[-4%,-3%] 128
+funnel   isST missing among s4 (fail-closed drop) 3
+funnel   isST==1 among s4 (drop) 3
+funnel +isST==0 122
+funnel   open<3 among s5 (drop) 11
+funnel FINAL_signals_open>=3 111
+ASSERT_FINAL_111 111 == 111 True
+
+by_year_signals
+year
+2024    16
+2025    19
+2026    76
+signal date range 2024-04-19 2026-12-04
+midpoint 2025-08-11 seg1 <=mid 33 seg2 >mid 78
+
+cluster_total
+total_signals 111
+signal_days_distinct_entry_dates 86
+mean_signals_per_signal_day 1.2907
+max_signals_one_day 4
+
+dist_exact_n_per_day (days, signals_in_them)
+n=1 days=66 signals=66 day_share=0.7674 signal_share=0.5946
+n=2 days=16 signals=32 day_share=0.1860 signal_share=0.2883
+n=3 days=3 signals=9 day_share=0.0349 signal_share=0.0811
+n=4 days=1 signals=4 day_share=0.0116 signal_share=0.0360
+bucket_1 days=66 day_share=0.7674 signals=66 signal_share=0.5946
+bucket_2 days=16 day_share=0.1860 signals=32 signal_share=0.2883
+bucket_3+ days=4 day_share=0.0465 signals=13 signal_share=0.1171
+
+multi_signal_days
+multi_days_n>=2 20 day_share 0.2326
+signals_on_multi_days 45 signal_share 0.4054
+single_days 66 signals_on_single_days 66
+excess_signals_beyond_first_per_day 25
+if_one_pick_per_signal_day_max_picks 86
+
+by_year_cluster
+trading_days_by_year
+date
+2023     14
+2024    242
+2025    243
+2026    230
+year 2024 signals=16 signal_days=14 trading_days=242 signal_day_share_of_trading=0.0579 mean_per_signal_day=1.1429 max_n=2 days_1=12 days_2=2 days_3plus=0 multi_days=2 multi_day_share=0.1429 signals_on_multi=4 multi_signal_share=0.2500 excess=2
+year 2025 signals=19 signal_days=18 trading_days=243 signal_day_share_of_trading=0.0741 mean_per_signal_day=1.0556 max_n=2 days_1=17 days_2=1 days_3plus=0 multi_days=1 multi_day_share=0.0556 signals_on_multi=2 multi_signal_share=0.1053 excess=1
+year 2026 signals=76 signal_days=54 trading_days=230 signal_day_share_of_trading=0.2348 mean_per_signal_day=1.4074 max_n=4 days_1=37 days_2=13 days_3plus=4 multi_days=17 multi_day_share=0.3148 signals_on_multi=39 multi_signal_share=0.5132 excess=22
+
+multi_day_list date n codes
+2024-04-24 2 002883,600137
+2024-12-30 2 002188,002631
+2025-01-20 2 600657,605588
+2026-03-27 2 002361,600682
+2026-04-08 2 000830,600623
+2026-04-09 2 002716,002928
+2026-06-08 2 002631,600819
+2026-06-15 2 000547,603180
+2026-07-02 2 001269,603353
+2026-07-13 3 002623,002865,600376
+2026-07-28 2 002080,002636
+2026-07-31 4 600418,600702,603171,605033
+2026-08-19 2 001366,600367
+2026-08-31 3 600714,603045,605006
+2026-10-30 2 600576,603382
+2026-11-05 2 002436,603186
+2026-11-06 2 001330,603068
+2026-11-23 2 600360,603948
+2026-11-26 3 002275,600088,603122
+2026-12-04 2 002809,002915
+seg1_le_mid signals=33 signal_days=30 mean=1.1000 multi_days=3 multi_day_share=0.1000 signals_on_multi=6 share=0.1818
+seg2_gt_mid signals=78 signal_days=56 mean=1.3929 multi_days=17 multi_day_share=0.3036 signals_on_multi=39 share=0.5000
+
+calendar_gap_days_between_signal_days describe
+count     85.000000
+mean      11.282353
+std       18.483977
+min        1.000000
+25%        3.000000
+50%        5.000000
+75%       11.000000
+max      115.000000
+gap==1 (consecutive calendar) 12 gap<=3 28 of 85
+unique codes 108 max signals one code 2
+formal_pass=0 no_returns_tested count_only
