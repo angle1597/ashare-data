@@ -5621,3 +5621,26 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5124. 剔2023后四年合并分位构成审计（续5119）：2021/22/24/26分年超额与聚合收窄幅度，只审计，未校正多重检验。交付 research/helper/5124_task/（report.md+run.py+output.txt，按P2固定表）
 5125. 2025的7月宽分布逐笔审计（续5120）：7月逐笔贡献/胜率与10/2月集中度对照，只审计。交付 research/helper/5125_task/（report.md+run.py+output.txt，按P2固定表）
 5126. 本批汇总：5122-5125打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5126_task/（report.md+run.py+output.txt，按P2固定表）
+
+5127. 数据更新核查：行情源最新日期、停牌/退市/复牌缺口与2026-12月增量，只审计。交付 research/helper/5127_task/（report.md+run.py+output.txt，按P2固定表）
+5128. 冷门池R1最近20个交易日纸面跟踪台账：每日信号/成交可行性/次日收益，不得后视。交付 research/helper/5128_task/（report.md+run.py+output.txt，按P2固定表）
+5129. W4最近20个交易日纸面跟踪台账：信号簇去重后逐信号T+1结果。交付 research/helper/5129_task/（report.md+run.py+output.txt，按P2固定表）
+5130. 主板等权基准K2复跑并逐年表：与1.41-1.44倍核对，列差异来源。交付 research/helper/5130_task/（report.md+run.py+output.txt，按P2固定表）
+5131. 全部过线候选总清单：62/548等逐项终值中位、两段、滚动样本外、t值一页表。交付 research/helper/5131_task/（report.md+run.py+output.txt，按P2固定表）
+5132. 涨停买不进过滤的敏感性：一字板/尾盘封板/开盘即封三种口径下R1终值变化。交付 research/helper/5132_task/（report.md+run.py+output.txt，按P2固定表）
+5133. 退市与ST摘帽边缘样本：2021-26退市前60日表现对策略的影响，含退市股持仓损失。交付 research/helper/5133_task/（report.md+run.py+output.txt，按P2固定表）
+5134. 成本扩展到0.75%/1.25%的终值曲线：各主线盈亏平衡成本。交付 research/helper/5134_task/（report.md+run.py+output.txt，按P2固定表）
+5135. 资金容量：1万/10万/100万按成交额0.5%/1%/2%上限的终值衰减，集合竞价不可成交假设显式写明。交付 research/helper/5135_task/（report.md+run.py+output.txt，按P2固定表）
+5136. 持仓天数邻域：3/5/8/10/15日持有期对R1与W4的终值与t值热图。交付 research/helper/5136_task/（report.md+run.py+output.txt，按P2固定表）
+5137. 大盘状态分层：指数在MA60上/下、波动高/低四象限下各主线周超额。交付 research/helper/5137_task/（report.md+run.py+output.txt，按P2固定表）
+5138. 月份/星期效应：入场星期与月份分层，剔除后是否仍成立，只审计。交付 research/helper/5138_task/（report.md+run.py+output.txt，按P2固定表）
+5139. 市值分层：流通市值五分位下各主线超额，剔最小一档后终值。交付 research/helper/5139_task/（report.md+run.py+output.txt，按P2固定表）
+5140. 换手率与成交额分层：低流动性票占收益比，剔后终值。交付 research/helper/5140_task/（report.md+run.py+output.txt，按P2固定表）
+5141. 行业中性化：同行业内随机对照替代全市场随机，分位变化。交付 research/helper/5141_task/（report.md+run.py+output.txt，按P2固定表）
+5142. 随机对照10000次复核：同信号数/同日期分布的随机组合，报分位与多重检验校正说明。交付 research/helper/5142_task/（report.md+run.py+output.txt，按P2固定表）
+5143. 2026年近端衰减审计：各主线2026逐月超额与2025是否一次性行情。交付 research/helper/5143_task/（report.md+run.py+output.txt，按P2固定表）
+5144. 信号拥挤度：多信号同日时按等权/按评分取前N的差异。交付 research/helper/5144_task/（report.md+run.py+output.txt，按P2固定表）
+5145. 财报公告窗口：入场前后10日有无财报/预告，剔除后终值。交付 research/helper/5145_task/（report.md+run.py+output.txt，按P2固定表）
+5146. 最近财报不亏规则落地检查：冷门池候选逐只核对财报日期与净利润符号，列当前候选名称。交付 research/helper/5146_task/（report.md+run.py+output.txt，按P2固定表）
+5147. 当前可纸面跟踪候选清单：按用户规则（主板/非ST/≥3元/财报不亏/非涨停封死）生成今日名称，仅名称。交付 research/helper/5147_task/（report.md+run.py+output.txt，按P2固定表）
+5148. 本批汇总：5127-5147打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5148_task/（report.md+run.py+output.txt，按P2固定表）
