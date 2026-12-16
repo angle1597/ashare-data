@@ -1,0 +1,41 @@
+INPUT 5229实测 source字段 em=8340 cninfo=8303 raw=16643; classified源拆分 em=220 cninfo=216 合计=436; B保留=9561(em8332+cn1229) classified=250
+ANCHOR 三代文件交叉断言通过(8340+8303=16643; 220+216=436; 8332+1229=9561; 源标记字段名=source, 5229 run.py df.groupby('source')实测, 纠5239未核实标注)
+
+== SRC 源行数本身的判别力(em8340 vs cn8303) ==
+SRC 参与行差=37 比=1.0045x 相对差=0.45% 半间隙=18.5; classified差=4 相对差=1.85% 半间隙=2.0
+SRC 分类率 em=220/8340=2.6379% cn=216/8303=2.6015% 差=0.0364pp 比=1.0140x -> 分类率几乎重合, 禁止用率代替计数判别
+SRC 容差阈值: classified容差>=2行两区间重叠(5239); 参与行容差>=18.5行(整数>=19)才重叠; 快照漂移撞值所需 em-37/cn+37行 vs classified仅4行 -> 源行数维度比classified维度稳9.25倍(差值口径)
+SRC 但源行数只证过滤对象、不证match正确: 参与8340而classified!=220仍可能是match/过滤回归, 必须与classified联判(见MATRIX)
+
+== VEC 四情景判别向量(参与行/源拆分/classified/源拆分/contract/increase/other/time_quality) ==
+VEC A只留em(正确): 参与=8340(em8340/cn0) classified=220(em220/cn0) contract=34 increase=35 other=151 分类子集tq=ei220/disp0
+VEC 只留cninfo(216脆弱点): 参与=8303(em0/cn8303) classified=216(em0/cn216) contract=34 increase=35 other=147 分类子集tq=ei0/disp216
+VEC B跨源去重(误用): 参与=9561(em8332/cn1229) classified=250(未核实(推论em220/cn30)) contract=38 increase=35 other=177 分类子集tq=未核实(推论ei220/disp30)
+VEC C双源全留(未过滤): 参与=16643(em8340/cn8303) classified=436(em220/cn216) contract=68 increase=70 other=298 分类子集tq=ei220/disp216
+VEC A vs cn逐维差: 参与37/classified4/contract0/increase0/other4/classified源拆分em维220/cn维216/tq ei维220/disp维216
+VEC 关键: contract/increase零判别(5239), classified差4最弱; classified源拆分与分类子集tq拆分差220/216最强(一侧为0), 参与行源拆分次之(8340/0 vs 0/8303); 故规格必须记拆分、不能只记总数
+VEC 未核实: classified产物parquet是否保留source/time_quality列5229/5234/5239均未记录; 若不保留, 拆分只能在classify运行日志/落盘前计数留痕, 事后仅凭coverage总数不可复核拆分
+
+== MATRIX 参与行 x classified 组合表(对角=情景自洽, 非对角=不一致/新回归, 禁止凑数归类) ==
+MATRIX 参与=8340(em-only): 220=✓A正确 | 216=✗不一致 | 250=✗不一致 | 436=✗不一致
+MATRIX 参与=8303(cn-only): 220=✗不一致 | 216=✓只留cninfo | 250=✗不一致 | 436=✗不一致
+MATRIX 参与=9561(B去重): 220=✗不一致 | 216=✗不一致 | 250=✓误用B | 436=✗不一致
+MATRIX 参与=16643(双源全留): 220=✗不一致 | 216=✗不一致 | 250=✗不一致 | 436=✓C未过滤
+MATRIX 非对角读法: 参与8340+classified216不是cn-only(cn参与应8303), 是em口径下少4行=match/过滤回归或快照漂移; 参与8303+classified220同理多4行; 参与16643+classified220/216在已记录match下不可能(双源应436), 出现即另有未记录过滤/去重, 记新回归不归A/cn
+MATRIX 参与9561+classified220: B参与却只有A计数, 与B多30行cn独有分类(5234)矛盾, 查去重键/match, 不判A过
+
+== AMBIG raw_rows歧义: coverage原始行数不能代替参与行数 ==
+AMBIG A规格(5234): raw保留=16643参与=8340 coverage raw_rows=16643/classified=220; C: raw=参与=16643 classified=436 -> 两者coverage raw_rows同为16643, raw_rows对A/C零判别, 靠classified差216分
+AMBIG cn-only的coverage raw_rows未核实: 过滤在classify内且raw全量留档则=16643, 拷贝时删cn行则=8303(5234明确禁止后者但误操作时会出现); 故看到raw_rows=16643+classified=216不能反推过滤位置, 必须另记参与行源拆分
+AMBIG 同理参与总数8340 vs 8303只差37: 若日志只记参与总数不记源拆分, 容差/漂移19行起与对方重叠; 记源拆分(em8340/cn0 vs em0/cn8303)则任一源非零即定性, 与总数漂移无关
+
+== SPEC 216/220最小核对规格(整数精确零容差, 任一不符停在该层, 沿5239定位顺序第0/2步) ==
+SPEC S1 快照: raw总数=16643且source拆分em=8340/cninfo=8303(字段名source); 任一变=>快照已漂移, 全表锚作废重算, 不判216/220
+SPEC S2 参与: 参与总数=8340且源拆分em=8340/cninfo=0; =(8303,em0/cn8303)=>只留cninfo; =(16643,双源)=>C; =(9561,em8332/cn1229)=>B; 只记总数不记拆分=规格不合格(差37可漂移撞值)
+SPEC S3 classified: 总数=220且源拆分em=220/cninfo=0; 总数216+拆分em0/cn216=>cn-only实锤(不靠差4猜); 总数对但拆分含cn>0=>口径已变, 不判A过
+SPEC S4 类别: contract=34 increase=35 other=151; 与cn情景contract/increase同值零判别, 只作match回归哨兵, 禁止用其救216/220
+SPEC S5 tq: 全raw ei=8340/display=8303/missing=0, 分类子集ei=220/display=0; 子集display>0即cn行混入分类(与S3互为独立证据), 产物是否保留tq/source列未核实, 无列则运行日志留痕
+SPEC S6 coverage: 202612行raw_rows=16643/classified_rows=220; raw_rows对A/C同值零判别(AMBIG), 只核classified_rows与S3一致, 不以raw_rows推参与口径
+SPEC S7 判定: S1-S6全符才判A口径计数链过; classified=216时先查S2/S3拆分定性, 拆分缺失则结论只能写未核实, 禁止容差>=2行放行、禁止拿分类率/contract凑判别
+
+SUMMARY formal_pass=0 em8340/cn8303源行数差37(半间隙18.5)比classified差4稳9.25倍但分类率差仅0.0364pp不可用; 四情景向量与参与x classified矩阵对角自洽(A8340/220、cn8303/216、B9561/250、C16643/436), 非对角=回归/漂移不凑数; 最强判别是classified源拆分与tq拆分(差220/216、一侧0), coverage raw_rows=16643对A/C零判别不可代替参与拆分, 源字段名=source(5229实测), 产物保留source/tq列与否未核实, 632纸面0/30 HOLD 只记录不改源不分类
