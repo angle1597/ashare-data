@@ -1,0 +1,19 @@
+548 ledger entries 153 syms 151 dates 2021-05-06..2026-11-02
+inventory /home/hatch/workspace/helper-03-hf-intraday/hf_intraday_daily_pilot.parquet bytes=8120316 HF 1min pilot aggregates, open5_ret=close(09:34)/open(09:30)-1
+inventory /home/hatch/workspace/.crawl-tmp/run/hf_backfill/data/hf_m5_s00.parquet bytes=1643858 HF backfill 5min bars shard s00
+inventory /home/hatch/workspace/.crawl-tmp/run/hf_backfill/data/hf_auc_s00.parquet bytes=25264 HF backfill auction shard s00
+inventory /home/hatch/workspace/helper-02-auction/results/auction_2026-12-11_test.parquet bytes=174087 auction snapshot test
+inventory /home/hatch/workspace/expert-lane-B/hfdata/ bytes=496 expert-lane-B per-symbol 1min files x17
+pilot: codes=73 stock-days=93650 dates 2021-01-04..2026-08-06 548-entry coverage 1/153
+  covered entry 600641 2026-08-03 open5_ret=-0.011858 (n=1, anecdote not a distribution)
+hf_m5_s00: codes=['000001'] rows=66407 548-entry coverage 0/153
+hf_auc_s00: codes=['000001'] rows=1356 auc_exact_true=0 548-entry coverage 0/153
+auction snapshot: dates=['2026-12-11'] codes=3191 snapshot_time 13:28:00..13:29:27 (single day, after all 548 entries, not a 09:25 snapshot)
+expert hfdata syms=['000001', '000858', '001220', '600000', '600246', '600350', '600519', '600698', '600704', '600978', '601665', '601666', '603238', '603291', '603618', '603648', '603982'] 548-entry sym coverage 0/153
+VERDICT minute/auction coverage ~0 -> HOLD: open-vs-09:35 slippage distribution is NOT measurable locally; gap = 1min bars (or 09:35 price) for the 151 signal syms on their entry dates, or a true 09:25 auction snapshot archive covering 2021-2026 (only 2026-12-11 13:29 test snapshot exists). No external crawl per instructions.
+daily ceiling sample n=153 missing=0 (entry day, cache_full5_v2)
+{"series": "entry_day_close_over_open-1 [NOT slippage]", "n": 153, "mean_pct": 0.6711, "p10_p25_p50_p75_p90_p95_pct": [-2.7635, -1.1351, 0.6417, 2.5316, 4.3196, 5.4261], "abs_mean_pct": 2.2482, "abs_p90_pct": 4.8696}
+{"series": "entry_day_range_(H-L)/open [NOT slippage]", "n": 153, "mean_pct": 4.3381, "p10_p25_p50_p75_p90_p95_pct": [1.9898, 2.6756, 3.8229, 5.6056, 7.7211, 8.2955], "abs_mean_pct": 4.3381, "abs_p90_pct": 7.7211}
+{"series": "ledger_gap_open_vs_prevclose", "n": 153, "mean_pct": 0.2612, "p10_p25_p50_p75_p90_p95_pct": [-1.2161, -0.4269, 0.0, 0.7584, 2.025, 4.2999], "abs_mean_pct": 1.1102, "abs_p90_pct": 2.7277}
+reading: delaying entry from auction open to 09:35 exposes the buyer to the first-5-min drift, whose magnitude is bounded in scale (not strictly) by the full-day drift/range above; the sign is unknown without minute data, so no slippage cost can be booked from this.
+formal_pass=0 (HOLD: minute data absent for signal entries; daily ceiling is descriptive only, no five-line/split-half claim)
