@@ -5737,8 +5737,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5213. 本批汇总：5192-5213打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5213_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 17:44 5192-5212全打勾无新过线(5210全盘审计真正达标者为0),62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5213_task）
 
 ## 续写 5214-5218（2026-12-16 17:44）
-5214. 62爆发日版滑点杀线复核（续5194）：额外滑点0.15%临界下终值/两段/奇偶两半，只审计不改冻结。交付 research/helper/5214_task/（report.md+run.py+output.txt，按P2固定表）
-5215. 62去最好10笔后奇偶两半审计（续5206）：去右尾后两半终值与五线逐项，只审计。交付 research/helper/5215_task/（report.md+run.py+output.txt，按P2固定表）
-5216. 548/632纸面冻结状态周更（续5192）：披露日历/候选枯竭/isST缺口对两池的影响，只记录。交付 research/helper/5216_task/（report.md+run.py+output.txt，按P2固定表）
-5217. 主板等权可执行口径锚定（续5209）：ALL含退市毛1.3631为新锚后62/548/632超额重述，只审计。交付 research/helper/5217_task/（report.md+run.py+output.txt，按P2固定表）
-5218. 本批汇总：5214-5217打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5218_task/（report.md+run.py+output.txt，按P2固定表）
+5214. 62爆发日版滑点杀线复核（续5194）：额外滑点0.15%临界下终值/两段/奇偶两半，只审计不改冻结。交付 research/helper/5214_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 17:50 单腿额外0.15%(总0.65%)终值中位2.3142两段1.4003/1.5662奇偶1.7475/2.0918,单边0.15%双腿杀线换算总0.80%终值1.9611周t=0.5554不显著2026段0.8071<1,账面未崩证据仍薄,formal_pass=0（5214_task）
+5215. 62去最好10笔后奇偶两半审计（续5206）：去右尾后两半终值与五线逐项，只审计。交付 research/helper/5215_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 17:50 去最好10笔奇半3/5(中位1.1587两段0.9874/0.9258)偶半5/5(1.5733),两半不一致不升级,2026两半均<1,formal_pass=0（5215_task）
+5216. 548/632纸面冻结状态周更（续5192）：披露日历/候选枯竭/isST缺口对两池的影响，只记录。交付 research/helper/5216_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 17:50 548新候选0结构性枯竭至2027-03-31报告期(fin_bs停2026-11-02),632新候选0系公告源停更2026-11-30未核实,isST缺口6日19146行,两池HOLD 0/30,formal_pass=0（5216_task）
+5217. 主板等权可执行口径锚定（续5209）：ALL含退市毛1.3631为新锚后62/548/632超额重述，只审计。交付 research/helper/5217_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 17:50 新锚ALL毛1.3631复算对账diff=-0.000031,62/548/632终值比2.0033/1.4129/1.1205系换锚机械抬高x1.0564非alpha(净对毛口径不同),formal_pass=0（5217_task）
+5218. 本批汇总：5214-5217打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5218_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 17:50 5214-5217全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5218_task）
+
+## 续写 5219-5223（2026-12-16 17:50）
+5219. 62去尾奇半3/5失败线构成审计（续5215）：中位/两段两线失败的笔数与右尾依赖分解，只审计不立过滤。交付 research/helper/5219_task/（report.md+run.py+output.txt，按P2固定表）
+5220. 632公告源停更核查（续5216）：contract/increase本地源最新日与可得增量源核对，只记录未核实项。交付 research/helper/5220_task/（report.md+run.py+output.txt，按P2固定表）
+5221. 62杀线总0.80%口径2026段与逐年审计（续5214）：逐年终值与2026段<1构成，只审计不改冻结。交付 research/helper/5221_task/（report.md+run.py+output.txt，按P2固定表）
+5222. 548/632同窗等权对照补算（续5217）：两池各自窗内主板等权终值与超额，能算则算不能写未核实。交付 research/helper/5222_task/（report.md+run.py+output.txt，按P2固定表）
+5223. 本批汇总：5219-5222打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5223_task/（report.md+run.py+output.txt，按P2固定表）
