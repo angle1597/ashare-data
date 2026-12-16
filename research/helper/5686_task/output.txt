@@ -1,0 +1,44 @@
+SRC 5681_report exists=True bytes=6811 sha256=c897c3649367b2e5f0dbf01fc8fbfa9dc49c0ba615406b5250f52a3d77030dba
+SRC 5681_output exists=True bytes=13446 sha256=d573f6aec0d3e3a30dd2f5c5d06689482d26eae4e3a3918356c82cd7680cfcd9
+SRC 5676_report exists=True bytes=10609 sha256=915707c4aec336059a44d6903834aef7efd3b47343e6b23746152e79bac0bbc7
+SRC 5676_output exists=True bytes=8080 sha256=b9af823b02d812d6f31630d40f9730a7fb67e3db0b365a3650b4b31136b44a28
+SRC 5661_report exists=True bytes=9608 sha256=817294787e67cf21569144c499339ccee6661daa830859bc24f49f8bcb08c8dc
+SRC 5666_report exists=True bytes=8054 sha256=d49ac753d739ed6eac31a7be80e23d2eb89530f84c5707ac0a6983f74287cd5d
+SRC 5671_report exists=True bytes=8100 sha256=c97fdbc8e7108e32b3d368bdda5a09909bcc50738a5801430f400d47c3e07ccd
+SRC 5671_online_parquet exists=True bytes=524200 sha256=350fe047a8dde96f839a2c423ee34d73205cd516cad5bd5e24b3bd127906e143
+SRC local_parquet exists=True bytes=532819 sha256=96661292dd4141d62c5e00611e55503846c337d690b170933bb3212569aa873f
+A01 OK 5681机检: 改版后E01-E12旧基准判据残留=0, 自洽18/18
+A02 OK 5676改版干跑21/21且未执行/未dispatch/未回填
+A03 OK E01-E12十二项在5681全表中齐全
+A04 OK 线上键集hash在5676/5671逐字一致
+A05 OK 5671线上快照件本地仍在, 文件sha=线上digest(时点件身份未漂移; 内容未重读, 本机无parquet引擎)
+A06 OK 本地16643副本身份未漂移(仅差异参照, 禁作快照/回滚源)
+A07 OK 算术闭合: 16643-254=16389, em8210+cninfo8179=16389
+A08 OK dispatch载体/inputs已定版: crawl-ann start=2026-12-01 end=2026-12-07 date空 force=0(5661)
+A09 OK 5671时点线上无ann_202611(资产共1个); 执行时须重核资产表
+A10 OK 五件前置formal_pass=0齐全, 无过线宣称
+== gate table (status_now) ==
+GATE G0-判据版本 phase=pre status=GO | 以5676改版E01-E12为准(基准16389);5661/5666原表旧判据禁用 | FAIL->用原表=误判, 停
+GATE E01-快照 phase=pre status=NO-GO(pending刷新) | dispatch前重下线上ann_202612, 重算行数/逐日/双源/schema/键集hash, 只读留档记asset_id/updated_at; 基准若变先更新E06/E08/E10再dispatch | FAIL->无新鲜快照不dispatch
+GATE E11-并发/时机 phase=pre+during status=PENDING | 执行窗无backfill-ann/日常crawl-ann在跑; 避开北京19:00日常窗 | FAIL->有并发则等, 不抢跑
+GATE IN-inputs录入 phase=pre status=PENDING | crawl-ann(非backfill-ann) start=2026-12-01 end=2026-12-07 date='' force='0', 录入后逐字复核并记录基准行数+键集hash | FAIL->录入不符不dispatch
+GATE RB-回滚就绪 phase=pre status=PENDING | 回滚源=dispatch前线上快照件(唯一); upload --clobber须批准, 批准路径预先明确; 本地16643副本禁用; ann_202611新建处置未核实/另行批准 | FAIL->批准路径不明不dispatch
+GATE E02-日志 phase=post status=PENDING | 7天逐日fetch计数齐全且无fail:/retry:行; 403/429立停记录 | FAIL->有fail/retry=不判过, 查是否已publish
+GATE E03-逐日量 phase=post status=PENDING | 12-01~05逐日各>=1000行 | FAIL->不足=回填不完整, 不进下游
+GATE E04-周末/周一 phase=post status=PENDING | 12-06允许0~数行; 12-07最终>=106(恰106且fetch计数亦小记未证漏抓) | FAIL->12-07<106=不过
+GATE E05-双源 phase=post status=PENDING | 12-01~05每日em与cninfo均>0且量级接近(量级接近无数值阈, 执行时人工判读并记录, 不得机检冒充) | FAIL->单源缺失=不过
+GATE E06-子集 phase=post status=PENDING | 总行数>=基准(时点16389)且旧键集(线上16389键)为新键集子集, [art_code,code]重复=0; 254键缺席PASS | FAIL->任一线上键丢失=回滚触发
+GATE E07-schema phase=post status=PENDING | 10列列名/顺序全等; notice_date无空/无2026-12外日期(溢出逐条说明); ei_time/type_name空为源口径非丢失 | FAIL->schema不符=不过
+GATE E08-逐日对照 phase=post status=PENDING | 12-08~17逐日与线上表一致(12-15=3318/12-16=1952/12-17=0, 基准刷新则换新表); 减少不过, 增加逐条对账 | FAIL->减少=回滚触发
+GATE E09-11月 phase=post status=PENDING | 发布日志只出现ann_202612; 出现ann_202611=em溢出新建, 立停核对 | FAIL->停; 不自动删/不自动处置
+GATE E10-行数闸 phase=post status=PENDING | upsert日志N>=基准继续; N<基准疑clobber立停(16389<=N<16643不判clobber) | FAIL->N<基准=回滚触发
+GATE E12-范围/HOLD phase=post status=GO(边界) | 只验收raw; 搬运/classify/纸面append不在本步; 632 HOLD 0/30不因本步解除(PIT isST/amount另判) | FAIL->越界操作禁止
+FUNNEL gates=15 GO=2 PENDING=12 NO_GO_now=1 local_checks=10/10
+VERDICT immediate_dispatch=NO-GO (E01快照须刷新+E11/inputs/RB批准路径须执行时核); criteria_readiness=GO; conditional_GO=phase_pre全核过后
+EXEC_ORDER 1重下快照重算留档->2基准变则先改E06/E08/E10->3查并发/避19:00->4录inputs逐字复核->5确认回滚批准路径->6 dispatch crawl-ann->7先看E10行数闸->8 E02日志->9下载新资产重算E03-E08->10 E09资产表->11全过才算raw补数成功(E12 HOLD不变)
+ROLLBACK_TRIGGERS T1 E10 N<基准 T2 E06旧键集非子集 T3 E08逐日减少 (三者任一: 立停下游+评估回滚) T4 E09 ann_202611出现(只停不自动处置) T5 E02 fail/retry或403/429(停记; 若已部分publish且T1-T3任一成立则回滚) T6 E03/E05不完整(不进下游; 无旧键丢失不回滚, 查因后另行决定是否重跑)
+ROLLBACK_PROC 须批准->以dispatch前线上快照件同名upload --clobber->重下复验行数/逐日/键集/全行hash与快照全等才算恢复->记录事件; 回滚后禁直接重试, 先查fetch_asset失败因
+UNVERIFIED 线上资产当前状态(5671后是否被日常更新)/当前workflow在跑情况/254键逐行成因/回填实际产出/ann_202611处置/快照内容重读(本机无parquet引擎, 仅文件sha身份核)
+source_sha_unchanged=True
+executed=False dispatch=False backfill=False
+paper=0/30 HOLD=maintained formal_pass=0
