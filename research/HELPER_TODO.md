@@ -5540,11 +5540,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5061. 本批汇总：5057-5060打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。统一标准：主板、含退市、剔真实ST（点时isST，缺失fail-closed）、T+1、涨跌停成交限制、0.25/0.5/1%成本、按周等权t值、两段、对照组。数字须取自脚本输出，数据缺则HOLD不造数，未核实标注。过线须先代码末位奇偶分半、两半各五线，否则formal_pass=0只写文件不打扰。交付 research/helper/5061_batch_af_summary/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-16 13:13 5057-5060全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5061_batch_af_summary）
 
 ## Hark续写 5062-5086（2026-12-16 13:05）
-5062. 62冷门池按年度重建后逐年命中/亏损对比。交付 research/helper/5062_task/（report.md+run.py+output.txt，按P2固定表）
-5063. 62池换手与持有天数敏感性（3/5/10/20日）。交付 research/helper/5063_task/（report.md+run.py+output.txt，按P2固定表）
-5064. 62池滑点0.1/0.3/0.5%下终值。交付 research/helper/5064_task/（report.md+run.py+output.txt，按P2固定表）
-5065. 62池资金容量（单票1万/5万/20万）成交占比。交付 research/helper/5065_task/（report.md+run.py+output.txt，按P2固定表）
-5066. 主板等权基准在不同起点（2019/2021/2023）终值。交付 research/helper/5066_task/（report.md+run.py+output.txt，按P2固定表）
+5062. 62冷门池按年度重建后逐年命中/亏损对比。交付 research/helper/5062_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 13:22 seed0台账913笔命中455/亏损458靠盈亏比1.38，2025占净和64%、2026利润因子0.74唯一<1，formal_pass=0（5062_task）。
+5063. 62池换手与持有天数敏感性（3/5/10/20日）。交付 research/helper/5063_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 13:22 覆盖463笔净均h3→h20 +0.00280→+0.01544、每持有日h5最高，高换手组四档最弱，formal_pass=0（5063_task）。
+5064. 62池滑点0.1/0.3/0.5%下终值。交付 research/helper/5064_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 13:22 单边滑点0.1/0.3/0.5% seed0终值1.7313/1.1038/0.7034（基准2.1677对账），formal_pass=0（5064_task）。
+5065. 62池资金容量（单票1万/5万/20万）成交占比。交付 research/helper/5065_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 13:22 覆盖463笔20万档占成交额中位0.4484%、>5%为0，全期450笔无覆盖HOLD，formal_pass=0（5065_task）。
+5066. 主板等权基准在不同起点（2019/2021/2023）终值。交付 research/helper/5066_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 13:22 主板剔ST等权毛终值2019/2021/2023起点2.0064/1.3696/1.1767，回撤-30.4%，formal_pass=0（5066_task）。
 5067. 涨停买不进剔除前后对比。交付 research/helper/5067_task/（report.md+run.py+output.txt，按P2固定表）
 5068. ST摘帽/戴帽边界日样本核对。交付 research/helper/5068_task/（report.md+run.py+output.txt，按P2固定表）
 5069. 退市前60日收益分布。交付 research/helper/5069_task/（report.md+run.py+output.txt，按P2固定表）
