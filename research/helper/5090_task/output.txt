@@ -1,0 +1,40 @@
+LEDGER rows=916 closed=913 open=3 max|gross-0.005-net05|=5.55e-17
+ENTRY days=616 codes=559 range=2021-03-31..2026-11-30
+CHAINS lens=[128, 125, 121, 117, 112, 109, 103, 101] max_match_err=4.31e-07 unmatched=0
+RECONCILE seed0@0.5%=2.167654 target=2.167650 diff=+0.000004
+RECONCILE5064 s=0.1% terminal=1.7313
+RECONCILE5064 s=0.3% terminal=1.1038
+RECONCILE5064 s=0.5% terminal=0.7034
+
+== seed0临界(二分,主口径 total=0.5%+2s) ==
+CRIT seed0_target=1.44 s_one_sided=0.1819% (=0.1819%) total_cost=0.8638% check_terminal=1.440000 stepped_dd=-0.3459
+  GRID s=0.1719% terminal=1.4728  (±0.01%精度带)
+  GRID s=0.1919% terminal=1.4080  (±0.01%精度带)
+CRIT seed0_target=1.0 s_one_sided=0.3439% (=0.3439%) total_cost=1.1877% check_terminal=1.000000 stepped_dd=-0.3991
+  GRID s=0.3339% terminal=1.0228  (±0.01%精度带)
+  GRID s=0.3539% terminal=0.9777  (±0.01%精度带)
+
+== 扫描 s=0..0.50% 步长0.05% ==
+SCAN s=0.00% total=0.50% seed0=2.1677 ratio=1.0000 scaled30med_est=2.7307(未核实) stepped_dd=-0.3100
+SCAN s=0.05% total=0.60% seed0=1.9372 ratio=0.8937 scaled30med_est=2.4404(未核实) stepped_dd=-0.3201
+SCAN s=0.10% total=0.70% seed0=1.7313 ratio=0.7987 scaled30med_est=2.1810(未核实) stepped_dd=-0.3300
+SCAN s=0.15% total=0.80% seed0=1.5471 ratio=0.7137 scaled30med_est=1.9490(未核实) stepped_dd=-0.3398
+SCAN s=0.20% total=0.90% seed0=1.3825 ratio=0.6378 scaled30med_est=1.7416(未核实) stepped_dd=-0.3494
+SCAN s=0.25% total=1.00% seed0=1.2354 ratio=0.5699 scaled30med_est=1.5562(未核实) stepped_dd=-0.3644
+SCAN s=0.30% total=1.10% seed0=1.1038 ratio=0.5092 scaled30med_est=1.3906(未核实) stepped_dd=-0.3832
+SCAN s=0.35% total=1.20% seed0=0.9863 ratio=0.4550 scaled30med_est=1.2425(未核实) stepped_dd=-0.4014
+SCAN s=0.40% total=1.30% seed0=0.8812 ratio=0.4065 scaled30med_est=1.1101(未核实) stepped_dd=-0.4197
+SCAN s=0.45% total=1.40% seed0=0.7873 ratio=0.3632 scaled30med_est=0.9918(未核实) stepped_dd=-0.4379
+SCAN s=0.50% total=1.50% seed0=0.7034 ratio=0.3245 scaled30med_est=0.8860(未核实) stepped_dd=-0.4590
+
+== 成本三档关系: 三档是每笔往返总成本; 滑点s为基准0.5%之外的额外单边,total=0.5%+2s ==
+TIER total_cost=0.25% equiv_s_one_sided=-0.125% seed0=2.8703 med30_5017=3.5975 scaled_est=3.6159(未核实) scaled_vs_med30=+0.0184
+TIER total_cost=0.50% equiv_s_one_sided=+0.000% seed0=2.1677 med30_5017=2.7307 scaled_est=2.7307(未核实) scaled_vs_med30=+0.0000
+TIER total_cost=1.00% equiv_s_one_sided=+0.250% seed0=1.2354 med30_5017=1.5725 scaled_est=1.5562(未核实) scaled_vs_med30=-0.0163
+
+== 30种子缩放估算临界(未核实,非实测): scaled=2.7307*seed0(s)/seed0(0) ==
+CRIT_SCALED med30_target=1.44 need_seed0=1.1431 s_one_sided=0.2845% total_cost=1.0690% check_scaled=1.440000 (未核实估算)
+CRIT_SCALED med30_target=1.0 need_seed0=0.7938 s_one_sided=0.4463% total_cost=1.3927% check_scaled=1.000000 (未核实估算)
+NOTE 缩放误差参照: s=0.25%(total=1%)缩放估算 vs 5017实测30种子中位1.5725,差见TIER行;缩放假设各种子相对衰减同seed0,未核实
+OPEN_POS n=3 cap_ent_sum=0.5184 未扣退出滑点(引擎口径,终值略高估)
+formal_pass=0
