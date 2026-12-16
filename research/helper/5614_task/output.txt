@@ -1,0 +1,46 @@
+SHA GATE PASSED v2
+v2 T=1500 N=3446 window 2021-01-04..2026-11-30
+62 pool baseline=6258 noprice=6969
+BS_COVERAGE isST_cells=202897 bs_row_frac=0.9166 isST_without_bs_row=0
+BASELINE terminal_med@0.5%=2.7307 p10=2.1614 p90=3.7849 trades_med=911 dd_med=-0.2797 executed_unique_entry_sym=3123
+ASSERT reproduce_5601_baseline_med@0.5%=2.7307 OK
+POOL candidates=6258 symbols=842 entry_days=1182
+AUDIT pool n=6258 signal_isST=0 entry_isST=0 signal_bs_row_missing=0 entry_bs_row_missing=0 signal_entry_flip=0 suspected_leak_strict=0
+AUDIT executed_unique n=3123 signal_isST=0 entry_isST=0 signal_bs_row_missing=0 entry_bs_row_missing=0 signal_entry_flip=0 suspected_leak_strict=0
+TRANSITIONS pool_symbols=842 cap_events=124 (bs_verified=124 coverage_gap=0) removal_events=113 (bs_verified=112 coverage_gap=1) symbols_ever_ST_in_sample=142
+BOUNDARY entry_within_1d_before_cap=0 entry_within_1d_after_removal=0
+BOUNDARY entry_within_2d_before_cap=0 entry_within_2d_after_removal=0
+BOUNDARY entry_within_5d_before_cap=6 entry_within_5d_after_removal=0
+BOUNDARY entry_within_10d_before_cap=10 entry_within_10d_after_removal=0
+BOUNDARY entry_nextday_isST=0 holding_window_any_isST=11
+  HOLD_ST sym=sz000668 entry=2025-04-24 exit=2025-05-13 st_days=2025-04-30..2025-05-13 n_st_days=7
+  HOLD_ST sym=sh600119 entry=2026-04-13 exit=2026-04-28 st_days=2026-04-28..2026-04-28 n_st_days=1
+  HOLD_ST sym=sh600119 entry=2026-04-14 exit=2026-04-28 st_days=2026-04-28..2026-04-28 n_st_days=1
+  HOLD_ST sym=sz002977 entry=2026-04-14 exit=2026-04-28 st_days=2026-04-24..2026-04-28 n_st_days=3
+  HOLD_ST sym=sz002977 entry=2026-04-15 exit=2026-04-29 st_days=2026-04-24..2026-04-29 n_st_days=4
+  HOLD_ST sym=sh600119 entry=2026-04-21 exit=2026-05-08 st_days=2026-04-28..2026-05-08 n_st_days=6
+  HOLD_ST sym=sh600476 entry=2026-04-21 exit=2026-05-08 st_days=2026-04-29..2026-05-08 n_st_days=5
+  HOLD_ST sym=sh600119 entry=2026-04-22 exit=2026-05-11 st_days=2026-04-28..2026-05-11 n_st_days=7
+  HOLD_ST sym=sh600476 entry=2026-04-22 exit=2026-05-11 st_days=2026-04-29..2026-05-11 n_st_days=6
+  HOLD_ST sym=sz002856 entry=2026-04-24 exit=2026-05-13 st_days=2026-04-30..2026-05-13 n_st_days=7
+  HOLD_ST sym=sz002856 entry=2026-04-27 exit=2026-05-14 st_days=2026-04-30..2026-05-14 n_st_days=8
+  WATCH_CAP sym=sz000668 entry=2025-04-24 cap_day=2025-04-30 gap_td=4
+  WATCH_CAP sym=sh600119 entry=2026-04-14 cap_day=2026-04-28 gap_td=10
+  WATCH_CAP sym=sz002977 entry=2026-04-14 cap_day=2026-04-24 gap_td=8
+  WATCH_CAP sym=sz002977 entry=2026-04-15 cap_day=2026-04-24 gap_td=7
+  WATCH_CAP sym=sh600119 entry=2026-04-21 cap_day=2026-04-28 gap_td=5
+  WATCH_CAP sym=sh600476 entry=2026-04-21 cap_day=2026-04-29 gap_td=6
+  WATCH_CAP sym=sh600119 entry=2026-04-22 cap_day=2026-04-28 gap_td=4
+  WATCH_CAP sym=sh600476 entry=2026-04-22 cap_day=2026-04-29 gap_td=5
+  WATCH_CAP sym=sz002856 entry=2026-04-24 cap_day=2026-04-30 gap_td=4
+  WATCH_CAP sym=sz002856 entry=2026-04-27 cap_day=2026-04-30 gap_td=3
+COUNTERFACTUAL signal_mask_pass_entry_isST_excluded=0 of_which_only_ST_term_blocks=0
+COUNTERFACTUAL signal_day_isST_would_pass_mask_without_ST_term=1480 (all excluded by elig ST term)
+SUMMARY suspected_leak_pool=0/6258 suspected_leak_executed_unique=0/3123 entry_nextday_cap=0 holding_ST=11 excluded_by_ST_only=0
+PIT_CHECK pool_symbols_both_ST_and_nonST_days=142/842 (current-status snapshot would give 0 flips; observed caps=124 removals=113)
+GAPS min_entry_to_next_cap_td=3 min_removal_to_entry_td=30 candidates_with_prior_removal=523
+  COVERAGE_GAP_FLIP sym=sz000638 flip_day=2026-06-03 isST_prev=1 isST=0 bsrow_prev=1 bsrow=0
+HOLD_ST executed_in_any_seed=6/11
+ELAPSED_SEC 6.8
+formal_pass=0
+DONE 5614
