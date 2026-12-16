@@ -1,0 +1,62 @@
+MODE dry_run mock_fetch+mock_clock network=blocked(socket_guard) source_5638=untouched_copy_only order=none
+PATCH hunks=2 lines_added=26 lines_removed=2 fetch_called_in_main_before=False after=True stub_text_gone=True
+--- unified diff (minimal change) ---
+--- 5638/run.py
++++ 5648/patched_copy
+@@ -19,6 +19,7 @@
+ """
+ import csv
+ import io
++import os
+ import socket
+ import sys
+ import time
+@@ -228,8 +229,31 @@
+         if abs((now - target).total_seconds()) > WINDOW_S:
+             print(f"REFUSE live outside 09:32:00+-{WINDOW_S}s window now={now:%H:%M:%S}")
+             return 2
+-        print("live path not exercised by 5638; run only under parent scheduling at 09:32")
+-        return 2
++        # 5648 minimal wiring: --live CODE SIDE SIG_CLOSE [SIGNAL_DATE] [LEG_ID]
++        args = sys.argv[sys.argv.index("--live") + 1:]
++        if len(args) < 3 or args[1] not in ("buy", "sell"):
++            print("USAGE --live CODE SIDE(buy|sell) SIG_CLOSE [SIGNAL_DATE] [LEG_ID]")
++            return 2
++        code, side = args[0], args[1]
++        try:
++            sig_close = float(args[2])
++        except ValueError:
++            print("USAGE sig_close must be numeric")
++            return 2
++        signal_date = args[3] if len(args) > 3 else ""
++        leg_id = args[4] if len(args) > 4 else f"LIVE-{code}-{now:%Y%m%d}"
++        record_type = os.environ.get("SNAP_RECORD_TYPE", "MEASURED_0932")
++        try:
++            resp, fetch_error = fetch_live_single(code), None
++        except Exception as e:  # timeout/403/short payload -> fail-closed row
++            resp, fetch_error = None, e
++        row = build_row(resp, leg_id=leg_id, code=code, side=side,
++                        signal_date=signal_date, entry_date=f"{now:%Y-%m-%d}",
++                        sig_close=sig_close, notional=10000.0,
++                        record_type=record_type, fetch_error=fetch_error)
++        print(to_csv([row]))
++        return 0 if row["valid_status"] in (
++            "VALID_MEASURED", "EXAMPLE_NOT_MEASURED_EXCLUDED") else 3
+     return dry_run()
+ 
+ 
+--- mock cases (EXAMPLE_NOT_MEASURED, not measured, count=0) ---
+CASE mock_ok exit=0 fetch_calls=1 valid_status=EXAMPLE_NOT_MEASURED_EXCLUDED count_in_30leg=0 ok=True bid1=10.4700 ask1=10.4800 bench_mid=10.4750 slip_exec=0.000477
+CASE mock_timeout exit=3 fetch_calls=1 valid_status=MISSING_TIMEOUT count_in_30leg=0 ok=True bid1=blank ask1=blank bench_mid=blank slip_exec=blank
+CASE mock_fetch_error_403like exit=3 fetch_calls=1 valid_status=MISSING_FETCH_ERROR count_in_30leg=0 ok=True bid1=blank ask1=blank bench_mid=blank slip_exec=blank
+CASE mock_short_payload exit=3 fetch_calls=1 valid_status=MISSING_FETCH_ERROR count_in_30leg=0 ok=True bid1=blank ask1=blank bench_mid=blank slip_exec=blank
+CASE mock_missing_ask exit=3 fetch_calls=1 valid_status=MISSING_BID_ASK count_in_30leg=0 ok=True bid1=blank ask1=blank bench_mid=blank slip_exec=blank
+CASE mock_stale_snap exit=3 fetch_calls=1 valid_status=INVALID_STALE_SNAP count_in_30leg=0 ok=True bid1=blank ask1=blank bench_mid=blank slip_exec=blank
+CASE outside_window_refuse exit=2 fetch_calls=0 valid_status=REFUSE_NO_ROW count_in_30leg=0 ok=True out='REFUSE live outside 09:32:00+-5s window now=06:30:00'
+--- patched-copy template row (mock_ok, EXAMPLE_NOT_MEASURED) ---
+leg_id,code,side,signal_date,entry_date,cand_count_prev,burst_skip,sig_close,open_px,open_vol,snap_time,last_px,bid1,ask1,bid1_vol,ask1_vol,cum_vol,cum_amt,bench_mid,sim_fill,slip_exec,drift_vs_sigclose,drift_vs_open,day_close,drift_close_vs_bench,sealed_open,suspended,isST_entry,amount_day,note,notional,participation_rate,record_type,count_in_30leg,bench_source,sim_fill_source,valid_status
+EXAMPLE-5648-mock_ok_row,600000,buy,2026-12-16,2026-12-17,,,10.4200,10.4600,,2026-12-17 09:32:02,10.4800,10.4700,10.4800,,,12345600,129000000.00,10.4750,10.4800,0.000477,0.005278,0.001434,,,,,,,EXAMPLE_NOT_MEASURED; mock_dry_run_not_measured; bid1_vol/ask1_vol/open_vol=missing_blank(5635); snap_off_target_s=+2,10000.00,0.000078,EXAMPLE_NOT_MEASURED,0,SINA_0932_MID_BID_ASK,SINA_0932_ASK1,EXAMPLE_NOT_MEASURED_EXCLUDED
+SOURCE_5638 sha256=56e14a6bb68582e695aecfb85032d64bd7a8cb74141441e557450125962acf82 unchanged=True
+SUMMARY cases=7 passed=7/7 mock_ok=1 fail_closed=5 refuse_outside_window=1 counted_in_30leg=0 paper=0/30
+READINESS wiring_mock_proven=True live_measured=False endpoint_reachability=未核实 patch_merged_to_source=False
+formal_pass=0
