@@ -1,0 +1,26 @@
+DAILY_HEADER date,code,symbol,open,high,low,close,volume,amount,prev_close,isST,turnover,source
+SNAP2697_HEADER snapshot_date,fetch_time_cst,symbol,code,name,trade,settlement,open,high,low,volume,amount,turnoverratio,ticktime,changepercent,pricechange,mktcap,nmc,per,pb,buy,sell (2026-12-14 18:14抓取,ticktime~15:00-15:36收盘快照,非09:32)
+NAME_SNAP_HEADER date,symbol,name,name_has_ST,fetch_ts,source (仅名称/ST标记,无价量)
+HELPER02_KEEP_FIELDS "date", "snapshot_time", "code", "name", "open", "preclose", "auction_gap_pct", "volume_at_snapshot", "amount_at_snapshot", "last_at_snapshot"
+HELPER02_SOURCE_COLS 含买入/卖出(脚本注释列明)但keep清单未保留->bid1/ask1被丢弃; 无bid1_vol/ask1_vol列
+AUCTION_TDX_FIELDS auc_price,auc_vol_lots,auc_orders,auc_amt_est + series(time,price,matched_vol,unmatched_vol,unmatched_dir); 本地.crawl-tmp实跑ConnectionClosedError(7709 TCP reset),无本地auc parquet落盘
+TEMPLATE_BLANK bid1 5/5
+TEMPLATE_BLANK ask1 5/5
+TEMPLATE_BLANK snap_time 5/5
+TEMPLATE_BLANK cum_vol 5/5
+TEMPLATE_BLANK bid1_vol 5/5
+TEMPLATE_BLANK ask1_vol 5/5
+TEMPLATE_BLANK last_px 5/5
+TEMPLATE_BLANK cum_amt 5/5
+TEMPLATE_BLANK open_vol 5/5
+VERDICT bid1 条件可得:新浪spot买入列/2697 buy列即买一价,但现采集脚本丢弃且存量快照为收盘时点;09:32单票实采需改脚本保留+定时,未实测
+VERDICT ask1 条件可得:同bid1(卖出/sell列),未实测
+VERDICT snap_time 可得:新浪时间戳/ticktime+fetch_time_cst均有先例;但全市场spot耗时约77s(helper02实测)>09:32±5s窗口,须单票/候选集小批抓取
+VERDICT cum_vol 条件可得:新浪成交量=快照时累计量(volume_at_snapshot先例);09:32时点值须当时抓,事后日线只有全天volume不可回填
+VERDICT bid1_vol 不可得:本地所有源(日线/新浪spot/2697快照/TDX竞价)均无一档挂单量字段;替代=留空missing,深度判断改用cum_amt参与率代理,未核实其他源
+VERDICT ask1_vol 不可得:同bid1_vol
+VERDICT last_px 条件可得:新浪最新价/trade列;须09:32当时抓,事后不可回填
+VERDICT cum_amt 条件可得:新浪成交额/amount列(累计);须09:32当时抓
+VERDICT open_vol 不可得(本地):日线无竞价量;TDX auction.py设计可取auc_vol_lots(09:25撮合量)但本地实跑TCP reset无落盘,仓库快照未核实;替代=09:30 volume_at_snapshot近似(helper02注明含数秒连续竞价)或留空
+SUMMARY 9字段: 现存量直接可填0/9; 改采集脚本+09:32定时单票抓后条件可得6/9(bid1,ask1,snap_time,cum_vol,last_px,cum_amt); 本地不可得3/9(bid1_vol,ask1_vol,open_vol)
+formal_pass=0
