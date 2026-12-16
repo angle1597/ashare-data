@@ -6281,8 +6281,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5632. 本批汇总：5628-5631打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5632_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 06:04 5628-5631全打勾无新过线62/548/632纸面HOLD 0/30 DAILY已更新,formal_pass=0（5632_task）
 
 ## 续写 5633-5637（2026-12-17 06:04，实证续批）
-5633. 守卫接入09:32追加流程实证：把5628 append_with_guard() 接到5611账本追加路径副本干跑当日HOLD行+异常行，源账本不动，列09:32实跑检查清单。交付 research/helper/5633_task/（report.md+run.py+output.txt，按P2固定表）
-5634. isST替代源小闭环探活2：akshare ST名单快照/个股历史字段5只样本探活12-09后口径，403/429立停，不以当前快照回填历史、不解冻。交付 research/helper/5634_task/（report.md+run.py+output.txt，按P2固定表）
-5635. 滑点09:32实采字段可得性实证：核查本地/仓库快照源能否供5630模板盘口字段(bid1/ask1/snap_time/cum_vol)，缺字段列明替代与未核实。交付 research/helper/5635_task/（report.md+run.py+output.txt，按P2固定表）
-5636. 548新鲜披露源接通核查：查本地fin_bs最新pubDate与仓库新提交有无2026-11-02后披露，账本冻结条件逐项，未核实明说。交付 research/helper/5636_task/（report.md+run.py+output.txt，按P2固定表）
-5637. 本批汇总：5633-5636打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5637_task/（report.md+run.py+output.txt，按P2固定表）
+5633. 守卫接入09:32追加流程实证：把5628 append_with_guard() 接到5611账本追加路径副本干跑当日HOLD行+异常行，源账本不动，列09:32实跑检查清单。交付 research/helper/5633_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 06:11 守卫接入09:32追加路径副本干跑6/6(当日HOLD ACCEPT7->8,5步REJECT字节不变)源账本SHA不变,8项清单已列,formal_pass=0（5633_task）
+5634. isST替代源小闭环探活2：akshare ST名单快照/个股历史字段5只样本探活12-09后口径，403/429立停，不以当前快照回填历史、不解冻。交付 research/helper/5634_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 06:11 akshare本地未装探活未做,5只查到0只ST口径全未核实,不回填不解冻HOLD维持,formal_pass=0（5634_task）
+5635. 滑点09:32实采字段可得性实证：核查本地/仓库快照源能否供5630模板盘口字段(bid1/ask1/snap_time/cum_vol)，缺字段列明替代与未核实。交付 research/helper/5635_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 06:11 盘口9字段现存量直接可填0/9,单票09:32定时抓条件可得6/9未实测,bid1_vol/ask1_vol/open_vol本地不可得留空,formal_pass=0（5635_task）
+5636. 548新鲜披露源接通核查：查本地fin_bs最新pubDate与仓库新提交有无2026-11-02后披露，账本冻结条件逐项，未核实明说。交付 research/helper/5636_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 06:11 fin_bs最新pubDate2026-11-02其后0行新鲜披露源未接通,仓库新推送内容未核实,548 HOLD 0/30至2027Q1,formal_pass=0（5636_task）
+5637. 本批汇总：5633-5636打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5637_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 06:11 5633-5636全打勾无新过线62/548/632纸面HOLD 0/30 DAILY已更新,formal_pass=0（5637_task）
+
+## 续写 5638-5642（2026-12-17 06:11，实证续批）
+5638. 09:32单票快照采集脚本干跑实证：按5635改新浪买/卖列保留+单票抓取，盘前mock/历史响应干跑填5630模板一行并标未实测，超时/缺字段fail-closed。交付 research/helper/5638_task/（report.md+run.py+output.txt，按P2固定表）
+5639. isST替代源小闭环探活3：查本地既有venv/工具链有无akshare/baostock可用环境（不新装），有则5只样本探活12-09后口径，403/429立停，不回填不解冻。交付 research/helper/5639_task/（report.md+run.py+output.txt，按P2固定表）
+5640. 632新鲜事件源接通核查：查本地中标/增持公告数据最新日期与仓库新提交有无新事件，账本冻结条件逐项，未核实明说。交付 research/helper/5640_task/（report.md+run.py+output.txt，按P2固定表）
+5641. 09:32全流程彩排实证：账本守卫追加+滑点模板填行+548/632 HOLD行副本串联干跑，源文件不动，列实跑顺序与失败分支。交付 research/helper/5641_task/（report.md+run.py+output.txt，按P2固定表）
+5642. 本批汇总：5638-5641打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5642_task/（report.md+run.py+output.txt，按P2固定表）
