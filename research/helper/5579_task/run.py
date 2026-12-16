@@ -1,0 +1,322 @@
+#!/usr/bin/env python3
+"""5579 548单候选组内前5阻尼构成审计(续5574):S20组内前5笔占组内阻尼
+56.40%的逐笔/f构成与等权对照,只审计不改冻结,formal_pass=0。
+口径逐字沿5569/5564/5559:548冻结篮子(153可买事件/69入场日,单仓位空仓日
+均匀抽1,持5日,30种子0..29,每种子29笔,合并870种子-笔);双边冲击入场价
+*1.003/离场价*0.997,r'=(1+r)*0.997/1.003-1;成本档每笔往返扣减,
+因子=1+f*(r'-cost),f按冲击后入场价100股取整(1万本金),f0按原入场价取整。
+逐笔对数阻尼(@成本档)=log(B/A)-log(Bfull/Afull)。5569锚:单候选日42/69,
+抽中distinct20笔各30次合计600/870=68.97%,合并阻尼占比67.46%@0.5%,
+distinct等权阻尼占比31.79%@0.5%。本项逐笔拆这20笔(代码/日期/价格/股数/
+f0/f/闲置/r/阻尼及合并vs等权份额),并列f分布、年份构成、集中度、种子层
+(每种子单候选笔数)、未抽中22笔单候选与多候选44笔distinct对照,三成本档。
+描述性分档仅作构成呈现,不立过滤、不扫阈值、不改冻结。"""
+import bisect, datetime as dt, hashlib, pathlib, time
+from collections import Counter, defaultdict
+import numpy as np, pandas as pd
+from numpy.lib.stride_tricks import sliding_window_view as sw
+
+t0=time.time(); W=pathlib.Path.home()/"workspace"; WORK=W/"18w-work"; DATA=WORK/"data"
+CAP=10000.0; SL=0.003; COSTS=(0.0025,0.005,0.01)
+def sha(p):
+    h=hashlib.sha256()
+    with open(p,'rb') as f:
+        for b in iter(lambda:f.read(1<<20),b''): h.update(b)
+    return h.hexdigest()
+assert sha(DATA/'cache_full5_v2.npz')=='d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605'
+assert sha(WORK/'bs_aligned_v2.npz')=='9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf'
+print('SHA GATE PASSED v2',flush=True)
+d=np.load(DATA/'cache_full5_v2.npz',allow_pickle=False)
+O,C,H,L,V=(d[k].astype(float).copy() for k in 'OCHLV')
+days=[str(x)[:10] for x in d['days']]; syms=[str(x) for x in d['syms']]
+T,N=C.shape; assert (T,N)==(1500,3446)
+bs=np.load(WORK/'bs_aligned_v2.npz',allow_pickle=False)
+isST=bs['isST'].astype(bool); assert list(bs['days'])==days and list(bs['syms'])==syms
+code_idx={}
+for i,s_ in enumerate(syms): code_idx.setdefault(s_[-6:],i)
+Cf=C.copy()
+for t in range(1,T):
+    m=~np.isfinite(Cf[t]); Cf[t,m]=Cf[t-1,m]
+R=np.zeros((T,N)); R[1:]=Cf[1:]/Cf[:-1]-1; R[~np.isfinite(R)]=0
+yrs=np.array([int(x[:4]) for x in days]); jdx=np.arange(N)
+s=days.index('2021-01-04'); e=days.index('2026-11-30')
+print(f'v2 T={T} N={N} {days[0]}..{days[-1]} window {days[s]}..{days[e]}',flush=True)
+
+# ---- 548 events (5559/5554 verbatim logic) ----
+_sell=np.isfinite(C)&(R>-0.095)
+_next=np.full((T,N),T-1,dtype=np.int32); _nxt=np.full(N,T-1,dtype=np.int32)
+for _t in range(T-1,-1,-1):
+    _nxt=np.where(_sell[_t],_t,_nxt); _next[_t]=_nxt
+def defer(ex):
+    ex=np.minimum(_next[np.minimum(ex,T-1),jdx],np.minimum(ex+60,T-1))
+    return ex,(ex<T)&np.isfinite(C[ex,jdx])&(R[ex,jdx]>-0.095)
+def build_events(sig,hold=5):
+    by={}; sk=dict(no_open=0,st_en=0,sealed=0,lot0=0,exit_void=0,lowprice=0)
+    for t in [t for t in range(s,e+1) if sig[t].any()]:
+        en=t; ex_tgt=en+hold-1
+        if ex_tgt>=T: continue
+        sel=np.where(sig[t])[0]; ex_all,ok=defer(np.full(N,ex_tgt,dtype=np.int32)); lst=[]
+        for i in sel:
+            o=O[en,i]
+            if not np.isfinite(o) or o<=0: sk['no_open']+=1; continue
+            if isST[en,i]: sk['st_en']+=1; continue
+            if Cf[t-1,i]<3: sk['lowprice']+=1; continue
+            if o>=1.095*Cf[t-1,i]: sk['sealed']+=1; continue
+            if int(CAP//(o*100))*100<=0: sk['lot0']+=1; continue
+            if not ok[i]: sk['exit_void']+=1; continue
+            lst.append(dict(en=int(en),ex=int(ex_all[i]),i=int(i),p=float(o),
+                            r=float(C[ex_all[i],i]/o-1),yr=int(yrs[t])))
+        if lst: by[t]=lst
+    return by,sk
+fin=pd.read_csv(DATA/'fin_bs.csv.gz',dtype={'code':str}).dropna(subset=['epsTTM','pubDate','statDate'])
+fin['statDate']=pd.to_datetime(fin.statDate); fin['pubDate']=pd.to_datetime(fin.pubDate)
+fin=fin.sort_values(['code','statDate','pubDate']).drop_duplicates(subset=['code','statDate'],keep='first')
+fin['eps_prev']=fin.groupby('code').epsTTM.shift(1)
+m=fin[(fin.statDate.dt.month.isin([3,6,9]))&(fin.epsTTM>0)&(fin.eps_prev<0)]
+m=m.sort_values('pubDate').drop_duplicates(subset=['code','statDate'],keep='first')
+m['code6']=m.code.str[-6:]; m['pub']=m.pubDate.dt.strftime('%Y-%m-%d')
+allr=m[['code6','pub']].rename(columns={'code6':'code','pub':'signal_date'}).sort_values(['code','signal_date'])
+keep=[]; last={}
+for c,sd_ in zip(allr.code,allr.signal_date):
+    dd=dt.date.fromisoformat(sd_)
+    if c not in last or (dd-last[c]).days>180: keep.append((c,sd_)); last[c]=dd
+inc=np.zeros((T,N),bool)
+for code,sd_ in keep:
+    bi=bisect.bisect_right(days,sd_)
+    if bi<T and code in code_idx: inc[bi,code_idx[code]]=True
+sig=inc.copy(); sig[:s]=False; sig[e+1:]=False
+pos60=np.full((T,N),np.nan)
+for j0 in range(0,N,512):
+    w=sw(C[:,j0:j0+512],60,axis=0)
+    with np.errstate(all='ignore'):
+        mn=np.nanmin(w,axis=2); mx=np.nanmax(w,axis=2)
+    pos60[59:,j0:j0+512]=np.where(mx>mn,(C[59:,j0:j0+512]-mn)/np.where(mx>mn,mx-mn,np.nan),np.nan)
+lowcold=np.zeros((T,N),bool); lowcold[61:]=(pos60[60:-1]<=0.40)&(Cf[60:-1]/Cf[40:-21]-1<=0)
+print(f'548 LOWCOLD {int(sig.sum())} -> {int((sig&lowcold).sum())}',flush=True)
+by,sk=build_events(sig&lowcold,5)
+nev=sum(len(v) for v in by.values())
+print(f'548 buyable={nev} days={len(by)} skips={sk}',flush=True)
+assert nev==153 and len(by)==69
+def basket_trades(seed):
+    rng=np.random.default_rng(seed); taken=[]; free=-1
+    for t in sorted(by):
+        if t<=free: continue
+        tr=by[t][int(rng.integers(len(by[t])))]; taken.append(tr); free=tr['ex']
+    return taken
+runs=[basket_trades(sd) for sd in range(30)]
+assert all(len(r)==29 for r in runs)
+pooled=[tr for trades in runs for tr in trades]
+print(f'trades per seed=29 pooled_seed_trades={len(pooled)}',flush=True)
+
+def shares(p): return int(CAP//(p*100))*100
+def lots(p):
+    sh=shares(p); return sh*p/CAP if sh>0 else 0.0
+def fac(tr,cost,full=False):
+    r=tr['r']; rb=(1+r)*(1-SL)/(1+SL)-1
+    fn,fb=(1.0,1.0) if full else (lots(tr['p']),lots(tr['p']*(1+SL)))
+    return 1+fn*(r-cost),1+fb*(rb-cost)
+def damp_log(tr,cost):
+    A,B=fac(tr,cost); Af,Bf=fac(tr,cost,full=True)
+    return np.log(B/A)-np.log(Bf/Af), np.log(B/A), np.log(Bf/Af)
+def q(a,p): return float(np.percentile(a,p))
+
+# ---- anchor reproduce 5559 @0.5% ----
+f0_pool=np.array([lots(tr['p']) for tr in pooled])
+damp05=np.array([damp_log(tr,0.005)[0] for tr in pooled])
+low_mask=f0_pool<0.80
+print(f'ANCHOR pooled870 f0_mean={f0_pool.mean():.4f} lowf_n={int(low_mask.sum())} '
+      f'share_n={low_mask.mean():.2%} lowf_damping_share={damp05[low_mask].sum()/damp05.sum():.2%} '
+      f'lowf_r_mean_pooled={np.mean([tr["r"] for tr,mk in zip(pooled,low_mask) if mk]):+.4%} '
+      f'total_damping_log_pooled={damp05.sum():+.6f} per_seed_mean={damp05.sum()/30:+.6f}',flush=True)
+assert int(low_mask.sum())==38 and abs(low_mask.mean()-0.0437)<0.00005
+assert abs(damp05[low_mask].sum()/damp05.sum()-0.2060)<0.00005
+assert abs(f0_pool.mean()-0.9453)<0.00005
+
+# ---- distinct / seed_of scaffolding (5564 verbatim) ----
+ev=[tr for t in sorted(by) for tr in by[t]]
+key=lambda tr:(tr['en'],tr['i'])
+seed_of=defaultdict(list)
+for sd,trades in enumerate(runs):
+    for tr in trades: seed_of[key(tr)].append(sd)
+taken_keys=set(seed_of)
+ev_taken=[tr for tr in ev if key(tr) in taken_keys]
+low_taken=sorted([tr for tr in ev_taken if lots(tr['p'])<0.80],key=lambda tr:(tr['en'],tr['i']))
+low_pool=[tr for tr in ev if lots(tr['p'])<0.80]
+assert len(ev_taken)==64 and len(low_taken)==3 and len(low_pool)==4
+tot_damp={c:sum(damp_log(tr,c)[0] for tr in pooled) for c in COSTS}
+low_damp={c:sum(damp_log(tr,c)[0] for tr in pooled if lots(tr['p'])<0.80) for c in COSTS}
+tgt=[tr for tr in low_taken if syms[tr['i']]=='sh600641']
+assert len(tgt)==1; tgt=tgt[0]; ten=tgt['en']
+# assert reproduce 5564 key numbers
+sh_contrib05=damp_log(tgt,0.005)[0]*len(seed_of[key(tgt)])
+print(f'ANCHOR5564 sh600641 en={days[ten]} ex={days[tgt["ex"]]} p={tgt["p"]:.2f} f0={lots(tgt["p"]):.4f} '
+      f'r={tgt["r"]:+.4%} candidates_that_day={len(by[ten])} seed_count={len(seed_of[key(tgt)])} '
+      f'share_within_lowf={sh_contrib05/low_damp[0.005]:.2%} share_of_total={sh_contrib05/tot_damp[0.005]:.2%} '
+      f'leave_one_out_remaining_lowf_share={(low_damp[0.005]-sh_contrib05)/(tot_damp[0.005]-sh_contrib05):.2%}',flush=True)
+assert days[ten]=='2026-08-03' and len(by[ten])==1 and len(seed_of[key(tgt)])==30
+assert abs(sh_contrib05/low_damp[0.005]-0.7688)<0.00005
+assert abs(sh_contrib05/tot_damp[0.005]-0.1584)<0.00005
+assert abs((low_damp[0.005]-sh_contrib05)/(tot_damp[0.005]-sh_contrib05)-0.0566)<0.00005
+
+# ---- 5579: S20 top5 damping composition (scaffolding verbatim from 5574) ----
+bdays=sorted(by)
+single_days=[t for t in bdays if len(by[t])==1]
+single_ev=[by[t][0] for t in single_days]                       # 42 distinct
+S20=sorted([tr for tr in single_ev if key(tr) in taken_keys],key=lambda tr:tr['en'])
+S22=sorted([tr for tr in single_ev if key(tr) not in taken_keys],key=lambda tr:tr['en'])
+M44=sorted([tr for tr in ev_taken if len(by[tr['en']])>1],key=lambda tr:(tr['en'],tr['i']))
+Mpool=[tr for tr in ev if len(by[tr['en']])>1]                  # 111 multi-day events
+assert len(single_ev)==42 and len(S20)==20 and len(S22)==22 and len(M44)==44 and len(Mpool)==111
+assert all(len(seed_of[key(tr)])==30 for tr in S20)
+assert sum(len(seed_of[key(tr)]) for tr in S20)==600
+def damp_sum(trades,c): return sum(damp_log(tr,c)[0] for tr in trades)
+def pooled_damp(trades,c): return sum(damp_log(tr,c)[0]*len(seed_of.get(key(tr),[])) for tr in trades)
+def stats(a):
+    a=np.array(a,float)
+    return (f'n={len(a)} mean={a.mean():.4f} median={np.median(a):.4f} '
+            f'p10={q(a,10):.4f} p90={q(a,90):.4f} min={a.min():.4f} max={a.max():.4f}')
+# reproduce 5569 anchors (assert, not copy)
+for c,exp_pool,exp_dist in [(0.0025,0.6753,0.3191),(0.005,0.6746,0.3179),(0.01,0.6731,0.3152)]:
+    ps=pooled_damp(S20,c)/tot_damp[c]; ds=damp_sum(S20,c)/damp_sum(ev_taken,c)
+    print(f'ANCHOR5569 cost={c:.2%} singleton20_pooled_damping_share={ps:.2%} '
+          f'distinct_equal_damping_share={ds:.2%} pooled_occ_share={600/870:.2%}',flush=True)
+    assert abs(ps-exp_pool)<0.00005 and abs(ds-exp_dist)<0.00005
+assert abs(600/870-0.6897)<0.00005
+print(f'ANCHOR5569 singleton_days=42/69 taken_distinct=20 pooled_occ=600/870={600/870:.2%} REPRODUCED',flush=True)
+
+# ---- 5579 new: top5 within S20 ----
+# extra anchors from 5574 (assert, not copy): S20 f0 mean, concentration ladder
+assert abs(np.mean([lots(tr['p']) for tr in S20])-0.9484)<0.00005
+ranked=sorted(S20,key=lambda tr:-damp_log(tr,0.005)[0])
+tot20=damp_sum(S20,0.005); top5=ranked[:5]; rest15=ranked[5:]
+for k,exp in [(1,0.2348),(3,0.4270),(5,0.5640),(10,0.8037)]:
+    sh=damp_sum(ranked[:k],0.005)/tot20
+    print(f'ANCHOR5574 top{k}_within_S20={sh:.2%} (5574 {exp:.2%})',flush=True)
+    assert abs(sh-exp)<0.00005
+assert [syms[tr['i']] for tr in top5]==['sh600641','sh603232','sh603103','sh605358','sh600604']
+# identities: top5+rest15=S20; pooled within == distinct within (each x30)
+assert abs(damp_sum(top5,0.005)+damp_sum(rest15,0.005)-tot20)<1e-12
+assert abs(pooled_damp(top5,0.005)/pooled_damp(S20,0.005)-damp_sum(top5,0.005)/tot20)<1e-12
+print(f'IDENTITY top5+rest15=S20 damp05 {damp_sum(top5,0.005):+.6f}+{damp_sum(rest15,0.005):+.6f}={tot20:+.6f} '
+      f'top5_share={damp_sum(top5,0.005)/tot20:.2%} rest15_share={damp_sum(rest15,0.005)/tot20:.2%} '
+      f'pooled_within==distinct_within OK',flush=True)
+
+def decomp(tr,cost=0.005):
+    """exact split: damp = log(B/Bf) - log(A/Af)  (idle drag, impact minus no-impact)"""
+    A,B=fac(tr,cost); Af,Bf=fac(tr,cost,full=True)
+    idle_no=np.log(A/Af); idle_im=np.log(B/Bf)
+    d=damp_log(tr,cost)[0]
+    assert abs((idle_im-idle_no)-d)<1e-12
+    return idle_no,idle_im,d
+
+print('--- TOP5 PER-TRADE (damping rank, @0.5%) ---',flush=True)
+cum=0.0
+for j,tr in enumerate(ranked[:10],1):
+    p=tr['p']; f0=lots(p); f1=lots(p*(1+SL)); rb=(1+tr['r'])*(1-SL)/(1+SL)-1
+    ino,iim,d=decomp(tr); cum+=d/tot20
+    print(f'RANK{j:02d} code={syms[tr["i"]]} en={days[tr["en"]]} ex={days[tr["ex"]]} p={p:.2f} shares={shares(p)} '
+          f'f0={f0:.4f} f_impact={f1:.4f} idle0={1-f0:.4f} idle_impact={1-f1:.4f} '
+          f'r={tr["r"]:+.4%} r_impact={rb:+.4%} r_minus_cost={tr["r"]-0.005:+.4%} '
+          f'idle_x_excess={(1-f0)*(tr["r"]-0.005):+.6f} '
+          f'damp05={d:+.6f} share_within_S20={d/tot20:.2%} cum_share={cum:.2%} '
+          f'share_pooled870={d*30/tot_damp[0.005]:.2%} share_distinct64={d/damp_sum(ev_taken,0.005):.2%} '
+          f'share_pool153={d/damp_sum(ev,0.005):.2%} '
+          f'idle_drag_noimpact={ino:+.6f} idle_drag_impact={iim:+.6f} check_diff={iim-ino:+.6f}',flush=True)
+print(f'BOUNDARY rank5_damp={damp_log(ranked[4],0.005)[0]:+.6f} rank6_code={syms[ranked[5]["i"]]} '
+      f'rank6_damp={damp_log(ranked[5],0.005)[0]:+.6f} ratio5_over_6={damp_log(ranked[4],0.005)[0]/damp_log(ranked[5],0.005)[0]:.4f}x '
+      f'rank1_over_rank5={damp_log(ranked[0],0.005)[0]/damp_log(ranked[4],0.005)[0]:.4f}x',flush=True)
+
+print('--- F / R COMPOSITION: top5 vs rest15 vs benchmarks ---',flush=True)
+for lab,grp in [('top5',top5),('rest15',rest15),('S20',S20),('M44',M44),('distinct64',ev_taken),('pool153',ev)]:
+    f0s=np.array([lots(tr['p']) for tr in grp]); rs=np.array([tr['r'] for tr in grp])
+    ds=np.array([damp_log(tr,0.005)[0] for tr in grp]); ps=np.array([tr['p'] for tr in grp])
+    bins={'f0<0.80':int((f0s<0.80).sum()),'0.80-0.90':int(((f0s>=0.80)&(f0s<0.90)).sum()),
+          '0.90-0.95':int(((f0s>=0.90)&(f0s<0.95)).sum()),'f0>=0.95':int((f0s>=0.95).sum())}
+    print(f'GRP {lab} n={len(grp)} f0_mean={f0s.mean():.4f} f0_median={np.median(f0s):.4f} '
+          f'f0_min={f0s.min():.4f} f0_max={f0s.max():.4f} idle0_mean={1-f0s.mean():.4f} bins={bins} '
+          f'price_median={np.median(ps):.2f} price_max={ps.max():.2f} '
+          f'r_mean={rs.mean():+.4%} r_median={np.median(rs):+.4%} win={np.mean(rs>0):.2%} '
+          f'damp05_sum={ds.sum():+.6f} damp05_mean={ds.mean():+.6f} damp05_median={np.median(ds):+.6f}',flush=True)
+# is top5 just lowest-f? overlap + descriptive correlations within S20 (n=20, no inference)
+low5=sorted(S20,key=lambda tr:lots(tr['p']))[:5]
+print(f'LOWF5 codes={[(syms[tr["i"]],round(lots(tr["p"]),4)) for tr in low5]} '
+      f'overlap_with_top5_damp={len(set(map(key,low5))&set(map(key,top5)))}/5 '
+      f'in_lowf5_not_top5={[(syms[tr["i"]],days[tr["en"]],round(lots(tr["p"]),4),round(damp_log(tr,0.005)[0],6)) for tr in low5 if key(tr) not in set(map(key,top5))]} '
+      f'in_top5_not_lowf5={[(syms[tr["i"]],days[tr["en"]],round(lots(tr["p"]),4),round(damp_log(tr,0.005)[0],6)) for tr in top5 if key(tr) not in set(map(key,low5))]}',flush=True)
+def rankdata(a):
+    a=np.asarray(a,float); order=a.argsort(); rk=np.empty(len(a),float); rk[order]=np.arange(len(a))
+    # average ties
+    for v in np.unique(a):
+        m=a==v
+        if m.sum()>1: rk[m]=rk[m].mean()
+    return rk
+f0_all=np.array([lots(tr['p']) for tr in S20]); idle_all=1-f0_all
+r_all=np.array([tr['r'] for tr in S20]); d_all=np.array([damp_log(tr,0.005)[0] for tr in S20])
+prod_all=idle_all*(r_all-0.005)
+for lab,x in [('idle0',idle_all),('r',r_all),('idle_x_(r-cost)',prod_all),('f0',f0_all)]:
+    print(f'CORR_S20 pearson({lab},damp05)={np.corrcoef(x,d_all)[0,1]:+.4f} '
+          f'spearman={np.corrcoef(rankdata(x),rankdata(d_all))[0,1]:+.4f} n=20 descriptive_only',flush=True)
+# driver split for top5: idle share of S20 idle vs excess; contribution if f were S20 mean (accounting only)
+print(f'DRIVER top5_idle0_sum={sum(1-lots(tr["p"]) for tr in top5):.4f} S20_idle0_sum={idle_all.sum():.4f} '
+      f'top5_idle_share={sum(1-lots(tr["p"]) for tr in top5)/idle_all.sum():.2%} '
+      f'top5_count_share=25.00% top5_damp_share={damp_sum(top5,0.005)/tot20:.2%}',flush=True)
+
+print('--- EQUAL-WEIGHT: top5 / rest15, denominators x costs ---',flush=True)
+for c in COSTS:
+    rk_c=sorted(S20,key=lambda tr:-damp_log(tr,c)[0])
+    print(f'COST {c:.2%} top5_codes={[syms[tr["i"]] for tr in rk_c[:5]]} '
+          f'same_membership_as_0.5pct={set(map(key,rk_c[:5]))==set(map(key,top5))} '
+          f'top5_within_S20={damp_sum(rk_c[:5],c)/damp_sum(S20,c):.2%} '
+          f'fixed_top5_within_S20={damp_sum(top5,c)/damp_sum(S20,c):.2%}',flush=True)
+    for lab,grp,n_occ in [('top5',top5,150),('rest15',rest15,450),('S20',S20,600)]:
+        print(f'EQ cost={c:.2%} grp={lab} within_S20={damp_sum(grp,c)/damp_sum(S20,c):.2%} '
+              f'pooled870 occ={n_occ}/870 count_share={n_occ/870:.2%} damp_share={pooled_damp(grp,c)/tot_damp[c]:.2%} | '
+              f'distinct64 n={len(grp)}/64 count_share={len(grp)/64:.2%} damp_share={damp_sum(grp,c)/damp_sum(ev_taken,c):.2%} | '
+              f'pool153 n={len(grp)}/153 count_share={len(grp)/153:.2%} damp_share={damp_sum(grp,c)/damp_sum(ev,c):.2%} '
+              f'mean_damp_per_distinct={damp_sum(grp,c)/len(grp):+.6f}',flush=True)
+print(f'AMPLIFY top5 damp_share pooled_over_distinct={(pooled_damp(top5,0.005)/tot_damp[0.005])/(damp_sum(top5,0.005)/damp_sum(ev_taken,0.005)):.4f}x '
+      f'count_share pooled_over_distinct={(150/870)/(5/64):.4f}x '
+      f'top5_mean_damp_over_rest15={(damp_sum(top5,0.005)/5)/(damp_sum(rest15,0.005)/15):.4f}x',flush=True)
+
+print('--- CONCENTRATION BENCHMARKS (descriptive, @0.5%) ---',flush=True)
+for lab,grp in [('S20',S20),('S22_untaken',S22),('S42_all_singleton',single_ev),('M44',M44),
+                ('distinct64',ev_taken),('pool153',ev)]:
+    ds=np.sort(np.array([damp_log(tr,0.005)[0] for tr in grp]))[::-1]; tot=ds.sum()
+    shares_arr=ds/tot; hhi=float((shares_arr**2).sum())
+    print(f'CONC {lab} n={len(grp)} total_damp={tot:+.6f} top1={ds[:1].sum()/tot:.2%} '
+          f'top5={ds[:5].sum()/tot:.2%} top5_count_share={5/len(grp):.2%} '
+          f'HHI={hhi:.4f} effN={1/hhi:.2f} neg_n={int((ds<0).sum())}',flush=True)
+# leave-one-out within S20 for each top5 (renormalised share of remaining 19; accounting only)
+for tr in top5:
+    d=damp_log(tr,0.005)[0]
+    print(f'LOO remove={syms[tr["i"]]} en={days[tr["en"]]} remaining19_damp={tot20-d:+.6f} '
+          f'removed_share_of_S20={d/tot20:.2%} top4_of_remaining_share={(damp_sum(top5,0.005)-d)/(tot20-d):.2%}',flush=True)
+print(f'LOO remove_top5 remaining15_damp={damp_sum(rest15,0.005):+.6f} share_of_S20={damp_sum(rest15,0.005)/tot20:.2%} '
+      f'rest15_mean_damp={damp_sum(rest15,0.005)/15:+.6f} vs M44_mean={damp_sum(M44,0.005)/44:+.6f}',flush=True)
+# year split of top5
+yc=Counter(days[tr['en']][:4] for tr in top5)
+yd={y:round(damp_sum([tr for tr in top5 if days[tr['en']][:4]==y],0.005),6) for y in sorted(yc)}
+print(f'YEAR top5 counts={dict(sorted(yc.items()))} damp05_by_year={yd} '
+      f'share_within_S20_by_year={{}}'.replace('{}',str({y:f"{v/tot20:.2%}" for y,v in yd.items()})),flush=True)
+
+print('--- EXACT SPLIT: f-step vs idle-wedge at fixed f0 (@0.5%) ---',flush=True)
+# B=1+f1*(r'-c), Bmid=1+f0*(r'-c): damp=[logB-logBmid]+[(logBmid-logA)-(logBf-logAf)]
+for j,tr in enumerate(ranked[:10],1):
+    f0=lots(tr['p']); f1=lots(tr['p']*(1+SL)); rb=(1+tr['r'])*(1-SL)/(1+SL)-1
+    A,B=fac(tr,0.005); Af,Bf=fac(tr,0.005,full=True); Bmid=1+f0*(rb-0.005)
+    fstep=np.log(B/Bmid); wedge=(np.log(Bmid/A)-np.log(Bf/Af)); d=damp_log(tr,0.005)[0]
+    assert abs(fstep+wedge-d)<1e-12
+    print(f'SPLIT rank{j:02d} code={syms[tr["i"]]} df={f1-f0:+.4f} f_step={fstep:+.6f} '
+          f'idle_wedge_fixedf={wedge:+.6f} sum={fstep+wedge:+.6f} damp05={d:+.6f} '
+          f'fstep_share_of_damp={fstep/d:.2%} wedge_share={wedge/d:.2%}',flush=True)
+for lab,grp in [('top5',top5),('rest15',rest15),('S20',S20)]:
+    fs=wd=0.0
+    for tr in grp:
+        f0=lots(tr['p']); rb=(1+tr['r'])*(1-SL)/(1+SL)-1
+        A,B=fac(tr,0.005); Af,Bf=fac(tr,0.005,full=True); Bmid=1+f0*(rb-0.005)
+        fs+=np.log(B/Bmid); wd+=(np.log(Bmid/A)-np.log(Bf/Af))
+    print(f'SPLIT_SUM {lab} f_step_sum={fs:+.6f} idle_wedge_sum={wd:+.6f} total={fs+wd:+.6f} '
+          f'fstep_share={fs/(fs+wd):.2%} wedge_share={wd/(fs+wd):.2%}',flush=True)
+
+print(f'ELAPSED_SEC {time.time()-t0:.1f}')
+print('formal_pass=0'); print('DONE 5579')
