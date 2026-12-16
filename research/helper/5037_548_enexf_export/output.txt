@@ -1,0 +1,57 @@
+SHA GATE PASSED (cache_full5_v2 + bs_aligned_v2, same as frozen engine)
+/home/hatch/workspace/goals/goal-4/hidden_files/helper-1227-1216/5037/run.py:106: RuntimeWarning: All-NaN slice encountered
+  mn = np.nanmin(w, axis=2); mx = np.nanmax(w, axis=2)
+panel T=1500 N=3446 days 2020-09-28..2026-12-08 (main board incl delisted, point-in-time isST fail-closed in engine)
+FUNNEL {'qturn_raw': 837, 'dedup': 835, 'mapped': 827, 'signal_before_lowcold': 637, 'signal': 183, 'signal_days': 75} vs json qturn_raw=837 dedup=835 mapped=827 before=637 signal=183 days=75
+build hold5 buyable=153 days=69 skips={'no_open': 0, 'st_en': 12, 'sealed': 1, 'lot0': 0, 'exit_void': 0, 'lowprice': 17} vs json buyable=153 skips st_en=12 sealed=1 lowprice=17 others=0
+548 exported events=153 entry_days=69 entry 2021-05-06..2026-11-02 exit_defer_days: 0:153 >0:0 max=0; hold ex-en min=4 median=4
+548 f mean=0.9486 median=0.9621 min=0.6770 max=1.0000 (5032 from entry_price: 0.9486/0.9621/0.6770/1.0000)
+wrote /home/hatch/workspace/goals/goal-4/hidden_files/helper-1227-1216/5037/ledger_548_enexf.csv rows=153
+RECONCILE 548 basket @0.5%: median=1.9259 (json 1.9259) p10=1.7610 (json 1.7610) p90=2.4331 n_trades_median=29 (json 29) n_trades min=29 max=29
+RECONCILE 548 segments @0.5%: 21-23=1.3065 (json 1.3065) 24-26=1.4433 (json 1.4433); cost1% median=1.6865 (json diag 1.6865); cost0.25% median=2.0577
+RECONCILE 548 event @0.5%: n=153 mean_net=0.0297 (json 0.0297) med_net=0.0125 (json 0.0125) hit=0.634 (json 0.634)
+ledger 62s0: rows=916 src=PAT research/helper/5017_62_ledger_export/ledger_62_seed0.csv
+ledger 548: rows=153 src=PAT research/helper/4948_ledger_export_62_548/ledger_548.csv
+ledger 632: rows=35 src=PAT research/helper/5012_ledger_rebuild_audit/ledger_632_events.csv
+ledger W4: rows=247 src=PAT research/helper/5012_ledger_rebuild_audit/ledger_W4_events.csv
+RECONCILE vs repo ledger_548.csv: rows exported=153 repo=153 order/code/entry_date mismatches=0 max|d entry_price|=0.00e+00 max|d net_ret|=0.00e+00; repo empty signal/exit fields now filled: signal_date 153/153, exit_date 153/153, exit_price 153/153
+
+== cost 0.25% == union_weeks=288
+  5028 replication: terminal=3.2377 maxDD=-8.74% weekly_t=4.48 peak=(2026, 32) trough=(2026, 44)
+  single 548 weekly-MEAN (5032 HOLD caliber): terminal=3.5798 maxDD=-5.13% weekly_t(active 38wk)=3.23
+  single 548 FIXED (single-slot taken, 30 seeds): terminal median=2.0577 p10=1.8827 p90=2.5999; maxDD median=-6.90% p10=-9.06%; weekly_t(active) median=2.31; active weeks median=29; weekly-fixed==basket max|diff|=0.00e+00
+  PORTFOLIO partial-fix 5032 (62fix+548meanHOLD+632fix+W4fix)/4, 30 seeds: terminal median=3.5334 p10=3.2968 p90=3.7331; maxDD median=-10.00% p10=-11.86% p90=-8.32%; weekly_t median=4.56; paired diff vs 5028 t median=0.83
+    seed0: terminal=3.6655 maxDD=-8.32% weekly_t=4.62 paired_t_vs5028=1.26 peak=(2026, 32) trough=(2026, 44)
+  PORTFOLIO FULL-fix (62fix+548fix+632fix+W4fix)/4, 30 seeds: terminal median=3.0720 p10=2.8094 p90=3.3464; maxDD median=-10.00% p10=-11.86% p90=-8.43%; weekly_t median=4.29; paired diff vs 5028 t median=-0.40
+    seed0: terminal=3.1821 maxDD=-8.43% weekly_t=4.36 paired_t_vs5028=-0.12 peak=(2026, 32) trough=(2026, 44)
+  paired full-minus-partial weekly diff t: median=-1.97 seed0=-1.88
+
+== cost 0.50% == union_weeks=288
+  5028 replication: terminal=2.6859 maxDD=-9.67% weekly_t=3.82 peak=(2026, 32) trough=(2026, 44)
+  single 548 weekly-MEAN (5032 HOLD caliber): terminal=3.2647 maxDD=-5.38% weekly_t(active 38wk)=3.01
+  single 548 FIXED (single-slot taken, 30 seeds): terminal median=1.9259 p10=1.7610 p90=2.4331; maxDD median=-7.30% p10=-9.52%; weekly_t(active) median=2.10; active weeks median=29; weekly-fixed==basket max|diff|=0.00e+00
+  PORTFOLIO partial-fix 5032 (62fix+548meanHOLD+632fix+W4fix)/4, 30 seeds: terminal median=2.9030 p10=2.7084 p90=3.0678; maxDD median=-10.85% p10=-12.65% p90=-9.25%; weekly_t median=3.92; paired diff vs 5028 t median=0.75
+    seed0: terminal=3.0110 maxDD=-9.25% weekly_t=3.98 paired_t_vs5028=1.17 peak=(2026, 32) trough=(2026, 44)
+  PORTFOLIO FULL-fix (62fix+548fix+632fix+W4fix)/4, 30 seeds: terminal median=2.5404 p10=2.3223 p90=2.7669; maxDD median=-10.85% p10=-12.65% p90=-9.36%; weekly_t median=3.60; paired diff vs 5028 t median=-0.43
+    seed0: terminal=2.6310 maxDD=-9.36% weekly_t=3.70 paired_t_vs5028=-0.15 peak=(2026, 32) trough=(2026, 44)
+  paired full-minus-partial weekly diff t: median=-1.90 seed0=-1.81
+  segment 2021-2023: weeks=145 partial terminal median=1.7813 maxDD median=-4.33% weekly_t median=3.35; FULL terminal median=1.6330 maxDD median=-5.17% weekly_t median=3.03
+  segment 2024-2026: weeks=143 partial terminal median=1.6272 maxDD median=-10.85% weekly_t median=2.35; FULL terminal median=1.5565 maxDD median=-10.85% weekly_t median=2.18
+  year 2021: weeks=46 partial terminal median=1.2259 weekly_t median=2.28; FULL terminal median=1.2484 weekly_t median=2.40
+  year 2022: weeks=49 partial terminal median=1.2734 weekly_t median=1.81; FULL terminal median=1.1640 weekly_t median=1.42
+  year 2023: weeks=50 partial terminal median=1.1424 weekly_t median=1.94; FULL terminal median=1.1273 weekly_t median=1.70
+  year 2024: weeks=46 partial terminal median=1.1611 weekly_t median=1.23; FULL terminal median=1.1559 weekly_t median=1.19
+  year 2025: weeks=51 partial terminal median=1.3375 weekly_t median=3.23; FULL terminal median=1.3176 weekly_t median=3.11
+  year 2026: weeks=46 partial terminal median=1.0582 weekly_t median=0.44; FULL terminal median=1.0292 weekly_t median=0.26
+
+== cost 1.00% == union_weeks=288
+  5028 replication: terminal=1.8474 maxDD=-11.50% weekly_t=2.46 peak=(2026, 32) trough=(2026, 44)
+  single 548 weekly-MEAN (5032 HOLD caliber): terminal=2.7134 maxDD=-5.95% weekly_t(active 38wk)=2.56
+  single 548 FIXED (single-slot taken, 30 seeds): terminal median=1.6865 p10=1.5400 p90=2.1300; maxDD median=-8.81% p10=-11.06%; weekly_t(active) median=1.71; active weeks median=29; weekly-fixed==basket max|diff|=0.00e+00
+  PORTFOLIO partial-fix 5032 (62fix+548meanHOLD+632fix+W4fix)/4, 30 seeds: terminal median=1.9588 p10=1.8273 p90=2.0708; maxDD median=-12.52% p10=-14.26% p90=-11.10%; weekly_t median=2.57; paired diff vs 5028 t median=0.57
+    seed0: terminal=2.0311 maxDD=-11.10% weekly_t=2.65 paired_t_vs5028=1.00 peak=(2026, 32) trough=(2026, 44)
+  PORTFOLIO FULL-fix (62fix+548fix+632fix+W4fix)/4, 30 seeds: terminal median=1.7367 p10=1.5864 p90=1.8908; maxDD median=-12.55% p10=-15.10% p90=-11.18%; weekly_t median=2.21; paired diff vs 5028 t median=-0.48
+    seed0: terminal=1.7979 maxDD=-11.18% weekly_t=2.33 paired_t_vs5028=-0.21 peak=(2026, 32) trough=(2026, 44)
+  paired full-minus-partial weekly diff t: median=-1.75 seed0=-1.67
+
+formal_pass=0 (en/ex/f re-export + weight-caliber audit; no five-line/split-half new claim, no new candidate, 62/548/632/W4 states unchanged)
