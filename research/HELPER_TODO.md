@@ -6167,10 +6167,10 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5535. 退市股与ST摘帽边界样本复核：确认回测未丢退市票，列出数量。交付 research/helper/5535_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 03:28 未丢退市票:9y退市代理203只,退市股进可买池62=16笔/548=2笔/632=0,曾ST摘帽进池88/13/2笔,持仓变ST均0,formal_pass=0（5535_task）
 5536. 涨停封死买不进的比例：各候选池逐年被剔除占比与剔除前后收益差。交付 research/helper/5536_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 03:28 封死剔除占比62=1.94%/548=0.65%/632=0%,剔后vs不可成交反事实差+0.3050/+0.0053/0买不进不构成虚增,formal_pass=0（5536_task）
 5537. 主板等权基线重算K2（2021-01~2026-11终值应约1.41–1.44倍）并与各池同口径对照。交付 research/helper/5537_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 03:28 K2九口径仅FILT当日资格净@0.5%1.4320落1.41-1.44带,锚ALL含退市毛1.3631/净1.2836不在带,带内为当日价≥3选择偏差产物,formal_pass=0（5537_task）
-5538. K1随机命中率复核（10日+50%应约0.22%）并解释0.221% vs 0.217%。交付 research/helper/5538_task/（report.md+run.py+output.txt，按P2固定表）
-5539. 最近财报不亏过滤的有无对照：62池加减该过滤的两段收益与t值。交付 research/helper/5539_task/（report.md+run.py+output.txt，按P2固定表）
-5540. ≥3元价格过滤的有无对照及边界3.0~3.5元分段。交付 research/helper/5540_task/（report.md+run.py+output.txt，按P2固定表）
-5541. 行业集中度审计：各候选池逐月申万一级行业占比与单行业最大回撤贡献。交付 research/helper/5541_task/（report.md+run.py+output.txt，按P2固定表）
+5538. K1随机命中率复核（10日+50%应约0.22%）并解释0.221% vs 0.217%。交付 research/helper/5538_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 03:33 0.221%vs0.217%同口径仅区间不同:243周0.220787%扩295周增量0.199920%降至0.217300%,过滤/分母来源排除,T+1可执行0.264704%,formal_pass=0（5538_task）
+5539. 最近财报不亏过滤的有无对照：62池加减该过滤的两段收益与t值。交付 research/helper/5539_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 03:33 不亏过滤两段方向相反:2021-23子乘积1.5217→1.5848但回撤更深,2024-26 1.7074→1.6848回撤变浅,被剔格净均仍正不立过滤,formal_pass=0（5539_task）
+5540. ≥3元价格过滤的有无对照及边界3.0~3.5元分段。交付 research/helper/5540_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 03:33 ≥3元过滤对62承重(去之2.7307→1.3888),548/632去之升但增量<3段仅16/9笔小样本,3.0-3.5段三池不差于≥3.5段,formal_pass=0（5540_task）
+5541. 行业集中度审计：各候选池逐月申万一级行业占比与单行业最大回撤贡献。交付 research/helper/5541_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 03:33 申万一级已知内三池不集中(HHI 0.0476/0.0457/0.1488)但映射覆盖仅45.75%-62.86%,未知桶占回撤贡献43%-60%未核实,formal_pass=0（5541_task）
 5542. 市场状态分段（指数站上/跌破MA60）下各池收益与回撤。交付 research/helper/5542_task/（report.md+run.py+output.txt，按P2固定表）
 5543. 持仓天数5/10/20日敏感：62池退出规则的邻域表。交付 research/helper/5543_task/（report.md+run.py+output.txt，按P2固定表）
 5544. 换手与交易次数统计：年化换手、平均持有期、成本拖累占比。交付 research/helper/5544_task/（report.md+run.py+output.txt，按P2固定表）
