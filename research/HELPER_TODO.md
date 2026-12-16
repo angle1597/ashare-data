@@ -5981,11 +5981,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5397. 本批汇总：5393-5396打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5397_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:12 5393-5396全打勾无新过线62/548/632纸面HOLD 0/30 DAILY已更新,formal_pass=0（5397_task）
 
 ## 续写 5398-5419（2026-12-16 23:15，Hark）
-5398. 冷门池v2候选逐只纸面跟踪台账：62号池最新候选的买入可成交性（涨停封死/一字）与T+1逐日记录。交付 research/helper/5398_task/（report.md+run.py+output.txt，按P2固定表）
-5399. 主板等权基准(K2)用最新数据重算并与1.41–1.44倍对照，列出偏差来源。交付 research/helper/5399_task/（report.md+run.py+output.txt，按P2固定表）
-5400. K1随机命中率(10日+50%≈0.22%)用最新面板复算并逐年拆分。交付 research/helper/5400_task/（report.md+run.py+output.txt，按P2固定表）
-5401. 扣0.5%成本后各主线终值中位复核表：列R1/R2/R3与已冻结候选，逐一标是否达2倍线。交付 research/helper/5401_task/（report.md+run.py+output.txt，按P2固定表）
-5402. 滚动样本外复核：117号主线按12个月窗口滚动，列每窗口收益与t值。交付 research/helper/5402_task/（report.md+run.py+output.txt，按P2固定表）
+5398. 冷门池v2候选逐只纸面跟踪台账：62号池最新候选的买入可成交性（涨停封死/一字）与T+1逐日记录。交付 research/helper/5398_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:20 最新可判定信号12-07仅1只sz001234入场12-08未封死可成交假设盯市至12-16净@0.5%-0.70%,12-08信号3只入场落isST缺口HOLD未入账纸面0/30,formal_pass=0（5398_task）
+5399. 主板等权基准(K2)用最新数据重算并与1.41–1.44倍对照，列出偏差来源。交付 research/helper/5399_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:20 K2最新延长ALL含退市毛1.3663仍不在1.41-1.44带,偏差主因当日价≥3选择与幸存者剔除,带内仅非锚口径,formal_pass=0（5399_task）
+5400. K1随机命中率(10日+50%≈0.22%)用最新面板复算并逐年拆分。交付 research/helper/5400_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:20 K1最新面板原口径0.217300%(1795/826048)、T+1可执行0.264704%,逐年2023最低0.106950%/2024最高0.288560%,formal_pass=0（5400_task）
+5401. 扣0.5%成本后各主线终值中位复核表：列R1/R2/R3与已冻结候选，逐一标是否达2倍线。交付 research/helper/5401_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:20 扣0.5%仅冻结62名义达2倍2.7307(篮子中位样本内纸面0/30),548=1.9259/632=1.5274/R3重建1.230/R2最高0.7065/R1=0.0037均未达,口径不可比,formal_pass=0（5401_task）
+5402. 滚动样本外复核：117号主线按12个月窗口滚动，列每窗口收益与t值。交付 research/helper/5402_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:20 W4 12月滚动84窗@0.5% 78/84>1但周t仅6/84>2,最新窗0.9952/t=-0.01、2026信号86笔衰减坐实维持观察,formal_pass=0（5402_task）
 5403. 参数邻域扫描：R3主线关键阈值±20%九宫格终值热力表。交付 research/helper/5403_task/（report.md+run.py+output.txt，按P2固定表）
 5404. 滑点压力测试：成交价劣于信号价0.3%/0.5%/1%三档，终值与回撤。交付 research/helper/5404_task/（report.md+run.py+output.txt，按P2固定表）
 5405. 资金容量估算：按个股日成交额5%上限，100万/500万/1000万三档可成交比例。交付 research/helper/5405_task/（report.md+run.py+output.txt，按P2固定表）
