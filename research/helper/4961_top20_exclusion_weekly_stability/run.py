@@ -1,0 +1,245 @@
+#!/usr/bin/env python3
+"""4961: Top20 exclusion cell weekly stability (cont. 4956). Descriptive only, NOT a buy signal.
+Weekly decomposition of the SAME pre-specified cell; no new rule, no threshold scan.
+Mechanism (one line, hypothesis layer): if winners rarely come from the low-amount x low-pos60
+cell relative to the same-week pool, removing that one pre-specified cell should retain most
+winner seats while removing a larger share of the pool, i.e. raise winner density in the
+retained pool -- an ex-post seat description only; exclusion != buy signal, chasing is falsified.
+Pre-specified exclusion cell (fixed before running, bins inherited from 4951, NO threshold scan):
+  amt_pct5 < 100/3 (33.3333) AND pos60 < 0.3. Exactly 1 exclusion rule tested.
+All definitions identical to 4951 (reused logic): winners = main-board top20 by
+gain10=close(E)/close(base)-1, base=E-10td, E=last trading day of ISO week, excl missing
+fail-closed / point-in-time isST=1 / close<3 on base/E; amt_pct5 = percentile of mean amount
+over 5 trading days ending at base inclusive within same-week pool; pos60 = (close-min)/(max-min)
+over 60 closes ending at base inclusive; joint eligibility = in 4929 amount pool (present all
+pre5, isST/amount non-missing fail-closed, isST=0 all pre5) AND pos60 computable (present all
+60d, close/isST non-missing fail-closed, isST=0 all 60d, max>min). Control = same-week full
+joint-eligible pool pooled (stock-weeks, winners included ~20/~3000). No returns computed.
+Density = winner seats / control stock-weeks (winners included in control, as in 4951).
+"""
+import gzip, csv, math, bisect, hashlib
+from collections import defaultdict, Counter
+from datetime import date
+
+SRC = "/home/hatch/workspace/data-3y/ashare_mainboard_daily_20231212_20261211.csv.gz"
+EXPECTED_SHA_PREFIX = "64e1b169"
+
+def fnum(x):
+    try:
+        v = float(x); return v if math.isfinite(v) else None
+    except (TypeError, ValueError): return None
+
+h = hashlib.sha256()
+with open(SRC, "rb") as fh:
+    for chunk in iter(lambda: fh.read(1 << 20), b""): h.update(chunk)
+sha = h.hexdigest()
+print(f"source={SRC}\nsource_sha256={sha}")
+assert sha.startswith(EXPECTED_SHA_PREFIX), "source sha mismatch vs 4951 anchor"
+
+rows_by_date = defaultdict(dict); total = miss_isst = miss_amount = 0; dates = set()
+with gzip.open(SRC, "rt", newline="") as f:
+    for r in csv.DictReader(f):
+        total += 1; d, code = r["date"], r["code"].zfill(6); dates.add(d)
+        isst, amount, close = fnum(r.get("isST")), fnum(r.get("amount")), fnum(r.get("close"))
+        if isst is None: miss_isst += 1
+        if amount is None: miss_amount += 1
+        rows_by_date[d][code] = dict(close=close, amount=amount, isST=isst)
+all_dates = sorted(dates); date_idx = {d: i for i, d in enumerate(all_dates)}
+print(f"total_rows={total}\nmin_date={all_dates[0]} max_date={all_dates[-1]} n_dates={len(all_dates)}")
+print(f"missing_isST_rows={miss_isst} missing_amount_rows={miss_amount}")
+usable = [d for d in all_dates if all(v["isST"] is not None for v in rows_by_date[d].values())
+          and sum(1 for v in rows_by_date[d].values() if v["amount"] is None) < len(rows_by_date[d]) / 2]
+latest_usable = usable[-1]
+print(f"latest_usable_date={latest_usable} unusable_tail={[d for d in all_dates if d > latest_usable]}")
+
+codes_all = sorted({c for d in all_dates for c in rows_by_date[d]})
+series = {c: [None] * len(all_dates) for c in codes_all}
+for d in all_dates:
+    i = date_idx[d]
+    for c, v in rows_by_date[d].items(): series[c][i] = (v["close"], v["isST"])
+
+def quantile(sv, q):
+    i = (len(sv) - 1) * q; lo, hi = int(math.floor(i)), int(math.ceil(i))
+    return sv[lo] if lo == hi else sv[lo] + (sv[hi] - sv[lo]) * (i - lo)
+
+def top20_for(end):
+    ei = date_idx[end]; base = all_dates[ei - 10]
+    bd, ed = rows_by_date[base], rows_by_date[end]
+    cands = []
+    for code, b in bd.items():
+        e = ed.get(code)
+        if e is None: continue
+        if b["isST"] is None or e["isST"] is None or b["amount"] is None or b["close"] is None or e["close"] is None or b["close"] <= 0:
+            continue
+        if b["isST"] == 1 or e["isST"] == 1: continue
+        if b["close"] < 3 or e["close"] < 3: continue
+        cands.append((code, e["close"] / b["close"] - 1))
+    cands.sort(key=lambda x: (-x[1], x[0]))
+    return cands[:20]
+
+def joint_pool(end):
+    ei = date_idx[end]; base_i = ei - 10
+    pre_dates = all_dates[base_i - 4: base_i + 1]; assert len(pre_dates) == 5
+    union = set()
+    for d in pre_dates: union |= set(rows_by_date[d].keys())
+    pf = Counter(union_codes=len(union)); pool = []
+    for code in sorted(union):
+        recs = [rows_by_date[d].get(code) for d in pre_dates]
+        if any(r is None for r in recs): pf["excl_not_present_pre5"] += 1; continue
+        if any(r["isST"] is None or r["amount"] is None for r in recs): pf["excl_missing_pre5_failclosed"] += 1; continue
+        if any(r["isST"] == 1 for r in recs): pf["excl_isST_pre5"] += 1; continue
+        pf["amount_pool_N"] += 1
+        win = series[code][base_i - 59: base_i + 1]; assert len(win) == 60
+        if any(w is None for w in win): pf["excl_not_present_60d"] += 1; continue
+        if any(w[0] is None or w[1] is None for w in win): pf["excl_missing_60d_failclosed"] += 1; continue
+        if any(w[1] == 1 for w in win): pf["excl_isST_60d"] += 1; continue
+        closes = [w[0] for w in win]; lo, hi = min(closes), max(closes)
+        if hi <= lo: pf["excl_pos60_flat"] += 1; continue
+        pf["joint_pool_N"] += 1
+        pool.append((code, sum(r["amount"] for r in recs) / 5, (closes[-1] - lo) / (hi - lo)))
+    amounts = sorted(a for _, a, _ in pool); out = {}
+    for code, amt, pos in pool:
+        less = bisect.bisect_left(amounts, amt); eq = bisect.bisect_right(amounts, amt) - less
+        out[code] = (100.0 * (less + 0.5 * eq) / len(amounts), pos)
+    return pf, out
+
+def is_excluded(amt_pct, pos):
+    return amt_pct < 100/3 and pos < 0.3
+
+week_last = {}
+for d in all_dates:
+    if d > latest_usable: continue
+    iso = date.fromisoformat(d).isocalendar(); week_last[(iso[0], iso[1])] = d
+cand = [d for d in sorted(week_last.values()) if date_idx[d] >= 19]
+used = [d for d in cand if date_idx[d] - 10 >= 59]
+print(f"weekly_candidate_weeks_4929={len(cand)} first={cand[0]} last={cand[-1]}")
+print(f"excl_pos60_insufficient_history={len(cand)-len(used)} weeks_used={len(used)} first={used[0]} last={used[-1]}")
+
+# agg[scope] = [win_n, win_excl, ctl_n, ctl_excl]
+agg = defaultdict(lambda: [0, 0, 0, 0])
+seats = seats_joint = 0; funnel_tot = Counter()
+pool_ns, retained_ns, excluded_ns = [], [], []
+weekly = []  # (end, win_n, win_excl, ctl_n, ctl_excl)
+for end_w in used:
+    top_w = top20_for(end_w); assert len(top_w) == 20
+    pf, pool = joint_pool(end_w); funnel_tot.update(pf)
+    seats += 20
+    wk_excl = sum(1 for pct, pos in pool.values() if is_excluded(pct, pos))
+    pool_ns.append(len(pool)); excluded_ns.append(wk_excl); retained_ns.append(len(pool) - wk_excl)
+    for scope in ("ALL", end_w[:4]):
+        agg[scope][2] += len(pool); agg[scope][3] += wk_excl
+    wk_win_n = wk_win_excl = 0
+    for code, _ in top_w:
+        if code not in pool: continue
+        seats_joint += 1; pct, pos = pool[code]
+        wk_win_n += 1
+        if is_excluded(pct, pos): wk_win_excl += 1
+        for scope in ("ALL", end_w[:4]):
+            agg[scope][0] += 1
+            if is_excluded(pct, pos): agg[scope][1] += 1
+    weekly.append((end_w, wk_win_n, wk_win_excl, len(pool), wk_excl))
+print(f"seats_total={seats} seats_in_joint={seats_joint} seats_not_in_joint={seats-seats_joint} coverage={seats_joint/seats:.4f}")
+print("pool_funnel_pooled_stockweeks " + " ".join(f"{k}={funnel_tot[k]}" for k in
+      ["union_codes","excl_not_present_pre5","excl_missing_pre5_failclosed","excl_isST_pre5","amount_pool_N",
+       "excl_not_present_60d","excl_missing_60d_failclosed","excl_isST_60d","excl_pos60_flat","joint_pool_N"]))
+
+def report(scope, a):
+    wn, we, cn, ce = a
+    wr, cr = wn - we, cn - ce
+    dens_full, dens_ret, dens_excl = wn / cn, wr / cr, we / ce
+    print(f"scope={scope} win_n={wn} win_excluded={we} win_retained={wr} "
+          f"win_excl_share={we/wn:.4f} winner_retention={wr/wn:.4f}")
+    print(f"scope={scope} ctl_n={cn} ctl_excluded={ce} ctl_retained={cr} "
+          f"ctl_excl_share={ce/cn:.4f} control_retention={cr/cn:.4f}")
+    print(f"scope={scope} excl_share_diff_pp={100*(we/wn - ce/cn):+.2f} excl_share_ratio={(we/wn)/(ce/cn):.3f} "
+          f"retention_gap_pp={100*(wr/wn - cr/cn):+.2f}")
+    print(f"scope={scope} density_full={dens_full:.6f} ({100*dens_full:.4f}%) "
+          f"density_retained={dens_ret:.6f} ({100*dens_ret:.4f}%) "
+          f"density_excluded_cell={dens_excl:.6f} ({100*dens_excl:.4f}%)")
+    print(f"scope={scope} density_lift_ratio={dens_ret/dens_full:.4f} "
+          f"density_lift_pct={100*(dens_ret/dens_full - 1):+.2f}% density_diff_pp={100*(dens_ret-dens_full):+.4f}")
+
+print("exclusion_rule_prespecified amt_pct5<33.3333 AND pos60<0.3 rules_tested=1 threshold_scan=0")
+for scope in ["ALL"] + sorted(s for s in agg if s != "ALL"):
+    report(scope, agg[scope])
+
+print(f"funnel_pool_per_week before median={quantile(sorted(pool_ns),0.5):.0f} min={min(pool_ns)} max={max(pool_ns)} mean={sum(pool_ns)/len(pool_ns):.1f}")
+print(f"funnel_pool_per_week excluded median={quantile(sorted(excluded_ns),0.5):.0f} min={min(excluded_ns)} max={max(excluded_ns)} mean={sum(excluded_ns)/len(excluded_ns):.1f}")
+print(f"funnel_pool_per_week retained median={quantile(sorted(retained_ns),0.5):.0f} min={min(retained_ns)} max={max(retained_ns)} mean={sum(retained_ns)/len(retained_ns):.1f}")
+wn, we, cn, ce = agg["ALL"]
+print(f"funnel_pooled before={cn} excluded={ce} ({ce/cn:.4f}) retained={cn-ce} ({(cn-ce)/cn:.4f}) weeks={len(used)}")
+# cross-check against 4951 published counts (same source sha asserted above)
+print(f"crosscheck_4951 win_n={wn} (4951:2740) ctl_n={cn} (4951:424514) win_excl={we} (4951:248) ctl_excl={ce} (4951:68406)")
+assert (wn, cn, we, ce) == (2740, 424514, 248, 68406)
+assert seats_joint == wn and cn == funnel_tot["joint_pool_N"]
+assert sum(agg[y][0] for y in agg if y != "ALL") == wn
+assert sum(agg[y][2] for y in agg if y != "ALL") == cn
+print("assertions=all_pass")
+
+# ---- 4961 weekly stability (same cell, decomposition only) ----
+assert len(weekly) == len(used) == 141
+assert sum(w[1] for w in weekly) == wn and sum(w[2] for w in weekly) == we
+assert sum(w[3] for w in weekly) == cn and sum(w[4] for w in weekly) == ce
+# reconcile 4956 pooled anchors
+assert f"{(wn-we)/wn:.4f}" == "0.9095" and f"{(cn-ce)/cn:.4f}" == "0.8389"
+assert f"{100*(((wn-we)/(cn-ce))/(wn/cn)-1):+.2f}" == "+8.42"
+print(f"reconcile_4956 winner_retention={(wn-we)/wn:.4f} (90.95%) control_retention={(cn-ce)/cn:.4f} (83.89%) density_lift_pct={100*(((wn-we)/(cn-ce))/(wn/cn)-1):+.2f}% weeks={len(weekly)}")
+
+rows=[]
+for end_w, wn_w, we_w, cn_w, ce_w in weekly:
+    assert wn_w>0 and cn_w>ce_w>=0
+    wret=(wn_w-we_w)/wn_w; cret=(cn_w-ce_w)/cn_w
+    dens_f=wn_w/cn_w; dens_r=(wn_w-we_w)/(cn_w-ce_w)
+    lift=dens_r/dens_f-1  # == wret/cret-1
+    assert abs(lift-(wret/cret-1))<1e-12
+    rows.append(dict(end=end_w, win_n=wn_w, win_excl=we_w, ctl_n=cn_w, ctl_excl=ce_w,
+                     wret=wret, cret=cret, gap_pp=100*(wret-cret), lift=lift,
+                     dens_f=dens_f, dens_r=dens_r))
+print("weekly_rows end win_n win_excl ctl_n ctl_excl winner_retention control_retention gap_pp density_lift_pct")
+for r in rows:
+    print(f"week {r['end']} {r['win_n']} {r['win_excl']} {r['ctl_n']} {r['ctl_excl']} {r['wret']:.4f} {r['cret']:.4f} {r['gap_pp']:+.2f} {100*r['lift']:+.2f}")
+
+def dist(name, vals, fmt="{:.4f}"):
+    sv=sorted(vals); n=len(sv)
+    print(f"dist {name} n={n} mean={fmt.format(sum(sv)/n)} median={fmt.format(quantile(sv,0.5))} "
+          f"p10={fmt.format(quantile(sv,0.10))} p25={fmt.format(quantile(sv,0.25))} "
+          f"p75={fmt.format(quantile(sv,0.75))} p90={fmt.format(quantile(sv,0.90))} "
+          f"min={fmt.format(sv[0])} max={fmt.format(sv[-1])}")
+    return sv
+
+dist("weekly_winner_retention", [r["wret"] for r in rows])
+dist("weekly_control_retention", [r["cret"] for r in rows])
+dist("weekly_retention_gap_pp", [r["gap_pp"] for r in rows], "{:+.2f}")
+dist("weekly_density_lift_pct", [100*r["lift"] for r in rows], "{:+.2f}")
+dist("weekly_win_n_in_joint", [r["win_n"] for r in rows], "{:.2f}")
+dist("weekly_win_excl", [r["win_excl"] for r in rows], "{:.2f}")
+dist("weekly_ctl_excl_share", [r["ctl_excl"]/r["ctl_n"] for r in rows])
+
+n=len(rows)
+def share(name, pred):
+    k=sum(1 for r in rows if pred(r)); print(f"share {name} weeks={k}/{n} share={k/n:.4f} ({100*k/n:.2f}%)"); return k
+share("density_lift_positive", lambda r: r["lift"]>0)
+share("density_lift_zero", lambda r: r["lift"]==0)
+share("density_lift_negative", lambda r: r["lift"]<0)
+share("winner_retention_eq_1", lambda r: r["wret"]==1.0)
+share("winner_retention_ge_0.90", lambda r: r["wret"]>=0.90)
+share("winner_retention_lt_0.80", lambda r: r["wret"]<0.80)
+share("winner_retention_gt_control", lambda r: r["wret"]>r["cret"])
+share("density_lift_ge_8.42pct_pooled", lambda r: 100*r["lift"]>=8.42)
+# pooled vs weekly-equal-weight contrast (descriptive identity check, not significance)
+print(f"weekly_equal_weight mean_winner_retention={sum(r['wret'] for r in rows)/n:.4f} pooled_winner_retention={(wn-we)/wn:.4f}")
+print(f"weekly_equal_weight mean_density_lift_pct={100*sum(r['lift'] for r in rows)/n:+.2f} pooled_density_lift_pct={100*(((wn-we)/(cn-ce))/(wn/cn)-1):+.2f}")
+# by year weekly medians (same cell, stability description)
+for y in sorted({r["end"][:4] for r in rows}):
+    yr=[r for r in rows if r["end"].startswith(y)]
+    print(f"year_weekly {y} weeks={len(yr)} median_winner_retention={quantile(sorted(r['wret'] for r in yr),0.5):.4f} "
+          f"median_density_lift_pct={100*quantile(sorted(r['lift'] for r in yr),0.5):+.2f} "
+          f"lift_positive_weeks={sum(1 for r in yr if r['lift']>0)}/{len(yr)} "
+          f"retention_eq_1_weeks={sum(1 for r in yr if r['wret']==1.0)}/{len(yr)}")
+# worst/best weeks by lift (audit anchors)
+for tag, r in [("min_lift_week", min(rows,key=lambda x:x["lift"])), ("max_lift_week", max(rows,key=lambda x:x["lift"])),
+               ("min_winner_retention_week", min(rows,key=lambda x:x["wret"]))]:
+    print(f"{tag} end={r['end']} win_n={r['win_n']} win_excl={r['win_excl']} ctl_n={r['ctl_n']} ctl_excl={r['ctl_excl']} "
+          f"winner_retention={r['wret']:.4f} control_retention={r['cret']:.4f} density_lift_pct={100*r['lift']:+.2f}")
+print("assertions_weekly=all_pass")
+print("formal_pass=0 descriptive_only=1 return_tested=0 buy_signal=0 exclusion_only=1 threshold_scan=0")
