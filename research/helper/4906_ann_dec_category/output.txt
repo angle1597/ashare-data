@@ -1,0 +1,43 @@
+raw_file=/home/hatch/workspace/.crawl-tmp/run/ann/data/ann_202612.parquet
+classify_file=/home/hatch/workspace/goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/classify.py
+CATS={'ctrl_change': '控股权变更/实控人变更', 'earn_up': '业绩预增/扭亏', 'buyback': '回购方案', 'increase': '增持计划', 'contract': '重大合同', 'restructure': '资产重组'}
+raw_rows=14682 notice_date 2026-12-07..2026-12-16
+notice_date_counts=2026-12-07:106,2026-12-08:1996,2026-12-09:2032,2026-12-10:2074,2026-12-11:1756,2026-12-12:2965,2026-12-13:1,2026-12-14:189,2026-12-15:3312,2026-12-16:251
+gap_2026-12-01_to_2026-12-06_rows=0 status=UNVERIFIED_GAP
+raw_code_prefix3=600:4001,002:3689,603:2688,000:2067,601:860,001:732,605:465,003:180
+raw_unique_codes=1794 raw_main_rows=14682/14682
+
+funnel: raw=14682 -> classify_hits=372 -> dedup[art_code,code]=372 (given 372)
+funnel: audit_dedup[code,norm_title,notice_date]=189 (given 189)
+dedup189_notice 2026-12-07..2026-12-16
+dedup189_source_kept=em:188,cninfo:1
+dedup189_stage=other:97,plan:62,progress:19,done:11
+
+== six-category composition [dedup189] ==
+ctrl_change  控股权变更/实控人变更 n=19 share=10.1% uniq=14 per_code=1.36 main_events=19/19 (100.0%) main_uniq=14/14 (100.0%) nonmain_events=0 nonmain_prefix3={} stages[done:1,other:4,plan:11,progress:3]
+earn_up      业绩预增/扭亏 n=0 share=0.0% uniq=0 per_code=0.00 main_events=0/0 (0.0%) main_uniq=0/0 (0.0%) nonmain_events=0 nonmain_prefix3={} stages[-]
+buyback      回购方案 n=46 share=24.3% uniq=42 per_code=1.10 main_events=46/46 (100.0%) main_uniq=42/42 (100.0%) nonmain_events=0 nonmain_prefix3={} stages[other:24,plan:22]
+increase     增持计划 n=28 share=14.8% uniq=27 per_code=1.04 main_events=28/28 (100.0%) main_uniq=27/27 (100.0%) nonmain_events=0 nonmain_prefix3={} stages[done:9,plan:14,progress:5]
+contract     重大合同 n=30 share=15.9% uniq=26 per_code=1.15 main_events=30/30 (100.0%) main_uniq=26/26 (100.0%) nonmain_events=0 nonmain_prefix3={} stages[other:26,progress:4]
+restructure  资产重组 n=66 share=34.9% uniq=22 per_code=3.00 main_events=66/66 (100.0%) main_uniq=22/22 (100.0%) nonmain_events=0 nonmain_prefix3={} stages[done:1,other:43,plan:15,progress:7]
+
+TOTAL n=189 uniq_codes=128 per_code=1.477
+TOTAL main_events=189/189 (100.0%) main_uniq=128/128 (100.0%) nonmain_events=0 nonmain_codes=0
+prefix3_189=603:67,600:43,002:38,000:16,601:14,001:7,605:2,003:2
+prefix2_189=60:126,00:63
+cats_per_code_dist=1cat:125codes,2cat:3codes
+per_code_dist=k=1:107codes,k=2:12codes,k=3:3codes,k=5:2codes,k=7:1codes,k=8:1codes,k=10:1codes,k=14:1codes
+top_codes: 603213:14,603950:10,603137:8,603315:7,600903:5,600738:5,600579:3,002531:3,000958:3,600939:2
+
+== control [372 before audit dedup] ==
+ctrl_change  控股权变更/实控人变更 n=38 share=10.2% uniq=14
+earn_up      业绩预增/扭亏 n=0 share=0.0% uniq=0
+buyback      回购方案 n=92 share=24.7% uniq=42
+increase     增持计划 n=56 share=15.1% uniq=27
+contract     重大合同 n=60 share=16.1% uniq=26
+restructure  资产重组 n=126 share=33.9% uniq=22
+control372 main_events=372/372 uniq=128
+
+note: main share reflects raw crawl universe (main-board-only), not screening effect; full-market share unverified.
+note: 12-01..06 gap unverified; no point-in-time isST filter (missing=fail-closed); counts only.
+formal_pass=0 strategy_return_tested=0 all_asserts_pass exit=0
