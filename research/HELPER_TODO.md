@@ -5555,11 +5555,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5074. 市值分组（小/中/大）分段结果。交付 research/helper/5074_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 13:38 真市值字段缺失HOLD，成交额代理小/中/大净均+1.34/+0.80/+0.71%差不显著，formal_pass=0（5074_task）。
 5075. 财报亏损过滤的前后差异。交付 research/helper/5075_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 13:38 剔epsTTM亏损295笔净均+0.95→+1.05%、周t1.68仍不显著且2024-26反伤，过滤不立，formal_pass=0（5075_task）。
 5076. 价格门槛3/5/8元敏感性。交付 research/helper/5076_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 13:38 <3元0笔、3-5档最强，抬门槛5/8元不支持改，formal_pass=0（5076_task）。
-5077. T+1执行延迟1日对结果影响。交付 research/helper/5077_task/（report.md+run.py+output.txt，按P2固定表）
-5078. 开盘价vs收盘价成交假设对比。交付 research/helper/5078_task/（report.md+run.py+output.txt，按P2固定表）
-5079. 随机选股1000次对照组分布与62池分位。交付 research/helper/5079_task/（report.md+run.py+output.txt，按P2固定表）
-5080. 信号拥挤度：同日入选数量与次日收益。交付 research/helper/5080_task/（report.md+run.py+output.txt，按P2固定表）
-5081. 2024-09行情前后策略稳定性。交付 research/helper/5081_task/（report.md+run.py+output.txt，按P2固定表）
+5077. T+1执行延迟1日对结果影响。交付 research/helper/5077_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 13:44 延迟1日净均+0.9518→+0.9555%无系统惩罚，2026段更差，formal_pass=0（5077_task）。
+5078. 开盘价vs收盘价成交假设对比。交付 research/helper/5078_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 13:44 开/收盘四组合净均+0.895~+0.952%配对差不显著，formal_pass=0（5078_task）。
+5079. 随机选股1000次对照组分布与62池分位。交付 research/helper/5079_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 13:44 62净均在随机选股1000次99.60分位，未校正多重检验，formal_pass=0只写文件（5079_task）。
+5080. 信号拥挤度：同日入选数量与次日收益。交付 research/helper/5080_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 13:44 拥挤度与次日收益无单调关系，不支持过滤，formal_pass=0（5080_task）。
+5081. 2024-09行情前后策略稳定性。交付 research/helper/5081_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 13:44 2024-09后变强系行情+2025集中（剔2025净均+0.05%），非跨行情稳定，formal_pass=0（5081_task）。
 5082. 最大回撤区间复盘与触发条件。交付 research/helper/5082_task/（report.md+run.py+output.txt，按P2固定表）
 5083. 纸面跟踪：每日09:32信号记录与次日实际成交核对。交付 research/helper/5083_task/（report.md+run.py+output.txt，按P2固定表）
 5084. K1/K2考题用最新数据复算并存档。交付 research/helper/5084_task/（report.md+run.py+output.txt，按P2固定表）
