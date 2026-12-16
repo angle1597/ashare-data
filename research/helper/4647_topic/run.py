@@ -1,19 +1,12 @@
 #!/usr/bin/env python3
-"""Gate recheck; numbers from local plain-text/stat files only; missing data -> HOLD."""
-import csv,glob,json,os
-from datetime import datetime,timezone,timedelta
-SH=timezone(timedelta(hours=8)); now=datetime.now(SH)
-print(f"now_shanghai={now:%Y-%m-%d %H:%M}")
-print("topic=4647")
-for p in sorted(glob.glob(os.path.expanduser("~/workspace/data-3y/gap_2026121[45].csv"))):
-    with open(p,newline="") as f:
-        r=csv.reader(f); h=next(r); rows=list(r)
-    print(os.path.basename(p), "rows=",len(rows), "dates=",sorted(set(x[0] for x in rows)), "has_isST=", "isST" in h)
-ann=os.path.expanduser("~/workspace/ashare-data/research/data/cache_events5.pkl")
-print("ann_cache_exists=",os.path.exists(ann),"size=",os.path.getsize(ann) if os.path.exists(ann) else 0)
-tp=os.path.expanduser("~/workspace/goals/goal-4/hidden_files/top20_20261215.json")
-if os.path.exists(tp):
-    d=json.load(open(tp)); top=d["top30"][:20]; g=sorted(x["gain10"] for x in top)
-    print("top1=",top[0]["code"],"gain10=",round(top[0]["gain10"],4),"threshold=",round(g[0],4),"median=",round((g[9]+g[10])/2,4))
-print("score_window_0900_0925_open=",540<=now.hour*60+now.minute<=565,"rows_collected=0")
-print("formal_pass=0 HOLD_no_new_sample paper_62_548=0/30")
+"""HELPER 4647: scoreboard 2026-12-16 premarket first collection ledger (<60 exclusion only)."""
+BOARD=[(1, '镇海股份', '603637', 75, '重点关注'), (2, '利仁科技', '001259', 74, '观察'), (3, '贵州燃气', '600903', 73, '重点关注'), (4, '新筑股份', '002480', 71.5, '重点关注'), (5, '电科芯片', '600877', 70.5, '重点关注'), (6, '大港股份', '002077', 70, '重点关注'), (7, '德龙汇能', '000593', 69, '观察'), (8, '福莱新材', '605488', 69, '重点关注'), (9, '诚邦股份', '603316', 68, '重点关注'), (10, '赛力斯', '601127', 67.5, '重点关注'), (11, '浙江荣泰', '603119', 67, '回避'), (12, '华昌达', '300278', 65.5, '观察'), (13, '华之杰', '603400', 63, '观察'), (14, '上海洗霸', '603200', 62.5, '观察'), (15, '万向钱潮', '000559', 59, '回避'), (16, '紫竹高科', '002058', 56, '回避'), (17, '兆威机电', '003021', 56, '回避'), (18, '汉马科技', '600375', 55, '回避'), (19, '兴业科技', '002674', 53, '回避'), (20, '上海贝岭', '600171', 53, '回避'), (21, '巨轮智能', '002031', 52.5, '回避'), (22, '通达动力', '002576', 52, '回避'), (23, '铁流股份', '603926', 51, '回避'), (24, '广宇集团', '002133', 50.5, '回避'), (25, '首开股份', '600376', 50.5, '观察'), (26, '先导基电', '600641', 50, '回避'), (27, '华新精科', '603370', 50, '回避'), (28, '中旗新材', '001212', 49.5, '回避'), (29, '大有能源', '600403', 49.5, '回避'), (30, '南宁百货', '600712', 48.5, '观察'), (31, '中恒电气', '002364', 48, '观察'), (32, '华阳智能', '301502', 48, '回避'), (33, '尚水智能', '301513', 48, '回避'), (34, '德昌股份', '605555', 48, '回避'), (35, '中重科技', '603135', 47, '回避'), (36, '海马汽车', '000572', 46.5, '观察'), (37, '快克智能', '603203', 46, '回避'), (38, '春兰股份', '600854', 45, '回避'), (39, '大连热电', '600719', 42.5, '回避'), (40, '法尔胜', '000890', 41.5, '回避'), (41, '电子城', '600658', 39.5, '回避'), (42, '*ST美丽', '000010', 31.5, '回避')]
+def is_main(c): return c[:3] in ("600","601","603","605","000","001","002","003")
+print("source=https://ashare-limitup-board-75941.app.workbuddy.host/?sharecode=MIJLZYVWFW")
+print("board_title=2026-12-15 A股涨停复盘与次日排序 · 无名游资（12-16 盘前版） T=2026-12-15 T+1=2026-12-16 premarket_increment_to=2026-12-16 08:37 ruler=v3.11-live1 seat_module=not_covered")
+print(f"rows_total={len(BOARD)}")
+lt60=[r for r in BOARD if r[3]<60]
+print(f"rows_lt60={len(lt60)} rows_lt60_mainboard={sum(is_main(r[2]) for r in lt60)} rows_ge60={len(BOARD)-len(lt60)}")
+for r in BOARD: print(f"rank={r[0]} name={r[1]} code={r[2]} score={r[3]} label={r[4]} mainboard={int(is_main(r[2]))} excl_lt60={int(r[3]<60)}")
+print("must_avoid_5=*ST美丽000010/电子城600658/法尔胜000890/大连热电600719/春兰股份600854")
+print("score_use=exclusion_only_not_buy_signal formal_pass=0")
