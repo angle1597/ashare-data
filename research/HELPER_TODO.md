@@ -5924,8 +5924,16 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 
 
 ## 续写 5358-5362（2026-12-16 21:58）
-5358. 62小市值依赖构成审计（续5355）：剔最小20%后候选6258→2076的年份/收益构成与被剔段对照，只审计不立过滤。交付 research/helper/5358_task/（report.md+run.py+output.txt，按P2固定表）
-5359. 62未恢复回撤段构成审计（续5351）：2026-02-25峰后持仓事件与逐种子未恢复16/30构成，只审计。交付 research/helper/5359_task/（report.md+run.py+output.txt，按P2固定表）
-5360. 632入场价差构成审计（续5349）：收盘买低0.2719的逐事件开盘跳空构成与30种子全变差机制，只审计不改冻结。交付 research/helper/5360_task/（report.md+run.py+output.txt，按P2固定表）
-5361. 财报不亏被剔事件构成审计（续5347）：三线被剔亏损事件净均不差的年份/幅度构成，只审计不立过滤。交付 research/helper/5361_task/（report.md+run.py+output.txt，按P2固定表）
-5362. 本批汇总：5358-5361打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5362_task/（report.md+run.py+output.txt，按P2固定表）
+5358. 62小市值依赖构成审计（续5355）：剔最小20%后候选6258→2076的年份/收益构成与被剔段对照，只审计不立过滤。交付 research/helper/5358_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 22:05 62被剔最小20%段占候选66.83%却占Σ净收益75.52%/成交终值贡献53.38%,保留供给砍近七成(中位1个/日24.20%候选日为0),formal_pass=0（5358_task）
+5359. 62未恢复回撤段构成审计（续5351）：2026-02-25峰后持仓事件与逐种子未恢复16/30构成，只审计。交付 research/helper/5359_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 22:05 62未恢复段=存量仓回吐(中位-0.1281)+峰→谷新入场负队列(1913笔净均-0.0209)+填不满槽(占用6.5132→4.9227/8),当前段实30/30未恢复,formal_pass=0（5359_task）
+5360. 632入场价差构成审计（续5349）：收盘买低0.2719的逐事件开盘跳空构成与30种子全变差机制，只审计不改冻结。交付 research/helper/5360_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 22:05 632收盘买净log差-0.185594头部3笔占98.75%,30/30全变差源于必选集重叠Jaccard均0.9058非独立证据,formal_pass=0（5360_task）
+5361. 财报不亏被剔事件构成审计（续5347）：三线被剔亏损事件净均不差的年份/幅度构成，只审计不立过滤。交付 research/helper/5361_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 22:05 被剔亏损组净均不差由小亏为主(亏>-0.1元占比50.36%/75%/75%)+右尾+年份集中构成,不立过滤,formal_pass=0（5361_task）
+5362. 本批汇总：5358-5361打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5362_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 22:05 5358-5361全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5362_task）
+
+
+## 续写 5363-5367（2026-12-16 22:05）
+5363. 62保留段供给枯竭构成审计（续5358）：保留为0的候选日年份/爆发日构成，只审计不立过滤。交付 research/helper/5363_task/（report.md+run.py+output.txt，按P2固定表）
+5364. 62峰→谷负队列构成审计（续5359）：1913笔新入场负队列的月份/行业构成，只审计。交付 research/helper/5364_task/（report.md+run.py+output.txt，按P2固定表）
+5365. 632头部3笔入场日构成审计（续5360）：3笔必选小跳空后日内大涨的公告时点构成，只审计不改冻结。交付 research/helper/5365_task/（report.md+run.py+output.txt，按P2固定表）
+5366. 纸面HOLD数据门复核11：isST/amount缺口最新行数与解冻条件，只记录。交付 research/helper/5366_task/（report.md+run.py+output.txt，按P2固定表）
+5367. 本批汇总：5363-5366打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5367_task/（report.md+run.py+output.txt，按P2固定表）
