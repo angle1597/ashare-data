@@ -1,0 +1,48 @@
+ledger 548: n=153 entry 2021-05-06..2026-11-02 gross_mean=3.466% src=research/helper/4948_ledger_export_62_548/ledger_548.csv
+ledger 632: n=35 entry 2021-08-04..2026-11-24 gross_mean=4.581% src=research/helper/5012_ledger_rebuild_audit/ledger_632_events.csv
+ledger W4: n=247 entry 2021-01-05..2026-11-26 gross_mean=1.258% src=research/helper/5012_ledger_rebuild_audit/ledger_W4_events.csv
+62: per-trade ledger not exported -> excluded (not a 4-strategy matrix)
+
+== cost 0.25% == union_weeks=147 active_weeks=548:38,632:28,W4:121
+  single 548: weekly-compound terminal(zero-fill union)=3.5798 maxDD=-5.13% weekly_t(active weeks)=3.23 (38wk, mean 3.619%)
+  single 632: weekly-compound terminal(zero-fill union)=1.9161 maxDD=-12.07% weekly_t(active weeks)=1.82 (28wk, mean 2.608%)
+  single W4: weekly-compound terminal(zero-fill union)=3.3717 maxDD=-29.92% weekly_t(active weeks)=2.45 (121wk, mean 1.135%)
+  PORTFOLIO equal-weight(1/3, idle=0): terminal=3.0312 maxDD=-9.30% weekly_mean=0.789% weekly_t=3.71 (n=147wk)
+  sensitivity active-only mean: terminal=7.1019 maxDD=-25.61% weekly_t=3.50
+
+== cost 0.50% == union_weeks=147 active_weeks=548:38,632:28,W4:121
+  single 548: weekly-compound terminal(zero-fill union)=3.2647 maxDD=-5.38% weekly_t(active weeks)=3.01 (38wk, mean 3.369%)
+  single 632: weekly-compound terminal(zero-fill union)=1.7890 maxDD=-12.97% weekly_t(active weeks)=1.65 (28wk, mean 2.358%)
+  single W4: weekly-compound terminal(zero-fill union)=2.4973 maxDD=-32.91% weekly_t(active weeks)=1.91 (121wk, mean 0.885%)
+  PORTFOLIO equal-weight(1/3, idle=0): terminal=2.5979 maxDD=-10.12% weekly_mean=0.683% weekly_t=3.23 (n=147wk)
+  sensitivity active-only mean: terminal=4.9374 maxDD=-28.77% weekly_t=2.90
+  corr COMMON weeks (pairwise, both active):
+    548: 1.000(n=38) 0.168(n=8) 0.438(n=19)
+    632: 0.168(n=8) 1.000(n=28) 0.287(n=17)
+    W4: 0.438(n=19) 0.287(n=17) 1.000(n=121)
+  all-three common weeks n=4: [(2021, 31), (2022, 18), (2022, 43), (2026, 45)]
+  corr UNION zero-fill (idle=0):
+    548: 1.000 0.068 0.210  (n=147)
+    632: 0.068 1.000 0.094  (n=147)
+    W4: 0.210 0.094 1.000  (n=147)
+  diff t portfolio-548: mean_diff=-0.188%/wk t=-0.79
+  diff t portfolio-632: mean_diff=0.234%/wk t=0.95
+  diff t portfolio-W4: mean_diff=-0.046%/wk t=-0.17
+  bootstrap(2000,seed0) terminal median=2.5423 p10=1.7851 p90=3.8309
+  segment 2021-2023: weeks=70 terminal=1.9327 maxDD=-4.45% weekly_t=3.40
+  segment 2024-2026: weeks=77 terminal=1.3442 maxDD=-10.12% weekly_t=1.36
+  year 2021: union_weeks=23 portfolio_terminal=1.1703 maxDD=-2.58% weekly_t=2.19 events={'548': 14, '632': 1, 'W4': 27}
+  year 2022: union_weeks=26 portfolio_terminal=1.4072 maxDD=-4.45% weekly_t=2.05 events={'548': 26, '632': 6, 'W4': 64}
+  year 2023: union_weeks=21 portfolio_terminal=1.1736 maxDD=-2.46% weekly_t=2.42 events={'548': 46, '632': 10, 'W4': 12}
+  year 2024: union_weeks=23 portfolio_terminal=1.1470 maxDD=-5.58% weekly_t=1.06 events={'548': 18, '632': 9, 'W4': 33}
+  year 2025: union_weeks=20 portfolio_terminal=1.0871 maxDD=-4.26% weekly_t=1.14 events={'548': 15, '632': 4, 'W4': 26}
+  year 2026: union_weeks=34 portfolio_terminal=1.0779 maxDD=-10.12% weekly_t=0.50 events={'548': 34, '632': 5, 'W4': 85}
+
+== cost 1.00% == union_weeks=147 active_weeks=548:38,632:28,W4:121
+  single 548: weekly-compound terminal(zero-fill union)=2.7134 maxDD=-5.95% weekly_t(active weeks)=2.56 (38wk, mean 2.869%)
+  single 632: weekly-compound terminal(zero-fill union)=1.5587 maxDD=-14.76% weekly_t(active weeks)=1.30 (28wk, mean 1.858%)
+  single W4: weekly-compound terminal(zero-fill union)=1.3669 maxDD=-39.11% weekly_t(active weeks)=0.83 (121wk, mean 0.385%)
+  PORTFOLIO equal-weight(1/3, idle=0): terminal=1.9071 maxDD=-12.57% weekly_mean=0.471% weekly_t=2.25 (n=147wk)
+  sensitivity active-only mean: terminal=2.3800 maxDD=-35.34% weekly_t=1.71
+
+formal_pass=0 (correlation diagnostic; no five-line/split-half claim; W4 decayed+split-half failed, 548/632 paper-only per prior items)
