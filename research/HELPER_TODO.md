@@ -6241,3 +6241,27 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5594. 548 distinct64第5/6硬边界构成审计（续5589）：sz002933/sh603628差1.2638倍的逐笔/f构成，只审计不改冻结。交付 research/helper/5594_task/（report.md+run.py+output.txt，按P2固定表）
 5595. 纸面HOLD 000016更早量空段恢复构成复核（续5590）：2024-12-30起10日等三段量空后恢复有量的逐段构成，未核实明说。交付 research/helper/5595_task/（report.md+run.py+output.txt，按P2固定表）
 5596. 本批汇总：5592-5595打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5596_task/（report.md+run.py+output.txt，按P2固定表）
+
+## 续写 5601-5622（Hark 2026-12-17 05:10，转向实证；暂停“构成审计”类套娃，除非直接影响上面结论）
+5601. 62冷门池冻结规则逐年净值曲线与0.25/0.5/1%三档成本终值，含退市与涨跌停买不进剔除。交付 research/helper/5601_task/（report.md+run.py+output.txt，按P2固定表）
+5602. 62冻结规则滚动样本外（每年训练前N年、测试下一年）终值与t值，对照随机同数量主板非ST票。交付 research/helper/5602_task/（report.md+run.py+output.txt，按P2固定表）
+5603. 62候选容量：按当日成交额1%/5%参与率估算可成交资金上限，给10万/50万/100万三档冲击成本。交付 research/helper/5603_task/（report.md+run.py+output.txt，按P2固定表）
+5604. 62入场滑点敏感性：次日开盘+0.5%/+1%/+2%买入的终值变化，涨停开盘买不进的笔数。交付 research/helper/5604_task/（report.md+run.py+output.txt，按P2固定表）
+5605. 62参数邻域：持有天数7/10/15/20、价格下限3/4/5元，热力图形式给终值中位与回撤。交付 research/helper/5605_task/（report.md+run.py+output.txt，按P2固定表）
+5606. 主板等权基准重算（K2复核）：2021-01~2026-11终值、回撤、年化，与62冻结规则同口径并排。交付 research/helper/5606_task/（report.md+run.py+output.txt，按P2固定表）
+5607. 62按市值三分位分段表现：小/中/大盘的终值、胜率、t值，只报告不改冻结。交付 research/helper/5607_task/（report.md+run.py+output.txt，按P2固定表）
+5608. 62按月份季节性拆分：各月入场的平均10日收益与笔数，剔除2022-3等极端周后再算。交付 research/helper/5608_task/（report.md+run.py+output.txt，按P2固定表）
+5609. 62与大盘涨跌状态交叉：沪深300 20日线上/下入场的收益差，t值与样本数。交付 research/helper/5609_task/（report.md+run.py+output.txt，按P2固定表）
+5610. 62财报亏损过滤有无对照：去掉最近财报不亏条件后的终值差，判断该条件是否真有贡献。交付 research/helper/5610_task/（report.md+run.py+output.txt，按P2固定表）
+5611. 纸面跟踪账本落地：把62当前候选逐只写入 research/helper/paper_ledger.csv（日期、名称、入场价、是否涨停买不进），每日09:32追加，不得回填改价。交付 research/helper/5611_task/（report.md+run.py+output.txt，按P2固定表）
+5612. 纸面跟踪对账：用收盘数据核对已记账持仓的实际T+1可卖日与盈亏，列出未核实项。交付 research/helper/5612_task/（report.md+run.py+output.txt，按P2固定表）
+5613. 退市股覆盖审计：统计样本期内退市主板股数量，核对其最后交易日前价格是否进入回测，抽5只逐只核对。交付 research/helper/5613_task/（report.md+run.py+output.txt，按P2固定表）
+5614. 真实ST剔除审计：用ST戴帽/摘帽日期核对62池有无ST时点泄漏，列出疑似泄漏笔数。交付 research/helper/5614_task/（report.md+run.py+output.txt，按P2固定表）
+5615. 未来函数检查：62信号所用每个字段的可得日期（财报公告日而非报告期），逐字段列表。交付 research/helper/5615_task/（report.md+run.py+output.txt，按P2固定表）
+5616. 随机对照组放大：10000次随机选同数量主板非ST票，给出62终值在随机分布中的分位。交付 research/helper/5616_task/（report.md+run.py+output.txt，按P2固定表）
+5617. 多重检验校正：统计到目前尝试过的规则/参数总数，按Bonferroni与BH给出62的校正后显著性。交付 research/helper/5617_task/（report.md+run.py+output.txt，按P2固定表）
+5618. 最差10笔与最好10笔归因：只列名称、日期、收益、原因，判断收益是否由少数极端票撑起。交付 research/helper/5618_task/（report.md+run.py+output.txt，按P2固定表）
+5619. 连续亏损与最大回撤路径：62冻结规则最长连亏笔数、回撤持续天数、恢复时间。交付 research/helper/5619_task/（report.md+run.py+output.txt，按P2固定表）
+5620. 新方向一：公告后窄口事件（R2）用2021-2026全主板公告重做，三档成本、两段、对照组。交付 research/helper/5620_task/（report.md+run.py+output.txt，按P2固定表）
+5621. 新方向二：池内分流（R1）与62冻结规则的组合相关性与合并净值，判断是否分散。交付 research/helper/5621_task/（report.md+run.py+output.txt，按P2固定表）
+5622. 本批汇总：打勾情况、过线候选状态（无则明说）、是否结束审计型任务转向实证，更新DAILY。。交付 research/helper/5622_task/（report.md+run.py+output.txt，按P2固定表）
