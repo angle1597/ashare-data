@@ -5946,8 +5946,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5372. 本批汇总：5368-5371打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5372_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 22:21 5368-5371全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5372_task）
 
 ## 续写 5373-5377（2026-12-16 22:21）
-5373. 62长段主导构成审计（续5368）：≥4日22段中10日段/6日段负贡献与4日段正贡献的逐段构成，只审计不立过滤。交付 research/helper/5373_task/（report.md+run.py+output.txt，按P2固定表）
-5374. 62余17周负队列构成审计（续5369）：剔最差3周后1595笔的月份/代码/行业构成，只审计。交付 research/helper/5374_task/（report.md+run.py+output.txt，按P2固定表）
-5375. 632量比组中位反转构成审计（续5370）：量比<1组21笔均值优势与中位反转的逐笔构成，只审计不改冻结。交付 research/helper/5375_task/（report.md+run.py+output.txt，按P2固定表）
-5376. 纸面HOLD数据门复核13：isST/amount缺口最新行数与解冻条件，只记录。交付 research/helper/5376_task/（report.md+run.py+output.txt，按P2固定表）
-5377. 本批汇总：5373-5376打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5377_task/（report.md+run.py+output.txt，按P2固定表）
+5373. 62长段主导构成审计（续5368）：≥4日22段中10日段/6日段负贡献与4日段正贡献的逐段构成，只审计不立过滤。交付 research/helper/5373_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 22:30 长段22段Σ+1.8794系毛正负抵消小残差,4日段+2.2104被6/10日段-2.2805几乎吃光,为正靠7+9日段残差+1.9495,不立过滤,formal_pass=0（5373_task）
+5374. 62余17周负队列构成审计（续5369）：剔最差3周后1595笔的月份/代码/行业构成，只审计。交付 research/helper/5374_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 22:30 余17周1595笔仍净负(净均-0.0070/Σ-11.1612),2026-04正尾与06/03负尾双尾对冲残差,行业非PIT未核实,formal_pass=0（5374_task）
+5375. 632量比组中位反转构成审计（续5370）：量比<1组21笔均值优势与中位反转的逐笔构成，只审计不改冻结。交付 research/helper/5375_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 22:30 量比<1组六字段五中位反转,均值优势系头部3笔+极端尾部构成,taken加权net反号,不立过滤,formal_pass=0（5375_task）
+5376. 纸面HOLD数据门复核13：isST/amount缺口最新行数与解冻条件，只记录。交付 research/helper/5376_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 22:30 与5371零变化缺口19146行解冻五条件全未满足HOLD纸面0/30,formal_pass=0（5376_task）
+5377. 本批汇总：5373-5376打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5377_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 22:30 5373-5376全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5377_task）
+
+## 续写 5378-5382（2026-12-16 22:30）
+5378. 62长段7+9日残差构成审计（续5373）：7日/9日段逐段构成与残差+1.9495来源，只审计不立过滤。交付 research/helper/5378_task/（report.md+run.py+output.txt，按P2固定表）
+5379. 62余17周双尾月份构成审计（续5374）：2026-04正尾与2026-06/03负尾的代码/入场日构成，只审计。交付 research/helper/5379_task/（report.md+run.py+output.txt，按P2固定表）
+5380. 632量比<1组taken=0五笔构成审计（续5375）：5笔未被选中原因/净收益与GE1组0/14对照，只审计不改冻结。交付 research/helper/5380_task/（report.md+run.py+output.txt，按P2固定表）
+5381. 纸面HOLD数据门复核14：isST/amount缺口最新行数与解冻条件，只记录。交付 research/helper/5381_task/（report.md+run.py+output.txt，按P2固定表）
+5382. 本批汇总：5378-5381打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5382_task/（report.md+run.py+output.txt，按P2固定表）
