@@ -1,0 +1,76 @@
+data=/home/hatch/workspace/data-3y/ashare_mainboard_daily_20231212_20261211.csv.gz
+sha256=64e1b1694c28490b6a6f72112ba4a1d6ea826df81d35f464fe195be243c8caa1
+columns_daily=['date', 'code', 'open', 'close', 'prev_close', 'isST']  # no auction_volume/unmatched fields
+rows=2319620 codes=3282 range=2023-12-12..2026-12-15
+isST_missing=15957 isST1=87416
+FUNNEL
+  all_rows=2319620
+  t-1_limit_approx(>=9.8%)=44035
+  +t-2_t-3_no_limit=31315
+  +pos60_m1<=0.5(NaN_dropped)=6386
+  +open_gap_in_[-4%,-3%]=128
+  +isST==0(fail_closed_missing)=122
+  +open>=3_FINAL=111
+  ASSERT_FINAL_111: 111
+trades_with_exit=111 dropped_exit_ld_or_missing=0 deferrals_gt0=2 max_defer=2
+dates=2024-04-19..2026-12-04 signal_days=86 codes=108
+
+AUCTION_FILLABILITY: HOLD/unverified - daily file has no 09:25 auction volume or unmatched volume; local helper-02-auction only 2026-12-11 13:29:15 test snapshot (unverified: auction_unmatched_volume, turnover_at_0930), not historical 09:25 panel. Open-price fill at any size NOT verified; slippage levels are scenarios, not measured fills.
+
+SLIP 0.0%
+  cost=0.25% basket_terminal=1.3685 maxDD=-0.3649 basket_days=86
+  cost=0.50% basket_terminal=1.1028 maxDD=-0.4255 basket_days=86
+  cost=1.00% basket_terminal=0.7151 maxDD=-0.5307 basket_days=86
+  per_trade_net(cost0.5%): mean=0.0016 median=-0.0027 p10=-0.0807 p90=0.0818 winrate=0.4865
+  weekly_t(cost0.5%): t=0.536 n_weeks=59 weekly_mean=0.0040
+  seg_2024: n=16 basket_term_cost0.5%=1.1058 maxDD=-0.0822 mean=0.0126 median=-0.0032
+  seg_2025-26: n=95 basket_term_cost0.5%=0.9973 maxDD=-0.4255 mean=-0.0003 median=-0.0027
+  seg_2025: n=19 basket_term_cost0.5%=1.3523 maxDD=-0.1098 mean=0.0181 median=0.0090
+  seg_2026: n=76 basket_term_cost0.5%=0.7375 maxDD=-0.4255 mean=-0.0049 median=-0.0050
+  control: eligible_mean_gross_open_t_to_close_t+1_no_defer_approx=0.0050 mean_diff=-0.0034 weekly_diff_t_approx=0.180 n_weeks=59
+
+SLIP 0.3%
+  cost=0.25% basket_terminal=1.0577 maxDD=-0.4366 basket_days=86
+  cost=0.50% basket_terminal=0.8524 maxDD=-0.4904 basket_days=86
+  cost=1.00% basket_terminal=0.5527 maxDD=-0.5881 basket_days=86
+  per_trade_net(cost0.5%): mean=-0.0014 median=-0.0057 p10=-0.0834 p90=0.0785 winrate=0.4595
+  weekly_t(cost0.5%): t=0.129 n_weeks=59 weekly_mean=0.0009
+  seg_2024: n=16 basket_term_cost0.5%=1.0604 maxDD=-0.1010 mean=0.0095 median=-0.0062
+  seg_2025-26: n=95 basket_term_cost0.5%=0.8038 maxDD=-0.4904 mean=-0.0033 median=-0.0057
+  seg_2025: n=19 basket_term_cost0.5%=1.2813 maxDD=-0.1239 mean=0.0151 median=0.0060
+  seg_2026: n=76 basket_term_cost0.5%=0.6273 maxDD=-0.4904 mean=-0.0079 median=-0.0080
+  control: eligible_mean_gross_open_t_to_close_t+1_no_defer_approx=0.0050 mean_diff=-0.0064 weekly_diff_t_approx=-0.256 n_weeks=59
+
+SLIP 0.6%
+  cost=0.25% basket_terminal=0.8181 maxDD=-0.5000 basket_days=86
+  cost=0.50% basket_terminal=0.6593 maxDD=-0.5489 basket_days=86
+  cost=1.00% basket_terminal=0.4275 maxDD=-0.6410 basket_days=86
+  per_trade_net(cost0.5%): mean=-0.0044 median=-0.0086 p10=-0.0862 p90=0.0753 winrate=0.4144
+  weekly_t(cost0.5%): t=-0.278 n_weeks=59 weekly_mean=-0.0020
+  seg_2024: n=16 basket_term_cost0.5%=1.0170 maxDD=-0.1196 mean=0.0065 median=-0.0091
+  seg_2025-26: n=95 basket_term_cost0.5%=0.6483 maxDD=-0.5489 mean=-0.0062 median=-0.0086
+  seg_2025: n=19 basket_term_cost0.5%=1.2142 maxDD=-0.1395 mean=0.0121 median=0.0030
+  seg_2026: n=76 basket_term_cost0.5%=0.5339 maxDD=-0.5489 mean=-0.0108 median=-0.0109
+  control: eligible_mean_gross_open_t_to_close_t+1_no_defer_approx=0.0050 mean_diff=-0.0094 weekly_diff_t_approx=-0.693 n_weeks=59
+
+SLIP 1.0%
+  cost=0.25% basket_terminal=0.5816 maxDD=-0.5768 basket_days=86
+  cost=0.50% basket_terminal=0.4687 maxDD=-0.6229 basket_days=86
+  cost=1.00% basket_terminal=0.3039 maxDD=-0.7198 basket_days=86
+  per_trade_net(cost0.5%): mean=-0.0083 median=-0.0126 p10=-0.0898 p90=0.0711 winrate=0.3964
+  weekly_t(cost0.5%): t=-0.821 n_weeks=59 weekly_mean=-0.0060
+  seg_2024: n=16 basket_term_cost0.5%=0.9620 maxDD=-0.1438 mean=0.0025 median=-0.0130
+  seg_2025-26: n=95 basket_term_cost0.5%=0.4872 maxDD=-0.6229 mean=-0.0102 median=-0.0126
+  seg_2025: n=19 basket_term_cost0.5%=1.1305 maxDD=-0.1597 mean=0.0081 median=-0.0010
+  seg_2026: n=76 basket_term_cost0.5%=0.4309 maxDD=-0.6229 mean=-0.0147 median=-0.0149
+  control: eligible_mean_gross_open_t_to_close_t+1_no_defer_approx=0.0050 mean_diff=-0.0134 weekly_diff_t_approx=-1.274 n_weeks=59
+
+SUMMARY trials=4_slippage_levels h=1 formal_pass=0
+slip | n | term_0.25% | term_0.5% | term_1% | maxDD_0.5% | mean0.5% | median0.5% | win | weekly_t | n_weeks | seg2024_term0.5% | seg2025-26_term0.5% | y2025_term | y2026_term
+0.0% | 111 | 1.3685 | 1.1028 | 0.7151 | -0.4255 | 0.0016 | -0.0027 | 0.4865 | 0.536 | 59 | 1.1058 | 0.9973 | 1.3523 | 0.7375
+0.3% | 111 | 1.0577 | 0.8524 | 0.5527 | -0.4904 | -0.0014 | -0.0057 | 0.4595 | 0.129 | 59 | 1.0604 | 0.8038 | 1.2813 | 0.6273
+0.6% | 111 | 0.8181 | 0.6593 | 0.4275 | -0.5489 | -0.0044 | -0.0086 | 0.4144 | -0.278 | 59 | 1.0170 | 0.6483 | 1.2142 | 0.5339
+1.0% | 111 | 0.5816 | 0.4687 | 0.3039 | -0.6229 | -0.0083 | -0.0126 | 0.3964 | -0.821 | 59 | 0.9620 | 0.4872 | 1.1305 | 0.4309
+NOTE basket=per-entry-date equal-weight compound; overlapping holds => capital-reuse assumption, not single-stock sequential proof
+NOTE true seal unverified (9.8% approx); delisted inclusion unverified; 2021-23 HOLD; rolling OOS HOLD; auction fillability HOLD
+formal_pass=0
