@@ -5820,11 +5820,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5275. K1复核：10日+50%事件随机命中率重算并解释0.221%与0.217%差异。交付 research/helper/5275_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 19:43 K1两数差+0.004159pp=宇宙扩容3223→3446贡献+0.005671pp+区间缩短-0.001512pp,过滤/事件定义相同贡献0,任意日版0.210576%,formal_pass=0（5275_task）
 5276. K2复核：主板等权2021-01~2026-11终值重算（应约1.41–1.44倍）。交付 research/helper/5276_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 19:43 K2规范锚ALL含退市日等权毛1.3631,1.41-1.44带只由当日资格净1.4320/幸存者毛1.4497/周月再平衡/任意起点等非锚口径产生,PIT可执行1.3524不在带内,formal_pass=0（5276_task）
 5277. ST摘帽/戴帽时点对齐审计：剔真实ST是否用当时状态。交付 research/helper/5277_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 19:43 三线剔ST均用逐日PIT isST(转换790次集中年报季,快照法本会误纳七成ST格),源头厂商口径未核实,isST缺口19146行HOLD仍立,formal_pass=0（5277_task）
-5278. 财报亏损过滤时点审计：是否用公告日后数据，防未来函数。交付 research/helper/5278_task/（report.md+run.py+output.txt，按P2固定表）
-5279. 行业集中度：主线持仓行业分布与行业中性后终值。交付 research/helper/5279_task/（report.md+run.py+output.txt，按P2固定表）
-5280. 市值分层：小/中/大盘三段结果与t值。交付 research/helper/5280_task/（report.md+run.py+output.txt，按P2固定表）
-5281. 牛熊分段：2018、2022下行段表现。交付 research/helper/5281_task/（report.md+run.py+output.txt，按P2固定表）
-5282. 换手率过滤邻域：冷门池换手阈值敏感。交付 research/helper/5282_task/（report.md+run.py+output.txt，按P2固定表）
+5278. 财报亏损过滤时点审计：是否用公告日后数据，防未来函数。交付 research/helper/5278_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 19:50 三线财报时点均通过(62/632无财报过滤,548 epsTTM严格pubDate后首交易日637事件违规0,误用statDate本会提前中位19交易日),源头厂商口径未核实,formal_pass=0（5278_task）
+5279. 行业集中度：主线持仓行业分布与行业中性后终值。交付 research/helper/5279_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 19:50 行业中性后终值@0.5% 62:2.7307→1.2432/548:1.9259→1.3396大半行业beta,632:1.5274→1.4163行业反拖累且事件真集中HHI0.1282,行业静态映射非PIT未核实,formal_pass=0（5279_task）
+5280. 市值分层：小/中/大盘三段结果与t值。交付 research/helper/5280_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 19:50 市值三分位62小盘占成交82.8%贡献0.9295池内越小越强,548大盘20.26%事件贡献0.5486,632分层不可靠,梯度方向不一致不立过滤,formal_pass=0（5280_task）
+5281. 牛熊分段：2018、2022下行段表现。交付 research/helper/5281_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 19:50 2018冻结口径不可算(面板起2020-09-28),2022等权0.9444下三线全正但548/632靠薄选中多空仓,等权最深段2023-03~2024-02 62跌至0.8300,formal_pass=0（5281_task）
+5282. 换手率过滤邻域：冷门池换手阈值敏感。交付 research/helper/5282_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 19:50 无真换手字段实为amt20分位≤0.2代理,5格终值全>1.44水平平台但中心2.7307高于±20%邻格2.0544/1.8798量级单峰混爆发日交互,不选优未分半不报过线,formal_pass=0（5282_task）
 5283. 价格≥3元阈值邻域：2/3/5元对比。交付 research/helper/5283_task/（report.md+run.py+output.txt，按P2固定表）
 5284. 多主线组合：三主线等权相关性与组合回撤。交付 research/helper/5284_task/（report.md+run.py+output.txt，按P2固定表）
 5285. 本批汇总：5264-5283打勾情况、过线候选状态，更新DAILY。交付 research/helper/5285_task/（report.md+run.py+output.txt，按P2固定表）
