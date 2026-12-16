@@ -1,0 +1,43 @@
+ledger 62: rows=916 used_closed=913 skipped=3 entry 2021-03-31..2026-11-16 unique_codes=557 unique_code_month_keys=869 net_mean=0.952% net_med=-0.025% win=0.4984 src=research/helper/5017_62_ledger_export/ledger_62_seed0.csv
+ledger 548: rows=153 used_closed=153 skipped=0 entry 2021-05-06..2026-11-02 unique_codes=151 unique_code_month_keys=153 net_mean=2.966% net_med=1.250% win=0.6340 src=research/helper/4948_ledger_export_62_548/ledger_548.csv
+ledger 632: rows=35 used_closed=35 skipped=0 entry 2021-08-04..2026-11-24 unique_codes=31 unique_code_month_keys=35 net_mean=4.081% net_med=0.832% win=0.6000 src=research/helper/5012_ledger_rebuild_audit/ledger_632_events.csv
+ledger W4: rows=247 used_closed=247 skipped=0 entry 2021-01-05..2026-11-26 unique_codes=231 unique_code_month_keys=247 net_mean=0.758% net_med=0.167% win=0.5061 src=research/helper/5012_ledger_rebuild_audit/ledger_W4_events.csv
+
+== pairwise overlap: same code + same entry month ==
+pair 62-548 shared_keys=0 | side 62: overlap_trades=0/913 (0.00%) overlap_net_mean=nan% nonoverlap_n=913 nonoverlap_net_mean=0.952%
+pair 62-548 shared_keys=0 | side 548: overlap_trades=0/153 (0.00%) overlap_net_mean=nan% nonoverlap_n=153 nonoverlap_net_mean=2.966%
+pair 62-632 shared_keys=0 | side 62: overlap_trades=0/913 (0.00%) overlap_net_mean=nan% nonoverlap_n=913 nonoverlap_net_mean=0.952%
+pair 62-632 shared_keys=0 | side 632: overlap_trades=0/35 (0.00%) overlap_net_mean=nan% nonoverlap_n=35 nonoverlap_net_mean=4.081%
+pair 62-W4 shared_keys=4 | side 62: overlap_trades=5/913 (0.55%) overlap_net_mean=-5.055% nonoverlap_n=908 nonoverlap_net_mean=0.985%
+pair 62-W4 shared_keys=4 | side W4: overlap_trades=4/247 (1.62%) overlap_net_mean=-5.393% nonoverlap_n=243 nonoverlap_net_mean=0.860%
+  shared keys 62-W4: [('001366', '2026-08'), ('002227', '2026-03'), ('002856', '2025-03'), ('600421', '2025-04')]
+pair 548-632 shared_keys=0 | side 548: overlap_trades=0/153 (0.00%) overlap_net_mean=nan% nonoverlap_n=153 nonoverlap_net_mean=2.966%
+pair 548-632 shared_keys=0 | side 632: overlap_trades=0/35 (0.00%) overlap_net_mean=nan% nonoverlap_n=35 nonoverlap_net_mean=4.081%
+pair 548-W4 shared_keys=0 | side 548: overlap_trades=0/153 (0.00%) overlap_net_mean=nan% nonoverlap_n=153 nonoverlap_net_mean=2.966%
+pair 548-W4 shared_keys=0 | side W4: overlap_trades=0/247 (0.00%) overlap_net_mean=nan% nonoverlap_n=247 nonoverlap_net_mean=0.758%
+pair 632-W4 shared_keys=0 | side 632: overlap_trades=0/35 (0.00%) overlap_net_mean=nan% nonoverlap_n=35 nonoverlap_net_mean=4.081%
+pair 632-W4 shared_keys=0 | side W4: overlap_trades=0/247 (0.00%) overlap_net_mean=nan% nonoverlap_n=247 nonoverlap_net_mean=0.758%
+
+== any-overlap (key appears in >=2 ledgers) ==
+distinct code-month keys total=1300 multi-ledger keys=4
+any-overlap 62: 5/913 (0.55%) overlap_net_mean=-5.055% nonoverlap_net_mean=0.985%
+any-overlap 548: 0/153 (0.00%) overlap_net_mean=nan% nonoverlap_net_mean=2.966%
+any-overlap 632: 0/35 (0.00%) overlap_net_mean=nan% nonoverlap_net_mean=4.081%
+any-overlap W4: 4/247 (1.62%) overlap_net_mean=-5.393% nonoverlap_net_mean=0.860%
+keys in >=3 ledgers: 0 []
+
+== sensitivity: same code only (any month) ==
+code-only 62-548: shared_codes=35 (of 62 557, 548 151)
+code-only 62-632: shared_codes=3 (of 62 557, 632 31)
+code-only 62-W4: shared_codes=50 (of 62 557, W4 231)
+code-only 548-632: shared_codes=1 (of 548 151, 632 31)
+code-only 548-W4: shared_codes=17 (of 548 151, W4 231)
+code-only 632-W4: shared_codes=2 (of 632 31, W4 231)
+
+== yearly any-overlap trades ==
+yearly 62: 2021:0/128 2022:0/167 2023:0/162 2024:0/146 2025:2/184 2026:3/126
+yearly 548: 2021:0/14 2022:0/26 2023:0/46 2024:0/18 2025:0/15 2026:0/34
+yearly 632: 2021:0/1 2022:0/6 2023:0/10 2024:0/9 2025:0/4 2026:0/5
+yearly W4: 2021:0/27 2022:0/64 2023:0/12 2024:0/33 2025:2/26 2026:2/85
+
+formal_pass=0 (overlap diagnostic; no five-line/split-half claim)
