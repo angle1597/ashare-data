@@ -1,0 +1,14 @@
+NOW 2026-12-17 05:57:14 Asia/Shanghai weekday=Thursday due_time=09:32 today=2026-12-17 today_due=False
+SOURCE_LEDGER path=/home/hatch/workspace/5611_task/paper_ledger.csv bytes=1201 data_rows=7
+SOURCE_LEDGER sha256_before=119bcbc0d4b71a360325c88ff08421ca109b4a303b6a7d61b0d0ca1771082e4c sha_matches_5611_report=True
+SOURCE_DATES 2026-12-08,2026-12-09,2026-12-10,2026-12-11,2026-12-14,2026-12-15,2026-12-16 max_date=2026-12-16
+CASE case1_normal_append_today new_date=2026-12-17 code=(blank) sim_time=09:32 verdict=ACCEPT expected=ACCEPT reason=append_today_at_or_after_0932 copy_data_rows=7->8 prefix_ok=True copy_sha_unchanged=False case_ok=True
+CASE case2_backfill_past_date new_date=2026-12-07 code=(blank) sim_time=09:32 verdict=REJECT expected=REJECT reason=past_date_backfill_forbidden copy_data_rows=7->7 prefix_ok=True copy_sha_unchanged=True case_ok=True
+CASE case3_duplicate_date new_date=2026-12-16 code=(blank) sim_time=09:32 verdict=REJECT expected=REJECT reason=date_already_in_ledger_no_backfill_no_rewrite copy_data_rows=7->7 prefix_ok=True copy_sha_unchanged=True case_ok=True
+CASE case4_fill_code_history_row new_date=2026-12-09 code=sz001234 sim_time=09:32 verdict=REJECT expected=REJECT reason=date_already_in_ledger_no_backfill_no_rewrite copy_data_rows=7->7 prefix_ok=True copy_sha_unchanged=True case_ok=True
+CASE case5_future_date_early new_date=2026-12-18 code=(blank) sim_time=09:32 verdict=REJECT expected=REJECT reason=future_date_early_write_forbidden copy_data_rows=7->7 prefix_ok=True copy_sha_unchanged=True case_ok=True
+SUMMARY cases=5 passed=5/5 accept=1 reject=4
+SOURCE_LEDGER_UNTOUCHED sha_before=119bcbc0d4b71a360325c88ff08421ca109b4a303b6a7d61b0d0ca1771082e4c sha_after=119bcbc0d4b71a360325c88ff08421ca109b4a303b6a7d61b0d0ca1771082e4c equal=True
+COSTS_TERMINAL_DRAWDOWN_T_CONTROL_OOS n/a_ledger_guard_audit_no_backtest
+formal_pass=0
+DONE 5628
