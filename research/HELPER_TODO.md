@@ -5815,11 +5815,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5270. 涨停买不进剔除后命中率变化：按真实开盘封板数据重算。交付 research/helper/5270_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 19:34 封板买不进非三线命中/终值来源:62开盘封0.34%剔除命中0.31%→0.29%终值2.4257→2.7307,548开盘封1/154终值1.9206→1.9259,632零封不变,真实封单未核实,formal_pass=0（5270_task）
 5271. T+1卖出跌停卡死概率：各主线持仓期内遇跌停比例与损失分布。交付 research/helper/5271_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 19:34 出场卡死只咬62:持仓期遇封跌停3.80%、目标出场顺延0.65%损失中位-0.83%无条件拖累约0,548/632顺延0笔,formal_pass=0（5271_task）
 5272. 按周等权t值Newey-West修正：各主线重算。交付 research/helper/5272_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 19:34 NW(L=4)周t三线均高于普通t(62 1.30→1.65/548 3.01→4.49/632 1.65→1.84)负自相关主导,62/632仍不显著548聚集未修正多重检验,formal_pass=0（5272_task）
-5273. 逐年收益与最大回撤表：2016-2026主线三条。交付 research/helper/5273_task/（report.md+run.py+output.txt，按P2固定表）
-5274. 对照组随机选股1000次：与主线终值分位。交付 research/helper/5274_task/（report.md+run.py+output.txt，按P2固定表）
-5275. K1复核：10日+50%事件随机命中率重算并解释0.221%与0.217%差异。交付 research/helper/5275_task/（report.md+run.py+output.txt，按P2固定表）
-5276. K2复核：主板等权2021-01~2026-11终值重算（应约1.41–1.44倍）。交付 research/helper/5276_task/（report.md+run.py+output.txt，按P2固定表）
-5277. ST摘帽/戴帽时点对齐审计：剔真实ST是否用当时状态。交付 research/helper/5277_task/（report.md+run.py+output.txt，按P2固定表）
+5273. 逐年收益与最大回撤表：2016-2026主线三条。交付 research/helper/5273_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 19:43 2016-20面板起2020-09-28不可算,2021-26@0.5% 62逐年1.1985/1.1476/1.0513/1.1425/1.5663/0.8494全程MDD中位-0.2797基本来自2026,548/632入场年六年全正MDD-0.0914/-0.1476多空仓不可横比,formal_pass=0（5273_task）
+5274. 对照组随机选股1000次：与主线终值分位。交付 research/helper/5274_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 19:43 随机1000次同笔数修正版分位62=99.70%/548=95.70%/632=93.80%(旧632的97.30%系笔数虚增),经验p校正数千试次后均不显著,formal_pass=0（5274_task）
+5275. K1复核：10日+50%事件随机命中率重算并解释0.221%与0.217%差异。交付 research/helper/5275_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 19:43 K1两数差+0.004159pp=宇宙扩容3223→3446贡献+0.005671pp+区间缩短-0.001512pp,过滤/事件定义相同贡献0,任意日版0.210576%,formal_pass=0（5275_task）
+5276. K2复核：主板等权2021-01~2026-11终值重算（应约1.41–1.44倍）。交付 research/helper/5276_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 19:43 K2规范锚ALL含退市日等权毛1.3631,1.41-1.44带只由当日资格净1.4320/幸存者毛1.4497/周月再平衡/任意起点等非锚口径产生,PIT可执行1.3524不在带内,formal_pass=0（5276_task）
+5277. ST摘帽/戴帽时点对齐审计：剔真实ST是否用当时状态。交付 research/helper/5277_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 19:43 三线剔ST均用逐日PIT isST(转换790次集中年报季,快照法本会误纳七成ST格),源头厂商口径未核实,isST缺口19146行HOLD仍立,formal_pass=0（5277_task）
 5278. 财报亏损过滤时点审计：是否用公告日后数据，防未来函数。交付 research/helper/5278_task/（report.md+run.py+output.txt，按P2固定表）
 5279. 行业集中度：主线持仓行业分布与行业中性后终值。交付 research/helper/5279_task/（report.md+run.py+output.txt，按P2固定表）
 5280. 市值分层：小/中/大盘三段结果与t值。交付 research/helper/5280_task/（report.md+run.py+output.txt，按P2固定表）
