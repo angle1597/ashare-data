@@ -1,0 +1,163 @@
+ledger=/home/hatch/workspace/goals/goal-4/hidden_files/helper-20261216-1317/5062_task/ledger_62_seed0.csv
+daily=/home/hatch/workspace/data-3y/ashare_mainboard_daily_20231212_20261211.csv.gz
+ledger rows=916 closed=913 open=3 fields=['seq', 'code', 'entry_date', 'exit_date', 'hold_days', 'defer_days', 'gross_r', 'net_r_05', 'cap_ent', 'burst_signal_day', 'cand_prev_day', 'status']
+ASSERT5122 OK: seg34 n=34 (15/10/9) win=6/34 net_mean=-0.056879 net_median=-0.047803 hold10/defer0 all
+ledger-field note: burst_signal_day values=['0'] (burst day never enters slot, no variance); cand_prev_day closed range=1..19
+daily rows_read=2319620 codes_kept=559/559 bars_kept=395181
+FUNNEL closed=913 -> daily_feature_computable=439 (entry 2024-03-26..2026-11-16) not_computable=474 reasons={'no_entry_bar': 450, 'pre60_short': 24}
+FUNNEL seg34 computable=34/34 rest=405 rest2026entry=92 comp_by_entry_year={'2024': 129, '2025': 184, '2026': 126}
+GROSSCHECK exit_close/entry_close-1-gross_r: n=439 median=+0.000000 abs>0.001: 0 abs>0.01: 0 (unadjusted prices, ex-div days may deviate; not used to alter ledger)
+
+== ledger fields: seg34 vs all closed 913 ==
+
+-- cand_prev_day --
+FEAT cand_prev_day group=seg34 n=34 mean=+4.676471 median=+5.000000 p25=+2.000000 p75=+6.000000 min=+1.000000 max=+13.000000
+FEAT cand_prev_day group=all913 n=913 mean=+6.063527 median=+5.000000 p25=+3.000000 p75=+8.000000 min=+1.000000 max=+19.000000
+FEAT cand_prev_day group=rest_all n=879 mean=+6.117179 median=+5.000000 p25=+3.000000 p75=+8.000000 min=+1.000000 max=+19.000000
+FEAT cand_prev_day pctile_of_seg34_in_all913: mean=40.81 median=49.62 (50=same distribution)
+
+-- cap_ent --
+FEAT cap_ent group=seg34 n=34 mean=+0.354060 median=+0.270656 p25=+0.209950 p75=+0.400014 min=+0.146956 max=+0.837554
+FEAT cap_ent group=all913 n=913 mean=+0.200830 median=+0.155535 p25=+0.124453 p75=+0.219870 min=+0.077773 max=+1.042623
+FEAT cap_ent group=rest_all n=879 mean=+0.194903 median=+0.153632 p25=+0.123184 p75=+0.206425 min=+0.077773 max=+1.042623
+FEAT cap_ent pctile_of_seg34_in_all913: mean=80.16 median=83.24 (50=same distribution)
+
+== daily pre-entry features: seg34 vs computable rest / 2026-entry rest ==
+
+-- entry_close --
+FEAT entry_close group=seg34 n=34 mean=+13.992504 median=+10.965000 p25=+7.292500 p75=+14.960000 min=+3.930000 max=+48.880000
+FEAT entry_close group=rest_comp n=405 mean=+12.914632 median=+10.820000 p25=+6.310000 p75=+16.360000 min=+3.140000 max=+78.630000
+FEAT entry_close group=rest2026 n=92 mean=+16.341866 median=+12.420000 p25=+8.102500 p75=+21.275000 min=+3.550000 max=+67.800000
+FEAT entry_close group=comp_all n=439 mean=+12.998112 median=+10.820000 p25=+6.355516 p75=+16.265000 min=+3.140000 max=+78.630000
+FEAT entry_close pctile_of_seg34_in_rest_comp: mean=52.53 median=50.25 (50=same distribution)
+
+-- ret_pre20 --
+FEAT ret_pre20 group=seg34 n=34 mean=+0.016299 median=+0.028194 p25=-0.010505 p75=+0.059486 min=-0.107739 max=+0.167160
+FEAT ret_pre20 group=rest_comp n=405 mean=+0.046249 median=+0.041989 p25=-0.009070 p75=+0.081187 min=-0.099275 max=+1.023399
+FEAT ret_pre20 group=rest2026 n=92 mean=+0.031030 median=+0.040932 p25=-0.035025 p75=+0.078514 min=-0.086154 max=+0.374110
+FEAT ret_pre20 group=comp_all n=439 mean=+0.043929 median=+0.041443 p25=-0.009152 p75=+0.077757 min=-0.107739 max=+1.023399
+FEAT ret_pre20 pctile_of_seg34_in_rest_comp: mean=41.53 median=40.49 (50=same distribution)
+
+-- ret_pre60 --
+FEAT ret_pre60 group=seg34 n=34 mean=-0.164609 median=-0.213947 p25=-0.279746 p75=-0.051599 min=-0.361472 max=+0.157552
+FEAT ret_pre60 group=rest_comp n=405 mean=-0.048223 median=-0.096958 p25=-0.203647 p75=+0.075351 min=-0.421646 max=+1.508397
+FEAT ret_pre60 group=rest2026 n=92 mean=-0.169293 median=-0.202091 p25=-0.267690 p75=-0.083303 min=-0.421646 max=+0.393692
+FEAT ret_pre60 group=comp_all n=439 mean=-0.057237 median=-0.107181 p25=-0.210504 p75=+0.063589 min=-0.421646 max=+1.508397
+FEAT ret_pre60 pctile_of_seg34_in_rest_comp: mean=32.31 median=22.47 (50=same distribution)
+
+-- pos60 --
+FEAT pos60 group=seg34 n=34 mean=+0.219842 median=+0.238807 p25=+0.087162 p75=+0.321323 min=+0.010929 max=+0.442396
+FEAT pos60 group=rest_comp n=405 mean=+0.303740 median=+0.281961 p25=+0.176750 p75=+0.417131 min=+0.005793 max=+0.786290
+FEAT pos60 group=rest2026 n=92 mean=+0.220383 median=+0.216771 p25=+0.154469 p75=+0.280718 min=+0.005793 max=+0.595048
+FEAT pos60 group=comp_all n=439 mean=+0.297242 median=+0.278689 p25=+0.173951 p75=+0.399522 min=+0.005793 max=+0.786290
+FEAT pos60 pctile_of_seg34_in_rest_comp: mean=35.93 median=39.14 (50=same distribution)
+
+-- dist_high60 --
+FEAT dist_high60 group=seg34 n=34 mean=-0.245336 median=-0.234295 p25=-0.289210 p75=-0.200521 min=-0.362496 max=-0.136270
+FEAT dist_high60 group=rest_comp n=405 mean=-0.215976 median=-0.217041 p25=-0.268182 p75=-0.159449 min=-0.453469 max=+0.000000
+FEAT dist_high60 group=rest2026 n=92 mean=-0.265956 median=-0.267406 p25=-0.319229 p75=-0.214211 min=-0.453469 max=-0.093885
+FEAT dist_high60 group=comp_all n=439 mean=-0.218250 median=-0.217759 p25=-0.272374 p75=-0.163809 min=-0.453469 max=+0.000000
+FEAT dist_high60 pctile_of_seg34_in_rest_comp: mean=38.73 median=41.60 (50=same distribution)
+
+-- log10amt20 --
+FEAT log10amt20 group=seg34 n=33 mean=+7.702781 median=+7.716593 p25=+7.602544 p75=+7.814975 min=+7.323528 max=+7.949737
+FEAT log10amt20 group=rest_comp n=404 mean=+7.629852 median=+7.657674 p25=+7.536920 p75=+7.777809 min=+6.908668 max=+8.086730
+FEAT log10amt20 group=rest2026 n=92 mean=+7.689560 median=+7.691302 p25=+7.593644 p75=+7.784217 min=+7.397519 max=+8.014511
+FEAT log10amt20 group=comp_all n=437 mean=+7.635360 median=+7.665023 p25=+7.541028 p75=+7.785192 min=+6.908668 max=+8.086730
+FEAT log10amt20 pctile_of_seg34_in_rest_comp: mean=59.12 median=61.63 (50=same distribution)
+
+-- amt20 --
+FEAT amt20 group=seg34 n=33 mean=+53117607.310606 median=+52070660.500000 p25=+40044648.100000 p75=+65309280.400000 min=+21063356.300000 max=+89071192.400000
+FEAT amt20 group=rest_comp n=404 mean=+47622239.275248 median=+45464721.550000 p25=+34428662.987500 p75=+59952746.875000 min=+8103411.025000 max=+122104026.600000
+FEAT amt20 group=rest2026 n=92 mean=+50938237.839674 median=+49125076.250000 p25=+39232392.500000 p75=+60843999.100000 min=+24975790.200000 max=+103397750.300000
+FEAT amt20 group=comp_all n=437 mean=+48037221.300801 median=+46240544.500000 p25=+34755839.000000 p75=+60980673.700000 min=+8103411.025000 max=+122104026.600000
+FEAT amt20 pctile_of_seg34_in_rest_comp: mean=59.12 median=61.63 (50=same distribution)
+
+-- turn20 --
+FEAT turn20 group=seg34 n=33 mean=+1.826452 median=+1.405170 p25=+0.966750 p75=+2.564825 min=+0.412310 max=+6.080245
+FEAT turn20 group=rest_comp n=404 mean=+2.280236 median=+1.829540 p25=+1.228856 p75=+2.815284 min=+0.161875 max=+10.857615
+FEAT turn20 group=rest2026 n=92 mean=+2.129968 median=+1.716260 p25=+1.229332 p75=+2.676371 min=+0.573700 max=+7.288330
+FEAT turn20 group=comp_all n=437 mean=+2.245968 median=+1.817575 p25=+1.202835 p75=+2.810490 min=+0.161875 max=+10.857615
+FEAT turn20 pctile_of_seg34_in_rest_comp: mean=41.59 median=32.67 (50=same distribution)
+
+-- amt_ratio5_20 --
+FEAT amt_ratio5_20 group=seg34 n=33 mean=+0.968595 median=+0.922231 p25=+0.798433 p75=+1.085676 min=+0.687021 max=+1.646403
+FEAT amt_ratio5_20 group=rest_comp n=404 mean=+1.104043 median=+0.998762 p25=+0.844188 p75=+1.249307 min=+0.382700 max=+2.907678
+FEAT amt_ratio5_20 group=rest2026 n=92 mean=+1.090925 median=+0.990732 p25=+0.886945 p75=+1.260317 min=+0.565048 max=+2.222409
+FEAT amt_ratio5_20 group=comp_all n=437 mean=+1.093815 median=+0.984961 p25=+0.837664 p75=+1.228185 min=+0.382700 max=+2.907678
+FEAT amt_ratio5_20 pctile_of_seg34_in_rest_comp: mean=40.86 median=38.37 (50=same distribution)
+
+-- updays20 --
+FEAT updays20 group=seg34 n=34 mean=+0.495588 median=+0.500000 p25=+0.412500 p75=+0.550000 min=+0.300000 max=+0.650000
+FEAT updays20 group=rest_comp n=405 mean=+0.531852 median=+0.550000 p25=+0.450000 p75=+0.600000 min=+0.300000 max=+0.750000
+FEAT updays20 group=rest2026 n=92 mean=+0.532609 median=+0.550000 p25=+0.450000 p75=+0.600000 min=+0.350000 max=+0.750000
+FEAT updays20 group=comp_all n=439 mean=+0.529043 median=+0.550000 p25=+0.450000 p75=+0.600000 min=+0.300000 max=+0.750000
+FEAT updays20 pctile_of_seg34_in_rest_comp: mean=41.34 median=38.89 (50=same distribution)
+
+-- lu20 --
+FEAT lu20 group=seg34 n=34 mean=+0.176471 median=+0.000000 p25=+0.000000 p75=+0.000000 min=+0.000000 max=+3.000000
+FEAT lu20 group=rest_comp n=405 mean=+0.293827 median=+0.000000 p25=+0.000000 p75=+0.000000 min=+0.000000 max=+7.000000
+FEAT lu20 group=rest2026 n=92 mean=+0.065217 median=+0.000000 p25=+0.000000 p75=+0.000000 min=+0.000000 max=+3.000000
+FEAT lu20 group=comp_all n=439 mean=+0.284738 median=+0.000000 p25=+0.000000 p75=+0.000000 min=+0.000000 max=+7.000000
+FEAT lu20 pctile_of_seg34_in_rest_comp: mean=45.52 median=40.86 (50=same distribution)
+
+-- isST_T --
+FEAT isST_T group=seg34 n=34 mean=+0.000000 median=+0.000000 p25=+0.000000 p75=+0.000000 min=+0.000000 max=+0.000000
+FEAT isST_T group=rest_comp n=405 mean=+0.000000 median=+0.000000 p25=+0.000000 p75=+0.000000 min=+0.000000 max=+0.000000
+FEAT isST_T group=rest2026 n=92 mean=+0.000000 median=+0.000000 p25=+0.000000 p75=+0.000000 min=+0.000000 max=+0.000000
+FEAT isST_T group=comp_all n=439 mean=+0.000000 median=+0.000000 p25=+0.000000 p75=+0.000000 min=+0.000000 max=+0.000000
+FEAT isST_T pctile_of_seg34_in_rest_comp: mean=50.00 median=50.00 (50=same distribution)
+
+== per-seg medians (daily features, descriptive) ==
+SEGFEAT 2026-03seg n=15 entry_close_med=+8.560000 ret_pre20_med=+0.048718 ret_pre60_med=-0.032147 pos60_med=+0.245714 dist_high60_med=-0.203704 log10amt20_med=+7.815879 amt20_med=+65445597.500000 turn20_med=+2.507905 amt_ratio5_20_med=+0.934653 updays20_med=+0.500000 lu20_med=+0.000000 isST_T_med=+0.000000 cand_med=7.0 net_mean=-0.048904
+SEGFEAT 2026-06seg n=10 entry_close_med=+10.330000 ret_pre20_med=-0.079972 ret_pre60_med=-0.282096 pos60_med=+0.060518 dist_high60_med=-0.295868 log10amt20_med=+7.695858 amt20_med=+49699611.800000 turn20_med=+1.105405 amt_ratio5_20_med=+0.818740 updays20_med=+0.400000 lu20_med=+0.000000 isST_T_med=+0.000000 cand_med=2.0 net_mean=-0.075997
+SEGFEAT 2026-10seg n=9 entry_close_med=+11.450000 ret_pre20_med=+0.046099 ret_pre60_med=-0.214143 pos60_med=+0.296185 dist_high60_med=-0.241346 log10amt20_med=+7.624020 amt20_med=+42074566.900000 turn20_med=+1.012135 amt_ratio5_20_med=+0.978304 updays20_med=+0.550000 lu20_med=+0.000000 isST_T_med=+0.000000 cand_med=5.0 net_mean=-0.048926
+SEGFEAT win6 n=6 entry_close_med=+11.440000 ret_pre20_med=+0.029942 ret_pre60_med=-0.197116 pos60_med=+0.248465 dist_high60_med=-0.224351 log10amt20_med=+7.576786 amt20_med=+37805038.250000 turn20_med=+0.989443 amt_ratio5_20_med=+0.809049 updays20_med=+0.500000 lu20_med=+0.000000 isST_T_med=+0.000000 cand_med=5.0 net_mean=+0.038314
+SEGFEAT lose28 n=28 entry_close_med=+10.330000 ret_pre20_med=+0.028194 ret_pre60_med=-0.217623 pos60_med=+0.238807 dist_high60_med=-0.248243 log10amt20_med=+7.726032 amt20_med=+53214774.500000 turn20_med=+1.422670 amt_ratio5_20_med=+0.933797 updays20_med=+0.500000 lu20_med=+0.000000 isST_T_med=+0.000000 cand_med=4.0 net_mean=-0.077277
+
+== seg34 per-trade (entry features) ==
+TRADE 2026-03seg seq=806 code=sh603709 entry=2026-02-06 exit=2026-03-02 net05=-0.025778 cand=7 entry_close=14.1582 ret_pre20=+0.110517 ret_pre60=+0.134102 pos60=0.354756 dist_high60=-0.216023 log10amt20=7.890436 turn20=3.493205 amt_ratio5_20=0.775418 updays20=0.65 lu20=0 isST_T=0
+TRADE 2026-03seg seq=807 code=sz000692 entry=2026-02-11 exit=2026-03-05 net05=+0.025534 cand=9 entry_close=3.9300 ret_pre20=+0.056604 ret_pre60=-0.039216 pos60=0.375000 dist_high60=-0.138462 log10amt20=7.788051 turn20=3.083185 amt_ratio5_20=0.798433 updays20=0.50 lu20=0 isST_T=0
+TRADE 2026-03seg seq=808 code=sz002069 entry=2026-02-11 exit=2026-03-05 net05=-0.049665 cand=9 entry_close=4.0300 ret_pre20=+0.081794 ret_pre60=-0.030733 pos60=0.280255 dist_high60=-0.211538 log10amt20=7.816784 turn20=2.377500 amt_ratio5_20=1.225091 updays20=0.55 lu20=0 isST_T=0
+TRADE 2026-03seg seq=809 code=sz002084 entry=2026-02-13 exit=2026-03-09 net05=-0.032027 cand=8 entry_close=4.0700 ret_pre20=+0.048718 ret_pre60=+0.012376 pos60=0.239437 dist_high60=-0.208897 log10amt20=7.949737 turn20=3.370775 amt_ratio5_20=0.755886 updays20=0.55 lu20=0 isST_T=0
+TRADE 2026-03seg seq=810 code=sz002205 entry=2026-02-24 exit=2026-03-10 net05=-0.043259 cand=13 entry_close=15.1600 ret_pre20=+0.025825 ret_pre60=-0.169570 pos60=0.222781 dist_high60=-0.187500 log10amt20=7.743230 turn20=2.077055 amt_ratio5_20=0.793485 updays20=0.45 lu20=0 isST_T=0
+TRADE 2026-03seg seq=811 code=sh603176 entry=2026-02-26 exit=2026-03-12 net05=-0.018769 cand=8 entry_close=5.8100 ret_pre20=+0.050179 ret_pre60=+0.013841 pos60=0.378378 dist_high60=-0.143275 log10amt20=7.542192 turn20=1.312810 amt_ratio5_20=0.721678 updays20=0.50 lu20=0 isST_T=0
+TRADE 2026-03seg seq=812 code=sh603729 entry=2026-02-26 exit=2026-03-12 net05=-0.045719 cand=8 entry_close=18.9100 ret_pre20=+0.079293 ret_pre60=+0.061133 pos60=0.442396 dist_high60=-0.203704 log10amt20=NA_missing_failclosed turn20=NA_missing_failclosed amt_ratio5_20=NA_missing_failclosed updays20=0.30 lu20=3 isST_T=0
+TRADE 2026-03seg seq=813 code=sz002105 entry=2026-02-27 exit=2026-03-13 net05=-0.085311 cand=5 entry_close=7.7200 ret_pre20=+0.058011 ret_pre60=+0.075843 pos60=0.245714 dist_high60=-0.181624 log10amt20=7.912545 turn20=3.076295 amt_ratio5_20=0.978427 updays20=0.65 lu20=0 isST_T=0
+TRADE 2026-03seg seq=814 code=sh600319 entry=2026-03-02 exit=2026-03-16 net05=-0.002664 cand=5 entry_close=8.5600 ret_pre20=+0.030562 ret_pre60=-0.032147 pos60=0.250936 dist_high60=-0.136270 log10amt20=7.572770 turn20=1.185780 amt_ratio5_20=1.078969 updays20=0.45 lu20=0 isST_T=0
+TRADE 2026-03seg seq=815 code=sh600802 entry=2026-03-05 exit=2026-03-19 net05=-0.071236 cand=6 entry_close=6.1900 ret_pre20=-0.017188 ret_pre60=-0.205808 pos60=0.056667 dist_high60=-0.257379 log10amt20=7.886478 turn20=2.638310 amt_ratio5_20=0.947076 updays20=0.50 lu20=0 isST_T=0
+TRADE 2026-03seg seq=816 code=sh605028 entry=2026-03-05 exit=2026-03-19 net05=+0.022358 cand=6 entry_close=27.7800 ret_pre20=+0.013785 ret_pre60=-0.088747 pos60=0.189638 dist_high60=-0.221459 log10amt20=7.814975 turn20=1.504010 amt_ratio5_20=1.378891 updays20=0.50 lu20=0 isST_T=0
+TRADE 2026-03seg seq=817 code=sz000679 entry=2026-03-09 exit=2026-03-23 net05=-0.135070 cand=9 entry_close=7.1500 ret_pre20=+0.015257 ret_pre60=-0.125448 pos60=0.203540 dist_high60=-0.176603 log10amt20=7.563880 turn20=1.422670 amt_ratio5_20=1.177121 updays20=0.50 lu20=0 isST_T=0
+TRADE 2026-03seg seq=818 code=sz001202 entry=2026-03-10 exit=2026-03-24 net05=-0.099846 cand=6 entry_close=18.2400 ret_pre20=+0.019495 ret_pre60=+0.157552 pos60=0.327217 dist_high60=-0.199460 log10amt20=7.806785 turn20=3.059990 amt_ratio5_20=0.839229 updays20=0.65 lu20=0 isST_T=0
+TRADE 2026-03seg seq=819 code=sh600846 entry=2026-03-12 exit=2026-03-26 net05=-0.126168 cand=3 entry_close=13.7000 ret_pre20=+0.070866 ret_pre60=-0.227273 pos60=0.211570 dist_high60=-0.256424 log10amt20=7.837189 turn20=0.835240 amt_ratio5_20=0.922231 updays20=0.60 lu20=0 isST_T=0
+TRADE 2026-03seg seq=820 code=sz002227 entry=2026-03-13 exit=2026-03-27 net05=-0.045942 cand=2 entry_close=9.7700 ret_pre20=+0.013118 ret_pre60=-0.221102 pos60=0.185279 dist_high60=-0.224710 log10amt20=7.853545 turn20=2.863725 amt_ratio5_20=1.646403 updays20=0.40 lu20=1 isST_T=0
+TRADE 2026-06seg seq=850 code=sh603968 entry=2026-05-21 exit=2026-06-04 net05=-0.022778 cand=2 entry_close=11.2500 ret_pre20=+0.024096 ret_pre60=-0.262244 pos60=0.071429 dist_high60=-0.300000 log10amt20=7.716593 turn20=2.132320 amt_ratio5_20=0.786231 updays20=0.60 lu20=0 isST_T=0
+TRADE 2026-06seg seq=851 code=sz001225 entry=2026-05-25 exit=2026-06-08 net05=-0.238448 cand=2 entry_close=41.4269 ret_pre20=+0.167160 ret_pre60=-0.283152 pos60=0.328164 dist_high60=-0.318428 log10amt20=7.819076 turn20=6.080245 amt_ratio5_20=1.437544 updays20=0.60 lu20=2 isST_T=0
+TRADE 2026-06seg seq=852 code=sh600983 entry=2026-06-05 exit=2026-06-22 net05=-0.168763 cand=1 entry_close=8.6100 ret_pre20=-0.081458 ret_pre60=-0.281040 pos60=0.010929 dist_high60=-0.291736 log10amt20=7.451211 turn20=0.412310 amt_ratio5_20=0.820469 updays20=0.40 lu20=0 isST_T=0
+TRADE 2026-06seg seq=853 code=sz002469 entry=2026-06-09 exit=2026-06-24 net05=-0.042325 cand=2 entry_close=6.4300 ret_pre20=-0.068182 ret_pre60=-0.311647 pos60=0.075055 dist_high60=-0.350495 log10amt20=7.748291 turn20=1.335095 amt_ratio5_20=0.945242 updays20=0.30 lu20=0 isST_T=0
+TRADE 2026-06seg seq=854 code=sz002322 entry=2026-06-10 exit=2026-06-25 net05=-0.054336 cand=2 entry_close=10.5400 ret_pre20=-0.098910 ret_pre60=-0.283811 pos60=0.049310 dist_high60=-0.283811 log10amt20=7.665023 turn20=1.138360 amt_ratio5_20=0.687021 updays20=0.30 lu20=0 isST_T=0
+TRADE 2026-06seg seq=855 code=sh605183 entry=2026-06-11 exit=2026-06-26 net05=+0.113384 cand=2 entry_close=14.3600 ret_pre20=-0.104976 ret_pre60=-0.361472 pos60=0.014254 dist_high60=-0.361472 log10amt20=7.517298 turn20=0.506230 amt_ratio5_20=0.755872 updays20=0.35 lu20=0 isST_T=0
+TRADE 2026-06seg seq=856 code=sh605116 entry=2026-06-12 exit=2026-06-29 net05=-0.039517 cand=3 entry_close=20.2800 ret_pre20=-0.090826 ret_pre60=-0.252358 pos60=0.123483 dist_high60=-0.362496 log10amt20=7.805950 turn20=0.782850 amt_ratio5_20=1.018206 updays20=0.40 lu20=0 isST_T=0
+TRADE 2026-06seg seq=857 code=sz000731 entry=2026-06-12 exit=2026-06-29 net05=-0.121751 cand=3 entry_close=5.9100 ret_pre20=-0.107739 ret_pre60=-0.275862 pos60=0.061433 dist_high60=-0.275862 log10amt20=7.675123 turn20=1.405170 amt_ratio5_20=0.894156 updays20=0.40 lu20=0 isST_T=0
+TRADE 2026-06seg seq=858 code=sh600628 entry=2026-06-15 exit=2026-06-30 net05=-0.086566 cand=2 entry_close=6.1300 ret_pre20=-0.077844 ret_pre60=-0.255139 pos60=0.059603 dist_high60=-0.255139 log10amt20=7.645794 turn20=1.072450 amt_ratio5_20=0.807558 updays20=0.35 lu20=0 isST_T=0
+TRADE 2026-06seg seq=859 code=sz002140 entry=2026-06-15 exit=2026-06-30 net05=-0.098874 cand=2 entry_close=10.1200 ret_pre20=-0.078486 ret_pre60=-0.285612 pos60=0.058407 dist_high60=-0.285612 log10amt20=7.790658 turn20=0.850505 amt_ratio5_20=0.817010 updays20=0.45 lu20=0 isST_T=0
+TRADE 2026-10seg seq=900 code=sh605228 entry=2026-09-18 exit=2026-10-12 net05=+0.044533 cand=2 entry_close=10.7000 ret_pre20=+0.009542 ret_pre60=-0.180480 pos60=0.129278 dist_high60=-0.290409 log10amt20=7.602544 turn20=0.793825 amt_ratio5_20=0.819665 updays20=0.45 lu20=0 isST_T=0
+TRADE 2026-10seg seq=901 code=sz002729 entry=2026-09-18 exit=2026-10-12 net05=-0.065976 cand=2 entry_close=13.9400 ret_pre20=+0.010324 ret_pre60=-0.329746 pos60=0.253233 dist_high60=-0.329746 log10amt20=7.714628 turn20=2.131115 amt_ratio5_20=0.887710 updays20=0.50 lu20=0 isST_T=0
+TRADE 2026-10seg seq=902 code=sz001335 entry=2026-09-21 exit=2026-10-13 net05=-0.008310 cand=3 entry_close=33.2300 ret_pre20=+0.035099 ret_pre60=-0.296312 pos60=0.238178 dist_high60=-0.316909 log10amt20=7.323528 turn20=2.564825 amt_ratio5_20=0.933797 updays20=0.55 lu20=0 isST_T=0
+TRADE 2026-10seg seq=903 code=sh603033 entry=2026-09-22 exit=2026-10-14 net05=-0.068052 cand=5 entry_close=7.9300 ret_pre20=+0.067659 ret_pre60=-0.214143 pos60=0.247573 dist_high60=-0.241346 log10amt20=7.726032 turn20=0.708545 amt_ratio5_20=1.231461 updays20=0.55 lu20=0 isST_T=0
+TRADE 2026-10seg seq=904 code=sh605399 entry=2026-09-22 exit=2026-10-14 net05=+0.001124 cand=5 entry_close=11.4300 ret_pre20=+0.078431 ret_pre60=-0.213751 pos60=0.430442 dist_high60=-0.213751 log10amt20=7.551028 turn20=1.012135 amt_ratio5_20=0.749721 updays20=0.65 lu20=0 isST_T=0
+TRADE 2026-10seg seq=905 code=sz001259 entry=2026-09-22 exit=2026-10-14 net05=-0.171530 cand=5 entry_close=48.8800 ret_pre20=+0.059978 ret_pre60=-0.282216 pos60=0.296185 dist_high60=-0.282216 log10amt20=7.624020 turn20=1.926040 amt_ratio5_20=0.978304 updays20=0.50 lu20=0 isST_T=0
+TRADE 2026-10seg seq=906 code=sh605186 entry=2026-09-23 exit=2026-10-15 net05=-0.134865 cand=5 entry_close=26.7200 ret_pre20=+0.044701 ret_pre60=-0.133866 pos60=0.430827 dist_high60=-0.196026 log10amt20=7.649810 turn20=1.266490 amt_ratio5_20=1.116639 updays20=0.55 lu20=0 isST_T=0
+TRADE 2026-10seg seq=907 code=sh603898 entry=2026-09-28 exit=2026-10-19 net05=+0.022948 cand=5 entry_close=11.4500 ret_pre20=+0.046099 ret_pre60=-0.214381 pos60=0.307292 dist_high60=-0.227243 log10amt20=7.521278 turn20=0.966750 amt_ratio5_20=1.153015 updays20=0.65 lu20=0 isST_T=0
+TRADE 2026-10seg seq=908 code=sh605228 entry=2026-10-12 exit=2026-10-26 net05=-0.060209 cand=2 entry_close=11.2300 ret_pre20=+0.062673 ret_pre60=-0.194270 pos60=0.326000 dist_high60=-0.195394 log10amt20=7.665282 turn20=0.887110 amt_ratio5_20=1.085676 updays20=0.55 lu20=0 isST_T=0
+COST tc=0.0025 seg34_net_mean=-0.054379 seg34_win=6/34 all913_net_mean=+0.012018
+COST tc=0.0050 seg34_net_mean=-0.056879 seg34_win=6/34 all913_net_mean=+0.009518
+COST tc=0.0100 seg34_net_mean=-0.061879 seg34_win=5/34 all913_net_mean=+0.004518
+SEGMENT 2021-23 n=457 win=226/457 net_mean=+0.007217 weeks=134 week_equal_t=+0.6874 week_neg=64/134
+SEGMENT 2024-26 n=456 win=229/456 net_mean=+0.011824 weeks=128 week_equal_t=+1.2986 week_neg=58/128
+SEGMENT 2026entry n=126 win=49/126 net_mean=-0.009595 weeks=39 week_equal_t=-1.2899 week_neg=24/39
+WEEKALL weeks=262 week_equal_t=+1.4657 week_neg=122/262 (10d overlapping holds, descriptive only)
+
+NOTE audit only: no filter/threshold proposed or scanned; percentile 50=same as reference pool; daily pool starts 2023-12-12 so pre-2024-03 entries mostly not computable (funnel above), full-pool ledger-field comparison (913) and computable-pool daily comparison are different pools, do not mix
+NOTE prices unadjusted; prev_close is prior close not official preclose (ex-div unverified); turnover unit unverified; lu20 is >=9.8% close approximation, ST 5% band not separated; control group (mainboard equal-weight + random) and rolling OOS not rerun, unverified
+formal_pass=0
