@@ -5665,8 +5665,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5156. 本批汇总：5152-5155打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5156_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 16:03 5152-5155全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5156_task）
 
 ## 续写 5157-5161（2026-12-16 16:03）
-5157. 残余胜笔成本档距离审计（续5152）：残余27笔胜笔毛收益距0.25/0.5/1%成本档距离与seq=904翻转构成，只审计不立过滤。交付 research/helper/5157_task/（report.md+run.py+output.txt，按P2固定表）
-5158. 剔top3口径净和成本临界审计（续5153）：+0.0066净和的临界成本与逐笔成本敏感，只审计不立过滤。交付 research/helper/5158_task/（report.md+run.py+output.txt，按P2固定表）
-5159. B80实际功效k敏感曲线审计（续5154）：k=0.7-1.3实际功效与所需B构成，只审计，未校正多重检验。交付 research/helper/5159_task/（report.md+run.py+output.txt，按P2固定表）
-5160. 槽5厚胜尾4笔与槽7胜尾逐笔对照审计（续5155）：两余集胜笔逐笔log构成，只审计。交付 research/helper/5160_task/（report.md+run.py+output.txt，按P2固定表）
-5161. 本批汇总：5157-5160打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5161_task/（report.md+run.py+output.txt，按P2固定表）
+5157. 残余胜笔成本档距离审计（续5152）：残余27笔胜笔毛收益距0.25/0.5/1%成本档距离与seq=904翻转构成，只审计不立过滤。交付 research/helper/5157_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 16:15 残余27笔胜负对成本档不敏感:胜4/27,4/27,3/27,唯一跨档翻转seq=904(gross+0.006124,距0.5%档+0.001124/距1%档-0.003876),其余3胜笔距1%档余量>=+0.017358,负笔距0.25%档最近seq=814差-0.000164,不立过滤,formal_pass=0（5157_task）
+5158. 剔top3口径净和成本临界审计（续5153）：+0.0066净和的临界成本与逐笔成本敏感，只审计不立过滤。交付 research/helper/5158_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 16:15 7笔净和S(tc)=0.0416-7tc,临界成本tc*=0.5941%仅高于0.5%档0.0941pp,1%档-0.0284胜笔5/7→2/7,单剔前二正笔任一0.5%成本即转负,含top3十笔tc*2.1427%靠top3,不立过滤,formal_pass=0（5158_task）
+5159. B80实际功效k敏感曲线审计（续5154）：k=0.7-1.3实际功效与所需B构成，只审计，未校正多重检验。交付 research/helper/5159_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 16:15 k=0.7-1.3所需B按1/k^2从x2.0408降到x0.5917,含0三差B80 ceil由5914/4852/4975降到1715/1407/1443,按k=1设计B80真k=0.7/0.9实际功效仅50.05%/71.28%,未校正多重检验,formal_pass=0（5159_task）
+5160. 槽5厚胜尾4笔与槽7胜尾逐笔对照审计（续5155）：两余集胜笔逐笔log构成，只审计。交付 research/helper/5160_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 16:15 胜尾差在单笔厚度不在笔数(7 vs 8胜):槽5厚4笔log+0.4126占win_log 86.04%为槽7全部7胜笔win_log的2.0892倍,槽7>=+5%仅sh600785一笔,剔各自厚尾后log差+0.4424收窄到+0.0860,formal_pass=0（5160_task）
+5161. 本批汇总：5157-5160打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5161_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 16:15 5157-5160全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5161_task）
+
+## 续写 5162-5166（2026-12-16 16:15）
+5162. 残余负笔近档构成审计（续5157）：23负笔距0.25%档距离分布与seq=814/902近档笔构成，只审计不立过滤。交付 research/helper/5162_task/（report.md+run.py+output.txt，按P2固定表）
+5163. 7笔LOO临界成本构成审计（续5158）：逐笔剔除后tc*与净和构成及正负笔贡献，只审计不立过滤。交付 research/helper/5163_task/（report.md+run.py+output.txt，按P2固定表）
+5164. B_excl与B80功效临界k对照审计（续5159）：两设计功效曲线交点与临界k构成，只审计，未校正多重检验。交付 research/helper/5164_task/（report.md+run.py+output.txt，按P2固定表）
+5165. 剔厚尾后两余集亏部对照审计（续5160）：剔>=+5%尾后余集亏笔log构成与因子差来源，只审计。交付 research/helper/5165_task/（report.md+run.py+output.txt，按P2固定表）
+5166. 本批汇总：5162-5165打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5166_task/（report.md+run.py+output.txt，按P2固定表）
