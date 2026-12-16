@@ -1,0 +1,39 @@
+formula_5149: diff_pp=100*mean(d), d_i=ind_hi-ind_other in {-1,0,1}; SE(B)=100*sd(d)/sqrt(B)=SE1000*sqrt(1000/B) [plug-in假设: diff与sd(d)冻结于B=1000估计, 未重跑]
+formula_5149: 95%CI excl0 <=> diff>1.96*SE(B) <=> B>B_req_raw=1000*(1.96*SE1000/diff)^2=1000*(1.96/z1000)^2; SE目标s: B=1000*(SE1000/s)^2; 弹性 dlnB_req=2*dlnSE-2*dlndiff
+inputs_5149: 5144 output.txt table_5144/counts_5144/se_uncertainty_5144, B0=1000, 含0三差=A vs_drop2022/A vs_drop2024/C vs_drop2022, B/C池并列其余三差作对照
+table_5149 pool=A_main_nonST vs_drop2022: diff=+2.60pp se1000=1.579790pp(打印1.5798) z1000=+1.6458 ci95_lo1000=-0.4964pp includes0=True net/disc=+26/250 var_d=0.249574
+breq_5149 pool=A_main_nonST vs_drop2022: B_req_raw=1418.2867 round=1418(5144=1418 OK) strict_min_int=1419 round_vs_strict_d=+1 SE_at_round=1.326665pp ci_lo_at_round=-0.000263pp ci_lo_at_strict=+0.000654pp ci_lo_at_strict-1=-0.000263pp B_multiple_vs1000=1.4183x
+se_target_5149 pool=A_main_nonST vs_drop2022: B_se0.50_raw=9982.9429 round=9983(5144=9983 OK) strict_min_int=9983 B_se0.25_raw=39931.7718 B_se1.00_raw=2495.7357
+table_5149 pool=A_main_nonST vs_drop2024: diff=+2.80pp se1000=1.540952pp(打印1.5410) z1000=+1.8171 ci95_lo1000=-0.2203pp includes0=True net/disc=+28/238 var_d=0.237453
+breq_5149 pool=A_main_nonST vs_drop2024: B_req_raw=1163.5219 round=1164(5144=1164 OK) strict_min_int=1164 round_vs_strict_d=+0 SE_at_round=1.428278pp ci_lo_at_round=+0.000575pp ci_lo_at_strict=+0.000575pp ci_lo_at_strict-1=-0.000628pp B_multiple_vs1000=1.1635x
+se_target_5149 pool=A_main_nonST vs_drop2024: B_se0.50_raw=9498.1381 round=9498(5144=9498 OK) strict_min_int=9499 B_se0.25_raw=37992.5526 B_se1.00_raw=2374.5345
+table_5149 pool=B_A+price>=3 vs_drop2022: diff=+4.20pp se1000=1.518112pp(打印1.5181) z1000=+2.7666 ci95_lo1000=+1.2245pp includes0=False net/disc=+42/232 var_d=0.230466
+breq_5149 pool=B_A+price>=3 vs_drop2022: B_req_raw=501.9047 round=502(5144=502 OK) strict_min_int=502 round_vs_strict_d=+0 SE_at_round=2.142654pp ci_lo_at_round=+0.000398pp ci_lo_at_strict=+0.000398pp ci_lo_at_strict-1=-0.003791pp B_multiple_vs1000=0.5019x
+se_target_5149 pool=B_A+price>=3 vs_drop2022: B_se0.50_raw=9218.6587 round=9219(5144=9219 OK) strict_min_int=9219 B_se0.25_raw=36874.6346 B_se1.00_raw=2304.6647
+table_5149 pool=B_A+price>=3 vs_drop2024: diff=+7.20pp se1000=1.559035pp(打印1.5590) z1000=+4.6182 ci95_lo1000=+4.1443pp includes0=False net/disc=+72/248 var_d=0.243059
+breq_5149 pool=B_A+price>=3 vs_drop2024: B_req_raw=180.1188 round=180(5144=180 OK) strict_min_int=181 round_vs_strict_d=+1 SE_at_round=3.674681pp ci_lo_at_round=-0.002375pp ci_lo_at_strict=+0.017549pp ci_lo_at_strict-1=-0.002375pp B_multiple_vs1000=0.1801x
+se_target_5149 pool=B_A+price>=3 vs_drop2024: B_se0.50_raw=9722.3624 round=9722(5144=9722 OK) strict_min_int=9723 B_se0.25_raw=38889.4494 B_se1.00_raw=2430.5906
+table_5149 pool=C_B+excl_entry_ret>=9.8% vs_drop2022: diff=+2.80pp se1000=1.560319pp(打印1.5603) z1000=+1.7945 ci95_lo1000=-0.2582pp includes0=True net/disc=+28/244 var_d=0.243459
+breq_5149 pool=C_B+excl_entry_ret>=9.8% vs_drop2022: B_req_raw=1192.9514 round=1193(5144=1193 OK) strict_min_int=1193 round_vs_strict_d=+0 SE_at_round=1.428542pp ci_lo_at_round=+0.000057pp ci_lo_at_strict=+0.000057pp ci_lo_at_strict-1=-0.001117pp B_multiple_vs1000=1.1930x
+se_target_5149 pool=C_B+excl_entry_ret>=9.8% vs_drop2022: B_se0.50_raw=9738.3784 round=9738(5144=9738 OK) strict_min_int=9739 B_se0.25_raw=38953.5135 B_se1.00_raw=2434.5946
+table_5149 pool=C_B+excl_entry_ret>=9.8% vs_drop2024: diff=+7.30pp se1000=1.542430pp(打印1.5424) z1000=+4.7328 ci95_lo1000=+4.2768pp includes0=False net/disc=+73/243 var_d=0.237909
+breq_5149 pool=C_B+excl_entry_ret>=9.8% vs_drop2024: B_req_raw=171.5051 round=172(5144=172 OK) strict_min_int=172 round_vs_strict_d=+0 SE_at_round=3.719128pp ci_lo_at_round=+0.010509pp ci_lo_at_strict=+0.010509pp ci_lo_at_strict-1=-0.010774pp B_multiple_vs1000=0.1715x
+se_target_5149 pool=C_B+excl_entry_ret>=9.8% vs_drop2024: B_se0.50_raw=9516.3564 round=9516(5144=9516 OK) strict_min_int=9517 B_se0.25_raw=38065.4254 B_se1.00_raw=2379.0891
+scaling_5149 (含0三差, plug-in假设): B: SE_pp / z / ci95_lo_pp
+scaling_5149 pool=A_main_nonST vs_drop2022: B=1000: 1.5798/+1.646/-0.4964 | B=1500: 1.2899/+2.016/+0.0718 | B=2000: 1.1171/+2.327/+0.4105 | B=4000: 0.7899/+3.292/+1.0518 | B=10000: 0.4996/+5.204/+1.6208 | SE比 B4000/B1000=0.5000(=1/2) B10000/B1000=0.3162(=1/sqrt10)
+scaling_5149 pool=A_main_nonST vs_drop2024: B=1000: 1.5410/+1.817/-0.2203 | B=1500: 1.2582/+2.225/+0.3340 | B=2000: 1.0896/+2.570/+0.6643 | B=4000: 0.7705/+3.634/+1.2899 | B=10000: 0.4873/+5.746/+1.8449 | SE比 B4000/B1000=0.5000(=1/2) B10000/B1000=0.3162(=1/sqrt10)
+scaling_5149 pool=C_B+excl_entry_ret>=9.8% vs_drop2022: B=1000: 1.5603/+1.795/-0.2582 | B=1500: 1.2740/+2.198/+0.3030 | B=2000: 1.1033/+2.538/+0.6375 | B=4000: 0.7802/+3.589/+1.2709 | B=10000: 0.4934/+5.675/+1.8329 | SE比 B4000/B1000=0.5000(=1/2) B10000/B1000=0.3162(=1/sqrt10)
+sensitivity_5149 (含0三差): B_req_raw对plug-in输入的敏感性, 均为解析情景非重跑
+sensitivity_5149 pool=A_main_nonST vs_drop2022: base_raw=1418.29 diff-1x0.5SE=2926.19 diff+1x0.5SE=834.33 diff-1x1.0SE=9211.52 diff+1x1.0SE=548.78 | SE估计相对不确定度~2.7%(5144 delta法) -> B_req约x(1+-0.027)^2 [1342.73,1495.91] (+-5.4%量级) | diff弹性-2: diff真值低10%则B_req x1.2346, 高10%则x0.8264
+sensitivity_5149 pool=A_main_nonST vs_drop2024: base_raw=1163.52 diff-1x0.5SE=2214.64 diff+1x0.5SE=715.55 diff-1x1.0SE=5754.48 diff+1x1.0SE=484.08 | SE估计相对不确定度~2.8%(5144 delta法) -> B_req约x(1+-0.028)^2 [1099.28,1229.59] (+-5.6%量级) | diff弹性-2: diff真值低10%则B_req x1.2346, 高10%则x0.8264
+sensitivity_5149 pool=C_B+excl_entry_ret>=9.8% vs_drop2022: base_raw=1192.95 diff-1x0.5SE=2292.47 diff+1x0.5SE=729.68 diff-1x1.0SE=6085.81 diff+1x1.0SE=491.93 | SE估计相对不确定度~2.8%(5144 delta法) -> B_req约x(1+-0.028)^2 [1127.08,1260.69] (+-5.6%量级) | diff弹性-2: diff真值低10%则B_req x1.2346, 高10%则x0.8264
+power_5149 (含0三差, 正态近似+真diff=plug-in diff假设): B_req只是中位跨越点, 非保证
+power_5149 pool=A_main_nonST vs_drop2022: power50%_B_raw=1418.29(x1.0000 vs B_req) power80%_B_raw=2897.82(x2.0432 vs B_req) power90%_B_raw=3879.34(x2.7352 vs B_req)
+power_5149 pool=A_main_nonST vs_drop2024: power50%_B_raw=1163.52(x1.0000 vs B_req) power80%_B_raw=2377.28(x2.0432 vs B_req) power90%_B_raw=3182.50(x2.7352 vs B_req)
+power_5149 pool=C_B+excl_entry_ret>=9.8% vs_drop2022: power50%_B_raw=1192.95(x1.0000 vs B_req) power80%_B_raw=2437.41(x2.0432 vs B_req) power90%_B_raw=3263.00(x2.7352 vs B_req)
+side_by_side_5149 (pool: vs_drop2022 diff/se/z/B_req_raw/round/strict | vs_drop2024 ...):
+side_by_side_5149 pool=A_main_nonST: vs_drop2022 +2.60pp/1.5798pp/z=+1.646/Braw=1418.29/round=1418/strict=1419 | vs_drop2024 +2.80pp/1.5410pp/z=+1.817/Braw=1163.52/round=1164/strict=1164
+side_by_side_5149 pool=B_A+price>=3: vs_drop2022 +4.20pp/1.5181pp/z=+2.767/Braw=501.90/round=502/strict=502 | vs_drop2024 +7.20pp/1.5590pp/z=+4.618/Braw=180.12/round=180/strict=181
+side_by_side_5149 pool=C_B+excl_entry_ret>=9.8%: vs_drop2022 +2.80pp/1.5603pp/z=+1.795/Braw=1192.95/round=1193/strict=1193 | vs_drop2024 +7.30pp/1.5424pp/z=+4.733/Braw=171.51/round=172/strict=172
+reconcile_5144 OK 六差B_req round与B_se0.50 round全复现5144; 含0三差=A vs2022 raw1418.29/round1418/strict1419, A vs2024 raw1163.52/round1164/strict1164, C vs2022 raw1192.95/round1193/strict1193; SE由不一致计数闭式复现打印值(4位)
+formal_pass=0 DONE
