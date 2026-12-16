@@ -5772,8 +5772,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5238. 本批汇总：5234-5237打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5238_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 18:21 5234-5237全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5238_task）
 
 ## 续写 5239-5243（2026-12-16 18:21）
-5239. classify误诊锚判别表审计（续5234）：436/250/216/91416四锚两两可分性与验收失败定位顺序，只记录不改源不分类。交付 research/helper/5239_task/（report.md+run.py+output.txt，按P2固定表）
-5240. 62候选12月sz001234重复入选审计（续5235）：单票4/14的逐日三腿轨迹与去重后候选率，只审计不改冻结。交付 research/helper/5240_task/（report.md+run.py+output.txt，按P2固定表）
-5241. 548/632临界利率负值幅度构成审计（续5236）：临界率负值由终值比/闲置日数各贡献分解，只审计。交付 research/helper/5241_task/（report.md+run.py+output.txt，按P2固定表）
-5242. distinct低频A组稀有确定笔构成审计（续5237）：A组8笔年份/entered/r与B组对照，只审计不立过滤。交付 research/helper/5242_task/（report.md+run.py+output.txt，按P2固定表）
-5243. 本批汇总：5239-5242打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5243_task/（report.md+run.py+output.txt，按P2固定表）
+5239. classify误诊锚判别表审计（续5234）：436/250/216/91416四锚两两可分性与验收失败定位顺序，只记录不改源不分类。交付 research/helper/5239_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 18:32 四锚436/250/216/91416两两可分,216 vs220仅差4最脆弱须零容差核源行数,定位顺序0快照→1防崩→2口径→3入档→4finalize→5幂等→6缺口,formal_pass=0（5239_task）
+5240. 62候选12月sz001234重复入选审计（续5235）：单票4/14的逐日三腿轨迹与去重后候选率，只审计不改冻结。交付 research/helper/5240_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 18:32 sz001234 Po27/27全过Pa常过入选只由Pr开关(12-02/03/07/08),12月14笔去重9只64.3%单票占4/14,formal_pass=0（5240_task）
+5241. 548/632临界利率负值幅度构成审计（续5236）：临界率负值由终值比/闲置日数各贡献分解，只审计。交付 research/helper/5241_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 18:32 临界率负号100%归终值比R>1,闲置只缩放幅度(放大项10.13%/9.08%),跨池差98.4~98.9%归终值比非alpha,formal_pass=0（5241_task）
+5242. distinct低频A组稀有确定笔构成审计（续5237）：A组8笔年份/entered/r与B组对照，只审计不立过滤。交付 research/helper/5242_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 18:32 A组8笔(r中位0.3629)与B组5笔事前特征全重叠年份簇小样本拼凑,事前不可分不立过滤,formal_pass=0（5242_task）
+5243. 本批汇总：5239-5242打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5243_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 18:32 5239-5242全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5243_task）
+
+## 续写 5244-5248（2026-12-16 18:32）
+5244. classify216脆弱点源行数核对规格审计（续5239）：em8340/cn8303源行数与216/220判别组合表，只记录不改源不分类。交付 research/helper/5244_task/（report.md+run.py+output.txt，按P2固定表）
+5245. 62候选12月去重9只构成审计（续5240）：去重后逐只入选次数/三腿中位与重复超额5笔构成，只审计不改冻结。交付 research/helper/5245_task/（report.md+run.py+output.txt，按P2固定表）
+5246. 548/632终值比构成审计（续5241）：终值比R的篮子终值/等权终值两端贡献分解，只审计。交付 research/helper/5246_task/（report.md+run.py+output.txt，按P2固定表）
+5247. distinct低频A组年份簇稳健性审计（续5242）：A组8笔去一年份后r中位/entered变化，只审计不立过滤。交付 research/helper/5247_task/（report.md+run.py+output.txt，按P2固定表）
+5248. 本批汇总：5244-5247打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5248_task/（report.md+run.py+output.txt，按P2固定表）
