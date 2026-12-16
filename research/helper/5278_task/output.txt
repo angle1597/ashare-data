@@ -1,0 +1,49 @@
+== CODE EVIDENCE (financial-field keyword scan) ==
+-- /home/hatch/workspace/5200_task/run.py (139 lines) fin_keyword_hits=0
+-- /home/hatch/workspace/5194_task/run.py (103 lines) fin_keyword_hits=0
+-- /home/hatch/workspace/18w-work/548_qturn_lowcold.py (185 lines) fin_keyword_hits=10
+   L34: # signal: non-annual quarter epsTTM neg->pos disclosure (fin_bs), buy first trading day strictly after pubDate
+   L36: fin=pd.read_csv(f'{DATA}/fin_bs.csv.gz',dtype={'code':str})
+   L37: fin=fin.dropna(subset=['epsTTM','pubDate','statDate'])
+   L38: fin['statDate']=pd.to_datetime(fin.statDate); fin['pubDate']=pd.to_datetime(fin.pubDate)
+   L39: fin=fin.sort_values(['code','statDate','pubDate']).drop_duplicates(subset=['code','statDate'],keep='first')
+   L40: fin['eps_prev']=fin.groupby('code').epsTTM.shift(1)
+   L41: m=fin[(fin.statDate.dt.month.isin([3,6,9]))&(fin.epsTTM>0)&(fin.eps_prev<0)]
+   L42: m=m.sort_values('pubDate').drop_duplicates(subset=['code','statDate'],keep='first')
+   L43: m['code6']=m.code.str[-6:]; m['pub']=m.pubDate.dt.strftime('%Y-%m-%d')
+   L55: # buy day = first trading day strictly after pubDate
+-- /home/hatch/workspace/18w-work/632_bidincseq_lowcold.py (192 lines) fin_keyword_hits=0
+
+== FIN_BS == rows=110761 cols=['code', 'pubDate', 'statDate', 'roeAvg', 'npMargin', 'gpMargin', 'netProfit', 'epsTTM', 'MBRevenue', 'totalShare', 'liqaShare'] codes=3397
+funnel: raw=110761 dropna(epsTTM,pubDate,statDate)=110574 dropped=187 epsTTM_missing=187
+statDate 2018-03-31..2026-09-30 pubDate 2018-04-04..2026-11-02
+pub-stat lag days: min=3 p10=26 median=31 p90=115 max=529 pub<stat=0 pub==stat=0
+  stat_month=03 n=28290 lag median=28 p10=23 p90=30 max=529
+  stat_month=06 n=28586 lag median=58 p10=46 p90=62 max=451
+  stat_month=09 n=28401 lag median=29 p10=24 p90=31 max=438
+  stat_month=12 n=25297 lag median=112 p10=85 p90=120 max=342
+stat_month dist={3: 28290, 6: 28586, 9: 28401, 12: 25297}
+dup (code,statDate) groups>1: 0 extra_rows=0 max_group=1
+epsTTM<=0 share=0.2012 netProfit<=0 share=0.1885 (netProfit nonnull=110504)
+
+== 548 REPLICA == funnel: dropna=110574 dedup(code,statDate)keep-first-pubDate=110574
+qturn_raw(non-annual epsTTM neg->pos)=837 (frozen json qturn_raw=837)
+after 180d dedup=835 (frozen dedup=835)
+mapped(buy day exists & code in panel)=835 distinct(buy_day,code)cells=827 (frozen mapped=827 counts inc-matrix cells; 8 events collide same code+buy day) unmapped_no_buyday=0 unmapped_code_not_panel=0
+buy day in window 2021-01-04..2026-11-30=637 (frozen signal_before_lowcold=637)
+[all_dedup_events] n=835 pub-stat lag days median=30 p10=25 p90=60 min=11 max=62
+[all_dedup_events] stat_month={3: 132, 6: 351, 9: 352} pub_year={2018: 40, 2019: 53, 2020: 105, 2021: 81, 2022: 75, 2023: 139, 2024: 115, 2025: 116, 2026: 111}
+[in_window_events] n=637 pub-stat lag days median=30 p10=25 p90=60 min=11 max=62
+[in_window_events] stat_month={3: 115, 6: 263, 9: 259} pub_year={2021: 81, 2022: 75, 2023: 139, 2024: 115, 2025: 116, 2026: 111}
+buy_day - pubDate calendar days: min=1 median=1 p90=3 max=6 violations(buy<=pub)=0 dist={1: 345, 2: 121, 3: 125, 5: 15, 6: 31}
+eps_prev: n=637 prev_pub>curr_pub violations=0 prev_pub==curr_pub=63 curr_pub-prev_pub days median=67 min=0
+eps_prev stat gap days: median=91 dist_top=[(91, 272), (92, 259), (90, 101), (181, 3), (182, 1)] gap>120d(not immediate prior quarter)=5 gap<=0=0
+restatement check in_window n=637: with later-pubDate dup row=0 later epsTTM differs=0 later epsTTM<=0(sign would flip)=0 (keep-first takes earliest pubDate version)
+
+== COUNTERFACTUAL statDate-as-signal (548 events) ==
+same dedup events n=637 buy advance if statDate used: calendar days median=28 p10=20 p90=60 max=63; trading days median=19 p90=43 max=45
+window membership same events: pubDate-buy in window=637 statDate-buy in window=637 extra_under_statDate=0 lost_under_statDate=0
+full-chain statDate misuse: dedup=837 buy-in-window=639 vs pubDate chain 637 diff=+2
+fin_bs latest pubDate=2026-11-02 events pub in 2026=111 in_window buy in 2026=111
+
+formal_pass=0 (financial-filter timing audit only; no frozen definition changed; no return rerun)
