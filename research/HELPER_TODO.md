@@ -5712,3 +5712,26 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5189. T4翻转窗内误差构成审计（续5184）：翻转窗(0.139616,0.150928)内err2/err4符号与阶项构成，只审计，未校正多重检验。交付 research/helper/5189_task/（report.md+run.py+output.txt，按P2固定表）
 5190. 胜亏配对名次4抵消构成审计（续5185）：名次4胜/亏两对逐笔log构成与余3名次并列，只审计。交付 research/helper/5190_task/（report.md+run.py+output.txt，按P2固定表）
 5191. 本批汇总：5187-5190打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5191_task/（report.md+run.py+output.txt，按P2固定表）
+
+5192. 62/548/632纸面跟踪周更：三池本周净值、命中数、与主板等权对照、成交可行性（涨停买不进计数），只记录不调参。交付 research/helper/5192_task/（report.md+run.py+output.txt，按P2固定表）
+5193. 冷门池62按月滚动样本外重算：每月仅用此前数据定参数，扣0.5%，输出逐月收益与累计、t值。交付 research/helper/5193_task/（report.md+run.py+output.txt，按P2固定表）
+5194. 62池滑点压力：成本0.25/0.5/1%叠加额外0.3%/0.5%开盘滑点，终值中位与回撤。交付 research/helper/5194_task/（report.md+run.py+output.txt，按P2固定表）
+5195. 62池资金容量：按个股前20日日均成交额1%/2%/5%上限约束，10万/100万/1000万本金下的可成交比例与终值。交付 research/helper/5195_task/（report.md+run.py+output.txt，按P2固定表）
+5196. 62池参数邻域：持有期、止损线、池规模各±20%网格，报告终值热力表与稳定区域占比。交付 research/helper/5196_task/（report.md+run.py+output.txt，按P2固定表）
+5197. 62池分年逐年表2016-2026：含退市，扣0.5%，逐年收益与对照，指出亏损年份成因。交付 research/helper/5197_task/（report.md+run.py+output.txt，按P2固定表）
+5198. 62池ST/退市风险回看：入池后被ST或退市的票数、占比、损失，核对‘最近财报不亏’规则是否有效。交付 research/helper/5198_task/（report.md+run.py+output.txt，按P2固定表）
+5199. 62池换手与交易次数：年化换手、平均持有天数、因涨跌停未成交占比。交付 research/helper/5199_task/（report.md+run.py+output.txt，按P2固定表）
+5200. 62池大盘状态分层：沪深300 20日涨跌/波动三分位下的收益，看是否只在牛市赚钱。交付 research/helper/5200_task/（report.md+run.py+output.txt，按P2固定表）
+5201. 62池行业集中度：各期行业权重上限，剔除最大行业后终值。交付 research/helper/5201_task/（report.md+run.py+output.txt，按P2固定表）
+5202. 62池随机对照：同规模同条件随机抽股1000次，62终值落在分布哪个分位，报告p值。交付 research/helper/5202_task/（report.md+run.py+output.txt，按P2固定表）
+5203. 62池打乱标签检验：打乱入池日期200次，终值分布与真实对比。交付 research/helper/5203_task/（report.md+run.py+output.txt，按P2固定表）
+5204. 62池等权vs市值加权vs流动性加权，扣0.5%，终值与回撤。交付 research/helper/5204_task/（report.md+run.py+output.txt，按P2固定表）
+5205. 62池最近12个月样本外：2025-12至2026-11单独表，含最差月与最大回撤。交付 research/helper/5205_task/（report.md+run.py+output.txt，按P2固定表）
+5206. 62池最差10笔与最好10笔拆解：去掉最好10笔后终值，是否靠少数妖股。交付 research/helper/5206_task/（report.md+run.py+output.txt，按P2固定表）
+5207. 62池入场时点：开盘/10点/收盘买入三种，T+1与涨停约束下终值比较。交付 research/helper/5207_task/（report.md+run.py+output.txt，按P2固定表）
+5208. 62池候选今日名单：按定稿规则列最新候选（名称+理由+是否涨停买不进），存research/helper/候选_日期.md，纸面。交付 research/helper/5208_task/（report.md+run.py+output.txt，按P2固定表）
+5209. 主板等权基准复核K2：重算2021-01～2026-11终值，应在1.41–1.44倍，写出与此前数字差异来源。交付 research/helper/5209_task/（report.md+run.py+output.txt，按P2固定表）
+5210. 全部已完成项过线审计：汇总所有✅项扣0.5%终值中位、两段、滚动OOS，列真正达标者清单，无则明说。交付 research/helper/5210_task/（report.md+run.py+output.txt，按P2固定表）
+5211. 公告窄口R2最近一年信号复盘：触发次数、次日可买性、5/10日收益，扣成本。交付 research/helper/5211_task/（report.md+run.py+output.txt，按P2固定表）
+5212. 池内分流R1与62池叠加：两者交集与互补，叠加后终值与回撤。交付 research/helper/5212_task/（report.md+run.py+output.txt，按P2固定表）
+5213. 本批汇总：5192-5213打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5213_task/（report.md+run.py+output.txt，按P2固定表）
