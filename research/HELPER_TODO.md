@@ -5574,8 +5574,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5091. 本批汇总：5087-5090打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5091_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 14:02 5085+5087-5090全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5091_task）
 
 ## 续写 5092-5096（2026-12-16 14:02）
-5092. 2026段5-6月回撤逐周构成审计（续5087）：log贡献77.7%的两月逐周/逐笔与同期等权，只审计。交付 research/helper/5092_task/（report.md+run.py+output.txt，按P2固定表）
-5093. 行业中性化超额2025逐行业构成审计（续5088）：2025超额+2.5032按行业拆分与剔top行业后，只审计不立过滤。交付 research/helper/5093_task/（report.md+run.py+output.txt，按P2固定表）
-5094. 随机分位2025单年剔除审计（续5089）：段2剔2025后分位与超额，只审计。交付 research/helper/5094_task/（report.md+run.py+output.txt，按P2固定表）
-5095. 滑点临界逐年审计（续5090）：seed0临界s按入场年拆分终值贡献，只审计。交付 research/helper/5095_task/（report.md+run.py+output.txt，按P2固定表）
-5096. 本批汇总：5092-5095打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5096_task/（report.md+run.py+output.txt，按P2固定表）
+5092. 2026段5-6月回撤逐周构成审计（续5087）：log贡献77.7%的两月逐周/逐笔与同期等权，只审计。交付 research/helper/5092_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 14:09 2026年5-6月8/8周全负21笔仅3胜净均-5.67%,W22/W23单笔周占两月log64.30%放大深度,formal_pass=0（5092_task）
+5093. 行业中性化超额2025逐行业构成审计（续5088）：2025超额+2.5032按行业拆分与剔top行业后，只审计不立过滤。交付 research/helper/5093_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 14:09 2025超额top3行业36笔占82.34%,剔top5翻负-0.2525,只审计不立过滤,formal_pass=0（5093_task）
+5094. 随机分位2025单年剔除审计（续5089）：段2剔2025后分位与超额，只审计。交付 research/helper/5094_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 14:09 段2剔2025分位99.40→75.20超额+1.03→+0.36pp/笔,未校正多重检验,formal_pass=0（5094_task）
+5095. 滑点临界逐年审计（续5090）：seed0临界s按入场年拆分终值贡献，只审计。交付 research/helper/5095_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 14:09 临界处靠2025撑(1.44处贡献+0.7079占净利160.88%),滑点边际各年均匀,formal_pass=0（5095_task）
+5096. 本批汇总：5092-5095打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5096_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 14:09 5092-5095全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5096_task）
+
+## 续写 5097-5101（2026-12-16 14:09）
+5097. W22/W23单笔周放大审计（续5092）：两单笔周逐笔与等权/随机对照及周指数权重效应，只审计。交付 research/helper/5097_task/（report.md+run.py+output.txt，按P2固定表）
+5098. top行业小样本右尾审计（续5093）：公用事业7笔/计算机3笔逐笔构成与剔右尾后，只审计不立过滤。交付 research/helper/5098_task/（report.md+run.py+output.txt，按P2固定表）
+5099. 剔2025后段2逐年分位审计（续5094）：2024/2026分年分位与超额，只审计。交付 research/helper/5099_task/（report.md+run.py+output.txt，按P2固定表）
+5100. 滑点临界2025集中审计（续5095）：2025入场逐月贡献与剔2025临界s，只审计。交付 research/helper/5100_task/（report.md+run.py+output.txt，按P2固定表）
+5101. 本批汇总：5097-5100打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5101_task/（report.md+run.py+output.txt，按P2固定表）
