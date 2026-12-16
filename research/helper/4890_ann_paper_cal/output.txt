@@ -1,0 +1,51 @@
+=== 4890 公告窄门3组纸面跟踪日历与可记账判定 ===
+data=/home/hatch/workspace/data-3y/ashare_mainboard_daily_20231212_20261211.csv.gz
+fields=['date', 'code', 'symbol', 'open', 'high', 'low', 'close', 'volume', 'amount', 'prev_close', 'isST', 'turnover', 'source']
+entry=2026-12-08 hold_trading_days=10 today=2026-12-16 (盘前)
+local_daily_dates>=2026-12-08: ['2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-14', '2026-12-15']
+max_date_in_file>=2026-12-08: 2026-12-15
+
+--- 漏斗: 逐组逐日 (行存在/isST缺失/amount缺失/close在场) ---
+[001239] rows>=2026-12-08=6 entry_rows=1 post_entry_rows=5
+  2026-12-08 row=1 isST=0 amount=present turnover=present close=present source=local_v2_cache
+  2026-12-09 row=1 isST=MISSING amount=MISSING turnover=MISSING close=present source=sina_kline
+  2026-12-10 row=1 isST=MISSING amount=MISSING turnover=MISSING close=present source=sina_kline
+  2026-12-11 row=1 isST=MISSING amount=MISSING turnover=MISSING close=present source=sina_kline
+  2026-12-14 row=1 isST=MISSING amount=MISSING turnover=MISSING close=present source=sina_kline
+  2026-12-15 row=1 isST=MISSING amount=MISSING turnover=MISSING close=present source=sina_kline
+  -> elapsed_post_entry_trading_days=5 elapsed_incl_entry=6 remaining_if_exit_is_10th_post_entry_day=5 remaining_if_exit_is_10th_day_incl_entry=4
+  -> entry_isST_missing=0/1 entry_amount_missing=0/1 post_isST_missing=5/5 post_amount_missing=5/5 post_close_present=5/5
+  -> bookable=NO reason=fail-closed: post-entry isST/amount missing, cannot verify non-ST/liquidity; close presence alone insufficient
+
+[001365] rows>=2026-12-08=6 entry_rows=1 post_entry_rows=5
+  2026-12-08 row=1 isST=0 amount=present turnover=present close=present source=local_v2_cache
+  2026-12-09 row=1 isST=MISSING amount=MISSING turnover=MISSING close=present source=sina_kline
+  2026-12-10 row=1 isST=MISSING amount=MISSING turnover=MISSING close=present source=sina_kline
+  2026-12-11 row=1 isST=MISSING amount=MISSING turnover=MISSING close=present source=sina_kline
+  2026-12-14 row=1 isST=MISSING amount=MISSING turnover=MISSING close=present source=sina_kline
+  2026-12-15 row=1 isST=MISSING amount=MISSING turnover=MISSING close=present source=sina_kline
+  -> elapsed_post_entry_trading_days=5 elapsed_incl_entry=6 remaining_if_exit_is_10th_post_entry_day=5 remaining_if_exit_is_10th_day_incl_entry=4
+  -> entry_isST_missing=0/1 entry_amount_missing=0/1 post_isST_missing=5/5 post_amount_missing=5/5 post_close_present=5/5
+  -> bookable=NO reason=fail-closed: post-entry isST/amount missing, cannot verify non-ST/liquidity; close presence alone insufficient
+
+[002146] rows>=2026-12-08=6 entry_rows=1 post_entry_rows=5
+  2026-12-08 row=1 isST=0 amount=present turnover=present close=present source=local_v2_cache
+  2026-12-09 row=1 isST=MISSING amount=MISSING turnover=MISSING close=present source=sina_kline
+  2026-12-10 row=1 isST=MISSING amount=MISSING turnover=MISSING close=present source=sina_kline
+  2026-12-11 row=1 isST=MISSING amount=MISSING turnover=MISSING close=present source=sina_kline
+  2026-12-14 row=1 isST=MISSING amount=MISSING turnover=MISSING close=present source=sina_kline
+  2026-12-15 row=1 isST=MISSING amount=MISSING turnover=MISSING close=present source=sina_kline
+  -> elapsed_post_entry_trading_days=5 elapsed_incl_entry=6 remaining_if_exit_is_10th_post_entry_day=5 remaining_if_exit_is_10th_day_incl_entry=4
+  -> entry_isST_missing=0/1 entry_amount_missing=0/1 post_isST_missing=5/5 post_amount_missing=5/5 post_close_present=5/5
+  -> bookable=NO reason=fail-closed: post-entry isST/amount missing, cannot verify non-ST/liquidity; close presence alone insufficient
+
+--- 汇总 ---
+groups=3 entry_rows_total=3/3 post_entry_rows_total=15 (3组x每组5)
+post_entry_isST_missing=15/15 post_entry_amount_missing=15/15 post_entry_close_present=15/15
+isST_coverage_post_entry=0/15 amount_coverage_post_entry=0/15
+elapsed_post_entry_days_per_group=[5, 5, 5]
+bookable_groups=0/3
+exit_date: UNVERIFIED - future trading calendar has no local source in daily file; do NOT infer by weekday; exit day cannot be fixed as verified until those dates have rows
+paper_NAV_bookable: NO (all 3 groups fail-closed) ; paper_HOLD_0/30 unchanged per 4885 background
+returns_tested: NO ; formal_pass=0 ; paper_only=YES
+ASSERTIONS: PASS
