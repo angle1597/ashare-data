@@ -1,0 +1,23 @@
+MODE dry_run mock_only network=blocked(socket_guard) order=none
+HEADER cols=37 source=5630_task/slippage_template.csv exact_match=1
+PARSE_VALIDATE_MS 6.224 (mock parse only; live single-ticket latency 未核实)
+CASE mock_ok valid_status=EXAMPLE_NOT_MEASURED_EXCLUDED count_in_30leg=0 bid1=10.4700 ask1=10.4800 bench_mid=10.4750 slip_exec=0.000477
+CASE mock_timeout valid_status=MISSING_TIMEOUT count_in_30leg=0 bid1=blank ask1=blank bench_mid=blank slip_exec=blank
+CASE mock_missing_ask valid_status=MISSING_BID_ASK count_in_30leg=0 bid1=blank ask1=blank bench_mid=blank slip_exec=blank
+CASE mock_zero_bid_sealed_or_suspended valid_status=INVALID_BID_ASK_ZERO count_in_30leg=0 bid1=blank ask1=blank bench_mid=blank slip_exec=blank
+CASE mock_stale_snap_093215 valid_status=INVALID_STALE_SNAP count_in_30leg=0 bid1=blank ask1=blank bench_mid=blank slip_exec=blank
+CASE mock_crossed_book valid_status=INVALID_CROSSED_BOOK count_in_30leg=0 bid1=blank ask1=blank bench_mid=blank slip_exec=blank
+MOCK_OK snap_time=2026-12-17 09:32:02 last_px=10.4800 cum_vol=12345600 cum_amt=129000000.00 bench_mid=10.4750 sim_fill=10.4800 slip_exec=0.000477 drift_vs_sigclose=0.005278 drift_vs_open=0.001434 participation_rate=0.000078
+MISSING_BLANK bid1_vol,ask1_vol,open_vol (5635 local-unavailable, not proxied)
+--- template row (mock_ok, EXAMPLE_NOT_MEASURED) ---
+leg_id,code,side,signal_date,entry_date,cand_count_prev,burst_skip,sig_close,open_px,open_vol,snap_time,last_px,bid1,ask1,bid1_vol,ask1_vol,cum_vol,cum_amt,bench_mid,sim_fill,slip_exec,drift_vs_sigclose,drift_vs_open,day_close,drift_close_vs_bench,sealed_open,suspended,isST_entry,amount_day,note,notional,participation_rate,record_type,count_in_30leg,bench_source,sim_fill_source,valid_status
+EXAMPLE-5638-01,600000,buy,2026-12-16,2026-12-17,,,10.4200,10.4600,,2026-12-17 09:32:02,10.4800,10.4700,10.4800,,,12345600,129000000.00,10.4750,10.4800,0.000477,0.005278,0.001434,,,,,,,EXAMPLE_NOT_MEASURED; mock_dry_run_not_measured; bid1_vol/ask1_vol/open_vol=missing_blank(5635); snap_off_target_s=+2,10000.00,0.000078,EXAMPLE_NOT_MEASURED,0,SINA_0932_MID_BID_ASK,SINA_0932_ASK1,EXAMPLE_NOT_MEASURED_EXCLUDED
+--- fail-closed rows ---
+leg_id,code,side,signal_date,entry_date,cand_count_prev,burst_skip,sig_close,open_px,open_vol,snap_time,last_px,bid1,ask1,bid1_vol,ask1_vol,cum_vol,cum_amt,bench_mid,sim_fill,slip_exec,drift_vs_sigclose,drift_vs_open,day_close,drift_close_vs_bench,sealed_open,suspended,isST_entry,amount_day,note,notional,participation_rate,record_type,count_in_30leg,bench_source,sim_fill_source,valid_status
+EXAMPLE-5638-02,600000,buy,2026-12-16,2026-12-17,,,10.4200,,,,,,,,,,,,,,,,,,,,,,EXAMPLE_NOT_MEASURED; fail_closed=TimeoutError:>3.0s; fields_blank_not_proxied,10000.00,,EXAMPLE_NOT_MEASURED,0,,,MISSING_TIMEOUT
+EXAMPLE-5638-03,600000,buy,2026-12-16,2026-12-17,,,10.4200,,,,,,,,,,,,,,,,,,,,,,EXAMPLE_NOT_MEASURED; fail_closed=bid1='10.470' ask1=''; fields_blank_not_proxied,10000.00,,EXAMPLE_NOT_MEASURED,0,,,MISSING_BID_ASK
+EXAMPLE-5638-04,600000,buy,2026-12-16,2026-12-17,,,10.4200,,,,,,,,,,,,,,,,,,,,,,EXAMPLE_NOT_MEASURED; fail_closed=bid1=0.0 ask1=10.48 (suspended/sealed?); fields_blank_not_proxied,10000.00,,EXAMPLE_NOT_MEASURED,0,,,INVALID_BID_ASK_ZERO
+EXAMPLE-5638-05,600000,buy,2026-12-16,2026-12-17,,,10.4200,,,,,,,,,,,,,,,,,,,,,,EXAMPLE_NOT_MEASURED; fail_closed=snap=2026-12-17 09:32:15 off_target_s=15; fields_blank_not_proxied,10000.00,,EXAMPLE_NOT_MEASURED,0,,,INVALID_STALE_SNAP
+EXAMPLE-5638-06,600000,buy,2026-12-16,2026-12-17,,,10.4200,,,,,,,,,,,,,,,,,,,,,,EXAMPLE_NOT_MEASURED; fail_closed=bid1=10.49 ask1=10.48; fields_blank_not_proxied,10000.00,,EXAMPLE_NOT_MEASURED,0,,,INVALID_CROSSED_BOOK
+SUMMARY cases=6 ok_mock=1 fail_closed=5 counted_in_30leg=0 paper=0/30
+formal_pass=0
