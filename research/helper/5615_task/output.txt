@@ -1,0 +1,19 @@
+SHA GATE PASSED v2
+v2 T=1500 N=3446 window 2021-01-04..2026-11-30
+KEYS cache=['C', 'H', 'L', 'O', 'V', 'days', 'syms'] bs=['amt', 'close_bs', 'days', 'isST', 'syms']
+FIN_FIELDS_IN_62=none (engine loads only OCHLV + bs.isST; no eps/fin/pubDate/report-period field)
+62 pool baseline=6258
+WINDOW_ENDPOINTS r20=Cf[u]/Cf[u-20]-1 amt20=mean(AMT[u-19..u]) hi60=max(Hf[u-59..u]) off60=Cf[u]/hi60[u]-1 bad60=sum(bad[u-60..u]) nhist=cumsum(traded[..u]) ALL_END_AT_u
+DERIVE_REPLICA_MATCHES_ENGINE=all_fields
+PREFIX_INVARIANCE K=700 date=2023-08-17 fields+elig+mask rows<K identical after truncating source at K: PASS
+PREFIX_INVARIANCE K=1100 date=2025-04-16 fields+elig+mask rows<K identical after truncating source at K: PASS
+FUNNEL nonburst mask[t-1]=6388 -> &traded[t]=6387 -> &elig[t]=6382 -> &~luS[t]=6258 (luS_excluded=124) burst_days_skipped=42 mask_on_burst_days=2035
+ELIG_T_FAIL_BREAKDOWN among mask[t-1]&traded[t] (overlaps possible): {'Cf_lt3': 5, 'ISST': 0, 'bad60': 0, 'bad_today': 0, 'nhist': 0, 'r20_nan': 0, 'off60_nan': 0, 'amt20': 0, 'main': 0} total_fail=5
+SAME_CLOSE_FILTER_REMOVED total=129 of mask[t-1]&traded[t]=6387 (2.0197%); elig[t] part=5, luS[t] part=124
+TRADES seeds=30 cost=0.005 terminal_med=2.7307 p10=2.1614 p90=3.7849 trades_med=911 entry_luS_trades=0
+EXIT deferred_beyond_entry+10 med=6/seed forced_exit_at_e med=1/seed forced_e_despite_halt_or_dnS_total30seeds=0
+ASSERT reproduce_5601_baseline_med@0.5%=2.7307 OK
+LAG_SUMMARY mask/burst max_source_row=t-1 (available after t-1 close); traded[t]/elig[t]/luS[t] max_source_row=t; entry_price=P_coarse[t] (t close) lag=0; exit dnS/traded[ex] vs exit_price=P_coarse[ex] lag=0; no source row > decision row anywhere in engine
+ELAPSED_SEC 11.6
+formal_pass=0
+DONE 5615
