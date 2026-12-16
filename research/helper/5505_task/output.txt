@@ -1,0 +1,23 @@
+5505 hub-hub HHI excess composition audit (续5500) formal_pass=0 audit-only
+transit=[8, 7, 4, 4, 4, 2, 2, 2] sum=33 HHI=173/1089=0.158861 eff=6.294798 self_HHI=0.125000 net=295/8712=0.033861
+
+TITLE CORRECTION:
+  hub excess = 2527/34848 = 0.072515 ; excess/HHI = 2527/5536 = 0.456467  (NOT 0.653179)
+  hub contrib = 113/1089 = 0.103765 ; contrib/HHI = 113/173 = 0.653179  (= title 0.653179)
+  0.653179 decomposes: uniform baseline 1/32=0.031250 (0.196712 of HHI) + excess 0.072515 (0.456467 of HHI)
+
+PER-EDGE (hub-hub):
+edge                    E transit     share  dev_vs_u   contrib    excess excess_in_hub excess/HHI contrib/HHI excess/net excess/unif excess/contrib
+sh603709-sh603042       9       8  0.242424  0.117424  0.058770  0.043145      0.594974   0.271586    0.369942   1.274153    2.761249       0.734131
+sh603709-sh600202       8       7  0.212121  0.087121  0.044995  0.029370      0.405026   0.184881    0.283237   0.867373    1.879706       0.652742
+hub-hub sum            17      15  0.454545  0.204545  0.103765  0.072515      1.000000   0.456467    0.653179   2.141525    2.320478       0.698838
+hub-leaf sum(6)        24      18  0.545455 -0.204545  0.055096 -0.038654            --  -0.243316    0.346821  -1.141525          --             --
+
+EXCESS DECOMPOSITION excess = dev^2 + 2*u*dev  (dev = share - 1/8):
+  sh603709-sh603042 dev=31/264=0.117424 dev^2=0.013788 (0.319588 of own excess) 2u*dev=0.029356 (0.680412) sum=0.043145
+  sh603709-sh600202 dev=23/264=0.087121 dev^2=0.007590 (0.258427 of own excess) 2u*dev=0.021780 (0.741573) sum=0.029370
+  pooled dev^2=745/34848=0.021379 (0.294816 of hub excess) 2u*dev sum=9/176=0.051136 (0.705184)
+
+checks: sum(contrib)=HHI True; hub_excess+leaf_excess=net True; excess/HHI+uniform/HHI=contrib/HHI True
+leaf offset: leaf_excess=-0.038654 = -1.141525 x net; hub excess = 2.141525 x net (>1 due to offset)
+formal_pass=0 (audit only; no filter, no threshold scan, freeze unchanged)
