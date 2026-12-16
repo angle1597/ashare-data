@@ -5986,11 +5986,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5400. K1随机命中率(10日+50%≈0.22%)用最新面板复算并逐年拆分。交付 research/helper/5400_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:20 K1最新面板原口径0.217300%(1795/826048)、T+1可执行0.264704%,逐年2023最低0.106950%/2024最高0.288560%,formal_pass=0（5400_task）
 5401. 扣0.5%成本后各主线终值中位复核表：列R1/R2/R3与已冻结候选，逐一标是否达2倍线。交付 research/helper/5401_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:20 扣0.5%仅冻结62名义达2倍2.7307(篮子中位样本内纸面0/30),548=1.9259/632=1.5274/R3重建1.230/R2最高0.7065/R1=0.0037均未达,口径不可比,formal_pass=0（5401_task）
 5402. 滚动样本外复核：117号主线按12个月窗口滚动，列每窗口收益与t值。交付 research/helper/5402_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:20 W4 12月滚动84窗@0.5% 78/84>1但周t仅6/84>2,最新窗0.9952/t=-0.01、2026信号86笔衰减坐实维持观察,formal_pass=0（5402_task）
-5403. 参数邻域扫描：R3主线关键阈值±20%九宫格终值热力表。交付 research/helper/5403_task/（report.md+run.py+output.txt，按P2固定表）
-5404. 滑点压力测试：成交价劣于信号价0.3%/0.5%/1%三档，终值与回撤。交付 research/helper/5404_task/（report.md+run.py+output.txt，按P2固定表）
-5405. 资金容量估算：按个股日成交额5%上限，100万/500万/1000万三档可成交比例。交付 research/helper/5405_task/（report.md+run.py+output.txt，按P2固定表）
-5406. 退市股样本核对：回测样本含退市股数量与退市前最后20日处理方式。交付 research/helper/5406_task/（report.md+run.py+output.txt，按P2固定表）
-5407. 剔真实ST核对：ST起止日期来源与缺口期(2026-12-09后)对结论的影响上界。交付 research/helper/5407_task/（report.md+run.py+output.txt，按P2固定表）
+5403. 参数邻域扫描：R3主线关键阈值±20%九宫格终值热力表。交付 research/helper/5403_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:28 R3冻结panic≥50/移动止盈3%九宫格@0.5%止盈轴平坦panic轴敏感且冻结50为局部低谷,中心格9y=0.9959 vs v2=1.2302数据版差更大周t≈0邻域不稳健不选优,formal_pass=0（5403_task）
+5404. 滑点压力测试：成交价劣于信号价0.3%/0.5%/1%三档，终值与回撤。交付 research/helper/5404_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:28 单边滑点两边计0.3%压62/W4终值中位至1.3984/1.5322、0.5%压穿1.0,632临界滑点0.117%<0.15%杀线跌破1.44,仅低换手548单边1%仍1.1179,formal_pass=0（5404_task）
+5405. 资金容量估算：按个股日成交额5%上限，100万/500万/1000万三档可成交比例。交付 research/helper/5405_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:28 5%成交额上限100万三池基本全可成交(62八槽100%/548 94.77%/632 100%),1000万降至65.39%/23.53%/37.14%,中位容量1289.2/425.4/619.2万瓶颈单槽全仓,formal_pass=0（5405_task）
+5406. 退市股样本核对：回测样本含退市股数量与退市前最后20日处理方式。交付 research/helper/5406_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:28 9y面板含退市203只全曾成交最后20日中位-34.1%末价中位0.42元,引擎前填冻结+顺延不写零,剔退市等权虚高13.2%(1.5042 vs 1.3287),formal_pass=0（5406_task）
+5407. 剔真实ST核对：ST起止日期来源与缺口期(2026-12-09后)对结论的影响上界。交付 research/helper/5407_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:28 isST溯源Baostock逐日标志转换1117次滞后中位0日厂商口径未核实,缺口19146行误纳期望约829~857股日上界19146,62/548/632纸面0/30 HOLD成立,formal_pass=0（5407_task）
 5408. 涨停买不进约束敏感性：封死判定阈值0.1%/0.3%/0.5%三档。交付 research/helper/5408_task/（report.md+run.py+output.txt，按P2固定表）
 5409. 按月份季节性拆分：主线收益在各自然月的分布与t值。交付 research/helper/5409_task/（report.md+run.py+output.txt，按P2固定表）
 5410. 市值分组(小/中/大三档)拆分主线收益与回撤。交付 research/helper/5410_task/（report.md+run.py+output.txt，按P2固定表）
