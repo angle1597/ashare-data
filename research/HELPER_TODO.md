@@ -5898,3 +5898,26 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5333. V缺失段vm=1四只构成审计（续5328）：vm=1的4只段前V=0编码段长与vm>1的40只对照，只审计不立过滤。交付 research/helper/5333_task/（report.md+run.py+output.txt，按P2固定表）
 5334. 纸面HOLD数据门复核10：isST/amount缺口最新行数与解冻条件，只记录。交付 research/helper/5334_task/（report.md+run.py+output.txt，按P2固定表）
 5335. 本批汇总：5331-5334打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5335_task/（report.md+run.py+output.txt，按P2固定表）
+
+5336. 62冷门池逐周命中率稳定性：按周统计候选命中/封死/买不进占比，分两段，只记录事实，数字取自脚本输出。交付 research/helper/5336_task/（report.md+run.py+output.txt，按P2固定表）
+5337. 主板等权基准K2复跑：用最新数据重算2021-01～2026-11终值，核对1.41–1.44倍并说明偏差，只记录事实，数字取自脚本输出。交付 research/helper/5337_task/（report.md+run.py+output.txt，按P2固定表）
+5338. K1随机命中率复跑：10日+50%事件随机命中率重算，约0.22%，并解释0.221% vs 0.217%，只记录事实，数字取自脚本输出。交付 research/helper/5338_task/（report.md+run.py+output.txt，按P2固定表）
+5339. 退市股覆盖审计：逐年退市股在样本中的覆盖数与缺失清单，只记录事实，数字取自脚本输出。交付 research/helper/5339_task/（report.md+run.py+output.txt，按P2固定表）
+5340. 真实ST剔除时点审计：ST戴帽/摘帽日与样本剔除日对齐检查，只记录事实，数字取自脚本输出。交付 research/helper/5340_task/（report.md+run.py+output.txt，按P2固定表）
+5341. 涨停封死买不进比例分年：候选当日涨停封死比例分年统计，只记录事实，数字取自脚本输出。交付 research/helper/5341_task/（report.md+run.py+output.txt，按P2固定表）
+5342. 滑点0.25/0.5/1%敏感性汇总：所有已交付策略三档成本终值中位对照表，只记录事实，数字取自脚本输出。交付 research/helper/5342_task/（report.md+run.py+output.txt，按P2固定表）
+5343. 参数邻域稳定性：对最优策略参数±20%网格，看终值热力表，只记录事实，数字取自脚本输出。交付 research/helper/5343_task/（report.md+run.py+output.txt，按P2固定表）
+5344. 滚动样本外复评：对过线候选做12个月滚动样本外并汇报，只记录事实，数字取自脚本输出。交付 research/helper/5344_task/（report.md+run.py+output.txt，按P2固定表）
+5345. 资金容量估算：按候选日成交额的1%/5%上限估算可容纳资金，只记录事实，数字取自脚本输出。交付 research/helper/5345_task/（report.md+run.py+output.txt，按P2固定表）
+5346. 按周等权t值复算：对三主线重算按周等权t值，核对报告值，只记录事实，数字取自脚本输出。交付 research/helper/5346_task/（report.md+run.py+output.txt，按P2固定表）
+5347. 最近财报不亏过滤效果：加过滤前后终值与回撤对比，只记录事实，数字取自脚本输出。交付 research/helper/5347_task/（report.md+run.py+output.txt，按P2固定表）
+5348. 价格≥3元过滤效果：加过滤前后对比，只记录事实，数字取自脚本输出。交付 research/helper/5348_task/（report.md+run.py+output.txt，按P2固定表）
+5349. T+1开盘成交vs收盘成交对照：两种成交假设下终值差，只记录事实，数字取自脚本输出。交付 research/helper/5349_task/（report.md+run.py+output.txt，按P2固定表）
+5350. 牛熊分段表现：分2021-22/2023-24/2025-26三段，只记录事实，数字取自脚本输出。交付 research/helper/5350_task/（report.md+run.py+output.txt，按P2固定表）
+5351. 最大回撤与恢复期：各主线回撤深度及恢复天数，只记录事实，数字取自脚本输出。交付 research/helper/5351_task/（report.md+run.py+output.txt，按P2固定表）
+5352. 随机对照组1000次：随机选股同持仓规则的终值分布，给分位，只记录事实，数字取自脚本输出。交付 research/helper/5352_task/（report.md+run.py+output.txt，按P2固定表）
+5353. 信号拥挤度与换手：候选当日换手率分布与结果关系，只记录事实，数字取自脚本输出。交付 research/helper/5353_task/（report.md+run.py+output.txt，按P2固定表）
+5354. 行业集中度审计：候选行业分布，是否单一行业驱动，只记录事实，数字取自脚本输出。交付 research/helper/5354_task/（report.md+run.py+output.txt，按P2固定表）
+5355. 小市值偏差剔除：剔除市值最小20%后结论是否成立，只记录事实，数字取自脚本输出。交付 research/helper/5355_task/（report.md+run.py+output.txt，按P2固定表）
+5356. 数据缺口清单：isST/amount等缺口最新状态与影响项，只记录事实，数字取自脚本输出。交付 research/helper/5356_task/（report.md+run.py+output.txt，按P2固定表）
+5357. 本批汇总：打勾情况、过线候选状态（无则明说），更新DAILY，只记录事实，数字取自脚本输出。交付 research/helper/5357_task/（report.md+run.py+output.txt，按P2固定表）
