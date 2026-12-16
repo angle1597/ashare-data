@@ -1,0 +1,81 @@
+LEDGER_SRC /home/hatch/workspace/goals/goal-4/hidden_files/helper-1147/5017_62_ledger_export/ledger_62_seed0.csv bytes 75253
+ROWS total=916 closed=913 open_excluded=3
+DEF loss=net<=0 win=net>0 cand=cand_prev_day(signal-day candidates, burst>20 skipped) cand_min=1 cand_max=19 cand_gt20=0 cand_eq0=0
+ENTRY_DAY days=614 days_multi_cand_values=0
+
+-- RECONCILE 5027 --
+PERIOD 2021-25 n=787 net_mean=+0.012578 win=0.5159 avg_win=+0.070969 avg_loss=-0.049645 med_loss=-0.037309 weeks=223 week_t=+2.211
+PERIOD 2026 n=126 net_mean=-0.009595 win=0.3889 avg_win=+0.070177 avg_loss=-0.060359 med_loss=-0.050175 weeks=39 week_t=-1.290
+5027_REF 2026 n=126 net_mean=-0.009595 win=0.3889 avg_loss=-0.060359 med_loss=-0.050175 | 2021-25 n=787 net_mean=+0.012578 win=0.5159 avg_loss=-0.049645 med_loss=-0.037309
+
+-- CAND DIST: period x all/loss/win (trade-level; same entry day repeats cand) --
+DIST 2021-25_all n=787 cand_mean=6.1144 cand_med=5.0 p25=3.00 p75=8.00 p90=13.00 max=19 share_ge11=0.1537 share_ge16=0.0457 share_le5=0.5680 bins 1-5:447(0.5680) 6-10:219(0.2783) 11-15:85(0.1080) 16-20:36(0.0457)
+DIST 2021-25_loss n=381 cand_mean=6.4147 cand_med=5.0 p25=3.00 p75=8.00 p90=13.00 max=18 share_ge11=0.1759 share_ge16=0.0604 share_le5=0.5302 bins 1-5:202(0.5302) 6-10:112(0.2940) 11-15:44(0.1155) 16-20:23(0.0604)
+DIST 2021-25_win n=406 cand_mean=5.8325 cand_med=5.0 p25=3.00 p75=8.00 p90=12.00 max=19 share_ge11=0.1330 share_ge16=0.0320 share_le5=0.6034 bins 1-5:245(0.6034) 6-10:107(0.2635) 11-15:41(0.1010) 16-20:13(0.0320)
+DIST 2026_all n=126 cand_mean=5.7460 cand_med=5.0 p25=3.00 p75=7.00 p90=12.00 max=17 share_ge11=0.1111 share_ge16=0.0397 share_le5=0.5873 bins 1-5:74(0.5873) 6-10:38(0.3016) 11-15:9(0.0714) 16-20:5(0.0397)
+DIST 2026_loss n=77 cand_mean=5.5065 cand_med=5.0 p25=3.00 p75=7.00 p90=9.00 max=17 share_ge11=0.0909 share_ge16=0.0130 share_le5=0.5844 bins 1-5:45(0.5844) 6-10:25(0.3247) 11-15:6(0.0779) 16-20:1(0.0130)
+DIST 2026_win n=49 cand_mean=6.1224 cand_med=5.0 p25=4.00 p75=7.00 p90=13.40 max=17 share_ge11=0.1429 share_ge16=0.0816 share_le5=0.5918 bins 1-5:29(0.5918) 6-10:13(0.2653) 11-15:3(0.0612) 16-20:4(0.0816)
+
+-- DIFFS cand_mean / share_ge11 / share_ge16 --
+DIFF_all 2026minus2021-25 mean=-0.3683 med=+0.0 ge11=-0.0426 ge16=-0.0061 le5=+0.0193
+DIFF_loss 2026minus2021-25 mean=-0.9082 med=+0.0 ge11=-0.0849 ge16=-0.0474 le5=+0.0542
+DIFF_win 2026minus2021-25 mean=+0.2899 med=+0.0 ge11=+0.0099 ge16=+0.0496 le5=-0.0116
+LOSSminusWIN 2021-25 mean=+0.5822 med=+0.0 ge11=+0.0428 ge16=+0.0283
+LOSSminusWIN 2026 mean=-0.6160 med=+0.0 ge11=-0.0519 ge16=-0.0686
+
+-- PER-YEAR cand (all/loss/win mean, loss ge11) --
+YEAR 2021 n=128 cand_all_mean=4.3359 cand_loss_mean=4.6230 cand_win_mean=4.0746 loss_share_ge11=0.0328 all_share_ge11=0.0234 avg_loss=-0.046897 share_loss=0.4766
+YEAR 2022 n=167 cand_all_mean=6.9401 cand_loss_mean=6.4886 cand_win_mean=7.4430 loss_share_ge11=0.1705 all_share_ge11=0.2216 avg_loss=-0.051795 share_loss=0.5269
+YEAR 2023 n=162 cand_all_mean=5.8272 cand_loss_mean=5.9268 cand_win_mean=5.7250 loss_share_ge11=0.1098 all_share_ge11=0.1111 avg_loss=-0.044604 share_loss=0.5062
+YEAR 2024 n=146 cand_all_mean=7.2397 cand_loss_mean=8.3553 cand_win_mean=6.0286 loss_share_ge11=0.3947 all_share_ge11=0.2534 avg_loss=-0.064979 share_loss=0.5205
+YEAR 2025 n=184 cand_all_mean=5.9620 cand_loss_mean=6.3514 cand_win_mean=5.7000 loss_share_ge11=0.1486 all_share_ge11=0.1413 avg_loss=-0.039189 share_loss=0.4022
+YEAR 2026 n=126 cand_all_mean=5.7460 cand_loss_mean=5.5065 cand_win_mean=6.1224 loss_share_ge11=0.0909 all_share_ge11=0.1111 avg_loss=-0.060359 share_loss=0.6111
+
+-- BY CAND BIN x PERIOD (within-bin outcome) --
+BIN 2021-25 1-5 n=447 share_period=0.5680 net_mean=+0.014890 win=0.5481 n_loss=202 share_of_period_losses=0.5302 avg_loss=-0.052852 med_loss=-0.041944
+BIN 2021-25 6-10 n=219 share_period=0.2783 net_mean=+0.014302 win=0.4886 n_loss=112 share_of_period_losses=0.2940 avg_loss=-0.039970 med_loss=-0.031902
+BIN 2021-25 11-15 n=85 share_period=0.1080 net_mean=+0.004894 win=0.4824 n_loss=44 share_of_period_losses=0.1155 avg_loss=-0.046440 med_loss=-0.036298
+BIN 2021-25 16-20 n=36 share_period=0.0457 net_mean=-0.008475 win=0.3611 n_loss=23 share_of_period_losses=0.0604 avg_loss=-0.074714 med_loss=-0.041723
+BIN 2026 1-5 n=74 share_period=0.5873 net_mean=-0.010149 win=0.3919 n_loss=45 share_of_period_losses=0.5844 avg_loss=-0.069683 med_loss=-0.065976
+BIN 2026 6-10 n=38 share_period=0.3016 net_mean=-0.015657 win=0.3421 n_loss=25 share_of_period_losses=0.3247 avg_loss=-0.048972 med_loss=-0.045719
+BIN 2026 11-15 n=9 share_period=0.0714 net_mean=-0.014262 win=0.3333 n_loss=6 share_of_period_losses=0.0779 avg_loss=-0.045050 med_loss=-0.045006
+BIN 2026 16-20 n=5 share_period=0.0397 net_mean=+0.053082 win=0.8000 n_loss=1 share_of_period_losses=0.0130 avg_loss=-0.017320 med_loss=-0.017320
+
+-- BY CAND BIN POOLED 2021-26 --
+BIN pooled 1-5 n=521 net_mean=+0.011334 win=0.5259 avg_loss=-0.055919
+BIN pooled 6-10 n=257 net_mean=+0.009872 win=0.4669 avg_loss=-0.041613
+BIN pooled 11-15 n=94 net_mean=+0.003060 win=0.4681 avg_loss=-0.046273
+BIN pooled 16-20 n=41 net_mean=-0.000968 win=0.4146 avg_loss=-0.072322
+
+-- REWEIGHT DECOMPOSITION (bins 1-5/6-10/11-15/16-20) --
+REWEIGHT loss values=2026 shares=2021-25 result=-0.057589 1-5:share0.5302x-0.069683 6-10:share0.2940x-0.048972 11-15:share0.1155x-0.045050 16-20:share0.0604x-0.017320
+REWEIGHT loss values=2021-25 shares=2026 result=-0.048454 1-5:share0.5844x-0.052852 6-10:share0.3247x-0.039970 11-15:share0.0779x-0.046440 16-20:share0.0130x-0.074714
+DECOMP avg_loss actual2021-25=-0.049645 actual2026=-0.060359 gap=-0.010714 2026atPriorLossBinShares=-0.057589 composition_part=-0.002770 within_part=-0.007944 | priorAt2026Shares=-0.048454 composition_alt=+0.001191
+REWEIGHT all values=2026 shares=2021-25 result=-0.009234 1-5:share0.5680x-0.010149 6-10:share0.2783x-0.015657 11-15:share0.1080x-0.014262 16-20:share0.0457x+0.053082
+REWEIGHT all values=2021-25 shares=2026 result=+0.013072 1-5:share0.5873x+0.014890 6-10:share0.3016x+0.014302 11-15:share0.0714x+0.004894 16-20:share0.0397x-0.008475
+DECOMP net_mean actual2021-25=+0.012578 actual2026=-0.009595 gap=-0.022173 2026atPriorBinShares=-0.009234 composition_part=-0.000361 within_part=-0.021812 | priorAt2026Shares=+0.013072
+
+-- CORR cand vs net (descriptive, overlapping holds, no significance claim) --
+CORR 2021-25_all n=787 pearson=-0.0477 spearman=-0.0418
+CORR 2021-25_loss n=381 pearson=+0.0041 spearman=+0.1062
+CORR 2026_all n=126 pearson=+0.0804 spearman=+0.0683
+CORR 2026_loss n=77 pearson=+0.2199 spearman=+0.1928
+CORR pooled_all n=913 pearson=-0.0284 spearman=-0.0251
+CORR pooled_loss n=458 pearson=+0.0426 spearman=+0.1222
+
+-- ENTRY-DAY LEVEL (distinct entry_date, cand once per day) --
+DAY 2021-25 entry_days=530 cand_mean=5.5057 cand_med=4.0 share_ge11=0.1245 days_with_loss=290 cand_mean_days_with_loss=5.7034 allwin_days=240 cand_mean_allwin_days=5.2667 entries_per_day=1.4849
+DAY 2026 entry_days=84 cand_mean=5.2024 cand_med=5.0 share_ge11=0.0833 days_with_loss=60 cand_mean_days_with_loss=5.3833 allwin_days=24 cand_mean_allwin_days=4.7500 entries_per_day=1.5000
+
+-- 2026 LOSS WORST10 cand --
+WORST10_2026 sz001225 2026-05-25 net=-0.2384 cand=2 ; sz001259 2026-09-22 net=-0.1715 cand=5 ; sh600983 2026-06-05 net=-0.1688 cand=1 ; sz000679 2026-03-09 net=-0.1351 cand=9 ; sh605186 2026-09-23 net=-0.1349 cand=5 ; sh600846 2026-03-12 net=-0.1262 cand=3 ; sz000731 2026-06-12 net=-0.1218 cand=3 ; sh603215 2026-07-10 net=-0.1157 cand=2 ; sh605086 2026-04-10 net=-0.1095 cand=7 ; sh603848 2026-05-14 net=-0.1064 cand=5
+WORST10_2026 cand_mean=4.2000 vs all2026loss cand_mean=5.5065
+
+-- P2_REF along 5027/5024/5017, NOT recomputed here --
+P2_REF sample=913closed+3open entry_weeks262 entry_days614closed unique_codes557 span_entry2021-03-31..2026-11-16 exit_to2026-11-30 window2021-01-04..2026-11-30
+P2_REF cost_terminal_median_0.25/0.5/1pct=3.5975/2.7307/1.5725 p10p90_0.5pct=2.1614/3.7849 maxdd_30seed_med=-0.2797 seed0=-0.3266 (5017)
+P2_REF seg2021-23 n457 net_mean+0.72% win49.5% week_t+0.69 seg2024-26 n456 net_mean+1.18% win50.2% week_t+1.30 (5023 entry-year)
+P2_REF yearly_net_mean/win/week_t 2021:+1.41%/52.3%/+1.89 2022:+0.38%/47.3%/-0.48 2023:+0.53%/49.4%/-0.05 2024:+0.71%/48.0%/+0.06 2025:+3.03%/59.8%/+2.95 2026:-0.96%/38.9%/-1.29 (5023)
+P2_REF burst>20 signal_days42/1430 cand_share_on_burst0.2415 burst_by_year2021=0,2022=1,2023=1,2024=36,2025=2,2026=2 ledger_cand_prev_max19 entries_cand16_20=41 (5024, incl open)
+
+formal_pass=0
