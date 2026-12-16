@@ -1,0 +1,44 @@
+MODE acceptance_only no_merge no_real_fetch no_order repo_readonly=angle1597/ashare-data
+CHECK src5638_exists ok=True /home/hatch/workspace/5638_task/run.py
+SRC5638 sha256=56e14a6bb68582e695aecfb85032d64bd7a8cb74141441e557450125962acf82 lines=237
+ANCHOR import_io_line=[21] stub_line=[231] main_line=[223] fetch_def_line=[41] build_row_line=[75]
+CHECK anchor_import_unique ok=True
+CHECK anchor_stub_unique ok=True
+CHECK stub_premise_main_no_fetch ok=True main_calls=['ZoneInfo', 'abs', 'dry_run', 'print']
+CHECK window_gate_0932_pm5 ok=True
+CHECK live_stub_exit2_no_csv ok=True exit=2 out='REFUSE live outside 09:32:00+-5s window now=06:40:07'
+CHECK dryrun_5638_6cases ok=True exit=0
+PATCH hunks=2 lines_added=26 lines_removed=2 patched_lines=261 patched_sha256=c848745450aaabd34e2478cd2a869a0c313fdbfdb31b455cab3e5e82e302c367
+HUNK @@ -19,6 +19,7 @@
+HUNK @@ -228,8 +229,31 @@
+CHECK patch_2hunk_plus26_minus2 ok=True
+CHECK patched_main_calls_fetch_once ok=True
+CHECK patched_stub_gone ok=True
+CHECK rollback_reverse_patch_restores_sha ok=True restored_sha256=56e14a6bb68582e695aecfb85032d64bd7a8cb74141441e557450125962acf82
+CHECK guard_window_retained ok=True
+CHECK guard_no_retry_loop ok=True
+CHECK guard_fail_closed_generic_exc ok=True
+CHECK guard_record_type_default ok=True
+CHECK guard_exit_codes_0_2_3 ok=True
+CHECK guard_print_only_no_ledger_write ok=True
+CHECK guard_single_ticket_args ok=True
+CHECK pat_5648_report.md ok=True status=200 blob_sha=282553f37d814e35a6e570b47964b772dcaa2b2f
+CHECK pat_5648_run.py ok=True status=200 blob_sha=a56cca30bd440ac9acc6619aba04100f43879ba9
+CHECK pat_5648_output.txt ok=True status=200 blob_sha=656b2dfd37a7c49cd2ac08868080045ece6861f9
+CHECK 5648_report_has[2 hunk] ok=True
+CHECK 5648_report_has[7/7] ok=True
+CHECK 5648_report_has[formal_pass=0] ok=True
+CHECK 5648_report_has[未核实] ok=True
+CHECK 5648_report_has[count_in_30leg=0] ok=True
+CHECK 5648_report_has[patch_merged_to_source=False] ok=True
+CHECK 5648_report_has[SNAP_RECORD_TYPE] ok=True
+CHECK 5648_report_plus26_minus2 ok=True
+CHECK 5648_output_summary ok=True
+CHECK 5648_output_patch_line ok=True
+CHECK 5648_output_readiness ok=True
+CHECK 5648_recorded_src_sha_matches_local ok=True
+CHECK 5648_wiring_text_matches_reconstruction ok=True
+CHECK repo_5638_src_equals_local ok=True status=200 blob_sha=f3ed6b35ec21ce41435f9f0e089eaaa35ba31b73
+CHECK src5638_unchanged_after ok=True
+SUMMARY checks_failed=0 failed=[] counted_in_30leg=0 paper=0/30 patch_merged=False live_measured=False endpoint_reachability=未核实
+formal_pass=0
