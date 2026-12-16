@@ -5800,11 +5800,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5258. 本批汇总：5254-5257打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5258_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 19:03 5254-5257全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5258_task）
 
 ## 续写 5259-5263（2026-12-16 19:03）
-5259. classify降级L1间接一致组合审计（续5254）：D1/D2单缺时强旁证组合的升级边界与同源禁叠加，只记录不改源不分类。交付 research/helper/5259_task/（report.md+run.py+output.txt，按P2固定表）
-5260. 62候选12月贴线两笔原始值邻居构成审计（续5255）：失败邻居12名原始值分布与两笔原始距对照，只审计不改冻结。交付 research/helper/5260_task/（report.md+run.py+output.txt，按P2固定表）
-5261. 548/632整手残差f分布构成审计（续5256）：f<1逐笔分布与N_eff缺口份额敏感性，只审计。交付 research/helper/5261_task/（report.md+run.py+output.txt，按P2固定表）
-5262. distinct低频A组余4笔删次大笔构成审计（续5257）：删sh603895后余3笔r/entered与B组对照，只审计不立过滤。交付 research/helper/5262_task/（report.md+run.py+output.txt，按P2固定表）
-5263. 本批汇总：5259-5262打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5263_task/（report.md+run.py+output.txt，按P2固定表）
+5259. classify降级L1间接一致组合审计（续5254）：D1/D2单缺时强旁证组合的升级边界与同源禁叠加，只记录不改源不分类。交付 research/helper/5259_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 19:13 D1强旁证组合上限L1间接一致(可计最多2组:tq与ei空值型同源计1组、参与拆分已绑定计1组/未绑定0组,总数/other/月分片同族只作门禁,互斥降L2不取多数),D2上限L1'口径直证/时间链未核实,26合成向量无一升级L0,formal_pass=0（5259_task）
+5260. 62候选12月贴线两笔原始值邻居构成审计（续5255）：失败邻居12名原始值分布与两笔原始距对照，只审计不改冻结。交付 research/helper/5260_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 19:13 两笔名次贴线同构(距边界均12名/恶化13名翻转)但邻居结构不同:sz001223恶化12名跨0.1786pp回撤首个失败距0.1830pp,sh603900恶化12名仅跨0.0685pp涨幅首个失败距0.0892pp,回撤pp与涨幅pp不可换算,52名邻居无12月候选,不立过滤,formal_pass=0（5260_task）
+5261. 548/632整手残差f分布构成审计（续5256）：f<1逐笔分布与N_eff缺口份额敏感性，只审计。交付 research/helper/5261_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 19:13 f高位集中左尾由高价股整手残差拉出(corr(f,o)=-0.7128/-0.8048,中位对top5占残差36.3%/29.7%),f下限0.90只收窄N_eff缺口18.6%/6.5%、残差减半约35%(构成算术非可实现收益),formal_pass=0（5261_task）
+5262. distinct低频A组余4笔删次大笔构成审计（续5257）：删sh603895后余3笔r/entered与B组对照，只审计不立过滤。交付 research/helper/5262_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 19:13 A余4删次大笔sh603895(r=0.4013)后余3笔r中位0.3191/entered中位3.0对B组0.2865/24.0,r中位差+0.0326均值差+0.0347,累计删去全A r和76.99%,只审计不立过滤,formal_pass=0（5262_task）
+5263. 本批汇总：5259-5262打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5263_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 19:13 5259-5262全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5263_task）
 
 5264. 62候选池逐月纸面跟踪账本：12月每日09:32信号、T+1成交可行性、涨停封死标记，只记录。交付 research/helper/5264_task/（report.md+run.py+output.txt，按P2固定表）
 5265. R1池内分流参数邻域：阈值±20%九宫格，扣0.5%终值中位与两段表。交付 research/helper/5265_task/（report.md+run.py+output.txt，按P2固定表）
