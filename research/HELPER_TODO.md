@@ -5728,10 +5728,10 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5204. 62池等权vs市值加权vs流动性加权，扣0.5%，终值与回撤。交付 research/helper/5204_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 17:38 @0.5%等权/市值代理(无PIT股本未核实)/流动性加权终值中位2.9498/2.9289/2.9580回撤-0.2467/-0.2585/-0.2517,配对差约1%量级加权不改变结论,formal_pass=0（5204_task）
 5205. 62池最近12个月样本外：2025-12至2026-11单独表，含最差月与最大回撤。交付 research/helper/5205_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 17:38 最近12月伪OOS连续NAV切片终值中位0.9476@0.5%(等权0.8563)最差月2026-06 -12.18%最大回撤-25.19%周超额t=0.47不显著,formal_pass=0（5205_task）
 5206. 62池最差10笔与最好10笔拆解：去掉最好10笔后终值，是否靠少数妖股。交付 research/helper/5206_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 17:38 最好10笔占1.1%笔数贡献净利润71.7%,去之终值中位2.7307→1.5960(0/30种子<1)周超额t→0.1098,去最好30笔0.9546,靠右尾但非只靠10笔撑住不亏,formal_pass=0（5206_task）
-5207. 62池入场时点：开盘/10点/收盘买入三种，T+1与涨停约束下终值比较。交付 research/helper/5207_task/（report.md+run.py+output.txt，按P2固定表）
-5208. 62池候选今日名单：按定稿规则列最新候选（名称+理由+是否涨停买不进），存research/helper/候选_日期.md，纸面。交付 research/helper/5208_task/（report.md+run.py+output.txt，按P2固定表）
-5209. 主板等权基准复核K2：重算2021-01～2026-11终值，应在1.41–1.44倍，写出与此前数字差异来源。交付 research/helper/5209_task/（report.md+run.py+output.txt，按P2固定表）
+5207. 62池入场时点：开盘/10点/收盘买入三种，T+1与涨停约束下终值比较。交付 research/helper/5207_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 17:43 开盘版终值中位2.8481@0.5%表面高于收盘2.7307但同池只换开盘价降至2.6066,优势全来自封板名前池扩张非入场价,10点分钟非全主板未核实,不切换入场时点,formal_pass=0（5207_task）
+5208. 62池候选今日名单：按定稿规则列最新候选（名称+理由+是否涨停买不进），存research/helper/候选_日期.md，纸面。交付 research/helper/5208_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 17:43 最新日isST/amount 3189行全缺(12-09起6日19146行)候选不可靠纸面HOLD不给买入名单,候选_2026-12-16.md为HOLD声明,纸面0/30不变,formal_pass=0（5208_task）
+5209. 主板等权基准复核K2：重算2021-01～2026-11终值，应在1.41–1.44倍，写出与此前数字差异来源。交付 research/helper/5209_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 17:43 1.41-1.44带只由含当日选择偏差FILT口径净1.4320或幸存者毛1.4497产生,可执行含退市等权毛1.3631/PIT滞后1.3524均不在带内,formal_pass=0（5209_task）
 5210. 全部已完成项过线审计：汇总所有✅项扣0.5%终值中位、两段、滚动OOS，列真正达标者清单，无则明说。交付 research/helper/5210_task/（report.md+run.py+output.txt，按P2固定表）
-5211. 公告窄口R2最近一年信号复盘：触发次数、次日可买性、5/10日收益，扣成本。交付 research/helper/5211_task/（report.md+run.py+output.txt，按P2固定表）
-5212. 池内分流R1与62池叠加：两者交集与互补，叠加后终值与回撤。交付 research/helper/5212_task/（report.md+run.py+output.txt，按P2固定表）
+5211. 公告窄口R2最近一年信号复盘：触发次数、次日可买性、5/10日收益，扣成本。交付 research/helper/5211_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 17:43 R2最近一年触发1006次可买686次(68.1909%封涨停27次)5/10日净均值-2.4816%/-2.8800%周t=-1.916/-2.631奇偶两半皆负维持证伪,formal_pass=0（5211_task）
+5212. 池内分流R1与62池叠加：两者交集与互补，叠加后终值与回撤。交付 research/helper/5212_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 17:43 R1与62同日交集0/647结构性互斥,50/50叠加终值中位0.1239回撤-0.8999周差t=-3.79,负期望R1腿摧毁62单腿2.7307,formal_pass=0（5212_task）
 5213. 本批汇总：5192-5213打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5213_task/（report.md+run.py+output.txt，按P2固定表）
