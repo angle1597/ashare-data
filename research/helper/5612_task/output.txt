@@ -1,0 +1,25 @@
+SHA GATE PASSED v2
+v2 T=1500 N=3446 window 2021-01-04..2026-11-30
+ENGINE pool=6258 terminal_med@0.5%=2.7307 p10=2.1614 p90=3.7849
+ASSERT reproduce_5601_baseline_med@0.5%=2.7307 OK
+BOOKED positions=0 paper=0/30 HOLD
+BOOKED_T1_SELLABLE none (empty book; no sellable date, no PnL to verify)
+GAP 2026-12-09..12-16 rows=19146 isST_empty=19146 dates=['2026-12-09', '2026-12-10', '2026-12-11', '2026-12-14', '2026-12-15', '2026-12-16']
+HYPOTHETICAL sz001234 2026-12-08 close=19.96 isST='0' source=local_v2_cache (not booked)
+HYPOTHETICAL sz001234 2026-12-09 close=19.72 isST='' source=sina_kline (not booked)
+HYPOTHETICAL sz001234 2026-12-10 close=20.15 isST='' source=sina_kline (not booked)
+HYPOTHETICAL sz001234 2026-12-11 close=20.54 isST='' source=sina_kline (not booked)
+HYPOTHETICAL sz001234 2026-12-14 close=20.50 isST='' source=sina_kline (not booked)
+HYPOTHETICAL sz001234 2026-12-15 close=20.16 isST='' source=sina_kline (not booked)
+HYPOTHETICAL sz001234 2026-12-16 close=19.92 isST='' source=sina_kline (not booked)
+HYPOTHETICAL sz001234 entry=2026-12-08 close=19.96 mark_2026-12-16=19.92 gross=-0.0020 net@0.5%=-0.0070 NOT_COUNTED
+T1 hypothetical earliest_sellable=2026-12-09 (entry 12-08 close-buy, T+1) scheduled_exit=entry+10td beyond 2026-12-16 data end, exact date unverified, deferral needs dnS/isST -> HOLD
+DN_SEALED_PRICE_ONLY sz001234 12-08..12-16 days=[] (price check only; isST gap, not a sellability verdict)
+DAILY DAILY_2026-12-16.md count_0/30=157 count_HOLD=151
+DAILY DAILY_2026-12-17.md count_0/30=31 count_HOLD=43
+DAILY_CHECK 5550_18instances_0booked + HOLD_0/30 present in DAILY_2026-12-17 OK
+CHECK_5398 hypothetical_not_booked + 0/30 OK
+UNVERIFIED: booked PnL/T+1 sellable (empty book, nothing to verify); 12-09..12-16 PIT isST/amount (19146 rows empty); slot occupancy/random draw; actual queue/slippage; scheduled exit calendar date & deferral; 548/632 paper books (also 0/30, not re-audited here); control group & rolling OOS not rerun
+ELAPSED_SEC 14.2
+formal_pass=0
+DONE 5612
