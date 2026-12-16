@@ -1,0 +1,43 @@
+source=/home/hatch/workspace/goals/goal-4/hidden_files/helper-1007-1216/4953_regime_ledger_rerun/regime_trades.csv
+header=['candidate_id', 'code', 'entry_date', 'r60', 'regime', 'net_ret_05'] total_rows=299
+632 total n=35 bear=13 sideways=22 bull=0
+cluster_2024-02 n=5 regimes=Counter({'bear': 5}) codes=000035,002168,603033,002627,002829
+cluster_2022-04 n=2 regimes=Counter({'bear': 2}) codes=600039,603990
+step28_composition sideways=22 bear_residual_ex_both=6
+
+== 簇剔除阶梯 + 震荡并列 ==
+step_all35 n=35 sum=+1.428515 mean@0.5%=+0.040815 median=+0.008321 win=21/35 win_rate=0.6000 min=-0.105546 max=+0.260455 sd=0.092692 weeks=28 week_mean=+0.023582 week_t=+1.645 mean@0.25%=+0.043315 mean@1%=+0.035815 entry_range=2021-08-04..2026-11-24 entry_months=19
+step_ex202402_30 n=30 sum=+0.423258 mean@0.5%=+0.014109 median=+0.003990 win=16/30 win_rate=0.5333 min=-0.105546 max=+0.231610 sd=0.066202 weeks=27 week_mean=+0.017009 week_t=+1.287 mean@0.25%=+0.016609 mean@1%=+0.009109 entry_range=2021-08-04..2026-11-24 entry_months=18
+step_ex202402_ex202204_28 n=28 sum=+0.053791 mean@0.5%=+0.001921 median=-0.001132 win=14/28 win_rate=0.5000 min=-0.105546 max=+0.101667 sd=0.047266 weeks=25 week_mean=+0.003591 week_t=+0.367 mean@0.25%=+0.004421 mean@1%=-0.003079 entry_range=2021-08-04..2026-11-24 entry_months=17
+sideways22 n=22 sum=+0.072516 mean@0.5%=+0.003296 median=+0.006520 win=13/22 win_rate=0.5909 min=-0.105546 max=+0.101667 sd=0.049278 weeks=19 week_mean=+0.005711 week_t=+0.482 mean@0.25%=+0.005796 mean@1%=-0.001704 entry_range=2021-08-04..2026-11-05 entry_months=16
+
+== 被剔簇本身（对照）==
+cluster_2024-02_5 n=5 sum=+1.005257 mean@0.5%=+0.201051 median=+0.207996 win=5/5 win_rate=1.0000 min=+0.098211 max=+0.260455 sd=0.061733 weeks=1 week_mean=+0.201051 week_t=unverified mean@0.25%=+0.203551 mean@1%=+0.196051 entry_range=2024-02-06..2024-02-08 entry_months=1
+cluster_2022-04_2 n=2 sum=+0.369467 mean@0.5%=+0.184733 median=+0.184733 win=2/2 win_rate=1.0000 min=+0.137857 max=+0.231610 sd=0.066293 weeks=2 week_mean=+0.184733 week_t=unverified mean@0.25%=+0.187233 mean@1%=+0.179733 entry_range=2022-04-22..2022-04-27 entry_months=1
+bear_residual_ex_both_6 n=6 sum=-0.018725 mean@0.5%=-0.003121 median=-0.014607 win=1/6 win_rate=0.1667 min=-0.033169 max=+0.080923 sd=0.042733 weeks=6 week_mean=-0.003121 week_t=-0.179 mean@0.25%=-0.000621 mean@1%=-0.008121 entry_range=2022-05-16..2026-11-24 entry_months=4
+reconcile_4966=OK (all35/ex202402_30/sideways22/cluster202402/bear_resid6)
+
+== 阶梯落差与簇占全样本净和 ==
+mean_drop_35_to_30=-0.026706 mean_drop_30_to_28=-0.012187 mean_drop_35_to_28=-0.038894
+cluster202402_sum_share_of_all35=+0.7037 cluster202204_sum_share_of_all35=+0.2586 both_clusters_sum=+1.374724 both_share_of_all35=+0.9623 both_n=7/35
+step28_sum_share_of_all35=+0.0377
+mean_diff_step28_minus_sideways=-0.001375 mean_diff_step30_minus_sideways=+0.010812 mean_diff_all35_minus_sideways=+0.037519
+week_t_ladder all35=+1.645 ex202402_30=+1.287 ex_both_28=+0.367 sideways22=+0.482
+
+== 被剔7笔逐笔 ==
+2022-04-22 600039 regime=bear r60=-0.144099 net@0.5%=+0.137857
+2022-04-27 603990 regime=bear r60=-0.216027 net@0.5%=+0.231610
+2024-02-06 000035 regime=bear r60=-0.255491 net@0.5%=+0.204726
+2024-02-06 002168 regime=bear r60=-0.255491 net@0.5%=+0.207996
+2024-02-06 603033 regime=bear r60=-0.255491 net@0.5%=+0.260455
+2024-02-08 002627 regime=bear r60=-0.254912 net@0.5%=+0.098211
+2024-02-08 002829 regime=bear r60=-0.254912 net@0.5%=+0.233869
+
+== 余28逐年 ==
+year 2021 n=1 sum=+0.046613 mean=+0.046613
+year 2022 n=4 sum=-0.004210 mean=-0.001053
+year 2023 n=10 sum=-0.025578 mean=-0.002558
+year 2024 n=4 sum=-0.065231 mean=-0.016308
+year 2025 n=4 sum=+0.007054 mean=+0.001764
+year 2026 n=5 sum=+0.095143 mean=+0.019029
+formal_pass=0 audit_only=1 no_param_change=1 candidate_status_unchanged=1 paper=0/30
