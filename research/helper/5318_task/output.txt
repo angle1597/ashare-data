@@ -1,0 +1,67 @@
+panel T=1500 N=3446 2020-09-28..2026-12-08 window=2021-01-04..2026-11-30
+dtypes isST=bool amt=float32 close_bs=float32 O/C/H/L/V=float64 (isST bool: no NaN/missing encoding)
+SW sources=19 union_codes=2951 panel_mapped=2951/3446 rate=0.8564
+PANEL_CLASS {'MAPPED': 2951, '200_records0': 253, '200_noSWstd': 242} sum=3446 (N=3446)
+meta rows=3397 panel_syms_not_in_meta=49 (meta snapshot date UNVERIFIED)
+BUILDER 28a_rebuild.py: isST = np.zeros((T, N), dtype=bool)
+BUILDER 28a_rebuild.py: amt = np.full((T, N), np.nan, dtype=np.float32)
+BUILDER 28a_rebuild.py: close_bs = np.full((T, N), np.nan, dtype=np.float32)
+BUILDER 28a_rebuild.py: isST[ti, si] = df2['isST'].to_numpy().astype(bool)
+BUILDER 28a_rebuild.py: amt[ti, si] = df2['amount'].to_numpy(dtype=np.float32)
+BUILDER 28a_rebuild.py: close_bs[ti, si] = df2['close'].to_numpy(dtype=np.float32)
+BUILDER note: isST zero-init bool, amt/close_bs NaN-init, filled only where a daily_bs row exists on grid -> finite close_bs implies a bs row that day (inference from builder code; raw daily_bs.parquet rows UNVERIFIED, no pyarrow locally)
+RECONCILE OK: records0=253 never77=77=75_all_missing+2_frozen(sh600485,sh600677) noSWstd=242 mapped=2951 unmapped=495 (same as 5308/5313)
+PANEL_TRUNCATION no_finite_C=75 (=rest75, asserted) ended_last_before_panel_end=179 last_eq_panel_end=3192 sum=3446 N=3446
+PANEL first_finite_C at panel_start=2966 after_start=405 none=75
+
+TARGET_LASTROW sh600485 idx=3264 first=2020-09-28 last=2021-06-01 meta_name=*ST信威 ipoDate=2003-08-07 outDate=2021-06-01 status=0 out_rel=outDate_eq_last
+  2021-05-28 O=1.39 C=1.39 H=1.39 L=1.39 V=0.0 NOM=1.3899999856948853 amt=0.0 turn=nan isST=True
+  2021-05-31 O=1.39 C=1.39 H=1.39 L=1.39 V=0.0 NOM=1.3899999856948853 amt=0.0 turn=nan isST=True
+  2021-06-01 O=1.39 C=1.39 H=1.39 L=1.39 V=nan NOM=1.3899999856948853 amt=nan turn=nan isST=False
+  2021-06-02 O=nan C=nan H=nan L=nan V=nan NOM=nan amt=nan turn=nan isST=False
+  2021-06-03 O=nan C=nan H=nan L=nan V=nan NOM=nan amt=nan turn=nan isST=False
+  turn_finite_cells=0/1500 NOM_finite=161 NOM_eq_C_maxdiff=1.431e-08 lastrow V=miss amt=miss turn=miss NOM_finite=True isST_prev=True->last=False tail_rows_after_last=1339 tail_all_fields_missing=True tail_isST_True=0
+
+TARGET_LASTROW sh600677 idx=3273 first=2020-09-28 last=2021-03-18 meta_name=*ST航通 ipoDate=1993-09-28 outDate=2021-03-18 status=0 out_rel=outDate_eq_last
+  2021-03-16 O=3.01 C=3.01 H=3.01 L=3.01 V=0.0 NOM=3.009999990463257 amt=0.0 turn=nan isST=True
+  2021-03-17 O=3.01 C=3.01 H=3.01 L=3.01 V=0.0 NOM=3.009999990463257 amt=0.0 turn=nan isST=True
+  2021-03-18 O=3.01 C=3.01 H=3.01 L=3.01 V=nan NOM=3.009999990463257 amt=nan turn=nan isST=False
+  2021-03-19 O=nan C=nan H=nan L=nan V=nan NOM=nan amt=nan turn=nan isST=False
+  2021-03-22 O=nan C=nan H=nan L=nan V=nan NOM=nan amt=nan turn=nan isST=False
+  turn_finite_cells=0/1500 NOM_finite=112 NOM_eq_C_maxdiff=9.537e-09 lastrow V=miss amt=miss turn=miss NOM_finite=True isST_prev=True->last=False tail_rows_after_last=1388 tail_all_fields_missing=True tail_isST_True=0
+
+ENDED n=179 lastrow_V={'pos': 108, 'miss': 71} lastrow_amt={'pos': 108, 'miss': 71} lastrow_turn={'pos': 108, 'miss': 71} lastrow_NOM_finite=179/179 lastrow_OHL_finite=[179, 179, 179]
+ENDED crosstab (Vclass,isST_prev,isST_last)={('pos', False, False): 108, ('miss', True, False): 44, ('miss', True, True): 27}
+ENDED crosstab (Vclass,out_rel)={('pos', 'outDate_after_last'): 106, ('pos', 'meta_no_outDate'): 2, ('miss', 'outDate_eq_last'): 64, ('miss', 'outDate_after_last'): 7}
+ENDED meta_status={'0': 177, '1': 2} last_year={'2020': 1, '2021': 19, '2022': 35, '2023': 34, '2024': 46, '2025': 24, '2026': 20}
+ENDED period 2020-2020 n=1 Vclass={'pos': 1}
+ENDED period 2021-2023 n=88 Vclass={'pos': 62, 'miss': 26}
+ENDED period 2024-2026 n=90 Vclass={'pos': 45, 'miss': 45}
+GROUP ended_pos108 n=108 ever_traded=108 first_at_panel_start=95 outDate_eq_last=0 prevV={'pos': 108} lastC_eq_prevC=14/108 targets_in_group=[]
+  V0_run excl_targets n=108 min=0 median=0.0 max=0
+  Cconst_run excl_targets n=108 min=1 median=1.0 max=5
+GROUP ended_miss_flip44 n=44 ever_traded=42 first_at_panel_start=44 outDate_eq_last=44 prevV={'miss': 40, 'zero': 4} lastC_eq_prevC=44/44 targets_in_group=['sh600485', 'sh600677']
+  V0_run excl_targets n=42 min=0 median=0.0 max=19 targets=[('sh600485', 160), ('sh600677', 111)]
+  Cconst_run excl_targets n=42 min=10 median=26.5 max=58 targets=[('sh600485', 161), ('sh600677', 112)]
+GROUP ended_miss_stay27 n=27 ever_traded=27 first_at_panel_start=27 outDate_eq_last=20 prevV={'miss': 27} lastC_eq_prevC=27/27 targets_in_group=[]
+  V0_run excl_targets n=27 min=0 median=0.0 max=0
+  Cconst_run excl_targets n=27 min=15 median=35.0 max=47
+GROUP miss_flip44 codes=['sh600070', 'sh600077', 'sh600083', 'sh600112', 'sh600122', 'sh600139', 'sh600213', 'sh600247', 'sh600260', 'sh600290', 'sh600311', 'sh600466', 'sh600485', 'sh600677', 'sh600811', 'sh600823', 'sh600836', 'sh600898', 'sh600978', 'sh601258', 'sh603963', 'sz000023', 'sz000040', 'sz000046', 'sz000150', 'sz000416', 'sz000540', 'sz000587', 'sz000616', 'sz000918', 'sz000971', 'sz000976', 'sz002113', 'sz002118', 'sz002288', 'sz002308', 'sz002325', 'sz002503', 'sz002504', 'sz002619', 'sz002621', 'sz002699', 'sz002740', 'sz002776']
+
+SIGNATURE_CELLS C_finite_Vmiss_amtmiss panel_cells=3108 stocks=207 at_last_finite_C=72 isST_True_cells=2461 isST_False_cells=647
+
+REST75 n=75 codes=['sh600001', 'sh600002', 'sh600005', 'sh600069', 'sh600074', 'sh600087', 'sh600102', 'sh600175', 'sh600205', 'sh600240', 'sh600253', 'sh600263', 'sh600270', 'sh600296', 'sh600357', 'sh600401', 'sh600432', 'sh600472', 'sh600553', 'sh600607', 'sh600625', 'sh600627', 'sh600631', 'sh600632', 'sh600656', 'sh600747', 'sh600786', 'sh600806', 'sh600832', 'sh600840', 'sh600842', 'sh600991', 'sh601299', 'sh601558', 'sz000003', 'sz000015', 'sz000018', 'sz000024', 'sz000033', 'sz000406', 'sz000418', 'sz000508', 'sz000511', 'sz000515', 'sz000522', 'sz000527', 'sz000542', 'sz000549', 'sz000556', 'sz000562', 'sz000569', 'sz000578', 'sz000588', 'sz000594', 'sz000602', 'sz000618', 'sz000693', 'sz000748', 'sz000763', 'sz000817', 'sz000866', 'sz000916', 'sz000956', 'sz000979', 'sz002018', 'sz002070', 'sz002143', 'sz002220', 'sz002477', 'sz002509', 'sz002604', 'sz002680', 'sh600680', 'sz000022', 'sz000043']
+  REST75 FIELD O stocks_with_finite=0/75 finite_cells=0 missing_cells=112500
+  REST75 FIELD C stocks_with_finite=0/75 finite_cells=0 missing_cells=112500
+  REST75 FIELD H stocks_with_finite=0/75 finite_cells=0 missing_cells=112500
+  REST75 FIELD L stocks_with_finite=0/75 finite_cells=0 missing_cells=112500
+  REST75 FIELD V stocks_with_finite=0/75 finite_cells=0 missing_cells=112500
+  REST75 FIELD NOM_close_bs stocks_with_finite=0/75 finite_cells=0 missing_cells=112500
+  REST75 FIELD amt_bs stocks_with_finite=0/75 finite_cells=0 missing_cells=112500
+  REST75 FIELD turn stocks_with_finite=0/75 finite_cells=0 missing_cells=112500
+  REST75 isST True_cells=0 False_cells=112500 encoded_missing=0 (bool zero-init; no bs row on grid per NOM all-missing + builder)
+  REST75 meta: in_meta=26 no_meta=49 status={'NO_META': 49, '0': 26} outDate_year={'2018': 6, '2019': 11, '2020': 9} outDate_max=2020-08-27 panel_start=2020-09-28 ST_in_meta_name=1
+  REST75 idx_lt3223_old_grid=72 idx_ge3223_added223=3 no_meta_all_old_grid=True targets_idx=[3264, 3273] (both in added223)
+NOTE last-row isST=False with finite NOM: bs row existed that day per builder inference, so flip is in source row not zero-init default; raw daily_bs row UNVERIFIED (no pyarrow). V missing mechanism in full5 cache UNVERIFIED (builder not located). meta snapshot date/outDate semantics beyond header UNVERIFIED. 75 no-meta listing/delist history UNVERIFIED; in-meta 26 outDate all before panel start.
+formal_pass=0 (last-row/truncation audit only, no filter, no frozen change, no threshold scan, no pass report)
+rolling_OOS=UNVERIFIED(not run; no true OOS, paper 0/30)
