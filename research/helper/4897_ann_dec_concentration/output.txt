@@ -1,0 +1,86 @@
+raw_file=/home/hatch/workspace/.crawl-tmp/run/ann/data/ann_202612.parquet
+classify_file=/home/hatch/workspace/goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/classify.py
+CATS={'ctrl_change': '控股权变更/实控人变更', 'earn_up': '业绩预增/扭亏', 'buyback': '回购方案', 'increase': '增持计划', 'contract': '重大合同', 'restructure': '资产重组'}
+raw_rows=14682 notice_date 2026-12-07..2026-12-16
+notice_date_counts=2026-12-07:106,2026-12-08:1996,2026-12-09:2032,2026-12-10:2074,2026-12-11:1756,2026-12-12:2965,2026-12-13:1,2026-12-14:189,2026-12-15:3312,2026-12-16:251
+raw_code_prefix3=600:4001,002:3689,603:2688,000:2067,601:860,001:732,605:465,003:180
+raw_unique_codes=1794 raw_main_board_rows=14682/14682
+gap_2026-12-01_to_2026-12-06_rows=0 status=UNVERIFIED_GAP
+
+funnel: raw=14682 -> classify_hits_before_dedup=372
+funnel: after drop_duplicates[art_code,code]=372 (4823 given 372)
+classified_notice 2026-12-07..2026-12-16 signal_none=294 calendar_last=2026-12-08
+source_counts=em:188,cninfo:184
+stage_counts=other:188,plan:124,progress:38,done:22
+multi_match_rows=0
+
+== concentration [main_372 classify_dedup[art_code,code]] n=372 ==
+unique_codes=128 events_per_code_mean=2.906 median=2 max=28
+per_code_event_count_dist (k: codes, %codes, events, %events):
+  k=1: codes=4 (3.1%) events=4 (1.1%)
+  k=2: codes=103 (80.5%) events=206 (55.4%)
+  k=4: codes=12 (9.4%) events=48 (12.9%)
+  k=6: codes=3 (2.3%) events=18 (4.8%)
+  k=10: codes=2 (1.6%) events=20 (5.4%)
+  k=12: codes=1 (0.8%) events=12 (3.2%)
+  k=16: codes=1 (0.8%) events=16 (4.3%)
+  k=20: codes=1 (0.8%) events=20 (5.4%)
+  k=28: codes=1 (0.8%) events=28 (7.5%)
+repeat_codes_ge2=124 (96.9% of codes) their_events=368 (98.9% of events)
+  top1_codes_events=28 share=7.5%
+  top5_codes_events=86 share=23.1%
+  top10_codes_events=118 share=31.7%
+  top20_codes_events=158 share=42.5%
+HHI_code_share=0.0181 effective_codes_1_over_HHI=55.4
+top_codes: 603213:28,603950:20,603137:16,603315:12,600903:10,600738:10,600579:6,000958:6,002531:6,002296:4,600939:4,603306:4,000010:4,001365:4,002803:4
+main_board_events=372/372 (100.0%) main_board_unique_codes=128/128 (100.0%)
+code_prefix3=603:132,600:86,002:75,000:32,601:27,001:12,605:4,003:4
+non_main_events=0 non_main_codes=0 non_main_prefix3={}
+six_cat: cat cn events share unique_codes events_per_code stages
+  ctrl_change  控股权变更/实控人变更 n=38 share=10.2% uniq=14 per_code=2.71 stages[done:2,other:8,plan:22,progress:6]
+  earn_up      业绩预增/扭亏 n=0 share=0.0% uniq=0 per_code=0.00 stages[-]
+  buyback      回购方案 n=92 share=24.7% uniq=42 per_code=2.19 stages[other:48,plan:44]
+  increase     增持计划 n=56 share=15.1% uniq=27 per_code=2.07 stages[done:18,plan:28,progress:10]
+  contract     重大合同 n=60 share=16.1% uniq=26 per_code=2.31 stages[other:52,progress:8]
+  restructure  资产重组 n=126 share=33.9% uniq=22 per_code=5.73 stages[done:2,other:80,plan:30,progress:14]
+cats_per_code_dist=1cat:125codes,2cat:3codes
+code_cat_groups=131 groups_ge2=127 max_same_code_cat=28
+code_date_groups=142 groups_ge2=138 max_same_code_date=20
+
+audit_dedup[code,norm_title,notice_date]=189 (4823 given 189)
+
+== concentration [control_189 audit_dedup] n=189 ==
+unique_codes=128 events_per_code_mean=1.477 median=1 max=14
+per_code_event_count_dist (k: codes, %codes, events, %events):
+  k=1: codes=107 (83.6%) events=107 (56.6%)
+  k=2: codes=12 (9.4%) events=24 (12.7%)
+  k=3: codes=3 (2.3%) events=9 (4.8%)
+  k=5: codes=2 (1.6%) events=10 (5.3%)
+  k=7: codes=1 (0.8%) events=7 (3.7%)
+  k=8: codes=1 (0.8%) events=8 (4.2%)
+  k=10: codes=1 (0.8%) events=10 (5.3%)
+  k=14: codes=1 (0.8%) events=14 (7.4%)
+repeat_codes_ge2=21 (16.4% of codes) their_events=82 (43.4% of events)
+  top1_codes_events=14 share=7.4%
+  top5_codes_events=44 share=23.3%
+  top10_codes_events=60 share=31.7%
+  top20_codes_events=80 share=42.3%
+HHI_code_share=0.0179 effective_codes_1_over_HHI=55.7
+top_codes: 603213:14,603950:10,603137:8,603315:7,600903:5,600738:5,600579:3,002531:3,000958:3,600939:2,002296:2,603306:2,000010:2,001365:2,002803:2
+main_board_events=189/189 (100.0%) main_board_unique_codes=128/128 (100.0%)
+code_prefix3=603:67,600:43,002:38,000:16,601:14,001:7,605:2,003:2
+non_main_events=0 non_main_codes=0 non_main_prefix3={}
+six_cat: cat cn events share unique_codes events_per_code stages
+  ctrl_change  控股权变更/实控人变更 n=19 share=10.1% uniq=14 per_code=1.36 stages[done:1,other:4,plan:11,progress:3]
+  earn_up      业绩预增/扭亏 n=0 share=0.0% uniq=0 per_code=0.00 stages[-]
+  buyback      回购方案 n=46 share=24.3% uniq=42 per_code=1.10 stages[other:24,plan:22]
+  increase     增持计划 n=28 share=14.8% uniq=27 per_code=1.04 stages[done:9,plan:14,progress:5]
+  contract     重大合同 n=30 share=15.9% uniq=26 per_code=1.15 stages[other:26,progress:4]
+  restructure  资产重组 n=66 share=34.9% uniq=22 per_code=3.00 stages[done:1,other:43,plan:15,progress:7]
+cats_per_code_dist=1cat:125codes,2cat:3codes
+code_cat_groups=131 groups_ge2=18 max_same_code_cat=14
+code_date_groups=142 groups_ge2=16 max_same_code_date=10
+
+note: 372 includes dual-source double-count of same announcement; 189 is cross-source merged control.
+note: 12-01..06 gap unverified; no point-in-time isST filter (missing=fail-closed, return scope HOLD); counts only.
+formal_pass=0 strategy_return_tested=0 all_asserts_pass exit=0
