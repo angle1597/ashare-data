@@ -1,0 +1,109 @@
+ledger=/home/hatch/workspace/goals/goal-4/hidden_files/helper-20261216-1317/5062_task/ledger_62_seed0.csv
+daily=/home/hatch/workspace/data-3y/ashare_mainboard_daily_20231212_20261211.csv.gz
+ledger rows=916 closed=913 open=3
+ASSERT5147a OK: seg34 n=34 (15/10/9) win=6/34 net_mean=-0.056879 net_median=-0.047803 hold10/defer0 all
+daily rows_read=2319620 codes_kept=559/559 bars_kept=395181
+FUNNEL closed=913 -> computable=439 (entry 2024-03-26..2026-11-16) seg34=34/34 rest=405 rest2026=92
+RESIDDROP 2026-03seg dropped=seq=811:sh603176:amt=0.721678:net05=-0.018769,seq=817:sz000679:amt=1.177121:net05=-0.135070 resid_n=12
+RESIDDROP 2026-06seg dropped=seq=851:sz001225:amt=1.437544:net05=-0.238448,seq=855:sh605183:amt=0.755872:net05=+0.113384 resid_n=8
+RESIDDROP 2026-10seg dropped=seq=900:sh605228:amt=0.819665:net05=+0.044533,seq=903:sh603033:amt=1.231461:net05=-0.068052 resid_n=7
+ASSERT5147resid OK: resid n=12/8/7 win=2/12,0/8,2/7 net_mean=-0.044500/-0.079364/-0.059545 rho=-0.0769/-0.0476/+0.0000; pooled27 win=4/27 net_mean=-0.058731 net_median=-0.049665; band amt<1 n=19 win=2 net_mean=-0.068325, amt>=1 n=8 win=2 net_mean=-0.035945; pooled27 cost net_mean=-0.056231/-0.058731/-0.063731 win=4/4/3; NA seq=812 amt=NA fail-closed
+ASSERT5147pool OK: comp amt n=437 net_mean05=+0.013331 win=232/223/213; rest amt n=404 net_mean05=+0.019093 win=226/217/208
+ASSERT5162 OK: neg23=23 dist025_mean=-0.069574 dist025_median=-0.057709 seq814_dist025=-0.000164 seq902_dist025=-0.005810 third_nearest_seq850_dist025=-0.020278 resid27_win@025=4/27 net_mean05=-0.058731
+DEF near2: neg23 with |dist025|<0.01 (seq814/902); rest21: neg23 minus near2 (|dist025|>=0.01); dist025=gross-0.0025; n=2 group descriptive only, no inference
+
+== near2 (seq814/902) composition ==
+NEAR2 n=2 seqs=814,902
+NEAR2SEG 2026-03seg=1/2(0.5000) 2026-06seg=0/2(0.0000) 2026-10seg=1/2(0.5000)
+NEAR2BAND amt<1=1/2(0.5000) amt>=1=1/2(0.5000)
+NEAR2AMT amt_ratio mean=1.006383 median=1.006383 min=0.933797 max=1.078969 p25=0.970090 p75=1.042676
+NEAR2GROSS gross mean=-0.000487 median=-0.000487 min=-0.003310 max=+0.002336 p10=-0.002745 p25=-0.001899 p75=+0.000925 p90=+0.001771 gt0=1/2 sum_gross=-0.000974
+NEAR2DIST dist025 mean=-0.002987 median=-0.002987 min=-0.005810 max=-0.000164 p10=-0.005245 p25=-0.004398 p75=-0.001575 p90=-0.000729 gap025_mean=0.002987 gap025_median=0.002987 sum_dist025=-0.005974
+NEAR2COST tc=0.0025 net_mean=-0.002987 net_median=-0.002987 win=0/2
+NEAR2COST tc=0.0050 net_mean=-0.005487 net_median=-0.005487 win=0/2
+NEAR2COST tc=0.0100 net_mean=-0.010487 net_median=-0.010487 win=0/2
+NEAR2ENTRY entry_min=2026-03-02 entry_max=2026-09-21 exit_min=2026-03-16 exit_max=2026-10-13 entry_months=2026-03:1,2026-09:1 hold_days=10 defer_days=0 burst1=0/2 status_closed=2/2
+NEAR2LEDGER cap_ent mean=0.503792 median=0.503792 min=0.191620 max=0.815964 cand_prev_day mean=4.0000 median=4.0000 min=3 max=5 codes=sh600319,sz001335
+
+== rest21 (neg23 minus near2) composition ==
+REST21 n=21 seqs=850,806,809,856,853,810,820,808,854,908,901,815,813,858,859,818,857,819,906,852,905
+REST21SEG 2026-03seg=9/21(0.4286) 2026-06seg=8/21(0.3810) 2026-10seg=4/21(0.1905)
+REST21BAND amt<1=16/21(0.7619) amt>=1=5/21(0.2381)
+REST21AMT amt_ratio mean=0.939403 median=0.894156 min=0.687021 max=1.646403 p25=0.807558 p75=0.978427
+REST21GROSS gross mean=-0.073415 median=-0.060976 min=-0.166530 max=-0.017778 p10=-0.129865 p25=-0.094846 p75=-0.038259 p90=-0.027027 gt0=0/21 sum_gross=-1.541722
+REST21DIST dist025 mean=-0.075915 median=-0.063476 min=-0.169030 max=-0.020278 p10=-0.132365 p25=-0.097346 p75=-0.040759 p90=-0.029527 gap025_mean=0.075915 gap025_median=0.063476 sum_dist025=-1.594222
+REST21COST tc=0.0025 net_mean=-0.075915 net_median=-0.063476 win=0/21
+REST21COST tc=0.0050 net_mean=-0.078415 net_median=-0.065976 win=0/21
+REST21COST tc=0.0100 net_mean=-0.083415 net_median=-0.070976 win=0/21
+REST21ENTRY entry_min=2026-02-06 entry_max=2026-10-12 exit_min=2026-03-02 exit_max=2026-10-26 entry_months=2026-02:5,2026-03:4,2026-05:1,2026-06:7,2026-09:3,2026-10:1 hold_days=10 defer_days=0 burst1=0/21 status_closed=21/21
+REST21LEDGER cap_ent mean=0.365167 median=0.279077 min=0.148463 max=0.837554 cand_prev_day mean=4.2857 median=3.0000 min=1 max=13 codes=sh603968,sh603709,sz002084,sh605116,sz002469,sz002205,sz002227,sz002069,sz002322,sh605228,sz002729,sh600802,sz002105,sh600628,sz002140,sz001202,sz000731,sh600846,sh605186,sh600983,sz001259
+
+== neg23 total (for share denominators) ==
+NEG23 n=23 seqs=814,902,850,806,809,856,853,810,820,808,854,908,901,815,813,858,859,818,857,819,906,852,905
+NEG23SEG 2026-03seg=10/23(0.4348) 2026-06seg=8/23(0.3478) 2026-10seg=5/23(0.2174)
+NEG23BAND amt<1=17/23(0.7391) amt>=1=6/23(0.2609)
+NEG23AMT amt_ratio mean=0.945228 median=0.922231 min=0.687021 max=1.646403 p25=0.812284 p75=0.998317
+NEG23GROSS gross mean=-0.067074 median=-0.055209 min=-0.166530 max=+0.002336 p10=-0.128126 p25=-0.094360 p75=-0.035921 p90=-0.018378 gt0=1/23 sum_gross=-1.542696
+NEG23DIST dist025 mean=-0.069574 median=-0.057709 min=-0.169030 max=-0.000164 p10=-0.130626 p25=-0.096860 p75=-0.038421 p90=-0.020878 gap025_mean=0.069574 gap025_median=0.057709 sum_dist025=-1.600196
+NEG23COST tc=0.0025 net_mean=-0.069574 net_median=-0.057709 win=0/23
+NEG23COST tc=0.0050 net_mean=-0.072074 net_median=-0.060209 win=0/23
+NEG23COST tc=0.0100 net_mean=-0.077074 net_median=-0.065209 win=0/23
+NEG23ENTRY entry_min=2026-02-06 entry_max=2026-10-12 exit_min=2026-03-02 exit_max=2026-10-26 entry_months=2026-02:5,2026-03:5,2026-05:1,2026-06:7,2026-09:4,2026-10:1 hold_days=10 defer_days=0 burst1=0/23 status_closed=23/23
+NEG23LEDGER cap_ent mean=0.377222 median=0.279077 min=0.148463 max=0.837554 cand_prev_day mean=4.2609 median=3.0000 min=1 max=13 codes=sh600319,sz001335,sh603968,sh603709,sz002084,sh605116,sz002469,sz002205,sz002227,sz002069,sz002322,sh605228,sz002729,sh600802,sz002105,sh600628,sz002140,sz001202,sz000731,sh600846,sh605186,sh600983,sz001259
+
+== near2 vs rest21 contrast (descriptive differences, near2 minus rest21) ==
+CONTRASTSEG 2026-03seg near2=1/2 rest21=9/21 share_diff=+0.0714 rest21_seqs=806,809,810,820,808,815,813,818,819
+CONTRASTSEG 2026-06seg near2=0/2 rest21=8/21 share_diff=-0.3810 rest21_seqs=850,856,853,854,858,859,857,852
+CONTRASTSEG 2026-10seg near2=1/2 rest21=4/21 share_diff=+0.3095 rest21_seqs=908,901,906,905
+CONTRASTBAND amt<1 near2=1/2 rest21=16/21 share_diff=-0.2619 rest21_seqs=850,806,809,853,810,854,901,815,813,858,859,818,857,819,852,905
+CONTRASTBAND amt>=1 near2=1/2 rest21=5/21 share_diff=+0.2619 rest21_seqs=856,820,808,908,906
+CONTRAST amt_ratio_mean_diff=+0.066979 amt_ratio_median_diff=+0.112227 gross_mean_diff=+0.072928 gross_median_diff=+0.060489 dist025_mean_diff=+0.072928 dist025_median_diff=+0.060489 cap_ent_mean_diff=+0.138624 cap_ent_median_diff=+0.224715 cand_mean_diff=-0.2857
+RANK seq=814 gross_rank_neg23_desc=1/23 amt_ratio_rank_neg23_desc=5/23 amt_ratio_rank_neg23_asc=19/23 cap_ent_rank_neg23_desc=2/23 cand_rank_neg23_desc=7/23 entry_rank_neg23_asc=6/23
+RANK seq=902 gross_rank_neg23_desc=2/23 amt_ratio_rank_neg23_desc=11/23 amt_ratio_rank_neg23_asc=13/23 cap_ent_rank_neg23_desc=20/23 cand_rank_neg23_desc=11/23 entry_rank_neg23_asc=20/23
+REST21EDGE nearest_seq=850 dist025=-0.020278 spacing_from_seq902=0.014468 farthest_seq=905 dist025=-0.169030 near2_share_of_neg23=2/23=0.0870 rest21_share_of_neg23=21/23=0.9130 near2_sum_gross_share_of_neg23_sum=+0.0006 rest21_sum_gross_share_of_neg23_sum=+0.9994
+
+== per-trade rows: near2 then rest21 (gross desc within group) ==
+NEAR2ROW rank_in_group=1/2 seq=814 code=sh600319 seg=2026-03seg band=amt>=1 amt_ratio=1.078969 entry=2026-03-02 exit=2026-03-16 hold_days=10 defer_days=0 gross=+0.002336 dist025=-0.000164 dist05=-0.002664 dist10=-0.007664 cap_ent=0.81596358 burst_signal_day=0 cand_prev_day=5
+NEAR2ROW rank_in_group=2/2 seq=902 code=sz001335 seg=2026-10seg band=amt<1 amt_ratio=0.933797 entry=2026-09-21 exit=2026-10-13 hold_days=10 defer_days=0 gross=-0.003310 dist025=-0.005810 dist05=-0.008310 dist10=-0.013310 cap_ent=0.19161975 burst_signal_day=0 cand_prev_day=3
+REST21ROW rank_in_group=1/21 seq=850 code=sh603968 seg=2026-06seg band=amt<1 amt_ratio=0.786231 entry=2026-05-21 exit=2026-06-04 hold_days=10 defer_days=0 gross=-0.017778 dist025=-0.020278 dist05=-0.022778 dist10=-0.027778 cap_ent=0.24153095 burst_signal_day=0 cand_prev_day=2
+REST21ROW rank_in_group=2/21 seq=806 code=sh603709 seg=2026-03seg band=amt<1 amt_ratio=0.775418 entry=2026-02-06 exit=2026-03-02 hold_days=10 defer_days=0 gross=-0.020778 dist025=-0.023278 dist05=-0.025778 dist10=-0.030778 cap_ent=0.83755390 burst_signal_day=0 cand_prev_day=7
+REST21ROW rank_in_group=3/21 seq=809 code=sz002084 seg=2026-03seg band=amt<1 amt_ratio=0.755886 entry=2026-02-13 exit=2026-03-09 hold_days=10 defer_days=0 gross=-0.027027 dist025=-0.029527 dist05=-0.032027 dist10=-0.037027 cap_ent=0.20887950 burst_signal_day=0 cand_prev_day=8
+REST21ROW rank_in_group=4/21 seq=856 code=sh605116 seg=2026-06seg band=amt>=1 amt_ratio=1.018206 entry=2026-06-12 exit=2026-06-29 hold_days=10 defer_days=0 gross=-0.034517 dist025=-0.037017 dist05=-0.039517 dist10=-0.044517 cap_ent=0.72741692 burst_signal_day=0 cand_prev_day=3
+REST21ROW rank_in_group=5/21 seq=853 code=sz002469 seg=2026-06seg band=amt<1 amt_ratio=0.945242 entry=2026-06-09 exit=2026-06-24 hold_days=10 defer_days=0 gross=-0.037325 dist025=-0.039825 dist05=-0.042325 dist10=-0.047325 cap_ent=0.17132057 burst_signal_day=0 cand_prev_day=2
+REST21ROW rank_in_group=6/21 seq=810 code=sz002205 seg=2026-03seg band=amt<1 amt_ratio=0.793485 entry=2026-02-24 exit=2026-03-10 hold_days=10 defer_days=0 gross=-0.038259 dist025=-0.040759 dist05=-0.043259 dist10=-0.048259 cap_ent=0.76957003 burst_signal_day=0 cand_prev_day=13
+REST21ROW rank_in_group=7/21 seq=820 code=sz002227 seg=2026-03seg band=amt>=1 amt_ratio=1.646403 entry=2026-03-13 exit=2026-03-27 hold_days=10 defer_days=0 gross=-0.040942 dist025=-0.043442 dist05=-0.045942 dist10=-0.050942 cap_ent=0.30174715 burst_signal_day=0 cand_prev_day=2
+REST21ROW rank_in_group=8/21 seq=808 code=sz002069 seg=2026-03seg band=amt>=1 amt_ratio=1.225091 entry=2026-02-11 exit=2026-03-05 hold_days=10 defer_days=0 gross=-0.044665 dist025=-0.047165 dist05=-0.049665 dist10=-0.054665 cap_ent=0.27328381 burst_signal_day=0 cand_prev_day=9
+REST21ROW rank_in_group=9/21 seq=854 code=sz002322 seg=2026-06seg band=amt<1 amt_ratio=0.687021 entry=2026-06-10 exit=2026-06-25 hold_days=10 defer_days=0 gross=-0.049336 dist025=-0.051836 dist05=-0.054336 dist10=-0.059336 cap_ent=0.23602942 burst_signal_day=0 cand_prev_day=2
+REST21ROW rank_in_group=10/21 seq=908 code=sh605228 seg=2026-10seg band=amt>=1 amt_ratio=1.085676 entry=2026-10-12 exit=2026-10-26 hold_days=10 defer_days=0 gross=-0.055209 dist025=-0.057709 dist05=-0.060209 dist10=-0.065209 cap_ent=0.26802737 burst_signal_day=0 cand_prev_day=2
+REST21ROW rank_in_group=11/21 seq=901 code=sz002729 seg=2026-10seg band=amt<1 amt_ratio=0.887710 entry=2026-09-18 exit=2026-10-12 hold_days=10 defer_days=0 gross=-0.060976 dist025=-0.063476 dist05=-0.065976 dist10=-0.070976 cap_ent=0.21316096 burst_signal_day=0 cand_prev_day=2
+REST21ROW rank_in_group=12/21 seq=815 code=sh600802 seg=2026-03seg band=amt<1 amt_ratio=0.947076 entry=2026-03-05 exit=2026-03-19 hold_days=10 defer_days=0 gross=-0.066236 dist025=-0.068736 dist05=-0.071236 dist10=-0.076236 cap_ent=0.32294468 burst_signal_day=0 cand_prev_day=6
+REST21ROW rank_in_group=13/21 seq=813 code=sz002105 seg=2026-03seg band=amt<1 amt_ratio=0.978427 entry=2026-02-27 exit=2026-03-13 hold_days=10 defer_days=0 gross=-0.080311 dist025=-0.082811 dist05=-0.085311 dist10=-0.090311 cap_ent=0.14846333 burst_signal_day=0 cand_prev_day=5
+REST21ROW rank_in_group=14/21 seq=858 code=sh600628 seg=2026-06seg band=amt<1 amt_ratio=0.807558 entry=2026-06-15 exit=2026-06-30 hold_days=10 defer_days=0 gross=-0.081566 dist025=-0.084066 dist05=-0.086566 dist10=-0.091566 cap_ent=0.49290998 burst_signal_day=0 cand_prev_day=2
+REST21ROW rank_in_group=15/21 seq=859 code=sz002140 seg=2026-06seg band=amt<1 amt_ratio=0.817010 entry=2026-06-15 exit=2026-06-30 hold_days=10 defer_days=0 gross=-0.093874 dist025=-0.096374 dist05=-0.098874 dist10=-0.103874 cap_ent=0.32200487 burst_signal_day=0 cand_prev_day=2
+REST21ROW rank_in_group=16/21 seq=818 code=sz001202 seg=2026-03seg band=amt<1 amt_ratio=0.839229 entry=2026-03-10 exit=2026-03-24 hold_days=10 defer_days=0 gross=-0.094846 dist025=-0.097346 dist05=-0.099846 dist10=-0.104846 cap_ent=0.73627953 burst_signal_day=0 cand_prev_day=6
+REST21ROW rank_in_group=17/21 seq=857 code=sz000731 seg=2026-06seg band=amt<1 amt_ratio=0.894156 entry=2026-06-12 exit=2026-06-29 hold_days=10 defer_days=0 gross=-0.116751 dist025=-0.119251 dist05=-0.121751 dist10=-0.126751 cap_ent=0.16863997 burst_signal_day=0 cand_prev_day=3
+REST21ROW rank_in_group=18/21 seq=819 code=sh600846 seg=2026-03seg band=amt<1 amt_ratio=0.922231 entry=2026-03-12 exit=2026-03-26 hold_days=10 defer_days=0 gross=-0.121168 dist025=-0.123668 dist05=-0.126168 dist10=-0.131168 cap_ent=0.21840786 burst_signal_day=0 cand_prev_day=3
+REST21ROW rank_in_group=19/21 seq=906 code=sh605186 seg=2026-10seg band=amt>=1 amt_ratio=1.116639 entry=2026-09-23 exit=2026-10-15 hold_days=10 defer_days=0 gross=-0.129865 dist025=-0.132365 dist05=-0.134865 dist10=-0.139865 cap_ent=0.27907704 burst_signal_day=0 cand_prev_day=5
+REST21ROW rank_in_group=20/21 seq=852 code=sh600983 seg=2026-06seg band=amt<1 amt_ratio=0.820469 entry=2026-06-05 exit=2026-06-22 hold_days=10 defer_days=0 gross=-0.163763 dist025=-0.166263 dist05=-0.168763 dist10=-0.173763 cap_ent=0.30556080 burst_signal_day=0 cand_prev_day=1
+REST21ROW rank_in_group=21/21 seq=905 code=sz001259 seg=2026-10seg band=amt<1 amt_ratio=0.978304 entry=2026-09-22 exit=2026-10-14 hold_days=10 defer_days=0 gross=-0.166530 dist025=-0.169030 dist05=-0.171530 dist10=-0.176530 cap_ent=0.42570413 burst_signal_day=0 cand_prev_day=5
+
+== seg x amt-band cross-tab ==
+NEAR2X 2026-03seg amt<1=0(-) amt>=1=1(814)
+NEAR2X 2026-06seg amt<1=0(-) amt>=1=0(-)
+NEAR2X 2026-10seg amt<1=1(902) amt>=1=0(-)
+REST21X 2026-03seg amt<1=7(806,809,810,815,813,818,819) amt>=1=2(820,808)
+REST21X 2026-06seg amt<1=7(850,853,854,858,859,857,852) amt>=1=1(856)
+REST21X 2026-10seg amt<1=2(901,905) amt>=1=2(908,906)
+NEG23X 2026-03seg amt<1=7(806,809,810,815,813,818,819) amt>=1=3(814,820,808)
+NEG23X 2026-06seg amt<1=7(850,853,854,858,859,857,852) amt>=1=1(856)
+NEG23X 2026-10seg amt<1=3(902,901,905) amt>=1=2(908,906)
+COST tc=0.0025 seg34_net_mean=-0.054379 seg34_win=6/34 all913_net_mean=+0.012018 all913_win=467/913
+COST tc=0.0050 seg34_net_mean=-0.056879 seg34_win=6/34 all913_net_mean=+0.009518 all913_win=455/913
+COST tc=0.0100 seg34_net_mean=-0.061879 seg34_win=5/34 all913_net_mean=+0.004518 all913_win=427/913
+SEGMENT 2021-23 n=457 win=226/457 net_mean=+0.007217 weeks=134 week_equal_t=+0.6874 week_neg=64/134
+SEGMENT 2024-26 n=456 win=229/456 net_mean=+0.011824 weeks=128 week_equal_t=+1.2986 week_neg=58/128
+SEGMENT 2026entry n=126 win=49/126 net_mean=-0.009595 weeks=39 week_equal_t=-1.2899 week_neg=24/39
+WEEKALL weeks=262 week_equal_t=+1.4657 week_neg=122/262 (10d overlapping holds, descriptive only)
+
+NOTE audit only (5167 near2 seq814/902 vs rest21 neg trades): near2=|dist025|<0.01 within neg23, rest21=neg23 minus near2; n=2 descriptive composition only, no inference, NOT a filter, no threshold scanned for a rule; dropping top1+top2 is post-hoc composition audit; control group and rolling OOS not rerun, unverified; amt NA seq=812 (5147)
+formal_pass=0
