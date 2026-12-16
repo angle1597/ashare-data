@@ -1,0 +1,47 @@
+data=/home/hatch/workspace/data-3y/ashare_mainboard_daily_20231212_20261211.csv.gz
+sha256=64e1b1694c28490b6a6f72112ba4a1d6ea826df81d35f464fe195be243c8caa1
+rows=2319620 codes=3282 range=2023-12-12..2026-12-15
+isST_missing=15957 isST1=87416
+FUNNEL_W4
+  all_rows=2319620
+  t-1_limit_approx(>=9.8%)=44035
+  +t-2_t-3_no_limit=31315
+  +pos60_m1<=0.5(NaN_dropped)=6386
+  +open_gap_in_[-4%,-3%]=128
+  +isST==0(fail_closed_missing)=122
+  +open>=3_FINAL=111
+  ASSERT_FINAL_111: signals=111
+  trades_with_exit=111 dropped_exit_ld_or_missing=0 deferrals_gt0=2 max_defer=2
+
+W4 dates=2024-04-19..2026-12-04 signal_days=86 codes=108
+  cost=0.25% basket_terminal=1.3685 maxDD=-0.3649 basket_days=86
+  cost=0.50% basket_terminal=1.1028 maxDD=-0.4255 basket_days=86
+  cost=1.00% basket_terminal=0.7151 maxDD=-0.5307 basket_days=86
+  per_trade_net0.5%: mean=0.0016 median=-0.0027 p10=-0.0807 p90=0.0818 winrate=0.4865
+  weekly_t_net0.5%: t=0.536 n_weeks=59 weekly_mean=0.0040
+  seg_2024: n=16 basket_term_0.5%=1.1058 maxDD=-0.0822 mean_net0.5%=0.0126 median=-0.0032
+  seg_2025-26: n=95 basket_term_0.5%=0.9973 maxDD=-0.4255 mean_net0.5%=-0.0003 median=-0.0027
+  seg_2025: n=19 basket_term_0.5%=1.3523 maxDD=-0.1098 mean_net0.5%=0.0181 median=0.0090
+  seg_2026: n=76 basket_term_0.5%=0.7375 maxDD=-0.4255 mean_net0.5%=-0.0049 median=-0.0050
+  control_eligible: mean_gross_open_t_to_close_t+1_no_defer_approx=0.0050 mean_diff=-0.0034 weekly_diff_t_approx=0.180 n_weeks=59 weekly_diff_mean=0.0012
+
+RANDOM_CONTROL pool_raw_on_signal_days=3361 pool_exit_available=3361 pool_no_exit_dropped=0 pool_deferrals_gt0=82
+  pool_pos60_m1_NaN=21 pool_t-1_limit=156 (prereq fails on at least one leg; NaN pos60 counts as not-satisfying)
+  signal_days=86 k_per_day: total=111 min=1 median=1.0 mean=1.2907 max=4
+  pool_per_day(exit_avail): min=4 p25=14.0 median=20.0 mean=39.0814 p75=29.8 max=534
+  pool_lt_k_days(抽不满)=0 pool_zero_days=0 shortfall_slots=0
+  pool_raw_lt_k_days=0
+  pool_all_trades_net0.5%: mean=0.0016 median=0.0012 winrate=0.5103 n=3361
+
+DRAWS n=1000 seeds=0..999 trades_per_draw: min=111 max=111 (W4 trades=111; shortfall from 抽不满 days)
+per_trade_mean_net0.5%: actual=0.0016 ctrl_mean=-0.0024 ctrl_median=-0.0021 ctrl_sd=0.0055 p5=-0.0122 p25=-0.0060 p75=0.0013 p95=0.0062 min=-0.0213 max=0.0132
+per_trade_mean_net0.5%_percentile_of_actual: pct_ctrl_le_actual=76.70% empirical_p_ctrl_ge_actual=23.30% n_draws=1000
+basket_terminal_net0.5%: actual=1.1028 ctrl_mean=0.6780 ctrl_median=0.6096 ctrl_sd=0.3583 p5=0.2379 p25=0.4216 p75=0.8399 p95=1.3975 min=0.1244 max=2.8800
+basket_terminal_net0.5%_percentile_of_actual: pct_ctrl_le_actual=88.30% empirical_p_ctrl_ge_actual=11.70% n_draws=1000
+ctrl_basket_terminal_gt1_share=15.90% ctrl_mean_gt0_share=34.50%
+
+NOTE basket=per-entry-date equal-weight compound; overlapping holds => capital-reuse assumption, not single-stock sequential proof
+NOTE control matches entry date + low-open band + isST/open filters only; it does NOT match pos60/limit history beyond excluding full W4 prereq
+NOTE true seal unverified (9.8% approx); delisted inclusion unverified; 2021-23 segment HOLD (data from 2023-12-12); rolling OOS HOLD
+trials=1_control_design (1000 draws = distribution only)
+formal_pass=0
