@@ -1,0 +1,48 @@
+== constants arithmetic (5666 old vs 5671 new) ==
+old_rows=16643 local_only=254 new_rows=16389 daily_sums=(16643,16389) diff_days=['2026-12-15', '2026-12-16', '2026-12-17']
+old_keyset=dc9c5ca6c5e7f6f73ac0bc590919938b45ceab83673fb803cb9208028936799a
+new_keyset=1571a50af478734a3d40ed21eefbc3256b94df881163bfa37676b145ab4b8bb5
+new_file=350fe047a8dde96f839a2c423ee34d73205cd516cad5bd5e24b3bd127906e143 new_rowcontent=7997efe399b674616b5bf7b6001f2712cbdd0b81fc53f3190234e4fdd594d5ff
+local_only_cause=未核实 (5671: 与本地更新一轮未publish相容,逐行成因未证)
+== revision table (list only, NOT executed) ==
+R01 | E01-1 快照对象/留档 | OLD: 本地.crawl-tmp副本16643行/532819B为对账参照,线上未核实 | NEW: Release ann线上ann_202612.parquet 16389行/524200B/digest350fe047..e143为基准件;5671快照仅时点记录,dispatch前须重下重算(时效) | ACCEPT: 无dispatch前线上快照不dispatch(不变);快照身份以线上digest为准,本地副本不得冒充 | ROLLBACK: 回滚源=dispatch前线上快照件,非本地16643副本
+R02 | E01-2 快照重算期望值 | OLD: 期望16643行/keyset dc9c5ca6..6799a/rowcontent 3138da3e..c3aa/uniq_code1939/em8340+cninfo8303 | NEW: 期望16389行/keyset 1571a50a..b8bb5/rowcontent 7997efe3..d5ff/uniq_code1920/em8210+cninfo8179(全hash见NEW常量) | ACCEPT: 重算hash与记录期望逐字不等即拒绝该快照为基准(见干跑H组);算法不变(排序art_code|code LF连接) | ROLLBACK: 回滚复验期望同步换线上三hash
+R03 | E01-3 与基准对账(核心) | OLD: 与本地16643/逐日表/dc9c5ca6对账,不一致以线上为准(当时线上未核实) | NEW: 不一致已实证:线上为本地真子集(交集16389/本地独有254/线上独有0),基准直接定版线上16389,不再以16643对账;254键成因未核实 | ACCEPT: 验收不再要求新总数>=16643;本地独有254键缺席不判丢失 | ROLLBACK: 回滚目标行数16389而非16643
+R04 | E01-4 只读留档/放行 | OLD: 快照只读留档+可打开后才允许dispatch | NEW: 同左,且留档件须为线上下载件并记updated_at/asset_id;5671时点件过期须重下 | ACCEPT: 放行判据不变,对象换线上件 | ROLLBACK: 留档件即唯一回滚源(不变)
+R05 | E01-5+E09 11月资产(连带) | OLD: 留档线上ann_202611行数/hash防跨月改写(线上现状未核实) | NEW: 线上无ann_202611(Release资产共1个):无对象可下;回填后出现ann_202611=em溢出新建(非覆盖),行数必远小于本地11月15914,停下核对 | ACCEPT: E09判读由'出现相邻月停下核对'细化为'出现即溢出新建、停下核对';本地11月raw不受线上影响 | ROLLBACK: 无11月线上快照可回滚;新建资产处置未核实,须另行批准,不得假定可删
+R06 | E01-6 dispatch inputs记录 | OLD: start=2026-12-01/end=2026-12-07/date=''/force='0',无并发 | NEW: inputs不变;记录中增记基准行数16389+keyset1571a50a..全hash供回滚定位 | ACCEPT: 无判据变化 | ROLLBACK: 回滚定位锚增基准hash
+R07 | E06 总行数/旧键集(5661) | OLD: 总行数>=16643且旧键集(16643键,dc9c5ca6)为新键集子集,重复=0 | NEW: 总行数>=16389且旧键集=线上16389键(1571a50a..b8bb5)为新键集子集,重复=0;回填窗12-01~07不带回12-15~17的254键,其补回依赖日常窗 | ACCEPT: 子集判据对象换线上键集:254键缺席PASS,任一线上键丢失FAIL(干跑K组) | ROLLBACK: 回滚后键集须全等线上16389键
+R08 | E08 逐日对照(5661/5666逐日表) | OLD: 12-08~17逐日与本地表一致(12-15=3319/12-16=1955/12-17=250) | NEW: 改线上逐日表:12-15=3318/12-16=1952/12-17=0,其余同旧表;12-17回填后仍0不算减少;日常窗同期publish致增须按日志对账(E11避并发) | ACCEPT: 减少=不过(不变),但对照表换线上;增须逐条对账(不变) | ROLLBACK: 回滚复验逐日表换线上表
+R09 | E10-1 upsert行数闸(5666)/E10(5661) | OLD: 日志N>=16643才继续,N<16643疑clobber立停 | NEW: N>=16389(dispatch前线上基准,时点值)才继续,N<16389立停;16389<=N<16643不判clobber | ACCEPT: 闸下限16643->16389(干跑G组:N=16388拒/16389过/16489过) | ROLLBACK: 触发回滚阈值同步下移254
+R10 | E10-2 停步条件 | OLD: N<基准或E06非子集或E08逐日减少即停后续步骤 | NEW: 同左,三判据基准全换线上(R07/R08/R09);254键缺席不触发停步 | ACCEPT: 停步逻辑不变,基准换线上 | ROLLBACK: 停步后回滚目标为线上快照
+R11 | RB-1 回滚源/动作 | OLD: E01快照件同名upload --clobber回Release ann(唯一源,须批准) | NEW: 同左,快照件明确为dispatch前线上16389件;本地16643副本禁止作回滚源(会把未publish的254键推上线上,成因未核实) | ACCEPT: 回滚前核快照keyset=1571a50a..(或dispatch前重算值),不符拒绝 | ROLLBACK: 目标=恢复线上16389状态
+R12 | RB-2 回滚复验 | OLD: 重下载与E01快照行数/逐日/keyset/rowcontent全等 | NEW: 期望值定版:16389行/线上逐日表/keyset1571a50a..b8bb5/rowcontent7997efe3..d5ff/file350fe047..e143;交集字段差(display_time抖动6137行/type差9行)说明不得拿本地hash当期望 | ACCEPT: 全等判据不变,期望换线上三hash | ROLLBACK: 复验不过不算恢复成功(不变)
+R13 | RB-3 11月回滚 | OLD: 用E01-5的11月快照恢复,无快照则不可证 | NEW: 线上本无11月资产,无快照可恢复;若回填新建ann_202611,处置(保留/删除)未核实,另行批准 | ACCEPT: E09触发即停,不自动处置新建资产 | ROLLBACK: 11月回滚目标不存在,不得以本地15914行冒充线上恢复
+R14 | 5666引用锚 S06/R03/R04 | OLD: S06键集锚=16643键dc9c5ca6;R03日志锚N<16643;R04本地!=线上未核实 | NEW: S06锚换16389键1571a50a..;R03锚N<16389;R04已实证不一致(真子集),本地副本仅作差异参照 | ACCEPT: 三锚同步换线上,防旧数残留误判 | ROLLBACK: 回滚锚同R11/R12
+R15 | 未改项复核 E02-E05/E07/E11/E12/RB-4/RB-5 | OLD: 日志fail:/双源/量级/schema10列/无并发/只验收raw/HOLD/回滚后不直接重试 | NEW: 不涉及16643基准,原文保留;E04的12-07>=106与线上106一致不变 | ACCEPT: 无变化(已逐项核对无旧基准引用) | ROLLBACK: RB-4/RB-5不变:只恢复raw,632 HOLD 0/30,查明fetch失败再重跑
+revision_items=15
+== synthetic dry-run (real scale, synthetic keys) ==
+K01 OK new=online16389,baseline=online E06: got=(True, 0) want=(True, 0)
+K02 OK new=online16389,baseline=OLD local16643 E06(旧判据误报演示): got=(False, 254) want=(False, 254)
+K03 OK new=online+backfill100=16489,baseline=online E06: got=(True, 0) want=(True, 0)
+K04 OK new=online-1key,baseline=online E06真丢失须拒: got=(False, 1) want=(False, 1)
+K05 OK new=local16643,baseline=online E06(超集亦过,行数另闸): got=(True, 0) want=(True, 0)
+G01 OK N=16388 baseline16389: got=False want=False
+G02 OK N=16389 baseline16389: got=True want=True
+G03 OK N=16489(回填后<16643) baseline16389不误判clobber: got=True want=True
+G04 OK N=16489 baselineOLD16643(旧闸误判演示): got=False want=False
+G05 OK N=100(下载失败只写新行) baseline16389须拒: got=False want=False
+D01 OK post=online逐日(12-17=0) E08: got=(True, [], []) want=(True, [], [])
+D02 OK 12-15减少1 E08须拒: got=False want=False
+D03 OK 12-17增至250(日常窗publish) E08过但须对账: got=(True, ['2026-12-17']) want=(True, ['2026-12-17'])
+D04 OK post=online逐日 vs OLD本地表 E08(旧表误报演示): got=False want=False
+H01 OK 合成快照hash与记录一致 ACCEPT: got=True want=True
+H02 OK 合成快照被篡改1键 hash不符 REJECT: got=False want=False
+H03 OK 本地旧keyset dc9c..冒充线上基准 REJECT: got=False want=False
+H04 OK 本地旧file 9666..冒充回滚源 REJECT: got=False want=False
+H05 OK 线上keyset1571a50a..与记录全hash一致 ACCEPT: got=True want=True
+N01 OK 线上无ann_202611 E01-5无对象: got=False want=False
+N02 OK 回填后出现ann_202611须停(E09溢出新建): got=True want=True
+FUNNEL revisions=15 cases=21 passed=21/21
+executed=False dispatch=False backfill=False source_write=False
+paper=0/30 HOLD=maintained formal_pass=0
