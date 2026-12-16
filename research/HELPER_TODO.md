@@ -5563,12 +5563,19 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5082. 最大回撤区间复盘与触发条件。交付 research/helper/5082_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 13:49 周等权指数最大回撤-61.47%（2023W03→2024W32，非8槽组合）无可用事前触发，formal_pass=0（5082_task）。
 5083. 纸面跟踪：每日09:32信号记录与次日实际成交核对。交付 research/helper/5083_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 13:49 09:32记录4日可核对成交0笔，62/548/632纸面0/30 HOLD，formal_pass=0（5083_task）。
 5084. K1/K2考题用最新数据复算并存档。交付 research/helper/5084_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 13:49 K1=0.2212%/K2=1.4133（延伸至2026-12-08），formal_pass=0（5084_task）。
-5085. 全部已✅项关键数字自洽性抽查（run.py复跑对比output.txt）。交付 research/helper/5085_task/（report.md+run.py+output.txt，按P2固定表）
+5085. 全部已✅项关键数字自洽性抽查（run.py复跑对比output.txt）。交付 research/helper/5085_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 14:02 抽查10项复跑关键数字全复现(4530个数字token逐位差0),formal_pass=0（5085_task）
 5086. 汇总：通过达标线候选项清单与缺失证据。交付 research/helper/5086_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 13:49 无新过线，5062-5081全formal_pass=0，现存62/548/632纸面0/30与W4观察（5086_task）。
 
 ## 续写 5087-5091（2026-12-16 13:49）
-5087. 62的2026段次大回撤-59.93%未修复构成审计（续5082）：逐月贡献与修复所需涨幅，只审计。交付 research/helper/5087_task/（report.md+run.py+output.txt，按P2固定表）
-5088. 行业中性化超额2025单年依赖审计（续5073）：剔2025后超额净均/周t与逐年超额，只审计不立过滤。交付 research/helper/5088_task/（report.md+run.py+output.txt，按P2固定表）
-5089. 随机分位两段差审计（续5079）：2021-23段95.60分位 vs 2024-26段99.40分位的随机分布构成，只审计。交付 research/helper/5089_task/（report.md+run.py+output.txt，按P2固定表）
-5090. 滑点临界值审计（续5064）：seed0终值=1.44/1.0对应单边滑点临界与30种子缩放估算标注未核实。交付 research/helper/5090_task/（report.md+run.py+output.txt，按P2固定表）
-5091. 本批汇总：5087-5090打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5091_task/（report.md+run.py+output.txt，按P2固定表）
+5087. 62的2026段次大回撤-59.93%未修复构成审计（续5082）：逐月贡献与修复所需涨幅，只审计。交付 research/helper/5087_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 14:02 2026段周指数-59.93%集中5-6月(log贡献77.7%)未修复,修复需+149.59%,formal_pass=0（5087_task）
+5088. 行业中性化超额2025单年依赖审计（续5073）：剔2025后超额净均/周t与逐年超额，只审计不立过滤。交付 research/helper/5088_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 14:02 行业中性化超额2025单年撑起(占全期148.56%),剔2025翻负-0.119%/周t-1.04,formal_pass=0（5088_task）
+5089. 随机分位两段差审计（续5079）：2021-23段95.60分位 vs 2024-26段99.40分位的随机分布构成，只审计。交付 research/helper/5089_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 14:02 分位差全部来自62变强(贡献119.6%)但段2由2025单年撑起,未校正多重检验,formal_pass=0（5089_task）
+5090. 滑点临界值审计（续5064）：seed0终值=1.44/1.0对应单边滑点临界与30种子缩放估算标注未核实。交付 research/helper/5090_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 14:02 seed0滑点临界终值1.44在s=0.1819%、1.0在s=0.3439%,30种子缩放未核实,formal_pass=0（5090_task）
+5091. 本批汇总：5087-5090打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5091_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 14:02 5085+5087-5090全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5091_task）
+
+## 续写 5092-5096（2026-12-16 14:02）
+5092. 2026段5-6月回撤逐周构成审计（续5087）：log贡献77.7%的两月逐周/逐笔与同期等权，只审计。交付 research/helper/5092_task/（report.md+run.py+output.txt，按P2固定表）
+5093. 行业中性化超额2025逐行业构成审计（续5088）：2025超额+2.5032按行业拆分与剔top行业后，只审计不立过滤。交付 research/helper/5093_task/（report.md+run.py+output.txt，按P2固定表）
+5094. 随机分位2025单年剔除审计（续5089）：段2剔2025后分位与超额，只审计。交付 research/helper/5094_task/（report.md+run.py+output.txt，按P2固定表）
+5095. 滑点临界逐年审计（续5090）：seed0临界s按入场年拆分终值贡献，只审计。交付 research/helper/5095_task/（report.md+run.py+output.txt，按P2固定表）
+5096. 本批汇总：5092-5095打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5096_task/（report.md+run.py+output.txt，按P2固定表）
