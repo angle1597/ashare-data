@@ -1,0 +1,14 @@
+DATA ashare_mainboard_daily_20231212_20261211.csv.gz (只读)
+TEMPLATE slippage_template.csv fields=37 (5625原文30+附加7) example_rows=5
+FIELDS leg_id,code,side,signal_date,entry_date,cand_count_prev,burst_skip,sig_close,open_px,open_vol,snap_time,last_px,bid1,ask1,bid1_vol,ask1_vol,cum_vol,cum_amt,bench_mid,sim_fill,slip_exec,drift_vs_sigclose,drift_vs_open,day_close,drift_close_vs_bench,sealed_open,suspended,isST_entry,amount_day,note,notional,participation_rate,record_type,count_in_30leg,bench_source,sim_fill_source,valid_status
+EXAMPLE EXAMPLE-01 600000 buy signal=2026-12-07 entry=2026-12-08 sig_close=10.4200 open=10.4800 bench_proxy=10.4800 sim_fill_placeholder=10.4900 slip_exec_placeholder=0.000954 drift_vs_sigclose=0.005758 drift_vs_open=0.000000(proxy_artifact) drift_close_vs_bench=-0.020038 sealed_open=0 isST_entry=0 amount_day=696748288.00 count_in_30leg=0
+EXAMPLE EXAMPLE-02 000001 buy signal=2026-12-07 entry=2026-12-08 sig_close=12.1800 open=12.1600 bench_proxy=12.1600 sim_fill_placeholder=12.1700 slip_exec_placeholder=0.000822 drift_vs_sigclose=-0.001642 drift_vs_open=0.000000(proxy_artifact) drift_close_vs_bench=0.002467 sealed_open=0 isST_entry=0 amount_day=1720923520.00 count_in_30leg=0
+EXAMPLE EXAMPLE-03 002415 sell signal=2026-12-07 entry=2026-12-08 sig_close=34.9400 open=34.9800 bench_proxy=34.9800 sim_fill_placeholder=34.9700 slip_exec_placeholder=0.000286 drift_vs_sigclose=0.001145 drift_vs_open=0.000000(proxy_artifact) drift_close_vs_bench=0.003145 sealed_open=0 isST_entry=0 amount_day=1450692992.00 count_in_30leg=0
+EXAMPLE EXAMPLE-04 600519 buy signal=2026-12-07 entry=2026-12-08 sig_close=1532.8800 open=1535.0000 bench_proxy=1535.0000 sim_fill_placeholder=1535.0100 slip_exec_placeholder=0.000007 drift_vs_sigclose=0.001383 drift_vs_open=0.000000(proxy_artifact) drift_close_vs_bench=-0.021498 sealed_open=0 isST_entry=0 amount_day=6113999360.00 count_in_30leg=0
+EXAMPLE EXAMPLE-05 600261 buy signal=2026-10-30 entry=2026-11-02 sig_close=4.0900 open=4.5000 bench_proxy=4.5000 sim_fill_placeholder=NA slip_exec_placeholder=NA drift_vs_sigclose=0.100244 drift_vs_open=0.000000(proxy_artifact) drift_close_vs_bench=0.000000 sealed_open=1 isST_entry=0 amount_day=84230184.00 count_in_30leg=0
+SUMMARY_EXAMPLE_ONLY slip_placeholder n=4 median=0.000554 min=0.000007 max=0.000954 (一档/价占位, 非实测, 不与0.15%kill线判读)
+SUMMARY_EXAMPLE_ONLY drift_vs_sigclose n=5 median=+0.001383 range=[-0.001642,+0.100244] drift_close_vs_bench median=+0.000000 range=[-0.021498,+0.003145] (真实日线漂移, 只诊断)
+SEALED_PROXY_ROWS 1 (slip留空单独统计买不进率, 沿5625)
+MISSING_BY_DESIGN snap_time,last_px,bid1,ask1,bid1_vol,ask1_vol,cum_vol,cum_amt,open_vol,cand_count_prev,burst_skip,notional,participation_rate (日线无盘口/09:32数据, 留空待实测, 不补不前填)
+COUNTED_LEGS 0 (示例不计入>=30腿判读; 纸面0/30不变; kill线中位单边>0.15%降级沿5625冻结, 本项不判读)
+formal_pass=0
