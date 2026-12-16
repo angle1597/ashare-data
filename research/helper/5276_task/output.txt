@@ -1,0 +1,42 @@
+panel T=1500 N=3446 2020-09-28..2026-12-08 window 2021-01-04..2026-11-30 days=1431 prev_close=2020-12-31
+FUNNEL panel_syms=3446 main_prefix=3446 nonmain=0
+FUNNEL avg_daily main_traded=3155.4 bad_absR25_excluded_avg=0.02 ALL_avgN=3155.4
+FUNNEL avg_daily ST_among_ALL=126.8 price_lt3_among_ALL=228.8 FILT_sameday_avgN=2861.2 PIT_hist120_avgN=2727.1
+FUNNEL survivor_last20d_traded_main=3194/3446 disappeared_proxy_main=252 (窗末20日无成交代理,非官方退市名单)
+VAR ALL_incl_delisted          gross=1.3631 net025/05/1=1.3227/1.2836/1.2087 mdd=-0.3080 avgN=3155 empty=0 driftTO=0.00840 diff_vs_ALL_pp=+0.00
+VAR exST_sameday               gross=1.3812 net025/05/1=1.3407/1.3014/1.2263 mdd=-0.3033 avgN=3029 empty=0 driftTO=0.00831 diff_vs_ALL_pp=+1.81
+VAR exST_lag1_PIT              gross=1.3713 net025/05/1=1.3311/1.2921/1.2175 mdd=-0.3039 avgN=3029 empty=0 driftTO=0.00831 diff_vs_ALL_pp=+0.82
+VAR price3_sameday             gross=1.5644 net025/05/1=1.5180/1.4729/1.3868 mdd=-0.2946 avgN=2927 empty=0 driftTO=0.00842 diff_vs_ALL_pp=+20.13
+VAR price3_lag1_PIT            gross=1.3644 net025/05/1=1.3239/1.2847/1.2097 mdd=-0.3045 avgN=2926 empty=0 driftTO=0.00841 diff_vs_ALL_pp=+0.13
+VAR FILT_sameday_nonST_p3      gross=1.5205 net025/05/1=1.4756/1.4320/1.3487 mdd=-0.2963 avgN=2861 empty=0 driftTO=0.00838 diff_vs_ALL_pp=+15.75
+VAR FILT_lag1_nonST_p3_PIT     gross=1.3424 net025/05/1=1.3028/1.2644/1.1909 mdd=-0.3051 avgN=2861 empty=0 driftTO=0.00837 diff_vs_ALL_pp=-2.07
+VAR PIT_lag1_hist120           gross=1.3524 net025/05/1=1.3145/1.2777/1.2071 mdd=-0.3026 avgN=2727 empty=57 driftTO=0.00794 diff_vs_ALL_pp=-1.07
+VAR ALL_survivor_only          gross=1.4497 net025/05/1=1.4070/1.3657/1.2865 mdd=-0.2972 avgN=3074 empty=0 driftTO=0.00834 diff_vs_ALL_pp=+8.66
+VAR FILT_survivor_only         gross=1.5230 net025/05/1=1.4781/1.4344/1.3510 mdd=-0.2953 avgN=2833 empty=0 driftTO=0.00837 diff_vs_ALL_pp=+16.00
+ANCHOR ALL gross=1.3631 vs5217/5222记录1.3631 diff=-0.000031
+ANCHOR FILT_sameday gross=1.5205 net05=1.4320 vs记录1.5205/1.4320 diff_gross=+0.000037 diff_net05=+0.000023
+ANCHOR ALL_survivor gross=1.4497 vs5209记录1.4497 diff=-0.000027 old_anchor~1.44 diff_pp=+0.97
+DECOMP log(FILT_sameday/ALL)=0.1093 log(FILT_lag1/ALL)=-0.0153 log(price3_sameday/price3_lag1)=0.1368 log(exST_sameday/ALL)=0.0132 log(survivor/ALL)=0.0616
+DECOMP band141_144_gap_vs_ALL_pp low=+4.69 high=+7.69 FILT_net05_in_band=True survivor_gross_in_band=False ALL_gross_in_band=False PIT_gross=1.3524_in_band=False
+REBAL daily     gross_hold=1.3614 approx_net05_turnover=1.2773 rebal_closes=1431 avgN_at_rebal=3155 turnover_per_rebal=0.0089 turnover_total=12.7125 yearly=2021=1.2534 2022=0.9441 2023=1.0276 2024=1.0168 2025=1.3049 2026=0.8439
+REBAL weekly    gross_hold=1.4086 approx_net05_turnover=1.3662 rebal_closes=303 avgN_at_rebal=3155 turnover_per_rebal=0.0202 turnover_total=6.1005 yearly=2021=1.2577 2022=0.9453 2023=1.0299 2024=1.0304 2025=1.3118 2026=0.8511
+REBAL monthly   gross_hold=1.4061 approx_net05_turnover=1.3853 rebal_closes=71 avgN_at_rebal=3152 turnover_per_rebal=0.0425 turnover_total=2.9752 yearly=2021=1.2606 2022=0.9403 2023=1.0283 2024=1.0238 2025=1.3062 2026=0.8626
+REBAL quarterly gross_hold=1.3559 approx_net05_turnover=1.3446 rebal_closes=24 avgN_at_rebal=3151 turnover_per_rebal=0.0724 turnover_total=1.6650 yearly=2021=1.2454 2022=0.9298 2023=1.0266 2024=1.0053 2025=1.3026 2026=0.8710
+REBAL yearly    gross_hold=1.2236 approx_net05_turnover=1.2195 rebal_closes=6 avgN_at_rebal=3140 turnover_per_rebal=0.1339 turnover_total=0.6697 yearly=2021=1.2337 2022=0.9114 2023=1.0252 2024=0.9885 2025=1.3071 2026=0.8216
+REBAL buyhold   gross_hold=1.1315 approx_net05_turnover=1.1315 rebal_closes=1 avgN_at_rebal=3013 turnover_per_rebal=0.0000 turnover_total=0.0000 yearly=2021=1.2337 2022=0.8968 2023=0.9934 2024=0.9888 2025=1.2856 2026=0.8099
+REBAL_NOTE 持有版资格=再平衡前收盘traded、无bad截断、消失股冻结价;与锚日均值版(当日traded&~bad)口径不同,daily_hold仅对齐量级,不替代1.3631锚
+WINDOW ALL 2021-01-04含首日..2026-11-30 days=1431 gross=1.3631
+WINDOW ALL 2021-01-04含首日..2026-10-30 days=1410 gross=1.3743
+WINDOW ALL 2021-01-04含首日..2026-12-08面板末 days=1437 gross=1.3626
+WINDOW ALL 2021-01-05..2026-11-30 days=1430 gross=1.3462
+WINDOW ALL 2021-01-05..2026-10-30 days=1409 gross=1.3573
+WINDOW ALL 2021-01-05..2026-12-08面板末 days=1436 gross=1.3458
+WINDOW ALL 2021-02-01..2026-11-30 days=1411 gross=1.4488
+WINDOW ALL 2021-02-01..2026-10-30 days=1390 gross=1.4607
+WINDOW ALL 2021-02-01..2026-12-08面板末 days=1417 gross=1.4483
+YEARLY ALL_incl_delisted 2021=1.2537 2022=0.9444 2023=1.0278 2024=1.0167 2025=1.3058 2026=0.8438 | 2021-23=1.2168 2024-26=1.1202 weekly_n=303 t=0.6168
+YEARLY FILT_sameday_nonST_p3 2021=1.2586 2022=0.9592 2023=1.0522 2024=1.0509 2025=1.3272 2026=0.8582 | 2021-23=1.2702 2024-26=1.1971 weekly_n=303 t=0.8378
+YEARLY PIT_lag1_hist120 2021=1.2251 2022=0.9384 2023=1.0421 2024=1.0193 2025=1.3072 2026=0.8472 | 2021-23=1.1981 2024-26=1.1288 weekly_n=303 t=0.6140
+YEARLY ALL_survivor_only 2021=1.2616 2022=0.9517 2023=1.0452 2024=1.0362 2025=1.3163 2026=0.8470 | 2021-23=1.2549 2024-26=1.1552 weekly_n=303 t=0.7427
+CAVEAT 粗复权|单日|>25%置0(锚版)、分红未精确复权、消失代理非官方退市名单、旧锚1.44原始成分未核实;净成本为漂移换手模型非真实成交
+formal_pass=0 (K2基准复核,无新候选,不报过线)
