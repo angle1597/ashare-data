@@ -1,0 +1,56 @@
+ENGINE current_python=/usr/bin/python3 pyarrow_available=False
+ENGINE reexec_with_existing_venv=/home/hatch/workspace/goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/.venv/bin/python (no install, no network)
+ENGINE current_python=/home/hatch/workspace/goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/.venv/bin/python pyarrow_available=True
+ENGINE pyarrow=26.0.1 pandas=3.1.2 numpy=2.5.5
+DEC rows=16643 source={'em': 8340, 'cninfo': 8303} notice=2026-12-07..2026-12-17
+
+== FIX1 ei_time NaN ==
+FIX1 source=cninfo rows=8303 ei_time_null=8303 display_time_null=0 notice_date_null=0 title_null=0 type_name_null=0 name_null=0
+FIX1 source=em rows=8340 ei_time_null=0 display_time_null=0 notice_date_null=0 title_null=0 type_name_null=0 name_null=0
+FIX1 ann_py_cninfo_ei_time_none=True ann_py_em_ei_time_from_eiTime=True classify_parse_ts_line_present=True
+FIX1 exact_parse_ts ok=8340 crash_rows=8303 first_crash_row_index=59 (classify iterates file order; first cninfo row kills whole run, no partial month written because to_parquet is after the row loop)
+FIX1 guarded_parse_ts time_quality={'ei_time': 8340, 'display_time': 8303} missing=0 (cninfo rows fall back to display_time, which is 0-null; em rows unchanged ei_time)
+FIX1 other_nan_surfaces title_null_total=0 notice_date_null_total=0 announce_date_slice_on_nan_would_crash=unverified_not_present_in_dec_file match_str_nan_becomes_literal_nan_no_crash=True
+FIX1 hist2026 file=ann_raw_202601.parquet rows=19494 sources=['em'] ei_time_null=0 notice=2026-01-01..2026-01-31
+FIX1 hist2026 file=ann_raw_202602.parquet rows=10437 sources=['em'] ei_time_null=0 notice=2026-02-01..2026-02-28
+FIX1 hist2026 file=ann_raw_202603.parquet rows=33187 sources=['em'] ei_time_null=0 notice=2026-03-02..2026-03-31
+FIX1 hist2026 file=ann_raw_202604.parquet rows=96047 sources=['em'] ei_time_null=0 notice=2026-04-01..2026-04-30
+FIX1 hist2026 file=ann_raw_202605.parquet rows=21842 sources=['em'] ei_time_null=0 notice=2026-05-01..2026-05-30
+FIX1 hist2026 file=ann_raw_202606.parquet rows=22218 sources=['em'] ei_time_null=0 notice=2026-06-01..2026-06-30
+FIX1 hist2026 file=ann_raw_202607.parquet rows=19144 sources=['em'] ei_time_null=0 notice=2026-07-01..2026-07-31
+FIX1 hist2026 file=ann_raw_202608.parquet rows=35150 sources=['em'] ei_time_null=0 notice=2026-08-01..2026-08-31
+FIX1 hist2026 file=ann_raw_202609.parquet rows=17981 sources=['em'] ei_time_null=0 notice=2026-09-01..2026-09-30
+FIX1 hist2026 file=ann_raw_202610.parquet rows=23502 sources=['em'] ei_time_null=0 notice=2026-10-01..2026-10-31
+FIX1 hist2026 file=ann_raw_202611.parquet rows=15914 sources=['em'] ei_time_null=0 notice=2026-11-02..2026-11-30
+
+== FIX2 dual-source dedup ==
+FIX2 classify_match_sim all_rows_classified=436 by_source={'em': 220, 'cninfo': 216} by_category={'restructure': 156, 'buyback': 102, 'increase': 70, 'contract': 68, 'ctrl_change': 40}
+FIX2 cat=contract rows=68 by_source={'em': 34, 'cninfo': 34}
+FIX2 cat=increase rows=70 by_source={'em': 35, 'cninfo': 35}
+FIX2 classify_existing_dedup art_code+code_dup_in_classified=0 (existing drop_duplicates removes nothing cross-source)
+FIX2 optionA_em_only keep_rows=8340 classified=220 contract=34 increase=35 cninfo_only_normkeys_not_in_em=1229 em_only_normkeys_not_in_cninfo=1267 shared_normkeys=7065
+FIX2 optionA_classified_loss cninfo_classified_normkeys_absent_from_em=30 (announcements em missed that em-only would drop; norm-title key is approximate)
+FIX2 optionB_cross_source_dedup keep_rows=9561 removed=7082 kept_by_source={'em': 8332, 'cninfo': 1229} classified=250 contract=38 increase=35
+FIX2 optionC_keep_both classified=436 inflation_vs_em_only=1.982x contract_inflation=2.000x
+FIX2 normkey_false_merge_risk em_internal_dup_rows_same_key=16 cninfo_internal_dup_rows_same_key=18 (same-day repeat announcements with identical normalised title would merge under option B)
+
+== FIX3 ym slice / path ==
+FIX3 data_raw_month_files=71 first=ann_raw_202101.parquet last=ann_raw_202611.parquet dec202612_present=False
+FIX3 basename=ann_202612.parquet slice_8_14='12.par' output_would_be=ann_classified_12.par.parquet coverage_year_month='12.par'
+FIX3 basename=ann_raw_202612.parquet slice_8_14='202612' output_would_be=ann_classified_202612.parquet coverage_year_month='202612'
+FIX3 classify_glob_relative=data_raw/ann_raw_*.parquet cwd_must_be=04-ann no_argv_single_month_option=False rerun_scope=all_71_months_plus_dec_overwrites_all_monthly_classified_and_coverage
+FIX3 coverage_rows=71 coverage_last=202611 dec_notice_spillover_2026-12-17_rows=250 dec_notice_12-01_to_06_rows=0 (renamed file still lacks Dec 1-6; coverage raw_rows would read 16643 and hide the gap)
+
+== FIX4 finalize double-count ==
+FIX4 finalize_glob_files=77 monthly6digit=71 yearly4digit=6 monthly_rows=45598 yearly_rows=45598 concat_rows_as_is=91196 inflation=2.000x
+FIX4 year=2021 yearly_shard_rows=8591 monthly_sum_rows=8591 equal=True after_one_finalize_rerun_yearly_becomes=17182
+FIX4 year=2022 yearly_shard_rows=8355 monthly_sum_rows=8355 equal=True after_one_finalize_rerun_yearly_becomes=16710
+FIX4 year=2023 yearly_shard_rows=7652 monthly_sum_rows=7652 equal=True after_one_finalize_rerun_yearly_becomes=15304
+FIX4 year=2024 yearly_shard_rows=7437 monthly_sum_rows=7437 equal=True after_one_finalize_rerun_yearly_becomes=14874
+FIX4 year=2025 yearly_shard_rows=7436 monthly_sum_rows=7436 equal=True after_one_finalize_rerun_yearly_becomes=14872
+FIX4 year=2026 yearly_shard_rows=6127 monthly_sum_rows=6127 equal=True after_one_finalize_rerun_yearly_becomes=12254
+FIX4 compounding each_finalize_rerun_adds_monthly_sum_again run1_concat=91196 run2_concat=136794 (yearly shards rewritten inflated, csv too)
+FIX4 checkpoint_done_days=2160 done_min=2021-01-01 done_max=2026-11-30 finalize_missing_hardcoded_end_2026-11-30=True dec2026_days_in_checkpoint=0 (extending end-date without Dec checkpoint entries flags every Dec day missing; ann.py daily upsert does not write these checkpoints: ann_py_writes_checkpoint=False)
+FIX4 finalize_also_writes_csv_year_shards=True classify_coverage_csv_separate=True
+
+SUMMARY formal_pass=0 fix1_crash_rows=8303/16643 guarded_missing=0 fix2_classified_all=436 em_only=220 dedupB=250 fix3_ym_slice_ann='12.par' raw_months=71 fix4_finalize_concat=91196_vs_monthly=45598 inflation=2.000x audit_only_no_source_edit_no_classification_write paper_632=0/30 HOLD
