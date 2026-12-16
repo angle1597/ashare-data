@@ -5560,8 +5560,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5079. 随机选股1000次对照组分布与62池分位。交付 research/helper/5079_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 13:44 62净均在随机选股1000次99.60分位，未校正多重检验，formal_pass=0只写文件（5079_task）。
 5080. 信号拥挤度：同日入选数量与次日收益。交付 research/helper/5080_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 13:44 拥挤度与次日收益无单调关系，不支持过滤，formal_pass=0（5080_task）。
 5081. 2024-09行情前后策略稳定性。交付 research/helper/5081_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 13:44 2024-09后变强系行情+2025集中（剔2025净均+0.05%），非跨行情稳定，formal_pass=0（5081_task）。
-5082. 最大回撤区间复盘与触发条件。交付 research/helper/5082_task/（report.md+run.py+output.txt，按P2固定表）
-5083. 纸面跟踪：每日09:32信号记录与次日实际成交核对。交付 research/helper/5083_task/（report.md+run.py+output.txt，按P2固定表）
-5084. K1/K2考题用最新数据复算并存档。交付 research/helper/5084_task/（report.md+run.py+output.txt，按P2固定表）
+5082. 最大回撤区间复盘与触发条件。交付 research/helper/5082_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 13:49 周等权指数最大回撤-61.47%（2023W03→2024W32，非8槽组合）无可用事前触发，formal_pass=0（5082_task）。
+5083. 纸面跟踪：每日09:32信号记录与次日实际成交核对。交付 research/helper/5083_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 13:49 09:32记录4日可核对成交0笔，62/548/632纸面0/30 HOLD，formal_pass=0（5083_task）。
+5084. K1/K2考题用最新数据复算并存档。交付 research/helper/5084_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 13:49 K1=0.2212%/K2=1.4133（延伸至2026-12-08），formal_pass=0（5084_task）。
 5085. 全部已✅项关键数字自洽性抽查（run.py复跑对比output.txt）。交付 research/helper/5085_task/（report.md+run.py+output.txt，按P2固定表）
-5086. 汇总：通过达标线候选项清单与缺失证据。交付 research/helper/5086_task/（report.md+run.py+output.txt，按P2固定表）
+5086. 汇总：通过达标线候选项清单与缺失证据。交付 research/helper/5086_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 13:49 无新过线，5062-5081全formal_pass=0，现存62/548/632纸面0/30与W4观察（5086_task）。
+
+## 续写 5087-5091（2026-12-16 13:49）
+5087. 62的2026段次大回撤-59.93%未修复构成审计（续5082）：逐月贡献与修复所需涨幅，只审计。交付 research/helper/5087_task/（report.md+run.py+output.txt，按P2固定表）
+5088. 行业中性化超额2025单年依赖审计（续5073）：剔2025后超额净均/周t与逐年超额，只审计不立过滤。交付 research/helper/5088_task/（report.md+run.py+output.txt，按P2固定表）
+5089. 随机分位两段差审计（续5079）：2021-23段95.60分位 vs 2024-26段99.40分位的随机分布构成，只审计。交付 research/helper/5089_task/（report.md+run.py+output.txt，按P2固定表）
+5090. 滑点临界值审计（续5064）：seed0终值=1.44/1.0对应单边滑点临界与30种子缩放估算标注未核实。交付 research/helper/5090_task/（report.md+run.py+output.txt，按P2固定表）
+5091. 本批汇总：5087-5090打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5091_task/（report.md+run.py+output.txt，按P2固定表）
