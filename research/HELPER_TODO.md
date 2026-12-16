@@ -6344,8 +6344,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5677. 本批汇总：5673-5676打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5677_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 07:40 5673-5676全打勾无新过线62/548/632纸面HOLD 0/30 DAILY已更新,formal_pass=0（5677_task）
 
 ## 续写 5678-5682（2026-12-17 07:40，实证续批）
-5678. armed收紧补丁合入前验收：5673收紧补丁对5663源的合入清单/回滚/与5648接线冲突核对，只验收不合入不武装不写源账本。交付 research/helper/5678_task/（report.md+run.py+output.txt，按P2固定表）
-5679. 巨潮生效日抽取样本外小闭环：5674抽取器模式冻结不改，新抽5只未用沪市样本正文验命中/误抽，403/429立停，不回填不解冻。交付 research/helper/5679_task/（report.md+run.py+output.txt，按P2固定表）
-5680. 腾讯守卫真抓小批实证：5675守卫真抓10只缺口期amount/turnover验manifest/熔断真实响应，403/429立停，不全量不回填。交付 research/helper/5680_task/（report.md+run.py+output.txt，按P2固定表）
-5681. 632改版清单一致性机检：5676改版后E01-E12全表旧16643基准残留扫描与判据自洽机检，只机检不dispatch不回填。交付 research/helper/5681_task/（report.md+run.py+output.txt，按P2固定表）
-5682. 本批汇总：5678-5681打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5682_task/（report.md+run.py+output.txt，按P2固定表）
+5678. armed收紧补丁合入前验收：5673收紧补丁对5663源的合入清单/回滚/与5648接线冲突核对，只验收不合入不武装不写源账本。交付 research/helper/5678_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 07:46 armed收紧补丁合入前验收29/29 merge_ready=True arm_ready=False未合入未武装源SHA不变,formal_pass=0（5678_task）
+5679. 巨潮生效日抽取样本外小闭环：5674抽取器模式冻结不改，新抽5只未用沪市样本正文验命中/误抽，403/429立停，不回填不解冻。交付 research/helper/5679_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 07:46 巨潮抽取样本外5只命中5/5误抽0/5 P2/P3撤销句式未验403/429=0不回填HOLD维持,formal_pass=0（5679_task）
+5680. 腾讯守卫真抓小批实证：5675守卫真抓10只缺口期amount/turnover验manifest/熔断真实响应，403/429立停，不全量不回填。交付 research/helper/5680_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 07:46 腾讯守卫真抓10只10/10缺口amount/turnover60/60非空403/429=0单只均23.01s不全量不回填,formal_pass=0（5680_task）
+5681. 632改版清单一致性机检：5676改版后E01-E12全表旧16643基准残留扫描与判据自洽机检，只机检不dispatch不回填。交付 research/helper/5681_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 07:46 632改版机检18/18旧16643判据残留0只机检未dispatch未回填,formal_pass=0（5681_task）
+5682. 本批汇总：5678-5681打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5682_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 07:46 5678-5681全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5682_task）
+
+## 续写 5683-5687（2026-12-17 07:46，实证续批）
+5683. armed补丁与5648接线合并副本集成干跑：5678 merge_ready下两补丁同副本合入+5641彩排复跑，只副本不合入源不武装不写源账本。交付 research/helper/5683_task/（report.md+run.py+output.txt，按P2固定表）
+5684. 巨潮P2/P3与撤销句式样本外小闭环：5679未验句式新抽未用沪市样本验命中/误抽，403/429立停，不回填不解冻。交付 research/helper/5684_task/（report.md+run.py+output.txt，按P2固定表）
+5685. 腾讯守卫第二批真抓实证：5680守卫再抓10只不同分位新样本验manifest/耗时稳定性，403/429立停，不全量不回填。交付 research/helper/5685_task/（report.md+run.py+output.txt，按P2固定表）
+5686. 632 dispatch前最终闸门清单：5681机检后E01-E12 go/no-go逐项与执行顺序/回滚触发，只清单不dispatch不回填。交付 research/helper/5686_task/（report.md+run.py+output.txt，按P2固定表）
+5687. 本批汇总：5683-5686打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5687_task/（report.md+run.py+output.txt，按P2固定表）
