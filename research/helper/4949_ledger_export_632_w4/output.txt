@@ -1,0 +1,39 @@
+/home/hatch/workspace/goals/goal-4/hidden_files/helper-0957-1216/4949_ledger_export_632_w4/run.py:231: RuntimeWarning: All-NaN slice encountered
+  mn_ = np.nanmin(w, axis=2)
+/home/hatch/workspace/goals/goal-4/hidden_files/helper-0957-1216/4949_ledger_export_632_w4/run.py:232: RuntimeWarning: All-NaN slice encountered
+  mx_ = np.nanmax(w, axis=2)
+== W4 export (4943 logic) ==
+w4_data_sha256 64e1b1694c28490b6a6f72112ba4a1d6ea826df81d35f464fe195be243c8caa1
+w4 rows=2319620 codes=3282 2023-12-12..2026-12-15 isST_missing=15957
+w4 funnel all_rows: 2319620
+w4 funnel t-1_limit_approx>=9.8%: 44035
+w4 funnel t-2_no_limit: 33580
+w4 funnel t-3_no_limit: 31315
+w4 funnel pos60_t-1<=0.5(NaN dropped): 6386
+w4 funnel gap_in[-4%,-3%]: 128
+w4 funnel entry_isST==0(missing fail-closed): 122
+w4 funnel entry_open>=3: 111
+w4 FINAL=111 signal_days=86 distinct_codes=108 entry_range=2024-04-19..2026-12-04
+w4 trades_with_exit=111 deferral_days=3 deferred_trades=2 drops=0
+w4 ledger_rows=111 status={'closed': 109, 'deferred_exit': 2} entry_range=2024-04-19..2026-12-04 distinct_codes=108
+w4 net_ret@0.5% mean=+0.0016 median=-0.0027 p10=-0.0807 p90=+0.0818 win=0.4865
+w4 9field_nonempty=OK
+w4 reconcile: FINAL=111 ledger=111 deferral_days/deferred vs 4943 output (3/2) see report
+w4 net口径: (1+gross)*(1-0.005)-1 multiplicative, gross=exit_close/entry_open-1
+
+== 632 export (original build(5) logic, A_hold5 only) ==
+632 SHA GATE PASSED
+632 panel T=1500 N=3446 window=2021-01-04..2026-11-30 sym_sample=['sh600000', 'sh600001', 'sh600002']
+632 FUNNEL {'inc_plan_raw': 1707, 'sequence': 98, 'dedup': 85, 'mapped': 85, 'lowcold_drop': 36, 'signal_before_window': 49, 'signal': 49, 'signal_days': 42}
+632 hold5 buyable=35 days=30 skips={'no_open': 0, 'st_en': 6, 'sealed': 0, 'lot0': 0, 'exit_void': 0, 'lowprice': 8}
+632 ledger_rows=35 status={'closed': 35} entry_range=2021-08-04..2026-11-24 distinct_codes=31
+632 net_ret@0.5% mean=+0.0408 median=+0.0083 p10=-0.0365 p90=+0.2067 win=0.6000
+632 9field_nonempty=OK
+632 net口径: r-0.005 additive (orig event rs); basket lot fraction f not in 9-field schema
+632 reconcile_vs_json {'funnel_match': True, 'event_n_match': True, 'skips_match': True, 'mean_net_round4': 0.0408, 'mean_net_ref': 0.0408, 'med_net_round4': 0.0083, 'med_net_ref': 0.0083, 'hit_round3': 0.6, 'hit_ref': 0.6}
+632 count_check signal=49 = ledger 35 + skips 14 -> 49
+
+combined ledger_632_w4.csv rows=146 (632=35 + W4=111)
+gaps: 4944 extra fields gross_ret/cost_rate/slot_weight/isST_entry/sealed_entry NOT in 9-field export (632 f lot-fraction and sealed/ST skip reasons counted above only); skipped signals (632 st/lowprice) not ledger rows; W4 true seal approx 9.8% unverified; delisted completeness unverified both
+trials=0 new params (export of frozen rules only)
+formal_pass=0
