@@ -1,0 +1,126 @@
+ledger 62: source=PAT get-file 仓库版 rows=916 used_closed=913 skipped=3 entry 2021-03-31..2026-11-16 unique_codes=557 net_mean=0.952% net_med=-0.025% win=0.4984 src=research/helper/5017_62_ledger_export/ledger_62_seed0.csv
+ledger W4: source=PAT get-file 仓库版 rows=247 used_closed=247 skipped=0 entry 2021-01-05..2026-11-26 unique_codes=231 net_mean=0.758% net_med=0.167% win=0.5061 src=research/helper/5012_ledger_rebuild_audit/ledger_W4_events.csv
+
+shared_codes=50 (62 unique=557, W4 unique=231)
+nearest_pairs=50 same_day=0 (同日剔除)
+
+== reproduction check vs 5035 ==
+all nearest pairs: n=50 62first=30 W4first=20 gap_med=461.5 earlier_range=[-14.857,48.560]% earlier_mean=2.487% earlier_med=0.661% later_mean=-1.892% later_med=-1.107% later_win=0.3800 later-earlier_mean=-4.379pp later-earlier_med=-3.391pp diff_neg=31/50 later_cost0.25/0.5/1%=-1.642/-1.892/-2.392 loo_later_mean_range=[-2.133,-1.672]% loo_diff_mean_range=[-4.737,-3.288]pp
+check 5035: shared=50 earlier_mean=+2.487% earlier_med=+0.661% later_mean=-1.892% later-earlier_mean=-4.379pp (本轮 n=50 earlier_mean=2.487% later_mean=-1.892% diff=-4.379pp)
+
+== earlier-net quartile groups (Q1 lowest .. Q4 highest) ==
+Q sizes=12/12/13/13 edges(earlier max per group %): Q1<=-3.240 Q2<=-0.195 Q3<=6.119 Q4<=48.560
+Q1: n=12 62first=11 W4first=1 gap_med=238.5 earlier_range=[-14.857,-3.240]% earlier_mean=-7.467% earlier_med=-7.717% later_mean=-3.051% later_med=-2.562% later_win=0.2500 later-earlier_mean=4.416pp later-earlier_med=4.757pp diff_neg=2/12 later_cost0.25/0.5/1%=-2.801/-3.051/-3.551 loo_later_mean_range=[-4.229,-2.176]% loo_diff_mean_range=[3.622,5.520]pp
+Q2: n=12 62first=3 W4first=9 gap_med=582.5 earlier_range=[-3.197,-0.195]% earlier_mean=-1.741% earlier_med=-1.786% later_mean=0.511% later_med=0.653% later_win=0.5833 later-earlier_mean=2.251pp later-earlier_med=2.817pp diff_neg=4/12 later_cost0.25/0.5/1%=0.761/0.511/0.011 loo_later_mean_range=[-0.248,1.133]% loo_diff_mean_range=[1.544,3.014]pp
+Q3: n=13 62first=7 W4first=6 gap_med=468.0 earlier_range=[0.520,6.119]% earlier_mean=3.499% earlier_med=3.667% later_mean=-2.781% later_med=-3.552% later_win=0.3077 later-earlier_mean=-6.280pp later-earlier_med=-5.642pp diff_neg=12/13 later_cost0.25/0.5/1%=-2.531/-2.781/-3.281 loo_later_mean_range=[-3.418,-2.111]% loo_diff_mean_range=[-6.850,-5.395]pp
+Q4: n=13 62first=9 W4first=4 gap_med=661.0 earlier_range=[6.567,48.560]% earlier_mean=14.567% earlier_med=9.702% later_mean=-2.152% later_med=-0.808% later_win=0.3846 later-earlier_mean=-16.719pp later-earlier_med=-12.015pp diff_neg=13/13 later_cost0.25/0.5/1%=-1.902/-2.152/-2.652 loo_later_mean_range=[-2.714,-1.285]% loo_diff_mean_range=[-17.745,-13.292]pp
+contrast Q4-Q1 later_mean=0.899pp later_med=1.753pp win=+0.1346 diff_mean=-21.135pp
+Q1-Q3 pooled (non-Q4): n=37 62first=21 W4first=16 gap_med=454.0 earlier_range=[-14.857,6.119]% earlier_mean=-1.757% earlier_med=-1.475% later_mean=-1.801% later_med=-1.554% later_win=0.3784 later-earlier_mean=-0.044pp later-earlier_med=0.563pp diff_neg=18/37 later_cost0.25/0.5/1%=-1.551/-1.801/-2.301 loo_later_mean_range=[-2.126,-1.499]% loo_diff_mean_range=[-0.411,0.424]pp
+contrast Q4 minus Q1-Q3: later_mean=-0.351pp later_med=0.745pp diff_mean=-16.675pp
+
+== earlier-net tertile groups (robustness) ==
+T sizes=16/17/17 edges(earlier max per group %): T1<=-2.698 T2<=4.239 T3<=48.560
+T1: n=16 62first=13 W4first=3 gap_med=384.5 earlier_range=[-14.857,-2.698]% earlier_mean=-6.327% earlier_med=-4.960% later_mean=-2.268% later_med=-1.298% later_win=0.3125 later-earlier_mean=4.059pp later-earlier_med=4.494pp diff_neg=3/16 later_cost0.25/0.5/1%=-2.018/-2.268/-2.768 loo_later_mean_range=[-3.080,-1.574]% loo_diff_mean_range=[3.453,4.845]pp
+T2: n=17 62first=7 W4first=10 gap_med=635.0 earlier_range=[-2.107,4.239]% earlier_mean=0.720% earlier_med=0.520% later_mean=-0.632% later_med=-0.832% later_win=0.4706 later-earlier_mean=-1.352pp later-earlier_med=-2.005pp diff_neg=11/17 later_cost0.25/0.5/1%=-0.382/-0.632/-1.132 loo_later_mean_range=[-1.225,-0.155]% loo_diff_mean_range=[-2.064,-0.888]pp
+T3: n=17 62first=10 W4first=7 gap_med=556.0 earlier_range=[5.876,48.560]% earlier_mean=12.550% earlier_med=8.639% later_mean=-2.799% later_med=-1.172% later_win=0.3529 later-earlier_mean=-15.349pp later-earlier_med=-12.015pp diff_neg=17/17 later_cost0.25/0.5/1%=-2.549/-2.799/-3.299 loo_later_mean_range=[-3.278,-2.189]% loo_diff_mean_range=[-16.230,-12.693]pp
+contrast T3-T1 later_mean=-0.531pp later_med=0.126pp diff_mean=-19.408pp
+
+== correlations (descriptive only, no p/t) ==
+all: n=50 pearson(earlier,later)=-0.1080 spearman(earlier,later)=+0.0095 pearson(earlier,diff)=-0.8909 spearman(earlier,diff)=-0.8160 (描述性, 不算p, 不主张显著)
+excl max-earlier pair: n=49 pearson(earlier,later)=+0.0250 spearman(earlier,later)=+0.0614 pearson(earlier,diff)=-0.8127 spearman(earlier,diff)=-0.8045 (描述性, 不算p, 不主张显著)
+excl top3-earlier pairs: n=47 pearson(earlier,later)=+0.1637 spearman(earlier,later)=+0.1382 pearson(earlier,diff)=-0.7470 spearman(earlier,diff)=-0.7786 (描述性, 不算p, 不主张显著)
+62_first(later=W4): n=30 pearson(earlier,later)=-0.1345 spearman(earlier,later)=+0.0042 pearson(earlier,diff)=-0.9094 spearman(earlier,diff)=-0.7940 (描述性, 不算p, 不主张显著)
+W4_first(later=62): n=20 pearson(earlier,later)=+0.0222 spearman(earlier,later)=+0.0541 pearson(earlier,diff)=-0.7740 spearman(earlier,diff)=-0.7850 (描述性, 不算p, 不主张显著)
+
+== Q4 extreme-value checks ==
+Q4 max-earlier pair: 603232 who=62_first gap=303 earlier=48.560% later=-9.278% diff=-57.838pp
+Q4 excl max-earlier: n=12 62first=8 W4first=4 gap_med=826.5 earlier_range=[6.567,21.401]% earlier_mean=11.734% earlier_med=9.569% later_mean=-1.558% later_med=-0.538% later_win=0.4167 later-earlier_mean=-13.292pp later-earlier_med=-11.798pp diff_neg=12/12 later_cost0.25/0.5/1%=-1.308/-1.558/-2.058 loo_later_mean_range=[-2.117,-0.558]% loo_diff_mean_range=[-14.100,-11.548]pp
+Q4 excl top2-earlier: n=11 62first=7 W4first=4 gap_med=992.0 earlier_range=[6.567,19.920]% earlier_mean=10.855% earlier_med=9.436% later_mean=-1.475% later_med=-0.269% later_win=0.4545 later-earlier_mean=-12.330pp later-earlier_med=-11.580pp diff_neg=11/11 later_cost0.25/0.5/1%=-1.225/-1.475/-1.975 loo_later_mean_range=[-2.082,-0.367]% loo_diff_mean_range=[-13.123,-10.316]pp
+Q4 later extremes: max 600137 earlier=16.178% later=4.598%; min 003001 earlier=19.920% later=-12.554%
+Q4 excl later max+min: n=11 62first=7 W4first=4 gap_med=661.0 earlier_range=[6.567,48.560]% earlier_mean=13.934% earlier_med=9.436% later_mean=-1.819% later_med=-0.808% later_win=0.3636 later-earlier_mean=-15.753pp later-earlier_med=-12.015pp diff_neg=11/11 later_cost0.25/0.5/1%=-1.569/-1.819/-2.319 loo_later_mean_range=[-2.420,-0.804]% loo_diff_mean_range=[-16.889,-11.545]pp
+Q1 excl later max+min: n=10 62first=9 W4first=1 gap_med=215.5 earlier_range=[-14.857,-3.260]% earlier_mean=-7.757% earlier_med=-7.717% later_mean=-3.385% later_med=-2.562% later_win=0.2000 later-earlier_mean=4.372pp later-earlier_med=4.757pp diff_neg=1/10 later_cost0.25/0.5/1%=-3.135/-3.385/-3.885 loo_later_mean_range=[-4.249,-2.501]% loo_diff_mean_range=[3.581,5.717]pp
+
+== quartile x direction (8 cells, small) ==
+Q1 62first->laterW4: n=11 62first=11 W4first=0 gap_med=250.0 earlier_range=[-14.857,-3.240]% earlier_mean=-7.307% earlier_med=-7.100% later_mean=-3.246% later_med=-3.569% later_win=0.2727 later-earlier_mean=4.061pp later-earlier_med=4.749pp diff_neg=2/11 later_cost0.25/0.5/1%=-2.996/-3.246/-3.746 loo_later_mean_range=[-4.561,-2.303]% loo_diff_mean_range=[3.153,5.241]pp
+Q1 W4first->later62: n=1 62first=0 W4first=1 gap_med=132.0 earlier_range=[-9.223,-9.223]% earlier_mean=-9.223% earlier_med=-9.223% later_mean=-0.909% later_med=-0.909% later_win=0.0000 later-earlier_mean=8.315pp later-earlier_med=8.315pp diff_neg=0/1 later_cost0.25/0.5/1%=-0.659/-0.909/-1.409 loo_later_mean_range=[nan,nan]% loo_diff_mean_range=[nan,nan]pp
+Q2 62first->laterW4: n=3 62first=3 W4first=0 gap_med=454.0 earlier_range=[-3.197,-1.218]% earlier_mean=-2.371% earlier_med=-2.698% later_mean=4.178% later_med=4.815% later_win=1.0000 later-earlier_mean=6.548pp later-earlier_med=7.807pp diff_neg=0/3 later_cost0.25/0.5/1%=4.428/4.178/3.678 loo_later_mean_range=[2.971,5.702]% loo_diff_mean_range=[5.817,7.910]pp
+Q2 W4first->later62: n=9 62first=0 W4first=9 gap_med=635.0 earlier_range=[-3.033,-0.195]% earlier_mean=-1.531% earlier_med=-1.475% later_mean=-0.712% later_med=-1.042% later_win=0.4444 later-earlier_mean=0.819pp later-earlier_med=1.991pp diff_neg=4/9 later_cost0.25/0.5/1%=-0.462/-0.712/-1.212 loo_later_mean_range=[-1.908,-0.009]% loo_diff_mean_range=[-0.333,1.688]pp
+Q3 62first->laterW4: n=7 62first=7 W4first=0 gap_med=468.0 earlier_range=[0.520,5.901]% earlier_mean=2.950% earlier_med=3.667% later_mean=-3.126% later_med=-2.100% later_win=0.2857 later-earlier_mean=-6.076pp later-earlier_med=-5.767pp diff_neg=7/7 later_cost0.25/0.5/1%=-2.876/-3.126/-3.626 loo_later_mean_range=[-4.020,-2.179]% loo_diff_mean_range=[-6.876,-4.637]pp
+Q3 W4first->later62: n=6 62first=0 W4first=6 gap_med=479.5 earlier_range=[1.511,6.119]% earlier_mean=4.140% earlier_med=4.519% later_mean=-2.378% later_med=-3.595% later_win=0.3333 later-earlier_mean=-6.518pp later-earlier_med=-5.396pp diff_neg=5/6 later_cost0.25/0.5/1%=-2.128/-2.378/-2.878 loo_later_mean_range=[-3.826,-0.689]% loo_diff_mean_range=[-7.934,-4.441]pp
+Q4 62first->laterW4: n=9 62first=9 W4first=0 gap_med=574.0 earlier_range=[6.567,48.560]% earlier_mean=16.532% earlier_med=9.702% later_mean=-3.352% later_med=-2.471% later_win=0.3333 later-earlier_mean=-19.884pp later-earlier_med=-13.966pp diff_neg=9/9 later_cost0.25/0.5/1%=-3.102/-3.352/-3.852 loo_later_mean_range=[-4.345,-2.201]% loo_diff_mean_range=[-21.819,-15.139]pp
+Q4 W4first->later62: n=4 62first=0 W4first=4 gap_med=1160.0 earlier_range=[6.891,13.284]% earlier_mean=10.146% earlier_med=10.205% later_mean=0.549% later_med=0.230% later_win=0.5000 later-earlier_mean=-9.597pp later-earlier_med=-10.040pp diff_neg=4/4 later_cost0.25/0.5/1%=0.799/0.549/0.049 loo_later_mean_range=[-0.237,1.122]% loo_diff_mean_range=[-10.886,-8.604]pp
+
+== direction marginals + within-direction Q4 vs rest ==
+62_first(later=W4): n=30 62first=30 W4first=0 gap_med=444.0 earlier_range=[-14.857,48.560]% earlier_mean=2.731% earlier_med=0.661% later_mean=-2.507% later_med=-1.827% later_win=0.3667 later-earlier_mean=-5.239pp later-earlier_med=-2.944pp diff_neg=18/30 later_cost0.25/0.5/1%=-2.257/-2.507/-3.007 loo_later_mean_range=[-2.936,-2.157]% loo_diff_mean_range=[-5.873,-3.425]pp
+62_first(later=W4) Q4: n=9 62first=9 W4first=0 gap_med=574.0 earlier_range=[6.567,48.560]% earlier_mean=16.532% earlier_med=9.702% later_mean=-3.352% later_med=-2.471% later_win=0.3333 later-earlier_mean=-19.884pp later-earlier_med=-13.966pp diff_neg=9/9 later_cost0.25/0.5/1%=-3.102/-3.352/-3.852 loo_later_mean_range=[-4.345,-2.201]% loo_diff_mean_range=[-21.819,-15.139]pp
+62_first(later=W4) Q1-Q3: n=21 62first=21 W4first=0 gap_med=434.0 earlier_range=[-14.857,5.901]% earlier_mean=-3.183% earlier_med=-3.240% later_mean=-2.145% later_med=-1.554% later_win=0.3810 later-earlier_mean=1.038pp later-earlier_med=3.826pp diff_neg=9/21 later_cost0.25/0.5/1%=-1.895/-2.145/-2.645 loo_later_mean_range=[-2.748,-1.619]% loo_diff_mean_range=[0.432,1.825]pp
+  62_first(later=W4) Q4 minus Q1-Q3 later_mean=-1.206pp diff_mean=-20.921pp
+W4_first(later=62): n=20 62first=0 W4first=20 gap_med=595.5 earlier_range=[-9.223,13.284]% earlier_mean=2.121% earlier_med=0.658% later_mean=-0.969% later_med=-0.976% later_win=0.4000 later-earlier_mean=-3.090pp later-earlier_med=-3.401pp diff_neg=13/20 later_cost0.25/0.5/1%=-0.719/-0.969/-1.469 loo_later_mean_range=[-1.486,-0.451]% loo_diff_mean_range=[-3.781,-2.364]pp
+W4_first(later=62) Q4: n=4 62first=0 W4first=4 gap_med=1160.0 earlier_range=[6.891,13.284]% earlier_mean=10.146% earlier_med=10.205% later_mean=0.549% later_med=0.230% later_win=0.5000 later-earlier_mean=-9.597pp later-earlier_med=-10.040pp diff_neg=4/4 later_cost0.25/0.5/1%=0.799/0.549/0.049 loo_later_mean_range=[-0.237,1.122]% loo_diff_mean_range=[-10.886,-8.604]pp
+W4_first(later=62) Q1-Q3: n=16 62first=0 W4first=16 gap_med=543.0 earlier_range=[-9.223,6.119]% earlier_mean=0.115% earlier_med=-0.498% later_mean=-1.349% later_med=-2.123% later_win=0.3750 later-earlier_mean=-1.464pp later-earlier_med=-1.564pp diff_neg=9/16 later_cost0.25/0.5/1%=-1.099/-1.349/-1.849 loo_later_mean_range=[-2.029,-0.717]% loo_diff_mean_range=[-2.230,-0.434]pp
+  W4_first(later=62) Q4 minus Q1-Q3 later_mean=1.897pp diff_mean=-8.134pp
+
+== segments / years (earlier-entry year) ==
+earlier-entry year: {'2021': 11, '2022': 17, '2023': 6, '2024': 4, '2025': 7, '2026': 5}
+segment 2021-23: n=34 62first=18 W4first=16 gap_med=676.5 earlier_range=[-9.223,16.178]% earlier_mean=2.443% earlier_med=1.585% later_mean=-1.118% later_med=-0.538% later_win=0.4706 later-earlier_mean=-3.561pp later-earlier_med=-4.554pp diff_neg=23/34 later_cost0.25/0.5/1%=-0.868/-1.118/-1.618 loo_later_mean_range=[-1.452,-0.768]% loo_diff_mean_range=[-4.067,-3.020]pp
+  segment 2021-23 quartiles: Q1=6 Q2=8 Q3=10 Q4=10
+segment 2024-26: n=16 62first=12 W4first=4 gap_med=276.5 earlier_range=[-14.857,48.560]% earlier_mean=2.582% earlier_med=-1.958% later_mean=-3.537% later_med=-4.451% later_win=0.1875 later-earlier_mean=-6.118pp later-earlier_med=0.368pp diff_neg=8/16 later_cost0.25/0.5/1%=-3.287/-3.537/-4.037 loo_later_mean_range=[-4.212,-2.935]% loo_diff_mean_range=[-7.293,-2.670]pp
+  segment 2024-26 quartiles: Q1=6 Q2=4 Q3=3 Q4=3
+
+== per-pair detail sorted by earlier net (code Q who earlier later diff %) ==
+603177 Q1 T1 who=62_first gap=455 d62=2025-03-24 dW4=2026-06-22 earlier=-14.857% later(W4)=-7.643% diff=7.214pp
+002856 Q1 T1 who=62_first gap=10 d62=2025-03-17 dW4=2025-03-27 earlier=-12.739% later(W4)=-8.500% diff=4.238pp
+002830 Q1 T1 who=W4_first gap=132 d62=2021-06-10 dW4=2021-01-29 earlier=-9.223% later(62)=-0.909% diff=8.315pp
+603823 Q1 T1 who=62_first gap=1113 d62=2023-09-22 dW4=2026-10-09 earlier=-8.793% later(W4)=-12.675% diff=-3.882pp
+002105 Q1 T1 who=62_first gap=250 d62=2026-02-27 dW4=2026-11-04 earlier=-8.531% later(W4)=-4.396% diff=4.135pp
+600421 Q1 T1 who=62_first gap=14 d62=2025-04-02 dW4=2025-04-16 earlier=-8.334% later(W4)=-3.569% diff=4.765pp
+002188 Q1 T1 who=62_first gap=94 d62=2024-03-26 dW4=2024-06-28 earlier=-7.100% later(W4)=4.395% diff=11.495pp
+600088 Q1 T1 who=62_first gap=227 d62=2026-04-13 dW4=2026-11-26 earlier=-5.249% later(W4)=-0.500% diff=4.749pp
+605033 Q1 T1 who=62_first gap=1432 d62=2022-08-29 dW4=2026-07-31 earlier=-4.671% later(W4)=0.167% diff=4.837pp
+603755 Q1 T1 who=62_first gap=204 d62=2021-09-30 dW4=2022-04-22 earlier=-3.606% later(W4)=-11.338% diff=-7.732pp
+605588 Q1 T1 who=62_first gap=340 d62=2022-11-24 dW4=2023-10-30 earlier=-3.260% later(W4)=-1.554% diff=1.706pp
+002861 Q1 T1 who=62_first gap=692 d62=2022-07-20 dW4=2024-06-11 earlier=-3.240% later(W4)=9.911% diff=13.151pp
+002165 Q2 T1 who=62_first gap=454 d62=2021-07-13 dW4=2022-10-10 earlier=-3.197% later(W4)=4.815% diff=8.012pp
+605086 Q2 T1 who=W4_first gap=429 d62=2026-03-26 dW4=2025-01-21 earlier=-3.033% later(62)=-1.042% diff=1.991pp
+603729 Q2 T1 who=W4_first gap=730 d62=2026-02-26 dW4=2024-02-27 earlier=-2.698% later(62)=-4.572% diff=-1.874pp
+002278 Q2 T1 who=62_first gap=1042 d62=2022-08-17 dW4=2025-06-24 earlier=-2.698% later(W4)=1.128% diff=3.826pp
+600173 Q2 T2 who=W4_first gap=1062 d62=2024-07-17 dW4=2021-08-20 earlier=-2.107% later(62)=2.418% diff=4.525pp
+000715 Q2 T2 who=W4_first gap=530 d62=2023-10-31 dW4=2022-05-19 earlier=-2.097% later(62)=0.178% diff=2.275pp
+002778 Q2 T2 who=W4_first gap=392 d62=2023-11-17 dW4=2022-10-21 earlier=-1.475% later(62)=1.884% diff=3.359pp
+603948 Q2 T2 who=62_first gap=319 d62=2026-01-08 dW4=2026-11-23 earlier=-1.218% later(W4)=6.590% diff=7.807pp
+603098 Q2 T2 who=W4_first gap=635 d62=2023-07-17 dW4=2021-10-20 earlier=-1.175% later(62)=8.858% diff=10.033pp
+002227 Q2 T2 who=W4_first gap=4 d62=2026-03-13 dW4=2026-03-09 earlier=-0.693% later(62)=-4.594% diff=-3.901pp
+002084 Q2 T2 who=W4_first gap=1157 d62=2026-02-13 dW4=2022-12-14 earlier=-0.302% later(62)=-3.203% diff=-2.900pp
+603900 Q2 T2 who=W4_first gap=1302 d62=2025-12-02 dW4=2022-05-10 earlier=-0.195% later(62)=-6.331% diff=-6.136pp
+600119 Q3 T2 who=62_first gap=468 d62=2023-02-23 dW4=2024-06-05 earlier=0.520% later(W4)=-8.254% diff=-8.775pp
+002806 Q3 T2 who=62_first gap=1091 d62=2023-09-22 dW4=2026-09-17 earlier=0.802% later(W4)=-0.832% diff=-1.634pp
+002679 Q3 T2 who=W4_first gap=644 d62=2023-12-04 dW4=2022-02-28 earlier=1.511% later(62)=-3.639% diff=-5.150pp
+600819 Q3 T2 who=62_first gap=1628 d62=2021-12-23 dW4=2026-06-08 earlier=1.658% later(W4)=0.382% diff=-1.276pp
+600082 Q3 T2 who=W4_first gap=1342 d62=2026-01-14 dW4=2022-05-13 earlier=2.091% later(62)=-3.552% diff=-5.642pp
+603918 Q3 T2 who=W4_first gap=126 d62=2022-09-22 dW4=2022-05-19 earlier=3.162% later(62)=3.725% diff=0.563pp
+003025 Q3 T2 who=62_first gap=256 d62=2023-06-16 dW4=2024-02-27 earlier=3.667% later(W4)=-2.100% diff=-5.767pp
+600735 Q3 T2 who=62_first gap=434 d62=2024-07-17 dW4=2025-09-24 earlier=3.860% later(W4)=-4.507% diff=-8.366pp
+000565 Q3 T2 who=62_first gap=813 d62=2021-12-01 dW4=2024-02-22 earlier=4.239% later(W4)=2.234% diff=-2.005pp
+000023 Q3 T3 who=W4_first gap=556 d62=2022-08-19 dW4=2021-02-09 earlier=5.876% later(62)=-4.844% diff=-10.720pp
+001366 Q3 T3 who=62_first gap=12 d62=2026-08-07 dW4=2026-08-19 earlier=5.901% later(W4)=-8.808% diff=-14.709pp
+002825 Q3 T3 who=W4_first gap=403 d62=2022-02-25 dW4=2021-01-18 earlier=6.080% later(62)=-10.822% diff=-16.901pp
+002799 Q3 T3 who=W4_first gap=97 d62=2025-04-24 dW4=2025-01-17 earlier=6.119% later(62)=4.865% diff=-1.255pp
+002735 Q4 T3 who=62_first gap=21 d62=2022-09-29 dW4=2022-10-20 earlier=6.567% later(W4)=1.859% diff=-4.708pp
+002771 Q4 T3 who=W4_first gap=1070 d62=2025-11-19 dW4=2022-12-15 earlier=6.891% later(62)=-1.172% diff=-8.064pp
+002331 Q4 T3 who=62_first gap=1201 d62=2023-01-06 dW4=2026-04-21 earlier=8.431% later(W4)=-0.269% diff=-8.700pp
+002719 Q4 T3 who=62_first gap=661 d62=2022-08-05 dW4=2024-05-27 earlier=8.591% later(W4)=4.190% diff=-4.401pp
+603856 Q4 T3 who=W4_first gap=1250 d62=2025-09-26 dW4=2022-04-25 earlier=8.639% later(62)=2.907% diff=-5.732pp
+603353 Q4 T3 who=62_first gap=1491 d62=2022-06-02 dW4=2026-07-02 earlier=9.436% later(W4)=-11.976% diff=-21.412pp
+603536 Q4 T3 who=62_first gap=62 d62=2022-03-25 dW4=2022-05-26 earlier=9.702% later(W4)=-4.264% diff=-13.966pp
+603223 Q4 T3 who=W4_first gap=74 d62=2023-12-26 dW4=2023-10-13 earlier=11.770% later(62)=-0.808% diff=-12.579pp
+002538 Q4 T3 who=W4_first gap=1342 d62=2025-06-23 dW4=2021-10-20 earlier=13.284% later(62)=1.268% diff=-12.015pp
+600137 Q4 T3 who=62_first gap=992 d62=2021-08-06 dW4=2024-04-24 earlier=16.178% later(W4)=4.598% diff=-11.580pp
+003001 Q4 T3 who=62_first gap=356 d62=2024-04-16 dW4=2025-04-07 earlier=19.920% later(W4)=-12.554% diff=-32.474pp
+603316 Q4 T3 who=62_first gap=574 d62=2025-02-14 dW4=2026-09-11 earlier=21.401% later(W4)=-2.471% diff=-23.872pp
+603232 Q4 T3 who=62_first gap=303 d62=2025-10-14 dW4=2026-08-13 earlier=48.560% later(W4)=-9.278% diff=-57.838pp
+
+== cost columns (full ledger net mean %) ==
+62: cost0.25%=1.202 cost0.5%=0.952 cost1%=0.452
+W4: cost0.25%=1.008 cost0.5%=0.758 cost1%=0.258
+
+formal_pass=0 (earlier-gain vs later-entry audit only; n=50 small sample, no significance claim)
