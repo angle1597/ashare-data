@@ -1,0 +1,154 @@
+ledger=/home/hatch/workspace/goals/goal-4/hidden_files/helper-20261216-1317/5062_task/ledger_62_seed0.csv
+daily=/home/hatch/workspace/data-3y/ashare_mainboard_daily_20231212_20261211.csv.gz
+ledger rows=916 closed=913 open=3
+ASSERT5147a OK: seg34 n=34 (15/10/9) win=6/34 net_mean=-0.056879 net_median=-0.047803 hold10/defer0 all
+daily rows_read=2319620 codes_kept=559/559 bars_kept=395181
+FUNNEL closed=913 -> computable=439 (entry 2024-03-26..2026-11-16) seg34=34/34 rest=405 rest2026=92
+RESIDDROP 2026-03seg dropped=seq=811:sh603176:amt=0.721678:net05=-0.018769,seq=817:sz000679:amt=1.177121:net05=-0.135070 resid_n=12
+RESIDDROP 2026-06seg dropped=seq=851:sz001225:amt=1.437544:net05=-0.238448,seq=855:sh605183:amt=0.755872:net05=+0.113384 resid_n=8
+RESIDDROP 2026-10seg dropped=seq=900:sh605228:amt=0.819665:net05=+0.044533,seq=903:sh603033:amt=1.231461:net05=-0.068052 resid_n=7
+ASSERT5147resid OK: resid n=12/8/7 win=2/12,0/8,2/7 net_mean=-0.044500/-0.079364/-0.059545 rho=-0.0769/-0.0476/+0.0000; pooled27 win=4/27 net_mean=-0.058731 net_median=-0.049665; band amt<1 n=19 win=2 net_mean=-0.068325, amt>=1 n=8 win=2 net_mean=-0.035945; pooled27 cost net_mean=-0.056231/-0.058731/-0.063731 win=4/4/3; NA seq=812 amt=NA fail-closed
+ASSERT5147pool OK: comp amt n=437 net_mean05=+0.013331 win=232/223/213; rest amt n=404 net_mean05=+0.019093 win=226/217/208
+ASSERT5162 OK: neg23=23 dist025_mean=-0.069574 dist025_median=-0.057709 seq814_dist025=-0.000164 seq902_dist025=-0.005810 third_nearest_seq850_dist025=-0.020278 resid27_win@025=4/27 net_mean05=-0.058731
+DEF near2: neg23 with |dist025|<0.01 (seq814/902); rest21: neg23 minus near2 (|dist025|>=0.01); dist025=gross-0.0025; n=2 group descriptive only, no inference
+ASSERT5167 OK: rest21 seg=9/8/4 band amt<1=16 amt>=1=5 cross=7/2,7/1,2/2 gross_mean=-0.073415 gross_median=-0.060976 sum_gross=-1.541722 dist025_mean=-0.075915 sum_dist025=-1.594222 near2_gross_mean=-0.000487 sum_gross=-0.000974
+ASSERT5172 OK: maxcell=2026-06seg|amt<1 n=7/21 seqs=850,853,854,858,859,857,852 sum_gross=-0.560393 share_rest21=+0.3635 gross_mean=-0.080056 gross_median=-0.081566 sum_dist025=-0.577893 share_rest21_dist=+0.3625; rest21 sum_gross=-1.541722; rest14 n=14 sum_gross=-0.981329
+DEF maxcell7: rest21 seg=2026-06seg & band=amt<1 (largest |sum_gross| of 6 cross cells, 5172); rest14: rest21 minus maxcell7; shares vs cell sum, rest14 sum and rest21 sum_gross/sum_dist025 (all negative, share positive); post-hoc audit only, no filter, no threshold scanned
+
+== maxcell7 vs rest14 vs rest21 (denominator) ==
+MAXCELL7 2026-06seg|amt<1 n=7/21(0.3333) seqs=850,853,854,858,859,857,852
+MAXCELL7GROSS 2026-06seg|amt<1 mean=-0.080056 median=-0.081566 min=-0.163763 max=-0.017778 p10=-0.135556 p25=-0.105313 p75=-0.043330 p90=-0.029506 gt0=0/7 sum_gross=-0.560393 share_rest21_sum_gross=+0.3635 share_neg23_sum_gross=+0.3633
+MAXCELL7DIST 2026-06seg|amt<1 dist025_mean=-0.082556 median=-0.084066 min=-0.166263 max=-0.020278 p10=-0.138056 p25=-0.107813 p75=-0.045830 p90=-0.032006 gap_mean=0.082556 sum_dist025=-0.577893 share_rest21_sum_dist025=+0.3625
+MAXCELL7AMT 2026-06seg|amt<1 amt_ratio mean=0.822527 median=0.817010 min=0.687021 max=0.945242
+MAXCELL7COST 2026-06seg|amt<1 tc=0.0025 net_mean=-0.082556 net_median=-0.084066 win=0/7
+MAXCELL7COST 2026-06seg|amt<1 tc=0.0050 net_mean=-0.085056 net_median=-0.086566 win=0/7
+MAXCELL7COST 2026-06seg|amt<1 tc=0.0100 net_mean=-0.090056 net_median=-0.091566 win=0/7
+MAXCELL7ENTRY 2026-06seg|amt<1 entry=2026-05-21..2026-06-15 exit=2026-06-04..2026-06-30 hold=10 defer=0 burst1=0/7
+REST14 rest21_minus_maxcell7 n=14/21(0.6667) seqs=806,809,856,810,820,808,908,901,815,813,818,819,906,905
+REST14GROSS rest21_minus_maxcell7 mean=-0.070095 median=-0.058093 min=-0.166530 max=-0.020778 p10=-0.127256 p25=-0.091212 p75=-0.038930 p90=-0.029274 gt0=0/14 sum_gross=-0.981329 share_rest21_sum_gross=+0.6365 share_neg23_sum_gross=+0.6361
+REST14DIST rest21_minus_maxcell7 dist025_mean=-0.072595 median=-0.060593 min=-0.169030 max=-0.023278 p10=-0.129756 p25=-0.093712 p75=-0.041430 p90=-0.031774 gap_mean=0.072595 sum_dist025=-1.016329 share_rest21_sum_dist025=+0.6375
+REST14AMT rest21_minus_maxcell7 amt_ratio mean=0.997842 median=0.962690 min=0.755886 max=1.646403
+REST14COST rest21_minus_maxcell7 tc=0.0025 net_mean=-0.072595 net_median=-0.060593 win=0/14
+REST14COST rest21_minus_maxcell7 tc=0.0050 net_mean=-0.075095 net_median=-0.063092 win=0/14
+REST14COST rest21_minus_maxcell7 tc=0.0100 net_mean=-0.080095 net_median=-0.068093 win=0/14
+REST14ENTRY rest21_minus_maxcell7 entry=2026-02-06..2026-10-12 exit=2026-03-02..2026-10-26 hold=10 defer=0 burst1=0/14
+REST21 ALL n=21/21(1.0000) seqs=850,806,809,856,853,810,820,808,854,908,901,815,813,858,859,818,857,819,906,852,905
+REST21GROSS ALL mean=-0.073415 median=-0.060976 min=-0.166530 max=-0.017778 p10=-0.129865 p25=-0.094846 p75=-0.038259 p90=-0.027027 gt0=0/21 sum_gross=-1.541722 share_rest21_sum_gross=+1.0000 share_neg23_sum_gross=+0.9994
+REST21DIST ALL dist025_mean=-0.075915 median=-0.063476 min=-0.169030 max=-0.020278 p10=-0.132365 p25=-0.097346 p75=-0.040759 p90=-0.029527 gap_mean=0.075915 sum_dist025=-1.594222 share_rest21_sum_dist025=+1.0000
+REST21AMT ALL amt_ratio mean=0.939403 median=0.894156 min=0.687021 max=1.646403
+REST21COST ALL tc=0.0025 net_mean=-0.075915 net_median=-0.063476 win=0/21
+REST21COST ALL tc=0.0050 net_mean=-0.078415 net_median=-0.065976 win=0/21
+REST21COST ALL tc=0.0100 net_mean=-0.083415 net_median=-0.070976 win=0/21
+REST21ENTRY ALL entry=2026-02-06..2026-10-12 exit=2026-03-02..2026-10-26 hold=10 defer=0 burst1=0/21
+DIFF gross_mean maxcell7=-0.080056 rest14=-0.070095 diff_cell_minus_rest14=-0.009961
+DIFF gross_median maxcell7=-0.081566 rest14=-0.058093 diff_cell_minus_rest14=-0.023473
+DIFF dist025_mean maxcell7=-0.082556 rest14=-0.072595 diff_cell_minus_rest14=-0.009961
+DIFF amt_ratio_mean maxcell7=+0.822527 rest14=+0.997842 diff_cell_minus_rest14=-0.175315
+DIFF amt_ratio_median maxcell7=+0.817010 rest14=+0.962690 diff_cell_minus_rest14=-0.145680
+SHARECHECK maxcell7+rest14 n_sum=21 sum_gross=-1.541722 share_sum=+1.0000 sum_dist025=-1.594222 share_sum=+1.0000 maxcell_share=+0.3635 rest14_share=+0.6365
+
+== rest14 composition by seg/band/cell (compact) ==
+REST14COMP seg 2026-03seg n=9/14(0.6429) seqs=806,809,810,820,808,815,813,818,819 sum_gross=-0.534232 share_rest14_sum_gross=+0.5444 share_rest21_sum_gross=+0.3465 gross_mean=-0.059359
+REST14COMP seg 2026-06seg n=1/14(0.0714) seqs=856 sum_gross=-0.034517 share_rest14_sum_gross=+0.0352 share_rest21_sum_gross=+0.0224 gross_mean=-0.034517
+REST14COMP seg 2026-10seg n=4/14(0.2857) seqs=908,901,906,905 sum_gross=-0.412580 share_rest14_sum_gross=+0.4204 share_rest21_sum_gross=+0.2676 gross_mean=-0.103145
+REST14COMP band amt<1 n=9/14(0.6429) seqs=806,809,810,901,815,813,818,819,905 sum_gross=-0.676131 share_rest14_sum_gross=+0.6890 share_rest21_sum_gross=+0.4386 gross_mean=-0.075126
+REST14COMP band amt>=1 n=5/14(0.3571) seqs=856,820,808,908,906 sum_gross=-0.305198 share_rest14_sum_gross=+0.3110 share_rest21_sum_gross=+0.1980 gross_mean=-0.061040
+REST14COMP cell 2026-03seg|amt<1 n=7/14(0.5000) seqs=806,809,810,815,813,818,819 sum_gross=-0.448625 share_rest14_sum_gross=+0.4572 share_rest21_sum_gross=+0.2910 gross_mean=-0.064089
+REST14COMP cell 2026-03seg|amt>=1 n=2/14(0.1429) seqs=820,808 sum_gross=-0.085607 share_rest14_sum_gross=+0.0872 share_rest21_sum_gross=+0.0555 gross_mean=-0.042804
+REST14COMP cell 2026-06seg|amt<1 n=0/14(0.0000) seqs=- sum_gross=+0.000000 share_rest14_sum_gross=-0.0000 share_rest21_sum_gross=-0.0000 gross_mean=+0.000000
+REST14COMP cell 2026-06seg|amt>=1 n=1/14(0.0714) seqs=856 sum_gross=-0.034517 share_rest14_sum_gross=+0.0352 share_rest21_sum_gross=+0.0224 gross_mean=-0.034517
+REST14COMP cell 2026-10seg|amt<1 n=2/14(0.1429) seqs=901,905 sum_gross=-0.227506 share_rest14_sum_gross=+0.2318 share_rest21_sum_gross=+0.1476 gross_mean=-0.113753
+REST14COMP cell 2026-10seg|amt>=1 n=2/14(0.1429) seqs=908,906 sum_gross=-0.185074 share_rest14_sum_gross=+0.1886 share_rest21_sum_gross=+0.1200 gross_mean=-0.092537
+
+== per-trade rows maxcell7 (gross desc) ==
+MAXCELLROW rank=1/7 seq=850 code=sh603968 seg=2026-06seg band=amt<1 amt_ratio=0.786231 entry=2026-05-21 exit=2026-06-04 gross=-0.017778 dist025=-0.020278 share_cell_sum_gross=+0.0317 share_cell_sum_dist025=+0.0351 share_rest21_sum_gross=+0.0115 cum_share_cell_sum_gross=+0.0317 cap_ent=0.24153095 cand_prev_day=2
+MAXCELLROW rank=2/7 seq=853 code=sz002469 seg=2026-06seg band=amt<1 amt_ratio=0.945242 entry=2026-06-09 exit=2026-06-24 gross=-0.037325 dist025=-0.039825 share_cell_sum_gross=+0.0666 share_cell_sum_dist025=+0.0689 share_rest21_sum_gross=+0.0242 cum_share_cell_sum_gross=+0.0983 cap_ent=0.17132057 cand_prev_day=2
+MAXCELLROW rank=3/7 seq=854 code=sz002322 seg=2026-06seg band=amt<1 amt_ratio=0.687021 entry=2026-06-10 exit=2026-06-25 gross=-0.049336 dist025=-0.051836 share_cell_sum_gross=+0.0880 share_cell_sum_dist025=+0.0897 share_rest21_sum_gross=+0.0320 cum_share_cell_sum_gross=+0.1864 cap_ent=0.23602942 cand_prev_day=2
+MAXCELLROW rank=4/7 seq=858 code=sh600628 seg=2026-06seg band=amt<1 amt_ratio=0.807558 entry=2026-06-15 exit=2026-06-30 gross=-0.081566 dist025=-0.084066 share_cell_sum_gross=+0.1456 share_cell_sum_dist025=+0.1455 share_rest21_sum_gross=+0.0529 cum_share_cell_sum_gross=+0.3319 cap_ent=0.49290998 cand_prev_day=2
+MAXCELLROW rank=5/7 seq=859 code=sz002140 seg=2026-06seg band=amt<1 amt_ratio=0.817010 entry=2026-06-15 exit=2026-06-30 gross=-0.093874 dist025=-0.096374 share_cell_sum_gross=+0.1675 share_cell_sum_dist025=+0.1668 share_rest21_sum_gross=+0.0609 cum_share_cell_sum_gross=+0.4994 cap_ent=0.32200487 cand_prev_day=2
+MAXCELLROW rank=6/7 seq=857 code=sz000731 seg=2026-06seg band=amt<1 amt_ratio=0.894156 entry=2026-06-12 exit=2026-06-29 gross=-0.116751 dist025=-0.119251 share_cell_sum_gross=+0.2083 share_cell_sum_dist025=+0.2064 share_rest21_sum_gross=+0.0757 cum_share_cell_sum_gross=+0.7078 cap_ent=0.16863997 cand_prev_day=3
+MAXCELLROW rank=7/7 seq=852 code=sh600983 seg=2026-06seg band=amt<1 amt_ratio=0.820469 entry=2026-06-05 exit=2026-06-22 gross=-0.163763 dist025=-0.166263 share_cell_sum_gross=+0.2922 share_cell_sum_dist025=+0.2877 share_rest21_sum_gross=+0.1062 cum_share_cell_sum_gross=+1.0000 cap_ent=0.30556080 cand_prev_day=1
+CONC deepest1 seqs=852 sum_gross=-0.163763 share_cell_sum_gross=+0.2922 share_rest21_sum_gross=+0.1062
+CONC deepest2 seqs=852,857 sum_gross=-0.280514 share_cell_sum_gross=+0.5006 share_rest21_sum_gross=+0.1819
+CONC deepest3 seqs=852,857,859 sum_gross=-0.374388 share_cell_sum_gross=+0.6681 share_rest21_sum_gross=+0.2428
+CONC shallowest1 seqs=850 sum_gross=-0.017778 share_cell_sum_gross=+0.0317 share_rest21_sum_gross=+0.0115
+CONC shallowest2 seqs=850,853 sum_gross=-0.055103 share_cell_sum_gross=+0.0983 share_rest21_sum_gross=+0.0357
+CONC shallowest3 seqs=850,853,854 sum_gross=-0.104439 share_cell_sum_gross=+0.1864 share_rest21_sum_gross=+0.0677
+
+== per-trade rows rest14 (gross desc) ==
+REST14ROW rank=1/14 seq=806 code=sh603709 seg=2026-03seg band=amt<1 amt_ratio=0.775418 entry=2026-02-06 exit=2026-03-02 gross=-0.020778 dist025=-0.023278 share_rest14_sum_gross=+0.0212 share_rest21_sum_gross=+0.0135 cap_ent=0.83755390 cand_prev_day=7
+REST14ROW rank=2/14 seq=809 code=sz002084 seg=2026-03seg band=amt<1 amt_ratio=0.755886 entry=2026-02-13 exit=2026-03-09 gross=-0.027027 dist025=-0.029527 share_rest14_sum_gross=+0.0275 share_rest21_sum_gross=+0.0175 cap_ent=0.20887950 cand_prev_day=8
+REST14ROW rank=3/14 seq=856 code=sh605116 seg=2026-06seg band=amt>=1 amt_ratio=1.018206 entry=2026-06-12 exit=2026-06-29 gross=-0.034517 dist025=-0.037017 share_rest14_sum_gross=+0.0352 share_rest21_sum_gross=+0.0224 cap_ent=0.72741692 cand_prev_day=3
+REST14ROW rank=4/14 seq=810 code=sz002205 seg=2026-03seg band=amt<1 amt_ratio=0.793485 entry=2026-02-24 exit=2026-03-10 gross=-0.038259 dist025=-0.040759 share_rest14_sum_gross=+0.0390 share_rest21_sum_gross=+0.0248 cap_ent=0.76957003 cand_prev_day=13
+REST14ROW rank=5/14 seq=820 code=sz002227 seg=2026-03seg band=amt>=1 amt_ratio=1.646403 entry=2026-03-13 exit=2026-03-27 gross=-0.040942 dist025=-0.043442 share_rest14_sum_gross=+0.0417 share_rest21_sum_gross=+0.0266 cap_ent=0.30174715 cand_prev_day=2
+REST14ROW rank=6/14 seq=808 code=sz002069 seg=2026-03seg band=amt>=1 amt_ratio=1.225091 entry=2026-02-11 exit=2026-03-05 gross=-0.044665 dist025=-0.047165 share_rest14_sum_gross=+0.0455 share_rest21_sum_gross=+0.0290 cap_ent=0.27328381 cand_prev_day=9
+REST14ROW rank=7/14 seq=908 code=sh605228 seg=2026-10seg band=amt>=1 amt_ratio=1.085676 entry=2026-10-12 exit=2026-10-26 gross=-0.055209 dist025=-0.057709 share_rest14_sum_gross=+0.0563 share_rest21_sum_gross=+0.0358 cap_ent=0.26802737 cand_prev_day=2
+REST14ROW rank=8/14 seq=901 code=sz002729 seg=2026-10seg band=amt<1 amt_ratio=0.887710 entry=2026-09-18 exit=2026-10-12 gross=-0.060976 dist025=-0.063476 share_rest14_sum_gross=+0.0621 share_rest21_sum_gross=+0.0396 cap_ent=0.21316096 cand_prev_day=2
+REST14ROW rank=9/14 seq=815 code=sh600802 seg=2026-03seg band=amt<1 amt_ratio=0.947076 entry=2026-03-05 exit=2026-03-19 gross=-0.066236 dist025=-0.068736 share_rest14_sum_gross=+0.0675 share_rest21_sum_gross=+0.0430 cap_ent=0.32294468 cand_prev_day=6
+REST14ROW rank=10/14 seq=813 code=sz002105 seg=2026-03seg band=amt<1 amt_ratio=0.978427 entry=2026-02-27 exit=2026-03-13 gross=-0.080311 dist025=-0.082811 share_rest14_sum_gross=+0.0818 share_rest21_sum_gross=+0.0521 cap_ent=0.14846333 cand_prev_day=5
+REST14ROW rank=11/14 seq=818 code=sz001202 seg=2026-03seg band=amt<1 amt_ratio=0.839229 entry=2026-03-10 exit=2026-03-24 gross=-0.094846 dist025=-0.097346 share_rest14_sum_gross=+0.0967 share_rest21_sum_gross=+0.0615 cap_ent=0.73627953 cand_prev_day=6
+REST14ROW rank=12/14 seq=819 code=sh600846 seg=2026-03seg band=amt<1 amt_ratio=0.922231 entry=2026-03-12 exit=2026-03-26 gross=-0.121168 dist025=-0.123668 share_rest14_sum_gross=+0.1235 share_rest21_sum_gross=+0.0786 cap_ent=0.21840786 cand_prev_day=3
+REST14ROW rank=13/14 seq=906 code=sh605186 seg=2026-10seg band=amt>=1 amt_ratio=1.116639 entry=2026-09-23 exit=2026-10-15 gross=-0.129865 dist025=-0.132365 share_rest14_sum_gross=+0.1323 share_rest21_sum_gross=+0.0842 cap_ent=0.27907704 cand_prev_day=5
+REST14ROW rank=14/14 seq=905 code=sz001259 seg=2026-10seg band=amt<1 amt_ratio=0.978304 entry=2026-09-22 exit=2026-10-14 gross=-0.166530 dist025=-0.169030 share_rest14_sum_gross=+0.1697 share_rest21_sum_gross=+0.1080 cap_ent=0.42570413 cand_prev_day=5
+ASSERT5177 OK: maxcell7 sum_gross=-0.560393 share_rest21=+0.3635 gross_mean=-0.080056 gross_median=-0.081566 sum_dist025=-0.577893 share_rest21_dist=+0.3625 rest14_sum_gross=-0.981329 deepest3 seqs=852,857,859 sum_gross=-0.374388 share_cell=+0.6681 share_rest21=+0.2428
+DEF deep3: maxcell7 three smallest gross (852,857,859, post-hoc depth order); rest4inCell: maxcell7 minus deep3 (850,853,854,858); shares vs cell7 sum, rest21 sum_gross/sum_dist025 (all negative, share positive); post-hoc audit only, no filter, no threshold scanned
+
+== deep3 vs rest4inCell vs maxcell7 (denominator) ==
+DEEP3 maxcell_deepest3 n=3/7(0.4286) n_rest21=3/21(0.1429) seqs=859,857,852
+DEEP3GROSS maxcell_deepest3 mean=-0.124796 median=-0.116751 min=-0.163763 max=-0.093874 p10=-0.154361 p25=-0.140257 p75=-0.105313 p90=-0.098449 gt0=0/3 sum_gross=-0.374388 share_cell_sum_gross=+0.6681 share_rest21_sum_gross=+0.2428 share_neg23_sum_gross=+0.2427
+DEEP3DIST maxcell_deepest3 dist025_mean=-0.127296 median=-0.119251 min=-0.166263 max=-0.096374 p10=-0.156861 p25=-0.142757 p75=-0.107813 p90=-0.100949 gap_mean=0.127296 sum_dist025=-0.381888 share_cell_sum_dist025=+0.6608 share_rest21_sum_dist025=+0.2395
+DEEP3AMT maxcell_deepest3 amt_ratio mean=0.843878 median=0.820469 min=0.817010 max=0.894156
+DEEP3COST maxcell_deepest3 tc=0.0025 net_mean=-0.127296 net_median=-0.119251 win=0/3
+DEEP3COST maxcell_deepest3 tc=0.0050 net_mean=-0.129796 net_median=-0.121751 win=0/3
+DEEP3COST maxcell_deepest3 tc=0.0100 net_mean=-0.134796 net_median=-0.126751 win=0/3
+DEEP3ENTRY maxcell_deepest3 entry=2026-06-05..2026-06-15 exit=2026-06-22..2026-06-30 hold=10 defer=0 burst1=0/3
+REST4 maxcell_minus_deep3 n=4/7(0.5714) n_rest21=4/21(0.1905) seqs=850,853,854,858
+REST4GROSS maxcell_minus_deep3 mean=-0.046501 median=-0.043330 min=-0.081566 max=-0.017778 p10=-0.071897 p25=-0.057394 p75=-0.032438 p90=-0.023642 gt0=0/4 sum_gross=-0.186005 share_cell_sum_gross=+0.3319 share_rest21_sum_gross=+0.1206 share_neg23_sum_gross=+0.1206
+REST4DIST maxcell_minus_deep3 dist025_mean=-0.049001 median=-0.045830 min=-0.084066 max=-0.020278 p10=-0.074397 p25=-0.059894 p75=-0.034938 p90=-0.026142 gap_mean=0.049001 sum_dist025=-0.196005 share_cell_sum_dist025=+0.3392 share_rest21_sum_dist025=+0.1229
+REST4AMT maxcell_minus_deep3 amt_ratio mean=0.806513 median=0.796894 min=0.687021 max=0.945242
+REST4COST maxcell_minus_deep3 tc=0.0025 net_mean=-0.049001 net_median=-0.045830 win=0/4
+REST4COST maxcell_minus_deep3 tc=0.0050 net_mean=-0.051501 net_median=-0.048330 win=0/4
+REST4COST maxcell_minus_deep3 tc=0.0100 net_mean=-0.056501 net_median=-0.053331 win=0/4
+REST4ENTRY maxcell_minus_deep3 entry=2026-05-21..2026-06-15 exit=2026-06-04..2026-06-30 hold=10 defer=0 burst1=0/4
+MAXCELL7B 2026-06seg|amt<1 n=7/7(1.0000) n_rest21=7/21(0.3333) seqs=850,853,854,858,859,857,852
+MAXCELL7BGROSS 2026-06seg|amt<1 mean=-0.080056 median=-0.081566 min=-0.163763 max=-0.017778 p10=-0.135556 p25=-0.105313 p75=-0.043330 p90=-0.029506 gt0=0/7 sum_gross=-0.560393 share_cell_sum_gross=+1.0000 share_rest21_sum_gross=+0.3635 share_neg23_sum_gross=+0.3633
+MAXCELL7BDIST 2026-06seg|amt<1 dist025_mean=-0.082556 median=-0.084066 min=-0.166263 max=-0.020278 p10=-0.138056 p25=-0.107813 p75=-0.045830 p90=-0.032006 gap_mean=0.082556 sum_dist025=-0.577893 share_cell_sum_dist025=+1.0000 share_rest21_sum_dist025=+0.3625
+MAXCELL7BAMT 2026-06seg|amt<1 amt_ratio mean=0.822527 median=0.817010 min=0.687021 max=0.945242
+MAXCELL7BCOST 2026-06seg|amt<1 tc=0.0025 net_mean=-0.082556 net_median=-0.084066 win=0/7
+MAXCELL7BCOST 2026-06seg|amt<1 tc=0.0050 net_mean=-0.085056 net_median=-0.086566 win=0/7
+MAXCELL7BCOST 2026-06seg|amt<1 tc=0.0100 net_mean=-0.090056 net_median=-0.091566 win=0/7
+MAXCELL7BENTRY 2026-06seg|amt<1 entry=2026-05-21..2026-06-15 exit=2026-06-04..2026-06-30 hold=10 defer=0 burst1=0/7
+DIFF5182 gross_mean deep3=-0.124796 rest4=-0.046501 diff_deep3_minus_rest4=-0.078295
+DIFF5182 gross_median deep3=-0.116751 rest4=-0.043330 diff_deep3_minus_rest4=-0.073420
+DIFF5182 dist025_mean deep3=-0.127296 rest4=-0.049001 diff_deep3_minus_rest4=-0.078295
+DIFF5182 dist025_median deep3=-0.119251 rest4=-0.045830 diff_deep3_minus_rest4=-0.073420
+DIFF5182 amt_ratio_mean deep3=+0.843878 rest4=+0.806513 diff_deep3_minus_rest4=+0.037365
+DIFF5182 amt_ratio_median deep3=+0.820469 rest4=+0.796894 diff_deep3_minus_rest4=+0.023575
+SHARECHECK5182 deep3+rest4 n_sum=7 sum_gross=-0.560393 share_cell_sum=+1.0000 sum_dist025=-0.577893 share_cell_dist_sum=+1.0000 deep3_share_cell=+0.6681 rest4_share_cell=+0.3319 deep3_share_rest21=+0.2428 rest4_share_rest21=+0.1206
+
+== per-trade rows deep3 (gross desc) and rest4 (gross desc) ==
+DEEP3ROW rank=1/3 seq=859 code=sz002140 seg=2026-06seg band=amt<1 amt_ratio=0.817010 entry=2026-06-15 exit=2026-06-30 gross=-0.093874 dist025=-0.096374 share_group_sum_gross=+0.2507 share_group_sum_dist025=+0.2524 share_cell_sum_gross=+0.1675 share_cell_sum_dist025=+0.1668 share_rest21_sum_gross=+0.0609 share_rest21_sum_dist025=+0.0605 cum_share_group_sum_gross=+0.2507 cap_ent=0.32200487 cand_prev_day=2
+DEEP3ROW rank=2/3 seq=857 code=sz000731 seg=2026-06seg band=amt<1 amt_ratio=0.894156 entry=2026-06-12 exit=2026-06-29 gross=-0.116751 dist025=-0.119251 share_group_sum_gross=+0.3118 share_group_sum_dist025=+0.3123 share_cell_sum_gross=+0.2083 share_cell_sum_dist025=+0.2064 share_rest21_sum_gross=+0.0757 share_rest21_sum_dist025=+0.0748 cum_share_group_sum_gross=+0.5626 cap_ent=0.16863997 cand_prev_day=3
+DEEP3ROW rank=3/3 seq=852 code=sh600983 seg=2026-06seg band=amt<1 amt_ratio=0.820469 entry=2026-06-05 exit=2026-06-22 gross=-0.163763 dist025=-0.166263 share_group_sum_gross=+0.4374 share_group_sum_dist025=+0.4354 share_cell_sum_gross=+0.2922 share_cell_sum_dist025=+0.2877 share_rest21_sum_gross=+0.1062 share_rest21_sum_dist025=+0.1043 cum_share_group_sum_gross=+1.0000 cap_ent=0.30556080 cand_prev_day=1
+REST4ROW rank=1/4 seq=850 code=sh603968 seg=2026-06seg band=amt<1 amt_ratio=0.786231 entry=2026-05-21 exit=2026-06-04 gross=-0.017778 dist025=-0.020278 share_group_sum_gross=+0.0956 share_group_sum_dist025=+0.1035 share_cell_sum_gross=+0.0317 share_cell_sum_dist025=+0.0351 share_rest21_sum_gross=+0.0115 share_rest21_sum_dist025=+0.0127 cum_share_group_sum_gross=+0.0956 cap_ent=0.24153095 cand_prev_day=2
+REST4ROW rank=2/4 seq=853 code=sz002469 seg=2026-06seg band=amt<1 amt_ratio=0.945242 entry=2026-06-09 exit=2026-06-24 gross=-0.037325 dist025=-0.039825 share_group_sum_gross=+0.2007 share_group_sum_dist025=+0.2032 share_cell_sum_gross=+0.0666 share_cell_sum_dist025=+0.0689 share_rest21_sum_gross=+0.0242 share_rest21_sum_dist025=+0.0250 cum_share_group_sum_gross=+0.2962 cap_ent=0.17132057 cand_prev_day=2
+REST4ROW rank=3/4 seq=854 code=sz002322 seg=2026-06seg band=amt<1 amt_ratio=0.687021 entry=2026-06-10 exit=2026-06-25 gross=-0.049336 dist025=-0.051836 share_group_sum_gross=+0.2652 share_group_sum_dist025=+0.2645 share_cell_sum_gross=+0.0880 share_cell_sum_dist025=+0.0897 share_rest21_sum_gross=+0.0320 share_rest21_sum_dist025=+0.0325 cum_share_group_sum_gross=+0.5615 cap_ent=0.23602942 cand_prev_day=2
+REST4ROW rank=4/4 seq=858 code=sh600628 seg=2026-06seg band=amt<1 amt_ratio=0.807558 entry=2026-06-15 exit=2026-06-30 gross=-0.081566 dist025=-0.084066 share_group_sum_gross=+0.4385 share_group_sum_dist025=+0.4289 share_cell_sum_gross=+0.1456 share_cell_sum_dist025=+0.1455 share_rest21_sum_gross=+0.0529 share_rest21_sum_dist025=+0.0527 cum_share_group_sum_gross=+1.0000 cap_ent=0.49290998 cand_prev_day=2
+GAP5182 deep3_shallowest859_gross=-0.093874 rest4_deepest858_gross=-0.081566 gap_859_minus_858=-0.012308 deep3_range=0.069889 rest4_range=0.063788
+CONC5182 deep3_deepest1 seqs=852 sum_gross=-0.163763 share_group=+0.4374 share_cell=+0.2922 share_rest21=+0.1062
+CONC5182 deep3_deepest2 seqs=852,857 sum_gross=-0.280514 share_group=+0.7493 share_cell=+0.5006 share_rest21=+0.1819
+CONC5182 deep3_deepest3 seqs=852,857,859 sum_gross=-0.374388 share_group=+1.0000 share_cell=+0.6681 share_rest21=+0.2428
+CONC5182 rest4_deepest1 seqs=858 sum_gross=-0.081566 share_group=+0.4385 share_cell=+0.1456 share_rest21=+0.0529
+CONC5182 rest4_deepest2 seqs=858,854 sum_gross=-0.130902 share_group=+0.7038 share_cell=+0.2336 share_rest21=+0.0849
+CONC5182 rest4_deepest3 seqs=858,854,853 sum_gross=-0.168227 share_group=+0.9044 share_cell=+0.3002 share_rest21=+0.1091
+CONC5182 rest4_deepest4 seqs=858,854,853,850 sum_gross=-0.186005 share_group=+1.0000 share_cell=+0.3319 share_rest21=+0.1206
+COST tc=0.0025 seg34_net_mean=-0.054379 seg34_win=6/34 all913_net_mean=+0.012018 all913_win=467/913
+COST tc=0.0050 seg34_net_mean=-0.056879 seg34_win=6/34 all913_net_mean=+0.009518 all913_win=455/913
+COST tc=0.0100 seg34_net_mean=-0.061879 seg34_win=5/34 all913_net_mean=+0.004518 all913_win=427/913
+SEGMENT 2021-23 n=457 win=226/457 net_mean=+0.007217 weeks=134 week_equal_t=+0.6874 week_neg=64/134
+SEGMENT 2024-26 n=456 win=229/456 net_mean=+0.011824 weeks=128 week_equal_t=+1.2986 week_neg=58/128
+SEGMENT 2026entry n=126 win=49/126 net_mean=-0.009595 weeks=39 week_equal_t=-1.2899 week_neg=24/39
+WEEKALL weeks=262 week_equal_t=+1.4657 week_neg=122/262 (10d overlapping holds, descriptive only)
+
+NOTE audit only (5182 maxcell deepest3 vs rest4inCell,续5177): post-hoc composition audit, NOT a filter, no threshold scanned; control group and rolling OOS not rerun, unverified; amt NA seq=812 (5147)
+formal_pass=0
