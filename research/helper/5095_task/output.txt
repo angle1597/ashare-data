@@ -1,0 +1,59 @@
+LEDGER rows=916 closed=913 open=3 open_entry_years=[2026, 2026, 2026]
+ENTRY days=616 codes=559 range=2021-03-31..2026-11-30
+CHAINS lens=[128, 125, 121, 117, 112, 109, 103, 101] max_match_err=4.31e-07 unmatched=0
+RECONCILE seed0@0.5%=2.167654 target5090=2.167650 diff=+0.000004
+
+== 入场年样本 ==
+YEAR 2021 closed=128 open=0 share_closed=14.02% sum_gross_closed=+2.4444 mean_gross=+1.9097%
+YEAR 2022 closed=167 open=0 share_closed=18.29% sum_gross_closed=+1.4772 mean_gross=+0.8846%
+YEAR 2023 closed=162 open=0 share_closed=17.74% sum_gross_closed=+1.6614 mean_gross=+1.0256%
+YEAR 2024 closed=146 open=0 share_closed=15.99% sum_gross_closed=+1.7619 mean_gross=+1.2068%
+YEAR 2025 closed=184 open=0 share_closed=20.15% sum_gross_closed=+6.4889 mean_gross=+3.5266%
+YEAR 2026 closed=126 open=3 share_closed=13.80% sum_gross_closed=-0.5790 mean_gross=-0.4595%
+
+== 基准 s=0 total=0.50% terminal=2.1677 逐年贡献(1+sum=2.167654) ==
+CONTRIB_BASE 2021 contrib=+0.2131 share_of_profit=+18.25% cap_ent_sum=16.9682
+CONTRIB_BASE 2022 contrib=+0.1356 share_of_profit=+11.61% cap_ent_sum=26.2265
+CONTRIB_BASE 2023 contrib=+0.0403 share_of_profit=+3.45% cap_ent_sum=27.5018
+CONTRIB_BASE 2024 contrib=+0.1368 share_of_profit=+11.72% cap_ent_sum=23.9743
+CONTRIB_BASE 2025 contrib=+1.1357 share_of_profit=+97.27% cap_ent_sum=48.4093
+CONTRIB_BASE 2026 contrib=-0.4939 share_of_profit=-42.30% cap_ent_sum=40.2781
+
+== 临界 target=1.44 s_one_sided=0.1819% total_cost=0.8638% terminal=1.440000 (5090复现) ==
+CHECK 1+sum_contrib=1.440000 sum_drag_vs_base=-0.727654 T_crit-T_base=-0.727654 shapley_sum=-0.727654
+YEARCRIT tgt=1.44 2021 closed=128 contrib=+0.1442 share_of_profit=+32.78% contrib_base=+0.2131 drag=-0.0689 drag_share=9.47% shapley_drag=-0.1005 cap_ent_sum=16.4977
+YEARCRIT tgt=1.44 2022 closed=167 contrib=+0.0359 share_of_profit=+8.16% contrib_base=+0.1356 drag=-0.0997 drag_share=13.70% shapley_drag=-0.1339 cap_ent_sum=23.8223
+YEARCRIT tgt=1.44 2023 closed=162 contrib=-0.0462 share_of_profit=-10.51% contrib_base=+0.0403 drag=-0.0865 drag_share=11.89% shapley_drag=-0.1291 cap_ent_sum=23.2426
+YEARCRIT tgt=1.44 2024 closed=146 contrib=+0.0350 share_of_profit=+7.96% contrib_base=+0.1368 drag=-0.1018 drag_share=13.99% shapley_drag=-0.1168 cap_ent_sum=18.9119
+YEARCRIT tgt=1.44 2025 closed=184 contrib=+0.7079 share_of_profit=+160.88% contrib_base=+1.1357 drag=-0.4279 drag_share=58.80% shapley_drag=-0.1459 cap_ent_sum=35.5280
+YEARCRIT tgt=1.44 2026 closed=126 contrib=-0.4368 share_of_profit=-99.27% contrib_base=-0.4939 drag=+0.0572 drag_share=-7.85% shapley_drag=-0.1015 cap_ent_sum=27.6155
+SEG tgt=1.44 2021-23 closed=457 contrib=+0.1339 contrib_base=+0.3890 drag=-0.2551 drag_share=35.06%
+SEG tgt=1.44 2024-26 closed=456 contrib=+0.3061 contrib_base=+0.7786 drag=-0.4725 drag_share=64.94%
+COUNTERFACT tgt=1.44 2021 only_this_year_at_crit=2.0485 this_year_exempt_others_crit=1.5236
+COUNTERFACT tgt=1.44 2022 only_this_year_at_crit=2.0104 this_year_exempt_others_crit=1.5524
+COUNTERFACT tgt=1.44 2023 only_this_year_at_crit=2.0157 this_year_exempt_others_crit=1.5482
+COUNTERFACT tgt=1.44 2024 only_this_year_at_crit=2.0298 this_year_exempt_others_crit=1.5376
+COUNTERFACT tgt=1.44 2025 only_this_year_at_crit=1.9969 this_year_exempt_others_crit=1.5631
+COUNTERFACT tgt=1.44 2026 only_this_year_at_crit=2.0473 this_year_exempt_others_crit=1.5244
+
+== 临界 target=1.0 s_one_sided=0.3439% total_cost=1.1877% terminal=1.000000 (5090复现) ==
+CHECK 1+sum_contrib=1.000000 sum_drag_vs_base=-1.167654 T_crit-T_base=-1.167654 shapley_sum=-1.167654
+YEARCRIT tgt=1.0 2021 closed=128 contrib=+0.0860 share_of_profit=n/a(终值=1) contrib_base=+0.2131 drag=-0.1271 drag_share=10.88% shapley_drag=-0.1612 cap_ent_sum=16.0927
+YEARCRIT tgt=1.0 2022 closed=167 contrib=-0.0385 share_of_profit=n/a(终值=1) contrib_base=+0.1356 drag=-0.1741 drag_share=14.91% shapley_drag=-0.2148 cap_ent_sum=21.8717
+YEARCRIT tgt=1.0 2023 closed=162 contrib=-0.1012 share_of_profit=n/a(终值=1) contrib_base=+0.0403 drag=-0.1415 drag_share=12.12% shapley_drag=-0.2071 cap_ent_sum=20.0113
+YEARCRIT tgt=1.0 2024 closed=146 contrib=-0.0245 share_of_profit=n/a(终值=1) contrib_base=+0.1368 drag=-0.1613 drag_share=13.82% shapley_drag=-0.1874 cap_ent_sum=15.3138
+YEARCRIT tgt=1.0 2025 closed=184 contrib=+0.4526 share_of_profit=n/a(终值=1) contrib_base=+1.1357 drag=-0.6831 drag_share=58.50% shapley_drag=-0.2343 cap_ent_sum=26.9770
+YEARCRIT tgt=1.0 2026 closed=126 contrib=-0.3744 share_of_profit=n/a(终值=1) contrib_base=-0.4939 drag=+0.1195 drag_share=-10.23% shapley_drag=-0.1628 cap_ent_sum=19.7296
+SEG tgt=1.0 2021-23 closed=457 contrib=-0.0537 contrib_base=+0.3890 drag=-0.4427 drag_share=37.91%
+SEG tgt=1.0 2024-26 closed=456 contrib=+0.0537 contrib_base=+0.7786 drag=-0.7250 drag_share=62.09%
+COUNTERFACT tgt=1.0 2021 only_this_year_at_crit=1.9476 this_year_exempt_others_crit=1.1124
+COUNTERFACT tgt=1.0 2022 only_this_year_at_crit=1.8796 this_year_exempt_others_crit=1.1527
+COUNTERFACT tgt=1.0 2023 only_this_year_at_crit=1.8892 this_year_exempt_others_crit=1.1466
+COUNTERFACT tgt=1.0 2024 only_this_year_at_crit=1.9141 this_year_exempt_others_crit=1.1320
+COUNTERFACT tgt=1.0 2025 only_this_year_at_crit=1.8558 this_year_exempt_others_crit=1.1679
+COUNTERFACT tgt=1.0 2026 only_this_year_at_crit=1.9455 this_year_exempt_others_crit=1.1136
+
+NOTE contrib为入场年归集的精确可加分解(cap_ent(tc)加权),含复利路径;非该年独立组合终值,不可跨年连乘
+NOTE 未平仓3笔不扣退出成本(引擎口径,沿5090),其贡献计入入场年;临界s略偏乐观(量级未核实)
+NOTE 只seed0一本台账;30种子逐年临界未实测,未核实
+formal_pass=0
