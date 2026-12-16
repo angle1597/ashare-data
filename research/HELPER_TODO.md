@@ -6258,10 +6258,10 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5613. 退市股覆盖审计：统计样本期内退市主板股数量，核对其最后交易日前价格是否进入回测，抽5只逐只核对。交付 research/helper/5613_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 05:41 v2窗消失175只末价中位0.43末段量价全入册,62池仅进15只141笔入场距末日≥286天截尾0,未计提归零损失系过滤挡外,成因未核实,formal_pass=0（5613_task）
 5614. 真实ST剔除审计：用ST戴帽/摘帽日期核对62池有无ST时点泄漏，列出疑似泄漏笔数。交付 research/helper/5614_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 05:41 6258笔信号/入场日isST全0零翻转疑似泄漏0笔,PIT翻转124戴113摘非快照回填,11笔持有窗内戴帽属入场后事件,formal_pass=0（5614_task）
 5615. 未来函数检查：62信号所用每个字段的可得日期（财报公告日而非报告期），逐字段列表。交付 research/helper/5615_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 05:41 mask字段止于t-1收盘前缀不变性过且无财报字段无跨日未来函数,瑕疵为入场日重筛与t收盘同刻剔129/6387同收盘乐观,provenance三项未核实,formal_pass=0（5615_task）
-5616. 随机对照组放大：10000次随机选同数量主板非ST票，给出62终值在随机分布中的分位。交付 research/helper/5616_task/（report.md+run.py+output.txt，按P2固定表）
-5617. 多重检验校正：统计到目前尝试过的规则/参数总数，按Bonferroni与BH给出62的校正后显著性。交付 research/helper/5617_task/（report.md+run.py+output.txt，按P2固定表）
-5618. 最差10笔与最好10笔归因：只列名称、日期、收益、原因，判断收益是否由少数极端票撑起。交付 research/helper/5618_task/（report.md+run.py+output.txt，按P2固定表）
-5619. 连续亏损与最大回撤路径：62冻结规则最长连亏笔数、回撤持续天数、恢复时间。交付 research/helper/5619_task/（report.md+run.py+output.txt，按P2固定表）
-5620. 新方向一：公告后窄口事件（R2）用2021-2026全主板公告重做，三档成本、两段、对照组。交付 research/helper/5620_task/（report.md+run.py+output.txt，按P2固定表）
+5616. 随机对照组放大：10000次随机选同数量主板非ST票，给出62终值在随机分布中的分位。交付 research/helper/5616_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 05:46 10000次同日同笔数同槽位随机62终值2.7307居99.75分位(25/10000超越p_adj0.0026),5547口径未核实并报不混,formal_pass=0（5616_task）
+5617. 多重检验校正：统计到目前尝试过的规则/参数总数，按Bonferroni与BH给出62的校正后显著性。交付 research/helper/5617_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 05:46 trials精确总数未核实(下限632/4019下限15000),62经验p0.0040需trials≤12才过Bonferroni,校正后显著性为零p/q封顶1.0000,formal_pass=0（5617_task）
+5618. 最差10笔与最好10笔归因：只列名称、日期、收益、原因，判断收益是否由少数极端票撑起。交付 research/helper/5618_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 05:46 top10占候选0.16%占池净和12.29%剔后终值2.7307→2.2948仍>2,但top2%占62.49%右尾依赖重,top10实为4只连板重叠窗,formal_pass=0（5618_task）
+5619. 连续亏损与最大回撤路径：62冻结规则最长连亏笔数、回撤持续天数、恢复时间。交付 research/helper/5619_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 05:46 最大回撤中位-0.2797路径双峰(13种子2023/24峰已恢复/17种子2026峰16删失),最长水下413.5交易日,连亏中位11笔,formal_pass=0（5619_task）
+5620. 新方向一：公告后窄口事件（R2）用2021-2026全主板公告重做，三档成本、两段、对照组。交付 research/helper/5620_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 05:46 R2两格既有定义@0.5%复现A0.0484x/B0.3710x,三档/两段/对照/分半五线0/5全不过只写文件,formal_pass=0（5620_task）
 5621. 新方向二：池内分流（R1）与62冻结规则的组合相关性与合并净值，判断是否分散。交付 research/helper/5621_task/（report.md+run.py+output.txt，按P2固定表）
 5622. 本批汇总：打勾情况、过线候选状态（无则明说）、是否结束审计型任务转向实证，更新DAILY。。交付 research/helper/5622_task/（report.md+run.py+output.txt，按P2固定表）
