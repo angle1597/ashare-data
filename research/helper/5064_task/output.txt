@@ -1,0 +1,32 @@
+LEDGER rows=916 closed=913 open=3
+CHECK max|gross-0.005-net05|=5.55e-17  (基准成本0.5%为每笔往返总扣减,引擎cap*=(1+r-cost))
+ENTRY entry_days=616 unique_codes=559 range=2021-03-31..2026-11-30
+CHAINS slots=8 lens=[128, 125, 121, 117, 112, 109, 103, 101] max_match_err=4.31e-07 unmatched=0 free_at_end=4 pending=1
+RECONCILE seed0_terminal@cost0.5%=2.167654 target=2.167650 diff=+0.000004
+STEPPED_DD@0.5%=-0.3100 (exit-date stepped,非日频MTM;引擎日频seed0 MDD=-0.3266,口径不同未核实)
+
+== 主口径: 单边滑点s,买卖双边额外2s,叠加基准0.5%总成本 => total=0.005+2s ==
+SLIP_ONE_SIDED s=0.000% extra_roundtrip=0.000% total_cost=0.500% seed0_terminal=2.1677 ratio_vs_base=1.0000 stepped_dd=-0.3100 trade_net_mean=0.009518 trade_net_med=-0.000246 win=0.4984 scaled30med_est=2.7307(未核实估算)
+SLIP_ONE_SIDED s=0.100% extra_roundtrip=0.200% total_cost=0.700% seed0_terminal=1.7313 ratio_vs_base=0.7987 stepped_dd=-0.3300 trade_net_mean=0.007518 trade_net_med=-0.002246 win=0.4819 scaled30med_est=2.1810(未核实估算)
+SLIP_ONE_SIDED s=0.300% extra_roundtrip=0.600% total_cost=1.100% seed0_terminal=1.1038 ratio_vs_base=0.5092 stepped_dd=-0.3832 trade_net_mean=0.003518 trade_net_med=-0.006246 win=0.4644 scaled30med_est=1.3906(未核实估算)
+SLIP_ONE_SIDED s=0.500% extra_roundtrip=1.000% total_cost=1.500% seed0_terminal=0.7034 ratio_vs_base=0.3245 stepped_dd=-0.4590 trade_net_mean=-0.000482 trade_net_med=-0.010246 win=0.4370 scaled30med_est=0.8860(未核实估算)
+
+== 备口径A: 滑点档=双边合计额外s => total=0.005+s ==
+SLIP_ROUNDTRIP_EXTRA s=0.100% total_cost=0.600% seed0_terminal=1.9372 ratio_vs_base=0.8937 stepped_dd=-0.3201 scaled30med_est=2.4404(未核实估算)
+SLIP_ROUNDTRIP_EXTRA s=0.300% total_cost=0.800% seed0_terminal=1.5471 ratio_vs_base=0.7137 stepped_dd=-0.3398 scaled30med_est=1.9490(未核实估算)
+SLIP_ROUNDTRIP_EXTRA s=0.500% total_cost=1.000% seed0_terminal=1.2354 ratio_vs_base=0.5699 stepped_dd=-0.3644 scaled30med_est=1.5562(未核实估算)
+
+== 备口径B: 滑点档=总成本本身(替代0.5%) total=s ==
+TOTAL_COST s=0.100% seed0_terminal=3.3966 ratio_vs_base=1.5670 stepped_dd=-0.2683
+TOTAL_COST s=0.300% seed0_terminal=2.7136 ratio_vs_base=1.2519 stepped_dd=-0.2894
+TOTAL_COST s=0.500% seed0_terminal=2.1677 ratio_vs_base=1.0000 stepped_dd=-0.3100
+
+== 篮子等权(每笔等权几何,非8槽复利,仅参照) ==
+BASKET s_one_sided=0.000% total_cost=0.500% per_trade_geo_mean=0.005643 arith_mean=0.009518
+BASKET s_one_sided=0.100% total_cost=0.700% per_trade_geo_mean=0.003636 arith_mean=0.007518
+BASKET s_one_sided=0.300% total_cost=1.100% per_trade_geo_mean=-0.000379 arith_mean=0.003518
+BASKET s_one_sided=0.500% total_cost=1.500% per_trade_geo_mean=-0.004393 arith_mean=-0.000482
+
+BREAKEVEN seed0 terminal=1 at one-sided extra s=0.3439% (total_cost=1.1877%)
+OPEN_POS n=3 gross=[0.069672, 0.055888, 0.067093] cap_ent=[0.158721, 0.18395051, 0.17574949] (未扣退出成本/滑点,引擎口径;若扣单边退出滑点终值再降约 sum(cap_ent*s) 量级)
+formal_pass=0
