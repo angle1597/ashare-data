@@ -5825,6 +5825,13 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5280. 市值分层：小/中/大盘三段结果与t值。交付 research/helper/5280_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 19:50 市值三分位62小盘占成交82.8%贡献0.9295池内越小越强,548大盘20.26%事件贡献0.5486,632分层不可靠,梯度方向不一致不立过滤,formal_pass=0（5280_task）
 5281. 牛熊分段：2018、2022下行段表现。交付 research/helper/5281_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 19:50 2018冻结口径不可算(面板起2020-09-28),2022等权0.9444下三线全正但548/632靠薄选中多空仓,等权最深段2023-03~2024-02 62跌至0.8300,formal_pass=0（5281_task）
 5282. 换手率过滤邻域：冷门池换手阈值敏感。交付 research/helper/5282_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 19:50 无真换手字段实为amt20分位≤0.2代理,5格终值全>1.44水平平台但中心2.7307高于±20%邻格2.0544/1.8798量级单峰混爆发日交互,不选优未分半不报过线,formal_pass=0（5282_task）
-5283. 价格≥3元阈值邻域：2/3/5元对比。交付 research/helper/5283_task/（report.md+run.py+output.txt，按P2固定表）
-5284. 多主线组合：三主线等权相关性与组合回撤。交付 research/helper/5284_task/（report.md+run.py+output.txt，按P2固定表）
-5285. 本批汇总：5264-5283打勾情况、过线候选状态，更新DAILY。交付 research/helper/5285_task/（report.md+run.py+output.txt，按P2固定表）
+5283. 价格≥3元阈值邻域：2/3/5元对比。交付 research/helper/5283_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 19:54 价阈值2/3/5九格终值全>1.44水平平台冻结3元非单峰(62/548中心反为低点),邻格混宇宙重算/抽选噪声且阈值作用于粗复权价与面值口径错位,不选优不改冻结,formal_pass=0（5283_task）
+5284. 多主线组合：三主线等权相关性与组合回撤。交付 research/helper/5284_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 19:54 三线等权日再平衡@0.5%终值2.1043/MDD-0.0977逐年全正,但低相关主因548/632九成空仓稀释、在场条件相关0.23-0.47无对冲,回撤改善系现金稀释,超额t+1.0717不显著,formal_pass=0（5284_task）
+5285. 本批汇总：5264-5283打勾情况、过线候选状态，更新DAILY。交付 research/helper/5285_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 19:54 5264-5284共21项全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5285_task）
+
+## 续写 5286-5290（2026-12-16 19:54）
+5286. 行业beta构成审计（续5279）：62/548行业-only终值的行业与年份构成，只审计不立行业过滤。交付 research/helper/5286_task/（report.md+run.py+output.txt，按P2固定表）
+5287. 组合现金稀释分解（续5284）：等权组合回撤改善中现金稀释与真分散份额，只审计。交付 research/helper/5287_task/（report.md+run.py+output.txt，按P2固定表）
+5288. 价阈值复权错位量化（续5283）：粗复权价与名义价<3格子差异行数与候选影响，只审计。交付 research/helper/5288_task/（report.md+run.py+output.txt，按P2固定表）
+5289. 纸面HOLD数据门复核：isST/amount缺口最新行数与三池可否解冻，只记录。交付 research/helper/5289_task/（report.md+run.py+output.txt，按P2固定表）
+5290. 本批汇总：5286-5289打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5290_task/（report.md+run.py+output.txt，按P2固定表）
