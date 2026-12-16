@@ -1,0 +1,21 @@
+data3y total_rows=2322809 gap_days=6 gap_rows=19146 isST_empty=19146 amount_empty=19146 turnover_empty=19146 pre_gap_amount_scattered_empty=2128
+amount_proxy close*volume vs true amount (2026-11-01..12-08有真值行 n=86146): median_abs_rel_err=0.0080 p90=0.0263 max=0.3000 (代理非真值, 仅量级证据)
+panel bs_aligned_9y shape=(2167, 3446) 2018-01-02..2026-12-08 keys=['amt', 'close_bs', 'days', 'isST', 'syms'] ST_lastday=140 amt_finite_lastday=3191
+panel bs_aligned_v2 shape=(1500, 3446) 2020-09-28..2026-12-08 keys=['amt', 'close_bs', 'days', 'isST', 'syms'] ST_lastday=140 amt_finite_lastday=3191
+sourceA_baostock fetch_bs.py FIELDS=date,code,open,high,low,close,preclose,volume,amount,turn,tradestatus,isST,pctChg has_isST=True has_amount=True has_turn=True adjustflag3=True END=today(True)
+sourceA_baostock module_installed=False pyarrow_installed=False (本机未装=本地不可直接复跑/读parquet, 未核实联网可用性)
+sourceA daily_bs.parquet exists=True size=194997967 mtime=1796932879 (原始Baostock落盘, 截止日未核实-无pyarrow未读)
+sourceB_sina gap_20261214.csv header=date,symbol,open,high,low,close,volume_shares,prev_close has_isST=False has_amount=False
+sourceB_sina gap_20261215.csv header=date,symbol,open,high,low,close,volume_shares,prev_close has_isST=False has_amount=False
+sourceB_sina gap_20261216.csv header=date,symbol,open,high,low,close,volume_shares,prev_close has_isST=False has_amount=False
+sourceC_meta meta.csv rows=3397 cols=['code', 'name', 'ipoDate', 'outDate', 'type', 'status'] name_contains_ST=213 has_date_col=False (现名快照无生效日, 非PIT)
+sourceD_eastmoney_zt push2ex=True pools_only=True rename_has_amount=True rename_has_isST=False local_zt_2026.parquet_size=45373 (池外股票无行, 不能补全市场)
+feed fin_bs max_pubDate=2026-11-02 ann_202612.parquet_size=532819 ann_max_date=未核实(无pyarrow未读; 5289引用2026-12-01)
+crawl_script ann.py mentions_isST=False mentions_amount=False mentions_baostock=False
+crawl_script auction.py mentions_isST=False mentions_amount=False mentions_baostock=False
+crawl_script common.py mentions_isST=False mentions_amount=False mentions_baostock=True
+crawl_script hf_backfill.py mentions_isST=False mentions_amount=False mentions_baostock=False
+crawl_script zt.py mentions_isST=False mentions_amount=True mentions_baostock=False
+blocked_local_record: TDX TCP7709/eastmoney push2/push2his沙箱阻断(ashare-18w-notes.md:108引用, 本项未联网复测=未核实当前状态)
+unverified: baostock当前联网可用性/限速/2026-12-09后数据是否已更新=未核实(本项禁联网); akshare/tushare/efinance本地未装未查=未核实; 交易所官方ST名单本地无文件=未核实
+formal_pass=0 (替代源可行性审计; 不跑收益, 不解冻, 不改冻结)
