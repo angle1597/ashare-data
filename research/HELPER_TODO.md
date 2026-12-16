@@ -5672,8 +5672,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5161. 本批汇总：5157-5160打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5161_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 16:15 5157-5160全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5161_task）
 
 ## 续写 5162-5166（2026-12-16 16:15）
-5162. 残余负笔近档构成审计（续5157）：23负笔距0.25%档距离分布与seq=814/902近档笔构成，只审计不立过滤。交付 research/helper/5162_task/（report.md+run.py+output.txt，按P2固定表）
-5163. 7笔LOO临界成本构成审计（续5158）：逐笔剔除后tc*与净和构成及正负笔贡献，只审计不立过滤。交付 research/helper/5163_task/（report.md+run.py+output.txt，按P2固定表）
-5164. B_excl与B80功效临界k对照审计（续5159）：两设计功效曲线交点与临界k构成，只审计，未校正多重检验。交付 research/helper/5164_task/（report.md+run.py+output.txt，按P2固定表）
-5165. 剔厚尾后两余集亏部对照审计（续5160）：剔>=+5%尾后余集亏笔log构成与因子差来源，只审计。交付 research/helper/5165_task/（report.md+run.py+output.txt，按P2固定表）
-5166. 本批汇总：5162-5165打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5166_task/（report.md+run.py+output.txt，按P2固定表）
+5162. 残余负笔近档构成审计（续5157）：23负笔距0.25%档距离分布与seq=814/902近档笔构成，只审计不立过滤。交付 research/helper/5162_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 16:28 23负笔距0.25%档dist均值-0.069574/中位-0.057709,近档|dist|<0.01仅2/23(seq=814差-0.000164、seq=902差-0.005810,第三近seq=850差-0.020278),胜笔近档仅1/4,负笔非贴档临界簇,不立过滤,formal_pass=0（5162_task）
+5163. 7笔LOO临界成本构成审计（续5158）：逐笔剔除后tc*与净和构成及正负笔贡献，只审计不立过滤。交付 research/helper/5163_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 16:28 7笔tc*=0.5941%系正5笔gross+0.0817(占S_gross 196.59%)与负2笔-0.0402抵消残差,LOO单剔前二正笔任一tc*跌破0.5%(0.0933%/0.3393%)、单剔任一负笔才升破1%(1.0044%/1.0512%),不立过滤,formal_pass=0（5163_task）
+5164. B_excl与B80功效临界k对照审计（续5159）：两设计功效曲线交点与临界k构成，只审计，未校正多重检验。交付 research/helper/5164_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 16:28 两设计功效曲线k>0无交点(仅k=0)、gap在k*=1.0013最大30.00pp,临界k仅0.6996/1.0000/1.4294且功效临界与所需B相等临界重合互为倒数,未校正多重检验,formal_pass=0（5164_task）
+5165. 剔厚尾后两余集亏部对照审计（续5160）：剔>=+5%尾后余集亏笔log构成与因子差来源，只审计。交付 research/helper/5165_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 16:28 剔>=+5%厚尾后槽7余14因子0.7830/槽5余10因子0.8534,残余log差+0.0860全来自亏部更浅(亏差+0.1604=笔数效应60.15%+深度效应39.85%),胜残余差-0.0744拖累,槽5亏部更集中(最差2笔占73.14% vs 50.12%),formal_pass=0（5165_task）
+5166. 本批汇总：5162-5165打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5166_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 16:28 5162-5165全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5166_task）
+
+## 续写 5167-5171（2026-12-16 16:28）
+5167. 近档2笔与余21负笔对照审计（续5162）：seq=814/902与余21负笔段/amt档/gross构成，只审计不立过滤。交付 research/helper/5167_task/（report.md+run.py+output.txt，按P2固定表）
+5168. 7笔双剔临界成本构成审计（续5163）：双剔负2笔/前二正笔后tc*与净和构成，只审计不立过滤。交付 research/helper/5168_task/（report.md+run.py+output.txt，按P2固定表）
+5169. gap最大k*邻域构成审计（续5164）：k*邻域功效差曲率与三差整数B下gap构成，只审计，未校正多重检验。交付 research/helper/5169_task/（report.md+run.py+output.txt，按P2固定表）
+5170. 亏部最差2笔逐笔对照审计（续5165）：两余集最差2笔构成与剔后亏部残余，只审计。交付 research/helper/5170_task/（report.md+run.py+output.txt，按P2固定表）
+5171. 本批汇总：5167-5170打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5171_task/（report.md+run.py+output.txt，按P2固定表）
