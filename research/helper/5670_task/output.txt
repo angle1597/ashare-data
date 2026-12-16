@@ -1,0 +1,235 @@
+akshare 1.20.76
+chosen source: akshare.stock_zh_a_hist_tx module=akshare.stock.quote.stock_hist_tx
+signature: (symbol: str = 'sz000001', start_date: str = '19000101', end_date: str = '20500101', adjust: str = '') -> pandas.DataFrame
+  source contains 'proxy.finance.qq.com': True
+  source contains 'get_tx_start_year': True
+  source contains '"turnover"': True
+  source contains '"amount"': True
+samples=['sh600000', 'sh600519', 'sz000001', 'sz002594', 'sh601318', 'sh600107', 'sh603557', 'sz002694', 'sz001279', 'sh600182'] range=20261208..20261216 gap=['2026-12-09', '2026-12-10', '2026-12-11', '2026-12-14', '2026-12-15', '2026-12-16']
+mode=serial sleep_s=1.2 concurrency=design-only(not run)
+
+local universe_2026-12-08=3192 main rows(10 codes,12-08..12-16)=70
+local gap rows=60 amount_nonnull=0 turnover_nonnull=0 isST_nonnull=0
+
+=== [1/10] sh600000 (5660大盘) ===
+  http#1 host=web.ifzq.gtimg.cn status=200 elapsed_s=0.76 bytes=33221
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:21<00:00, 21.06s/it]                                               http#2 host=proxy.finance.qq.com status=200 elapsed_s=20.98 bytes=61159
+rows=7 cols=['date', 'open', 'close', 'high', 'low', 'volume', 'turnover', 'amount'] elapsed_s=21.92 http_n=2
+      date  open  close  high   low     volume  turnover      amount
+2026-12-08 10.48  10.27 10.50 10.18 67675600.0    0.0020 696748300.0
+2026-12-09 10.32  10.32 10.34 10.12 46473700.0    0.0014 477143000.0
+2026-12-10 10.34  10.27 10.35 10.19 56157000.0    0.0017 577398800.0
+2026-12-11 10.42  10.38 10.43 10.24 66600900.0    0.0020 689746200.0
+2026-12-14 10.31  10.18 10.36 10.11 66930900.0    0.0020 684416800.0
+2026-12-15 10.21  10.32 10.40 10.15 67808400.0    0.0020 701097200.0
+2026-12-16 10.31  10.40 10.43 10.24 44148200.0    0.0013 457278300.0
+gap amount: rows=6 nonnull=6 positive=6 zero=0
+gap turnover: rows=6 nonnull=6 positive=6 zero=0
+12-08 local close=10.27 amount=696748288.0 turnover=0.20319999754428864 isST=0.0
+12-08 tx    close=10.27 amount=696748300.0 turnover=0.002 turnover*100=0.2
+12-08 amount rel.diff tx/local-1=+0.000000
+12-08 turnover ratio (tx*100)/local=0.984252
+
+=== [2/10] sh600519 (5660大盘) ===
+  http#3 host=web.ifzq.gtimg.cn status=200 elapsed_s=0.79 bytes=34251
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:21<00:00, 21.20s/it]                                               http#4 host=proxy.finance.qq.com status=200 elapsed_s=21.17 bytes=67516
+rows=7 cols=['date', 'open', 'close', 'high', 'low', 'volume', 'turnover', 'amount'] elapsed_s=22.00 http_n=2
+      date    open   close    high     low    volume  turnover       amount
+2026-12-08 1535.00 1502.00 1535.00 1502.00 4033500.0    0.0032 6113999600.0
+2026-12-09 1510.00 1523.00 1529.50 1503.10 3139400.0    0.0025 4767744700.0
+2026-12-10 1520.00 1525.52 1533.00 1510.80 2897600.0    0.0023 4424914500.0
+2026-12-11 1538.68 1542.00 1550.00 1510.60 4968500.0    0.0040 7631113400.0
+2026-12-14 1535.00 1539.80 1549.89 1533.01 2760900.0    0.0022 4262662500.0
+2026-12-15 1535.80 1525.00 1558.73 1520.90 3688700.0    0.0030 5667197700.0
+2026-12-16 1521.11 1514.02 1528.85 1503.88 2820900.0    0.0023 4272482900.0
+gap amount: rows=6 nonnull=6 positive=6 zero=0
+gap turnover: rows=6 nonnull=6 positive=6 zero=0
+12-08 local close=1502.0 amount=6113999360.0 turnover=0.32269999384880066 isST=0.0
+12-08 tx    close=1502.0 amount=6113999600.0 turnover=0.0032 turnover*100=0.32
+12-08 amount rel.diff tx/local-1=+0.000000
+12-08 turnover ratio (tx*100)/local=0.991633
+
+=== [3/10] sz000001 (5660大盘) ===
+  http#5 host=web.ifzq.gtimg.cn status=200 elapsed_s=1.13 bytes=44334
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:21<00:00, 21.27s/it]                                               http#6 host=proxy.finance.qq.com status=200 elapsed_s=21.19 bytes=63079
+rows=7 cols=['date', 'open', 'close', 'high', 'low', 'volume', 'turnover', 'amount'] elapsed_s=22.42 http_n=2
+      date  open  close  high   low      volume  turnover       amount
+2026-12-08 12.16  12.19 12.35 12.08 140808500.0    0.0073 1720923500.0
+2026-12-09 12.16  12.08 12.20 11.93 131408700.0    0.0068 1585762100.0
+2026-12-10 12.05  12.09 12.12 11.99 112680300.0    0.0058 1358006200.0
+2026-12-11 12.10  12.10 12.13 12.00 175003900.0    0.0090 2112116400.0
+2026-12-14 12.06  11.96 12.08 11.86 194606900.0    0.0100 2329700300.0
+2026-12-15 11.93  11.91 12.01 11.90  97023200.0    0.0050 1158934600.0
+2026-12-16 11.88  11.85 11.95 11.85 114326300.0    0.0059 1359371400.0
+gap amount: rows=6 nonnull=6 positive=6 zero=0
+gap turnover: rows=6 nonnull=6 positive=6 zero=0
+12-08 local close=12.19 amount=1720923520.0 turnover=0.725600004196167 isST=0.0
+12-08 tx    close=12.19 amount=1720923500.0 turnover=0.0073 turnover*100=0.73
+12-08 amount rel.diff tx/local-1=-0.000000
+12-08 turnover ratio (tx*100)/local=1.006064
+
+=== [4/10] sz002594 (5660大盘) ===
+  http#7 host=web.ifzq.gtimg.cn status=200 elapsed_s=0.78 bytes=19759
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:20<00:00, 20.99s/it]                                               http#8 host=proxy.finance.qq.com status=200 elapsed_s=20.98 bytes=64325
+rows=7 cols=['date', 'open', 'close', 'high', 'low', 'volume', 'turnover', 'amount'] elapsed_s=21.78 http_n=2
+      date  open  close  high   low     volume  turnover       amount
+2026-12-08 73.20  72.89 73.29 72.20 23055300.0    0.0066 1676855700.0
+2026-12-09 72.69  71.56 72.70 71.36 28491200.0    0.0082 2045827000.0
+2026-12-10 71.34  72.69 73.29 71.34 27652600.0    0.0079 2009728100.0
+2026-12-11 72.00  73.36 73.64 71.70 33216700.0    0.0095 2420941300.0
+2026-12-14 73.54  77.15 78.69 73.54 76759000.0    0.0220 5928799800.0
+2026-12-15 76.80  76.66 77.29 76.08 29727600.0    0.0085 2276108400.0
+2026-12-16 76.00  74.91 76.00 74.15 30631300.0    0.0088 2291091700.0
+gap amount: rows=6 nonnull=6 positive=6 zero=0
+gap turnover: rows=6 nonnull=6 positive=6 zero=0
+12-08 local close=72.89 amount=1676855680.0 turnover=0.6611999869346619 isST=0.0
+12-08 tx    close=72.89 amount=1676855700.0 turnover=0.0066 turnover*100=0.66
+12-08 amount rel.diff tx/local-1=+0.000000
+12-08 turnover ratio (tx*100)/local=0.998185
+
+=== [5/10] sh601318 (5660大盘) ===
+  http#9 host=web.ifzq.gtimg.cn status=200 elapsed_s=0.81 bytes=25056
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:21<00:00, 21.21s/it]                                               http#10 host=proxy.finance.qq.com status=200 elapsed_s=21.20 bytes=63151
+rows=7 cols=['date', 'open', 'close', 'high', 'low', 'volume', 'turnover', 'amount'] elapsed_s=22.03 http_n=2
+      date  open  close  high   low     volume  turnover       amount
+2026-12-08 55.59  55.90 55.90 55.14 43560100.0    0.0041 2419101700.0
+2026-12-09 55.80  55.00 56.08 54.74 49196000.0    0.0046 2712935900.0
+2026-12-10 55.05  55.00 55.83 54.71 48565600.0    0.0046 2686761600.0
+2026-12-11 55.40  54.98 55.44 54.50 54760200.0    0.0051 3012977200.0
+2026-12-14 54.90  54.80 55.43 54.80 38516000.0    0.0036 2121134000.0
+2026-12-15 54.65  53.40 54.75 53.38 89775500.0    0.0084 4837979100.0
+2026-12-16 53.24  53.42 53.55 52.96 42150600.0    0.0040 2245507900.0
+gap amount: rows=6 nonnull=6 positive=6 zero=0
+gap turnover: rows=6 nonnull=6 positive=6 zero=0
+12-08 local close=55.9 amount=2419101696.0 turnover=0.40860000252723694 isST=0.0
+12-08 tx    close=55.9 amount=2419101700.0 turnover=0.0040999999999999995 turnover*100=0.4099999999999999
+12-08 amount rel.diff tx/local-1=+0.000000
+12-08 turnover ratio (tx*100)/local=1.003426
+
+=== [6/10] sh600107 (5665ST) ===
+  http#11 host=web.ifzq.gtimg.cn status=200 elapsed_s=0.76 bytes=35448
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:21<00:00, 21.28s/it]                                               http#12 host=proxy.finance.qq.com status=200 elapsed_s=21.27 bytes=58018
+rows=7 cols=['date', 'open', 'close', 'high', 'low', 'volume', 'turnover', 'amount'] elapsed_s=22.06 http_n=2
+      date  open  close  high  low    volume  turnover    amount
+2026-12-08  4.10   4.10  4.15 4.02  719900.0    0.0020 2950800.0
+2026-12-09  4.13   4.04  4.16 4.03  522100.0    0.0015 2127800.0
+2026-12-10  4.01   4.09  4.10 4.01  384300.0    0.0011 1564900.0
+2026-12-11  4.11   4.06  4.11 4.02  505400.0    0.0014 2043400.0
+2026-12-14  4.02   4.14  4.38 3.97 1798800.0    0.0050 7426400.0
+2026-12-15  4.08   4.18  4.25 4.08  733100.0    0.0020 3073000.0
+2026-12-16  4.15   4.18  4.20 4.11  492100.0    0.0014 2040200.0
+gap amount: rows=6 nonnull=6 positive=6 zero=0
+gap turnover: rows=6 nonnull=6 positive=6 zero=0
+12-08 local close=4.1 amount=2950824.5 turnover=0.20000000298023224 isST=1.0
+12-08 tx    close=4.1 amount=2950800.0 turnover=0.002 turnover*100=0.2
+12-08 amount rel.diff tx/local-1=-0.000008
+12-08 turnover ratio (tx*100)/local=1.000000
+
+=== [7/10] sh603557 (5665ST) ===
+  http#13 host=web.ifzq.gtimg.cn status=200 elapsed_s=1.16 bytes=11568
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:21<00:00, 21.29s/it]                                               http#14 host=proxy.finance.qq.com status=200 elapsed_s=21.26 bytes=58043
+rows=7 cols=['date', 'open', 'close', 'high', 'low', 'volume', 'turnover', 'amount'] elapsed_s=22.49 http_n=2
+      date  open  close  high  low    volume  turnover    amount
+2026-12-08  2.82   2.83  2.85 2.80 1249900.0    0.0020 3542100.0
+2026-12-09  2.84   2.80  2.84 2.75 2044000.0    0.0033 5693700.0
+2026-12-10  2.78   2.76  2.82 2.75 1517800.0    0.0024 4213300.0
+2026-12-11  2.77   2.82  2.84 2.74 2975400.0    0.0048 8323200.0
+2026-12-14  2.81   2.77  2.84 2.76 2484200.0    0.0040 6933700.0
+2026-12-15  2.76   2.77  2.77 2.71 2920700.0    0.0047 8021400.0
+2026-12-16  2.77   2.74  2.77 2.70 1447300.0    0.0023 3950200.0
+gap amount: rows=6 nonnull=6 positive=6 zero=0
+gap turnover: rows=6 nonnull=6 positive=6 zero=0
+12-08 local close=2.83 amount=3542070.0 turnover=0.2004999965429306 isST=1.0
+12-08 tx    close=2.83 amount=3542100.0 turnover=0.002 turnover*100=0.2
+12-08 amount rel.diff tx/local-1=+0.000008
+12-08 turnover ratio (tx*100)/local=0.997506
+
+=== [8/10] sz002694 (5665ST) ===
+  http#15 host=web.ifzq.gtimg.cn status=200 elapsed_s=0.80 bytes=16569
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:20<00:00, 20.97s/it]                                               http#16 host=proxy.finance.qq.com status=200 elapsed_s=20.93 bytes=58016
+rows=7 cols=['date', 'open', 'close', 'high', 'low', 'volume', 'turnover', 'amount'] elapsed_s=21.79 http_n=2
+      date  open  close  high  low    volume  turnover     amount
+2026-12-08  2.76   2.76  2.78 2.72 1320500.0    0.0018  3623700.0
+2026-12-09  2.78   2.76  2.80 2.70 1115800.0    0.0016  3078100.0
+2026-12-10  2.72   2.76  2.76 2.70 1171500.0    0.0016  3187900.0
+2026-12-11  2.66   2.96  3.00 2.66 4268500.0    0.0059 12371100.0
+2026-12-14  2.97   2.93  2.99 2.88 3075800.0    0.0043  8995400.0
+2026-12-15  2.90   2.94  2.95 2.87 1278300.0    0.0018  3718000.0
+2026-12-16  2.90   2.94  2.95 2.90 1482200.0    0.0021  4341600.0
+gap amount: rows=6 nonnull=6 positive=6 zero=0
+gap turnover: rows=6 nonnull=6 positive=6 zero=0
+12-08 local close=2.76 amount=3623689.75 turnover=0.18369999527931213 isST=1.0
+12-08 tx    close=2.76 amount=3623700.0 turnover=0.0018 turnover*100=0.18
+12-08 amount rel.diff tx/local-1=+0.000003
+12-08 turnover ratio (tx*100)/local=0.979858
+
+=== [9/10] sz001279 (5665冷门) ===
+  http#17 host=web.ifzq.gtimg.cn status=200 elapsed_s=1.04 bytes=2917
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:21<00:00, 21.20s/it]                                               http#18 host=proxy.finance.qq.com status=200 elapsed_s=21.19 bytes=50910
+rows=7 cols=['date', 'open', 'close', 'high', 'low', 'volume', 'turnover', 'amount'] elapsed_s=22.28 http_n=2
+      date  open  close  high   low   volume  turnover     amount
+2026-12-08 22.76  23.27 23.33 22.65 321500.0    0.0080  7434100.0
+2026-12-09 23.30  22.98 23.30 22.87 360900.0    0.0090  8319500.0
+2026-12-10 23.09  23.32 23.50 22.93 384000.0    0.0096  8937300.0
+2026-12-11 23.11  23.38 23.39 22.95 272000.0    0.0068  6320400.0
+2026-12-14 24.38  24.00 24.38 23.60 829700.0    0.0207 19871400.0
+2026-12-15 24.07  23.92 24.20 23.73 594800.0    0.0149 14224600.0
+2026-12-16 23.70  23.44 23.93 23.39 561800.0    0.0140 13240000.0
+gap amount: rows=6 nonnull=6 positive=6 zero=0
+gap turnover: rows=6 nonnull=6 positive=6 zero=0
+12-08 local close=23.27 amount=7434119.5 turnover=0.8036999702453613 isST=0.0
+12-08 tx    close=23.27 amount=7434100.0 turnover=0.008 turnover*100=0.8
+12-08 amount rel.diff tx/local-1=-0.000003
+12-08 turnover ratio (tx*100)/local=0.995396
+
+=== [10/10] sh600182 (5665冷门) ===
+  http#19 host=web.ifzq.gtimg.cn status=200 elapsed_s=1.02 bytes=32635
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:21<00:00, 21.36s/it]                                               http#20 host=proxy.finance.qq.com status=200 elapsed_s=21.30 bytes=60813
+rows=7 cols=['date', 'open', 'close', 'high', 'low', 'volume', 'turnover', 'amount'] elapsed_s=22.39 http_n=2
+      date  open  close  high   low   volume  turnover    amount
+2026-12-08  9.96  10.19 10.23  9.96 831900.0    0.0049 8410300.0
+2026-12-09 10.18  10.08 10.28 10.07 672500.0    0.0040 6819400.0
+2026-12-10 10.11  10.15 10.22 10.07 800700.0    0.0047 8125300.0
+2026-12-11  9.96  10.25 10.32  9.96 975500.0    0.0057 9943900.0
+2026-12-14 10.25  10.34 10.45 10.25 825700.0    0.0049 8561300.0
+2026-12-15 10.36  10.35 10.44 10.26 768000.0    0.0045 7941500.0
+2026-12-16 10.28  10.35 10.37 10.22 841100.0    0.0049 8670000.0
+gap amount: rows=6 nonnull=6 positive=6 zero=0
+gap turnover: rows=6 nonnull=6 positive=6 zero=0
+12-08 local close=10.19 amount=8410311.0 turnover=0.4893999993801117 isST=0.0
+12-08 tx    close=10.19 amount=8410300.0 turnover=0.0049 turnover*100=0.49
+12-08 amount rel.diff tx/local-1=-0.000001
+12-08 turnover ratio (tx*100)/local=1.001226
+
+=== SUMMARY ===
+sh600000 5660大盘 elapsed_s=21.92 rows=7 gap_amount=(6, 6, 6, 0) gap_turnover=(6, 6, 6, 0) http_n=2
+sh600519 5660大盘 elapsed_s=22.00 rows=7 gap_amount=(6, 6, 6, 0) gap_turnover=(6, 6, 6, 0) http_n=2
+sz000001 5660大盘 elapsed_s=22.42 rows=7 gap_amount=(6, 6, 6, 0) gap_turnover=(6, 6, 6, 0) http_n=2
+sz002594 5660大盘 elapsed_s=21.78 rows=7 gap_amount=(6, 6, 6, 0) gap_turnover=(6, 6, 6, 0) http_n=2
+sh601318 5660大盘 elapsed_s=22.03 rows=7 gap_amount=(6, 6, 6, 0) gap_turnover=(6, 6, 6, 0) http_n=2
+sh600107 5665ST elapsed_s=22.06 rows=7 gap_amount=(6, 6, 6, 0) gap_turnover=(6, 6, 6, 0) http_n=2
+sh603557 5665ST elapsed_s=22.49 rows=7 gap_amount=(6, 6, 6, 0) gap_turnover=(6, 6, 6, 0) http_n=2
+sz002694 5665ST elapsed_s=21.79 rows=7 gap_amount=(6, 6, 6, 0) gap_turnover=(6, 6, 6, 0) http_n=2
+sz001279 5665冷门 elapsed_s=22.28 rows=7 gap_amount=(6, 6, 6, 0) gap_turnover=(6, 6, 6, 0) http_n=2
+sh600182 5665冷门 elapsed_s=22.39 rows=7 gap_amount=(6, 6, 6, 0) gap_turnover=(6, 6, 6, 0) http_n=2
+attempted=10/10 ok=10 gap_amount_nonnull=60/60 gap_turnover_nonnull=60/60
+timing_s n=10 min=21.78 max=22.49 mean=22.12 median=22.04 stdev=0.25 sum_calls=221.16
+first5_mean=22.03 last5_mean=22.20
+http host=web.ifzq.gtimg.cn n=10 statuses=[200] elapsed_mean=0.91 min=0.76 max=1.16 bytes_mean=25576
+http host=proxy.finance.qq.com n=10 statuses=[200] elapsed_mean=21.15 min=20.93 max=21.30 bytes_mean=60503
+http_total n=20 status_403=0 status_429=0 status_non200=0
+
+=== FULL-SCALE ESTIMATE (design only, not run) ===
+N_universe_1208=3192 mean_call_s=22.12 per_symbol_with_sleep_s=23.32
+serial_hours=20.67
+concurrency=2 ideal_hours=10.34 (perfect scaling assumed, unverified)
+concurrency=4 ideal_hours=5.17 (perfect scaling assumed, unverified)
+concurrency=8 ideal_hours=2.58 (perfect scaling assumed, unverified)
+batch=50 n_batches=64 batch_serial_min=19.4
+batch=100 n_batches=32 batch_serial_min=38.9
+batch=200 n_batches=16 batch_serial_min=77.7
+window=4h serial_symbols_per_window=617 windows_needed=6
+window=8h serial_symbols_per_window=1235 windows_needed=3
+stopped=None
+total_elapsed_s=235.97
+done: probe only, no full-run/backfill/unfreeze/order; formal_pass=0
