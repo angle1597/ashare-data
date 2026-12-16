@@ -1,0 +1,75 @@
+file /home/hatch/workspace/data-3y/ashare_mainboard_daily_20231212_20261211.csv.gz
+size_bytes 88107735 mtime 2026-12-16T09:19:54
+header ['date', 'code', 'symbol', 'open', 'high', 'low', 'close', 'volume', 'amount', 'prev_close', 'isST', 'turnover', 'source']
+total_rows 2322809 date_range 2023-12-12 2026-12-16
+gap_six_days rows=19146 isST_empty=19146 amount_empty=19146 turnover_empty=19146
+pre_gap(<2026-12-09) amount_empty=2128 isST_empty=0
+assertions_vs_5555 OK: total=2322809 gap6d=19146 isST/amount/turnover all-empty max=2026-12-16 pre_gap_amount_empty=2128 per_day_rows_match
+
+== per_day_composition (base 2026-12-08 + gap six days) ==
+day 2026-12-08 rows=3192 distinct_codes=3192 dup_code_rows=0 vol_zero=0 close_nonpos=0
+  empty_by_field date=0 code=0 symbol=0 open=0 high=0 low=0 close=0 volume=1 amount=1 prev_close=0 isST=0 turnover=1 source=0
+  source {'local_v2_cache': 3192} isST_values {'0': 3052, '1': 140}
+day 2026-12-09 rows=3192 distinct_codes=3192 dup_code_rows=0 vol_zero=0 close_nonpos=0
+  empty_by_field date=0 code=0 symbol=0 open=0 high=0 low=0 close=0 volume=0 amount=3192 prev_close=0 isST=3192 turnover=3192 source=0
+  source {'sina_kline': 3192} isST_values {'': 3192}
+day 2026-12-10 rows=3192 distinct_codes=3192 dup_code_rows=0 vol_zero=0 close_nonpos=0
+  empty_by_field date=0 code=0 symbol=0 open=0 high=0 low=0 close=0 volume=0 amount=3192 prev_close=0 isST=3192 turnover=3192 source=0
+  source {'sina_kline': 3192} isST_values {'': 3192}
+day 2026-12-11 rows=3191 distinct_codes=3191 dup_code_rows=0 vol_zero=0 close_nonpos=0
+  empty_by_field date=0 code=0 symbol=0 open=0 high=0 low=0 close=0 volume=0 amount=3191 prev_close=0 isST=3191 turnover=3191 source=0
+  source {'sina_kline': 3191} isST_values {'': 3191}
+day 2026-12-14 rows=3191 distinct_codes=3191 dup_code_rows=0 vol_zero=0 close_nonpos=0
+  empty_by_field date=0 code=0 symbol=0 open=0 high=0 low=0 close=0 volume=0 amount=3191 prev_close=0 isST=3191 turnover=3191 source=0
+  source {'sina_kline': 3191} isST_values {'': 3191}
+day 2026-12-15 rows=3191 distinct_codes=3191 dup_code_rows=0 vol_zero=1 close_nonpos=0
+  empty_by_field date=0 code=0 symbol=0 open=0 high=0 low=0 close=0 volume=0 amount=3191 prev_close=0 isST=3191 turnover=3191 source=0
+  source {'sina_kline': 3191} isST_values {'': 3191}
+day 2026-12-16 rows=3189 distinct_codes=3189 dup_code_rows=0 vol_zero=0 close_nonpos=0
+  empty_by_field date=0 code=0 symbol=0 open=0 high=0 low=0 close=0 volume=0 amount=3189 prev_close=0 isST=3189 turnover=3189 source=0
+  source {'sina_kline': 3189} isST_values {'': 3189}
+
+== gap_six_days_field_empty_total ==
+field date gap_empty=0/19146 (0.0000%) whole_file_empty=0
+field code gap_empty=0/19146 (0.0000%) whole_file_empty=0
+field symbol gap_empty=0/19146 (0.0000%) whole_file_empty=0
+field open gap_empty=0/19146 (0.0000%) whole_file_empty=0
+field high gap_empty=0/19146 (0.0000%) whole_file_empty=0
+field low gap_empty=0/19146 (0.0000%) whole_file_empty=0
+field close gap_empty=0/19146 (0.0000%) whole_file_empty=0
+field volume gap_empty=0/19146 (0.0000%) whole_file_empty=2114
+field amount gap_empty=19146/19146 (100.0000%) whole_file_empty=21274
+field prev_close gap_empty=0/19146 (0.0000%) whole_file_empty=793
+field isST gap_empty=19146/19146 (100.0000%) whole_file_empty=19146
+field turnover gap_empty=19146/19146 (100.0000%) whole_file_empty=21274
+field source gap_empty=0/19146 (0.0000%) whole_file_empty=0
+gap_other_fields_empty_total=0 (expect 0 if only isST/amount/turnover missing)
+
+== code_set_churn_vs_prev_watch_day ==
+2026-12-08->2026-12-09 added=1 removed=1 common=3191 added_sample=['603778'] removed_sample=['002717']
+2026-12-09->2026-12-10 added=0 removed=0 common=3192 added_sample=[] removed_sample=[]
+2026-12-10->2026-12-11 added=0 removed=1 common=3191 added_sample=[] removed_sample=['000972']
+2026-12-11->2026-12-14 added=1 removed=1 common=3190 added_sample=['000972'] removed_sample=['002305']
+2026-12-14->2026-12-15 added=1 removed=1 common=3190 added_sample=['002305'] removed_sample=['600180']
+2026-12-15->2026-12-16 added=0 removed=2 common=3189 added_sample=[] removed_sample=['603183', '603359']
+gap_codes_union=3192 gap_codes_in_all_six_days=3187 base_2026-12-08_codes=3192 base_not_in_gap_union=1
+
+== panel_end_check ==
+bs_aligned_9y.npz keys=['isST', 'amt', 'close_bs', 'days', 'syms'] days_n=2167 days_first=2018-01-02 days_last=2026-12-08 days_max=2026-12-08 strictly_increasing=True dup_days=0
+  syms_n=3446 dup_syms=0 last6_days=['2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-07', '2026-12-08']
+  gap_days_present_in_panel=[] base_2026-12-08_present=True
+  isST shape=(2167, 3446) dtype=bool
+  amt shape=(2167, 3446) dtype=float32
+  close_bs shape=(2167, 3446) dtype=float32
+  last_day(2026-12-08) amt_nan=255 amt_zero=0 close_nan=252 isST_true=140/3446
+bs_aligned_v2.npz keys=['isST', 'amt', 'close_bs', 'days', 'syms'] days_n=1500 days_first=2020-09-28 days_last=2026-12-08 days_max=2026-12-08 strictly_increasing=True dup_days=0
+  syms_n=3446 dup_syms=0 last6_days=['2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-07', '2026-12-08']
+  gap_days_present_in_panel=[] base_2026-12-08_present=True
+  isST shape=(1500, 3446) dtype=bool
+  amt shape=(1500, 3446) dtype=float32
+  close_bs shape=(1500, 3446) dtype=float32
+  last_day(2026-12-08) amt_nan=255 amt_zero=0 close_nan=252 isST_true=140/3446
+panel_assertions OK: both panels end 2026-12-08, none of gap six days present
+
+conclusion: gap is exactly isST/amount/turnover all-empty on all 19146 rows of six days, all other fields complete; panels stop at 2026-12-08 (day before gap); no PIT isST/amount truth locally -> HOLD maintained, formal_pass=0
+unverified: Baostock availability/isST calibre, ann feed end, 2026-12-17 rows (none in file), whether gap-day code churn is suspension/delisting/new-listing (not checked vs listings)
