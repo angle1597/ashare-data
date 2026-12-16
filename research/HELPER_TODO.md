@@ -5623,8 +5623,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5126. 本批汇总：5122-5125打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5126_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 15:06 5122-5125全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5126_task）
 
 ## 续写 5127-5131（2026-12-16 15:06）
-5127. 2026三段普跌的入场特征审计（续5122）：34笔入场前冷度/价位与全池对照，只审计不立过滤。交付 research/helper/5127_task/（report.md+run.py+output.txt，按P2固定表）
-5128. 机械设备残余top3右尾逐笔审计（续5123）：3笔入场特征与残余其余17笔对照，只审计不立过滤。交付 research/helper/5128_task/（report.md+run.py+output.txt，按P2固定表）
-5129. 四年合并再剔2021三年分位审计（续5124）：2022/24/26合并分位82.00构成与聚合收窄，只审计，未校正多重检验。交付 research/helper/5129_task/（report.md+run.py+output.txt，按P2固定表）
-5130. 2025-07宽分布的槽资本权重收窄审计（续5125）：贡献层 vs 等权层集中度差与corr0.742构成，只审计。交付 research/helper/5130_task/（report.md+run.py+output.txt，按P2固定表）
-5131. 本批汇总：5127-5130打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5131_task/（report.md+run.py+output.txt，按P2固定表）
+5127. 2026三段普跌的入场特征审计（续5122）：34笔入场前冷度/价位与全池对照，只审计不立过滤。交付 research/helper/5127_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 15:14 34笔入场前更冷是2026年内池共同状态非三段签名(相对2026其余92笔差异消失,6月段最冷3月段不冷,价位无异),不立过滤,formal_pass=0（5127_task）
+5128. 机械设备残余top3右尾逐笔审计（续5123）：3笔入场特征与残余其余17笔对照，只审计不立过滤。交付 research/helper/5128_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 15:14 残余top3合计+0.1577占残余184.81%,短期动量/活跃度偏高但15特征无一与17笔分离,不立过滤,formal_pass=0（5128_task）
+5129. 四年合并再剔2021三年分位审计（续5124）：2022/24/26合并分位82.00构成与聚合收窄，只审计，未校正多重检验。交付 research/helper/5129_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 15:14 三年合并分位82.00构成均衡高于单年全靠聚合收窄(sd为单年0.50-0.64倍),未校正多重检验,formal_pass=0（5129_task）
+5130. 2025-07宽分布的槽资本权重收窄审计（续5125）：贡献层 vs 等权层集中度差与corr0.742构成，只审计。交付 research/helper/5130_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 15:14 槽资本把7月等权宽收窄一截未推翻(top3 55.07%→62.30%、有效6.73→5.76),corr0.742系机械构成,formal_pass=0（5130_task）
+5131. 本批汇总：5127-5130打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5131_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 15:14 5127-5130全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5131_task）
+
+## 续写 5132-5136（2026-12-16 15:14）
+5132. 三段冷度异质构成审计（续5127）：6月段最冷/3月段不冷的逐段冷度分布与段内收益关系，只审计不立过滤。交付 research/helper/5132_task/（report.md+run.py+output.txt，按P2固定表）
+5133. top3同类高特征全池对照审计（续5128）：ret5_pre/换手同档全池笔收益分布，只审计不立过滤。交付 research/helper/5133_task/（report.md+run.py+output.txt，按P2固定表）
+5134. 三年合并逐年剔一两年分位构成审计（续5129）：75.00-77.80三组构成与收窄，只审计，未校正多重检验。交付 research/helper/5134_task/（report.md+run.py+output.txt，按P2固定表）
+5135. 贡献层收窄10/2月对照审计（续5130）：两月等权vs贡献层集中度差与7月并列，只审计。交付 research/helper/5135_task/（report.md+run.py+output.txt，按P2固定表）
+5136. 本批汇总：5132-5135打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5136_task/（report.md+run.py+output.txt，按P2固定表）
