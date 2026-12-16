@@ -6019,8 +6019,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5429. 本批汇总：5425-5428打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5429_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 00:05 5425-5428全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5429_task）
 
 ## 续写 5430-5434（2026-12-17 00:05）
-5430. 548三笔全剔余篮子构成审计（续5425）：全剔中位1.3230的年份/种子构成与余量来源，只审计不立过滤。交付 research/helper/5430_task/（report.md+run.py+output.txt，按P2固定表）
-5431. 62中等负跳空两档构成审计（续5426）：(-3%,0]两档份额1.1336的逐年/事件构成，只审计不立过滤。交付 research/helper/5431_task/（report.md+run.py+output.txt，按P2固定表）
-5432. 632余量集中构成审计（续5427）：top5占净和0.7971、2024年占约2/3的逐笔构成，只审计不改冻结。交付 research/helper/5432_task/（report.md+run.py+output.txt，按P2固定表）
-5433. v2毒化206只影响核查（续5428）：v2自有206只对19项同式v2结论的实际影响逐项判定，只审计未核实明说。交付 research/helper/5433_task/（report.md+run.py+output.txt，按P2固定表）
-5434. 本批汇总：5430-5433打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5434_task/（report.md+run.py+output.txt，按P2固定表）
+5430. 548三笔全剔余篮子构成审计（续5425）：全剔中位1.3230的年份/种子构成与余量来源，只审计不立过滤。交付 research/helper/5430_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 00:14 余篮子1.3230余量约97.6%来自2021+2022、top3余笔占93.68%再剔top3降至1.0195,formal_pass=0（5430_task）
+5431. 62中等负跳空两档构成审计（续5426）：(-3%,0]两档份额1.1336的逐年/事件构成，只审计不立过滤。交付 research/helper/5431_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 00:14 两档份额1.1336去重降至0.9223(B档0.5373→0.2644大半复制),三年占0.8556 Top5事件占0.6374,formal_pass=0（5431_task）
+5432. 632余量集中构成审计（续5427）：top5占净和0.7971、2024年占约2/3的逐笔构成，只审计不改冻结。交付 research/helper/5432_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 00:14 top5占净和0.7971但2笔从未入选,删2024-02-06三笔1.5274→1.2688单删任一全入选大笔跌破1.44,formal_pass=0（5432_task）
+5433. v2毒化206只影响核查（续5428）：v2自有206只对19项同式v2结论的实际影响逐项判定，只审计未核实明说。交付 research/helper/5433_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 00:14 19项全受影响但小,修复后117笔仅1笔被换恐慌腿2.0441→2.0832/2.1006下游精确修正未核实,formal_pass=0（5433_task）
+5434. 本批汇总：5430-5433打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5434_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 00:14 5430-5433全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY_2026-12-17已更新,formal_pass=0（5434_task）
+
+## 续写 5435-5439（2026-12-17 00:14）
+5435. 548余篮子top3余笔构成审计（续5430）：sh600604/sh600732/sz002933三笔种子入选与余量93.68%构成，只审计不立过滤。交付 research/helper/5435_task/（report.md+run.py+output.txt，按P2固定表）
+5436. 62 B档复制塌缩构成审计（续5431）：B档份额0.5373→去重0.2644的高复制事件构成，只审计不立过滤。交付 research/helper/5436_task/（report.md+run.py+output.txt，按P2固定表）
+5437. 632的2024-02-06三选一构成审计（续5432）：三笔逐笔/种子抽选与avg_log占0.4678构成，只审计不改冻结。交付 research/helper/5437_task/（report.md+run.py+output.txt，按P2固定表）
+5438. 恐慌腿被换1笔构成审计（续5433）：2024-01-23 sh605086→sz000609的量比/收益差构成，只审计未核实明说。交付 research/helper/5438_task/（report.md+run.py+output.txt，按P2固定表）
+5439. 本批汇总：5435-5438打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5439_task/（report.md+run.py+output.txt，按P2固定表）
