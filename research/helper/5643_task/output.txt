@@ -1,0 +1,64 @@
+== classify.py ==
+/home/hatch/workspace/goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/classify.py bytes=7329 mtime=2026-12-11 07:34:55
+SRC RAW = "data_raw"
+SRC OUT = "classified"
+SRC cache_full5_v2.npz"), allow_pickle=True)
+SRC # trading calendar from v2 cache (1500 days, 2020-09-28..2026-12-08)
+SRC glob.glob(os.path.join(RAW, "ann_raw_*.parquet")))
+SRC ann_classified_{ym}.parquet"), index=False, compression="zstd")
+SRC coverage_by_month.csv"), index=False)
+SRC merge.py first_line="""Merge per-year raw shards into data_raw/ann_raw_YYYYMM.parquet (dedupe art_code+code).
+SRC finalize.py first_line="""Yearly classified shards (parquet+csv) + gap list. Run after merge.py && classify.py."""
+SRC finalize.py hardcode_end=2026-11-30
+/home/hatch/workspace/goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/classify.log bytes=2297 mtime=2026-12-11 09:23:44
+classify_log first='71 raw month files' last2=['202611 raw 15914 classified 661', 'done']
+== intermediate ==
+data_raw_months n=71 first=ann_raw_202101.parquet last=ann_raw_202611.parquet
+/home/hatch/workspace/goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/data_raw/ann_raw_202611.parquet bytes=686876 mtime=2026-12-11 09:19:40
+data_raw_has_202612=False
+classified_months n=71 first=ann_classified_202101.parquet last=ann_classified_202611.parquet
+/home/hatch/workspace/goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/classified/ann_classified_202611.parquet bytes=44923 mtime=2026-12-11 09:23:44
+classified_has_202612=False
+coverage rows=71 last={'year_month': '202611', 'raw_rows': '15914', 'classified_rows': '661', 'ctrl_change': '66', 'earn_up': '0', 'buyback': '204', 'increase': '116', 'contract': '62', 'restructure': '213'}
+/home/hatch/workspace/goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/classified/coverage_by_month.csv bytes=2684 mtime=2026-12-11 09:23:44
+classified_rows=45598 signal_date_min=2021-01-04 signal_date_max=2026-12-01 after_2026-12-01=0 null_signal=0
+classified_202611 rows=661 announce_max=2026-11-30 signal_max=2026-12-01
+/home/hatch/workspace/18w-work/data/cache_full5_v2.npz bytes=83061558 mtime=2026-12-10 23:36:21
+calendar n=1500 min=2020-09-28 max=2026-12-08 dec2026=['2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-07', '2026-12-08']
+== dec raw ==
+/home/hatch/workspace/.crawl-tmp/run/ann/data/ann_202612.parquet bytes=532819 mtime=2026-12-16 08:34:35
+dec_raw rows=16643 cols=['art_code', 'code', 'name', 'title', 'type_name', 'type_code', 'notice_date', 'display_time', 'ei_time', 'source']
+nov_raw rows=15914 cols=['art_code', 'code', 'name', 'title', 'type_name', 'type_code', 'notice_date', 'display_time', 'ei_time', 'source']
+schema_equal=True
+dec notice_date min=2026-12-07 max=2026-12-17
+DAY 2026-12-01 raw_rows=0
+DAY 2026-12-02 raw_rows=0
+DAY 2026-12-03 raw_rows=0
+DAY 2026-12-04 raw_rows=0
+DAY 2026-12-05 raw_rows=0
+DAY 2026-12-06 raw_rows=0
+DAY 2026-12-07 raw_rows=106
+DAY 2026-12-08 raw_rows=1996
+DAY 2026-12-09 raw_rows=2032
+DAY 2026-12-10 raw_rows=2074
+DAY 2026-12-11 raw_rows=1756
+DAY 2026-12-12 raw_rows=2965
+DAY 2026-12-13 raw_rows=1
+DAY 2026-12-14 raw_rows=189
+DAY 2026-12-15 raw_rows=3319
+DAY 2026-12-16 raw_rows=1955
+DAY 2026-12-17 raw_rows=250
+gap_zero_days=['2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06']
+dec source_counts={'em': 8340, 'cninfo': 8303}
+== dry-run classify dec (in-memory only) ==
+dry_classified rows=436 by_cat={'restructure': 156, 'increase': 70, 'buyback': 102, 'contract': 68, 'ctrl_change': 40}
+dry signal_date null=358 nonnull=78 signal_max=2026-12-08
+dry null_signal_by_notice={'2026-12-07': 1, '2026-12-09': 50, '2026-12-10': 59, '2026-12-11': 24, '2026-12-12': 80, '2026-12-14': 14, '2026-12-15': 64, '2026-12-16': 56, '2026-12-17': 10}
+dry632 bid n=34 notice 2026-12-08..2026-12-16 signal_null=28
+dry632 inc_plan n=32 notice 2026-12-07..2026-12-17 signal_null=24
+== crawler ==
+/home/hatch/workspace/ashare-data/crawl/ann.py bytes=4135 mtime=2026-12-10 19:57:18
+crawl_ann mentions_classify=False upsert_ann_ym=True
+workflow_cron=['- cron: "0 11 * * 1-5"   # 北京 19:00 周一至周五'] mentions_classify=False
+FUNNEL classify_input=data_raw/ann_raw_YYYYMM.parquet last=202611 dec_raw_elsewhere=ann_202612.parquet classified_last_month=202611 signal_max=2026-12-01 calendar_max=2026-12-08 dry_null_signal=358/436
+formal_pass=0
