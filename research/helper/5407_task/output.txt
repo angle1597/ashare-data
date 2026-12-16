@@ -1,0 +1,49 @@
+panel bs_aligned_9y T=2167 N=3446 2018-01-02..2026-12-08
+funnel grid=7467482 traded=6589852 ST_cells=284966 ST&traded=268686 ST_share_traded=0.0408 ST_share_grid=0.0382
+syms ever_ST=615 ST_firstday=73 ST_lastday(2026-12-08)=140
+default_false_exposure traded&amt_nan=0 of_traded=0.0000 of_which_isST_true=0 (amt缺失格isST恒False则与无行默认False相容)
+isST&~traded=16280
+
+== by year (traded ST share) ==
+2018: days=243 traded=647767 ST&traded=16645 share=0.0257 ST_syms_yearday_last=85
+2019: days=244 traded=695433 ST&traded=27554 share=0.0396 ST_syms_yearday_last=138
+2020: days=243 traded=712129 ST&traded=42176 share=0.0592 ST_syms_yearday_last=212
+2021: days=243 traded=747893 ST&traded=41433 share=0.0554 ST_syms_yearday_last=157
+2022: days=242 traded=760083 ST&traded=31340 share=0.0412 ST_syms_yearday_last=111
+2023: days=242 traded=769678 ST&traded=25128 share=0.0326 ST_syms_yearday_last=98
+2024: days=242 traded=769001 ST&traded=23943 share=0.0311 ST_syms_yearday_last=98
+2025: days=243 traded=770721 ST&traded=28361 share=0.0368 ST_syms_yearday_last=126
+2026: days=225 traded=717147 ST&traded=32106 share=0.0448 ST_syms_yearday_last=140
+dai_mao: observable_flips=635 lag_flip_to_first_traded_newstate median=0.0 mean=0.68 p90=0.0 max=83 lag0=618
+zhai_mao: observable_flips=496 lag_flip_to_first_traded_newstate median=0.0 mean=0.24 p90=0.0 max=95 lag0=490
+raw_flips dai=635 zhai=568 total=1203; consecutive_traded_transitions dai=626 zhai=491 total=1117
+dai_by_month={'01': 11, '02': 11, '03': 20, '04': 268, '05': 215, '06': 26, '07': 30, '08': 13, '09': 15, '10': 10, '11': 9, '12': 7}
+dec_dai_total=7 over_decembers_2018_2025=8 expected_new_dai_in_6_trading_days~0.24 (月均摊假设,仅量级)
+
+v2_overlap 2020-09-28..2026-12-08 isST_mismatch_cells_vs_9y=0
+ST_rate 2026_ytd: traded=717147 ST&traded=32106 share=0.0448
+ST_rate last60d: traded=191353 ST&traded=8443 share=0.0441
+ST_rate last20d: traded=63811 ST&traded=2791 share=0.0437
+ST_rate last_day_2026-12-08: traded=3191 ST&traded=139 share=0.0436
+
+== gap 2026-12-09..12-16 (data-3y csv.gz 实测) ==
+2026-12-09: rows=3192 isST_empty=3192 amount_empty=3192 close>=3=2907 syms_ST_on_2026-12-08_present=139 (close>=3:83)
+2026-12-10: rows=3192 isST_empty=3192 amount_empty=3192 close>=3=2918 syms_ST_on_2026-12-08_present=139 (close>=3:83)
+2026-12-11: rows=3191 isST_empty=3191 amount_empty=3191 close>=3=2917 syms_ST_on_2026-12-08_present=138 (close>=3:82)
+2026-12-14: rows=3191 isST_empty=3191 amount_empty=3191 close>=3=2928 syms_ST_on_2026-12-08_present=138 (close>=3:83)
+2026-12-15: rows=3191 isST_empty=3191 amount_empty=3191 close>=3=2918 syms_ST_on_2026-12-08_present=138 (close>=3:81)
+2026-12-16: rows=3189 isST_empty=3189 amount_empty=3189 close>=3=2909 syms_ST_on_2026-12-08_present=137 (close>=3:79)
+gap_total_rows=19146 isST_empty_total=19146 amount_empty_total=19146 distinct_syms=3192 trading_days=6
+
+== 误纳上界 (若把空isST当非ST放行) ==
+absolute_upper_bound_stock_days=19146 (全部缺口行) distinct_syms=3192
+hist_rate 9y_traded_share=0.0408 expected_ST_stock_days_in_gap=780.6
+hist_rate 2026_share=0.0448 expected_ST_stock_days_in_gap=857.1
+hist_rate last60d_share=0.0441 expected_ST_stock_days_in_gap=844.8
+hist_rate last_day_share=0.0436 expected_ST_stock_days_in_gap=834.0
+persistence_scenario_ST_stock_days=829 (假设12-08的140只ST在缺口期状态不变且有行者; 假设非真值, 摘帽/新戴帽未核实) share_of_gap=0.0433 close>=3_subset=491
+single_slot_daily_pick_max_mistaken_picks=6 (6交易日x1只/日, 上界; 冷门/低位选股与ST相关, 不可用均匀率折算期望, 未核实)
+basket_event_absolute_upper_bound_distinct_syms=3192 (公告型候选在缺口期的真实事件数未核实)
+paper_0of30_impact: 缺口6日最多新增6条单槽纸面腿(<30, 无法完成验证); 任一腿isST/amount不可核实即污染纸面账; 历史回测面板止2026-12-08不受缺口影响; HOLD维持
+source_vendor_caliber=未核实 (Baostock isST定义/生效时点本地无文档) real_announcement_date=未核实 (本地无戴帽/摘帽公告日)
+formal_pass=0 (ST来源与缺口上界审计; 不跑收益, 不改冻结)
