@@ -6047,8 +6047,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5449. 本批汇总：5445-5448打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5449_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 00:47 5445-5448全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5449_task）
 
 ## 续写 5450-5454（2026-12-17 00:47）
-5450. 548的2026-10-26全负批次构成审计（续5445）：该日批次笔数/净额-0.061381与入选构成，只审计不立过滤。交付 research/helper/5450_task/（report.md+run.py+output.txt，按P2固定表）
-5451. 62复制30倍事件构成审计（续5446）：270个满复制事件年份/净收益与强制全取构成，只审计不立过滤。交付 research/helper/5451_task/（report.md+run.py+output.txt，按P2固定表）
-5452. 632删top2余篮子构成审计（续5447）：余中位1.0206的年份/种子构成与5/30种子<1来源，只审计不改冻结。交付 research/helper/5452_task/（report.md+run.py+output.txt，按P2固定表）
-5453. 恐慌腿quicksort翻转敏感性审计（续5448）：排序算法/次键选择对两对同分名次的影响，只审计未核实明说。交付 research/helper/5453_task/（report.md+run.py+output.txt，按P2固定表）
-5454. 本批汇总：5450-5453打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5454_task/（report.md+run.py+output.txt，按P2固定表）
+5450. 548的2026-10-26全负批次构成审计（续5445）：该日批次笔数/净额-0.061381与入选构成，只审计不立过滤。交付 research/helper/5450_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 00:59 10-26四笔全负净额-0.061381占2026负和80.70%,与11-02批相抵两批净-0.017315,三档成本均0正4负,formal_pass=0（5450_task）
+5451. 62复制30倍事件构成审计（续5446）：270个满复制事件年份/净收益与强制全取构成，只审计不立过滤。交付 research/helper/5451_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 00:59 满复制270事件占唯一0.0865却占池化0.2962强制份额0.9985,净均+0.007669中位-0.007098胜率0.4741弱于非满复制,formal_pass=0（5451_task）
+5452. 632删top2余篮子构成审计（续5447）：余中位1.0206的年份/种子构成与5/30种子<1来源，只审计不改冻结。交付 research/helper/5452_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 00:59 删top2余中位1.0206为三档最高档,5/30<1全源于2023-10-27抽中sh603081,@1%中位0.9142且30/30<1,formal_pass=0（5452_task）
+5453. 恐慌腿quicksort翻转敏感性审计（续5448）：排序算法/次键选择对两对同分名次的影响，只审计未核实明说。交付 research/helper/5453_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 00:59 19种排序同分8-10/19法翻转非同分0/19,翻转不换成交集合只换槽位权重,修复真值未核实,formal_pass=0（5453_task）
+5454. 本批汇总：5450-5453打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5454_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 00:59 5450-5453全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5454_task）
+
+## 续写 5455-5459（2026-12-17 00:59）
+5455. 548的2026-11-02批次构成审计（续5450）：11笔正8负3净额+0.044066的逐笔/入选摊薄构成，只审计不立过滤。交付 research/helper/5455_task/（report.md+run.py+output.txt，按P2固定表）
+5456. 62满复制事件逐年弱年构成审计（续5451）：2026年净均-0.033350等负年份事件构成与正年份对照，只审计不立过滤。交付 research/helper/5456_task/（report.md+run.py+output.txt，按P2固定表）
+5457. 632余篮子2026年补位构成审计（续5452）：2026年avg_log+0.083439逐笔构成与2023/2024负年对照，只审计不改冻结。交付 research/helper/5457_task/（report.md+run.py+output.txt，按P2固定表）
+5458. 恐慌腿槽位权重差终值构成审计（续5453）：翻转只换权重下局部终值差逐槽构成，只审计未核实明说。交付 research/helper/5458_task/（report.md+run.py+output.txt，按P2固定表）
+5459. 本批汇总：5455-5458打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5459_task/（report.md+run.py+output.txt，按P2固定表）
