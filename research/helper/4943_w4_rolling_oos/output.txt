@@ -1,0 +1,93 @@
+sha256 64e1b1694c28490b6a6f72112ba4a1d6ea826df81d35f464fe195be243c8caa1
+rows=2319620 codes=3282 2023-12-12..2026-12-15 isST_missing=15957
+funnel all_rows: 2319620
+funnel t-1_limit_approx>=9.8%: 44035
+funnel t-2_no_limit: 33580
+funnel t-3_no_limit: 31315
+funnel pos60_t-1<=0.5(NaN dropped): 6386
+funnel gap_in[-4%,-3%]: 128
+funnel entry_isST==0(missing fail-closed): 122
+funnel entry_open>=3: 111
+FINAL=111 signal_days=86 distinct_codes=108 entry_range=2024-04-19..2026-12-04
+trades_with_exit=111 deferral_days=3 deferred_trades=2 drops=0
+[FULL anchor 111] n_trades=111 n_days=86 range=2024-04-19..2026-12-04
+  terminal cost0.25%=1.3685 cost0.5%=1.1028 cost1%=0.7151 maxDD@0.5%=-0.4255
+  per_trade@0.5% mean=+0.0016 median=-0.0027 p10=-0.0807 p90=+0.0818 win=0.4865
+  weekly_t@0.5%=0.555 n_weeks=59 weekly_mean=+0.0040
+  control_mean_gross_signal_weighted=+0.0050 (gross, no deferral; approx vs net basket)
+
+rolling anchor: first_train_start=2023-12-12 train=2y test=6m step=6m data_end=2026-12-15
+n_windows=3 (all reported, none picked; last test may be partial vs data_end)
+
+== window 1: train 2023-12-12..2025-12-11 | test 2025-12-12..2026-06-11 ==
+[W1 train(report-only)] n_trades=35 n_days=32 range=2024-04-19..2025-11-21
+  terminal cost0.25%=1.6204 cost0.5%=1.4954 cost1%=1.2727 maxDD@0.5%=-0.1098
+  per_trade@0.5% mean=+0.0156 median=+0.0026 p10=-0.0475 p90=+0.0935 win=0.5429
+  weekly_t@0.5%=0.991 n_weeks=26 weekly_mean=+0.0107
+  control_mean_gross_signal_weighted=+0.0019 (gross, no deferral; approx vs net basket)
+[W1 TEST] n_trades=19 n_days=15 range=2026-01-14..2026-06-11
+  terminal cost0.25%=1.2411 cost0.5%=1.1952 cost1%=1.1082 maxDD@0.5%=-0.0690
+  per_trade@0.5% mean=+0.0229 median=+0.0106 p10=-0.0419 p90=+0.0763 win=0.5789
+  weekly_t@0.5%=1.128 n_weeks=12 weekly_mean=+0.0162
+  control_mean_gross_signal_weighted=+0.0073 (gross, no deferral; approx vs net basket)
+
+== window 2: train 2024-06-12..2026-06-11 | test 2026-06-12..2026-12-11 ==
+[W2 train(report-only)] n_trades=48 n_days=42 range=2024-06-24..2026-06-11
+  terminal cost0.25%=1.7424 cost0.5%=1.5681 cost1%=1.2691 maxDD@0.5%=-0.1098
+  per_trade@0.5% mean=+0.0148 median=+0.0032 p10=-0.0462 p90=+0.0812 win=0.5417
+  weekly_t@0.5%=1.198 n_weeks=33 weekly_mean=+0.0098
+  control_mean_gross_signal_weighted=+0.0043 (gross, no deferral; approx vs net basket)
+[W2 TEST] n_trades=57 n_days=39 range=2026-06-15..2026-12-04
+  terminal cost0.25%=0.6805 cost0.5%=0.6170 cost1%=0.5070 maxDD@0.5%=-0.3444
+  per_trade@0.5% mean=-0.0141 median=-0.0065 p10=-0.1200 p90=+0.0717 win=0.4211
+  weekly_t@0.5%=-0.869 n_weeks=21 weekly_mean=-0.0112
+  control_mean_gross_signal_weighted=+0.0062 (gross, no deferral; approx vs net basket)
+
+== window 3: train 2024-12-12..2026-12-11 | test 2026-12-12..2027-06-11 PARTIAL(test_end>data_end) ==
+[W3 train(report-only)] n_trades=97 n_days=73 range=2024-12-30..2026-12-04
+  terminal cost0.25%=1.1433 cost0.5%=0.9519 cost1%=0.6590 maxDD@0.5%=-0.4255
+  per_trade@0.5% mean=-0.0012 median=-0.0050 p10=-0.0822 p90=+0.0802 win=0.4742
+  weekly_t@0.5%=0.235 n_weeks=48 weekly_mean=+0.0018
+  control_mean_gross_signal_weighted=+0.0061 (gross, no deferral; approx vs net basket)
+[W3 TEST] n_trades=0 n_days=0 range=NA..NA
+  terminal cost0.25%=nan cost0.5%=nan cost1%=nan maxDD@0.5%=nan
+  weekly_t@0.5%=nan n_weeks=0 weekly_mean=+nan
+  control_mean_gross_signal_weighted=+nan (gross, no deferral; approx vs net basket)
+
+== stitched TEST (non-overlapping tests concatenated) ==
+[STITCHED TEST] n_trades=76 n_days=54 range=2026-01-14..2026-12-04
+  terminal cost0.25%=0.8445 cost0.5%=0.7375 cost1%=0.5618 maxDD@0.5%=-0.4255
+  per_trade@0.5% mean=-0.0049 median=-0.0050 p10=-0.0996 p90=+0.0720 win=0.4605
+  weekly_t@0.5%=-0.126 n_weeks=33 weekly_mean=-0.0012
+  control_mean_gross_signal_weighted=+0.0065 (gross, no deferral; approx vs net basket)
+[STITCHED seg window1] n_trades=19 n_days=15 range=2026-01-14..2026-06-11
+  terminal cost0.25%=1.2411 cost0.5%=1.1952 cost1%=1.1082 maxDD@0.5%=-0.0690
+  per_trade@0.5% mean=+0.0229 median=+0.0106 p10=-0.0419 p90=+0.0763 win=0.5789
+  weekly_t@0.5%=1.128 n_weeks=12 weekly_mean=+0.0162
+  control_mean_gross_signal_weighted=+0.0073 (gross, no deferral; approx vs net basket)
+[STITCHED seg window2+] n_trades=57 n_days=39 range=2026-06-15..2026-12-04
+  terminal cost0.25%=0.6805 cost0.5%=0.6170 cost1%=0.5070 maxDD@0.5%=-0.3444
+  per_trade@0.5% mean=-0.0141 median=-0.0065 p10=-0.1200 p90=+0.0717 win=0.4211
+  weekly_t@0.5%=-0.869 n_weeks=21 weekly_mean=-0.0112
+  control_mean_gross_signal_weighted=+0.0062 (gross, no deferral; approx vs net basket)
+[STITCHED year 2026] n_trades=76 n_days=54 range=2026-01-14..2026-12-04
+  terminal cost0.25%=0.8445 cost0.5%=0.7375 cost1%=0.5618 maxDD@0.5%=-0.4255
+  per_trade@0.5% mean=-0.0049 median=-0.0050 p10=-0.0996 p90=+0.0720 win=0.4605
+  weekly_t@0.5%=-0.126 n_weeks=33 weekly_mean=-0.0012
+  control_mean_gross_signal_weighted=+0.0065 (gross, no deferral; approx vs net basket)
+
+== split-half code last digit (stitched test, descriptive only) ==
+[odd half] n_trades=36 n_days=31 range=2026-01-14..2026-12-04
+  terminal cost0.25%=0.9940 cost0.5%=0.9196 cost1%=0.7866 maxDD@0.5%=-0.3315
+  per_trade@0.5% mean=-0.0049 median=-0.0061 p10=-0.1205 p90=+0.1175 win=0.3889
+  weekly_t@0.5%=0.007 n_weeks=24 weekly_mean=+0.0001
+  control_mean_gross_signal_weighted=+0.0033 (gross, no deferral; approx vs net basket)
+[even half] n_trades=40 n_days=31 range=2026-02-24..2026-12-02
+  terminal cost0.25%=0.8224 cost0.5%=0.7608 cost1%=0.6508 maxDD@0.5%=-0.4505
+  per_trade@0.5% mean=-0.0049 median=+0.0044 p10=-0.0814 p90=+0.0661 win=0.5250
+  weekly_t@0.5%=-0.299 n_weeks=25 weekly_mean=-0.0033
+  control_mean_gross_signal_weighted=+0.0093 (gross, no deferral; approx vs net basket)
+
+trials=1 frozen rule x rolling windows (evaluation, no parameter search, no window picking)
+unverified: true seal (9.8% approx), delisted completeness, auction executability
+formal_pass=0
