@@ -1,0 +1,35 @@
+SIM today=2026-12-17 due_time=09:32 armed=False(干跑从不武装) network=none order=none
+SOURCE paper9 path=/home/hatch/workspace/5611_task/paper_ledger.csv bytes=1201 data_rows=7 max_date=2026-12-16 sha256=119bcbc0d4b71a360325c88ff08421ca109b4a303b6a7d61b0d0ca1771082e4c
+SOURCE slip37 path=/home/hatch/workspace/5630_task/slippage_template.csv bytes=2624 data_rows=5 example_rows=5 counted=0 sha256=1a7b42bd00353d3612b68875486f15b016932c053684c0c22461ee56d9e8a453
+SOURCE src5638 sha256=56e14a6bb68582e695aecfb85032d64bd7a8cb74141441e557450125962acf82 (5658 记录 56e14a6b...acf82, match=True)
+CASE P1_paper_normal_append_today_hold schema=paper9 new_date=2026-12-17 sim_time=09:32 verdict=ACCEPT expected=ACCEPT reason=append_today_at_or_after_0932 appended=1 copy_data_rows=7->8 prefix_ok=True copy_sha_unchanged=False case_ok=True
+CASE P2_paper_duplicate_today_replay schema=paper9 new_date=2026-12-17 sim_time=09:32 verdict=REJECT expected=REJECT reason=date_already_in_ledger_no_backfill_no_rewrite appended=0 copy_data_rows=8->8 prefix_ok=True copy_sha_unchanged=True case_ok=True
+CASE P3_paper_backfill_past_date schema=paper9 new_date=2026-12-07 sim_time=09:32 verdict=REJECT expected=REJECT reason=past_date_backfill_forbidden appended=0 copy_data_rows=8->8 prefix_ok=True copy_sha_unchanged=True case_ok=True
+CASE P4_paper_fill_code_gap_day schema=paper9 new_date=2026-12-09 sim_time=09:32 verdict=REJECT expected=REJECT reason=date_already_in_ledger_no_backfill_no_rewrite appended=0 copy_data_rows=8->8 prefix_ok=True copy_sha_unchanged=True case_ok=True
+CASE P5_paper_future_date_early_write schema=paper9 new_date=2026-12-18 sim_time=09:32 verdict=REJECT expected=REJECT reason=future_date_early_write_forbidden appended=0 copy_data_rows=8->8 prefix_ok=True copy_sha_unchanged=True case_ok=True
+CASE P6_paper_today_before_0932 schema=paper9 new_date=2026-12-17 sim_time=09:31 verdict=REJECT expected=REJECT reason=today_before_0932_not_due appended=0 copy_data_rows=7->7 prefix_ok=True copy_sha_unchanged=True case_ok=True
+CASE P7_paper_no_trailing_newline_append schema=paper9 new_date=2026-12-17 sim_time=09:32 verdict=ACCEPT expected=ACCEPT reason=append_today_at_or_after_0932 appended=1 copy_data_rows=7->8 prefix_ok=True copy_sha_unchanged=False case_ok=True
+CASE S1_slip_normal_append_today_example schema=slip37 new_date=2026-12-17 sim_time=09:32 verdict=ACCEPT expected=ACCEPT reason=append_today_at_or_after_0932 appended=1 copy_data_rows=5->6 prefix_ok=True copy_sha_unchanged=False case_ok=True
+CASE S2_slip_duplicate_leg_id_replay schema=slip37 new_date=2026-12-17 sim_time=09:32 verdict=REJECT expected=REJECT reason=duplicate_leg_id_replay_forbidden appended=0 copy_data_rows=6->6 prefix_ok=True copy_sha_unchanged=True case_ok=True
+CASE S3_slip_backfill_past_fill_code schema=slip37 new_date=2026-12-16 sim_time=09:32 verdict=REJECT expected=REJECT reason=past_date_backfill_forbidden appended=0 copy_data_rows=6->6 prefix_ok=True copy_sha_unchanged=True case_ok=True
+CASE S4_slip_future_date_early_write schema=slip37 new_date=2026-12-18 sim_time=09:32 verdict=REJECT expected=REJECT reason=future_date_early_write_forbidden appended=0 copy_data_rows=6->6 prefix_ok=True copy_sha_unchanged=True case_ok=True
+CASE S5_slip_today_before_0932 schema=slip37 new_date=2026-12-17 sim_time=09:31 verdict=REJECT expected=REJECT reason=today_before_0932_not_due appended=0 copy_data_rows=5->5 prefix_ok=True copy_sha_unchanged=True case_ok=True
+CASE S6_slip_example_count1_forbidden schema=slip37 new_date=2026-12-17 sim_time=09:32 verdict=REJECT expected=REJECT reason=example_or_invalid_row_must_not_count_in_30leg appended=0 copy_data_rows=6->6 prefix_ok=True copy_sha_unchanged=True case_ok=True
+CASE S7_slip_invalid_trace_count0_append schema=slip37 new_date=2026-12-17 sim_time=09:32 verdict=ACCEPT expected=ACCEPT reason=append_today_at_or_after_0932 appended=1 copy_data_rows=6->7 prefix_ok=True copy_sha_unchanged=False case_ok=True
+CASE S8_slip_sim_measured_second_leg_same_date schema=slip37 new_date=2026-12-17 sim_time=09:32 verdict=ACCEPT expected=ACCEPT reason=append_today_at_or_after_0932 appended=1 copy_data_rows=7->8 prefix_ok=True copy_sha_unchanged=False case_ok=True
+CASE S9_slip_strict_one_per_date_variant schema=slip37 new_date=2026-12-17 sim_time=09:32 verdict=REJECT expected=REJECT reason=date_already_in_ledger_strict_one_per_date appended=0 copy_data_rows=8->8 prefix_ok=True copy_sha_unchanged=True case_ok=True
+CASE S10_slip_stale_snap_valid_measured schema=slip37 new_date=2026-12-17 sim_time=09:32 verdict=REJECT expected=REJECT reason=valid_measured_snap_outside_0932_window appended=0 copy_data_rows=8->8 prefix_ok=True copy_sha_unchanged=True case_ok=True
+CASE S11_slip_header_mismatch schema=slip37 new_date=2026-12-17 sim_time=09:32 verdict=REJECT expected=REJECT reason=header_mismatch_fail_closed appended=0 copy_data_rows=1->1 prefix_ok=True copy_sha_unchanged=True case_ok=True
+CASE S12_slip_header_only_formal_ledger_first_row schema=slip37 new_date=2026-12-17 sim_time=09:32 verdict=ACCEPT expected=ACCEPT reason=append_today_at_or_after_0932 appended=1 copy_data_rows=0->1 prefix_ok=True copy_sha_unchanged=False case_ok=True
+SLIP_MAIN_COPY final_data_rows=8 counted_in_copy=1(仅S8模拟行,副本删除) example_rows=6
+CASE G1_source_paper_unarmed_refused schema=paper9 new_date=2026-12-17 sim_time=09:32 verdict=REJECT expected=REJECT reason=source_write_not_armed appended=0 copy_data_rows=7->7 prefix_ok=True copy_sha_unchanged=True case_ok=True
+CASE G2_source_slip_unarmed_refused schema=slip37 new_date=2026-12-17 sim_time=09:32 verdict=REJECT expected=REJECT reason=source_write_not_armed appended=0 copy_data_rows=5->5 prefix_ok=True copy_sha_unchanged=True case_ok=True
+FUNNEL cases=21 passed=21/21 paper_cases=7 slip_cases=12 source_guard_cases=2
+SOURCE_UNTOUCHED path=/home/hatch/workspace/5611_task/paper_ledger.csv sha_before=119bcbc0d4b71a360325c88ff08421ca109b4a303b6a7d61b0d0ca1771082e4c sha_after=119bcbc0d4b71a360325c88ff08421ca109b4a303b6a7d61b0d0ca1771082e4c equal=True
+SOURCE_UNTOUCHED path=/home/hatch/workspace/5630_task/slippage_template.csv sha_before=1a7b42bd00353d3612b68875486f15b016932c053684c0c22461ee56d9e8a453 sha_after=1a7b42bd00353d3612b68875486f15b016932c053684c0c22461ee56d9e8a453 equal=True
+SOURCE_UNTOUCHED path=/home/hatch/workspace/5638_task/run.py sha_before=56e14a6bb68582e695aecfb85032d64bd7a8cb74141441e557450125962acf82 sha_after=56e14a6bb68582e695aecfb85032d64bd7a8cb74141441e557450125962acf82 equal=True
+WIRING_DESIGN slip:5648打印37列行->dict->append_0932(正式滑点账本路径未定,armed=True父级显式) paper:当日行->append_0932(5611 paper_ledger.csv,armed=True);REJECT不写不重试不回填,记录reason停当日追加
+live_measured=False endpoint_reachability=未核实 armed_ever=False source_written=False counted_source_legs=0 paper=0/30
+COSTS_TERMINAL_DRAWDOWN_T_CONTROL_OOS n/a_write_entry_dry_run_no_backtest
+formal_pass=0
+DONE 5663
