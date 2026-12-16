@@ -1,0 +1,49 @@
+[原目录] 文件数 = 8
+[原目录] candidates.csv sha256=78a658a128b79781 size=801 mtime_ns=1796972854943645356
+[原目录] candidates.json sha256=a7b7119cca358545 size=1349 mtime_ns=1796972854944193428
+[原目录] candidates_pool.csv sha256=86c3885c9059b86c size=584 mtime_ns=1796972854932683338
+[原目录] output.txt sha256=4608b84d67f175e7 size=3933 mtime_ns=1796972854946400886
+[原目录] report.md sha256=ef92bbefc56f8b1c size=10648 mtime_ns=1796973176078015089
+[原目录] run.py sha256=40a75b78e8e6cfc9 size=16085 mtime_ns=1796972833651401131
+[原目录] sel_check.txt sha256=47f7b30dbbd59365 size=3093 mtime_ns=1796972094126409607
+[原目录] selected_version.json sha256=f38bc88b3fe506b4 size=1343 mtime_ns=1796972854549735621
+[patch] 最小patch处数 = 9 (OUT重定向/tag+成交记录/期末未平仓记录/分段与对照tag/parquet->CSV IO层x3),每处命中恰1次
+[parquet转CSV] 解释器 = /home/hatch/workspace/venv-paper/bin/python returncode = 0 | extract daily_bs_total=6648798 daily_20261209=3194 fin=110761 zt=59
+[隔离复跑] returncode = 0
+[隔离复跑] daily_bs 2026-12-09 rows: 3194; cache syms: 3446
+[隔离复跑] 12-09 row: matched 3194, missing(no row -> not traded) 252
+[隔离复跑] PANEL extended: T=1501 N=3446 days 2020-09-28..2026-12-09
+[隔离复跑] SELECTED D+gate lag1 (re-run here): {'cost0.0025': {'med': 3.119, 'p10': 2.68, 'p90': 3.62, 'cagr': 0.213, 'mdd_med': -0.193, 'ntr': 675}, 'cost0.005': {'med': 2.535, 'p10': 2.185, 'p90': 2.947, 'cagr': 0.171, 'mdd_med': -0.216, 'ntr': 675}, 'cost0.01': {'med': 1.676, 'p10': 1.453, 'p90': 1.96, 'cagr': 0.092, 'mdd_med': -0.286, 'ntr': 675}, 'yearly_0.5%': {2021: (-0.009, -0.045), 2022: (0.092, 0.038), 2023: (0.078, 0.045), 2024: (0.22, 0.134), 2025: (0.618, 0.439), 2026: (0.095, -0.002)}, '2021-23': {'med': 1.175, 'p10': 1.102, 'p90': 1.277, 'cagr': 0.055, 'mdd_med': -0.163, 'ntr': 330}, '2024
+[隔离复跑] RANDOM-CONTROL gated D-shape lag1: {'cost0.0025': {'med': 1.141, 'p10': 0.661, 'p90': 1.575, 'cagr': 0.023, 'mdd_med': -0.358, 'ntr': 815}, 'cost0.005': {'med': 0.885, 'p10': 0.511, 'p90': 1.223, 'cagr': -0.021, 'mdd_med': -0.434, 'ntr': 815}, 'cost0.01': {'med': 0.531, 'p10': 0.305, 'p90': 0.736, 'cagr': -0.102, 'mdd_med': -0.574, 'ntr': 815}}
+[隔离复跑] SELECTION-CONTRIBUTION (selected med 0.5% minus random med): 1.650
+[隔离复跑] BATCH signal day 2026-12-08 (t=1499): eligible 2822, candidates 3, entry 2026-12-09 gate_above=True
+[隔离复跑] POOL (before earnings filter): 3
+[隔离复跑] EARNINGS FILTER: kept 2, excluded (epsTTM<0): 1
+[隔离复跑] SAVED candidates.csv (2 rows) + candidates_pool.csv (3 rows) + selected_version.json
+[隔离复跑] [4954dump] trades=64921 opens=0
+[隔离目录] 产物文件 = ['candidates.csv', 'candidates.json', 'candidates_pool.csv', 'daily_bs_20261209.csv', 'fin_bs.csv', 'frozen_run_isolated.py', 'selected_version.json', 'trades_dump.json', 'zt_pool_20261210.csv']
+[隔离目录] candidates.csv行数 = 2 代码 = ['001234', '002999'] (与4948纸面2行对照)
+[对账1] selected_version.json扁平字段数 原 = 64 隔离 = 64 | 不一致字段 = 无
+[对账1] cost0.0025 原 = {'med': 3.119, 'p10': 2.68, 'p90': 3.62, 'cagr': 0.213, 'mdd_med': -0.193, 'ntr': 675} | 隔离 = {'med': 3.119, 'p10': 2.68, 'p90': 3.62, 'cagr': 0.213, 'mdd_med': -0.193, 'ntr': 675} | 相等 == True
+[对账1] cost0.005 原 = {'med': 2.535, 'p10': 2.185, 'p90': 2.947, 'cagr': 0.171, 'mdd_med': -0.216, 'ntr': 675} | 隔离 = {'med': 2.535, 'p10': 2.185, 'p90': 2.947, 'cagr': 0.171, 'mdd_med': -0.216, 'ntr': 675} | 相等 == True
+[对账1] cost0.01 原 = {'med': 1.676, 'p10': 1.453, 'p90': 1.96, 'cagr': 0.092, 'mdd_med': -0.286, 'ntr': 675} | 隔离 = {'med': 1.676, 'p10': 1.453, 'p90': 1.96, 'cagr': 0.092, 'mdd_med': -0.286, 'ntr': 675} | 相等 == True
+[对账1] yearly_0.5% = {'2021': [-0.009, -0.045], '2022': [0.092, 0.038], '2023': [0.078, 0.045], '2024': [0.22, 0.134], '2025': [0.618, 0.439], '2026': [0.095, -0.002]} | 隔离相等 == True
+[对账1] 2021-23 = {'med': 1.175, 'p10': 1.102, 'p90': 1.277, 'cagr': 0.055, 'mdd_med': -0.163, 'ntr': 330} | 2024-26 = {'med': 2.247, 'p10': 1.841, 'p90': 2.561, 'cagr': 0.323, 'mdd_med': -0.207, 'ntr': 344} | weekly = {'n_weeks': 303, 'mean_wk_excess': 0.0017, 't': 1.11, 'p': 0.2694} | random cost0.005 = {'med': 0.885, 'p10': 0.511, 'p90': 1.223, 'cagr': -0.021, 'mdd_med': -0.434, 'ntr': 815}
+[面板] T,N,区间 = {'T': 1501, 'N': 3446, 'first': '2020-09-28', 'last': '2026-12-09'}
+[成交记录] 全部tag计数 = {'2021-23': 9884, '2024-26': 10332, 'main': 20245, 'random': 24460} | main期末未平仓记录 = 0
+[导出] ledger_62_full_30seeds.csv 行数 = 20245 | 字段非空 = {'candidate_id': 20245, 'code': 20245, 'signal_date': 20245, 'entry_date': 20245, 'entry_price': 20245, 'exit_date': 20245, 'exit_price': 20245, 'net_ret': 20245, 'status_label': 20245}
+[对账2] 各种子成交数 = [676, 677, 674, 675, 676, 675, 674, 675, 679, 674, 675, 674, 675, 675, 677, 676, 676, 673, 674, 674, 675, 676, 673, 673, 675, 675, 673, 675, 670, 676]
+[对账2] 成交数中位 = 675.0 int(median) = 675 | json ntr(0.5%) = 675 | 相等 == True | min/max = 670 679 | 恰675的种子 = [3, 5, 7, 10, 12, 13, 20, 24, 25, 27] | 30种子总行数 = 20245
+[期末未平仓] 各种子 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] | 中位 = 0.0 | 合计 = 0 (计入终值盯市、不计入ntr、无exit字段,未入台账)
+[台账描述] 入场区间 = 2021-03-31 .. 2026-09-23 | 离场区间 = 2021-04-15 .. 2026-10-15 | signal区间 = 2021-03-30 .. 2026-09-22
+[台账描述] status分布 = {'closed': 20177, 'deferred_exit': 68} | forced_end笔数 = 0
+[成本档0.0025] 逐笔net mean = 0.016 med = 0.0049 hit>0 = 0.5308 (30种子合并描述,非json汇总口径,json无逐笔均值可对)
+[成本档0.005] 逐笔net mean = 0.0135 med = 0.0024 hit>0 = 0.518 (30种子合并描述,非json汇总口径,json无逐笔均值可对)
+[成本档0.01] 逐笔net mean = 0.0085 med = -0.0026 hit>0 = 0.474 (30种子合并描述,非json汇总口径,json无逐笔均值可对)
+[价格口径] |exit/entry-1 - gross_r|>1e-9 笔数 = 0 | 最大差 = 8.881784197001252e-16 (P截尾收益累乘 vs Cf价格比)
+[完整性] 同种子重复(code,entry_date) = 0 | entry_price<=0 = 0 | exit_price<=0 = 0
+[对账3] 2021-23 成交数中位int = 330 | json ntr = 330 | 相等 == True | min/max = 326 331
+[对账3] 2024-26 成交数中位int = 344 | json ntr = 344 | 相等 == True | min/max = 342 347
+[对账3] random对照 成交数中位int = 815 | json ntr = 815 | 相等 == True
+[原目录] 复跑后sha/mtime/size与复跑前全等 == True | 变化文件 = 无
+结论: 隔离复跑汇总与原selected_version.json全字段对上;675为30种子成交数中位数而非单台账,全量导出20245行(30种子);formal_pass=0
