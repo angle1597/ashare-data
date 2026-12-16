@@ -1,0 +1,33 @@
+4990 3day_drop_reversal
+panel 2020-09-28..2026-12-08 1500x3446 signal_start=2021-01-04
+funnel raw_signal=72472
+funnel after_price3_ST_amtfailclosed=60713 excluded=11759
+funnel after_signal_sealed_down_excl=60267 sealed_down_excluded=446
+hold3 funnel trades=60013 excluded={'entry_no_open': 17, 'entry_sealed_up': 27, 'exit_same_day_delist': 5, 'exit_beyond_panel': 205}
+
+== A判定 hold=3 events=60013 deferrals=54 delist_exit=18
+cost=0.0025 mean=0.002134 median=0.001881 win=0.5121 hit50=0.0000 basket_med=0.0817 basket_p10=0.0268 basket_p90=0.3191
+cost=0.0050 mean=-0.000366 median=-0.000619 win=0.4958 hit50=0.0000 basket_med=0.0248 basket_p10=0.0081 basket_p90=0.0971
+cost=0.0100 mean=-0.005366 median=-0.005619 win=0.4629 hit50=0.0000 basket_med=0.0023 basket_p10=0.0007 basket_p90=0.0089
+seg 2021-2023 n=23476 basket_med=0.1902 weeks=152 weekly_t=0.453
+seg 2024-2026 n=36537 basket_med=0.1478 weeks=151 weekly_t=0.343
+weekly weeks=303 weekly_t=0.534
+control basket_med=0.1025 increment=-0.0778
+resample_n=510 resample_p10=0.0025 picked_seed0=473
+maxdd_seed0=-0.9857
+five_lines median>1.44=False segs>1=False p10>1=False incr>0.2=False resamp_p10>1=False => 0/5
+A five lines not all pass -> no split-half, formal_pass=0
+hold5 funnel trades=59995 excluded={'entry_no_open': 17, 'entry_sealed_up': 27, 'exit_same_day_delist': 5, 'exit_beyond_panel': 223}
+
+== B诊断 hold=5 events=59995 deferrals=58 delist_exit=31
+cost=0.0025 mean=0.010608 median=0.006361 win=0.5337 hit50=0.0006 basket_med=0.1628 basket_p10=0.0271 basket_p90=0.5594
+cost=0.0050 mean=0.008108 median=0.003861 win=0.5205 hit50=0.0006 basket_med=0.0792 basket_p10=0.0131 basket_p90=0.2730
+cost=0.0100 mean=0.003108 median=-0.001139 win=0.4942 hit50=0.0006 basket_med=0.0186 basket_p10=0.0031 basket_p90=0.0647
+seg 2021-2023 n=23476 basket_med=0.3230 weeks=152 weekly_t=0.499
+seg 2024-2026 n=36519 basket_med=0.2036 weeks=151 weekly_t=0.506
+weekly weeks=303 weekly_t=0.700
+control basket_med=0.3283 increment=-0.2492
+resample_n=510 resample_p10=0.0071 picked_seed0=285
+maxdd_seed0=-0.8771
+five_lines median>1.44=False segs>1=False p10>1=False incr>0.2=False resamp_p10>1=False => 0/5
+trials=2 (hold3判定+hold5诊断,同一信号)
