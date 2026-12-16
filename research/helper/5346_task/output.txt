@@ -1,0 +1,38 @@
+[5336] SHA GATE PASSED
+[5336] panel T=1500 N=3446 2020-09-28..2026-12-08 entry_window 2021-01-04..2026-11-27 (en<2026-11-30 idx,沿5270)
+[5336] FUNNEL sig_days=1430 burst_days=42 sig_cand_total=8423 burst_excluded=2035 nonburst_sig=6388 drop_en_not_traded_or_elig=6 cand_en=6382 sealed_luS=124 buyable=6258 buyable_hit_evaluable=6256 buyable_hit_unevaluable=2 all_hit_evaluable=6380
+[5336] WEEKS trading_iso_weeks=302 weeks_with_cand=278 weeks_zero_cand=24
+[5336] WEEKLY_T buyable_events weeks=277 t=1.8004 ev_mean_net=0.0123
+62 event: buyable_evaluable=6256 ev_mean_net=0.012347 hits=18
+CHECK 62_event_week: n_weeks=277 weekly_mean=+0.006007 sd=0.055528 se=0.003336 t_recomputed=+1.8004 t_reported=+1.8004 diff=-0.000037 match=True p_norm_approx=0.0718 sig196=False source=5336/5341
+[5200] panel T=1500 N=3446 2020-09-28..2026-12-08 window 2021-01-04..2026-11-30
+[5200] [FULL 2021-01-04..2026-11-30] burst_days=42/1430 trades_med=911
+[5200]   cost0.50% med=2.7307 p10=2.1614 p90=3.7849 mdd_med=-0.2797
+[5200] REPLICA cost0.50% med=2.7307 target3071/5017/5194=2.7307 diff=+0.000008
+[5200]   cost0.50% med=1.5217 p10=1.4058 p90=1.8486 mdd_med=-0.1953
+[5200]   cost0.50% med=1.7074 p10=1.4972 p90=2.0095 mdd_med=-0.2635
+[5200] [YEAR 2021] cost0.25% med=1.2443 cost0.50% med=1.1985 cost1.00% med=1.1121
+[5200] [YEAR 2022] cost0.25% med=1.2069 cost0.50% med=1.1476 cost1.00% med=1.0374
+[5200] [YEAR 2023] cost0.25% med=1.1030 cost0.50% med=1.0513 cost1.00% med=0.9548
+[5200] [YEAR 2024] cost0.25% med=1.1932 cost0.50% med=1.1425 cost1.00% med=1.0473
+[5200] [YEAR 2025] cost0.25% med=1.6536 cost0.50% med=1.5663 cost1.00% med=1.4049
+[5200] [YEAR 2026] cost0.25% med=0.8862 cost0.50% med=0.8494 cost1.00% med=0.7800
+[5200] WEEKLY cost0.50% n=303 excess_mean=0.001922 t=1.2985 (vs mainboard EQW proxy, median curve)
+CHECK 62_median_excess_week: n_weeks=303 weekly_mean=+0.001922 sd=0.025767 se=0.001480 t_recomputed=+1.2985 t_reported=+1.2985 diff=+0.000024 match=True p_norm_approx=0.1941 sig196=False source=5200/5272
+[548_event_week] SHA GATE PASSED
+[548_event_week] LOWCOLD 637 -> 183
+[548_event_week] FUNNEL {'qturn_raw': 837, 'after_title_excl': 837, 'dedup': 835, 'seen': 835, 'mapped': 827, 'signal_before_lowcold': 637, 'signal': 183, 'signal_days': 75}
+hold5 parity=None buyable=153 days=69 skips={'no_open': 0, 'st_en': 12, 'sealed': 1, 'lot0': 0, 'exit_void': 0, 'lowprice': 17}
+548_event_week: buyable_events=153 event_weeks=38 ev_mean_net=0.029658 skips={'no_open': 0, 'st_en': 12, 'sealed': 1, 'lot0': 0, 'exit_void': 0, 'lowprice': 17}
+CHECK 548_event_week: n_weeks=38 weekly_mean=+0.033685 sd=0.069007 se=0.011194 t_recomputed=+3.0091 t_reported=+3.0091 diff=+0.000012 match=True p_norm_approx=0.0026 sig196=True source=5272/5341
+[632_event_week] SHA GATE PASSED
+[632_event_week] LOWCOLD 85 -> 49
+[632_event_week] FUNNEL {'inc_plan_raw': 1707, 'sequence': 98, 'dedup': 85, 'mapped': 85, 'lowcold_drop': 36, 'signal_before_window': 49, 'signal': 49, 'signal_days': 42}
+hold5 parity=None buyable=35 days=30 skips={'no_open': 0, 'st_en': 6, 'sealed': 0, 'lot0': 0, 'exit_void': 0, 'lowprice': 8}
+632_event_week: buyable_events=35 event_weeks=28 ev_mean_net=0.040815 skips={'no_open': 0, 'st_en': 6, 'sealed': 0, 'lot0': 0, 'exit_void': 0, 'lowprice': 8}
+CHECK 632_event_week: n_weeks=28 weekly_mean=+0.023582 sd=0.075854 se=0.014335 t_recomputed=+1.6451 t_reported=+1.6451 diff=-0.000027 match=True p_norm_approx=0.1000 sig196=False source=5272/5341
+NOTE t=0.5554 cited in some reports as 62 existing t: source=5214 total-cost0.80% stress column (median-curve weekly excess, n=303), NOT 0.5% baseline; not recomputed in this script = unverified here
+NOTE objects differ: 62_event=all buyable candidates (overlapping 10d holds, no slot limit) vs 62_median_excess=8-slot median curve excess vs mainboard EW; 548/632=event weeks only, irregular spacing, net mean not excess; t values not directly comparable across calibers
+REPORTED_P2 (along 5341, not rerun here): costs_med 62=3.5975/2.7307/1.5725 548=2.0577/1.9259/1.6865 632=1.6237/1.5274/1.3511; p10p90@0.5% 62=2.1614/3.7849 548=1.7610/2.4331 632=1.4683/1.5959; mdd 62=-0.2797 548=-0.0834 632=-0.1209; seg 62=1.5217/1.7074 548=1.3065/1.4433 632=1.1941/1.2830
+formal_pass=0 (weekly-t audit only; no new trials, no definition change, no pass claim)
+DONE 5346
