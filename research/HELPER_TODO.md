@@ -5538,3 +5538,30 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5060. 62晚见底强度月路径深度审计（续5055）：5/6/9月晚见底亏损单argmin=d10份额/全程深度与非A组对照，判强度集中是更晚还是更深，只描述不立过滤。统一标准：主板、含退市、剔真实ST（点时isST，缺失fail-closed）、T+1、涨跌停成交限制、0.25/0.5/1%成本、按周等权t值、两段、对照组。数字须取自脚本输出，数据缺则HOLD不造数，未核实标注。过线须先代码末位奇偶分半、两半各五线，否则formal_pass=0只写文件不打扰。交付 research/helper/5060_62_late_argmin_depth/（report.md含P2固定表+run.py+output.txt）。
 
 5061. 本批汇总：5057-5060打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。统一标准：主板、含退市、剔真实ST（点时isST，缺失fail-closed）、T+1、涨跌停成交限制、0.25/0.5/1%成本、按周等权t值、两段、对照组。数字须取自脚本输出，数据缺则HOLD不造数，未核实标注。过线须先代码末位奇偶分半、两半各五线，否则formal_pass=0只写文件不打扰。交付 research/helper/5061_batch_af_summary/（report.md含P2固定表+run.py+output.txt）。
+
+## Hark续写 5062-5086（2026-12-16 13:05）
+5062. 62冷门池按年度重建后逐年命中/亏损对比。交付 research/helper/5062_task/（report.md+run.py+output.txt，按P2固定表）
+5063. 62池换手与持有天数敏感性（3/5/10/20日）。交付 research/helper/5063_task/（report.md+run.py+output.txt，按P2固定表）
+5064. 62池滑点0.1/0.3/0.5%下终值。交付 research/helper/5064_task/（report.md+run.py+output.txt，按P2固定表）
+5065. 62池资金容量（单票1万/5万/20万）成交占比。交付 research/helper/5065_task/（report.md+run.py+output.txt，按P2固定表）
+5066. 主板等权基准在不同起点（2019/2021/2023）终值。交付 research/helper/5066_task/（report.md+run.py+output.txt，按P2固定表）
+5067. 涨停买不进剔除前后对比。交付 research/helper/5067_task/（report.md+run.py+output.txt，按P2固定表）
+5068. ST摘帽/戴帽边界日样本核对。交付 research/helper/5068_task/（report.md+run.py+output.txt，按P2固定表）
+5069. 退市前60日收益分布。交付 research/helper/5069_task/（report.md+run.py+output.txt，按P2固定表）
+5070. 月度最差5个月共同特征。交付 research/helper/5070_task/（report.md+run.py+output.txt，按P2固定表）
+5071. 周频t值自助法（bootstrap）置信区间。交付 research/helper/5071_task/（report.md+run.py+output.txt，按P2固定表）
+5072. 滚动样本外窗口长度12/24/36月对比。交付 research/helper/5072_task/（report.md+run.py+output.txt，按P2固定表）
+5073. 行业中性化后冷门池超额。交付 research/helper/5073_task/（report.md+run.py+output.txt，按P2固定表）
+5074. 市值分组（小/中/大）分段结果。交付 research/helper/5074_task/（report.md+run.py+output.txt，按P2固定表）
+5075. 财报亏损过滤的前后差异。交付 research/helper/5075_task/（report.md+run.py+output.txt，按P2固定表）
+5076. 价格门槛3/5/8元敏感性。交付 research/helper/5076_task/（report.md+run.py+output.txt，按P2固定表）
+5077. T+1执行延迟1日对结果影响。交付 research/helper/5077_task/（report.md+run.py+output.txt，按P2固定表）
+5078. 开盘价vs收盘价成交假设对比。交付 research/helper/5078_task/（report.md+run.py+output.txt，按P2固定表）
+5079. 随机选股1000次对照组分布与62池分位。交付 research/helper/5079_task/（report.md+run.py+output.txt，按P2固定表）
+5080. 信号拥挤度：同日入选数量与次日收益。交付 research/helper/5080_task/（report.md+run.py+output.txt，按P2固定表）
+5081. 2024-09行情前后策略稳定性。交付 research/helper/5081_task/（report.md+run.py+output.txt，按P2固定表）
+5082. 最大回撤区间复盘与触发条件。交付 research/helper/5082_task/（report.md+run.py+output.txt，按P2固定表）
+5083. 纸面跟踪：每日09:32信号记录与次日实际成交核对。交付 research/helper/5083_task/（report.md+run.py+output.txt，按P2固定表）
+5084. K1/K2考题用最新数据复算并存档。交付 research/helper/5084_task/（report.md+run.py+output.txt，按P2固定表）
+5085. 全部已✅项关键数字自洽性抽查（run.py复跑对比output.txt）。交付 research/helper/5085_task/（report.md+run.py+output.txt，按P2固定表）
+5086. 汇总：通过达标线候选项清单与缺失证据。交付 research/helper/5086_task/（report.md+run.py+output.txt，按P2固定表）
