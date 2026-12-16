@@ -1,0 +1,33 @@
+/home/hatch/workspace/helper_4893/run.py:48: RuntimeWarning: All-NaN slice encountered
+  hi60 = np.full_like(C, np.nan); hi60[59:] = np.nanmax(sw(Hf, 60, axis=0), axis=2)
+candidates_pool.csv rows=3 cols=['sym', 'code', 'name', 'close_signal', 'r20', 'r20p', 'amt20_yuan', 'amtp', 'off60', 'offp', 'isST', 'listed_days', 'epsTTM', 'netProfit_sign', 'pubDate', 'entry_close', 'entry_limitup_sealed', 'entry_amt', 'in_zt_1210']
+candidates.csv rows=2 cols=['sym', 'code', 'name', 'close_signal', 'r20', 'r20p', 'amt20_yuan', 'amtp', 'off60', 'offp', 'isST', 'listed_days', 'epsTTM', 'netProfit_sign', 'pubDate', 'entry_close', 'entry_limitup_sealed', 'entry_amt', 'in_zt_1210', 'signal_date', 'entry_date', 'entry_price', 'sell_date', 'buy_note', 'gate_note']
+candidates signal_date=['2026-12-08'] entry_date=['2026-12-09']
+pool codes=['001234', '002999', '603900'] cand codes=['001234', '002999']
+NOTE pool/cand are a single batch (signal 2026-12-08), not a history; distribution below is recomputed with the same mask formulas.
+PANEL T=1500 N=3446 days 2020-09-28..2026-12-08
+CROSSCHECK 2026-12-08 recomputed cand=3 eligible=2822 pool_csv_rows=3 (report.md: eligible 2822, candidates 3)
+WINDOW 2021-01-04..2026-11-30 trading_days=1431 eligible/day median=2856 p10=2695 p90=2924
+
+-- daily candidate count (signal day) --
+ALL: n=1431 mean=5.89 median=4.0 p10=0.0 p90=12.0 p99=59.1 max=108 zero_days=204(14.3%) >20_days=42(2.94%) cand_on_burst_days_share=24.2% total_cand_days=8425
+FIRST_HALF 2021-01-04..2023-12-13: n=715 mean=4.69 median=4.0 p10=0.0 p90=11.0 p99=17.9 max=22 zero_days=119(16.6%) >20_days=2(0.28%) cand_on_burst_days_share=1.3% total_cand_days=3352
+SECOND_HALF 2023-12-14..2026-11-30: n=716 mean=7.09 median=4.0 p10=0.0 p90=13.5 p99=79.9 max=108 zero_days=85(11.9%) >20_days=40(5.59%) cand_on_burst_days_share=39.3% total_cand_days=5073
+HALF_DIFF burst_share_pp=+5.31 median_diff=+0.0
+2021-23: n=727 mean=4.64 median=4.0 p10=0.0 p90=11.0 p99=17.7 max=22 zero_days=120(16.5%) >20_days=2(0.28%) cand_on_burst_days_share=1.3% total_cand_days=3373
+2024-26: n=704 mean=7.18 median=4.0 p10=0.0 p90=14.0 p99=80.0 max=108 zero_days=84(11.9%) >20_days=40(5.68%) cand_on_burst_days_share=39.4% total_cand_days=5052
+
+-- yearly --
+2021: n=243 mean=3.00 median=2.0 p10=0.0 p90=7.0 p99=13.0 max=14 zero_days=75(30.9%) >20_days=0(0.00%) cand_on_burst_days_share=0.0% total_cand_days=728
+2022: n=242 mean=5.97 median=5.0 p10=0.0 p90=13.9 p99=18.6 max=21 zero_days=29(12.0%) >20_days=1(0.41%) cand_on_burst_days_share=1.5% total_cand_days=1445
+2023: n=242 mean=4.96 median=4.0 p10=1.0 p90=10.9 p99=18.0 max=22 zero_days=16(6.6%) >20_days=1(0.41%) cand_on_burst_days_share=1.8% total_cand_days=1200
+2024: n=242 mean=11.50 median=4.0 p10=0.0 p90=30.0 p99=98.4 max=108 zero_days=32(13.2%) >20_days=36(14.88%) cand_on_burst_days_share=67.9% total_cand_days=2783
+2025: n=243 mean=5.60 median=4.0 p10=1.0 p90=11.0 p99=19.6 max=25 zero_days=9(3.7%) >20_days=2(0.82%) cand_on_burst_days_share=3.5% total_cand_days=1360
+2026: n=219 mean=4.15 median=3.0 p10=0.0 p90=9.0 p99=19.5 max=28 zero_days=43(19.6%) >20_days=2(0.91%) cand_on_burst_days_share=6.1% total_cand_days=909
+
+-- weekly aggregation (ISO week; burst-variant count unit unverified, both shown) --
+weeks=303 weekly_sum median=18.0 p10=2.0 p90=57.0 max=380 sum>20_weeks=137(45.2%)
+weekly_max_daily median=6.0 p90=15.0 max=108 weeks_with_any_day>20=16(5.28%)
+TOP10 burst days: [('2024-03-14', 108), ('2024-03-15', 107), ('2024-03-18', 100), ('2024-03-19', 96), ('2024-04-02', 94), ('2024-04-01', 91), ('2024-03-20', 80), ('2024-04-09', 80), ('2024-04-03', 79), ('2024-04-08', 73)]
+burst days by year: 2021:0, 2022:1, 2023:1, 2024:36, 2025:2, 2026:2
+ASSERTIONS OK exit=0
