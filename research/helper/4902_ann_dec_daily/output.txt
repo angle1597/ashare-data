@@ -1,0 +1,39 @@
+raw_file=/home/hatch/workspace/.crawl-tmp/run/ann/data/ann_202612.parquet
+classify_file=/home/hatch/workspace/goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/classify.py
+CATS={'ctrl_change': '控股权变更/实控人变更', 'earn_up': '业绩预增/扭亏', 'buyback': '回购方案', 'increase': '增持计划', 'contract': '重大合同', 'restructure': '资产重组'}
+raw_rows=14682 notice_date 2026-12-07..2026-12-16
+raw_daily=2026-12-07:106,2026-12-08:1996,2026-12-09:2032,2026-12-10:2074,2026-12-11:1756,2026-12-12:2965,2026-12-13:1,2026-12-14:189,2026-12-15:3312,2026-12-16:251
+gap_2026-12-01_to_2026-12-06_rows=0 status=UNVERIFIED_GAP
+
+funnel: raw=14682 -> classify_hits=372 -> dedup[art_code,code]=372 (4897 given 372)
+audit_dedup[code,norm_title,notice_date]=189 (4897 given 189) unique_codes=128
+
+== daily distribution [dedup189] ==
+2026-12-01 Tue raw=0 n=0 share=0.0% uniq=0 per_code=0.00 cats=ctrl_change:0,earn_up:0,buyback:0,increase:0,contract:0,restructure:0 cum_n=0 cum_uniq=0
+2026-12-02 Wed raw=0 n=0 share=0.0% uniq=0 per_code=0.00 cats=ctrl_change:0,earn_up:0,buyback:0,increase:0,contract:0,restructure:0 cum_n=0 cum_uniq=0
+2026-12-03 Thu raw=0 n=0 share=0.0% uniq=0 per_code=0.00 cats=ctrl_change:0,earn_up:0,buyback:0,increase:0,contract:0,restructure:0 cum_n=0 cum_uniq=0
+2026-12-04 Fri raw=0 n=0 share=0.0% uniq=0 per_code=0.00 cats=ctrl_change:0,earn_up:0,buyback:0,increase:0,contract:0,restructure:0 cum_n=0 cum_uniq=0
+2026-12-05 Sat raw=0 n=0 share=0.0% uniq=0 per_code=0.00 cats=ctrl_change:0,earn_up:0,buyback:0,increase:0,contract:0,restructure:0 cum_n=0 cum_uniq=0
+2026-12-06 Sun raw=0 n=0 share=0.0% uniq=0 per_code=0.00 cats=ctrl_change:0,earn_up:0,buyback:0,increase:0,contract:0,restructure:0 cum_n=0 cum_uniq=0
+2026-12-07 Mon raw=106 n=7 share=3.7% uniq=6 per_code=1.17 cats=ctrl_change:0,earn_up:0,buyback:0,increase:3,contract:0,restructure:4 cum_n=7 cum_uniq=6
+2026-12-08 Tue raw=1996 n=33 share=17.5% uniq=29 per_code=1.14 cats=ctrl_change:1,earn_up:0,buyback:14,increase:6,contract:4,restructure:8 cum_n=40 cum_uniq=34
+2026-12-09 Wed raw=2032 n=26 share=13.8% uniq=15 per_code=1.73 cats=ctrl_change:1,earn_up:0,buyback:5,increase:1,contract:4,restructure:15 cum_n=66 cum_uniq=48
+2026-12-10 Thu raw=2074 n=31 share=16.4% uniq=26 per_code=1.19 cats=ctrl_change:3,earn_up:0,buyback:6,increase:6,contract:2,restructure:14 cum_n=97 cum_uniq=73
+2026-12-11 Fri raw=1756 n=12 share=6.3% uniq=12 per_code=1.00 cats=ctrl_change:0,earn_up:0,buyback:6,increase:2,contract:3,restructure:1 cum_n=109 cum_uniq=84
+2026-12-12 Sat raw=2965 n=40 share=21.2% uniq=31 per_code=1.29 cats=ctrl_change:7,earn_up:0,buyback:10,increase:5,contract:6,restructure:12 cum_n=149 cum_uniq=109
+2026-12-13 Sun raw=1 n=0 share=0.0% uniq=0 per_code=0.00 cats=ctrl_change:0,earn_up:0,buyback:0,increase:0,contract:0,restructure:0 cum_n=149 cum_uniq=109
+2026-12-14 Mon raw=189 n=7 share=3.7% uniq=2 per_code=3.50 cats=ctrl_change:5,earn_up:0,buyback:0,increase:0,contract:2,restructure:0 cum_n=156 cum_uniq=111
+2026-12-15 Tue raw=3312 n=32 share=16.9% uniq=20 per_code=1.60 cats=ctrl_change:2,earn_up:0,buyback:5,increase:4,contract:9,restructure:12 cum_n=188 cum_uniq=127
+2026-12-16 Wed raw=251 n=1 share=0.5% uniq=1 per_code=1.00 cats=ctrl_change:0,earn_up:0,buyback:0,increase:1,contract:0,restructure:0 cum_n=189 cum_uniq=128
+
+days_with_events=9/16 zero_days=['2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-13']
+per_active_day n: min=1 median=26 max=40 mean=21.0
+top3_days=2026-12-12:40(21.2%),2026-12-08:33(17.5%),2026-12-15:32(16.9%) top3_share=55.6%
+code_date_groups=142 groups_ge2=16 max_same_code_date=10
+max_code_date: 2026-12-12/603950:10,2026-12-15/603137:8,2026-12-09/603315:7,2026-12-14/600738:5,2026-12-09/600903:5
+code_active_days_dist=1day:117codes,2day:10codes,5day:1codes
+six_cat_total=ctrl_change:19,earn_up:0,buyback:46,increase:28,contract:30,restructure:66
+source_kept_after_dedup=em:188,cninfo:1 (keep=first, source split is order artefact, not coverage)
+
+note: 12-01..06 gap unverified; 12-16 partial (raw 251) unverified completeness; no point-in-time isST filter (missing=fail-closed); counts only.
+formal_pass=0 strategy_return_tested=0 all_asserts_pass exit=0
