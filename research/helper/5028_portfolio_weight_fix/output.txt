@@ -1,0 +1,76 @@
+62 check: rows=916 closed=913 open_excluded=3 max|net_r_05-(gross_r-0.005)|=5.55e-17 cap_ent mean=0.2008 median=0.1555 min=0.0778 max=1.0426 (prescribed fix uses flat 1/8=0.1250, not ledger cap_ent)
+ledger 62s0: n=913 entry 2021-03-31..2026-11-16 src=PAT get-file research/helper/5017_62_ledger_export/ledger_62_seed0.csv
+ledger 548: n=153 entry 2021-05-06..2026-11-02 src=PAT get-file research/helper/4948_ledger_export_62_548/ledger_548.csv
+ledger 632: n=35 entry 2021-08-04..2026-11-24 src=PAT get-file research/helper/5012_ledger_rebuild_audit/ledger_632_events.csv
+ledger W4: n=247 entry 2021-01-05..2026-11-26 src=PAT get-file research/helper/5012_ledger_rebuild_audit/ledger_W4_events.csv
+62 is seed0 single seed only (5017: seed0 basket terminal 2.1677 maxDD -32.66% vs 30-seed median 2.7307); NOT a 30-seed representative
+62 entry weeks=262 trades/week min=1 median=3 mean=3.485 max=8; sum/8 = mean*(n/8), mean scale factor=0.436
+
+== cost 0.25% == union_weeks=288 union_exit_weeks=291 active 62entry=262 62exit=262 548:38,632:28,W4:121
+  62s0 OLD weekly-mean (5022): terminal=5.3984 maxDD=-56.27% weekly_mean(union)=0.790% weekly_t(union 288wk)=2.06 weekly_t(active 262wk)=2.06 mean_active=0.868% peak_week=(2026, 6) trough_week=(2026, 47)
+  62s0 FIX sum/8 entry-week: terminal=3.5390 maxDD=-21.14% weekly_mean(union)=0.476% weekly_t(union 288wk)=2.94 weekly_t(active 262wk)=2.95 mean_active=0.523% peak_week=(2026, 6) trough_week=(2026, 47)
+  62s0 FIX sum/8 EXIT-week (sensitivity): terminal=3.5555 maxDD=-21.45% weekly_mean(union)=0.471% weekly_t(union 291wk)=3.01 weekly_t(active 262wk)=3.02 mean_active=0.523% peak_week=(2026, 9) trough_week=(2026, 49)
+  single 548 weekly-mean (unchanged, distortion unfixed): terminal=3.5798 maxDD=-5.13% weekly_mean(union)=0.477% weekly_t(union 288wk)=2.93 weekly_t(active 38wk)=3.23 mean_active=3.619% peak_week=(2022, 18) trough_week=(2022, 34)
+  single 632 weekly-mean (unchanged, distortion unfixed): terminal=1.9161 maxDD=-12.07% weekly_mean(union)=0.254% weekly_t(union 288wk)=1.76 weekly_t(active 28wk)=1.82 mean_active=2.608% peak_week=(2022, 18) trough_week=(2023, 11)
+  single W4 weekly-mean (unchanged, distortion unfixed): terminal=3.3717 maxDD=-29.92% weekly_mean(union)=0.477% weekly_t(union 288wk)=2.43 weekly_t(active 121wk)=2.45 mean_active=1.135% peak_week=(2026, 21) trough_week=(2026, 41)
+  PORTFOLIO old (5022, 62 full-capital mean): terminal=3.9102 maxDD=-17.83% weekly_mean(union)=0.499% weekly_t(union 288wk)=3.75 peak_week=(2026, 19) trough_week=(2026, 29)
+  PORTFOLIO fixed (62 sum/8 entry): terminal=3.2377 maxDD=-8.74% weekly_mean(union)=0.421% weekly_t(union 288wk)=4.48 peak_week=(2026, 32) trough_week=(2026, 44)
+  PORTFOLIO fixed EXIT-week sensitivity: terminal=3.2430 maxDD=-9.98% weekly_mean(union)=0.417% weekly_t(union 291wk)=4.59 peak_week=(2026, 21) trough_week=(2026, 30)
+  DD attribution: portfolio maxDD old -17.83% -> fixed -8.74% (exit-week -9.98%); change +9.09pp; share of old |DD| removed by fix = 51.0% (exit-week share removed 44.0%)
+  62 single DD old -56.27% -> fixed -21.14%; terminal old 5.3984 -> fixed 3.5390 (basket seed0 reference terminal 2.1677 maxDD -32.66%)
+  portfolio terminal old 3.9102 -> fixed 3.2377 (exit-week 3.2430); weekly_t old 3.75 -> fixed 4.48 (exit-week 4.59)
+  paired diff fixed-old portfolio: mean -0.078%/wk t=-1.24 (= (62fix-62old)/4 by construction)
+
+== cost 0.50% == union_weeks=288 union_exit_weeks=291 active 62entry=262 62exit=262 548:38,632:28,W4:121
+  62s0 OLD weekly-mean (5022): terminal=2.8097 maxDD=-61.47% weekly_mean(union)=0.562% weekly_t(union 288wk)=1.47 weekly_t(active 262wk)=1.47 mean_active=0.618% peak_week=(2023, 3) trough_week=(2024, 32)
+  62s0 FIX sum/8 entry-week: terminal=2.6647 maxDD=-23.73% weekly_mean(union)=0.377% weekly_t(union 288wk)=2.34 weekly_t(active 262wk)=2.34 mean_active=0.415% peak_week=(2026, 6) trough_week=(2026, 47)
+  62s0 FIX sum/8 EXIT-week (sensitivity): terminal=2.6774 maxDD=-24.06% weekly_mean(union)=0.373% weekly_t(union 291wk)=2.39 weekly_t(active 262wk)=2.40 mean_active=0.415% peak_week=(2026, 9) trough_week=(2026, 49)
+  single 548 weekly-mean (unchanged, distortion unfixed): terminal=3.2647 maxDD=-5.38% weekly_mean(union)=0.444% weekly_t(union 288wk)=2.76 weekly_t(active 38wk)=3.01 mean_active=3.369% peak_week=(2022, 18) trough_week=(2022, 34)
+  single 632 weekly-mean (unchanged, distortion unfixed): terminal=1.7890 maxDD=-12.97% weekly_mean(union)=0.229% weekly_t(union 288wk)=1.60 weekly_t(active 28wk)=1.65 mean_active=2.358% peak_week=(2022, 18) trough_week=(2023, 11)
+  single W4 weekly-mean (unchanged, distortion unfixed): terminal=2.4973 maxDD=-32.91% weekly_mean(union)=0.372% weekly_t(union 288wk)=1.90 weekly_t(active 121wk)=1.91 mean_active=0.885% peak_week=(2026, 21) trough_week=(2026, 41)
+  PORTFOLIO old (5022, 62 full-capital mean): terminal=2.9588 maxDD=-18.82% weekly_mean(union)=0.402% weekly_t(union 288wk)=3.03 peak_week=(2026, 19) trough_week=(2026, 29)
+  PORTFOLIO fixed (62 sum/8 entry): terminal=2.6859 maxDD=-9.67% weekly_mean(union)=0.356% weekly_t(union 288wk)=3.82 peak_week=(2026, 32) trough_week=(2026, 44)
+  PORTFOLIO fixed EXIT-week sensitivity: terminal=2.6899 maxDD=-10.68% weekly_mean(union)=0.352% weekly_t(union 291wk)=3.91 peak_week=(2026, 21) trough_week=(2026, 30)
+  DD attribution: portfolio maxDD old -18.82% -> fixed -9.67% (exit-week -10.68%); change +9.15pp; share of old |DD| removed by fix = 48.6% (exit-week share removed 43.3%)
+  62 single DD old -61.47% -> fixed -23.73%; terminal old 2.8097 -> fixed 2.6647 (basket seed0 reference terminal 2.1677 maxDD -32.66%)
+  portfolio terminal old 2.9588 -> fixed 2.6859 (exit-week 2.6899); weekly_t old 3.03 -> fixed 3.82 (exit-week 3.91)
+  paired diff fixed-old portfolio: mean -0.046%/wk t=-0.73 (= (62fix-62old)/4 by construction)
+  replication check vs 5022 (0.5%): 62old terminal 2.8097 maxDD -61.47%, portfolio old terminal 2.9588 maxDD -18.82% weekly_t 3.03
+  bootstrap(2000,seed0) old terminal median=2.9370 p10=1.8423 p90=4.7532
+  bootstrap(2000,seed0) fixed terminal median=2.6395 p10=1.9058 p90=3.7065
+  bootstrap(2000,seed0) fixed-exit terminal median=2.6932 p10=1.9368 p90=3.7248
+  segment 2021-2023 62old: weeks=145 terminal=1.2641 maxDD=-41.77% weekly_t=0.69
+  segment 2021-2023 62fix: weeks=145 terminal=1.4558 maxDD=-14.13% weekly_t=1.50
+  segment 2021-2023 port_old: weeks=145 terminal=1.7966 maxDD=-11.23% weekly_t=2.66
+  segment 2021-2023 port_fix: weeks=145 terminal=1.8181 maxDD=-4.48% weekly_t=3.51
+  segment 2021-2023 62exit: weeks=146 terminal=1.4501 maxDD=-13.96% weekly_t=1.50
+  segment 2021-2023 port_exit: weeks=146 terminal=1.8175 maxDD=-3.68% weekly_t=3.61
+  segment 2024-2026 62old: weeks=143 terminal=2.2227 maxDD=-59.93% weekly_t=1.30
+  segment 2024-2026 62fix: weeks=143 terminal=1.8304 maxDD=-23.73% weekly_t=1.80
+  segment 2024-2026 port_old: weeks=143 terminal=1.6469 maxDD=-18.82% weekly_t=1.79
+  segment 2024-2026 port_fix: weeks=143 terminal=1.4773 maxDD=-9.67% weekly_t=2.02
+  segment 2024-2026 62exit: weeks=145 terminal=1.8463 maxDD=-24.06% weekly_t=1.87
+  segment 2024-2026 port_exit: weeks=145 terminal=1.4800 maxDD=-10.68% weekly_t=2.06
+  year 2021: union_weeks=46 62old term=1.7182 DD=-18.71% t=1.88; 62fix term=1.2410 DD=-9.09% t=1.65; port_old term=1.2998 DD=-4.79% t=2.55; port_fix term=1.1896 DD=-2.25% t=2.37; 62exit term=1.1872 DD=-9.08% t=1.35; port_exit term=1.1768 DD=-2.15% t=2.39
+  year 2022: union_weeks=49 62old term=0.7963 DD=-39.47% t=-0.48; 62fix term=1.0732 DD=-11.51% t=0.57; port_old term=1.2359 DD=-7.75% t=1.29; port_fix term=1.3208 DD=-3.07% t=2.05; 62exit term=1.0930 DD=-11.52% t=0.69; port_exit term=1.3275 DD=-2.79% t=2.12
+  year 2023: union_weeks=50 62old term=0.9239 DD=-41.77% t=-0.05; 62fix term=1.0930 DD=-14.13% t=0.55; port_old term=1.1184 DD=-11.23% t=1.08; port_fix term=1.1571 DD=-4.48% t=2.04; 62exit term=1.1176 DD=-13.96% t=0.67; port_exit term=1.1635 DD=-3.68% t=2.16
+  year 2024: union_weeks=46 62old term=0.9116 DD=-42.44% t=0.06; 62fix term=1.1010 DD=-21.43% t=0.49; port_old term=1.1111 DD=-11.24% t=0.74; port_fix term=1.1447 DD=-6.31% t=1.20; 62exit term=1.1895 DD=-21.31% t=0.85; port_exit term=1.1655 DD=-5.81% t=1.35
+  year 2025: union_weeks=51 62old term=4.7246 DD=-14.61% t=2.88; 62fix term=1.9281 DD=-7.80% t=3.27; port_old term=1.6187 DD=-5.29% t=3.02; port_fix term=1.2605 DD=-3.80% t=2.93; 62exit term=1.7391 DD=-7.76% t=2.69; port_exit term=1.2284 DD=-4.77% t=2.56
+  year 2026: union_weeks=46 62old term=0.5161 DD=-59.93% t=-1.19; 62fix term=0.8622 DD=-23.73% t=-0.88; port_old term=0.9157 DD=-18.82% t=-0.36; port_fix term=1.0238 DD=-9.67% t=0.23; 62exit term=0.8924 DD=-24.06% t=-0.61; port_exit term=1.0337 DD=-10.68% t=0.30
+
+== cost 1.00% == union_weeks=288 union_exit_weeks=291 active 62entry=262 62exit=262 548:38,632:28,W4:121
+  62s0 OLD weekly-mean (5022): terminal=0.7574 maxDD=-76.68% weekly_mean(union)=0.107% weekly_t(union 288wk)=0.28 weekly_t(active 262wk)=0.28 mean_active=0.118% peak_week=(2021, 52) trough_week=(2024, 32)
+  62s0 FIX sum/8 entry-week: terminal=1.5091 maxDD=-33.31% weekly_mean(union)=0.179% weekly_t(union 288wk)=1.12 weekly_t(active 262wk)=1.12 mean_active=0.197% peak_week=(2023, 3) trough_week=(2024, 32)
+  62s0 FIX sum/8 EXIT-week (sensitivity): terminal=1.5165 maxDD=-32.99% weekly_mean(union)=0.177% weekly_t(union 291wk)=1.14 weekly_t(active 262wk)=1.14 mean_active=0.197% peak_week=(2023, 6) trough_week=(2024, 34)
+  single 548 weekly-mean (unchanged, distortion unfixed): terminal=2.7134 maxDD=-5.95% weekly_mean(union)=0.378% weekly_t(union 288wk)=2.41 weekly_t(active 38wk)=2.56 mean_active=2.869% peak_week=(2021, 35) trough_week=(2021, 43)
+  single 632 weekly-mean (unchanged, distortion unfixed): terminal=1.5587 maxDD=-14.76% weekly_mean(union)=0.181% weekly_t(union 288wk)=1.28 weekly_t(active 28wk)=1.30 mean_active=1.858% peak_week=(2022, 18) trough_week=(2023, 11)
+  single W4 weekly-mean (unchanged, distortion unfixed): terminal=1.3669 maxDD=-39.11% weekly_mean(union)=0.162% weekly_t(union 288wk)=0.83 weekly_t(active 121wk)=0.83 mean_active=0.385% peak_week=(2024, 26) trough_week=(2026, 41)
+  PORTFOLIO old (5022, 62 full-capital mean): terminal=1.6924 maxDD=-22.73% weekly_mean(union)=0.207% weekly_t(union 288wk)=1.58 peak_week=(2026, 19) trough_week=(2026, 47)
+  PORTFOLIO fixed (62 sum/8 entry): terminal=1.8474 maxDD=-11.50% weekly_mean(union)=0.225% weekly_t(union 288wk)=2.46 peak_week=(2026, 32) trough_week=(2026, 44)
+  PORTFOLIO fixed EXIT-week sensitivity: terminal=1.8495 maxDD=-12.05% weekly_mean(union)=0.223% weekly_t(union 291wk)=2.51 peak_week=(2026, 21) trough_week=(2026, 30)
+  DD attribution: portfolio maxDD old -22.73% -> fixed -11.50% (exit-week -12.05%); change +11.23pp; share of old |DD| removed by fix = 49.4% (exit-week share removed 47.0%)
+  62 single DD old -76.68% -> fixed -33.31%; terminal old 0.7574 -> fixed 1.5091 (basket seed0 reference terminal 2.1677 maxDD -32.66%)
+  portfolio terminal old 1.6924 -> fixed 1.8474 (exit-week 1.8495); weekly_t old 1.58 -> fixed 2.46 (exit-week 2.51)
+  paired diff fixed-old portfolio: mean 0.018%/wk t=0.28 (= (62fix-62old)/4 by construction)
+
+formal_pass=0 (weight-caliber audit; 548/632/W4 weekly-mean distortion left unfixed by design; 62 seed0 single seed; sum/8 still entry-week attribution with cross-week overlap, not basket NAV; no five-line/split-half claim, no new candidate)
