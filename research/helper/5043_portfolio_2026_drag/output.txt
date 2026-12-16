@@ -1,0 +1,58 @@
+SHA GATE PASSED (cache_full5_v2 + bs_aligned_v2, same as frozen engine)
+/home/hatch/workspace/goals/goal-4/hidden_files/helper-2026-12-16-1237/5043_portfolio_2026_drag/run.py:92: RuntimeWarning: All-NaN slice encountered
+  mn = np.nanmin(w, axis=2); mx = np.nanmax(w, axis=2)
+panel T=1500 N=3446 days 2020-09-28..2026-12-08 (main board incl delisted, point-in-time isST fail-closed in engine)
+FUNNEL {'qturn_raw': 837, 'dedup': 835, 'mapped': 827, 'signal_before_lowcold': 637, 'signal': 183, 'signal_days': 75} vs json qturn_raw=837 dedup=835 mapped=827 before=637 signal=183 days=75
+build hold5 buyable=153 days=69 skips={'no_open': 0, 'st_en': 12, 'sealed': 1, 'lot0': 0, 'exit_void': 0, 'lowprice': 17} vs json buyable=153 skips st_en=12 sealed=1 lowprice=17 others=0
+548 exported events=153 entry_days=69 entry 2021-05-06..2026-11-02 exit_defer_days: 0:153 >0:0 max=0; hold ex-en min=4 median=4
+548 f mean=0.9486 median=0.9621 min=0.6770 max=1.0000 (5032 from entry_price: 0.9486/0.9621/0.6770/1.0000)
+ledger 62s0: rows=916 src=PAT research/helper/5017_62_ledger_export/ledger_62_seed0.csv
+ledger 548: rows=153 src=PAT research/helper/4948_ledger_export_62_548/ledger_548.csv
+ledger 632: rows=35 src=PAT research/helper/5012_ledger_rebuild_audit/ledger_632_events.csv
+ledger W4: rows=247 src=PAT research/helper/5012_ledger_rebuild_audit/ledger_W4_events.csv
+
+RECONCILE 5037 FULL-fix @0.5%: union_weeks=288 terminal median=2.5404 (5037 2.5404) maxDD median=-10.85% (5037 -10.85%) weekly_t median=3.60 (5037 3.60)
+RECONCILE 5037 2026 segment @0.5%: weeks=46 terminal median=1.0292 (5037 1.0292) weekly_t median=0.26 (5037 0.26)
+RECONCILE ASSERT PASSED
+
+== 2026 segment cost 0.50% == weeks=46 ((2026, 1)..(2026, 48))
+  PORTFOLIO: weekly_sum median=+0.0389 terminal median=1.0292 p10=0.9514 p90=1.0854 weekly_t median=0.26 maxDD(seg) median=-10.85% weekly_mean median=+0.085%/wk
+  62 (seed0 single): trades median=129 (min=129 max=129) active_weeks median=40 (min=40 max=40) weekly_sum median=-0.1364 contrib(sum/4) median=-0.0341 active_week_mean median=-0.341% standalone_terminal median=0.8622 p10=0.8622 p90=0.8622 zero-fill_port_terminal median=1.0663
+  548 (30-seed median): trades median=6 (min=6 max=6) active_weeks median=6 (min=6 max=6) weekly_sum median=+0.1720 contrib(sum/4) median=+0.0430 active_week_mean median=+2.867% standalone_terminal median=1.1661 p10=1.0875 p90=1.2841 zero-fill_port_terminal median=0.9876
+  632 (30-seed median): trades median=4 (min=4 max=4) active_weeks median=4 (min=4 max=4) weekly_sum median=+0.0876 contrib(sum/4) median=+0.0219 active_week_mean median=+2.191% standalone_terminal median=1.0870 p10=1.0870 p90=1.0870 zero-fill_port_terminal median=1.0074
+  W4 (30-seed median): trades median=44 (min=44 max=44) active_weeks median=32 (min=32 max=32) weekly_sum median=+0.0247 contrib(sum/4) median=+0.0062 active_week_mean median=+0.077% standalone_terminal median=0.9424 p10=0.7125 p90=1.0916 zero-fill_port_terminal median=1.0283
+  identity check: max|sum(contrib)-portfolio weekly_sum| over 30 seeds = 1.39e-17
+
+== 2021-25 control segment cost 0.50% == weeks=242 ((2021, 1)..(2025, 52))
+  PORTFOLIO: weekly_sum median=+0.9278 terminal median=2.4682 p10=2.3641 p90=2.6771 weekly_t median=4.14 maxDD(seg) median=-6.35% weekly_mean median=+0.383%/wk
+  62 (seed0 single): trades median=784 (min=784 max=784) active_weeks median=222 (min=222 max=222) weekly_sum median=+1.2226 contrib(sum/4) median=+0.3057 active_week_mean median=+0.551% standalone_terminal median=3.0905 p10=3.0905 p90=3.0905 zero-fill_port_terminal median=1.8308
+  548 (30-seed median): trades median=23 (min=23 max=23) active_weeks median=23 (min=23 max=23) weekly_sum median=+0.5049 contrib(sum/4) median=+0.1262 active_week_mean median=+2.195% standalone_terminal median=1.6077 p10=1.5096 p90=2.0783 zero-fill_port_terminal median=2.1708
+  632 (30-seed median): trades median=22 (min=22 max=22) active_weeks median=22 (min=22 max=22) weekly_sum median=+0.3882 contrib(sum/4) median=+0.0971 active_week_mean median=+1.765% standalone_terminal median=1.4051 p10=1.3508 p90=1.4682 zero-fill_port_terminal median=2.2337
+  W4 (30-seed median): trades median=106 (min=106 max=106) active_weeks median=88 (min=88 max=88) weekly_sum median=+1.5822 contrib(sum/4) median=+0.3955 active_week_mean median=+1.798% standalone_terminal median=4.0922 p10=3.4945 p90=4.7215 zero-fill_port_terminal median=1.6930
+  identity check: max|sum(contrib)-portfolio weekly_sum| over 30 seeds = 2.22e-16
+
+== per-year standalone terminal @0.5% (30-seed median; 62 seed0) ==
+  2021 weeks=46: 62=1.2410 548=1.1823 632=1.0455 W4=1.5208 PORT=1.2484
+  2022 weeks=49: 62=1.0732 548=1.0574 632=1.1236 W4=1.2967 PORT=1.1640
+  2023 weeks=50: 62=1.0930 548=1.0107 632=1.0165 W4=1.3429 PORT=1.1273
+  2024 weeks=46: 62=1.1010 548=1.1193 632=1.1358 W4=1.2045 PORT=1.1559
+  2025 weeks=51: 62=1.9281 548=1.1096 632=1.0391 W4=1.2892 PORT=1.3176
+  2026 weeks=46: 62=0.8622 548=1.1661 632=1.0870 W4=0.9424 PORT=1.0292
+
+== 2026 segment cost 0.25% == weeks=46 ((2026, 1)..(2026, 48))
+  PORTFOLIO: weekly_sum median=+0.0802 terminal median=1.0724 p10=0.9913 p90=1.1307 weekly_t median=0.53 maxDD(seg) median=-10.00% weekly_mean median=+0.174%/wk
+  62 (seed0 single): trades median=129 (min=129 max=129) active_weeks median=40 (min=40 max=40) weekly_sum median=-0.0961 contrib(sum/4) median=-0.0240 active_week_mean median=-0.240% standalone_terminal median=0.8979 p10=0.8979 p90=0.8979 zero-fill_port_terminal median=1.0999
+  548 (30-seed median): trades median=6 (min=6 max=6) active_weeks median=6 (min=6 max=6) weekly_sum median=+0.1859 contrib(sum/4) median=+0.0465 active_week_mean median=+3.098% standalone_terminal median=1.1820 p10=1.1025 p90=1.3013 zero-fill_port_terminal median=1.0255
+  632 (30-seed median): trades median=4 (min=4 max=4) active_weeks median=4 (min=4 max=4) weekly_sum median=+0.0971 contrib(sum/4) median=+0.0243 active_week_mean median=+2.427% standalone_terminal median=1.0971 p10=1.0971 p90=1.0971 zero-fill_port_terminal median=1.0473
+  W4 (30-seed median): trades median=44 (min=44 max=44) active_weeks median=32 (min=32 max=32) weekly_sum median=+0.1258 contrib(sum/4) median=+0.0314 active_week_mean median=+0.393% standalone_terminal median=1.0418 p10=0.7872 p90=1.2081 zero-fill_port_terminal median=1.0447
+  identity check: max|sum(contrib)-portfolio weekly_sum| over 30 seeds = 2.78e-17
+
+== 2026 segment cost 1.00% == weeks=46 ((2026, 1)..(2026, 48))
+  PORTFOLIO: weekly_sum median=-0.0436 terminal median=0.9479 p10=0.8761 p90=1.0004 weekly_t median=-0.31 maxDD(seg) median=-12.55% weekly_mean median=-0.095%/wk
+  62 (seed0 single): trades median=129 (min=129 max=129) active_weeks median=40 (min=40 max=40) weekly_sum median=-0.2170 contrib(sum/4) median=-0.0542 active_week_mean median=-0.542% standalone_terminal median=0.7950 p10=0.7950 p90=0.7950 zero-fill_port_terminal median=1.0021
+  548 (30-seed median): trades median=6 (min=6 max=6) active_weeks median=6 (min=6 max=6) weekly_sum median=+0.1444 contrib(sum/4) median=+0.0361 active_week_mean median=+2.406% standalone_terminal median=1.1348 p10=1.0580 p90=1.2502 zero-fill_port_terminal median=0.9161
+  632 (30-seed median): trades median=4 (min=4 max=4) active_weeks median=4 (min=4 max=4) weekly_sum median=+0.0688 contrib(sum/4) median=+0.0172 active_week_mean median=+1.719% standalone_terminal median=1.0670 p10=1.0670 p90=1.0670 zero-fill_port_terminal median=0.9322
+  W4 (30-seed median): trades median=44 (min=44 max=44) active_weeks median=32 (min=32 max=32) weekly_sum median=-0.1770 contrib(sum/4) median=-0.0442 active_week_mean median=-0.553% standalone_terminal median=0.7705 p10=0.5833 p90=0.8906 zero-fill_port_terminal median=0.9962
+  identity check: max|sum(contrib)-portfolio weekly_sum| over 30 seeds = 2.78e-17
+
+formal_pass=0 (2026 drag decomposition audit only; no five-line/split-half new claim, no new candidate, 62/548/632/W4 states unchanged)
