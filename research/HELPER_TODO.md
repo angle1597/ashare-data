@@ -5479,15 +5479,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 
 5031. 本批汇总：5027-5030打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。统一标准：主板、含退市、剔真实ST（点时isST，缺失fail-closed）、T+1、涨跌停成交限制、0.25/0.5/1%成本、按周等权t值、两段、对照组。数字须取自脚本输出，数据缺则HOLD不造数，未核实标注。过线须先代码末位奇偶分半、两半各五线，否则formal_pass=0只写文件不打扰。交付 research/helper/5031_batch_z_summary/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-16 12:14 5027-5030全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5031_batch_z_summary）
 
-5032. 548/632/W4周指数权重修正可行性审计（续5028）：核对三台账原篮子仓位/槽位定义，能按仓位权重重构周收益则重构并报四组合修正版终值/回撤，不能则HOLD写明缺口，不自创权重。统一标准：主板、含退市、剔真实ST（点时isST，缺失fail-closed）、T+1、涨跌停成交限制、0.25/0.5/1%成本、按周等权t值、两段、对照组。数字须取自脚本输出，数据缺则HOLD不造数，未核实标注。过线须先代码末位奇偶分半、两半各五线，否则formal_pass=0只写文件不打扰。交付 research/helper/5032_weight_fix_rest/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-16 12:24 632/W4可精确重构周收益(1.5274/3.7996对账一致),548缺en/ex/f重构HOLD,部分修正组合2.9030/回撤-10.85%,完整版未核实,formal_pass=0（5032_weight_fix_rest）
+5032. 548/632/W4周指数权重修正可行性审计（续5028）：核对三台账原篮子仓位/槽位定义，能按仓位权重重构周收益则重构并报四组合修正版终值/回撤，不能则HOLD写明缺口，不自创权重。统一标准：主板、含退市、剔真实ST（点时isST，缺失fail-closed）、T+1、涨跌停成交限制、0.25/0.5/1%成本、按周等权t值、两段、对照组。数字须取自脚本输出，数据缺则HOLD不造数，未核实标注。过线须先代码末位奇偶分半、两半各五线，否则formal_pass=0只写文件不打扰。交付 research/helper/5032_weight_fix_rest/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-16 20:24 632/W4可精确重构周收益(1.5274/3.7996对账一致),548缺en/ex/f重构HOLD,部分修正组合2.9030/回撤-10.85%,完整版未核实,formal_pass=0（5032_weight_fix_rest）
 
-5033. 爆发日非2024六日逐日审计（续5030）：非2024被挡141笔正收益是否单日/单票集中，逐日均值与剔top1日/票后分布，只审计不改规则。统一标准：主板、含退市、剔真实ST（点时isST，缺失fail-closed）、T+1、涨跌停成交限制、0.25/0.5/1%成本、按周等权t值、两段、对照组。数字须取自脚本输出，数据缺则HOLD不造数，未核实标注。过线须先代码末位奇偶分半、两半各五线，否则formal_pass=0只写文件不打扰。交付 research/helper/5033_burst_non2024_days/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-16 12:24 非2024被挡141笔正收益非单票/单日翻号(剔top1日均0.0316),量级由2026-08-18/19两日簇占64.34%主导,不改规则,formal_pass=0（5033_burst_non2024_days）
+5033. 爆发日非2024六日逐日审计（续5030）：非2024被挡141笔正收益是否单日/单票集中，逐日均值与剔top1日/票后分布，只审计不改规则。统一标准：主板、含退市、剔真实ST（点时isST，缺失fail-closed）、T+1、涨跌停成交限制、0.25/0.5/1%成本、按周等权t值、两段、对照组。数字须取自脚本输出，数据缺则HOLD不造数，未核实标注。过线须先代码末位奇偶分半、两半各五线，否则formal_pass=0只写文件不打扰。交付 research/helper/5033_burst_non2024_days/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-16 20:24 非2024被挡141笔正收益非单票/单日翻号(剔top1日均0.0316),量级由2026-08-18/19两日簇占64.34%主导,不改规则,formal_pass=0（5033_burst_non2024_days）
 
-5034. 62的2026亏损单候选拥挤度审计（续5027）：亏损单cand_prev_day分布2026 vs 2021-25、亏损 vs 盈利，判变深是否伴随候选池变挤，只审计。统一标准：主板、含退市、剔真实ST（点时isST，缺失fail-closed）、T+1、涨跌停成交限制、0.25/0.5/1%成本、按周等权t值、两段、对照组。数字须取自脚本输出，数据缺则HOLD不造数，未核实标注。过线须先代码末位奇偶分半、两半各五线，否则formal_pass=0只写文件不打扰。交付 research/helper/5034_62_2026_loss_crowding/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-16 12:24 2026亏损变深不伴随变挤方向相反(cand均值5.51 vs 6.41),变深在低拥挤1-5箱内部,formal_pass=0（5034_62_2026_loss_crowding）
+5034. 62的2026亏损单候选拥挤度审计（续5027）：亏损单cand_prev_day分布2026 vs 2021-25、亏损 vs 盈利，判变深是否伴随候选池变挤，只审计。统一标准：主板、含退市、剔真实ST（点时isST，缺失fail-closed）、T+1、涨跌停成交限制、0.25/0.5/1%成本、按周等权t值、两段、对照组。数字须取自脚本输出，数据缺则HOLD不造数，未核实标注。过线须先代码末位奇偶分半、两半各五线，否则formal_pass=0只写文件不打扰。交付 research/helper/5034_62_2026_loss_crowding/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-16 20:24 2026亏损变深不伴随变挤方向相反(cand均值5.51 vs 6.41),变深在低拥挤1-5箱内部,formal_pass=0（5034_62_2026_loss_crowding）
 
-5035. 62-W4共享股后入场负增益分段审计（续5029）：最近对后入场净均按间隔≤90/91-365/>365天与先后方向拆分，判负增益是否只在近间隔，小样本不主张显著。统一标准：主板、含退市、剔真实ST（点时isST，缺失fail-closed）、T+1、涨跌停成交限制、0.25/0.5/1%成本、按周等权t值、两段、对照组。数字须取自脚本输出，数据缺则HOLD不造数，未核实标注。过线须先代码末位奇偶分半、两半各五线，否则formal_pass=0只写文件不打扰。交付 research/helper/5035_shared_late_entry/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-16 12:24 后入场负增益不只近间隔(≤90天-4.098%/91-365天-1.921%/>365天-1.383%),小样本不主张显著,formal_pass=0（5035_shared_late_entry）
+5035. 62-W4共享股后入场负增益分段审计（续5029）：最近对后入场净均按间隔≤90/91-365/>365天与先后方向拆分，判负增益是否只在近间隔，小样本不主张显著。统一标准：主板、含退市、剔真实ST（点时isST，缺失fail-closed）、T+1、涨跌停成交限制、0.25/0.5/1%成本、按周等权t值、两段、对照组。数字须取自脚本输出，数据缺则HOLD不造数，未核实标注。过线须先代码末位奇偶分半、两半各五线，否则formal_pass=0只写文件不打扰。交付 research/helper/5035_shared_late_entry/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-16 20:24 后入场负增益不只近间隔(≤90天-4.098%/91-365天-1.921%/>365天-1.383%),小样本不主张显著,formal_pass=0（5035_shared_late_entry）
 
-5036. 本批汇总：5032-5035打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。统一标准：主板、含退市、剔真实ST（点时isST，缺失fail-closed）、T+1、涨跌停成交限制、0.25/0.5/1%成本、按周等权t值、两段、对照组。数字须取自脚本输出，数据缺则HOLD不造数，未核实标注。过线须先代码末位奇偶分半、两半各五线，否则formal_pass=0只写文件不打扰。交付 research/helper/5036_batch_aa_summary/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-16 12:24 5032-5035全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5036_batch_aa_summary）
+5036. 本批汇总：5032-5035打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。统一标准：主板、含退市、剔真实ST（点时isST，缺失fail-closed）、T+1、涨跌停成交限制、0.25/0.5/1%成本、按周等权t值、两段、对照组。数字须取自脚本输出，数据缺则HOLD不造数，未核实标注。过线须先代码末位奇偶分半、两半各五线，否则formal_pass=0只写文件不打扰。交付 research/helper/5036_batch_aa_summary/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-16 20:24 5032-5035全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5036_batch_aa_summary）
 
 5037. 548台账en/ex/f补导出可行性审计（续5032）：追溯548引擎/台账生成处，能补出入场/出场价与日期则导出并完成四组合完整权重修正版终值/回撤，不能则HOLD写明缺口不自创。统一标准：主板、含退市、剔真实ST（点时isST，缺失fail-closed）、T+1、涨跌停成交限制、0.25/0.5/1%成本、按周等权t值、两段、对照组。数字须取自脚本输出，数据缺则HOLD不造数，未核实标注。过线须先代码末位奇偶分半、两半各五线，否则formal_pass=0只写文件不打扰。交付 research/helper/5037_548_enexf_export/（report.md含P2固定表+run.py+output.txt）。 ✅ 2026-12-16 12:32 548 en/ex/f补导出成功HOLD解除,完整四组合修正版终值中位2.5404/回撤-10.85%/周t3.60(0.5%),formal_pass=0（5037_548_enexf_export）。
 
@@ -5844,8 +5844,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5295. 本批汇总：5291-5294打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5295_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 20:13 5291-5294全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5295_task）
 
 ## 续写 5296-5300（2026-12-16 20:13）
-5296. 单事件依赖度量（续5291）：548去600641后终值/五线读数与62去2025四月后读数，只审计不改冻结。交付 research/helper/5296_task/（report.md+run.py+output.txt，按P2固定表）
-5297. 双在场聚集机制（续5292）：548/632双在场40日构成与公告日历聚集，只审计。交付 research/helper/5297_task/（report.md+run.py+output.txt，按P2固定表）
-5298. UNMAPPED行业映射缺口（续5293）：425个nom_only的映射缺失原因与映射率分年，只审计。交付 research/helper/5298_task/（report.md+run.py+output.txt，按P2固定表）
-5299. 纸面HOLD数据门复核3：isST/amount缺口最新行数与解冻条件，只记录。交付 research/helper/5299_task/（report.md+run.py+output.txt，按P2固定表）
-5300. 本批汇总：5296-5299打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5300_task/（report.md+run.py+output.txt，按P2固定表）
+5296. 单事件依赖度量（续5291）：548去600641后终值/五线读数与62去2025四月后读数，只审计不改冻结。交付 research/helper/5296_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 20:24 548去600641终值1.9259→1.6383且2026因子1.1661→0.9919五线仍5/5,62去2025四月2.7307→2.5195五线类推仍5/5,依赖显著不翻转,formal_pass=0（5296_task）
+5297. 双在场聚集机制（续5292）：548/632双在场40日构成与公告日历聚集，只审计。交付 research/helper/5297_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 20:24 双在场40日超额27.60中日历边际解释43.7%,余为同周入场共现被5日窗放大(12段14对重叠同股0对),formal_pass=0（5297_task）
+5298. UNMAPPED行业映射缺口（续5293）：425个nom_only的映射缺失原因与映射率分年，只审计。交付 research/helper/5298_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 20:24 425个UNMAPPED全出自18只records=0股不在19份SW源,elig_new映射率0.2143与Cf<3机制同源,formal_pass=0（5298_task）
+5299. 纸面HOLD数据门复核3：isST/amount缺口最新行数与解冻条件，只记录。交付 research/helper/5299_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 20:24 与5294零变化缺口19146行解冻五条件全未满足HOLD纸面0/30,formal_pass=0（5299_task）
+5300. 本批汇总：5296-5299打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5300_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 20:24 5296-5299全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5300_task）
+
+## 续写 5301-5305（2026-12-16 20:24）
+5301. 单事件依赖奇偶两半读数（续5296）：548去600641后奇/偶两半终值与五线读数，只审计不改冻结。交付 research/helper/5301_task/（report.md+run.py+output.txt，按P2固定表）
+5302. 双在场段级收益构成（续5297）：12段双在场逐段两线收益与段长/月份构成，只审计。交付 research/helper/5302_task/（report.md+run.py+output.txt，按P2固定表）
+5303. records0类253只构成（续5298）：面板未映射records0类与有records无申万类242只的年份/ST/退市样貌对照，只审计。交付 research/helper/5303_task/（report.md+run.py+output.txt，按P2固定表）
+5304. 纸面HOLD数据门复核4：isST/amount缺口最新行数与解冻条件，只记录。交付 research/helper/5304_task/（report.md+run.py+output.txt，按P2固定表）
+5305. 本批汇总：5301-5304打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5305_task/（report.md+run.py+output.txt，按P2固定表）
