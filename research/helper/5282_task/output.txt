@@ -1,0 +1,28 @@
+panel T=1500 N=3446 2020-09-28..2026-12-08 window 2021-01-04..2026-11-30
+turnover field: NOT in cache (OCHLV only, float shares unverified); frozen proxy=amt20 pctile<=0.20
+PREREG GRID amt_pctile_thr=[0.10,0.16,0.20,0.24,0.30] (=0.20x[0.5,0.8,1.0,1.2,1.5]) trials=5 (center=replica, 4 new)
+GRID thr=0.10 scale=0.5 funnel sigdays=1430 cand_tot=3255 burst_days=18 cand_nonburst=2523 cand_entry_elig=2481 cand_per_nonburst_day=1.79 trades_med=614
+  cost0.25/0.5/1% med=2.5791/2.0876/1.3761 p10@0.5%=1.7843 p90@0.5%=2.6255 mdd_med@0.5%=-0.2689 seg21-23@0.5%=1.3001 seg24-26@0.5%=1.4604 seeds_below1@0.5%=0/30
+GRID thr=0.16 scale=0.8 funnel sigdays=1430 cand_tot=6157 burst_days=30 cand_nonburst=4702 cand_entry_elig=4613 cand_per_nonburst_day=3.36 trades_med=828
+  cost0.25/0.5/1% med=2.6674/2.0544/1.2219 p10@0.5%=1.8802 p90@0.5%=2.4581 mdd_med@0.5%=-0.2877 seg21-23@0.5%=1.4209 seg24-26@0.5%=1.6026 seeds_below1@0.5%=0/30
+GRID thr=0.20 scale=1.0 funnel sigdays=1430 cand_tot=8423 burst_days=42 cand_nonburst=6388 cand_entry_elig=6258 cand_per_nonburst_day=4.60 trades_med=911
+  cost0.25/0.5/1% med=3.5975/2.7307/1.5725 p10@0.5%=2.1614 p90@0.5%=3.7849 mdd_med@0.5%=-0.2797 seg21-23@0.5%=1.5217 seg24-26@0.5%=1.7074 seeds_below1@0.5%=0/30
+GRID thr=0.24 scale=1.2 funnel sigdays=1430 cand_tot=10955 burst_days=80 cand_nonburst=7631 cand_entry_elig=7477 cand_per_nonburst_day=5.65 trades_med=957
+  cost0.25/0.5/1% med=2.5200/1.8798/1.0445 p10@0.5%=1.4619 p90@0.5%=2.2455 mdd_med@0.5%=-0.2682 seg21-23@0.5%=1.2716 seg24-26@0.5%=1.4395 seeds_below1@0.5%=0/30
+GRID thr=0.30 scale=1.5 funnel sigdays=1430 cand_tot=15197 burst_days=150 cand_nonburst=9181 cand_entry_elig=8979 cand_per_nonburst_day=7.17 trades_med=972
+  cost0.25/0.5/1% med=2.2134/1.6390/0.8969 p10@0.5%=1.1401 p90@0.5%=2.7178 mdd_med@0.5%=-0.3790 seg21-23@0.5%=1.1707 seg24-26@0.5%=1.2597 seeds_below1@0.5%=1/30
+REPLICA center thr=0.20 cost0.50% med=2.7307 target3071/5017/5200=2.7307 diff=+0.000008
+[CENTER YEAR 2021] cost0.25% med=1.2443 cost0.50% med=1.1985 cost1.00% med=1.1121
+[CENTER YEAR 2022] cost0.25% med=1.2069 cost0.50% med=1.1476 cost1.00% med=1.0374
+[CENTER YEAR 2023] cost0.25% med=1.1030 cost0.50% med=1.0513 cost1.00% med=0.9548
+[CENTER YEAR 2024] cost0.25% med=1.1932 cost0.50% med=1.1425 cost1.00% med=1.0473
+[CENTER YEAR 2025] cost0.25% med=1.6536 cost0.50% med=1.5663 cost1.00% med=1.4049
+[CENTER YEAR 2026] cost0.25% med=0.8862 cost0.50% med=0.8494 cost1.00% med=0.7800
+CENTER mdd_med cost0.25%=-0.2471 cost0.50%=-0.2797 cost1.00%=-0.3617
+CENTER WEEKLY cost0.50% n=303 excess_mean=0.001922 t=1.2985 (vs mainboard EQW proxy, median curve)
+SHAPE med@0.5% by thr: 0.10:2.0876 0.16:2.0544 0.20:2.7307 0.24:1.8798 0.30:1.6390
+SHAPE center=2.7307 neighbor_min=1.8798 neighbor_max=2.0544 all5_min=1.6390 all5_max=2.7307 center_is_max=True n_grids_med_gt1.44=5/5
+FIVE-LINE NECESSARY-CONDITION (med>1.44,both seg>1,p10>1) grids: [0.1, 0.16, 0.2, 0.24, 0.3] (random-increment/resample lines NOT run here; no split-half run; NOT a pass claim)
+CONTROL mainboard-EQW/random-increment: not rerun in this audit (unverified here)
+TRIALS: grid=5 parameter sets (center=62 frozen replica, 4 new); cumulative historical trials unverified
+formal_pass=0 (neighborhood audit only, no selection, freeze unchanged, no split-half, no pass report)
