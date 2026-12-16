@@ -5810,11 +5810,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5265. R1池内分流参数邻域：阈值±20%九宫格，扣0.5%终值中位与两段表。交付 research/helper/5265_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 19:22 R1九宫格有信号6格扣0.5%终值中位全≤0.0082两段全<0.12,分流阈值+20%信号枯竭,邻域整片全灭维持证伪,formal_pass=0（5265_task）
 5266. R2公告窄口滑点敏感：0.25/0.5/1%叠加开盘跳空滑点0.3%/0.6%。交付 research/helper/5266_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 19:22 R2公告窄口两格成本0.25/0.5/1%×入场单边滑点0/0.3/0.6%共18格全0/5最优A0.0824/B0.4523增量全负,滑点每+0.3%A中位约腰斩B约-21%,维持关闭,formal_pass=0（5266_task）
 5267. R3(W4)滚动样本外：36个月训练6个月测试逐窗表。交付 research/helper/5267_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 19:22 W4滚动OOS(36/6月)拼接@0.5%=1.4123未过1.44周t+0.28不显著偶半净均值为负2026末窗0.9003衰减,与4943的0.7375口径差异未核实但结论一致维持观察,formal_pass=0（5267_task）
-5268. 主线三条资金容量：按成交额1%参与率估算可容纳资金。交付 research/helper/5268_task/（report.md+run.py+output.txt，按P2固定表）
-5269. 含退市样本存活偏差审计：退市股在各主线中占比与亏损贡献。交付 research/helper/5269_task/（report.md+run.py+output.txt，按P2固定表）
-5270. 涨停买不进剔除后命中率变化：按真实开盘封板数据重算。交付 research/helper/5270_task/（report.md+run.py+output.txt，按P2固定表）
-5271. T+1卖出跌停卡死概率：各主线持仓期内遇跌停比例与损失分布。交付 research/helper/5271_task/（report.md+run.py+output.txt，按P2固定表）
-5272. 按周等权t值Newey-West修正：各主线重算。交付 research/helper/5272_task/（report.md+run.py+output.txt，按P2固定表）
+5268. 主线三条资金容量：按成交额1%参与率估算可容纳资金。交付 research/helper/5268_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 19:34 1%参与率min(入场,出场)成交额中位组合容量62约112-215万/548约62万/632约83万,1万纸面参与率0.005%-0.016%容量非约束、出场日为绑定腿,formal_pass=0（5268_task）
+5269. 含退市样本存活偏差审计：退市股在各主线中占比与亏损贡献。交付 research/helper/5269_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 19:34 三线无存活偏差抬高:62退市笔2.30%净均-1.09%含退市压低终值2.7307剔除2.9220,548池内2/153成交0笔、632零退市两线终值不变,formal_pass=0（5269_task）
+5270. 涨停买不进剔除后命中率变化：按真实开盘封板数据重算。交付 research/helper/5270_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 19:34 封板买不进非三线命中/终值来源:62开盘封0.34%剔除命中0.31%→0.29%终值2.4257→2.7307,548开盘封1/154终值1.9206→1.9259,632零封不变,真实封单未核实,formal_pass=0（5270_task）
+5271. T+1卖出跌停卡死概率：各主线持仓期内遇跌停比例与损失分布。交付 research/helper/5271_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 19:34 出场卡死只咬62:持仓期遇封跌停3.80%、目标出场顺延0.65%损失中位-0.83%无条件拖累约0,548/632顺延0笔,formal_pass=0（5271_task）
+5272. 按周等权t值Newey-West修正：各主线重算。交付 research/helper/5272_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 19:34 NW(L=4)周t三线均高于普通t(62 1.30→1.65/548 3.01→4.49/632 1.65→1.84)负自相关主导,62/632仍不显著548聚集未修正多重检验,formal_pass=0（5272_task）
 5273. 逐年收益与最大回撤表：2016-2026主线三条。交付 research/helper/5273_task/（report.md+run.py+output.txt，按P2固定表）
 5274. 对照组随机选股1000次：与主线终值分位。交付 research/helper/5274_task/（report.md+run.py+output.txt，按P2固定表）
 5275. K1复核：10日+50%事件随机命中率重算并解释0.221%与0.217%差异。交付 research/helper/5275_task/（report.md+run.py+output.txt，按P2固定表）
