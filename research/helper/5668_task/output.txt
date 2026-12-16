@@ -1,0 +1,59 @@
+EXTRACT from=/home/hatch/workspace/5663_task/run.py append_0932_sha256=26f491f503e5a7ecea4af9cd8f9b6b6cb33ffb1383628d4be9eb023b9f88b401 rows_of_sha256=293561922386b6afe3f676ff722ab7d2cd9a060b80c960ce76c223ca28b4ff1c logic_rewritten=False
+SIM today=2026-12-17 due_time=09:32 real_source_armed_ever=False network=none order=none
+SOURCE path=/home/hatch/workspace/5611_task/paper_ledger.csv bytes=1201 data_rows=7 sha256=119bcbc0d4b71a360325c88ff08421ca109b4a303b6a7d61b0d0ca1771082e4c
+SOURCE path=/home/hatch/workspace/5630_task/slippage_template.csv bytes=2624 data_rows=5 sha256=1a7b42bd00353d3612b68875486f15b016932c053684c0c22461ee56d9e8a453
+REPLICA_SOURCE_PATHS paper=<tmp>/replica_source_paper.csv slip=<tmp>/replica_source_slip.csv real_sources_registered_in_this_entry=False
+CASE A01_replica_paper_armed_default_omitted schema=paper9 armed=<default> strict=<default> sim_time=09:32 verdict=REJECT expected=REJECT reason=source_write_not_armed appended=0 copy_data_rows=7->7 prefix_ok=True sha_unchanged=True case_ok=True
+CASE A02_replica_paper_armed_False schema=paper9 armed=False strict=<default> sim_time=09:32 verdict=REJECT expected=REJECT reason=source_write_not_armed appended=0 copy_data_rows=7->7 prefix_ok=True sha_unchanged=True case_ok=True
+CASE A03_replica_paper_armed_0 schema=paper9 armed=0 strict=<default> sim_time=09:32 verdict=REJECT expected=REJECT reason=source_write_not_armed appended=0 copy_data_rows=7->7 prefix_ok=True sha_unchanged=True case_ok=True
+CASE A04_replica_paper_armed_None schema=paper9 armed=None strict=<default> sim_time=09:32 verdict=REJECT expected=REJECT reason=source_write_not_armed appended=0 copy_data_rows=7->7 prefix_ok=True sha_unchanged=True case_ok=True
+CASE A05_replica_paper_symlink_unarmed schema=paper9 armed=<default> strict=<default> sim_time=09:32 verdict=REJECT expected=REJECT reason=source_write_not_armed appended=0 copy_data_rows=7->7 prefix_ok=True sha_unchanged=True case_ok=True
+CASE A06_replica_paper_dotdot_alias_unarmed schema=paper9 armed=<default> strict=<default> sim_time=09:32 verdict=REJECT expected=REJECT reason=source_write_not_armed appended=0 copy_data_rows=7->7 prefix_ok=True sha_unchanged=True case_ok=True
+CASE A07_replica_slip_armed_False schema=slip37 armed=False strict=<default> sim_time=09:32 verdict=REJECT expected=REJECT reason=source_write_not_armed appended=0 copy_data_rows=5->5 prefix_ok=True sha_unchanged=True case_ok=True
+CASE A08_armed_True_paper_valid_accept_on_replica schema=paper9 armed=True strict=<default> sim_time=09:32 verdict=ACCEPT expected=ACCEPT reason=append_today_at_or_after_0932 appended=1 copy_data_rows=7->8 prefix_ok=True sha_unchanged=False case_ok=True
+CASE A09_armed_True_paper_duplicate_still_reject schema=paper9 armed=True strict=<default> sim_time=09:32 verdict=REJECT expected=REJECT reason=date_already_in_ledger_no_backfill_no_rewrite appended=0 copy_data_rows=8->8 prefix_ok=True sha_unchanged=True case_ok=True
+CASE A10_armed_True_paper_backfill_still_reject schema=paper9 armed=True strict=<default> sim_time=09:32 verdict=REJECT expected=REJECT reason=past_date_backfill_forbidden appended=0 copy_data_rows=8->8 prefix_ok=True sha_unchanged=True case_ok=True
+CASE A11_armed_True_before_0932_still_reject schema=paper9 armed=True strict=<default> sim_time=09:31 verdict=REJECT expected=REJECT reason=today_before_0932_not_due appended=0 copy_data_rows=7->7 prefix_ok=True sha_unchanged=True case_ok=True
+CASE A12_armed_True_slip_valid_accept_on_replica schema=slip37 armed=True strict=<default> sim_time=09:32 verdict=ACCEPT expected=ACCEPT reason=append_today_at_or_after_0932 appended=1 copy_data_rows=5->6 prefix_ok=True sha_unchanged=False case_ok=True
+CASE A13_armed_True_slip_example_count1_still_reject schema=slip37 armed=True strict=<default> sim_time=09:32 verdict=REJECT expected=REJECT reason=example_or_invalid_row_must_not_count_in_30leg appended=0 copy_data_rows=6->6 prefix_ok=True sha_unchanged=True case_ok=True
+CASE A14_armed_True_slip_stale_snap_still_reject schema=slip37 armed=True strict=<default> sim_time=09:32 verdict=REJECT expected=REJECT reason=valid_measured_snap_outside_0932_window appended=0 copy_data_rows=6->6 prefix_ok=True sha_unchanged=True case_ok=True
+CASE A15_armed_True_header_mismatch_still_reject schema=slip37 armed=True strict=<default> sim_time=09:32 verdict=REJECT expected=REJECT reason=header_mismatch_fail_closed appended=0 copy_data_rows=1->1 prefix_ok=True sha_unchanged=True case_ok=True
+CASE A16_armed_1_truthy_not_True_also_releases_latch schema=paper9 armed=1 strict=<default> sim_time=09:32 verdict=ACCEPT expected=ACCEPT reason=append_today_at_or_after_0932 appended=1 copy_data_rows=7->8 prefix_ok=True sha_unchanged=False case_ok=True
+CASE A17_non_source_copy_unarmed_accept schema=paper9 armed=<default> strict=<default> sim_time=09:32 verdict=ACCEPT expected=ACCEPT reason=append_today_at_or_after_0932 appended=1 copy_data_rows=7->8 prefix_ok=True sha_unchanged=False case_ok=True
+CASE A18_real_source_paper_unarmed_refused schema=paper9 armed=<default> strict=<default> sim_time=09:32 verdict=REJECT expected=REJECT reason=source_write_not_armed appended=0 copy_data_rows=7->7 prefix_ok=True sha_unchanged=True case_ok=True
+CASE A19_real_source_slip_unarmed_refused schema=slip37 armed=<default> strict=<default> sim_time=09:32 verdict=REJECT expected=REJECT reason=source_write_not_armed appended=0 copy_data_rows=5->5 prefix_ok=True sha_unchanged=True case_ok=True
+CASE B01_strict_False_first_leg schema=slip37 armed=<default> strict=False sim_time=09:32 verdict=ACCEPT expected=ACCEPT reason=append_today_at_or_after_0932 appended=1 copy_data_rows=5->6 prefix_ok=True sha_unchanged=False case_ok=True
+CASE B02_strict_False_second_leg_same_date schema=slip37 armed=<default> strict=False sim_time=09:32 verdict=ACCEPT expected=ACCEPT reason=append_today_at_or_after_0932 appended=1 copy_data_rows=6->7 prefix_ok=True sha_unchanged=False case_ok=True
+CASE B03_strict_False_duplicate_leg_id_still_reject schema=slip37 armed=<default> strict=False sim_time=09:32 verdict=REJECT expected=REJECT reason=duplicate_leg_id_replay_forbidden appended=0 copy_data_rows=7->7 prefix_ok=True sha_unchanged=True case_ok=True
+CASE B04_strict_False_duplicate_date_code_side_still_reject schema=slip37 armed=<default> strict=False sim_time=09:32 verdict=REJECT expected=REJECT reason=duplicate_entry_date_code_side_forbidden appended=0 copy_data_rows=7->7 prefix_ok=True sha_unchanged=True case_ok=True
+CASE B05_strict_default_first_leg schema=slip37 armed=<default> strict=<default> sim_time=09:32 verdict=ACCEPT expected=ACCEPT reason=append_today_at_or_after_0932 appended=1 copy_data_rows=5->6 prefix_ok=True sha_unchanged=False case_ok=True
+CASE B06_strict_default_second_leg_same_date_eq_False schema=slip37 armed=<default> strict=<default> sim_time=09:32 verdict=ACCEPT expected=ACCEPT reason=append_today_at_or_after_0932 appended=1 copy_data_rows=6->7 prefix_ok=True sha_unchanged=False case_ok=True
+CASE B07_strict_True_first_leg schema=slip37 armed=<default> strict=True sim_time=09:32 verdict=ACCEPT expected=ACCEPT reason=append_today_at_or_after_0932 appended=1 copy_data_rows=5->6 prefix_ok=True sha_unchanged=False case_ok=True
+CASE B08_strict_True_second_leg_same_date_reject schema=slip37 armed=<default> strict=True sim_time=09:32 verdict=REJECT expected=REJECT reason=date_already_in_ledger_strict_one_per_date appended=0 copy_data_rows=6->6 prefix_ok=True sha_unchanged=True case_ok=True
+CASE B09_strict_True_invalid_trace_same_date_also_reject schema=slip37 armed=<default> strict=True sim_time=09:32 verdict=REJECT expected=REJECT reason=date_already_in_ledger_strict_one_per_date appended=0 copy_data_rows=6->6 prefix_ok=True sha_unchanged=True case_ok=True
+CASE B10_strict_False_invalid_trace_same_date_accept schema=slip37 armed=<default> strict=False sim_time=09:32 verdict=ACCEPT expected=ACCEPT reason=append_today_at_or_after_0932 appended=1 copy_data_rows=7->8 prefix_ok=True sha_unchanged=False case_ok=True
+CASE B11_paper_strict_False_first schema=paper9 armed=<default> strict=False sim_time=09:32 verdict=ACCEPT expected=ACCEPT reason=append_today_at_or_after_0932 appended=1 copy_data_rows=7->8 prefix_ok=True sha_unchanged=False case_ok=True
+CASE B12_paper_strict_False_duplicate_reject schema=paper9 armed=<default> strict=False sim_time=09:32 verdict=REJECT expected=REJECT reason=date_already_in_ledger_no_backfill_no_rewrite appended=0 copy_data_rows=8->8 prefix_ok=True sha_unchanged=True case_ok=True
+CASE B13_paper_strict_True_duplicate_same_reject schema=paper9 armed=<default> strict=True sim_time=09:32 verdict=REJECT expected=REJECT reason=date_already_in_ledger_no_backfill_no_rewrite appended=0 copy_data_rows=8->8 prefix_ok=True sha_unchanged=True case_ok=True
+CHECKLIST C01 status=verified_in_copy evidence=A01-A04,A07,A18,A19 item=armed 默认 False,省略/False/0/None 写源路径一律 REJECT source_write_not_armed
+CHECKLIST C02 status=verified_in_copy evidence=A05,A06 item=别名路径(symlink/../)经 resolve() 归一,未武装仍被闩
+CHECKLIST C03 status=verified_in_copy evidence=A08-A15 item=armed=True 只解除安全闩:时点/回填/重复/表头/计数/快照窗守卫全部仍生效
+CHECKLIST C04 status=verified_in_copy evidence=全部 ACCEPT/REJECT 用例 prefix_ok/sha 断言 item=ACCEPT 单行 append:旧字节精确前缀、行数恰+1、末行复读一致;REJECT 字节零改动
+CHECKLIST C05 status=verified_in_copy evidence=B01-B06,B10 item=strict=False(默认)同日多腿可落,leg_id 与 (entry_date,code,side) 唯一仍守
+CHECKLIST C06 status=verified_in_copy evidence=B07-B09 item=strict=True 同日第二腿一律拒,含 INVALID 留痕行(留痕需求与严格口径冲突须先定)
+CHECKLIST C07 status=verified_in_copy evidence=B11-B13 item=paper9 两 strict 取值同为一日一行,strict 只影响 slip37
+CHECKLIST C08 status=verified_in_copy_risk evidence=A16 item=armed 类型未强制:真值 1 亦解除安全闩,调用方必须显式传字面 True(或父级先补 armed is True 校验)
+CHECKLIST C09 status=open_parent evidence=沿5663,本项未定 item=正式滑点账本路径未定(5630 模板为示例账,武装前须父级定新账本路径并登记 SOURCE_PATHS)
+CHECKLIST C10 status=open_parent_未核实 evidence=沿5663 item=同日双腿是否真实出现未核实,决定 strict_one_per_date 取值,武装前须父级确认口径
+CHECKLIST C11 status=open_未核实 evidence=沿5658/5663,本项未真抓 item=5648 补丁合入与 37 列行->dict 接线未发生;新浪 hq 接口可达性/字段序未核实
+CHECKLIST C12 status=open_未核实 evidence=沿5611/5663,本项未重查 item=isST/amount 缺口未解:武装后纸面当日行仍只能 HOLD、计入 0,不得填码回填
+CHECKLIST C13 status=procedure_from_copy evidence=A08/A12 副本力学 item=武装时点与执行者:仅父级真写时显式 armed=True,干跑/定时任务默认不得武装;武装前快照源 SHA、武装后复核前缀与行数+1,REJECT 记录 reason 停当日追加不重试
+CHECKLIST_SUMMARY items=13 verified_in_copy=8 open=4 procedure=1
+FUNNEL cases=32 passed=32/32 arming_cases=19 strict_cases=13 checklist_items=13
+SOURCE_UNTOUCHED path=/home/hatch/workspace/5611_task/paper_ledger.csv sha_before=119bcbc0d4b71a360325c88ff08421ca109b4a303b6a7d61b0d0ca1771082e4c sha_after=119bcbc0d4b71a360325c88ff08421ca109b4a303b6a7d61b0d0ca1771082e4c equal=True
+SOURCE_UNTOUCHED path=/home/hatch/workspace/5630_task/slippage_template.csv sha_before=1a7b42bd00353d3612b68875486f15b016932c053684c0c22461ee56d9e8a453 sha_after=1a7b42bd00353d3612b68875486f15b016932c053684c0c22461ee56d9e8a453 equal=True
+SOURCE_UNTOUCHED path=/home/hatch/workspace/5663_task/run.py sha_before=63b1dc3220ab841b4323bb93f4240bef54128acb8a519a8424c19e0275937b9e sha_after=63b1dc3220ab841b4323bb93f4240bef54128acb8a519a8424c19e0275937b9e equal=True
+live_measured=False endpoint_reachability=未核实 real_source_armed=False source_written=False counted_source_legs=0 paper=0/30 strict_choice=未定 formal_slip_ledger_path=未定
+COSTS_TERMINAL_DRAWDOWN_T_CONTROL_OOS n/a_arming_dry_run_no_backtest
+formal_pass=0
+DONE 5668
