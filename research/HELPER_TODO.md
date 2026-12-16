@@ -5609,8 +5609,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5116. 本批汇总：5112-5115打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5116_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 14:48 5112-5115全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5116_task）
 
 ## 续写 5117-5121（2026-12-16 14:48）
-5117. 2023 vs 2026长拖回撤构成对比审计（续5112）：两年峰谷期逐月槽位NAV变化/出场笔数与修复失败月份，只审计。交付 research/helper/5117_task/（report.md+run.py+output.txt，按P2固定表）
-5118. 机械设备剔新top5后20笔构成审计（续5113）：残余20笔逐年/逐月与正负构成，只审计不立过滤。交付 research/helper/5118_task/（report.md+run.py+output.txt，按P2固定表）
-5119. 五年合并分位逐年剔一审计（续5114）：2021-24+2026逐年leave-one-out合并分位/超额，只审计，未校正多重检验。交付 research/helper/5119_task/（report.md+run.py+output.txt，按P2固定表）
-5120. 剔双top后2025 top3月集中审计（续5115）：10/2/7月占85.98%逐月逐笔构成与剔top月后，只审计。交付 research/helper/5120_task/（report.md+run.py+output.txt，按P2固定表）
-5121. 本批汇总：5117-5120打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5121_task/（report.md+run.py+output.txt，按P2固定表）
+5117. 2023 vs 2026长拖回撤构成对比审计（续5112）：两年峰谷期逐月槽位NAV变化/出场笔数与修复失败月份，只审计。交付 research/helper/5117_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 15:00 2023阴跌型(-16.45%、谷后修复被12月段-4.13%打回)vs2026集中深跌型(-30.36%、6/3/10月占毛下跌对数72.51%、修复未展开),formal_pass=0（5117_task）
+5118. 机械设备剔新top5后20笔构成审计（续5113）：残余20笔逐年/逐月与正负构成，只审计不立过滤。交付 research/helper/5118_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 15:00 机械设备残余20笔薄正+0.0853(胜率50.00%/周t+0.28/1%成本转负)全为2025单年,5+12月占177.92%其余9笔为负,不立过滤,formal_pass=0（5118_task）
+5119. 五年合并分位逐年剔一审计（续5114）：2021-24+2026逐年leave-one-out合并分位/超额，只审计，未校正多重检验。交付 research/helper/5119_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 15:00 五年逐年剔一分位91.70/95.10/88.90/93.70/95.70全正,最伤剔2023(-5.50pp占五年超额和32.4%),未校正多重检验,formal_pass=0（5119_task）
+5120. 剔双top后2025 top3月集中审计（续5115）：10/2/7月占85.98%逐月逐笔构成与剔top月后，只审计。交付 research/helper/5120_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 15:00 剔双top后2025的10/2/7月占85.98%,三月42笔top3占2025的45.40%,剔三月后2025仅+0.1418/终值1.4142,formal_pass=0（5120_task）
+5121. 本批汇总：5117-5120打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5121_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 15:00 5117-5120全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5121_task）
+
+## 续写 5122-5126（2026-12-16 15:00）
+5122. 2026集中深跌三段逐笔构成审计（续5117）：6/3/10月段出场逐笔与单笔尾部份额，只审计。交付 research/helper/5122_task/（report.md+run.py+output.txt，按P2固定表）
+5123. 机械设备残余20笔5+12月11笔逐笔审计（续5118）：两月正贡献逐笔与剔top1后残余，只审计不立过滤。交付 research/helper/5123_task/（report.md+run.py+output.txt，按P2固定表）
+5124. 剔2023后四年合并分位构成审计（续5119）：2021/22/24/26分年超额与聚合收窄幅度，只审计，未校正多重检验。交付 research/helper/5124_task/（report.md+run.py+output.txt，按P2固定表）
+5125. 2025的7月宽分布逐笔审计（续5120）：7月逐笔贡献/胜率与10/2月集中度对照，只审计。交付 research/helper/5125_task/（report.md+run.py+output.txt，按P2固定表）
+5126. 本批汇总：5122-5125打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5126_task/（report.md+run.py+output.txt，按P2固定表）
