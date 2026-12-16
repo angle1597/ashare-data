@@ -1,0 +1,65 @@
+== FUNNEL ==
+panel T=1500 N=3446 2020-09-28..2026-12-08 mainboard_syms=3446 grid_cells=5169000
+stage1 traded&main cells=4723007
+stage2 PIT当日剔除 isST&traded&main=194836 (0.0413 of stage1)
+stage3 保留 ~isST&traded&main=4528171
+isST_cells_all=202897 isST&~traded=8061 syms_ever_ST=546 syms_ST_lastday=140 syms_ST_firstday=214
+
+== RAW GRID FLIPS observability ==
+dai_mao: raw_flips=400 flip_day_traded=396 flip_day_not_traded_but_later_observed=4 never_observed_traded=0
+  lag_flip_to_first_traded_newstate_tradingdays: n=400 min=0 p10=0.0 median=0.0 mean=0.06 p90=0.0 max=10 bins={'0': 396, '1': 0, '2': 0, '3-5': 2, '6-10': 2, '11-20': 0, '>20': 0}
+  lag_flip_to_first_traded_newstate_calendardays: n=400 min=0 p10=0.0 median=0.0 mean=0.12 p90=0.0 max=17
+zhai_mao: raw_flips=474 flip_day_traded=400 flip_day_not_traded_but_later_observed=3 never_observed_traded=71
+  lag_flip_to_first_traded_newstate_tradingdays: n=403 min=0 p10=0.0 median=0.0 mean=0.01 p90=0.0 max=1 bins={'0': 400, '1': 3, '2': 0, '3-5': 0, '6-10': 0, '11-20': 0, '>20': 0}
+  lag_flip_to_first_traded_newstate_calendardays: n=403 min=0 p10=0.0 median=0.0 mean=0.01 p90=0.0 max=3
+reconcile: raw_flips=874 = consecutive_traded_transitions(see below) + never_observed=71 + first_traded_day_is_new_state=13 (dai_mao=1 zhai_mao=12)
+never_observed detail: all_zhai_mao=True flip_after_last_traded_day=69/71 gap_flip_minus_last_traded_tradingdays: n=71 min=-1 p10=15.0 median=28.0 mean=28.62 p90=42.0 max=57 amt_nan_at_flip=71/71 isST_all_false_after_flip=71/71
+
+== CONSECUTIVE-TRADED-DAY TRANSITIONS exclusion/reinclusion alignment ==
+transitions=790 dai_mao=399 zhai_mao=391 syms=516
+dai_mao n=399 exclusion_day(first traded ST)
+  gap_prev_traded_to_exclusion_day_tradingdays: n=399 min=2 p10=2.0 median=2.0 mean=3.07 p90=2.0 max=46 bins={'0': 0, '1': 0, '2': 382, '3-5': 1, '6-10': 5, '11-20': 2, '>20': 9}
+  gap_calendardays: n=399 min=2 p10=2.0 median=4.0 mean=6.15 p90=7.0 max=70
+  lag_flagflip_to_exclusion_or_reinclusion_tradingdays: n=399 min=0 p10=0.0 median=0.0 mean=0.06 p90=0.0 max=10 bins={'0': 395, '1': 0, '2': 0, '3-5': 2, '6-10': 2, '11-20': 0, '>20': 0}
+  lag_calendardays: n=399 min=0 p10=0.0 median=0.0 mean=0.13 p90=0.0 max=17
+  flip_on_resume_day=395 flip_before_resume_during_suspension=4 continuous_trading_gap1=0
+  by_year={'2021': 54, '2022': 42, '2023': 53, '2024': 71, '2025': 88, '2026': 91} by_month={'01': 4, '02': 7, '03': 10, '04': 168, '05': 154, '06': 6, '07': 16, '08': 6, '09': 11, '10': 5, '11': 7, '12': 5}
+zhai_mao n=391 reinclusion_day(first traded nonST)
+  gap_prev_traded_to_reinclusion_day_tradingdays: n=391 min=2 p10=2.0 median=2.0 mean=6.85 p90=24.0 max=126 bins={'0': 0, '1': 0, '2': 309, '3-5': 1, '6-10': 2, '11-20': 27, '>20': 52}
+  gap_calendardays: n=391 min=2 p10=2.0 median=4.0 mean=10.92 p90=38.0 max=190
+  lag_flagflip_to_exclusion_or_reinclusion_tradingdays: n=391 min=0 p10=0.0 median=0.0 mean=0.01 p90=0.0 max=1 bins={'0': 388, '1': 3, '2': 0, '3-5': 0, '6-10': 0, '11-20': 0, '>20': 0}
+  lag_calendardays: n=391 min=0 p10=0.0 median=0.0 mean=0.01 p90=0.0 max=3
+  flip_on_resume_day=388 flip_before_resume_during_suspension=3 continuous_trading_gap1=0
+  by_year={'2020': 1, '2021': 97, '2022': 84, '2023': 46, '2024': 39, '2025': 51, '2026': 73} by_month={'01': 4, '02': 3, '03': 16, '04': 51, '05': 108, '06': 127, '07': 31, '08': 16, '09': 6, '10': 9, '11': 13, '12': 7}
+selfcheck dai_mao exclusion_day isST&traded=399/399 prev_traded_nonST=399/399
+selfcheck zhai_mao reinclusion_day ~isST&traded=391/391 prev_traded_ST=391/391
+
+== EXCLUSION TIMING OFFSET sensitivity (traded&main cells) ==
+lag1d: window=2020-09-29..2026-12-08 leak_ST_kept=396 (0.0020 of PIT-ST) wrong_exclude_nonST=400 (0.0001 of PIT-kept)
+lag2d: window=2020-09-30..2026-12-08 leak_ST_kept=791 (0.0041 of PIT-ST) wrong_exclude_nonST=803 (0.0002 of PIT-kept)
+lag5d: window=2020-10-13..2026-12-08 leak_ST_kept=1972 (0.0102 of PIT-ST) wrong_exclude_nonST=2010 (0.0004 of PIT-kept)
+lag10d: window=2020-10-20..2026-12-08 leak_ST_kept=3946 (0.0205 of PIT-ST) wrong_exclude_nonST=4008 (0.0009 of PIT-kept)
+lag20d: window=2020-11-03..2026-12-08 leak_ST_kept=7857 (0.0412 of PIT-ST) wrong_exclude_nonST=7590 (0.0017 of PIT-kept)
+lead1d(lookahead_ref): window=2020-09-28..2026-12-07 leak_ST_kept=1 (0.0000 of PIT-ST) wrong_exclude_nonST=0 (0.0000 of PIT-kept)
+lead5d(lookahead_ref): window=2020-09-28..2026-12-01 leak_ST_kept=1241 (0.0064 of PIT-ST) wrong_exclude_nonST=1536 (0.0003 of PIT-kept)
+
+== SNAPSHOT counterfactual (traded&main cells) ==
+lastday_isST_broadcast_all_history: snap_ST_syms=140 wrong_keep_ST_cells=139221 (0.7146 of PIT-ST 194836) wrong_exclude_nonST_cells=153189 (0.0338 of PIT-kept 4528171) syms_wrong_keep=393 syms_wrong_exclude=133
+meta.csv rows=3397 panel_syms_matched=3397/3446
+meta_current_name_ST_broadcast_all_history: snap_ST_syms=213 wrong_keep_ST_cells=121191 (0.6220 of PIT-ST 194836) wrong_exclude_nonST_cells=193274 (0.0427 of PIT-kept 4528171) syms_wrong_keep=324 syms_wrong_exclude=193
+yearend_snapshot_within_2020 (snap_day=2020-12-31): snap_ST_syms=212 wrong_keep_ST_cells=14 (0.0011 of PIT-ST 12524) wrong_exclude_nonST_cells=0 (0.0000 of PIT-kept 175959) syms_wrong_keep=1 syms_wrong_exclude=0
+yearend_snapshot_within_2021 (snap_day=2021-12-31): snap_ST_syms=157 wrong_keep_ST_cells=8189 (0.1976 of PIT-ST 41433) wrong_exclude_nonST_cells=4104 (0.0058 of PIT-kept 706460) syms_wrong_keep=95 syms_wrong_exclude=53
+yearend_snapshot_within_2022 (snap_day=2022-12-30): snap_ST_syms=111 wrong_keep_ST_cells=8117 (0.2590 of PIT-ST 31340) wrong_exclude_nonST_cells=3276 (0.0045 of PIT-kept 728743) syms_wrong_keep=85 syms_wrong_exclude=40
+yearend_snapshot_within_2023 (snap_day=2023-12-29): snap_ST_syms=98 wrong_keep_ST_cells=5146 (0.2048 of PIT-ST 25128) wrong_exclude_nonST_cells=3478 (0.0047 of PIT-kept 744550) syms_wrong_keep=66 syms_wrong_exclude=42
+yearend_snapshot_within_2024 (snap_day=2024-12-31): snap_ST_syms=98 wrong_keep_ST_cells=5505 (0.2299 of PIT-ST 23943) wrong_exclude_nonST_cells=4943 (0.0066 of PIT-kept 745058) syms_wrong_keep=68 syms_wrong_exclude=54
+yearend_snapshot_within_2025 (snap_day=2025-12-31): snap_ST_syms=126 wrong_keep_ST_cells=5660 (0.1996 of PIT-ST 28362) wrong_exclude_nonST_cells=7558 (0.0102 of PIT-kept 742360) syms_wrong_keep=58 syms_wrong_exclude=84
+yearend_snapshot_within_2026 (snap_day=2026-12-08): snap_ST_syms=140 wrong_keep_ST_cells=7900 (0.2461 of PIT-ST 32106) wrong_exclude_nonST_cells=7042 (0.0103 of PIT-kept 685041) syms_wrong_keep=75 syms_wrong_exclude=88
+
+== CENSORING / ST spells (traded-day sequence) ==
+syms_ever_ST_traded=533 first_traded_day_already_ST(left_censored)=201 last_traded_day_still_ST(right_censored)=209
+ST_spells_total=600 closed_spells=207 left_censored_spells=201 right_censored_spells=209
+closed_spell_calendar_days(first_to_last_traded_ST): n=207 min=35 p10=350.6 median=399.0 mean=487.87 p90=775.4 max=1807
+closed_spell_grid_trading_days_span: n=207 min=24 p10=232.6 median=267.0 mean=323.86 p90=513.6 max=1200
+
+source_vendor_caliber=未核实 (本地无厂商口径文档) real_announcement_date=未核实 (本地无戴帽/摘帽公告日数据, 转换日仅为 isST 标志翻转日)
+formal_pass=0 (ST exclusion timing audit only; facts only; no return rerun)
