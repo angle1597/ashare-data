@@ -1,0 +1,57 @@
+== 源文件核对 ==
+548_report: /home/hatch/workspace/topic-qturn-lowcold.md exists=1
+632_report: /home/hatch/workspace/topic-bidincseq-lowcold.md exists=1
+548_json: /home/hatch/workspace/18w-work/548_qturn_lowcold.json exists=1
+632_json: /home/hatch/workspace/18w-work/632_bidincseq_lowcold.json exists=1
+548_prereg: /home/hatch/workspace/18w-work/548_qturn_lowcold_prereg.md exists=1
+632_prereg: /home/hatch/workspace/18w-work/632_bidincseq_lowcold_prereg.md exists=1
+check 548_report contains '1.9259': 1
+check 548_report contains '2026-11-02': 1
+check 548_report contains '0.65%': 1
+check 632_report contains '1.5274': 1
+check 632_report contains '35': 1
+check 632_report contains '0%': 1
+check 548_prereg contains 'pos60': 1
+check 632_prereg contains 't-365': 1
+check 632_prereg contains 't-31': 1
+
+== 548 既有数字(JSON原样提取, A持5日主判) ==
+funnel: {'qturn_raw': 837, 'after_title_excl': 837, 'dedup': 835, 'seen': 835, 'mapped': 827, 'signal_before_lowcold': 637, 'signal': 183, 'signal_days': 75}
+A_hold5: n=153 mean_net=0.0297 med_net=0.0125 hit=0.634 hit10_50pct=0.0065 basket_median=1.9259 p10=1.761 segments={'21-23': 1.3065, '24-26': 1.4433} random_increment=0.8966 bootstrap_p10=1.3029 n_trades_median=29 cost1pct_median_diag=1.6865 pass_count=5
+B_hold10_diag: n=153 mean_net=0.0376 med_net=0.026 hit=0.719 hit10_50pct=0.0065 basket_median=2.6087 p10=2.34 segments={'21-23': 1.4365, '24-26': 1.7798} random_increment=1.2564 bootstrap_p10=1.709 n_trades_median=21 cost1pct_median_diag=2.3719 pass_count=5
+split_odd: n=90 basket_median=1.6201 p10=1.4881 segments={'21-23': 1.3076, '24-26': 1.224} pass_count=5
+split_even: n=63 basket_median=1.9091 p10=1.6878 segments={'21-23': 1.6452, '24-26': 1.1462} pass_count=5
+548 p90=未核实(源未报告) max_drawdown=未核实(源未报告) weekly_t=未核实(源未报告) control_diff_t=未核实(源未报告) rolling_oos=未核实(无真样本外)
+
+== 632 既有数字(JSON原样提取, A持5日主判) ==
+funnel: {'inc_plan_raw': 1707, 'sequence': 98, 'dedup': 85, 'mapped': 85, 'lowcold_drop': 36, 'signal_before_window': 49, 'signal': 49, 'signal_days': 42}
+A_hold5: n=35 mean_net=0.0408 med_net=0.0083 hit=0.6 hit10_50pct=0.0 basket_median=1.5274 p10=1.4683 segments={'21-23': 1.1941, '24-26': 1.283} random_increment=0.598 bootstrap_p10=1.032 n_trades_median=26 cost1pct_median_diag=1.3511 pass_count=5
+B_hold10_diag: n=35 mean_net=0.0613 med_net=0.0129 hit=0.657 hit10_50pct=0.0 basket_median=2.1041 p10=1.9212 segments={'21-23': 1.3442, '24-26': 1.5654} random_increment=1.1906 bootstrap_p10=1.226 n_trades_median=20 cost1pct_median_diag=1.9187 pass_count=5
+split_odd: n=23 basket_median=1.4446 p10=1.3847 segments={'21-23': 1.2213, '24-26': 1.1829} pass_count=5
+split_even: n=12 basket_median=1.5616 p10=1.5616 segments={'21-23': 1.1978, '24-26': 1.3037} pass_count=5
+632 p90=未核实(源未报告) max_drawdown=未核实(源未报告) weekly_t=未核实(源未报告) control_diff_t=未核实(源未报告) rolling_oos=未核实(无真样本外)
+
+== 5626 预注册纸面协议要素清单(冻结, 不新扫阈值) ==
+formal_pass=0 (5626为预注册项本身, 不过线; 548/632为既有纸面候选, 不重新宣称)
+548信号: fin_bs同code按statDate排序 epsTTM上一报告期<0且本期>0, statDate月份 in {3,6,9},
+  同code+statDate取最早pubDate, 180日去重; 买入日=pubDate后第一个交易日开盘(严格大于);
+  pos60[买入日-1]<=0.40 且 前20日涨幅<=0; 前收>=3, 点时非ST, 开盘未封死(<1.095x前收)
+632信号: 前置ANN category=contract且标题含中标(排除终止/取消/候选人/预中标/拟中标);
+  触发category=increase且stage=plan(排除终止/取消), 同股同日去重;
+  前置公告日 in [t-365日, t-31日], 同股180日去重; signal_date开盘买;
+  pos60[t-1]<=0.40 且 前20日涨幅<=0; 价>=3, 点时非ST, 封板涨停不可买
+入场: 开盘价纸面成交, 单只1万100股整手; 封死/低价/ST/无开盘价逐项计数跳过, 不追次日
+离场: A持5日主判=入场日为第1日, 第5个交易日收盘卖; B持10日仅诊断不升格;
+  离场日跌停/停牌/无价顺延至下一可卖日收盘并记顺延天数, 上限60交易日后记exit_void未核实
+仓位/槽位: 每候选独立单槽, 持仓期不重叠新开; 同日多信号按代码升序取第一只入槽,
+  其余记信号台账(槽位占用/同日落选)不补位; 此为5626纸面执行冻结, 与回测随机种子篮子不同
+成本/滑点: 主判成本0.5%; 单边滑点=|纸面成交价-参照价|/参照价(买参照入场开盘, 卖参照离场收盘);
+  kill线(548/632): 中位单边滑点>0.15%降级; 632警告线: 中位单边>0.035%或仅买入中位>0.070%只标记不kill
+样本量判读门: 纸面0/30起步; >=30腿且买卖各>=10腿才判滑点, 此前只记录不下结论;
+  548 fin_bs最新pubDate=2026-11-02, 下一合格窗2027Q1(任务背景), 接通新鲜披露源前台账冻结
+HOLD/缺口: isST/价格/公告/财报源缺口或时点不可核实时fail-closed HOLD, 不入纸面仓,
+  记HOLD原因与日期; 缺口修复后只向前恢复, 不回填历史纸面成交
+停止条件: 滑点kill触发/数据源永久失效/源字段口径变更/改任一阈值或窗口 => 停旧协议,
+  变更须新预注册编号且旧台账不合并; >=30腿后纸面净中位<=0(扣0.5%成本)降级观察不再升格
+台账字段: 候选编号/代码/信号日/披露时点/入场日价/离场日价/顺延天数/买卖滑点/跳过或HOLD原因
+
