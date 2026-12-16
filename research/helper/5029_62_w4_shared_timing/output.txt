@@ -1,0 +1,117 @@
+ledger 62: source=PAT get-file 仓库版 rows=916 used_closed=913 skipped=3 entry 2021-03-31..2026-11-16 unique_codes=557 net_mean=0.952% net_med=-0.025% win=0.4984 src=research/helper/5017_62_ledger_export/ledger_62_seed0.csv
+ledger W4: source=PAT get-file 仓库版 rows=247 used_closed=247 skipped=0 entry 2021-01-05..2026-11-26 unique_codes=231 net_mean=0.758% net_med=0.167% win=0.5061 src=research/helper/5012_ledger_rebuild_audit/ledger_W4_events.csv
+
+shared_codes=50 (62 unique=557, W4 unique=231)
+shared list: 000023,000565,000715,001366,002084,002105,002165,002188,002227,002278,002331,002538,002679,002719,002735,002771,002778,002799,002806,002825,002830,002856,002861,003001,003025,600082,600088,600119,600137,600173,600421,600735,600819,603098,603177,603223,603232,603316,603353,603536,603729,603755,603823,603856,603900,603918,603948,605033,605086,605588
+per-code trades in 62: total=88 dist(count:codes)={1: 28, 2: 16, 3: 2, 4: 1, 5: 1, 6: 1, 7: 1} mean=1.760 max=7
+per-code trades in W4: total=53 dist(count:codes)={1: 47, 2: 3} mean=1.060 max=2
+codes with exactly 1 trade in each ledger=27/50
+
+== nearest entry gap per shared code (calendar days) ==
+gap p0=4.0
+gap p10=57.9
+gap p25=232.8
+gap p50=461.5
+gap p75=1057.0
+gap p90=1306.0
+gap p100=1628.0
+gap mean=605.7 median=461.5
+gap<=7d: 1/50 (2.0%)
+gap<=30d: 5/50 (10.0%)
+gap<=90d: 7/50 (14.0%)
+gap<=180d: 11/50 (22.0%)
+gap<=365d: 19/50 (38.0%)
+gap>365d: 31/50 (62.0%)
+bucket 0-7d: 1 (2.0%)
+bucket 8-30d: 4 (8.0%)
+bucket 31-90d: 2 (4.0%)
+bucket 91-365d: 12 (24.0%)
+bucket >365d: 31 (62.0%)
+who_first(nearest pair): 62_first=30 W4_first=20 same_day=0 (of 50)
+  62_first: n=30 gap_med=444.0 net62_mean=2.731% netW4_mean=-2.507% diff62-W4=5.239pp
+  W4_first: n=20 gap_med=595.5 net62_mean=-0.969% netW4_mean=2.121% diff62-W4=-3.090pp
+
+== nearest-pair returns by gap group vs full ledgers ==
+full ledger net_mean: 62=0.952% (n=913) W4=0.758% (n=247)
+gap<=7: n_codes=1 gap_med=4.0 who 62first=0 W4first=1 same=0 nearestpair net62_mean=-4.594% netW4_mean=-0.693% diff62-W4=-3.901pp later-minus-earlier=-3.901pp
+gap<=30: n_codes=5 gap_med=12.0 who 62first=4 W4first=1 same=0 nearestpair net62_mean=-2.640% netW4_mean=-3.942% diff62-W4=1.303pp later-minus-earlier=-2.863pp
+gap31-90: n_codes=2 gap_med=68.0 who 62first=1 W4first=1 same=0 nearestpair net62_mean=4.447% netW4_mean=3.753% diff62-W4=0.694pp later-minus-earlier=-13.273pp
+gap91-365: n_codes=12 gap_med=238.5 who 62first=9 W4first=3 same=0 nearestpair net62_mean=4.239% netW4_mean=-2.556% diff62-W4=6.795pp later-minus-earlier=-5.525pp
+gap>365: n_codes=31 gap_med=813.0 who 62first=16 W4first=15 same=0 nearestpair net62_mean=0.516% netW4_mean=0.325% diff62-W4=0.191pp later-minus-earlier=-3.607pp
+all50 nearest pairs: n_codes=50 gap_med=461.5 who 62first=30 W4first=20 same=0 nearestpair net62_mean=1.251% netW4_mean=-0.656% diff62-W4=1.907pp later-minus-earlier=-4.379pp
+all-trades gap<=30 codes in 62: n_trades=12 net_mean=1.363%
+all-trades gap<=30 codes in W4: n_trades=5 net_mean=-3.942%
+all-trades gap>365 codes in 62: n_trades=40 net_mean=0.324%
+all-trades gap>365 codes in W4: n_trades=31 net_mean=0.325%
+
+== shared-code trades vs non-shared-code trades (all trades) ==
+62: shared n=88 (9.64% of trades) net_mean=0.873% net_med=-0.858% win=0.4773 | nonshared n=825 net_mean=0.960% net_med=0.005% win=0.5006 | diff_shared-nonshared=-0.087pp
+W4: shared n=53 (21.46% of trades) net_mean=-0.749% net_med=-0.693% win=0.4151 | nonshared n=194 net_mean=1.170% net_med=0.540% win=0.5309 | diff_shared-nonshared=-1.919pp
+
+== per-code detail (code n62 nW4 gap signed d62 dW4 net62% netW4%) sorted by gap ==
+002227 n62=2 nW4=1 gap=4 signed=-4 d62=2026-03-13 dW4=2026-03-09 net62=-4.594% netW4=-0.693%
+002856 n62=3 nW4=1 gap=10 signed=10 d62=2025-03-17 dW4=2025-03-27 net62=-12.739% netW4=-8.500%
+001366 n62=1 nW4=1 gap=12 signed=12 d62=2026-08-07 dW4=2026-08-19 net62=5.901% netW4=-8.808%
+600421 n62=5 nW4=1 gap=14 signed=14 d62=2025-04-02 dW4=2025-04-16 net62=-8.334% netW4=-3.569%
+002735 n62=1 nW4=1 gap=21 signed=21 d62=2022-09-29 dW4=2022-10-20 net62=6.567% netW4=1.859%
+603536 n62=3 nW4=1 gap=62 signed=62 d62=2022-03-25 dW4=2022-05-26 net62=9.702% netW4=-4.264%
+603223 n62=2 nW4=1 gap=74 signed=-74 d62=2023-12-26 dW4=2023-10-13 net62=-0.808% netW4=11.770%
+002188 n62=1 nW4=2 gap=94 signed=94 d62=2024-03-26 dW4=2024-06-28 net62=-7.100% netW4=4.395%
+002799 n62=2 nW4=1 gap=97 signed=-97 d62=2025-04-24 dW4=2025-01-17 net62=4.865% netW4=6.119%
+603918 n62=1 nW4=1 gap=126 signed=-126 d62=2022-09-22 dW4=2022-05-19 net62=3.725% netW4=3.162%
+002830 n62=6 nW4=1 gap=132 signed=-132 d62=2021-06-10 dW4=2021-01-29 net62=-0.909% netW4=-9.223%
+603755 n62=2 nW4=1 gap=204 signed=204 d62=2021-09-30 dW4=2022-04-22 net62=-3.606% netW4=-11.338%
+600088 n62=1 nW4=1 gap=227 signed=227 d62=2026-04-13 dW4=2026-11-26 net62=-5.249% netW4=-0.500%
+002105 n62=7 nW4=2 gap=250 signed=250 d62=2026-02-27 dW4=2026-11-04 net62=-8.531% netW4=-4.396%
+003025 n62=2 nW4=1 gap=256 signed=256 d62=2023-06-16 dW4=2024-02-27 net62=3.667% netW4=-2.100%
+603232 n62=2 nW4=1 gap=303 signed=303 d62=2025-10-14 dW4=2026-08-13 net62=48.560% netW4=-9.278%
+603948 n62=1 nW4=1 gap=319 signed=319 d62=2026-01-08 dW4=2026-11-23 net62=-1.218% netW4=6.590%
+605588 n62=2 nW4=2 gap=340 signed=340 d62=2022-11-24 dW4=2023-10-30 net62=-3.260% netW4=-1.554%
+003001 n62=4 nW4=1 gap=356 signed=356 d62=2024-04-16 dW4=2025-04-07 net62=19.920% netW4=-12.554%
+002778 n62=1 nW4=1 gap=392 signed=-392 d62=2023-11-17 dW4=2022-10-21 net62=1.884% netW4=-1.475%
+002825 n62=2 nW4=1 gap=403 signed=-403 d62=2022-02-25 dW4=2021-01-18 net62=-10.822% netW4=6.080%
+605086 n62=2 nW4=1 gap=429 signed=-429 d62=2026-03-26 dW4=2025-01-21 net62=-1.042% netW4=-3.033%
+600735 n62=1 nW4=1 gap=434 signed=434 d62=2024-07-17 dW4=2025-09-24 net62=3.860% netW4=-4.507%
+002165 n62=1 nW4=1 gap=454 signed=454 d62=2021-07-13 dW4=2022-10-10 net62=-3.197% netW4=4.815%
+603177 n62=2 nW4=1 gap=455 signed=455 d62=2025-03-24 dW4=2026-06-22 net62=-14.857% netW4=-7.643%
+600119 n62=2 nW4=1 gap=468 signed=468 d62=2023-02-23 dW4=2024-06-05 net62=0.520% netW4=-8.254%
+000715 n62=1 nW4=1 gap=530 signed=-530 d62=2023-10-31 dW4=2022-05-19 net62=0.178% netW4=-2.097%
+000023 n62=1 nW4=1 gap=556 signed=-556 d62=2022-08-19 dW4=2021-02-09 net62=-4.844% netW4=5.876%
+603316 n62=1 nW4=1 gap=574 signed=574 d62=2025-02-14 dW4=2026-09-11 net62=21.401% netW4=-2.471%
+603098 n62=1 nW4=1 gap=635 signed=-635 d62=2023-07-17 dW4=2021-10-20 net62=8.858% netW4=-1.175%
+002679 n62=1 nW4=1 gap=644 signed=-644 d62=2023-12-04 dW4=2022-02-28 net62=-3.639% netW4=1.511%
+002719 n62=2 nW4=1 gap=661 signed=661 d62=2022-08-05 dW4=2024-05-27 net62=8.591% netW4=4.190%
+002861 n62=2 nW4=1 gap=692 signed=692 d62=2022-07-20 dW4=2024-06-11 net62=-3.240% netW4=9.911%
+603729 n62=1 nW4=1 gap=730 signed=-730 d62=2026-02-26 dW4=2024-02-27 net62=-4.572% netW4=-2.698%
+000565 n62=1 nW4=1 gap=813 signed=813 d62=2021-12-01 dW4=2024-02-22 net62=4.239% netW4=2.234%
+600137 n62=1 nW4=1 gap=992 signed=992 d62=2021-08-06 dW4=2024-04-24 net62=16.178% netW4=4.598%
+002278 n62=2 nW4=1 gap=1042 signed=1042 d62=2022-08-17 dW4=2025-06-24 net62=-2.698% netW4=1.128%
+600173 n62=1 nW4=1 gap=1062 signed=-1062 d62=2024-07-17 dW4=2021-08-20 net62=2.418% netW4=-2.107%
+002771 n62=1 nW4=1 gap=1070 signed=-1070 d62=2025-11-19 dW4=2022-12-15 net62=-1.172% netW4=6.891%
+002806 n62=1 nW4=1 gap=1091 signed=1091 d62=2023-09-22 dW4=2026-09-17 net62=0.802% netW4=-0.832%
+603823 n62=1 nW4=1 gap=1113 signed=1113 d62=2023-09-22 dW4=2026-10-09 net62=-8.793% netW4=-12.675%
+002084 n62=1 nW4=1 gap=1157 signed=-1157 d62=2026-02-13 dW4=2022-12-14 net62=-3.203% netW4=-0.302%
+002331 n62=2 nW4=1 gap=1201 signed=1201 d62=2023-01-06 dW4=2026-04-21 net62=8.431% netW4=-0.269%
+603856 n62=1 nW4=1 gap=1250 signed=-1250 d62=2025-09-26 dW4=2022-04-25 net62=2.907% netW4=8.639%
+603900 n62=1 nW4=1 gap=1302 signed=-1302 d62=2025-12-02 dW4=2022-05-10 net62=-6.331% netW4=-0.195%
+002538 n62=1 nW4=1 gap=1342 signed=-1342 d62=2025-06-23 dW4=2021-10-20 net62=1.268% netW4=13.284%
+600082 n62=1 nW4=1 gap=1342 signed=-1342 d62=2026-01-14 dW4=2022-05-13 net62=-3.552% netW4=2.091%
+605033 n62=1 nW4=1 gap=1432 signed=1432 d62=2022-08-29 dW4=2026-07-31 net62=-4.671% netW4=0.167%
+603353 n62=1 nW4=1 gap=1491 signed=1491 d62=2022-06-02 dW4=2026-07-02 net62=9.436% netW4=-11.976%
+600819 n62=2 nW4=1 gap=1628 signed=1628 d62=2021-12-23 dW4=2026-06-08 net62=1.658% netW4=0.382%
+
+== median diffs / segments (nearest pairs) ==
+all50: n=50 net62_med=-0.858% netW4_med=-0.597% diff62-W4_med=-0.346pp
+gap<=30: n=5 net62_med=-4.594% netW4_med=-3.569% diff62-W4_med=-3.901pp
+gap>365: n=31 net62_med=0.178% netW4_med=-0.195% diff62-W4_med=1.276pp
+62_first: n=30 net62_med=0.661% netW4_med=-1.827% diff62-W4_med=2.944pp
+W4_first: n=20 net62_med=-0.976% netW4_med=0.658% diff62-W4_med=-3.401pp
+nearest-pair earlier-entry year: {'2021': 11, '2022': 17, '2023': 6, '2024': 4, '2025': 7, '2026': 5}
+segment earlier-entry 2021-23: n_codes=34 gap_med=676.5 gap<=30=1 gap>365=26
+segment earlier-entry 2024-26: n_codes=16 gap_med=276.5 gap<=30=4 gap>365=5
+
+== cost columns (full ledger net mean %) ==
+62: cost0.25%=1.202 cost0.5%=0.952 cost1%=0.452
+W4: cost0.25%=1.008 cost0.5%=0.758 cost1%=0.258
+
+formal_pass=0 (timing audit only; small sample, no significance claim)
