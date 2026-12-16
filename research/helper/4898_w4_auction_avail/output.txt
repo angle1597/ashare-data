@@ -1,0 +1,40 @@
+get-release status: 200
+release updated_at: 2026-12-15T05:38:39Z assets returned: 1000 (注: API 单页上限可能截断, 全量资产数未核实)
+non-bf assets: ['aucseries_202612.parquet']
+[funnel] release auc 月份 202101..202612: 72
+[funnel] release aucseries 月份 202507..202612: 18
+bf shards seen: ['s0', 's1', 's11', 's14', 's16', 's17', 's18', 's2', 's4', 's6', 's7', 's8']
+
+== aucseries_202612.parquet shape=(611109, 7) cols=['date', 'code', 'time', 'price', 'matched_vol', 'unmatched_vol', 'unmatched_dir']
+dates: ['2026-12-10', '2026-12-14', '2026-12-15']
+codes: 3192 main-board codes: 3192
+nulls: {'date': 0, 'code': 0, 'time': 0, 'price': 0, 'matched_vol': 0, 'unmatched_vol': 0, 'unmatched_dir': 0}
+              rows  codes      tmin      tmax
+date                                         
+2026-12-10  225491   3192  09:15:00  15:00:00
+2026-12-14  248034   3191  09:15:00  15:00:00
+2026-12-15  137584   3179  09:15:00  09:25:00
+09:24-09:25 rows by date:
+             rows  codes
+date                    
+2026-12-10  24525   3149
+2026-12-14  29673   3174
+2026-12-15  26308   3158
+unmatched_dir values: {1: 344570, -1: 266539}
+rows after 09:30 (午后/收盘竞价点): 188333
+
+== bf_s0_auc_202612.parquet shape=(1258, 6) cols=['date', 'code', 'auc_price', 'auc_vol_lots', 'auc_orders', 'auc_amt_est']
+dates: ['2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10']
+codes: 159 main-board codes: 159
+nulls: {'date': 0, 'code': 0, 'auc_price': 0, 'auc_vol_lots': 0, 'auc_orders': 0, 'auc_amt_est': 0}
+
+== local auction_2026-12-14.parquet shape=(3191, 10) cols=['date', 'snapshot_time', 'code', 'name', 'open', 'preclose', 'auction_gap_pct', 'volume_at_snapshot', 'amount_at_snapshot', 'last_at_snapshot']
+date: ['2026-12-14'] snapshot_time min/max: 15:00:00 15:36:00 main-board rows: 3191
+
+== local auction_2026-12-11_test.parquet shape=(3191, 10) cols=['date', 'snapshot_time', 'code', 'name', 'open', 'preclose', 'auction_gap_pct', 'volume_at_snapshot', 'amount_at_snapshot', 'last_at_snapshot']
+date: ['2026-12-11'] snapshot_time min/max: 13:28:00 13:29:27 main-board rows: 3191
+
+sample_hf_auction_600519: shape=(30, 6) 2021-01-04..2021-02-19 cols=['code', 'auc_price', 'auc_vol_sh', 'auc_amt', 'date', 'auc_exact']
+zt_pool_20261210: shape=(59, 16) cols=['序号', '代码', '名称', '涨跌幅', '最新价', '成交额', '流通市值', '总市值', '换手率', '封板资金', '首次封板时间', '最后封板时间', '炸板次数', '涨停统计', '连板数', '所属行业']
+
+formal_pass=0 (只核可用性, 不测收益)
