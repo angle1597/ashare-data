@@ -6175,9 +6175,9 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5543. 持仓天数5/10/20日敏感：62池退出规则的邻域表。交付 research/helper/5543_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 03:39 62持仓5/10/20日终值中位1.9313/2.7307/1.7978,5日1%成本崩至0.7339,20日占用88.68%回撤-35.77%,冻结10日样本内峰不选优,formal_pass=0（5543_task）
 5544. 换手与交易次数统计：年化换手、平均持有期、成本拖累占比。交付 research/helper/5544_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 03:39 62高换手160.50笔/年单边年化换手20.0623倍成本拖累占毛log35.47%,548/632低频5.11/4.58笔/年拖累占16.80%/22.37%,formal_pass=0（5544_task）
 5545. 2024年9月急涨与2025年上半年两个极端段单独剔除后的稳健性。交付 research/helper/5545_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 03:39 两极端段置现金剔除后62中位-29.90%至1.9143/548-12.01%至1.6947/632-3.76%至1.4699仍>1,548/632在2024-09成交剔0笔非免疫,formal_pass=0（5545_task）
-5546. 按周等权t值与Newey-West t值并列，检查自相关是否抬高显著性。交付 research/helper/5546_task/（report.md+run.py+output.txt，按P2固定表）
-5547. 随机抽样对照组：同数量随机主板票1000次，给出各池终值在分布中的分位。交付 research/helper/5547_task/（report.md+run.py+output.txt，按P2固定表）
-5548. 五个最大亏损单事件逐笔复盘（只描述不立过滤）。交付 research/helper/5548_task/（report.md+run.py+output.txt，按P2固定表）
-5549. 已有结论证伪清单：把insights中被后续审计削弱的结论逐条列出并给证据路径。交付 research/helper/5549_task/（report.md+run.py+output.txt，按P2固定表）
+5546. 按周等权t值与Newey-West t值并列，检查自相关是否抬高显著性。交付 research/helper/5546_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 03:43 自相关只在62实质抬高显著性(周t1.8687→NW8 1.2609,rho1=0.5146),548/632的NW t反升为稀疏周小样本假象不可读,formal_pass=0（5546_task）
+5547. 随机抽样对照组：同数量随机主板票1000次，给出各池终值在分布中的分位。交付 research/helper/5547_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 03:43 独立种子随机1000次分位62=99.90%/548=97.30%/632=94.20%与5416差在蒙特卡洛误差内,Bonferroni校正p三线均1.0000,formal_pass=0（5547_task）
+5548. 五个最大亏损单事件逐笔复盘（只描述不立过滤）。交付 research/helper/5548_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 03:43 三池各top5亏损:62最差-29.58%为崩盘窗同票重复叠影,548/632最差-10.51%/-10.55%为个股性回落,15笔仅1笔顺延只描述,formal_pass=0（5548_task）
+5549. 已有结论证伪清单：把insights中被后续审计削弱的结论逐条列出并给证据路径。交付 research/helper/5549_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 03:43 证伪清单16条:作废2(R3旧2.363x/62的2.535x)证伪6削弱8,所引27编号6文件校验全过,formal_pass=0（5549_task）
 5550. 纸面跟踪日志核对：DAILY中每日信号与次日实际可成交价对账。交付 research/helper/5550_task/（report.md+run.py+output.txt，按P2固定表）
 5551. 本批汇总：5530-5550打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5551_task/（report.md+run.py+output.txt，按P2固定表）
