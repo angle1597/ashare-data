@@ -6253,11 +6253,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5608. 62按月份季节性拆分：各月入场的平均10日收益与笔数，剔除2022-3等极端周后再算。交付 research/helper/5608_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 05:36 历月10日均值10月最高+4.10%/3月唯一负-1.27%,每历月仅5-6实例周聚类t仅11月勉强过Bonferroni,剔极端周多月大降,季节性证据不足不立过滤,formal_pass=0（5608_task）
 5609. 62与大盘涨跌状态交叉：沪深300 20日线上/下入场的收益差，t值与样本数。交付 research/helper/5609_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 05:36 等权代理(沪深300本地无未核实)MA20线上4318笔净均+1.3766%线下1940笔+0.8617%差+0.5149pp t+2.164,但两段方向翻转,不立状态过滤,formal_pass=0（5609_task）
 5610. 62财报亏损过滤有无对照：去掉最近财报不亏条件后的终值差，判断该条件是否真有贡献。交付 research/helper/5610_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 05:36 冻结本不含不亏条件,加epsTTM≥0过滤三档终值差-0.0596/+0.0195/+0.0916配对胜15/30无可辨贡献,回撤变浅伴成交少11%,不立过滤,formal_pass=0（5610_task）
-5611. 纸面跟踪账本落地：把62当前候选逐只写入 research/helper/paper_ledger.csv（日期、名称、入场价、是否涨停买不进），每日09:32追加，不得回填改价。交付 research/helper/5611_task/（report.md+run.py+output.txt，按P2固定表）
-5612. 纸面跟踪对账：用收盘数据核对已记账持仓的实际T+1可卖日与盈亏，列出未核实项。交付 research/helper/5612_task/（report.md+run.py+output.txt，按P2固定表）
-5613. 退市股覆盖审计：统计样本期内退市主板股数量，核对其最后交易日前价格是否进入回测，抽5只逐只核对。交付 research/helper/5613_task/（report.md+run.py+output.txt，按P2固定表）
-5614. 真实ST剔除审计：用ST戴帽/摘帽日期核对62池有无ST时点泄漏，列出疑似泄漏笔数。交付 research/helper/5614_task/（report.md+run.py+output.txt，按P2固定表）
-5615. 未来函数检查：62信号所用每个字段的可得日期（财报公告日而非报告期），逐字段列表。交付 research/helper/5615_task/（report.md+run.py+output.txt，按P2固定表）
+5611. 纸面跟踪账本落地：把62当前候选逐只写入 research/helper/paper_ledger.csv（日期、名称、入场价、是否涨停买不进），每日09:32追加，不得回填改价。交付 research/helper/5611_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 05:41 账本落地paper_ledger.csv:12-08候选sz001234泰慕士19.96标HOLD未计入,12-09..16六缺口日HOLD行不回填,append-only复跑SHA不变,纸面HOLD 0/30,formal_pass=0（5611_task）
+5612. 纸面跟踪对账：用收盘数据核对已记账持仓的实际T+1可卖日与盈亏，列出未核实项。交付 research/helper/5612_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 05:41 已记账0笔无T+1可卖日/盈亏可核,假设盯市sz001234净@0.5%-0.70%不计入与5398/5550/DAILY一致,未核实项已列,formal_pass=0（5612_task）
+5613. 退市股覆盖审计：统计样本期内退市主板股数量，核对其最后交易日前价格是否进入回测，抽5只逐只核对。交付 research/helper/5613_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 05:41 v2窗消失175只末价中位0.43末段量价全入册,62池仅进15只141笔入场距末日≥286天截尾0,未计提归零损失系过滤挡外,成因未核实,formal_pass=0（5613_task）
+5614. 真实ST剔除审计：用ST戴帽/摘帽日期核对62池有无ST时点泄漏，列出疑似泄漏笔数。交付 research/helper/5614_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 05:41 6258笔信号/入场日isST全0零翻转疑似泄漏0笔,PIT翻转124戴113摘非快照回填,11笔持有窗内戴帽属入场后事件,formal_pass=0（5614_task）
+5615. 未来函数检查：62信号所用每个字段的可得日期（财报公告日而非报告期），逐字段列表。交付 research/helper/5615_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 05:41 mask字段止于t-1收盘前缀不变性过且无财报字段无跨日未来函数,瑕疵为入场日重筛与t收盘同刻剔129/6387同收盘乐观,provenance三项未核实,formal_pass=0（5615_task）
 5616. 随机对照组放大：10000次随机选同数量主板非ST票，给出62终值在随机分布中的分位。交付 research/helper/5616_task/（report.md+run.py+output.txt，按P2固定表）
 5617. 多重检验校正：统计到目前尝试过的规则/参数总数，按Bonferroni与BH给出62的校正后显著性。交付 research/helper/5617_task/（report.md+run.py+output.txt，按P2固定表）
 5618. 最差10笔与最好10笔归因：只列名称、日期、收益、原因，判断收益是否由少数极端票撑起。交付 research/helper/5618_task/（report.md+run.py+output.txt，按P2固定表）
