@@ -1,0 +1,45 @@
+panel T=1500 N=3446 2020-09-28..2026-12-08 window 2021-01-04..2026-11-30
+AMT_CHECK amt/(C*V) p25/med/p75=99.58/100.12/100.86 n=4723006 -> amt=元,V=手
+[62] funnel signal_days=1430 burst_days=42 buyable_cand_legs=6258 elig_med_day=2856
+[62] slot_sim seeds=30 trades_med=911 pooled_legs=27342
+[62 burst-day 8槽] funnel legs=27342 amt_ok=27342 amt_missing=0
+  cap_single_wan p10=11.69 p25=17.17 med=26.82 p75=41.74 p90=63.69 mean=33.74 min=3.28
+  cap_entry_only_wan p10=13.83 p25=20.16 med=33.22
+  cap_crosscheck_CxVx100_wan med=24.19 p25=15.35 (近似口径对照)
+  amt_min_wan med=2682.3 exit_amt_lt_entry_frac=0.482
+  portfolio_wan(=cap/0.125) p10=93.50 p25=137.33 med_typical=214.59
+  yearly_med_cap_wan 2021:16.60(n=3780) 2022:21.73(n=5047) 2023:20.06(n=4799) 2024:23.69(n=4380) 2025:43.31(n=5503) 2026:37.92(n=3833)
+[62] portfolio_full8days_wan n_dayseeds=24712 p10=55.63 p25=77.04 med=112.47 (8x当日最小槽,保守绑定口径)
+[548] funnel raw=837 dedup180=835 mapped=835 window=637 lowcold=183
+[548] buyable=153 days=69 skips={'no_open': 0, 'st_en': 12, 'sealed': 1, 'lot0': 0, 'exit_void': 0, 'lowprice': 17}
+[548 epsTTM负转正 单只] funnel legs=153 amt_ok=153 amt_missing=0
+  cap_single_wan p10=21.65 p25=36.24 med=61.87 p75=129.44 p90=317.26 mean=153.51 min=10.24
+  cap_entry_only_wan p10=29.28 p25=49.77 med=85.07
+  cap_crosscheck_CxVx100_wan med=59.58 p25=34.66 (近似口径对照)
+  amt_min_wan med=6186.8 exit_amt_lt_entry_frac=0.654
+  yearly_med_cap_wan 2021:35.05(n=14) 2022:63.39(n=26) 2023:63.69(n=46) 2024:33.48(n=18) 2025:95.94(n=15) 2026:85.80(n=34)
+[548 taken30seeds对照] funnel legs=870 amt_ok=870 amt_missing=0
+  cap_single_wan p10=15.63 p25=36.89 med=61.53 p75=150.38 p90=533.61 mean=222.02 min=10.80
+  cap_entry_only_wan p10=15.63 p25=52.65 med=81.74
+  cap_crosscheck_CxVx100_wan med=59.01 p25=36.64 (近似口径对照)
+  amt_min_wan med=6152.8 exit_amt_lt_entry_frac=0.582
+  yearly_med_cap_wan 2021:46.46(n=180) 2022:21.98(n=90) 2023:68.04(n=180) 2024:43.70(n=150) 2025:307.49(n=90) 2026:135.77(n=180)
+[632] funnel inc_plan=1707 sequence=98 dedup180=85 lowcold=49 window=49
+[632] buyable=35 days=30 skips={'no_open': 0, 'st_en': 6, 'sealed': 0, 'lot0': 0, 'exit_void': 0, 'lowprice': 8}
+[632 中标后增持 单只] funnel legs=35 amt_ok=35 amt_missing=0
+  cap_single_wan p10=40.69 p25=55.20 med=83.29 p75=154.45 p90=510.36 mean=358.62 min=17.50
+  cap_entry_only_wan p10=56.14 p25=74.09 med=123.84
+  cap_crosscheck_CxVx100_wan med=81.77 p25=47.67 (近似口径对照)
+  amt_min_wan med=8329.1 exit_amt_lt_entry_frac=0.771
+  yearly_med_cap_wan 2021:72.35(n=1) 2022:84.31(n=6) 2023:101.99(n=10) 2024:63.71(n=9) 2025:145.45(n=4) 2026:95.82(n=5)
+[632 taken30seeds对照] funnel legs=780 amt_ok=780 amt_missing=0
+  cap_single_wan p10=40.40 p25=57.18 med=96.64 p75=162.83 p90=541.18 mean=441.16 min=17.50
+  cap_entry_only_wan p10=60.44 p25=82.44 med=186.05
+  cap_crosscheck_CxVx100_wan med=82.68 p25=53.74 (近似口径对照)
+  amt_min_wan med=9664.3 exit_amt_lt_entry_frac=0.867
+  yearly_med_cap_wan 2021:72.35(n=30) 2022:98.48(n=150) 2023:142.18(n=240) 2024:63.71(n=150) 2025:128.06(n=90) 2026:130.40(n=120)
+[PAPER] 62单槽(组合1万->槽1250元) med_cap_wan=26.82 = stake x214.6; stake_participation_at_med_amt=0.0047%
+[PAPER] 548单只1万 med_cap_wan=61.87 = stake x61.9; stake_participation_at_med_amt=0.0162%
+[PAPER] 632单只1万 med_cap_wan=83.29 = stake x83.3; stake_participation_at_med_amt=0.0120%
+NOTE capacity is arithmetic at 1% participation on entry/exit-day amount; intraday/queue/impact beyond 1% rule = 未核实; paper HOLD 0/30 all three
+formal_pass=0 (只估容量;不改冻结/不立过滤/新增试验0,不报过线)
