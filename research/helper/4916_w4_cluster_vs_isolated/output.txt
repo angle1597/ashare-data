@@ -1,0 +1,89 @@
+HELPER 4916 W4 isolated (n=1/day) vs cluster (n>=2/day), h=1,5
+data=/home/hatch/workspace/data-3y/ashare_mainboard_daily_20231212_20261211.csv.gz
+sha256=64e1b1694c28490b6a6f72112ba4a1d6ea826df81d35f464fe195be243c8caa1
+rows=2319620 codes=3282 range=2023-12-12..2026-12-15 isST_missing=15957
+
+FUNNEL
+stage1 t-1 limit-approx(>=9.8%), t-2/t-3 no limit: 31315
+stage2 pos60(t-1)<=0.5 (NaN dropped, nan_in_stage1=2593): 6386
+stage3 open_gap in [-4%,-3%]: 128
+stage4 entry isST==0 (missing fail-closed, missing_in_stage3=3) and open>=3: 111
+FINAL=111 (assert 111 OK) signal_days=86 range=2024-04-19..2026-12-04
+signals_per_day distribution: {1: 66, 2: 16, 3: 3, 4: 1}
+group isolated: trades=66 days=66
+group cluster: trades=45 days=20
+
+TRIALS: 2 groups x 2 holding periods = 4 combos (pre-listed, no threshold scan)
+NOTE cluster signals share entry days -> not independent; effective n closer to days than trades.
+
+=== h=1 (exit close t+1, limit-down deferral max +5) ===
+trades_with_exit=111 deferred_trades=2 defer_days_total=3 drops=0
+
+-- isolated h=1: trades=66 days=66 range=2024-04-19..2026-12-02
+   cost=0.25% basket_days=66 basket_terminal=1.5271 maxDD=-0.2061
+   cost=0.50% basket_days=66 basket_terminal=1.2940 maxDD=-0.2316
+   cost=1.00% basket_days=66 basket_terminal=0.9280 maxDD=-0.2811
+   per-trade net0.5%: mean=0.0055 median=-0.0053 p10=-0.0581 p90=0.0826 winrate=0.4545
+   weekly t (net0.5%): n_weeks=52 weekly_mean=0.0010 t=0.130
+   control gross (eligible mean, signal-weighted, no deferral, approx): 0.0020 control_dates_used=66/66
+   diff per-trade gross-control=0.0085 net0.5-control=0.0035
+   weekly diff t (gross-control, approx): n_weeks=52 weekly_mean_diff=0.0045 t=0.617
+   seg 2024: trades=12 days=12 basket_terminal@0.5%=1.0311 maxDD=-0.0822 per-trade mean net0.5%=0.0037 median=-0.0032 winrate=0.5000
+   seg 2025-26: trades=54 days=54 basket_terminal@0.5%=1.2550 maxDD=-0.2316 per-trade mean net0.5%=0.0059 median=-0.0053 winrate=0.4444
+   seg 2025: trades=17 days=17 basket_terminal@0.5%=1.3341 maxDD=-0.1098 per-trade mean net0.5%=0.0187 median=0.0090 winrate=0.5294
+   seg 2026: trades=37 days=37 basket_terminal@0.5%=0.9407 maxDD=-0.2316 per-trade mean net0.5%=-0.0000 median=-0.0057 winrate=0.4054
+
+-- cluster h=1: trades=45 days=20 range=2024-04-24..2026-12-04
+   cost=0.25% basket_days=20 basket_terminal=0.8961 maxDD=-0.3543
+   cost=0.50% basket_days=20 basket_terminal=0.8523 maxDD=-0.3751
+   cost=1.00% basket_days=20 basket_terminal=0.7706 maxDD=-0.4147
+   per-trade net0.5%: mean=-0.0042 median=0.0020 p10=-0.1204 p90=0.0784 winrate=0.5333
+   weekly t (net0.5%): n_weeks=16 weekly_mean=-0.0062 t=-0.329
+   control gross (eligible mean, signal-weighted, no deferral, approx): 0.0094 control_dates_used=20/20
+   diff per-trade gross-control=-0.0086 net0.5-control=-0.0136
+   weekly diff t (gross-control, approx): n_weeks=16 weekly_mean_diff=-0.0067 t=-0.410
+   seg 2024: trades=4 days=2 basket_terminal@0.5%=1.0725 maxDD=-0.0455 per-trade mean net0.5%=0.0391 median=0.0020 winrate=0.5000
+   seg 2025-26: trades=41 days=18 basket_terminal@0.5%=0.7946 maxDD=-0.3751 per-trade mean net0.5%=-0.0084 median=0.0020 winrate=0.5366
+   seg 2025: trades=2 days=1 basket_terminal@0.5%=1.0136 maxDD=0.0000 per-trade mean net0.5%=0.0136 median=0.0136 winrate=1.0000
+   seg 2026: trades=39 days=17 basket_terminal@0.5%=0.7840 maxDD=-0.3751 per-trade mean net0.5%=-0.0095 median=0.0016 winrate=0.5128
+
+-- contrast h=1 net0.5% per-trade mean: isolated=0.0055 cluster=-0.0042 diff(iso-clu)=0.0097
+   weekly paired diff (iso-clu, weeks with both): n_weeks=9 mean_diff=0.0079 t=0.242 (approx; cluster trades non-independent)
+
+=== h=5 (exit close t+5, limit-down deferral max +5) ===
+trades_with_exit=111 deferred_trades=0 defer_days_total=0 drops=0
+
+-- isolated h=5: trades=66 days=66 range=2024-04-19..2026-12-02
+   cost=0.25% basket_days=66 basket_terminal=1.0518 maxDD=-0.4564
+   cost=0.50% basket_days=66 basket_terminal=0.8913 maxDD=-0.4712
+   cost=1.00% basket_days=66 basket_terminal=0.6392 maxDD=-0.5605
+   per-trade net0.5%: mean=0.0030 median=-0.0097 p10=-0.1044 p90=0.1037 winrate=0.4545
+   weekly t (net0.5%): n_weeks=52 weekly_mean=0.0035 t=0.243
+   control gross (eligible mean, signal-weighted, no deferral, approx): 0.0034 control_dates_used=66/66
+   diff per-trade gross-control=0.0046 net0.5-control=-0.0004
+   weekly diff t (gross-control, approx): n_weeks=52 weekly_mean_diff=0.0055 t=0.407
+   seg 2024: trades=12 days=12 basket_terminal@0.5%=0.9716 maxDD=-0.1544 per-trade mean net0.5%=0.0005 median=-0.0149 winrate=0.4167
+   seg 2025-26: trades=54 days=54 basket_terminal@0.5%=0.9173 maxDD=-0.4712 per-trade mean net0.5%=0.0036 median=-0.0068 winrate=0.4630
+   seg 2025: trades=17 days=17 basket_terminal@0.5%=0.8923 maxDD=-0.3240 per-trade mean net0.5%=-0.0023 median=0.0041 winrate=0.5294
+   seg 2026: trades=37 days=37 basket_terminal@0.5%=1.0280 maxDD=-0.4712 per-trade mean net0.5%=0.0063 median=-0.0135 winrate=0.4324
+
+-- cluster h=5: trades=45 days=20 range=2024-04-24..2026-12-04
+   cost=0.25% basket_days=20 basket_terminal=0.8347 maxDD=-0.4453
+   cost=0.50% basket_days=20 basket_terminal=0.7938 maxDD=-0.4509
+   cost=1.00% basket_days=20 basket_terminal=0.7177 maxDD=-0.4626
+   per-trade net0.5%: mean=-0.0071 median=-0.0091 p10=-0.1457 p90=0.1199 winrate=0.4444
+   weekly t (net0.5%): n_weeks=16 weekly_mean=-0.0137 t=-0.603
+   control gross (eligible mean, signal-weighted, no deferral, approx): 0.0166 control_dates_used=20/20
+   diff per-trade gross-control=-0.0187 net0.5-control=-0.0237
+   weekly diff t (gross-control, approx): n_weeks=16 weekly_mean_diff=-0.0166 t=-0.884
+   seg 2024: trades=4 days=2 basket_terminal@0.5%=0.9640 maxDD=-0.1107 per-trade mean net0.5%=-0.0134 median=-0.0187 winrate=0.5000
+   seg 2025-26: trades=41 days=18 basket_terminal@0.5%=0.8235 maxDD=-0.4509 per-trade mean net0.5%=-0.0065 median=-0.0091 winrate=0.4390
+   seg 2025: trades=2 days=1 basket_terminal@0.5%=0.9398 maxDD=0.0000 per-trade mean net0.5%=-0.0602 median=-0.0602 winrate=0.0000
+   seg 2026: trades=39 days=17 basket_terminal@0.5%=0.8763 maxDD=-0.4509 per-trade mean net0.5%=-0.0038 median=-0.0058 winrate=0.4615
+
+-- contrast h=5 net0.5% per-trade mean: isolated=0.0030 cluster=-0.0071 diff(iso-clu)=0.0102
+   weekly paired diff (iso-clu, weeks with both): n_weeks=9 mean_diff=0.0022 t=0.126 (approx; cluster trades non-independent)
+
+SEGMENTS NOTE: data starts 2023-12-12, 2021-23 segment impossible/HOLD; 2024 left-truncated by pos60 warm-up. Rolling OOS: HOLD.
+Universe: mainboard file as given; delisted inclusion / true seal unverified (limit approx by close>=9.8%).
+formal_pass=0
