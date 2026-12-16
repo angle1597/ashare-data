@@ -6323,28 +6323,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5662. 本批汇总：5658-5661打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5662_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 06:57 5658-5661全打勾无新过线62/548/632纸面HOLD 0/30 DAILY已更新,formal_pass=0（5662_task）
 
 ## 续写 5663-5667（2026-12-17 06:57，实证续批）
-5663. 09:32账本真写入口副本干跑：5658写入口缺口的append+日期级守卫接线副本设计与干跑验收，只干跑不真抓不写源账本。交付 research/helper/5663_task/（report.md+run.py+output.txt，按P2固定表）
-5664. 巨潮双分类沪市交叉漏检实证：5659双分类(特别处理和退市+风险提示)对5656五只样本交叉核对漏检/重复，403/429立停，不回填不解冻。交付 research/helper/5664_task/（report.md+run.py+output.txt，按P2固定表）
-5665. 腾讯amount/turnover扩样探活：5660源扩至冷门/ST样本5只查缺口期字段与耗时，403/429立停，不回填不解冻。交付 research/helper/5665_task/（report.md+run.py+output.txt，按P2固定表）
-5666. 632补数快照前置清单：5661 E01/E10双闸的现有16643行快照/hash/回滚清单核对，只清单不执行回填不dispatch。交付 research/helper/5666_task/（report.md+run.py+output.txt，按P2固定表）
-5667. 本批汇总：5663-5666打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5667_task/（report.md+run.py+output.txt，按P2固定表）
-5668. 62冷门池纸面跟踪周报：汇总近两周09:32纸面信号：命中/未命中、买不进剔除、T+1净值，不回填。交付 research/helper/5668_task/（report.md+run.py+output.txt，按P2固定表）
-5669. 冷门池参数邻域：62规则阈值(价格≥3元、财报口径、封死判定)各±1档的终值中位与t值，三档成本。交付 research/helper/5669_task/（report.md+run.py+output.txt，按P2固定表）
-5670. 冷门池滑点压力：成交价加0.3/0.5/1%滑点后终值与回撤，两段分别报。交付 research/helper/5670_task/（report.md+run.py+output.txt，按P2固定表）
-5671. 冷门池资金容量：按5万/20万/100万单笔占当日成交额比例，估可成交率与冲击成本。交付 research/helper/5671_task/（report.md+run.py+output.txt，按P2固定表）
-5672. 冷门池滚动样本外：12个月训练/3个月测试滚动，逐窗口净值与胜率。交付 research/helper/5672_task/（report.md+run.py+output.txt，按P2固定表）
-5673. 冷门池逐年与退市拖累：逐年收益、含退市票占比及其对终值的拖累。交付 research/helper/5673_task/（report.md+run.py+output.txt，按P2固定表）
-5674. 随机对照组复核：同候选数随机抽主板票1000次，给出62规则收益的分位数。交付 research/helper/5674_task/（report.md+run.py+output.txt，按P2固定表）
-5675. 涨停封死买不进剔除敏感性：开盘即封死/盘中封死/尾盘封死三种剔除口径对比。交付 research/helper/5675_task/（report.md+run.py+output.txt，按P2固定表）
-5676. 最近财报不亏口径对照：用净利润/扣非净利润/营收三口径，比较过滤效果。交付 research/helper/5676_task/（report.md+run.py+output.txt，按P2固定表）
-5677. 持有期扫描：T+1后持有3/5/10/20日的终值、t值、回撤。交付 research/helper/5677_task/（report.md+run.py+output.txt，按P2固定表）
-5678. 止损止盈规则扫描：-5/-8/-10%止损与+15/+20%止盈，含跌停卖不出处理。交付 research/helper/5678_task/（report.md+run.py+output.txt，按P2固定表）
-5679. 大盘择时过滤：指数在20/60日线上下分别统计，两段是否稳定。交付 research/helper/5679_task/（report.md+run.py+output.txt，按P2固定表）
-5680. 行业集中度检查：候选按行业分布，剔除单一行业>30%的月份后结果。交付 research/helper/5680_task/（report.md+run.py+output.txt，按P2固定表）
-5681. 市值分层：按流通市值三分位分段，看收益是否只来自微盘。交付 research/helper/5681_task/（report.md+run.py+output.txt，按P2固定表）
-5682. 换手率分层：按前5日换手率分层，查拥挤度影响。交付 research/helper/5682_task/（report.md+run.py+output.txt，按P2固定表）
-5683. 季节与月份效应：逐月/春节前后/年报季收益，判断是否偶然。交付 research/helper/5683_task/（report.md+run.py+output.txt，按P2固定表）
-5684. 多重检验校正：累计已测规则数，做Bonferroni/FDR校正后t值仍显著与否。交付 research/helper/5684_task/（report.md+run.py+output.txt，按P2固定表）
-5685. 已证伪方向清单：汇总5000号以来被证伪的方向及证据路径，避免重复。交付 research/helper/5685_task/（report.md+run.py+output.txt，按P2固定表）
-5686. 考题复跑K1K2：用当前数据重算K1约0.22%与K2主板等权终值约1.41-1.44倍，说明偏差。交付 research/helper/5686_task/（report.md+run.py+output.txt，按P2固定表）
-5687. 本批汇总：打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5687_task/（report.md+run.py+output.txt，按P2固定表）
+5663. 09:32账本真写入口副本干跑：5658写入口缺口的append+日期级守卫接线副本设计与干跑验收，只干跑不真抓不写源账本。交付 research/helper/5663_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 07:07 写入口append_0932副本干跑21/21(ACCEPT6/REJECT15)入口未武装源SHA不变,formal_pass=0（5663_task）
+5664. 巨潮双分类沪市交叉漏检实证：5659双分类(特别处理和退市+风险提示)对5656五只样本交叉核对漏检/重复，403/429立停，不回填不解冻。交付 research/helper/5664_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 07:07 双分类必需非冗余事件并集22条A14/B8重复0单查漏36.4%/63.6%不回填HOLD维持,formal_pass=0（5664_task）
+5665. 腾讯amount/turnover扩样探活：5660源扩至冷门/ST样本5只查缺口期字段与耗时，403/429立停，不回填不解冻。交付 research/helper/5665_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 07:07 腾讯系冷门/ST扩样5/5命中缺口30/30行amount/turnover非空单只均22.92s全量限流未核实HOLD维持,formal_pass=0（5665_task）
+5666. 632补数快照前置清单：5661 E01/E10双闸的现有16643行快照/hash/回滚清单核对，只清单不执行回填不dispatch。交付 research/helper/5666_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 07:07 16643行基准定版双hash,E01快照6条+E10回滚7条清单齐只清单未执行线上一致性未核实,formal_pass=0（5666_task）
+5667. 本批汇总：5663-5666打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5667_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 07:07 5663-5666全打勾无新过线62/548/632纸面HOLD 0/30 DAILY已更新,formal_pass=0（5667_task）
+
+## 续写 5668-5672（2026-12-17 07:07，实证续批）
+5668. 09:32写入口武装前实证：5663 append_0932() 武装条件/strict_one_per_date两分支与源路径安全闩解除清单副本干跑，只干跑不武装不写源账本。交付 research/helper/5668_task/（report.md+run.py+output.txt，按P2固定表）
+5669. 巨潮B独有事件正文生效日实证：5664 B独有非锚点7条抽正文核公告日vs生效日，403/429立停，不回填不解冻。交付 research/helper/5669_task/（report.md+run.py+output.txt，按P2固定表）
+5670. 腾讯amount/turnover全量可行性实证：5665单只22.92s下分批/并发/限流守卫设计与小批10只计时探活，403/429立停，不全量不回填。交付 research/helper/5670_task/（report.md+run.py+output.txt，按P2固定表）
+5671. 632 E01快照线上核对实证：5666清单下只读核Release线上资产与本地16643行hash一致性方法与实核，403/429立停，不dispatch不回填。交付 research/helper/5671_task/（report.md+run.py+output.txt，按P2固定表）
+5672. 本批汇总：5668-5671打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5672_task/（report.md+run.py+output.txt，按P2固定表）
