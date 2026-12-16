@@ -5644,8 +5644,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5141. 本批汇总：5137-5140打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5141_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 15:32 5137-5140全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5141_task）
 
 ## 续写 5142-5146（2026-12-16 15:32）
-5142. amt_ratio极端笔剔除后三段ρ审计（续5137）：逐段剔负协方差top1/top2后ρ与全池对照，只审计不立过滤。交付 research/helper/5142_task/（report.md+run.py+output.txt，按P2固定表）
-5143. 双同档负和单笔主导审计（续5138）：sh603739一笔占负和构成与剔后正负对照，只审计不立过滤。交付 research/helper/5143_task/（report.md+run.py+output.txt，按P2固定表）
-5144. 剔2026组分位差MC误差审计（续5139）：分位差与配对MC SE构成及B/C池并列，只审计，未校正多重检验。交付 research/helper/5144_task/（report.md+run.py+output.txt，按P2固定表）
-5145. 小槽两笔同槽历史因子逐年构成审计（续5140）：槽7/槽5逐年因子与入场cap构成，只审计。交付 research/helper/5145_task/（report.md+run.py+output.txt，按P2固定表）
-5146. 本批汇总：5142-5145打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5146_task/（report.md+run.py+output.txt，按P2固定表）
+5142. amt_ratio极端笔剔除后三段ρ审计（续5137）：逐段剔负协方差top1/top2后ρ与全池对照，只审计不立过滤。交付 research/helper/5142_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 15:47 剔负协方差top1三段仍同负(-0.1538/-0.2667/-0.1905)、剔top1+top2基本归零(-0.0769/-0.0476/+0.0000) vs全池ρ=+0.0052,同负量级由每段2笔极端秩对位主导(top2占负协方差45.73%/68.57%/57.14%)不立过滤,formal_pass=0（5142_task）
+5143. 双同档负和单笔主导审计（续5138）：sh603739一笔占负和构成与剔后正负对照，只审计不立过滤。交付 research/helper/5143_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 15:47 双同档负和-0.2877中sh603739一笔-0.1633占56.77%,剔之13笔组净和-0.0733翻正+0.0900但剔top3组仍-0.0676为负,单笔主导解释含top3口径负号不解释剔top3口径,formal_pass=0（5143_task）
+5144. 剔2026组分位差MC误差审计（续5139）：分位差与配对MC SE构成及B/C池并列，只审计，未校正多重检验。交付 research/helper/5144_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 15:47 六分位差配对MC SE同宽1.52-1.58pp,A两差与C vs剔2022(+2.60/+2.80/+2.80pp)B=1000下95%MC区间含0、B两差与C vs剔2024不含0,仅模拟分辨率非经济显著,未校正多重检验,formal_pass=0（5144_task）
+5145. 小槽两笔同槽历史因子逐年构成审计（续5140）：槽7/槽5逐年因子与入场cap构成，只审计。交付 research/helper/5145_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 15:47 槽7总log+0.2335系逐年|log|1.1092对冲残差(2023+0.4178靠sz002835一笔独撑)、槽5总log-0.2380几乎全由2024一档-0.3646宽基亏损簇造成非渐进衰减,formal_pass=0（5145_task）
+5146. 本批汇总：5142-5145打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5146_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 15:47 5142-5145全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5146_task）
+
+## 续写 5147-5151（2026-12-16 15:47）
+5147. amt_ratio剔top2后三段残余构成审计（续5142）：剔负协方差top1+top2后三段剩余笔胜负/净均/自然档构成与全池对照，只审计不立过滤。交付 research/helper/5147_task/（report.md+run.py+output.txt，按P2固定表）
+5148. sh603739剔后2024格残余审计（续5143）：2024年格余2笔与同档正笔逐笔对照及负和残余构成，只审计不立过滤。交付 research/helper/5148_task/（report.md+run.py+output.txt，按P2固定表）
+5149. MC含0三差B外推解析核对（续5144）：所需B外推公式与SE∝1/√B缩放构成、B/C池并列，只审计，未校正多重检验。交付 research/helper/5149_task/（report.md+run.py+output.txt，按P2固定表）
+5150. 槽7单笔独撑与槽5亏簇对照审计（续5145）：sz002835一笔对槽7-2023与槽5-2024四笔亏簇的因子贡献对照，只审计。交付 research/helper/5150_task/（report.md+run.py+output.txt，按P2固定表）
+5151. 本批汇总：5147-5150打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5151_task/（report.md+run.py+output.txt，按P2固定表）
