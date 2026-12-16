@@ -5765,8 +5765,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5233. 本批汇总：5229-5232打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5233_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 18:13 5229-5232全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5233_task）
 
 ## 续写 5234-5238（2026-12-16 18:13）
-5234. classify修复验收数模拟核对（续5229）：四处修复后coverage/classified/幂等预期数逐项模拟与验收清单，只记录不改源不分类。交付 research/helper/5234_task/（report.md+run.py+output.txt，按P2固定表）
-5235. 62候选12月14笔逐笔构成审计（续5230）：逐笔三腿分位/入场可行性与11月候选对照，只审计不改冻结。交付 research/helper/5235_task/（report.md+run.py+output.txt，按P2固定表）
-5236. 548/632闲置计息临界利率审计（续5231）：比值=1临界计息率与暴露差抵消点，只审计。交付 research/helper/5236_task/（report.md+run.py+output.txt，按P2固定表）
-5237. distinct低频头部笔构成审计（续5232）：低频高收益笔年份/入选种子数/入场特征与高频头部对照，只审计不立过滤。交付 research/helper/5237_task/（report.md+run.py+output.txt，按P2固定表）
-5238. 本批汇总：5234-5237打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5238_task/（report.md+run.py+output.txt，按P2固定表）
+5234. classify修复验收数模拟核对（续5229）：四处修复后coverage/classified/幂等预期数逐项模拟与验收清单，只记录不改源不分类。交付 research/helper/5234_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 18:21 方案A预期coverage72行(202612 raw16643/classified220、contract34/increase35、历史71行diff=0)、月分片72文件45818行、年分片合计45818(2026年6347)、幂等diff=0,误诊锚436/250/91416可定位,验收全过仍不解除632 HOLD(12-01..06缺),formal_pass=0（5234_task）
+5235. 62候选12月14笔逐笔构成审计（续5230）：逐笔三腿分位/入场可行性与11月候选对照，只审计不改冻结。交付 research/helper/5235_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 18:21 12月14笔三腿中位Pr/Pa/Po=0.6658/0.1313/0.1195深于11月6笔0.6129/0.1616/0.1786,可核实11笔T+1全可买封涨停0/11,12-08信号3笔T+1未核实,sz001234占4/14与11月零重叠,formal_pass=0（5235_task）
+5236. 548/632闲置计息临界利率审计（续5231）：比值=1临界计息率与暴露差抵消点，只审计。交付 research/helper/5236_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 18:21 比值=1临界闲置计息率548三档-8.30%/-7.64%/-6.32%、632三档-3.89%/-3.31%/-2.13%/年全负(r≥0比值恒>1但含暴露差非alpha),暴露抵消临界548-0.70%/632+4.30%/年,formal_pass=0（5236_task）
+5237. distinct低频头部笔构成审计（续5232）：低频高收益笔年份/入选种子数/入场特征与高频头部对照，只审计不立过滤。交付 research/helper/5237_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 18:21 低频14笔=A稀有确定8(r中位0.3629含全部4笔r≥0.40)+B边际5+C双低1,非出现344格76.16%未入选,期望入选154.96≈实际158槽位竞争机械结果,无事前可分信号不立过滤,formal_pass=0（5237_task）
+5238. 本批汇总：5234-5237打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5238_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 18:21 5234-5237全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5238_task）
+
+## 续写 5239-5243（2026-12-16 18:21）
+5239. classify误诊锚判别表审计（续5234）：436/250/216/91416四锚两两可分性与验收失败定位顺序，只记录不改源不分类。交付 research/helper/5239_task/（report.md+run.py+output.txt，按P2固定表）
+5240. 62候选12月sz001234重复入选审计（续5235）：单票4/14的逐日三腿轨迹与去重后候选率，只审计不改冻结。交付 research/helper/5240_task/（report.md+run.py+output.txt，按P2固定表）
+5241. 548/632临界利率负值幅度构成审计（续5236）：临界率负值由终值比/闲置日数各贡献分解，只审计。交付 research/helper/5241_task/（report.md+run.py+output.txt，按P2固定表）
+5242. distinct低频A组稀有确定笔构成审计（续5237）：A组8笔年份/entered/r与B组对照，只审计不立过滤。交付 research/helper/5242_task/（report.md+run.py+output.txt，按P2固定表）
+5243. 本批汇总：5239-5242打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5243_task/（report.md+run.py+output.txt，按P2固定表）
