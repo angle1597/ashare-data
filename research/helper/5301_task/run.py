@@ -1,0 +1,171 @@
+#!/usr/bin/env python3
+"""5301 单事件依赖奇偶两半读数(续5296):548去600641后奇/偶两半终值与五线读数. 只审计.
+不改冻结、不立过滤、不扫阈值、不报过线 formal_pass=0(去事件审计变体非策略;两半读数
+ 仅为依赖度量,不构成过线判定,报告门槛分半程序不适用于审计变体).
+口径复用5296/冻结18w-work/548_qturn_lowcold.py: build(5)+basket(单票序贯非重叠,种子0-29);
+奇偶分半=冻结build(5,parity):事件股票代码末位奇偶过滤事件池后同种子重跑basket
+ (parity=1奇/parity=0偶);随机对照沿冻结evaluate:全池control(5)种子1000-1029,
+ 两半共用同一对照中位(对照不按奇偶过滤,与冻结split_half一致).
+变体:基线两半 vs 去600641两半(池剔除重跑:从对应半池剔除600641唯一事件,允许替补).
+ 600641末位1属奇半,偶半池应逐事件不变->断言偶半taken逐种子全同、全部读数逐位相同.
+对账断言:全池基线中位1.9259、全池去600641中位1.6383(5296);奇偶两池事件数和=153、
+ 不交、并集=全池.
+五线定义(548冻结evaluate逐字,@0.5%):①篮子中位>1.44;②两段(入场年2021-23/2024-26
+ 逐笔因子连乘、种子中位)均>1;③种子p10>1;④随机对照增量(中位-对照中位)>0.2;
+ ⑤重抽p10>1(冻结boot:每种子500次有放回重抽taken因子,池化).
+成本三档0.25/0.5/1%逐笔因子1+f*(r-cost). MDD=种子日曲线MDD中位.
+周t=中位曲线周log收益t及对主板等权代理(5200 mret)周log差t,同5296口径.
+滚动样本外未跑=未核实;纸面0/30."""
+import datetime as dt
+import numpy as np
+from collections import defaultdict, Counter
+
+COSTS=[0.0025,0.005,0.01]
+def mdd(c): c=np.asarray(c,float); return float((c/np.maximum.accumulate(c)-1).min())
+def tstat(x): x=np.asarray(x,float); return float(x.mean()/(x.std(ddof=1)/np.sqrt(len(x))))
+def q(v): v=np.asarray(v,float); return np.median(v),np.percentile(v,10),np.percentile(v,90)
+
+# ---------- 5200 panel prefix (only for EQW proxy mret / window, as 5296) ----------
+src=open('/home/hatch/workspace/5200_task/run.py').read(); g={}
+exec(src[:src.index('def run(')],g)
+days5200,mret=g['days'],g['mret']
+s=days5200.index('2021-01-04'); e=days5200.index('2026-11-30'); win=days5200[s:e+1]
+print(f"FUNNEL panel={len(g['syms'])} mainboard={int(g['main'].sum())} mask_stockdays={int(g['mask'].sum())} window={win[0]}..{win[-1]} trading_days={len(win)}")
+
+# ---------- 548 frozen ----------
+s2=open('/home/hatch/workspace/18w-work/548_qturn_lowcold.py').read(); gg={}
+exec(s2[:s2.index('out=dict(funnel=funnel')],gg)
+days=gg['days']; assert days[s:e+1]==win
+build,control,basket,Cf,O=gg['build'],gg['control'],gg['basket'],gg['Cf'],gg['O']
+by5,sk5=build(5); by_odd,sk_odd=build(5,parity=1); by_even,sk_even=build(5,parity=0)
+ctrl5=control(5)
+
+def events(by): return [x for v in by.values() for x in v]
+def ekey(x): return (x['i'],x['en'])
+ev_full,ev_odd,ev_even=events(by5),events(by_odd),events(by_even)
+target=[x for x in ev_full if x['sym'][-6:]=='600641']
+print(f"[548-pool] full events={len(ev_full)} days={len(by5)} odd events={len(ev_odd)} days={len(by_odd)} even events={len(ev_even)} days={len(by_even)} "
+      f"odd+even={len(ev_odd)+len(ev_even)} disjoint={not (set(map(ekey,ev_odd))&set(map(ekey,ev_even)))} "
+      f"union_eq_full={set(map(ekey,ev_odd))|set(map(ekey,ev_even))==set(map(ekey,ev_full))}")
+assert len(ev_odd)+len(ev_even)==len(ev_full)==153
+assert not (set(map(ekey,ev_odd))&set(map(ekey,ev_even)))
+assert set(map(ekey,ev_odd))|set(map(ekey,ev_even))==set(map(ekey,ev_full))
+assert all(int(x['sym'][-1])%2==1 for x in ev_odd) and all(int(x['sym'][-1])%2==0 for x in ev_even)
+assert len(target)==1 and int(target[0]['sym'][-1])%2==1
+print(f"[548-target] 600641 last_digit={target[0]['sym'][-1]} parity=odd entry={target[0]['date']} exit={days[target[0]['ex']]} "
+      f"f={target[0]['f']:.4f} r={target[0]['r']:+.4f} in_odd_pool={ekey(target[0]) in set(map(ekey,ev_odd))} in_even_pool={ekey(target[0]) in set(map(ekey,ev_even))} "
+      f"same_day_candidates_full={len(by5[target[0]['en']])} same_day_candidates_odd={len(by_odd[target[0]['en']])}")
+
+def minus(by):
+    out={t:[x for x in lst if x['sym'][-6:]!='600641'] for t,lst in by.items()}
+    return {t:lst for t,lst in out.items() if lst}
+by_full_m,by_odd_m,by_even_m=minus(by5),minus(by_odd),minus(by_even)
+print(f"[548-minus-pool] full events={len(events(by_full_m))} days={len(by_full_m)} odd events={len(events(by_odd_m))} days={len(by_odd_m)} "
+      f"even events={len(events(by_even_m))} days={len(by_even_m)} even_pool_unchanged={events(by_even_m)==ev_even and by_even_m==by_even}")
+assert len(events(by_full_m))==152 and len(events(by_odd_m))==len(ev_odd)-1
+assert by_even_m==by_even  # 600641 odd -> even pool identical, event by event
+
+def curves548(seed_trades):
+    curves=np.ones((30,3,e-s+1))
+    for si,trades in enumerate(seed_trades):
+        for ci,cost in enumerate(COSTS):
+            eq=curves[si,ci]; cap=1.0; pos=s
+            for x in trades:
+                en,ex,i=x['en'],x['ex'],x['i']; eq[pos-s:en-s]=cap
+                for t in range(en,ex): eq[t-s]=cap*(1+x['f']*(Cf[t,i]/O[en,i]-1))
+                cap*=1+x['f']*(x['r']-cost); eq[ex-s]=cap; pos=ex+1
+            eq[pos-s:]=cap
+    return curves
+
+def weekly(curve_med):
+    lr=np.diff(np.log(curve_med)); wk=defaultdict(float); wkm=defaultdict(float)
+    for t,d in enumerate(win[1:]):
+        k=dt.date.fromisoformat(d).isocalendar()[:2]; wk[k]+=lr[t]; wkm[k]+=np.log1p(mret[s+1+t])
+    keys=sorted(wk); a=np.array([wk[k] for k in keys]); b=np.array([wkm[k] for k in keys])
+    return len(keys),tstat(a),tstat(a-b),float(np.exp(b.sum()))
+
+def seg_year_548(seed_trades):
+    out={}
+    for lab,fn in [('2021-23',lambda y:y<=2023),('2024-26',lambda y:y>=2024)]+[(str(y),lambda yy,y=y:yy==y) for y in range(2021,2027)]:
+        vals=[float(np.prod([1+x['f']*(x['r']-0.005) for x in tr if fn(x['yr'])])) if any(fn(x['yr']) for x in tr) else 1.0 for tr in seed_trades]
+        out[lab]=float(np.median(vals))
+    return out
+
+ctrl_runs=[basket(ctrl5,1000+sd) for sd in range(30)]
+ctrl_med=float(np.median([r['terminal'] for r in ctrl_runs]))
+print(f"[548-control] taken_med={np.median([len(r['trades']) for r in ctrl_runs]):.0f} term_med@0.5%={ctrl_med:.4f} (full-pool control, shared by both halves, frozen evaluate)")
+
+def report548(label,seed_trades):
+    curves=curves548(seed_trades); fin=curves[:,:,-1]; pooled=[x for tr in seed_trades for x in tr]
+    print(f"[{label}] pooled_taken={len(pooled)} per_seed_med={np.median([len(t) for t in seed_trades]):.0f} "
+          f"per_seed_min={min(len(t) for t in seed_trades)} per_seed_max={max(len(t) for t in seed_trades)} uniq_events={len(set(map(ekey,pooled)))}")
+    for ci,c in enumerate(COSTS):
+        med,p10,p90=q(fin[:,ci]); print(f"[{label} cost{c*100:.2f}%] term_med={med:.4f} p10={p10:.4f} p90={p90:.4f} "
+          f"mdd_seed_med={np.median([mdd(curves[si,ci]) for si in range(30)]):.4f}")
+    sy=seg_year_548(seed_trades)
+    fseg=gg['seg']([dict(trades=tr) for tr in seed_trades])
+    print(f"[{label} seg@0.5%] 2021-23={sy['2021-23']:.4f} 2024-26={sy['2024-26']:.4f} frozen_seg_check={fseg}")
+    print(f"[{label} year@0.5%] "+" ".join(f"{y}={sy[str(y)]:.4f}" for y in range(2021,2027))
+          +" taken_pooled_by_year="+" ".join(f"{y}:{sum(1 for x in pooled if x['yr']==y)}" for y in range(2021,2027)))
+    medcurve=np.median(curves[:,1,:],axis=0); nw,tw,tdiff,eqw_term=weekly(medcurve)
+    print(f"[{label} weekly@0.5%] n_wk={nw} t_own={tw:+.4f} t_excess_vs_EQWproxy={tdiff:+.4f} EQWproxy_term={eqw_term:.4f} medcurve_term={medcurve[-1]:.4f}")
+    med,p10,p90=q(fin[:,1]); bs=gg['boot']([dict(trades=tr) for tr in seed_trades]); inc=med-ctrl_med
+    lines=dict(median_gt_144=bool(med>1.44),segments_gt_1=bool(sy['2021-23']>1 and sy['2024-26']>1),
+               p10_gt_1=bool(p10>1),inc_gt_02=bool(inc>0.2),boot_gt_1=bool(bs['p10']>1))
+    print(f"[{label} FIVE-LINE@0.5%] median={med:.4f}(>1.44:{lines['median_gt_144']}) seg={sy['2021-23']:.4f}/{sy['2024-26']:.4f}(both>1:{lines['segments_gt_1']}) "
+          f"p10={p10:.4f}(>1:{lines['p10_gt_1']}) ctrl_med={ctrl_med:.4f} inc={inc:+.4f}(>0.2:{lines['inc_gt_02']}) "
+          f"boot_p10={bs['p10']:.4f} boot_med={bs['median']:.4f} boot_frac_lt1={bs['frac_lt_1']:.4f}(>1:{lines['boot_gt_1']}) pass_count={sum(lines.values())}/5 (reading only, formal_pass=0)")
+    return dict(med=float(med),p10=float(p10),p90=float(p90),sy=sy,tw=tw,tdiff=tdiff,lines=lines,boot=bs,inc=float(inc),
+                mdd=float(np.median([mdd(curves[si,1]) for si in range(30)])),
+                costs=[float(np.median(fin[:,ci])) for ci in range(3)])
+
+def substitutes(base_tr,minus_tr):
+    subs=Counter()
+    for b,m in zip(base_tr,minus_tr):
+        bset=set(map(ekey,b))
+        for x in m:
+            if ekey(x) not in bset: subs[(x['sym'][-6:],x['date'],round(x['r'],4))]+=1
+    return subs
+
+# full-pool reconciliation vs 5296
+full_tr=[basket(by5,sd)['trades'] for sd in range(30)]
+full_m_tr=[basket(by_full_m,sd)['trades'] for sd in range(30)]
+r_full=report548('548-full-base',full_tr); assert abs(r_full['med']-1.9259)<5e-4, r_full['med']
+r_full_m=report548('548-full-minus600641',full_m_tr); assert abs(r_full_m['med']-1.6383)<5e-4, r_full_m['med']
+print(f"[RECONCILE-5296] full base med={r_full['med']:.4f} (5296:1.9259) full minus med={r_full_m['med']:.4f} (5296:1.6383)")
+
+# parity halves: baseline and minus
+odd_tr=[basket(by_odd,sd)['trades'] for sd in range(30)]
+even_tr=[basket(by_even,sd)['trades'] for sd in range(30)]
+odd_m_tr=[basket(by_odd_m,sd)['trades'] for sd in range(30)]
+even_m_tr=[basket(by_even_m,sd)['trades'] for sd in range(30)]
+for lab,tr in [('full',full_tr),('odd',odd_tr),('even',even_tr)]:
+    print(f"[548-target-taken-{lab}] seeds_taken={sum(1 for t in tr if any(x['sym'][-6:]=='600641' for x in t))}/30 "
+          f"pooled={sum(1 for t in tr for x in t if x['sym'][-6:]=='600641')}")
+r_odd=report548('548-odd-base',odd_tr)
+r_even=report548('548-even-base',even_tr)
+r_odd_m=report548('548-odd-minus600641',odd_m_tr)
+r_even_m=report548('548-even-minus600641',even_m_tr)
+
+for lab,base_tr,minus_tr in [('full',full_tr,full_m_tr),('odd',odd_tr,odd_m_tr),('even',even_tr,even_m_tr)]:
+    subs=substitutes(base_tr,minus_tr)
+    print(f"[548-{lab}-minus substitutes] uniq={len(subs)} pooled={sum(subs.values())} "
+          +" ".join(f"{k[0]}@{k[1]} r={k[2]:+.4f} nseed={v}" for k,v in subs.most_common()))
+
+# even-half invariance: pool identical -> taken identical per seed -> every reading identical
+even_trades_identical=all([ekey(x) for x in a]==[ekey(x) for x in b] for a,b in zip(even_tr,even_m_tr))
+print(f"[EVEN-INVARIANCE] pool_identical={by_even_m==by_even} taken_identical_per_seed={even_trades_identical} "
+      f"med {r_even['med']:.4f}->{r_even_m['med']:.4f} p10 {r_even['p10']:.4f}->{r_even_m['p10']:.4f} "
+      f"seg {r_even['sy']['2021-23']:.4f}/{r_even['sy']['2024-26']:.4f}->{r_even_m['sy']['2021-23']:.4f}/{r_even_m['sy']['2024-26']:.4f} "
+      f"inc {r_even['inc']:+.4f}->{r_even_m['inc']:+.4f} boot_p10 {r_even['boot']['p10']:.4f}->{r_even_m['boot']['p10']:.4f}")
+assert even_trades_identical
+assert r_even['med']==r_even_m['med'] and r_even['p10']==r_even_m['p10'] and r_even['inc']==r_even_m['inc']
+assert r_even['boot']==r_even_m['boot'] and r_even['sy']==r_even_m['sy'] and r_even['lines']==r_even_m['lines']
+
+for lab,rb,rm in [('odd',r_odd,r_odd_m),('even',r_even,r_even_m),('full',r_full,r_full_m)]:
+    print(f"[548-{lab}-DELTA@0.5%] med {rb['med']:.4f}->{rm['med']:.4f} ratio={rm['med']/rb['med']:.4f} logdiff={np.log(rm['med']/rb['med']):+.4f} "
+          f"p10 {rb['p10']:.4f}->{rm['p10']:.4f} seg {rb['sy']['2021-23']:.4f}/{rb['sy']['2024-26']:.4f}->{rm['sy']['2021-23']:.4f}/{rm['sy']['2024-26']:.4f} "
+          f"inc {rb['inc']:+.4f}->{rm['inc']:+.4f} boot_p10 {rb['boot']['p10']:.4f}->{rm['boot']['p10']:.4f} "
+          f"pass_count {sum(rb['lines'].values())}/5->{sum(rm['lines'].values())}/5")
+print("NOTE parity halves of a removal variant are dependence audits, not strategies; no filter/threshold; "
+      "formal_pass=0; no pass claim regardless of half readings; rolling_OOS=UNVERIFIED(not run; paper 0/30)")
