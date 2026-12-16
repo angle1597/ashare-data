@@ -1,0 +1,121 @@
+input=/home/hatch/workspace/.crawl-tmp/run/ann/data/ann_202612.parquet sha256=31b20cd488fe63d91c3588333011e0350b7e86c031ffb1a844d923abfd3bf66b size=473173
+input=/home/hatch/workspace/goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/classify.py sha256=6d356e4b1cbb41ef1ced6fd902f93366007156542e6bea1a4b829bdbe4529dd7 size=7329
+input=/home/hatch/workspace/data-3y/ashare_mainboard_daily_20231212_20261211.csv.gz sha256=64e1b1694c28490b6a6f72112ba4a1d6ea826df81d35f464fe195be243c8caa1 size=88038092
+CATS={'ctrl_change': '控股权变更/实控人变更', 'earn_up': '业绩预增/扭亏', 'buyback': '回购方案', 'increase': '增持计划', 'contract': '重大合同', 'restructure': '资产重组'}
+entry=next_trading_day_open exit=close(entry+h) h=1,3,5 after_close_disclosure_assumption=UNVERIFIED
+costs=0.0025,0.005,0.01 net=gross-cost limit_approx=open_gain>=0.098 isST_missing=fail_closed_exclude
+
+funnel: raw=14682 -> classify_hits=372 -> dedup[art_code,code]=372 (given 372)
+funnel: audit_dedup[code,norm_title,notice_date]=189 (given 189) uniq_codes=128
+notice_date_counts=2026-12-07:7,2026-12-08:33,2026-12-09:26,2026-12-10:31,2026-12-11:12,2026-12-12:40,2026-12-14:7,2026-12-15:32,2026-12-16:1
+events ctrl_change  控股权变更/实控人变更 n=19 uniq_codes=14 code_date_pairs=15
+events earn_up      业绩预增/扭亏 n=0 uniq_codes=0 code_date_pairs=0
+events buyback      回购方案 n=46 uniq_codes=42 code_date_pairs=46
+events increase     增持计划 n=28 uniq_codes=27 code_date_pairs=28
+events contract     重大合同 n=30 uniq_codes=26 code_date_pairs=27
+events restructure  资产重组 n=66 uniq_codes=22 code_date_pairs=26
+segment_median_notice_date=2026-12-10 A(n<=2026-12-10)=97 B=92
+
+price_rows=2319620 calendar 2023-12-12..2026-12-15 trading_days=729
+price_day 2026-12-01 rows=3193 isST_known=3193 isST1=140
+price_day 2026-12-02 rows=3192 isST_known=3192 isST1=139
+price_day 2026-12-03 rows=3193 isST_known=3193 isST1=139
+price_day 2026-12-04 rows=3193 isST_known=3193 isST1=140
+price_day 2026-12-07 rows=3193 isST_known=3193 isST1=140
+price_day 2026-12-08 rows=3192 isST_known=3192 isST1=140
+price_day 2026-12-09 rows=3192 isST_known=0 isST1=0
+price_day 2026-12-10 rows=3192 isST_known=0 isST1=0
+price_day 2026-12-11 rows=3191 isST_known=0 isST1=0
+price_day 2026-12-14 rows=3191 isST_known=0 isST1=0
+price_day 2026-12-15 rows=3191 isST_known=0 isST1=0
+
+== funnel by hold (all 189 events) ==
+hold1: computable=4 censored_no_entry_day=33 no_entry_price_row=10 excluded_isST_missing_failclosed=141 excluded_isST1=1 excluded_prev_close_missing=0 excluded_entry_limitup_approx=0 censored_exit_beyond_data=0 censored_no_exit_price_row=0 | censored_independent=50/189 computable=4
+hold3: computable=4 censored_no_entry_day=33 no_entry_price_row=10 excluded_isST_missing_failclosed=141 excluded_isST1=1 excluded_prev_close_missing=0 excluded_entry_limitup_approx=0 censored_exit_beyond_data=0 censored_no_exit_price_row=0 | censored_independent=130/189 computable=4
+hold5: computable=4 censored_no_entry_day=33 no_entry_price_row=10 excluded_isST_missing_failclosed=141 excluded_isST1=1 excluded_prev_close_missing=0 excluded_entry_limitup_approx=0 censored_exit_beyond_data=0 censored_no_exit_price_row=0 | censored_independent=184/189 computable=4
+
+== category x hold ==
+ctrl_change 控股权变更/实控人变更 hold1 events=19 censored=7 excluded={'excluded_isST_missing_failclosed': 17, 'censored_no_entry_day': 2} | n=0
+ctrl_change 控股权变更/实控人变更 hold3 events=19 censored=17 excluded={'excluded_isST_missing_failclosed': 17, 'censored_no_entry_day': 2} | n=0
+ctrl_change 控股权变更/实控人变更 hold5 events=19 censored=19 excluded={'excluded_isST_missing_failclosed': 17, 'censored_no_entry_day': 2} | n=0
+earn_up 业绩预增/扭亏        hold1 events=0 censored=0 excluded={} | n=0
+earn_up 业绩预增/扭亏        hold3 events=0 censored=0 excluded={} | n=0
+earn_up 业绩预增/扭亏        hold5 events=0 censored=0 excluded={} | n=0
+buyback 回购方案           hold1 events=46 censored=5 excluded={'excluded_isST_missing_failclosed': 41, 'censored_no_entry_day': 5} | n=0
+buyback 回购方案           hold3 events=46 censored=27 excluded={'excluded_isST_missing_failclosed': 41, 'censored_no_entry_day': 5} | n=0
+buyback 回购方案           hold5 events=46 censored=46 excluded={'excluded_isST_missing_failclosed': 41, 'censored_no_entry_day': 5} | n=0
+increase 增持计划          hold1 events=28 censored=5 excluded={'excluded_isST_missing_failclosed': 20, 'censored_no_entry_day': 5, 'excluded_isST1': 1} | n=2 uniq_codes=2 gross_mean=-0.0092 gross_median=-0.0092 p10=-0.0352 p90=+0.0167 min=-0.0417 max=+0.0232 win_gross=0.500 net_median@0.25%=-0.0117 @0.5%=-0.0142 @1%=-0.0192 net_mean@0.5%=-0.0142 ctrl_mean=+0.0190 excess_mean=-0.0282 excess_median=-0.0282 DESCRIPTIVE_ONLY_n<10
+increase 增持计划          hold3 events=28 censored=18 excluded={'excluded_isST_missing_failclosed': 20, 'censored_no_entry_day': 5, 'excluded_isST1': 1} | n=2 uniq_codes=2 gross_mean=-0.0056 gross_median=-0.0056 p10=-0.0428 p90=+0.0315 min=-0.0521 max=+0.0408 win_gross=0.500 net_median@0.25%=-0.0081 @0.5%=-0.0106 @1%=-0.0156 net_mean@0.5%=-0.0106 ctrl_mean=+0.0398 excess_mean=-0.0454 excess_median=-0.0454 DESCRIPTIVE_ONLY_n<10
+increase 增持计划          hold5 events=28 censored=25 excluded={'excluded_isST_missing_failclosed': 20, 'censored_no_entry_day': 5, 'excluded_isST1': 1} | n=2 uniq_codes=2 gross_mean=-0.0499 gross_median=-0.0499 p10=-0.1433 p90=+0.0435 min=-0.1667 max=+0.0668 win_gross=0.500 net_median@0.25%=-0.0524 @0.5%=-0.0549 @1%=-0.0599 net_mean@0.5%=-0.0549 ctrl_mean=+0.0450 excess_mean=-0.0949 excess_median=-0.0949 DESCRIPTIVE_ONLY_n<10
+contract 重大合同          hold1 events=30 censored=11 excluded={'excluded_isST_missing_failclosed': 21, 'censored_no_entry_day': 9} | n=0
+contract 重大合同          hold3 events=30 censored=22 excluded={'excluded_isST_missing_failclosed': 21, 'censored_no_entry_day': 9} | n=0
+contract 重大合同          hold5 events=30 censored=30 excluded={'excluded_isST_missing_failclosed': 21, 'censored_no_entry_day': 9} | n=0
+restructure 资产重组       hold1 events=66 censored=22 excluded={'excluded_isST_missing_failclosed': 42, 'censored_no_entry_day': 12, 'no_entry_price_row': 10} | n=2 uniq_codes=2 gross_mean=+0.0025 gross_median=+0.0025 p10=-0.0185 p90=+0.0235 min=-0.0238 max=+0.0288 win_gross=0.500 net_median@0.25%=+0.0000 @0.5%=-0.0025 @1%=-0.0075 net_mean@0.5%=-0.0025 ctrl_mean=+0.0190 excess_mean=-0.0165 excess_median=-0.0165 DESCRIPTIVE_ONLY_n<10
+restructure 资产重组       hold3 events=66 censored=46 excluded={'excluded_isST_missing_failclosed': 42, 'censored_no_entry_day': 12, 'no_entry_price_row': 10} | n=2 uniq_codes=2 gross_mean=+0.0151 gross_median=+0.0151 p10=-0.0061 p90=+0.0364 min=-0.0114 max=+0.0417 win_gross=0.500 net_median@0.25%=+0.0126 @0.5%=+0.0101 @1%=+0.0051 net_mean@0.5%=+0.0101 ctrl_mean=+0.0398 excess_mean=-0.0246 excess_median=-0.0246 DESCRIPTIVE_ONLY_n<10
+restructure 资产重组       hold5 events=66 censored=64 excluded={'excluded_isST_missing_failclosed': 42, 'censored_no_entry_day': 12, 'no_entry_price_row': 10} | n=2 uniq_codes=2 gross_mean=+0.0165 gross_median=+0.0165 p10=-0.0037 p90=+0.0367 min=-0.0088 max=+0.0417 win_gross=0.500 net_median@0.25%=+0.0140 @0.5%=+0.0115 @1%=+0.0065 net_mean@0.5%=+0.0115 ctrl_mean=+0.0450 excess_mean=-0.0285 excess_median=-0.0285 DESCRIPTIVE_ONLY_n<10
+ALL_pooled             hold1 events=189 censored=50 excluded={'excluded_isST_missing_failclosed': 141, 'censored_no_entry_day': 33, 'no_entry_price_row': 10, 'excluded_isST1': 1} | n=4 uniq_codes=4 gross_mean=-0.0034 gross_median=-0.0003 p10=-0.0363 p90=+0.0271 min=-0.0417 max=+0.0288 win_gross=0.500 net_median@0.25%=-0.0028 @0.5%=-0.0053 @1%=-0.0103 net_mean@0.5%=-0.0084 ctrl_mean=+0.0190 excess_mean=-0.0224 excess_median=-0.0193 DESCRIPTIVE_ONLY_n<10
+ALL_pooled             hold3 events=189 censored=130 excluded={'excluded_isST_missing_failclosed': 141, 'censored_no_entry_day': 33, 'no_entry_price_row': 10, 'excluded_isST1': 1} | n=4 uniq_codes=4 gross_mean=+0.0047 gross_median=+0.0147 p10=-0.0399 p90=+0.0414 min=-0.0521 max=+0.0417 win_gross=0.500 net_median@0.25%=+0.0122 @0.5%=+0.0097 @1%=+0.0047 net_mean@0.5%=-0.0003 ctrl_mean=+0.0398 excess_mean=-0.0350 excess_median=-0.0251 DESCRIPTIVE_ONLY_n<10
+ALL_pooled             hold5 events=189 censored=184 excluded={'excluded_isST_missing_failclosed': 141, 'censored_no_entry_day': 33, 'no_entry_price_row': 10, 'excluded_isST1': 1} | n=4 uniq_codes=4 gross_mean=-0.0167 gross_median=+0.0165 p10=-0.1193 p90=+0.0593 min=-0.1667 max=+0.0668 win_gross=0.500 net_median@0.25%=+0.0140 @0.5%=+0.0115 @1%=+0.0065 net_mean@0.5%=-0.0217 ctrl_mean=+0.0450 excess_mean=-0.0617 excess_median=-0.0285 DESCRIPTIVE_ONLY_n<10
+
+== control universes used ==
+control entry=2026-12-08 exit=2026-12-09 universe_n=3048 equal_weight_mean=+0.0190 median_stock=+0.0157
+control entry=2026-12-08 exit=2026-12-11 universe_n=3048 equal_weight_mean=+0.0398 median_stock=+0.0364
+control entry=2026-12-08 exit=2026-12-15 universe_n=3048 equal_weight_mean=+0.0450 median_stock=+0.0413
+
+== computable event detail ==
+001365 increase     notice=2026-12-07 entry=2026-12-08 exit=2026-12-09 hold1 gross=+0.0232 ctrl=+0.0190 excess=+0.0042
+001365 increase     notice=2026-12-07 entry=2026-12-08 exit=2026-12-11 hold3 gross=+0.0408 ctrl=+0.0398 excess=+0.0010
+001365 increase     notice=2026-12-07 entry=2026-12-08 exit=2026-12-15 hold5 gross=+0.0668 ctrl=+0.0450 excess=+0.0218
+002146 increase     notice=2026-12-07 entry=2026-12-08 exit=2026-12-09 hold1 gross=-0.0417 ctrl=+0.0190 excess=-0.0607
+002146 increase     notice=2026-12-07 entry=2026-12-08 exit=2026-12-11 hold3 gross=-0.0521 ctrl=+0.0398 excess=-0.0919
+002146 increase     notice=2026-12-07 entry=2026-12-08 exit=2026-12-15 hold5 gross=-0.1667 ctrl=+0.0450 excess=-0.2116
+001239 restructure  notice=2026-12-07 entry=2026-12-08 exit=2026-12-09 hold1 gross=-0.0238 ctrl=+0.0190 excess=-0.0428
+001239 restructure  notice=2026-12-07 entry=2026-12-08 exit=2026-12-11 hold3 gross=-0.0114 ctrl=+0.0398 excess=-0.0512
+001239 restructure  notice=2026-12-07 entry=2026-12-08 exit=2026-12-15 hold5 gross=-0.0088 ctrl=+0.0450 excess=-0.0538
+601555 restructure  notice=2026-12-07 entry=2026-12-08 exit=2026-12-09 hold1 gross=+0.0288 ctrl=+0.0190 excess=+0.0098
+601555 restructure  notice=2026-12-07 entry=2026-12-08 exit=2026-12-11 hold3 gross=+0.0417 ctrl=+0.0398 excess=+0.0019
+601555 restructure  notice=2026-12-07 entry=2026-12-08 exit=2026-12-15 hold5 gross=+0.0417 ctrl=+0.0450 excess=-0.0032
+
+== two segments (median notice_date split) ==
+A_early hold1 events=97 censored=10 | n=4 uniq_codes=4 gross_mean=-0.0034 gross_median=-0.0003 p10=-0.0363 p90=+0.0271 min=-0.0417 max=+0.0288 win_gross=0.500 net_median@0.25%=-0.0028 @0.5%=-0.0053 @1%=-0.0103 net_mean@0.5%=-0.0084 ctrl_mean=+0.0190 excess_mean=-0.0224 excess_median=-0.0193 DESCRIPTIVE_ONLY_n<10
+A_early hold3 events=97 censored=38 | n=4 uniq_codes=4 gross_mean=+0.0047 gross_median=+0.0147 p10=-0.0399 p90=+0.0414 min=-0.0521 max=+0.0417 win_gross=0.500 net_median@0.25%=+0.0122 @0.5%=+0.0097 @1%=+0.0047 net_mean@0.5%=-0.0003 ctrl_mean=+0.0398 excess_mean=-0.0350 excess_median=-0.0251 DESCRIPTIVE_ONLY_n<10
+A_early hold5 events=97 censored=92 | n=4 uniq_codes=4 gross_mean=-0.0167 gross_median=+0.0165 p10=-0.1193 p90=+0.0593 min=-0.1667 max=+0.0668 win_gross=0.500 net_median@0.25%=+0.0140 @0.5%=+0.0115 @1%=+0.0065 net_mean@0.5%=-0.0217 ctrl_mean=+0.0450 excess_mean=-0.0617 excess_median=-0.0285 DESCRIPTIVE_ONLY_n<10
+B_late hold1 events=92 censored=40 | n=0
+B_late hold3 events=92 censored=92 | n=0
+B_late hold5 events=92 censored=92 | n=0
+seg ctrl_change  A_early hold1 events=5 | n=0
+seg ctrl_change  A_early hold3 events=5 | n=0
+seg ctrl_change  A_early hold5 events=5 | n=0
+seg ctrl_change  B_late hold1 events=14 | n=0
+seg ctrl_change  B_late hold3 events=14 | n=0
+seg ctrl_change  B_late hold5 events=14 | n=0
+seg buyback      A_early hold1 events=25 | n=0
+seg buyback      A_early hold3 events=25 | n=0
+seg buyback      A_early hold5 events=25 | n=0
+seg buyback      B_late hold1 events=21 | n=0
+seg buyback      B_late hold3 events=21 | n=0
+seg buyback      B_late hold5 events=21 | n=0
+seg increase     A_early hold1 events=16 | n=2 uniq_codes=2 gross_mean=-0.0092 gross_median=-0.0092 p10=-0.0352 p90=+0.0167 min=-0.0417 max=+0.0232 win_gross=0.500 net_median@0.25%=-0.0117 @0.5%=-0.0142 @1%=-0.0192 net_mean@0.5%=-0.0142 ctrl_mean=+0.0190 excess_mean=-0.0282 excess_median=-0.0282 DESCRIPTIVE_ONLY_n<10
+seg increase     A_early hold3 events=16 | n=2 uniq_codes=2 gross_mean=-0.0056 gross_median=-0.0056 p10=-0.0428 p90=+0.0315 min=-0.0521 max=+0.0408 win_gross=0.500 net_median@0.25%=-0.0081 @0.5%=-0.0106 @1%=-0.0156 net_mean@0.5%=-0.0106 ctrl_mean=+0.0398 excess_mean=-0.0454 excess_median=-0.0454 DESCRIPTIVE_ONLY_n<10
+seg increase     A_early hold5 events=16 | n=2 uniq_codes=2 gross_mean=-0.0499 gross_median=-0.0499 p10=-0.1433 p90=+0.0435 min=-0.1667 max=+0.0668 win_gross=0.500 net_median@0.25%=-0.0524 @0.5%=-0.0549 @1%=-0.0599 net_mean@0.5%=-0.0549 ctrl_mean=+0.0450 excess_mean=-0.0949 excess_median=-0.0949 DESCRIPTIVE_ONLY_n<10
+seg increase     B_late hold1 events=12 | n=0
+seg increase     B_late hold3 events=12 | n=0
+seg increase     B_late hold5 events=12 | n=0
+seg contract     A_early hold1 events=10 | n=0
+seg contract     A_early hold3 events=10 | n=0
+seg contract     A_early hold5 events=10 | n=0
+seg contract     B_late hold1 events=20 | n=0
+seg contract     B_late hold3 events=20 | n=0
+seg contract     B_late hold5 events=20 | n=0
+seg restructure  A_early hold1 events=41 | n=2 uniq_codes=2 gross_mean=+0.0025 gross_median=+0.0025 p10=-0.0185 p90=+0.0235 min=-0.0238 max=+0.0288 win_gross=0.500 net_median@0.25%=+0.0000 @0.5%=-0.0025 @1%=-0.0075 net_mean@0.5%=-0.0025 ctrl_mean=+0.0190 excess_mean=-0.0165 excess_median=-0.0165 DESCRIPTIVE_ONLY_n<10
+seg restructure  A_early hold3 events=41 | n=2 uniq_codes=2 gross_mean=+0.0151 gross_median=+0.0151 p10=-0.0061 p90=+0.0364 min=-0.0114 max=+0.0417 win_gross=0.500 net_median@0.25%=+0.0126 @0.5%=+0.0101 @1%=+0.0051 net_mean@0.5%=+0.0101 ctrl_mean=+0.0398 excess_mean=-0.0246 excess_median=-0.0246 DESCRIPTIVE_ONLY_n<10
+seg restructure  A_early hold5 events=41 | n=2 uniq_codes=2 gross_mean=+0.0165 gross_median=+0.0165 p10=-0.0037 p90=+0.0367 min=-0.0088 max=+0.0417 win_gross=0.500 net_median@0.25%=+0.0140 @0.5%=+0.0115 @1%=+0.0065 net_mean@0.5%=+0.0115 ctrl_mean=+0.0450 excess_mean=-0.0285 excess_median=-0.0285 DESCRIPTIVE_ONLY_n<10
+seg restructure  B_late hold1 events=25 | n=0
+seg restructure  B_late hold3 events=25 | n=0
+seg restructure  B_late hold5 events=25 | n=0
+
+weekly_t: distinct_entry_weeks=1 ['2026-W50'] -> HOLD_too_few_weeks
+yearly=HOLD_single_month rolling_OOS=HOLD max_drawdown=HOLD_no_portfolio_series
+trials: category_档=6 (with_events=5) category_x_hold_cells=18 threshold_scan=0
+note: Dec small sample description only, not strategy validation; after-close disclosure assumption unverified; unadjusted prices; prev_close is prior close not official preclose (ex-div diff unverified).
+formal_pass=0 all_asserts_pass exit=0
