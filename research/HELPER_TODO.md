@@ -5996,10 +5996,10 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5410. 市值分组(小/中/大三档)拆分主线收益与回撤。交付 research/helper/5410_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:35 市值三分位方向不一致:62靠小组(占成交82.80%只做小组篮子2.9348>冻结2.7307)、548靠大组(2.2144>1.9259)、632小组仅6事件不可判,只审计不立过滤,formal_pass=0（5410_task）
 5411. 熊市段(2022、2024Q1)单独收益与最大回撤，对照组同段。交付 research/helper/5411_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:35 2022段62/548/632@0.5%终值1.1822/1.0574/1.1236均优于等权0.9444,2024Q1仅62有足够成交0.9256≈等权0.9294,548零事件632单笔不构成抗跌证据,formal_pass=0（5411_task）
 5412. 换手率分组拆分，检验收益是否集中于极端高换手票。交付 research/helper/5412_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:35 真换手字段本地存在纠正5353漏查;62信号日top5%高换手净均-0.021189为拖累剔后篮子→3.0877,548收益集中极端高换手(16/153占净和29.58%剔后→1.2777),只审计,formal_pass=0（5412_task）
-5413. 持有期敏感性：3/5/10/20日持有终值对比，含0.5%成本。交付 research/helper/5413_task/（report.md+run.py+output.txt，按P2固定表）
-5414. 信号日次日开盘买入 vs 次日均价买入的差异。交付 research/helper/5414_task/（report.md+run.py+output.txt，按P2固定表）
-5415. 最近财报不亏过滤的有无对照：冷门池加/不加该过滤的终值与回撤。交付 research/helper/5415_task/（report.md+run.py+output.txt，按P2固定表）
-5416. 随机选股对照组1000次：主线终值落在随机分布的分位数。交付 research/helper/5416_task/（report.md+run.py+output.txt，按P2固定表）
-5417. 纸面跟踪进度表：已跟踪天数/30、逐笔盈亏、与基准差，只记录。交付 research/helper/5417_task/（report.md+run.py+output.txt，按P2固定表）
+5413. 持有期敏感性：3/5/10/20日持有终值对比，含0.5%成本。交付 research/helper/5413_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:40 持有3/5/10/20日三线12格@0.5%终值中位/p10全>1但量级敏感(62冻结10日2.7307最高,548/632长持有更高回撤更深632的20日-39.43%),只审计不选优,formal_pass=0（5413_task）
+5414. 信号日次日开盘买入 vs 次日均价买入的差异。交付 research/helper/5414_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:40 配对换入场价均价-开盘@0.5%:62 +0.0143噪声内、548 +0.0930选中子集偶然、632 -0.1231且30/30种子全变差,均价VWAP代理可成交性未核实,formal_pass=0（5414_task）
+5415. 最近财报不亏过滤的有无对照：冷门池加/不加该过滤的终值与回撤。交付 research/helper/5415_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:40 独立复核逐数复现5347:62加财报不亏过滤2.7307→2.6516回撤-0.2797→-0.2198,548/632终值同降,被剔亏损事件净均不差不立过滤,formal_pass=0（5415_task）
+5416. 随机选股对照组1000次：主线终值落在随机分布的分位数。交付 research/helper/5416_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:40 随机1000次独立种子复跑分位62=100.00%/548=96.60%/632=94.60%与5352差在蒙特卡洛误差内,累计试次>5400 Bonferroni p=1不显著,formal_pass=0（5416_task）
+5417. 纸面跟踪进度表：已跟踪天数/30、逐笔盈亏、与基准差，只记录。交付 research/helper/5417_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:40 62/548/632纸面均0/30入账0笔逐笔盈亏无基准差不适用全部HOLD,62假设盯市sz001234净-0.70%不计入,formal_pass=0（5417_task）
 5418. 数据缺口修复路线：isST/amount缺口可用的替代源清单与可行性，不编造数据。交付 research/helper/5418_task/（report.md+run.py+output.txt，按P2固定表）
 5419. 本批汇总：5398-5418打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5419_task/（report.md+run.py+output.txt，按P2固定表）
