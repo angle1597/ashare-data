@@ -1,0 +1,70 @@
+5062: dir=True files=['ledger_62_seed0.csv', 'output.txt', 'report.md', 'run.py'] formal_pass_values=['0']
+  title: 5062 62冷门池逐年命中/亏损对比（续5017台账、5023逐年审计）
+  conclusion: 六年里只有2025是命中数与盈亏比双强（110/74、利润因子2.92），2021-24靠盈亏比>1.26在胜率≤52%下勉强为正，2026命中49/亏损77、利润因子0.74为唯一<1年，formal_pass=0审计项，不改候选状态。
+5063: dir=True files=['output.txt', 'report.md', 'run.py'] formal_pass_values=['0']
+  title: 5063 62池换手与持有天数敏感性（3/5/10/20日）
+  conclusion: 覆盖内463笔同入场：净均值随持有期拉长而升（0.5%成本 h3 +0.00280→h20 +0.01544）但每持有日净均值在h5最高（+0.001858/日，h3 +0.000934、h10 +0.001155、h20 +0.000772），formal_pass=0不报过线。
+5064: dir=True files=['output.txt', 'report.md', 'run.py'] formal_pass_values=['0']
+  title: 5064 62池滑点0.1/0.3/0.5%下终值（seed0台账重算）
+  conclusion: 主口径（单边滑点、双边额外2s叠加基准0.5%）seed0终值：滑点0.1%→1.7313、0.3%→1.1038、0.5%→0.7034（基准2.1677），单边额外约0.3439%即打回1.0，formal_pass=0。
+5065: dir=True files=['output.txt', 'report.md', 'run.py'] formal_pass_values=['0']
+  title: 5065 62池资金容量：单票1万/5万/20万占入场日成交额比
+  conclusion: 覆盖子集463笔中单票20万（8槽合计160万）占入场日成交额中位0.4484%、p90 1.0928%、max 2.7371%、>1%占57/463、>5%为0，1万/5万档max亦<1%，容量在该子集不构成约束；但全期450/913无成交额覆盖、尾盘份额未核实，全期结论HOLD，formal_pass=0。
+5066: dir=True files=['output.txt', 'report.md', 'results.json', 'run.py'] formal_pass_values=['0']
+  title: 5066 主板等权基准不同起点（2019/2021/2023）终值
+  conclusion: 起点越早终值越高主要来自 2019～2021 的累积（2019 起点 2.0064 vs 2023 起点 1.1767），三窗最大回撤同为 −30.4%、2026 年至今等权 −15.3%，等权基准本身年化仅 +4%～+9% 且周 t 均不显著。
+5067: dir=True files=['output.txt', 'report.md', 'run.py'] formal_pass_values=['0']
+  title: 5067 涨停买不进剔除前后对比（62池 seed0台账）
+  conclusion: 62池seed0共913笔入场日收盘封涨停0笔（最高收盘涨幅+8.4097%、一字板0笔），剔除前后净均/胜率/终值逐位不变，涨停买不进不构成62台账的执行性折损，formal_pass=0。
+5068: dir=True files=['output.txt', 'report.md', 'results.json', 'run.py'] formal_pass_values=['0']
+  title: 5068 ST摘帽/戴帽边界日样本核对
+  conclusion: 戴帽当日 85% 封 −5% 跌停（07-06 后 8/9 封 −10%）、后10日中位 −14.1%，边界与 5%→10% 规则相符但不可成交。
+5069: dir=True files=['output.txt', 'report.md', 'run.py'] formal_pass_values=['0']
+  title: 5069 退市前60日收益分布（消失股口径）
+  conclusion: 消失股最后 60 日是腰斩级尾部：A 锚中位 −50.73%、p10 −78.29%、<−50% 占 50.82%，按真实最后成交的 B 锚更惨（中位 −57.99%、p10 −83.15%、占 61.41%），且 B 锚 20 日中位仍 −25.36%、5 日 −5.78%，回测若丢弃/冻结这类尾部会系统性高估终值，formal_pass=0。
+5070: dir=True files=['output.txt', 'report.md', 'run.py'] formal_pass_values=['0']
+  title: 5070 月度最差5个月共同特征（62 seed0台账，只描述不立过滤）
+  conclusion: 最差5月（2024-05、2024-12、2026-03、2021-07、2026-09）共同点是市场月而非拥挤月：5/5同期主板等权为负（均值-3.54% vs 其余+1.00%）、胜率20.63% vs 52.00%、单笔净均-5.62% vs +1.44%，而月均笔数12.60 vs 13.28、cand日加权4.60 vs 5.52均不高于其余月份，formal_pass=0，只描述不立过滤。
+5071: dir=True files=['output.txt', 'report.md', 'run.py'] formal_pass_values=['0']
+  title: 5071 周频t值自助法（bootstrap）置信区间（62 seed0台账）
+  conclusion: bootstrap（B=20000、种子20261216）周均95%CI [-0.1837%,+1.4593%]含0、周t 95%CI [-0.458,+3.298]、t>2份额仅29.09%，与解析t=1.47/p=0.144一致不显著，formal_pass=0审计项，不改候选状态。
+5072: dir=True files=['output.txt', 'report.md', 'run.py'] formal_pass_values=['0']
+  title: 5072 62冷门池滚动窗长12/24/36月对比（续5062台账）
+  conclusion: 窗越长正窗份额越高（80%→100%→100%）纯属重叠平滑：窗净均中位三档同为约+1.0%~+1.1%、36月窗周t无一≥2，且2026-09后尾巴21笔净均-4.50%不在任何完整窗内，结论不因拉长窗而变稳，formal_pass=0。
+5073: dir=True files=['output.txt', 'report.md', 'run.py'] formal_pass_values=['0']
+  title: 5073 行业中性化后冷门池超额（62台账 seed0）
+  conclusion: 行业中性化后62冷门池逐笔超额净均只剩+0.195%（原始净均+1.008%中约八成是同业同窗的+0.813%），周t+0.33不显著、超额胜率41.90%、2021-23段为负，formal_pass=0。
+5074: dir=True files=['output.txt', 'report.md', 'run.py'] formal_pass_values=['0']
+  title: 5074 市值分组（小/中/大）分段结果（62 seed0台账）——真市值HOLD，代理非市值
+  conclusion: 台账与9年缓存均无流通市值/总股本字段、真市值分组HOLD，成交额代理下小组合净均最高但组别与时段强混杂且大-小差不显著、价格代理呈中段最高非单调，无市值效应证据，formal_pass=0。
+5075: dir=True files=['output.txt', 'report.md', 'run.py'] formal_pass_values=['0']
+  title: 5075 财报亏损过滤的前后差异（62 seed0台账审计）
+  conclusion: 剔epsTTM亏损295笔后净均仅+0.95%→+1.05%（+0.10pp）、胜率49.84%→50.49%、周t 1.47→1.68仍不显著，且2021-23帮忙、2024-26反伤（被剔组净均+1.55%优于保留组+0.94%），亏损过滤不立，formal_pass=0审计项。
+5076: dir=True files=['output.txt', 'report.md', 'run.py'] formal_pass_values=['0']
+  title: 5076 价格门槛3/5/8元敏感性（62 seed0台账）
+  conclusion: <3元两口径均0笔（入场价最小3.04元，3元门槛已在引擎内生效、无台账外信息），3-5元档净均反而最高（A +1.19%/B +1.24%），抬门槛到5元剔掉最强档使净均0.95%→0.91%，抬到8元靠剔掉弱的5-8档把净均抬到+1.14%/+1.16%但砍掉31-36%笔数、周t仍<2且2026仍负，不支持改门槛，formal_pass=0审计项，不改候选状态。
+5077: dir=True files=['output.txt', 'report.md', 'run.py'] formal_pass_values=['0']
+  title: 5077 T+1执行延迟1日对结果影响（62 seed0台账）
+  conclusion: 入场晚1日（出场同推、持有期不变）对62台账几乎无影响：净均+0.9518%→+0.9555%、配对差t仅+0.03，胜率49.84%→52.14%与周t表面上升主要来自中位右移和跨周合并（分组固定周t+1.47→+1.39），执行慢1日不是62的命门、也救不了2026段，formal_pass=0审计项，不改候选状态。
+5078: dir=True files=['output.txt', 'report.md', 'run.py'] formal_pass_values=['0']
+  title: 5078 开盘价vs收盘价成交假设对比（62 seed0台账）
+  conclusion: 入场改开盘买净均0.9518%→0.9372%、周t 1.47→1.30，出场改开盘卖净均→0.9076%，双开盘→0.8950%，三组配对差均不显著（\
+5079: dir=True files=['ledger_62_seed0.csv', 'output.txt', 'report.md', 'results.json', 'run.py'] formal_pass_values=['0']
+  title: 5079 随机选股1000次对照组分布与62池分位
+  conclusion: 同入场日同笔数同持有同成本下，62实际净均+0.95%/笔落在随机选股1000次分布的99.6分位（价≥3池99.9分位），即选股本身在样本内显著跑赢同日随机抽股，但这不构成过线证据（见保留）。
+5080: dir=True files=['output.txt', 'report.md', 'run.py'] formal_pass_values=['0']
+  title: 5080 信号拥挤度：同日入选数量与次日收益（62 seed0台账）
+  conclusion: 拥挤度与次日收益无单调关系：cand 1-2档次日最弱（-0.0827%、胜率42.21%）、7-9档最强（+0.6575%）而10+档回落到+0.1265%，同日入场4+档次日最高（+0.8868%）但仅78笔/15天，全程净均反而是cand 3-4档与同日=1档最高，相关系数全
+5081: dir=True files=['output.txt', 'report.md', 'run.py'] formal_pass_values=['0']
+  title: 5081 2024-09行情前后62策略稳定性
+  conclusion: 后段表面全面变强（净均+0.54%→+1.62%、PF 1.20→1.65、周t+0.19→+1.75），但等权基准同期由年化−1.32%翻到+18.08%、后段净和的98.50%来自2025单年（剔2025后净均仅+0.05%、PF1.01、周t−0.49）、跑赢等权笔占比两段同为约41.6%，故是行情 regime＋2025 集中而非策略跨行情稳定，formal_pass=0。
+5082: dir=True files=[] formal_pass_values=[]
+5083: dir=True files=['output.txt', 'report.md', 'run.py'] formal_pass_values=['0']
+  title: 5083 纸面跟踪：每日09:32信号记录与次日实际成交核对
+5084: dir=False files=[] formal_pass_values=[]
+5085: dir=False files=[] formal_pass_values=[]
+
+complete(report+run+output)=21/24: [5062, 5063, 5064, 5065, 5066, 5067, 5068, 5069, 5070, 5071, 5072, 5073, 5074, 5075, 5076, 5077, 5078, 5079, 5080, 5081, 5083]
+incomplete/absent=[5082, 5084, 5085]
+any formal_pass=1 in 5062-5085 reports: False
+formal_pass=0
