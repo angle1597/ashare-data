@@ -1,0 +1,137 @@
+LEDGER rows=916 closed=913 open=3 entry_min=2021-03-31 exit_max=2026-11-30
+CHAINS lens=[128, 125, 121, 117, 112, 109, 103, 101] max_match_err=4.31e-07 unmatched=0
+TOP1 idx=706 code=sh605169 TOP2 idx=712 code=sz002871 terminal=1.937584 skip_slots=[6, 0]
+PRIOR focus=sh603232 slot=7 entry=2025-10-14 prior_n=82 prior_factor=1.2630 focus_cap=0.1579
+PRIOR focus=sh603949 slot=5 entry=2025-02-13 prior_n=72 prior_factor=0.7882 focus_cap=0.0985
+ANCHOR5160 ex_ge5: rest7_rem14 factor=0.7830 log=-0.2446 | rest5_rem10 factor=0.8534 log=-0.1586 | log_diff_narrowed +0.4424->+0.0860 | thick4 log=+0.4126
+ANCHOR5155 rest7 factor=0.8283 win_log=+0.1975 | rest5 factor=1.2892 win_log=+0.4795 | log_diff=+0.4424 win_share=63.75% | thick4 log=+0.4126 factor=1.5107 abslog_share=58.52% | cost3 OK
+ANCHOR5165 rem7_n=14 factor=0.7830 rem5_n=10 factor=0.8534 resid_log_diff=+0.0860 loss_diff=+0.1604(count60.15%+depth39.85%) win_resid_diff=-0.0744 worst2_share REM5=73.14% REM7=50.12% OK
+
+== 两余集亏部最差2笔逐笔(台账字段, 0.5%) ==
+ WORST2 REM7 rank_worst=1/8 code=sz001212 idx=362 seq=362 slot=7 entry=2023-06-07 exit=2023-06-21 hold_days=10 defer_days=0 gross=-10.6222% net=-11.1222% net_r_05_ledger=-11.1222% log=-0.1179 cap_ent=0.1496 burst_signal_day=0 cand_prev_day=15 status=closed share_abs_loss_log=30.56% cum_share_abs_loss_log=30.56% share_sum_abslog=22.37% share_abs_rem_log=48.21%
+ WORST2 REM7 rank_worst=2/8 code=sz000608 idx=326 seq=326 slot=7 entry=2023-03-03 exit=2023-03-17 hold_days=10 defer_days=0 gross=-6.7692% net=-7.2692% net_r_05_ledger=-7.2692% log=-0.0755 cap_ent=0.1607 burst_signal_day=0 cand_prev_day=3 status=closed share_abs_loss_log=19.56% cum_share_abs_loss_log=50.12% share_sum_abslog=14.32% share_abs_rem_log=30.86%
+ WORST2HEAD REM7 loss_n=8 loss_log=-0.3859 worst2_log=-0.1934 worst2_factor=0.8242 worst2_share_abs_loss_log=50.12% worst2_mean_net=-9.1957% worst2_mean_log=-0.0967 codes=['sz001212', 'sz000608']
+ WORST2 REM5 rank_worst=1/6 code=sz001324 idx=519 seq=519 slot=5 entry=2024-06-26 exit=2024-07-10 hold_days=10 defer_days=0 gross=-8.2126% net=-8.7126% net_r_05_ledger=-8.7126% log=-0.0912 cap_ent=0.1087 burst_signal_day=0 cand_prev_day=6 status=closed share_abs_loss_log=40.43% cum_share_abs_loss_log=40.43% share_sum_abslog=31.17% share_abs_rem_log=57.49%
+ WORST2 REM5 rank_worst=2/6 code=sz002059 idx=528 seq=528 slot=5 entry=2024-07-11 exit=2024-07-25 hold_days=10 defer_days=0 gross=-6.6116% net=-7.1116% net_r_05_ledger=-7.1116% log=-0.0738 cap_ent=0.0992 burst_signal_day=0 cand_prev_day=13 status=closed share_abs_loss_log=32.72% cum_share_abs_loss_log=73.14% share_sum_abslog=25.23% share_abs_rem_log=46.52%
+ WORST2HEAD REM5 loss_n=6 loss_log=-0.2255 worst2_log=-0.1649 worst2_factor=0.8480 worst2_share_abs_loss_log=73.14% worst2_mean_net=-7.9121% worst2_mean_log=-0.0825 codes=['sz001324', 'sz002059']
+
+== 最差1笔 vs 第2笔集中度 ==
+ CONC12 REM7 worst1=sz001212 net=-11.1222% log=-0.1179 share_abs_loss=30.56% | worst2nd=sz000608 net=-7.2692% log=-0.0755 share_abs_loss=19.56% | share_gap_pp=11.00% log_ratio_1_over_2=1.5623 net_gap_pp=+3.8530% worst1_share_of_worst2=60.97% second_share_of_worst2=39.03% worst2_cum_share=50.12% third=sz001319 third_net=-5.0840% third_share=13.52% gap_2nd_to_3rd_pp=6.04%
+ CONC12 REM5 worst1=sz001324 net=-8.7126% log=-0.0912 share_abs_loss=40.43% | worst2nd=sz002059 net=-7.1116% log=-0.0738 share_abs_loss=32.72% | share_gap_pp=7.71% log_ratio_1_over_2=1.2357 net_gap_pp=+1.6010% worst1_share_of_worst2=55.27% second_share_of_worst2=44.73% worst2_cum_share=73.14% third=sz002836 third_net=-2.2903% third_share=10.28% gap_2nd_to_3rd_pp=22.44%
+ CONCCMP worst1_share REM5=40.43% REM7=30.56% diff_pp=+9.87% | second_share REM5=32.72% REM7=19.56% diff_pp=+13.16% | worst2_share REM5=73.14% REM7=50.12% diff_pp=+23.03% | worst2_log REM5=-0.1649 REM7=-0.1934 diff=+0.0284
+
+== 剔最差2笔后亏部残余与余集残余(会计反事实, 0.5%) ==
+ RESID REM7 ex_worst2_codes=['sz001212', 'sz000608'] ex_log=-0.1934 | loss_resid_n=6 loss_resid_log=-0.1925 loss_resid_factor=0.8249 loss_resid_mean_net=-3.1460% loss_resid_median_net=-2.7885% loss_resid_mean_log=-0.0321 loss_resid_worst=sz001319 loss_resid_worst_net=-5.0840% loss_resid_worst_share=27.11% | rem_resid_n=12 win_n=6 win_log=+0.1413 rem_resid_factor=0.9501 rem_resid_log=-0.0512 orig_factor=0.7830 orig_log=-0.2446 sum_abslog_resid=0.3338 loss_resid_share_sum_abslog=57.67% cover_abs_loss_resid=0.7341
+  RESIDLOSS REM7 rank=1/6 code=sz001319 idx=354 slot=7 entry=2023-05-24 exit=2023-06-07 gross=-4.5840% net=-5.0840% log=-0.0522 share_abs_loss_resid=27.11% bucket=<=-5pct
+  RESIDLOSS REM7 rank=2/6 code=sh603335 idx=401 slot=7 entry=2023-09-07 exit=2023-09-21 gross=-4.4218% net=-4.9218% log=-0.0505 share_abs_loss_resid=26.22% bucket=-5to-2pct
+  RESIDLOSS REM7 rank=3/6 code=sz001212 idx=310 slot=7 entry=2023-02-03 exit=2023-02-17 gross=-3.1071% net=-3.6071% log=-0.0367 share_abs_loss_resid=19.09% bucket=-5to-2pct
+  RESIDLOSS REM7 rank=4/6 code=sz001332 idx=377 slot=7 entry=2023-07-11 exit=2023-07-25 gross=-1.4698% net=-1.9698% log=-0.0199 share_abs_loss_resid=10.34% bucket=-2to0pct
+  RESIDLOSS REM7 rank=5/6 code=sh603499 idx=445 slot=7 entry=2023-12-01 exit=2023-12-15 gross=-1.2253% net=-1.7253% log=-0.0174 share_abs_loss_resid=9.04% bucket=-2to0pct
+  RESIDLOSS REM7 rank=6/6 code=sh605255 idx=318 slot=7 entry=2023-02-17 exit=2023-03-03 gross=-1.0678% net=-1.5678% log=-0.0158 share_abs_loss_resid=8.21% bucket=-2to0pct
+  RESIDBUCKET REM7 le-5pct n=1 codes=['sz001319'] log=-0.0522 share_abs_loss_resid=27.11% mean_net=-5.0840%
+  RESIDBUCKET REM7 -5to-2pct n=2 codes=['sh603335', 'sz001212'] log=-0.0872 share_abs_loss_resid=45.31% mean_net=-4.2645%
+  RESIDBUCKET REM7 -2to0pct n=3 codes=['sz001332', 'sh603499', 'sh605255'] log=-0.0531 share_abs_loss_resid=27.59% mean_net=-1.7543%
+  RESIDCONC REM7 loss_resid_n=6 worst1_share=27.11% worst2_share=53.33% herfindahl=0.2043 effective_n=4.90 equal_share_benchmark=16.67%
+ RESID REM5 ex_worst2_codes=['sz001324', 'sz002059'] ex_log=-0.1649 | loss_resid_n=4 loss_resid_log=-0.0606 loss_resid_factor=0.9412 loss_resid_mean_net=-1.4996% loss_resid_median_net=-1.7300% loss_resid_mean_log=-0.0151 loss_resid_worst=sz002836 loss_resid_worst_net=-2.2903% loss_resid_worst_share=38.26% | rem_resid_n=8 win_n=4 win_log=+0.0669 rem_resid_factor=1.0064 rem_resid_log=+0.0064 orig_factor=0.8534 orig_log=-0.1586 sum_abslog_resid=0.1275 loss_resid_share_sum_abslog=47.50% cover_abs_loss_resid=1.1051
+  RESIDLOSS REM5 rank=1/4 code=sz002836 idx=583 slot=5 entry=2024-11-04 exit=2024-11-18 gross=-1.7903% net=-2.2903% log=-0.0232 share_abs_loss_resid=38.26% bucket=-5to-2pct
+  RESIDLOSS REM5 rank=2/4 code=sh603208 idx=550 slot=5 entry=2024-08-23 exit=2024-09-06 gross=-1.3956% net=-1.8956% log=-0.0191 share_abs_loss_resid=31.60% bucket=-2to0pct
+  RESIDLOSS REM5 rank=3/4 code=sh605016 idx=601 slot=5 entry=2024-12-20 exit=2025-01-06 gross=-1.0644% net=-1.5644% log=-0.0158 share_abs_loss_resid=26.04% bucket=-2to0pct
+  RESIDLOSS REM5 rank=4/4 code=sh600791 idx=495 slot=5 entry=2024-05-06 exit=2024-05-20 gross=+0.2519% net=-0.2481% log=-0.0025 share_abs_loss_resid=4.10% bucket=-2to0pct
+  RESIDBUCKET REM5 le-5pct n=0 codes=[] log=+0.0000 share_abs_loss_resid=0.00%
+  RESIDBUCKET REM5 -5to-2pct n=1 codes=['sz002836'] log=-0.0232 share_abs_loss_resid=38.26% mean_net=-2.2903%
+  RESIDBUCKET REM5 -2to0pct n=3 codes=['sh603208', 'sh605016', 'sh600791'] log=-0.0374 share_abs_loss_resid=61.74% mean_net=-1.2360%
+  RESIDCONC REM5 loss_resid_n=4 worst1_share=38.26% worst2_share=69.86% herfindahl=0.3157 effective_n=3.17 equal_share_benchmark=25.00%
+
+== 剔最差2笔后差值重算构成(REM5-REM7) ==
+ RESIDDECOMP before: total_diff=+0.0860 = win_diff -0.0744 + loss_diff +0.1604 | after_ex_worst2_both: total_diff=+0.0576 = win_diff -0.0744 (unchanged) + loss_resid_diff +0.1319 (REM5 -0.0606 - REM7 -0.1925) | total_diff_change=-0.0284 loss_diff_change=-0.0284
+ RESIDDECOMP factor_resid REM5=1.0064 REM7=0.9501 factor_ratio=1.0592 shares_of_net_diff win=-129.23% loss_resid=+229.23% (异号抵消, 仅作分解量级)
+ RESIDLOSSDECOMP loss_resid_n REM5=4 REM7=6 diff=-2 mean_loss_resid_log REM5=-0.0151 REM7=-0.0321 mean_loss_resid_net REM5=-1.4996% REM7=-3.1460% median_loss_resid_net REM5=-1.7300% REM7=-2.7885%
+ RESIDLOSSDECOMP loss_resid_diff=+0.1319 = count_effect +0.0642 ((n5-n7)*mean7) + depth_effect +0.0678 (n5*(mean5-mean7)) count_share=48.63% depth_share=51.37% | before count_share=60.15% depth_share=39.85%
+ WORST2CONTRIB orig_loss_diff=+0.1604 = worst2_diff +0.0284 (REM5 -0.1649 - REM7 -0.1934, share=17.74%) + loss_resid_diff +0.1319 (share=82.26%)
+ ONESIDE ex_REM7_worst2_only: total_diff=-0.1074 (REM5 orig -0.1586 - REM7 resid -0.0512) | ex_REM5_worst2_only: total_diff=+0.2509 (REM5 resid +0.0064 - REM7 orig -0.2446)
+
+== 成本三档: 剔最差2笔固定集(0.5%定义) ==
+COSTRESID tc=0.25% terminal=2.565465 | REM7resid factor=0.9791 log=-0.0211 win=6/12 win_log=+0.1559 loss_n=6 loss_log=-0.1770 | REM5resid factor=1.0267 log=+0.0263 win=5/8 win_log=+0.0768 loss_n=3 loss_log=-0.0504 | log_diff=+0.0474 win_diff=-0.0792 loss_diff=+0.1266
+COSTRESID tc=0.50% terminal=1.937584 | REM7resid factor=0.9501 log=-0.0512 win=6/12 win_log=+0.1413 loss_n=6 loss_log=-0.1925 | REM5resid factor=1.0064 log=+0.0064 win=4/8 win_log=+0.0669 loss_n=4 loss_log=-0.0606 | log_diff=+0.0576 win_diff=-0.0744 loss_diff=+0.1319
+COSTRESID tc=1.00% terminal=1.104247 | REM7resid factor=0.8944 log=-0.1116 win=6/12 win_log=+0.1119 loss_n=6 loss_log=-0.2235 | REM5resid factor=0.9669 log=-0.0337 win=3/8 win_log=+0.0516 loss_n=5 loss_log=-0.0853 | log_diff=+0.0779 win_diff=-0.0603 loss_diff=+0.1382
+
+ANCHOR5170 loss_resid_log REM7=-0.1925(n=6,factor=0.8249) REM5=-0.0606(n=4,factor=0.9412) rem_resid_factor REM7=0.9501 REM5=1.0064 resid_log_diff=+0.0576=win-0.0744+loss_resid+0.1319(count+0.0642/depth+0.0678) OK
+
+== 5175 两余集亏残余逐笔log排序构成(最差->最轻, 0.5%) ==
+ LOSSRESID REM7 rank=1/6 code=sz001319 idx=354 seq=354 slot=7 entry=2023-05-24 exit=2023-06-07 hold_days=10 defer_days=0 gross=-4.5840% net=-5.0840% net_r_05_ledger=-5.0840% log=-0.0522 cap_ent=0.1576 burst_signal_day=0 cand_prev_day=5 status=closed share_abs_loss_resid=27.11% cum_log=-0.0522 cum_share_abs_loss_resid=27.11% cum_factor=0.9492 share_resid_sum_abslog=15.63% gap_to_next_log=+0.0017
+ LOSSRESID REM7 rank=2/6 code=sh603335 idx=401 seq=401 slot=7 entry=2023-09-07 exit=2023-09-21 hold_days=10 defer_days=0 gross=-4.4218% net=-4.9218% net_r_05_ledger=-4.9218% log=-0.0505 cap_ent=0.1362 burst_signal_day=0 cand_prev_day=10 status=closed share_abs_loss_resid=26.22% cum_log=-0.1026 cum_share_abs_loss_resid=53.33% cum_factor=0.9024 share_resid_sum_abslog=15.12% gap_to_next_log=+0.0137
+ LOSSRESID REM7 rank=3/6 code=sz001212 idx=310 seq=310 slot=7 entry=2023-02-03 exit=2023-02-17 hold_days=10 defer_days=0 gross=-3.1071% net=-3.6071% net_r_05_ledger=-3.6071% log=-0.0367 cap_ent=0.1693 burst_signal_day=0 cand_prev_day=12 status=closed share_abs_loss_resid=19.09% cum_log=-0.1394 cum_share_abs_loss_resid=72.41% cum_factor=0.8699 share_resid_sum_abslog=11.01% gap_to_next_log=+0.0168
+ LOSSRESID REM7 rank=4/6 code=sz001332 idx=377 seq=377 slot=7 entry=2023-07-11 exit=2023-07-25 hold_days=10 defer_days=0 gross=-1.4698% net=-1.9698% net_r_05_ledger=-1.9698% log=-0.0199 cap_ent=0.1344 burst_signal_day=0 cand_prev_day=5 status=closed share_abs_loss_resid=10.34% cum_log=-0.1593 cum_share_abs_loss_resid=82.75% cum_factor=0.8528 share_resid_sum_abslog=5.96% gap_to_next_log=+0.0025
+ LOSSRESID REM7 rank=5/6 code=sh603499 idx=445 seq=445 slot=7 entry=2023-12-01 exit=2023-12-15 hold_days=10 defer_days=0 gross=-1.2253% net=-1.7253% net_r_05_ledger=-1.7253% log=-0.0174 cap_ent=0.1427 burst_signal_day=0 cand_prev_day=10 status=closed share_abs_loss_resid=9.04% cum_log=-0.1767 cum_share_abs_loss_resid=91.79% cum_factor=0.8380 share_resid_sum_abslog=5.21% gap_to_next_log=+0.0016
+ LOSSRESID REM7 rank=6/6 code=sh605255 idx=318 seq=318 slot=7 entry=2023-02-17 exit=2023-03-03 hold_days=10 defer_days=0 gross=-1.0678% net=-1.5678% net_r_05_ledger=-1.5678% log=-0.0158 cap_ent=0.1632 burst_signal_day=0 cand_prev_day=10 status=closed share_abs_loss_resid=8.21% cum_log=-0.1925 cum_share_abs_loss_resid=100.00% cum_factor=0.8249 share_resid_sum_abslog=4.73% gap_to_next_log=NA(last)
+ CUMCURVE REM7 loss_resid_n=6 loss_resid_log=-0.1925 points_worst_first=(1/6=16.67%,27.11%) (2/6=33.33%,53.33%) (3/6=50.00%,72.41%) (4/6=66.67%,82.75%) (5/6=83.33%,91.79%) (6/6=100.00%,100.00%)
+ LOSSRESIDHEAD REM7 n=6 log=-0.1925 factor=0.8249 mean_net=-3.1460% median_net=-2.7885% mean_log=-0.0321 worst1_share=27.11% worst2_share=53.33% worst3_share=72.41% lightest_share=8.21% herfindahl=0.2043 effective_n=4.90 gini_abslog=0.2580 max_min_abslog_ratio=3.3019 range_net_pp=+3.5162%
+ LOSSRESID REM5 rank=1/4 code=sz002836 idx=583 seq=583 slot=5 entry=2024-11-04 exit=2024-11-18 hold_days=10 defer_days=0 gross=-1.7903% net=-2.2903% net_r_05_ledger=-2.2903% log=-0.0232 cap_ent=0.0853 burst_signal_day=0 cand_prev_day=4 status=closed share_abs_loss_resid=38.26% cum_log=-0.0232 cum_share_abs_loss_resid=38.26% cum_factor=0.9771 share_resid_sum_abslog=18.17% gap_to_next_log=+0.0040
+ LOSSRESID REM5 rank=2/4 code=sh603208 idx=550 seq=550 slot=5 entry=2024-08-23 exit=2024-09-06 hold_days=10 defer_days=0 gross=-1.3956% net=-1.8956% net_r_05_ledger=-1.8956% log=-0.0191 cap_ent=0.0793 burst_signal_day=0 cand_prev_day=13 status=closed share_abs_loss_resid=31.60% cum_log=-0.0423 cum_share_abs_loss_resid=69.86% cum_factor=0.9586 share_resid_sum_abslog=15.01% gap_to_next_log=+0.0034
+ LOSSRESID REM5 rank=3/4 code=sh605016 idx=601 seq=601 slot=5 entry=2024-12-20 exit=2025-01-06 hold_days=10 defer_days=0 gross=-1.0644% net=-1.5644% net_r_05_ledger=-1.5644% log=-0.0158 cap_ent=0.0951 burst_signal_day=0 cand_prev_day=2 status=closed share_abs_loss_resid=26.04% cum_log=-0.0581 cum_share_abs_loss_resid=95.90% cum_factor=0.9436 share_resid_sum_abslog=12.37% gap_to_next_log=+0.0133
+ LOSSRESID REM5 rank=4/4 code=sh600791 idx=495 seq=495 slot=5 entry=2024-05-06 exit=2024-05-20 hold_days=10 defer_days=0 gross=+0.2519% net=-0.2481% net_r_05_ledger=-0.2481% log=-0.0025 cap_ent=0.1460 burst_signal_day=0 cand_prev_day=8 status=closed share_abs_loss_resid=4.10% cum_log=-0.0606 cum_share_abs_loss_resid=100.00% cum_factor=0.9412 share_resid_sum_abslog=1.95% gap_to_next_log=NA(last)
+ CUMCURVE REM5 loss_resid_n=4 loss_resid_log=-0.0606 points_worst_first=(1/4=25.00%,38.26%) (2/4=50.00%,69.86%) (3/4=75.00%,95.90%) (4/4=100.00%,100.00%)
+ LOSSRESIDHEAD REM5 n=4 log=-0.0606 factor=0.9412 mean_net=-1.4996% median_net=-1.7300% mean_log=-0.0151 worst1_share=38.26% worst2_share=69.86% worst3_share=95.90% lightest_share=4.10% herfindahl=0.3157 effective_n=3.17 gini_abslog=0.2701 max_min_abslog_ratio=9.3271 range_net_pp=+2.0422%
+ CUMCMP rank<=1 cum_share REM7=27.11% REM5=38.26% diff_pp=+11.15% cum_log REM7=-0.0522 REM5=-0.0232 cum_log_diff=+0.0290
+ CUMCMP rank<=2 cum_share REM7=53.33% REM5=69.86% diff_pp=+16.53% cum_log REM7=-0.1026 REM5=-0.0423 cum_log_diff=+0.0603
+ CUMCMP rank<=3 cum_share REM7=72.41% REM5=95.90% diff_pp=+23.48% cum_log REM7=-0.1394 REM5=-0.0581 cum_log_diff=+0.0813
+ CUMCMP rank<=4 cum_share REM7=82.75% REM5=100.00% diff_pp=+17.25% cum_log REM7=-0.1593 REM5=-0.0606 cum_log_diff=+0.0987
+ CUMTHR REM7 thr=50% need_worst_n=2/6 cum_share_at_need=53.33%
+ CUMTHR REM7 thr=75% need_worst_n=4/6 cum_share_at_need=82.75%
+ CUMTHR REM7 thr=90% need_worst_n=5/6 cum_share_at_need=91.79%
+ CUMTHR REM5 thr=50% need_worst_n=2/4 cum_share_at_need=69.86%
+ CUMTHR REM5 thr=75% need_worst_n=3/4 cum_share_at_need=95.90%
+ CUMTHR REM5 thr=90% need_worst_n=3/4 cum_share_at_need=95.90%
+
+== 5175 残余log差+0.0576逐笔来源分解(REM5-REM7, 名次配对+未配对) ==
+ PAIRLOSS rank=1 REM5 sz002836 net=-2.2903% log=-0.0232 | REM7 sz001319 net=-5.0840% log=-0.0522 | contrib_to_loss_resid_diff=+0.0290 share_of_loss_resid_diff=+21.99%
+ PAIRLOSS rank=2 REM5 sh603208 net=-1.8956% log=-0.0191 | REM7 sh603335 net=-4.9218% log=-0.0505 | contrib_to_loss_resid_diff=+0.0313 share_of_loss_resid_diff=+23.75%
+ PAIRLOSS rank=3 REM5 sh605016 net=-1.5644% log=-0.0158 | REM7 sz001212 net=-3.6071% log=-0.0367 | contrib_to_loss_resid_diff=+0.0210 share_of_loss_resid_diff=+15.90%
+ PAIRLOSS rank=4 REM5 sh600791 net=-0.2481% log=-0.0025 | REM7 sz001332 net=-1.9698% log=-0.0199 | contrib_to_loss_resid_diff=+0.0174 share_of_loss_resid_diff=+13.20%
+ PAIRLOSS unpaired REM7 ranks5-6 codes=['sh603499', 'sh605255'] log=-0.0332 contrib_to_loss_resid_diff=+0.0332 share_of_loss_resid_diff=+25.17%
+ PAIRLOSSSUM paired4=+0.0987 (+74.83%) + unpaired_REM7_2=+0.0332 (+25.17%) = loss_resid_diff +0.1319
+ PAIRWIN rank=1 REM5 sh600778 idx=575 entry=2024-10-18 net=+3.0514% log=+0.0301 | REM7 sh603216 idx=421 entry=2023-10-19 net=+4.3662% log=+0.0427 | contrib_to_win_diff=-0.0127
+ PAIRWIN rank=2 REM5 sh603177 idx=535 entry=2024-07-25 net=+2.0937% log=+0.0207 | REM7 sh605005 idx=394 entry=2023-08-24 net=+3.3462% log=+0.0329 | contrib_to_win_diff=-0.0122
+ PAIRWIN rank=3 REM5 sh603209 idx=471 entry=2024-03-11 net=+1.5664% log=+0.0155 | REM7 sh603828 idx=429 entry=2023-11-02 net=+2.8241% log=+0.0278 | contrib_to_win_diff=-0.0123
+ PAIRWIN rank=4 REM5 sh603685 idx=558 entry=2024-09-06 net=+0.0602% log=+0.0006 | REM7 sz002778 idx=437 entry=2023-11-17 net=+1.8843% log=+0.0187 | contrib_to_win_diff=-0.0181
+ PAIRWIN unpaired REM7 win ranks5-6 codes=['sz003026', 'sz002806'] log=+0.0191 contrib_to_win_diff=-0.0191
+ PAIRWINSUM paired4=-0.0552 + unpaired_REM7_2=-0.0191 = win_diff -0.0744 (win_log REM5=+0.0669 n=4 mean_log=+0.0167 | REM7=+0.1413 n=6 mean_log=+0.0235)
+ TOTALDECOMP resid_log_diff=+0.0576 = loss_paired4 +0.0987 + loss_unpaired +0.0332 + win_paired4 -0.0552 + win_unpaired -0.0191 | factor_resid REM5=1.0064 REM7=0.9501 factor_ratio=1.0592
+ BUCKETSRC le-5pct REM7 n=1 codes=['sz001319'] log=-0.0522 | REM5 n=0 codes=[] log=+0.0000 | contrib_to_loss_resid_diff=+0.0522 share=+39.55%
+ BUCKETSRC -5to-2pct REM7 n=2 codes=['sh603335', 'sz001212'] log=-0.0872 | REM5 n=1 codes=['sz002836'] log=-0.0232 | contrib_to_loss_resid_diff=+0.0640 share=+48.54%
+ BUCKETSRC -2to0pct REM7 n=3 codes=['sz001332', 'sh603499', 'sh605255'] log=-0.0531 | REM5 n=3 codes=['sh603208', 'sh605016', 'sh600791'] log=-0.0374 | contrib_to_loss_resid_diff=+0.0157 share=+11.91%
+
+== 5175 笔数-深度来源分解(亏/胜/合计, 双基准+对称) ==
+ COUNTDEPTH loss_resid diff=+0.1319 n REM5=4 REM7=6 mean_log REM5=-0.0151 REM7=-0.0321 | baseREM7 count=+0.0642 depth=+0.0678 | baseREM5 count=+0.0303 depth=+0.1016 | symmetric count=+0.0472 depth=+0.0847
+ COUNTDEPTH win_resid diff=-0.0744 n REM5=4 REM7=6 mean_log REM5=+0.0167 REM7=+0.0235 | baseREM7 count=-0.0471 depth=-0.0273 | baseREM5 count=-0.0335 depth=-0.0409 | symmetric count=-0.0403 depth=-0.0341
+ COUNTDEPTH total resid_log_diff=+0.0576 symmetric_count_loss+win=+0.0069 symmetric_depth_loss+win=+0.0506 check_sum=+0.0576 (异号抵消, 份额不作单值解读)
+ COUNTDEPTH loss_resid shares baseREM7 count=48.63% depth=51.37% symmetric count=35.79% depth=64.21%
+
+ANCHOR5175 resid_log_diff=+0.0576 = loss_paired4 +0.0987 + loss_unpaired_REM7_2 +0.0332 + win_paired4 -0.0552 + win_unpaired_REM7_2 -0.0191 | loss_resid_diff=+0.1319 win_diff=-0.0744 OK
+
+== 5180 亏配对4对逐对log差构成(REM5-REM7, 0.5%) ==
+ PAIRDETAIL rank=1/4 REM5 seq=583 idx=583 code=sz002836 slot=5 entry=2024-11-04 exit=2024-11-18 net=-2.2903% log=-0.0232 | REM7 seq=354 idx=354 code=sz001319 slot=7 entry=2023-05-24 exit=2023-06-07 net=-5.0840% log=-0.0522 | log_diff=+0.0290 share_of_loss_paired=29.38% share_of_loss_resid_diff=+21.99% share_of_total_resid_diff=+50.40% cum_paired=+0.0290 cum_share_of_loss_paired=29.38% net_gap_pp=+2.7937% abslog_ratio_REM7_over_REM5=2.2520
+ PAIRDETAIL rank=2/4 REM5 seq=550 idx=550 code=sh603208 slot=5 entry=2024-08-23 exit=2024-09-06 net=-1.8956% log=-0.0191 | REM7 seq=401 idx=401 code=sh603335 slot=7 entry=2023-09-07 exit=2023-09-21 net=-4.9218% log=-0.0505 | log_diff=+0.0313 share_of_loss_paired=31.74% share_of_loss_resid_diff=+23.75% share_of_total_resid_diff=+54.44% cum_paired=+0.0603 cum_share_of_loss_paired=61.12% net_gap_pp=+3.0262% abslog_ratio_REM7_over_REM5=2.6372
+ PAIRDETAIL rank=3/4 REM5 seq=601 idx=601 code=sh605016 slot=5 entry=2024-12-20 exit=2025-01-06 net=-1.5644% log=-0.0158 | REM7 seq=310 idx=310 code=sz001212 slot=7 entry=2023-02-03 exit=2023-02-17 net=-3.6071% log=-0.0367 | log_diff=+0.0210 share_of_loss_paired=21.24% share_of_loss_resid_diff=+15.90% share_of_total_resid_diff=+36.44% cum_paired=+0.0813 cum_share_of_loss_paired=82.36% net_gap_pp=+2.0427% abslog_ratio_REM7_over_REM5=2.3299
+ PAIRDETAIL rank=4/4 REM5 seq=495 idx=495 code=sh600791 slot=5 entry=2024-05-06 exit=2024-05-20 net=-0.2481% log=-0.0025 | REM7 seq=377 idx=377 code=sz001332 slot=7 entry=2023-07-11 exit=2023-07-25 net=-1.9698% log=-0.0199 | log_diff=+0.0174 share_of_loss_paired=17.64% share_of_loss_resid_diff=+13.20% share_of_total_resid_diff=+30.25% cum_paired=+0.0987 cum_share_of_loss_paired=100.00% net_gap_pp=+1.7217% abslog_ratio_REM7_over_REM5=8.0088
+ PAIRHEAD paired4_sum=+0.0987 mean=+0.0247 median=+0.0250 max_rank=2 max=+0.0313 min_rank=4 min=+0.0174 range=+0.0139 max_min_ratio=1.7996 top1_share=31.74% top2_share=61.12% herfindahl=0.2633 effective_n=3.80 equal_share_benchmark=25.00% same_sign_positive=4/4
+ PAIRORDER by_log_diff_desc ranks=[2, 1, 3, 4] values=['+0.0313', '+0.0290', '+0.0210', '+0.0174']
+
+== 5180 未配对项与胜侧对照 ==
+ UNPAIRLOSS rank=5/6 REM7 seq=445 idx=445 code=sh603499 slot=7 entry=2023-12-01 exit=2023-12-15 net=-1.7253% log=-0.0174 contrib_to_diff=+0.0174 share_of_loss_unpaired=52.41% share_of_loss_resid_diff=+13.19% share_of_loss_paired_equiv=17.63%
+ UNPAIRLOSS rank=6/6 REM7 seq=318 idx=318 code=sh605255 slot=7 entry=2023-02-17 exit=2023-03-03 net=-1.5678% log=-0.0158 contrib_to_diff=+0.0158 share_of_loss_unpaired=47.59% share_of_loss_resid_diff=+11.98% share_of_loss_paired_equiv=16.01%
+ UNPAIRLOSSSUM n=2 log=-0.0332 contrib=+0.0332 mean_contrib_per_trade=+0.0166 vs_paired_mean=+0.0247 ratio_unpaired_to_paired=33.64% vs_max_single_pair=+0.0313 excess_over_max_pair=+0.0019 share_of_loss_resid_diff=+25.17%
+ WINPAIRDETAIL rank=1/4 REM5 seq=575 idx=575 code=sh600778 slot=5 entry=2024-10-18 net=+3.0514% log=+0.0301 | REM7 seq=421 idx=421 code=sh603216 slot=7 entry=2023-10-19 net=+4.3662% log=+0.0427 | log_diff=-0.0127 share_of_win_paired_abs=22.95% share_of_win_diff_abs=17.05%
+ WINPAIRDETAIL rank=2/4 REM5 seq=535 idx=535 code=sh603177 slot=5 entry=2024-07-25 net=+2.0937% log=+0.0207 | REM7 seq=394 idx=394 code=sh605005 slot=7 entry=2023-08-24 net=+3.3462% log=+0.0329 | log_diff=-0.0122 share_of_win_paired_abs=22.07% share_of_win_diff_abs=16.39%
+ WINPAIRDETAIL rank=3/4 REM5 seq=471 idx=471 code=sh603209 slot=5 entry=2024-03-11 net=+1.5664% log=+0.0155 | REM7 seq=429 idx=429 code=sh603828 slot=7 entry=2023-11-02 net=+2.8241% log=+0.0278 | log_diff=-0.0123 share_of_win_paired_abs=22.28% share_of_win_diff_abs=16.55%
+ WINPAIRDETAIL rank=4/4 REM5 seq=558 idx=558 code=sh603685 slot=5 entry=2024-09-06 net=+0.0602% log=+0.0006 | REM7 seq=437 idx=437 code=sz002778 slot=7 entry=2023-11-17 net=+1.8843% log=+0.0187 | log_diff=-0.0181 share_of_win_paired_abs=32.70% share_of_win_diff_abs=24.29%
+ UNPAIRWIN rank=5/6 REM7 seq=370 idx=370 code=sz003026 slot=7 entry=2023-06-21 exit=2023-07-07 net=+1.1203% log=+0.0111 contrib_to_diff=-0.0111 share_of_win_unpaired_abs=58.24% share_of_win_diff_abs=14.98%
+ UNPAIRWIN rank=6/6 REM7 seq=412 idx=412 code=sz002806 slot=7 entry=2023-09-22 exit=2023-10-16 net=+0.8021% log=+0.0080 contrib_to_diff=-0.0080 share_of_win_unpaired_abs=41.76% share_of_win_diff_abs=10.74%
+ ITEMCMP loss_paired4 value=+0.0987 abs_share_of_gross_abs_items=47.85% signed_share_of_total_resid_diff=+171.53% ratio_abs_to_loss_paired=100.00%
+ ITEMCMP loss_unpaired_REM7_2 value=+0.0332 abs_share_of_gross_abs_items=16.10% signed_share_of_total_resid_diff=+57.70% ratio_abs_to_loss_paired=33.64%
+ ITEMCMP win_paired4 value=-0.0552 abs_share_of_gross_abs_items=26.78% signed_share_of_total_resid_diff=-95.99% ratio_abs_to_loss_paired=55.96%
+ ITEMCMP win_unpaired_REM7_2 value=-0.0191 abs_share_of_gross_abs_items=9.27% signed_share_of_total_resid_diff=-33.24% ratio_abs_to_loss_paired=19.38%
+ ITEMSUM gross_abs_items=0.2063 net_total=+0.0576 loss_side_total=+0.1319 win_side_total=-0.0744 win_offset_of_loss_side=56.38% win_paired_offset_of_loss_paired=55.96% unpaired_net_loss_plus_win=+0.0141 paired_net_loss_plus_win=+0.0435 check_paired_net_plus_unpaired_net=+0.0576
+NOTE 最差2笔/剔除均事后选定, 含选择偏差; 剔除为会计反事实非路径重算; 定义不对称沿5165(余集剔最好1 vs 剔最差4, 再剔>=+5%尾槽7剔1笔/槽5剔4笔)
+NOTE 名次配对为事后会计分解, 配对笔不同票/不同时点(槽7全2023/槽5全2024), 不作因果或显著性推断; 只seed0两余集, 不立过滤, 不扫阈值
+formal_pass=0
