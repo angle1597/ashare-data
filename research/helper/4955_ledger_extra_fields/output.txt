@@ -1,0 +1,24 @@
+[62] 输入行数断言 2==2 OK
+[548] 输入行数断言 153==153 OK
+[632] 输入行数断言 35==35 OK
+[W4] 输入行数断言 111==111 OK
+[面板] T=1500 N=3446 2020-09-28..2026-12-08
+[548] 面板join匹配=153/153 entry_price与面板open一致(<5e-5)=153 slot_weight f范围=[0.6770,1.0000] isST_entry值集=['0'] sealed_entry值集=['0']
+[548] gross_ret=net_ret+0.005(加法口径还原) cost_rate=0.005
+[632] 面板join匹配=35/35 entry_price与面板open一致(<5e-5)=35 slot_weight f范围=[0.8396,0.9972] isST_entry值集=['0'] sealed_entry值集=['0']
+[632] gross_ret=net_ret+0.005(加法口径还原) cost_rate=0.005
+[W4] gross_ret=(1+net_ret)/0.995-1(乘法口径) cost_rate=0.005; 与exit/entry-1最大差=4.94e-07(台账价4dp/net6dp舍入)
+[W4] data-3y join匹配=111/111 isST缺失=0 isST_entry值集=['0'] sealed_entry(9.8%近似,未核实)值集=['0'] 入场gap范围=[-0.0399,-0.0300]
+[W4] slot_weight HOLD留空: 4943入场日等权篮子无逐笔整手f, 1/当日信号数口径不同不混填
+[62] 001234 entry=2026-12-09 candidates信号日isST=False(非入场日,不填) entry_limitup_sealed=False data-3y入场行=有 data-3y isST=缺失
+[62] 002999 entry=2026-12-09 candidates信号日isST=False(非入场日,不填) entry_limitup_sealed=False data-3y入场行=有 data-3y isST=缺失
+[62] gross_ret HOLD(纸面未平,exit/net空) slot_weight HOLD(8槽权重漂移+纸面槽分配未记录) isST_entry HOLD fail-closed(信号日值≠入场日,data-3y入场isST缺失,daily_bs.parquet无本地引擎未核实)
+[62] rows=2 附加5字段非空={'gross_ret': 0, 'cost_rate': 2, 'slot_weight': 0, 'isST_entry': 0, 'sealed_entry': 2} (分母2)
+[548] rows=153 附加5字段非空={'gross_ret': 153, 'cost_rate': 153, 'slot_weight': 153, 'isST_entry': 153, 'sealed_entry': 153} (分母153)
+[632] rows=35 附加5字段非空={'gross_ret': 35, 'cost_rate': 35, 'slot_weight': 35, 'isST_entry': 35, 'sealed_entry': 35} (分母35)
+[W4] rows=111 附加5字段非空={'gross_ret': 111, 'cost_rate': 111, 'slot_weight': 0, 'isST_entry': 111, 'sealed_entry': 111} (分母111)
+[ALL] rows=301 附加5字段非空={'gross_ret': 299, 'cost_rate': 301, 'slot_weight': 188, 'isST_entry': 299, 'sealed_entry': 301} (分母301)
+[ALL] 扩展台账 ledger_all_ext.csv 行数=301=2+153+35+111 字段=14(9+5)
+cost_rate统一0.005但口径不同: 548/632/62加法 net=gross-0.005(62引擎1+r-cost), W4乘法 net=(1+gross)*0.995-1; 跨候选比较net须先还原gross
+sealed_entry全为近似(548/632 o>=1.095*前收; W4 gap>=9.8%; 62 luS R>=9.5%且收≈高),真封板未核实
+formal_pass=0 不测收益不调参 新参数0
