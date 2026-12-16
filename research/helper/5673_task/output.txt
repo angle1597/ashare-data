@@ -1,0 +1,41 @@
+EXTRACT from=run.py append_0932_sha256=26f491f503e5a7ecea4af9cd8f9b6b6cb33ffb1383628d4be9eb023b9f88b401 rows_of_sha256=293561922386b6afe3f676ff722ab7d2cd9a060b80c960ce76c223ca28b4ff1c run5663_sha256=63b1dc3220ab841b4323bb93f4240bef54128acb8a519a8424c19e0275937b9e logic_rewritten=False
+SIM today=2026-12-17 due_time=09:32 real_source_armed_ever=False network=none order=none
+SOURCE path=/home/hatch/workspace/5611_task/paper_ledger.csv bytes=1201 data_rows=7 sha256=119bcbc0d4b71a360325c88ff08421ca109b4a303b6a7d61b0d0ca1771082e4c
+SOURCE path=/home/hatch/workspace/5630_task/slippage_template.csv bytes=2624 data_rows=5 sha256=1a7b42bd00353d3612b68875486f15b016932c053684c0c22461ee56d9e8a453
+PATCH segment_append_0932 old_hits=1 new_hits_before=0 sha_before=26f491f503e5a7ecea4af9cd8f9b6b6cb33ffb1383628d4be9eb023b9f88b401 sha_patched=7ff7cf78e002fbf41d99f4b953715382ea2cfb4309d88188996eb116f8d614d2 sha_after_reverse=26f491f503e5a7ecea4af9cd8f9b6b6cb33ffb1383628d4be9eb023b9f88b401 reverse_equals_original=True patch_ok=True
+PATCH full_5663_run_py old_hits=1 new_hits_before=0 sha_before=63b1dc3220ab841b4323bb93f4240bef54128acb8a519a8424c19e0275937b9e sha_patched=2b93824dc70bc30364f00a14c426be377ccdddd5405c43bf32f0109f273d85c5 sha_after_reverse=63b1dc3220ab841b4323bb93f4240bef54128acb8a519a8424c19e0275937b9e reverse_equals_original=True patch_ok=True
+PATCH full_5663_run_py diff_lines=1 same_line_count=True diff_old='if target.resolve() in SOURCE_PATHS and not armed:' diff_new='if target.resolve() in SOURCE_PATHS and armed is not True:'
+PATCH ast_check armed_is_not_True_compare_count=1 ast_ok=True patch_checks_passed=4/4
+CASE M_patched_paper_armed_True schema=paper9 armed=True sim_time=09:32 verdict=ACCEPT expected=ACCEPT reason=append_today_at_or_after_0932 appended=1 copy_data_rows=7->8 prefix_ok=True sha_unchanged=False case_ok=True
+CASE M_patched_paper_armed_int_1 schema=paper9 armed=1 sim_time=09:32 verdict=REJECT expected=REJECT reason=source_write_not_armed appended=0 copy_data_rows=7->7 prefix_ok=True sha_unchanged=True case_ok=True
+CASE M_patched_paper_armed_float_1.0 schema=paper9 armed=1.0 sim_time=09:32 verdict=REJECT expected=REJECT reason=source_write_not_armed appended=0 copy_data_rows=7->7 prefix_ok=True sha_unchanged=True case_ok=True
+CASE M_patched_paper_armed_str_True schema=paper9 armed='True' sim_time=09:32 verdict=REJECT expected=REJECT reason=source_write_not_armed appended=0 copy_data_rows=7->7 prefix_ok=True sha_unchanged=True case_ok=True
+CASE M_patched_paper_armed_list_[1] schema=paper9 armed=[1] sim_time=09:32 verdict=REJECT expected=REJECT reason=source_write_not_armed appended=0 copy_data_rows=7->7 prefix_ok=True sha_unchanged=True case_ok=True
+CASE M_patched_paper_armed_False schema=paper9 armed=False sim_time=09:32 verdict=REJECT expected=REJECT reason=source_write_not_armed appended=0 copy_data_rows=7->7 prefix_ok=True sha_unchanged=True case_ok=True
+CASE M_patched_paper_armed_int_0 schema=paper9 armed=0 sim_time=09:32 verdict=REJECT expected=REJECT reason=source_write_not_armed appended=0 copy_data_rows=7->7 prefix_ok=True sha_unchanged=True case_ok=True
+CASE M_patched_paper_armed_None schema=paper9 armed=None sim_time=09:32 verdict=REJECT expected=REJECT reason=source_write_not_armed appended=0 copy_data_rows=7->7 prefix_ok=True sha_unchanged=True case_ok=True
+CASE M_patched_paper_armed_omitted schema=paper9 armed=<omitted> sim_time=09:32 verdict=REJECT expected=REJECT reason=source_write_not_armed appended=0 copy_data_rows=7->7 prefix_ok=True sha_unchanged=True case_ok=True
+CASE M_patched_slip_armed_int_1 schema=slip37 armed=1 sim_time=09:32 verdict=REJECT expected=REJECT reason=source_write_not_armed appended=0 copy_data_rows=5->5 prefix_ok=True sha_unchanged=True case_ok=True
+CASE M_patched_slip_armed_True schema=slip37 armed=True sim_time=09:32 verdict=ACCEPT expected=ACCEPT reason=append_today_at_or_after_0932 appended=1 copy_data_rows=5->6 prefix_ok=True sha_unchanged=False case_ok=True
+CASE O_original_paper_armed_True schema=paper9 armed=True sim_time=09:32 verdict=ACCEPT expected=ACCEPT reason=append_today_at_or_after_0932 appended=1 copy_data_rows=7->8 prefix_ok=True sha_unchanged=False case_ok=True
+CASE O_original_paper_armed_int_1 schema=paper9 armed=1 sim_time=09:32 verdict=ACCEPT expected=ACCEPT reason=append_today_at_or_after_0932 appended=1 copy_data_rows=7->8 prefix_ok=True sha_unchanged=False case_ok=True
+CASE O_original_paper_armed_float_1.0 schema=paper9 armed=1.0 sim_time=09:32 verdict=ACCEPT expected=ACCEPT reason=append_today_at_or_after_0932 appended=1 copy_data_rows=7->8 prefix_ok=True sha_unchanged=False case_ok=True
+CASE O_original_paper_armed_str_True schema=paper9 armed='True' sim_time=09:32 verdict=ACCEPT expected=ACCEPT reason=append_today_at_or_after_0932 appended=1 copy_data_rows=7->8 prefix_ok=True sha_unchanged=False case_ok=True
+CASE O_original_paper_armed_list_[1] schema=paper9 armed=[1] sim_time=09:32 verdict=ACCEPT expected=ACCEPT reason=append_today_at_or_after_0932 appended=1 copy_data_rows=7->8 prefix_ok=True sha_unchanged=False case_ok=True
+CASE G_patched_True_first_accept schema=paper9 armed=True sim_time=09:32 verdict=ACCEPT expected=ACCEPT reason=append_today_at_or_after_0932 appended=1 copy_data_rows=7->8 prefix_ok=True sha_unchanged=False case_ok=True
+CASE G_patched_True_duplicate_still_reject schema=paper9 armed=True sim_time=09:32 verdict=REJECT expected=REJECT reason=date_already_in_ledger_no_backfill_no_rewrite appended=0 copy_data_rows=8->8 prefix_ok=True sha_unchanged=True case_ok=True
+CASE G_patched_True_backfill_still_reject schema=paper9 armed=True sim_time=09:32 verdict=REJECT expected=REJECT reason=past_date_backfill_forbidden appended=0 copy_data_rows=7->7 prefix_ok=True sha_unchanged=True case_ok=True
+CASE G_patched_True_before_0932_still_reject schema=paper9 armed=True sim_time=09:31 verdict=REJECT expected=REJECT reason=today_before_0932_not_due appended=0 copy_data_rows=7->7 prefix_ok=True sha_unchanged=True case_ok=True
+CASE G_patched_True_example_count1_still_reject schema=slip37 armed=True sim_time=09:32 verdict=REJECT expected=REJECT reason=example_or_invalid_row_must_not_count_in_30leg appended=0 copy_data_rows=5->5 prefix_ok=True sha_unchanged=True case_ok=True
+CASE G_patched_True_header_mismatch_still_reject schema=slip37 armed=True sim_time=09:32 verdict=REJECT expected=REJECT reason=header_mismatch_fail_closed appended=0 copy_data_rows=1->1 prefix_ok=True sha_unchanged=True case_ok=True
+CASE R_real_source_paper_armed_False schema=paper9 armed=False sim_time=09:32 verdict=REJECT expected=REJECT reason=source_write_not_armed appended=0 copy_data_rows=7->7 prefix_ok=True sha_unchanged=True case_ok=True
+CASE R_real_source_slip_armed_omitted schema=slip37 armed=<omitted> sim_time=09:32 verdict=REJECT expected=REJECT reason=source_write_not_armed appended=0 copy_data_rows=5->5 prefix_ok=True sha_unchanged=True case_ok=True
+FUNNEL cases=24 passed=24/24 patched_matrix_cases=11 original_baseline_cases=5 true_guard_cases=6 real_source_cases=2 patch_checks=4 patch_checks_passed=4
+SOURCE_UNTOUCHED path=/home/hatch/workspace/5611_task/paper_ledger.csv sha_before=119bcbc0d4b71a360325c88ff08421ca109b4a303b6a7d61b0d0ca1771082e4c sha_after=119bcbc0d4b71a360325c88ff08421ca109b4a303b6a7d61b0d0ca1771082e4c equal=True
+SOURCE_UNTOUCHED path=/home/hatch/workspace/5630_task/slippage_template.csv sha_before=1a7b42bd00353d3612b68875486f15b016932c053684c0c22461ee56d9e8a453 sha_after=1a7b42bd00353d3612b68875486f15b016932c053684c0c22461ee56d9e8a453 equal=True
+SOURCE_UNTOUCHED path=/home/hatch/workspace/goals/goal-4/hidden_files/helper-0717-1217/5673_task/src5663/run.py sha_before=63b1dc3220ab841b4323bb93f4240bef54128acb8a519a8424c19e0275937b9e sha_after=63b1dc3220ab841b4323bb93f4240bef54128acb8a519a8424c19e0275937b9e equal=True
+TIGHTENING only_literal_True_releases_latch=True truthy_1_1.0_strTrue_list1_rejected=True reverse_patch_restores_original_sha=True patch_applied_to_source=False
+live_measured=False endpoint_reachability=未核实 real_source_armed=False source_written=False counted_source_legs=0 paper=0/30
+COSTS_TERMINAL_DRAWDOWN_T_CONTROL_OOS n/a_armed_tightening_dry_run_no_backtest
+formal_pass=0
+DONE 5673
