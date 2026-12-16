@@ -5893,11 +5893,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5330. 本批汇总：5326-5329打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5330_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 21:12 5326-5329全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5330_task）
 
 ## 续写 5331-5335（2026-12-16 21:12）
-5331. 603922组残差对冲构成审计（续5326）：603922组10种子残差段log均值+0.0387的逐种子构成与另2组对照，只审计不改冻结。交付 research/helper/5331_task/（report.md+run.py+output.txt，按P2固定表）
-5332. 中位对变化5段种子切换构成审计（续5327）：5段中位对种子切换次数/时点与diff符号量级对照，只审计。交付 research/helper/5332_task/（report.md+run.py+output.txt，按P2固定表）
-5333. V缺失段vm=1四只构成审计（续5328）：vm=1的4只段前V=0编码段长与vm>1的40只对照，只审计不立过滤。交付 research/helper/5333_task/（report.md+run.py+output.txt，按P2固定表）
-5334. 纸面HOLD数据门复核10：isST/amount缺口最新行数与解冻条件，只记录。交付 research/helper/5334_task/（report.md+run.py+output.txt，按P2固定表）
-5335. 本批汇总：5331-5334打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5335_task/（report.md+run.py+output.txt，按P2固定表）
+5331. 603922组残差对冲构成审计（续5326）：603922组10种子残差段log均值+0.0387的逐种子构成与另2组对照，只审计不改冻结。交付 research/helper/5331_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 21:24 603922组残差均值+0.0387高于另2组+0.0102/-0.0089,但三组前7笔逐笔全同,组间差100%来自最后两笔连锁抽签(600540单笔贡献差+0.0372/+0.0496已超净差),非经济对冲不足以翻正段均值log-0.0716,formal_pass=0（5331_task）
+5332. 中位对变化5段种子切换构成审计（续5327）：5段中位对种子切换次数/时点与diff符号量级对照，只审计。交付 research/helper/5332_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 21:24 变化5段切换(含段前)2/5/4/1/2次段内1/4/4/0/1次,次数与率对diff符号/量级无单调关系(率相关+0.1304次数-0.7027段长混杂),边界切换日4次daily_diff全正合计+0.0521段内10次+0.0027,formal_pass=0（5332_task）
+5333. V缺失段vm=1四只构成审计（续5328）：vm=1的4只段前V=0编码段长与vm>1的40只对照，只审计不立过滤。交付 research/helper/5333_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 21:24 vm=1四只段前V=0段长17/19/111/160中位65.0(曾成交17/19冻结111/160左截断)段内307格价恒等于末价V/amt恒0,vm>1的40只段前V=0全0,差别在编码路径非停滞时长,formal_pass=0（5333_task）
+5334. 纸面HOLD数据门复核10：isST/amount缺口最新行数与解冻条件，只记录。交付 research/helper/5334_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 21:24 与5329零变化缺口19146行解冻五条件全未满足HOLD纸面0/30,formal_pass=0（5334_task）
+5335. 本批汇总：5331-5334打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5335_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 21:24 5331-5334全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5335_task）
 
 5336. 62冷门池逐周命中率稳定性：按周统计候选命中/封死/买不进占比，分两段，只记录事实，数字取自脚本输出。交付 research/helper/5336_task/（report.md+run.py+output.txt，按P2固定表）
 5337. 主板等权基准K2复跑：用最新数据重算2021-01～2026-11终值，核对1.41–1.44倍并说明偏差，只记录事实，数字取自脚本输出。交付 research/helper/5337_task/（report.md+run.py+output.txt，按P2固定表）
