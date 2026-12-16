@@ -1,0 +1,41 @@
+5631 548/632纸面账本模板实证 (5626协议v1冻结, 不新扫阈值, formal_pass=0)
+
+== schema字段与5626协议逐项对照 ==
+§8 候选编号 -> candidate_id
+§8 代码 -> code
+§8 信号日 -> signal_date
+§8 披露时点(632必记/开盘后披露不可执行) -> disclosure_time
+§8 入场日/价(开盘纸面成交,单只1万100股整手) -> entry_date,entry_price
+§2 离场规则(A持5日主判,顺延上限60) -> exit_rule
+§8 离场日/价 -> exit_date,exit_price
+§8 顺延天数 -> exit_defer_days
+§8/§4 买卖滑点(单边,买参照开盘卖参照收盘) -> buy_slippage_pct,sell_slippage_pct
+§4 滑点kill线(中位单边>0.15%降级) -> slippage_kill_line_pct
+§4 632警告线(>0.035%/买>0.070%只标记) -> slippage_warning_line
+§8 跳过或HOLD原因(fail-closed) -> skip_or_hold_reason
+§5/§6 状态与计入(0/30,>=30腿买卖各>=10才判) -> status,counted_in_paper
+§4/§8 毛/净收益(净扣0.5%主判成本) -> gross_return_pct,net_return_pct_cost0p5
+备注(示例行标注/不回填) -> note
+protocol_map_coverage: 20/20 fields, exact_order_match=1
+paper_ledger_548.csv: ready (schema + HOLD示例行; 已存在则不覆盖只校验)
+
+== paper_ledger_548.csv ==
+fields(20): candidate_id,code,signal_date,disclosure_time,entry_date,entry_price,exit_rule,exit_date,exit_price,exit_defer_days,buy_slippage_pct,sell_slippage_pct,slippage_kill_line_pct,slippage_warning_line,skip_or_hold_reason,status,counted_in_paper,gross_return_pct,net_return_pct_cost0p5,note
+data_rows=1 hold_rows=1 counted_in_paper_sum=0 paper_progress=0/30
+row1: candidate=548 code='' signal_date='' entry=''/'' status=HOLD counted=0 kill=0.15 warning=无(548无既有警告线,5626不新设)
+  hold_reason=HOLD:fin_bs最新pubDate=2026-11-02,新鲜披露源未接通,账本冻结至下一合格窗2027Q1(5626§5);不以旧披露补信号
+  note=示例行(5631模板):纸面0/30,不回填历史信号,不计入计数;真实信号出现后另行append新行,本示例行保留作HOLD留痕
+548 checks: schema_ok=1 hold_ok=1 counted0_ok=1 no_backfill_ok=1 kill_line_ok=1
+paper_ledger_632.csv: ready (schema + HOLD示例行; 已存在则不覆盖只校验)
+
+== paper_ledger_632.csv ==
+fields(20): candidate_id,code,signal_date,disclosure_time,entry_date,entry_price,exit_rule,exit_date,exit_price,exit_defer_days,buy_slippage_pct,sell_slippage_pct,slippage_kill_line_pct,slippage_warning_line,skip_or_hold_reason,status,counted_in_paper,gross_return_pct,net_return_pct_cost0p5,note
+data_rows=1 hold_rows=1 counted_in_paper_sum=0 paper_progress=0/30
+row1: candidate=632 code='' signal_date='' entry=''/'' status=HOLD counted=0 kill=0.15 warning=中位单边>0.035%或仅买入中位>0.070%只标记警告不kill(5626§4)
+  hold_reason=HOLD:本项未核实当日新信号与公告披露时点,fail-closed不入纸面仓(5626§6);不回填历史信号
+  note=示例行(5631模板):纸面0/30,不回填历史信号,不计入计数;真实信号须记披露时点,若披露在开盘后记不可执行-时点只入信号台账
+632 checks: schema_ok=1 hold_ok=1 counted0_ok=1 no_backfill_ok=1 kill_line_ok=1
+
+TOTAL counted_in_paper=0 (548 0/30 + 632 0/30, 均HOLD, 无历史回填)
+判读门: >=30腿且买卖各>=10腿才判滑点/收益, 此前只记录不下结论(5626§5)
+结论: 两账本schema与5626协议逐项对齐,HOLD示例行就位,纸面仍0/30;formal_pass=0,无新过线,两候选仍纸面候选非正式主线
