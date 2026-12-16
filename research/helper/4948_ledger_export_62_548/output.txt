@@ -1,0 +1,19 @@
+[62] 源 candidates.csv 数据行 = 2 | candidates.json 条数 = 2 | candidates_pool.csv 数据行 = 3 (池,非入选,不入台账)
+[62] 导出 ledger_62.csv 行数 = 2 | 字段非空计数 = {'candidate_id': 2, 'code': 2, 'signal_date': 2, 'entry_date': 2, 'entry_price': 2, 'exit_date': 2, 'exit_price': 0, 'net_ret': 0, 'status_label': 2}
+[62] 明细: [('001234', '2026-12-08', '2026-12-09', '19.72', '2026-12-23'), ('002999', '2026-12-08', '2026-12-09', '5.11', '2026-12-23')]
+[62] 对账: 导出行数==candidates.csv行数 == True | ==candidates.json条数 == True
+[62] 缺口: selected_version.json 历史回测 ntr(0.5%成本) = 675 ,本地无历史逐笔文件,2行仅纸面首批,历史全期台账 HOLD(须给原脚本加导出层重跑,本项不复跑防覆写)
+[548] 源 548b_qturn_events.csv 数据行 = 153 | 导出 ledger_548.csv 行数 = 153 | 字段非空计数 = {'candidate_id': 153, 'code': 153, 'signal_date': 0, 'entry_date': 153, 'entry_price': 153, 'exit_date': 0, 'exit_price': 0, 'net_ret': 153, 'status_label': 153}
+[548] 入场日区间: 2021-05-06 .. 2026-11-02 | defer_days分布: {'0': 153} | status_label分布: {'closed': 153}
+[548] 重复(code,entry_date) = 0
+[548] 对账1 funnel: signal = 183 skips合计 = 30 {'no_open': 0, 'st_en': 12, 'sealed': 1, 'lot0': 0, 'exit_void': 0, 'lowprice': 17} signal-skips = 153 ==导出行数 == True
+[548] 对账2 grids.A_hold5.event: n = 153 ==导出行数 == True | B_hold10_diag.event.n = 153 (同事件集不同持有期,本台账只导A_hold5)
+[548] 对账3 audit.events = 153 ==导出行数 == True | audit.signal = 183 audit.skips合计 = 30
+[548] 对账4 net_ret=r-0.005: mean_net = 0.0297 json = 0.0297 相等 == True | med_net = 0.0125 json = 0.0125 相等 == True | hit = 0.634 json = 0.634 相等 == True
+[548] 对账5 代码末位奇偶: 奇 = 90 偶 = 63 | json split_half odd.n = 90 even.n = 63 相等 == True
+[548] 成本档0.0025: 事件mean_net = 0.0322 med_net = 0.015 (由毛r重算,非篮子终值)
+[548] 成本档0.005: 事件mean_net = 0.0297 med_net = 0.0125 (由毛r重算,非篮子终值)
+[548] 成本档0.01: 事件mean_net = 0.0247 med_net = 0.0075 (由毛r重算,非篮子终值)
+[548] 缺口: signal_date/exit_date/exit_price 源CSV无列留空;exit_price=open*(1+r)可推导但非源值不填; signal pubDate与exit交易日须原脚本导出层补齐
+[合并] ledger_all.csv 行数 = 155 = 62: 2 + 548: 153
+结论: 62导出2行(纸面首批,历史675笔HOLD)/548导出153行且与funnel/grids/audit/奇偶分半全对上;formal_pass=0
