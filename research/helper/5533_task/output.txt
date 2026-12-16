@@ -1,0 +1,41 @@
+DATA panel_v2 T=1500 N=3446 2020-09-28..2026-12-08 amt_field=bs.amt(yuan) fallback=C*V*100(proxy)
+REPLICA62 median_term=2.7307 target=2.7307 pooled=27432
+FUNNEL62 candidate_instances=6258 trades_unique=3126 trades_pooled=27432 entry_days_unique=737 range=2021-03-31..2026-11-26
+AMT_PROXY_FALLBACK unique=0
+AMT_WAN unique p10=1438.0 p25=2055.2 p50=3223.0 p75=5226.4 p90=8855.6 min=327.8 max=66578.1 mean=4667.7
+CAP1_WAN single_stock_5pct p10=71.9 p25=102.8 p50=161.1 p75=261.3 p90=442.8 min=16.4 max=3328.9 mean=233.4
+CAP8_WAN total_8slot p10=575.2 p25=822.1 p50=1289.2 p75=2090.6 p90=3542.2 min=131.1 max=26631.2 mean=1867.1
+CHECK5405 amt/cap8 p10/med/p90 reproduced exactly (same events, same amt field)
+YEAR 2021 n=268 amt_med_wan=1931.3 cap1_med_wan=96.6 cap8_med_wan=772.5 cap8_p10_wan=391.6 cap8_p90_wan=1787.1
+YEAR 2022 n=682 amt_med_wan=2702.3 cap1_med_wan=135.1 cap8_med_wan=1080.9 cap8_p10_wan=551.3 cap8_p90_wan=2776.5
+YEAR 2023 n=690 amt_med_wan=2423.6 cap1_med_wan=121.2 cap8_med_wan=969.4 cap8_p10_wan=539.6 cap8_p90_wan=2108.8
+YEAR 2024 n=316 amt_med_wan=2228.7 cap1_med_wan=111.4 cap8_med_wan=891.5 cap8_p10_wan=416.2 cap8_p90_wan=3269.5
+YEAR 2025 n=735 amt_med_wan=5021.8 cap1_med_wan=251.1 cap8_med_wan=2008.7 cap8_p10_wan=1152.4 cap8_p90_wan=5362.2
+YEAR 2026 n=435 amt_med_wan=4632.1 cap1_med_wan=231.6 cap8_med_wan=1852.9 cap8_p10_wan=1050.7 cap8_p90_wan=4064.5
+SEG 2021-23 n=1640 cap8_med_wan=987.2 cap8_p10_wan=509.2
+SEG 2024-26 n=1486 cap8_med_wan=1776.0 cap8_p10_wan=762.7
+TRADABLE total_wan=100 per_stock_wan=12.5 unique_share=1.0000 ok=3126/3126 restricted_unique=0.0000 pooled_slot_restricted=0.0000 pooled_ok=27432/27432 cand_share=1.0000 entry_days=737 days_any_restricted=0(0.0000) days_all_restricted=0(0.0000)
+TRADABLE total_wan=500 per_stock_wan=62.5 unique_share=0.9335 ok=2918/3126 restricted_unique=0.0665 pooled_slot_restricted=0.0753 pooled_ok=25366/27432 cand_share=0.9179 entry_days=737 days_any_restricted=133(0.1805) days_all_restricted=16(0.0217)
+TRADABLE total_wan=1000 per_stock_wan=125.0 unique_share=0.6539 ok=2044/3126 restricted_unique=0.3461 pooled_slot_restricted=0.3454 pooled_ok=17957/27432 cand_share=0.6216 entry_days=737 days_any_restricted=389(0.5278) days_all_restricted=113(0.1533)
+TRADABLE total_wan=5000 per_stock_wan=625.0 unique_share=0.0502 ok=157/3126 restricted_unique=0.9498 pooled_slot_restricted=0.9414 pooled_ok=1607/27432 cand_share=0.0411 entry_days=737 days_any_restricted=716(0.9715) days_all_restricted=609(0.8263)
+CHECK5405 tradable 100/500/1000wan counts 3126/2918/2044 reproduced; 5000wan is new in 5533
+BOTTLENECK total_wan=500 restricted=208(0.0665 of unique) amt_med_wan=1019.7 amt_p90_wan=1200.0 cap8_med_wan=407.9
+BOTTLENECK_YEAR total_wan=500 2021:50/268=0.1866(share_of_restricted=0.2404) 2022:52/682=0.0762(share_of_restricted=0.2500) 2023:51/690=0.0739(share_of_restricted=0.2452) 2024:55/316=0.1741(share_of_restricted=0.2644) 2025:0/735=0.0000(share_of_restricted=0.0000) 2026:0/435=0.0000(share_of_restricted=0.0000)
+BOTTLENECK_AMTBUCKET total_wan=500 [0,1000):93 [1000,2000):115 [2000,3223):0 [3223,5000):0 [5000,10000):0 [10000,inf):0
+BOTTLENECK_CROWD total_wan=500 candcount_med_restricted=8.0 candcount_med_all=7.0 candcount_med_ok=7.0 share_restricted_candcount>=10=0.4087 share_all_candcount>=10=0.3468
+BOTTLENECK_STOCKS total_wan=500 distinct_stocks=122 top5=[('sh600421', 7), ('sz002830', 6), ('sz002963', 6), ('sh603685', 5), ('sz000856', 4)] top5_share=0.1346 singletons=73
+BOTTLENECK_PRICE total_wan=500 price_med_restricted=9.05 price_med_all=10.54 share_restricted_price<5=0.1779 share_all_price<5=0.1468
+BOTTLENECK total_wan=1000 restricted=1082(0.3461 of unique) amt_med_wan=1744.5 amt_p90_wan=2358.5 cap8_med_wan=697.8
+BOTTLENECK_YEAR total_wan=1000 2021:173/268=0.6455(share_of_restricted=0.1599) 2022:295/682=0.4326(share_of_restricted=0.2726) 2023:365/690=0.5290(share_of_restricted=0.3373) 2024:177/316=0.5601(share_of_restricted=0.1636) 2025:34/735=0.0463(share_of_restricted=0.0314) 2026:38/435=0.0874(share_of_restricted=0.0351)
+BOTTLENECK_AMTBUCKET total_wan=1000 [0,1000):93 [1000,2000):660 [2000,3223):329 [3223,5000):0 [5000,10000):0 [10000,inf):0
+BOTTLENECK_CROWD total_wan=1000 candcount_med_restricted=8.0 candcount_med_all=7.0 candcount_med_ok=7.0 share_restricted_candcount>=10=0.4122 share_all_candcount>=10=0.3468
+BOTTLENECK_STOCKS total_wan=1000 distinct_stocks=411 top5=[('sh603226', 15), ('sz002963', 15), ('sh603216', 14), ('sz000020', 13), ('sh600778', 13)] top5_share=0.0647 singletons=172
+BOTTLENECK_PRICE total_wan=1000 price_med_restricted=9.69 price_med_all=10.54 share_restricted_price<5=0.1608 share_all_price<5=0.1468
+BOTTLENECK total_wan=5000 restricted=2969(0.9498 of unique) amt_med_wan=3104.0 amt_p90_wan=7177.8 cap8_med_wan=1241.6
+BOTTLENECK_YEAR total_wan=5000 2021:265/268=0.9888(share_of_restricted=0.0893) 2022:660/682=0.9677(share_of_restricted=0.2223) 2023:679/690=0.9841(share_of_restricted=0.2287) 2024:303/316=0.9589(share_of_restricted=0.1021) 2025:652/735=0.8871(share_of_restricted=0.2196) 2026:410/435=0.9425(share_of_restricted=0.1381)
+BOTTLENECK_AMTBUCKET total_wan=5000 [0,1000):93 [1000,2000):660 [2000,3223):810 [3223,5000):724 [5000,10000):597 [10000,inf):85
+BOTTLENECK_CROWD total_wan=5000 candcount_med_restricted=7.0 candcount_med_all=7.0 candcount_med_ok=6.0 share_restricted_candcount>=10=0.3547 share_all_candcount>=10=0.3468
+BOTTLENECK_STOCKS total_wan=5000 distinct_stocks=749 top5=[('sh603709', 51), ('sz002963', 39), ('sz000020', 28), ('sh603226', 22), ('sz002105', 20)] top5_share=0.0539 singletons=238
+BOTTLENECK_PRICE total_wan=5000 price_med_restricted=10.48 price_med_all=10.54 share_restricted_price<5=0.1489 share_all_price<5=0.1468
+NOTE capacity=entry-day full-day amount only (upper bound; 62 enters at close); exit-day capacity/impact unverified; 5% is task-given cap, not measured slippage; entry window <=2026-11-30 avoids post-2026-12-09 amount gap
+formal_pass=0
