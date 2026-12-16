@@ -1,0 +1,222 @@
+SHA GATE PASSED (cache_full5_v2 + bs_aligned_v2, same as frozen engine)
+/home/hatch/workspace/goals/goal-4/hidden_files/helper-1307-1216/5058_portfolio_doubleneg_months/run.py:111: RuntimeWarning: All-NaN slice encountered
+  mn = np.nanmin(w, axis=2); mx = np.nanmax(w, axis=2)
+panel T=1500 N=3446 days 2020-09-28..2026-12-08 (main board incl delisted, point-in-time isST fail-closed in engine)
+FUNNEL {'qturn_raw': 837, 'dedup': 835, 'mapped': 827, 'signal_before_lowcold': 637, 'signal': 183, 'signal_days': 75} vs json qturn_raw=837 dedup=835 mapped=827 before=637 signal=183 days=75
+build hold5 buyable=153 days=69 skips={'no_open': 0, 'st_en': 12, 'sealed': 1, 'lot0': 0, 'exit_void': 0, 'lowprice': 17} vs json buyable=153 skips st_en=12 sealed=1 lowprice=17 others=0
+548 exported events=153 entry_days=69 entry 2021-05-06..2026-11-02 exit_defer_days: 0:153 >0:0 max=0; hold ex-en min=4 median=4
+548 f mean=0.9486 median=0.9621 min=0.6770 max=1.0000 (5032 from entry_price: 0.9486/0.9621/0.6770/1.0000)
+ledger 62s0: rows=916 src=PAT research/helper/5017_62_ledger_export/ledger_62_seed0.csv
+ledger 548: rows=153 src=PAT research/helper/4948_ledger_export_62_548/ledger_548.csv
+ledger 632: rows=35 src=PAT research/helper/5012_ledger_rebuild_audit/ledger_632_events.csv
+ledger W4: rows=247 src=PAT research/helper/5012_ledger_rebuild_audit/ledger_W4_events.csv
+
+RECONCILE 5037 FULL-fix @0.5%: union_weeks=288 terminal median=2.5404 (5037 2.5404) maxDD median=-10.85% (5037 -10.85%) weekly_t median=3.60 (5037 3.60)
+RECONCILE 5037 2026 segment @0.5%: weeks=46 terminal median=1.0292 (5037 1.0292) weekly_t median=0.26 (5037 0.26)
+RECONCILE ASSERT PASSED
+
+== 2026 segment cost 0.50% == weeks=46 ((2026, 1)..(2026, 48))
+  PORTFOLIO: weekly_sum median=+0.0389 terminal median=1.0292 p10=0.9514 p90=1.0854 weekly_t median=0.26 maxDD(seg) median=-10.85% weekly_mean median=+0.085%/wk
+  62 (seed0 single): trades median=129 (min=129 max=129) active_weeks median=40 (min=40 max=40) weekly_sum median=-0.1364 contrib(sum/4) median=-0.0341 active_week_mean median=-0.341% standalone_terminal median=0.8622 p10=0.8622 p90=0.8622 zero-fill_port_terminal median=1.0663
+  548 (30-seed median): trades median=6 (min=6 max=6) active_weeks median=6 (min=6 max=6) weekly_sum median=+0.1720 contrib(sum/4) median=+0.0430 active_week_mean median=+2.867% standalone_terminal median=1.1661 p10=1.0875 p90=1.2841 zero-fill_port_terminal median=0.9876
+  632 (30-seed median): trades median=4 (min=4 max=4) active_weeks median=4 (min=4 max=4) weekly_sum median=+0.0876 contrib(sum/4) median=+0.0219 active_week_mean median=+2.191% standalone_terminal median=1.0870 p10=1.0870 p90=1.0870 zero-fill_port_terminal median=1.0074
+  W4 (30-seed median): trades median=44 (min=44 max=44) active_weeks median=32 (min=32 max=32) weekly_sum median=+0.0247 contrib(sum/4) median=+0.0062 active_week_mean median=+0.077% standalone_terminal median=0.9424 p10=0.7125 p90=1.0916 zero-fill_port_terminal median=1.0283
+  identity check: max|sum(contrib)-portfolio weekly_sum| over 30 seeds = 1.39e-17
+
+== 2021-25 control segment cost 0.50% == weeks=242 ((2021, 1)..(2025, 52))
+  PORTFOLIO: weekly_sum median=+0.9278 terminal median=2.4682 p10=2.3641 p90=2.6771 weekly_t median=4.14 maxDD(seg) median=-6.35% weekly_mean median=+0.383%/wk
+  62 (seed0 single): trades median=784 (min=784 max=784) active_weeks median=222 (min=222 max=222) weekly_sum median=+1.2226 contrib(sum/4) median=+0.3057 active_week_mean median=+0.551% standalone_terminal median=3.0905 p10=3.0905 p90=3.0905 zero-fill_port_terminal median=1.8308
+  548 (30-seed median): trades median=23 (min=23 max=23) active_weeks median=23 (min=23 max=23) weekly_sum median=+0.5049 contrib(sum/4) median=+0.1262 active_week_mean median=+2.195% standalone_terminal median=1.6077 p10=1.5096 p90=2.0783 zero-fill_port_terminal median=2.1708
+  632 (30-seed median): trades median=22 (min=22 max=22) active_weeks median=22 (min=22 max=22) weekly_sum median=+0.3882 contrib(sum/4) median=+0.0971 active_week_mean median=+1.765% standalone_terminal median=1.4051 p10=1.3508 p90=1.4682 zero-fill_port_terminal median=2.2337
+  W4 (30-seed median): trades median=106 (min=106 max=106) active_weeks median=88 (min=88 max=88) weekly_sum median=+1.5822 contrib(sum/4) median=+0.3955 active_week_mean median=+1.798% standalone_terminal median=4.0922 p10=3.4945 p90=4.7215 zero-fill_port_terminal median=1.6930
+  identity check: max|sum(contrib)-portfolio weekly_sum| over 30 seeds = 2.22e-16
+
+== per-year standalone terminal @0.5% (30-seed median; 62 seed0) ==
+  2021 weeks=46: 62=1.2410 548=1.1823 632=1.0455 W4=1.5208 PORT=1.2484
+  2022 weeks=49: 62=1.0732 548=1.0574 632=1.1236 W4=1.2967 PORT=1.1640
+  2023 weeks=50: 62=1.0930 548=1.0107 632=1.0165 W4=1.3429 PORT=1.1273
+  2024 weeks=46: 62=1.1010 548=1.1193 632=1.1358 W4=1.2045 PORT=1.1559
+  2025 weeks=51: 62=1.9281 548=1.1096 632=1.0391 W4=1.2892 PORT=1.3176
+  2026 weeks=46: 62=0.8622 548=1.1661 632=1.0870 W4=0.9424 PORT=1.0292
+
+== 2026 segment cost 0.25% == weeks=46 ((2026, 1)..(2026, 48))
+  PORTFOLIO: weekly_sum median=+0.0802 terminal median=1.0724 p10=0.9913 p90=1.1307 weekly_t median=0.53 maxDD(seg) median=-10.00% weekly_mean median=+0.174%/wk
+  62 (seed0 single): trades median=129 (min=129 max=129) active_weeks median=40 (min=40 max=40) weekly_sum median=-0.0961 contrib(sum/4) median=-0.0240 active_week_mean median=-0.240% standalone_terminal median=0.8979 p10=0.8979 p90=0.8979 zero-fill_port_terminal median=1.0999
+  548 (30-seed median): trades median=6 (min=6 max=6) active_weeks median=6 (min=6 max=6) weekly_sum median=+0.1859 contrib(sum/4) median=+0.0465 active_week_mean median=+3.098% standalone_terminal median=1.1820 p10=1.1025 p90=1.3013 zero-fill_port_terminal median=1.0255
+  632 (30-seed median): trades median=4 (min=4 max=4) active_weeks median=4 (min=4 max=4) weekly_sum median=+0.0971 contrib(sum/4) median=+0.0243 active_week_mean median=+2.427% standalone_terminal median=1.0971 p10=1.0971 p90=1.0971 zero-fill_port_terminal median=1.0473
+  W4 (30-seed median): trades median=44 (min=44 max=44) active_weeks median=32 (min=32 max=32) weekly_sum median=+0.1258 contrib(sum/4) median=+0.0314 active_week_mean median=+0.393% standalone_terminal median=1.0418 p10=0.7872 p90=1.2081 zero-fill_port_terminal median=1.0447
+  identity check: max|sum(contrib)-portfolio weekly_sum| over 30 seeds = 2.78e-17
+
+== 2026 segment cost 1.00% == weeks=46 ((2026, 1)..(2026, 48))
+  PORTFOLIO: weekly_sum median=-0.0436 terminal median=0.9479 p10=0.8761 p90=1.0004 weekly_t median=-0.31 maxDD(seg) median=-12.55% weekly_mean median=-0.095%/wk
+  62 (seed0 single): trades median=129 (min=129 max=129) active_weeks median=40 (min=40 max=40) weekly_sum median=-0.2170 contrib(sum/4) median=-0.0542 active_week_mean median=-0.542% standalone_terminal median=0.7950 p10=0.7950 p90=0.7950 zero-fill_port_terminal median=1.0021
+  548 (30-seed median): trades median=6 (min=6 max=6) active_weeks median=6 (min=6 max=6) weekly_sum median=+0.1444 contrib(sum/4) median=+0.0361 active_week_mean median=+2.406% standalone_terminal median=1.1348 p10=1.0580 p90=1.2502 zero-fill_port_terminal median=0.9161
+  632 (30-seed median): trades median=4 (min=4 max=4) active_weeks median=4 (min=4 max=4) weekly_sum median=+0.0688 contrib(sum/4) median=+0.0172 active_week_mean median=+1.719% standalone_terminal median=1.0670 p10=1.0670 p90=1.0670 zero-fill_port_terminal median=0.9322
+  W4 (30-seed median): trades median=44 (min=44 max=44) active_weeks median=32 (min=32 max=32) weekly_sum median=-0.1770 contrib(sum/4) median=-0.0442 active_week_mean median=-0.553% standalone_terminal median=0.7705 p10=0.5833 p90=0.8906 zero-fill_port_terminal median=0.9962
+  identity check: max|sum(contrib)-portfolio weekly_sum| over 30 seeds = 2.78e-17
+
+== 5048 monthly 2026 @0.50% == months=[(2026, 1), (2026, 2), (2026, 3), (2026, 4), (2026, 5), (2026, 6), (2026, 7), (2026, 8), (2026, 9), (2026, 10), (2026, 11)] (ISO-week Thursday month; no Dec union weeks)
+monthly reconciliation assert passed: sum of monthly weekly-sums == 2026 weekly-sum per seed/strategy
+month weeks | PORT sum_med term_med | 62 sum_med act_wk trades act_mean | 548 sum_med act_wk trades act_mean | 632 sum_med act_wk trades act_mean | W4 sum_med act_wk trades act_mean
+2026-01 wk=5 PORT sum=+0.0216 term=1.0217 | 62 sum=+0.1226 act=5 n=18 amean=+2.452% | 548 sum=+0.0000 act=0 n=0 amean=n/a | 632 sum=+0.0000 act=0 n=0 amean=n/a | W4 sum=-0.0360 act=1 n=1 amean=-3.604%
+2026-02 wk=3 PORT sum=-0.0060 term=0.9940 | 62 sum=-0.0280 act=3 n=12 amean=-0.934% | 548 sum=+0.0000 act=0 n=0 amean=n/a | 632 sum=+0.0000 act=0 n=0 amean=n/a | W4 sum=+0.0040 act=2 n=2 amean=+0.200%
+2026-03 wk=4 PORT sum=+0.0549 term=1.0550 | 62 sum=-0.0787 act=3 n=13 amean=-2.623% | 548 sum=+0.0000 act=0 n=0 amean=n/a | 632 sum=+0.0000 act=0 n=0 amean=n/a | W4 sum=+0.2984 act=4 n=5 amean=+7.460%
+2026-04 wk=5 PORT sum=+0.0264 term=1.0265 | 62 sum=+0.0585 act=5 n=18 amean=+1.170% | 548 sum=+0.0120 act=1 n=1 amean=+1.199% | 632 sum=+0.0560 act=1 n=1 amean=+5.600% | W4 sum=-0.0238 act=2 n=4 amean=-1.191%
+2026-05 wk=4 PORT sum=-0.0179 term=0.9819 | 62 sum=-0.0760 act=3 n=7 amean=-2.534% | 548 sum=+0.0000 act=0 n=0 amean=n/a | 632 sum=+0.0000 act=0 n=0 amean=n/a | W4 sum=+0.0042 act=2 n=2 amean=+0.211%
+2026-06 wk=4 PORT sum=-0.0641 term=0.9372 | 62 sum=-0.0670 act=4 n=12 amean=-1.676% | 548 sum=+0.0000 act=0 n=0 amean=n/a | 632 sum=-0.0048 act=1 n=1 amean=-0.482% | W4 sum=-0.1847 act=3 n=5 amean=-6.157%
+2026-07 wk=5 PORT sum=-0.0023 term=0.9970 | 62 sum=+0.0072 act=5 n=12 amean=+0.144% | 548 sum=+0.0000 act=0 n=0 amean=n/a | 632 sum=+0.0000 act=0 n=0 amean=n/a | W4 sum=-0.0165 act=5 n=9 amean=-0.330%
+2026-08 wk=4 PORT sum=+0.0777 term=1.0740 | 62 sum=+0.0432 act=4 n=16 amean=+1.079% | 548 sum=+0.1782 act=3 n=3 amean=+5.939% | 632 sum=+0.0000 act=0 n=0 amean=n/a | W4 sum=+0.0895 act=4 n=5 amean=+2.238%
+2026-09 wk=4 PORT sum=-0.0372 term=0.9633 | 62 sum=-0.0811 act=4 n=15 amean=-2.029% | 548 sum=+0.0000 act=0 n=0 amean=n/a | 632 sum=+0.0000 act=0 n=0 amean=n/a | W4 sum=-0.0676 act=3 n=3 amean=-2.254%
+2026-10 wk=5 PORT sum=-0.0412 term=0.9592 | 62 sum=-0.0271 act=3 n=5 amean=-0.902% | 548 sum=-0.0489 act=1 n=1 amean=-4.888% | 632 sum=+0.0000 act=0 n=0 amean=n/a | W4 sum=-0.0887 act=3 n=3 amean=-2.956%
+2026-11 wk=3 PORT sum=+0.0178 term=1.0177 | 62 sum=-0.0099 act=1 n=1 amean=-0.987% | 548 sum=+0.0560 act=1 n=1 amean=+5.602% | 632 sum=+0.0364 act=2 n=2 amean=+1.822% | W4 sum=+0.0106 act=3 n=5 amean=+0.353%
+
+-- 5053 overlap 2026 @0.50% (per-seed then median, 62 seed0; months=11) --
+QUAD 62xW4: ++=1 +-(62+/W4-)=3 -+(62-/W4+)=4 --=4 zero_any=0 sign_agree=5/11 monthly_corr_62_W4_med=-0.007
+DOUBLE-NEG: months_med=4/11 sum62_med=-0.1802 sumW4_med=-0.3410 both_med=-0.5162 contrib_to_port(both/4)_med=-0.1291 port_sum_in_dn_med=-0.1321 dn_months_portneg_med=3 dn_share_of_all_neg(62+W4)_med=81.7%
+SINGLE-NEG (alternating): months_med=6/11 62only_months_med=4 62only_sum62_med=-0.1877 W4only_months_med=3 W4only_sumW4_med=-0.0814
+PORT-NEG: months_med=6/11 port_sum_med=-0.1716 by_quad dn=3 62only=2 W4only=1 neither=0 | contrib_in_portneg_med 62=-0.0689 W4=-0.0834 548=-0.0122 632=-0.0012
+HEDGE 548/632 active: 548_months_med=4 (pos=3 neg=1) 632_months_med=3 (pos=2 neg=1) either_med=5/11 both_med=2 hedge_sum_in_active_med=+0.2597
+HEDGE coverage of PORT-NEG: either_active_med=2/6 active_and_hedge_pos_med=0 hedge_sum_med=-0.0537 offset_ratio(hedge/|62+W4|)_med=-11.3%
+HEDGE coverage of DOUBLE-NEG: either_active_med=2/4 active_and_hedge_pos_med=0 hedge_sum_med=-0.0487 offset_ratio_med=-10.1%
+FLIP vs ex-hedge (62+W4)/4: exhedge_neg_months_med=6/11 portneg_with_hedge_med=6 flip_neg_to_nonneg_med=0 flip_nonneg_to_neg_med=0
+
+-- median-series month labels 2026 @0.50% (descriptive; medians not additive) --
+2026-01 quad62xW4=+- 62=+0.1226 W4=-0.0360 548=+0.0000 632=+0.0000 PORT=+0.0216 portneg=0
+2026-02 quad62xW4=-+ 62=-0.0280 W4=+0.0040 548=+0.0000 632=+0.0000 PORT=-0.0060 portneg=1
+2026-03 quad62xW4=-+ 62=-0.0787 W4=+0.2984 548=+0.0000 632=+0.0000 PORT=+0.0549 portneg=0
+2026-04 quad62xW4=+- 62=+0.0585 W4=-0.0238 548=+0.0120 632=+0.0560 PORT=+0.0264 portneg=0
+2026-05 quad62xW4=-+ 62=-0.0760 W4=+0.0042 548=+0.0000 632=+0.0000 PORT=-0.0179 portneg=1
+2026-06 quad62xW4=-- 62=-0.0670 W4=-0.1847 548=+0.0000 632=-0.0048 PORT=-0.0641 portneg=1
+2026-07 quad62xW4=+- 62=+0.0072 W4=-0.0165 548=+0.0000 632=+0.0000 PORT=-0.0023 portneg=1
+2026-08 quad62xW4=++ 62=+0.0432 W4=+0.0895 548=+0.1782 632=+0.0000 PORT=+0.0777 portneg=0
+2026-09 quad62xW4=-- 62=-0.0811 W4=-0.0676 548=+0.0000 632=+0.0000 PORT=-0.0372 portneg=1
+2026-10 quad62xW4=-- 62=-0.0271 W4=-0.0887 548=-0.0489 632=+0.0000 PORT=-0.0412 portneg=1
+2026-11 quad62xW4=-+ 62=-0.0099 W4=+0.0106 548=+0.0560 632=+0.0364 PORT=+0.0178 portneg=0
+median-series double-neg months: ['2026-06', '2026-09', '2026-10']
+median-series port-neg months: ['2026-02(-+)', '2026-05(-+)', '2026-06(--)', '2026-07(+-)', '2026-09(--)', '2026-10(--)']
+
+-- 5053 overlap control 2021-25 @0.50% (per-seed then median, 62 seed0; months=60) --
+QUAD 62xW4: ++=15 +-(62+/W4-)=6 -+(62-/W4+)=11 --=9 zero_any=19 sign_agree=24/60 monthly_corr_62_W4_med=-0.031
+DOUBLE-NEG: months_med=9/60 sum62_med=-0.2986 sumW4_med=-0.2987 both_med=-0.6063 contrib_to_port(both/4)_med=-0.1516 port_sum_in_dn_med=-0.1215 dn_months_portneg_med=8 dn_share_of_all_neg(62+W4)_med=59.6%
+SINGLE-NEG (alternating): months_med=17/60 62only_months_med=11 62only_sum62_med=-0.4326 W4only_months_med=6 W4only_sumW4_med=-0.1244
+PORT-NEG: months_med=21/60 port_sum_med=-0.2761 by_quad dn=8 62only=5 W4only=2 neither=6 | contrib_in_portneg_med 62=-0.1905 W4=-0.0545 548=-0.0156 632=-0.0201
+HEDGE 548/632 active: 548_months_med=17 (pos=11 neg=6) 632_months_med=16 (pos=11 neg=5) either_med=26/60 both_med=7 hedge_sum_in_active_med=+0.9327
+HEDGE coverage of PORT-NEG: either_active_med=10/21 active_and_hedge_pos_med=4 hedge_sum_med=-0.1234 offset_ratio(hedge/|62+W4|)_med=-12.5%
+HEDGE coverage of DOUBLE-NEG: either_active_med=5/9 active_and_hedge_pos_med=4 hedge_sum_med=+0.1004 offset_ratio_med=17.9%
+FLIP vs ex-hedge (62+W4)/4: exhedge_neg_months_med=20/60 portneg_with_hedge_med=21 flip_neg_to_nonneg_med=1 flip_nonneg_to_neg_med=2
+
+-- 5053 overlap 2026 cost 0.25% (sensitivity) (per-seed then median, 62 seed0; months=11) --
+QUAD 62xW4: ++=2 +-(62+/W4-)=2 -+(62-/W4+)=4 --=3 zero_any=0 sign_agree=5/11 monthly_corr_62_W4_med=-0.008
+DOUBLE-NEG: months_med=3/11 sum62_med=-0.1653 sumW4_med=-0.3119 both_med=-0.4811 contrib_to_port(both/4)_med=-0.1203 port_sum_in_dn_med=-0.1194 dn_months_portneg_med=3 dn_share_of_all_neg(62+W4)_med=83.5%
+SINGLE-NEG (alternating): months_med=6/11 62only_months_med=4 62only_sum62_med=-0.1823 W4only_months_med=2 W4only_sumW4_med=-0.0530
+PORT-NEG: months_med=5/11 port_sum_med=-0.1525 by_quad dn=3 62only=2 W4only=0 neither=0 | contrib_in_portneg_med 62=-0.0658 W4=-0.0735 548=-0.0116 632=-0.0006
+HEDGE 548/632 active: 548_months_med=4 (pos=3 neg=1) 632_months_med=3 (pos=2 neg=1) either_med=5/11 both_med=2 hedge_sum_in_active_med=+0.2829
+HEDGE coverage of PORT-NEG: either_active_med=2/5 active_and_hedge_pos_med=0 hedge_sum_med=-0.0489 offset_ratio(hedge/|62+W4|)_med=-11.5%
+HEDGE coverage of DOUBLE-NEG: either_active_med=2/3 active_and_hedge_pos_med=0 hedge_sum_med=-0.0489 offset_ratio_med=-10.1%
+FLIP vs ex-hedge (62+W4)/4: exhedge_neg_months_med=6/11 portneg_with_hedge_med=5 flip_neg_to_nonneg_med=0 flip_nonneg_to_neg_med=0
+
+-- 5053 overlap 2026 cost 1.00% (sensitivity) (per-seed then median, 62 seed0; months=11) --
+QUAD 62xW4: ++=1 +-(62+/W4-)=2 -+(62-/W4+)=2 --=6 zero_any=0 sign_agree=7/11 monthly_corr_62_W4_med=-0.006
+DOUBLE-NEG: months_med=6/11 sum62_med=-0.3166 sumW4_med=-0.4534 both_med=-0.7699 contrib_to_port(both/4)_med=-0.1925 port_sum_in_dn_med=-0.1971 dn_months_portneg_med=6 dn_share_of_all_neg(62+W4)_med=97.9%
+SINGLE-NEG (alternating): months_med=4/11 62only_months_med=2 62only_sum62_med=-0.0922 W4only_months_med=2 W4only_sumW4_med=-0.0834
+PORT-NEG: months_med=6/11 port_sum_med=-0.2075 by_quad dn=6 62only=0 W4only=0 neither=0 | contrib_in_portneg_med 62=-0.0779 W4=-0.1006 548=-0.0134 632=-0.0024
+HEDGE 548/632 active: 548_months_med=4 (pos=3 neg=1) 632_months_med=3 (pos=2 neg=1) either_med=5/11 both_med=2 hedge_sum_in_active_med=+0.2131
+HEDGE coverage of PORT-NEG: either_active_med=2/6 active_and_hedge_pos_med=0 hedge_sum_med=-0.0633 offset_ratio(hedge/|62+W4|)_med=-10.3%
+HEDGE coverage of DOUBLE-NEG: either_active_med=2/6 active_and_hedge_pos_med=0 hedge_sum_med=-0.0608 offset_ratio_med=-8.2%
+FLIP vs ex-hedge (62+W4)/4: exhedge_neg_months_med=7/11 portneg_with_hedge_med=6 flip_neg_to_nonneg_med=1 flip_nonneg_to_neg_med=0
+
+== 5058 double-neg months: 62/W4 contribution + 548/632 inactivity reason @0.50% ==
+5053 reconcile: dn_months_med_exact=3.5 (5053 printed 4 via %.0f) portneg_med=6 dn_both_med=-0.5162 dn_share=81.7% portneg_hedge_pos_med=0 dn_hedge_pos_med=0
+548 signal status counts (raw inc in window): {'lowcold_filtered': 454, 'st_en': 12, 'buyable': 153, 'lowprice': 17, 'sealed': 1} total=637
+548 status replication assert passed vs build() skips/funnel
+548 2026-dated signals attributed outside months26: {}
+548 monthly signal funnel 2026 (raw=lowcold_filt+entry_filt+buyable):
+  2026-01 raw=0 lowcold_filt=0 entry_filt=0 (st=0 sealed=0 lowprice=0) buyable=0
+  2026-02 raw=0 lowcold_filt=0 entry_filt=0 (st=0 sealed=0 lowprice=0) buyable=0
+  2026-03 raw=0 lowcold_filt=0 entry_filt=0 (st=0 sealed=0 lowprice=0) buyable=0
+  2026-04 raw=22 lowcold_filt=19 entry_filt=0 (st=0 sealed=0 lowprice=0) buyable=3
+  2026-05 raw=4 lowcold_filt=2 entry_filt=0 (st=0 sealed=0 lowprice=0) buyable=2
+  2026-06 raw=0 lowcold_filt=0 entry_filt=0 (st=0 sealed=0 lowprice=0) buyable=0
+  2026-07 raw=0 lowcold_filt=0 entry_filt=0 (st=0 sealed=0 lowprice=0) buyable=0
+  2026-08 raw=34 lowcold_filt=28 entry_filt=2 (st=1 sealed=0 lowprice=1) buyable=4
+  2026-09 raw=9 lowcold_filt=9 entry_filt=0 (st=0 sealed=0 lowprice=0) buyable=0
+  2026-10 raw=26 lowcold_filt=9 entry_filt=3 (st=3 sealed=0 lowprice=0) buyable=14
+  2026-11 raw=16 lowcold_filt=4 entry_filt=1 (st=1 sealed=0 lowprice=0) buyable=11
+548 coverage 2026: months=11 raw_signal_months=6 buyable_months=5 raw_events=111 buyable_events=34
+548 coverage 2021-25: months=60 raw_signal_months=31 buyable_months=24 raw_events=526 buyable_events=119
+632 coverage 2026: months=11 event_months=3 events=5 (ledger rows=35 cols=['entry_date', 'exit_date', 'sym', 'en', 'ex', 'open', 'close_exit', 'f', 'r', 'yr'])
+632 coverage 2021-25: months=60 event_months=16 events=30 (ledger rows=35 cols=['entry_date', 'exit_date', 'sym', 'en', 'ex', 'open', 'close_exit', 'f', 'r', 'yr'])
+632 2026 events by month: 01:0 02:0 03:0 04:1 05:0 06:1 07:0 08:0 09:0 10:0 11:3
+slot-track replication assert passed 30/30 seeds both legs; 548 blocked_buyable_days med=40 same_day_unsampled med=35; 632 blocked_event_days med=4 same_day_unsampled med=4
+
+double-neg seed-months total=105/330 per-seed count min=3 med_exact=3.5 max=4
+month dn_seeds/30 | 62(seed0) W4_med[p10,p90] W4neg_seeds both_med contrib62/4 contribW4_med/4 PORT_med 548_med 632_med hedge_med | 62 act_wk/n W4 act_wk_med/n_med | 548_class_in_dn_seeds | 632_class_in_dn_seeds
+2026-01 dn=0/30 | 62=+0.1226 W4med=-0.0360[-0.0360,-0.0360] W4neg=30/30 both_med=+0.0866 c62=+0.0307 cW4med=-0.0090 PORTmed=+0.0216 548med=+0.0000 632med=+0.0000 hedgemed=+0.0000 | 62act=5 n=18 W4act=1 n=1 | 548:- | 632:-
+2026-02 dn=0/30 | 62=-0.0280 W4med=+0.0040[+0.0040,+0.0040] W4neg=0/30 both_med=-0.0240 c62=-0.0070 cW4med=+0.0010 PORTmed=-0.0060 548med=+0.0000 632med=+0.0000 hedgemed=+0.0000 | 62act=3 n=12 W4act=2 n=2 | 548:- | 632:-
+2026-03 dn=0/30 | 62=-0.0787 W4med=+0.2984[+0.0837,+0.2984] W4neg=0/30 both_med=+0.2197 c62=-0.0197 cW4med=+0.0746 PORTmed=+0.0549 548med=+0.0000 632med=+0.0000 hedgemed=+0.0000 | 62act=3 n=13 W4act=4 n=5 | 548:- | 632:-
+2026-04 dn=0/30 | 62=+0.0585 W4med=-0.0238[-0.0455,-0.0178] W4neg=30/30 both_med=+0.0347 c62=+0.0146 cW4med=-0.0060 PORTmed=+0.0264 548med=+0.0120 632med=+0.0560 hedgemed=+0.0680 | 62act=5 n=18 W4act=2 n=4 | 548:- | 632:-
+2026-05 dn=0/30 | 62=-0.0760 W4med=+0.0042[+0.0042,+0.0042] W4neg=0/30 both_med=-0.0718 c62=-0.0190 cW4med=+0.0011 PORTmed=-0.0179 548med=+0.0000 632med=+0.0000 hedgemed=+0.0000 | 62act=3 n=7 W4act=2 n=2 | 548:- | 632:-
+2026-06 dn=30/30 | 62=-0.0670 W4med=-0.1847[-0.2158,-0.0718] W4neg=30/30 both_med=-0.2517 c62=-0.0168 cW4med=-0.0462 PORTmed=-0.0641 548med=+0.0000 632med=-0.0048 hedgemed=-0.0048 | 62act=4 n=12 W4act=3 n=5 | 548:{'no_signal': 30} | 632:{'active_neg': 30}
+2026-07 dn=0/30 | 62=+0.0072 W4med=-0.0165[-0.0645,+0.0606] W4neg=17/30 both_med=-0.0093 c62=+0.0018 cW4med=-0.0041 PORTmed=-0.0023 548med=+0.0000 632med=+0.0000 hedgemed=+0.0000 | 62act=5 n=12 W4act=5 n=9 | 548:- | 632:-
+2026-08 dn=0/30 | 62=+0.0432 W4med=+0.0895[+0.0151,+0.2665] W4neg=0/30 both_med=+0.1327 c62=+0.0108 cW4med=+0.0224 PORTmed=+0.0777 548med=+0.1782 632med=+0.0000 hedgemed=+0.1782 | 62act=4 n=16 W4act=4 n=5 | 548:- | 632:-
+2026-09 dn=30/30 | 62=-0.0811 W4med=-0.0676[-0.0696,-0.0237] W4neg=30/30 both_med=-0.1487 c62=-0.0203 cW4med=-0.0169 PORTmed=-0.0372 548med=+0.0000 632med=+0.0000 hedgemed=+0.0000 | 62act=4 n=15 W4act=3 n=3 | 548:{'lowcold_filtered': 30} | 632:{'no_event': 30}
+2026-10 dn=30/30 | 62=-0.0271 W4med=-0.0887[-0.0887,-0.0887] W4neg=30/30 both_med=-0.1158 c62=-0.0068 cW4med=-0.0222 PORTmed=-0.0412 548med=-0.0489 632med=+0.0000 hedgemed=-0.0489 | 62act=3 n=5 W4act=3 n=3 | 548:{'active_neg': 30} | 632:{'no_event': 30}
+2026-11 dn=15/30 | 62=-0.0099 W4med=+0.0106[-0.0467,+0.0506] W4neg=15/30 both_med=+0.0007 c62=-0.0025 cW4med=+0.0026 PORTmed=+0.0178 548med=+0.0560 632med=+0.0364 hedgemed=+0.0925 | 62act=1 n=1 W4act=3 n=5 | 548:{'active_pos': 13, 'active_neg': 2} | 632:{'active_pos': 15}
+CLASS double-neg seed-months n=105 548: active_neg=32(30.5%) active_pos=13(12.4%) lowcold_filtered=30(28.6%) no_signal=30(28.6%)
+CLASS double-neg seed-months n=105 632: active_neg=30(28.6%) active_pos=15(14.3%) no_event=60(57.1%)
+CLASS all 2026 seed-months n=330 548: active_neg=41(12.4%) active_pos=79(23.9%) lowcold_filtered=30(9.1%) no_signal=150(45.5%) slot_blocked=30(9.1%)
+CLASS all 2026 seed-months n=330 632: active_neg=30(9.1%) active_pos=60(18.2%) no_event=240(72.7%)
+core dn months (30/30 seeds)=[(2026, 6), (2026, 9), (2026, 10)] seed-months=90
+CLASS core-dn n=90 548: active_neg=30(33.3%) lowcold_filtered=30(33.3%) no_signal=30(33.3%)
+548 slot_blocked months in 2026 (any seed): ['2026-05']
+CLASS core-dn n=90 632: active_neg=30(33.3%) no_event=60(66.7%)
+632 slot_blocked months in 2026 (any seed): []
+
+median-series double-neg months=[(2026, 6), (2026, 9), (2026, 10)] (per-seed median count=3.5 (5053 %.0f printed 4); 4th month varies by seed, see dn_seeds column)
+  2026-06 weeks=[23, 24, 25, 26] 62_weekly=['-0.0211', '-0.0181', '-0.0232', '-0.0047'] sum=-0.0670 | W4_weekly_med=['+0.0000', '-0.0613', '-0.0065', '-0.0852'] sum_of_med=-0.1530
+  2026-09 weeks=[36, 37, 38, 39] 62_weekly=['-0.0119', '-0.0189', '-0.0027', '-0.0477'] sum=-0.0811 | W4_weekly_med=['-0.0375', '-0.0226', '-0.0075', '+0.0000'] sum_of_med=-0.0676
+  2026-10 weeks=[40, 41, 42, 43, 44] 62_weekly=['+0.0029', '+0.0000', '-0.0075', '-0.0224', '+0.0000'] sum=-0.0271 | W4_weekly_med=['+0.0000', '-0.1141', '+0.0000', '+0.0047', '+0.0207'] sum_of_med=-0.0887
+
+-- 548 buyable events in months with dn_seeds>0 (hypothetical f*(r-0.5%), not executable when blocked) --
+  2026-06 dn_seeds=30/30 buyable_events=0
+  2026-09 dn_seeds=30/30 buyable_events=0
+  2026-10 dn_seeds=30/30 entry=2026-10-26 sym=sz000059 f=0.9555 r=-0.0462 net_f(r-cost)=-0.0489 taken_seeds=13/30
+  2026-10 dn_seeds=30/30 entry=2026-10-26 sym=sz000595 f=0.9519 r=-0.0758 net_f(r-cost)=-0.0770 taken_seeds=8/30
+  2026-10 dn_seeds=30/30 entry=2026-10-26 sym=sz002136 f=0.9459 r=-0.0704 net_f(r-cost)=-0.0713 taken_seeds=5/30
+  2026-10 dn_seeds=30/30 entry=2026-10-26 sym=sz002524 f=0.9672 r=-0.0403 net_f(r-cost)=-0.0438 taken_seeds=4/30
+  2026-10 dn_seeds=30/30 entry=2026-10-27 sym=sz000520 f=0.9666 r=-0.0084 net_f(r-cost)=-0.0129 taken_seeds=0/30
+  2026-10 dn_seeds=30/30 entry=2026-10-28 sym=sz002799 f=0.9975 r=-0.0481 net_f(r-cost)=-0.0530 taken_seeds=0/30
+  2026-10 dn_seeds=30/30 entry=2026-10-29 sym=sh600397 f=0.9065 r=-0.0039 net_f(r-cost)=-0.0080 taken_seeds=0/30
+  2026-10 dn_seeds=30/30 entry=2026-10-29 sym=sh600433 f=0.9728 r=-0.0066 net_f(r-cost)=-0.0113 taken_seeds=0/30
+  2026-10 dn_seeds=30/30 entry=2026-10-29 sym=sh600719 f=0.9675 r=-0.0217 net_f(r-cost)=-0.0258 taken_seeds=0/30
+  2026-10 dn_seeds=30/30 entry=2026-10-29 sym=sz000809 f=0.9867 r=-0.0201 net_f(r-cost)=-0.0247 taken_seeds=0/30
+  2026-10 dn_seeds=30/30 entry=2026-10-29 sym=sz002715 f=0.9376 r=-0.0307 net_f(r-cost)=-0.0335 taken_seeds=0/30
+  2026-10 dn_seeds=30/30 entry=2026-10-30 sym=sh605055 f=0.9984 r=-0.0078 net_f(r-cost)=-0.0128 taken_seeds=0/30
+  2026-10 dn_seeds=30/30 entry=2026-10-30 sym=sz000692 f=1.0000 r=-0.0350 net_f(r-cost)=-0.0400 taken_seeds=0/30
+  2026-10 dn_seeds=30/30 entry=2026-10-30 sym=sz002613 f=0.9765 r=+0.0413 net_f(r-cost)=+0.0354 taken_seeds=0/30
+  2026-10 buyable_events=14 hypothetical_net mean=-0.0305 median=-0.0297 pos=1/14
+  2026-11 dn_seeds=15/30 entry=2026-11-02 sym=sh600202 f=0.9765 r=+0.0624 net_f(r-cost)=+0.0560 taken_seeds=5/30
+  2026-11 dn_seeds=15/30 entry=2026-11-02 sym=sh600540 f=0.9624 r=+0.1421 net_f(r-cost)=+0.1320 taken_seeds=5/30
+  2026-11 dn_seeds=15/30 entry=2026-11-02 sym=sh601212 f=0.9576 r=+0.0833 net_f(r-cost)=+0.0750 taken_seeds=2/30
+  2026-11 dn_seeds=15/30 entry=2026-11-02 sym=sh603042 f=0.9368 r=+0.0000 net_f(r-cost)=-0.0047 taken_seeds=3/30
+  2026-11 dn_seeds=15/30 entry=2026-11-02 sym=sh603135 f=0.9900 r=-0.0206 net_f(r-cost)=-0.0254 taken_seeds=6/30
+  2026-11 dn_seeds=15/30 entry=2026-11-02 sym=sh603628 f=0.9180 r=+0.1743 net_f(r-cost)=+0.1554 taken_seeds=1/30
+  2026-11 dn_seeds=15/30 entry=2026-11-02 sym=sh603630 f=0.9513 r=-0.0191 net_f(r-cost)=-0.0230 taken_seeds=2/30
+  2026-11 dn_seeds=15/30 entry=2026-11-02 sym=sh603709 f=0.9351 r=+0.0250 net_f(r-cost)=+0.0187 taken_seeds=2/30
+  2026-11 dn_seeds=15/30 entry=2026-11-02 sym=sz000819 f=0.9621 r=+0.0833 net_f(r-cost)=+0.0753 taken_seeds=1/30
+  2026-11 dn_seeds=15/30 entry=2026-11-02 sym=sz002707 f=0.9560 r=+0.1213 net_f(r-cost)=+0.1112 taken_seeds=1/30
+  2026-11 dn_seeds=15/30 entry=2026-11-02 sym=sz002805 f=0.9086 r=+0.0847 net_f(r-cost)=+0.0725 taken_seeds=2/30
+  2026-11 buyable_events=11 hypothetical_net mean=+0.0585 median=+0.0725 pos=8/11
+-- 632 ledger events in months with dn_seeds>0 (hypothetical f*(r-0.5%)) --
+  2026-06 dn_seeds=30/30 entry=2026-06-16 exit=2026-06-23 f=0.9630 r=+0.0000 net_f(r-cost)=-0.0048 taken_seeds=30/30 raw={'entry_date': '2026-06-16', 'exit_date': '2026-06-23', 'sym': 'sz002096', 'en': '1381', 'ex': '1385', 'open': '9.63', 'close_exit': '9.63', 'f': '0.963', 'r': '0.0', 'yr': '2026'}
+  2026-06 events=1 hypothetical_net mean=-0.0048 median=-0.0048 pos=0/1
+  2026-09 dn_seeds=30/30 events=0
+  2026-10 dn_seeds=30/30 events=0
+  2026-11 dn_seeds=15/30 entry=2026-11-05 exit=2026-11-11 f=0.8396 r=+0.0853 net_f(r-cost)=+0.0674 taken_seeds=30/30 raw={'entry_date': '2026-11-05', 'exit_date': '2026-11-11', 'sym': 'sh600487', 'en': '1476', 'ex': '1480', 'open': '41.98', 'close_exit': '45.56', 'f': '0.8396', 'r': '0.085279', 'yr': '2026'}
+  2026-11 dn_seeds=15/30 entry=2026-11-20 exit=2026-11-26 f=0.9920 r=-0.0262 net_f(r-cost)=-0.0310 taken_seeds=30/30 raw={'entry_date': '2026-11-20', 'exit_date': '2026-11-26', 'sym': 'sz002367', 'en': '1487', 'ex': '1491', 'open': '4.96', 'close_exit': '4.83', 'f': '0.992', 'r': '-0.02621', 'yr': '2026'}
+  2026-11 dn_seeds=15/30 entry=2026-11-24 exit=2026-11-30 f=0.9470 r=-0.0011 net_f(r-cost)=-0.0057 taken_seeds=0/30 raw={'entry_date': '2026-11-24', 'exit_date': '2026-11-30', 'sym': 'sz002941', 'en': '1489', 'ex': '1493', 'open': '9.47', 'close_exit': '9.46', 'f': '0.947', 'r': '-0.001056', 'yr': '2026'}
+  2026-11 events=3 hypothetical_net mean=+0.0102 median=-0.0057 pos=1/3
+cost 0.25% dn per-seed med=3/11 dn_seeds_by_month 01:0 02:0 03:0 04:0 05:0 06:30 07:0 08:0 09:30 10:30 11:13
+cost 1.00% dn per-seed med=6/11 dn_seeds_by_month 01:0 02:30 03:0 04:0 05:30 06:30 07:22 08:0 09:30 10:30 11:15
+
+formal_pass=0 (2026 double-negative month composition audit only; no five-line/split-half new claim, no new candidate, 62/548/632/W4 states unchanged)
