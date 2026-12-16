@@ -1,0 +1,192 @@
+LEDGER rows=916 closed=913 open=3 open_entry_years=[2026, 2026, 2026] entry_min=2021-03-31 exit_max=2026-11-30
+CHAINS lens=[128, 125, 121, 117, 112, 109, 103, 101] max_match_err=4.31e-07 unmatched=0
+TOP1 idx=706 code=sh605169 TOP2 idx=712 code=sz002871 terminal=1.937584
+REPRO 2025-07 n=18 contrib=+0.178235 win=13/18 contrib_top1=+28.13% top3=+62.30% top5=+85.44% HHI=0.1736 eff=5.76 need90=6 | equal_top1=+25.07% top3=+55.07% top5=+75.43% HHI=0.1487 eff=6.73 need90=8 | corr_cap_contrib=0.7420 corr_cap_net=0.2858
+REPRO 2025-10 n=11 contrib=+0.277482 win=8/11 contrib_top1=+55.98% top3=+90.04% top5=+98.13% HHI=0.3993 eff=2.50 need90=3 | equal_top1=+44.71% top3=+88.98% top5=+100.36% HHI=0.3535 eff=2.83 need90=4 | corr_cap_contrib=0.1927 corr_cap_net=-0.0231
+REPRO 2025-02 n=13 contrib=+0.179261 win=6/13 contrib_top1=+57.62% top3=+93.99% top5=+108.60% HHI=0.4210 eff=2.38 need90=3 | equal_top1=+44.57% top3=+90.82% top5=+108.92% HHI=0.3350 eff=2.99 need90=3 | corr_cap_contrib=0.5449 corr_cap_net=-0.0167
+ASSERT 对账5130三月: 7月18笔+0.178235胜13/18 top3差+7.23pp有效5.76vs6.73 corr0.7420; 10月11笔+0.277482 top1/3/5贡献55.98/90.04/98.13等权44.71/88.98/100.36有效2.50vs2.83 corr0.1927; 2月13笔+0.179261 top1/3/5贡献57.62/93.99/108.60等权44.57/90.82/108.92有效2.38vs2.99 corr0.5449 OK
+
+== LAYERS 2025-07 n=18 contrib_tot=+0.178235 eq_net_sum=+63.1878% win=13/18 mean_cap=0.2333 median_cap=0.1515 cap_min=0.1399 cap_max=0.5569 cap_max/min=3.98 cap_cv=0.582 ==
+CONC 2025-07 contrib top1=+28.13% top3=+62.30% top5=+85.44% HHI=0.1736 eff_n=5.76 need90=6
+CONC 2025-07 equal top1=+25.07% top3=+55.07% top5=+75.43% HHI=0.1487 eff_n=6.73 need90=8
+DIFF 2025-07 contrib-minus-equal top1=+3.06%pp top3=+7.23%pp top5=+10.01%pp HHI=+0.0250 eff_n=-0.97 eff_ratio=0.856 need90 6vs8
+FIXEDSET 2025-07 k=1 net_diff=+3.06%pp = weighting+13.88%pp + reorder-10.82%pp | contrib_top1 eq_share=+14.25%->contrib_share=+28.13% codes=['sh605068'] | equal_top1 eq_share=+25.07%->contrib_share=+17.19% codes=['sz002633'] overlap=0/1
+FIXEDSET 2025-07 k=3 net_diff=+7.23%pp = weighting+10.49%pp + reorder-3.26%pp | contrib_top3 eq_share=+51.81%->contrib_share=+62.30% codes=['sh605068', 'sz002633', 'sh605138'] | equal_top3 eq_share=+55.07%->contrib_share=+53.65% codes=['sz002633', 'sz001230', 'sh605068'] overlap=2/3
+FIXEDSET 2025-07 k=5 net_diff=+10.01%pp = weighting+10.01%pp + reorder+0.00%pp | contrib_top5 eq_share=+75.43%->contrib_share=+85.44% codes=['sh605068', 'sz002633', 'sh605138', 'sz000877', 'sz001230'] | equal_top5 eq_share=+75.43%->contrib_share=+85.44% codes=['sz002633', 'sz001230', 'sh605068', 'sh605138', 'sz000877'] overlap=5/5
+CORR 2025-07 pearson_cap_contrib=0.7420 pearson_cap_net=0.2858 pearson_net_contrib=0.8070 spearman_cap_contrib=0.3251 spearman_cap_net=0.1682
+
+== LAYERS 2025-10 n=11 contrib_tot=+0.277482 eq_net_sum=+108.6101% win=8/11 mean_cap=0.2606 median_cap=0.2345 cap_min=0.1350 cap_max=0.5383 cap_max/min=3.99 cap_cv=0.525 ==
+CONC 2025-10 contrib top1=+55.98% top3=+90.04% top5=+98.13% HHI=0.3993 eff_n=2.50 need90=3
+CONC 2025-10 equal top1=+44.71% top3=+88.98% top5=+100.36% HHI=0.3535 eff_n=2.83 need90=4
+DIFF 2025-10 contrib-minus-equal top1=+11.27%pp top3=+1.06%pp top5=-2.23%pp HHI=+0.0458 eff_n=-0.32 eff_ratio=0.885 need90 3vs4
+FIXEDSET 2025-10 k=1 net_diff=+11.27%pp = weighting+18.64%pp + reorder-7.37%pp | contrib_top1 eq_share=+37.34%->contrib_share=+55.98% codes=['sh603192'] | equal_top1 eq_share=+44.71%->contrib_share=+27.63% codes=['sh603232'] overlap=0/1
+FIXEDSET 2025-10 k=3 net_diff=+1.06%pp = weighting+2.08%pp + reorder-1.02%pp | contrib_top3 eq_share=+87.96%->contrib_share=+90.04% codes=['sh603192', 'sh603232', 'sh603511'] | equal_top3 eq_share=+88.98%->contrib_share=+87.27% codes=['sh603232', 'sh603192', 'sz002968'] overlap=2/3
+FIXEDSET 2025-10 k=5 net_diff=-2.23%pp = weighting+0.67%pp + reorder-2.90%pp | contrib_top5 eq_share=+97.46%->contrib_share=+98.13% codes=['sh603192', 'sh603232', 'sh603511', 'sh603041', 'sz002968'] | equal_top5 eq_share=+100.36%->contrib_share=+97.00% codes=['sh603232', 'sh603192', 'sz002968', 'sh603511', 'sh603709'] overlap=4/5
+CORR 2025-10 pearson_cap_contrib=0.1927 pearson_cap_net=-0.0231 pearson_net_contrib=0.8870 spearman_cap_contrib=0.1818 spearman_cap_net=-0.1545
+
+== LAYERS 2025-02 n=13 contrib_tot=+0.179261 eq_net_sum=+93.4470% win=6/13 mean_cap=0.1950 median_cap=0.1581 cap_min=0.0985 cap_max=0.4736 cap_max/min=4.81 cap_cv=0.557 ==
+CONC 2025-02 contrib top1=+57.62% top3=+93.99% top5=+108.60% HHI=0.4210 eff_n=2.38 need90=3
+CONC 2025-02 equal top1=+44.57% top3=+90.82% top5=+108.92% HHI=0.3350 eff_n=2.99 need90=3
+DIFF 2025-02 contrib-minus-equal top1=+13.05%pp top3=+3.17%pp top5=-0.33%pp HHI=+0.0861 eff_n=-0.61 eff_ratio=0.796 need90 3vs3
+FIXEDSET 2025-02 k=1 net_diff=+13.05%pp = weighting+34.28%pp + reorder-21.23%pp | contrib_top1 eq_share=+23.34%->contrib_share=+57.62% codes=['sz000590'] | equal_top1 eq_share=+44.57%->contrib_share=+22.89% codes=['sh603949'] overlap=0/1
+FIXEDSET 2025-02 k=3 net_diff=+3.17%pp = weighting+9.72%pp + reorder-6.55%pp | contrib_top3 eq_share=+84.26%->contrib_share=+93.99% codes=['sz000590', 'sh603949', 'sh605186'] | equal_top3 eq_share=+90.82%->contrib_share=+93.23% codes=['sh603949', 'sz000590', 'sh603316'] overlap=2/3
+FIXEDSET 2025-02 k=5 net_diff=-0.33%pp = weighting-0.33%pp + reorder+0.00%pp | contrib_top5 eq_share=+108.92%->contrib_share=+108.60% codes=['sz000590', 'sh603949', 'sh605186', 'sh603316', 'sz002976'] | equal_top5 eq_share=+108.92%->contrib_share=+108.60% codes=['sh603949', 'sz000590', 'sh603316', 'sh605186', 'sz002976'] overlap=5/5
+CORR 2025-02 pearson_cap_contrib=0.5449 pearson_cap_net=-0.0167 pearson_net_contrib=0.7147 spearman_cap_contrib=-0.1813 spearman_cap_net=-0.1593
+
+== 2025-10 per-trade (by contrib rank; w=cap/mean_cap, mean_cap=0.2606) ==
+TRADE 2025-10 rank_c=1 rank_eq=2 idx=742 code=sh603192 entry=2025-10-13 slot=4 gross=+41.0604% net=+40.5604% cap=0.3830 w=1.470 contrib=+0.155341 share_contrib=+55.98% share_equal=+37.34% delta_pp=+18.64%
+TRADE 2025-10 rank_c=2 rank_eq=1 idx=743 code=sh603232 entry=2025-10-14 slot=7 gross=+49.0604% net=+48.5604% cap=0.1579 w=0.606 contrib=+0.076667 share_contrib=+27.63% share_equal=+44.71% delta_pp=-17.08%
+TRADE 2025-10 rank_c=3 rank_eq=4 idx=748 code=sh603511 entry=2025-10-22 slot=2 gross=+6.9139% net=+6.4139% cap=0.2780 w=1.067 contrib=+0.017833 share_contrib=+6.43% share_equal=+5.91% delta_pp=+0.52%
+TRADE 2025-10 rank_c=4 rank_eq=6 idx=744 code=sh603041 entry=2025-10-20 slot=6 gross=+3.3011% net=+2.8011% cap=0.4394 w=1.686 contrib=+0.012308 share_contrib=+4.44% share_equal=+2.58% delta_pp=+1.86%
+TRADE 2025-10 rank_c=5 rank_eq=3 idx=741 code=sz002968 entry=2025-10-09 slot=3 gross=+8.0169% net=+7.5169% cap=0.1350 w=0.518 contrib=+0.010145 share_contrib=+3.66% share_equal=+6.92% delta_pp=-3.27%
+TRADE 2025-10 rank_c=6 rank_eq=5 idx=745 code=sh603709 entry=2025-10-20 slot=5 gross=+6.4494% net=+5.9494% cap=0.1540 w=0.591 contrib=+0.009163 share_contrib=+3.30% share_equal=+5.48% delta_pp=-2.18%
+TRADE 2025-10 rank_c=7 rank_eq=8 idx=750 code=sz002799 entry=2025-10-27 slot=4 gross=+1.1696% net=+0.6696% cap=0.5383 w=2.066 contrib=+0.003605 share_contrib=+1.30% share_equal=+0.62% delta_pp=+0.68%
+TRADE 2025-10 rank_c=8 rank_eq=7 idx=749 code=sz002398 entry=2025-10-23 slot=3 gross=+2.4762% net=+1.9762% cap=0.1451 w=0.557 contrib=+0.002867 share_contrib=+1.03% share_equal=+1.82% delta_pp=-0.79%
+TRADE 2025-10 rank_c=9 rank_eq=9 idx=751 code=sh603879 entry=2025-10-28 slot=7 gross=+0.4754% net=-0.0246% cap=0.2345 w=0.900 contrib=-0.000058 share_contrib=-0.02% share_equal=-0.02% delta_pp=+0.00%
+TRADE 2025-10 rank_c=10 rank_eq=10 idx=747 code=sh600539 entry=2025-10-22 slot=1 gross=-0.9141% net=-1.4141% cap=0.2434 w=0.934 contrib=-0.003442 share_contrib=-1.24% share_equal=-1.30% delta_pp=+0.06%
+TRADE 2025-10 rank_c=11 rank_eq=11 idx=746 code=sz002259 entry=2025-10-20 slot=0 gross=-3.8991% net=-4.3991% cap=0.1579 w=0.606 contrib=-0.006946 share_contrib=-2.50% share_equal=-4.05% delta_pp=+1.55%
+GROUP 2025-10 amplified_w>1 n=4 codes=['sz002799', 'sh603041', 'sh603192', 'sh603511'] w_range=1.067..2.066 share_contrib=+68.14% share_equal=+46.45% delta_pp=+21.70% win=4/4 mean_net=+12.6113% median_net=+4.6075%
+GROUP 2025-10 shrunk_w<=1 n=7 codes=['sh600539', 'sh603879', 'sz002259', 'sh603232', 'sh603709', 'sz002398', 'sz002968'] w_range=0.518..0.934 share_contrib=+31.86% share_equal=+53.55% delta_pp=-21.70% win=4/7 mean_net=+8.3093% median_net=+1.9762%
+GROUP 2025-10 net_pos n=8 share_contrib=+103.76% share_equal=+105.38% delta_pp=-1.61% mean_w=1.070 cap_weighted_net=+12.9075% eq_mean_net=+14.3060%
+GROUP 2025-10 net_nonpos n=3 share_contrib=-3.76% share_equal=-5.38% delta_pp=+1.61% mean_w=0.813 cap_weighted_net=-1.6428% eq_mean_net=-1.9459%
+IDENTITY 2025-10 sum_w_net=+1.064799 sum_net=+1.086101 ratio=0.9804 max_share_recon_err=1.11e-16 cap_weighted_mean_net=+9.6800% eq_mean_net=+9.8736%
+CORRDECOMP 2025-10 corr=0.1927
+CORRTERM 2025-10 code=sh603192 idx=742 cap=0.3830 w=1.470 contrib=+0.155341 net=+40.5604% term=+0.2390 cum=+0.2390 loo_corr=-0.1582
+CORRTERM 2025-10 code=sz002259 idx=746 cap=0.1579 w=0.606 contrib=-0.006946 net=-4.3991% term=+0.0496 cum=+0.2886 loo_corr=0.1462
+CORRTERM 2025-10 code=sz002398 idx=749 cap=0.1451 w=0.557 contrib=+0.002867 net=+1.9762% term=+0.0388 cum=+0.3274 loo_corr=0.1582
+CORRTERM 2025-10 code=sz002968 idx=741 cap=0.1350 w=0.518 contrib=+0.010145 net=+7.5169% term=+0.0284 cum=+0.3558 loo_corr=0.1704
+CORRTERM 2025-10 code=sh603709 idx=745 cap=0.1540 w=0.591 contrib=+0.009163 net=+5.9494% term=+0.0257 cum=+0.3815 loo_corr=0.1713
+CORRTERM 2025-10 code=sh603879 idx=751 cap=0.2345 w=0.900 contrib=-0.000058 net=-0.0246% term=+0.0099 cum=+0.3914 loo_corr=0.1850
+CORRTERM 2025-10 code=sh600539 idx=747 cap=0.2434 w=0.934 contrib=-0.003442 net=-1.4141% term=+0.0074 cum=+0.3988 loo_corr=0.1884
+CORRTERM 2025-10 code=sh603511 idx=748 cap=0.2780 w=1.067 contrib=+0.017833 net=+6.4139% term=-0.0019 cum=+0.3968 loo_corr=0.1953
+CORRTERM 2025-10 code=sh603041 idx=744 cap=0.4394 w=1.686 contrib=+0.012308 net=+2.8011% term=-0.0347 cum=+0.3622 loo_corr=0.2572
+CORRTERM 2025-10 code=sh603232 idx=743 cap=0.1579 w=0.606 contrib=+0.076667 net=+48.5604% term=-0.0793 cum=+0.2829 loo_corr=0.3086
+CORRTERM 2025-10 code=sz002799 idx=750 cap=0.5383 w=2.066 contrib=+0.003605 net=+0.6696% term=-0.0901 cum=+0.1927 loo_corr=0.3993
+CORRTERM_TOP1 2025-10 sum=+0.2390 share_of_corr=+124.01% codes=['sh603192']
+CORRTERM_TOP2 2025-10 sum=+0.2886 share_of_corr=+149.74% codes=['sh603192', 'sz002259']
+CORRTERM_TOP3 2025-10 sum=+0.3274 share_of_corr=+169.85% codes=['sh603192', 'sz002259', 'sz002398']
+CORRTERM 2025-10 negative_n=4 negative_sum=-0.2060 positive_sum=+0.3988
+DROP_MAXCAP 2025-10 k=1 codes=['sz002799'] corr_cap_contrib_rest=0.3993 corr_cap_net_rest=0.1289
+DROP_MAXCAP 2025-10 k=2 codes=['sz002799', 'sh603041'] corr_cap_contrib_rest=0.6462 corr_cap_net_rest=0.3230
+DROP_MAXCAP 2025-10 k=3 codes=['sz002799', 'sh603041', 'sh603192'] corr_cap_contrib_rest=-0.1639 corr_cap_net_rest=-0.2370
+QUAD 2025-10 cap>mean&net>mean n=1 codes=['sh603192'] share_contrib=+55.98% share_equal=+37.34% delta_pp=+18.64%
+QUAD 2025-10 cap>mean&net<=mean n=3 codes=['sh603041', 'sh603511', 'sz002799'] share_contrib=+12.16% share_equal=+9.10% delta_pp=+3.06%
+QUAD 2025-10 cap<=mean&net>mean n=1 codes=['sh603232'] share_contrib=+27.63% share_equal=+44.71% delta_pp=-17.08%
+QUAD 2025-10 cap<=mean&net<=mean n=6 codes=['sz002968', 'sh603709', 'sz002259', 'sh600539', 'sz002398', 'sh603879'] share_contrib=+4.23% share_equal=+8.84% delta_pp=-4.62%
+
+== 2025-02 per-trade (by contrib rank; w=cap/mean_cap, mean_cap=0.1950) ==
+TRADE 2025-02 rank_c=1 rank_eq=2 idx=619 code=sz000590 entry=2025-02-17 slot=6 gross=+22.3118% net=+21.8118% cap=0.4736 w=2.428 contrib=+0.103296 share_contrib=+57.62% share_equal=+23.34% delta_pp=+34.28%
+TRADE 2025-02 rank_c=2 rank_eq=1 idx=616 code=sh603949 entry=2025-02-13 slot=5 gross=+42.1528% net=+41.6528% cap=0.0985 w=0.505 contrib=+0.041040 share_contrib=+22.89% share_equal=+44.57% delta_pp=-21.68%
+TRADE 2025-02 rank_c=3 rank_eq=4 idx=613 code=sh605186 entry=2025-02-07 slot=1 gross=+15.7769% net=+15.2769% cap=0.1581 w=0.810 contrib=+0.024146 share_contrib=+13.47% share_equal=+16.35% delta_pp=-2.88%
+TRADE 2025-02 rank_c=4 rank_eq=3 idx=617 code=sh603316 entry=2025-02-14 slot=0 gross=+21.9008% net=+21.4008% cap=0.1065 w=0.546 contrib=+0.022796 share_contrib=+12.72% share_equal=+22.90% delta_pp=-10.18%
+TRADE 2025-02 rank_c=5 rank_eq=5 idx=620 code=sz002976 entry=2025-02-21 slot=2 gross=+2.1429% net=+1.6429% cap=0.2066 w=1.059 contrib=+0.003394 share_contrib=+1.89% share_equal=+1.76% delta_pp=+0.14%
+TRADE 2025-02 rank_c=6 rank_eq=6 idx=614 code=sz002800 entry=2025-02-10 slot=3 gross=+1.3195% net=+0.8195% cap=0.1075 w=0.551 contrib=+0.000881 share_contrib=+0.49% share_equal=+0.88% delta_pp=-0.39%
+TRADE 2025-02 rank_c=7 rank_eq=7 idx=621 code=sh600543 entry=2025-02-21 slot=1 gross=+0.4132% net=-0.0868% cap=0.1822 w=0.934 contrib=-0.000158 share_contrib=-0.09% share_equal=-0.09% delta_pp=+0.00%
+TRADE 2025-02 rank_c=8 rank_eq=10 idx=623 code=sh603616 entry=2025-02-27 slot=5 gross=-0.5556% net=-1.0556% cap=0.1396 w=0.716 contrib=-0.001473 share_contrib=-0.82% share_equal=-1.13% delta_pp=+0.31%
+TRADE 2025-02 rank_c=9 rank_eq=9 idx=612 code=sh600382 entry=2025-02-07 slot=2 gross=-0.2188% net=-0.7188% cap=0.2081 w=1.067 contrib=-0.001496 share_contrib=-0.83% share_equal=-0.77% delta_pp=-0.07%
+TRADE 2025-02 rank_c=10 rank_eq=8 idx=615 code=sh600281 entry=2025-02-13 slot=4 gross=-0.0000% net=-0.5000% cap=0.3042 w=1.560 contrib=-0.001521 share_contrib=-0.85% share_equal=-0.54% delta_pp=-0.31%
+TRADE 2025-02 rank_c=11 rank_eq=11 idx=618 code=sh600962 entry=2025-02-17 slot=7 gross=-0.8824% net=-1.3824% cap=0.1396 w=0.716 contrib=-0.001930 share_contrib=-1.08% share_equal=-1.48% delta_pp=+0.40%
+TRADE 2025-02 rank_c=12 rank_eq=13 idx=622 code=sh603519 entry=2025-02-24 slot=3 gross=-2.9342% net=-3.4342% cap=0.1084 w=0.556 contrib=-0.003721 share_contrib=-2.08% share_equal=-3.68% delta_pp=+1.60%
+TRADE 2025-02 rank_c=13 rank_eq=12 idx=624 code=sz002694 entry=2025-02-27 slot=4 gross=-1.4799% net=-1.9799% cap=0.3026 w=1.552 contrib=-0.005992 share_contrib=-3.34% share_equal=-2.12% delta_pp=-1.22%
+GROUP 2025-02 amplified_w>1 n=5 codes=['sz000590', 'sh600281', 'sz002694', 'sh600382', 'sz002976'] w_range=1.059..2.428 share_contrib=+54.49% share_equal=+21.68% delta_pp=+32.81% win=2/5 mean_net=+4.0512% median_net=-0.5000%
+GROUP 2025-02 shrunk_w<=1 n=8 codes=['sh600543', 'sh605186', 'sh600962', 'sh603616', 'sh603519', 'sz002800', 'sh603316', 'sh603949'] w_range=0.505..0.934 share_contrib=+45.51% share_equal=+78.32% delta_pp=-32.81% win=4/8 mean_net=+9.1489% median_net=+0.3664%
+GROUP 2025-02 net_pos n=6 share_contrib=+109.09% share_equal=+109.80% delta_pp=-0.71% mean_w=0.983 cap_weighted_net=+16.9935% eq_mean_net=+17.1008%
+GROUP 2025-02 net_nonpos n=7 share_contrib=-9.09% share_equal=-9.80% delta_pp=+0.71% mean_w=1.014 cap_weighted_net=-1.1766% eq_mean_net=-1.3082%
+IDENTITY 2025-02 sum_w_net=+0.919147 sum_net=+0.934470 ratio=0.9836 max_share_recon_err=2.78e-17 cap_weighted_mean_net=+7.0704% eq_mean_net=+7.1882%
+CORRDECOMP 2025-02 corr=0.5449
+CORRTERM 2025-02 code=sz000590 idx=619 cap=0.4736 w=2.428 contrib=+0.103296 net=+21.8118% term=+0.6306 cum=+0.6306 loo_corr=-0.4678
+CORRTERM 2025-02 code=sh603519 idx=622 cap=0.1084 w=0.556 contrib=-0.003721 net=-3.4342% term=+0.0384 cum=+0.6689 loo_corr=0.5265
+CORRTERM 2025-02 code=sz002800 idx=614 cap=0.1075 w=0.551 contrib=+0.000881 net=+0.8195% term=+0.0286 cum=+0.6975 loo_corr=0.5342
+CORRTERM 2025-02 code=sh600962 idx=618 cap=0.1396 w=0.716 contrib=-0.001930 net=-1.3824% term=+0.0220 cum=+0.7195 loo_corr=0.5338
+CORRTERM 2025-02 code=sh603616 idx=623 cap=0.1396 w=0.716 contrib=-0.001473 net=-1.0556% term=+0.0214 cum=+0.7410 loo_corr=0.5341
+CORRTERM 2025-02 code=sh600543 idx=621 cap=0.1822 w=0.934 contrib=-0.000158 net=-0.0868% term=+0.0045 cum=+0.7455 loo_corr=0.5456
+CORRTERM 2025-02 code=sz002976 idx=620 cap=0.2066 w=1.059 contrib=+0.003394 net=+1.6429% term=-0.0030 cum=+0.7424 loo_corr=0.5514
+CORRTERM 2025-02 code=sh600382 idx=612 cap=0.2081 w=1.067 contrib=-0.001496 net=-0.7188% term=-0.0050 cum=+0.7374 loo_corr=0.5572
+CORRTERM 2025-02 code=sh605186 idx=613 cap=0.1581 w=0.810 contrib=+0.024146 net=+15.2769% term=-0.0097 cum=+0.7277 loo_corr=0.5613
+CORRTERM 2025-02 code=sh603316 idx=617 cap=0.1065 w=0.546 contrib=+0.022796 net=+21.4008% term=-0.0202 cum=+0.7075 loo_corr=0.5869
+CORRTERM 2025-02 code=sh600281 idx=615 cap=0.3042 w=1.560 contrib=-0.001521 net=-0.5000% term=-0.0423 cum=+0.6653 loo_corr=0.6269
+CORRTERM 2025-02 code=sz002694 idx=624 cap=0.3026 w=1.552 contrib=-0.005992 net=-1.9799% term=-0.0538 cum=+0.6115 loo_corr=0.6444
+CORRTERM 2025-02 code=sh603949 idx=616 cap=0.0985 w=0.505 contrib=+0.041040 net=+41.6528% term=-0.0665 cum=+0.5449 loo_corr=0.6649
+CORRTERM_TOP1 2025-02 sum=+0.6306 share_of_corr=+115.71% codes=['sz000590']
+CORRTERM_TOP2 2025-02 sum=+0.6689 share_of_corr=+122.75% codes=['sz000590', 'sh603519']
+CORRTERM_TOP3 2025-02 sum=+0.6975 share_of_corr=+128.00% codes=['sz000590', 'sh603519', 'sz002800']
+CORRTERM 2025-02 negative_n=7 negative_sum=-0.2005 positive_sum=+0.7455
+DROP_MAXCAP 2025-02 k=1 codes=['sz000590'] corr_cap_contrib_rest=-0.4678 corr_cap_net_rest=-0.4377
+DROP_MAXCAP 2025-02 k=2 codes=['sz000590', 'sh600281'] corr_cap_contrib_rest=-0.4606 corr_cap_net_rest=-0.4347
+DROP_MAXCAP 2025-02 k=3 codes=['sz000590', 'sh600281', 'sz002694'] corr_cap_contrib_rest=-0.3939 corr_cap_net_rest=-0.4454
+QUAD 2025-02 cap>mean&net>mean n=1 codes=['sz000590'] share_contrib=+57.62% share_equal=+23.34% delta_pp=+34.28%
+QUAD 2025-02 cap>mean&net<=mean n=4 codes=['sh600382', 'sh600281', 'sz002976', 'sz002694'] share_contrib=-3.13% share_equal=-1.66% delta_pp=-1.47%
+QUAD 2025-02 cap<=mean&net>mean n=3 codes=['sh605186', 'sh603949', 'sh603316'] share_contrib=+49.08% share_equal=+83.82% delta_pp=-34.74%
+QUAD 2025-02 cap<=mean&net<=mean n=5 codes=['sz002800', 'sh600962', 'sh600543', 'sh603519', 'sh603616'] share_contrib=-3.57% share_equal=-5.50% delta_pp=+1.93%
+
+== 2025-07 per-trade (by contrib rank; w=cap/mean_cap, mean_cap=0.2333) ==
+TRADE 2025-07 rank_c=1 rank_eq=3 idx=698 code=sh605068 entry=2025-07-18 slot=6 gross=+9.5028% net=+9.0028% cap=0.5569 w=2.387 contrib=+0.050132 share_contrib=+28.13% share_equal=+14.25% delta_pp=+13.88%
+TRADE 2025-07 rank_c=2 rank_eq=1 idx=691 code=sz002633 entry=2025-07-07 slot=1 gross=+16.3408% net=+15.8408% cap=0.1934 w=0.829 contrib=+0.030634 share_contrib=+17.19% share_equal=+25.07% delta_pp=-7.88%
+TRADE 2025-07 rank_c=3 rank_eq=4 idx=702 code=sh605138 entry=2025-07-25 slot=4 gross=+8.3916% net=+7.8916% cap=0.3836 w=1.644 contrib=+0.030271 share_contrib=+16.98% share_equal=+12.49% delta_pp=+4.49%
+TRADE 2025-07 rank_c=4 rank_eq=5 idx=690 code=sz000877 entry=2025-07-04 slot=6 gross=+5.4737% net=+4.9737% cap=0.5305 w=2.274 contrib=+0.026384 share_contrib=+14.80% share_equal=+7.87% delta_pp=+6.93%
+TRADE 2025-07 rank_c=5 rank_eq=2 idx=703 code=sz001230 entry=2025-07-25 slot=7 gross=+10.4545% net=+9.9545% cap=0.1493 w=0.640 contrib=+0.014858 share_contrib=+8.34% share_equal=+15.75% delta_pp=-7.42%
+TRADE 2025-07 rank_c=6 rank_eq=10 idx=694 code=sz000761 entry=2025-07-11 slot=4 gross=+2.8133% net=+2.3133% cap=0.3749 w=1.607 contrib=+0.008673 share_contrib=+4.87% share_equal=+3.66% delta_pp=+1.21%
+TRADE 2025-07 rank_c=7 rank_eq=6 idx=705 code=sz003016 entry=2025-07-31 slot=5 gross=+4.7804% net=+4.2804% cap=0.1493 w=0.640 contrib=+0.006390 share_contrib=+3.59% share_equal=+6.77% delta_pp=-3.19%
+TRADE 2025-07 rank_c=8 rank_eq=7 idx=701 code=sz002963 entry=2025-07-23 slot=3 gross=+4.4970% net=+3.9970% cap=0.1418 w=0.608 contrib=+0.005670 share_contrib=+3.18% share_equal=+6.33% delta_pp=-3.14%
+TRADE 2025-07 rank_c=9 rank_eq=8 idx=688 code=sz001256 entry=2025-07-02 slot=0 gross=+3.6917% net=+3.1917% cap=0.1399 w=0.600 contrib=+0.004464 share_contrib=+2.50% share_equal=+5.05% delta_pp=-2.55%
+TRADE 2025-07 rank_c=10 rank_eq=9 idx=704 code=sh605369 entry=2025-07-30 slot=0 gross=+3.4739% net=+2.9739% cap=0.1471 w=0.631 contrib=+0.004375 share_contrib=+2.45% share_equal=+4.71% delta_pp=-2.25%
+TRADE 2025-07 rank_c=11 rank_eq=11 idx=696 code=sh605369 entry=2025-07-16 slot=0 gross=+2.4403% net=+1.9403% cap=0.1443 w=0.619 contrib=+0.002800 share_contrib=+1.57% share_equal=+3.07% delta_pp=-1.50%
+TRADE 2025-07 rank_c=12 rank_eq=12 idx=689 code=sh605158 entry=2025-07-03 slot=5 gross=+2.2539% net=+1.7539% cap=0.1465 w=0.628 contrib=+0.002570 share_contrib=+1.44% share_equal=+2.78% delta_pp=-1.33%
+TRADE 2025-07 rank_c=13 rank_eq=13 idx=697 code=sh603006 entry=2025-07-17 slot=5 gross=+0.6235% net=+0.1235% cap=0.1491 w=0.639 contrib=+0.000184 share_contrib=+0.10% share_equal=+0.20% delta_pp=-0.09%
+TRADE 2025-07 rank_c=14 rank_eq=14 idx=699 code=sz001234 entry=2025-07-21 slot=1 gross=+0.4933% net=-0.0067% cap=0.2240 w=0.960 contrib=-0.000015 share_contrib=-0.01% share_equal=-0.01% delta_pp=+0.00%
+TRADE 2025-07 rank_c=15 rank_eq=15 idx=693 code=sh603709 entry=2025-07-09 slot=3 gross=+0.0745% net=-0.4255% cap=0.1425 w=0.611 contrib=-0.000606 share_contrib=-0.34% share_equal=-0.67% delta_pp=+0.33%
+TRADE 2025-07 rank_c=16 rank_eq=16 idx=692 code=sz001230 entry=2025-07-08 slot=2 gross=-0.1856% net=-0.6856% cap=0.2370 w=1.016 contrib=-0.001625 share_contrib=-0.91% share_equal=-1.09% delta_pp=+0.17%
+TRADE 2025-07 rank_c=17 rank_eq=17 idx=700 code=sh603926 entry=2025-07-22 slot=2 gross=-0.5833% net=-1.0833% cap=0.2353 w=1.009 contrib=-0.002549 share_contrib=-1.43% share_equal=-1.71% delta_pp=+0.28%
+TRADE 2025-07 rank_c=18 rank_eq=18 idx=695 code=sz001380 entry=2025-07-11 slot=7 gross=-2.3485% net=-2.8485% cap=0.1536 w=0.659 contrib=-0.004376 share_contrib=-2.46% share_equal=-4.51% delta_pp=+2.05%
+GROUP 2025-07 amplified_w>1 n=6 codes=['sh605068', 'sz000877', 'sh605138', 'sz000761', 'sz001230', 'sh603926'] w_range=1.009..2.387 share_contrib=+62.44% share_equal=+35.47% delta_pp=+26.97% win=4/6 mean_net=+3.7354% median_net=+3.6435%
+GROUP 2025-07 shrunk_w<=1 n=12 codes=['sz001234', 'sz002633', 'sz001380', 'sz003016', 'sz001230', 'sh603006', 'sh605369', 'sh605158', 'sh605369', 'sh603709', 'sz002963', 'sz001256'] w_range=0.600..0.960 share_contrib=+37.56% share_equal=+64.53% delta_pp=-26.97% win=9/12 mean_net=+3.3979% median_net=+2.4571%
+GROUP 2025-07 net_pos n=13 share_contrib=+105.15% share_equal=+107.99% delta_pp=-2.85% mean_w=1.057 cap_weighted_net=+5.8445% eq_mean_net=+5.2490%
+GROUP 2025-07 net_nonpos n=5 share_contrib=-5.15% share_equal=-7.99% delta_pp=+2.85% mean_w=0.851 cap_weighted_net=-0.9242% eq_mean_net=-1.0099%
+IDENTITY 2025-07 sum_w_net=+0.764054 sum_net=+0.631878 ratio=1.2092 max_share_recon_err=1.39e-17 cap_weighted_mean_net=+4.2447% eq_mean_net=+3.5104%
+CORRDECOMP 2025-07 corr=0.7420
+CORRTERM 2025-07 code=sh605068 idx=698 cap=0.5569 w=2.387 contrib=+0.050132 net=+9.0028% term=+0.3799 cum=+0.3799 loo_corr=0.5737
+CORRTERM 2025-07 code=sz000877 idx=690 cap=0.5305 w=2.274 contrib=+0.026384 net=+4.9737% term=+0.1429 cum=+0.5228 loo_corr=0.7340
+CORRTERM 2025-07 code=sh605138 idx=702 cap=0.3836 w=1.644 contrib=+0.030271 net=+7.8916% term=+0.0893 cum=+0.6122 loo_corr=0.7169
+CORRTERM 2025-07 code=sz001380 idx=695 cap=0.1536 w=0.659 contrib=-0.004376 net=-2.8485% term=+0.0332 cum=+0.6453 loo_corr=0.7361
+CORRTERM 2025-07 code=sh603709 idx=693 cap=0.1425 w=0.611 contrib=-0.000606 net=-0.4255% term=+0.0278 cum=+0.6732 loo_corr=0.7342
+CORRTERM 2025-07 code=sh603006 idx=697 cap=0.1491 w=0.639 contrib=+0.000184 net=+0.1235% term=+0.0239 cum=+0.6971 loo_corr=0.7353
+CORRTERM 2025-07 code=sh605158 idx=689 cap=0.1465 w=0.628 contrib=+0.002570 net=+1.7539% term=+0.0186 cum=+0.7156 loo_corr=0.7373
+CORRTERM 2025-07 code=sh605369 idx=696 cap=0.1443 w=0.619 contrib=+0.002800 net=+1.9403% term=+0.0184 cum=+0.7341 loo_corr=0.7376
+CORRTERM 2025-07 code=sz001256 idx=688 cap=0.1399 w=0.600 contrib=+0.004464 net=+3.1917% term=+0.0148 cum=+0.7489 loo_corr=0.7404
+CORRTERM 2025-07 code=sh605369 idx=704 cap=0.1471 w=0.631 contrib=+0.004375 net=+2.9739% term=+0.0139 cum=+0.7628 loo_corr=0.7398
+CORRTERM 2025-07 code=sz002963 idx=701 cap=0.1418 w=0.608 contrib=+0.005670 net=+3.9970% term=+0.0113 cum=+0.7741 loo_corr=0.7425
+CORRTERM 2025-07 code=sz003016 idx=705 cap=0.1493 w=0.640 contrib=+0.006390 net=+4.2804% term=+0.0086 cum=+0.7827 loo_corr=0.7431
+CORRTERM 2025-07 code=sz001234 idx=699 cap=0.2240 w=0.960 contrib=-0.000015 net=-0.0067% term=+0.0027 cum=+0.7854 loo_corr=0.7498
+CORRTERM 2025-07 code=sh603926 idx=700 cap=0.2353 w=1.009 contrib=-0.002549 net=-1.0833% term=-0.0007 cum=+0.7846 loo_corr=0.7596
+CORRTERM 2025-07 code=sz001230 idx=692 cap=0.2370 w=1.016 contrib=-0.001625 net=-0.6856% term=-0.0012 cum=+0.7834 loo_corr=0.7577
+CORRTERM 2025-07 code=sz000761 idx=694 cap=0.3749 w=1.607 contrib=+0.008673 net=+2.3133% term=-0.0051 cum=+0.7783 loo_corr=0.7743
+CORRTERM 2025-07 code=sz001230 idx=703 cap=0.1493 w=0.640 contrib=+0.014858 net=+9.9545% term=-0.0122 cum=+0.7661 loo_corr=0.7667
+CORRTERM 2025-07 code=sz002633 idx=691 cap=0.1934 w=0.829 contrib=+0.030634 net=+15.8408% term=-0.0241 cum=+0.7420 loo_corr=0.8211
+CORRTERM_TOP1 2025-07 sum=+0.3799 share_of_corr=+51.20% codes=['sh605068']
+CORRTERM_TOP2 2025-07 sum=+0.5228 share_of_corr=+70.46% codes=['sh605068', 'sz000877']
+CORRTERM_TOP3 2025-07 sum=+0.6122 share_of_corr=+82.50% codes=['sh605068', 'sz000877', 'sh605138']
+CORRTERM 2025-07 negative_n=5 negative_sum=-0.0433 positive_sum=+0.7854
+DROP_MAXCAP 2025-07 k=1 codes=['sh605068'] corr_cap_contrib_rest=0.5737 corr_cap_net_rest=0.1449
+DROP_MAXCAP 2025-07 k=2 codes=['sh605068', 'sz000877'] corr_cap_contrib_rest=0.4208 corr_cap_net_rest=0.1058
+DROP_MAXCAP 2025-07 k=3 codes=['sh605068', 'sz000877', 'sh605138'] corr_cap_contrib_rest=0.0625 corr_cap_net_rest=-0.0872
+QUAD 2025-07 cap>mean&net>mean n=3 codes=['sz000877', 'sh605068', 'sh605138'] share_contrib=+59.91% share_equal=+34.61% delta_pp=+25.31%
+QUAD 2025-07 cap>mean&net<=mean n=3 codes=['sz001230', 'sz000761', 'sh603926'] share_contrib=+2.52% share_equal=+0.86% delta_pp=+1.66%
+QUAD 2025-07 cap<=mean&net>mean n=4 codes=['sz002633', 'sz002963', 'sz001230', 'sz003016'] share_contrib=+32.29% share_equal=+53.92% delta_pp=-21.63%
+QUAD 2025-07 cap<=mean&net<=mean n=8 codes=['sz001256', 'sh605158', 'sh603709', 'sz001380', 'sh605369', 'sh603006', 'sz001234', 'sh605369'] share_contrib=+5.27% share_equal=+10.61% delta_pp=-5.34%
+
+== COST tiers layers (2025-10/2025-02 focus, 2025-07对照) ==
+COST tc=0.25% 2025-10 terminal=2.565465 y2025=+1.048196 month_contrib=+0.354404 win=9/11 contrib_top1=+55.24% top3=+88.60% top5=+96.97% HHI=0.3866 eff=2.59 | equal_top1=+43.83% top3=+87.45% top5=+99.00% HHI=0.3407 eff=2.94 | diff_top1=+11.41%pp diff_top3=+1.14%pp diff_top5=-2.03%pp diff_HHI=+0.0459 diff_eff=-0.35 corr_cap_contrib=0.1981 corr_cap_net=-0.0316
+COST tc=0.25% 2025-02 terminal=2.565465 y2025=+1.048196 month_contrib=+0.222384 win=7/13 contrib_top1=+55.39% top3=+91.25% top5=+106.34% HHI=0.3934 eff=2.54 | equal_top1=+43.33% top3=+88.54% top5=+106.55% HHI=0.3179 eff=3.15 | diff_top1=+12.06%pp diff_top3=+2.71%pp diff_top5=-0.22%pp diff_HHI=+0.0755 diff_eff=-0.60 corr_cap_contrib=0.5299 corr_cap_net=-0.0264
+COST tc=0.25% 2025-07 terminal=2.565465 y2025=+1.048196 month_contrib=+0.232131 win=14/18 contrib_top1=+26.82% top3=+60.41% top5=+82.76% HHI=0.1629 eff=6.14 | equal_top1=+23.77% top3=+52.52% top5=+72.26% HHI=0.1367 eff=7.32 | diff_top1=+3.05%pp diff_top3=+7.89%pp diff_top5=+10.49%pp diff_HHI=+0.0262 diff_eff=-1.18 corr_cap_contrib=0.7407 corr_cap_net=0.2854
+COST tc=0.50% 2025-10 terminal=1.937584 y2025=+0.738505 month_contrib=+0.277482 win=8/11 contrib_top1=+55.98% top3=+90.04% top5=+98.13% HHI=0.3993 eff=2.50 | equal_top1=+44.71% top3=+88.98% top5=+100.36% HHI=0.3535 eff=2.83 | diff_top1=+11.27%pp diff_top3=+1.06%pp diff_top5=-2.23%pp diff_HHI=+0.0458 diff_eff=-0.32 corr_cap_contrib=0.1927 corr_cap_net=-0.0231
+COST tc=0.50% 2025-02 terminal=1.937584 y2025=+0.738505 month_contrib=+0.179261 win=6/13 contrib_top1=+57.62% top3=+93.99% top5=+108.60% HHI=0.4210 eff=2.38 | equal_top1=+44.57% top3=+90.82% top5=+108.92% HHI=0.3350 eff=2.99 | diff_top1=+13.05%pp diff_top3=+3.17%pp diff_top5=-0.33%pp diff_HHI=+0.0861 diff_eff=-0.61 corr_cap_contrib=0.5449 corr_cap_net=-0.0167
+COST tc=0.50% 2025-07 terminal=1.937584 y2025=+0.738505 month_contrib=+0.178235 win=13/18 contrib_top1=+28.13% top3=+62.30% top5=+85.44% HHI=0.1736 eff=5.76 | equal_top1=+25.07% top3=+55.07% top5=+75.43% HHI=0.1487 eff=6.73 | diff_top1=+3.06%pp diff_top3=+7.23%pp diff_top5=+10.01%pp diff_HHI=+0.0250 diff_eff=-0.97 corr_cap_contrib=0.7420 corr_cap_net=0.2858
+COST tc=1.00% 2025-10 terminal=1.104247 y2025=+0.340360 month_contrib=+0.169707 win=8/11 contrib_top1=+57.53% top3=+93.10% top5=+100.55% HHI=0.4272 eff=2.34 | equal_top1=+46.61% top3=+92.27% top5=+103.29% HHI=0.3823 eff=2.62 | diff_top1=+10.92%pp diff_top3=+0.83%pp diff_top5=-2.74%pp diff_HHI=+0.0449 diff_eff=-0.28 corr_cap_contrib=0.1808 corr_cap_net=-0.0071
+COST tc=1.00% 2025-02 terminal=1.104247 y2025=+0.340360 month_contrib=+0.116271 win=6/13 contrib_top1=+62.38% top3=+99.81% top5=+113.45% HHI=0.4841 eff=2.07 | equal_top1=+47.33% top3=+95.88% top5=+114.19% HHI=0.3750 eff=2.67 | diff_top1=+15.04%pp diff_top3=+3.93%pp diff_top5=-0.74%pp diff_HHI=+0.1092 diff_eff=-0.60 corr_cap_contrib=0.5733 corr_cap_net=0.0020
+COST tc=1.00% 2025-07 terminal=1.104247 y2025=+0.340360 month_contrib=+0.104100 win=12/18 contrib_top1=+31.10% top3=+66.68% top5=+91.55% HHI=0.2004 eff=4.99 | equal_top1=+28.31% top3=+61.45% top5=+83.35% HHI=0.1822 eff=5.49 | diff_top1=+2.79%pp diff_top3=+5.23%pp diff_top5=+8.20%pp diff_HHI=+0.0182 diff_eff=-0.50 corr_cap_contrib=0.7424 corr_cap_net=0.2860
+
+YEAR base_excl2 terminal=1.937584 by_year={2021: 0.2131, 2022: 0.1356, 2023: 0.0403, 2024: 0.1368, 2025: 0.7385, 2026: -0.3268} seg2021-23=+0.3890 seg2024-26=+0.5486
+NOTE contrib=cap*net恒等式,corr(cap,contrib)含机械成分;10/2月corr(cap,net)近0时corr(cap,contrib)仍正,不可读作槽资本对齐收益
+NOTE 等权层为会计反事实(每笔等资本),非路径重算;份额带符号,top5可>100%(负尾);月份事后按贡献选出含选择偏差
+NOTE 只seed0;11/13/18笔小样本,集中度差只作描述不作显著性推断,不立规则
+formal_pass=0
