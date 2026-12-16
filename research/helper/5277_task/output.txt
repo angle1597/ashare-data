@@ -1,0 +1,68 @@
+== CODE EVIDENCE ==
+-- /home/hatch/workspace/5200_task/run.py (139 lines)
+   L17: ISST=bs["isST"].astype(bool); T,N=C.shape
+   L35: elig=main&traded&(nhist>=120)&(Cf>=3)&(~ISST)&(bad60==0)&np.isfinite(r20)&np.isfinite(off60)&(amt20>0)
+-- /home/hatch/workspace/18w-work/548_qturn_lowcold.py (185 lines)
+   L21: b=np.load(f'{WORK}/bs_aligned_v2.npz',allow_pickle=False); isST=b['isST'].astype(bool)
+   L96: if isST[en,i]: sk['st_en']+=1; continue
+   L113: elig=np.where(np.isfinite(O[en])&(O[en]>0)&~isST[en]&(Cf[t-1]>=3)&(O[en]<1.095*Cf[t-1]))[0]
+-- /home/hatch/workspace/18w-work/632_bidincseq_lowcold.py (192 lines)
+   L21: b=np.load(f'{WORK}/bs_aligned_v2.npz',allow_pickle=False); isST=b['isST'].astype(bool)
+   L103: if isST[en,i]: sk['st_en']+=1; continue
+   L120: elig=np.where(np.isfinite(O[en])&(O[en]>0)&~isST[en]&(Cf[t-1]>=3)&(O[en]<1.095*Cf[t-1]))[0]
+-- /home/hatch/workspace/18w-work/03_align_bs.py (49 lines)
+   L2: """03 — align daily_bs (baostock, unadjusted) onto the full5 (days, syms) grid.
+   L21: df = pd.read_parquet(f'{DATA}/daily_bs.parquet', columns=['date', 'code', 'close', 'amount', 'isST'])
+   L27: isST = np.zeros((T, N), dtype=bool)
+   L32: isST[ti, si] = df['isST'].to_numpy().astype(bool)
+
+== PANEL == T=1500 N=3446 2020-09-28..2026-12-08 mainboard_syms=3446
+traded_cells=4723007 isST_cells=202897 isST&traded=194836 isST&~traded=8061 isST_share_of_traded=0.0413
+syms_ever_ST=546 syms_ST_lastday=140 ST_count_firstday=214 ST_count_median_day=127 ST_count_min_day=92 ST_count_max_day=218
+  year 2020: days=63 ST_per_day_mean=213.4 ST_traded_cells=12524
+  year 2021: days=243 ST_per_day_mean=178.2 ST_traded_cells=41433
+  year 2022: days=242 ST_per_day_mean=134.3 ST_traded_cells=31340
+  year 2023: days=242 ST_per_day_mean=108.5 ST_traded_cells=25128
+  year 2024: days=242 ST_per_day_mean=105.1 ST_traded_cells=23943
+  year 2025: days=243 ST_per_day_mean=120.0 ST_traded_cells=28362
+  year 2026: days=225 ST_per_day_mean=145.7 ST_traded_cells=32106
+bs_aligned.npz same_grid_as_v2=True isST_diff_cells=0 (0.000000 of grid)
+
+== TRANSITIONS == adjacent_traded_days dai_mao=0 zhai_mao=0 raw_grid dai_mao=400 zhai_mao=474
+consecutive_traded_day_transitions=790 dai_mao=399 zhai_mao=391 syms_with_transition=516 syms_2plus=221 max_one_sym=4
+  dai_mao n=399 by_month(first_newstate_traded)={'01': 4, '02': 7, '03': 10, '04': 168, '05': 154, '06': 6, '07': 16, '08': 6, '09': 11, '10': 5, '11': 7, '12': 5}
+  dai_mao by_year={'2021': 54, '2022': 42, '2023': 53, '2024': 71, '2025': 88, '2026': 91} traded_gap_days_hist={2: 382, 3: 1, 6: 1, 7: 1, 8: 1, 9: 1, 10: 1, 12: 2} gap>10=11
+  dai_mao flag_flip_before_resume=4 flag_flip_on_resume_day=395
+  zhai_mao n=391 by_month(first_newstate_traded)={'01': 4, '02': 3, '03': 16, '04': 51, '05': 108, '06': 127, '07': 31, '08': 16, '09': 6, '10': 9, '11': 13, '12': 7}
+  zhai_mao by_year={'2020': 1, '2021': 97, '2022': 84, '2023': 46, '2024': 39, '2025': 51, '2026': 73} traded_gap_days_hist={2: 309, 3: 1, 9: 1, 10: 1, 11: 1, 12: 1, 13: 1, 15: 5} gap>10=79
+  zhai_mao flag_flip_before_resume=3 flag_flip_on_resume_day=388
+
+== LIMIT BEHAVIOUR |R|>5.5% share (ST 5% limit era check) ==
+  2021-01-04..2026-07-03 isST: n=167140 share_|R|>5.5%=0.0007 share_|R|>9.5%=0.0000
+  2021-01-04..2026-07-03 nonST: n=4029303 share_|R|>5.5%=0.0633 share_|R|>9.5%=0.0249
+  2026-07-06..panel_end isST: n=15172 share_|R|>5.5%=0.0979 share_|R|>9.5%=0.0328
+  2026-07-06..panel_end nonST: n=322909 share_|R|>5.5%=0.0859 share_|R|>9.5%=0.0296
+
+== SNAPSHOT COUNTERFACTUAL (traded & mainboard cells, full panel) ==
+funnel: traded_main_cells=4723007 PIT_ST(excluded)=194836 PIT_nonST(kept)=4528171
+  lastday_isST_snapshot: snap_ST_syms=140 wrong_exclude_cells=153189 (0.0338 of PIT-kept) wrong_keep_cells=139221 (0.7146 of PIT-ST) syms_wrong_excl=133 syms_wrong_keep=393
+  meta.csv rows=3397 names_containing_ST=213 panel_syms_matched=3397/3446
+  meta_current_name_ST: snap_ST_syms=213 wrong_exclude_cells=193274 (0.0427 of PIT-kept) wrong_keep_cells=121191 (0.6220 of PIT-ST) syms_wrong_excl=193 syms_wrong_keep=324
+  meta_name_ST vs lastday_isST syms_agree=3373/3446 nameST_not_lastdayST=73 lastdayST_not_nameST=0
+
+== DATA-3Y isST GAP ==
+  2026-12-01: rows=3193 isST_empty=0
+  2026-12-02: rows=3192 isST_empty=0
+  2026-12-03: rows=3193 isST_empty=0
+  2026-12-04: rows=3193 isST_empty=0
+  2026-12-07: rows=3193 isST_empty=0
+  2026-12-08: rows=3192 isST_empty=0
+  2026-12-09: rows=3192 isST_empty=3192
+  2026-12-10: rows=3192 isST_empty=3192
+  2026-12-11: rows=3191 isST_empty=3191
+  2026-12-14: rows=3191 isST_empty=3191
+  2026-12-15: rows=3191 isST_empty=3191
+  2026-12-16: rows=3189 isST_empty=3189
+  gap_from_2026-12-09: rows=19146 isST_empty=19146 isST_values_dec={'0': 18318, '1': 838}
+
+formal_pass=0 (ST PIT alignment audit only; no frozen definition changed; no return rerun)
