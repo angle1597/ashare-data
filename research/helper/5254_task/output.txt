@@ -1,0 +1,50 @@
+INPUT raw=16643 source em=8340/cninfo=8303; classified=436 em=220/cninfo=216; tq ei_time=8340/display_time=8303/missing=0
+ANCHOR 5229/5234/5244/5249交叉断言通过(8340+8303=16643; 220+216=436; tq和=16643; 四情景参与8340/8303/9561/16643、classified220/216/250/436、other151/147/177/298)
+
+== DEGRADE 缺失形态分级(D0-D8, 缺失!=0, 全空/域外等同缺失) ==
+DEGRADE D0 双拆分俱在(classified source+tq均有且过5249 F0-F2): 唯一可直判220/0=A或0/216=cn-only的形态
+DEGRADE D1 classified source拆分缺、tq拆分在: tq ei220/display0只证时间字段链, 不直证source; 降L1间接一致/未核实(直证缺), 不判A过
+DEGRADE D2 classified tq拆分缺、source拆分在: source 220/0可直判口径, 但时间链未核实; 降L1'(口径直证/时间链缺), 不写全链过
+DEGRADE D3 classified双拆分皆缺(只有总数220/216): L2未核实; 总数差4(5244脆弱点)且220可为219+1、216可为4+212混合(5249), 禁止以总数定性
+DEGRADE D4 raw source列缺/全空: 快照锚(8340/8303)无从核, F3停; 下游一切拆分即使在也只记数值、结论未核实(输入身份未核实)
+DEGRADE D5 参与拆分缺、只有参与总数8340/8303: 差37半间隙18.5(5244), 漂移>=19行即撞值; 只作弱旁证、单独不构成L1判定, 不代替参与拆分, 更不代替classified拆分
+DEGRADE D6 单格缺失(如只知cninfo=0、em格缺, 总数220): 未核实; 仅当域穷尽{em,cninfo}+空值/域外=0已直证时才可算术补格(em=220-0), 否则缺格可为null/域外, 禁止补0凑220/0
+DEGRADE D7 字段在但全空/全域外/只有日志标签无计数: 等同D1/D3缺失处理; 列存在!=拆分存在, 禁止把空列读成0/0或把time_quality标签当产物列(5249)
+DEGRADE D8 拆分只在运行日志、无产物列且无同run/同快照绑定记录: 数值可记、绑定未核实, 降L1; 日志与产物是否同run未核实前不升级直判(5249 F0)
+
+== ALT 可替代锚清单(判别差/独立性/可否升级, 零容差) ==
+ALT 参与源拆分 em8340/cn0 vs em0/cn8303: 判别差=8340; 独立性=半独立(过滤层直测, 与classified拆分不同层); 降级效力=L1强旁证: 同run绑定已证时classified为其子集可逻辑推出, 绑定未核实则不升级直判
+ALT classified tq拆分 ei220/display0 vs ei0/display216: 判别差=220; 独立性=派生(ei_time/display_time守卫parse, 非source直测); 降级效力=L1强旁证: em行ei_time缺失会回退display(5249非对角), 不等同source
+ALT ei_time空值型 classified子集非空220/空0 vs 非空0/空216: 判别差=220; 独立性=派生(tq的原料列, 与tq同源); 降级效力=L1旁证: 空值型与source在快照对角自洽, 语义不是source, 字段被填即失效
+ALT 参与总数 8340 vs 8303: 判别差=37; 独立性=同层总数(拆分的和); 降级效力=弱旁证: 差37, 漂移>=19撞值, 只记总数规格不合格(5244)
+ALT classified总数 220 vs 216: 判别差=4; 独立性=同层总数(拆分的和); 降级效力=L2不可定性: 差4且混合拆分可凑同总数(219+1/4+212), 只能排436/250
+ALT other类 151 vs 147: 判别差=4; 独立性=派生(classified总数-contract-increase); 降级效力=L2不可定性: 差4与classified总数同源, 非独立证据, 禁止叠加凑判别
+ALT 月分片合计 45818 vs 45814(=45598+216): 判别差=4; 独立性=派生(coverage classified_rows的累加); 降级效力=L2不可定性: 与classified总数同一信息, 差4, 不算第二证据
+ALT contract 34 vs 34 / increase 35 vs 35: 判别差=0; 独立性=类别哨兵; 降级效力=零判别(5244/5239): 只查match回归, 禁止救216/220
+ALT coverage raw_rows 16643 vs 16643(A/C同值, cn-only取值未核实): 判别差=0; 独立性=raw层总数; 降级效力=零判别: 不代替参与拆分(5244 AMBIG), cn-only时16643或8303未核实
+ALT 分类率 2.6379% vs 2.6015%: 判别差=0.0364pp; 独立性=派生(220/8340 vs 216/8303); 降级效力=禁用: 差0.0364pp几乎重合(5244), 禁止用率代替计数
+ALT 关键: 无一替代锚可单独升级为直判; 强旁证(参与拆分/tq/ei_time空值型)最高L1间接一致, 弱/派生锚(other/月合计/总数)与classified总数同源不得叠加计数, 零判别锚(contract/increase/raw_rows/分类率)禁止凑数
+
+== JUDGE 降级判定器(合成向量验逻辑, 零容差) ==
+JUDGE D0双拆分220/0+ei220/0: src=(220, 0) tq=(220, 0) part=(8340, 0) total=220 same_run=True -> L0直判A(220/0)
+JUDGE D0双拆分0/216+ei0/216: src=(0, 216) tq=(0, 216) part=(0, 8303) total=216 same_run=True -> L0直判cn-only(0/216)
+JUDGE D1 source缺+tq ei220/0+总数220: src=None tq=(220, 0) part=None total=220 same_run=False -> L1间接一致A向/未核实(直证缺)
+JUDGE D1 source缺+tq ei0/216+总数216: src=None tq=(0, 216) part=None total=216 same_run=False -> L1间接一致cn向/未核实(直证缺)
+JUDGE D2 tq缺+source220/0+总数220: src=(220, 0) tq=None part=None total=220 same_run=False -> L1'口径直证/时间链未核实
+JUDGE D3双缺只有总数220: src=None tq=None part=None total=220 same_run=False -> L2未核实(只有总数)
+JUDGE D3双缺只有总数216: src=None tq=None part=None total=216 same_run=False -> L2未核实(只有总数)
+JUDGE D5/D8参与拆分em8340/cn0+总数220+同run已证: src=None tq=None part=(8340, 0) total=220 same_run=True -> L1间接一致A向/未核实(直证缺)
+JUDGE D8参与拆分em8340/cn0+总数220+绑定未核实: src=None tq=None part=(8340, 0) total=220 same_run=False -> L2未核实(旁证不足或互斥)
+JUDGE 旁证互斥tq ei220/0但总数216: src=None tq=(220, 0) part=None total=216 same_run=False -> L2未核实(旁证不足或互斥)
+JUDGE 双拆分互斥source220/0+tq ei0/216: src=(220, 0) tq=(0, 216) part=None total=220 same_run=True -> 不一致停层(5249 BRANCH/COMBO)
+JUDGE D6单格缺只知cn=0总数220(按缺失入参): src=None tq=None part=None total=220 same_run=False -> L2未核实(只有总数)
+JUDGE 关键: source拆分缺时判定上限L1, 旁证再强不升级L0; 只有总数(220/216差4)恒L2未核实; 单格缺失在域穷尽+空值0未直证前按全缺处理, 禁止补格
+
+== RULE 降级记录规格(写什么/不写什么) ==
+RULE 记录: 缺失形态码D0-D8+判定级L0/L1/L1'/L2+在场锚原值(总数/参与/tq/other/coverage)+缺失字段名与层(raw/参与/classified)
+RULE 措辞: L1写'间接一致(A向/cn向), source拆分直证缺, 未核实', 禁止写'A过/cn-only实锤/已验证'; L2只写'未核实', 禁止写倾向性定性
+RULE 禁止: 以总数220/216反推拆分、以other151/147或月合计45818/45814叠加当独立证据、以contract34/increase35/raw_rows16643/分类率凑判别、补0/归一化/容差>=1行
+RULE 恢复直判的唯一路径: 补齐classified source拆分直测(产物列或同run落盘前计数)并过5249 F0-F8; 本项只记录不改源不分类, 不执行恢复
+RULE 未核实保留: classified产物保留source/time_quality列与否、各dtype、日志-产物同run绑定、cn-only coverage raw_rows、B拆分(推论em220/cn30不作锚)
+
+SUMMARY formal_pass=0 source/tq拆分缺失降级: D0双在才L0直判(220/0=A、0/216=cn-only), D1 source缺最高L1间接一致/未核实(直证缺), D2 tq缺为L1'口径直证/时间链未核实, D3双缺只有总数220/216(差4)恒L2未核实, D4 raw source缺全链未核实, D5参与总数差37/D6单格缺/D7全空/D8日志无绑定均不升级; 可替代锚10项无一可单独升级直判(强旁证参与拆分8340/0、tq ei220/0、ei_time空值型最高L1, other151/147与月合计45818/45814与总数同源禁叠加, contract34/increase35/raw_rows16643/分类率零判别禁用), 632纸面0/30 HOLD 只记录不改源不分类
