@@ -6263,5 +6263,12 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5618. 最差10笔与最好10笔归因：只列名称、日期、收益、原因，判断收益是否由少数极端票撑起。交付 research/helper/5618_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 05:46 top10占候选0.16%占池净和12.29%剔后终值2.7307→2.2948仍>2,但top2%占62.49%右尾依赖重,top10实为4只连板重叠窗,formal_pass=0（5618_task）
 5619. 连续亏损与最大回撤路径：62冻结规则最长连亏笔数、回撤持续天数、恢复时间。交付 research/helper/5619_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 05:46 最大回撤中位-0.2797路径双峰(13种子2023/24峰已恢复/17种子2026峰16删失),最长水下413.5交易日,连亏中位11笔,formal_pass=0（5619_task）
 5620. 新方向一：公告后窄口事件（R2）用2021-2026全主板公告重做，三档成本、两段、对照组。交付 research/helper/5620_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 05:46 R2两格既有定义@0.5%复现A0.0484x/B0.3710x,三档/两段/对照/分半五线0/5全不过只写文件,formal_pass=0（5620_task）
-5621. 新方向二：池内分流（R1）与62冻结规则的组合相关性与合并净值，判断是否分散。交付 research/helper/5621_task/（report.md+run.py+output.txt，按P2固定表）
-5622. 本批汇总：打勾情况、过线候选状态（无则明说）、是否结束审计型任务转向实证，更新DAILY。。交付 research/helper/5622_task/（report.md+run.py+output.txt，按P2固定表）
+5621. 新方向二：池内分流（R1）与62冻结规则的组合相关性与合并净值，判断是否分散。交付 research/helper/5621_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 05:48 R1与62周相关+0.17但R1终值0.0037,50/50合并1.3746回撤-0.4458劣于单62,低相关非有效分散五线1/5分半不过,formal_pass=0（5621_task）
+5622. 本批汇总：打勾情况、过线候选状态（无则明说）、是否结束审计型任务转向实证，更新DAILY。。交付 research/helper/5622_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 05:48 5601-5621全打勾无过线候选formal_pass全0,62审计链闭环(随机99.75分位但校正p=1/滑点+0.5%终值1.4851/纸面0/30),结束审计转向实证,formal_pass=0（5622_task）
+
+## 续写 5623-5627（2026-12-17 05:48，转向实证）
+5623. 纸面账本逐日追加实证：09:32后按5611协议追加当日行，缺口日HOLD行不回填，核对append-only。交付 research/helper/5623_task/（report.md+run.py+output.txt，按P2固定表）
+5624. isST/amount缺口解除路径实证：查本地新数据/仓库新提交有无12-09后PIT isST，解冻五条件逐项，未核实明说。交付 research/helper/5624_task/（report.md+run.py+output.txt，按P2固定表）
+5625. 62入场滑点实测设计：次日开盘/09:32价 vs 信号收盘的实盘可测方案与历史代理分布，只设计不下单。交付 research/helper/5625_task/（report.md+run.py+output.txt，按P2固定表）
+5626. 预注册窄口候选：基于548/632既有定义写预注册纸面协议（入场/离场/滑点kill线），不新扫阈值。交付 research/helper/5626_task/（report.md+run.py+output.txt，按P2固定表）
+5627. 本批汇总：5623-5626打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5627_task/（report.md+run.py+output.txt，按P2固定表）
