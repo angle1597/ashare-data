@@ -1,0 +1,26 @@
+panel T=1500 N=3446 2020-09-28..2026-12-08 window 2021-01-04..2026-11-30 days=1431 prev_close=2020-12-31
+VAR ALL_main_traded          gross=1.3631 mdd=-0.3080 avgN=3155 empty_days=0 driftTO_day=0.00840 net_c0.25%=1.3227 net_c0.5%=1.2836 net_c1%=1.2087
+VAR exST_sameday             gross=1.3812 mdd=-0.3033 avgN=3029 empty_days=0 driftTO_day=0.00831 net_c0.25%=1.3407 net_c0.5%=1.3014 net_c1%=1.2263
+VAR exST_lag1                gross=1.3713 mdd=-0.3039 avgN=3029 empty_days=0 driftTO_day=0.00831 net_c0.25%=1.3311 net_c0.5%=1.2921 net_c1%=1.2175
+VAR FILT_sameday_nonST_p3    gross=1.5205 mdd=-0.2963 avgN=2861 empty_days=0 driftTO_day=0.00838 net_c0.25%=1.4756 net_c0.5%=1.4320 net_c1%=1.3487
+VAR FILT_lag1_nonST_p3       gross=1.3424 mdd=-0.3051 avgN=2861 empty_days=0 driftTO_day=0.00837 net_c0.25%=1.3028 net_c0.5%=1.2644 net_c1%=1.1909
+VAR price3_sameday_only      gross=1.5644 mdd=-0.2946 avgN=2927 empty_days=0 driftTO_day=0.00842 net_c0.25%=1.5180 net_c0.5%=1.4729 net_c1%=1.3868
+VAR price3_lag1_only         gross=1.3644 mdd=-0.3045 avgN=2926 empty_days=0 driftTO_day=0.00841 net_c0.25%=1.3239 net_c0.5%=1.2847 net_c1%=1.2097
+VAR PIT_lag1_hist120         gross=1.3524 mdd=-0.3026 avgN=2727 empty_days=57 driftTO_day=0.00794 net_c0.25%=1.3145 net_c0.5%=1.2777 net_c1%=1.2071
+VAR ALL_survivor_only        gross=1.4497 mdd=-0.2972 avgN=3074 empty_days=0 driftTO_day=0.00834 net_c0.25%=1.4070 net_c0.5%=1.3657 net_c1%=1.2865
+VAR FILT_survivor_only       gross=1.5230 mdd=-0.2953 avgN=2833 empty_days=0 driftTO_day=0.00837 net_c0.25%=1.4781 net_c0.5%=1.4344 net_c1%=1.3510
+ANCHOR ALL vs 5197 mainEQW 1.3631 diff=-0.000031
+ANCHOR FILT_sameday gross vs recorded 1.5202 diff=+0.000337 (残差未核实:坏日/复权细节)
+YEARLY ALL_main_traded 2021=1.2537 2022=0.9444 2023=1.0278 2024=1.0167 2025=1.3058 2026=0.8438 | 2021-2023=1.2168 2024-2026=1.1202
+YEARLY FILT_sameday_nonST_p3 2021=1.2586 2022=0.9592 2023=1.0522 2024=1.0509 2025=1.3272 2026=0.8582 | 2021-2023=1.2702 2024-2026=1.1971
+YEARLY PIT_lag1_hist120 2021=1.2251 2022=0.9384 2023=1.0421 2024=1.0193 2025=1.3072 2026=0.8472 | 2021-2023=1.1981 2024-2026=1.1288
+PIT first_nonempty=2021-03-31 empty_before=57 term_from_first=1.3524 recorded_PIT=1.3380 diff_note=hist/起始处理未核实
+DECOMP log(FILT_sameday/ALL)=0.1093 log(FILT_lag1/ALL)=-0.0153 sameday_selection_share=114.0% price3_sameday_vs_lag_log=0.1368
+DECOMP survivor: ALL_survivor/ALL=1.0635 survN=3194/3446 disappeared_proxy=252 recorded_old_universe=1.4387
+START ALL from 2021-01-04 gross=1.3631
+START ALL from 2021-01-05 gross=1.3462
+WEEKLY ALL_main_traded n=303 logmean=0.001022 t=0.6168
+WEEKLY FILT_sameday_nonST_p3 n=303 logmean=0.001383 t=0.8378
+WEEKLY PIT_lag1_hist120 n=303 logmean=0.000996 t=0.6140
+BAND_CHECK 1.41-1.44: FILT_sameday net_c0.5%(漂移换手成本)落带; ALL/exST/PIT毛与净均不落带; ALL_survivor毛近带上沿
+formal_pass=0 (基准复核,无新候选;旧宇宙1.4387原始成分未核实)
