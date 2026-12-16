@@ -6267,8 +6267,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5622. 本批汇总：打勾情况、过线候选状态（无则明说）、是否结束审计型任务转向实证，更新DAILY。。交付 research/helper/5622_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 05:48 5601-5621全打勾无过线候选formal_pass全0,62审计链闭环(随机99.75分位但校正p=1/滑点+0.5%终值1.4851/纸面0/30),结束审计转向实证,formal_pass=0（5622_task）
 
 ## 续写 5623-5627（2026-12-17 05:48，转向实证）
-5623. 纸面账本逐日追加实证：09:32后按5611协议追加当日行，缺口日HOLD行不回填，核对append-only。交付 research/helper/5623_task/（report.md+run.py+output.txt，按P2固定表）
-5624. isST/amount缺口解除路径实证：查本地新数据/仓库新提交有无12-09后PIT isST，解冻五条件逐项，未核实明说。交付 research/helper/5624_task/（report.md+run.py+output.txt，按P2固定表）
-5625. 62入场滑点实测设计：次日开盘/09:32价 vs 信号收盘的实盘可测方案与历史代理分布，只设计不下单。交付 research/helper/5625_task/（report.md+run.py+output.txt，按P2固定表）
-5626. 预注册窄口候选：基于548/632既有定义写预注册纸面协议（入场/离场/滑点kill线），不新扫阈值。交付 research/helper/5626_task/（report.md+run.py+output.txt，按P2固定表）
-5627. 本批汇总：5623-5626打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5627_task/（report.md+run.py+output.txt，按P2固定表）
+5623. 纸面账本逐日追加实证：09:32后按5611协议追加当日行，缺口日HOLD行不回填，核对append-only。交付 research/helper/5623_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 05:54 账本7行append-only成立当日行未提前写,但填码回填漏洞须日期级守卫,formal_pass=0（5623_task）
+5624. isST/amount缺口解除路径实证：查本地新数据/仓库新提交有无12-09后PIT isST，解冻五条件逐项，未核实明说。交付 research/helper/5624_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 05:54 缺口19146行零变化解冻五条件全未满足纸面HOLD 0/30,formal_pass=0（5624_task）
+5625. 62入场滑点实测设计：次日开盘/09:32价 vs 信号收盘的实盘可测方案与历史代理分布，只设计不下单。交付 research/helper/5625_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 05:54 执行滑点与时点漂移分开记账漂移噪声为kill线7-16倍≥30腿判读,formal_pass=0（5625_task）
+5626. 预注册窄口候选：基于548/632既有定义写预注册纸面协议（入场/离场/滑点kill线），不新扫阈值。交付 research/helper/5626_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 05:54 548/632预注册纸面协议v1冻结不新扫阈值kill线与≥30腿判读门,formal_pass=0（5626_task）
+5627. 本批汇总：5623-5626打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5627_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 05:54 5623-5626全打勾无新过线62/548/632纸面HOLD 0/30 DAILY已更新,formal_pass=0（5627_task）
+
+## 续写 5628-5632（2026-12-17 05:54，实证续批）
+5628. 账本日期级守卫落地实证：把5623 guard()写成可复跑追加脚本并副本干跑五情形，源账本不动。交付 research/helper/5628_task/（report.md+run.py+output.txt，按P2固定表）
+5629. isST补数小闭环探活：baostock 5只样本探活12-09后isST/amount，403/429立停记录，不全量不解冻。交付 research/helper/5629_task/（report.md+run.py+output.txt，按P2固定表）
+5630. 滑点采集落表实证：按5625字段建采集模板CSV并用历史代理填示例行，标注示例非实测。交付 research/helper/5630_task/（report.md+run.py+output.txt，按P2固定表）
+5631. 548/632纸面账本模板实证：按5626协议建两候选账本schema与HOLD行示例，纸面0/30不回填。交付 research/helper/5631_task/（report.md+run.py+output.txt，按P2固定表）
+5632. 本批汇总：5628-5631打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5632_task/（report.md+run.py+output.txt，按P2固定表）
