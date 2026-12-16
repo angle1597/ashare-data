@@ -1,0 +1,148 @@
+classified dir: /home/hatch/workspace/goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/classified
+year csv files (6): ['ann_classified_2021.csv', 'ann_classified_2022.csv', 'ann_classified_2023.csv', 'ann_classified_2024.csv', 'ann_classified_2025.csv', 'ann_classified_2026.csv']
+  ann_classified_2021.csv: rows=8591 cols=['code', 'name', 'announce_date', 'disclose_ts', 'time_quality', 'bucket', 'signal_date', 'category', 'category_cn', 'stage', 'all_matches', 'matched_keyword', 'title', 'type_name', 'type_code', 'art_code', 'source'] announce_date 2021-01-04..2021-12-31 signal_date 2021-01-04..2022-01-04
+  ann_classified_2022.csv: rows=8355 cols=['code', 'name', 'announce_date', 'disclose_ts', 'time_quality', 'bucket', 'signal_date', 'category', 'category_cn', 'stage', 'all_matches', 'matched_keyword', 'title', 'type_name', 'type_code', 'art_code', 'source'] announce_date 2022-01-01..2022-12-31 signal_date 2022-01-04..2023-01-03
+  ann_classified_2023.csv: rows=7652 cols=['code', 'name', 'announce_date', 'disclose_ts', 'time_quality', 'bucket', 'signal_date', 'category', 'category_cn', 'stage', 'all_matches', 'matched_keyword', 'title', 'type_name', 'type_code', 'art_code', 'source'] announce_date 2023-01-03..2023-12-30 signal_date 2023-01-03..2024-01-02
+  ann_classified_2024.csv: rows=7437 cols=['code', 'name', 'announce_date', 'disclose_ts', 'time_quality', 'bucket', 'signal_date', 'category', 'category_cn', 'stage', 'all_matches', 'matched_keyword', 'title', 'type_name', 'type_code', 'art_code', 'source'] announce_date 2024-01-02..2024-12-31 signal_date 2024-01-02..2025-01-02
+  ann_classified_2025.csv: rows=7436 cols=['code', 'name', 'announce_date', 'disclose_ts', 'time_quality', 'bucket', 'signal_date', 'category', 'category_cn', 'stage', 'all_matches', 'matched_keyword', 'title', 'type_name', 'type_code', 'art_code', 'source'] announce_date 2025-01-01..2025-12-31 signal_date 2025-01-02..2026-01-05
+  ann_classified_2026.csv: rows=6127 cols=['code', 'name', 'announce_date', 'disclose_ts', 'time_quality', 'bucket', 'signal_date', 'category', 'category_cn', 'stage', 'all_matches', 'matched_keyword', 'title', 'type_name', 'type_code', 'art_code', 'source'] announce_date 2026-01-01..2026-11-30 signal_date 2026-01-05..2026-12-01
+
+漏斗: 年csv合计行数 = 45598
+  code/announce_date/category 缺失: 0
+  announce_date 格式异常行: 0
+
+== 实际标签: category x category_cn ==
+category     category_cn
+buyback      回购方案            4838
+contract     重大合同            7703
+ctrl_change  控股权变更/实控人变更     4029
+earn_up      业绩预增/扭亏         2734
+increase     增持计划            4212
+restructure  资产重组           22082
+
+== 实际标签: category x stage (全期) ==
+stage        done  other  plan  progress    All
+category                                       
+buyback       130   1941  2646       121   4838
+contract       13   6062  1037       591   7703
+ctrl_change   259   1482  1382       906   4029
+earn_up         0   2716    17         1   2734
+increase     1219      0  1736      1257   4212
+restructure   404  15472  3061      3145  22082
+All          2025  27673  9879      6021  45598
+
+== code 前三位分布 (宇宙核查) ==
+code
+600    13624
+002    12341
+000     7237
+603     6839
+601     3095
+605     1049
+001      776
+003      637
+
+六类映射: [('restructure', '重组'), ('buyback', '回购'), ('contract', '合同'), ('increase', '增持'), ('ctrl_change', '控变'), ('earn_up', '预增')]
+  数据中六类之外的 category: 无 (classified 本身即六类窄门)
+漏斗: 六类行数 = 45598 (占合计 100.00%)
+  其中 (code,announce_date,category,title) 完全重复行: 49
+  其中 (code,announce_date,category) 同日同类多条(多为不同标题/阶段, 不去重): 14266
+  主口径=行数即事件数(不去重); 去重口径仅作对照: 45549
+  覆盖月份: 2021-01..2026-11 共 71 个月
+  区间内缺失月份: 无
+
+== 逐年 x 六类: 事件数 / 唯一代码数 / 月均事件 (月均=事件/该年覆盖月数) ==
+-- 2021 (覆盖 12 个月) --
+  cn         cat  events  uniq_codes  per_month
+  重组 restructure    4712         531      392.7
+  回购     buyback     583         285       48.6
+  合同    contract    1576         457      131.3
+  增持    increase     432         188       36.0
+  控变 ctrl_change     663         255       55.2
+  预增     earn_up     625         437       52.1
+六类合计       TOTAL    8591        1581      715.9
+-- 2022 (覆盖 12 个月) --
+  cn         cat  events  uniq_codes  per_month
+  重组 restructure    4275         464      356.2
+  回购     buyback     591         297       49.2
+  合同    contract    1610         462      134.2
+  增持    increase     520         231       43.3
+  控变 ctrl_change     630         234       52.5
+  预增     earn_up     729         478       60.8
+六类合计       TOTAL    8355        1601      696.2
+-- 2023 (覆盖 12 个月) --
+  cn         cat  events  uniq_codes  per_month
+  重组 restructure    3902         396      325.2
+  回购     buyback     698         339       58.2
+  合同    contract    1474         436      122.8
+  增持    increase     549         267       45.8
+  控变 ctrl_change     624         235       52.0
+  预增     earn_up     405         310       33.8
+六类合计       TOTAL    7652        1502      637.7
+-- 2024 (覆盖 12 个月) --
+  cn         cat  events  uniq_codes  per_month
+  重组 restructure    2652         366      221.0
+  回购     buyback    1488         696      124.0
+  合同    contract    1228         376      102.3
+  增持    increase    1173         489       97.8
+  控变 ctrl_change     579         211       48.2
+  预增     earn_up     317         252       26.4
+六类合计       TOTAL    7437        1742      619.8
+-- 2025 (覆盖 12 个月) --
+  cn         cat  events  uniq_codes  per_month
+  重组 restructure    3710         338      309.2
+  回购     buyback     685         380       57.1
+  合同    contract    1068         361       89.0
+  增持    increase     835         357       69.6
+  控变 ctrl_change     834         245       69.5
+  预增     earn_up     304         222       25.3
+六类合计       TOTAL    7436        1484      619.7
+-- 2026 (覆盖 11 个月) --
+  cn         cat  events  uniq_codes  per_month
+  重组 restructure    2831         287      257.4
+  回购     buyback     793         479       72.1
+  合同    contract     747         293       67.9
+  增持    increase     703         327       63.9
+  控变 ctrl_change     699         185       63.5
+  预增     earn_up     354         260       32.2
+六类合计       TOTAL    6127        1371      557.0
+断言: 每年六类事件数之和 = 六类合计  OK
+
+== 月度分布 (2021-01..2026-11, 每月事件数) ==
+  重组     restructure  月均=  311.0 中位=   305 p10=   172 p90=   446 min=101 max=612
+  回购     buyback      月均=   68.1 中位=    46 p10=    26 p90=   122 min=13 max=475
+  合同     contract     月均=  108.5 中位=   111 p10=    66 p90=   148 min=54 max=181
+  增持     increase     月均=   59.3 中位=    51 p10=    27 p90=   104 min=17 max=190
+  控变     ctrl_change  月均=   56.7 中位=    54 p10=    36 p90=    79 min=23 max=118
+  预增     earn_up      月均=   38.5 中位=     2 p10=     0 p90=   135 min=0 max=348
+  六类合计   TOTAL        月均=  642.2 中位=   633 p10=   466 p90=   795 min=297 max=1078
+
+历史12月 (2021-2025, n=5): 合计月均=728.8 中位=741 逐年={'2021-12': 776, '2022-12': 698, '2023-12': 741, '2024-12': 743, '2025-12': 686}
+  历史12月 重组: 月均=378.6 逐年={'2021-12': 488, '2022-12': 403, '2023-12': 284, '2024-12': 363, '2025-12': 355}
+  历史12月 回购: 月均=59.2 逐年={'2021-12': 28, '2022-12': 29, '2023-12': 137, '2024-12': 63, '2025-12': 39}
+  历史12月 合同: 月均=157.2 逐年={'2021-12': 168, '2022-12': 181, '2023-12': 156, '2024-12': 147, '2025-12': 134}
+  历史12月 增持: 月均=56.6 逐年={'2021-12': 31, '2022-12': 33, '2023-12': 81, '2024-12': 99, '2025-12': 39}
+  历史12月 控变: 月均=76.4 逐年={'2021-12': 61, '2022-12': 50, '2023-12': 83, '2024-12': 70, '2025-12': 118}
+  历史12月 预增: 月均=0.8 逐年={'2021-12': 0, '2022-12': 2, '2023-12': 0, '2024-12': 1, '2025-12': 1}
+
+2026年1-11月: 合计月均=557.0 逐月={'2026-01': 731, '2026-02': 336, '2026-03': 498, '2026-04': 578, '2026-05': 484, '2026-06': 598, '2026-07': 795, '2026-08': 466, '2026-09': 530, '2026-10': 450, '2026-11': 661}
+
+== 2026-12 增量 372 条 (4823给定, 本脚本未复算) 的相对位置 ==
+  vs 全期71个月月均 642.2: 0.58x
+  vs 全期月度中位 633: 0.59x
+  vs 历史12月月均 728.8: 0.51x
+  vs 2026年1-11月月均 557.0: 0.67x
+  历史71个月中低于372的月份占比: 2.8% (即约第3百分位; 但12月为未完月/含缺口, 不可直接比, 见report)
+  去重口径对照: 4823去重189条 / 4834已核实188条(唯一代码127), 约为历史月均的 0.29x
+
+== stage 构成逐年 (other 占比高 => 窄门含大量进展/其他阶段公告) ==
+stage   done  other   plan  progress
+year                                
+2021   0.033  0.637  0.203     0.127
+2022   0.035  0.663  0.184     0.118
+2023   0.035  0.658  0.196     0.110
+2024   0.068  0.522  0.270     0.141
+2025   0.052  0.570  0.215     0.163
+2026   0.046  0.572  0.243     0.138
+
+全部断言通过, exit=0
