@@ -6054,32 +6054,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5454. 本批汇总：5450-5453打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5454_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 00:59 5450-5453全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5454_task）
 
 ## 续写 5455-5459（2026-12-17 00:59）
-5455. 548的2026-11-02批次构成审计（续5450）：11笔正8负3净额+0.044066的逐笔/入选摊薄构成，只审计不立过滤。交付 research/helper/5455_task/（report.md+run.py+output.txt，按P2固定表）
-5456. 62满复制事件逐年弱年构成审计（续5451）：2026年净均-0.033350等负年份事件构成与正年份对照，只审计不立过滤。交付 research/helper/5456_task/（report.md+run.py+output.txt，按P2固定表）
-5457. 632余篮子2026年补位构成审计（续5452）：2026年avg_log+0.083439逐笔构成与2023/2024负年对照，只审计不改冻结。交付 research/helper/5457_task/（report.md+run.py+output.txt，按P2固定表）
-5458. 恐慌腿槽位权重差终值构成审计（续5453）：翻转只换权重下局部终值差逐槽构成，只审计未核实明说。交付 research/helper/5458_task/（report.md+run.py+output.txt，按P2固定表）
-5459. 本批汇总：5455-5458打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5459_task/（report.md+run.py+output.txt，按P2固定表）
-5460. 62满复制事件按持仓天数分层的净收益审计。只审计/复算，不改冻结。交付 research/helper/5460_task/（report.md+run.py+output.txt，按P2固定表）
-5461. 62满复制事件按入场当日换手分位分层审计。只审计/复算，不改冻结。交付 research/helper/5461_task/（report.md+run.py+output.txt，按P2固定表）
-5462. 548各批次净额与大盘同期涨跌的相关审计。只审计/复算，不改冻结。交付 research/helper/5462_task/（report.md+run.py+output.txt，按P2固定表）
-5463. 548批次按月份季节性拆分审计。只审计/复算，不改冻结。交付 research/helper/5463_task/（report.md+run.py+output.txt，按P2固定表）
-5464. 632余篮子按市值三分位拆分审计。只审计/复算，不改冻结。交付 research/helper/5464_task/（report.md+run.py+output.txt，按P2固定表）
-5465. 632余篮子按行业集中度拆分审计。只审计/复算，不改冻结。交付 research/helper/5465_task/（report.md+run.py+output.txt，按P2固定表）
-5466. 恐慌腿入场日涨跌停相邻日成交可得性复核。只审计/复算，不改冻结。交付 research/helper/5466_task/（report.md+run.py+output.txt，按P2固定表）
-5467. 三条纸面线（62/548/632）逐日净值相关矩阵。只审计/复算，不改冻结。交付 research/helper/5467_task/（report.md+run.py+output.txt，按P2固定表）
-5468. 三条纸面线合并等权的回撤与终值（扣0.5%）。只审计/复算，不改冻结。交付 research/helper/5468_task/（report.md+run.py+output.txt，按P2固定表）
-5469. 冻结规则下0.25/0.5/1%成本敏感度表复算。只审计/复算，不改冻结。交付 research/helper/5469_task/（report.md+run.py+output.txt，按P2固定表）
-5470. 62满复制随机对照组（同日随机选同数量票）1000次分布。只审计/复算，不改冻结。交付 research/helper/5470_task/（report.md+run.py+output.txt，按P2固定表）
-5471. 548随机对照组（同日随机选）1000次分布。只审计/复算，不改冻结。交付 research/helper/5471_task/（report.md+run.py+output.txt，按P2固定表）
-5472. 632随机对照组1000次分布。只审计/复算，不改冻结。交付 research/helper/5472_task/（report.md+run.py+output.txt，按P2固定表）
-5473. 纸面跟踪每日信号与成交可得性漏单率统计。只审计/复算，不改冻结。交付 research/helper/5473_task/（report.md+run.py+output.txt，按P2固定表）
-5474. K1事件10日+50%随机命中率用最新数据重算并对账0.22%。只审计/复算，不改冻结。交付 research/helper/5474_task/（report.md+run.py+output.txt，按P2固定表）
-5475. K2主板等权2021-01至2026-11终值重算并对账1.41-1.44。只审计/复算，不改冻结。交付 research/helper/5475_task/（report.md+run.py+output.txt，按P2固定表）
-5476. 三条线按年份t值（按周等权）汇总表。只审计/复算，不改冻结。交付 research/helper/5476_task/（report.md+run.py+output.txt，按P2固定表）
-5477. 滚动样本外（训练3年测试1年）对三条线复核。只审计/复算，不改冻结。交付 research/helper/5477_task/（report.md+run.py+output.txt，按P2固定表）
-5478. 资金容量估算：按当日成交额1%上限折算可投金额。只审计/复算，不改冻结。交付 research/helper/5478_task/（report.md+run.py+output.txt，按P2固定表）
-5479. 滑点加0.2%/0.5%后三条线终值。只审计/复算，不改冻结。交付 research/helper/5479_task/（report.md+run.py+output.txt，按P2固定表）
-5480. 退市股样本占比与对结果的贡献审计。只审计/复算，不改冻结。交付 research/helper/5480_task/（report.md+run.py+output.txt，按P2固定表）
-5481. 最大单笔贡献剔除后终值稳健性（剔top1/top3）。只审计/复算，不改冻结。交付 research/helper/5481_task/（report.md+run.py+output.txt，按P2固定表）
-5482. 参数邻域±20%热力表（仅冻结参数附近）。只审计/复算，不改冻结。交付 research/helper/5482_task/（report.md+run.py+output.txt，按P2固定表）
-5483. 本批汇总：5460-5482打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5483_task/（report.md+run.py+output.txt，按P2固定表）
+5455. 548的2026-11-02批次构成审计（续5450）：11笔正8负3净额+0.044066的逐笔/入选摊薄构成，只审计不立过滤。交付 research/helper/5455_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 01:12 11-02批11笔8正3负净+0.044066,实际入选较均匀反事实+0.055293摊薄-0.011227(79.70%),与10-26批相抵两批净-0.017315,formal_pass=0（5455_task）
+5456. 62满复制事件逐年弱年构成审计（续5451）：2026年净均-0.033350等负年份事件构成与正年份对照，只审计不立过滤。交付 research/helper/5456_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 01:12 弱年114满复制事件净均-0.018042/胜率0.3772 vs正年156事件+0.026458/0.5449,2026最弱36事件-0.033350而同年非满复制仍正,formal_pass=0（5456_task）
+5457. 632余篮子2026年补位构成审计（续5452）：2026年avg_log+0.083439逐笔构成与2023/2024负年对照，只审计不改冻结。交付 research/helper/5457_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 01:12 2026年avg_log+0.083439只靠sh600487/sz002377两正笔,删任一余中位跌至0.9561/0.9664且30/30<1.0,formal_pass=0（5457_task）
+5458. 恐慌腿槽位权重差终值构成审计（续5453）：翻转只换权重下局部终值差逐槽构成，只审计未核实明说。交付 research/helper/5458_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 01:12 局部终值差恒为两槽大额反向项净额+第三槽0,3月下游抵消即时差42.3%-94.3%/4月下游放大占50.5%-55.1%,修复真值未核实,formal_pass=0（5458_task）
+5459. 本批汇总：5455-5458打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5459_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 01:12 5455-5458全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5459_task）
+
+## 续写 5460-5464（2026-12-17 01:12）
+5460. 548的2026-11-02摊薄反事实逐笔构成审计（续5455）：均匀入选+0.055293与实际+0.044066差-0.011227的逐笔来源，只审计不立过滤。交付 research/helper/5460_task/（report.md+run.py+output.txt，按P2固定表）
+5461. 62弱年右尾缺失构成审计（续5456）：弱年胜率0.3772与右尾缺失的逐年/分位构成，只审计不立过滤。交付 research/helper/5461_task/（report.md+run.py+output.txt，按P2固定表）
+5462. 632的2026两正笔构成审计（续5457）：sh600487+0.065228/sz002377+0.054487种子入选与删一跌破1构成，只审计不改冻结。交付 research/helper/5462_task/（report.md+run.py+output.txt，按P2固定表）
+5463. 恐慌腿下游抵消/放大构成审计（续5458）：3月抵消42.3%-94.3%与4月放大50.5%-55.1%的逐槽路径，只审计未核实明说。交付 research/helper/5463_task/（report.md+run.py+output.txt，按P2固定表）
+5464. 本批汇总：5460-5463打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5464_task/（report.md+run.py+output.txt，按P2固定表）
