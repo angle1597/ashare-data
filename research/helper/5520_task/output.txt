@@ -1,0 +1,44 @@
+5520 component-scale difference composition audit (续5515) formal_pass=0 audit-only
+transit=[8, 7, 4, 4, 4, 2, 2, 2] sum=33 HHI=173/1089=0.158861 net=295/8712=0.033861
+star W=2/11=0.181818 vs edge weight 3/8=0.375000 delta=-17/88=-0.193182
+comp6 W=27/33=9/11=0.818182 vs edge weight 5/8=0.625000 delta=+17/88=0.193182 (exact mirror)
+
+PER-COMPONENT TABLE:
+component  nodes edges transit         W        W0     delta     expT   surplus      avgT      W/W0   node_sh
+comp6          6     5      27  0.818182  0.625000  0.193182   20.625     6.375  5.400000  1.309091  0.545455
+star           4     3       6  0.181818  0.375000 -0.193182   12.375    -6.375  2.000000  0.484848  0.363636
+isolated       1     0       0  0.000000  0.000000  0.000000    0.000     0.000         -         -  0.090909
+delta/W0: comp6 17/55=0.309091  star -17/33=-0.515152  (global avg transit/edge 33/8=4.125)
+W-node_share: comp6 +3/11=0.272727 star -2/11=-0.181818 isolated -1/11=-0.090909; W0-node_share: +7/88, +1/88, -8/88 (sum 0; node share is not the HHI denominator)
+
+DEV / EXCESS PER COMPONENT (dev_sum = delta exactly; within terms cancel):
+component    dev_sum   contrib  unif_con    excess excess/net      dev2    linear
+comp6       0.193182  0.147842  0.078125  0.069717   2.058898  0.021422  0.048295
+star       -0.193182  0.011019  0.046875 -0.035856  -1.058898  0.012440 -0.048295
+isolated    0.000000  0.000000  0.000000  0.000000          -  0.000000  0.000000
+linear mirrors +-17/352=0.048295 cancel; dev2 comp6+star = net 0.033861
+
+SCALE vs WITHIN-COMPONENT INEQUALITY (excess = scale + ineq@baseline + interaction = scale + ineq@actual):
+comp6: p=['8/27', '7/27', '4/27', '4/27', '4/27'] H_in=161/729=0.220850 vs uniform 1/5=0.200000 dH=76/3645=0.020850 eff.edges=4.527950
+  scale=2159/38720=0.055759 (0.799794 of excess)  ineq@base=95/11664=0.008145 (0.116825)  interact=41021/7056720=0.005813 (0.083380)
+  two-term: scale 0.799794 + within@actual 76/5445=0.013958 (0.200206) = excess 0.069717
+star: p=['1/3', '1/3', '1/3'] H_in=1/3=0.333333 vs uniform 1/3=0.333333 dH=0=0.000000 eff.edges=3.000000
+  scale=-833/23232=-0.035856 (1.000000 of excess)  ineq@base=0=0.000000 (0.000000)  interact=0=0.000000 (0.000000)
+  two-term: scale 1.000000 + within@actual 0=0.000000 (0.000000) = excess -0.035856
+isolated: m=0,T=0,W=W0=delta=0, dev=excess=0; p/H_in undefined (no edge), contributes nothing
+
+PER-EDGE DEV THREE-TERM: dev = delta/m [scale] + W0*(p-1/m) [within] + delta*(p-1/m) [interact]
+edge                  comp        share       dev     scale    within  interact    excess
+sh603709-sh603042     comp6    0.242424  0.117424  0.038636  0.060185  0.018603  0.043145
+sh603709-sh600202     comp6    0.212121  0.087121  0.038636  0.037037  0.011448  0.029370
+sh601212-sh603042     comp6    0.121212 -0.003788  0.038636 -0.032407 -0.010017 -0.000933
+sh603630-sh600202     comp6    0.121212 -0.003788  0.038636 -0.032407 -0.010017 -0.000933
+sz002805-sh603042     comp6    0.121212 -0.003788  0.038636 -0.032407 -0.010017 -0.000933
+sh603628-sh603135     star     0.060606 -0.064394 -0.064394  0.000000  0.000000 -0.011952
+sz000819-sh603135     star     0.060606 -0.064394 -0.064394  0.000000  0.000000 -0.011952
+sz002707-sh603135     star     0.060606 -0.064394 -0.064394  0.000000  0.000000 -0.011952
+comp6 leaf edges: scale +17/440=0.038636 cancelled by within+interact -> dev -1/264=-0.003788
+star edges: within=interact=0, dev = scale = -17/264 = -0.064394 each (5515)
+
+checks: all assertions passed; deltas mirror +-17/88 and sum 0 with isolated; dev_sum=delta per component; scale+ineq decompositions exact; excess sums to net
+formal_pass=0 (audit only; no filter, no threshold scan, freeze unchanged; economic quantities not rerun, 未核实)
