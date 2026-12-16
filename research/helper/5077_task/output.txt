@@ -1,0 +1,44 @@
+ledger: /home/hatch/workspace/goals/goal-4/hidden_files/helper-20261216-1317/5062_task/ledger_62_seed0.csv
+cache : /home/hatch/workspace/18w-work/data/cache_full5_9y.npz SHA 840f6d2f053aa328fdd2838d7b8adc2e88f3dc45d116a59dc11b21c7c79f0942
+cache shape=(2167, 3446) days 2018-01-02..2026-12-08
+rows=916 closed=913 open_excluded=3
+coverage: usable=913/913 missing_or_nonfinite_or_oob=0
+recon gross vs ledger: mean_diff=-1.474e-08 max_abs=4.995e-07
+hold_days dist: 10d x906, 11d x6, 19d x1
+delayed entry range 2021-04-01..2026-11-17 delayed exit max 2026-12-01
+entry crosses ISO week: 235  crosses year: 2
+sealed proxy: orig entry limit-up 0 | delayed entry limit-up 1 | delayed exit limit-down 0 (of 913)
+
+== main: orig vs delay1 (entry+exit both +1d, hold unchanged) ==
+orig   : n=913 net_mean=+0.009518 net_med=-0.000246 winrate=0.4984 hits=455 net_sum=+8.6899 capw_net_mean=+0.006187 weeks=262 week_mean=+0.006180 week_t=+1.4657 ge10pct=94 le-10pct=55 net_mean@0.25%=+0.012018 net_mean@1%=+0.004518 winrate@1%=0.4677
+delay1 : n=913 net_mean=+0.009555 net_med=+0.003264 winrate=0.5214 hits=476 net_sum=+8.7238 capw_net_mean=+0.006208 weeks=256 week_mean=+0.008723 week_t=+1.8667 ge10pct=85 le-10pct=52 net_mean@0.25%=+0.012055 net_mean@1%=+0.004555 winrate@1%=0.4830
+delay1 grouped by orig entry week: weeks=262 week_mean=+0.005934 week_t=+1.3933
+
+== sensitivity: entry +1 only, exit fixed (hold -1d) ==
+exitfix: n=913 net_mean=+0.007517 net_med=-0.000485 winrate=0.4973 hits=454 net_sum=+6.8626 capw_net_mean=+0.004581 weeks=256 week_mean=+0.006796 week_t=+1.5258 ge10pct=79 le-10pct=51 net_mean@0.25%=+0.010017 net_mean@1%=+0.002517 winrate@1%=0.4633
+
+== paired diff delay1 - orig (per trade, net@0.5%; cost cancels) ==
+diff mean=+0.000037 med=+0.000100 sd=0.039103 t_paired=+0.0286 (trades overlap, descriptive)
+diff quantiles p10/p25/p50/p75/p90 = -0.0436 -0.0206 +0.0001 +0.0201 +0.0438
+diff>0: 460  diff<0: 451  diff==0: 2
+win->loss flips: 60  loss->win flips: 81
+forgone entry day (skip) mean=+0.001901 med=+0.000961
+added exit day (extra)   mean=+0.002036 med=+0.001026
+
+== segments by ORIGINAL entry year (grouping held fixed) ==
+2021-23 orig  : n=457 net_mean=+0.007217 net_med=-0.002230 winrate=0.4945 hits=226 net_sum=+3.2981 capw_net_mean=+0.005503 weeks=134 week_mean=+0.003048 week_t=+0.6874 ge10pct=39 le-10pct=24 net_mean@0.25%=+0.009717 net_mean@1%=+0.002217 winrate@1%=0.4551
+2021-23 delay1: n=457 net_mean=+0.007780 net_med=+0.001998 winrate=0.5120 hits=234 net_sum=+3.5554 capw_net_mean=+0.005300 weeks=128 week_mean=+0.006118 week_t=+1.0827 ge10pct=35 le-10pct=17 net_mean@0.25%=+0.010280 net_mean@1%=+0.002780 winrate@1%=0.4683
+2024-26 orig  : n=456 net_mean=+0.011824 net_med=+0.000634 winrate=0.5022 hits=229 net_sum=+5.3919 capw_net_mean=+0.006617 weeks=128 week_mean=+0.009458 week_t=+1.2986 ge10pct=55 le-10pct=31 net_mean@0.25%=+0.014324 net_mean@1%=+0.006824 winrate@1%=0.4803
+2024-26 delay1: n=456 net_mean=+0.011334 net_med=+0.004617 winrate=0.5307 hits=242 net_sum=+5.1684 capw_net_mean=+0.006778 weeks=128 week_mean=+0.011327 week_t=+1.5185 ge10pct=50 le-10pct=35 net_mean@0.25%=+0.013834 net_mean@1%=+0.006334 winrate@1%=0.4978
+2026    orig  : n=126 net_mean=-0.009595 net_med=-0.020922 winrate=0.3889 hits=49 net_sum=-1.2090 capw_net_mean=-0.013085 weeks=39 week_mean=-0.015081 week_t=-1.2899 ge10pct=11 le-10pct=11 net_mean@0.25%=-0.007095 net_mean@1%=-0.014595 winrate@1%=0.3571
+2026    delay1: n=126 net_mean=-0.011804 net_med=-0.020655 winrate=0.3968 hits=50 net_sum=-1.4873 capw_net_mean=-0.016079 weeks=39 week_mean=-0.010339 week_t=-0.6873 ge10pct=7 le-10pct=12 net_mean@0.25%=-0.009304 net_mean@1%=-0.016804 winrate@1%=0.3651
+
+== yearly by ORIGINAL entry year: orig -> delay1 ==
+2021: n=128 net_mean +0.014097 -> +0.011767 winrate 0.5234 -> 0.5469 week_t +1.8913 -> +1.0674
+2022: n=167 net_mean +0.003846 -> +0.005219 winrate 0.4731 -> 0.4850 week_t -0.4781 -> +0.3874
+2023: n=162 net_mean +0.005256 -> +0.007269 winrate 0.4938 -> 0.5123 week_t -0.0481 -> +0.5222
+2024: n=146 net_mean +0.007068 -> +0.007467 winrate 0.4795 -> 0.5068 week_t +0.0634 -> +0.3655
+2025: n=184 net_mean +0.030266 -> +0.030247 winrate 0.5978 -> 0.6413 week_t +2.9528 -> +3.0566
+2026: n=126 net_mean -0.009595 -> -0.011804 winrate 0.3889 -> 0.3968 week_t -1.2899 -> -0.6873
+
+formal_pass=0  DONE
