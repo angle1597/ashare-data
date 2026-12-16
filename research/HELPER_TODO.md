@@ -6316,8 +6316,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5657. 本批汇总：5653-5656打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5657_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 06:41 5653-5656全打勾无新过线62/548/632纸面HOLD 0/30 DAILY已更新,formal_pass=0（5657_task）
 
 ## 续写 5658-5662（2026-12-17 06:41，实证续批）
-5658. 09:32真抓前置环境核查：5653前置条件逐项实核（env SNAP_RECORD_TYPE未设/窗口门控/写入口缺口），盘前只核查不真抓。交付 research/helper/5658_task/（report.md+run.py+output.txt，按P2固定表）
-5659. 巨潮沪市戴摘帽语义核对：5656样本公告日vs生效日逐条核对+600053漏检补查路径，403/429立停，不回填不解冻。交付 research/helper/5659_task/（report.md+run.py+output.txt，按P2固定表）
-5660. amount/turnover替代源小闭环探活：5654清单挑一源5只样本探活缺口期字段，403/429立停，不回填不解冻。交付 research/helper/5660_task/（report.md+run.py+output.txt，按P2固定表）
-5661. 632 raw补数第一步验收：5655五步之回填12-01~07的workflow/脚本输入与验收标准核对，只验收不执行回填。交付 research/helper/5661_task/（report.md+run.py+output.txt，按P2固定表）
-5662. 本批汇总：5658-5661打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5662_task/（report.md+run.py+output.txt，按P2固定表）
+5658. 09:32真抓前置环境核查：5653前置条件逐项实核（env SNAP_RECORD_TYPE未设/窗口门控/写入口缺口），盘前只核查不真抓。交付 research/helper/5658_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 06:57 前置实核29/29(env未设/源sha未漂移/窗外REFUSE)但真抓NOT_READY补丁未合入无写入口接口未核实,formal_pass=0（5658_task）
+5659. 巨潮沪市戴摘帽语义核对：5656样本公告日vs生效日逐条核对+600053漏检补查路径，403/429立停，不回填不解冻。交付 research/helper/5659_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 06:57 600053漏检系分类归属(风险提示+关键词命中2026-04-29实施公告),正文证公告日≠生效日差+1/+3/+3/+6天须抽正文,HOLD维持,formal_pass=0（5659_task）
+5660. amount/turnover替代源小闭环探活：5654清单挑一源5只样本探活缺口期字段，403/429立停，不回填不解冻。交付 research/helper/5660_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 06:57 腾讯系stock_zh_a_hist_tx探活命中5/5缺口30/30行amount+turnover非空12-08相对差≈0,但turnover粒度粗单只约22s全量限流未核实isST仍无源HOLD维持,formal_pass=0（5660_task）
+5661. 632 raw补数第一步验收：5655五步之回填12-01~07的workflow/脚本输入与验收标准核对，只验收不执行回填。交付 research/helper/5661_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 06:57 第一步验收30项对齐E01-E12定版,须dispatch crawl-ann填start=2026-12-01/end=2026-12-07,fetch_asset不查返回码覆盖16643行风险须先快照,未执行,formal_pass=0（5661_task）
+5662. 本批汇总：5658-5661打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5662_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 06:57 5658-5661全打勾无新过线62/548/632纸面HOLD 0/30 DAILY已更新,formal_pass=0（5662_task）
+
+## 续写 5663-5667（2026-12-17 06:57，实证续批）
+5663. 09:32账本真写入口副本干跑：5658写入口缺口的append+日期级守卫接线副本设计与干跑验收，只干跑不真抓不写源账本。交付 research/helper/5663_task/（report.md+run.py+output.txt，按P2固定表）
+5664. 巨潮双分类沪市交叉漏检实证：5659双分类(特别处理和退市+风险提示)对5656五只样本交叉核对漏检/重复，403/429立停，不回填不解冻。交付 research/helper/5664_task/（report.md+run.py+output.txt，按P2固定表）
+5665. 腾讯amount/turnover扩样探活：5660源扩至冷门/ST样本5只查缺口期字段与耗时，403/429立停，不回填不解冻。交付 research/helper/5665_task/（report.md+run.py+output.txt，按P2固定表）
+5666. 632补数快照前置清单：5661 E01/E10双闸的现有16643行快照/hash/回滚清单核对，只清单不执行回填不dispatch。交付 research/helper/5666_task/（report.md+run.py+output.txt，按P2固定表）
+5667. 本批汇总：5663-5666打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5667_task/（report.md+run.py+output.txt，按P2固定表）
