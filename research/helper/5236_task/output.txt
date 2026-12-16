@@ -1,0 +1,21 @@
+WINDOW 2021-01-04..2026-11-30 days=1431 years252=5.6786 EW_gross=1.3631 EW_net0.25%=1.3227 EW_net0.5%=1.2836 EW_net1%=1.2087 | 计息因子=(1+r)^(idle/252),r年化假设(可负)
+POOL 548 events=153 trades_med=29 inv_days=145 idle_days=1286 eff_idle_equiv=1293.7 EW_inv_days=1.4129 EW_idle_days=0.9647
+POOL 548 CRIT_RATIO1 c=0.25% basket=2.0577 EWnet=1.3227 ratio_r0=1.5557 r*=-8.30%/yr (解析) 数值验r=-8.2952% 差=1.20e-14 代回比值=1.000000000000 | f残余变体r*=-8.25%/yr | 距r=0假设端=8.30pp 距r=2%端=10.30pp
+POOL 548 CRIT_RATIO1 c=0.5% basket=1.9259 EWnet=1.2836 ratio_r0=1.5004 r*=-7.64%/yr (解析) 数值验r=-7.6426% 差=1.33e-14 代回比值=1.000000000000 | f残余变体r*=-7.60%/yr | 距r=0假设端=7.64pp 距r=2%端=9.64pp
+POOL 548 CRIT_RATIO1 c=1% basket=1.6865 EWnet=1.2087 ratio_r0=1.3953 r*=-6.32%/yr (解析) 数值验r=-6.3190% 差=2.99e-14 代回比值=1.000000000000 | f残余变体r*=-6.28%/yr | 距r=0假设端=6.32pp 距r=2%端=8.32pp
+POOL 548 CRIT_RATIO1_GROSS c=0.5% basket=1.9259 EWgross=1.3631 ratio_r0=1.4129 r*=-6.55%/yr 数值验差=3.52e-14
+POOL 548 CRIT_EXPO_OFFSET ln_total=+0.3456 sel=+0.3097 expo(-lnEW_idle)=+0.0359 r**=-0.70%/yr (解析=EW闲置日年化) 数值验r=-0.7018% 差=1.62e-14 代回expo+计息log=+5.55e-17 | f残余变体r**=-0.70%/yr
+POOL 548 EXPO_COVER r=0%/yr(假设) 计息log=+0.0000 expo+计息log=+0.0359 |计息log|/|expo|=0.0% (零计息)
+POOL 548 EXPO_COVER r=1%/yr(假设) 计息log=+0.0508 expo+计息log=+0.0867 |计息log|/|expo|=141.3% (同号叠加非抵消)
+POOL 548 EXPO_COVER r=2%/yr(假设) 计息log=+0.1011 expo+计息log=+0.1370 |计息log|/|expo|=281.2% (同号叠加非抵消)
+POOL 632 events=35 trades_med=26 inv_days=130 idle_days=1301 eff_idle_equiv=1306.6 EW_inv_days=1.0968 EW_idle_days=1.2427
+POOL 632 CRIT_RATIO1 c=0.25% basket=1.6237 EWnet=1.3227 ratio_r0=1.2276 r*=-3.89%/yr (解析) 数值验r=-3.8936% 差=1.81e-14 代回比值=1.000000000000 | f残余变体r*=-3.88%/yr | 距r=0假设端=3.89pp 距r=2%端=5.89pp
+POOL 632 CRIT_RATIO1 c=0.5% basket=1.5274 EWnet=1.2836 ratio_r0=1.1899 r*=-3.31%/yr (解析) 数值验r=-3.3123% 差=2.70e-14 代回比值=1.000000000000 | f残余变体r*=-3.30%/yr | 距r=0假设端=3.31pp 距r=2%端=5.31pp
+POOL 632 CRIT_RATIO1 c=1% basket=1.3511 EWnet=1.2087 ratio_r0=1.1178 r*=-2.13%/yr (解析) 数值验r=-2.1342% 差=3.15e-14 代回比值=1.000000000000 | f残余变体r*=-2.13%/yr | 距r=0假设端=2.13pp 距r=2%端=4.13pp
+POOL 632 CRIT_RATIO1_GROSS c=0.5% basket=1.5274 EWgross=1.3631 ratio_r0=1.1205 r*=-2.18%/yr 数值验差=3.09e-14
+POOL 632 CRIT_EXPO_OFFSET ln_total=+0.1138 sel=+0.3312 expo(-lnEW_idle)=-0.2173 r**=+4.30%/yr (解析=EW闲置日年化) 数值验r=+4.2986% 差=2.37e-15 代回expo+计息log=-8.33e-17 | f残余变体r**=+4.28%/yr
+POOL 632 EXPO_COVER r=0%/yr(假设) 计息log=+0.0000 expo+计息log=-0.2173 |计息log|/|expo|=0.0% (零计息)
+POOL 632 EXPO_COVER r=1%/yr(假设) 计息log=+0.0514 expo+计息log=-0.1659 |计息log|/|expo|=23.6% (反号抵消)
+POOL 632 EXPO_COVER r=2%/yr(假设) 计息log=+0.1022 expo+计息log=-0.1151 |计息log|/|expo|=47.1% (反号抵消)
+CAVEAT 临界r为5231比值/log分解的反解标尺:比值=1临界r两池三档全为负(-8.30%~-2.13%/yr),即r>=0的任何闲置计息假设下比值恒>1,比值>1不依赖计息假设;但比值本身含暴露差/时点差/换手基数差/单股vs分散,非alpha.暴露抵消临界548为负(躲跌收益须负息才抹平)、632为+4.30%/yr(高于5231的0~2%假设带,2%计息log仅覆盖|expo|约47%).输入为5231/5226四舍五入4位记录值,临界r末位约±0.01pp级;真实可得闲置利率/计息摩擦未核实;多重检验(试次548/632)、2022簇/样本薄、无真OOS、纸面0/30保留不变
+formal_pass=0 (只审计闲置计息临界利率,无新候选,不升级548/632,不报过线)
