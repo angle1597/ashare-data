@@ -1,0 +1,19 @@
+panel T=1500 N=3446 2020-09-28..2026-12-08 window 2021-01-04..2026-11-30 days=1431 prev_close=2020-12-31
+VAR ALL_main_traded          gross=1.3631 mdd=-0.3080 avgN=3155 empty_days=0 driftTO_day=0.00840 net_c0.25%=1.3227 net_c0.5%=1.2836 net_c1%=1.2087
+VAR FILT_sameday_nonST_p3    gross=1.5205 mdd=-0.2963 avgN=2861 empty_days=0 driftTO_day=0.00838 net_c0.25%=1.4756 net_c0.5%=1.4320 net_c1%=1.3487
+VAR PIT_lag1_hist120         gross=1.3524 mdd=-0.3026 avgN=2727 empty_days=57 driftTO_day=0.00794 net_c0.25%=1.3145 net_c0.5%=1.2777 net_c1%=1.2071
+ANCHOR ALL gross=1.3631 vs 5209记录1.3631 diff=-0.000031
+ANCHOR FILT_sameday net_c0.5%=1.4320 vs 5209记录1.4320 diff=+0.000023
+ANCHOR PIT gross=1.3524 vs 5209记录1.3524 diff=-0.000010
+YEARLY ALL 2021=1.2537 2022=0.9444 2023=1.0278 2024=1.0167 2025=1.3058 2026=0.8438 | 2021-2023=1.2168 2024-2026=1.1202
+WEEKLY ALL n=303 logmean=0.001022 t=0.6168
+ANCHORS new_ALL_gross=1.3631 old=1.4400 FILT_sameday_net05=1.4320 ALL_net05_recalc=1.2836 PIT_gross_recalc=1.3524 PIT_net05_recalc=1.2777
+ANCHOR_SHIFT new_vs_old diff_pp=-7.69 ratio_inflation_x=1.0564 new_vs_FILT diff_pp=-6.89 ratio_inflation_x=1.0505 (纯锚下移机械抬高比值, 候选本身未变)
+RESTATE 62爆发日版 term=2.7307 | vs_new1.3631: ratio=2.0033 rel_excess=+100.33% term_diff_pp=+136.76 | vs_old1.44: ratio=1.8963 rel_excess=+89.63% term_diff_pp=+129.07 | vs_FILT1.4320: ratio=1.9069 rel_excess=+90.69% term_diff_pp=+129.87 | 8槽日历净值中位@0.5%成本,窗2021-01-04~2026-11-30(5194)
+  SENS 62爆发日版 vs_ALL_net05(1.2836) ratio=2.1274 vs_PIT_gross(1.3524) ratio=2.0192 vs_PIT_net05(1.2777) ratio=2.1372
+RESTATE 548季报转正 term=1.9259 | vs_new1.3631: ratio=1.4129 rel_excess=+41.29% term_diff_pp=+56.28 | vs_old1.44: ratio=1.3374 rel_excess=+33.74% term_diff_pp=+48.59 | vs_FILT1.4320: ratio=1.3449 rel_excess=+34.49% term_diff_pp=+49.39 | 篮子中位@0.5%成本,153事件/约29笔顺序不重叠,持5日,窗2021-01-04~2026-11-30
+  SENS 548季报转正 vs_ALL_net05(1.2836) ratio=1.5004 vs_PIT_gross(1.3524) ratio=1.4241 vs_PIT_net05(1.2777) ratio=1.5073
+RESTATE 632中标增持 term=1.5274 | vs_new1.3631: ratio=1.1205 rel_excess=+12.05% term_diff_pp=+16.43 | vs_old1.44: ratio=1.0607 rel_excess=+6.07% term_diff_pp=+8.74 | vs_FILT1.4320: ratio=1.0666 rel_excess=+6.66% term_diff_pp=+9.54 | 篮子中位@0.5%成本,35事件/约26笔顺序不重叠,持5日,窗起止报告未逐字写=未核实
+  SENS 632中标增持 vs_ALL_net05(1.2836) ratio=1.1900 vs_PIT_gross(1.3524) ratio=1.1294 vs_PIT_net05(1.2777) ratio=1.1954
+CAVEAT 候选=0.5%成本净值 vs 新锚=毛值(净对毛,比值偏保守); 篮子顺序复利/闲置现金口径与全仓日等权、62的8槽日历净值三者暴露不同, 比值/pp仅为终值算术重述, 非alpha; 548/632无逐日净值序列同窗对照(632窗起止未核实), 不硬算年化/周t超额
+formal_pass=0 (只审计重述, 无新候选, 不升级62/548/632, 不报过线)
