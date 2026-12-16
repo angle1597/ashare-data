@@ -1,0 +1,28 @@
+5510 hub-leaf HHI negative-excess composition audit (续5505) formal_pass=0 audit-only
+transit=[8, 7, 4, 4, 4, 2, 2, 2] sum=33 HHI=173/1089=0.158861 eff=6.294798 self_HHI=0.125000 net=295/8712=0.033861
+leaf excess (6 edges) = -449/11616 = -0.038654  (given -0.038654, match at 6dp: True)
+hub excess (2 edges, 5505) = 2527/34848 = 0.072515 ; hub+leaf=net True
+
+PER-EDGE (hub-leaf, 6 edges):
+edge                  type            E transit     share  dev_vs_u   contrib    excess excess_in_leaf excess/HHI contrib/HHI excess/net excess/unif excess/contrib
+sh601212-sh603042     hub-leaf6       5       4  0.121212 -0.003788  0.014692 -0.000933       0.024128  -0.005871    0.092486  -0.027542   -0.059688      -0.063477
+sh603630-sh600202     hub-leaf6       5       4  0.121212 -0.003788  0.014692 -0.000933       0.024128  -0.005871    0.092486  -0.027542   -0.059688      -0.063477
+sz002805-sh603042     hub-leaf6       5       4  0.121212 -0.003788  0.014692 -0.000933       0.024128  -0.005871    0.092486  -0.027542   -0.059688      -0.063477
+sh603628-sh603135     hub-leaf-star   3       2  0.060606 -0.064394  0.003673 -0.011952       0.309206  -0.075235    0.023121  -0.352966   -0.764922      -3.253906
+sz000819-sh603135     hub-leaf-star   3       2  0.060606 -0.064394  0.003673 -0.011952       0.309206  -0.075235    0.023121  -0.352966   -0.764922      -3.253906
+sz002707-sh603135     hub-leaf-star   3       2  0.060606 -0.064394  0.003673 -0.011952       0.309206  -0.075235    0.023121  -0.352966   -0.764922      -3.253906
+hub-leaf6 sum(3)                     15      12  0.363636 -0.011364  0.044077 -0.002798       0.072383  -0.017612    0.277457  -0.082627   -0.059688      -0.063477
+hub-leaf-star sum(3)                  9       6  0.181818 -0.193182  0.011019 -0.035856       0.927617  -0.225704    0.069364  -1.058898   -0.764922      -3.253906
+hub-leaf sum(6)                      24      18  0.545455 -0.204545  0.055096 -0.038654       1.000000  -0.243316    0.346821  -1.141525   -0.412305      -0.701562
+
+EXCESS DECOMPOSITION excess = dev^2 + 2*u*dev  (dev = share - 1/8; dev<0 for all 6 leaf edges):
+  hub-leaf6 (each)       dev_sum=-0.003788 dev^2=1/69696=0.000014 (-0.015385 of excess) 2u*dev=-1/1056=-0.000947 (1.015385 of excess) sum=-0.000933
+  hub-leaf-star (each)   dev_sum=-0.064394 dev^2=289/69696=0.004147 (-0.346939 of excess) 2u*dev=-17/1056=-0.016098 (1.346939 of excess) sum=-0.011952
+  hub-leaf6 sum(3)       dev_sum=-0.011364 dev^2=1/23232=0.000043 (-0.015385 of excess) 2u*dev=-1/352=-0.002841 (1.015385 of excess) sum=-0.002798
+  hub-leaf-star sum(3)   dev_sum=-0.193182 dev^2=289/23232=0.012440 (-0.346939 of excess) 2u*dev=-17/352=-0.048295 (1.346939 of excess) sum=-0.035856
+  hub-leaf sum(6)        dev_sum=-0.204545 dev^2=145/11616=0.012483 (-0.322940 of excess) 2u*dev=-9/176=-0.051136 (1.322940 of excess) sum=-0.038654
+  mirror: hub 2u*dev=0.051136 + leaf 2u*dev=-0.051136 = 0 (sum dev=0); hub dev^2=0.021379 + leaf dev^2=0.012483 = net 0.033861
+
+checks: sum(contrib)=HHI True; hub_excess+leaf_excess=net True; leaf6+star=leaf True; star share of leaf excess=0.927617, leaf6 share=0.072383
+leaf offset: leaf_excess=-0.038654 = -1.141525 x net; hub excess = 2.141525 x net (>1 due to offset)
+formal_pass=0 (audit only; no filter, no threshold scan, freeze unchanged)
