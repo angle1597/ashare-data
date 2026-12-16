@@ -5837,8 +5837,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5290. 本批汇总：5286-5289打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5290_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 20:02 5286-5289全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5290_task）
 
 ## 续写 5291-5295（2026-12-16 20:02）
-5291. 行业beta事件级清单（续5286）：548电子3事件与62的2025贡献事件逐笔清单，只审计。交付 research/helper/5291_task/（report.md+run.py+output.txt，按P2固定表）
-5292. 满仓等价波动分解（续5287）：548/632满仓缩放后波动与相关，只审计不调权。交付 research/helper/5292_task/（report.md+run.py+output.txt，按P2固定表）
-5293. 62候选收缩288个构成（续5288）：年份/行业/后续收益构成，只审计不改冻结。交付 research/helper/5293_task/（report.md+run.py+output.txt，按P2固定表）
-5294. 纸面HOLD数据门复核2：isST/amount缺口最新行数与解冻条件，只记录。交付 research/helper/5294_task/（report.md+run.py+output.txt，按P2固定表）
-5295. 本批汇总：5291-5294打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5295_task/（report.md+run.py+output.txt，按P2固定表）
+5291. 行业beta事件级清单（续5286）：548电子3事件与62的2025贡献事件逐笔清单，只审计。交付 research/helper/5291_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 20:13 548电子实质单事件600641占净log36.94%,62的2025行业宽月份窄四月占83.82%,formal_pass=0（5291_task）
+5292. 满仓等价波动分解（续5287）：548/632满仓缩放后波动与相关，只审计不调权。交付 research/helper/5292_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 20:13 548/632满仓等价波动0.4321/0.4249双在场相关+0.4712,低波动系空仓算术无分散,formal_pass=0（5292_task）
+5293. 62候选收缩288个构成（续5288）：年份/行业/后续收益构成，只审计不改冻结。交付 research/helper/5293_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 20:13 收缩288=nom_only447(31股425UNMAPPED)-adj_only159,被排候选靠右尾不改冻结,formal_pass=0（5293_task）
+5294. 纸面HOLD数据门复核2：isST/amount缺口最新行数与解冻条件，只记录。交付 research/helper/5294_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 20:13 与5289零变化缺口19146行解冻五条件全未满足HOLD纸面0/30,formal_pass=0（5294_task）
+5295. 本批汇总：5291-5294打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5295_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 20:13 5291-5294全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5295_task）
+
+## 续写 5296-5300（2026-12-16 20:13）
+5296. 单事件依赖度量（续5291）：548去600641后终值/五线读数与62去2025四月后读数，只审计不改冻结。交付 research/helper/5296_task/（report.md+run.py+output.txt，按P2固定表）
+5297. 双在场聚集机制（续5292）：548/632双在场40日构成与公告日历聚集，只审计。交付 research/helper/5297_task/（report.md+run.py+output.txt，按P2固定表）
+5298. UNMAPPED行业映射缺口（续5293）：425个nom_only的映射缺失原因与映射率分年，只审计。交付 research/helper/5298_task/（report.md+run.py+output.txt，按P2固定表）
+5299. 纸面HOLD数据门复核3：isST/amount缺口最新行数与解冻条件，只记录。交付 research/helper/5299_task/（report.md+run.py+output.txt，按P2固定表）
+5300. 本批汇总：5296-5299打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5300_task/（report.md+run.py+output.txt，按P2固定表）
