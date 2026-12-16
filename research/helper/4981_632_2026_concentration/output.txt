@@ -1,0 +1,32 @@
+source=/home/hatch/workspace/goals/goal-4/hidden_files/helper-1007-1216/4953_regime_ledger_rerun/regime_trades.csv
+header=['candidate_id', 'code', 'entry_date', 'r60', 'regime', 'net_ret_05'] total_rows=299
+
+== 锚点复现4976 ==
+residual28 n=28 sum=+0.053791 mean@0.25%=+0.004421 mean@0.5%=+0.001921 mean@1%=-0.003079 median=-0.001132 win=14/28 win_rate=0.5000 min=-0.105546 max=+0.101667 weeks=25 week_mean=+0.003591 week_t=+0.367 breakeven_cost=0.006921 entry_range=2021-08-04..2026-11-24
+year_2026 n=5 sum=+0.095143 mean@0.25%=+0.021529 mean@0.5%=+0.019029 mean@1%=+0.014029 median=-0.005000 win=2/5 win_rate=0.4000 min=-0.031210 max=+0.080279 weeks=5 week_mean=+0.019029 week_t=+0.900 breakeven_cost=0.024029 entry_range=2026-04-24..2026-11-24
+anchor_4976=OK (residual28 n=28 mean+0.001921 week_t+0.367; 2026 n=5 sum+0.095143)
+
+== 2026年5笔逐笔（按net降序） ==
+rank1 code=600487 entry_date=2026-11-05 net@0.5%=+0.080279 share_of_2026_sum=+0.8438 share_of_residual28_sum=+1.4924
+rank2 code=002377 entry_date=2026-04-24 net@0.5%=+0.057130 share_of_2026_sum=+0.6005 share_of_residual28_sum=+1.0621
+rank3 code=002096 entry_date=2026-06-16 net@0.5%=-0.005000 share_of_2026_sum=-0.0526 share_of_residual28_sum=-0.0930
+rank4 code=002941 entry_date=2026-11-24 net@0.5%=-0.006056 share_of_2026_sum=-0.0637 share_of_residual28_sum=-0.1126
+rank5 code=002367 entry_date=2026-11-20 net@0.5%=-0.031210 share_of_2026_sum=-0.3280 share_of_residual28_sum=-0.5802
+2026 positive_sum=+0.137409 nonpositive_sum=-0.042266 net_sum=+0.095143 win=2/5 median=-0.005000
+
+== top1/top2份额 ==
+top1 code=600487 entry_date=2026-11-05 net=+0.080279 share_of_2026_sum=+0.8438 (84.38%) share_of_2026_positive_sum=+0.5842 (58.42%) share_of_residual28_sum=+1.4924 (149.24%)
+top2 code=002377 entry_date=2026-04-24 net=+0.057130 share_of_2026_sum=+0.6005 (60.05%) share_of_2026_positive_sum=+0.4158 (41.58%) share_of_residual28_sum=+1.0621 (106.21%)
+top1_plus_top2 net=+0.137409 share_of_2026_sum=+1.4442 (144.42%) share_of_residual28_sum=+2.5545 (255.45%)
+
+== 剔top1残余 ==
+residual28_ex_top1_27 n=27 sum=-0.026488 mean@0.25%=+0.001519 mean@0.5%=-0.000981 mean@1%=-0.005981 median=-0.005000 win=13/27 win_rate=0.4815 min=-0.105546 max=+0.101667 weeks=24 week_mean=+0.000396 week_t=+0.041 breakeven_cost=0.004019 entry_range=2021-08-04..2026-11-24
+year_2026_ex_top1_4 n=4 sum=+0.014864 mean@0.25%=+0.006216 mean@0.5%=+0.003716 mean@1%=-0.001284 median=-0.005528 win=1/4 win_rate=0.2500 min=-0.031210 max=+0.057130 weeks=4 week_mean=+0.003716 week_t=+0.198 breakeven_cost=0.008716 entry_range=2026-04-24..2026-11-24
+year_2026_ex_top1_top2_3 n=3 sum=-0.042266 mean@0.25%=-0.011589 mean@0.5%=-0.014089 mean@1%=-0.019089 median=-0.006056 win=0/3 win_rate=0.0000 min=-0.031210 max=-0.005000 weeks=3 week_mean=-0.014089 week_t=-1.645 breakeven_cost=-0.009089 entry_range=2026-06-16..2026-11-24
+reconcile=OK (ex_top1_27 sum + top1 = residual28 sum; 2026_ex_top1 sum + top1 = 2026 sum)
+
+== 判定量 ==
+top1_alone_vs_residual28_sum: top1=+0.080279 residual28_sum=+0.053791 top1_gt_residual28_sum=True
+ex_top1_27 mean@0.5%=-0.000981 week_t=+0.041 sum=-0.026488
+2026_ex_top1_4 mean@0.5%=+0.003716 week_t=+0.198 sum=+0.014864 win=1/4
+formal_pass=0 audit_only=1 trials=1 no_param_change=1 candidate_status_unchanged=1 paper=0/30
