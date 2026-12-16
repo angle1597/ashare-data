@@ -5651,8 +5651,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5146. 本批汇总：5142-5145打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5146_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 15:47 5142-5145全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5146_task）
 
 ## 续写 5147-5151（2026-12-16 15:47）
-5147. amt_ratio剔top2后三段残余构成审计（续5142）：剔负协方差top1+top2后三段剩余笔胜负/净均/自然档构成与全池对照，只审计不立过滤。交付 research/helper/5147_task/（report.md+run.py+output.txt，按P2固定表）
-5148. sh603739剔后2024格残余审计（续5143）：2024年格余2笔与同档正笔逐笔对照及负和残余构成，只审计不立过滤。交付 research/helper/5148_task/（report.md+run.py+output.txt，按P2固定表）
-5149. MC含0三差B外推解析核对（续5144）：所需B外推公式与SE∝1/√B缩放构成、B/C池并列，只审计，未校正多重检验。交付 research/helper/5149_task/（report.md+run.py+output.txt，按P2固定表）
-5150. 槽7单笔独撑与槽5亏簇对照审计（续5145）：sz002835一笔对槽7-2023与槽5-2024四笔亏簇的因子贡献对照，只审计。交付 research/helper/5150_task/（report.md+run.py+output.txt，按P2固定表）
-5151. 本批汇总：5147-5150打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5151_task/（report.md+run.py+output.txt，按P2固定表）
+5147. amt_ratio剔top2后三段残余构成审计（续5142）：剔负协方差top1+top2后三段剩余笔胜负/净均/自然档构成与全池对照，只审计不立过滤。交付 research/helper/5147_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 15:54 剔top2后ρ归零但残余27笔胜4/27净均-5.8731%@0.5%不转好(6月0/8全负-7.9364%),自然档差由被剔6笔落点制造非档位效应,不立过滤,formal_pass=0（5147_task）
+5148. sh603739剔后2024格残余审计（续5143）：2024年格余2笔与同档正笔逐笔对照及负和残余构成，只审计不立过滤。交付 research/helper/5148_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 15:54 剔sh603739后2024格余2笔仍全负和-0.0502占负和残余40.33%,再剔整个2024格剔top3口径净和仍-0.0175,负号非一笔造成,不立过滤,formal_pass=0（5148_task）
+5149. MC含0三差B外推解析核对（续5144）：所需B外推公式与SE∝1/√B缩放构成、B/C池并列，只审计，未校正多重检验。交付 research/helper/5149_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 15:54 含0三差严格排除0需B=1419/1164/1193(round值1418处CI下界仍-0.000263pp),该B仅中位跨越点80%功效需约×2.0432,加大B只消模拟噪声非经济显著,未校正多重检验,formal_pass=0（5149_task）
+5150. 槽7单笔独撑与槽5亏簇对照审计（续5145）：sz002835一笔对槽7-2023与槽5-2024四笔亏簇的因子贡献对照，只审计。交付 research/helper/5150_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 15:54 两段量级镜像结构相反:sz002835一笔log+0.6061占槽7-2023年|log|50.96%剔之因子1.5186→0.8283,槽5-2024四笔亏簇log-0.6187占46.74%须剔3笔才翻过1,formal_pass=0（5150_task）
+5151. 本批汇总：5147-5150打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5151_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 15:54 5147-5150全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5151_task）
+
+## 续写 5152-5156（2026-12-16 15:54）
+5152. amt残余27笔逐段成本敏感审计（续5147）：三段残余0.25/0.5/1%净均与胜率并列、档内差成本不变性，只审计不立过滤。交付 research/helper/5152_task/（report.md+run.py+output.txt，按P2固定表）
+5153. 负和残余2025两笔构成审计（续5148）：2025负2笔逐笔与剔后残余、与2024格余2笔对照，只审计不立过滤。交付 research/helper/5153_task/（report.md+run.py+output.txt，按P2固定表）
+5154. 80%功效B三差plug-in敏感审计（续5149）：真diff为plug-in的0.8/1.2倍时所需B缩放构成，只审计，未校正多重检验。交付 research/helper/5154_task/（report.md+run.py+output.txt，按P2固定表）
+5155. 槽7其余15笔负漂移构成审计（续5150）：剔sz002835后15笔逐年/胜负构成与槽5其余14笔正漂移对照，只审计。交付 research/helper/5155_task/（report.md+run.py+output.txt，按P2固定表）
+5156. 本批汇总：5152-5155打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5156_task/（report.md+run.py+output.txt，按P2固定表）
