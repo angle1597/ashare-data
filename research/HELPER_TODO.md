@@ -5581,8 +5581,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5096. 本批汇总：5092-5095打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5096_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 14:09 5092-5095全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5096_task）
 
 ## 续写 5097-5101（2026-12-16 14:09）
-5097. W22/W23单笔周放大审计（续5092）：两单笔周逐笔与等权/随机对照及周指数权重效应，只审计。交付 research/helper/5097_task/（report.md+run.py+output.txt，按P2固定表）
-5098. top行业小样本右尾审计（续5093）：公用事业7笔/计算机3笔逐笔构成与剔右尾后，只审计不立过滤。交付 research/helper/5098_task/（report.md+run.py+output.txt，按P2固定表）
-5099. 剔2025后段2逐年分位审计（续5094）：2024/2026分年分位与超额，只审计。交付 research/helper/5099_task/（report.md+run.py+output.txt，按P2固定表）
-5100. 滑点临界2025集中审计（续5095）：2025入场逐月贡献与剔2025临界s，只审计。交付 research/helper/5100_task/（report.md+run.py+output.txt，按P2固定表）
-5101. 本批汇总：5097-5100打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5101_task/（report.md+run.py+output.txt，按P2固定表）
+5097. W22/W23单笔周放大审计（续5092）：两单笔周逐笔与等权/随机对照及周指数权重效应，只审计。交付 research/helper/5097_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 14:16 两单笔周真尾部坏票(池分位2.03%/3.86%)但周等权放大过半(8周因子0.4911,1/8缩放0.7368,全槽位0.8600),formal_pass=0（5097_task）
+5098. top行业小样本右尾审计（续5093）：公用事业7笔/计算机3笔逐笔构成与剔右尾后，只审计不立过滤。交付 research/helper/5098_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 14:16 公用事业/计算机各靠1笔右尾(剔top1翻负-0.1756/约0),两行业占2025超额和39.00%,不立过滤,formal_pass=0（5098_task）
+5099. 剔2025后段2逐年分位审计（续5094）：2024/2026分年分位与超额，只审计。交付 research/helper/5099_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 14:16 段2剔2025后2024分位73.40/+0.385pp、2026分位67.90/+0.330pp两年同弱,未校正多重检验,formal_pass=0（5099_task）
+5100. 滑点临界2025集中审计（续5095）：2025入场逐月贡献与剔2025临界s，只审计。交付 research/helper/5100_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 14:16 2025利润集中8/10/2三月占83.22%,剔2025终值1.2225且1.44临界s不存在,formal_pass=0（5100_task）
+5101. 本批汇总：5097-5100打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5101_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 14:16 5097-5100全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5101_task）
+
+## 续写 5102-5106（2026-12-16 14:16）
+5102. 槽位口径2026回撤重构审计（续5097）：8槽真实权重下2026段回撤/逐月与周等权口径并列，只审计。交付 research/helper/5102_task/（report.md+run.py+output.txt，按P2固定表）
+5103. 机械设备26笔右尾审计（续5098）：2025 top1行业逐笔构成与剔top1/右尾后，只审计不立过滤。交付 research/helper/5103_task/（report.md+run.py+output.txt，按P2固定表）
+5104. 段1逐年分位审计（续5099）：2021/2022/2023分年分位与超额，只审计。交付 research/helper/5104_task/（report.md+run.py+output.txt，按P2固定表）
+5105. 2025-08月逐笔贡献审计（续5100）：8月入场逐笔贡献与剔top1后临界s，只审计。交付 research/helper/5105_task/（report.md+run.py+output.txt，按P2固定表）
+5106. 本批汇总：5102-5105打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5106_task/（report.md+run.py+output.txt，按P2固定表）
