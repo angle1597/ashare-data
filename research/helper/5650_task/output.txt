@@ -1,0 +1,54 @@
+== source hashes before ==
+/home/hatch/workspace/goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/classify.py 6d356e4b1cbb41ef
+/home/hatch/workspace/goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/data_raw/ann_raw_202611.parquet 513ff782adc3e72d
+/home/hatch/workspace/goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/classified/ann_classified_202611.parquet 4bda06742b9328cb
+/home/hatch/workspace/.crawl-tmp/run/ann/data/ann_202612.parquet 96661292dd4141d6
+== step1 backfill gap check (dry-run: no crawl executed) ==
+DAY 2026-12-01 raw_rows=0
+DAY 2026-12-02 raw_rows=0
+DAY 2026-12-03 raw_rows=0
+DAY 2026-12-04 raw_rows=0
+DAY 2026-12-05 raw_rows=0
+DAY 2026-12-06 raw_rows=0
+DAY 2026-12-07 raw_rows=106
+dec_raw rows=16643 notice 2026-12-07..2026-12-17 step1_status=BLOCKED_not_executed_in_dryrun
+== step3 calendar evidence from local daily bars ==
+cache_calendar n=1500 max=2026-12-08 dec=['2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-07', '2026-12-08']
+bar_dates_max=2026-12-16 extension_days=['2026-12-09', '2026-12-10', '2026-12-11', '2026-12-14', '2026-12-15', '2026-12-16']
+== step2 copy/rename (copy dir only) ==
+copy_dir=<tmp> schema_equal_dec_nov=True cols=['art_code', 'code', 'name', 'title', 'type_name', 'type_code', 'notice_date', 'display_time', 'ei_time', 'source']
+dec dup_art_code_code=0 sources={'em': 8340, 'cninfo': 8303}
+== step4 run classify copy[baseline] exit=0 ==
+2 raw month files
+202611 raw 15914 classified 661
+202612 raw 16643 classified 436
+done
+stderr_empty
+== step4 run classify copy[extended] exit=0 ==
+2 raw month files
+202611 raw 15914 classified 661
+202612 raw 16643 classified 436
+done
+stderr_empty
+== step5 acceptance ==
+coverage:
+ year_month  raw_rows  classified_rows  ctrl_change  earn_up  buyback  increase  contract  restructure
+     202611     15914              661           66        0      204       116        62          213
+     202612     16643              436           40        0      102        70        68          156
+[baseline] nov rows=661 src_nov_rows=661 nov_signal_null=0 nov_signal_max=2026-12-01
+[baseline] dec rows=436 by_cat={'restructure': 156, 'increase': 70, 'buyback': 102, 'contract': 68, 'ctrl_change': 40} signal_null=358 signal_nonnull=78 signal_max=2026-12-08
+[baseline] 632 bid n=34 signal_null=28 inc_plan n=32 signal_null=24
+[extended] nov rows=661 src_nov_rows=661 nov_signal_null=0 nov_signal_max=2026-12-01
+[extended] dec rows=436 by_cat={'restructure': 156, 'increase': 70, 'buyback': 102, 'contract': 68, 'ctrl_change': 40} signal_null=10 signal_nonnull=426 signal_max=2026-12-16
+[extended] 632 bid n=34 signal_null=0 inc_plan n=32 signal_null=2
+[extended] residual_null_by_announce={'2026-12-17': 10}
+[extended] dec signal_date_counts={'2026-12-07': 12, '2026-12-08': 66, '2026-12-09': 50, '2026-12-10': 57, '2026-12-11': 27, '2026-12-14': 94, '2026-12-15': 64, '2026-12-16': 56}
+FIXED signal_date_null 358 -> 10 fixed=348/358
+copy_dir_removed=<tmp> exists_after=False
+== source hashes after (must equal before) ==
+/home/hatch/workspace/goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/classify.py 6d356e4b1cbb41ef unchanged= True
+/home/hatch/workspace/goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/data_raw/ann_raw_202611.parquet 513ff782adc3e72d unchanged= True
+/home/hatch/workspace/goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/classified/ann_classified_202611.parquet 4bda06742b9328cb unchanged= True
+/home/hatch/workspace/.crawl-tmp/run/ann/data/ann_202612.parquet 96661292dd4141d6 unchanged= True
+source_classified_has_202612=False source_data_raw_has_202612=False
+formal_pass=0
