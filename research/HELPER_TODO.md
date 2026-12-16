@@ -5707,11 +5707,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5186. 本批汇总：5182-5185打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5186_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 17:01 5182-5185全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5186_task）
 
 ## 续写 5187-5191（2026-12-16 17:01）
-5187. 最深3笔内集中度审计（续5182）：最深1笔与次深2笔逐笔构成及与格内余4笔并列，只审计不立过滤。交付 research/helper/5187_task/（report.md+run.py+output.txt，按P2固定表）
-5188. 剔sz002809后余6笔LOO审计（续5183）：余6笔逐一剔除后tc*重排与余6笔tc*对照，只审计不立过滤。交付 research/helper/5188_task/（report.md+run.py+output.txt，按P2固定表）
-5189. T4翻转窗内误差构成审计（续5184）：翻转窗(0.139616,0.150928)内err2/err4符号与阶项构成，只审计，未校正多重检验。交付 research/helper/5189_task/（report.md+run.py+output.txt，按P2固定表）
-5190. 胜亏配对名次4抵消构成审计（续5185）：名次4胜/亏两对逐笔log构成与余3名次并列，只审计。交付 research/helper/5190_task/（report.md+run.py+output.txt，按P2固定表）
-5191. 本批汇总：5187-5190打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5191_task/（report.md+run.py+output.txt，按P2固定表）
+5187. 最深3笔内集中度审计（续5182）：最深1笔与次深2笔逐笔构成及与格内余4笔并列，只审计不立过滤。交付 research/helper/5187_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 17:11 最深1笔852占最深3 +0.4374/次深2笔占+0.5626/余4笔占格+0.3319,三组全负三成本胜数全0,只审计不立过滤,formal_pass=0（5187_task）
+5188. 剔sz002809后余6笔LOO审计（续5183）：余6笔逐一剔除后tc*重排与余6笔tc*对照，只审计不立过滤。交付 research/helper/5188_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 17:11 余6笔tc6*=0.0933%,LOO tc*升序-0.3125%~-0.0329%/+0.4856%/+0.5417%均值恒等于tc6*,4/6为负全为剔正笔,只审计不立过滤,formal_pass=0（5188_task）
+5189. T4翻转窗内误差构成审计（续5184）：翻转窗(0.139616,0.150928)内err2/err4符号与阶项构成，只审计，未校正多重检验。交付 research/helper/5189_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 17:11 翻转窗内err4恒正+0.0021→+0.0030pp、err2于0.144954穿零,恒|err2|<|err4|系三/四阶相消非T4变差,未校正多重检验,formal_pass=0（5189_task）
+5190. 胜亏配对名次4抵消构成审计（续5185）：名次4胜/亏两对逐笔log构成与余3名次并列，只审计。交付 research/helper/5190_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 17:11 名次4抵消103.76%系分子最大×分母最小双极端,超出+0.0007全由槽5两腿近零不对称造成,余3名次合计45.72%,只审计,formal_pass=0（5190_task）
+5191. 本批汇总：5187-5190打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5191_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 17:11 5187-5190全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5191_task）
 
 5192. 62/548/632纸面跟踪周更：三池本周净值、命中数、与主板等权对照、成交可行性（涨停买不进计数），只记录不调参。交付 research/helper/5192_task/（report.md+run.py+output.txt，按P2固定表）
 5193. 冷门池62按月滚动样本外重算：每月仅用此前数据定参数，扣0.5%，输出逐月收益与累计、t值。交付 research/helper/5193_task/（report.md+run.py+output.txt，按P2固定表）
