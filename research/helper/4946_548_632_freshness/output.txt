@@ -1,0 +1,32 @@
+manifest /home/hatch/workspace/18w-work/data/fin_bs.csv.gz exists=True bytes=3961269 sha256=a53db26c2335563c1707318b0c9fd826cdbbdda34d7456c49195d509f54e716e
+manifest /home/hatch/workspace/data-3y/ashare_mainboard_daily_20231212_20261211.csv.gz exists=True bytes=88038092 sha256=64e1b1694c28490b6a6f72112ba4a1d6ea826df81d35f464fe195be243c8caa1
+
+[548 fin_bs] rows=110761 cols=['code', 'pubDate', 'statDate', 'roeAvg', 'npMargin', 'gpMargin', 'netProfit', 'epsTTM', 'MBRevenue', 'totalShare', 'liqaShare']
+fin_bs max_pubDate=2026-11-02 rows_at_max=1 statDate_at_max=['2026-09-30']
+fin_bs max_statDate=2026-09-30 pubDate>2026-11-02 rows=0 pubDate in 2026-12 rows=0
+fin_bs pubDate by year-month (last 6):
+pubDate
+2026-06      11
+2026-07      48
+2026-08    3175
+2026-09       4
+2026-10    3200
+2026-11       1
+548 epsTTM负转正原始事件(stat月3/6/9,同code+statDate最早pubDate) n=837 max_pubDate=2026-10-31 events_pubDate>2026-11-02=0
+548 latest 5 events: sz.000039 stat=2026-09-30 pub=2026-10-30; sz.000819 stat=2026-09-30 pub=2026-10-30; sh.603042 stat=2026-09-30 pub=2026-10-31; sh.603628 stat=2026-09-30 pub=2026-10-31; sh.600239 stat=2026-09-30 pub=2026-10-31
+
+[632 ann] files=['ann_classified_2021.csv', 'ann_classified_2022.csv', 'ann_classified_2023.csv', 'ann_classified_2024.csv', 'ann_classified_2025.csv', 'ann_classified_2026.csv']
+ann rows=45598 max_signal_date=2026-12-01 rows_2026-12=1 rows>2026-11-30=1
+中标事件 n=4136 max_date=2026-11-30 in2026-12=0
+增持plan触发(去重) n=1707 max_date=2026-11-30 in2026-12=0
+632序列(增持plan前31-365日有中标) n=98 max_trigger=2026-11-24 triggers>2026-11-30=0
+632 latest 5 seq: 002367 inc=2026-11-20 bid=2026-01-22; 002307 inc=2026-11-23 bid=2026-07-01; 002367 inc=2026-11-24 bid=2026-01-22; 002941 inc=2026-11-24 bid=2026-07-02; 601868 inc=2026-11-24 bid=2026-09-10
+
+[paper] 548 ledger exists=True total_lines=1 data_rows=0
+[paper] 632 dir exists=False
+[paper] 548 dir contents=['SPEC.md', 'ledger.csv']
+[data-3y] cols=['date', 'code', 'symbol', 'open', 'high', 'low', 'close', 'volume', 'amount', 'prev_close', 'isST', 'turnover', 'source']
+[data-3y] rows=2319620 max_date=2026-12-15 rows_2026-12-16=0 gap_2026-12-09..15 rows=15957 miss_isST=15957 miss_amount=15957
+
+结论: fin_bs与ann本地源均无2026-12新鲜披露(见上max日期),548/632纸面0/30继续HOLD; 解锁缺: ①新鲜披露源接入(fin_bs季报披露/ann公告增量) ②data-3y缺口段isST/amount合规回填解除数据闸 ③632纸面台账/规格落盘 ④解锁后出现合格信号才开始计腿; formal_pass=0 试验数=0
+ALL_ASSERTIONS=PASS
