@@ -6208,8 +6208,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5571. 本批汇总：5567-5570打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5571_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 04:30 5567-5570全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5571_task）
 
 ## 续写 5572-5576（2026-12-17 04:30）
-5572. 62截尾峰位逐年漂移构成审计（续5567）：2022前移/2026后移的逐年峰半月与簇首入场半月构成，只审计不改冻结。交付 research/helper/5572_task/（report.md+run.py+output.txt，按P2固定表）
-5573. 62周lag剔top4残差构成审计（续5568）：剔top4后rho2+0.0686残差分子的逐年/逐月构成，只审计。交付 research/helper/5573_task/（report.md+run.py+output.txt，按P2固定表）
-5574. 548单候选distinct20笔构成审计（续5569）：20笔单候选distinct各计30次占合并68.97%的逐笔/f构成与等权对照，只审计不改冻结。交付 research/helper/5574_task/（report.md+run.py+output.txt，按P2固定表）
-5575. 纸面HOLD未回4只末次价构成复核（续5570）：002717/600180/603183/603359末次收盘与缺席日数构成，未核实明说。交付 research/helper/5575_task/（report.md+run.py+output.txt，按P2固定表）
-5576. 本批汇总：5572-5575打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5576_task/（report.md+run.py+output.txt，按P2固定表）
+5572. 62截尾峰位逐年漂移构成审计（续5567）：2022前移/2026后移的逐年峰半月与簇首入场半月构成，只审计不改冻结。交付 research/helper/5572_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 04:36 峰位逐年右移两端成因不对称:2022簇首前移/2026簇内延续后移(12/15落簇首下一半月),formal_pass=0（5572_task）
+5573. 62周lag剔top4残差构成审计（续5568）：剔top4后rho2+0.0686残差分子的逐年/逐月构成，只审计。交付 research/helper/5573_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 04:36 剔top4残差rho2+0.0686不弥散,2024-26占90.47%残差top6月占99.84%再剔top5月降至+0.0084,formal_pass=0（5573_task）
+5574. 548单候选distinct20笔构成审计（续5569）：20笔单候选distinct各计30次占合并68.97%的逐笔/f构成与等权对照，只审计不改冻结。交付 research/helper/5574_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 04:36 单候选20笔本身不极端,68.97%权重纯为每笔x30记账放大(阻尼67.46%对等权31.79%),formal_pass=0（5574_task）
+5575. 纸面HOLD未回4只末次价构成复核（续5570）：002717/600180/603183/603359末次收盘与缺席日数构成，未核实明说。交付 research/helper/5575_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 04:36 未回4只末次收盘0.45/0.560/4.590/0.500,3/4只<1元末行平盘缺席共10日原因未核实HOLD维持,formal_pass=0（5575_task）
+5576. 本批汇总：5572-5575打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5576_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 04:36 5572-5575全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5576_task）
+
+## 续写 5577-5581（2026-12-17 04:36）
+5577. 62截尾2026簇内延续构成审计（续5572）：3簇15笔中12笔落簇首下一半月的逐簇/逐笔构成，只审计不改冻结。交付 research/helper/5577_task/（report.md+run.py+output.txt，按P2固定表）
+5578. 62周lag残差top6月构成审计（续5573）：残差top6月占99.84%的逐月/周对构成与再剔后rho，只审计。交付 research/helper/5578_task/（report.md+run.py+output.txt，按P2固定表）
+5579. 548单候选组内前5阻尼构成审计（续5574）：前5笔占组内阻尼56.40%的逐笔/f构成与等权对照，只审计不改冻结。交付 research/helper/5579_task/（report.md+run.py+output.txt，按P2固定表）
+5580. 纸面HOLD未回4只平盘量额构成复核（续5575）：3/4只<1元末行平盘与量额空缺逐只构成，未核实明说。交付 research/helper/5580_task/（report.md+run.py+output.txt，按P2固定表）
+5581. 本批汇总：5577-5580打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5581_task/（report.md+run.py+output.txt，按P2固定表）
