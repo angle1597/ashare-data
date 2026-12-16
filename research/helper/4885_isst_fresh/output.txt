@@ -1,0 +1,54 @@
+=== HELPER 4885 isST/amount coverage audit ===
+main_file=/home/hatch/workspace/data-3y/ashare_mainboard_daily_20231212_20261211.csv.gz
+main_size_bytes=88038092
+main_mtime=1797326981
+main_sha256=64e1b1694c28490b6a6f72112ba4a1d6ea826df81d35f464fe195be243c8caa1
+window=2026-12-09..2026-12-15 baseline=['2026-12-07', '2026-12-08']
+columns=['date', 'code', 'symbol', 'open', 'high', 'low', 'close', 'volume', 'amount', 'prev_close', 'isST', 'turnover', 'source']
+total_rows=2319620
+date_range=2023-12-12..2026-12-15
+all_isST_missing=15957
+all_amount_missing=18085
+
+date,rows,unique_symbols,isST_missing,isST_missing_pct,amount_missing,amount_missing_pct,turnover_missing,both_missing,isST_vals,amount_zero,amount_neg,close_missing,volume_missing,sources
+2026-12-07,3193,3193,0,0.00%,1,0.03%,1,0,{'0': 3053, '1': 140},0,0,0,1,{'local_v2_cache': 3193}
+2026-12-08,3192,3192,0,0.00%,1,0.03%,1,0,{'0': 3052, '1': 140},0,0,0,1,{'local_v2_cache': 3192}
+2026-12-09,3192,3192,3192,100.00%,3192,100.00%,3192,3192,{},0,0,0,0,{'sina_kline': 3192}
+2026-12-10,3192,3192,3192,100.00%,3192,100.00%,3192,3192,{},0,0,0,0,{'sina_kline': 3192}
+2026-12-11,3191,3191,3191,100.00%,3191,100.00%,3191,3191,{},0,0,0,0,{'sina_kline': 3191}
+2026-12-12,0,0,0,NA,0,NA,0,0,{},0,0,0,0,{}  # no rows (weekend/non-trading or absent)
+2026-12-13,0,0,0,NA,0,NA,0,0,{},0,0,0,0,{}  # no rows (weekend/non-trading or absent)
+2026-12-14,3191,3191,3191,100.00%,3191,100.00%,3191,3191,{},0,0,0,0,{'sina_kline': 3191}
+2026-12-15,3191,3191,3191,100.00%,3191,100.00%,3191,3191,{},0,0,0,0,{'sina_kline': 3191}
+
+window_rows=15957
+window_isST_missing=15957 (100.00% of window rows)
+window_amount_missing=15957 (100.00% of window rows)
+window_turnover_missing=15957
+window_both_missing=15957
+window_duplicate_date_symbol=0
+window_dates_with_rows=['2026-12-09', '2026-12-10', '2026-12-11', '2026-12-14', '2026-12-15'] count=5
+window_dates_no_rows=['2026-12-12', '2026-12-13']
+
+FUNNEL:
+  main_file_rows=2319620
+  window_rows_20261209_20261215=15957
+  window_isST_present=0
+  window_amount_present=0
+  fail_closed_usable_window_rows=0  # rows not missing both; strict isST-present=0
+
+gap_sina.csv: rows=9575 columns=['date', 'symbol', 'open', 'high', 'low', 'close', 'volume_shares', 'prev_close'] has_isST=False has_amount=False dates={'2026-12-09': 3192, '2026-12-10': 3192, '2026-12-11': 3191}
+gap_20261214.csv: rows=3191 columns=['date', 'symbol', 'open', 'high', 'low', 'close', 'volume_shares', 'prev_close'] has_isST=False has_amount=False dates={'2026-12-14': 3191}
+gap_20261215.csv: rows=3191 columns=['date', 'symbol', 'open', 'high', 'low', 'close', 'volume_shares', 'prev_close'] has_isST=False has_amount=False dates={'2026-12-15': 3191}
+
+bs_aligned_v2.npz: keys={'isST': ((1500, 3446), 'bool'), 'amt': ((1500, 3446), 'float32'), 'close_bs': ((1500, 3446), 'float32'), 'days': ((1500,), '<U10'), 'syms': ((3446,), '<U8')}
+  days head=['2020-09-28', '2020-09-29', '2020-09-30', '2020-10-09', '2020-10-12'] tail=['2026-12-04', '2026-12-07', '2026-12-08']
+  syms head=['sh600000', 'sh600001', 'sh600002', 'sh600004', 'sh600005'] tail=['sz002883', 'sz002932', 'sz002977']
+turn_aligned_v2.npz: keys={'turn': ((1500, 3446), 'float32'), 'days': ((1500,), '<U10'), 'syms': ((3446,), '<U8')}
+  days head=['2020-09-28', '2020-09-29', '2020-09-30', '2020-10-09', '2020-10-12'] tail=['2026-12-04', '2026-12-07', '2026-12-08']
+  syms head=['sh600000', 'sh600001', 'sh600002', 'sh600004', 'sh600005'] tail=['sz002883', 'sz002932', 'sz002977']
+
+backfilled=NO
+verdict=fail-closed HOLD unchanged (62/548/632 paper 0/30)
+formal_pass=0
+ALL_ASSERTIONS=PASS
