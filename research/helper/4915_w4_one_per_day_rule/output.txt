@@ -1,0 +1,76 @@
+sha256 64e1b1694c28490b6a6f72112ba4a1d6ea826df81d35f464fe195be243c8caa1
+rows=2319620 codes=3282 2023-12-12..2026-12-15 isST_missing=15957
+funnel all_rows: 2319620
+funnel t-1_limit_approx>=9.8%: 44035
+funnel t-2_no_limit: 33580
+funnel t-3_no_limit: 31315
+funnel pos60_t-1<=0.5(NaN dropped): 6386
+funnel gap_in[-4%,-3%]: 128
+funnel entry_isST==0(missing fail-closed): 122
+funnel entry_open>=3: 111
+FINAL=111 signal_days=86 signals_per_day_max=4 multi_days=20
+trades_with_exit=111 deferral_days=3 deferred_trades=2 drops=0
+control_days=86/86
+
+== V1_lowest_open days=86 trades=86 ==
+ terminal cost0.25%=1.1896 maxDD=-0.4412
+ terminal cost0.5%=0.9587 maxDD=-0.4971
+ terminal cost1%=0.6216 maxDD=-0.5930
+ per_trade@0.5% mean=0.0015 median=-0.0038 win=0.4767
+ seg 2024 days=14 terminal@0.5%=1.1872 maxDD@0.5%=-0.0822
+ seg 2025-26 days=72 terminal@0.5%=0.8075 maxDD@0.5%=-0.4971
+ seg 2024y days=14 terminal@0.5%=1.1872 maxDD@0.5%=-0.0822
+ seg 2025y days=18 terminal@0.5%=1.3678 maxDD@0.5%=-0.1098
+ seg 2026y days=54 terminal@0.5%=0.5904 maxDD@0.5%=-0.4971
+ weekly_t@0.5%=0.347 n_weeks=59 weekly_mean=0.0027
+ control_mean_gross_weighted=0.0034 variant_day_mean_net0.5=0.0015 diff_mean=-0.0019 (approx: net vs gross, deferral only variant)
+ weekly_diff_t_approx=0.002 n_weeks=59
+
+== V2_max_t-1_amount days=86 trades=86 ==
+ terminal cost0.25%=1.7576 maxDD=-0.3409
+ terminal cost0.5%=1.4164 maxDD=-0.4004
+ terminal cost1%=0.9184 maxDD=-0.5098
+ per_trade@0.5% mean=0.0064 median=-0.0038 win=0.4767
+ seg 2024 days=14 terminal@0.5%=1.1872 maxDD@0.5%=-0.0822
+ seg 2025-26 days=72 terminal@0.5%=1.1931 maxDD@0.5%=-0.4004
+ seg 2024y days=14 terminal@0.5%=1.1872 maxDD@0.5%=-0.0822
+ seg 2025y days=18 terminal@0.5%=1.3678 maxDD@0.5%=-0.1098
+ seg 2026y days=54 terminal@0.5%=0.8723 maxDD@0.5%=-0.4004
+ weekly_t@0.5%=1.020 n_weeks=59 weekly_mean=0.0086
+ control_mean_gross_weighted=0.0034 variant_day_mean_net0.5=0.0064 diff_mean=0.0030 (approx: net vs gross, deferral only variant)
+ weekly_diff_t_approx=0.755 n_weeks=59
+
+== V4_basket_all days=86 trades=111 ==
+ terminal cost0.25%=1.3685 maxDD=-0.3649
+ terminal cost0.5%=1.1028 maxDD=-0.4255
+ terminal cost1%=0.7151 maxDD=-0.5307
+ per_trade@0.5% mean=0.0016 median=-0.0027 win=0.4865
+ seg 2024 days=14 terminal@0.5%=1.1058 maxDD@0.5%=-0.0822
+ seg 2025-26 days=72 terminal@0.5%=0.9973 maxDD@0.5%=-0.4255
+ seg 2024y days=14 terminal@0.5%=1.1058 maxDD@0.5%=-0.0822
+ seg 2025y days=18 terminal@0.5%=1.3523 maxDD@0.5%=-0.1098
+ seg 2026y days=54 terminal@0.5%=0.7375 maxDD@0.5%=-0.4255
+ weekly_t@0.5%=0.555 n_weeks=59 weekly_mean=0.0040
+ control_mean_gross_weighted=0.0050 variant_day_mean_net0.5=0.0030 diff_mean=-0.0020 (approx: net vs gross, deferral only variant)
+ weekly_diff_t_approx=0.202 n_weeks=59
+
+V1 picks: 86 picks
+overlap V1∩V2 same code/day: 72 / 86
+
+== V3_random_one_per_day seeds=1000 days=86 trades_per_seed=86 ==
+ terminal cost0.25%: median=1.3330 p10=1.0742 p90=1.6773 min=0.8064 max=2.2167 frac>1=0.962
+ terminal cost0.5%: median=1.0743 p10=0.8657 p90=1.3517 min=0.6499 max=1.7864 frac>1=0.642
+ terminal cost1%: median=0.6965 p10=0.5613 p90=0.8764 min=0.4214 max=1.1583 frac>1=0.018
+ maxDD@0.5%: median=-0.4474 p10=-0.5180 p90=-0.3657 min=-0.5882 max=-0.2877 frac>1=0.000
+ weekly_t@0.5%: median=0.5088 p10=0.0447 p90=0.8824 min=-0.3638 max=1.2634 frac>1=0.059
+ seg 2024 terminal@0.5%: median=1.0332 p10=1.0251 p90=1.1872 min=1.0251 max=1.1872 frac>1=1.000
+ seg 2025-26 terminal@0.5%: median=0.9780 p10=0.7990 p90=1.2141 min=0.6340 max=1.5634 frac>1=0.451
+ seg 2025y terminal@0.5%: median=1.3368 p10=1.3368 p90=1.3678 min=1.3368 max=1.3678 frac>1=1.000
+ seg 2026y terminal@0.5%: median=0.7234 p10=0.5933 p90=0.8987 min=0.4743 max=1.1695 frac>1=0.020
+ per_trade_mean@0.5%: median=0.0029 p10=0.0001 p90=0.0058 min=-0.0033 max=0.0091 frac>1=0.000
+ per_trade_median@0.5%: median=-0.0038 p10=-0.0053 p90=-0.0022 min=-0.0057 max=0.0005 frac>1=0.000
+ per_trade_win@0.5%: median=0.4767 p10=0.4535 p90=0.4884 min=0.4419 max=0.5000 frac>1=0.000
+ control_mean_gross_weighted(1/day)=0.0034
+
+trials=4 variants (+random 1000 seeds distribution only, no seed selection)
+formal_pass=0
