@@ -5734,4 +5734,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5210. 全部已完成项过线审计：汇总所有✅项扣0.5%终值中位、两段、滚动OOS，列真正达标者清单，无则明说。交付 research/helper/5210_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 17:43 4277项已完成中formal_pass=1仅6项三族纸面候选(62/548/632终值2.7307/1.9259/1.5274奇偶两半5/5)但无真滚动OOS与纸面验证均0/30,真正达标者为0,formal_pass=0（5210_task）
 5211. 公告窄口R2最近一年信号复盘：触发次数、次日可买性、5/10日收益，扣成本。交付 research/helper/5211_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 17:43 R2最近一年触发1006次可买686次(68.1909%封涨停27次)5/10日净均值-2.4816%/-2.8800%周t=-1.916/-2.631奇偶两半皆负维持证伪,formal_pass=0（5211_task）
 5212. 池内分流R1与62池叠加：两者交集与互补，叠加后终值与回撤。交付 research/helper/5212_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 17:43 R1与62同日交集0/647结构性互斥,50/50叠加终值中位0.1239回撤-0.8999周差t=-3.79,负期望R1腿摧毁62单腿2.7307,formal_pass=0（5212_task）
-5213. 本批汇总：5192-5213打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5213_task/（report.md+run.py+output.txt，按P2固定表）
+5213. 本批汇总：5192-5213打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5213_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 17:44 5192-5212全打勾无新过线(5210全盘审计真正达标者为0),62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5213_task）
+
+## 续写 5214-5218（2026-12-16 17:44）
+5214. 62爆发日版滑点杀线复核（续5194）：额外滑点0.15%临界下终值/两段/奇偶两半，只审计不改冻结。交付 research/helper/5214_task/（report.md+run.py+output.txt，按P2固定表）
+5215. 62去最好10笔后奇偶两半审计（续5206）：去右尾后两半终值与五线逐项，只审计。交付 research/helper/5215_task/（report.md+run.py+output.txt，按P2固定表）
+5216. 548/632纸面冻结状态周更（续5192）：披露日历/候选枯竭/isST缺口对两池的影响，只记录。交付 research/helper/5216_task/（report.md+run.py+output.txt，按P2固定表）
+5217. 主板等权可执行口径锚定（续5209）：ALL含退市毛1.3631为新锚后62/548/632超额重述，只审计。交付 research/helper/5217_task/（report.md+run.py+output.txt，按P2固定表）
+5218. 本批汇总：5214-5217打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5218_task/（report.md+run.py+output.txt，按P2固定表）
