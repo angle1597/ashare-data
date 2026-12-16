@@ -1,0 +1,678 @@
+#!/usr/bin/env python3
+"""5488 恐慌腿槽资本档构成审计(续5483):槽资本不同档致路径等比缩放的逐槽构成。
+5483已证5路径重数3/3/1/2/3、P2/P5类间分裂为槽资本缩放(比0.936646/0.987606)、
+其余3路径单档。本项逐槽列12槽的资本档位(路径内档序/全局资本值)、相对路径
+最高档的缩放比、所属路径/类,验证逐步|步|比恒定、毛/资本与毛/|即时差|路径内恒定、
+(路径,档)与7类一一对应,并算低档槽按等比放大到最高档的毛缺口(纯算术量级)。
+只审计,formal_pass=0,修复真值未核实明说;槽资本差上游成因未逐笔溯源、未核实。
+数据来源(同5483脚本):本地 ~/workspace/18w-work/data/cache_full5_v2.npz
+(OHLCV/日历/代码)与 ~/workspace/18w-work/bs_aligned_v2.npz(isST),冻结引擎重跑。
+以下为5483原文:
+5483 恐慌腿5路径构成审计(续5478):归一化5条路径逐条构成与分裂来源。
+5478已证7类=5条归一化路径+2次缩放分裂。本项逐条拆5路径:步序列(归一化份额/
+底层净序列)、重数与权重、净/毛/抵消、源于哪些等价类/槽/口径、分裂点在哪一步
+(类间缩放比逐步恒定性、P3/P4首步分叉、P2为P3/P4后缀)、带符号归一化变体。
+只审计,formal_pass=0,修复真值未核实明说。以下为5478原文:
+5478 恐慌腿等价类构成审计(续5473):7个|步|等价类与10种带符号序列的
+逐类构成。5473已证12槽仅7个|步|等价类、10种带符号步序列、5个G值、
+5个抵消率取值。本项只把7类/10种逐类拆开审计:重数与重复/镜像型、
+成员的对/口径/同分-强制构成、毛与被抵消额份额、类内净额相消、
+去重(12槽->10种->7类->归一化路径)后的加权抵消、以及7类为何多于
+5条归一化路径(同路径不同|即时差|缩放分裂)。
+本项只审计该残差如何构成:每槽步增量拆正步和 P_j>=0 与负步和 N_j<=0,
+毛_j=P_j+|N_j|、净_j=P_j+N_j、槽内抵消率=1-|净_j|/毛_j
+=2*min(P_j,|N_j|)/毛_j;两槽合并同拆,并看正/负步数、均步、最大正/负步、
+终点盯市步归属、top步占毛。步符号=步前资本差D_j符号x该笔净符号,
+D_j符号全程不变(断言),故正步等价于(D_j>0且该笔净>0)或(D_j<0且净<0)。
+只审计,formal_pass=0,不立过滤、不扫阈值、不改冻结、不选优。
+口径同5463冻结:主板含退市、PIT isST、恐慌日(nDN>=50)收盘定score
+=r20分位+vr分位、次日收盘买入空槽(3槽名次序配槽)、持10日收盘卖
+(跌停顺延),成本@0.5%做构成(锚点另报0.25%/1%)。
+未核实:修复真值/毒格与新入股vr真值/真实成交价滑点/跨numpy版本排序/
+单空槽情形,明说。"""
+import numpy as np
+from collections import Counter
+
+WS = '/home/hatch/workspace'
+W = f'{WS}/18w-work'
+d = np.load(f'{W}/data/cache_full5_v2.npz', allow_pickle=True)
+O, C, H, L, V = [d[k].astype(float) for k in 'OCHLV']
+days = [str(x)[:10] for x in d['days']]
+syms = [str(s) for s in d['syms']]
+bs = np.load(f'{W}/bs_aligned_v2.npz', allow_pickle=True)
+ISST = bs['isST'].astype(bool)
+T, N = C.shape
+main = np.array([s[-6:][:3] in ('600', '601', '603', '605', '000', '001', '002', '003') for s in syms])
+Cf = C.copy()
+for t in range(1, T):
+    Cf[t] = np.where(np.isfinite(Cf[t]), Cf[t], Cf[t - 1])
+R = np.zeros_like(C)
+R[1:] = Cf[1:] / Cf[:-1] - 1
+R[~np.isfinite(R)] = 0
+R[0] = 0
+valid = np.isfinite(C) & ~(np.abs(R) > 0.25)
+r20 = np.full_like(C, np.nan)
+r20[20:] = Cf[20:] / Cf[:-20] - 1
+s0 = days.index('2021-01-04')
+e0 = days.index('2026-11-30')
+poison = valid & ~np.isfinite(V)
+assert poison[:e0 + 1].sum() == 3098 and poison[:e0 + 1].any(0).sum() == 206
+print(f'ENV numpy={np.__version__} 面板{T}x{N} 窗口{days[s0]}..{days[e0]} 毒格3098/206股(断言过)')
+
+
+def vr_of(mode):
+    if mode == 'base':
+        src, den = np.where(valid, V, 0.), valid.astype(float)
+    elif mode == 'zero':
+        src, den = np.where(valid & np.isfinite(V), V, 0.), valid.astype(float)
+    else:
+        src, den = np.where(valid & np.isfinite(V), V, 0.), (valid & np.isfinite(V)).astype(float)
+    cs, cn = np.cumsum(src, 0), np.cumsum(den, 0)
+    V5 = np.full_like(C, np.nan)
+    V60 = np.full_like(C, np.nan)
+    V5[5:] = (cs[5:] - cs[:-5]) / np.maximum(cn[5:] - cn[:-5], 1)
+    V60[60:] = (cs[60:] - cs[:-60]) / np.maximum(cn[60:] - cn[:-60], 1)
+    with np.errstate(all='ignore'):
+        return V5 / V60
+
+
+VR = {m: vr_of(m) for m in ('base', 'zero', 'mean')}
+LD = valid & (R <= -0.095)
+nDN = (LD & ~ISST & valid).sum(1)
+
+
+def qrank(X, mask):
+    out = np.full(N, np.nan)
+    idx = np.where(mask & np.isfinite(X))[0]
+    if len(idx):
+        out[idx] = (np.argsort(np.argsort(X[idx])) + 0.5) / len(idx)
+    return out
+
+
+def universe(vr, t):
+    return main & valid[t] & ~ISST[t] & (Cf[t] >= 3) & np.isfinite(r20[t]) & np.isfinite(vr[t])
+
+
+_cache = {}
+
+
+def score_of(mode, t):
+    if (mode, t) not in _cache:
+        vr = VR[mode]
+        U = universe(vr, t)
+        _cache[(mode, t)] = (U, np.where(U, qrank(r20[t], U) + qrank(vr[t], U), np.inf))
+    return _cache[(mode, t)]
+
+
+def run_panic(mode, cost=0.005, K=3, hold=10, swap_by_day=None):
+    """冻结引擎。swap_by_day:{恐慌日t:(i,j)}仅该日互换两股名次位。
+    返回 eq,trades,entry_info,term_slot,open_end。
+    trades:(入场t,离场t,股i,净收益,槽j,入场时槽资本)"""
+    pdays = sorted(t for t in range(s0 - 1, e0) if nDN[t] >= 50)
+    pset = set(pdays)
+    pk = {}
+    for t in pdays:
+        if t < s0:
+            continue
+        _, score = score_of(mode, t)
+        o = np.argsort(score)  # 默认quicksort=冻结
+        lst = [int(i) for i in o if np.isfinite(score[i])]
+        if swap_by_day and t in swap_by_day:
+            i, j = swap_by_day[t]
+            a, b = lst.index(i), lst.index(j)
+            lst[a], lst[b] = lst[b], lst[a]
+        pk[t] = lst
+    cap = np.full(K, 1.0 / K)
+    hi = [-1] * K
+    ent = [0] * K
+    exd = [0] * K
+    entp = np.zeros(K)
+    entcap = np.zeros(K)
+    eq = np.zeros(e0 - s0 + 1)
+    trades = []
+    entry_info = {}
+    for t in range(s0, e0 + 1):
+        for j in range(K):
+            i = hi[j]
+            if i >= 0 and t >= exd[j] and ((valid[t, i] and R[t, i] > -0.095) or t == e0):
+                r = (C[t, i] if np.isfinite(C[t, i]) else Cf[t, i]) / entp[j] - 1
+                cap[j] *= (1 + r - cost)
+                trades.append((ent[j], t, i, r - cost, j, float(entcap[j])))
+                hi[j] = -1
+        if (t - 1) in pset:
+            free = [j for j in range(K) if hi[j] < 0]
+            if free:
+                pool = [i for i in pk.get(t - 1, []) if np.isfinite(C[t, i]) and R[t, i] < 0.095]
+                entry_info[t] = (list(free), [syms[i] for i in pool[:6]])
+                for j, i in zip(free, pool[:len(free)]):
+                    hi[j] = int(i)
+                    ent[j] = t
+                    exd[j] = t + hold
+                    entp[j] = C[t, i]
+                    entcap[j] = cap[j]
+        v = cap.copy()
+        for j in range(K):
+            if hi[j] >= 0:
+                v[j] = cap[j] * Cf[t, hi[j]] / entp[j]
+        eq[t - s0] = v.sum()
+        if t == e0:
+            term_slot = v.copy()
+            open_end = list(hi)
+    return eq, trades, entry_info, term_slot, open_end
+
+
+# ---- 锚点:P2表全链数字(同5458) ----
+res = {}
+for m in ('base', 'zero', 'mean'):
+    terms = {}
+    for cost in (0.0025, 0.005, 0.01):
+        terms[cost] = run_panic(m, cost=cost)
+    res[m] = terms
+    eq, tr, ei0, ts, oe = terms[0.005]
+    dd = float((eq / np.maximum.accumulate(eq) - 1).min())
+    print(f'PANIC {m}: 成交{len(tr)}笔 终值@0.25/0.5/1%={terms[0.0025][0][-1]:.4f}/{eq[-1]:.4f}/{terms[0.01][0][-1]:.4f} '
+          f'最大回撤@0.5%={dd:.4f} 终点逐槽值={[round(float(x), 6) for x in ts]} 终点持仓={[syms[i] if i >= 0 else None for i in oe]}')
+    assert abs(float(ts.sum()) - float(eq[-1])) < 1e-12
+    for lab, a, b in (('2021-23', '2021-01-04', '2023-12-29'), ('2024-26', '2024-01-02', '2026-11-30')):
+        ia, ib = days.index(a) - s0, days.index(b) - s0
+        base = eq[ia - 1] if ia > 0 else 1.0
+        print(f'  SEG {m} {lab}({a}..{b}): 净值{base:.4f}->{eq[ib]:.4f} 段收益{eq[ib] / base - 1:+.4%}')
+    yr = []
+    prev = 1.0
+    for y in range(2021, 2027):
+        idx = [t for t in range(s0, e0 + 1) if days[t].startswith(str(y))]
+        v = eq[idx[-1] - s0]
+        yr.append(f'{y}:{v / prev - 1:+.2%}')
+        prev = v
+    print(f'  YEAR {m} 逐年(年末净值比): ' + ' '.join(yr))
+assert abs(res['base'][0.005][0][-1] - 2.0441) < 5e-5 and len(res['base'][0.005][1]) == 117
+assert abs(res['zero'][0.005][0][-1] - 2.0832) < 5e-5 and abs(res['mean'][0.005][0][-1] - 2.1006) < 5e-5
+assert len(res['zero'][0.005][1]) == 117 and len(res['mean'][0.005][1]) == 117
+print('ANCHOR-OK 5463锚点复现:base2.0441 zero2.0832 mean2.1006(@0.5%) 各117笔')
+
+PAIRS = [('2025-02-28', '2025-03-03', ('sz002718', 'sz002730'), '3月对'),
+         ('2025-04-07', '2025-04-08', ('sz002131', 'sz002369'), '4月对')]
+EXPECT = {('base', '2025-02-28'): (2883, 46 / 2883, 46 / 2883),
+          ('zero', '2025-02-28'): (2906, 47 / 2906, 47 / 2906),
+          ('mean', '2025-02-28'): (2906, 47 / 2906, 47 / 2906),
+          ('base', '2025-04-07'): (2824, 46 / 2824, 45 / 2824),
+          ('zero', '2025-04-07'): (2844, 47 / 2844, 47 / 2844),
+          ('mean', '2025-04-07'): (2844, 47 / 2844, 48 / 2844)}
+# 5463已知@0.5%:总差 / 即时差合计 / 下游增量合计(6位小数)
+KNOWN = {('3月对', 'base'): (-0.023682, -0.033694, +0.010012),
+         ('3月对', 'zero'): (+0.017337, +0.033694, -0.016357),
+         ('3月对', 'mean'): (-0.017337, -0.033694, +0.016357),
+         ('4月对', 'base'): (+0.052949, +0.024284, +0.028665),
+         ('4月对', 'zero'): (-0.058781, -0.029119, -0.029662),
+         ('4月对', 'mean'): (-0.052436, -0.023557, -0.028880)}
+for pday, eday, pair, lab in PAIRS:
+    t = days.index(pday)
+    ia, ib = (syms.index(s) for s in pair)
+    for mode in ('base', 'zero', 'mean'):
+        U, score = score_of(mode, t)
+        eu, ea, eb = EXPECT[(mode, pday)]
+        assert int(U.sum()) == eu and abs(score[ia] - ea) < 1e-15 and abs(score[ib] - eb) < 1e-15, (mode, pday)
+print('ASSERT-OK 同分score复现:3月三口径全同分,4月zero同分、base/mean差1秩')
+
+# 5463已知毛/净:组毛,净/毛%;逐槽(槽,毛,净)按5463 SLOTGROSS顺序无关,用dict
+KNOWN_GROSS = {('3月对','base'):(0.113379,8.8),('3月对','zero'):(0.124471,13.1),
+               ('3月对','mean'):(0.124471,13.1),('4月对','base'):(0.115493,24.8),
+               ('4月对','zero'):(0.121447,24.4),('4月对','mean'):(0.115917,24.9)}
+KNOWN_SLOT = {('3月对','base'):{1:(0.040065,0.007116),0:(0.073315,0.002897)},
+              ('3月对','zero'):{0:(0.073315,-0.002897),1:(0.051157,-0.013460)},
+              ('3月对','mean'):{1:(0.051157,0.013460),0:(0.073315,0.002897)},
+              ('4月对','base'):{2:(0.033734,0.017096),1:(0.081760,0.011569)},
+              ('4月对','zero'):{1:(0.087290,-0.012352),2:(0.034157,-0.017310)},
+              ('4月对','mean'):{1:(0.081760,-0.011569),2:(0.034157,-0.017310)}}
+
+def posneg(steps):
+    """steps: list of delta. 返回P,N,gross,net,抵消率,正/负数"""
+    P=sum(x for x in steps if x>0); N=sum(x for x in steps if x<0)
+    g=P-N; net=P+N
+    assert abs(g-sum(abs(x) for x in steps))<1e-12
+    assert abs((1-abs(net)/g)-2*min(P,-N)/g)<1e-12 if g else True
+    return P,N,g,net,(1-abs(net)/g if g else 0.0),sum(1 for x in steps if x>0),sum(1 for x in steps if x<0)
+
+SLOT_RECORDS=[]
+print('\nPOSNEG 逐对逐口径:每槽步增量拆正步和P/负步和N(毛=P+|N|,净=P+N,抵消率=1-|净|/毛)')
+summary=[]
+for pday, eday, pair, lab in PAIRS:
+    t=days.index(pday); et=days.index(eday)
+    ia,ib=(syms.index(s) for s in pair)
+    for mode in ('base','zero','mean'):
+        eq0,tr0,ei0,ts0,oe0=res[mode][0.005]
+        eqf,trf,eif,tsf,oef=run_panic(mode,swap_by_day={t:(ia,ib)})
+        total=float(eqf[-1]-eq0[-1])
+        k_tot,k_imm,k_down=KNOWN[(lab,mode)]
+        assert abs(round(total,6)-k_tot)<5e-7
+        assert Counter((k[0],k[1],k[2]) for k in tr0)==Counter((k[0],k[1],k[2]) for k in trf)
+        assert len(trf)==117
+        kp={}
+        for s,i in zip(pair,(ia,ib)):
+            ks=[k for k in tr0 if k[2]==i and k[0]==et]; assert len(ks)==1; kp[s]=ks[0]
+        ka,kb=kp[pair[0]],kp[pair[1]]; assert ka[1]==kb[1]
+        ja,jb=ka[4],kb[4]; assert ja!=jb
+        a,b=ka[5],kb[5]; ra,rb=ka[3],kb[3]
+        for j in range(3):
+            seq0=[(k[0],k[1],k[2],k[3]) for k in tr0 if k[4]==j and k[0]>et]
+            seqf=[(k[0],k[1],k[2],k[3]) for k in trf if k[4]==j and k[0]>et]
+            assert seq0==seqf
+        third=[j for j in range(3) if j not in (ja,jb)][0]
+        assert abs(float(tsf[third]-ts0[third]))<1e-12
+        slot={}; steps=[]
+        for j,imm,cap_exit0 in ((ja,a*(rb-ra),a*(1+ra)),(jb,b*(ra-rb),b*(1+rb))):
+            G=float(ts0[j]/cap_exit0)
+            later=[k for k in tr0 if k[4]==j and k[0]>et]
+            prod=float(np.prod([1+k[3] for k in later])) if later else 1.0
+            mark=G/prod; term_diff=float(tsf[j]-ts0[j])
+            assert abs(imm*G-term_diff)<1e-9
+            D=imm; dsign=1 if D>0 else -1
+            for k in later:
+                assert (1 if D>0 else -1)==dsign  # D符号全程不变
+                delta=D*k[3]
+                assert (delta>0)==((dsign>0)==(k[3]>0)) or delta==0
+                steps.append((k[1],j,syms[k[2]],k[3],D,delta,False))
+                D*=(1+k[3])
+            assert (1 if D>0 else -1)==dsign
+            steps.append((e0,j,syms[oe0[j]] if oe0[j]>=0 else '-',mark-1,D,D*(mark-1),True))
+            D*=mark; assert abs(D-term_diff)<1e-9
+            slot[j]=dict(imm=imm,G=G,down=term_diff-imm,term_diff=term_diff,n_later=len(later),mark=mark)
+        imm_total=slot[ja]['imm']+slot[jb]['imm']; down_total=total-imm_total
+        assert abs(round(imm_total,6)-k_imm)<5e-7 and abs(round(down_total,6)-k_down)<5e-7
+        assert abs(sum(s[5] for s in steps)-down_total)<1e-9
+        P,N,gross,net,cancel,npos,nneg=posneg([s[5] for s in steps])
+        kg,kr=KNOWN_GROSS[(lab,mode)]
+        assert abs(round(gross,6)-kg)<5e-7,(lab,mode,gross)
+        assert abs(round(abs(net)/gross*100,1)-kr)<0.05
+        tied=score_of(mode,t)[1][ia]==score_of(mode,t)[1][ib]
+        print(f'\n{lab} {mode} {"同分翻转" if tied else "非同分强制互换(非排序可达)"} 恐慌日{pday} 入场{eday} pair离场{days[ka[1]]}')
+        print(f'  PAIR 冻结:{pair[0]}槽{ja}资本{a:.6f}净{ra:+.4%} | {pair[1]}槽{jb}资本{b:.6f}净{rb:+.4%} 即时{imm_total:+.6f} 下游{down_total:+.6f} 总差{total:+.6f}')
+        slot_pn={}
+        for j in (ja,jb):
+            sj=[s for s in steps if s[1]==j]
+            Pj,Nj,gj,netj,cj,npj,nnj=posneg([s[5] for s in sj])
+            kgs,kns=KNOWN_SLOT[(lab,mode)][j]
+            assert abs(round(gj,6)-kgs)<5e-7 and abs(round(netj,6)-kns)<5e-7,(lab,mode,j,gj,netj)
+            assert abs(netj-slot[j]['down'])<1e-9
+            pos=[s for s in sj if s[5]>0]; neg=[s for s in sj if s[5]<0]
+            maxp=max(pos,key=lambda s:s[5]) if pos else None
+            maxn=min(neg,key=lambda s:s[5]) if neg else None
+            mark_step=sj[-1]
+            # 该笔净正/负计数(含盯市步净)
+            nwin=sum(1 for s in sj if s[3]>0); nloss=sum(1 for s in sj if s[3]<0)
+            slot_pn[j]=(Pj,Nj,gj,netj,cj,npj,nnj)
+            SLOT_RECORDS.append(dict(lab=lab,mode=mode,tied=tied,slot=j,G=slot[j]['G'],imm=slot[j]['imm'],
+                P=Pj,N=Nj,gross=gj,net=netj,cancel=cj,npos=npj,nneg=nnj,steps=list(sj),
+                group_gross=gross,group_cancelled=2*min(P,-N),cap=(a if j==ja else b),pair_diff=abs(ra-rb)))
+            print(f'  SLOT{j} D初值(即时差){slot[j]["imm"]:+.6f} G={slot[j]["G"]:.6f} 步{len(sj)}(正步{npj}/负步{nnj};该笔净正{nwin}/净负{nloss}) '
+                  f'P={Pj:+.6f} N={Nj:+.6f} 毛={gj:.6f} 净下游={netj:+.6f} 净/毛{abs(netj)/gj:.1%} 抵消率{cj:.1%} '
+                  f'P/毛{Pj/gj:.1%} |N|/毛{-Nj/gj:.1%} 均正步{Pj/npj if npj else 0:+.6f} 均负步{Nj/nnj if nnj else 0:+.6f}')
+            print(f'    最大正步{maxp[5]:+.6f}@{days[maxp[0]]}{maxp[2]}(净{maxp[3]:+.4%},占P{maxp[5]/Pj:.1%}) '
+                  f'最大负步{maxn[5]:+.6f}@{days[maxn[0]]}{maxn[2]}(净{maxn[3]:+.4%},占|N|{-maxn[5]/-Nj:.1%}) '
+                  f'盯市步{mark_step[5]:+.6f}({mark_step[2]},盯市净{mark_step[3]:+.4%},归{"P" if mark_step[5]>0 else "N"})')
+            # 逐step正负清单(离场日:步增量)
+            print('    STEPS '+' '.join(f'{days[s[0]][5:]}{s[2]}:{s[5]:+.6f}{"*" if s[6] else ""}' for s in sj)+' (*=终点盯市步)')
+        # 合并两槽 + 槽间净额层
+        top=sorted(steps,key=lambda s:-abs(s[5]))
+        top1,top3=abs(top[0][5]),sum(abs(s[5]) for s in top[:3])
+        # 若两槽净反号,槽间再抵消;同号则槽间不抵消
+        nets=[slot_pn[ja][3],slot_pn[jb][3]]
+        between = 1-abs(sum(nets))/(abs(nets[0])+abs(nets[1])) if sum(abs(x) for x in nets) else 0
+        print(f'  TOTAL 步{len(steps)}(正步{npos}/负步{nneg}) P={P:+.6f} N={N:+.6f} 毛={gross:.6f} 净下游={net:+.6f} '
+              f'净/毛{abs(net)/gross:.1%}(5463已知{kr:.1f}%,断言复现) 抵消率{cancel:.1%} 被抵消额{2*min(P,-N):.6f} '
+              f'P/毛{P/gross:.1%} |N|/毛{-N/gross:.1%} 均正步{P/npos:+.6f} 均负步{N/nneg:+.6f}')
+        print(f'  LAYERS 槽内毛合计{gross:.6f} -> 两槽净绝对值和{abs(nets[0])+abs(nets[1]):.6f}'
+              f'(槽{ja}净{nets[0]:+.6f}/槽{jb}净{nets[1]:+.6f},{"同号" if nets[0]*nets[1]>0 else "反号"},槽间抵消率{between:.1%}) '
+              f'-> 净下游绝对值{abs(net):.6f}; top1步占毛{top1/gross:.1%} top3步占毛{top3/gross:.1%} '
+              f'top1={top[0][5]:+.6f}@{days[top[0][0]]}槽{top[0][1]}{top[0][2]}')
+        summary.append((lab,mode,tied,P,N,gross,net,cancel,npos,nneg,slot_pn,ja,jb,between,top1/gross,top3/gross))
+
+print('\nSUMMARY 毛步残差构成(净=P+N,毛=P+|N|,抵消率=1-|净|/毛)')
+for lab,mode,tied,P,N,gross,net,cancel,npos,nneg,slot_pn,ja,jb,between,t1,t3 in summary:
+    parts=' '.join(f'槽{j}:P{slot_pn[j][0]:+.6f}/N{slot_pn[j][1]:+.6f}/毛{slot_pn[j][2]:.6f}/净{slot_pn[j][3]:+.6f}/抵消{slot_pn[j][4]:.1%}(正{slot_pn[j][5]}/负{slot_pn[j][6]})' for j in (ja,jb))
+    print(f' {lab} {mode} {"同分" if tied else "强制"}: {parts} | 合计P{P:+.6f} N{N:+.6f} 毛{gross:.6f} 净{net:+.6f} '
+          f'净/毛{abs(net)/gross:.1%} 抵消{cancel:.1%} 正步{npos}/负步{nneg} 槽间抵消{between:.1%} top1占毛{t1:.1%} top3占毛{t3:.1%}')
+# 跨组极值(仅描述本6组)
+cancels=[s[7] for s in summary]
+slot_cancels=[v[4] for s in summary for v in s[10].values()]
+print(f'\nRANGE 6组合计抵消率{min(cancels):.1%}-{max(cancels):.1%}(净/毛{1-max(cancels):.1%}-{1-min(cancels):.1%}); '
+      f'12个槽抵消率{min(slot_cancels):.1%}-{max(slot_cancels):.1%}; '
+      f'槽间抵消率{sorted(set(round(s[13]*100,1) for s in summary))}%')
+
+# ---- 5473 新增:12槽构成审计(只审计,不立过滤不扫阈值) ----
+assert len(SLOT_RECORDS)==12 and len(summary)==6
+assert abs(round(min(slot_cancels)*100,1)-49.3)<0.05 and abs(round(max(slot_cancels)*100,1)-96.0)<0.05
+print('\nSLOT12 12槽逐槽构成(按抵消率降序;步数比x步幅比=P/|N|,净/毛=|G-1|/(毛/|即时差|))')
+for r in sorted(SLOT_RECORDS,key=lambda x:-x['cancel']):
+    cnt=r['npos']/r['nneg']; amp=(r['P']/r['npos'])/(-r['N']/r['nneg'])
+    assert abs(cnt*amp-r['P']/-r['N'])<1e-9
+    lev=r['gross']/abs(r['imm'])
+    assert abs(abs(r['net'])/r['gross']-abs(r['G']-1)/lev)<1e-9
+    assert abs(r['net']-r['imm']*(r['G']-1))<1e-9
+    dom=max(r['P'],-r['N'])/r['gross']; cancelled=2*min(r['P'],-r['N'])
+    mark=r['steps'][-1]; top=max(r['steps'],key=lambda x:abs(x[5]))
+    top_side=r['P'] if top[5]>0 else -r['N']
+    print(f" {r['lab']} {r['mode']} {'同分' if r['tied'] else '强制'} 槽{r['slot']} G={r['G']:.6f} |G-1|={abs(r['G']-1):.6f} "
+          f"即时差{r['imm']:+.6f} 毛/|即时差|={lev:.4f} 正/负步{r['npos']}/{r['nneg']} P={r['P']:+.6f} N={r['N']:+.6f} "
+          f"毛={r['gross']:.6f} 净={r['net']:+.6f} 抵消{r['cancel']:.1%} 主导边占毛{dom:.1%} 被抵消额{cancelled:.6f}"
+          f"(占组被抵消额{cancelled/r['group_cancelled']:.1%}/占组毛{r['gross']/r['group_gross']:.1%}) "
+          f"步数比{cnt:.4f} 步幅比{amp:.4f} P/|N|={r['P']/-r['N']:.4f} "
+          f"盯市步{mark[5]:+.6f}归{'P' if mark[5]>0 else 'N'}(占该边{abs(mark[5])/(r['P'] if mark[5]>0 else -r['N']):.1%}) "
+          f"最大步{top[5]:+.6f}@{days[top[0]]}{top[2]}(占毛{abs(top[5])/r['gross']:.1%}/占该边{abs(top[5])/top_side:.1%})")
+# 重复/镜像等价类:按逐步|步增量|序列(6位)分组;同组内步增量逐一相等=完全重复,逐一反号=镜像
+from collections import defaultdict
+classes=defaultdict(list)
+for r in SLOT_RECORDS:
+    key=tuple(round(abs(x[5]),6) for x in r['steps'])
+    classes[key].append(r)
+print(f"\nCLASSES 12槽按逐步|步增量|序列归类:等价类{len(classes)}个(12槽非12个独立构成)")
+for key,rs in sorted(classes.items(),key=lambda kv:-len(kv[1])):
+    signs=[]
+    for r in rs:
+        seq=tuple(round(x[5],6) for x in r['steps'])
+        signs.append('+' if seq==tuple(round(x[5],6) for x in rs[0]['steps']) else '-')
+    desc='; '.join(f"{r['lab']}{r['mode']}槽{r['slot']}({sg}号,抵消{r['cancel']:.1%},净{r['net']:+.6f})" for r,sg in zip(rs,signs))
+    print(f" 类毛={rs[0]['gross']:.6f} 步{len(key)} 成员{len(rs)}: {desc}")
+assert sum(len(v) for v in classes.values())==12
+signed_seqs={tuple(round(x[5],6) for x in r['steps']) for r in SLOT_RECORDS}
+cancel_vals=sorted(set(round(r['cancel']*100,1) for r in SLOT_RECORDS))
+g_vals=sorted(set(round(r['G'],6) for r in SLOT_RECORDS))
+print(f"DISTINCT 12槽:带符号步序列{len(signed_seqs)}种、|步|等价类{len(classes)}个、G值{len(g_vals)}个{g_vals}、抵消率取值{len(cancel_vals)}个{cancel_vals}%")
+# 极值与方向背离计数(仅描述本12槽)
+mx=max(SLOT_RECORDS,key=lambda x:x['cancel']); mn=min(SLOT_RECORDS,key=lambda x:x['cancel'])
+cnt_against=sum(1 for r in SLOT_RECORDS if (r['npos']-r['nneg'])*(r['net'])<0)
+cnt_tie=sum(1 for r in SLOT_RECORDS if r['npos']==r['nneg'])
+gross_tot=sum(r['gross'] for r in SLOT_RECORDS); canc_tot=sum(2*min(r['P'],-r['N']) for r in SLOT_RECORDS)
+print(f"EXTREMES 最高抵消{mx['lab']}{mx['mode']}槽{mx['slot']} {mx['cancel']:.1%}(G={mx['G']:.6f},毛{mx['gross']:.6f},净{mx['net']:+.6f}); "
+      f"最低抵消{mn['lab']}{mn['mode']}槽{mn['slot']} {mn['cancel']:.1%}(G={mn['G']:.6f},毛{mn['gross']:.6f},净{mn['net']:+.6f}); "
+      f"12槽毛合计(跨组重复计){gross_tot:.6f} 被抵消额合计{canc_tot:.6f} 加权抵消{canc_tot/gross_tot:.1%}")
+print(f"DIRECTION 步数多的一边与净方向相反的槽{cnt_against}/12,正负步数相等的槽{cnt_tie}/12,"
+      f"其余{12-cnt_against-cnt_tie}/12步数多边与净同向(仅本样本计数,非规律)")
+# G分层:同一G值的槽抵消率是否一致
+by_g=defaultdict(list)
+for r in SLOT_RECORDS: by_g[round(r['G'],6)].append(r)
+print('BY-G 同一G的槽抵消率:'+' | '.join(
+    f"G={g:.6f} 槽{len(rs)} 抵消{sorted(set(round(r['cancel']*100,1) for r in rs))}% 毛{sorted(set(round(r['gross'],6) for r in rs))}"
+    for g,rs in sorted(by_g.items())))
+
+
+# ---- 5478 新增:7个|步|等价类与10种带符号序列逐类构成(只审计) ----
+assert len(classes)==7 and len(signed_seqs)==10
+assert sorted((len(v) for v in classes.values()),reverse=True)==[3,2,2,2,1,1,1]
+assert abs(round(gross_tot,6)-0.715179)<5e-7 and abs(round(canc_tot,6)-0.585246)<5e-7
+# 类编号:按抵消率降序、同抵消按毛降序
+class_list=sorted(classes.values(),key=lambda rs:(-rs[0]['cancel'],-rs[0]['gross']))
+class_id={}
+for ci,rs in enumerate(class_list,1):
+    for r in rs: class_id[id(r)]=ci
+print('\nCLASS7 7个|步|等价类逐类构成(类号按抵消率降序/同抵消毛降序;份额分母=12槽跨组重复计合计)')
+for ci,rs in enumerate(class_list,1):
+    r0=rs[0]
+    # 类内恒同断言:G/抵消率/|即时差|/步的日期-股票序列
+    assert len(set(round(r['G'],6) for r in rs))==1
+    assert len(set(round(r['cancel']*100,1) for r in rs))==1
+    assert len(set(round(abs(r['imm']),6) for r in rs))==1
+    assert len(set(tuple((x[0],x[2]) for x in r['steps']) for r in rs))==1
+    seqs=[tuple(round(x[5],6) for x in r['steps']) for r in rs]
+    n_signed=len(set(seqs))
+    typ=('单例' if len(rs)==1 else '完全重复' if n_signed==1 else
+         '镜像对' if len(rs)==2 else '重复+镜像')
+    cg=sum(r['gross'] for r in rs); cc=sum(2*min(r['P'],-r['N']) for r in rs)
+    net_sum=sum(r['net'] for r in rs); absnet_sum=sum(abs(r['net']) for r in rs)
+    abssteps=sorted((abs(x[5]) for x in r0['steps']),reverse=True)
+    mark_abs=abs(r0['steps'][-1][5])
+    members='; '.join(f"{r['lab']}{r['mode']}槽{r['slot']}{'同分' if r['tied'] else '强制'}"
+                       f"(即时差{r['imm']:+.6f},正/负步{r['npos']}/{r['nneg']},P{r['P']:+.6f},N{r['N']:+.6f},净{r['net']:+.6f})" for r in rs)
+    print(f" C{ci} 毛/槽={r0['gross']:.6f} 步{len(r0['steps'])} 重数{len(rs)} 带符号变体{n_signed} 型={typ} "
+          f"G={r0['G']:.6f} 抵消{r0['cancel']:.1%} |即时差|={abs(r0['imm']):.6f} "
+          f"类毛合计{cg:.6f}(占12槽毛{cg/gross_tot:.1%}) 类被抵消额{cc:.6f}(占12槽被抵消额{cc/canc_tot:.1%}) "
+          f"类净和{net_sum:+.6f} 类|净|和{absnet_sum:.6f} 类内净相消率{(1-abs(net_sum)/absnet_sum if absnet_sum else 0):.1%} "
+          f"top1|步|占毛{abssteps[0]/r0['gross']:.1%} top3|步|占毛{sum(abssteps[:3])/r0['gross']:.1%} "
+          f"盯市|步|占毛{mark_abs/r0['gross']:.1%} 最大/最小|步|={abssteps[0]/abssteps[-1]:.1f}倍")
+    print(f"    成员: {members}")
+# 10种带符号序列
+signed_map={}
+for r in SLOT_RECORDS:
+    signed_map.setdefault(tuple(round(x[5],6) for x in r['steps']),[]).append(r)
+assert len(signed_map)==10
+assert sorted((len(v) for v in signed_map.values()),reverse=True)==[2,2,1,1,1,1,1,1,1,1]
+signed_list=sorted(signed_map.values(),key=lambda rs:(-rs[0]['cancel'],-rs[0]['gross'],-rs[0]['net']))
+print('\nSIGNED10 10种带符号步序列逐种构成(按抵消率降序/同抵消毛降序/净降序)')
+for si,rs in enumerate(signed_list,1):
+    r0=rs[0]
+    members='; '.join(f"{r['lab']}{r['mode']}槽{r['slot']}{'同分' if r['tied'] else '强制'}" for r in rs)
+    print(f" S{si} 类C{class_id[id(r0)]} 重数{len(rs)} 毛={r0['gross']:.6f} G={r0['G']:.6f} 抵消{r0['cancel']:.1%} "
+          f"正/负步{r0['npos']}/{r0['nneg']} P={r0['P']:+.6f} N={r0['N']:+.6f} 净={r0['net']:+.6f} 成员: {members}")
+# 重数/构成计数
+from collections import Counter as _C
+print(f"\nMULTIPLICITY 类重数分布{sorted(_C(len(v) for v in classes.values()).items())}(重数:类数); "
+      f"带符号序列重数分布{sorted(_C(len(v) for v in signed_map.values()).items())}(重数:种数); "
+      f"12槽同分{sum(1 for r in SLOT_RECORDS if r['tied'])}/强制{sum(1 for r in SLOT_RECORDS if not r['tied'])}; "
+      f"逐口径槽数{dict(_C(r['mode'] for r in SLOT_RECORDS))}; 逐对槽数{dict(_C(r['lab'] for r in SLOT_RECORDS))}")
+# 归一化路径:逐步|步|/毛 归类,同路径不同缩放应合并
+norm_map={}
+for r in SLOT_RECORDS:
+    key=tuple(round(abs(x[5])/r['gross'],6) for x in r['steps'])
+    norm_map.setdefault(key,[]).append(r)
+print(f"\nNORMPATH 按逐步|步|/毛归一化归类:路径{len(norm_map)}条(7类=5条路径+缩放分裂)")
+for pi,rs in enumerate(sorted(norm_map.values(),key=lambda v:(-v[0]['cancel'],-max(r['gross'] for r in v))),1):
+    cids=sorted(set(class_id[id(r)] for r in rs))
+    grosses=sorted(set(round(r['gross'],6) for r in rs))
+    imms=sorted(set(round(abs(r['imm']),6) for r in rs))
+    assert len(set(round(r['G'],6) for r in rs))==1 and len(set(round(r['cancel']*100,1) for r in rs))==1
+    assert len(set(tuple((x[0],x[2]) for x in r['steps']) for r in rs))==1
+    if len(grosses)>1:
+        assert abs(grosses[-1]/grosses[0]-imms[-1]/imms[0])<1e-4  # 毛比=|即时差|比(缩放)
+    print(f" P{pi} 含类{[f'C{c}' for c in cids]} 槽{len(rs)} G={rs[0]['G']:.6f} 抵消{rs[0]['cancel']:.1%} "
+          f"毛取值{grosses} |即时差|取值{imms} 毛比{grosses[-1]/grosses[0]:.4f} "
+          f"成员{'; '.join(r['lab']+r['mode']+'槽'+str(r['slot']) for r in rs)}")
+assert len(norm_map)==5
+# 去重层级:12槽 / 10种带符号代表 / 7类代表 / 5路径代表(代表=该组首个成员,仅量级)
+def dedup_stats(groups,label):
+    reps=[rs[0] for rs in groups]
+    g=sum(r['gross'] for r in reps); c=sum(2*min(r['P'],-r['N']) for r in reps)
+    print(f" {label}: 代表{len(reps)} 毛合计{g:.6f} 被抵消额合计{c:.6f} 加权抵消{c/g:.1%} "
+          f"抵消率简单均值{sum(r['cancel'] for r in reps)/len(reps):.1%} 净和{sum(r['net'] for r in reps):+.6f}")
+    return g,c
+print('\nDEDUP 去重层级量级(代表取组内首成员;跨组重复计,非独立样本统计)')
+dedup_stats([[r] for r in SLOT_RECORDS],'12槽全计')
+dedup_stats(list(signed_map.values()),'10种带符号去重')
+dedup_stats(class_list,'7类去重')
+dedup_stats(list(norm_map.values()),'5路径去重')
+# 类份额集中度
+class_shares=sorted((sum(r['gross'] for r in rs)/gross_tot for rs in class_list),reverse=True)
+print(f"CONCENTRATION 类毛份额降序{[f'{x:.1%}' for x in class_shares]}; 最大类占{class_shares[0]:.1%},前3类合计{sum(class_shares[:3]):.1%}; "
+      f"重数>=2的4类含{sum(len(rs) for rs in class_list if len(rs)>=2)}/12槽,单例3类含3/12槽")
+
+# ---- 5483 新增:归一化5路径逐条构成与分裂来源(只审计) ----
+path_list=sorted(norm_map.values(),key=lambda v:(-v[0]['cancel'],-max(r['gross'] for r in v)))
+assert len(path_list)==5
+assert [sorted(set(class_id[id(r)] for r in rs)) for rs in path_list]==[[1],[2,3],[4],[5],[6,7]]
+assert [len(rs) for rs in path_list]==[3,3,1,2,3]
+# 带符号归一化变体:逐步 delta/毛
+signed_norm={}
+for r in SLOT_RECORDS:
+    signed_norm.setdefault(tuple(round(x[5]/r['gross'],6) for x in r['steps']),[]).append(r)
+print(f"\nPATH5 归一化5路径逐条构成(路径号同5478 P1-P5:抵消降序;份额分母=12槽跨组重复计毛{gross_tot:.6f}/被抵消额{canc_tot:.6f})")
+print(f"SIGNEDNORM 带符号归一化序列{len(signed_norm)}种(带符号未归一化10种;差额源于同符号型不同缩放,见下)")
+assert len(signed_norm)==9
+for pi,rs in enumerate(path_list,1):
+    r0=rs[0]
+    cids=sorted(set(class_id[id(r)] for r in rs))
+    # 路径内恒同:底层净序列r、日期-股票、G、抵消、归一化|步|份额
+    assert len(set(tuple(round(x[3],10) for x in r['steps']) for r in rs))==1
+    assert len(set(tuple((x[0],x[2]) for x in r['steps']) for r in rs))==1
+    assert len(set(round(r['G'],6) for r in rs))==1
+    shares=[abs(x[5])/r0['gross'] for x in r0['steps']]
+    assert abs(sum(shares)-1)<1e-12
+    for r in rs:
+        assert max(abs(abs(x[5])/r['gross']-sh) for x,sh in zip(r['steps'],shares))<1e-9
+        # |即时差| = 槽资本 x pair两股净差(分裂来源恒等式)
+        assert abs(abs(r['imm'])-r['cap']*r['pair_diff'])<1e-9
+    # G = prod(1+r_later)*盯市因子,步r含盯市净为末步
+    assert abs(float(np.prod([1+x[3] for x in r0['steps']]))-r0['G'])<1e-9
+    srt=sorted(shares,reverse=True); hhi=sum(x*x for x in shares)
+    cg=sum(r['gross'] for r in rs); cc=sum(2*min(r['P'],-r['N']) for r in rs)
+    net_sum=sum(r['net'] for r in rs); absnet=sum(abs(r['net']) for r in rs)
+    sign_pats={}
+    for r in rs:
+        sign_pats.setdefault(tuple(1 if x[5]>0 else -1 for x in r['steps']),[]).append(r)
+    signed_vars=len(set(tuple(round(x[5],6) for x in r['steps']) for r in rs))
+    rseq=[x[3] for x in r0['steps']]
+    members='; '.join(f"{r['lab']}{r['mode']}槽{r['slot']}{'同分' if r['tied'] else '强制'}"
+        f"(类C{class_id[id(r)]},槽资本{r['cap']:.6f},即时差{r['imm']:+.6f},毛{r['gross']:.6f},净{r['net']:+.6f})" for r in rs)
+    print(f" P{pi} 含类{[f'C{c}' for c in cids]} 槽{len(rs)}/12({len(rs)/12:.1%}) 步{len(r0['steps'])} "
+          f"G={r0['G']:.6f} 抵消{r0['cancel']:.1%} 净/毛{abs(r0['net'])/r0['gross']:.1%} "
+          f"毛取值{sorted(set(round(r['gross'],6) for r in rs))} |即时差|取值{sorted(set(round(abs(r['imm']),6) for r in rs))} "
+          f"槽资本取值{sorted(set(round(r['cap'],6) for r in rs))} pair净差{r0['pair_diff']:.4%}")
+    print(f"    权重: 路径毛合计{cg:.6f}(占12槽毛{cg/gross_tot:.1%}) 被抵消额合计{cc:.6f}(占12槽{cc/canc_tot:.1%}) "
+          f"净和{net_sum:+.6f} |净|和{absnet:.6f} 路径内净相消率{(1-abs(net_sum)/absnet if absnet else 0):.1%} "
+          f"同分{sum(1 for r in rs if r['tied'])}/强制{sum(1 for r in rs if not r['tied'])} "
+          f"带符号未归一化变体{signed_vars} 符号型{len(sign_pats)}({sorted(len(v) for v in sign_pats.values())}槽/型)")
+    print(f"    步构成: 底层净正{sum(1 for x in rseq if x>0)}/净负{sum(1 for x in rseq if x<0)}(含末步盯市净{rseq[-1]:+.4%}) "
+          f"归一化份额top1{srt[0]:.1%} top3{sum(srt[:3]):.1%} top5{sum(srt[:5]):.1%} HHI{hhi:.4f} 有效步数{1/hhi:.2f} "
+          f"盯市份额{shares[-1]:.1%} 最大份额步@{days[r0['steps'][int(np.argmax(shares))][0]]}{r0['steps'][int(np.argmax(shares))][2]}")
+    print("    STEPSEQ(离场日股票:底层净/归一化|步|份额) "+" ".join(
+        f"{days[x[0]]}{x[2]}:{x[3]:+.2%}/{sh:.1%}{'*' if x[6] else ''}" for x,sh in zip(r0['steps'],shares))+" (*=盯市步)")
+    print(f"    成员: {members}")
+    # 类间分裂:逐步|步|比是否恒定、分裂自哪一步
+    if len(cids)>1:
+        reps=[next(r for r in rs if class_id[id(r)]==c) for c in cids]
+        ratios=[abs(b[5])/abs(a[5]) for a,b in zip(reps[0]['steps'],reps[1]['steps'])]
+        print(f"    SPLIT 类C{cids[0]}->C{cids[1]}: 逐步|步|比 min{min(ratios):.6f} max{max(ratios):.6f} "
+              f"首步比{ratios[0]:.6f} 毛比{reps[1]['gross']/reps[0]['gross']:.6f} "
+              f"|即时差|比{abs(reps[1]['imm'])/abs(reps[0]['imm']):.6f} 槽资本比{reps[1]['cap']/reps[0]['cap']:.6f} "
+              f"-> 分裂自第1步起全程等比缩放,无单步分叉点;源=槽资本不同档(pair净差同为{r0['pair_diff']:.4%})")
+        assert max(ratios)-min(ratios)<1e-6
+        assert abs(ratios[0]-reps[1]['gross']/reps[0]['gross'])<1e-6
+    else:
+        print(f"    SPLIT 无类间分裂: {len(rs)}槽同类C{cids[0]},|即时差|单档{abs(r0['imm']):.6f}(槽资本单档{r0['cap']:.6f})")
+# 跨路径分叉:P3 vs P4(同为3月槽1,首步不同股)与P2后缀关系
+p3,p4,p2=path_list[2][0],path_list[3][0],path_list[1][0]
+assert (p3['lab'],p3['slot'])==(p4['lab'],p4['slot'])==('3月对',1)
+diff=[i for i,(a,b) in enumerate(zip(p3['steps'],p4['steps'])) if (a[0],a[2])!=(b[0],b[2]) or abs(a[3]-b[3])>1e-12]
+print(f"\nCROSS P3(base槽1)vsP4(zero/mean槽1): 步序列差异步索引{diff}(0起,共{len(p3['steps'])}步) "
+      f"首步P3 {days[p3['steps'][0][0]]}{p3['steps'][0][2]}净{p3['steps'][0][3]:+.4%} vs P4 {days[p4['steps'][0][0]]}{p4['steps'][0][2]}净{p4['steps'][0][3]:+.4%}; "
+      f"其余{len(p3['steps'])-len(diff)}步日期/股票/底层净逐一相同; G比{p4['G']/p3['G']:.6f}=(1+首步净P4)/(1+首步净P3)={(1+p4['steps'][0][3])/(1+p3['steps'][0][3]):.6f}")
+assert diff==[0] and abs(p4['G']/p3['G']-(1+p4['steps'][0][3])/(1+p3['steps'][0][3]))<1e-9
+for lab,pp in (('P3',p3),('P4',p4)):
+    assert [(x[0],x[2]) for x in p2['steps']]==[(x[0],x[2]) for x in pp['steps'][1:]]
+    assert max(abs(a[3]-b[3]) for a,b in zip(p2['steps'],pp['steps'][1:]))<1e-12
+print(f"CROSS P2(4月槽1,{len(p2['steps'])}步)步序列=P3/P4步序列去掉首步后的后缀(日期/股票/底层净逐一相同,断言过); "
+      f"P1=3月槽0三口径,P5=4月槽2三口径; 5路径=4个(对x槽)位置中3月槽1因首步股不同拆2条,其余3位置各1条")
+# 路径权重集中度与计数闭环
+pw=sorted((sum(r['gross'] for r in rs)/gross_tot for rs in path_list),reverse=True)
+pc=sorted((sum(2*min(r['P'],-r['N']) for r in rs)/canc_tot for rs in path_list),reverse=True)
+print(f"PATHWEIGHT 路径毛份额降序{[f'{x:.1%}' for x in pw]} 前2合计{sum(pw[:2]):.1%}; 被抵消额份额降序{[f'{x:.1%}' for x in pc]} 前2合计{sum(pc[:2]):.1%}; "
+      f"槽重数{[len(rs) for rs in path_list]}合计12; 类数{[len(set(class_id[id(r)] for r in rs)) for rs in path_list]}合计7=5路径+2缩放分裂; "
+      f"符号型合计{sum(len(set(tuple(1 if x[5]>0 else -1 for x in r['steps']) for r in rs)) for rs in path_list)}=带符号归一化{len(signed_norm)}种,带符号未归一化10种多1种=P2负号型有2档缩放")
+
+
+# ---- 5488 新增:槽资本档逐槽构成与等比缩放验证(只审计) ----
+# 路径归属/档位:档序按路径内资本升序(低档=1);缩放比=本槽资本/路径最高档资本
+path_of={}
+for pi,rs in enumerate(path_list,1):
+    for r in rs: path_of[id(r)]=pi
+tier_of={}; scale_of={}
+for pi,rs in enumerate(path_list,1):
+    caps_sorted=sorted(set(round(r['cap'],6) for r in rs))
+    for r in rs:
+        tier_of[id(r)]=(caps_sorted.index(round(r['cap'],6))+1,len(caps_sorted))
+        scale_of[id(r)]=r['cap']/max(x['cap'] for x in rs)
+# (路径,档) 与7类一一对应;单档路径单类,双档路径双类
+pt_pairs=sorted(set((path_of[id(r)],tier_of[id(r)][0]) for r in SLOT_RECORDS))
+assert len(pt_pairs)==7
+for pi,rs in enumerate(path_list,1):
+    assert len(set(tier_of[id(r)][0] for r in rs))==len(set(class_id[id(r)] for r in rs))
+    # 同(路径,档)必同类,同(路径,类)必同档
+    for a in rs:
+        for b in rs:
+            assert (tier_of[id(a)][0]==tier_of[id(b)][0])==(class_id[id(a)]==class_id[id(b)])
+# 全局资本值档:12槽 distinct 资本值及其槽数/路径分布
+from collections import defaultdict as _dd
+by_cap=_dd(list)
+for r in SLOT_RECORDS: by_cap[round(r['cap'],6)].append(r)
+print(f"\nCAPTIER 全局槽资本值{len(by_cap)}档(12槽): "+"; ".join(
+    f"{c:.6f}x{len(rs)}槽(路径{sorted(set(path_of[id(r)] for r in rs))},"
+    f"{'/'.join(r['lab']+r['mode']+'槽'+str(r['slot']) for r in rs)})"
+    for c,rs in sorted(by_cap.items(),reverse=True)))
+assert sorted(len(v) for v in by_cap.values())==[1,1,2,2,3,3]
+print('SLOTCAP 12槽逐槽资本档构成(按路径P1-P5、路径内资本升序;缩放比=资本/路径最高档资本,'
+      '预测毛=路径最高档毛x缩放比)')
+for pi,rs in enumerate(path_list,1):
+    ref=max(rs,key=lambda r:r['cap'])
+    for r in sorted(rs,key=lambda r:(r['cap'],r['mode'])):
+        ratios=[abs(x[5])/abs(y[5]) for x,y in zip(r['steps'],ref['steps'])]
+        # 等比验证:逐步|步|比恒定且=缩放比=毛比=|即时差|比;带符号比=符号x缩放比恒定
+        assert max(ratios)-min(ratios)<1e-6 and abs(ratios[0]-scale_of[id(r)])<1e-6
+        assert abs(r['gross']/ref['gross']-scale_of[id(r)])<1e-6
+        assert abs(abs(r['imm'])/abs(ref['imm'])-scale_of[id(r)])<1e-6
+        sratios=[x[5]/y[5] for x,y in zip(r['steps'],ref['steps'])]
+        assert max(sratios)-min(sratios)<1e-6 and abs(abs(sratios[0])-scale_of[id(r)])<1e-6
+        # 路径内恒定量:毛/资本、毛/|即时差|、|净|/资本 与参照槽一致
+        assert abs(r['gross']/r['cap']-ref['gross']/ref['cap'])<1e-6
+        assert abs(r['gross']/abs(r['imm'])-ref['gross']/abs(ref['imm']))<1e-6
+        assert abs(abs(r['net'])/r['cap']-abs(ref['net'])/ref['cap'])<1e-6
+        ti,nt=tier_of[id(r)]
+        print(f" P{pi} 类C{class_id[id(r)]} {r['lab']}{r['mode']}槽{r['slot']}{'同分' if r['tied'] else '强制'} "
+              f"资本{r['cap']:.6f} 档{ti}/{nt}({'单档' if nt==1 else '低档' if ti==1 else '高档'}) "
+              f"缩放比{scale_of[id(r)]:.6f}(逆比{1/scale_of[id(r)]:.4f}) 即时差{r['imm']:+.6f} 毛{r['gross']:.6f} "
+              f"预测毛{ref['gross']*scale_of[id(r)]:.6f} 净{r['net']:+.6f} 毛/资本{r['gross']/r['cap']:.6f} "
+              f"毛/|即时差|{r['gross']/abs(r['imm']):.4f} 逐步|步|比min{min(ratios):.6f}/max{max(ratios):.6f} "
+              f"带符号步比{sratios[0]:+.6f}(全程恒定,断言过;参照槽={ref['lab']}{ref['mode']}槽{ref['slot']})")
+print('\nTIERPATH 逐路径资本档构成(档间差/低档毛缺口=低档槽毛放大到最高档的算术差,非反事实收益)')
+gap_tot=0.0
+for pi,rs in enumerate(path_list,1):
+    caps_sorted=sorted(set(r['cap'] for r in rs))  # 用未舍入资本算比,避免与SLOTCAP差末位
+    hi=max(rs,key=lambda r:r['cap']); pg=sum(r['gross'] for r in rs)
+    parts=[]
+    for ci,c in enumerate(caps_sorted,1):
+        trs=[r for r in rs if r['cap']==c]
+        tg=sum(r['gross'] for r in trs); tc=sum(2*min(r['P'],-r['N']) for r in trs)
+        parts.append(f"档{ci}资本{c:.6f} 缩放比{c/caps_sorted[-1]:.6f} 槽{len(trs)}"
+                     f"({'/'.join(r['mode']+('同分' if r['tied'] else '强制') for r in trs)},类C{class_id[id(trs[0])]}) "
+                     f"毛合计{tg:.6f}(占路径毛{tg/pg:.1%}/占12槽毛{tg/gross_tot:.1%}) "
+                     f"被抵消额{tc:.6f} 净和{sum(r['net'] for r in trs):+.6f} "
+                     f"即时差符号{''.join('+' if r['imm']>0 else '-' for r in trs)}")
+    if len(caps_sorted)>1:
+        lo=[r for r in rs if r['cap']==caps_sorted[0]]
+        gap=sum(hi['gross']-r['gross'] for r in lo); gap_tot+=gap
+        gap_txt=(f"档间资本差{caps_sorted[-1]-caps_sorted[0]:.6f}(高/低比{caps_sorted[-1]/caps_sorted[0]:.6f},"
+                 f"低档为高档的{caps_sorted[0]/caps_sorted[-1]:.4%}); 低档{len(lo)}槽毛缺口{gap:.6f}"
+                 f"(占路径毛{gap/pg:.2%}/占12槽毛{gap/gross_tot:.2%}); "
+                 f"若全槽同最高档路径毛{hi['gross']*len(rs):.6f} vs 实际{pg:.6f}")
+    else:
+        gap_txt=f"单档无档间差; 全槽同档路径毛{pg:.6f}"
+    print(f" P{pi} 档数{len(caps_sorted)} 槽{len(rs)} pair净差{rs[0]['pair_diff']:.4%} "
+          f"毛/资本恒定值{rs[0]['gross']/rs[0]['cap']:.6f} 毛/|即时差|恒定值{rs[0]['gross']/abs(rs[0]['imm']):.4f}: "
+          +"; ".join(parts)+f"; {gap_txt}")
+print(f"TIERGAP 双档路径低档毛缺口合计{gap_tot:.6f}(占12槽毛{gap_tot/gross_tot:.2%}); "
+      f"单档路径3条(P1/P3/P4)含{sum(len(path_list[i]) for i in (0,2,3))}槽,双档路径2条(P2/P5)含"
+      f"{sum(len(path_list[i]) for i in (1,4))}槽; (路径,档)组合{len(pt_pairs)}个=7个|步|等价类(断言过)")
+# 口径x档位分布:同一(对,槽)位置上三口径资本是否同档
+print('MODETIER 逐(对,槽)位置三口径资本档(同位置跨口径比较)')
+for lab in ('3月对','4月对'):
+    for slot in sorted(set(r['slot'] for r in SLOT_RECORDS if r['lab']==lab)):
+        rs=[r for r in SLOT_RECORDS if r['lab']==lab and r['slot']==slot]
+        caps={r['mode']:r['cap'] for r in rs}
+        print(f" {lab}槽{slot} 路径{sorted(set(path_of[id(r)] for r in rs))} "
+              f"资本 base={caps['base']:.6f} zero={caps['zero']:.6f} mean={caps['mean']:.6f} "
+              f"distinct档{len(set(round(c,6) for c in caps.values()))} 最大-最小{max(caps.values())-min(caps.values()):.6f} "
+              f"高档口径{[m for m,c in caps.items() if c==max(caps.values())]} "
+              f"低档口径{[m for m,c in caps.items() if c==min(caps.values())]}")
+# 同资本跨路径:P3/P4同资本0.528238但路径不同(首步股不同),资本同档不等于同路径
+same_cap_cross=[(c,sorted(set(path_of[id(r)] for r in rs))) for c,rs in by_cap.items()
+                if len(set(path_of[id(r)] for r in rs))>1]
+print(f"CROSSCAP 同一资本值跨多路径的档{same_cap_cross}(资本同档不等于同路径:P3/P4首步股不同,见5483 CROSS); "
+      f"其余{len(by_cap)-len(same_cap_cross)}档各属单一路径")
+assert same_cap_cross==[(0.528238,[3,4])]
+
+print('NOTE 步符号=D符号x该笔净符号,D符号全程不变(断言):D>0槽正步=盈利笔、负步=亏损笔;'
+      'D<0槽正步=亏损笔、负步=盈利笔。净下游小不是步小,而是P与|N|接近;抵消率与净/毛互补。')
+print('UNVERIFIED5488 槽资本不同档的上游成因(此前口径分叉如何累积到该资本差)未逐笔溯源/资本档构成的样本外稳定性/低档毛缺口为等比算术量级非可实现反事实:未核实')
+print('UNVERIFIED 修复真值(zero/mean孰真)/毒格与新入股vr真值/真实成交价与滑点/跨numpy版本同分顺序/'
+      '只剩1空槽时翻转决定入选的情形(本样本未发生)/下游19项精确修正数/周等权t与差值t:未核实;'
+      '构成在0.25%/1%成本下未算(本项仅@0.5%);4月base/mean为强制互换量级、非排序可达;'
+      '终点盯市步为未平仓盯市、非已实现离场,其后实现值未核实')
+print('formal_pass=0')
+print('DONE 5488')
