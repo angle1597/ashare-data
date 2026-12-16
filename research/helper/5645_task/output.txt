@@ -1,0 +1,26 @@
+CHECK_DATE today=2026-12-17 now_cst=2026-12-17 06:21 before_0932=True
+EXIST_5638 ok=True dir=/home/hatch/workspace/5638_task files={'report.md': True, 'run.py': True, 'output.txt': True} run_py_bytes=12040
+EXIST_5641 ok=True dir=/home/hatch/workspace/5641_task files={'report.md': True, 'run.py': True, 'output.txt': True} run_py_bytes=13047
+EXIST_5633 ok=True dir=/home/hatch/workspace/5633_task files={'report.md': True, 'run.py': True, 'output.txt': True} run_py_bytes=6995
+EXIST_SRC_ledger62_5611 ok=True path=/home/hatch/workspace/5611_task/paper_ledger.csv bytes=1201 sha256=119bcbc0d4b71a360325c88ff08421ca109b4a303b6a7d61b0d0ca1771082e4c
+EXIST_SRC_slip_template_5630 ok=True path=/home/hatch/workspace/5630_task/slippage_template.csv bytes=2624 sha256=1a7b42bd00353d3612b68875486f15b016932c053684c0c22461ee56d9e8a453
+EXIST_SRC_ledger548_5631 ok=True path=/home/hatch/workspace/5631_task/paper_ledger_548.csv bytes=802 sha256=d6b98f2530f2c57100064a0eb4a68c4f8eab997586cae647e586b3e94175903a
+EXIST_SRC_ledger632_5631 ok=True path=/home/hatch/workspace/5631_task/paper_ledger_632.csv bytes=839 sha256=eb49544162335609c1787f7cbc6649497b68a4955f41bf7d2c2dcfa8aaf4c97c
+AST_5638 ok=True funcs=['build_row', 'dry_run', 'fetch_live_single', 'main'] main_calls=['ZoneInfo', 'abs', 'dry_run', 'print'] fetch_called_in_main=False live_stub_text=True
+AST_5633_GUARD ok=True funcs=['append_with_guard', 'daily_append', 'guard'] writes_only_temp_copy=True
+DRYRUN_5638 ok=True cmd='python3 ~/workspace/5638_task/run.py' exit=0 marker_ok=True output_matches_stored=True stderr_bytes=0
+DRYRUN_5641 ok=True cmd='python3 ~/workspace/5641_task/run.py' exit=0 marker_ok=True output_matches_stored=True stderr_bytes=0
+DRYRUN_5633 ok=True cmd='python3 ~/workspace/5633_task/run.py' exit=0 marker_ok=True output_matches_stored=True stderr_bytes=0
+LIVE_GATE_5638 ok=True cmd='python3 ~/workspace/5638_task/run.py --live' exit=2 out='REFUSE live outside 09:32:00+-5s window now=06:21:00' fetched=False
+SOURCES_UNTOUCHED ok=True sources=4 all_sha_equal=True
+--- CHECKLIST_2026-12-17_0932 (一页清单:时序/命令/失败分支) ---
+CHECKLIST T-盘前 本终检: python3 ~/workspace/5645_task/run.py > ~/workspace/5645_task/output.txt | 失败:任一ok=False停,不进09:32实采,先修对应件
+CHECKLIST T-盘前 干跑复核: python3 ~/workspace/5638_task/run.py ; python3 ~/workspace/5633_task/run.py ; python3 ~/workspace/5641_task/run.py | 期望exit=0,标记6用例/6步/13项全过,源SHA不变;失败停
+CHECKLIST T-盘前 数据门: 核isST/amount缺口与548/632新信号(本项未核实) | 未解=>62当日HOLD行代码/价留空计入0,548/632维持HOLD 0/30,禁填码回填
+CHECKLIST T=09:32:00+-5s 快照: 【缺口】5638 --live为stub(exit=2,fetch_live_single未接main),三件套内无可执行实采命令 | 不得冒充实测;无真实快照=>滑点行INVALID_MISSING_FIELDS留痕count_in_30leg=0,不用开/收盘价代理
+CHECKLIST T>=09:32 账本追加: 【缺口】5633/5641仅副本干跑,无真写源账本入口 | 真写须父级另行接daily_append()->append_with_guard()到5611源账本;守卫REJECT(提前/重复/回填/未来)不写一字节不重试绕过
+CHECKLIST T+事后 核验: 行数恰+1/旧字节精确前缀/新行日期=2026-12-17/状态与计入计数/源SHA变化仅因当日行/纸面仍0/30(缺口未解时) | 任一不符停并记录,不回填改写
+CHECKLIST 失败分支总表: 快照超时/缺bid-ask/零价/交叉盘/偏窗>5s=>fail-closed留空count=0(5638五类);EXAMPLE行禁计30腿;548/632缺字段信号行REJECT;403/429停并记录不绕过
+READINESS dry_run_ready=True live_capture_ready=False ledger_live_write_ready=False reason=5638_live_stub_and_no_live_append_entry_in_trio paper=0/30 slip_counted=0
+SUMMARY checks=14 passed=14/14 formal_pass=0
+DONE 5645
