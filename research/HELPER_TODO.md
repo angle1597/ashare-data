@@ -6194,8 +6194,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5560. 纸面HOLD缺口六日逐日构成复核（续5555）：19146行逐日/字段缺失构成与面板止日核对，未核实明说。交付 research/helper/5560_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 04:04 缺口恰六日19146行isST/amount/turnover三字段100%全空其余10字段零缺失,两面板均止2026-12-08不含缺口日,HOLD 0/30维持未核实明说,formal_pass=0（5560_task）
 5561. 本批汇总：5557-5560打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5561_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 04:04 5557-5560全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5561_task）
 ## 续写 5562-5566（2026-12-17 04:04）
-5562. 62截尾簇入场月份集中构成审计（续5557）：22簇入场100%在5-7月对<3全体月份分布的逐月/逐年构成，只审计不改冻结。交付 research/helper/5562_task/（report.md+run.py+output.txt，按P2固定表）
-5563. 62周lag窗外2024+2026集中构成审计（续5558）：lag2/lag3分子份额87.37%/96.52%集中的逐年/行情段构成，只审计。交付 research/helper/5563_task/（report.md+run.py+output.txt，按P2固定表）
-5564. 548低f高价distinct3笔阻尼构成审计（续5559）：f<0.80占合并笔4.37%贡献20.60%阻尼的逐笔/种子构成，只审计不改冻结。交付 research/helper/5564_task/（report.md+run.py+output.txt，按P2固定表）
-5565. 纸面HOLD缺口代码集进出构成复核（续5560）：六日代码集进出与close_nan少2只等未核实项逐日构成，未核实明说。交付 research/helper/5565_task/（report.md+run.py+output.txt，按P2固定表）
-5566. 本批汇总：5562-5565打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5566_task/（report.md+run.py+output.txt，按P2固定表）
+5562. 62截尾簇入场月份集中构成审计（续5557）：22簇入场100%在5-7月对<3全体月份分布的逐月/逐年构成，只审计不改冻结。交付 research/helper/5562_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 04:20 截尾137笔入场100%在5-7月对<3全体45.95%,窗内截尾率36.63%对窗外0/440,19/22簇6月首入场,逐年皆100%,formal_pass=0（5562_task）
+5563. 62周lag窗外2024+2026集中构成审计（续5558）：lag2/lag3分子份额87.37%/96.52%集中的逐年/行情段构成，只审计。交付 research/helper/5563_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 04:20 lag2/lag3分子87.37%/96.51%集中2024+2026非整年均匀,top4月占净分子63.12%/93.11%,累计100%仅需21/12对,formal_pass=0（5563_task）
+5564. 548低f高价distinct3笔阻尼构成审计（续5559）：f<0.80占合并笔4.37%贡献20.60%阻尼的逐笔/种子构成，只审计不改冻结。交付 research/helper/5564_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 04:20 低f的20.60%阻尼几乎单笔sh600641占低f阻尼76.88%/总15.84%,集中来自30种子重复计数,剔之占比塌至5.66%,formal_pass=0（5564_task）
+5565. 纸面HOLD缺口代码集进出构成复核（续5560）：六日代码集进出与close_nan少2只等未核实项逐日构成，未核实明说。交付 research/helper/5565_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 04:20 六日进出7只(3只单日缺席后返回/4只窗内未回),close_nan少2只为603213/603778面板携带末收盘,原因未核实HOLD维持,formal_pass=0（5565_task）
+5566. 本批汇总：5562-5565打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5566_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 04:20 5562-5565全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5566_task）
+
+## 续写 5567-5571（2026-12-17 04:20）
+5567. 62截尾6月下半峰构成审计（续5562）：6月下半56笔截尾率60.22%与7月下半骤降1/71的逐半月/逐年构成，只审计不改冻结。交付 research/helper/5567_task/（report.md+run.py+output.txt，按P2固定表）
+5568. 62周lag top4月构成审计（续5563）：top4月占净分子63.12%/93.11%的逐月/周对构成与剔除后rho，只审计。交付 research/helper/5568_task/（report.md+run.py+output.txt，按P2固定表）
+5569. 548 sh600641唯一候选日构成审计（续5564）：当日唯一候选被30种子重复计数的候选池/种子构成与distinct等权对照，只审计不改冻结。交付 research/helper/5569_task/（report.md+run.py+output.txt，按P2固定表）
+5570. 纸面HOLD进出7只逐只构成复核（续5565）：3只返回/4只未回的逐只日期与prev_close接续构成，未核实明说。交付 research/helper/5570_task/（report.md+run.py+output.txt，按P2固定表）
+5571. 本批汇总：5567-5570打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5571_task/（report.md+run.py+output.txt，按P2固定表）
