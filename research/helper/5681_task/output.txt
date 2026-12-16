@@ -1,0 +1,85 @@
+SRC 5676_report sha256=915707c4aec336059a44d6903834aef7efd3b47343e6b23746152e79bac0bbc7
+SRC 5676_output sha256=b9af823b02d812d6f31630d40f9730a7fb67e3db0b365a3650b4b31136b44a28
+SRC 5661_report sha256=817294787e67cf21569144c499339ccee6661daa830859bc24f49f8bcb08c8dc
+SRC 5666_report sha256=d49ac753d739ed6eac31a7be80e23d2eb89530f84c5707ac0a6983f74287cd5d
+SRC 5671_report sha256=c97fdbc8e7108e32b3d368bdda5a09909bcc50738a5801430f400d47c3e07ccd
+== 1. 旧基准token残留扫描 (5676改版清单=现行判据载体) ==
+SCAN 5676_report total=32 OLD_COL=13 NEGATED=8 HIST=11 RESIDUAL=0
+SCAN 5676_output total=33 OLD_COL=18 NEGATED=8 HIST=7 RESIDUAL=0
+== 1b. 原表扫描 (改版前原文, 旧token为已被5676取代的原判据, 仅计数防误用) ==
+SCAN 5661_report total=8 OLD_COL=0 NEGATED=0 HIST=2 RESIDUAL=6
+  RESIDUAL_LINE 5661_report:5 tok=16,643 :: | 样本数（笔数/独立周数） | 管道验收项，不新增回测样本。本地只读核查30项（A01–A16/B01–B04/C组8项/D01–D02）全对齐、验收标准12条（E01–E12）；本地12月raw 16,643行/10列/去重键重复0；纸面0/30，独立周 n/a |
+  RESIDUAL_LINE 5661_report:17 tok=16,643 :: | 结论一句 | 5655五步第一步验收通过但须纠正载体：backfill-ann.yml只有years整年矩阵、无法窄窗回填12-01~07，确切输入是手工dispatch crawl-ann.yml填start=2026-12-01/end=2026-12-07（date空、force=0），其inputs与ann
+  RESIDUAL_LINE 5661_report:64 tok=16,643 :: - E10 upsert日志最终行数≥16,643；小于即下载合并失败已被clobber，立即用E01快照恢复并记录。
+  RESIDUAL_LINE 5661_report:70 tok=16,643 :: 1. **最高**：`common.fetch_asset`下载旧资产不查返回码（gh check=False），下载失败→old=None→只写新抓行→publish --clobber覆盖16,643行。E01快照+E10行数闸是唯一防线（脚本内无）。
+  RESIDUAL_LINE 5661_report:75 tok=16,643 :: 6. Release线上`ann_202612`现状与本地16,643行副本是否一致：未核实（本项不联网）；E01快照时以线上为准重记基准，E06/E10的16,643随之更新。
+  RESIDUAL_LINE 5661_report:75 tok=16,643 :: 6. Release线上`ann_202612`现状与本地16,643行副本是否一致：未核实（本项不联网）；E01快照时以线上为准重记基准，E06/E10的16,643随之更新。
+SCAN 5666_report total=25 OLD_COL=0 NEGATED=0 HIST=3 RESIDUAL=22
+  RESIDUAL_LINE 5666_report:1 tok=16,643 :: # 5666 632 补数快照前置清单：5661 E01/E10 双闸的现有 16,643 行快照/hash/回滚清单已核（只清单不执行）
+  RESIDUAL_LINE 5666_report:7 tok=16,643 :: | 宇宙与 ST/退市口径 | 沿 632 冻结口径，不筛股、不改定义；全 16,643 行 code 均为主板前缀（600/601/603/605/000/001/002/003，非主板 0 行）；PIT isST/amount 缺失沿 5640、fail-closed |
+  RESIDUAL_LINE 5666_report:17 tok=dc9c5ca6 :: | 结论一句 | 本地 16,643 行基准已实核定版（文件 sha256 `96661292…a873f`、键集 hash `dc9c5ca6…6799a`、逐日×双源表闭合），E01 快照 6 条与 E10 闸＋回滚 7 条清单齐备；但本地副本与 Release 线上资产是否一致未核实，E01 必须以 dispat
+  RESIDUAL_LINE 5666_report:23 tok=16,643 :: ## 现有 16,643 行实核（output.txt S01–S11，本地基准）
+  RESIDUAL_LINE 5666_report:25 tok=96661292dd4141d62c5e00611e55503846c337d690b170933bb3212569aa873f :: - **文件定位**：全 workspace 仅一处 `~/workspace/.crawl-tmp/run/ann/data/ann_202612.parquet`（532,819 B，mtime 2026-12-16 08:34:35），无 `ann_raw_202612` 副本；文件 sha256=`966612
+  RESIDUAL_LINE 5666_report:25 tok=96661292 :: - **文件定位**：全 workspace 仅一处 `~/workspace/.crawl-tmp/run/ann/data/ann_202612.parquet`（532,819 B，mtime 2026-12-16 08:34:35），无 `ann_raw_202612` 副本；文件 sha256=`966612
+  RESIDUAL_LINE 5666_report:25 tok=532,819 :: - **文件定位**：全 workspace 仅一处 `~/workspace/.crawl-tmp/run/ann/data/ann_202612.parquet`（532,819 B，mtime 2026-12-16 08:34:35），无 `ann_raw_202612` 副本；文件 sha256=`966612
+  RESIDUAL_LINE 5666_report:26 tok=16,643 :: - **行数/schema**：16,643 行、10 列（art_code/code/name/title/type_name/type_code/notice_date/display_time/ei_time/source，全 object），与 11 月 raw（15,914 行，sha256 `513ff78
+  RESIDUAL_LINE 5666_report:27 tok=16,643 :: - **键与 hash（E06/E10 对账锚）**：去重键 [art_code,code] 重复 0；unique art_code 16,643、unique code 1,939；键集 sha256（排序 `art_code|code` LF 连接）=`dc9c5ca6c5e7f6f73ac0bc59091993
+  RESIDUAL_LINE 5666_report:27 tok=dc9c5ca6c5e7f6f73ac0bc590919938b45ceab83673fb803cb9208028936799a :: - **键与 hash（E06/E10 对账锚）**：去重键 [art_code,code] 重复 0；unique art_code 16,643、unique code 1,939；键集 sha256（排序 `art_code|code` LF 连接）=`dc9c5ca6c5e7f6f73ac0bc59091993
+  RESIDUAL_LINE 5666_report:27 tok=3138da3ece23a4d77d9328d6b94ca4d30675f1d00aaedd50ac33d9b400e7c3aa :: - **键与 hash（E06/E10 对账锚）**：去重键 [art_code,code] 重复 0；unique art_code 16,643、unique code 1,939；键集 sha256（排序 `art_code|code` LF 连接）=`dc9c5ca6c5e7f6f73ac0bc59091993
+  RESIDUAL_LINE 5666_report:27 tok=1,939 :: - **键与 hash（E06/E10 对账锚）**：去重键 [art_code,code] 重复 0；unique art_code 16,643、unique code 1,939；键集 sha256（排序 `art_code|code` LF 连接）=`dc9c5ca6c5e7f6f73ac0bc59091993
+  RESIDUAL_LINE 5666_report:28 tok=16,643 :: - **日期覆盖**：notice_date 2026-12-07~12-17、11 个有数日、12 月外 0 行；12-01~06 逐日 0（缺口沿 5655/5661）；逐日合计闭合 16,643。逐日×双源（em/cninfo/total）：12-07 59/47/106、12-08 996/1000/1996、
+  RESIDUAL_LINE 5666_report:29 tok=8,340 :: - **双源与字段不对称**：em 8,340 / cninfo 8,303；除 ei_time 外空值 0，ei_time 空 8,303 恰=cninfo 行数（cninfo 无 ei_time、type_name 全空 8,303；em 仅 type_name/type_code 各空 2）——快照对账须按此口径
+  RESIDUAL_LINE 5666_report:29 tok=8,303 :: - **双源与字段不对称**：em 8,340 / cninfo 8,303；除 ei_time 外空值 0，ei_time 空 8,303 恰=cninfo 行数（cninfo 无 ei_time、type_name 全空 8,303；em 仅 type_name/type_code 各空 2）——快照对账须按此口径
+  RESIDUAL_LINE 5666_report:29 tok=8,303 :: - **双源与字段不对称**：em 8,340 / cninfo 8,303；除 ei_time 外空值 0，ei_time 空 8,303 恰=cninfo 行数（cninfo 无 ei_time、type_name 全空 8,303；em 仅 type_name/type_code 各空 2）——快照对账须按此口径
+  RESIDUAL_LINE 5666_report:29 tok=8,303 :: - **双源与字段不对称**：em 8,340 / cninfo 8,303；除 ei_time 外空值 0，ei_time 空 8,303 恰=cninfo 行数（cninfo 无 ei_time、type_name 全空 8,303；em 仅 type_name/type_code 各空 2）——快照对账须按此口径
+  RESIDUAL_LINE 5666_report:30 tok=16,643 :: - **主板前缀**：600:4450、002:4158、603:3166、000:2346、601:989、001:826、605:490、003:218，合计 16,643，非主板 0。
+  RESIDUAL_LINE 5666_report:43 tok=16,643 :: 3. 与本地基准对账（16,643 行/逐日表/键集 hash `dc9c5ca6…`）；不一致以线上为准更新 E06/E08/E10 基准并记录差异，未解释不 dispatch。
+  RESIDUAL_LINE 5666_report:43 tok=dc9c5ca6 :: 3. 与本地基准对账（16,643 行/逐日表/键集 hash `dc9c5ca6…`）；不一致以线上为准更新 E06/E08/E10 基准并记录差异，未解释不 dispatch。
+  RESIDUAL_LINE 5666_report:50 tok=16,643 :: 1. **E10 闸**：dispatch 后先看 upsert 日志 `ann_202612.parquet: N rows`，N≥16,643（或 E01 线上基准）才继续 E02–E09 验收；N<基准立停。
+  RESIDUAL_LINE 5666_report:65 tok=16,643 :: 5666 完成：16,643 行本地基准实核定版（文件/键集/全行三 hash＋逐日×双源表），E01 快照 6 条、E10 闸＋回滚 7 条清单齐备，关键边界是本地副本≠线上已证一致、E01 须以线上下载为准且无快照不 dispatch、clobber 无历史版使快照为唯一回滚源；只清单未执行，632 HOLD 0/
+SCAN 5671_report total=12 OLD_COL=0 NEGATED=1 HIST=3 RESIDUAL=8
+  RESIDUAL_LINE 5671_report:6 tok=16,643 :: | 区间 | 本地 notice_date 2026-12-07~12-17（16,643 行）；线上 2026-12-07~12-16（16,389 行）；线上资产 updated_at 2026-12-16T04:58:07Z（北京 12-16 12:58）；核查日 2026-12-17 |
+  RESIDUAL_LINE 5671_report:25 tok=dc9c5ca6 :: 1. **本地基准复算**：同 5666 算法重算本地三 hash，文件 sha256 `96661292…a873f`、键集 `dc9c5ca6…6799a`、全行 `3138da3e…c3aa`，与 5666 逐字一致、未漂移（L01）。
+  RESIDUAL_LINE 5671_report:25 tok=3138da3e :: 1. **本地基准复算**：同 5666 算法重算本地三 hash，文件 sha256 `96661292…a873f`、键集 `dc9c5ca6…6799a`、全行 `3138da3e…c3aa`，与 5666 逐字一致、未漂移（L01）。
+  RESIDUAL_LINE 5671_report:25 tok=96661292 :: 1. **本地基准复算**：同 5666 算法重算本地三 hash，文件 sha256 `96661292…a873f`、键集 `dc9c5ca6…6799a`、全行 `3138da3e…c3aa`，与 5666 逐字一致、未漂移（L01）。
+  RESIDUAL_LINE 5671_report:32 tok=1,939 :: - **行数/schema**：线上 16,389 行、10 列列名/顺序与本地全等、去重键重复 0、unique art_code 16,389、unique code 1,920（本地 1,939）；双源 em 8,210/cninfo 8,179（本地 8,340/8,303）。
+  RESIDUAL_LINE 5671_report:32 tok=8,340 :: - **行数/schema**：线上 16,389 行、10 列列名/顺序与本地全等、去重键重复 0、unique art_code 16,389、unique code 1,920（本地 1,939）；双源 em 8,210/cninfo 8,179（本地 8,340/8,303）。
+  RESIDUAL_LINE 5671_report:32 tok=8,303 :: - **行数/schema**：线上 16,389 行、10 列列名/顺序与本地全等、去重键重复 0、unique art_code 16,389、unique code 1,920（本地 1,939）；双源 em 8,210/cninfo 8,179（本地 8,340/8,303）。
+  RESIDUAL_LINE 5671_report:43 tok=16,643 :: 4. **E10 闸**：upsert 日志行数闸下限由 16,643 改为 dispatch 前线上基准（本项时点 16,389）；小于该数才判疑 clobber 覆盖。回滚源为 dispatch 前线上快照件（本项快照仅作方法实证与时点记录，正式回滚须用 dispatch 前那一份）。
+== 2. 改版后E01-E12全表 (据5676 R01-R15转写现行判据) 旧token扫描 ==
+E01 [R01-R06] old_token_hits=[] :: dispatch前线上快照16389行/digest350fe047为基准件;重算keyset1571a50a/全行7997efe3/uniq1920/em8210+cninfo8179,不等拒绝;254键缺席不判丢失;线上无ann_202611,出现=溢出新建停;inputs start2026-12-01/end2026-12-07记基准16389+keyset全hash
+E02 [R15未改] old_token_hits=[] :: 日志7天逐日fetch齐全且无fail:/retry:,有则停记录不判过
+E03 [R15未改] old_token_hits=[] :: 12-01~05逐日各>=1000行
+E04 [R15未改] old_token_hits=[] :: 12-06周日允许0~数行;12-07周一最终>=106(与线上106一致)
+E05 [R15未改] old_token_hits=[] :: 12-01~05每日em与cninfo均>0且量级接近,单源缺失不过
+E06 [R07] old_token_hits=[] :: 总行数>=16389且旧键集=线上16389键1571a50a为新键集子集,重复=0;254键缺席PASS,任一线上键丢失FAIL
+E07 [R15未改] old_token_hits=[] :: schema10列全等;notice_date无空无2026-12外日期,溢出逐条说明
+E08 [R08] old_token_hits=[] :: 12-08~17逐日与线上表一致(12-15=3318/12-16=1952/12-17=0),减少不过,增逐条对账
+E09 [R05] old_token_hits=[] :: 出现ann_202611=em溢出新建停下核对(线上本无此资产)
+E10 [R09-R10] old_token_hits=[] :: 日志N>=16389继续,N<16389疑clobber立停;E06非子集/E08减少亦停;254键缺席不触发停步
+E11 [R15未改] old_token_hits=[] :: 执行窗无backfill-ann/日常crawl-ann并发
+E12 [R15未改] old_token_hits=[] :: 只验收raw,后续步骤与纸面append不在本步,HOLD不解除
+E_TABLE rows=12 ids=['E01', 'E02', 'E03', 'E04', 'E05', 'E06', 'E07', 'E08', 'E09', 'E10', 'E11', 'E12'] old_residual_hits=0
+== 3. 判据自洽机检 ==
+C01 OK 行数差 16643-254=16389
+C02 OK 双源闭合新 8210+8179=16389 / 旧 8340+8303=16643
+C03 OK 双源差 em130+cninfo124=254
+C04 OK 逐日和 新16389/旧16643
+C05 OK 逐日差仅3天且差和254 (1+3+250)
+C06 OK E08子集12-08~17线上和=16389-106=16283
+C07 OK E04阈值106=线上12-07逐日106
+C08 OK E06阈值=E10闸下限=16389=E01基准行数 (三处同一基准)
+C09 OK uniq差 1939-1920=19; 字节差 532819-524200=8619
+C10 OK 新三hash互异/64位hex/均!=旧对应hash
+C11 OK 5676截断hash共8处全部可对应全hash, 孤儿=[]
+C12 OK 5671与5676新基准全hash三件逐字一致(两文均含)
+C13 OK 旧全hash三件在5676旧基准定版行出现; 5671以截断形同值引用(96661292/dc9c5ca6/3138da3e)
+C14 OK 键集口径一致: 5666定版[art_code,code]排序art_code|code LF; 5671同5666算法; 5676算法不变
+C15 OK 5676改版条目R01-R15齐全 found=['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15']
+C16 OK E01-E12映射覆盖12/12且无重复 (改版E01/E06/E08/E09/E10 + 未改E02-E05/E07/E11/E12)
+C17 OK 5676干跑21/21且executed/dispatch/backfill全False, formal_pass=0在文
+C18 OK E09/R05/R13口径一致: 线上无ann_202611(资产共1个), 11月本地15914不得冒充线上
+source_sha_unchanged=True
+FUNNEL e_rows=12 checks=18 passed=18/18 residual_criterion_old_tokens=0
+dispatch=False backfill=False source_write=False
+paper=0/30 HOLD=maintained formal_pass=0
