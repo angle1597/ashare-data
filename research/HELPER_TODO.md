@@ -5919,5 +5919,13 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5353. 信号拥挤度与换手：候选当日换手率分布与结果关系，只记录事实，数字取自脚本输出。交付 research/helper/5353_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 21:54 当日放量代理负关系只在62单调(pa1 q5-q1净均-0.013696、pa20 Spearman-0.0015无关),548 U形632薄且方向互斥,真换手未核实amt分位代理不立过滤,formal_pass=0（5353_task）
 5354. 行业集中度审计：候选行业分布，是否单一行业驱动，只记录事实，数字取自脚本输出。交付 research/helper/5354_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 21:54 候选层62中度偏斜HHI0.0613/548与面板同散0.0535/632真集中0.1282,但剔最大行业后均值62/548/632为+0.0170/+0.0294/+0.0515无单一行业驱动,静态映射非PIT未核实,formal_pass=0（5354_task）
 5355. 小市值偏差剔除：剔除市值最小20%后结论是否成立，只记录事实，数字取自脚本输出。交付 research/helper/5355_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 21:54 剔市值最小20%事前重跑三线方向未翻:62 2.7307→1.7775周t+1.2985→+0.3487明显依赖小市值、548→2.3818增益全押2021-23段、632→1.4721样本薄,formal_pass=0（5355_task）
-5356. 数据缺口清单：isST/amount等缺口最新状态与影响项，只记录事实，数字取自脚本输出。交付 research/helper/5356_task/（report.md+run.py+output.txt，按P2固定表）
-5357. 本批汇总：打勾情况、过线候选状态（无则明说），更新DAILY，只记录事实，数字取自脚本输出。交付 research/helper/5357_task/（report.md+run.py+output.txt，按P2固定表）
+5356. 数据缺口清单：isST/amount等缺口最新状态与影响项，只记录事实，数字取自脚本输出。交付 research/helper/5356_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 21:58 与5334零变化isST/amount/turnover缺口2026-12-09..12-16六日整日全空19146行(amount总空21274),面板止2026-12-08解冻五条件全未满足HOLD纸面0/30,formal_pass=0（5356_task）
+5357. 本批汇总：打勾情况、过线候选状态（无则明说），更新DAILY，只记录事实，数字取自脚本输出。交付 research/helper/5357_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 21:58 5341-5356共16项全打勾三文件齐全无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5357_task）
+
+
+## 续写 5358-5362（2026-12-16 21:58）
+5358. 62小市值依赖构成审计（续5355）：剔最小20%后候选6258→2076的年份/收益构成与被剔段对照，只审计不立过滤。交付 research/helper/5358_task/（report.md+run.py+output.txt，按P2固定表）
+5359. 62未恢复回撤段构成审计（续5351）：2026-02-25峰后持仓事件与逐种子未恢复16/30构成，只审计。交付 research/helper/5359_task/（report.md+run.py+output.txt，按P2固定表）
+5360. 632入场价差构成审计（续5349）：收盘买低0.2719的逐事件开盘跳空构成与30种子全变差机制，只审计不改冻结。交付 research/helper/5360_task/（report.md+run.py+output.txt，按P2固定表）
+5361. 财报不亏被剔事件构成审计（续5347）：三线被剔亏损事件净均不差的年份/幅度构成，只审计不立过滤。交付 research/helper/5361_task/（report.md+run.py+output.txt，按P2固定表）
+5362. 本批汇总：5358-5361打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5362_task/（report.md+run.py+output.txt，按P2固定表）
