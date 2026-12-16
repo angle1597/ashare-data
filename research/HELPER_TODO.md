@@ -5545,11 +5545,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5064. 62池滑点0.1/0.3/0.5%下终值。交付 research/helper/5064_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 13:22 单边滑点0.1/0.3/0.5% seed0终值1.7313/1.1038/0.7034（基准2.1677对账），formal_pass=0（5064_task）。
 5065. 62池资金容量（单票1万/5万/20万）成交占比。交付 research/helper/5065_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 13:22 覆盖463笔20万档占成交额中位0.4484%、>5%为0，全期450笔无覆盖HOLD，formal_pass=0（5065_task）。
 5066. 主板等权基准在不同起点（2019/2021/2023）终值。交付 research/helper/5066_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 13:22 主板剔ST等权毛终值2019/2021/2023起点2.0064/1.3696/1.1767，回撤-30.4%，formal_pass=0（5066_task）。
-5067. 涨停买不进剔除前后对比。交付 research/helper/5067_task/（report.md+run.py+output.txt，按P2固定表）
-5068. ST摘帽/戴帽边界日样本核对。交付 research/helper/5068_task/（report.md+run.py+output.txt，按P2固定表）
-5069. 退市前60日收益分布。交付 research/helper/5069_task/（report.md+run.py+output.txt，按P2固定表）
-5070. 月度最差5个月共同特征。交付 research/helper/5070_task/（report.md+run.py+output.txt，按P2固定表）
-5071. 周频t值自助法（bootstrap）置信区间。交付 research/helper/5071_task/（report.md+run.py+output.txt，按P2固定表）
+5067. 涨停买不进剔除前后对比。交付 research/helper/5067_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 13:28 入场日封涨停0/913笔，剔除前后净均+0.9518%/终值2.1677不变，formal_pass=0（5067_task）。
+5068. ST摘帽/戴帽边界日样本核对。交付 research/helper/5068_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 13:28 戴帽635/摘帽568次，戴帽当日中位-4.98%且贴板率支持2026-07-06 ST 5%→10%，formal_pass=0（5068_task）。
+5069. 退市前60日收益分布。交付 research/helper/5069_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 13:28 消失股184只退市前60日中位-57.99%/p10-83.15%（消失≠退市标注），formal_pass=0（5069_task）。
+5070. 月度最差5个月共同特征。交付 research/helper/5070_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 13:28 最差5月全为市场月（同期等权均-3.54%）非拥挤月，跌深于市场，formal_pass=0（5070_task）。
+5071. 周频t值自助法（bootstrap）置信区间。交付 research/helper/5071_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 13:28 周均bootstrap95%CI[-0.184%,+1.459%]含0、t>2份额29.09%不显著，formal_pass=0（5071_task）。
 5072. 滚动样本外窗口长度12/24/36月对比。交付 research/helper/5072_task/（report.md+run.py+output.txt，按P2固定表）
 5073. 行业中性化后冷门池超额。交付 research/helper/5073_task/（report.md+run.py+output.txt，按P2固定表）
 5074. 市值分组（小/中/大）分段结果。交付 research/helper/5074_task/（report.md+run.py+output.txt，按P2固定表）
