@@ -6157,3 +6157,27 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5527. 632余4成本档负池构成审计（续5522）：@0.5%零毛笔转负使抵消升至1.0844~2.4280的逐笔/三档构成，只审计不改冻结。交付 research/helper/5527_task/（report.md+run.py+output.txt，按P2固定表）
 5528. 恐慌腿分母因子构成审计（续5523）：分母因子1/D-1/T=80.8875全槽相同与dx决定I非零的逐槽构成，只审计未核实明说。交付 research/helper/5528_task/（report.md+run.py+output.txt，按P2固定表）
 5529. 本批汇总：5525-5528打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5529_task/（report.md+run.py+output.txt，按P2固定表）
+
+## 续写 5530-5551（2026-12-17 03:10，Hark）
+5530. 62冷门池纸面跟踪周度净值（含0.5%成本、T+1、涨停买不进剔除）与同期主板等权对照。交付 research/helper/5530_task/（report.md+run.py+output.txt，按P2固定表）
+5531. 548六节点组合滑点敏感：成本0.25/0.5/1%加0.3%冲击的终值中位与回撤。交付 research/helper/5531_task/（report.md+run.py+output.txt，按P2固定表）
+5532. 632冻结规则参数邻域（±20%窗口/阈值）稳定性热力表，只报告不改冻结。交付 research/helper/5532_task/（report.md+run.py+output.txt，按P2固定表）
+5533. 62候选池容量测算：单票日成交额5%上限下可容纳资金规模。交付 research/helper/5533_task/（report.md+run.py+output.txt，按P2固定表）
+5534. 滚动样本外：62/548/632各按12个月训练+3个月测试逐窗口收益与t值。交付 research/helper/5534_task/（report.md+run.py+output.txt，按P2固定表）
+5535. 退市股与ST摘帽边界样本复核：确认回测未丢退市票，列出数量。交付 research/helper/5535_task/（report.md+run.py+output.txt，按P2固定表）
+5536. 涨停封死买不进的比例：各候选池逐年被剔除占比与剔除前后收益差。交付 research/helper/5536_task/（report.md+run.py+output.txt，按P2固定表）
+5537. 主板等权基线重算K2（2021-01~2026-11终值应约1.41–1.44倍）并与各池同口径对照。交付 research/helper/5537_task/（report.md+run.py+output.txt，按P2固定表）
+5538. K1随机命中率复核（10日+50%应约0.22%）并解释0.221% vs 0.217%。交付 research/helper/5538_task/（report.md+run.py+output.txt，按P2固定表）
+5539. 最近财报不亏过滤的有无对照：62池加减该过滤的两段收益与t值。交付 research/helper/5539_task/（report.md+run.py+output.txt，按P2固定表）
+5540. ≥3元价格过滤的有无对照及边界3.0~3.5元分段。交付 research/helper/5540_task/（report.md+run.py+output.txt，按P2固定表）
+5541. 行业集中度审计：各候选池逐月申万一级行业占比与单行业最大回撤贡献。交付 research/helper/5541_task/（report.md+run.py+output.txt，按P2固定表）
+5542. 市场状态分段（指数站上/跌破MA60）下各池收益与回撤。交付 research/helper/5542_task/（report.md+run.py+output.txt，按P2固定表）
+5543. 持仓天数5/10/20日敏感：62池退出规则的邻域表。交付 research/helper/5543_task/（report.md+run.py+output.txt，按P2固定表）
+5544. 换手与交易次数统计：年化换手、平均持有期、成本拖累占比。交付 research/helper/5544_task/（report.md+run.py+output.txt，按P2固定表）
+5545. 2024年9月急涨与2025年上半年两个极端段单独剔除后的稳健性。交付 research/helper/5545_task/（report.md+run.py+output.txt，按P2固定表）
+5546. 按周等权t值与Newey-West t值并列，检查自相关是否抬高显著性。交付 research/helper/5546_task/（report.md+run.py+output.txt，按P2固定表）
+5547. 随机抽样对照组：同数量随机主板票1000次，给出各池终值在分布中的分位。交付 research/helper/5547_task/（report.md+run.py+output.txt，按P2固定表）
+5548. 五个最大亏损单事件逐笔复盘（只描述不立过滤）。交付 research/helper/5548_task/（report.md+run.py+output.txt，按P2固定表）
+5549. 已有结论证伪清单：把insights中被后续审计削弱的结论逐条列出并给证据路径。交付 research/helper/5549_task/（report.md+run.py+output.txt，按P2固定表）
+5550. 纸面跟踪日志核对：DAILY中每日信号与次日实际可成交价对账。交付 research/helper/5550_task/（report.md+run.py+output.txt，按P2固定表）
+5551. 本批汇总：5530-5550打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5551_task/（report.md+run.py+output.txt，按P2固定表）
