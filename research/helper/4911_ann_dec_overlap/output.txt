@@ -1,0 +1,77 @@
+raw_file=/home/hatch/workspace/.crawl-tmp/run/ann/data/ann_202612.parquet
+classify_file=/home/hatch/workspace/goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/classify.py
+CATS={'ctrl_change': '控股权变更/实控人变更', 'earn_up': '业绩预增/扭亏', 'buyback': '回购方案', 'increase': '增持计划', 'contract': '重大合同', 'restructure': '资产重组'}
+priority_order=ctrl_change>restructure>earn_up>buyback>increase>contract (single primary cat per announcement)
+raw_rows=14682 notice_date 2026-12-07..2026-12-16
+gap_2026-12-01_to_2026-12-06_rows=0 status=UNVERIFIED_GAP
+
+funnel: raw=14682 -> classify_hits=372 -> dedup[art_code,code]=372 (given 372)
+funnel: audit_dedup[code,norm_title,notice_date]=189 (given 189)
+dedup189_notice 2026-12-07..2026-12-16 uniq_codes=128
+
+== per-category [dedup189] ==
+ctrl_change  控股权变更/实控人变更 events=19 uniq_codes=14
+earn_up      业绩预增/扭亏 events=0 uniq_codes=0
+buyback      回购方案 events=46 uniq_codes=42
+increase     增持计划 events=28 uniq_codes=27
+contract     重大合同 events=30 uniq_codes=26
+restructure  资产重组 events=66 uniq_codes=22
+sum_cat_uniq=131 total_uniq=128 excess_memberships=3
+
+== cats-per-code distribution ==
+1cat: 125 codes (97.7% of 128)
+2cat: 3 codes (2.3% of 128)
+multi_cat_codes=3/128 (2.3%)
+single_cat_codes=125
+
+== pairwise common-code matrix (diag=uniq codes in category) ==
+cat\cat     ctrl_chang    earn_up    buyback   increase   contract restructur
+ctrl_change         14          0          0          0          1          0
+earn_up              0          0          0          0          0          0
+buyback              0          0         42          1          1          0
+increase             0          0          1         27          0          0
+contract             1          0          1          0         26          0
+restructure          0          0          0          0          0         22
+
+== nonzero off-diagonal pairs ==
+ctrl_change x contract: 1 codes 600939 (jaccard=0.026 of union 39)
+buyback x increase: 1 codes 001365 (jaccard=0.015 of union 68)
+buyback x contract: 1 codes 601700 (jaccard=0.015 of union 67)
+pairs_total=15 pairs_nonzero=3 pairs_zero=12
+
+== multi-category code list ==
+001365 cats=2[buyback+increase] events=2 dates=2026-12-07,2026-12-15 same_date_cross_cat=-
+    2026-12-07 increase     stage=plan     title=天海电子:关于部分董事及高级管理人员增持公司股份计划的公告
+    2026-12-15 buyback      stage=plan     title=天海电子:关于以集中竞价交易方式回购公司股份方案的公告
+600939 cats=2[ctrl_change+contract] events=2 dates=2026-12-08,2026-12-11 same_date_cross_cat=-
+    2026-12-08 ctrl_change  stage=plan     title=重庆建工:重庆建工关于控股股东拟发生变更的提示性公告
+    2026-12-11 contract     stage=other    title=重庆建工:重庆建工关于工程项目中标的公告
+601700 cats=2[buyback+contract] events=2 dates=2026-12-08,2026-12-12 same_date_cross_cat=-
+    2026-12-08 buyback      stage=other    title=风范股份:关于以集中竞价交易方式回购股份(第三期)的回购报告书
+    2026-12-12 contract     stage=other    title=风范股份:关于项目中标的公告
+multi_cat_events=6/189 (3.2%)
+
+== exact category combination per code ==
+buyback: 40 codes
+increase: 26 codes
+contract: 24 codes
+restructure: 22 codes
+ctrl_change: 13 codes
+buyback+increase: 1 codes
+ctrl_change+contract: 1 codes
+buyback+contract: 1 codes
+
+== diagnostic: title-level all_matches (priority-suppressed) ==
+dedup189: multi_hit_events=0/189 uniq_codes=0
+control372: multi_hit_events=0/372 uniq_codes=0
+
+== control [372 before audit dedup] ==
+cats_per_code_372=1cat:125codes,2cat:3codes
+multi_cat_codes_372=3/128 uniq372=128
+372 ctrl_change x contract: 1 codes 600939
+372 buyback x increase: 1 codes 001365
+372 buyback x contract: 1 codes 601700
+
+note: primary category is priority-single; a single announcement hitting 2 classes counts once (see all_matches diagnostic).
+note: counts only; no isST filter (point-in-time isST missing=fail-closed); 12-01..06 gap unverified; main-board raw universe only (4906).
+formal_pass=0 strategy_return_tested=0 all_asserts_pass exit=0
