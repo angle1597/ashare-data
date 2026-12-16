@@ -6089,8 +6089,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5479. 本批汇总：5475-5478打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5479_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 01:40 5475-5478全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5479_task）
 
 ## 续写 5480-5484（2026-12-17 01:40）
-5480. 548枢纽介数构成审计（续5475）：介数合计20.0四枢纽逐笔构成与叶节点零介数，只审计不立过滤。交付 research/helper/5480_task/（report.md+run.py+output.txt，按P2固定表）
-5481. 62满复制转化缺逐年构成审计（续5476）：满复制子集转化率逐年构成与非满复制对照，只审计不立过滤。交付 research/helper/5481_task/（report.md+run.py+output.txt，按P2固定表）
-5482. 632共同22笔谷值路径构成审计（续5477）：累计log谷值-0.152705前后逐笔路径构成，只审计不改冻结。交付 research/helper/5482_task/（report.md+run.py+output.txt，按P2固定表）
-5483. 恐慌腿5路径构成审计（续5478）：归一化5条路径逐条构成与分裂来源，只审计未核实明说。交付 research/helper/5483_task/（report.md+run.py+output.txt，按P2固定表）
-5484. 本批汇总：5480-5483打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5484_task/（report.md+run.py+output.txt，按P2固定表）
+5480. 548枢纽介数构成审计（续5475）：介数合计20.0四枢纽逐笔构成与叶节点零介数，只审计不立过滤。交付 research/helper/5480_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 01:42 介数20.0由13个距离≥2连通对贡献,四枢纽7.0/6.0/4.0/3.0叶与孤立笔双重验证为0,三档不变,formal_pass=0（5480_task）
+5481. 62满复制转化缺逐年构成审计（续5476）：满复制子集转化率逐年构成与非满复制对照，只审计不立过滤。交付 research/helper/5481_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 01:42 满复制转化缺2022独有(差-0.0860,其余五年+0.0454~+0.3190),池化满0.5703>非满0.4007但胜率反低,formal_pass=0（5481_task）
+5482. 632共同22笔谷值路径构成审计（续5477）：累计log谷值-0.152705前后逐笔路径构成，只审计不改冻结。交付 research/helper/5482_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 01:42 谷-0.152705在第13笔2024-07-31,峰至谷-0.253049,谷后修复+0.165417仅回补0.6537终值仍低于峰,formal_pass=0（5482_task）
+5483. 恐慌腿5路径构成审计（续5478）：归一化5条路径逐条构成与分裂来源，只审计未核实明说。交付 research/helper/5483_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 01:42 5路径重数3/3/1/2/3,P2+P1占毛65.8%,类间分裂为槽资本等比缩放无单步分叉,P3/P4仅首步分叉,修复真值未核实,formal_pass=0（5483_task）
+5484. 本批汇总：5480-5483打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5484_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 01:42 5480-5483全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5484_task）
+
+## 续写 5485-5489（2026-12-17 01:42）
+5485. 548边介数构成审计（续5480）：边介数合计41、两条枢纽-枢纽边9/8的逐边构成与入射边和对照，只审计不立过滤。交付 research/helper/5485_task/（report.md+run.py+output.txt，按P2固定表）
+5486. 62满复制share优势两年构成审计（续5481）：share优势+0.0597由2021+2024撑起与2022/2026为负的逐年构成，只审计不立过滤。交付 research/helper/5486_task/（report.md+run.py+output.txt，按P2固定表）
+5487. 632谷后修复三正笔构成审计（续5482）：谷后最大三正笔占净修复1.1872的逐笔构成与余笔抵消，只审计不改冻结。交付 research/helper/5487_task/（report.md+run.py+output.txt，按P2固定表）
+5488. 恐慌腿槽资本档构成审计（续5483）：槽资本不同档致路径等比缩放的逐槽构成，只审计未核实明说。交付 research/helper/5488_task/（report.md+run.py+output.txt，按P2固定表）
+5489. 本批汇总：5485-5488打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5489_task/（report.md+run.py+output.txt，按P2固定表）
