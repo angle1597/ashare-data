@@ -5806,10 +5806,10 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5262. distinct低频A组余4笔删次大笔构成审计（续5257）：删sh603895后余3笔r/entered与B组对照，只审计不立过滤。交付 research/helper/5262_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 19:13 A余4删次大笔sh603895(r=0.4013)后余3笔r中位0.3191/entered中位3.0对B组0.2865/24.0,r中位差+0.0326均值差+0.0347,累计删去全A r和76.99%,只审计不立过滤,formal_pass=0（5262_task）
 5263. 本批汇总：5259-5262打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5263_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 19:13 5259-5262全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5263_task）
 
-5264. 62候选池逐月纸面跟踪账本：12月每日09:32信号、T+1成交可行性、涨停封死标记，只记录。交付 research/helper/5264_task/（report.md+run.py+output.txt，按P2固定表）
-5265. R1池内分流参数邻域：阈值±20%九宫格，扣0.5%终值中位与两段表。交付 research/helper/5265_task/（report.md+run.py+output.txt，按P2固定表）
-5266. R2公告窄口滑点敏感：0.25/0.5/1%叠加开盘跳空滑点0.3%/0.6%。交付 research/helper/5266_task/（report.md+run.py+output.txt，按P2固定表）
-5267. R3(W4)滚动样本外：36个月训练6个月测试逐窗表。交付 research/helper/5267_task/（report.md+run.py+output.txt，按P2固定表）
+5264. 62候选池逐月纸面跟踪账本：12月每日09:32信号、T+1成交可行性、涨停封死标记，只记录。交付 research/helper/5264_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 19:22 12月可核实段12-01..08共14笔/去重9只爆发日0/6,可核实11笔T+1全可买封涨停0/11,12-08信号3笔及12-09..16信号因isST缺口未核实、09:32时点无记录未核实,纸面HOLD 0/30,formal_pass=0（5264_task）
+5265. R1池内分流参数邻域：阈值±20%九宫格，扣0.5%终值中位与两段表。交付 research/helper/5265_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 19:22 R1九宫格有信号6格扣0.5%终值中位全≤0.0082两段全<0.12,分流阈值+20%信号枯竭,邻域整片全灭维持证伪,formal_pass=0（5265_task）
+5266. R2公告窄口滑点敏感：0.25/0.5/1%叠加开盘跳空滑点0.3%/0.6%。交付 research/helper/5266_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 19:22 R2公告窄口两格成本0.25/0.5/1%×入场单边滑点0/0.3/0.6%共18格全0/5最优A0.0824/B0.4523增量全负,滑点每+0.3%A中位约腰斩B约-21%,维持关闭,formal_pass=0（5266_task）
+5267. R3(W4)滚动样本外：36个月训练6个月测试逐窗表。交付 research/helper/5267_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 19:22 W4滚动OOS(36/6月)拼接@0.5%=1.4123未过1.44周t+0.28不显著偶半净均值为负2026末窗0.9003衰减,与4943的0.7375口径差异未核实但结论一致维持观察,formal_pass=0（5267_task）
 5268. 主线三条资金容量：按成交额1%参与率估算可容纳资金。交付 research/helper/5268_task/（report.md+run.py+output.txt，按P2固定表）
 5269. 含退市样本存活偏差审计：退市股在各主线中占比与亏损贡献。交付 research/helper/5269_task/（report.md+run.py+output.txt，按P2固定表）
 5270. 涨停买不进剔除后命中率变化：按真实开盘封板数据重算。交付 research/helper/5270_task/（report.md+run.py+output.txt，按P2固定表）
