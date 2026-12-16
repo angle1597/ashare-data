@@ -1,0 +1,462 @@
+SHA GATE PASSED v2
+panel T=1500 N=3446 2020-09-28..2026-12-08 entry window 2021-01-04..2026-11-30
+62 cand_instances=6258 pooled_trades=27432 median=2.7307
+
+62 weekly n=278 mean=+0.006220 sd=0.055500 t=+1.8687
+rho lag1-8 +0.5146 +0.1896 +0.1223 +0.0282 -0.0997 -0.0889 -0.0754 -0.0830
+Wlog rho1-4 +0.5176 +0.1860 +0.1127 +0.0217 corr(Wk,Wlog)=0.9956 maxabsdiff=5.55e-17
+lag1 avg_shared_hold_days_per_crosspair mean=5.120 med=5.203 same_stock_crosspair_share=0.0882 stock_repeat_share_of_later_week=0.4631
+lag2 avg_shared_hold_days_per_crosspair mean=1.096 med=0.897 same_stock_crosspair_share=0.0325 stock_repeat_share_of_later_week=0.2282
+lag3 avg_shared_hold_days_per_crosspair mean=0.047 med=0.000 same_stock_crosspair_share=0.0155 stock_repeat_share_of_later_week=0.1185
+gap1 share=0.9531 events/week med=18 mean=22.51 max=81
+decomp lag1 pairs=277 rho_log=+0.5176 numerator_terms_share shared_shared=+0.8569(rho_contrib=+0.4435) shared_non=+0.0125(rho_contrib=+0.0064) non_shared=+0.0653(rho_contrib=+0.0338) non_non=+0.0654(rho_contrib=+0.0339)
+decomp lag1 var_share shared_earlier=0.6095 shared_later=0.6974 corr_shared_pair=+0.6827 corr_nonpair=+0.0876
+decomp lag2 pairs=276 rho_log=+0.1860 numerator_terms_share shared_shared=+0.4430(rho_contrib=+0.0824) shared_non=-0.0647(rho_contrib=-0.0120) non_shared=-0.0680(rho_contrib=-0.0127) non_non=+0.6897(rho_contrib=+0.1283)
+decomp lag2 var_share shared_earlier=0.2072 shared_later=0.2382 corr_shared_pair=+0.3736 corr_nonpair=+0.1404
+decomp lag3 pairs=275 rho_log=+0.1127 numerator_terms_share shared_shared=+0.0494(rho_contrib=+0.0056) shared_non=-0.0339(rho_contrib=-0.0038) non_shared=-0.0515(rho_contrib=-0.0058) non_non=+1.0360(rho_contrib=+0.1168)
+decomp lag3 var_share shared_earlier=0.0152 shared_later=0.0083 corr_shared_pair=+0.5011 corr_nonpair=+0.1165
+decomp lag4 pairs=274 rho_log=+0.0217 numerator_terms_share shared_shared=+0.0000(rho_contrib=+0.0000) shared_non=+0.0000(rho_contrib=+0.0000) non_shared=+0.0000(rho_contrib=+0.0000) non_non=+1.0000(rho_contrib=+0.0217)
+decomp lag4 var_share shared_earlier=0.0000 shared_later=0.0000 corr_shared_pair=+nan corr_nonpair=+0.0220
+factor sig_m=0.01327 sig_e=0.02498 sig_m2_share_of_stock_var=0.2200
+mech var mean market=0.001519 idio=0.001215 total=0.002735 observed Wlog var=0.003078 ratio_mech/obs=0.8883
+mech lag1 rho_mech_total=+0.4555 market_part=+0.3297 idio_samestock_part=+0.1259 rho_obs_log=+0.5176 excess_obs_minus_mech=+0.0620
+mech lag2 rho_mech_total=+0.0824 market_part=+0.0706 idio_samestock_part=+0.0119 rho_obs_log=+0.1860 excess_obs_minus_mech=+0.1036
+mech lag3 rho_mech_total=+0.0034 market_part=+0.0030 idio_samestock_part=+0.0004 rho_obs_log=+0.1127 excess_obs_minus_mech=+0.1093
+mech lag4 rho_mech_total=+0.0000 market_part=+0.0000 idio_samestock_part=+0.0000 rho_obs_log=+0.0217 excess_obs_minus_mech=+0.0217
+
+== 5558 asserts vs 5553 ==
+assert rho1=0.5146 rho2=0.1896 rho3=0.1223 N_eff NW4=129.2 NW8=126.6
+assert mech lag1 rho_mech=+0.4555 excess_log=+0.0620
+assert mech lag2 rho_mech=+0.0824 excess_log=+0.1036
+assert mech lag3 rho_mech=+0.0034 excess_log=+0.1093
+assert mech lag4 rho_mech=+0.0000 excess_log=+0.0217
+
+== source 1: market component vs residual component (Wlog = M + I) ==
+var shares M=0.4917 I=0.4137 2covMI/var=0.0946 corr(M,I)=+0.1049
+lag1 rho_log=+0.5176 contrib MM=+0.2689 II=+0.1791 MI=-0.0089 IM=+0.0784 | rho_M=+0.5470 rho_I=+0.4330
+lag2 rho_log=+0.1860 contrib MM=+0.0515 II=+0.0405 MI=-0.0063 IM=+0.1004 | rho_M=+0.1047 rho_I=+0.0978
+lag3 rho_log=+0.1127 contrib MM=+0.0181 II=-0.0141 MI=+0.0124 IM=+0.0963 | rho_M=+0.0368 rho_I=-0.0341
+lag4 rho_log=+0.0217 contrib MM=+0.0086 II=-0.0318 MI=-0.0125 IM=+0.0574 | rho_M=+0.0174 rho_I=-0.0768
+
+== 5563: 2024+2026 concentration composition (audit only) ==
+
+-- lag2 rho_log=+0.1860 pairs=276 share2024+2026(earlier-yr)=0.8737 share2024+2026(later-yr)=0.8487 boundary_pairs(yr_e!=yr_l)=10 boundary_share=+0.0147
+lag2 BY-YEAR(earlier): yr pairs share rho_contrib pos_share meanprod/var top1share top3share | comp rho_contrib MM II MI IM | IM_share_of_yearprod
+lag2 yr2021 pairs=39 share=-0.0894 rho_contrib=-0.0166 pos_share=0.4359 meanprod/var=-0.1186 top1=+0.0186 top3=+0.0431 | +0.0009 -0.0070 -0.0022 -0.0083 | IM/yrprod=+0.4995
+lag2 yr2022 pairs=50 share=+0.1037 rho_contrib=+0.0193 pos_share=0.5200 meanprod/var=+0.1073 top1=+0.0376 top3=+0.0980 | -0.0038 +0.0026 -0.0123 +0.0328 | IM/yrprod=+1.7007
+lag2 yr2023 pairs=49 share=+0.0209 rho_contrib=+0.0039 pos_share=0.5510 meanprod/var=+0.0220 top1=+0.0238 top3=+0.0590 | +0.0017 +0.0043 -0.0016 -0.0005 | IM/yrprod=-0.1327
+lag2 yr2024 pairs=43 share=+0.4231 rho_contrib=+0.0787 pos_share=0.7209 meanprod/var=+0.5089 top1=+0.0757 top3=+0.2217 | +0.0225 +0.0108 -0.0028 +0.0481 | IM/yrprod=+0.6116
+lag2 yr2025 pairs=52 share=+0.0911 rho_contrib=+0.0170 pos_share=0.6923 meanprod/var=+0.0906 top1=+0.0255 top3=+0.0685 | +0.0095 +0.0018 +0.0092 -0.0037 | IM/yrprod=-0.2158
+lag2 yr2026 pairs=43 share=+0.4506 rho_contrib=+0.0838 pos_share=0.6512 meanprod/var=+0.5419 top1=+0.1336 top3=+0.2658 | +0.0206 +0.0279 +0.0033 +0.0319 | IM/yrprod=+0.3809
+lag2 comp tot rho_contrib_total=+0.1860 contrib_2024+2026=+0.1625 contrib_rest=+0.0235 share_of_own_total_in2426=+0.8737 share_of_grand_numerator_from2426=+0.8737
+lag2 comp MM rho_contrib_total=+0.0515 contrib_2024+2026=+0.0432 contrib_rest=+0.0083 share_of_own_total_in2426=+0.8387 share_of_grand_numerator_from2426=+0.2321
+lag2 comp II rho_contrib_total=+0.0405 contrib_2024+2026=+0.0387 contrib_rest=+0.0017 share_of_own_total_in2426=+0.9573 share_of_grand_numerator_from2426=+0.2083
+lag2 comp MI rho_contrib_total=-0.0063 contrib_2024+2026=+0.0005 contrib_rest=-0.0069 share_of_own_total_in2426=-0.0853 share_of_grand_numerator_from2426=+0.0029
+lag2 comp IM rho_contrib_total=+0.1004 contrib_2024+2026=+0.0801 contrib_rest=+0.0203 share_of_own_total_in2426=+0.7975 share_of_grand_numerator_from2426=+0.4304
+lag2 quad ALL ++:n=92,share=+0.9071 --:n=73,share=+1.0018 +-:n=56,share=-0.5056 -+:n=55,share=-0.4033
+lag2 quad 2024 ++:n=15,share=+0.3359 --:n=16,share=+0.2973 +-:n=6,share=-0.1517 -+:n=6,share=-0.0583
+lag2 quad 2026 ++:n=9,share=+0.1093 --:n=19,share=+0.4687 +-:n=8,share=-0.0610 -+:n=7,share=-0.0665
+lag2 quad 2024+2026 ++:n=24,share=+0.4452 --:n=35,share=+0.7660 +-:n=14,share=-0.2127 -+:n=13,share=-0.1248
+lag2 quad rest ++:n=68,share=+0.4618 --:n=38,share=+0.2358 +-:n=42,share=-0.2929 -+:n=42,share=-0.2785
+lag2 earlier_absW_quintile1 n=55 share=+0.0061 share2426within=-0.5211
+lag2 earlier_absW_quintile2 n=55 share=+0.0652 share2426within=-0.0944
+lag2 earlier_absW_quintile3 n=55 share=+0.0695 share2426within=+0.9201
+lag2 earlier_absW_quintile4 n=55 share=+0.2759 share2426within=+0.9092
+lag2 earlier_absW_quintile5 n=56 share=+0.5833 share2426within=+0.9742
+lag2 pairs_to_reach_0.5_of_net_numerator=7
+lag2 pairs_to_reach_0.8_of_net_numerator=14
+lag2 pairs_to_reach_1.0_of_net_numerator=21
+lag2 positive_pairs=165 pos_sum/net=1.9089 HHI_pos=0.0204 eff_pairs=49.1 | 2024+2026 pos_pairs=59 pos_sum2426/pos_sum_all=0.6345 HHI2426=0.0432 eff_pairs2426=23.1
+lag2 2024Q1 pairs=8 share=+0.1324 rho_contrib=+0.0246 pos_share=0.7500 top1share=+0.0750 top3share=+0.1437 MM=+0.0013 II=+0.0059 MI=-0.0144 IM=+0.0319 pairdel_rho_ex_thisQ=+0.1614
+lag2 2024Q2 pairs=10 share=+0.0598 rho_contrib=+0.0111 pos_share=0.8000 top1share=+0.0349 top3share=+0.0577 MM=+0.0110 II=-0.0008 MI=+0.0007 IM=+0.0003 pairdel_rho_ex_thisQ=+0.1749
+lag2 2024Q3 pairs=13 share=+0.0698 rho_contrib=+0.0130 pos_share=0.5385 top1share=+0.0710 top3share=+0.1173 MM=+0.0085 II=+0.0009 MI=-0.0044 IM=+0.0081 pairdel_rho_ex_thisQ=+0.1730
+lag2 2024Q4 pairs=12 share=+0.1610 rho_contrib=+0.0300 pos_share=0.8333 top1share=+0.0757 top3share=+0.1755 MM=+0.0018 II=+0.0049 MI=+0.0154 IM=+0.0079 pairdel_rho_ex_thisQ=+0.1561
+lag2 2026Q1 pairs=12 share=+0.0864 rho_contrib=+0.0161 pos_share=0.6667 top1share=+0.0303 top3share=+0.0688 MM=-0.0010 II=+0.0106 MI=-0.0020 IM=+0.0085 pairdel_rho_ex_thisQ=+0.1700
+lag2 2026Q2 pairs=13 share=+0.2835 rho_contrib=+0.0527 pos_share=0.4615 top1share=+0.1336 top3share=+0.2658 MM=+0.0159 II=+0.0144 MI=+0.0065 IM=+0.0159 pairdel_rho_ex_thisQ=+0.1333
+lag2 2026Q3 pairs=13 share=+0.0609 rho_contrib=+0.0113 pos_share=0.7692 top1share=+0.0422 top3share=+0.0828 MM=+0.0018 II=+0.0040 MI=+0.0054 IM=+0.0001 pairdel_rho_ex_thisQ=+0.1747
+lag2 2026Q4 pairs=5 share=+0.0198 rho_contrib=+0.0037 pos_share=0.8000 top1share=+0.0240 top3share=+0.0422 MM=+0.0040 II=-0.0011 MI=-0.0066 IM=+0.0074 pairdel_rho_ex_thisQ=+0.1823
+lag2 top_months(earlier) 2026-05:share=+0.2695,n=4,pos=1.00 2024-01:share=+0.1532,n=5,pos=1.00 2024-10:share=+0.1085,n=4,pos=1.00 2024-09:share=+0.1000,n=5,pos=0.80 2026-03:share=+0.0648,n=5,pos=1.00 2026-07:share=+0.0523,n=4,pos=0.75
+lag2 bottom_months(earlier) 2026-04:share=-0.0190,n=4,pos=0.00 2024-03:share=-0.0208,n=3,pos=0.33 2024-07:share=-0.0226,n=5,pos=0.40
+lag2 top_nonoverlap_4pair_windows (2026, 20)..(2026, 23):share=+0.3043 (2024, 1)..(2024, 4):share=+0.1455 (2024, 39)..(2024, 42):share=+0.1325 (2024, 50)..(2025, 1):share=+0.1034 (2026, 9)..(2026, 12):share=+0.0832 sum_top5=+0.7688 windows_in2426=5
+lag2 yr2024 chrono_half_reached_at_pair=28/43 earlier_week=(2024, 37) cum_share_at_hit=+0.2140 year_share=+0.4231
+lag2 yr2026 chrono_half_reached_at_pair=21/43 earlier_week=(2026, 22) cum_share_at_hit=+0.3400 year_share=+0.4506
+lag2 TOP15 pairs: earlier_week later_week share W_e W_l M_e I_l count_e count_l
+lag2 top (2026, 22)->(2026, 24) share=+0.1336 W_e=-0.2168 W_l=-0.0876 M_e=-0.0679 I_l=-0.0547 IMshare=+0.0265 cnt_e=6 cnt_l=9
+lag2 top (2024, 50)->(2024, 52) share=+0.0757 W_e=-0.1567 W_l=-0.0661 M_e=-0.0640 I_l=+0.0031 IMshare=+0.0017 cnt_e=6 cnt_l=7
+lag2 top (2024, 2)->(2024, 4) share=+0.0750 W_e=-0.0290 W_l=-0.3213 M_e=-0.0647 I_l=-0.1436 IMshare=+0.0613 cnt_e=10 cnt_l=2
+lag2 top (2026, 20)->(2026, 22) share=+0.0749 W_e=-0.0459 W_l=-0.2168 M_e=-0.0549 I_l=-0.1488 IMshare=+0.0538 cnt_e=25 cnt_l=6
+lag2 top (2024, 37)->(2024, 39) share=+0.0710 W_e=+0.1308 W_l=+0.0989 M_e=+0.1516 I_l=+0.0017 IMshare=-0.0054 cnt_e=31 cnt_l=40
+lag2 top (2024, 42)->(2024, 44) share=+0.0581 W_e=+0.1308 W_l=+0.0823 M_e=+0.0773 I_l=+0.0343 IMshare=+0.0131 cnt_e=15 cnt_l=16
+lag2 top (2026, 21)->(2026, 23) share=+0.0573 W_e=-0.0417 W_l=-0.1788 M_e=-0.0487 I_l=-0.1523 IMshare=+0.0488 cnt_e=8 cnt_l=1
+lag2 top (2024, 39)->(2024, 41) share=+0.0444 W_e=+0.0989 W_l=+0.0844 M_e=+0.0972 I_l=+0.0650 IMshare=+0.0352 cnt_e=40 cnt_l=20
+lag2 top (2026, 30)->(2026, 32) share=+0.0422 W_e=+0.1229 W_l=+0.0654 M_e=+0.0685 I_l=+0.0614 IMshare=+0.0233 cnt_e=2 cnt_l=7
+lag2 top (2024, 47)->(2024, 49) share=+0.0416 W_e=+0.0995 W_l=+0.0792 M_e=+0.0401 I_l=+0.0773 IMshare=+0.0177 cnt_e=8 cnt_l=5
+lag2 top (2026, 23)->(2026, 25) share=+0.0385 W_e=-0.1788 W_l=-0.0256 M_e=-0.0266 I_l=+0.0132 IMshare=-0.0010 cnt_e=1 cnt_l=11
+lag2 top (2022, 3)->(2022, 6) share=+0.0376 W_e=-0.1719 W_l=-0.0260 M_e=-0.0536 I_l=-0.0317 IMshare=+0.0131 cnt_e=1 cnt_l=10
+lag2 top (2024, 3)->(2024, 5) share=+0.0356 W_e=-0.0858 W_l=-0.0534 M_e=-0.0922 I_l=-0.0977 IMshare=+0.0608 cnt_e=5 cnt_l=1
+lag2 top (2024, 16)->(2024, 18) share=+0.0349 W_e=+0.1526 W_l=+0.0456 M_e=+0.0686 I_l=+0.0320 IMshare=+0.0106 cnt_e=14 cnt_l=8
+lag2 top (2024, 1)->(2024, 3) share=+0.0332 W_e=-0.0494 W_l=-0.0858 M_e=-0.0500 I_l=+0.0064 IMshare=+0.0003 cnt_e=6 cnt_l=5
+
+-- lag3 rho_log=+0.1127 pairs=275 share2024+2026(earlier-yr)=0.9651 share2024+2026(later-yr)=0.9309 boundary_pairs(yr_e!=yr_l)=15 boundary_share=-0.0160
+lag3 BY-YEAR(earlier): yr pairs share rho_contrib pos_share meanprod/var top1share top3share | comp rho_contrib MM II MI IM | IM_share_of_yearprod
+lag3 yr2021 pairs=39 share=-0.0585 rho_contrib=-0.0066 pos_share=0.5641 meanprod/var=-0.0470 top1=+0.0592 top3=+0.1032 | +0.0011 -0.0005 -0.0025 -0.0047 | IM/yrprod=+0.7112
+lag3 yr2022 pairs=50 share=+0.0504 rho_contrib=+0.0057 pos_share=0.5400 meanprod/var=+0.0316 top1=+0.0584 top3=+0.1236 | -0.0022 -0.0067 +0.0030 +0.0116 | IM/yrprod=+2.0356
+lag3 yr2023 pairs=49 share=-0.0402 rho_contrib=-0.0045 pos_share=0.5306 meanprod/var=-0.0257 top1=+0.0179 top3=+0.0475 | +0.0012 -0.0016 -0.0037 -0.0005 | IM/yrprod=+0.1165
+lag3 yr2024 pairs=43 share=+0.4953 rho_contrib=+0.0558 pos_share=0.6047 meanprod/var=+0.3609 top1=+0.1933 top3=+0.4070 | +0.0055 -0.0085 +0.0004 +0.0584 | IM/yrprod=+1.0460
+lag3 yr2025 pairs=52 share=+0.0832 rho_contrib=+0.0094 pos_share=0.6538 meanprod/var=+0.0501 top1=+0.0686 top3=+0.1539 | +0.0023 +0.0032 +0.0015 +0.0025 | IM/yrprod=+0.2623
+lag3 yr2026 pairs=42 share=+0.4699 rho_contrib=+0.0530 pos_share=0.6667 meanprod/var=+0.3505 top1=+0.1027 top3=+0.2273 | +0.0102 -0.0001 +0.0137 +0.0291 | IM/yrprod=+0.5502
+lag3 comp tot rho_contrib_total=+0.1127 contrib_2024+2026=+0.1088 contrib_rest=+0.0039 share_of_own_total_in2426=+0.9651 share_of_grand_numerator_from2426=+0.9651
+lag3 comp MM rho_contrib_total=+0.0181 contrib_2024+2026=+0.0157 contrib_rest=+0.0023 share_of_own_total_in2426=+0.8703 share_of_grand_numerator_from2426=+0.1396
+lag3 comp II rho_contrib_total=-0.0141 contrib_2024+2026=-0.0086 contrib_rest=-0.0055 share_of_own_total_in2426=+0.6089 share_of_grand_numerator_from2426=-0.0762
+lag3 comp MI rho_contrib_total=+0.0124 contrib_2024+2026=+0.0141 contrib_rest=-0.0017 share_of_own_total_in2426=+1.1374 share_of_grand_numerator_from2426=+0.1252
+lag3 comp IM rho_contrib_total=+0.0963 contrib_2024+2026=+0.0875 contrib_rest=+0.0088 share_of_own_total_in2426=+0.9086 share_of_grand_numerator_from2426=+0.7765
+lag3 quad ALL ++:n=91,share=+1.4262 --:n=72,share=+1.2820 +-:n=57,share=-0.9669 -+:n=55,share=-0.7413
+lag3 quad 2024 ++:n=13,share=+0.4996 --:n=13,share=+0.4413 +-:n=8,share=-0.3651 -+:n=9,share=-0.0806
+lag3 quad 2026 ++:n=9,share=+0.1596 --:n=19,share=+0.5168 +-:n=8,share=-0.0824 -+:n=6,share=-0.1241
+lag3 quad 2024+2026 ++:n=22,share=+0.6592 --:n=32,share=+0.9581 +-:n=16,share=-0.4475 -+:n=15,share=-0.2047
+lag3 quad rest ++:n=69,share=+0.7670 --:n=40,share=+0.3238 +-:n=41,share=-0.5193 -+:n=40,share=-0.5366
+lag3 earlier_absW_quintile1 n=55 share=+0.0126 share2426within=-0.5219
+lag3 earlier_absW_quintile2 n=55 share=+0.0847 share2426within=+0.2342
+lag3 earlier_absW_quintile3 n=55 share=+0.3248 share2426within=+0.6585
+lag3 earlier_absW_quintile4 n=55 share=+0.4901 share2426within=+0.7671
+lag3 earlier_absW_quintile5 n=55 share=+0.0877 share2426within=+4.1259
+lag3 pairs_to_reach_0.5_of_net_numerator=4
+lag3 pairs_to_reach_0.8_of_net_numerator=9
+lag3 pairs_to_reach_1.0_of_net_numerator=12
+lag3 positive_pairs=163 pos_sum/net=2.7082 HHI_pos=0.0195 eff_pairs=51.4 | 2024+2026 pos_pairs=54 pos_sum2426/pos_sum_all=0.5972 HHI2426=0.0437 eff_pairs2426=22.9
+lag3 2024Q1 pairs=8 share=+0.2785 rho_contrib=+0.0314 pos_share=0.6250 top1share=+0.1933 top3share=+0.2851 MM=+0.0081 II=-0.0049 MI=-0.0001 IM=+0.0282 pairdel_rho_ex_thisQ=+0.0813
+lag3 2024Q2 pairs=10 share=+0.0017 rho_contrib=+0.0002 pos_share=0.6000 top1share=+0.0313 top3share=+0.0527 MM=+0.0065 II=-0.0025 MI=-0.0029 IM=-0.0009 pairdel_rho_ex_thisQ=+0.1125
+lag3 2024Q3 pairs=13 share=+0.2175 rho_contrib=+0.0245 pos_share=0.5385 top1share=+0.1172 top3share=+0.2529 MM=+0.0051 II=-0.0052 MI=+0.0025 IM=+0.0221 pairdel_rho_ex_thisQ=+0.0882
+lag3 2024Q4 pairs=12 share=-0.0024 rho_contrib=-0.0003 pos_share=0.6667 top1share=+0.0716 top3share=+0.1776 MM=-0.0142 II=+0.0040 MI=+0.0009 IM=+0.0090 pairdel_rho_ex_thisQ=+0.1130
+lag3 2026Q1 pairs=12 share=+0.1254 rho_contrib=+0.0141 pos_share=0.7500 top1share=+0.0425 top3share=+0.0998 MM=-0.0015 II=+0.0069 MI=-0.0016 IM=+0.0102 pairdel_rho_ex_thisQ=+0.0986
+lag3 2026Q2 pairs=13 share=+0.2024 rho_contrib=+0.0228 pos_share=0.6154 top1share=+0.1027 top3share=+0.2273 MM=+0.0095 II=-0.0117 MI=+0.0159 IM=+0.0090 pairdel_rho_ex_thisQ=+0.0899
+lag3 2026Q3 pairs=13 share=+0.1435 rho_contrib=+0.0162 pos_share=0.6923 top1share=+0.0387 top3share=+0.1047 MM=+0.0032 II=+0.0060 MI=+0.0021 IM=+0.0049 pairdel_rho_ex_thisQ=+0.0965
+lag3 2026Q4 pairs=4 share=-0.0014 rho_contrib=-0.0002 pos_share=0.5000 top1share=+0.0278 top3share=+0.0323 MM=-0.0010 II=-0.0013 MI=-0.0028 IM=+0.0049 pairdel_rho_ex_thisQ=+0.1129
+lag3 top_months(earlier) 2024-01:share=+0.2918,n=5,pos=1.00 2026-05:share=+0.2555,n=4,pos=1.00 2024-09:share=+0.1944,n=5,pos=0.80 2024-10:share=+0.1893,n=4,pos=1.00 2026-02:share=+0.0766,n=3,pos=0.67 2026-07:share=+0.0538,n=4,pos=0.75
+lag3 bottom_months(earlier) 2026-04:share=-0.0494,n=4,pos=0.25 2024-04:share=-0.0577,n=3,pos=0.33 2024-11:share=-0.2017,n=4,pos=0.50
+lag3 top_nonoverlap_4pair_windows (2024, 1)..(2024, 4):share=+0.2859 (2024, 38)..(2024, 41):share=+0.2752 (2026, 19)..(2026, 22):share=+0.2555 (2024, 42)..(2024, 45):share=+0.1522 (2026, 7)..(2026, 11):share=+0.1079 sum_top5=+1.0767 windows_in2426=5
+lag3 yr2024 chrono_half_reached_at_pair=4/43 earlier_week=(2024, 4) cum_share_at_hit=+0.2859 year_share=+0.4953
+lag3 yr2026 chrono_half_reached_at_pair=20/42 earlier_week=(2026, 21) cum_share_at_hit=+0.2534 year_share=+0.4699
+lag3 TOP15 pairs: earlier_week later_week share W_e W_l M_e I_l count_e count_l
+lag3 top (2024, 1)->(2024, 4) share=+0.1933 W_e=-0.0494 W_l=-0.3213 M_e=-0.0500 I_l=-0.1436 IMshare=+0.0781 cnt_e=6 cnt_l=2
+lag3 top (2024, 39)->(2024, 42) share=+0.1172 W_e=+0.0989 W_l=+0.1308 M_e=+0.0972 I_l=+0.0535 IMshare=+0.0465 cnt_e=40 cnt_l=15
+lag3 top (2026, 20)->(2026, 23) share=+0.1027 W_e=-0.0459 W_l=-0.1788 M_e=-0.0549 I_l=-0.1523 IMshare=+0.0908 cnt_e=25 cnt_l=1
+lag3 top (2024, 38)->(2024, 41) share=+0.0965 W_e=+0.1280 W_l=+0.0844 M_e=+0.1645 I_l=+0.0650 IMshare=+0.0984 cnt_e=15 cnt_l=20
+lag3 top (2026, 22)->(2026, 25) share=+0.0764 W_e=-0.2168 W_l=-0.0256 M_e=-0.0679 I_l=+0.0132 IMshare=-0.0041 cnt_e=6 cnt_l=11
+lag3 top (2024, 44)->(2024, 47) share=+0.0716 W_e=+0.0823 W_l=+0.0995 M_e=+0.0480 I_l=+0.0593 IMshare=+0.0259 cnt_e=16 cnt_l=8
+lag3 top (2024, 4)->(2024, 11) share=+0.0689 W_e=-0.3213 W_l=-0.0129 M_e=-0.1777 I_l=+0.0011 IMshare=+0.0114 cnt_e=2 cnt_l=19
+lag3 top (2025, 28)->(2025, 31) share=+0.0686 W_e=+0.0615 W_l=+0.1296 M_e=+0.0304 I_l=+0.1023 IMshare=+0.0300 cnt_e=13 cnt_l=14
+lag3 top (2025, 15)->(2025, 18) share=+0.0639 W_e=+0.0929 W_l=+0.0793 M_e=+0.0536 I_l=+0.0296 IMshare=+0.0124 cnt_e=13 cnt_l=9
+lag3 top (2024, 41)->(2024, 44) share=+0.0599 W_e=+0.0844 W_l=+0.0823 M_e=+0.0194 I_l=+0.0343 IMshare=+0.0054 cnt_e=20 cnt_l=16
+lag3 top (2021, 49)->(2021, 52) share=+0.0592 W_e=+0.0865 W_l=+0.0794 M_e=+0.0258 I_l=+0.0686 IMshare=+0.0164 cnt_e=23 cnt_l=17
+lag3 top (2022, 51)->(2023, 2) share=+0.0584 W_e=+0.0555 W_l=+0.1242 M_e=+0.0270 I_l=+0.0784 IMshare=+0.0199 cnt_e=15 cnt_l=26
+lag3 top (2026, 21)->(2026, 24) share=+0.0482 W_e=-0.0417 W_l=-0.0876 M_e=-0.0487 I_l=-0.0547 IMshare=+0.0313 cnt_e=8 cnt_l=9
+lag3 top (2024, 42)->(2024, 45) share=+0.0460 W_e=+0.1308 W_l=+0.0433 M_e=+0.0773 I_l=+0.0550 IMshare=+0.0382 cnt_e=15 cnt_l=21
+lag3 top (2026, 9)->(2026, 12) share=+0.0425 W_e=-0.0206 W_l=-0.1396 M_e=-0.0102 I_l=-0.0924 IMshare=+0.0105 cnt_e=36 cnt_l=2
+
+== yearly scale check: is concentration just variance scale? ==
+yr2021 weeks=39 Wlog_mean=+0.0168 Wlog_sd=0.0389 mean_absW=0.0329 M_sd=0.0226 I_sd=0.0325 cand_count_mean=18.26 cand_count_med=15
+yr2022 weeks=50 Wlog_mean=-0.0000 Wlog_sd=0.0495 mean_absW=0.0376 M_sd=0.0413 I_sd=0.0343 cand_count_mean=27.86 cand_count_med=20
+yr2023 weeks=49 Wlog_mean=+0.0070 Wlog_sd=0.0374 mean_absW=0.0286 M_sd=0.0218 I_sd=0.0236 cand_count_mean=23.80 cand_count_med=19
+yr2024 weeks=43 Wlog_mean=+0.0047 Wlog_sd=0.0861 mean_absW=0.0620 M_sd=0.0640 I_sd=0.0451 cand_count_mean=20.16 cand_count_med=15
+yr2025 weeks=52 Wlog_mean=+0.0243 Wlog_sd=0.0383 mean_absW=0.0368 M_sd=0.0290 I_sd=0.0266 cand_count_mean=24.42 cand_count_med=22
+yr2026 weeks=45 Wlog_mean=-0.0095 Wlog_sd=0.0658 mean_absW=0.0479 M_sd=0.0385 I_sd=0.0484 cand_count_mean=18.89 cand_count_med=15
+lag2 yr2021 within_pair_corr=-0.2549 meanprod/year_var=-0.2473 meanprod/global_var=-0.1186
+lag2 yr2022 within_pair_corr=+0.1279 meanprod/year_var=+0.1373 meanprod/global_var=+0.1073
+lag2 yr2023 within_pair_corr=+0.0533 meanprod/year_var=+0.0495 meanprod/global_var=+0.0220
+lag2 yr2024 within_pair_corr=+0.2170 meanprod/year_var=+0.2164 meanprod/global_var=+0.5089
+lag2 yr2025 within_pair_corr=-0.0314 meanprod/year_var=+0.1940 meanprod/global_var=+0.0906
+lag2 yr2026 within_pair_corr=+0.3048 meanprod/year_var=+0.3939 meanprod/global_var=+0.5419
+lag2 pairdel ex2024 pairs=233 rho_pairdel=+0.1073
+lag2 pairdel ex2026 pairs=233 rho_pairdel=+0.1022
+lag2 pairdel ex2024+2026 pairs=190 rho_pairdel=+0.0235
+lag2 pairdel only2024+2026 pairs=86 rho_pairdel=+0.1625
+lag2 pairdel ex2024Q1 pairs=268 rho_pairdel=+0.1614
+lag3 yr2021 within_pair_corr=-0.0708 meanprod/year_var=-0.0981 meanprod/global_var=-0.0470
+lag3 yr2022 within_pair_corr=+0.0552 meanprod/year_var=+0.0404 meanprod/global_var=+0.0316
+lag3 yr2023 within_pair_corr=-0.0658 meanprod/year_var=-0.0579 meanprod/global_var=-0.0257
+lag3 yr2024 within_pair_corr=+0.1568 meanprod/year_var=+0.1535 meanprod/global_var=+0.3609
+lag3 yr2025 within_pair_corr=-0.1260 meanprod/year_var=+0.1073 meanprod/global_var=+0.0501
+lag3 yr2026 within_pair_corr=+0.1686 meanprod/year_var=+0.2548 meanprod/global_var=+0.3505
+lag3 pairdel ex2024 pairs=232 rho_pairdel=+0.0569
+lag3 pairdel ex2026 pairs=233 rho_pairdel=+0.0598
+lag3 pairdel ex2024+2026 pairs=190 rho_pairdel=+0.0039
+lag3 pairdel only2024+2026 pairs=85 rho_pairdel=+0.1088
+lag3 pairdel ex2024Q1 pairs=267 rho_pairdel=+0.0813
+
+== gross positive/negative cancellation (shares of net numerator) ==
+lag2 gross 2024 pairs=43 net_share=+0.4231 pos_share_of_net=+0.6332 neg_share_of_net=-0.2100 gross_abs_share_of_net=0.8432
+lag2 gross 2026 pairs=43 net_share=+0.4506 pos_share_of_net=+0.5781 neg_share_of_net=-0.1275 gross_abs_share_of_net=0.7056
+lag2 gross 2024+2026 pairs=86 net_share=+0.8737 pos_share_of_net=+1.2112 neg_share_of_net=-0.3375 gross_abs_share_of_net=1.5487
+lag2 gross rest pairs=190 net_share=+0.1263 pos_share_of_net=+0.6977 neg_share_of_net=-0.5714 gross_abs_share_of_net=1.2691
+lag2 top2_months_2024_2026_cum_share=+0.4227 months=2026-05 2024-01
+lag2 top3_months_2024_2026_cum_share=+0.5312 months=2026-05 2024-01 2024-10
+lag2 top4_months_2024_2026_cum_share=+0.6312 months=2026-05 2024-01 2024-10 2024-09
+lag2 top6_months_2024_2026_cum_share=+0.7483 months=2026-05 2024-01 2024-10 2024-09 2026-03 2026-07
+lag3 gross 2024 pairs=43 net_share=+0.4953 pos_share_of_net=+0.9409 neg_share_of_net=-0.4456 gross_abs_share_of_net=1.3866
+lag3 gross 2026 pairs=42 net_share=+0.4699 pos_share_of_net=+0.6764 neg_share_of_net=-0.2066 gross_abs_share_of_net=0.8830
+lag3 gross 2024+2026 pairs=85 net_share=+0.9651 pos_share_of_net=+1.6174 neg_share_of_net=-0.6522 gross_abs_share_of_net=2.2696
+lag3 gross rest pairs=190 net_share=+0.0349 pos_share_of_net=+1.0908 neg_share_of_net=-1.0560 gross_abs_share_of_net=2.1468
+lag3 top2_months_2024_2026_cum_share=+0.5474 months=2024-01 2026-05
+lag3 top3_months_2024_2026_cum_share=+0.7418 months=2024-01 2026-05 2024-09
+lag3 top4_months_2024_2026_cum_share=+0.9311 months=2024-01 2026-05 2024-09 2024-10
+lag3 top6_months_2024_2026_cum_share=+1.0615 months=2024-01 2026-05 2024-09 2024-10 2026-02 2026-07
+NOTE audit only; no filter, no freeze change, no regime label asserted, formal_pass=0
+DONE 5563-REPRO
+
+== 5568: top4-month composition + exclusion (audit only) ==
+
+-- 5568 lag2 REPRO share2024+2026=0.8737 top4_share=0.6312 pairs_to_100pct=21 top4_months=2026-05:+0.2695 2024-01:+0.1532 2024-10:+0.1085 2024-09:+0.1000 top4_overall_months=2026-05:+0.2695 2024-01:+0.1532 2024-10:+0.1085 2024-09:+0.1000
+lag2 MONTH-RANK rank ym pairs share cum_share_ranked rho_contrib pos_share pos_sum/net neg_sum/net gross/net top1pair/net MM II MI IM (rho contrib)
+lag2 rank1 2026-05 n=4 share=+0.2695 cum=+0.2695 rho_c=+0.0501 pos=1.00 pos_sum=+0.2695 neg_sum=+0.0000 gross=0.2695 top1=+0.1336 MM=+0.0103 II=+0.0111 MI=+0.0048 IM=+0.0240
+lag2 rank2 2024-01 n=5 share=+0.1532 cum=+0.4227 rho_c=+0.0285 pos=1.00 pos_sum=+0.1532 neg_sum=+0.0000 gross=0.1532 top1=+0.0750 MM=+0.0020 II=+0.0057 MI=-0.0131 IM=+0.0340
+lag2 rank3 2024-10 n=4 share=+0.1085 cum=+0.5312 rho_c=+0.0202 pos=1.00 pos_sum=+0.1085 neg_sum=+0.0000 gross=0.1085 top1=+0.0581 MM=+0.0033 II=+0.0007 MI=+0.0070 IM=+0.0091
+lag2 rank4 2024-09 n=5 share=+0.1000 cum=+0.6312 rho_c=+0.0186 pos=0.80 pos_sum=+0.1192 neg_sum=-0.0191 gross=0.1383 top1=+0.0710 MM=+0.0116 II=+0.0010 MI=-0.0036 IM=+0.0097
+lag2 rank5 2022-01 n=4 share=+0.0831 cum=+0.7143 rho_c=+0.0155 pos=0.75 pos_sum=+0.0910 neg_sum=-0.0079 gross=0.0989 top1=+0.0376 MM=-0.0005 II=+0.0103 MI=-0.0038 IM=+0.0095
+lag2 rank6 2022-05 n=5 share=+0.0730 cum=+0.7873 rho_c=+0.0136 pos=1.00 pos_sum=+0.0730 neg_sum=+0.0000 gross=0.0730 top1=+0.0298 MM=+0.0065 II=+0.0013 MI=+0.0031 IM=+0.0027
+lag2 rank7 2026-03 n=5 share=+0.0648 cum=+0.8521 rho_c=+0.0121 pos=1.00 pos_sum=+0.0648 neg_sum=+0.0000 gross=0.0648 top1=+0.0303 MM=-0.0008 II=+0.0094 MI=-0.0043 IM=+0.0077
+lag2 rank8 2026-07 n=4 share=+0.0523 cum=+0.9043 rho_c=+0.0097 pos=0.75 pos_sum=+0.0714 neg_sum=-0.0191 gross=0.0905 top1=+0.0422 MM=-0.0060 II=+0.0053 MI=+0.0092 IM=+0.0013
+lag2 rank9 2025-07 n=4 share=+0.0504 cum=+0.9547 rho_c=+0.0094 pos=1.00 pos_sum=+0.0504 neg_sum=+0.0000 gross=0.0504 top1=+0.0161 MM=+0.0023 II=-0.0005 MI=+0.0048 IM=+0.0028
+lag2 rank10 2024-12 n=5 share=+0.0447 cum=+0.9994 rho_c=+0.0083 pos=0.60 pos_sum=+0.1043 neg_sum=-0.0596 gross=0.1639 top1=+0.0757 MM=+0.0049 II=-0.0034 MI=+0.0025 IM=+0.0043
+lag2 rank11 2025-04 n=4 share=+0.0443 cum=+1.0437 rho_c=+0.0082 pos=1.00 pos_sum=+0.0443 neg_sum=+0.0000 gross=0.0443 top1=+0.0255 MM=+0.0042 II=+0.0007 MI=+0.0017 IM=+0.0016
+lag2 rank12 2026-06 n=5 share=+0.0329 cum=+1.0766 rho_c=+0.0061 pos=0.40 pos_sum=+0.0511 neg_sum=-0.0182 gross=0.0694 top1=+0.0385 MM=+0.0066 II=+0.0040 MI=+0.0052 IM=-0.0097
+lag2 rank13 2023-04 n=4 share=+0.0255 cum=+1.1021 rho_c=+0.0047 pos=0.75 pos_sum=+0.0257 neg_sum=-0.0003 gross=0.0260 top1=+0.0238 MM=+0.0001 II=+0.0018 MI=+0.0017 IM=+0.0011
+lag2 rank14 2026-02 n=3 share=+0.0251 cum=+1.1272 rho_c=+0.0047 pos=0.67 pos_sum=+0.0272 neg_sum=-0.0021 gross=0.0293 top1=+0.0208 MM=+0.0010 II=+0.0013 MI=+0.0025 IM=-0.0001
+lag2 rank15 2024-04 n=3 share=+0.0235 cum=+1.1506 rho_c=+0.0044 pos=0.67 pos_sum=+0.0355 neg_sum=-0.0121 gross=0.0476 top1=+0.0349 MM=+0.0002 II=+0.0020 MI=+0.0000 IM=+0.0022
+lag2 rank16 2024-06 n=4 share=+0.0227 cum=+1.1733 rho_c=+0.0042 pos=1.00 pos_sum=+0.0227 neg_sum=+0.0000 gross=0.0227 top1=+0.0101 MM=+0.0048 II=-0.0006 MI=-0.0015 IM=+0.0016
+lag2 rank17 2023-03 n=4 share=+0.0187 cum=+1.1920 rho_c=+0.0035 pos=0.75 pos_sum=+0.0227 neg_sum=-0.0040 gross=0.0267 top1=+0.0118 MM=+0.0003 II=+0.0022 MI=+0.0001 IM=+0.0008
+lag2 rank18 2025-12 n=5 share=+0.0185 cum=+1.2105 rho_c=+0.0034 pos=1.00 pos_sum=+0.0185 neg_sum=+0.0000 gross=0.0185 top1=+0.0124 MM=+0.0047 II=-0.0012 MI=-0.0006 IM=+0.0005
+lag2 rank19 2023-01 n=4 share=+0.0185 cum=+1.2290 rho_c=+0.0034 pos=0.75 pos_sum=+0.0229 neg_sum=-0.0044 gross=0.0272 top1=+0.0183 MM=+0.0018 II=-0.0002 MI=+0.0024 IM=-0.0006
+lag2 rank20 2025-06 n=5 share=+0.0174 cum=+1.2464 rho_c=+0.0032 pos=1.00 pos_sum=+0.0174 neg_sum=+0.0000 gross=0.0174 top1=+0.0080 MM=+0.0018 II=-0.0005 MI=+0.0014 IM=+0.0006
+lag2 rank21 2026-10 n=4 share=+0.0168 cum=+1.2632 rho_c=+0.0031 pos=0.75 pos_sum=+0.0422 neg_sum=-0.0254 gross=0.0676 top1=+0.0240 MM=+0.0031 II=-0.0004 MI=-0.0060 IM=+0.0064
+lag2 rank22 2022-10 n=4 share=+0.0151 cum=+1.2783 rho_c=+0.0028 pos=0.75 pos_sum=+0.0152 neg_sum=-0.0001 gross=0.0152 top1=+0.0105 MM=+0.0007 II=-0.0004 MI=+0.0023 IM=+0.0002
+lag2 rank23 2024-05 n=3 share=+0.0137 cum=+1.2920 rho_c=+0.0025 pos=0.67 pos_sum=+0.0152 neg_sum=-0.0015 gross=0.0168 top1=+0.0127 MM=+0.0060 II=-0.0022 MI=+0.0022 IM=-0.0035
+lag2 rank24 2025-10 n=4 share=+0.0136 cum=+1.3056 rho_c=+0.0025 pos=0.50 pos_sum=+0.0274 neg_sum=-0.0137 gross=0.0411 top1=+0.0205 MM=-0.0013 II=+0.0003 MI=+0.0039 IM=-0.0003
+lag2 rank25 2025-09 n=5 share=+0.0130 cum=+1.3186 rho_c=+0.0024 pos=0.40 pos_sum=+0.0269 neg_sum=-0.0139 gross=0.0409 top1=+0.0226 MM=-0.0004 II=+0.0025 MI=+0.0001 IM=+0.0001
+lag2 rank26 2026-08 n=5 share=+0.0117 cum=+1.3303 rho_c=+0.0022 pos=0.80 pos_sum=+0.0185 neg_sum=-0.0068 gross=0.0253 top1=+0.0103 MM=-0.0004 II=+0.0003 MI=+0.0009 IM=+0.0013
+lag2 rank27 2022-12 n=4 share=+0.0111 cum=+1.3413 rho_c=+0.0021 pos=0.50 pos_sum=+0.0314 neg_sum=-0.0203 gross=0.0518 top1=+0.0195 MM=-0.0012 II=+0.0011 MI=+0.0007 IM=+0.0014
+lag2 rank28 2025-05 n=4 share=+0.0097 cum=+1.3511 rho_c=+0.0018 pos=1.00 pos_sum=+0.0097 neg_sum=+0.0000 gross=0.0097 top1=+0.0044 MM=+0.0001 II=+0.0007 MI=+0.0001 IM=+0.0010
+lag2 rank29 2021-10 n=4 share=+0.0075 cum=+1.3585 rho_c=+0.0014 pos=0.75 pos_sum=+0.0283 neg_sum=-0.0208 gross=0.0491 top1=+0.0186 MM=+0.0000 II=+0.0020 MI=+0.0034 IM=-0.0040
+lag2 rank30 2024-11 n=4 share=+0.0069 cum=+1.3654 rho_c=+0.0013 pos=0.75 pos_sum=+0.0700 neg_sum=-0.0631 gross=0.1331 top1=+0.0416 MM=-0.0075 II=+0.0072 MI=+0.0062 IM=-0.0047
+lag2 rank31 2025-02 n=4 share=+0.0069 cum=+1.3723 rho_c=+0.0013 pos=0.75 pos_sum=+0.0086 neg_sum=-0.0018 gross=0.0104 top1=+0.0053 MM=+0.0007 II=+0.0002 MI=-0.0000 IM=+0.0004
+lag2 rank32 2021-05 n=5 share=+0.0060 cum=+1.3783 rho_c=+0.0011 pos=0.40 pos_sum=+0.0097 neg_sum=-0.0036 gross=0.0133 top1=+0.0090 MM=+0.0001 II=+0.0010 MI=+0.0002 IM=-0.0002
+lag2 rank33 2022-03 n=4 share=+0.0049 cum=+1.3832 rho_c=+0.0009 pos=0.50 pos_sum=+0.0093 neg_sum=-0.0044 gross=0.0137 top1=+0.0085 MM=+0.0065 II=+0.0038 MI=-0.0065 IM=-0.0029
+lag2 rank34 2025-01 n=4 share=+0.0044 cum=+1.3876 rho_c=+0.0008 pos=0.75 pos_sum=+0.0116 neg_sum=-0.0073 gross=0.0189 top1=+0.0083 MM=+0.0052 II=+0.0007 MI=-0.0045 IM=-0.0006
+lag2 rank35 2023-10 n=4 share=+0.0042 cum=+1.3918 rho_c=+0.0008 pos=0.75 pos_sum=+0.0126 neg_sum=-0.0084 gross=0.0210 top1=+0.0092 MM=-0.0008 II=-0.0004 MI=+0.0017 IM=+0.0003
+lag2 rank36 2021-06 n=4 share=+0.0037 cum=+1.3955 rho_c=+0.0007 pos=1.00 pos_sum=+0.0037 neg_sum=+0.0000 gross=0.0037 top1=+0.0018 MM=-0.0006 II=+0.0013 MI=+0.0006 IM=-0.0007
+lag2 rank37 2022-08 n=5 share=+0.0034 cum=+1.3989 rho_c=+0.0006 pos=0.60 pos_sum=+0.0074 neg_sum=-0.0039 gross=0.0113 top1=+0.0027 MM=+0.0009 II=+0.0000 MI=+0.0002 IM=-0.0005
+lag2 rank38 2023-11 n=4 share=+0.0030 cum=+1.4019 rho_c=+0.0006 pos=0.50 pos_sum=+0.0075 neg_sum=-0.0045 gross=0.0120 top1=+0.0055 MM=+0.0006 II=-0.0002 MI=+0.0004 IM=-0.0002
+lag2 rank39 2021-03 n=1 share=+0.0023 cum=+1.4042 rho_c=+0.0004 pos=1.00 pos_sum=+0.0023 neg_sum=+0.0000 gross=0.0023 top1=+0.0023 MM=+0.0000 II=+0.0002 MI=+0.0000 IM=+0.0002
+lag2 rank40 2021-07 n=4 share=+0.0013 cum=+1.4055 rho_c=+0.0002 pos=0.50 pos_sum=+0.0082 neg_sum=-0.0069 gross=0.0151 top1=+0.0057 MM=-0.0022 II=+0.0014 MI=-0.0019 IM=+0.0029
+lag2 rank41 2023-06 n=4 share=+0.0006 cum=+1.4061 rho_c=+0.0001 pos=0.50 pos_sum=+0.0010 neg_sum=-0.0004 gross=0.0014 top1=+0.0005 MM=+0.0001 II=-0.0006 MI=-0.0000 IM=+0.0006
+lag2 rank42 2022-09 n=4 share=+0.0002 cum=+1.4064 rho_c=+0.0000 pos=0.50 pos_sum=+0.0119 neg_sum=-0.0117 gross=0.0236 top1=+0.0113 MM=-0.0013 II=-0.0015 MI=+0.0005 IM=+0.0023
+lag2 rank43 2023-05 n=4 share=-0.0019 cum=+1.4045 rho_c=-0.0004 pos=0.25 pos_sum=+0.0002 neg_sum=-0.0021 gross=0.0023 top1=+0.0002 MM=-0.0000 II=-0.0006 MI=-0.0001 IM=+0.0004
+lag2 rank44 2023-09 n=4 share=-0.0020 cum=+1.4025 rho_c=-0.0004 pos=0.75 pos_sum=+0.0060 neg_sum=-0.0080 gross=0.0140 top1=+0.0054 MM=+0.0007 II=-0.0002 MI=+0.0001 IM=-0.0009
+lag2 rank45 2022-07 n=4 share=-0.0028 cum=+1.3998 rho_c=-0.0005 pos=0.25 pos_sum=+0.0002 neg_sum=-0.0030 gross=0.0032 top1=+0.0002 MM=-0.0004 II=-0.0000 MI=+0.0002 IM=-0.0003
+lag2 rank46 2026-09 n=4 share=-0.0031 cum=+1.3967 rho_c=-0.0006 pos=0.75 pos_sum=+0.0255 neg_sum=-0.0286 gross=0.0541 top1=+0.0159 MM=+0.0082 II=-0.0016 MI=-0.0047 IM=-0.0025
+lag2 rank47 2026-01 n=4 share=-0.0034 cum=+1.3932 rho_c=-0.0006 pos=0.25 pos_sum=+0.0049 neg_sum=-0.0083 gross=0.0132 top1=+0.0049 MM=-0.0012 II=-0.0001 MI=-0.0002 IM=+0.0009
+lag2 rank48 2023-02 n=4 share=-0.0069 cum=+1.3863 rho_c=-0.0013 pos=0.00 pos_sum=+0.0000 neg_sum=-0.0069 gross=0.0069 top1=-0.0005 MM=-0.0001 II=-0.0011 MI=-0.0001 IM=+0.0001
+lag2 rank49 2024-08 n=3 share=-0.0075 cum=+1.3788 rho_c=-0.0014 pos=0.33 pos_sum=+0.0018 neg_sum=-0.0094 gross=0.0112 top1=+0.0018 MM=-0.0006 II=-0.0006 MI=-0.0003 IM=+0.0001
+lag2 rank50 2025-11 n=4 share=-0.0085 cum=+1.3703 rho_c=-0.0016 pos=0.50 pos_sum=+0.0009 neg_sum=-0.0094 gross=0.0104 top1=+0.0008 MM=+0.0005 II=-0.0010 MI=+0.0003 IM=-0.0014
+lag2 rank51 2022-04 n=4 share=-0.0107 cum=+1.3596 rho_c=-0.0020 pos=0.50 pos_sum=+0.0202 neg_sum=-0.0308 gross=0.0510 top1=+0.0129 MM=-0.0078 II=-0.0130 MI=-0.0052 IM=+0.0240
+lag2 rank52 2025-08 n=4 share=-0.0110 cum=+1.3487 rho_c=-0.0020 pos=0.25 pos_sum=+0.0011 neg_sum=-0.0121 gross=0.0132 top1=+0.0011 MM=-0.0013 II=+0.0001 MI=-0.0007 IM=-0.0002
+lag2 rank53 2023-07 n=5 share=-0.0126 cum=+1.3361 rho_c=-0.0024 pos=0.60 pos_sum=+0.0243 neg_sum=-0.0369 gross=0.0611 top1=+0.0168 MM=-0.0006 II=+0.0033 MI=-0.0054 IM=+0.0003
+lag2 rank54 2023-12 n=4 share=-0.0127 cum=+1.3234 rho_c=-0.0024 pos=0.50 pos_sum=+0.0009 neg_sum=-0.0136 gross=0.0146 top1=+0.0005 MM=+0.0013 II=+0.0002 MI=-0.0024 IM=-0.0014
+lag2 rank55 2023-08 n=4 share=-0.0135 cum=+1.3098 rho_c=-0.0025 pos=0.50 pos_sum=+0.0028 neg_sum=-0.0163 gross=0.0191 top1=+0.0014 MM=-0.0017 II=+0.0000 MI=+0.0001 IM=-0.0009
+lag2 rank56 2022-11 n=4 share=-0.0155 cum=+1.2943 rho_c=-0.0029 pos=0.25 pos_sum=+0.0026 neg_sum=-0.0181 gross=0.0207 top1=+0.0026 MM=-0.0021 II=-0.0000 MI=-0.0015 IM=+0.0007
+lag2 rank57 2021-11 n=5 share=-0.0157 cum=+1.2787 rho_c=-0.0029 pos=0.20 pos_sum=+0.0049 neg_sum=-0.0206 gross=0.0255 top1=+0.0049 MM=+0.0029 II=-0.0045 MI=+0.0000 IM=-0.0014
+lag2 rank58 2021-08 n=5 share=-0.0162 cum=+1.2624 rho_c=-0.0030 pos=0.20 pos_sum=+0.0006 neg_sum=-0.0168 gross=0.0173 top1=+0.0006 MM=+0.0002 II=-0.0018 MI=-0.0001 IM=-0.0012
+lag2 rank59 2021-09 n=3 share=-0.0170 cum=+1.2454 rho_c=-0.0032 pos=0.00 pos_sum=+0.0000 neg_sum=-0.0170 gross=0.0170 top1=-0.0007 MM=+0.0009 II=-0.0006 MI=-0.0008 IM=-0.0027
+lag2 rank60 2026-04 n=4 share=-0.0190 cum=+1.2265 rho_c=-0.0035 pos=0.00 pos_sum=+0.0000 neg_sum=-0.0190 gross=0.0190 top1=-0.0008 MM=-0.0010 II=-0.0007 MI=-0.0034 IM=+0.0015
+lag2 rank61 2024-03 n=3 share=-0.0208 cum=+1.2057 rho_c=-0.0039 pos=0.33 pos_sum=+0.0000 neg_sum=-0.0208 gross=0.0209 top1=+0.0000 MM=-0.0007 II=+0.0002 MI=-0.0013 IM=-0.0021
+lag2 rank62 2024-07 n=5 share=-0.0226 cum=+1.1831 rho_c=-0.0042 pos=0.40 pos_sum=+0.0027 neg_sum=-0.0254 gross=0.0281 top1=+0.0017 MM=-0.0025 II=+0.0005 MI=-0.0005 IM=-0.0017
+lag2 rank63 2022-06 n=4 share=-0.0254 cum=+1.1577 rho_c=-0.0047 pos=0.25 pos_sum=+0.0001 neg_sum=-0.0254 gross=0.0255 top1=+0.0001 MM=-0.0009 II=+0.0008 MI=-0.0020 IM=-0.0025
+lag2 rank64 2021-12 n=4 share=-0.0268 cum=+1.1309 rho_c=-0.0050 pos=0.50 pos_sum=+0.0222 neg_sum=-0.0491 gross=0.0713 top1=+0.0151 MM=-0.0003 II=-0.0024 MI=-0.0025 IM=+0.0002
+lag2 rank65 2022-02 n=4 share=-0.0328 cum=+1.0981 rho_c=-0.0061 pos=0.25 pos_sum=+0.0102 neg_sum=-0.0430 gross=0.0533 top1=+0.0102 MM=-0.0040 II=+0.0001 MI=-0.0005 IM=-0.0018
+lag2 rank66 2021-04 n=4 share=-0.0345 cum=+1.0636 rho_c=-0.0064 pos=0.25 pos_sum=+0.0008 neg_sum=-0.0353 gross=0.0360 top1=+0.0008 MM=-0.0001 II=-0.0035 MI=-0.0013 IM=-0.0015
+lag2 rank67 2025-03 n=5 share=-0.0636 cum=+1.0000 rho_c=-0.0118 pos=0.40 pos_sum=+0.0043 neg_sum=-0.0679 gross=0.0722 top1=+0.0036 MM=-0.0050 II=-0.0005 MI=+0.0017 IM=-0.0081
+lag2 TOP4-AGG pairs=18 (0.0652 of pairs) share=+0.6312 rho_contrib=+0.1174 pos_pairs=17/18 pos_sum/net=+0.6504 neg_sum/net=-0.0191 gross/net=0.6695 meanprod/globalvar=+1.8136 cand_e_mean=15.44 cand_l_mean=11.72 cand_e_med=12 cand_l_med=8
+lag2 TOP4 comp MM rho_contrib=+0.0271 share_of_net_numerator=+0.1458 share_of_top4_numerator=+0.2310 share_of_own_total=+0.5270
+lag2 TOP4 comp II rho_contrib=+0.0184 share_of_net_numerator=+0.0991 share_of_top4_numerator=+0.1569 share_of_own_total=+0.4554
+lag2 TOP4 comp MI rho_contrib=-0.0050 share_of_net_numerator=-0.0266 share_of_top4_numerator=-0.0422 share_of_own_total=+0.7824
+lag2 TOP4 comp IM rho_contrib=+0.0768 share_of_net_numerator=+0.4129 share_of_top4_numerator=+0.6542 share_of_own_total=+0.7651
+lag2 TOP4 quad ++ n=8 share=+0.2276
+lag2 TOP4 quad -- n=9 share=+0.4227
+lag2 TOP4 quad +- n=0 share=+0.0000
+lag2 TOP4 quad -+ n=1 share=-0.0191
+lag2 TOP4 within top1pairs share_of_net=+0.1336 share_of_top4=+0.2116
+lag2 TOP4 within top2pairs share_of_net=+0.2086 share_of_top4=+0.3304
+lag2 TOP4 within top3pairs share_of_net=+0.2835 share_of_top4=+0.4491
+lag2 TOP4 within top4pairs share_of_net=+0.3545 share_of_top4=+0.5616
+lag2 TOP4 within top5pairs share_of_net=+0.4126 share_of_top4=+0.6537
+lag2 TOP4 within top8pairs share_of_net=+0.5499 share_of_top4=+0.8711
+lag2 TOP4 within top10pairs share_of_net=+0.6111 share_of_top4=+0.9681
+lag2 TOP4 HHI_pos=0.1093 eff_pos_pairs=9.1
+lag2 TOP4MONTH 2026-05 pairs=4 share=+0.2695 rho_c=+0.0501 pos=1.00 pos_sum=+0.2695 neg_sum=+0.0000 gross=0.2695 top1=+0.1336 top1_within_month=+0.4956 MM=+0.0103 II=+0.0111 MI=+0.0048 IM=+0.0240 cand_e=[22, 25, 8, 6] cand_l=[8, 6, 1, 9]
+lag2 pair 2026-05 (2026, 19)(2026-05-04)->(2026, 21)(2026-05-18) share=+0.0037 rho_c=+0.0007 W_e=-0.0048 W_l=-0.0417 M_e=-0.0319 I_e=+0.0271 M_l=-0.0487 I_l=+0.0070 MM=+0.0097 II=-0.0000 MI=-0.0060 IM=+0.0001 cnt_e=22 cnt_l=8
+lag2 pair 2026-05 (2026, 20)(2026-05-11)->(2026, 22)(2026-05-25) share=+0.0749 rho_c=+0.0139 W_e=-0.0459 W_l=-0.2168 M_e=-0.0549 I_e=+0.0090 M_l=-0.0679 I_l=-0.1488 MM=+0.0234 II=-0.0016 MI=-0.0007 IM=+0.0538 cnt_e=25 cnt_l=6
+lag2 pair 2026-05 (2026, 21)(2026-05-18)->(2026, 23)(2026-06-01) share=+0.0573 rho_c=+0.0107 W_e=-0.0417 W_l=-0.1788 M_e=-0.0487 I_e=+0.0070 M_l=-0.0266 I_l=-0.1523 MM=+0.0081 II=+0.0004 MI=+0.0001 IM=+0.0488 cnt_e=8 cnt_l=1
+lag2 pair 2026-05 (2026, 22)(2026-05-25)->(2026, 24)(2026-06-08) share=+0.1336 rho_c=+0.0248 W_e=-0.2168 W_l=-0.0876 M_e=-0.0679 I_e=-0.1488 M_l=-0.0329 I_l=-0.0547 MM=+0.0140 II=+0.0608 MI=+0.0322 IM=+0.0265 cnt_e=6 cnt_l=9
+lag2 TOP4MONTH 2024-01 pairs=5 share=+0.1532 rho_c=+0.0285 pos=1.00 pos_sum=+0.1532 neg_sum=+0.0000 gross=0.1532 top1=+0.0750 top1_within_month=+0.4895 MM=+0.0020 II=+0.0057 MI=-0.0131 IM=+0.0340 cand_e=[6, 10, 5, 2, 1] cand_l=[5, 2, 1, 5, 19]
+lag2 pair 2024-01 (2024, 1)(2024-01-01)->(2024, 3)(2024-01-15) share=+0.0332 rho_c=+0.0062 W_e=-0.0494 W_l=-0.0858 M_e=-0.0500 I_e=+0.0006 M_l=-0.0922 I_l=+0.0064 MM=+0.0289 II=+0.0000 MI=+0.0039 IM=+0.0003 cnt_e=6 cnt_l=5
+lag2 pair 2024-01 (2024, 2)(2024-01-08)->(2024, 4)(2024-01-22) share=+0.0750 rho_c=+0.0140 W_e=-0.0290 W_l=-0.3213 M_e=-0.0647 I_e=+0.0357 M_l=-0.1777 I_l=-0.1436 MM=+0.0722 II=-0.0269 MI=-0.0317 IM=+0.0613 cnt_e=10 cnt_l=2
+lag2 pair 2024-01 (2024, 3)(2024-01-15)->(2024, 5)(2024-01-29) share=+0.0356 rho_c=+0.0066 W_e=-0.0858 W_l=-0.0534 M_e=-0.0922 I_e=+0.0064 M_l=+0.0443 I_l=-0.0977 MM=-0.0257 II=+0.0006 MI=-0.0003 IM=+0.0608 cnt_e=5 cnt_l=1
+lag2 pair 2024-01 (2024, 4)(2024-01-22)->(2024, 10)(2024-03-04) share=+0.0017 rho_c=+0.0003 W_e=-0.3213 W_l=+0.0065 M_e=-0.1777 I_e=-0.1436 M_l=+0.0546 I_l=-0.0481 MM=-0.0609 II=+0.0525 MI=-0.0517 IM=+0.0619 cnt_e=2 cnt_l=5
+lag2 pair 2024-01 (2024, 5)(2024-01-29)->(2024, 11)(2024-03-11) share=+0.0077 rho_c=+0.0014 W_e=-0.0534 W_l=-0.0129 M_e=+0.0443 I_e=-0.0977 M_l=-0.0140 I_l=+0.0011 MM=-0.0039 II=+0.0041 MI=+0.0093 IM=-0.0017 cnt_e=1 cnt_l=19
+lag2 TOP4MONTH 2024-10 pairs=4 share=+0.1085 rho_c=+0.0202 pos=1.00 pos_sum=+0.1085 neg_sum=+0.0000 gross=0.1085 top1=+0.0581 top1_within_month=+0.5360 MM=+0.0033 II=+0.0007 MI=+0.0070 IM=+0.0091 cand_e=[20, 15, 8, 16] cand_l=[8, 16, 21, 14]
+lag2 pair 2024-10 (2024, 41)(2024-10-07)->(2024, 43)(2024-10-21) share=+0.0280 rho_c=+0.0052 W_e=+0.0844 W_l=+0.0652 M_e=+0.0194 I_e=+0.0650 M_l=+0.0768 I_l=-0.0116 MM=+0.0094 II=-0.0068 MI=+0.0278 IM=-0.0023 cnt_e=20 cnt_l=8
+lag2 pair 2024-10 (2024, 42)(2024-10-14)->(2024, 44)(2024-10-28) share=+0.0581 rho_c=+0.0108 W_e=+0.1308 W_l=+0.0823 M_e=+0.0773 I_e=+0.0535 M_l=+0.0480 I_l=+0.0343 MM=+0.0233 II=+0.0078 MI=+0.0139 IM=+0.0131 cnt_e=15 cnt_l=16
+lag2 pair 2024-10 (2024, 43)(2024-10-21)->(2024, 45)(2024-11-04) share=+0.0131 rho_c=+0.0024 W_e=+0.0652 W_l=+0.0433 M_e=+0.0768 I_e=-0.0116 M_l=-0.0117 I_l=+0.0550 MM=-0.0056 II=-0.0057 MI=+0.0014 IM=+0.0230 cnt_e=8 cnt_l=21
+lag2 pair 2024-10 (2024, 44)(2024-10-28)->(2024, 46)(2024-11-11) share=+0.0092 rho_c=+0.0017 W_e=+0.0823 W_l=+0.0269 M_e=+0.0480 I_e=+0.0343 M_l=-0.0313 I_l=+0.0582 MM=-0.0094 II=+0.0086 MI=-0.0053 IM=+0.0153 cnt_e=16 cnt_l=14
+lag2 TOP4MONTH 2024-09 pairs=5 share=+0.1000 rho_c=+0.0186 pos=0.80 pos_sum=+0.1192 neg_sum=-0.0191 gross=0.1383 top1=+0.0710 top1_within_month=+0.7100 MM=+0.0116 II=+0.0010 MI=-0.0036 IM=+0.0097 cand_e=[42, 31, 15, 40, 6] cand_l=[15, 40, 6, 20, 15]
+lag2 pair 2024-09 (2024, 36)(2024-09-02)->(2024, 38)(2024-09-16) share=-0.0191 rho_c=-0.0036 W_e=-0.0179 W_l=+0.1280 M_e=-0.0041 I_e=-0.0138 M_l=+0.1645 I_l=-0.0365 MM=-0.0043 II=+0.0058 MI=-0.0218 IM=+0.0011 cnt_e=42 cnt_l=15
+lag2 pair 2024-09 (2024, 37)(2024-09-09)->(2024, 39)(2024-09-23) share=+0.0710 rho_c=+0.0132 W_e=+0.1308 W_l=+0.0989 M_e=+0.1516 I_e=-0.0208 M_l=+0.0972 I_l=+0.0017 MM=+0.0926 II=+0.0010 MI=-0.0172 IM=-0.0054 cnt_e=31 cnt_l=40
+lag2 pair 2024-09 (2024, 38)(2024-09-16)->(2024, 40)(2024-09-30) share=+0.0019 rho_c=+0.0003 W_e=+0.1280 W_l=+0.0098 M_e=+0.1645 I_e=-0.0365 M_l=-0.0250 I_l=+0.0347 MM=-0.0258 II=-0.0075 MI=+0.0069 IM=+0.0283 cnt_e=15 cnt_l=6
+lag2 pair 2024-09 (2024, 39)(2024-09-23)->(2024, 41)(2024-10-07) share=+0.0444 rho_c=+0.0083 W_e=+0.0989 W_l=+0.0844 M_e=+0.0972 I_e=+0.0017 M_l=+0.0194 I_l=+0.0650 MM=+0.0119 II=-0.0020 MI=-0.0007 IM=+0.0352 cnt_e=40 cnt_l=20
+lag2 pair 2024-09 (2024, 40)(2024-09-30)->(2024, 42)(2024-10-14) share=+0.0019 rho_c=+0.0004 W_e=+0.0098 W_l=+0.1308 M_e=-0.0250 I_e=+0.0347 M_l=+0.0773 I_l=+0.0535 MM=-0.0121 II=+0.0079 MI=+0.0133 IM=-0.0072 cnt_e=6 cnt_l=15
+lag2 EXCL ex_top1_earlier_months kept_pairs=272 kept_numerator_share=+0.7305 rho_pairdel_origden=+0.1359 pearson_corr_kept_pairs=+0.1493 meanprod_kept/globalvar=+0.1389 kept_pos_sum/net=+1.6394 kept_neg_sum/net=-0.9089 comp_rho_c MM=+0.0412 II=+0.0294 MI=-0.0111 IM=+0.0764
+lag2 EXCL ex_top2_earlier_months kept_pairs=267 kept_numerator_share=+0.5773 rho_pairdel_origden=+0.1074 pearson_corr_kept_pairs=+0.1364 meanprod_kept/globalvar=+0.1118 kept_pos_sum/net=+1.4862 kept_neg_sum/net=-0.9089 comp_rho_c MM=+0.0392 II=+0.0237 MI=+0.0020 IM=+0.0424
+lag2 EXCL ex_top3_earlier_months kept_pairs=263 kept_numerator_share=+0.4688 rho_pairdel_origden=+0.0872 pearson_corr_kept_pairs=+0.1156 meanprod_kept/globalvar=+0.0922 kept_pos_sum/net=+1.3777 kept_neg_sum/net=-0.9089 comp_rho_c MM=+0.0359 II=+0.0230 MI=-0.0050 IM=+0.0333
+lag2 EXCL ex_top4_earlier_months kept_pairs=258 kept_numerator_share=+0.3688 rho_pairdel_origden=+0.0686 pearson_corr_kept_pairs=+0.0987 meanprod_kept/globalvar=+0.0739 kept_pos_sum/net=+1.2585 kept_neg_sum/net=-0.8898 comp_rho_c MM=+0.0244 II=+0.0220 MI=-0.0014 IM=+0.0236
+lag2 EXCL ex_only_2026-05 kept_pairs=272 kept_numerator_share=+0.7305 rho_pairdel_origden=+0.1359 pearson_corr_kept_pairs=+0.1493 meanprod_kept/globalvar=+0.1389 kept_pos_sum/net=+1.6394 kept_neg_sum/net=-0.9089 comp_rho_c MM=+0.0412 II=+0.0294 MI=-0.0111 IM=+0.0764
+lag2 EXCL ex_only_2024-01 kept_pairs=271 kept_numerator_share=+0.8468 rho_pairdel_origden=+0.1575 pearson_corr_kept_pairs=+0.1839 meanprod_kept/globalvar=+0.1616 kept_pos_sum/net=+1.7557 kept_neg_sum/net=-0.9089 comp_rho_c MM=+0.0495 II=+0.0348 MI=+0.0068 IM=+0.0664
+lag2 EXCL ex_only_2024-10 kept_pairs=272 kept_numerator_share=+0.8915 rho_pairdel_origden=+0.1658 pearson_corr_kept_pairs=+0.1702 meanprod_kept/globalvar=+0.1695 kept_pos_sum/net=+1.8004 kept_neg_sum/net=-0.9089 comp_rho_c MM=+0.0482 II=+0.0397 MI=-0.0134 IM=+0.0913
+lag2 EXCL ex_only_2024-09 kept_pairs=271 kept_numerator_share=+0.9000 rho_pairdel_origden=+0.1674 pearson_corr_kept_pairs=+0.1760 meanprod_kept/globalvar=+0.1717 kept_pos_sum/net=+1.7897 kept_neg_sum/net=-0.8898 comp_rho_c MM=+0.0399 II=+0.0395 MI=-0.0027 IM=+0.0907
+lag2 EXCL ex_top4_either_side kept_pairs=252 kept_numerator_share=+0.4013 rho_pairdel_origden=+0.0747 pearson_corr_kept_pairs=+0.1106 meanprod_kept/globalvar=+0.0824 kept_pos_sum/net=+1.2580 kept_neg_sum/net=-0.8567 comp_rho_c MM=+0.0260 II=+0.0219 MI=+0.0036 IM=+0.0232
+lag2 EXCL only_top4_earlier kept_pairs=18 kept_numerator_share=+0.6312 rho_pairdel_origden=+0.1174 pearson_corr_kept_pairs=+0.3707 meanprod_kept/globalvar=+1.8136 kept_pos_sum/net=+0.6504 kept_neg_sum/net=-0.0191 comp_rho_c MM=+0.0271 II=+0.0184 MI=-0.0050 IM=+0.0768
+lag2 EX-TOP4 remaining yr2021 pairs=39 share=-0.0894 rho_c=-0.0166
+lag2 EX-TOP4 remaining yr2022 pairs=50 share=+0.1037 rho_c=+0.0193
+lag2 EX-TOP4 remaining yr2023 pairs=49 share=+0.0209 rho_c=+0.0039
+lag2 EX-TOP4 remaining yr2024 pairs=29 share=+0.0614 rho_c=+0.0114
+lag2 EX-TOP4 remaining yr2025 pairs=52 share=+0.0911 rho_c=+0.0170
+lag2 EX-TOP4 remaining yr2026 pairs=39 share=+0.1810 rho_c=+0.0337
+lag2 NEXT months rank5-10 2022-01:+0.0831(n=4) 2022-05:+0.0730(n=5) 2026-03:+0.0648(n=5) 2026-07:+0.0523(n=4) 2025-07:+0.0504(n=4) 2024-12:+0.0447(n=5) cum_top10=+0.9994 bottom3=2022-02:-0.0328 2021-04:-0.0345 2025-03:-0.0636
+
+-- 5568 lag3 REPRO share2024+2026=0.9651 top4_share=0.9311 pairs_to_100pct=12 top4_months=2024-01:+0.2918 2026-05:+0.2555 2024-09:+0.1944 2024-10:+0.1893 top4_overall_months=2024-01:+0.2918 2026-05:+0.2555 2024-09:+0.1944 2024-10:+0.1893
+lag3 MONTH-RANK rank ym pairs share cum_share_ranked rho_contrib pos_share pos_sum/net neg_sum/net gross/net top1pair/net MM II MI IM (rho contrib)
+lag3 rank1 2024-01 n=5 share=+0.2918 cum=+0.2918 rho_c=+0.0329 pos=1.00 pos_sum=+0.2918 neg_sum=+0.0000 gross=0.2918 top1=+0.1933 MM=+0.0043 II=+0.0005 MI=+0.0048 IM=+0.0233
+lag3 rank2 2026-05 n=4 share=+0.2555 cum=+0.5474 rho_c=+0.0288 pos=1.00 pos_sum=+0.2555 neg_sum=+0.0000 gross=0.2555 top1=+0.1027 MM=+0.0092 II=-0.0050 MI=+0.0055 IM=+0.0191
+lag3 rank3 2024-09 n=5 share=+0.1944 cum=+0.7418 rho_c=+0.0219 pos=0.80 pos_sum=+0.2184 neg_sum=-0.0239 gross=0.2423 top1=+0.1172 MM=+0.0054 II=-0.0046 MI=-0.0006 IM=+0.0218
+lag3 rank4 2024-10 n=4 share=+0.1893 cum=+0.9311 rho_c=+0.0213 pos=1.00 pos_sum=+0.1893 neg_sum=+0.0000 gross=0.1893 top1=+0.0716 MM=-0.0005 II=+0.0049 MI=+0.0046 IM=+0.0124
+lag3 rank5 2022-05 n=5 share=+0.0881 cum=+1.0192 rho_c=+0.0099 pos=0.80 pos_sum=+0.0891 neg_sum=-0.0010 gross=0.0900 top1=+0.0316 MM=+0.0059 II=-0.0002 MI=+0.0025 IM=+0.0017
+lag3 rank6 2025-04 n=4 share=+0.0880 cum=+1.1073 rho_c=+0.0099 pos=1.00 pos_sum=+0.0880 neg_sum=+0.0000 gross=0.0880 top1=+0.0639 MM=+0.0044 II=+0.0011 MI=+0.0023 IM=+0.0021
+lag3 rank7 2026-02 n=3 share=+0.0766 cum=+1.1839 rho_c=+0.0086 pos=0.67 pos_sum=+0.0806 neg_sum=-0.0041 gross=0.0847 top1=+0.0425 MM=+0.0009 II=+0.0030 MI=+0.0033 IM=+0.0013
+lag3 rank8 2026-07 n=4 share=+0.0538 cum=+1.2376 rho_c=+0.0061 pos=0.75 pos_sum=+0.0705 neg_sum=-0.0167 gross=0.0872 top1=+0.0387 MM=-0.0052 II=+0.0044 MI=+0.0039 IM=+0.0029
+lag3 rank9 2026-08 n=5 share=+0.0510 cum=+1.2886 rho_c=+0.0057 pos=0.60 pos_sum=+0.0562 neg_sum=-0.0052 gross=0.0615 top1=+0.0287 MM=+0.0017 II=+0.0010 MI=+0.0014 IM=+0.0018
+lag3 rank10 2025-07 n=4 share=+0.0502 cum=+1.3388 rho_c=+0.0057 pos=0.75 pos_sum=+0.0839 neg_sum=-0.0337 gross=0.1176 top1=+0.0686 MM=+0.0017 II=+0.0009 MI=-0.0002 IM=+0.0033
+lag3 rank11 2022-12 n=4 share=+0.0469 cum=+1.3857 rho_c=+0.0053 pos=0.50 pos_sum=+0.0788 neg_sum=-0.0319 gross=0.1107 top1=+0.0584 MM=+0.0003 II=+0.0016 MI=+0.0015 IM=+0.0018
+lag3 rank12 2024-08 n=3 share=+0.0449 cum=+1.4306 rho_c=+0.0051 pos=0.67 pos_sum=+0.0522 neg_sum=-0.0073 gross=0.0595 top1=+0.0392 MM=+0.0001 II=-0.0004 MI=+0.0044 IM=+0.0009
+lag3 rank13 2024-05 n=3 share=+0.0414 cum=+1.4720 rho_c=+0.0047 pos=0.67 pos_sum=+0.0416 neg_sum=-0.0002 gross=0.0418 top1=+0.0313 MM=+0.0054 II=-0.0004 MI=+0.0019 IM=-0.0023
+lag3 rank14 2021-08 n=5 share=+0.0392 cum=+1.5111 rho_c=+0.0044 pos=0.80 pos_sum=+0.0403 neg_sum=-0.0011 gross=0.0414 top1=+0.0190 MM=-0.0014 II=+0.0011 MI=+0.0042 IM=+0.0004
+lag3 rank15 2026-09 n=4 share=+0.0387 cum=+1.5499 rho_c=+0.0044 pos=0.75 pos_sum=+0.0571 neg_sum=-0.0184 gross=0.0755 top1=+0.0373 MM=+0.0067 II=+0.0006 MI=-0.0032 IM=+0.0003
+lag3 rank16 2026-03 n=5 share=+0.0379 cum=+1.5877 rho_c=+0.0043 pos=0.80 pos_sum=+0.0475 neg_sum=-0.0096 gross=0.0571 top1=+0.0192 MM=-0.0032 II=+0.0048 MI=-0.0052 IM=+0.0079
+lag3 rank17 2025-06 n=5 share=+0.0347 cum=+1.6224 rho_c=+0.0039 pos=1.00 pos_sum=+0.0347 neg_sum=+0.0000 gross=0.0347 top1=+0.0214 MM=+0.0015 II=-0.0003 MI=+0.0012 IM=+0.0015
+lag3 rank18 2021-04 n=4 share=+0.0329 cum=+1.6554 rho_c=+0.0037 pos=1.00 pos_sum=+0.0329 neg_sum=+0.0000 gross=0.0329 top1=+0.0184 MM=+0.0002 II=+0.0024 MI=+0.0002 IM=+0.0009
+lag3 rank19 2021-09 n=3 share=+0.0328 cum=+1.6882 rho_c=+0.0037 pos=0.67 pos_sum=+0.0329 neg_sum=-0.0001 gross=0.0331 top1=+0.0239 MM=+0.0014 II=+0.0027 MI=-0.0016 IM=+0.0012
+lag3 rank20 2025-12 n=5 share=+0.0328 cum=+1.7210 rho_c=+0.0037 pos=0.80 pos_sum=+0.0345 neg_sum=-0.0017 gross=0.0363 top1=+0.0174 MM=+0.0014 II=+0.0008 MI=+0.0010 IM=+0.0004
+lag3 rank21 2022-10 n=4 share=+0.0265 cum=+1.7475 rho_c=+0.0030 pos=0.75 pos_sum=+0.0267 neg_sum=-0.0002 gross=0.0269 top1=+0.0136 MM=+0.0027 II=-0.0004 MI=+0.0008 IM=-0.0000
+lag3 rank22 2022-08 n=5 share=+0.0200 cum=+1.7675 rho_c=+0.0023 pos=0.60 pos_sum=+0.0220 neg_sum=-0.0020 gross=0.0240 top1=+0.0140 MM=+0.0029 II=-0.0000 MI=-0.0002 IM=-0.0004
+lag3 rank23 2025-05 n=4 share=+0.0192 cum=+1.7866 rho_c=+0.0022 pos=1.00 pos_sum=+0.0192 neg_sum=+0.0000 gross=0.0192 top1=+0.0119 MM=+0.0009 II=+0.0004 MI=+0.0000 IM=+0.0009
+lag3 rank24 2024-06 n=4 share=+0.0180 cum=+1.8047 rho_c=+0.0020 pos=0.75 pos_sum=+0.0241 neg_sum=-0.0061 gross=0.0303 top1=+0.0111 MM=+0.0042 II=-0.0017 MI=-0.0022 IM=+0.0017
+lag3 rank25 2023-02 n=4 share=+0.0130 cum=+1.8177 rho_c=+0.0015 pos=0.75 pos_sum=+0.0171 neg_sum=-0.0041 gross=0.0211 top1=+0.0127 MM=-0.0002 II=+0.0005 MI=+0.0007 IM=+0.0005
+lag3 rank26 2023-04 n=4 share=+0.0128 cum=+1.8304 rho_c=+0.0014 pos=0.75 pos_sum=+0.0131 neg_sum=-0.0003 gross=0.0135 top1=+0.0085 MM=+0.0006 II=+0.0012 MI=+0.0002 IM=-0.0006
+lag3 rank27 2025-08 n=4 share=+0.0127 cum=+1.8431 rho_c=+0.0014 pos=0.75 pos_sum=+0.0153 neg_sum=-0.0026 gross=0.0179 top1=+0.0115 MM=+0.0011 II=+0.0007 MI=-0.0003 IM=-0.0001
+lag3 rank28 2026-01 n=4 share=+0.0110 cum=+1.8541 rho_c=+0.0012 pos=0.75 pos_sum=+0.0175 neg_sum=-0.0065 gross=0.0241 top1=+0.0094 MM=+0.0008 II=-0.0008 MI=+0.0003 IM=+0.0010
+lag3 rank29 2022-07 n=4 share=+0.0108 cum=+1.8650 rho_c=+0.0012 pos=0.75 pos_sum=+0.0109 neg_sum=-0.0001 gross=0.0110 top1=+0.0064 MM=+0.0013 II=+0.0002 MI=+0.0005 IM=-0.0008
+lag3 rank30 2021-06 n=4 share=+0.0095 cum=+1.8745 rho_c=+0.0011 pos=1.00 pos_sum=+0.0095 neg_sum=+0.0000 gross=0.0095 top1=+0.0039 MM=-0.0000 II=+0.0019 MI=-0.0002 IM=-0.0005
+lag3 rank31 2023-12 n=4 share=+0.0087 cum=+1.8831 rho_c=+0.0010 pos=0.75 pos_sum=+0.0194 neg_sum=-0.0108 gross=0.0302 top1=+0.0168 MM=+0.0034 II=+0.0011 MI=-0.0034 IM=-0.0000
+lag3 rank32 2022-02 n=4 share=+0.0086 cum=+1.8918 rho_c=+0.0010 pos=0.50 pos_sum=+0.0359 neg_sum=-0.0273 gross=0.0632 top1=+0.0317 MM=-0.0000 II=+0.0003 MI=+0.0035 IM=-0.0028
+lag3 rank33 2025-01 n=4 share=+0.0081 cum=+1.8999 rho_c=+0.0009 pos=0.75 pos_sum=+0.0132 neg_sum=-0.0051 gross=0.0184 top1=+0.0094 MM=+0.0034 II=+0.0012 MI=-0.0035 IM=-0.0002
+lag3 rank34 2023-10 n=4 share=+0.0079 cum=+1.9078 rho_c=+0.0009 pos=0.50 pos_sum=+0.0139 neg_sum=-0.0059 gross=0.0198 top1=+0.0092 MM=-0.0017 II=-0.0000 MI=+0.0014 IM=+0.0012
+lag3 rank35 2021-11 n=5 share=+0.0071 cum=+1.9149 rho_c=+0.0008 pos=0.40 pos_sum=+0.0358 neg_sum=-0.0287 gross=0.0645 top1=+0.0202 MM=+0.0027 II=-0.0037 MI=-0.0002 IM=+0.0020
+lag3 rank36 2023-06 n=4 share=+0.0035 cum=+1.9184 rho_c=+0.0004 pos=0.50 pos_sum=+0.0044 neg_sum=-0.0010 gross=0.0054 top1=+0.0042 MM=+0.0005 II=-0.0007 MI=-0.0004 IM=+0.0010
+lag3 rank37 2023-08 n=4 share=+0.0034 cum=+1.9218 rho_c=+0.0004 pos=0.75 pos_sum=+0.0113 neg_sum=-0.0080 gross=0.0193 top1=+0.0068 MM=+0.0001 II=-0.0003 MI=+0.0000 IM=+0.0006
+lag3 rank38 2024-12 n=5 share=+0.0020 cum=+1.9238 rho_c=+0.0002 pos=0.40 pos_sum=+0.0707 neg_sum=-0.0687 gross=0.1394 top1=+0.0385 MM=-0.0048 II=+0.0010 MI=-0.0029 IM=+0.0070
+lag3 rank39 2022-01 n=4 share=+0.0007 cum=+1.9245 rho_c=+0.0001 pos=0.75 pos_sum=+0.0631 neg_sum=-0.0624 gross=0.1254 top1=+0.0335 MM=-0.0034 II=+0.0016 MI=+0.0003 IM=+0.0016
+lag3 rank40 2026-10 n=3 share=+0.0003 cum=+1.9248 rho_c=+0.0000 pos=0.67 pos_sum=+0.0340 neg_sum=-0.0337 gross=0.0677 top1=+0.0278 MM=-0.0002 II=-0.0012 MI=-0.0034 IM=+0.0048
+lag3 rank41 2022-03 n=4 share=-0.0011 cum=+1.9238 rho_c=-0.0001 pos=0.25 pos_sum=+0.0171 neg_sum=-0.0182 gross=0.0353 top1=+0.0171 MM=+0.0017 II=+0.0007 MI=-0.0067 IM=+0.0041
+lag3 rank42 2023-05 n=4 share=-0.0012 cum=+1.9226 rho_c=-0.0001 pos=0.50 pos_sum=+0.0012 neg_sum=-0.0023 gross=0.0035 top1=+0.0011 MM=+0.0000 II=-0.0001 MI=-0.0000 IM=-0.0000
+lag3 rank43 2023-03 n=4 share=-0.0017 cum=+1.9209 rho_c=-0.0002 pos=0.25 pos_sum=+0.0179 neg_sum=-0.0196 gross=0.0374 top1=+0.0179 MM=+0.0005 II=-0.0014 MI=+0.0007 IM=+0.0000
+lag3 rank44 2021-05 n=5 share=-0.0022 cum=+1.9187 rho_c=-0.0003 pos=0.60 pos_sum=+0.0060 neg_sum=-0.0082 gross=0.0142 top1=+0.0031 MM=+0.0003 II=-0.0004 MI=+0.0012 IM=-0.0014
+lag3 rank45 2023-01 n=4 share=-0.0024 cum=+1.9162 rho_c=-0.0003 pos=0.75 pos_sum=+0.0089 neg_sum=-0.0114 gross=0.0203 top1=+0.0061 MM=+0.0010 II=-0.0018 MI=+0.0014 IM=-0.0009
+lag3 rank46 2023-09 n=4 share=-0.0037 cum=+1.9125 rho_c=-0.0004 pos=0.50 pos_sum=+0.0186 neg_sum=-0.0223 gross=0.0409 top1=+0.0129 MM=-0.0007 II=+0.0002 MI=+0.0004 IM=-0.0004
+lag3 rank47 2026-06 n=5 share=-0.0038 cum=+1.9087 rho_c=-0.0004 pos=0.60 pos_sum=+0.0569 neg_sum=-0.0607 gross=0.1175 top1=+0.0376 MM=+0.0027 II=-0.0059 MI=+0.0135 IM=-0.0107
+lag3 rank48 2025-02 n=4 share=-0.0053 cum=+1.9034 rho_c=-0.0006 pos=0.50 pos_sum=+0.0242 neg_sum=-0.0295 gross=0.0537 top1=+0.0128 MM=-0.0001 II=-0.0002 MI=-0.0006 IM=+0.0003
+lag3 rank49 2022-11 n=4 share=-0.0066 cum=+1.8969 rho_c=-0.0007 pos=0.75 pos_sum=+0.0154 neg_sum=-0.0220 gross=0.0374 top1=+0.0126 MM=-0.0015 II=+0.0004 MI=+0.0004 IM=+0.0001
+lag3 rank50 2025-10 n=4 share=-0.0075 cum=+1.8893 rho_c=-0.0008 pos=0.25 pos_sum=+0.0190 neg_sum=-0.0265 gross=0.0455 top1=+0.0190 MM=-0.0018 II=+0.0010 MI=+0.0005 IM=-0.0006
+lag3 rank51 2022-06 n=4 share=-0.0109 cum=+1.8785 rho_c=-0.0012 pos=0.25 pos_sum=+0.0031 neg_sum=-0.0140 gross=0.0171 top1=+0.0031 MM=+0.0008 II=-0.0000 MI=-0.0002 IM=-0.0018
+lag3 rank52 2021-03 n=1 share=-0.0129 cum=+1.8656 rho_c=-0.0015 pos=0.00 pos_sum=+0.0000 neg_sum=-0.0129 gross=0.0129 top1=-0.0129 MM=-0.0002 II=-0.0004 MI=-0.0002 IM=-0.0006
+lag3 rank53 2024-03 n=3 share=-0.0134 cum=+1.8523 rho_c=-0.0015 pos=0.00 pos_sum=+0.0000 neg_sum=-0.0134 gross=0.0134 top1=-0.0013 MM=+0.0039 II=-0.0054 MI=-0.0049 IM=+0.0049
+lag3 rank54 2025-09 n=5 share=-0.0145 cum=+1.8378 rho_c=-0.0016 pos=0.60 pos_sum=+0.0218 neg_sum=-0.0363 gross=0.0582 top1=+0.0128 MM=+0.0004 II=-0.0021 MI=+0.0002 IM=-0.0001
+lag3 rank55 2025-11 n=4 share=-0.0148 cum=+1.8229 rho_c=-0.0017 pos=0.25 pos_sum=+0.0018 neg_sum=-0.0166 gross=0.0184 top1=+0.0018 MM=+0.0009 II=-0.0010 MI=+0.0008 IM=-0.0023
+lag3 rank56 2023-11 n=4 share=-0.0152 cum=+1.8078 rho_c=-0.0017 pos=0.25 pos_sum=+0.0047 neg_sum=-0.0199 gross=0.0246 top1=+0.0047 MM=+0.0004 II=-0.0008 MI=-0.0003 IM=-0.0010
+lag3 rank57 2022-09 n=4 share=-0.0160 cum=+1.7917 rho_c=-0.0018 pos=0.25 pos_sum=+0.0062 neg_sum=-0.0223 gross=0.0285 top1=+0.0062 MM=-0.0010 II=-0.0000 MI=+0.0000 IM=-0.0008
+lag3 rank58 2021-07 n=4 share=-0.0194 cum=+1.7723 rho_c=-0.0022 pos=0.00 pos_sum=+0.0000 neg_sum=-0.0194 gross=0.0194 top1=-0.0009 MM=+0.0013 II=+0.0041 MI=-0.0049 IM=-0.0027
+lag3 rank59 2024-07 n=5 share=-0.0219 cum=+1.7504 rho_c=-0.0025 pos=0.20 pos_sum=+0.0117 neg_sum=-0.0336 gross=0.0453 top1=+0.0117 MM=-0.0004 II=-0.0001 MI=-0.0013 IM=-0.0006
+lag3 rank60 2021-10 n=4 share=-0.0360 cum=+1.7144 rho_c=-0.0041 pos=0.50 pos_sum=+0.0084 neg_sum=-0.0444 gross=0.0528 top1=+0.0067 MM=-0.0022 II=-0.0018 MI=+0.0033 IM=-0.0034
+lag3 rank61 2026-04 n=4 share=-0.0494 cum=+1.6651 rho_c=-0.0056 pos=0.25 pos_sum=+0.0006 neg_sum=-0.0499 gross=0.0505 top1=+0.0006 MM=-0.0023 II=-0.0008 MI=-0.0030 IM=+0.0006
+lag3 rank62 2024-04 n=3 share=-0.0577 cum=+1.6074 rho_c=-0.0065 pos=0.33 pos_sum=+0.0036 neg_sum=-0.0613 gross=0.0649 top1=+0.0036 MM=-0.0031 II=-0.0004 MI=-0.0026 IM=-0.0003
+lag3 rank63 2023-07 n=5 share=-0.0652 cum=+1.5422 rho_c=-0.0073 pos=0.20 pos_sum=+0.0051 neg_sum=-0.0702 gross=0.0753 top1=+0.0051 MM=-0.0026 II=+0.0007 MI=-0.0046 IM=-0.0009
+lag3 rank64 2021-12 n=4 share=-0.1096 cum=+1.4326 rho_c=-0.0124 pos=0.25 pos_sum=+0.0592 neg_sum=-0.1687 gross=0.2279 top1=+0.0592 MM=-0.0011 II=-0.0064 MI=-0.0042 IM=-0.0007
+lag3 rank65 2025-03 n=5 share=-0.1142 cum=+1.3184 rho_c=-0.0129 pos=0.20 pos_sum=+0.0037 neg_sum=-0.1179 gross=0.1215 top1=+0.0037 MM=-0.0108 II=+0.0006 MI=+0.0000 IM=-0.0026
+lag3 rank66 2022-04 n=4 share=-0.1167 cum=+1.2017 rho_c=-0.0132 pos=0.25 pos_sum=+0.0024 neg_sum=-0.1191 gross=0.1215 top1=+0.0024 MM=-0.0118 II=-0.0109 MI=+0.0007 IM=+0.0088
+lag3 rank67 2024-11 n=4 share=-0.2017 cum=+1.0000 rho_c=-0.0227 pos=0.50 pos_sum=+0.0374 neg_sum=-0.2391 gross=0.2765 top1=+0.0228 MM=-0.0105 II=-0.0019 MI=-0.0001 IM=-0.0102
+lag3 TOP4-AGG pairs=18 (0.0655 of pairs) share=+0.9311 rho_contrib=+0.1050 pos_pairs=17/18 pos_sum/net=+0.9551 neg_sum/net=-0.0239 gross/net=0.9790 meanprod/globalvar=+1.6209 cand_e_mean=15.44 cand_l_mean=12.94 cand_e_med=12 cand_l_med=10
+lag3 TOP4 comp MM rho_contrib=+0.0183 share_of_net_numerator=+0.1624 share_of_top4_numerator=+0.1744 share_of_own_total=+1.0124
+lag3 TOP4 comp II rho_contrib=-0.0041 share_of_net_numerator=-0.0368 share_of_top4_numerator=-0.0395 share_of_own_total=+0.2936
+lag3 TOP4 comp MI rho_contrib=+0.0142 share_of_net_numerator=+0.1259 share_of_top4_numerator=+0.1352 share_of_own_total=+1.1439
+lag3 TOP4 comp IM rho_contrib=+0.0766 share_of_net_numerator=+0.6795 share_of_top4_numerator=+0.7298 share_of_own_total=+0.7951
+lag3 TOP4 quad ++ n=8 share=+0.4077
+lag3 TOP4 quad -- n=9 share=+0.5474
+lag3 TOP4 quad +- n=0 share=+0.0000
+lag3 TOP4 quad -+ n=1 share=-0.0239
+lag3 TOP4 within top1pairs share_of_net=+0.1933 share_of_top4=+0.2076
+lag3 TOP4 within top2pairs share_of_net=+0.3105 share_of_top4=+0.3334
+lag3 TOP4 within top3pairs share_of_net=+0.4132 share_of_top4=+0.4437
+lag3 TOP4 within top4pairs share_of_net=+0.5097 share_of_top4=+0.5474
+lag3 TOP4 within top5pairs share_of_net=+0.5861 share_of_top4=+0.6295
+lag3 TOP4 within top8pairs share_of_net=+0.7866 share_of_top4=+0.8448
+lag3 TOP4 within top10pairs share_of_net=+0.8808 share_of_top4=+0.9460
+lag3 TOP4 HHI_pos=0.1055 eff_pos_pairs=9.5
+lag3 TOP4MONTH 2024-01 pairs=5 share=+0.2918 rho_c=+0.0329 pos=1.00 pos_sum=+0.2918 neg_sum=+0.0000 gross=0.2918 top1=+0.1933 top1_within_month=+0.6622 MM=+0.0043 II=+0.0005 MI=+0.0048 IM=+0.0233 cand_e=[6, 10, 5, 2, 1] cand_l=[2, 1, 5, 19, 31]
+lag3 pair 2024-01 (2024, 1)(2024-01-01)->(2024, 4)(2024-01-22) share=+0.1933 rho_c=+0.0218 W_e=-0.0494 W_l=-0.3213 M_e=-0.0500 I_e=+0.0006 M_l=-0.1777 I_l=-0.1436 MM=+0.0920 II=+0.0106 MI=+0.0125 IM=+0.0781 cnt_e=6 cnt_l=2
+lag3 pair 2024-01 (2024, 2)(2024-01-08)->(2024, 5)(2024-01-29) share=+0.0229 rho_c=+0.0026 W_e=-0.0290 W_l=-0.0534 M_e=-0.0647 I_e=+0.0357 M_l=+0.0443 I_l=-0.0977 MM=-0.0297 II=-0.0309 MI=+0.0130 IM=+0.0705 cnt_e=10 cnt_l=1
+lag3 pair 2024-01 (2024, 3)(2024-01-15)->(2024, 10)(2024-03-04) share=+0.0008 rho_c=+0.0001 W_e=-0.0858 W_l=+0.0065 M_e=-0.0922 I_e=+0.0064 M_l=+0.0546 I_l=-0.0481 MM=-0.0522 II=+0.0005 MI=-0.0005 IM=+0.0530 cnt_e=5 cnt_l=5
+lag3 pair 2024-01 (2024, 4)(2024-01-22)->(2024, 11)(2024-03-11) share=+0.0689 rho_c=+0.0078 W_e=-0.3213 W_l=-0.0129 M_e=-0.1777 I_e=-0.1436 M_l=-0.0140 I_l=+0.0011 MM=+0.0258 II=+0.0097 MI=+0.0219 IM=+0.0114 cnt_e=2 cnt_l=19
+lag3 pair 2024-01 (2024, 5)(2024-01-29)->(2024, 13)(2024-03-25) share=+0.0059 rho_c=+0.0007 W_e=-0.0534 W_l=-0.0021 M_e=+0.0443 I_e=-0.0977 M_l=+0.0041 I_l=-0.0062 MM=+0.0019 II=+0.0147 MI=-0.0044 IM=-0.0062 cnt_e=1 cnt_l=31
+lag3 TOP4MONTH 2026-05 pairs=4 share=+0.2555 rho_c=+0.0288 pos=1.00 pos_sum=+0.2555 neg_sum=+0.0000 gross=0.2555 top1=+0.1027 top1_within_month=+0.4019 MM=+0.0092 II=-0.0050 MI=+0.0055 IM=+0.0191 cand_e=[22, 25, 8, 6] cand_l=[6, 1, 9, 11]
+lag3 pair 2026-05 (2026, 19)(2026-05-04)->(2026, 22)(2026-05-25) share=+0.0282 rho_c=+0.0032 W_e=-0.0048 W_l=-0.2168 M_e=-0.0319 I_e=+0.0271 M_l=-0.0679 I_l=-0.1488 MM=+0.0224 II=-0.0320 MI=-0.0139 IM=+0.0516 cnt_e=22 cnt_l=6
+lag3 pair 2026-05 (2026, 20)(2026-05-11)->(2026, 23)(2026-06-01) share=+0.1027 rho_c=+0.0116 W_e=-0.0459 W_l=-0.1788 M_e=-0.0549 I_e=+0.0090 M_l=-0.0266 I_l=-0.1523 MM=+0.0151 II=-0.0028 MI=-0.0005 IM=+0.0908 cnt_e=25 cnt_l=1
+lag3 pair 2026-05 (2026, 21)(2026-05-18)->(2026, 24)(2026-06-08) share=+0.0482 rho_c=+0.0054 W_e=-0.0417 W_l=-0.0876 M_e=-0.0487 I_e=+0.0070 M_l=-0.0329 I_l=-0.0547 MM=+0.0166 II=+0.0002 MI=+0.0001 IM=+0.0313 cnt_e=8 cnt_l=9
+lag3 pair 2026-05 (2026, 22)(2026-05-25)->(2026, 25)(2026-06-15) share=+0.0764 rho_c=+0.0086 W_e=-0.2168 W_l=-0.0256 M_e=-0.0679 I_e=-0.1488 M_l=-0.0388 I_l=+0.0132 MM=+0.0273 II=-0.0095 MI=+0.0627 IM=-0.0041 cnt_e=6 cnt_l=11
+lag3 TOP4MONTH 2024-09 pairs=5 share=+0.1944 rho_c=+0.0219 pos=0.80 pos_sum=+0.2184 neg_sum=-0.0239 gross=0.2423 top1=+0.1172 top1_within_month=+0.6028 MM=+0.0054 II=-0.0046 MI=-0.0006 IM=+0.0218 cand_e=[42, 31, 15, 40, 6] cand_l=[40, 6, 20, 15, 8]
+lag3 pair 2024-09 (2024, 36)(2024-09-02)->(2024, 39)(2024-09-23) share=-0.0239 rho_c=-0.0027 W_e=-0.0179 W_l=+0.0989 M_e=-0.0041 I_e=-0.0138 M_l=+0.0972 I_l=+0.0017 MM=-0.0042 II=+0.0012 MI=-0.0213 IM=+0.0002 cnt_e=42 cnt_l=40
+lag3 pair 2024-09 (2024, 37)(2024-09-09)->(2024, 40)(2024-09-30) share=+0.0032 rho_c=+0.0004 W_e=+0.1308 W_l=+0.0098 M_e=+0.1516 I_e=-0.0208 M_l=-0.0250 I_l=+0.0347 MM=-0.0392 II=-0.0080 MI=+0.0073 IM=+0.0431 cnt_e=31 cnt_l=6
+lag3 pair 2024-09 (2024, 38)(2024-09-16)->(2024, 41)(2024-10-07) share=+0.0965 rho_c=+0.0109 W_e=+0.1280 W_l=+0.0844 M_e=+0.1645 I_e=-0.0365 M_l=+0.0194 I_l=+0.0650 MM=+0.0331 II=-0.0262 MI=-0.0088 IM=+0.0984 cnt_e=15 cnt_l=20
+lag3 pair 2024-09 (2024, 39)(2024-09-23)->(2024, 42)(2024-10-14) share=+0.1172 rho_c=+0.0132 W_e=+0.0989 W_l=+0.1308 M_e=+0.0972 I_e=+0.0017 M_l=+0.0773 I_l=+0.0535 MM=+0.0779 II=-0.0027 MI=-0.0045 IM=+0.0465 cnt_e=40 cnt_l=15
+lag3 pair 2024-09 (2024, 40)(2024-09-30)->(2024, 43)(2024-10-21) share=+0.0015 rho_c=+0.0002 W_e=+0.0098 W_l=+0.0652 M_e=-0.0250 I_e=+0.0347 M_l=+0.0768 I_l=-0.0116 MM=-0.0198 II=-0.0054 MI=+0.0218 IM=+0.0049 cnt_e=6 cnt_l=8
+lag3 TOP4MONTH 2024-10 pairs=4 share=+0.1893 rho_c=+0.0213 pos=1.00 pos_sum=+0.1893 neg_sum=+0.0000 gross=0.1893 top1=+0.0716 top1_within_month=+0.3783 MM=-0.0005 II=+0.0049 MI=+0.0046 IM=+0.0124 cand_e=[20, 15, 8, 16] cand_l=[16, 21, 14, 8]
+lag3 pair 2024-10 (2024, 41)(2024-10-07)->(2024, 44)(2024-10-28) share=+0.0599 rho_c=+0.0068 W_e=+0.0844 W_l=+0.0823 M_e=+0.0194 I_e=+0.0650 M_l=+0.0480 I_l=+0.0343 MM=+0.0097 II=+0.0161 MI=+0.0287 IM=+0.0054 cnt_e=20 cnt_l=16
+lag3 pair 2024-10 (2024, 42)(2024-10-14)->(2024, 45)(2024-11-04) share=+0.0460 rho_c=+0.0052 W_e=+0.1308 W_l=+0.0433 M_e=+0.0773 I_e=+0.0535 M_l=-0.0117 I_l=+0.0550 MM=-0.0094 II=+0.0228 MI=-0.0056 IM=+0.0382 cnt_e=15 cnt_l=21
+lag3 pair 2024-10 (2024, 43)(2024-10-21)->(2024, 46)(2024-11-11) share=+0.0118 rho_c=+0.0013 W_e=+0.0652 W_l=+0.0269 M_e=+0.0768 I_e=-0.0116 M_l=-0.0313 I_l=+0.0582 MM=-0.0249 II=-0.0100 MI=+0.0061 IM=+0.0405 cnt_e=8 cnt_l=14
+lag3 pair 2024-10 (2024, 44)(2024-10-28)->(2024, 47)(2024-11-18) share=+0.0716 rho_c=+0.0081 W_e=+0.0823 W_l=+0.0995 M_e=+0.0480 I_e=+0.0343 M_l=+0.0401 I_l=+0.0593 MM=+0.0200 II=+0.0145 MI=+0.0112 IM=+0.0259 cnt_e=16 cnt_l=8
+lag3 EXCL ex_top1_earlier_months kept_pairs=270 kept_numerator_share=+0.7082 rho_pairdel_origden=+0.0798 pearson_corr_kept_pairs=+0.0926 meanprod_kept/globalvar=+0.0822 kept_pos_sum/net=+2.4163 kept_neg_sum/net=-1.7082 comp_rho_c MM=+0.0138 II=-0.0146 MI=+0.0076 IM=+0.0730
+lag3 EXCL ex_top2_earlier_months kept_pairs=266 kept_numerator_share=+0.4526 rho_pairdel_origden=+0.0510 pearson_corr_kept_pairs=+0.0622 meanprod_kept/globalvar=+0.0533 kept_pos_sum/net=+2.1608 kept_neg_sum/net=-1.7082 comp_rho_c MM=+0.0046 II=-0.0097 MI=+0.0022 IM=+0.0539
+lag3 EXCL ex_top3_earlier_months kept_pairs=261 kept_numerator_share=+0.2582 rho_pairdel_origden=+0.0291 pearson_corr_kept_pairs=+0.0383 meanprod_kept/globalvar=+0.0310 kept_pos_sum/net=+1.9424 kept_neg_sum/net=-1.6842 comp_rho_c MM=-0.0007 II=-0.0051 MI=+0.0028 IM=+0.0321
+lag3 EXCL ex_top4_earlier_months kept_pairs=257 kept_numerator_share=+0.0689 rho_pairdel_origden=+0.0078 pearson_corr_kept_pairs=+0.0106 meanprod_kept/globalvar=+0.0084 kept_pos_sum/net=+1.7531 kept_neg_sum/net=-1.6842 comp_rho_c MM=-0.0002 II=-0.0100 MI=-0.0018 IM=+0.0197
+lag3 EXCL ex_only_2024-01 kept_pairs=270 kept_numerator_share=+0.7082 rho_pairdel_origden=+0.0798 pearson_corr_kept_pairs=+0.0926 meanprod_kept/globalvar=+0.0822 kept_pos_sum/net=+2.4163 kept_neg_sum/net=-1.7082 comp_rho_c MM=+0.0138 II=-0.0146 MI=+0.0076 IM=+0.0730
+lag3 EXCL ex_only_2026-05 kept_pairs=271 kept_numerator_share=+0.7445 rho_pairdel_origden=+0.0839 pearson_corr_kept_pairs=+0.0921 meanprod_kept/globalvar=+0.0861 kept_pos_sum/net=+2.4527 kept_neg_sum/net=-1.7082 comp_rho_c MM=+0.0089 II=-0.0092 MI=+0.0069 IM=+0.0772
+lag3 EXCL ex_only_2024-09 kept_pairs=270 kept_numerator_share=+0.8056 rho_pairdel_origden=+0.0908 pearson_corr_kept_pairs=+0.0950 meanprod_kept/globalvar=+0.0935 kept_pos_sum/net=+2.4898 kept_neg_sum/net=-1.6842 comp_rho_c MM=+0.0127 II=-0.0095 MI=+0.0130 IM=+0.0746
+lag3 EXCL ex_only_2024-10 kept_pairs=271 kept_numerator_share=+0.8107 rho_pairdel_origden=+0.0914 pearson_corr_kept_pairs=+0.0943 meanprod_kept/globalvar=+0.0937 kept_pos_sum/net=+2.5189 kept_neg_sum/net=-1.7082 comp_rho_c MM=+0.0186 II=-0.0190 MI=+0.0078 IM=+0.0839
+lag3 EXCL ex_top4_either_side kept_pairs=248 kept_numerator_share=+0.0616 rho_pairdel_origden=+0.0069 pearson_corr_kept_pairs=+0.0098 meanprod_kept/globalvar=+0.0078 kept_pos_sum/net=+1.6814 kept_neg_sum/net=-1.6198 comp_rho_c MM=-0.0009 II=-0.0104 MI=-0.0002 IM=+0.0185
+lag3 EXCL only_top4_earlier kept_pairs=18 kept_numerator_share=+0.9311 rho_pairdel_origden=+0.1050 pearson_corr_kept_pairs=+0.3411 meanprod_kept/globalvar=+1.6209 kept_pos_sum/net=+0.9551 kept_neg_sum/net=-0.0239 comp_rho_c MM=+0.0183 II=-0.0041 MI=+0.0142 IM=+0.0766
+lag3 EX-TOP4 remaining yr2021 pairs=39 share=-0.0585 rho_c=-0.0066
+lag3 EX-TOP4 remaining yr2022 pairs=50 share=+0.0504 rho_c=+0.0057
+lag3 EX-TOP4 remaining yr2023 pairs=49 share=-0.0402 rho_c=-0.0045
+lag3 EX-TOP4 remaining yr2024 pairs=29 share=-0.1803 rho_c=-0.0203
+lag3 EX-TOP4 remaining yr2025 pairs=52 share=+0.0832 rho_c=+0.0094
+lag3 EX-TOP4 remaining yr2026 pairs=38 share=+0.2143 rho_c=+0.0242
+lag3 NEXT months rank5-10 2022-05:+0.0881(n=5) 2025-04:+0.0880(n=4) 2026-02:+0.0766(n=3) 2026-07:+0.0538(n=4) 2026-08:+0.0510(n=5) 2025-07:+0.0502(n=4) cum_top10=+1.3388 bottom3=2025-03:-0.1142 2022-04:-0.1167 2024-11:-0.2017
+5568 top4 sets lag2=[202605, 202401, 202410, 202409] lag3=[202401, 202605, 202409, 202410] same_set=True
+NOTE audit only; top4 selected ex-post by numerator share, exclusion is descriptive not a filter; formal_pass=0
+DONE 5568
