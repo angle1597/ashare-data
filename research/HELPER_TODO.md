@@ -6295,8 +6295,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5642. 本批汇总：5638-5641打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5642_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 06:17 5638-5641全打勾无新过线62/548/632纸面HOLD 0/30 DAILY已更新,formal_pass=0（5642_task）
 
 ## 续写 5643-5647（2026-12-17 06:17，实证续批）
-5643. 632 classified管道缺口实证：查本地公告分类脚本/中间表为何停2026-12-01，raw到classified可复跑路径与12-01后缺口清单，不改冻结定义。交付 research/helper/5643_task/（report.md+run.py+output.txt，按P2固定表）
-5644. isST名称变更史日期源探活：用.venv-realtime akshare其它函数5只样本查ST戴帽/摘帽日期字段，403/429立停，不回填不解冻。交付 research/helper/5644_task/（report.md+run.py+output.txt，按P2固定表）
-5645. 09:32实采就绪清单终检：5638脚本+5641彩排+账本守卫三件套对当日09:32的命令/时序/失败分支一页清单，盘前干跑校验。交付 research/helper/5645_task/（report.md+run.py+output.txt，按P2固定表）
-5646. DAILY与账本一致性审计：核DAILY_2026-12-17本日批次与三账本HOLD计数/打勾数一致，差异列明不改历史。交付 research/helper/5646_task/（report.md+run.py+output.txt，按P2固定表）
-5647. 本批汇总：5643-5646打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5647_task/（report.md+run.py+output.txt，按P2固定表）
+5643. 632 classified管道缺口实证：查本地公告分类脚本/中间表为何停2026-12-01，raw到classified可复跑路径与12-01后缺口清单，不改冻结定义。交付 research/helper/5643_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 06:22 classified停12-01三重断点(一次性批处理无接线/12月raw异地异名16643行/日历止12-08)可复跑路径已列未执行632 HOLD,formal_pass=0（5643_task）
+5644. isST名称变更史日期源探活：用.venv-realtime akshare其它函数5只样本查ST戴帽/摘帽日期字段，403/429立停，不回填不解冻。交付 research/helper/5644_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 06:22 深交所简称变更表带变更日期至2026-12-15(7521行)仅深市沪市无源东财限流未核实补不齐缺口HOLD维持,formal_pass=0（5644_task）
+5645. 09:32实采就绪清单终检：5638脚本+5641彩排+账本守卫三件套对当日09:32的命令/时序/失败分支一页清单，盘前干跑校验。交付 research/helper/5645_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 06:22 三件套干跑14/14但09:32实采未就绪(5638 --live stub exit2无真写入口),formal_pass=0（5645_task）
+5646. DAILY与账本一致性审计：核DAILY_2026-12-17本日批次与三账本HOLD计数/打勾数一致，差异列明不改历史。交付 research/helper/5646_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 06:22 DAILY37批199项与实查一致三账本HOLD counted各0差异15项无批次标题不改历史,formal_pass=0（5646_task）
+5647. 本批汇总：5643-5646打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5647_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 06:22 5643-5646全打勾无新过线62/548/632纸面HOLD 0/30 DAILY已更新,formal_pass=0（5647_task）
+
+## 续写 5648-5652（2026-12-17 06:22，实证续批）
+5648. 09:32实采缺口最小修复实证：5638 --live stub接fetch单票抓取的最小改动副本干跑（mock响应），不真抓冒充实测，fail-closed保留。交付 research/helper/5648_task/（report.md+run.py+output.txt，按P2固定表）
+5649. 深市简称变更表缺口覆盖实证：5644表对12-09后深市主板isST缺口行覆盖率与戴摘帽事件清单，只读不回填不解冻，403/429立停。交付 research/helper/5649_task/（report.md+run.py+output.txt，按P2固定表）
+5650. 632 classified可复跑路径干跑：5643五步路径在副本目录内存/临时干跑验收（不写源中间表、不改冻结定义），signal_date空缺修复数。交付 research/helper/5650_task/（report.md+run.py+output.txt，按P2固定表）
+5651. 沪市名称变更日期源探活：上交所官网/其它akshare函数5只沪市样本查戴摘帽日期，403/429立停，不回填不解冻。交付 research/helper/5651_task/（report.md+run.py+output.txt，按P2固定表）
+5652. 本批汇总：5648-5651打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5652_task/（report.md+run.py+output.txt，按P2固定表）
