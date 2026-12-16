@@ -5805,3 +5805,26 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5261. 548/632整手残差f分布构成审计（续5256）：f<1逐笔分布与N_eff缺口份额敏感性，只审计。交付 research/helper/5261_task/（report.md+run.py+output.txt，按P2固定表）
 5262. distinct低频A组余4笔删次大笔构成审计（续5257）：删sh603895后余3笔r/entered与B组对照，只审计不立过滤。交付 research/helper/5262_task/（report.md+run.py+output.txt，按P2固定表）
 5263. 本批汇总：5259-5262打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5263_task/（report.md+run.py+output.txt，按P2固定表）
+
+5264. 62候选池逐月纸面跟踪账本：12月每日09:32信号、T+1成交可行性、涨停封死标记，只记录。交付 research/helper/5264_task/（report.md+run.py+output.txt，按P2固定表）
+5265. R1池内分流参数邻域：阈值±20%九宫格，扣0.5%终值中位与两段表。交付 research/helper/5265_task/（report.md+run.py+output.txt，按P2固定表）
+5266. R2公告窄口滑点敏感：0.25/0.5/1%叠加开盘跳空滑点0.3%/0.6%。交付 research/helper/5266_task/（report.md+run.py+output.txt，按P2固定表）
+5267. R3(W4)滚动样本外：36个月训练6个月测试逐窗表。交付 research/helper/5267_task/（report.md+run.py+output.txt，按P2固定表）
+5268. 主线三条资金容量：按成交额1%参与率估算可容纳资金。交付 research/helper/5268_task/（report.md+run.py+output.txt，按P2固定表）
+5269. 含退市样本存活偏差审计：退市股在各主线中占比与亏损贡献。交付 research/helper/5269_task/（report.md+run.py+output.txt，按P2固定表）
+5270. 涨停买不进剔除后命中率变化：按真实开盘封板数据重算。交付 research/helper/5270_task/（report.md+run.py+output.txt，按P2固定表）
+5271. T+1卖出跌停卡死概率：各主线持仓期内遇跌停比例与损失分布。交付 research/helper/5271_task/（report.md+run.py+output.txt，按P2固定表）
+5272. 按周等权t值Newey-West修正：各主线重算。交付 research/helper/5272_task/（report.md+run.py+output.txt，按P2固定表）
+5273. 逐年收益与最大回撤表：2016-2026主线三条。交付 research/helper/5273_task/（report.md+run.py+output.txt，按P2固定表）
+5274. 对照组随机选股1000次：与主线终值分位。交付 research/helper/5274_task/（report.md+run.py+output.txt，按P2固定表）
+5275. K1复核：10日+50%事件随机命中率重算并解释0.221%与0.217%差异。交付 research/helper/5275_task/（report.md+run.py+output.txt，按P2固定表）
+5276. K2复核：主板等权2021-01~2026-11终值重算（应约1.41–1.44倍）。交付 research/helper/5276_task/（report.md+run.py+output.txt，按P2固定表）
+5277. ST摘帽/戴帽时点对齐审计：剔真实ST是否用当时状态。交付 research/helper/5277_task/（report.md+run.py+output.txt，按P2固定表）
+5278. 财报亏损过滤时点审计：是否用公告日后数据，防未来函数。交付 research/helper/5278_task/（report.md+run.py+output.txt，按P2固定表）
+5279. 行业集中度：主线持仓行业分布与行业中性后终值。交付 research/helper/5279_task/（report.md+run.py+output.txt，按P2固定表）
+5280. 市值分层：小/中/大盘三段结果与t值。交付 research/helper/5280_task/（report.md+run.py+output.txt，按P2固定表）
+5281. 牛熊分段：2018、2022下行段表现。交付 research/helper/5281_task/（report.md+run.py+output.txt，按P2固定表）
+5282. 换手率过滤邻域：冷门池换手阈值敏感。交付 research/helper/5282_task/（report.md+run.py+output.txt，按P2固定表）
+5283. 价格≥3元阈值邻域：2/3/5元对比。交付 research/helper/5283_task/（report.md+run.py+output.txt，按P2固定表）
+5284. 多主线组合：三主线等权相关性与组合回撤。交付 research/helper/5284_task/（report.md+run.py+output.txt，按P2固定表）
+5285. 本批汇总：5264-5283打勾情况、过线候选状态，更新DAILY。交付 research/helper/5285_task/（report.md+run.py+output.txt，按P2固定表）
