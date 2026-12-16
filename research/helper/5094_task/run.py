@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+"""5094 随机分位2025单年剔除审计(续5089):段2(2024-26)剔2025后分位与超额,只审计。
+
+口径/随机种子方法与5089完全一致不改:同种子20261216、每池同种子新rng、组按sorted、
+(入场日,出场日)617组同笔数无放回抽股、同出场日、同成本0.5%;池A主板+入场日点时
+非ST+入出场收盘有限>0+|毛|<=2,B=A+价>=3,C=B+剔入场涨>=9.8%。同一批抽样上
+聚合子集:段1(2021-23)/段2全(2024-26)/段2剔2025(2024+2026)/2025单年/逐年。
+先断言复现5089两段分位(A 95.60/99.40 B 95.00/99.50 C 96.10/99.40)再报剔除结果。
+分位=随机分布中<62实际净均占比x100。formal_pass=0,未校正多重检验。
+数据源同5089/5079:18w-work 9y缓存+5079台账副本。
+"""
+import csv, hashlib, json, os
+from collections import defaultdict
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+P1 = os.path.expanduser("~/workspace/18w-work/data/cache_full5_9y.npz")
+P2 = os.path.expanduser("~/workspace/18w-work/bs_aligned_9y.npz")
+LEDGER = os.path.join(HERE, "..", "..", "helper-20261216-1317", "5079_task", "ledger_62_seed0.csv")
+REPS, SEED, COST = 1000, 20261216, 0.005
+
+def sha(p):
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+print("SHA cache_full5_9y", sha(P1)); print("SHA bs_aligned_9y ", sha(P2))
+print("ledger", os.path.normpath(LEDGER))
+d = np.load(P1); b = np.load(P2)
+C = d["C"].astype(float); days = [str(x)[:10] for x in d["days"]]; syms = [str(s) for s in d["syms"]]
+ISST = b["isST"].astype(bool)
+assert b["days"].tolist() == days and b["syms"].tolist() == syms
+didx = {x: i for i, x in enumerate(days)}
+main = np.array([x[-6:][:3] in ("600","601","603","605","000","001","002","003") for x in syms])
+print(f"cache shape={C.shape} days {days[0]}..{days[-1]}")
+
+rows = list(csv.DictReader(open(LEDGER)))
+closed = [r for r in rows if r["status"] == "closed" and r["net_r_05"] not in ("", None)]
+net = np.array([float(r["net_r_05"]) for r in closed])
+years = np.array([int(r["entry_date"][:4]) for r in closed])
+print(f"ledger rows={len(rows)} closed={len(closed)} actual net_mean={net.mean():+.6f}")
+
+SUBSETS = [("seg1_2021-23", years <= 2023),
+           ("seg2_2024-26", years >= 2024),
+           ("seg2_ex2025_2024+2026", (years == 2024) | (years == 2026)),
+           ("y2025_only", years == 2025),
+           ("y2024_only", years == 2024),
+           ("y2026_only", years == 2026)]
+for lab, m in SUBSETS:
+    a = net[m]
+    print(f"actual {lab}: n={int(m.sum())} entry_days={len({closed[i]['entry_date'] for i in np.where(m)[0]})} "
+          f"uniq_codes={len({closed[i]['code'] for i in np.where(m)[0]})} net_mean={a.mean():+.6f} "
+          f"net_med={np.median(a):+.6f} win={(a>0).mean():.4f} sd={a.std(ddof=1):.6f} "
+          f"p10={np.percentile(a,10):+.6f} p90={np.percentile(a,90):+.6f} "
+          f"ge10%={(a>=0.10).mean():.4f}({int((a>=0.10).sum())}) le-10%={(a<=-0.10).mean():.4f}({int((a<=-0.10).sum())}) "
+          f"PF={a[a>0].sum()/abs(a[a<0].sum()):.4f} sum={a.sum():+.6f}")
+
+groups = defaultdict(list)
+for i, r in enumerate(closed):
+    groups[(r["entry_date"], r["exit_date"])].append(i)
+print(f"groups={len(groups)} entry_days={len({r['entry_date'] for r in closed})}")
+
+Cf = C.copy()
+for t in range(1, len(days)):
+    m = ~np.isfinite(Cf[t]); Cf[t, m] = Cf[t-1, m]
+
+YRS = sorted(set(years.tolist()))
+def run_pool(label, price_min=None, excl_limitup=False):
+    rng = np.random.default_rng(SEED)  # 与5089一致:每池同种子新rng
+    sub_sums = {lab: np.zeros(REPS) for lab, _ in SUBSETS}
+    sub_n = {lab: 0 for lab, _ in SUBSETS}
+    yr_sums = {y: np.zeros(REPS) for y in YRS}; yr_n = {y: 0 for y in YRS}
+    pool_sizes = {lab: [] for lab, _ in SUBSETS}
+    for (ed, xd), idxs in sorted(groups.items()):
+        e, x, k = didx[ed], didx[xd], len(idxs)
+        elig = main & np.isfinite(C[e]) & np.isfinite(C[x]) & (C[e] > 0) & (C[x] > 0)
+        elig &= ~ISST[e]
+        if price_min is not None: elig &= C[e] >= price_min
+        if excl_limitup:
+            day_ret = np.where(np.isfinite(Cf[e-1]) & (Cf[e-1] > 0), C[e]/np.where(Cf[e-1]>0, Cf[e-1], 1) - 1, 0)
+            elig &= ~(day_ret >= 0.098)
+        pool = np.where(elig)[0]
+        g = C[x, pool] / C[e, pool] - 1
+        g = g[np.abs(g) <= 2]
+        assert len(g) >= k
+        keys = rng.random((REPS, len(g)))
+        pick = np.argpartition(keys, k, axis=1)[:, :k]
+        drawn_sum = (g[pick] - COST).sum(axis=1)
+        y = years[idxs[0]]; assert (years[idxs] == y).all()
+        yr_sums[y] += drawn_sum; yr_n[y] += k
+        for lab, m in SUBSETS:
+            if m[idxs[0]]:
+                sub_sums[lab] += drawn_sum; sub_n[lab] += k; pool_sizes[lab].append(len(g))
+    print(f"\n== pool {label} reps={REPS} seed={SEED}")
+    st = {}
+    for lab, m in SUBSETS:
+        dd = sub_sums[lab] / sub_n[lab]; act = float(net[m].mean())
+        pct = float((dd < act).mean() * 100)
+        z = (act - dd.mean()) / dd.std(ddof=1)
+        st[lab] = dict(n=int(sub_n[lab]), actual=act, rand_mean=float(dd.mean()),
+                       rand_med=float(np.median(dd)), rand_sd=float(dd.std(ddof=1)),
+                       rand_p10=float(np.percentile(dd,10)), rand_p90=float(np.percentile(dd,90)),
+                       p95=float(np.percentile(dd, 95)), p99=float(np.percentile(dd, 99)),
+                       excess=float(act - dd.mean()), z=float(z), pct=pct,
+                       share_ge=float((dd >= act).mean()),
+                       mc_se_pp=float(np.sqrt(pct/100*(1-pct/100)/REPS)*100),
+                       pool_med=int(np.median(pool_sizes[lab])))
+        print(f"{lab}: n={int(sub_n[lab])} pool_med={st[lab]['pool_med']} actual={act:+.6f} "
+              f"rand_mean={dd.mean():+.6f} rand_med={np.median(dd):+.6f} rand_sd={dd.std(ddof=1):.6f} "
+              f"rand_p10={np.percentile(dd,10):+.6f} rand_p90={np.percentile(dd,90):+.6f} "
+              f"rand_p95={np.percentile(dd,95):+.6f} rand_p99={np.percentile(dd,99):+.6f} "
+              f"rand_min={dd.min():+.6f} rand_max={dd.max():+.6f} excess={act-dd.mean():+.6f} "
+              f"z={z:+.3f} percentile={pct:.2f} share_ge={(dd>=act).mean():.4f} mc_se={st[lab]['mc_se_pp']:.2f}pp")
+    # 剔除效应:段2全 -> 段2剔2025
+    f, ex, y25, s1 = st["seg2_2024-26"], st["seg2_ex2025_2024+2026"], st["y2025_only"], st["seg1_2021-23"]
+    print(f"drop2025: pct {f['pct']:.2f}->{ex['pct']:.2f} (d={ex['pct']-f['pct']:+.2f}pp) "
+          f"excess {f['excess']:+.6f}->{ex['excess']:+.6f} (d={ex['excess']-f['excess']:+.6f}) "
+          f"actual {f['actual']:+.6f}->{ex['actual']:+.6f} rand_mean {f['rand_mean']:+.6f}->{ex['rand_mean']:+.6f} "
+          f"z {f['z']:+.3f}->{ex['z']:+.3f} rand_sd {f['rand_sd']:.6f}->{ex['rand_sd']:.6f}")
+    print(f"drop2025 vs seg1: pct {s1['pct']:.2f} vs ex2025 {ex['pct']:.2f} (d={ex['pct']-s1['pct']:+.2f}pp) "
+          f"excess seg1 {s1['excess']:+.6f} vs ex2025 {ex['excess']:+.6f} (d={ex['excess']-s1['excess']:+.6f})")
+    # 2025对段2超额总和的贡献(笔数加权恒等式)
+    tot = f["excess"] * f["n"]; c25 = y25["excess"] * y25["n"]; cex = ex["excess"] * ex["n"]
+    print(f"excess_sum seg2={tot:+.6f} = 2025 {c25:+.6f} ({c25/tot*100:.1f}%) + ex2025 {cex:+.6f} ({cex/tot*100:.1f}%) "
+          f"check={c25+cex:+.6f}; 2025 n share={y25['n']/f['n']*100:.1f}%")
+    # 配对MC SE:段2全 vs 剔2025 分位差 / 剔2025 vs 段1 分位差(同rep指示差,仅模拟噪声)
+    dist = {lab: sub_sums[lab] / sub_n[lab] for lab, _ in SUBSETS}
+    act = {lab: float(net[m].mean()) for lab, m in SUBSETS}
+    for a, bb in (("seg2_2024-26", "seg2_ex2025_2024+2026"), ("seg2_ex2025_2024+2026", "seg1_2021-23")):
+        ind = (dist[a] < act[a]).astype(float) - (dist[bb] < act[bb]).astype(float)
+        print(f"pct_diff_mc_se_paired {a} - {bb} = {ind.std(ddof=1)/np.sqrt(REPS)*100:.2f}pp")
+    # 反事实:剔2025实际放入段1分布 / 段1实际放入剔2025分布
+    print(f"counterfactual act_ex2025_vs_dist_seg1 percentile={(dist['seg1_2021-23'] < act['seg2_ex2025_2024+2026']).mean()*100:.2f}")
+    print(f"counterfactual act_seg1_vs_dist_ex2025 percentile={(dist['seg2_ex2025_2024+2026'] < act['seg1_2021-23']).mean()*100:.2f}")
+    print("yearly (actual vs rand, same draws):")
+    yr_out = {}
+    for y in YRS:
+        dd = yr_sums[y] / yr_n[y]; a = float(net[years == y].mean())
+        yr_out[str(y)] = dict(n=int(yr_n[y]), actual=a, rand_mean=float(dd.mean()),
+                              rand_med=float(np.median(dd)), pct=float((dd < a).mean()*100))
+        print(f"year {y}: n={yr_n[y]} actual={a:+.6f} rand_mean={dd.mean():+.6f} rand_med={np.median(dd):+.6f} "
+              f"rand_sd={dd.std(ddof=1):.6f} excess={a-dd.mean():+.6f} percentile={(dd<a).mean()*100:.2f}")
+    for c in (0.0025, 0.005, 0.01):
+        print(f"cost {c:.4f}: seg1/seg2/seg2ex2025 actual "
+              f"{s1['actual']+(COST-c):+.6f}/{f['actual']+(COST-c):+.6f}/{ex['actual']+(COST-c):+.6f} "
+              f"rand_mean {s1['rand_mean']+(COST-c):+.6f}/{f['rand_mean']+(COST-c):+.6f}/{ex['rand_mean']+(COST-c):+.6f} "
+              f"pct_same {s1['pct']:.2f}/{f['pct']:.2f}/{ex['pct']:.2f}")
+    return dict(label=label, subsets=st, yearly=yr_out,
+                excess_sum=dict(seg2=float(tot), y2025=float(c25), ex2025=float(cex),
+                                y2025_share=float(c25/tot)))
+
+res = [run_pool("A_main_nonST"),
+       run_pool("B_A+price>=3", price_min=3.0),
+       run_pool("C_B+excl_entry_ret>=9.8%", price_min=3.0, excl_limitup=True)]
+exp = [(95.60, 99.40), (95.00, 99.50), (96.10, 99.40)]
+for r, (e0, e1) in zip(res, exp):
+    assert abs(r["subsets"]["seg1_2021-23"]["pct"] - e0) < 1e-9, (r["label"], r["subsets"]["seg1_2021-23"])
+    assert abs(r["subsets"]["seg2_2024-26"]["pct"] - e1) < 1e-9, (r["label"], r["subsets"]["seg2_2024-26"])
+print("\nreproduce_5089_segment_percentiles OK (A 95.60/99.40 B 95.00/99.50 C 96.10/99.40)")
+print("formal_pass=0 DONE")
