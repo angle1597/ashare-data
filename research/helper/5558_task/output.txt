@@ -1,0 +1,140 @@
+/usr/lib/python3/dist-packages/numpy/lib/function_base.py:2897: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+SHA GATE PASSED v2
+panel T=1500 N=3446 2020-09-28..2026-12-08 entry window 2021-01-04..2026-11-30
+62 cand_instances=6258 pooled_trades=27432 median=2.7307
+
+62 weekly n=278 mean=+0.006220 sd=0.055500 t=+1.8687
+rho lag1-8 +0.5146 +0.1896 +0.1223 +0.0282 -0.0997 -0.0889 -0.0754 -0.0830
+Wlog rho1-4 +0.5176 +0.1860 +0.1127 +0.0217 corr(Wk,Wlog)=0.9956 maxabsdiff=5.55e-17
+lag1 avg_shared_hold_days_per_crosspair mean=5.120 med=5.203 same_stock_crosspair_share=0.0882 stock_repeat_share_of_later_week=0.4631
+lag2 avg_shared_hold_days_per_crosspair mean=1.096 med=0.897 same_stock_crosspair_share=0.0325 stock_repeat_share_of_later_week=0.2282
+lag3 avg_shared_hold_days_per_crosspair mean=0.047 med=0.000 same_stock_crosspair_share=0.0155 stock_repeat_share_of_later_week=0.1185
+gap1 share=0.9531 events/week med=18 mean=22.51 max=81
+decomp lag1 pairs=277 rho_log=+0.5176 numerator_terms_share shared_shared=+0.8569(rho_contrib=+0.4435) shared_non=+0.0125(rho_contrib=+0.0064) non_shared=+0.0653(rho_contrib=+0.0338) non_non=+0.0654(rho_contrib=+0.0339)
+decomp lag1 var_share shared_earlier=0.6095 shared_later=0.6974 corr_shared_pair=+0.6827 corr_nonpair=+0.0876
+decomp lag2 pairs=276 rho_log=+0.1860 numerator_terms_share shared_shared=+0.4430(rho_contrib=+0.0824) shared_non=-0.0647(rho_contrib=-0.0120) non_shared=-0.0680(rho_contrib=-0.0127) non_non=+0.6897(rho_contrib=+0.1283)
+decomp lag2 var_share shared_earlier=0.2072 shared_later=0.2382 corr_shared_pair=+0.3736 corr_nonpair=+0.1404
+decomp lag3 pairs=275 rho_log=+0.1127 numerator_terms_share shared_shared=+0.0494(rho_contrib=+0.0056) shared_non=-0.0339(rho_contrib=-0.0038) non_shared=-0.0515(rho_contrib=-0.0058) non_non=+1.0360(rho_contrib=+0.1168)
+decomp lag3 var_share shared_earlier=0.0152 shared_later=0.0083 corr_shared_pair=+0.5011 corr_nonpair=+0.1165
+decomp lag4 pairs=274 rho_log=+0.0217 numerator_terms_share shared_shared=+0.0000(rho_contrib=+0.0000) shared_non=+0.0000(rho_contrib=+0.0000) non_shared=+0.0000(rho_contrib=+0.0000) non_non=+1.0000(rho_contrib=+0.0217)
+decomp lag4 var_share shared_earlier=0.0000 shared_later=0.0000 corr_shared_pair=+nan corr_nonpair=+0.0220
+factor sig_m=0.01327 sig_e=0.02498 sig_m2_share_of_stock_var=0.2200
+mech var mean market=0.001519 idio=0.001215 total=0.002735 observed Wlog var=0.003078 ratio_mech/obs=0.8883
+mech lag1 rho_mech_total=+0.4555 market_part=+0.3297 idio_samestock_part=+0.1259 rho_obs_log=+0.5176 excess_obs_minus_mech=+0.0620
+mech lag2 rho_mech_total=+0.0824 market_part=+0.0706 idio_samestock_part=+0.0119 rho_obs_log=+0.1860 excess_obs_minus_mech=+0.1036
+mech lag3 rho_mech_total=+0.0034 market_part=+0.0030 idio_samestock_part=+0.0004 rho_obs_log=+0.1127 excess_obs_minus_mech=+0.1093
+mech lag4 rho_mech_total=+0.0000 market_part=+0.0000 idio_samestock_part=+0.0000 rho_obs_log=+0.0217 excess_obs_minus_mech=+0.0217
+
+== 5558 asserts vs 5553 ==
+assert rho1=0.5146 rho2=0.1896 rho3=0.1223 N_eff NW4=129.2 NW8=126.6
+assert mech lag1 rho_mech=+0.4555 excess_log=+0.0620
+assert mech lag2 rho_mech=+0.0824 excess_log=+0.1036
+assert mech lag3 rho_mech=+0.0034 excess_log=+0.1093
+assert mech lag4 rho_mech=+0.0000 excess_log=+0.0217
+
+== source 1: market component vs residual component (Wlog = M + I) ==
+var shares M=0.4917 I=0.4137 2covMI/var=0.0946 corr(M,I)=+0.1049
+lag1 rho_log=+0.5176 contrib MM=+0.2689 II=+0.1791 MI=-0.0089 IM=+0.0784 | rho_M=+0.5470 rho_I=+0.4330
+lag2 rho_log=+0.1860 contrib MM=+0.0515 II=+0.0405 MI=-0.0063 IM=+0.1004 | rho_M=+0.1047 rho_I=+0.0978
+lag3 rho_log=+0.1127 contrib MM=+0.0181 II=-0.0141 MI=+0.0124 IM=+0.0963 | rho_M=+0.0368 rho_I=-0.0341
+lag4 rho_log=+0.0217 contrib MM=+0.0086 II=-0.0318 MI=-0.0125 IM=+0.0574 | rho_M=+0.0174 rho_I=-0.0768
+
+== source 2: daily autocovariance attribution (empirical gamma_m / gamma_e vs iid mech) ==
+daily EW market autocorr lag1-15 +0.0713 +0.0413 -0.0221 -0.0116 -0.0263 -0.0243 -0.0666 -0.0188 +0.0352 +0.0080 +0.0065 +0.0035 -0.0132 -0.0082 +0.0194
+daily pooled idio autocorr lag1-15 +0.0579 +0.0052 -0.0039 -0.0050 -0.0153 -0.0103 -0.0054 -0.0064 +0.0005 -0.0039 -0.0038 -0.0012 -0.0076 -0.0045 -0.0028 gamma_e0=0.000623 sig_e2=0.000624
+lag1 obs_rho=+0.5176 pred_rho[gamma_m+gamma_e]/var_obs=+0.4112 (market +0.2934 vs iid +0.2929; samestock-idio +0.1178 vs iid +0.1118) remainder_crossstock_state=+0.1064
+lag2 obs_rho=+0.1860 pred_rho[gamma_m+gamma_e]/var_obs=+0.0593 (market +0.0504 vs iid +0.0627; samestock-idio +0.0089 vs iid +0.0105) remainder_crossstock_state=+0.1267
+lag3 obs_rho=+0.1127 pred_rho[gamma_m+gamma_e]/var_obs=+0.0176 (market +0.0184 vs iid +0.0027; samestock-idio -0.0007 vs iid +0.0003) remainder_crossstock_state=+0.0951
+lag4 obs_rho=+0.0217 pred_rho[gamma_m+gamma_e]/var_obs=+0.0241 (market +0.0245 vs iid +0.0000; samestock-idio -0.0003 vs iid +0.0000) remainder_crossstock_state=-0.0024
+
+== source 3: composition / state proxies ==
+candidate-count weekly rho1-4 +0.6553 +0.4081 +0.2029 +0.0138 corr(count,Wlog)=+0.1516
+Wlog resid on count rho1-4 +0.4944 +0.1563 +0.0926 +0.0075
+|Wlog| rho1-4 +0.2966 +0.0241 -0.0126 -0.0580
+Wlog^2 rho1-4 +0.1785 -0.0203 -0.0253 -0.0466
+|I| rho1-4 +0.3047 +0.0192 +0.0330 +0.1085
+
+== source 4: concentration of lag2/lag3 numerator (pair products, Wlog) ==
+lag2 pairs=276 pos_share=0.5978 top5_share=0.4302 top10_share=0.6738 top20_share=0.9976 pairdel_rho_ex_top5=+0.1060 ex_top10=+0.0607
+lag2 top5 earlier-weeks (2026, 22):+0.134 (2024, 50):+0.076 (2024, 2):+0.075 (2026, 20):+0.075 (2024, 37):+0.071
+lag2 year2021 pairs=39 numerator_share=-0.0894 rho_contrib=-0.0166
+lag2 year2022 pairs=50 numerator_share=+0.1037 rho_contrib=+0.0193
+lag2 year2023 pairs=49 numerator_share=+0.0209 rho_contrib=+0.0039
+lag2 year2024 pairs=43 numerator_share=+0.4231 rho_contrib=+0.0787
+lag2 year2025 pairs=52 numerator_share=+0.0911 rho_contrib=+0.0170
+lag2 year2026 pairs=43 numerator_share=+0.4506 rho_contrib=+0.0838
+lag2 leave-year2021-out pairdel_rho=+0.2027 pairs=237
+lag2 leave-year2022-out pairdel_rho=+0.1759 pairs=224
+lag2 leave-year2023-out pairdel_rho=+0.1763 pairs=225
+lag2 leave-year2024-out pairdel_rho=+0.1091 pairs=231
+lag2 leave-year2025-out pairdel_rho=+0.1637 pairs=222
+lag2 leave-year2026-out pairdel_rho=+0.0997 pairs=231
+lag2 halves rho first139=+0.0215 second139=+0.2465
+lag2 cond earlierW>0 n=148 rho_contrib=+0.0747 mean_prod/var=+0.1403
+lag2 cond earlierW<=0 n=128 rho_contrib=+0.1113 mean_prod/var=+0.2418
+lag2 cond count_lo n=94 rho_contrib=+0.1119 mean_prod/var=+0.3309
+lag2 cond count_mid n=94 rho_contrib=+0.0604 mean_prod/var=+0.1786
+lag2 cond count_hi n=88 rho_contrib=+0.0137 mean_prod/var=+0.0434
+lag2 cond priorvol_lo n=92 rho_contrib=+0.0292 mean_prod/var=+0.0882
+lag2 cond priorvol_mid n=92 rho_contrib=+0.0909 mean_prod/var=+0.2746
+lag2 cond priorvol_hi n=92 rho_contrib=+0.0660 mean_prod/var=+0.1993
+lag3 pairs=275 pos_share=0.5927 top5_share=0.5861 top10_share=0.9191 top20_share=1.3656 pairdel_rho_ex_top5=+0.0467 ex_top10=+0.0091
+lag3 top5 earlier-weeks (2024, 1):+0.193 (2024, 39):+0.117 (2026, 20):+0.103 (2024, 38):+0.097 (2026, 22):+0.076
+lag3 year2021 pairs=39 numerator_share=-0.0585 rho_contrib=-0.0066
+lag3 year2022 pairs=50 numerator_share=+0.0504 rho_contrib=+0.0057
+lag3 year2023 pairs=49 numerator_share=-0.0402 rho_contrib=-0.0045
+lag3 year2024 pairs=43 numerator_share=+0.4953 rho_contrib=+0.0558
+lag3 year2025 pairs=52 numerator_share=+0.0832 rho_contrib=+0.0094
+lag3 year2026 pairs=42 numerator_share=+0.4699 rho_contrib=+0.0530
+lag3 leave-year2021-out pairdel_rho=+0.1193 pairs=236
+lag3 leave-year2022-out pairdel_rho=+0.1261 pairs=222
+lag3 leave-year2023-out pairdel_rho=+0.1108 pairs=223
+lag3 leave-year2024-out pairdel_rho=+0.0560 pairs=229
+lag3 leave-year2025-out pairdel_rho=+0.0960 pairs=220
+lag3 leave-year2026-out pairdel_rho=+0.0572 pairs=230
+lag3 halves rho first139=-0.0154 second139=+0.1366
+lag3 cond earlierW>0 n=148 rho_contrib=+0.0518 mean_prod/var=+0.0973
+lag3 cond earlierW<=0 n=127 rho_contrib=+0.0609 mean_prod/var=+0.1334
+lag3 cond count_lo n=93 rho_contrib=+0.0237 mean_prod/var=+0.0709
+lag3 cond count_mid n=94 rho_contrib=+0.0723 mean_prod/var=+0.2138
+lag3 cond count_hi n=88 rho_contrib=+0.0167 mean_prod/var=+0.0528
+lag3 cond priorvol_lo n=92 rho_contrib=+0.0314 mean_prod/var=+0.0947
+lag3 cond priorvol_mid n=91 rho_contrib=+0.0527 mean_prod/var=+0.1611
+lag3 cond priorvol_hi n=92 rho_contrib=+0.0286 mean_prod/var=+0.0865
+
+== N_eff sensitivity ==
+t_ordinary=+1.8687 implied t at N_eff: t_ord*sqrt(N_eff/n)
+L=1 Bartlett N_eff=183.5 rho-sum N_eff=137.0
+L=2 Bartlett N_eff=153.4 rho-sum N_eff=115.4
+L=3 Bartlett N_eff=137.4 rho-sum N_eff=104.8
+L=4 Bartlett N_eff=128.7 rho-sum N_eff=102.6
+L=6 Bartlett N_eff=124.4 rho-sum N_eff=119.2
+L=8 Bartlett N_eff=126.1 rho-sum N_eff=137.9
+L=12 Bartlett N_eff=130.1 rho-sum N_eff=134.7
+L=16 Bartlett N_eff=134.1 rho-sum N_eff=165.7
+scen base Bartlett4=128.7 Bartlett8=126.1 rhosum4=102.6 rhosum8=137.9 implied_t_B8=+1.2586
+scen lag23->mech Bartlett4=143.6 Bartlett8=147.9 rhosum4=123.2 rhosum8=177.8 implied_t_B8=+1.3632
+scen lag23->0 Bartlett4=151.5 Bartlett8=159.2 rhosum4=133.3 rhosum8=199.8 implied_t_B8=+1.4140
+scen lag123->mech Bartlett4=150.9 Bartlett8=156.7 rhosum4=130.0 rhosum8=192.4 implied_t_B8=+1.4029
+scen lag1234->mech_only_rest0 Bartlett4=151.9 Bartlett8=143.1 rhosum4=133.5 rhosum8=133.5 implied_t_B8=+1.3407
+series Wlog rho1-3 +0.5176 +0.1860 +0.1127 NW4=129.8 NW8=129.4 Bartlett8=128.9
+series winsor1/99 rho1-3 +0.5284 +0.1945 +0.1186 NW4=127.6 NW8=123.9 Bartlett8=123.4
+series winsor2.5/97.5 rho1-3 +0.5266 +0.1893 +0.1281 NW4=127.6 NW8=122.7 Bartlett8=122.2
+series drop_top5_absW (compressed,n=273) rho1-3 +0.4943 +0.1479 +0.1144 Bartlett8_on278scale=124.6
+half first139 rho1-3 +0.4266 +0.0202 -0.0041 Bartlett8_rate_Neff_per278=166.9
+half second139 rho1-3 +0.5497 +0.2540 +0.1482 Bartlett8_rate_Neff_per278=118.6
+blockboot bl=1 rho2 med=-0.0032 p5=-0.1010 p95=+0.0919 | rho3 med=-0.0072 p5=-0.1016 p95=+0.0934 | N_effB8 med=288.3 p5=214.0 p95=397.0 denom_le0.05_share=0.0000
+blockboot bl=4 rho2 med=+0.0846 p5=-0.0118 p95=+0.1869 | rho3 med=+0.0185 p5=-0.0902 p95=+0.1253 | N_effB8 med=155.3 p5=118.7 p95=210.9 denom_le0.05_share=0.0000
+blockboot bl=8 rho2 med=+0.1329 p5=+0.0383 p95=+0.2232 | rho3 med=+0.0649 p5=-0.0383 p95=+0.1701 | N_effB8 med=140.0 p5=107.5 p95=189.3 denom_le0.05_share=0.0000
+blockboot bl=13 rho2 med=+0.1532 p5=+0.0668 p95=+0.2341 | rho3 med=+0.0849 p5=-0.0150 p95=+0.1779 | N_effB8 med=136.4 p5=107.4 p95=175.5 denom_le0.05_share=0.0000
+
+== source 1b: cross-term sign split (earlier market M vs later residual I (dominant IM term = I_later x M_earlier)) ==
+lag2 IM M_earlier>0 n=150 rho_contrib=+0.0334
+lag2 IM M_earlier<=0 n=126 rho_contrib=+0.0670
+lag2 corr(I_t,M_t+lag)=-0.0140 corr(M_t,I_t+lag)=+0.2251 corr(I_t,Wlog_t+lag)=+0.0533
+lag3 IM M_earlier>0 n=150 rho_contrib=+0.0446
+lag3 IM M_earlier<=0 n=125 rho_contrib=+0.0518
+lag3 corr(I_t,M_t+lag)=+0.0277 corr(M_t,I_t+lag)=+0.2162 corr(I_t,Wlog_t+lag)=-0.0026
+NOTE audit only; no filter, no freeze change, formal_pass=0
+DONE 5558
