@@ -5858,8 +5858,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5305. 本批汇总：5301-5304打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5305_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 20:32 5301-5304全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5305_task）
 
 ## 续写 5306-5310（2026-12-16 20:32）
-5306. 548奇半去600641后裕度构成审计（续5301）：奇半其余四线裕度与偶半对照，只审计不改冻结。交付 research/helper/5306_task/（report.md+run.py+output.txt，按P2固定表）
-5307. 双在场反向两段构成审计（续5302）：段10/段12两线持仓事件与收益来源对照，只审计。交付 research/helper/5307_task/（report.md+run.py+output.txt，按P2固定表）
-5308. records0类从未成交77只构成审计（续5303）：年份/价格/ST样貌与成交至2026的19只对照，只审计不立过滤。交付 research/helper/5308_task/（report.md+run.py+output.txt，按P2固定表）
-5309. 纸面HOLD数据门复核5：isST/amount缺口最新行数与解冻条件，只记录。交付 research/helper/5309_task/（report.md+run.py+output.txt，按P2固定表）
-5310. 本批汇总：5306-5309打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5310_task/（report.md+run.py+output.txt，按P2固定表）
+5306. 548奇半去600641后裕度构成审计（续5301）：奇半其余四线裕度与偶半对照，只审计不改冻结。交付 research/helper/5306_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 20:43 奇半去600641后四线未翻转但裕度全面收窄,最薄②后段+0.2240→+0.0412(仅保留18.37%),次薄⑤+0.1077,偶半逐位不变最薄⑤+0.0924,formal_pass=0（5306_task）
+5307. 双在场反向两段构成审计（续5302）：段10/段12两线持仓事件与收益来源对照，只审计。交付 research/helper/5307_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 20:43 段10真单事件对撞(sh600678+0.0728对sh600720-0.0311),段12的632单票真跌但548+0.0393含中位秩切换放大(种子段中位-0.0099与632同号),formal_pass=0（5307_task）
+5308. records0类从未成交77只构成审计（续5303）：年份/价格/ST样貌与成交至2026的19只对照，只审计不立过滤。交付 research/helper/5308_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 20:43 从未成交77只中75只价格/isST记录全缺未核实,2只(sh600485/sh600677)仅量恒0冻结价+ST行,全老代码段与19只/157只样貌三异,不立过滤,formal_pass=0（5308_task）
+5309. 纸面HOLD数据门复核5：isST/amount缺口最新行数与解冻条件，只记录。交付 research/helper/5309_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 20:43 与5304零变化缺口19146行解冻五条件全未满足HOLD纸面0/30,formal_pass=0（5309_task）
+5310. 本批汇总：5306-5309打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5310_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 20:43 5306-5309全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5310_task）
+
+## 续写 5311-5315（2026-12-16 20:43）
+5311. 奇半②后段裕度逐年构成审计（续5306）：去600641后2024-26段因子+0.0412裕度逐年/逐笔来源与偶半对照，只审计不改冻结。交付 research/helper/5311_task/（report.md+run.py+output.txt，按P2固定表）
+5312. 中位秩切换放大12段分布审计（续5307）：548中位曲线段收益与种子段复利中位之差在12段的分布及符号翻转段，只审计。交付 research/helper/5312_task/（report.md+run.py+output.txt，按P2固定表）
+5313. sh600485/sh600677冻结价行构成审计（续5308）：两只冻结价起止/isST格/量恒0段与77只其余75只对照，只审计不立过滤。交付 research/helper/5313_task/（report.md+run.py+output.txt，按P2固定表）
+5314. 纸面HOLD数据门复核6：isST/amount缺口最新行数与解冻条件，只记录。交付 research/helper/5314_task/（report.md+run.py+output.txt，按P2固定表）
+5315. 本批汇总：5311-5314打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5315_task/（report.md+run.py+output.txt，按P2固定表）
