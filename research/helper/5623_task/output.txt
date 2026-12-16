@@ -1,0 +1,34 @@
+NOW 2026-12-17 05:47:14 Asia/Shanghai weekday=Thursday due_time=09:32
+TODAY 2026-12-17 today_due=False today_row_status=NOT_DUE_PENDING_APPEND
+LEDGER path=/home/hatch/workspace/5611_task/paper_ledger.csv bytes=1201 lines=8 data_rows=7
+LEDGER sha256=119bcbc0d4b71a360325c88ff08421ca109b4a303b6a7d61b0d0ca1771082e4c
+LEDGER sha_matches_5611_report=True
+HEADER_OK 日期,信号日,代码,名称,入场价,是否涨停买不进,状态,计入纸面计数,备注
+DATES 2026-12-08,2026-12-09,2026-12-10,2026-12-11,2026-12-14,2026-12-15,2026-12-16
+DATES sorted=True unique_dates=7 unique_keys=7 max_date=2026-12-16
+STATUS_COUNTS {'HOLD_isST_amount缺口': 6, 'HOLD_未计入纸面计数': 1}
+INDEPENDENT_ISO_WEEKS n=2 weeks=[(2026, 50), (2026, 51)]
+PAPER_COUNT_SUM 0 paper=0/30 HOLD
+TODAY_ROW_PRESENT False rows_after_2026-12-16=0
+WEEKEND_2026-12-12_13_PRESENT False
+CANDIDATE_ROW date=2026-12-08 signal=2026-12-07 code=sz001234 name=泰慕士 entry=19.96 sealed=否 status=HOLD_未计入纸面计数 counted=0
+GAP_ROWS n=6 dates=2026-12-09,2026-12-10,2026-12-11,2026-12-14,2026-12-15,2026-12-16 matches_expected=True blank_fields_ok=True
+DATA3Y gap_sina.csv cols=date,symbol,open,high,low,close,volume_shares,prev_close has_isST=False has_amount=False rows=9575 by_date={'2026-12-09': 3192, '2026-12-10': 3192, '2026-12-11': 3191}
+DATA3Y gap_20261214.csv cols=date,symbol,open,high,low,close,volume_shares,prev_close has_isST=False has_amount=False rows=3191 by_date={'2026-12-14': 3191}
+DATA3Y gap_20261215.csv cols=date,symbol,open,high,low,close,volume_shares,prev_close has_isST=False has_amount=False rows=3191 by_date={'2026-12-15': 3191}
+DATA3Y gap_20261216.csv cols=date,symbol,open,high,low,close,volume_shares,prev_close has_isST=False has_amount=False rows=3189 by_date={'2026-12-16': 3189}
+DATA3Y gap_dates=2026-12-09,2026-12-10,2026-12-11,2026-12-14,2026-12-15,2026-12-16 latest=2026-12-16 today_rows=0
+LEDGER_SCOPE 62_only 548_632=n/a_not_in_this_ledger
+SIM_A_replay_existing appended=0 skipped=7 sha_unchanged=True prefix_ok=True
+SIM_B_today_hold_on_copy appended=1 skipped=0 old_bytes_exact_prefix=True new_data_rows=8 rerun_appended=0 rerun_skipped=1 rerun_sha_stable=True
+SIM_C_reprice_same_key appended=0 skipped=1 price_after=19.96 sha_unchanged=True
+SIM_D_backfill_gap_day_filled_code appended=1 skipped=0 key_guard_blocks=False  # 5611键含代码,填码即新键
+GUARD today_before_0932=REJECT_before_0932_not_due
+GUARD today_at_0932=ALLOW_append_today
+GUARD backfill_2026-12-09=REJECT_date_already_in_ledger
+GUARD reprice_2026-12-08=REJECT_date_already_in_ledger
+GUARD future_2026-12-18=REJECT_not_today_no_backfill_no_future
+SOURCE_LEDGER_UNTOUCHED sha_before=119bcbc0d4b71a360325c88ff08421ca109b4a303b6a7d61b0d0ca1771082e4c sha_after=119bcbc0d4b71a360325c88ff08421ca109b4a303b6a7d61b0d0ca1771082e4c equal=True
+COSTS_TERMINAL_DRAWDOWN_T_CONTROL_OOS n/a_ledger_audit_no_backtest
+formal_pass=0
+DONE 5623
