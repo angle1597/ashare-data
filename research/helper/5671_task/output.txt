@@ -1,0 +1,64 @@
+== local baseline (5666) ==
+/home/hatch/workspace/.crawl-tmp/run/ann/data/ann_202612.parquet bytes=532819 sha256=96661292dd4141d62c5e00611e55503846c337d690b170933bb3212569aa873f
+local rows=16643 dup=0 uniq_art=16643 uniq_code=1939 notice=2026-12-07..2026-12-17 src={'em': 8340, 'cninfo': 8303}
+local keyset_sha256=dc9c5ca6c5e7f6f73ac0bc590919938b45ceab83673fb803cb9208028936799a
+local rowcontent_sha256=3138da3ece23a4d77d9328d6b94ca4d30675f1d00aaedd50ac33d9b400e7c3aa
+L01 OK  本地16643行基准与5666三hash逐字一致(未漂移)
+== online release metadata via PAT helper get-release (read-only) ==
+get-release status=200 exit=0
+release tag=ann id=477163625 assets_returned=1 asset_names=['ann_202612.parquet']
+O01 OK  Release ann线上存在ann_202612.parquet唯一资产(status=200, 命中=1)
+O02 OK  Release ann线上无ann_202611.parquet资产(assets共1个)——5666 E01-5的11月线上快照无对象可下; 若回填em跨月溢出生成11月行, upsert将以仅溢出行新建该资产(非覆盖), E09须按此判读
+online_asset id=888739684 size=524200 digest_sha256=350fe047a8dde96f839a2c423ee34d73205cd516cad5bd5e24b3bd127906e143 created_at=2026-12-16T04:58:06Z updated_at=2026-12-16T04:58:07Z download_count=0
+O03 OK  线上资产字节(524200)≠本地(532819)且digest≠本地文件sha256——文件字节层已不一致, 须下内容层对账
+== download online asset (PAT surrogate, redirect without credential) ==
+asset GET redirect_status=302 (signed blob, no credential forwarded)
+download_status=200 bytes=524200 sha256=350fe047a8dde96f839a2c423ee34d73205cd516cad5bd5e24b3bd127906e143
+O04 OK  下载件字节数与文件sha256与线上元数据size/digest逐字一致(下载完整性已证)
+saved_snapshot=/home/hatch/workspace/5671_task/online_ann_202612.parquet (独立路径, 未覆盖本地.crawl-tmp副本)
+== content-level reconciliation (5666 algorithm) ==
+online rows=16389 cols=['art_code', 'code', 'name', 'title', 'type_name', 'type_code', 'notice_date', 'display_time', 'ei_time', 'source'] dup=0 uniq_art=16389 uniq_code=1920 notice=2026-12-07..2026-12-16 src={'em': 8210, 'cninfo': 8179}
+online keyset_sha256=1571a50af478734a3d40ed21eefbc3256b94df881163bfa37676b145ab4b8bb5
+online rowcontent_sha256=7997efe399b674616b5bf7b6001f2712cbdd0b81fc53f3190234e4fdd594d5ff
+C01 OK  线上schema与本地10列列名/顺序全等=True
+C02 OK  线上去重键[art_code,code]重复=0
+key_intersection=16389 local_only=254 online_only=0
+C03 OK  键集对账: 交集16389/本地独有254/线上独有0——线上为本地真子集
+field_diff type_name rows=9
+field_diff type_code rows=9
+field_diff display_time rows=6137
+intersection_rows=16389 field_identical=10252 field_differing=6137
+C04 GAP 交集16389行逐字段全等=10252, 有字段差异=6137
+display_time_diff rows=6137 by_source={'em': 6137} same_to_second=6085 cross_second=52 abs_delta_sec_max=0.200
+type_name_diff rows=9 by_source={'em': 9} online_extra_pipe_value=8 other=1
+type_example AN202612091832516608 002281 local='专项说明/独立意见' online='专项说明/独立意见|保荐/核查意见'
+type_example AN202612091832528734 600958 local='专项说明/独立意见' online='专项说明/独立意见|保荐/核查意见'
+C04b OK  字段差异定性: display_time差6137行全em且|差|<=1秒(同秒6085+跨秒52, 抓取时刻毫秒抖动), type差9行=8行线上多一拼接值+1行改类; 故rowcontent_hash本地≠线上不等于公告丢失, 回滚复验须用线上快照自身hash
+== daily x source diff (local -> online) ==
+DAY 2026-12-01 local em=0 cninfo=0 total=0 | online em=0 cninfo=0 total=0
+DAY 2026-12-02 local em=0 cninfo=0 total=0 | online em=0 cninfo=0 total=0
+DAY 2026-12-03 local em=0 cninfo=0 total=0 | online em=0 cninfo=0 total=0
+DAY 2026-12-04 local em=0 cninfo=0 total=0 | online em=0 cninfo=0 total=0
+DAY 2026-12-05 local em=0 cninfo=0 total=0 | online em=0 cninfo=0 total=0
+DAY 2026-12-06 local em=0 cninfo=0 total=0 | online em=0 cninfo=0 total=0
+DAY 2026-12-07 local em=59 cninfo=47 total=106 | online em=59 cninfo=47 total=106
+DAY 2026-12-08 local em=996 cninfo=1000 total=1996 | online em=996 cninfo=1000 total=1996
+DAY 2026-12-09 local em=1017 cninfo=1015 total=2032 | online em=1017 cninfo=1015 total=2032
+DAY 2026-12-10 local em=1044 cninfo=1030 total=2074 | online em=1044 cninfo=1030 total=2074
+DAY 2026-12-11 local em=876 cninfo=880 total=1756 | online em=876 cninfo=880 total=1756
+DAY 2026-12-12 local em=1482 cninfo=1483 total=2965 | online em=1482 cninfo=1483 total=2965
+DAY 2026-12-13 local em=1 cninfo=0 total=1 | online em=1 cninfo=0 total=1
+DAY 2026-12-14 local em=98 cninfo=91 total=189 | online em=98 cninfo=91 total=189
+DAY 2026-12-15 local em=1662 cninfo=1657 total=3319 | online em=1661 cninfo=1657 total=3318 DIFF
+DAY 2026-12-16 local em=978 cninfo=977 total=1955 | online em=976 cninfo=976 total=1952 DIFF
+DAY 2026-12-17 local em=127 cninfo=123 total=250 | online em=0 cninfo=0 total=0 DIFF
+daily_diff_days=3 local_rows=16643 online_rows=16389 delta=-254
+local_only_by_notice={'2026-12-15': 1, '2026-12-16': 3, '2026-12-17': 250}
+local_only_by_source={'em': 130, 'cninfo': 124}
+C05 OK  逐日x双源差异日数=3; 行数差 online-local=-254
+== verdict inputs for E01/E10 baseline ==
+E01_baseline_must_use=online rows=16389 keyset=1571a50af478734a... (5666 E01-3: 不一致以线上为准更新E06/E08/E10基准)
+local_16643_not_online_proof=True (本地多出254键/线上多出0键)
+checks_total=11 checks_gap=['C04']
+local_source_unchanged=True
+formal_pass=0
