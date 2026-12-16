@@ -1,0 +1,53 @@
+/home/hatch/workspace/5342_task/run.py:48: RuntimeWarning: All-NaN slice encountered
+  hi60 = np.full_like(C, np.nan); hi60[59:] = np.nanmax(sw(Hf, 60, axis=0), axis=2)
+/home/hatch/workspace/5342_task/run.py:112: RuntimeWarning: All-NaN slice encountered
+  mn = np.nanmin(w, axis=2); mx = np.nanmax(w, axis=2)
+/home/hatch/workspace/5342_task/run.py:195: RuntimeWarning: All-NaN slice encountered
+  mn = np.nanmin(w, axis=2); mx = np.nanmax(w, axis=2)
+panel T=1500 N=3446 2020-09-28..2026-12-08 window 2021-01-04..2026-11-30 costs=0.25/0.5/1% round-trip additive
+[62 FULL] burst_days=42/1430 trades_med=911
+  cost0.25% med=3.5975 p10=2.8639 p90=5.0041 mdd_med=-0.2471
+  cost0.50% med=2.7307 p10=2.1614 p90=3.7849 mdd_med=-0.2797
+  cost1.00% med=1.5725 p10=1.2294 p90=2.1569 mdd_med=-0.3617
+ANCHOR 62 med 0.25/0.5/1% = 3.5975/2.7307/1.5725 (5194: 3.5975/2.7307/1.5725)
+[62 SEG2021-23] burst_days=2/726 trades_med=449
+  cost0.25% med=1.7476 p10=1.6144 p90=2.1205 mdd_med=-0.1780
+  cost0.50% med=1.5217 p10=1.4058 p90=1.8486 mdd_med=-0.1953
+  cost1.00% med=1.1533 p10=1.0656 p90=1.3939 mdd_med=-0.2445
+[62 SEG2024-26] burst_days=40/703 trades_med=458
+  cost0.25% med=1.9734 p10=1.7275 p90=2.3147 mdd_med=-0.2460
+  cost0.50% med=1.7074 p10=1.4972 p90=2.0095 mdd_med=-0.2635
+  cost1.00% med=1.2801 p10=1.1256 p90=1.5132 mdd_med=-0.3019
+[62 YEAR 2021] cost0.25% med=1.2443 cost0.50% med=1.1985 cost1.00% med=1.1121
+[62 YEAR 2022] cost0.25% med=1.2069 cost0.50% med=1.1476 cost1.00% med=1.0374
+[62 YEAR 2023] cost0.25% med=1.1030 cost0.50% med=1.0513 cost1.00% med=0.9548
+[62 YEAR 2024] cost0.25% med=1.1932 cost0.50% med=1.1425 cost1.00% med=1.0473
+[62 YEAR 2025] cost0.25% med=1.6536 cost0.50% med=1.5663 cost1.00% med=1.4049
+[62 YEAR 2026] cost0.25% med=0.8862 cost0.50% med=0.8494 cost1.00% med=0.7800
+[548] funnel raw=837 dedup180=835 mapped=835 window=637 lowcold=183
+[548] skips={'no_open': 0, 'st_en': 12, 'sealed': 1, 'lot0': 0, 'exit_void': 0, 'lowprice': 17}
+[548 epsTTM负转正] buyable=153 days=69 taken_med=29 hold0=0
+  cost0.25% med=2.0577 p10=1.8827 p90=2.5999 mdd_med=-0.0690 seg21-23=1.3530 seg24-26=1.4907
+  cost0.50% med=1.9259 p10=1.7610 p90=2.4331 mdd_med=-0.0730 seg21-23=1.3065 seg24-26=1.4433
+  yearly@0.5% 2021:1.1823 2022:1.0574 2023:1.0107 2024:1.1193 2025:1.1096 2026:1.1661
+  cost1.00% med=1.6865 p10=1.5400 p90=2.1300 mdd_med=-0.0881 seg21-23=1.2180 seg24-26=1.3526
+ANCHOR 548 med 0.5/1% = 1.9259/1.6865 (冻结: 1.9259/1.6865); 0.25%为本项新算=2.0577
+[632] funnel inc_plan=1707 sequence=98 dedup180=85 lowcold=49 window=49
+[632] skips={'no_open': 0, 'st_en': 6, 'sealed': 0, 'lot0': 0, 'exit_void': 0, 'lowprice': 8}
+[632 中标后增持] buyable=35 days=30 taken_med=26 hold0=0
+  cost0.25% med=1.6237 p10=1.5609 p90=1.6965 mdd_med=-0.1124 seg21-23=1.2345 seg24-26=1.3193
+  cost0.50% med=1.5274 p10=1.4683 p90=1.5959 mdd_med=-0.1209 seg21-23=1.1941 seg24-26=1.2830
+  yearly@0.5% 2021:1.0455 2022:1.1236 2023:1.0165 2024:1.1358 2025:1.0391 2026:1.0870
+  cost1.00% med=1.3511 p10=1.2988 p90=1.4117 mdd_med=-0.1378 seg21-23=1.1169 seg24-26=1.2130
+ANCHOR 632 med 0.5/1% = 1.5274/1.3511 (冻结: 1.5274/1.3511); 0.25%为本项新算=1.6237
+
+SUMMARY terminal_median cost0.25/0.5/1% (round-trip additive, selection/entry/exit frozen)
+  62 burst-day 8槽持10日 [trades_med911/种子] 3.5975 / 2.7307 / 1.5725 | 0.25->0.5 -24.09% 0.5->1 -42.41% 0.25->1 -56.29% | @1%仍>1.44=True
+  548 epsTTM负转正 单只持5日 [buyable153] 2.0577 / 1.9259 / 1.6865 | 0.25->0.5 -6.40% 0.5->1 -12.44% 0.25->1 -18.04% | @1%仍>1.44=True
+  632 中标后增持 单只持5日 [buyable35] 1.6237 / 1.5274 / 1.3511 | 0.25->0.5 -5.93% 0.5->1 -11.54% 0.25->1 -16.79% | @1%仍>1.44=False
+  R2-ctrl_change (5266, slip0, 已淘汰) 0.0824 / 0.0484 / 0.0165 | 0.25->1 -79.98%
+  R2-earn_up (5266, slip0, 已淘汰) 0.4523 / 0.3710 / 0.2487 | 0.25->1 -45.01%
+NOTE cost here = round-trip additive deduction per trade (f*(r-cost) or slot (1+r-cost)); extra entry/exit slippage beyond cost = 未核实 (62另见5194额外滑点档, R2另见5266滑点档); 三主线纸面HOLD 0/30, 真实滑点无样本
+trials: 新增策略格0 (三主线x三档为冻结定义成本敏感性复算, 548/632的0.25%档为新算诊断不升格); 全局累计未核实
+formal_pass=0 (只汇总审计; 不改冻结/不报过线候选)
+DONE 5342
