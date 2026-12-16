@@ -1,0 +1,37 @@
+formula_5169: P_excl(k)=Phi((k-1)*1.96), P80(k)=Phi(k*2.801621-1.96), gap(k)=P80-P_excl [raw设计, 沿5164; plug-in假设sd冻结/正态近似/真diff=k*plug-in, 未重跑MC]
+formula_5169: gap'(k)=2.801621*pdf(k*2.801621-1.96)-1.96*pdf((k-1)*1.96); gap''(k)=-2.801621^2*u*pdf(u)+1.96^2*v*pdf(v), u=k*2.801621-1.96, v=(k-1)*1.96
+reconcile_5164 OK k*=1.001309(5164:1.0013) gap_max=30.0002pp(5164:30.00pp) P_excl(k*)=50.1024% P80(k*)=80.1025% (5164:50.10%/80.10%); gap(k=1)=30.0000pp gap(0.7)=22.2187pp gap(1.3)=23.1992pp
+kstar_5169 k*=1.001309 k*-1=+0.001309 gap_max=30.000152pp gap(k=1)=29.999993pp gap_max-gap(1)=0.000158pp gap'(k*)=0.000e+00 gap'(1)=+0.002420/k(pp单位x100=+0.2420pp/k)
+curv_5169 gap''(k*)=-1.847805 (pp单位x100=-184.7805pp/k^2) 数值核=-1.847804; gap'''(k*)=1.251683 gap''''(k*)=33.172926; 二阶泰勒 gap(k*+h)~gap_max+0.5*gap''(k*)*h^2 (一阶项=0)
+curv_5169 构成: u*=k**2.801621-1.96=0.845289 v*=(k*-1)*1.96=0.002566 -A^2*u*pdf(u*)=-1.851738 +1.96^2*v*pdf(v*)=0.003933 合=-1.847805
+neigh_5169 h=0.01 k*-0.01 k=0.991309: P_excl=49.3205% P80=79.3114% gap=29.9909pp drop_from_max=0.0093pp | Taylor2=29.9909pp err2(actual-T2)=-0.0000pp Taylor3=29.9909pp err3=+0.0000pp Taylor4=29.9909pp err4=+0.0000pp
+neigh_5169 h=0.01 k*+0.01 k=1.011309: P_excl=50.8842% P80=80.8752% gap=29.9909pp drop_from_max=0.0092pp | Taylor2=29.9909pp err2(actual-T2)=+0.0000pp Taylor3=29.9909pp err3=+0.0000pp Taylor4=29.9909pp err4=-0.0000pp
+neigh_5169 h=0.01 左右不对称: gap(k*-h)-gap(k*+h)=-0.0000pp 平均gap=29.9909pp 平均drop=0.0092pp 二阶预测drop=0.0092pp
+neigh_5169 h=0.05 k*-0.05 k=0.951309: P_excl=46.1985% P80=75.9660% gap=29.7674pp drop_from_max=0.2327pp | Taylor2=29.7692pp err2(actual-T2)=-0.0017pp Taylor3=29.7666pp err3=+0.0009pp Taylor4=29.7674pp err4=+0.0000pp
+neigh_5169 h=0.05 k*+0.05 k=1.051309: P_excl=54.0053% P80=83.7779% gap=29.7726pp drop_from_max=0.2275pp | Taylor2=29.7692pp err2(actual-T2)=+0.0035pp Taylor3=29.7718pp err3=+0.0008pp Taylor4=29.7726pp err4=-0.0000pp
+neigh_5169 h=0.05 左右不对称: gap(k*-h)-gap(k*+h)=-0.0052pp 平均gap=29.7700pp 平均drop=0.2301pp 二阶预测drop=0.2310pp
+neigh_5169 h=0.10 k*-0.10 k=0.901309: P_excl=42.3310% P80=71.4006% gap=29.0697pp drop_from_max=0.9305pp | Taylor2=29.0762pp err2(actual-T2)=-0.0066pp Taylor3=29.0554pp err3=+0.0143pp Taylor4=29.0692pp err4=+0.0005pp
+neigh_5169 h=0.10 k*+0.10 k=1.101309: P_excl=57.8699% P80=86.9801% gap=29.1102pp drop_from_max=0.8899pp | Taylor2=29.0762pp err2(actual-T2)=+0.0340pp Taylor3=29.0971pp err3=+0.0131pp Taylor4=29.1109pp err4=-0.0007pp
+neigh_5169 h=0.10 左右不对称: gap(k*-h)-gap(k*+h)=-0.0405pp 平均gap=29.0899pp 平均drop=0.9102pp 二阶预测drop=0.9239pp
+neigh_5169 h=0.20 k*-0.20 k=0.801309: P_excl=34.8478% P80=61.2165% gap=26.3687pp drop_from_max=3.6315pp | Taylor2=26.3045pp err2(actual-T2)=+0.0641pp Taylor3=26.1377pp err3=+0.2310pp Taylor4=26.3588pp err4=+0.0099pp
+neigh_5169 h=0.20 k*+0.20 k=1.201309: P_excl=65.3419% P80=92.0081% gap=26.6662pp drop_from_max=3.3339pp | Taylor2=26.3045pp err2(actual-T2)=+0.3617pp Taylor3=26.4714pp err3=+0.1948pp Taylor4=26.6926pp err4=-0.0264pp
+neigh_5169 h=0.20 左右不对称: gap(k*-h)-gap(k*+h)=-0.2975pp 平均gap=26.5174pp 平均drop=3.4827pp 二阶预测drop=3.6956pp
+band_5169 gap>=29pp: k in [0.897616, 1.107494] 宽=0.209878 左距k*=0.103694 右距k*=0.106185 中点=1.002555 中点-k*=+0.001245 | 端点P_excl/P80左=42.0477%/71.0477% 右=58.3435%/87.3435% | Taylor2预测半宽=0.104045 预测宽=0.208089 宽差(actual-Taylor)=+0.001789
+band_5169 gap>=28pp: k in [0.854135, 1.153562] 宽=0.299426 左距k*=0.147174 右距k*=0.152252 中点=1.003849 中点-k*=+0.002539 | 端点P_excl/P80左=38.7479%/66.7479% 右=61.8286%/89.8286% | Taylor2预测半宽=0.147136 预测宽=0.294272 宽差(actual-Taylor)=+0.005155
+band_5169 gap>=25pp: k in [0.764615, 1.251508] 宽=0.486893 左距k*=0.236694 右距k*=0.250199 中点=1.008062 中点-k*=+0.006752 | 端点P_excl/P80左=32.2272%/57.2272% 右=68.8978%/93.8978% | Taylor2预测半宽=0.232637 预测宽=0.465274 宽差(actual-Taylor)=+0.021619
+band_5169 gap>=29.90pp: k in [0.968480, 1.034384] 宽=0.065904 左距k*=0.032830 右距k*=0.033075
+band_5169 gap>=29.99pp: k in [0.990838, 1.011805] 宽=0.020967 左距k*=0.010471 右距k*=0.010496
+reconcile_5164b OK 含0三差 B_excl strict=[1419, 1164, 1193] B80 ceil=[2898, 2378, 2438] B_excl_raw=[1418.2867, 1163.5219, 1192.9514] B80_raw=[2897.8151, 2377.2847, 2437.4143]
+int_5169 raw设计 k=1 k=1.000000: P_excl_raw=50.0000% P80_raw=80.0000% gap_raw=30.0000pp
+int_5169 k=1 pool=A_main_nonST vs_drop2022: B_excl raw=1418.2867 strict=1419 (+0.7133) B80 raw=2897.8151 ceil=2898 (+0.1849) | P_excl_int=50.0197% (vs raw +0.0197pp) P80_int=80.0025% (vs raw +0.0025pp) gap_int=29.9828pp (vs raw -0.0172pp)
+int_5169 k=1 pool=A_main_nonST vs_drop2024: B_excl raw=1163.5219 strict=1164 (+0.4781) B80 raw=2377.2847 ceil=2378 (+0.7153) | P_excl_int=50.0161% (vs raw +0.0161pp) P80_int=80.0118% (vs raw +0.0118pp) gap_int=29.9957pp (vs raw -0.0043pp)
+int_5169 k=1 pool=C_B+excl_entry_ret>=9.8% vs_drop2022: B_excl raw=1192.9514 strict=1193 (+0.0486) B80 raw=2437.4143 ceil=2438 (+0.5857) | P_excl_int=50.0016% (vs raw +0.0016pp) P80_int=80.0094% (vs raw +0.0094pp) gap_int=30.0078pp (vs raw +0.0078pp)
+int_5169 raw设计 k=k* k=1.001309: P_excl_raw=50.1024% P80_raw=80.1025% gap_raw=30.0002pp
+int_5169 k=k* pool=A_main_nonST vs_drop2022: B_excl raw=1418.2867 strict=1419 (+0.7133) B80 raw=2897.8151 ceil=2898 (+0.1849) | P_excl_int=50.1221% (vs raw +0.0197pp) P80_int=80.1050% (vs raw +0.0025pp) gap_int=29.9830pp (vs raw -0.0172pp)
+int_5169 k=k* pool=A_main_nonST vs_drop2024: B_excl raw=1163.5219 strict=1164 (+0.4781) B80 raw=2377.2847 ceil=2378 (+0.7153) | P_excl_int=50.1185% (vs raw +0.0161pp) P80_int=80.1143% (vs raw +0.0118pp) gap_int=29.9958pp (vs raw -0.0043pp)
+int_5169 k=k* pool=C_B+excl_entry_ret>=9.8% vs_drop2022: B_excl raw=1192.9514 strict=1193 (+0.0486) B80 raw=2437.4143 ceil=2438 (+0.5857) | P_excl_int=50.1040% (vs raw +0.0016pp) P80_int=80.1119% (vs raw +0.0094pp) gap_int=30.0080pp (vs raw +0.0078pp)
+intmax_5169 pool=A_main_nonST vs_drop2022: 整数设计gap最大 k*_int=1.001185 (vs raw k* -0.000124) gap_max_int=29.9830pp (vs raw -0.0172pp) P_excl_int=50.1123% P80_int=80.0953% 斜率ce/cp=1.960493/2.801710 (raw 1.960000/2.801621)
+intmax_5169 pool=A_main_nonST vs_drop2024: 整数设计gap最大 k*_int=1.001136 (vs raw k* -0.000174) gap_max_int=29.9958pp (vs raw -0.0043pp) P_excl_int=50.1049% P80_int=80.1007% 斜率ce/cp=1.960403/2.802042 (raw 1.960000/2.801621)
+intmax_5169 pool=C_B+excl_entry_ret>=9.8% vs_drop2022: 整数设计gap最大 k*_int=1.001231 (vs raw k* -0.000078) gap_max_int=30.0080pp (vs raw +0.0078pp) P_excl_int=50.0979% P80_int=80.1058% 斜率ce/cp=1.960040/2.801958 (raw 1.960000/2.801621)
+note_5169: plug-in假设(sd冻结/正态近似/真diff=k*plug-in情景), 未重跑大B验证(未核实); 曲率/区间/整数差均为5164公式解析延展, 不产生新证据; 未校正多重检验
+formal_pass=0 DONE
