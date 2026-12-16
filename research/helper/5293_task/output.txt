@@ -1,0 +1,69 @@
+panel T=1500 N=3446 2020-09-28..2026-12-08 main=3446 window=2021-01-04..2026-11-30
+SW sources=19 union_codes=2951 industries=31 multi_F004V_codes=278 panel_mapped=2951/3446 rate=0.8564 (static latest-VARYDATE SW L1 F004V, not PIT UNVERIFIED)
+[62 frozen adj] elig=3900667 cand=8423 burst=42/1430 cand_nonburst=6388 entry_elig=6258
+[62 nominal] elig=3913351 cand=8711 burst=44/1430 cand_nonburst=6598 entry_elig=6443
+[DIFF] elig_nom_only=12684 elig_adj_only=0 cand_both=8264 cand_nom_only=447 cand_adj_only=159 net=288 entry_both=6088 entry_nom_only=355 entry_adj_only=170 entry_net=185
+RECONCILE 5288 OK: cand 8423/8711 both=8264 nom_only=447 adj_only=159 net=288 elig_diff=+12684/0 burst=42/44 entry=6258/6443
+[SET nom_only] n=447 mean=+0.0053 med=-0.0215 p10=-0.1318 p90=+0.1183 share>0=0.3937 share>=+50%=0.0201 share<=-20%=0.0313 sum_r=+2.3595 mean_net@0.5%=+0.0003 stocks=31 sig_days=350 elig_new=438 elig_both=9 burst_own=66 entry_ok=413 entry_not_traded=0 exit_defer>0=12 exit_trunc=0 hold_med=10 Cf_sig_med=1.2779 NOMf_sig_med=10.7400 UNMAPPED=425
+[SET adj_only] n=159 mean=-0.0014 med=-0.0010 p10=-0.0827 p90=+0.0700 share>0=0.4969 share>=+50%=0.0000 share<=-20%=0.0000 sum_r=-0.2280 mean_net@0.5%=-0.0064 stocks=122 sig_days=137 elig_new=0 elig_both=159 burst_own=25 entry_ok=157 entry_not_traded=0 exit_defer>0=1 exit_trunc=0 hold_med=10 Cf_sig_med=9.1200 NOMf_sig_med=9.8600 UNMAPPED=12
+[SET both_common] n=8264 mean=+0.0044 med=+0.0008 p10=-0.1031 p90=+0.1003 share>0=0.5041 share>=+50%=0.0039 share<=-20%=0.0168 sum_r=+36.6734 mean_net@0.5%=-0.0006 stocks=909 sig_days=1217 elig_new=0 elig_both=8264 burst_own=2010 entry_ok=8066 entry_not_traded=1 exit_defer>0=137 exit_trunc=3 hold_med=10 Cf_sig_med=9.3800 NOMf_sig_med=10.5250 UNMAPPED=487
+[SET entry_nom_only] n=355 mean=+0.0168 med=-0.0138 p10=-0.1017 p90=+0.1249 share>0=0.4310 share>=+50%=0.0197 share<=-20%=0.0113 sum_r=+5.9722 mean_net@0.5%=+0.0118 stocks=31 sig_days=295 elig_new=343 elig_both=12 burst_own=0 entry_ok=355 entry_not_traded=0 exit_defer>0=6 exit_trunc=0 hold_med=10 Cf_sig_med=1.2200 NOMf_sig_med=10.9100 UNMAPPED=336
+[SET entry_adj_only] n=170 mean=+0.0144 med=+0.0155 p10=-0.0710 p90=+0.0830 share>0=0.6059 share>=+50%=0.0000 share<=-20%=0.0000 sum_r=+2.4544 mean_net@0.5%=+0.0094 stocks=128 sig_days=124 elig_new=0 elig_both=170 burst_own=0 entry_ok=170 entry_not_traded=0 exit_defer>0=0 exit_trunc=0 hold_med=10 Cf_sig_med=8.7750 NOMf_sig_med=8.9800 UNMAPPED=16
+[ENTERABLE nom_only] n=352 mean=+0.0169 med=-0.0138 p10=-0.0996 p90=+0.1201 share>0=0.4290 share>=+50%=0.0199 share<=-20%=0.0085 sum_r=+5.9382 mean_net@0.5%=+0.0119 (non-burst own + entry_ok own; not 8-slot trades)
+[ENTERABLE adj_only] n=133 mean=+0.0067 med=+0.0087 p10=-0.0797 p90=+0.0821 share>0=0.5414 share>=+50%=0.0000 share<=-20%=0.0000 sum_r=+0.8893 mean_net@0.5%=+0.0017 (non-burst own + entry_ok own; not 8-slot trades)
+[NET enterable] n_net=219 sum_r_net=+5.0489 (candidate-pool arithmetic only, NOT terminal/portfolio effect)
+[NET all-cand] n_net=288 sum_r_net=+2.5875 mean_diff=+0.0067
+[nom_only mechanism elig_new(Cf<3<=NOMf)] n=438 mean=+0.0056 med=-0.0214 p10=-0.1332 p90=+0.1179 share>0=0.3973 share>=+50%=0.0205 share<=-20%=0.0320 sum_r=+2.4594 mean_net@0.5%=+0.0006
+[nom_only mechanism pct_universe(elig_both)] n=9 mean=-0.0111 med=-0.0225 p10=-0.0584 p90=+0.0319 share>0=0.2222 share>=+50%=0.0000 share<=-20%=0.0000 sum_r=-0.0999 mean_net@0.5%=-0.0161
+[adj_only mechanism elig_both(pct squeeze)] n=159 mean=-0.0014 med=-0.0010 p10=-0.0827 p90=+0.0700 share>0=0.4969 share>=+50%=0.0000 share<=-20%=0.0000 sum_r=-0.2280 mean_net@0.5%=-0.0064 elig_new=0
+BY_YEAR signal_year: nom_only / adj_only / net / common-ref; r10 = hypothetical all-cand
+YEAR 2021 nom_only=42 adj_only=32 net=+10 nom_share=0.0940 adj_share=0.2013 common=696 r10_mean/med nom=+0.0087/-0.0230 adj=-0.0132/-0.0218 common=+0.0222/+0.0074 burst_own nom=0 adj=0 enterable nom=40 adj=32 net=+8 stocks nom=7 adj=20
+YEAR 2022 nom_only=147 adj_only=56 net=+91 nom_share=0.3289 adj_share=0.3522 common=1389 r10_mean/med nom=+0.0238/-0.0143 adj=+0.0188/+0.0159 common=+0.0215/+0.0145 burst_own nom=0 adj=0 enterable nom=136 adj=55 net=+81 stocks nom=15 adj=41
+YEAR 2023 nom_only=110 adj_only=28 net=+82 nom_share=0.2461 adj_share=0.1761 common=1172 r10_mean/med nom=+0.0400/+0.0026 adj=+0.0057/+0.0087 common=+0.0107/+0.0012 burst_own nom=6 adj=0 enterable nom=99 adj=28 net=+71 stocks nom=14 adj=23
+YEAR 2024 nom_only=106 adj_only=36 net=+70 nom_share=0.2371 adj_share=0.2264 common=2747 r10_mean/med nom=-0.0634/-0.0889 adj=-0.0298/-0.0159 common=-0.0224/-0.0249 burst_own nom=55 adj=25 enterable nom=43 adj=11 net=+32 stocks nom=8 adj=33
+YEAR 2025 nom_only=42 adj_only=7 net=+35 nom_share=0.0940 adj_share=0.0440 common=1353 r10_mean/med nom=+0.0196/-0.0125 adj=+0.0076/+0.0162 common=+0.0249/+0.0122 burst_own nom=5 adj=0 enterable nom=34 adj=7 net=+27 stocks nom=4 adj=7
+YEAR 2026 nom_only=0 adj_only=0 net=+0 nom_share=0.0000 adj_share=0.0000 common=907 r10_mean/med nom=NA adj=NA common=+0.0072/+0.0009 burst_own nom=0 adj=0 enterable nom=0 adj=0 net=+0 stocks nom=0 adj=0
+SEG 2021-23 nom_only=299 adj_only=116 net=+183 r10 nom n=299 mean=+0.0276 med=-0.0107 p10=-0.0901 p90=+0.1208 share>0=0.4515 share>=+50%=0.0301 share<=-20%=0.0067 sum_r=+8.2604 mean_net@0.5%=+0.0226 | adj n=116 mean=+0.0068 med=+0.0087 p10=-0.0796 p90=+0.0851 share>0=0.5345 share>=+50%=0.0000 share<=-20%=0.0000 sum_r=+0.7916 mean_net@0.5%=+0.0018
+SEG 2024-26 nom_only=148 adj_only=43 net=+105 r10 nom n=148 mean=-0.0399 med=-0.0506 p10=-0.1833 p90=+0.1116 share>0=0.2770 share>=+50%=0.0000 share<=-20%=0.0811 sum_r=-5.9009 mean_net@0.5%=-0.0449 | adj n=43 mean=-0.0237 med=-0.0103 p10=-0.1151 p90=+0.0388 share>0=0.3953 share>=+50%=0.0000 share<=-20%=0.0000 sum_r=-1.0197 mean_net@0.5%=-0.0287
+BY_INDUSTRY (static SW L1, UNMAPPED separate): sorted by nom_only+adj_only desc
+IND UNMAPPED nom_only=425 (0.9508) adj_only=12 (0.0755) net=+413 stocks_nom=18 stocks_adj=10 r10_mean/med nom=+0.0068/-0.0204 adj=+0.0494/+0.0466
+IND 基础化工 nom_only=13 (0.0291) adj_only=14 (0.0881) net=-1 stocks_nom=5 stocks_adj=11 r10_mean/med nom=-0.0217/-0.0312 adj=-0.0236/-0.0145
+IND 汽车 nom_only=1 (0.0022) adj_only=20 (0.1258) net=-19 stocks_nom=1 stocks_adj=13 r10_mean/med nom=-0.0666/-0.0666 adj=+0.0019/-0.0034
+IND 机械设备 nom_only=1 (0.0022) adj_only=17 (0.1069) net=-16 stocks_nom=1 stocks_adj=14 r10_mean/med nom=-0.0139/-0.0139 adj=-0.0031/+0.0087
+IND 电子 nom_only=2 (0.0045) adj_only=10 (0.0629) net=-8 stocks_nom=2 stocks_adj=7 r10_mean/med nom=-0.0330/-0.0330 adj=+0.0152/-0.0070
+IND 医药生物 nom_only=2 (0.0045) adj_only=8 (0.0503) net=-6 stocks_nom=1 stocks_adj=5 r10_mean/med nom=-0.0184/-0.0184 adj=-0.0235/-0.0241
+IND 轻工制造 nom_only=0 (0.0000) adj_only=8 (0.0503) net=-8 stocks_nom=0 stocks_adj=7 r10_mean/med nom=NA adj=-0.0376/-0.0478
+IND 纺织服饰 nom_only=0 (0.0000) adj_only=8 (0.0503) net=-8 stocks_nom=0 stocks_adj=7 r10_mean/med nom=NA adj=+0.0076/+0.0183
+IND 电力设备 nom_only=0 (0.0000) adj_only=6 (0.0377) net=-6 stocks_nom=0 stocks_adj=4 r10_mean/med nom=NA adj=-0.0129/-0.0377
+IND 有色金属 nom_only=0 (0.0000) adj_only=5 (0.0314) net=-5 stocks_nom=0 stocks_adj=2 r10_mean/med nom=NA adj=-0.0110/-0.0214
+IND 建筑材料 nom_only=0 (0.0000) adj_only=5 (0.0314) net=-5 stocks_nom=0 stocks_adj=4 r10_mean/med nom=NA adj=-0.0914/-0.0945
+IND 公用事业 nom_only=0 (0.0000) adj_only=5 (0.0314) net=-5 stocks_nom=0 stocks_adj=5 r10_mean/med nom=NA adj=-0.0216/-0.0175
+IND 农林牧渔 nom_only=0 (0.0000) adj_only=5 (0.0314) net=-5 stocks_nom=0 stocks_adj=4 r10_mean/med nom=NA adj=-0.0588/-0.0314
+IND 社会服务 nom_only=0 (0.0000) adj_only=5 (0.0314) net=-5 stocks_nom=0 stocks_adj=3 r10_mean/med nom=NA adj=+0.0265/-0.0037
+IND 食品饮料 nom_only=0 (0.0000) adj_only=5 (0.0314) net=-5 stocks_nom=0 stocks_adj=5 r10_mean/med nom=NA adj=+0.0512/+0.0502
+IND 计算机 nom_only=0 (0.0000) adj_only=5 (0.0314) net=-5 stocks_nom=0 stocks_adj=4 r10_mean/med nom=NA adj=+0.0157/+0.0080
+IND 商贸零售 nom_only=1 (0.0022) adj_only=4 (0.0252) net=-3 stocks_nom=1 stocks_adj=4 r10_mean/med nom=-0.0494/-0.0494 adj=+0.0178/+0.0374
+IND 传媒 nom_only=0 (0.0000) adj_only=4 (0.0252) net=-4 stocks_nom=0 stocks_adj=3 r10_mean/med nom=NA adj=-0.0032/+0.0084
+IND 石油石化 nom_only=0 (0.0000) adj_only=4 (0.0252) net=-4 stocks_nom=0 stocks_adj=2 r10_mean/med nom=NA adj=+0.0997/+0.1013
+IND 房地产 nom_only=1 (0.0022) adj_only=2 (0.0126) net=-1 stocks_nom=1 stocks_adj=1 r10_mean/med nom=-0.0225/-0.0225 adj=-0.0027/-0.0027
+IND 交通运输 nom_only=0 (0.0000) adj_only=2 (0.0126) net=-2 stocks_nom=0 stocks_adj=2 r10_mean/med nom=NA adj=-0.0249/-0.0249
+IND 环保 nom_only=0 (0.0000) adj_only=2 (0.0126) net=-2 stocks_nom=0 stocks_adj=2 r10_mean/med nom=NA adj=-0.0130/-0.0130
+IND 家用电器 nom_only=1 (0.0022) adj_only=1 (0.0063) net=+0 stocks_nom=1 stocks_adj=1 r10_mean/med nom=+0.0028/+0.0028 adj=-0.0793/-0.0793
+IND 通信 nom_only=0 (0.0000) adj_only=1 (0.0063) net=-1 stocks_nom=0 stocks_adj=1 r10_mean/med nom=NA adj=+0.0087/+0.0087
+IND 建筑装饰 nom_only=0 (0.0000) adj_only=1 (0.0063) net=-1 stocks_nom=0 stocks_adj=1 r10_mean/med nom=NA adj=+0.0189/+0.0189
+DIST nom_only n=447 n_ind_mapped=8 unmapped=425(0.9508) HHI=0.9049 effN=1.11 top1=基础化工=0.0291(13) top3_share=0.0380 基础化工=13(0.029) 电子=2(0.004) 医药生物=2(0.004) 机械设备=1(0.002) 商贸零售=1(0.002)
+STOCKS nom_only uniq=31 top: sz002898(UNMAPPED)x100 sz000004(UNMAPPED)x72 sz000622(UNMAPPED)x50 sh600193(UNMAPPED)x43 sh605081(UNMAPPED)x42 sz002336(UNMAPPED)x37 sz002808(UNMAPPED)x24 sz000996(UNMAPPED)x13
+DIST adj_only n=159 n_ind_mapped=24 unmapped=12(0.0755) HHI=0.0631 effN=15.85 top1=汽车=0.1258(20) top3_share=0.3208 汽车=20(0.126) 机械设备=17(0.107) 基础化工=14(0.088) 电子=10(0.063) 医药生物=8(0.050)
+STOCKS adj_only uniq=122 top: sz002379(有色金属)x4 sz002992(电子)x3 sz002965(汽车)x3 sh600423(基础化工)x3 sz002319(UNMAPPED)x3 sh600609(汽车)x3 sh600593(社会服务)x3 sh600099(汽车)x3
+BURST_FLIP days=2: sig=2023-11-13 adj_cand=18 nom_cand=21 nom_only=3 adj_only=0; sig=2025-03-04 adj_cand=19 nom_cand=22 nom_only=3 adj_only=0
+DIFF_ON_BURST nom_only_on_nom_burst=66 adj_only_on_adj_burst=25 nom_only_on_adj_burst=60 adj_only_on_nom_burst=25
+[SET nom_only UNMAPPED] n=425 mean=+0.0068 med=-0.0204 p10=-0.1353 p90=+0.1215 share>0=0.4094 share>=+50%=0.0212 share<=-20%=0.0329 sum_r=+2.8943 mean_net@0.5%=+0.0018
+[SET nom_only MAPPED] n=22 mean=-0.0243 med=-0.0279 p10=-0.0596 p90=-0.0010 share>0=0.0909 share>=+50%=0.0000 share<=-20%=0.0000 sum_r=-0.5348 mean_net@0.5%=-0.0293
+TOPSTOCK nom_only top3_share=0.4966 sz002898(UNMAPPED) n=100 yrs=2022-2024 r10mean=-0.0204 r10med=-0.0301 enterable=89; sz000004(UNMAPPED) n=72 yrs=2021-2025 r10mean=+0.0060 r10med=-0.0130 enterable=60; sz000622(UNMAPPED) n=50 yrs=2022-2024 r10mean=-0.0233 r10med=+0.0013 enterable=36; sh600193(UNMAPPED) n=43 yrs=2023-2025 r10mean=-0.0065 r10med=-0.0405 enterable=30; sh605081(UNMAPPED) n=42 yrs=2023-2025 r10mean=-0.0089 r10med=-0.0026 enterable=22; sz002336(UNMAPPED) n=37 yrs=2022-2024 r10mean=+0.1070 r10med=-0.0112 enterable=24; sz002808(UNMAPPED) n=24 yrs=2021-2023 r10mean=+0.1489 r10med=-0.0055 enterable=20; sz000996(UNMAPPED) n=13 yrs=2022-2022 r10mean=-0.0336 r10med=-0.0259 enterable=13
+[SET adj_only UNMAPPED] n=12 mean=+0.0494 med=+0.0466 p10=+0.0130 p90=+0.1175 share>0=0.9167 share>=+50%=0.0000 share<=-20%=0.0000 sum_r=+0.5928 mean_net@0.5%=+0.0444
+[SET adj_only MAPPED] n=147 mean=-0.0056 med=-0.0037 p10=-0.0857 p90=+0.0676 share>0=0.4626 share>=+50%=0.0000 share<=-20%=0.0000 sum_r=-0.8208 mean_net@0.5%=-0.0106
+TOPSTOCK adj_only top3_share=0.0629 sz002379(有色金属) n=4 yrs=2021-2021 r10mean=-0.0209 r10med=-0.0317 enterable=4; sz002992(电子) n=3 yrs=2021-2021 r10mean=-0.0634 r10med=-0.0713 enterable=3; sz002965(汽车) n=3 yrs=2021-2021 r10mean=+0.0368 r10med=+0.0659 enterable=3; sh600423(基础化工) n=3 yrs=2021-2021 r10mean=-0.0133 r10med=-0.0166 enterable=3; sz002319(UNMAPPED) n=3 yrs=2022-2022 r10mean=+0.0647 r10med=+0.0500 enterable=3; sh600609(汽车) n=3 yrs=2022-2022 r10mean=-0.0743 r10med=-0.0775 enterable=3; sh600593(社会服务) n=3 yrs=2022-2022 r10mean=+0.0593 r10med=+0.0598 enterable=3; sh600099(汽车) n=3 yrs=2022-2022 r10mean=-0.0015 r10med=-0.0022 enterable=3
+NOTE net288 = 447-159 arithmetic, not a candidate set; r10 hypothetical/enterable-pool only,
+no 8-slot simulation, no counterfactual terminal, no filter proposed; industry static not PIT
+formal_pass=0 (composition audit only, freeze unchanged, no split-half, no pass report)
+rolling_OOS=UNVERIFIED(not run in this item; no true OOS, paper 0/30)
