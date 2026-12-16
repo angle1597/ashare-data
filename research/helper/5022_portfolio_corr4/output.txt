@@ -1,0 +1,57 @@
+62 check: rows=916 closed=913 open_excluded=3 max|net_r_05-(gross_r-0.005)|=5.55e-17 burst_entry_rows=0
+ledger 62s0: n=913 entry 2021-03-31..2026-11-16 gross_mean=1.452% src=research/helper/5017_62_ledger_export/ledger_62_seed0.csv
+ledger 548: n=153 entry 2021-05-06..2026-11-02 gross_mean=3.466% src=research/helper/4948_ledger_export_62_548/ledger_548.csv
+ledger 632: n=35 entry 2021-08-04..2026-11-24 gross_mean=4.581% src=research/helper/5012_ledger_rebuild_audit/ledger_632_events.csv
+ledger W4: n=247 entry 2021-01-05..2026-11-26 gross_mean=1.258% src=research/helper/5012_ledger_rebuild_audit/ledger_W4_events.csv
+62 is seed0 single seed only (5017: seed0 terminal 2.1677 vs 30-seed median 2.7307); NOT a 30-seed representative
+
+== cost 0.25% == union_weeks=288 active_weeks=62s0:262,548:38,632:28,W4:121
+  single 62s0: weekly-compound terminal(zero-fill union)=5.3984 maxDD=-56.27% weekly_t(active weeks)=2.06 (262wk, mean 0.868%)
+  single 548: weekly-compound terminal(zero-fill union)=3.5798 maxDD=-5.13% weekly_t(active weeks)=3.23 (38wk, mean 3.619%)
+  single 632: weekly-compound terminal(zero-fill union)=1.9161 maxDD=-12.07% weekly_t(active weeks)=1.82 (28wk, mean 2.608%)
+  single W4: weekly-compound terminal(zero-fill union)=3.3717 maxDD=-29.92% weekly_t(active weeks)=2.45 (121wk, mean 1.135%)
+  PORTFOLIO equal-weight(1/4, idle=0): terminal=3.9102 maxDD=-17.83% weekly_mean=0.499% weekly_t=3.75 (n=288wk)
+  sensitivity active-only mean: terminal=10.7814 maxDD=-48.22% weekly_t=2.77
+
+== cost 0.50% == union_weeks=288 active_weeks=62s0:262,548:38,632:28,W4:121
+  single 62s0: weekly-compound terminal(zero-fill union)=2.8097 maxDD=-61.47% weekly_t(active weeks)=1.47 (262wk, mean 0.618%)
+  single 548: weekly-compound terminal(zero-fill union)=3.2647 maxDD=-5.38% weekly_t(active weeks)=3.01 (38wk, mean 3.369%)
+  single 632: weekly-compound terminal(zero-fill union)=1.7890 maxDD=-12.97% weekly_t(active weeks)=1.65 (28wk, mean 2.358%)
+  single W4: weekly-compound terminal(zero-fill union)=2.4973 maxDD=-32.91% weekly_t(active weeks)=1.91 (121wk, mean 0.885%)
+  PORTFOLIO equal-weight(1/4, idle=0): terminal=2.9588 maxDD=-18.82% weekly_mean=0.402% weekly_t=3.03 (n=288wk)
+  sensitivity active-only mean: terminal=5.2678 maxDD=-51.45% weekly_t=2.08
+  corr COMMON weeks (pairwise, both active):
+    62s0: 1.000(n=262) 0.365(n=31) 0.044(n=23) 0.128(n=99)
+    548: 0.365(n=31) 1.000(n=38) 0.168(n=8) 0.438(n=19)
+    632: 0.044(n=23) 0.168(n=8) 1.000(n=28) 0.287(n=17)
+    W4: 0.128(n=99) 0.438(n=19) 0.287(n=17) 1.000(n=121)
+  all-four common weeks n=3: [(2021, 31), (2022, 18), (2022, 43)]
+  corr UNION zero-fill (idle=0):
+    62s0: 1.000 0.127 0.015 0.056  (n=288)
+    548: 0.127 1.000 0.082 0.224  (n=288)
+    632: 0.015 0.082 1.000 0.103  (n=288)
+    W4: 0.056 0.224 0.103 1.000  (n=288)
+  diff t portfolio-62s0: mean_diff=-0.160%/wk t=-0.55
+  diff t portfolio-548: mean_diff=-0.042%/wk t=-0.29
+  diff t portfolio-632: mean_diff=0.173%/wk t=1.09
+  diff t portfolio-W4: mean_diff=0.030%/wk t=0.17
+  port3(548/632/W4,1/3) on same union: terminal=2.5979 maxDD=-10.12% weekly_t=3.18; diff t port4-port3 mean=0.053%/wk t=0.55
+  bootstrap(2000,seed0) terminal median=2.9370 p10=1.8423 p90=4.7532
+  segment 2021-2023: weeks=145 terminal=1.7966 maxDD=-11.23% weekly_t=2.66
+  segment 2024-2026: weeks=143 terminal=1.6469 maxDD=-18.82% weekly_t=1.79
+  year 2021: union_weeks=46 portfolio_terminal=1.2998 maxDD=-4.79% weekly_t=2.55 events={'62s0': 128, '548': 14, '632': 1, 'W4': 27}
+  year 2022: union_weeks=49 portfolio_terminal=1.2359 maxDD=-7.75% weekly_t=1.29 events={'62s0': 167, '548': 26, '632': 6, 'W4': 64}
+  year 2023: union_weeks=50 portfolio_terminal=1.1184 maxDD=-11.23% weekly_t=1.08 events={'62s0': 162, '548': 46, '632': 10, 'W4': 12}
+  year 2024: union_weeks=46 portfolio_terminal=1.1111 maxDD=-11.24% weekly_t=0.74 events={'62s0': 146, '548': 18, '632': 9, 'W4': 33}
+  year 2025: union_weeks=51 portfolio_terminal=1.6187 maxDD=-5.29% weekly_t=3.02 events={'62s0': 184, '548': 15, '632': 4, 'W4': 26}
+  year 2026: union_weeks=46 portfolio_terminal=0.9157 maxDD=-18.82% weekly_t=-0.36 events={'62s0': 126, '548': 34, '632': 5, 'W4': 85}
+
+== cost 1.00% == union_weeks=288 active_weeks=62s0:262,548:38,632:28,W4:121
+  single 62s0: weekly-compound terminal(zero-fill union)=0.7574 maxDD=-76.68% weekly_t(active weeks)=0.28 (262wk, mean 0.118%)
+  single 548: weekly-compound terminal(zero-fill union)=2.7134 maxDD=-5.95% weekly_t(active weeks)=2.56 (38wk, mean 2.869%)
+  single 632: weekly-compound terminal(zero-fill union)=1.5587 maxDD=-14.76% weekly_t(active weeks)=1.30 (28wk, mean 1.858%)
+  single W4: weekly-compound terminal(zero-fill union)=1.3669 maxDD=-39.11% weekly_t(active weeks)=0.83 (121wk, mean 0.385%)
+  PORTFOLIO equal-weight(1/4, idle=0): terminal=1.6924 maxDD=-22.73% weekly_mean=0.207% weekly_t=1.58 (n=288wk)
+  sensitivity active-only mean: terminal=1.2508 maxDD=-60.83% weekly_t=0.71
+
+formal_pass=0 (correlation audit; 62 seed0 single-seed limitation; no five-line/split-half claim, no new candidate)
