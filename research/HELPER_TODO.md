@@ -5967,8 +5967,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5387. 本批汇总：5383-5386打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5387_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 22:48 5383-5386全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5387_task）
 
 ## 续写 5388-5392（2026-12-16 22:48）
-5388. 62最大段去sh600421后26笔构成审计（续5383）：余5股逐股/逐日构成与头部第二股来源，只审计不立过滤。交付 research/helper/5388_task/（report.md+run.py+output.txt，按P2固定表）
-5389. 62双尾代码-日格种子覆盖分布审计（续5384）：34格覆盖档/单笔净与格Σ关系，只审计。交付 research/helper/5389_task/（report.md+run.py+output.txt，按P2固定表）
-5390. 632阻断对post差逐对构成审计（续5385）：5对post差来源与底层9对展开，只审计不改冻结。交付 research/helper/5390_task/（report.md+run.py+output.txt，按P2固定表）
-5391. 纸面HOLD数据门复核16：isST/amount缺口最新行数与解冻条件，只记录。交付 research/helper/5391_task/（report.md+run.py+output.txt，按P2固定表）
-5392. 本批汇总：5388-5391打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5392_task/（report.md+run.py+output.txt，按P2固定表）
+5388. 62最大段去sh600421后26笔构成审计（续5383）：余5股逐股/逐日构成与头部第二股来源，只审计不立过滤。交付 research/helper/5388_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:03 最大段去sh600421后余26笔/5股Σ@0.5%仅+0.1691(12正/14负),第二股sz002718四笔+0.2738占余Σ的1.6188,位置1-3 +0.4460后7-9回吐-0.2756,去头部两股段转负-0.1046,formal_pass=0（5388_task）
+5389. 62双尾代码-日格种子覆盖分布审计（续5384）：34格覆盖档/单笔净与格Σ关系，只审计。交付 research/helper/5389_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:03 34格覆盖档满格8/高4/中10/低12满格全为负格占527笔0.4554,|格Σ|覆盖与单笔幅度近等量决定但正格靠单笔(R²0.6048)负格靠覆盖(R²0.7551),formal_pass=0（5389_task）
+5390. 632阻断对post差逐对构成审计（续5385）：5对post差来源与底层9对展开，只审计不改冻结。交付 research/helper/5390_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:03 5对post差均+1.75pp=早段-0.055546+共同段+0.023026+晚段+0.048108,错位段绝对量占61.53%同号4/5,post差主要是持仓窗平移日历段差非同窗选股差,formal_pass=0（5390_task）
+5391. 纸面HOLD数据门复核16：isST/amount缺口最新行数与解冻条件，只记录。交付 research/helper/5391_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:03 与5386零变化changed_keys=[]主文件sha逐字节相同,缺口2026-12-09..12-16六日19146行全空amount总空21274面板止12-08解冻五条件全未满足HOLD纸面0/30,formal_pass=0（5391_task）
+5392. 本批汇总：5388-5391打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5392_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:03 5388-5391全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5392_task）
+
+## 续写 5393-5397（2026-12-16 23:03）
+5393. sz002718前三笔构成审计（续5388）：第二股前三笔+0.2886逐笔/种子成交入口与第四笔对照，只审计不立过滤。交付 research/helper/5393_task/（report.md+run.py+output.txt，按P2固定表）
+5394. 正负格驱动不对称构成审计（续5389）：正格单笔幅度与负格覆盖的逐格构成，只审计。交付 research/helper/5394_task/（report.md+run.py+output.txt，按P2固定表）
+5395. post错位段逐日构成审计（续5390）：早/晚错位段逐日收益构成与共同段对照，只审计不改冻结。交付 research/helper/5395_task/（report.md+run.py+output.txt，按P2固定表）
+5396. 纸面HOLD数据门复核17：isST/amount缺口最新行数与解冻条件，只记录。交付 research/helper/5396_task/（report.md+run.py+output.txt，按P2固定表）
+5397. 本批汇总：5393-5396打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5397_task/（report.md+run.py+output.txt，按P2固定表）
