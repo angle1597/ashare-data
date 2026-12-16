@@ -5886,8 +5886,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5325. 本批汇总：5321-5324打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5325_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 21:09 5321-5324全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5325_task）
 
 ## 续写 5326-5330（2026-12-16 21:09）
-5326. 替补窗内603922单笔构成审计（续5321）：窗内3替补中603922贡献-0.0368的入场/r/种子分布与另2笔对照，只审计不改冻结。交付 research/helper/5326_task/（report.md+run.py+output.txt，按P2固定表）
-5327. 中位对不变机制12段分布审计（续5322）：12段中位对段前至段末是否同种子/同事件与diff符号对照，只审计。交付 research/helper/5327_task/（report.md+run.py+output.txt，按P2固定表）
-5328. 同型44只V缺失段构成审计（续5323）：末行前V缺失段长分布与曾成交42只/冻结2只对照，只审计不立过滤。交付 research/helper/5328_task/（report.md+run.py+output.txt，按P2固定表）
-5329. 纸面HOLD数据门复核9：isST/amount缺口最新行数与解冻条件，只记录。交付 research/helper/5329_task/（report.md+run.py+output.txt，按P2固定表）
-5330. 本批汇总：5326-5329打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5330_task/（report.md+run.py+output.txt，按P2固定表）
+5326. 替补窗内603922单笔构成审计（续5321）：窗内3替补中603922贡献-0.0368的入场/r/种子分布与另2笔对照，只审计不改冻结。交付 research/helper/5326_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 21:12 窗内3替补各10/30种子精确划分,603922贡献-0.0368占窗内净额-0.0252的145.76%为另2笔合计3.19倍,其10种子B段因子中位0.9403且10/10≤1,formal_pass=0（5326_task）
+5327. 中位对不变机制12段分布审计（续5322）：12段中位对段前至段末是否同种子/同事件与diff符号对照，只审计。交付 research/helper/5327_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 21:12 中位对同种子不变7段恰为全部零diff段变化5段恰为全部非零段(正+0.1013负-0.0154净+0.0859),同事件恒定8段含负diff段09非充分条件非过滤,formal_pass=0（5327_task）
+5328. 同型44只V缺失段构成审计（续5323）：末行前V缺失段长分布与曾成交42只/冻结2只对照，只审计不立过滤。交付 research/helper/5328_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 21:12 44只V缺失段中位25.0行曾成交42只25.5冻结2只各1行,4只=1其余40只9~57行2~8行无人,段内1107行价格恒等于末价量额全缺失,formal_pass=0（5328_task）
+5329. 纸面HOLD数据门复核9：isST/amount缺口最新行数与解冻条件，只记录。交付 research/helper/5329_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 21:12 与5324零变化缺口19146行解冻五条件全未满足HOLD纸面0/30,formal_pass=0（5329_task）
+5330. 本批汇总：5326-5329打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5330_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 21:12 5326-5329全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5330_task）
+
+## 续写 5331-5335（2026-12-16 21:12）
+5331. 603922组残差对冲构成审计（续5326）：603922组10种子残差段log均值+0.0387的逐种子构成与另2组对照，只审计不改冻结。交付 research/helper/5331_task/（report.md+run.py+output.txt，按P2固定表）
+5332. 中位对变化5段种子切换构成审计（续5327）：5段中位对种子切换次数/时点与diff符号量级对照，只审计。交付 research/helper/5332_task/（report.md+run.py+output.txt，按P2固定表）
+5333. V缺失段vm=1四只构成审计（续5328）：vm=1的4只段前V=0编码段长与vm>1的40只对照，只审计不立过滤。交付 research/helper/5333_task/（report.md+run.py+output.txt，按P2固定表）
+5334. 纸面HOLD数据门复核10：isST/amount缺口最新行数与解冻条件，只记录。交付 research/helper/5334_task/（report.md+run.py+output.txt，按P2固定表）
+5335. 本批汇总：5331-5334打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5335_task/（report.md+run.py+output.txt，按P2固定表）
