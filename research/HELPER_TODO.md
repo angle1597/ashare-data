@@ -5830,8 +5830,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5285. 本批汇总：5264-5283打勾情况、过线候选状态，更新DAILY。交付 research/helper/5285_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 19:54 5264-5284共21项全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5285_task）
 
 ## 续写 5286-5290（2026-12-16 19:54）
-5286. 行业beta构成审计（续5279）：62/548行业-only终值的行业与年份构成，只审计不立行业过滤。交付 research/helper/5286_task/（report.md+run.py+output.txt，按P2固定表）
-5287. 组合现金稀释分解（续5284）：等权组合回撤改善中现金稀释与真分散份额，只审计。交付 research/helper/5287_task/（report.md+run.py+output.txt，按P2固定表）
-5288. 价阈值复权错位量化（续5283）：粗复权价与名义价<3格子差异行数与候选影响，只审计。交付 research/helper/5288_task/（report.md+run.py+output.txt，按P2固定表）
-5289. 纸面HOLD数据门复核：isST/amount缺口最新行数与三池可否解冻，只记录。交付 research/helper/5289_task/（report.md+run.py+output.txt，按P2固定表）
-5290. 本批汇总：5286-5289打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5290_task/（report.md+run.py+output.txt，按P2固定表）
+5286. 行业beta构成审计（续5279）：62/548行业-only终值的行业与年份构成，只审计不立行业过滤。交付 research/helper/5286_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 20:02 行业beta为年份/事件驱动非稳定溢价(62靠2025贡献116.62%2026回吐-101.86%,548靠2026与电子3事件),不立行业过滤,formal_pass=0（5286_task）
+5287. 组合现金稀释分解（续5284）：等权组合回撤改善中现金稀释与真分散份额，只审计。交付 research/helper/5287_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 20:02 组合MDD改善0.1633中现金稀释占99.77%真分散约零(纯现金对照-0.0934反浅于实际-0.0977),formal_pass=0（5287_task）
+5288. 价阈值复权错位量化（续5283）：粗复权价与名义价<3格子差异行数与候选影响，只审计。交付 research/helper/5288_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 20:02 复权错位单向27872行(0.6173%)反向0,548/632零影响62候选净收缩288个(3.4%),不改冻结,formal_pass=0（5288_task）
+5289. 纸面HOLD数据门复核：isST/amount缺口最新行数与三池可否解冻，只记录。交付 research/helper/5289_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 20:02 isST/amount缺口12-09..12-16六日整日全空19146行,解冻五条件全未满足HOLD继续纸面0/30,formal_pass=0（5289_task）
+5290. 本批汇总：5286-5289打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5290_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 20:02 5286-5289全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5290_task）
+
+## 续写 5291-5295（2026-12-16 20:02）
+5291. 行业beta事件级清单（续5286）：548电子3事件与62的2025贡献事件逐笔清单，只审计。交付 research/helper/5291_task/（report.md+run.py+output.txt，按P2固定表）
+5292. 满仓等价波动分解（续5287）：548/632满仓缩放后波动与相关，只审计不调权。交付 research/helper/5292_task/（report.md+run.py+output.txt，按P2固定表）
+5293. 62候选收缩288个构成（续5288）：年份/行业/后续收益构成，只审计不改冻结。交付 research/helper/5293_task/（report.md+run.py+output.txt，按P2固定表）
+5294. 纸面HOLD数据门复核2：isST/amount缺口最新行数与解冻条件，只记录。交付 research/helper/5294_task/（report.md+run.py+output.txt，按P2固定表）
+5295. 本批汇总：5291-5294打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5295_task/（report.md+run.py+output.txt，按P2固定表）
