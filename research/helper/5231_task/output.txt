@@ -1,0 +1,25 @@
+WINDOW 2021-01-04..2026-11-30 days=1431 years252=5.6786 EW_gross=1.3631 EW_ann252=+5.61%/yr EW_net0.25%=1.3227(ann+5.05%) EW_net0.5%=1.2836(ann+4.49%) EW_net1%=1.2087(ann+3.39%)
+POOL 548 events=153 trades_med=29 inv_days=145 idle_days=1286 exposure=10.13% fw_day_equiv=137.3 eff_exposure=9.59% eff_idle_equiv=1293.7
+POOL 548 ANN252 basket@0.5%=1.9259 calendar_ann=+12.23%/yr exposure_day_ann(inv145d)=+212.4%/exp-yr eff_ann(fw137.3d)=+233.0%/exp-yr | EW_on_inv_days=1.4129 ann=+82.3%/exp-yr EW_on_idle_days=0.9647 ann=-0.70%/yr EW_all_ann=+5.61%/yr
+POOL 548 LOG_PER_DAY basket_inv=+45.2bp/d EW_inv_days=+23.8bp/d EW_idle_days=-0.28bp/d EW_all=+2.16bp/d
+POOL 548 IDLE_INT r=0%/yr(假设) factor_idle=1.0000 basket@0.5%_adj=1.9259 ratio_vs_EWnet0.5%=1.5004 ratio_vs_EWgross=1.4129 | eff_variant factor=1.0000 adj=1.9259 ratio_vs_EWnet0.5%=1.5004
+POOL 548 IDLE_INT r=1%/yr(假设) factor_idle=1.0521 basket@0.5%_adj=2.0262 ratio_vs_EWnet0.5%=1.5785 ratio_vs_EWgross=1.4865 | eff_variant factor=1.0524 adj=2.0268 ratio_vs_EWnet0.5%=1.5790
+POOL 548 IDLE_INT r=2%/yr(假设) factor_idle=1.1063 basket@0.5%_adj=2.1307 ratio_vs_EWnet0.5%=1.6599 ratio_vs_EWgross=1.5631 | eff_variant factor=1.1070 adj=2.1320 ratio_vs_EWnet0.5%=1.6609
+POOL 548 RATIO_GRID c=0.25% r0%=1.5557 r1%=1.6367 r2%=1.7211
+POOL 548 RATIO_GRID c=0.5% r0%=1.5004 r1%=1.5785 r2%=1.6599
+POOL 548 RATIO_GRID c=1% r0%=1.3953 r1%=1.4680 r2%=1.5437
+POOL 548 RATIO_INTERVAL 9格(3费率x3计息,vs同档EW净)=[1.3953,1.7211] 主档0.5%三计息=[1.5004,1.6599] 计息2%抬升比值@0.5%=+0.1595
+POOL 548 DECOMP ln(basket/EWgross)=+0.3456 = ln(basket/EW_inv_days)=+0.3097 + idle_exposure_contrib(-ln EW_idle)=+0.0359 (占总log +10.4%) | counterfactual_idle_earns_EW: basket*EW_idle=1.8579 ratio_vs_EWgross=1.3631 | idle_int2%_log_contrib=+0.1011
+POOL 632 events=35 trades_med=26 inv_days=130 idle_days=1301 exposure=9.08% fw_day_equiv=124.4 eff_exposure=8.69% eff_idle_equiv=1306.6
+POOL 632 ANN252 basket@0.5%=1.5274 calendar_ann=+7.74%/yr exposure_day_ann(inv130d)=+127.3%/exp-yr eff_ann(fw124.4d)=+135.9%/exp-yr | EW_on_inv_days=1.0968 ann=+19.6%/exp-yr EW_on_idle_days=1.2427 ann=+4.30%/yr EW_all_ann=+5.61%/yr
+POOL 632 LOG_PER_DAY basket_inv=+32.6bp/d EW_inv_days=+7.1bp/d EW_idle_days=+1.67bp/d EW_all=+2.16bp/d
+POOL 632 IDLE_INT r=0%/yr(假设) factor_idle=1.0000 basket@0.5%_adj=1.5274 ratio_vs_EWnet0.5%=1.1899 ratio_vs_EWgross=1.1205 | eff_variant factor=1.0000 adj=1.5274 ratio_vs_EWnet0.5%=1.1899
+POOL 632 IDLE_INT r=1%/yr(假设) factor_idle=1.0527 basket@0.5%_adj=1.6079 ratio_vs_EWnet0.5%=1.2527 ratio_vs_EWgross=1.1796 | eff_variant factor=1.0529 adj=1.6083 ratio_vs_EWnet0.5%=1.2529
+POOL 632 IDLE_INT r=2%/yr(假设) factor_idle=1.1076 basket@0.5%_adj=1.6918 ratio_vs_EWnet0.5%=1.3180 ratio_vs_EWgross=1.2412 | eff_variant factor=1.1081 adj=1.6926 ratio_vs_EWnet0.5%=1.3186
+POOL 632 RATIO_GRID c=0.25% r0%=1.2276 r1%=1.2923 r2%=1.3597
+POOL 632 RATIO_GRID c=0.5% r0%=1.1899 r1%=1.2527 r2%=1.3180
+POOL 632 RATIO_GRID c=1% r0%=1.1178 r1%=1.1767 r2%=1.2381
+POOL 632 RATIO_INTERVAL 9格(3费率x3计息,vs同档EW净)=[1.1178,1.3597] 主档0.5%三计息=[1.1899,1.3180] 计息2%抬升比值@0.5%=+0.1281
+POOL 632 DECOMP ln(basket/EWgross)=+0.1138 = ln(basket/EW_inv_days)=+0.3312 + idle_exposure_contrib(-ln EW_idle)=-0.2173 (占总log -190.9%) | counterfactual_idle_earns_EW: basket*EW_idle=1.8981 ratio_vs_EWgross=1.3926 | idle_int2%_log_contrib=+0.1022
+CAVEAT 暴露日年化把约一成天数的单股顺序收益外推到252暴露日/年,不可实现(信号稀缺,非连续可投),只作暴露口径对照;闲置计息0/1/2%为假设非实测利率,全闲置日因子精确、f残余变体近似;输入为5226四舍五入4位记录值,末位±0.0001级;时点差(篮子开盘买vs等权收盘对收盘含en全日)、换手基数差、单股vs分散、多重检验(试次548/632)、2022簇/样本薄、无真OOS、纸面0/30等保留不变,比值非alpha
+formal_pass=0 (只审计暴露调整敏感性,无新候选,不升级548/632,不报过线)
