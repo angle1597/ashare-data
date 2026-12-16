@@ -5974,11 +5974,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5392. 本批汇总：5388-5391打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5392_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:03 5388-5391全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5392_task）
 
 ## 续写 5393-5397（2026-12-16 23:03）
-5393. sz002718前三笔构成审计（续5388）：第二股前三笔+0.2886逐笔/种子成交入口与第四笔对照，只审计不立过滤。交付 research/helper/5393_task/（report.md+run.py+output.txt，按P2固定表）
-5394. 正负格驱动不对称构成审计（续5389）：正格单笔幅度与负格覆盖的逐格构成，只审计。交付 research/helper/5394_task/（report.md+run.py+output.txt，按P2固定表）
-5395. post错位段逐日构成审计（续5390）：早/晚错位段逐日收益构成与共同段对照，只审计不改冻结。交付 research/helper/5395_task/（report.md+run.py+output.txt，按P2固定表）
-5396. 纸面HOLD数据门复核17：isST/amount缺口最新行数与解冻条件，只记录。交付 research/helper/5396_task/（report.md+run.py+output.txt，按P2固定表）
-5397. 本批汇总：5393-5396打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5397_task/（report.md+run.py+output.txt，按P2固定表）
+5393. sz002718前三笔构成审计（续5388）：第二股前三笔+0.2886逐笔/种子成交入口与第四笔对照，只审计不立过滤。交付 research/helper/5393_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:12 sz002718前三笔Σ+0.2886、种子层仅第二笔30/30成交、首/三/四笔因已持有同股被挡0/30、去前三笔余26笔转负,formal_pass=0（5393_task）
+5394. 正负格驱动不对称构成审计（续5389）：正格单笔幅度与负格覆盖的逐格构成，只审计。交付 research/helper/5394_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:12 正负格不对称成立但amp/cov驱动标签对基准敏感须连基准报,formal_pass=0（5394_task）
+5395. post错位段逐日构成审计（续5390）：早/晚错位段逐日收益构成与共同段对照，只审计不改冻结。交付 research/helper/5395_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:12 错位净近零系早负晚正相抵、共同段正贡献几乎全在pos1,formal_pass=0（5395_task）
+5396. 纸面HOLD数据门复核17：isST/amount缺口最新行数与解冻条件，只记录。交付 research/helper/5396_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:12 HOLD零变化缺口19146行解冻五条件全未满足纸面0/30,formal_pass=0（5396_task）
+5397. 本批汇总：5393-5396打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5397_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:12 5393-5396全打勾无新过线62/548/632纸面HOLD 0/30 DAILY已更新,formal_pass=0（5397_task）
 
 ## 续写 5398-5419（2026-12-16 23:15，Hark）
 5398. 冷门池v2候选逐只纸面跟踪台账：62号池最新候选的买入可成交性（涨停封死/一字）与T+1逐日记录。交付 research/helper/5398_task/（report.md+run.py+output.txt，按P2固定表）
