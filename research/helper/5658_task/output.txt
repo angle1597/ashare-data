@@ -1,0 +1,54 @@
+NOW Asia/Shanghai 2026-12-17 06:50:22 CST
+WINDOW target=09:32:00+-5s off_target_s=-9697 in_window=False
+ENV SNAP_RECORD_TYPE=UNSET (value not printed)
+CHECK env_snap_record_type_unset PASS unset -> patch default MEASURED_0932 would apply
+SRC path=~/workspace/5638_task/run.py sha256=56e14a6bb68582e695aecfb85032d64bd7a8cb74141441e557450125962acf82 lines=237
+CHECK src_sha_matches_5653 PASS sha256=56e14a6bb68582e695aecfb85032d64bd7a8cb74141441e557450125962acf82
+CHECK src_lines_matches_5653 PASS lines=237 expect=237
+CHECK patch_import_os_absent PASS no 'import os' line -> hunk1 not merged
+CHECK patch_env_read_absent PASS SNAP_RECORD_TYPE not read in 5638 source
+CHECK patch_default_measured_absent PASS MEASURED_0932 default not in source (lives only in unmerged 5648 patch)
+CHECK patch_live_argparse_absent PASS no --live CODE SIDE SIG_CLOSE parsing
+CHECK stub_line_present PASS stub print at line [231]
+AST main_calls=['ZoneInfo', 'abs', 'dry_run', 'now', 'print', 'replace', 'total_seconds']
+CHECK main_no_fetch_call PASS main_calls=['ZoneInfo', 'abs', 'dry_run', 'now', 'print', 'replace', 'total_seconds']
+CHECK fetch_called_nowhere PASS fetch_live_single defined but zero call sites in source
+CHECK fetch_defined_once PASS def count=1
+CHECK gate_timezone PASS Asia/Shanghai in main()
+CHECK gate_target_hms PASS TARGET_HMS=(9,32,0)
+CHECK gate_window_5s PASS WINDOW_S=5
+CHECK gate_timeout_3s PASS TIMEOUT_S=3.0
+CHECK gate_urlopen_timeout PASS fetch urlopen timeout=TIMEOUT_S (3.0s)
+CHECK gate_refuse_compare PASS outside +-5s -> REFUSE branch
+CHECK gate_stale_snap PASS build_row snap off-target >5s fail-closed
+CHECK gate_refuse_exit2 PASS REFUSE prints and returns 2
+WRITE_SEARCH {'open(': 0, '.write(': 0, '.append(': 6, 'write_text': 0, 'read_text': 1, 'ledger/账本': 0, 'StringIO': 1, 'print(': 14}
+APPEND_LINES ['cases.append(("mock_ok", build_row(MOCK_OK, **BASE)))', 'cases.append(("mock_timeout", build_row(None, fetch_error=Ti', 'cases.append(("mock_missing_ask", build_row({**MOCK_OK, "卖出"', 'cases.append(("mock_zero_bid_sealed_or_suspended", build_row', 'cases.append(("mock_stale_snap_093215", build_row({**MOCK_OK', 'cases.append(("mock_crossed_book", build_row({**MOCK_OK, "买入']
+CHECK no_file_open_write PASS no open()/write()/write_text -> no ledger write entry (gap confirmed)
+CHECK append_only_inmemory PASS all .append( are dry-run cases list, not file append
+CHECK no_ledger_path PASS no ledger/账本 path string in source
+CHECK csv_only_stdout_stringio PASS to_csv builds StringIO, printed only; 37-col CSV has no file sink
+CHECK count0_default PASS row default count_in_30leg=0
+CHECK example_excluded PASS mock record_type excluded from counting
+CHECK header_37 PASS 37-col template assert
+LIVE_PROBE exit=2 output='REFUSE live outside 09:32:00+-5s window now=06:50:22'
+CHECK live_outside_refuse PASS exit=2 REFUSE outside window
+CHECK live_no_csv_row PASS no 37-col CSV row emitted
+CHECK src_unchanged_after_probe PASS sha unchanged, probe had no write side effect
+--- 真抓前逐项清单 ---
+READY PASS env SNAP_RECORD_TYPE 未设(默认MEASURED_0932)
+READY PASS 5638源 sha/行数与5653一致
+READY PASS 窗口门控 Asia/Shanghai 09:32:00+-5s
+READY PASS fetch超时预算 3.0s
+READY PASS 窗外--live REFUSE exit=2 无CSV
+READY FAIL 5648补丁已合入(--live接线)
+READY FAIL 账本真写入口(落账)
+READY 未核实 单票参数 CODE/SIDE/SIG_CLOSE 人工核对
+READY 未核实 新浪hq接口可达性/字段序/耗时
+READY PASS 403/429立停纪律
+READY PASS mock计0/纸面0/30
+READY FAIL 当前处于09:32窗内
+READY_OVERALL NOT_READY (FAIL项=补丁未合入/无写入口/当前窗外; 未核实项见上)
+SUMMARY checks=29 checks_failed=0 failed=[]
+live_measured=False endpoint_reachability=未核实 patch_merged_to_source=False ledger_write_entry=False count_in_30leg=0 paper=0/30
+formal_pass=0
