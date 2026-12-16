@@ -6012,8 +6012,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5424. 本批汇总：5420-5423打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5424_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:55 5420-5423全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5424_task）
 
 ## 续写 5425-5429（2026-12-16 23:55）
-5425. 548必入选3事件构成审计（续5420）：2024-26年3个必入选极端高换手事件逐笔/种子构成，只审计不立过滤。交付 research/helper/5425_task/（report.md+run.py+output.txt，按P2固定表）
-5426. 62高换手首夜跳空构成审计（续5421）：首夜跳空占62%拖累的逐年/幅度构成，只审计不立过滤。交付 research/helper/5426_task/（report.md+run.py+output.txt，按P2固定表）
-5427. 632临界滑点构成审计（续5422）：临界0.118776%低于杀线的逐笔换手/持仓构成，只审计不改冻结。交付 research/helper/5427_task/（report.md+run.py+output.txt，按P2固定表）
-5428. R3量比NaN毒化影响面审计（续5423）：968只量比永久NaN对其他已交付结论的影响清单，只审计未核实明说。交付 research/helper/5428_task/（report.md+run.py+output.txt，按P2固定表）
-5429. 本批汇总：5425-5428打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5429_task/（report.md+run.py+output.txt，按P2固定表）
+5425. 548必入选3事件构成审计（续5420）：2024-26年3个必入选极端高换手事件逐笔/种子构成，只审计不立过滤。交付 research/helper/5425_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 00:05 必入选3笔占事件净和10.18%却占剔极端组篮子log落差96.29%,3笔全剔中位1.9259→1.3230,另有第4笔30/30入选净-0.008333,formal_pass=0（5425_task）
+5426. 62高换手首夜跳空构成审计（续5421）：首夜跳空占62%拖累的逐年/幅度构成，只审计不立过滤。交付 research/helper/5426_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 00:05 62高换手log毛拖累-0.020304首夜跳空占0.6216但逐年主导互换,拖累集中(-3%,0]中等负跳空两档份额1.1336,formal_pass=0（5426_task）
+5427. 632临界滑点构成审计（续5422）：临界0.118776%低于杀线的逐笔换手/持仓构成，只审计不改冻结。交付 research/helper/5427_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 00:05 632临界滑点0.118776%低于杀线纯因对数余量0.058934薄,滑点斜率49.6180四线最小笔数少反在保护,formal_pass=0（5427_task）
+5428. R3量比NaN毒化影响面审计（续5423）：968只量比永久NaN对其他已交付结论的影响清单，只审计未核实明说。交付 research/helper/5428_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 00:05 968只复现成立,清单55项中其他结论仅5403的9y臂受影响53项不受影响清单内未核实0项,formal_pass=0（5428_task）
+5429. 本批汇总：5425-5428打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5429_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 00:05 5425-5428全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5429_task）
+
+## 续写 5430-5434（2026-12-17 00:05）
+5430. 548三笔全剔余篮子构成审计（续5425）：全剔中位1.3230的年份/种子构成与余量来源，只审计不立过滤。交付 research/helper/5430_task/（report.md+run.py+output.txt，按P2固定表）
+5431. 62中等负跳空两档构成审计（续5426）：(-3%,0]两档份额1.1336的逐年/事件构成，只审计不立过滤。交付 research/helper/5431_task/（report.md+run.py+output.txt，按P2固定表）
+5432. 632余量集中构成审计（续5427）：top5占净和0.7971、2024年占约2/3的逐笔构成，只审计不改冻结。交付 research/helper/5432_task/（report.md+run.py+output.txt，按P2固定表）
+5433. v2毒化206只影响核查（续5428）：v2自有206只对19项同式v2结论的实际影响逐项判定，只审计未核实明说。交付 research/helper/5433_task/（report.md+run.py+output.txt，按P2固定表）
+5434. 本批汇总：5430-5433打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5434_task/（report.md+run.py+output.txt，按P2固定表）
