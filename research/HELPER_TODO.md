@@ -6001,5 +6001,12 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5415. 最近财报不亏过滤的有无对照：冷门池加/不加该过滤的终值与回撤。交付 research/helper/5415_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:40 独立复核逐数复现5347:62加财报不亏过滤2.7307→2.6516回撤-0.2797→-0.2198,548/632终值同降,被剔亏损事件净均不差不立过滤,formal_pass=0（5415_task）
 5416. 随机选股对照组1000次：主线终值落在随机分布的分位数。交付 research/helper/5416_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:40 随机1000次独立种子复跑分位62=100.00%/548=96.60%/632=94.60%与5352差在蒙特卡洛误差内,累计试次>5400 Bonferroni p=1不显著,formal_pass=0（5416_task）
 5417. 纸面跟踪进度表：已跟踪天数/30、逐笔盈亏、与基准差，只记录。交付 research/helper/5417_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:40 62/548/632纸面均0/30入账0笔逐笔盈亏无基准差不适用全部HOLD,62假设盯市sz001234净-0.70%不计入,formal_pass=0（5417_task）
-5418. 数据缺口修复路线：isST/amount缺口可用的替代源清单与可行性，不编造数据。交付 research/helper/5418_task/（report.md+run.py+output.txt，按P2固定表）
-5419. 本批汇总：5398-5418打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5419_task/（report.md+run.py+output.txt，按P2固定表）
+5418. 数据缺口修复路线：isST/amount缺口可用的替代源清单与可行性，不编造数据。交付 research/helper/5418_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:44 本地唯一可核实真值路线重跑原Baostock源补六日isST/amount(本机未装联网未核实),新浪/meta现名/东财涨停池/代理均不能补PIT isST,解冻五条件全未满足HOLD维持,formal_pass=0（5418_task）
+5419. 本批汇总：5398-5418打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5419_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:44 5398-5418全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5419_task）
+
+## 续写 5420-5424（2026-12-16 23:44）
+5420. 548极端高换手集中构成审计（续5412）：top10%16事件年份/净收益构成与剔后篮子1.2777来源，只审计不立过滤。交付 research/helper/5420_task/（report.md+run.py+output.txt，按P2固定表）
+5421. 62高换手拖累构成审计（续5412）：信号日top5%净均-0.021189的年份/入场跳空构成，只审计不立过滤。交付 research/helper/5421_task/（report.md+run.py+output.txt，按P2固定表）
+5422. 临界滑点逐线精算（续5404）：62/548/632/W4单边滑点使终值中位=1.44与=1.0的临界值，只审计。交付 research/helper/5422_task/（report.md+run.py+output.txt，按P2固定表）
+5423. R3数据版差字段定位（续5403）：9y中心0.9959 vs v2 1.2302的P4池中位133 vs 155/日差异字段来源，只审计未核实明说。交付 research/helper/5423_task/（report.md+run.py+output.txt，按P2固定表）
+5424. 本批汇总：5420-5423打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5424_task/（report.md+run.py+output.txt，按P2固定表）
