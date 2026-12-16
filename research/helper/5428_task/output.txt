@@ -1,0 +1,77 @@
+PANEL 9y: 2018-01-02..2026-12-08 T=2167 N=3446 截止2026-11-30 毒格累计=10993格 涉及=968只 占宇宙968/3446=0.2809 占曾valid968/3397=0.2850
+  SNAP 9y 2021-01-04: 毒格累计169格/涉及27只
+  SNAP 9y 2023-01-03: 毒格累计2964格/涉及390只
+  SNAP 9y 2026-11-30: 毒格累计10993格/涉及968只
+  FIRST 9y 首次毒化年分布: 2018=6 2019=11 2020=10 2021=78 2022=284 2023=129 2024=136 2025=187 2026=127
+  FIRST 9y 首次毒化日期: 最早2018-01-02 中位2023-07-10 最晚2026-11-23
+  U 9y 2026-11-30: U=2840只 其中已毒化=562只 (0.1979); 毒化股当日isST=136只 Cf<3=308只 当日无valid=201只
+PANEL v2: 2020-09-28..2026-12-08 T=1500 N=3446 截止2026-11-30 毒格累计=3098格 涉及=206只 占宇宙206/3446=0.0598 占曾valid206/3371=0.0611
+  SNAP v2 2021-01-04: 毒格累计0格/涉及0只
+  SNAP v2 2023-01-03: 毒格累计241格/涉及46只
+  SNAP v2 2026-11-30: 毒格累计3098格/涉及206只
+  FIRST v2 首次毒化年分布: 2021=8 2022=38 2023=30 2024=35 2025=35 2026=60
+  FIRST v2 首次毒化日期: 最早2021-03-18 中位2024-05-06 最晚2026-11-23
+  U v2 2026-11-30: U=2840只 其中已毒化=0只 (0.0000); 毒化股当日isST=135只 Cf<3=123只 当日无valid=71只
+OVERLAP 截止2026-11-30: 9y毒化968只 v2毒化206只 交集=206只 仅9y=762只 仅v2=0只
+FIRST-CELL 9y首次毒格归因: 首次毒化在v2起点2020-09-28之前(无对照)=26只; 首次毒格不在填充行上=213只; 首次毒格在9y填充行上=729只
+ASSERT OK: 968只(2026-11-30)/390只(2023-01-03)/27只(2021-01-04)与5423一致;v2=206只
+
+GREP 扫描编号<=5423的*_task共545个,纳入清单55项: 受影响=2 不受影响=53 未核实=0
+ITEM 2031 [不受影响] 同毒化式但v2面板(不受968影响;v2自有206只未展开) :: 2031_task/run.py L178:csV=np.cumsum(np.where(valid,V,0.),axis=0)
+ITEM 2036 [不受影响] 同毒化式但v2面板(不受968影响;v2自有206只未展开) :: 2036_task/run.py L179:csV=np.cumsum(np.where(valid,V,0.),axis=0)
+ITEM 2041 [不受影响] 同毒化式但v2面板(不受968影响;v2自有206只未展开) :: 2041_task/run.py L179:csV=np.cumsum(np.where(valid,V,0.),axis=0)
+ITEM 2046 [不受影响] 同毒化式但v2面板(不受968影响;v2自有206只未展开) :: 2046_task/run.py L179:csV=np.cumsum(np.where(valid,V,0.),axis=0)
+ITEM 2051 [不受影响] 同毒化式但v2面板(不受968影响;v2自有206只未展开) :: 2051_task/run.py L180:csV=np.cumsum(np.where(valid,V,0.),axis=0)
+ITEM 2056 [不受影响] 同毒化式但v2面板(不受968影响;v2自有206只未展开) :: 2056_task/run.py L181:csV=np.cumsum(np.where(valid,V,0.),axis=0)
+ITEM 2061 [不受影响] 同毒化式但v2面板(不受968影响;v2自有206只未展开) :: 2061_task/run.py L181:csV=np.cumsum(np.where(valid,V,0.),axis=0)
+ITEM 2064 [不受影响] 量比非9y面板口径(见证据) :: 2064_task/run.py L9:base=L-59..L-20共40面板日amt>0中位,r=amt/base(量比口径); base_alt=L-119..L-20
+ITEM 2066 [不受影响] 同毒化式但v2面板(不受968影响;v2自有206只未展开) :: 2066_task/run.py L182:csV=np.cumsum(np.where(valid,V,0.),axis=0)
+ITEM 2069 [不受影响] v2面板成交额中位比r=amt/base(isfinite过滤),无cumsum量比 :: 2069_task/report.md L17:- L = 最后有价日，窗 = 末 60 面板日 L-59..L，off = 距 L 的面板日偏移（L 为 0）；base = L-59..L-20 共 40 面板日 amt>0 中位，r = amt/base（量比口径
+ITEM 2076 [不受影响] 同毒化式但v2面板(不受968影响;v2自有206只未展开) :: 2076_task/run.py L183:csV=np.cumsum(np.where(valid,V,0.),axis=0)
+ITEM 2081 [不受影响] 同毒化式但v2面板(不受968影响;v2自有206只未展开) :: 2081_task/run.py L184:csV=np.cumsum(np.where(valid,V,0.),axis=0)
+ITEM 2085 [不受影响] 无后缀/stfiltered面板但未用量比字段 :: 2085_task/run.py L16:print(f'INV2085 bs_aligned_v2.npz exists={os.path.exists(p("18w-work/data/bs_aligned_v2.npz"))} (题面路径缺失; 实际用18 | L19:b=np.load(p('18w-work/bs_aligned.npz'),allow_pickle=True)
+ITEM 2086 [不受影响] 同毒化式但v2面板(不受968影响;v2自有206只未展开) :: 2086_task/run.py L179:csV=np.cumsum(np.where(valid,V,0.),axis=0)
+ITEM 2087 [不受影响] 同毒化式但v2面板(不受968影响;v2自有206只未展开) :: 2087_task/run.py L89:csV=np.cumsum(np.where(valid,V,0.),axis=0); cnA=np.cumsum(valid.astype(float),axis=0)
+ITEM 2088 [不受影响] 同毒化式但v2面板(不受968影响;v2自有206只未展开) :: 2088_task/run.py L184:csV=np.cumsum(np.where(valid,V,0.),axis=0)
+ITEM 2089 [不受影响] 同毒化式但v2面板(不受968影响;v2自有206只未展开) :: 2089_task/run.py L173:csV=np.cumsum(np.where(valid,V,0.),axis=0)
+ITEM 2090 [不受影响] 同毒化式但v2面板(不受968影响;v2自有206只未展开) :: 2090_task/run.py L177:csV=np.cumsum(np.where(valid,V,0.),axis=0)
+ITEM 2091 [不受影响] 同毒化式但v2面板(不受968影响;v2自有206只未展开) :: 2091_task/run.py L178:csV=np.cumsum(np.where(valid,V,0.),axis=0)
+ITEM 2092 [不受影响] 同毒化式但v2面板(不受968影响;v2自有206只未展开) :: 2092_task/run.py L173:csV=np.cumsum(np.where(valid,V,0.),axis=0)
+ITEM 2109 [不受影响] 同毒化式但v2面板(不受968影响;v2自有206只未展开) :: 2109_task/run.py L177:csV=np.cumsum(np.where(valid,V,0.),axis=0)
+ITEM 2112 [不受影响] 同毒化式但v2面板(不受968影响;v2自有206只未展开) :: 2112_task/run.py L163:csV=np.cumsum(np.where(valid,V,0.),axis=0)
+ITEM 2702 [不受影响] 用/提9y面板但未用量比字段 :: 2702_task/run.py L11:(cache_full5_9y.npz 2018-01-02..2026-12-08) AND no row | L33:CACHE9Y = f"{HOME}/workspace/18w-work/data/cache_full5_9y.npz"
+ITEM 4564 [不受影响] 量比非9y面板口径(见证据) :: 4564_task/run.py L66:vol_ratio_5_20_at_base=(statistics.mean(v5) / statistics.mean(v20)) if v5 and v20 and statistics.mean(v20) > 0 | L80:f"{f(r['vol_ratio_5_20_at_base']):>7} {r['limit_days_in_window']:>5} "
+ITEM 4569 [不受影响] 量比非9y面板口径(见证据) :: 4569_task/run.py L69:vol_ratio_5_20_at_base=(statistics.mean(v5)/statistics.mean(v20)) if v5 and v20 and statistics.mean(v20)>0 els | L79:f"vsMA20={r['close_over_ma20_at_base']*100:5.1f}% vol5/20={r['vol_ratio_5_20_at_base']:.2f} LUwin={r['limit_da
+ITEM 4574 [不受影响] 量比非9y面板口径(见证据) :: 4574_task/run.py L69:vol_ratio_5_20_at_base=(statistics.mean(v5)/statistics.mean(v20)) if v5 and v20 and statistics.mean(v20)>0 els | L79:f"vsMA20={r['close_over_ma20_at_base']*100:5.1f}% vol5/20={r['vol_ratio_5_20_at_base']:.2f} LUwin={r['limit_da
+ITEM 4579 [不受影响] 量比非9y面板口径(见证据) :: 4579_task/run.py L69:vol_ratio_5_20_at_base=(statistics.mean(v5)/statistics.mean(v20)) if v5 and v20 and statistics.mean(v20)>0 els | L79:f"vsMA20={r['close_over_ma20_at_base']*100:5.1f}% vol5/20={r['vol_ratio_5_20_at_base']:.2f} LUwin={r['limit_da
+ITEM 4584 [不受影响] 量比非9y面板口径(见证据) :: 4584_task/run.py L69:vol_ratio_5_20_at_base=(statistics.mean(v5)/statistics.mean(v20)) if v5 and v20 and statistics.mean(v20)>0 els | L79:f"vsMA20={r['close_over_ma20_at_base']*100:5.1f}% vol5/20={r['vol_ratio_5_20_at_base']:.2f} LUwin={r['limit_da
+ITEM 5224 [不受影响] 用/提9y面板但未用量比字段 :: 5224_task/run.py L134:f'{WS}/18w-work/data/cache_full5_9y.npz'):
+ITEM 5275 [不受影响] 无后缀/stfiltered面板但未用量比字段 :: 5275_task/run.py L48:for f in ['data/cache_full5.npz','data/cache_full5_v2.npz','data/cache_full5_stfiltered.npz']: | L50:old=load('cache_full5_stfiltered.npz','bs_aligned_stfiltered.npz')  # 现cache_full5已与v2同hash(N=3446),旧3223宇宙存于s
+ITEM 5277 [不受影响] 无后缀/stfiltered面板但未用量比字段 :: 5277_task/run.py L5:依赖本地缓存 cache_full5_v2.npz / bs_aligned_v2.npz / bs_aligned.npz / meta.csv / data-3y csv.gz.""" | L48:b0 = np.load(f"{W}/bs_aligned.npz", allow_pickle=False)
+ITEM 5281 [不受影响] 用/提9y面板但未用量比字段 :: 5281_task/run.py L26:for f in ["data/cache_full5_v2.npz","bs_aligned_v2.npz","data/cache_full5_9y.npz"]: | L30:print("2018: NOT_COMPUTABLE under frozen definitions: frozen panel cache_full5_v2 + PIT-isST bs_aligned_v2 bot
+ITEM 5338 [不受影响] 无后缀/stfiltered面板但未用量比字段 :: 5338_task/run.py L5:主面板 cache_full5_v2.npz(N=3446); 对照旧宇宙 cache_full5_stfiltered.npz(N=3223,现cache_full5已与v2同hash). | L66:for f in ["data/cache_full5.npz", "data/cache_full5_v2.npz",
+ITEM 5365 [不受影响] 单日量比V[en]/V[en-1],无cumsum,v2口径 :: 5365_task/run.py L11:量比=V[en]/V[en-1](缓存cache_full5_v2仅OHLCV,无成交额字段,额=未核实). | L62:vol_ratio=(V[en,i]/V[en-1,i] if np.isfinite(V[en,i]) and np.isfinite(V[en-1,i]) and V[en-1,i]>0 else np.nan),
+ITEM 5367 [不受影响] 仅report引用量比,run.py未计算该字段 :: 5367_task/report.md L7:- 5365 632头部3笔公告链与全样本同构（前晚post披露、signal=入场日），最近中标间隔34/73/114天偏短但跨档，唯一整齐极端为入场日intra +4.56%..+9.14%且量比皆<1（额比未核实）
+ITEM 5370 [不受影响] 单日量比V[en]/V[en-1],无cumsum,v2口径 :: 5370_task/run.py L2:"""5370 632入场日量比构成审计(续5365):35笔量比分布与intra/贡献关系及头部3笔量比<1对照. | L3:只审计不改冻结,formal_pass=0,新试验0,不立量比过滤,不报过线.
+ITEM 5372 [不受影响] 仅report引用量比,run.py未计算该字段 :: 5372_task/report.md L7:- 5370 632的35笔量比中位0.9448、21/35<1，量比与intra/gap/事件净/dlog相关弱且Pearson/Spearman多反号，<1组均值优势由头部极端笔驱动而中位反转；头部3笔量比0.892
+ITEM 5375 [不受影响] 单日量比V[en]/V[en-1],无cumsum,v2口径 :: 5375_task/run.py L2:"""5375 632量比组中位反转构成审计(续5370):量比<1组21笔均值优势与中位反转的逐笔构成. | L4:口径复用5370:量比=V[en]/V[en-1];gap/intra/day/net/dlog/contrib同5370;
+ITEM 5377 [不受影响] 仅report引用量比,run.py未计算该字段 :: 5377_task/report.md L7:- 5375 量比<1组21笔六字段五中位反转、典型笔不占优，均值优势系头部3笔+少数极端笔（含taken=0笔）的尾部构成（头部占均值差intra 89.03%/contrib 277.80%，net事件等权+2.05
+ITEM 5380 [不受影响] 单日量比V[en]/V[en-1],无cumsum,v2口径 :: 5380_task/run.py L2:"""5380 632量比<1组taken=0五笔构成审计(续5375):5笔未被选中原因/净收益与GE1组0/14对照. | L4:口径复用5375/5370:量比=V[en]/V[en-1];gap/intra/day/net=r_fro-0.005/dlog/contrib=taken/30*dlog;
+ITEM 5382 [不受影响] 仅report引用量比,run.py未计算该字段 :: 5382_task/report.md L7:- 5380 LT1 taken=0 五笔（603990/002627/002829/600487/002941）150/150 种子全部为单槽位 5 日持仓窗确定性阻断（入场在阻断笔后 1–3 交易日、同日抽选落选 0
+ITEM 5385 [不受影响] 单日量比V[en]/V[en-1],无cumsum,v2口径 :: 5385_task/run.py L75:day=(1+gap)*(1+intra)-1,vol_ratio=float(V[en,i]/V[en-1,i]), | L99:for f in ['gap','intra','post','day','net','vol_ratio','lg_intra','lg_post','lg_r']:
+ITEM 5390 [不受影响] 单日量比V[en]/V[en-1],无cumsum,v2口径 :: 5390_task/run.py L75:day=(1+gap)*(1+intra)-1,vol_ratio=float(V[en,i]/V[en-1,i]), | L99:for f in ['gap','intra','post','day','net','vol_ratio','lg_intra','lg_post','lg_r']:
+ITEM 5395 [不受影响] 单日量比V[en]/V[en-1],无cumsum,v2口径 :: 5395_task/run.py L81:day=(1+gap)*(1+intra)-1,vol_ratio=float(V[en,i]/V[en-1,i]), | L105:for f in ['gap','intra','post','day','net','vol_ratio','lg_intra','lg_post','lg_r']:
+ITEM 5402 [不受影响] 用/提9y面板但未用量比字段 :: 5402_task/run.py L17:d = np.load(f'{WORK}/data/cache_full5_9y.npz', allow_pickle=False) | L21:b = np.load(f'{WORK}/bs_aligned_9y.npz', allow_pickle=False)
+ITEM 5403 [受影响] 9y面板+csV毒化式量比 :: 5403_task/run.py L59:csV = np.cumsum(np.where(valid, V, 0.0), axis=0); cnA = np.cumsum(valid.astype(float), axis=0)
+ITEM 5404 [不受影响] 用/提9y面板但未用量比字段 :: 5404_task/run.py L8:主板PIT isST含退市价>=3);W4冻结于9y cache_full5_9y+bs_aligned_9y(2167x3446),窗口同上对齐。 | L321:d9 = np.load(DATA/'cache_full5_9y.npz', allow_pickle=False)
+ITEM 5405 [不受影响] 用/提9y面板但未用量比字段 :: 5405_task/run.py L6:cache_full5_9y.npz无amt/isST字段, 无法复现冻结入场, 故用同宇宙v2+bs(至2026-12-08);
+ITEM 5406 [不受影响] 用/提9y面板但未用量比字段 :: 5406_task/run.py L13:d = np.load(f"{W}/data/cache_full5_9y.npz", allow_pickle=False) | L17:b = np.load(f"{W}/bs_aligned_9y.npz", allow_pickle=False)
+ITEM 5407 [不受影响] 用/提9y面板但未用量比字段 :: 5407_task/run.py L8:面板 bs_aligned_9y 止2026-12-08. 本项只量化误纳上界, 不编造替代数据, 不前填冒充真值. | L15:b = np.load(f"{W}/18w-work/bs_aligned_9y.npz")
+ITEM 5408 [不受影响] 用/提9y面板但未用量比字段 :: 5408_task/run.py L12:(cache_full5_9y+bs_aligned_9y,2167x3446)与v2重叠段收盘价有版本漂移 | L59:d9 = np.load(DATA/'cache_full5_9y.npz', allow_pickle=False)
+ITEM 5409 [不受影响] 用/提9y面板但未用量比字段 :: 5409_task/run.py L10:主板PIT isST含退市价>=3);W4冻结于9y cache_full5_9y+bs_aligned_9y(2167x3446),窗口同上对齐。 | L323:d9 = np.load(DATA/'cache_full5_9y.npz', allow_pickle=False)
+ITEM 5418 [不受影响] 用/提9y面板但未用量比字段 :: 5418_task/run.py L36:for name in ["bs_aligned_9y","bs_aligned_v2"]:
+ITEM 5422 [不受影响] 用/提9y面板但未用量比字段 :: 5422_task/run.py L323:d9 = np.load(DATA/'cache_full5_9y.npz', allow_pickle=False) | L327:b9 = np.load(WORK/'bs_aligned_9y.npz', allow_pickle=False)
+ITEM 5423 [受影响] 本源审计:复现5403原式毒化+NaN安全修复对照(非其他结论) :: 5423_task/run.py L9:9y删去多出的价格填充格 / 两版量比NaN安全修复(zero: V缺失按0计入分子、分母计valid日; | L11:5403量比原式:csV=cumsum(where(valid,V,0));V5/V60为窗口差分——valid且V=NaN的格子使
+NOTE 5424起任务本项开工时并发在跑未交付,未纳入,影响未核实;*_task之外的结论(如18w-work冻结脚本)不在本清单,548/632脚本经查为v2且无vr(见report)
+formal_pass=0
+DONE 5428
