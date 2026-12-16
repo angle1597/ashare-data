@@ -5744,8 +5744,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5218. 本批汇总：5214-5217打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5218_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 17:50 5214-5217全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5218_task）
 
 ## 续写 5219-5223（2026-12-16 17:50）
-5219. 62去尾奇半3/5失败线构成审计（续5215）：中位/两段两线失败的笔数与右尾依赖分解，只审计不立过滤。交付 research/helper/5219_task/（report.md+run.py+output.txt，按P2固定表）
-5220. 632公告源停更核查（续5216）：contract/increase本地源最新日与可得增量源核对，只记录未核实项。交付 research/helper/5220_task/（report.md+run.py+output.txt，按P2固定表）
-5221. 62杀线总0.80%口径2026段与逐年审计（续5214）：逐年终值与2026段<1构成，只审计不改冻结。交付 research/helper/5221_task/（report.md+run.py+output.txt，按P2固定表）
-5222. 548/632同窗等权对照补算（续5217）：两池各自窗内主板等权终值与超额，能算则算不能写未核实。交付 research/helper/5222_task/（report.md+run.py+output.txt，按P2固定表）
-5223. 本批汇总：5219-5222打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5223_task/（report.md+run.py+output.txt，按P2固定表）
+5219. 62去尾奇半3/5失败线构成审计（续5215）：中位/两段两线失败的笔数与右尾依赖分解，只审计不立过滤。交付 research/helper/5219_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 17:54 奇半去10笔中位1.1587距1.44缺口0.2813临界Kmax=4须留最好6/10笔,两段Kmax=9/6偶半13/15/15无需保留,两半不一致,formal_pass=0（5219_task）
+5220. 632公告源停更核查（续5216）：contract/increase本地源最新日与可得增量源核对，只记录未核实项。交付 research/helper/5220_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 17:54 两公告源停更2026-11-30缺口16天(contract7703行/increase4212行),12月原始增量本地存在未分类内容未核实,纸面HOLD 0/30,formal_pass=0（5220_task）
+5221. 62杀线总0.80%口径2026段与逐年审计（续5214）：逐年终值与2026段<1构成，只审计不改冻结。交付 research/helper/5221_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 17:54 总0.80%逐年2021-25中位均>1、2026连续0.8811/重启0.8071,毛0%已0.9246<1系毛收益为负非成本打负,formal_pass=0（5221_task）
+5222. 548/632同窗等权对照补算（续5217）：两池各自窗内主板等权终值与超额，能算则算不能写未核实。交付 research/helper/5222_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 17:54 两池同窗等权毛同1.3631,548比1.4129/632比1.1206净对毛非alpha,632窗文档缺口明示,formal_pass=0（5222_task）
+5223. 本批汇总：5219-5222打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5223_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 17:54 5219-5222全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5223_task）
+
+## 续写 5224-5228（2026-12-16 17:54）
+5224. 632十二月原始增量分类可行性核查（续5220）：parquet引擎/classify日历止于12-08两未核实项逐一核，只记录不爬取。交付 research/helper/5224_task/（report.md+run.py+output.txt，按P2固定表）
+5225. 62候选枯竭2026构成审计（续5221）：2026逐月候选数/爆发日/入场笔数与11月枯竭成因，只审计不改冻结。交付 research/helper/5225_task/（report.md+run.py+output.txt，按P2固定表）
+5226. 548/632净对净同窗对照敏感性（续5222）：等权扣换手成本口径下两池比值与暴露差分解，只审计。交付 research/helper/5226_task/（report.md+run.py+output.txt，按P2固定表）
+5227. 62奇偶右尾笔构成对照审计（续5219）：两半最好10笔年份/持有收益/入场特征对照，只审计不立过滤。交付 research/helper/5227_task/（report.md+run.py+output.txt，按P2固定表）
+5228. 本批汇总：5224-5227打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5228_task/（report.md+run.py+output.txt，按P2固定表）
