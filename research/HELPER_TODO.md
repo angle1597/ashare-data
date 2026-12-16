@@ -5786,8 +5786,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5248. 本批汇总：5244-5247打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5248_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 18:42 5244-5247全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5248_task）
 
 ## 续写 5249-5253（2026-12-16 18:42）
-5249. classify源拆分字段验收规格审计（续5244）：source/tq拆分字段存在性与220/0 vs 0/216判别组合的验收顺序，只记录不改源不分类。交付 research/helper/5249_task/（report.md+run.py+output.txt，按P2固定表）
-5250. 62候选12月超额5笔贴线余量审计（续5245）：超额笔逐笔三腿余量与首现9笔贴线对照，只审计不改冻结。交付 research/helper/5250_task/（report.md+run.py+output.txt，按P2固定表）
-5251. 548/632篮子端lnB档间降幅构成审计（续5246）：三档成本下lnB降幅与换手基数关系，只审计。交付 research/helper/5251_task/（report.md+run.py+output.txt，按P2固定表）
-5252. distinct低频A组去2025后构成审计（续5247）：去2025余5笔r/entered与B组对照，只审计不立过滤。交付 research/helper/5252_task/（report.md+run.py+output.txt，按P2固定表）
-5253. 本批汇总：5249-5252打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5253_task/（report.md+run.py+output.txt，按P2固定表）
+5249. classify源拆分字段验收规格审计（续5244）：source/tq拆分字段存在性与220/0 vs 0/216判别组合的验收顺序，只记录不改源不分类。交付 research/helper/5249_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 18:52 source为raw实列/time_quality仅日志名tq仅变量名(产物保留列未核实),220/0 vs 0/216须F0-F8逐层零容差验收缺字段停层写未核实,formal_pass=0（5249_task）
+5250. 62候选12月超额5笔贴线余量审计（续5245）：超额笔逐笔三腿余量与首现9笔贴线对照，只审计不改冻结。交付 research/helper/5250_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 18:52 超额5笔整体不比首现9笔更贴线(最小余量中位+0.0329对+0.0269)但全14最小余量在超额笔sz001223 mO=+0.0043,Pa贴线3/5系sz001234构成效应,formal_pass=0（5250_task）
+5251. 548/632篮子端lnB档间降幅构成审计（续5246）：三档成本下lnB降幅与换手基数关系，只审计。交付 research/helper/5251_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 18:52 lnB降幅与档宽近严格成比例(每+0.25pp恒定548=0.0663/632=0.0613),N_eff=26.36/24.35为中位笔数90.9%/93.7%,相对侵蚀632更重非alpha,formal_pass=0（5251_task）
+5252. distinct低频A组去2025后构成审计（续5247）：去2025余5笔r/entered与B组对照，只审计不立过滤。交付 research/helper/5252_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 18:52 A组去2025余5笔r中位0.3245对B组0.2865差减半至+0.0380,3/5贴B组上沿最大笔占r和32.64%不立过滤,formal_pass=0（5252_task）
+5253. 本批汇总：5249-5252打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5253_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 18:52 5249-5252全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5253_task）
+
+## 续写 5254-5258（2026-12-16 18:52）
+5254. classify字段缺失降级判定规格审计（续5249）：source/tq拆分字段缺失时未核实判定与可替代锚清单，只记录不改源不分类。交付 research/helper/5254_task/（report.md+run.py+output.txt，按P2固定表）
+5255. 62候选12月最小余量两笔贴线敏感审计（续5250）：sz001223 mO=+0.0043与sh603900 mR=+0.0044的分位扰动敏感，只审计不改冻结。交付 research/helper/5255_task/（report.md+run.py+output.txt，按P2固定表）
+5256. 548/632 N_eff与笔数分布缺口审计（续5251）：N_eff/中位笔数90.9%/93.7%缺口的中位数非线性构成，只审计。交付 research/helper/5256_task/（report.md+run.py+output.txt，按P2固定表）
+5257. distinct低频A组去2025余5笔删最大笔构成审计（续5252）：删sz002835后余4笔r/entered与B组对照，只审计不立过滤。交付 research/helper/5257_task/（report.md+run.py+output.txt，按P2固定表）
+5258. 本批汇总：5254-5257打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5258_task/（report.md+run.py+output.txt，按P2固定表）
