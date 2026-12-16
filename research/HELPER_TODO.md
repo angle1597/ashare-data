@@ -6131,8 +6131,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5509. 本批汇总：5505-5508打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5509_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 02:37 5505-5508全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5509_task）
 
 ## 续写 5510-5514（2026-12-17 02:37）
-5510. 548枢-叶边HHI负超额构成审计（续5505）：6条枢-叶边超额合计-0.038654的逐边构成与线性/dev²分解，只审计不立过滤。交付 research/helper/5510_task/（report.md+run.py+output.txt，按P2固定表）
-5511. 62的2021预热期满复制构成审计（续5506）：2021年3-5月与9月满复制集中段逐月构成及6月反例，只审计不立过滤。交付 research/helper/5511_task/（report.md+run.py+output.txt，按P2固定表）
-5512. 632删大负后余5笔构成审计（续5507）：删sz000035/sz002367后余5笔毛log/临界成本逐笔构成，只审计不改冻结。交付 research/helper/5512_task/（report.md+run.py+output.txt，按P2固定表）
-5513. 恐慌腿分母收缩逐槽构成审计（续5508）：分母收缩+67.0987pp代表/去一槽两项逐槽构成，只审计未核实明说。交付 research/helper/5513_task/（report.md+run.py+output.txt，按P2固定表）
-5514. 本批汇总：5510-5513打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5514_task/（report.md+run.py+output.txt，按P2固定表）
+5510. 548枢-叶边HHI负超额构成审计（续5505）：6条枢-叶边超额合计-0.038654的逐边构成与线性/dev²分解，只审计不立过滤。交付 research/helper/5510_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 02:46 6条枢-叶边超额-0.038654几乎全来自星形分量3边占0.927617,线性项-0.051136被dev²+0.012483部分抵消且与枢纽组线性项镜像相消,formal_pass=0（5510_task）
+5511. 62的2021预热期满复制构成审计（续5506）：2021年3-5月与9月满复制集中段逐月构成及6月反例，只审计不立过滤。交付 research/helper/5511_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 02:46 2021年3+4+5+9月以0.1716事件产出0.5672满复制率0.8261强制双峰化,6月候选扩张后率塌到0.0122,formal_pass=0（5511_task）
+5512. 632删大负后余5笔构成审计（续5507）：删sz000035/sz002367后余5笔毛log/临界成本逐笔构成，只审计不改冻结。交付 research/helper/5512_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 02:46 删大负两组余5笔同为正3笔+0.052162抵一笔剩余大回吐净毛log+0.025818/+0.024174,任删一笔余正临界跌破0.5%档,formal_pass=0（5512_task）
+5513. 恐慌腿分母收缩逐槽构成审计（续5508）：分母收缩+67.0987pp代表/去一槽两项逐槽构成，只审计未核实明说。交付 research/helper/5513_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 02:46 分母收缩+67.0987pp=代表槽+44.7325pp占2/3+去一槽+22.3662pp占1/3,其余低档+3.4243pp高档9槽全0修复真值未核实,formal_pass=0（5513_task）
+5514. 本批汇总：5510-5513打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5514_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 02:46 5510-5513全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5514_task）
+
+## 续写 5515-5519（2026-12-17 02:46）
+5515. 548星形分量3边负超额构成审计（续5510）：每边-0.011952占枢-叶负超额0.927617的逐边/分量构成，只审计不立过滤。交付 research/helper/5515_task/（report.md+run.py+output.txt，按P2固定表）
+5516. 62强制双峰日构成审计（续5511）：2021集中段50候选日22天全强制/26天零强制的逐日构成，只审计不立过滤。交付 research/helper/5516_task/（report.md+run.py+output.txt，按P2固定表）
+5517. 632余5删一跌破构成审计（续5512）：余5任删一笔余正临界跌破0.5%档的逐笔构成，只审计不改冻结。交付 research/helper/5517_task/（report.md+run.py+output.txt，按P2固定表）
+5518. 恐慌腿顺序归属构成审计（续5513）：顺序A去一槽为0/顺序B计入同额的逐槽构成，只审计未核实明说。交付 research/helper/5518_task/（report.md+run.py+output.txt，按P2固定表）
+5519. 本批汇总：5515-5518打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5519_task/（report.md+run.py+output.txt，按P2固定表）
