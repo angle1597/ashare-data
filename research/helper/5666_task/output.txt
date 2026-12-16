@@ -1,0 +1,68 @@
+== source files ==
+/home/hatch/workspace/.crawl-tmp/run/ann/data/ann_202612.parquet bytes=532819 mtime=2026-12-16T08:34:35 sha256=96661292dd4141d62c5e00611e55503846c337d690b170933bb3212569aa873f
+/home/hatch/workspace/goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/data_raw/ann_raw_202611.parquet bytes=686876 mtime=2026-12-11T09:19:40 sha256=513ff782adc3e72dac7db39834840010e7eb61e40e881d98d13c58958633655b
+/home/hatch/workspace/ashare-data/crawl/common.py bytes=3807 mtime=2026-12-10T20:34:36 sha256=3a03de8544ee34622772bb5e5959965ec356099b580f872cee67eaac4db70830
+S01 OK  本地ann_202612行数=16643 (期望16643, 沿5643/5655/5661)
+S02 OK  schema 10列列名/顺序=['art_code', 'code', 'name', 'title', 'type_name', 'type_code', 'notice_date', 'display_time', 'ei_time', 'source']
+S03 OK  与11月raw schema全等=True (nov_rows=15914)
+dtypes: {'art_code': 'object', 'code': 'object', 'name': 'object', 'title': 'object', 'type_name': 'object', 'type_code': 'object', 'notice_date': 'object', 'display_time': 'object', 'ei_time': 'object', 'source': 'object'}
+nulls: {'art_code': 0, 'code': 0, 'name': 0, 'title': 0, 'type_name': 0, 'type_code': 0, 'notice_date': 0, 'display_time': 0, 'ei_time': 8303, 'source': 0}
+empty_str: {'art_code': 0, 'code': 0, 'name': 0, 'title': 0, 'type_name': 8305, 'type_code': 2, 'notice_date': 0, 'display_time': 0, 'ei_time': 0, 'source': 0}
+source=em n=8340 ei_time_null=0 type_name_empty=2 type_code_empty=2
+source=cninfo n=8303 ei_time_null=8303 type_name_empty=8303 type_code_empty=0
+S04 OK  除ei_time外空值=0; ei_time空=8303=cninfo行数(双源字段不对称, 快照对账须按此口径, 非数据丢失)
+S05 OK  去重键[art_code,code]重复=0
+unique_art_code=16643 unique_code=1939 unique_pairs=16643
+keyset_sha256(sorted art_code|code, LF-joined)=dc9c5ca6c5e7f6f73ac0bc590919938b45ceab83673fb803cb9208028936799a
+rowcontent_sha256(key-sorted, US-joined fields)=3138da3ece23a4d77d9328d6b94ca4d30675f1d00aaedd50ac33d9b400e7c3aa
+S06 OK  键集hash覆盖全部16643键(E06旧键集⊆新键集的对账锚已可算)
+notice_date min=2026-12-07 max=2026-12-17 distinct_days=11
+S07 OK  notice_date覆盖2026-12-07~12-17 (12-01~06为0行缺口, 沿5655/5661)
+S08 OK  2026-12外notice_date行数=0
+DAY 2026-12-01 wd=1 em=0 cninfo=0 total=0
+DAY 2026-12-02 wd=2 em=0 cninfo=0 total=0
+DAY 2026-12-03 wd=3 em=0 cninfo=0 total=0
+DAY 2026-12-04 wd=4 em=0 cninfo=0 total=0
+DAY 2026-12-05 wd=5 em=0 cninfo=0 total=0
+DAY 2026-12-06 wd=6 em=0 cninfo=0 total=0
+DAY 2026-12-07 wd=0 em=59 cninfo=47 total=106
+DAY 2026-12-08 wd=1 em=996 cninfo=1000 total=1996
+DAY 2026-12-09 wd=2 em=1017 cninfo=1015 total=2032
+DAY 2026-12-10 wd=3 em=1044 cninfo=1030 total=2074
+DAY 2026-12-11 wd=4 em=876 cninfo=880 total=1756
+DAY 2026-12-12 wd=5 em=1482 cninfo=1483 total=2965
+DAY 2026-12-13 wd=6 em=1 cninfo=0 total=1
+DAY 2026-12-14 wd=0 em=98 cninfo=91 total=189
+DAY 2026-12-15 wd=1 em=1662 cninfo=1657 total=3319
+DAY 2026-12-16 wd=2 em=978 cninfo=977 total=1955
+DAY 2026-12-17 wd=3 em=127 cninfo=123 total=250
+daily_sum=16643 source_totals={'em': 8340, 'cninfo': 8303}
+S09 OK  逐日(12-01~17, 含0行日)合计=16643, 与总行数闭合
+S10 OK  source取值=['cninfo', 'em'] em=8340 cninfo=8303
+mainboard_prefix_rows=16643 non_mainboard_rows=0 prefix_top={'600': 4450, '002': 4158, '603': 3166, '000': 2346, '601': 989, '001': 826, '605': 490, '003': 218}
+S11 OK  全部行code为主板前缀(600/601/603/605/000/001/002/003)
+R01 OK  fetch_asset下载旧资产不查返回码(check=False): 下载失败->old=None->只写新行(5661最高风险, 本项复核)
+R02 OK  publish为release upload --clobber无版本: 线上资产被覆盖后无历史版可回滚, 只能靠E01快照恢复
+R03 OK  upsert日志打印'{name}: {len} rows' —— E10闸的日志判读锚(最终行数<16643即疑clobber覆盖)
+R04 OK  本地跑不publish: 本地16643副本≠线上Release资产已证一致(线上现状未核实, E01须以线上下载为准)
+== E01 snapshot checklist (list only, NOT executed) ==
+E01-1 dispatch前从Release ann下载ann_202612.parquet到独立留档路径(不覆盖.crawl-tmp本地副本), 记下载时刻/字节数/文件sha256
+E01-2 对下载件重算: 行数/10列schema/逐日x双源表/去重键重复/keyset_sha256/rowcontent_sha256(算法同本run.py)
+E01-3 与本项本地基准对账: 行数16643/逐日表/keyset hash; 不一致则以线上为准更新E06/E08/E10基准并记录差异, 不一致未解释不dispatch
+E01-4 快照件只读留档(改名带日期后缀+校验hash可复算), 确认可读(parquet可打开)后才允许dispatch; 无快照不dispatch
+E01-5 同时留档ann_202611.parquet行数/hash(防em跨月溢出改写11月, 5661 E09); 本项未核线上11月, 未核实
+E01-6 记录dispatch inputs(start=2026-12-01/end=2026-12-07/date=''/force='0')与执行窗无并发(E11), 供回滚时定位
+== E10 gate + rollback checklist (list only, NOT executed) ==
+E10-1 dispatch后先看upsert日志'ann_202612.parquet: N rows': N>=16643(或E01线上基准)才继续E02-E09验收; N<基准即判疑clobber覆盖, 立停
+E10-2 N<基准或E06旧键集非子集/E08逐日减少: 立即停后续步骤(classify/搬运), 不在被覆盖资产上叠加操作
+RB-1 回滚源=E01快照件(唯一); 回滚动作=将快照件以同名ann_202612.parquet重新upload --clobber到Release ann(须另行批准后执行, 本项不执行)
+RB-2 回滚后复验: 重新下载线上资产, 行数/逐日/keyset_sha256/rowcontent_sha256与E01快照逐项全等才算恢复成功
+RB-3 若11月资产亦被改写(E09触发): 同法用E01-5的11月快照恢复并复验; 无11月快照则该月恢复未核实/不可证
+RB-4 回滚只恢复raw资产, 不动classified/纸面账本; 632 HOLD 0/30不变, 回滚事件与日志fail:/retry:行一并记录
+RB-5 回滚后禁止直接重试dispatch: 先查fetch_asset下载失败原因(日志/权限/资产名), 原因未明不重跑(防二次覆盖)
+checks_total=15 checks_gap=[] snapshot_items=6 rollback_items=7
+== source hashes after ==
+/home/hatch/workspace/.crawl-tmp/run/ann/data/ann_202612.parquet 96661292dd4141d6 unchanged= True
+/home/hatch/workspace/goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/data_raw/ann_raw_202611.parquet 513ff782adc3e72d unchanged= True
+/home/hatch/workspace/ashare-data/crawl/common.py 3a03de8544ee3462 unchanged= True
+formal_pass=0
