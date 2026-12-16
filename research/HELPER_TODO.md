@@ -6171,10 +6171,10 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5539. 最近财报不亏过滤的有无对照：62池加减该过滤的两段收益与t值。交付 research/helper/5539_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 03:33 不亏过滤两段方向相反:2021-23子乘积1.5217→1.5848但回撤更深,2024-26 1.7074→1.6848回撤变浅,被剔格净均仍正不立过滤,formal_pass=0（5539_task）
 5540. ≥3元价格过滤的有无对照及边界3.0~3.5元分段。交付 research/helper/5540_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 03:33 ≥3元过滤对62承重(去之2.7307→1.3888),548/632去之升但增量<3段仅16/9笔小样本,3.0-3.5段三池不差于≥3.5段,formal_pass=0（5540_task）
 5541. 行业集中度审计：各候选池逐月申万一级行业占比与单行业最大回撤贡献。交付 research/helper/5541_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 03:33 申万一级已知内三池不集中(HHI 0.0476/0.0457/0.1488)但映射覆盖仅45.75%-62.86%,未知桶占回撤贡献43%-60%未核实,formal_pass=0（5541_task）
-5542. 市场状态分段（指数站上/跌破MA60）下各池收益与回撤。交付 research/helper/5542_task/（report.md+run.py+output.txt，按P2固定表）
-5543. 持仓天数5/10/20日敏感：62池退出规则的邻域表。交付 research/helper/5543_task/（report.md+run.py+output.txt，按P2固定表）
-5544. 换手与交易次数统计：年化换手、平均持有期、成本拖累占比。交付 research/helper/5544_task/（report.md+run.py+output.txt，按P2固定表）
-5545. 2024年9月急涨与2025年上半年两个极端段单独剔除后的稳健性。交付 research/helper/5545_task/（report.md+run.py+output.txt，按P2固定表）
+5542. 市场状态分段（指数站上/跌破MA60）下各池收益与回撤。交付 research/helper/5542_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 03:39 三池事件集中跌破MA60(站上占比仅7.59%/16.99%/14.29%)且跌破组收益更高,系低位构造机械触发同义反复不立状态过滤,formal_pass=0（5542_task）
+5543. 持仓天数5/10/20日敏感：62池退出规则的邻域表。交付 research/helper/5543_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 03:39 62持仓5/10/20日终值中位1.9313/2.7307/1.7978,5日1%成本崩至0.7339,20日占用88.68%回撤-35.77%,冻结10日样本内峰不选优,formal_pass=0（5543_task）
+5544. 换手与交易次数统计：年化换手、平均持有期、成本拖累占比。交付 research/helper/5544_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 03:39 62高换手160.50笔/年单边年化换手20.0623倍成本拖累占毛log35.47%,548/632低频5.11/4.58笔/年拖累占16.80%/22.37%,formal_pass=0（5544_task）
+5545. 2024年9月急涨与2025年上半年两个极端段单独剔除后的稳健性。交付 research/helper/5545_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 03:39 两极端段置现金剔除后62中位-29.90%至1.9143/548-12.01%至1.6947/632-3.76%至1.4699仍>1,548/632在2024-09成交剔0笔非免疫,formal_pass=0（5545_task）
 5546. 按周等权t值与Newey-West t值并列，检查自相关是否抬高显著性。交付 research/helper/5546_task/（report.md+run.py+output.txt，按P2固定表）
 5547. 随机抽样对照组：同数量随机主板票1000次，给出各池终值在分布中的分位。交付 research/helper/5547_task/（report.md+run.py+output.txt，按P2固定表）
 5548. 五个最大亏损单事件逐笔复盘（只描述不立过滤）。交付 research/helper/5548_task/（report.md+run.py+output.txt，按P2固定表）
