@@ -5616,31 +5616,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5121. 本批汇总：5117-5120打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5121_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 15:00 5117-5120全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5121_task）
 
 ## 续写 5122-5126（2026-12-16 15:00）
-5122. 2026集中深跌三段逐笔构成审计（续5117）：6/3/10月段出场逐笔与单笔尾部份额，只审计。交付 research/helper/5122_task/（report.md+run.py+output.txt，按P2固定表）
-5123. 机械设备残余20笔5+12月11笔逐笔审计（续5118）：两月正贡献逐笔与剔top1后残余，只审计不立过滤。交付 research/helper/5123_task/（report.md+run.py+output.txt，按P2固定表）
-5124. 剔2023后四年合并分位构成审计（续5119）：2021/22/24/26分年超额与聚合收窄幅度，只审计，未校正多重检验。交付 research/helper/5124_task/（report.md+run.py+output.txt，按P2固定表）
-5125. 2025的7月宽分布逐笔审计（续5120）：7月逐笔贡献/胜率与10/2月集中度对照，只审计。交付 research/helper/5125_task/（report.md+run.py+output.txt，按P2固定表）
-5126. 本批汇总：5122-5125打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5126_task/（report.md+run.py+output.txt，按P2固定表）
+5122. 2026集中深跌三段逐笔构成审计（续5117）：6/3/10月段出场逐笔与单笔尾部份额，只审计。交付 research/helper/5122_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 15:06 2026三段深跌34笔胜率6/34净均-5.6879%系普跌非单笔事故(最差5笔占负贡献39.2224%、剔后残余仍-3.7421%),formal_pass=0（5122_task）
+5123. 机械设备残余20笔5+12月11笔逐笔审计（续5118）：两月正贡献逐笔与剔top1后残余，只审计不立过滤。交付 research/helper/5123_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 15:06 机械设备残余5+12月11笔+0.1518占177.92%靠3笔右尾(剔top3后两月-0.0059、残余17笔-0.0724)不立过滤,formal_pass=0（5123_task）
+5124. 剔2023后四年合并分位构成审计（续5119）：2021/22/24/26分年超额与聚合收窄幅度，只审计，未校正多重检验。交付 research/helper/5124_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 15:06 剔2023四年合并分位88.90靠聚合收窄(合并sd为单年0.46-0.59倍、2021独占超额和40.7%)未校正多重检验,formal_pass=0（5124_task）
+5125. 2025的7月宽分布逐笔审计（续5120）：7月逐笔贡献/胜率与10/2月集中度对照，只审计。交付 research/helper/5125_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 15:06 2025-07三月中唯一宽分布月(18笔胜率72.22%、top3占62.30%、有效笔数5.76 vs 10/2月约2.4-2.5)相对宽非绝对分散,formal_pass=0（5125_task）
+5126. 本批汇总：5122-5125打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5126_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 15:06 5122-5125全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5126_task）
 
-5127. 数据更新核查：行情源最新日期、停牌/退市/复牌缺口与2026-12月增量，只审计。交付 research/helper/5127_task/（report.md+run.py+output.txt，按P2固定表）
-5128. 冷门池R1最近20个交易日纸面跟踪台账：每日信号/成交可行性/次日收益，不得后视。交付 research/helper/5128_task/（report.md+run.py+output.txt，按P2固定表）
-5129. W4最近20个交易日纸面跟踪台账：信号簇去重后逐信号T+1结果。交付 research/helper/5129_task/（report.md+run.py+output.txt，按P2固定表）
-5130. 主板等权基准K2复跑并逐年表：与1.41-1.44倍核对，列差异来源。交付 research/helper/5130_task/（report.md+run.py+output.txt，按P2固定表）
-5131. 全部过线候选总清单：62/548等逐项终值中位、两段、滚动样本外、t值一页表。交付 research/helper/5131_task/（report.md+run.py+output.txt，按P2固定表）
-5132. 涨停买不进过滤的敏感性：一字板/尾盘封板/开盘即封三种口径下R1终值变化。交付 research/helper/5132_task/（report.md+run.py+output.txt，按P2固定表）
-5133. 退市与ST摘帽边缘样本：2021-26退市前60日表现对策略的影响，含退市股持仓损失。交付 research/helper/5133_task/（report.md+run.py+output.txt，按P2固定表）
-5134. 成本扩展到0.75%/1.25%的终值曲线：各主线盈亏平衡成本。交付 research/helper/5134_task/（report.md+run.py+output.txt，按P2固定表）
-5135. 资金容量：1万/10万/100万按成交额0.5%/1%/2%上限的终值衰减，集合竞价不可成交假设显式写明。交付 research/helper/5135_task/（report.md+run.py+output.txt，按P2固定表）
-5136. 持仓天数邻域：3/5/8/10/15日持有期对R1与W4的终值与t值热图。交付 research/helper/5136_task/（report.md+run.py+output.txt，按P2固定表）
-5137. 大盘状态分层：指数在MA60上/下、波动高/低四象限下各主线周超额。交付 research/helper/5137_task/（report.md+run.py+output.txt，按P2固定表）
-5138. 月份/星期效应：入场星期与月份分层，剔除后是否仍成立，只审计。交付 research/helper/5138_task/（report.md+run.py+output.txt，按P2固定表）
-5139. 市值分层：流通市值五分位下各主线超额，剔最小一档后终值。交付 research/helper/5139_task/（report.md+run.py+output.txt，按P2固定表）
-5140. 换手率与成交额分层：低流动性票占收益比，剔后终值。交付 research/helper/5140_task/（report.md+run.py+output.txt，按P2固定表）
-5141. 行业中性化：同行业内随机对照替代全市场随机，分位变化。交付 research/helper/5141_task/（report.md+run.py+output.txt，按P2固定表）
-5142. 随机对照10000次复核：同信号数/同日期分布的随机组合，报分位与多重检验校正说明。交付 research/helper/5142_task/（report.md+run.py+output.txt，按P2固定表）
-5143. 2026年近端衰减审计：各主线2026逐月超额与2025是否一次性行情。交付 research/helper/5143_task/（report.md+run.py+output.txt，按P2固定表）
-5144. 信号拥挤度：多信号同日时按等权/按评分取前N的差异。交付 research/helper/5144_task/（report.md+run.py+output.txt，按P2固定表）
-5145. 财报公告窗口：入场前后10日有无财报/预告，剔除后终值。交付 research/helper/5145_task/（report.md+run.py+output.txt，按P2固定表）
-5146. 最近财报不亏规则落地检查：冷门池候选逐只核对财报日期与净利润符号，列当前候选名称。交付 research/helper/5146_task/（report.md+run.py+output.txt，按P2固定表）
-5147. 当前可纸面跟踪候选清单：按用户规则（主板/非ST/≥3元/财报不亏/非涨停封死）生成今日名称，仅名称。交付 research/helper/5147_task/（report.md+run.py+output.txt，按P2固定表）
-5148. 本批汇总：5127-5147打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5148_task/（report.md+run.py+output.txt，按P2固定表）
+## 续写 5127-5131（2026-12-16 15:06）
+5127. 2026三段普跌的入场特征审计（续5122）：34笔入场前冷度/价位与全池对照，只审计不立过滤。交付 research/helper/5127_task/（report.md+run.py+output.txt，按P2固定表）
+5128. 机械设备残余top3右尾逐笔审计（续5123）：3笔入场特征与残余其余17笔对照，只审计不立过滤。交付 research/helper/5128_task/（report.md+run.py+output.txt，按P2固定表）
+5129. 四年合并再剔2021三年分位审计（续5124）：2022/24/26合并分位82.00构成与聚合收窄，只审计，未校正多重检验。交付 research/helper/5129_task/（report.md+run.py+output.txt，按P2固定表）
+5130. 2025-07宽分布的槽资本权重收窄审计（续5125）：贡献层 vs 等权层集中度差与corr0.742构成，只审计。交付 research/helper/5130_task/（report.md+run.py+output.txt，按P2固定表）
+5131. 本批汇总：5127-5130打勾情况、过线候选状态（无则明说），更新DAILY_2026-12-16.md。交付 research/helper/5131_task/（report.md+run.py+output.txt，按P2固定表）
