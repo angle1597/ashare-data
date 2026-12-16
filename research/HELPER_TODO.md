@@ -6222,8 +6222,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5581. 本批汇总：5577-5580打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5581_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 04:45 5577-5580全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5581_task）
 
 ## 续写 5582-5586（2026-12-17 04:45）
-5582. 62截尾机械恒等边界构成审计（续5577）：入场距末可卖日<10交易日恒等在22簇外<3笔的边界/反例构成，只审计不改冻结。交付 research/helper/5582_task/（report.md+run.py+output.txt，按P2固定表）
-5583. 62周lag残差top6月内部构成审计（续5578）：top6月内部top4对占50.44%与早周候选数中位7只的逐对构成，只审计。交付 research/helper/5583_task/（report.md+run.py+output.txt，按P2固定表）
-5584. 548前5边界软构成审计（续5579）：第5/6名仅差1.01倍与topk阻尼份额曲线的逐笔构成，只审计不改冻结。交付 research/helper/5584_task/（report.md+run.py+output.txt，按P2固定表）
-5585. 纸面HOLD 002717量额连空构成复核（续5580）：量额连空41有行日自2026-10-13与价格/量字段逐日构成，未核实明说。交付 research/helper/5585_task/（report.md+run.py+output.txt，按P2固定表）
-5586. 本批汇总：5582-5585打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5586_task/（report.md+run.py+output.txt，按P2固定表）
+5582. 62截尾机械恒等边界构成审计（续5577）：入场距末可卖日<10交易日恒等在22簇外<3笔的边界/反例构成，只审计不改冻结。交付 research/helper/5582_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 04:54 恒等<3段814笔全对无反例(簇外635/635),全池6969仅3笔样本末截断型反例,簇外距末可卖日中位566日,formal_pass=0（5582_task）
+5583. 62周lag残差top6月内部构成审计（续5578）：top6月内部top4对占50.44%与早周候选数中位7只的逐对构成，只审计。交付 research/helper/5583_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 04:54 top6月27对内部top4对占残差50.44%多对同向非单对独占,候选数中位7只双峰分布与份额相关近零,formal_pass=0（5583_task）
+5584. 548前5边界软构成审计（续5579）：第5/6名仅差1.01倍与topk阻尼份额曲线的逐笔构成，只审计不改冻结。交付 research/helper/5584_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 04:54 前5非自然断点第5/6名仅差1.0135倍曲线k=5斜率不变,真落差在k=4→5与8→9,formal_pass=0（5584_task）
+5585. 纸面HOLD 002717量额连空构成复核（续5580）：量额连空41有行日自2026-10-13与价格/量字段逐日构成，未核实明说。交付 research/helper/5585_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 04:54 002717连空41日价格冻结0.45量额逐日全空,与12-09结构性空不同类,成因未核实HOLD维持,formal_pass=0（5585_task）
+5586. 本批汇总：5582-5585打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5586_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 04:54 5582-5585全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5586_task）
+
+## 续写 5587-5591（2026-12-17 04:54）
+5587. 62全池3笔样本末截断反例构成审计（续5582）：sh603813/sh600749/sz000850距末可卖日9/2/2却非截尾的逐笔构成与修正恒等，只审计不改冻结。交付 research/helper/5587_task/（report.md+run.py+output.txt，按P2固定表）
+5588. 62周lag top4对共享极端周构成审计（续5583）：第3/4对共享极端周(2022,3)的逐对/W构成与去重对照，只审计。交付 research/helper/5588_task/（report.md+run.py+output.txt，按P2固定表）
+5589. 548 distinct64自身topk构成审计（续5584）：distinct64排序前5占34.29%与S20名次映射19-22名的逐笔构成，只审计不改冻结。交付 research/helper/5589_task/（report.md+run.py+output.txt，按P2固定表）
+5590. 纸面HOLD 000016次长连空构成复核（续5585）：同窗次长连空8日与002717的逐日价格/量字段对照，未核实明说。交付 research/helper/5590_task/（report.md+run.py+output.txt，按P2固定表）
+5591. 本批汇总：5587-5590打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5591_task/（report.md+run.py+output.txt，按P2固定表）
