@@ -1,0 +1,17 @@
+SIM today=2026-12-17 due_time=09:32 source_ledger=/home/hatch/workspace/5611_task/paper_ledger.csv bytes=1201 data_rows=7
+SOURCE_SHA_BEFORE 119bcbc0d4b71a360325c88ff08421ca109b4a303b6a7d61b0d0ca1771082e4c matches_5611_5628=True
+SOURCE_DATES 2026-12-08,2026-12-09,2026-12-10,2026-12-11,2026-12-14,2026-12-15,2026-12-16 max_date=2026-12-16
+OLD_5611_KEY fill_code_2026-12-09 would_append=True (旧键拦不住,须守卫前置)
+STEP step0_today_before_0932 new_date=2026-12-17 code=(blank) sim_time=09:31 verdict=REJECT expected=REJECT reason=today_before_0932_not_due appended=0 copy_data_rows=7->7 prefix_ok=True copy_sha_unchanged=True step_ok=True
+STEP step1_0932_append_today_hold new_date=2026-12-17 code=(blank) sim_time=09:32 verdict=ACCEPT expected=ACCEPT reason=append_today_at_or_after_0932 appended=1 copy_data_rows=7->8 prefix_ok=True copy_sha_unchanged=False step_ok=True
+STEP step2_duplicate_today_replay new_date=2026-12-17 code=(blank) sim_time=09:32 verdict=REJECT expected=REJECT reason=date_already_in_ledger_no_backfill_no_rewrite appended=0 copy_data_rows=8->8 prefix_ok=True copy_sha_unchanged=True step_ok=True
+STEP step3_backfill_gap_day_fill_code new_date=2026-12-09 code=sz001234 sim_time=09:32 verdict=REJECT expected=REJECT reason=date_already_in_ledger_no_backfill_no_rewrite appended=0 copy_data_rows=8->8 prefix_ok=True copy_sha_unchanged=True step_ok=True
+STEP step4_future_date_early_write new_date=2026-12-18 code=(blank) sim_time=09:32 verdict=REJECT expected=REJECT reason=future_date_early_write_forbidden appended=0 copy_data_rows=8->8 prefix_ok=True copy_sha_unchanged=True step_ok=True
+STEP step5_backfill_past_date new_date=2026-12-07 code=(blank) sim_time=09:32 verdict=REJECT expected=REJECT reason=past_date_backfill_forbidden appended=0 copy_data_rows=8->8 prefix_ok=True copy_sha_unchanged=True step_ok=True
+MAIN_COPY final_data_rows=8 last_row_date=2026-12-17 last_row_status=HOLD_isST_amount缺口 last_row_code=(blank) paper_count_row=0
+SUMMARY steps=6 passed=6/6 accept=1 reject=5 anomaly_kinds=4(before_0932,duplicate,backfill,future)
+SOURCE_LEDGER_UNTOUCHED sha_before=119bcbc0d4b71a360325c88ff08421ca109b4a303b6a7d61b0d0ca1771082e4c sha_after=119bcbc0d4b71a360325c88ff08421ca109b4a303b6a7d61b0d0ca1771082e4c equal=True
+CHECKLIST_0932_LIVE 1核源账本sha与max_date<当日 2核时钟>=09:32(Asia/Shanghai) 3核isST/amount缺口状态(未核实则HOLD行代码/价留空) 4只经daily_append()->append_with_guard()追加当日一行 5ACCEPT后核行数+1/旧字节前缀/新行日期状态计入计数 6REJECT不写不重试不回填并记录reason 7核源账本sha变化仅因当日行且纸面计数仍0/30 8留output日志再推仓库(本项未推)
+COSTS_TERMINAL_DRAWDOWN_T_CONTROL_OOS n/a_ledger_guard_integration_no_backtest
+formal_pass=0
+DONE 5633
