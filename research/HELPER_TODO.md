@@ -6096,8 +6096,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5484. 本批汇总：5480-5483打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5484_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 01:42 5480-5483全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5484_task）
 
 ## 续写 5485-5489（2026-12-17 01:42）
-5485. 548边介数构成审计（续5480）：边介数合计41、两条枢纽-枢纽边9/8的逐边构成与入射边和对照，只审计不立过滤。交付 research/helper/5485_task/（report.md+run.py+output.txt，按P2固定表）
-5486. 62满复制share优势两年构成审计（续5481）：share优势+0.0597由2021+2024撑起与2022/2026为负的逐年构成，只审计不立过滤。交付 research/helper/5486_task/（report.md+run.py+output.txt，按P2固定表）
-5487. 632谷后修复三正笔构成审计（续5482）：谷后最大三正笔占净修复1.1872的逐笔构成与余笔抵消，只审计不改冻结。交付 research/helper/5487_task/（report.md+run.py+output.txt，按P2固定表）
-5488. 恐慌腿槽资本档构成审计（续5483）：槽资本不同档致路径等比缩放的逐槽构成，只审计未核实明说。交付 research/helper/5488_task/（report.md+run.py+output.txt，按P2固定表）
-5489. 本批汇总：5485-5488打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5489_task/（report.md+run.py+output.txt，按P2固定表）
+5485. 548边介数构成审计（续5480）：边介数合计41、两条枢纽-枢纽边9/8的逐边构成与入射边和对照，只审计不立过滤。交付 research/helper/5485_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 01:52 边介数合计41=节点介数20+连通对21,枢-枢边9/8占0.4146,入射和=2B+(分量大小-1)非+度数,三档逐边不变,formal_pass=0（5485_task）
+5486. 62满复制share优势两年构成审计（续5481）：share优势+0.0597由2021+2024撑起与2022/2026为负的逐年构成，只审计不立过滤。交付 research/helper/5486_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 01:52 share优势+0.0597贡献由2021+2024(+0.1159)撑起2022/2026为负,剔除检验仅2024关键,2021主为构成超配,formal_pass=0（5486_task）
+5487. 632谷后修复三正笔构成审计（续5482）：谷后最大三正笔占净修复1.1872的逐笔构成与余笔抵消，只审计不改冻结。交付 research/helper/5487_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 01:52 谷后净修复+0.165417全靠三正笔+0.196377占1.1872,余6笔净-0.030960任去一支终点仍负,formal_pass=0（5487_task）
+5488. 恐慌腿槽资本档构成审计（续5483）：槽资本不同档致路径等比缩放的逐槽构成，只审计未核实明说。交付 research/helper/5488_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 01:52 12槽6资本档(路径,档)7组合与7等价类一一对应,双档仅P2/P5等比恒定,修复真值未核实,formal_pass=0（5488_task）
+5489. 本批汇总：5485-5488打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5489_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 01:52 5485-5488全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5489_task）
+
+## 续写 5490-5494（2026-12-17 01:52）
+5490. 548边介数距离构成审计（续5485）：边入射按距离d1-d4=8/16/9/8与非逆序对中转33/41的逐边构成，只审计不立过滤。交付 research/helper/5490_task/（report.md+run.py+output.txt，按P2固定表）
+5491. 62的2024单年关键构成审计（续5486）：剔2024后share差+0.0260的逐年/事件构成与2024 within来源，只审计不立过滤。交付 research/helper/5491_task/（report.md+run.py+output.txt，按P2固定表）
+5492. 632谷后余6笔抵消构成审计（续5487）：余正3笔+0.038355与余负3笔-0.069315的逐笔构成，只审计不改冻结。交付 research/helper/5492_task/（report.md+run.py+output.txt，按P2固定表）
+5493. 恐慌腿低档毛缺口构成审计（续5488）：低档3槽毛缺口合计0.011484占12槽毛1.61%的逐槽构成，只审计未核实明说。交付 research/helper/5493_task/（report.md+run.py+output.txt，按P2固定表）
+5494. 本批汇总：5490-5493打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5494_task/（report.md+run.py+output.txt，按P2固定表）
