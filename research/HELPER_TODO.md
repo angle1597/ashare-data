@@ -5991,11 +5991,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5405. 资金容量估算：按个股日成交额5%上限，100万/500万/1000万三档可成交比例。交付 research/helper/5405_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:28 5%成交额上限100万三池基本全可成交(62八槽100%/548 94.77%/632 100%),1000万降至65.39%/23.53%/37.14%,中位容量1289.2/425.4/619.2万瓶颈单槽全仓,formal_pass=0（5405_task）
 5406. 退市股样本核对：回测样本含退市股数量与退市前最后20日处理方式。交付 research/helper/5406_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:28 9y面板含退市203只全曾成交最后20日中位-34.1%末价中位0.42元,引擎前填冻结+顺延不写零,剔退市等权虚高13.2%(1.5042 vs 1.3287),formal_pass=0（5406_task）
 5407. 剔真实ST核对：ST起止日期来源与缺口期(2026-12-09后)对结论的影响上界。交付 research/helper/5407_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:28 isST溯源Baostock逐日标志转换1117次滞后中位0日厂商口径未核实,缺口19146行误纳期望约829~857股日上界19146,62/548/632纸面0/30 HOLD成立,formal_pass=0（5407_task）
-5408. 涨停买不进约束敏感性：封死判定阈值0.1%/0.3%/0.5%三档。交付 research/helper/5408_task/（report.md+run.py+output.txt，按P2固定表）
-5409. 按月份季节性拆分：主线收益在各自然月的分布与t值。交付 research/helper/5409_task/（report.md+run.py+output.txt，按P2固定表）
-5410. 市值分组(小/中/大三档)拆分主线收益与回撤。交付 research/helper/5410_task/（report.md+run.py+output.txt，按P2固定表）
-5411. 熊市段(2022、2024Q1)单独收益与最大回撤，对照组同段。交付 research/helper/5411_task/（report.md+run.py+output.txt，按P2固定表）
-5412. 换手率分组拆分，检验收益是否集中于极端高换手票。交付 research/helper/5412_task/（report.md+run.py+output.txt，按P2固定表）
+5408. 涨停买不进约束敏感性：封死判定阈值0.1%/0.3%/0.5%三档。交付 research/helper/5408_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:35 封死容差0.1%/0.3%三候选增量剔除均为0,0.5%档仅62多剔1/6258终值2.7307→2.7413补位噪声,548/632逐位不变买不进约束不敏感,formal_pass=0（5408_task）
+5409. 按月份季节性拆分：主线收益在各自然月的分布与t值。交付 research/helper/5409_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:35 月份季节性事件层表面显著(62 ANOVA p=2.496e-20)但年月聚合后三线+W4 p=0.84/0.58/0.32/0.79全不显著,系同年月事件簇伪影不立过滤,formal_pass=0（5409_task）
+5410. 市值分组(小/中/大三档)拆分主线收益与回撤。交付 research/helper/5410_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:35 市值三分位方向不一致:62靠小组(占成交82.80%只做小组篮子2.9348>冻结2.7307)、548靠大组(2.2144>1.9259)、632小组仅6事件不可判,只审计不立过滤,formal_pass=0（5410_task）
+5411. 熊市段(2022、2024Q1)单独收益与最大回撤，对照组同段。交付 research/helper/5411_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:35 2022段62/548/632@0.5%终值1.1822/1.0574/1.1236均优于等权0.9444,2024Q1仅62有足够成交0.9256≈等权0.9294,548零事件632单笔不构成抗跌证据,formal_pass=0（5411_task）
+5412. 换手率分组拆分，检验收益是否集中于极端高换手票。交付 research/helper/5412_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:35 真换手字段本地存在纠正5353漏查;62信号日top5%高换手净均-0.021189为拖累剔后篮子→3.0877,548收益集中极端高换手(16/153占净和29.58%剔后→1.2777),只审计,formal_pass=0（5412_task）
 5413. 持有期敏感性：3/5/10/20日持有终值对比，含0.5%成本。交付 research/helper/5413_task/（report.md+run.py+output.txt，按P2固定表）
 5414. 信号日次日开盘买入 vs 次日均价买入的差异。交付 research/helper/5414_task/（report.md+run.py+output.txt，按P2固定表）
 5415. 最近财报不亏过滤的有无对照：冷门池加/不加该过滤的终值与回撤。交付 research/helper/5415_task/（report.md+run.py+output.txt，按P2固定表）
