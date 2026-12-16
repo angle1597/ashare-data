@@ -1,0 +1,52 @@
+ledger_rows 916 cols ['seq', 'code', 'entry_date', 'exit_date', 'hold_days', 'defer_days', 'gross_r', 'net_r_05', 'cap_ent', 'burst_signal_day', 'cand_prev_day', 'status']
+cache_full5_9y keys ['O', 'C', 'H', 'L', 'V', 'days', 'syms'] shapes {'O': (2167, 3446), 'C': (2167, 3446), 'H': (2167, 3446), 'L': (2167, 3446), 'V': (2167, 3446), 'days': (2167,), 'syms': (3446,)}
+bs_aligned_9y keys ['isST', 'amt', 'close_bs', 'days', 'syms'] shapes {'isST': (2167, 3446), 'amt': (2167, 3446), 'close_bs': (2167, 3446), 'days': (2167,), 'syms': (3446,)}
+mcap/shares-like fields found: [] -> 真市值分组HOLD,改代理(非市值)
+cache days 2018-01-02..2026-12-08 syms 3446
+closed 913 open_excluded 3
+amt20med missing 0 pct10/33/50/67/90 [14540557.3, 23216158.0, 29122520.0, 36921010.0, 57320068.8]
+price_pre missing 0 pct10/33/50/67/90 [4.39, 7.46, 10.48, 13.6, 22.94]
+npre<20 6 npre_min 10
+corr(log amt20med, log price_pre) = 0.1796
+
+== overall ==
+ALL: n=913 share=1.0000 net_mean=+0.009518 net_med=-0.000246 win=0.4984 net_sum=+8.6900 gross_mean=+0.014518 weeks=262 week_mean=+0.006180 week_t=+1.4657
+entry_range 2021-03-31 2026-11-16 exit_max 2026-11-30 unique_codes 557
+
+== 主代理:入场前20日成交额中位(流动性代理,非市值) proxy=amt20med tertile_q1=23,216,158.0000 q2=36,921,010.0000 (样本内分位,描述性) ==
+小: n=305 share=0.3341 net_mean=+0.013385 net_med=+0.004009 win=0.5279 net_sum=+4.0826 gross_mean=+0.018385 weeks=128 week_mean=+0.013477 week_t=+2.2269 proxy_med=17,203,969.00 proxy_range=[5,874,586.50,23,216,158.00]
+中: n=304 share=0.3330 net_mean=+0.008031 net_med=-0.002360 win=0.4934 net_sum=+2.4413 gross_mean=+0.013031 weeks=168 week_mean=+0.009072 week_t=+1.3831 proxy_med=29,128,614.50 proxy_range=[23,222,343.00,36,921,010.00]
+大: n=304 share=0.3330 net_mean=+0.007125 net_med=-0.003309 win=0.4737 net_sum=+2.1661 gross_mean=+0.012125 weeks=136 week_mean=+0.005376 week_t=+0.7041 proxy_med=48,621,567.00 proxy_range=[37,001,364.00,103,099,152.00]
+大-小 net_mean_diff=-0.006260 welch_t=-0.8173 (笔级,非独立)
+大-小 共同周=26 周均差=-0.014733 paired_t=-0.6851
+小/2021-23: n=240 share=0.2629 net_mean=+0.014211 net_med=+0.004789 win=0.5333 net_sum=+3.4106 gross_mean=+0.019211 weeks=107 week_mean=+0.014918 week_t=+2.2609
+小/2024-26: n=65 share=0.0712 net_mean=+0.010338 net_med=+0.000602 win=0.5077 net_sum=+0.6720 gross_mean=+0.015338 weeks=21 week_mean=+0.006137 week_t=+0.3972
+中/2021-23: n=177 share=0.1939 net_mean=-0.000781 net_med=-0.013475 win=0.4463 net_sum=-0.1381 gross_mean=+0.004219 weeks=95 week_mean=-0.000507 week_t=-0.0873
+中/2024-26: n=127 share=0.1391 net_mean=+0.020311 net_med=+0.009892 win=0.5591 net_sum=+2.5795 gross_mean=+0.025311 weeks=73 week_mean=+0.021537 week_t=+1.6591
+大/2021-23: n=40 share=0.0438 net_mean=+0.000642 net_med=-0.009804 win=0.4750 net_sum=+0.0257 gross_mean=+0.005642 weeks=33 week_mean=+0.001640 week_t=+0.0958
+大/2024-26: n=264 share=0.2892 net_mean=+0.008108 net_med=-0.002811 win=0.4735 net_sum=+2.1404 gross_mean=+0.013108 weeks=103 week_mean=+0.006572 week_t=+0.7727
+
+== 敏感性代理:入场前一日收盘价(价格代理,非市值) proxy=price_pre tertile_q1=7.4559 q2=13.6000 (样本内分位,描述性) ==
+小: n=305 share=0.3341 net_mean=+0.006317 net_med=-0.002531 win=0.4820 net_sum=+1.9267 gross_mean=+0.011317 weeks=170 week_mean=+0.003403 week_t=+0.6516 proxy_med=5.44 proxy_range=[3.04,7.46]
+中: n=304 share=0.3330 net_mean=+0.014514 net_med=+0.001467 win=0.5164 net_sum=+4.4122 gross_mean=+0.019514 weeks=186 week_mean=+0.011981 week_t=+2.0821 proxy_med=10.50 proxy_range=[7.47,13.60]
+大: n=304 share=0.3330 net_mean=+0.007734 net_med=-0.000338 win=0.4967 net_sum=+2.3510 gross_mean=+0.012734 weeks=181 week_mean=+0.001557 week_t=+0.2601 proxy_med=18.71 proxy_range=[13.61,79.78]
+大-小 net_mean_diff=+0.001417 welch_t=+0.2001 (笔级,非独立)
+大-小 共同周=101 周均差=+0.015586 paired_t=+1.8608
+小/2021-23: n=163 share=0.1785 net_mean=+0.002235 net_med=-0.007331 win=0.4601 net_sum=+0.3643 gross_mean=+0.007235 weeks=95 week_mean=+0.000514 week_t=+0.0861
+小/2024-26: n=142 share=0.1555 net_mean=+0.011003 net_med=+0.002304 win=0.5070 net_sum=+1.5624 gross_mean=+0.016003 weeks=75 week_mean=+0.007064 week_t=+0.7725
+中/2021-23: n=152 share=0.1665 net_mean=+0.013223 net_med=+0.002888 win=0.5132 net_sum=+2.0099 gross_mean=+0.018223 weeks=90 week_mean=+0.013750 week_t=+1.7719
+中/2024-26: n=152 share=0.1665 net_mean=+0.015805 net_med=+0.001197 win=0.5197 net_sum=+2.4023 gross_mean=+0.020805 weeks=96 week_mean=+0.010322 week_t=+1.2167
+大/2021-23: n=142 share=0.1555 net_mean=+0.006506 net_med=+0.001872 win=0.5141 net_sum=+0.9238 gross_mean=+0.011506 weeks=86 week_mean=-0.002051 week_t=-0.2790
+大/2024-26: n=162 share=0.1774 net_mean=+0.008810 net_med=-0.001181 win=0.4815 net_sum=+1.4272 gross_mean=+0.013810 weeks=95 week_mean=+0.004824 week_t=+0.5192
+
+== yearly overall ==
+2021: n=128 share=0.1402 net_mean=+0.014097 net_med=+0.001904 win=0.5234 net_sum=+1.8044 gross_mean=+0.019097 weeks=38 week_mean=+0.015582 week_t=+1.8913
+2022: n=167 share=0.1829 net_mean=+0.003846 net_med=-0.009676 win=0.4731 net_sum=+0.6422 gross_mean=+0.008846 weeks=48 week_mean=-0.003463 week_t=-0.4781
+2023: n=162 share=0.1774 net_mean=+0.005256 net_med=-0.002034 win=0.4938 net_sum=+0.8514 gross_mean=+0.010256 weeks=48 week_mean=-0.000362 week_t=-0.0481
+2024: n=146 share=0.1599 net_mean=+0.007068 net_med=-0.002745 win=0.4795 net_sum=+1.0319 gross_mean=+0.012068 weeks=38 week_mean=+0.000845 week_t=+0.0634
+2025: n=184 share=0.2015 net_mean=+0.030266 net_med=+0.017026 win=0.5978 net_sum=+5.5689 gross_mean=+0.035266 weeks=51 week_mean=+0.034640 week_t=+2.9528
+2026: n=126 share=0.1380 net_mean=-0.009595 net_med=-0.020922 win=0.3889 net_sum=-1.2090 gross_mean=-0.004595 weeks=39 week_mean=-0.015081 week_t=-1.2899
+2021-23: n=457 share=0.5005 net_mean=+0.007217 net_med=-0.002230 win=0.4945 net_sum=+3.2981 gross_mean=+0.012217 weeks=134 week_mean=+0.003048 week_t=+0.6874
+2024-26: n=456 share=0.4995 net_mean=+0.011824 net_med=+0.000634 win=0.5022 net_sum=+5.3919 gross_mean=+0.016824 weeks=128 week_mean=+0.009458 week_t=+1.2986
+
+formal_pass=0 DONE
