@@ -1,0 +1,366 @@
+#!/usr/bin/env python3
+"""5317 放大项非零5段构成审计(续5312):548双在场12段中diff_log非零5段(05/06/09/11/12)
+的段长/在场种子分散度/持仓事件构成,与零段7段对照. 只审计.
+口径完全复用5312/5307/5302(见下原代码):diff_log=log1p(中位曲线段复利)-log1p(种子段复利中位)@0.5%.
+本项新增:非零5段逐段种子段log分位数/极值/正负/均值-中位差、持仓事件逐笔(sym/入场/离场/频次/r/f/
+与段重叠天数)、集中度(top份额/HHI/有效事件数=1/HHI)、每种子段内重叠笔数(0/1/2笔种子数)、
+逐日中位秩种子(曲线水平第15/16名种子)集合的distinct与切换次数、逐日diff(中位曲线日log-种子日log中位;段内求和与diff_log之差单列,两者不恒等);零段7段(单事件6段+段03)同指标对照汇总(中位/均值).
+只描述,不立过滤/规则,不扫阈值. formal_pass=0."""
+import csv
+import datetime as dt
+import numpy as np
+from collections import Counter, defaultdict
+
+COSTS = [0.0025, 0.005, 0.01]
+NAMES = ['62', '548', '632']
+
+def mdd_of(curve):
+    curve = np.asarray(curve, float)
+    return float((curve / np.maximum.accumulate(curve) - 1).min())
+
+def tstat(x):
+    x = np.asarray(x, float)
+    return float(x.mean() / (x.std(ddof=1) / np.sqrt(len(x)))) if len(x) > 1 and x.std(ddof=1) > 0 else float('nan')
+
+def corr(x, y):
+    x, y = np.asarray(x, float), np.asarray(y, float)
+    return float(np.corrcoef(x, y)[0, 1]) if len(x) >= 3 and x.std(ddof=1) > 0 and y.std(ddof=1) > 0 else float('nan')
+
+def comp(r):
+    return float(np.prod(1 + np.asarray(r, float)) - 1)
+
+def sgn(x):
+    return '+' if x > 1e-12 else ('-' if x < -1e-12 else '0')
+
+# ---------- 三线曲线:与5307/5302逐字同口径 ----------
+src = open('/home/hatch/workspace/5200_task/run.py').read()
+g = {}
+exec(src[:src.index('# --- stratification')], g)
+o, days_all = g['o'], g['days']
+win = days_all[o['s']:o['e'] + 1]
+cur62 = np.transpose(o['curves'], (0, 2, 1))
+mret = g['mret'][o['s']:o['e'] + 1]
+assert abs(float(np.median(o['fin'][:, 1])) - 2.7307) < 5e-4
+
+lines = {'62': cur62}
+store = {}
+for name, path, expect_n, expect_med in [
+        ('548', '/home/hatch/workspace/18w-work/548_qturn_lowcold.py', 153, 1.9259),
+        ('632', '/home/hatch/workspace/18w-work/632_bidincseq_lowcold.py', 35, 1.5274)]:
+    s2 = open(path).read()
+    gg = {}
+    exec(s2[:s2.index('out=dict(funnel=funnel')], gg)
+    by, sk = gg['build'](5)
+    ev = [x for v in by.values() for x in v]
+    assert len(ev) == expect_n
+    assert gg['days'][gg['s']:gg['e'] + 1] == win, f'{name} window misalign'
+    basket, Cf, O = gg['basket'], gg['Cf'], gg['O']
+    s_idx, e_idx = gg['s'], gg['e']
+    runs = [basket(by, sd) for sd in range(30)]
+    curves = np.ones((30, 3, e_idx - s_idx + 1))
+    for si, r in enumerate(runs):
+        for ci, cost in enumerate(COSTS):
+            eq = curves[si, ci]; cap = 1.0; pos = s_idx
+            for x in r['trades']:
+                en, ex, i = x['en'], x['ex'], x['i']
+                eq[pos - s_idx:en - s_idx] = cap
+                for t in range(en, ex):
+                    eq[t - s_idx] = cap * (1 + x['f'] * (Cf[t, i] / O[en, i] - 1))
+                cap *= 1 + x['f'] * (x['r'] - cost)
+                eq[ex - s_idx] = cap; pos = ex + 1
+            eq[pos - s_idx:] = cap
+    assert abs(float(np.median(curves[:, 1, -1])) - expect_med) < 5e-4
+    lines[name] = curves
+    store[name] = dict(by=by, runs=runs, curves=curves, Cf=Cf, O=O, s=s_idx,
+                       days=gg['days'], syms=gg['syms'])
+    print(f"[{name}] events={len(ev)} taken_med={np.median([len(r['trades']) for r in runs]):.0f} "
+          f"signal_days_buyable={len(by)} funnel={gg['funnel']}")
+
+nd = len(win)
+med = {n: np.median(lines[n], axis=0) for n in NAMES}
+print(f"window {win[0]}..{win[-1]} trading_days={nd} daily_rets={nd-1} (three lines date-aligned, asserted)")
+
+def rets_of(curves3):
+    return np.array([np.diff(c) / c[:-1] for c in curves3])
+
+R = rets_of([med[n][1] for n in NAMES])
+mkt = mret[1:]
+act548, act632 = np.abs(R[1]) > 1e-12, np.abs(R[2]) > 1e-12
+both = act548 & act632
+exp_indep = act548.mean() * act632.mean() * len(R[1])
+same = float((np.sign(R[1][both]) == np.sign(R[2][both])).mean())
+print(f"[RECON 5302 @0.5%] n548={int(act548.sum())} n632={int(act632.sum())} n_both={int(both.sum())} "
+      f"expected_indep={exp_indep:.1f} corr_both={corr(R[1][both],R[2][both]):+.4f} same_sign={same:.4f} "
+      f"mean548_both={R[1][both].mean():+.6f} mean632_both={R[2][both].mean():+.6f}")
+assert int(both.sum()) == 40 and abs(exp_indep - 12.4) < 0.05
+assert abs(corr(R[1][both], R[2][both]) - 0.4712) < 5e-4 and abs(same - 0.7250) < 1e-9
+
+def runs_of(mask):
+    out, start = [], None
+    for t in range(len(mask)):
+        if mask[t] and start is None:
+            start = t
+        if start is not None and (not mask[t] or t == len(mask) - 1):
+            end = t if (mask[t] and t == len(mask) - 1) else t - 1
+            out.append((start, end)); start = None
+    return out
+
+bruns = runs_of(both)
+assert len(bruns) == 12 and sum(e - s + 1 for s, e in bruns) == 40
+print(f"[RUNS both] n_runs=12 total_days=40 (5302 recon asserted)")
+seg_comp = {}
+for k, (s, e) in enumerate(bruns, 1):
+    seg_comp[k] = (comp(R[1][s:e+1]), comp(R[2][s:e+1]), comp(mkt[s:e+1]))
+opp = [k for k in seg_comp if np.sign(seg_comp[k][0]) != np.sign(seg_comp[k][1])]
+assert opp == [10, 12], opp
+print(f"[SEG-DIR] same={12-len(opp)}/12 opp_segs={opp} (both 548up632dn, asserted)")
+
+# ---------- P2 基础数(与5307同) ----------
+for ci, c in enumerate(COSTS):
+    Rc = rets_of([med[n][ci] for n in NAMES])
+    for n in ['548', '632']:
+        fin = lines[n][:, ci, -1]
+        print(f"[COST {n} {c*100:.2f}%] term_med={np.median(fin):.4f} p10={np.percentile(fin,10):.4f} "
+              f"p90={np.percentile(fin,90):.4f} medcurve_mdd={mdd_of(med[n][ci]):.4f} "
+              f"seed_mdd_med={np.median([mdd_of(lines[n][si,ci]) for si in range(30)]):.4f}")
+    print(f"[COST both40 {c*100:.2f}%] comp548={comp(Rc[1][both]):+.4f} comp632={comp(Rc[2][both]):+.4f} "
+          f"seg10_548={comp(Rc[1][bruns[9][0]:bruns[9][1]+1]):+.4f} seg10_632={comp(Rc[2][bruns[9][0]:bruns[9][1]+1]):+.4f} "
+          f"seg12_548={comp(Rc[1][bruns[11][0]:bruns[11][1]+1]):+.4f} seg12_632={comp(Rc[2][bruns[11][0]:bruns[11][1]+1]):+.4f}")
+ret_dates = win[1:]
+yr = np.array([int(d[:4]) for d in ret_dates])
+for tag, yrs in [('2021-23', (2021, 2023)), ('2024-26', (2024, 2026))]:
+    m = both & (yr >= yrs[0]) & (yr <= yrs[1])
+    print(f"[HALF {tag}] both_days={int(m.sum())} comp548={comp(R[1][m]):+.4f} comp632={comp(R[2][m]):+.4f} compEQW={comp(mkt[m]):+.4f}")
+for y in range(2021, 2027):
+    m = both & (yr == y)
+    if m.sum():
+        print(f"[YEAR {y}] both_days={int(m.sum())} comp548={comp(R[1][m]):+.4f} comp632={comp(R[2][m]):+.4f}")
+wk_ret = {n: defaultdict(float) for n in NAMES}; wk_mkt = defaultdict(float)
+for t, d in enumerate(ret_dates):
+    k = dt.date.fromisoformat(d).isocalendar()[:2]
+    for j, n in enumerate(NAMES):
+        wk_ret[n][k] += np.log1p(R[j][t])
+    wk_mkt[k] += np.log1p(mkt[t])
+keys = sorted(wk_mkt)
+W = {n: np.array([wk_ret[n][k] for k in keys]) for n in NAMES}
+wmkt = np.array([wk_mkt[k] for k in keys])
+for n in NAMES:
+    print(f"[WEEKLY {n} @0.5%] n_wk={len(keys)} t={tstat(W[n]):+.4f} diff_vs_EQW_t={tstat(W[n]-wmkt):+.4f}")
+print(f"[WEEKLY EQWproxy] n_wk={len(keys)} t={tstat(wmkt):+.4f} term={np.exp(wmkt.sum()):.4f}")
+
+# ---------- 本项新算:12段放大项 diff_log ----------
+def event_key(x, days):
+    return (x['sym'], days[x['en']], days[x['ex']])
+
+results = {}
+for name, j in [('548', 1), ('632', 2)]:
+    st = store[name]; days = st['days']
+    rows = []
+    for k, (s, e) in enumerate(bruns, 1):
+        d0, d1, ln = win[s+1], win[e+1], e - s + 1
+        med_comp = seg_comp[k][j-1]
+        med_log = float(np.log1p(med_comp))
+        # 种子段复利:曲线比 curve[e+1]/curve[s]-1 == 段内日收益复利
+        seed_comp = st['curves'][:, 1, e+1] / st['curves'][:, 1, s] - 1
+        seed_log = np.log1p(seed_comp)
+        seed_med_comp = float(np.median(seed_comp))
+        seed_med_log = float(np.median(seed_log))
+        assert abs(seed_med_log - np.log1p(seed_med_comp)) < 1e-12
+        diff = med_log - seed_med_log
+        flip = sgn(med_comp) != sgn(seed_med_comp)
+        # 段内被选中事件构成
+        t0, t1 = days.index(d0), days.index(d1)
+        cnt = Counter()
+        for r in st['runs']:
+            for x in r['trades']:
+                if x['en'] <= t1 and x['ex'] >= t0:
+                    cnt[event_key(x, days)] += 1
+        distinct = len(cnt); maxfreq = max(cnt.values()) if cnt else 0
+        freq_sum = sum(cnt.values())
+        std = float(seed_log.std(ddof=1))
+        iqr = float(np.percentile(seed_log, 75) - np.percentile(seed_log, 25))
+        p90p10 = float(np.percentile(seed_log, 90) - np.percentile(seed_log, 10))
+        row = dict(seg=k, d0=d0, d1=d1, ln=ln, med_comp=med_comp, med_log=med_log,
+                   seed_med_comp=seed_med_comp, seed_med_log=seed_med_log,
+                   seed_mean_comp=float(seed_comp.mean()), diff=diff, flip=flip,
+                   pos=int((seed_comp > 1e-12).sum()), neg=int((seed_comp < -1e-12).sum()),
+                   zero=int((np.abs(seed_comp) <= 1e-12).sum()),
+                   std=std, iqr=iqr, p90p10=p90p10,
+                   seed_min=float(seed_comp.min()), seed_max=float(seed_comp.max()),
+                   distinct=distinct, maxfreq=maxfreq, freq_sum=freq_sum)
+        rows.append(row)
+        print(f"[SEG{k:02d} {name}] {d0}..{d1} len={ln} medcurve_comp={med_comp:+.4f} medcurve_log={med_log:+.4f} "
+              f"seed_med_comp={seed_med_comp:+.4f} seed_med_log={seed_med_log:+.4f} seed_mean_comp={row['seed_mean_comp']:+.4f} "
+              f"diff_log={diff:+.4f} sign_med={sgn(med_comp)} sign_seedmed={sgn(seed_med_comp)} flip={'YES' if flip else 'no'} "
+              f"pos_seeds={row['pos']}/30 neg_seeds={row['neg']}/30 zero_seeds={row['zero']}/30 "
+              f"seed_log_std={std:.4f} seed_log_iqr={iqr:.4f} seed_log_p90p10={p90p10:.4f} "
+              f"seed_comp_min={row['seed_min']:+.4f} seed_comp_max={row['seed_max']:+.4f} "
+              f"distinct_taken={distinct} maxfreq={maxfreq}/30 freq_sum={freq_sum}")
+    results[name] = rows
+    diffs = np.array([r['diff'] for r in rows])
+    flips = [r for r in rows if r['flip']]
+    print(f"[DIST {name}] n_seg=12 diff_log_median={np.median(diffs):+.4f} diff_log_mean={diffs.mean():+.4f} "
+          f"diff_log_std={diffs.std(ddof=1):.4f} diff_log_min={diffs.min():+.4f}(seg{int(np.argmin(diffs))+1:02d}) "
+          f"diff_log_max={diffs.max():+.4f}(seg{int(np.argmax(diffs))+1:02d}) "
+          f"pos_diff_segs={int((diffs>1e-12).sum())}/12 neg_diff_segs={int((diffs<-1e-12).sum())}/12 "
+          f"zero_diff_segs={int((np.abs(diffs)<=1e-12).sum())}/12 "
+          f"abs_diff_median={np.median(np.abs(diffs)):.4f} abs_diff_mean={np.abs(diffs).mean():.4f} "
+          f"sum_diff_log={diffs.sum():+.4f} sum_medcurve_log={sum(r['med_log'] for r in rows):+.4f} "
+          f"sum_seedmed_log={sum(r['seed_med_log'] for r in rows):+.4f} "
+          f"flip_segs={[r['seg'] for r in flips]} n_flip={len(flips)}/12 "
+          f"sum_diff_over_sum_medlog={(diffs.sum()/sum(r['med_log'] for r in rows) if abs(sum(r['med_log'] for r in rows))>1e-12 else float('nan')):+.4f} "
+          f"flip_diff_sum={sum(r['diff'] for r in flips):+.4f} nonzero_diff_segs={[r['seg'] for r in rows if abs(r['diff'])>1e-12]}")
+    for r in flips:
+        print(f"[FLIP {name} seg{r['seg']:02d}] {r['d0']}..{r['d1']} len={r['ln']} medcurve_comp={r['med_comp']:+.4f} "
+              f"seed_med_comp={r['seed_med_comp']:+.4f} diff_log={r['diff']:+.4f} pos_seeds={r['pos']}/30 neg_seeds={r['neg']}/30 "
+              f"distinct_taken={r['distinct']} maxfreq={r['maxfreq']}/30 seed_log_std={r['std']:.4f} seed_log_iqr={r['iqr']:.4f}")
+    # 关系:只描述
+    ln = np.array([r['ln'] for r in rows], float)
+    for lab, arr in [('seg_len', ln),
+                     ('seed_log_std', np.array([r['std'] for r in rows])),
+                     ('seed_log_iqr', np.array([r['iqr'] for r in rows])),
+                     ('seed_log_p90p10', np.array([r['p90p10'] for r in rows])),
+                     ('distinct_taken', np.array([r['distinct'] for r in rows], float)),
+                     ('maxfreq', np.array([r['maxfreq'] for r in rows], float))]:
+        if diffs.std(ddof=1) < 1e-9:
+            print(f"[REL {name}] corr(diff_log,{lab})=nan corr(abs_diff_log,{lab})=nan n=12 (diff degenerate ~0, corr not interpretable)")
+        else:
+            print(f"[REL {name}] corr(diff_log,{lab})={corr(diffs,arr):+.4f} corr(abs_diff_log,{lab})={corr(np.abs(diffs),arr):+.4f} n=12")
+    # 按段长/分散度分组描述(固定分组,非阈值扫描:段长<=2 vs >=3 沿5302短段口径;distinct=1 vs >1)
+    for lab, sel in [('len<=2', [r for r in rows if r['ln'] <= 2]),
+                     ('len>=3', [r for r in rows if r['ln'] >= 3]),
+                     ('distinct=1', [r for r in rows if r['distinct'] == 1]),
+                     ('distinct>1', [r for r in rows if r['distinct'] > 1])]:
+        if sel:
+            dd = np.array([r['diff'] for r in sel])
+            print(f"[GROUP {name} {lab}] n_seg={len(sel)} segs={[r['seg'] for r in sel]} "
+                  f"diff_median={np.median(dd):+.4f} diff_mean={dd.mean():+.4f} abs_diff_median={np.median(np.abs(dd)):.4f} "
+                  f"abs_diff_max={np.abs(dd).max():.4f} flips={sum(r['flip'] for r in sel)}/{len(sel)}")
+    # 放大项相对量级:diff 占中位曲线段log绝对值(仅描述,分母近零段慎读)
+    for r in rows:
+        ratio = r['diff'] / abs(r['med_log']) if abs(r['med_log']) > 1e-12 else float('nan')
+        print(f"[RELATIVE {name} seg{r['seg']:02d}] diff_log={r['diff']:+.4f} medcurve_log={r['med_log']:+.4f} "
+              f"diff_over_abs_medlog={ratio:+.4f}")
+
+# 对账断言:段12 548(容差1e-3,任务指定)
+r12 = results['548'][11]
+ok1 = abs(r12['med_comp'] - 0.0393) < 1e-3
+ok2 = abs(r12['seed_med_comp'] - (-0.0099)) < 1e-3
+print(f"[RECON seg12 548] medcurve_comp={r12['med_comp']:+.4f} expect=+0.0393 tol=1e-3 {'PASS' if ok1 else 'FAIL'}; "
+      f"seed_med_comp={r12['seed_med_comp']:+.4f} expect=-0.0099 tol=1e-3 {'PASS' if ok2 else 'FAIL'}; "
+      f"diff_log={r12['diff']:+.4f} flip={'YES' if r12['flip'] else 'no'}")
+assert ok1 and ok2, (r12['med_comp'], r12['seed_med_comp'])
+# 5307锁定事实交叉:段10两线/段12的632单事件30/30 => diff应为0
+for nm, segk in [('548', 10), ('632', 10), ('632', 12)]:
+    r = results[nm][segk-1]
+    print(f"[LOCK {nm} seg{segk:02d}] distinct_taken={r['distinct']} maxfreq={r['maxfreq']}/30 diff_log={r['diff']:+.6f}")
+    assert r['distinct'] == 1 and r['maxfreq'] == 30 and abs(r['diff']) < 1e-9
+
+# ---------- 5317新增:非零5段构成 vs 零段对照(548) ----------
+print("[5317] nonzero-vs-zero composition audit (548 @0.5%)")
+rows548 = results['548']
+nonzero = [r for r in rows548 if abs(r['diff']) > 1e-12]
+zero = [r for r in rows548 if abs(r['diff']) <= 1e-12]
+assert [r['seg'] for r in nonzero] == [5, 6, 9, 11, 12], [r['seg'] for r in nonzero]
+assert [r['seg'] for r in zero] == [1, 2, 3, 4, 7, 8, 10], [r['seg'] for r in zero]
+st = store['548']; days = st['days']
+detail = {}
+for r in rows548:
+    k = r['seg']; s, e = bruns[k-1]
+    seed_comp = st['curves'][:, 1, e+1] / st['curves'][:, 1, s] - 1
+    seed_log = np.log1p(seed_comp)
+    qs = {q: float(np.percentile(seed_log, q)) for q in (10, 25, 50, 75, 90)}
+    # 持仓事件逐笔
+    t0, t1 = days.index(r['d0']), days.index(r['d1'])
+    evmap = {}
+    per_seed_n = []
+    for si, run in enumerate(st['runs']):
+        ov = [x for x in run['trades'] if x['en'] <= t1 and x['ex'] >= t0]
+        per_seed_n.append(len(ov))
+        for x in ov:
+            key = event_key(x, days)
+            if key not in evmap:
+                evmap[key] = dict(sym=x['sym'], en=days[x['en']], ex=days[x['ex']],
+                                  freq=0, r=float(x['r']), f=float(x['f']),
+                                  overlap=int(min(x['ex'], t1) - max(x['en'], t0) + 1))
+            evmap[key]['freq'] += 1
+    evs = sorted(evmap.values(), key=lambda z: (-z['freq'], z['en'], z['sym']))
+    freqs = np.array([z['freq'] for z in evs], float)
+    shares = freqs / freqs.sum()
+    hhi = float((shares**2).sum()); effn = 1.0/hhi if hhi > 0 else float('nan')
+    # 逐日中位秩种子(水平第15/16名,0-based 14/15)与逐日diff分解
+    med_sets = []
+    daily_diffs = []
+    for t in range(s+1, e+2):  # 曲线索引:段日收益对应 win[t], t=s+1..e+1
+        order = np.argsort(st['curves'][:, 1, t], kind='stable')
+        med_sets.append(tuple(sorted((int(order[14]), int(order[15])))))
+        med_day_log = float(np.log(med['548'][1][t] / med['548'][1][t-1]))
+        seed_day_log = np.log(st['curves'][:, 1, t] / st['curves'][:, 1, t-1])
+        daily_diffs.append(med_day_log - float(np.median(seed_day_log)))
+    distinct_med = sorted({x for pair in med_sets for x in pair})
+    switches = sum(1 for a, b in zip(med_sets, med_sets[1:]) if a != b)
+    d = dict(qs=qs, seed_log_min=float(seed_log.min()), seed_log_max=float(seed_log.max()),
+             seed_log_range=float(seed_log.max()-seed_log.min()),
+             seed_log_mean=float(seed_log.mean()),
+             mean_minus_med_log=float(seed_log.mean()-np.median(seed_log)),
+             evs=evs, top_share=float(shares.max()), hhi=hhi, effn=effn,
+             seeds0=int(sum(1 for n in per_seed_n if n == 0)),
+             seeds1=int(sum(1 for n in per_seed_n if n == 1)),
+             seeds2=int(sum(1 for n in per_seed_n if n >= 2)),
+             med_sets=med_sets, distinct_med=distinct_med, switches=switches,
+             daily_diffs=daily_diffs)
+    detail[k] = d
+    # 注:逐日种子日log中位之和 != 种子段log中位,故daily_diff_sum与diff_log之差本身即构成量,不作恒等断言
+    tag = 'NONZERO' if abs(r['diff']) > 1e-12 else 'ZERO'
+    print(f"[{tag} seg{k:02d}] {r['d0']}..{r['d1']} len={r['ln']} diff_log={r['diff']:+.4f} flip={'YES' if r['flip'] else 'no'} "
+          f"medcurve_comp={r['med_comp']:+.4f} seed_med_comp={r['seed_med_comp']:+.4f} seed_mean_comp={r['seed_mean_comp']:+.4f} "
+          f"pos={r['pos']}/30 neg={r['neg']}/30 std={r['std']:.4f} iqr={r['iqr']:.4f} p90p10={r['p90p10']:.4f} "
+          f"seedlog_p10={qs[10]:+.4f} p25={qs[25]:+.4f} p50={qs[50]:+.4f} p75={qs[75]:+.4f} p90={qs[90]:+.4f} "
+          f"seedlog_min={d['seed_log_min']:+.4f} max={d['seed_log_max']:+.4f} range={d['seed_log_range']:.4f} "
+          f"seedlog_mean={d['seed_log_mean']:+.4f} mean_minus_med={d['mean_minus_med_log']:+.4f} "
+          f"distinct={r['distinct']} maxfreq={r['maxfreq']}/30 freq_sum={r['freq_sum']} top_share={d['top_share']:.4f} "
+          f"hhi={hhi:.4f} effN={effn:.4f} seeds_overlap0/1/2plus={d['seeds0']}/{d['seeds1']}/{d['seeds2']} "
+          f"median_rank_distinct_seeds={len(distinct_med)} switches={switches}/{max(r['ln']-1,0)} "
+          f"daily_diff_sum={sum(daily_diffs):+.4f} daily_minus_segdiff={sum(daily_diffs)-r['diff']:+.4f}")
+    print(f"[{tag} seg{k:02d} DAILY] med_rank_sets={med_sets} daily_diffs={['%+.4f'%x for x in daily_diffs]}")
+    for z in evs:
+        print(f"[{tag} seg{k:02d} EV] {z['sym']} en={z['en']} ex={z['ex']} freq={z['freq']}/30 "
+              f"share={z['freq']/r['freq_sum']:.4f} r={z['r']:+.4f} f={z['f']:.4f} overlap_days={z['overlap']}")
+
+def agg(lab, sel):
+    def mm(key, src='r'):
+        vals = np.array([(detail[r['seg']][key] if src == 'd' else r[key]) for r in sel], float)
+        return float(np.median(vals)), float(vals.mean())
+    parts = []
+    for key, src in [('ln','r'), ('std','r'), ('iqr','r'), ('p90p10','r'),
+                     ('distinct','r'), ('maxfreq','r'), ('pos','r')]:
+        medv, meanv = mm(key, src); parts.append(f"{key}_med={medv:.4f} {key}_mean={meanv:.4f}")
+    for key in ['seed_log_range', 'top_share', 'hhi', 'effn', 'switches']:
+        medv, meanv = mm(key, 'd'); parts.append(f"{key}_med={medv:.4f} {key}_mean={meanv:.4f}")
+    med_seeds = np.array([len(detail[r['seg']]['distinct_med']) for r in sel], float)
+    parts.append(f"median_rank_distinct_med={np.median(med_seeds):.4f} median_rank_distinct_mean={med_seeds.mean():.4f}")
+    dd = np.array([r['diff'] for r in sel])
+    print(f"[CONTRAST {lab}] n_seg={len(sel)} segs={[r['seg'] for r in sel]} total_days={sum(r['ln'] for r in sel)} "
+          f"diff_median={np.median(dd):+.4f} diff_mean={dd.mean():+.4f} absdiff_median={np.median(np.abs(dd)):.4f} "
+          f"absdiff_mean={np.abs(dd).mean():.4f} flips={sum(r['flip'] for r in sel)}/{len(sel)} " + " ".join(parts))
+
+agg('nonzero5', nonzero)
+agg('zero7', zero)
+agg('zero_single6', [r for r in zero if r['distinct'] == 1])
+agg('zero_seg03only', [r for r in zero if r['seg'] == 3])
+agg('nonzero_flip4', [r for r in nonzero if r['flip']])
+agg('nonzero_noflip_seg06only', [r for r in nonzero if not r['flip']])
+# 非零5段内部排序(只描述)
+for lab, key, src in [('absdiff', None, None), ('len', 'ln', 'r'), ('std', 'std', 'r'),
+                      ('distinct', 'distinct', 'r'), ('effN', 'effn', 'd'), ('switches', 'switches', 'd')]:
+    if key is None:
+        order = sorted(nonzero, key=lambda r: -abs(r['diff']))
+        print(f"[RANK nonzero5 by {lab}] {[(r['seg'], round(r['diff'],4)) for r in order]}")
+    else:
+        order = sorted(nonzero, key=lambda r: -(detail[r['seg']][key] if src == 'd' else r[key]))
+        print(f"[RANK nonzero5 by {lab}] {[(r['seg'], round(float(detail[r['seg']][key] if src=='d' else r[key]),4)) for r in order]}")
+print("[5317 LOCK] nonzero=[5,6,9,11,12] zero=[1,2,3,4,7,8,10] daily_diff_reported=12/12(not identity vs seg diff)")
+
+print("formal_pass=0 (5317 nonzero-5 composition audit only; no filter/rule/threshold, no pass claim)")
+print("rolling_OOS=UNVERIFIED(not run; no true OOS, paper 0/30)")
+print("random_control_diff_t=UNVERIFIED(no random-stock control in this audit; EQW proxy reported)")
