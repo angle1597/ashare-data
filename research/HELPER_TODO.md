@@ -5550,11 +5550,11 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5069. 退市前60日收益分布。交付 research/helper/5069_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 13:28 消失股184只退市前60日中位-57.99%/p10-83.15%（消失≠退市标注），formal_pass=0（5069_task）。
 5070. 月度最差5个月共同特征。交付 research/helper/5070_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 13:28 最差5月全为市场月（同期等权均-3.54%）非拥挤月，跌深于市场，formal_pass=0（5070_task）。
 5071. 周频t值自助法（bootstrap）置信区间。交付 research/helper/5071_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 13:28 周均bootstrap95%CI[-0.184%,+1.459%]含0、t>2份额29.09%不显著，formal_pass=0（5071_task）。
-5072. 滚动样本外窗口长度12/24/36月对比。交付 research/helper/5072_task/（report.md+run.py+output.txt，按P2固定表）
-5073. 行业中性化后冷门池超额。交付 research/helper/5073_task/（report.md+run.py+output.txt，按P2固定表）
-5074. 市值分组（小/中/大）分段结果。交付 research/helper/5074_task/（report.md+run.py+output.txt，按P2固定表）
-5075. 财报亏损过滤的前后差异。交付 research/helper/5075_task/（report.md+run.py+output.txt，按P2固定表）
-5076. 价格门槛3/5/8元敏感性。交付 research/helper/5076_task/（report.md+run.py+output.txt，按P2固定表）
+5072. 滚动样本外窗口长度12/24/36月对比。交付 research/helper/5072_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 13:38 12/24/36月正窗8/10、8/8、6/6但窗中位同约+1%、36月周t无一≥2，长窗全正系重叠平滑，formal_pass=0（5072_task）。
+5073. 行业中性化后冷门池超额。交付 research/helper/5073_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 13:38 行业中性化后超额净均仅+0.195%、周t+0.33不显著且靠2025单年，formal_pass=0（5073_task）。
+5074. 市值分组（小/中/大）分段结果。交付 research/helper/5074_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 13:38 真市值字段缺失HOLD，成交额代理小/中/大净均+1.34/+0.80/+0.71%差不显著，formal_pass=0（5074_task）。
+5075. 财报亏损过滤的前后差异。交付 research/helper/5075_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 13:38 剔epsTTM亏损295笔净均+0.95→+1.05%、周t1.68仍不显著且2024-26反伤，过滤不立，formal_pass=0（5075_task）。
+5076. 价格门槛3/5/8元敏感性。交付 research/helper/5076_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 13:38 <3元0笔、3-5档最强，抬门槛5/8元不支持改，formal_pass=0（5076_task）。
 5077. T+1执行延迟1日对结果影响。交付 research/helper/5077_task/（report.md+run.py+output.txt，按P2固定表）
 5078. 开盘价vs收盘价成交假设对比。交付 research/helper/5078_task/（report.md+run.py+output.txt，按P2固定表）
 5079. 随机选股1000次对照组分布与62池分位。交付 research/helper/5079_task/（report.md+run.py+output.txt，按P2固定表）
