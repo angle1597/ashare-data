@@ -1,0 +1,46 @@
+panel T=1500 N=3446 2020-09-28..2026-12-08 window 2021-01-04..2026-11-30
+[FULL] burst=42 trades_med=911 top10_share_trades=0.0110 top10_profit_share_med=0.7167
+[FULL] base@0.5 med=2.7307 p10=2.1614 p90=3.7849
+[FULL] dettail10@0.5 med=1.5960 p10=1.3243 p90=1.8419 n<1=0/30 mdd_med=-0.2774
+[FULL] dettail30@0.5 med=0.9546 n<1=21/30
+[FULL] costs base med 0.25/0.5/1% = 3.5975/2.7307/1.5725 dettail10 = 2.1217/1.5960/0.9083
+[FULL] dettail10 seg_continuous 21-23/24-26 = 1.3181/1.1613 years = 1.1282/1.1152/1.0729/1.0429/1.3201/0.8434
+[FULL] dettail10 weekly n=303 excess_mean=0.000150 t=0.1098
+REPLICA base med=2.7307 target2.7307 diff=+0.000008
+REPLICA5206 dettail10 med=1.5960 target1.5960 diff=-0.000012 share=0.7167 target0.717 diff=-0.0003 dettail30 med=0.9546 target0.9546 diff=+0.000022 weekly_t=0.1098 target0.1098 diff=-0.0000
+[FULL] resample500 dettail10 p10=1.7567 med_of_med=1.9271 (诊断)
+[ODD奇] burst=42 trades_med=750 top10_share_trades=0.0133 top10_profit_share_med=0.9214
+[ODD奇] base@0.5 med=2.0166 p10=1.8502 p90=2.4628
+[ODD奇] dettail10@0.5 med=1.1587 p10=1.0657 p90=1.3243 n<1=0/30 mdd_med=-0.2756
+[ODD奇] dettail30@0.5 med=0.7155 n<1=30/30
+[ODD奇] costs base med 0.25/0.5/1% = 2.5727/2.0166/1.2532 dettail10 = 1.4619/1.1587/0.7312
+[ODD奇] dettail10 seg_continuous 21-23/24-26 = 1.1578/1.0007 years = 1.0668/1.0367/1.0412/0.9678/1.1821/0.8825
+[ODD奇] dettail10 weekly n=303 excess_mean=-0.000907 t=-0.6201
+[ODD奇 SEG 21-23 restart] trades_med=370 base med=1.3518 dettail10 med=0.9874 p10=0.9302 n<1=20/30
+[ODD奇 SEG 24-26 restart] trades_med=377 base med=1.5379 dettail10 med=0.9258 p10=0.8716 n<1=26/30
+[ODD奇 RAND1000] entry_days=1039 trades_med=992 base med=1.0054 dettail10 med=0.6117 p10=0.4146 increment_dettail=+0.5470
+[ODD奇] resample500 dettail10 p10=1.2717 med_of_med=1.3850
+[ODD奇 FIVE] L1 med>1.44: 1.1587 -> FAIL
+[ODD奇 FIVE] L2 seg_restart both>1: 0.9874/0.9258 -> FAIL
+[ODD奇 FIVE] L3 p10>1: 1.0657 -> PASS
+[ODD奇 FIVE] L4 rand_increment>0.2: 0.5470 -> PASS
+[ODD奇 FIVE] L5 resample_p10>1: 1.2717 -> PASS
+[ODD奇 FIVE] total=3/5 (seg_continuous敏感性 1.1578/1.0007 both>1)
+[EVEN偶] burst=42 trades_med=690 top10_share_trades=0.0145 top10_profit_share_med=0.6646
+[EVEN偶] base@0.5 med=2.3861 p10=2.2883 p90=2.6183
+[EVEN偶] dettail10@0.5 med=1.5733 p10=1.4641 p90=1.7510 n<1=0/30 mdd_med=-0.2035
+[EVEN偶] dettail30@0.5 med=1.0053 n<1=13/30
+[EVEN偶] costs base med 0.25/0.5/1% = 2.9743/2.3861/1.5414 dettail10 = 1.9382/1.5733/1.0561
+[EVEN偶] dettail10 seg_continuous 21-23/24-26 = 1.2810/1.2341 years = 0.9676/1.1753/1.1235/1.0205/1.3269/0.9220
+[EVEN偶] dettail10 weekly n=303 excess_mean=0.000102 t=0.0744
+[EVEN偶 SEG 21-23 restart] trades_med=334 base med=1.4672 dettail10 med=1.1002 p10=1.0394 n<1=0/30
+[EVEN偶 SEG 24-26 restart] trades_med=356 base med=1.7845 dettail10 med=1.1181 p10=1.0696 n<1=0/30
+[EVEN偶 RAND1000] entry_days=985 trades_med=976 base med=1.3933 dettail10 med=0.8546 p10=0.5824 increment_dettail=+0.7187
+[EVEN偶] resample500 dettail10 p10=1.7200 med_of_med=1.8457
+[EVEN偶 FIVE] L1 med>1.44: 1.5733 -> PASS
+[EVEN偶 FIVE] L2 seg_restart both>1: 1.1002/1.1181 -> PASS
+[EVEN偶 FIVE] L3 p10>1: 1.4641 -> PASS
+[EVEN偶 FIVE] L4 rand_increment>0.2: 0.7187 -> PASS
+[EVEN偶 FIVE] L5 resample_p10>1: 1.7200 -> PASS
+[EVEN偶 FIVE] total=5/5 (seg_continuous敏感性 1.2810/1.2341 both>1)
+formal_pass=0 (去右尾后奇偶审计;只审计不立过滤不报过线;62纸面HOLD 0/30不变)
