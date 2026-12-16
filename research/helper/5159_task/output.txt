@@ -1,0 +1,75 @@
+formula_5159: 真diff=k*diff_plugin, k=0.7/0.8/0.9/1.0/1.1/1.2/1.3; sd(d)冻结plug-in(SE1000不变), SE(B)=SE1000*sqrt(1000/B), 正态近似 [假设标注, 未重跑MC]
+formula_5159: B_excl_raw(k)=1000*(1.96*SE1000/(k*diff))^2=B_excl_raw(1)/k^2, 严格整数=floor(raw)+1; B80_raw(k)=1000*((1.96+0.841621)*SE1000/(k*diff))^2=B80_raw(1)/k^2, 整数=ceil(raw)
+formula_5159: B80/B_excl同k比=x2.0432; 相对k=1倍数1/k^2: k=0.7 x2.0408, k=0.8 x1.5625, k=0.9 x1.2346, k=1.0 x1.0000, k=1.1 x0.8264, k=1.2 x0.6944, k=1.3 x0.5917
+base_5159 pool=A_main_nonST vs_drop2022: diff=+2.60pp se1000=1.579790pp includes0=True B_excl_raw(k=1)=1418.2867 strict=1419 B80_raw(k=1)=2897.8151 ceil=2898
+base_5159 pool=A_main_nonST vs_drop2024: diff=+2.80pp se1000=1.540952pp includes0=True B_excl_raw(k=1)=1163.5219 strict=1164 B80_raw(k=1)=2377.2847 ceil=2378
+base_5159 pool=B_A+price>=3 vs_drop2022: diff=+4.20pp se1000=1.518112pp includes0=False B_excl_raw(k=1)=501.9047 strict=502 B80_raw(k=1)=1025.4817 ceil=1026
+base_5159 pool=B_A+price>=3 vs_drop2024: diff=+7.20pp se1000=1.559035pp includes0=False B_excl_raw(k=1)=180.1188 strict=181 B80_raw(k=1)=368.0151 ceil=369
+base_5159 pool=C_B+excl_entry_ret>=9.8% vs_drop2022: diff=+2.80pp se1000=1.560319pp includes0=True B_excl_raw(k=1)=1192.9514 strict=1193 B80_raw(k=1)=2437.4143 ceil=2438
+base_5159 pool=C_B+excl_entry_ret>=9.8% vs_drop2024: diff=+7.30pp se1000=1.542430pp includes0=False B_excl_raw(k=1)=171.5051 strict=172 B80_raw(k=1)=350.4159 ceil=351
+reconcile_5154 OK 六差k=0.8/1.0/1.2 B_excl严格/B80ceil全复现(见EXPECT_5154); fixedB功效@B_excl(k=1)=34.75/50.00/65.25%, @B80(k=1)=61.08/80.00/91.95%
+scale_5159 [含0三差]
+scale_5159 pool=A_main_nonST vs_drop2022 k=0.7 diff_true=+1.82pp mult_vs_k1=x2.0408: B_excl_raw=2894.4627 strict=2895 | B80_raw=5913.9083 ceil=5914 power@ceil=80.0006%
+scale_5159 pool=A_main_nonST vs_drop2022 k=0.8 diff_true=+2.08pp mult_vs_k1=x1.5625: B_excl_raw=2216.0730 strict=2217 | B80_raw=4527.8361 ceil=4528 power@ceil=80.0014%
+scale_5159 pool=A_main_nonST vs_drop2022 k=0.9 diff_true=+2.34pp mult_vs_k1=x1.2346: B_excl_raw=1750.9713 strict=1751 | B80_raw=3577.5495 ceil=3578 power@ceil=80.0049%
+scale_5159 pool=A_main_nonST vs_drop2022 k=1.0 diff_true=+2.60pp mult_vs_k1=x1.0000: B_excl_raw=1418.2867 strict=1419 | B80_raw=2897.8151 ceil=2898 power@ceil=80.0025%
+scale_5159 pool=A_main_nonST vs_drop2022 k=1.1 diff_true=+2.86pp mult_vs_k1=x0.8264: B_excl_raw=1172.1378 strict=1173 | B80_raw=2394.8885 ceil=2395 power@ceil=80.0018%
+scale_5159 pool=A_main_nonST vs_drop2022 k=1.2 diff_true=+3.12pp mult_vs_k1=x0.6944: B_excl_raw=984.9214 strict=985 | B80_raw=2012.3716 ceil=2013 power@ceil=80.0122%
+scale_5159 pool=A_main_nonST vs_drop2022 k=1.3 diff_true=+3.38pp mult_vs_k1=x0.5917: B_excl_raw=839.2229 strict=840 | B80_raw=1714.6835 ceil=1715 power@ceil=80.0072%
+scale_5159 pool=A_main_nonST vs_drop2024 k=0.7 diff_true=+1.96pp mult_vs_k1=x2.0408: B_excl_raw=2374.5345 strict=2375 | B80_raw=4851.6014 ceil=4852 power@ceil=80.0032%
+scale_5159 pool=A_main_nonST vs_drop2024 k=0.8 diff_true=+2.24pp mult_vs_k1=x1.5625: B_excl_raw=1818.0030 strict=1819 | B80_raw=3714.5073 ceil=3715 power@ceil=80.0052%
+scale_5159 pool=A_main_nonST vs_drop2024 k=0.9 diff_true=+2.52pp mult_vs_k1=x1.2346: B_excl_raw=1436.4468 strict=1437 | B80_raw=2934.9194 ceil=2935 power@ceil=80.0011%
+scale_5159 pool=A_main_nonST vs_drop2024 k=1.0 diff_true=+2.80pp mult_vs_k1=x1.0000: B_excl_raw=1163.5219 strict=1164 | B80_raw=2377.2847 ceil=2378 power@ceil=80.0118%
+scale_5159 pool=A_main_nonST vs_drop2024 k=1.1 diff_true=+3.08pp mult_vs_k1=x0.8264: B_excl_raw=961.5884 strict=962 | B80_raw=1964.6981 ceil=1965 power@ceil=80.0060%
+scale_5159 pool=A_main_nonST vs_drop2024 k=1.2 diff_true=+3.36pp mult_vs_k1=x0.6944: B_excl_raw=808.0013 strict=809 | B80_raw=1650.8922 ceil=1651 power@ceil=80.0026%
+scale_5159 pool=A_main_nonST vs_drop2024 k=1.3 diff_true=+3.64pp mult_vs_k1=x0.5917: B_excl_raw=688.4745 strict=689 | B80_raw=1406.6773 ceil=1407 power@ceil=80.0090%
+scale_5159 pool=C_B+excl_entry_ret>=9.8% vs_drop2022 k=0.7 diff_true=+1.96pp mult_vs_k1=x2.0408: B_excl_raw=2434.5946 strict=2435 | B80_raw=4974.3149 ceil=4975 power@ceil=80.0054%
+scale_5159 pool=C_B+excl_entry_ret>=9.8% vs_drop2022 k=0.8 diff_true=+2.24pp mult_vs_k1=x1.5625: B_excl_raw=1863.9865 strict=1864 | B80_raw=3808.4599 ceil=3809 power@ceil=80.0056%
+scale_5159 pool=C_B+excl_entry_ret>=9.8% vs_drop2022 k=0.9 diff_true=+2.52pp mult_vs_k1=x1.2346: B_excl_raw=1472.7794 strict=1473 | B80_raw=3009.1535 ceil=3010 power@ceil=80.0110%
+scale_5159 pool=C_B+excl_entry_ret>=9.8% vs_drop2022 k=1.0 diff_true=+2.80pp mult_vs_k1=x1.0000: B_excl_raw=1192.9514 strict=1193 | B80_raw=2437.4143 ceil=2438 power@ceil=80.0094%
+scale_5159 pool=C_B+excl_entry_ret>=9.8% vs_drop2022 k=1.1 diff_true=+3.08pp mult_vs_k1=x0.8264: B_excl_raw=985.9102 strict=986 | B80_raw=2014.3920 ceil=2015 power@ceil=80.0118%
+scale_5159 pool=C_B+excl_entry_ret>=9.8% vs_drop2022 k=1.2 diff_true=+3.36pp mult_vs_k1=x0.6944: B_excl_raw=828.4384 strict=829 | B80_raw=1692.6488 ceil=1693 power@ceil=80.0081%
+scale_5159 pool=C_B+excl_entry_ret>=9.8% vs_drop2022 k=1.3 diff_true=+3.64pp mult_vs_k1=x0.5917: B_excl_raw=705.8884 strict=706 | B80_raw=1442.2570 ceil=1443 power@ceil=80.0202%
+scale_5159 [B/C池其余三差对照]
+scale_5159 pool=B_A+price>=3 vs_drop2022 k=0.7 diff_true=+2.94pp mult_vs_k1=x2.0408: B_excl_raw=1024.2954 strict=1025 | B80_raw=2092.8199 ceil=2093 power@ceil=80.0034%
+scale_5159 pool=B_A+price>=3 vs_drop2022 k=0.8 diff_true=+3.36pp mult_vs_k1=x1.5625: B_excl_raw=784.2262 strict=785 | B80_raw=1602.3152 ceil=1603 power@ceil=80.0167%
+scale_5159 pool=B_A+price>=3 vs_drop2022 k=0.9 diff_true=+3.78pp mult_vs_k1=x1.2346: B_excl_raw=619.6355 strict=620 | B80_raw=1266.0268 ceil=1267 power@ceil=80.0301%
+scale_5159 pool=B_A+price>=3 vs_drop2022 k=1.0 diff_true=+4.20pp mult_vs_k1=x1.0000: B_excl_raw=501.9047 strict=502 | B80_raw=1025.4817 ceil=1026 power@ceil=80.0198%
+scale_5159 pool=B_A+price>=3 vs_drop2022 k=1.1 diff_true=+4.62pp mult_vs_k1=x0.8264: B_excl_raw=414.7973 strict=415 | B80_raw=847.5056 ceil=848 power@ceil=80.0229%
+scale_5159 pool=B_A+price>=3 vs_drop2022 k=1.2 diff_true=+5.04pp mult_vs_k1=x0.6944: B_excl_raw=348.5450 strict=349 | B80_raw=712.1401 ceil=713 power@ceil=80.0473%
+scale_5159 pool=B_A+price>=3 vs_drop2022 k=1.3 diff_true=+5.46pp mult_vs_k1=x0.5917: B_excl_raw=296.9851 strict=297 | B80_raw=606.7939 ceil=607 power@ceil=80.0133%
+scale_5159 pool=B_A+price>=3 vs_drop2024 k=0.7 diff_true=+5.04pp mult_vs_k1=x2.0408: B_excl_raw=367.5893 strict=368 | B80_raw=751.0511 ceil=752 power@ceil=80.0495%
+scale_5159 pool=B_A+price>=3 vs_drop2024 k=0.8 diff_true=+5.76pp mult_vs_k1=x1.5625: B_excl_raw=281.4356 strict=282 | B80_raw=575.0235 ceil=576 power@ceil=80.0665%
+scale_5159 pool=B_A+price>=3 vs_drop2024 k=0.9 diff_true=+6.48pp mult_vs_k1=x1.2346: B_excl_raw=222.3688 strict=223 | B80_raw=454.3396 ceil=455 power@ceil=80.0569%
+scale_5159 pool=B_A+price>=3 vs_drop2024 k=1.0 diff_true=+7.20pp mult_vs_k1=x1.0000: B_excl_raw=180.1188 strict=181 | B80_raw=368.0151 ceil=369 power@ceil=80.1047%
+scale_5159 pool=B_A+price>=3 vs_drop2024 k=1.1 diff_true=+7.92pp mult_vs_k1=x0.8264: B_excl_raw=148.8585 strict=149 | B80_raw=304.1447 ceil=305 power@ceil=80.1100%
+scale_5159 pool=B_A+price>=3 vs_drop2024 k=1.2 diff_true=+8.64pp mult_vs_k1=x0.6944: B_excl_raw=125.0825 strict=126 | B80_raw=255.5660 ceil=256 power@ceil=80.0665%
+scale_5159 pool=B_A+price>=3 vs_drop2024 k=1.3 diff_true=+9.36pp mult_vs_k1=x0.5917: B_excl_raw=106.5792 strict=107 | B80_raw=217.7604 ceil=218 power@ceil=80.0431%
+scale_5159 pool=C_B+excl_entry_ret>=9.8% vs_drop2024 k=0.7 diff_true=+5.11pp mult_vs_k1=x2.0408: B_excl_raw=350.0105 strict=351 | B80_raw=715.1344 ceil=716 power@ceil=80.0474%
+scale_5159 pool=C_B+excl_entry_ret>=9.8% vs_drop2024 k=0.8 diff_true=+5.84pp mult_vs_k1=x1.5625: B_excl_raw=267.9768 strict=268 | B80_raw=547.5248 ceil=548 power@ceil=80.0340%
+scale_5159 pool=C_B+excl_entry_ret>=9.8% vs_drop2024 k=0.9 diff_true=+6.57pp mult_vs_k1=x1.2346: B_excl_raw=211.7347 strict=212 | B80_raw=432.6122 ceil=433 power@ceil=80.0351%
+scale_5159 pool=C_B+excl_entry_ret>=9.8% vs_drop2024 k=1.0 diff_true=+7.30pp mult_vs_k1=x1.0000: B_excl_raw=171.5051 strict=172 | B80_raw=350.4159 ceil=351 power@ceil=80.0653%
+scale_5159 pool=C_B+excl_entry_ret>=9.8% vs_drop2024 k=1.1 diff_true=+8.03pp mult_vs_k1=x0.8264: B_excl_raw=141.7398 strict=142 | B80_raw=289.5999 ceil=290 power@ceil=80.0541%
+scale_5159 pool=C_B+excl_entry_ret>=9.8% vs_drop2024 k=1.2 diff_true=+8.76pp mult_vs_k1=x0.6944: B_excl_raw=119.1008 strict=120 | B80_raw=243.3443 ceil=244 power@ceil=80.1054%
+scale_5159 pool=C_B+excl_entry_ret>=9.8% vs_drop2024 k=1.3 diff_true=+9.49pp mult_vs_k1=x0.5917: B_excl_raw=101.4823 strict=102 | B80_raw=207.3467 ceil=208 power@ceil=80.1232%
+fixedB_5159 按k=1设计B_excl_raw/B80_raw(raw口径), 真k下实际功效(六差同值, 解析): power@B_excl(k=1)=Phi((k-1)*1.96), power@B80(k=1)=Phi(k*2.801621-1.96)
+fixedB_5159 k=0.7: power@B_excl(k=1)=27.83% power@B80(k=1)=50.05% miss@B80=49.95%
+fixedB_5159 k=0.8: power@B_excl(k=1)=34.75% power@B80(k=1)=61.08% miss@B80=38.92%
+fixedB_5159 k=0.9: power@B_excl(k=1)=42.23% power@B80(k=1)=71.28% miss@B80=28.72%
+fixedB_5159 k=1.0: power@B_excl(k=1)=50.00% power@B80(k=1)=80.00% miss@B80=20.00%
+fixedB_5159 k=1.1: power@B_excl(k=1)=57.77% power@B80(k=1)=86.90% miss@B80=13.10%
+fixedB_5159 k=1.2: power@B_excl(k=1)=65.25% power@B80(k=1)=91.95% miss@B80=8.05%
+fixedB_5159 k=1.3: power@B_excl(k=1)=72.17% power@B80(k=1)=95.37% miss@B80=4.63%
+fixedBint_5159 含0三差按k=1整数设计(strict/ceil)时实际功效范围(真k):
+fixedBint_5159 k=0.7: power@strict(k=1)=27.83-27.84% power@ceilB80(k=1)=50.05-50.06%
+fixedBint_5159 k=0.8: power@strict(k=1)=34.75-34.77% power@ceilB80(k=1)=61.08-61.09%
+fixedBint_5159 k=0.9: power@strict(k=1)=42.23-42.25% power@ceilB80(k=1)=71.28-71.29%
+fixedBint_5159 k=1.0: power@strict(k=1)=50.00-50.02% power@ceilB80(k=1)=80.00-80.01%
+fixedBint_5159 k=1.1: power@strict(k=1)=57.77-57.79% power@ceilB80(k=1)=86.90-86.91%
+fixedBint_5159 k=1.2: power@strict(k=1)=65.25-65.27% power@ceilB80(k=1)=91.96-91.96%
+fixedBint_5159 k=1.3: power@strict(k=1)=72.18-72.19% power@ceilB80(k=1)=95.37-95.38%
+crit_5159 @B80(k=1)设计: 功效=80% <=> k=1.0000(k<1即跌破80%); 功效=50% <=> k=1.96/2.801621=0.6996(k<0.6996跌破50%, k=0.7时功效见fixedB)
+crit_5159 @B_excl(k=1)设计: 功效=50% <=> k=1.0000(k<1跌破50%); 功效=80% <=> k=1+0.841621/1.96=1.4294(超出本曲线k<=1.3, 曲线内恒<80%)
+crit_5159 所需B倍数端点: k=0.7 x2.0408, k=1.3 x0.5917, k=0.7/k=1.3所需B比=x3.4490
+note_5159: plug-in假设(sd冻结/正态近似/真diff=k*plug-in情景), 未重跑大B验证(未核实); 加大B只消模拟噪声, 不产生经济显著性; 未校正多重检验
+formal_pass=0 DONE
