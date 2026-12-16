@@ -5974,15 +5974,32 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5392. 本批汇总：5388-5391打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5392_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:03 5388-5391全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5392_task）
 
 ## 续写 5393-5397（2026-12-16 23:03）
-5393. sz002718前三笔构成审计（续5388）：第二股前三笔+0.2886逐笔/种子成交入口与第四笔对照，只审计不立过滤。交付 research/helper/5393_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:12 前三笔Σ+0.2886首笔占0.5112窗重叠8-9/10日,种子层仅第二笔30/30成交首/三/四笔因已持有同股被挡0/30,去前三笔余26笔转负-0.1194,formal_pass=0（5393_task）
-5394. 正负格驱动不对称构成审计（续5389）：正格单笔幅度与负格覆盖的逐格构成，只审计。交付 research/helper/5394_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:12 不对称在水平/离散度/集中度成立但amp/cov驱动标签对基准敏感(共同基正格amp0.6463负格cov0.8161,组内中位基翻转),标签须连基准报,formal_pass=0（5394_task）
-5395. post错位段逐日构成审计（续5390）：早/晚错位段逐日收益构成与共同段对照，只审计不改冻结。交付 research/helper/5395_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:12 早/共/晚逐日均-0.027773/+0.011513/+0.024054错位净近零系早负晚正相抵,早负集中pos2/3与2024双计共同段正几乎全在pos1,formal_pass=0（5395_task）
-5396. 纸面HOLD数据门复核17：isST/amount缺口最新行数与解冻条件，只记录。交付 research/helper/5396_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:12 与5391零变化changed_keys=[]主文件sha逐字节相同,缺口2026-12-09..12-16六日19146行全空amount总空21274面板止12-08解冻五条件全未满足HOLD纸面0/30,formal_pass=0（5396_task）
-5397. 本批汇总：5393-5396打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5397_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-16 23:12 5393-5396全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5397_task）
+5393. sz002718前三笔构成审计（续5388）：第二股前三笔+0.2886逐笔/种子成交入口与第四笔对照，只审计不立过滤。交付 research/helper/5393_task/（report.md+run.py+output.txt，按P2固定表）
+5394. 正负格驱动不对称构成审计（续5389）：正格单笔幅度与负格覆盖的逐格构成，只审计。交付 research/helper/5394_task/（report.md+run.py+output.txt，按P2固定表）
+5395. post错位段逐日构成审计（续5390）：早/晚错位段逐日收益构成与共同段对照，只审计不改冻结。交付 research/helper/5395_task/（report.md+run.py+output.txt，按P2固定表）
+5396. 纸面HOLD数据门复核17：isST/amount缺口最新行数与解冻条件，只记录。交付 research/helper/5396_task/（report.md+run.py+output.txt，按P2固定表）
+5397. 本批汇总：5393-5396打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5397_task/（report.md+run.py+output.txt，按P2固定表）
 
-## 续写 5398-5402（2026-12-16 23:12）
-5398. sz002718第二笔种子成交构成审计（续5393）：唯一30/30成交笔的槽位/替补结构与被挡三笔对照，只审计不立过滤。交付 research/helper/5398_task/（report.md+run.py+output.txt，按P2固定表）
-5399. amp/cov基准翻转逐格构成审计（续5394）：两基准下标签翻转格的构成，只审计。交付 research/helper/5399_task/（report.md+run.py+output.txt，按P2固定表）
-5400. 共同段pos1正贡献逐对构成审计（续5395）：pos1正贡献逐对来源与单日集中，只审计不改冻结。交付 research/helper/5400_task/（report.md+run.py+output.txt，按P2固定表）
-5401. 纸面HOLD数据门复核18：isST/amount缺口最新行数与解冻条件，只记录。交付 research/helper/5401_task/（report.md+run.py+output.txt，按P2固定表）
-5402. 本批汇总：5398-5401打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5402_task/（report.md+run.py+output.txt，按P2固定表）
+## 续写 5398-5419（2026-12-16 23:15，Hark）
+5398. 冷门池v2候选逐只纸面跟踪台账：62号池最新候选的买入可成交性（涨停封死/一字）与T+1逐日记录。交付 research/helper/5398_task/（report.md+run.py+output.txt，按P2固定表）
+5399. 主板等权基准(K2)用最新数据重算并与1.41–1.44倍对照，列出偏差来源。交付 research/helper/5399_task/（report.md+run.py+output.txt，按P2固定表）
+5400. K1随机命中率(10日+50%≈0.22%)用最新面板复算并逐年拆分。交付 research/helper/5400_task/（report.md+run.py+output.txt，按P2固定表）
+5401. 扣0.5%成本后各主线终值中位复核表：列R1/R2/R3与已冻结候选，逐一标是否达2倍线。交付 research/helper/5401_task/（report.md+run.py+output.txt，按P2固定表）
+5402. 滚动样本外复核：117号主线按12个月窗口滚动，列每窗口收益与t值。交付 research/helper/5402_task/（report.md+run.py+output.txt，按P2固定表）
+5403. 参数邻域扫描：R3主线关键阈值±20%九宫格终值热力表。交付 research/helper/5403_task/（report.md+run.py+output.txt，按P2固定表）
+5404. 滑点压力测试：成交价劣于信号价0.3%/0.5%/1%三档，终值与回撤。交付 research/helper/5404_task/（report.md+run.py+output.txt，按P2固定表）
+5405. 资金容量估算：按个股日成交额5%上限，100万/500万/1000万三档可成交比例。交付 research/helper/5405_task/（report.md+run.py+output.txt，按P2固定表）
+5406. 退市股样本核对：回测样本含退市股数量与退市前最后20日处理方式。交付 research/helper/5406_task/（report.md+run.py+output.txt，按P2固定表）
+5407. 剔真实ST核对：ST起止日期来源与缺口期(2026-12-09后)对结论的影响上界。交付 research/helper/5407_task/（report.md+run.py+output.txt，按P2固定表）
+5408. 涨停买不进约束敏感性：封死判定阈值0.1%/0.3%/0.5%三档。交付 research/helper/5408_task/（report.md+run.py+output.txt，按P2固定表）
+5409. 按月份季节性拆分：主线收益在各自然月的分布与t值。交付 research/helper/5409_task/（report.md+run.py+output.txt，按P2固定表）
+5410. 市值分组(小/中/大三档)拆分主线收益与回撤。交付 research/helper/5410_task/（report.md+run.py+output.txt，按P2固定表）
+5411. 熊市段(2022、2024Q1)单独收益与最大回撤，对照组同段。交付 research/helper/5411_task/（report.md+run.py+output.txt，按P2固定表）
+5412. 换手率分组拆分，检验收益是否集中于极端高换手票。交付 research/helper/5412_task/（report.md+run.py+output.txt，按P2固定表）
+5413. 持有期敏感性：3/5/10/20日持有终值对比，含0.5%成本。交付 research/helper/5413_task/（report.md+run.py+output.txt，按P2固定表）
+5414. 信号日次日开盘买入 vs 次日均价买入的差异。交付 research/helper/5414_task/（report.md+run.py+output.txt，按P2固定表）
+5415. 最近财报不亏过滤的有无对照：冷门池加/不加该过滤的终值与回撤。交付 research/helper/5415_task/（report.md+run.py+output.txt，按P2固定表）
+5416. 随机选股对照组1000次：主线终值落在随机分布的分位数。交付 research/helper/5416_task/（report.md+run.py+output.txt，按P2固定表）
+5417. 纸面跟踪进度表：已跟踪天数/30、逐笔盈亏、与基准差，只记录。交付 research/helper/5417_task/（report.md+run.py+output.txt，按P2固定表）
+5418. 数据缺口修复路线：isST/amount缺口可用的替代源清单与可行性，不编造数据。交付 research/helper/5418_task/（report.md+run.py+output.txt，按P2固定表）
+5419. 本批汇总：5398-5418打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5419_task/（report.md+run.py+output.txt，按P2固定表）
