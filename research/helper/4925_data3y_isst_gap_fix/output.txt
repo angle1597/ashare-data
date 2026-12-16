@@ -1,0 +1,83 @@
+== A. input ==
+data=/home/hatch/workspace/data-3y/ashare_mainboard_daily_20231212_20261211.csv.gz exists=1 size=88038092 sha256=64e1b1694c28490b6a6f72112ba4a1d6ea826df81d35f464fe195be243c8caa1
+snap=/home/hatch/workspace/4033_task/snapshot_2026-12-15.csv exists=1 size=266613 sha256=6d60d2a89adb362ad3bd2fe80a7040f7dec7dc89dab057025214a7f266975d9d
+columns=['date', 'code', 'symbol', 'amount', 'isST', 'turnover', 'source'] total_rows=2319620 date_min=2023-12-12 date_max=2026-12-15 trading_days=729 distinct_symbols=3282
+symbol_prefix_counts={'sh': 1234373, 'sz': 1085247}
+code_prefix3_counts={'000': 431, '001': 123, '002': 942, '003': 42, '600': 779, '601': 229, '603': 623, '605': 113}
+isST_value_counts={0.0: 2216247, 1.0: 87416, nan: 15957}
+funnel: total=2319620 pre_gap_rows<=2026-12-08=2303663 pre_gap_isST_missing=0 gap_rows=15957 gap_isST_missing=15957 gap_amount_missing=15957 gap_turnover_missing=15957
+== B. daily rows / isST around gap ==
+2026-12-01 rows=3193 isST_nn=3193 isST_1=140 isST_0=3053 amount_missing=2 sources={'local_v2_cache': 3193}
+2026-12-02 rows=3192 isST_nn=3192 isST_1=139 isST_0=3053 amount_missing=2 sources={'local_v2_cache': 3192}
+2026-12-03 rows=3193 isST_nn=3193 isST_1=139 isST_0=3054 amount_missing=3 sources={'local_v2_cache': 3193}
+2026-12-04 rows=3193 isST_nn=3193 isST_1=140 isST_0=3053 amount_missing=1 sources={'local_v2_cache': 3193}
+2026-12-07 rows=3193 isST_nn=3193 isST_1=140 isST_0=3053 amount_missing=1 sources={'local_v2_cache': 3193}
+2026-12-08 rows=3192 isST_nn=3192 isST_1=140 isST_0=3052 amount_missing=1 sources={'local_v2_cache': 3192}
+2026-12-09 rows=3192 isST_nn=0 isST_1=0 isST_0=0 amount_missing=3192 sources={'sina_kline': 3192}
+2026-12-10 rows=3192 isST_nn=0 isST_1=0 isST_0=0 amount_missing=3192 sources={'sina_kline': 3192}
+2026-12-11 rows=3191 isST_nn=0 isST_1=0 isST_0=0 amount_missing=3191 sources={'sina_kline': 3191}
+2026-12-14 rows=3191 isST_nn=0 isST_1=0 isST_0=0 amount_missing=3191 sources={'sina_kline': 3191}
+2026-12-15 rows=3191 isST_nn=0 isST_1=0 isST_0=0 amount_missing=3191 sources={'sina_kline': 3191}
+== C. anchor 12-08 vs gap-day code overlap / ffill coverage ==
+anchor_rows=3192 anchor_isST_1=140 anchor_isST_0=3052
+2026-12-09 rows=3192 overlap_anchor=3191 gap_only=['sh603778'] anchor_only_n=1 anchor_only=['sz002717'] ffill_covered_rows=3191 ffill_uncovered_rows=1 ffill_assigned_ST1=139
+2026-12-10 rows=3192 overlap_anchor=3191 gap_only=['sh603778'] anchor_only_n=1 anchor_only=['sz002717'] ffill_covered_rows=3191 ffill_uncovered_rows=1 ffill_assigned_ST1=139
+2026-12-11 rows=3191 overlap_anchor=3190 gap_only=['sh603778'] anchor_only_n=2 anchor_only=['sz000972', 'sz002717'] ffill_covered_rows=3190 ffill_uncovered_rows=1 ffill_assigned_ST1=138
+2026-12-14 rows=3191 overlap_anchor=3190 gap_only=['sh603778'] anchor_only_n=2 anchor_only=['sz002305', 'sz002717'] ffill_covered_rows=3190 ffill_uncovered_rows=1 ffill_assigned_ST1=138
+2026-12-15 rows=3191 overlap_anchor=3190 gap_only=['sh603778'] anchor_only_n=2 anchor_only=['sh600180', 'sz002717'] ffill_covered_rows=3190 ffill_uncovered_rows=1 ffill_assigned_ST1=138
+gap_union_symbols=3192 gap_union_in_anchor=3191 gap_union_not_in_anchor=['sh603778']
+ffill_total_gap_rows=15957 ffill_covered_rows=15952 ffill_uncovered_rows=5
+== D. historical isST transitions (pre-gap, adjacent trading days) ==
+adjacent_pairs=2299682 transitions={'0->0': 2212519, '1->1': 86966, '0->1': 163, '1->0': 34} total_changes=197 change_rate_per_10000_pairs=0.8566 leak_0to1_per_10000=0.7088 exit_1to0_per_10000=0.1478
+year 2023: pairs=41464 0->1=0 1->0=0
+year 2024: pairs=770050 0->1=33 1->0=23
+year 2025: pairs=770878 0->1=40 1->0=9
+year 2026: pairs=717290 0->1=90 1->0=2
+month 01: pairs=191023 0->1=2 1->0=2 changes_per_10000=0.2094
+month 02: pairs=149729 0->1=2 1->0=2 changes_per_10000=0.2671
+month 03: pairs=203863 0->1=7 1->0=3 changes_per_10000=0.4905
+month 04: pairs=197437 0->1=80 1->0=3 changes_per_10000=4.2039
+month 05: pairs=181184 0->1=47 1->0=0 changes_per_10000=2.5940
+month 06: pairs=190943 0->1=1 1->0=10 changes_per_10000=0.5761
+month 07: pairs=219506 0->1=7 1->0=5 changes_per_10000=0.5467
+month 08: pairs=203500 0->1=3 1->0=5 changes_per_10000=0.3931
+month 09: pairs=196958 0->1=5 1->0=3 changes_per_10000=0.4062
+month 10: pairs=165168 0->1=0 1->0=1 changes_per_10000=0.0605
+month 11: pairs=197036 0->1=4 1->0=0 changes_per_10000=0.2030
+month 12: pairs=203335 0->1=5 1->0=0 changes_per_10000=0.2459
+nonadjacent_observed_pairs(suspension_gap)=699 of_which_isST_changed=239
+== E. ffill 5-trading-day window error, measured on pre-gap history ==
+pivot_days=724 pivot_symbols=3282 window_len=5 windows_evaluated=719
+ALL pre-gap windows: windows=719 valid_rows_mean=15897.2 wrong_rows_mean=6.661 wrong_median=2.0 wrong_p90=12.0 wrong_p99=137.4 wrong_max=219 leak_rows_mean=4.588 leak_max=210 false_excl_rows_mean=2.072 false_excl_max=26 stocks_any_wrong_mean=2.519 stocks_any_leak_mean=1.609 windows_with_any_leak=248 (34.49%) windows_with_any_wrong=447 (62.17%)
+year 2023: windows=14 valid_rows_mean=15944.6 wrong_rows_mean=0.000 wrong_median=0.0 wrong_p90=0.0 wrong_p99=0.0 wrong_max=0 leak_rows_mean=0.000 leak_max=0 false_excl_rows_mean=0.000 false_excl_max=0 stocks_any_wrong_mean=0.000 stocks_any_leak_mean=0.000 windows_with_any_leak=0 (0.00%) windows_with_any_wrong=0 (0.00%)
+year 2024: windows=242 valid_rows_mean=15903.8 wrong_rows_mean=5.372 wrong_median=1.0 wrong_p90=9.0 wrong_p99=109.2 wrong_max=155 leak_rows_mean=3.657 leak_max=155 false_excl_rows_mean=1.715 false_excl_max=23 stocks_any_wrong_mean=2.198 stocks_any_leak_mean=1.326 windows_with_any_leak=73 (30.17%) windows_with_any_wrong=158 (65.29%)
+year 2025: windows=243 valid_rows_mean=15854.9 wrong_rows_mean=6.247 wrong_median=1.0 wrong_p90=9.0 wrong_p99=128.7 wrong_max=163 leak_rows_mean=4.416 leak_max=147 false_excl_rows_mean=1.831 false_excl_max=26 stocks_any_wrong_mean=2.391 stocks_any_leak_mean=1.597 windows_with_any_leak=87 (35.80%) windows_with_any_wrong=143 (58.85%)
+year 2026: windows=220 valid_rows_mean=15933.5 wrong_rows_mean=8.959 wrong_median=3.0 wrong_p90=14.0 wrong_p99=187.5 wrong_max=219 leak_rows_mean=6.095 leak_max=210 false_excl_rows_mean=2.864 false_excl_max=23 stocks_any_wrong_mean=3.173 stocks_any_leak_mean=2.036 windows_with_any_leak=88 (40.00%) windows_with_any_wrong=146 (66.36%)
+December-start windows: windows=60 valid_rows_mean=15873.9 wrong_rows_mean=1.617 wrong_median=0.0 wrong_p90=5.1 wrong_p99=9.0 wrong_max=9 leak_rows_mean=1.217 leak_max=7 false_excl_rows_mean=0.400 false_excl_max=4 stocks_any_wrong_mean=0.567 stocks_any_leak_mean=0.417 windows_with_any_leak=23 (38.33%) windows_with_any_wrong=23 (38.33%)
+2026 windows: windows=220 valid_rows_mean=15933.5 wrong_rows_mean=8.959 wrong_median=3.0 wrong_p90=14.0 wrong_p99=187.5 wrong_max=219 leak_rows_mean=6.095 leak_max=210 false_excl_rows_mean=2.864 false_excl_max=23 stocks_any_wrong_mean=3.173 stocks_any_leak_mean=2.036 windows_with_any_leak=88 (40.00%) windows_with_any_wrong=146 (66.36%)
+last60 windows: windows=60 valid_rows_mean=15943.3 wrong_rows_mean=2.517 wrong_median=1.0 wrong_p90=7.1 wrong_p99=12.0 wrong_max=12 leak_rows_mean=1.350 leak_max=8 false_excl_rows_mean=1.167 false_excl_max=8 stocks_any_wrong_mean=0.933 stocks_any_leak_mean=0.467 windows_with_any_leak=25 (41.67%) windows_with_any_wrong=31 (51.67%)
+worst_window start=2026-04-28 wrong_rows=219 leak_rows=209 false_excl_rows=10 stocks_any_wrong=58
+worst_window start=2026-04-29 wrong_rows=218 leak_rows=210 false_excl_rows=8 stocks_any_wrong=48
+worst_window start=2026-04-27 wrong_rows=196 leak_rows=189 false_excl_rows=7 stocks_any_wrong=65
+worst_window start=2025-04-28 wrong_rows=163 leak_rows=143 false_excl_rows=20 stocks_any_wrong=47
+worst_window start=2025-04-25 wrong_rows=161 leak_rows=147 false_excl_rows=14 stocks_any_wrong=57
+horizon t+1: pairs=2299682 mismatch_stocks_mean=0.272 leak_stocks_mean=0.225 mismatch_rate=0.000086
+horizon t+2: pairs=2296003 mismatch_stocks_mean=0.802 leak_stocks_mean=0.572 mismatch_rate=0.000252
+horizon t+3: pairs=2292358 mismatch_stocks_mean=1.331 leak_stocks_mean=0.918 mismatch_rate=0.000419
+horizon t+4: pairs=2288754 mismatch_stocks_mean=1.861 leak_stocks_mean=1.264 mismatch_rate=0.000585
+horizon t+5: pairs=2285177 mismatch_stocks_mean=2.391 leak_stocks_mean=1.609 mismatch_rate=0.000752
+expected_ffill_error_for_gap: wrong_rows_mean=6.661 leak_rows_mean=4.588 false_excl_rows_mean=2.072 (per 5-day window, universe ~anchor size; December-start wrong_rows_mean=1.617 leak_rows_mean=1.217)
+== F. name snapshot 12-15 vs anchor 12-08 isST (NOT same-day truth) ==
+snap_columns=['date', 'symbol', 'name', 'name_has_ST', 'fetch_ts', 'source'] snap_rows=3191 snap_dates=['2026-12-15'] name_has_ST_1=139 name_has_ST_0=3052 fetch_ts_min=2026-12-15T06:37:15+08:00 fetch_ts_max=2026-12-15T06:38:30+08:00 sources=['sina_hq_name_snapshot']
+overlap_snap_anchor=3190 snap_only_symbols=['sh603778'] anchor_only_n=2 anchor_only=['sz002305', 'sz002717']
+confusion_vs_anchor: both_ST=138 snap_ST_anchor_nonST=0 snap_nonST_anchor_ST=0 both_nonST=3052 agreement=1.000000 agreement_pct=100.0000% mismatches=0
+snap_vs_gap1215: snap_rows=3191 gap1215_rows=3191 overlap=3190 snap_not_in_gap1215=['sh600180'] gap1215_not_in_snap=['sz002305']
+snapshot_coverage_of_gap_rows=3190/15957=0.1999 (only 2026-12-15; 12-09/10/11/14 have no snapshot in this file)
+shadow_union_exclusion_1215_ST_count=139 intersection_ST_count=137 ffill_only_ST=138 snap_only_ST=138
+same_day_overlap_days_between_snapshot_and_PIT_isST=0 (snapshot 12-15, PIT isST ends 12-08) -> equivalence unverified; disagreement conflates real 5-day transitions + definition diff
+== G. verdict inputs ==
+gap_rows=15957 gap_days=5 pit_isST_post_1208_rows=0
+route_a_ffill: covered=15952/15957 expected_wrong_rows_mean=6.661 expected_leak_rows_mean=4.588 windows_with_any_leak_pct=34.49%
+route_b_name_snapshot: covers_1_of_5_gap_days agreement_vs_anchor_pct=100.0000% same_day_truth_days=0 equivalence=unverified
+route_c_fail_closed: HOLD formal paper 62/548/632 stays 0/30 until PIT backfill or equivalence criteria met
+formal_pass=0 trials=0 trades=0
