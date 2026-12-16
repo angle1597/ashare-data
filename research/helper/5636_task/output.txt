@@ -1,0 +1,16 @@
+5636 548新鲜披露源接通核查 (formal_pass=0, 不新扫阈值)
+local_file /home/hatch/workspace/18w-work/data/fin_bs.csv.gz exists=True size=3961269
+local_file /home/hatch/workspace/18w-work/data/fin_bs.parquet exists=True size=4296161
+local_file /home/hatch/workspace/ashare-data/research/data/cache_fin_bs.parquet exists=True size=4296161
+fin_bs_csv rows=110761 pubDate_min=2018-04-04 pubDate_max=2026-11-02 statDate_max=2026-09-30
+rows_pubDate_gt_2026-11-02=0
+pubDate_by_month_2026-08..: [('2026-08', 3175), ('2026-09', 4), ('2026-10', 3200), ('2026-11', 1)]
+rows_statDate_2026-09-30=3196
+parquet_content_check=未核实(本地无pyarrow;仅文件存在/大小见上,不宣称与csv.gz逐行一致)
+repo_status=200 full_name=angle1597/ashare-data pushed_at=2026-12-16T22:06:03Z default_branch=main size_kb=889654
+repo_new_commit_content=未核实(本项只做get-repo小查,未拉提交/文件内容;pushed_at新不等于含2026-11-02后fin_bs披露)
+freeze_1: 548纸面HOLD 0/30 (5631账本counted=0, 本项不改账本)
+freeze_2: 本地fin_bs pubDate_max=2026-11-02, 其后0行 -> 无新鲜披露可生成新信号, 不以旧披露补信号/不回填
+freeze_3: 信号statDate月份∈{3,6,9}(冻结口径), 下一合格窗2027Q1(既有记录5626§5/5631); 具体披露日未核实
+freeze_4: 解冻条件=新鲜披露源接通且出现pubDate>2026-11-02的合格季报披露, 再按协议向前append; 此前fail-closed HOLD
+结论: 本地新鲜披露源未接通(最新2026-11-02), 远程新推送内容未核实, 548维持HOLD 0/30至2027Q1窗; formal_pass=0
