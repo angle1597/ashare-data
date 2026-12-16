@@ -1,0 +1,28 @@
+panel T=1500 N=3446 2020-09-28..2026-12-08 prev_close=2020-12-31
+window anchor 2021-01-04..2026-11-30 days=1431
+FUNNEL panel_syms=3446 main_prefix=3446 nonmain=0 ALL_avgN=3155.4 ST_avg=126.8 price_lt3_avg=228.8 bad25_avg=0.02 bad_stock_days=25 survivor=3194 disappeared_proxy=252 (非官方退市名单)
+VAR ALL_incl_delisted        gross=1.3631 net025/05/1=1.3227/1.2836/1.2087 mdd=-0.3080 avgN=3155 empty=0 driftTO=0.00840 gross_in_band141_144=False net05_in_band141_144=False gap_gross_to_band_low_pp=+4.69
+VAR price3_sameday           gross=1.5644 net025/05/1=1.5180/1.4729/1.3868 mdd=-0.2946 avgN=2927 empty=0 driftTO=0.00842 gross_in_band141_144=False net05_in_band141_144=False gap_gross_to_band_low_pp=-15.44
+VAR price3_lag1_PIT          gross=1.3644 net025/05/1=1.3239/1.2847/1.2097 mdd=-0.3045 avgN=2926 empty=0 driftTO=0.00841 gross_in_band141_144=False net05_in_band141_144=False gap_gross_to_band_low_pp=+4.56
+VAR FILT_sameday_nonST_p3    gross=1.5205 net025/05/1=1.4756/1.4320/1.3487 mdd=-0.2963 avgN=2861 empty=0 driftTO=0.00838 gross_in_band141_144=False net05_in_band141_144=True gap_gross_to_band_low_pp=-11.05
+VAR FILT_lag1_PIT            gross=1.3424 net025/05/1=1.3028/1.2644/1.1909 mdd=-0.3051 avgN=2861 empty=0 driftTO=0.00837 gross_in_band141_144=False net05_in_band141_144=False gap_gross_to_band_low_pp=+6.76
+VAR PIT_lag1_hist120         gross=1.3524 net025/05/1=1.3145/1.2777/1.2071 mdd=-0.3026 avgN=2727 empty=57 driftTO=0.00794 gross_in_band141_144=False net05_in_band141_144=False gap_gross_to_band_low_pp=+5.76
+VAR ALL_survivor_only        gross=1.4497 net025/05/1=1.4070/1.3657/1.2865 mdd=-0.2972 avgN=3074 empty=0 driftTO=0.00834 gross_in_band141_144=False net05_in_band141_144=False gap_gross_to_band_low_pp=-3.97
+VAR nonST_only_sameday       gross=1.3812 net025/05/1=1.3407/1.3014/1.2263 mdd=-0.3033 avgN=3029 empty=0 driftTO=0.00831 gross_in_band141_144=False net05_in_band141_144=False gap_gross_to_band_low_pp=+2.88
+VAR ST_only_sameday          gross=0.7750 net025/05/1=0.7482/0.7222/0.6730 mdd=-0.7022 avgN=127 empty=0 driftTO=0.00986 gross_in_band141_144=False net05_in_band141_144=False gap_gross_to_band_low_pp=+63.50
+ANCHOR ALL gross=1.3631 vs5399锚窗1.3631 diff=-0.000031 FILT_net05=1.4320 vs1.4320 diff=+0.000023
+INBAND141_144 [('FILT_sameday_nonST_p3', 'net05', 1.432023403582188)] (仅此列落带; 其余口径毛/净05均不在带)
+DECOMP survivor log=0.0616 pp=+8.66
+DECOMP ST log(nonST/ALL)=0.0132 ST_only_gross=0.7750
+DECOMP price3_sameday_selection log(price3_sameday/price3_lag1)=0.1368 log(price3_lag1/ALL)=0.0009
+DECOMP FILT log(FILT_sameday/ALL)=0.1093 log(FILT_lag1/ALL)=-0.0153 log(PIT_hist120/ALL)=-0.0079
+DECOMP cost ALL net05/gross=0.9417
+YEARLY ALL_incl_delisted 2021=1.2537 2022=0.9444 2023=1.0278 2024=1.0167 2025=1.3058 2026=0.8438 | 2021-23=1.2168 2024-26=1.1202 weekly_n=303 t=0.6168
+YEARLY FILT_sameday_nonST_p3 2021=1.2586 2022=0.9592 2023=1.0522 2024=1.0509 2025=1.3272 2026=0.8582 | 2021-23=1.2702 2024-26=1.1971 weekly_n=303 t=0.8378
+YEARLY PIT_lag1_hist120 2021=1.2251 2022=0.9384 2023=1.0421 2024=1.0193 2025=1.3072 2026=0.8472 | 2021-23=1.1981 2024-26=1.1288 weekly_n=303 t=0.6140
+YEARLY ALL_survivor_only 2021=1.2616 2022=0.9517 2023=1.0452 2024=1.0362 2025=1.3163 2026=0.8470 | 2021-23=1.2549 2024-26=1.1552 weekly_n=303 t=0.7427
+POOL 62_burstday basket_median_net05=2.7307 ratio_vs_ALL_gross=2.0033 ratio_vs_ALL_net05=2.1274 diff_pp_vs_ALL_net05=+144.71 (篮子中位vs等权终值口径不可直接比: 种子抽样中位/单仓顺序或8槽/空仓现金/事件窗与持仓期均不同, 比值仅记账对照)
+POOL 548_qturn_lowcold basket_median_net05=1.9259 ratio_vs_ALL_gross=1.4129 ratio_vs_ALL_net05=1.5004 diff_pp_vs_ALL_net05=+64.23 (篮子中位vs等权终值口径不可直接比: 种子抽样中位/单仓顺序或8槽/空仓现金/事件窗与持仓期均不同, 比值仅记账对照)
+POOL 632_bidincseq_lowcold basket_median_net05=1.5274 ratio_vs_ALL_gross=1.1206 ratio_vs_ALL_net05=1.1900 diff_pp_vs_ALL_net05=+24.38 (篮子中位vs等权终值口径不可直接比: 种子抽样中位/单仓顺序或8槽/空仓现金/事件窗与持仓期均不同, 比值仅记账对照)
+CAVEAT 粗复权|单日|>25%剔成分、分红未精确复权、消失代理非官方退市名单、旧锚1.41-1.44原始成分未核实、净成本为漂移换手模型非真实成交、62/548/632中位沿冻结未在本脚本重跑
+formal_pass=0 (K2基线多口径重算+同表对照,只审计,无新候选,不报过线)
