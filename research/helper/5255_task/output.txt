@@ -1,0 +1,83 @@
+panel T=1500 N=3446 2020-09-28..2026-12-08 audit Dec two smallest-margin percentile-perturbation sensitivity
+REPLICA5250 dec_daily=[5, 2, 3, 0, 1, 3] total=14 distinct=9
+REPLICA5250 first9 Pr/Pa/Po_med=(0.6734, 0.1139, 0.1245) expect=(0.6734, 0.1139, 0.1245)
+REPLICA5250 excess5 Pr/Pa/Po_med=(0.6582, 0.1633, 0.059) expect=(0.6582, 0.1633, 0.059)
+REPLICA5250 all14 Pr/Pa/Po_med=(0.6658, 0.1313, 0.1195) expect=(0.6658, 0.1313, 0.1195)
+REPLICA5250 all14 smallest min_margins: 2026-12-03 sz001223 +0.0043 ; 2026-12-08 sh603900 +0.0044 ; 2026-12-02 sz001234 +0.0137
+
+TARGET 2026-12-03 sz001223 bind=Po Pr/Pa/Po=(0.8537, 0.1297, 0.1957) elig_n=2833 cand_n=3 expect5250=(0.8537, 0.1297, 0.1957, 2833, 3)
+  margins mR=+0.2537 mA=+0.0703 mO=+0.0043 min=+0.0043(Po) close=33.5300
+  leg Pr: raw=0.020700 P=0.853689 rank0=2418 rank1=2419/2833 bound_rank0=1700 bound_rank1=1701 dist_ranks=718 margin=+0.253689 margin_steps=718.70 step1/n=0.000353 flip_k=719 flip_pct_shift=0.253795 ties_exact=1
+  leg Pa: raw=369215.770295 P=0.129721 rank0=367 rank1=368/2833 bound_rank0=566 bound_rank1=567 dist_ranks=199 margin=+0.070279 margin_steps=199.10 step1/n=0.000353 flip_k=200 flip_pct_shift=0.070597 ties_exact=1
+  leg Po: raw=-0.319464 P=0.195729 rank0=554 rank1=555/2833 bound_rank0=566 bound_rank1=567 dist_ranks=12 margin=+0.004271 margin_steps=12.10 step1/n=0.000353 flip_k=13 flip_pct_shift=0.004589 ties_exact=1
+  BIND Po raw=-0.319464 bound_val(rank0=566,sh603050)=-0.317678 gap_to_bound=+0.001786 first_fail_val(rank0=567,sz002614)=-0.317634 gap_to_first_fail=+0.001830
+    off60读法: 相对60日高回撤 -31.9464%; 边界名次回撤 -31.7678%; 首个失败名次 -31.7634%; 原始距离到首个失败 +0.1830pp
+    neighbor adverse k=1: rank0=555 sym=sh600228 raw=-0.319456 gap=+0.000009 P=0.196082 pass=True
+    neighbor adverse k=5: rank0=559 sym=sz000751 raw=-0.318095 gap=+0.001369 P=0.197494 pass=True
+    neighbor adverse k=12: rank0=566 sym=sh603050 raw=-0.317678 gap=+0.001786 P=0.199965 pass=True
+    neighbor adverse k=13: rank0=567 sym=sz002614 raw=-0.317634 gap=+0.001830 P=0.200318 pass=False
+  [rank perturbation adverse direction +k: k -> P' pass?]
+    k= 0 rank0=554 P'=0.195729 margin'=+0.004271 pass=True
+    k= 1 rank0=555 P'=0.196082 margin'=+0.003918 pass=True
+    k= 2 rank0=556 P'=0.196435 margin'=+0.003565 pass=True
+    k= 3 rank0=557 P'=0.196788 margin'=+0.003212 pass=True
+    k= 5 rank0=559 P'=0.197494 margin'=+0.002506 pass=True
+    k= 8 rank0=562 P'=0.198553 margin'=+0.001447 pass=True
+    k=10 rank0=564 P'=0.199259 margin'=+0.000741 pass=True
+    k=11 rank0=565 P'=0.199612 margin'=+0.000388 pass=True
+    k=12 rank0=566 P'=0.199965 margin'=+0.000035 pass=True
+    k=13 rank0=567 P'=0.200318 margin'=-0.000318 pass=False
+    k=14 rank0=568 P'=0.200671 margin'=-0.000671 pass=False
+    k=15 rank0=569 P'=0.201024 margin'=-0.001024 pass=False
+    k=20 rank0=574 P'=0.202789 margin'=-0.002789 pass=False
+  [percentile-point perturbation] continuous flip iff adverse delta>0.004271; discrete rank steps: dist=12 steps=0.004236 still pass, flip_k=13 steps=0.004589 flip; margin as % of elig=0.4271% dist/n=0.4236%
+    delta=0.0010 P'=0.196729 pass=True
+    delta=0.0020 P'=0.197729 pass=True
+    delta=0.0030 P'=0.198729 pass=True
+    delta=0.0040 P'=0.199729 pass=True
+    delta=0.0043 P'=0.200029 pass=False
+    delta=0.0044 P'=0.200129 pass=False
+    delta=0.0050 P'=0.200729 pass=False
+    delta=0.0100 P'=0.205729 pass=False
+  [elig_n perturbation rank-fixed] n=2833 min_n_still_pass=2773 headroom_remove=60 (删61只且rank不变则翻转; 加elig使P降恒有利)
+  other legs flip_k: Pr dist=718 flip_k=719 margin=+0.2537 ; Pa dist=199 flip_k=200 margin=+0.0703
+
+TARGET 2026-12-08 sh603900 bind=Pr Pr/Pa/Po=(0.6044, 0.1618, 0.1001) elig_n=2822 cand_n=3 expect5250=(0.6044, 0.1618, 0.1001, 2822, 3)
+  margins mR=+0.0044 mA=+0.0382 mO=+0.0999 min=+0.0044(Pr) close=5.0500
+  leg Pr: raw=-0.052533 P=0.604359 rank0=1705 rank1=1706/2822 bound_rank0=1693 bound_rank1=1694 dist_ranks=12 margin=+0.004359 margin_steps=12.30 step1/n=0.000354 flip_k=13 flip_pct_shift=0.004607 ties_exact=1
+  leg Pa: raw=415847.150410 P=0.161765 rank0=456 rank1=457/2822 bound_rank0=563 bound_rank1=564 dist_ranks=107 margin=+0.038235 margin_steps=107.90 step1/n=0.000354 flip_k=108 flip_pct_shift=0.038271 ties_exact=1
+  leg Po: raw=-0.384146 P=0.100106 rank0=282 rank1=283/2822 bound_rank0=563 bound_rank1=564 dist_ranks=281 margin=+0.099894 margin_steps=281.90 step1/n=0.000354 flip_k=282 flip_pct_shift=0.099929 ties_exact=1
+  BIND Pr raw=-0.052533 bound_val(rank0=1693,sh601069)=-0.053218 gap_to_bound=-0.000685 first_fail_val(rank0=1692,sz002034)=-0.053425 gap_to_first_fail=-0.000892
+    r20读法: 20日涨幅 -5.2533%; 边界名次涨幅 -5.3218%; 首个失败名次 -5.3425%; 原始距离到首个失败 -0.0892pp
+    neighbor adverse k=1: rank0=1704 sym=sz002472 raw=-0.052619 gap=-0.000086 P=0.604004 pass=True
+    neighbor adverse k=5: rank0=1700 sym=sh603328 raw=-0.052783 gap=-0.000250 P=0.602587 pass=True
+    neighbor adverse k=12: rank0=1693 sym=sh601069 raw=-0.053218 gap=-0.000685 P=0.600106 pass=True
+    neighbor adverse k=13: rank0=1692 sym=sz002034 raw=-0.053425 gap=-0.000892 P=0.599752 pass=False
+  [rank perturbation adverse direction -k: k -> P' pass?]
+    k= 0 rank0=1705 P'=0.604359 margin'=+0.004359 pass=True
+    k= 1 rank0=1704 P'=0.604004 margin'=+0.004004 pass=True
+    k= 2 rank0=1703 P'=0.603650 margin'=+0.003650 pass=True
+    k= 3 rank0=1702 P'=0.603296 margin'=+0.003296 pass=True
+    k= 5 rank0=1700 P'=0.602587 margin'=+0.002587 pass=True
+    k= 8 rank0=1697 P'=0.601524 margin'=+0.001524 pass=True
+    k=10 rank0=1695 P'=0.600815 margin'=+0.000815 pass=True
+    k=11 rank0=1694 P'=0.600461 margin'=+0.000461 pass=True
+    k=12 rank0=1693 P'=0.600106 margin'=+0.000106 pass=True
+    k=13 rank0=1692 P'=0.599752 margin'=-0.000248 pass=False
+    k=14 rank0=1691 P'=0.599398 margin'=-0.000602 pass=False
+    k=15 rank0=1690 P'=0.599043 margin'=-0.000957 pass=False
+    k=20 rank0=1685 P'=0.597271 margin'=-0.002729 pass=False
+  [percentile-point perturbation] continuous flip iff adverse delta>0.004359; discrete rank steps: dist=12 steps=0.004252 still pass, flip_k=13 steps=0.004607 flip; margin as % of elig=0.4359% dist/n=0.4252%
+    delta=0.0010 P'=0.603359 pass=True
+    delta=0.0020 P'=0.602359 pass=True
+    delta=0.0030 P'=0.601359 pass=True
+    delta=0.0040 P'=0.600359 pass=True
+    delta=0.0043 P'=0.600059 pass=True
+    delta=0.0044 P'=0.599959 pass=False
+    delta=0.0050 P'=0.599359 pass=False
+    delta=0.0100 P'=0.594359 pass=False
+  [elig_n perturbation rank-fixed] n=2822 max_n_still_pass=2842 headroom_add=20 (加21只且rank不变则翻转; 删elig使P升恒有利)
+  other legs flip_k: Pa dist=107 flip_k=108 margin=+0.0382 ; Po dist=281 flip_k=282 margin=+0.0999
+
+NOTE audit only; rank perturbation is ceteris-paribus arithmetic on frozen percentile definition, NOT a simulated data revision/filter; raw gaps are that-day elig neighbor distances; name not in panel = 未核实; 12-08 T+1 needs 12-09 = 未核实
+formal_pass=0 新增试验=0 (只审计;不改冻结/不立过滤/未做五线判定,不报过线) 62纸面HOLD 0/30
