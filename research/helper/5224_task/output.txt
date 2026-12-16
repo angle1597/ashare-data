@@ -1,0 +1,53 @@
+ENGINE current_python=/usr/bin/python3 pyarrow_available=False
+ENGINE reexec_with_existing_venv=/home/hatch/workspace/goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/.venv/bin/python (no install, no network)
+ENGINE current_python=/home/hatch/workspace/goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/.venv/bin/python pyarrow_available=True
+ENGINE pyarrow=26.0.1 pandas=3.1.2 numpy=2.5.5
+ENGINE module_fastparquet_available=False
+ENGINE module_polars_available=False
+ENGINE module_duckdb_available=False
+ENGINE venv=/home/hatch/workspace/goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/.venv/bin/python exists=True pyarrow_pkg_on_disk=True
+ENGINE venv=/home/hatch/workspace/expert-lane-B/venv/bin/python exists=True pyarrow_pkg_on_disk=True
+ENGINE venv=/home/hatch/workspace/bilibili-distill/.venv/bin/python exists=True pyarrow_pkg_on_disk=False
+
+DEC_FILE /home/hatch/workspace/.crawl-tmp/run/ann/data/ann_202612.parquet size=532819 mtime=2026-12-16 08:34:35 rows=16643 cols=['art_code', 'code', 'name', 'title', 'type_name', 'type_code', 'notice_date', 'display_time', 'ei_time', 'source']
+DEC source_counts={'em': 8340, 'cninfo': 8303} notice_date 2026-12-07..2026-12-17 notice_2026-12-01_to_06_rows=0
+DEC notice_date_counts={'2026-12-07': 106, '2026-12-08': 1996, '2026-12-09': 2032, '2026-12-10': 2074, '2026-12-11': 1756, '2026-12-12': 2965, '2026-12-13': 1, '2026-12-14': 189, '2026-12-15': 3319, '2026-12-16': 1955, '2026-12-17': 250}
+DEC col=art_code null=0 nunique=16643
+DEC col=code null=0 nunique=1939
+DEC col=name null=0 nunique=1971
+DEC col=title null=0 nunique=15084
+DEC col=type_name null=0 nunique=467
+DEC col=type_code null=0 nunique=894
+DEC col=notice_date null=0 nunique=11
+DEC col=display_time null=0 nunique=7508
+DEC col=ei_time null=8303 nunique=3728
+DEC col=source null=0 nunique=2
+DEC raw_title_kw zhongbiao=38 zhongda_hetong=10 zengchi_plan=70 union_rows=116 by_source={'em': 58, 'cninfo': 58} (raw title hits only, NOT classified, NOT 632 sequence triggers)
+
+SCHEMA dec_cols=['art_code', 'code', 'name', 'title', 'type_name', 'type_code', 'notice_date', 'display_time', 'ei_time', 'source']
+SCHEMA nov_raw_cols=['art_code', 'code', 'name', 'title', 'type_name', 'type_code', 'notice_date', 'display_time', 'ei_time', 'source'] rows=15914 source={'em': 15914} ei_time_null=0 notice 2026-11-02..2026-11-30
+SCHEMA identical=True
+FIELDS ann_py_emits=['art_code', 'code', 'display_time', 'ei_time', 'name', 'notice_date', 'source', 'title', 'type_code', 'type_name']
+FIELDS classify_reads=['art_code', 'code', 'display_time', 'ei_time', 'name', 'notice_date', 'source', 'title', 'type_code', 'type_name'] missing_from_ann=[]
+FIELDS classify_match_uses_type_name=True (match(title, tname) body is title-keyword only; cninfo type_name empty is harmless)
+PATH classify_glob=data_raw/ann_raw_*.parquet ann_file_basename=ann_202612.parquet ym_slice_ann='12.par' ym_slice_expected='202612' (direct feed breaks ym; needs rename/copy to data_raw/ann_raw_202612.parquet)
+PARSE_TS source=em ei_time='2026-12-09 17:11:57:000' -> ('2026-12-09 17:11:57', 'ei_time')
+PARSE_TS source=cninfo ei_time=nan -> CRASH AttributeError: 'float' object has no attribute 'strip' (classify.py as-is cannot ingest cninfo rows; historical raw was em-only, ei_time never null)
+DEDUP art_code+code_dup_rows=0 code+title_dup_rows=250 code+normtitle_dup_rows=7214 code+normtitle_both_sources_groups=6964 (em+cninfo same announcement survives classify dedup -> double-count risk)
+
+CALENDAR classify_source=~/workspace/18w-work/data/cache_full5_v2.npz[days] n=1500 2020-09-28..2026-12-08 tail=['2026-12-02', '2026-12-03', '2026-12-04', '2026-12-07', '2026-12-08']
+CALENDAR pkg_trading_days_txt n=1500 2020-09-28..2026-12-08 same_end=True
+CALENDAR alt_npz /home/hatch/workspace/helper942/cache_full5_v3_ext.npz n=1503 2020-09-28..2026-12-11
+CALENDAR alt_npz /home/hatch/workspace/helper2679/cache_full5_v2_plus_20261209_20261214.npz n=1504 2020-09-28..2026-12-14
+CALENDAR alt_npz /home/hatch/workspace/18w-work/data/cache_full5_9y.npz n=2167 2018-01-02..2026-12-08
+CALENDAR daily_gap_file /home/hatch/workspace/data-3y/gap_20261214.csv rows=3191 dates=['2026-12-14']
+CALENDAR daily_gap_file /home/hatch/workspace/data-3y/gap_20261215.csv rows=3191 dates=['2026-12-15']
+CALENDAR daily_gap_file /home/hatch/workspace/data-3y/gap_20261216.csv rows=3189 dates=['2026-12-16']
+CALENDAR locally_observed_trading_days_after_2026-12-08=['2026-12-09', '2026-12-10', '2026-12-11', '2026-12-14', '2026-12-15', '2026-12-16'] (09-11 from helper2679 npz days; 14-16 from data-3y gap csvs; 12-12/13 weekend)
+SIGNAL_SIM old_calendar_to_2026-12-08 sig_none=14565/16643 kw_sig_none=92/116 buckets={'post': 15595, 'pre': 1030, 'intra': 18} sig_max=2026-12-08
+SIGNAL_SIM extended_observed_to_2026-12-16 sig_none=257/16643 kw_sig_none=4/116 buckets={'post': 9925, 'pre': 6681, 'intra': 37} sig_max=2026-12-16
+
+CHAIN finalize_glob_includes_yearly_shards=True finalize_missing_hardcoded_to_2026-11-30=True (rerun as-is would concat monthly+yearly parquet and misreport missing days)
+CHAIN classify_writes=classified/ann_classified_YYYYMM.parquet(zstd)+coverage_by_month.csv csv_year_shards_via=finalize.py
+
+SUMMARY formal_pass=0 dec_rows=16643 notice=2026-12-07..2026-12-17 missing_notice_12-01_to_06 schema_identical=True classify_as_is_crashes_on_cninfo_nan_ei_time=True old_calendar_sig_none=14565/16643 extended_to_12-16_sig_none=257/16643 feasible_only_after_fixes paper_632=0/30 HOLD
