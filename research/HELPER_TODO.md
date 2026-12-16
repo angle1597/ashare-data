@@ -6309,8 +6309,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5652. 本批汇总：5648-5651打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5652_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 06:32 5648-5651全打勾无新过线62/548/632纸面HOLD 0/30 DAILY已更新,formal_pass=0（5652_task）
 
 ## 续写 5653-5657（2026-12-17 06:32，实证续批）
-5653. 09:32实采补丁合入前验收：5648补丁对5638源的合入清单/回滚与真抓前置条件核对，只验收不真抓。交付 research/helper/5653_task/（report.md+run.py+output.txt，按P2固定表）
-5654. 深市isST推断法沪市缺口边界实证：5649推断法不可迁移沪市的量化边界与amount/turnover替代源清单，只读不回填不解冻。交付 research/helper/5654_task/（report.md+run.py+output.txt，按P2固定表）
-5655. 632 classified残余10条与12-01~06缺口实证：残余signal_date空缺逐条与raw缺口日补数路径，只读不写源表。交付 research/helper/5655_task/（report.md+run.py+output.txt，按P2固定表）
-5656. 沪市戴摘帽公告源小闭环探活：上交所/巨潮公告检索5只沪市样本查戴摘帽公告日期字段，403/429立停，不回填不解冻。交付 research/helper/5656_task/（report.md+run.py+output.txt，按P2固定表）
-5657. 本批汇总：5653-5656打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5657_task/（report.md+run.py+output.txt，按P2固定表）
+5653. 09:32实采补丁合入前验收：5648补丁对5638源的合入清单/回滚与真抓前置条件核对，只验收不真抓。交付 research/helper/5653_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 06:41 合入前验收36/36,2hunk+26/-2锚点唯一对应反向patch精确回滚,补丁未合入接口可达性未核实未实测不计30腿,formal_pass=0（5653_task）
+5654. 深市isST推断法沪市缺口边界实证：5649推断法不可迁移沪市的量化边界与amount/turnover替代源清单，只读不回填不解冻。交付 research/helper/5654_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 06:41 深市推断法不可迁移沪市,沪市缺口10190行(53.22%)无日期源0/10190,amount/turnover全空无已核实替代源HOLD维持,formal_pass=0（5654_task）
+5655. 632 classified残余10条与12-01~06缺口实证：残余signal_date空缺逐条与raw缺口日补数路径，只读不写源表。交付 research/helper/5655_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 06:41 残余10条为5则12-17披露公告双源行(632仅泰嘉增持1则2行)卡缺下一交易日日线,12-01~06 raw逐日0行补数五步未执行源表零写入,formal_pass=0（5655_task）
+5656. 沪市戴摘帽公告源小闭环探活：上交所/巨潮公告检索5只沪市样本查戴摘帽公告日期字段，403/429立停，不回填不解冻。交付 research/helper/5656_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 06:41 巨潮公告检索为沪市戴摘帽日期首个可达源5/5、403/429命中0、58行时间全非空,但漏检1/5且公告日≠生效日未核实不回填HOLD维持,formal_pass=0（5656_task）
+5657. 本批汇总：5653-5656打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5657_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 06:41 5653-5656全打勾无新过线62/548/632纸面HOLD 0/30 DAILY已更新,formal_pass=0（5657_task）
+
+## 续写 5658-5662（2026-12-17 06:41，实证续批）
+5658. 09:32真抓前置环境核查：5653前置条件逐项实核（env SNAP_RECORD_TYPE未设/窗口门控/写入口缺口），盘前只核查不真抓。交付 research/helper/5658_task/（report.md+run.py+output.txt，按P2固定表）
+5659. 巨潮沪市戴摘帽语义核对：5656样本公告日vs生效日逐条核对+600053漏检补查路径，403/429立停，不回填不解冻。交付 research/helper/5659_task/（report.md+run.py+output.txt，按P2固定表）
+5660. amount/turnover替代源小闭环探活：5654清单挑一源5只样本探活缺口期字段，403/429立停，不回填不解冻。交付 research/helper/5660_task/（report.md+run.py+output.txt，按P2固定表）
+5661. 632 raw补数第一步验收：5655五步之回填12-01~07的workflow/脚本输入与验收标准核对，只验收不执行回填。交付 research/helper/5661_task/（report.md+run.py+output.txt，按P2固定表）
+5662. 本批汇总：5658-5661打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5662_task/（report.md+run.py+output.txt，按P2固定表）
