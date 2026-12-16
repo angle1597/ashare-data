@@ -1,0 +1,15 @@
+WINDOW_EVIDENCE 548 script=2021-01-04..2026-11-30 report_verbatim=True prereg_verbatim=True
+WINDOW_EVIDENCE 632 script=2021-01-04..2026-11-30 report_verbatim=False prereg_verbatim=False
+panel T=1500 N=3446 2020-09-28..2026-12-08 main_syms=3446
+POOL 548 window=2021-01-04..2026-11-30 days=1431 prev_close=2020-12-31 EW_ALL_gross=1.3631 (full 1.363069) mdd=-0.3080 avgN=3155 empty_days=0 driftTO_day=0.00840 net_c0.25%=1.3227 net_c0.5%=1.2836 net_c1%=1.2087
+POOL 548 YEARLY 2021=1.2537 2022=0.9444 2023=1.0278 2024=1.0167 2025=1.3058 2026=0.8438 | SEG 2021-2023=1.2168 2024-2026=1.1202 | WEEKLY n=303 t=0.6168
+POOL 548 EXCESS term_recorded_net05=1.9259 (153事件/约29笔顺序不重叠,p10=1.7610) vs EW_gross=1.3631: ratio=1.4129 rel_excess=+41.29% term_diff_pp=+56.28 | vs EW_net05=1.2836: ratio=1.5004 rel_excess=+50.04% term_diff_pp=+64.23 (净对净敏感性,暴露口径仍不同)
+POOL 548 SEG_EXCESS recorded_basket_seg=1.3065/1.4433 vs EW_seg=1.2168/1.1202: ratio21-23=1.0737 ratio24-26=1.2884 (篮子两段为入场年子集复利,非日历净值分段,仅算术对照) | recorded_random_median=1.0293 random_increment=+0.8966
+POOL 632 window=2021-01-04..2026-11-30 days=1431 prev_close=2020-12-31 EW_ALL_gross=1.3631 (full 1.363069) mdd=-0.3080 avgN=3155 empty_days=0 driftTO_day=0.00840 net_c0.25%=1.3227 net_c0.5%=1.2836 net_c1%=1.2087
+POOL 632 YEARLY 2021=1.2537 2022=0.9444 2023=1.0278 2024=1.0167 2025=1.3058 2026=0.8438 | SEG 2021-2023=1.2168 2024-2026=1.1202 | WEEKLY n=303 t=0.6168
+POOL 632 EXCESS term_recorded_net05=1.5274 (35事件/约26笔顺序不重叠,p10=1.4683) vs EW_gross=1.3631: ratio=1.1206 rel_excess=+12.06% term_diff_pp=+16.43 | vs EW_net05=1.2836: ratio=1.1900 rel_excess=+19.00% term_diff_pp=+24.38 (净对净敏感性,暴露口径仍不同)
+POOL 632 SEG_EXCESS recorded_basket_seg=1.1941/1.2830 vs EW_seg=1.2168/1.1202: ratio21-23=0.9813 ratio24-26=1.1453 (篮子两段为入场年子集复利,非日历净值分段,仅算术对照) | recorded_random_median=0.9294 random_increment=+0.5980
+ANCHOR_RECONCILE EW_ALL_gross=1.363069 vs 5217新锚记录1.3631 diff=-0.000031
+SAME_WINDOW 两池脚本窗同为2021-01-04..2026-11-30,故各自窗内等权终值同为一数;5217对632的同窗性未核实标签由此补核为脚本层级已核实,报告/预注册文本未逐字写窗仍属实
+CAVEAT 候选=0.5%成本净篮子(顺序不重叠/闲置现金/约29与26笔) vs 等权=毛全仓每日再平衡:净对毛使比值偏保守,暴露口径不同使比值/pp仅为终值算术对照,非alpha/真超额;无候选逐日净值序列,周超额t/年化超额未核实不硬算;粗复权|单日|>25%置0沿5217
+formal_pass=0 (只审计补算,无新候选,不升级548/632,不报过线)
