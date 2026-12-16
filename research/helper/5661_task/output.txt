@@ -1,0 +1,80 @@
+== source hashes before ==
+/home/hatch/workspace/ashare-data/crawl/ann.py 01c4366c881601d0
+/home/hatch/workspace/ashare-data/crawl/common.py 3a03de8544ee3462
+/home/hatch/workspace/ashare-data/.github/workflows/backfill-ann.yml f054a61b7bd618aa
+/home/hatch/workspace/ashare-data/.github/workflows/crawl-ann.yml 4653347c17d47816
+/home/hatch/workspace/.crawl-tmp/run/ann/data/ann_202612.parquet 96661292dd4141d6
+A01 OK  ann.py: START env非空才进回填分支, fromisoformat解析(须YYYY-MM-DD)
+A02 OK  ann.py: END缺省=today_cn() —— 只填start会一路回填到今天(风险)
+A03 OK  ann.py: 交易日检查只在日常分支; 回填分支逐自然日迭代(含周末), 不跳过
+A04 OK  ann.py: 回填区间[s,e]两端闭合逐日fetch
+A05 OK  ann.py em: notice_date取API返回值(非强制=查询日), 分月按notice_date
+A06 OK  ann.py cninfo: seDate=day~day且notice_date强制=查询日
+A07 OK  ann.py: 按notice_date年月分组upsert到Release ann的ann_YYYYMM.parquet, 去重键[art_code,code]
+A08 OK  ann.py: 分组键=notice_date前7位 —— em跨月notice_date会生成相邻月文件并改写该月资产(风险)
+A09 OK  ann.py: 全窗0行才退出不发布; 单日/单源0行无校验
+A10 OK  ann.py fetch: 单源失败只打印fail后继续另一源, 仍发布部分数据且退出码0(风险)
+A11 OK  403/429: ann.py/common.py均无状态码检查/立停逻辑, retry通用重试4次(2/4/6s)后被fetch吞掉(缺口)
+A12 OK  common.retry: n=4, wait=2*(k+1)s, 不分错误类型
+A13 OK  common.upsert: 旧+新concat后按[art_code,code]去重keep=last(新覆盖旧, 旧行不因本次缺失被删)
+A14 OK  common.fetch_asset: 仅ON_GH下载旧资产且不查返回码 —— 下载失败则old=None, 发布时--clobber以部分数据覆盖16643行(最高风险)
+A15 OK  common.publish: 仅GitHub Actions上传Release(--clobber无版本); 本地跑只写data/不发布
+A16 OK  ann.py/backfill-ann/crawl-ann均不含classify(无自动接线, 沿5655)
+B01 OK  backfill-ann inputs只有years(JSON列表, 默认[2021..2026], 无required标记), 无start/end窄窗输入
+B02 OK  backfill-ann: START/END由年份矩阵硬编码整年 —— 无法只回填12-01~07; years=[2026]即整年重抓(含未来日)
+B03 OK  backfill-ann: permissions contents:write, timeout340, 无concurrency组(可与crawl-ann并发竞态同一资产)
+B04 OK  backfill-ann依赖requests/pandas/pyarrow; 回填分支不调is_trading, 无eltdx/baostock亦可跑
+C-date OK  crawl-ann input date 存在(默认空/0, 无required标记)
+C-force OK  crawl-ann input force 存在(默认空/0, 无required标记)
+C-start OK  crawl-ann input start 存在(默认空/0, 无required标记)
+C-end OK  crawl-ann input end 存在(默认空/0, 无required标记)
+C05 OK  crawl-ann: date/force/start/end四inputs全透传env DATE/FORCE/START/END, 与ann.py接口对齐
+C06 OK  crawl-ann: concurrency组crawl-ann(不取消在跑), contents:write, timeout120
+C07 OK  crawl-ann schedule: UTC11:00周一至五=北京19:00日常跑(inputs为空走日常分支); 手工dispatch填start/end即窄窗回填
+C08 OK  crawl-ann依赖含eltdx/baostock(日常分支交易日判断用, 回填分支不用)
+dec_raw rows=16643 cols=['art_code', 'code', 'name', 'title', 'type_name', 'type_code', 'notice_date', 'display_time', 'ei_time', 'source'] dup_keys=0
+DAY 2026-12-07 wd=0 em=59 cninfo=47 total=106
+DAY 2026-12-08 wd=1 em=996 cninfo=1000 total=1996
+DAY 2026-12-09 wd=2 em=1017 cninfo=1015 total=2032
+DAY 2026-12-10 wd=3 em=1044 cninfo=1030 total=2074
+DAY 2026-12-11 wd=4 em=876 cninfo=880 total=1756
+DAY 2026-12-12 wd=5 em=1482 cninfo=1483 total=2965
+DAY 2026-12-13 wd=6 em=1 cninfo=0 total=1
+DAY 2026-12-14 wd=0 em=98 cninfo=91 total=189
+DAY 2026-12-15 wd=1 em=1662 cninfo=1657 total=3319
+DAY 2026-12-16 wd=2 em=978 cninfo=977 total=1955
+DAY 2026-12-17 wd=3 em=127 cninfo=123 total=250
+adjacent_full_days(Tue-Sat) min=1756 max=3319 n=7 monday=[106, 189] sunday=[1]
+TARGET 2026-12-01 wd=1 current_rows=0
+TARGET 2026-12-02 wd=2 current_rows=0
+TARGET 2026-12-03 wd=3 current_rows=0
+TARGET 2026-12-04 wd=4 current_rows=0
+TARGET 2026-12-05 wd=5 current_rows=0
+TARGET 2026-12-06 wd=6 current_rows=0
+TARGET 2026-12-07 wd=0 current_rows=106
+D01 OK  本地ann_202612现状16643行/10列/去重键重复0(与5655一致; Release线上现状未核实)
+D02 OK  相邻量级: 周二~周六1756~3319/日, 周一106~189, 周日0~1 —— 验收下限须按星期分档, 不能一刀切>0
+== exact backfill input (not executed) ==
+vehicle=crawl-ann.yml workflow_dispatch (NOT backfill-ann.yml)
+inputs: start=2026-12-01 end=2026-12-07 date='' force='0'  -> env START=2026-12-01 END=2026-12-07
+== acceptance criteria count ==
+E01 执行前快照Release ann_202612(行数/逐日/双源/schema/键集hash), 无快照不dispatch
+E02 日志7天逐日fetch计数齐全且无'fail:'/'retry:'行(有则停并记录, 不判过)
+E03 notice_date逐日: 12-01~05(周二~周六)各>=1000行(相邻全量日min1756留余量)
+E04 12-06(周日)允许0~数行(相邻周日=1), 不以>0判; 12-07(周一)最终>=106且量级与周一106~189可比
+E05 双源齐全: 12-01~05每日em与cninfo均>0且量级接近(相邻日双源差<2%); 单源缺失=不过
+E06 总行数>=16643且旧键集为新键集子集(零丢失); 去重键[art_code,code]重复=0
+E07 schema与现10列全等(列名/顺序); notice_date无空/无2026-12外日期(有则逐条说明)
+E08 12-08~17逐日行数与快照一致(em跨日notice_date溢出致增须逐条对账, 减少=不过)
+E09 发布日志只出现ann_202612.parquet; 出现ann_202611等相邻月=停下核对em跨月溢出
+E10 upsert日志行数=下载后最终行数且>=16643(小于即下载合并失败被clobber, 立即用快照恢复)
+E11 执行窗避开北京19:00日常crawl-ann与backfill-ann并发(后者无concurrency组)
+E12 本步只验收raw; classify/续日历/632纸面append不在本步, HOLD不因本步解除
+checks_total=30 checks_gap=[] acceptance_items=12
+== source hashes after ==
+/home/hatch/workspace/ashare-data/crawl/ann.py 01c4366c881601d0 unchanged= True
+/home/hatch/workspace/ashare-data/crawl/common.py 3a03de8544ee3462 unchanged= True
+/home/hatch/workspace/ashare-data/.github/workflows/backfill-ann.yml f054a61b7bd618aa unchanged= True
+/home/hatch/workspace/ashare-data/.github/workflows/crawl-ann.yml 4653347c17d47816 unchanged= True
+/home/hatch/workspace/.crawl-tmp/run/ann/data/ann_202612.parquet 96661292dd4141d6 unchanged= True
+formal_pass=0
