@@ -1,0 +1,42 @@
+INPUT 5229记录 raw=16643(em8340+cninfo8303) classified_all=436(em220+cn216) monthly71行合计45598 yearly6行合计45598 coverage71行止202611 checkpoint2160天止2026-11-30
+ANCHOR 全部整数锚断言通过(双源和/分类和/类别和/键并集/年分片和/源内重复组结构)
+
+== FIX1 NaN守卫后预期 ==
+FIX1 未修: ok=8340 crash=8303 首崩文件序index=59 整月无产物
+FIX1 守卫后全raw解析: ok=16643 crash=0 time_quality ei_time=8340 display_time=8303 missing=0
+FIX1 方案A分类子集(只留em): classified=220 行time_quality预期 ei_time=220 display_time=0 missing=0 (em ei_time空值0, 5229记录)
+FIX1 验收: 崩溃行=0且missing=0且em行全ei_time; 若missing>0或em出现display_time => 守卫改动了em路径, 停用新产物; cninfo display_time与em ei_time同义性未核实(方案A下不进分类)
+
+== FIX2 双源口径三方案预期(12月, 未做signal_date/isST/序列判定) ==
+FIX2 A只留em(推荐,保历史口径): raw保留=16643 参与分类=8340 classified=220 contract=34 increase=35 其他类合计=151(分项未核实) classified/raw=1.3219% classified/em=2.6379%
+FIX2 B跨源去重(改口径,632禁用): 保留=9561(em8332+cn1229) 删=7082 classified=250 contract=38 increase=35 其他=177 比A多30(contract+4/increase+0/其他+26) classified/raw=1.5021%
+FIX2 C双源全留(禁用): classified=436 contract=68 increase=70 其他=298(restructure156/buyback102/ctrl40) 膨胀vsA=1.9818x contract膨胀=2.0000x classified/raw=2.6197%
+FIX2 键账: 共享7065+em独有1267+cninfo独有1229=9561; em distinct8332(源内重复8组x2行) cninfo distinct8294(9组x2行); A弃cninfo独有键1229组含分类键30组(归一化键近似,逐条真伪未核实)
+FIX2 诊断: classified=436=>C未过滤; =250=>误用B; =216=>只留cninfo; =220但contract!=34或increase!=35=>match/过滤回归; 三者皆非=>raw快照已变或修复引入回归, 先核raw行数再判
+
+== FIX3 改名入data_raw+全量classify后预期(方案A) ==
+FIX3 文件: data_raw月文件71->72 新增ann_raw_202612.parquet 切片[8:14]='202612' 产物ann_classified_202612.parquet; 若见'12.par'字样=>未改名直喂, 验收失败
+FIX3 coverage: 行数71->72 新增202612行 raw_rows=16643 classified_rows=220 contract=34 increase=35; 历史71行逐行diff预期=0(单月历史数未核实, 只能与修复前备份比)
+FIX3 classified月分片: 文件71->72 行合计45598->45818(+220, +0.4825%); coverage classified合计预期=45818; coverage raw合计未核实(5229未记历史raw总和,不编)
+FIX3 缺口不被掩盖验收: notice 12-01..06行=0 12-17行=250 raw=16643只证12-07..17在档; coverage无缺口列=>验收须另查notice min/max, classified=220禁止读作632候选/触发数
+FIX3 classify幂等(同raw快照连跑2次): 第2次coverage仍72行/202612行raw16643/classified220/月合计45818, 与第1次diff=0; 若raw被爬虫upsert改动则非幂等失败而是输入变更, 须冻结快照重算预期
+
+== FIX4 finalize glob修复后预期(方案A, 12月已分类) ==
+FIX4 修前现状(无12月): glob77文件(月71+年6) concat=91196 vs月合计45598 膨胀2.0000x; 连跑第2次concat=136794(每跑叠一层月合计)
+FIX4 12月入档后未修glob: glob78文件(月72+年6) concat=91416 vs月合计45818 膨胀1.9952x; 年分片被写成91416(2026年6127->12474), 第2跑concat=137234, 第n跑年合计=45598+n*45818
+FIX4 修后(只取6位月分片): 选中72文件 concat=45818 年分片合计=45818 逐年 2021:8591/2022:8355/2023:7652/2024:7437/2025:7436/2026:6347 (仅2026年6127->6347 +220, 其余5年diff=0)
+FIX4 finalize幂等: 连跑2/3次concat与年合计恒=45818 逐年恒定 diff=0; 若第2跑变91636或137234=>glob仍抓年分片, 验收失败并回滚年分片备份
+FIX4 missing止日: checkpoint done=2160天(2021-01-01..2026-11-30) 12月=0天; 验收预期止日维持2026-11-30且12月标注未纳入; 若只延止日不建12月done来源, 延至12-16/12-31的误报天数条件算术=16/31个日历日(实际missing口径未核实,不作验收数)
+
+== 总验收清单(顺序: ①守卫->②em过滤->备份->③改名全量classify->diff历史->④finalize->幂等复跑) ==
+CHECK 1 raw冻结: ann_raw_202612.parquet行数=16643(em8340+cn8303), 拷贝前后行数/字节一致(字节数未核实,现场比)
+CHECK 2 防崩: parse崩溃=0 missing=0 全raw tq ei8340/display8303; 分类子集tq ei220/display0
+CHECK 3 口径: classified=220 contract=34 increase=35 其他=151; 非436/250/216
+CHECK 4 coverage: 72行, 202612行raw16643/classified220, 历史71行diff=0, 无'12.par'行
+CHECK 5 月分片: 72文件合计45818, 历史71月逐月diff=0(对备份), 新增202612=220行
+CHECK 6 finalize: 选中72月文件 concat=45818 年合计=45818 2026年=6347 其余5年diff=0
+CHECK 7 幂等: classify/finalize各连跑2次 diff=0, 数恒coverage72行/月合计45818/年合计45818
+CHECK 8 缺口标注: notice12-01..06=0行仍缺, missing止日2026-11-30不变, 632 HOLD不解除
+FAIL处置: 任一项不符即停用新产物+回滚备份+查raw快照是否变更; 不扫阈值/不换口径凑数; 验收全过也只证分类链数对, 不证632触发(signal_date日历/PIT isST/12-01..06缺口仍未核实/未补)
+
+SUMMARY formal_pass=0 方案A预期 coverage72行(202612 raw16643/classified220 contract34/increase35) 月分片72文件45818行 年分片合计45818(2026年6347) classify/finalize连跑幂等diff=0 误诊锚436=C双源/250=B去重/91416=finalize未修glob 纸面632=0/30 HOLD 只记录不改源不分类
