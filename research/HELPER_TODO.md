@@ -6159,10 +6159,10 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5529. 本批汇总：5525-5528打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5529_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 03:14 5525-5528全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5529_task）
 
 ## 续写 5530-5551（2026-12-17 03:10，Hark）
-5530. 62冷门池纸面跟踪周度净值（含0.5%成本、T+1、涨停买不进剔除）与同期主板等权对照。交付 research/helper/5530_task/（report.md+run.py+output.txt，按P2固定表）
-5531. 548六节点组合滑点敏感：成本0.25/0.5/1%加0.3%冲击的终值中位与回撤。交付 research/helper/5531_task/（report.md+run.py+output.txt，按P2固定表）
-5532. 632冻结规则参数邻域（±20%窗口/阈值）稳定性热力表，只报告不改冻结。交付 research/helper/5532_task/（report.md+run.py+output.txt，按P2固定表）
-5533. 62候选池容量测算：单票日成交额5%上限下可容纳资金规模。交付 research/helper/5533_task/（report.md+run.py+output.txt，按P2固定表）
+5530. 62冷门池纸面跟踪周度净值（含0.5%成本、T+1、涨停买不进剔除）与同期主板等权对照。交付 research/helper/5530_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 03:24 62纸面0入账0/30 HOLD周度净值恒1.0000,同期主板等权观察窗1.047404,假设盯市sz001234净@0.5%-0.70%不计入,formal_pass=0（5530_task）
+5531. 548六节点组合滑点敏感：成本0.25/0.5/1%加0.3%冲击的终值中位与回撤。交付 research/helper/5531_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 03:24 548篮子(六节点无定义未核实)加0.3%双边冲击拖累约-15%,0.25/0.5%档终值中位1.7509/1.6378仍>1.44,1%档1.4325跌破,formal_pass=0（5531_task）
+5532. 632冻结规则参数邻域（±20%窗口/阈值）稳定性热力表，只报告不改冻结。交付 research/helper/5532_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 03:24 632冻结±20%邻域27格终值中位全≥1.44域[1.4489,1.8467]但窗口上限两侧贴线,pos60放宽跳升不可选优冻结不改,formal_pass=0（5532_task）
+5533. 62候选池容量测算：单票日成交额5%上限下可容纳资金规模。交付 research/helper/5533_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 03:24 62八槽5%上限单票容量中位161.1万/八槽总1289.2万,1000万可成交0.6539,瓶颈2021-24低成交额年与5405逐数复现,formal_pass=0（5533_task）
 5534. 滚动样本外：62/548/632各按12个月训练+3个月测试逐窗口收益与t值。交付 research/helper/5534_task/（report.md+run.py+output.txt，按P2固定表）
 5535. 退市股与ST摘帽边界样本复核：确认回测未丢退市票，列出数量。交付 research/helper/5535_task/（report.md+run.py+output.txt，按P2固定表）
 5536. 涨停封死买不进的比例：各候选池逐年被剔除占比与剔除前后收益差。交付 research/helper/5536_task/（report.md+run.py+output.txt，按P2固定表）
