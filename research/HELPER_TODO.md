@@ -6570,8 +6570,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5844. 本批汇总：5840-5843打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5844_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 12:05 5840-5843全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5844_task）
 
 ## 续写 5845-5849（2026-12-17 12:05，实证续批）
-5845. 548配对跳升S/D步种子构成：5840的S均值-18.00/D均值-9.04按alloc种子与内种子分别更换分解稳定性，只报告不立过滤。交付 research/helper/5845_task/（report.md+run.py+output.txt，按P2固定表）
-5846. 632极端低位增持对照：5841 top2 pos60=0.0000同类增持事件全样本收益与远隔>180组对照，只报告不立过滤。交付 research/helper/5846_task/（report.md+run.py+output.txt，按P2固定表）
-5847. 62半方差槽2单槽构成：5842策略半方差槽2@1%单槽0.4462的笔数/收益构成与成本档变化，只报告不立过滤。交付 research/helper/5847_task/（report.md+run.py+output.txt，按P2固定表）
-5848. 三候选脆弱性统一总表6：并入5840-5842新数更新联合/删后/随机分位/纸面腿数一表，只汇总不新报过线。交付 research/helper/5848_task/（report.md+run.py+output.txt，按P2固定表）
-5849. 本批汇总：5845-5848打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5849_task/（report.md+run.py+output.txt，按P2固定表）
+5845. 548配对跳升S/D步种子构成：5840的S均值-18.00/D均值-9.04按alloc种子与内种子分别更换分解稳定性，只报告不立过滤。交付 research/helper/5845_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 12:13 548 S离散主源内种子sd3.73/D两源相当都换sd1.80系交互偶然收窄S/D三臂8/8恒负,formal_pass=0（5845_task）
+5846. 632极端低位增持对照：5841 top2 pos60=0.0000同类增持事件全样本收益与远隔>180组对照，只报告不立过滤。交付 research/helper/5846_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 12:13 632极端低位增持161笔事件级强于远隔组但篮子73笔@1%0.8189周t-0.32非可立过滤,formal_pass=0（5846_task）
+5847. 62半方差槽2单槽构成：5842策略半方差槽2@1%单槽0.4462的笔数/收益构成与成本档变化，只报告不立过滤。交付 research/helper/5847_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 12:13 62槽2半方差份额0.2758→0.4462系近确定负偏离槽logp2=-0.3672@1%加分母收缩,formal_pass=0（5847_task）
+5848. 三候选脆弱性统一总表6：并入5840-5842新数更新联合/删后/随机分位/纸面腿数一表，只汇总不新报过线。交付 research/helper/5848_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 12:13 脆弱性统一总表6并入5840-5842三候选全HOLD纸面0/30,formal_pass=0（5848_task）
+5849. 本批汇总：5845-5848打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5849_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 12:13 5845-5848全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5849_task）
+
+## 续写 5850-5854（2026-12-17 12:13，实证续批）
+5850. 548 D步交互项构成：5845 D交互sd5.06的逐组alloc×内种子配对构成与符号，只报告不立过滤。交付 research/helper/5850_task/（report.md+run.py+output.txt，按P2固定表）
+5851. 632极端低位簇集去重对照：5846事件级强势按入场日去重/簇集折叠后与远隔>180组对照，只报告不立过滤。交付 research/helper/5851_task/（report.md+run.py+output.txt，按P2固定表）
+5852. 62槽2最差笔删后半方差：5847最差1/3笔删除后槽2份额与终值变化（事后删除会计），只报告不立过滤。交付 research/helper/5852_task/（report.md+run.py+output.txt，按P2固定表）
+5853. 三候选纸面腿数日更与HOLD条件复查：三账当日腿数/解除条件逐项实查，只认腿数不回填。交付 research/helper/5853_task/（report.md+run.py+output.txt，按P2固定表）
+5854. 本批汇总：5850-5853打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5854_task/（report.md+run.py+output.txt，按P2固定表）
