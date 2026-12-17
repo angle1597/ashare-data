@@ -6515,8 +6515,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5804. 本批汇总：5800-5803打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5804_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 10:44 5800-5803全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5804_task）
 
 ## 续写 5805-5809（2026-12-17 10:44，实证续批）
-5805. 548删簇A后随机对照：5800删簇A池同口径随机1000次分位与删B对照，只报分位不报过线。交付 research/helper/5805_task/（report.md+run.py+output.txt，按P2固定表）
-5806. 632删2024-02整月口径：5801再删02-08后删2024-02全部入场池事件终值与随机分位，只报告不立过滤。交付 research/helper/5806_task/（report.md+run.py+output.txt，按P2固定表）
-5807. 62剔sh605058后随机对照：5802池删口径同322笔池随机分布与分位，只报分位不立过滤。交付 research/helper/5807_task/（report.md+run.py+output.txt，按P2固定表）
-5808. 三候选脆弱性统一总表2：62/548/632联合终值/删top后终值/随机分位/纸面腿数一表决策，只汇总不新报过线。交付 research/helper/5808_task/（report.md+run.py+output.txt，按P2固定表）
-5809. 本批汇总：5805-5808打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5809_task/（report.md+run.py+output.txt，按P2固定表）
+5805. 548删簇A后随机对照：5800删簇A池同口径随机1000次分位与删B对照，只报分位不报过线。交付 research/helper/5805_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 10:52 548删簇A1.7724随机broad97.00分位配对94.40删B2.0162居98.50,Bonferroni封顶1只报分位,formal_pass=0（5805_task）
+5806. 632删2024-02整月口径：5801再删02-08后删2024-02全部入场池事件终值与随机分位，只报告不立过滤。交付 research/helper/5806_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 10:52 632删2024-02整月=两步删同一22笔池终值@1%1.0381随机76.30分位不显著,formal_pass=0（5806_task）
+5807. 62剔sh605058后随机对照：5802池删口径同322笔池随机分布与分位，只报分位不立过滤。交付 research/helper/5807_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 10:52 62剔sh605058后0.9544随机broad41.10/joint48.50分位与随机无差异,formal_pass=0（5807_task）
+5808. 三候选脆弱性统一总表2：62/548/632联合终值/删top后终值/随机分位/纸面腿数一表决策，只汇总不新报过线。交付 research/helper/5808_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 10:52 三候选脆弱性总表2联合@1%1.0177/2.1157/1.2482删后0.9542/1.1631/1.0381全HOLD,formal_pass=0（5808_task）
+5809. 本批汇总：5805-5808打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5809_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 10:52 5805-5808全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5809_task）
+
+## 续写 5810-5814（2026-12-17 10:52，实证续批）
+5810. 548删簇A配对分位构成：5805配对94.40与对中位97.00差的来源（同日替补/成交表差异）逐项分解，只报告不立过滤。交付 research/helper/5810_task/（report.md+run.py+output.txt，按P2固定表）
+5811. 632删月后逐年与top构成：5806删2024-02后21笔成交逐年子乘积/top3集中度与市场同期对照，只报告不立过滤。交付 research/helper/5811_task/（report.md+run.py+output.txt，按P2固定表）
+5812. 62原池随机分位补齐：5808未核实的62联合322笔原池同5807口径随机1000次分位，只报分位不立过滤。交付 research/helper/5812_task/（report.md+run.py+output.txt，按P2固定表）
+5813. 三候选纸面腿数日更与HOLD条件复查：三账当日腿数/解除条件逐项实查，只认腿数不回填。交付 research/helper/5813_task/（report.md+run.py+output.txt，按P2固定表）
+5814. 本批汇总：5810-5813打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5814_task/（report.md+run.py+output.txt，按P2固定表）
