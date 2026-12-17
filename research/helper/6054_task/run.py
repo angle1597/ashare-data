@@ -1,0 +1,5 @@
+print("6050 share_diff_pp=0.004702 quad_diff_pp=0.002351 ratio=2.000000")
+print("6051 diff_over_deriv m2=0.666667 m3=0.750000 actual_m=unverified")
+print("6052 err13=2.121089e-30/4.981398e-17 fourteenth_share=98.8053%/89.2975% ex_post_accounting")
+print("6053 paper 62=0/30 548=0/30 632=0/30 HOLD")
+print("no new passing candidate; formal_pass=0")
