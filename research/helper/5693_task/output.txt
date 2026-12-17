@@ -1,0 +1,76 @@
+NOW 2026-12-17 08:08:41 Asia/Shanghai today=2026-12-17 to_0932_s=4999 in_window_pm5s=False
+ENV SNAP_RECORD_TYPE=UNSET (value not printed)
+SRC 5611_task/paper_ledger.csv bytes=1201 sha256=119bcbc0d4b71a360325c88ff08421ca109b4a303b6a7d61b0d0ca1771082e4c
+SRC 5630_task/slippage_template.csv bytes=2624 sha256=1a7b42bd00353d3612b68875486f15b016932c053684c0c22461ee56d9e8a453
+SRC 5631_task/paper_ledger_548.csv bytes=802 sha256=d6b98f2530f2c57100064a0eb4a68c4f8eab997586cae647e586b3e94175903a
+SRC 5631_task/paper_ledger_632.csv bytes=839 sha256=eb49544162335609c1787f7cbc6649497b68a4955f41bf7d2c2dcfa8aaf4c97c
+SRC 5638_task/run.py bytes=12040 sha256=56e14a6bb68582e695aecfb85032d64bd7a8cb74141441e557450125962acf82
+SRC 5663_task/run.py bytes=16194 sha256=63b1dc3220ab841b4323bb93f4240bef54128acb8a519a8424c19e0275937b9e
+TODO 5611 checked=True formal_pass0=True
+CHECK todo_5611_checked PASS 
+TODO 5623 checked=True formal_pass0=True
+CHECK todo_5623_checked PASS 
+TODO 5628 checked=True formal_pass0=True
+CHECK todo_5628_checked PASS 
+TODO 5633 checked=True formal_pass0=True
+CHECK todo_5633_checked PASS 
+TODO 5638 checked=True formal_pass0=True
+CHECK todo_5638_checked PASS 
+TODO 5641 checked=True formal_pass0=True
+CHECK todo_5641_checked PASS 
+TODO 5645 checked=True formal_pass0=True
+CHECK todo_5645_checked PASS 
+TODO 5648 checked=True formal_pass0=True
+CHECK todo_5648_checked PASS 
+TODO 5653 checked=True formal_pass0=True
+CHECK todo_5653_checked PASS 
+TODO 5658 checked=True formal_pass0=True
+CHECK todo_5658_checked PASS 
+TODO 5663 checked=True formal_pass0=True
+CHECK todo_5663_checked PASS 
+TODO 5668 checked=True formal_pass0=True
+CHECK todo_5668_checked PASS 
+TODO 5673 checked=True formal_pass0=True
+CHECK todo_5673_checked PASS 
+TODO 5678 checked=True formal_pass0=True
+CHECK todo_5678_checked PASS 
+TODO 5683 checked=True formal_pass0=True
+CHECK todo_5683_checked PASS 
+TODO 5688 checked=True formal_pass0=True
+CHECK todo_5688_checked PASS 
+TODO 5693 checked=False formal_pass0=False
+ROUTE1 ledger62 cols=9 rows=7 max_date=2026-12-16 today_row=0 counted_sum=0 hold_rows=7
+CHECK ledger62_no_today_row_yet PASS 
+CHECK ledger62_counted_0 PASS 
+ROUTE2 slip cols=37 rows=5 example_rows=5 counted_sum=0 measured_rows=0
+CHECK slip_counted_0 PASS 
+ROUTE2 src5638 stub_present=True snap_record_type_in_src=False main_calls_fetch=False write_calls=0
+CHECK slip_5648_patch_not_merged_stub PASS 
+CHECK slip_main_no_fetch_no_write PASS 
+ROUTE2 live_outside_window exit=2 stdout='REFUSE live outside 09:32:00+-5s window now=08:08:41'
+CHECK slip_live_outside_refuse_exit2 PASS 
+ROUTE3 548 cols=20 rows=1 status=['HOLD'] counted_sum=0 code_empty=True signal_empty=True entry_today=0 kill_line=0.15
+CHECK 548_hold_counted0_no_today PASS 
+ROUTE4 632 cols=20 rows=1 status=['HOLD'] counted_sum=0 code_empty=True signal_empty=True entry_today=0 kill_line=0.15
+CHECK 632_hold_counted0_no_today PASS 
+ENTRY extracted=['append_0932', 'rows_of'] schemas_in_5663_paper9_slip37_only=True armed_check_not_armed=True armed_is_true_tightening=False
+CHECK entry_5673_tightening_not_merged PASS 
+FAILCLOSED unarmed_real_ledger62 verdict=REJECT reason=source_write_not_armed appended=0
+CHECK unarmed_real_ledger62_reject PASS 
+FAILCLOSED unarmed_real_slip verdict=REJECT reason=source_write_not_armed appended=0
+CHECK unarmed_real_slip_reject PASS 
+COPY armed_eq_1 verdict=ACCEPT reason=append_today_at_or_after_0932 appended=1 copy_rows=8 (temp copy only)
+CHECK copy_armed1_truthy_still_accepts_risk PASS 
+COPY 548 missing_field_signal REJECT missing_fields_hold_fail_closed:code,signal_date,disclosure_time,entry_date,entry_price bytes_unchanged=True
+CHECK copy_548_missing_reject_unchanged PASS 
+COPY 632 missing_field_signal REJECT missing_fields_hold_fail_closed:code,signal_date,disclosure_time,entry_date,entry_price bytes_unchanged=True
+CHECK copy_632_missing_reject_unchanged PASS 
+SRC_SHA_UNCHANGED True n=6
+CHECK all_source_sha_unchanged PASS 
+READINESS route1_ledger62=NOT_READY_TO_WRITE(未武装+isST缺口HOLD) fail_closed=REJECT_source_write_not_armed
+READINESS route2_slip=NOT_READY_TO_MEASURE(5648未合入stub+正式账本路径未定+接口未核实) fail_closed=REFUSE_exit2_counted0
+READINESS route3_548=NOT_READY(HOLD冻结+无20列写入口) fail_closed=HOLD_counted0_missing_REJECT
+READINESS route4_632=NOT_READY(HOLD+无20列写入口+pending未dispatch) fail_closed=HOLD_counted0_missing_REJECT
+FUNNEL checks=31 passed=31/31 routes_ready_to_execute=0/4 routes_fail_closed_expected=4/4 paper=0/30 slip_counted=0
+armed_ever=False live_fetched=False source_written=False order=none endpoint_reachability=未核实
+formal_pass=0
