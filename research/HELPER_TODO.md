@@ -6487,8 +6487,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5784. 本批汇总：5780-5783打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5784_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 10:13 5780-5783全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5784_task）
 
 ## 续写 5785-5789（2026-12-17 10:13，实证续批）
-5785. 三候选联合池重叠与相关：62/548/632联合成交日期/个股重叠率与周收益相关，合并等权终值，只报告不立组合规则。交付 research/helper/5785_task/（report.md+run.py+output.txt，按P2固定表）
-5786. 62震荡top5极端笔可成交性复核：5781 top5逐笔入场封板/成交额/滑点容忍与删后终值，只审计不立过滤。交付 research/helper/5786_task/（report.md+run.py+output.txt，按P2固定表）
-5787. 632 top1事件机制核查：5782 top1(sz002168,2024-02-06)公告催化/行业/量价逐项核，机制不成立明说，只报告。交付 research/helper/5787_task/（report.md+run.py+output.txt，按P2固定表）
-5788. 548的2022簇11笔共同性：行业/市值/公告类型/入场月分布与非2022对照，只报告不立过滤。交付 research/helper/5788_task/（report.md+run.py+output.txt，按P2固定表）
-5789. 本批汇总：5785-5788打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5789_task/（report.md+run.py+output.txt，按P2固定表）
+5785. 三候选联合池重叠与相关：62/548/632联合成交日期/个股重叠率与周收益相关，合并等权终值，只报告不立组合规则。交付 research/helper/5785_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 10:23 三池个股交集0/0/0周相关近零系时段错位合并等权终值@1%1.4299差值t+0.10不立组合,formal_pass=0（5785_task）
+5786. 62震荡top5极端笔可成交性复核：5781 top5逐笔入场封板/成交额/滑点容忍与删后终值，只审计不立过滤。交付 research/helper/5786_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 10:23 top5未封板流动性足但top4同票sh605058重复信号删top5终值@1%1.0177→0.9544,formal_pass=0（5786_task）
+5787. 632 top1事件机制核查：5782 top1(sz002168,2024-02-06)公告催化/行业/量价逐项核，机制不成立明说，只报告。交付 research/helper/5787_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 10:23 sz002168规则链可核但公告催化机制不成立系崩盘后市场反弹弹性行业/金额未核实,formal_pass=0（5787_task）
+5788. 548的2022簇11笔共同性：行业/市值/公告类型/入场月分布与非2022对照，只报告不立过滤。交付 research/helper/5788_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 10:23 548的2022簇系时点簇(9/11三季报8/11挤两天)票面特征无区分行业未核实,formal_pass=0（5788_task）
+5789. 本批汇总：5785-5788打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5789_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 10:23 5785-5788全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5789_task）
+
+## 续写 5790-5794（2026-12-17 10:23，实证续批）
+5790. 62同票连续重复信号去重口径：5786的sh605058类同票重叠信号只留首笔/冷却期口径下联合322笔终值与漏斗，只审计不改冻结不立过滤。交付 research/helper/5790_task/（report.md+run.py+output.txt，按P2固定表）
+5791. 548两日簇删除后随机对照：5788的2022-10-31/11-01两日8笔删除后联合池终值与随机1000次分位，只报分位不报过线。交付 research/helper/5791_task/（report.md+run.py+output.txt，按P2固定表）
+5792. 632删top1后剩余池分位与集中度：5787 top1删除后25笔终值/随机分位/top3集中度，只报告不立过滤。交付 research/helper/5792_task/（report.md+run.py+output.txt，按P2固定表）
+5793. 三候选合并等权删2022后：5785合并口径删2022周后终值/相关/回撤，只报告不立组合规则。交付 research/helper/5793_task/（report.md+run.py+output.txt，按P2固定表）
+5794. 本批汇总：5790-5793打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5794_task/（report.md+run.py+output.txt，按P2固定表）
