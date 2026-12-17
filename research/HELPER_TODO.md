@@ -6612,8 +6612,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5874. 本批汇总：5870-5873打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5874_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 13:08 5870-5873全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5874_task）
 
 ## 续写 5875-5879（2026-12-17 13:08，实证续批）
-5875. 548删k4后新top构成：5870 n=4内交互SS新top组a/i/b构成与再删该组留一后交互/都换sd对照，只报告不立过滤。交付 research/helper/5875_task/（report.md+run.py+output.txt，按P2固定表）
-5876. 632极端-一般配对差构成：5871配对差+3.18pp的逐组构成与成分增量X-G对照，只报分位不立过滤。交付 research/helper/5876_task/（report.md+run.py+output.txt，按P2固定表）
-5877. 62删sh603983后最大槽构成：5872最大槽转槽6/槽0的笔数/收益构成与成本档变化（事后会计），只报告不立过滤。交付 research/helper/5877_task/（report.md+run.py+output.txt，按P2固定表）
-5878. 三候选脆弱性统一总表9：并入5870-5872新数更新联合/删后/随机分位/纸面腿数一表，只汇总不新报过线。交付 research/helper/5878_task/（report.md+run.py+output.txt，按P2固定表）
-5879. 本批汇总：5875-5878打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5879_task/（report.md+run.py+output.txt，按P2固定表）
+5875. 548删k4后新top构成：5870 n=4内交互SS新top组a/i/b构成与再删该组留一后交互/都换sd对照，只报告不立过滤。交付 research/helper/5875_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 13:16 删k4后n=4新top k1交互最不负-2.33 SS份额0.431与a+i等幅抵消至b=0再删k1 n=3交互均值-4.89 3/3抵消都换sd仍大于只换alloc var比4.3333,formal_pass=0（5875_task）
+5876. 632极端-一般配对差构成：5871配对差+3.18pp的逐组构成与成分增量X-G对照，只报分位不立过滤。交付 research/helper/5876_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 13:16 配对差+3.18/+3.185/+3.14pp无单组主导最大组占约7.2%波动91.6-93.5%来自一般池种子噪声X-G与差负相关约-0.5 Bonferroni封顶p=1,formal_pass=0（5876_task）
+5877. 62删sh603983后最大槽构成：5872最大槽转槽6/槽0的笔数/收益构成与成本档变化（事后会计），只报告不立过滤。交付 research/helper/5877_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 13:16 A槽6仅4笔唯一份额@1%0.2757领先槽0仅+2.17pp B槽0 0.2856领先槽6仅+0.28pp原池槽2 0.6226事后会计不可交易,formal_pass=0（5877_task）
+5878. 三候选脆弱性统一总表9：并入5870-5872新数更新联合/删后/随机分位/纸面腿数一表，只汇总不新报过线。交付 research/helper/5878_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 13:16 脆弱性总表9并入5870-5872三候选全HOLD纸面0/30,formal_pass=0（5878_task）
+5879. 本批汇总：5875-5878打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5879_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 13:16 5875-5878全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5879_task）
+
+## 续写 5880-5884（2026-12-17 13:16，实证续批）
+5880. 548删k1后新top构成：5875 n=3内交互SS新top组a/i/b构成与再删该组留一后交互/都换sd对照，只报告不立过滤。交付 research/helper/5880_task/（report.md+run.py+output.txt，按P2固定表）
+5881. 632配对差极值组构成：5876最大/最小差组与X-G极值组的分位/成分并列对照，只报分位不立过滤。交付 research/helper/5881_task/（report.md+run.py+output.txt，按P2固定表）
+5882. 62删sh603983后次大槽构成：5877 A槽0/B槽6次大槽笔数/收益构成与成本档变化（事后会计），只报告不立过滤。交付 research/helper/5882_task/（report.md+run.py+output.txt，按P2固定表）
+5883. 三候选纸面腿数日更与HOLD条件复查：三账当日腿数/解除条件逐项实查，只认腿数不回填。交付 research/helper/5883_task/（report.md+run.py+output.txt，按P2固定表）
+5884. 本批汇总：5880-5883打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5884_task/（report.md+run.py+output.txt，按P2固定表）
