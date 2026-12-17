@@ -6473,8 +6473,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5774. 本批汇总：5770-5773打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5774_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:56 5770-5773全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5774_task）
 
 ## 续写 5775-5779（2026-12-17 09:56，实证续批）
-5775. 548联合池随机对照：5770的74笔联合池同口径随机分布与分位，只报分位不报过线。交付 research/helper/5775_task/（report.md+run.py+output.txt，按P2固定表）
-5776. 632联合池随机对照：5770的26笔联合池同口径随机分布与分位，只报分位不报过线。交付 research/helper/5776_task/（report.md+run.py+output.txt，按P2固定表）
-5777. 548联合增幅逐年归因：5770联合终值增幅的逐年/单笔集中度，只报告不立过滤。交付 research/helper/5777_task/（report.md+run.py+output.txt，按P2固定表）
-5778. 62联合322笔逐年与状态分解：5765联合池逐年子乘积与市场状态档，只报告不立过滤。交付 research/helper/5778_task/（report.md+run.py+output.txt，按P2固定表）
-5779. 本批汇总：5775-5778打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5779_task/（report.md+run.py+output.txt，按P2固定表）
+5775. 548联合池随机对照：5770的74笔联合池同口径随机分布与分位，只报分位不报过线。交付 research/helper/5775_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 10:02 548联合74笔随机99.80分位(2/1000)但23笔成交2022集中Bonferroni封顶1只报分位,formal_pass=0（5775_task）
+5776. 632联合池随机对照：5770的26笔联合池同口径随机分布与分位，只报分位不报过线。交付 research/helper/5776_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 10:02 632联合26笔随机81.20分位(188/1000)小样本不稳定只报分位,formal_pass=0（5776_task）
+5777. 548联合增幅逐年归因：5770联合终值增幅的逐年/单笔集中度，只报告不立过滤。交付 research/helper/5777_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 10:02 548联合增幅单年单簇2022占log中位0.7711删2022终值2.1157→1.1631不立过滤,formal_pass=0（5777_task）
+5778. 62联合322笔逐年与状态分解：5765联合池逐年子乘积与市场状态档，只报告不立过滤。交付 research/helper/5778_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 10:02 62联合322笔全在2024-26终值1.0177仅震荡档为正去top5转负不立过滤,formal_pass=0（5778_task）
+5779. 本批汇总：5775-5778打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5779_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 10:02 5775-5778全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5779_task）
+
+## 续写 5780-5784（2026-12-17 10:02，实证续批）
+5780. 548联合池删2022后随机对照：5777删2022事件后联合池同口径随机1000次分位，只报分位不报过线。交付 research/helper/5780_task/（report.md+run.py+output.txt，按P2固定表）
+5781. 62联合震荡档随机对照：5778震荡档156笔同口径随机分布与去top5后分位，只报分位不立过滤。交付 research/helper/5781_task/（report.md+run.py+output.txt，按P2固定表）
+5782. 632联合分位稳定性：5776的26笔bootstrap/删top1-3后分位区间，小样本不稳定量化，只报告。交付 research/helper/5782_task/（report.md+run.py+output.txt，按P2固定表）
+5783. 三候选联合后统一总表：62/548/632联合终值/随机分位/集中度/纸面腿数一表决策，只汇总不新报过线。交付 research/helper/5783_task/（report.md+run.py+output.txt，按P2固定表）
+5784. 本批汇总：5780-5783打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5784_task/（report.md+run.py+output.txt，按P2固定表）
