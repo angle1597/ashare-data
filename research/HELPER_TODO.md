@@ -6584,8 +6584,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5854. 本批汇总：5850-5853打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5854_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 12:22 5850-5853全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5854_task）
 
 ## 续写 5855-5859（2026-12-17 12:22，实证续批）
-5855. 548 D交互删k5后构成：5850删k5组后交互均值/sd/符号与都换sd收窄是否仍成立，只报告不立过滤。交付 research/helper/5855_task/（report.md+run.py+output.txt，按P2固定表）
-5856. 632簇集折叠后随机对照：5851折叠58单元同口径随机分布与分位，只报分位不立过滤。交付 research/helper/5856_task/（report.md+run.py+output.txt，按P2固定表）
-5857. 62删最差后槽6半方差构成：5852槽6接替最大半方差槽的笔数/收益构成与成本档变化，只报告不立过滤。交付 research/helper/5857_task/（report.md+run.py+output.txt，按P2固定表）
-5858. 三候选脆弱性统一总表7：并入5850-5852新数更新联合/删后/随机分位/纸面腿数一表，只汇总不新报过线。交付 research/helper/5858_task/（report.md+run.py+output.txt，按P2固定表）
-5859. 本批汇总：5855-5858打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5859_task/（report.md+run.py+output.txt，按P2固定表）
+5855. 548 D交互删k5后构成：5850删k5组后交互均值/sd/符号与都换sd收窄是否仍成立，只报告不立过滤。交付 research/helper/5855_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 12:31 删k5后交互均值-1.14 sd4.09 4负3正6/7反号抵消都换sd1.90收窄仍成立但变弱,formal_pass=0（5855_task）
+5856. 632簇集折叠后随机对照：5851折叠58单元同口径随机分布与分位，只报分位不立过滤。交付 research/helper/5856_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 12:31 折叠58簇连乘@1%1.6774随机分位96.20 Bonferroni封顶p=1只报分位,formal_pass=0（5856_task）
+5857. 62删最差后槽6半方差构成：5852槽6接替最大半方差槽的笔数/收益构成与成本档变化，只报告不立过滤。交付 research/helper/5857_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 12:31 槽6本身不变份额@1%0.1107→A0.3799/B0.3867纯重归一分子约0.55分母约0.45事后会计,formal_pass=0（5857_task）
+5858. 三候选脆弱性统一总表7：并入5850-5852新数更新联合/删后/随机分位/纸面腿数一表，只汇总不新报过线。交付 research/helper/5858_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 12:31 脆弱性总表7并入5850-5852三候选全HOLD纸面0/30,formal_pass=0（5858_task）
+5859. 本批汇总：5855-5858打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5859_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 12:31 5855-5858全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5859_task）
+
+## 续写 5860-5864（2026-12-17 12:31，实证续批）
+5860. 548删k5后新top k8构成：5855交互SS新top k8占0.264的a/i/b构成与再删k8留一后交互/都换sd对照，只报告不立过滤。交付 research/helper/5860_task/（report.md+run.py+output.txt，按P2固定表）
+5861. 632折叠随机池成分分解：5856随机池为一般合格股下极端低位限定随机池对照分位与时点/选股成分分解，只报分位不立过滤。交付 research/helper/5861_task/（report.md+run.py+output.txt，按P2固定表）
+5862. 62槽6最差笔删后重归一：5857槽6最差笔sz000031事后删除后各槽半方差份额/终值变化（事后会计），只报告不立过滤。交付 research/helper/5862_task/（report.md+run.py+output.txt，按P2固定表）
+5863. 三候选纸面腿数日更与HOLD条件复查：三账当日腿数/解除条件逐项实查，只认腿数不回填。交付 research/helper/5863_task/（report.md+run.py+output.txt，按P2固定表）
+5864. 本批汇总：5860-5863打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5864_task/（report.md+run.py+output.txt，按P2固定表）
