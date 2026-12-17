@@ -1,0 +1,72 @@
+SHA GATE PASSED v2
+v2 T=1500 N=3446 window 2021-01-04..2026-11-30
+62 pool baseline=6258 noprice=6969
+FIN codes_with_totalShare=3397 syms=3446 syms_without_fin=49
+MCAP elig_coverage=1.0000 elig_mcap_med_yi=67.7
+ANCHOR5607 small_tercile_n=5448 share=0.8706
+THRESH entry_elig_q20_med_yi=31.4 signal_elig_q20_med_yi=31.4 pool_pooled_q20_yi=16.6 pool_mcap_med_yi=24.5
+FUNNEL stage0_base n=6258 entry_days=1182
+FUNNEL stage1_+mcap5760A n=1722 keep_vs_base=0.2752 removed=4536 entry_days=793
+FUNNEL stage2_+amt5761A20_5000w n=322 keep_vs_stage1=0.1870 keep_vs_base=0.0515 removed_at_stage2=1400 entry_days=197
+FUNNEL alt_order_amt_first n=1019 keep_vs_base=0.1628 then_mcap_n=322 removed_at_mcap=697
+OVERLAP both_pass=322 only_mcap_fail=697 only_amt_fail=1400 both_fail=3839 sum=6258
+FUNNEL amt_1e8_joint n=0 (5761 A20>=1e8 alone=0, joint also empty check)
+TARGET code=sh605058 idx=1628 POOL_DEL pool_n=318 entry_days=195 random_pools_exclude_target=1
+RANDOM_METHOD 5775_adapted_8slot A_fixed_median_sched B_mixture30sched_main reps=1000/arm/pool same_entry_dates_count_slot_assignment exit_deferral_overlap_counted_product_kept
+POOL_DEF broad=main&traded&close>=3&~isST_PIT&~luS_close_sealed_excl_target joint_elig=broad&elig_base&mcap>entry_elig_q20&amt20_prev>=5000w_excl_target pools_include_candidates cross_day_repeats_allowed
+ENGINE_CHECK run_cap_eq_run_joint_pooldel term=0.954367 trades=113 OK
+TERM ORIG pool_n=322 entry_days=197 cost=0.0025 term_med=1.1396 p10=1.1299 p90=1.1396 trades_med=114 trades_min=113 trades_max=114 dd_med=-0.0774 seg21-23=1.0000 seg24-26=1.1396 weeks=57 weekly_t=0.96 median_seed=0
+TERM_YEAR ORIG cost=0.0025 y2021=1.0000 y2022=1.0000 y2023=1.0000 y2024=0.9989 y2025=1.0769 y2026=1.0594
+TERM ORIG pool_n=322 entry_days=197 cost=0.0050 term_med=1.0970 p10=1.0892 p90=1.0970 trades_med=114 trades_min=113 trades_max=114 dd_med=-0.0847 seg21-23=1.0000 seg24-26=1.0970 weeks=57 weekly_t=0.64 median_seed=0
+TERM_YEAR ORIG cost=0.0050 y2021=1.0000 y2022=1.0000 y2023=1.0000 y2024=0.9983 y2025=1.0555 y2026=1.0410
+TERM ORIG pool_n=322 entry_days=197 cost=0.0100 term_med=1.0177 p10=1.0134 p90=1.0177 trades_med=114 trades_min=113 trades_max=114 dd_med=-0.1030 seg21-23=1.0000 seg24-26=1.0177 weeks=57 weekly_t=-0.01 median_seed=0
+TERM_YEAR ORIG cost=0.0100 y2021=1.0000 y2022=1.0000 y2023=1.0000 y2024=0.9971 y2025=1.0144 y2026=1.0061
+TERM POOL_DEL pool_n=318 entry_days=195 cost=0.0025 term_med=1.0635 p10=1.0616 p90=1.0635 trades_med=113 trades_min=112 trades_max=113 dd_med=-0.0806 seg21-23=1.0000 seg24-26=1.0635 weeks=57 weekly_t=0.43 median_seed=0
+TERM_YEAR POOL_DEL cost=0.0025 y2021=1.0000 y2022=1.0000 y2023=1.0000 y2024=0.9989 y2025=1.0769 y2026=0.9887
+TERM POOL_DEL pool_n=318 entry_days=195 cost=0.0050 term_med=1.0254 p10=1.0249 p90=1.0254 trades_med=113 trades_min=112 trades_max=113 dd_med=-0.0921 seg21-23=1.0000 seg24-26=1.0254 weeks=57 weekly_t=0.02 median_seed=0
+TERM_YEAR POOL_DEL cost=0.0050 y2021=1.0000 y2022=1.0000 y2023=1.0000 y2024=0.9983 y2025=1.0555 y2026=0.9731
+TERM POOL_DEL pool_n=318 entry_days=195 cost=0.0100 term_med=0.9544 p10=0.9544 p90=0.9566 trades_med=113 trades_min=112 trades_max=113 dd_med=-0.1139 seg21-23=1.0000 seg24-26=0.9544 weeks=57 weekly_t=-0.81 median_seed=16
+TERM_YEAR POOL_DEL cost=0.0100 y2021=1.0000 y2022=1.0000 y2023=1.0000 y2024=0.9971 y2025=1.0144 y2026=0.9435
+ASSERT anchors ORIG 1.1396/1.0970/1.0177 POOL_DEL 1.0635/1.0254/0.9544 reproduce 5802 OK
+SCHED median_seed=16 trades=113 entry_days=91 first_entry=2024-10-24 last_entry=2026-09-24 median_seed_term10=0.9544
+HOLD_TURN 30sched trades min=112 med=113 max=113 entry_days_med=91 slots=8 hold=10d
+HOLD_TURN median_sched daily_hold_mean=0.869 max=9 entries_per_year=19.9
+POOL broad entry_days=91 size_med=2870 min=2758 max=2923
+POOL joint_elig entry_days=91 size_med=2127 min=2003 max=2273
+POOL_CHECK pooldel_candidates_on_sched_days_missing_from_joint_elig=0
+RAND A_fixed_median_broad reps=1000 seed=58070101 term_med_cost0.0025=1.0757 term_med_cost0.005=1.0379 term_med_cost0.01=0.9707 overlap_next_entry_same_slot_med=16 max=18
+PCT A_broad_cost0.0100_vs_pooldel_med30 strat=0.9544 rand_med=0.9707 p10=0.8555 p90=1.1242 p99=1.2418 max=1.5200 n_ge=555/1000 pctile=44.50 p_raw=0.55500 p_adj=0.55544 mc_se_pp=1.571 cp95_p=[0.52357,0.58610] pctile_halves=47.00/42.00
+PCT A_broad_cost0.0050_vs_pooldel_med30 strat=1.0254 rand_med=1.0379 p10=0.9135 p90=1.2068 p99=1.3359 max=1.6319 n_ge=539/1000 pctile=46.10 p_raw=0.53900 p_adj=0.53946 mc_se_pp=1.576 cp95_p=[0.50753,0.57024] pctile_halves=47.80/44.40
+PCT A_broad_cost0.0025_vs_pooldel_med30 strat=1.0635 rand_med=1.0757 p10=0.9433 p90=1.2499 p99=1.3859 max=1.6915 n_ge=533/1000 pctile=46.70 p_raw=0.53300 p_adj=0.53347 mc_se_pp=1.578 cp95_p=[0.50152,0.56429] pctile_halves=48.40/45.00
+ALLOC B_broad seed=58070102 counts_min=24 counts_med=33 counts_max=48
+RAND B_mixture_broad reps=1000 term_med_cost0.0025=1.0780 term_med_cost0.005=1.0417 term_med_cost0.01=0.9739 overlap_next_entry_same_slot_med=16 max=18
+PCT B_broad_cost0.0100_vs_pooldel_med30 strat=0.9544 rand_med=0.9739 p10=0.8642 p90=1.1218 p99=1.3020 max=1.3763 n_ge=589/1000 pctile=41.10 p_raw=0.58900 p_adj=0.58941 mc_se_pp=1.556 cp95_p=[0.55778,0.61969] pctile_halves=40.20/42.00
+PCT B_broad_cost0.0100_vs_paired strat=paired rand_med=0.9739 p10=0.8642 p90=1.1218 p99=1.3020 max=1.3763 n_ge=584/1000 pctile=41.60 p_raw=0.58400 p_adj=0.58442 mc_se_pp=1.558 cp95_p=[0.55274,0.61476] pctile_halves=40.60/42.60
+DIFF B_broad_cost0.0100_vs_paired paired_logdiff_strat_minus_rand mean=-0.0254 sd=0.1045 t_mc_descriptive=-7.67 (MC reps arbitrary, not a significance t)
+PCT B_broad_cost0.0050_vs_pooldel_med30 strat=1.0254 rand_med=1.0417 p10=0.9235 p90=1.2021 p99=1.3940 max=1.4808 n_ge=566/1000 pctile=43.40 p_raw=0.56600 p_adj=0.56643 mc_se_pp=1.567 cp95_p=[0.53462,0.59699] pctile_halves=43.20/43.60
+PCT B_broad_cost0.0050_vs_paired strat=paired rand_med=1.0417 p10=0.9235 p90=1.2021 p99=1.3940 max=1.4808 n_ge=567/1000 pctile=43.30 p_raw=0.56700 p_adj=0.56743 mc_se_pp=1.567 cp95_p=[0.53563,0.59797] pctile_halves=43.00/43.60
+DIFF B_broad_cost0.0050_vs_paired paired_logdiff_strat_minus_rand mean=-0.0220 sd=0.1065 t_mc_descriptive=-6.52 (MC reps arbitrary, not a significance t)
+PCT B_broad_cost0.0025_vs_pooldel_med30 strat=1.0635 rand_med=1.0780 p10=0.9534 p90=1.2473 p99=1.4489 max=1.5405 n_ge=556/1000 pctile=44.40 p_raw=0.55600 p_adj=0.55644 mc_se_pp=1.571 cp95_p=[0.52458,0.58709] pctile_halves=44.20/44.60
+PCT B_broad_cost0.0025_vs_paired strat=paired rand_med=1.0780 p10=0.9534 p90=1.2473 p99=1.4489 max=1.5405 n_ge=559/1000 pctile=44.10 p_raw=0.55900 p_adj=0.55944 mc_se_pp=1.570 cp95_p=[0.52759,0.59006] pctile_halves=44.00/44.20
+DIFF B_broad_cost0.0025_vs_paired paired_logdiff_strat_minus_rand mean=-0.0202 sd=0.1076 t_mc_descriptive=-5.94 (MC reps arbitrary, not a significance t)
+PCT B_broad_cost0.0100_vs_ORIG_med30_descriptive strat=1.0177 rand_med=0.9739 p10=0.8642 p90=1.1218 p99=1.3020 max=1.3763 n_ge=329/1000 pctile=67.10 p_raw=0.32900 p_adj=0.32967 mc_se_pp=1.487 cp95_p=[0.29992,0.35909] pctile_halves=66.40/67.80
+RAND A_fixed_median_joint_elig reps=1000 seed=58070201 term_med_cost0.0025=1.0454 term_med_cost0.005=1.0103 term_med_cost0.01=0.9443 overlap_next_entry_same_slot_med=16 max=17
+PCT A_joint_elig_cost0.0100_vs_pooldel_med30 strat=0.9544 rand_med=0.9443 p10=0.8363 p90=1.1017 p99=1.2576 max=1.4870 n_ge=454/1000 pctile=54.60 p_raw=0.45400 p_adj=0.45455 mc_se_pp=1.575 cp95_p=[0.42282,0.48546] pctile_halves=55.20/54.00
+PCT A_joint_elig_cost0.0050_vs_pooldel_med30 strat=1.0254 rand_med=1.0103 p10=0.8923 p90=1.1802 p99=1.3447 max=1.6090 n_ge=441/1000 pctile=55.90 p_raw=0.44100 p_adj=0.44156 mc_se_pp=1.570 cp95_p=[0.40994,0.47241] pctile_halves=57.00/54.80
+PCT A_joint_elig_cost0.0025_vs_pooldel_med30 strat=1.0635 rand_med=1.0454 p10=0.9217 p90=1.2244 p99=1.3902 max=1.6743 n_ge=433/1000 pctile=56.70 p_raw=0.43300 p_adj=0.43357 mc_se_pp=1.567 cp95_p=[0.40203,0.46437] pctile_halves=57.60/55.80
+ALLOC B_joint_elig seed=58070202 counts_min=20 counts_med=33 counts_max=47
+RAND B_mixture_joint_elig reps=1000 term_med_cost0.0025=1.0624 term_med_cost0.005=1.0274 term_med_cost0.01=0.9604 overlap_next_entry_same_slot_med=16 max=18
+PCT B_joint_elig_cost0.0100_vs_pooldel_med30 strat=0.9544 rand_med=0.9604 p10=0.8322 p90=1.1154 p99=1.2902 max=1.4365 n_ge=515/1000 pctile=48.50 p_raw=0.51500 p_adj=0.51548 mc_se_pp=1.580 cp95_p=[0.48352,0.54639] pctile_halves=47.20/49.80
+PCT B_joint_elig_cost0.0100_vs_paired strat=paired rand_med=0.9604 p10=0.8322 p90=1.1154 p99=1.2902 max=1.4365 n_ge=514/1000 pctile=48.60 p_raw=0.51400 p_adj=0.51449 mc_se_pp=1.580 cp95_p=[0.48252,0.54540] pctile_halves=47.20/50.00
+DIFF B_joint_elig_cost0.0100_vs_paired paired_logdiff_strat_minus_rand mean=-0.0075 sd=0.1154 t_mc_descriptive=-2.05 (MC reps arbitrary, not a significance t)
+PCT B_joint_elig_cost0.0050_vs_pooldel_med30 strat=1.0254 rand_med=1.0274 p10=0.8885 p90=1.1925 p99=1.3786 max=1.5602 n_ge=504/1000 pctile=49.60 p_raw=0.50400 p_adj=0.50450 mc_se_pp=1.581 cp95_p=[0.47254,0.53544] pctile_halves=47.80/51.40
+PCT B_joint_elig_cost0.0050_vs_paired strat=paired rand_med=1.0274 p10=0.8885 p90=1.1925 p99=1.3786 max=1.5602 n_ge=504/1000 pctile=49.60 p_raw=0.50400 p_adj=0.50450 mc_se_pp=1.581 cp95_p=[0.47254,0.53544] pctile_halves=47.80/51.40
+DIFF B_joint_elig_cost0.0050_vs_paired paired_logdiff_strat_minus_rand mean=-0.0039 sd=0.1177 t_mc_descriptive=-1.06 (MC reps arbitrary, not a significance t)
+PCT B_joint_elig_cost0.0025_vs_pooldel_med30 strat=1.0635 rand_med=1.0624 p10=0.9181 p90=1.2357 p99=1.4257 max=1.6267 n_ge=495/1000 pctile=50.50 p_raw=0.49500 p_adj=0.49550 mc_se_pp=1.581 cp95_p=[0.46357,0.52646] pctile_halves=48.80/52.20
+PCT B_joint_elig_cost0.0025_vs_paired strat=paired rand_med=1.0624 p10=0.9181 p90=1.2357 p99=1.4257 max=1.6267 n_ge=498/1000 pctile=50.20 p_raw=0.49800 p_adj=0.49850 mc_se_pp=1.581 cp95_p=[0.46656,0.52946] pctile_halves=48.40/52.00
+DIFF B_joint_elig_cost0.0025_vs_paired paired_logdiff_strat_minus_rand mean=-0.0021 sd=0.1190 t_mc_descriptive=-0.55 (MC reps arbitrary, not a significance t)
+PCT B_joint_elig_cost0.0100_vs_ORIG_med30_descriptive strat=1.0177 rand_med=0.9604 p10=0.8322 p90=1.1154 p99=1.2902 max=1.4365 n_ge=329/1000 pctile=67.10 p_raw=0.32900 p_adj=0.32967 mc_se_pp=1.487 cp95_p=[0.29992,0.35909] pctile_halves=64.80/69.40
+NOTE percentile only; ex-target random pools (sh605058 excluded from both pools); raw p not multiple-testing corrected here; post-hoc deletion caliber, no filter; mainboard equal-weight and rolling OOS not rerun unverified; amount approx 100*Cf*V unverified
+ELAPSED_SEC 33.5
+formal_pass=0
+DONE 5807
