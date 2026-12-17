@@ -1,0 +1,60 @@
+SHA GATE PASSED v2
+v2 T=1500 N=3446 window 2021-01-04..2026-11-30
+/home/hatch/workspace/goals/goal-4/hidden_files/helper-20261217-0957/5781_task/run.py:52: RuntimeWarning: All-NaN slice encountered
+  hi60 = np.full_like(C, np.nan); hi60[59:] = np.nanmax(sw(Hf, 60, axis=0), axis=2)
+62 pool baseline=6258 noprice=6969
+FIN codes_with_totalShare=3397 syms=3446 syms_without_fin=49
+MCAP elig_coverage=1.0000 elig_mcap_med_yi=67.7
+ANCHOR5607 small_tercile_n=5448 share=0.8706
+THRESH entry_elig_q20_med_yi=31.4 signal_elig_q20_med_yi=31.4 pool_pooled_q20_yi=16.6 pool_mcap_med_yi=24.5
+FUNNEL stage0_base n=6258 entry_days=1182
+FUNNEL stage1_+mcap5760A n=1722 keep_vs_base=0.2752 removed=4536 entry_days=793
+FUNNEL stage2_+amt5761A20_5000w n=322 keep_vs_stage1=0.1870 keep_vs_base=0.0515 removed_at_stage2=1400 entry_days=197
+FUNNEL alt_order_amt_first n=1019 keep_vs_base=0.1628 then_mcap_n=322 removed_at_mcap=697
+OVERLAP both_pass=322 only_mcap_fail=697 only_amt_fail=1400 both_fail=3839 sum=6258
+FUNNEL amt_1e8_joint n=0 (5761 A20>=1e8 alone=0, joint also empty check)
+PROXY mainboard_EW_index n_stocks_med=3169 lvl_start=1.0251 lvl_end=1.3777 HS300_local=NOT_FOUND proxy_only_unverified
+REGIME_DEF signal_day_ret60=lvl[t-1]/lvl[t-61]-1 up60:>+0.05 down60:<-0.05 flat60:[-0.05,+0.05] descriptive_bins_not_scanned
+ANCHOR5757 base_pool_regime_n up60=1920 flat60=2965 down60=1373
+STAT JOINT_close_cost0.0025 pool_n=322 entry_days=197 cost=0.0025 term_med=1.1396 p10=1.1299 p90=1.1396 trades_med=114 dd_med=-0.0774 seg21-23=1.0000 seg24-26=1.1396 weeks=57 weekly_t=0.96 median_seed=0
+STAT JOINT_close_cost0.005_noslip pool_n=322 entry_days=197 cost=0.0050 term_med=1.0970 p10=1.0892 p90=1.0970 trades_med=114 dd_med=-0.0847 seg21-23=1.0000 seg24-26=1.0970 weeks=57 weekly_t=0.64 median_seed=0
+STAT JOINT_close_cost0.010_withslip_MAIN pool_n=322 entry_days=197 cost=0.0100 term_med=1.0177 p10=1.0134 p90=1.0177 trades_med=114 dd_med=-0.1030 seg21-23=1.0000 seg24-26=1.0177 weeks=57 weekly_t=-0.01 median_seed=0
+ASSERT joint anchors reproduce 5765/5778: cost0.25=1.1396 cost0.5=1.0970 cost1.0=1.0177 OK
+JOINT_REGIME_N up60=140 flat60=156 down60=26
+FLAT entry_days=87 events_per_day=1.79 k_per_day_min=1 k_per_day_max=6 first_entry=2025-03-06 last_entry=2026-09-29 years={2025: 94, 2026: 62}
+FLAT156 actual n=156 mean_net05=0.027399 mean_net10=0.022399 median_net10=0.002251 win10=0.5321 sd=0.151274 p10_net10=-0.070540 p90_net10=0.084272 sum_net10=3.494262
+FLAT151 actual_ex_top5 n=151 mean_net05=0.003694 mean_net10=-0.001306 median_net10=0.001321 win10=0.5166 sd=0.056197 p10_net10=-0.071750 p90_net10=0.071602 sum_net10=-0.197144
+ASSERT flat156 mean_net10=+0.022399 ex_top5_151 mean_net10=-0.001306 reproduce 5778 OK
+TOP5 rank=1 entry=2026-09-10 exit=2026-09-24 net10=0.978111
+TOP5 rank=2 entry=2026-09-09 exit=2026-09-23 net10=0.967058
+TOP5 rank=3 entry=2026-09-08 exit=2026-09-22 net10=0.844159
+TOP5 rank=4 entry=2026-09-04 exit=2026-09-18 net10=0.715519
+TOP5 rank=5 entry=2025-05-27 exit=2025-06-11 net10=0.186559
+TOP5 sum_net10=3.691406 share_of_flat156_sum_net10=1.0564
+FLAT_DAYMEAN actual days=87 mean_net10=0.021663 ex_top5_days=85 mean_net10_ex_top5=-0.009846
+FLAT_YEAR actual year=2025 n=94 mean_net05=0.012146 mean_net10=0.007146 median_net10=0.004643 win10=0.5745 sd=0.059132 p10_net10=-0.059017 p90_net10=0.076111 sum_net10=0.671764
+FLAT_YEAR actual year=2026 n=62 mean_net05=0.050524 mean_net10=0.045524 median_net10=-0.013296 win10=0.4677 sd=0.227847 p10_net10=-0.083483 p90_net10=0.086127 sum_net10=2.822497
+RAND broad reps=1000 seed=57810101 pool_size_med=2868 min=2759 max=2924 draws_per_rep=156 entry_days=87
+PCT broad_flat156_mean_net10 strat=0.022399 rand_med=0.003134 rand_mean=0.003313 p10=-0.005311 p90=0.012171 p99=0.020213 max=0.023643 n_ge=3/1000 pctile=99.70 p_raw=0.00300 p_adj=0.00400 mc_se_pp=0.200 cp95_p=[0.00062,0.00874] pctile_halves=99.80/99.60
+PCT broad_flat156_mean_net05 strat=0.027399 rand_med=0.008134 rand_mean=0.008313 p10=-0.000311 p90=0.017171 p99=0.025213 max=0.028643 n_ge=3/1000 pctile=99.70 p_raw=0.00300 p_adj=0.00400 mc_se_pp=0.200 cp95_p=[0.00062,0.00874] pctile_halves=99.80/99.60
+PCT broad_flat151exTop5_mean_net10_vs_trimmedRand strat=-0.001306 rand_med=-0.006508 rand_mean=-0.006361 p10=-0.013682 p90=0.001219 p99=0.006965 max=0.011138 n_ge=189/1000 pctile=81.10 p_raw=0.18900 p_adj=0.18981 mc_se_pp=1.240 cp95_p=[0.16518,0.21467] pctile_halves=78.80/83.40
+PCT broad_flat151exTop5_mean_net10_vs_untrimmedRand_MISMATCHED strat=-0.001306 rand_med=0.003134 rand_mean=0.003313 p10=-0.005311 p90=0.012171 p99=0.020213 max=0.023643 n_ge=751/1000 pctile=24.90 p_raw=0.75100 p_adj=0.75125 mc_se_pp=1.367 cp95_p=[0.72298,0.77753] pctile_halves=22.80/27.00
+PCT broad_flat156_median_net10 strat=0.002251 rand_med=-0.003836 rand_mean=-0.003926 p10=-0.010000 p90=0.002280 p99=0.008140 max=0.013042 n_ge=101/1000 pctile=89.90 p_raw=0.10100 p_adj=0.10190 mc_se_pp=0.957 cp95_p=[0.08302,0.12137] pctile_halves=89.60/90.20
+PCT broad_flat156_win10 strat=0.532051 rand_med=0.467949 rand_mean=0.469821 p10=0.423077 p90=0.519231 p99=0.551346 max=0.570513 n_ge=59/1000 pctile=94.10 p_raw=0.05900 p_adj=0.05994 mc_se_pp=0.751 cp95_p=[0.04521,0.07545] pctile_halves=93.80/94.40
+PCT broad_flat87day_daymean_net10 strat=0.021663 rand_med=-0.002934 rand_mean=-0.002606 p10=-0.012448 p90=0.007422 p99=0.016912 max=0.023221 n_ge=1/1000 pctile=99.90 p_raw=0.00100 p_adj=0.00200 mc_se_pp=0.141 cp95_p=[0.00003,0.00556] pctile_halves=99.80/100.00
+PCT broad_flat_year2025_mean_net10_n94 strat=0.007146 rand_med=0.006465 rand_mean=0.007034 p10=-0.002937 p90=0.018542 p99=0.027180 max=0.041079 n_ge=466/1000 pctile=53.40 p_raw=0.46600 p_adj=0.46653 mc_se_pp=1.578 cp95_p=[0.43472,0.49748] pctile_halves=56.60/50.20
+PCT broad_flat_year2026_mean_net10_n62 strat=0.045524 rand_med=-0.002380 rand_mean=-0.002327 p10=-0.017195 p90=0.012256 p99=0.026193 max=0.044909 n_ge=0/1000 pctile=100.00 p_raw=0.00000 p_adj=0.00100 mc_se_pp=0.100 cp95_p=[0.00000,0.00368] pctile_halves=100.00/100.00
+RAND joint_elig reps=1000 seed=57810201 pool_size_med=2108 min=2004 max=2217 draws_per_rep=156 entry_days=87
+PCT joint_elig_flat156_mean_net10 strat=0.022399 rand_med=0.001720 rand_mean=0.002073 p10=-0.006453 p90=0.011282 p99=0.018398 max=0.021933 n_ge=0/1000 pctile=100.00 p_raw=0.00000 p_adj=0.00100 mc_se_pp=0.100 cp95_p=[0.00000,0.00368] pctile_halves=100.00/100.00
+PCT joint_elig_flat156_mean_net05 strat=0.027399 rand_med=0.006720 rand_mean=0.007073 p10=-0.001453 p90=0.016282 p99=0.023398 max=0.026933 n_ge=0/1000 pctile=100.00 p_raw=0.00000 p_adj=0.00100 mc_se_pp=0.100 cp95_p=[0.00000,0.00368] pctile_halves=100.00/100.00
+PCT joint_elig_flat151exTop5_mean_net10_vs_trimmedRand strat=-0.001306 rand_med=-0.007748 rand_mean=-0.007788 p10=-0.015315 p90=-0.000456 p99=0.005644 max=0.010054 n_ge=125/1000 pctile=87.50 p_raw=0.12500 p_adj=0.12587 mc_se_pp=1.049 cp95_p=[0.10513,0.14711] pctile_halves=88.60/86.40
+PCT joint_elig_flat151exTop5_mean_net10_vs_untrimmedRand_MISMATCHED strat=-0.001306 rand_med=0.001720 rand_mean=0.002073 p10=-0.006453 p90=0.011282 p99=0.018398 max=0.021933 n_ge=688/1000 pctile=31.20 p_raw=0.68800 p_adj=0.68831 mc_se_pp=1.465 cp95_p=[0.65826,0.71663] pctile_halves=32.80/29.60
+PCT joint_elig_flat156_median_net10 strat=0.002251 rand_med=-0.006112 rand_mean=-0.006217 p10=-0.012591 p90=0.000243 p99=0.005450 max=0.009809 n_ge=48/1000 pctile=95.20 p_raw=0.04800 p_adj=0.04895 mc_se_pp=0.682 cp95_p=[0.03560,0.06314] pctile_halves=94.40/96.00
+PCT joint_elig_flat156_win10 strat=0.532051 rand_med=0.455128 rand_mean=0.452865 p10=0.403846 p90=0.500000 p99=0.532051 max=0.570513 n_ge=15/1000 pctile=98.50 p_raw=0.01500 p_adj=0.01598 mc_se_pp=0.397 cp95_p=[0.00842,0.02462] pctile_halves=98.40/98.60
+PCT joint_elig_flat87day_daymean_net10 strat=0.021663 rand_med=-0.003741 rand_mean=-0.003394 p10=-0.013241 p90=0.006782 p99=0.016852 max=0.026373 n_ge=4/1000 pctile=99.60 p_raw=0.00400 p_adj=0.00500 mc_se_pp=0.223 cp95_p=[0.00109,0.01021] pctile_halves=99.80/99.40
+PCT joint_elig_flat_year2025_mean_net10_n94 strat=0.007146 rand_med=0.003996 rand_mean=0.004447 p10=-0.006039 p90=0.015073 p99=0.026931 max=0.040424 n_ge=347/1000 pctile=65.30 p_raw=0.34700 p_adj=0.34765 mc_se_pp=1.506 cp95_p=[0.31748,0.37742] pctile_halves=65.60/65.00
+PCT joint_elig_flat_year2026_mean_net10_n62 strat=0.045524 rand_med=-0.002372 rand_mean=-0.001526 p10=-0.016178 p90=0.014133 p99=0.030313 max=0.040977 n_ge=0/1000 pctile=100.00 p_raw=0.00000 p_adj=0.00100 mc_se_pp=0.100 cp95_p=[0.00000,0.00368] pctile_halves=100.00/100.00
+NOTE percentile only; raw p not multiple-testing corrected here; background 62 Bonferroni p=1 (4019, not recomputed); random pools include flat/joint candidates themselves (5772 caliber); regime is proxy-index bin, unverified; pool-event mean is not a slot terminal; no filter/threshold scan
+ELAPSED_SEC 20.5
+formal_pass=0
+DONE 5781
