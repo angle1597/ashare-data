@@ -6905,8 +6905,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 6084. 本批汇总：6080-6083打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6084_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 19:32 6080-6083全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（6084_task）
 
 ## 续写 6085-6089（2026-12-17 19:32，四线续批；恒等式会计无翻倍机制不再续）
-6085. 评分榜排除线数据新鲜度：机制=低分首板后续买盘弱、排除可避坑；实查本地评分榜采集文件最新日期/行数与<60主板计数，旧版不选股。交付 research/helper/6085_task/（report.md+run.py+output.txt，按P2固定表）
-6086. 548公告催化门新鲜度：机制=季报epsTTM负转正披露后重定价买盘；实查fin_bs最新日期与下一披露窗、纸面触发条件是否满足，未满足只报HOLD。交付 research/helper/6086_task/（report.md+run.py+output.txt，按P2固定表）
-6087. top20赢家共性事前化：机制=十日大涨前共性若事前可得才可能捕捉下一轮；实查最新top20-10day-daily.md日期与已提炼事前信号清单，事后特征标不可用。交付 research/helper/6087_task/（report.md+run.py+output.txt，按P2固定表）
-6088. 62纸面可执行门：机制=冷票爆发日跟随买盘；实查isST缺口与滑点kill线（中位单边>0.15%）判定条件，缺口未解只报HOLD不回填。交付 research/helper/6088_task/（report.md+run.py+output.txt，按P2固定表）
-6089. 本批汇总：6085-6088打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6089_task/（report.md+run.py+output.txt，按P2固定表）
+6085. 评分榜排除线数据新鲜度：机制=低分首板后续买盘弱、排除可避坑；实查本地评分榜采集文件最新日期/行数与<60主板计数，旧版不选股。交付 research/helper/6085_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 19:41 本地停12-16首采42行<60主板26,12-17版未核实旧版不选股HOLD,formal_pass=0（6085_task）
+6086. 548公告催化门新鲜度：机制=季报epsTTM负转正披露后重定价买盘；实查fin_bs最新日期与下一披露窗、纸面触发条件是否满足，未满足只报HOLD。交付 research/helper/6086_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 19:41 fin_bs pubDate最大2026-11-02窗外新信号0下一合格窗2027Q1 HOLD 0/30,formal_pass=0（6086_task）
+6087. top20赢家共性事前化：机制=十日大涨前共性若事前可得才可能捕捉下一轮；实查最新top20-10day-daily.md日期与已提炼事前信号清单，事后特征标不可用。交付 research/helper/6087_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 19:41 top20最新12-17第五期弱共性低位+启动前未涨无分母观察级,formal_pass=0（6087_task）
+6088. 62纸面可执行门：机制=冷票爆发日跟随买盘；实查isST缺口与滑点kill线（中位单边>0.15%）判定条件，缺口未解只报HOLD不回填。交付 research/helper/6088_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 19:41 isST缺口22336行至12-17 HOLD 0/30不回填滑点kill未触发,formal_pass=0（6088_task）
+6089. 本批汇总：6085-6088打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6089_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 19:41 6085-6088全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（6089_task）
+
+## 续写 6090-6094（2026-12-17 19:41，四线续批）
+6090. 评分榜12-17版补采判定：机制=低分首板后续买盘弱、排除避坑；实查本地是否已有12-17版采集、没有则写明补采路径与旧版禁用，不拿旧版选股。交付 research/helper/6090_task/（report.md+run.py+output.txt，按P2固定表）
+6091. 548 fin_bs双格式一致性：机制=季报epsTTM负转正披露后重定价；实查parquet与csv.gz行数/pubDate最大值是否一致，不一致标未核实不触发纸面。交付 research/helper/6091_task/（report.md+run.py+output.txt，按P2固定表）
+6092. top20事前共性分母：机制=低位+启动前未涨若事前可筛才可能捕捉；实查最新基准日同条件主板池规模（漏斗打印），无分母不报精确率。交付 research/helper/6092_task/（report.md+run.py+output.txt，按P2固定表）
+6093. 62/632纸面门与isST回填源复查：机制=冷票爆发/中标增持后买盘；实查isST缺口是否缩小与可核实回填源，未解只报HOLD不回填。交付 research/helper/6093_task/（report.md+run.py+output.txt，按P2固定表）
+6094. 本批汇总：6090-6093打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6094_task/（report.md+run.py+output.txt，按P2固定表）
