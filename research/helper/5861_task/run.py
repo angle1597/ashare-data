@@ -1,0 +1,806 @@
+"""5861 632折叠随机池成分分解:5856一般合格股随机池 vs 极端低位限定随机池对照分位与时点/选股成分分解,只报分位不立过滤,formal_pass=0。
+5856引擎+随机段逐字复用(assert复现簇连乘2.4933/2.1854/1.6774、分位96.10/96.10/96.20、n_ge39/39/38、随机中位1.3764/1.2044/0.9213),5861段见文末预先写死注释。
+"""
+"""5856 632簇集折叠后随机对照:5851折叠58簇单元同口径随机分布与分位,只报分位不立过滤,formal_pass=0。
+5851引擎逐字复用(下方原docstring起),assert复现5851锚:簇58单元/161笔,mean log@1%+0.0089,片段连乘2.4933/2.1854/1.6774,日等权篮子1.3899/1.1733/0.8369。随机口径预先写死见文末5856段注释,不扫参数/不换池/不换种子。
+引擎:5836 run.py逐字复用至联合门/最远间隔分组/ew/fac_by_cost(5831/5826/5821/5811/5816,5770口径,632=中标后31-365日增持计划x低位冷票pos60<=0.40且前20日<=0,联合市值/amt20门26笔池,中位种子22笔,最远>180组12笔);锚assert:基线@0.5% 1.5274,联合1.4586/1.3852/1.2482,最远>180子乘积1.2111/1.1771/1.1118,top2 pos60=0/pre20复现5841。
+主口径(预先写死,只报一个,不扫阈值):极端低位=pos60==0(632引擎Cf口径,pos60[t-1],60日窗Cf[t-60:t],入场前收盘=60日最低,与5841 top2的0.0000同类同式)且前20日涨幅Cf[t-1]/Cf[t-21]-1<=0(632低位冷票另一半);增持事件全样本=632同源trig(ann_classified category=increase,stage=plan,标题无终止/取消,code+signal_date去重1707)不要求中标序列,同632做同股>180日去重后取信号,再同632 build可买(ST/前收>=3/封涨停开盘/lot0/离场)+联合市值/amt20门,hold5信号日开盘买,整手f,容量A=100万r=2%截断,30种子篮子。
+对照:远隔>180组=5836中位种子成交12笔(子乘积为组内fac连乘,非独立篮子终值);另报极端样本与632池/gt180的重叠及632池内pos60==0子集(同阈值交叉表,非第二口径)。
+"""
+import bisect, csv, datetime as dt, glob, gzip, hashlib, math, pathlib, time
+from collections import defaultdict
+import numpy as np, pandas as pd
+from numpy.lib.stride_tricks import sliding_window_view
+
+t0=time.time()
+W=pathlib.Path.home()/"workspace"; WORK=W/"18w-work"; DATA=WORK/"data"
+ANN=str(W/"goals/goal-4/hidden_files/helper-run-20261211-1427/04-ann/classified")
+CAP=10000.0
+def sha(p):
+    h=hashlib.sha256()
+    with open(p,'rb') as f:
+        for b in iter(lambda:f.read(1<<20),b''): h.update(b)
+    return h.hexdigest()
+assert sha(DATA/'cache_full5_v2.npz')=='d302e4b91669f91bf625b8a00044e65e5df91f247d5c59652e4383d4f1f1f605'
+assert sha(WORK/'bs_aligned_v2.npz')=='9da1f1817e67ccd203744278773f47dea6b15d5cfc017ade0bf6f9d5e7863acf'
+print('SHA GATE PASSED v2',flush=True)
+d=np.load(DATA/'cache_full5_v2.npz',allow_pickle=False)
+O,C,H,L,V=(d[k].astype(float).copy() for k in 'OCHLV')
+days=[str(x)[:10] for x in d['days']]; syms=[str(s) for s in d['syms']]
+T,N=C.shape; assert (T,N)==(1500,3446)
+bs=np.load(WORK/'bs_aligned_v2.npz',allow_pickle=False)
+isST=bs['isST'].astype(bool); ISST=bs['isST'].astype(float)
+assert list(bs['days'])==days and list(bs['syms'])==syms
+print(f'v2 T={T} N={N} window 2021-01-04..2026-11-30',flush=True)
+day_idx={x:i for i,x in enumerate(days)}; code_idx={}
+for i,sym in enumerate(syms): code_idx.setdefault(sym[-6:],i)
+Cf=C.copy()
+for t in range(1,T):
+    m=~np.isfinite(Cf[t]); Cf[t,m]=Cf[t-1,m]
+R=np.zeros((T,N)); R[1:]=Cf[1:]/Cf[:-1]-1; R[~np.isfinite(R)]=0
+yrs=np.array([int(x[:4]) for x in days]); jdx=np.arange(N)
+s=days.index('2021-01-04'); e=days.index('2026-11-30')
+
+# ---- elig_base / amt20 / MCAP: 5765 verbatim calibers ----
+main=np.array([x[2:5] in ('600','601','603','605','000','001','002','003') for x in syms])
+traded=np.isfinite(C)&(np.nan_to_num(V)>0)
+bad=np.abs(R)>0.25
+Hf=np.where(np.isfinite(H),H,Cf)
+def rsum(x,w):
+    cs=np.cumsum(x,0,dtype=float); out=cs.copy(); out[w:]=cs[w:]-cs[:-w]; return out
+bad60=rsum(bad,61)
+AMT=np.where(traded,Cf*np.nan_to_num(V),0.0); amt20=rsum(AMT,20)/20
+r20=np.full_like(C,np.nan); r20[20:]=Cf[20:]/Cf[:-20]-1
+hi60=np.full_like(C,np.nan); hi60[59:]=np.nanmax(sliding_window_view(Hf,60,axis=0),axis=2)
+off60=Cf/hi60-1; nhist=np.cumsum(traded,0)
+elig_base=main&traded&(nhist>=120)&(Cf>=3)&(ISST<0.5)&(bad60==0)&np.isfinite(r20)&np.isfinite(off60)&(amt20>0)
+fin=defaultdict(list)
+with gzip.open(DATA/'fin_bs.csv.gz','rt') as f:
+    for row in csv.DictReader(f):
+        code=row['code'].replace('.','')
+        try: ts=float(row['totalShare'])
+        except Exception: continue
+        if ts>0 and row['pubDate']: fin[code].append((row['pubDate'],ts))
+for k in fin: fin[k].sort()
+print(f'FIN codes_with_totalShare={len(fin)} syms={N} syms_without_fin={sum(1 for x in syms if x not in fin)}',flush=True)
+TS=np.full((T,N),np.nan)
+for i,x in enumerate(syms):
+    rec=fin.get(x)
+    if not rec: continue
+    pubs=[r[0] for r in rec]; vals=[r[1] for r in rec]
+    idx=np.searchsorted(np.array(pubs),np.array(days),side='right')-1
+    ok=idx>=0; TS[ok,i]=np.array(vals)[idx[ok]]
+MCAP=Cf*TS
+print(f'MCAP elig_coverage={np.isfinite(MCAP[s:e][elig_base[s:e]]).mean():.4f} elig_mcap_med_yi={np.nanmedian(MCAP[s:e][elig_base[s:e]])/1e8:.1f}',flush=True)
+_thr={}
+def thr_q20(t):
+    if t not in _thr:
+        v=MCAP[t][elig_base[t]]; v=v[np.isfinite(v)]
+        _thr[t]=float(np.percentile(v,20)) if len(v) else np.nan
+    return _thr[t]
+
+# ---- shared event build (548/4950 verbatim logic, hold=5) ----
+_sell=np.isfinite(C)&(R>-0.095)
+_next=np.full((T,N),T-1,dtype=np.int32); _nxt=np.full(N,T-1,dtype=np.int32)
+for _t in range(T-1,-1,-1):
+    _nxt=np.where(_sell[_t],_t,_nxt); _next[_t]=_nxt
+def defer(ex):
+    ex=np.minimum(_next[np.minimum(ex,T-1),jdx],np.minimum(ex+60,T-1))
+    return ex,(ex<T)&np.isfinite(C[ex,jdx])&(R[ex,jdx]>-0.095)
+def build(sig,hold=5):
+    by={}; sk=dict(no_open=0,st_en=0,sealed=0,lot0=0,exit_void=0,lowprice=0)
+    for t in range(s,e+1):
+        if not sig[t].any(): continue
+        en=t; ex_tgt=en+hold-1
+        if ex_tgt>=T: continue
+        sel=np.where(sig[t])[0]
+        ex_all,ok=defer(np.full(N,ex_tgt,dtype=np.int32)); lst=[]
+        for i in sel:
+            o=O[en,i]
+            if not np.isfinite(o) or o<=0: sk['no_open']+=1; continue
+            if isST[en,i]: sk['st_en']+=1; continue
+            if Cf[t-1,i]<3: sk['lowprice']+=1; continue
+            if o>=1.095*Cf[t-1,i]: sk['sealed']+=1; continue
+            sh=int(CAP//(o*100))*100
+            if sh<=0: sk['lot0']+=1; continue
+            if not ok[i]: sk['exit_void']+=1; continue
+            lst.append(dict(en=int(en),ex=int(ex_all[i]),i=int(i),sym=syms[i],
+                            f=float(sh*o/CAP),r=float(C[ex_all[i],i]/o-1),yr=int(yrs[t]),date=days[t]))
+        if lst: by[t]=lst
+    return by,sk
+def pos60_lowcold(sig,cf_pos=False):
+    # 548: pos60 on C, lowcold[61:]=(pos60[60:-1]<=.40)&(Cf[60:-1]/Cf[40:-21]-1<=0)
+    # 632(4950): pos60 on Cf, per-event pos60[t-1]<=.40 & Cf[t-1]/Cf[t-21]-1<=0, t>=61
+    base=Cf if cf_pos else C
+    pos60=np.full((T,N),np.nan)
+    for j0 in range(0,N,512):
+        w=sliding_window_view(base[:,j0:j0+512],60,axis=0)
+        mn=np.nanmin(w,axis=2); mx=np.nanmax(w,axis=2)
+        pos60[59:,j0:j0+512]=np.where(mx>mn,(base[59:,j0:j0+512]-mn)/np.where(mx>mn,mx-mn,np.nan),np.nan)
+    if cf_pos:
+        out=np.zeros((T,N),bool)
+        tt,ii=np.where(sig)
+        for t,i in zip(tt,ii):
+            if t>=61 and np.isfinite(pos60[t-1,i]) and pos60[t-1,i]<=0.40 and Cf[t-1,i]/Cf[t-21,i]-1<=0:
+                out[t,i]=True
+        return out
+    lowcold=np.zeros((T,N),bool)
+    lowcold[61:]=(pos60[60:-1]<=0.40)&(Cf[60:-1]/Cf[40:-21]-1<=0)
+    return sig&lowcold
+
+
+# ---- 632 signal (4950 verbatim, via 5770) ----
+rows=[]
+for fpath in sorted(glob.glob(f'{ANN}/ann_classified_20??.csv')):
+    rows.append(pd.read_csv(fpath,usecols=['code','signal_date','category','stage','title'],dtype={'code':str}))
+allann=pd.concat(rows,ignore_index=True)
+allann['code']=allann.code.astype(str).str.zfill(6); allann['signal_date']=allann.signal_date.astype(str).str[:10]
+prior=allann[(allann.category=='contract')&(allann.title.str.contains('中标',na=False))&(~allann.title.str.contains('终止|取消|候选人|预中标|拟中标',na=False))]
+pmap={}
+for c,sd in zip(prior.code,prior.signal_date): pmap.setdefault(c,[]).append(dt.date.fromisoformat(sd))
+trig=allann[(allann.category=='increase')&(allann.stage=='plan')&(~allann.title.str.contains('终止|取消',na=False))].sort_values(['code','signal_date']).drop_duplicates(['code','signal_date'])
+seq=[]
+for _,row in trig.iterrows():
+    dd=dt.date.fromisoformat(row.signal_date)
+    if any(31<=(dd-d0).days<=365 for d0 in pmap.get(row.code,[])): seq.append((row.code,row.signal_date))
+keep632=[]; last={}
+for c,sd in seq:
+    dd=dt.date.fromisoformat(sd)
+    if c not in last or (dd-last[c]).days>180: keep632.append((c,sd)); last[c]=dd
+inc632=np.zeros((T,N),bool)
+for code,sd in keep632:
+    if sd in day_idx and code in code_idx: inc632[day_idx[sd],code_idx[code]]=True
+sig632raw=inc632.copy(); sig632raw[:s]=False; sig632raw[e+1:]=False
+sig632=pos60_lowcold(sig632raw,cf_pos=True)
+print(f'632 FUNNEL inc_plan_raw={len(trig)} sequence={len(seq)} dedup={len(keep632)} signal_before_lowcold={int(sig632raw.sum())} signal={int(sig632.sum())} signal_days={int((sig632.sum(1)>0).sum())}',flush=True)
+by632,sk632=build(sig632)
+print(f'632 buyable={sum(len(v) for v in by632.values())} days={len(by632)} skips={sk632}',flush=True)
+
+
+# ---- constraints predicates (5765 calibers, en=entry day) ----
+def keep_mcap(ev): return bool(np.isfinite(MCAP[ev['en'],ev['i']]) and MCAP[ev['en'],ev['i']]>thr_q20(ev['en']))
+def keep_amt(ev,thr=5e7): return bool(100.0*amt20[ev['en']-1,ev['i']]>=thr)
+def filt(by,pred):
+    out={}
+    for t,lst in by.items():
+        k=[ev for ev in lst if pred(ev)]
+        if k: out[t]=k
+    return out
+def pool_n(by): return sum(len(v) for v in by.values())
+
+def basket(by,seed,cost=0.005,A_wan=None,r=None,slip_open=None):
+    rng=np.random.default_rng(seed); taken=[]; free=-1; cap=1.0
+    for t in sorted(by):
+        if t<=free: continue
+        lst=by[t]; tr=dict(lst[int(rng.integers(len(lst)))])
+        gross=(1+tr['r'])/(1+slip_open)-1 if slip_open is not None else tr['r']
+        frac=1.0
+        if r is not None and A_wan:
+            intended=A_wan*1e4*cap*tr['f']
+            frac=min(1.0,r*100.0*AMT[tr['en'],tr['i']]/intended) if intended>0 else 0.0
+        tr['frac']=frac; tr['fac']=1+tr['f']*frac*(gross-cost)
+        taken.append(tr); free=tr['ex']; cap*=tr['fac']
+    return cap,taken
+def daily_dd(taken,cost,slip_open):
+    # mark-to-market daily equity s..e: idle=cap, in-hold cap_before*(1+f*frac*((Cf/O_en)/(1+slip)-1-cost_mark0))
+    # cost charged at exit only (fac at ex); intra-hold mark excludes cost, exit day = post-cost cap.
+    eq=np.ones(e-s+1); cap=1.0; ti=0
+    taken=sorted(taken,key=lambda x:x['en'])
+    for t in range(s,e+1):
+        while ti<len(taken) and taken[ti]['ex']<t:
+            cap*=taken[ti]['fac']; ti+=1
+        cur=cap
+        if ti<len(taken) and taken[ti]['en']<=t<=taken[ti]['ex']:
+            tr=taken[ti]
+            if t==tr['ex']: cur=cap*tr['fac']
+            else:
+                g=(Cf[t,tr['i']]/O[tr['en'],tr['i']])/(1+slip_open if slip_open else 1.0)-1
+                cur=cap*(1+tr['f']*tr['frac']*g)
+        eq[t-s]=cur
+    return float(np.min(eq/np.maximum.accumulate(eq)-1)) if len(eq) else float('nan')
+def stats(cand,label,by,cost=0.005,A_wan=None,r=None,slip_open=None,yearly=False):
+    terms=[];dds=[];ntr=[];trunc=[];invf=[];runs=[]
+    for sd in range(30):
+        cap,tr=basket(by,sd,cost,A_wan,r,slip_open)
+        terms.append(cap);runs.append(tr);ntr.append(len(tr));dds.append(daily_dd(tr,cost,slip_open))
+        fr=np.array([x['frac'] for x in tr]) if tr else np.array([1.0])
+        trunc.append(float(np.mean(fr<1-1e-12))); invf.append(float(np.mean(fr)))
+    terms=np.array(terms); ms=int(np.argsort(terms)[15])
+    wk={}
+    for x in runs[ms]:
+        y,w,_=dt.date.fromisoformat(x['date']).isocalendar()
+        wk[(y,w)]=wk.get((y,w),0.0)+(math.log(x['fac']) if x['fac']>0 else 0.0)
+    xv=np.array(list(wk.values()))
+    wt=float(xv.mean()/(xv.std(ddof=1)/math.sqrt(len(xv)))) if len(xv)>2 and xv.std(ddof=1)>0 else float('nan')
+    def segmed(mask):
+        vals=[float(np.prod([x['fac'] for x in tr if mask(x['yr'])])) if any(mask(x['yr']) for x in tr) else np.nan for tr in runs]
+        return float(np.nanmedian(vals)) if not all(np.isnan(vals)) else float('nan')
+    seg1,seg2=segmed(lambda y:y<=2023),segmed(lambda y:y>=2024)
+    print(f'STAT {cand} {label} pool_n={pool_n(by)} entry_days={len(by)} cost={cost:.4f} A_wan={A_wan} r={r} slip_open={slip_open} '
+          f'term_med={np.median(terms):.4f} p10={np.percentile(terms,10):.4f} p90={np.percentile(terms,90):.4f} trades_med={np.median(ntr):.0f} '
+          f'dd_med={np.median(dds):.4f} trunc_share_med={np.median(trunc):.4f} invested_frac_med={np.median(invf):.4f} '
+          f'seg21-23={seg1:.4f} seg24-26={seg2:.4f} weeks={len(xv)} weekly_t={wt:.2f} median_seed={ms}',flush=True)
+    if yearly:
+        ys=[]
+        for y in range(2021,2027):
+            ys.append(f'{y}:{segmed(lambda yy,y=y:yy==y):.4f}')
+        print(f'YEARLY {cand} {label} '+' '.join(ys),flush=True)
+    return float(np.median(terms))
+
+
+# ---- 5776: 632 joint pool (5770) + random control (5772/5755 caliber) ----
+by0=by632
+by_m=filt(by0,keep_mcap); by_a=filt(by0,keep_amt)
+by_j=filt(by0,lambda ev: keep_mcap(ev) and keep_amt(ev))
+evs=[ev for v in by0.values() for ev in v]
+bp=sum(keep_mcap(ev) and keep_amt(ev) for ev in evs)
+omf=sum((not keep_mcap(ev)) and keep_amt(ev) for ev in evs)
+oaf=sum(keep_mcap(ev) and (not keep_amt(ev)) for ev in evs)
+bf=sum((not keep_mcap(ev)) and (not keep_amt(ev)) for ev in evs)
+print(f'FUNNEL 632 stage0_base n={pool_n(by0)} entry_days={len(by0)}',flush=True)
+print(f'FUNNEL 632 stage1_+mcap n={pool_n(by_m)} stage2_+amt5000w_joint n={pool_n(by_j)} entry_days={len(by_j)} keep_vs_base={pool_n(by_j)/pool_n(by0):.4f}',flush=True)
+print(f'FUNNEL 632 alt_order_amt_first n={pool_n(by_a)} then_mcap_n={pool_n(by_j)}',flush=True)
+print(f'OVERLAP 632 both_pass={bp} only_mcap_fail={omf} only_amt_fail={oaf} both_fail={bf} sum={bp+omf+oaf+bf}',flush=True)
+assert pool_n(by0)==35 and pool_n(by_j)==26 and len(by_j)==24
+a0=stats('632','ANCHOR_base_cost0.5',by0,0.005); assert abs(a0-1.5274)<5e-5
+print('ASSERT 632 baseline anchor 1.5274 reproduced OK',flush=True)
+# joint close arm A=100wan r=2%, costs 0.25/0.5/1.0 (1.0 = 0.5 frozen + 0.5 slip-as-cost, 5770 L4)
+JOINT_ANCHOR={0.0025:1.4586,0.005:1.3852,0.01:1.2482}
+scheds={}; terms={}
+for cost in (0.0025,0.005,0.01):
+    med=stats('632',f'JOINT_close_A100_r2_cost{cost:.4f}',by_j,cost,100.0,0.02,yearly=True)
+    assert abs(med-JOINT_ANCHOR[cost])<5e-5,(cost,med)
+    terms[cost]={}
+    for sd in range(30):
+        cap,tr=basket(by_j,sd,cost,100.0,0.02)
+        terms[cost][sd]=cap
+        if cost==0.01: scheds[sd]=tr
+    assert abs(float(np.median(list(terms[cost].values())))-med)<1e-12
+print('ASSERT joint anchors 1.4586/1.3852/1.2482 reproduce 5770 OK',flush=True)
+stats('632','JOINT_open_slip0.5+cost0.5_A100_r2',by_j,0.005,100.0,0.02,slip_open=0.005,yearly=True)
+med={c:float(np.median(list(terms[c].values()))) for c in terms}
+ms=int(np.argsort([terms[0.01][i] for i in range(30)])[15])
+for c in (0.0025,0.005,0.01):
+    v=np.array([terms[c][i] for i in range(30)])
+    print(f'STRAT joint_close cost={c:.4f} med30={med[c]:.4f} p10={np.percentile(v,10):.4f} p90={np.percentile(v,90):.4f} min={v.min():.4f} max={v.max():.4f} median_seed_cost1.0={ms} median_seed_term={terms[c][ms]:.4f}',flush=True)
+tr_ms=scheds[ms]
+print(f"SCHED median_seed={ms} trades={len(tr_ms)} entry_days={len(set(x['en'] for x in tr_ms))} first_entry={days[min(x['en'] for x in tr_ms)]} last_entry={days[max(x['en'] for x in tr_ms)]}",flush=True)
+ntr=np.array([len(scheds[i]) for i in range(30)],float)
+print(f'HOLD_TURN 30sched trades min={ntr.min():.0f} med={np.median(ntr):.0f} max={ntr.max():.0f} entry_days_med={np.median([len(set(x["en"] for x in scheds[i])) for i in range(30)]):.0f} distinct_schedules={len(set(tuple((x["en"],x["i"]) for x in scheds[i]) for i in range(30)))}',flush=True)
+dh=np.zeros(e-s+1,int)
+for x in tr_ms: dh[x['en']-s:x['ex']-s+1]+=1
+print(f"HOLD_TURN median_sched daily_hold_mean={dh.mean():.3f} max={dh.max()} hold_ge1_share={(dh>=1).mean():.4f} entries_per_year={len(tr_ms)/((e-s+1)/252):.1f}",flush=True)
+print(f"SMALL_SAMPLE joint_pool=26 entry_days=24 trades_med={np.median(ntr):.0f} note=percentile_unstable_small_n",flush=True)
+
+# ---- 5826: farthest qualifying bid gap grouping vs 5821 nearest, report only ----
+# Gap fields identical to 5821: ann_classified signal_date for contract-bid rows (pmap) and
+# increase-plan rows; qualifying iff 31<=(increase-bid).days<=365; entry=increase signal_date.
+# 5821 convention: nearest (min gap). 5826 convention: farthest (max gap, still <=365).
+# Fixed bins <=90/91-180/>180. announce_date gap not loaded -> unverified.
+def gap_info(sym,date):
+    dd=dt.date.fromisoformat(date)
+    return sorted((dd-d0).days for d0 in pmap.get(sym[-6:],[]) if 31<=(dd-d0).days<=365)
+def grp(g):
+    return 'le90' if g<=90 else ('91_180' if g<=180 else 'gt180')
+GROUPS=('le90','91_180','gt180')
+pool_evs=sorted([ev for v in by_j.values() for ev in v],key=lambda x:(x['date'],x['sym']))
+assert len(pool_evs)==26 and len(tr_ms)==22
+for ev in pool_evs:
+    gaps=gap_info(ev['sym'],ev['date'])
+    ev['gaps']=gaps; ev['gap_near']=gaps[0] if gaps else None
+    ev['gap_far']=gaps[-1] if gaps else None; ev['nqual']=len(gaps)
+    ev['grp_near']=grp(ev['gap_near']) if gaps else 'unknown'
+    ev['grp_far']=grp(ev['gap_far']) if gaps else 'unknown'
+tr_keys=set((x['date'],x['sym']) for x in tr_ms)
+print(f"GAP_DEF farthest_qualifying_bid_signal_date_to_increase_signal_date(=entry) groups=le90/91_180/gt180 pool_n=26 pool_unknown_gap={sum(1 for ev in pool_evs if ev['gap_far'] is None)} note=announce_date_gap_unverified_not_loaded nearest=5821_reproduction",flush=True)
+for ev in pool_evs:
+    print(f"POOL_GAP date={ev['date']} sym={ev['sym']} gap_nearest={ev['gap_near']} gap_farthest={ev['gap_far']} nqual_bids={ev['nqual']} all_gaps={','.join(map(str,ev['gaps']))} group_nearest={ev['grp_near']} group_farthest={ev['grp_far']} switched={ev['grp_near']!=ev['grp_far']} traded_median_seed={(ev['date'],ev['sym']) in tr_keys} r={ev['r']:+.4f} f={ev['f']:.4f} ex={days[ev['ex']]}",flush=True)
+for conv in ('near','far'):
+    for g in GROUPS+('unknown',):
+        pe=[ev for ev in pool_evs if ev[f'grp_{conv}']==g]
+        te=[ev for ev in pe if (ev['date'],ev['sym']) in tr_keys]
+        gaps=[ev[f'gap_{conv}'] for ev in pe if ev[f'gap_{conv}'] is not None]
+        print(f"FUNNEL_GRP conv={conv} group={g} pool_n={len(pe)} pool_entry_days={len(set(ev['date'] for ev in pe))} trades_median_seed={len(te)} not_traded_pool={len(pe)-len(te)} gap_min={min(gaps) if gaps else '未核实'} gap_med={float(np.median(gaps)) if gaps else '未核实'} gap_max={max(gaps) if gaps else '未核实'} pool_syms={','.join(ev['date']+':'+ev['sym'] for ev in pe)}",flush=True)
+    assert sum(len([ev for ev in pool_evs if ev[f'grp_{conv}']==g]) for g in GROUPS)==26
+# transition matrix + switchers
+for scope,evs in (('pool',pool_evs),('trades',[ev for ev in pool_evs if (ev['date'],ev['sym']) in tr_keys])):
+    for a in GROUPS:
+        row={b:sum(1 for ev in evs if ev['grp_near']==a and ev['grp_far']==b) for b in GROUPS}
+        print(f"TRANSITION scope={scope} from_nearest={a} to_farthest={row} total={sum(row.values())}",flush=True)
+switch_pool=[ev for ev in pool_evs if ev['grp_near']!=ev['grp_far']]
+switch_tr=[ev for ev in switch_pool if (ev['date'],ev['sym']) in tr_keys]
+print(f"SWITCH pool_n={len(switch_pool)} trades_median_seed_n={len(switch_tr)} pool_multi_bid_nqual_gt1={sum(1 for ev in pool_evs if ev['nqual']>1)} trades_nqual_gt1={sum(1 for ev in pool_evs if ev['nqual']>1 and (ev['date'],ev['sym']) in tr_keys)} pool_nqual_dist={ {k:sum(1 for ev in pool_evs if ev['nqual']==k) for k in sorted(set(ev['nqual'] for ev in pool_evs))} }",flush=True)
+assert len(switch_tr)==8, len(switch_tr)
+# market EW proxy (5793/5811/5821 caliber)
+mkt_ret=np.zeros(T); mkt_n=np.zeros(T,int)
+for t in range(1,T):
+    msk=main&traded[t]&traded[t-1]&~bad[t]
+    mkt_n[t]=int(msk.sum()); mkt_ret[t]=float(np.mean(R[t,msk])) if msk.any() else 0.0
+ew_win={(x['date'],x['sym']):float(np.prod(1+mkt_ret[x['en']:x['ex']+1])) for x in tr_ms}
+print(f"EW_PROXY_ALL trades={len(tr_ms)} prod_ew_win={float(np.prod(list(ew_win.values()))):.4f} note=5793_caliber_mainboard_EW_proxy_not_index_unverified_EW_no_cost_f_frac",flush=True)
+gap_of={(ev['date'],ev['sym']):ev for ev in pool_evs}
+# switcher detail with fac per cost (median seed)
+fac_by_cost={}
+for cost in (0.0025,0.005,0.01):
+    _,trc=basket(by_j,ms,cost,100.0,0.02)
+    assert [(x['date'],x['sym']) for x in trc]==[(x['date'],x['sym']) for x in tr_ms]
+    fac_by_cost[cost]={(x['date'],x['sym']):x for x in trc}
+for ev in switch_tr:
+    k=(ev['date'],ev['sym'])
+    print(f"SWITCH_TRADE date={ev['date']} sym={ev['sym']} ex={days[ev['ex']]} gap_nearest={ev['gap_near']} gap_farthest={ev['gap_far']} nqual={ev['nqual']} all_gaps={','.join(map(str,ev['gaps']))} from={ev['grp_near']} to={ev['grp_far']} r={ev['r']:+.4f} f={ev['f']:.4f} frac={fac_by_cost[0.01][k]['frac']:.4f} fac_0.25pct={fac_by_cost[0.0025][k]['fac']:.4f} fac_0.5pct={fac_by_cost[0.005][k]['fac']:.4f} fac_1pct={fac_by_cost[0.01][k]['fac']:.4f} logfac_1pct={math.log(fac_by_cost[0.01][k]['fac']):+.4f} ew_win_fac={ew_win[k]:.4f} excess_r_minus_ew={ev['r']-(ew_win[k]-1):+.4f}",flush=True)
+# subproduct of switchers alone / non-switchers per cost (composition accounting)
+for cost in (0.0025,0.005,0.01):
+    sw=[fac_by_cost[cost][(ev['date'],ev['sym'])]['fac'] for ev in switch_tr]
+    nsw=[x['fac'] for x in fac_by_cost[cost].values() if gap_of[(x['date'],x['sym'])]['grp_near']==gap_of[(x['date'],x['sym'])]['grp_far']]
+    print(f"SWITCH_SUBPROD cost={cost:.4f} switch8_subprod={float(np.prod(sw)):.4f} switch8_n_pos={sum(1 for v in sw if v>1)} switch8_n_neg={sum(1 for v in sw if v<1)} nonswitch14_subprod={float(np.prod(nsw)):.4f} prod_check={float(np.prod(sw)*np.prod(nsw)):.4f}",flush=True)
+
+
+# ---- 5846: extreme-low (pos60==0) increase-plan full sample vs far gt180 ----
+# pos60 recomputed with the verbatim formula of pos60_lowcold(cf_pos=True) branch (base=Cf).
+pos60=np.full((T,N),np.nan)
+for j0 in range(0,N,512):
+    w=sliding_window_view(Cf[:,j0:j0+512],60,axis=0)
+    mn=np.nanmin(w,axis=2); mx=np.nanmax(w,axis=2)
+    pos60[59:,j0:j0+512]=np.where(mx>mn,(Cf[59:,j0:j0+512]-mn)/np.where(mx>mn,mx-mn,np.nan),np.nan)
+def pre20_of(en,i): return float(Cf[en-1,i]/Cf[en-21,i]-1)
+# anchors: 5841 top2 pos60/pre20 + 5836 far-gt180 subproducts
+TOP2=[('2022-04-22','sh600039',-0.1509,1.1278),('2023-08-28','sz000534',-0.1700,1.0928)]
+for date,sym,pre20_anchor,fac_anchor in TOP2:
+    en,i=day_idx[date],code_idx[sym[-6:]]
+    assert syms[i]==sym and pos60[en-1,i]==0.0,(date,sym,pos60[en-1,i])
+    assert abs(pre20_of(en,i)-pre20_anchor)<5e-5,(date,sym,pre20_of(en,i))
+    assert abs(fac_by_cost[0.01][(date,sym)]['fac']-fac_anchor)<5e-5
+    print(f"ANCHOR_TOP2 date={date} sym={sym} pos60={pos60[en-1,i]:.4f} pre20={pre20_of(en,i):+.4f} fac_1pct={fac_by_cost[0.01][(date,sym)]['fac']:.4f} assert_vs_5841_5836=OK",flush=True)
+gt180_tr=[fac_by_cost[0.01][(ev['date'],ev['sym'])] for ev in pool_evs
+          if ev['grp_far']=='gt180' and (ev['date'],ev['sym']) in tr_keys]
+gt180_keys=set((x['date'],x['sym']) for x in gt180_tr)
+assert len(gt180_tr)==12
+GT180_ANCHOR={0.0025:1.2111,0.005:1.1771,0.01:1.1118}
+for cost in (0.0025,0.005,0.01):
+    sub=float(np.prod([fac_by_cost[cost][k]['fac'] for k in
+                       [(x['date'],x['sym']) for x in gt180_tr]]))
+    assert abs(sub-GT180_ANCHOR[cost])<5e-5,(cost,sub)
+    print(f"ANCHOR_GT180 cost={cost:.4f} n=12 subprod={sub:.4f} assert_vs_5836=OK",flush=True)
+
+# extreme-low full sample funnel (main caliber fixed above, no threshold scan)
+keep_all=[]; last={}
+for _,row in trig.iterrows():
+    dd=dt.date.fromisoformat(row.signal_date)
+    if row.code not in last or (dd-last[row.code]).days>180:
+        keep_all.append((row.code,row.signal_date)); last[row.code]=dd
+sig_all=np.zeros((T,N),bool); n_in_panel=0
+for code,sd in keep_all:
+    if sd in day_idx and code in code_idx:
+        sig_all[day_idx[sd],code_idx[code]]=True; n_in_panel+=1
+sig_all[:s]=False; sig_all[e+1:]=False
+tt,ii=np.where(sig_all)
+stage_t61=[(t,i) for t,i in zip(tt,ii) if t>=61 and np.isfinite(pos60[t-1,i])]
+stage_pos0=[(t,i) for t,i in stage_t61 if pos60[t-1,i]==0.0]
+stage_ext=[(t,i) for t,i in stage_pos0 if Cf[t-1,i]/Cf[t-21,i]-1<=0]
+sig_ext=np.zeros((T,N),bool)
+for t,i in stage_ext: sig_ext[t,i]=True
+print(f"EXT_FUNNEL inc_plan_raw={len(trig)} dedup_gt180d={len(keep_all)} in_panel={n_in_panel} "
+      f"signal_window={int(sig_all.sum())} signal_days={int((sig_all.sum(1)>0).sum())} "
+      f"t_ge61_pos60_finite={len(stage_t61)} pos60_eq0={len(stage_pos0)} pos60_eq0_and_pre20_le0={len(stage_ext)} "
+      f"ext_signal_days={int((sig_ext.sum(1)>0).sum())}",flush=True)
+by_ext0,sk_ext=build(sig_ext)
+by_ext=filt(by_ext0,lambda ev: keep_mcap(ev) and keep_amt(ev))
+print(f"EXT_FUNNEL buyable={pool_n(by_ext0)} days={len(by_ext0)} skips={sk_ext} "
+      f"joint_mcap_amt_pool={pool_n(by_ext)} entry_days={len(by_ext)}",flush=True)
+ext_pool=sorted([ev for v in by_ext.values() for ev in v],key=lambda x:(x['date'],x['sym']))
+for ev in ext_pool:
+    assert pos60[ev['en']-1,ev['i']]==0.0 and pre20_of(ev['en'],ev['i'])<=0
+    gaps=gap_info(ev['sym'],ev['date'])
+    ev['gap_far']=gaps[-1] if gaps else None; ev['nqual']=len(gaps)
+    ev['ew']=float(np.prod(1+mkt_ret[ev['en']:ev['ex']+1]))
+pool632_keys=set((ev['date'],ev['sym']) for ev in pool_evs)
+gt180_pool_keys=set((ev['date'],ev['sym']) for ev in pool_evs if ev['grp_far']=='gt180')
+ext_keys=set((ev['date'],ev['sym']) for ev in ext_pool)
+print(f"OVERLAP ext_joint_pool={len(ext_pool)} in_632_joint_pool={len(ext_keys&pool632_keys)} "
+      f"in_gt180_pool15={len(ext_keys&gt180_pool_keys)} in_gt180_traded12={len(ext_keys&gt180_keys)} "
+      f"top2_in_ext_pool={sum(1 for d_,s_,_,_ in TOP2 if (d_,s_) in ext_keys)}/2 "
+      f"ext_with_qual_bid={sum(1 for ev in ext_pool if ev['nqual']>0)} ext_no_qual_bid={sum(1 for ev in ext_pool if ev['nqual']==0)} "
+      f"ext_gapfar_gt180={sum(1 for ev in ext_pool if ev['gap_far'] is not None and ev['gap_far']>180)}",flush=True)
+print(f"OVERLAP_KEYS in_632={sorted(ext_keys&pool632_keys)} in_gt180_traded={sorted(ext_keys&gt180_keys)}",flush=True)
+
+def dist(label,evs,facs_by_cost,ews):
+    # evs: dicts with r/date/yr; facs_by_cost[cost]=array aligned; ews aligned or None
+    r=np.array([x['r'] for x in evs],float); n=len(evs)
+    weeks=len(set(dt.date.fromisoformat(x['date']).isocalendar()[:2] for x in evs))
+    print(f"DIST {label} n={n} entry_days={len(set(x['date'] for x in evs))} weeks={weeks} "
+          f"first={min(x['date'] for x in evs)} last={max(x['date'] for x in evs)} "
+          f"r_mean={r.mean():+.4f} r_med={np.median(r):+.4f} r_p10={np.percentile(r,10):+.4f} r_p90={np.percentile(r,90):+.4f} "
+          f"r_min={r.min():+.4f} r_max={r.max():+.4f} win_r_pos={int((r>0).sum())}/{n} win_share={(r>0).mean():.4f}",flush=True)
+    for cost in (0.0025,0.005,0.01):
+        fac=np.array(facs_by_cost[cost],float); lg=np.log(fac)
+        print(f"DIST_FAC {label} cost={cost:.4f} n={n} prod={float(np.prod(fac)):.4f} geo_per_trade={float(np.exp(lg.mean())):.4f} "
+              f"mean_log={lg.mean():+.4f} fac_mean={fac.mean():.4f} fac_med={np.median(fac):.4f} "
+              f"fac_p10={np.percentile(fac,10):.4f} fac_p90={np.percentile(fac,90):.4f} "
+              f"n_pos={int((fac>1).sum())} n_neg={int((fac<1).sum())}",flush=True)
+    if ews is not None:
+        ew=np.array(ews,float); exc=r-(ew-1)
+        print(f"DIST_EW {label} ew_win_prod={float(np.prod(ew)):.4f} ew_med={np.median(ew):.4f} "
+              f"excess_med={np.median(exc):+.4f} excess_mean={exc.mean():+.4f} n_excess_pos={int((exc>0).sum())}/{n} "
+              f"note=EW_local_mainboard_proxy_not_index_unverified_no_cost_f_frac",flush=True)
+    for lo,hi,lab in ((2021,2023,'seg21-23'),(2024,2026,'seg24-26')):
+        idx=[k for k,x in enumerate(evs) if lo<=x['yr']<=hi]
+        if idx:
+            fac=np.array(facs_by_cost[0.01],float)[idx]
+            print(f"DIST_SEG {label} {lab} n={len(idx)} prod_1pct={float(np.prod(fac)):.4f} r_med={np.median(r[idx]):+.4f}",flush=True)
+        else:
+            print(f"DIST_SEG {label} {lab} n=0",flush=True)
+    for y in range(2021,2027):
+        idx=[k for k,x in enumerate(evs) if x['yr']==y]
+        if idx:
+            fac=np.array(facs_by_cost[0.01],float)[idx]
+            print(f"DIST_YEAR {label} year={y} n={len(idx)} prod_1pct={float(np.prod(fac)):.4f} r_med={np.median(r[idx]):+.4f} win={int((r[idx]>0).sum())}/{len(idx)}",flush=True)
+        else:
+            print(f"DIST_YEAR {label} year={y} n=0",flush=True)
+
+# event-level fac (frac=1) for ext pool; basket fac (with frac) for gt180 traded
+ext_facs={c:[1+x['f']*(x['r']-c) for x in ext_pool] for c in (0.0025,0.005,0.01)}
+dist('EXT_POOL_eventlevel_frac1',ext_pool,ext_facs,[x['ew'] for x in ext_pool])
+gt_facs={c:[fac_by_cost[c][(x['date'],x['sym'])]['fac'] for x in gt180_tr] for c in (0.0025,0.005,0.01)}
+dist('GT180_TRADED12_basketfac',gt180_tr,gt_facs,[ew_win[(x['date'],x['sym'])] for x in gt180_tr])
+# 632 pool / traded pos60==0 subset (same threshold, cross-tab only)
+for lab,evs0,facsrc in (('POOL632_POS0',pool_evs,None),('GT180_TRADED_POS0',
+                        [ev for ev in pool_evs if (ev['date'],ev['sym']) in gt180_keys],fac_by_cost)):
+    evs=[ev for ev in evs0 if pos60[ev['en']-1,ev['i']]==0.0]
+    print(f"CROSSTAB {lab} n={len(evs)}/{len(evs0)} keys={[(x['date'],x['sym'],round(float(pos60[x['en']-1,x['i']]),4)) for x in evs]}",flush=True)
+    if evs:
+        if facsrc is None:
+            fc={c:[1+x['f']*(x['r']-c) for x in evs] for c in (0.0025,0.005,0.01)}
+            ew=[float(np.prod(1+mkt_ret[x['en']:x['ex']+1])) for x in evs]
+        else:
+            fc={c:[facsrc[c][(x['date'],x['sym'])]['fac'] for x in evs] for c in (0.0025,0.005,0.01)}
+            ew=[ew_win[(x['date'],x['sym'])] for x in evs]
+        dist(lab,evs,fc,ew)
+for lab,evs0,facsrc in (('POOL632_NONPOS0',pool_evs,None),('GT180_TRADED_NONPOS0',
+                        [ev for ev in pool_evs if (ev['date'],ev['sym']) in gt180_keys],fac_by_cost)):
+    evs=[ev for ev in evs0 if pos60[ev['en']-1,ev['i']]>0.0]
+    print(f"CROSSTAB {lab} n={len(evs)}/{len(evs0)} pos60_med={float(np.median([pos60[x['en']-1,x['i']] for x in evs])):.4f}",flush=True)
+    if facsrc is None:
+        fc={c:[1+x['f']*(x['r']-c) for x in evs] for c in (0.0025,0.005,0.01)}
+        ew=[float(np.prod(1+mkt_ret[x['en']:x['ex']+1])) for x in evs]
+    else:
+        fc={c:[facsrc[c][(x['date'],x['sym'])]['fac'] for x in evs] for c in (0.0025,0.005,0.01)}
+        ew=[ew_win[(x['date'],x['sym'])] for x in evs]
+    dist(lab,evs,fc,ew)
+# ext basket terminals (30 seeds, joint caliber) + median-seed detail
+ext_terms={}
+for cost in (0.0025,0.005,0.01):
+    med=stats('EXT_POS0','JOINT_close_A100_r2',by_ext,cost,100.0,0.02,yearly=True)
+    ext_terms[cost]=[basket(by_ext,sd,cost,100.0,0.02)[0] for sd in range(30)]
+    v=np.array(ext_terms[cost])
+    print(f"EXT_TERM cost={cost:.4f} med30={np.median(v):.4f} p10={np.percentile(v,10):.4f} p90={np.percentile(v,90):.4f} "
+          f"min={v.min():.4f} max={v.max():.4f} assert_med={abs(np.median(v)-med)<1e-12}",flush=True)
+ms_ext=int(np.argsort(ext_terms[0.01])[15])
+cap_ext,tr_ext=basket(by_ext,ms_ext,0.01,100.0,0.02)
+print(f"EXT_SCHED median_seed_1pct={ms_ext} trades={len(tr_ext)} entry_days={len(set(x['en'] for x in tr_ext))} "
+      f"term_1pct={cap_ext:.4f} daily_mtm_dd_1pct={daily_dd(tr_ext,0.01,None):.4f} "
+      f"top2_traded={sum(1 for d_,s_,_,_ in TOP2 if (d_,s_) in set((x['date'],x['sym']) for x in tr_ext))}/2 "
+      f"in_gt180_traded={sum(1 for x in tr_ext if (x['date'],x['sym']) in gt180_keys)}",flush=True)
+for x in tr_ext:
+    ev=[e for e in ext_pool if e['date']==x['date'] and e['sym']==x['sym']][0]
+    print(f"EXT_TRADE date={x['date']} sym={x['sym']} ex={days[x['ex']]} pos60={pos60[x['en']-1,x['i']]:.4f} "
+          f"pre20={pre20_of(x['en'],x['i']):+.4f} gap_far={ev['gap_far']} nqual={ev['nqual']} "
+          f"in632pool={(x['date'],x['sym']) in pool632_keys} in_gt180traded={(x['date'],x['sym']) in gt180_keys} "
+          f"r={x['r']:+.4f} f={x['f']:.4f} frac={x['frac']:.4f} fac_1pct={x['fac']:.4f} ew_win_fac={ev['ew']:.4f} excess={x['r']-(ev['ew']-1):+.4f}",flush=True)
+dist('EXT_BASKET_MEDSEED',tr_ext,
+     {c:[x['fac'] for x in [basket(by_ext,ms_ext,c,100.0,0.02)[1][k] for k in range(len(tr_ext))]] for c in (0.0025,0.005,0.01)},
+     [float(np.prod(1+mkt_ret[x['en']:x['ex']+1])) for x in tr_ext])
+# comparison: ext pool excluding gt180-traded keys vs gt180 (Welch t on log fac@1%, descriptive)
+ext_ex=[x for x in ext_pool if (x['date'],x['sym']) not in gt180_keys]
+ext_ex_facs={c:[1+x['f']*(x['r']-c) for x in ext_ex] for c in (0.0025,0.005,0.01)}
+dist('EXT_POOL_EX_GT180TRADED',ext_ex,ext_ex_facs,[x['ew'] for x in ext_ex])
+a=np.log(np.array(ext_ex_facs[0.01],float)); b=np.log(np.array(gt_facs[0.01],float))
+welch=float((a.mean()-b.mean())/math.sqrt(a.var(ddof=1)/len(a)+b.var(ddof=1)/len(b)))
+print(f"COMPARE_LOGFAC1 ext_ex_gt180_n={len(a)} mean_log={a.mean():+.4f} gt180_n={len(b)} mean_log={b.mean():+.4f} "
+      f"diff_ext_minus_gt180={a.mean()-b.mean():+.4f} welch_t_descriptive={welch:.2f} "
+      f"note=overlap_removed_but_expost_clustered_no_inference",flush=True)
+
+# ---- 5851: day-dedup + cluster-collapse (definitions FIXED here before results, no scan) ----
+# D1 day-dedup: ext_pool grouped by entry date; day unit r=mean(r_i), fac_cost=mean_i(1+f_i*(r_i-cost))
+#   (equal capital split across same-day events, frac=1 event level). 161 events -> 113 day units.
+# D2 cluster-collapse: sort unique entry days; chain-merge entry days whose trading-day index gap
+#   <=5 (one holding week: hold=5, so entries within 5 trading days share/adjacent the same market
+#   episode path; same-stock repeats already >180d deduped upstream, so time-chain is the binding
+#   dependence). Cluster unit r=mean(r_i), fac_cost=mean_i fac_i (equal weight per event in cluster).
+#   No alternative gap scanned, no filter proposed. Cluster prod = episode accounting, NOT tradable
+#   (later entries in a cluster are not known at cluster start).
+# D3 day-equal basket (tradable form of D1): same non-overlapping sequential compounding as 5846
+#   basket, but on a taken day invest equal split across that day's events:
+#   intended_i=A*cap*f_i/k, frac_i=min(1,0.02*100*AMT[en,i]/intended_i), fac_day=mean_i(1+f_i*frac_i*(r_i-cost)),
+#   exit=max ex_i. Deterministic (no seed). Cluster basket not tradable -> only episode prod reported.
+# Control gt180 traded12 put through identical D1/D2 (its 12 trades are on distinct days).
+from collections import OrderedDict
+def collapse_units(evs, facs_by_cost, ews, mode):
+    # returns unit dicts + facs + ews + membership sizes; mode='day'|'cluster'
+    evs=sorted(evs,key=lambda x:(x['en'],x['sym']))
+    fac_of={c:{id(x):facs_by_cost[c][k] for k,x in enumerate(evs)} for c in facs_by_cost}
+    ew_of={id(x):ews[k] for k,x in enumerate(evs)} if ews is not None else {}
+    if mode=='day':
+        groups=[]
+        for x in evs:
+            if groups and groups[-1][0]['en']==x['en']: groups[-1].append(x)
+            else: groups.append([x])
+    else:
+        groups=[]; last_en=None
+        for x in evs:
+            if groups and x['en']-last_en<=5: groups[-1].append(x)
+            else: groups.append([x])
+            last_en=x['en']
+    units=[]; ufacs={c:[] for c in facs_by_cost}; uews=[]; sizes=[]
+    for g in groups:
+        units.append(dict(en=g[0]['en'],ex=max(x['ex'] for x in g),date=g[0]['date'],
+                          yr=g[0]['yr'],r=float(np.mean([x['r'] for x in g])),
+                          sym=f"{g[0]['date']}..{g[-1]['date']}_n{len(g)}",n=len(g),
+                          keys=[(x['date'],x['sym']) for x in g]))
+        for c in facs_by_cost: ufacs[c].append(float(np.mean([fac_of[c][id(x)] for x in g])))
+        if ews is not None: uews.append(float(np.mean([ew_of[id(x)] for x in g])))
+        sizes.append(len(g))
+    return units,ufacs,(uews if ews is not None else None),sizes
+
+for mode,lab in (('day','EXT_DAYDEDUP'),('cluster','EXT_CLUSTER')):
+    u,uf,uew,sz=collapse_units(ext_pool,ext_facs,[x['ew'] for x in ext_pool],mode)
+    print(f"COLLAPSE {lab} events={len(ext_pool)} units={len(u)} size_max={max(sz)} size_mean={np.mean(sz):.2f} "
+          f"size_dist={ {k:sz.count(k) for k in sorted(set(sz))} } units_with_gt180traded={sum(1 for x in u if set(x['keys'])&gt180_keys)}",flush=True)
+    dist(lab,u,uf,uew)
+    if mode=='cluster':
+        for x,fc in sorted(zip(u,uf[0.01]),key=lambda z:-z[0]['n'])[:8]:
+            print(f"CLUSTER_BIG start={x['date']} span={x['sym']} n={x['n']} r_mean={x['r']:+.4f} fac_1pct={fc:.4f}",flush=True)
+    # ex-overlap Welch vs gt180 same-mode units
+    gu,guf,_,gsz=collapse_units(gt180_tr,gt_facs,[ew_win[(x['date'],x['sym'])] for x in gt180_tr],mode)
+    print(f"COLLAPSE GT180_{mode.upper()} events={len(gt180_tr)} units={len(gu)} size_max={max(gsz)}",flush=True)
+    dist(f'GT180_{mode.upper()}',gu,guf,[float(np.mean([ew_win[k] for k in x['keys']])) for x in gu])
+    ue=[x for x in u if not (set(x['keys'])&gt180_keys)]
+    uef=[uf[0.01][k] for k,x in enumerate(u) if not (set(x['keys'])&gt180_keys)]
+    a=np.log(np.array(uef,float)); b=np.log(np.array(guf[0.01],float))
+    wt=float((a.mean()-b.mean())/math.sqrt(a.var(ddof=1)/len(a)+b.var(ddof=1)/len(b))) if len(a)>1 and len(b)>1 else float('nan')
+    print(f"COMPARE_{mode.upper()} ext_exoverlap_units={len(a)} mean_log1pct={a.mean():+.4f} gt180_units={len(b)} mean_log1pct={b.mean():+.4f} "
+          f"diff={a.mean()-b.mean():+.4f} welch_t_descriptive={wt:.2f} note=descriptive_clustered_no_inference",flush=True)
+
+def basket_day(by,cost,A_wan=100.0,r_cap=0.02):
+    taken=[]; free=-1; cap=1.0
+    for t in sorted(by):
+        if t<=free: continue
+        lst=by[t]; k=len(lst); comps=[]
+        for tr in lst:
+            intended=A_wan*1e4*cap*tr['f']/k
+            frac=min(1.0,r_cap*100.0*AMT[tr['en'],tr['i']]/intended) if intended>0 else 0.0
+            comps.append(dict(tr,frac=frac,w=1.0/k,fac_i=1+tr['f']*frac*(tr['r']-cost)))
+        fac=float(np.mean([c['fac_i'] for c in comps]))
+        taken.append(dict(en=t,ex=max(c['ex'] for c in comps),date=days[t],yr=int(yrs[t]),
+                          r=float(np.mean([c['r'] for c in comps])),fac=fac,comps=comps,n=k))
+        free=taken[-1]['ex']; cap*=fac
+    return cap,taken
+def daily_dd_multi(taken):
+    eq=np.ones(e-s+1); cap=1.0; ti=0
+    taken=sorted(taken,key=lambda x:x['en'])
+    for t in range(s,e+1):
+        while ti<len(taken) and taken[ti]['ex']<t: cap*=taken[ti]['fac']; ti+=1
+        cur=cap
+        if ti<len(taken) and taken[ti]['en']<=t<=taken[ti]['ex']:
+            tr=taken[ti]
+            if t==tr['ex']: cur=cap*tr['fac']
+            else:
+                g=np.mean([c['f']*c['frac']*(Cf[t,c['i']]/O[c['en'],c['i']]-1) for c in tr['comps']])
+                cur=cap*(1+g)
+        eq[t-s]=cur
+    return float(np.min(eq/np.maximum.accumulate(eq)-1))
+for cost in (0.0025,0.005,0.01):
+    capd,trd=basket_day(by_ext,cost)
+    wk={}
+    for x in trd:
+        y,w,_=dt.date.fromisoformat(x['date']).isocalendar(); wk[(y,w)]=wk.get((y,w),0.0)+math.log(x['fac'])
+    xv=np.array(list(wk.values())); wt=float(xv.mean()/(xv.std(ddof=1)/math.sqrt(len(xv)))) if len(xv)>2 else float('nan')
+    seg=lambda lo,hi: float(np.prod([x['fac'] for x in trd if lo<=x['yr']<=hi])) if any(lo<=x['yr']<=hi for x in trd) else float('nan')
+    print(f"DAYBASKET cost={cost:.4f} term={capd:.4f} taken_days={len(trd)} events_taken={sum(x['n'] for x in trd)} "
+          f"dd_mtm={daily_dd_multi(trd):.4f} weeks={len(xv)} weekly_t={wt:.2f} seg21-23={seg(2021,2023):.4f} seg24-26={seg(2024,2026):.4f} "
+          f"r_mean={np.mean([x['r'] for x in trd]):+.4f} r_med={np.median([x['r'] for x in trd]):+.4f} win={sum(1 for x in trd if x['r']>0)}/{len(trd)}",flush=True)
+    print(f"DAYBASKET_YEARLY cost={cost:.4f} "+' '.join(f"{y}:{seg(y,y):.4f}" for y in range(2021,2027)),flush=True)
+    if cost==0.01:
+        ew=[float(np.mean([float(np.prod(1+mkt_ret[c['en']:c['ex']+1])) for c in x['comps']])) for x in trd]
+        print(f"DAYBASKET_EW ew_prod={float(np.prod(ew)):.4f} ew_med={np.median(ew):.4f} excess_med={np.median([x['r']-(v-1) for x,v in zip(trd,ew)]):+.4f} "
+              f"n_excess_pos={sum(1 for x,v in zip(trd,ew) if x['r']>v-1)}/{len(trd)} note=EW_local_proxy_unverified",flush=True)
+print("NOTE5851 day_dedup_and_cluster_gap_le5_fixed_no_scan_no_filter; cluster_prod_episode_accounting_not_tradable; "
+      "daybasket_deterministic_single_path_no_seed_p10p90; gt180_same_collapse; rolling_OOS_not_run",flush=True)
+
+print("NOTE report_only_no_filter_no_threshold_scan_single_main_caliber_pos60eq0; EW=local_proxy_not_index_unverified; "
+      "gt180_subprod_is_group_accounting_not_standalone_basket; "
+      "ext_basket_term_compounds_more_trades_than_gt180_not_same_n; 632_cumulative_trials_not_recomputed")
+
+# ---- 5856: cluster-collapsed (58 units) same-caliber random control ----
+# FIXED BEFORE RESULTS, single caliber, no pool/seed/rep scan:
+# Real: 5851 ext_pool 161 events collapsed by D2 (entry-day chain gap<=5 trading days) into
+#   58 cluster units; unit fac_cost = mean_i(1+f_i*(r_i-cost)) (frac=1 event level, equal
+#   weight per event in cluster); stat = prod over 58 units and mean log = log(prod)/58
+#   (monotone transform, same percentile/n_ge; both reported).
+# Random (1000 reps, seed=58560001, same draws for all 3 costs): for EACH of the 161 real
+#   event positions, on its OWN entry day, draw a random stock from that day's joint_elig
+#   qualified pool (5836 pool_mask definition: main board, 0<open<=100, non-ST, prev close>=3,
+#   non-sealed-limit-up open, finite close; AND mcap>elig q20 that day AND amt20(prev day)
+#   >=50m) intersect exit-valid (hold5 defer exit exists, same buyable rule as build();
+#   real events all pass it). Pool INCLUDES the candidate events themselves (they pass all
+#   pool criteria). Within the same entry day draws are WITHOUT replacement (distinct stocks,
+#   as real same-day events are distinct); across different entry days draws are independent
+#   (same stock may repeat across days/clusters). Random fac_i = 1+f_rand*(r_rand-cost),
+#   f_rand=lot fraction at CAP=10000 (same as real), r_rand=defer-exit close/open-1 (hold5,
+#   same defer), frac=1 (no capacity truncation, matching 5851 cluster accounting).
+#   Random events are folded into the SAME 58 clusters (same membership counts/dates/sizes)
+#   with the same equal-weight mean, then prod/mean-log over 58 units.
+# Percentile = 100*(reps-n_ge)/reps, n_ge=#{rand>=real}; p_raw=n_ge/reps;
+#   p_adj=(n_ge+1)/(reps+1); MC SE (pp)=100*sqrt(p_adj*(1-p_adj)/reps) (5836 caliber).
+# Bonferroni cap: cumulative trials=632 (5836 caliber, not recomputed here; 5851 also not
+#   recomputed), p_bonf=min(1,632*p_adj). 3 costs share one draw set (not independent).
+# Only percentile reported; no filter, no pass claim.
+cu,cuf,_,csz=collapse_units(ext_pool,ext_facs,[x['ew'] for x in ext_pool],'cluster')
+assert len(ext_pool)==161 and len(cu)==58 and max(csz)==28
+REAL_PROD={0.0025:2.4933,0.005:2.1854,0.01:1.6774}
+for cost in (0.0025,0.005,0.01):
+    rp=float(np.prod(cuf[cost])); ml=float(np.mean(np.log(cuf[cost])))
+    assert abs(rp-REAL_PROD[cost])<5e-5,(cost,rp)
+    print(f"ANCHOR5856_CLUSTER cost={cost:.4f} units=58 events=161 prod={rp:.4f} mean_log={ml:+.4f} assert_vs_5851=OK",flush=True)
+assert abs(float(np.mean(np.log(cuf[0.01])))-0.0089)<5e-5
+DAYBASKET_ANCHOR={0.0025:1.3899,0.005:1.1733,0.01:0.8369}
+for cost in (0.0025,0.005,0.01):
+    capd,_=basket_day(by_ext,cost)
+    assert abs(capd-DAYBASKET_ANCHOR[cost])<5e-5,(cost,capd)
+    print(f"ANCHOR5856_DAYBASKET cost={cost:.4f} term={capd:.4f} assert_vs_5851=OK",flush=True)
+
+def pool_mask5856(t):
+    o=O[t]
+    broad=(main & np.isfinite(o) & (o>0) & (o<=100.0) & ~isST[t] & (Cf[t-1]>=3)
+           & (o<1.095*Cf[t-1]) & np.isfinite(C[t]))
+    joint=broad & np.isfinite(MCAP[t]) & (MCAP[t]>thr_q20(t)) & (100.0*amt20[t-1]>=5e7)
+    ex_all,ok=defer(np.full(N,t+4,dtype=np.int32))
+    return joint & ok
+REPS=1000; SEED5856=58560001
+rng5856=np.random.default_rng(SEED5856)
+ev_sorted=sorted(ext_pool,key=lambda x:(x['en'],x['sym']))
+# cluster id per sorted event, same D2 chain rule (assert sizes match collapse_units)
+cid=[]; last_en=None; cur=-1
+for x in ev_sorted:
+    if last_en is None or x['en']-last_en>5: cur+=1
+    cid.append(cur); last_en=x['en']
+cid=np.array(cid); assert cur+1==58 and [int((cid==k).sum()) for k in range(58)]==csz
+picks=np.empty((REPS,len(ev_sorted)),dtype=int); pool_sizes=[]; cand_in_pool=0
+by_day={}
+for pos,x in enumerate(ev_sorted): by_day.setdefault(x['en'],[]).append(pos)
+for en in sorted(by_day):
+    poss=by_day[en]; pool=np.where(pool_mask5856(en))[0]
+    pool_sizes.append(len(pool)); assert len(pool)>=len(poss)
+    cand_in_pool+=sum(1 for p in poss if ev_sorted[p]['i'] in set(pool.tolist()))
+    keys=rng5856.random((REPS,len(pool)))
+    sel=np.argpartition(keys,len(poss)-1,axis=1)[:,:len(poss)] if len(poss)>1 else np.argmin(keys,axis=1,keepdims=True)
+    picks[:,poss]=pool[sel]
+assert cand_in_pool==161,cand_in_pool
+pool_sizes=np.array(pool_sizes,float)
+print(f"RAND5856_DEF reps={REPS} seed={SEED5856} pool=joint_elig_5836def_and_exit_valid includes_candidates={cand_in_pool}/161 "
+      f"entry_days={len(by_day)} pool_size_med={np.median(pool_sizes):.0f} min={pool_sizes.min():.0f} max={pool_sizes.max():.0f} "
+      f"within_day_without_replacement=1 across_days_independent_repeat_allowed=1 same_draws_3costs=1 frac=1",flush=True)
+same_pos=np.array([ev_sorted[p]['i'] for p in range(len(ev_sorted))])
+print(f"RAND5856_DRAW distinct_stocks_per_rep_mean={np.mean([len(set(picks[r].tolist())) for r in range(REPS)]):.1f} "
+      f"self_pick_per_rep_mean={float((picks==same_pos[None,:]).sum(1).mean()):.3f}",flush=True)
+# random fac per position per cost
+rand_unit={c:np.empty((REPS,58)) for c in (0.0025,0.005,0.01)}
+for c in rand_unit: rand_unit[c][:]=0.0
+counts=np.bincount(cid,minlength=58).astype(float)
+for pos,x in enumerate(ev_sorted):
+    en=x['en']; ii=picks[:,pos]; o=O[en,ii]
+    sh=np.floor(CAP/(o*100))*100; f=sh*o/CAP
+    ex=np.minimum(_next[min(en+4,T-1),ii],min(en+64,T-1))
+    gross=C[ex,ii]/o-1
+    assert np.isfinite(gross).all() and (f>0).all()
+    for cost in rand_unit:
+        rand_unit[cost][:,cid[pos]]+=(1+f*(gross-cost))/counts[cid[pos]]
+for cost in (0.0025,0.005,0.01):
+    rp=float(np.prod(cuf[cost])); rml=math.log(rp)/58
+    rprod=np.prod(rand_unit[cost],axis=1); rmlog=np.log(rprod)/58
+    n_ge=int((rprod>=rp).sum()); pctile=100*(REPS-n_ge)/REPS
+    p_raw=n_ge/REPS; p_adj=(n_ge+1)/(REPS+1)
+    se_pp=100*math.sqrt(p_adj*(1-p_adj)/REPS)
+    p_bonf=min(1.0,632*p_adj)
+    print(f"RAND5856 cost={cost:.4f} real_prod={rp:.4f} real_mean_log={rml:+.4f} "
+          f"rand_prod_med={np.median(rprod):.4f} p10={np.percentile(rprod,10):.4f} p90={np.percentile(rprod,90):.4f} p99={np.percentile(rprod,99):.4f} "
+          f"rand_meanlog_med={np.median(rmlog):+.4f} p10={np.percentile(rmlog,10):+.4f} p90={np.percentile(rmlog,90):+.4f} p99={np.percentile(rmlog,99):+.4f} "
+          f"percentile={pctile:.2f} n_ge={n_ge}/{REPS} p_raw={p_raw:.5f} p_adj={p_adj:.5f} mc_se_pp={se_pp:.2f} "
+          f"bonf_trials=632 p_bonf_capped={p_bonf:.4f}",flush=True)
+print("NOTE5856 percentile_only_no_filter_no_pass; cluster_prod_episode_accounting_not_tradable; "
+      "random_same_entry_days_same_cluster_sizes_joint_elig_pool_incl_candidates; "
+      "bonf_cumulative_trials_632_not_recomputed_5836_caliber; rolling_OOS_not_run",flush=True)
+print(f'ELAPSED_SEC {time.time()-t0:.1f}')
+print('formal_pass=0')
+print('DONE 5856')
+
+# ---- 5861: extreme-low-restricted random pool + timing/selection decomposition ----
+# FIXED BEFORE RESULTS, single caliber, no pool/seed/rep/threshold scan:
+# Question: 5856 percentile (~96) mixes (a) entry-day timing/cluster structure,
+#   (b) being at extreme low, (c) increase-plan event/specific-stock selection.
+# Extreme pool (per entry day t) = 5856 pool (joint_elig 5836def AND exit-valid,
+#   pool_mask5856(t) verbatim) INTERSECT extreme-low at t: pos60[t-1]==0 (Cf-based,
+#   5846 verbatim array) AND pre20=Cf[t-1]/Cf[t-21]-1<=0 -- exactly the real events'
+#   own definition, so candidates are in-pool by construction (asserted 161/161,
+#   which also guarantees pool size >= same-day event count for without-replacement).
+# Draws: 1000 reps, NEW seed=58610001 fixed here before results. Why new seed: pool
+#   membership/sizes differ from 5856, so 5856 keys cannot pair draws across pools;
+#   reusing the numeric seed would not create pairing, only false comparability.
+#   Task-numbered seed, run once, never re-rolled. Same draws for 3 costs.
+#   Within-day without replacement, across days independent (5856 rules verbatim);
+#   fac/fold/stat identical (frac=1, same 58 clusters, prod & mean log).
+# Decomposition (mean-log per cluster unit, MEAN over reps so components add exactly):
+#   real = G + (X-G) + (real-X), where G=mean general-pool (5856) random mean-log
+#   [timing/cluster/general-eligible level incl. cost], X=mean extreme-pool random
+#   mean-log, X-G=extreme-low increment on same days, real-X=event/selection residual
+#   within extreme-low. Shares=component/real (descriptive; unstable if real near 0).
+#   Also P(extreme rep > general rep) by index pairing (independent seeds => valid
+#   independent pairing, descriptive only).
+# Percentile/p_adj/MC SE/Bonferroni(632, not recomputed) same formulas as 5856.
+# Only percentile + decomposition reported; no filter, no pass claim.
+# assert 5856 key numbers reproduced in THIS run before any 5861 number
+EXP5856={0.0025:(96.10,39,1.3764),0.005:(96.10,39,1.2044),0.01:(96.20,38,0.9213)}
+gen_mlog={}
+for cost in (0.0025,0.005,0.01):
+    rp=float(np.prod(cuf[cost])); assert abs(rp-REAL_PROD[cost])<5e-5
+    gp=np.prod(rand_unit[cost],axis=1); gen_mlog[cost]=np.log(gp)/58
+    n_ge=int((gp>=rp).sum()); pct=100*(REPS-n_ge)/REPS
+    e_pct,e_nge,e_med=EXP5856[cost]
+    assert abs(pct-e_pct)<1e-9 and n_ge==e_nge and abs(float(np.median(gp))-e_med)<5e-5,(cost,pct,n_ge,np.median(gp))
+    print(f"ASSERT5861_REPRO5856 cost={cost:.4f} prod={rp:.4f} percentile={pct:.2f} n_ge={n_ge} rand_med={np.median(gp):.4f} OK",flush=True)
+SEED5861=58610001; rng5861=np.random.default_rng(SEED5861)
+def pool_mask5861(t):
+    base=pool_mask5856(t)
+    pre20=Cf[t-1]/Cf[t-21]-1
+    ext=np.isfinite(pos60[t-1])&(pos60[t-1]==0.0)&np.isfinite(pre20)&(pre20<=0)
+    return base&ext
+picks_x=np.empty((REPS,len(ev_sorted)),dtype=int); pool_sizes_x=[]; cand_in_x=0; forced_days=0
+for en in sorted(by_day):
+    poss=by_day[en]; pool=np.where(pool_mask5861(en))[0]
+    pool_sizes_x.append(len(pool)); assert len(pool)>=len(poss),(en,len(pool),len(poss))
+    if len(pool)==len(poss): forced_days+=1
+    cand_in_x+=sum(1 for p in poss if ev_sorted[p]['i'] in set(pool.tolist()))
+    keys=rng5861.random((REPS,len(pool)))
+    sel=np.argpartition(keys,len(poss)-1,axis=1)[:,:len(poss)] if len(poss)>1 else np.argmin(keys,axis=1,keepdims=True)
+    picks_x[:,poss]=pool[sel]
+assert cand_in_x==161,cand_in_x
+pool_sizes_x=np.array(pool_sizes_x,float)
+print(f"RAND5861_DEF reps={REPS} seed={SEED5861} pool=joint_elig_and_exit_valid_AND_pos60eq0_AND_pre20le0 "
+      f"includes_candidates={cand_in_x}/161 entry_days={len(by_day)} pool_size_med={np.median(pool_sizes_x):.0f} "
+      f"min={pool_sizes_x.min():.0f} max={pool_sizes_x.max():.0f} forced_pool_eq_events_days={forced_days} "
+      f"within_day_without_replacement=1 across_days_independent_repeat_allowed=1 same_draws_3costs=1 frac=1",flush=True)
+print(f"RAND5861_DRAW distinct_stocks_per_rep_mean={np.mean([len(set(picks_x[r].tolist())) for r in range(REPS)]):.1f} "
+      f"self_pick_per_rep_mean={float((picks_x==same_pos[None,:]).sum(1).mean()):.3f}",flush=True)
+rand_unit_x={c:np.zeros((REPS,58)) for c in (0.0025,0.005,0.01)}
+for pos,x in enumerate(ev_sorted):
+    en=x['en']; ii=picks_x[:,pos]; o=O[en,ii]
+    sh=np.floor(CAP/(o*100))*100; f=sh*o/CAP
+    ex=np.minimum(_next[min(en+4,T-1),ii],min(en+64,T-1))
+    gross=C[ex,ii]/o-1
+    assert np.isfinite(gross).all() and (f>0).all()
+    for cost in rand_unit_x:
+        rand_unit_x[cost][:,cid[pos]]+=(1+f*(gross-cost))/counts[cid[pos]]
+for cost in (0.0025,0.005,0.01):
+    rp=float(np.prod(cuf[cost])); rml=math.log(rp)/58
+    xprod=np.prod(rand_unit_x[cost],axis=1); xmlog=np.log(xprod)/58
+    n_ge=int((xprod>=rp).sum()); pctile=100*(REPS-n_ge)/REPS
+    p_raw=n_ge/REPS; p_adj=(n_ge+1)/(REPS+1)
+    se_pp=100*math.sqrt(p_adj*(1-p_adj)/REPS); p_bonf=min(1.0,632*p_adj)
+    print(f"RAND5861_EXT cost={cost:.4f} real_prod={rp:.4f} real_mean_log={rml:+.4f} "
+          f"rand_prod_med={np.median(xprod):.4f} p10={np.percentile(xprod,10):.4f} p90={np.percentile(xprod,90):.4f} p99={np.percentile(xprod,99):.4f} "
+          f"rand_meanlog_med={np.median(xmlog):+.4f} p10={np.percentile(xmlog,10):+.4f} p90={np.percentile(xmlog,90):+.4f} p99={np.percentile(xmlog,99):+.4f} "
+          f"percentile={pctile:.2f} n_ge={n_ge}/{REPS} p_raw={p_raw:.5f} p_adj={p_adj:.5f} mc_se_pp={se_pp:.2f} "
+          f"bonf_trials=632 p_bonf_capped={p_bonf:.4f}",flush=True)
+    G=float(gen_mlog[cost].mean()); X=float(xmlog.mean())
+    timing=G; ext_inc=X-G; resid=rml-X
+    assert abs(timing+ext_inc+resid-rml)<1e-12
+    p_x_gt_g=float((xmlog>gen_mlog[cost]).mean())
+    print(f"DECOMP5861 cost={cost:.4f} real_mean_log={rml:+.4f} timing_general_mean={timing:+.4f} "
+          f"extreme_increment={ext_inc:+.4f} event_selection_residual={resid:+.4f} sum_check={timing+ext_inc+resid:+.4f} "
+          f"share_timing_pct={100*timing/rml:+.1f} share_extreme_pct={100*ext_inc/rml:+.1f} share_residual_pct={100*resid/rml:+.1f} "
+          f"gen_meanlog_med={np.median(gen_mlog[cost]):+.4f} ext_meanlog_med={np.median(xmlog):+.4f} "
+          f"prob_ext_rep_gt_gen_rep={p_x_gt_g:.4f} note=mean_over_reps_additive_descriptive_shares_unstable_if_real_near0",flush=True)
+print("NOTE5861 percentile_and_decomposition_only_no_filter_no_pass; extreme_pool_same_def_as_real_events_incl_candidates; "
+      "new_seed_58610001_fixed_no_reroll_pool_change_breaks_5856_pairing; bonf_632_not_recomputed; rolling_OOS_not_run",flush=True)
+print(f'ELAPSED_SEC_TOTAL {time.time()-t0:.1f}')
+print('formal_pass=0')
+print('DONE 5861')
