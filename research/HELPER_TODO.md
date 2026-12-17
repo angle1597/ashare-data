@@ -6435,7 +6435,7 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5742. 本批汇总：5738-5741打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5742_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:12 5738-5741全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5742_task）
 
 ## 续写 5743-5764（Hark 2026-12-17 09:15，回归实证；审计套娃类暂停）
-5743. 09:32真查首次实盘落地：当日09:32后按5738时序真跑一次62/548/632纸面信号抓取并落盘，403/429立停，不全量。交付 research/helper/5743_task/（report.md+run.py+output.txt，按P2固定表）
+5743. 09:32真查首次实盘落地：当日09:32后按5738时序真跑一次62/548/632纸面信号抓取并落盘，403/429立停，不全量。交付 research/helper/5743_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:37 09:32真查canonical留痕缺席三账本当日行0三路HOLD 0/30信号不可得判未核实/NO-GO,formal_pass=0（5743_task）
 5744. 62冷门池纸面跟踪第N日收益账：按P2口径对入池票逐日算T+1成交后净收益（0.5%成本），对照主板等权，输出累计与回撤。交付 research/helper/5744_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:16 62纸面计入0笔逐日净/累计恒0回撤无样本,sz001234假设盯市净@0.5%-0.6994%单列不计入,formal_pass=0（5744_task）
 5745. 548纸面跟踪同口径收益账与62对比：两池同期差、按周t值、是否已有可判样本，样本不足明说。交付 research/helper/5745_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:16 548与62均HOLD 0/30无可判样本配对周0同期差/周t不可算记None,formal_pass=0（5745_task）
 5746. 632纸面跟踪同口径收益账：同上，并给出距离30日结论线还差几日。交付 research/helper/5746_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:16 632收益账为空计入0/30距结论线差30腿,classified停12-01采纳/dispatch双NO-GO,formal_pass=0（5746_task）
@@ -6452,8 +6452,8 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5757. 市场状态分段：大盘60日上涨/下跌/震荡三档下候选收益，找失效区间。交付 research/helper/5757_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:33 60日下跌档均值+2.2573%最高上涨档+0.6264%相对失效但档序不稳不立过滤,formal_pass=0（5757_task）
 5758. 行业集中度：候选持仓行业分布与单行业占比上限约束后的终值。交付 research/helper/5758_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:33 行业HHI0.0645单行业25%上限终值2.7303配对ratio0.9055不能宣称免费不立规则,formal_pass=0（5758_task）
 5759. 与大盘ETF叠加：候选信号空仓时持有宽基ETF的组合终值与回撤。交付 research/helper/5759_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:33 无ETF日线用等权代理叠加空仓终值2.7307降至2.1040回撤深至-0.3970,formal_pass=0（5759_task）
-5760. 小市值剔除检验：剔除后20%市值后终值，防止微盘幻觉。交付 research/helper/5760_task/（report.md+run.py+output.txt，按P2固定表）
-5761. 成交额门槛检验：日均成交额≥5000万/1亿门槛下终值。交付 research/helper/5761_task/（report.md+run.py+output.txt，按P2固定表）
-5762. 换手与持仓天数分布：平均持仓日、年换手次数、成本占毛收益比例。交付 research/helper/5762_task/（report.md+run.py+output.txt，按P2固定表）
+5760. 小市值剔除检验：剔除后20%市值后终值，防止微盘幻觉。交付 research/helper/5760_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:37 剔全主板市值后20%删72.5%候选终值2.7307降至1.4336微盘依赖成立不立过滤,formal_pass=0（5760_task）
+5761. 成交额门槛检验：日均成交额≥5000万/1亿门槛下终值。交付 research/helper/5761_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:37 成交额≥1亿剩0笔≥5000万剩16.28%终值降至1.2294绝对门槛不可行,formal_pass=0（5761_task）
+5762. 换手与持仓天数分布：平均持仓日、年换手次数、成本占毛收益比例。交付 research/helper/5762_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:37 持仓均值10.0129日年往返160.43笔成本占毛盈亏37.67%,formal_pass=0（5762_task）
 5763. 实证转向复盘：过去20批中真正产生新数字的项占比，套娃审计类项暂停，列出下批应做的3个实证方向。交付 research/helper/5763_task/（report.md+run.py+output.txt，按P2固定表）
 5764. 本批汇总：5743-5763打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5764_task/（report.md+run.py+output.txt，按P2固定表）
