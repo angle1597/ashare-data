@@ -7038,8 +7038,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 6179. 本批汇总：6175-6178打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6179_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 22:30 6175-6178全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（6179_task）
 
 ## 续写 6180-6184（2026-12-17 22:30，四线续批）
-6180. 评分榜12-18版09:00后补采执行与对账：机制=低分首板后续买盘弱、排除避坑且须逐日积累封板史；12-18 09:00后按6100清单实查当日版落盘并对账行数/<60主板计数，未落盘维持HOLD旧版禁用、缺版不补。交付 research/helper/6180_task/（report.md+run.py+output.txt，按P2固定表）
-6181. 548最近年队列累计构成：机制=季报epsTTM负转正披露后重定价；实查04月最近年≥2025与≤2022的单次/多次code累计数及占比，只报构成不跑收益不立过滤。交付 research/helper/6181_task/（report.md+run.py+output.txt，按P2固定表）
-6182. top20容量首板250日≥4只日首板占比构成：机制=容量首板梯队买盘延续才可能捕捉十日大涨；按6177三档日报各档容量占首板比例与首板合计，只报分母不立过滤。交付 research/helper/6182_task/（report.md+run.py+output.txt，按P2固定表）
-6183. isST缺口12-18日更与账本HOLD行实查：机制=62/632纸面门依赖PIT isST且须逐日留痕；实查12-18日线/isST缺口与两账本HOLD行落账，未解只报HOLD不回填。交付 research/helper/6183_task/（report.md+run.py+output.txt，按P2固定表）
-6184. 本批汇总：6180-6183打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6184_task/（report.md+run.py+output.txt，按P2固定表）
+6180. 评分榜12-18版09:00后补采执行与对账：机制=低分首板后续买盘弱、排除避坑且须逐日积累封板史；12-18 09:00后按6100清单实查当日版落盘并对账行数/<60主板计数，未落盘维持HOLD旧版禁用、缺版不补。交付 research/helper/6180_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 22:44 12-18版未到09:00补采时点无落盘仅12-16版42行12-17缺版排除线HOLD,formal_pass=0（6180_task）
+6181. 548最近年队列累计构成：机制=季报epsTTM负转正披露后重定价；实查04月最近年≥2025与≤2022的单次/多次code累计数及占比，只报构成不跑收益不立过滤。交付 research/helper/6181_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 22:44 最近年≥2025单次203/758占26.78%多次166/316占52.53%对≤2022单次358占47.23%多次52占16.46%未验收益,formal_pass=0（6181_task）
+6182. top20容量首板250日≥4只日首板占比构成：机制=容量首板梯队买盘延续才可能捕捉十日大涨；按6177三档日报各档容量占首板比例与首板合计，只报分母不立过滤。交付 research/helper/6182_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 22:44 ≥4只日首板7319容量占首板26.89%对1-3只日9.27%整体24.20%未验收益,formal_pass=0（6182_task）
+6183. isST缺口12-18日更与账本HOLD行实查：机制=62/632纸面门依赖PIT isST且须逐日留痕；实查12-18日线/isST缺口与两账本HOLD行落账，未解只报HOLD不回填。交付 research/helper/6183_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 22:44 日线最新12-17无12-18行isST缺口22336行不变两账本无12-18行HOLD 0/30不回填,formal_pass=0（6183_task）
+6184. 本批汇总：6180-6183打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6184_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 22:44 6180-6183全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（6184_task）
+
+## 续写 6185-6189（2026-12-17 22:44，四线续批）
+6185. 评分榜12-18版补采执行与对账：机制=低分首板后续买盘弱、排除避坑且须逐日积累封板史；12-18 09:00后按6100清单实查当日版落盘并对账行数/<60主板计数，未落盘维持HOLD旧版禁用、缺版不补。交付 research/helper/6185_task/（report.md+run.py+output.txt，按P2固定表）
+6186. 548最近年中间队列构成：机制=季报epsTTM负转正披露后重定价；实查04月最近年2023-2024单次/多次code累计数及占比并与6181两端队列对账，只报构成不跑收益不立过滤。交付 research/helper/6186_task/（report.md+run.py+output.txt，按P2固定表）
+6187. top20容量首板250日档内日均构成：机制=容量首板梯队买盘延续才可能捕捉十日大涨；按6182三档日报各档日均首板/日均容量，只报分母不立过滤。交付 research/helper/6187_task/（report.md+run.py+output.txt，按P2固定表）
+6188. isST缺口12-18日更与账本HOLD行执行判定：机制=62/632纸面门依赖PIT isST且须逐日留痕；12-18实查日线/isST缺口与两账本HOLD行落账，未解只报HOLD不回填。交付 research/helper/6188_task/（report.md+run.py+output.txt，按P2固定表）
+6189. 本批汇总：6185-6188打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6189_task/（report.md+run.py+output.txt，按P2固定表）
