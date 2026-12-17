@@ -6433,3 +6433,27 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5740. 腾讯双端点max_requests裁决设计实证：5735单只2次HTTP与5730 max_requests=1冲突的裁决方案副本mock干跑，只设计不真抓不全量。交付 research/helper/5740_task/（report.md+run.py+output.txt，按P2固定表）
 5741. 632补后模板采纳前验收实证：5736补后模板对5711差异清单/回滚/采纳条件机检，只验收不dispatch不回填。交付 research/helper/5741_task/（report.md+run.py+output.txt，按P2固定表）
 5742. 本批汇总：5738-5741打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5742_task/（report.md+run.py+output.txt，按P2固定表）
+
+## 续写 5743-5764（Hark 2026-12-17 09:15，回归实证；审计套娃类暂停）
+5743. 09:32真查首次实盘落地：当日09:32后按5738时序真跑一次62/548/632纸面信号抓取并落盘，403/429立停，不全量。交付 research/helper/5743_task/（report.md+run.py+output.txt，按P2固定表）
+5744. 62冷门池纸面跟踪第N日收益账：按P2口径对入池票逐日算T+1成交后净收益（0.5%成本），对照主板等权，输出累计与回撤。交付 research/helper/5744_task/（report.md+run.py+output.txt，按P2固定表）
+5745. 548纸面跟踪同口径收益账与62对比：两池同期差、按周t值、是否已有可判样本，样本不足明说。交付 research/helper/5745_task/（report.md+run.py+output.txt，按P2固定表）
+5746. 632纸面跟踪同口径收益账：同上，并给出距离30日结论线还差几日。交付 research/helper/5746_task/（report.md+run.py+output.txt，按P2固定表）
+5747. 主板等权2021-01~2026-11终值复算（K2，应约1.41–1.44倍）与10日+50%随机命中率（K1，应约0.22%）每日回归，偏差即告警。交付 research/helper/5747_task/（report.md+run.py+output.txt，按P2固定表）
+5748. 已过正式线候选清单重审：全库扫research/helper/下所有report.md，列出扣0.5%终值中位≥2倍项及其两段、滚动样本外是否齐，无则明说。交付 research/helper/5748_task/（report.md+run.py+output.txt，按P2固定表）
+5749. 最强候选的参数邻域稳健性：±20%网格终值热力表，只报脚本输出。交付 research/helper/5749_task/（report.md+run.py+output.txt，按P2固定表）
+5750. 最强候选的滑点敏感：0/0.5/1/1.5%四档终值与盈亏平衡成本。交付 research/helper/5750_task/（report.md+run.py+output.txt，按P2固定表）
+5751. 最强候选资金容量：按个股日成交额2%/5%上限约束重算终值，给容量上限（万元）。交付 research/helper/5751_task/（report.md+run.py+output.txt，按P2固定表）
+5752. 最强候选逐年与逐月分解：找亏损年月，是否集中于2024-02类极端行情。交付 research/helper/5752_task/（report.md+run.py+output.txt，按P2固定表）
+5753. 最强候选涨停买不进/跌停卖不出的严格处理对照：宽松vs严格终值差。交付 research/helper/5753_task/（report.md+run.py+output.txt，按P2固定表）
+5754. 含退市样本专项：退市前60日持有该策略的损失贡献，必须单列。交付 research/helper/5754_task/（report.md+run.py+output.txt，按P2固定表）
+5755. 随机对照组放大：同持仓数、同换手的随机选股1000次分布，候选终值所处分位。交付 research/helper/5755_task/（report.md+run.py+output.txt，按P2固定表）
+5756. 滚动样本外：12个月训练→3个月测试，逐窗口收益表，胜率与t值。交付 research/helper/5756_task/（report.md+run.py+output.txt，按P2固定表）
+5757. 市场状态分段：大盘60日上涨/下跌/震荡三档下候选收益，找失效区间。交付 research/helper/5757_task/（report.md+run.py+output.txt，按P2固定表）
+5758. 行业集中度：候选持仓行业分布与单行业占比上限约束后的终值。交付 research/helper/5758_task/（report.md+run.py+output.txt，按P2固定表）
+5759. 与大盘ETF叠加：候选信号空仓时持有宽基ETF的组合终值与回撤。交付 research/helper/5759_task/（report.md+run.py+output.txt，按P2固定表）
+5760. 小市值剔除检验：剔除后20%市值后终值，防止微盘幻觉。交付 research/helper/5760_task/（report.md+run.py+output.txt，按P2固定表）
+5761. 成交额门槛检验：日均成交额≥5000万/1亿门槛下终值。交付 research/helper/5761_task/（report.md+run.py+output.txt，按P2固定表）
+5762. 换手与持仓天数分布：平均持仓日、年换手次数、成本占毛收益比例。交付 research/helper/5762_task/（report.md+run.py+output.txt，按P2固定表）
+5763. 实证转向复盘：过去20批中真正产生新数字的项占比，套娃审计类项暂停，列出下批应做的3个实证方向。交付 research/helper/5763_task/（report.md+run.py+output.txt，按P2固定表）
+5764. 本批汇总：5743-5763打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5764_task/（report.md+run.py+output.txt，按P2固定表）
