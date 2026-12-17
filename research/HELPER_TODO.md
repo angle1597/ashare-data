@@ -4460,7 +4460,7 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 4331. premLT20台账12-16首日扫描入账（续4282）：按4168/4183规格扫描，面板未更新则HOLD标0行不造数。 交付 research/helper/4331_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 15:50 premLT20首日未到HOLD（面板至12-08、日线至12-14未达门槛），入账0行不造数，formal_pass=0（4331_topic）。
 4332. DAILY_2026-12-15汇总更新：4328-4331打勾/过线候选状态/当日第一优先。 交付 research/helper/4332_topic/（report.md、run.py、output.txt）。 ✅ 2026-12-15 15:50 DAILY汇总今日打勾531、本轮4322补勾+4328-4331共5项、无新单票过线62/548纸面0/30，DAILY_2026-12-15.md已推，第一优先16:30后重跑62五门，formal_pass=0（4332_topic）。
 
-4333. 62纸面信号16:30增量落地后五门正式复核（续4328）：增量落地后重跑五门，满足才入账否则HOLD如实记账不造数。 交付 research/helper/4333_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 15:56 15:52 PRE_1630五门0/5继续HOLD（面板至12-14、isST缺4日12766行、影子3只未核实），纸面0/30，16:30后重跑，formal_pass=0（4333_topic）。
+4333. 62纸面信号16:30增量落地后五门正式复核（续4328）：增量落地后重跑五门，满足才入账否则HOLD如实记账不造数。 交付 research/helper/4333_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 15:56 15:50 PRE_1630五门0/5继续HOLD（面板至12-14、isST缺4日12766行、影子3只未核实），纸面0/30，16:30后重跑，formal_pass=0（4333_topic）。
 4334. Q1剔高换手Q5版2026子段判定：4329口径2026年内净终值/回撤/周t与原Q1同窗对照，只判定不调参，组合因子非单票in-sample不报过线。 交付 research/helper/4334_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 15:56 Q1剔高换手Q5版2026净0.9094回撤-0.2526周t-0.2322，少亏于原Q1同窗0.8863但两版均为负、配对t+1.2873不显著，组合非单票in-sample，formal_pass=0（4334_topic）。
 4335. Q1剔高换手Q5版滑点敏感：4329口径单边额外0.15%/0.3%冲击两档净终值与周t对照，只判定不调参，冲击线性未核实。 交付 research/helper/4335_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 15:56 Q1剔高换手Q5版额外单边0.15%/0.3%净3.0243/2.9141周t+2.1527/+2.0937，线性冲击温和但未核实，组合非单票，formal_pass=0（4335_topic）。
 4336. 评分板<60台账12-16首采执行（续4330）：09:00-09:25只读采集全榜，过期版整日拒绝、无可核实数据fail-closed标0行。 交付 research/helper/4336_topic/（report.md固定表头＋run.py＋output.txt）。 ✅ 2026-12-15 15:56 评分板12-16首采窗未到TARGET_WINDOW_NOT_YET_OPEN fail-closed 0行collect_days=0，不提前采不回填，formal_pass=0（4336_topic）。
@@ -6723,8 +6723,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5954. 本批汇总：5950-5953打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5954_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 15:42 5950-5953全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5954_task）
 
 ## 续写 5955-5959（2026-12-17 15:42，实证续批）
-5955. 548份额偏差压缩比逐段构成：5950三段和差/极差差压缩比与同号结构逐段构成，只报告不立过滤。交付 research/helper/5955_task/（report.md+run.py+output.txt，按P2固定表）
-5956. 632端点比漂移与中档峰构成：5951端点比3.8642→3.8611漂移-0.08%与0.5%档比3.9048峰值的逐档构成，只报分位不立过滤。交付 research/helper/5956_task/（report.md+run.py+output.txt，按P2固定表）
-5957. 62反号对净/毛-份额和关系构成：5952两反号对净/毛0.7596/0.0847对份额绝对和131.64%/1181.25%的函数关系构成（事后会计），只报告不立过滤。交付 research/helper/5957_task/（report.md+run.py+output.txt，按P2固定表）
-5958. 三候选脆弱性统一总表17：并入5950-5952新数更新联合/删后/随机分位/纸面腿数一表，只汇总不新报过线。交付 research/helper/5958_task/（report.md+run.py+output.txt，按P2固定表）
-5959. 本批汇总：5955-5958打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5959_task/（report.md+run.py+output.txt，按P2固定表）
+5955. 548份额偏差压缩比逐段构成：5950三段和差/极差差压缩比与同号结构逐段构成，只报告不立过滤。交付 research/helper/5955_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 15:50 三段同号压缩比3.6849/4.8273/6.0286整体比恰等于唯一负段之比恒等式,formal_pass=0（5955_task）
+5956. 632端点比漂移与中档峰构成：5951端点比3.8642→3.8611漂移-0.08%与0.5%档比3.9048峰值的逐档构成，只报分位不立过滤。交付 research/helper/5956_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 15:50 端点比漂移-0.0799%藏中档峰3.9048高出端点均值+1.0901% Bonferroni封顶p=1,formal_pass=0（5956_task）
+5957. 62反号对净/毛-份额和关系构成：5952两反号对净/毛0.7596/0.0847对份额绝对和131.64%/1181.25%的函数关系构成（事后会计），只报告不立过滤。交付 research/helper/5957_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 15:50 份额绝对和恒等于100/(净/毛)与抵消比同一信息5952报1181.25%系舍入路径差事后会计,formal_pass=0（5957_task）
+5958. 三候选脆弱性统一总表17：并入5950-5952新数更新联合/删后/随机分位/纸面腿数一表，只汇总不新报过线。交付 research/helper/5958_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 15:50 脆弱性总表17并入5950-5952三候选全HOLD纸面0/30,formal_pass=0（5958_task）
+5959. 本批汇总：5955-5958打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5959_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 15:50 5955-5958全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5959_task）
+
+## 续写 5960-5964（2026-12-17 15:50，实证续批）
+5960. 548压缩比序与段差份额序构成：5955压缩比3.6849/4.8273/6.0286对段差份额24.31%/72.59%/3.09%的序对照与两正段压缩比差分解，只报告不立过滤。交付 research/helper/5960_task/（report.md+run.py+output.txt，按P2固定表）
+5961. 632中档峰对数步净额构成：5956对数步+0.010443/-0.011242净-0.000799的毛/净与峰高对端点漂移倍数构成，只报分位不立过滤。交付 research/helper/5961_task/（report.md+run.py+output.txt，按P2固定表）
+5962. 62双曲线斜率构成：5957份额=100/(净/毛)在两反号对净/毛0.7597/0.0849处斜率与净/毛扰动敏感性（事后会计），只报告不立过滤。交付 research/helper/5962_task/（report.md+run.py+output.txt，按P2固定表）
+5963. 三候选纸面腿数日更与HOLD条件复查：三账当日腿数/解除条件逐项实查，只认腿数不回填。交付 research/helper/5963_task/（report.md+run.py+output.txt，按P2固定表）
+5964. 本批汇总：5960-5963打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5964_task/（report.md+run.py+output.txt，按P2固定表）
