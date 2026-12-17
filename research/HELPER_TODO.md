@@ -6444,10 +6444,10 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5749. 最强候选的参数邻域稳健性：±20%网格终值热力表，只报脚本输出。交付 research/helper/5749_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:21 62±20%主网格终值2.4982-2.9059冻结格中位平坦但分位阈±20%降25-39%只报输出,formal_pass=0（5749_task）
 5750. 最强候选的滑点敏感：0/0.5/1/1.5%四档终值与盈亏平衡成本。交付 research/helper/5750_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:21 成本0/0.5/1/1.5%终值4.7387/2.7307/1.5725/0.9011盈亏平衡成本1.4078%入场滑点平衡0.8540%,formal_pass=0（5750_task）
 5751. 最强候选资金容量：按个股日成交额2%/5%上限约束重算终值，给容量上限（万元）。交付 research/helper/5751_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:21 2%/5%截断保终值≥95%资金上限约226万/562万静态容量中位489.8万/1224.6万高估,formal_pass=0（5751_task）
-5752. 最强候选逐年与逐月分解：找亏损年月，是否集中于2024-02类极端行情。交付 research/helper/5752_task/（report.md+run.py+output.txt，按P2固定表）
-5753. 最强候选涨停买不进/跌停卖不出的严格处理对照：宽松vs严格终值差。交付 research/helper/5753_task/（report.md+run.py+output.txt，按P2固定表）
-5754. 含退市样本专项：退市前60日持有该策略的损失贡献，必须单列。交付 research/helper/5754_task/（report.md+run.py+output.txt，按P2固定表）
-5755. 随机对照组放大：同持仓数、同换手的随机选股1000次分布，候选终值所处分位。交付 research/helper/5755_task/（report.md+run.py+output.txt，按P2固定表）
+5752. 最强候选逐年与逐月分解：找亏损年月，是否集中于2024-02类极端行情。交付 research/helper/5752_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:26 亏损不集中2024-02(子乘积0.9933负对数0.52%)唯一亏损年2026=0.9298,31/71月<1,formal_pass=0（5752_task）
+5753. 最强候选涨停买不进/跌停卖不出的严格处理对照：宽松vs严格终值差。交付 research/helper/5753_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:26 严格终值2.7703 vs冻结2.7307宽松2.7252不虚增,封死照买配对0.8204伤终值,formal_pass=0（5753_task）
+5754. 含退市样本专项：退市前60日持有该策略的损失贡献，必须单列。交付 research/helper/5754_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:26 退市前60日实际持有0笔损失贡献0最近入场距末日286日,假设口径单列不计入,formal_pass=0（5754_task）
+5755. 随机对照组放大：同持仓数、同换手的随机选股1000次分布，候选终值所处分位。交付 research/helper/5755_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:26 1000次随机62居99.80分位(2/1000超越)与5616一致多重校正p=1只报分位,formal_pass=0（5755_task）
 5756. 滚动样本外：12个月训练→3个月测试，逐窗口收益表，胜率与t值。交付 research/helper/5756_task/（report.md+run.py+output.txt，按P2固定表）
 5757. 市场状态分段：大盘60日上涨/下跌/震荡三档下候选收益，找失效区间。交付 research/helper/5757_task/（report.md+run.py+output.txt，按P2固定表）
 5758. 行业集中度：候选持仓行业分布与单行业占比上限约束后的终值。交付 research/helper/5758_task/（report.md+run.py+output.txt，按P2固定表）
