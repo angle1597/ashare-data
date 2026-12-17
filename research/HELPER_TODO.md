@@ -6633,8 +6633,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5889. 本批汇总：5885-5888打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5889_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 13:36 5885-5888全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5889_task）
 
 ## 续写 5890-5894（2026-12-17 13:36，实证续批）
-5890. 548留一链终点两组构成：5885 n=2的k6/k7逐组a/i/b/交互与全链都换sd三臂对照终点判定，只报告不立过滤。交付 research/helper/5890_task/（report.md+run.py+output.txt，按P2固定表）
-5891. 632 G极值组分位-成分背离构成：5886 G最低/最高组一般分位与G名次背离的逐成本构成，只报分位不立过滤。交付 research/helper/5891_task/（report.md+run.py+output.txt，按P2固定表）
-5892. 62两表G21/G9槽构成对照：5887两张成交表各槽份额/hv逐槽对照与槽0差异票sh605198/sh603299贡献（事后会计），只报告不立过滤。交付 research/helper/5892_task/（report.md+run.py+output.txt，按P2固定表）
-5893. 三候选纸面腿数日更与HOLD条件复查：三账当日腿数/解除条件逐项实查，只认腿数不回填。交付 research/helper/5893_task/（report.md+run.py+output.txt，按P2固定表）
-5894. 本批汇总：5890-5893打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5894_task/（report.md+run.py+output.txt，按P2固定表）
+5890. 548留一链终点两组构成：5885 n=2的k6/k7逐组a/i/b/交互与全链都换sd三臂对照终点判定，只报告不立过滤。交付 research/helper/5890_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 13:47 终点k6交互恰抵消a+i k7抵消0.773 var比25.0000/0.6944系sd_a窄带,formal_pass=0（5890_task）
+5891. 632 G极值组分位-成分背离构成：5886 G最低/最高组一般分位与G名次背离的逐成本构成，只报分位不立过滤。交付 research/helper/5891_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 13:47 G名次与一般分位背离D约±13分位跟上尾q95不跟均值G Bonferroni封顶p=1,formal_pass=0（5891_task）
+5892. 62两表G21/G9槽构成对照：5887两张成交表各槽份额/hv逐槽对照与槽0差异票sh605198/sh603299贡献（事后会计），只报告不立过滤。交付 research/helper/5892_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 13:47 两表逐槽差只来自槽0/1/3/7分叉链槽0差异票不足以单独翻G9居首事后会计,formal_pass=0（5892_task）
+5893. 三候选纸面腿数日更与HOLD条件复查：三账当日腿数/解除条件逐项实查，只认腿数不回填。交付 research/helper/5893_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 13:47 三账纸面腿数各0/30 HOLD解除条件无一满足不回填,formal_pass=0（5893_task）
+5894. 本批汇总：5890-5893打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5894_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 13:47 5890-5893全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5894_task）
+
+## 续写 5895-5899（2026-12-17 13:47，实证续批）
+5895. 548终点两组抵消率构成：5890 k6抵消率1.000/k7 0.773与全链各组抵消率对照终点判定，只报告不立过滤。交付 research/helper/5895_task/（report.md+run.py+output.txt，按P2固定表）
+5896. 632分位-q95背离构成：5891一般分位跟上尾q95的逐成本构成与G/sd对照，只报分位不立过滤。交付 research/helper/5896_task/（report.md+run.py+output.txt，按P2固定表）
+5897. 62分叉链逐槽互换构成：5892槽1/3/7差异票会计互换后份额/名次变化（事后会计），只报告不立过滤。交付 research/helper/5897_task/（report.md+run.py+output.txt，按P2固定表）
+5898. 三候选脆弱性统一总表11：并入5890-5892新数更新联合/删后/随机分位/纸面腿数一表，只汇总不新报过线。交付 research/helper/5898_task/（report.md+run.py+output.txt，按P2固定表）
+5899. 本批汇总：5895-5898打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5899_task/（report.md+run.py+output.txt，按P2固定表）
