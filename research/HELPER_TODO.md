@@ -6668,8 +6668,14 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5914. 本批汇总：5910-5913打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5914_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 14:25 5910-5913全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5914_task）
 
 ## 续写 5915-5919（2026-12-17 14:25，实证续批）
-5915. 548 k5交互过冲构成：5910 k5抵消率1.0323过冲0.0323与全链各组抵消率/过冲对照终点判定，只报告不立过滤。交付 research/helper/5915_task/（report.md+run.py+output.txt，按P2固定表）
-5916. 632 h最高组58660005构成：5911 h第1组58660005的残差/留一/SSE份额与58660018对照，只报分位不立过滤。交付 research/helper/5916_task/（report.md+run.py+output.txt，按P2固定表）
-5917. 62 cross小分母格构成：5912分母最小翻转格B@0.25% G9分母-0.44pp的逐通道构成与次小分母格对照（事后会计），只报告不立过滤。交付 research/helper/5917_task/（report.md+run.py+output.txt，按P2固定表）
-5918. 三候选脆弱性统一总表13：并入5910-5912新数更新联合/删后/随机分位/纸面腿数一表，只汇总不新报过线。交付 research/helper/5918_task/（report.md+run.py+output.txt，按P2固定表）
-5919. 本批汇总：5915-5918打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5919_task/（report.md+run.py+output.txt，按P2固定表）
+5915. 548 k5交互过冲构成：5910 k5抵消率1.0323过冲0.0323与全链各组抵消率/过冲对照终点判定，只报告不立过滤。交付 research/helper/5915_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 14:34 k5过冲+0.0323=1/31全链最小正过冲边际过冲非大过冲类,formal_pass=0（5915_task）
+5916. 632 h最高组58660005构成：5911 h第1组58660005的残差/留一/SSE份额与58660018对照，只报分位不立过滤。交付 research/helper/5916_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 14:34 h最高组58660005约八成来自seg最薄SSE份额0.87%/2.68%/1.68%最高杠杆不等于最大影响 Bonferroni封顶p=1,formal_pass=0（5916_task）
+5917. 62 cross小分母格构成：5912分母最小翻转格B@0.25% G9分母-0.44pp的逐通道构成与次小分母格对照（事后会计），只报告不立过滤。交付 research/helper/5917_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 14:34 最小分母格B@0.25% G9 cross20.2472对数98.07%来自分母纯小分母放大事后会计,formal_pass=0（5917_task）
+5918. 三候选脆弱性统一总表13：并入5910-5912新数更新联合/删后/随机分位/纸面腿数一表，只汇总不新报过线。交付 research/helper/5918_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 14:34 脆弱性总表13并入5910-5912三候选全HOLD纸面0/30,formal_pass=0（5918_task）
+5919. 本批汇总：5915-5918打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5919_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 14:34 5915-5918全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5919_task）
+## 续写 5920-5924（2026-12-17 14:34，实证续批）
+5920. 548 k8未抵满一格镜像构成：5915 k8过冲-0.0769少1格与k5过冲多1格的a/i/b逐项镜像对照，只报告不立过滤。交付 research/helper/5920_task/（report.md+run.py+output.txt，按P2固定表）
+5921. 632 005/018影响量比值构成：5916两组SSE/PRESS/Cook比值逐成本构成与h差对照，只报分位不立过滤。交付 research/helper/5921_task/（report.md+run.py+output.txt，按P2固定表）
+5922. 62第三小分母格构成：5917最小/次小之后第三小分母翻转格逐通道构成与前两格对照（事后会计），只报告不立过滤。交付 research/helper/5922_task/（report.md+run.py+output.txt，按P2固定表）
+5923. 三候选纸面腿数日更与HOLD条件复查：三账当日腿数/解除条件逐项实查，只认腿数不回填。交付 research/helper/5923_task/（report.md+run.py+output.txt，按P2固定表）
+5924. 本批汇总：5920-5923打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5924_task/（report.md+run.py+output.txt，按P2固定表）
