@@ -1,0 +1,32 @@
+5766 paper 30-leg accumulation path (formal_pass=0)
+ROUTE 62 counted=0/30 buy=0 sell=0 shortfall_legs=30 buy_shortfall>=10 sell_shortfall>=10 hold_days=10 serial_lower_bound_trading_days=150 (15 trips, signal-back-to-back assumption, NOT an ETA)
+  blocker=isST/amount gap 2026-12-09..16 (6 rows), manifest 2026-12-16 empty; ledger lacks exit/net cols (5745)
+  unblock_first_evidence=forward day with PIT isST+amount non-empty verified before entry; no gap-day backfill
+ROUTE 548 counted=0/30 buy=0 sell=0 shortfall_legs=30 buy_shortfall>=10 sell_shortfall>=10 hold_days=5 serial_lower_bound_trading_days=75 (15 trips, signal-back-to-back assumption, NOT an ETA)
+  blocker=fin_bs latest pubDate=2026-11-02, frozen to 2027Q1 window, fresh source not connected
+  unblock_first_evidence=fresh fin_bs pubDate>2026-11-02, fields unchanged, eligible signal; entry pubDate+1 trading day open
+ROUTE 632 counted=0/30 buy=0 sell=0 shortfall_legs=30 buy_shortfall>=10 sell_shortfall>=10 hold_days=5 serial_lower_bound_trading_days=75 (15 trips, signal-back-to-back assumption, NOT an ETA)
+  blocker=classified stops 2026-12-01 (0 after); Dec raw bid34/inc32 unconnected; adoption/dispatch NO-GO pending13/13 (5741)
+  unblock_first_evidence=classified resumes forward + adoption cleared + disclosure-time recorded + PIT isST verified
+DAILY leg-count table (buy/sell/cum per route, all zero; only counted executed legs increment)
+DAY 2026-12-08 62=0/0/0 548=0/0/0 632=0/0/0 note62=candidate sz001234 HOLD not counted note548=no daily row (1 HOLD row) note632=no daily row (1 HOLD row)
+DAY 2026-12-09 62=0/0/0 548=0/0/0 632=0/0/0 note62=HOLD isST/amount gap note548=- note632=-
+DAY 2026-12-10 62=0/0/0 548=0/0/0 632=0/0/0 note62=HOLD isST/amount gap note548=- note632=-
+DAY 2026-12-11 62=0/0/0 548=0/0/0 632=0/0/0 note62=HOLD isST/amount gap note548=- note632=-
+DAY 2026-12-14 62=0/0/0 548=0/0/0 632=0/0/0 note62=HOLD isST/amount gap note548=- note632=-
+DAY 2026-12-15 62=0/0/0 548=0/0/0 632=0/0/0 note62=HOLD isST/amount gap note548=- note632=-
+DAY 2026-12-16 62=0/0/0 548=0/0/0 632=0/0/0 note62=HOLD isST/amount gap; manifest empty note548=- note632=-
+DAY 2026-12-17 62=0/0/0 548=0/0/0 632=0/0/0 note62=no today row (5743 09:34 check) note548=counted=0 HOLD note632=counted=0 HOLD
+COUNT_RULE counted_executed_buy_or_sell_only; hold/signal/skip/hypothetical_mtm/exit_void=0; sell_leg_on_actual_exit_day_only(deferral shifts it); backfill=0_always; gate=total>=30_and_buy>=10_and_sell>=10
+OK  C01 three routes 0/30 buy0 sell0
+OK  C02 shortfall 30 legs each, sides >=10 each
+OK  C03 daily table 8 days all zero legs
+OK  C04 548/632 serial lower bound 75 trading days
+OK  C05 62 per-slot serial lower bound 150 (slot count unverified)
+OK  C06 gate requires both sides
+OK  NEG1 backfilled 30 buys count 0
+OK  NEG2 hold/signal/hypothetical/exit_void count 0
+OK  NEG3 30 buys 0 sells not judgeable
+OK  NEG4 15 counted round trips exactly reach gate
+SUMMARY checks=10 pass=10 fail=0 routes_hold=3/3 paper=0/30,0/30,0/30 shortfall_legs_each=30 backfill_allowed=0 formal_pass=0
+UNVERIFIED: unblock dates/ETAs for all three routes; 62 slot count and ledger exit/net column fix timing; 548 fresh-source connection and 2027Q1 exact disclosure dates; 632 classified resumption, adoption clearance, Dec PIT isST; signal frequency after unblock (lower bounds assume back-to-back signals, not a forecast).
