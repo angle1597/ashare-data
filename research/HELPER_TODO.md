@@ -6400,8 +6400,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5717. 本批汇总：5713-5716打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5717_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 08:42 5713-5716全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5717_task）
 
 ## 续写 5718-5722（2026-12-17 08:42，实证续批）
-5718. 09:32留痕武装前终检清单实证：5713 canonical路径下武装条件/写入方/事后真查时序与未武装fail-closed留痕预期副本干跑，只清单不武装不真抓不写源账本。交付 research/helper/5718_task/（report.md+run.py+output.txt，按P2固定表）
-5719. 巨潮漏字变体边界审计实证：5714的000609「继续实」漏施字同类漏字/错字变体在已抽21只与候选池标题层审计，403/429立停，只审计不改模式不回填。交付 research/helper/5719_task/（report.md+run.py+output.txt，按P2固定表）
-5720. 腾讯合入版首批50真抓前终检2：5715组装版对5700三缺口逐项复核与首批50选样/检查点/熔断留痕就绪判定，只终检不真抓不全量不回填。交付 research/helper/5720_task/（report.md+run.py+output.txt，按P2固定表）
-5721. 632的5711字节级补核实证：5716未核实项下从仓库拉5711三文件与5701原模板字节级差异/回滚复核，只核对不dispatch不回填。交付 research/helper/5721_task/（report.md+run.py+output.txt，按P2固定表）
-5722. 本批汇总：5718-5721打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5722_task/（report.md+run.py+output.txt，按P2固定表）
+5718. 09:32留痕武装前终检清单实证：5713 canonical路径下武装条件/写入方/事后真查时序与未武装fail-closed留痕预期副本干跑，只清单不武装不真抓不写源账本。交付 research/helper/5718_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 08:47 武装前十门+状态相关预期定版干跑32/32父级是否武装未核实,formal_pass=0（5718_task）
+5719. 巨潮漏字变体边界审计实证：5714的000609「继续实」漏施字同类漏字/错字变体在已抽21只与候选池标题层审计，403/429立停，只审计不改模式不回填。交付 research/helper/5719_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 08:47 漏字正文21只仅000609一例标题预筛零检出删字29/35致命只审计不回填,formal_pass=0（5719_task）
+5720. 腾讯合入版首批50真抓前终检2：5715组装版对5700三缺口逐项复核与首批50选样/检查点/熔断留痕就绪判定，只终检不真抓不全量不回填。交付 research/helper/5720_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 08:47 三缺口副本层闭合33/33但真抓fetch适配层不存在开抓NO-GO,formal_pass=0（5720_task）
+5721. 632的5711字节级补核实证：5716未核实项下从仓库拉5711三文件与5701原模板字节级差异/回滚复核，只核对不dispatch不回填。交付 research/helper/5721_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 08:47 六文件字节级全等18/18 A5清零A6未清采纳/dispatch仍NO-GO,formal_pass=0（5721_task）
+5722. 本批汇总：5718-5721打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5722_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 08:47 5718-5721全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5722_task）
+
+## 续写 5723-5727（2026-12-17 08:47，实证续批）
+5723. 09:32当日留痕事后真查执行准备终检：5718状态相关预期下09:32后真查命令/判定分支与未武装预期留痕核对表副本干跑，只准备不武装不真抓。交付 research/helper/5723_task/（report.md+run.py+output.txt，按P2固定表）
+5724. 巨潮未命中人工复核兜底流程实证：5719兜底结论下未命中队列/复核字段/静默错日检出副本干跑，只审计不改模式不回填，403/429立停。交付 research/helper/5724_task/（report.md+run.py+output.txt，按P2固定表）
+5725. 腾讯fetch适配层最小设计副本干跑：5720缺口下真抓适配层接口/非403-429处置/留痕字段副本mock干跑，只副本不真抓不全量不回填。交付 research/helper/5725_task/（report.md+run.py+output.txt，按P2固定表）
+5726. 632 A6四项未核实逐项清零路径实证：5721 A6四项逐项可本地核/须执行时核分类与证据要求机检，只机检不dispatch不回填。交付 research/helper/5726_task/（report.md+run.py+output.txt，按P2固定表）
+5727. 本批汇总：5723-5726打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5727_task/（report.md+run.py+output.txt，按P2固定表）
