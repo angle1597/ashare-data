@@ -1,0 +1,32 @@
+5746 632 paper return ledger (same caliber as 5744/5745, formal_pass=0)
+FILE 5626_task/report.md bytes=7598 sha256=adaf330e706d6ef5c8abdab8aed93b0c0a3db5032fdcdc03e77969492bea51d2
+FILE 5631_task/report.md bytes=5427 sha256=8cb9429aeb6e3e9e4a2cbb6b99a19a4d09370f7acdb30502f773504fb135c0b4
+FILE 5631_task/output.txt bytes=3424 sha256=6417c4d9c3e7421046f91a45987be0cb58edc04968e3d295c3d2a334d3d611ff
+FILE 5640_task/report.md bytes=6397 sha256=8f326a888bb66c20adf4c25aa97e2c9f92a05f30449bc94bf523c5f3c9285332
+FILE 5640_task/output.txt bytes=1574 sha256=bf5111eda53c8ddfd7c46a7b72ddf066945753ac8d68c49dbfe5cc7b7de7d380
+FILE 5741_task/report.md bytes=4134 sha256=0b9583304884f72b6aff6498206a2daf870944fffe2a5beb321bc97d25675450
+FILE 5741_task/output.txt bytes=3756 sha256=000b387273304438fc951ab360108f686573e7a375f31e14c6a1f3755c00bd04
+TODO 5744=62冷门池纸面跟踪第N日收益账:按P2口径对入池票逐日算T+1成交后净收益(0.5%成本),对照主板等权,输出累计与回撤
+TODO 5745=548纸面跟踪同口径收益账与62对比:两池同期差、按周t值、是否已有可判样本,样本不足明说 repo_status_at_pull=404 (parallel, not yet landed; caliber from TODO+5626)
+TODO 5746=632纸面跟踪同口径收益账:同上,并给出距离30日结论线还差几日
+CALIBER entry=5626_frozen_632(signal_date_open,disclosure_time_gate,pos60<=0.40,ret20<=0,price>=3,nonST,not_sealed,single_slot_10k) exit=A_hold5_close(defer_limit60) cost_main=0.5% ledger=daily_post_entry_net_vs_mainboard_equalweight_same_window cum+maxdd+weekly_t
+SOURCE classified_max_signal=2026-12-01 after=0 raw_bid=34 raw_increase_plan=32 raw_connected=0 adoption=NO-GO dispatch=NO-GO pending=13/13
+LEDGER counted=0 hold_example_rows=1 entries=0 buy_legs=0 sell_legs=0 cum=n/a maxdd=n/a weekly_t=n/a bench_diff=n/a judgeable=0
+GATE protocol=legs>=30_and_buy>=10_and_sell>=10 (5626_s5, legs_not_calendar_days)
+SHORTFALL legs=30 buy_at_least=10 sell_at_least=10 literal_30day_counted_days=0 literal_shortfall_days=30 leg_to_day_conversion=undefined_in_protocol eta=n/a
+SLIPPAGE kill_median_oneway>0.15% warn_median>0.035%_or_buy>0.070% sample=0 judgeable=0
+OK  C01 counted=0且账本空 
+OK  C02 空账累计/回撤/周t/等权差全n/a非0 
+OK  C03 距30腿差30 
+OK  C04 买卖腿各差>=10 
+OK  C05 classified停2026-12-01其后0行 
+OK  C06 raw中标34/增持32未接通不入账 
+OK  C07 采纳/dispatch双NO-GO pending13/13 
+OK  C08 成本0.5%持5日kill/警告线沿5626 
+OK  C09 5745未落仓明注口径源=TODO5744+5626 
+OK  NEG1 注入1假腿账本非空可检出 
+OK  NEG2 篡改counted=30差额归零可检出 
+OK  NEG3 只买不卖仍未达门 
+OK  NEG4 fixture篡改hash可检出 
+SUMMARY checks=13 pass=13 fail=0 counted=0/30 shortfall_legs=30 buy_shortfall=10 sell_shortfall=10 ledger_empty=1 cum=n/a maxdd=n/a weekly_t=n/a bench_diff=n/a adoption=NO-GO dispatch=NO-GO formal_pass=0
+UNVERIFIED: 5745落仓后口径细节(拉取时404); 腿->日历日换算与达门日期(协议未定义,信号频率未核实); classified/isST缺口是否已补、raw序列命中、披露时点、仓库HEAD后续提交未核实; 主板等权同期值无持仓窗不算。
