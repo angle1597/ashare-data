@@ -6358,8 +6358,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5687. 本批汇总：5683-5686打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5687_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 07:54 5683-5686全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5687_task）
 
 ## 续写 5688-5692（2026-12-17 07:54，实证续批）
-5688. 09:32两补丁合入执行前最终清单：5683副本全过下合入顺序/验证/回滚触发与arm分离闸，只清单不合入不武装。交付 research/helper/5688_task/（report.md+run.py+output.txt，按P2固定表）
-5689. 巨潮P2句式与老变体漏抽边界实证：5684 P2零触发与自DATE起撤销漏抽的样本搜寻范围/误抽风险，只审计不改模式不回填。交付 research/helper/5689_task/（report.md+run.py+output.txt，按P2固定表）
-5690. 腾讯两批20只合并限流证据汇总：5680+5685耗时/分位/403-429零命中下全量分批参数定版，只定版不全量不回填。交付 research/helper/5690_task/（report.md+run.py+output.txt，按P2固定表）
-5691. 632 pre五项可本地预核实证：5686 pre闸中能本地预核的逐项实核、须执行时核的标pending，不dispatch不回填。交付 research/helper/5691_task/（report.md+run.py+output.txt，按P2固定表）
-5692. 本批汇总：5688-5691打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5692_task/（report.md+run.py+output.txt，按P2固定表）
+5688. 09:32两补丁合入执行前最终清单：5683副本全过下合入顺序/验证/回滚触发与arm分离闸，只清单不合入不武装。交付 research/helper/5688_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 08:03 两补丁合入最终清单36/36(M0批准→M6记录/回滚T1-T7)arm阻断7项未清arm_ready=False未合入未武装,formal_pass=0（5688_task）
+5689. 巨潮P2句式与老变体漏抽边界实证：5684 P2零触发与自DATE起撤销漏抽的样本搜寻范围/误抽风险，只审计不改模式不回填。交付 research/helper/5689_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 08:03 P2零触发系搜寻错位+样本小(级别变更占老入池标题9.0%)自DATE起变体双向漏抽实证只审计不改模式HOLD维持,formal_pass=0（5689_task）
+5690. 腾讯两批20只合并限流证据汇总：5680+5685耗时/分位/403-429零命中下全量分批参数定版，只定版不全量不回填。交付 research/helper/5690_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 08:03 腾讯两批20/20缺口120/120 403/429零命中分批参数定版(批50/串行/冷却120s/全局熔断)限流阈值未核实不全量,formal_pass=0（5690_task）
+5691. 632 pre五项可本地预核实证：5686 pre闸中能本地预核的逐项实核、须执行时核的标pending，不dispatch不回填。交付 research/helper/5691_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 08:03 632 pre五项本地实核26/26执行时pending11子项立即dispatch仍NO-GO未dispatch未回填,formal_pass=0（5691_task）
+5692. 本批汇总：5688-5691打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5692_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 08:03 5688-5691全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5692_task）
+
+## 续写 5693-5697（2026-12-17 08:03，实证续批）
+5693. 09:32当日实跑前终检：5688清单下当日09:32账本/滑点/548/632四路就绪状态与未武装时fail-closed预期，只核查不武装不真抓。交付 research/helper/5693_task/（report.md+run.py+output.txt，按P2固定表）
+5694. 巨潮级别变更正文P2触发小闭环：5689定位7只级别变更标题抽正文验P2触发/误抽，403/429立停，只审计不改模式不回填。交付 research/helper/5694_task/（report.md+run.py+output.txt，按P2固定表）
+5695. 腾讯定版参数守卫副本干跑：5690定版(批50/串行/令牌桶/冷却/熔断)mock干跑验manifest与熔断续跑，不真抓不全量不回填。交付 research/helper/5695_task/（report.md+run.py+output.txt，按P2固定表）
+5696. 632 pending11项执行顺序机检：5691 pending子项依赖/顺序/回滚触发机检与go/no-go复核，只机检不dispatch不回填。交付 research/helper/5696_task/（report.md+run.py+output.txt，按P2固定表）
+5697. 本批汇总：5693-5696打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5697_task/（report.md+run.py+output.txt，按P2固定表）
