@@ -1,0 +1,160 @@
+SHA GATE PASSED v2
+v2 T=1500 N=3446 window 2021-01-04..2026-11-30
+FIN codes_with_totalShare=3397 syms=3446 syms_without_fin=49
+MCAP elig_coverage=1.0000 elig_mcap_med_yi=67.7
+632 FUNNEL inc_plan_raw=1707 sequence=98 dedup=85 signal_before_lowcold=85 signal=49 signal_days=42
+632 buyable=35 days=30 skips={'no_open': 0, 'st_en': 6, 'sealed': 0, 'lot0': 0, 'exit_void': 0, 'lowprice': 8}
+FUNNEL 632 stage0_base n=35 entry_days=30
+FUNNEL 632 stage1_+mcap n=33 stage2_+amt5000w_joint n=26 entry_days=24 keep_vs_base=0.7429
+FUNNEL 632 alt_order_amt_first n=27 then_mcap_n=26
+OVERLAP 632 both_pass=26 only_mcap_fail=1 only_amt_fail=7 both_fail=1 sum=35
+STAT 632 ANCHOR_base_cost0.5 pool_n=35 entry_days=30 cost=0.0050 A_wan=None r=None slip_open=None term_med=1.5274 p10=1.4683 p90=1.5959 trades_med=26 dd_med=-0.1476 trunc_share_med=0.0000 invested_frac_med=1.0000 seg21-23=1.1941 seg24-26=1.2830 weeks=26 weekly_t=1.25 median_seed=11
+ASSERT 632 baseline anchor 1.5274 reproduced OK
+STAT 632 JOINT_close_A100_r2_cost0.0025 pool_n=26 entry_days=24 cost=0.0025 A_wan=100.0 r=0.02 slip_open=None term_med=1.4586 p10=1.4522 p90=1.4586 trades_med=22 dd_med=-0.1373 trunc_share_med=0.0455 invested_frac_med=0.9910 seg21-23=1.2285 seg24-26=1.1874 weeks=22 weekly_t=1.26 median_seed=0
+YEARLY 632 JOINT_close_A100_r2_cost0.0025 2021:1.0480 2022:1.1369 2023:1.0311 2024:1.0672 2025:1.0463 2026:1.0633
+STAT 632 JOINT_close_A100_r2_cost0.0050 pool_n=26 entry_days=24 cost=0.0050 A_wan=100.0 r=0.02 slip_open=None term_med=1.3852 p10=1.3790 p90=1.3852 trades_med=22 dd_med=-0.1476 trunc_share_med=0.0455 invested_frac_med=0.9920 seg21-23=1.1910 seg24-26=1.1631 weeks=22 weekly_t=1.09 median_seed=0
+YEARLY 632 JOINT_close_A100_r2_cost0.0050 2021:1.0455 2022:1.1236 2023:1.0138 2024:1.0598 2025:1.0391 2026:1.0562
+STAT 632 JOINT_close_A100_r2_cost0.0100 pool_n=26 entry_days=24 cost=0.0100 A_wan=100.0 r=0.02 slip_open=None term_med=1.2482 p10=1.2427 p90=1.2482 trades_med=22 dd_med=-0.1679 trunc_share_med=0.0455 invested_frac_med=0.9942 seg21-23=1.1187 seg24-26=1.1158 weeks=22 weekly_t=0.74 median_seed=0
+YEARLY 632 JOINT_close_A100_r2_cost0.0100 2021:1.0406 2022:1.0973 2023:0.9797 2024:1.0450 2025:1.0248 2026:1.0419
+ASSERT joint anchors 1.4586/1.3852/1.2482 reproduce 5770 OK
+STAT 632 JOINT_open_slip0.5+cost0.5_A100_r2 pool_n=26 entry_days=24 cost=0.0050 A_wan=100.0 r=0.02 slip_open=0.005 term_med=1.2464 p10=1.2409 p90=1.2464 trades_med=22 dd_med=-0.1674 trunc_share_med=0.0455 invested_frac_med=0.9942 seg21-23=1.1178 seg24-26=1.1151 weeks=22 weekly_t=0.74 median_seed=0
+YEARLY 632 JOINT_open_slip0.5+cost0.5_A100_r2 2021:1.0404 2022:1.0967 2023:0.9796 2024:1.0448 2025:1.0246 2026:1.0417
+STRAT joint_close cost=0.0025 med30=1.4586 p10=1.4522 p90=1.4586 min=1.4522 max=1.4586 median_seed_cost1.0=0 median_seed_term=1.4586
+STRAT joint_close cost=0.0050 med30=1.3852 p10=1.3790 p90=1.3852 min=1.3790 max=1.3852 median_seed_cost1.0=0 median_seed_term=1.3852
+STRAT joint_close cost=0.0100 med30=1.2482 p10=1.2427 p90=1.2482 min=1.2427 max=1.2482 median_seed_cost1.0=0 median_seed_term=1.2482
+SCHED median_seed=0 trades=22 entry_days=22 first_entry=2021-08-04 last_entry=2026-11-24
+HOLD_TURN 30sched trades min=22 med=22 max=22 entry_days_med=22 distinct_schedules=2
+HOLD_TURN median_sched daily_hold_mean=0.077 max=1 hold_ge1_share=0.0769 entries_per_year=3.9
+SMALL_SAMPLE joint_pool=26 entry_days=24 trades_med=22 note=percentile_unstable_small_n
+TOP1_CHECK cost=0.0025 sym=sz002168 date=2024-02-06 rank=1 fac=1.2099 logshare=0.5047 term=1.4586
+TOP1_CHECK cost=0.0050 sym=sz002168 date=2024-02-06 rank=1 fac=1.2074 logshare=0.5785 term=1.3852
+TOP1_CHECK cost=0.0100 sym=sz002168 date=2024-02-06 rank=1 fac=1.2024 logshare=0.8315 term=1.2482
+REMAIN_POOL pool_n=25 entry_days=24 deleted=sz002168@2024-02-06 orig_pool=26 orig_entry_days=24
+REMAIN_EV date=2021-08-04 sym=sz002146 r=+0.0516 f=0.9765 ex=2021-08-10
+REMAIN_EV date=2022-04-22 sym=sh600039 r=+0.1429 f=0.9623 ex=2022-04-28
+REMAIN_EV date=2022-05-06 sym=sh603969 r=+0.0627 f=0.9960 ex=2022-05-12
+REMAIN_EV date=2022-05-16 sym=sh600984 r=-0.0168 f=0.9494 ex=2022-05-20
+REMAIN_EV date=2022-10-24 sym=sh603568 r=-0.0591 f=0.9837 ex=2022-10-28
+REMAIN_EV date=2022-12-21 sym=sh600039 r=+0.0290 f=0.9319 ex=2022-12-27
+REMAIN_EV date=2023-03-13 sym=sz002074 r=-0.0667 f=0.8772 ex=2023-03-17
+REMAIN_EV date=2023-08-28 sym=sz000534 r=+0.1067 f=0.9600 ex=2023-09-01
+REMAIN_EV date=2023-09-06 sym=sh600481 r=+0.0133 f=0.9459 ex=2023-09-12
+REMAIN_EV date=2023-09-27 sym=sh601669 r=+0.0154 f=0.9899 ex=2023-10-11
+REMAIN_EV date=2023-10-20 sym=sh601668 r=+0.0077 f=0.9823 ex=2023-10-26
+REMAIN_EV date=2023-11-06 sym=sh600248 r=-0.0071 f=0.9752 ex=2023-11-10
+REMAIN_EV date=2023-12-12 sym=sz002535 r=-0.0238 f=0.9702 ex=2023-12-18
+REMAIN_EV date=2024-02-06 sym=sz000035 r=+0.2097 f=0.9870 ex=2024-02-20
+REMAIN_EV date=2024-02-08 sym=sz002627 r=+0.1032 f=0.9592 ex=2024-02-22
+REMAIN_EV date=2024-02-08 sym=sz002829 r=+0.2389 f=0.9905 ex=2024-02-22
+REMAIN_EV date=2024-07-18 sym=sh603619 r=-0.1005 f=0.8792 ex=2024-07-24
+REMAIN_EV date=2024-08-27 sym=sz000035 r=-0.0282 f=0.9798 ex=2024-09-02
+REMAIN_EV date=2025-03-13 sym=sh603619 r=+0.0307 f=0.8960 ex=2025-03-19
+REMAIN_EV date=2025-04-09 sym=sz002061 r=+0.0161 f=0.9698 ex=2025-04-15
+REMAIN_EV date=2025-04-10 sym=sh600487 r=-0.0300 f=0.9210 ex=2025-04-16
+REMAIN_EV date=2025-04-22 sym=sh600720 r=+0.0102 f=0.9372 ex=2025-04-28
+REMAIN_EV date=2026-06-16 sym=sz002096 r=+0.0000 f=0.9630 ex=2026-06-23
+REMAIN_EV date=2026-11-05 sym=sh600487 r=+0.0853 f=0.8396 ex=2026-11-11
+REMAIN_EV date=2026-11-24 sym=sz002941 r=-0.0011 f=0.9470 ex=2026-11-30
+SCHED_DEL_ONLY cost=0.0025 trades=21 term=1.2056 anchor5787=1.2056
+SCHED_DEL_ONLY cost=0.0050 trades=21 term=1.1472 anchor5787=1.1472
+SCHED_DEL_ONLY cost=0.0100 trades=21 term=1.0381 anchor5787=1.0381
+ASSERT sched-del anchors 1.2056/1.1472/1.0381 reproduce 5787 OK
+STAT 632R25 JOINTminusTOP1_close_A100_r2_cost0.0025 pool_n=25 entry_days=24 cost=0.0025 A_wan=100.0 r=0.02 slip_open=None term_med=1.4522 p10=1.4522 p90=1.4522 trades_med=22 dd_med=-0.1373 trunc_share_med=0.0455 invested_frac_med=0.9910 seg21-23=1.2285 seg24-26=1.1821 weeks=22 weekly_t=1.26 median_seed=15
+YEARLY 632R25 JOINTminusTOP1_close_A100_r2_cost0.0025 2021:1.0480 2022:1.1369 2023:1.0311 2024:1.0625 2025:1.0463 2026:1.0633
+STAT 632R25 JOINTminusTOP1_close_A100_r2_cost0.0050 pool_n=25 entry_days=24 cost=0.0050 A_wan=100.0 r=0.02 slip_open=None term_med=1.3790 p10=1.3790 p90=1.3790 trades_med=22 dd_med=-0.1476 trunc_share_med=0.0455 invested_frac_med=0.9920 seg21-23=1.1910 seg24-26=1.1579 weeks=22 weekly_t=1.08 median_seed=15
+YEARLY 632R25 JOINTminusTOP1_close_A100_r2_cost0.0050 2021:1.0455 2022:1.1236 2023:1.0138 2024:1.0551 2025:1.0391 2026:1.0562
+STAT 632R25 JOINTminusTOP1_close_A100_r2_cost0.0100 pool_n=25 entry_days=24 cost=0.0100 A_wan=100.0 r=0.02 slip_open=None term_med=1.2427 p10=1.2427 p90=1.2427 trades_med=22 dd_med=-0.1679 trunc_share_med=0.0455 invested_frac_med=0.9942 seg21-23=1.1187 seg24-26=1.1109 weeks=22 weekly_t=0.73 median_seed=15
+YEARLY 632R25 JOINTminusTOP1_close_A100_r2_cost0.0100 2021:1.0406 2022:1.0973 2023:0.9797 2024:1.0404 2025:1.0248 2026:1.0419
+STRAT_R25 cost=0.0025 med30=1.4522 p10=1.4522 p90=1.4522 min=1.4522 max=1.4522 median_seed_cost1.0=15 median_seed_term=1.4522 orig_med30=1.4586 delta_med=-0.0065
+STRAT_R25 cost=0.0050 med30=1.3790 p10=1.3790 p90=1.3790 min=1.3790 max=1.3790 median_seed_cost1.0=15 median_seed_term=1.3790 orig_med30=1.3852 delta_med=-0.0061
+STRAT_R25 cost=0.0100 med30=1.2427 p10=1.2427 p90=1.2427 min=1.2427 max=1.2427 median_seed_cost1.0=15 median_seed_term=1.2427 orig_med30=1.2482 delta_med=-0.0055
+SCHED_R25 median_seed=15 trades=22 entry_days=22 first_entry=2021-08-04 last_entry=2026-11-24 distinct_schedules=1 trades_30seeds_min=22 med=22 max=22
+REFILL median_sched added_vs_orig_minus_top1=[('2024-02-06', 'sz000035')] removed_beyond_top1=[]
+TOP3_R25 cost=0.0025 rank=1 date=2024-02-06 sym=sz000035 r=+0.2097 f=0.9870 frac=1.0000 fac=1.2045 logfac=0.1861 logshare_total=0.4988 logshare_pos=0.2745
+TOP3_R25 cost=0.0025 rank=2 date=2022-04-22 sym=sh600039 r=+0.1429 f=0.9623 frac=1.0000 fac=1.1351 logfac=0.1267 logshare_total=0.3396 logshare_pos=0.1869
+TOP3_R25 cost=0.0025 rank=3 date=2023-08-28 sym=sz000534 r=+0.1067 f=0.9600 frac=1.0000 fac=1.1000 logfac=0.0953 logshare_total=0.2555 logshare_pos=0.1406
+CONC_R25 cost=0.0025 trades=22 term=1.4522 total_log=0.3730 pos_log=0.6780 top1_logshare_total=0.4988 top3_logshare_total=1.0939 top1_logshare_pos=0.2745 top3_logshare_pos=0.6019 term_del_newtop1=1.2056 term_del_newtop3=0.9606 n_pos=13 n_neg=9
+CONC_R25_30SEED cost=0.0025 top1_logshare_total_med=0.4988 top3_logshare_total_med=1.0939 top1_logshare_pos_med=0.2745 top3_logshare_pos_med=0.6019 n_seeds_total_log_pos=30
+TOP3_R25 cost=0.0050 rank=1 date=2024-02-06 sym=sz000035 r=+0.2097 f=0.9870 frac=1.0000 fac=1.2021 logfac=0.1840 logshare_total=0.5726 logshare_pos=0.2838
+TOP3_R25 cost=0.0050 rank=2 date=2022-04-22 sym=sh600039 r=+0.1429 f=0.9623 frac=1.0000 fac=1.1327 logfac=0.1246 logshare_total=0.3876 logshare_pos=0.1921
+TOP3_R25 cost=0.0050 rank=3 date=2023-08-28 sym=sz000534 r=+0.1067 f=0.9600 frac=1.0000 fac=1.0976 logfac=0.0931 logshare_total=0.2898 logshare_pos=0.1436
+CONC_R25 cost=0.0050 trades=22 term=1.3790 total_log=0.3214 pos_log=0.6485 top1_logshare_total=0.5726 top3_logshare_total=1.2500 top1_logshare_pos=0.2838 top3_logshare_pos=0.6195 term_del_newtop1=1.1472 term_del_newtop3=0.9182 n_pos=13 n_neg=9
+CONC_R25_30SEED cost=0.0050 top1_logshare_total_med=0.5726 top3_logshare_total_med=1.2500 top1_logshare_pos_med=0.2838 top3_logshare_pos_med=0.6195 n_seeds_total_log_pos=30
+TOP3_R25 cost=0.0100 rank=1 date=2024-02-06 sym=sz000035 r=+0.2097 f=0.9870 frac=1.0000 fac=1.1971 logfac=0.1799 logshare_total=0.8281 logshare_pos=0.3041
+TOP3_R25 cost=0.0100 rank=2 date=2022-04-22 sym=sh600039 r=+0.1429 f=0.9623 frac=1.0000 fac=1.1278 logfac=0.1203 logshare_total=0.5537 logshare_pos=0.2033
+TOP3_R25 cost=0.0100 rank=3 date=2023-08-28 sym=sz000534 r=+0.1067 f=0.9600 frac=1.0000 fac=1.0928 logfac=0.0887 logshare_total=0.4084 logshare_pos=0.1500
+CONC_R25 cost=0.0100 trades=22 term=1.2427 total_log=0.2173 pos_log=0.5917 top1_logshare_total=0.8281 top3_logshare_total=1.7902 top1_logshare_pos=0.3041 top3_logshare_pos=0.6574 term_del_newtop1=1.0381 term_del_newtop3=0.8386 n_pos=12 n_neg=10
+CONC_R25_30SEED cost=0.0100 top1_logshare_total_med=0.8281 top3_logshare_total_med=1.7902 top1_logshare_pos_med=0.3041 top3_logshare_pos_med=0.6574 n_seeds_total_log_pos=30
+CONC_ORIG26 cost=0.0025 trades=22 term=1.4586 top1_logshare_total=0.5047 top3_logshare_total=1.0928 top3_logshare_pos=0.6045 top3=[('2024-02-06', 'sz002168'), ('2022-04-22', 'sh600039'), ('2023-08-28', 'sz000534')]
+CONC_ORIG26 cost=0.0050 trades=22 term=1.3852 top1_logshare_total=0.5785 top3_logshare_total=1.2466 top3_logshare_pos=0.6220 top3=[('2024-02-06', 'sz002168'), ('2022-04-22', 'sh600039'), ('2023-08-28', 'sz000534')]
+CONC_ORIG26 cost=0.0100 trades=22 term=1.2482 top1_logshare_total=0.8315 top3_logshare_total=1.7745 top3_logshare_pos=0.6599 top3=[('2024-02-06', 'sz002168'), ('2022-04-22', 'sh600039'), ('2023-08-28', 'sz000534')]
+WIN_EV date=2024-02-06 sym=sz000035 r=+0.2097 f=0.9870 ex=2024-02-20 hold_days=5
+WIN_EV date=2024-02-06 sym=sz002168 r=+0.2130 f=0.9972 ex=2024-02-20 hold_days=5
+WIN_FAC cost=0.0025 sz002168_r=+0.2130 f=0.9972 frac=1.0000 fac_orig_sched=1.2099 logshare_orig_total=0.5047 sz000035_r=+0.2097 f=0.9870 frac=1.0000 fac_delTop1_sched=1.2045 logshare_delTop1_total=0.4988 note=two_never_coexist_single_stock_basket
+WIN_FAC cost=0.0050 sz002168_r=+0.2130 f=0.9972 frac=1.0000 fac_orig_sched=1.2074 logshare_orig_total=0.5785 sz000035_r=+0.2097 f=0.9870 frac=1.0000 fac_delTop1_sched=1.2021 logshare_delTop1_total=0.5726 note=two_never_coexist_single_stock_basket
+WIN_FAC cost=0.0100 sz002168_r=+0.2130 f=0.9972 frac=1.0000 fac_orig_sched=1.2024 logshare_orig_total=0.8315 sz000035_r=+0.2097 f=0.9870 frac=1.0000 fac_delTop1_sched=1.1971 logshare_delTop1_total=0.8281 note=two_never_coexist_single_stock_basket
+WIN_EW_PROXY en_to_ex_incl_prevclose_base 2024-02-06..2024-02-20 fac=1.1079 ret=+0.1079 n_med=3197 daily_rets=2024-02-06:+0.0180(n3195),2024-02-07:-0.0064(n3197),2024-02-08:+0.0517(n3197),2024-02-19:+0.0294(n3197),2024-02-20:+0.0118(n3197) note=5793_caliber_mainboard_EW_proxy_not_index_unverified
+WIN_EW_PROXY enplus1_to_ex_close2close 2024-02-07..2024-02-20 fac=1.0884 ret=+0.0884 n_med=3197 daily_rets=2024-02-07:-0.0064(n3197),2024-02-08:+0.0517(n3197),2024-02-19:+0.0294(n3197),2024-02-20:+0.0118(n3197) note=5793_caliber_mainboard_EW_proxy_not_index_unverified
+WIN_EW_PROXY entry_day 2024-02-06..2024-02-06 fac=1.0180 ret=+0.0180 n_med=3195 daily_rets=2024-02-06:+0.0180(n3195) note=5793_caliber_mainboard_EW_proxy_not_index_unverified
+WIN_EW_PROXY enplus1_to_target_ex 2024-02-07..2024-02-20 fac=1.0884 ret=+0.0884 n_med=3197 daily_rets=2024-02-07:-0.0064(n3197),2024-02-08:+0.0517(n3197),2024-02-19:+0.0294(n3197),2024-02-20:+0.0118(n3197) note=5793_caliber_mainboard_EW_proxy_not_index_unverified
+WIN_XSEC open_2024-02-06_to_close_2024-02-20 n=3197 mean=+0.1411 median=+0.1399 p10=+0.0481 p90=+0.2325 share_pos=0.9687
+WIN_XSEC_RANK sym=sz000035 r=+0.2097 pctile_vs_mainboard_open2ex=82.64 excess_vs_xsec_mean=+0.0686 excess_vs_xsec_median=+0.0698
+WIN_XSEC_RANK sym=sz002168 r=+0.2130 pctile_vs_mainboard_open2ex=83.83 excess_vs_xsec_mean=+0.0719 excess_vs_xsec_median=+0.0731
+EW_PROXY_FULL term=1.3609 n_med=3169 note=5793_caliber_not_index_unverified
+DELWIN_POOL pool_n=24 entry_days=23 deleted_date=2024-02-06 deleted=sz002168,sz000035 orig_pool=26 orig_entry_days=24 delTop1_pool=25
+STAT 632W24 JOINTminusWIN20240206_close_A100_r2_cost0.0025 pool_n=24 entry_days=23 cost=0.0025 A_wan=100.0 r=0.02 slip_open=None term_med=1.4878 p10=1.3220 p90=1.4878 trades_med=22 dd_med=-0.1373 trunc_share_med=0.0455 invested_frac_med=0.9910 seg21-23=1.2285 seg24-26=1.2111 weeks=22 weekly_t=1.28 median_seed=0
+YEARLY 632W24 JOINTminusWIN20240206_close_A100_r2_cost0.0025 2021:1.0480 2022:1.1369 2023:1.0311 2024:1.0886 2025:1.0463 2026:1.0633
+STAT 632W24 JOINTminusWIN20240206_close_A100_r2_cost0.0050 pool_n=24 entry_days=23 cost=0.0050 A_wan=100.0 r=0.02 slip_open=None term_med=1.4130 p10=1.2553 p90=1.4130 trades_med=22 dd_med=-0.1476 trunc_share_med=0.0455 invested_frac_med=0.9920 seg21-23=1.1910 seg24-26=1.1864 weeks=22 weekly_t=1.11 median_seed=0
+YEARLY 632W24 JOINTminusWIN20240206_close_A100_r2_cost0.0050 2021:1.0455 2022:1.1236 2023:1.0138 2024:1.0810 2025:1.0391 2026:1.0562
+STAT 632W24 JOINTminusWIN20240206_close_A100_r2_cost0.0100 pool_n=24 entry_days=23 cost=0.0100 A_wan=100.0 r=0.02 slip_open=None term_med=1.2734 p10=1.1309 p90=1.2734 trades_med=22 dd_med=-0.1679 trunc_share_med=0.0455 invested_frac_med=0.9942 seg21-23=1.1187 seg24-26=1.1383 weeks=22 weekly_t=0.77 median_seed=0
+YEARLY 632W24 JOINTminusWIN20240206_close_A100_r2_cost0.0100 2021:1.0406 2022:1.0973 2023:0.9797 2024:1.0661 2025:1.0248 2026:1.0419
+STRAT_W24 cost=0.0025 med30=1.4878 p10=1.3220 p90=1.4878 min=1.3220 max=1.4878 median_seed_cost1.0=0 median_seed_term=1.4878 orig26_med=1.4586 delta_vs_orig=+0.0292 logshare_window_vs_orig=-0.0525 delTop1_25_med=1.4522 delta_vs_delTop1=+0.0357 schedDelOnly21=1.2056
+STRAT_W24 cost=0.0050 med30=1.4130 p10=1.2553 p90=1.4130 min=1.2553 max=1.4130 median_seed_cost1.0=0 median_seed_term=1.4130 orig26_med=1.3852 delta_vs_orig=+0.0278 logshare_window_vs_orig=-0.0610 delTop1_25_med=1.3790 delta_vs_delTop1=+0.0339 schedDelOnly21=1.1472
+STRAT_W24 cost=0.0100 med30=1.2734 p10=1.1309 p90=1.2734 min=1.1309 max=1.2734 median_seed_cost1.0=0 median_seed_term=1.2734 orig26_med=1.2482 delta_vs_orig=+0.0252 logshare_window_vs_orig=-0.0901 delTop1_25_med=1.2427 delta_vs_delTop1=+0.0307 schedDelOnly21=1.0381
+SCHED_W24 median_seed=0 trades=22 entry_days=22 first_entry=2021-08-04 last_entry=2026-11-24 distinct_schedules=2 trades_30seeds_min=22 med=22 max=22
+REFILL_W24 added_vs_orig_minus_win=[('2024-02-08', 'sz002829')] removed_beyond_win_vs_orig=[]
+W24_TRADE date=2021-08-04 sym=sz002146 r=+0.0516 ex=2021-08-10
+W24_TRADE date=2022-04-22 sym=sh600039 r=+0.1429 ex=2022-04-28
+W24_TRADE date=2022-05-06 sym=sh603969 r=+0.0627 ex=2022-05-12
+W24_TRADE date=2022-05-16 sym=sh600984 r=-0.0168 ex=2022-05-20
+W24_TRADE date=2022-10-24 sym=sh603568 r=-0.0591 ex=2022-10-28
+W24_TRADE date=2022-12-21 sym=sh600039 r=+0.0290 ex=2022-12-27
+W24_TRADE date=2023-03-13 sym=sz002074 r=-0.0667 ex=2023-03-17
+W24_TRADE date=2023-08-28 sym=sz000534 r=+0.1067 ex=2023-09-01
+W24_TRADE date=2023-09-06 sym=sh600481 r=+0.0133 ex=2023-09-12
+W24_TRADE date=2023-09-27 sym=sh601669 r=+0.0154 ex=2023-10-11
+W24_TRADE date=2023-10-20 sym=sh601668 r=+0.0077 ex=2023-10-26
+W24_TRADE date=2023-11-06 sym=sh600248 r=-0.0071 ex=2023-11-10
+W24_TRADE date=2023-12-12 sym=sz002535 r=-0.0238 ex=2023-12-18
+W24_TRADE date=2024-02-08 sym=sz002829 r=+0.2389 ex=2024-02-22
+W24_TRADE date=2024-07-18 sym=sh603619 r=-0.1005 ex=2024-07-24
+W24_TRADE date=2024-08-27 sym=sz000035 r=-0.0282 ex=2024-09-02
+W24_TRADE date=2025-03-13 sym=sh603619 r=+0.0307 ex=2025-03-19
+W24_TRADE date=2025-04-09 sym=sz002061 r=+0.0161 ex=2025-04-15
+W24_TRADE date=2025-04-22 sym=sh600720 r=+0.0102 ex=2025-04-28
+W24_TRADE date=2026-06-16 sym=sz002096 r=+0.0000 ex=2026-06-23
+W24_TRADE date=2026-11-05 sym=sh600487 r=+0.0853 ex=2026-11-11
+W24_TRADE date=2026-11-24 sym=sz002941 r=-0.0011 ex=2026-11-30
+TOP3_W24 cost=0.0025 rank=1 date=2024-02-08 sym=sz002829 r=+0.2389 f=0.9905 frac=1.0000 fac=1.2341 logshare_total=0.5295 logshare_pos=0.2996
+TOP3_W24 cost=0.0025 rank=2 date=2022-04-22 sym=sh600039 r=+0.1429 f=0.9623 frac=1.0000 fac=1.1351 logshare_total=0.3189 logshare_pos=0.1804
+TOP3_W24 cost=0.0025 rank=3 date=2023-08-28 sym=sz000534 r=+0.1067 f=0.9600 frac=1.0000 fac=1.1000 logshare_total=0.2399 logshare_pos=0.1357
+CONC_W24 cost=0.0025 trades=22 term=1.4878 total_log=0.3973 pos_log=0.7022 top1_logshare_total=0.5295 top3_logshare_total=1.0882 top1_logshare_pos=0.2996 top3_logshare_pos=0.6157 term_del_newtop1_schedonly=1.2056 term_del_newtop3_schedonly=0.9606 n_pos=13 n_neg=9
+TOP3_W24 cost=0.0050 rank=1 date=2024-02-08 sym=sz002829 r=+0.2389 f=0.9905 frac=1.0000 fac=1.2316 logshare_total=0.6027 logshare_pos=0.3097
+TOP3_W24 cost=0.0050 rank=2 date=2022-04-22 sym=sh600039 r=+0.1429 f=0.9623 frac=1.0000 fac=1.1327 logshare_total=0.3603 logshare_pos=0.1851
+TOP3_W24 cost=0.0050 rank=3 date=2023-08-28 sym=sz000534 r=+0.1067 f=0.9600 frac=1.0000 fac=1.0976 logshare_total=0.2694 logshare_pos=0.1384
+CONC_W24 cost=0.0050 trades=22 term=1.4130 total_log=0.3457 pos_log=0.6728 top1_logshare_total=0.6027 top3_logshare_total=1.2324 top1_logshare_pos=0.3097 top3_logshare_pos=0.6332 term_del_newtop1_schedonly=1.1472 term_del_newtop3_schedonly=0.9182 n_pos=13 n_neg=9
+TOP3_W24 cost=0.0100 rank=1 date=2024-02-08 sym=sz002829 r=+0.2389 f=0.9905 frac=1.0000 fac=1.2267 logshare_total=0.8454 logshare_pos=0.3316
+TOP3_W24 cost=0.0100 rank=2 date=2022-04-22 sym=sh600039 r=+0.1429 f=0.9623 frac=1.0000 fac=1.1278 logshare_total=0.4978 logshare_pos=0.1953
+TOP3_W24 cost=0.0100 rank=3 date=2023-08-28 sym=sz000534 r=+0.1067 f=0.9600 frac=1.0000 fac=1.0928 logshare_total=0.3672 logshare_pos=0.1440
+CONC_W24 cost=0.0100 trades=22 term=1.2734 total_log=0.2417 pos_log=0.6161 top1_logshare_total=0.8454 top3_logshare_total=1.7104 top1_logshare_pos=0.3316 top3_logshare_pos=0.6710 term_del_newtop1_schedonly=1.0381 term_del_newtop3_schedonly=0.8386 n_pos=12 n_neg=10
+REFILL_EV date=2024-02-08 sym=sz002627 r=+0.1032 f=0.9592 ex=2024-02-22
+REFILL_EV date=2024-02-08 sym=sz002829 r=+0.2389 f=0.9905 ex=2024-02-22
+REFILL_EW_PROXY en_to_ex 2024-02-08..2024-02-22 fac=1.1347 ret=+0.1347 note=5793_caliber_not_index_unverified
+REFILL_XSEC open_2024-02-08_to_close_2024-02-22 n=3197 mean=+0.1400 median=+0.1267 share_pos=0.9249 sz002829_r=+0.2389 pctile=81.33 sz002627_r=+0.1032 pctile=43.07
+SEED_DIST_W24 cost=0.0025 distinct_terms={1.322: 9, 1.4878: 21}
+SEED_DIST_W24 cost=0.0050 distinct_terms={1.2553: 9, 1.413: 21}
+SEED_DIST_W24 cost=0.0100 distinct_terms={1.1309: 9, 1.2734: 21}
+NOTE delete-window is ex-post diagnostic only, no filter/threshold proposed; 24-event pool small sample; EW proxy is locally constructed mainboard equal-weight, not an index, unverified; random control and rolling OOS not rerun in 5796
+ELAPSED_SEC 7.8
+formal_pass=0
+DONE 5796
