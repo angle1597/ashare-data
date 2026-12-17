@@ -6448,10 +6448,10 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5753. 最强候选涨停买不进/跌停卖不出的严格处理对照：宽松vs严格终值差。交付 research/helper/5753_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:26 严格终值2.7703 vs冻结2.7307宽松2.7252不虚增,封死照买配对0.8204伤终值,formal_pass=0（5753_task）
 5754. 含退市样本专项：退市前60日持有该策略的损失贡献，必须单列。交付 research/helper/5754_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:26 退市前60日实际持有0笔损失贡献0最近入场距末日286日,假设口径单列不计入,formal_pass=0（5754_task）
 5755. 随机对照组放大：同持仓数、同换手的随机选股1000次分布，候选终值所处分位。交付 research/helper/5755_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:26 1000次随机62居99.80分位(2/1000超越)与5616一致多重校正p=1只报分位,formal_pass=0（5755_task）
-5756. 滚动样本外：12个月训练→3个月测试，逐窗口收益表，胜率与t值。交付 research/helper/5756_task/（report.md+run.py+output.txt，按P2固定表）
-5757. 市场状态分段：大盘60日上涨/下跌/震荡三档下候选收益，找失效区间。交付 research/helper/5757_task/（report.md+run.py+output.txt，按P2固定表）
-5758. 行业集中度：候选持仓行业分布与单行业占比上限约束后的终值。交付 research/helper/5758_task/（report.md+run.py+output.txt，按P2固定表）
-5759. 与大盘ETF叠加：候选信号空仓时持有宽基ETF的组合终值与回撤。交付 research/helper/5759_task/（report.md+run.py+output.txt，按P2固定表）
+5756. 滚动样本外：12个月训练→3个月测试，逐窗口收益表，胜率与t值。交付 research/helper/5756_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:33 滚动12→3月19窗胜率63.16%跨窗t+1.60连乘1.8772前9窗近零非真OOS,formal_pass=0（5756_task）
+5757. 市场状态分段：大盘60日上涨/下跌/震荡三档下候选收益，找失效区间。交付 research/helper/5757_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:33 60日下跌档均值+2.2573%最高上涨档+0.6264%相对失效但档序不稳不立过滤,formal_pass=0（5757_task）
+5758. 行业集中度：候选持仓行业分布与单行业占比上限约束后的终值。交付 research/helper/5758_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:33 行业HHI0.0645单行业25%上限终值2.7303配对ratio0.9055不能宣称免费不立规则,formal_pass=0（5758_task）
+5759. 与大盘ETF叠加：候选信号空仓时持有宽基ETF的组合终值与回撤。交付 research/helper/5759_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:33 无ETF日线用等权代理叠加空仓终值2.7307降至2.1040回撤深至-0.3970,formal_pass=0（5759_task）
 5760. 小市值剔除检验：剔除后20%市值后终值，防止微盘幻觉。交付 research/helper/5760_task/（report.md+run.py+output.txt，按P2固定表）
 5761. 成交额门槛检验：日均成交额≥5000万/1亿门槛下终值。交付 research/helper/5761_task/（report.md+run.py+output.txt，按P2固定表）
 5762. 换手与持仓天数分布：平均持仓日、年换手次数、成本占毛收益比例。交付 research/helper/5762_task/（report.md+run.py+output.txt，按P2固定表）
