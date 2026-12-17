@@ -6758,8 +6758,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5979. 本批汇总：5975-5978打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5979_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 16:30 5975-5978全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5979_task）
 
 ## 续写 5980-5984（2026-12-17 16:30，实证续批）
-5980. 548线/对数位置差构成：5975对数位置54.8612%与线性位置48.7478%差+6.1134pp的端距/几何中点逐项构成，只报告不立过滤。交付 research/helper/5980_task/（report.md+run.py+output.txt，按P2固定表）
-5981. 632 peak端距比-位置函数构成：5976端距比1.3431与位置57.3217%的pos=ratio/(1+ratio)及端距差=2excess逐项构成，只报分位不立过滤。交付 research/helper/5981_task/（report.md+run.py+output.txt，按P2固定表）
-5982. 62修正因子份额超100%构成：5977大项份额111.04%/110.44%超100%的r小=r大/10恒等与两对份额差构成（事后会计），只报告不立过滤。交付 research/helper/5982_task/（report.md+run.py+output.txt，按P2固定表）
-5983. 三候选纸面腿数日更与HOLD条件复查：三账当日腿数/解除条件逐项实查，只认腿数不回填。交付 research/helper/5983_task/（report.md+run.py+output.txt，按P2固定表）
-5984. 本批汇总：5980-5983打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5984_task/（report.md+run.py+output.txt，按P2固定表）
+5980. 548线/对数位置差构成：5975对数位置54.8612%与线性位置48.7478%差+6.1134pp的端距/几何中点逐项构成，只报告不立过滤。交付 research/helper/5980_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 16:32 线/对数位置差+6.1134pp系尺度变换odds0.9511→1.2154,formal_pass=0（5980_task）
+5981. 632 peak端距比-位置函数构成：5976端距比1.3431与位置57.3217%的pos=ratio/(1+ratio)及端距差=2excess逐项构成，只报分位不立过滤。交付 research/helper/5981_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 16:32 端距比1.3431经pos=ratio/(1+ratio)得57.3217%偏离恒等于excess/宽,formal_pass=0（5981_task）
+5982. 62修正因子份额超100%构成：5977大项份额111.04%/110.44%超100%的r小=r大/10恒等与两对份额差构成（事后会计），只报告不立过滤。交付 research/helper/5982_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 16:32 大项份额111.0378%/110.4415%超100%恒等于小项负份额绝对值,formal_pass=0（5982_task）
+5983. 三候选纸面腿数日更与HOLD条件复查：三账当日腿数/解除条件逐项实查，只认腿数不回填。交付 research/helper/5983_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 16:32 三账纸面各0/30 HOLD解除条件无一满足不回填,formal_pass=0（5983_task）
+5984. 本批汇总：5980-5983打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5984_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 16:32 5980-5983全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5984_task）
+
+## 续写 5985-5989（2026-12-17 16:32，实证续批）
+5985. 548 odds比1.2778构成：5980对数odds1.2154与线性odds0.9511之比的端距逐项构成，只报告不立过滤。交付 research/helper/5985_task/（report.md+run.py+output.txt，按P2固定表）
+5986. 632 pos弹性0.4268构成：5981弹性1/(1+ratio)与位置57.3217%的1-pos恒等逐项构成，只报分位不立过滤。交付 research/helper/5986_task/（report.md+run.py+output.txt，按P2固定表）
+5987. 62小项/大项比构成：5982两对-0.0994/-0.0945与r小=r大/10的级数逐项构成（事后会计），只报告不立过滤。交付 research/helper/5987_task/（report.md+run.py+output.txt，按P2固定表）
+5988. 三候选脆弱性统一总表20：并入5980-5982新数更新联合/删后/随机分位/纸面腿数一表，只汇总不新报过线。交付 research/helper/5988_task/（report.md+run.py+output.txt，按P2固定表）
+5989. 本批汇总：5985-5988打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5989_task/（report.md+run.py+output.txt，按P2固定表）
