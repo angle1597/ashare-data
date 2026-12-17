@@ -1,0 +1,52 @@
+PULLED 5691/report.md status=200 blob=f4c6fa5fa8c24883c1dbb4e32b9cb2827a492511 bytes=7515 sha256=dc90abf2b40bab96fcf813ea3678afa92d0a884c7566d2f179215cc9c9e22a71
+PULLED 5691/run.py status=200 blob=59415ce6c2ba9301cb5c006d1546e9707d39bbe3 bytes=11174 sha256=3b9dbc60574c3515265197f14ffb1b68fe71772e54f424a3ad5bc1f448a1a9ea
+PULLED 5691/output.txt status=200 blob=d81cef357f4bbd8231a8e2f64eb6a2f33bd3491f bytes=5603 sha256=4c480609d375a065b1b65edf8ca5effbbe41a3aa360399f3ccbc7c58d9161b65
+PULLED 5701/report.md status=200 blob=1b1f5c1a1f53bc78b5b7663897daf3b5f38c608b bytes=3777 sha256=f7072ecb96b9ecd823a4a4c19f16bf6ec0704348c9760c70cc22bac0684713ca
+PULLED 5701/run.py status=200 blob=6e5b8f0462d4643f43d8ed87eb94f54de8a1217e bytes=11839 sha256=96d9d9fcea869f6652c5bb1c8b7bec4ef56476c1bbd5e48129e1d75fef8418c5
+PULLED 5701/output.txt status=200 blob=0ee636e52c45fb4d064978e8fc99ba1d4fdd2e8e bytes=5816 sha256=4e4ef16f5be331c2a434ab7bf8b703f541a7d4112261a1a82eea46aadcd40316
+PULLED 5711/report.md status=200 blob=ce533694c6d3396cc032062cc7a56616bb66aa30 bytes=5555 sha256=93337ed4ee3886c62b416d20268ee362125ae96f34445ce41c73fa08e1ad4899
+PULLED 5711/run.py status=200 blob=b4d79e49563f74d47263bc5da87b689bacc71881 bytes=25559 sha256=a540c03659352ecedc91d0f07e7081540483655fc563b1b727cb623655bb9297
+PULLED 5711/output.txt status=200 blob=4b17d9a3c47de68377211149353da03660e34f55 bytes=9667 sha256=5db62d72c621e4d40bd41c9c34cea7ef0d46c3b53866a4c87b981dcc1de2e4a9
+PEND01 [E01-快照] dispatch前重下线上ann_202612并记新asset_id/updated_at
+  -> 5701 PARTIAL rows=P01 | 5711: snapshot_ref added, asset_id/updated_at still absent | residual=True
+PEND02 [E01-快照] 重算行数/逐日/双源/schema/键集hash(本机无parquet引擎, 须在有引擎环境或沿5671法)
+  -> 5701 PARTIAL rows=P01 | 5711: F03 adds daily/dual-source/schema to P01 | residual=False
+PEND03 [E01-快照] 基准若已变先更新E06/E08/E10基准再dispatch
+  -> 5701 MISSING rows=- | 5711: F10 P01-priority substitutes判定基准, no update-then-dispatch step | residual=True
+PEND04 [E01-快照] 资产表重核(ann_202611是否已出现)
+  -> 5701 PARTIAL rows=P09(post only) | 5711: P01 ann_202611 asset check added (pre) | residual=False
+PEND05 [E11-并发/时机] 执行窗查backfill-ann/日常crawl-ann在跑与排队状态
+  -> 5701 PARTIAL rows=P02 | 5711: running-state fields added, 排队 still not verbatim | residual=True
+PEND06 [E11-并发/时机] 实际执行时刻避开北京19:00日常窗
+  -> 5701 MISSING rows=- | 5711: F08 P02 adds 19:00 avoidance (window length still A6-3) | residual=False
+PEND07 [IN-inputs录入] UI实际录入四元组逐字复核
+  -> 5701 COVERED rows=P03 | 5711: unchanged, frozen quadruple verbatim in item | residual=False
+PEND08 [IN-inputs录入] 录入时记录新鲜基准行数+键集hash(非5671时点值)
+  -> 5701 MISSING rows=- | 5711: P03 subfields still only start/end/date/force, no baseline anchor | residual=True
+PEND09 [RB-回滚就绪] 回滚批准路径/批准人预先明确(本地无批准记录)
+  -> 5701 MISSING rows=- | 5711: F07 approver/approval_ref fields, 预先 timing not stated | residual=True
+PEND10 [RB-回滚就绪] 以dispatch前新鲜线上快照件为实际回滚源(5671件仅时点记录)
+  -> 5701 PARTIAL rows=P11 | 5711: P01 snapshot = pre-dispatch fresh snapshot, clobber restore | residual=False
+PEND11 [RB-回滚就绪] ann_202611若新建的处置批准
+  -> 5701 PARTIAL rows=P09 | 5711: changed to no-restore-branch/stop, approval path absent | residual=True
+OK  C01 5691 three files pulled status200 with blob/bytes/sha256 
+OK  C02 5691 pending ==11, split E01=4/E11=2/IN=2/RB=3 
+OK  C03 verbatim equality pending vs P01-P11 item ==0/11, containment 0/11 equal=0 contained=0
+OK  C04 containment in 5711 FIXED_ROWS also 0/11 (not verbatim either) 
+OK  C05 5701 semantic coverage COVERED1/PARTIAL6/MISSING4 {'PARTIAL': 6, 'MISSING': 4, 'COVERED': 1}
+OK  C06 P04-P10 post验收行无5691 pending对应(pending组仅E01/E11/IN/RB全pre) 
+OK  C07 5711 fixes present: 19:00/ann_202611/approver/优先级:P01/无恢复分支 
+OK  C08 residual keywords absent in 5711 fixed: asset_id/updated_at/排队/新鲜/批准人/预先 
+OK  C09 5711 P03 subfields still only quadruple (IN baseline anchor residual) ['start', 'end', 'date', 'force']
+OK  C10 residual pending after 5711 disposition ==6 (PEND01/03/05/08/09/11) residual=[1, 3, 5, 8, 9, 11] disposed=5
+OK  C11 A6-1 NOT cleared: verbatim 0/11 and residual 6>0 
+OK  C12 adoption/dispatch remain NO-GO (A6 0/4 cleared by this item) 
+OK  neg N01 claim verbatim-equal clears
+OK  neg N02 claim 5711 disposition complete clears
+OK  neg N03 claim existence alone clears A6-1
+OK  neg N04 claim P04-P10 came from 5691 pending
+OK  neg N05 claim asset_id recorded in template
+OK  neg N06 claim IN baseline anchor in P03
+OK  C13 negative controls 6/6 rejected 
+UNVERIFIED: A6-2 12-06上限/A6-3 19:00窗长/A6-4 线上行数仍未核实; A6-1原文存在已核实但逐字清零失败,残差6项处置未核实/未采纳
+SUMMARY checks=13 pass=13 fail=0 pulled5691=3/3 pending=11 verbatim_equal=0/11 covered1_partial6_missing4 residual_after5711=6 a61_cleared=False adoption=NO-GO dispatch=NO-GO formal_pass=0
