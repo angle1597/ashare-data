@@ -1,0 +1,48 @@
+== 5720 腾讯合入版首批50真抓前终检2 (只终检不真抓) ==
+-- A 首批50选样/检查点就绪 (本地只读复算) --
+  funnel universe=3189 unique=3189 -> first50=sh600000..sh600067
+  selection_sha256=5bab620c0e4c95f1e58fc03d6eef00ec4a10eb7d164e968802c8e9f5889c2a03
+  [PASS] A1 universe 3189 unique 
+  [PASS] A2 first50 50 unique sorted sh600000..sh600067 
+  [PASS] A3 selection sha == 5700定版 (5715未复核项本项闭合) 
+  proposed ckpt=/home/hatch/workspace/tencent_gap_crawl/batch50_first exists=False children={'manifest.jsonl': False, 'crawl.lock': False, 'payloads': False}
+  [PASS] A4 checkpoint clean: no stale manifest/lock/payloads (真抓启动后本项复跑应FAIL=fail-closed) 
+  [PASS] A5 workspace writable + disk free >1GB 
+  [PASS] A6 5715 params batch50/cooldown120/cap1/refill1.2/format2 + output 39/39 on disk 
+-- B 三缺口逐项复核 (5715实代码 x 首批50真实symbol, mock403@idx10) --
+  run1 CIRCUIT OPEN status=403 at sh600016 attempts=11
+  [PASS] B0 run1 403 global stop: 11 attempts, faulted=first50[10] 
+  [PASS] GAP2 run_start首行绑真实首批50 sha+n+参数+format 
+  [PASS] GAP1 circuit落盘重建: opened_at墙钟+t双记, 故障只未入done done=10 opened_at=1800000228.9
+  [PASS] GAP1 冷却未满跨进程早续跑拒绝 0请求 resume rejected: circuit cooldown 0.0s < 120.0s (opened_at=1800000228.9)
+  [PASS] GAP1 墙钟回拨拒绝 0请求 wall clock skew: elapsed -228.9s < 0 (C11)
+  [PASS] GAP2 换选样续跑拒绝 0请求 run_start mismatch selection_sha256: 5bab620c0e4c95f1e58fc03d6eef00ec4a10eb7d164e968802c8e9f5889c2a03 != bdd4c30db7fb74d5e7b79b085e9aa6061de489d68922e6d60c6e16967739708b
+  run2 completed {'run': 2, 'requested': 40, 'skipped_done': 10, 'batch_cooldowns': 0, 'verified_skip': 10, 'fsyncs': 42, 'appends': 42} funnel attempts=51 success=50 circuit_open=1 circuit_cleared=1 batch_done=1 batch_cooldown=0 payload_files=50
+  [PASS] GAP1 冷却满续跑完成: 50只恰成功1次 attempts=51 circuit已清 
+  [PASS] 首批单批: batch_done=1 batch_cooldown=0 (批内无批间冷却) 
+  [PASS] GAP3 success绑payload四字段+batch/t/hash12, mock计数6/6/6 
+  [PASS] GAP3 payload本体50文件落盘且逐只verify对manifest 
+  [PASS] GAP3 fsync接线: append逐次fsync + payload落盘fsync+目录fsync (源码机检) 
+  [PASS] GAP3 幂等重跑 0请求 verified_skip=50 {'run': 3, 'requested': 0, 'skipped_done': 50, 'batch_cooldowns': 0, 'verified_skip': 50, 'fsyncs': 0, 'appends': 0}
+  [PASS] GAP3 payload篡改续跑拒绝 0请求 payload verify mismatch payload_hash: 153938afba614aebbaf1d34953cd47e32a91bc5152a845bb45ef31c1c3cfb47b != 2c7208c7d742e9f07c38112192a81e185e534886c66099230e9dcdd8281a1584
+  [PASS] GAP3 payload缺失续跑拒绝 0请求 payload file missing for done symbol sh600000 (C8)
+  [PASS] GAP3 入口锁持有拒绝 0请求 lock held: crawl.lock
+  [PASS] GAP3 锁释放后文件留存仍可重取 (flock为准) 
+-- C 负对照: 旧格式/篡改参数/缺字段/损坏 --
+  [PASS] C1 旧格式无run_start拒载 manifest lacks run_start first line (legacy/unbound)
+  [PASS] C2 run_start参数篡改(batch25)续跑拒绝 run_start mismatch batch: 25 != 50
+  [PASS] C3 success缺payload字段拒绝 success lacks payload fields ['amount_nonempty', 'payload_hash', 'turnover_nonempty']
+  [PASS] C4 success计数>rows拒绝 success payload counts out of range
+  [PASS] C5 损坏manifest fail-closed 
+  [PASS] C6 fsync per append fsync=2 appends=2
+-- D 开抓GO/NO-GO门 (就绪判定, 非写死) --
+  gate inputs: gaps_closed=3/3 selection_ready=True checkpoint_clean=True real_adapter=False non403_handling=False kill_switch=False(残项非硬门)
+  [PASS] D1 5715只有MockSource无真抓fetch适配层 (urllib/requests/http全无) 
+  [PASS] D2 非403/429状态无处置: status!=200走assert崩溃无熔断留痕 (适配层须补) 
+  [PASS] D3 kill-switch未含 (5700提及5670设计有; 补法未列, 记残项未核实) 
+  [PASS] D4 GO门负对照: 五项全真->GO, 任一假->NO-GO (门非写死) 
+  [PASS] D5 当前判定 NO-GO (三缺口副本层闭合但真抓入口不存在) 
+  verdict=NO-GO  blockers=[真抓fetch适配层未接(run_merged只接mock), 非403/429失败处置未定, payload真实形态映射未核实]
+  conditional-GO path: 适配层返回(status,payload行含amount/turnover)接run_merged+非403/429处置定版+离线fixture mock复验后, 仅首批50/串行/批50/冷却120s/全局熔断
+== checks 33/33 PASS ==
+结论: 5700三缺口在5715组装版副本层逐项闭合(首批50真实symbol mock复核), 选样sha复算一致/检查点干净; 但真抓fetch适配层不存在+非403/429处置未定, 开抓判定NO-GO; 未核实: 真实限流阈值/冷却120s是否足够/令牌桶1.2s定版/payload真实形态/5680-5685重叠; formal_pass=0
