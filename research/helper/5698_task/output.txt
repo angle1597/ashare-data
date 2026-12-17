@@ -1,0 +1,43 @@
+NOW 2026-12-17 08:15:44 Asia/Shanghai today=2026-12-17 readiness_from_5693=0/4
+SRC ledger62 5611_task/paper_ledger.csv bytes=1201 sha256=119bcbc0d4b71a360325c88ff08421ca109b4a303b6a7d61b0d0ca1771082e4c
+SRC slip 5630_task/slippage_template.csv bytes=2624 sha256=1a7b42bd00353d3612b68875486f15b016932c053684c0c22461ee56d9e8a453
+SRC 548 5631_task/paper_ledger_548.csv bytes=802 sha256=d6b98f2530f2c57100064a0eb4a68c4f8eab997586cae647e586b3e94175903a
+SRC 632 5631_task/paper_ledger_632.csv bytes=839 sha256=eb49544162335609c1787f7cbc6649497b68a4955f41bf7d2c2dcfa8aaf4c97c
+TEMPLATE route1_ledger62 | 2026-12-17 09:32 route=ledger62 verdict=REJECT reason=source_write_not_armed appended=0 today_row=0 counted_sum=0 paper=0/30 note=isST_amount缺口HOLD未武装不落账
+TEMPLATE route2_slip | 2026-12-17 09:32 route=slip verdict=REFUSE reason=live_outside_or_stub_not_merged exit=2 measured_today=0 counted_sum=0 note=5648补丁未合入正式账本路径未定接口未核实不真抓
+TEMPLATE route3_548 | 2026-12-17 09:32 route=548 verdict=HOLD reason=missing_fields_hold_fail_closed:code,signal_date,disclosure_time,entry_date,entry_price appended=0 counted=0 paper=0/30 note=冻结至2027Q1无20列写入口
+TEMPLATE route4_632 | 2026-12-17 09:32 route=632 verdict=HOLD reason=missing_fields_hold_fail_closed:code,signal_date,disclosure_time,entry_date,entry_price appended=0 counted=0 paper=0/30 note=当日新信号未核实无20列写入口
+CHECK templates_4_routes PASS 
+CHECK templates_no_counted_positive PASS 
+DRYRUN trace_copy_lines=4 copies_in_temp_only=True
+CHECKLIST C01_ledger_today_row0 PASS today_row=0
+CHECK c01_ledger_today_row0 PASS 
+CHECKLIST C02_ledger_counted0 PASS counted_sum=0
+CHECK c02_ledger_counted0 PASS 
+CHECKLIST C03_slip_measured_today0_counted0 PASS measured_today=0
+CHECK c03_slip_measured_today0_counted0 PASS 
+CHECKLIST C04_548_hold_counted0 PASS rows=1 status=HOLD
+CHECK c04_548_hold_counted0 PASS 
+CHECKLIST C05_632_hold_counted0 PASS rows=1 status=HOLD
+CHECK c05_632_hold_counted0 PASS 
+CHECKLIST C06_trace_4routes_expected_verdicts PASS routes=['ledger62', 'slip', '548', '632'] verdicts=['REJECT', 'REFUSE', 'HOLD', 'HOLD']
+CHECK c06_trace_4routes_expected_verdicts PASS 
+CHECKLIST C07_copies_sha_eq_5693_baseline PASS n=4
+CHECK c07_copies_sha_eq_5693_baseline PASS 
+CHECKLIST C08_trace_no_armed_measured_order PASS bad=[]
+CHECK c08_trace_no_armed_measured_order PASS 
+NEGATIVE ledger62_counted1 detected_fails=['C01_ledger_today_row0', 'C02_ledger_counted0', 'C07_copies_sha_eq_5693_baseline'] expect_contains=C01
+CHECK negative_ledger62_counted1_detected PASS 
+NEGATIVE slip_measured_today detected_fails=['C03_slip_measured_today0_counted0', 'C07_copies_sha_eq_5693_baseline'] expect_contains=C03
+CHECK negative_slip_measured_today_detected PASS 
+NEGATIVE 548_open_counted1 detected_fails=['C04_548_hold_counted0', 'C07_copies_sha_eq_5693_baseline'] expect_contains=C04
+CHECK negative_548_open_counted1_detected PASS 
+NEGATIVE 632_open_counted1 detected_fails=['C05_632_hold_counted0', 'C07_copies_sha_eq_5693_baseline'] expect_contains=C05
+CHECK negative_632_open_counted1_detected PASS 
+NEGATIVE trace_missing_route4 detected_fails=['C06_trace_4routes_expected_verdicts']
+CHECK negative_trace_missing_detected PASS 
+SRC_SHA_UNCHANGED True n=4
+CHECK source_sha_unchanged PASS 
+FUNNEL checks=16 passed=16/16 templates=4 checklist_items=8 negative_controls=5 routes_ready=0/4 paper=0/30
+armed_ever=False live_fetched=False source_written=False order=none endpoint_reachability=未核实 actual_0932_trace=未核实(窗前干跑,事后以清单真查)
+formal_pass=0
