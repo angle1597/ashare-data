@@ -6563,8 +6563,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5838. 三候选脆弱性统一总表5：并入5830-5832新数更新联合/删后/随机分位/纸面腿数一表，只汇总不新报过线。交付 research/helper/5838_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 11:55 脆弱性总表5并入5830-5832新数三候选全HOLD纸面0/30,formal_pass=0（5838_task）
 5839. 本批汇总：5835-5838打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5839_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 11:55 5835-5838全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5839_task）
 ## 续写 5840-5844（2026-12-17 11:55，实证续批）
-5840. 548配对跳升MC重抽种子敏感性：5835重抽步-11.33换随机种子集后三路径分解稳定性，只报告不立过滤。交付 research/helper/5840_task/（report.md+run.py+output.txt，按P2固定表）
-5841. 632最远>180组top2机制核查：5836 top2(sh600039/sz000534)公告催化/量价/市场同期核，机制不成立明说，只报告。交付 research/helper/5841_task/（report.md+run.py+output.txt，按P2固定表）
-5842. 62槽间离散溢价D逐槽成本档构成：5837 D_act低笔数槽4-7集中随成本档变化与策略对照，只报告不立过滤。交付 research/helper/5842_task/（report.md+run.py+output.txt，按P2固定表）
-5843. 三候选纸面腿数日更与HOLD条件复查：三账当日腿数/解除条件逐项实查，只认腿数不回填。交付 research/helper/5843_task/（report.md+run.py+output.txt，按P2固定表）
-5844. 本批汇总：5840-5843打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5844_task/（report.md+run.py+output.txt，按P2固定表）
+5840. 548配对跳升MC重抽种子敏感性：5835重抽步-11.33换随机种子集后三路径分解稳定性，只报告不立过滤。交付 research/helper/5840_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 12:05 548配对跳升MC重抽步M=-11.33不稳定8组新种子均值+1.29且6/8翻正S/D恒负,formal_pass=0（5840_task）
+5841. 632最远>180组top2机制核查：5836 top2(sh600039/sz000534)公告催化/量价/市场同期核，机制不成立明说，只报告。交付 research/helper/5841_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 12:05 632最远>180组top2远隔中标机制不成立系极端低位增持/回购反弹连乘@1%1.2325,formal_pass=0（5841_task）
+5842. 62槽间离散溢价D逐槽成本档构成：5837 D_act低笔数槽4-7集中随成本档变化与策略对照，只报告不立过滤。交付 research/helper/5842_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 12:05 62 D_act槽4-7集中仅带符号exp分摊口径成立且随成本陡升半方差口径不成立,formal_pass=0（5842_task）
+5843. 三候选纸面腿数日更与HOLD条件复查：三账当日腿数/解除条件逐项实查，只认腿数不回填。交付 research/helper/5843_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 12:05 三账纸面腿数各0/30 HOLD解除条件无一满足不回填,formal_pass=0（5843_task）
+5844. 本批汇总：5840-5843打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5844_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 12:05 5840-5843全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5844_task）
+
+## 续写 5845-5849（2026-12-17 12:05，实证续批）
+5845. 548配对跳升S/D步种子构成：5840的S均值-18.00/D均值-9.04按alloc种子与内种子分别更换分解稳定性，只报告不立过滤。交付 research/helper/5845_task/（report.md+run.py+output.txt，按P2固定表）
+5846. 632极端低位增持对照：5841 top2 pos60=0.0000同类增持事件全样本收益与远隔>180组对照，只报告不立过滤。交付 research/helper/5846_task/（report.md+run.py+output.txt，按P2固定表）
+5847. 62半方差槽2单槽构成：5842策略半方差槽2@1%单槽0.4462的笔数/收益构成与成本档变化，只报告不立过滤。交付 research/helper/5847_task/（report.md+run.py+output.txt，按P2固定表）
+5848. 三候选脆弱性统一总表6：并入5840-5842新数更新联合/删后/随机分位/纸面腿数一表，只汇总不新报过线。交付 research/helper/5848_task/（report.md+run.py+output.txt，按P2固定表）
+5849. 本批汇总：5845-5848打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5849_task/（report.md+run.py+output.txt，按P2固定表）
