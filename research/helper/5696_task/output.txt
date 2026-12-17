@@ -1,0 +1,29 @@
+OK  C01 pending count ==11 n=11
+OK  C02 ids unique 
+OK  C03 all deps exist 
+OK  C04 order legal: every dep precedes dependent 
+OK  C05 dependency graph acyclic (Kahn) topo=P01>P02>P03>P04>P05>P06>P07>P08>P09>P10>P11
+OK  C06 topo order == listed order (one valid linearization) 
+OK  C07 every item has non-empty rollback/stop trigger 
+OK  C08 pre-gate items precede post/rollback 
+OK  C09 dispatch(P03) gated by snapshot+concurrency 
+OK  C10 E10 row gate(P05) precedes all acceptance P06-P10 
+OK  C11 rollback(P11) depends on clobber/subset/daily triggers 
+OK  C12 no item depends on rollback (no retry loop in graph) 
+OK  C13 go/no-go: pending>0 => immediate dispatch NO-GO local=26/26 pending=11
+OK  C14 criteria-ready GO != immediate GO (5686 distinction preserved) 判据就绪GO / 立即dispatch NO-GO
+OK  C15 baseline is online 16389 not stale 16643 in P05/P08 
+OK  C16 HOLD unchanged: no item releases 632 paper 0/30 E12: raw验收不解除HOLD
+P01 pre deps= - | dispatch前重下线上快照并重算16389口径基准(E01改版) | trigger: 快照失败/hash漂移未解释->NO-GO,不dispatch
+P02 pre deps= P01 | 执行窗无并发:日常crawl-ann/backfill-ann均不在跑(E11) | trigger: 有并发->推迟,不dispatch
+P03 pre deps= P01+P02 | dispatch inputs复核 start=2026-12-01/end=2026-12-07/date空/force=0 | trigger: inputs不符->NO-GO,不dispatch
+P04 post deps= P03 | dispatch后日志7天fetch齐全且无fail:/retry:(E02,403/429立停) | trigger: 出现fail/retry->停验收,记录,不判过
+P05 post deps= P04 | upsert日志行数闸 N>=dispatch前线上基准(E10) | trigger: N<基准->疑clobber,立即停后续,触发RB回滚
+P06 post deps= P05 | notice_date逐日量级12-01~05各>=1000,12-06/07按E04判 | trigger: 量级不达->不过,停搬运/classify
+P07 post deps= P05 | 双源齐全12-01~05 em/cninfo均>0量级接近(E05) | trigger: 单源缺失->不过,停后续
+P08 post deps= P05 | 旧键集(线上16389键)为新键集子集且重复=0(E06) | trigger: 非子集->立即停,触发RB回滚评估
+P09 post deps= P05 | schema10列全等/notice无空/无12月外(E07)+仅ann_202612发布(E09,11月出现即停) | trigger: 溢出/11月新建->停下核对,必要时RB恢复11月
+P10 post deps= P05 | 12-08~17逐日不减少,增加逐条对账(E08线上逐日表) | trigger: 逐日减少->不过,触发RB回滚评估
+P11 rollback deps= P05+P08+P10 | 回滚决策与复验:RB触发时以P01快照clobber恢复并重下全等复验,原因未明禁重试 | trigger: 复验不全等->保持停机,不重试dispatch
+SUMMARY checks=16 pass=16 fail=0 pending=11 local_verified=26/26 immediate_dispatch=NO-GO formal_pass=0
+UNVERIFIED: 5691/5686 report.md not found locally; P01-P11 wording reconstructed from 5661/5666/5671 + TODO conclusions, exact 5691 sub-item text unverified
