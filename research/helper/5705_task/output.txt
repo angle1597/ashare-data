@@ -1,0 +1,34 @@
+== 5705 熔断留痕3缺口最小修复副本干跑 (mock, 不联网) ==
+-- 修复前复现 (5695 本体) --
+  BEFORE gap1: circuit_open persisted t=23.7 no opened_at; new-process resume requested=5 at elapsed_cooldown=0s
+  [PASS] BEFORE gap1 reproduced: restart loses cooldown, immediate resume allowed 
+  BEFORE gap2: changed selection ['other00000', 'other00001'] resume requested=2 no error
+  [PASS] BEFORE gap2 reproduced: changed selection undetected (no run_start) 
+  BEFORE gap3: success keys=['batch', 'event', 'hash', 'run', 'status', 'symbol', 't']
+  [PASS] BEFORE gap3 reproduced: success lacks payload fields, no fsync/flock in source 
+-- 修复后 (副本) --
+  [PASS] lock: second holder rejected lock held: crawl.lock
+  [PASS] lock: reacquire after release 
+  [PASS] run1 circuit opens at idx2 403 mock000002 opened_at=1800000000.0
+  events=['run_start', 'success', 'success', 'circuit_open'] selection_sha256=563579d180102bba07621b3129e7200a208eae188da71f2737083ab728d28f8a
+  [PASS] run_start first line binds selection sha + params 
+  [PASS] circuit state rebuilt from disk (opened_at wall) 
+  [PASS] early resume after restart rejected, 0 requests resume rejected: circuit cooldown 30.0s < 120.0s (opened_at=1800000000.0)
+  [PASS] changed selection rejected, 0 requests run_start mismatch selection_sha256: 563579d180102bba07621b3129e7200a208eae188da71f2737083ab728d28f8a != 3ae1b6c07a45b46c6b816a570d9c2f97a9fca2a5258eedf779bd7865c6efb801
+  resume stats={'run': 4, 'requested': 4, 'skipped_done': 2} events=['run_start', 'success', 'success', 'circuit_open', 'circuit_cleared', 'success', 'success', 'success', 'success']
+  [PASS] resume after 120s completes, circuit cleared 
+  [PASS] each symbol exactly 1 success, attempts=7 (6+1 fault) attempts=7
+  success[0] rows=6 amount_nonempty=6 turnover_nonempty=6 payload_hash=153938afba614aeb...
+  [PASS] success payload fields bound (6/6/6) 
+  [PASS] payload verify passes on original payload 
+  [PASS] tampered payload detected payload verify mismatch payload_hash: 153938afba614aebbaf1d34953cd47e32a91bc5152a845bb45ef31c1c3cfb47b != 2c7208c7d742e9f07c38112192a81e185e534886c66099230e9dcdd8281a1584
+  [PASS] fsync per append (resume process) fsync=5 appends=5
+  [PASS] idempotent rerun same selection: 0 requests {'run': 5, 'requested': 0, 'skipped_done': 6}
+  [PASS] legacy manifest without run_start rejected manifest lacks run_start first line (legacy/unbound)
+  [PASS] success missing payload field rejected success lacks payload fields ['amount_nonempty', 'payload_hash', 'turnover_nonempty']
+  [PASS] success count>rows rejected success payload counts out of range
+  [PASS] duplicate success still fail-closed 
+  [PASS] corrupt manifest still fail-closed 
+  manifest_sha256[:16]=07558dfef90b9ec4 lines=9
+== checks 22/22 PASS ==
+结论: 3缺口修复前可复现/修复后拦截或恢复; 补丁未合入5695源; 未核实: 真实限流阈值/冷却120s是否足够/令牌桶定版速率/fsync后断电语义; 不真抓不全量不回填 formal_pass=0
