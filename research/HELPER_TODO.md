@@ -6436,10 +6436,10 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 
 ## 续写 5743-5764（Hark 2026-12-17 09:15，回归实证；审计套娃类暂停）
 5743. 09:32真查首次实盘落地：当日09:32后按5738时序真跑一次62/548/632纸面信号抓取并落盘，403/429立停，不全量。交付 research/helper/5743_task/（report.md+run.py+output.txt，按P2固定表）
-5744. 62冷门池纸面跟踪第N日收益账：按P2口径对入池票逐日算T+1成交后净收益（0.5%成本），对照主板等权，输出累计与回撤。交付 research/helper/5744_task/（report.md+run.py+output.txt，按P2固定表）
-5745. 548纸面跟踪同口径收益账与62对比：两池同期差、按周t值、是否已有可判样本，样本不足明说。交付 research/helper/5745_task/（report.md+run.py+output.txt，按P2固定表）
-5746. 632纸面跟踪同口径收益账：同上，并给出距离30日结论线还差几日。交付 research/helper/5746_task/（report.md+run.py+output.txt，按P2固定表）
-5747. 主板等权2021-01~2026-11终值复算（K2，应约1.41–1.44倍）与10日+50%随机命中率（K1，应约0.22%）每日回归，偏差即告警。交付 research/helper/5747_task/（report.md+run.py+output.txt，按P2固定表）
+5744. 62冷门池纸面跟踪第N日收益账：按P2口径对入池票逐日算T+1成交后净收益（0.5%成本），对照主板等权，输出累计与回撤。交付 research/helper/5744_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:16 62纸面计入0笔逐日净/累计恒0回撤无样本,sz001234假设盯市净@0.5%-0.6994%单列不计入,formal_pass=0（5744_task）
+5745. 548纸面跟踪同口径收益账与62对比：两池同期差、按周t值、是否已有可判样本，样本不足明说。交付 research/helper/5745_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:16 548与62均HOLD 0/30无可判样本配对周0同期差/周t不可算记None,formal_pass=0（5745_task）
+5746. 632纸面跟踪同口径收益账：同上，并给出距离30日结论线还差几日。交付 research/helper/5746_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:16 632收益账为空计入0/30距结论线差30腿,classified停12-01采纳/dispatch双NO-GO,formal_pass=0（5746_task）
+5747. 主板等权2021-01~2026-11终值复算（K2，应约1.41–1.44倍）与10日+50%随机命中率（K1，应约0.22%）每日回归，偏差即告警。交付 research/helper/5747_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:16 K1=0.2208%复现K2十二格偏差0,但1.41-1.44带只对应前视/旧宇宙口径PIT净1.2569不在带内告警,formal_pass=0（5747_task）
 5748. 已过正式线候选清单重审：全库扫research/helper/下所有report.md，列出扣0.5%终值中位≥2倍项及其两段、滚动样本外是否齐，无则明说。交付 research/helper/5748_task/（report.md+run.py+output.txt，按P2固定表）
 5749. 最强候选的参数邻域稳健性：±20%网格终值热力表，只报脚本输出。交付 research/helper/5749_task/（report.md+run.py+output.txt，按P2固定表）
 5750. 最强候选的滑点敏感：0/0.5/1/1.5%四档终值与盈亏平衡成本。交付 research/helper/5750_task/（report.md+run.py+output.txt，按P2固定表）
