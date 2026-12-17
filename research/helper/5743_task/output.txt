@@ -1,0 +1,29 @@
+NOW 2026-12-17 09:35:11 Asia/Shanghai today=2026-12-17 after_0932=True weekday=Thursday
+T0 armed_announcement=未核实 trading_day=未核实(周四,日历未核) target_date=2026-12-17 verdict_gate=未核实/NO-GO
+CHECK t0_armed_unknown_no_go_not_upgraded PASS
+T1 writer_create_once=未核实 T2 writer_exited=未核实
+T3 trace_local_found=0 trace_repo_status=404_absent canonical=research/helper/trace/trace_2026-12-17_0932.log
+CHECK t3_trace_absent_local_and_repo404 PASS
+T4 C06 grep_exit=2_absent T5 C08 grep_exit=2_absent (按5738:未武装缺席=fail-closed预期;武装未知不判符合预期)
+CHECK t4t5_absent_not_compliant_cell PASS
+LEDGER 5611_task/paper_ledger.csv bytes=1201 sha256=119bcbc0d4b71a360325c88ff08421ca109b4a303b6a7d61b0d0ca1771082e4c rows=7 today_rows=0
+LEDGER 5631_task/paper_ledger_548.csv bytes=802 sha256=d6b98f2530f2c57100064a0eb4a68c4f8eab997586cae647e586b3e94175903a rows=1 today_rows=0
+LEDGER 5631_task/paper_ledger_632.csv bytes=839 sha256=eb49544162335609c1787f7cbc6649497b68a4955f41bf7d2c2dcfa8aaf4c97c rows=1 today_rows=0
+LEDGER 5630_task/slippage_template.csv exists=True bytes=2624
+ROUTE62 max_date=2026-12-16 today_row=0 counted_sum=0 isst_gap_rows=6 verdict=HOLD_isST缺口 paper=0/30
+CHECK 62_no_today_row_counted0 PASS
+CHECK 62_isst_gap_unclosed PASS
+ROUTE548 status=HOLD counted=0 code_empty=True signal_empty=True hold_reason_has_2027Q1=True verdict=HOLD paper=0/30
+CHECK 548_hold_counted0_no_signal PASS
+CHECK 548_hold_reason_recorded PASS
+ROUTE632 status=HOLD counted=0 code_empty=True signal_empty=True hold_reason_has_未核实当日新信号=True verdict=HOLD paper=0/30
+CHECK 632_hold_counted0_no_signal PASS
+CHECK 632_hold_reason_recorded PASS
+SIGNAL 62=不可得(isST/amount缺口至2026-12-16未关,manifest最新日2026-12-16 amount/isST留空) 548=不可得(冻结至2027Q1,fin_bs pubDate=2026-11-02) 632=不可得(当日新信号/披露时点未核实,classified停沿父级口径未独立核实)
+REPO_EVIDENCE 5738_report=3895B 5713_report=5513B 5693_report=6538B todo5743_line=6438 trace=404 ledgers_repo_bytes=1201/802/839 slip=2624 http_403_429=none
+CHECK repo_evidence_no_403_429 PASS
+CHECK all_routes_hold_paper_0of30 PASS
+CHECK no_arm_no_forge_no_order PASS
+FUNNEL checks=12 passed=12/12 trace=absent routes_hold=3/3 today_ledger_rows=0 paper=0/30
+VERDICT 未核实/NO-GO(武装状态未核实+留痕缺席不升级符合预期;未武装前提下缺席与HOLD为fail-closed预期) armed=no forge=no order=none
+formal_pass=0
