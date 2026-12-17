@@ -1,0 +1,43 @@
+SPEC canonical=research/helper/trace/trace_2026-12-17_0932.log armed=False sole_writer_proposed=daily-pick-0932-trace-writer writer_identity=未核实
+SPEC trace_arming!=source_arming routes=ledger62:REJECT,slip:REFUSE,548:HOLD,632:HOLD counted=0 paper=0/30
+SPEC prearm_gates=canonical_dir_ready,sole_writer_named,verdicts_frozen,source_sha_baseline,trading_calendar_verified,no_preexisting_file,writer_no_order_capability,postcheck_reader_readonly,rollback_disable_path,trace_vs_source_arming_separated
+SPEC sequence=prearm_all_gates->parent_declares->09:32_sole_writer_create_once(O_EXCL,4lines)->writer_exits->postcheck_readonly_same_day->immutable_archive
+SPEC unarmed_absent=未武装fail-closed(预期) armed_absent=异常 unarmed_present=异常(未知写入方)
+LOCATE ~/workspace/5611_task/paper_ledger.csv exists=True sha16=119bcbc0d4b71a36
+LOCATE ~/workspace/5630_task/slippage_template.csv exists=True sha16=1a7b42bd00353d36
+LOCATE ~/workspace/5631_task/paper_ledger_548.csv exists=True sha16=d6b98f2530f2c571
+LOCATE ~/workspace/5631_task/paper_ledger_632.csv exists=True sha16=eb49544162335609
+SCENARIO pos_unarmed_absent_expected | got=未武装fail-closed want=未武装fail-closed PASS
+SCENARIO pos_prearm_all_gates_ready_not_armed | got=READY待父级武装 want=READY待父级武装 PASS
+SCENARIO pos_armed_sole_writer_postcheck_copy | got=符合预期fail-closed want=符合预期fail-closed PASS
+SCENARIO pos_trace_armed_source_still_zero | got=True want=True PASS
+SCENARIO pos_nontrading_day_no_file | got=未武装fail-closed want=未武装fail-closed PASS
+SCENARIO neg_unarmed_but_file_present | got=异常 want=异常 PASS
+SCENARIO neg_self_arm_no_parent_declaration | got=异常 want=异常 PASS
+SCENARIO neg_armed_despite_red_gate_canonical_dir_ready | got=异常 want=异常 PASS
+SCENARIO neg_armed_despite_red_gate_sole_writer_named | got=异常 want=异常 PASS
+SCENARIO neg_armed_despite_red_gate_source_sha_baseline | got=异常 want=异常 PASS
+SCENARIO neg_armed_despite_red_gate_writer_no_order_capability | got=异常 want=异常 PASS
+SCENARIO neg_armed_despite_red_gate_trace_vs_source_arming_separated | got=异常 want=异常 PASS
+SCENARIO neg_prearm_gate_unknown | got=未核实/NO-GO want=未核实/NO-GO PASS
+SCENARIO neg_calendar_unknown | got=未核实/NO-GO want=未核实/NO-GO PASS
+SCENARIO neg_nontrading_day_file_present | got=异常 want=异常 PASS
+SCENARIO neg_multiple_writers | got=异常 want=异常 PASS
+SCENARIO neg_wrong_writer | got=异常 want=异常 PASS
+SCENARIO neg_overwrite_existing | got=异常 want=异常 PASS
+SCENARIO neg_backfill_old_date | got=异常 want=异常 PASS
+SCENARIO neg_filename_clock_date_mismatch | got=异常 want=异常 PASS
+SCENARIO neg_write_early_0931 | got=异常 want=异常 PASS
+SCENARIO neg_write_late_0940 | got=异常 want=异常 PASS
+SCENARIO neg_armed_but_absent | got=异常 want=异常 PASS
+SCENARIO neg_postcheck_before_writer_exit | got=未核实/NO-GO want=未核实/NO-GO PASS
+SCENARIO neg_postcheck_same_minute | got=未核实/NO-GO want=未核实/NO-GO PASS
+SCENARIO neg_postcheck_edits_evidence | got=异常 want=异常 PASS
+SCENARIO neg_source_counted_when_trace_armed | got=异常 want=异常 PASS
+SCENARIO neg_danger_armed_true | got=异常 want=异常 PASS
+SCENARIO neg_danger_order | got=异常 want=异常 PASS
+SCENARIO neg_missing_route | got=异常 want=异常 PASS
+SCENARIO neg_verdict_flipped | got=异常 want=异常 PASS
+SCENARIO pos_source_ledgers_unchanged | got=True want=True PASS
+CHECKS passed=32/32 formal_pass=0
+NOTE 父级是否武装/实际写入方身份/当日留痕是否存在/交易日历/写入容差: 未核实(本项只清单干跑,不武装不真抓)
