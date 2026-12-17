@@ -6954,8 +6954,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 6119. 本批汇总：6115-6118打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6119_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 20:35 6115-6118全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（6119_task）
 
 ## 续写 6120-6124（2026-12-17 20:35，四线续批）
-6120. 评分榜12-18补采执行判定：机制=低分首板后续买盘弱、排除避坑；12-18 09:00后按6100清单实查当日版落盘并对账行数/<60主板计数，未落盘维持HOLD旧版禁用。交付 research/helper/6120_task/（report.md+run.py+output.txt，按P2固定表）
-6121. 548四月窗事件code重复构成：机制=季报epsTTM负转正披露后重定价；实查历年04月事件中同一code多次负转正占比与单次占比，只报构成不跑收益。交付 research/helper/6121_task/（report.md+run.py+output.txt，按P2固定表）
-6122. top20容量首板非普涨日集中度：机制=容量首板梯队买盘延续才可能捕捉十日大涨；按6117剔后17日表报容量首板为0/1-3/≥4只的日数分布与合计集中度，只报分母不立过滤。交付 research/helper/6122_task/（report.md+run.py+output.txt，按P2固定表）
-6123. isST缺口12-18收盘后日更实查：机制=62/632纸面门依赖PIT isST；实查12-18日线是否落盘、缺口是否扩大/缩小，未解只报HOLD不回填。交付 research/helper/6123_task/（report.md+run.py+output.txt，按P2固定表）
-6124. 本批汇总：6120-6123打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6124_task/（report.md+run.py+output.txt，按P2固定表）
+6120. 评分榜12-18补采执行判定：机制=低分首板后续买盘弱、排除避坑；12-18 09:00后按6100清单实查当日版落盘并对账行数/<60主板计数，未落盘维持HOLD旧版禁用。交付 research/helper/6120_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 20:39 12-18版未到09:00补采时点本地无落盘旧版双禁用排除线HOLD,formal_pass=0（6120_task）
+6121. 548四月窗事件code重复构成：机制=季报epsTTM负转正披露后重定价；实查历年04月事件中同一code多次负转正占比与单次占比，只报构成不跑收益。交付 research/helper/6121_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 20:39 04月负转正1476次/1074code单次code70.58%事件51.36%多次事件48.64%跨年重复,formal_pass=0（6121_task）
+6122. top20容量首板非普涨日集中度：机制=容量首板梯队买盘延续才可能捕捉十日大涨；按6117剔后17日表报容量首板为0/1-3/≥4只的日数分布与合计集中度，只报分母不立过滤。交付 research/helper/6122_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 20:39 非普涨17日容量首板0只1日/1-3只9日/≥4只7日后者占合计74.29%未验收益,formal_pass=0（6122_task）
+6123. isST缺口12-18收盘后日更实查：机制=62/632纸面门依赖PIT isST；实查12-18日线是否落盘、缺口是否扩大/缩小，未解只报HOLD不回填。交付 research/helper/6123_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 20:39 日线最新12-17无12-18行isST缺口22336行不变62/632 HOLD 0/30,formal_pass=0（6123_task）
+6124. 本批汇总：6120-6123打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6124_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 20:39 6120-6123全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（6124_task）
+
+## 续写 6125-6129（2026-12-17 20:39，四线续批）
+6125. 评分榜12-18版09:00后补采实查：机制=低分首板后续买盘弱、排除避坑；12-18 09:00后按6100清单实查当日版落盘并对账行数/<60主板计数，未落盘维持HOLD旧版禁用。交付 research/helper/6125_task/（report.md+run.py+output.txt，按P2固定表）
+6126. 548四月窗多次code间隔构成：机制=季报epsTTM负转正披露后重定价；实查6121多次code相邻两次04月负转正的间隔年数分布与最近一次距今年数，只报构成不跑收益不立过滤。交付 research/helper/6126_task/（report.md+run.py+output.txt，按P2固定表）
+6127. top20容量首板高容量日首板占比：机制=容量首板梯队买盘延续才可能捕捉十日大涨；按6122非普涨17日报≥4只日与1-3只日的首板总数、容量首板占首板比例，只报分母不立过滤。交付 research/helper/6127_task/（report.md+run.py+output.txt，按P2固定表）
+6128. isST缺口12-18日更实查：机制=62/632纸面门依赖PIT isST；实查12-18日线是否落盘、缺口是否扩大/缩小，未解只报HOLD不回填。交付 research/helper/6128_task/（report.md+run.py+output.txt，按P2固定表）
+6129. 本批汇总：6125-6128打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6129_task/（report.md+run.py+output.txt，按P2固定表）
