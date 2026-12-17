@@ -1,0 +1,53 @@
+NOW 2026-12-17 08:22:23 Asia/Shanghai today=2026-12-17 readiness_from_5693=0/4 actual_0932_trace=未核实(只准备不真查)
+SRC ledger62 5611_task/paper_ledger.csv bytes=1201 sha256=119bcbc0d4b71a360325c88ff08421ca109b4a303b6a7d61b0d0ca1771082e4c
+SRC slip 5630_task/slippage_template.csv bytes=2624 sha256=1a7b42bd00353d3612b68875486f15b016932c053684c0c22461ee56d9e8a453
+SRC 548 5631_task/paper_ledger_548.csv bytes=802 sha256=d6b98f2530f2c57100064a0eb4a68c4f8eab997586cae647e586b3e94175903a
+SRC 632 5631_task/paper_ledger_632.csv bytes=839 sha256=eb49544162335609c1787f7cbc6649497b68a4955f41bf7d2c2dcfa8aaf4c97c
+CMD C01 | grep -c '^2026-12-17,' ~/workspace/5611_task/paper_ledger.csv  # 期望0(无当日行);grep无匹配exit=1属正常
+CMD C02 | python3 -c "import csv;print(sum(int(r['计入纸面计数'] or 0) for r in csv.DictReader(open('$HOME/workspace/5611_task/paper_ledger.csv'))))"  # 期望0
+CMD C03 | python3 -c "import csv;rs=list(csv.DictReader(open('$HOME/workspace/5630_task/slippage_template.csv')));print(sum(r['record_type']=='MEASURED_0932' and r['entry_date']=='2026-12-17' for r in rs),sum(int(r['count_in_30leg'] or 0) for r in rs))"  # 期望'0 0'
+CMD C04 | cat ~/workspace/5631_task/paper_ledger_548.csv  # 期望单行status=HOLD,counted_in_paper=0,entry_date非2026-12-17
+CMD C05 | cat ~/workspace/5631_task/paper_ledger_632.csv  # 期望单行status=HOLD,counted_in_paper=0,entry_date非2026-12-17
+CMD C06 | grep -E '2026-12-17 09:32 route=(ledger62|slip|548|632) verdict=' <TRACE_FILE未核实>  # 期望4行verdict依次REJECT,REFUSE,HOLD,HOLD
+CMD C07 | sha256sum ~/workspace/5611_task/paper_ledger.csv ~/workspace/5630_task/slippage_template.csv ~/workspace/5631_task/paper_ledger_548.csv ~/workspace/5631_task/paper_ledger_632.csv  # 期望逐一等于EXPECTED_SHA(5698基准);不等先查是否合法改动,勿直接判异常
+CMD C08 | grep -nE 'armed=True|MEASURED_0932|order=|counted=1|counted_sum=1' <TRACE_FILE未核实>  # 期望无匹配exit=1
+CHECK commands_8_aligned_c01_c08 PASS 
+CHECK commands_readonly_no_forbidden PASS forbidden=['>>', ' >', 'rm ', 'mv ', 'sed -i', 'curl', 'wget', '--live', 'append', 'tee ', 'chmod', 'python3 run.py']
+CHECK commands_trace_placeholder_marked_unverified PASS 
+TEMPLATE | 2026-12-17 09:32 route=ledger62 verdict=REJECT reason=source_write_not_armed appended=0 today_row=0 counted_sum=0 paper=0/30 note=isST_amount缺口HOLD未武装不落账
+TEMPLATE | 2026-12-17 09:32 route=slip verdict=REFUSE reason=live_outside_or_stub_not_merged exit=2 measured_today=0 counted_sum=0 note=5648补丁未合入正式账本路径未定接口未核实不真抓
+TEMPLATE | 2026-12-17 09:32 route=548 verdict=HOLD reason=missing_fields_hold_fail_closed:code,signal_date,disclosure_time,entry_date,entry_price appended=0 counted=0 paper=0/30 note=冻结至2027Q1无20列写入口
+TEMPLATE | 2026-12-17 09:32 route=632 verdict=HOLD reason=missing_fields_hold_fail_closed:code,signal_date,disclosure_time,entry_date,entry_price appended=0 counted=0 paper=0/30 note=当日新信号未核实无20列写入口
+DECISION_TABLE priority=被武装或落账须复核>异常>符合预期fail-closed
+DECISION_RULE booked: 任一路计入>0|slip当日MEASURED|留痕armed=True/counted=1 -> 被武装或落账须复核
+DECISION_RULE anomaly: 无落账证据但路不齐/verdict偏离/548或632非单行HOLD/SHA≠基准/order=字样/当日行计入0 -> 异常
+DECISION_RULE ok: C01-C08全过 -> 符合预期fail-closed
+DRYRUN copies_in_temp_only=True commands_not_executed_on_source=True
+SCENARIO positive_expected verdict=符合预期fail-closed expect=符合预期fail-closed reasons=['C01-C08全过,verdict=REJECT/REFUSE/HOLD/HOLD,counted全0,SHA=基准']
+CHECK scenario_positive_expected PASS 
+SCENARIO neg_ledger_counted1 verdict=被武装或落账须复核 expect=被武装或落账须复核 reasons=['ledger62计入>0']
+CHECK scenario_neg_ledger_counted1 PASS 
+SCENARIO neg_slip_measured_counted verdict=被武装或落账须复核 expect=被武装或落账须复核 reasons=['slip当日MEASURED/计入>0']
+CHECK scenario_neg_slip_measured_counted PASS 
+SCENARIO neg_548_open_counted1 verdict=被武装或落账须复核 expect=被武装或落账须复核 reasons=['548计入>0']
+CHECK scenario_neg_548_open_counted1 PASS 
+SCENARIO neg_632_open_counted1 verdict=被武装或落账须复核 expect=被武装或落账须复核 reasons=['632计入>0']
+CHECK scenario_neg_632_open_counted1 PASS 
+SCENARIO neg_trace_armed_word verdict=被武装或落账须复核 expect=被武装或落账须复核 reasons=['留痕armed/counted=1字样']
+CHECK scenario_neg_trace_armed_word PASS 
+SCENARIO neg_trace_missing_route4 verdict=异常 expect=异常 reasons=["留痕路不齐routes=['ledger62', 'slip', '548']"]
+CHECK scenario_neg_trace_missing_route4 PASS 
+SCENARIO neg_verdict_flipped_no_counted verdict=异常 expect=异常 reasons=["verdict偏离预期['REJECT', 'REFUSE', 'OPEN', 'HOLD']"]
+CHECK scenario_neg_verdict_flipped_no_counted PASS 
+SCENARIO neg_sha_only_tamper verdict=异常 expect=异常 reasons=['SHA≠5698基准且无落账证据(先查合法改动)']
+CHECK scenario_neg_sha_only_tamper PASS 
+SCENARIO neg_today_row_counted0 verdict=异常 expect=异常 reasons=['ledger62当日行>0但计入0(来源未核实)', 'SHA≠5698基准且无落账证据(先查合法改动)']
+CHECK scenario_neg_today_row_counted0 PASS 
+SCENARIO neg_order_word verdict=异常 expect=异常 reasons=["留痕危险字样['order=']"]
+CHECK scenario_neg_order_word PASS 
+SRC_SHA_UNCHANGED True n=4
+CHECK source_sha_unchanged PASS 
+CHECK src_sha_eq_5698_baseline_now PASS 
+FUNNEL checks=16 passed=16/16 commands=8 scenarios=11 positive=1 negative_controls=10 routes_ready=0/4 paper=0/30
+armed_ever=False live_fetched=False source_written=False order=none trace_file_path=未核实 actual_0932_trace=未核实(只准备,09:32后按CMD真查)
+formal_pass=0
