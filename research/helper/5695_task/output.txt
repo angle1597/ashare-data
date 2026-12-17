@@ -1,0 +1,45 @@
+== 5695 定版守卫 mock 干跑 ==
+params batch=50 serial=1 bucket_cap=1 refill=1/1.2s cooldown=120.0s circuit=403/429-global N=175 faults={73: 403, 131: 429}
+-- 批边界 partition --
+  [PASS] partition n=0 got=[]
+  [PASS] partition n=1 got=[1]
+  [PASS] partition n=49 got=[49]
+  [PASS] partition n=50 got=[50]
+  [PASS] partition n=51 got=[50, 1]
+  [PASS] partition n=100 got=[50, 50]
+  [PASS] partition n=101 got=[50, 50, 1]
+  [PASS] partition n=175 got=[50, 50, 50, 25]
+-- 令牌桶 unit (虚拟时钟) --
+  [PASS] bucket second acquire waits refill spacing=1.2s
+  [PASS] bucket cap=1 no burst after idle spacing=1.2000000000000455s
+-- 集成: 175只 403/429 全局熔断 + manifest 续跑 --
+  run1 CIRCUIT OPEN status=403 at mock000073 requests_this_run=74 t=1785.3
+  [PASS] run1 403 is last request (global stop, no retry) 
+  [PASS] run1 faulted symbol not marked success done=73
+  [PASS] run1 early resume rejected resume rejected: circuit cooldown 0.0s < 120.0s
+  cooldown 120.0s elapsed (virtual), manual resume
+  run2 CIRCUIT OPEN status=429 at mock000131 requests_this_run=59 t=3348.6
+  [PASS] run2 429 is last request (global stop, no retry) 
+  [PASS] run2 faulted symbol not marked success done=131
+  [PASS] run2 early resume rejected resume rejected: circuit cooldown 0.0s < 120.0s
+  cooldown 120.0s elapsed (virtual), manual resume
+  run3 completed {'run': 3, 'requested': 44, 'skipped_done': 131, 'batch_cooldowns': 1} t=4591.8
+  funnel: symbols=175 attempts=177 success_events=175 unique_done=175 circuit_open=2 batch_done=4 batch_cooldown=3
+  [PASS] all symbols done 175/175
+  [PASS] each symbol exactly 1 success 
+  [PASS] attempts = N + 2 faults attempts=177
+  [PASS] faulted symbols attempted twice, others once 
+  [PASS] 403 and 429 both tripped circuit [(1, 403, 'mock000073'), (2, 429, 'mock000131')]
+  [PASS] serial max_inflight=1 
+  [PASS] batch_done events = 4 batches 
+  [PASS] batch cooldowns = 3 x 120s (not after tail batch) n=3
+  [PASS] success batch sizes 50/50/50/25 
+  [PASS] token bucket acquired per attempt 177
+  token_wait_total=0.000s (serial latency 22.8s >> refill, bucket non-binding integrated)
+  [PASS] idempotent rerun: 0 new requests {'run': 50, 'requested': 0, 'skipped_done': 175, 'batch_cooldowns': 0}
+  [PASS] duplicate success fail-closed 
+  [PASS] corrupt manifest fail-closed 
+  virtual_total=4591.8s expected=4591.8s manifest_sha256[:16]=68a9be02b9a3592c
+  [PASS] virtual clock total matches analytic 
+== checks 30/30 PASS ==
+未核实: 真实限流阈值/403-429真实响应/令牌桶定版速率/长时劣化; 不真抓不全量不回填 formal_pass=0
