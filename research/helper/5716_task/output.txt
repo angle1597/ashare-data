@@ -1,0 +1,50 @@
+SOURCE 5711_report=present 5701_report=present 5711_task_dir=ABSENT-字节级未核实
+PASS C01 5711报告含F01-F12逐条处置 
+PASS C02 5701报告含P01-P11与trace7字段口径 
+PASS C03 5711报告明示只模板未采纳/未dispatch/formal_pass=0 
+PASS C04 差异清单12项且编号F01-F12无重复无缺 
+DIFF F01 target=P06/P12 kind=add_row old[孤儿判据E03/E12无行承接] -> new[P06改引E03+E04; 新增P12(deps=P09+P10)承接E12]
+DIFF F02 target=P03/P11 kind=add_field old[孤儿行无来源标注] -> new[保留不删+source_ref标非E来源, 其余行逐行标E编号]
+DIFF F03 target=P01 kind=add_field old[缺逐日/双源/schema] -> new[补逐日表/双源计数/schema10列/三类hash分列(子字段9)]
+DIFF F04 target=P01/P09/P11 kind=modify old[ann_202611与RB恢复11月矛盾] -> new[P01补资产清单核查; P09删恢复分支; P11明示无恢复分支]
+DIFF F05 target=P06/P07 kind=modify old[阈值只引用不内嵌] -> new[P06内嵌12-06/12-07阈值; P07内嵌双源差<2%逐日量化]
+DIFF F06 target=P09 kind=modify old[空=0未限定列] -> new[限定notice_date列; ei_time/type_name空单独记录不单独判fail]
+DIFF F07 target=P11/trace kind=add_field old[缺批准/复验字段, trace7字段] -> new[trace 7->13: +approver/approval_ref/reverify_rows/reverify_daily/reverify_keyset_hash/reverify_fullrow_hash]
+DIFF F08 target=P02 kind=add_field old[缺北京19:00窗] -> new[补计划dispatch北京时间+距19:00窗分钟数, 临窗推迟]
+DIFF F09 target=P08 kind=modify old[未点名去重键/总行数] -> new[补键[art_code,code]+总行数及>=P01基准判定]
+DIFF F10 target=P05 kind=modify old[双锚无优先级] -> new[明示P01重算基准为准, 字面16389仅5671时点参照]
+DIFF F11 target=P09 kind=add_field old[严于E07未告知] -> new[明示收紧+strictness_ack知情子字段]
+DIFF F12 target=all kind=add_field old[单actual_value自由文本] -> new[结构化actual_subfields共59个, pass/fail逐子字段非空]
+PASS C05 每项差异含target/旧态/新态/类型且新旧不同 
+PASS C06 结构性差异计数: add_row1/add_field6/modify5 {'add_row': 1, 'add_field': 6, 'modify': 5}
+PASS C07 逐项应用12差异后==5711修复副本期望态(P12/trace13/覆盖54/子字段59/缺口0) rows=12 trace=13 cov={'evidence': 54, 'item': 0, 'none': 0} sub=59 gaps=[]
+PASS C08 全量逆序回滚副本==原模板(hash全等) rollback_hash=3102a8aa43235efd orig_hash=3102a8aa43235efd
+PASS C09 回滚后缺口恢复F01-F12全检出(回滚非假回滚) 
+PASS C10 回滚后再应用==修复态(hash全等, 往返可逆) 
+ADOPT_COND A1差异12/12逐项可核 = GO
+ADOPT_COND A2回滚可逆(hash全等) = GO
+ADOPT_COND A3空白修复副本全pending = GO
+ADOPT_COND A4 retry_allowed=False且无16643残留 = GO
+ADOPT_COND A5 5711三文件本地落地可字节复跑 = NO-GO
+ADOPT_COND A6未核实项清零(5691原文/12-06上限/19:00窗长/线上行数) = NO-GO
+PASS C11 采纳替换闸: A5/A6未满足 => NO-GO(条件GO须5711文件落地+未核实清零后复跑本验收) 
+PASS C12 dispatch闸: 修复副本全pending => NO-GO(采纳模板!=dispatch) 
+PASS C13 原模板同样dispatch NO-GO(缺口12+pending) 
+NEG revert-F01 gaps=['F01'] dispatch_go=False detected
+NEG revert-F02 gaps=['F02'] dispatch_go=False detected
+NEG revert-F03 gaps=['F03'] dispatch_go=False detected
+NEG revert-F04 gaps=['F04'] dispatch_go=False detected
+NEG revert-F05 gaps=['F05'] dispatch_go=False detected
+NEG revert-F06 gaps=['F06'] dispatch_go=False detected
+NEG revert-F07 gaps=['F07'] dispatch_go=False detected
+NEG revert-F08 gaps=['F08'] dispatch_go=False detected
+NEG revert-F09 gaps=['F09'] dispatch_go=False detected
+NEG revert-F10 gaps=['F10'] dispatch_go=False detected
+NEG revert-F11 gaps=['F11'] dispatch_go=False detected
+NEG revert-F12 gaps=['F12'] dispatch_go=False detected
+PASS C14 负对照12/12单项回退逐一检出 12/12
+PASS C15 负对照 retry_allowed=True => dispatch仍NO-GO且被标记 
+PASS C16 负对照 伪造verdict=pass不改变采纳闸(A5/A6独立NO-GO) 
+PASS C17 负对照 16643残留注入可检出 
+SUMMARY checks=17/17 neg=12/12 adopt_replace=NO-GO dispatch=NO-GO(pending) formal_pass=0
+UNVERIFIED: 5711_task三文件本地不存在, 修复副本仅报告级核对非字节级; 5691原文/12-06上限/19:00窗长/线上当前行数沿5711未核实
