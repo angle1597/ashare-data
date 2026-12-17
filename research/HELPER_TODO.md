@@ -6709,8 +6709,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5944. 本批汇总：5940-5943打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5944_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 15:21 5940-5943全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5944_task）
 
 ## 续写 5945-5949（2026-12-17 15:21，实证续批）
-5945. 548翻转格数和/极差与段差构成：5940三段翻转和16/13/11、极差4/9/1对段差+0.0550/+0.1642/+0.0070的逐段构成，只报告不立过滤。交付 research/helper/5945_task/（report.md+run.py+output.txt，按P2固定表）
-5946. 632 C位置level-log成本梯度构成：5941 PRESS/Cook level-log随成本0.25%→0.5%→1%收窄的逐档差与asym比构成，只报分位不立过滤。交付 research/helper/5946_task/（report.md+run.py+output.txt，按P2固定表）
-5947. 62六翻转格cross相邻差构成：5942相邻cross差16.3140/1.6546/0.8710/-0.0326/0.3519的分子/分母逐对构成（事后会计），只报告不立过滤。交付 research/helper/5947_task/（report.md+run.py+output.txt，按P2固定表）
-5948. 三候选脆弱性统一总表16：并入5940-5942新数更新联合/删后/随机分位/纸面腿数一表，只汇总不新报过线。交付 research/helper/5948_task/（report.md+run.py+output.txt，按P2固定表）
-5949. 本批汇总：5945-5948打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5949_task/（report.md+run.py+output.txt，按P2固定表）
+5945. 548翻转格数和/极差与段差构成：5940三段翻转和16/13/11、极差4/9/1对段差+0.0550/+0.1642/+0.0070的逐段构成，只报告不立过滤。交付 research/helper/5945_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 15:30 翻转和序16>13>11与段差脱钩Pearson+0.1864极差序同向+0.9970(n=3描述性),formal_pass=0（5945_task）
+5946. 632 C位置level-log成本梯度构成：5941 PRESS/Cook level-log随成本0.25%→0.5%→1%收窄的逐档差与asym比构成，只报分位不立过滤。交付 research/helper/5946_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 15:30 level-log成本梯度非单调0.5%最宽1%骤窄净收窄同约55.6%比近恒定,formal_pass=0（5946_task）
+5947. 62六翻转格cross相邻差构成：5942相邻cross差16.3140/1.6546/0.8710/-0.0326/0.3519的分子/分母逐对构成（事后会计），只报告不立过滤。交付 research/helper/5947_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 15:30 cross相邻差四对分母主导唯一倒置对4→5分子主导640.74%事后会计,formal_pass=0（5947_task）
+5948. 三候选脆弱性统一总表16：并入5940-5942新数更新联合/删后/随机分位/纸面腿数一表，只汇总不新报过线。交付 research/helper/5948_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 15:30 脆弱性总表16并入5940-5942三候选全HOLD纸面0/30,formal_pass=0（5948_task）
+5949. 本批汇总：5945-5948打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5949_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 15:30 5945-5948全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5949_task）
+
+## 续写 5950-5954（2026-12-17 15:30，实证续批）
+5950. 548极差份额与段差份额差构成：5945极差份额28.57%/64.29%/7.14%对段差份额24.31%/72.59%/3.09%逐段差与和份额对照，只报告不立过滤。交付 research/helper/5950_task/（report.md+run.py+output.txt，按P2固定表）
+5951. 632 level-log净收窄同幅构成：5946 PRESS净收窄55.56%与Cook 55.59%差0.03pp的分子/分母逐项构成，只报分位不立过滤。交付 research/helper/5951_task/（report.md+run.py+output.txt，按P2固定表）
+5952. 62 cross相邻对数份额极端构成：5947对4→5对数份额+640.74%/-540.50%与次极端对3→4 +115.83%的净变化分母构成（事后会计），只报告不立过滤。交付 research/helper/5952_task/（report.md+run.py+output.txt，按P2固定表）
+5953. 三候选纸面腿数日更与HOLD条件复查：三账当日腿数/解除条件逐项实查，只认腿数不回填。交付 research/helper/5953_task/（report.md+run.py+output.txt，按P2固定表）
+5954. 本批汇总：5950-5953打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5954_task/（report.md+run.py+output.txt，按P2固定表）
