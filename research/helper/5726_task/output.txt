@@ -1,0 +1,40 @@
+ITEM A6-1 5691原文 class=LOCAL status=UNVERIFIED evidence_fields=4 accept_for_adoption=True
+  local=仓库拉5691三文件(status/hash/大小),P01-P11逐字抽取与5701/5711行逐行diff
+  exec=无(非线上时变数据)
+  criterion=逐字全等,或不一致逐条处置后重跑5711机检仍14/14 forbidden=不得以5696/5701重构冒充5691原文
+ITEM A6-2 12-06上限 class=HYBRID status=UNVERIFIED evidence_fields=4 accept_for_adoption=True
+  local=上限原文出处拉取:「0~数行」是否有数值上限,无则明示record-only
+  exec=12-06实际行数(P01逐日表/P06 actual_subfields)执行时记录并比对
+  criterion=有数值上限则实际<=上限;record-only则实际已记录且ack齐,不得事后补造上限 forbidden=不得把「数行」自创为任一数值(如<=9/<=99)
+ITEM A6-3 19:00窗长 class=HYBRID status=UNVERIFIED evidence_fields=4 accept_for_adoption=True
+  local=日常窗定义出处:窗起止/时长/时区(Asia/Shanghai)与临窗阈值
+  exec=计划dispatch北京时间与距19:00窗分钟数(P02)执行时记录,临窗推迟
+  criterion=距窗分钟数>临窗阈值,或已推迟到窗外并记录新时点 forbidden=不得自创窗长/临窗阈值(如30分钟)
+ITEM A6-4 线上当前行数/逐日表 class=EXEC status=UNVERIFIED evidence_fields=5 accept_for_adoption=True
+  local=无(时变;16389/3318为5671时点快照,本地/旧拉取必过期)
+  exec=执行时P01重算基准:12-01~07逐日表/双源计数/schema10列/三类hash,P08总行数>=P01,P05以P01为准
+  criterion=执行时重算齐全且P08>=P01;字面16389不符以P01为准并解释 forbidden=不得以16389/3318快照冒充当前行数
+OK  C01 four items exactly A6-1..A6-4 
+OK  C02 classes LOCAL/HYBRID/HYBRID/EXEC 
+OK  C03 every item has local/exec split + criterion + forbidden-invention 
+OK  C04 every item evidence>=4 fields, all distinct within item 
+OK  C05 all four still UNVERIFIED (this run clears none) 
+OK  C06 adoption NO-GO now (0 cleared, 0 explicit-accept) 
+OK  C07 dispatch NO-GO now (pending12, no exec actuals) 
+OK  C08 positive complete packets validate 4/4 (shape only, not clearance) 
+OK  C09 sim all-cleared+actuals+pending0 => adoption GO and dispatch GO 
+OK  C10 sim explicit-accept-all => adoption GO but dispatch still NO-GO 
+OK  neg N01 missing evidence field
+OK  neg N02 synthetic claims clearance
+OK  neg N03 invented 12-06 numeric bound
+OK  neg N04 invented 19:00 window length
+OK  neg N05 stale 16389 snapshot clears A6-4
+OK  neg N06 A6-4 local pull claims clearance
+OK  neg N07 hybrid without execution actual
+OK  neg N08 clearing 1/4 keeps adoption NO-GO
+OK  neg N09 cleared but pending>0 keeps dispatch NO-GO
+OK  neg N10 cleared but A6-4 actual missing keeps dispatch NO-GO
+OK  C11 negative controls 10/10 rejected 
+OK  C12 real ITEMS untouched by sims (still 4 UNVERIFIED, no accept) 
+UNVERIFIED: ['5691原文','12-06上限','19:00窗长','线上当前行数/逐日表'] 5691仓库是否存在/上限原文出处/窗定义出处未核实(本项未联网)
+SUMMARY checks=12 pass=12 fail=0 items=4 local=1 hybrid=2 exec=1 cleared=0/4 neg_controls=10/10 adoption=NO-GO(A6) dispatch=NO-GO formal_pass=0
