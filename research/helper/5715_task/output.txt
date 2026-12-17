@@ -1,0 +1,54 @@
+== 5715 合入版整体副本 mock 全量干跑 (只副本不合入源) ==
+params batch=50 serial=1 bucket_cap=1 refill=1/1.2s cooldown=120.0s circuit=403/429-global N=175 faults={73: 403, 131: 429} format=2
+  [PASS] C12 self-contained: no 5695/5705 path import 
+  [PASS] C11 wall default is time.time 
+  [PASS] C6 single names Manifest/CircuitOpen (no *Fixed) 
+-- 批边界/令牌桶 (C2骨架) --
+  [PASS] partition n=0 got=[]
+  [PASS] partition n=50 got=[50]
+  [PASS] partition n=51 got=[50, 1]
+  [PASS] partition n=175 got=[50, 50, 50, 25]
+  [PASS] bucket second acquire waits refill 
+  [PASS] bucket cap=1 no burst after idle 
+-- 集成: 175只双熔断 跨进程续跑 (每run新Manifest/新bucket, 状态只靠落盘) --
+  run1 CIRCUIT OPEN status=403 at mock000073 requests_this_run=74 t=1785.3
+  [PASS] run1 403 is last request (global stop) 
+  [PASS] run1 faulted not success, circuit rebuilt from disk done=73 opened_at=1800001785.3 t=1785.3 (C5双记)
+  [PASS] run1 run_start first line binds selection+params+format 
+  [PASS] run1 early cross-process resume rejected, 0 requests resume rejected: circuit cooldown 0.0s < 120.0s (opened_at=1800001785.3)
+  [PASS] run1 changed selection rejected, 0 requests run_start mismatch selection_sha256: e6c02351054cc67c2c7048746c92a94671126b3dd1ebe8c0656ed461522c6d2d != 973fb7c2eb6f8fdfa2e947d023d4360f055efb88c08d7c14db70bc840a18da5e
+  cooldown 120.0s elapsed, manual resume (new process)
+  run2 CIRCUIT OPEN status=429 at mock000131 requests_this_run=59 t=3348.6
+  [PASS] run2 429 is last request (global stop) 
+  [PASS] run2 faulted not success, circuit rebuilt from disk done=131 opened_at=1800003348.6 t=3348.6 (C5双记)
+  [PASS] run2 run_start first line binds selection+params+format 
+  [PASS] run2 early cross-process resume rejected, 0 requests resume rejected: circuit cooldown 0.0s < 120.0s (opened_at=1800003348.6)
+  [PASS] run2 changed selection rejected, 0 requests run_start mismatch selection_sha256: e6c02351054cc67c2c7048746c92a94671126b3dd1ebe8c0656ed461522c6d2d != 973fb7c2eb6f8fdfa2e947d023d4360f055efb88c08d7c14db70bc840a18da5e
+  cooldown 120.0s elapsed, manual resume (new process)
+  run3 completed {'run': 3, 'requested': 44, 'skipped_done': 131, 'batch_cooldowns': 1, 'verified_skip': 131, 'fsyncs': 48, 'appends': 48} t=4591.8
+  funnel: symbols=175 attempts=177 success=175 unique=175 circuit_open=2 circuit_cleared=2 batch_done=4 batch_cooldown=3 payload_files=175
+  [PASS] all symbols done exactly once (续跑恰成功1次) 
+  [PASS] attempts = N+2 faults, faulted twice others once 
+  [PASS] 403+429 both tripped, both cleared after cooldown 
+  [PASS] C2 batch_done=4, batch_cooldown=3x120s, batch sizes 50/50/50/25 
+  [PASS] C4 success retains batch/t/hash12 + payload four fields 
+  [PASS] C8 payload file per symbol, all verify against manifest 
+  [PASS] serial max_inflight=1, bucket acquired per attempt acquires=177
+  [PASS] idempotent rerun: 0 requests, verified_skip=175 {'run': 50, 'requested': 0, 'skipped_done': 175, 'batch_cooldowns': 0, 'verified_skip': 175, 'fsyncs': 0, 'appends': 0}
+  [PASS] C8 tampered payload on skip path rejected, 0 requests payload verify mismatch payload_hash: 153938afba614aebbaf1d34953cd47e32a91bc5152a845bb45ef31c1c3cfb47b != 2c7208c7d742e9f07c38112192a81e185e534886c66099230e9dcdd8281a1584
+  [PASS] C8 missing payload on skip path rejected, 0 requests payload file missing for done symbol mock000000 (C8)
+  [PASS] C7 entry lock: second holder rejected at entry, 0 requests lock held: crawl.lock
+  [PASS] C10 lock file exists after release yet reacquirable (flock为准) 
+  manifest_sha256[:16]=f3cbbb2ffda0cfb0 lines=187
+-- 负对照: 旧格式/损坏/重复/墙钟回拨 --
+  [PASS] C9 legacy manifest without run_start rejected manifest lacks run_start first line (legacy/unbound)
+  [PASS] C11 wall clock skew rejected, 0 requests wall clock skew: elapsed -1000.0s < 0 (C11)
+  [PASS] success missing payload field rejected success lacks payload fields ['amount_nonempty', 'payload_hash', 'turnover_nonempty']
+  [PASS] success count>rows rejected success payload counts out of range
+  [PASS] duplicate success fail-closed 
+  [PASS] corrupt manifest fail-closed 
+  [PASS] fsync per append fsync=2 appends=2
+  virtual_total=4591.8s expected=4591.8s
+  [PASS] virtual clock total matches analytic (5695节拍不变) 
+== checks 39/39 PASS ==
+结论: 合入版副本组装干跑全过 (批50/熔断/跨进程冷却/run_start+payload绑定/fsync/锁/续跑恰1次); 只副本不合入源不真抓不全量; 未核实: 真实限流阈值/冷却120s是否足够/令牌桶定版速率/fsync断电语义/真抓fetch接口与payload真实形态; formal_pass=0
