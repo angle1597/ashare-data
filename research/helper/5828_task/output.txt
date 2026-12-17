@@ -1,0 +1,17 @@
+SOURCE 5818_task report_chars=3252 output_chars=1466
+SOURCE 5820_task report_chars=5848 output_chars=20311
+SOURCE 5821_task report_chars=5231 output_chars=28051
+SOURCE 5822_task report_chars=6487 output_chars=25676
+SOURCE 5823_task report_chars=2542 output_chars=1678
+CONC 62_337.52% found=True
+CONC 548_2022log0.7711 found=True
+CONC 632_top3poslog0.6565 found=True
+CONC 632_backseg0.9279 found=True
+RECOMPUTE 632 grp prod@1%=1.2482 vs joint 1.2482 OK; 62 naive/strat dlog ratio=0.9425
+ASSERT anchors OK: 62 joint@1%=1.0177 pct 67.80/70.30 net-pp -2.20/-2.50 naive -0.1066 strat-dlog -0.1131; 548 joint=2.1157 delA=1.7724 del1102=1.6427 broad 96.30 paired 94.80; 632 joint=1.2482 del-month=1.0381 gap@1% 0.9927/1.1761/1.0691; paper each 0/30
+
+TABLE 5828 (costs 0.25%/0.5%/1%; pct @1% unless noted)
+62  | joint 1.1396/1.0970/1.0177 | del-sh605058(pool) 1.0635/1.0254/0.9544 | pct B-broad 67.80 joint_elig 70.30 (5818/5822) | NEW5822 sync-down mechanical: cost 0.25->1% pct net -2.20pp broad/-2.50pp joint, offset 93.08%/91.12%; naive dlog -0.1066 vs rand mean -0.1028/-0.1024 (ratio 0.9646/0.9610) vs strat -0.1131; trades 113-114 (mean 113.700, 14.213/slot), slot-weight B strat 1.0497 vs rand 0.9602/0.9549; 322 pool != exposure | conc sh605058 sum_net 337.52%, all 2024-2026 (5818) | paper 0/30 | HOLD
+548 | joint 2.4452/2.3339/2.1157 | del-clusterA 2.0476/1.9525/1.7724 | NEW5820 del-2026-11-02(from delA,21 trades) 1.8920/1.8060/1.6427 | pct joint B-broad 99.80 (5818); delA paired 94.40 vs-med 97.00 (5818); del1102 broad vs-med 96.30 paired 94.80, joint_elig vs-med 96.50 paired 94.50 (5820); Bonferroni p capped 1 | conc 2022 log share 0.7711 (5818); del-day cuts level -0.1298@1% not pct uniqueness (5820) | paper 0/30 | HOLD
+632 | joint 1.4586/1.3852/1.2482 | del-2024-02-month 1.2056/1.1472/1.0381 (del-top1@1% 0.9169) | NEW5821 gap subprod@1% le90(7tr) 0.9927 / 91-180(11tr) 1.1761 / gt180(4tr) 1.0691 (prod=1.2482); top1/top3 pos-log@1% 0.5048/0.9742, 0.5015/0.9372, 0.8285/0.9792; alt-sched 91-180 0.9781 gt180 1.2798; 8/22 switch group nearest-vs-farthest | pct joint B-broad 81.20 (5818); del-month range 76.30-81.10 (5818) | conc del-month top3 pos-log 0.6565, back-seg@1% 0.9279 (5818) | paper 0/30 | HOLD
+formal_pass=0 (summary only, no new pass claim; all HOLD paper 0/30)
