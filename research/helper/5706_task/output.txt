@@ -1,0 +1,109 @@
+OK  C01 parsed 5701 ROWS=11 P01..P11 
+OK  C02 parsed 5661 crit=12 E01..E12 
+OK  C03 task-named E-source dirs present except recorded missing missing=['5691_task', '5686_task', '5681_task', '5676_task'] (5696 present)
+OK  C04 5671 revision source states online 16389 / local 16643 / 254 keys 
+OK  C05 5666 source states RB approval + reverify hashes 
+--- ALIGNMENT MATRIX (P row -> E cited in item | evidence_required | pass_criterion) ---
+P01 -> E01 | evidence: 快照文件+hash+重算行数/键集记录 | pass: 快照成功且基准口径=线上16389、hash漂移已解释
+P02 -> E11 | evidence: 执行窗workflow运行列表截图/日志时间戳 | pass: 两workflow均不在跑
+P03 -> (no E cited) | evidence: dispatch inputs逐字段记录 | pass: 四字段与冻结值逐字一致
+P04 -> E02 | evidence: run日志全文+7天fetch行清单 | pass: 7天齐全且fail:/retry:计数=0
+P05 -> E10 | evidence: upsert日志N值+P01基准值 | pass: N>=P01线上基准(16389口径)
+P06 -> E04 | evidence: 逐日notice_date计数表 | pass: 12-01~05各>=1000且12-06/07符合E04
+P07 -> E05 | evidence: 逐日双源计数表 | pass: 12-01~05 em/cninfo均>0且量级接近
+P08 -> E06 | evidence: 旧/新键集差集与重复计数 | pass: 旧键集⊆新键集且重复=0
+P09 -> E07,E09 | evidence: schema比对+空值/月份溢出计数+发布资产清单 | pass: 10列全等、空=0、12月外=0、仅ann_202612
+P10 -> E08 | evidence: 12-08~17逐日计数新旧对照表 | pass: 逐日不减少且增加逐条可对账
+P11 -> (no E cited) | evidence: 回滚留痕表(见TRACE_FIELDS)+重下复验比对 | pass: 未触发=记未触发;触发=恢复后重下全等
+E cited in P items=['E01', 'E02', 'E04', 'E05', 'E06', 'E07', 'E08', 'E09', 'E10', 'E11']
+orphan E (no P row cites it)=['E03', 'E12']  orphan P (cites no E)=['P03', 'P11']
+OK  C06 orphan E by item citation == E03+E12 (E03 threshold in P06, citation missing) orphan_e=['E03', 'E12']
+OK  C07 P03/P11 cite no E (inputs / RB sourced elsewhere) orphan_p=['P03', 'P11']
+FINDING F01 孤儿判据 ['E03', 'E12']: E03阈值>=1000在P06 pass但item未引E03(引用孤儿);E12(raw只验收/HOLD不解除)无P行、无verdict/evidence字段,仅hold_632字符串+P06 trigger提classify,执行时无逐项留痕位
+FINDING F02 孤儿行 ['P03', 'P11']: P03=5661确切inputs(非E编号)、P11=5666 RB清单(非E编号),来源可溯但矩阵上无E对应,勿误读为E覆盖
+--- FIELD COVERAGE (E=evidence_required内, I=item/pass/trigger内才有, X=全行皆无) ---
+P01 快照文件[E] 行数[E] 逐日表[X] 双源计数[X] schema[X] 键集hash[E] hash类型(文件/键集/全行)[X] ann_202611快照[X] 基准16389[I]
+P02 crawl-ann不在跑[I] backfill-ann不在跑[I] 北京19:00日常窗[X]
+P03 start=2026-12-01[I] end=2026-12-07[I] date空[I] force=0[I]
+P04 7天fetch清单[E] fail:计数[I] retry:计数[I] 403/429计数[I]
+P05 upsert日志N[E] 基准16389[I] N>=基准[I]
+P06 逐日notice_date计数[E] 12-01~05各>=1000[I] 12-06周日0~数行[X] 12-07>=106[X] 12-07量级106~189[X]
+P07 逐日双源计数[E] em>0[I] cninfo>0[I] 双源差<2%量化[X]
+P08 旧键集16389[I] 子集差集[E] 重复=0[E] 键定义[art_code,code][X] 总行数>=16389[X]
+P09 schema10列[E] 列名/顺序[X] notice_date无空[E] 无12月外[I] 仅ann_202612[I] ann_202611出现即停[I] ei_time/type空不对称口径[X]
+P10 12-08~17逐日新旧对照[E] 逐日不减少[I] 增加逐条对账[I] 线上逐日基准值(12-15=3318等)[X]
+P11 回滚留痕表[E] 重下复验比对[E] 复验四字段行数/逐日/键集/全行hash[X] 回滚须另行批准[X] 原因未明禁重试[I] 11月恢复分支[X]
+field_coverage total=54 in_evidence=14 only_item/pass/trigger=22 missing_everywhere=18
+GAP P01 逐日表 tag=X src=E01
+GAP P01 双源计数 tag=X src=E01
+GAP P01 schema tag=X src=E01
+GAP P01 hash类型(文件/键集/全行) tag=X src=5666 E01
+GAP P01 ann_202611快照 tag=X src=5666 E01-5/5671改判
+GAP P01 基准16389 tag=I src=5671改版
+GAP P02 crawl-ann不在跑 tag=I src=E11
+GAP P02 backfill-ann不在跑 tag=I src=E11
+GAP P02 北京19:00日常窗 tag=X src=E11/5661
+GAP P03 start=2026-12-01 tag=I src=5661 inputs
+GAP P03 end=2026-12-07 tag=I src=5661
+GAP P03 date空 tag=I src=5661
+GAP P03 force=0 tag=I src=5661
+GAP P04 fail:计数 tag=I src=E02
+GAP P04 retry:计数 tag=I src=E02
+GAP P04 403/429计数 tag=I src=E02纪律
+GAP P05 基准16389 tag=I src=5671改版
+GAP P05 N>=基准 tag=I src=E10
+GAP P06 12-01~05各>=1000 tag=I src=E03
+GAP P06 12-06周日0~数行 tag=X src=E04
+GAP P06 12-07>=106 tag=X src=E04
+GAP P06 12-07量级106~189 tag=X src=E04
+GAP P07 em>0 tag=I src=E05
+GAP P07 cninfo>0 tag=I src=E05
+GAP P07 双源差<2%量化 tag=X src=5661 E05
+GAP P08 旧键集16389 tag=I src=E06/5671
+GAP P08 键定义[art_code,code] tag=X src=E06
+GAP P08 总行数>=16389 tag=X src=E06(子集+重复0隐含)
+GAP P09 列名/顺序 tag=X src=E07
+GAP P09 无12月外 tag=I src=E07
+GAP P09 仅ann_202612 tag=I src=E09
+GAP P09 ann_202611出现即停 tag=I src=E09/5671
+GAP P09 ei_time/type空不对称口径 tag=X src=5666
+GAP P10 逐日不减少 tag=I src=E08
+GAP P10 增加逐条对账 tag=I src=E08
+GAP P10 线上逐日基准值(12-15=3318等) tag=X src=5671改版
+GAP P11 复验四字段行数/逐日/键集/全行hash tag=X src=5666 RB-4
+GAP P11 回滚须另行批准 tag=X src=5666 RB-3
+GAP P11 原因未明禁重试 tag=I src=5666 RB
+GAP P11 11月恢复分支 tag=X src=5666 RB-5/5671
+OK  C08 field spec covers all 11 P rows spec_fields=54
+FINDING F03 P01 evidence缺E01三字段: 逐日表/双源计数/schema仅靠'快照文件+hash+行数/键集',而P10逐日对账、P09 schema比对的基准正出自P01快照,链上证据要求未点名
+FINDING F04 P01无ann_202611快照字段(5666 E01-5);5671已改判线上无11月资产、出现即溢出新建,但P09 trigger仍写'必要时RB恢复11月'与5671不一致(无11月线上件可恢复)
+FINDING F05 阈值只引用不内嵌: P06的E04阈值(12-06 0~数行/12-07>=106/106~189)与P07双源差<2%均未写进evidence/pass,执行时须回查5661原文,模板自含性缺口
+FINDING F06 P09'空=0'口径未限定列: 5666实测ei_time空8303=cninfo行数、type_name空8303为正常不对称,若按全列空=0判必误杀;E07原义仅notice_date无空,模板须注明
+FINDING F07 P11缺5666 RB'回滚须另行批准'字段与复验四字段(行数/逐日/键集hash/全行hash)点名,TRACE_FIELDS亦无approver字段
+FINDING F08 P02只判'两workflow均不在跑',E11的北京19:00日常窗时间字段未进evidence/pass,临窗dispatch仍可过P02
+FINDING F09 P08未点名去重键[art_code,code]、总行数>=16389仅由子集+重复=0隐含,evidence未单列
+OK  C09 baseline 16389 present, stale 16643 absent in 5701 rows 16389_count=4 16643_count=0
+OK  C10 E03 threshold >=1000 and 10列 and dup/empty zeros preserved 
+OK  C11 inputs frozen values match 5661 exact input 
+OK  C12 E06/E10 revised baseline is dispatch-time online value, P05 wording keeps both anchors note: literal 16389 is 5671 time-point; P01 re-download must refresh it
+FINDING F10 P05 pass字面锚16389与item'dispatch前线上基准'双锚: 线上若已被日常爬取更新,字面16389即过期,执行时以P01重算值为准(5671明说快照有时效),模板未写优先级
+OK  C13 P09 stricter than E07 (12月外=0 vs E07逐条说明可过) 
+FINDING F11 P09比E07严: E07允许12月外逐条说明,P09 pass要求12月外=0——方向安全但属判据收紧,须知情
+OK  C14 execution fields uniform ROW_FIELDS, no per-row actual subfields row_fields=['verdict', 'actual_value', 'evidence_ref', 'checked_at', 'checker'] trace_fields=7
+FINDING F12 结构缺口: 11行共用单actual_value自由文本,P06(7日计数)/P09(schema+空+溢出+资产清单)等多字段行无结构化子字段,机检只能查非空、查不了逐字段齐全
+OK  C15 no dispatch/backfill/release in template rows (E12 HOLD preserved in source) 
+--- INCONSISTENCY / GAP LIST ---
+F01 孤儿判据 ['E03', 'E12']: E03阈值>=1000在P06 pass但item未引E03(引用孤儿);E12(raw只验收/HOLD不解除)无P行、无verdict/evidence字段,仅hold_632字符串+P06 trigger提classify,执行时无逐项留痕位
+F02 孤儿行 ['P03', 'P11']: P03=5661确切inputs(非E编号)、P11=5666 RB清单(非E编号),来源可溯但矩阵上无E对应,勿误读为E覆盖
+F03 P01 evidence缺E01三字段: 逐日表/双源计数/schema仅靠'快照文件+hash+行数/键集',而P10逐日对账、P09 schema比对的基准正出自P01快照,链上证据要求未点名
+F04 P01无ann_202611快照字段(5666 E01-5);5671已改判线上无11月资产、出现即溢出新建,但P09 trigger仍写'必要时RB恢复11月'与5671不一致(无11月线上件可恢复)
+F05 阈值只引用不内嵌: P06的E04阈值(12-06 0~数行/12-07>=106/106~189)与P07双源差<2%均未写进evidence/pass,执行时须回查5661原文,模板自含性缺口
+F06 P09'空=0'口径未限定列: 5666实测ei_time空8303=cninfo行数、type_name空8303为正常不对称,若按全列空=0判必误杀;E07原义仅notice_date无空,模板须注明
+F07 P11缺5666 RB'回滚须另行批准'字段与复验四字段(行数/逐日/键集hash/全行hash)点名,TRACE_FIELDS亦无approver字段
+F08 P02只判'两workflow均不在跑',E11的北京19:00日常窗时间字段未进evidence/pass,临窗dispatch仍可过P02
+F09 P08未点名去重键[art_code,code]、总行数>=16389仅由子集+重复=0隐含,evidence未单列
+F10 P05 pass字面锚16389与item'dispatch前线上基准'双锚: 线上若已被日常爬取更新,字面16389即过期,执行时以P01重算值为准(5671明说快照有时效),模板未写优先级
+F11 P09比E07严: E07允许12月外逐条说明,P09 pass要求12月外=0——方向安全但属判据收紧,须知情
+F12 结构缺口: 11行共用单actual_value自由文本,P06(7日计数)/P09(schema+空+溢出+资产清单)等多字段行无结构化子字段,机检只能查非空、查不了逐字段齐全
+SUMMARY checks=15 pass=15 fail=0 matrix_rows=11 E=12 orphan_E=['E03', 'E12'] orphan_P=['P03', 'P11'] fields=54 in_evidence=14 item_only=22 missing=18 findings=12 formal_pass=0
+UNVERIFIED: 5691/5686/5681/5676_task本地无目录,E判据源以5661原版+5666清单+5671改版为准;5696/5701的P01-P11逐字表述系重构未核实;线上当前行数/逐日表未联网核实,16389为5671时点值。
