@@ -1,0 +1,34 @@
+5773 paper leg daily count today=2026-12-17 (formal_pass=0)
+COUNT_RULE counted_executed_buy_or_sell_only; hold/signal/skip/hypothetical/backfill=0; gate=total>=30_and_buy>=10_and_sell>=10
+LEDGER 62 repo=research/helper/5611_task/paper_ledger.csv repo_status=200 repo_bytes=1201 local=/home/hatch/workspace/5611_task/paper_ledger.csv local_bytes=1201 sha256=119bcbc0d4b71a360325c88ff08421ca109b4a303b6a7d61b0d0ca1771082e4c local_eq_repo=True rows=7
+LEDGER 548 repo=research/helper/5631_task/paper_ledger_548.csv repo_status=200 repo_bytes=802 local=/home/hatch/workspace/5631_task/paper_ledger_548.csv local_bytes=802 sha256=d6b98f2530f2c57100064a0eb4a68c4f8eab997586cae647e586b3e94175903a local_eq_repo=True rows=1
+LEDGER 632 repo=research/helper/5631_task/paper_ledger_632.csv repo_status=200 repo_bytes=839 local=/home/hatch/workspace/5631_task/paper_ledger_632.csv local_bytes=839 sha256=eb49544162335609c1787f7cbc6649497b68a4955f41bf7d2c2dcfa8aaf4c97c local_eq_repo=True rows=1
+LEDGER slip repo=research/helper/5630_task/slippage_template.csv repo_status=200 repo_bytes=2624 local=/home/hatch/workspace/5630_task/slippage_template.csv local_bytes=2624 sha256=1a7b42bd00353d3612b68875486f15b016932c053684c0c22461ee56d9e8a453 local_eq_repo=True rows=5
+TRACE repo=research/helper/trace/trace_2026-12-17_0932.log repo_status=404 (absent; armed=未核实 per 5743, not upgraded)
+ROUTE 62 rows=7 today_rows=0 max_date=2026-12-16 isst_gap_rows=6 counted_sum=0 buy_legs=0 sell_legs=0(no exit col in schema) total_legs=0 paper=0/30 shortfall_total=30 buy_shortfall>=10 sell_shortfall>=10 has_exit_net_col=False
+UNLOCK 62 [1] forward PIT isST+amount non-empty verified before entry: NOT_MET/未核实 (no today row, last row 2026-12-16 HOLD_isST_amount缺口, no closure evidence in ledger; today source itself 未核实)
+UNLOCK 62 [2] ledger exit/net columns added: NOT_MET (header=日期,信号日,代码,名称,入场价,是否涨停买不进,状态,计入纸面计数,备注)
+UNLOCK 62 [3] post-unblock new signal counted entry: NOT_MET (counted_sum=0); gap days 2026-12-09..16 backfill=0
+ROUTE 548 rows=1 today_rows=0 status=HOLD code_empty=True signal_empty=True disclosure_empty=True counted_sum=0 buy_legs=0 sell_legs=0 total_legs=0 paper=0/30 shortfall_total=30 buy_shortfall>=10 sell_shortfall>=10
+  hold_reason=HOLD:fin_bs最新pubDate=2026-11-02,新鲜披露源未接通,账本冻结至下一合格窗2027Q1(5626§5);不以旧披露补信号
+UNLOCK 548 [1] fresh disclosure source connected, fields unchanged: 未核实/NOT_MET (ledger still HOLD 未接通, pubDate=2026-11-02; fresh source not re-checked in this item)
+UNLOCK 548 [2] eligible signal pubDate>2026-11-02: NOT_MET (no signal row) [3] counted entry: NOT_MET (0)
+ROUTE 632 rows=1 today_rows=0 status=HOLD code_empty=True signal_empty=True disclosure_empty=True counted_sum=0 buy_legs=0 sell_legs=0 total_legs=0 paper=0/30 shortfall_total=30 buy_shortfall>=10 sell_shortfall>=10
+  hold_reason=HOLD:本项未核实当日新信号与公告披露时点,fail-closed不入纸面仓(5626§6);不回填历史信号
+UNLOCK 632 [1] classified resumes forward (signal_date>2026-12-01): NOT_MET/未核实 (no signal row; today classified 未核实)
+UNLOCK 632 [2] adoption/dispatch pending cleared (5766: pending 13/13, NO-GO): 未核实 (no clearance evidence in ledger/trace; trace repo 404, armed 未核实)
+UNLOCK 632 [3] disclosure-time recorded per leg: NOT_MET (empty) [4] today PIT isST verified: 未核实 [5] counted entry: NOT_MET (0)
+SLIP rows=5 today_rows=0 count_in_30leg_sum=0 (EXAMPLE rows only, not measured legs)
+OK  C01 local ledgers byte/sha256 equal repo (62/548/632/slip)
+OK  C02 today rows 0/0/0
+OK  C03 counted legs 0/30 each, buy0 sell0
+OK  C04 gate not met any route (shortfall 30 each, sides >=10)
+OK  C05 62 isST gap rows counted 0 (no backfill)
+OK  C06 62 ledger still lacks exit/net col
+OK  C07 trace absent repo 404, armed unknown not upgraded
+OK  C08 slippage counted legs 0, today 0
+OK  NEG1 backfilled/HOLD rows count 0
+OK  NEG2 30 buys 0 sells would not be judgeable
+FUNNEL ledgers_checked=4 routes=3 today_rows_total=0 legs_62=0/30 legs_548=0/30 legs_632=0/30 checks=10 passed=10/10
+VERDICT three routes HOLD 0/30 unchanged on 2026-12-17; no unlock condition met with evidence; adoption/dispatch, today isST/classified/fresh-disclosure source, armed state = 未核实; backfill=0
+formal_pass=0
