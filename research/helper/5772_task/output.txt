@@ -1,0 +1,50 @@
+SHA GATE PASSED v2
+v2 T=1500 N=3446 window 2021-01-04..2026-11-30
+/home/hatch/workspace/goals/goal-4/hidden_files/helper-0937-1217/5772_task/run.py:45: RuntimeWarning: All-NaN slice encountered
+  hi60 = np.full_like(C, np.nan); hi60[59:] = np.nanmax(sw(Hf, 60, axis=0), axis=2)
+62 pool baseline=6258 noprice=6969
+FIN codes_with_totalShare=3397 syms=3446 syms_without_fin=49
+MCAP elig_coverage=1.0000 elig_mcap_med_yi=67.7
+ANCHOR5607 small_tercile_n=5448 share=0.8706
+THRESH entry_elig_q20_med_yi=31.4 signal_elig_q20_med_yi=31.4 pool_pooled_q20_yi=16.6 pool_mcap_med_yi=24.5
+FUNNEL stage0_base n=6258 entry_days=1182
+FUNNEL stage1_+mcap5760A n=1722 keep_vs_base=0.2752 removed=4536 entry_days=793
+FUNNEL stage2_+amt5761A20_5000w n=322 keep_vs_stage1=0.1870 keep_vs_base=0.0515 removed_at_stage2=1400 entry_days=197
+FUNNEL alt_order_amt_first n=1019 keep_vs_base=0.1628 then_mcap_n=322 removed_at_mcap=697
+OVERLAP both_pass=322 only_mcap_fail=697 only_amt_fail=1400 both_fail=3839 sum=6258
+FUNNEL amt_1e8_joint n=0 (5761 A20>=1e8 alone=0, joint also empty check)
+JOINT pool_n=322 entry_days=197
+STAT JOINT_cost0.5_A100_r2 pool_n=322 entry_days=197 cost=0.0050 A_wan=100.0 r=0.02 slip_open=None term_med=1.0970 p10=1.0892 p90=1.0970 trades_med=114 dd_med=-0.0847 trunc_share_med=0.0000 invested_frac_med=1.0000 seg21-23=1.0000 seg24-26=1.0970 weeks=57 weekly_t=0.64 median_seed=0
+YEARLY JOINT_cost0.5_A100_r2 2021:1.0000 2022:1.0000 2023:1.0000 2024:0.9983 2025:1.0555 2026:1.0410
+STAT JOINT_close_totalcost1.0_A100_r2 pool_n=322 entry_days=197 cost=0.0100 A_wan=100.0 r=0.02 slip_open=None term_med=1.0177 p10=1.0134 p90=1.0177 trades_med=114 dd_med=-0.1030 trunc_share_med=0.0000 invested_frac_med=1.0000 seg21-23=1.0000 seg24-26=1.0177 weeks=57 weekly_t=-0.01 median_seed=0
+YEARLY JOINT_close_totalcost1.0_A100_r2 2021:1.0000 2022:1.0000 2023:1.0000 2024:0.9971 2025:1.0144 2026:1.0061
+ASSERT joint anchors 1.0970/1.0177 reproduce 5765 OK
+STRAT joint close totalcost1.0 med30=1.0177 p10=1.0134 p90=1.0177 median_seed=0 median_seed_term=1.0177
+STRAT joint cost0.5 med30=1.0970 median_seed_term05=1.0970
+SCHED median_seed=0 trades=114 entry_days=92 slot_trades=[29, 24, 20, 15, 10, 7, 5, 4] open_at_end=0 first_entry=2024-10-24 last_entry=2026-09-24
+HOLD_TURN 30sched trades min=113 med=114 max=114 entry_days_med=92
+HOLD_TURN median_sched daily_hold_mean=0.797 max=8 hold_ge1_share=0.2600 entries_per_year=20.1
+RAND A_fixed_median_broad reps=1000 seed=57720101 pool_size_med=2872 min=2759 max=2924 term_med_cost1.0=0.9610 term_med_cost0.5=1.0279
+PCT A_broad_cost1.0_vs_med30 strat=1.0177 rand_med=0.9610 p10=0.8446 p90=1.1233 p99=1.2885 max=1.4538 n_ge=309/1000 pctile=69.10 p_raw=0.30900 p_adj=0.30969 mc_se_pp=1.462 cp95_p=[0.28046,0.33867] pctile_halves=69.00/69.20
+PCT A_broad_cost1.0_vs_medianseed strat=1.0177 rand_med=0.9610 p10=0.8446 p90=1.1233 p99=1.2885 max=1.4538 n_ge=309/1000 pctile=69.10 p_raw=0.30900 p_adj=0.30969 mc_se_pp=1.462 cp95_p=[0.28046,0.33867] pctile_halves=69.00/69.20
+PCT A_broad_cost0.5_vs_med30 strat=1.0970 rand_med=1.0279 p10=0.9020 p90=1.2047 p99=1.3919 max=1.5736 n_ge=286/1000 pctile=71.40 p_raw=0.28600 p_adj=0.28671 mc_se_pp=1.430 cp95_p=[0.25816,0.31511] pctile_halves=71.60/71.20
+ALLOC B_broad seed=57720102 counts_min=26 counts_med=34 counts_max=42
+RAND B_mixture_broad reps=1000 pool_size_med=2873 term_med_cost1.0=0.9643 term_med_cost0.5=1.0335
+PCT B_broad_cost1.0_vs_med30 strat=1.0177 rand_med=0.9643 p10=0.8530 p90=1.1231 p99=1.2859 max=1.8271 n_ge=305/1000 pctile=69.50 p_raw=0.30500 p_adj=0.30569 mc_se_pp=1.457 cp95_p=[0.27657,0.33458] pctile_halves=70.40/68.60
+PCT B_broad_cost1.0_vs_paired strat=paired rand_med=0.9643 p10=0.8530 p90=1.1231 p99=1.2859 max=1.8271 n_ge=307/1000 pctile=69.30 p_raw=0.30700 p_adj=0.30769 mc_se_pp=1.460 cp95_p=[0.27852,0.33663] pctile_halves=70.20/68.40
+PCT B_broad_cost0.5_vs_med30 strat=1.0970 rand_med=1.0335 p10=0.9106 p90=1.2042 p99=1.3861 max=2.0063 n_ge=282/1000 pctile=71.80 p_raw=0.28200 p_adj=0.28272 mc_se_pp=1.424 cp95_p=[0.25429,0.31100] pctile_halves=73.00/70.60
+PCT B_broad_cost0.5_vs_paired strat=paired rand_med=1.0335 p10=0.9106 p90=1.2042 p99=1.3861 max=2.0063 n_ge=289/1000 pctile=71.10 p_raw=0.28900 p_adj=0.28971 mc_se_pp=1.434 cp95_p=[0.26106,0.31819] pctile_halves=72.40/69.80
+RAND A_fixed_median_joint_elig reps=1000 seed=57720201 pool_size_med=2126 min=2004 max=2274 term_med_cost1.0=0.9460 term_med_cost0.5=1.0134
+PCT A_joint_elig_cost1.0_vs_med30 strat=1.0177 rand_med=0.9460 p10=0.8354 p90=1.0938 p99=1.2708 max=1.4608 n_ge=241/1000 pctile=75.90 p_raw=0.24100 p_adj=0.24176 mc_se_pp=1.354 cp95_p=[0.21479,0.26875] pctile_halves=75.80/76.00
+PCT A_joint_elig_cost1.0_vs_medianseed strat=1.0177 rand_med=0.9460 p10=0.8354 p90=1.0938 p99=1.2708 max=1.4608 n_ge=241/1000 pctile=75.90 p_raw=0.24100 p_adj=0.24176 mc_se_pp=1.354 cp95_p=[0.21479,0.26875] pctile_halves=75.80/76.00
+PCT A_joint_elig_cost0.5_vs_med30 strat=1.0970 rand_med=1.0134 p10=0.8904 p90=1.1730 p99=1.3636 max=1.5830 n_ge=228/1000 pctile=77.20 p_raw=0.22800 p_adj=0.22877 mc_se_pp=1.328 cp95_p=[0.20233,0.25528] pctile_halves=76.80/77.60
+ALLOC B_joint_elig seed=57720202 counts_min=24 counts_med=32 counts_max=50
+RAND B_mixture_joint_elig reps=1000 pool_size_med=2128 term_med_cost1.0=0.9415 term_med_cost0.5=1.0091
+PCT B_joint_elig_cost1.0_vs_med30 strat=1.0177 rand_med=0.9415 p10=0.8239 p90=1.0883 p99=1.2584 max=1.4534 n_ge=249/1000 pctile=75.10 p_raw=0.24900 p_adj=0.24975 mc_se_pp=1.369 cp95_p=[0.22247,0.27702] pctile_halves=74.80/75.40
+PCT B_joint_elig_cost1.0_vs_paired strat=paired rand_med=0.9415 p10=0.8239 p90=1.0883 p99=1.2584 max=1.4534 n_ge=251/1000 pctile=74.90 p_raw=0.25100 p_adj=0.25175 mc_se_pp=1.372 cp95_p=[0.22439,0.27908] pctile_halves=74.80/75.00
+PCT B_joint_elig_cost0.5_vs_med30 strat=1.0970 rand_med=1.0091 p10=0.8804 p90=1.1685 p99=1.3530 max=1.5726 n_ge=238/1000 pctile=76.20 p_raw=0.23800 p_adj=0.23876 mc_se_pp=1.348 cp95_p=[0.21191,0.26564] pctile_halves=75.60/76.80
+PCT B_joint_elig_cost0.5_vs_paired strat=paired rand_med=1.0091 p10=0.8804 p90=1.1685 p99=1.3530 max=1.5726 n_ge=241/1000 pctile=75.90 p_raw=0.24100 p_adj=0.24176 mc_se_pp=1.354 cp95_p=[0.21479,0.26875] pctile_halves=75.40/76.40
+NOTE percentile only; raw p not multiple-testing corrected here; background 62 Bonferroni p=1 (4019, not recomputed); random pool includes 62/joint candidates themselves (5755 caliber); within-322-pool-per-day random not run (pool ~1.6/day, dedup/schedule infeasible as placebo)
+ELAPSED_SEC 16.4
+formal_pass=0
+DONE 5772
