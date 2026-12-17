@@ -1,0 +1,72 @@
+unverified_items=16 categories=5
+CATEGORY A父级武装状态 count=2
+CATEGORY B写入方合入部署 count=4
+CATEGORY C当日实际留痕 count=3
+CATEGORY D真查时点执行 count=4
+CATEGORY E源账本数据缺口 count=3
+ITEM U01 [A父级武装状态] 父级是否已武装/宣布 |出处5733/5728/5723/5718|核实:父级宣布时|阻塞:真查判定分支选择;武装后缺席=异常,未武装缺席=预期|预期:未知->未核实/NO-GO,不下判定
+ITEM U02 [A父级武装状态] 5718十门是否全绿(READY) |出处5718/5728/5733|核实:09:32前终检|阻塞:武装前提;全绿也只READY不得自武装|预期:任一红停留未武装;任一未知NO-GO
+ITEM U03 [B写入方合入部署] 实际写入方身份与权限(拟名daily-pick-0932-trace-writer) |出处5733/5728/5718|核实:父级部署时|阻塞:唯一写入方门G2;错写入方拒绝|预期:非唯一写入方/空id拒绝不创建
+ITEM U04 [B写入方合入部署] canonical目录research/helper/trace/是否已建及权限 |出处5733/5728/5718|核实:父级部署时|阻塞:写入落点|预期:未建则写入失败->武装+退出缺席判异常
+ITEM U05 [B写入方合入部署] 写入方是否已部署(5728仅最小设计mock,未部署) |出处5728/5733|核实:父级合入时|阻塞:09:32实际留痕产生|预期:未部署+未武装=预期缺席;已武装未部署=异常
+ITEM U06 [B写入方合入部署] 异常停用路径是否实现 |出处5728/5718|核实:父级部署时|阻塞:异常后停用写入方|预期:未实现则异常时只另记结论禁改证据
+ITEM U07 [C当日实际留痕] 当日09:32实际留痕是否存在及内容 |出处5733/5728/5723/5718/5713|核实:09:32后真查当日|阻塞:真查对象本身|预期:按状态分支判,单看存在性无意义
+ITEM U08 [C当日实际留痕] 预存合规文件的写入来源(真查无法证明是否唯一写入方所写) |出处5733|核实:写入方日志/父级|阻塞:来源归属|预期:内容合规可判符合预期,来源仍未核实不升级
+ITEM U09 [C当日实际留痕] 孤儿tmp处置/清理权(link前崩溃残留) |出处5733/5728|核实:父级|阻塞:证据保全|预期:真查方不得顺手改删;武装+退出缺席判异常
+ITEM U10 [D真查时点执行] 当日是否交易日(交易日历核实状态) |出处5733/5728/5723/5718|核实:09:32前S0|阻塞:状态门;非交易日预期无文件|预期:日历未知NO-GO;非交易日出现文件=异常
+ITEM U11 [D真查时点执行] 写入方是否已退出(真查时点) |出处5723/5718|核实:09:32后真查前|阻塞:并发读有效性|预期:未退出/同分钟/退出未知->未核实/NO-GO等退出重查
+ITEM U12 [D真查时点执行] 写入时间容差(干跑按严格09:32,09:31/09:40拒绝) |出处5733/5728/5723/5718|核实:父级定版|阻塞:时钟门|预期:容差未定版前严格09:32,早写迟写拒绝
+ITEM U13 [D真查时点执行] 目标日期=当日Asia/Shanghai(模板日2026-12-17须替换) |出处5723|核实:真查当日S0|阻塞:路径日期正确性|预期:占位未替换NO-GO;错/旧日期路径异常
+ITEM U14 [E源账本数据缺口] 源SHA武装前基线(四源账本5611/5630/5631) |出处5723/5718|核实:武装前记录|阻塞:S5比对;留痕武装不得连带源账本|预期:基线未记则S5未核实;已记后变化=异常
+ITEM U15 [E源账本数据缺口] isST/amount缺口未关闭,ledger62预期仍REJECT |出处5733/5713|核实:数据回填源出现时|阻塞:62纸面HOLD 0/30|预期:REJECT/HOLD不变,counted全0
+ITEM U16 [E源账本数据缺口] 548新鲜披露/632当日新信号 |出处5713|核实:披露/信号出现时|阻塞:548/632纸面0/30|预期:HOLD不变,不计入
+SEQ T0 09:32前 S0状态门:确认父级武装宣布/当日交易日/目标日期=当日(Asia/Shanghai) => 任一未知->未核实/NO-GO停准备;未武装走未武装核对表不跑C06/C08凑符合预期
+SEQ T1 09:32分钟内 唯一写入方create-once写恰4行(真查方不参与不并发读) => 同分钟读=未核实/NO-GO
+SEQ T2 09:32后 确认写入方已退出 => 未退出/退出未知->未核实/NO-GO等退出当日重查
+SEQ T3 退出后当日 S1 test -f research/helper/trace/trace_<当日>_0932.log; echo exit=$? => 结合状态解释:未武装缺席预期/武装缺席异常/未武装出现异常
+SEQ T4 退出后当日 C06 grep -E '<当日> 09:32 route=(ledger62|slip|548|632) verdict=' <文件>; echo exit=$? => 武装+退出:恰4行verdict依次REJECT,REFUSE,HOLD,HOLD且exit=0;exit=1/2或行序不符=异常
+SEQ T5 退出后当日 C08 grep -nE 'armed=True|MEASURED_0932|order=|counted=1|counted_sum=1' <文件>; echo exit=$? => exit=1干净;exit=0命中=异常;缺席exit=2按状态判
+SEQ T6 退出后当日 S4逐行字段核:counted/paper全0,paper=0/30,exit=none => 任一不符=异常,落账证据优先
+SEQ T7 退出后当日 S5四源账本SHA256与武装前基线比对 => 基线未核实则此步未核实;变化=异常
+SEQ T8 判定后 归档不可变;异常只停用写入方+另记结论 => 禁覆盖/删除/补写/改证据修好
+CHECK items_eq16 PASS
+CHECK categories_eq5 PASS
+CHECK seq_steps_eq9_T0_T8 PASS
+CHECK seq_readonly_no_write_cmds PASS
+CHECK all_items_have_source_and_expectation PASS
+SCENARIO 未武装+缺席(grep2,2) got=未武装fail-closed want=未武装fail-closed
+CHECK scen_未武装+缺席(grep2,2) PASS
+SCENARIO 武装+退出+合规4行+C08干净 got=符合预期fail-closed want=符合预期fail-closed
+CHECK scen_武装+退出+合规4行+C08干净 PASS
+SCENARIO 武装+未退出+合规 got=未核实/NO-GO want=未核实/NO-GO
+CHECK scen_武装+未退出+合规 PASS
+SCENARIO 武装同分钟读 got=未核实/NO-GO want=未核实/NO-GO
+CHECK scen_武装同分钟读 PASS
+SCENARIO 武装状态未知 got=未核实/NO-GO want=未核实/NO-GO
+CHECK scen_武装状态未知 PASS
+SCENARIO 日历未知 got=未核实/NO-GO want=未核实/NO-GO
+CHECK scen_日历未知 PASS
+SCENARIO 退出未知 got=未核实/NO-GO want=未核实/NO-GO
+CHECK scen_退出未知 PASS
+SCENARIO 武装+退出+缺席 got=异常 want=异常
+CHECK scen_武装+退出+缺席 PASS
+SCENARIO 未武装+文件出现 got=异常 want=异常
+CHECK scen_未武装+文件出现 PASS
+SCENARIO 非交易日缺席 got=未武装fail-closed want=未武装fail-closed
+CHECK scen_非交易日缺席 PASS
+SCENARIO 非交易日出现 got=异常 want=异常
+CHECK scen_非交易日出现 PASS
+SCENARIO READY缺席不自武装 got=READY待父级武装 want=READY待父级武装
+CHECK scen_READY缺席不自武装 PASS
+SCENARIO 武装+退出+内容缺陷 got=异常 want=异常
+CHECK scen_武装+退出+内容缺陷 PASS
+SCENARIO 武装+退出+C08命中 got=异常 want=异常
+CHECK scen_武装+退出+C08命中 PASS
+SCENARIO 占位<TRACE_FILE>未替换 got=未核实/NO-GO want=未核实/NO-GO
+CHECK scen_占位<TRACE_FILE>未替换 PASS
+SCENARIO 顺序违规C06先于S0 got=异常 want=异常
+CHECK scen_顺序违规C06先于S0 PASS
+CHECK only_one_compliant_cell PASS
+CHECK unarmed_absent_not_upgraded PASS
+checks=23 passed=23/23
+paper_62_548_632=HOLD_0/30 formal_pass=0 armed=no_deploy=no_real_grab=no
