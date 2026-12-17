@@ -1,0 +1,53 @@
+== 5725 腾讯fetch适配层最小设计副本 mock干跑 (只副本不真抓) ==
+  [PASS] no real-fetch imports/calls in adapter copy 
+  [PASS] 5715 params unchanged batch50/cooldown120/format2 
+-- 构造fail-closed (0请求) --
+  [PASS] no transport rejected 
+  [PASS] empty expected_dates rejected 
+  [PASS] dup expected_dates rejected 
+  [PASS] no trace_sink rejected 
+  [PASS] timeout 0 rejected 
+  [PASS] timeout >60 rejected 
+-- 正向: 200校验+留痕 --
+  [PASS] 200 -> (200,payload 6行) trace success恰1条 
+  [PASS] trace无body/headers/令牌字段与值 
+  [PASS] 部分空amount接受, 计数5/6留痕 
+-- 403/429透传熔断 (Retry-After只留痕) --
+  [PASS] 403 -> (403,None) trace circuit retry_after=None 
+  [PASS] 429 -> (429,None) trace circuit retry_after=300 
+  [PASS] 429 -> (429,None) trace circuit retry_after=None 
+-- 非403/429处置: 一律FetchHalt停跑, 恰1次请求不重试 --
+  [PASS] http 301 halt kind=http_301 calls=1
+  [PASS] http 400 halt kind=http_400 calls=1
+  [PASS] http 404 halt kind=http_404 calls=1
+  [PASS] http 408 halt kind=http_408 calls=1
+  [PASS] http 500 halt kind=http_500 calls=1
+  [PASS] http 502 halt kind=http_502 calls=1
+  [PASS] timeout halt kind=timeout calls=1
+  [PASS] connection halt kind=transport calls=1
+  [PASS] unexpected exc halt (详情仅类名) kind=transport_unexpected calls=1
+  [PASS] bad symbol halt 0请求 kind=bad_symbol calls=0
+  [PASS] bad symbol transport calls=0 
+-- 200畸形/schema漂移处置 --
+  [PASS] empty body halt kind=empty_body calls=1
+  [PASS] malformed json halt kind=malformed calls=1
+  [PASS] oversize body halt kind=oversize calls=1
+  [PASS] date mismatch halt kind=schema_dates calls=1
+  [PASS] extra field drift halt kind=schema_fields calls=1
+  [PASS] string amount halt kind=schema_value calls=1
+  [PASS] bool turnover halt kind=schema_value calls=1
+  [PASS] negative amount halt kind=schema_value calls=1
+  [PASS] all-empty amount halt kind=schema_all_empty calls=1
+  [PASS] NaN amount halt kind=schema_value calls=1
+-- 留痕sink失败: 无留痕不成功 --
+  [PASS] trace sink failure halts, payload withheld 
+-- 集成5715 run_merged: 正向全过 --
+  [PASS] adapter+run_merged 5只全success, trace 5条success, 每只恰1请求 
+-- 集成: 403熔断->冷却续跑恰成功1次 --
+  [PASS] 403 trips circuit via adapter: done=2 faulted未入done trace含circuit 
+  [PASS] 冷却满续跑完成5只恰成功1次 circuit cleared 
+-- 集成: 500停跑 (非assert崩溃) -> 人工续跑 --
+  [PASS] 500 FetchHalt停跑: done=1 故障只未入done 无circuit 本run恰1请求不重试 
+  [PASS] 人工续跑完成5只 success恰1次/只 trace全程可数 
+== checks 41/41 PASS ==
+结论: 适配层接口/非403-429处置/留痕字段副本mock干跑全过; 只副本不真抓不全量不回填; 未核实: 真实端点/参数/编码/返回形态/字段映射/单位/限流阈值/Retry-After形态/超时取值; 真抓仍NO-GO (真实transport+parser未验); formal_pass=0
