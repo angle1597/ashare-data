@@ -1,0 +1,52 @@
+SPEC canonical=research/helper/trace/trace_2026-12-17_0932.log sole_writer=daily-pick-0932-trace-writer(拟名,实际身份未核实) armed=False mock_only=True real_fetch=False
+IFACE write_trace(root,date,clock_date,clock_hhmm,writer_id,armed_declared,trading_day,rows)->(status,detail) caller_supplies_no_path
+IFACE rows=结构化四路dict;写入方按5713冻结规格校验后自行渲染,verdict/字段值不可由调用方翻转
+ATOMIC tmp同目录(O_EXCL)->write+fsync->os.link(tmp,target)(已存在即失败,出现即完整)->unlink tmp->fsync目录;禁覆盖/追加
+REFUSE 未武装/非交易日/非唯一写入方/时钟非09:32/日期不符/四路任一缺陷/目标已存在 -> 不创建任何文件;状态未知->未核实/NO-GO
+SPEC routes=ledger62:REJECT,slip:REFUSE,548:HOLD,632:HOLD counted=0 paper=0/30
+LOCATE ~/workspace/5611_task/paper_ledger.csv exists=True sha16=119bcbc0d4b71a36
+LOCATE ~/workspace/5630_task/slippage_template.csv exists=True sha16=1a7b42bd00353d36
+LOCATE ~/workspace/5631_task/paper_ledger_548.csv exists=True sha16=d6b98f2530f2c571
+LOCATE ~/workspace/5631_task/paper_ledger_632.csv exists=True sha16=eb49544162335609
+SCENARIO pos_mock_write_complete | got=('written_mock', 4) want=('written_mock', 4) PASS
+SCENARIO pos_product_matches_5723_expectation | got=符合预期fail-closed want=符合预期fail-closed PASS
+SCENARIO pos_render_deterministic_exact | got=['2026-12-17 09:32 route=ledger62 verdict=REJECT reason=isST_amount_gap appended=0 today_row=0 counted_sum=0 paper=0/30 note=fail_closed', '2026-12-17 09:32 route=slip verdict=REFUSE reason=no_measured_leg exit=none measured_today=0 counted_sum=0 note=fail_closed', '2026-12-17 09:32 route=548 verdict=HOLD reason=no_fresh_disclosure appended=0 counted=0 paper=0/30 note=fail_closed', '2026-12-17 09:32 route=632 verdict=HOLD reason=no_new_signal appended=0 counted=0 paper=0/30 note=fail_closed'] want=['2026-12-17 09:32 route=ledger62 verdict=REJECT reason=isST_amount_gap appended=0 today_row=0 counted_sum=0 paper=0/30 note=fail_closed', '2026-12-17 09:32 route=slip verdict=REFUSE reason=no_measured_leg exit=none measured_today=0 counted_sum=0 note=fail_closed', '2026-12-17 09:32 route=548 verdict=HOLD reason=no_fresh_disclosure appended=0 counted=0 paper=0/30 note=fail_closed', '2026-12-17 09:32 route=632 verdict=HOLD reason=no_new_signal appended=0 counted=0 paper=0/30 note=fail_closed'] PASS
+SCENARIO pos_no_tmp_leftover | got=['trace_2026-12-17_0932.log'] want=['trace_2026-12-17_0932.log'] PASS
+SCENARIO pos_second_write_refused_preserves | got=('refused', 'preexisting_preserve_evidence', True) want=('refused', 'preexisting_preserve_evidence', True) PASS
+SCENARIO pos_crash_before_link_target_absent | got=('refused', False, 1) want=('refused', False, 1) PASS
+SCENARIO pos_preexisting_evidence_preserved | got=('refused', 'unknown writer evidence\n') want=('refused', 'unknown writer evidence\n') PASS
+SCENARIO neg_unarmed | got=('refused', True) want=('refused', True) PASS
+SCENARIO neg_arming_unknown | got=('未核实/NO-GO', True) want=('未核实/NO-GO', True) PASS
+SCENARIO neg_non_trading_day | got=('refused', True) want=('refused', True) PASS
+SCENARIO neg_calendar_unknown | got=('未核实/NO-GO', True) want=('未核实/NO-GO', True) PASS
+SCENARIO neg_wrong_writer | got=('refused', True) want=('refused', True) PASS
+SCENARIO neg_second_writer | got=('refused', True) want=('refused', True) PASS
+SCENARIO neg_empty_writer | got=('refused', True) want=('refused', True) PASS
+SCENARIO neg_early_0931 | got=('refused', True) want=('refused', True) PASS
+SCENARIO neg_late_0940 | got=('refused', True) want=('refused', True) PASS
+SCENARIO neg_date_clock_mismatch | got=('refused', True) want=('refused', True) PASS
+SCENARIO neg_bad_date_format | got=('refused', True) want=('refused', True) PASS
+SCENARIO neg_date_traversal | got=('refused', True) want=('refused', True) PASS
+SCENARIO neg_missing_route_3rows | got=('refused', True) want=('refused', True) PASS
+SCENARIO neg_extra_route_5rows | got=('refused', True) want=('refused', True) PASS
+SCENARIO neg_route_order_swapped | got=('refused', True) want=('refused', True) PASS
+SCENARIO neg_verdict_flipped_pass | got=('refused', True) want=('refused', True) PASS
+SCENARIO neg_counted_one_548 | got=('refused', True) want=('refused', True) PASS
+SCENARIO neg_counted_sum_one_62 | got=('refused', True) want=('refused', True) PASS
+SCENARIO neg_paper_1_of_30 | got=('refused', True) want=('refused', True) PASS
+SCENARIO neg_appended_one | got=('refused', True) want=('refused', True) PASS
+SCENARIO neg_today_row_one | got=('refused', True) want=('refused', True) PASS
+SCENARIO neg_measured_today_one | got=('refused', True) want=('refused', True) PASS
+SCENARIO neg_missing_reason | got=('refused', True) want=('refused', True) PASS
+SCENARIO neg_empty_reason | got=('refused', True) want=('refused', True) PASS
+SCENARIO neg_missing_note | got=('refused', True) want=('refused', True) PASS
+SCENARIO neg_missing_slip_exit | got=('refused', True) want=('refused', True) PASS
+SCENARIO neg_extra_key_order | got=('refused', True) want=('refused', True) PASS
+SCENARIO neg_danger_note_armed_true | got=('refused', True) want=('refused', True) PASS
+SCENARIO neg_placeholder_reason | got=('refused', True) want=('refused', True) PASS
+SCENARIO neg_newline_injection_reason | got=('refused', True) want=('refused', True) PASS
+SCENARIO neg_space_field_injection_note | got=('refused', True) want=('refused', True) PASS
+SCENARIO neg_rows_not_list | got=('refused', True) want=('refused', True) PASS
+SCENARIO pos_source_ledgers_unchanged | got=True want=True PASS
+CHECKS passed=40/40 formal_pass=0
+NOTE 父级是否武装/实际写入方身份与权限/canonical目录/当日交易日历/写入容差/孤儿tmp处置/停用路径: 未核实(本项只副本mock,不武装不真抓不写源账本)
