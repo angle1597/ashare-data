@@ -1,0 +1,119 @@
+SHA GATE PASSED v2
+v2 T=1500 N=3446 window 2021-01-04..2026-11-30
+62 pool baseline=6258 noprice=6969
+FIN codes_with_totalShare=3397 syms=3446 syms_without_fin=49
+MCAP elig_coverage=1.0000 elig_mcap_med_yi=67.7
+ANCHOR5607 small_tercile_n=5448 share=0.8706
+THRESH entry_elig_q20_med_yi=31.4 signal_elig_q20_med_yi=31.4 pool_pooled_q20_yi=16.6 pool_mcap_med_yi=24.5
+FUNNEL stage0_base n=6258 entry_days=1182
+FUNNEL stage1_+mcap5760A n=1722 keep_vs_base=0.2752 removed=4536 entry_days=793
+FUNNEL stage2_+amt5761A20_5000w n=322 keep_vs_stage1=0.1870 keep_vs_base=0.0515 removed_at_stage2=1400 entry_days=197
+FUNNEL alt_order_amt_first n=1019 keep_vs_base=0.1628 then_mcap_n=322 removed_at_mcap=697
+OVERLAP both_pass=322 only_mcap_fail=697 only_amt_fail=1400 both_fail=3839 sum=6258
+FUNNEL amt_1e8_joint n=0 (5761 A20>=1e8 alone=0, joint also empty check)
+PROXY mainboard_EW_index n_stocks_med=3169 lvl_start=1.0251 lvl_end=1.3777 HS300_local=NOT_FOUND proxy_only_unverified
+REGIME_DEF signal_day_ret60=lvl[t-1]/lvl[t-61]-1 up60:>+0.05 down60:<-0.05 flat60:[-0.05,+0.05] descriptive_bins_not_scanned
+ANCHOR5757 base_pool_regime_n up60=1920 flat60=2965 down60=1373
+STAT JOINT_close_cost0.0025 pool_n=322 entry_days=197 cost=0.0025 term_med=1.1396 p10=1.1299 p90=1.1396 trades_med=114 dd_med=-0.0774 seg21-23=1.0000 seg24-26=1.1396 weeks=57 weekly_t=0.96 median_seed=0
+STAT JOINT_close_cost0.005_noslip pool_n=322 entry_days=197 cost=0.0050 term_med=1.0970 p10=1.0892 p90=1.0970 trades_med=114 dd_med=-0.0847 seg21-23=1.0000 seg24-26=1.0970 weeks=57 weekly_t=0.64 median_seed=0
+STAT JOINT_close_cost0.010_withslip_MAIN pool_n=322 entry_days=197 cost=0.0100 term_med=1.0177 p10=1.0134 p90=1.0177 trades_med=114 dd_med=-0.1030 seg21-23=1.0000 seg24-26=1.0177 weeks=57 weekly_t=-0.01 median_seed=0
+ASSERT joint anchors reproduce 5765/5778: cost0.25=1.1396 cost0.5=1.0970 cost1.0=1.0177 OK
+JOINT_REGIME_N up60=140 flat60=156 down60=26
+FLAT entry_days=87 events_per_day=1.79 k_per_day_min=1 k_per_day_max=6 first_entry=2025-03-06 last_entry=2026-09-29 years={2025: 94, 2026: 62}
+FLAT156 actual n=156 mean_net05=0.027399 mean_net10=0.022399 median_net10=0.002251 win10=0.5321 sd=0.151274 p10_net10=-0.070540 p90_net10=0.084272 sum_net10=3.494262
+FLAT151 actual_ex_top5 n=151 mean_net05=0.003694 mean_net10=-0.001306 median_net10=0.001321 win10=0.5166 sd=0.056197 p10_net10=-0.071750 p90_net10=0.071602 sum_net10=-0.197144
+ASSERT flat156 mean_net10=+0.022399 ex_top5_151 mean_net10=-0.001306 reproduce 5778 OK
+TOP5 rank=1 entry=2026-09-10 exit=2026-09-24 net10=0.978111
+TOP5 rank=2 entry=2026-09-09 exit=2026-09-23 net10=0.967058
+TOP5 rank=3 entry=2026-09-08 exit=2026-09-22 net10=0.844159
+TOP5 rank=4 entry=2026-09-04 exit=2026-09-18 net10=0.715519
+TOP5 rank=5 entry=2025-05-27 exit=2025-06-11 net10=0.186559
+TOP5 sum_net10=3.691406 share_of_flat156_sum_net10=1.0564
+FLAT_DAYMEAN actual days=87 mean_net10=0.021663 ex_top5_days=85 mean_net10_ex_top5=-0.009846
+FLAT_YEAR actual year=2025 n=94 mean_net05=0.012146 mean_net10=0.007146 median_net10=0.004643 win10=0.5745 sd=0.059132 p10_net10=-0.059017 p90_net10=0.076111 sum_net10=0.671764
+FLAT_YEAR actual year=2026 n=62 mean_net05=0.050524 mean_net10=0.045524 median_net10=-0.013296 win10=0.4677 sd=0.227847 p10_net10=-0.083483 p90_net10=0.086127 sum_net10=2.822497
+REF5781 flat156_pctile_broad=99.70 joint_elig=100.00 top5_share=1.0564 ex_top5_mean_net10=-0.001306 source=5781_report_output_not_recomputed_here
+WEEK flat156 n=156 weeks=33 weekmean_net10=0.013922 weekly_t=0.685
+WEEK flat151_ex_top5 n=151 weeks=33 weekmean_net10=-0.010318 weekly_t=-1.297
+WEEK top5_only n=5 weeks=3 weekmean_net10=0.610618 weekly_t=2.765
+COSTPOOL cost=0.0025 flat156_mean_net=0.029899 flat151_ex_top5_mean_net=0.006194 top5_mean_net=0.745781
+COSTPOOL cost=0.0050 flat156_mean_net=0.027399 flat151_ex_top5_mean_net=0.003694 top5_mean_net=0.743281
+COSTPOOL cost=0.0100 flat156_mean_net=0.022399 flat151_ex_top5_mean_net=-0.001306 top5_mean_net=0.738281
+SEG seg=2021-23 flat_n=0 mean_net10=nan ex_top5_n=0 mean_net10_ex=nan
+SEG seg=2024-26 flat_n=156 mean_net10=0.022399 ex_top5_n=151 mean_net10_ex=-0.001306
+YEAR_AUDIT year=2021 flat_n=0 top5_n=0 mean_net10=nan ex_top5_n=0 mean_net10_ex=nan median_net10_ex=nan
+YEAR_AUDIT year=2022 flat_n=0 top5_n=0 mean_net10=nan ex_top5_n=0 mean_net10_ex=nan median_net10_ex=nan
+YEAR_AUDIT year=2023 flat_n=0 top5_n=0 mean_net10=nan ex_top5_n=0 mean_net10_ex=nan median_net10_ex=nan
+YEAR_AUDIT year=2024 flat_n=0 top5_n=0 mean_net10=nan ex_top5_n=0 mean_net10_ex=nan median_net10_ex=nan
+YEAR_AUDIT year=2025 flat_n=94 top5_n=1 mean_net10=0.007146 ex_top5_n=93 mean_net10_ex=0.005217 median_net10_ex=0.003800
+YEAR_AUDIT year=2026 flat_n=62 top5_n=4 mean_net10=0.045524 ex_top5_n=58 mean_net10_ex=-0.011765 median_net10_ex=-0.014572
+AUDIT_DEF slot_yuan_nominal=125000 capacity_r=0.02 amount_approx=100*Cf*V_unverified entry_buy=entry_close exit=hold10_defer_if_dnS_or_suspended
+TOP5AUDIT rank=1 code=sh605058 signal=2026-09-09 entry=2026-09-10 exit=2026-09-24 defer_days=0 gross=0.988111 net10=0.978111 net05=0.983111 net025=0.985611
+TOP5AUDIT_PRICE rank=1 code=sh605058 prev_close=29.6400 open=29.5000 high=30.3900 low=29.0300 close=30.2800 open_vs_prev=-0.004723 close_vs_prev=0.021592 luS_entry_close_sealed=0 open_near_limit_approx=0 one_word_entry=0 entry_range_pct=0.046848 close_vs_open=0.026441 isST_entry=0 traded_entry=1
+TOP5AUDIT_AMT rank=1 code=sh605058 amt_entry_yi=1.5120 amt20_signal_yi=0.5694 prior20_mean_yi=0.5694 prior20_median_yi=0.5633 prior20_min_yi=0.4096 prior20_max_yi=1.0433 prior20_traded_days=20 amt_exit_yi=13.4176 mcap_entry_yi=43.2777 vol_entry_lots=49935
+TOP5AUDIT_CAP rank=1 code=sh605058 lot_cost_yuan=3028.00 lots_in_slot125k=41 invested_yuan=124148.00 leftover_yuan=852.00 slot_over_amt_entry=0.000827 slot_over_amt20_signal=0.002195 cap_r2pct_yuan=3024051.49 cap_over_slot=24.1924 same_day_joint_cands=2 same_day_flat_cands=2
+TOP5AUDIT_SLIP rank=1 code=sh605058 extra_additive_cost_to_zero=0.978111 entry_price_slip_to_zero=0.968427 exit_haircut_to_zero=0.491980 hold_lu_sealed_days=7 hold_dn_sealed_days=0 exit_close=60.2000 exit_open=58.0000 exit_dnS=0
+TOP5AUDIT rank=2 code=sh605058 signal=2026-09-08 entry=2026-09-09 exit=2026-09-23 defer_days=0 gross=0.977058 net10=0.967058 net05=0.972058 net025=0.974558
+TOP5AUDIT_PRICE rank=2 code=sh605058 prev_close=28.7300 open=28.8500 high=30.1000 low=28.7700 close=29.6400 open_vs_prev=0.004177 close_vs_prev=0.031674 luS_entry_close_sealed=0 open_near_limit_approx=0 one_word_entry=0 entry_range_pct=0.046229 close_vs_open=0.027383 isST_entry=0 traded_entry=1
+TOP5AUDIT_AMT rank=2 code=sh605058 amt_entry_yi=1.0433 amt20_signal_yi=0.5426 prior20_mean_yi=0.5426 prior20_median_yi=0.5201 prior20_min_yi=0.4096 prior20_max_yi=0.7435 prior20_traded_days=20 amt_exit_yi=12.8321 mcap_entry_yi=42.3630 vol_entry_lots=35198
+TOP5AUDIT_CAP rank=2 code=sh605058 lot_cost_yuan=2964.00 lots_in_slot125k=42 invested_yuan=124488.00 leftover_yuan=512.00 slot_over_amt_entry=0.001198 slot_over_amt20_signal=0.002304 cap_r2pct_yuan=2086546.92 cap_over_slot=16.6924 same_day_joint_cands=1 same_day_flat_cands=1
+TOP5AUDIT_SLIP rank=2 code=sh605058 extra_additive_cost_to_zero=0.967058 entry_price_slip_to_zero=0.957483 exit_haircut_to_zero=0.489140 hold_lu_sealed_days=7 hold_dn_sealed_days=0 exit_close=58.6000 exit_open=52.6300 exit_dnS=0
+TOP5AUDIT rank=3 code=sh605058 signal=2026-09-07 entry=2026-09-08 exit=2026-09-22 defer_days=0 gross=0.854159 net10=0.844159 net05=0.849159 net025=0.851659
+TOP5AUDIT_PRICE rank=3 code=sh605058 prev_close=28.5400 open=28.3900 high=29.2000 low=28.3900 close=28.7300 open_vs_prev=-0.005256 close_vs_prev=0.006657 luS_entry_close_sealed=0 open_near_limit_approx=0 one_word_entry=0 entry_range_pct=0.028531 close_vs_open=0.011976 isST_entry=0 traded_entry=1
+TOP5AUDIT_AMT rank=3 code=sh605058 amt_entry_yi=0.6790 amt20_signal_yi=0.5293 prior20_mean_yi=0.5293 prior20_median_yi=0.5062 prior20_min_yi=0.4096 prior20_max_yi=0.7435 prior20_traded_days=20 amt_exit_yi=13.6339 mcap_entry_yi=41.0624 vol_entry_lots=23635
+TOP5AUDIT_CAP rank=3 code=sh605058 lot_cost_yuan=2873.00 lots_in_slot125k=43 invested_yuan=123539.00 leftover_yuan=1461.00 slot_over_amt_entry=0.001841 slot_over_amt20_signal=0.002361 cap_r2pct_yuan=1358094.68 cap_over_slot=10.8648 same_day_joint_cands=1 same_day_flat_cands=1
+TOP5AUDIT_SLIP rank=3 code=sh605058 extra_additive_cost_to_zero=0.844159 entry_price_slip_to_zero=0.835801 exit_haircut_to_zero=0.455279 hold_lu_sealed_days=6 hold_dn_sealed_days=0 exit_close=53.2700 exit_open=48.5000 exit_dnS=0
+TOP5AUDIT rank=4 code=sh605058 signal=2026-09-03 entry=2026-09-04 exit=2026-09-18 defer_days=0 gross=0.725519 net10=0.715519 net05=0.720519 net025=0.723019
+TOP5AUDIT_PRICE rank=4 code=sh605058 prev_close=27.9300 open=28.0100 high=28.5000 low=27.3000 close=27.4700 open_vs_prev=0.002864 close_vs_prev=-0.016470 luS_entry_close_sealed=0 open_near_limit_approx=0 one_word_entry=0 entry_range_pct=0.043956 close_vs_open=-0.019279 isST_entry=0 traded_entry=1
+TOP5AUDIT_AMT rank=4 code=sh605058 amt_entry_yi=0.4368 amt20_signal_yi=0.5543 prior20_mean_yi=0.5543 prior20_median_yi=0.5201 prior20_min_yi=0.4096 prior20_max_yi=0.9777 prior20_traded_days=20 amt_exit_yi=12.3981 mcap_entry_yi=39.2615 vol_entry_lots=15900
+TOP5AUDIT_CAP rank=4 code=sh605058 lot_cost_yuan=2747.00 lots_in_slot125k=45 invested_yuan=123615.00 leftover_yuan=1385.00 slot_over_amt_entry=0.002862 slot_over_amt20_signal=0.002255 cap_r2pct_yuan=873546.00 cap_over_slot=6.9884 same_day_joint_cands=2 same_day_flat_cands=2
+TOP5AUDIT_SLIP rank=4 code=sh605058 extra_additive_cost_to_zero=0.715519 entry_price_slip_to_zero=0.708434 exit_haircut_to_zero=0.414669 hold_lu_sealed_days=5 hold_dn_sealed_days=0 exit_close=47.4000 exit_open=49.0000 exit_dnS=0
+TOP5AUDIT rank=5 code=sh605118 signal=2025-05-26 entry=2025-05-27 exit=2025-06-11 defer_days=0 gross=0.196559 net10=0.186559 net05=0.191559 net025=0.194059
+TOP5AUDIT_PRICE rank=5 code=sh605118 prev_close=19.3500 open=19.3200 high=19.4500 low=19.0000 close=19.1800 open_vs_prev=-0.001550 close_vs_prev=-0.008786 luS_entry_close_sealed=0 open_near_limit_approx=0 one_word_entry=0 entry_range_pct=0.023684 close_vs_open=-0.007246 isST_entry=0 traded_entry=1
+TOP5AUDIT_AMT rank=5 code=sh605118 amt_entry_yi=0.3540 amt20_signal_yi=0.5736 prior20_mean_yi=0.5736 prior20_median_yi=0.5312 prior20_min_yi=0.3675 prior20_max_yi=0.9787 prior20_traded_days=20 amt_exit_yi=0.8138 mcap_entry_yi=78.7692 vol_entry_lots=18455
+TOP5AUDIT_CAP rank=5 code=sh605118 lot_cost_yuan=1918.00 lots_in_slot125k=65 invested_yuan=124670.00 leftover_yuan=330.00 slot_over_amt_entry=0.003531 slot_over_amt20_signal=0.002179 cap_r2pct_yuan=707933.80 cap_over_slot=5.6635 same_day_joint_cands=3 same_day_flat_cands=3
+TOP5AUDIT_SLIP rank=5 code=sh605118 extra_additive_cost_to_zero=0.186559 entry_price_slip_to_zero=0.184712 exit_haircut_to_zero=0.155913 hold_lu_sealed_days=0 hold_dn_sealed_days=0 exit_close=22.9500 exit_open=23.2200 exit_dnS=0
+TOP5_CODES codes=sh605058,sh605058,sh605058,sh605058,sh605118 distinct_codes=2
+TOP5_OVERLAP pair=1-2 same_code=1 entry_gap_days=1 hold_overlap_days=10
+TOP5_OVERLAP pair=1-3 same_code=1 entry_gap_days=2 hold_overlap_days=9
+TOP5_OVERLAP pair=1-4 same_code=1 entry_gap_days=4 hold_overlap_days=7
+TOP5_OVERLAP pair=1-5 same_code=0 entry_gap_days=317 hold_overlap_days=0
+TOP5_OVERLAP pair=2-3 same_code=1 entry_gap_days=1 hold_overlap_days=10
+TOP5_OVERLAP pair=2-4 same_code=1 entry_gap_days=3 hold_overlap_days=8
+TOP5_OVERLAP pair=2-5 same_code=0 entry_gap_days=316 hold_overlap_days=0
+TOP5_OVERLAP pair=3-4 same_code=1 entry_gap_days=2 hold_overlap_days=9
+TOP5_OVERLAP pair=3-5 same_code=0 entry_gap_days=315 hold_overlap_days=0
+TOP5_OVERLAP pair=4-5 same_code=0 entry_gap_days=313 hold_overlap_days=0
+TOP5_SLOT rank=1 code=sh605058 entry=2026-09-10 selected_seeds=0/30 traded_fac_minus1_med=nan
+TOP5_SLOT rank=2 code=sh605058 entry=2026-09-09 selected_seeds=0/30 traded_fac_minus1_med=nan
+TOP5_SLOT rank=3 code=sh605058 entry=2026-09-08 selected_seeds=0/30 traded_fac_minus1_med=nan
+TOP5_SLOT rank=4 code=sh605058 entry=2026-09-04 selected_seeds=30/30 traded_fac_minus1_med=0.715519
+TOP5_SLOT rank=5 code=sh605118 entry=2025-05-27 selected_seeds=0/30 traded_fac_minus1_med=nan
+TERM JOINT_ex_top5 pool_n=317 entry_days=195 cost=0.0025 term_med=1.0635 p10=1.0616 p90=1.0635 trades_med=113 dd_med=-0.0806 seg21-23=1.0000 seg24-26=1.0635 weeks=57 weekly_t=0.43 median_seed=0
+TERM_YEAR JOINT_ex_top5 cost=0.0025 y2021=1.0000 y2022=1.0000 y2023=1.0000 y2024=0.9989 y2025=1.0769 y2026=0.9887
+TERM_DIFF ex_top5_minus_anchor cost=0.0025 ex_top5_med=1.0635 anchor5781=1.1396 diff=-0.0761 ratio=0.9332
+TERM JOINT_ex_top5 pool_n=317 entry_days=195 cost=0.0050 term_med=1.0254 p10=1.0249 p90=1.0254 trades_med=113 dd_med=-0.0921 seg21-23=1.0000 seg24-26=1.0254 weeks=57 weekly_t=0.02 median_seed=0
+TERM_YEAR JOINT_ex_top5 cost=0.0050 y2021=1.0000 y2022=1.0000 y2023=1.0000 y2024=0.9983 y2025=1.0555 y2026=0.9731
+TERM_DIFF ex_top5_minus_anchor cost=0.0050 ex_top5_med=1.0254 anchor5781=1.0970 diff=-0.0716 ratio=0.9347
+TERM JOINT_ex_top5 pool_n=317 entry_days=195 cost=0.0100 term_med=0.9544 p10=0.9544 p90=0.9566 trades_med=113 dd_med=-0.1139 seg21-23=1.0000 seg24-26=0.9544 weeks=57 weekly_t=-0.81 median_seed=16
+TERM_YEAR JOINT_ex_top5 cost=0.0100 y2021=1.0000 y2022=1.0000 y2023=1.0000 y2024=0.9971 y2025=1.0144 y2026=0.9435
+TERM_DIFF ex_top5_minus_anchor cost=0.0100 ex_top5_med=0.9544 anchor5781=1.0177 diff=-0.0633 ratio=0.9378
+TERM JOINT_ex_rank1_only pool_n=321 entry_days=197 cost=0.0100 term_med=1.0177 p10=1.0134 p90=1.0177 trades_med=114 dd_med=-0.1030 seg21-23=1.0000 seg24-26=1.0177 weeks=57 weekly_t=-0.01 median_seed=0
+TERM_YEAR JOINT_ex_rank1_only cost=0.0100 y2021=1.0000 y2022=1.0000 y2023=1.0000 y2024=0.9971 y2025=1.0144 y2026=1.0061
+TERM_DIFF ex_rank1_only_minus_anchor cost=0.0100 med=1.0177 anchor5781=1.0177 diff=0.0000
+TERM JOINT_ex_rank2_only pool_n=321 entry_days=196 cost=0.0100 term_med=1.0177 p10=1.0134 p90=1.0177 trades_med=114 dd_med=-0.1030 seg21-23=1.0000 seg24-26=1.0177 weeks=57 weekly_t=-0.01 median_seed=0
+TERM_YEAR JOINT_ex_rank2_only cost=0.0100 y2021=1.0000 y2022=1.0000 y2023=1.0000 y2024=0.9971 y2025=1.0144 y2026=1.0061
+TERM_DIFF ex_rank2_only_minus_anchor cost=0.0100 med=1.0177 anchor5781=1.0177 diff=0.0000
+TERM JOINT_ex_rank3_only pool_n=321 entry_days=196 cost=0.0100 term_med=1.0177 p10=1.0134 p90=1.0177 trades_med=114 dd_med=-0.1030 seg21-23=1.0000 seg24-26=1.0177 weeks=57 weekly_t=-0.01 median_seed=0
+TERM_YEAR JOINT_ex_rank3_only cost=0.0100 y2021=1.0000 y2022=1.0000 y2023=1.0000 y2024=0.9971 y2025=1.0144 y2026=1.0061
+TERM_DIFF ex_rank3_only_minus_anchor cost=0.0100 med=1.0177 anchor5781=1.0177 diff=0.0000
+TERM JOINT_ex_rank4_only pool_n=321 entry_days=197 cost=0.0100 term_med=1.0291 p10=1.0236 p90=1.0291 trades_med=114 dd_med=-0.1030 seg21-23=1.0000 seg24-26=1.0291 weeks=57 weekly_t=0.06 median_seed=0
+TERM_YEAR JOINT_ex_rank4_only cost=0.0100 y2021=1.0000 y2022=1.0000 y2023=1.0000 y2024=0.9971 y2025=1.0144 y2026=1.0174
+TERM_DIFF ex_rank4_only_minus_anchor cost=0.0100 med=1.0291 anchor5781=1.0177 diff=0.0114
+TERM JOINT_ex_rank5_only pool_n=321 entry_days=197 cost=0.0100 term_med=1.0177 p10=1.0134 p90=1.0177 trades_med=114 dd_med=-0.1030 seg21-23=1.0000 seg24-26=1.0177 weeks=57 weekly_t=-0.01 median_seed=0
+TERM_YEAR JOINT_ex_rank5_only cost=0.0100 y2021=1.0000 y2022=1.0000 y2023=1.0000 y2024=0.9971 y2025=1.0144 y2026=1.0061
+TERM_DIFF ex_rank5_only_minus_anchor cost=0.0100 med=1.0177 anchor5781=1.0177 diff=0.0000
+NOTE audit only; amount approx 100*Cf*V unverified; open near-limit approx tick unverified; delete-top5 terminal allows same-day substitute candidates into freed slots (not pool-mean deletion); no filter/threshold scan; regime proxy unverified; rolling OOS not run
+ELAPSED_SEC 14.5
+formal_pass=0
+DONE 5786
