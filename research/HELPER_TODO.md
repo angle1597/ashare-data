@@ -6688,8 +6688,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5929. 本批汇总：5925-5928打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5929_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 14:56 5925-5928全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5929_task）
 
 ## 续写 5930-5934（2026-12-17 14:56，实证续批）
-5930. 548同号组a份额序构成：5925 k6 0.7647>k5 0.7097>k7 0.5455>k8 0.5385的a/i格数逐组构成与相邻差分解，只报告不立过滤。交付 research/helper/5930_task/（report.md+run.py+output.txt，按P2固定表）
-5931. 632等h锚水平差构成：5926 A/B/C三锚018/005 PRESS份额与Cook D水平差的逐成本构成，只报分位不立过滤。交付 research/helper/5931_task/（report.md+run.py+output.txt，按P2固定表）
-5932. 62第五小分母格构成：5927之后第五小分母翻转格逐通道构成与前四格对照（事后会计），只报告不立过滤。交付 research/helper/5932_task/（report.md+run.py+output.txt，按P2固定表）
-5933. 三候选纸面腿数日更与HOLD条件复查：三账当日腿数/解除条件逐项实查，只认腿数不回填。交付 research/helper/5933_task/（report.md+run.py+output.txt，按P2固定表）
-5934. 本批汇总：5930-5933打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5934_task/（report.md+run.py+output.txt，按P2固定表）
+5930. 548同号组a份额序构成：5925 k6 0.7647>k5 0.7097>k7 0.5455>k8 0.5385的a/i格数逐组构成与相邻差分解，只报告不立过滤。交付 research/helper/5930_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 15:05 同号序三段差+0.0550/+0.1642/+0.0070占全距24.32%/72.59%/3.09%小—大—小非均匀阶梯,formal_pass=0（5930_task）
+5931. 632等h锚水平差构成：5926 A/B/C三锚018/005 PRESS份额与Cook D水平差的逐成本构成，只报分位不立过滤。交付 research/helper/5931_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 15:05 三锚水平差组间不对称全是R_sse缩放39.321/12.257/20.421 C位置PRESS约49.1%低于h中点,formal_pass=0（5931_task）
+5932. 62第五小分母格构成：5927之后第五小分母翻转格逐通道构成与前四格对照（事后会计），只报告不立过滤。交付 research/helper/5932_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 15:05 第五小分母格B@0.5% G9 cross1.4402反高于第四格1.4076分子五格最大,formal_pass=0（5932_task）
+5933. 三候选纸面腿数日更与HOLD条件复查：三账当日腿数/解除条件逐项实查，只认腿数不回填。交付 research/helper/5933_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 15:05 三账当日仍各0/30 HOLD解除条件无一满足不回填,formal_pass=0（5933_task）
+5934. 本批汇总：5930-5933打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5934_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 15:05 5930-5933全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5934_task）
+
+## 续写 5935-5939（2026-12-17 15:05，实证续批）
+5935. 548同号组三段差Shapley符号构成：5930三段差a/i Shapley符号翻转的格数阈值构成，只报告不立过滤。交付 research/helper/5935_task/（report.md+run.py+output.txt，按P2固定表）
+5936. 632 C锚位置低于中点构成：5931 C PRESS约49.1%/Cook约47.4%低于h中点的逐成本分子分母构成，只报分位不立过滤。交付 research/helper/5936_task/（report.md+run.py+output.txt，按P2固定表）
+5937. 62第六小分母格构成：5932之后第六小分母翻转格逐通道构成与前五格对照（事后会计），只报告不立过滤。交付 research/helper/5937_task/（report.md+run.py+output.txt，按P2固定表）
+5938. 三候选脆弱性统一总表15：并入5930-5932新数更新联合/删后/随机分位/纸面腿数一表，只汇总不新报过线。交付 research/helper/5938_task/（report.md+run.py+output.txt，按P2固定表）
+5939. 本批汇总：5935-5938打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5939_task/（report.md+run.py+output.txt，按P2固定表）
