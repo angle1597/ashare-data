@@ -6661,8 +6661,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5909. 本批汇总：5905-5908打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5909_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 14:14 5905-5908全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5909_task）
 
 ## 续写 5910-5914（2026-12-17 14:14，实证续批）
-5910. 548 k5格点距31构成：5905 k5 |add|格点距31全链最大的a/i/b构成与净/毛1.0000同号组对照，只报告不立过滤。交付 research/helper/5910_task/（report.md+run.py+output.txt，按P2固定表）
-5911. 632 58660018留一残差构成：5906留一残差-1.2663/-1.2599/-1.4526pp的逐成本构成与SSE份额对照，只报分位不立过滤。交付 research/helper/5911_task/（report.md+run.py+output.txt，按P2固定表）
-5912. 62 cross逐格构成：5907 cross翻转1.0883~20.2472与未翻转0.3475~0.5743的逐格构成（事后会计），只报告不立过滤。交付 research/helper/5912_task/（report.md+run.py+output.txt，按P2固定表）
-5913. 三候选纸面腿数日更与HOLD条件复查：三账当日腿数/解除条件逐项实查，只认腿数不回填。交付 research/helper/5913_task/（report.md+run.py+output.txt，按P2固定表）
-5914. 本批汇总：5910-5913打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5914_task/（report.md+run.py+output.txt，按P2固定表）
+5910. 548 k5格点距31构成：5905 k5 |add|格点距31全链最大的a/i/b构成与净/毛1.0000同号组对照，只报告不立过滤。交付 research/helper/5910_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 14:25 k5格点距31=a22格+i9格同号无对消交互抵消率1.0323同号组最高b=-0.3333,formal_pass=0（5910_task）
+5911. 632 58660018留一残差构成：5906留一残差-1.2663/-1.2599/-1.4526pp的逐成本构成与SSE份额对照，只报分位不立过滤。交付 research/helper/5911_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 14:25 58660018留一残差放大1.3897/1.3998/1.5092 h约3/4源q95 SSE份额约34%第1 Bonferroni封顶p=1,formal_pass=0（5911_task）
+5912. 62 cross逐格构成：5907 cross翻转1.0883~20.2472与未翻转0.3475~0.5743的逐格构成（事后会计），只报告不立过滤。交付 research/helper/5912_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 14:25 cross分离由分母决定分子重叠分母不重叠翻转1.0883~20.2472 vs未翻转0.3475~0.5743事后会计,formal_pass=0（5912_task）
+5913. 三候选纸面腿数日更与HOLD条件复查：三账当日腿数/解除条件逐项实查，只认腿数不回填。交付 research/helper/5913_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 14:25 三账纸面腿数各0/30 HOLD解除条件无一满足不回填,formal_pass=0（5913_task）
+5914. 本批汇总：5910-5913打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5914_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 14:25 5910-5913全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5914_task）
+
+## 续写 5915-5919（2026-12-17 14:25，实证续批）
+5915. 548 k5交互过冲构成：5910 k5抵消率1.0323过冲0.0323与全链各组抵消率/过冲对照终点判定，只报告不立过滤。交付 research/helper/5915_task/（report.md+run.py+output.txt，按P2固定表）
+5916. 632 h最高组58660005构成：5911 h第1组58660005的残差/留一/SSE份额与58660018对照，只报分位不立过滤。交付 research/helper/5916_task/（report.md+run.py+output.txt，按P2固定表）
+5917. 62 cross小分母格构成：5912分母最小翻转格B@0.25% G9分母-0.44pp的逐通道构成与次小分母格对照（事后会计），只报告不立过滤。交付 research/helper/5917_task/（report.md+run.py+output.txt，按P2固定表）
+5918. 三候选脆弱性统一总表13：并入5910-5912新数更新联合/删后/随机分位/纸面腿数一表，只汇总不新报过线。交付 research/helper/5918_task/（report.md+run.py+output.txt，按P2固定表）
+5919. 本批汇总：5915-5918打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5919_task/（report.md+run.py+output.txt，按P2固定表）
