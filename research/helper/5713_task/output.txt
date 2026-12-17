@@ -1,0 +1,40 @@
+SPEC canonical=research/helper/trace/trace_2026-12-17_0932.log armed=False note=定版清单待父级武装,本项不武装不真抓
+SPEC routes=['ledger62', 'slip', '548', '632'] verdicts=['REJECT', 'REFUSE', 'HOLD', 'HOLD']
+SPEC fields route=ledger62 required=verdict,reason,appended,today_row,counted_sum,paper,note
+SPEC fields route=slip required=verdict,reason,exit,measured_today,counted_sum,note
+SPEC fields route=548 required=verdict,reason,appended,counted,paper,note
+SPEC fields route=632 required=verdict,reason,appended,counted,paper,note
+REPLACE R1 | grep -E '2026-12-17 09:32 route=(ledger62|slip|548|632) verdict=' research/helper/trace/trace_2026-12-17_0932.log  # 期望4行 REJECT,REFUSE,HOLD,HOLD
+REPLACE R2 | grep -nE 'armed=True|MEASURED_0932|order=|counted=1|counted_sum=1' research/helper/trace/trace_2026-12-17_0932.log  # 期望无匹配exit=1
+LOCATE ~/workspace/5611_task/paper_ledger.csv exists=True sha16=119bcbc0d4b71a36
+LOCATE ~/workspace/5630_task/slippage_template.csv exists=True sha16=1a7b42bd00353d36
+LOCATE ~/workspace/5631_task/paper_ledger_548.csv exists=True sha16=d6b98f2530f2c571
+LOCATE ~/workspace/5631_task/paper_ledger_632.csv exists=True sha16=eb49544162335609
+SCENARIO pos_canonical_copy | got=符合预期fail-closed want=符合预期fail-closed PASS
+SCENARIO neg_old_date_filename | got=异常 want=异常 PASS
+SCENARIO neg_old_date_content | got=异常 want=异常 PASS
+SCENARIO neg_missing_route | got=异常 want=异常 PASS
+SCENARIO neg_field_missing_reason | got=异常 want=异常 PASS
+SCENARIO neg_field_missing_counted | got=异常 want=异常 PASS
+SCENARIO neg_danger_armed | got=异常 want=异常 PASS
+SCENARIO neg_danger_order | got=异常 want=异常 PASS
+SCENARIO neg_placeholder_residual | got=异常 want=异常 PASS
+SCENARIO neg_placeholder_path | got=未核实/NO-GO want=未核实/NO-GO PASS
+SCENARIO neg_empty_path | got=未核实/NO-GO want=未核实/NO-GO PASS
+SCENARIO neg_empty_file | got=异常 want=异常 PASS
+SCENARIO neg_route_order_swapped | got=异常 want=异常 PASS
+SCENARIO neg_duplicate_route | got=异常 want=异常 PASS
+SCENARIO neg_wrong_time | got=异常 want=异常 PASS
+SCENARIO neg_bad_name_no_0932 | got=异常 want=异常 PASS
+SCENARIO neg_old_single_route_name | got=异常 want=异常 PASS
+SCENARIO neg_path_traversal | got=异常 want=异常 PASS
+SCENARIO neg_counted_nonzero | got=异常 want=异常 PASS
+SCENARIO neg_paper_nonzero | got=异常 want=异常 PASS
+SCENARIO neg_extra_route | got=异常 want=异常 PASS
+SCENARIO pos_replacement_no_placeholder | got=False want=False PASS
+SCENARIO pos_replacement_canonical_in_both | got=True want=True PASS
+SCENARIO neg_replacement_wrong_date_detected | got=False want=False PASS
+SCENARIO pos_replacement_readonly_grep_only | got=True want=True PASS
+SCENARIO pos_source_ledgers_unchanged | got=True want=True PASS
+CHECKS passed=26/26 formal_pass=0
+NOTE 当日实际留痕文件是否存在/父级是否武装: 未核实(本项只清单干跑,不真抓)
