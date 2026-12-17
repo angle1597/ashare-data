@@ -1,0 +1,23 @@
+NOW 2026-12-17 08:30:18 Asia/Shanghai today=2026-12-17 trace_file_path=未核实(只定位不武装不真抓)
+LOCATE ledger ledger62 /home/hatch/workspace/5611_task/paper_ledger.csv exists=True size=1201
+LOCATE ledger slip /home/hatch/workspace/5630_task/slippage_template.csv exists=True size=2624
+LOCATE ledger 548 /home/hatch/workspace/5631_task/paper_ledger_548.csv exists=True size=802
+LOCATE ledger 632 /home/hatch/workspace/5631_task/paper_ledger_632.csv exists=True size=839
+CHECK ledgers_local_4of4_exist PASS 
+LOCATE trace_candidate /home/hatch/workspace/goals/goal-4/hidden_files/helper-286/paper/paper62_2026-12-08_0932.log date_in_name=False
+LOCATE trace_candidates_total=1 today_named=0
+CHECK no_today_named_trace_file_in_scopes PASS 当日命名留痕文件在限定范围未找到(旧命名样本见report)
+LOCATE route_verdict_text_hits=['5698_task/output.txt', '5698_task/report.md', '5698_task/run.py', '5703_task/output.txt', '5703_task/run.py']
+CHECK route_verdict_only_in_5698_5703_templates PASS 
+SUBSTITUTE positive 已替换且文件存在 cmds=[('C06', "grep -E '2026-12-17 09:32 route=(ledger62|slip|548|632) verdict=' /tmp/tmp_em3fb8j/trace_fixture_copy.log"), ('C08', "grep -nE 'armed=True|MEASURED_0932|order=|counted=1|counted_sum=1' /tmp/tmp_em3fb8j/trace_fixture_copy.log")]
+CHECK substitute_positive_no_placeholder_left PASS 
+CHECK substituted_cmds_readonly PASS 
+SCENARIO pos_fixture_copy path=/tmp/tmp_em3fb8j/trace_fixture_copy.log -> 符合预期fail-closed expect_prefix=符合预期fail-closed PASS
+SCENARIO neg_nonexistent_path path=/tmp/tmp_em3fb8j/no_such_trace_2026-12-17.log -> 未核实/NO-GO(路径不存在,按5703判定表异常:路不齐) expect_prefix=未核实/NO-GO PASS
+SCENARIO neg_placeholder_unreplaced path=<TRACE_FILE未核实> -> 未核实/NO-GO(占位未替换) expect_prefix=未核实/NO-GO PASS
+SCENARIO neg_empty_path path= -> 未核实/NO-GO(占位未替换) expect_prefix=未核实/NO-GO PASS
+SCENARIO neg_partial_routes path=/tmp/tmp_em3fb8j/partial.log -> 异常(留痕路不齐或verdict偏离 routes=['ledger62'] verdicts=['REJECT']) expect_prefix=异常 PASS
+SCENARIO neg_old_date_log_as_today path=/home/hatch/workspace/goals/goal-4/hidden_files/helper-286/paper/paper62_2026-12-08_0932.log -> 异常(留痕路不齐或verdict偏离 routes=[] verdicts=[]) expect_prefix=异常 PASS
+CHECK scenarios_all_pass PASS 6/6
+FUNNEL checks=6 passed=6/6 ledgers_local=4/4 trace_today_named=0 scenarios=6 paper=0/30
+armed_ever=False live_fetched=False source_written=False order=none trace_file_path=未核实(本地限定范围+仓库试探均未找到当日四路留痕文件) formal_pass=0
