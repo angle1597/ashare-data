@@ -1,0 +1,42 @@
+== 清单现状 (当前证据) ==
+  段A 探活前门: 14项 design=2 unverified=4 missing=8 -> NO-GO 缺:A1,A2,A3,A4,A5,A6,A7,A8,A9,A10,A11,A12,A13,A14
+  段B 探活后parser门: 7项 design=0 unverified=7 missing=0 -> NO-GO 缺:B1,B2,B3,B4,B5,B6,B7
+  段C 首批50门: 5项 design=1 unverified=1 missing=3 -> NO-GO 缺:C1,C2,C3,C4,C5
+  合计 26项; 真实核实证据 0项; formal_pass=0
+== 正对照: 门逻辑非写死 ==
+  [PASS] 段A全核实->GO 
+  [PASS] 段B全核实->GO 
+  [PASS] 段C全核实->GO 
+  [PASS] 仅A全过->B仍NO-GO(探活成功≠parser已验) 
+  [PASS] A+B全过->C仍NO-GO(首批50另行放行) 
+  [PASS] design状态不算核实(A6/A7/C4在册仍NO-GO) 
+== 负对照: 任一blocker缺证据即NO-GO (逐项翻转) ==
+  [PASS] 逐项去掉1项证据->26/26全NO-GO且恰报该项 []
+== 单只探活计划校验 正/负对照 ==
+  [PASS] 合规探活计划->通过校验(仅计划形状, 非放行) 
+  [PASS] 负对照[两只探活]->拒绝 symbols_not_exactly_batch50_head
+  [PASS] 负对照[换非首只]->拒绝 symbols_not_exactly_batch50_head
+  [PASS] 负对照[请求上限2]->拒绝 max_requests_not_1
+  [PASS] 负对照[自动重试1]->拒绝 retries_not_0
+  [PASS] 负对照[并发2]->拒绝 concurrency_not_1
+  [PASS] 负对照[无放行]->拒绝 no_approval
+  [PASS] 负对照[未查kill-switch]->拒绝 kill_switch_unchecked
+  [PASS] 负对照[trace无fsync]->拒绝 trace_not_fsync
+  [PASS] 负对照[共用batch50目录]->拒绝 not_isolated_from_batch50
+  [PASS] 负对照[盘中探活]->拒绝 not_after_close
+  [PASS] 负对照[跟随重定向]->拒绝 redirect_follow_on
+  [PASS] 负对照[关TLS校验]->拒绝 tls_verify_off
+  [PASS] 负对照[头带令牌]->拒绝 secrets_in_headers
+  [PASS] 负对照[timeout未定]->拒绝 timeout_not_explicit
+  [PASS] 负对照[无体积上限]->拒绝 body_cap_not_1mb
+  [PASS] 负对照[403换端点重试]->拒绝 circuit_disposition_wrong
+  [PASS] 负对照[500跳过继续]->拒绝 non200_disposition_wrong
+  [PASS] 负对照[探活计入batch成功]->拒绝 probe_counts_as_batch_success
+== 探活结果处置定版 (计划层) ==
+  200且parser段B全过: 隔离fixture定版parser -> 申请段C, 不自动开首批50
+  200但parser任一不过: 停; 人工对齐映射改版后复验fixture, 不再发请求补探
+  403/429: 停; 不重试/不换端点/不换头, 冷却与复核后另行决定
+  其余非200/超时/断连/空/畸形/超大: FetchHalt整停(5725), 人工复核
+  [PASS] 处置表4类齐全且无自动重试/扩围 
+
+27/27 PASS formal_pass=0 verdict=NO-GO(探活前门A段未过, 不真抓)
