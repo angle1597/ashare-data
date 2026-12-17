@@ -6730,8 +6730,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5959. 本批汇总：5955-5958打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5959_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 15:50 5955-5958全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5959_task）
 
 ## 续写 5960-5964（2026-12-17 15:50，实证续批）
-5960. 548压缩比序与段差份额序构成：5955压缩比3.6849/4.8273/6.0286对段差份额24.31%/72.59%/3.09%的序对照与两正段压缩比差分解，只报告不立过滤。交付 research/helper/5960_task/（report.md+run.py+output.txt，按P2固定表）
-5961. 632中档峰对数步净额构成：5956对数步+0.010443/-0.011242净-0.000799的毛/净与峰高对端点漂移倍数构成，只报分位不立过滤。交付 research/helper/5961_task/（report.md+run.py+output.txt，按P2固定表）
-5962. 62双曲线斜率构成：5957份额=100/(净/毛)在两反号对净/毛0.7597/0.0849处斜率与净/毛扰动敏感性（事后会计），只报告不立过滤。交付 research/helper/5962_task/（report.md+run.py+output.txt，按P2固定表）
-5963. 三候选纸面腿数日更与HOLD条件复查：三账当日腿数/解除条件逐项实查，只认腿数不回填。交付 research/helper/5963_task/（report.md+run.py+output.txt，按P2固定表）
-5964. 本批汇总：5960-5963打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5964_task/（report.md+run.py+output.txt，按P2固定表）
+5960. 548压缩比序与段差份额序构成：5955压缩比3.6849/4.8273/6.0286对段差份额24.31%/72.59%/3.09%的序对照与两正段压缩比差分解，只报告不立过滤。交付 research/helper/5960_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 16:05 压缩比序与段差份额序Spearman=-0.5000两正段差对数和差项占89.80%,formal_pass=0（5960_task）
+5961. 632中档峰对数步净额构成：5956对数步+0.010443/-0.011242净-0.000799的毛/净与峰高对端点漂移倍数构成，只报分位不立过滤。交付 research/helper/5961_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 16:05 对数步毛/净27.14倍峰高为端点漂移13.64倍 Bonferroni封顶p=1,formal_pass=0（5961_task）
+5962. 62双曲线斜率构成：5957份额=100/(净/毛)在两反号对净/毛0.7597/0.0849处斜率与净/毛扰动敏感性（事后会计），只报告不立过滤。交付 research/helper/5962_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 16:05 双曲线斜率-173.28对-13886.21pp/单位比80.14倍弹性同-1事后会计,formal_pass=0（5962_task）
+5963. 三候选纸面腿数日更与HOLD条件复查：三账当日腿数/解除条件逐项实查，只认腿数不回填。交付 research/helper/5963_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 16:05 三账纸面各0/30 HOLD解除条件无一满足不回填,formal_pass=0（5963_task）
+5964. 本批汇总：5960-5963打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5964_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 16:05 5960-5963全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5964_task）
+
+## 续写 5965-5969（2026-12-17 16:05，实证续批）
+5965. 548两正段和差/极差差倍数构成：5960 k7-k8和差为k6-k5的1.5559倍、极差差0.9511倍的逐项构成与中段对照，只报告不立过滤。交付 research/helper/5965_task/（report.md+run.py+output.txt，按P2固定表）
+5966. 632对数步抵消与峰高关系构成：5961净/毛0.0368与峰高/漂移13.64倍的函数关系逐项构成，只报分位不立过滤。交付 research/helper/5966_task/（report.md+run.py+output.txt，按P2固定表）
+5967. 62双曲线曲率构成：5962二阶导200/x³在两反号对的比值与dx=±0.01曲率差不对称构成（事后会计），只报告不立过滤。交付 research/helper/5967_task/（report.md+run.py+output.txt，按P2固定表）
+5968. 三候选脆弱性统一总表18：并入5960-5962新数更新联合/删后/随机分位/纸面腿数一表，只汇总不新报过线。交付 research/helper/5968_task/（report.md+run.py+output.txt，按P2固定表）
+5969. 本批汇总：5965-5968打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5969_task/（report.md+run.py+output.txt，按P2固定表）
