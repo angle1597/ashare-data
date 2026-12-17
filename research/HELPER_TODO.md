@@ -6455,5 +6455,12 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5760. 小市值剔除检验：剔除后20%市值后终值，防止微盘幻觉。交付 research/helper/5760_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:37 剔全主板市值后20%删72.5%候选终值2.7307降至1.4336微盘依赖成立不立过滤,formal_pass=0（5760_task）
 5761. 成交额门槛检验：日均成交额≥5000万/1亿门槛下终值。交付 research/helper/5761_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:37 成交额≥1亿剩0笔≥5000万剩16.28%终值降至1.2294绝对门槛不可行,formal_pass=0（5761_task）
 5762. 换手与持仓天数分布：平均持仓日、年换手次数、成本占毛收益比例。交付 research/helper/5762_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:37 持仓均值10.0129日年往返160.43笔成本占毛盈亏37.67%,formal_pass=0（5762_task）
-5763. 实证转向复盘：过去20批中真正产生新数字的项占比，套娃审计类项暂停，列出下批应做的3个实证方向。交付 research/helper/5763_task/（report.md+run.py+output.txt，按P2固定表）
-5764. 本批汇总：5743-5763打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5764_task/（report.md+run.py+output.txt，按P2固定表）
+5763. 实证转向复盘：过去20批中真正产生新数字的项占比，套娃审计类项暂停，列出下批应做的3个实证方向。交付 research/helper/5763_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:40 过去20批新数字24%套娃62%暂停下批三方向可成交性联合/纸面30腿/2026衰减真OOS,formal_pass=0（5763_task）
+5764. 本批汇总：5743-5763打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5764_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:40 5743-5763全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5764_task）
+
+## 续写 5765-5769（2026-12-17 09:40，5763三方向实证）
+5765. 62可成交性联合约束重算：微盘剔除/成交额/容量截断/滑点四约束一并施加的终值与漏斗，只报脚本输出不改冻结。交付 research/helper/5765_task/（report.md+run.py+output.txt，按P2固定表）
+5766. 纸面30腿积累路径实证：三账0/30下解除HOLD的最短可核路径与逐日腿数计数表，只认腿数不回填。交付 research/helper/5766_task/（report.md+run.py+output.txt，按P2固定表）
+5767. 2026衰减归因：62在2026子乘积0.9298的月份/候选量/市场状态归因，只报告不立过滤。交付 research/helper/5767_task/（report.md+run.py+output.txt，按P2固定表）
+5768. 真OOS预注册协议：62/548/632冻结规则的样本外起止/判据/kill线预注册文本，不新扫阈值。交付 research/helper/5768_task/（report.md+run.py+output.txt，按P2固定表）
+5769. 本批汇总：5765-5768打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5769_task/（report.md+run.py+output.txt，按P2固定表）
