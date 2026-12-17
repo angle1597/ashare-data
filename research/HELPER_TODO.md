@@ -6884,8 +6884,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 6069. 本批汇总：6065-6068打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6069_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 18:59 6065-6068全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（6069_task）
 
 ## 续写 6070-6074（2026-12-17 18:59，实证续批）
-6070. 548差-1/4对h敏感构成：6065差-0.2500在h=0.005/0.01/0.02下是否恒定与偶阶项比变化的逐项构成，只报告不立过滤。交付 research/helper/6070_task/（report.md+run.py+output.txt，按P2固定表）
-6071. 632同式两处差对m构成：6066两式差恒0在m=2..5的逐项构成与独立自由度计数，只报分位不立过滤。交付 research/helper/6071_task/（report.md+run.py+output.txt，按P2固定表）
-6072. 62十七阶残差构成：6067含十七阶后残差约4.481196e-38/6.774598e-21与十八阶项+0.00031429r大¹⁸构成（事后会计），只报告不立过滤。交付 research/helper/6072_task/（report.md+run.py+output.txt，按P2固定表）
-6073. 三候选纸面腿数日更与HOLD条件复查：三账当日腿数/解除条件逐项实查，只认腿数不回填。交付 research/helper/6073_task/（report.md+run.py+output.txt，按P2固定表）
-6074. 本批汇总：6070-6073打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6074_task/（report.md+run.py+output.txt，按P2固定表）
+6070. 548差-1/4对h敏感构成：6065差-0.2500在h=0.005/0.01/0.02下是否恒定与偶阶项比变化的逐项构成，只报告不立过滤。交付 research/helper/6070_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 19:10 差-0.2500在h三档恒定偶阶项比85065.2359/21266.3090/5316.5772 asym恒2.000000,formal_pass=0（6070_task）
+6071. 632同式两处差对m构成：6066两式差恒0在m=2..5的逐项构成与独立自由度计数，只报分位不立过滤。交付 research/helper/6071_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 19:10 两式差m=2..5恒0同为1/m独立自由度1份实际m未核实不放松,formal_pass=0（6071_task）
+6072. 62十七阶残差构成：6067含十七阶后残差约4.481196e-38/6.774598e-21与十八阶项+0.00031429r大¹⁸构成（事后会计），只报告不立过滤。交付 research/helper/6072_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 19:10 十七阶残差由十八阶项主导98.7788%/89.0631%含十八阶后5.472429e-40/7.409334e-22事后会计,formal_pass=0（6072_task）
+6073. 三候选纸面腿数日更与HOLD条件复查：三账当日腿数/解除条件逐项实查，只认腿数不回填。交付 research/helper/6073_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 19:10 三账实查纸面各0/30 isST缺口22336行至2026-12-17 HOLD不回填,formal_pass=0（6073_task）
+6074. 本批汇总：6070-6073打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6074_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 19:10 6070-6073全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（6074_task）
+
+## 续写 6075-6079（2026-12-17 19:10，实证续批）
+6075. 548 up/down对h构成：6070 up=2(1+r)/h+1、down=2(1+r)/h-1在h三档的逐项构成与asym恒2关系，只报告不立过滤。交付 research/helper/6075_task/（report.md+run.py+output.txt，按P2固定表）
+6076. 632同式差导数对m构成：6071两式对m导数同为-1/m²在m=2..5的逐项构成与差导数恒0，只报分位不立过滤。交付 research/helper/6076_task/（report.md+run.py+output.txt，按P2固定表）
+6077. 62十八阶残差构成：6072含十八阶后残差约5.472429e-40/7.409334e-22与十九阶项+0.00029155r大¹⁹构成（事后会计），只报告不立过滤。交付 research/helper/6077_task/（report.md+run.py+output.txt，按P2固定表）
+6078. 三候选脆弱性统一总表29：并入6070-6072新数更新联合/删后/随机分位/纸面腿数一表，只汇总不新报过线。交付 research/helper/6078_task/（report.md+run.py+output.txt，按P2固定表）
+6079. 本批汇总：6075-6078打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6079_task/（report.md+run.py+output.txt，按P2固定表）
