@@ -6386,8 +6386,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5707. 本批汇总：5703-5706打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5707_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 08:24 5703-5706全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5707_task）
 
 ## 续写 5708-5712（2026-12-17 08:24，实证续批）
-5708. 09:32留痕文件路径定位实证：5703未核实项留痕文件实际路径/命名在本地与仓库只读定位，找不到明说，判定表路径占位替换副本干跑，只定位不武装不真抓。交付 research/helper/5708_task/（report.md+run.py+output.txt，按P2固定表）
-5709. 巨潮带锚正则合并14样本汇总审计：5694+5699共14只命中/误抽/公告-起始日差合并统计与句式覆盖边界，只审计不改模式不回填，403/429立停。交付 research/helper/5709_task/（report.md+run.py+output.txt，按P2固定表）
-5710. 腾讯3缺口修复补丁合入前验收：5705副本修复对5695源的合入清单/回滚/冲突核对，只验收不合入不真抓不全量。交付 research/helper/5710_task/（report.md+run.py+output.txt，按P2固定表）
-5711. 632核对表12缺口修复模板副本干跑：5706十二条缺口逐条补字段/孤儿行处置的模板副本与机检复跑，只模板不dispatch不回填。交付 research/helper/5711_task/（report.md+run.py+output.txt，按P2固定表）
-5712. 本批汇总：5708-5711打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5712_task/（report.md+run.py+output.txt，按P2固定表）
+5708. 09:32留痕文件路径定位实证：5703未核实项留痕文件实际路径/命名在本地与仓库只读定位，找不到明说，判定表路径占位替换副本干跑，只定位不武装不真抓。交付 research/helper/5708_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 08:36 当日09:32留痕路径本地+仓库均未找到明说未核实占位干跑6/6,formal_pass=0（5708_task）
+5709. 巨潮带锚正则合并14样本汇总审计：5694+5699共14只命中/误抽/公告-起始日差合并统计与句式覆盖边界，只审计不改模式不回填，403/429立停。交付 research/helper/5709_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 08:36 带锚正则合并14样本命中14/14误抽0/14边界沪市2022-2026只审计,formal_pass=0（5709_task）
+5710. 腾讯3缺口修复补丁合入前验收：5705副本修复对5695源的合入清单/回滚/冲突核对，只验收不合入不真抓不全量。交付 research/helper/5710_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 08:36 腾讯3缺口合入前验收46/46非drop-in12冲突只验收未合入,formal_pass=0（5710_task）
+5711. 632核对表12缺口修复模板副本干跑：5706十二条缺口逐条补字段/孤儿行处置的模板副本与机检复跑，只模板不dispatch不回填。交付 research/helper/5711_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 08:36 632核对表12缺口修复模板缺口0机检14/14负对照12/12只模板,formal_pass=0（5711_task）
+5712. 本批汇总：5708-5711打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5712_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 08:36 5708-5711全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5712_task）
+
+## 续写 5713-5717（2026-12-17 08:36，实证续批）
+5713. 09:32留痕命名规范定版清单实证：5708未找到当日留痕后定版路径/命名/四路字段与事后真查替换清单副本干跑，只清单不武装不真抓不写源账本。交付 research/helper/5713_task/（report.md+run.py+output.txt，按P2固定表）
+5714. 巨潮带锚正则深市样本外小闭环：5709边界外新抽未用深市级别变更样本验带锚起始日命中/误抽，403/429立停，只审计不改模式不回填。交付 research/helper/5714_task/（report.md+run.py+output.txt，按P2固定表）
+5715. 腾讯3缺口合入版整体副本组装干跑：5710十二冲突逐项处置组装合入版副本mock全量干跑，只副本不合入源不真抓不全量。交付 research/helper/5715_task/（report.md+run.py+output.txt，按P2固定表）
+5716. 632修复模板采纳前验收实证：5711修复副本对5701原模板差异清单/回滚/采纳条件机检，只验收不dispatch不回填。交付 research/helper/5716_task/（report.md+run.py+output.txt，按P2固定表）
+5717. 本批汇总：5713-5716打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5717_task/（report.md+run.py+output.txt，按P2固定表）
