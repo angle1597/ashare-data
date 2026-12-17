@@ -1,0 +1,57 @@
+SHA GATE PASSED v2
+v2 T=1500 N=3446 window 2021-01-04..2026-11-30
+/home/hatch/workspace/goals/goal-4/hidden_files/helper-loop/5765_task/run.py:51: RuntimeWarning: All-NaN slice encountered
+  hi60 = np.full_like(C, np.nan); hi60[59:] = np.nanmax(sw(Hf, 60, axis=0), axis=2)
+62 pool baseline=6258 noprice=6969
+FIN codes_with_totalShare=3397 syms=3446 syms_without_fin=49
+MCAP elig_coverage=1.0000 elig_mcap_med_yi=67.7
+ANCHOR5607 small_tercile_n=5448 share=0.8706
+THRESH entry_elig_q20_med_yi=31.4 signal_elig_q20_med_yi=31.4 pool_pooled_q20_yi=16.6 pool_mcap_med_yi=24.5
+FUNNEL stage0_base n=6258 entry_days=1182
+FUNNEL stage1_+mcap5760A n=1722 keep_vs_base=0.2752 removed=4536 entry_days=793
+FUNNEL stage2_+amt5761A20_5000w n=322 keep_vs_stage1=0.1870 keep_vs_base=0.0515 removed_at_stage2=1400 entry_days=197
+FUNNEL alt_order_amt_first n=1019 keep_vs_base=0.1628 then_mcap_n=322 removed_at_mcap=697
+OVERLAP both_pass=322 only_mcap_fail=697 only_amt_fail=1400 both_fail=3839 sum=6258
+FUNNEL amt_1e8_joint n=0 (5761 A20>=1e8 alone=0, joint also empty check)
+== anchors: single constraints reproduce predecessors ==
+STAT ANCHOR_base_close_cost0.5 pool_n=6258 entry_days=1182 cost=0.0050 A_wan=None r=None slip_open=None term_med=2.7307 p10=2.1614 p90=3.7849 trades_med=911 dd_med=-0.2797 trunc_share_med=0.0000 invested_frac_med=1.0000 seg21-23=1.5217 seg24-26=1.7811 weeks=260 weekly_t=1.87 median_seed=21
+STAT ANCHOR_mcap_only5760A pool_n=1722 entry_days=793 cost=0.0050 A_wan=None r=None slip_open=None term_med=1.4336 p10=1.3322 p90=1.5417 trades_med=522 dd_med=-0.1726 trunc_share_med=0.0000 invested_frac_med=1.0000 seg21-23=1.2051 seg24-26=1.1927 weeks=214 weekly_t=0.99 median_seed=4
+STAT ANCHOR_amt_only5761A20_5000w pool_n=1019 entry_days=372 cost=0.0050 A_wan=None r=None slip_open=None term_med=1.2294 p10=1.1271 p90=1.3561 trades_med=260 dd_med=-0.1746 trunc_share_med=0.0000 invested_frac_med=1.0000 seg21-23=1.0000 seg24-26=1.2294 weeks=86 weekly_t=0.86 median_seed=29
+STAT ANCHOR_cap_only5751_A500_r2 pool_n=6258 entry_days=1182 cost=0.0050 A_wan=500.0 r=0.02 slip_open=None term_med=1.9426 p10=1.6203 p90=2.2556 trades_med=911 dd_med=-0.1867 trunc_share_med=0.6546 invested_frac_med=0.7163 seg21-23=1.2437 seg24-26=1.5393 weeks=263 weekly_t=1.46 median_seed=27
+STAT ANCHOR_cap_only5751_A500_r5 pool_n=6258 entry_days=1182 cost=0.0050 A_wan=500.0 r=0.05 slip_open=None term_med=2.6819 p10=2.0003 p90=3.0217 trades_med=911 dd_med=-0.2375 trunc_share_med=0.2434 invested_frac_med=0.9257 seg21-23=1.4558 seg24-26=1.7313 weeks=260 weekly_t=2.24 median_seed=4
+STAT ANCHOR_slip_only5750B_open0.5+cost0.5 pool_n=6258 entry_days=1182 cost=0.0050 A_wan=None r=None slip_open=0.005 term_med=1.4851 p10=1.1488 p90=2.0821 trades_med=911 dd_med=-0.3783 trunc_share_med=0.0000 invested_frac_med=1.0000 seg21-23=1.1657 seg24-26=1.3137 weeks=262 weekly_t=0.25 median_seed=25
+STAT ANCHOR_cost_only5750A_cost1.0 pool_n=6258 entry_days=1182 cost=0.0100 A_wan=None r=None slip_open=None term_med=1.5725 p10=1.2294 p90=2.1569 trades_med=911 dd_med=-0.3617 trunc_share_med=0.0000 invested_frac_med=1.0000 seg21-23=1.1533 seg24-26=1.3421 weeks=262 weekly_t=0.32 median_seed=13
+ASSERT all single-constraint anchors reproduce 5760/5761/5751/5750 OK
+== sequential ladder (order-dependent attribution, NOT additive) ==
+STAT L0_base pool_n=6258 entry_days=1182 cost=0.0050 A_wan=None r=None slip_open=None term_med=2.7307 p10=2.1614 p90=3.7849 trades_med=911 dd_med=-0.2797 trunc_share_med=0.0000 invested_frac_med=1.0000 seg21-23=1.5217 seg24-26=1.7811 weeks=260 weekly_t=1.87 median_seed=21
+STAT L1_+mcap pool_n=1722 entry_days=793 cost=0.0050 A_wan=None r=None slip_open=None term_med=1.4336 p10=1.3322 p90=1.5417 trades_med=522 dd_med=-0.1726 trunc_share_med=0.0000 invested_frac_med=1.0000 seg21-23=1.2051 seg24-26=1.1927 weeks=214 weekly_t=0.99 median_seed=4
+STAT L2_+mcap+amt5000w pool_n=322 entry_days=197 cost=0.0050 A_wan=None r=None slip_open=None term_med=1.0970 p10=1.0892 p90=1.0970 trades_med=114 dd_med=-0.0847 trunc_share_med=0.0000 invested_frac_med=1.0000 seg21-23=1.0000 seg24-26=1.0970 weeks=57 weekly_t=0.64 median_seed=0
+YEARLY L2_+mcap+amt5000w 2021:1.0000 2022:1.0000 2023:1.0000 2024:0.9983 2025:1.0555 2026:1.0410
+STAT L3_+cap_A100_r2 pool_n=322 entry_days=197 cost=0.0050 A_wan=100.0 r=0.02 slip_open=None term_med=1.0970 p10=1.0892 p90=1.0970 trades_med=114 dd_med=-0.0847 trunc_share_med=0.0000 invested_frac_med=1.0000 seg21-23=1.0000 seg24-26=1.0970 weeks=57 weekly_t=0.64 median_seed=0
+STAT L3b_+cap_A500_r2 pool_n=322 entry_days=197 cost=0.0050 A_wan=500.0 r=0.02 slip_open=None term_med=1.0931 p10=1.0858 p90=1.0931 trades_med=114 dd_med=-0.0860 trunc_share_med=0.0526 invested_frac_med=0.9912 seg21-23=1.0000 seg24-26=1.0931 weeks=57 weekly_t=0.61 median_seed=0
+STAT L4_close_+slip_as_cost_total1.0_A100_r2 pool_n=322 entry_days=197 cost=0.0100 A_wan=100.0 r=0.02 slip_open=None term_med=1.0177 p10=1.0134 p90=1.0177 trades_med=114 dd_med=-0.1030 trunc_share_med=0.0000 invested_frac_med=1.0000 seg21-23=1.0000 seg24-26=1.0177 weeks=57 weekly_t=-0.01 median_seed=0
+YEARLY L4_close_+slip_as_cost_total1.0_A100_r2 2021:1.0000 2022:1.0000 2023:1.0000 2024:0.9971 2025:1.0144 2026:1.0061
+STAT L4b_close_+slip_as_cost_total1.0_A500_r2 pool_n=322 entry_days=197 cost=0.0100 A_wan=500.0 r=0.02 slip_open=None term_med=1.0155 p10=1.0116 p90=1.0155 trades_med=114 dd_med=-0.1045 trunc_share_med=0.0439 invested_frac_med=0.9946 seg21-23=1.0000 seg24-26=1.0155 weeks=57 weekly_t=-0.03 median_seed=0
+STAT L4open_open_slip0.5+cost0.5_A100_r2 pool_n=322 entry_days=197 cost=0.0050 A_wan=100.0 r=0.02 slip_open=0.005 term_med=1.0277 p10=1.0124 p90=1.0277 trades_med=114 dd_med=-0.1161 trunc_share_med=0.0000 invested_frac_med=1.0000 seg21-23=1.0000 seg24-26=1.0277 weeks=57 weekly_t=-0.04 median_seed=0
+YEARLY L4open_open_slip0.5+cost0.5_A100_r2 2021:1.0000 2022:1.0000 2023:1.0000 2024:0.9998 2025:1.0211 2026:1.0067
+STAT L4open_b_A500_r2 pool_n=322 entry_days=197 cost=0.0050 A_wan=500.0 r=0.02 slip_open=0.005 term_med=1.0254 p10=1.0105 p90=1.0254 trades_med=114 dd_med=-0.1159 trunc_share_med=0.0526 invested_frac_med=0.9908 seg21-23=1.0000 seg24-26=1.0254 weeks=57 weekly_t=-0.05 median_seed=0
+== joint grid: filters both, capacity x friction (slip counted once per arm) ==
+STAT JOINT_close_A100_r2_cost0.005 pool_n=322 entry_days=197 cost=0.0050 A_wan=100.0 r=0.02 slip_open=None term_med=1.0970 p10=1.0892 p90=1.0970 trades_med=114 dd_med=-0.0847 trunc_share_med=0.0000 invested_frac_med=1.0000 seg21-23=1.0000 seg24-26=1.0970 weeks=57 weekly_t=0.64 median_seed=0
+STAT JOINT_close_A100_r2_cost0.010 pool_n=322 entry_days=197 cost=0.0100 A_wan=100.0 r=0.02 slip_open=None term_med=1.0177 p10=1.0134 p90=1.0177 trades_med=114 dd_med=-0.1030 trunc_share_med=0.0000 invested_frac_med=1.0000 seg21-23=1.0000 seg24-26=1.0177 weeks=57 weekly_t=-0.01 median_seed=0
+STAT JOINT_close_A100_r2_cost0.015 pool_n=322 entry_days=197 cost=0.0150 A_wan=100.0 r=0.02 slip_open=None term_med=0.9458 p10=0.9445 p90=0.9458 trades_med=114 dd_med=-0.1272 trunc_share_med=0.0000 invested_frac_med=1.0000 seg21-23=1.0000 seg24-26=0.9458 weeks=57 weekly_t=-0.68 median_seed=0
+STAT JOINT_open_A100_r2_slip0.005+cost0.005 pool_n=322 entry_days=197 cost=0.0050 A_wan=100.0 r=0.02 slip_open=0.005 term_med=1.0277 p10=1.0124 p90=1.0277 trades_med=114 dd_med=-0.1161 trunc_share_med=0.0000 invested_frac_med=1.0000 seg21-23=1.0000 seg24-26=1.0277 weeks=57 weekly_t=-0.04 median_seed=0
+STAT JOINT_close_A100_r5_cost0.005 pool_n=322 entry_days=197 cost=0.0050 A_wan=100.0 r=0.05 slip_open=None term_med=1.0970 p10=1.0892 p90=1.0970 trades_med=114 dd_med=-0.0847 trunc_share_med=0.0000 invested_frac_med=1.0000 seg21-23=1.0000 seg24-26=1.0970 weeks=57 weekly_t=0.64 median_seed=0
+STAT JOINT_close_A100_r5_cost0.010 pool_n=322 entry_days=197 cost=0.0100 A_wan=100.0 r=0.05 slip_open=None term_med=1.0177 p10=1.0134 p90=1.0177 trades_med=114 dd_med=-0.1030 trunc_share_med=0.0000 invested_frac_med=1.0000 seg21-23=1.0000 seg24-26=1.0177 weeks=57 weekly_t=-0.01 median_seed=0
+STAT JOINT_close_A100_r5_cost0.015 pool_n=322 entry_days=197 cost=0.0150 A_wan=100.0 r=0.05 slip_open=None term_med=0.9458 p10=0.9445 p90=0.9458 trades_med=114 dd_med=-0.1272 trunc_share_med=0.0000 invested_frac_med=1.0000 seg21-23=1.0000 seg24-26=0.9458 weeks=57 weekly_t=-0.68 median_seed=0
+STAT JOINT_open_A100_r5_slip0.005+cost0.005 pool_n=322 entry_days=197 cost=0.0050 A_wan=100.0 r=0.05 slip_open=0.005 term_med=1.0277 p10=1.0124 p90=1.0277 trades_med=114 dd_med=-0.1161 trunc_share_med=0.0000 invested_frac_med=1.0000 seg21-23=1.0000 seg24-26=1.0277 weeks=57 weekly_t=-0.04 median_seed=0
+STAT JOINT_close_A500_r2_cost0.005 pool_n=322 entry_days=197 cost=0.0050 A_wan=500.0 r=0.02 slip_open=None term_med=1.0931 p10=1.0858 p90=1.0931 trades_med=114 dd_med=-0.0860 trunc_share_med=0.0526 invested_frac_med=0.9912 seg21-23=1.0000 seg24-26=1.0931 weeks=57 weekly_t=0.61 median_seed=0
+STAT JOINT_close_A500_r2_cost0.010 pool_n=322 entry_days=197 cost=0.0100 A_wan=500.0 r=0.02 slip_open=None term_med=1.0155 p10=1.0116 p90=1.0155 trades_med=114 dd_med=-0.1045 trunc_share_med=0.0439 invested_frac_med=0.9946 seg21-23=1.0000 seg24-26=1.0155 weeks=57 weekly_t=-0.03 median_seed=0
+STAT JOINT_close_A500_r2_cost0.015 pool_n=322 entry_days=197 cost=0.0150 A_wan=500.0 r=0.02 slip_open=None term_med=0.9448 p10=0.9438 p90=0.9448 trades_med=114 dd_med=-0.1285 trunc_share_med=0.0263 invested_frac_med=0.9971 seg21-23=1.0000 seg24-26=0.9448 weeks=57 weekly_t=-0.68 median_seed=0
+STAT JOINT_open_A500_r2_slip0.005+cost0.005 pool_n=322 entry_days=197 cost=0.0050 A_wan=500.0 r=0.02 slip_open=0.005 term_med=1.0254 p10=1.0105 p90=1.0254 trades_med=114 dd_med=-0.1159 trunc_share_med=0.0526 invested_frac_med=0.9908 seg21-23=1.0000 seg24-26=1.0254 weeks=57 weekly_t=-0.05 median_seed=0
+STAT JOINT_close_A500_r5_cost0.005 pool_n=322 entry_days=197 cost=0.0050 A_wan=500.0 r=0.05 slip_open=None term_med=1.0970 p10=1.0892 p90=1.0970 trades_med=114 dd_med=-0.0847 trunc_share_med=0.0000 invested_frac_med=1.0000 seg21-23=1.0000 seg24-26=1.0970 weeks=57 weekly_t=0.64 median_seed=0
+STAT JOINT_close_A500_r5_cost0.010 pool_n=322 entry_days=197 cost=0.0100 A_wan=500.0 r=0.05 slip_open=None term_med=1.0177 p10=1.0134 p90=1.0177 trades_med=114 dd_med=-0.1030 trunc_share_med=0.0000 invested_frac_med=1.0000 seg21-23=1.0000 seg24-26=1.0177 weeks=57 weekly_t=-0.01 median_seed=0
+STAT JOINT_close_A500_r5_cost0.015 pool_n=322 entry_days=197 cost=0.0150 A_wan=500.0 r=0.05 slip_open=None term_med=0.9458 p10=0.9445 p90=0.9458 trades_med=114 dd_med=-0.1272 trunc_share_med=0.0000 invested_frac_med=1.0000 seg21-23=1.0000 seg24-26=0.9458 weeks=57 weekly_t=-0.68 median_seed=0
+STAT JOINT_open_A500_r5_slip0.005+cost0.005 pool_n=322 entry_days=197 cost=0.0050 A_wan=500.0 r=0.05 slip_open=0.005 term_med=1.0277 p10=1.0124 p90=1.0277 trades_med=114 dd_med=-0.1161 trunc_share_med=0.0000 invested_frac_med=1.0000 seg21-23=1.0000 seg24-26=1.0277 weeks=57 weekly_t=-0.04 median_seed=0
+ELAPSED_SEC 21.7
+formal_pass=0
+DONE 5765
