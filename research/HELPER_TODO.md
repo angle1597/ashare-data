@@ -6786,8 +6786,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5999. 本批汇总：5995-5998打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5999_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 16:49 5995-5998全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5999_task）
 
 ## 续写 6000-6004（2026-12-17 16:49，实证续批）
-6000. 548修正因子比0.997661构成：5995修正因子0.992760/0.995087与1-2u²/5近似逐段构成，只报告不立过滤。交付 research/helper/6000_task/（report.md+run.py+output.txt，按P2固定表）
-6001. 632距上限三读数同源构成：5996距上限/偏离平方/(excess/宽)²三式数值与信息量逐项构成，只报分位不立过滤。交付 research/helper/6001_task/（report.md+run.py+output.txt，按P2固定表）
-6002. 62三阶残差构成：5997含三阶后残差约9e-11/6.1e-7与四阶项+0.0028855r大⁴构成（事后会计），只报告不立过滤。交付 research/helper/6002_task/（report.md+run.py+output.txt，按P2固定表）
-6003. 三候选纸面腿数日更与HOLD条件复查：三账当日腿数/解除条件逐项实查，只认腿数不回填。交付 research/helper/6003_task/（report.md+run.py+output.txt，按P2固定表）
-6004. 本批汇总：6000-6003打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6004_task/（report.md+run.py+output.txt，按P2固定表）
+6000. 548修正因子比0.997661构成：5995修正因子0.992760/0.995087与1-2u²/5近似逐段构成，只报告不立过滤。交付 research/helper/6000_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 17:01 修正因子0.992760/0.995087均高于1-2u²/5近似误差+0.000053/+0.000025由+17u⁴/105主导近似比差+0.000029,formal_pass=0（6000_task）
+6001. 632距上限三读数同源构成：5996距上限/偏离平方/(excess/宽)²三式数值与信息量逐项构成，只报分位不立过滤。交付 research/helper/6001_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 17:01 距上限/偏离平方/(excess/宽)²三式同为0.005361增量信息为零Bonferroni封顶p=1,formal_pass=0（6001_task）
+6002. 62三阶残差构成：5997含三阶后残差约9e-11/6.1e-7与四阶项+0.0028855r大⁴构成（事后会计），只报告不立过滤。交付 research/helper/6002_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 17:01 三阶残差8.74e-11/6.07e-7由四阶项+0.0028855r大⁴主导含四阶后降至8.05e-13/5.05e-8事后会计,formal_pass=0（6002_task）
+6003. 三候选纸面腿数日更与HOLD条件复查：三账当日腿数/解除条件逐项实查，只认腿数不回填。交付 research/helper/6003_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 17:01 三账纸面各0/30 HOLD解除条件无一满足不回填,formal_pass=0（6003_task）
+6004. 本批汇总：6000-6003打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6004_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 17:01 6000-6003全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（6004_task）
+
+## 续写 6005-6009（2026-12-17 17:01，实证续批）
+6005. 548修正因子近似比误差构成：6000近似比0.997632与精确比0.997661差+0.000029的两段误差抵消构成，只报告不立过滤。交付 research/helper/6005_task/（report.md+run.py+output.txt，按P2固定表）
+6006. 632三读数重复记账构成：6001三式同源对5991/5996/6001三批结论的信息重复逐项构成，只报分位不立过滤。交付 research/helper/6006_task/（report.md+run.py+output.txt，按P2固定表）
+6007. 62四阶残差构成：6002含四阶后残差约8.05e-13/5.05e-8与五阶项+0.00202375r大⁵构成（事后会计），只报告不立过滤。交付 research/helper/6007_task/（report.md+run.py+output.txt，按P2固定表）
+6008. 三候选脆弱性统一总表22：并入6000-6002新数更新联合/删后/随机分位/纸面腿数一表，只汇总不新报过线。交付 research/helper/6008_task/（report.md+run.py+output.txt，按P2固定表）
+6009. 本批汇总：6005-6008打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6009_task/（report.md+run.py+output.txt，按P2固定表）
