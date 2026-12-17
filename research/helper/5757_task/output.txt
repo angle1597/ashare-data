@@ -1,0 +1,42 @@
+SHA GATE PASSED v2
+v2 T=1500 N=3446 window 2021-01-04..2026-11-30
+62 pool baseline=6258 noprice=6969
+PROXY mainboard_EW_index n_stocks_med=3169 lvl_start=1.0251 lvl_end=1.3777 HS300_local=NOT_FOUND proxy_only_unverified
+REGIME_DEF signal_day_ret60=lvl[t-1]/lvl[t-61]-1 up60:>+0.05 down60:<-0.05 flat60:[-0.05,+0.05] descriptive_bins_not_scanned
+STATE_DAYS signal_days=1431 up60=475 flat60=636 down60=320 shares=0.3319/0.4444/0.2236 ret60_p10=-0.0988 p50=0.0212 p90=0.1276
+GROUP up60_pool n=1920 mean=0.006264 median=-0.006079 sd=0.090881 win=0.4604 p10=-0.074069 p90=0.085765
+GROUP flat60_pool n=2965 mean=0.011176 median=0.001775 sd=0.089394 win=0.5130 p10=-0.071599 p90=0.098258
+GROUP down60_pool n=1373 mean=0.022573 median=0.014573 sd=0.083576 win=0.6023 p10=-0.067099 p90=0.119874
+GROUP all_pool n=6258 mean=0.012170 median=0.002187 sd=0.088799 win=0.5165 p10=-0.071879 p90=0.099907
+DIFF pool up60-down60 mean_diff=-0.016309 welch_t=-5.323 n_up60=1920 n_down60=1373
+DIFF pool up60-flat60 mean_diff=-0.004912 welch_t=-1.857 n_up60=1920 n_flat60=2965
+DIFF pool flat60-down60 mean_diff=-0.011397 welch_t=-4.085 n_flat60=2965 n_down60=1373
+CONC entry_days=1182 up60_days=427 events_per_day_up60=4.50 event_share_up60=0.3068 flat60_days=540 events_per_day_flat60=5.49 event_share_flat60=0.4738 down60_days=215 events_per_day_down60=6.39 event_share_down60=0.2194
+GROUP up60_daymean n=427 mean=0.008196 median=0.000733 sd=0.071361 win=0.5059 p10=-0.060447 p90=0.089425
+GROUP flat60_daymean n=540 mean=0.006189 median=0.004360 sd=0.057227 win=0.5352 p10=-0.058191 p90=0.069311
+GROUP down60_daymean n=215 mean=0.016853 median=0.018984 sd=0.074427 win=0.6605 p10=-0.057383 p90=0.083281
+DIFF daylevel up60-down60 mean_diff=-0.008657 welch_t=-1.410 days_up60=427 days_down60=215
+DIFF daylevel up60-flat60 mean_diff=0.002006 welch_t=0.473 days_up60=427 days_flat60=540
+DIFF daylevel flat60-down60 mean_diff=-0.010664 welch_t=-1.890 days_flat60=540 days_down60=215
+SEG 21-23 n_up60=981 mean_up60=0.002021 win_up60=0.4261 n_flat60=1694 mean_flat60=0.011730 win_flat60=0.5218 n_down60=596 mean_down60=0.031016 win_down60=0.6695
+SEG 24-26 n_up60=939 mean_up60=0.010697 win_up60=0.4963 n_flat60=1271 mean_flat60=0.010438 win_flat60=0.5012 n_down60=777 mean_down60=0.016098 win_down60=0.5508
+YEAR 2021 n_up60=440 mean_up60=0.000857 n_flat60=272 mean_flat60=0.035322 n_down60=0 mean_down60=nan
+YEAR 2022 n_up60=217 mean_up60=-0.002114 n_flat60=756 mean_flat60=0.010899 n_down60=420 mean_down60=0.037981
+YEAR 2023 n_up60=324 mean_up60=0.006371 n_flat60=666 mean_flat60=0.003039 n_down60=176 mean_down60=0.014394
+YEAR 2024 n_up60=172 mean_up60=0.031595 n_flat60=142 mean_flat60=-0.016184 n_down60=556 mean_down60=0.014461
+YEAR 2025 n_up60=525 mean_up60=0.016796 n_flat60=750 mean_flat60=0.021709 n_down60=0 mean_down60=nan
+YEAR 2026 n_up60=242 mean_up60=-0.017389 n_flat60=379 mean_flat60=-0.001892 n_down60=221 mean_down60=0.020216
+COST 0.0025 mean_up60=0.008764 mean_flat60=0.013676 mean_down60=0.025073
+COST 0.0050 mean_up60=0.006264 mean_flat60=0.011176 mean_down60=0.022573
+COST 0.0100 mean_up60=0.001264 mean_flat60=0.006176 mean_down60=0.017573
+BASELINE terminal_med=2.7307 p10=2.1614 p90=3.7849 dd_med=-0.2797 trades_med=911
+ASSERT reproduce_baseline_med@0.5%=2.7307 OK
+WEEKLY median_seed=21 weeks=260 weekly_t=1.87
+SEGMENT 21-23 slotlog_subprod_med=1.3836
+SEGMENT 24-26 slotlog_subprod_med=1.5397
+TRADES up60 n_med=317 mean_med=0.009952 win_med=0.4811
+TRADES flat60 n_med=414 mean_med=0.009761 win_med=0.5024
+TRADES down60 n_med=180 mean_med=0.015343 win_med=0.5647
+ELAPSED_SEC 6.2
+formal_pass=0
+DONE 5757
