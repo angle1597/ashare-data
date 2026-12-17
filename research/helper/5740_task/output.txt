@@ -1,0 +1,27 @@
+PASS old_plan_rejected_ambiguous 5730 max_requests=1 与单只2次HTTP冲突:旧字段口径含糊,新校验拒
+PASS new_plan_accepted 1只/1逻辑/2物理/weekTrends->kline
+PASS neg_plan_two_symbols max_symbols_ne_1
+PASS neg_plan_three_physical max_physical_ne_2
+PASS neg_plan_one_physical max_physical_ne_2
+PASS neg_plan_retry retries
+PASS neg_plan_concurrency2 concurrency
+PASS neg_plan_reversed endpoint_order
+PASS neg_plan_logical_counting counting_not_physical
+PASS neg_plan_bucket_per_symbol bucket_not_physical
+PASS neg_plan_no_release no_release
+PASS success_2physical_1logical physical=2 logical=1 traces=2 bucket=2
+PASS trace_no_body_url_secret 
+PASS first_403_circuit_second_not_sent 
+PASS second_429_circuit_no_payload 
+PASS resume_circuit_open_zero_requests 
+PASS first_500_halt_second_not_sent 
+PASS second_malformed_halt 
+PASS neg_third_physical_blocked_presend 
+PASS bucket_physical_spacing_5s times=[0.0, 5.0, 10.0, 15.0]
+PASS batch50_physical_100_tokens 批50只=100次物理HTTP/100令牌(5690串行约24s/只下桶仍不绑定,未核实源站阈值)
+PASS resume_done_symbol_skipped 
+PASS resume_partial_redo_counts_2 
+checks=23/23
+adjudication=physical_http_counting max_symbols=1 max_logical_fetch=1 max_physical_requests=2 order=weekTrends>kline bucket=per_physical circuit=any_endpoint_403_429 retries=0
+probe_still=NO-GO (段A其余项+A14人工放行未过,本项只裁决计数口径)
+formal_pass=0
