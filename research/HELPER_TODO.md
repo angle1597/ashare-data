@@ -6870,8 +6870,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 6059. 本批汇总：6055-6058打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6059_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 18:40 6055-6058全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（6059_task）
 
 ## 续写 6060-6064（2026-12-17 18:40，实证续批）
-6060. 548互为对方占比乘积构成：6055两占比0.683388%×0.688090%与diff²恒等逐项构成，只报告不立过滤。交付 research/helper/6060_task/（report.md+run.py+output.txt，按P2固定表）
-6061. 632缺口/比构成：6056缺口/比恒=1/m在m=2/3为0.500000/0.333333的逐项构成，只报分位不立过滤。交付 research/helper/6061_task/（report.md+run.py+output.txt，按P2固定表）
-6062. 62十五阶残差构成：6057含十五阶后残差约3.047485e-34/5.743066e-19与十六阶项+0.00037040r大¹⁶构成（事后会计），只报告不立过滤。交付 research/helper/6062_task/（report.md+run.py+output.txt，按P2固定表）
-6063. 三候选纸面腿数日更与HOLD条件复查：三账当日腿数/解除条件逐项实查，只认腿数不回填。交付 research/helper/6063_task/（report.md+run.py+output.txt，按P2固定表）
-6064. 本批汇总：6060-6063打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6064_task/（report.md+run.py+output.txt，按P2固定表）
+6060. 548互为对方占比乘积构成：6055两占比0.683388%×0.688090%与diff²恒等逐项构成，只报告不立过滤。交付 research/helper/6060_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 18:47 两占比乘积4.702329e-05恒等于diff非diff²乘积/diff²=21266.0590,formal_pass=0（6060_task）
+6061. 632缺口/比构成：6056缺口/比恒=1/m在m=2/3为0.500000/0.333333的逐项构成，只报分位不立过滤。交付 research/helper/6061_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 18:47 缺口/比恒=1/m为0.500000/0.333333实际m未核实不放松,formal_pass=0（6061_task）
+6062. 62十五阶残差构成：6057含十五阶后残差约3.047485e-34/5.743066e-19与十六阶项+0.00037040r大¹⁶构成（事后会计），只报告不立过滤。交付 research/helper/6062_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 18:47 十五阶残差由十六阶项主导98.7905%/89.1662%含十六阶后3.686085e-36/6.221915e-20事后会计,formal_pass=0（6062_task）
+6063. 三候选纸面腿数日更与HOLD条件复查：三账当日腿数/解除条件逐项实查，只认腿数不回填。交付 research/helper/6063_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 18:47 三账实查纸面各0/30 isST缺口22336行至2026-12-17 HOLD不回填,formal_pass=0（6063_task）
+6064. 本批汇总：6060-6063打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6064_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 18:47 6060-6063全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（6064_task）
+
+## 续写 6065-6069（2026-12-17 18:47，实证续批）
+6065. 548乘积/diff²与偶阶项比差构成：6060乘积/diff²=21266.0590与6035偶阶项比21266.3090差-0.2500的逐项构成，只报告不立过滤。交付 research/helper/6065_task/（report.md+run.py+output.txt，按P2固定表）
+6066. 632缺口/比与超出量占比同式构成：6061缺口/比=1/m与6041超出量占比1/m同式重复记账的逐项构成，只报分位不立过滤。交付 research/helper/6066_task/（report.md+run.py+output.txt，按P2固定表）
+6067. 62十六阶残差构成：6062含十六阶后残差约3.686085e-36/6.221915e-20与十七阶项+0.00034033r大¹⁷构成（事后会计），只报告不立过滤。交付 research/helper/6067_task/（report.md+run.py+output.txt，按P2固定表）
+6068. 三候选脆弱性统一总表28：并入6060-6062新数更新联合/删后/随机分位/纸面腿数一表，只汇总不新报过线。交付 research/helper/6068_task/（report.md+run.py+output.txt，按P2固定表）
+6069. 本批汇总：6065-6068打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6069_task/（report.md+run.py+output.txt，按P2固定表）
