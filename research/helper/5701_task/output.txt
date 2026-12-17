@@ -1,0 +1,31 @@
+OK  C01 template rows==11 order P01..P11 (5696顺序) 
+OK  C02 every row has item/evidence/criterion/trigger non-empty 
+OK  C03 every row carries execution fields verdict/actual_value/evidence_ref/checked_at/checker 
+OK  C04 blank template: all verdict=pending, actual/evidence/time/checker empty 
+OK  C05 rollback trace template fields complete, retry_allowed=False fields=triggered_by,triggered_at,trigger_reason,action_taken,snapshot_ref,reverify_result,retry_allowed
+OK  C06 blank template validates clean errors=[]
+OK  C07 dry-run copy all-pending => dispatch NO-GO, acceptance NO, no rollback dispatch=False acceptance=False rollback=False
+OK  C08 synthetic copy P01-P03 pass => dispatch gate opens in-sim only, acceptance still NO errors=[] dispatch=True acceptance=False
+OK  C09 synthetic P05 fail+trace complete => rollback_needed, acceptance NO, validates errors=[] rollback=True
+OK  C10 reject out-of-order pass (P06 pass while P05 pending) errors=['P06 pass but dep P05=pending']
+OK  C11 reject pass without actual/evidence/time/checker errors=['P01 pass without actual_value', 'P01 pass without evidence_ref', 'P01 pass without checked_at', 'P01 pass without checker']
+OK  C12 reject fail without rollback trace留痕 errors=["fail ['P05'] but rollback_trace.triggered_by empty", "fail ['P05'] but rollback_trace.triggered_at empty", "fail ['P05'] but rollback_trace.trigger_reason empty", "fail ['P05'] but rollback_trace.action_taken empty", "fail ['P05'] but rollback_trace.snapshot_ref empty", "fail ['P05'] but rollback_trace.reverify_result empty"]
+OK  C13 reject retry_allowed=True (原因未明禁重试) errors=['retry_allowed must be False (原因未明禁重试)', 'template retry_allowed must default False']
+OK  C14 baseline 16389 in P01/P08 item + P05 criterion, no stale 16643 criterion 
+OK  C15 E10 gate P05 precedes acceptance P06-P10; P11 deps=P05+P08+P10 
+OK  C16 template does not dispatch/backfill/release HOLD HOLD 0/30 (E12 raw验收不解除)
+--- TEMPLATE (blank, execution-time fill-in) ---
+P01 pre deps=- | dispatch前重下线上快照并重算16389口径基准(E01改版) | evidence: 快照文件+hash+重算行数/键集记录 | pass: 快照成功且基准口径=线上16389、hash漂移已解释 | verdict=pending actual= evidence_ref= checked_at= checker= | trigger: 快照失败/hash漂移未解释->NO-GO,不dispatch
+P02 pre deps=P01 | 执行窗无并发:日常crawl-ann/backfill-ann均不在跑(E11) | evidence: 执行窗workflow运行列表截图/日志时间戳 | pass: 两workflow均不在跑 | verdict=pending actual= evidence_ref= checked_at= checker= | trigger: 有并发->推迟,不dispatch
+P03 pre deps=P01+P02 | dispatch inputs复核 start=2026-12-01/end=2026-12-07/date空/force=0 | evidence: dispatch inputs逐字段记录 | pass: 四字段与冻结值逐字一致 | verdict=pending actual= evidence_ref= checked_at= checker= | trigger: inputs不符->NO-GO,不dispatch
+P04 post deps=P03 | dispatch后日志7天fetch齐全且无fail:/retry:(E02,403/429立停) | evidence: run日志全文+7天fetch行清单 | pass: 7天齐全且fail:/retry:计数=0 | verdict=pending actual= evidence_ref= checked_at= checker= | trigger: 出现fail/retry->停验收,记录,不判过
+P05 post deps=P04 | upsert日志行数闸 N>=dispatch前线上基准(E10) | evidence: upsert日志N值+P01基准值 | pass: N>=P01线上基准(16389口径) | verdict=pending actual= evidence_ref= checked_at= checker= | trigger: N<基准->疑clobber,立即停后续,触发RB回滚
+P06 post deps=P05 | notice_date逐日量级12-01~05各>=1000,12-06/07按E04判 | evidence: 逐日notice_date计数表 | pass: 12-01~05各>=1000且12-06/07符合E04 | verdict=pending actual= evidence_ref= checked_at= checker= | trigger: 量级不达->不过,停搬运/classify
+P07 post deps=P05 | 双源齐全12-01~05 em/cninfo均>0量级接近(E05) | evidence: 逐日双源计数表 | pass: 12-01~05 em/cninfo均>0且量级接近 | verdict=pending actual= evidence_ref= checked_at= checker= | trigger: 单源缺失->不过,停后续
+P08 post deps=P05 | 旧键集(线上16389键)为新键集子集且重复=0(E06) | evidence: 旧/新键集差集与重复计数 | pass: 旧键集⊆新键集且重复=0 | verdict=pending actual= evidence_ref= checked_at= checker= | trigger: 非子集->立即停,触发RB回滚评估
+P09 post deps=P05 | schema10列全等/notice无空/无12月外(E07)+仅ann_202612发布(E09,11月出现即停) | evidence: schema比对+空值/月份溢出计数+发布资产清单 | pass: 10列全等、空=0、12月外=0、仅ann_202612 | verdict=pending actual= evidence_ref= checked_at= checker= | trigger: 溢出/11月新建->停下核对,必要时RB恢复11月
+P10 post deps=P05 | 12-08~17逐日不减少,增加逐条对账(E08线上逐日表) | evidence: 12-08~17逐日计数新旧对照表 | pass: 逐日不减少且增加逐条可对账 | verdict=pending actual= evidence_ref= checked_at= checker= | trigger: 逐日减少->不过,触发RB回滚评估
+P11 rollback deps=P05+P08+P10 | 回滚决策与复验:RB触发时以P01快照clobber恢复并重下全等复验,原因未明禁重试 | evidence: 回滚留痕表(见TRACE_FIELDS)+重下复验比对 | pass: 未触发=记未触发;触发=恢复后重下全等 | verdict=pending actual= evidence_ref= checked_at= checker= | trigger: 复验不全等->保持停机,不重试dispatch
+ROLLBACK_TRACE_TEMPLATE triggered_by= triggered_at= trigger_reason= action_taken= snapshot_ref= reverify_result= retry_allowed=False
+SUMMARY checks=16 pass=16 fail=0 rows=11 pending=11 dispatch=NO-GO(template-only) formal_pass=0
+UNVERIFIED: P01-P11 wording inherited from 5696 reconstruction; 5691 exact sub-item text unverified. Synthetic dry-run fills are not execution evidence; online state/concurrency/backfill output unverified (no network, no dispatch).
