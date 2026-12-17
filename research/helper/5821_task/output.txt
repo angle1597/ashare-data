@@ -1,0 +1,149 @@
+SHA GATE PASSED v2
+v2 T=1500 N=3446 window 2021-01-04..2026-11-30
+FIN codes_with_totalShare=3397 syms=3446 syms_without_fin=49
+MCAP elig_coverage=1.0000 elig_mcap_med_yi=67.7
+632 FUNNEL inc_plan_raw=1707 sequence=98 dedup=85 signal_before_lowcold=85 signal=49 signal_days=42
+632 buyable=35 days=30 skips={'no_open': 0, 'st_en': 6, 'sealed': 0, 'lot0': 0, 'exit_void': 0, 'lowprice': 8}
+FUNNEL 632 stage0_base n=35 entry_days=30
+FUNNEL 632 stage1_+mcap n=33 stage2_+amt5000w_joint n=26 entry_days=24 keep_vs_base=0.7429
+FUNNEL 632 alt_order_amt_first n=27 then_mcap_n=26
+OVERLAP 632 both_pass=26 only_mcap_fail=1 only_amt_fail=7 both_fail=1 sum=35
+STAT 632 ANCHOR_base_cost0.5 pool_n=35 entry_days=30 cost=0.0050 A_wan=None r=None slip_open=None term_med=1.5274 p10=1.4683 p90=1.5959 trades_med=26 dd_med=-0.1476 trunc_share_med=0.0000 invested_frac_med=1.0000 seg21-23=1.1941 seg24-26=1.2830 weeks=26 weekly_t=1.25 median_seed=11
+ASSERT 632 baseline anchor 1.5274 reproduced OK
+STAT 632 JOINT_close_A100_r2_cost0.0025 pool_n=26 entry_days=24 cost=0.0025 A_wan=100.0 r=0.02 slip_open=None term_med=1.4586 p10=1.4522 p90=1.4586 trades_med=22 dd_med=-0.1373 trunc_share_med=0.0455 invested_frac_med=0.9910 seg21-23=1.2285 seg24-26=1.1874 weeks=22 weekly_t=1.26 median_seed=0
+YEARLY 632 JOINT_close_A100_r2_cost0.0025 2021:1.0480 2022:1.1369 2023:1.0311 2024:1.0672 2025:1.0463 2026:1.0633
+STAT 632 JOINT_close_A100_r2_cost0.0050 pool_n=26 entry_days=24 cost=0.0050 A_wan=100.0 r=0.02 slip_open=None term_med=1.3852 p10=1.3790 p90=1.3852 trades_med=22 dd_med=-0.1476 trunc_share_med=0.0455 invested_frac_med=0.9920 seg21-23=1.1910 seg24-26=1.1631 weeks=22 weekly_t=1.09 median_seed=0
+YEARLY 632 JOINT_close_A100_r2_cost0.0050 2021:1.0455 2022:1.1236 2023:1.0138 2024:1.0598 2025:1.0391 2026:1.0562
+STAT 632 JOINT_close_A100_r2_cost0.0100 pool_n=26 entry_days=24 cost=0.0100 A_wan=100.0 r=0.02 slip_open=None term_med=1.2482 p10=1.2427 p90=1.2482 trades_med=22 dd_med=-0.1679 trunc_share_med=0.0455 invested_frac_med=0.9942 seg21-23=1.1187 seg24-26=1.1158 weeks=22 weekly_t=0.74 median_seed=0
+YEARLY 632 JOINT_close_A100_r2_cost0.0100 2021:1.0406 2022:1.0973 2023:0.9797 2024:1.0450 2025:1.0248 2026:1.0419
+ASSERT joint anchors 1.4586/1.3852/1.2482 reproduce 5770 OK
+STAT 632 JOINT_open_slip0.5+cost0.5_A100_r2 pool_n=26 entry_days=24 cost=0.0050 A_wan=100.0 r=0.02 slip_open=0.005 term_med=1.2464 p10=1.2409 p90=1.2464 trades_med=22 dd_med=-0.1674 trunc_share_med=0.0455 invested_frac_med=0.9942 seg21-23=1.1178 seg24-26=1.1151 weeks=22 weekly_t=0.74 median_seed=0
+YEARLY 632 JOINT_open_slip0.5+cost0.5_A100_r2 2021:1.0404 2022:1.0967 2023:0.9796 2024:1.0448 2025:1.0246 2026:1.0417
+STRAT joint_close cost=0.0025 med30=1.4586 p10=1.4522 p90=1.4586 min=1.4522 max=1.4586 median_seed_cost1.0=0 median_seed_term=1.4586
+STRAT joint_close cost=0.0050 med30=1.3852 p10=1.3790 p90=1.3852 min=1.3790 max=1.3852 median_seed_cost1.0=0 median_seed_term=1.3852
+STRAT joint_close cost=0.0100 med30=1.2482 p10=1.2427 p90=1.2482 min=1.2427 max=1.2482 median_seed_cost1.0=0 median_seed_term=1.2482
+SCHED median_seed=0 trades=22 entry_days=22 first_entry=2021-08-04 last_entry=2026-11-24
+HOLD_TURN 30sched trades min=22 med=22 max=22 entry_days_med=22 distinct_schedules=2
+HOLD_TURN median_sched daily_hold_mean=0.077 max=1 hold_ge1_share=0.0769 entries_per_year=3.9
+SMALL_SAMPLE joint_pool=26 entry_days=24 trades_med=22 note=percentile_unstable_small_n
+GAP_DEF nearest_qualifying_bid_signal_date_to_increase_signal_date(=entry) groups=le90/91_180/gt180 pool_n=26 pool_unknown_gap=0 note=announce_date_gap_unverified_not_loaded
+POOL_GAP date=2021-08-04 sym=sz002146 gap_nearest=156 gap_farthest=156 nqual_bids=1 all_gaps=156 group=91_180 group_if_farthest=91_180 r=+0.0516 f=0.9765 ex=2021-08-10
+POOL_GAP date=2022-04-22 sym=sh600039 gap_nearest=114 gap_farthest=365 nqual_bids=3 all_gaps=114,116,365 group=91_180 group_if_farthest=gt180 r=+0.1429 f=0.9623 ex=2022-04-28
+POOL_GAP date=2022-05-06 sym=sh603969 gap_nearest=44 gap_farthest=44 nqual_bids=1 all_gaps=44 group=le90 group_if_farthest=le90 r=+0.0627 f=0.9960 ex=2022-05-12
+POOL_GAP date=2022-05-16 sym=sh600984 gap_nearest=178 gap_farthest=343 nqual_bids=3 all_gaps=178,321,343 group=91_180 group_if_farthest=gt180 r=-0.0168 f=0.9494 ex=2022-05-20
+POOL_GAP date=2022-10-24 sym=sh603568 gap_nearest=133 gap_farthest=336 nqual_bids=3 all_gaps=133,311,336 group=91_180 group_if_farthest=gt180 r=-0.0591 f=0.9837 ex=2022-10-28
+POOL_GAP date=2022-12-21 sym=sh600039 gap_nearest=173 gap_farthest=359 nqual_bids=3 all_gaps=173,357,359 group=91_180 group_if_farthest=gt180 r=+0.0290 f=0.9319 ex=2022-12-27
+POOL_GAP date=2023-03-13 sym=sz002074 gap_nearest=143 gap_farthest=143 nqual_bids=1 all_gaps=143 group=91_180 group_if_farthest=91_180 r=-0.0667 f=0.8772 ex=2023-03-17
+POOL_GAP date=2023-08-28 sym=sz000534 gap_nearest=273 gap_farthest=273 nqual_bids=1 all_gaps=273 group=gt180 group_if_farthest=gt180 r=+0.1067 f=0.9600 ex=2023-09-01
+POOL_GAP date=2023-09-06 sym=sh600481 gap_nearest=37 gap_farthest=229 nqual_bids=6 all_gaps=37,50,72,91,198,229 group=le90 group_if_farthest=gt180 r=+0.0133 f=0.9459 ex=2023-09-12
+POOL_GAP date=2023-09-27 sym=sh601669 gap_nearest=114 gap_farthest=344 nqual_bids=8 all_gaps=114,219,259,265,267,309,331,344 group=91_180 group_if_farthest=gt180 r=+0.0154 f=0.9899 ex=2023-10-11
+POOL_GAP date=2023-10-20 sym=sh601668 gap_nearest=298 gap_farthest=298 nqual_bids=1 all_gaps=298 group=gt180 group_if_farthest=gt180 r=+0.0077 f=0.9823 ex=2023-10-26
+POOL_GAP date=2023-11-06 sym=sh600248 gap_nearest=56 gap_farthest=360 nqual_bids=11 all_gaps=56,88,118,147,180,208,238,266,299,328,360 group=le90 group_if_farthest=gt180 r=-0.0071 f=0.9752 ex=2023-11-10
+POOL_GAP date=2023-12-12 sym=sz002535 gap_nearest=154 gap_farthest=154 nqual_bids=1 all_gaps=154 group=91_180 group_if_farthest=91_180 r=-0.0238 f=0.9702 ex=2023-12-18
+POOL_GAP date=2024-02-06 sym=sz000035 gap_nearest=215 gap_farthest=259 nqual_bids=4 all_gaps=215,224,237,259 group=gt180 group_if_farthest=gt180 r=+0.2097 f=0.9870 ex=2024-02-20
+POOL_GAP date=2024-02-06 sym=sz002168 gap_nearest=153 gap_farthest=153 nqual_bids=1 all_gaps=153 group=91_180 group_if_farthest=91_180 r=+0.2130 f=0.9972 ex=2024-02-20
+POOL_GAP date=2024-02-08 sym=sz002627 gap_nearest=36 gap_farthest=36 nqual_bids=1 all_gaps=36 group=le90 group_if_farthest=le90 r=+0.1032 f=0.9592 ex=2024-02-22
+POOL_GAP date=2024-02-08 sym=sz002829 gap_nearest=234 gap_farthest=234 nqual_bids=1 all_gaps=234 group=gt180 group_if_farthest=gt180 r=+0.2389 f=0.9905 ex=2024-02-22
+POOL_GAP date=2024-07-18 sym=sh603619 gap_nearest=66 gap_farthest=66 nqual_bids=1 all_gaps=66 group=le90 group_if_farthest=le90 r=-0.1005 f=0.8792 ex=2024-07-24
+POOL_GAP date=2024-08-27 sym=sz000035 gap_nearest=186 gap_farthest=186 nqual_bids=1 all_gaps=186 group=gt180 group_if_farthest=gt180 r=-0.0282 f=0.9798 ex=2024-09-02
+POOL_GAP date=2025-03-13 sym=sh603619 gap_nearest=304 gap_farthest=304 nqual_bids=1 all_gaps=304 group=gt180 group_if_farthest=gt180 r=+0.0307 f=0.8960 ex=2025-03-19
+POOL_GAP date=2025-04-09 sym=sz002061 gap_nearest=34 gap_farthest=364 nqual_bids=11 all_gaps=34,89,89,89,177,295,307,307,331,344,364 group=le90 group_if_farthest=gt180 r=+0.0161 f=0.9698 ex=2025-04-15
+POOL_GAP date=2025-04-10 sym=sh600487 gap_nearest=255 gap_farthest=255 nqual_bids=1 all_gaps=255 group=gt180 group_if_farthest=gt180 r=-0.0300 f=0.9210 ex=2025-04-16
+POOL_GAP date=2025-04-22 sym=sh600720 gap_nearest=131 gap_farthest=131 nqual_bids=1 all_gaps=131 group=91_180 group_if_farthest=91_180 r=+0.0102 f=0.9372 ex=2025-04-28
+POOL_GAP date=2026-06-16 sym=sz002096 gap_nearest=33 gap_farthest=33 nqual_bids=1 all_gaps=33 group=le90 group_if_farthest=le90 r=+0.0000 f=0.9630 ex=2026-06-23
+POOL_GAP date=2026-11-05 sym=sh600487 gap_nearest=70 gap_farthest=70 nqual_bids=1 all_gaps=70 group=le90 group_if_farthest=le90 r=+0.0853 f=0.8396 ex=2026-11-11
+POOL_GAP date=2026-11-24 sym=sz002941 gap_nearest=145 gap_farthest=145 nqual_bids=1 all_gaps=145 group=91_180 group_if_farthest=91_180 r=-0.0011 f=0.9470 ex=2026-11-30
+FUNNEL_GRP group=le90 pool_n=8 pool_entry_days=8 trades_median_seed=7 not_traded_pool=1 gap_min=33 gap_med=40.5 gap_max=70 pool_syms=2022-05-06:sh603969,2023-09-06:sh600481,2023-11-06:sh600248,2024-02-08:sz002627,2024-07-18:sh603619,2025-04-09:sz002061,2026-06-16:sz002096,2026-11-05:sh600487
+FUNNEL_GRP group=91_180 pool_n=11 pool_entry_days=11 trades_median_seed=11 not_traded_pool=0 gap_min=114 gap_med=145.0 gap_max=178 pool_syms=2021-08-04:sz002146,2022-04-22:sh600039,2022-05-16:sh600984,2022-10-24:sh603568,2022-12-21:sh600039,2023-03-13:sz002074,2023-09-27:sh601669,2023-12-12:sz002535,2024-02-06:sz002168,2025-04-22:sh600720,2026-11-24:sz002941
+FUNNEL_GRP group=gt180 pool_n=7 pool_entry_days=7 trades_median_seed=4 not_traded_pool=3 gap_min=186 gap_med=255.0 gap_max=304 pool_syms=2023-08-28:sz000534,2023-10-20:sh601668,2024-02-06:sz000035,2024-02-08:sz002829,2024-08-27:sz000035,2025-03-13:sh603619,2025-04-10:sh600487
+FUNNEL_GRP group=unknown pool_n=0 pool_entry_days=0 trades_median_seed=0 not_traded_pool=0 gap_min=未核实 gap_med=未核实 gap_max=未核实 pool_syms=
+GAP_AMBIG multi_bid_group_depends_nearest_vs_farthest pool_n=8 trades_median_seed_n=8 pool=[('2022-04-22', 'sh600039', 114, 365, 3), ('2022-05-16', 'sh600984', 178, 343, 3), ('2022-10-24', 'sh603568', 133, 336, 3), ('2022-12-21', 'sh600039', 173, 359, 3), ('2023-09-06', 'sh600481', 37, 229, 6), ('2023-09-27', 'sh601669', 114, 344, 8), ('2023-11-06', 'sh600248', 56, 360, 11), ('2025-04-09', 'sz002061', 34, 364, 11)] trades=[('2022-04-22', 'sh600039', 114, 365), ('2022-05-16', 'sh600984', 178, 343), ('2022-10-24', 'sh603568', 133, 336), ('2022-12-21', 'sh600039', 173, 359), ('2023-09-06', 'sh600481', 37, 229), ('2023-09-27', 'sh601669', 114, 344), ('2023-11-06', 'sh600248', 56, 360), ('2025-04-09', 'sz002061', 34, 364)]
+GAP_NQUAL pool_nqual_gt1=9 trades_nqual_gt1=8 pool_nqual_dist={1: 17, 3: 4, 4: 1, 6: 1, 8: 1, 11: 2}
+EW_PROXY_ALL trades=22 prod_ew_win=1.2121 note=5793_caliber_mainboard_EW_proxy_not_index_unverified_EW_no_cost_f_frac
+GRP cost=0.0025 group=le90 trades=7 subprod=1.0428 logsum=+0.0419 logshare_total_all=+0.1110 logshare_pos_all=+0.0614 n_pos=4 n_neg=3 pos_log_in_grp=0.1486 top1=2026-11-05:sh600487:gap70:r+0.0853:fac1.0695 top1_logshare_pos_in_grp=0.4520 top1_logshare_total_in_grp=1.6041 top3_logshare_pos_in_grp=0.9315 top3_logshare_total_in_grp=3.3056 top3_n=3 ew_win_prod=1.0992 median_excess_r_minus_ew=+0.0096 n_excess_pos=4/7 syms=2022-05-06:sh603969:g44,2023-09-06:sh600481:g37,2023-11-06:sh600248:g56,2024-07-18:sh603619:g66,2025-04-09:sz002061:g34,2026-06-16:sz002096:g33,2026-11-05:sh600487:g70
+GRP_TOP cost=0.0025 group=le90 rank=1 date=2026-11-05 sym=sh600487 gap=70 nqual=1 r=+0.0853 f=0.8396 frac=1.0000 fac=1.0695 logfac=+0.0672 logshare_pos_in_grp=0.4520 logshare_pos_all=0.0985
+GRP_TOP cost=0.0025 group=le90 rank=2 date=2022-05-06 sym=sh603969 gap=44 nqual=1 r=+0.0627 f=0.9960 frac=1.0000 fac=1.0599 logfac=+0.0582 logshare_pos_in_grp=0.3914 logshare_pos_all=0.0853
+GRP_TOP cost=0.0025 group=le90 rank=3 date=2025-04-09 sym=sz002061 gap=34 nqual=11 r=+0.0161 f=0.9698 frac=1.0000 fac=1.0132 logfac=+0.0131 logshare_pos_in_grp=0.0881 logshare_pos_all=0.0192
+GRP_BOT cost=0.0025 group=le90 date=2024-07-18 sym=sh603619 gap=66 r=-0.1005 fac=0.9094
+GRP cost=0.0025 group=91_180 trades=11 subprod=1.2722 logsum=+0.2407 logshare_total_all=+0.6377 logshare_pos_all=+0.3528 n_pos=6 n_neg=5 pos_log_in_grp=0.4084 top1=2024-02-06:sz002168:gap153:r+0.2130:fac1.2099 top1_logshare_pos_in_grp=0.4666 top1_logshare_total_in_grp=0.7915 top3_logshare_pos_in_grp=0.8915 top3_logshare_total_in_grp=1.5123 top3_n=3 ew_win_prod=1.0282 median_excess_r_minus_ew=+0.0145 n_excess_pos=6/11 syms=2021-08-04:sz002146:g156,2022-04-22:sh600039:g114,2022-05-16:sh600984:g178,2022-10-24:sh603568:g133,2022-12-21:sh600039:g173,2023-03-13:sz002074:g143,2023-09-27:sh601669:g114,2023-12-12:sz002535:g154,2024-02-06:sz002168:g153,2025-04-22:sh600720:g131,2026-11-24:sz002941:g145
+GRP_TOP cost=0.0025 group=91_180 rank=1 date=2024-02-06 sym=sz002168 gap=153 nqual=1 r=+0.2130 f=0.9972 frac=1.0000 fac=1.2099 logfac=+0.1905 logshare_pos_in_grp=0.4666 logshare_pos_all=0.2792
+GRP_TOP cost=0.0025 group=91_180 rank=2 date=2022-04-22 sym=sh600039 gap=114 nqual=3 r=+0.1429 f=0.9623 frac=1.0000 fac=1.1351 logfac=+0.1267 logshare_pos_in_grp=0.3102 logshare_pos_all=0.1856
+GRP_TOP cost=0.0025 group=91_180 rank=3 date=2021-08-04 sym=sz002146 gap=156 nqual=1 r=+0.0516 f=0.9765 frac=1.0000 fac=1.0480 logfac=+0.0468 logshare_pos_in_grp=0.1147 logshare_pos_all=0.0686
+GRP_BOT cost=0.0025 group=91_180 date=2023-03-13 sym=sz002074 gap=143 r=-0.0667 fac=0.9393
+GRP cost=0.0025 group=gt180 trades=4 subprod=1.0995 logsum=+0.0949 logshare_total_all=+0.2513 logshare_pos_all=+0.1390 n_pos=3 n_neg=1 pos_log_in_grp=0.1254 top1=2023-08-28:sz000534:gap273:r+0.1067:fac1.1000 top1_logshare_pos_in_grp=0.7601 top1_logshare_total_in_grp=1.0046 top3_logshare_pos_in_grp=1.0000 top3_logshare_total_in_grp=1.3216 top3_n=3 ew_win_prod=1.0725 median_excess_r_minus_ew=+0.0066 n_excess_pos=2/4 syms=2023-08-28:sz000534:g273,2023-10-20:sh601668:g298,2024-08-27:sz000035:g186,2025-03-13:sh603619:g304
+GRP_TOP cost=0.0025 group=gt180 rank=1 date=2023-08-28 sym=sz000534 gap=273 nqual=1 r=+0.1067 f=0.9600 frac=1.0000 fac=1.1000 logfac=+0.0953 logshare_pos_in_grp=0.7601 logshare_pos_all=0.1397
+GRP_TOP cost=0.0025 group=gt180 rank=2 date=2025-03-13 sym=sh603619 gap=304 nqual=1 r=+0.0307 f=0.8960 frac=1.0000 fac=1.0253 logfac=+0.0249 logshare_pos_in_grp=0.1990 logshare_pos_all=0.0366
+GRP_TOP cost=0.0025 group=gt180 rank=3 date=2023-10-20 sym=sh601668 gap=298 nqual=1 r=+0.0077 f=0.9823 frac=1.0000 fac=1.0051 logfac=+0.0051 logshare_pos_in_grp=0.0409 logshare_pos_all=0.0075
+GRP_BOT cost=0.0025 group=gt180 date=2024-08-27 sym=sz000035 gap=186 r=-0.0282 fac=0.9700
+GRP cost=0.0025 group=unknown trades=0 subprod=NA
+GRP_PROD_CHECK cost=0.0025 prod_group_subprod=1.4586 term_median_seed=1.4586 term_med30_anchor=1.4586 total_log=+0.3775 pos_log=0.6824 equal=True
+GRP_30SEED cost=0.0025 group=le90 trades_min=7 trades_med=7 trades_max=7 subprod_min=1.0428 subprod_med=1.0428 subprod_max=1.0428
+GRP_30SEED cost=0.0025 group=91_180 trades_min=10 trades_med=11 trades_max=11 subprod_min=1.0515 subprod_med=1.2722 subprod_max=1.2722
+GRP_30SEED cost=0.0025 group=gt180 trades_min=4 trades_med=4 trades_max=5 subprod_min=1.0995 subprod_med=1.0995 subprod_max=1.3244
+GRP cost=0.0050 group=le90 trades=7 subprod=1.0259 logsum=+0.0255 logshare_total_all=+0.0784 logshare_pos_all=+0.0391 n_pos=4 n_neg=3 pos_log_in_grp=0.1396 top1=2026-11-05:sh600487:gap70:r+0.0853:fac1.0674 top1_logshare_pos_in_grp=0.4673 top1_logshare_total_in_grp=2.5547 top3_logshare_pos_in_grp=0.9438 top3_logshare_total_in_grp=5.1602 top3_n=3 ew_win_prod=1.0992 median_excess_r_minus_ew=+0.0096 n_excess_pos=4/7 syms=2022-05-06:sh603969:g44,2023-09-06:sh600481:g37,2023-11-06:sh600248:g56,2024-07-18:sh603619:g66,2025-04-09:sz002061:g34,2026-06-16:sz002096:g33,2026-11-05:sh600487:g70
+GRP_TOP cost=0.0050 group=le90 rank=1 date=2026-11-05 sym=sh600487 gap=70 nqual=1 r=+0.0853 f=0.8396 frac=1.0000 fac=1.0674 logfac=+0.0652 logshare_pos_in_grp=0.4673 logshare_pos_all=0.0999
+GRP_TOP cost=0.0050 group=le90 rank=2 date=2022-05-06 sym=sh603969 gap=44 nqual=1 r=+0.0627 f=0.9960 frac=1.0000 fac=1.0574 logfac=+0.0558 logshare_pos_in_grp=0.4000 logshare_pos_all=0.0855
+GRP_TOP cost=0.0050 group=le90 rank=3 date=2025-04-09 sym=sz002061 gap=34 nqual=11 r=+0.0161 f=0.9698 frac=1.0000 fac=1.0108 logfac=+0.0107 logshare_pos_in_grp=0.0766 logshare_pos_all=0.0164
+GRP_BOT cost=0.0050 group=le90 date=2024-07-18 sym=sh603619 gap=66 r=-0.1005 fac=0.9072
+GRP cost=0.0050 group=91_180 trades=11 subprod=1.2396 logsum=+0.2148 logshare_total_all=+0.6591 logshare_pos_all=+0.3289 n_pos=6 n_neg=5 pos_log_in_grp=0.3948 top1=2024-02-06:sz002168:gap153:r+0.2130:fac1.2074 top1_logshare_pos_in_grp=0.4774 top1_logshare_total_in_grp=0.8776 top3_logshare_pos_in_grp=0.9057 top3_logshare_total_in_grp=1.6649 top3_n=3 ew_win_prod=1.0282 median_excess_r_minus_ew=+0.0145 n_excess_pos=6/11 syms=2021-08-04:sz002146:g156,2022-04-22:sh600039:g114,2022-05-16:sh600984:g178,2022-10-24:sh603568:g133,2022-12-21:sh600039:g173,2023-03-13:sz002074:g143,2023-09-27:sh601669:g114,2023-12-12:sz002535:g154,2024-02-06:sz002168:g153,2025-04-22:sh600720:g131,2026-11-24:sz002941:g145
+GRP_TOP cost=0.0050 group=91_180 rank=1 date=2024-02-06 sym=sz002168 gap=153 nqual=1 r=+0.2130 f=0.9972 frac=1.0000 fac=1.2074 logfac=+0.1885 logshare_pos_in_grp=0.4774 logshare_pos_all=0.2887
+GRP_TOP cost=0.0050 group=91_180 rank=2 date=2022-04-22 sym=sh600039 gap=114 nqual=3 r=+0.1429 f=0.9623 frac=1.0000 fac=1.1327 logfac=+0.1246 logshare_pos_in_grp=0.3155 logshare_pos_all=0.1908
+GRP_TOP cost=0.0050 group=91_180 rank=3 date=2021-08-04 sym=sz002146 gap=156 nqual=1 r=+0.0516 f=0.9765 frac=1.0000 fac=1.0455 logfac=+0.0445 logshare_pos_in_grp=0.1127 logshare_pos_all=0.0682
+GRP_BOT cost=0.0050 group=91_180 date=2022-10-24 sym=sh603568 gap=133 r=-0.0591 fac=0.9369
+GRP cost=0.0050 group=gt180 trades=4 subprod=1.0893 logsum=+0.0855 logshare_total_all=+0.2625 logshare_pos_all=+0.1310 n_pos=3 n_neg=1 pos_log_in_grp=0.1186 top1=2023-08-28:sz000534:gap273:r+0.1067:fac1.0976 top1_logshare_pos_in_grp=0.7854 top1_logshare_total_in_grp=1.0888 top3_logshare_pos_in_grp=1.0000 top3_logshare_total_in_grp=1.3863 top3_n=3 ew_win_prod=1.0725 median_excess_r_minus_ew=+0.0066 n_excess_pos=2/4 syms=2023-08-28:sz000534:g273,2023-10-20:sh601668:g298,2024-08-27:sz000035:g186,2025-03-13:sh603619:g304
+GRP_TOP cost=0.0050 group=gt180 rank=1 date=2023-08-28 sym=sz000534 gap=273 nqual=1 r=+0.1067 f=0.9600 frac=1.0000 fac=1.0976 logfac=+0.0931 logshare_pos_in_grp=0.7854 logshare_pos_all=0.1426
+GRP_TOP cost=0.0050 group=gt180 rank=2 date=2025-03-13 sym=sh603619 gap=304 nqual=1 r=+0.0307 f=0.8960 frac=1.0000 fac=1.0230 logfac=+0.0228 logshare_pos_in_grp=0.1919 logshare_pos_all=0.0349
+GRP_TOP cost=0.0050 group=gt180 rank=3 date=2023-10-20 sym=sh601668 gap=298 nqual=1 r=+0.0077 f=0.9823 frac=1.0000 fac=1.0027 logfac=+0.0027 logshare_pos_in_grp=0.0226 logshare_pos_all=0.0041
+GRP_BOT cost=0.0050 group=gt180 date=2024-08-27 sym=sz000035 gap=186 r=-0.0282 fac=0.9675
+GRP cost=0.0050 group=unknown trades=0 subprod=NA
+GRP_PROD_CHECK cost=0.0050 prod_group_subprod=1.3852 term_median_seed=1.3852 term_med30_anchor=1.3852 total_log=+0.3258 pos_log=0.6530 equal=True
+GRP_30SEED cost=0.0050 group=le90 trades_min=7 trades_med=7 trades_max=7 subprod_min=1.0259 subprod_med=1.0259 subprod_max=1.0259
+GRP_30SEED cost=0.0050 group=91_180 trades_min=10 trades_med=11 trades_max=11 subprod_min=1.0266 subprod_med=1.2396 subprod_max=1.2396
+GRP_30SEED cost=0.0050 group=gt180 trades_min=4 trades_med=4 trades_max=5 subprod_min=1.0893 subprod_med=1.0893 subprod_max=1.3094
+GRP cost=0.0100 group=le90 trades=7 subprod=0.9927 logsum=-0.0073 logshare_total_all=-0.0329 logshare_pos_all=-0.0122 n_pos=4 n_neg=3 pos_log_in_grp=0.1214 top1=2026-11-05:sh600487:gap70:r+0.0853:fac1.0632 top1_logshare_pos_in_grp=0.5048 top1_logshare_total_in_grp=-8.4009 top3_logshare_pos_in_grp=0.9742 top3_logshare_total_in_grp=-16.2137 top3_n=3 ew_win_prod=1.0992 median_excess_r_minus_ew=+0.0096 n_excess_pos=4/7 syms=2022-05-06:sh603969:g44,2023-09-06:sh600481:g37,2023-11-06:sh600248:g56,2024-07-18:sh603619:g66,2025-04-09:sz002061:g34,2026-06-16:sz002096:g33,2026-11-05:sh600487:g70
+GRP_TOP cost=0.0100 group=le90 rank=1 date=2026-11-05 sym=sh600487 gap=70 nqual=1 r=+0.0853 f=0.8396 frac=1.0000 fac=1.0632 logfac=+0.0613 logshare_pos_in_grp=0.5048 logshare_pos_all=0.1028
+GRP_TOP cost=0.0100 group=le90 rank=2 date=2022-05-06 sym=sh603969 gap=44 nqual=1 r=+0.0627 f=0.9960 frac=1.0000 fac=1.0524 logfac=+0.0511 logshare_pos_in_grp=0.4209 logshare_pos_all=0.0857
+GRP_TOP cost=0.0100 group=le90 rank=3 date=2025-04-09 sym=sz002061 gap=34 nqual=11 r=+0.0161 f=0.9698 frac=1.0000 fac=1.0059 logfac=+0.0059 logshare_pos_in_grp=0.0485 logshare_pos_all=0.0099
+GRP_BOT cost=0.0100 group=le90 date=2024-07-18 sym=sh603619 gap=66 r=-0.1005 fac=0.9028
+GRP cost=0.0100 group=91_180 trades=11 subprod=1.1761 logsum=+0.1622 logshare_total_all=+0.7317 logshare_pos_all=+0.2721 n_pos=6 n_neg=5 pos_log_in_grp=0.3676 top1=2024-02-06:sz002168:gap153:r+0.2130:fac1.2024 top1_logshare_pos_in_grp=0.5015 top1_logshare_total_in_grp=1.1364 top3_logshare_pos_in_grp=0.9372 top3_logshare_total_in_grp=2.1235 top3_n=3 ew_win_prod=1.0282 median_excess_r_minus_ew=+0.0145 n_excess_pos=6/11 syms=2021-08-04:sz002146:g156,2022-04-22:sh600039:g114,2022-05-16:sh600984:g178,2022-10-24:sh603568:g133,2022-12-21:sh600039:g173,2023-03-13:sz002074:g143,2023-09-27:sh601669:g114,2023-12-12:sz002535:g154,2024-02-06:sz002168:g153,2025-04-22:sh600720:g131,2026-11-24:sz002941:g145
+GRP_TOP cost=0.0100 group=91_180 rank=1 date=2024-02-06 sym=sz002168 gap=153 nqual=1 r=+0.2130 f=0.9972 frac=1.0000 fac=1.2024 logfac=+0.1843 logshare_pos_in_grp=0.5015 logshare_pos_all=0.3092
+GRP_TOP cost=0.0100 group=91_180 rank=2 date=2022-04-22 sym=sh600039 gap=114 nqual=3 r=+0.1429 f=0.9623 frac=1.0000 fac=1.1278 logfac=+0.1203 logshare_pos_in_grp=0.3273 logshare_pos_all=0.2018
+GRP_TOP cost=0.0100 group=91_180 rank=3 date=2021-08-04 sym=sz002146 gap=156 nqual=1 r=+0.0516 f=0.9765 frac=1.0000 fac=1.0406 logfac=+0.0398 logshare_pos_in_grp=0.1084 logshare_pos_all=0.0668
+GRP_BOT cost=0.0100 group=91_180 date=2022-10-24 sym=sh603568 gap=133 r=-0.0591 fac=0.9320
+GRP cost=0.0100 group=gt180 trades=4 subprod=1.0691 logsum=+0.0668 logshare_total_all=+0.3012 logshare_pos_all=+0.1120 n_pos=2 n_neg=2 pos_log_in_grp=0.1071 top1=2023-08-28:sz000534:gap273:r+0.1067:fac1.0928 top1_logshare_pos_in_grp=0.8285 top1_logshare_total_in_grp=1.3290 top3_logshare_pos_in_grp=0.9792 top3_logshare_total_in_grp=1.5708 top3_n=3 ew_win_prod=1.0725 median_excess_r_minus_ew=+0.0066 n_excess_pos=2/4 syms=2023-08-28:sz000534:g273,2023-10-20:sh601668:g298,2024-08-27:sz000035:g186,2025-03-13:sh603619:g304
+GRP_TOP cost=0.0100 group=gt180 rank=1 date=2023-08-28 sym=sz000534 gap=273 nqual=1 r=+0.1067 f=0.9600 frac=1.0000 fac=1.0928 logfac=+0.0887 logshare_pos_in_grp=0.8285 logshare_pos_all=0.1489
+GRP_TOP cost=0.0100 group=gt180 rank=2 date=2025-03-13 sym=sh603619 gap=304 nqual=1 r=+0.0307 f=0.8960 frac=1.0000 fac=1.0185 logfac=+0.0184 logshare_pos_in_grp=0.1715 logshare_pos_all=0.0308
+GRP_TOP cost=0.0100 group=gt180 rank=3 date=2023-10-20 sym=sh601668 gap=298 nqual=1 r=+0.0077 f=0.9823 frac=1.0000 fac=0.9978 logfac=-0.0022 logshare_pos_in_grp=-0.0208 logshare_pos_all=-0.0037
+GRP_BOT cost=0.0100 group=gt180 date=2024-08-27 sym=sz000035 gap=186 r=-0.0282 fac=0.9626
+GRP cost=0.0100 group=unknown trades=0 subprod=NA
+GRP_PROD_CHECK cost=0.0100 prod_group_subprod=1.2482 term_median_seed=1.2482 term_med30_anchor=1.2482 total_log=+0.2217 pos_log=0.5961 equal=True
+GRP_30SEED cost=0.0100 group=le90 trades_min=7 trades_med=7 trades_max=7 subprod_min=0.9927 subprod_med=0.9927 subprod_max=0.9927
+GRP_30SEED cost=0.0100 group=91_180 trades_min=10 trades_med=11 trades_max=11 subprod_min=0.9781 subprod_med=1.1761 subprod_max=1.1761
+GRP_30SEED cost=0.0100 group=gt180 trades_min=4 trades_med=4 trades_max=5 subprod_min=1.0691 subprod_med=1.0691 subprod_max=1.2798
+TRADE_GAP date=2021-08-04 sym=sz002146 ex=2021-08-10 gap_nearest=156 gap_farthest=156 nqual=1 group=91_180 r=+0.0516 f=0.9765 frac=1.0000 fac1pct=1.0406 ew_win_fac=1.0270 excess=+0.0246
+TRADE_GAP date=2022-04-22 sym=sh600039 ex=2022-04-28 gap_nearest=114 gap_farthest=365 nqual=3 group=91_180 r=+0.1429 f=0.9623 frac=1.0000 fac1pct=1.1278 ew_win_fac=0.9030 excess=+0.2399
+TRADE_GAP date=2022-05-06 sym=sh603969 ex=2022-05-12 gap_nearest=44 gap_farthest=44 nqual=1 group=le90 r=+0.0627 f=0.9960 frac=1.0000 fac1pct=1.0524 ew_win_fac=1.0269 excess=+0.0357
+TRADE_GAP date=2022-05-16 sym=sh600984 ex=2022-05-20 gap_nearest=178 gap_farthest=343 nqual=3 group=91_180 r=-0.0168 f=0.9494 frac=1.0000 fac1pct=0.9746 ew_win_fac=1.0294 excess=-0.0462
+TRADE_GAP date=2022-10-24 sym=sh603568 ex=2022-10-28 gap_nearest=133 gap_farthest=336 nqual=3 group=91_180 r=-0.0591 f=0.9837 frac=1.0000 fac1pct=0.9320 ew_win_fac=0.9620 excess=-0.0211
+TRADE_GAP date=2022-12-21 sym=sh600039 ex=2022-12-27 gap_nearest=173 gap_farthest=359 nqual=3 group=91_180 r=+0.0290 f=0.9319 frac=1.0000 fac1pct=1.0177 ew_win_fac=0.9983 excess=+0.0307
+TRADE_GAP date=2023-03-13 sym=sz002074 ex=2023-03-17 gap_nearest=143 gap_farthest=143 nqual=1 group=91_180 r=-0.0667 f=0.8772 frac=1.0000 fac1pct=0.9327 ew_win_fac=0.9920 excess=-0.0587
+TRADE_GAP date=2023-08-28 sym=sz000534 ex=2023-09-01 gap_nearest=273 gap_farthest=273 nqual=1 group=gt180 r=+0.1067 f=0.9600 frac=1.0000 fac1pct=1.0928 ew_win_fac=1.0373 excess=+0.0693
+TRADE_GAP date=2023-09-06 sym=sh600481 ex=2023-09-12 gap_nearest=37 gap_farthest=229 nqual=6 group=le90 r=+0.0133 f=0.9459 frac=1.0000 fac1pct=1.0031 ew_win_fac=0.9963 excess=+0.0170
+TRADE_GAP date=2023-09-27 sym=sh601669 ex=2023-10-11 gap_nearest=114 gap_farthest=344 nqual=8 group=91_180 r=+0.0154 f=0.9899 frac=1.0000 fac1pct=1.0053 ew_win_fac=1.0009 excess=+0.0145
+TRADE_GAP date=2023-10-20 sym=sh601668 ex=2023-10-26 gap_nearest=298 gap_farthest=298 nqual=1 group=gt180 r=+0.0077 f=0.9823 frac=1.0000 fac1pct=0.9978 ew_win_fac=1.0109 excess=-0.0031
+TRADE_GAP date=2023-11-06 sym=sh600248 ex=2023-11-10 gap_nearest=56 gap_farthest=360 nqual=11 group=le90 r=-0.0071 f=0.9752 frac=1.0000 fac1pct=0.9833 ew_win_fac=1.0138 excess=-0.0209
+TRADE_GAP date=2023-12-12 sym=sz002535 ex=2023-12-18 gap_nearest=154 gap_farthest=154 nqual=1 group=91_180 r=-0.0238 f=0.9702 frac=0.8722 fac1pct=0.9714 ew_win_fac=0.9850 excess=-0.0088
+TRADE_GAP date=2024-02-06 sym=sz002168 ex=2024-02-20 gap_nearest=153 gap_farthest=153 nqual=1 group=91_180 r=+0.2130 f=0.9972 frac=1.0000 fac1pct=1.2024 ew_win_fac=1.1079 excess=+0.1051
+TRADE_GAP date=2024-07-18 sym=sh603619 ex=2024-07-24 gap_nearest=66 gap_farthest=66 nqual=1 group=le90 r=-0.1005 f=0.8792 frac=1.0000 fac1pct=0.9028 ew_win_fac=0.9729 excess=-0.0735
+TRADE_GAP date=2024-08-27 sym=sz000035 ex=2024-09-02 gap_nearest=186 gap_farthest=186 nqual=1 group=gt180 r=-0.0282 f=0.9798 frac=1.0000 fac1pct=0.9626 ew_win_fac=1.0083 excess=-0.0364
+TRADE_GAP date=2025-03-13 sym=sh603619 ex=2025-03-19 gap_nearest=304 gap_farthest=304 nqual=1 group=gt180 r=+0.0307 f=0.8960 frac=1.0000 fac1pct=1.0185 ew_win_fac=1.0144 excess=+0.0163
+TRADE_GAP date=2025-04-09 sym=sz002061 ex=2025-04-15 gap_nearest=34 gap_farthest=364 nqual=11 group=le90 r=+0.0161 f=0.9698 frac=1.0000 fac1pct=1.0059 ew_win_fac=1.0710 excess=-0.0549
+TRADE_GAP date=2025-04-22 sym=sh600720 ex=2025-04-28 gap_nearest=131 gap_farthest=131 nqual=1 group=91_180 r=+0.0102 f=0.9372 frac=1.0000 fac1pct=1.0002 ew_win_fac=0.9905 excess=+0.0198
+TRADE_GAP date=2026-06-16 sym=sz002096 ex=2026-06-23 gap_nearest=33 gap_farthest=33 nqual=1 group=le90 r=+0.0000 f=0.9630 frac=1.0000 fac1pct=0.9904 ew_win_fac=0.9904 excess=+0.0096
+TRADE_GAP date=2026-11-05 sym=sh600487 ex=2026-11-11 gap_nearest=70 gap_farthest=70 nqual=1 group=le90 r=+0.0853 f=0.8396 frac=1.0000 fac1pct=1.0632 ew_win_fac=1.0268 excess=+0.0585
+TRADE_GAP date=2026-11-24 sym=sz002941 ex=2026-11-30 gap_nearest=145 gap_farthest=145 nqual=1 group=91_180 r=-0.0011 f=0.9470 frac=1.0000 fac1pct=0.9895 ew_win_fac=1.0449 excess=-0.0460
+NOT_TRADED_MEDIAN_SEED n=4 evs=[('2024-02-06', 'sz000035', 215, 'gt180', 0.2097), ('2024-02-08', 'sz002627', 36, 'le90', 0.1032), ('2024-02-08', 'sz002829', 234, 'gt180', 0.2389), ('2025-04-10', 'sh600487', 255, 'gt180', -0.03)] note=same_day_pick_or_overlap_blocked_in_median_sched
+NOTE 5821 grouping by nearest qualifying bid gap only, fixed task bins, no filter/threshold scan proposed; multi-bid nearest-vs-farthest ambiguity reported; EW proxy local mainboard equal-weight not index unverified; random percentile see 5776 not rerun; open arm stats above, group split of open arm unverified; rolling OOS unverified; 26 pool/22 trades small sample
+ELAPSED_SEC 9.4
+formal_pass=0
+DONE 5821
