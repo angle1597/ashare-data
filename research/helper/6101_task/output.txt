@@ -1,0 +1,7 @@
+fields ['code', 'pubDate', 'statDate', 'roeAvg', 'npMargin', 'gpMargin', 'netProfit', 'epsTTM', 'MBRevenue', 'totalShare', 'liqaShare']
+fin_bs_rows 110761 pubDate_max 2026-11-02 codes 3397
+prereq1_new_pubDate: pubDate>2026-11-02 and in 2027Q1 window -> NOT MET
+prereq2_epsTTM_neg_to_pos: prev epsTTM<0 and new epsTTM>0 same code, PIT by pubDate -> no new disclosure to test
+prereq3_lowcold_PIT: low-position+cold by data <=pubDate-1, isST PIT required -> isST gap blocks
+verdict HOLD 0/30, do not backfill
+formal_pass=0
