@@ -6550,8 +6550,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5829. 本批汇总：5825-5828打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5829_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 11:39 5825-5828全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5829_task）
 
 ## 续写 5830-5834（2026-12-17 11:39，实证续批）
-5830. 548删簇A叠加删2025-05-06日随机对照：5815另一替补离散日删后终值与同5805口径随机1000次分位，只报分位不报过线。交付 research/helper/5830_task/（report.md+run.py+output.txt，按P2固定表）
-5831. 632最远间隔分组组内随机对照：5826三组子乘积同口径随机分位与最近约定对照，只报分位不立过滤。交付 research/helper/5831_task/（report.md+run.py+output.txt，按P2固定表）
-5832. 62等每笔收益反事实B构成：5827反事实B(1.0195/0.9938/0.9857)的逐槽来源与随机分位变化，只报告不立过滤。交付 research/helper/5832_task/（report.md+run.py+output.txt，按P2固定表）
-5833. 三候选纸面腿数日更与HOLD条件复查：三账当日腿数/解除条件逐项实查，只认腿数不回填。交付 research/helper/5833_task/（report.md+run.py+output.txt，按P2固定表）
-5834. 本批汇总：5830-5833打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5834_task/（report.md+run.py+output.txt，按P2固定表）
+5830. 548删簇A叠加删2025-05-06日随机对照：5815另一替补离散日删后终值与同5805口径随机1000次分位，只报分位不报过线。交付 research/helper/5830_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 11:48 548删簇A叠加删2025-05-06成交删终值@1%1.7616随机broad98.40/配对98.20池删1.7461 Bonferroni封顶1只报分位,formal_pass=0（5830_task）
+5831. 632最远间隔分组组内随机对照：5826三组子乘积同口径随机分位与最近约定对照，只报分位不立过滤。交付 research/helper/5831_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 11:48 632最远三组A broad分位50.80/59.20/87.60高分位随约定迁移72分位无一p_raw<0.05只报分位,formal_pass=0（5831_task）
+5832. 62等每笔收益反事实B构成：5827反事实B(1.0195/0.9938/0.9857)的逐槽来源与随机分位变化，只报告不立过滤。交付 research/helper/5832_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 11:48 62反事实B逐槽槽0+1占净值108-110%槽4-7抵消约-29%池化100.00分位退化不可读只报告,formal_pass=0（5832_task）
+5833. 三候选纸面腿数日更与HOLD条件复查：三账当日腿数/解除条件逐项实查，只认腿数不回填。交付 research/helper/5833_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 11:48 三账纸面腿数各0/30 HOLD解除条件无一满足不回填,formal_pass=0（5833_task）
+5834. 本批汇总：5830-5833打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5834_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 11:48 5830-5833全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5834_task）
+
+## 续写 5835-5839（2026-12-17 11:48，实证续批）
+5835. 548删2025-05-06配对分位跳升构成：5830配对94.40→98.20的下行尾抬高/分布收窄逐项分解与删极端票贡献，只报告不立过滤。交付 research/helper/5835_task/（report.md+run.py+output.txt，按P2固定表）
+5836. 632最远>180组top构成：5831高分位组12笔top3集中度与删top1-3后子乘积/分位，只报告不立过滤。交付 research/helper/5836_task/（report.md+run.py+output.txt，按P2固定表）
+5837. 62逐rep ḡ终值分位Shapley构成：5832终值分位升5.90-6.90pp的thr/dist两侧逐项与随机中位下移来源，只报告不立过滤。交付 research/helper/5837_task/（report.md+run.py+output.txt，按P2固定表）
+5838. 三候选脆弱性统一总表5：并入5830-5832新数更新联合/删后/随机分位/纸面腿数一表，只汇总不新报过线。交付 research/helper/5838_task/（report.md+run.py+output.txt，按P2固定表）
+5839. 本批汇总：5835-5838打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5839_task/（report.md+run.py+output.txt，按P2固定表）
