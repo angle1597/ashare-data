@@ -6459,8 +6459,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5764. 本批汇总：5743-5763打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5764_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:40 5743-5763全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5764_task）
 
 ## 续写 5765-5769（2026-12-17 09:40，5763三方向实证）
-5765. 62可成交性联合约束重算：微盘剔除/成交额/容量截断/滑点四约束一并施加的终值与漏斗，只报脚本输出不改冻结。交付 research/helper/5765_task/（report.md+run.py+output.txt，按P2固定表）
-5766. 纸面30腿积累路径实证：三账0/30下解除HOLD的最短可核路径与逐日腿数计数表，只认腿数不回填。交付 research/helper/5766_task/（report.md+run.py+output.txt，按P2固定表）
-5767. 2026衰减归因：62在2026子乘积0.9298的月份/候选量/市场状态归因，只报告不立过滤。交付 research/helper/5767_task/（report.md+run.py+output.txt，按P2固定表）
-5768. 真OOS预注册协议：62/548/632冻结规则的样本外起止/判据/kill线预注册文本，不新扫阈值。交付 research/helper/5768_task/（report.md+run.py+output.txt，按P2固定表）
-5769. 本批汇总：5765-5768打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5769_task/（report.md+run.py+output.txt，按P2固定表）
+5765. 62可成交性联合约束重算：微盘剔除/成交额/容量截断/滑点四约束一并施加的终值与漏斗，只报脚本输出不改冻结。交付 research/helper/5765_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:45 四约束联合漏斗6258→322终值2.7307降至约1.02周t≈0,formal_pass=0（5765_task）
+5766. 纸面30腿积累路径实证：三账0/30下解除HOLD的最短可核路径与逐日腿数计数表，只认腿数不回填。交付 research/helper/5766_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:45 三账解除路径只向前逐日腿数全0下界75/150交易日非ETA,formal_pass=0（5766_task）
+5767. 2026衰减归因：62在2026子乘积0.9298的月份/候选量/市场状态归因，只报告不立过滤。交付 research/helper/5767_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:45 2026两月深坑占负对数65.86%非候选枯竭上涨震荡档转负,formal_pass=0（5767_task）
+5768. 真OOS预注册协议：62/548/632冻结规则的样本外起止/判据/kill线预注册文本，不新扫阈值。交付 research/helper/5768_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:45 真OOS预注册v1冻结≥30腿分半双5/5才报Holm校正,formal_pass=0（5768_task）
+5769. 本批汇总：5765-5768打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5769_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:45 5765-5768全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5769_task）
+
+## 续写 5770-5774（2026-12-17 09:45，实证续批）
+5770. 548/632可成交性联合约束：微盘/成交额/容量/滑点同5765口径对548/632终值与漏斗，只报脚本输出。交付 research/helper/5770_task/（report.md+run.py+output.txt，按P2固定表）
+5771. 62引擎哈希附件实证：5768 HOLD项的信号公式/引擎版本哈希清单与可复现验收，只清单不改冻结。交付 research/helper/5771_task/（report.md+run.py+output.txt，按P2固定表）
+5772. 联合约束后随机对照：5765的322笔池同口径随机分布与分位，只报分位不报过线。交付 research/helper/5772_task/（report.md+run.py+output.txt，按P2固定表）
+5773. 纸面腿数日更计数：三账当日腿数与解除条件逐项实查，只认腿数不回填。交付 research/helper/5773_task/（report.md+run.py+output.txt，按P2固定表）
+5774. 本批汇总：5770-5773打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5774_task/（report.md+run.py+output.txt，按P2固定表）
