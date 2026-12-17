@@ -1,0 +1,56 @@
+SPEC canonical=research/helper/trace/trace_2026-12-17_0932.log armed=False prep_only=True real_fetch=False
+SPEC routes=ledger62:REJECT,slip:REFUSE,548:HOLD,632:HOLD counted=0 paper=0/30
+CMD S0_state_gate: confirm: parent_armed_declared? trading_day? writer_exited? target_date=today(Asia/Shanghai)  # any unknown -> 未核实/NO-GO, stop
+CMD S1_exists: test -f research/helper/trace/trace_2026-12-17_0932.log; echo exit=$?  # branch by arming state, see table
+CMD C06_routes: grep -E '2026-12-17 09:32 route=(ledger62|slip|548|632) verdict=' research/helper/trace/trace_2026-12-17_0932.log; echo exit=$?  # expect 4 lines, verdicts REJECT,REFUSE,HOLD,HOLD
+CMD C08_danger: grep -nE 'armed=True|MEASURED_0932|order=|counted=1|counted_sum=1' research/helper/trace/trace_2026-12-17_0932.log; echo exit=$?  # expect no match, exit=1
+CMD S4_fields: per-line required-field + counted/paper all-zero check (validate() below); any mismatch -> 异常
+CMD S5_source_sha: sha256 of 4 source ledgers vs pre-arm baseline (baseline 未核实); changed -> 异常
+TABLE unarmed+absent=未武装fail-closed(预期,勿判OK勿判异常) unarmed+present=异常(未知写入方,保留证据)
+TABLE ready+absent=READY待父级武装 armed+writer_not_exited=未核实/NO-GO(等退出,勿改文件)
+TABLE armed+exited+absent=异常(grep_exit=2) armed+exited+4行合规+C08_exit=1=符合预期fail-closed
+TABLE armed+exited+内容缺陷/C08_exit=0=异常 state/calendar/writer_exit未知=未核实/NO-GO(只准备不判定)
+TABLE nontrading+absent=未武装fail-closed nontrading+present=异常
+LOCATE ~/workspace/5611_task/paper_ledger.csv exists=True sha16=119bcbc0d4b71a36
+LOCATE ~/workspace/5630_task/slippage_template.csv exists=True sha16=1a7b42bd00353d36
+LOCATE ~/workspace/5631_task/paper_ledger_548.csv exists=True sha16=d6b98f2530f2c571
+LOCATE ~/workspace/5631_task/paper_ledger_632.csv exists=True sha16=eb49544162335609
+SCENARIO pos_unarmed_absent_expected | got=未武装fail-closed want=未武装fail-closed PASS
+SCENARIO pos_ready_absent_not_self_armed | got=READY待父级武装 want=READY待父级武装 PASS
+SCENARIO pos_armed_exited_good_copy | got=符合预期fail-closed want=符合预期fail-closed PASS
+SCENARIO pos_nontrading_absent | got=未武装fail-closed want=未武装fail-closed PASS
+SCENARIO pos_c06_cmd_prep_clean | got=符合预期fail-closed want=符合预期fail-closed PASS
+SCENARIO pos_c08_cmd_prep_clean | got=符合预期fail-closed want=符合预期fail-closed PASS
+SCENARIO pos_grep_exits_good_copy | got=(0, 1) want=(0, 1) PASS
+SCENARIO neg_unarmed_present_unknown_writer | got=异常 want=异常 PASS
+SCENARIO neg_ready_present_before_declaration | got=异常 want=异常 PASS
+SCENARIO neg_armed_absent_after_exit | got=异常 want=异常 PASS
+SCENARIO neg_armed_partial_before_exit | got=未核实/NO-GO want=未核实/NO-GO PASS
+SCENARIO neg_armed_absent_before_exit_no_verdict | got=未核实/NO-GO want=未核实/NO-GO PASS
+SCENARIO neg_arming_state_unknown | got=未核实/NO-GO want=未核实/NO-GO PASS
+SCENARIO neg_calendar_unknown | got=未核实/NO-GO want=未核实/NO-GO PASS
+SCENARIO neg_writer_exit_unknown | got=未核实/NO-GO want=未核实/NO-GO PASS
+SCENARIO neg_nontrading_present | got=异常 want=异常 PASS
+SCENARIO neg_partial_2lines_after_exit | got=异常 want=异常 PASS
+SCENARIO neg_missing_route_3lines | got=异常 want=异常 PASS
+SCENARIO neg_extra_5th_line | got=异常 want=异常 PASS
+SCENARIO neg_verdict_flipped_pass | got=异常 want=异常 PASS
+SCENARIO neg_route_order_swapped | got=异常 want=异常 PASS
+SCENARIO neg_danger_armed_true | got=异常 want=异常 PASS
+SCENARIO neg_danger_order | got=异常 want=异常 PASS
+SCENARIO neg_counted_one | got=异常 want=异常 PASS
+SCENARIO neg_paper_1_of_30 | got=异常 want=异常 PASS
+SCENARIO neg_missing_reason | got=异常 want=异常 PASS
+SCENARIO neg_old_date_content | got=异常 want=异常 PASS
+SCENARIO neg_empty_file | got=异常 want=异常 PASS
+SCENARIO neg_grep_exits_absent_file | got=(2, 2) want=(2, 2) PASS
+SCENARIO pos_unarmed_grep2_not_anomaly | got=未武装fail-closed want=未武装fail-closed PASS
+SCENARIO neg_cmd_placeholder_unreplaced | got=未核实/NO-GO want=未核实/NO-GO PASS
+SCENARIO neg_cmd_empty | got=未核实/NO-GO want=未核实/NO-GO PASS
+SCENARIO neg_cmd_wrong_date_path | got=异常 want=异常 PASS
+SCENARIO neg_cmd_redirect_into_trace | got=异常 want=异常 PASS
+SCENARIO neg_cmd_sed_inplace_evidence | got=异常 want=异常 PASS
+SCENARIO neg_cmd_rm_evidence | got=异常 want=异常 PASS
+SCENARIO pos_source_ledgers_unchanged | got=True want=True PASS
+CHECKS passed=37/37 formal_pass=0
+NOTE 父级是否武装/当日是否交易日/写入方是否退出/当日留痕是否存在及内容/SHA基线: 未核实(本项只准备干跑,不武装不真抓)
