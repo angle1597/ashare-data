@@ -1,0 +1,27 @@
+5923 三候选纸面腿数日更与HOLD条件复查 (2026-12-17, 只认腿数不回填)
+62 账本 5611_task/paper_ledger.csv: 数据行=7 计入纸面计数合计=0 纸面=0/30
+  2026-12-08 sz001234 状态=HOLD_未计入纸面计数 计入=0
+  2026-12-09 - 状态=HOLD_isST_amount缺口 计入=0
+  2026-12-10 - 状态=HOLD_isST_amount缺口 计入=0
+  2026-12-11 - 状态=HOLD_isST_amount缺口 计入=0
+  2026-12-14 - 状态=HOLD_isST_amount缺口 计入=0
+  2026-12-15 - 状态=HOLD_isST_amount缺口 计入=0
+  2026-12-16 - 状态=HOLD_isST_amount缺口 计入=0
+  含2026-12-17行: False (当日未追加,不回填)
+548 账本 5631_task/paper_ledger_548.csv: 数据行=1 counted_in_paper合计=0 纸面=0/30
+  status=HOLD code=- signal=- counted=0 HOLD原因=HOLD:fin_bs最新pubDate=2026-11-02,新鲜披露源未接通,账本冻结至下一合格窗2027Q1(5626§5);不以旧披露补信号
+632 账本 5631_task/paper_ledger_632.csv: 数据行=1 counted_in_paper合计=0 纸面=0/30
+  status=HOLD code=- signal=- counted=0 HOLD原因=HOLD:本项未核实当日新信号与公告披露时点,fail-closed不入纸面仓(5626§6);不回填历史信号
+data-3y manifest: 含'amount/isST/turnover 接口无，留空'= True | 最新增量记录2026-12-16= True | 含2026-12-17增量= False
+gap_20261216.csv: 数据行=3189 表头=date,symbol,open,high,low,close,volume_shares,prev_close 含isST=False 含amount=False
+gap_20261217文件存在: False (16:30爬取未到,当日日线未核实)
+数据门文件: 含'HOLD 0/30 fail-closed'= True | 解除条件含'补齐12-09~15逐日isST/amount并可验证'= True
+548新鲜披露: fin_bs最新pubDate 2026-11-02在5631= True | 下一合格窗2027Q1在5631= True | 今日是否已接通新鲜源: 未核实(本地无新源记录)
+632当日新信号/披露时点: 未核实(5631明示未核实,本地无当日信号台账,不编信号)
+5913汇总: 含'0/30 HOLD'或'HOLD 0/30'= True
+5918汇总: 含'0/30 HOLD'或'HOLD 0/30'= True
+5919汇总: 含'0/30 HOLD'或'HOLD 0/30'= True
+
+HOLD解除条件逐项: [62] isST/amount缺口补齐并可验证=未满足(manifest仍留空,gap表头无isST/amount); [548] 新鲜披露源接通/2027Q1合格窗=未满足(pubDate仍2026-11-02,接通未核实); [632] 当日新信号+披露时点核实=未核实(fail-closed); [三账] >=30腿且买卖各>=10才判=0/30未满足
+结论: 62/548/632 纸面腿数当日仍各0/30 HOLD,解除条件无一满足,只认腿数不回填,formal_pass=0
+DONE 5923
