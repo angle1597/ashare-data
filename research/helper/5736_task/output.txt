@@ -1,0 +1,38 @@
+BASE(5711) rows=12 subfields=59 trace=13 residual_gaps=['R01', 'R02', 'R03', 'R04', 'R05', 'R06']
+FIXED2 rows=13 subfields=78 trace=16 residual_gaps=[]
+OK  C01 base 5711 copy reproduces 5731 residual-6 (6/6) gaps=['R01', 'R02', 'R03', 'R04', 'R05', 'R06']
+OK  C02 base keywords absent (5731 C08) absent=['asset_id', 'updated_at', '排队', '新鲜', '批准人', '预先']
+OK  C03 fixed copy clears residual-6 (0 gaps) gaps=[]
+OK  C04 P13 pre gate added, P03 deps include P13 P03deps=['P01', 'P02', 'P13']
+OK  C05 subfields 59->78 (+19), trace 13->16 base_subs=59 fixed_subs=78
+OK  C06 5711 markers retained (12/12, no regression) missing=[]
+OK  C07 stale 16643 / RB恢复11月 absent 
+OK  C08 blank fixed template validates, all pending => dispatch NO-GO errors=[] dispatch=False
+OK  C09 synthetic pre pass (subfields filled) validates in-sim only errors=[]
+OK  C10 pass with empty asset_id subfield rejected errors=['P01 pass without subfield asset_id']
+OK  C11 retry_allowed=True rejected errors=['retry_allowed must be False (原因未明禁重试)']
+OK  NEG R01 revert detected gaps=['R01']
+OK  NEG R02 revert detected gaps=['R02']
+OK  NEG R03 revert detected gaps=['R03']
+OK  NEG R04 revert detected gaps=['R04']
+OK  NEG R05 revert detected gaps=['R05']
+OK  NEG R06 revert detected gaps=['R06']
+OK  C12 negative controls 6/6 single-fix reverts still detected neg_ok=6/6
+OK  C13 adoption/dispatch remain NO-GO (template only, not adopted) 
+--- FIXED2 TEMPLATE COPY (blank, fill at execution only) ---
+P01 pre deps=- source=E01(5671改版) | dispatch前重下线上快照并重算基准(E01改版;16389为5671时点值) | evidence: 快照文件+文件hash/键集hash/全行hash(三类hash分列)+重算行数+逐日表+双源计数+schema(10列列名/顺序)+键集记录+ann_202611资产清单核查(预期不存在,11月出现即溢出)+基准16389时点参照+新asset_id+updated_at(dispatch前重下线上ann_202612并记新asset_id/updated_at) | pass: 快照成功且P01重算基准已记录(优先级:P01重算值>字面16389)、hash漂移已解释、ann_202611不存在、asset_id/updated_at已记录 | subfields=snapshot_ref,file_hash,keyset_hash,fullrow_hash,row_count,daily_table_ref,dual_source_counts,schema_cols,ann_202611_present,asset_id,updated_at | verdict=pending | trigger: 快照失败/hash漂移未解释/ann_202611出现->NO-GO,不dispatch
+P02 pre deps=P01 source=E11 | 执行窗无并发且避开北京19:00日常窗:crawl-ann/backfill-ann均不在跑(E11);含排队状态核查 | evidence: crawl-ann运行状态+backfill-ann运行状态+workflow运行列表截图/日志时间戳+计划dispatch北京时间+距北京19:00日常窗分钟数(窗口时长未核实,须显式记录不得临窗)+backfill-ann排队状态+crawl-ann排队状态+排队核查时刻(在跑与排队均须查) | pass: 两workflow均不在跑且计划时刻不临北京19:00日常窗(checked_at含北京时间)、两workflow均不在跑且均不在排队 | subfields=crawl_ann_running,backfill_ann_running,planned_at_beijing,minutes_to_1900_window,crawl_ann_queued,backfill_ann_queued,queue_checked_at | verdict=pending | trigger: 有并发/排队或临19:00日常窗->推迟,不dispatch
+P03 pre deps=P01+P02+P13 source=非E:5661确切inputs(孤儿行处置:保留并标注,不得计作E覆盖) | dispatch inputs复核 start=2026-12-01/end=2026-12-07/date空/force=0 | evidence: dispatch inputs逐字段记录:start=2026-12-01、end=2026-12-07、date空、force=0+录入时新鲜基准行数+新鲜键集hash锚(非5671时点值,录入时刻记录) | pass: 四字段与冻结值逐字一致、新鲜基准行数与键集hash锚已记录且与P01重算一致 | subfields=start,end,date,force,fresh_baseline_rows,fresh_keyset_hash,anchor_at | verdict=pending | trigger: inputs不符->NO-GO,不dispatch
+P04 post deps=P03 source=E02 | dispatch后日志7天fetch齐全且无fail:/retry:(E02,403/429立停) | evidence: run日志全文+7天fetch行清单+fail:计数+retry:计数+403/429计数 | pass: 7天齐全且fail:=0、retry:=0、403/429=0 | subfields=fetch_days,fail_count,retry_count,http_403_429_count | verdict=pending | trigger: 出现fail/retry/403/429->停验收,记录,不判过
+P05 post deps=P04 source=E10(5671改版) | upsert日志行数闸 N>=dispatch前线上基准(E10) | evidence: upsert日志N值+P01重算基准值+字面16389时点参照+N>=基准判定(优先级:P01重算基准为准,字面16389仅5671时点参照,二者不符以P01为准并解释) | pass: N>=P01重算基准(16389为5671时点参照;优先级已按P01重算值判定) | subfields=upsert_n,p01_baseline,literal_16389_ref,n_ge_baseline | verdict=pending | trigger: N<P01重算基准->疑clobber,立即停后续,触发RB回滚
+P06 post deps=P05 source=E03+E04 | notice_date逐日量级12-01~05各>=1000(E03),12-06/07按E04判 | evidence: 逐日notice_date计数表(12-01~07逐日值)+12-01~05各>=1000判定+12-06周日0~数行(上限原文未核实,记录实值)+12-07>=106且量级106~189判定 | pass: 12-01~05各>=1000(E03)且12-06周日0~数行、12-07>=106且在106~189量级(E04) | subfields=d1201,d1202,d1203,d1204,d1205,d1206,d1207 | verdict=pending | trigger: 量级不达->不过,停搬运/classify
+P07 post deps=P05 source=E05 | 双源齐全12-01~05 em/cninfo均>0量级接近(E05) | evidence: 逐日双源计数表+em逐日值+cninfo逐日值+双源差<2%逐日量化值 | pass: 12-01~05 em>0、cninfo>0且双源差<2% | subfields=em_daily,cninfo_daily,dual_diff_pct_daily | verdict=pending | trigger: 单源缺失或双源差>=2%->不过,停后续
+P08 post deps=P05 source=E06(5671改版) | 旧键集(线上16389键,5671时点)为新键集子集且重复=0(E06) | evidence: 旧键集16389(5671时点)键集+去重键[art_code,code]定义+旧/新键集差集+重复计数+总行数+总行数>=P01重算基准(16389时点参照)判定 | pass: 键[art_code,code]下旧键集⊆新键集、重复=0、总行数>=P01重算基准 | subfields=dedup_key,subset_diff_count,dup_count,total_rows | verdict=pending | trigger: 非子集/重复>0/总行数<基准->立即停,触发RB回滚评估
+P09 post deps=P05 source=E07+E09 | schema10列全等/notice_date无空/无12月外(E07)+仅ann_202612发布(E09,11月出现即停);12月外=0为严于E07逐条说明的收紧,须知情确认(strictness_ack) | evidence: schema比对(10列列名/顺序逐列)+notice_date空计数(空=0仅限notice_date列)+ei_time/type_name空计数(正常不对称,5666实测空8303=cninfo行数,不单独判fail)+12月外计数+发布资产清单(仅ann_202612,ann_202611(11月)出现即停)+strictness_ack知情确认 | pass: 10列列名/顺序全等、notice_date空=0(仅限该列)、ei_time/type_name空不对称已记录、12月外=0(收紧知情)、仅ann_202612 | subfields=schema_cols,notice_date_empty,ei_time_empty,type_name_empty,outside_dec_count,asset_list,strictness_ack | verdict=pending | trigger: 溢出/11月新建->停下核对,不恢复11月(线上无11月件,5671改判),不dispatch后续
+P10 post deps=P05 source=E08(5671改版) | 12-08~17逐日不减少,增加逐条对账(E08线上逐日表) | evidence: 12-08~17逐日计数新旧对照表+P01线上逐日基准值(5671例12-15=3318,执行时以P01重算逐日表为准)+逐日不减少判定+增加逐条对账清单 | pass: 逐日不减少且增加逐条可对账(基准=P01重算逐日表) | subfields=daily_old,daily_new,decrease_days,increase_reconciled | verdict=pending | trigger: 逐日减少->不过,触发RB回滚评估
+P11 rollback deps=P05+P08+P10 source=非E:5666 RB清单(孤儿行处置:保留并标注,不得计作E覆盖) | 回滚决策与复验:RB触发时以P01快照clobber恢复并重下全等复验,回滚须另行批准,原因未明禁重试;11月无恢复分支(线上无11月件) | evidence: 回滚留痕表(含approver/approval_ref)+重下复验比对四字段:行数/逐日表/键集hash/全行hash+回滚须另行批准记录+原因未明禁重试确认+11月资产不存在确认(无恢复分支)+回滚批准路径/批准人预先明确记录(dispatch前预先明确批准路径与批准人,含明确时刻)+ann_202611若新建的处置批准记录(处置批准人/批准引用/处置动作) | pass: 未触发=记未触发;触发=批准齐全且恢复后复验四字段全等、批准路径/批准人已预先明确;ann_202611新建时处置批准齐全才处置,无批准即停 | subfields=approver,approval_ref,reverify_rows,reverify_daily,reverify_keyset_hash,reverify_fullrow_hash,pre_approver,approval_path,approval_defined_at,ann202611_disposition_approver,ann202611_disposition_approval_ref,ann202611_disposition_action | verdict=pending | trigger: 复验不全等或无批准->保持停机,不回滚、不重试dispatch;ann_202611新建无处置批准->停,不处置不dispatch后续
+P12 post deps=P09+P10 source=E12(孤儿判据处置:新增逐项留痕行) | raw只验收、632 HOLD不解除(E12):验收通过不解除HOLD、不转classify/纸面入账 | evidence: HOLD台账记录(632纸面0/30不变)+raw验收范围声明+未触发classify/入账确认 | pass: HOLD 0/30不变且无classify/纸面入账动作 | subfields=hold_ledger_ref,hold_count,classify_action | verdict=pending | trigger: 出现解除HOLD/classify/入账动作->停,记fail,不后续
+P13 pre deps=P01 source=5691 PEND03(5731残差补行,非E覆盖) | 基准若已变先更新E06/E08/E10基准再dispatch(PEND03) | evidence: 基准是否已变判定+P01重算基准与旧基准差值+E06基准更新记录+E08基准更新记录+E10基准更新记录+更新完成时刻(均须在dispatch前) | pass: 基准未变=记未变;基准已变=E06/E08/E10基准均已更新且更新完成时刻在dispatch前,未更新完不dispatch | subfields=baseline_changed,e06_baseline_updated_ref,e08_baseline_updated_ref,e10_baseline_updated_ref,baseline_update_completed_at | verdict=pending | trigger: 基准已变但E06/E08/E10任一未更新->NO-GO,不dispatch
+TRACE_FIELDS_FIXED2=triggered_by,triggered_at,trigger_reason,action_taken,snapshot_ref,reverify_result,retry_allowed,approver,approval_ref,reverify_rows,reverify_daily,reverify_keyset_hash,reverify_fullrow_hash,pre_approver,approval_path,ann202611_disposition_approval_ref retry_allowed=False
+SUMMARY checks=13 pass=13 fail=0 base_residual=6 fixed_residual=0 neg_controls=6/6 rows=12->13 subfields=59->78 trace=13->16 adoption=NO-GO dispatch=NO-GO formal_pass=0
+UNVERIFIED: A6-2 12-06上限/A6-3 19:00窗长/A6-4 线上当前行数逐日表仍未核实; 残差6补模板未经执行实证、未采纳替换5711模板,采纳仍须另议; 合成填充非执行证据。
