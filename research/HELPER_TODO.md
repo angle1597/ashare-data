@@ -6440,10 +6440,10 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5745. 548纸面跟踪同口径收益账与62对比：两池同期差、按周t值、是否已有可判样本，样本不足明说。交付 research/helper/5745_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:16 548与62均HOLD 0/30无可判样本配对周0同期差/周t不可算记None,formal_pass=0（5745_task）
 5746. 632纸面跟踪同口径收益账：同上，并给出距离30日结论线还差几日。交付 research/helper/5746_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:16 632收益账为空计入0/30距结论线差30腿,classified停12-01采纳/dispatch双NO-GO,formal_pass=0（5746_task）
 5747. 主板等权2021-01~2026-11终值复算（K2，应约1.41–1.44倍）与10日+50%随机命中率（K1，应约0.22%）每日回归，偏差即告警。交付 research/helper/5747_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:16 K1=0.2208%复现K2十二格偏差0,但1.41-1.44带只对应前视/旧宇宙口径PIT净1.2569不在带内告警,formal_pass=0（5747_task）
-5748. 已过正式线候选清单重审：全库扫research/helper/下所有report.md，列出扣0.5%终值中位≥2倍项及其两段、滚动样本外是否齐，无则明说。交付 research/helper/5748_task/（report.md+run.py+output.txt，按P2固定表）
-5749. 最强候选的参数邻域稳健性：±20%网格终值热力表，只报脚本输出。交付 research/helper/5749_task/（report.md+run.py+output.txt，按P2固定表）
-5750. 最强候选的滑点敏感：0/0.5/1/1.5%四档终值与盈亏平衡成本。交付 research/helper/5750_task/（report.md+run.py+output.txt，按P2固定表）
-5751. 最强候选资金容量：按个股日成交额2%/5%上限约束重算终值，给容量上限（万元）。交付 research/helper/5751_task/（report.md+run.py+output.txt，按P2固定表）
+5748. 已过正式线候选清单重审：全库扫research/helper/下所有report.md，列出扣0.5%终值中位≥2倍项及其两段、滚动样本外是否齐，无则明说。交付 research/helper/5748_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:21 ≥2倍且formal_pass=1共6项两族但滚动OOS 0/6齐纸面0验证真正达标0不新报过线,formal_pass=0（5748_task）
+5749. 最强候选的参数邻域稳健性：±20%网格终值热力表，只报脚本输出。交付 research/helper/5749_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:21 62±20%主网格终值2.4982-2.9059冻结格中位平坦但分位阈±20%降25-39%只报输出,formal_pass=0（5749_task）
+5750. 最强候选的滑点敏感：0/0.5/1/1.5%四档终值与盈亏平衡成本。交付 research/helper/5750_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:21 成本0/0.5/1/1.5%终值4.7387/2.7307/1.5725/0.9011盈亏平衡成本1.4078%入场滑点平衡0.8540%,formal_pass=0（5750_task）
+5751. 最强候选资金容量：按个股日成交额2%/5%上限约束重算终值，给容量上限（万元）。交付 research/helper/5751_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:21 2%/5%截断保终值≥95%资金上限约226万/562万静态容量中位489.8万/1224.6万高估,formal_pass=0（5751_task）
 5752. 最强候选逐年与逐月分解：找亏损年月，是否集中于2024-02类极端行情。交付 research/helper/5752_task/（report.md+run.py+output.txt，按P2固定表）
 5753. 最强候选涨停买不进/跌停卖不出的严格处理对照：宽松vs严格终值差。交付 research/helper/5753_task/（report.md+run.py+output.txt，按P2固定表）
 5754. 含退市样本专项：退市前60日持有该策略的损失贡献，必须单列。交付 research/helper/5754_task/（report.md+run.py+output.txt，按P2固定表）
