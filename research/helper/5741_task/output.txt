@@ -1,0 +1,51 @@
+FILE 5711/report.md bytes=5555 sha256=93337ed4ee3886c62b416d20268ee362125ae96f34445ce41c73fa08e1ad4899
+FILE 5711/run.py bytes=25559 sha256=a540c03659352ecedc91d0f07e7081540483655fc563b1b727cb623655bb9297
+FILE 5711/output.txt bytes=9667 sha256=5db62d72c621e4d40bd41c9c34cea7ef0d46c3b53866a4c87b981dcc1de2e4a9
+FILE 5736/report.md bytes=4850 sha256=8d5ba501236134449b0f7a8ec2f87a5a7b3e11fed34e5b2c6900535a198d34ab
+FILE 5736/run.py bytes=18609 sha256=882095632910367b0f06d55f7004bc4fe0111ccf574ecf57db32149e3ad24db0
+FILE 5736/output.txt bytes=10569 sha256=71e894e8d043608911fd4238864479017b2afa7202a634a95098f3e0890c9ac4
+FILE 5716/report.md bytes=4389 sha256=443bb77f90a4217f06d739c61bc808e8a3f5767aa23e63aef9e7d31a2e8d185e
+FILE 5721/report.md bytes=3797 sha256=704ca34ecb9ef01f27e216833283176dfcbfb9bfeb5463d5506fcacc3315097b
+FILE 5726/report.md bytes=5100 sha256=8e3e1029f641df8e83d52b55abbb17b8d66d387d237a7069e832cb3fbcbaac2b
+DIFF R01 add_field P01 +subfields=2 asset_id,updated_at
+DIFF R02 add_row+modify_deps P13新增,P03 deps=P01+P02+P13 +subfields=5 baseline_changed,e06_baseline_updated_ref,e08_baseline_updated_ref,e10_baseline_updated_ref,baseline_update_completed_at
+DIFF R03 add_field P02 +subfields=3 crawl_ann_queued,backfill_ann_queued,queue_checked_at
+DIFF R04 add_field P03 +subfields=3 fresh_baseline_rows,fresh_keyset_hash,anchor_at
+DIFF R05 add_field P11 +subfields=3 pre_approver,approval_path,approval_defined_at
+DIFF R06 add_field+trace P11,trace13->16 +subfields=3 ann202611_disposition_approver,ann202611_disposition_approval_ref,ann202611_disposition_action
+OK  C01 5736三文件落地且与5711三hash全异 
+OK  C02 双rerun输出与仓库output逐字节全等(exit0) 
+OK  C03 差异6/6可核(R01-R06) 
+OK  C04 新增子字段合计19(2+5+3+3+3+3) 
+OK  C05 结构计数12->13行/59->78子字段/trace13->16/残差6->0 
+OK  C06 标记5711 FIXED段全0/5736全>0 
+OK  C07 P13为pre门且P03 deps含P13(未更新完不dispatch) 
+OK  C08 正向应用差异==5736期望态 hash=2bee8e776807
+OK  C09 逆序回滚==5711基线态hash全等且残差6恢复(非假回滚) hash=4e47a108b46d
+OK  C10 回滚后再应用==5736态(往返可逆) 
+OK  C11 字节级回滚路径=恢复5711三文件hash/再应用5736三hash 
+OK  C12 空白补后副本13/13 pending=>dispatch NO-GO 
+OK  C13 retry=False且FIXED段16643/RB恢复11月残留0(5736 C07/C11) 
+ADOPT_COND A1差异6/6可核=GO
+ADOPT_COND A2回滚可逆=GO
+ADOPT_COND A3空白全pending=GO
+ADOPT_COND A4_retryFalse无残留=GO
+ADOPT_COND A5_5736字节落地可复跑=GO
+ADOPT_COND A6未核实清零或显式接受=NO-GO
+A6_RESIDUAL A6-2_12-06上限=HYBRID_unverified cleared=0 accepted=0
+A6_RESIDUAL A6-3_19:00窗长=HYBRID_unverified cleared=0 accepted=0
+A6_RESIDUAL A6-4_线上行数逐日表=EXEC_unverified cleared=0 accepted=0
+OK  C14 采纳条件A1-A5 GO/A6 NO-GO=>采纳NO-GO 
+OK  C15 A6只清1/4或只接受1/4仍NO-GO(5726双闸) 
+OK  C16 模拟A6全接受采纳GO但pending>0/exec值缺失dispatch仍NO-GO 
+OK  C17 伪造verdict不改变采纳闸(A6未清仍NO-GO) 
+OK  NEG R01 单项回退检出 subfields=76
+OK  NEG R02 单项回退检出 subfields=73
+OK  NEG R03 单项回退检出 subfields=75
+OK  NEG R04 单项回退检出 subfields=75
+OK  NEG R05 单项回退检出 subfields=75
+OK  NEG R06 单项回退检出 subfields=75
+OK  C18 负对照6/6单项回退检出 neg=6/6
+OK  C19 篡改5736 hash可检出 
+SUMMARY checks=19 pass=19 fail=0 diff=6/6 neg=6/6 rows=12->13 subfields=59->78 trace=13->16 pending=13/13 A1-A5=GO A6=NO-GO adoption=NO-GO dispatch=NO-GO formal_pass=0
+UNVERIFIED: A6-2 12-06上限/A6-3 19:00窗长/A6-4 线上当前行数逐日表未核实(5736明示A6清零0/4); 补后模板未经执行实证/无显式接受记录; 仓库HEAD后续提交未核实。
