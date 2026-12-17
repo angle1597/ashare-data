@@ -1,0 +1,21 @@
+batch 5680_task manifest=10 results=10 ckpt=COMPLETE manifest_sha_match=True consistent=True
+timing_5680_task_s n=10 mean=23.01 median=22.91 stdev=0.67 cv=0.0293 min=22.21 p10=22.33 p25=22.63 p75=23.22 p90=23.61 p95=24.09 max=24.57 range=2.36 sum=230.14
+batch 5685_task manifest=10 results=10 ckpt=COMPLETE manifest_sha_match=True consistent=True
+timing_5685_task_s n=10 mean=22.59 median=22.55 stdev=0.29 cv=0.0130 min=22.20 p10=22.25 p25=22.43 p75=22.73 p90=22.99 p95=23.06 max=23.12 range=0.92 sum=225.90
+timing_merged20_s n=20 mean=22.80 median=22.69 stdev=0.55 cv=0.0242 min=22.20 p10=22.26 p25=22.44 p75=22.98 p90=23.31 p95=23.55 max=24.57 range=2.37 sum=456.04
+symbols n=20 unique=20 overlap=0
+gap amount_nonnull=120/120 turnover_nonnull=120/120
+http_total n=40 status_200=40 status_403=0 status_429=0 status_non200=0
+http_elapsed_proxy.finance.qq.com_s n=20 mean=21.39 median=21.35 stdev=0.25 cv=0.0119 min=21.07 p10=21.11 p25=21.20 p75=21.53 p90=21.68 p95=21.71 max=22.10 range=1.03 sum=427.83
+http_share proxy.finance.qq.com mean_share_of_symbol=0.9381
+http_elapsed_web.ifzq.gtimg.cn_s n=20 mean=1.39 median=1.31 stdev=0.34 cv=0.2457 min=0.88 p10=1.03 p25=1.24 p75=1.51 p90=1.79 p95=1.93 max=2.37 range=1.49 sum=27.73
+http_share web.ifzq.gtimg.cn mean_share_of_symbol=0.0608
+zero_hit_upper95 per_http 0/40 upper=0.0722 (rule_of_three=0.0750)
+zero_hit_upper95 per_symbol 0/20 upper=0.1391 (rule_of_three=0.1500)
+batch_diff mean_5685_minus_5680_s=-0.42 pct=-1.84%
+cycle_s mean_elapsed_plus_sleep=24.00 sleep_s=1.2
+estimate full_universe n=3192 http_requests=6384 batches_of_50=64 pure_h=20.22 serial_with_sleep_h=21.28 with_batch_cooldown_h=23.38 p90_per_symbol_serial_h=21.73
+estimate remaining_after_merged20 n=3172 http_requests=6344 batches_of_50=64 pure_h=20.09 serial_with_sleep_h=21.15 with_batch_cooldown_h=23.25 p90_per_symbol_serial_h=21.60
+final_params batch_size=50 concurrency=1 token_rate=0.2/s token_cap=1 sleep_s=1.2 batch_cooldown_s=120 consec_same_error_stop=3 latency_pause_batch_mean_gt_s=34.20 circuit_403_429=global_stop_no_retry_manual_review
+checks=2/2
+done: merge-only evidence summary + parameter finalization, no fetch/full-run/backfill/unfreeze/order; rate_limit_threshold=unverified; formal_pass=0
