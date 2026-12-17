@@ -6605,34 +6605,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5869. 本批汇总：5865-5868打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5869_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 12:52 5865-5868全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5869_task）
 
 ## 续写 5870-5874（2026-12-17 12:52，实证续批）
-5870. 548删k3后新top构成：5865 n=5内交互SS新top组a/i/b构成与再删该组留一后交互/都换sd对照，只报告不立过滤。交付 research/helper/5870_task/（report.md+run.py+output.txt，按P2固定表）
-5871. 632一般池分位种子敏感性对照：5866同20组种子口径下一般合格池分位分布与极端池配对差，只报分位不立过滤。交付 research/helper/5871_task/（report.md+run.py+output.txt，按P2固定表）
-5872. 62槽3最差笔删后重归一：5867槽3最差笔事后删除后各槽半方差份额/终值变化（事后会计），只报告不立过滤。交付 research/helper/5872_task/（report.md+run.py+output.txt，按P2固定表）
-5873. 三候选纸面腿数日更与HOLD条件复查：三账当日腿数/解除条件逐项实查，只认腿数不回填。交付 research/helper/5873_task/（report.md+run.py+output.txt，按P2固定表）
-5874. 本批汇总：5870-5873打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5874_task/（report.md+run.py+output.txt，按P2固定表）
+5870. 548删k3后新top构成：5865 n=5内交互SS新top组a/i/b构成与再删该组留一后交互/都换sd对照，只报告不立过滤。交付 research/helper/5870_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 13:08 n=5新top k4唯一正交互+2.33同号叠加再删k4都换sd翻转大于只换alloc var比4.1186,formal_pass=0（5870_task）
+5871. 632一般池分位种子敏感性对照：5866同20组种子口径下一般合格池分位分布与极端池配对差，只报分位不立过滤。交付 research/helper/5871_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 13:08 一般池20组分位均值95.36合并95.36极端-一般配对差+3.18pp Bonferroni封顶p=1,formal_pass=0（5871_task）
+5872. 62槽3最差笔删后重归一：5867槽3最差笔事后删除后各槽半方差份额/终值变化（事后会计），只报告不立过滤。交付 research/helper/5872_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 13:08 事后删槽3最差笔sh603983份额3@1%A0.3645→0.1763/B0.3734→0.1791集中度换槽,formal_pass=0（5872_task）
+5873. 三候选纸面腿数日更与HOLD条件复查：三账当日腿数/解除条件逐项实查，只认腿数不回填。交付 research/helper/5873_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 13:08 三账纸面腿数各0/30 HOLD解除条件无一满足不回填,formal_pass=0（5873_task）
+5874. 本批汇总：5870-5873打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5874_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 13:08 5870-5873全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5874_task）
 
-## 续写 5900-5923（2026-12-17 13:10，Hark派单）
-5900. 62三账本日腿数与解除条件逐项复核，只报数不立过滤。交付 research/helper/5900_task/（report.md+run.py+output.txt，按P2固定表）
-5901. 548删k3后分组稳定性换种子复核，只报数不立过滤。交付 research/helper/5901_task/（report.md+run.py+output.txt，按P2固定表）
-5902. 632一般池与极端池分位差的区间自助法置信带，只报数不立过滤。交付 research/helper/5902_task/（report.md+run.py+output.txt，按P2固定表）
-5903. 62槽1/2/3分槽成本敏感性0.25/0.5/1%，只报数不立过滤。交付 research/helper/5903_task/（report.md+run.py+output.txt，按P2固定表）
-5904. 三候选逐年收益与最差年份拆解，只报数不立过滤。交付 research/helper/5904_task/（report.md+run.py+output.txt，按P2固定表）
-5905. 三候选滚动样本外（12个月窗）重算与对照组，只报数不立过滤。交付 research/helper/5905_task/（report.md+run.py+output.txt，按P2固定表）
-5906. 涨停封死买不进票的占比逐年核对，只报数不立过滤。交付 research/helper/5906_task/（report.md+run.py+output.txt，按P2固定表）
-5907. 退市/ST剔除口径一致性抽样复核（各20只），只报数不立过滤。交付 research/helper/5907_task/（report.md+run.py+output.txt，按P2固定表）
-5908. T+1与次日开盘成交限制的反事实：开盘涨停跳过后的收益变化，只报数不立过滤。交付 research/helper/5908_task/（report.md+run.py+output.txt，按P2固定表）
-5909. 冷门池规则（≥3元、财报不亏）阈值邻域：2.5/3/3.5元，只报数不立过滤。交付 research/helper/5909_task/（report.md+run.py+output.txt，按P2固定表）
-5910. 滑点0.1/0.2/0.3%叠加后终值中位，只报数不立过滤。交付 research/helper/5910_task/（report.md+run.py+output.txt，按P2固定表）
-5911. 资金容量：单票占日成交额1%/3%/5%的可成交比例，只报数不立过滤。交付 research/helper/5911_task/（report.md+run.py+output.txt，按P2固定表）
-5912. 随机对照组：同换手同行业随机选股1000次分位，只报数不立过滤。交付 research/helper/5912_task/（report.md+run.py+output.txt，按P2固定表）
-5913. 按周等权t值与Newey-West调整对比，只报数不立过滤。交付 research/helper/5913_task/（report.md+run.py+output.txt，按P2固定表）
-5914. 三候选两段（2021-2023/2024-2026）收益对称性，只报数不立过滤。交付 research/helper/5914_task/（report.md+run.py+output.txt，按P2固定表）
-5915. 三候选与主板等权基准的相关与超额回撤，只报数不立过滤。交付 research/helper/5915_task/（report.md+run.py+output.txt，按P2固定表）
-5916. 事件后10日+50%命中率K1重算复验与来源说明，只报数不立过滤。交付 research/helper/5916_task/（report.md+run.py+output.txt，按P2固定表）
-5917. K2主板等权2021-01~2026-11终值重算复验，只报数不立过滤。交付 research/helper/5917_task/（report.md+run.py+output.txt，按P2固定表）
-5918. 纸面跟踪账本对账：信号日、成交价、腿数逐笔核对，只报数不立过滤。交付 research/helper/5918_task/（report.md+run.py+output.txt，按P2固定表）
-5919. 数据源截止日与缺口审计：停牌、复牌、除权处理，只报数不立过滤。交付 research/helper/5919_task/（report.md+run.py+output.txt，按P2固定表）
-5920. 换手率分位分层下三候选表现，只报数不立过滤。交付 research/helper/5920_task/（report.md+run.py+output.txt，按P2固定表）
-5921. 月度季节性（1月/12月）对三候选的影响，只报数不立过滤。交付 research/helper/5921_task/（report.md+run.py+output.txt，按P2固定表）
-5922. 大盘下跌周（沪深300周跌>3%）内三候选表现，只报数不立过滤。交付 research/helper/5922_task/（report.md+run.py+output.txt，按P2固定表）
-5923. 本批汇总：打勾情况、过线候选状态，更新DAILY，只报数不立过滤。交付 research/helper/5923_task/（report.md+run.py+output.txt，按P2固定表）
+## 续写 5875-5879（2026-12-17 13:08，实证续批）
+5875. 548删k4后新top构成：5870 n=4内交互SS新top组a/i/b构成与再删该组留一后交互/都换sd对照，只报告不立过滤。交付 research/helper/5875_task/（report.md+run.py+output.txt，按P2固定表）
+5876. 632极端-一般配对差构成：5871配对差+3.18pp的逐组构成与成分增量X-G对照，只报分位不立过滤。交付 research/helper/5876_task/（report.md+run.py+output.txt，按P2固定表）
+5877. 62删sh603983后最大槽构成：5872最大槽转槽6/槽0的笔数/收益构成与成本档变化（事后会计），只报告不立过滤。交付 research/helper/5877_task/（report.md+run.py+output.txt，按P2固定表）
+5878. 三候选脆弱性统一总表9：并入5870-5872新数更新联合/删后/随机分位/纸面腿数一表，只汇总不新报过线。交付 research/helper/5878_task/（report.md+run.py+output.txt，按P2固定表）
+5879. 本批汇总：5875-5878打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5879_task/（report.md+run.py+output.txt，按P2固定表）
