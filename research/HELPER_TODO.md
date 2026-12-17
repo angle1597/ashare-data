@@ -6534,3 +6534,25 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5817. 62原池分位成本档对照：5812三档成本分位与剔票后分位差的来源分解，只报分位不立过滤。交付 research/helper/5817_task/（report.md+run.py+output.txt，按P2固定表）
 5818. 三候选脆弱性统一总表3：并入5810-5812新数更新联合/删后/随机分位/纸面腿数一表，只汇总不新报过线。交付 research/helper/5818_task/（report.md+run.py+output.txt，按P2固定表）
 5819. 本批汇总：5815-5818打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5819_task/（report.md+run.py+output.txt，按P2固定表）
+
+## 续写 5820-5839（2026-12-17 11:10，Hark批）
+5820. 三候选纸面跟踪逐日台账：62/548/632自12-14起每个交易日的入选/成交/收益逐日表，核对与DAILY一致，只记录不回填。交付 research/helper/5820_task/（report.md+run.py+output.txt，按P2固定表）
+5821. W4中心格2026折复核：514中心格2026折0.99：按月拆2026，排除/保留异常月后终值与随机分位，只报告。交付 research/helper/5821_task/（report.md+run.py+output.txt，按P2固定表）
+5822. 冷门池原规则全市场随机对照：62规则（主板、非ST、≥3元、财报不亏、T+1）去掉冷门条件后同口径回测，量化冷门条件的增量。交付 research/helper/5822_task/（report.md+run.py+output.txt，按P2固定表）
+5823. 涨停买不进剔除敏感性：62/548/632把涨停封死判定从一字板放宽到收盘封板，终值变化三档成本。交付 research/helper/5823_task/（report.md+run.py+output.txt，按P2固定表）
+5824. 成本1%档压力测试：三候选在1%单边成本+次日开盘滑点0.3%下终值与t值，只报告。交付 research/helper/5824_task/（report.md+run.py+output.txt，按P2固定表）
+5825. 资金容量粗估：三候选每笔成交额占当日该票成交额比例分布，按10万/100万/1000万本金估算冲击，只报告。交付 research/helper/5825_task/（report.md+run.py+output.txt，按P2固定表）
+5826. 按年份留一法：三候选逐年留一（删任一年）终值区间与最坏年份，对照组同口径。交付 research/helper/5826_task/（report.md+run.py+output.txt，按P2固定表）
+5827. 退市股贡献审计：三候选样本中退市/风险警示后摘牌票的笔数与收益贡献，确认含退市口径无幸存者偏差。交付 research/helper/5827_task/（report.md+run.py+output.txt，按P2固定表）
+5828. 周度等权t值自助重估：三候选按周等权收益块自助1000次t值与置信区间，块长1/2/4周。交付 research/helper/5828_task/（report.md+run.py+output.txt，按P2固定表）
+5829. 月度收益相关性：三候选与主板等权指数月度收益相关、Beta、剔Beta后alpha及t值。交付 research/helper/5829_task/（report.md+run.py+output.txt，按P2固定表）
+5830. 熊市段表现：2022、2024-01、2025-04等下跌窗口内三候选与等权指数对比，只报告。交付 research/helper/5830_task/（report.md+run.py+output.txt，按P2固定表）
+5831. 持有期邻域：三候选持有期±1/±2日邻域终值，判断是否平台。交付 research/helper/5831_task/（report.md+run.py+output.txt，按P2固定表）
+5832. 入场日历效应：三候选按星期/月初月末拆分入场收益，只报告不立过滤。交付 research/helper/5832_task/（report.md+run.py+output.txt，按P2固定表）
+5833. K1/K2考题复算存档：用当前数据重跑K1（约0.22%）与K2（1.41–1.44倍），确认数据更新后仍一致，附差异原因。交付 research/helper/5833_task/（report.md+run.py+output.txt，按P2固定表）
+5834. 数据新鲜度巡检：本地数据末日、缺失日、停牌填充规则逐项核对，对比最近5个交易日来源。交付 research/helper/5834_task/（report.md+run.py+output.txt，按P2固定表）
+5835. 信号日重叠与非独立样本：三候选信号日两两重叠率及合并后有效独立样本数估计。交付 research/helper/5835_task/（report.md+run.py+output.txt，按P2固定表）
+5836. 纸面三个月中期评估模板：预先写好99项3个月结算口径：基准、成本、通过/失败阈值，冻结后不得改。交付 research/helper/5836_task/（report.md+run.py+output.txt，按P2固定表）
+5837. 失败假设清单：汇总至今被证伪的方向及证据编号，列出尚未被检验的3个方向并各给出可执行设计。交付 research/helper/5837_task/（report.md+run.py+output.txt，按P2固定表）
+5838. 样本外前向切分：以2026-06为界冻结参数，仅用之前数据定参，后段单次评估三候选，只报告。交付 research/helper/5838_task/（report.md+run.py+output.txt，按P2固定表）
+5839. 本批汇总：5820-5838打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5839_task/（report.md+run.py+output.txt，按P2固定表）
