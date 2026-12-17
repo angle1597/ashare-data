@@ -1,0 +1,99 @@
+SHA GATE PASSED v2
+v2 T=1500 N=3446 window 2021-01-04..2026-11-30
+62 pool baseline=6258 noprice=6969
+FIN codes_with_totalShare=3397 syms=3446 syms_without_fin=49
+MCAP elig_coverage=1.0000 elig_mcap_med_yi=67.7
+ANCHOR5607 small_tercile_n=5448 share=0.8706
+THRESH entry_elig_q20_med_yi=31.4 signal_elig_q20_med_yi=31.4 pool_pooled_q20_yi=16.6 pool_mcap_med_yi=24.5
+FUNNEL stage0_base n=6258 entry_days=1182
+FUNNEL stage1_+mcap5760A n=1722 keep_vs_base=0.2752 removed=4536 entry_days=793
+FUNNEL stage2_+amt5761A20_5000w n=322 keep_vs_stage1=0.1870 keep_vs_base=0.0515 removed_at_stage2=1400 entry_days=197
+FUNNEL alt_order_amt_first n=1019 keep_vs_base=0.1628 then_mcap_n=322 removed_at_mcap=697
+OVERLAP both_pass=322 only_mcap_fail=697 only_amt_fail=1400 both_fail=3839 sum=6258
+FUNNEL amt_1e8_joint n=0 (5761 A20>=1e8 alone=0, joint also empty check)
+DEDUP_DEF A_cooldown10 gap_vs_last_kept<10_drop B_cooldown20 gap_vs_last_kept<20_drop anchor=last_kept_first_only predefined_no_scan
+JOINT_POOL n=322 entry_days=197 distinct_codes=101 codes_with_repeat=61 max_repeats_one_code=13 events_in_repeat_codes=282
+REPEAT_HIST count1=40 count2=14 count3=17 count4=10 count5=3 count6=4 count7=3 count8=1 count9=4 count10=1 count12=3 count13=1
+GAPS consecutive_same_code_pairs=221 gap_lt10=216 gap_10_19=0 gap_ge20=5 gap_min=1 gap_med=1.0 gap_max=212
+TOPREPEAT code=sh605005 n=13 entries=2025-08-12,2025-08-13,2025-08-14,2025-08-15,2025-08-18,2025-08-19,2025-08-20,2025-08-21,2025-08-22,2025-08-25,2025-08-26,2025-08-27,2025-08-28
+TOPREPEAT code=sz002328 n=12 entries=2025-05-12,2025-05-13,2025-05-14,2025-05-15,2025-05-16,2025-05-19,2025-05-20,2025-05-21,2025-05-22,2025-05-23,2025-05-26,2025-05-27
+TOPREPEAT code=sz001282 n=12 entries=2025-12-31,2026-01-05,2026-01-13,2026-01-14,2026-01-15,2026-01-16,2026-01-19,2026-01-20,2026-01-21,2026-01-22,2026-01-23,2026-01-26
+TOPREPEAT code=sh605188 n=12 entries=2026-03-31,2026-04-01,2026-04-02,2026-04-03,2026-04-07,2026-04-08,2026-04-09,2026-04-10,2026-04-13,2026-04-14,2026-04-15,2026-04-16
+TOPREPEAT code=sh603587 n=10 entries=2025-08-13,2025-08-14,2025-08-15,2025-08-18,2025-08-19,2025-08-20,2025-08-21,2025-08-22,2025-08-25,2025-08-26
+TOPREPEAT code=sh603386 n=9 entries=2025-05-19,2025-05-20,2025-05-21,2025-05-22,2025-05-23,2025-05-26,2025-05-27,2025-05-28,2025-05-29
+TOPREPEAT code=sz000020 n=9 entries=2025-08-13,2025-08-20,2025-08-21,2025-08-22,2025-08-25,2025-08-26,2025-08-27,2025-08-28,2025-08-29
+TOPREPEAT code=sh605319 n=9 entries=2025-12-11,2025-12-12,2025-12-15,2025-12-18,2025-12-19,2025-12-22,2025-12-23,2025-12-24,2025-12-25
+EXAMPLE sh605058 joint_entries=4 2026-09-04->2026-09-18:net10=0.715519 2026-09-08->2026-09-22:net10=0.844159 2026-09-09->2026-09-23:net10=0.967058 2026-09-10->2026-09-24:net10=0.978111
+FUNNEL A_cooldown10 kept=116 dropped=206 keep_share=0.3602 kept_entry_days=93 dropped_codes=61
+DROPPED A_cooldown10 n=206 mean_net10=0.003430 median_net10=-0.013367 win10=0.4175 max_net10=0.978111 min_net10=-0.241608
+DROPPED_TOP A_cooldown10 code=sh605058 entry=2026-09-10 exit=2026-09-24 net10=0.978111
+DROPPED_TOP A_cooldown10 code=sh605058 entry=2026-09-09 exit=2026-09-23 net10=0.967058
+DROPPED_TOP A_cooldown10 code=sh605058 entry=2026-09-08 exit=2026-09-22 net10=0.844159
+DROPPED_TOP A_cooldown10 code=sz000877 entry=2025-07-08 exit=2025-07-22 net10=0.219209
+DROPPED_TOP A_cooldown10 code=sh605138 entry=2025-08-18 exit=2025-09-01 net10=0.210430
+FUNNEL B_cooldown20 kept=106 dropped=216 keep_share=0.3292 kept_entry_days=86 dropped_codes=61
+DROPPED B_cooldown20 n=216 mean_net10=0.002102 median_net10=-0.014289 win10=0.4167 max_net10=0.978111 min_net10=-0.241608
+DROPPED_TOP B_cooldown20 code=sh605058 entry=2026-09-10 exit=2026-09-24 net10=0.978111
+DROPPED_TOP B_cooldown20 code=sh605058 entry=2026-09-09 exit=2026-09-23 net10=0.967058
+DROPPED_TOP B_cooldown20 code=sh605058 entry=2026-09-08 exit=2026-09-22 net10=0.844159
+DROPPED_TOP B_cooldown20 code=sz000877 entry=2025-07-08 exit=2025-07-22 net10=0.219209
+DROPPED_TOP B_cooldown20 code=sh605138 entry=2025-08-18 exit=2025-09-01 net10=0.210430
+POOL ORIG n=322 entry_days=197 distinct_codes=101 weeks=69 mean_net025=0.010725 mean_net05=0.008225 mean_net10=0.003225 median_net10=-0.010459 p10_net10=-0.082740 p90_net10=0.077801 win10=0.4410 sd=0.118526 weekmean_net10=-0.001271 weekly_t=-0.112
+POOL_SEG ORIG seg=2021-23 n=0 mean_net10=nan
+POOL_SEG ORIG seg=2024-26 n=322 mean_net10=0.003225
+POOL_YEAR ORIG year=2021 n=0 mean_net10=nan median_net10=nan
+POOL_YEAR ORIG year=2022 n=0 mean_net10=nan median_net10=nan
+POOL_YEAR ORIG year=2023 n=0 mean_net10=nan median_net10=nan
+POOL_YEAR ORIG year=2024 n=7 mean_net10=-0.004455 median_net10=0.002397
+POOL_YEAR ORIG year=2025 n=182 mean_net10=-0.001469 median_net10=-0.004238
+POOL_YEAR ORIG year=2026 n=133 mean_net10=0.010052 median_net10=-0.013721
+TERM ORIG pool_n=322 entry_days=197 cost=0.0025 term_med=1.1396 p10=1.1299 p90=1.1396 trades_med=114 dd_med=-0.0774 seg21-23=1.0000 seg24-26=1.1396 weeks=57 weekly_t=0.96 median_seed=0
+TERM_YEAR ORIG cost=0.0025 y2021=1.0000 y2022=1.0000 y2023=1.0000 y2024=0.9989 y2025=1.0769 y2026=1.0594
+TERM_DIFF ORIG_minus_ORIGanchor cost=0.0025 med=1.1396 anchor=1.1396 diff=0.0000
+TERM ORIG pool_n=322 entry_days=197 cost=0.0050 term_med=1.0970 p10=1.0892 p90=1.0970 trades_med=114 dd_med=-0.0847 seg21-23=1.0000 seg24-26=1.0970 weeks=57 weekly_t=0.64 median_seed=0
+TERM_YEAR ORIG cost=0.0050 y2021=1.0000 y2022=1.0000 y2023=1.0000 y2024=0.9983 y2025=1.0555 y2026=1.0410
+TERM_DIFF ORIG_minus_ORIGanchor cost=0.0050 med=1.0970 anchor=1.0970 diff=-0.0000
+TERM ORIG pool_n=322 entry_days=197 cost=0.0100 term_med=1.0177 p10=1.0134 p90=1.0177 trades_med=114 dd_med=-0.1030 seg21-23=1.0000 seg24-26=1.0177 weeks=57 weekly_t=-0.01 median_seed=0
+TERM_YEAR ORIG cost=0.0100 y2021=1.0000 y2022=1.0000 y2023=1.0000 y2024=0.9971 y2025=1.0144 y2026=1.0061
+TERM_DIFF ORIG_minus_ORIGanchor cost=0.0100 med=1.0177 anchor=1.0177 diff=0.0000
+POOL A_cooldown10 n=116 entry_days=93 distinct_codes=101 weeks=57 mean_net025=0.010360 mean_net05=0.007860 mean_net10=0.002860 median_net10=-0.005010 p10_net10=-0.074491 p90_net10=0.078133 win10=0.4828 sd=0.091898 weekmean_net10=-0.003274 weekly_t=-0.333
+POOL_SEG A_cooldown10 seg=2021-23 n=0 mean_net10=nan
+POOL_SEG A_cooldown10 seg=2024-26 n=116 mean_net10=0.002860
+POOL_YEAR A_cooldown10 year=2021 n=0 mean_net10=nan median_net10=nan
+POOL_YEAR A_cooldown10 year=2022 n=0 mean_net10=nan median_net10=nan
+POOL_YEAR A_cooldown10 year=2023 n=0 mean_net10=nan median_net10=nan
+POOL_YEAR A_cooldown10 year=2024 n=4 mean_net10=-0.027162 median_net10=-0.008036
+POOL_YEAR A_cooldown10 year=2025 n=67 mean_net10=0.007094 median_net10=0.007682
+POOL_YEAR A_cooldown10 year=2026 n=45 mean_net10=-0.000774 median_net10=-0.013721
+TERM A_cooldown10 pool_n=116 entry_days=93 cost=0.0025 term_med=1.1156 p10=1.1156 p90=1.1309 trades_med=112 dd_med=-0.0774 seg21-23=1.0000 seg24-26=1.1156 weeks=56 weekly_t=0.78 median_seed=16
+TERM_YEAR A_cooldown10 cost=0.0025 y2021=1.0000 y2022=1.0000 y2023=1.0000 y2024=0.9989 y2025=1.0855 y2026=1.0288
+TERM_DIFF A_cooldown10_minus_ORIGanchor cost=0.0025 med=1.1156 anchor=1.1396 diff=-0.0240
+TERM A_cooldown10 pool_n=116 entry_days=93 cost=0.0050 term_med=1.0750 p10=1.0750 p90=1.0902 trades_med=112 dd_med=-0.0862 seg21-23=1.0000 seg24-26=1.0750 weeks=56 weekly_t=0.47 median_seed=16
+TERM_YEAR A_cooldown10 cost=0.0050 y2021=1.0000 y2022=1.0000 y2023=1.0000 y2024=0.9983 y2025=1.0640 y2026=1.0120
+TERM_DIFF A_cooldown10_minus_ORIGanchor cost=0.0050 med=1.0750 anchor=1.0970 diff=-0.0220
+TERM A_cooldown10 pool_n=116 entry_days=93 cost=0.0100 term_med=0.9995 p10=0.9995 p90=1.0145 trades_med=112 dd_med=-0.1072 seg21-23=1.0000 seg24-26=0.9995 weeks=56 weekly_t=-0.17 median_seed=16
+TERM_YEAR A_cooldown10 cost=0.0100 y2021=1.0000 y2022=1.0000 y2023=1.0000 y2024=0.9971 y2025=1.0228 y2026=0.9800
+TERM_DIFF A_cooldown10_minus_ORIGanchor cost=0.0100 med=0.9995 anchor=1.0177 diff=-0.0182
+POOL B_cooldown20 n=106 entry_days=86 distinct_codes=101 weeks=55 mean_net025=0.013014 mean_net05=0.010514 mean_net10=0.005514 median_net10=-0.003198 p10_net10=-0.073115 p90_net10=0.082332 win10=0.4906 sd=0.094501 weekmean_net10=-0.000177 weekly_t=-0.017
+POOL_SEG B_cooldown20 seg=2021-23 n=0 mean_net10=nan
+POOL_SEG B_cooldown20 seg=2024-26 n=106 mean_net10=0.005514
+POOL_YEAR B_cooldown20 year=2021 n=0 mean_net10=nan median_net10=nan
+POOL_YEAR B_cooldown20 year=2022 n=0 mean_net10=nan median_net10=nan
+POOL_YEAR B_cooldown20 year=2023 n=0 mean_net10=nan median_net10=nan
+POOL_YEAR B_cooldown20 year=2024 n=4 mean_net10=-0.027162 median_net10=-0.008036
+POOL_YEAR B_cooldown20 year=2025 n=59 mean_net10=0.009498 median_net10=0.008699
+POOL_YEAR B_cooldown20 year=2026 n=43 mean_net10=0.003087 median_net10=-0.012887
+TERM B_cooldown20 pool_n=106 entry_days=86 cost=0.0025 term_med=1.1498 p10=1.1498 p90=1.1498 trades_med=104 dd_med=-0.0810 seg21-23=1.0000 seg24-26=1.1498 weeks=54 weekly_t=1.12 median_seed=15
+TERM_YEAR B_cooldown20 cost=0.0025 y2021=1.0000 y2022=1.0000 y2023=1.0000 y2024=0.9989 y2025=1.0948 y2026=1.0514
+TERM_DIFF B_cooldown20_minus_ORIGanchor cost=0.0025 med=1.1498 anchor=1.1396 diff=0.0102
+TERM B_cooldown20 pool_n=106 entry_days=86 cost=0.0050 term_med=1.1111 p10=1.1111 p90=1.1111 trades_med=104 dd_med=-0.0836 seg21-23=1.0000 seg24-26=1.1111 weeks=54 weekly_t=0.83 median_seed=15
+TERM_YEAR B_cooldown20 cost=0.0050 y2021=1.0000 y2022=1.0000 y2023=1.0000 y2024=0.9983 y2025=1.0747 y2026=1.0357
+TERM_DIFF B_cooldown20_minus_ORIGanchor cost=0.0050 med=1.1111 anchor=1.0970 diff=0.0141
+TERM B_cooldown20 pool_n=106 entry_days=86 cost=0.0100 term_med=1.0391 p10=1.0391 p90=1.0391 trades_med=104 dd_med=-0.0888 seg21-23=1.0000 seg24-26=1.0391 weeks=54 weekly_t=0.24 median_seed=15
+TERM_YEAR B_cooldown20 cost=0.0100 y2021=1.0000 y2022=1.0000 y2023=1.0000 y2024=0.9971 y2025=1.0360 y2026=1.0060
+TERM_DIFF B_cooldown20_minus_ORIGanchor cost=0.0100 med=1.0391 anchor=1.0177 diff=0.0214
+ASSERT orig anchors reproduce 5778/5786: cost0.25=1.1396 cost0.5=1.0970 cost1.0=1.0177 OK
+NOTE audit only; dedup at candidate-pool level, freed slots may be filled by same-day substitutes; engine already blocks re-buying a held code, dedup additionally removes second-chance signals when first was not picked; amount approx 100*Cf*V unverified; control group and rolling OOS not run unverified; no cooldown scan, no filter, freeze unchanged
+ELAPSED_SEC 14.6
+formal_pass=0
+DONE 5790
