@@ -1,0 +1,60 @@
+SRC 5686_report exists=True bytes=8989 sha256=c5f8d6af00a6ea7d00d1a03a5b7057d6e09299303fe1c46c0c9faeb911403aac
+SRC 5686_output exists=True bytes=5980 sha256=5667007dbee5cacbf2cdd2435b0eec5cf9427a7726c361394c6dac37cbb05502
+SRC 5681_report exists=True bytes=6811 sha256=c897c3649367b2e5f0dbf01fc8fbfa9dc49c0ba615406b5250f52a3d77030dba
+SRC 5681_output exists=True bytes=13446 sha256=d573f6aec0d3e3a30dd2f5c5d06689482d26eae4e3a3918356c82cd7680cfcd9
+SRC 5676_report exists=True bytes=10609 sha256=915707c4aec336059a44d6903834aef7efd3b47343e6b23746152e79bac0bbc7
+SRC 5676_output exists=True bytes=8080 sha256=b9af823b02d812d6f31630d40f9730a7fb67e3db0b365a3650b4b31136b44a28
+SRC 5661_report exists=True bytes=9608 sha256=817294787e67cf21569144c499339ccee6661daa830859bc24f49f8bcb08c8dc
+SRC 5666_report exists=True bytes=8054 sha256=d49ac753d739ed6eac31a7be80e23d2eb89530f84c5707ac0a6983f74287cd5d
+SRC 5671_report exists=True bytes=8100 sha256=c97fdbc8e7108e32b3d368bdda5a09909bcc50738a5801430f400d47c3e07ccd
+SRC 5671_online_parquet exists=True bytes=524200 sha256=350fe047a8dde96f839a2c423ee34d73205cd516cad5bd5e24b3bd127906e143
+SRC local_parquet exists=True bytes=532819 sha256=96661292dd4141d62c5e00611e55503846c337d690b170933bb3212569aa873f
+G0-1 OK 5686 pre闸恰5项(G0/E01/E11/IN/RB), 实得5
+G0-2 OK 5681机检: 改版后E01-E12旧基准判据残留=0, 自洽18/18
+G0-3 OK 5676改版干跑21/21且未执行/未dispatch/未回填
+G0-4 OK 5661原表确含旧闸≥16,643, 5686明示原表旧判据禁用(禁用理由本地成立)
+G0-5 OK 现行基准三处同值: E06/E10下限=16389, 键集hash在5671/5676逐字一致
+E01-1 OK 5671线上快照件身份未漂移: 524200B, 文件sha=5671记录的线上digest
+E01-2 OK 快照件parquet结构魔数PAR1头尾齐, footer_len=5431(仅结构核, 非内容重读)
+E01-3 OK 时点元数据留档齐: release_id/asset_id/updated_at均在5671文(时点值, 执行时须换新)
+E01-4 OK 算术闭合: 16643-254=16389, 线上双源8210+8179=16389, 本地8340+8303=16643
+E01-5 OK schema期望10列列名/顺序在5661定版, 5671实核线上与本地全等(时点)
+E01-6 OK 本机parquet引擎全缺{'pyarrow': False, 'fastparquet': False, 'duckdb': False, 'polars': False}: 快照内容(行数/逐日/键集)本地不可重读, 只能SHA+魔数身份核, 内容口径沿5671实核=未核实(本地)
+E11-1 OK 日常窗定版: crawl-ann schedule UTC11:00周一至五=北京19:00(5661)
+E11-2 OK 并发结构定版: crawl-ann有concurrency组不取消, backfill-ann无组可竞态同一资产
+E11-3 OK E11判据文本5661/5686一致: 无并发+避19:00日常窗
+E11-4 OK 载体约束在文: timeout120/contents:write(执行窗占用上限与权限面本地可核)
+IN-1 OK 载体定版: crawl-ann workflow_dispatch, 禁backfill-ann(仅years整年, 无窄窗)
+IN-2 OK inputs四元组start/end/date/force在5661/5666/5676三文逐字一致
+IN-3 OK env映射START/END对齐; date/force回填分支被忽略但仍须按定版录入留痕
+IN-4 OK 窗长闭区间7自然日: 12-01周二~12-07周一(含周末两日, 与E04周末/周一判据对齐)
+IN-5 OK 录入记录锚定版: inputs外增记基准行数+键集hash供回滚定位(5676 R06)
+RB-1 OK 回滚源唯一性5666/5686一致: dispatch前线上快照件
+RB-2 OK 本地16643副本身份未漂移(532819B/PAR1)且明文禁止作回滚源, 与线上件sha/字节均异不可混用
+RB-3 OK 回滚动作须批准: 5666/5686均明示, 本地无批准记录=批准路径未核实
+RB-4 OK 回滚复验期望三hash(文件/键集/全行)定版在文, 不得拿本地hash当期望
+RB-5 OK ann_202611: 线上时点无此资产/无快照可恢复, 新建处置未核实另行批准, 本地15914行禁冒充
+RB-6 OK 回滚后程序定版: 禁直接重试, 先查fetch_asset下载失败因
+== pre五项状态 ==
+ITEM G0-判据版本 status=GO(本地全核) local_checks=5 pending=0
+ITEM E01-快照 status=NO-GO(pending刷新) local_checks=6 pending=4
+PENDING E01-快照 | dispatch前重下线上ann_202612并记新asset_id/updated_at
+PENDING E01-快照 | 重算行数/逐日/双源/schema/键集hash(本机无parquet引擎, 须在有引擎环境或沿5671法)
+PENDING E01-快照 | 基准若已变先更新E06/E08/E10基准再dispatch
+PENDING E01-快照 | 资产表重核(ann_202611是否已出现)
+ITEM E11-并发/时机 status=PENDING local_checks=4 pending=2
+PENDING E11-并发/时机 | 执行窗查backfill-ann/日常crawl-ann在跑与排队状态
+PENDING E11-并发/时机 | 实际执行时刻避开北京19:00日常窗
+ITEM IN-inputs录入 status=PENDING local_checks=5 pending=2
+PENDING IN-inputs录入 | UI实际录入四元组逐字复核
+PENDING IN-inputs录入 | 录入时记录新鲜基准行数+键集hash(非5671时点值)
+ITEM RB-回滚就绪 status=PENDING local_checks=6 pending=3
+PENDING RB-回滚就绪 | 回滚批准路径/批准人预先明确(本地无批准记录)
+PENDING RB-回滚就绪 | 以dispatch前新鲜线上快照件为实际回滚源(5671件仅时点记录)
+PENDING RB-回滚就绪 | ann_202611若新建的处置批准
+FUNNEL pre_items=5 local_checks=26/26 pending_subitems=11 GO=1 NO_GO_now=1 PENDING_items=3
+VERDICT immediate_dispatch=NO-GO; 本地预核只证判据/定版值/时点件身份就绪, 不证线上当前状态/无并发/已录入/已批准; pre五项执行时全核过后才conditional GO
+UNVERIFIED 线上资产当前状态/当前workflow在跑情况/实际inputs录入/回滚批准路径/快照内容本地重读(无parquet引擎)/254键逐行成因/ann_202611处置
+source_sha_unchanged=True
+executed=False dispatch=False backfill=False
+paper=0/30 HOLD=maintained formal_pass=0
