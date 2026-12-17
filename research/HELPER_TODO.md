@@ -6898,8 +6898,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 6079. 本批汇总：6075-6078打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6079_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 19:20 6075-6078全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（6079_task）
 
 ## 续写 6080-6084（2026-12-17 19:20，实证续批）
-6080. 548 up/down均值与乘积构成：6075均值2(1+r)/h与乘积(2(1+r)/h)²-1在h三档的逐项构成，只报告不立过滤。交付 research/helper/6080_task/（report.md+run.py+output.txt，按P2固定表）
-6081. 632导数比构成：6076导数-1/m²与-1/(m+1)²之比恒=((m+1)/m)²在m=2..5的逐项构成，只报分位不立过滤。交付 research/helper/6081_task/（report.md+run.py+output.txt，按P2固定表）
-6082. 62十九阶残差构成：6077含十九阶后残差约6.709903e-42/8.135911e-23与二十阶项+0.00027156r大²⁰构成（事后会计），只报告不立过滤。交付 research/helper/6082_task/（report.md+run.py+output.txt，按P2固定表）
-6083. 三候选纸面腿数日更与HOLD条件复查：三账当日腿数/解除条件逐项实查，只认腿数不回填。交付 research/helper/6083_task/（report.md+run.py+output.txt，按P2固定表）
-6084. 本批汇总：6080-6083打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6084_task/（report.md+run.py+output.txt，按P2固定表）
+6080. 548 up/down均值与乘积构成：6075均值2(1+r)/h与乘积(2(1+r)/h)²-1在h三档的逐项构成，只报告不立过滤。交付 research/helper/6080_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 19:32 均值583.3189/291.6595/145.8297乘积340259.9438/85064.2359/21265.3090恒=M²-1,formal_pass=0（6080_task）
+6081. 632导数比构成：6076导数-1/m²与-1/(m+1)²之比恒=((m+1)/m)²在m=2..5的逐项构成，只报分位不立过滤。交付 research/helper/6081_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 19:32 导数比m=2..5为2.250000/1.777778/1.562500/1.440000恒=((m+1)/m)²实际m未核实不放松,formal_pass=0（6081_task）
+6082. 62十九阶残差构成：6077含十九阶后残差约6.709903e-42/8.135911e-23与二十阶项+0.00027156r大²⁰构成（事后会计），只报告不立过滤。交付 research/helper/6082_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 19:32 十九阶残差由二十阶项主导98.7694%/88.9799%含二十阶后8.257053e-44/8.965835e-24事后会计,formal_pass=0（6082_task）
+6083. 三候选纸面腿数日更与HOLD条件复查：三账当日腿数/解除条件逐项实查，只认腿数不回填。交付 research/helper/6083_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 19:32 三账实查纸面各0/30 isST缺口22336行至2026-12-17 HOLD不回填,formal_pass=0（6083_task）
+6084. 本批汇总：6080-6083打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6084_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 19:32 6080-6083全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（6084_task）
+
+## 续写 6085-6089（2026-12-17 19:32，四线续批；恒等式会计无翻倍机制不再续）
+6085. 评分榜排除线数据新鲜度：机制=低分首板后续买盘弱、排除可避坑；实查本地评分榜采集文件最新日期/行数与<60主板计数，旧版不选股。交付 research/helper/6085_task/（report.md+run.py+output.txt，按P2固定表）
+6086. 548公告催化门新鲜度：机制=季报epsTTM负转正披露后重定价买盘；实查fin_bs最新日期与下一披露窗、纸面触发条件是否满足，未满足只报HOLD。交付 research/helper/6086_task/（report.md+run.py+output.txt，按P2固定表）
+6087. top20赢家共性事前化：机制=十日大涨前共性若事前可得才可能捕捉下一轮；实查最新top20-10day-daily.md日期与已提炼事前信号清单，事后特征标不可用。交付 research/helper/6087_task/（report.md+run.py+output.txt，按P2固定表）
+6088. 62纸面可执行门：机制=冷票爆发日跟随买盘；实查isST缺口与滑点kill线（中位单边>0.15%）判定条件，缺口未解只报HOLD不回填。交付 research/helper/6088_task/（report.md+run.py+output.txt，按P2固定表）
+6089. 本批汇总：6085-6088打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6089_task/（report.md+run.py+output.txt，按P2固定表）
