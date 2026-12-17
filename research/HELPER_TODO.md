@@ -6466,8 +6466,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5769. 本批汇总：5765-5768打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5769_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:45 5765-5768全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5769_task）
 
 ## 续写 5770-5774（2026-12-17 09:45，实证续批）
-5770. 548/632可成交性联合约束：微盘/成交额/容量/滑点同5765口径对548/632终值与漏斗，只报脚本输出。交付 research/helper/5770_task/（report.md+run.py+output.txt，按P2固定表）
-5771. 62引擎哈希附件实证：5768 HOLD项的信号公式/引擎版本哈希清单与可复现验收，只清单不改冻结。交付 research/helper/5771_task/（report.md+run.py+output.txt，按P2固定表）
-5772. 联合约束后随机对照：5765的322笔池同口径随机分布与分位，只报分位不报过线。交付 research/helper/5772_task/（report.md+run.py+output.txt，按P2固定表）
-5773. 纸面腿数日更计数：三账当日腿数与解除条件逐项实查，只认腿数不回填。交付 research/helper/5773_task/（report.md+run.py+output.txt，按P2固定表）
-5774. 本批汇总：5770-5773打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5774_task/（report.md+run.py+output.txt，按P2固定表）
+5770. 548/632可成交性联合约束：微盘/成交额/容量/滑点同5765口径对548/632终值与漏斗，只报脚本输出。交付 research/helper/5770_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:56 548联合153→74笔终值2.1157不塌反升(2022集中)632联合35→26笔降至1.2482,formal_pass=0（5770_task）
+5771. 62引擎哈希附件实证：5768 HOLD项的信号公式/引擎版本哈希清单与可复现验收，只清单不改冻结。交付 research/helper/5771_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:56 62公式/引擎哈希附件补齐双跑一致中位复现2.7307纸面0/30,formal_pass=0（5771_task）
+5772. 联合约束后随机对照：5765的322笔池同口径随机分布与分位，只报分位不报过线。交付 research/helper/5772_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:56 联合322笔池随机69.50分位305/1000超越远低于未约束99.80只报分位,formal_pass=0（5772_task）
+5773. 纸面腿数日更计数：三账当日腿数与解除条件逐项实查，只认腿数不回填。交付 research/helper/5773_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:56 三账当日行0/0/0腿数均0/30解除条件无一达成不回填,formal_pass=0（5773_task）
+5774. 本批汇总：5770-5773打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5774_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 09:56 5770-5773全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5774_task）
+
+## 续写 5775-5779（2026-12-17 09:56，实证续批）
+5775. 548联合池随机对照：5770的74笔联合池同口径随机分布与分位，只报分位不报过线。交付 research/helper/5775_task/（report.md+run.py+output.txt，按P2固定表）
+5776. 632联合池随机对照：5770的26笔联合池同口径随机分布与分位，只报分位不报过线。交付 research/helper/5776_task/（report.md+run.py+output.txt，按P2固定表）
+5777. 548联合增幅逐年归因：5770联合终值增幅的逐年/单笔集中度，只报告不立过滤。交付 research/helper/5777_task/（report.md+run.py+output.txt，按P2固定表）
+5778. 62联合322笔逐年与状态分解：5765联合池逐年子乘积与市场状态档，只报告不立过滤。交付 research/helper/5778_task/（report.md+run.py+output.txt，按P2固定表）
+5779. 本批汇总：5775-5778打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5779_task/（report.md+run.py+output.txt，按P2固定表）
