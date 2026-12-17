@@ -1,0 +1,72 @@
+== 5710 合入前验收 (只读拉取 9 文件) ==
+  5695/output.txt blob_sha=987d7912d0cb chars=2494
+  5695/report.md blob_sha=729618db9a61 chars=2469
+  5695/run.py blob_sha=2163f10e5de5 chars=12767
+  5700/output.txt blob_sha=ff70d23d6fef chars=3274
+  5700/report.md blob_sha=31cabd9be3e2 chars=3080
+  5700/run.py blob_sha=e9a4940d2b18 chars=9771
+  5705/output.txt blob_sha=9f7e423bae6a chars=2847
+  5705/report.md blob_sha=992155471ab4 chars=3604
+  5705/run.py blob_sha=cca3da179322 chars=17445
+  [PASS] 9 files fetched status=200 
+  [PASS] 5695 output 30/30 & 5705 output 22/22 & 5700 output 21/21 
+  [PASS] 5705 report states patch NOT merged into 5695 source 
+-- 3缺口: 源缺失锚点 vs 修复锚点 --
+  [PASS] gap1 source: circuit_open persists only virtual t 5695 circuit_open@L122
+  [PASS] gap2 run_start绑定: absent in 5695, present in 5705 5705@L72
+  [PASS] gap3 payload绑定: absent in 5695, present in 5705 5705@L53
+  [PASS] gap3 fsync: absent in 5695, present in 5705 5705@L59
+  [PASS] gap3 flock: absent in 5695, present in 5705 5705@L42
+  [PASS] gap1 fix: circuit_open persists wall opened_at + cleared event 5705 circuit_open@L147
+  [PASS] gap2 fix: ensure_run_start binds sha+n+4 params, mismatch fail-closed 
+  [PASS] gap3 fix: load validates payload fields/range/hash64 + verify_payload 
+-- 合入清单锚点 (文件/函数/行) --
+  5695 classes={'VirtualClock': 27, 'TokenBucket': 31, 'Manifest': 47, 'MockSource': 66, 'CircuitOpen': 88}
+  5705 classes={'FileLock': 37, 'ManifestFixed': 51, 'MockFixed': 116, 'CircuitOpenFixed': 126}
+  5695 Manifest.load@50 append@63 run_once@95 args=['run_id', 'symbols', 'manifest', 'source', 'bucket', 'clock', 'circuit']
+  5705 ManifestFixed.load@61 append@56 ensure_run_start@93 run_fixed@130 args=['run_id', 'symbols', 'manifest', 'source', 'wall'] FileLock@37
+  [PASS] anchor M1 imports +fcntl,os L9
+  [PASS] anchor M1' 5705 imports L12
+  [PASS] anchor M2 Manifest class 5695 L47
+  [PASS] anchor M2' ManifestFixed 5705 L51
+  [PASS] anchor M3 load 5695 L50
+  [PASS] anchor M4 append 5695 (no fsync) L64
+  [PASS] anchor M5 run_once 5695 L95
+  [PASS] anchor M5' run_fixed 5705 L130
+  [PASS] anchor M6 success rec 5695 L128
+  [PASS] anchor M6' success rec 5705 L150
+  [PASS] anchor M7 FileLock 5705 L37
+  [PASS] anchor M8 sel_sha 5705 L26
+  [PASS] anchor M9 payload_hash 5705 L33
+  [PASS] params identical BATCH/COOLDOWN/BUCKET 50/120.0/1/1.2 both sides 
+  [PASS] sel_sha algorithm == 5700 selection sha algorithm (newline join) 
+  [PASS] state paths align: manifest.jsonl + crawl.lock (5700 planned = 5705 names) 
+-- 冲突点 (合入时必须处置, 非自动兼容) --
+  [PASS] conflict C1 load arity 2-tuple->4-tuple breaks 5695 callers 5695 load call sites>=5
+  [PASS] conflict C2 run_fixed drops batches/batch_done/batch_cooldown/TokenBucket (must retain 5695) 
+  [PASS] conflict C3 fetch return int -> (status,payload) tuple 
+  [PASS] conflict C4 success fields drop batch/t/hash12, add payload4 (keep batch/t on merge) 
+  [PASS] conflict C5 circuit_open drops virtual t, adds wall opened_at (keep both) 
+  [PASS] conflict C6 same-name check/BATCH etc + renamed Manifest/CircuitOpen (rename or alias) 
+  [PASS] conflict C7 FileLock NOT wired into run_fixed (caller must acquire; 5705 only standalone test) 
+  [PASS] conflict C8 verify_payload NOT called on resume-skip (payload not persisted in manifest) verify_payload occurrences=3
+  [PASS] conflict C9 legacy manifest rejected by new code; new manifest silently readable by old code 
+  [PASS] conflict C10 lock file existence != held (flock released on close; 5700 existence check separate) 
+  [PASS] conflict C11 wall param caller-supplied (merge must pass time.time(), not VirtualClock) 
+  [PASS] conflict C12 5705 main imports 5695 via local path (merge must drop importlib harness) 
+-- 回滚清单完整性 (report 须逐项载明) --
+  R1 revert guard file to 5695 blob
+  R2 archive new-format manifest (do not resume old code on it)
+  R3 archive/remove crawl.lock after confirming no holder
+  R4 old manifest cannot resume under new code (re-archive, fresh run_start)
+  R5 re-run 5695 30/30 + 5705 22/22 mock before any real crawl
+  [PASS] rollback items enumerated =5 
+  [PASS] conflicts enumerated =12 12
+-- 负对照 (机检须能检出缺失/伪造) --
+  [PASS] NC1 strip run_start from 5705 -> gap2 uncovered detected 
+  [PASS] NC2 fake anchor not found 
+  [PASS] NC3 claim load arity unchanged is false 
+  [PASS] NC4 claim 5695 already has fsync/flock is false 
+  [PASS] NC5 claim run_fixed retains batch_done is false 
+== checks 46/46 PASS ==
+结论: 3缺口修复点与源守卫对应齐全, 但非drop-in合入: 12冲突须逐项处置(保留批/令牌桶/接线锁与payload核验/墙钟), 回滚5步; 只验收不合入不真抓不全量; 未核实: 真实限流阈值/冷却120s是否足够/令牌桶定版速率/fsync目录同步与断电语义/payload落盘位置; formal_pass=0
