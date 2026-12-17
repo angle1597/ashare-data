@@ -1,0 +1,62 @@
+== 5735 腾讯端点出处本地证据搜寻（只读/不联网）==
+
+[1] 搜寻范围: *_task 目录 720 个（排除 5735_task），文件 2149 个（每目录至多 report.md/run.py/output.txt）
+  关键词 'stock_zh_a_hist_tx': 命中文件 9 个 -> ['5660_task/report.md', '5660_task/run.py', '5660_task/output.txt', '5662_task/report.md', '5665_task/report.md', '5665_task/run.py', '5665_task/output.txt', '5670_task/run.py', '5670_task/output.txt']
+  关键词 'proxy.finance.qq.com': 命中文件 8 个 -> ['5660_task/report.md', '5660_task/run.py', '5660_task/output.txt', '5665_task/run.py', '5665_task/output.txt', '5670_task/report.md', '5670_task/run.py', '5670_task/output.txt']
+  关键词 'ifzqgtimg': 命中文件 1 个 -> ['5660_task/report.md']
+  关键词 'gtimg': 命中文件 5 个 -> ['5660_task/report.md', '5660_task/run.py', '5660_task/output.txt', '5670_task/report.md', '5670_task/output.txt']
+  关键词 'newfqkline': 命中文件 1 个 -> ['5660_task/report.md']
+  关键词 '腾讯': 命中文件 17 个 -> ['5660_task/report.md', '5660_task/run.py', '5662_task/report.md', '5665_task/report.md', '5665_task/run.py', '5667_task/report.md', '5670_task/report.md', '5670_task/run.py', '5672_task/report.md', '5695_task/report.md', '5695_task/run.py', '5700_task/report.md', '5700_task/run.py', '5700_task/output.txt', '5705_task/report.md', '5705_task/run.py', '5707_task/report.md']
+  含函数名 stock_zh_a_hist_tx 的 task 目录: ['5660_task', '5662_task', '5665_task', '5670_task']
+
+[2] 本地缺失目录核查（不存在=本地无记录，不等于仓库无）:
+  5680_task: 本地存在=False
+  5685_task: 本地存在=False
+  5720_task: 本地存在=False
+  5725_task: 本地存在=False
+  5730_task: 本地存在=False
+  注: 5730 report 本轮经 PAT 拉自仓库 research/helper/5730_task/report.md（/tmp 临时件），不计入本地搜寻；其 A1 原文称本地 5720/5725 无真实端点记录。
+
+[3] 一手探活记录证据（5660/5665/5670，原文摘录）:
+  5660 report.md 中完整 https URL: ['https://proxy.finance.qq.com/ifzqgtimg/appstock/app/newfqkline/get']
+  5660_task/output.txt: akshare版本=1.20.76 函数=akshare.stock_zh_a_hist_tx 模块=akshare.stock.quote.stock_hist_tx 源码含proxy.finance.qq.com=True
+  5665_task/output.txt: akshare版本=1.20.76 函数=akshare.stock_zh_a_hist_tx 模块=akshare.stock.quote.stock_hist_tx 源码含proxy.finance.qq.com=True
+  5670_task/output.txt: akshare版本=1.20.76 函数=akshare.stock_zh_a_hist_tx 模块=akshare.stock.quote.stock_hist_tx 源码含proxy.finance.qq.com=True
+  5670 output.txt 实测 HTTP 记录: {('proxy.finance.qq.com', '200'): 10, ('web.ifzq.gtimg.cn', '200'): 10} 合计=20 次
+  5660_task/report.md 探活区间标注: 2026-12-08..12-16
+  5665_task/report.md 探活区间标注: 2026-12-08..12-16
+  5670_task/report.md 探活区间标注: 2026-12-08..12-16
+
+[4] 本地已装 akshare 源码出处（只读，不 import/不调用/不联网）:
+  dist-info: Name=akshare Version=1.20.76 (akshare-1.20.76.dist-info)
+  akshare/.../stock_hist_tx.py: 腾讯系url赋值=['https://proxy.finance.qq.com/ifzqgtimg/appstock/app/newfqkline/get'] （同文件其它源url赋值 0 个，不摘录） sha256=41a66b7fd6ee3057f6351de4410414e3d44f06743223170c42e3204f31b59ab5
+  akshare/.../index_stock_zh.py: 腾讯系url赋值=['https://proxy.finance.qq.com/ifzqgtimg/appstock/app/newfqkline/get', 'https://web.ifzq.gtimg.cn/other/klineweb/klineWeb/weekTrends', 'https://proxy.finance.qq.com/ifzqgtimg/appstock/app/newfqkline/get'] （同文件其它源url赋值 3 个，不摘录） sha256=960c31f3b024bd22b672dbffcd74aefd04d54adce81a6b5d24e6b272893e0c7e
+  stock_hist_tx.py 函数定义: stock_zh_a_hist_tx; kline 请求 params 键（源码字面）: ['_var', 'param', 'r']; 调用 get_tx_start_year=True
+
+[5] mock/守卫链真实 URL 核查:
+  5695_task: 腾讯系真实 URL 0 个 []
+  5700_task: 腾讯系真实 URL 0 个 []
+  5705_task: 腾讯系真实 URL 0 个 []
+  5707_task: 腾讯系真实 URL 0 个 []
+
+[6] 证据分级（A=完整URL+库版本+函数模块+实测HTTP; B=host/函数+实测; C=仅转述提及; D=无记录/mock占位）:
+  [A] 5660_task: report 记完整 kline URL + output 版本/模块/源码含 host + 5/5 探活
+  [B] 5665_task: output 版本/模块/源码含 host + 5/5 探活；report 无完整 URL
+  [A-] 5670_task: 双 host 实测 HTTP 20/20 status=200 + 版本/模块；report 无完整 path
+  [A] 本地 akshare 1.20.76 源码: 两端点 url 赋值字面 + 函数定义 + sha256 可复算
+  [C] 5662/5667/5672_task: 仅转述 5660/5665/5670 结论，无新出处
+  [D] 5695/5700/5705/5707_task: mock/守卫链，无腾讯系真实 URL（见 [5]）
+  [D] 5680/5685/5720/5725/5730_task: 本地目录不存在（见 [2]），本地无记录
+  [D] 腾讯官方文档: 本地搜寻范围内无官方文档出处记录（未核实其存在与否）
+
+[7] 机检:
+  [PASS] 5660 report 完整 URL 与 akshare 源码 kline url 赋值逐字一致 :: 5660=['https://proxy.finance.qq.com/ifzqgtimg/appstock/app/newfqkline/get'] lib=['https://proxy.finance.qq.com/ifzqgtimg/appstock/app/newfqkline/get']
+  [PASS] akshare 源码含第二端点 weekTrends url 赋值 :: lib=['https://proxy.finance.qq.com/ifzqgtimg/appstock/app/newfqkline/get', 'https://web.ifzq.gtimg.cn/other/klineweb/klineWeb/weekTrends', 'https://proxy.finance.qq.com/ifzqgtimg/appstock/app/newfqkline/get']
+  [PASS] 5670 实测 HTTP 双 host 各 10 次全 200
+  [PASS] 5660/5665/5670 三处 output 版本均为 1.20.76 且模块一致
+  [PASS] 函数名命中目录恰为 5660/5662/5665/5670 :: ['5660_task', '5662_task', '5665_task', '5670_task']
+  [PASS] 5680/5685/5720/5725/5730 本地均不存在
+  [PASS] mock 链 5695/5700/5705/5707 无腾讯系真实 URL
+
+机检合计: 7/7 PASS
+结论: A1 端点出处在本地可核实（akshare 1.20.76 源码双端点 + 5660 完整 URL + 5670 双 host 实测 20/20 200）；但无腾讯官方文档出处、endpoint_id 未定版、且单只调用实为 2 次 HTTP（与 5730 探活 max_requests=1 形状冲突须先裁决），探活仍 NO-GO，formal_pass=0。
