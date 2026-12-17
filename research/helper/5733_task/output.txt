@@ -1,0 +1,48 @@
+SPEC integration=5728_writer_x_5723_decide canonical=research/helper/trace/trace_2026-12-17_0932.log armed=False mock_only=True real_fetch=False
+SPEC routes=ledger62:REJECT,slip:REFUSE,548:HOLD,632:HOLD counted=0 paper=0/30
+FLOW writer_status+fs_state -> decide(state,present,lines,writer_exited,trading); writer_refused!=checker_pass
+LOCATE ~/workspace/5611_task/paper_ledger.csv exists=True sha16=119bcbc0d4b71a36
+LOCATE ~/workspace/5630_task/slippage_template.csv exists=True sha16=1a7b42bd00353d36
+LOCATE ~/workspace/5631_task/paper_ledger_548.csv exists=True sha16=d6b98f2530f2c571
+LOCATE ~/workspace/5631_task/paper_ledger_632.csv exists=True sha16=eb49544162335609
+SCENARIO pos_write_then_armed_exited_ok got=('written_mock', '符合预期fail-closed', (0, 1), True, ['trace_2026-12-17_0932.log']) want=('written_mock', '符合预期fail-closed', (0, 1), True, ['trace_2026-12-17_0932.log']) PASS
+SCENARIO neg_good_file_writer_not_exited got='未核实/NO-GO' want='未核实/NO-GO' PASS
+SCENARIO neg_good_file_writer_exit_unknown got='未核实/NO-GO' want='未核实/NO-GO' PASS
+SCENARIO neg_good_file_unarmed_state got='异常' want='异常' PASS
+SCENARIO neg_good_file_ready_state got='异常' want='异常' PASS
+SCENARIO neg_good_file_nontrading got='异常' want='异常' PASS
+SCENARIO neg_good_file_state_unknown got='未核实/NO-GO' want='未核实/NO-GO' PASS
+SCENARIO neg_good_file_calendar_unknown got='未核实/NO-GO' want='未核实/NO-GO' PASS
+SCENARIO pos_second_write_refused_bytes_kept_still_ok got=('refused', 'preexisting_preserve_evidence', True, '符合预期fail-closed') want=('refused', 'preexisting_preserve_evidence', True, '符合预期fail-closed') PASS
+SCENARIO neg_tamper_counted_one got='异常' want='异常' PASS
+SCENARIO neg_tamper_danger_armed_true got='异常' want='异常' PASS
+SCENARIO neg_tamper_truncate_2lines got='异常' want='异常' PASS
+SCENARIO neg_tamper_extra_5th_line got='异常' want='异常' PASS
+SCENARIO neg_tamper_old_date got='异常' want='异常' PASS
+SCENARIO neg_tamper_verdict_pass got='异常' want='异常' PASS
+SCENARIO neg_tamper_empty_file got='异常' want='异常' PASS
+SCENARIO refuse_unarmed_absent_checker got=('refused', False, [], (2, 2), '未武装fail-closed') want=('refused', False, [], (2, 2), '未武装fail-closed') PASS
+SCENARIO refuse_nontrading_absent_checker got=('refused', False, [], (2, 2), '未武装fail-closed') want=('refused', False, [], (2, 2), '未武装fail-closed') PASS
+SCENARIO refuse_wrong_writer_absent_checker got=('refused', False, [], (2, 2), '异常') want=('refused', False, [], (2, 2), '异常') PASS
+SCENARIO refuse_clock_0931_absent_checker got=('refused', False, [], (2, 2), '异常') want=('refused', False, [], (2, 2), '异常') PASS
+SCENARIO refuse_clock_0940_absent_checker got=('refused', False, [], (2, 2), '异常') want=('refused', False, [], (2, 2), '异常') PASS
+SCENARIO refuse_verdict_flip_rows_absent_checker got=('refused', False, [], (2, 2), '异常') want=('refused', False, [], (2, 2), '异常') PASS
+SCENARIO refuse_counted_one_rows_absent_checker got=('refused', False, [], (2, 2), '异常') want=('refused', False, [], (2, 2), '异常') PASS
+SCENARIO refuse_danger_note_rows_absent_checker got=('refused', False, [], (2, 2), '异常') want=('refused', False, [], (2, 2), '异常') PASS
+SCENARIO refuse_missing_slip_exit_rows_absent_checker got=('refused', False, [], (2, 2), '异常') want=('refused', False, [], (2, 2), '异常') PASS
+SCENARIO refuse_paper_1of30_rows_absent_checker got=('refused', False, [], (2, 2), '异常') want=('refused', False, [], (2, 2), '异常') PASS
+SCENARIO refuse_bad_rows_unarmed_checker_not_ok got='未武装fail-closed' want='未武装fail-closed' PASS
+SCENARIO refuse_bad_rows_ready_checker got='READY待父级武装' want='READY待父级武装' PASS
+SCENARIO nogo_armed_unknown_both_sides got=('未核实/NO-GO', False, [], '未核实/NO-GO') want=('未核实/NO-GO', False, [], '未核实/NO-GO') PASS
+SCENARIO nogo_calendar_unknown_both_sides got=('未核实/NO-GO', False, [], '未核实/NO-GO') want=('未核实/NO-GO', False, [], '未核实/NO-GO') PASS
+SCENARIO crash_after_tmp_armed_exited_bad got=('refused', 'crash_after_tmp_simulated', False, 1, '异常') want=('refused', 'crash_after_tmp_simulated', False, 1, '异常') PASS
+SCENARIO crash_after_tmp_not_exited_nogo got='未核实/NO-GO' want='未核实/NO-GO' PASS
+SCENARIO preexisting_unknown_preserved_checker_bad got=('refused', 'unknown writer\n', '异常', '异常') want=('refused', 'unknown writer\n', '异常', '异常') PASS
+SCENARIO preexisting_identical_writer_refuses_checker_content_ok_provenance_unverified got=('refused', '符合预期fail-closed') want=('refused', '符合预期fail-closed') PASS
+SCENARIO cmd_c06_canonical_ok got='符合预期fail-closed' want='符合预期fail-closed' PASS
+SCENARIO cmd_placeholder_nogo got='未核实/NO-GO' want='未核实/NO-GO' PASS
+SCENARIO cmd_sed_i_bad got='异常' want='异常' PASS
+SCENARIO cmd_wrong_date_bad got='异常' want='异常' PASS
+SCENARIO cmd_redirect_write_bad got='异常' want='异常' PASS
+SCENARIO pos_source_ledgers_sha_unchanged got=True want=True PASS
+SUMMARY checks=40 passed=40/40 formal_pass=0 armed=False real_fetch=False source_ledgers_written=False
