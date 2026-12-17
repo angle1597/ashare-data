@@ -6501,8 +6501,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 5794. 本批汇总：5790-5793打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5794_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 10:30 5790-5793全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5794_task）
 
 ## 续写 5795-5799（2026-12-17 10:30，实证续批）
-5795. 548占仓笔sz002045机制核查：5791占仓笔入场/收益/公告类型逐项核与删占仓笔后两日簇成交变化，只报告不立过滤。交付 research/helper/5795_task/（report.md+run.py+output.txt，按P2固定表）
-5796. 632入场窗集中度：5792的2024-02-06同窗多笔收益/市场同期对照与删整窗后终值，只报告不立过滤。交付 research/helper/5796_task/（report.md+run.py+output.txt，按P2固定表）
-5797. 62重复信号票集中度：5790的101票中重复票收益贡献与单票上限约束终值，只审计不立过滤。交付 research/helper/5797_task/（report.md+run.py+output.txt，按P2固定表）
-5798. 三候选合并删2022后随机对照：5793删后周收益同口径随机/等权代理分位，只报分位不立组合。交付 research/helper/5798_task/（report.md+run.py+output.txt，按P2固定表）
-5799. 本批汇总：5795-5798打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5799_task/（report.md+run.py+output.txt，按P2固定表）
+5795. 548占仓笔sz002045机制核查：5791占仓笔入场/收益/公告类型逐项核与删占仓笔后两日簇成交变化，只报告不立过滤。交付 research/helper/5795_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 10:36 删占仓笔sz002045后两日簇每种子成交1笔全为10-31组,终值@1%2.1157→1.8318公告类型未核实,formal_pass=0（5795_task）
+5796. 632入场窗集中度：5792的2024-02-06同窗多笔收益/市场同期对照与删整窗后终值，只报告不立过滤。交付 research/helper/5796_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 10:36 删2024-02-06整窗终值@1%反升1.2734系02-08替补sz002829入表,集中度在反弹窗,formal_pass=0（5796_task）
+5797. 62重复信号票集中度：5790的101票中重复票收益贡献与单票上限约束终值，只审计不立过滤。交付 research/helper/5797_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 10:36 重复票282笔占sum_net@1%116.37%但CAP2终值1.0221/CAP3不变上限几乎不触发,formal_pass=0（5797_task）
+5798. 三候选合并删2022后随机对照：5793删后周收益同口径随机/等权代理分位，只报分位不立组合。交付 research/helper/5798_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 10:36 合并删2022后随机分位@1%30.33代理50.70差值-0.3141只报分位,formal_pass=0（5798_task）
+5799. 本批汇总：5795-5798打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5799_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-17 10:36 5795-5798全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（5799_task）
+
+## 续写 5800-5804（2026-12-17 10:36，实证续批）
+5800. 548删占仓笔后簇笔收益构成：5795簇笔成交分布下四只10-31组票收益/fac与删簇笔后终值，只报告不立过滤。交付 research/helper/5800_task/（report.md+run.py+output.txt，按P2固定表）
+5801. 632删整窗后新top构成：5796替补sz002829入表后top3/逐年构成与再删02-08窗终值，只报告不立过滤。交付 research/helper/5801_task/（report.md+run.py+output.txt，按P2固定表）
+5802. 62单票sh605058剔除口径：5797 top票4笔池删/成交删后终值与重复票贡献变化，只审计不立过滤。交付 research/helper/5802_task/（report.md+run.py+output.txt，按P2固定表）
+5803. 三候选合并删2022后块自助分位：5798块长敏感性全成本分位与活跃周限定随机对照，只报分位不立组合。交付 research/helper/5803_task/（report.md+run.py+output.txt，按P2固定表）
+5804. 本批汇总：5800-5803打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/5804_task/（report.md+run.py+output.txt，按P2固定表）
