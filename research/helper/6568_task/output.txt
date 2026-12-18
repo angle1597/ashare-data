@@ -1,0 +1,36 @@
+6568 548四月窗备账模板落盘（PREP-1，只备模板不接源不跑收益）
+机制：季报epsTTM负转正披露后重定价、主窗2027年4月；2027-03备账、2027-04-01窗开启
+依据（6563）：548五线+分半5/5（1.9259x）纸面0/30，10日+50%命中0.65%，fin_bs最新pubDate=2026-11-02，58.48%披露在4月
+模板版本号（入账本表头）: 548-disclosure-template-v1
+表头字段顺序: template_version,code,report_period,eps_ttm_prev,eps_ttm_curr,pub_date,disclosure_timing,signal_date,is_revision,original_pub_date,revision_pub_date,revision_seq
+模板定义（字段|类型|空值规则|说明）:
+  template_version | str | 必填非空且等于定版版本号 | 版本号入账本表头
+  code | str | 必填非空 | 股票代码；去重键之一
+  report_period | date(YYYY-MM-DD) | 必填非空 | 报告期；去重键之一，不得冒充信号日
+  eps_ttm_prev | float | 必填非空 | epsTTM前值；负转正判定须前后齐全
+  eps_ttm_curr | float | 必填非空 | epsTTM后值；负转正判定须前后齐全
+  pub_date | date(YYYY-MM-DD) | 必填非空 | 实际披露日pubDate；信号日口径
+  disclosure_timing | enum(pre/intraday/post/unknown) | 必填非空 | 披露时点口径；post或unknown次日可记
+  signal_date | date(YYYY-MM-DD) | 必填非空且须等于pub_date | 信号日=实际披露日pubDate，不用报告期冒充
+  is_revision | bool | 必填非空 | 修订版标识位
+  original_pub_date | date(YYYY-MM-DD)|null | is_revision=true时必填；false时须为空 | 原披露日；信号只认首次
+  revision_pub_date | date(YYYY-MM-DD)|null | is_revision=true时必填；false时须为空 | 修订披露日；修订不重触发
+  revision_seq | int|null | 可空；同键多行无修订序则整键剔除 | 修订先后序
+去重键: code+report_period；同键冲突且无修订序整键剔除
+信号日规则: 信号日=实际披露日pubDate；报告期冒充信号日拒绝；盘后(post)次日可记；时点不可区分(unknown)保守次日可记；修订版保留原/修订披露日、信号只认首次
+epsTTM规则: 计数须eps_ttm_prev<0且eps_ttm_curr>0（负转正）；非负转正不计数
+
+合成校验（只打印合成，SYN为合成代码）:
+  [PASS] 合格行通过: status=PASS reasons=['合格'] derived={'signal_date': '2027-04-15', 'recordable_date': '2027-04-15'}
+  [PASS] 缺字段拒绝: status=REJECT reasons=['缺字段:eps_ttm_curr']
+  [PASS] 报告期冒充信号日拒绝: status=REJECT reasons=['报告期冒充信号日']
+  [PASS] 同键冲突剔除: kept=0 excluded_keys=[('SYN001', '2026-12-31')]
+  [PASS] 盘后次日可记: status=PASS derived={'signal_date': '2027-04-15', 'recordable_date': '2027-04-16'}（合成自然日+1）
+  [PASS] epsTTM非负转正不计数: status=NOT_COUNT reasons=['epsTTM非负转正(prev=0.1,curr=0.2)不计数']
+  [PASS] 时点不可区分保守次日: status=PASS derived={'signal_date': '2027-04-15', 'recordable_date': '2027-04-16'}
+  [PASS] 修订版信号只认首次: status=PASS derived={'signal_date': '2027-04-15', 'recordable_date': '2027-04-15'} reasons=['合格']
+
+合成校验汇总: 8/8 通过
+未核实：修订版标识与披露时点字段源端有无未核实；低位冷票衔接未核实；可记日真实交易日历衔接未核实（合成自然日+1）；本项不接源、不跑收益、纸面0/30不变
+SELF-CHECK PASS
+formal_pass=0
