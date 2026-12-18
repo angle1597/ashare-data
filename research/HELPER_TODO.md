@@ -7822,6 +7822,6 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 ## 续写 6740-6744（2026-12-18 18:07，18:30后收口批）
 6740. 6712/6725收口实查：18:30后查fetch-daily今日运行与daily_bs资产变厚，延迟不等于失败，403/429停记；完成后打勾6712/6725。交付 research/helper/6740_task/（report.md+run.py+output.txt，按P2固定表）
 6741. 6714/6726/6729收口：汇总6710-6713与6725-6728，DAILY 22:00前定稿；完成后打勾6714/6726/6729。交付 research/helper/6741_task/（report.md+run.py+output.txt，按P2固定表）
-6742. W4 17vs16差1只溯源：机制=6735未加isST_last差1只须判哪只；查isST_last逐只对账，PIT未核实明说，不扩围观察。交付 research/helper/6742_task/（report.md+run.py+output.txt，按P2固定表）
-6743. 周末静默清单：机制=周末无判定点防逐轮重复；列12-21判定点与静默线，只排表。交付 research/helper/6743_task/（report.md+run.py+output.txt，按P2固定表）
+6742. W4 17vs16差1只溯源：机制=6735未加isST_last差1只须判哪只；查isST_last逐只对账，PIT未核实明说，不扩围观察。交付 research/helper/6742_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 18:22 差1只=603825 isST_last=1@2026-12-08唯一非0,信号日PIT未核实fail-closed维持16只定版不扩围,formal_pass=0（6742_task）
+6743. 周末静默清单：机制=周末无判定点防逐轮重复；列12-21判定点与静默线，只排表。交付 research/helper/6743_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 18:22 周末静默8项+打破静默6类+12-21七判定点时序排表,isST三证钟点未核实,formal_pass=0（6743_task）
 6744. 本批汇总：6740-6743打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6744_task/（report.md+run.py+output.txt，按P2固定表）
