@@ -7577,8 +7577,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 6564. 本批汇总：6560-6563打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6564_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 11:01 6560-6563全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（6564_task）
 
 ## 续写 6565-6569（2026-12-18 11:01，判定链路修复续批）
-6565. aucseries修复实施前检查表冻结：机制=96项积累依赖逐日追加、修复落地须防二次抹历史；按6560提案冻结实施前检查（改动文件范围/合成验收6场景复跑/发布后dates只增不减核对/回滚），只列清单不改源码工作流。交付 research/helper/6565_task/（report.md+run.py+output.txt，按P2固定表）
-6566. 评分榜12-21首采执行包合成演练：机制=低分首板排除须逐日积累不可跨日沿用；按6538/6548/6552冻结钟点合成演练09:00首采→落积累账本行→15:00判定全流程（副本只打印），不采集不真落。交付 research/helper/6566_task/（report.md+run.py+output.txt，按P2固定表）
-6567. isST解封首日纸面计数合成演练：机制=62/632/W4纸面门依赖PIT isST、解封后自次一信号日起记；按6562验收清单合成演练解封首日三线计数启动与gap hold行不回填，只打印不接真源。交付 research/helper/6567_task/（report.md+run.py+output.txt，按P2固定表）
-6568. 548四月窗备账模板落盘：机制=季报epsTTM负转正披露后重定价、主窗2027年4月；按6563清单落披露清单模板（表头/去重键/信号日规则）并合成校验，只备模板不接源不跑收益。交付 research/helper/6568_task/（report.md+run.py+output.txt，按P2固定表）
-6569. 本批汇总：6565-6568打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6569_task/（report.md+run.py+output.txt，按P2固定表）
+6565. aucseries修复实施前检查表冻结：机制=96项积累依赖逐日追加、修复落地须防二次抹历史；按6560提案冻结实施前检查（改动文件范围/合成验收6场景复跑/发布后dates只增不减核对/回滚），只列清单不改源码工作流。交付 research/helper/6565_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 11:11 aucseries修复实施前检查表C01-C09冻结改动仅common.py两处加可选6场景复跑dates只增不减回滚revert授权门合成全PASS未改源码,formal_pass=0（6565_task）
+6566. 评分榜12-21首采执行包合成演练：机制=低分首板排除须逐日积累不可跨日沿用；按6538/6548/6552冻结钟点合成演练09:00首采→落积累账本行→15:00判定全流程（副本只打印），不采集不真落。交付 research/helper/6566_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 11:11 评分榜12-21首采执行包七场景合成演练7/7 PASS真账本未碰不采集不真落,formal_pass=0（6566_task）
+6567. isST解封首日纸面计数合成演练：机制=62/632/W4纸面门依赖PIT isST、解封后自次一信号日起记；按6562验收清单合成演练解封首日三线计数启动与gap hold行不回填，只打印不接真源。交付 research/helper/6567_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 11:11 isST解封首日合成演练PASS仅次一信号日起计数gap首日回填贡献0 REJECT/STOP维持HOLD真源不存在,formal_pass=0（6567_task）
+6568. 548四月窗备账模板落盘：机制=季报epsTTM负转正披露后重定价、主窗2027年4月；按6563清单落披露清单模板（表头/去重键/信号日规则）并合成校验，只备模板不接源不跑收益。交付 research/helper/6568_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 11:11 548四月窗备账模板落盘合成校验8/8未接源未跑收益纸面0/30,formal_pass=0（6568_task）
+6569. 本批汇总：6565-6568打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6569_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 11:11 6565-6568全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（6569_task）
+
+## 续写 6570-6574（2026-12-18 11:11，判定链路修复续批）
+6570. aucseries修复授权包一页汇总：机制=96项积累依赖逐日追加、fetch静默抹史修复须授权落地；汇总6560提案与6565实施前检查C01-C09成一页授权包（改动范围/验收/回滚/不授权后果），只汇总不改源码工作流。交付 research/helper/6570_task/（report.md+run.py+output.txt，按P2固定表）
+6571. 632增持公告备账模板落盘：机制=中标后31-365日内增持计划×低位冷票重定价；按6563清单落632披露清单模板（表头/去重键code+中标公告日+增持计划公告日/信号日规则/间隔校验）并合成校验，只备模板不接源不跑收益。交付 research/helper/6571_task/（report.md+run.py+output.txt，按P2固定表）
+6572. isST解封首日三线账本行格式冻结：机制=62/632/W4纸面门依赖PIT isST、解封后自次一信号日起记；按6567演练冻结三线解封首日与次一信号日账本行格式（计数起点/gap行不回填标记/守卫），合成校验只打印不接真源。交付 research/helper/6572_task/（report.md+run.py+output.txt，按P2固定表）
+6573. 548模板版本号与纸面账本表头衔接合成校验：机制=季报披露重定价备账须版本可追溯；按6568模板校验版本号写入账本表头、版本不一致拒绝计数、旧版行不回填改写，合成只打印不接源。交付 research/helper/6573_task/（report.md+run.py+output.txt，按P2固定表）
+6574. 本批汇总：6570-6573打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6574_task/（report.md+run.py+output.txt，按P2固定表）
