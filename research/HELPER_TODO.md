@@ -7804,3 +7804,10 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 6727. W4 pos60时点口径溯源：机制=6722两口径24/16差8只须查原W4定义时点防12-21事后挑；只查既有报告/脚本定义，查不到明说未核实并双口径记录。交付 research/helper/6727_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 17:52 原定义rp60取涨停日12-18值(H/L极值)16只定版,@12-17的24只作废多出8只不入选,formal_pass=0（6727_task）
 6728. 12-21开盘观察单冻结：机制=6722候选+评分榜新版+竞价第3日三判定同晨须一页时序；只列时点与记录字段不预判不下单。交付 research/helper/6728_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 17:52 12-21观察单7时点冻结09:05评分榜→09:25W4原式16只→09:27/09:32纸面→16:40/16:45核对只记录不下单,formal_pass=0（6728_task）
 6729. 本批汇总：6725-6728打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6729_task/（report.md+run.py+output.txt，按P2固定表）
+
+## 续写 6730-6734（2026-12-18 17:57，18:30前实查批；6725/6726/6729待18:30后）
+6730. 12-18日线落盘数据质量实查：机制=12-21判定分母依赖落盘质量；实查行数/重复/OHLC一致性/volume与amount/turnover/isST空值并对12-17。交付 research/helper/6730_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 18:02 12-18价格/volume落盘干净3190行重复0违规0,amount/turnover/isST全空3190/3190 fail-closed,formal_pass=0（6730_task）
+6731. W4 12-21观察16只封板近似与触发价：机制=观察须开盘前备触发价；实查close==high近似/涨幅/volume/空缺并逐只备[0.96,0.97]触发价区间，纸面观察不下单。交付 research/helper/6731_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 18:02 16只封板近似16/16真实封板未核实触发价逐只备好amount/isST空缺16/16,formal_pass=0（6731_task）
+6732. 62候选12-18影子漏斗：机制=解封前先知影子池是否枯竭；按冻结规则逐门漏斗，isST/amount缺失fail-closed，影子数仅观察不计纸面。交付 research/helper/6732_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 18:02 正式候选0只影子A∩C=221只仅观察纸面HOLD 0/30不变,formal_pass=0（6732_task）
+6733. fetch-daily/crawl-auction晚间预查：机制=6712须18:30后判定防延迟漏记；只读实查今日运行是否新出现，未出现不手动触发，403/429停记。交付 research/helper/6733_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 18:02 17:59预查fetch-daily未到点crawl-auction补跑未出现最新14:52 success无403/429,formal_pass=0（6733_task）
+6734. 本批汇总：6730-6733打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6734_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 18:02 6730-6733全打勾无新过线62/548/632纸面HOLD 0/30,DAILY已更新6725/6726/6729待18:30后,formal_pass=0（6734_task）
