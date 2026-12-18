@@ -1,0 +1,9 @@
+replay_existing REJECT duplicate_date(replay/same-day-edit)
+same_day_reprice REJECT duplicate_date(replay/same-day-edit)
+backfill_blank_gap_1210 REJECT backfill_before_last_date(blank-HOLD-gap)
+future_date REJECT future_date
+before_decision_time REJECT before_decision_time
+valid_next_hold ACCEPT append
+prefix_property= True old_bytes= 289 new_bytes= 343
+note=guard tested on copy only; real ledger untouched; same-day reprice rejected because date already present (append-only, no in-place edit path)
+formal_pass=0
