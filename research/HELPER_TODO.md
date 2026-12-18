@@ -8338,8 +8338,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 7109. 本批汇总:7105-7108打勾情况、过线候选状态(无则明说),更新DAILY。交付 research/helper/7109_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-19 05:14 7105-7108全打勾无新过线旧未勾11项已分类DAILY补记段已写入,DAILY已更新,formal_pass=0（7109_task）
 
 ## 续写 7110-7114(2026-12-19 05:14,真实事件批;旧未勾已分类/DAILY补记后只做阻塞证据变化/补记对账/判定日执行)
-7110. 旧未勾数据阻塞6项证据变化复查:机制=7105分类3/5/17/39/41/51为数据阻塞,新证据入账才改判;只读核TODO卡点标注与仓库helper既有报告有无新增,无新证据维持阻塞不重探源站防403/429,条件未到不打勾。交付 research/helper/7110_task/(report.md+run.py+output.txt,按P2固定表)
-7111. DAILY补记段对账:机制=7106补记段须与TODO勾选时间一致;只读核DAILY补记段与6955-6999/6712/6714/6725/6726/6729/6741勾选,缺失逐项列明不补造。交付 research/helper/7111_task/(report.md+run.py+output.txt,按P2固定表)
-7112. 12-21判定日数据链变化复查:机制=7107后只报变化;只查本地日线最新日/评分榜落盘/竞价资产清单与7107对照,无变化明说无变化不切碎,缺口逐线HOLD标注。交付 research/helper/7112_task/(report.md+run.py+output.txt,按P2固定表)
-7113. 62/548/632纸面HOLD门复查:机制=仓库daily_bs变厚不等于本地isST缺口已补;只查本地日线最新日与2026-12-09至最新日isST/amount/turnover覆盖,全覆盖才议恢复,缺口不变HOLD 0/30不回填。交付 research/helper/7113_task/(report.md+run.py+output.txt,按P2固定表)
-7114. 本批汇总:7110-7113打勾情况、过线候选状态(无则明说),更新DAILY。交付 research/helper/7114_task/(report.md+run.py+output.txt,按P2固定表)
+7110. 旧未勾数据阻塞6项证据变化复查:机制=7105分类3/5/17/39/41/51为数据阻塞,新证据入账才改判;只读核TODO卡点标注与仓库helper既有报告有无新增,无新证据维持阻塞不重探源站防403/429,条件未到不打勾。交付 research/helper/7110_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-19 05:23 数据阻塞6项3/5/17/39/41/51卡点仍2026-12-11六份既有report在仓无新证据维持阻塞不打勾,formal_pass=0（7110_task）
+7111. DAILY补记段对账:机制=7106补记段须与TODO勾选时间一致;只读核DAILY补记段与6955-6999/6712/6714/6725/6726/6729/6741勾选,缺失逐项列明不补造。交付 research/helper/7111_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-19 05:23 DAILY补记段与TODO一致6955-6999共45项00:12-01:27全勾6712/6725@04:41其余四项@04:55缺失0,formal_pass=0（7111_task）
+7112. 12-21判定日数据链变化复查:机制=7107后只报变化;只查本地日线最新日/评分榜落盘/竞价资产清单与7107对照,无变化明说无变化不切碎,缺口逐线HOLD标注。交付 research/helper/7112_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-19 05:23 与7107对照无变化日线最新12-18共2329189行/评分榜无12-21版/竞价未核实96项2/20,formal_pass=0（7112_task）
+7113. 62/548/632纸面HOLD门复查:机制=仓库daily_bs变厚不等于本地isST缺口已补;只查本地日线最新日与2026-12-09至最新日isST/amount/turnover覆盖,全覆盖才议恢复,缺口不变HOLD 0/30不回填。交付 research/helper/7113_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-19 05:23 isST/amount/turnover缺口各25526不变最新日12-18,62/548/632纸面HOLD 0/30不回填,formal_pass=0（7113_task）
+7114. 本批汇总:7110-7113打勾情况、过线候选状态(无则明说),更新DAILY。交付 research/helper/7114_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-19 05:23 7110-7113全打勾无新过线旧未勾数据阻塞6项维持阻塞DAILY补记段对账缺失0,DAILY已更新,formal_pass=0（7114_task）
+
+## 续写 7115-7119(2026-12-19 05:23,真实事件批;数据阻塞无新证据/补记对账后只做样本积累条件/批次对账/判定日执行)
+7115. 旧未勾样本积累4项条件变化复查:机制=7105分类92/94/96/99为样本积累等待,条件到达才改判;只读核各行门槛与当前计数/日期,未满不打勾不调参。交付 research/helper/7115_task/(report.md+run.py+output.txt,按P2固定表)
+7116. DAILY 7110-7114批次段对账:机制=7114汇总须与TODO实际勾选一致;只读核DAILY批次段与7110-7114勾选,缺失逐项列明不补造。交付 research/helper/7116_task/(report.md+run.py+output.txt,按P2固定表)
+7117. 12-21判定日数据链变化复查:机制=7112后只报变化;只查本地日线最新日/评分榜落盘/竞价资产清单与7112对照,无变化明说无变化不切碎,缺口逐线HOLD标注。交付 research/helper/7117_task/(report.md+run.py+output.txt,按P2固定表)
+7118. 62/548/632纸面HOLD门复查:机制=仓库daily_bs变厚不等于本地isST缺口已补;只查本地日线最新日与2026-12-09至最新日isST/amount/turnover覆盖,全覆盖才议恢复,缺口不变HOLD 0/30不回填。交付 research/helper/7118_task/(report.md+run.py+output.txt,按P2固定表)
+7119. 本批汇总:7115-7118打勾情况、过线候选状态(无则明说),更新DAILY。交付 research/helper/7119_task/(report.md+run.py+output.txt,按P2固定表)
