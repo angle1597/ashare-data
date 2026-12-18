@@ -8107,8 +8107,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 6944. 本批汇总:6940-6943打勾情况、过线候选状态(无则明说),更新DAILY。交付 research/helper/6944_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-18 23:42 6940-6943全打勾无新过线62/548/632纸面HOLD 0/30,DAILY已更新6712未收口,formal_pass=0（6944_task）
 
 ## 续写 6945-6949(2026-12-18 23:42,晚间实查批;6712/6725等fetch-daily出现)
-6945. fetch-daily中间复查:机制=6745记延迟后防延迟运行漏记;只读list-runs,出现且完成才打勾6712/6725,延迟不判失败不手动触发,403/429停记。交付 research/helper/6945_task/(report.md+run.py+output.txt,按P2固定表)
-6946. W4观察16只开盘区间位置逐只实查:机制=信号日(open-low)/(high-low)与6941收盘位置并读供12-21对照;逐只位置分布,high=low时未核实单列,纸面观察不下单,名称未核实。交付 research/helper/6946_task/(report.md+run.py+output.txt,按P2固定表)
-6947. 大涨50池非W4子集开盘区间位置实查:机制=非W4对照子集(open-low)/(high-low)与6946的W4子集并读防把差异当信号;34只分布,high=low时未核实单列,真实封板未核实。交付 research/helper/6947_task/(report.md+run.py+output.txt,按P2固定表)
-6948. W4与非W4大涨子集开盘区间位置对照实查:机制=6946/6947对照汇总与6943收盘位置对照并读;两子集位置中位与<=0.1计数,真实封板未核实。交付 research/helper/6948_task/(report.md+run.py+output.txt,按P2固定表)
-6949. 本批汇总:6945-6948打勾情况、过线候选状态(无则明说),更新DAILY。交付 research/helper/6949_task/(report.md+run.py+output.txt,按P2固定表)
+6945. fetch-daily中间复查:机制=6745记延迟后防延迟运行漏记;只读list-runs,出现且完成才打勾6712/6725,延迟不判失败不手动触发,403/429停记。交付 research/helper/6945_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-18 23:50 今日fetch-daily仍未出现于最新5条,记延迟不判失败不手动触发6712/6725不打勾,formal_pass=0（6945_task）
+6946. W4观察16只开盘区间位置逐只实查:机制=信号日(open-low)/(high-low)与6941收盘位置并读供12-21对照;逐只位置分布,high=low时未核实单列,纸面观察不下单,名称未核实。交付 research/helper/6946_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-18 23:50 W4观察16只开盘区间位置中位0.0681区间0.0000~0.4318且<=0.1共10只无high=low,纸面观察不下单,formal_pass=0（6946_task）
+6947. 大涨50池非W4子集开盘区间位置实查:机制=非W4对照子集(open-low)/(high-low)与6946的W4子集并读防把差异当信号;34只分布,high=low时未核实单列,真实封板未核实。交付 research/helper/6947_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-18 23:50 大涨50池非W4子集34只可算32只开盘位置中位0.1150且<=0.1共15只,high=low未核实2只(002045/002583),真实封板未核实,formal_pass=0（6947_task）
+6948. W4与非W4大涨子集开盘区间位置对照实查:机制=6946/6947对照汇总与6943收盘位置对照并读;两子集位置中位与<=0.1计数,真实封板未核实。交付 research/helper/6948_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-18 23:50 W4开盘位置中位0.0681且<=0.1共10/16对非W4中位0.1150且<=0.1共15/32可算(未核实2只)中位差-0.0469,真实封板未核实,formal_pass=0（6948_task）
+6949. 本批汇总:6945-6948打勾情况、过线候选状态(无则明说),更新DAILY。交付 research/helper/6949_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-18 23:50 6945-6948全打勾无新过线62/548/632纸面HOLD 0/30,DAILY已更新6712未收口,formal_pass=0（6949_task）
+
+## 续写 6950-6954(2026-12-18 23:50,晚间实查批;6712/6725等fetch-daily出现)
+6950. fetch-daily中间复查:机制=6745记延迟后防延迟运行漏记;只读list-runs,出现且完成才打勾6712/6725,延迟不判失败不手动触发,403/429停记。交付 research/helper/6950_task/(report.md+run.py+output.txt,按P2固定表)
+6951. W4观察16只开盘位置<=0.1逐只实查:机制=6946开盘位置的低位子集供12-21对照;<=0.1逐只计数,纸面观察不下单,名称未核实。交付 research/helper/6951_task/(report.md+run.py+output.txt,按P2固定表)
+6952. 大涨50池非W4子集开盘位置<=0.1逐只实查:机制=6947分布的低位子集逐只落盘防把位置当信号;<=0.1逐只,high=low未核实单列,真实封板未核实。交付 research/helper/6952_task/(report.md+run.py+output.txt,按P2固定表)
+6953. 大涨50池全池开盘区间位置实查:机制=全池开盘位置与6948两子集对照并读核合计;50只分布与<=0.1计数,high=low未核实单列,真实封板未核实。交付 research/helper/6953_task/(report.md+run.py+output.txt,按P2固定表)
+6954. 本批汇总:6950-6953打勾情况、过线候选状态(无则明说),更新DAILY。交付 research/helper/6954_task/(report.md+run.py+output.txt,按P2固定表)
