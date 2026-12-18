@@ -7846,3 +7846,10 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 6757. 12-18 prev_close与12-17 close连续性实查：机制=涨跌幅分母依赖prev_close正确；两日按symbol对账偏差分布并复核6721中位。交付 research/helper/6757_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 18:51 精确相等3190/3190偏差>0.001为0中位-0.357%复核6721,官方除权口径未核实,formal_pass=0（6757_task）
 6758. 今日全部workflow运行清单对账：机制=晚间收口前确认各定时链路有无新运行/失败防只盯fetch-daily漏记；只读list-runs+get-release,403/429停记不触发。交付 research/helper/6758_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 18:51 18:30后新运行0 fetch-daily今日排期未出现daily_bs195219878B未变6712/6725不打勾,formal_pass=0（6758_task）
 6759. 本批汇总：6755-6758打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6759_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 18:51 6755-6758全打勾无新过线62/548/632纸面HOLD 0/30,DAILY已更新6745/6746待晚间,formal_pass=0（6759_task）
+
+## 续写 6760-6764（2026-12-18 19:00，五日实查批；6745待21:00后、6746待其后）
+6760. 12-14~18五日市场宽度实查：机制=周一判定前确认宽度环境防单日噪声；逐日涨跌家数/中位涨幅/±9.8%与±5%计数/量和，isST缺失封板身份未核实。交付 research/helper/6760_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 19:00 12-18上涨1148下跌1871中位-0.357%≥9.8%有50只五日中位仅12-14为正宽度偏弱,formal_pass=0（6760_task）
+6761. 12-14~18收盘位置与日内振幅实查：机制=收盘位置反映尾盘强弱供周一观察背景；逐日(close-low)/(high-low)分布与振幅。交付 research/helper/6761_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 19:00 12-18收盘位置中位0.2370五日最低≤0.1有512只振幅中位3.050%尾盘偏弱仅描述,formal_pass=0（6761_task）
+6762. 12-14~18五日赢家持续性实查：机制=核五日大涨池规模与top30当日状态防追高；共同样本五日收益分布+top30的12-18涨幅。交付 research/helper/6762_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 19:00 五日中位-1.099%≥50%仅1只top30在12-18中位+6.158%已大涨不追名称未核实,formal_pass=0（6762_task）
+6763. 12-18量能扩张分布实查：机制=量比与涨跌幅分组看放量方向；量/前四日中位量分布及四档涨幅组中位。交付 research/helper/6763_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 19:00 量比中位0.9190≥2倍174只大涨组1.8592大跌组1.2956 amount缺失仅股数,formal_pass=0（6763_task）
+6764. 本批汇总：6760-6763打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6764_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 19:00 6760-6763全打勾无新过线62/548/632纸面HOLD 0/30,DAILY已更新6745/6746待晚间,formal_pass=0（6764_task）
