@@ -1,0 +1,12 @@
+6600 96项16:45首查复核行落行守卫合成校验
+未到时点不实查: now<2026-12-18T16:45只报未到,不实查今日资产dates,不手动触发
+规则: 变厚(dates含12-17+12-18)->yes计数|dates|/20不顺延; 未变厚({12-17})->no顺延2026-12-21T16:45; 缺12-17->STOP不顺延; 顺延须未来时点+basis
+S1 变厚行合法: verdict=PASS expected=PASS OK | 变厚触发yes合法 计数|dates|/20=2/20 | row={'line': 'silent-review-v1:96', 'review_at': '2026-12-18T16:45', 'trigger': 'yes', 'postpone_to': '', 'basis': 'dates含2026-12-17+2026-12-18'}
+S2 未变厚顺延次交易日合法: verdict=PASS expected=PASS OK | 未变厚顺延2026-12-21T16:45合法 | row={'line': 'silent-review-v1:96', 'review_at': '2026-12-18T16:45', 'trigger': 'no', 'postpone_to': '2026-12-21T16:45', 'basis': 'dates仍{2026-12-17}未变厚'}
+S3 历史被抹STOP无顺延: verdict=PASS expected=PASS OK | 历史被抹STOP无顺延合法 | row={'line': 'silent-review-v1:96', 'review_at': '2026-12-18T16:45', 'trigger': 'STOP', 'postpone_to': '', 'basis': 'dates缺2026-12-17历史被抹'}
+S4 触发却顺延拒绝: verdict=REJECT expected=REJECT OK | trigger=yes却顺延拒绝:触发/STOP不顺延 | row={'line': 'silent-review-v1:96', 'review_at': '2026-12-18T16:45', 'trigger': 'yes', 'postpone_to': '2026-12-21T16:45', 'basis': 'dates含2026-12-17+2026-12-18'}
+S5 顺延非未来拒绝: verdict=REJECT expected=REJECT OK | 顺延非未来拒绝:postpone_to须晚于review_at | row={'line': 'silent-review-v1:96', 'review_at': '2026-12-18T16:45', 'trigger': 'no', 'postpone_to': '2026-12-18T16:45', 'basis': 'dates仍{2026-12-17}未变厚'}
+S6 缺basis拒绝: verdict=REJECT expected=REJECT OK | 缺basis拒绝:顺延须有依据 | row={'line': 'silent-review-v1:96', 'review_at': '2026-12-18T16:45', 'trigger': 'no', 'postpone_to': '2026-12-21T16:45', 'basis': ''}
+S7 未到时点实查拒绝: verdict=REJECT expected=REJECT OK | 未到2026-12-18T16:45实查拒绝:只报未到不实查不手动触发 | row={'line': 'silent-review-v1:96', 'review_at': '2026-12-18T16:45', 'trigger': 'yes', 'postpone_to': '', 'basis': '提前实查'}
+汇总: 合成校验 7/7 通过 (期望合法3/拒绝4)
+formal_pass=0 无过线 不动真钱
