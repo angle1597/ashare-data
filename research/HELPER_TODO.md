@@ -8079,8 +8079,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 6924. 本批汇总:6920-6923打勾情况、过线候选状态(无则明说),更新DAILY。交付 research/helper/6924_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-18 23:07 6920-6923全打勾无新过线62/548/632纸面HOLD 0/30,DAILY已更新6712未收口,formal_pass=0（6924_task）
 
 ## 续写 6925-6929(2026-12-18 23:07,晚间实查批;6712/6725等fetch-daily出现)
-6925. fetch-daily中间复查:机制=6745记延迟后防延迟运行漏记;只读list-runs,出现且完成才打勾6712/6725,延迟不判失败不手动触发,403/429停记。交付 research/helper/6925_task/(report.md+run.py+output.txt,按P2固定表)
-6926. W4观察16只振幅>=9%逐只实查:机制=6921振幅分布的高振幅子集供12-21对照;>=9%逐只计数,纸面观察不下单,名称未核实。交付 research/helper/6926_task/(report.md+run.py+output.txt,按P2固定表)
-6927. 大涨50池非W4子集日内振幅实查:机制=非W4对照子集(high-low)/prev_close与6921的W4子集并读防把差异当信号;34只分布,真实封板未核实。交付 research/helper/6927_task/(report.md+run.py+output.txt,按P2固定表)
-6928. W4与非W4大涨子集振幅中位对照实查:机制=6921/6927对照汇总与6923日内对照并读;两子集振幅中位与>=9%计数,真实封板未核实。交付 research/helper/6928_task/(report.md+run.py+output.txt,按P2固定表)
-6929. 本批汇总:6925-6928打勾情况、过线候选状态(无则明说),更新DAILY。交付 research/helper/6929_task/(report.md+run.py+output.txt,按P2固定表)
+6925. fetch-daily中间复查:机制=6745记延迟后防延迟运行漏记;只读list-runs,出现且完成才打勾6712/6725,延迟不判失败不手动触发,403/429停记。交付 research/helper/6925_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-18 23:19 今日fetch-daily仍未出现于最新5条,记延迟不判失败不手动触发6712/6725不打勾,formal_pass=0（6925_task）
+6926. W4观察16只振幅>=9%逐只实查:机制=6921振幅分布的高振幅子集供12-21对照;>=9%逐只计数,纸面观察不下单,名称未核实。交付 research/helper/6926_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-18 23:19 W4观察16只振幅>=9%共9只占56.25%最高002696+10.89%,纸面观察不下单,formal_pass=0（6926_task）
+6927. 大涨50池非W4子集日内振幅实查:机制=非W4对照子集(high-low)/prev_close与6921的W4子集并读防把差异当信号;34只分布,真实封板未核实。交付 research/helper/6927_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-18 23:19 大涨50池非W4子集34只日内振幅中位+9.36%区间0.00%~+19.85%且>=9%共19只,真实封板未核实,formal_pass=0（6927_task）
+6928. W4与非W4大涨子集振幅中位对照实查:机制=6921/6927对照汇总与6923日内对照并读;两子集振幅中位与>=9%计数,真实封板未核实。交付 research/helper/6928_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-18 23:19 W4振幅中位+9.31%且>=9%共9/16对非W4中位+9.36%且>=9%共19/34,真实封板未核实仅描述,formal_pass=0（6928_task）
+6929. 本批汇总:6925-6928打勾情况、过线候选状态(无则明说),更新DAILY。交付 research/helper/6929_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-18 23:19 6925-6928全打勾无新过线62/548/632纸面HOLD 0/30,DAILY已更新6712未收口,formal_pass=0（6929_task）
+
+## 续写 6930-6934(2026-12-18 23:19,晚间实查批;6712/6725等fetch-daily出现)
+6930. fetch-daily中间复查:机制=6745记延迟后防延迟运行漏记;只读list-runs,出现且完成才打勾6712/6725,延迟不判失败不手动触发,403/429停记。交付 research/helper/6930_task/(report.md+run.py+output.txt,按P2固定表)
+6931. W4观察16只振幅<9%逐只实查:机制=6926高振幅子集的对照子集供12-21观察;<9%逐只计数,纸面观察不下单,名称未核实。交付 research/helper/6931_task/(report.md+run.py+output.txt,按P2固定表)
+6932. 大涨50池非W4子集振幅>=9%逐只实查:机制=6927分布的高振幅子集逐只落盘防把振幅当信号;>=9%逐只,真实封板未核实。交付 research/helper/6932_task/(report.md+run.py+output.txt,按P2固定表)
+6933. 大涨50池全池日内振幅实查:机制=全池振幅与6928两子集对照并读核合计;50只分布与>=9%计数,真实封板未核实。交付 research/helper/6933_task/(report.md+run.py+output.txt,按P2固定表)
+6934. 本批汇总:6930-6933打勾情况、过线候选状态(无则明说),更新DAILY。交付 research/helper/6934_task/(report.md+run.py+output.txt,按P2固定表)
