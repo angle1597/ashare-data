@@ -1,0 +1,10 @@
+checked_at_beijing=2026-12-18 10:38-10:45
+workflow=crawl-auction schedule_cron_utc=["30 1 * * 1-5","30 8 * * 1-5"] beijing=["09:30 Mon-Fri","16:30 Mon-Fri"]
+workflow_dispatch_available=True concurrency_group=crawl-auction cancel_in_progress=false
+today=2026-12-18 Friday runs_today_in_latest5=0 latest_run_overall=crawl-ann 2026-12-17T16:59:26Z
+yesterday_crawl_auction id=50086698531 created_at=2026-12-17T15:19:09Z beijing=23:19 schedule_16:30_beijing delay_vs_08:30Z=6h49m conclusion=failure
+yesterday_auction_0930 id=50001184346 created_at=2026-12-17T07:29:40Z beijing=15:29 schedule_09:30_beijing delay_vs_01:30Z=5h59m conclusion=success
+diagnosis=cron表达式与时区换算无误(UTC 01:30=北京09:30);昨日两条同刻/同日schedule均延迟约6-7小时才创建,今日09:30主跑至10:38未出现与平台schedule延迟/丢弃相容,平台侧原因未核实
+fix_minimal=[1.不依赖GitHub schedule准点:外部定时(本地cron)在北京09:32/16:32用workflow_dispatch触发crawl-auction(upsert去重+concurrency组防重),schedule保留作兜底;2.避开整点/半点高峰分钟改33分仅为次要缓解不能解决小时级延迟;3.每日16:45后核对当日run created_at与资产dates,无run或dates未变厚即告警留痕;4.6540 fetch静默抹历史修复与触发修复同批做,否则触发越勤抹历史风险越大]
+action=diagnose_only_no_workflow_change_no_dispatch
+formal_pass=0
