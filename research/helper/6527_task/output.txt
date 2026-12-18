@@ -1,0 +1,12 @@
+ledger_source real_readonly hash_before 119bcbc0d4b71a36
+ledger_last 2026-12-16 rows 7
+scenario1_normal_HOLD new= 2026-12-18 today= 2026-12-18 ACCEPT append
+  would_append(in-memory copy only) 2026-12-18,,,,,未核实,HOLD_isST_amount缺口,0,dry-run集成测试行 counted=0 prefix_property= True
+scenario2_replay new= 2026-12-18 today= 2026-12-18 REJECT duplicate_date(replay/same-day-edit)
+scenario2b_replay_existing new= 2026-12-16 today= 2026-12-18 REJECT duplicate_date(replay/same-day-edit)
+  note: guard_6522_alone_on_12-17 = ACCEPT append <- hole closed by integrated 当日-only rule
+scenario3_backfill_blank_1217 new= 2026-12-17 today= 2026-12-18 REJECT backfill_past_day_not_today(6511当日append-only)
+real_ledger_hash_after 119bcbc0d4b71a36 unchanged= True
+copy_rows 8 real_rows 7
+integration_dry_run PASS 三场景:正常HOLD通过/重放拒绝/空白日回填拒绝;只打印+内存副本,真账本未写
+formal_pass=0
