@@ -7779,7 +7779,14 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 6709. 本批汇总：6705-6708打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6709_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 17:11 6705-6708全打勾无新过线62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（6709_task）
 ## 续写 6710-6714（2026-12-18 17:11，真实判定点后续批）
 6710. aucseries收盘段晚间补跑终查：机制=6705截至17:11无补跑须晚间终查防延迟运行漏记；实查crawl-auction后续运行与资产updated/size变化，仍无补跑则12-18收盘段定性永久缺失只留痕，403/429停记。交付 research/helper/6710_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 17:23 无补跑:crawl-auction今日仅14:52一次资产未变(1962693B)12-18收盘段缺失只留痕,formal_pass=0（6710_task）
-6711. 日线增量17:40后落盘三证终查：机制=6706未落盘须过判定点终查；查done=3446、主文件mtime、manifest 12-18记录三证齐全才算落盘，isST缺口增量如实记，超时停手则记续跑需求不代跑。交付 research/helper/6711_task/（report.md+run.py+output.txt，按P2固定表）
+6711. 日线增量17:40后落盘三证终查：机制=6706未落盘须过判定点终查；查done=3446、主文件mtime、manifest 12-18记录三证齐全才算落盘，isST缺口增量如实记，超时停手则记续跑需求不代跑。交付 research/helper/6711_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 17:36 三证齐全提前落盘done=3446主文件17:28追加3190行manifest17:29补记sha一致,isST缺口扩至25526不解封,formal_pass=0（6711_task）
 6712. fetch-daily今日18:30运行实查：机制=GitHub日线资产与本地增量双链须分别判定；18:30后查今日fetch-daily运行结论与daily_bs资产变厚，403/429停记。交付 research/helper/6712_task/（report.md+run.py+output.txt，按P2固定表）
 6713. 12-21次交易日预检汇总：机制=周末后首个交易日多线判定点须提前排表；汇总62落行P1/P2/P5、评分榜新版、竞价积累第3日、isST缺口四线判定点与时点，只排表不预判。交付 research/helper/6713_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 17:18 12-21四线判定排表完成评分榜09:05/竞价第3日/isST三证后/62落行16:40,6710-6712未到时点不提前判定,formal_pass=0（6713_task）
 6714. 本批汇总：6710-6713打勾情况、过线候选状态（无则明说），更新DAILY并在22:00前定稿。交付 research/helper/6714_task/（report.md+run.py+output.txt，按P2固定表）
+
+## 续写 6715-6719（2026-12-18 17:36，6712未到18:30时点先行批）
+6715. 12-18日线无行256只构成核查：机制=6711有行3190/宇宙3446须判无行是当日缺数还是陈旧代码；与12-17集合对账并查无行股最后有行日分布，只读不改宇宙。交付 research/helper/6715_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 17:40 无行256只与12-17同集164只从未有行92只长停/退市类有效分母3190稳定,formal_pass=0（6715_task）
+6716. DAILY定稿前未决项清单：机制=22:00定稿前须列6712/6714/62单写者授权/isST缺口四未决项与各自判定点，防定稿漏记；只列清单不预判。交付 research/helper/6716_task/（report.md+run.py+output.txt，按P2固定表）
+6717. 宇宙陈旧代码保留口径核查：机制=6715的164只从未有行代码须判是否退市保留防幸存者偏差；查代码段构成与主文件覆盖期关系，只核口径不清理宇宙。交付 research/helper/6717_task/（report.md+run.py+output.txt，按P2固定表）
+6718. aucseries第3日完整性判定规格冻结：机制=12-21竞价积累第3日须预先冻结开盘段行数/收盘段有无判定规格防事后改口径；只冻结规格不采集。交付 research/helper/6718_task/（report.md+run.py+output.txt，按P2固定表）
+6719. 本批汇总：6715-6718打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6719_task/（report.md+run.py+output.txt，按P2固定表）
