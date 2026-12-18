@@ -1,0 +1,16 @@
+supplement_append ACCEPT append
+prefix_property=True old_bytes=257 new_bytes=388
+ledger_written=checkpoint_ledger.csv rows=2 (first+supplement)
+first_row=2026-12-17,0,50,2026-12-14,2026-12-17,未核实,55,1,0,initial_row;count_only;returns_sealed_until_50
+supplement_row=2026-12-18,0,50,2026-12-14,2026-12-17,724/731,55,1,0,supplement_6531;judgeable_days_in_period=0;count_only;returns_sealed_until_50
+n_counted=0/50 isST_complete_days=724/731 judgeable_days_in_period=0 funnel=55/1/0
+return_fields=none (sealed until 50 per 6521)
+replay_existing REJECT duplicate_date(replay/same-day-edit)
+same_day_edit REJECT duplicate_date(replay/same-day-edit)
+backfill_blank_gap REJECT backfill_before_last_date(blank-HOLD-gap)
+future_date REJECT future_date
+before_decision_time REJECT before_decision_time
+valid_next ACCEPT append
+prefix_property=True old_bytes=388 new_bytes=446
+real_ledger_untouched_by_guard_tests=True
+formal_pass=0
