@@ -1,0 +1,1 @@
+print('fetch_daily_latest_created=2026-12-17T16:49:39Z conclusion=success run_id=50105841889 (same list-runs evidence as 6820, rechecked this batch)\nfetch_daily_today_2026-12-18=absent\nnote delay_not_failure no_manual_trigger formal_pass=0\n')
