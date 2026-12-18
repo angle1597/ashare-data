@@ -7738,8 +7738,14 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 6679. 本批汇总：6675-6678打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6679_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 14:50 6675-6678全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（6679_task）
 
 ## 续写 6680-6684（2026-12-18 14:50，判定链路修复续批）
-6680. 双时点对账INVALID处置合成演练：机制=6675对账INVALID须只留痕不补登记；合成演练登记单边/执行单边/补登记回填三情形守卫，副本只打印，未到16:40不预判。交付 research/helper/6680_task/（report.md+run.py+output.txt，按P2固定表）
-6681. STOP次查对账INVALID处置合成演练：机制=6676对账INVALID须只留痕不补复核；合成演练登记单边/复核单边/补复核回填三情形守卫，副本只打印，未到16:45不实查。交付 research/helper/6681_task/（report.md+run.py+output.txt，按P2固定表）
-6682. 冲突统计登记与统计行逐键对账合成校验：机制=6677登记须与统计行逐键对回防登记统计双账；合成校验登记键date+valid_n+invalid_n集合与统计键集合一致、任一单边多出INVALID，只打印不跑收益。交付 research/helper/6682_task/（report.md+run.py+output.txt，按P2固定表）
-6683. 评分榜次版登记去重守卫合成校验：机制=6678次版须登记防重放双计；冻结登记键date、重复登记拒绝、次版缺登记无效合成校验，副本只打印不采集。交付 research/helper/6683_task/（report.md+run.py+output.txt，按P2固定表）
-6684. 本批汇总：6680-6683打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6684_task/（report.md+run.py+output.txt，按P2固定表）
+6680. 双时点对账INVALID处置合成演练：机制=6675对账INVALID须只留痕不补登记；合成演练登记单边/执行单边/补登记回填三情形守卫，副本只打印，未到16:40不预判。交付 research/helper/6680_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 14:52 双时点对账INVALID处置合成8/8只留痕不补登记未到16:40不预判,formal_pass=0（6680_task）
+6681. STOP次查对账INVALID处置合成演练：机制=6676对账INVALID须只留痕不补复核；合成演练登记单边/复核单边/补复核回填三情形守卫，副本只打印，未到16:45不实查。交付 research/helper/6681_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 14:52 STOP次查对账INVALID处置合成8/8只留痕不补复核未到16:45不实查,formal_pass=0（6681_task）
+6682. 冲突统计登记与统计行逐键对账合成校验：机制=6677登记须与统计行逐键对回防登记统计双账；合成校验登记键date+valid_n+invalid_n集合与统计键集合一致、任一单边多出INVALID，只打印不跑收益。交付 research/helper/6682_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 14:52 冲突统计登记与统计行逐键对账合成8/8单边多出INVALID不跑收益,formal_pass=0（6682_task）
+6683. 评分榜次版登记去重守卫合成校验：机制=6678次版须登记防重放双计；冻结登记键date、重复登记拒绝、次版缺登记无效合成校验，副本只打印不采集。交付 research/helper/6683_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 14:52 评分榜次版登记去重合成8/8重复拒绝缺登记无效不采集,formal_pass=0（6683_task）
+6684. 本批汇总：6680-6683打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6684_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 14:52 6680-6683全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（6684_task）
+## 续写 6685-6689（2026-12-18 14:52，判定链路修复续批）
+6685. 双时点次日新行合法性合成校验：机制=6680 INVALID只留痕后次日新行须独立合法；合成校验新行键date+step未登记、时点∈{16:40,16:45}、INVALID日隔离，只打印，未到16:40不预判。交付 research/helper/6685_task/（report.md+run.py+output.txt，按P2固定表）
+6686. STOP次查新行合法性合成校验：机制=6681 INVALID只留痕后次查新行须独立合法；合成校验新行键line+review_date未登记、line∈{62,548,632}、INVALID日隔离，只打印，未到16:45不实查。交付 research/helper/6686_task/（report.md+run.py+output.txt，按P2固定表）
+6687. 冲突统计对账INVALID处置合成演练：机制=6682对账INVALID须只留痕不改数；合成演练登记单边/统计单边/改数回填三情形守卫，副本只打印不跑收益。交付 research/helper/6687_task/（report.md+run.py+output.txt，按P2固定表）
+6688. 评分榜次版登记与积累账本逐日对账合成校验：机制=6683登记须与账本逐日对回防登记账本双账；合成校验登记date集合与账本date集合一致、任一单边多出INVALID，副本只打印不采集。交付 research/helper/6688_task/（report.md+run.py+output.txt，按P2固定表）
+6689. 本批汇总：6685-6688打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6689_task/（report.md+run.py+output.txt，按P2固定表）
