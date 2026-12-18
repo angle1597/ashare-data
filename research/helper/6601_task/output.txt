@@ -1,0 +1,15 @@
+6601 synthetic drill: 62 ledger check FAIL handling
+ledger0 rows=1 hash_prefix=4ab784df60fd paper HOLD 0/30 (reference)
+---
+S1 FAIL-day trace append, ledger unchanged: PASS (expected PASS) - append check trace only, ledger unchanged - OK
+S2 next-day new check row: PASS (expected PASS) - append check trace only, ledger unchanged - OK
+S3 same-day replay check row: REJECT (expected REJECT) - same-day check row already exists: replay rejected - OK
+S4 backfill blank HOLD day / revise FAIL->PASS: REJECT (expected REJECT) - backfill/revise past date rejected (incl FAIL->PASS) - OK
+S4b revise FAIL date to all PASS: REJECT (expected REJECT) - same-day check row already exists: replay rejected - OK
+S5 manual ledger row edit, prefix broken: REJECT (expected REJECT) - ledger prefix broken: manual edit detected - OK
+S6 before 16:40 prejudge PASS: REJECT (expected REJECT) - before 16:40 prejudge PASS/FAIL rejected, only NA - OK
+S7 all-NA row before 16:40: PASS (expected PASS) - append check trace only, ledger unchanged - OK
+---
+SUMMARY synthetic 8/8 scenarios as expected
+ALL ASSERTIONS PASSED
+formal_pass=0 (synthetic guard drill, not a trading sample; today 16:40 check not yet due, no prejudge)
