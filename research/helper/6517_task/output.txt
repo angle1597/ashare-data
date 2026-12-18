@@ -1,0 +1,9 @@
+ledger /home/hatch/workspace/5611_task/paper_ledger.csv rows 7 last 2026-12-16 columns ['日期', '信号日', '代码', '名称', '入场价', '是否涨停买不进', '状态', '计入纸面计数', '备注']
+wiring script: workspace/6511_task dry-run logic -> append mode, single writer, date-level guard (reject any date already present, reject past/future, only today after decision time)
+wiring trigger: trading-day 16:40 (after 16:30 crawl), skip non-trading days via daily-bar date presence, not weekday guess
+wiring row: isST/amount gap unresolved -> HOLD blank candidate counted=0; resolved -> frozen 62 rule candidate row counted per spec; never backfill 2026-12-17/18 or any missed date
+wiring idempotence: append-if-absent by date; rerun same day = no-op; old bytes exact prefix of new file (preflight ledger guard)
+wiring failure trace: non-zero exit or missing daily bar -> write HOLD row if trading day confirmed else log line with reason, never silent skip
+wiring not done here: no cron/workflow changed by this item (checklist only)
+verdict: 62账本16:40接线最小清单已列(单写者/日期守卫/不回填/失败留痕)未改定时任务,formal_pass=0
+formal_pass=0
