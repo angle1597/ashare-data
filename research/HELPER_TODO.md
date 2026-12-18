@@ -8142,8 +8142,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 6969. 本批汇总:6965-6968打勾情况、过线候选状态(无则明说),更新DAILY。交付 research/helper/6969_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-19 00:35 6965-6968全打勾无新过线62/548/632纸面HOLD 0/30,DAILY已补记6712未收口,formal_pass=0（6969_task）
 
 ## 续写 6970-6974(2026-12-19 00:35,周末判定准备批;每项须能改标签/纸面计划/积累可信度)
-6970. fetch-daily完成收口复查:机制=6965已queued,完成才收口6712/6725;只读list-runs/get-run查50338218005结论,completed且success才核daily_bs资产变厚并打勾6712/6725,未完成记等待不判失败不手动触发,403/429停记。交付 research/helper/6970_task/(report.md+run.py+output.txt,按P2固定表)
-6971. 12-21三线判定日程冻结:机制=评分榜新版/W4判定/96项第3日同日冲突须事前定顺序;冻结时序与各自HOLD条件,任一缺数据只HOLD该线不连坐,合成演练不采集。交付 research/helper/6971_task/(report.md+run.py+output.txt,按P2固定表)
-6972. 92号计数账本入账格式冻结:机制=W4触发笔入92号50笔计数须防重复/漏记;冻结入账键(signal_date+code)与未触发不入账、重复入账拒绝,合成演练。交付 research/helper/6972_task/(report.md+run.py+output.txt,按P2固定表)
-6973. 96项第3日执行清单冻结:机制=6718规格须落成12-21可执行清单;冻结开盘段行数阈值判定/收盘段单列/计日更新三步与缺资产HOLD,合成演练不采集。交付 research/helper/6973_task/(report.md+run.py+output.txt,按P2固定表)
-6974. 本批汇总:6970-6973打勾情况、过线候选状态(无则明说),更新DAILY。交付 research/helper/6974_task/(report.md+run.py+output.txt,按P2固定表)
+6970. fetch-daily完成收口复查:机制=6965已queued,完成才收口6712/6725;只读list-runs/get-run查50338218005结论,completed且success才核daily_bs资产变厚并打勾6712/6725,未完成记等待不判失败不手动触发,403/429停记。交付 research/helper/6970_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-19 00:45 fetch-daily仍queued未完成,6712/6725不收口daily_bs未核实,formal_pass=0（6970_task）
+6971. 12-21三线判定日程冻结:机制=评分榜新版/W4判定/96项第3日同日冲突须事前定顺序;冻结时序与各自HOLD条件,任一缺数据只HOLD该线不连坐,合成演练不采集。交付 research/helper/6971_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-19 00:45 12-21三线时序冻结,单线缺数据只HOLD该线合成4/4,formal_pass=0（6971_task）
+6972. 92号计数账本入账格式冻结:机制=W4触发笔入92号50笔计数须防重复/漏记;冻结入账键(signal_date+code)与未触发不入账、重复入账拒绝,合成演练。交付 research/helper/6972_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-19 00:45 92号入账键冻结未触发不入账重复拒绝合成4/4,formal_pass=0（6972_task）
+6973. 96项第3日执行清单冻结:机制=6718规格须落成12-21可执行清单;冻结开盘段行数阈值判定/收盘段单列/计日更新三步与缺资产HOLD,合成演练不采集。交付 research/helper/6973_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-19 00:45 96项第3日三步清单冻结缺资产HOLD合成4/4,formal_pass=0（6973_task）
+6974. 本批汇总:6970-6973打勾情况、过线候选状态(无则明说),更新DAILY。交付 research/helper/6974_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-19 00:45 6970-6973全打勾无新过线6712/6725未收口,DAILY已补记,formal_pass=0（6974_task）
+
+## 续写 6975-6979(2026-12-19 00:45,周末判定准备批;每项须能改标签/纸面计划/积累可信度)
+6975. fetch-daily完成收口复查:机制=6970仍queued,完成才收口6712/6725;只读get-run查50338218005结论,completed且success才核daily_bs资产变厚并打勾6712/6725,未完成记等待不判失败不手动触发,403/429停记。交付 research/helper/6975_task/(report.md+run.py+output.txt,按P2固定表)
+6976. 12-21三线判定结果行格式冻结:机制=三线同日判定须可对账;冻结每线结果行(line/date/state/reason)与HOLD必带reason、RUN不得带HOLD reason,合成演练不采集。交付 research/helper/6976_task/(report.md+run.py+output.txt,按P2固定表)
+6977. 92号账本与W4判定行对账演练:机制=触发笔须与判定行逐键一致;合成判定行与账本对账,单边多出INVALID只留痕不改计数。交付 research/helper/6977_task/(report.md+run.py+output.txt,按P2固定表)
+6978. 96项计日与开盘段资产对账演练:机制=计日数须等于合格开盘段资产数;合成资产清单对账,收盘段不入计日、缺资产日不计。交付 research/helper/6978_task/(report.md+run.py+output.txt,按P2固定表)
+6979. 本批汇总:6975-6978打勾情况、过线候选状态(无则明说),更新DAILY。交付 research/helper/6979_task/(report.md+run.py+output.txt,按P2固定表)
