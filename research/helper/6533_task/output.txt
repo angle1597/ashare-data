@@ -1,0 +1,18 @@
+ledger_written=scoreboard_ledger.csv rows=3 (2 on-file + 1 missing)
+ledger_row=2026-12-16,2026-12-15,42,28,26,,在册,首版在册;无上一在册版,重叠不适用
+ledger_row=2026-12-17,,,,,,缺版,本地无此版,不补采不回填;T日/计数未核实留空
+ledger_row=2026-12-18,2026-12-17,50,42,36,1,在册,重叠600376首开股份;新增35退出25(对12-16版,间隔一版)
+edition_1216 rows=42 lt60=28 lt60_mainboard=26
+edition_1218 rows=50 lt60=42 lt60_mainboard=36
+edition_1217=missing_no_backfill
+overlap_vs_prev_onfile=1 code=600376 new=35 exited=25
+replay_existing_1218 REJECT duplicate_date(replay/same-day-edit)
+same_day_edit_1216 REJECT duplicate_date(replay/same-day-edit)
+backfill_missing_1217 REJECT missing_day_backfill(no-backfill)
+future_date_1221 REJECT future_date
+before_decision_time_1221 REJECT before_decision_time(edition-day ~09:00 board update)
+valid_next_1221 ACCEPT append
+prefix_property= True old_bytes= 364 new_bytes= 412
+note=guard tested on copy only; ledger file untouched by tests; daily appends must pass guard(), no in-place edit path
+use=exclusion_only_never_buy_signal returns_not_run
+formal_pass=0
