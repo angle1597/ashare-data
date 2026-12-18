@@ -7839,3 +7839,10 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 6752. isST缺口25526复算：机制=62/548/632解封只认point-in-time isST补齐；复算2026-12-09~12-18 isST空值逐日漏斗。交付 research/helper/6752_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 18:44 复算25526一致22336+3190 diff=0缺口未补继续HOLD纸面0/30,formal_pass=0（6752_task）
 6753. W4 12-21观察16只名单与触发价一页表复核：机制=周一09:25观察名单定版6727的16只、6742差1只603825 fail-closed；核计数/去重/触发价重算/603825不在表。交付 research/helper/6753_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 18:44 16只复核通过触发价逐只重算一致603825不在表内名称未核实纸面观察不下单,formal_pass=0（6753_task）
 6754. 本批汇总：6750-6753打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6754_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 18:44 6750-6753全打勾无新过线62/548/632纸面HOLD 0/30,DAILY已更新6745/6746待晚间,formal_pass=0（6754_task）
+
+## 续写 6755-6759（2026-12-18 18:47，晚间实查批；6745待21:00后、6746待其后）
+6755. 本地日线主文件完整性复核：机制=12-21判定分母依赖主文件未被改动；实查sha256/大小/总行/12-18行数/重复对manifest 12-18记录。交付 research/helper/6755_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 18:51 完整性PASS大小88247206B sha256与manifest一致总行2329189 12-18行3190重复0,formal_pass=0（6755_task）
+6756. gap增量与主文件12-18行逐字段对账：机制=增量落盘须与原始增量一致防追加错位；按symbol对账集合/OHLC/prev_close/volume/source。交付 research/helper/6756_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 18:51 对账3190/3190 mismatch全0 source全sina_kline,amount/isST/turnover全缺3190/3190,formal_pass=0（6756_task）
+6757. 12-18 prev_close与12-17 close连续性实查：机制=涨跌幅分母依赖prev_close正确；两日按symbol对账偏差分布并复核6721中位。交付 research/helper/6757_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 18:51 精确相等3190/3190偏差>0.001为0中位-0.357%复核6721,官方除权口径未核实,formal_pass=0（6757_task）
+6758. 今日全部workflow运行清单对账：机制=晚间收口前确认各定时链路有无新运行/失败防只盯fetch-daily漏记；只读list-runs+get-release,403/429停记不触发。交付 research/helper/6758_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 18:51 18:30后新运行0 fetch-daily今日排期未出现daily_bs195219878B未变6712/6725不打勾,formal_pass=0（6758_task）
+6759. 本批汇总：6755-6758打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6759_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 18:51 6755-6758全打勾无新过线62/548/632纸面HOLD 0/30,DAILY已更新6745/6746待晚间,formal_pass=0（6759_task）
