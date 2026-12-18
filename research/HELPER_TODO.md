@@ -7758,8 +7758,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 6694. 本批汇总：6690-6693打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6694_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 15:09 6690-6693全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（6694_task）
 
 ## 续写 6695-6699（2026-12-18 15:09，真实判定点实查批）
-6695. 16:40后62账本核对实查：机制=62纸面HOLD判定须以当日16:40核对行实查为准，合成守卫链到此收口；16:40前只报未到不预判，过点后按C1-C8核对真账本行数/哈希/有无12-18行，缺行只留痕不回填。交付 research/helper/6695_task/（report.md+run.py+output.txt，按P2固定表）
-6696. 16:45后96项/STOP首查实查：机制=竞价积累1/20与STOP判定须以当日资产实查为准；16:45前只报未到不实查，过点后查crawl-auction今日运行与aucseries_202612是否变厚，403/429停记不重试。交付 research/helper/6696_task/（report.md+run.py+output.txt，按P2固定表）
+6695. 16:40后62账本核对实查：机制=62纸面HOLD判定须以当日16:40核对行实查为准，合成守卫链到此收口；16:40前只报未到不预判，过点后按C1-C8核对真账本行数/哈希/有无12-18行，缺行只留痕不回填。交付 research/helper/6695_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 16:47 C2/C3/C5/C8 FAIL无12-18行账本7行末行12-16哈希未变只留痕不回填纸面HOLD 0/30,formal_pass=0（6695_task）
+6696. 16:45后96项/STOP首查实查：机制=竞价积累1/20与STOP判定须以当日资产实查为准；16:45前只报未到不实查，过点后查crawl-auction今日运行与aucseries_202612是否变厚，403/429停记不重试。交付 research/helper/6696_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 16:47 crawl-auction今日延迟success资产变厚2/20历史未抹96项差18日不可排期,formal_pass=0（6696_task）
 6697. 评分榜12-18版排除清单与今日纸面决策对账实查：机制=排除线只对当日版有效须与09:27/09:32纸面决策逐名对回；只读已落盘12-18版与决策记录，不采集新版、不改决策。交付 research/helper/6697_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 15:25 对账8/8:09:27空仓影子001201不在<60清单,09:32强制纸面002467在<60清单冲突标注真钱不碰,formal_pass=0（6697_task）
-6698. 16:30爬取后日线/isST缺口实查：机制=62/548/632解封只认point-in-time isST补齐实查；16:30前只报未到，过点后查日线最新日与2026-12-09~12-17缺口行数变化，无新源不重复验收。交付 research/helper/6698_task/（report.md+run.py+output.txt，按P2固定表）
-6699. 本批汇总：6695-6698打勾情况、过线候选状态（无则明说），更新DAILY并在22:00前定稿。交付 research/helper/6699_task/（report.md+run.py+output.txt，按P2固定表）
+6698. 16:30爬取后日线/isST缺口实查：机制=62/548/632解封只认point-in-time isST补齐实查；16:30前只报未到，过点后查日线最新日与2026-12-09~12-17缺口行数变化，无新源不重复验收。交付 research/helper/6698_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 16:47 日线仍最新12-17无12-18行isST缺口22336不变62/548/632不解封,formal_pass=0（6698_task）
+6699. 本批汇总：6695-6698打勾情况、过线候选状态（无则明说），更新DAILY并在22:00前定稿。交付 research/helper/6699_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 16:47 6695-6698实查毕无新过线62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（6699_task）
+
+## 续写 6700-6704（2026-12-18 16:47，真实判定点后续批）
+6700. aucseries 12-18行数偏少核查：机制=积累2/20后单日行数143175<12-17的222333须判完整性防残缺日计入20日；只读资产按code/时点计数对账，不改工作流，原因未核实明说。交付 research/helper/6700_task/（report.md+run.py+output.txt，按P2固定表）
+6701. 62账本12-18缺行FAIL修正队列登记：机制=6695 C2/C3/C5/C8 FAIL须入队防静默丢日；登记缺行日/守卫结论/单写者授权状态与次交易日落行前置清单，不回填12-17/12-18不手工改账。交付 research/helper/6701_task/（report.md+run.py+output.txt，按P2固定表）
+6702. 日线16:30爬取未落本地诊断：机制=6698日线停12-17须判爬取链路；实查fetch-daily今日运行与本地mtime/增量脚本状态，只诊断不改定时任务，403/429停记。交付 research/helper/6702_task/（report.md+run.py+output.txt，按P2固定表）
+6703. 96项积累2/20排期与STOP判定日重估：机制=变厚后须按交易日历重估满20日最早日；只算日历与差18日，不预判填充/滑点结论。交付 research/helper/6703_task/（report.md+run.py+output.txt，按P2固定表）
+6704. 本批汇总：6700-6703打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6704_task/（report.md+run.py+output.txt，按P2固定表）
