@@ -7820,8 +7820,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 6739. 本批汇总：6735-6738打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6739_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 18:07 6735-6738全打勾无新过线62/548/632纸面HOLD 0/30,DAILY已更新6712/6714/6725/6726/6729待18:30后,formal_pass=0（6739_task）
 
 ## 续写 6740-6744（2026-12-18 18:07，18:30后收口批）
-6740. 6712/6725收口实查：18:30后查fetch-daily今日运行与daily_bs资产变厚，延迟不等于失败，403/429停记；完成后打勾6712/6725。交付 research/helper/6740_task/（report.md+run.py+output.txt，按P2固定表）
+6740. 6712/6725收口实查：18:30后查fetch-daily今日运行与daily_bs资产变厚，延迟不等于失败，403/429停记；完成后打勾6712/6725。交付 research/helper/6740_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 18:31 18:30后实查fetch-daily今日运行未出现(最新仍12-17T16:49Z北京12-18 00:49 success)延迟不判失败,daily_bs资产195219878B updated北京12-18 04:57未变厚,无403/429,6712/6725待晚间复查不打勾,formal_pass=0（6740_task）
 6741. 6714/6726/6729收口：汇总6710-6713与6725-6728，DAILY 22:00前定稿；完成后打勾6714/6726/6729。交付 research/helper/6741_task/（report.md+run.py+output.txt，按P2固定表）
 6742. W4 17vs16差1只溯源：机制=6735未加isST_last差1只须判哪只；查isST_last逐只对账，PIT未核实明说，不扩围观察。交付 research/helper/6742_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 18:22 差1只=603825 isST_last=1@2026-12-08唯一非0,信号日PIT未核实fail-closed维持16只定版不扩围,formal_pass=0（6742_task）
 6743. 周末静默清单：机制=周末无判定点防逐轮重复；列12-21判定点与静默线，只排表。交付 research/helper/6743_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 18:22 周末静默8项+打破静默6类+12-21七判定点时序排表,isST三证钟点未核实,formal_pass=0（6743_task）
-6744. 本批汇总：6740-6743打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6744_task/（report.md+run.py+output.txt，按P2固定表）
+6744. 本批汇总：6740-6743打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6744_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 18:31 6740/6742/6743打勾6741待晚间复查,无新过线,62/548/632纸面HOLD 0/30,DAILY已更新待22:00前定稿,formal_pass=0（6744_task）
+
+## 续写 6745-6749（2026-12-18 18:31，晚间收口批）
+6745. fetch-daily晚间复查：机制=6740 18:30后今日运行未出现且上一运行延迟约6h19m，须晚间复查防延迟运行漏记；21:00后查今日fetch-daily运行结论与daily_bs资产变厚，仍未出现记延迟不判失败、不手动触发，403/429停记；出现且完成则打勾6712/6725。交付 research/helper/6745_task/（report.md+run.py+output.txt，按P2固定表）
+6746. DAILY 22:00前定稿收口：机制=定稿须汇总6710-6713/6725-6728/6740-6744并明说未决；6745后执行，可打勾者打勾6714/6726/6729/6741，未决项（fetch-daily延迟/62单写者授权/isST缺口25526/收盘段缺失）逐项留痕不预判。交付 research/helper/6746_task/（report.md+run.py+output.txt，按P2固定表）
+6747. 12-21评分榜新版采集预检清单：机制=排除线只对当日版有效须开盘前冻结采集与stale拒绝规格；只列09:05采集时点/版日期核对/<60主板计数/缺版HOLD字段，不采集不预判。交付 research/helper/6747_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 18:32 12-21评分榜预检5项冻结09:05采集版日期=当日stale整日拒绝缺版HOLD旧版禁用<60仅排除不采集,formal_pass=0（6747_task）
+6748. 62账本12-21落行前置复核：机制=6701/6707 P1/P2/P5阻断须次交易日前只读复核状态；查授权/单写者/isST三证状态，授权未到只留痕不落行不回填。交付 research/helper/6748_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 18:32 62落行前置复核P1/P2/P5仍阻断append_allowed=0授权未到只留痕不落行不回填纸面HOLD 0/30,formal_pass=0（6748_task）
+6749. 本批汇总：6745-6748打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6749_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 18:32 6747/6748打勾6745/6746待晚间,无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（6749_task）
