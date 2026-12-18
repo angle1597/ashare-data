@@ -1,0 +1,16 @@
+6602 评分榜12-21首采判定合并时序合成校验
+冻结: 09:00首采/10:30,13:30重试上限2次/15:00判定; 403停不重试; 过点回填REJECT
+账本: 在册/缺版行须与silent-review复核行一致; <60主板只排除不可跨日沿用; 12-17缺版不补
+副本只打印不采集
+------------------------------------------------------------------------
+[1] 首采成功->在册行: PASS ledger=present review=present (时序一致) 期望=PASS OK
+[2] 10:30重试成功->在册行: PASS ledger=present review=present (时序一致) 期望=PASS OK
+[3] 13:30重试成功->在册行: PASS ledger=present review=present (时序一致) 期望=PASS OK
+[4] 全失败->15:00缺版行: PASS ledger=missing review=missing (时序一致) 期望=PASS OK
+[5] 403->停且缺版判定: PASS ledger=missing review=missing (时序一致) 期望=PASS OK
+[6] 15:00后成功回填拒绝: REJECT ledger=None review=None (过点回填15:30>=15:00) 期望=REJECT OK
+[7] 判定前落缺版行拒绝(时序倒置): REJECT ledger=None review=None (判定前落缺版行10:30<15:00时序倒置) 期望=REJECT OK
+[8] 重试超2次拒绝: REJECT ledger=None review=None (重试超2次(3次)) 期望=REJECT OK
+------------------------------------------------------------------------
+汇总: 8/8 场景断言全过
+PASS
