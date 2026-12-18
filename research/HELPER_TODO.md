@@ -7811,3 +7811,17 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 6732. 62候选12-18影子漏斗：机制=解封前先知影子池是否枯竭；按冻结规则逐门漏斗，isST/amount缺失fail-closed，影子数仅观察不计纸面。交付 research/helper/6732_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 18:02 正式候选0只影子A∩C=221只仅观察纸面HOLD 0/30不变,formal_pass=0（6732_task）
 6733. fetch-daily/crawl-auction晚间预查：机制=6712须18:30后判定防延迟漏记；只读实查今日运行是否新出现，未出现不手动触发，403/429停记。交付 research/helper/6733_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 18:02 17:59预查fetch-daily未到点crawl-auction补跑未出现最新14:52 success无403/429,formal_pass=0（6733_task）
 6734. 本批汇总：6730-6733打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6734_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 18:02 6730-6733全打勾无新过线62/548/632纸面HOLD 0/30,DAILY已更新6725/6726/6729待18:30后,formal_pass=0（6734_task）
+
+## 续写 6735-6739（2026-12-18 18:07，18:30前实查批；6712/6714/6725/6726/6729待18:30后）
+6735. W4观察rp60与触发价分布复核：机制=12-21观察前复核原式候选rp60分布；只读落盘重算，isST非PIT未核实，纸面观察不下单。交付 research/helper/6735_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 18:07 未加isST_last得17只rp60中位0.3905与6727定版16只差1只差因未核实不扩围,formal_pass=0（6735_task）
+6736. 12-18尾部大跌构成实查：机制=尾部决定12-21风险分母；实查<=-9.8%/<=-5%家数对12-17，封板未核实。交付 research/helper/6736_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 18:07 12-18<=-9.8%13只<=-5%64只中位-0.357%,formal_pass=0（6736_task）
+6737. 12-18量能分布实查：机制=量能决定观察可信度；volume/前20日中位分布，amount全空明说。交付 research/helper/6737_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 18:07 量比中位0.762>=2倍221只<=0.5倍210只,formal_pass=0（6737_task）
+6738. fetch-daily 18:30前终预查：机制=6712判定防延迟漏记；只读list-runs，未出现不触发，403/429停记。交付 research/helper/6738_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 18:07 fetch-daily今日未出现最新auction-0930 success无403/429,formal_pass=0（6738_task）
+6739. 本批汇总：6735-6738打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6739_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 18:07 6735-6738全打勾无新过线62/548/632纸面HOLD 0/30,DAILY已更新6712/6714/6725/6726/6729待18:30后,formal_pass=0（6739_task）
+
+## 续写 6740-6744（2026-12-18 18:07，18:30后收口批）
+6740. 6712/6725收口实查：18:30后查fetch-daily今日运行与daily_bs资产变厚，延迟不等于失败，403/429停记；完成后打勾6712/6725。交付 research/helper/6740_task/（report.md+run.py+output.txt，按P2固定表）
+6741. 6714/6726/6729收口：汇总6710-6713与6725-6728，DAILY 22:00前定稿；完成后打勾6714/6726/6729。交付 research/helper/6741_task/（report.md+run.py+output.txt，按P2固定表）
+6742. W4 17vs16差1只溯源：机制=6735未加isST_last差1只须判哪只；查isST_last逐只对账，PIT未核实明说，不扩围观察。交付 research/helper/6742_task/（report.md+run.py+output.txt，按P2固定表）
+6743. 周末静默清单：机制=周末无判定点防逐轮重复；列12-21判定点与静默线，只排表。交付 research/helper/6743_task/（report.md+run.py+output.txt，按P2固定表）
+6744. 本批汇总：6740-6743打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6744_task/（report.md+run.py+output.txt，按P2固定表）
