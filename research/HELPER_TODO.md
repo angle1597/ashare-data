@@ -7605,8 +7605,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 6584. 本批汇总：6580-6583打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6584_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 11:40 6580-6583全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（6584_task）
 
 ## 续写 6585-6589（2026-12-18 11:40，判定链路修复续批）
-6585. 548/632模板定版号登记表：机制=两公告线备账版本可追溯须一处登记防占位复活；登记548（6573）与632（6580定版632-increase-template-v1）定版号/表头格式/占位作废清单并合成校验，只登记不接源。交付 research/helper/6585_task/（report.md+run.py+output.txt，按P2固定表）
-6586. 三线冲突归因账本行格式冻结：机制=6581等分归因须落行格式防事后改分；冻结冲突行字段（date/code/lines/归因分/仓位）与归因和=1校验并合成校验，只定格式不跑收益。交付 research/helper/6586_task/（report.md+run.py+output.txt，按P2固定表）
-6587. W4两账衔接键守卫合成校验：机制=6582衔接键COUNT累计=n_counted须守卫防双账漂移；合成校验n_counted≠COUNT累计拒绝落检查点行、相等放行、收益字段拒绝，只打印不改真账。交付 research/helper/6587_task/（report.md+run.py+output.txt，按P2固定表）
-6588. 六线静默表到期复核时点冻结：机制=6583静默防逐轮重复但须防永久遗忘；按各线触发事件冻结最迟复核时点（评分榜12-21/96项16:45后/548 2027-03备账等）成表，只列时点不实查。交付 research/helper/6588_task/（report.md+run.py+output.txt，按P2固定表）
-6589. 本批汇总：6585-6588打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6589_task/（report.md+run.py+output.txt，按P2固定表）
+6585. 548/632模板定版号登记表：机制=两公告线备账版本可追溯须一处登记防占位复活；登记548（6573）与632（6580定版632-increase-template-v1）定版号/表头格式/占位作废清单并合成校验，只登记不接源。交付 research/helper/6585_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 11:50 548/632定版号登记表冻结548-disclosure-template-v1与632-increase-template-v1占位632-ledger-v1作废跨线版本拒绝合成7/7未接源纸面0/30,formal_pass=0（6585_task）
+6586. 三线冲突归因账本行格式冻结：机制=6581等分归因须落行格式防事后改分；冻结冲突行字段（date/code/lines/归因分/仓位）与归因和=1校验并合成校验，只定格式不跑收益。交付 research/helper/6586_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 11:50 三线冲突归因行conflict-attr-v1冻结合成6/6等分和=1仓位1.0不叠加去重date+code,formal_pass=0（6586_task）
+6587. W4两账衔接键守卫合成校验：机制=6582衔接键COUNT累计=n_counted须守卫防双账漂移；合成校验n_counted≠COUNT累计拒绝落检查点行、相等放行、收益字段拒绝，只打印不改真账。交付 research/helper/6587_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 11:50 W4衔接键守卫合成7/7 n_counted≠COUNT累计拒绝收益字段拒绝现0=0一致,formal_pass=0（6587_task）
+6588. 六线静默表到期复核时点冻结：机制=6583静默防逐轮重复但须防永久遗忘；按各线触发事件冻结最迟复核时点（评分榜12-21/96项16:45后/548 2027-03备账等）成表，只列时点不实查。交付 research/helper/6588_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 11:50 六线静默到期复核表冻结6/6评分榜12-21 15:00/96项今日16:45后/548 2027-03-01只列时点不实查,formal_pass=0（6588_task）
+6589. 本批汇总：6585-6588打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6589_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 11:50 6585-6588全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（6589_task）
+
+## 续写 6590-6594（2026-12-18 11:50，判定链路修复续批）
+6590. 登记表与两模板表头逐字段对账：机制=6585登记表须与6568/6571模板原文一致防登记漂移；实读两模板报告表头与6585登记逐字段对账，差异逐项列明并合成校验，只对账不接源。交付 research/helper/6590_task/（report.md+run.py+output.txt，按P2固定表）
+6591. 冲突行与三线账本去重键衔接合成校验：机制=6586冲突行去重date+code须与6581三线去重(line,code,signal_date)衔接防双计；合成校验冲突行存在性与三线行数一致性、缺冲突行合并统计无效，只定衔接不跑收益。交付 research/helper/6591_task/（report.md+run.py+output.txt，按P2固定表）
+6592. W4检查点行字段白名单冻结：机制=6587守卫须配字段白名单防收益字段变体混入；按6526检查点字段冻结白名单与未知字段拒绝规则并合成校验，只打印不改真账。交付 research/helper/6592_task/（report.md+run.py+output.txt，按P2固定表）
+6593. 静默到期复核结果行格式冻结：机制=6588到期复核须留痕防顺延无据；冻结复核行字段（line/复核时点/触发有无/顺延至/依据）与顺延规则校验并合成校验，只定格式不实查。交付 research/helper/6593_task/（report.md+run.py+output.txt，按P2固定表）
+6594. 本批汇总：6590-6593打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6594_task/（report.md+run.py+output.txt，按P2固定表）
