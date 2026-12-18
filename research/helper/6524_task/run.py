@@ -1,0 +1,7 @@
+print("6520 done auc_vol=lots confirmed, matched_vol unit UNVERIFIED")
+print("6521 done count-only checkpoints every10/monthly, returns sealed to 50")
+print("6522 done 5 rejections + prefix property on copy")
+print("6523 done 12-18 scoreboard on disk 50 rows lt60_main=36, exclusion resumes")
+print("new_passing_candidate=none formal_pass=0 all")
+print("paper_62_548_632=HOLD 0/30")
+print("formal_pass=0")
