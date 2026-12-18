@@ -1,0 +1,51 @@
+HELPER 6730 12-18日线落盘数据质量实查
+数据: /home/hatch/workspace/data-3y/ashare_mainboard_daily_20231212_20261211.csv.gz
+机制: 12-21判定分母依赖落盘质量; 本项只查落盘质量, 不做策略回测
+全文件行数: 2329189
+列: ['date', 'code', 'symbol', 'open', 'high', 'low', 'close', 'volume', 'amount', 'prev_close', 'isST', 'turnover', 'source']
+date范围(字符串min/max): 2023-12-12 .. 2026-12-18
+
+== 漏斗 ==
+全文件 2329189 行
+2026-12-17: 3190 行 -> 唯一code 3190 -> OHLC违规any 0 -> volume<=0 0 -> amount空 3190 / turnover空 3190 / isST空 3190 / prev_close空 0
+2026-12-18: 3190 行 -> 唯一code 3190 -> OHLC违规any 0 -> volume<=0 0 -> amount空 3190 / turnover空 3190 / isST空 3190 / prev_close空 0
+
+== 对照 (2026-12-17 vs 2026-12-18) ==
+指标                             2026-12-17   2026-12-18     差(18-17)
+rows                                 3190         3190           +0
+unique_code                          3190         3190           +0
+dup_rows                                0            0           +0
+dup_codes                               0            0           +0
+extra_rows_beyond_first                 0            0           +0
+high_lt_max_oc                          0            0           +0
+low_gt_min_oc                           0            0           +0
+high_lt_low                             0            0           +0
+price_le0_any                           0            0           +0
+open_le0                                0            0           +0
+high_le0                                0            0           +0
+low_le0                                 0            0           +0
+close_le0                               0            0           +0
+open_missing                            0            0           +0
+high_missing                            0            0           +0
+low_missing                             0            0           +0
+close_missing                           0            0           +0
+ohlc_violation_any                      0            0           +0
+volume_le0                              0            0           +0
+volume_missing                          0            0           +0
+amount_missing                       3190         3190           +0
+amount_le0                              0            0           +0
+turnover_missing                     3190         3190           +0
+isST_missing                         3190         3190           +0
+prev_close_missing                      0            0           +0
+prev_close_le0                          0            0           +0
+2026-12-17 source构成: {'sina_kline': 3190}
+2026-12-17 isST构成: {'<空>': 3190}
+2026-12-18 source构成: {'sina_kline': 3190}
+2026-12-18 isST构成: {'<空>': 3190}
+
+== code集合差异 ==
+12-17 code数 3190, 12-18 code数 3190, 交集 3190, 仅12-17 0, 仅12-18 0
+仅12-17样本(前20): []
+仅12-18样本(前20): []
+2026-12-17 OHLC违规或volume<=0 样本行数 0
+2026-12-18 OHLC违规或volume<=0 样本行数 0
