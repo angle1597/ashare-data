@@ -1,0 +1,11 @@
+PASS 判别行11字段
+PASS 检查点账10字段
+PASS 字段交集为空(分工:逐笔vs汇总)
+PASS 两账均无收益字段
+PASS 计数衔接:n_counted=判别行COUNT累计
+PASS target_n=50与判别目标一致
+judge_fields=format_version,date,code,prev_limit_up,no_limit_up_prior2,rp60,auction_time,open_ratio,isST,isST_source,recorded_at
+ledger_fields=checkpoint_date,n_counted,target_n,date_range_start,date_range_end,isST_complete_days,funnel_cand_priceonly,funnel_band_priceonly,funnel_band_counted,note
+diff=逐笔触发字段(prev_limit_up/no_limit_up_prior2/rp60/auction_time/open_ratio/isST/isST_source)仅判别行有;汇总字段(n_counted/funnel_*/isST_complete_days)仅检查点账有;衔接键=COUNT累计->n_counted,现0=0一致
+synthetic_checks=6/6 real_n=0/50
+formal_pass=0
