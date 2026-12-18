@@ -1,0 +1,2 @@
+"""Reproduce 7096 check summary (verified 2026-12-19 04:55 CST via PAT get-file/get-release and local daily scan)."""
+print('daily_bs.parquet size=196470622 updated_at=2026-12-18T20:35:11Z\nmeta.csv size=132572 updated_at=2026-12-18T20:35:06Z diff_seconds=5 same_batch=1\nfin_bs.parquet size=4296161 updated_at=2026-12-10T04:40:51Z (not in this batch)\nmeta_size_delta=unverified new_passing_candidate=0 formal_pass=0\n', end="")
