@@ -1,0 +1,26 @@
+now 2026-12-18 16:57:13 CST formal_pass=0
+PAT list-runs rc 0
+PAT status 200
+ run auction-0930 50243565866 schedule completed success 2026-12-18T06:53:06Z -> 2026-12-18T06:54:36Z
+ run crawl-auction 50243461402 schedule completed success 2026-12-18T06:52:18Z -> 2026-12-18T06:56:37Z
+ run crawl-ann 50107888961 schedule completed success 2026-12-17T16:59:26Z -> 2026-12-17T17:00:09Z
+ run fetch-daily 50105841889 schedule completed success 2026-12-17T16:49:39Z -> 2026-12-17T20:57:27Z
+ run crawl-auction 50086698531 schedule completed failure 2026-12-17T15:19:09Z -> 2026-12-17T15:24:28Z
+local ashare_mainboard_daily_20231212_20261211.csv.gz size=88177328 mtime=2026-12-17 17:28:57 CST lines=-
+local manifest.md size=9983 mtime=2026-12-17 17:30:03 CST lines=-
+local gap_20261218.csv size=89489 mtime=2026-12-18 16:57:14 CST lines=1444
+local gap_20261218_done.txt size=13815 mtime=2026-12-18 16:57:14 CST lines=1535
+local gap_20261218_failures.txt size=0 mtime=2026-12-18 16:39:25 CST lines=0
+local gap_20261217.csv size=197320 mtime=2026-12-17 17:27:51 CST lines=3191
+bak-20261217 exists: False
+--- log tail ---
+progress 1000/3446 ok=1000 fail=0 rows=915 by_day={'2026-12-18': 915} elapsed=714s
+progress 1200/3446 ok=1200 fail=0 rows=1109 by_day={'2026-12-18': 1109} elapsed=843s
+progress 1400/3446 ok=1400 fail=0 rows=1309 by_day={'2026-12-18': 1309} elapsed=980s
+--- process ---
+root        3687  0.0  0.0   4340  3416 ?        S    08:39   0:00 /bin/bash --norc --noprofile -c umask 0007; export PYTHONPATH=/home/hatch/.local/lib/python3.12/site-packages; python3 ~/workspace/goals/goal/hidden_files/daily_increment_20261218.py 2>&1 | tee ~/workspace/goals/goal/hidden_files/daily-increment-2026-12-18.log; echo rc=${PIPESTATUS[0]}
+root        3688  0.3  0.5  65256 45012 ?        S    08:39   0:04 python3 /home/hatch/workspace/goals/goal/hidden_files/daily_increment_20261218.py
+daily_increment_20261218.py exists True mtime 2026-12-18 16:33:00 CST
+append_daily_20261218.py exists True mtime 2026-12-18 16:32:41 CST
+fetch-daily.yml schedule: cron 30 10 UTC = 18:30 CST (local clone, unverified vs remote)
+diagnosis: local increment in-progress, append not started; isST blank by design
