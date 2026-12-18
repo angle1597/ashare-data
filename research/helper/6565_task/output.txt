@@ -1,0 +1,35 @@
+6565 aucseries修复实施前检查表冻结 (只列清单, 不改源码工作流)
+机制: 96项积累依赖逐日追加upsert; 修复落地须防二次抹历史
+依据(6560): auction.py:95 upsert aucseries_{ym}.parquet keys=[date,code,time];
+  common.py:57-62 fetch_asset不查返回码/不存在与失败不区分/失败返回None;
+  publish --clobber common.py:75可抹史; common.py:83-89 concat+drop_duplicates keep=last;
+  资产aucseries_202612.parquet 1,190,430B仅2026-12-17单日积累1/20
+
+实施前检查表:
+  [C01] 授权门: 改源码须另行授权 | 通过: 已获明确授权且范围=本表C02-C04 | 失败处置: 未授权只列清单, 不动源码/工作流
+  [C02] 改动文件范围①: crawl/common.py fetch_asset (现57-62行) | 通过: 仅此处: 先查存在性/查返回码, 存在但失败抛错禁publish, 仅确认不存在从零, 403/429停手不重试 | 失败处置: 范围外改动剔除或重新授权
+  [C03] 改动文件范围②: crawl/common.py upsert 发布前守卫 (现83-89行concat+drop_duplicates keep=last不变) | 通过: 仅加: 合并日期集⊇旧日期集、行数不减断言, 漏斗打印; 断言失败中止不publish --clobber(现75行) | 失败处置: 守卫缺失/可绕过则不发布
+  [C04] 改动文件范围③(可选): 发布后回读 / dated备份 | 通过: 若启用须单独列明; 不启用不阻断C02-C03 | 失败处置: 可选失败打印告警, 不替代发布前守卫
+  [C05] 范围外禁改: crawl/auction.py:95 upsert调用与keys=[date,code,time]、工作流、数据格式 | 通过: diff核对无范围外文件/格式变化 | 失败处置: 出现范围外改动即停, 回滚后重审
+  [C06] 合成验收6场景复跑(实施后在测试资产注入) | 通过: 6/6 PASS: 见SCENARIOS | 失败处置: 任一FAIL禁上线, 修后全量复跑
+  [C07] 发布后dates只增不减核对 | 通过: 回读资产日期集⊇发布前旧日期集且行数不减, 漏斗日志留存 | 失败处置: 不符立即告警, 用dated备份/上一版回滚覆盖
+  [C08] 回滚预案 | 通过: 纯增守卫无格式变化, revert该提交即恢复; 已启用备份则可回滚资产 | 失败处置: 回滚后核对资产日期集与行数恢复
+  [C09] 积累进度基线核对 | 通过: 实施前记录资产aucseries_202612.parquet 1,190,430B仅2026-12-17单日1/20(6560已核实), 实施时以当时回读为准 | 失败处置: 基线对不上停手核查, 不从零覆盖
+
+合成验收6场景(实施后复跑清单):
+  S1 资产不存在首日
+  S2 存在下载成功追加
+  S3 存在下载失败中止历史不变
+  S4 合并行数倒退中止
+  S5 403停手
+  S6 429停手
+
+合成自检:
+  [PASS] 检查项编号唯一: n=9 ids=['C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C07', 'C08', 'C09']
+  [PASS] 场景齐全: required=6 present=6
+  [PASS] dates守卫-正常追加: ok=True 日期集⊇旧且行数不减, 允许publish
+  [PASS] dates守卫-丢日期拒绝: ok=False 丢历史日期['2026-12-16']拒绝publish
+  [PASS] dates守卫-行数倒退拒绝: ok=False 行数倒退old=100 merged=90拒绝publish
+  [PASS] dates守卫-首日从零: ok=True 日期集⊇旧且行数不减, 允许publish
+SELF-CHECK PASS: 检查表冻结自检通过 (未联网, 未改源码/工作流)
+formal_pass=0 (非交易项, 只列清单)
