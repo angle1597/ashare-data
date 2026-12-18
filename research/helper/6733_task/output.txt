@@ -1,0 +1,27 @@
+check_utc=2026-12-18 09:59:52 UTC
+check_beijing=2026-12-18 17:59:52 CST (UTC+8)
+command=python3 ~/workspace/custom-connectors/custom.github-pat/bin/gh_pat.py list-runs angle1597 ashare-data
+helper_exit=0
+api_status=200
+total_count=47
+returned_runs=5
+today_beijing=2026-12-18
+run[0] name=auction-0930 id=50243565866 run_number=5 event=schedule status=completed conclusion=success created_at_utc=2026-12-18T06:53:06Z created_beijing=2026-12-18 14:53:06 updated_beijing=2026-12-18 14:54:36 path=.github/workflows/auction-0930.yml
+run[1] name=crawl-auction id=50243461402 run_number=12 event=schedule status=completed conclusion=success created_at_utc=2026-12-18T06:52:18Z created_beijing=2026-12-18 14:52:18 updated_beijing=2026-12-18 14:56:37 path=.github/workflows/crawl-auction.yml
+run[2] name=crawl-ann id=50107888961 run_number=7 event=schedule status=completed conclusion=success created_at_utc=2026-12-17T16:59:26Z created_beijing=2026-12-18 00:59:26 updated_beijing=2026-12-18 01:00:09 path=.github/workflows/crawl-ann.yml
+run[3] name=fetch-daily id=50105841889 run_number=9 event=schedule status=completed conclusion=success created_at_utc=2026-12-17T16:49:39Z created_beijing=2026-12-18 00:49:39 updated_beijing=2026-12-18 04:57:27 path=.github/workflows/fetch-daily.yml
+run[4] name=crawl-auction id=50086698531 run_number=11 event=schedule status=completed conclusion=failure created_at_utc=2026-12-17T15:19:09Z created_beijing=2026-12-17 23:19:09 updated_beijing=2026-12-17 23:24:28 path=.github/workflows/crawl-auction.yml
+target=fetch-daily hits_in_returned=1 today_hits=1
+  hit name=fetch-daily id=50105841889 created_beijing=2026-12-18 00:49:39 status=completed conclusion=success
+target=crawl-auction hits_in_returned=2 today_hits=1
+  hit name=crawl-auction id=50243461402 created_beijing=2026-12-18 14:52:18 status=completed conclusion=success
+  hit name=crawl-auction id=50086698531 created_beijing=2026-12-17 23:19:09 status=completed conclusion=failure
+note=list-runs only returns recent runs (task says recent 5); absence in window != proof of no run today if window truncated
+get_file=.github/workflows/fetch-daily.yml exit=0
+  api_status=200
+  - cron: "30 10 * * 1-5"   # 北京 18:30 周一至周五
+get_file=.github/workflows/crawl-auction.yml exit=0
+  api_status=200
+  - cron: "30 1 * * 1-5"   # 北京 9:30 周一至周五（主跑：9:25 撮合刚结束即采）
+  - cron: "30 8 * * 1-5"   # 北京 16:30 周一至周五（补跑/校验：upsert 按 date+code 去重，重复跑安全）
+formal_pass=0
