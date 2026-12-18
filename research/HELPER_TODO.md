@@ -7507,8 +7507,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 6514. 本批汇总：6510-6513打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6514_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 09:35 6510-6513全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（6514_task）
 
 ## 续写 6515-6519（2026-12-18 09:35，判定链路修复续批）
-6515. aucseries竞价过程快照可用性判定：机制=09:25虚拟匹配价/量路径决定竞价填充代理；判定aucseries_202612字段（time/price/matched/unmatched）能否代理96项填充与滑点，能则预注册代理口径、不能明说卡点，不下载大文件先报口径。交付 research/helper/6515_task/（report.md+run.py+output.txt，按P2固定表）
-6516. W4判别50笔时限判定：机制=首板低开次日反包晚段衰减须及时判别；按6512速率0.387笔/日与isST缺口，判定50笔判别最早完成日与是否需降笔数门槛（只判定不改门槛）。交付 research/helper/6516_task/（report.md+run.py+output.txt，按P2固定表）
-6517. 62账本接线落地清单：机制=62纸面逐日留痕；列16:40落行接线所需最小改动（脚本位置/触发/幂等/失败留痕），只列清单不改定时任务。交付 research/helper/6517_task/（report.md+run.py+output.txt，按P2固定表）
-6518. 三候选纸面解封条件总表：机制=62/548/632公告/冷票重定价纸面验证；汇总三候选各自解封条件、最早日期、当前0/30状态成一表，未解封只报条件。交付 research/helper/6518_task/（report.md+run.py+output.txt，按P2固定表）
-6519. 本批汇总：6515-6518打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6519_task/（report.md+run.py+output.txt，按P2固定表）
+6515. aucseries竞价过程快照可用性判定：机制=09:25虚拟匹配价/量路径决定竞价填充代理；判定aucseries_202612字段（time/price/matched/unmatched）能否代理96项填充与滑点，能则预注册代理口径、不能明说卡点，不下载大文件先报口径。交付 research/helper/6515_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 09:35 aucseries字段齐全可代理96项预注册09:25前末快照口径单位节奏未核实,formal_pass=0（6515_task）
+6516. W4判别50笔时限判定：机制=首板低开次日反包晚段衰减须及时判别；按6512速率0.387笔/日与isST缺口，判定50笔判别最早完成日与是否需降笔数门槛（只判定不改门槛）。交付 research/helper/6516_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 09:35 W4判别50笔按0.387笔/日需约129交易日自isST解封起算最早约2027年中不降门槛,formal_pass=0（6516_task）
+6517. 62账本接线落地清单：机制=62纸面逐日留痕；列16:40落行接线所需最小改动（脚本位置/触发/幂等/失败留痕），只列清单不改定时任务。交付 research/helper/6517_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 09:35 62账本16:40接线最小清单已列单写者日期守卫不回填失败留痕未改定时任务,formal_pass=0（6517_task）
+6518. 三候选纸面解封条件总表：机制=62/548/632公告/冷票重定价纸面验证；汇总三候选各自解封条件、最早日期、当前0/30状态成一表，未解封只报条件。交付 research/helper/6518_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 09:35 三候选解封总表62/632待isST解封日未核实548待2027-04-01全纸面HOLD 0/30,formal_pass=0（6518_task）
+6519. 本批汇总：6515-6518打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6519_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 09:35 6515-6518全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（6519_task）
+
+## 续写 6520-6524（2026-12-18 09:35，判定链路修复续批）
+6520. aucseries单位与节奏源码核实：机制=竞价填充代理须知matched_vol单位与快照节奏；读仓库crawl/auction.py源码核实单位（股/手）、采样时刻与time>09:25行来源，6515未核实项逐一销账或明说。交付 research/helper/6520_task/（report.md+run.py+output.txt，按P2固定表）
+6521. W4判别中途报告节奏判定：机制=首板低开反包衰减判别周期长达约129交易日；判定中途只报计数进度不看收益的检查点（每10笔计数/月度），防中途调参。交付 research/helper/6521_task/（report.md+run.py+output.txt，按P2固定表）
+6522. 62账本日期守卫副本验收：机制=纸面账本append-only防回填；按6517清单在账本副本上测重放/同日改价/空白HOLD日回填/未来日/决策时点前五种拒绝，旧字节须为新文件精确前缀。交付 research/helper/6522_task/（report.md+run.py+output.txt，按P2固定表）
+6523. 评分榜12-18版盘后复查：机制=低分首板排除须逐日积累封板史；盘后实查本地有无12-18版落盘或完整分享URL，有则对账行数/<60主板计数，无则维持HOLD旧版禁用缺版不补。交付 research/helper/6523_task/（report.md+run.py+output.txt，按P2固定表）
+6524. 本批汇总：6520-6523打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6524_task/（report.md+run.py+output.txt，按P2固定表）
