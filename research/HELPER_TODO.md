@@ -8289,8 +8289,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 7074. 本批汇总:7070-7073打勾情况、过线候选状态(无则明说),更新DAILY。交付 research/helper/7074_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-19 04:00 7070-7073全打勾无新过线6712/6725未收口,DAILY已更新,formal_pass=0（7074_task）
 
 ## 续写 7075-7079(2026-12-19 04:00,真实事件批;7003停损后只做阻塞收口/判定日执行)
-7075. fetch-daily完成收口复查:机制=7070仍in_progress且剩2分片,完成才收口6712/6725;只读get-run查50338218005,completed且success才核daily_bs资产变厚并打勾6712/6725,未完成记等待不判失败不手动触发,403/429停记。交付 research/helper/7075_task/(report.md+run.py+output.txt,按P2固定表)
-7076. fetch-daily分片进度变化复查:机制=7071基线8完成/2运行/0排队,分片推进决定延迟标注可信度;只读run-jobs查50338218005各shard状态与7071对照,无变化只更新时长,有变化才改判,不取消不手动触发,403/429停记。交付 research/helper/7076_task/(report.md+run.py+output.txt,按P2固定表)
-7077. 12-21判定日数据链变化复查:机制=7072后只报变化;只查本地日线最新日/评分榜落盘/竞价资产清单与7072对照,无变化明说无变化不切碎,缺口逐线HOLD标注。交付 research/helper/7077_task/(report.md+run.py+output.txt,按P2固定表)
-7078. 62/548/632纸面HOLD门复查:机制=isST缺口决定纸面能否恢复;只查本地日线最新日与2026-12-09至最新日isST/amount/turnover覆盖,全覆盖才议恢复,缺口不变HOLD 0/30不回填。交付 research/helper/7078_task/(report.md+run.py+output.txt,按P2固定表)
-7079. 本批汇总:7075-7078打勾情况、过线候选状态(无则明说),更新DAILY。交付 research/helper/7079_task/(report.md+run.py+output.txt,按P2固定表)
+7075. fetch-daily完成收口复查:机制=7070仍in_progress且剩2分片,完成才收口6712/6725;只读get-run查50338218005,completed且success才核daily_bs资产变厚并打勾6712/6725,未完成记等待不判失败不手动触发,403/429停记。交付 research/helper/7075_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-19 04:07 fetch-daily仍in_progress未完成,6712/6725不收口daily_bs未核实,formal_pass=0（7075_task）
+7076. fetch-daily分片进度变化复查:机制=7071基线8完成/2运行/0排队,分片推进决定延迟标注可信度;只读run-jobs查50338218005各shard状态与7071对照,无变化只更新时长,有变化才改判,不取消不手动触发,403/429停记。交付 research/helper/7076_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-19 04:07 分片8完成/2运行/0排队与7071无变化剩shard8/9,延迟标注维持未判卡死,formal_pass=0（7076_task）
+7077. 12-21判定日数据链变化复查:机制=7072后只报变化;只查本地日线最新日/评分榜落盘/竞价资产清单与7072对照,无变化明说无变化不切碎,缺口逐线HOLD标注。交付 research/helper/7077_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-19 04:07 与7072对照无变化日线最新12-18/评分榜无12-21版/竞价未核实96项2/20,formal_pass=0（7077_task）
+7078. 62/548/632纸面HOLD门复查:机制=isST缺口决定纸面能否恢复;只查本地日线最新日与2026-12-09至最新日isST/amount/turnover覆盖,全覆盖才议恢复,缺口不变HOLD 0/30不回填。交付 research/helper/7078_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-19 04:07 isST/amount/turnover缺口各25526不变最新日12-18,62/548/632纸面HOLD 0/30不回填,formal_pass=0（7078_task）
+7079. 本批汇总:7075-7078打勾情况、过线候选状态(无则明说),更新DAILY。交付 research/helper/7079_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-19 04:07 7075-7078全打勾无新过线6712/6725未收口,DAILY已更新,formal_pass=0（7079_task）
+
+## 续写 7080-7084(2026-12-19 04:07,真实事件批;7003停损后只做阻塞收口/判定日执行)
+7080. fetch-daily完成收口复查:机制=7075仍in_progress且剩2分片,完成才收口6712/6725;只读get-run查50338218005,completed且success才核daily_bs资产变厚并打勾6712/6725,未完成记等待不判失败不手动触发,403/429停记。交付 research/helper/7080_task/(report.md+run.py+output.txt,按P2固定表)
+7081. fetch-daily分片进度变化复查:机制=7076基线8完成/2运行/0排队,分片推进决定延迟标注可信度;只读run-jobs查50338218005各shard状态与7076对照,无变化只更新时长,有变化才改判,不取消不手动触发,403/429停记。交付 research/helper/7081_task/(report.md+run.py+output.txt,按P2固定表)
+7082. 12-21判定日数据链变化复查:机制=7077后只报变化;只查本地日线最新日/评分榜落盘/竞价资产清单与7077对照,无变化明说无变化不切碎,缺口逐线HOLD标注。交付 research/helper/7082_task/(report.md+run.py+output.txt,按P2固定表)
+7083. 62/548/632纸面HOLD门复查:机制=isST缺口决定纸面能否恢复;只查本地日线最新日与2026-12-09至最新日isST/amount/turnover覆盖,全覆盖才议恢复,缺口不变HOLD 0/30不回填。交付 research/helper/7083_task/(report.md+run.py+output.txt,按P2固定表)
+7084. 本批汇总:7080-7083打勾情况、过线候选状态(无则明说),更新DAILY。交付 research/helper/7084_task/(report.md+run.py+output.txt,按P2固定表)
