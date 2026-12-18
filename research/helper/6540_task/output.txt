@@ -1,0 +1,24 @@
+release_tag=auction created_at=2026-12-10T19:04:40Z assets_returned=1000
+target_asset_count=1
+asset name=aucseries_202612.parquet size=1190430 created_at=2026-12-17T15:24:10Z updated_at=2026-12-17T15:24:11Z download_count=1
+non_bf_assets_in_returned_list=['aucseries_202612.parquet']
+note_assets_list_may_truncate_at_1000=unverified_total_count
+src .github/workflows/crawl-auction.yml:9: - cron: "30 1 * * 1-5"   # 北京 9:30 周一至周五（主跑：9:25 撮合刚结束即采）
+src .github/workflows/crawl-auction.yml:10: - cron: "30 8 * * 1-5"   # 北京 16:30 周一至周五（补跑/校验：upsert 按 date+code 去重，重复跑安全）
+src .github/workflows/crawl-auction.yml:13: concurrency: {group: crawl-auction, cancel-in-progress: false}
+src .github/workflows/crawl-auction.yml:24: - run: cd crawl && python auction.py
+src crawl/auction.py:92: out.append(upsert(TAG, f"{pref}auc_{ym}.parquet", g, ["date", "code"]))
+src crawl/auction.py:95: out.append(upsert(TAG, f"{pref}aucseries_{ym}.parquet", g, ["date", "code", "time"]))
+src crawl/auction.py:96: publish(TAG, out, "主板 09:25 正式撮合 + 竞价过程快照（含未匹配量）")
+src crawl/common.py:57: def fetch_asset(tag, name):
+src crawl/common.py:61: gh("release", "download", tag, "-p", name, "-D", DATA, "--clobber")
+src crawl/common.py:65: def publish(tag, files, note="auto data"):
+src crawl/common.py:75: r = gh("release", "upload", tag, *files[i:i + 20], "--clobber")
+src crawl/common.py:83: def upsert(tag, name, df, keys):
+src crawl/common.py:88: df = pd.concat([old, df], ignore_index=True)
+src crawl/common.py:89: df = df.drop_duplicates(keys, keep="last").reset_index(drop=True)
+logic fetch_existing=True concat_old_new=True dedup_keep_last=True publish_clobber=True fetch_checks_returncode=False
+verdict=append_upsert_by_design
+risk=fetch_asset_ignores_download_returncode_silent_fresh_start_then_clobber_wipes_history
+asset_content_days=1 (6535实查2026-12-17单日3179只末快照; 本项未重下parquet)
+formal_pass=0
