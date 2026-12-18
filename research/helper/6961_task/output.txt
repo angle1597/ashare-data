@@ -1,0 +1,12 @@
+HELPER 6961 crawl-auction 12-18失败运行只读诊断 run_id=50324228091 status=200
+job=run status=completed conclusion=failure started_at=2026-12-18T15:15:01Z completed_at=2026-12-18T15:19:33Z
+  step 1 Set up job status=completed conclusion=success
+  step 2 Run actions/checkout@v4 status=completed conclusion=success
+  step 3 Run actions/setup-python@v5 status=completed conclusion=success
+  step 4 Run pip install -q pandas pyarrow eltdx baostock status=completed conclusion=success
+  step 5 Run cd crawl && python auction.py status=completed conclusion=failure
+  step 9 Post Run actions/setup-python@v5 status=completed conclusion=skipped
+  step 10 Post Run actions/checkout@v4 status=completed conclusion=success
+  step 11 Complete job status=completed conclusion=success
+failed_steps=['Run cd crawl && python auction.py']
+只读诊断不改工作流不重跑;失败步决定12-18竞价日计入或作废见report,formal_pass=0
