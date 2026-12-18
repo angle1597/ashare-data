@@ -1,0 +1,25 @@
+format=w4-judge-v1 freeze_date=2026-12-18 band=[0.96,0.97] rp60<=0.5 hold=1d cost=0.005 target=50 synthetic_only=1 real_source=none
+fields=format_version,date,code,prev_limit_up,no_limit_up_prior2,rp60,auction_time,open_ratio,isST,isST_source,recorded_at
+case=band_in_mid_counts verdict=COUNT reason=in_band_trigger_judgeable count_seq=1 ledger_count=1/50 expect=COUNT PASS
+case=band_lo_edge_counts verdict=COUNT reason=in_band_trigger_judgeable count_seq=2 ledger_count=2/50 expect=COUNT PASS
+case=band_hi_edge_counts verdict=COUNT reason=in_band_trigger_judgeable count_seq=3 ledger_count=3/50 expect=COUNT PASS
+case=band_below_reject_count verdict=RECORD reason=out_of_band_count0 count_seq=None ledger_count=3/50 expect=RECORD PASS
+case=band_above_reject_count verdict=RECORD reason=out_of_band_count0 count_seq=None ledger_count=3/50 expect=RECORD PASS
+case=isST_missing_count0 verdict=RECORD reason=isST_missing_judgeable0_count0 count_seq=None ledger_count=3/50 expect=RECORD PASS
+case=isST_true_count0 verdict=RECORD reason=isST_true_excluded_count0 count_seq=None ledger_count=3/50 expect=RECORD PASS
+case=rp60_over_count0 verdict=RECORD reason=trigger_not_met_count0 count_seq=None ledger_count=3/50 expect=RECORD PASS
+case=prev_not_limit_count0 verdict=RECORD reason=trigger_not_met_count0 count_seq=None ledger_count=3/50 expect=RECORD PASS
+case=prior2_has_limit_count0 verdict=RECORD reason=trigger_not_met_count0 count_seq=None ledger_count=3/50 expect=RECORD PASS
+case=return_field_forbidden verdict=REJECT reason=forbidden_return_field:ret_1d count_seq=None ledger_count=3/50 expect=REJECT PASS
+case=exit_price_forbidden verdict=REJECT reason=forbidden_return_field:exit_price count_seq=None ledger_count=3/50 expect=REJECT PASS
+case=replay_duplicate verdict=REJECT reason=replay_duplicate_date_code count_seq=None ledger_count=3/50 expect=REJECT PASS
+case=backfill_le_freeze verdict=REJECT reason=backfill_date_le_freeze count_seq=None ledger_count=3/50 expect=REJECT PASS
+case=backfill_before_last verdict=REJECT reason=backfill_date_before_last count_seq=None ledger_count=3/50 expect=REJECT PASS
+case=backfill_recorded_late verdict=REJECT reason=backfill_recorded_at_ne_date count_seq=None ledger_count=3/50 expect=REJECT PASS
+case=missing_trigger_field verdict=REJECT reason=field_mismatch:missing=['rp60'] extra=[] count_seq=None ledger_count=3/50 expect=REJECT PASS
+case=isST_no_source_reject verdict=REJECT reason=isST_without_source count_seq=None ledger_count=3/50 expect=REJECT PASS
+funnel submitted=18 COUNT=3 RECORD_no_count=7 REJECT=8
+discrimination_count=3/50 returns_sealed=1 return_summary=FORBIDDEN_until_50
+checks 18/18 PASS
+real_judgeable_days=0 (isST缺口, 未接真源, 合成行不入真账)
+formal_pass=0
