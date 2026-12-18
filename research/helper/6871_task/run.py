@@ -1,0 +1,11 @@
+# 6871 W4观察16只代码段构成实查 — descriptive only, no orders, formal_pass=0
+import pandas as pd, collections
+f='/home/hatch/workspace/data-3y/ashare_mainboard_daily_20231212_20261211.csv.gz'
+df=pd.read_csv(f,dtype={'code':str},parse_dates=['date']); d=df[df.date=='2026-12-18'].copy(); d['ret']=d.close/d.prev_close-1
+print('rows',len(d),'isST_missing',int(d.isST.isna().sum()))
+codes=['000566','000572','000635','000955','002119','002163','002320','002617','002682','002693','002696','600396','603069','603163','603668','605188']
+print('w4_seg',collections.Counter(d[d.code.isin(codes)].code.str[:3]))
+for name,pool in [('up',d[d.ret>=0.098]),('down',d[d.ret<=-0.098]),('all',d)]:
+    print(name,len(pool),'lt5',int((pool.close<5).sum()),'lt3',int((pool.close<3).sum()))
+print('fetch_daily_latest=2026-12-17T16:49:39Z completed/success; 2026-12-18 absent in list-runs latest5 (status=200)')
+print('formal_pass=0')
