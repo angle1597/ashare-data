@@ -7480,7 +7480,7 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 
 ## 续写 6495-6499（2026-12-18 08:40，四线续批·判定收口）
 6495. 评分榜12-18版09:00后实采与对账：机制=低分首板后续买盘弱、排除避坑且须逐日积累封板史；09:00后按6100清单实采当日版落盘并对账行数/<60主板计数，未落盘维持HOLD旧版禁用、缺版不补，不再盘前重复实查。交付 research/helper/6495_task/（report.md+run.py+output.txt，按P2固定表）
-6496. 548新鲜披露源接通判定：机制=季报epsTTM负转正披露后重定价且58.48%披露在4月；实查本地爬虫/缓存有无pubDate>2026-11-02的fin_bs增量源，判定四月窗前纸面能否恢复，不能则明说HOLD至2027-04且停新鲜度重复项。交付 research/helper/6496_task/（report.md+run.py+output.txt，按P2固定表）
-6497. top20容量首板线收口判定：机制=容量首板梯队买盘延续才可能捕捉十日大涨；汇总500日分母系列证据，无前瞻收益证据则降级观察并停止分母比例续写，有则预注册唯一前瞻判别（入场/离场/成本/对照/分半）再测。交付 research/helper/6497_task/（report.md+run.py+output.txt，按P2固定表）
-6498. isST缺口回填源判定：机制=62/632纸面门依赖PIT isST；复核cninfo公告日≠生效日与Tencent amount探针证据，判定22336行缺口有无可核实PIT回填源，无则维持fail-closed HOLD并停逐轮重复实查、只在新数据源出现时重开。交付 research/helper/6498_task/（report.md+run.py+output.txt，按P2固定表）
+6496. 548新鲜披露源接通判定：机制=季报epsTTM负转正披露后重定价且58.48%披露在4月；实查本地爬虫/缓存有无pubDate>2026-11-02的fin_bs增量源，判定四月窗前纸面能否恢复，不能则明说HOLD至2027-04且停新鲜度重复项。交付 research/helper/6496_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 08:52 本地无pubDate>2026-11-02的fin_bs增量源,548纸面HOLD 0/30至2027-04停新鲜度重复项,formal_pass=0（6496_task）
+6497. top20容量首板线收口判定：机制=容量首板梯队买盘延续才可能捕捉十日大涨；汇总500日分母系列证据，无前瞻收益证据则降级观察并停止分母比例续写，有则预注册唯一前瞻判别（入场/离场/成本/对照/分半）再测。交付 research/helper/6497_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 08:52 top20容量首板67项全分母构成前瞻收益证据0项,降级观察停分母比例续写,formal_pass=0（6497_task）
+6498. isST缺口回填源判定：机制=62/632纸面门依赖PIT isST；复核cninfo公告日≠生效日与Tencent amount探针证据，判定22336行缺口有无可核实PIT回填源，无则维持fail-closed HOLD并停逐轮重复实查、只在新数据源出现时重开。交付 research/helper/6498_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 08:52 22336行缺口无可核实PIT回填源维持fail-closed HOLD 0/30停逐轮重复新源过2824验收才重开,formal_pass=0（6498_task）
 6499. 本批汇总：6495-6498打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6499_task/（report.md+run.py+output.txt，按P2固定表）
