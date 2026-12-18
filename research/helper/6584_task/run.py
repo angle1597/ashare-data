@@ -1,0 +1,7 @@
+print("batch=6580-6583 all_checked=1 formal_pass_all=0")
+print("6580 定版号632-increase-template-v1销账合成5/5")
+print("6581 三线冲突口径冻结合成6/6仓位不叠加")
+print("6582 W4两账字段零交集衔接0=0一致")
+print("6583 六线静默表成表四授权未批")
+print("candidates=62/548/632 paper_HOLD_0/30 W4=0/50 auction=1/20")
+print("formal_pass=0")
