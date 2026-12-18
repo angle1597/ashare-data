@@ -7781,5 +7781,5 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 6710. aucseries收盘段晚间补跑终查：机制=6705截至17:11无补跑须晚间终查防延迟运行漏记；实查crawl-auction后续运行与资产updated/size变化，仍无补跑则12-18收盘段定性永久缺失只留痕，403/429停记。交付 research/helper/6710_task/（report.md+run.py+output.txt，按P2固定表）
 6711. 日线增量17:40后落盘三证终查：机制=6706未落盘须过判定点终查；查done=3446、主文件mtime、manifest 12-18记录三证齐全才算落盘，isST缺口增量如实记，超时停手则记续跑需求不代跑。交付 research/helper/6711_task/（report.md+run.py+output.txt，按P2固定表）
 6712. fetch-daily今日18:30运行实查：机制=GitHub日线资产与本地增量双链须分别判定；18:30后查今日fetch-daily运行结论与daily_bs资产变厚，403/429停记。交付 research/helper/6712_task/（report.md+run.py+output.txt，按P2固定表）
-6713. 12-21次交易日预检汇总：机制=周末后首个交易日多线判定点须提前排表；汇总62落行P1/P2/P5、评分榜新版、竞价积累第3日、isST缺口四线判定点与时点，只排表不预判。交付 research/helper/6713_task/（report.md+run.py+output.txt，按P2固定表）
+6713. 12-21次交易日预检汇总：机制=周末后首个交易日多线判定点须提前排表；汇总62落行P1/P2/P5、评分榜新版、竞价积累第3日、isST缺口四线判定点与时点，只排表不预判。交付 research/helper/6713_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 17:18 12-21四线判定排表完成评分榜09:05/竞价第3日/isST三证后/62落行16:40,6710-6712未到时点不提前判定,formal_pass=0（6713_task）
 6714. 本批汇总：6710-6713打勾情况、过线候选状态（无则明说），更新DAILY并在22:00前定稿。交付 research/helper/6714_task/（report.md+run.py+output.txt，按P2固定表）
