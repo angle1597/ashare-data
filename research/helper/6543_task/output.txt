@@ -1,0 +1,21 @@
+ledger_base=research/helper/6533_task/scoreboard_ledger.csv rows=3 sha256=5812cf497e5db35dda069906e8544602f8e87dca8dd81ef1b615b5e682f167a6
+calendar=2026-12-19周六/2026-12-20周日非交易日不落行 首个适用版次日=2026-12-21周一(榜是否更新当日实查,未核实)
+scenarioA_onfile_1221 guard=ACCEPT append(S4)
+scenarioA_would_append=2026-12-21,<S2实查T日未核实>,<S3现算>,<S3现算>,<S3现算>,<S3对12-18版现算>,在册,"dry-run占位;真落行须09:00后采集现算,不手填"
+scenarioA_copy_rows=4 prefix_property=True old_bytes=364 copy_bytes=520
+scenarioA_replay_1221 REJECT duplicate_date(replay/same-day-edit,S4/S6)
+scenarioB_missing_1221 guard=ACCEPT append(S4)
+scenarioB_would_append=2026-12-21,,,,,,缺版,当日无版/采不到记时刻+原因(S7);不补采不回填不跨日沿用;排除线当日HOLD
+scenarioB_copy_rows=4 prefix_property=True
+scenarioB_backfill_1221_after_missing REJECT missing_day_backfill(no-backfill,S5/S6)
+replay_1218 REJECT duplicate_date(replay/same-day-edit,S4/S6)
+backfill_missing_1217 REJECT missing_day_backfill(no-backfill,S5/S6)
+weekend_1219 REJECT non_trading_day_weekend(S1)
+weekend_1220 REJECT non_trading_day_weekend(S1)
+future_1222 REJECT future_date(S6)
+before_0900_1221 REJECT before_decision_time(edition-day ~09:00 board update,S1/S6)
+true_ledger_sha256_before=5812cf497e5db35dda069906e8544602f8e87dca8dd81ef1b615b5e682f167a6
+true_ledger_sha256_after=5812cf497e5db35dda069906e8544602f8e87dca8dd81ef1b615b5e682f167a6 unchanged=True
+dry_run_only=True collection_not_run=True real_ledger_not_written=True cron_not_changed=True
+use=exclusion_only_never_buy_signal(S8) returns_not_run
+formal_pass=0
