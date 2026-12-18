@@ -1,0 +1,11 @@
+proposal=62账本16:40单写者落行接线(只提案不改定时任务不手工改账)
+gap_source=6547:无16:40定时任务/无cron正文提62账本/6511仅dry-run/6537仅核对标准
+trigger=每个交易日16:40 Asia/Shanghai(16:30日线爬虫后);非交易日不落行;16:40前守卫拒绝(6522/6532已验)
+writer=唯一单写者任务,跑6511 append模式脚本(6527守卫集成版);helper/ten-minute循环与人工只读,不得并行写账
+row_rule=isST缺口未解落HOLD空白行counted=0;缺口解封后按冻结62规则落候选行;日期级append-if-absent,已存在日期一律拒绝,不回填12-17及更早缺行
+idempotency=重放同日拒绝;旧字节为新文件精确前缀;落行后打印行内容+账本sha256前后值
+failure_trace=失败写当日日志(时刻/原因/账本哈希未变证明),次日不回填,纸面计数不推进
+acceptance=6537 C1-C8:12-18起首个交易日16:40后核对HOLD行存在/counted=0/前缀/重放拒绝,全过才算接线落地
+rollback=停用该单写者任务即回滚;已落行不删不改(append-only)
+decision_needed=新建16:40定时任务属改调度,须另行授权;本提案不执行
+formal_pass=0
