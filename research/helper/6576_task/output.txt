@@ -1,0 +1,9 @@
+S1版本一致计数 | PASS | verdict=COUNT counted 1->2 旧字节前缀不变=True 版本一致 632-ledger-v1
+S2版本不一致拒绝 | PASS | verdict=REJECT counted=1(不变) 字节不变=True 版本不一致 header=632-ledger-v0 template=632-ledger-v1
+S3旧版行不回填改写 | PASS | verdict=REJECT 旧字节前缀不变=True 全文不变=True 旧版行不回填改写(目标632-ledger-v1); 升版须另起新账本段, 旧段只读保留
+S4表头缺版本拒绝 | PASS | verdict=REJECT counted=1(不变) 字节不变=True 表头缺template_version
+S5版本空值拒绝 | PASS | verdict=REJECT 字节不变=True 表头缺template_version
+漏斗: 场景5 通过5 失败0
+合成只打印不接源; 632纸面0/30未接源; 模板真版本号未核实(待6571定版替换占位)
+SELF-CHECK PASS
+formal_pass=0
