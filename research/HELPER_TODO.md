@@ -8135,8 +8135,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 6964. 本批汇总:6960-6963打勾情况、过线候选状态(无则明说),更新DAILY。交付 research/helper/6964_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-19 00:24 6960-6963全打勾无新过线62/548/632纸面HOLD 0/30,DAILY已更新6712未收口,formal_pass=0（6964_task）
 
 ## 续写 6965-6969(2026-12-19 00:24,周末判定准备批;每项须能改标签/纸面计划/积累可信度)
-6965. fetch-daily周末收口复查:机制=6712/6725唯一未收口前置;只读list-runs,12-18的fetch-daily出现且完成才核daily_bs资产并打勾6712/6725,未出现记延迟不判失败不手动触发,403/429停记。交付 research/helper/6965_task/(report.md+run.py+output.txt,按P2固定表)
-6966. 96项2/20计数与收盘段缺失口径复核:机制=6961晚间补跑失败后须确认20日判定的计日口径不被收盘段缺失污染;只读核对6700开盘段计日依据与6718第3日规格,收盘段缺失只标注不改计日,原因未核实明说。交付 research/helper/6966_task/(report.md+run.py+output.txt,按P2固定表)
-6967. W4 12-21判定数据源预检:机制=判定行6962的open_1221来源链须事前确认防判定日无数;只查本地日线最新日/16只12-18收盘齐全与增量链路状态,缺链则判定HOLD口径预先写明,不采集不下单。交付 research/helper/6967_task/(report.md+run.py+output.txt,按P2固定表)
-6968. 62/548/632纸面HOLD周末门复查:机制=isST缺口决定纸面能否恢复;只查本地日线最新日与2026-12-09至12-18 isST/amount/turnover覆盖行数,全覆盖才议恢复,缺口不变则HOLD 0/30不回填。交付 research/helper/6968_task/(report.md+run.py+output.txt,按P2固定表)
-6969. 本批汇总:6965-6968打勾情况、过线候选状态(无则明说),更新DAILY。交付 research/helper/6969_task/(report.md+run.py+output.txt,按P2固定表)
+6965. fetch-daily周末收口复查:机制=6712/6725唯一未收口前置;只读list-runs,12-18的fetch-daily出现且完成才核daily_bs资产并打勾6712/6725,未出现记延迟不判失败不手动触发,403/429停记。交付 research/helper/6965_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-19 00:35 fetch-daily已出现(run50338218005)但queued未完成,不核daily_bs不打勾6712/6725未核实不手动触发,formal_pass=0（6965_task）
+6966. 96项2/20计数与收盘段缺失口径复核:机制=6961晚间补跑失败后须确认20日判定的计日口径不被收盘段缺失污染;只读核对6700开盘段计日依据与6718第3日规格,收盘段缺失只标注不改计日,原因未核实明说。交付 research/helper/6966_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-19 00:35 计日只认开盘段收盘段缺失只标注不改计日,96项2/20不变原因未核实,formal_pass=0（6966_task）
+6967. W4 12-21判定数据源预检:机制=判定行6962的open_1221来源链须事前确认防判定日无数;只查本地日线最新日/16只12-18收盘齐全与增量链路状态,缺链则判定HOLD口径预先写明,不采集不下单。交付 research/helper/6967_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-19 00:35 本地最新日12-18且W4观察16只收盘齐全16/16,open_1221缺任一整批HOLD不下单,formal_pass=0（6967_task）
+6968. 62/548/632纸面HOLD周末门复查:机制=isST缺口决定纸面能否恢复;只查本地日线最新日与2026-12-09至12-18 isST/amount/turnover覆盖行数,全覆盖才议恢复,缺口不变则HOLD 0/30不回填。交付 research/helper/6968_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-19 00:35 isST/amount/turnover缺口各25526不变最新日12-18,62/548/632纸面HOLD 0/30不回填,formal_pass=0（6968_task）
+6969. 本批汇总:6965-6968打勾情况、过线候选状态(无则明说),更新DAILY。交付 research/helper/6969_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-19 00:35 6965-6968全打勾无新过线62/548/632纸面HOLD 0/30,DAILY已补记6712未收口,formal_pass=0（6969_task）
+
+## 续写 6970-6974(2026-12-19 00:35,周末判定准备批;每项须能改标签/纸面计划/积累可信度)
+6970. fetch-daily完成收口复查:机制=6965已queued,完成才收口6712/6725;只读list-runs/get-run查50338218005结论,completed且success才核daily_bs资产变厚并打勾6712/6725,未完成记等待不判失败不手动触发,403/429停记。交付 research/helper/6970_task/(report.md+run.py+output.txt,按P2固定表)
+6971. 12-21三线判定日程冻结:机制=评分榜新版/W4判定/96项第3日同日冲突须事前定顺序;冻结时序与各自HOLD条件,任一缺数据只HOLD该线不连坐,合成演练不采集。交付 research/helper/6971_task/(report.md+run.py+output.txt,按P2固定表)
+6972. 92号计数账本入账格式冻结:机制=W4触发笔入92号50笔计数须防重复/漏记;冻结入账键(signal_date+code)与未触发不入账、重复入账拒绝,合成演练。交付 research/helper/6972_task/(report.md+run.py+output.txt,按P2固定表)
+6973. 96项第3日执行清单冻结:机制=6718规格须落成12-21可执行清单;冻结开盘段行数阈值判定/收盘段单列/计日更新三步与缺资产HOLD,合成演练不采集。交付 research/helper/6973_task/(report.md+run.py+output.txt,按P2固定表)
+6974. 本批汇总:6970-6973打勾情况、过线候选状态(无则明说),更新DAILY。交付 research/helper/6974_task/(report.md+run.py+output.txt,按P2固定表)
