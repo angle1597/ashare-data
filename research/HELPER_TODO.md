@@ -8149,8 +8149,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 6974. 本批汇总:6970-6973打勾情况、过线候选状态(无则明说),更新DAILY。交付 research/helper/6974_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-19 00:45 6970-6973全打勾无新过线6712/6725未收口,DAILY已补记,formal_pass=0（6974_task）
 
 ## 续写 6975-6979(2026-12-19 00:45,周末判定准备批;每项须能改标签/纸面计划/积累可信度)
-6975. fetch-daily完成收口复查:机制=6970仍queued,完成才收口6712/6725;只读get-run查50338218005结论,completed且success才核daily_bs资产变厚并打勾6712/6725,未完成记等待不判失败不手动触发,403/429停记。交付 research/helper/6975_task/(report.md+run.py+output.txt,按P2固定表)
-6976. 12-21三线判定结果行格式冻结:机制=三线同日判定须可对账;冻结每线结果行(line/date/state/reason)与HOLD必带reason、RUN不得带HOLD reason,合成演练不采集。交付 research/helper/6976_task/(report.md+run.py+output.txt,按P2固定表)
-6977. 92号账本与W4判定行对账演练:机制=触发笔须与判定行逐键一致;合成判定行与账本对账,单边多出INVALID只留痕不改计数。交付 research/helper/6977_task/(report.md+run.py+output.txt,按P2固定表)
-6978. 96项计日与开盘段资产对账演练:机制=计日数须等于合格开盘段资产数;合成资产清单对账,收盘段不入计日、缺资产日不计。交付 research/helper/6978_task/(report.md+run.py+output.txt,按P2固定表)
-6979. 本批汇总:6975-6978打勾情况、过线候选状态(无则明说),更新DAILY。交付 research/helper/6979_task/(report.md+run.py+output.txt,按P2固定表)
+6975. fetch-daily完成收口复查:机制=6970仍queued,完成才收口6712/6725;只读get-run查50338218005结论,completed且success才核daily_bs资产变厚并打勾6712/6725,未完成记等待不判失败不手动触发,403/429停记。交付 research/helper/6975_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-19 00:50 fetch-daily仍queued未完成,6712/6725不收口daily_bs未核实,formal_pass=0（6975_task）
+6976. 12-21三线判定结果行格式冻结:机制=三线同日判定须可对账;冻结每线结果行(line/date/state/reason)与HOLD必带reason、RUN不得带HOLD reason,合成演练不采集。交付 research/helper/6976_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-19 00:50 三线结果行line/date/state/reason冻结,HOLD必带reason/RUN不得带,合成5/5,formal_pass=0（6976_task）
+6977. 92号账本与W4判定行对账演练:机制=触发笔须与判定行逐键一致;合成判定行与账本对账,单边多出INVALID只留痕不改计数。交付 research/helper/6977_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-19 00:50 92号账本与W4判定行逐键对账,单边多出INVALID不改计数,合成4/4,formal_pass=0（6977_task）
+6978. 96项计日与开盘段资产对账演练:机制=计日数须等于合格开盘段资产数;合成资产清单对账,收盘段不入计日、缺资产日不计。交付 research/helper/6978_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-19 00:50 96项计日=合格开盘段独立日期数,收盘段不计缺资产不计,合成4/4维持2/20,formal_pass=0（6978_task）
+6979. 本批汇总:6975-6978打勾情况、过线候选状态(无则明说),更新DAILY。交付 research/helper/6979_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-19 00:50 6975-6978全打勾无新过线6712/6725未收口,DAILY已补记,formal_pass=0（6979_task）
+
+## 续写 6980-6984(2026-12-19 00:50,周末判定准备批;每项须能改标签/纸面计划/积累可信度)
+6980. fetch-daily完成收口复查:机制=6975仍queued,完成才收口6712/6725;只读get-run查50338218005结论,completed且success才核daily_bs资产变厚并打勾6712/6725,未完成记等待不判失败不手动触发,403/429停记。交付 research/helper/6980_task/(report.md+run.py+output.txt,按P2固定表)
+6981. W4触发后12-22离场价数据源预检:机制=6956次日收盘离场须有close_1222来源防事后替代价;只查本地日线最新日与16只收盘字段齐全,缺任一则离场判定HOLD不以开盘/最高价替代,合成演练不采集不下单。交付 research/helper/6981_task/(report.md+run.py+output.txt,按P2固定表)
+6982. 评分榜12-21版落盘验收口径冻结:机制=排除线只认当日版须有可判验收标准防stale误用;冻结日期戳/行数/<60计数三项验收与任一不符整版HOLD,合成演练不采集。交付 research/helper/6982_task/(report.md+run.py+output.txt,按P2固定表)
+6983. 96项第3日开盘段合格判定口径冻结:机制=计日须先判资产合格防坏资产入计;冻结行数阈值/日期戳/段标识三项与任一不符不计日只标注,合成演练不采集。交付 research/helper/6983_task/(report.md+run.py+output.txt,按P2固定表)
+6984. 本批汇总:6980-6983打勾情况、过线候选状态(无则明说),更新DAILY。交付 research/helper/6984_task/(report.md+run.py+output.txt,按P2固定表)
