@@ -1,0 +1,8 @@
+aucseries_202612 size 1190430 updated 2026-12-17T15:24:11Z date_max 2026-12-17 time_range 09:15:00..15:00:00
+columns ['date', 'code', 'time', 'price', 'matched_vol', 'unmatched_vol', 'unmatched_dir']
+prereg_proxy fill_proxy = last snapshot <=09:25:00 matched_vol = auction matched volume proxy
+prereg_proxy price_proxy = last snapshot <=09:25:00 price = virtual match/open proxy
+prereg_proxy imbalance = unmatched_vol x unmatched_dir at <=09:25:00 = residual buy/sell pressure
+caveats: snapshot cadence/row counts unverified (no local parquet engine); time max 15:00:00 suggests rows beyond auction window exist, MUST filter time<=09:25:00; matched_vol unit (shares vs lots) unverified; formal auc_202612 still unverified (6510), proxy != formal match
+verdict: aucseries字段齐全可代理96项填充/滑点,预注册口径=09:25前最后一快照price/matched_vol/unmatched,单位与节奏未核实
+formal_pass=0
