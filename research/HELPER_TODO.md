@@ -7867,3 +7867,10 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 6772. 12-18二十日新高新低实查：机制=新高新低供12-21观察背景；收盘对前19日高低计数，封板未核实。交付 research/helper/6772_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 19:17 共同样本3190只20日新高88只新低72只仅描述不追,formal_pass=0（6772_task）
 6773. 12-18 MA20宽度实查：机制=中期位置与单日转弱并读；收盘对MA20计数与偏离中位。交付 research/helper/6773_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 19:17 >MA20有1949只<MA20有1239只偏离中位+0.827%仅描述,formal_pass=0（6773_task）
 6774. 本批汇总：6770-6773打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6774_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 19:17 6770-6773全打勾无新过线62/548/632纸面HOLD 0/30,DAILY已更新6745/6746待晚间,formal_pass=0（6774_task）
+
+## 续写 6775-6779（2026-12-18 19:28，晚间实查批；6745待21:00后、6746待其后）
+6775. fetch-daily中间复查：机制=6745待21:00防提前出现漏记；只读list-runs，延迟不判失败不手动触发，403/429停记。交付 research/helper/6775_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 19:28 今日fetch-daily仍未出现最新2026-12-17T16:49:39Z success,6712/6725不打勾21:00的6745不变,formal_pass=0（6775_task）
+6776. 12-18 MA5/MA10宽度实查：机制=短线宽度与6773的MA20并读判转弱层级；落盘3190只计数与偏离中位，isST缺失仅描述。交付 research/helper/6776_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 19:28 >MA5仅694只<MA5有2485只偏离中位-0.933%>MA10有1370只短线转弱仅描述,formal_pass=0（6776_task）
+6777. 12-18六十日相对位置分布实查：机制=rp60全市场分布供12-21观察背景；(close-60日最低)/(60日最高-最低)计数，isST缺失仅描述。交付 research/helper/6777_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 19:28 rp60中位0.2577样本3188只≤0.5有2471只≥0.8仅162只全市场偏低位仅描述,formal_pass=0（6777_task）
+6778. 12-18十日涨幅分布实查：机制=大涨池规模决定追高陷阱口径；十日涨幅分布与≥30%/≥50%计数，名称未核实不追。交付 research/helper/6778_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 19:28 十日中位+2.168%≥30%仅30只≥50%仅8只大涨池薄不追,formal_pass=0（6778_task）
+6779. 本批汇总：6775-6778打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6779_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 19:28 6775-6778全打勾无新过线62/548/632纸面HOLD 0/30,DAILY已更新6745/6746待晚间,formal_pass=0（6779_task）
