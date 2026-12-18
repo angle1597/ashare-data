@@ -7790,3 +7790,17 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 6717. 宇宙陈旧代码保留口径核查：机制=6715的164只从未有行代码须判是否退市保留防幸存者偏差；查代码段构成与主文件覆盖期关系，只核口径不清理宇宙。交付 research/helper/6717_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 17:36 陈旧代码164只老主板段保留不清理漏斗双分母3446/3190,formal_pass=0（6717_task）
 6718. aucseries第3日完整性判定规格冻结：机制=12-21竞价积累第3日须预先冻结开盘段行数/收盘段有无判定规格防事后改口径；只冻结规格不采集。交付 research/helper/6718_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 17:36 第3日规格冻结开盘>=100000行阈值合成4/4事后不改,formal_pass=0（6718_task）
 6719. 本批汇总：6715-6718打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6719_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 17:36 6715-6718全打勾无新过线62/548/632纸面HOLD 0/30,DAILY已更新6712/6714待18:30后,formal_pass=0（6719_task）
+
+## 续写 6720-6724（2026-12-18 17:41，12-18落盘实查批；6712/6714待18:30后）
+6720. 12-18 top20落盘复核：机制=top20学习环须以落盘收盘价复核15:35新浪快照；按12-04基期重算gain10漏斗并对快照top20，只复核不追高。交付 research/helper/6720_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 17:41 落盘top20与15:35快照20/20同集同序前三000721/002467/002268,formal_pass=0（6720_task）
+6721. 12-18市场宽度实查：机制=宽度决定12-21判定分母；实查涨跌家数/中位/>=9.8%家数并对12-17，封板未核实明说。交付 research/helper/6721_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 17:41 涨1148跌1871中位-0.357%大涨50家宽度弱于12-17,formal_pass=0（6721_task）
+6722. W4 12-21观察候选漏斗：机制=观察须开盘前列候选；12-18>=9.8%且前2日无、pos60两时点口径并列，纸面观察不下单。交付 research/helper/6722_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 17:41 漏斗50→39pos60@12-17口径24只@12-18口径16只时点未核实,formal_pass=0（6722_task）
+6723. fetch-daily延迟与6712判定点：机制=18:30判定须先核真实延迟；实读workflow cron与上一运行created，未到点不判。交付 research/helper/6723_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 17:41 cron北京18:30上一运行延迟约6h19m6712未到点,formal_pass=0（6723_task）
+6724. 本批汇总：6720-6723打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6724_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 17:41 6720-6723全打勾无新过线62/548/632纸面HOLD 0/30,DAILY已更新6712/6714待18:30后,formal_pass=0（6724_task）
+
+## 续写 6725-6729（2026-12-18 17:41，18:30后收口批）
+6725. 6712收口：18:30后实查fetch-daily今日运行与daily_bs资产变厚，延迟数小时不等于失败，403/429停记；完成后打勾6712。交付 research/helper/6725_task/（report.md+run.py+output.txt，按P2固定表）
+6726. 6714收口：6712后汇总6710-6713并DAILY 22:00前定稿；完成后打勾6714。交付 research/helper/6726_task/（report.md+run.py+output.txt，按P2固定表）
+6727. W4 pos60时点口径溯源：机制=6722两口径24/16差8只须查原W4定义时点防12-21事后挑；只查既有报告/脚本定义，查不到明说未核实并双口径记录。交付 research/helper/6727_task/（report.md+run.py+output.txt，按P2固定表）
+6728. 12-21开盘观察单冻结：机制=6722候选+评分榜新版+竞价第3日三判定同晨须一页时序；只列时点与记录字段不预判不下单。交付 research/helper/6728_task/（report.md+run.py+output.txt，按P2固定表）
+6729. 本批汇总：6725-6728打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6729_task/（report.md+run.py+output.txt，按P2固定表）
