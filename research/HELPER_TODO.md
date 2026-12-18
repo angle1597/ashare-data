@@ -7633,8 +7633,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 6604. 本批汇总：6600-6603打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6604_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 12:22 6600-6603全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（6604_task）
 
 ## 续写 6605-6609（2026-12-18 12:22，判定链路修复续批）
-6605. 96项历史被抹STOP告警行格式冻结：机制=首查dates缺12-17系静默抹史须告警不顺延；按6600冻结STOP告警行字段（line/dates集合/缺失日/处置/复核行引用）与顺延拒绝合成校验，只打印未到16:45不实查。交付 research/helper/6605_task/（report.md+run.py+output.txt，按P2固定表）
-6606. 62账本核对结果行登记去重守卫合成校验：机制=核对行须登记防重放改判；按6601冻结登记键date+账本哈希前缀、登记缺失核对无效、补登记回填拒绝合成校验，未到16:40不预判。交付 research/helper/6606_task/（report.md+run.py+output.txt，按P2固定表）
-6607. 评分榜判定行登记与复核行去重合成校验：机制=12-21判定须单行留痕防双判；按6602合成校验判定登记键date、复核行trigger与在册/缺版一致、双判定行拒绝，副本只打印不采集。交付 research/helper/6607_task/（report.md+run.py+output.txt，按P2固定表）
-6608. 冲突合并VALID结果行格式冻结：机制=6603合并结论须落行防口头有效；冻结VALID/INVALID结果行字段（date/code/lines/结论/不一致项）与INVALID不得计入合并统计合成校验，只打印不跑收益。交付 research/helper/6608_task/（report.md+run.py+output.txt，按P2固定表）
-6609. 本批汇总：6605-6608打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6609_task/（report.md+run.py+output.txt，按P2固定表）
+6605. 96项历史被抹STOP告警行格式冻结：机制=首查dates缺12-17系静默抹史须告警不顺延；按6600冻结STOP告警行字段（line/dates集合/缺失日/处置/复核行引用）与顺延拒绝合成校验，只打印未到16:45不实查。交付 research/helper/6605_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 12:29 STOP告警行五字段冻结合成8/8缺12-17触发STOP顺延拒绝未到16:45不实查,formal_pass=0（6605_task）
+6606. 62账本核对结果行登记去重守卫合成校验：机制=核对行须登记防重放改判；按6601冻结登记键date+账本哈希前缀、登记缺失核对无效、补登记回填拒绝合成校验，未到16:40不预判。交付 research/helper/6606_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 12:29 核对登记键date+哈希前缀合成8/8重放补登记回填拒绝登记缺失无效未到16:40不预判,formal_pass=0（6606_task）
+6607. 评分榜判定行登记与复核行去重合成校验：机制=12-21判定须单行留痕防双判；按6602合成校验判定登记键date、复核行trigger与在册/缺版一致、双判定行拒绝，副本只打印不采集。交付 research/helper/6607_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 12:29 判定登记键date合成8/8双判定拒绝trigger与在册/缺版/403一致不采集,formal_pass=0（6607_task）
+6608. 冲突合并VALID结果行格式冻结：机制=6603合并结论须落行防口头有效；冻结VALID/INVALID结果行字段（date/code/lines/结论/不一致项）与INVALID不得计入合并统计合成校验，只打印不跑收益。交付 research/helper/6608_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 12:29 合并结果行五字段冻结合成8/8仅VALID计入统计INVALID排除不一致项必填,formal_pass=0（6608_task）
+6609. 本批汇总：6605-6608打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6609_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 12:29 6605-6608全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（6609_task）
+
+## 续写 6610-6614（2026-12-18 12:29，判定链路修复续批）
+6610. 96项STOP告警行登记去重守卫合成校验：机制=STOP告警须单行登记防重复告警掩盖抹史；按6605冻结登记键line+missing集合、重复登记拒绝、告警缺登记无效合成校验，只打印未到16:45不实查。交付 research/helper/6610_task/（report.md+run.py+output.txt，按P2固定表）
+6611. 62核对登记表与核对行对账合成校验：机制=登记表须与核对行逐键对回防登记核对双账；按6606合成校验登记键集合与核对行键集合一致、任一单边多出对账INVALID，未到16:40不预判。交付 research/helper/6611_task/（report.md+run.py+output.txt，按P2固定表）
+6612. 评分榜判定登记表与积累账本对账合成校验：机制=判定登记须与在册/缺版账本逐日对回；按6607合成校验登记date集合与账本date集合一致、trigger与账本状态一致、单边多出INVALID，副本只打印不采集。交付 research/helper/6612_task/（report.md+run.py+output.txt，按P2固定表）
+6613. 冲突合并统计行格式冻结：机制=6608 VALID计数须落统计行防口头计数；冻结统计行字段（date/valid_n/invalid_n/计入code集合）与valid_n须等于计入集合大小、INVALID code不得入集合合成校验，只打印不跑收益。交付 research/helper/6613_task/（report.md+run.py+output.txt，按P2固定表）
+6614. 本批汇总：6610-6613打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6614_task/（report.md+run.py+output.txt，按P2固定表）
