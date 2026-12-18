@@ -8114,8 +8114,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 6949. 本批汇总:6945-6948打勾情况、过线候选状态(无则明说),更新DAILY。交付 research/helper/6949_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-18 23:50 6945-6948全打勾无新过线62/548/632纸面HOLD 0/30,DAILY已更新6712未收口,formal_pass=0（6949_task）
 
 ## 续写 6950-6954(2026-12-18 23:50,晚间实查批;6712/6725等fetch-daily出现)
-6950. fetch-daily中间复查:机制=6745记延迟后防延迟运行漏记;只读list-runs,出现且完成才打勾6712/6725,延迟不判失败不手动触发,403/429停记。交付 research/helper/6950_task/(report.md+run.py+output.txt,按P2固定表)
-6951. W4观察16只开盘位置<=0.1逐只实查:机制=6946开盘位置的低位子集供12-21对照;<=0.1逐只计数,纸面观察不下单,名称未核实。交付 research/helper/6951_task/(report.md+run.py+output.txt,按P2固定表)
-6952. 大涨50池非W4子集开盘位置<=0.1逐只实查:机制=6947分布的低位子集逐只落盘防把位置当信号;<=0.1逐只,high=low未核实单列,真实封板未核实。交付 research/helper/6952_task/(report.md+run.py+output.txt,按P2固定表)
-6953. 大涨50池全池开盘区间位置实查:机制=全池开盘位置与6948两子集对照并读核合计;50只分布与<=0.1计数,high=low未核实单列,真实封板未核实。交付 research/helper/6953_task/(report.md+run.py+output.txt,按P2固定表)
-6954. 本批汇总:6950-6953打勾情况、过线候选状态(无则明说),更新DAILY。交付 research/helper/6954_task/(report.md+run.py+output.txt,按P2固定表)
+6950. fetch-daily中间复查:机制=6745记延迟后防延迟运行漏记;只读list-runs,出现且完成才打勾6712/6725,延迟不判失败不手动触发,403/429停记。交付 research/helper/6950_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-18 23:59 今日fetch-daily仍未出现于最新5条,记延迟不判失败不手动触发6712/6725不打勾,formal_pass=0（6950_task）
+6951. W4观察16只开盘位置<=0.1逐只实查:机制=6946开盘位置的低位子集供12-21对照;<=0.1逐只计数,纸面观察不下单,名称未核实。交付 research/helper/6951_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-18 23:59 W4观察16只开盘位置<=0.1共10只占62.50%无未核实,纸面观察不下单,formal_pass=0（6951_task）
+6952. 大涨50池非W4子集开盘位置<=0.1逐只实查:机制=6947分布的低位子集逐只落盘防把位置当信号;<=0.1逐只,high=low未核实单列,真实封板未核实。交付 research/helper/6952_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-18 23:59 非W4子集34只可算32只开盘位置<=0.1共15只占46.88%,high=low未核实2只,formal_pass=0（6952_task）
+6953. 大涨50池全池开盘区间位置实查:机制=全池开盘位置与6948两子集对照并读核合计;50只分布与<=0.1计数,high=low未核实单列,真实封板未核实。交付 research/helper/6953_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-18 23:59 大涨50池全池可算48只开盘位置中位0.0772且<=0.1共25只与10+15对回,formal_pass=0（6953_task）
+6954. 本批汇总:6950-6953打勾情况、过线候选状态(无则明说),更新DAILY。交付 research/helper/6954_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-18 23:59 6950-6953全打勾无新过线62/548/632纸面HOLD 0/30,DAILY已更新6712未收口,formal_pass=0（6954_task）
+
+## 续写 6955-6959(2026-12-18 23:59,四线决策批;停止同池描述切碎,每项须能改标签/纸面计划)
+6955. fetch-daily收口复查:机制=6712/6725唯一未收口前置;只读list-runs,今日fetch-daily出现且完成才核daily_bs资产并打勾6712/6725,未出现记延迟不判失败不手动触发,403/429停记。交付 research/helper/6955_task/(report.md+run.py+output.txt,按P2固定表)
+6956. W4观察16只12-21纸面预注册冻结:机制=防事后挑票;冻结低开带[-4%,-3%]触发/次日收盘离场/扣0.5%/分母16只全记未触发亦记,纸面不下单,触发与否改92号计数不改规则。交付 research/helper/6956_task/(report.md+run.py+output.txt,按P2固定表)
+6957. 62/548/632纸面HOLD门复查:机制=isST缺口决定纸面能否恢复;只查本地日线最新日与2026-12-09至12-18 isST/amount/turnover覆盖行数,全覆盖才议恢复,缺口不变则HOLD 0/30不回填。交付 research/helper/6957_task/(report.md+run.py+output.txt,按P2固定表)
+6958. 评分榜12-18版排除线落盘核对:机制=排除线只用当日版防旧版误杀;核本地12-18版落盘行数与<60主板计数及与W4观察16只重叠,无落盘则排除线HOLD不借旧版。交付 research/helper/6958_task/(report.md+run.py+output.txt,按P2固定表)
+6959. 本批汇总:6955-6958打勾情况、过线候选状态(无则明说),更新DAILY。交付 research/helper/6959_task/(report.md+run.py+output.txt,按P2固定表)
