@@ -7932,8 +7932,22 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 6819. 本批汇总：6815-6818打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6819_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 20:41 6815-6818全打勾无新过线62/548/632纸面HOLD 0/30,DAILY已更新6745/6746待晚间,formal_pass=0（6819_task）
 
 ## 续写 6820-6824（2026-12-18 20:41，晚间实查批；6745待21:00后、6746待其后）
-6820. fetch-daily中间复查：机制=6745待21:00防提前出现漏记；只读list-runs，延迟不判失败不手动触发，403/429停记。交付 research/helper/6820_task/（report.md+run.py+output.txt，按P2固定表）
-6821. 12-18大涨池MA5位置实查：机制=大涨池短线位置与6816的MA20并读；>=9.8%池收盘对MA5计数与偏离中位，真实封板未核实。交付 research/helper/6821_task/（report.md+run.py+output.txt，按P2固定表）
-6822. 12-18大跌池MA5位置实查：机制=大跌池短线位置与6817的MA20并读；<=-9.8%池收盘对MA5计数与偏离中位，真实封板未核实。交付 research/helper/6822_task/（report.md+run.py+output.txt，按P2固定表）
-6823. W4观察16只MA20偏离实查：机制=12-21观察前核中期位置；逐只收盘对MA20偏离，纸面观察不下单，名称未核实。交付 research/helper/6823_task/（report.md+run.py+output.txt，按P2固定表）
-6824. 本批汇总：6820-6823打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6824_task/（report.md+run.py+output.txt，按P2固定表）
+6820. fetch-daily中间复查：机制=6745待21:00防提前出现漏记；只读list-runs，延迟不判失败不手动触发，403/429停记。交付 research/helper/6820_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 20:50 今日fetch-daily仍未出现最新2026-12-17T16:49:39Z success,6712/6725不打勾21:00的6745不变,formal_pass=0（6820_task）
+6821. 12-18大涨池MA5位置实查：机制=大涨池短线位置与6816的MA20并读；>=9.8%池收盘对MA5计数与偏离中位，真实封板未核实。交付 research/helper/6821_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 20:50 大涨50只在MA5上48只占96.00%偏离中位+7.29%对余下20.66%,真实封板未核实,formal_pass=0（6821_task）
+6822. 12-18大跌池MA5位置实查：机制=大跌池短线位置与6817的MA20并读；<=-9.8%池收盘对MA5计数与偏离中位，真实封板未核实。交付 research/helper/6822_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 20:50 大跌13只在MA5上0只偏离中位-15.35%,真实封板未核实,formal_pass=0（6822_task）
+6823. W4观察16只MA20偏离实查：机制=12-21观察前核中期位置；逐只收盘对MA20偏离，纸面观察不下单，名称未核实。交付 research/helper/6823_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 20:50 16只MA20上15只占93.75%偏离中位+9.37%唯一在下000635为-4.62%,纸面观察不下单,formal_pass=0（6823_task）
+6824. 本批汇总：6820-6823打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6824_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 20:50 6820-6823全打勾无新过线62/548/632纸面HOLD 0/30,DAILY已更新6745/6746待晚间,formal_pass=0（6824_task）
+
+## 续写 6825-6829（2026-12-18 20:50，晚间实查批；6745待21:00后、6746待其后）
+6825. fetch-daily中间复查：机制=6745待21:00防提前出现漏记；只读list-runs，延迟不判失败不手动触发，403/429停记。交付 research/helper/6825_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 20:50 今日fetch-daily仍未出现最新2026-12-17T16:49:39Z success,6712/6725不打勾21:00的6745不变,formal_pass=0（6825_task）
+6826. 12-18大涨池MA10位置实查：机制=大涨池位置与6821的MA5/6816的MA20并读；>=9.8%池收盘对MA10计数与偏离中位，真实封板未核实。交付 research/helper/6826_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 20:50 大涨50只在MA10上47只占94.00%偏离中位+9.63%对余下42.28%,真实封板未核实,formal_pass=0（6826_task）
+6827. 12-18大跌池MA10位置实查：机制=大跌池位置与6822的MA5/6817的MA20并读；<=-9.8%池收盘对MA10计数与偏离中位，真实封板未核实。交付 research/helper/6827_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 20:50 大跌13只在MA10上1只占7.69%偏离中位-21.68%,真实封板未核实,formal_pass=0（6827_task）
+6828. W4观察16只MA5偏离实查：机制=12-21观察前核短线位置；逐只收盘对MA5偏离，纸面观察不下单，名称未核实。交付 research/helper/6828_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 20:50 16只全在MA5上偏离中位+6.55%区间+2.25%~+8.50%,纸面观察不下单,formal_pass=0（6828_task）
+6829. 本批汇总：6825-6828打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6829_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 20:50 6825-6828全打勾无新过线62/548/632纸面HOLD 0/30,DAILY已更新6745/6746待晚间,formal_pass=0（6829_task）
+
+## 续写 6830-6834（2026-12-18 20:50，晚间实查批；6745待21:00后、6746待其后）
+6830. fetch-daily中间复查：机制=6745待21:00防提前出现漏记；只读list-runs，延迟不判失败不手动触发，403/429停记。交付 research/helper/6830_task/（report.md+run.py+output.txt，按P2固定表）
+6831. W4观察16只MA10偏离实查：机制=12-21观察前核位置与6828的MA5/6823的MA20并读；逐只收盘对MA10偏离，纸面观察不下单，名称未核实。交付 research/helper/6831_task/（report.md+run.py+output.txt，按P2固定表）
+6832. 12-18大涨池十日涨幅实查：机制=大涨池事前涨幅与6798并读防追高；>=9.8%池十日涨幅分布，真实封板未核实。交付 research/helper/6832_task/（report.md+run.py+output.txt，按P2固定表）
+6833. 12-18大跌池十日涨幅实查：机制=大跌池事前涨幅与6801并读；<=-9.8%池十日涨幅分布，真实封板未核实。交付 research/helper/6833_task/（report.md+run.py+output.txt，按P2固定表）
+6834. 本批汇总：6830-6833打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6834_task/（report.md+run.py+output.txt，按P2固定表）
