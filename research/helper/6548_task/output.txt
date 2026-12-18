@@ -1,0 +1,30 @@
+format_fields=edition_date,attempt_no,attempt_time,state,reason_code,reason_detail,retry_count,max_retries,next_retry_at,retry_exhausted,missing_decision,decision_time,decision_basis,ledger_action,exclusion_line
+states=未采=NOT_ATTEMPTED 采失败=COLLECT_FAILED 缺版=MISSING_EDITION 在册=ON_FILE
+reason_codes=board_not_updated,empty_board,http_403_429_stop,network_error,none,not_yet_due,parse_error,scheduler_not_run,stale_edition,unknown
+decisions=no_missing_row_onfile,pending,write_missing_row ledger_actions=append_missing,append_onfile,none,reject_backfill
+rule_未采=attempt_no0+no_attempt_time+reason(not_yet_due|scheduler_not_run);未过判定点=pending不落行,过判定点才判缺版
+rule_采失败=attempt_no>=1+attempt_time+真实原因(S7);同版次日内可有界重试,403/429立即停(retry_exhausted,no bypass)
+rule_缺版=终局判定非尝试态:write_missing_row+append_missing+decision_time/basis+排除线HOLD(S5/S7);落行后回填REJECT(S6,6543)
+rule_旧版=stale_edition/board_not_updated记采失败,绝不以旧版冒充当日版(S1);排除线全程HOLD直至在册(S8只排除)
+cutoff_note=缺版判定点(decision cutoff)具体时刻未核实,须接线落地时冻结为配置并写入decision_basis;本项不采集不落行
+case A_未采_未到时点 state=未采 reason=not_yet_due retry=0/2 exhausted=False decision=pending ledger=none validate=OK
+case B_未采_调度未跑_过判定点 state=未采 reason=scheduler_not_run retry=0/2 exhausted=False decision=pending ledger=none validate=OK
+case C_采失败_可同日重试 state=采失败 reason=network_error retry=0/2 exhausted=False decision=pending ledger=none validate=OK
+case D_采失败_重试耗尽 state=采失败 reason=network_error retry=2/2 exhausted=True decision=pending ledger=none validate=OK
+case E_采失败_403停 state=采失败 reason=http_403_429_stop retry=0/2 exhausted=True decision=pending ledger=none validate=OK
+case F_采失败_旧版冒充拒绝 state=采失败 reason=stale_edition retry=0/2 exhausted=False decision=pending ledger=none validate=OK
+case G_缺版_终局落行 state=缺版 reason=network_error retry=2/2 exhausted=True decision=write_missing_row ledger=append_missing validate=OK
+case H_重试成功在册 state=在册 reason=none retry=1/2 exhausted=False decision=no_missing_row_onfile ledger=append_onfile validate=OK
+case I_缺版后回填拒绝 state=在册 reason=none retry=3/2 exhausted=False decision=no_missing_row_onfile ledger=append_onfile validate=REJECT:backfill_after_missing_row(S5/S6,6543)
+case J_采失败缺时点拒绝 state=采失败 reason=network_error retry=0/2 exhausted=False decision=pending ledger=none validate=REJECT:采失败_requires_attempt_no>=1_and_attempt_time(S7)
+case K_未采伪造尝试拒绝 state=未采 reason=scheduler_not_run retry=0/2 exhausted=False decision=pending ledger=none validate=REJECT:未采_must_have_attempt_no=0,no_attempt_time,retry_count=0
+case L_重试未尽先判缺版拒绝 state=采失败 reason=network_error retry=0/2 exhausted=False decision=write_missing_row ledger=append_missing validate=REJECT:retry_still_open_cannot_decide_缺版_yet
+decide 未采_未过点 -> pending
+decide 未采_过点 -> write_missing_row
+decide 采失败_重试中 -> pending
+decide 采失败_耗尽 -> write_missing_row
+decide 采失败_过点 -> write_missing_row
+decide 在册 -> no_missing_row_onfile
+wiring=6538 S1时点/S2采集/S5缺版/S6守卫拒绝/S7失败留痕/S8只排除;6543二情形dry-run守卫为落行侧证据
+synthetic_only=True collection_not_run=True ledger_not_written=True cron_not_changed=True
+formal_pass=0
