@@ -8009,8 +8009,22 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 6874. 本批汇总：6870-6873打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6874_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 21:50 6870-6873全打勾无新过线62/548/632纸面HOLD 0/30,DAILY已更新6712未收口,formal_pass=0（6874_task）
 
 ## 续写 6875-6879（2026-12-18 21:50，晚间实查批；6712/6725等fetch-daily出现）
-6875. fetch-daily中间复查：机制=6745记延迟后防延迟运行漏记；只读list-runs，出现且完成才打勾6712/6725，延迟不判失败不手动触发，403/429停记。交付 research/helper/6875_task/（report.md+run.py+output.txt，按P2固定表）
-6876. W4观察16只<5元档逐只实查：机制=12-21观察前核低价档覆盖与6866并读；逐只标<5元与计数，纸面观察不下单，名称未核实。交付 research/helper/6876_task/（report.md+run.py+output.txt，按P2固定表）
-6877. 12-18大涨池601/003代码段缺席实查：机制=代码段缺席与6867构成并读防把缺席当信号；>=9.8%池601/003计数对全市场占比，真实封板未核实。交付 research/helper/6877_task/（report.md+run.py+output.txt，按P2固定表）
-6878. 12-18大跌池601/001/605/003代码段缺席实查：机制=代码段缺席与6868构成并读；<=-9.8%池四段计数对全市场占比，真实封板未核实。交付 research/helper/6878_task/（report.md+run.py+output.txt，按P2固定表）
-6879. 本批汇总：6875-6878打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6879_task/（report.md+run.py+output.txt，按P2固定表）
+6875. fetch-daily中间复查：机制=6745记延迟后防延迟运行漏记；只读list-runs，出现且完成才打勾6712/6725，延迟不判失败不手动触发，403/429停记。交付 research/helper/6875_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 21:59 今日fetch-daily仍未出现,最新2026-12-17T16:49:39Z success,记延迟不判失败不手动触发6712/6725不打勾,formal_pass=0（6875_task）
+6876. W4观察16只<5元档逐只实查：机制=12-21观察前核低价档覆盖与6866并读；逐只标<5元与计数，纸面观察不下单，名称未核实。交付 research/helper/6876_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 21:59 W4观察16只<5元4只占25.00%(000566/000572/000955/002682),其余12只>=5元,纸面观察不下单,formal_pass=0（6876_task）
+6877. 12-18大涨池601/003代码段缺席实查：机制=代码段缺席与6867构成并读防把缺席当信号；>=9.8%池601/003计数对全市场占比，真实封板未核实。交付 research/helper/6877_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 21:59 大涨50只601/003代码段均0只,对全市场601占7.05%/003占1.32%,缺席不作信号真实封板未核实,formal_pass=0（6877_task）
+6878. 12-18大跌池601/001/605/003代码段缺席实查：机制=代码段缺席与6868构成并读；<=-9.8%池四段计数对全市场占比，真实封板未核实。交付 research/helper/6878_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 21:59 大跌13只601/001/605/003四段均0只,对全市场7.05%/3.86%/3.51%/1.32%,小样本缺席不作信号,formal_pass=0（6878_task）
+6879. 本批汇总：6875-6878打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6879_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 21:59 6875-6878全打勾无新过线62/548/632纸面HOLD 0/30,DAILY已更新6712未收口,formal_pass=0（6879_task）
+
+## 续写 6880-6884(2026-12-18 21:59,晚间实查批;6712/6725等fetch-daily出现)
+6880. fetch-daily中间复查:机制=6745记延迟后防延迟运行漏记;只读list-runs,出现且完成才打勾6712/6725,延迟不判失败不手动触发,403/429停记。交付 research/helper/6880_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-18 21:59 今日fetch-daily仍未出现,最新2026-12-17T16:49:39Z success,记延迟不判失败不手动触发6712/6725不打勾,formal_pass=0（6880_task）
+6881. W4观察16只开盘跳空实查:机制=12-21观察前核信号日跳空背景;逐只open/prev_close-1分布,纸面观察不下单,名称未核实。交付 research/helper/6881_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-18 21:59 W4观察16只12-18开盘跳空(open/prev_close-1)中位+1.85%区间-0.15%~+5.86%仅1只低开,纸面观察不下单,formal_pass=0（6881_task）
+6882. 12-18大涨池>=20元档实查:机制=高价档构成与6872低价档并读;>=9.8%池>=20元计数占比对全市场,真实封板未核实。交付 research/helper/6882_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-18 21:59 大涨50只>=20元5只占10.00%对全市场19.66%,>=10元占42.00%,真实封板未核实仅描述,formal_pass=0（6882_task）
+6883. 12-18大跌池>=20元档实查:机制=高价档构成与6882/6873并读;<=-9.8%池>=20元计数占比对全市场,真实封板未核实。交付 research/helper/6883_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-18 21:59 大跌13只>=20元2只占15.38%对全市场19.66%,>=10元占30.77%,小样本真实封板未核实仅描述,formal_pass=0（6883_task）
+6884. 本批汇总:6880-6883打勾情况、过线候选状态(无则明说),更新DAILY。交付 research/helper/6884_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-18 21:59 6880-6883全打勾无新过线62/548/632纸面HOLD 0/30,DAILY已更新6712未收口,formal_pass=0（6884_task）
+
+## 续写 6885-6889(2026-12-18 21:59,晚间实查批;6712/6725等fetch-daily出现)
+6885. fetch-daily中间复查:机制=6745记延迟后防延迟运行漏记;只读list-runs,出现且完成才打勾6712/6725,延迟不判失败不手动触发,403/429停记。交付 research/helper/6885_task/(report.md+run.py+output.txt,按P2固定表)
+6886. W4观察16只开盘跳空逐只实查:机制=6881分布的逐只落盘供12-21对照;逐只open/prev_close-1,纸面观察不下单,名称未核实。交付 research/helper/6886_task/(report.md+run.py+output.txt,按P2固定表)
+6887. 12-18大涨池开盘跳空实查:机制=大涨池信号日跳空与6881并读防把跳空当信号;>=9.8%池open/prev_close-1分布,真实封板未核实。交付 research/helper/6887_task/(report.md+run.py+output.txt,按P2固定表)
+6888. 12-18大跌池开盘跳空实查:机制=大跌池信号日跳空与6887并读;<=-9.8%池open/prev_close-1分布,真实封板未核实。交付 research/helper/6888_task/(report.md+run.py+output.txt,按P2固定表)
+6889. 本批汇总:6885-6888打勾情况、过线候选状态(无则明说),更新DAILY。交付 research/helper/6889_task/(report.md+run.py+output.txt,按P2固定表)
