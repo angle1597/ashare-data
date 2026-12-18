@@ -7832,3 +7832,10 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 6747. 12-21评分榜新版采集预检清单：机制=排除线只对当日版有效须开盘前冻结采集与stale拒绝规格；只列09:05采集时点/版日期核对/<60主板计数/缺版HOLD字段，不采集不预判。交付 research/helper/6747_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 18:32 12-21评分榜预检5项冻结09:05采集版日期=当日stale整日拒绝缺版HOLD旧版禁用<60仅排除不采集,formal_pass=0（6747_task）
 6748. 62账本12-21落行前置复核：机制=6701/6707 P1/P2/P5阻断须次交易日前只读复核状态；查授权/单写者/isST三证状态，授权未到只留痕不落行不回填。交付 research/helper/6748_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 18:32 62落行前置复核P1/P2/P5仍阻断append_allowed=0授权未到只留痕不落行不回填纸面HOLD 0/30,formal_pass=0（6748_task）
 6749. 本批汇总：6745-6748打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6749_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 18:32 6747/6748打勾6745/6746待晚间,无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（6749_task）
+
+## 续写 6750-6754（2026-12-18 18:37，晚间实查批；6745待21:00后、6746待其后）
+6750. fetch-daily中间复查：机制=今日运行若提前出现可提前打勾6712/6725，未出现则21:00的6745不变；只读list-runs与daily_bs资产，延迟不判失败不手动触发，403/429停记。交付 research/helper/6750_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 18:44 今日fetch-daily仍未出现最新2026-12-17T16:49:39Z success,daily_bs195219878B delta=0,6712/6725不提前打勾21:00的6745不变,formal_pass=0（6750_task）
+6751. DAILY定稿前完整性对账：机制=22:00定稿前确认6740-6749已打勾项与未决项在DAILY齐全；逐项查尾部命中/缺失。交付 research/helper/6751_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 18:44 DAILY对账18/18全命中已打勾7/7未决8/8特殊未决3/3缺失0,formal_pass=0（6751_task）
+6752. isST缺口25526复算：机制=62/548/632解封只认point-in-time isST补齐；复算2026-12-09~12-18 isST空值逐日漏斗。交付 research/helper/6752_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 18:44 复算25526一致22336+3190 diff=0缺口未补继续HOLD纸面0/30,formal_pass=0（6752_task）
+6753. W4 12-21观察16只名单与触发价一页表复核：机制=周一09:25观察名单定版6727的16只、6742差1只603825 fail-closed；核计数/去重/触发价重算/603825不在表。交付 research/helper/6753_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 18:44 16只复核通过触发价逐只重算一致603825不在表内名称未核实纸面观察不下单,formal_pass=0（6753_task）
+6754. 本批汇总：6750-6753打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6754_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 18:44 6750-6753全打勾无新过线62/548/632纸面HOLD 0/30,DAILY已更新6745/6746待晚间,formal_pass=0（6754_task）
