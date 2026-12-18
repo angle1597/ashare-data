@@ -8163,8 +8163,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 6984. 本批汇总:6980-6983打勾情况、过线候选状态(无则明说),更新DAILY。交付 research/helper/6984_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-19 01:00 6980-6983全打勾无新过线6712/6725未收口,DAILY已补记,formal_pass=0（6984_task）
 
 ## 续写 6985-6989(2026-12-19 01:00,周末判定准备批;每项须能改标签/纸面计划/积累可信度)
-6985. fetch-daily完成收口复查:机制=6980仍queued,完成才收口6712/6725;只读get-run查50338218005结论,completed且success才核daily_bs资产变厚并打勾6712/6725,未完成记等待不判失败不手动触发,403/429停记。交付 research/helper/6985_task/(report.md+run.py+output.txt,按P2固定表)
-6986. W4触发-离场配对键冻结:机制=12-21触发笔与12-22离场行须逐键配对防错配收益;冻结配对键(signal_date+code+exit_date)与未触发不得有离场行、触发缺离场行整批HOLD,合成演练不下单。交付 research/helper/6986_task/(report.md+run.py+output.txt,按P2固定表)
-6987. 评分榜<60与W4观察重叠标注演练:机制=6963只标注不删分母须可复算;合成12-21版<60集合与16只求交,重叠只标注excluded_flag不改分母16与判定行数,演练不采集。交付 research/helper/6987_task/(report.md+run.py+output.txt,按P2固定表)
-6988. 96项第3日计日原子更新口径冻结:机制=计日2/20->3/20须与资产合格判定同批落盘防半更新;冻结合格判定行与计日数同写、任一缺失维持2/20只标注,合成演练不采集。交付 research/helper/6988_task/(report.md+run.py+output.txt,按P2固定表)
-6989. 本批汇总:6985-6988打勾情况、过线候选状态(无则明说),更新DAILY。交付 research/helper/6989_task/(report.md+run.py+output.txt,按P2固定表)
+6985. fetch-daily完成收口复查:机制=6980仍queued,完成才收口6712/6725;只读get-run查50338218005结论,completed且success才核daily_bs资产变厚并打勾6712/6725,未完成记等待不判失败不手动触发,403/429停记。交付 research/helper/6985_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-19 01:07 fetch-daily仍queued未完成,6712/6725不收口daily_bs未核实,formal_pass=0（6985_task）
+6986. W4触发-离场配对键冻结:机制=12-21触发笔与12-22离场行须逐键配对防错配收益;冻结配对键(signal_date+code+exit_date)与未触发不得有离场行、触发缺离场行整批HOLD,合成演练不下单。交付 research/helper/6986_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-19 01:07 W4触发-离场配对键冻结未触发无离场行/触发缺离场整批HOLD合成4/4,formal_pass=0（6986_task）
+6987. 评分榜<60与W4观察重叠标注演练:机制=6963只标注不删分母须可复算;合成12-21版<60集合与16只求交,重叠只标注excluded_flag不改分母16与判定行数,演练不采集。交付 research/helper/6987_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-19 01:07 评分榜<60与W4重叠只标注excluded_flag不删分母16合成演练,formal_pass=0（6987_task）
+6988. 96项第3日计日原子更新口径冻结:机制=计日2/20->3/20须与资产合格判定同批落盘防半更新;冻结合格判定行与计日数同写、任一缺失维持2/20只标注,合成演练不采集。交付 research/helper/6988_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-19 01:07 96项计日原子更新冻结合格行与计日同写否则维持2/20合成4/4,formal_pass=0（6988_task）
+6989. 本批汇总:6985-6988打勾情况、过线候选状态(无则明说),更新DAILY。交付 research/helper/6989_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-19 01:07 6985-6988全打勾无新过线6712/6725未收口,DAILY已补记,formal_pass=0（6989_task）
+
+## 续写 6990-6994(2026-12-19 01:07,周末判定准备批;每项须能改标签/纸面计划/积累可信度)
+6990. fetch-daily完成收口复查:机制=6985仍queued,完成才收口6712/6725;只读get-run查50338218005结论,completed且success才核daily_bs资产变厚并打勾6712/6725,未完成记等待不判失败不手动触发,403/429停记。交付 research/helper/6990_task/(report.md+run.py+output.txt,按P2固定表)
+6991. W4判定行与离场行收益复算口径冻结:机制=6986配对后收益须可复算防口径漂移;冻结净收益=close_1222/entry_1221-1-0.5%与缺任一价整批HOLD禁替代价,合成演练不下单。交付 research/helper/6991_task/(report.md+run.py+output.txt,按P2固定表)
+6992. 评分榜12-21版stale判定演练:机制=6982验收须能识别旧版冒充当日版;合成日期戳为12-18的版整版HOLD排除线不执行且W4分母不变,演练不采集。交付 research/helper/6992_task/(report.md+run.py+output.txt,按P2固定表)
+6993. 96项第3日收盘段缺失标注口径冻结:机制=收盘段缺失不得污染开盘段计日;冻结收盘段状态单列字段与缺失只标注不改计日/不作废开盘段,合成演练不采集。交付 research/helper/6993_task/(report.md+run.py+output.txt,按P2固定表)
+6994. 本批汇总:6990-6993打勾情况、过线候选状态(无则明说),更新DAILY。交付 research/helper/6994_task/(report.md+run.py+output.txt,按P2固定表)
