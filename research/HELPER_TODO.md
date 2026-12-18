@@ -7953,8 +7953,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 6834. 本批汇总：6830-6833打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6834_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 21:01 6830-6833全打勾无新过线62/548/632纸面HOLD 0/30,DAILY已更新6745/6746待晚间,formal_pass=0（6834_task）
 
 ## 续写 6835-6839（2026-12-18 21:01，晚间实查批；6745/6746已收口，6712/6725等fetch-daily出现）
-6835. fetch-daily中间复查：机制=6745记延迟后防延迟运行漏记；只读list-runs，出现且完成才打勾6712/6725，延迟不判失败不手动触发，403/429停记。交付 research/helper/6835_task/（report.md+run.py+output.txt，按P2固定表）
-6836. W4观察16只MA60偏离实查：机制=12-21观察前核中期位置与6831的MA10并读；逐只收盘对MA60偏离，纸面观察不下单，名称未核实。交付 research/helper/6836_task/（report.md+run.py+output.txt，按P2固定表）
-6837. 12-18大涨池rp60实查：机制=大涨池60日相对位置与6832十日涨幅并读防追高；>=9.8%池rp60分布，真实封板未核实。交付 research/helper/6837_task/（report.md+run.py+output.txt，按P2固定表）
-6838. 12-18大跌池rp60实查：机制=大跌池60日相对位置与6833十日涨幅并读；<=-9.8%池rp60分布，真实封板未核实。交付 research/helper/6838_task/（report.md+run.py+output.txt，按P2固定表）
-6839. 本批汇总：6835-6838打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6839_task/（report.md+run.py+output.txt，按P2固定表）
+6835. fetch-daily中间复查：机制=6745记延迟后防延迟运行漏记；只读list-runs，出现且完成才打勾6712/6725，延迟不判失败不手动触发，403/429停记。交付 research/helper/6835_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 21:10 今日fetch-daily仍未出现最新2026-12-17T16:49:39Z success,记延迟不判失败不手动触发6712/6725不打勾,formal_pass=0（6835_task）
+6836. W4观察16只MA60偏离实查：机制=12-21观察前核中期位置与6831的MA10并读；逐只收盘对MA60偏离，纸面观察不下单，名称未核实。交付 research/helper/6836_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 21:10 16只在MA60上仅4只占25.00%偏离中位-2.78%区间-27.88%~+5.93%,纸面观察不下单,formal_pass=0（6836_task）
+6837. 12-18大涨池rp60实查：机制=大涨池60日相对位置与6832十日涨幅并读防追高；>=9.8%池rp60分布，真实封板未核实。交付 research/helper/6837_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 21:10 大涨50只rp60中位0.5213且>=0.8占24.00%对余下4.78%,真实封板未核实仅描述,formal_pass=0（6837_task）
+6838. 12-18大跌池rp60实查：机制=大跌池60日相对位置与6833十日涨幅并读；<=-9.8%池rp60分布，真实封板未核实。交付 research/helper/6838_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 21:10 大跌13只rp60中位0.0000且<=0.5占92.31%,真实封板未核实仅描述,formal_pass=0（6838_task）
+6839. 本批汇总：6835-6838打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6839_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 21:10 6835-6838全打勾无新过线62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（6839_task）
+
+## 续写 6840-6844（2026-12-18 21:10，晚间实查批；6712/6725等fetch-daily出现）
+6840. fetch-daily中间复查：机制=6745记延迟后防延迟运行漏记；只读list-runs，出现且完成才打勾6712/6725，延迟不判失败不手动触发，403/429停记。交付 research/helper/6840_task/（report.md+run.py+output.txt，按P2固定表）
+6841. 12-18大涨池MA60位置实查：机制=大涨池中期位置与6837的rp60并读防追高；>=9.8%池收盘对MA60计数与偏离中位，真实封板未核实。交付 research/helper/6841_task/（report.md+run.py+output.txt，按P2固定表）
+6842. 12-18大跌池MA60位置实查：机制=大跌池中期位置与6838的rp60并读；<=-9.8%池收盘对MA60计数与偏离中位，真实封板未核实。交付 research/helper/6842_task/（report.md+run.py+output.txt，按P2固定表）
+6843. W4观察16只十日涨幅实查：机制=12-21观察前核是否已大涨与6836的MA60偏离并读；逐只十日涨幅，纸面观察不下单，名称未核实。交付 research/helper/6843_task/（report.md+run.py+output.txt，按P2固定表）
+6844. 本批汇总：6840-6843打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6844_task/（report.md+run.py+output.txt，按P2固定表）
