@@ -1,0 +1,38 @@
+6567 isST解封首日纸面计数合成演练 (只打印内存合成, 不接真源, 不入账)
+缺口: 2026-12-09~12-17 7交易日22336行 逐日[3192, 3192, 3191, 3191, 3191, 3189, 3190] isST/amount/turnover整段空; isST齐全724/731日 最后齐全日2026-12-08
+6562验收: G1覆盖漏斗7天行数齐/G2 effective_date/G3 isST_source逐行非空/G4锚12-08冲突0/G5 fail-closed未知不填False; 合成7场景合格PASS五REJECT一STOP, 真源仍不存在
+不采: cninfo公告日!=生效日; Tencent探针未核实
+触发(6558): 可核实PIT源过验收才重开, 自次一信号日起记, gap hold行永不回填
+起点: 62计数0/30, 632计数0/30, W4判别0/50 (548纸面HOLD 0/30不在本三线演练); 62真账本7行止于12-16, 12-17缺行不回填
+
+[A 验收PASS解封] verdict=PASS 状态=ARMED(自次一信号日起记)
+  gap 62 信号3: gap期, 不计数(不回填)
+  gap 632 信号2: gap期, 不计数(不回填)
+  gap W4 信号5: gap期, 不计数(不回填)
+  backfill 62 回填1行: 拒绝, gap hold行永不回填
+  unseal_day 62 信号1: 解封首日当日, 不计(次日起)
+  unseal_day 632 信号1: 解封首日当日, 不计(次日起)
+  unseal_day W4 信号1: 解封首日当日, 不计(次日起)
+  next_signal 62 信号1: 计数 -> 1/30
+  next_signal 632 信号1: 计数 -> 1/30
+  next_signal W4 信号1: 计数 -> 1/50
+  next_signal 62 信号1: 计数 -> 2/30
+  终计数: 62=2/30 632=1/30 W4=1/50
+
+[B 验收REJECT(任一G不过)] verdict=REJECT 状态=HOLD
+  gap 62 信号1: REJECT未解封, 维持HOLD, 不计数
+  unseal_day 632 信号1: REJECT未解封, 维持HOLD, 不计数
+  next_signal 62 信号1: REJECT未解封, 维持HOLD, 不计数
+  next_signal 632 信号1: REJECT未解封, 维持HOLD, 不计数
+  next_signal W4 信号1: REJECT未解封, 维持HOLD, 不计数
+  backfill 62 信号1: REJECT未解封, 维持HOLD, 不计数
+  终计数: 62=0/30 632=0/30 W4=0/50
+
+[C 验收STOP(403/429)] verdict=STOP 状态=HOLD
+  next_signal 62 信号1: REJECT未解封, 维持HOLD, 不计数
+  next_signal W4 信号1: REJECT未解封, 维持HOLD, 不计数
+  终计数: 62=0/30 632=0/30 W4=0/50
+
+assert OK: PASS时仅次一信号日起计数(62=2/30,632=1/30,W4=1/50); gap/解封首日/回填贡献0; REJECT/STOP三线维持HOLD 0/30,0/30,0/50
+现实状态(非合成): 真源不存在, 解封日未核实, 62/548/632纸面HOLD 0/30, W4判别0/50不变
+formal_pass=0
