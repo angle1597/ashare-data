@@ -1,0 +1,17 @@
+now_shanghai 2026-12-18 10:00:24 decision_time 2026-12-18 16:40
+ledger_source real_readonly hash_before 119bcbc0d4b71a36
+ledger_last 2026-12-16 rows 7 counted_sum 0
+date_2026-12-17_in_ledger False (缺行不回填)
+date_2026-12-18_in_ledger False
+would_append_row 2026-12-18,,,,,未核实,HOLD_isST_amount缺口,0,"缺口日:isST/amount未核实,候选与入场价留空,不得回填编价;纸面HOLD 0/30"
+would_append_fields 日期= 2026-12-18 信号日= '' 代码= '' 名称= '' 入场价= '' 是否涨停买不进= 未核实 状态= HOLD_isST_amount缺口 计入纸面计数= 0
+check1_now_before_1640 new= 2026-12-18 decision_ok= False REJECT before_decision_time
+check2_simulated_at_1640 new= 2026-12-18 decision_ok= True ACCEPT append
+  in_memory_copy_rows 8 prefix_property= True
+check3_replay_after_append new= 2026-12-18 REJECT duplicate_date(replay/same-day-edit)
+check3b_replay_existing_1216 new= 2026-12-16 REJECT duplicate_date(replay/same-day-edit)
+check4_backfill_blank_1217 new= 2026-12-17 REJECT backfill_past_day_not_today(6511当日append-only)
+real_ledger_hash_after 119bcbc0d4b71a36 unchanged= True
+real_rows_after 7
+precheck_6532 PASS 16:40前拒绝真落(仅dry-run)/16:40模拟ACCEPT落HOLD空白行counted=0/重放拒绝/12-17回填拒绝;真账本未写,16:40后真落行另行核对
+formal_pass=0
