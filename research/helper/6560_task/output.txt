@@ -1,0 +1,20 @@
+6560 aucseries fetch 静默抹历史修复提案要点
+机制: 96项积累依赖逐日追加 upsert; fetch 下载失败静默可抹多日历史 (6540)
+现状: common.py:57-62 fetch_asset 不查返回码, 不存在/失败不区分, 失败返回 None;
+      publish --clobber (common.py:75) 抹多日历史不报错; 资产仅 2026-12-17 单日 1/20
+修复1: 查返回码/先查资产存在性, 存在但下载失败抛错禁 publish, 不存在才从零
+修复2: 发布前断言合并日期集 ⊇ 旧日期集、行数不减, 断言失败中止且不 publish
+修复3: 打印漏斗 旧/新/合并 行数与日期
+修复4(可选): 发布后回读校验 / 按日 dated 备份
+授权: 改工作流/源码须另行授权, 本项只提案不改真源码
+
+验收合成场景自检:
+  [PASS] 资产不存在首日: action=from_zero 资产不存在，允许从零积累（首日）
+  [PASS] 存在下载成功追加: action=use_old guard=True 日期集与行数守卫通过，允许 publish; 漏斗 old_rows=100 old_dates=['2026-12-17'] new_rows=100 new_dates=['2026-12-18'] merged_rows=200 merged_dates=['2026-12-17', '2026-12-18']
+  [PASS] 存在下载失败中止历史不变: action=abort 资产存在但下载失败 rc=1，抛错禁 publish
+  [PASS] 合并行数倒退中止: action=use_old guard=False 合并丢失历史日期 ['2026-12-16']，中止且不 publish
+  [PASS] 403停手不重试: action=abort HTTP 403 停手不重试，禁 publish
+  [PASS] 429停手不重试: action=abort HTTP 429 停手不重试，禁 publish
+场景齐全: required=6 present=6 missing=[]
+SELF-CHECK PASS: 守卫判定逻辑合成验证通过 (未联网, 未改真源码)
+formal_pass=0 (非交易项, 只提案)
