@@ -7528,8 +7528,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 6529. 本批汇总：6525-6528打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6529_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 09:53 6525-6528全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（6529_task）
 
 ## 续写 6530-6534（2026-12-18 09:53，判定链路修复续批）
-6530. aucseries unmatched_vol单位与代理口径预注册：机制=竞价未匹配量决定填充难度与滑点；按6525 matched_vol=手结论核unmatched_vol量纲（同源字段/源码/量级对照），能定则预注册96项代理口径（末快照≤09:25、matched下偏修正与否），不能明说未核实。交付 research/helper/6530_task/（report.md+run.py+output.txt，按P2固定表）
-6531. W4账本isST齐全天数销账：机制=判别计数须知可判天数分母；实查本地日线isST齐全交易日数与缺口起止，补6526首行未核实项，只报计数不看收益。交付 research/helper/6531_task/（report.md+run.py+output.txt，按P2固定表）
-6532. 62账本今日16:40落行预检：机制=纸面逐日留痕；按6527集成脚本预检12-18当日HOLD行将落内容与守卫判定（dry-run只打印），16:40后真落行另行核对，不回填。交付 research/helper/6532_task/（report.md+run.py+output.txt，按P2固定表）
-6533. 评分榜排除清单逐日积累账本首建：机制=低分首板排除不可跨日沿用须逐日留痕；建积累账本落12-16/12-18两版行（行数/<60主板/重叠）与12-17缺版行，守卫同6522，只报构成。交付 research/helper/6533_task/（report.md+run.py+output.txt，按P2固定表）
-6534. 本批汇总：6530-6533打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6534_task/（report.md+run.py+output.txt，按P2固定表）
+6530. aucseries unmatched_vol单位与代理口径预注册：机制=竞价未匹配量决定填充难度与滑点；按6525 matched_vol=手结论核unmatched_vol量纲（同源字段/源码/量级对照），能定则预注册96项代理口径（末快照≤09:25、matched下偏修正与否），不能明说未核实。交付 research/helper/6530_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 10:03 unmatched_vol单位=手三路销账96项代理口径预注册冻结matched原始值不修正unmatched_dir符号未核实,formal_pass=0（6530_task）
+6531. W4账本isST齐全天数销账：机制=判别计数须知可判天数分母；实查本地日线isST齐全交易日数与缺口起止，补6526首行未核实项，只报计数不看收益。交付 research/helper/6531_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 10:03 isST齐全724/731日缺口仅2026-12-09~12-17共7天22336行最后齐全日12-08,W4判别期可判0天,formal_pass=0（6531_task）
+6532. 62账本今日16:40落行预检：机制=纸面逐日留痕；按6527集成脚本预检12-18当日HOLD行将落内容与守卫判定（dry-run只打印），16:40后真落行另行核对，不回填。交付 research/helper/6532_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 10:03 62账本12-18预检PASS:16:40前守卫拒绝仅dry-run、模拟16:40落HOLD空白行counted=0、重放与12-17回填拒绝、真账本哈希未变,formal_pass=0（6532_task）
+6533. 评分榜排除清单逐日积累账本首建：机制=低分首板排除不可跨日沿用须逐日留痕；建积累账本落12-16/12-18两版行（行数/<60主板/重叠）与12-17缺版行，守卫同6522，只报构成。交付 research/helper/6533_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 10:03 评分榜积累账本首建3行12-16在册/12-17缺版/12-18在册重叠1只五拒绝守卫全生效,formal_pass=0（6533_task）
+6534. 本批汇总：6530-6533打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6534_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 10:03 6530-6533全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（6534_task）
+
+## 续写 6535-6539（2026-12-18 10:03，判定链路修复续批）
+6535. aucseries代理口径96项首算：机制=09:25竞价填充与滑点决定W4/冷门成本假设；按6530预注册口径（末快照≤09:25、matched原始值、unmatched快照值）算12月已积累交易日数距满20还差多少与填充代理分布，只报计数不改成本假设。交付 research/helper/6535_task/（report.md+run.py+output.txt，按P2固定表）
+6536. W4计数账本补记行：机制=首板低开反包判别防窥视；按6531销账append补记行（isST齐全724/731、判别期可判0天、n=0/50、无收益字段），旧行不改、守卫同6522。交付 research/helper/6536_task/（report.md+run.py+output.txt，按P2固定表）
+6537. 62账本16:40真落行核对标准冻结：机制=纸面逐日留痕；冻结16:40后核对清单（12-18 HOLD行存在/counted=0/旧字节前缀/重放拒绝），到时按清单核对、未到只报标准不提前落行。交付 research/helper/6537_task/（report.md+run.py+output.txt，按P2固定表）
+6538. 评分榜逐日采集接线清单：机制=低分首板排除不可跨日沿用须逐日积累；列12-19起每日09:00后采集→落6533积累账本行→缺版判定最小接线（单写者/日期守卫/失败留痕），只列清单不改定时任务。交付 research/helper/6538_task/（report.md+run.py+output.txt，按P2固定表）
+6539. 本批汇总：6535-6538打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6539_task/（report.md+run.py+output.txt，按P2固定表）
