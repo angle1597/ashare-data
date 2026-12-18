@@ -1,0 +1,10 @@
+edition_date=2026-12-21 first_applicable=6538_S1
+collect_window=09:00榜更新后首采;未更新记board_not_updated/stale_edition不采旧版(S1/6548)
+retry_schedule=首采失败后同日重试至多2次(max_retries=2,6548合成例冻结值),建议时点10:30/13:30;403/429立即停retry_exhausted=true不重试
+decision_cutoff=2026-12-21 15:00 Asia/Shanghai冻结:过此点未在册且(重试耗尽或未采)判write_missing_row落缺版行;15:00前一律pending不落行
+rationale=09:00更新后留6小时重试窗覆盖上午延迟;15:00为收盘后判定,避免盘中误判缺版;次日不回填(S5)
+decision_basis_fields=decision_time+cutoff=15:00+attempts/retry_count+reason_code写入6548留痕15字段
+edge_cases=[15:00前在册=append_onfile;15:00后才采到=已落缺版行则回填REJECT(S6),未落行则记late_collect留痕不冒充当日版次判定未核实须接线时定;调度未跑过cutoff=scheduler_not_run判缺版]
+align=6538 S1时点/S5缺版/S6守卫/S7留痕;6548四态枚举不变,本项仅冻结钟点
+action=freeze_clock_only_no_collection
+formal_pass=0
