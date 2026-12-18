@@ -1,0 +1,18 @@
+synthetic_only=True real_ledger_touched=False return_fields=none
+check band_bounds_inclusive[0.96,0.97] PASS rel_pos<=0.5_inclusive PASS
+day 2027-01-04 rows=6 isST_complete=True funnel cand/band/counted=4/2/1 counted_ids=['2027-01-04:S01'] n 0->1/50
+day 2027-01-05 rows=2 isST_complete=False funnel cand/band/counted=2/2/0 counted_ids=[] n 1->1/50 fail_closed=whole_day_unjudgeable
+day 2027-01-06 rows=2 isST_complete=True funnel cand/band/counted=1/0/0 counted_ids=[] n 1->1/50
+cumulative funnel=7/4/1 isST_complete_days=2/3 n=1/50
+check funnel_monotonic+missing_day_counted0+ST_excluded PASS
+checkpoint_trigger=False (n=1<10 and not month_end; count_only)
+replay_existing REJECT duplicate_date(replay/same-day-edit)
+backfill_blank_gap REJECT backfill_before_last_date(blank-HOLD-gap)
+future_date REJECT future_date
+before_decision_time REJECT before_decision_time
+duplicate_counted_id REJECT duplicate_counted_id(no-double-count)
+valid_next ACCEPT append
+prefix_property=True old_bytes=219 new_bytes=293
+real_ledger_untouched=True (in-memory synthetic copy only)
+return_fields=none (sealed until 50 per 6521); script reads no return data
+formal_pass=0
