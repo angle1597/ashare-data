@@ -7612,8 +7612,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 6589. 本批汇总：6585-6588打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6589_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 11:50 6585-6588全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（6589_task）
 
 ## 续写 6590-6594（2026-12-18 11:50，判定链路修复续批）
-6590. 登记表与两模板表头逐字段对账：机制=6585登记表须与6568/6571模板原文一致防登记漂移；实读两模板报告表头与6585登记逐字段对账，差异逐项列明并合成校验，只对账不接源。交付 research/helper/6590_task/（report.md+run.py+output.txt，按P2固定表）
-6591. 冲突行与三线账本去重键衔接合成校验：机制=6586冲突行去重date+code须与6581三线去重(line,code,signal_date)衔接防双计；合成校验冲突行存在性与三线行数一致性、缺冲突行合并统计无效，只定衔接不跑收益。交付 research/helper/6591_task/（report.md+run.py+output.txt，按P2固定表）
-6592. W4检查点行字段白名单冻结：机制=6587守卫须配字段白名单防收益字段变体混入；按6526检查点字段冻结白名单与未知字段拒绝规则并合成校验，只打印不改真账。交付 research/helper/6592_task/（report.md+run.py+output.txt，按P2固定表）
-6593. 静默到期复核结果行格式冻结：机制=6588到期复核须留痕防顺延无据；冻结复核行字段（line/复核时点/触发有无/顺延至/依据）与顺延规则校验并合成校验，只定格式不实查。交付 research/helper/6593_task/（report.md+run.py+output.txt，按P2固定表）
-6594. 本批汇总：6590-6593打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6594_task/（report.md+run.py+output.txt，按P2固定表）
+6590. 登记表与两模板表头逐字段对账：机制=6585登记表须与6568/6571模板原文一致防登记漂移；实读两模板报告表头与6585登记逐字段对账，差异逐项列明并合成校验，只对账不接源。交付 research/helper/6590_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 11:59 登记表与6568/6571模板表头逐字段对账差异0合成9/9占位漂移可检出未接源纸面0/30,formal_pass=0（6590_task）
+6591. 冲突行与三线账本去重键衔接合成校验：机制=6586冲突行去重date+code须与6581三线去重(line,code,signal_date)衔接防双计；合成校验冲突行存在性与三线行数一致性、缺冲突行合并统计无效，只定衔接不跑收益。交付 research/helper/6591_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 11:59 冲突行date+code与三线(line,code,signal_date)去重衔接合成7/7缺冲突行合并统计INVALID,formal_pass=0（6591_task）
+6592. W4检查点行字段白名单冻结：机制=6587守卫须配字段白名单防收益字段变体混入；按6526检查点字段冻结白名单与未知字段拒绝规则并合成校验，只打印不改真账。交付 research/helper/6592_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 11:59 W4检查点字段白名单冻结6526表头10字段合成7/7未知/收益变体字段拒绝,formal_pass=0（6592_task）
+6593. 静默到期复核结果行格式冻结：机制=6588到期复核须留痕防顺延无据；冻结复核行字段（line/复核时点/触发有无/顺延至/依据）与顺延规则校验并合成校验，只定格式不实查。交付 research/helper/6593_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 11:59 静默到期复核行silent-review-v1冻结合成7/7触发不顺延顺延须未来时点加依据,formal_pass=0（6593_task）
+6594. 本批汇总：6590-6593打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6594_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 11:59 6590-6593全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（6594_task）
+
+## 续写 6595-6599（2026-12-18 11:59，判定链路修复续批）
+6595. 96项16:45首查执行包冻结：机制=竞价积累1/20首个到期复核点今日16:45后；冻结首查步骤（资产dates集合/变厚判定/6593复核行落行/未变厚顺延次交易日16:45），未到时点只列执行包不提前实查不手动触发。交付 research/helper/6595_task/（report.md+run.py+output.txt，按P2固定表）
+6596. 62账本16:40核对结果行格式冻结：机制=纸面逐日留痕核对须留痕；按6537 C1-C8冻结核对结果行字段（date/C1-C8逐条PASS-FAIL/账本行数/哈希前缀）与FAIL处置，未到16:40只定格式不预判不手工改账。交付 research/helper/6596_task/（report.md+run.py+output.txt，按P2固定表）
+6597. 评分榜12-21判定行与积累账本衔接合成校验：机制=低分首板排除逐日积累；按6552判定点与6593复核行合成校验12-21在册/缺版两情形落积累账本行与复核行一致性，副本只打印不采集。交付 research/helper/6597_task/（report.md+run.py+output.txt，按P2固定表）
+6598. 冲突行登记与6591衔接守卫合成校验：机制=冲突行须登记防事后补行；合成校验冲突行登记表去重date+code、登记缺失合并统计INVALID、补登记回填拒绝，只打印不跑收益。交付 research/helper/6598_task/（report.md+run.py+output.txt，按P2固定表）
+6599. 本批汇总：6595-6598打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6599_task/（report.md+run.py+output.txt，按P2固定表）
