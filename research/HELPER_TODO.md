@@ -7619,8 +7619,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 6594. 本批汇总：6590-6593打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6594_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 11:59 6590-6593全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（6594_task）
 
 ## 续写 6595-6599（2026-12-18 11:59，判定链路修复续批）
-6595. 96项16:45首查执行包冻结：机制=竞价积累1/20首个到期复核点今日16:45后；冻结首查步骤（资产dates集合/变厚判定/6593复核行落行/未变厚顺延次交易日16:45），未到时点只列执行包不提前实查不手动触发。交付 research/helper/6595_task/（report.md+run.py+output.txt，按P2固定表）
-6596. 62账本16:40核对结果行格式冻结：机制=纸面逐日留痕核对须留痕；按6537 C1-C8冻结核对结果行字段（date/C1-C8逐条PASS-FAIL/账本行数/哈希前缀）与FAIL处置，未到16:40只定格式不预判不手工改账。交付 research/helper/6596_task/（report.md+run.py+output.txt，按P2固定表）
-6597. 评分榜12-21判定行与积累账本衔接合成校验：机制=低分首板排除逐日积累；按6552判定点与6593复核行合成校验12-21在册/缺版两情形落积累账本行与复核行一致性，副本只打印不采集。交付 research/helper/6597_task/（report.md+run.py+output.txt，按P2固定表）
-6598. 冲突行登记与6591衔接守卫合成校验：机制=冲突行须登记防事后补行；合成校验冲突行登记表去重date+code、登记缺失合并统计INVALID、补登记回填拒绝，只打印不跑收益。交付 research/helper/6598_task/（report.md+run.py+output.txt，按P2固定表）
-6599. 本批汇总：6595-6598打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6599_task/（report.md+run.py+output.txt，按P2固定表）
+6595. 96项16:45首查执行包冻结：机制=竞价积累1/20首个到期复核点今日16:45后；冻结首查步骤（资产dates集合/变厚判定/6593复核行落行/未变厚顺延次交易日16:45），未到时点只列执行包不提前实查不手动触发。交付 research/helper/6595_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 12:10 96项16:45首查执行包auc96-firstcheck-v1冻结合成7/7未到时点不提前实查不手动触发,formal_pass=0（6595_task）
+6596. 62账本16:40核对结果行格式冻结：机制=纸面逐日留痕核对须留痕；按6537 C1-C8冻结核对结果行字段（date/C1-C8逐条PASS-FAIL/账本行数/哈希前缀）与FAIL处置，未到16:40只定格式不预判不手工改账。交付 research/helper/6596_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 12:10 62账本核对结果行ledger62-check-v1冻结合成7/7未到16:40全NA不预判FAIL只留痕不手工改账,formal_pass=0（6596_task）
+6597. 评分榜12-21判定行与积累账本衔接合成校验：机制=低分首板排除逐日积累；按6552判定点与6593复核行合成校验12-21在册/缺版两情形落积累账本行与复核行一致性，副本只打印不采集。交付 research/helper/6597_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 12:10 评分榜12-21判定行与积累账本/复核行衔接合成7/7在册缺版两情形一致副本只打印不采集,formal_pass=0（6597_task）
+6598. 冲突行登记与6591衔接守卫合成校验：机制=冲突行须登记防事后补行；合成校验冲突行登记表去重date+code、登记缺失合并统计INVALID、补登记回填拒绝，只打印不跑收益。交付 research/helper/6598_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 12:10 冲突行登记守卫conflict-registry-v1合成7/7登记缺失合并INVALID补登记回填拒绝,formal_pass=0（6598_task）
+6599. 本批汇总：6595-6598打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6599_task/（report.md+run.py+output.txt，按P2固定表） ✅ 2026-12-18 12:10 6595-6598全打勾无新过线,62/548/632纸面HOLD 0/30,DAILY已更新,formal_pass=0（6599_task）
+
+## 续写 6600-6604（2026-12-18 12:10，判定链路修复续批）
+6600. 96项16:45首查复核行落行守卫合成校验：机制=首查结果须落silent-review-v1行防口头顺延；按6595执行包合成校验变厚/未变厚/历史被抹三情形复核行字段与顺延步长，只打印未到时点不实查。交付 research/helper/6600_task/（report.md+run.py+output.txt，按P2固定表）
+6601. 62账本核对FAIL处置合成演练：机制=核对FAIL须只留痕不手工改账；按6596结果行合成演练FAIL日次日新行/重放核对/回填改判三情形守卫，未到16:40只演练不预判。交付 research/helper/6601_task/（report.md+run.py+output.txt，按P2固定表）
+6602. 评分榜12-21首采判定合并时序合成校验：机制=逐日积累09:00首采至15:00判定须时序一致；按6566/6597合成校验首采成功/重试成功/全失败缺版/403停四时序与账本行一致性，副本只打印不采集。交付 research/helper/6602_task/（report.md+run.py+output.txt，按P2固定表）
+6603. 冲突登记与归因行衔接合成校验：机制=6598登记须与6586归因行一致防登记归因双账；合成校验登记lines与归因等分/仓位/去重键一致性、任一不一致合并INVALID，只打印不跑收益。交付 research/helper/6603_task/（report.md+run.py+output.txt，按P2固定表）
+6604. 本批汇总：6600-6603打勾情况、过线候选状态（无则明说），更新DAILY。交付 research/helper/6604_task/（report.md+run.py+output.txt，按P2固定表）
