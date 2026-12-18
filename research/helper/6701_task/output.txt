@@ -1,0 +1,39 @@
+== HELPER 6701 correction-queue registration ==
+item               6701
+source_item        6695
+formal_pass        0
+ledger_rows        7
+ledger_last_date   2026-12-16
+missing_dates      ['2026-12-17', '2026-12-18']
+guard_fail         ['C2', 'C3', 'C5', 'C8']
+hash_unchanged     True
+hash_value         未核实(not supplied)
+action             trace_only_no_backfill
+paper              HOLD 0/30
+root_cause         no daily append wiring
+single_writer      proposal awaiting authorisation
+next_trading_day   2026-12-21
+
+-- next trading day (2026-12-21) preconditions --
+P1 [UNMET] single writer authorised and named as sole appender
+P2 [UNMET] daily append wiring exists and dry-run passes
+P3 [MET] date-level guard active: reject existing/past/future/pre-decision dates
+P4 [MET] blank gap-hold rows never backfilled (12-17/12-18 stay absent)
+P5 [UNMET] point-in-time isST/amount/turnover for the append day available, else same-day blank hold row
+P6 [UNMET] decision timestamp precedes append; append date == that trading day only
+P7 [UNMET] pre/post hash + row count recorded; exactly +1 row, last date == append day
+P8 [MET] paper stays HOLD 0/30 unless a filled leg meets the frozen spec
+P9 [MET] any failure -> correction queue, stop, no manual ledger edit
+
+-- validation --
+[PASS] missing dates after last row
+[PASS] no backfill action
+[PASS] guard FAIL set from 6695
+[PASS] ledger untouched (7 rows, last 2026-12-16, hash unchanged)
+[PASS] paper HOLD 0/30
+[PASS] single-writer not yet authorised
+[PASS] formal_pass=0
+[PASS] next-day append currently BLOCKED (P1/P2/P5/P6/P7 unmet) (P1,P2,P5,P6,P7)
+
+registration_valid=1 append_allowed=0 formal_pass=0
+conclusion: missing rows registered, trace only; 12-17/12-18 never backfilled; next row may land only when P1-P9 all met, else same-day blank hold / queue.
