@@ -1,0 +1,2 @@
+lines=['6690|checked|双时点次日新行登记键date+step合成8/8重复拒绝缺登记无效未到16:40不预判|formal_pass=0', '6691|checked|STOP次查新行登记键line+review_date合成8/8重复拒绝缺登记无效未到16:45不实查|formal_pass=0', '6692|checked|冲突统计次日新行键与INVALID日隔离合成8/8回填改判拒绝不跑收益|formal_pass=0', '6693|checked|评分榜次版对账INVALID只留痕合成8/8单边与补登记回填拒绝不采集|formal_pass=0', 'new_pass_candidate=none formal_pass_all=0', 'paper_hold=62/548/632 0/30', 'formal_pass=0']
+for l in lines: print(l)
