@@ -8051,8 +8051,15 @@ AD. Hark 指令（2026-12-12 02:40）：停止自续写「索引核查/DAILY 更
 6904. 本批汇总:6900-6903打勾情况、过线候选状态(无则明说),更新DAILY。交付 research/helper/6904_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-18 22:27 6900-6903全打勾无新过线62/548/632纸面HOLD 0/30,DAILY已更新6712未收口,formal_pass=0（6904_task）
 
 ## 续写 6905-6909(2026-12-18 22:27,晚间实查批;6712/6725等fetch-daily出现)
-6905. fetch-daily中间复查:机制=6745记延迟后防延迟运行漏记;只读list-runs,出现且完成才打勾6712/6725,延迟不判失败不手动触发,403/429停记。交付 research/helper/6905_task/(report.md+run.py+output.txt,按P2固定表)
-6906. W4观察16只跳空分档合计核对:机制=6891/6896/6901三档合计须=16防分档漏记;三档计数并读,纸面观察不下单,名称未核实。交付 research/helper/6906_task/(report.md+run.py+output.txt,按P2固定表)
-6907. 12-18大涨池跳空分档合计核对:机制=6892低开/6902中间/6897高跳空等分档合计须=50;各档计数并读,真实封板未核实。交付 research/helper/6907_task/(report.md+run.py+output.txt,按P2固定表)
-6908. 12-18大跌池跳空分档合计核对:机制=6898浅低开/6903中间/6893深跳空三档合计须=13;各档计数并读,真实封板未核实。交付 research/helper/6908_task/(report.md+run.py+output.txt,按P2固定表)
-6909. 本批汇总:6905-6908打勾情况、过线候选状态(无则明说),更新DAILY。交付 research/helper/6909_task/(report.md+run.py+output.txt,按P2固定表)
+6905. fetch-daily中间复查:机制=6745记延迟后防延迟运行漏记;只读list-runs,出现且完成才打勾6712/6725,延迟不判失败不手动触发,403/429停记。交付 research/helper/6905_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-18 22:40 今日fetch-daily仍未出现,最新2026-12-17T16:49:39Z success,记延迟不判失败不手动触发6712/6725不打勾,formal_pass=0（6905_task）
+6906. W4观察16只跳空分档合计核对:机制=6891/6896/6901三档合计须=16防分档漏记;三档计数并读,纸面观察不下单,名称未核实。交付 research/helper/6906_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-18 22:40 W4观察16只跳空三档<1%6只/[1%,3%)4只/>=3%6只合计16对回,纸面观察不下单,formal_pass=0（6906_task）
+6907. 12-18大涨池跳空分档合计核对:机制=6892低开/6902中间/6897高跳空等分档合计须=50;各档计数并读,真实封板未核实。交付 research/helper/6907_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-18 22:40 大涨50只跳空四档<0共10/[0,3%)21/[3%,5%)9/>=5%10合计50对回,真实封板未核实,formal_pass=0（6907_task）
+6908. 12-18大跌池跳空分档合计核对:机制=6898浅低开/6903中间/6893深跳空三档合计须=13;各档计数并读,真实封板未核实。交付 research/helper/6908_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-18 22:40 大跌13只跳空三档>-3%6只/(-9.8%,-3%]1只/<=-9.8%6只合计13对回,真实封板未核实,formal_pass=0（6908_task）
+6909. 本批汇总:6905-6908打勾情况、过线候选状态(无则明说),更新DAILY。交付 research/helper/6909_task/(report.md+run.py+output.txt,按P2固定表) ✅ 2026-12-18 22:40 6905-6908全打勾无新过线62/548/632纸面HOLD 0/30,DAILY已更新6712未收口,formal_pass=0（6909_task）
+
+## 续写 6910-6914(2026-12-18 22:40,晚间实查批;6712/6725等fetch-daily出现)
+6910. fetch-daily中间复查:机制=6745记延迟后防延迟运行漏记;只读list-runs,出现且完成才打勾6712/6725,延迟不判失败不手动触发,403/429停记。交付 research/helper/6910_task/(report.md+run.py+output.txt,按P2固定表)
+6911. W4观察16只与大涨50池重叠核对:机制=W4信号日涨停池归属须落盘,12-21低开带观察前提;重叠计数与非重叠逐只,纸面观察不下单,名称未核实。交付 research/helper/6911_task/(report.md+run.py+output.txt,按P2固定表)
+6912. W4观察16只12-18收盘涨幅逐只实查:机制=信号日涨幅分布与6906跳空分档并读;逐只close/prev_close-1与>=9.8%计数,纸面观察不下单,名称未核实。交付 research/helper/6912_task/(report.md+run.py+output.txt,按P2固定表)
+6913. 大涨50池非W4子集跳空分档实查:机制=非W4对照子集与6907全池分档并读防把分档当信号;四档计数,真实封板未核实。交付 research/helper/6913_task/(report.md+run.py+output.txt,按P2固定表)
+6914. 本批汇总:6910-6913打勾情况、过线候选状态(无则明说),更新DAILY。交付 research/helper/6914_task/(report.md+run.py+output.txt,按P2固定表)
