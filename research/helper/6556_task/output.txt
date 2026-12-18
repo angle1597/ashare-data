@@ -1,0 +1,22 @@
+synthetic_seed rows=7 last=2026-12-16 sha16=8182bec480f99769 real_ledger_touched=False cron_changed=False
+attempt date=2026-12-18 now=2026-12-18 16:39 who=writer -> REJECT before_1640 hash_unchanged=True
+attempt date=2026-12-18 now=2026-12-18 16:40 who=helper_loop -> REJECT not_single_writer_lock_held hash_unchanged=True
+attempt date=2026-12-18 now=2026-12-18 16:40 -> APPEND HOLD counted=0 sha16 8182bec480f99769->3b80fcce7ff3d61c prefix_ok=True
+attempt date=2026-12-18 now=2026-12-18 16:41 who=writer -> REJECT duplicate_date hash_unchanged=True
+attempt date=2026-12-17 now=2026-12-18 16:42 who=writer -> REJECT backfill hash_unchanged=True
+C1_时点>=16:40=PASS
+C2_12-18恰一行=PASS
+C3_行逐字一致=PASS
+C4_counted=0合计0=PASS
+C5_旧字节精确前缀且行数+1=PASS
+C6_重放与回填拒绝=PASS
+C7_12-17仍不在账=PASS
+C8_判定=PASS (C1-C7全过才PASS)
+attempt date=2026-12-21 now=2026-12-21 16:40 -> FAIL_TRACE 2026-12-21 16:40 FAIL date=2026-12-21 reason=synthetic_source_error ledger_sha16=3b80fcce7ff3d61c hash_unchanged=True counted_delta=0
+attempt date=2026-12-22 now=2026-12-22 16:40 -> APPEND HOLD counted=0 sha16 3b80fcce7ff3d61c->aa859006242a9214 prefix_ok=True
+attempt date=2026-12-21 now=2026-12-22 16:41 who=writer -> REJECT backfill hash_unchanged=True
+failure_log=2026-12-21 16:40 FAIL date=2026-12-21 reason=synthetic_source_error ledger_sha16=3b80fcce7ff3d61c hash_unchanged=True counted_delta=0
+failure_day_absent=True next_day_appended=True backfill_after_failure_rejected=True
+single_writer_enforced=True synthetic_acceptance=PASS
+scope=synthetic_temp_ledger_only; real_ledger_not_written; cron_not_changed; proposal_not_yet_live(新建16:40任务仍须另行授权)
+formal_pass=0
