@@ -1,0 +1,16 @@
+PASS producer_lowcold_only cands=['000001', '000004'] drops=[('000005', '2027-04-14', 'stale_pubdate_not_emitted'), ('000002', '2027-04-15', 'not_low_pos60'), ('000003', '2027-04-15', 'not_cold_ret20')]
+PASS producer_stale_not_emitted 
+PASS producer_dedup180 drops=[('000001', '2027-04-15', 'dedup180 last=2027-01-05')]
+PASS producer_rejected_not_blocking 
+PASS producer_insufficient_history 
+PASS settle548_gate status={'000001': 'closed', '000002': 'rejected_sealed', '000003': 'rejected_st', '000004': 'rejected_lowprice'} stats={'entry_filled_now': 1, 'closed_now': 1, 'waiting_entry': 0, 'waiting_exit': 0, 'hold': 0, 'inconsistent': 0, 'skipped_unknown_line': 0, 'rejected_unbuyable': 3}
+PASS settle548_idempotent stats2={'entry_filled_now': 0, 'closed_now': 0, 'waiting_entry': 0, 'waiting_exit': 0, 'hold': 0, 'inconsistent': 0, 'skipped_unknown_line': 0, 'rejected_unbuyable': 0}
+FUNNEL548_CANDIDATES date=2026-12-23 flips=84 candidates=0 drops=84 inc_notice_max=2026-11-02 out=/tmp/tmp1_lovchr/cand548.csv
+PASS real_producer_zero_header_only body='line,signal_date,code,note'
+SETTLE stats={'entry_filled_now': 18, 'closed_now': 0, 'waiting_entry': 15, 'waiting_exit': 18, 'hold': 0, 'inconsistent': 0, 'skipped_unknown_line': 0, 'rejected_unbuyable': 0} status_counts={'open': 18, 'pending_entry': 15} daily_maxdate=2026-12-22 apply=False
+SETTLE changed_rows=18 ledger_sha256_before=64e8619729c1
+PASS real_settle_dry_changed18 
+PASS real_ledger_untouched sha=64e8619729c1 rows=33
+PASS gap_em548_no_candidates_no_lowcold 
+PASS gap_v2_548_ungated 
+RESULT 12/12
