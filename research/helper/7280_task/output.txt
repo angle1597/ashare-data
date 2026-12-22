@@ -1,0 +1,36 @@
+PASS old_manifest_settle_v2_stale 
+PASS old_manifest_no_62_v2 
+PASS old_manifest_no_funnel548 
+PASS exists_formal_append_v2.py(7278) /home/hatch/workspace/goals/goal-4/hidden_files/helper-0327-1223/7278_task/formal_append_v2.py sha256=d48606dfa5d0
+PASS exists_funnel548_candidates.py(7279) /home/hatch/workspace/goals/goal-4/hidden_files/helper-0337-1223/7279_task/funnel548_candidates.py sha256=b0a0387388ee
+PASS exists_formal_append_548_632_v3.py(7275) /home/hatch/workspace/goals/goal-4/hidden_files/helper-loop-20261223-0227/7275_task/formal_append_548_632_v3.py sha256=4331029d5776
+PASS exists_settle_all_v3.py(7279) /home/hatch/workspace/goals/goal-4/hidden_files/helper-0337-1223/7279_task/settle_all_v3.py sha256=dd03f3986773
+PASS exists_runner632_schedule_v4.py(7275) /home/hatch/workspace/goals/goal-4/hidden_files/helper-loop-20261223-0227/7275_task/runner632_schedule_v4.py sha256=60a8a4538ef5
+PASS exists_funnel632_provisional.py(7271) /home/hatch/workspace/goals/goal-4/hidden_files/helper-loop-20261223-0117/7271_task/funnel632_provisional.py sha256=e23829f55a6f
+PASS exists_trading_calendar.py(7275) /home/hatch/workspace/goals/goal-4/hidden_files/helper-loop-20261223-0227/7275_task/trading_calendar.py sha256=4321bd29b934
+real ledger rows=33 status={'pending_entry': 33} sha=64e8619729c1
+$ /usr/bin/python3 /home/hatch/workspace/goals/goal-4/hidden_files/helper-0327-1223/7278_task/formal_append_v2.py 2026-12-22 --ledger /tmp/tmpf286nc59/ledger.csv --now 2026-12-22 17:40 --apply
+FUNNEL62 date=2026-12-22 universe=3188 isST_blank=0 amount_blank=0 turnover_blank=0 ST=139
+FUNNEL62 elig=2813 elig_ranked=2813 candidates=15 burst=0 codes=['001231', '001234', '001336', '001368', '002295', '002762', '002816', '002869', '002923', '603089', '603376', '603615', '603655', '603797', '603937']
+FORMAL62 new_legs=0 total_after=33 apply=True
+FORMAL_COUNTS {'62': 33}
+PASS 62_append_replay_idempotent rc=0 rows=33
+$ /usr/bin/python3 /home/hatch/workspace/goals/goal-4/hidden_files/helper-0337-1223/7279_task/funnel548_candidates.py --date 2026-12-23 --ledger /tmp/tmpf286nc59/ledger.csv --out /tmp/tmpf286nc59/cand548.csv
+FUNNEL548_CANDIDATES date=2026-12-23 flips=84 candidates=0 drops=84 inc_notice_max=2026-11-02 out=/tmp/tmpf286nc59/cand548.csv
+PASS 548_funnel_today_zero_header rc=0 cand=0
+$ /usr/bin/python3 /home/hatch/workspace/goals/goal-4/hidden_files/helper-loop-20261223-0227/7275_task/formal_append_548_632_v3.py --candidates /tmp/tmpf286nc59/cand548.csv --ledger /tmp/tmpf286nc59/ledger.csv --recorded-at 2026-12-23 17:40 --apply
+APPEND548632 candidates=0 new=0 rejects=0 recorded_at=2026-12-23 17:40 daily_maxdate=2026-12-22 apply=True ledger_sha256_before=64e8619729c1
+PASS 548_append_zero_noop rc=0 rows=33
+$ /usr/bin/python3 /home/hatch/workspace/goals/goal-4/hidden_files/helper-0337-1223/7279_task/settle_all_v3.py --ledger /tmp/tmpf286nc59/ledger.csv --apply
+SETTLE stats={'entry_filled_now': 18, 'closed_now': 0, 'waiting_entry': 15, 'waiting_exit': 18, 'hold': 0, 'inconsistent': 0, 'skipped_unknown_line': 0, 'rejected_unbuyable': 0} status_counts={'open': 18, 'pending_entry': 15} daily_maxdate=2026-12-22 apply=True
+SETTLE changed_rows=18 ledger_sha256_before=64e8619729c1
+SETTLE applied ledger_sha256_after=750753f27976
+PASS settle_apply_18_open_15_pending filled=18 open=18 pending=15
+PASS no_632_or_548_rows 
+PASS non_settle_fields_unchanged 
+$ /usr/bin/python3 /home/hatch/workspace/goals/goal-4/hidden_files/helper-0337-1223/7279_task/settle_all_v3.py --ledger /tmp/tmpf286nc59/ledger.csv
+SETTLE stats={'entry_filled_now': 0, 'closed_now': 0, 'waiting_entry': 15, 'waiting_exit': 18, 'hold': 0, 'inconsistent': 0, 'skipped_unknown_line': 0, 'rejected_unbuyable': 0} status_counts={'open': 18, 'pending_entry': 15} daily_maxdate=2026-12-22 apply=False
+SETTLE changed_rows=0 ledger_sha256_before=750753f27976
+PASS settle_second_dry_zero 
+PASS real_ledger_untouched sha=64e8619729c1
+RESULT 18/18 formal_pass=0
