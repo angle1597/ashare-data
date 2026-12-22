@@ -1,0 +1,26 @@
+formal_append_62_only_doc True
+formal_append_no_548_632_rows True
+spec_632_evening_is_B_grade True
+real rows 33 lines {'62': 33} status {'pending_entry': 33} sha 64e8619729c1
+case0 new=1 rejects=[]
+case1 new=0 rejects=[('632-2026-12-23-600001', 'late_recording recorded_at=2026-12-23 17:40 deadline=2026-12-23 09:30 entry=2026-12-23 open')]
+case2 new=0 rejects=[('632-2026-12-23-600001', 'late_recording recorded_at=2026-12-23 09:30 deadline=2026-12-23 09:30 entry=2026-12-23 open')]
+case3 new=1 rejects=[]
+case4 new=0 rejects=[('548-2026-12-22-600002', 'late_recording recorded_at=2026-12-23 09:31 deadline=2026-12-23 09:30 entry=2026-12-23 open')]
+case5 new=1 rejects=[]
+case6 new=0 rejects=[('548-2026-12-25-600003', 'late_recording recorded_at=2026-12-29 10:00 deadline=2026-12-28 23:59 entry=unknown_calendar_not_reached')]
+case7 new=0 rejects=[('632-2026-12-18-600004', 'signal_before_wired_from=2026-12-18')]
+case8 new=0 rejects=[('999-2026-12-23-600005', 'unknown_line=999')]
+dup_batch new 1 rejects [('632-2026-12-23-600001', 'duplicate_leg_id')]
+cli_dry rc 0
+APPEND548632 candidates=0 new=0 rejects=0 recorded_at=2026-12-23 01:00 daily_maxdate=2026-12-22 apply=False ledger_sha256_before=64e8619729c1
+apply1 rc 0
+APPEND548632 candidates=1 new=1 rejects=0 recorded_at=2026-12-22 17:40 daily_maxdate=2026-12-22 apply=True ledger_sha256_before=64e8619729c1
+APPEND548632 applied rows=34 ledger_sha256_after=448ba9357421
+apply2 rc 0
+REJECT 548-2026-12-22-600002 duplicate_leg_id
+APPEND548632 candidates=1 new=0 rejects=1 recorded_at=2026-12-22 17:40 daily_maxdate=2026-12-22 apply=True ledger_sha256_before=448ba9357421
+copy rows 34 lines {'62': 33, '548': 1}
+real ledger sha unchanged True 64e8619729c1
+formal_pass=0 closed=0/30 548=0/30 632=0/30
+ALL PASS
