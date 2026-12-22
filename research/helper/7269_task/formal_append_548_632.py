@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+"""548/632 formal paper leg append with live-recording guard (7269).
+
+Gap closed: formal_append.py only appends 62; its docstring says 548/632
+are "appended manually if a formal candidate appears". Manual append has
+no timeliness guard. 632 entry is signal_date OPEN (signal_date already
+mapped pre->same day, intra/post->next trade day by ann632_daily.bucket),
+so a leg recorded at 17:40 on signal_date backfills an entry price that
+already happened: retrospective, not live paper (paper-shadow/SPEC.md
+calls exactly this B-grade, never convertible). 548 entry is first trade
+day after pubDate at open, so recording on pubDate evening is live.
+
+Guard (fail-closed, reject + report, never backfill):
+- line in {548,632}; signal_date >= 2026-12-21 (wired-from).
+- 632: recorded_at < signal_date 09:30.
+- 548: entry_date = first trade day > signal_date from daily calendar;
+  if entry_date known, recorded_at < entry_date 09:30; if calendar does
+  not reach entry yet, recorded date must be <= signal_date+3 calendar
+  days AND entry unknown is reported (next run re-checks; leg stays
+  pending_entry and settle_all HOLDs until entry row exists).
+  Simpler fail-closed alternative rejected: requiring known entry would
+  block every pubDate-evening recording, the only live window.
+- leg_id = f"{line}-{signal_date}-{code}" idempotent; duplicates skipped.
+- Only appends pending_entry rows in formal_ledger COLS; never edits
+  existing rows, never fills prices (settle_all.py does that).
+Default dry-run; --apply appends. Candidates CSV columns:
+line,signal_date,code[,note]. recorded_at is wall clock Asia/Shanghai
+unless --recorded-at given (tests / pre-open scan timestamp).
+"""
+import argparse, datetime as dt, hashlib, os, sys
+import pandas as pd
+
+COLS = ["leg_id", "line", "signal_date", "code", "entry_date", "entry_price",
+        "entry_kind", "exit_date", "exit_price", "net_ret", "status",
+        "missing_fields", "proxy_fields", "recorded_at", "spec_ref", "note"]
+WIRED_FROM = "2026-12-21"
+ENTRY_KIND = {"548": "next_open", "632": "signal_open"}
+
+
+def judge(cands, ledger, trade_days, recorded_at):
+    """Return (new_rows, rejects list of (leg_id, reason)). Pure."""
+    seen = set(ledger["leg_id"].astype(str)) if len(ledger) else set()
+    new, rejects = [], []
+    for _, c in cands.iterrows():
+        line, sig = str(c["line"]), str(c["signal_date"])[:10]
+        code = str(c["code"]).zfill(6)
+        leg_id = f"{line}-{sig}-{code}"
+        if line not in ENTRY_KIND:
+            rejects.append((leg_id, f"unknown_line={line}")); continue
+        if sig < WIRED_FROM:
+            rejects.append((leg_id, f"signal_before_wired_from={sig}")); continue
+        if leg_id in seen:
+            rejects.append((leg_id, "duplicate_leg_id")); continue
+        if line == "632":
+            deadline = dt.datetime.fromisoformat(sig + " 09:30")
+            entry_note = f"entry={sig} open"
+        else:
+            entry = next((t for t in trade_days if t > sig), None)
+            if entry:
+                deadline = dt.datetime.fromisoformat(entry + " 09:30")
+                entry_note = f"entry={entry} open"
+            else:
+                deadline = dt.datetime.fromisoformat(sig + " 23:59") + dt.timedelta(days=3)
+                entry_note = "entry=unknown_calendar_not_reached"
+        if recorded_at >= deadline:
+            rejects.append((leg_id, f"late_recording recorded_at={recorded_at:%Y-%m-%d %H:%M} "
+                                    f"deadline={deadline:%Y-%m-%d %H:%M} {entry_note}")); continue
+        seen.add(leg_id)
+        new.append({
+            "leg_id": leg_id, "line": line, "signal_date": sig, "code": code,
+            "entry_date": "", "entry_price": "", "entry_kind": ENTRY_KIND[line],
+            "exit_date": "", "exit_price": "", "net_ret": "",
+            "status": "pending_entry", "missing_fields": "", "proxy_fields": "",
+            "recorded_at": recorded_at.strftime("%Y-%m-%d %H:%M"),
+            "spec_ref": f"paper-shadow/SPEC.md#{line}",
+            "note": (str(c.get("note") or "") + f";{entry_note};hold5d;cost0.5%;"
+                     "live_recorded_guard_7269").strip(";")})
+    return new, rejects
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--candidates", required=True)
+    ap.add_argument("--ledger", default=os.path.expanduser(
+        "~/workspace/goals/goal-4/hidden_files/paper-formal/formal_ledger.csv"))
+    ap.add_argument("--daily", default=os.path.expanduser(
+        "~/workspace/data-3y/ashare_mainboard_daily_20231212_20261211.csv.gz"))
+    ap.add_argument("--recorded-at", default=None,
+                    help="'YYYY-MM-DD HH:MM' Asia/Shanghai; default now")
+    ap.add_argument("--apply", action="store_true")
+    a = ap.parse_args()
+    recorded_at = (dt.datetime.fromisoformat(a.recorded_at) if a.recorded_at
+                   else dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).replace(tzinfo=None))
+    cands = pd.read_csv(a.candidates, dtype=str, keep_default_na=False)
+    ledger = pd.read_csv(a.ledger, dtype=str, keep_default_na=False)
+    trade_days = sorted(pd.read_csv(a.daily, usecols=["date"], dtype=str)["date"].unique())
+    sha0 = hashlib.sha256(open(a.ledger, "rb").read()).hexdigest()
+    new, rejects = judge(cands, ledger, trade_days, recorded_at)
+    for leg_id, reason in rejects:
+        print(f"REJECT {leg_id} {reason}")
+    print(f"APPEND548632 candidates={len(cands)} new={len(new)} rejects={len(rejects)} "
+          f"recorded_at={recorded_at:%Y-%m-%d %H:%M} daily_maxdate={trade_days[-1]} "
+          f"apply={a.apply} ledger_sha256_before={sha0[:12]}")
+    if a.apply and new:
+        out = pd.concat([ledger, pd.DataFrame(new, columns=COLS)], ignore_index=True)
+        tmp = a.ledger + ".tmp"
+        out.to_csv(tmp, index=False)
+        os.replace(tmp, a.ledger)
+        sha1 = hashlib.sha256(open(a.ledger, "rb").read()).hexdigest()
+        print(f"APPEND548632 applied rows={len(out)} ledger_sha256_after={sha1[:12]}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
