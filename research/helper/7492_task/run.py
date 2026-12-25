@@ -1,0 +1,17 @@
+import csv, hashlib, os, re
+base = os.path.expanduser('~/workspace/goals/goal-4/hidden_files')
+ledger = os.path.join(base, 'paper-formal/formal_ledger.csv')
+slot = os.path.join(base, 'paper-formal/slot_manifest.csv')
+data = open(ledger, 'rb').read()
+rows = list(csv.DictReader(open(ledger, encoding='utf-8-sig')))
+slots = list(csv.DictReader(open(slot, encoding='utf-8-sig')))
+print('ledger_rows', len(rows))
+print('open', sum(r['status'] == 'open' for r in rows))
+print('entry_price_blank', sum(not r['entry_price'].strip() for r in rows))
+print('signal_days', len({r['signal_date'] for r in rows}))
+print('slot_selected', sum(r['slot_selected'] == '1' for r in slots))
+print('ledger_sha256', hashlib.sha256(data).hexdigest())
+for d in ('paper-formal', 'disclosure-wiring'):
+    newest = max((os.path.getmtime(os.path.join(r, f)), os.path.join(r, f))
+                 for r, _, fs in os.walk(os.path.join(base, d)) for f in fs)
+    print(d, 'newest_mtime_epoch', int(newest[0]), os.path.basename(newest[1]))
